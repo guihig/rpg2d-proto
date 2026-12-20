@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tilesets/kenney_tiny_dungeon.png" id="1_d3ohw"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_fe1x0"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s3sab"]
+atlas = ExtResource("1_d3ohw")
+region = Rect2(128, 128, 16, 16)
+
+[resource]
+script = ExtResource("2_fe1x0")
+id = &"iron_sword"
+display_name = "Iron Sword"
+icon = SubResource("AtlasTexture_s3sab")
+rarity = 1
+value = 20
+description = "A soldier's blade."

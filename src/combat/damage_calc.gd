@@ -7,14 +7,16 @@ const DEFENSE_K: float = 50.0
 
 
 ## Outgoing damage before the target's defense. Returns {amount: int, is_crit: bool}.
+## `power` scales the hit (e.g. 2.5 for a charged attack).
 static func roll_outgoing(
 	base_damage: float,
 	attack: float,
 	crit_chance: float,
 	crit_multiplier: float,
-	rng: RandomNumberGenerator
+	rng: RandomNumberGenerator,
+	power: float = 1.0
 ) -> Dictionary:
-	var raw: float = base_damage + attack
+	var raw: float = (base_damage + attack) * power
 	var is_crit: bool = rng.randf() < crit_chance
 	if is_crit:
 		raw *= crit_multiplier

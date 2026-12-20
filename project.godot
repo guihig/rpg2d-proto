@@ -19,6 +19,7 @@ config/features=PackedStringArray("4.7")
 EventBus="*res://src/autoload/event_bus.gd"
 GameState="*res://src/autoload/game_state.gd"
 SceneRouter="*res://src/autoload/scene_router.gd"
+Fx="*res://src/autoload/fx.gd"
 
 [debug]
 

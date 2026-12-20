@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="StatBlock" format=3]
+
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="1_rnclo"]
+
+[resource]
+script = ExtResource("1_rnclo")
+max_hp = 30
+max_mp = 10
+attack = 3
+defense = 4
+move_speed = 95.0
+crit_chance = 0.1
+crit_multiplier = 1.75

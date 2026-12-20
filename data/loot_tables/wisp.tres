@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="LootTable" format=3]
+
+[ext_resource type="Script" path="res://src/items/loot_entry.gd" id="1_ntco6"]
+[ext_resource type="Resource" path="res://data/loot_tables/potions.tres" id="2_uasir"]
+[ext_resource type="Resource" path="res://data/items/mana_potion.tres" id="3_hucv5"]
+[ext_resource type="Resource" path="res://data/items/iron_sword.tres" id="4_qm7lu"]
+[ext_resource type="Resource" path="res://data/items/battle_axe.tres" id="5_6ak3q"]
+[ext_resource type="Resource" path="res://data/items/spirit_shard.tres" id="6_isrl1"]
+[ext_resource type="Script" path="res://src/items/loot_table.gd" id="7_otafp"]
+
+[sub_resource type="Resource" id="Resource_yqta4"]
+script = ExtResource("1_ntco6")
+sub_table = ExtResource("2_uasir")
+weight = 4
+
+[sub_resource type="Resource" id="Resource_5u8wp"]
+script = ExtResource("1_ntco6")
+item = ExtResource("3_hucv5")
+weight = 2
+max_count = 2
+
+[sub_resource type="Resource" id="Resource_tp30u"]
+script = ExtResource("1_ntco6")
+item = ExtResource("4_qm7lu")
+
+[sub_resource type="Resource" id="Resource_8us03"]
+script = ExtResource("1_ntco6")
+item = ExtResource("5_6ak3q")
+
+[sub_resource type="Resource" id="Resource_jp36p"]
+script = ExtResource("1_ntco6")
+item = ExtResource("6_isrl1")
+
+[resource]
+script = ExtResource("7_otafp")
+rolls = 2
+nothing_weight = 3
+entries = Array[ExtResource("1_ntco6")]([SubResource("Resource_yqta4"), SubResource("Resource_5u8wp"), SubResource("Resource_tp30u"), SubResource("Resource_8us03"), SubResource("Resource_jp36p")])

@@ -1,0 +1,62 @@
+class_name PatternEmitter
+extends Node2D
+## Fires BulletPatterns through the level's ProjectilePool. Waves are ticked in
+## _physics_process (no awaits), so freeing the owner mid-pattern is safe.
+
+signal finished
+
+@export var team: StringName = &"enemy"
+## Physics layer bits of the hurtboxes this emitter's bullets can hit.
+## Default 8 = layer 4 "player_hurtbox".
+@export_flags_2d_physics var hurtbox_mask: int = 8
+
+var _pattern: BulletPattern
+var _aim: Vector2 = Vector2.RIGHT
+var _wave: int = 0
+var _wave_timer: float = 0.0
+
+
+func is_firing() -> bool:
+	return _pattern != null
+
+
+func fire(pattern: BulletPattern, aim: Vector2) -> void:
+	_pattern = pattern
+	_aim = aim if aim != Vector2.ZERO else Vector2.RIGHT
+	_wave = 0
+	_wave_timer = 0.0
+
+
+func stop() -> void:
+	_pattern = null
+
+
+func _physics_process(delta: float) -> void:
+	if _pattern == null:
+		return
+	_wave_timer -= delta
+	if _wave_timer > 0.0:
+		return
+	_emit_wave()
+	_wave += 1
+	if _wave >= _pattern.waves:
+		_pattern = null
+		finished.emit()
+	else:
+		_wave_timer = _pattern.wave_delay
+
+
+func _emit_wave() -> void:
+	var pool: ProjectilePool = ProjectilePool.find(get_tree())
+	if pool == null:
+		push_warning("PatternEmitter: no ProjectilePool in the scene")
+		return
+	for dir: Vector2 in _pattern.directions(_aim, _wave):
+		pool.spawn(
+			global_position,
+			dir * _pattern.speed,
+			team,
+			_pattern.damage,
+			hurtbox_mask,
+			_pattern.lifetime
+		)

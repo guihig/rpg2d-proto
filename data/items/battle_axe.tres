@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tilesets/kenney_tiny_dungeon.png" id="1_8eivg"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_ayf6w"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fty34"]
+atlas = ExtResource("1_8eivg")
+region = Rect2(160, 144, 16, 16)
+
+[resource]
+script = ExtResource("2_ayf6w")
+id = &"battle_axe"
+display_name = "Battle Axe"
+icon = SubResource("AtlasTexture_fty34")
+rarity = 2
+value = 60
+description = "Heavy and mean."

@@ -1,12 +1,14 @@
 class_name Hitbox
 extends Area2D
-## Deals damage to Hurtboxes it overlaps. Toggle `monitoring` (e.g. from an
-## AnimationPlayer) to define attack windows; call reset_hits() per new swing.
+## Deals damage to Hurtboxes it overlaps. Call activate()/deactivate() to open and
+## close an attack window (each activation can hit every target once again).
 
 signal hit(hurtbox: Hurtbox, info: DamageInfo)
 
 @export var team: StringName = &"player"
 @export var base_damage: int = 1
+## Multiplier on (base_damage + attack), e.g. 2.5 for charged attacks.
+@export var power: float = 1.0
 @export var damage_type: StringName = &"physical"
 @export var knockback_force: float = 120.0
 ## Optional: adds the attacker's attack stat and crits.
@@ -25,12 +27,22 @@ func reset_hits() -> void:
 	_already_hit.clear()
 
 
+## Opens an attack window. Deferred, so it is safe from physics callbacks.
+func activate() -> void:
+	reset_hits()
+	set_deferred(&"monitoring", true)
+
+
+func deactivate() -> void:
+	set_deferred(&"monitoring", false)
+
+
 func build_damage_info(target_position: Vector2, rng: RandomNumberGenerator) -> DamageInfo:
 	var attack: float = stats.get_stat(&"attack") if stats else 0.0
 	var crit_chance: float = stats.get_stat(&"crit_chance") if stats else 0.0
 	var crit_mult: float = stats.get_stat(&"crit_multiplier") if stats else 1.0
 	var rolled: Dictionary = DamageCalc.roll_outgoing(
-		base_damage, attack, crit_chance, crit_mult, rng
+		base_damage, attack, crit_chance, crit_mult, rng, power
 	)
 	var info: DamageInfo = DamageInfo.create(rolled.amount, team, damage_type)
 	info.is_crit = rolled.is_crit

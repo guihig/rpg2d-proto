@@ -12,13 +12,20 @@
 - [x] Input map: move, attack (hold = charge), dodge, interact, skill_1-3, pause; keyboard, mouse, gamepad (`tools/setup_input_map.gd`)
 - [x] Placeholder 16×16 tileset (Kenney Tiny Dungeon, CC0) with wall/prop collisions, and a test room (`tools/build_test_room.gd`)
 
-## Milestone 1: Combat prototype ← current
-- [ ] Player: move, dodge, basic attack, charged attack
-- [ ] `DamageCalc` + tests, damage numbers, hitstop, hit flash
-- [ ] Enemies: chaser + shooter with `BulletPattern`, projectile pooling
-- [ ] Death → loot drop (`LootTable` + tests) → pickup → inventory
+## Milestone 1: Combat prototype ✓ done
+- [x] Player: move, dodge (i-frames + cooldown), slash, hold-to-charge spin attack, hurt, death → restart
+- [x] Juice: damage numbers (crits in yellow), hitstop, hit flash shader, screen shake, walk bob, telegraphs
+- [x] Enemies: Cave Spider (chaser, telegraphed lunge) + Wisp (ranged, keeps distance, `BulletPattern` spread + ring), pooled projectiles
+- [x] Death → loot drop (`LootTable` with weights, sub-tables, validation) → pickup with magnet → inventory → HUD
+- [x] 64 GUT tests (unit + integration on real scenes) and `tools/autoplay.gd` bot for smoke tests/recordings
 
-## Milestone 2: RPG systems
+Follow-ups noticed during M1 (not blocking):
+- Pixel font for HUD/damage numbers (the default font is a placeholder)
+- Real sprite animations (current: single frames + procedural bob/squash)
+- Stamina for dodge (GDD) and enemy wandering while idle
+- Enemy bodies don't block the player (intentional for now; revisit with real level design)
+
+## Milestone 2: RPG systems ← current
 - [ ] ClassData × 3, character XP/levels, skill XP by use
 - [ ] Equipment slots + affixes, inventory UI
 - [ ] Save/load (versioned JSON)

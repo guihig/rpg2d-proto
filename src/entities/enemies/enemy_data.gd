@@ -1,0 +1,20 @@
+class_name EnemyData
+extends Resource
+## Static definition of an enemy type. Instances live in data/enemies/*.tres.
+
+@export var id: StringName
+@export var display_name: String
+@export var stats: StatBlock
+@export var xp: int = 1
+@export var loot_table: LootTable
+## Starts chasing when the player is this close (px).
+@export var aggro_range: float = 110.0
+## Gives up when the player is farther than this (px).
+@export var leash_range: float = 200.0
+## Uses its attack state when the player is this close (px).
+@export var attack_range: float = 24.0
+@export var attack_cooldown: float = 1.2
+## Ranged enemies keep this distance (0 = walk straight in).
+@export var preferred_distance: float = 0.0
+## Bullet patterns, used in order by ranged attacks.
+@export var patterns: Array[BulletPattern] = []

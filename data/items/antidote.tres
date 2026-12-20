@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tilesets/kenney_tiny_dungeon.png" id="1_imdfp"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_spi6g"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ittj2"]
+atlas = ExtResource("1_imdfp")
+region = Rect2(96, 144, 16, 16)
+
+[resource]
+script = ExtResource("2_spi6g")
+id = &"antidote"
+display_name = "Antidote"
+icon = SubResource("AtlasTexture_ittj2")
+rarity = 1
+stack_size = 10
+value = 8
+description = "Cures poison."

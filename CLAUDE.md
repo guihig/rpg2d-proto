@@ -43,20 +43,37 @@ tools/             editor scripts and import helpers
 - No `get_node("../../..")`. Use `@export` references or `%UniqueName`.
 - Use `const` and preloads for scenes and resources, and avoid string paths scattered through the code.
 - Keep pure logic (damage formula, loot roll, XP curve) in static funcs or RefCounted classes so GUT can test them without scenes.
-- Seed RNG through one place (`GameState.rng`) so loot and runs are reproducible in tests.
+- Seed RNG through one place (`GameState.rng`) so loot and runs are reproducible in tests. Cosmetic randomness (shake, text jitter) uses `randf()` so it never shifts gameplay rolls.
+- Timers/cooldowns count **game time** (`delta` in `_physics_process`), never `Time.get_ticks_msec()`: wall-clock breaks under hitstop and slow frames.
+- Toggle Area2D `monitoring`/`monitorable` with `set_deferred` (or `Hitbox.activate()`), and add nodes from physics callbacks with `call_deferred`.
+- `-s` tool scripts compile before autoloads exist: they must not reference classes that use `EventBus`/`GameState`/`Fx` (use groups + `get()`/`call()`).
+
+## Collision layers
+| Layer | Name | Who is on it | Who scans it |
+|---|---|---|---|
+| 1 | world | wall/prop tiles | player, enemies, projectiles |
+| 2 | player | player body | pickups |
+| 3 | enemies | enemy bodies | enemies |
+| 4 | player_hurtbox | player Hurtbox | enemy Hitboxes, enemy projectiles |
+| 5 | enemy_hurtbox | enemy Hurtboxes | player Hitboxes |
+| 6 | pickups | ItemPickup | – |
 
 ## Commands
 - Dev shell: `nix develop` (Godot, gdtoolkit, Aseprite, sfxr, imagemagick)
 - Run the game: `godot --path .` (or open the folder in the editor)
 - Format/lint: `gdformat src tests tools && gdlint src tests tools`
 - Regenerate input map: `godot --headless -s tools/setup_input_map.gd` (edit ACTIONS there, not by hand)
-- Rebuild tileset + test room: `godot --headless -s tools/build_test_room.gd` (overwrites `src/world/test_room.tscn`)
+- Rebuild tileset + test room map: `godot --headless -s tools/build_test_room.gd` (overwrites `src/world/test_room_map.tscn`)
+- Regenerate placeholder content: `godot --headless -s tools/build_content.gd` (OVERWRITES `data/`; normally edit the .tres instead)
+- Bot smoke test: `godot --headless --path . -s tools/autoplay.gd -- 15` (prints kills/hits/items)
+- Record gameplay: `xvfb-run -a godot --path . --rendering-driver opengl3 -s tools/autoplay.gd --write-movie .tmp/rec/frame.png --fixed-fps 30 -- 20` (`.tmp/` is gitignored)
 - Run tests: `godot --headless -s addons/gut/gut_cmdln.gd -gdir=res://tests -gexit`
 - Editor setup: Neovim with the GDScript LSP (Godot editor open, port 6005)
 
 ## Next steps
-Milestone 0 is done. See `docs/ROADMAP.md` → **Milestone 1** (combat prototype):
-1. Player scene (`src/entities/player/`): CharacterBody2D + components + StateMachine (Idle, Move, Attack, Charge, Dodge, Hurt, Dead), placed in the test room.
-2. Juice: damage numbers, hitstop, hit flash shader.
-3. Enemies: a chaser, then a shooter with `BulletPattern` + pooled projectiles.
-4. Death → `LootTable` drop → pickup → inventory.
+Milestones 0–1 are done (playable combat sandbox in `src/world/test_room.tscn`).
+See `docs/ROADMAP.md` → **Milestone 2** (RPG systems):
+1. `ClassData` resource (Warrior/Ranger/Mage) wrapping StatBlock + growth + allowed weapons; character XP/levels driven by `EventBus.enemy_killed`.
+2. Skill XP by use (weapon skills), RuneScape-style curve, with tests.
+3. `EquipmentData` (slots, base stats, affix pool) → `StatModifier`s on equip; inventory UI panel.
+4. Save/load: versioned JSON via `SaveManager` autoload (ids, not resources).

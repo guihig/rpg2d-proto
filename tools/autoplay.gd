@@ -1,0 +1,168 @@
+extends SceneTree
+## Bot that plays the test room through the real input actions, for smoke tests
+## and recordings (it presses the same actions a player would).
+##   godot --path . -s tools/autoplay.gd -- [seconds]
+##   godot --path . -s tools/autoplay.gd --write-movie out.avi --fixed-fps 30 -- 15
+## Prints a summary at the end.
+## NOTE: no game class names (Player, Enemy…) in this file. In -s mode this script
+## compiles before the autoloads exist, and referencing classes that use them
+## (EventBus, GameState…) would fail to compile. Use groups + duck typing.
+
+const SCENE: String = "res://src/world/test_room.tscn"
+const SPIN_EVERY: float = 3.5
+const CHARGE_TIME: float = 0.55
+
+var _duration: float = 15.0
+var _time: float = 0.0
+var _attack_timer: float = 0.0
+var _spin_timer: float = 2.0
+var _charging: float = -1.0
+var _kills: int = 0
+var _hits_taken: int = 0
+var _dodges: int = 0
+
+
+func _initialize() -> void:
+	var args: PackedStringArray = OS.get_cmdline_user_args()
+	if args.size() > 0:
+		_duration = float(args[0])
+	change_scene_to_file(SCENE)
+	await process_frame
+	await process_frame
+	root.get_node(^"EventBus").enemy_killed.connect(
+		func(_e: Node, _p: Vector2) -> void: _kills += 1
+	)
+	root.get_node(^"EventBus").player_damaged.connect(func(_i: Object) -> void: _hits_taken += 1)
+
+
+func _physics_process(delta: float) -> bool:
+	_time += delta
+	if _time >= _duration:
+		_finish()
+		return true
+	var player: Node2D = get_first_node_in_group(&"player") as Node2D
+	if player == null or _is_dead(player):
+		_release_all()
+		return false
+	_drive(player, delta)
+	return false
+
+
+func _drive(player: Node2D, delta: float) -> void:
+	_attack_timer -= delta
+	_spin_timer -= delta
+
+	# Dodge away from the closest enemy bullet if one is about to hit.
+	var bullet: Node2D = _closest_bullet(player)
+	if bullet != null and player.call(&"can_dodge") and _charging < 0.0:
+		var away: Vector2 = (player.global_position - bullet.global_position).orthogonal()
+		_set_move(away)
+		_tap(&"dodge")
+		_dodges += 1
+		return
+
+	var enemy: Node2D = _closest_enemy(player)
+	if enemy == null:
+		_set_move(Vector2.ZERO)
+		return
+	var to_enemy: Vector2 = enemy.global_position - player.global_position
+	var distance: float = to_enemy.length()
+
+	if _charging >= 0.0:
+		_charging += delta
+		_set_move(to_enemy if distance > 10.0 else Vector2.ZERO)
+		if _charging >= CHARGE_TIME + 0.1:
+			Input.action_release(&"attack")
+			_charging = -1.0
+			_spin_timer = SPIN_EVERY
+		return
+
+	if distance > 18.0:
+		_set_move(to_enemy)
+	else:
+		_set_move(to_enemy * 0.05)  # face it without walking through
+		if _spin_timer <= 0.0:
+			Input.action_press(&"attack")
+			_charging = 0.0
+		elif _attack_timer <= 0.0:
+			_tap(&"attack")
+			_attack_timer = 0.32
+
+
+func _is_dead(actor: Node) -> bool:
+	return actor.get(&"health").call(&"is_dead")
+
+
+func _set_move(direction: Vector2) -> void:
+	var d: Vector2 = direction.normalized()
+	for pair: Array in [
+		[&"move_right", d.x], [&"move_left", -d.x], [&"move_down", d.y], [&"move_up", -d.y]
+	]:
+		if pair[1] > 0.2:
+			Input.action_press(pair[0], minf(1.0, pair[1]))
+		else:
+			Input.action_release(pair[0])
+
+
+func _tap(action: StringName) -> void:
+	var press: InputEventAction = InputEventAction.new()
+	press.action = action
+	press.pressed = true
+	Input.parse_input_event(press)
+	var release: InputEventAction = InputEventAction.new()
+	release.action = action
+	release.pressed = false
+	Input.parse_input_event.call_deferred(release)
+
+
+func _release_all() -> void:
+	for action: StringName in [&"move_right", &"move_left", &"move_down", &"move_up", &"attack"]:
+		Input.action_release(action)
+	_charging = -1.0
+
+
+func _closest_enemy(player: Node2D) -> Node2D:
+	var best: Node2D = null
+	var best_distance: float = INF
+	for node: Node in get_nodes_in_group(&"enemies"):
+		var enemy: Node2D = node as Node2D
+		var d: float = enemy.global_position.distance_to(player.global_position)
+		if d < best_distance:
+			best = enemy
+			best_distance = d
+	return best
+
+
+func _closest_bullet(player: Node2D) -> Node2D:
+	var pool: Node = get_first_node_in_group(&"projectile_pool")
+	if pool == null:
+		return null
+	for child: Node in pool.get_children():
+		var bullet: Node2D = child as Node2D
+		if bullet == null or not bullet.get(&"active") or bullet.get(&"team") != &"enemy":
+			continue
+		var to_player: Vector2 = player.global_position - bullet.global_position
+		var velocity: Vector2 = bullet.get(&"velocity")
+		if to_player.length() < 26.0 and to_player.dot(velocity) > 0.0:
+			return bullet
+	return null
+
+
+func _finish() -> void:
+	_release_all()
+	var player: Node2D = get_first_node_in_group(&"player") as Node2D
+	var health: Object = player.get(&"health") if player else null
+	print(
+		(
+			"AUTOPLAY %.1fs kills=%d hits_taken=%d dodges=%d items=%d hp=%s"
+			% [
+				_time,
+				_kills,
+				_hits_taken,
+				_dodges,
+				root.get_node(^"GameState").inventory.used_slots(),
+				"%d/%d" % [health.get(&"current"), health.get(&"max_health")] if health else "-",
+			]
+		)
+	)
+	quit(0)

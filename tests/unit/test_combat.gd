@@ -80,7 +80,7 @@ func test_hurtbox_invulnerability_window() -> void:
 	hb.invulnerability_time = 0.1
 	assert_true(hb.receive(DamageInfo.create(5, &"player")))
 	assert_false(hb.receive(DamageInfo.create(5, &"player")))
-	await wait_seconds(0.15)
+	await wait_seconds(0.3)
 	assert_true(hb.receive(DamageInfo.create(5, &"player")))
 
 

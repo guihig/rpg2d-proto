@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tilesets/kenney_tiny_dungeon.png" id="1_yqeel"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_6vu5r"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ncq1f"]
+atlas = ExtResource("1_yqeel")
+region = Rect2(80, 128, 16, 16)
+
+[resource]
+script = ExtResource("2_6vu5r")
+id = &"spirit_shard"
+display_name = "Spirit Shard"
+icon = SubResource("AtlasTexture_ncq1f")
+rarity = 3
+stack_size = 99
+value = 120
+description = "Hums with a bound echo."

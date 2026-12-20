@@ -1,13 +1,13 @@
 extends SceneTree
-## Builds the placeholder TileSet (Kenney Tiny Dungeon, CC0) and paints the test room.
+## Builds the placeholder TileSet (Kenney Tiny Dungeon, CC0) and paints the test
+## room's map (tiles + props only; actors live in src/world/test_room.tscn).
 ##   godot --headless --import && godot --headless -s tools/build_test_room.gd
-## Re-running overwrites src/world/test_room.tscn. After that, edit the room in the
-## editor and stop running this script (or change the layout here first).
+## Re-running overwrites src/world/test_room_map.tscn. Once you paint the map in
+## the editor, stop running this script (or change the layout here first).
 
 const TEXTURE_PATH: String = "res://assets/tilesets/kenney_tiny_dungeon.png"
 const TILESET_PATH: String = "res://assets/tilesets/tiny_dungeon.tres"
-const SCENE_PATH: String = "res://src/world/test_room.tscn"
-const ROOM_SCRIPT: String = "res://src/world/test_room.gd"
+const SCENE_PATH: String = "res://src/world/test_room_map.tscn"
 
 const TILE: int = 16
 const SHEET: Vector2i = Vector2i(12, 11)
@@ -31,8 +31,6 @@ const FLOOR_SHADOW: Vector2i = Vector2i(2, 4)
 const PILLAR: Vector2i = Vector2i(4, 5)
 const BARREL: Vector2i = Vector2i(6, 5)
 const CHEST: Vector2i = Vector2i(5, 7)
-const KNIGHT: Vector2i = Vector2i(0, 8)
-const SPIDER: Vector2i = Vector2i(2, 10)
 
 ## Tiles with a full-tile collider.
 const SOLID: Array[Vector2i] = [
@@ -41,8 +39,8 @@ const SOLID: Array[Vector2i] = [
 ## Props: collider on the bottom part only, so characters can overlap their tops.
 const PROPS: Array[Vector2i] = [PILLAR, BARREL, CHEST]
 
-## Room size in tiles (480×270 screen = 30×16.9 tiles).
-const ROOM: Vector2i = Vector2i(30, 17)
+## Room size in tiles (bigger than the 30×17 screen so the camera scrolls).
+const ROOM: Vector2i = Vector2i(40, 26)
 
 
 func _init() -> void:
@@ -58,8 +56,8 @@ func _init() -> void:
 		quit(1)
 		return
 	tile_set = load(TILESET_PATH)
-	err = _build_scene(tile_set, texture)
-	print("Test room built: %s" % error_string(err))
+	err = _build_scene(tile_set)
+	print("Test room map built: %s" % error_string(err))
 	quit(0 if err == OK else 1)
 
 
@@ -98,40 +96,31 @@ func _build_tile_set(texture: Texture2D) -> TileSet:
 	return tile_set
 
 
-func _build_scene(tile_set: TileSet, texture: Texture2D) -> Error:
+func _build_scene(tile_set: TileSet) -> Error:
 	var root: Node2D = Node2D.new()
-	root.name = "TestRoom"
-	root.set_script(load(ROOM_SCRIPT))
+	root.name = "TestRoomMap"
+	# Y-sorted so props interleave with actors placed next to this map.
+	root.y_sort_enabled = true
 
 	var ground: TileMapLayer = TileMapLayer.new()
 	ground.name = "Ground"
 	ground.tile_set = tile_set
+	ground.z_index = -1
 	_add(root, ground, root)
 	_paint_room(ground)
 
 	var props: TileMapLayer = TileMapLayer.new()
 	props.name = "Props"
 	props.tile_set = tile_set
+	props.y_sort_enabled = true
 	_add(root, props, root)
-	for cell: Vector2i in [Vector2i(6, 6), Vector2i(23, 6), Vector2i(6, 12), Vector2i(23, 12)]:
+	for cell: Vector2i in [
+		Vector2i(8, 7), Vector2i(31, 7), Vector2i(8, 18), Vector2i(31, 18), Vector2i(19, 12)
+	]:
 		props.set_cell(cell, 0, PILLAR)
-	for cell: Vector2i in [Vector2i(2, 3), Vector2i(3, 3), Vector2i(2, 4)]:
+	for cell: Vector2i in [Vector2i(2, 3), Vector2i(3, 3), Vector2i(2, 4), Vector2i(36, 22)]:
 		props.set_cell(cell, 0, BARREL)
-	props.set_cell(Vector2i(27, 3), 0, CHEST)
-
-	# Placeholder characters (static sprites until the player/enemy scenes exist).
-	_add(root, _sprite("Player", texture, KNIGHT, Vector2(240, 144)), root)
-	_add(root, _sprite("Spider", texture, SPIDER, Vector2(360, 200)), root)
-
-	var ui: CanvasLayer = CanvasLayer.new()
-	ui.name = "UI"
-	_add(root, ui, root)
-	var info: Label = Label.new()
-	info.name = "Info"
-	info.position = Vector2(4, 252)
-	info.add_theme_font_size_override("font_size", 8)
-	_add(ui, info, root)
-	info.unique_name_in_owner = true
+	props.set_cell(Vector2i(37, 3), 0, CHEST)
 
 	var scene: PackedScene = PackedScene.new()
 	var err: Error = scene.pack(root)
@@ -172,17 +161,6 @@ func _floor_variant(x: int, y: int) -> Vector2i:
 		1, 2:
 			return FLOOR_SPECKS
 	return FLOOR
-
-
-func _sprite(node_name: String, texture: Texture2D, coords: Vector2i, pos: Vector2) -> Sprite2D:
-	var region: AtlasTexture = AtlasTexture.new()
-	region.atlas = texture
-	region.region = Rect2(coords * TILE, Vector2(TILE, TILE))
-	var sprite: Sprite2D = Sprite2D.new()
-	sprite.name = node_name
-	sprite.texture = region
-	sprite.position = pos
-	return sprite
 
 
 func _add(parent: Node, child: Node, scene_owner: Node) -> void:

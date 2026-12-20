@@ -1,0 +1,21 @@
+extends EnemyState
+## Stops colliding, announces the kill, fades out and frees the enemy.
+## Loot is handled by LootDropComponent (it listens to Health.died itself).
+
+const FADE_TIME: float = 0.3
+
+
+func enter(_previous: StringName, _data: Dictionary) -> void:
+	enemy.movement.set_velocity(Vector2.ZERO)
+	enemy.hurtbox.set_deferred(&"monitorable", false)
+	enemy.set_deferred(&"collision_layer", 0)
+	enemy.remove_from_group(Enemy.GROUP)
+	EventBus.enemy_killed.emit(enemy, enemy.global_position)
+	var tween: Tween = enemy.create_tween().set_parallel()
+	tween.tween_property(enemy.sprite, "modulate:a", 0.0, FADE_TIME)
+	tween.tween_property(enemy.sprite, "scale", Vector2(1.4, 0.3), FADE_TIME)
+	tween.chain().tween_callback(enemy.queue_free)
+
+
+func physics_update(_delta: float) -> void:
+	enemy.movement.move(enemy)

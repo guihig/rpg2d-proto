@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="LootTable" format=3]
+
+[ext_resource type="Script" path="res://src/items/loot_entry.gd" id="1_ooixg"]
+[ext_resource type="Resource" path="res://data/loot_tables/potions.tres" id="2_seqs3"]
+[ext_resource type="Resource" path="res://data/items/rusty_dagger.tres" id="3_1mcvi"]
+[ext_resource type="Resource" path="res://data/items/round_shield.tres" id="4_8ljcj"]
+[ext_resource type="Script" path="res://src/items/loot_table.gd" id="5_n2k8h"]
+
+[sub_resource type="Resource" id="Resource_wahmv"]
+script = ExtResource("1_ooixg")
+sub_table = ExtResource("2_seqs3")
+weight = 4
+
+[sub_resource type="Resource" id="Resource_ady5w"]
+script = ExtResource("1_ooixg")
+item = ExtResource("3_1mcvi")
+weight = 2
+
+[sub_resource type="Resource" id="Resource_t5utd"]
+script = ExtResource("1_ooixg")
+item = ExtResource("4_8ljcj")
+
+[resource]
+script = ExtResource("5_n2k8h")
+nothing_weight = 4
+entries = Array[ExtResource("1_ooixg")]([SubResource("Resource_wahmv"), SubResource("Resource_ady5w"), SubResource("Resource_t5utd")])

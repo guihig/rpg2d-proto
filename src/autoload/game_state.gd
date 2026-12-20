@@ -5,6 +5,7 @@ extends Node
 var rng: RandomNumberGenerator = RandomNumberGenerator.new()
 var seed_value: int = 0
 var hardcore: bool = false
+var inventory: Inventory = Inventory.new(24)
 
 
 func _ready() -> void:
