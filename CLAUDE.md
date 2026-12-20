@@ -48,14 +48,15 @@ tools/             editor scripts and import helpers
 ## Commands
 - Dev shell: `nix develop` (Godot, gdtoolkit, Aseprite, sfxr, imagemagick)
 - Run the game: `godot --path .` (or open the folder in the editor)
-- Format/lint: `gdformat src tests && gdlint src tests`
+- Format/lint: `gdformat src tests tools && gdlint src tests tools`
+- Regenerate input map: `godot --headless -s tools/setup_input_map.gd` (edit ACTIONS there, not by hand)
+- Rebuild tileset + test room: `godot --headless -s tools/build_test_room.gd` (overwrites `src/world/test_room.tscn`)
 - Run tests: `godot --headless -s addons/gut/gut_cmdln.gd -gdir=res://tests -gexit`
 - Editor setup: Neovim with the GDScript LSP (Godot editor open, port 6005)
 
 ## Next steps
-See `docs/ROADMAP.md` → **Milestone 0** for the current checklist. In short:
-1. Run `nix develop`, open the project and confirm the display settings in `project.godot`.
-2. Add the GUT addon, plus aseprite-wizard if you use Aseprite.
-3. Build `EventBus`, `StateMachine` and the core components (Health, Hitbox/Hurtbox, Stats).
-4. Make the player move, dodge and attack in a 16×16 test room with placeholder art.
-5. Add one enemy with chase/attack states, a damage number and a death drop.
+Milestone 0 is done. See `docs/ROADMAP.md` → **Milestone 1** (combat prototype):
+1. Player scene (`src/entities/player/`): CharacterBody2D + components + StateMachine (Idle, Move, Attack, Charge, Dodge, Hurt, Dead), placed in the test room.
+2. Juice: damage numbers, hitstop, hit flash shader.
+3. Enemies: a chaser, then a shooter with `BulletPattern` + pooled projectiles.
+4. Death → `LootTable` drop → pickup → inventory.
