@@ -25,12 +25,24 @@ Follow-ups noticed during M1 (not blocking):
 - Stamina for dodge (GDD) and enemy wandering while idle
 - Enemy bodies don't block the player (intentional for now; revisit with real level design)
 
-## Milestone 2: RPG systems ← current
-- [ ] ClassData × 3, character XP/levels, skill XP by use
-- [ ] Equipment slots + affixes, inventory UI
-- [ ] Save/load (versioned JSON)
+## Milestone 2: RPG systems ✓ done
+- [x] `ClassData` × 3: Warrior (melee slash/spin), Ranger (shots + charged piercing volley), Mage (magic bolts + charged nova, scales with `magic`)
+- [x] Character XP/levels (`XpCurve`, cap 30, level-up = full heal + autosave), XP from `EventBus.enemy_killed`
+- [x] Skill XP by use, RuneScape-style curve (Melee/Ranged/Magic from hits dealt, Defense from damage taken), small stat bonus per level
+- [x] `EquipmentData` (weapon/off-hand, base modifiers, class weapon types) + affixes rolled on drop (`AffixPool`, count by rarity, named "Sharp Iron Sword of Vigor")
+- [x] Loot class bias: ~70% of unusable gear is swapped for gear your class can use
+- [x] Inventory/character screen (pauses; keyboard, gamepad, mouse): equip/unequip, use, drop, stats + skills panel; quick potion (Q)
+- [x] Title screen + class select (new main scene), Continue
+- [x] Save/load: versioned JSON via `SaveManager` (atomic write, migrations, ids not resources); autosave on level-up, inventory close, quit
+- [x] 95 GUT tests; `tools/autoplay.gd -- <seconds> <class>` plays any class
 
-## Milestone 3: Vertical slice
+Follow-ups noticed during M2 (not blocking):
+- Mana: `max_mp` exists but nothing spends it yet (comes with skills/Echoes in M3)
+- Armor/accessory slots (only weapon + off-hand for now)
+- Item tooltips compare with the equipped item; sort/stack buttons in the bag
+- Balance pass: XP curve and drop rates are first guesses
+
+## Milestone 3: Vertical slice ← current
 - [ ] Hub town (shop, stash, quest NPC, crafting bench)
 - [ ] 2 dungeons + 1 multi-phase boss
 - [ ] Echo system (1 Echo), talents (1 branch per class)

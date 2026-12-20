@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_s8d0m"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/kenney_tiny_dungeon.png" id="2_thcna"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_dm1gf"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_2lapd"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x6ya5"]
+atlas = ExtResource("2_thcna")
+region = Rect2(144, 160, 16, 16)
+
+[sub_resource type="Resource" id="Resource_qt7tr"]
+script = ExtResource("3_dm1gf")
+stat = &"magic"
+flat = 2.0
+
+[resource]
+script = ExtResource("4_2lapd")
+weapon_type = &"wand"
+modifiers = Array[ExtResource("3_dm1gf")]([SubResource("Resource_qt7tr")])
+affix_pool = ExtResource("1_s8d0m")
+id = &"oak_wand"
+display_name = "Oak Wand"
+icon = SubResource("AtlasTexture_x6ya5")
+value = 5
+description = "Smells faintly of ozone."

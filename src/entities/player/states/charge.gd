@@ -30,7 +30,10 @@ func physics_update(delta: float) -> void:
 		player.set_charge_glow((_time - GLOW_DELAY) / (Player.CHARGE_TIME - GLOW_DELAY) * 0.5)
 
 	var input: Vector2 = player.get_input_vector()
-	player.update_facing(input)
+	if player.aim_with_mouse:
+		player.face_mouse()
+	else:
+		player.update_facing(input)
 	player.movement.accelerate_towards(input * MOVE_FACTOR, delta)
 	player.movement.move(player)
 

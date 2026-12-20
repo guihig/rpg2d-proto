@@ -10,9 +10,9 @@
 ## Autoloads (`src/autoload/`)
 | Autoload | Responsibility |
 |---|---|
-| `EventBus` | Global signals: `enemy_killed(enemy_data, position)`, `item_picked_up(item)`, `player_leveled(level)`, `skill_xp_gained(skill_id, amount)`, `quest_updated(id)` |
-| `GameState` | Current character, inventory, run state, the seeded `rng`, hardcore flag |
-| `SaveManager` | Serialize GameState to `user://saves/slot_N.json` (versioned schema, with migration per version) |
+| `EventBus` | Global signals: `enemy_killed`, `enemy_damaged(info)`, `item_picked_up(item)`, `player_leveled(level)`, `xp_gained`, `skill_xp_gained(skill_id, amount)`, `skill_leveled`, `quest_updated(id)` |
+| `GameState` | Current `Character` (`ensure_character()`), `CLASSES` registry, the seeded `rng`, hardcore flag |
+| `SaveManager` | `Character` ⇄ `user://saves/slot_1.json` (versioned, atomic temp-file write, `migrate()` per version); autosaves on quit |
 | `SceneRouter` | Scene transitions (hub ↔ dungeon), loading screen, fade |
 | `Fx` | Game feel: hitstop (game-time based), screen shake (via `ShakeCamera`), floating text |
 
@@ -38,19 +38,28 @@ Hitbox(DamageInfo) ─area_entered─▶ Hurtbox ─▶ DamageCalc.resolve(info,
 - `HitFeedback` component = flash + damage number + hitstop + shake on `Hurtbox.hurt`.
 - `LootDropComponent` rolls on `Health.died`, spawns `ItemPickup`s in the actor's parent; pickups add to `GameState.inventory`.
 
+## RPG layer (M2)
+- `src/progression/`: `ClassData` (stats, growth, attack style/stat, patterns, allowed weapon types, starting items), `XpCurve` (level + skill curves), `Character` (pure data: level, xp, skill_xp, `Inventory`, equipment; `to_dict`/`from_dict`).
+- `Player._ready` reads `GameState.ensure_character()`, sets sprite/patterns, and `refresh_stats()` = `stats.set_base(character.stat_block())` + `replace_modifiers([equipment, skills], character.modifiers())`.
+- Hits carry `DamageInfo.skill` + `source`; `Enemy` re-emits `EventBus.enemy_damaged`, and the Player awards skill XP only for its own hits. Ranged classes fire through the Player's `PatternEmitter`, whose projectiles get the shooter's stats, attack stat (`attack`/`magic`), skill and pierce.
+- Items: `ItemStack` (item + count + rolled `AffixRoll`s); equipment never stacks. `ItemDB` resolves ids. `LootDropComponent` biases gear to the class and rolls affixes.
+- UI: `UiTheme` (colors + code-built Theme), HUD, `InventoryScreen` (CanvasLayer, pauses, invisible focus Buttons over drawn slots), `title_screen`.
+
 ## Bullet patterns
 `BulletPattern` Resource (count, spread, speed, rotation per wave, waves, delay) is spawned by a `PatternEmitter` node. Projectiles are pooled (keep ~200 alive) and use `Area2D`, not physics bodies.
 
 ## Data model (Resources)
 ```
-ClassData:  id, name, base_stats, growth, allowed_weapon_types, skills[], talent_tree
-ItemData:   id, name, icon, rarity, item_type, stack_size, value
-  └ EquipmentData: slot, weapon_type, base_stats, affix_pool
+ClassData:  id, name, sprite, base_stats, growth, attack_style, attack_stat, main_skill,
+            basic/charged_pattern, allowed_weapon_types, starting_items  (talents: M3)
+ItemData:   id, name, icon, rarity, stack_size, value, heal_amount
+  └ EquipmentData: slot, weapon_type, modifiers[], affix_pool
+AffixPool:  affixes[AffixData{label, prefix?, stat, min..max, percent, weight}]
 EnemyData:  id, name, scene, base_stats, xp, loot_table, behaviors
 SkillData:  id, name, cooldown, cost, scaling, effect scene
 LootTable:  entries[{item|sub_table, weight, min,max}], rolls, guaranteed[]
 ```
-Runtime item instances (rolled affixes) are `ItemInstance` RefCounted objects, and only those get serialized.
+Runtime item instances are `ItemStack` RefCounted objects (item + count + rolled affixes), and only those get serialized.
 
 ## Save format
-JSON with `"version"`, the character, inventory (item ids + rolled affixes), skill XP, quest flags and stash. Never serialize node paths or resources directly. Save ids.
+JSON `{version, saved_at, hardcore, character: {class_id, level, xp, skills, equipment, inventory}}` with item ids + rolled affixes (quest flags and stash come in M3). Never serialize node paths or resources directly. Save ids.

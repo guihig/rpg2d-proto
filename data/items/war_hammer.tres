@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_643wa"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/kenney_tiny_dungeon.png" id="2_crdih"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_lrf0x"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_lkgyl"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lxa0d"]
+atlas = ExtResource("2_crdih")
+region = Rect2(144, 144, 16, 16)
+
+[sub_resource type="Resource" id="Resource_1k8fk"]
+script = ExtResource("3_lrf0x")
+stat = &"attack"
+flat = 7.0
+
+[sub_resource type="Resource" id="Resource_danib"]
+script = ExtResource("3_lrf0x")
+stat = &"crit_multiplier"
+flat = 0.25
+
+[resource]
+script = ExtResource("4_lkgyl")
+weapon_type = &"hammer"
+modifiers = Array[ExtResource("3_lrf0x")]([SubResource("Resource_1k8fk"), SubResource("Resource_danib")])
+affix_pool = ExtResource("1_643wa")
+id = &"war_hammer"
+display_name = "War Hammer"
+icon = SubResource("AtlasTexture_lxa0d")
+rarity = 3
+value = 150
+description = "Crushes armor and spirits alike."

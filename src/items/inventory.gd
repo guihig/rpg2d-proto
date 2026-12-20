@@ -1,6 +1,7 @@
 class_name Inventory
 extends RefCounted
 ## Fixed-size slot inventory with stacking. Pure data: UI listens to `changed`.
+## Items with rolled affixes are unique and always take their own slot.
 
 signal changed
 
@@ -15,15 +16,28 @@ func size() -> int:
 	return slots.size()
 
 
-## Adds items, filling existing stacks first. Returns how many did NOT fit.
+## Adds plain items, filling existing stacks first. Returns how many did NOT fit.
 func add(item: ItemData, count: int = 1) -> int:
-	var left: int = count
-	for stack: ItemStack in slots:
+	return add_stack(ItemStack.new(item, count))
+
+
+## Adds a stack (plain or unique). Returns how many did NOT fit.
+func add_stack(stack: ItemStack) -> int:
+	var left: int = stack.count
+	if stack.is_unique():
+		var index: int = free_slot()
+		if index < 0:
+			return left
+		slots[index] = stack
+		changed.emit()
+		return 0
+	var item: ItemData = stack.item
+	for existing: ItemStack in slots:
 		if left == 0:
 			break
-		if stack != null and stack.item.id == item.id and stack.count < item.stack_size:
-			var moved: int = mini(left, item.stack_size - stack.count)
-			stack.count += moved
+		if existing != null and existing.can_stack_with(stack) and existing.count < item.stack_size:
+			var moved: int = mini(left, item.stack_size - existing.count)
+			existing.count += moved
 			left -= moved
 	for i: int in slots.size():
 		if left == 0:
@@ -32,7 +46,7 @@ func add(item: ItemData, count: int = 1) -> int:
 			var moved: int = mini(left, item.stack_size)
 			slots[i] = ItemStack.new(item, moved)
 			left -= moved
-	if left != count:
+	if left != stack.count:
 		changed.emit()
 	return left
 
@@ -55,12 +69,40 @@ func remove(item_id: StringName, count: int = 1) -> int:
 	return removed
 
 
+## Removes and returns `count` items from slot `index` (whole stack if count <= 0).
+func take(index: int, count: int = 0) -> ItemStack:
+	var stack: ItemStack = slots[index]
+	if stack == null:
+		return null
+	if count <= 0 or count >= stack.count:
+		slots[index] = null
+		changed.emit()
+		return stack
+	stack.count -= count
+	var part: ItemStack = ItemStack.new(stack.item, count)
+	changed.emit()
+	return part
+
+
 func count_of(item_id: StringName) -> int:
 	var total: int = 0
 	for stack: ItemStack in slots:
 		if stack != null and stack.item.id == item_id:
 			total += stack.count
 	return total
+
+
+## Index of the first slot holding `item_id`, or -1.
+func find(item_id: StringName) -> int:
+	for i: int in slots.size():
+		if slots[i] != null and slots[i].item.id == item_id:
+			return i
+	return -1
+
+
+## Index of the first empty slot, or -1 if full.
+func free_slot() -> int:
+	return slots.find(null)
 
 
 func used_slots() -> int:

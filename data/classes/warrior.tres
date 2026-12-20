@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="ClassData" format=3]
+
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="1_i8kcp"]
+[ext_resource type="Script" path="res://src/progression/class_data.gd" id="2_2dk3a"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/kenney_tiny_dungeon.png" id="3_c8cs8"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="4_1011w"]
+[ext_resource type="Resource" path="res://data/items/training_sword.tres" id="5_q3ml5"]
+[ext_resource type="Resource" path="res://data/items/health_potion.tres" id="6_nd2va"]
+
+[sub_resource type="Resource" id="Resource_c63jo"]
+script = ExtResource("1_i8kcp")
+max_hp = 34
+max_mp = 5
+attack = 3
+defense = 4
+move_speed = 92.0
+crit_chance = 0.08
+crit_multiplier = 1.75
+
+[sub_resource type="Resource" id="Resource_clxre"]
+script = ExtResource("1_i8kcp")
+max_hp = 4
+defense = 1
+move_speed = 0.0
+crit_chance = 0.0
+crit_multiplier = 0.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_oip5p"]
+atlas = ExtResource("3_c8cs8")
+region = Rect2(0, 128, 16, 16)
+
+[resource]
+script = ExtResource("2_2dk3a")
+id = &"warrior"
+display_name = "Warrior"
+description = "Sturdy melee fighter. Hold attack for a spinning sweep."
+sprite = SubResource("AtlasTexture_oip5p")
+base_stats = SubResource("Resource_c63jo")
+growth = SubResource("Resource_clxre")
+allowed_weapon_types = Array[StringName]([&"sword", &"axe", &"hammer", &"dagger", &"shield"])
+starting_items = Array[ExtResource("4_1011w")]([ExtResource("5_q3ml5"), ExtResource("6_nd2va")])

@@ -14,4 +14,4 @@ display_name = "Mana Potion"
 icon = SubResource("AtlasTexture_cqxrg")
 stack_size = 10
 value = 5
-description = "Restores mana."
+description = "Restores mana (no spell uses it yet)."

@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tilesets/kenney_tiny_dungeon.png" id="1_gt7ao"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_g32cr"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x2prq"]
+atlas = ExtResource("1_gt7ao")
+region = Rect2(96, 144, 16, 16)
+
+[resource]
+script = ExtResource("2_g32cr")
+id = &"greater_potion"
+display_name = "Greater Potion"
+icon = SubResource("AtlasTexture_x2prq")
+rarity = 1
+stack_size = 10
+value = 15
+description = "Restores 35 HP."
+heal_amount = 35

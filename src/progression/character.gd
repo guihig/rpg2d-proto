@@ -1,0 +1,210 @@
+class_name Character
+extends RefCounted
+## The player's persistent character: class, level, skills, inventory, gear.
+## Pure data + rules (no nodes), so it is fully testable and serializable.
+## The Player scene reads it and applies stat_block() + modifiers().
+
+signal stats_changed
+signal leveled_up(level: int)
+signal skill_leveled(skill_id: StringName, level: int)
+
+const SKILLS: Array[StringName] = [&"melee", &"ranged", &"magic", &"defense"]
+const SKILL_NAMES: Dictionary[StringName, String] = {
+	&"melee": "Melee",
+	&"ranged": "Ranged",
+	&"magic": "Magic",
+	&"defense": "Defense",
+}
+## Stat bonus per skill level above 1: [stat, flat per level].
+const SKILL_BONUS: Dictionary[StringName, Array] = {
+	&"melee": [&"attack", 0.3],
+	&"ranged": [&"attack", 0.3],
+	&"magic": [&"magic", 0.3],
+	&"defense": [&"defense", 0.5],
+}
+const INVENTORY_SIZE: int = 24
+const SOURCE_EQUIPMENT: StringName = &"equipment"
+const SOURCE_SKILLS: StringName = &"skills"
+
+var class_data: ClassData
+var level: int = 1
+## XP into the current level.
+var xp: int = 0
+var skill_xp: Dictionary[StringName, int] = {}
+var inventory: Inventory = Inventory.new(INVENTORY_SIZE)
+var equipment: Dictionary[EquipmentData.Slot, ItemStack] = {}
+
+
+func _init(p_class: ClassData = null) -> void:
+	class_data = p_class
+	for skill: StringName in SKILLS:
+		skill_xp[skill] = 0
+
+
+## New character with the class's starting items equipped (or in the bag).
+static func create(p_class: ClassData) -> Character:
+	var character: Character = Character.new(p_class)
+	for item: ItemData in p_class.starting_items:
+		var stack: ItemStack = ItemStack.new(item, 1)
+		var equipment_item: EquipmentData = item as EquipmentData
+		if (
+			equipment_item != null
+			and p_class.can_use(item)
+			and not character.equipment.has(equipment_item.slot)
+		):
+			character.equipment[equipment_item.slot] = stack
+		else:
+			character.inventory.add_stack(stack)
+	return character
+
+
+# --- Levels -------------------------------------------------------------
+
+
+func xp_to_next() -> int:
+	return XpCurve.xp_to_next(level)
+
+
+## Adds XP and returns how many levels were gained.
+func add_xp(amount: int) -> int:
+	if amount <= 0 or level >= XpCurve.MAX_LEVEL:
+		return 0
+	xp += amount
+	var gained: int = 0
+	while level < XpCurve.MAX_LEVEL and xp >= xp_to_next():
+		xp -= xp_to_next()
+		level += 1
+		gained += 1
+		leveled_up.emit(level)
+	if level >= XpCurve.MAX_LEVEL:
+		xp = 0
+	if gained > 0:
+		stats_changed.emit()
+	return gained
+
+
+# --- Skills -------------------------------------------------------------
+
+
+func skill_level(skill: StringName) -> int:
+	return XpCurve.skill_level_for_xp(skill_xp.get(skill, 0))
+
+
+## Adds skill XP; returns the new level if it went up, else 0.
+func add_skill_xp(skill: StringName, amount: int) -> int:
+	if not skill_xp.has(skill) or amount <= 0:
+		return 0
+	var before: int = skill_level(skill)
+	skill_xp[skill] += amount
+	var after: int = skill_level(skill)
+	if after > before:
+		skill_leveled.emit(skill, after)
+		stats_changed.emit()
+		return after
+	return 0
+
+
+# --- Stats --------------------------------------------------------------
+
+
+func stat_block() -> StatBlock:
+	return class_data.stats_at_level(level)
+
+
+## Equipment + skill bonuses, as StatModifiers tagged by source.
+func modifiers() -> Array[StatModifier]:
+	var result: Array[StatModifier] = []
+	for stack: ItemStack in equipment.values():
+		result.append_array(stack.modifiers(SOURCE_EQUIPMENT))
+	for skill: StringName in SKILLS:
+		var bonus_levels: int = skill_level(skill) - 1
+		if bonus_levels > 0:
+			var bonus: Array = SKILL_BONUS[skill]
+			result.append(
+				StatModifier.create(bonus[0], bonus[1] * bonus_levels, 0.0, SOURCE_SKILLS)
+			)
+	return result
+
+
+# --- Equipment ----------------------------------------------------------
+
+
+func equipped(slot: EquipmentData.Slot) -> ItemStack:
+	return equipment.get(slot)
+
+
+func can_equip(stack: ItemStack) -> bool:
+	return stack != null and class_data.can_use(stack.item)
+
+
+## Equips the item in inventory slot `index`, swapping out what was there.
+func equip_from_inventory(index: int) -> bool:
+	var stack: ItemStack = inventory.slots[index]
+	if not can_equip(stack):
+		return false
+	var slot: EquipmentData.Slot = (stack.item as EquipmentData).slot
+	inventory.slots[index] = equipment.get(slot)  # swap (may be null)
+	equipment[slot] = stack
+	inventory.changed.emit()
+	stats_changed.emit()
+	return true
+
+
+## Moves the equipped item back to the bag. Fails if the bag is full.
+func unequip(slot: EquipmentData.Slot) -> bool:
+	var stack: ItemStack = equipment.get(slot)
+	if stack == null or inventory.free_slot() < 0:
+		return false
+	inventory.add_stack(stack)
+	equipment.erase(slot)
+	stats_changed.emit()
+	return true
+
+
+# --- Save data ----------------------------------------------------------
+
+
+func to_dict() -> Dictionary:
+	var gear: Dictionary = {}
+	for slot: EquipmentData.Slot in equipment:
+		gear[EquipmentData.Slot.find_key(slot)] = equipment[slot].to_dict()
+	var bag: Array = []
+	for stack: ItemStack in inventory.slots:
+		bag.append(stack.to_dict() if stack != null else null)
+	var skills: Dictionary = {}
+	for skill: StringName in skill_xp:
+		skills[String(skill)] = skill_xp[skill]
+	return {
+		"class_id": String(class_data.id),
+		"level": level,
+		"xp": xp,
+		"skills": skills,
+		"equipment": gear,
+		"inventory": bag,
+	}
+
+
+## `class_lookup` maps a class id to its ClassData (GameState provides it).
+static func from_dict(d: Dictionary, class_lookup: Callable) -> Character:
+	var p_class: ClassData = class_lookup.call(StringName(d.get("class_id", "")))
+	if p_class == null:
+		push_error("Character: unknown class '%s'" % d.get("class_id", ""))
+		return null
+	var character: Character = Character.new(p_class)
+	character.level = clampi(int(d.get("level", 1)), 1, XpCurve.MAX_LEVEL)
+	character.xp = maxi(0, int(d.get("xp", 0)))
+	var skills: Dictionary = d.get("skills", {})
+	for skill: StringName in SKILLS:
+		character.skill_xp[skill] = maxi(0, int(skills.get(String(skill), 0)))
+	var gear: Dictionary = d.get("equipment", {})
+	for slot_name: String in gear:
+		if not EquipmentData.Slot.has(slot_name):
+			continue
+		var stack: ItemStack = ItemStack.from_dict(gear[slot_name])
+		if stack != null:
+			character.equipment[EquipmentData.Slot[slot_name]] = stack
+	var bag: Array = d.get("inventory", [])
+	for i: int in mini(bag.size(), character.inventory.size()):
+		if bag[i] is Dictionary:
+			character.inventory.slots[i] = ItemStack.from_dict(bag[i])
+	return character

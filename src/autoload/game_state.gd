@@ -2,10 +2,23 @@ extends Node
 ## Run/character state that outlives scenes. Single source of randomness so runs,
 ## loot and tests are reproducible: always use GameState.rng, never randi()/randf().
 
+const CLASSES: Dictionary[StringName, String] = {
+	&"warrior": "res://data/classes/warrior.tres",
+	&"ranger": "res://data/classes/ranger.tres",
+	&"mage": "res://data/classes/mage.tres",
+}
+const DEFAULT_CLASS: StringName = &"warrior"
+
 var rng: RandomNumberGenerator = RandomNumberGenerator.new()
 var seed_value: int = 0
 var hardcore: bool = false
-var inventory: Inventory = Inventory.new(24)
+## The current character. Use ensure_character() when a scene needs one.
+var character: Character
+
+## Shortcut kept for systems that only care about the bag.
+var inventory: Inventory:
+	get:
+		return ensure_character().inventory
 
 
 func _ready() -> void:
@@ -18,3 +31,29 @@ func reseed(new_seed: int = 0) -> void:
 		new_seed if new_seed != 0 else int(Time.get_unix_time_from_system() * 1000.0) ^ randi()
 	)
 	rng.seed = seed_value
+
+
+func get_class_data(class_id: StringName) -> ClassData:
+	if not CLASSES.has(class_id):
+		return null
+	return load(CLASSES[class_id]) as ClassData
+
+
+func all_classes() -> Array[ClassData]:
+	var result: Array[ClassData] = []
+	for class_id: StringName in CLASSES:
+		result.append(get_class_data(class_id))
+	return result
+
+
+func new_character(class_id: StringName) -> Character:
+	character = Character.create(get_class_data(class_id))
+	return character
+
+
+## Returns the current character, creating a default one if there is none
+## (e.g. when a level scene is run directly from the editor or a test).
+func ensure_character() -> Character:
+	if character == null:
+		new_character(DEFAULT_CLASS)
+	return character

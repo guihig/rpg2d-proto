@@ -11,10 +11,18 @@ signal hit(hurtbox: Hurtbox, info: DamageInfo)
 @export var power: float = 1.0
 @export var damage_type: StringName = &"physical"
 @export var knockback_force: float = 120.0
-## Optional: adds the attacker's attack stat and crits.
+## Optional: adds the attacker's `attack_stat` and crits.
 @export var stats: StatsComponent
+## Which stat scales the damage (&"attack" or &"magic").
+@export var attack_stat: StringName = &"attack"
+## Skill credited with the hit (for skill XP), e.g. &"melee".
+@export var skill: StringName = &""
 ## If true, each hurtbox is hit at most once until reset_hits().
 @export var hit_once_per_target: bool = true
+
+## Who gets credit for hits (defaults to the scene owner). Projectiles set it
+## to the shooter.
+var source_node: Node
 
 var _already_hit: Array[Hurtbox] = []
 
@@ -38,7 +46,7 @@ func deactivate() -> void:
 
 
 func build_damage_info(target_position: Vector2, rng: RandomNumberGenerator) -> DamageInfo:
-	var attack: float = stats.get_stat(&"attack") if stats else 0.0
+	var attack: float = stats.get_stat(attack_stat) if stats else 0.0
 	var crit_chance: float = stats.get_stat(&"crit_chance") if stats else 0.0
 	var crit_mult: float = stats.get_stat(&"crit_multiplier") if stats else 1.0
 	var rolled: Dictionary = DamageCalc.roll_outgoing(
@@ -46,7 +54,11 @@ func build_damage_info(target_position: Vector2, rng: RandomNumberGenerator) -> 
 	)
 	var info: DamageInfo = DamageInfo.create(rolled.amount, team, damage_type)
 	info.is_crit = rolled.is_crit
-	info.source = owner if owner else self
+	info.skill = skill
+	if source_node != null:
+		info.source = source_node
+	else:
+		info.source = owner if owner else self
 	info.knockback = (target_position - global_position).normalized() * knockback_force
 	return info
 

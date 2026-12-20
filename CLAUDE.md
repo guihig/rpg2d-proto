@@ -65,15 +65,19 @@ tools/             editor scripts and import helpers
 - Regenerate input map: `godot --headless -s tools/setup_input_map.gd` (edit ACTIONS there, not by hand)
 - Rebuild tileset + test room map: `godot --headless -s tools/build_test_room.gd` (overwrites `src/world/test_room_map.tscn`)
 - Regenerate placeholder content: `godot --headless -s tools/build_content.gd` (OVERWRITES `data/`; normally edit the .tres instead)
-- Bot smoke test: `godot --headless --path . -s tools/autoplay.gd -- 15` (prints kills/hits/items)
-- Record gameplay: `xvfb-run -a godot --path . --rendering-driver opengl3 -s tools/autoplay.gd --write-movie .tmp/rec/frame.png --fixed-fps 30 -- 20` (`.tmp/` is gitignored)
+- Bot smoke test: `godot --headless --path . -s tools/autoplay.gd -- 15 [warrior|ranger|mage]` (prints kills/hits/items/level/skills; saves to `user://autoplay_saves/`)
+- Record gameplay: `xvfb-run -a godot --path . --rendering-driver opengl3 -s tools/autoplay.gd --write-movie .tmp/rec/frame.png --fixed-fps 30 -- 20 mage` (`.tmp/` is gitignored)
+- Play from the title screen: `godot --path .` (main scene `src/ui/title/title_screen.tscn`); the test room can still be run directly (it creates a default Warrior)
 - Run tests: `godot --headless -s addons/gut/gut_cmdln.gd -gdir=res://tests -gexit`
 - Editor setup: Neovim with the GDScript LSP (Godot editor open, port 6005)
 
 ## Next steps
-Milestones 0–1 are done (playable combat sandbox in `src/world/test_room.tscn`).
-See `docs/ROADMAP.md` → **Milestone 2** (RPG systems):
-1. `ClassData` resource (Warrior/Ranger/Mage) wrapping StatBlock + growth + allowed weapons; character XP/levels driven by `EventBus.enemy_killed`.
-2. Skill XP by use (weapon skills), RuneScape-style curve, with tests.
-3. `EquipmentData` (slots, base stats, affix pool) → `StatModifier`s on equip; inventory UI panel.
-4. Save/load: versioned JSON via `SaveManager` autoload (ids, not resources).
+Milestones 0–2 are done: title → class select → combat sandbox with leveling, skills, gear with affixes, inventory screen and saves.
+See `docs/ROADMAP.md` → **Milestone 3** (vertical slice). Suggested order:
+1. Hub town scene (NPC interaction via the `interact` action, shop using `ItemData.value`, stash).
+2. Dungeon scene flow through `SceneRouter` (hub ↔ dungeon), rooms + exits, enemies per room.
+3. One multi-phase boss built from `BulletPattern`s.
+4. Echo system (1 Echo) + 1 talent branch per class; spend `max_mp`.
+5. Hardcore toggle (`GameState.hardcore`: delete save on death), audio pass, original art.
+
+Data notes: `Character` (src/progression/) is pure data (class, level, skills, bag, gear) and is what gets saved; `Player` applies it to its components (`refresh_stats`). Content lives in `data/` (generated once by `tools/build_content.gd`, then edited as .tres). Items are found by id through `ItemDB` (scans `data/items/`).

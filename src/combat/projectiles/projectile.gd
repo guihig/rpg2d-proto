@@ -11,6 +11,7 @@ var pool: ProjectilePool
 var color: Color = Color("ff4f6d")
 
 var _life: float = 0.0
+var _pierce_left: int = 0
 
 
 func _ready() -> void:
@@ -35,11 +36,31 @@ func launch(
 	collision_mask = hurtbox_mask | WORLD_MASK
 	color = Color("ff4f6d") if p_team == &"enemy" else Color("6fe3ff")
 	_life = lifetime
+	_pierce_left = 0
+	source_node = null
+	stats = null
+	attack_stat = &"attack"
+	skill = &""
 	active = true
 	visible = true
 	set_physics_process(true)
 	activate()
 	queue_redraw()
+
+
+## Who fired it and how it scales. Call right after launch().
+func configure_source(
+	p_source: Node,
+	p_stats: StatsComponent,
+	p_attack_stat: StringName,
+	p_skill: StringName,
+	p_pierce: int
+) -> void:
+	source_node = p_source
+	stats = p_stats
+	attack_stat = p_attack_stat
+	skill = p_skill
+	_pierce_left = p_pierce
 
 
 ## Returns the projectile to the pool. Safe to call more than once.
@@ -57,6 +78,8 @@ func park() -> void:
 	visible = false
 	velocity = Vector2.ZERO
 	set_physics_process(false)
+	stats = null
+	source_node = null
 	deactivate()
 
 
@@ -72,6 +95,9 @@ func _on_body_entered(_body: Node2D) -> void:
 
 
 func _on_hit(_hurtbox: Hurtbox, _info: DamageInfo) -> void:
+	if _pierce_left > 0:
+		_pierce_left -= 1
+		return
 	recycle()
 
 

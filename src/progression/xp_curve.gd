@@ -1,0 +1,39 @@
+class_name XpCurve
+extends RefCounted
+## Experience curves. All pure/static so they are easy to test and tune.
+
+const MAX_LEVEL: int = 30
+const MAX_SKILL_LEVEL: int = 50
+
+static var _skill_table: PackedInt32Array = []
+
+
+## XP needed to go from `level` to `level + 1` (character levels).
+static func xp_to_next(level: int) -> int:
+	return roundi(15.0 * pow(level, 1.6))
+
+
+## Total XP for skill `level`, RuneScape-style (level 2 = 83 XP, ~+10%/level).
+static func skill_xp_for_level(level: int) -> int:
+	if _skill_table.is_empty():
+		_build_skill_table()
+	return _skill_table[clampi(level, 1, MAX_SKILL_LEVEL)]
+
+
+static func skill_level_for_xp(xp: int) -> int:
+	if _skill_table.is_empty():
+		_build_skill_table()
+	var level: int = 1
+	while level < MAX_SKILL_LEVEL and xp >= _skill_table[level + 1]:
+		level += 1
+	return level
+
+
+static func _build_skill_table() -> void:
+	_skill_table.resize(MAX_SKILL_LEVEL + 1)
+	_skill_table[0] = 0
+	_skill_table[1] = 0
+	var points: float = 0.0
+	for level: int in range(1, MAX_SKILL_LEVEL):
+		points += floorf(level + 300.0 * pow(2.0, level / 7.0))
+		_skill_table[level + 1] = floori(points / 4.0)

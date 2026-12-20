@@ -75,7 +75,8 @@ func face(direction: Vector2) -> void:
 		sprite.flip_h = direction.x < 0.0
 
 
-func _on_hurt(_info: DamageInfo) -> void:
+func _on_hurt(info: DamageInfo) -> void:
+	EventBus.enemy_damaged.emit(info)
 	if not health.is_dead():
 		state_machine.transition_to(&"Hurt")
 

@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_7n3fh"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/kenney_tiny_dungeon.png" id="2_ccf7u"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_kcyeq"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_r0gyw"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4054i"]
+atlas = ExtResource("2_ccf7u")
+region = Rect2(176, 160, 16, 16)
+
+[sub_resource type="Resource" id="Resource_b5imn"]
+script = ExtResource("3_kcyeq")
+stat = &"attack"
+flat = 4.0
+
+[sub_resource type="Resource" id="Resource_dwcmn"]
+script = ExtResource("3_kcyeq")
+stat = &"crit_chance"
+flat = 0.05
+
+[resource]
+script = ExtResource("4_r0gyw")
+weapon_type = &"spear"
+modifiers = Array[ExtResource("3_kcyeq")]([SubResource("Resource_b5imn"), SubResource("Resource_dwcmn")])
+affix_pool = ExtResource("1_7n3fh")
+id = &"war_pike"
+display_name = "War Pike"
+icon = SubResource("AtlasTexture_4054i")
+rarity = 2
+value = 60
+description = "Long reach, longer memory."

@@ -1,15 +1,23 @@
 class_name Player
 extends CharacterBody2D
 ## Player actor. Behavior lives in the StateMachine's states; this script holds
-## shared helpers (input, facing, cooldowns) and wires components together.
+## shared helpers (input, facing, cooldowns), applies the Character (class,
+## level, gear, skills) to the components, and awards XP.
 
 const GROUP: StringName = &"player"
-## Hold attack this long for a charged (spin) attack.
+## Hold attack this long for a charged attack.
 const CHARGE_TIME: float = 0.55
 const DODGE_COOLDOWN: float = 0.35
 const CHARGE_COLOR: Color = Color(1.0, 0.85, 0.35)
+## Skill XP per point of damage dealt / taken.
+const SKILL_XP_PER_DAMAGE: int = 4
+const DEFENSE_XP_PER_DAMAGE: int = 3
+const MOD_SOURCES: Array[StringName] = [Character.SOURCE_EQUIPMENT, Character.SOURCE_SKILLS]
 
 var facing: Vector2 = Vector2.DOWN
+## True when the last attack was started with the mouse (then aim follows it).
+var aim_with_mouse: bool = false
+var character: Character
 var _dodge_cooldown_left: float = 0.0
 
 @onready var stats: StatsComponent = $Stats
@@ -22,6 +30,7 @@ var _dodge_cooldown_left: float = 0.0
 @onready var weapon_sprite: Sprite2D = $WeaponPivot/WeaponSprite
 @onready var slash_hitbox: Hitbox = $WeaponPivot/SlashHitbox
 @onready var spin_hitbox: Hitbox = $SpinHitbox
+@onready var emitter: PatternEmitter = $Emitter
 @onready var state_machine: StateMachine = $StateMachine
 @onready var camera: Camera2D = $Camera
 
@@ -31,6 +40,15 @@ func _ready() -> void:
 	health.died.connect(_on_died)
 	hurtbox.hurt.connect(_on_hurt)
 	weapon_sprite.visible = false
+
+	character = GameState.ensure_character()
+	_apply_class()
+	character.stats_changed.connect(refresh_stats)
+	character.leveled_up.connect(_on_leveled_up)
+	character.skill_leveled.connect(_on_skill_leveled)
+	EventBus.enemy_killed.connect(_on_enemy_killed)
+	EventBus.enemy_damaged.connect(_on_enemy_damaged)
+	health.heal(health.max_health)
 
 
 func _process(_delta: float) -> void:
@@ -44,6 +62,37 @@ func _process(_delta: float) -> void:
 func _physics_process(delta: float) -> void:
 	if _dodge_cooldown_left > 0.0:
 		_dodge_cooldown_left -= delta
+
+
+# --- Class / stats ------------------------------------------------------
+
+
+func is_ranged() -> bool:
+	return character.class_data.attack_style == ClassData.AttackStyle.RANGED
+
+
+func _apply_class() -> void:
+	var class_data: ClassData = character.class_data
+	if class_data.sprite != null:
+		sprite.texture = class_data.sprite
+	for hitbox: Hitbox in [slash_hitbox, spin_hitbox]:
+		hitbox.attack_stat = class_data.attack_stat
+		hitbox.skill = class_data.main_skill
+	emitter.stats = stats
+	emitter.attack_stat = class_data.attack_stat
+	emitter.skill = class_data.main_skill
+	refresh_stats()
+
+
+## Re-applies level, gear and skill bonuses to the StatsComponent.
+func refresh_stats() -> void:
+	stats.set_base(character.stat_block())
+	stats.replace_modifiers(MOD_SOURCES, character.modifiers())
+	var weapon: ItemStack = character.equipped(EquipmentData.Slot.WEAPON)
+	weapon_sprite.texture = weapon.item.icon if weapon != null else null
+
+
+# --- Input helpers ------------------------------------------------------
 
 
 func get_input_vector() -> Vector2:
@@ -70,15 +119,19 @@ func start_dodge_cooldown() -> void:
 	_dodge_cooldown_left = DODGE_COOLDOWN
 
 
-## Shared by Idle and Move: start attacks/dodges. Returns true if it transitioned.
+## Shared by Idle and Move: attacks, dodges, potions. True if handled.
 func handle_action_input(state: State, event: InputEvent) -> bool:
 	if event.is_action_pressed(&"attack"):
-		if event is InputEventMouseButton:
+		aim_with_mouse = event is InputEventMouseButton
+		if aim_with_mouse:
 			face_mouse()
 		state.transition_to(&"Charge")
 		return true
 	if event.is_action_pressed(&"dodge") and can_dodge():
 		state.transition_to(&"Dodge")
+		return true
+	if event.is_action_pressed(&"quick_potion"):
+		drink_potion()
 		return true
 	return false
 
@@ -87,8 +140,75 @@ func set_charge_glow(amount: float) -> void:
 	sprite.modulate = Color.WHITE.lerp(CHARGE_COLOR, clampf(amount, 0.0, 1.0))
 
 
+# --- Items --------------------------------------------------------------
+
+
+## Uses the usable item in inventory slot `index`. True if consumed.
+func use_item(index: int) -> bool:
+	var stack: ItemStack = character.inventory.slots[index]
+	if stack == null or not stack.item.is_usable() or health.is_dead():
+		return false
+	if stack.item.heal_amount > 0 and health.current >= health.max_health:
+		Fx.float_text(get_parent(), global_position, "HP full", Color(0.8, 0.8, 0.8))
+		return false
+	var healed: int = health.heal(stack.item.heal_amount)
+	character.inventory.take(index, 1)
+	Fx.float_text(get_parent(), global_position, "+%d" % healed, Color("6ee06e"))
+	return true
+
+
+## Drinks the first healing item in the bag.
+func drink_potion() -> bool:
+	for i: int in character.inventory.size():
+		var stack: ItemStack = character.inventory.slots[i]
+		if stack != null and stack.item.heal_amount > 0:
+			return use_item(i)
+	Fx.float_text(get_parent(), global_position, "No potions", Color(0.8, 0.8, 0.8))
+	return false
+
+
+# --- XP -----------------------------------------------------------------
+
+
+func _on_enemy_killed(enemy: Node, _position: Vector2) -> void:
+	var killed: Enemy = enemy as Enemy
+	if killed == null or killed.data == null or health.is_dead():
+		return
+	EventBus.xp_gained.emit(killed.data.xp)
+	character.add_xp(killed.data.xp)
+
+
+func _on_enemy_damaged(info: DamageInfo) -> void:
+	if info.source != self or info.skill == &"":
+		return
+	var amount: int = info.amount * SKILL_XP_PER_DAMAGE
+	EventBus.skill_xp_gained.emit(info.skill, amount)
+	character.add_skill_xp(info.skill, amount)
+
+
+func _on_leveled_up(level: int) -> void:
+	health.heal(health.max_health)
+	Fx.float_text(
+		get_parent(), global_position + Vector2(0, -6), "LEVEL %d!" % level, Color("ffd23f")
+	)
+	Fx.shake(0.25)
+	EventBus.player_leveled.emit(level)
+	SaveManager.save_game()
+
+
+func _on_skill_leveled(skill: StringName, level: int) -> void:
+	var text: String = "%s %d" % [Character.SKILL_NAMES.get(skill, String(skill)), level]
+	Fx.float_text(get_parent(), global_position + Vector2(0, -6), text, Color("6fe3ff"))
+	EventBus.skill_leveled.emit(skill, level)
+	SaveManager.save_game()
+
+
+# --- Damage -------------------------------------------------------------
+
+
 func _on_hurt(info: DamageInfo) -> void:
 	EventBus.player_damaged.emit(info)
+	character.add_skill_xp(&"defense", info.amount * DEFENSE_XP_PER_DAMAGE)
 	if not health.is_dead():
 		state_machine.transition_to(&"Hurt")
 

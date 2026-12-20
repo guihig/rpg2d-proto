@@ -1,8 +1,9 @@
 extends SceneTree
 ## Bot that plays the test room through the real input actions, for smoke tests
 ## and recordings (it presses the same actions a player would).
-##   godot --path . -s tools/autoplay.gd -- [seconds]
-##   godot --path . -s tools/autoplay.gd --write-movie out.avi --fixed-fps 30 -- 15
+##   godot --path . -s tools/autoplay.gd -- [seconds] [warrior|ranger|mage]
+##   godot --path . -s tools/autoplay.gd --write-movie out.avi --fixed-fps 30 -- 15 mage
+## Saves go to user://autoplay_saves/ so a real save is never touched.
 ## Prints a summary at the end.
 ## NOTE: no game class names (Player, Enemy…) in this file. In -s mode this script
 ## compiles before the autoloads exist, and referencing classes that use them
@@ -20,12 +21,22 @@ var _charging: float = -1.0
 var _kills: int = 0
 var _hits_taken: int = 0
 var _dodges: int = 0
+var _potions: int = 0
+var _class_id: StringName = &"warrior"
+var _ranged: bool = false
+var _bag_shown: bool = false
 
 
 func _initialize() -> void:
 	var args: PackedStringArray = OS.get_cmdline_user_args()
 	if args.size() > 0:
 		_duration = float(args[0])
+	if args.size() > 1:
+		_class_id = StringName(args[1])
+	root.get_node(^"SaveManager").set(&"save_dir", "user://autoplay_saves/")
+	root.get_node(^"GameState").call(&"reseed", 4242)
+	var character: Object = root.get_node(^"GameState").call(&"new_character", _class_id)
+	_ranged = character.get(&"class_data").get(&"attack_style") == 1
 	change_scene_to_file(SCENE)
 	await process_frame
 	await process_frame
@@ -44,13 +55,31 @@ func _physics_process(delta: float) -> bool:
 	if player == null or _is_dead(player):
 		_release_all()
 		return false
+	if _show_bag():
+		return false
 	_drive(player, delta)
 	return false
+
+
+## Opens the inventory for the last 3 seconds (so recordings show it).
+func _show_bag() -> bool:
+	if _time < _duration - 3.0:
+		return false
+	if not _bag_shown:
+		_bag_shown = true
+		_release_all()
+		_tap(&"inventory")
+	return true
 
 
 func _drive(player: Node2D, delta: float) -> void:
 	_attack_timer -= delta
 	_spin_timer -= delta
+
+	var health: Object = player.get(&"health")
+	if health.get(&"current") < health.get(&"max_health") * 0.4 and _attack_timer <= 0.0:
+		if player.call(&"drink_potion"):
+			_potions += 1
 
 	# Dodge away from the closest enemy bullet if one is about to hit.
 	var bullet: Node2D = _closest_bullet(player)
@@ -77,6 +106,9 @@ func _drive(player: Node2D, delta: float) -> void:
 			_spin_timer = SPIN_EVERY
 		return
 
+	if _ranged:
+		_drive_ranged(to_enemy, distance)
+		return
 	if distance > 18.0:
 		_set_move(to_enemy)
 	else:
@@ -87,6 +119,22 @@ func _drive(player: Node2D, delta: float) -> void:
 		elif _attack_timer <= 0.0:
 			_tap(&"attack")
 			_attack_timer = 0.32
+
+
+## Keeps 50-100 px away, facing the enemy, shooting (charged every few seconds).
+func _drive_ranged(to_enemy: Vector2, distance: float) -> void:
+	if distance < 45.0:
+		_set_move(-to_enemy + to_enemy.orthogonal())
+		return
+	_set_move(to_enemy)
+	if distance > 110.0:
+		return
+	if _spin_timer <= 0.0:
+		Input.action_press(&"attack")
+		_charging = 0.0
+	elif _attack_timer <= 0.0:
+		_tap(&"attack")
+		_attack_timer = 0.3
 
 
 func _is_dead(actor: Node) -> bool:
@@ -154,15 +202,24 @@ func _finish() -> void:
 	var health: Object = player.get(&"health") if player else null
 	print(
 		(
-			"AUTOPLAY %.1fs kills=%d hits_taken=%d dodges=%d items=%d hp=%s"
+			"AUTOPLAY %s %.1fs kills=%d hits_taken=%d dodges=%d potions=%d items=%d hp=%s %s"
 			% [
+				_class_id,
 				_time,
 				_kills,
 				_hits_taken,
 				_dodges,
+				_potions,
 				root.get_node(^"GameState").inventory.used_slots(),
 				"%d/%d" % [health.get(&"current"), health.get(&"max_health")] if health else "-",
+				_progress(),
 			]
 		)
 	)
 	quit(0)
+
+
+func _progress() -> String:
+	var character: Object = root.get_node(^"GameState").get(&"character")
+	var skills: Dictionary = character.get(&"skill_xp")
+	return "level=%d xp=%d skills=%s" % [character.get(&"level"), character.get(&"xp"), skills]

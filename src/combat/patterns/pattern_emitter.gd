@@ -9,6 +9,11 @@ signal finished
 ## Physics layer bits of the hurtboxes this emitter's bullets can hit.
 ## Default 8 = layer 4 "player_hurtbox".
 @export_flags_2d_physics var hurtbox_mask: int = 8
+## Optional: shooter's stats; bullets then add `attack_stat` and can crit.
+@export var stats: StatsComponent
+@export var attack_stat: StringName = &"attack"
+## Skill credited with bullet hits (e.g. &"ranged", &"magic").
+@export var skill: StringName = &""
 
 var _pattern: BulletPattern
 var _aim: Vector2 = Vector2.RIGHT
@@ -52,7 +57,7 @@ func _emit_wave() -> void:
 		push_warning("PatternEmitter: no ProjectilePool in the scene")
 		return
 	for dir: Vector2 in _pattern.directions(_aim, _wave):
-		pool.spawn(
+		var projectile: Projectile = pool.spawn(
 			global_position,
 			dir * _pattern.speed,
 			team,
@@ -60,3 +65,5 @@ func _emit_wave() -> void:
 			hurtbox_mask,
 			_pattern.lifetime
 		)
+		if projectile != null:
+			projectile.configure_source(owner, stats, attack_stat, skill, _pattern.pierce)

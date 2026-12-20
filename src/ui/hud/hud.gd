@@ -1,18 +1,14 @@
 extends Control
-## Placeholder HUD drawn in code: HP bar, first inventory slots, controls hint.
+## Placeholder HUD drawn in code: HP + XP bars, level, potions, quick bag view.
 ## Polls the player each frame (cheap) instead of wiring many signals for now.
 
 const SCREEN_W: int = 480
 const SLOTS_SHOWN: int = 8
 const SLOT: int = 18
-const FONT_SIZE: int = 8
-const HINT: String = "WASD move  ·  J / click attack (hold = spin)  ·  Space dodge"
-
-var _font: Font
+const HINT: String = "WASD move · J/click attack (hold = charged) · Space dodge · Q potion · I bag"
 
 
 func _ready() -> void:
-	_font = ThemeDB.fallback_font
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	set_anchors_preset(Control.PRESET_FULL_RECT)
 
@@ -22,30 +18,45 @@ func _process(_delta: float) -> void:
 
 
 func _draw() -> void:
-	_draw_health()
-	_draw_inventory()
-	draw_string(
-		_font, Vector2(6, 264), HINT, HORIZONTAL_ALIGNMENT_LEFT, -1, FONT_SIZE, Color(1, 1, 1, 0.55)
-	)
-
-
-func _draw_health() -> void:
 	var player: Player = get_tree().get_first_node_in_group(Player.GROUP) as Player
-	if player == null:
-		return
+	if player != null:
+		_draw_status(player)
+	_draw_bag()
+	draw_rect(Rect2(0, 256, SCREEN_W, 14), Color(0.05, 0.03, 0.08, 0.5))
+	UiTheme.draw_text(self, Vector2(6, 266), HINT, Color(1, 1, 1, 0.7))
+
+
+func _draw_status(player: Player) -> void:
 	var health: HealthComponent = player.health
-	var ratio: float = float(health.current) / float(health.max_health)
-	var bar: Rect2 = Rect2(6, 6, 64, 6)
-	draw_rect(bar.grow(1), Color(0.08, 0.05, 0.1))
-	draw_rect(bar, Color(0.25, 0.1, 0.12))
-	draw_rect(Rect2(bar.position, Vector2(roundf(bar.size.x * ratio), bar.size.y)), Color("e0434b"))
-	var text: String = "%d/%d" % [health.current, health.max_health]
-	draw_string(_font, Vector2(76, 12), text, HORIZONTAL_ALIGNMENT_LEFT, -1, FONT_SIZE, Color.WHITE)
+	var character: Character = player.character
+	draw_rect(Rect2(2, 2, 122, 33), Color(0.05, 0.03, 0.08, 0.6))
+	UiTheme.draw_bar(
+		self, Rect2(6, 6, 64, 6), float(health.current) / float(health.max_health), UiTheme.HP
+	)
+	UiTheme.draw_text(self, Vector2(76, 12), "%d/%d" % [health.current, health.max_health])
+	UiTheme.draw_bar(
+		self, Rect2(6, 15, 64, 3), float(character.xp) / float(character.xp_to_next()), UiTheme.XP
+	)
+	UiTheme.draw_text(
+		self,
+		Vector2(76, 21),
+		"Lv %d %s" % [character.level, character.class_data.display_name],
+		UiTheme.TEXT_DIM
+	)
+	var potions: int = 0
+	for stack: ItemStack in character.inventory.slots:
+		if stack != null and stack.item.heal_amount > 0:
+			potions += stack.count
+	UiTheme.draw_text(self, Vector2(6, 31), "Q potions: %d" % potions, UiTheme.TEXT_DIM)
 
 
-func _draw_inventory() -> void:
+func _draw_bag() -> void:
 	var inventory: Inventory = GameState.inventory
 	var origin: Vector2 = Vector2(SCREEN_W - 6 - SLOTS_SHOWN * SLOT, 4)
+	draw_rect(
+		Rect2(origin - Vector2(3, 2), Vector2(SLOTS_SHOWN * SLOT + 5, 33)),
+		Color(0.05, 0.03, 0.08, 0.6)
+	)
 	for i: int in mini(SLOTS_SHOWN, inventory.size()):
 		var cell: Rect2 = Rect2(origin + Vector2(i * SLOT, 0), Vector2(16, 16))
 		draw_rect(cell, Color(0.08, 0.05, 0.1, 0.7))
@@ -57,12 +68,14 @@ func _draw_inventory() -> void:
 		if stack.item.icon != null:
 			draw_texture(stack.item.icon, cell.position)
 		if stack.count > 1:
-			draw_string(
-				_font,
-				cell.position + Vector2(9, 22),
-				str(stack.count),
-				HORIZONTAL_ALIGNMENT_LEFT,
-				-1,
-				FONT_SIZE,
-				Color.WHITE
-			)
+			UiTheme.draw_text(self, cell.position + Vector2(9, 22), str(stack.count))
+	var used: int = inventory.used_slots()
+	UiTheme.draw_text(
+		self,
+		origin + Vector2(SLOTS_SHOWN * SLOT - 2, 28),
+		"bag %d/%d" % [used, inventory.size()],
+		UiTheme.TEXT_DIM,
+		UiTheme.FONT_SIZE,
+		HORIZONTAL_ALIGNMENT_RIGHT,
+		60.0
+	)

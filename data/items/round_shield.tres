@@ -1,17 +1,28 @@
-[gd_resource type="Resource" script_class="ItemData" format=3]
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
 
-[ext_resource type="Texture2D" path="res://assets/tilesets/kenney_tiny_dungeon.png" id="1_mrqqt"]
-[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_pdlxw"]
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_y2k3t"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/kenney_tiny_dungeon.png" id="2_j8jt4"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_twkkv"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_jvg7r"]
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_y2k3t"]
-atlas = ExtResource("1_mrqqt")
+[sub_resource type="AtlasTexture" id="AtlasTexture_g162y"]
+atlas = ExtResource("2_j8jt4")
 region = Rect2(96, 128, 16, 16)
 
+[sub_resource type="Resource" id="Resource_0c35h"]
+script = ExtResource("3_twkkv")
+stat = &"defense"
+flat = 4.0
+
 [resource]
-script = ExtResource("2_pdlxw")
+script = ExtResource("4_jvg7r")
+slot = 1
+weapon_type = &"shield"
+modifiers = Array[ExtResource("3_twkkv")]([SubResource("Resource_0c35h")])
+affix_pool = ExtResource("1_y2k3t")
 id = &"round_shield"
 display_name = "Round Shield"
-icon = SubResource("AtlasTexture_y2k3t")
+icon = SubResource("AtlasTexture_g162y")
 rarity = 1
-value = 15
+value = 20
 description = "Dented but sturdy."

@@ -2,9 +2,12 @@ class_name LootDropComponent
 extends Node
 ## Rolls `loot_table` when `health` dies and scatters ItemPickups around the
 ## owner, in the owner's parent (so they outlive the dying actor).
+## Equipment gets its affixes rolled here, and most gear the current class can't
+## use is swapped for gear it can (GDD: ~70% of drops suit your class).
 
 const PICKUP_SCENE: PackedScene = preload("res://src/items/pickup/item_pickup.tscn")
 const SCATTER: float = 10.0
+const CLASS_BIAS: float = 0.7
 
 @export var health: HealthComponent
 @export var loot_table: LootTable
@@ -23,10 +26,32 @@ func _on_died() -> void:
 		return
 	var rng: RandomNumberGenerator = GameState.rng
 	for stack: ItemStack in loot_table.roll(rng):
+		stack = _bias_to_class(stack, rng)
+		stack.roll_affixes(rng)
 		var pickup: ItemPickup = PICKUP_SCENE.instantiate()
-		pickup.item = stack.item
-		pickup.count = stack.count
+		pickup.stack = stack
 		var offset: Vector2 = Vector2.from_angle(randf() * TAU) * randf_range(4.0, SCATTER)
 		pickup.position = actor.position + offset
 		# Deferred: we may be inside a physics callback.
 		actor.get_parent().add_child.call_deferred(pickup)
+
+
+## Swaps unusable equipment for usable equipment of the same rarity (or any
+## usable equipment if none matches), with probability CLASS_BIAS.
+func _bias_to_class(stack: ItemStack, rng: RandomNumberGenerator) -> ItemStack:
+	var class_data: ClassData = GameState.ensure_character().class_data
+	if not stack.item is EquipmentData or class_data.can_use(stack.item):
+		return stack
+	if rng.randf() >= CLASS_BIAS:
+		return stack
+	var same_rarity: Array[ItemData] = []
+	var any: Array[ItemData] = []
+	for item: ItemData in ItemDB.all_items():
+		if class_data.can_use(item):
+			any.append(item)
+			if item.rarity == stack.item.rarity:
+				same_rarity.append(item)
+	var pool: Array[ItemData] = same_rarity if not same_rarity.is_empty() else any
+	if pool.is_empty():
+		return stack
+	return ItemStack.new(pool[rng.randi_range(0, pool.size() - 1)], 1)

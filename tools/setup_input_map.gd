@@ -36,7 +36,11 @@ const ACTIONS: Dictionary = {
 	"attack": [["key", KEY_J], ["mouse", MOUSE_BUTTON_LEFT], ["joy", JOY_BUTTON_X]],
 	"dodge": [["key", KEY_SPACE], ["key", KEY_K], ["joy", JOY_BUTTON_B]],
 	"interact": [["key", KEY_E], ["joy", JOY_BUTTON_A]],
-	"skill_1": [["key", KEY_1], ["joy", JOY_BUTTON_Y]],
+	"quick_potion": [["key", KEY_Q], ["joy", JOY_BUTTON_Y]],
+	"inventory": [["key", KEY_I], ["key", KEY_TAB], ["joy", JOY_BUTTON_BACK]],
+	# In the inventory screen: drop the selected item.
+	"drop_item": [["key", KEY_X], ["key", KEY_DELETE]],
+	"skill_1": [["key", KEY_1]],
 	"skill_2": [["key", KEY_2], ["joy", JOY_BUTTON_LEFT_SHOULDER]],
 	"skill_3": [["key", KEY_3], ["joy", JOY_BUTTON_RIGHT_SHOULDER]],
 	"pause": [["key", KEY_ESCAPE], ["joy", JOY_BUTTON_START]],

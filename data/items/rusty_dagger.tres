@@ -1,16 +1,31 @@
-[gd_resource type="Resource" script_class="ItemData" format=3]
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
 
-[ext_resource type="Texture2D" path="res://assets/tilesets/kenney_tiny_dungeon.png" id="1_ne7ni"]
-[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_mx054"]
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_vhjy5"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/kenney_tiny_dungeon.png" id="2_wlaxj"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_a6a4d"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_uv52h"]
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_vhjy5"]
-atlas = ExtResource("1_ne7ni")
+[sub_resource type="AtlasTexture" id="AtlasTexture_kdtdc"]
+atlas = ExtResource("2_wlaxj")
 region = Rect2(112, 128, 16, 16)
 
+[sub_resource type="Resource" id="Resource_gjtbo"]
+script = ExtResource("3_a6a4d")
+stat = &"attack"
+flat = 1.0
+
+[sub_resource type="Resource" id="Resource_87w6x"]
+script = ExtResource("3_a6a4d")
+stat = &"crit_chance"
+flat = 0.05
+
 [resource]
-script = ExtResource("2_mx054")
+script = ExtResource("4_uv52h")
+weapon_type = &"dagger"
+modifiers = Array[ExtResource("3_a6a4d")]([SubResource("Resource_gjtbo"), SubResource("Resource_87w6x")])
+affix_pool = ExtResource("1_vhjy5")
 id = &"rusty_dagger"
 display_name = "Rusty Dagger"
-icon = SubResource("AtlasTexture_vhjy5")
-value = 3
+icon = SubResource("AtlasTexture_kdtdc")
+value = 5
 description = "Better than nothing."

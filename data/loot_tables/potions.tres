@@ -2,23 +2,24 @@
 
 [ext_resource type="Script" path="res://src/items/loot_entry.gd" id="1_8wuaj"]
 [ext_resource type="Resource" path="res://data/items/health_potion.tres" id="2_jkfar"]
-[ext_resource type="Resource" path="res://data/items/mana_potion.tres" id="3_b4kh7"]
-[ext_resource type="Resource" path="res://data/items/antidote.tres" id="4_b6wi1"]
+[ext_resource type="Resource" path="res://data/items/greater_potion.tres" id="3_b4kh7"]
+[ext_resource type="Resource" path="res://data/items/mana_potion.tres" id="4_b6wi1"]
 [ext_resource type="Script" path="res://src/items/loot_table.gd" id="5_m8sha"]
 
 [sub_resource type="Resource" id="Resource_pbhbg"]
 script = ExtResource("1_8wuaj")
 item = ExtResource("2_jkfar")
-weight = 6
+weight = 7
 
 [sub_resource type="Resource" id="Resource_4d4ry"]
 script = ExtResource("1_8wuaj")
 item = ExtResource("3_b4kh7")
-weight = 3
+weight = 2
 
 [sub_resource type="Resource" id="Resource_hh2cb"]
 script = ExtResource("1_8wuaj")
 item = ExtResource("4_b6wi1")
+weight = 2
 
 [resource]
 script = ExtResource("5_m8sha")

@@ -3,7 +3,6 @@
 [ext_resource type="Script" path="res://src/entities/player/player.gd" id="1_player"]
 [ext_resource type="Texture2D" path="res://assets/tilesets/kenney_tiny_dungeon.png" id="2_sheet"]
 [ext_resource type="Script" path="res://src/core/components/stats_component.gd" id="3_stats"]
-[ext_resource type="Resource" path="res://data/classes/warrior_stats.tres" id="4_warrior"]
 [ext_resource type="Script" path="res://src/core/components/health_component.gd" id="5_health"]
 [ext_resource type="Script" path="res://src/core/components/velocity_component.gd" id="6_velocity"]
 [ext_resource type="Script" path="res://src/core/components/knockback_component.gd" id="7_knockback"]
@@ -19,6 +18,7 @@
 [ext_resource type="Script" path="res://src/entities/player/states/hurt.gd" id="17_hurt"]
 [ext_resource type="Script" path="res://src/entities/player/states/dead.gd" id="18_dead"]
 [ext_resource type="Script" path="res://src/core/fx/shake_camera.gd" id="19_camera"]
+[ext_resource type="Script" path="res://src/combat/patterns/pattern_emitter.gd" id="20_emitter"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_body"]
 atlas = ExtResource("2_sheet")
@@ -55,7 +55,6 @@ shape = SubResource("CircleShape2D_body")
 
 [node name="Stats" type="Node" parent="."]
 script = ExtResource("3_stats")
-base = ExtResource("4_warrior")
 
 [node name="Health" type="Node" parent="." node_paths=PackedStringArray("stats")]
 script = ExtResource("5_health")
@@ -102,6 +101,7 @@ monitorable = false
 script = ExtResource("9_hitbox")
 base_damage = 2
 knockback_force = 140.0
+skill = &"melee"
 stats = NodePath("../../Stats")
 
 [node name="Shape" type="CollisionShape2D" parent="WeaponPivot/SlashHitbox"]
@@ -117,11 +117,18 @@ script = ExtResource("9_hitbox")
 base_damage = 2
 power = 2.5
 knockback_force = 220.0
+skill = &"melee"
 stats = NodePath("../Stats")
 
 [node name="Shape" type="CollisionShape2D" parent="SpinHitbox"]
 position = Vector2(0, 2)
 shape = SubResource("CircleShape2D_spin")
+
+[node name="Emitter" type="Node2D" parent="."]
+position = Vector2(0, 2)
+script = ExtResource("20_emitter")
+team = &"player"
+hurtbox_mask = 16
 
 [node name="HitFeedback" type="Node" parent="." node_paths=PackedStringArray("hurtbox", "sprite")]
 script = ExtResource("10_feedback")

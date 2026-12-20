@@ -43,7 +43,9 @@ func test_duration() -> void:
 
 
 func test_data_patterns_load() -> void:
-	for path: String in ["res://data/patterns/wisp_spread.tres", "res://data/patterns/wisp_ring.tres"]:
+	for path: String in [
+		"res://data/patterns/wisp_spread.tres", "res://data/patterns/wisp_ring.tres"
+	]:
 		var pattern: BulletPattern = load(path)
 		assert_not_null(pattern, path)
 		assert_gt(pattern.directions(Vector2.RIGHT).size(), 0, path)

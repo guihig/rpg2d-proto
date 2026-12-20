@@ -6,12 +6,16 @@ extends Node
 
 # Combat
 signal enemy_killed(enemy: Node, position: Vector2)
+## Any enemy took damage (info.source tells who dealt it; used for skill XP).
+signal enemy_damaged(info: DamageInfo)
 signal player_damaged(info: DamageInfo)
 signal player_died
 
 # Progression
 signal player_leveled(level: int)
 signal skill_xp_gained(skill_id: StringName, amount: int)
+signal skill_leveled(skill_id: StringName, level: int)
+signal xp_gained(amount: int)
 
 # Items & quests
 signal item_picked_up(item: Resource)

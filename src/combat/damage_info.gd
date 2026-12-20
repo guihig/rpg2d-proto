@@ -8,6 +8,8 @@ var is_crit: bool = false
 var knockback: Vector2 = Vector2.ZERO
 var team: StringName = &""
 var source: Node
+## Skill that earns XP from this hit (&"melee", &"ranged", &"magic", or &"").
+var skill: StringName = &""
 
 
 static func create(

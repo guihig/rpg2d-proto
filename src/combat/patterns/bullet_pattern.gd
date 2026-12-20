@@ -11,6 +11,8 @@ extends Resource
 @export var wave_delay: float = 0.2
 @export var rotation_per_wave_degrees: float = 0.0
 @export var lifetime: float = 3.0
+## Extra targets each bullet passes through (0 = stops at the first hit).
+@export_range(0, 10) var pierce: int = 0
 ## Telegraph time before the first wave (enemy flashes so players can react).
 @export var windup: float = 0.35
 

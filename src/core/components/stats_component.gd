@@ -32,6 +32,19 @@ func remove_modifier(mod: StatModifier) -> void:
 		stats_changed.emit()
 
 
+## Replaces the base block (emits stats_changed).
+func set_base(block: StatBlock) -> void:
+	base = block
+	stats_changed.emit()
+
+
+## Swaps every modifier from `sources` for `mods` with a single stats_changed.
+func replace_modifiers(sources: Array[StringName], mods: Array[StatModifier]) -> void:
+	_modifiers = _modifiers.filter(func(m: StatModifier) -> bool: return m.source not in sources)
+	_modifiers.append_array(mods)
+	stats_changed.emit()
+
+
 func remove_modifiers_from(source: StringName) -> void:
 	var before: int = _modifiers.size()
 	_modifiers = _modifiers.filter(func(m: StatModifier) -> bool: return m.source != source)

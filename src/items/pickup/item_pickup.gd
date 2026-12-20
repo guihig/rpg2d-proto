@@ -1,25 +1,31 @@
 class_name ItemPickup
 extends Area2D
-## An item lying on the ground. Hops out on spawn, glows in its rarity color,
-## drifts toward a nearby player, and goes into GameState.inventory on touch.
+## An ItemStack lying on the ground. Hops out on spawn, glows in its rarity
+## color, drifts toward a nearby player, and goes into the bag on touch.
+## Dropped-by-player pickups use a longer delay and no magnet.
 
-const PICKUP_DELAY: float = 0.35
 const MAGNET_RANGE: float = 28.0
 const MAGNET_SPEED: float = 140.0
 
-@export var item: ItemData
-@export var count: int = 1
+var stack: ItemStack
+var pickup_delay: float = 0.35
+var magnet: bool = true
 
 var _time: float = 0.0
 
 @onready var sprite: Sprite2D = $Sprite
 
 
+## Convenience for spawning plain items from code/tests.
+static func make(item: ItemData, count: int = 1) -> ItemStack:
+	return ItemStack.new(item, count)
+
+
 func _ready() -> void:
 	monitoring = false
 	body_entered.connect(_on_body_entered)
-	if item != null:
-		sprite.texture = item.icon
+	if stack != null:
+		sprite.texture = stack.item.icon
 	# Hop out of the corpse.
 	sprite.position.y = 0.0
 	var tween: Tween = create_tween()
@@ -31,12 +37,12 @@ func _ready() -> void:
 
 func _physics_process(delta: float) -> void:
 	_time += delta
-	if _time >= PICKUP_DELAY and not monitoring:
+	if _time >= pickup_delay and not monitoring:
 		monitoring = true
 	if _time > 0.4:
 		sprite.position.y = roundf(sin(_time * 4.0) * 1.0) - 1.0
 	queue_redraw()
-	if _time < PICKUP_DELAY:
+	if _time < pickup_delay or not magnet:
 		return
 	var player: Player = get_tree().get_first_node_in_group(Player.GROUP) as Player
 	if player != null and not player.health.is_dead():
@@ -48,24 +54,29 @@ func _physics_process(delta: float) -> void:
 
 
 func _on_body_entered(body: Node2D) -> void:
-	if not body is Player or item == null:
+	if not body is Player or stack == null:
 		return
-	var left: int = GameState.inventory.add(item, count)
-	var taken: int = count - left
+	var before: int = stack.count
+	var left: int = GameState.inventory.add_stack(stack)
+	var taken: int = before - left
 	if taken <= 0:
-		return  # Inventory full: stay on the ground.
-	EventBus.item_picked_up.emit(item)
-	var label: String = item.display_name if taken == 1 else "%s x%d" % [item.display_name, taken]
-	Fx.float_text(get_parent(), global_position, label, item.get_rarity_color())
-	count = left
-	if count == 0:
+		Fx.float_text(get_parent(), global_position, "Bag full", Color(0.8, 0.8, 0.8))
+		return
+	EventBus.item_picked_up.emit(stack.item)
+	var label: String = stack.display_name()
+	if taken > 1:
+		label += " x%d" % taken
+	Fx.float_text(get_parent(), global_position, label, stack.item.get_rarity_color())
+	if left == 0:
 		queue_free()
+	else:
+		stack.count = left
 
 
 func _draw() -> void:
-	if item == null:
+	if stack == null:
 		return
-	var glow: Color = item.get_rarity_color()
+	var glow: Color = stack.item.get_rarity_color()
 	var pulse: float = 0.25 + 0.15 * sin(_time * 5.0)
 	draw_circle(Vector2(0, 6), 6.0, Color(glow, pulse))
 	draw_circle(Vector2(0, 6), 3.0, Color(glow, pulse + 0.2))

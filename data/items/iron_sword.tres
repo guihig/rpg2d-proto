@@ -1,17 +1,27 @@
-[gd_resource type="Resource" script_class="ItemData" format=3]
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
 
-[ext_resource type="Texture2D" path="res://assets/tilesets/kenney_tiny_dungeon.png" id="1_d3ohw"]
-[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_fe1x0"]
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_s3sab"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/kenney_tiny_dungeon.png" id="2_1adq7"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_qnia6"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_c48jb"]
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_s3sab"]
-atlas = ExtResource("1_d3ohw")
+[sub_resource type="AtlasTexture" id="AtlasTexture_7md4l"]
+atlas = ExtResource("2_1adq7")
 region = Rect2(128, 128, 16, 16)
 
+[sub_resource type="Resource" id="Resource_t3w4i"]
+script = ExtResource("3_qnia6")
+stat = &"attack"
+flat = 3.0
+
 [resource]
-script = ExtResource("2_fe1x0")
+script = ExtResource("4_c48jb")
+weapon_type = &"sword"
+modifiers = Array[ExtResource("3_qnia6")]([SubResource("Resource_t3w4i")])
+affix_pool = ExtResource("1_s3sab")
 id = &"iron_sword"
 display_name = "Iron Sword"
-icon = SubResource("AtlasTexture_s3sab")
+icon = SubResource("AtlasTexture_7md4l")
 rarity = 1
 value = 20
 description = "A soldier's blade."

@@ -1,0 +1,82 @@
+[gd_resource type="Resource" script_class="AffixPool" format=3]
+
+[ext_resource type="Script" path="res://src/items/equipment/affix_data.gd" id="1_7tl6k"]
+[ext_resource type="Script" path="res://src/items/equipment/affix_pool.gd" id="2_oqa7h"]
+
+[sub_resource type="Resource" id="Resource_l4dpk"]
+script = ExtResource("1_7tl6k")
+id = &"sharp"
+label = "Sharp"
+stat = &"attack"
+
+[sub_resource type="Resource" id="Resource_nkmy0"]
+script = ExtResource("1_7tl6k")
+id = &"brutal"
+label = "Brutal"
+stat = &"attack"
+percent = true
+min_value = 0.08
+max_value = 0.18
+weight = 5
+
+[sub_resource type="Resource" id="Resource_vfdus"]
+script = ExtResource("1_7tl6k")
+id = &"arcane"
+label = "Arcane"
+stat = &"magic"
+
+[sub_resource type="Resource" id="Resource_pvu3i"]
+script = ExtResource("1_7tl6k")
+id = &"sturdy"
+label = "Sturdy"
+stat = &"defense"
+
+[sub_resource type="Resource" id="Resource_qobn5"]
+script = ExtResource("1_7tl6k")
+id = &"keen"
+label = "Keen"
+stat = &"crit_chance"
+min_value = 0.03
+max_value = 0.08
+
+[sub_resource type="Resource" id="Resource_ta3jw"]
+script = ExtResource("1_7tl6k")
+id = &"vigor"
+label = "of Vigor"
+is_prefix = false
+stat = &"max_hp"
+min_value = 3.0
+max_value = 8.0
+
+[sub_resource type="Resource" id="Resource_4vinc"]
+script = ExtResource("1_7tl6k")
+id = &"swiftness"
+label = "of Swiftness"
+is_prefix = false
+stat = &"move_speed"
+percent = true
+min_value = 0.04
+max_value = 0.08
+
+[sub_resource type="Resource" id="Resource_cs7ue"]
+script = ExtResource("1_7tl6k")
+id = &"ruin"
+label = "of Ruin"
+is_prefix = false
+stat = &"crit_multiplier"
+min_value = 0.15
+max_value = 0.35
+weight = 5
+
+[sub_resource type="Resource" id="Resource_ut6u7"]
+script = ExtResource("1_7tl6k")
+id = &"warding"
+label = "of Warding"
+is_prefix = false
+stat = &"defense"
+min_value = 2.0
+max_value = 4.0
+
+[resource]
+script = ExtResource("2_oqa7h")
+affixes = Array[ExtResource("1_7tl6k")]([SubResource("Resource_l4dpk"), SubResource("Resource_nkmy0"), SubResource("Resource_vfdus"), SubResource("Resource_pvu3i"), SubResource("Resource_qobn5"), SubResource("Resource_ta3jw"), SubResource("Resource_4vinc"), SubResource("Resource_cs7ue"), SubResource("Resource_ut6u7")])

@@ -1,11 +1,15 @@
 extends PlayerState
-## Slash (arc in front) or charged spin (full circle around the player).
+## Melee: slash (arc in front) or charged spin (full circle).
+## Ranged: fires the class's basic or charged BulletPattern toward `facing`.
 ## data: {"charged": bool}
 
 const SLASH_TIME: float = 0.26
 const SPIN_TIME: float = 0.42
 const SLASH_ARC: float = 2.2
 const LUNGE_SPEED: float = 60.0
+const SHOT_TIME: float = 0.2
+const CHARGED_SHOT_TIME: float = 0.34
+const RECOIL_SPEED: float = 35.0
 
 var _time: float = 0.0
 var _duration: float = 0.0
@@ -16,12 +20,19 @@ var _tween: Tween
 func enter(_previous: StringName, data: Dictionary) -> void:
 	var charged: bool = data.get("charged", false)
 	_time = 0.0
+	_hitbox = null
+	player.weapon_sprite.visible = player.weapon_sprite.texture != null
+	if player.is_ranged():
+		_enter_ranged(charged)
+	else:
+		_enter_melee(charged)
+
+
+func _enter_melee(charged: bool) -> void:
 	_duration = SPIN_TIME if charged else SLASH_TIME
 	_hitbox = player.spin_hitbox if charged else player.slash_hitbox
 	_hitbox.activate()
-
 	var base_angle: float = player.facing.angle()
-	player.weapon_sprite.visible = true
 	_tween = create_tween().set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 	if charged:
 		player.weapon_pivot.rotation = base_angle
@@ -36,10 +47,23 @@ func enter(_previous: StringName, data: Dictionary) -> void:
 		player.movement.set_velocity(player.facing * LUNGE_SPEED)
 
 
+func _enter_ranged(charged: bool) -> void:
+	var class_data: ClassData = player.character.class_data
+	var pattern: BulletPattern = class_data.charged_pattern if charged else class_data.basic_pattern
+	_duration = CHARGED_SHOT_TIME if charged else SHOT_TIME
+	player.weapon_pivot.rotation = player.facing.angle()
+	if pattern != null:
+		player.emitter.fire(pattern, player.facing)
+	player.movement.set_velocity(-player.facing * RECOIL_SPEED)
+	if charged:
+		Fx.shake(0.15)
+
+
 func exit() -> void:
 	if _tween:
 		_tween.kill()
-	_hitbox.deactivate()
+	if _hitbox != null:
+		_hitbox.deactivate()
 	player.weapon_sprite.visible = false
 
 
