@@ -69,6 +69,33 @@ func remove(item_id: StringName, count: int = 1) -> int:
 	return removed
 
 
+## Merges partial stacks, then orders: gear `class_data` can use, other gear,
+## consumables, materials; within a group by slot, rarity (best first), name.
+## Empty slots end up at the back.
+func sort(class_data: ClassData = null) -> void:
+	var merged: Array[ItemStack] = []
+	for stack: ItemStack in slots:
+		if stack == null:
+			continue
+		if not stack.is_unique():
+			for other: ItemStack in merged:
+				if stack.count == 0:
+					break
+				if other.can_stack_with(stack) and other.count < other.item.stack_size:
+					var moved: int = mini(stack.count, other.item.stack_size - other.count)
+					other.count += moved
+					stack.count -= moved
+		if stack.count > 0:
+			merged.append(stack)
+	merged.sort_custom(
+		func(a: ItemStack, b: ItemStack) -> bool:
+			return _key_less(_sort_key(a, class_data), _sort_key(b, class_data))
+	)
+	for i: int in slots.size():
+		slots[i] = merged[i] if i < merged.size() else null
+	changed.emit()
+
+
 ## Removes and returns `count` items from slot `index` (whole stack if count <= 0).
 func take(index: int, count: int = 0) -> ItemStack:
 	var stack: ItemStack = slots[index]
@@ -129,3 +156,23 @@ func load_array(data: Array) -> void:
 		if data[i] is Dictionary:
 			slots[i] = ItemStack.from_dict(data[i])
 	changed.emit()
+
+
+static func _sort_key(stack: ItemStack, class_data: ClassData) -> Array:
+	var item: ItemData = stack.item
+	var equipment: EquipmentData = item as EquipmentData
+	var group: int = 3
+	var slot: int = 0
+	if equipment != null:
+		group = 0 if class_data == null or class_data.can_use(item) else 1
+		slot = equipment.slot
+	elif item.is_usable():
+		group = 2
+	return [group, slot, -item.rarity, item.display_name, -stack.affixes.size(), -stack.count]
+
+
+static func _key_less(a: Array, b: Array) -> bool:
+	for i: int in a.size():
+		if a[i] != b[i]:
+			return a[i] < b[i]
+	return false

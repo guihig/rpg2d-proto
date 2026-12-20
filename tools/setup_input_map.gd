@@ -37,7 +37,9 @@ const ACTIONS: Dictionary = {
 	"dodge": [["key", KEY_SPACE], ["key", KEY_K], ["joy", JOY_BUTTON_B]],
 	"interact": [["key", KEY_E], ["joy", JOY_BUTTON_A]],
 	"quick_potion": [["key", KEY_Q], ["joy", JOY_BUTTON_Y]],
-	"inventory": [["key", KEY_I], ["key", KEY_TAB], ["joy", JOY_BUTTON_BACK]],
+	"inventory": [["key", KEY_B], ["key", KEY_TAB], ["joy", JOY_BUTTON_BACK]],
+	# In the inventory / stash: sort and stack items (Y only while a menu is open).
+	"sort_items": [["key", KEY_O], ["joy", JOY_BUTTON_Y]],
 	# In the inventory screen: drop the selected item.
 	"drop_item": [["key", KEY_X], ["key", KEY_DELETE]],
 	# Equipped Echo's power.

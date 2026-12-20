@@ -9,19 +9,19 @@
 [sub_resource type="Resource" id="Resource_w13p5"]
 script = ExtResource("1_ksxlx")
 sub_table = ExtResource("2_sql7q")
-weight = 3
+weight = 2
 
 [sub_resource type="Resource" id="Resource_i8xov"]
 script = ExtResource("1_ksxlx")
 sub_table = ExtResource("3_v0gi2")
-weight = 4
+weight = 2
 
 [sub_resource type="Resource" id="Resource_ahyhl"]
 script = ExtResource("1_ksxlx")
 item = ExtResource("4_k8fcv")
+weight = 2
 
 [resource]
 script = ExtResource("5_f54q3")
-rolls = 2
-nothing_weight = 3
+nothing_weight = 7
 entries = Array[ExtResource("1_ksxlx")]([SubResource("Resource_w13p5"), SubResource("Resource_i8xov"), SubResource("Resource_ahyhl")])

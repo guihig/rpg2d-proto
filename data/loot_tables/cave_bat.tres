@@ -22,5 +22,5 @@ weight = 3
 
 [resource]
 script = ExtResource("5_rih8l")
-nothing_weight = 6
+nothing_weight = 28
 entries = Array[ExtResource("1_4snbn")]([SubResource("Resource_nvs0a"), SubResource("Resource_apgh3"), SubResource("Resource_uk8qi")])

@@ -10,6 +10,8 @@ extends Resource
 ## Gold dropped on death, rolled in [gold_min, gold_max].
 @export var gold_min: int = 0
 @export var gold_max: int = 0
+## Chance that any gold drops at all.
+@export_range(0.0, 1.0) var gold_chance: float = 1.0
 ## Starts chasing when the player is this close (px).
 @export var aggro_range: float = 110.0
 ## Gives up when the player is farther than this (px).

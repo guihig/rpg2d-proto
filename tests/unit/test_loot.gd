@@ -115,3 +115,23 @@ func test_all_data_loot_tables_are_valid() -> void:
 		var table: LootTable = load(dir + file)
 		assert_not_null(table, file)
 		assert_eq(table.validate(), [] as Array[String], file)
+
+
+## Small enemies drop items rarely; gear is rarer still (polish pass).
+func test_regular_enemy_drop_rates_are_low() -> void:
+	var rng: RandomNumberGenerator = RandomNumberGenerator.new()
+	rng.seed = 11
+	for id: String in ["cave_spider", "cave_bat", "wisp", "hollow_shade"]:
+		var table: LootTable = load("res://data/loot_tables/%s.tres" % id)
+		var drops: int = 0
+		var gear: int = 0
+		for i: int in 2000:
+			var rolled: Array = table.roll(rng)
+			drops += rolled.size()
+			for stack: ItemStack in rolled:
+				if stack.item is EquipmentData:
+					gear += 1
+		assert_lt(drops / 2000.0, 0.5, "%s items per kill" % id)
+		assert_lt(gear / 2000.0, 0.17, "%s gear per kill" % id)
+	var data: EnemyData = load("res://data/enemies/cave_spider.tres")
+	assert_lt(data.gold_chance, 1.0, "gold is not guaranteed")

@@ -12,6 +12,9 @@ const LUNGE_SPEED: float = 60.0
 const SHOT_TIME: float = 0.2
 const CHARGED_SHOT_TIME: float = 0.34
 const RECOIL_SPEED: float = 35.0
+## Walking speed kept while attacking (attacks never root you in place).
+const MOVE_FACTOR: float = 0.9
+const HEAVY_MOVE_FACTOR: float = 0.65
 const SHADOWSTEP_TIME: float = 0.2
 const SHADOWSTEP_SPEED: float = 340.0
 const SHADOW_COLOR: Color = Color(0.55, 0.5, 0.8, 0.7)
@@ -23,6 +26,9 @@ var _tween: Tween
 ## Whirlwind talent: the spin hits everything a second time halfway through.
 var _second_pulse: bool = false
 var _dashing: bool = false
+var _move_factor: float = MOVE_FACTOR
+## Attack pressed during this attack: start the next one right after.
+var _queued: bool = false
 
 
 func enter(_previous: StringName, data: Dictionary) -> void:
@@ -31,6 +37,8 @@ func enter(_previous: StringName, data: Dictionary) -> void:
 	_hitbox = null
 	_dashing = false
 	_second_pulse = false
+	_queued = false
+	_move_factor = HEAVY_MOVE_FACTOR if charged else MOVE_FACTOR
 	player.weapon_sprite.visible = player.weapon_sprite.texture != null
 	var action: StringName = player.character.class_data.charged_action
 	if charged and not player.abilities.pay_charged_cost():
@@ -57,14 +65,13 @@ func _enter_melee(charged: bool) -> void:
 	if charged:
 		player.weapon_pivot.rotation = base_angle
 		_tween.tween_property(player.weapon_pivot, "rotation", base_angle + TAU, _duration)
-		player.movement.set_velocity(Vector2.ZERO)
 		Fx.shake(0.2)
 	else:
 		player.weapon_pivot.rotation = base_angle - SLASH_ARC / 2.0
 		_tween.tween_property(
 			player.weapon_pivot, "rotation", base_angle + SLASH_ARC / 2.0, _duration * 0.6
 		)
-		player.movement.set_velocity(player.facing * LUNGE_SPEED)
+		_nudge(player.facing * LUNGE_SPEED)
 
 
 func _enter_ranged(charged: bool) -> void:
@@ -76,7 +83,7 @@ func _enter_ranged(charged: bool) -> void:
 	player.weapon_pivot.rotation = player.facing.angle()
 	if pattern != null:
 		player.emitter.fire(pattern, player.facing)
-	player.movement.set_velocity(-player.facing * RECOIL_SPEED)
+	_nudge(-player.facing * RECOIL_SPEED)
 	if charged:
 		Fx.shake(0.15)
 		if class_data.charged_action == &"bloom":
@@ -99,8 +106,13 @@ func _enter_shadowstep() -> void:
 func _enter_summon() -> void:
 	_duration = CHARGED_SHOT_TIME
 	player.weapon_pivot.rotation = player.facing.angle()
-	player.movement.set_velocity(Vector2.ZERO)
 	player.abilities.summon()
+
+
+## Lunge / recoil only when standing still; walking input wins otherwise.
+func _nudge(velocity: Vector2) -> void:
+	if player.get_input_vector() == Vector2.ZERO:
+		player.movement.set_velocity(velocity)
 
 
 func exit() -> void:
@@ -116,16 +128,25 @@ func physics_update(delta: float) -> void:
 	if _second_pulse and _time >= _duration * 0.5 and _hitbox != null:
 		_second_pulse = false
 		_hitbox.pulse()
+	var input: Vector2 = player.get_input_vector()
 	if _dashing:
 		player.movement.set_velocity(player.facing * SHADOWSTEP_SPEED)
+	elif input != Vector2.ZERO:
+		player.movement.accelerate_towards(input * _move_factor, delta)
 	else:
 		player.movement.decelerate(delta)
 	player.movement.move(player)
 	if _time >= _duration:
-		transition_to(&"Move" if player.get_input_vector() != Vector2.ZERO else &"Idle")
+		if _queued:
+			transition_to(&"Charge")
+		else:
+			transition_to(&"Move" if input != Vector2.ZERO else &"Idle")
 
 
 func handle_input(event: InputEvent) -> void:
-	# Dodge-cancel the recovery half of an attack.
-	if event.is_action_pressed(&"dodge") and player.can_dodge() and _time > _duration * 0.5:
+	if event.is_action_pressed(&"attack"):
+		_queued = true
+		player.aim_with_mouse = event is InputEventMouseButton
+	# Dodge cancels any attack except a shadowstep in progress.
+	elif event.is_action_pressed(&"dodge") and player.can_dodge() and not _dashing:
 		transition_to(&"Dodge")

@@ -27,6 +27,7 @@ func _enter_tree() -> void:
 			drop.loot_table = data.loot_table
 		if drop != null:
 			drop.gold_range = Vector2i(data.gold_min, data.gold_max)
+			drop.gold_chance = data.gold_chance
 
 
 func _ready() -> void:

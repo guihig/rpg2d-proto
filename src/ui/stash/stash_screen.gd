@@ -1,7 +1,8 @@
 class_name StashScreen
 extends MenuScreen
 ## Moves items between the bag and the stash (shared storage in town).
-## Enter/click: move the stack to the other side · Esc: close.
+## Enter/click: move the stack to the other side · O/Y or Sort buttons: sort
+## both sides · Esc: close.
 
 var _bag: ItemGrid
 var _stash: ItemGrid
@@ -20,6 +21,7 @@ func _build(parent: Control) -> void:
 	_stash.slot_activated.connect(_move.bind(true))
 	_stash.slot_focused.connect(_show.bind(true))
 	parent.add_child(_stash)
+	UiTheme.small_button(parent, "Sort", Rect2(158, 15, 40, 12)).pressed.connect(_sort.bind(true))
 
 	var bag_label: Label = label("Bag", UiTheme.TEXT_DIM)
 	bag_label.position = Vector2(206, 18)
@@ -29,6 +31,7 @@ func _build(parent: Control) -> void:
 	_bag.slot_activated.connect(_move.bind(false))
 	_bag.slot_focused.connect(_show.bind(false))
 	parent.add_child(_bag)
+	UiTheme.small_button(parent, "Sort", Rect2(356, 15, 40, 12)).pressed.connect(_sort.bind(false))
 
 	_details = RichTextLabel.new()
 	_details.bbcode_enabled = true
@@ -43,7 +46,23 @@ func _on_open() -> void:
 	_stash.bind(character().stash, 8)
 	_bag.bind(character().inventory, 8)
 	_bag.focus_slot.call_deferred(0)
-	say("Enter/click: move between bag and stash  ·  Esc: close")
+	say("Enter/click: move between bag and stash  ·  O: sort  ·  Esc: close")
+
+
+func _sort(stash: bool) -> void:
+	var target: Inventory = character().stash if stash else character().inventory
+	target.sort(character().class_data)
+	say("%s sorted." % ("Stash" if stash else "Bag"), UiTheme.TEXT_DIM)
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if visible and event.is_action_pressed(&"sort_items"):
+		_sort(true)
+		_sort(false)
+		say("Stash and bag sorted.", UiTheme.TEXT_DIM)
+		get_viewport().set_input_as_handled()
+		return
+	super._unhandled_input(event)
 
 
 ## Moves the whole stack from one side to the other.

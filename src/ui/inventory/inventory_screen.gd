@@ -3,7 +3,8 @@ extends CanvasLayer
 ## Bag + equipment + character sheet. Pauses the game while open.
 ## Drawn in code; invisible Buttons sit over each slot so keyboard, gamepad
 ## (focus navigation) and mouse all work the same way.
-##   Enter/click/A: equip or use · X/Delete/right-click: drop · I/Tab/Esc: close
+##   Enter/click/A: equip or use · X/Delete/right-click: drop
+##   O/Y or the Sort button: sort + stack · B/Tab/Esc: close
 
 const PANEL_RECT: Rect2 = Rect2(36, 18, 408, 234)
 const SLOT_SIZE: Vector2 = Vector2(20, 20)
@@ -17,12 +18,14 @@ const EQUIP_SLOTS: Array[EquipmentData.Slot] = [
 	EquipmentData.Slot.WEAPON, EquipmentData.Slot.OFFHAND, EquipmentData.Slot.ECHO
 ]
 const EQUIP_PITCH: int = 28
+const SORT_RECT: Rect2 = Rect2(336, 15, 48, 12)
 
 var _canvas: Control
 var _bag_buttons: Array[Button] = []
 var _equip_buttons: Dictionary[EquipmentData.Slot, Button] = {}
 var _focused_bag: int = -1
 var _focused_equip: int = -1
+var _sort_button: Button
 var _message: String = ""
 var _message_color: Color = UiTheme.TEXT_DIM
 
@@ -70,6 +73,9 @@ func _unhandled_input(event: InputEvent) -> void:
 	elif visible and event.is_action_pressed(&"ui_cancel"):
 		close()
 		get_viewport().set_input_as_handled()
+	elif visible and event.is_action_pressed(&"sort_items"):
+		_sort()
+		get_viewport().set_input_as_handled()
 	elif visible and event.is_action_pressed(&"drop_item") and _focused_bag >= 0:
 		_drop(_focused_bag)
 		get_viewport().set_input_as_handled()
@@ -94,6 +100,10 @@ func _build_buttons() -> void:
 		button.pressed.connect(_activate_equip.bind(slot))
 		button.focus_entered.connect(_on_focus.bind(-1, slot))
 		_equip_buttons[slot] = button
+	_sort_button = UiTheme.small_button(
+		_canvas, "Sort (O)", Rect2(PANEL_RECT.position + SORT_RECT.position, SORT_RECT.size)
+	)
+	_sort_button.pressed.connect(_sort)
 
 
 func _make_button(pos: Vector2, style: StyleBox) -> Button:
@@ -151,6 +161,13 @@ func _activate_equip(slot: EquipmentData.Slot) -> void:
 	_canvas.queue_redraw()
 
 
+func _sort() -> void:
+	var character: Character = _player().character
+	character.inventory.sort(character.class_data)
+	_say("Bag sorted.", UiTheme.TEXT_DIM)
+	_canvas.queue_redraw()
+
+
 func _drop(index: int) -> void:
 	var player: Player = _player()
 	var stack: ItemStack = player.character.inventory.take(index)
@@ -194,7 +211,7 @@ func _draw_screen() -> void:
 	UiTheme.draw_text(
 		c,
 		o + Vector2(8, PANEL_RECT.size.y - 6),
-		"Enter/click: equip·use   X/right-click: drop   I/Esc: close",
+		"Enter/click: equip·use   X/right-click: drop   O: sort   B/Esc: close",
 		UiTheme.TEXT_DIM
 	)
 

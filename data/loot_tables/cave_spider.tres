@@ -9,12 +9,11 @@
 [sub_resource type="Resource" id="Resource_wahmv"]
 script = ExtResource("1_ooixg")
 sub_table = ExtResource("2_seqs3")
-weight = 4
+weight = 3
 
 [sub_resource type="Resource" id="Resource_ady5w"]
 script = ExtResource("1_ooixg")
 sub_table = ExtResource("3_1mcvi")
-weight = 2
 
 [sub_resource type="Resource" id="Resource_t5utd"]
 script = ExtResource("1_ooixg")
@@ -24,5 +23,5 @@ max_count = 2
 
 [resource]
 script = ExtResource("5_n2k8h")
-nothing_weight = 5
+nothing_weight = 21
 entries = Array[ExtResource("1_ooixg")]([SubResource("Resource_wahmv"), SubResource("Resource_ady5w"), SubResource("Resource_t5utd")])

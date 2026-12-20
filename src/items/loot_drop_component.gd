@@ -13,6 +13,7 @@ const CLASS_BIAS: float = 0.7
 @export var loot_table: LootTable
 ## Gold dropped, rolled in [x, y] (0, 0 = none).
 @export var gold_range: Vector2i = Vector2i.ZERO
+@export_range(0.0, 1.0) var gold_chance: float = 1.0
 
 
 func _ready() -> void:
@@ -25,7 +26,7 @@ func _on_died() -> void:
 	if actor == null or actor.get_parent() == null:
 		return
 	var rng: RandomNumberGenerator = GameState.rng
-	if gold_range.y > 0:
+	if gold_range.y > 0 and rng.randf() < gold_chance:
 		var gold: int = rng.randi_range(gold_range.x, gold_range.y)
 		if gold > 0:
 			var coins: ItemPickup = PICKUP_SCENE.instantiate()

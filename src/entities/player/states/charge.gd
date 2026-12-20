@@ -1,8 +1,9 @@
 extends PlayerState
 ## Entered on attack press. Releasing early = normal slash; holding for
-## Player.CHARGE_TIME = charged spin attack. The player moves slowly meanwhile.
+## Player.CHARGE_TIME = charged attack. The player keeps walking meanwhile
+## (a little slower, so charging still has a cost).
 
-const MOVE_FACTOR: float = 0.4
+const MOVE_FACTOR: float = 0.75
 ## Glow only starts after this long, so quick taps don't flicker.
 const GLOW_DELAY: float = 0.12
 

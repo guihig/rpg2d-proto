@@ -467,26 +467,26 @@ func _build_loot_tables() -> void:
 			gear.entries.append(_entry(item.id, weights[item.rarity]))
 	gear = _save(gear, "res://data/loot_tables/gear.tres")
 
+	# Drops are rare on purpose (~1 in 4 kills for small fry, gear ~1 in 25):
+	# loot should feel like an event, not litter.
 	var spider: LootTable = LootTable.new()
-	spider.nothing_weight = 5
-	spider.entries = [_sub(potions, 4), _sub(gear, 2), _entry(&"iron_ore", 3, 1, 2)]
+	spider.nothing_weight = 21
+	spider.entries = [_sub(potions, 3), _sub(gear, 1), _entry(&"iron_ore", 3, 1, 2)]
 	_save(spider, "res://data/loot_tables/cave_spider.tres")
 
 	var bat: LootTable = LootTable.new()
-	bat.nothing_weight = 6
+	bat.nothing_weight = 28
 	bat.entries = [_sub(potions, 2), _sub(gear, 1), _entry(&"iron_ore", 3)]
 	_save(bat, "res://data/loot_tables/cave_bat.tres")
 
 	var shade: LootTable = LootTable.new()
-	shade.rolls = 2
-	shade.nothing_weight = 3
-	shade.entries = [_sub(potions, 3), _sub(gear, 4), _entry(&"spirit_shard", 1)]
+	shade.nothing_weight = 7
+	shade.entries = [_sub(potions, 2), _sub(gear, 2), _entry(&"spirit_shard", 2)]
 	_save(shade, "res://data/loot_tables/hollow_shade.tres")
 
 	var wisp: LootTable = LootTable.new()
-	wisp.rolls = 2
-	wisp.nothing_weight = 4
-	wisp.entries = [_sub(potions, 3), _sub(gear, 3), _entry(&"spirit_shard", 1)]
+	wisp.nothing_weight = 8
+	wisp.entries = [_sub(potions, 2), _sub(gear, 1), _entry(&"spirit_shard", 2)]
 	_save(wisp, "res://data/loot_tables/wisp.tres")
 
 
@@ -531,8 +531,9 @@ func _build_enemies() -> void:
 		{&"max_hp": 8, &"attack": 1, &"move_speed": 65.0, &"crit_multiplier": 1.5}
 	)
 	spider.xp = 3
-	spider.gold_min = 1
-	spider.gold_max = 3
+	spider.gold_min = 2
+	spider.gold_max = 4
+	spider.gold_chance = 0.35
 	spider.loot_table = load("res://data/loot_tables/cave_spider.tres")
 	spider.aggro_range = 110.0
 	spider.leash_range = 200.0
@@ -547,8 +548,9 @@ func _build_enemies() -> void:
 		{&"max_hp": 14, &"defense": 2, &"move_speed": 40.0, &"crit_multiplier": 1.5}
 	)
 	wisp.xp = 6
-	wisp.gold_min = 2
-	wisp.gold_max = 5
+	wisp.gold_min = 3
+	wisp.gold_max = 6
+	wisp.gold_chance = 0.45
 	wisp.loot_table = load("res://data/loot_tables/wisp.tres")
 	wisp.aggro_range = 140.0
 	wisp.leash_range = 230.0
@@ -563,8 +565,9 @@ func _build_enemies() -> void:
 	bat.display_name = "Cave Bat"
 	bat.stats = _stats({&"max_hp": 5, &"attack": 1, &"move_speed": 90.0, &"crit_multiplier": 1.5})
 	bat.xp = 2
-	bat.gold_min = 0
-	bat.gold_max = 2
+	bat.gold_min = 1
+	bat.gold_max = 3
+	bat.gold_chance = 0.25
 	bat.loot_table = load("res://data/loot_tables/cave_bat.tres")
 	bat.aggro_range = 120.0
 	bat.leash_range = 220.0
@@ -606,8 +609,9 @@ func _build_enemies() -> void:
 		{&"max_hp": 22, &"attack": 1, &"defense": 3, &"move_speed": 35.0, &"crit_multiplier": 1.5}
 	)
 	shade.xp = 10
-	shade.gold_min = 3
-	shade.gold_max = 7
+	shade.gold_min = 4
+	shade.gold_max = 8
+	shade.gold_chance = 0.5
 	shade.loot_table = load("res://data/loot_tables/hollow_shade.tres")
 	shade.aggro_range = 150.0
 	shade.leash_range = 240.0
