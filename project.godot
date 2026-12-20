@@ -12,6 +12,7 @@ config_version=5
 
 config/name="rpg2d"
 config/features=PackedStringArray("4.7")
+run/main_scene="res://src/world/test_room.tscn"
 
 [debug]
 
