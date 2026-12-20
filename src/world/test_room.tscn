@@ -8,6 +8,12 @@
 [ext_resource type="Script" path="res://src/combat/projectiles/projectile_pool.gd" id="6_pool"]
 [ext_resource type="PackedScene" path="res://src/ui/hud/hud.tscn" id="7_hud"]
 [ext_resource type="PackedScene" path="res://src/ui/inventory/inventory_screen.tscn" id="8_inv"]
+[ext_resource type="PackedScene" path="res://src/world/travel_gate.tscn" id="9_gate"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/kenney_tiny_dungeon.png" id="tex"]
+
+[sub_resource type="AtlasTexture" id="waystone_tex"]
+atlas = ExtResource("tex")
+region = Rect2(128, 32, 16, 16)
 
 [node name="TestRoom" type="Node2D"]
 script = ExtResource("1_room")
@@ -37,6 +43,22 @@ position = Vector2(160, 330)
 
 [node name="Wisp2" parent="World/Enemies" instance=ExtResource("5_wisp")]
 position = Vector2(560, 90)
+
+[node name="Waystone" parent="World" instance=ExtResource("9_gate")]
+position = Vector2(320, 392)
+target_scene = "res://src/world/hub/hub.tscn"
+target_spawn = &"FromDungeon"
+prompt = "Return"
+title = "Waystone to Haven"
+texture = SubResource("waystone_tex")
+
+[node name="Spawns" type="Node2D" parent="."]
+
+[node name="Default" type="Marker2D" parent="Spawns"]
+position = Vector2(320, 250)
+
+[node name="FromHub" type="Marker2D" parent="Spawns"]
+position = Vector2(320, 368)
 
 [node name="Projectiles" type="Node2D" parent="."]
 z_index = 5

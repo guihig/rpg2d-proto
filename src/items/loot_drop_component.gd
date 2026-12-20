@@ -11,6 +11,8 @@ const CLASS_BIAS: float = 0.7
 
 @export var health: HealthComponent
 @export var loot_table: LootTable
+## Gold dropped, rolled in [x, y] (0, 0 = none).
+@export var gold_range: Vector2i = Vector2i.ZERO
 
 
 func _ready() -> void:
@@ -19,21 +21,31 @@ func _ready() -> void:
 
 
 func _on_died() -> void:
-	if loot_table == null:
-		return
 	var actor: Node2D = owner as Node2D
 	if actor == null or actor.get_parent() == null:
 		return
 	var rng: RandomNumberGenerator = GameState.rng
+	if gold_range.y > 0:
+		var gold: int = rng.randi_range(gold_range.x, gold_range.y)
+		if gold > 0:
+			var coins: ItemPickup = PICKUP_SCENE.instantiate()
+			coins.gold = gold
+			_place(coins, actor)
+	if loot_table == null:
+		return
 	for stack: ItemStack in loot_table.roll(rng):
 		stack = _bias_to_class(stack, rng)
 		stack.roll_affixes(rng)
 		var pickup: ItemPickup = PICKUP_SCENE.instantiate()
 		pickup.stack = stack
-		var offset: Vector2 = Vector2.from_angle(randf() * TAU) * randf_range(4.0, SCATTER)
-		pickup.position = actor.position + offset
-		# Deferred: we may be inside a physics callback.
-		actor.get_parent().add_child.call_deferred(pickup)
+		_place(pickup, actor)
+
+
+func _place(pickup: ItemPickup, actor: Node2D) -> void:
+	var offset: Vector2 = Vector2.from_angle(randf() * TAU) * randf_range(4.0, SCATTER)
+	pickup.position = actor.position + offset
+	# Deferred: we may be inside a physics callback.
+	actor.get_parent().add_child.call_deferred(pickup)
 
 
 ## Swaps unusable equipment for usable equipment of the same rarity (or any

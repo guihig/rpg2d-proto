@@ -112,3 +112,20 @@ func used_slots() -> int:
 func clear() -> void:
 	slots.fill(null)
 	changed.emit()
+
+
+## Save data: one entry per slot (null for empty).
+func to_array() -> Array:
+	var result: Array = []
+	for stack: ItemStack in slots:
+		result.append(stack.to_dict() if stack != null else null)
+	return result
+
+
+## Restores slots from to_array() data; unknown items are skipped.
+func load_array(data: Array) -> void:
+	slots.fill(null)
+	for i: int in mini(data.size(), slots.size()):
+		if data[i] is Dictionary:
+			slots[i] = ItemStack.from_dict(data[i])
+	changed.emit()

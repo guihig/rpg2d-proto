@@ -64,18 +64,20 @@ tools/             editor scripts and import helpers
 - Format/lint: `gdformat src tests tools && gdlint src tests tools`
 - Regenerate input map: `godot --headless -s tools/setup_input_map.gd` (edit ACTIONS there, not by hand)
 - Rebuild tileset + test room map: `godot --headless -s tools/build_test_room.gd` (overwrites `src/world/test_room_map.tscn`)
+- Rebuild the hub map: `godot --headless -s tools/build_hub.gd` (overwrites `src/world/hub/hub_map.tscn`; NPCs/gates live in `hub.tscn`)
 - Regenerate placeholder content: `godot --headless -s tools/build_content.gd` (OVERWRITES `data/`; normally edit the .tres instead)
-- Bot smoke test: `godot --headless --path . -s tools/autoplay.gd -- 15 [warrior|ranger|mage]` (prints kills/hits/items/level/skills; saves to `user://autoplay_saves/`)
+- Bot smoke test: `godot --headless --path . -s tools/autoplay.gd -- 15 [warrior|ranger|mage] [hub]` (`hub` = town tour, then the gate down) (prints kills/hits/items/level/skills; saves to `user://autoplay_saves/`)
 - Record gameplay: `xvfb-run -a godot --path . --rendering-driver opengl3 -s tools/autoplay.gd --write-movie .tmp/rec/frame.png --fixed-fps 30 -- 20 mage` (`.tmp/` is gitignored)
 - Play from the title screen: `godot --path .` (main scene `src/ui/title/title_screen.tscn`); the test room can still be run directly (it creates a default Warrior)
 - Run tests: `godot --headless -s addons/gut/gut_cmdln.gd -gdir=res://tests -gexit`
 - Editor setup: Neovim with the GDScript LSP (Godot editor open, port 6005)
 
 ## Next steps
-Milestones 0–2 are done: title → class select → combat sandbox with leveling, skills, gear with affixes, inventory screen and saves.
-See `docs/ROADMAP.md` → **Milestone 3** (vertical slice). Suggested order:
-1. Hub town scene (NPC interaction via the `interact` action, shop using `ItemData.value`, stash).
-2. Dungeon scene flow through `SceneRouter` (hub ↔ dungeon), rooms + exits, enemies per room.
+Milestones 0–2 are done: title → class select → town → dungeon, with leveling, skills, gear with affixes, inventory, shop, stash and saves.
+Menus that pause the game extend `MenuScreen` (one open at a time: `open()` refuses while the tree is paused). Levels extend `Level` (spawn markers + camera limits).
+See `docs/ROADMAP.md` → **Milestone 3** (vertical slice). Done so far: hub town (shop, stash, dialogue, gold) and hub ↔ dungeon travel. Next:
+1. Quest NPC + simple quest tracking (kill/collect via EventBus), quest log in saves.
+2. Real dungeons: multi-room levels (2 dungeons) with exits, enemies per room.
 3. One multi-phase boss built from `BulletPattern`s.
 4. Echo system (1 Echo) + 1 talent branch per class; spend `max_mp`.
 5. Hardcore toggle (`GameState.hardcore`: delete save on death), audio pass, original art.

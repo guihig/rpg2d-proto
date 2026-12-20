@@ -1,5 +1,5 @@
 extends PlayerState
-## Falls over, then reloads the current scene. No transitions out.
+## Falls over, then wakes up in town (softcore: nothing is lost). No transitions out.
 
 const RESTART_DELAY: float = 1.6
 
@@ -26,6 +26,5 @@ func physics_update(delta: float) -> void:
 	player.movement.move(player)
 	if _time >= RESTART_DELAY and not _restarting:
 		_restarting = true
-		var scene: Node = get_tree().current_scene
-		if scene != null and scene.scene_file_path != "":
-			SceneRouter.change_scene(scene.scene_file_path)
+		GameState.spawn_point = &"Revive"
+		SceneRouter.change_scene(GameState.HUB_SCENE)

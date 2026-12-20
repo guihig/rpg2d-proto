@@ -18,6 +18,8 @@ var facing: Vector2 = Vector2.DOWN
 ## True when the last attack was started with the mouse (then aim follows it).
 var aim_with_mouse: bool = false
 var character: Character
+## Closest Interactable in range (updated every physics frame).
+var focused_interactable: Interactable
 var _dodge_cooldown_left: float = 0.0
 
 @onready var stats: StatsComponent = $Stats
@@ -62,6 +64,20 @@ func _process(_delta: float) -> void:
 func _physics_process(delta: float) -> void:
 	if _dodge_cooldown_left > 0.0:
 		_dodge_cooldown_left -= delta
+	_update_interaction_focus()
+
+
+func _update_interaction_focus() -> void:
+	var best: Interactable = null
+	if not health.is_dead():
+		best = Interactable.closest(get_tree(), global_position)
+	if best == focused_interactable:
+		return
+	if is_instance_valid(focused_interactable):
+		focused_interactable.focused = false
+	focused_interactable = best
+	if best != null:
+		best.focused = true
 
 
 # --- Class / stats ------------------------------------------------------
@@ -132,6 +148,9 @@ func handle_action_input(state: State, event: InputEvent) -> bool:
 		return true
 	if event.is_action_pressed(&"quick_potion"):
 		drink_potion()
+		return true
+	if event.is_action_pressed(&"interact") and is_instance_valid(focused_interactable):
+		focused_interactable.interact(self)
 		return true
 	return false
 

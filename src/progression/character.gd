@@ -7,6 +7,7 @@ extends RefCounted
 signal stats_changed
 signal leveled_up(level: int)
 signal skill_leveled(skill_id: StringName, level: int)
+signal gold_changed(gold: int)
 
 const SKILLS: Array[StringName] = [&"melee", &"ranged", &"magic", &"defense"]
 const SKILL_NAMES: Dictionary[StringName, String] = {
@@ -23,6 +24,7 @@ const SKILL_BONUS: Dictionary[StringName, Array] = {
 	&"defense": [&"defense", 0.5],
 }
 const INVENTORY_SIZE: int = 24
+const STASH_SIZE: int = 48
 const SOURCE_EQUIPMENT: StringName = &"equipment"
 const SOURCE_SKILLS: StringName = &"skills"
 
@@ -32,6 +34,8 @@ var level: int = 1
 var xp: int = 0
 var skill_xp: Dictionary[StringName, int] = {}
 var inventory: Inventory = Inventory.new(INVENTORY_SIZE)
+var stash: Inventory = Inventory.new(STASH_SIZE)
+var gold: int = 0
 var equipment: Dictionary[EquipmentData.Slot, ItemStack] = {}
 
 
@@ -81,6 +85,25 @@ func add_xp(amount: int) -> int:
 	if gained > 0:
 		stats_changed.emit()
 	return gained
+
+
+# --- Gold ---------------------------------------------------------------
+
+
+func add_gold(amount: int) -> void:
+	if amount <= 0:
+		return
+	gold += amount
+	gold_changed.emit(gold)
+
+
+## Spends gold if there is enough. Returns false (and spends nothing) otherwise.
+func spend_gold(amount: int) -> bool:
+	if amount < 0 or amount > gold:
+		return false
+	gold -= amount
+	gold_changed.emit(gold)
+	return true
 
 
 # --- Skills -------------------------------------------------------------
@@ -168,9 +191,6 @@ func to_dict() -> Dictionary:
 	var gear: Dictionary = {}
 	for slot: EquipmentData.Slot in equipment:
 		gear[EquipmentData.Slot.find_key(slot)] = equipment[slot].to_dict()
-	var bag: Array = []
-	for stack: ItemStack in inventory.slots:
-		bag.append(stack.to_dict() if stack != null else null)
 	var skills: Dictionary = {}
 	for skill: StringName in skill_xp:
 		skills[String(skill)] = skill_xp[skill]
@@ -180,7 +200,9 @@ func to_dict() -> Dictionary:
 		"xp": xp,
 		"skills": skills,
 		"equipment": gear,
-		"inventory": bag,
+		"inventory": inventory.to_array(),
+		"stash": stash.to_array(),
+		"gold": gold,
 	}
 
 
@@ -203,8 +225,7 @@ static func from_dict(d: Dictionary, class_lookup: Callable) -> Character:
 		var stack: ItemStack = ItemStack.from_dict(gear[slot_name])
 		if stack != null:
 			character.equipment[EquipmentData.Slot[slot_name]] = stack
-	var bag: Array = d.get("inventory", [])
-	for i: int in mini(bag.size(), character.inventory.size()):
-		if bag[i] is Dictionary:
-			character.inventory.slots[i] = ItemStack.from_dict(bag[i])
+	character.inventory.load_array(d.get("inventory", []))
+	character.stash.load_array(d.get("stash", []))
+	character.gold = maxi(0, int(d.get("gold", 0)))
 	return character

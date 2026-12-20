@@ -43,7 +43,9 @@ Follow-ups noticed during M2 (not blocking):
 - Balance pass: XP curve and drop rates are first guesses
 
 ## Milestone 3: Vertical slice ← current
-- [ ] Hub town (shop, stash, quest NPC, crafting bench)
+- [x] Hub town "Haven" (`src/world/hub/`): `Interactable` + `Npc` + dialogue box, merchant shop (`ShopData`, buy ×3 / sell, affixes sell higher), 48-slot stash, gold drops + purse (saved)
+- [x] Travel: `TravelGate` (hub gate ↔ dungeon waystone) with named spawns (`Level` base class); death wakes you in town
+- [ ] Quest NPC + quest tracking (kill/collect), crafting bench (anvil placeholder is in town)
 - [ ] 2 dungeons + 1 multi-phase boss
 - [ ] Echo system (1 Echo), talents (1 branch per class)
 - [ ] Hardcore toggle, audio pass, original art pass

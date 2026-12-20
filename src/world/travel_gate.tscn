@@ -1,0 +1,16 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/world/travel_gate.gd" id="1_gate"]
+[ext_resource type="Script" path="res://src/core/interaction/interactable.gd" id="2_inter"]
+
+[node name="TravelGate" type="Node2D"]
+script = ExtResource("1_gate")
+
+[node name="Sprite" type="Sprite2D" parent="."]
+position = Vector2(0, -8)
+
+[node name="Interactable" type="Node2D" parent="."]
+script = ExtResource("2_inter")
+prompt = "Enter"
+radius = 24.0
+prompt_offset = Vector2(0, -22)

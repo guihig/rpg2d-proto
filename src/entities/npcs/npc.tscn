@@ -1,0 +1,19 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/entities/npcs/npc.gd" id="1_npc"]
+[ext_resource type="Script" path="res://src/core/interaction/interactable.gd" id="2_inter"]
+
+[node name="Npc" type="Node2D"]
+script = ExtResource("1_npc")
+
+[node name="Shadow" type="Polygon2D" parent="."]
+color = Color(0, 0, 0, 0.3)
+polygon = PackedVector2Array(-5, -1, 0, -2, 5, -1, 5, 1, 0, 2, -5, 1)
+
+[node name="Sprite" type="Sprite2D" parent="."]
+position = Vector2(0, -8)
+
+[node name="Interactable" type="Node2D" parent="."]
+script = ExtResource("2_inter")
+radius = 28.0
+prompt_offset = Vector2(0, -22)

@@ -2,7 +2,7 @@ extends Control
 ## Title screen: Continue (if a save exists), New Game -> class select, Quit.
 ## Built in code so it stays in sync with GameState.CLASSES automatically.
 
-const GAME_SCENE: String = "res://src/world/test_room.tscn"
+const GAME_SCENE: String = GameState.HUB_SCENE
 const TITLE: String = "RPG2D"
 
 var _menu: VBoxContainer

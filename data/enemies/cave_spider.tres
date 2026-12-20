@@ -18,5 +18,7 @@ display_name = "Cave Spider"
 stats = SubResource("Resource_qm03k")
 xp = 3
 loot_table = ExtResource("1_dvjp2")
+gold_min = 1
+gold_max = 3
 attack_range = 34.0
 attack_cooldown = 1.0

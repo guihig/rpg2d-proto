@@ -106,9 +106,9 @@ func test_kill_drops_loot_that_can_be_picked_up() -> void:
 	spider.health.take_damage(999)
 	await wait_physics_frames(3)
 	var pickups: Array[Node] = level.get_children().filter(
-		func(n: Node) -> bool: return n is ItemPickup
+		func(n: Node) -> bool: return n is ItemPickup and n.stack != null
 	)
-	assert_eq(pickups.size(), 1, "one pickup spawned")
+	assert_eq(pickups.size(), 1, "one item pickup spawned")
 	assert_eq(GameState.inventory.count_of(&"health_potion"), 0, "not picked up instantly")
 	# The player stands next to it, so the magnet pulls it in after the delay.
 	await wait_seconds(0.8)
@@ -223,3 +223,44 @@ func test_equipping_updates_player_stats() -> void:
 	GameState.inventory.add_stack(ItemStack.new(load("res://data/items/round_shield.tres")))
 	player.character.equip_from_inventory(GameState.inventory.find(&"round_shield"))
 	assert_eq(player.stats.get_stat(&"defense"), defense + 4.0)
+
+
+func test_enemies_drop_gold_that_goes_to_the_purse() -> void:
+	var spider: Enemy = _spawn(SPIDER, player.position + Vector2(14, 0))
+	spider.get_node(^"LootDrop").loot_table = null
+	await wait_physics_frames(2)
+	assert_gt(spider.data.gold_max, 0)
+	spider.health.take_damage(999)
+	await wait_physics_frames(3)
+	var coins: Array[Node] = level.get_children().filter(
+		func(n: Node) -> bool: return n is ItemPickup and n.gold > 0
+	)
+	assert_eq(coins.size(), 1, "a coin pile dropped")
+	await wait_seconds(0.8)
+	assert_gt(player.character.gold, 0, "collected by the magnet")
+
+
+func test_interact_uses_closest_interactable() -> void:
+	var near: Interactable = Interactable.new()
+	var far: Interactable = Interactable.new()
+	near.position = player.position + Vector2(10, 0)
+	far.position = player.position + Vector2(18, 0)
+	level.add_child(near)
+	level.add_child(far)
+	watch_signals(near)
+	watch_signals(far)
+	await wait_physics_frames(2)
+	assert_eq(player.focused_interactable, near)
+	assert_true(near.focused)
+	var press: InputEventAction = InputEventAction.new()
+	press.action = &"interact"
+	press.pressed = true
+	player.handle_action_input(player.state_machine.current, press)
+	assert_signal_emitted(near, "interacted")
+	assert_signal_not_emitted(far, "interacted")
+	near.enabled = false
+	await wait_physics_frames(2)
+	assert_eq(player.focused_interactable, far, "disabled ones are skipped")
+	far.position = player.position + Vector2(200, 0)
+	await wait_physics_frames(2)
+	assert_null(player.focused_interactable, "out of range")

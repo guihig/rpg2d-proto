@@ -3,11 +3,14 @@ extends Area2D
 ## An ItemStack lying on the ground. Hops out on spawn, glows in its rarity
 ## color, drifts toward a nearby player, and goes into the bag on touch.
 ## Dropped-by-player pickups use a longer delay and no magnet.
+## With `gold` > 0 it is a coin pile instead (drawn in code, goes to the purse).
 
 const MAGNET_RANGE: float = 28.0
 const MAGNET_SPEED: float = 140.0
+const GOLD_COLOR: Color = Color("ffd23f")
 
 var stack: ItemStack
+var gold: int = 0
 var pickup_delay: float = 0.35
 var magnet: bool = true
 
@@ -54,7 +57,15 @@ func _physics_process(delta: float) -> void:
 
 
 func _on_body_entered(body: Node2D) -> void:
-	if not body is Player or stack == null:
+	if not body is Player:
+		return
+	if gold > 0:
+		GameState.ensure_character().add_gold(gold)
+		Fx.float_text(get_parent(), global_position, "+%d gold" % gold, GOLD_COLOR)
+		gold = 0
+		queue_free()
+		return
+	if stack == null:
 		return
 	var before: int = stack.count
 	var left: int = GameState.inventory.add_stack(stack)
@@ -74,9 +85,22 @@ func _on_body_entered(body: Node2D) -> void:
 
 
 func _draw() -> void:
+	if gold > 0:
+		_draw_coins()
+		return
 	if stack == null:
 		return
 	var glow: Color = stack.item.get_rarity_color()
 	var pulse: float = 0.25 + 0.15 * sin(_time * 5.0)
 	draw_circle(Vector2(0, 6), 6.0, Color(glow, pulse))
 	draw_circle(Vector2(0, 6), 3.0, Color(glow, pulse + 0.2))
+
+
+func _draw_coins() -> void:
+	var lift: Vector2 = sprite.position
+	var piles: int = clampi(gold / 3 + 1, 1, 3)
+	for i: int in piles:
+		var p: Vector2 = lift + Vector2(-3 + i * 3, 4 - (i % 2) * 2)
+		draw_circle(p, 2.5, Color(0.25, 0.15, 0.0))
+		draw_circle(p, 2.0, GOLD_COLOR)
+		draw_rect(Rect2(p + Vector2(-0.5, -1), Vector2(1, 1)), Color.WHITE)

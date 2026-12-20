@@ -44,7 +44,7 @@ func is_open() -> bool:
 
 func open() -> void:
 	var player: Player = _player()
-	if player == null or player.health.is_dead():
+	if player == null or player.health.is_dead() or get_tree().paused:
 		return
 	visible = true
 	get_tree().paused = true

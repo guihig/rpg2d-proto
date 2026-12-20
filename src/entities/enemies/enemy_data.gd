@@ -7,6 +7,9 @@ extends Resource
 @export var stats: StatBlock
 @export var xp: int = 1
 @export var loot_table: LootTable
+## Gold dropped on death, rolled in [gold_min, gold_max].
+@export var gold_min: int = 0
+@export var gold_max: int = 0
 ## Starts chasing when the player is this close (px).
 @export var aggro_range: float = 110.0
 ## Gives up when the player is farther than this (px).

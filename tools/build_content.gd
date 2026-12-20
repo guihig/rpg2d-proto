@@ -18,6 +18,7 @@ func _init() -> void:
 	_build_classes()
 	_build_loot_tables()
 	_build_enemies()
+	_build_shops()
 	print("Content built.")
 	quit(0)
 
@@ -474,6 +475,8 @@ func _build_enemies() -> void:
 		{&"max_hp": 8, &"attack": 1, &"move_speed": 65.0, &"crit_multiplier": 1.5}
 	)
 	spider.xp = 3
+	spider.gold_min = 1
+	spider.gold_max = 3
 	spider.loot_table = load("res://data/loot_tables/cave_spider.tres")
 	spider.aggro_range = 110.0
 	spider.leash_range = 200.0
@@ -488,6 +491,8 @@ func _build_enemies() -> void:
 		{&"max_hp": 14, &"defense": 2, &"move_speed": 40.0, &"crit_multiplier": 1.5}
 	)
 	wisp.xp = 6
+	wisp.gold_min = 2
+	wisp.gold_max = 5
 	wisp.loot_table = load("res://data/loot_tables/wisp.tres")
 	wisp.aggro_range = 140.0
 	wisp.leash_range = 230.0
@@ -496,3 +501,24 @@ func _build_enemies() -> void:
 	wisp.preferred_distance = 80.0
 	wisp.patterns = [spread, ring]
 	_save(wisp, "res://data/enemies/wisp.tres")
+
+
+# --- Shops ----------------------------------------------------------------
+
+
+func _build_shops() -> void:
+	var merchant: ShopData = ShopData.new()
+	merchant.id = &"haven_merchant"
+	merchant.display_name = "Brannoc's Supplies"
+	merchant.greeting = "Coin for steel, steel for coin. Bring me what the caves spit out."
+	for item_id: StringName in [
+		&"health_potion",
+		&"greater_potion",
+		&"rusty_dagger",
+		&"iron_sword",
+		&"round_shield",
+		&"war_pike",
+		&"crystal_staff",
+	]:
+		merchant.stock.append(_items[item_id])
+	_save(merchant, "res://data/shops/haven_merchant.tres")

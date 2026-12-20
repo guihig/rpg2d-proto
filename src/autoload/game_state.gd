@@ -8,12 +8,15 @@ const CLASSES: Dictionary[StringName, String] = {
 	&"mage": "res://data/classes/mage.tres",
 }
 const DEFAULT_CLASS: StringName = &"warrior"
+const HUB_SCENE: String = "res://src/world/hub/hub.tscn"
 
 var rng: RandomNumberGenerator = RandomNumberGenerator.new()
 var seed_value: int = 0
 var hardcore: bool = false
 ## The current character. Use ensure_character() when a scene needs one.
 var character: Character
+## Marker under the next level's Spawns node where the player appears.
+var spawn_point: StringName = &"Default"
 
 ## Shortcut kept for systems that only care about the bag.
 var inventory: Inventory:

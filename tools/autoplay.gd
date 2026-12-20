@@ -1,7 +1,9 @@
 extends SceneTree
 ## Bot that plays the test room through the real input actions, for smoke tests
 ## and recordings (it presses the same actions a player would).
-##   godot --path . -s tools/autoplay.gd -- [seconds] [warrior|ranger|mage]
+##   godot --path . -s tools/autoplay.gd -- [seconds] [warrior|ranger|mage] [hub]
+## With "hub" it starts in town: talks to the elder, buys at the merchant, uses
+## the stash, then takes the gate down and fights.
 ##   godot --path . -s tools/autoplay.gd --write-movie out.avi --fixed-fps 30 -- 15 mage
 ## Saves go to user://autoplay_saves/ so a real save is never touched.
 ## Prints a summary at the end.
@@ -10,6 +12,30 @@ extends SceneTree
 ## (EventBus, GameState…) would fail to compile. Use groups + duck typing.
 
 const SCENE: String = "res://src/world/test_room.tscn"
+const HUB_SCENE: String = "res://src/world/hub/hub.tscn"
+## Scripted town visit: walk to a point, tap an action, or wait.
+const HUB_TOUR: Array[Dictionary] = [
+	{"to": Vector2(216, 186)},
+	{"tap": &"interact", "wait": 1.4},
+	{"tap": &"interact", "wait": 1.4},
+	{"tap": &"interact", "wait": 1.4},
+	{"tap": &"interact", "wait": 1.4},
+	{"tap": &"interact", "wait": 0.6},
+	{"to": Vector2(88, 118)},
+	{"tap": &"interact", "wait": 1.0},
+	{"tap": &"ui_down", "wait": 0.6},
+	{"tap": &"ui_accept", "wait": 1.2},
+	{"tap": &"ui_cancel", "wait": 0.4},
+	{"to": Vector2(200, 150)},
+	{"to": Vector2(440, 150)},
+	{"to": Vector2(450, 134)},
+	{"tap": &"interact", "wait": 1.0},
+	{"tap": &"ui_accept", "wait": 1.2},
+	{"tap": &"ui_cancel", "wait": 0.4},
+	{"to": Vector2(240, 150)},
+	{"to": Vector2(240, 46)},
+	{"tap": &"interact", "wait": 1.5},
+]
 const SPIN_EVERY: float = 3.5
 const CHARGE_TIME: float = 0.55
 
@@ -25,6 +51,8 @@ var _potions: int = 0
 var _class_id: StringName = &"warrior"
 var _ranged: bool = false
 var _bag_shown: bool = false
+var _tour: Array[Dictionary] = []
+var _tour_wait: float = 0.0
 
 
 func _initialize() -> void:
@@ -37,7 +65,12 @@ func _initialize() -> void:
 	root.get_node(^"GameState").call(&"reseed", 4242)
 	var character: Object = root.get_node(^"GameState").call(&"new_character", _class_id)
 	_ranged = character.get(&"class_data").get(&"attack_style") == 1
-	change_scene_to_file(SCENE)
+	if args.size() > 2 and args[2] == "hub":
+		_tour = HUB_TOUR.duplicate()
+		character.call(&"add_gold", 60)
+		change_scene_to_file(HUB_SCENE)
+	else:
+		change_scene_to_file(SCENE)
 	await process_frame
 	await process_frame
 	root.get_node(^"EventBus").enemy_killed.connect(
@@ -55,10 +88,33 @@ func _physics_process(delta: float) -> bool:
 	if player == null or _is_dead(player):
 		_release_all()
 		return false
+	if not _tour.is_empty():
+		_run_tour(player, delta)
+		return false
 	if _show_bag():
 		return false
 	_drive(player, delta)
 	return false
+
+
+func _run_tour(player: Node2D, delta: float) -> void:
+	if root.get_node(^"SceneRouter").call(&"is_busy"):
+		_set_move(Vector2.ZERO)
+		return
+	if _tour_wait > 0.0:
+		_tour_wait -= delta
+		return
+	var step: Dictionary = _tour[0]
+	if step.has("to"):
+		var to_target: Vector2 = step.to - player.global_position
+		if to_target.length() > 3.0:
+			_set_move(to_target)
+			return
+		_set_move(Vector2.ZERO)
+	if step.has("tap"):
+		_tap(step.tap)
+	_tour_wait = step.get("wait", 0.0)
+	_tour.pop_front()
 
 
 ## Opens the inventory for the last 3 seconds (so recordings show it).

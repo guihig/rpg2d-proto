@@ -48,6 +48,7 @@ func _draw_status(player: Player) -> void:
 		if stack != null and stack.item.heal_amount > 0:
 			potions += stack.count
 	UiTheme.draw_text(self, Vector2(6, 31), "Q potions: %d" % potions, UiTheme.TEXT_DIM)
+	UiTheme.draw_text(self, Vector2(76, 31), "%d gold" % character.gold, Color("ffd23f"))
 
 
 func _draw_bag() -> void:

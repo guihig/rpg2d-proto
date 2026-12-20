@@ -1,0 +1,105 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/world/hub/hub.gd" id="1_hub"]
+[ext_resource type="PackedScene" path="res://src/world/hub/hub_map.tscn" id="2_map"]
+[ext_resource type="PackedScene" path="res://src/entities/player/player.tscn" id="3_player"]
+[ext_resource type="PackedScene" path="res://src/entities/npcs/npc.tscn" id="4_npc"]
+[ext_resource type="PackedScene" path="res://src/world/travel_gate.tscn" id="5_gate"]
+[ext_resource type="Script" path="res://src/combat/projectiles/projectile_pool.gd" id="6_pool"]
+[ext_resource type="PackedScene" path="res://src/ui/hud/hud.tscn" id="7_hud"]
+[ext_resource type="PackedScene" path="res://src/ui/inventory/inventory_screen.tscn" id="8_inv"]
+[ext_resource type="Script" path="res://src/ui/shop/shop_screen.gd" id="9_shop"]
+[ext_resource type="Script" path="res://src/ui/stash/stash_screen.gd" id="10_stash"]
+[ext_resource type="Resource" path="res://data/shops/haven_merchant.tres" id="11_shopdata"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/kenney_tiny_dungeon.png" id="tex"]
+
+[sub_resource type="AtlasTexture" id="merchant_tex"]
+atlas = ExtResource("tex")
+region = Rect2(32, 112, 16, 16)
+
+[sub_resource type="AtlasTexture" id="elder_tex"]
+atlas = ExtResource("tex")
+region = Rect2(64, 128, 16, 16)
+
+[sub_resource type="AtlasTexture" id="smith_tex"]
+atlas = ExtResource("tex")
+region = Rect2(48, 112, 16, 16)
+
+[sub_resource type="AtlasTexture" id="chest_tex"]
+atlas = ExtResource("tex")
+region = Rect2(80, 112, 16, 16)
+
+[sub_resource type="AtlasTexture" id="gate_tex"]
+atlas = ExtResource("tex")
+region = Rect2(160, 48, 32, 16)
+
+
+[node name="Hub" type="Node2D"]
+script = ExtResource("1_hub")
+merchant_shop = ExtResource("11_shopdata")
+
+[node name="World" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="Map" parent="World" instance=ExtResource("2_map")]
+
+[node name="Player" parent="World" instance=ExtResource("3_player")]
+position = Vector2(248, 232)
+
+[node name="Merchant" parent="World" instance=ExtResource("4_npc")]
+position = Vector2(88, 94)
+display_name = "Brannoc"
+texture = SubResource("merchant_tex")
+prompt = "Trade"
+
+[node name="Elder" parent="World" instance=ExtResource("4_npc")]
+position = Vector2(216, 168)
+display_name = "Elder Maribel"
+texture = SubResource("elder_tex")
+lines = PackedStringArray("Ah, another one the caves called to.\nYou'll find Haven safe, at least.", "Below us the old tunnels are crawling again.\nSpiders, and worse: wisps, bound echoes of the fallen.", "Trade with Brannoc, keep your spoils in the stash,\nand take the gate north when you are ready.", "If you fall down there, you'll wake up here.\nThe caves always give us back... so far.")
+
+[node name="Smith" parent="World" instance=ExtResource("4_npc")]
+position = Vector2(408, 104)
+display_name = "Tovin the Smith"
+texture = SubResource("smith_tex")
+flip = true
+lines = PackedStringArray("Forge is cold for now. Ore's stuck behind those cave spiders.", "Bring me shards and metal and I'll make something worth swinging.\n(Crafting comes later.)")
+
+[node name="StashChest" parent="World" instance=ExtResource("4_npc")]
+position = Vector2(456, 120)
+display_name = "Stash"
+texture = SubResource("chest_tex")
+prompt = "Open"
+bob = false
+
+[node name="CaveGate" parent="World" instance=ExtResource("5_gate")]
+position = Vector2(240, 32)
+target_scene = "res://src/world/test_room.tscn"
+target_spawn = &"FromHub"
+prompt = "Descend"
+title = "Gate to the Caves"
+texture = SubResource("gate_tex")
+
+[node name="Spawns" type="Node2D" parent="."]
+
+[node name="Default" type="Marker2D" parent="Spawns"]
+position = Vector2(248, 232)
+
+[node name="FromDungeon" type="Marker2D" parent="Spawns"]
+position = Vector2(240, 56)
+
+[node name="Revive" type="Marker2D" parent="Spawns"]
+position = Vector2(232, 184)
+
+[node name="Projectiles" type="Node2D" parent="."]
+script = ExtResource("6_pool")
+
+[node name="HUD" parent="." instance=ExtResource("7_hud")]
+
+[node name="InventoryScreen" parent="." instance=ExtResource("8_inv")]
+
+[node name="ShopScreen" type="CanvasLayer" parent="."]
+script = ExtResource("9_shop")
+
+[node name="StashScreen" type="CanvasLayer" parent="."]
+script = ExtResource("10_stash")
