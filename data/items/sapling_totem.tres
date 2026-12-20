@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_3iype"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/kenney_tiny_dungeon.png" id="2_1a6js"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_3vgvs"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_qrrih"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y7wbd"]
+atlas = ExtResource("2_1a6js")
+region = Rect2(112, 160, 16, 16)
+
+[sub_resource type="Resource" id="Resource_hcb8y"]
+script = ExtResource("3_3vgvs")
+stat = &"magic"
+flat = 1.0
+
+[sub_resource type="Resource" id="Resource_bsvpc"]
+script = ExtResource("3_3vgvs")
+stat = &"max_hp"
+flat = 3.0
+
+[resource]
+script = ExtResource("4_qrrih")
+weapon_type = &"totem"
+modifiers = Array[ExtResource("3_3vgvs")]([SubResource("Resource_hcb8y"), SubResource("Resource_bsvpc")])
+affix_pool = ExtResource("1_3iype")
+id = &"sapling_totem"
+display_name = "Sapling Totem"
+icon = SubResource("AtlasTexture_y7wbd")
+value = 5
+description = "Still growing. Water occasionally."

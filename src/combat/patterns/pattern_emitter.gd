@@ -14,6 +14,9 @@ signal finished
 @export var attack_stat: StringName = &"attack"
 ## Skill credited with bullet hits (e.g. &"ranged", &"magic").
 @export var skill: StringName = &""
+## Who gets credit for hits (default: the scene owner). Set it for emitters
+## built in code, which have no owner (Echo bursts, minions).
+var source: Node
 
 var _pattern: BulletPattern
 var _aim: Vector2 = Vector2.RIGHT
@@ -66,4 +69,6 @@ func _emit_wave() -> void:
 			_pattern.lifetime
 		)
 		if projectile != null:
-			projectile.configure_source(owner, stats, attack_stat, skill, _pattern.pierce)
+			projectile.configure_source(
+				source if source != null else owner, stats, attack_stat, skill, _pattern.pierce
+			)

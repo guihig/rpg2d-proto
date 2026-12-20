@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="TalentData" format=3]
+
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="1_38kv7"]
+[ext_resource type="Script" path="res://src/progression/talents/talent_data.gd" id="2_1prtn"]
+
+[sub_resource type="Resource" id="Resource_qmldn"]
+script = ExtResource("1_38kv7")
+stat = &"defense"
+flat = 2.0
+
+[resource]
+script = ExtResource("2_1prtn")
+id = &"druid_bark_skin"
+display_name = "Bark Skin"
+description = "+2 defense per rank."
+max_rank = 3
+modifiers = Array[ExtResource("1_38kv7")]([SubResource("Resource_qmldn")])

@@ -27,6 +27,8 @@ var character: Character
 ## Closest Interactable in range (updated every physics frame).
 var focused_interactable: Interactable
 var mana: float = 0.0
+## Class-specific charged attacks (summon, bloom, mana costs).
+var abilities: ClassAbilities
 var _dodge_cooldown_left: float = 0.0
 var _echo_cooldown_left: float = 0.0
 var _guard_left: float = 0.0
@@ -68,7 +70,12 @@ func _ready() -> void:
 	_echo_emitter.stats = stats
 	_echo_emitter.attack_stat = character.class_data.attack_stat
 	_echo_emitter.skill = character.class_data.main_skill
+	_echo_emitter.source = self
 	add_child(_echo_emitter)
+	abilities = ClassAbilities.new()
+	abilities.name = "ClassAbilities"
+	abilities.player = self
+	add_child(abilities)
 	mana = max_mana()
 
 
@@ -141,6 +148,17 @@ func refresh_stats() -> void:
 
 func max_mana() -> int:
 	return int(stats.get_stat(&"max_mp"))
+
+
+## Minion shot plus the Empowered Spirits talent's extra bolts.
+func boosted_minion_pattern(pattern: BulletPattern) -> BulletPattern:
+	var extra: int = int(character.talents.value(&"minion_shots"))
+	if pattern == null or extra <= 0:
+		return pattern
+	var boosted: BulletPattern = pattern.duplicate()
+	boosted.count += extra
+	boosted.spread_degrees = maxf(boosted.spread_degrees, 0.0) + 12.0 * extra
+	return boosted
 
 
 ## Class pattern plus talent extra shots (spread widened to fit them).
@@ -272,13 +290,18 @@ func use_echo() -> bool:
 	_echo_cooldown_left = echo_cooldown(echo)
 	if echo.burst_pattern != null:
 		_echo_emitter.fire(echo.burst_pattern, facing)
-	_guard_left = echo.guard_time
-	hurtbox.invulnerable = true
-	sprite.modulate = ECHO_COLOR
+	guard(echo.guard_time, ECHO_COLOR)
 	Fx.shake(0.3)
 	Fx.float_text(get_parent(), global_position + Vector2(0, -10), echo.power_name, ECHO_COLOR)
 	EventBus.echo_used.emit(echo)
 	return true
+
+
+## Untouchable for `seconds` (tinted); extends a running guard, never shortens.
+func guard(seconds: float, tint: Color) -> void:
+	_guard_left = maxf(_guard_left, seconds)
+	hurtbox.invulnerable = true
+	sprite.modulate = tint
 
 
 # --- XP -----------------------------------------------------------------

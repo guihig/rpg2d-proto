@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_ki8ha"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/kenney_tiny_dungeon.png" id="2_k1fn5"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_psude"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_iw705"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ycrbl"]
+atlas = ExtResource("2_k1fn5")
+region = Rect2(128, 160, 16, 16)
+
+[sub_resource type="Resource" id="Resource_tpt2x"]
+script = ExtResource("3_psude")
+stat = &"magic"
+flat = 4.0
+
+[sub_resource type="Resource" id="Resource_laleu"]
+script = ExtResource("3_psude")
+stat = &"max_mp"
+flat = 10.0
+
+[resource]
+script = ExtResource("4_iw705")
+weapon_type = &"rod"
+modifiers = Array[ExtResource("3_psude")]([SubResource("Resource_tpt2x"), SubResource("Resource_laleu")])
+affix_pool = ExtResource("1_ki8ha")
+id = &"rod_of_many"
+display_name = "Rod of Many"
+icon = SubResource("AtlasTexture_ycrbl")
+rarity = 2
+value = 60
+description = "Every spirit it ever held left a little behind."

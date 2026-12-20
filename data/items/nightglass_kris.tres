@@ -1,0 +1,37 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_vova2"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/kenney_tiny_dungeon.png" id="2_5rvbv"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_s1ihe"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_wrhhh"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_knrki"]
+atlas = ExtResource("2_5rvbv")
+region = Rect2(112, 128, 16, 16)
+
+[sub_resource type="Resource" id="Resource_fvf2l"]
+script = ExtResource("3_s1ihe")
+stat = &"attack"
+flat = 3.0
+
+[sub_resource type="Resource" id="Resource_sib3v"]
+script = ExtResource("3_s1ihe")
+stat = &"crit_chance"
+flat = 0.08
+
+[sub_resource type="Resource" id="Resource_ahc8m"]
+script = ExtResource("3_s1ihe")
+stat = &"crit_multiplier"
+flat = 0.25
+
+[resource]
+script = ExtResource("4_wrhhh")
+weapon_type = &"dagger"
+modifiers = Array[ExtResource("3_s1ihe")]([SubResource("Resource_fvf2l"), SubResource("Resource_sib3v"), SubResource("Resource_ahc8m")])
+affix_pool = ExtResource("1_vova2")
+id = &"nightglass_kris"
+display_name = "Nightglass Kris"
+icon = SubResource("AtlasTexture_knrki")
+rarity = 2
+value = 60
+description = "The wavy blade drinks the lamplight."

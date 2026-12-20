@@ -12,10 +12,10 @@ func _leveled(class_data: ClassData, level: int) -> Character:
 
 
 func test_every_class_has_a_five_node_branch() -> void:
-	for id: String in ["warrior", "ranger", "mage"]:
-		var class_data: ClassData = load("res://data/classes/%s.tres" % id)
-		assert_eq(class_data.talents.size(), 5, id)
-		assert_ne(class_data.talent_branch_name, "", id)
+	assert_eq(GameState.all_classes().size(), 6)
+	for class_data: ClassData in GameState.all_classes():
+		assert_eq(class_data.talents.size(), 5, class_data.id)
+		assert_ne(class_data.talent_branch_name, "", class_data.id)
 
 
 func test_one_point_per_level() -> void:
@@ -104,8 +104,8 @@ func test_echo_fits_every_class_but_never_as_quest_gear() -> void:
 	var echo: EchoData = ItemDB.get_item(&"wisp_echo")
 	assert_not_null(echo)
 	assert_eq(echo.slot, EquipmentData.Slot.ECHO)
-	for id: String in ["warrior", "ranger", "mage"]:
-		assert_true(load("res://data/classes/%s.tres" % id).can_use(echo), id)
+	for class_data: ClassData in GameState.all_classes():
+		assert_true(class_data.can_use(echo), class_data.id)
 	var character: Character = Character.create(WARRIOR)
 	var rng: RandomNumberGenerator = RandomNumberGenerator.new()
 	for seed_value: int in 20:

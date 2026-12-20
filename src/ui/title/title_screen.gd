@@ -6,7 +6,7 @@ const GAME_SCENE: String = GameState.HUB_SCENE
 const TITLE: String = "RPG2D"
 
 var _menu: VBoxContainer
-var _class_select: HBoxContainer
+var _class_select: GridContainer
 var _info: Label
 var _time: float = 0.0
 
@@ -94,63 +94,68 @@ func _on_continue() -> void:
 
 
 func _build_class_select() -> void:
-	_class_select = HBoxContainer.new()
-	_class_select.position = Vector2(48, 90)
-	_class_select.add_theme_constant_override(&"separation", 8)
+	_class_select = GridContainer.new()
+	_class_select.columns = 3
+	_class_select.position = Vector2(18, 80)
+	_class_select.add_theme_constant_override(&"h_separation", 6)
+	_class_select.add_theme_constant_override(&"v_separation", 6)
 	add_child(_class_select)
 	for class_data: ClassData in GameState.all_classes():
 		_class_select.add_child(_class_card(class_data))
 	_info = Label.new()
-	_info.position = Vector2(48, 240)
+	_info.position = Vector2(48, 250)
 	_info.size = Vector2(384, 12)
 	_info.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_info.add_theme_color_override(&"font_color", UiTheme.TEXT_DIM)
 	add_child(_info)
 
 
+## Compact card: portrait on the left; name, stats and blurb on the right.
 func _class_card(class_data: ClassData) -> Button:
 	var card: Button = Button.new()
-	card.custom_minimum_size = Vector2(122, 140)
+	card.custom_minimum_size = Vector2(144, 78)
 	card.pressed.connect(_start_new_game.bind(class_data.id))
 	card.mouse_entered.connect(card.grab_focus)
 	card.focus_entered.connect(_on_card_focused.bind(class_data))
 
-	var box: VBoxContainer = VBoxContainer.new()
-	box.set_anchors_preset(Control.PRESET_FULL_RECT)
-	box.offset_left = 6
-	box.offset_top = 6
-	box.offset_right = -6
-	box.offset_bottom = -6
-	box.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	card.add_child(box)
+	var row: HBoxContainer = HBoxContainer.new()
+	row.set_anchors_preset(Control.PRESET_FULL_RECT)
+	row.offset_left = 4
+	row.offset_top = 4
+	row.offset_right = -4
+	row.offset_bottom = -4
+	row.add_theme_constant_override(&"separation", 4)
+	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	card.add_child(row)
 
 	var portrait: TextureRect = TextureRect.new()
 	portrait.texture = class_data.sprite
-	portrait.custom_minimum_size = Vector2(32, 32)
+	portrait.custom_minimum_size = Vector2(24, 24)
+	portrait.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
 	portrait.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	portrait.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	portrait.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	box.add_child(portrait)
+	portrait.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	row.add_child(portrait)
 
-	var name_label: Label = _label(class_data.display_name, UiTheme.ACCENT)
-	name_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	box.add_child(name_label)
-
+	var box: VBoxContainer = VBoxContainer.new()
+	box.add_theme_constant_override(&"separation", 0)
+	box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	box.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	row.add_child(box)
+	box.add_child(_label(class_data.display_name, UiTheme.ACCENT))
 	var stats: StatBlock = class_data.base_stats
 	var main_stat: String = "MAG" if class_data.attack_stat == &"magic" else "ATK"
 	var main_value: int = stats.magic if class_data.attack_stat == &"magic" else stats.attack
 	box.add_child(
 		_label(
-			(
-				"HP %d  %s %d  DEF %d\nSPD %d"
-				% [stats.max_hp, main_stat, main_value, stats.defense, roundi(stats.move_speed)]
-			),
+			"HP %d %s %d DEF %d" % [stats.max_hp, main_stat, main_value, stats.defense],
 			UiTheme.TEXT
 		)
 	)
 	var description: Label = _label(class_data.description, UiTheme.TEXT_DIM)
 	description.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	description.custom_minimum_size = Vector2(110, 0)
+	description.custom_minimum_size = Vector2(108, 0)
 	box.add_child(description)
 	return card
 

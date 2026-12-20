@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="TalentData" format=3]
+
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="1_8j127"]
+[ext_resource type="Script" path="res://src/progression/talents/talent_data.gd" id="2_xfrc4"]
+
+[resource]
+script = ExtResource("2_xfrc4")
+id = &"rogue_shadow_dance"
+display_name = "Shadow Dance"
+description = "Stay untouchable 0.4s longer after a shadowstep."
+level_required = 4
+special = &"dash_guard"
+special_value = 0.4

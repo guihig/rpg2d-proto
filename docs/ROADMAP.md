@@ -44,6 +44,7 @@ Follow-ups noticed during M2 (not blocking):
 - M3 note: the Mage is fragile against packed rooms; Echo + Warding talent help, re-check in playtests
 - Next talent work: the other 2 branches per class (GDD: 3 × 5)
 - Bot: ranged classes can't aim (they face their movement), so they lose locked rooms and the boss; teach `tools/autoplay.gd` to aim via fake mouse input
+- Bot fixed: it "held" attack with `Input.action_press`, which sends no input event, so it never used charged attacks before the six-class update
 - Boss tuning (450 HP, def 5): bot Warrior at level 4 wins in ~30 s; re-tune with real playtests
 
 ## Milestone 3: Vertical slice ← current
@@ -55,6 +56,7 @@ Follow-ups noticed during M2 (not blocking):
 - [x] Boss: The Hollow Warden (`src/entities/enemies/boss/`, tuned by `BossData`), 3 phases at 66%/33% with roars (invulnerable, clears bullets); telegraphed slam + charge, fan/ring/spiral patterns, bat summons (capped), enrage speed; HUD boss bar; arena `heart.tscn` behind the Hollow's Heart door; quest "The Heart of the Hollow" (epic reward)
 - [ ] Crafting bench (anvil placeholder is in town)
 - [x] Echo system: Echo equipment slot (any class), `EchoData` (passive modifiers + active power: mana cost, cooldown, burst pattern, brief guard). Wisp Echo "Spirit Burst" from the Smith's quest "Bound in Shards" (3 spirit shards) or rarely from the Warden. R / RB to use; HUD mana bar + Echo cooldown icon
+- [x] Three more classes: Rogue (Shadowstep dash strike), Summoner (spirit minions, `Minion`), Druid (Bloom heal + thorns). Charged attacks are data-driven (`ClassData.charged_action`, mana cost; `ClassAbilities` on the Player). New weapon types: rod, totem (+ daggers for the Rogue). Class select is a 3×2 grid
 - [x] Talents: `TalentData` + `TalentBook` (1 point per level, nodes unlock in order, ranks, refundable). One 5-node branch per class (Juggernaut / Marksman / Arcanist) with stat ranks and specials (double spin, heal on kill, dodge cooldown, extra shots, mana regen, Echo efficiency). Talent screen on T / L3
 - [ ] Hardcore toggle, audio pass, original art pass
 

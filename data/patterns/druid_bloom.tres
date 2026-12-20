@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="BulletPattern" format=3]
+
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="1_jckqi"]
+
+[resource]
+script = ExtResource("1_jckqi")
+count = 10
+spread_degrees = 360.0
+speed = 120.0
+damage = 2
+lifetime = 0.5
+pierce = 1
+windup = 0.0

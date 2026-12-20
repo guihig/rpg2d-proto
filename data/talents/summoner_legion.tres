@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="TalentData" format=3]
+
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="1_jsqvr"]
+[ext_resource type="Script" path="res://src/progression/talents/talent_data.gd" id="2_4hr0k"]
+
+[resource]
+script = ExtResource("2_4hr0k")
+id = &"summoner_legion"
+display_name = "Legion"
+description = "One more spirit at a time."
+level_required = 4
+special = &"extra_minions"
+special_value = 1.0

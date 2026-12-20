@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_1mo3a"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/kenney_tiny_dungeon.png" id="2_lahwa"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_andct"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_cu7ee"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vplv3"]
+atlas = ExtResource("2_lahwa")
+region = Rect2(80, 160, 16, 16)
+
+[sub_resource type="Resource" id="Resource_73wta"]
+script = ExtResource("3_andct")
+stat = &"magic"
+flat = 1.0
+
+[sub_resource type="Resource" id="Resource_gill8"]
+script = ExtResource("3_andct")
+stat = &"max_mp"
+flat = 4.0
+
+[resource]
+script = ExtResource("4_cu7ee")
+weapon_type = &"rod"
+modifiers = Array[ExtResource("3_andct")]([SubResource("Resource_73wta"), SubResource("Resource_gill8")])
+affix_pool = ExtResource("1_1mo3a")
+id = &"bone_rod"
+display_name = "Bone Rod"
+icon = SubResource("AtlasTexture_vplv3")
+value = 5
+description = "Carved from something that used to walk."

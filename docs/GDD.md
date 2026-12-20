@@ -22,10 +22,13 @@ by using them and grow a character that feels distinctly yours.
 ## Core loop
 Hub (shop, craft, quests, stash) → choose a dungeon → fight, loot and level skills → boss → return (or die: lose the run's unbanked loot, or the character in Hardcore) → craft and upgrade → repeat.
 
-## Classes (MVP: 3, later: 6)
-- **Warrior**: melee, a charged cleave, high defense. Uses swords and axes.
-- **Ranger**: ranged, a charged piercing shot, mobility. Uses bows and spears.
-- **Mage**: projectile spells, a charged AoE, mana management. Uses staffs and rods.
+## Classes (6)
+- **Warrior**: melee, a charged spin, high defense. Uses swords, axes, hammers, daggers and shields.
+- **Ranger**: ranged, a charged piercing volley, mobility. Uses spears and daggers.
+- **Mage**: projectile spells, a charged nova, the most magic. Uses wands and staffs.
+- **Rogue**: very fast melee stabs, high crit. Charged **Shadowstep**: dash through enemies, untouchable, hitting all of them. Uses daggers.
+- **Summoner**: weak bolts. Charged **Bind Spirit** (mana): spirits orbit you and shoot nearby enemies for 15 s (2 at a time). Uses rods and wands.
+- **Druid**: sturdy caster with short thorn spreads. Charged **Bloom** (mana): heal yourself and burst a ring of thorns. Uses totems and staffs.
 
 Each class has a basic attack, a charged attack, 3 active skills, 1 Echo slot and a talent tree.
 

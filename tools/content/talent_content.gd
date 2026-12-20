@@ -150,6 +150,123 @@ func mage_talents() -> Array[TalentData]:
 	]
 
 
+func rogue_talents() -> Array[TalentData]:
+	return [
+		_talent(
+			&"rogue_keen_edge",
+			"Keen Edge",
+			"+5% crit chance per rank.",
+			3,
+			2,
+			[_mod(&"crit_chance", 0.05)]
+		),
+		_talent(
+			&"rogue_quickness",
+			"Quickness",
+			"+5% move speed per rank.",
+			3,
+			3,
+			[_mod(&"move_speed", 0, 0.05)]
+		),
+		_talent(
+			&"rogue_shadow_dance",
+			"Shadow Dance",
+			"Stay untouchable 0.4s longer after a shadowstep.",
+			1,
+			4,
+			[],
+			&"dash_guard",
+			0.4
+		),
+		_talent(
+			&"rogue_lethality",
+			"Lethality",
+			"+25% crit damage per rank.",
+			2,
+			5,
+			[_mod(&"crit_multiplier", 0.25)]
+		),
+		_talent(
+			&"rogue_flurry", "Flurry", "Basic stabs are 30% faster.", 1, 7, [], &"attack_speed", 0.3
+		),
+	]
+
+
+func summoner_talents() -> Array[TalentData]:
+	return [
+		_talent(
+			&"summoner_soul_well", "Soul Well", "+5 max MP per rank.", 3, 2, [_mod(&"max_mp", 5)]
+		),
+		_talent(
+			&"summoner_dark_pact", "Dark Pact", "+2 magic per rank.", 3, 3, [_mod(&"magic", 2)]
+		),
+		_talent(
+			&"summoner_legion",
+			"Legion",
+			"One more spirit at a time.",
+			1,
+			4,
+			[],
+			&"extra_minions",
+			1.0
+		),
+		_talent(
+			&"summoner_lingering",
+			"Lingering Spirits",
+			"Spirits last 50% longer per rank.",
+			2,
+			5,
+			[],
+			&"minion_duration",
+			0.5
+		),
+		_talent(
+			&"summoner_empowered",
+			"Empowered Spirits",
+			"Spirits fire an extra bolt.",
+			1,
+			7,
+			[],
+			&"minion_shots",
+			1.0
+		),
+	]
+
+
+func druid_talents() -> Array[TalentData]:
+	return [
+		_talent(
+			&"druid_bark_skin", "Bark Skin", "+2 defense per rank.", 3, 2, [_mod(&"defense", 2)]
+		),
+		_talent(
+			&"druid_wild_growth", "Wild Growth", "+2 magic per rank.", 3, 3, [_mod(&"magic", 2)]
+		),
+		_talent(
+			&"druid_rejuvenation",
+			"Rejuvenation",
+			"Bloom heals 50% more.",
+			1,
+			4,
+			[],
+			&"bloom_heal",
+			0.5
+		),
+		_talent(
+			&"druid_thornguard", "Thornguard", "+6 max HP per rank.", 2, 5, [_mod(&"max_hp", 6)]
+		),
+		_talent(
+			&"druid_overgrowth",
+			"Overgrowth",
+			"Bloom fires 6 more thorns.",
+			1,
+			7,
+			[],
+			&"extra_charged_shots",
+			6.0
+		),
+	]
+
+
 func build_echoes() -> EchoData:
 	var echo: EchoData = EchoData.new()
 	echo.id = &"wisp_echo"

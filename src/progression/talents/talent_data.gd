@@ -4,7 +4,8 @@ extends Resource
 ## `special_value` to a named special effect the game code reads through
 ## Character.talent_value(special).
 ## Specials in use: spin_double, heal_on_kill, dodge_cooldown, extra_shots,
-## extra_charged_shots, mana_regen, echo_efficiency.
+## extra_charged_shots, mana_regen, echo_efficiency, dash_guard, attack_speed,
+## extra_minions, minion_duration, minion_shots, bloom_heal.
 
 @export var id: StringName
 @export var display_name: String

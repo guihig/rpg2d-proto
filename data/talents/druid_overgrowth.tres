@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="TalentData" format=3]
+
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="1_g0svf"]
+[ext_resource type="Script" path="res://src/progression/talents/talent_data.gd" id="2_lqspn"]
+
+[resource]
+script = ExtResource("2_lqspn")
+id = &"druid_overgrowth"
+display_name = "Overgrowth"
+description = "Bloom fires 6 more thorns."
+level_required = 7
+special = &"extra_charged_shots"
+special_value = 6.0

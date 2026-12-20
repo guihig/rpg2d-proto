@@ -6,6 +6,9 @@ const CLASSES: Dictionary[StringName, String] = {
 	&"warrior": "res://data/classes/warrior.tres",
 	&"ranger": "res://data/classes/ranger.tres",
 	&"mage": "res://data/classes/mage.tres",
+	&"rogue": "res://data/classes/rogue.tres",
+	&"summoner": "res://data/classes/summoner.tres",
+	&"druid": "res://data/classes/druid.tres",
 }
 const DEFAULT_CLASS: StringName = &"warrior"
 const HUB_SCENE: String = "res://src/world/hub/hub.tscn"

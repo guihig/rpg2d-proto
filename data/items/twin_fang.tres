@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_ok1f7"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/kenney_tiny_dungeon.png" id="2_10oic"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_hswfv"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_efl76"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sf55n"]
+atlas = ExtResource("2_10oic")
+region = Rect2(112, 128, 16, 16)
+
+[sub_resource type="Resource" id="Resource_tjug1"]
+script = ExtResource("3_hswfv")
+stat = &"attack"
+flat = 2.0
+
+[sub_resource type="Resource" id="Resource_g6smt"]
+script = ExtResource("3_hswfv")
+stat = &"crit_chance"
+flat = 0.06
+
+[resource]
+script = ExtResource("4_efl76")
+weapon_type = &"dagger"
+modifiers = Array[ExtResource("3_hswfv")]([SubResource("Resource_tjug1"), SubResource("Resource_g6smt")])
+affix_pool = ExtResource("1_ok1f7")
+id = &"twin_fang"
+display_name = "Twin Fang"
+icon = SubResource("AtlasTexture_sf55n")
+rarity = 1
+value = 20
+description = "Two points, one purpose."

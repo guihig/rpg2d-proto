@@ -1,0 +1,50 @@
+[gd_resource type="Resource" script_class="ClassData" format=3]
+
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="1_5ea5m"]
+[ext_resource type="Script" path="res://src/progression/class_data.gd" id="2_deoox"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/kenney_tiny_dungeon.png" id="3_v7efc"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="4_ypi2k"]
+[ext_resource type="Resource" path="res://data/items/rusty_dagger.tres" id="5_4qwqn"]
+[ext_resource type="Resource" path="res://data/items/health_potion.tres" id="6_5m8ep"]
+[ext_resource type="Script" path="res://src/progression/talents/talent_data.gd" id="7_pehxp"]
+[ext_resource type="Resource" path="res://data/talents/rogue_keen_edge.tres" id="8_g0b3c"]
+[ext_resource type="Resource" path="res://data/talents/rogue_quickness.tres" id="9_3pdey"]
+[ext_resource type="Resource" path="res://data/talents/rogue_shadow_dance.tres" id="10_oe6dt"]
+[ext_resource type="Resource" path="res://data/talents/rogue_lethality.tres" id="11_ikqum"]
+[ext_resource type="Resource" path="res://data/talents/rogue_flurry.tres" id="12_0emij"]
+
+[sub_resource type="Resource" id="Resource_cd0hf"]
+script = ExtResource("1_5ea5m")
+max_hp = 26
+max_mp = 6
+attack = 3
+defense = 2
+move_speed = 108.0
+crit_chance = 0.2
+crit_multiplier = 2.0
+
+[sub_resource type="Resource" id="Resource_0he5m"]
+script = ExtResource("1_5ea5m")
+max_hp = 3
+move_speed = 0.0
+crit_chance = 0.0
+crit_multiplier = 0.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pcq5u"]
+atlas = ExtResource("3_v7efc")
+region = Rect2(48, 144, 16, 16)
+
+[resource]
+script = ExtResource("2_deoox")
+id = &"rogue"
+display_name = "Rogue"
+description = "Quick stabs, deadly crits. Hold attack to shadowstep through foes."
+sprite = SubResource("AtlasTexture_pcq5u")
+base_stats = SubResource("Resource_cd0hf")
+growth = SubResource("Resource_0he5m")
+allowed_weapon_types = Array[StringName]([&"dagger"])
+charged_action = &"shadowstep"
+attack_speed = 1.4
+starting_items = Array[ExtResource("4_ypi2k")]([ExtResource("5_4qwqn"), ExtResource("6_5m8ep")])
+talents = Array[ExtResource("7_pehxp")]([ExtResource("8_g0b3c"), ExtResource("9_3pdey"), ExtResource("10_oe6dt"), ExtResource("11_ikqum"), ExtResource("12_0emij")])
+talent_branch_name = "Assassin"

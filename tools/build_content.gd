@@ -6,18 +6,22 @@ extends SceneTree
 ## tune them in the Inspector. Re-running OVERWRITES them.
 
 const TalentContent = preload("res://tools/content/talent_content.gd")
+const ClassContent = preload("res://tools/content/class_content.gd")
 const SHEET: String = "res://assets/tilesets/kenney_tiny_dungeon.png"
 
 var _texture: Texture2D
 var _items: Dictionary[StringName, ItemData] = {}
 var _extra: TalentContent
+var _more_classes: ClassContent
 
 
 func _init() -> void:
 	_texture = load(SHEET)
 	_extra = TalentContent.new(self)
+	_more_classes = ClassContent.new(self, _extra)
 	var affixes: AffixPool = _build_affixes()
 	_build_items(affixes)
+	_more_classes.build_items(affixes, _items)
 	_items[&"wisp_echo"] = _extra.build_echoes()
 	_build_classes()
 	_build_loot_tables()
@@ -426,6 +430,7 @@ func _build_classes() -> void:
 	mage.talent_branch_name = "Arcanist"
 	mage.talents = _extra.mage_talents()
 	_save(mage, "res://data/classes/mage.tres")
+	_more_classes.build_classes(_items)
 
 
 # --- Loot -----------------------------------------------------------------

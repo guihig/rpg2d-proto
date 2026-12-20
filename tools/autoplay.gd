@@ -1,7 +1,7 @@
 extends SceneTree
 ## Bot that plays the test room through the real input actions, for smoke tests
 ## and recordings (it presses the same actions a player would).
-##   godot --path . -s tools/autoplay.gd -- [seconds] [warrior|ranger|mage] [hub|boss]
+##   godot --path . -s tools/autoplay.gd -- [seconds] [class id] [hub|boss] [noecho]
 ## With "boss" it starts in the Warden's arena with a level 4 character
 ## wearing the Wisp Echo (add "noecho" to fight without it). The bot spends
 ## talent points as it levels and uses the Echo when enemies are close.
@@ -52,6 +52,8 @@ var _hits_taken: int = 0
 var _dodges: int = 0
 var _potions: int = 0
 var _echoes: int = 0
+var _deaths: int = 0
+var _max_minions_seen: int = 0
 var _class_id: StringName = &"warrior"
 var _ranged: bool = false
 var _bag_shown: bool = false
@@ -95,6 +97,8 @@ func _initialize() -> void:
 				_boss_dead_at = _time
 	)
 	root.get_node(^"EventBus").player_damaged.connect(func(_i: Object) -> void: _hits_taken += 1)
+	root.get_node(^"EventBus").player_died.connect(func() -> void: _deaths += 1)
+	root.get_node(^"EventBus").echo_used.connect(func(_e: Resource) -> void: _echoes += 1)
 
 
 func _physics_process(delta: float) -> bool:
@@ -106,6 +110,7 @@ func _physics_process(delta: float) -> bool:
 	if player == null or _is_dead(player):
 		_release_all()
 		return false
+	_max_minions_seen = maxi(_max_minions_seen, get_nodes_in_group(&"minions").size())
 	if _boss_awake_at < 0.0:
 		var boss: Node = get_first_node_in_group(&"boss")
 		if boss != null and boss.get(&"awake"):
@@ -185,13 +190,12 @@ func _drive(player: Node2D, delta: float) -> void:
 	var distance: float = to_enemy.length()
 	if distance < 70.0 and _ready_echo(player):
 		_tap(&"echo")
-		_echoes += 1
 
 	if _charging >= 0.0:
 		_charging += delta
 		_set_move(to_enemy if distance > 10.0 else Vector2.ZERO)
 		if _charging >= CHARGE_TIME + 0.1:
-			Input.action_release(&"attack")
+			_hold(&"attack", false)
 			_charging = -1.0
 			_spin_timer = SPIN_EVERY
 		return
@@ -204,7 +208,7 @@ func _drive(player: Node2D, delta: float) -> void:
 	else:
 		_set_move(to_enemy * 0.05)  # face it without walking through
 		if _spin_timer <= 0.0:
-			Input.action_press(&"attack")
+			_hold(&"attack", true)
 			_charging = 0.0
 		elif _attack_timer <= 0.0:
 			_tap(&"attack")
@@ -220,7 +224,7 @@ func _drive_ranged(to_enemy: Vector2, distance: float) -> void:
 	if distance > 110.0:
 		return
 	if _spin_timer <= 0.0:
-		Input.action_press(&"attack")
+		_hold(&"attack", true)
 		_charging = 0.0
 	elif _attack_timer <= 0.0:
 		_tap(&"attack")
@@ -270,6 +274,15 @@ func _tap(action: StringName) -> void:
 	release.action = action
 	release.pressed = false
 	Input.parse_input_event.call_deferred(release)
+
+
+## Press or release through a real input event (Input.action_press alone
+## sends no event, so states that react to presses never see it).
+func _hold(action: StringName, pressed: bool) -> void:
+	var event: InputEventAction = InputEventAction.new()
+	event.action = action
+	event.pressed = pressed
+	Input.parse_input_event(event)
 
 
 func _release_all() -> void:
@@ -385,15 +398,20 @@ func _finish() -> void:
 	var health: Object = player.get(&"health") if player else null
 	print(
 		(
-			"AUTOPLAY %s %.1fs kills=%d hits=%d dodges=%d potions=%d echoes=%d items=%d hp=%s %s"
+			(
+				"AUTOPLAY %s %.1fs deaths=%d kills=%d hits=%d dodges=%d potions=%d echoes=%d"
+				+ " minions=%d items=%d hp=%s %s"
+			)
 			% [
 				_class_id,
 				_time,
+				_deaths,
 				_kills,
 				_hits_taken,
 				_dodges,
 				_potions,
 				_echoes,
+				_max_minions_seen,
 				root.get_node(^"GameState").inventory.used_slots(),
 				"%d/%d" % [health.get(&"current"), health.get(&"max_health")] if health else "-",
 				_progress(),
@@ -412,6 +430,18 @@ func _progress() -> String:
 		boss = (
 			" boss_fight=%.1fs%s" % [end - _boss_awake_at, " (won)" if _boss_dead_at >= 0.0 else ""]
 		)
+		var warden: Node2D = get_first_node_in_group(&"boss") as Node2D
+		var player: Node2D = get_first_node_in_group(&"player") as Node2D
+		if warden != null and player != null and _boss_dead_at < 0.0:
+			boss += (
+				" boss_hp=%d boss_at=%s player_at=%s state=%s"
+				% [
+					warden.get(&"health").get(&"current"),
+					warden.global_position.round(),
+					player.global_position.round(),
+					player.get(&"state_machine").get(&"current").name,
+				]
+			)
 	return (
 		"level=%d xp=%d talents=%d skills=%s%s"
 		% [

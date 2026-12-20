@@ -22,6 +22,22 @@ enum AttackStyle { MELEE, RANGED }
 @export var basic_pattern: BulletPattern
 @export var charged_pattern: BulletPattern
 @export var allowed_weapon_types: Array[StringName] = []
+@export_group("Charged attack")
+## &"" = default (melee spin / ranged charged_pattern), &"shadowstep" (dash
+## strike), &"summon" (bind a spirit minion), &"bloom" (heal + charged_pattern).
+@export var charged_action: StringName = &""
+## Mana the charged attack costs; without enough it becomes a basic attack.
+@export var charged_mana_cost: int = 0
+## Melee swing speed multiplier (1 = Warrior).
+@export var attack_speed: float = 1.0
+## Summon: the minion's look, shot, cap and lifetime.
+@export var minion_texture: Texture2D
+@export var minion_pattern: BulletPattern
+@export var max_minions: int = 0
+@export var minion_lifetime: float = 15.0
+## Bloom: heals this much plus the attack stat.
+@export var bloom_heal: int = 0
+@export_group("")
 ## Equipped (if possible) or added to the inventory on character creation.
 @export var starting_items: Array[ItemData] = []
 ## Talent branch, in unlock order (each node needs the previous one).

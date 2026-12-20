@@ -78,7 +78,19 @@ func test_every_class_is_complete() -> void:
 		assert_true(class_data.can_use(weapon), "%s can use its starting weapon" % class_data.id)
 		if class_data.attack_style == ClassData.AttackStyle.RANGED:
 			assert_not_null(class_data.basic_pattern, "%s basic pattern" % class_data.id)
-			assert_not_null(class_data.charged_pattern, "%s charged pattern" % class_data.id)
+			if class_data.charged_action != &"summon":
+				assert_not_null(class_data.charged_pattern, "%s charged pattern" % class_data.id)
+		match class_data.charged_action:
+			&"summon":
+				assert_not_null(class_data.minion_pattern, "%s minion pattern" % class_data.id)
+				assert_not_null(class_data.minion_texture)
+				assert_gt(class_data.max_minions, 0)
+			&"bloom":
+				assert_gt(class_data.bloom_heal, 0)
+			&"", &"shadowstep":
+				pass
+			_:
+				fail_test("unknown charged_action %s" % class_data.charged_action)
 
 
 func test_every_class_has_usable_drops() -> void:
