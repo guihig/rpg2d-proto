@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="BagData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tilesets/kenney_tiny_dungeon.png" id="1_u57hb"]
+[ext_resource type="Script" path="res://src/items/bags/bag_data.gd" id="2_nxob4"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nvx32"]
+atlas = ExtResource("1_u57hb")
+region = Rect2(96, 112, 16, 16)
+
+[resource]
+script = ExtResource("2_nxob4")
+slots = 6
+id = &"travelers_satchel"
+display_name = "Traveler's Satchel"
+icon = SubResource("AtlasTexture_nvx32")
+rarity = 1
+value = 80
+description = "Worn smooth where it rode a hip for years."

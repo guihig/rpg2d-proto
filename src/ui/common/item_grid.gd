@@ -16,6 +16,22 @@ func _init() -> void:
 	add_theme_constant_override(&"v_separation", 3)
 
 
+## A grid inside a vertical ScrollContainer (follows keyboard/gamepad focus),
+## for backpacks that bags can make taller than the space on screen.
+static func scrolled(parent: Control, at: Vector2, area: Vector2) -> ItemGrid:
+	var scroll: ScrollContainer = ScrollContainer.new()
+	scroll.position = at
+	scroll.custom_minimum_size = area
+	scroll.size = area
+	scroll.follow_focus = true
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	parent.add_child(scroll)
+	scroll.size = area
+	var grid: ItemGrid = ItemGrid.new()
+	scroll.add_child(grid)
+	return grid
+
+
 func bind(p_inventory: Inventory, p_columns: int = 8) -> void:
 	if inventory != null and inventory.changed.is_connected(refresh):
 		inventory.changed.disconnect(refresh)
@@ -36,6 +52,9 @@ func bind(p_inventory: Inventory, p_columns: int = 8) -> void:
 
 
 func refresh() -> void:
+	if _buttons.size() != inventory.size():
+		bind.call_deferred(inventory, columns)  # bags changed the size: rebuild
+		return
 	for i: int in _buttons.size():
 		_buttons[i].stack = inventory.slots[i]
 

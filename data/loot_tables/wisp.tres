@@ -1,26 +1,31 @@
 [gd_resource type="Resource" script_class="LootTable" format=3]
 
-[ext_resource type="Script" path="res://src/items/loot_entry.gd" id="1_fblav"]
-[ext_resource type="Resource" path="res://data/loot_tables/potions.tres" id="2_j61ul"]
-[ext_resource type="Resource" path="res://data/loot_tables/gear.tres" id="3_ntco6"]
-[ext_resource type="Resource" path="res://data/items/spirit_shard.tres" id="4_uasir"]
-[ext_resource type="Script" path="res://src/items/loot_table.gd" id="5_hucv5"]
-
-[sub_resource type="Resource" id="Resource_qm7lu"]
-script = ExtResource("1_fblav")
-sub_table = ExtResource("2_j61ul")
-weight = 2
-
-[sub_resource type="Resource" id="Resource_6ak3q"]
-script = ExtResource("1_fblav")
-sub_table = ExtResource("3_ntco6")
+[ext_resource type="Script" path="res://src/items/loot_entry.gd" id="1_j61ul"]
+[ext_resource type="Resource" path="res://data/loot_tables/potions.tres" id="2_ntco6"]
+[ext_resource type="Resource" path="res://data/loot_tables/gear.tres" id="3_uasir"]
+[ext_resource type="Resource" path="res://data/items/spirit_shard.tres" id="4_hucv5"]
+[ext_resource type="Resource" path="res://data/loot_tables/bags.tres" id="5_qm7lu"]
+[ext_resource type="Script" path="res://src/items/loot_table.gd" id="6_6ak3q"]
 
 [sub_resource type="Resource" id="Resource_isrl1"]
-script = ExtResource("1_fblav")
-item = ExtResource("4_uasir")
+script = ExtResource("1_j61ul")
+sub_table = ExtResource("2_ntco6")
 weight = 2
 
+[sub_resource type="Resource" id="Resource_otafp"]
+script = ExtResource("1_j61ul")
+sub_table = ExtResource("3_uasir")
+
+[sub_resource type="Resource" id="Resource_yqta4"]
+script = ExtResource("1_j61ul")
+item = ExtResource("4_hucv5")
+weight = 2
+
+[sub_resource type="Resource" id="Resource_5u8wp"]
+script = ExtResource("1_j61ul")
+sub_table = ExtResource("5_qm7lu")
+
 [resource]
-script = ExtResource("5_hucv5")
+script = ExtResource("6_6ak3q")
 nothing_weight = 8
-entries = Array[ExtResource("1_fblav")]([SubResource("Resource_qm7lu"), SubResource("Resource_6ak3q"), SubResource("Resource_isrl1")])
+entries = Array[ExtResource("1_j61ul")]([SubResource("Resource_isrl1"), SubResource("Resource_otafp"), SubResource("Resource_yqta4"), SubResource("Resource_5u8wp")])

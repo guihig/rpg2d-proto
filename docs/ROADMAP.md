@@ -44,6 +44,7 @@ Follow-ups noticed during M2 (not blocking):
 - M3 note: the Mage is fragile against packed rooms; Echo + Warding talent help, re-check in playtests
 - Next talent work: the other 2 branches per class (GDD: 3 × 5)
 - Bot: ranged classes can't aim (they face their movement), so they lose locked rooms and the boss; teach `tools/autoplay.gd` to aim via fake mouse input
+- Fewer potion drops since the polish pass: the Warrior bot now sometimes dies in the Burrows; watch potion economy in playtests
 - Bot fixed: it "held" attack with `Input.action_press`, which sends no input event, so it never used charged attacks before the six-class update
 - Boss tuning (450 HP, def 5): bot Warrior at level 4 wins in ~30 s; re-tune with real playtests
 
@@ -56,6 +57,7 @@ Follow-ups noticed during M2 (not blocking):
 - [x] Boss: The Hollow Warden (`src/entities/enemies/boss/`, tuned by `BossData`), 3 phases at 66%/33% with roars (invulnerable, clears bullets); telegraphed slam + charge, fan/ring/spiral patterns, bat summons (capped), enrage speed; HUD boss bar; arena `heart.tscn` behind the Hollow's Heart door; quest "The Heart of the Hollow" (epic reward)
 - [ ] Crafting bench (anvil placeholder is in town)
 - [x] Echo system: Echo equipment slot (any class), `EchoData` (passive modifiers + active power: mana cost, cooldown, burst pattern, brief guard). Wisp Echo "Spirit Burst" from the Smith's quest "Bound in Shards" (3 spirit shards) or rarely from the Warden. R / RB to use; HUD mana bar + Echo cooldown icon
+- [x] Bags (WoW style): 16-slot backpack + 4 bag slots (`BagSlots`, `BagData`): Linen Pouch 4 / Traveler's Satchel 6 / Delver's Pack 8 / Hollowsilk Bag 10. From rare drops, quests (Elder 1, Smith 1, Elder 3) and the merchant; full slots swap the smallest; removing a bag needs room. Inventory screen relaid out (gear + bags row, 14-column backpack); shop/stash grids scroll. Old 24-slot saves spill into the stash
 - [x] Polish pass: walk at ~90% speed while attacking (65% during charged attacks, 75% while charging), attack presses mid-swing are queued, dodge cancels any attack; bag on **B**; Sort button + O / Y in bag and stash (`Inventory.sort`: merge stacks, own-class gear → other gear → consumables → materials); rarer drops (~25% of small kills drop an item, gear ~1 in 25; gold has a drop chance)
 - [x] Three more classes: Rogue (Shadowstep dash strike), Summoner (spirit minions, `Minion`), Druid (Bloom heal + thorns). Charged attacks are data-driven (`ClassData.charged_action`, mana cost; `ClassAbilities` on the Player). New weapon types: rod, totem (+ daggers for the Rogue). Class select is a 3×2 grid
 - [x] Talents: `TalentData` + `TalentBook` (1 point per level, nodes unlock in order, ranks, refundable). One 5-node branch per class (Juggernaut / Marksman / Arcanist) with stat ranks and specials (double spin, heal on kill, dodge cooldown, extra shots, mana regen, Echo efficiency). Talent screen on T / L3

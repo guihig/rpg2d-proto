@@ -1,6 +1,6 @@
 extends RefCounted
 ## Rogue, Summoner and Druid for tools/build_content.gd: their weapons and
-## class data. Talents come from talent_content.gd. Calls back into the
+## class data; also the bags (build_bags). Talents come from talent_content.gd. Calls back into the
 ## builder for _item/_stats/_pattern/_save/_icon.
 
 var _builder: Object
@@ -101,6 +101,60 @@ func build_items(affixes: AffixPool, items: Dictionary) -> void:
 		def["affixes"] = affixes
 		var item: ItemData = _builder._item(def)
 		items[item.id] = _builder._save(item, "res://data/items/%s.tres" % item.id)
+
+
+## Four bags, one per rarity: Linen Pouch 4, Traveler's Satchel 6,
+## Delver's Pack 8, Hollowsilk Bag 10 slots.
+func build_bags(items: Dictionary) -> void:
+	var defs: Array = [
+		[
+			&"linen_pouch",
+			"Linen Pouch",
+			ItemData.Rarity.COMMON,
+			4,
+			Vector2i(5, 7),
+			30,
+			"Rough cloth, one good drawstring."
+		],
+		[
+			&"travelers_satchel",
+			"Traveler's Satchel",
+			ItemData.Rarity.UNCOMMON,
+			6,
+			Vector2i(6, 7),
+			80,
+			"Worn smooth where it rode a hip for years."
+		],
+		[
+			&"delvers_pack",
+			"Delver's Pack",
+			ItemData.Rarity.RARE,
+			8,
+			Vector2i(7, 7),
+			200,
+			"Stitched for long nights below ground."
+		],
+		[
+			&"hollowsilk_bag",
+			"Hollowsilk Bag",
+			ItemData.Rarity.EPIC,
+			10,
+			Vector2i(6, 7),
+			500,
+			"Spun from the threads in the Warden's lair. Weighs nothing."
+		],
+	]
+	for def: Array in defs:
+		var bag: BagData = BagData.new()
+		bag.id = def[0]
+		bag.display_name = def[1]
+		bag.rarity = def[2]
+		bag.slots = def[3]
+		bag.icon = _builder._icon(def[4].x, def[4].y)
+		bag.value = def[5]
+		bag.stack_size = 1
+		bag.description = def[6]
+		items[bag.id] = _builder._save(bag, "res://data/items/%s.tres" % bag.id)
 
 
 func build_classes(items: Dictionary) -> void:

@@ -1,18 +1,19 @@
 [gd_resource type="Resource" script_class="ShopData" format=3]
 
-[ext_resource type="Script" path="res://src/items/shop/shop_data.gd" id="1_cy6pr"]
-[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_b024i"]
-[ext_resource type="Resource" path="res://data/items/health_potion.tres" id="3_dqvhs"]
-[ext_resource type="Resource" path="res://data/items/greater_potion.tres" id="4_ynq8r"]
-[ext_resource type="Resource" path="res://data/items/rusty_dagger.tres" id="5_6gdxo"]
-[ext_resource type="Resource" path="res://data/items/iron_sword.tres" id="6_frg84"]
-[ext_resource type="Resource" path="res://data/items/round_shield.tres" id="7_8n0fr"]
-[ext_resource type="Resource" path="res://data/items/war_pike.tres" id="8_c7p4e"]
-[ext_resource type="Resource" path="res://data/items/crystal_staff.tres" id="9_gswve"]
+[ext_resource type="Script" path="res://src/items/shop/shop_data.gd" id="1_b024i"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_dqvhs"]
+[ext_resource type="Resource" path="res://data/items/health_potion.tres" id="3_ynq8r"]
+[ext_resource type="Resource" path="res://data/items/greater_potion.tres" id="4_6gdxo"]
+[ext_resource type="Resource" path="res://data/items/linen_pouch.tres" id="5_frg84"]
+[ext_resource type="Resource" path="res://data/items/rusty_dagger.tres" id="6_8n0fr"]
+[ext_resource type="Resource" path="res://data/items/iron_sword.tres" id="7_c7p4e"]
+[ext_resource type="Resource" path="res://data/items/round_shield.tres" id="8_gswve"]
+[ext_resource type="Resource" path="res://data/items/war_pike.tres" id="9_gsddc"]
+[ext_resource type="Resource" path="res://data/items/crystal_staff.tres" id="10_a1a36"]
 
 [resource]
-script = ExtResource("1_cy6pr")
+script = ExtResource("1_b024i")
 id = &"haven_merchant"
 display_name = "Brannoc's Supplies"
 greeting = "Coin for steel, steel for coin. Bring me what the caves spit out."
-stock = Array[ExtResource("2_b024i")]([ExtResource("3_dqvhs"), ExtResource("4_ynq8r"), ExtResource("5_6gdxo"), ExtResource("6_frg84"), ExtResource("7_8n0fr"), ExtResource("8_c7p4e"), ExtResource("9_gswve")])
+stock = Array[ExtResource("2_dqvhs")]([ExtResource("3_ynq8r"), ExtResource("4_6gdxo"), ExtResource("5_frg84"), ExtResource("6_8n0fr"), ExtResource("7_c7p4e"), ExtResource("8_gswve"), ExtResource("9_gsddc"), ExtResource("10_a1a36")])

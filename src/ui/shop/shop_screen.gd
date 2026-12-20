@@ -29,20 +29,24 @@ func _build(parent: Control) -> void:
 	var buy_label: Label = label("Buy", UiTheme.TEXT_DIM)
 	buy_label.position = Vector2(8, 18)
 	parent.add_child(buy_label)
+	# Scrolls (following focus) once the stock outgrows the panel.
+	var scroll: ScrollContainer = ScrollContainer.new()
+	scroll.follow_focus = true
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	parent.add_child(scroll)
+	scroll.position = Vector2(8, 32)
+	scroll.size = Vector2(182, 170)
 	_stock_list = VBoxContainer.new()
-	_stock_list.position = Vector2(8, 32)
 	_stock_list.custom_minimum_size = Vector2(170, 0)
 	_stock_list.add_theme_constant_override(&"separation", 2)
-	parent.add_child(_stock_list)
+	scroll.add_child(_stock_list)
 
 	var sell_label: Label = label("Sell (from your bag)", UiTheme.TEXT_DIM)
 	sell_label.position = Vector2(196, 18)
 	parent.add_child(sell_label)
-	_bag = ItemGrid.new()
-	_bag.position = Vector2(196, 32)
+	_bag = ItemGrid.scrolled(parent, Vector2(196, 32), Vector2(204, 74))
 	_bag.slot_activated.connect(_sell)
 	_bag.slot_focused.connect(_on_bag_focus)
-	parent.add_child(_bag)
 
 	_details = RichTextLabel.new()
 	_details.bbcode_enabled = true

@@ -6,23 +6,28 @@ extends CanvasLayer
 ##   Enter/click/A: equip or use · X/Delete/right-click: drop
 ##   O/Y or the Sort button: sort + stack · B/Tab/Esc: close
 
-const PANEL_RECT: Rect2 = Rect2(36, 18, 408, 234)
+const PANEL_RECT: Rect2 = Rect2(8, 4, 464, 262)
 const SLOT_SIZE: Vector2 = Vector2(20, 20)
-const GRID_ORIGIN: Vector2 = Vector2(196, 30)
-const GRID_COLUMNS: int = 8
-const GRID_PITCH: int = 24
-const EQUIP_ORIGIN: Vector2 = Vector2(150, 30)
-const DETAILS_RECT: Rect2 = Rect2(150, 108, 250, 118)
+## Backpack grid (panel coordinates): 14 columns, as many slots as the bags give.
+const GRID_ORIGIN: Vector2 = Vector2(150, 64)
+const GRID_COLUMNS: int = 14
+const GRID_PITCH: int = 22
+## Gear (weapon, off-hand, Echo) and bag slots share the top row.
+const EQUIP_ORIGIN: Vector2 = Vector2(150, 24)
+const BAGS_ORIGIN: Vector2 = Vector2(232, 24)
+const DETAILS_RECT: Rect2 = Rect2(150, 156, 308, 88)
 const PICKUP_SCENE: PackedScene = preload("res://src/items/pickup/item_pickup.tscn")
 const EQUIP_SLOTS: Array[EquipmentData.Slot] = [
 	EquipmentData.Slot.WEAPON, EquipmentData.Slot.OFFHAND, EquipmentData.Slot.ECHO
 ]
-const EQUIP_PITCH: int = 28
-const SORT_RECT: Rect2 = Rect2(336, 15, 48, 12)
+const EQUIP_PITCH: int = 22
+const SORT_RECT: Rect2 = Rect2(410, 46, 48, 12)
 
 var _canvas: Control
 var _bag_buttons: Array[Button] = []
 var _equip_buttons: Dictionary[EquipmentData.Slot, Button] = {}
+var _bag_slot_buttons: Array[Button] = []
+var _focused_bag_slot: int = -1
 var _focused_bag: int = -1
 var _focused_equip: int = -1
 var _sort_button: Button
@@ -53,6 +58,7 @@ func open() -> void:
 	visible = true
 	get_tree().paused = true
 	_message = ""
+	_sync_buttons()
 	(_bag_buttons[0] as Button).grab_focus()
 	_canvas.queue_redraw()
 
@@ -86,7 +92,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func _build_buttons() -> void:
 	var empty: StyleBoxEmpty = StyleBoxEmpty.new()
-	for i: int in Character.INVENTORY_SIZE:
+	for i: int in BagSlots.MAX_SIZE:
 		var cell: Vector2 = Vector2(i % GRID_COLUMNS, i / GRID_COLUMNS) * GRID_PITCH
 		var button: Button = _make_button(PANEL_RECT.position + GRID_ORIGIN + cell, empty)
 		button.pressed.connect(_activate_bag.bind(i))
@@ -95,11 +101,17 @@ func _build_buttons() -> void:
 		_bag_buttons.append(button)
 	for n: int in EQUIP_SLOTS.size():
 		var slot: EquipmentData.Slot = EQUIP_SLOTS[n]
-		var pos: Vector2 = PANEL_RECT.position + EQUIP_ORIGIN + Vector2(0, n * EQUIP_PITCH)
+		var pos: Vector2 = PANEL_RECT.position + EQUIP_ORIGIN + Vector2(n * EQUIP_PITCH, 0)
 		var button: Button = _make_button(pos, empty)
 		button.pressed.connect(_activate_equip.bind(slot))
 		button.focus_entered.connect(_on_focus.bind(-1, slot))
 		_equip_buttons[slot] = button
+	for n: int in BagSlots.COUNT:
+		var pos: Vector2 = PANEL_RECT.position + BAGS_ORIGIN + Vector2(n * EQUIP_PITCH, 0)
+		var button: Button = _make_button(pos, empty)
+		button.pressed.connect(_activate_bag_slot.bind(n))
+		button.focus_entered.connect(_on_bag_slot_focus.bind(n))
+		_bag_slot_buttons.append(button)
 	_sort_button = UiTheme.small_button(
 		_canvas, "Sort (O)", Rect2(PANEL_RECT.position + SORT_RECT.position, SORT_RECT.size)
 	)
@@ -121,7 +133,25 @@ func _make_button(pos: Vector2, style: StyleBox) -> Button:
 func _on_focus(bag_index: int, equip_slot: int) -> void:
 	_focused_bag = bag_index
 	_focused_equip = equip_slot
+	_focused_bag_slot = -1
 	_canvas.queue_redraw()
+
+
+func _on_bag_slot_focus(index: int) -> void:
+	_on_focus(-1, -1)
+	_focused_bag_slot = index
+
+
+## Only slots the backpack actually has can be focused or clicked.
+func _sync_buttons() -> void:
+	var player: Player = _player()
+	if player == null:
+		return
+	var size: int = player.character.inventory.size()
+	for i: int in _bag_buttons.size():
+		_bag_buttons[i].visible = i < size
+	if _focused_bag >= size:
+		_bag_buttons[size - 1].grab_focus()
 
 
 func _on_bag_gui_input(event: InputEvent, index: int) -> void:
@@ -138,7 +168,17 @@ func _activate_bag(index: int) -> void:
 	var stack: ItemStack = player.character.inventory.slots[index]
 	if stack == null:
 		return
-	if stack.item.is_usable():
+	if stack.item is BagData:
+		var problem: String = player.character.bags.equip_from(index)
+		if problem == "":
+			_say(
+				"Equipped %s (+%d slots)." % [stack.item.display_name, stack.item.slots],
+				UiTheme.GOOD
+			)
+		else:
+			_say(problem, UiTheme.BAD)
+		_sync_buttons()
+	elif stack.item.is_usable():
 		if player.use_item(index):
 			_say("Used %s." % stack.item.display_name, UiTheme.GOOD)
 	elif stack.item is EquipmentData:
@@ -158,6 +198,21 @@ func _activate_equip(slot: EquipmentData.Slot) -> void:
 		_say("Unequipped %s." % stack.display_name(), UiTheme.TEXT_DIM)
 	else:
 		_say("Bag is full.", UiTheme.BAD)
+	_canvas.queue_redraw()
+
+
+func _activate_bag_slot(index: int) -> void:
+	var bags: BagSlots = _player().character.bags
+	var bag: BagData = bags.bag(index)
+	if bag == null:
+		_say("Empty bag slot: use a bag from your backpack.", UiTheme.TEXT_DIM)
+	else:
+		var problem: String = bags.unequip(index)
+		if problem == "":
+			_say("Took off %s." % bag.display_name, UiTheme.TEXT_DIM)
+		else:
+			_say(problem, UiTheme.BAD)
+		_sync_buttons()
 	_canvas.queue_redraw()
 
 
@@ -206,12 +261,13 @@ func _draw_screen() -> void:
 	c.draw_rect(PANEL_RECT, UiTheme.BORDER, false, 1.0)
 	_draw_character(player, o + Vector2(8, 12))
 	_draw_equipment(player.character, o)
+	_draw_bag_slots(player.character.bags, o)
 	_draw_bag(player.character.inventory, o)
 	_draw_details(player.character, o + DETAILS_RECT.position)
 	UiTheme.draw_text(
 		c,
 		o + Vector2(8, PANEL_RECT.size.y - 6),
-		"Enter/click: equip·use   X/right-click: drop   O: sort   B/Esc: close",
+		"Enter/click: equip · use · open bag   X/right-click: drop   O: sort   B/Esc: close",
 		UiTheme.TEXT_DIM
 	)
 
@@ -272,20 +328,42 @@ func _draw_character(player: Player, at: Vector2) -> void:
 
 
 func _draw_equipment(character: Character, o: Vector2) -> void:
+	UiTheme.draw_text(_canvas, o + EQUIP_ORIGIN + Vector2(0, -3), "Gear", UiTheme.TEXT_DIM)
 	for n: int in EQUIP_SLOTS.size():
 		var slot: EquipmentData.Slot = EQUIP_SLOTS[n]
-		var pos: Vector2 = o + EQUIP_ORIGIN + Vector2(0, n * EQUIP_PITCH)
-		UiTheme.draw_text(
-			_canvas, pos + Vector2(0, -2), EquipmentData.SLOT_NAMES[slot], UiTheme.TEXT_DIM
-		)
+		var pos: Vector2 = o + EQUIP_ORIGIN + Vector2(n * EQUIP_PITCH, 0)
 		_draw_slot(pos, character.equipped(slot), _focused_equip == slot)
+		if character.equipped(slot) == null:
+			_draw_slot_hint(pos, ["W", "O", "E"][n])
+
+
+func _draw_bag_slots(bags: BagSlots, o: Vector2) -> void:
+	UiTheme.draw_text(_canvas, o + BAGS_ORIGIN + Vector2(0, -3), "Bags", UiTheme.TEXT_DIM)
+	for n: int in BagSlots.COUNT:
+		var pos: Vector2 = o + BAGS_ORIGIN + Vector2(n * EQUIP_PITCH, 0)
+		_draw_slot(pos, bags.bags[n], _focused_bag_slot == n)
+		if bags.bags[n] == null:
+			_draw_slot_hint(pos, "+")
+
+
+## Faint letter in an empty slot so its purpose reads at a glance.
+func _draw_slot_hint(pos: Vector2, text: String) -> void:
+	UiTheme.draw_text(
+		_canvas,
+		pos + Vector2(0, 13),
+		text,
+		Color(UiTheme.TEXT_DIM, 0.4),
+		UiTheme.FONT_SIZE,
+		HORIZONTAL_ALIGNMENT_CENTER,
+		SLOT_SIZE.x
+	)
 
 
 func _draw_bag(inventory: Inventory, o: Vector2) -> void:
 	UiTheme.draw_text(
 		_canvas,
 		o + GRID_ORIGIN + Vector2(0, -2),
-		"Bag %d/%d" % [inventory.used_slots(), inventory.size()],
+		"Backpack %d/%d" % [inventory.used_slots(), inventory.size()],
 		UiTheme.TEXT_DIM
 	)
 	for i: int in inventory.size():
@@ -316,8 +394,14 @@ func _draw_details(character: Character, at: Vector2) -> void:
 		stack = character.inventory.slots[_focused_bag]
 	elif _focused_equip >= 0:
 		stack = character.equipped(_focused_equip as EquipmentData.Slot)
+	elif _focused_bag_slot >= 0:
+		stack = character.bags.bags[_focused_bag_slot]
 	var p: Vector2 = at + Vector2(6, 12)
-	if stack == null:
+	if stack == null and _focused_bag_slot >= 0:
+		UiTheme.draw_text(
+			c, p, "Empty bag slot: use a bag from your backpack to add space.", UiTheme.TEXT_DIM
+		)
+	elif stack == null:
 		UiTheme.draw_text(c, p, "Empty slot", UiTheme.TEXT_DIM)
 	else:
 		for line: Array in ItemTooltip.lines(stack, character.class_data):

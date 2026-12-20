@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="BagData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tilesets/kenney_tiny_dungeon.png" id="1_dctdu"]
+[ext_resource type="Script" path="res://src/items/bags/bag_data.gd" id="2_7ol2d"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kf7et"]
+atlas = ExtResource("1_dctdu")
+region = Rect2(96, 112, 16, 16)
+
+[resource]
+script = ExtResource("2_7ol2d")
+slots = 10
+id = &"hollowsilk_bag"
+display_name = "Hollowsilk Bag"
+icon = SubResource("AtlasTexture_kf7et")
+rarity = 3
+value = 500
+description = "Spun from the threads in the Warden's lair. Weighs nothing."

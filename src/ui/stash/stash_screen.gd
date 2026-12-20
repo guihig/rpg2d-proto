@@ -26,11 +26,9 @@ func _build(parent: Control) -> void:
 	var bag_label: Label = label("Bag", UiTheme.TEXT_DIM)
 	bag_label.position = Vector2(206, 18)
 	parent.add_child(bag_label)
-	_bag = ItemGrid.new()
-	_bag.position = Vector2(206, 32)
+	_bag = ItemGrid.scrolled(parent, Vector2(206, 32), Vector2(194, 74))
 	_bag.slot_activated.connect(_move.bind(false))
 	_bag.slot_focused.connect(_show.bind(false))
-	parent.add_child(_bag)
 	UiTheme.small_button(parent, "Sort", Rect2(356, 15, 40, 12)).pressed.connect(_sort.bind(false))
 
 	_details = RichTextLabel.new()

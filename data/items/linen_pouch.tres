@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="BagData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tilesets/kenney_tiny_dungeon.png" id="1_easg3"]
+[ext_resource type="Script" path="res://src/items/bags/bag_data.gd" id="2_wwrgq"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a0ir6"]
+atlas = ExtResource("1_easg3")
+region = Rect2(80, 112, 16, 16)
+
+[resource]
+script = ExtResource("2_wwrgq")
+id = &"linen_pouch"
+display_name = "Linen Pouch"
+icon = SubResource("AtlasTexture_a0ir6")
+value = 30
+description = "Rough cloth, one good drawstring."

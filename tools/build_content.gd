@@ -22,6 +22,7 @@ func _init() -> void:
 	var affixes: AffixPool = _build_affixes()
 	_build_items(affixes)
 	_more_classes.build_items(affixes, _items)
+	_more_classes.build_bags(_items)
 	_items[&"wisp_echo"] = _extra.build_echoes()
 	_build_classes()
 	_build_loot_tables()
@@ -467,11 +468,18 @@ func _build_loot_tables() -> void:
 			gear.entries.append(_entry(item.id, weights[item.rarity]))
 	gear = _save(gear, "res://data/loot_tables/gear.tres")
 
+	# Bags: rare finds, mostly small ones.
+	var bags: LootTable = LootTable.new()
+	bags.entries = [
+		_entry(&"linen_pouch", 6), _entry(&"travelers_satchel", 3), _entry(&"delvers_pack", 1)
+	]
+	bags = _save(bags, "res://data/loot_tables/bags.tres")
+
 	# Drops are rare on purpose (~1 in 4 kills for small fry, gear ~1 in 25):
 	# loot should feel like an event, not litter.
 	var spider: LootTable = LootTable.new()
 	spider.nothing_weight = 21
-	spider.entries = [_sub(potions, 3), _sub(gear, 1), _entry(&"iron_ore", 3, 1, 2)]
+	spider.entries = [_sub(potions, 3), _sub(gear, 1), _entry(&"iron_ore", 3, 1, 2), _sub(bags, 1)]
 	_save(spider, "res://data/loot_tables/cave_spider.tres")
 
 	var bat: LootTable = LootTable.new()
@@ -481,12 +489,12 @@ func _build_loot_tables() -> void:
 
 	var shade: LootTable = LootTable.new()
 	shade.nothing_weight = 7
-	shade.entries = [_sub(potions, 2), _sub(gear, 2), _entry(&"spirit_shard", 2)]
+	shade.entries = [_sub(potions, 2), _sub(gear, 2), _entry(&"spirit_shard", 2), _sub(bags, 1)]
 	_save(shade, "res://data/loot_tables/hollow_shade.tres")
 
 	var wisp: LootTable = LootTable.new()
 	wisp.nothing_weight = 8
-	wisp.entries = [_sub(potions, 2), _sub(gear, 1), _entry(&"spirit_shard", 2)]
+	wisp.entries = [_sub(potions, 2), _sub(gear, 1), _entry(&"spirit_shard", 2), _sub(bags, 1)]
 	_save(wisp, "res://data/loot_tables/wisp.tres")
 
 
@@ -632,6 +640,8 @@ func _build_boss() -> void:
 		if item is EquipmentData and item.rarity >= ItemData.Rarity.UNCOMMON:
 			# Echoes included: the Warden is the one random source of them.
 			gear.entries.append(_entry(item.id, [0, 2, 5, 3, 1][item.rarity]))
+	gear.entries.append(_entry(&"delvers_pack", 4))
+	gear.entries.append(_entry(&"hollowsilk_bag", 3))
 	var loot: LootTable = LootTable.new()
 	loot.rolls = 2
 	loot.entries = [_sub(gear, 1)]
@@ -733,6 +743,7 @@ func _build_shops() -> void:
 	for item_id: StringName in [
 		&"health_potion",
 		&"greater_potion",
+		&"linen_pouch",
 		&"rusty_dagger",
 		&"iron_sword",
 		&"round_shield",
@@ -780,7 +791,7 @@ func _build_quests() -> void:
 	]
 	brood.reward_gold = 25
 	brood.reward_xp = 30
-	brood.reward_items = [_items[&"greater_potion"]]
+	brood.reward_items = [_items[&"greater_potion"], _items[&"travelers_satchel"]]
 	_save(brood, "res://data/quests/elder_1_brood.tres")
 
 	var lights: QuestData = QuestData.new()
@@ -827,6 +838,7 @@ func _build_quests() -> void:
 	heart.reward_gold = 150
 	heart.reward_xp = 200
 	heart.reward_gear_rarity = ItemData.Rarity.EPIC
+	heart.reward_items = [_items[&"hollowsilk_bag"]]
 	_save(heart, "res://data/quests/elder_3_heart.tres")
 
 	var ore: QuestData = QuestData.new()
@@ -843,6 +855,7 @@ func _build_quests() -> void:
 	ore.reward_gold = 40
 	ore.reward_xp = 30
 	ore.reward_gear_rarity = ItemData.Rarity.UNCOMMON
+	ore.reward_items = [_items[&"linen_pouch"]]
 	_save(ore, "res://data/quests/smith_1_ore.tres")
 
 	var shards: QuestData = QuestData.new()

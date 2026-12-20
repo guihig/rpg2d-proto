@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="LootTable" format=3]
+
+[ext_resource type="Script" path="res://src/items/loot_entry.gd" id="1_s2gpc"]
+[ext_resource type="Resource" path="res://data/items/linen_pouch.tres" id="2_a0xdi"]
+[ext_resource type="Resource" path="res://data/items/travelers_satchel.tres" id="3_syjed"]
+[ext_resource type="Resource" path="res://data/items/delvers_pack.tres" id="4_xme3d"]
+[ext_resource type="Script" path="res://src/items/loot_table.gd" id="5_q3dj2"]
+
+[sub_resource type="Resource" id="Resource_oytni"]
+script = ExtResource("1_s2gpc")
+item = ExtResource("2_a0xdi")
+weight = 6
+
+[sub_resource type="Resource" id="Resource_6dqf7"]
+script = ExtResource("1_s2gpc")
+item = ExtResource("3_syjed")
+weight = 3
+
+[sub_resource type="Resource" id="Resource_sggps"]
+script = ExtResource("1_s2gpc")
+item = ExtResource("4_xme3d")
+
+[resource]
+script = ExtResource("5_q3dj2")
+entries = Array[ExtResource("1_s2gpc")]([SubResource("Resource_oytni"), SubResource("Resource_6dqf7"), SubResource("Resource_sggps")])

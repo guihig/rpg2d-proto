@@ -16,6 +16,15 @@ func size() -> int:
 	return slots.size()
 
 
+## Changes the number of slots. Shrinking drops whatever was past the end, so
+## callers move those items first (BagSlots.unequip does).
+func resize(new_size: int) -> void:
+	if new_size == slots.size():
+		return
+	slots.resize(new_size)
+	changed.emit()
+
+
 ## Adds plain items, filling existing stacks first. Returns how many did NOT fit.
 func add(item: ItemData, count: int = 1) -> int:
 	return add_stack(ItemStack.new(item, count))
@@ -149,13 +158,31 @@ func to_array() -> Array:
 	return result
 
 
-## Restores slots from to_array() data; unknown items are skipped.
-func load_array(data: Array) -> void:
+## Restores slots from to_array() data; unknown items are skipped. Returns the
+## stacks that didn't fit (saved with a bigger inventory), packed into free
+## slots first.
+func load_array(data: Array) -> Array[ItemStack]:
 	slots.fill(null)
-	for i: int in mini(data.size(), slots.size()):
-		if data[i] is Dictionary:
-			slots[i] = ItemStack.from_dict(data[i])
+	var overflow: Array[ItemStack] = []
+	for i: int in data.size():
+		if not data[i] is Dictionary:
+			continue
+		var stack: ItemStack = ItemStack.from_dict(data[i])
+		if stack == null:
+			continue
+		if i < slots.size():
+			slots[i] = stack
+		else:
+			overflow.append(stack)
+	var left: Array[ItemStack] = []
+	for stack: ItemStack in overflow:
+		var index: int = free_slot()
+		if index >= 0:
+			slots[index] = stack
+		else:
+			left.append(stack)
 	changed.emit()
+	return left
 
 
 static func _sort_key(stack: ItemStack, class_data: ClassData) -> Array:
@@ -166,6 +193,9 @@ static func _sort_key(stack: ItemStack, class_data: ClassData) -> Array:
 	if equipment != null:
 		group = 0 if class_data == null or class_data.can_use(item) else 1
 		slot = equipment.slot
+	elif item is BagData:
+		group = 1
+		slot = 99
 	elif item.is_usable():
 		group = 2
 	return [group, slot, -item.rarity, item.display_name, -stack.affixes.size(), -stack.count]

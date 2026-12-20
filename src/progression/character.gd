@@ -23,7 +23,8 @@ const SKILL_BONUS: Dictionary[StringName, Array] = {
 	&"magic": [&"magic", 0.3],
 	&"defense": [&"defense", 0.5],
 }
-const INVENTORY_SIZE: int = 24
+## Backpack size with no bags (see BagSlots).
+const INVENTORY_SIZE: int = BagSlots.BASE_SIZE
 const STASH_SIZE: int = 48
 const SOURCE_EQUIPMENT: StringName = &"equipment"
 const SOURCE_SKILLS: StringName = &"skills"
@@ -40,6 +41,8 @@ var xp: int = 0
 var skill_xp: Dictionary[StringName, int] = {}
 var inventory: Inventory = Inventory.new(INVENTORY_SIZE)
 var stash: Inventory = Inventory.new(STASH_SIZE)
+## Four bag slots that grow `inventory`.
+var bags: BagSlots = BagSlots.new(inventory)
 var gold: int = 0
 var quests: QuestLog = QuestLog.new()
 var talents: TalentBook
@@ -277,6 +280,7 @@ func to_dict() -> Dictionary:
 		"skills": skills,
 		"equipment": gear,
 		"inventory": inventory.to_array(),
+		"bags": bags.to_array(),
 		"stash": stash.to_array(),
 		"gold": gold,
 		"quests": quests.to_dict(),
@@ -304,8 +308,12 @@ static func from_dict(d: Dictionary, class_lookup: Callable) -> Character:
 		var stack: ItemStack = ItemStack.from_dict(gear[slot_name])
 		if stack != null:
 			character.equipment[EquipmentData.Slot[slot_name]] = stack
-	character.inventory.load_array(d.get("inventory", []))
-	character.stash.load_array(d.get("stash", []))
+	character.bags.load_array(d.get("bags", []))
+	var overflow: Array[ItemStack] = character.inventory.load_array(d.get("inventory", []))
+	var stash_overflow: Array[ItemStack] = character.stash.load_array(d.get("stash", []))
+	# Old saves had a 24-slot bag: whatever no longer fits waits in the stash.
+	for stack: ItemStack in overflow + stash_overflow:
+		character.stash.add_stack(stack)
 	character.gold = maxi(0, int(d.get("gold", 0)))
 	character.quests.load_dict(d.get("quests", {}))
 	character.talents.load_dict(d.get("talents", {}))
