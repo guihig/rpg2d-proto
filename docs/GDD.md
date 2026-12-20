@@ -1,0 +1,55 @@
+# Game Design Document (draft)
+
+## Elevator pitch
+A fast, readable top-down action RPG. You pick a class, leave a small hub town and dive
+into short dungeon runs full of projectile patterns. You come back with loot, train skills
+by using them and grow a character that feels distinctly yours.
+
+## Pillars
+1. **Snappy combat.** Real-time, readable telegraphs, dodge-or-tank decisions. Every hit feels good (hitstop, flash, knockback, numbers).
+2. **Loot you want to pick up.** Small, meaningful item pool with clear tiers. Little filler. Your class can use most drops (this fixes RotMG's complaint about loot for other classes).
+3. **Progress by doing.** Skills level from use, RuneScape-style, on top of a character level.
+4. **Short sessions.** One dungeon run takes 5–15 minutes, which suits a GBA-style handheld feel.
+
+## What we take from each inspiration
+| Source | Mechanic we adapt | Our twist |
+|---|---|---|
+| Shining Soul II | Hub town ↔ dungeons, class choice, **charged attacks**, equippable "souls" every class can use, weapon-type skills | "Echoes": rare equippable spirits with an active ultimate and a passive bonus |
+| Realm of the Mad God | Bullet-pattern enemies, fast move-shoot-loot loop, tiered loot bags, permadeath | Permadeath is an **optional Hardcore mode** only |
+| World of Warcraft | Distinct class identity, quest givers, elites and bosses with mechanics and telegraphs, talents | Small talent tree per class (≈ 3 branches × 5 nodes) |
+| RuneScape | Skills levelled by use, gathering and crafting | 3–4 non-combat skills (Mining, Herbalism, Smithing, Alchemy) that feed gear and consumables |
+
+## Core loop
+Hub (shop, craft, quests, stash) → choose a dungeon → fight, loot and level skills → boss → return (or die: lose the run's unbanked loot, or the character in Hardcore) → craft and upgrade → repeat.
+
+## Classes (MVP: 3, later: 6)
+- **Warrior**: melee, a charged cleave, high defense. Uses swords and axes.
+- **Ranger**: ranged, a charged piercing shot, mobility. Uses bows and spears.
+- **Mage**: projectile spells, a charged AoE, mana management. Uses staffs and rods.
+
+Each class has a basic attack, a charged attack, 3 active skills, 1 Echo slot and a talent tree.
+
+## Combat
+- 8-directional movement. Dodge roll with i-frames and a stamina cost.
+- Hitbox/Hurtbox areas. Damage = f(attack, weapon, skill level, defense, resistances, crit).
+- Enemy archetypes: chaser, shooter (bullet patterns), charger, summoner, elite modifiers (WoW/Diablo-style affixes).
+- Bosses: 2–3 phases with telegraphed patterns.
+
+## Loot
+- Rarity tiers: Common, Uncommon, Rare, Epic, Legendary(Echo).
+- Weighted loot tables per enemy/boss with sub-tables. Drops bias toward your class (~70%).
+- Item = base type + random affixes (1–3 by rarity).
+
+## Progression
+- Character level 1–30 (MVP: 1–10).
+- Skill levels 1–50 by use (weapon skills, magic schools, gathering).
+- Talents: one point per character level.
+
+## Scope
+**MVP / vertical slice:** 1 hub, 2 dungeons + 1 boss, 3 classes, ~30 items, 6 enemy types, save/load.
+**Out of scope for now:** multiplayer, procedural world, story beyond flavor text, controller remapping UI.
+
+## Open questions
+- Procedural or hand-made dungeon rooms? (Proposed: hand-made rooms stitched in random order.)
+- Art: original pixel art, or start from a CC0 pack (Kenney, OpenGameArt) as placeholders?
+- Working title and setting/lore.
