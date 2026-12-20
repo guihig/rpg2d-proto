@@ -1,0 +1,20 @@
+class_name DamageInfo
+extends RefCounted
+## One hit, travelling from a Hitbox to a Hurtbox.
+
+var amount: int = 0
+var type: StringName = &"physical"
+var is_crit: bool = false
+var knockback: Vector2 = Vector2.ZERO
+var team: StringName = &""
+var source: Node
+
+
+static func create(
+	p_amount: int, p_team: StringName, p_type: StringName = &"physical"
+) -> DamageInfo:
+	var info: DamageInfo = DamageInfo.new()
+	info.amount = p_amount
+	info.team = p_team
+	info.type = p_type
+	return info

@@ -1,0 +1,58 @@
+class_name Hitbox
+extends Area2D
+## Deals damage to Hurtboxes it overlaps. Toggle `monitoring` (e.g. from an
+## AnimationPlayer) to define attack windows; call reset_hits() per new swing.
+
+signal hit(hurtbox: Hurtbox, info: DamageInfo)
+
+@export var team: StringName = &"player"
+@export var base_damage: int = 1
+@export var damage_type: StringName = &"physical"
+@export var knockback_force: float = 120.0
+## Optional: adds the attacker's attack stat and crits.
+@export var stats: StatsComponent
+## If true, each hurtbox is hit at most once until reset_hits().
+@export var hit_once_per_target: bool = true
+
+var _already_hit: Array[Hurtbox] = []
+
+
+func _ready() -> void:
+	area_entered.connect(_on_area_entered)
+
+
+func reset_hits() -> void:
+	_already_hit.clear()
+
+
+func build_damage_info(target_position: Vector2, rng: RandomNumberGenerator) -> DamageInfo:
+	var attack: float = stats.get_stat(&"attack") if stats else 0.0
+	var crit_chance: float = stats.get_stat(&"crit_chance") if stats else 0.0
+	var crit_mult: float = stats.get_stat(&"crit_multiplier") if stats else 1.0
+	var rolled: Dictionary = DamageCalc.roll_outgoing(
+		base_damage, attack, crit_chance, crit_mult, rng
+	)
+	var info: DamageInfo = DamageInfo.create(rolled.amount, team, damage_type)
+	info.is_crit = rolled.is_crit
+	info.source = owner if owner else self
+	info.knockback = (target_position - global_position).normalized() * knockback_force
+	return info
+
+
+func _on_area_entered(area: Area2D) -> void:
+	if not area is Hurtbox:
+		return
+	var hurtbox: Hurtbox = area
+	if hit_once_per_target and _already_hit.has(hurtbox):
+		return
+	var info: DamageInfo = build_damage_info(hurtbox.global_position, _get_rng())
+	if hurtbox.receive(info):
+		_already_hit.append(hurtbox)
+		hit.emit(hurtbox, info)
+
+
+func _get_rng() -> RandomNumberGenerator:
+	var game_state: Node = get_node_or_null(^"/root/GameState")
+	if game_state != null:
+		return game_state.rng
+	return RandomNumberGenerator.new()

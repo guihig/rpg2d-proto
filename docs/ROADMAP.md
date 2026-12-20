@@ -4,11 +4,12 @@
 - [x] Planning docs, folder structure and `project.godot` with pixel-art display settings
 - [x] Nix dev shell (`flake.nix`): Godot 4.7.2, gdtoolkit, Aseprite, sfxr, imagemagick
 - [ ] Open the project in the editor once and verify the display settings
-- [ ] First git commit
-- [ ] Add GUT, plus aseprite-wizard if you use Aseprite
-- [ ] `EventBus`, `GameState` (with seeded rng) and `SceneRouter` autoloads
-- [ ] `StateMachine` + `State` base classes, with a GUT test
-- [ ] Components: Health, Stats, Hitbox, Hurtbox, Velocity, Knockback
+- [x] First git commit
+- [x] GUT 9.7.1 installed (aseprite-wizard: optional, not added)
+- [x] `EventBus`, `GameState` (with seeded rng) and `SceneRouter` autoloads
+- [x] `StateMachine` + `State` base classes, with GUT tests
+- [x] Components: Health, Stats, Hitbox, Hurtbox, Velocity, Knockback (+ `DamageCalc`/`DamageInfo`, 32 tests)
+- [ ] Input map (move/attack/dodge) in project.godot
 - [ ] Placeholder 16×16 tileset (Kenney CC0) and a test room
 
 ## Milestone 1: Combat prototype
