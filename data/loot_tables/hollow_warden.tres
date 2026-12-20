@@ -1,78 +1,83 @@
 [gd_resource type="Resource" script_class="LootTable" format=3]
 
-[ext_resource type="Script" path="res://src/items/loot_entry.gd" id="1_ku6yu"]
-[ext_resource type="Resource" path="res://data/items/iron_sword.tres" id="2_g00hj"]
-[ext_resource type="Resource" path="res://data/items/battle_axe.tres" id="3_aqrd0"]
-[ext_resource type="Resource" path="res://data/items/war_hammer.tres" id="4_bpbgh"]
-[ext_resource type="Resource" path="res://data/items/round_shield.tres" id="5_3bhkj"]
-[ext_resource type="Resource" path="res://data/items/war_pike.tres" id="6_n64t3"]
-[ext_resource type="Resource" path="res://data/items/ash_spear.tres" id="7_h7maw"]
-[ext_resource type="Resource" path="res://data/items/apprentice_staff.tres" id="8_mooti"]
-[ext_resource type="Resource" path="res://data/items/crystal_staff.tres" id="9_72jow"]
-[ext_resource type="Script" path="res://src/items/loot_table.gd" id="10_0wqg5"]
-[ext_resource type="Resource" path="res://data/items/spirit_shard.tres" id="11_er62f"]
-[ext_resource type="Resource" path="res://data/items/greater_potion.tres" id="12_vxgrq"]
-
-[sub_resource type="Resource" id="Resource_etxd1"]
-script = ExtResource("1_ku6yu")
-item = ExtResource("2_g00hj")
-weight = 2
-
-[sub_resource type="Resource" id="Resource_o3bkl"]
-script = ExtResource("1_ku6yu")
-item = ExtResource("3_aqrd0")
-weight = 5
+[ext_resource type="Script" path="res://src/items/loot_entry.gd" id="1_g00hj"]
+[ext_resource type="Resource" path="res://data/items/iron_sword.tres" id="2_aqrd0"]
+[ext_resource type="Resource" path="res://data/items/battle_axe.tres" id="3_bpbgh"]
+[ext_resource type="Resource" path="res://data/items/war_hammer.tres" id="4_3bhkj"]
+[ext_resource type="Resource" path="res://data/items/round_shield.tres" id="5_n64t3"]
+[ext_resource type="Resource" path="res://data/items/war_pike.tres" id="6_h7maw"]
+[ext_resource type="Resource" path="res://data/items/ash_spear.tres" id="7_mooti"]
+[ext_resource type="Resource" path="res://data/items/apprentice_staff.tres" id="8_72jow"]
+[ext_resource type="Resource" path="res://data/items/crystal_staff.tres" id="9_0wqg5"]
+[ext_resource type="Resource" path="res://data/items/wisp_echo.tres" id="10_er62f"]
+[ext_resource type="Script" path="res://src/items/loot_table.gd" id="11_vxgrq"]
+[ext_resource type="Resource" path="res://data/items/spirit_shard.tres" id="12_etxd1"]
+[ext_resource type="Resource" path="res://data/items/greater_potion.tres" id="13_o3bkl"]
 
 [sub_resource type="Resource" id="Resource_tuaus"]
-script = ExtResource("1_ku6yu")
-item = ExtResource("4_bpbgh")
-weight = 3
-
-[sub_resource type="Resource" id="Resource_eh6ip"]
-script = ExtResource("1_ku6yu")
-item = ExtResource("5_3bhkj")
+script = ExtResource("1_g00hj")
+item = ExtResource("2_aqrd0")
 weight = 2
 
-[sub_resource type="Resource" id="Resource_nxv2q"]
-script = ExtResource("1_ku6yu")
-item = ExtResource("6_n64t3")
+[sub_resource type="Resource" id="Resource_eh6ip"]
+script = ExtResource("1_g00hj")
+item = ExtResource("3_bpbgh")
 weight = 5
 
+[sub_resource type="Resource" id="Resource_nxv2q"]
+script = ExtResource("1_g00hj")
+item = ExtResource("4_3bhkj")
+weight = 3
+
 [sub_resource type="Resource" id="Resource_e37ep"]
-script = ExtResource("1_ku6yu")
-item = ExtResource("7_h7maw")
+script = ExtResource("1_g00hj")
+item = ExtResource("5_n64t3")
 weight = 2
 
 [sub_resource type="Resource" id="Resource_jqvor"]
-script = ExtResource("1_ku6yu")
-item = ExtResource("8_mooti")
-weight = 2
-
-[sub_resource type="Resource" id="Resource_dc4h3"]
-script = ExtResource("1_ku6yu")
-item = ExtResource("9_72jow")
+script = ExtResource("1_g00hj")
+item = ExtResource("6_h7maw")
 weight = 5
 
+[sub_resource type="Resource" id="Resource_dc4h3"]
+script = ExtResource("1_g00hj")
+item = ExtResource("7_mooti")
+weight = 2
+
 [sub_resource type="Resource" id="Resource_88q8l"]
-script = ExtResource("10_0wqg5")
-entries = Array[ExtResource("1_ku6yu")]([SubResource("Resource_etxd1"), SubResource("Resource_o3bkl"), SubResource("Resource_tuaus"), SubResource("Resource_eh6ip"), SubResource("Resource_nxv2q"), SubResource("Resource_e37ep"), SubResource("Resource_jqvor"), SubResource("Resource_dc4h3")])
+script = ExtResource("1_g00hj")
+item = ExtResource("8_72jow")
+weight = 2
 
 [sub_resource type="Resource" id="Resource_xjhro"]
-script = ExtResource("1_ku6yu")
-sub_table = SubResource("Resource_88q8l")
+script = ExtResource("1_g00hj")
+item = ExtResource("9_0wqg5")
+weight = 5
 
 [sub_resource type="Resource" id="Resource_58in3"]
-script = ExtResource("1_ku6yu")
-item = ExtResource("11_er62f")
+script = ExtResource("1_g00hj")
+item = ExtResource("10_er62f")
 
 [sub_resource type="Resource" id="Resource_4phwk"]
-script = ExtResource("1_ku6yu")
-item = ExtResource("12_vxgrq")
+script = ExtResource("11_vxgrq")
+entries = Array[ExtResource("1_g00hj")]([SubResource("Resource_tuaus"), SubResource("Resource_eh6ip"), SubResource("Resource_nxv2q"), SubResource("Resource_e37ep"), SubResource("Resource_jqvor"), SubResource("Resource_dc4h3"), SubResource("Resource_88q8l"), SubResource("Resource_xjhro"), SubResource("Resource_58in3")])
+
+[sub_resource type="Resource" id="Resource_nsif3"]
+script = ExtResource("1_g00hj")
+sub_table = SubResource("Resource_4phwk")
+
+[sub_resource type="Resource" id="Resource_w8ubj"]
+script = ExtResource("1_g00hj")
+item = ExtResource("12_etxd1")
+
+[sub_resource type="Resource" id="Resource_bp7ld"]
+script = ExtResource("1_g00hj")
+item = ExtResource("13_o3bkl")
 min_count = 2
 max_count = 2
 
 [resource]
-script = ExtResource("10_0wqg5")
+script = ExtResource("11_vxgrq")
 rolls = 2
-entries = Array[ExtResource("1_ku6yu")]([SubResource("Resource_xjhro")])
-guaranteed = Array[ExtResource("1_ku6yu")]([SubResource("Resource_58in3"), SubResource("Resource_4phwk")])
+entries = Array[ExtResource("1_g00hj")]([SubResource("Resource_nsif3")])
+guaranteed = Array[ExtResource("1_g00hj")]([SubResource("Resource_w8ubj"), SubResource("Resource_bp7ld")])

@@ -37,11 +37,12 @@ Follow-ups noticed during M1 (not blocking):
 - [x] 95 GUT tests; `tools/autoplay.gd -- <seconds> <class>` plays any class
 
 Follow-ups noticed during M2 (not blocking):
-- Mana: `max_mp` exists but nothing spends it yet (comes with skills/Echoes in M3)
+- Mana: regenerates (1/s + 5% of max) and is spent by Echo powers; class active skills (1–3 keys) still to come
 - Armor/accessory slots (only weapon + off-hand for now)
 - Item tooltips compare with the equipped item; sort/stack buttons in the bag
 - Balance pass: XP curve and drop rates are first guesses
-- M3 note: the Mage is fragile against packed rooms; revisit once talents/Echoes exist
+- M3 note: the Mage is fragile against packed rooms; Echo + Warding talent help, re-check in playtests
+- Next talent work: the other 2 branches per class (GDD: 3 × 5)
 - Bot: ranged classes can't aim (they face their movement), so they lose locked rooms and the boss; teach `tools/autoplay.gd` to aim via fake mouse input
 - Boss tuning (450 HP, def 5): bot Warrior at level 4 wins in ~30 s; re-tune with real playtests
 
@@ -53,7 +54,8 @@ Follow-ups noticed during M2 (not blocking):
 - [x] New enemies: Cave Bat (fast chaser), Hollow Shade (spiral/burst bullet patterns); Iron Ore material
 - [x] Boss: The Hollow Warden (`src/entities/enemies/boss/`, tuned by `BossData`), 3 phases at 66%/33% with roars (invulnerable, clears bullets); telegraphed slam + charge, fan/ring/spiral patterns, bat summons (capped), enrage speed; HUD boss bar; arena `heart.tscn` behind the Hollow's Heart door; quest "The Heart of the Hollow" (epic reward)
 - [ ] Crafting bench (anvil placeholder is in town)
-- [ ] Echo system (1 Echo), talents (1 branch per class)
+- [x] Echo system: Echo equipment slot (any class), `EchoData` (passive modifiers + active power: mana cost, cooldown, burst pattern, brief guard). Wisp Echo "Spirit Burst" from the Smith's quest "Bound in Shards" (3 spirit shards) or rarely from the Warden. R / RB to use; HUD mana bar + Echo cooldown icon
+- [x] Talents: `TalentData` + `TalentBook` (1 point per level, nodes unlock in order, ranks, refundable). One 5-node branch per class (Juggernaut / Marksman / Arcanist) with stat ranks and specials (double spin, heal on kill, dodge cooldown, extra shots, mana regen, Echo efficiency). Talent screen on T / L3
 - [ ] Hardcore toggle, audio pass, original art pass
 
 ## Milestone 4+

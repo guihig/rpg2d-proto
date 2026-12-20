@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="TalentData" format=3]
+
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="1_kvco6"]
+[ext_resource type="Script" path="res://src/progression/talents/talent_data.gd" id="2_1sbq1"]
+
+[resource]
+script = ExtResource("2_1sbq1")
+id = &"ranger_split_shot"
+display_name = "Split Shot"
+description = "Basic shots fire 2 extra arrows."
+level_required = 4
+special = &"extra_shots"
+special_value = 2.0

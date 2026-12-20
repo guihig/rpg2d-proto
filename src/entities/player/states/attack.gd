@@ -15,6 +15,8 @@ var _time: float = 0.0
 var _duration: float = 0.0
 var _hitbox: Hitbox
 var _tween: Tween
+## Whirlwind talent: the spin hits everything a second time halfway through.
+var _second_pulse: bool = false
 
 
 func enter(_previous: StringName, data: Dictionary) -> void:
@@ -30,6 +32,7 @@ func enter(_previous: StringName, data: Dictionary) -> void:
 
 func _enter_melee(charged: bool) -> void:
 	_duration = SPIN_TIME if charged else SLASH_TIME
+	_second_pulse = charged and player.character.talents.value(&"spin_double") > 0.0
 	_hitbox = player.spin_hitbox if charged else player.slash_hitbox
 	_hitbox.activate()
 	var base_angle: float = player.facing.angle()
@@ -49,7 +52,9 @@ func _enter_melee(charged: bool) -> void:
 
 func _enter_ranged(charged: bool) -> void:
 	var class_data: ClassData = player.character.class_data
-	var pattern: BulletPattern = class_data.charged_pattern if charged else class_data.basic_pattern
+	var pattern: BulletPattern = player.boosted_pattern(
+		class_data.charged_pattern if charged else class_data.basic_pattern, charged
+	)
 	_duration = CHARGED_SHOT_TIME if charged else SHOT_TIME
 	player.weapon_pivot.rotation = player.facing.angle()
 	if pattern != null:
@@ -69,6 +74,9 @@ func exit() -> void:
 
 func physics_update(delta: float) -> void:
 	_time += delta
+	if _second_pulse and _time >= _duration * 0.5 and _hitbox != null:
+		_second_pulse = false
+		_hitbox.pulse()
 	player.movement.decelerate(delta)
 	player.movement.move(player)
 	if _time >= _duration:

@@ -22,3 +22,4 @@ signal item_picked_up(item: Resource)
 signal quest_updated(quest_id: StringName)
 
 @warning_ignore_restore("unused_signal")
+signal echo_used(echo: Resource)

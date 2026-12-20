@@ -75,3 +75,23 @@ static func draw_text(
 	width: float = -1.0
 ) -> void:
 	canvas.draw_string(ThemeDB.fallback_font, pos, text, align, width, size, color)
+
+
+## Splits text into lines that fit `width` pixels (word wrap; keeps "\n").
+static func wrap(text: String, width: float, size: int = FONT_SIZE) -> PackedStringArray:
+	var font: Font = ThemeDB.fallback_font
+	var result: PackedStringArray = []
+	for paragraph: String in text.split("\n"):
+		var line: String = ""
+		for word: String in paragraph.split(" "):
+			var candidate: String = word if line == "" else line + " " + word
+			if (
+				line != ""
+				and font.get_string_size(candidate, HORIZONTAL_ALIGNMENT_LEFT, -1, size).x > width
+			):
+				result.append(line)
+				line = word
+			else:
+				line = candidate
+		result.append(line)
+	return result

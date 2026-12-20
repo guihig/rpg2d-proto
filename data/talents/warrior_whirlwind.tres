@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="TalentData" format=3]
+
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="1_ciigo"]
+[ext_resource type="Script" path="res://src/progression/talents/talent_data.gd" id="2_mcs4f"]
+
+[resource]
+script = ExtResource("2_mcs4f")
+id = &"warrior_whirlwind"
+display_name = "Whirlwind"
+description = "Your charged spin hits everything twice."
+level_required = 4
+special = &"spin_double"
+special_value = 1.0

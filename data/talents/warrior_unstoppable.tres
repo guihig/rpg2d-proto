@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="TalentData" format=3]
+
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="1_j4gwv"]
+[ext_resource type="Script" path="res://src/progression/talents/talent_data.gd" id="2_y7gq7"]
+
+[resource]
+script = ExtResource("2_y7gq7")
+id = &"warrior_unstoppable"
+display_name = "Unstoppable"
+description = "Dodge cooldown -50%."
+level_required = 7
+special = &"dodge_cooldown"
+special_value = -0.5

@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="EchoData" format=3]
+
+[ext_resource type="Resource" path="res://data/patterns/wisp_echo_burst.tres" id="1_bwgh5"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/kenney_tiny_dungeon.png" id="2_i1s72"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_o84g5"]
+[ext_resource type="Script" path="res://src/items/echoes/echo_data.gd" id="4_dempb"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_61cqq"]
+atlas = ExtResource("2_i1s72")
+region = Rect2(0, 144, 16, 16)
+
+[sub_resource type="Resource" id="Resource_8h2ab"]
+script = ExtResource("3_o84g5")
+stat = &"max_mp"
+flat = 10.0
+
+[sub_resource type="Resource" id="Resource_36cjj"]
+script = ExtResource("3_o84g5")
+stat = &"max_hp"
+flat = 5.0
+
+[sub_resource type="Resource" id="Resource_wtdpp"]
+script = ExtResource("3_o84g5")
+stat = &"move_speed"
+percent = 0.08
+
+[resource]
+script = ExtResource("4_dempb")
+power_name = "Spirit Burst"
+power_description = "Release a ring of spirit bolts and shrug off hits for a moment."
+cooldown = 8.0
+burst_pattern = ExtResource("1_bwgh5")
+slot = 2
+weapon_type = &"echo"
+modifiers = Array[ExtResource("3_o84g5")]([SubResource("Resource_8h2ab"), SubResource("Resource_36cjj"), SubResource("Resource_wtdpp")])
+id = &"wisp_echo"
+display_name = "Wisp Echo"
+icon = SubResource("AtlasTexture_61cqq")
+rarity = 4
+value = 250
+description = "A drifting light, bound to you by three shards. It remembers fighting."

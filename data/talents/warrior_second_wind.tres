@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="TalentData" format=3]
+
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="1_e8mw3"]
+[ext_resource type="Script" path="res://src/progression/talents/talent_data.gd" id="2_y8ndw"]
+
+[resource]
+script = ExtResource("2_y8ndw")
+id = &"warrior_second_wind"
+display_name = "Second Wind"
+description = "Heal 3% of max HP per rank on every kill."
+max_rank = 2
+level_required = 5
+special = &"heal_on_kill"
+special_value = 0.03

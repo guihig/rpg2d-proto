@@ -12,7 +12,13 @@ const CHARGE_COLOR: Color = Color(1.0, 0.85, 0.35)
 ## Skill XP per point of damage dealt / taken.
 const SKILL_XP_PER_DAMAGE: int = 4
 const DEFENSE_XP_PER_DAMAGE: int = 3
-const MOD_SOURCES: Array[StringName] = [Character.SOURCE_EQUIPMENT, Character.SOURCE_SKILLS]
+const MOD_SOURCES: Array[StringName] = [
+	Character.SOURCE_EQUIPMENT, Character.SOURCE_SKILLS, Character.SOURCE_TALENTS
+]
+## Mana regen per second: flat + this fraction of max MP.
+const MANA_REGEN_FLAT: float = 1.0
+const MANA_REGEN_RATIO: float = 0.05
+const ECHO_COLOR: Color = Color("8ff7d8")
 
 var facing: Vector2 = Vector2.DOWN
 ## True when the last attack was started with the mouse (then aim follows it).
@@ -20,7 +26,11 @@ var aim_with_mouse: bool = false
 var character: Character
 ## Closest Interactable in range (updated every physics frame).
 var focused_interactable: Interactable
+var mana: float = 0.0
 var _dodge_cooldown_left: float = 0.0
+var _echo_cooldown_left: float = 0.0
+var _guard_left: float = 0.0
+var _echo_emitter: PatternEmitter
 
 @onready var stats: StatsComponent = $Stats
 @onready var health: HealthComponent = $Health
@@ -51,6 +61,15 @@ func _ready() -> void:
 	EventBus.enemy_killed.connect(_on_enemy_killed)
 	EventBus.enemy_damaged.connect(_on_enemy_damaged)
 	health.heal(health.max_health)
+	_echo_emitter = PatternEmitter.new()
+	_echo_emitter.name = "EchoEmitter"
+	_echo_emitter.team = &"player"
+	_echo_emitter.hurtbox_mask = 16
+	_echo_emitter.stats = stats
+	_echo_emitter.attack_stat = character.class_data.attack_stat
+	_echo_emitter.skill = character.class_data.main_skill
+	add_child(_echo_emitter)
+	mana = max_mana()
 
 
 func _process(_delta: float) -> void:
@@ -64,6 +83,17 @@ func _process(_delta: float) -> void:
 func _physics_process(delta: float) -> void:
 	if _dodge_cooldown_left > 0.0:
 		_dodge_cooldown_left -= delta
+	if _echo_cooldown_left > 0.0:
+		_echo_cooldown_left -= delta
+	if _guard_left > 0.0:
+		_guard_left -= delta
+		if _guard_left <= 0.0:
+			hurtbox.invulnerable = false
+			sprite.modulate = Color.WHITE
+	if not health.is_dead():
+		var regen: float = MANA_REGEN_FLAT + MANA_REGEN_RATIO * max_mana()
+		regen *= 1.0 + character.talents.value(&"mana_regen")
+		mana = minf(max_mana(), mana + regen * delta)
 	_update_interaction_focus()
 
 
@@ -106,6 +136,27 @@ func refresh_stats() -> void:
 	stats.replace_modifiers(MOD_SOURCES, character.modifiers())
 	var weapon: ItemStack = character.equipped(EquipmentData.Slot.WEAPON)
 	weapon_sprite.texture = weapon.item.icon if weapon != null else null
+	mana = minf(mana, max_mana())
+
+
+func max_mana() -> int:
+	return int(stats.get_stat(&"max_mp"))
+
+
+## Class pattern plus talent extra shots (spread widened to fit them).
+func boosted_pattern(pattern: BulletPattern, charged: bool) -> BulletPattern:
+	if pattern == null:
+		return null
+	var extra: int = int(
+		character.talents.value(&"extra_charged_shots" if charged else &"extra_shots")
+	)
+	if extra <= 0:
+		return pattern
+	var boosted: BulletPattern = pattern.duplicate()
+	boosted.count += extra
+	if boosted.spread_degrees < 360.0:
+		boosted.spread_degrees = maxf(boosted.spread_degrees, 0.0) + 10.0 * extra
+	return boosted
 
 
 # --- Input helpers ------------------------------------------------------
@@ -132,7 +183,7 @@ func can_dodge() -> bool:
 
 
 func start_dodge_cooldown() -> void:
-	_dodge_cooldown_left = DODGE_COOLDOWN
+	_dodge_cooldown_left = DODGE_COOLDOWN * (1.0 + character.talents.value(&"dodge_cooldown"))
 
 
 ## Shared by Idle and Move: attacks, dodges, potions. True if handled.
@@ -148,6 +199,9 @@ func handle_action_input(state: State, event: InputEvent) -> bool:
 		return true
 	if event.is_action_pressed(&"quick_potion"):
 		drink_potion()
+		return true
+	if event.is_action_pressed(&"echo"):
+		use_echo()
 		return true
 	if event.is_action_pressed(&"interact") and is_instance_valid(focused_interactable):
 		focused_interactable.interact(self)
@@ -186,6 +240,47 @@ func drink_potion() -> bool:
 	return false
 
 
+# --- Echo ---------------------------------------------------------------
+
+
+func echo_cooldown_left() -> float:
+	return maxf(0.0, _echo_cooldown_left)
+
+
+func echo_cost(echo: EchoData) -> int:
+	return roundi(echo.mana_cost * (1.0 - character.talents.value(&"echo_efficiency") * 0.75))
+
+
+func echo_cooldown(echo: EchoData) -> float:
+	return echo.cooldown * (1.0 - character.talents.value(&"echo_efficiency"))
+
+
+## Fires the equipped Echo's power. False (with a hint) if it can't.
+func use_echo() -> bool:
+	var echo: EchoData = character.equipped_echo()
+	var message: String = ""
+	if echo == null:
+		message = "No Echo equipped"
+	elif _echo_cooldown_left > 0.0:
+		message = "%s: %.0fs" % [echo.power_name, ceilf(_echo_cooldown_left)]
+	elif mana < echo_cost(echo):
+		message = "Not enough mana"
+	if message != "" or health.is_dead():
+		Fx.float_text(get_parent(), global_position, message, Color(0.8, 0.8, 0.8))
+		return false
+	mana -= echo_cost(echo)
+	_echo_cooldown_left = echo_cooldown(echo)
+	if echo.burst_pattern != null:
+		_echo_emitter.fire(echo.burst_pattern, facing)
+	_guard_left = echo.guard_time
+	hurtbox.invulnerable = true
+	sprite.modulate = ECHO_COLOR
+	Fx.shake(0.3)
+	Fx.float_text(get_parent(), global_position + Vector2(0, -10), echo.power_name, ECHO_COLOR)
+	EventBus.echo_used.emit(echo)
+	return true
+
+
 # --- XP -----------------------------------------------------------------
 
 
@@ -194,6 +289,9 @@ func _on_enemy_killed(enemy: Node, _position: Vector2) -> void:
 	if killed == null or killed.data == null or health.is_dead():
 		return
 	character.quests.record_kill(killed.data.id)
+	var heal_ratio: float = character.talents.value(&"heal_on_kill")
+	if heal_ratio > 0.0:
+		health.heal(maxi(1, roundi(health.max_health * heal_ratio)))
 	EventBus.xp_gained.emit(killed.data.xp)
 	character.add_xp(killed.data.xp)
 

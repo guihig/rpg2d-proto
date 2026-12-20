@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_cv7x2"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_aiukv"]
+[ext_resource type="Resource" path="res://data/items/wisp_echo.tres" id="3_x8nyb"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="4_jhhto"]
+
+[sub_resource type="Resource" id="Resource_ef38x"]
+script = ExtResource("1_cv7x2")
+kind = 1
+target = &"spirit_shard"
+count = 3
+label = "Spirit shards"
+
+[resource]
+script = ExtResource("4_jhhto")
+id = &"smith_2_shards"
+title = "Bound in Shards"
+giver = "Tovin the Smith"
+objectives = Array[ExtResource("1_cv7x2")]([SubResource("Resource_ef38x")])
+requires = Array[StringName]([&"smith_1_ore"])
+offer_lines = PackedStringArray("Those shards the wisps drop... they hum when I set them on the anvil.", "Bring me three. I think I can bind what\'s inside them to you.")
+reminder_lines = PackedStringArray("Three spirit shards. Wisps and shades carry them.")
+complete_lines = PackedStringArray("Hold still. There. Feel that? It\'s yours now.", "Equip it in your Echo slot and press R (RB) to let it loose. It drinks mana.")
+reward_gold = 20
+reward_xp = 60
+reward_items = Array[ExtResource("2_aiukv")]([ExtResource("3_x8nyb")])

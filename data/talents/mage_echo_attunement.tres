@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="TalentData" format=3]
+
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="1_r57gr"]
+[ext_resource type="Script" path="res://src/progression/talents/talent_data.gd" id="2_hf4pj"]
+
+[resource]
+script = ExtResource("2_hf4pj")
+id = &"mage_echo_attunement"
+display_name = "Echo Attunement"
+description = "Echo powers recharge 40% faster and cost 30% less mana."
+level_required = 7
+special = &"echo_efficiency"
+special_value = 0.4

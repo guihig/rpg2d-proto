@@ -1,16 +1,22 @@
 [gd_resource type="Resource" script_class="ClassData" format=3]
 
-[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="1_oh764"]
-[ext_resource type="Resource" path="res://data/patterns/mage_bolt.tres" id="2_a5vvi"]
-[ext_resource type="Resource" path="res://data/patterns/mage_nova.tres" id="3_et4w3"]
-[ext_resource type="Script" path="res://src/progression/class_data.gd" id="4_62p5u"]
-[ext_resource type="Texture2D" path="res://assets/tilesets/kenney_tiny_dungeon.png" id="5_wkftd"]
-[ext_resource type="Script" path="res://src/items/item_data.gd" id="6_sjuk8"]
-[ext_resource type="Resource" path="res://data/items/oak_wand.tres" id="7_cuoi5"]
-[ext_resource type="Resource" path="res://data/items/health_potion.tres" id="8_ntoji"]
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="1_cuoi5"]
+[ext_resource type="Resource" path="res://data/patterns/mage_bolt.tres" id="2_ntoji"]
+[ext_resource type="Resource" path="res://data/patterns/mage_nova.tres" id="3_7i70b"]
+[ext_resource type="Script" path="res://src/progression/class_data.gd" id="4_b4jg5"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/kenney_tiny_dungeon.png" id="5_srxku"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="6_wtygw"]
+[ext_resource type="Resource" path="res://data/items/oak_wand.tres" id="7_ttxsn"]
+[ext_resource type="Resource" path="res://data/items/health_potion.tres" id="8_4clds"]
+[ext_resource type="Script" path="res://src/progression/talents/talent_data.gd" id="9_6eowd"]
+[ext_resource type="Resource" path="res://data/talents/mage_arcane_mind.tres" id="10_tm5w4"]
+[ext_resource type="Resource" path="res://data/talents/mage_deep_reserves.tres" id="11_7pgy1"]
+[ext_resource type="Resource" path="res://data/talents/mage_twin_bolts.tres" id="12_dfke3"]
+[ext_resource type="Resource" path="res://data/talents/mage_warding.tres" id="13_3rej4"]
+[ext_resource type="Resource" path="res://data/talents/mage_echo_attunement.tres" id="14_2lla4"]
 
-[sub_resource type="Resource" id="Resource_7i70b"]
-script = ExtResource("1_oh764")
+[sub_resource type="Resource" id="Resource_gaqei"]
+script = ExtResource("1_cuoi5")
 max_hp = 22
 max_mp = 20
 defense = 1
@@ -19,8 +25,8 @@ move_speed = 88.0
 crit_chance = 0.06
 crit_multiplier = 1.75
 
-[sub_resource type="Resource" id="Resource_b4jg5"]
-script = ExtResource("1_oh764")
+[sub_resource type="Resource" id="Resource_bcgfw"]
+script = ExtResource("1_cuoi5")
 max_hp = 2
 max_mp = 2
 attack = 0
@@ -29,22 +35,24 @@ move_speed = 0.0
 crit_chance = 0.0
 crit_multiplier = 0.0
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_srxku"]
-atlas = ExtResource("5_wkftd")
+[sub_resource type="AtlasTexture" id="AtlasTexture_sw8na"]
+atlas = ExtResource("5_srxku")
 region = Rect2(0, 112, 16, 16)
 
 [resource]
-script = ExtResource("4_62p5u")
+script = ExtResource("4_b4jg5")
 id = &"mage"
 display_name = "Mage"
 description = "Glass cannon with magic bolts. Hold attack for a close-range nova."
-sprite = SubResource("AtlasTexture_srxku")
-base_stats = SubResource("Resource_7i70b")
-growth = SubResource("Resource_b4jg5")
+sprite = SubResource("AtlasTexture_sw8na")
+base_stats = SubResource("Resource_gaqei")
+growth = SubResource("Resource_bcgfw")
 attack_style = 1
 attack_stat = &"magic"
 main_skill = &"magic"
-basic_pattern = ExtResource("2_a5vvi")
-charged_pattern = ExtResource("3_et4w3")
+basic_pattern = ExtResource("2_ntoji")
+charged_pattern = ExtResource("3_7i70b")
 allowed_weapon_types = Array[StringName]([&"wand", &"staff"])
-starting_items = Array[ExtResource("6_sjuk8")]([ExtResource("7_cuoi5"), ExtResource("8_ntoji")])
+starting_items = Array[ExtResource("6_wtygw")]([ExtResource("7_ttxsn"), ExtResource("8_4clds")])
+talents = Array[ExtResource("9_6eowd")]([ExtResource("10_tm5w4"), ExtResource("11_7pgy1"), ExtResource("12_dfke3"), ExtResource("13_3rej4"), ExtResource("14_2lla4")])
+talent_branch_name = "Arcanist"

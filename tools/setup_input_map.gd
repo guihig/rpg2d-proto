@@ -40,9 +40,12 @@ const ACTIONS: Dictionary = {
 	"inventory": [["key", KEY_I], ["key", KEY_TAB], ["joy", JOY_BUTTON_BACK]],
 	# In the inventory screen: drop the selected item.
 	"drop_item": [["key", KEY_X], ["key", KEY_DELETE]],
+	# Equipped Echo's power.
+	"echo": [["key", KEY_R], ["joy", JOY_BUTTON_RIGHT_SHOULDER]],
+	"talents": [["key", KEY_T], ["joy", JOY_BUTTON_LEFT_STICK]],
 	"skill_1": [["key", KEY_1]],
 	"skill_2": [["key", KEY_2], ["joy", JOY_BUTTON_LEFT_SHOULDER]],
-	"skill_3": [["key", KEY_3], ["joy", JOY_BUTTON_RIGHT_SHOULDER]],
+	"skill_3": [["key", KEY_3]],
 	"pause": [["key", KEY_ESCAPE], ["joy", JOY_BUTTON_START]],
 }
 

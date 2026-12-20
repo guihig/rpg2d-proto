@@ -35,6 +35,15 @@ func reset_hits() -> void:
 	_already_hit.clear()
 
 
+## Hits everything overlapping right now again (multi-hit attacks).
+func pulse() -> void:
+	reset_hits()
+	if not monitoring:
+		return
+	for area: Area2D in get_overlapping_areas():
+		_on_area_entered(area)
+
+
 ## Opens an attack window. Deferred, so it is safe from physics callbacks.
 func activate() -> void:
 	reset_hits()

@@ -5,7 +5,7 @@ extends Control
 const SCREEN_W: int = 480
 const SLOTS_SHOWN: int = 8
 const SLOT: int = 18
-const HINT: String = "WASD move · J/click attack (hold = charged) · Space dodge · Q potion · I bag"
+const HINT: String = "WASD move · J attack · Space dodge · Q potion · R echo · I bag · T talents"
 
 
 func _ready() -> void:
@@ -37,8 +37,10 @@ func _draw_status(player: Player) -> void:
 		self, Rect2(6, 6, 64, 6), float(health.current) / float(health.max_health), UiTheme.HP
 	)
 	UiTheme.draw_text(self, Vector2(76, 12), "%d/%d" % [health.current, health.max_health])
+	var max_mana: int = maxi(1, player.max_mana())
+	UiTheme.draw_bar(self, Rect2(6, 14, 64, 3), player.mana / max_mana, Color("5b6ee1"))
 	UiTheme.draw_bar(
-		self, Rect2(6, 15, 64, 3), float(character.xp) / float(character.xp_to_next()), UiTheme.XP
+		self, Rect2(6, 19, 64, 2), float(character.xp) / float(character.xp_to_next()), UiTheme.XP
 	)
 	UiTheme.draw_text(
 		self,
@@ -52,6 +54,42 @@ func _draw_status(player: Player) -> void:
 			potions += stack.count
 	UiTheme.draw_text(self, Vector2(6, 31), "Q potions: %d" % potions, UiTheme.TEXT_DIM)
 	UiTheme.draw_text(self, Vector2(76, 31), "%d gold" % character.gold, Color("ffd23f"))
+	_draw_echo(player)
+	if character.talents.points_free() > 0:
+		UiTheme.draw_text(
+			self,
+			Vector2(6, 44),
+			(
+				"T: %d talent point%s"
+				% [
+					character.talents.points_free(),
+					"" if character.talents.points_free() == 1 else "s"
+				]
+			),
+			UiTheme.GOOD
+		)
+
+
+## Echo icon beside the status box: dark while recharging, red-ish if no mana.
+func _draw_echo(player: Player) -> void:
+	var echo: EchoData = player.character.equipped_echo()
+	if echo == null:
+		return
+	var cell: Rect2 = Rect2(128, 6, 18, 18)
+	draw_rect(cell.grow(1), Color(0.05, 0.03, 0.08, 0.8))
+	draw_rect(cell, UiTheme.PANEL)
+	var ready: bool = player.echo_cooldown_left() <= 0.0
+	var affordable: bool = player.mana >= player.echo_cost(echo)
+	var tint: Color = Color.WHITE if ready and affordable else Color(0.5, 0.5, 0.6)
+	draw_texture(echo.icon, cell.position + Vector2(1, 1), tint)
+	if not ready:
+		var ratio: float = player.echo_cooldown_left() / player.echo_cooldown(echo)
+		draw_rect(
+			Rect2(cell.position, Vector2(cell.size.x, roundf(cell.size.y * ratio))),
+			Color(0, 0, 0, 0.55)
+		)
+	draw_rect(cell, Color("8ff7d8") if ready and affordable else UiTheme.BORDER, false, 1.0)
+	UiTheme.draw_text(self, cell.position + Vector2(5, 27), "R", UiTheme.TEXT_DIM)
 
 
 func _draw_bag() -> void:

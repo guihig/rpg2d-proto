@@ -27,9 +27,14 @@ const INVENTORY_SIZE: int = 24
 const STASH_SIZE: int = 48
 const SOURCE_EQUIPMENT: StringName = &"equipment"
 const SOURCE_SKILLS: StringName = &"skills"
+const SOURCE_TALENTS: StringName = &"talents"
 
 var class_data: ClassData
-var level: int = 1
+var level: int = 1:
+	set(value):
+		level = value
+		if talents != null:
+			talents.level = value
 ## XP into the current level.
 var xp: int = 0
 var skill_xp: Dictionary[StringName, int] = {}
@@ -37,6 +42,7 @@ var inventory: Inventory = Inventory.new(INVENTORY_SIZE)
 var stash: Inventory = Inventory.new(STASH_SIZE)
 var gold: int = 0
 var quests: QuestLog = QuestLog.new()
+var talents: TalentBook
 ## Story/progress switches (e.g. &"reached_hollow"). Saved.
 var flags: Dictionary[StringName, bool] = {}
 var equipment: Dictionary[EquipmentData.Slot, ItemStack] = {}
@@ -44,6 +50,9 @@ var equipment: Dictionary[EquipmentData.Slot, ItemStack] = {}
 
 func _init(p_class: ClassData = null) -> void:
 	class_data = p_class
+	talents = TalentBook.new(p_class)
+	talents.level = level
+	talents.changed.connect(stats_changed.emit)
 	for skill: StringName in SKILLS:
 		skill_xp[skill] = 0
 
@@ -109,6 +118,14 @@ func spend_gold(amount: int) -> bool:
 	return true
 
 
+# --- Echo ---------------------------------------------------------------
+
+
+func equipped_echo() -> EchoData:
+	var stack: ItemStack = equipped(EquipmentData.Slot.ECHO)
+	return stack.item as EchoData if stack != null else null
+
+
 # --- Quests & flags -----------------------------------------------------
 
 
@@ -149,7 +166,7 @@ func _reward_gear(rarity: int, rng: RandomNumberGenerator) -> ItemStack:
 	var options: Array[ItemData] = []
 	var best_gap: int = 99
 	for item: ItemData in ItemDB.all_items():
-		if not (item is EquipmentData and class_data.can_use(item)):
+		if not (item is EquipmentData and class_data.can_use(item)) or item is EchoData:
 			continue
 		var gap: int = absi(item.rarity - rarity)
 		if gap < best_gap:
@@ -197,6 +214,7 @@ func modifiers() -> Array[StatModifier]:
 	var result: Array[StatModifier] = []
 	for stack: ItemStack in equipment.values():
 		result.append_array(stack.modifiers(SOURCE_EQUIPMENT))
+	result.append_array(talents.modifiers(SOURCE_TALENTS))
 	for skill: StringName in SKILLS:
 		var bonus_levels: int = skill_level(skill) - 1
 		if bonus_levels > 0:
@@ -262,6 +280,7 @@ func to_dict() -> Dictionary:
 		"stash": stash.to_array(),
 		"gold": gold,
 		"quests": quests.to_dict(),
+		"talents": talents.to_dict(),
 		"flags": flags.keys().map(func(f: StringName) -> String: return String(f)),
 	}
 
@@ -289,6 +308,7 @@ static func from_dict(d: Dictionary, class_lookup: Callable) -> Character:
 	character.stash.load_array(d.get("stash", []))
 	character.gold = maxi(0, int(d.get("gold", 0)))
 	character.quests.load_dict(d.get("quests", {}))
+	character.talents.load_dict(d.get("talents", {}))
 	for flag: Variant in d.get("flags", []):
 		character.flags[StringName(str(flag))] = true
 	return character

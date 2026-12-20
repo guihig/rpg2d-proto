@@ -14,6 +14,13 @@ static func lines(stack: ItemStack, class_data: ClassData = null) -> Array[Array
 		title += " x%d" % stack.count
 	result.append([title, item.get_rarity_color()])
 	result.append(["%s · %s" % [item.get_rarity_name(), item.get_type_label()], UiTheme.TEXT_DIM])
+	var echo: EchoData = item as EchoData
+	if echo != null:
+		result.append(["Power: %s" % echo.power_name, Color("8ff7d8")])
+		result.append([echo.power_description, Color("8ff7d8")])
+		result.append(
+			["%d MP · %.0fs cooldown · R / RB" % [echo.mana_cost, echo.cooldown], UiTheme.TEXT_DIM]
+		)
 	var equipment: EquipmentData = item as EquipmentData
 	if equipment != null:
 		for mod: StatModifier in equipment.modifiers:

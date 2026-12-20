@@ -3,9 +3,11 @@ extends ItemData
 ## Wearable item: goes in one slot, gives fixed modifiers plus random affixes
 ## (rolled per drop; the number of affixes depends on rarity).
 
-enum Slot { WEAPON, OFFHAND }
+enum Slot { WEAPON, OFFHAND, ECHO }
 
-const SLOT_NAMES: Dictionary[Slot, String] = {Slot.WEAPON: "Weapon", Slot.OFFHAND: "Off-hand"}
+const SLOT_NAMES: Dictionary[Slot, String] = {
+	Slot.WEAPON: "Weapon", Slot.OFFHAND: "Off-hand", Slot.ECHO: "Echo"
+}
 ## Affixes rolled per rarity (index = Rarity).
 const AFFIXES_PER_RARITY: Array[int] = [0, 1, 2, 3, 3]
 

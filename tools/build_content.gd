@@ -5,16 +5,20 @@ extends SceneTree
 ## Run once to bootstrap. After that the .tres files are the source of truth:
 ## tune them in the Inspector. Re-running OVERWRITES them.
 
+const TalentContent = preload("res://tools/content/talent_content.gd")
 const SHEET: String = "res://assets/tilesets/kenney_tiny_dungeon.png"
 
 var _texture: Texture2D
 var _items: Dictionary[StringName, ItemData] = {}
+var _extra: TalentContent
 
 
 func _init() -> void:
 	_texture = load(SHEET)
+	_extra = TalentContent.new(self)
 	var affixes: AffixPool = _build_affixes()
 	_build_items(affixes)
+	_items[&"wisp_echo"] = _extra.build_echoes()
 	_build_classes()
 	_build_loot_tables()
 	_build_enemies()
@@ -328,6 +332,8 @@ func _build_classes() -> void:
 	warrior.main_skill = &"melee"
 	warrior.allowed_weapon_types = [&"sword", &"axe", &"hammer", &"dagger", &"shield"]
 	warrior.starting_items = [_items[&"training_sword"], _items[&"health_potion"]]
+	warrior.talent_branch_name = "Juggernaut"
+	warrior.talents = _extra.warrior_talents()
 	_save(warrior, "res://data/classes/warrior.tres")
 
 	var ranger: ClassData = ClassData.new()
@@ -370,6 +376,8 @@ func _build_classes() -> void:
 	)
 	ranger.allowed_weapon_types = [&"spear", &"dagger"]
 	ranger.starting_items = [_items[&"hunting_spear"], _items[&"health_potion"]]
+	ranger.talent_branch_name = "Marksman"
+	ranger.talents = _extra.ranger_talents()
 	_save(ranger, "res://data/classes/ranger.tres")
 
 	var mage: ClassData = ClassData.new()
@@ -415,6 +423,8 @@ func _build_classes() -> void:
 	)
 	mage.allowed_weapon_types = [&"wand", &"staff"]
 	mage.starting_items = [_items[&"oak_wand"], _items[&"health_potion"]]
+	mage.talent_branch_name = "Arcanist"
+	mage.talents = _extra.mage_talents()
 	_save(mage, "res://data/classes/mage.tres")
 
 
@@ -448,7 +458,7 @@ func _build_loot_tables() -> void:
 	var gear: LootTable = LootTable.new()
 	var weights: Array[int] = [10, 5, 2, 1, 1]
 	for item: ItemData in _items.values():
-		if item is EquipmentData:
+		if item is EquipmentData and not item is EchoData:
 			gear.entries.append(_entry(item.id, weights[item.rarity]))
 	gear = _save(gear, "res://data/loot_tables/gear.tres")
 
@@ -611,6 +621,7 @@ func _build_boss() -> void:
 	var gear: LootTable = LootTable.new()
 	for item: ItemData in _items.values():
 		if item is EquipmentData and item.rarity >= ItemData.Rarity.UNCOMMON:
+			# Echoes included: the Warden is the one random source of them.
 			gear.entries.append(_entry(item.id, [0, 2, 5, 3, 1][item.rarity]))
 	var loot: LootTable = LootTable.new()
 	loot.rolls = 2
@@ -824,3 +835,23 @@ func _build_quests() -> void:
 	ore.reward_xp = 30
 	ore.reward_gear_rarity = ItemData.Rarity.UNCOMMON
 	_save(ore, "res://data/quests/smith_1_ore.tres")
+
+	var shards: QuestData = QuestData.new()
+	shards.id = &"smith_2_shards"
+	shards.title = "Bound in Shards"
+	shards.giver = "Tovin the Smith"
+	shards.requires = [&"smith_1_ore"]
+	shards.objectives = [_objective(collect, &"spirit_shard", 3, "Spirit shards")]
+	shards.offer_lines = [
+		"Those shards the wisps drop... they hum when I set them on the anvil.",
+		"Bring me three. I think I can bind what's inside them to you.",
+	]
+	shards.reminder_lines = ["Three spirit shards. Wisps and shades carry them."]
+	shards.complete_lines = [
+		"Hold still. There. Feel that? It's yours now.",
+		"Equip it in your Echo slot and press R (RB) to let it loose. It drinks mana.",
+	]
+	shards.reward_gold = 20
+	shards.reward_xp = 60
+	shards.reward_items = [_items[&"wisp_echo"]]
+	_save(shards, "res://data/quests/smith_2_shards.tres")

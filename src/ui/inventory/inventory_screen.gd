@@ -14,8 +14,9 @@ const EQUIP_ORIGIN: Vector2 = Vector2(150, 30)
 const DETAILS_RECT: Rect2 = Rect2(150, 108, 250, 118)
 const PICKUP_SCENE: PackedScene = preload("res://src/items/pickup/item_pickup.tscn")
 const EQUIP_SLOTS: Array[EquipmentData.Slot] = [
-	EquipmentData.Slot.WEAPON, EquipmentData.Slot.OFFHAND
+	EquipmentData.Slot.WEAPON, EquipmentData.Slot.OFFHAND, EquipmentData.Slot.ECHO
 ]
+const EQUIP_PITCH: int = 28
 
 var _canvas: Control
 var _bag_buttons: Array[Button] = []
@@ -88,7 +89,7 @@ func _build_buttons() -> void:
 		_bag_buttons.append(button)
 	for n: int in EQUIP_SLOTS.size():
 		var slot: EquipmentData.Slot = EQUIP_SLOTS[n]
-		var pos: Vector2 = PANEL_RECT.position + EQUIP_ORIGIN + Vector2(0, n * 36)
+		var pos: Vector2 = PANEL_RECT.position + EQUIP_ORIGIN + Vector2(0, n * EQUIP_PITCH)
 		var button: Button = _make_button(pos, empty)
 		button.pressed.connect(_activate_equip.bind(slot))
 		button.focus_entered.connect(_on_focus.bind(-1, slot))
@@ -256,7 +257,7 @@ func _draw_character(player: Player, at: Vector2) -> void:
 func _draw_equipment(character: Character, o: Vector2) -> void:
 	for n: int in EQUIP_SLOTS.size():
 		var slot: EquipmentData.Slot = EQUIP_SLOTS[n]
-		var pos: Vector2 = o + EQUIP_ORIGIN + Vector2(0, n * 36)
+		var pos: Vector2 = o + EQUIP_ORIGIN + Vector2(0, n * EQUIP_PITCH)
 		UiTheme.draw_text(
 			_canvas, pos + Vector2(0, -2), EquipmentData.SLOT_NAMES[slot], UiTheme.TEXT_DIM
 		)
@@ -302,31 +303,10 @@ func _draw_details(character: Character, at: Vector2) -> void:
 	if stack == null:
 		UiTheme.draw_text(c, p, "Empty slot", UiTheme.TEXT_DIM)
 	else:
-		var item: ItemData = stack.item
-		UiTheme.draw_text(c, p, stack.display_name(), item.get_rarity_color())
-		p.y += 10
-		UiTheme.draw_text(
-			c, p, "%s · %s" % [item.get_rarity_name(), item.get_type_label()], UiTheme.TEXT_DIM
-		)
-		p.y += 12
-		var equipment: EquipmentData = item as EquipmentData
-		if equipment != null:
-			for mod: StatModifier in equipment.modifiers:
-				UiTheme.draw_text(c, p, mod.describe())
+		for line: Array in ItemTooltip.lines(stack, character.class_data):
+			for part: String in UiTheme.wrap(line[0], DETAILS_RECT.size.x - 12):
+				UiTheme.draw_text(c, p, part, line[1])
 				p.y += 10
-			for affix: AffixRoll in stack.affixes:
-				UiTheme.draw_text(c, p, affix.describe(), UiTheme.XP)
-				p.y += 10
-			if not character.class_data.can_use(item):
-				UiTheme.draw_text(
-					c, p, "%s can't use this" % character.class_data.display_name, UiTheme.BAD
-				)
-				p.y += 10
-		if item.heal_amount > 0:
-			UiTheme.draw_text(c, p, "Heals %d HP" % item.heal_amount, UiTheme.GOOD)
-			p.y += 10
-		p.y += 2
-		UiTheme.draw_text(c, p, item.description, UiTheme.TEXT_DIM, UiTheme.FONT_SIZE)
 	if _message != "":
 		UiTheme.draw_text(c, at + Vector2(6, DETAILS_RECT.size.y - 6), _message, _message_color)
 

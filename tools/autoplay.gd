@@ -2,7 +2,9 @@ extends SceneTree
 ## Bot that plays the test room through the real input actions, for smoke tests
 ## and recordings (it presses the same actions a player would).
 ##   godot --path . -s tools/autoplay.gd -- [seconds] [warrior|ranger|mage] [hub|boss]
-## With "boss" it starts in the Warden's arena with a level 4 character.
+## With "boss" it starts in the Warden's arena with a level 4 character
+## wearing the Wisp Echo (add "noecho" to fight without it). The bot spends
+## talent points as it levels and uses the Echo when enemies are close.
 ## With "hub" it starts in town: talks to the elder, buys at the merchant, uses
 ## the stash, then takes the gate down and fights.
 ##   godot --path . -s tools/autoplay.gd --write-movie out.avi --fixed-fps 30 -- 15 mage
@@ -49,6 +51,7 @@ var _boss_dead_at: float = -1.0
 var _hits_taken: int = 0
 var _dodges: int = 0
 var _potions: int = 0
+var _echoes: int = 0
 var _class_id: StringName = &"warrior"
 var _ranged: bool = false
 var _bag_shown: bool = false
@@ -73,6 +76,9 @@ func _initialize() -> void:
 	_ranged = character.get(&"class_data").get(&"attack_style") == 1
 	if args.size() > 2 and args[2] == "boss":
 		character.call(&"add_xp", 150)
+		if not "noecho" in args:
+			var echo: Resource = load("res://data/items/wisp_echo.tres")
+			character.get(&"equipment")[echo.get(&"slot")] = ItemStack.new(echo, 1)
 		change_scene_to_file("res://src/world/dungeons/heart.tscn")
 	elif args.size() > 2 and args[2] == "hub":
 		_tour = HUB_TOUR.duplicate()
@@ -153,6 +159,8 @@ func _drive(player: Node2D, delta: float) -> void:
 		if player.call(&"drink_potion"):
 			_potions += 1
 
+	_spend_talents(player.get(&"character"))
+
 	# Dodge away from the closest enemy bullet if one is about to hit.
 	var bullet: Node2D = _closest_bullet(player)
 	if bullet != null and player.call(&"can_dodge") and _charging < 0.0:
@@ -175,6 +183,9 @@ func _drive(player: Node2D, delta: float) -> void:
 		return
 	var to_enemy: Vector2 = enemy.global_position - player.global_position
 	var distance: float = to_enemy.length()
+	if distance < 70.0 and _ready_echo(player):
+		_tap(&"echo")
+		_echoes += 1
 
 	if _charging >= 0.0:
 		_charging += delta
@@ -214,6 +225,25 @@ func _drive_ranged(to_enemy: Vector2, distance: float) -> void:
 	elif _attack_timer <= 0.0:
 		_tap(&"attack")
 		_attack_timer = 0.3
+
+
+## Greedy: first node in branch order that takes a point, repeatedly.
+func _spend_talents(character: Object) -> void:
+	var book: Object = character.get(&"talents")
+	if book.call(&"points_free") <= 0:
+		return
+	for talent: Resource in character.get(&"class_data").get(&"talents"):
+		if book.call(&"learn", talent):
+			return
+
+
+func _ready_echo(player: Node2D) -> bool:
+	var echo: Resource = player.get(&"character").call(&"equipped_echo")
+	return (
+		echo != null
+		and player.call(&"echo_cooldown_left") <= 0.0
+		and player.get(&"mana") >= player.call(&"echo_cost", echo)
+	)
 
 
 func _is_dead(actor: Node) -> bool:
@@ -355,7 +385,7 @@ func _finish() -> void:
 	var health: Object = player.get(&"health") if player else null
 	print(
 		(
-			"AUTOPLAY %s %.1fs kills=%d hits_taken=%d dodges=%d potions=%d items=%d hp=%s %s"
+			"AUTOPLAY %s %.1fs kills=%d hits=%d dodges=%d potions=%d echoes=%d items=%d hp=%s %s"
 			% [
 				_class_id,
 				_time,
@@ -363,6 +393,7 @@ func _finish() -> void:
 				_hits_taken,
 				_dodges,
 				_potions,
+				_echoes,
 				root.get_node(^"GameState").inventory.used_slots(),
 				"%d/%d" % [health.get(&"current"), health.get(&"max_health")] if health else "-",
 				_progress(),
@@ -382,5 +413,12 @@ func _progress() -> String:
 			" boss_fight=%.1fs%s" % [end - _boss_awake_at, " (won)" if _boss_dead_at >= 0.0 else ""]
 		)
 	return (
-		"level=%d xp=%d skills=%s%s" % [character.get(&"level"), character.get(&"xp"), skills, boss]
+		"level=%d xp=%d talents=%d skills=%s%s"
+		% [
+			character.get(&"level"),
+			character.get(&"xp"),
+			character.get(&"talents").call(&"points_spent"),
+			skills,
+			boss
+		]
 	)
