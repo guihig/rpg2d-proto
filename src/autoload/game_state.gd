@@ -12,6 +12,8 @@ const CLASSES: Dictionary[StringName, String] = {
 }
 const DEFAULT_CLASS: StringName = &"warrior"
 const HUB_SCENE: String = "res://src/world/hub/hub.tscn"
+const SIDE_SCENE: String = "res://src/sideview/levels/side_caverns.tscn"
+const TITLE_SCENE: String = "res://src/ui/title/title_screen.tscn"
 
 var rng: RandomNumberGenerator = RandomNumberGenerator.new()
 var seed_value: int = 0
@@ -20,6 +22,10 @@ var hardcore: bool = false
 var character: Character
 ## Marker under the next level's Spawns node where the player appears.
 var spawn_point: StringName = &"Default"
+## Side-view prototype mode: own save slot, own levels (see src/sideview/).
+var side_view: bool = false
+## Last side-view checkpoint touched (Vector2.INF = level start). Not saved.
+var side_checkpoint: Vector2 = Vector2.INF
 
 ## Shortcut kept for systems that only care about the bag.
 var inventory: Inventory:
@@ -63,3 +69,16 @@ func ensure_character() -> Character:
 	if character == null:
 		new_character(DEFAULT_CLASS)
 	return character
+
+
+## Where a new or loaded game starts for the current mode.
+func start_scene() -> String:
+	return SIDE_SCENE if side_view else HUB_SCENE
+
+
+## Switches between the top-down game and the side-view prototype, each with
+## its own save file.
+func set_side_view(enabled: bool) -> void:
+	side_view = enabled
+	side_checkpoint = Vector2.INF
+	SaveManager.slot = "side_1" if enabled else "slot_1"

@@ -6,6 +6,7 @@ const SCREEN_W: int = 480
 const SLOTS_SHOWN: int = 8
 const SLOT: int = 18
 const HINT: String = "WASD move · J attack · Space dodge · Q potion · R echo · B bag · T talents"
+const SIDE_HINT: String = "A/D run · Space jump · Shift dash · J attack · W/S aim · R echo · B bag"
 
 
 func _ready() -> void:
@@ -26,7 +27,8 @@ func _draw() -> void:
 		_draw_quests(player.character)
 	_draw_boss_bar()
 	draw_rect(Rect2(0, 256, SCREEN_W, 14), Color(0.05, 0.03, 0.08, 0.5))
-	UiTheme.draw_text(self, Vector2(6, 266), HINT, Color(1, 1, 1, 0.7))
+	var hint: String = SIDE_HINT if GameState.side_view else HINT
+	UiTheme.draw_text(self, Vector2(6, 266), hint, Color(1, 1, 1, 0.7))
 
 
 func _draw_status(player: Player) -> void:

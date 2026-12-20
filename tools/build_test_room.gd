@@ -48,6 +48,9 @@ const SOLID: Array[Vector2i] = [
 	Vector2i(0, 1),
 	Vector2i(0, 2),
 ]
+## Side-view platforms (the grey slats): thin one-way colliders you can jump
+## up through. Top-down maps never use these tiles.
+const ONE_WAY: Array[Vector2i] = [Vector2i(0, 3), Vector2i(1, 3), Vector2i(2, 3), Vector2i(3, 3)]
 ## Props: collider on the bottom part only, so characters can overlap their tops.
 const PROPS: Array[Vector2i] = [PILLAR, BARREL, CHEST]
 
@@ -92,6 +95,12 @@ func _build_tile_set(texture: Texture2D) -> TileSet:
 	var base: PackedVector2Array = [
 		Vector2(-6, 0), Vector2(6, 0), Vector2(6, half), Vector2(-6, half)
 	]
+	var slab: PackedVector2Array = [
+		Vector2(-half, -half),
+		Vector2(half, -half),
+		Vector2(half, -half + 5),
+		Vector2(-half, -half + 5)
+	]
 	for y: int in SHEET.y:
 		for x: int in SHEET.x:
 			var coords: Vector2i = Vector2i(x, y)
@@ -101,10 +110,14 @@ func _build_tile_set(texture: Texture2D) -> TileSet:
 				shape = full
 			elif coords in PROPS:
 				shape = base
+			elif coords in ONE_WAY:
+				shape = slab
 			if not shape.is_empty():
 				var data: TileData = source.get_tile_data(coords, 0)
 				data.add_collision_polygon(0)
 				data.set_collision_polygon_points(0, 0, shape)
+				if coords in ONE_WAY:
+					data.set_collision_polygon_one_way(0, 0, true)
 	return tile_set
 
 

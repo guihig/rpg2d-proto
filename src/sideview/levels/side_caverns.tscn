@@ -1,0 +1,117 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/sideview/levels/side_level.gd" id="level"]
+[ext_resource type="PackedScene" path="res://src/sideview/levels/side_caverns_map.tscn" id="map"]
+[ext_resource type="PackedScene" path="res://src/sideview/player/side_player.tscn" id="player"]
+[ext_resource type="PackedScene" path="res://src/world/travel_gate.tscn" id="gate"]
+[ext_resource type="Script" path="res://src/sideview/levels/side_checkpoint.gd" id="shrine"]
+[ext_resource type="Script" path="res://src/sideview/levels/side_hazard.gd" id="hazard"]
+[ext_resource type="Script" path="res://src/combat/projectiles/projectile_pool.gd" id="pool"]
+[ext_resource type="PackedScene" path="res://src/ui/hud/hud.tscn" id="hud"]
+[ext_resource type="PackedScene" path="res://src/ui/inventory/inventory_screen.tscn" id="inventory"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/kenney_tiny_dungeon.png" id="sheet"]
+[ext_resource type="PackedScene" path="res://src/sideview/enemies/side_spider.tscn" id="s"]
+[ext_resource type="PackedScene" path="res://src/entities/enemies/cave_bat.tscn" id="b"]
+[ext_resource type="PackedScene" path="res://src/entities/enemies/wisp.tscn" id="w"]
+[ext_resource type="PackedScene" path="res://src/entities/enemies/hollow_shade.tscn" id="h"]
+
+[sub_resource type="AtlasTexture" id="shrine_tex"]
+atlas = ExtResource("sheet")
+region = Rect2(128, 16, 16, 32)
+
+[sub_resource type="AtlasTexture" id="door_tex"]
+atlas = ExtResource("sheet")
+region = Rect2(160, 48, 32, 16)
+
+[sub_resource type="RectangleShape2D" id="shrine_shape"]
+size = Vector2(20, 28)
+
+[sub_resource type="RectangleShape2D" id="spike_shape_1"]
+size = Vector2(288, 14)
+
+[node name="SideCaverns" type="Node2D"]
+script = ExtResource("level")
+title = "The Sunken Caverns"
+
+[node name="World" type="Node2D" parent="."]
+
+[node name="Map" parent="World" instance=ExtResource("map")]
+
+[node name="Enemies" type="Node2D" parent="World"]
+
+[node name="Hazards" type="Node2D" parent="World"]
+
+[node name="Wisp1" parent="World/Enemies" instance=ExtResource("w")]
+position = Vector2(968.0, 88.0)
+
+[node name="Shade1" parent="World/Enemies" instance=ExtResource("h")]
+position = Vector2(1464.0, 104.0)
+
+[node name="Bat1" parent="World/Enemies" instance=ExtResource("b")]
+position = Vector2(280.0, 168.0)
+
+[node name="Shrine1" type="Area2D" parent="World"]
+position = Vector2(1192.0, 176.0)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("shrine")
+
+[node name="Sprite" type="Sprite2D" parent="World/Shrine1"]
+position = Vector2(0, -16)
+texture = SubResource("shrine_tex")
+
+[node name="Shape" type="CollisionShape2D" parent="World/Shrine1"]
+position = Vector2(0, -14)
+shape = SubResource("shrine_shape")
+
+[node name="Exit" parent="World" instance=ExtResource("gate")]
+position = Vector2(1552.0, 176.0)
+target_scene = "res://src/ui/title/title_screen.tscn"
+prompt = "Leave the caverns"
+title = "Exit"
+texture = SubResource("door_tex")
+
+[node name="Spider1" parent="World/Enemies" instance=ExtResource("s")]
+position = Vector2(1336.0, 184.0)
+
+[node name="Spider2" parent="World/Enemies" instance=ExtResource("s")]
+position = Vector2(1448.0, 184.0)
+
+[node name="Shrine2" type="Area2D" parent="World"]
+position = Vector2(760.0, 256.0)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("shrine")
+
+[node name="Sprite" type="Sprite2D" parent="World/Shrine2"]
+position = Vector2(0, -16)
+texture = SubResource("shrine_tex")
+
+[node name="Shape" type="CollisionShape2D" parent="World/Shrine2"]
+position = Vector2(0, -14)
+shape = SubResource("shrine_shape")
+
+[node name="Player" parent="World" instance=ExtResource("player")]
+position = Vector2(56.0, 295.0)
+
+[node name="Spider3" parent="World/Enemies" instance=ExtResource("s")]
+position = Vector2(296.0, 296.0)
+
+[node name="Spider4" parent="World/Enemies" instance=ExtResource("s")]
+position = Vector2(952.0, 328.0)
+
+[node name="Spikes1" type="Area2D" parent="World/Hazards"]
+position = Vector2(576.0, 346.0)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("hazard")
+
+[node name="Shape" type="CollisionShape2D" parent="World/Hazards/Spikes1"]
+shape = SubResource("spike_shape_1")
+
+[node name="Projectiles" type="Node2D" parent="."]
+script = ExtResource("pool")
+
+[node name="HUD" parent="." instance=ExtResource("hud")]
+
+[node name="InventoryScreen" parent="." instance=ExtResource("inventory")]
