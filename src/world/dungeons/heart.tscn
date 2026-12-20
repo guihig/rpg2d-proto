@@ -1,0 +1,84 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/world/dungeons/dungeon.gd" id="dungeon"]
+[ext_resource type="Script" path="res://src/world/dungeons/encounter_room.gd" id="room"]
+[ext_resource type="PackedScene" path="res://src/world/dungeons/heart_map.tscn" id="map"]
+[ext_resource type="PackedScene" path="res://src/entities/player/player.tscn" id="player"]
+[ext_resource type="PackedScene" path="res://src/world/travel_gate.tscn" id="gate"]
+[ext_resource type="PackedScene" path="res://src/world/dungeons/barrier.tscn" id="barrier"]
+[ext_resource type="Script" path="res://src/combat/projectiles/projectile_pool.gd" id="pool"]
+[ext_resource type="PackedScene" path="res://src/ui/hud/hud.tscn" id="hud"]
+[ext_resource type="PackedScene" path="res://src/ui/inventory/inventory_screen.tscn" id="inventory"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/kenney_tiny_dungeon.png" id="sheet"]
+[ext_resource type="PackedScene" path="res://src/entities/enemies/cave_spider.tscn" id="spider"]
+[ext_resource type="PackedScene" path="res://src/entities/enemies/cave_bat.tscn" id="bat"]
+[ext_resource type="PackedScene" path="res://src/entities/enemies/wisp.tscn" id="wisp"]
+[ext_resource type="PackedScene" path="res://src/entities/enemies/hollow_shade.tscn" id="shade"]
+[ext_resource type="PackedScene" path="res://src/entities/enemies/boss/hollow_warden.tscn" id="warden"]
+
+[sub_resource type="AtlasTexture" id="tex_StairsUp"]
+atlas = ExtResource("sheet")
+region = Rect2(144, 48, 16, 16)
+
+[sub_resource type="AtlasTexture" id="tex_WaystoneHeart"]
+atlas = ExtResource("sheet")
+region = Rect2(128, 32, 16, 16)
+
+[node name="Heart" type="Node2D"]
+script = ExtResource("dungeon")
+title = "The Heart of the Hollow"
+enter_flag = &"reached_heart"
+
+[node name="World" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="Map" parent="World" instance=ExtResource("map")]
+
+[node name="Player" parent="World" instance=ExtResource("player")]
+position = Vector2(240, 208)
+
+[node name="Arena" type="Node2D" parent="World"]
+y_sort_enabled = true
+script = ExtResource("room")
+room_rect = Rect2(32, 32, 416, 288)
+
+[node name="Enemies" type="Node2D" parent="World/Arena"]
+y_sort_enabled = true
+
+[node name="Warden1" parent="World/Arena/Enemies" instance=ExtResource("warden")]
+position = Vector2(240, 112)
+
+[node name="Barriers" type="Node2D" parent="World/Arena"]
+
+[node name="StairsUp" parent="World" instance=ExtResource("gate")]
+position = Vector2(64, 288)
+target_scene = "res://src/world/dungeons/hollow.tscn"
+target_spawn = &"Default"
+prompt = "Flee"
+title = "Back to the Hollow"
+texture = SubResource("tex_StairsUp")
+
+[node name="WaystoneHeart" parent="World" instance=ExtResource("gate")]
+position = Vector2(240, 80)
+target_scene = "res://src/world/hub/hub.tscn"
+target_spawn = &"FromHollow"
+prompt = "Return"
+title = "Waystone to Haven"
+texture = SubResource("tex_WaystoneHeart")
+unlock_room = NodePath("../Arena")
+locked_message = "The waystone is dark while the Warden lives."
+
+[node name="Spawns" type="Node2D" parent="."]
+
+[node name="Default" type="Marker2D" parent="Spawns"]
+position = Vector2(240, 288)
+
+[node name="FromHollow" type="Marker2D" parent="Spawns"]
+position = Vector2(240, 288)
+
+[node name="Projectiles" type="Node2D" parent="."]
+script = ExtResource("pool")
+
+[node name="HUD" parent="." instance=ExtResource("hud")]
+
+[node name="InventoryScreen" parent="." instance=ExtResource("inventory")]

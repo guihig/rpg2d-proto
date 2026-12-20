@@ -24,6 +24,7 @@ func _draw() -> void:
 	_draw_bag()
 	if player != null:
 		_draw_quests(player.character)
+	_draw_boss_bar()
 	draw_rect(Rect2(0, 256, SCREEN_W, 14), Color(0.05, 0.03, 0.08, 0.5))
 	UiTheme.draw_text(self, Vector2(6, 266), HINT, Color(1, 1, 1, 0.7))
 
@@ -108,3 +109,30 @@ func _draw_quests(character: Character) -> void:
 	)
 	for i: int in rows.size():
 		UiTheme.draw_text(self, origin + Vector2(0, 10 + i * 10), rows[i][0], rows[i][1])
+
+
+## Boss name + HP bar along the bottom while a boss is awake, with ticks at
+## the phase thresholds.
+func _draw_boss_bar() -> void:
+	var boss: Boss = get_tree().get_first_node_in_group(Boss.BOSS_GROUP) as Boss
+	if boss == null or not boss.awake or boss.health.is_dead():
+		return
+	var rect: Rect2 = Rect2(90, 244, 300, 6)
+	draw_rect(
+		Rect2(rect.position - Vector2(4, 13), Vector2(rect.size.x + 8, 23)),
+		Color(0.05, 0.03, 0.08, 0.7)
+	)
+	UiTheme.draw_text(
+		self,
+		Vector2(rect.position.x, rect.position.y - 3),
+		boss.boss_data().title,
+		Color("ffcd75"),
+		UiTheme.FONT_SIZE,
+		HORIZONTAL_ALIGNMENT_CENTER,
+		rect.size.x
+	)
+	var color: Color = UiTheme.HP.lerp(Color("c15fff"), float(boss.phase) / 2.0)
+	UiTheme.draw_bar(self, rect, boss.health_ratio(), color)
+	for threshold: float in boss.boss_data().phase_thresholds:
+		var x: float = rect.position.x + roundf(rect.size.x * threshold)
+		draw_rect(Rect2(x, rect.position.y - 1, 1, rect.size.y + 2), Color(1, 1, 1, 0.7))

@@ -601,6 +601,105 @@ func _build_enemies() -> void:
 	shade.preferred_distance = 90.0
 	shade.patterns = [spiral, burst]
 	_save(shade, "res://data/enemies/hollow_shade.tres")
+	_build_boss()
+
+
+# --- Boss -----------------------------------------------------------------
+
+
+func _build_boss() -> void:
+	var gear: LootTable = LootTable.new()
+	for item: ItemData in _items.values():
+		if item is EquipmentData and item.rarity >= ItemData.Rarity.UNCOMMON:
+			gear.entries.append(_entry(item.id, [0, 2, 5, 3, 1][item.rarity]))
+	var loot: LootTable = LootTable.new()
+	loot.rolls = 2
+	loot.entries = [_sub(gear, 1)]
+	loot.guaranteed = [_entry(&"spirit_shard", 1), _entry(&"greater_potion", 1, 2, 2)]
+	loot = _save(loot, "res://data/loot_tables/hollow_warden.tres")
+
+	var boss: BossData = BossData.new()
+	boss.id = &"hollow_warden"
+	boss.display_name = "The Hollow Warden"
+	boss.title = "The Hollow Warden"
+	boss.stats = _stats(
+		{
+			&"max_hp": 450,
+			&"attack": 2,
+			&"defense": 5,
+			&"move_speed": 34.0,
+			&"crit_multiplier": 1.5,
+		}
+	)
+	boss.xp = 150
+	boss.gold_min = 40
+	boss.gold_max = 80
+	boss.loot_table = loot
+	boss.aggro_range = 120.0
+	boss.leash_range = 9999.0
+	boss.phase_thresholds = [0.66, 0.33]
+	boss.phase_attacks = [
+		PackedStringArray(["fan", "slam", "ring", "fan"]),
+		PackedStringArray(["summon", "spiral", "slam", "fan", "ring"]),
+		PackedStringArray(["charge", "spiral", "charge", "ring", "slam", "fan"]),
+	]
+	boss.phase_cooldowns = [1.4, 1.1, 0.8]
+	boss.phase_speed_bonus = [0.0, 0.0, 0.6]
+	boss.fan_pattern = _save(
+		_pattern(
+			{
+				"count": 7,
+				"spread_degrees": 70.0,
+				"speed": 95.0,
+				"damage": 4,
+				"waves": 2,
+				"wave_delay": 0.3,
+				"windup": 0.0,
+			}
+		),
+		"res://data/patterns/warden_fan.tres"
+	)
+	boss.ring_pattern = _save(
+		_pattern(
+			{
+				"count": 16,
+				"spread_degrees": 360.0,
+				"speed": 60.0,
+				"damage": 4,
+				"waves": 3,
+				"wave_delay": 0.4,
+				"rotation_per_wave_degrees": 11.25,
+				"windup": 0.0,
+			}
+		),
+		"res://data/patterns/warden_ring.tres"
+	)
+	boss.spiral_pattern = _save(
+		_pattern(
+			{
+				"count": 4,
+				"spread_degrees": 360.0,
+				"speed": 70.0,
+				"damage": 4,
+				"waves": 14,
+				"wave_delay": 0.1,
+				"rotation_per_wave_degrees": 14.0,
+				"windup": 0.0,
+			}
+		),
+		"res://data/patterns/warden_spiral.tres"
+	)
+	boss.slam_radius = 42.0
+	boss.slam_damage = 6
+	boss.slam_windup = 0.8
+	boss.charge_speed = 230.0
+	boss.charge_windup = 0.6
+	boss.charge_time = 0.45
+	boss.charge_damage = 5
+	boss.summon_scene = "res://src/entities/enemies/cave_bat.tscn"
+	boss.summon_count = 2
+	boss.max_adds = 3
+	_save(boss, "res://data/enemies/hollow_warden.tres")
 
 
 # --- Shops ----------------------------------------------------------------
@@ -685,6 +784,30 @@ func _build_quests() -> void:
 	lights.reward_xp = 80
 	lights.reward_gear_rarity = ItemData.Rarity.RARE
 	_save(lights, "res://data/quests/elder_2_lights.tres")
+
+	var heart: QuestData = QuestData.new()
+	heart.id = &"elder_3_heart"
+	heart.title = "The Heart of the Hollow"
+	heart.giver = "Elder Maribel"
+	heart.requires = [&"elder_2_lights"]
+	heart.objectives = [_objective(kill, &"hollow_warden", 1, "The Hollow Warden")]
+	heart.offer_lines = [
+		"The lights you scattered were drawn to something. A warden, the old songs say.",
+		(
+			"It sleeps behind the great door in the Hollow's sanctum.\n"
+			+ "Clear the sanctum, open the door, and end it."
+		),
+		"It will roar when it's hurt. When it does, give it room.",
+	]
+	heart.reminder_lines = ["The Warden still breathes. I can feel it in the floor."]
+	heart.complete_lines = [
+		"It's quiet. For the first time in years, the Hollow is quiet.",
+		"Haven owes you more than this, but take it anyway.",
+	]
+	heart.reward_gold = 150
+	heart.reward_xp = 200
+	heart.reward_gear_rarity = ItemData.Rarity.EPIC
+	_save(heart, "res://data/quests/elder_3_heart.tres")
 
 	var ore: QuestData = QuestData.new()
 	ore.id = &"smith_1_ore"

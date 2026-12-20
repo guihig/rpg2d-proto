@@ -1,0 +1,40 @@
+[gd_resource type="Resource" script_class="BossData" format=3]
+
+[ext_resource type="Resource" path="res://data/patterns/warden_fan.tres" id="1_0e42v"]
+[ext_resource type="Resource" path="res://data/loot_tables/hollow_warden.tres" id="2_qnqj7"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="3_xqhdf"]
+[ext_resource type="Resource" path="res://data/patterns/warden_ring.tres" id="4_7get7"]
+[ext_resource type="Script" path="res://src/entities/enemies/boss/boss_data.gd" id="5_172wo"]
+[ext_resource type="Resource" path="res://data/patterns/warden_spiral.tres" id="6_q1me2"]
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="7_osd2x"]
+
+[sub_resource type="Resource" id="Resource_0gsyi"]
+script = ExtResource("7_osd2x")
+max_hp = 450
+attack = 2
+defense = 5
+move_speed = 34.0
+crit_chance = 0.0
+
+[resource]
+script = ExtResource("5_172wo")
+title = "The Hollow Warden"
+phase_thresholds = PackedFloat32Array(0.66, 0.33)
+phase_attacks = Array[PackedStringArray]([PackedStringArray("fan", "slam", "ring", "fan"), PackedStringArray("summon", "spiral", "slam", "fan", "ring"), PackedStringArray("charge", "spiral", "charge", "ring", "slam", "fan")])
+phase_cooldowns = PackedFloat32Array(1.4, 1.1, 0.8)
+phase_speed_bonus = PackedFloat32Array(0, 0, 0.6)
+fan_pattern = ExtResource("1_0e42v")
+ring_pattern = ExtResource("4_7get7")
+spiral_pattern = ExtResource("6_q1me2")
+slam_damage = 6
+charge_damage = 5
+summon_scene = "res://src/entities/enemies/cave_bat.tscn"
+id = &"hollow_warden"
+display_name = "The Hollow Warden"
+stats = SubResource("Resource_0gsyi")
+xp = 150
+loot_table = ExtResource("2_qnqj7")
+gold_min = 40
+gold_max = 80
+aggro_range = 120.0
+leash_range = 9999.0

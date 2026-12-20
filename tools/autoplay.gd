@@ -1,7 +1,8 @@
 extends SceneTree
 ## Bot that plays the test room through the real input actions, for smoke tests
 ## and recordings (it presses the same actions a player would).
-##   godot --path . -s tools/autoplay.gd -- [seconds] [warrior|ranger|mage] [hub]
+##   godot --path . -s tools/autoplay.gd -- [seconds] [warrior|ranger|mage] [hub|boss]
+## With "boss" it starts in the Warden's arena with a level 4 character.
 ## With "hub" it starts in town: talks to the elder, buys at the merchant, uses
 ## the stash, then takes the gate down and fights.
 ##   godot --path . -s tools/autoplay.gd --write-movie out.avi --fixed-fps 30 -- 15 mage
@@ -43,6 +44,8 @@ var _attack_timer: float = 0.0
 var _spin_timer: float = 2.0
 var _charging: float = -1.0
 var _kills: int = 0
+var _boss_awake_at: float = -1.0
+var _boss_dead_at: float = -1.0
 var _hits_taken: int = 0
 var _dodges: int = 0
 var _potions: int = 0
@@ -68,7 +71,10 @@ func _initialize() -> void:
 	root.get_node(^"GameState").call(&"reseed", 4242)
 	var character: Object = root.get_node(^"GameState").call(&"new_character", _class_id)
 	_ranged = character.get(&"class_data").get(&"attack_style") == 1
-	if args.size() > 2 and args[2] == "hub":
+	if args.size() > 2 and args[2] == "boss":
+		character.call(&"add_xp", 150)
+		change_scene_to_file("res://src/world/dungeons/heart.tscn")
+	elif args.size() > 2 and args[2] == "hub":
 		_tour = HUB_TOUR.duplicate()
 		character.call(&"add_gold", 60)
 		change_scene_to_file(HUB_SCENE)
@@ -77,7 +83,10 @@ func _initialize() -> void:
 	await process_frame
 	await process_frame
 	root.get_node(^"EventBus").enemy_killed.connect(
-		func(_e: Node, _p: Vector2) -> void: _kills += 1
+		func(e: Node, _p: Vector2) -> void:
+			_kills += 1
+			if e.is_in_group(&"boss"):
+				_boss_dead_at = _time
 	)
 	root.get_node(^"EventBus").player_damaged.connect(func(_i: Object) -> void: _hits_taken += 1)
 
@@ -91,6 +100,10 @@ func _physics_process(delta: float) -> bool:
 	if player == null or _is_dead(player):
 		_release_all()
 		return false
+	if _boss_awake_at < 0.0:
+		var boss: Node = get_first_node_in_group(&"boss")
+		if boss != null and boss.get(&"awake"):
+			_boss_awake_at = _time
 	if not _tour.is_empty() and _route.is_empty():
 		_run_tour(player, delta)
 		return false
@@ -362,4 +375,12 @@ func _finish() -> void:
 func _progress() -> String:
 	var character: Object = root.get_node(^"GameState").get(&"character")
 	var skills: Dictionary = character.get(&"skill_xp")
-	return "level=%d xp=%d skills=%s" % [character.get(&"level"), character.get(&"xp"), skills]
+	var boss: String = ""
+	if _boss_awake_at >= 0.0:
+		var end: float = _boss_dead_at if _boss_dead_at >= 0.0 else _time
+		boss = (
+			" boss_fight=%.1fs%s" % [end - _boss_awake_at, " (won)" if _boss_dead_at >= 0.0 else ""]
+		)
+	return (
+		"level=%d xp=%d skills=%s%s" % [character.get(&"level"), character.get(&"xp"), skills, boss]
+	)

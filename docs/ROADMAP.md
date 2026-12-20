@@ -42,6 +42,8 @@ Follow-ups noticed during M2 (not blocking):
 - Item tooltips compare with the equipped item; sort/stack buttons in the bag
 - Balance pass: XP curve and drop rates are first guesses
 - M3 note: the Mage is fragile against packed rooms; revisit once talents/Echoes exist
+- Bot: ranged classes can't aim (they face their movement), so they lose locked rooms and the boss; teach `tools/autoplay.gd` to aim via fake mouse input
+- Boss tuning (450 HP, def 5): bot Warrior at level 4 wins in ~30 s; re-tune with real playtests
 
 ## Milestone 3: Vertical slice ← current
 - [x] Hub town "Haven" (`src/world/hub/`): `Interactable` + `Npc` + dialogue box, merchant shop (`ShopData`, buy ×3 / sell, affixes sell higher), 48-slot stash, gold drops + purse (saved)
@@ -49,7 +51,7 @@ Follow-ups noticed during M2 (not blocking):
 - [x] Quests: `QuestData`/`QuestObjective` (kill/collect), `QuestLog` (saved), givers with !/? markers, HUD tracker, rewards (gold, XP, items, class-appropriate rolled gear). 3 quests (Elder ×2 chained, Smith ×1)
 - [x] 2 generated dungeons (`tools/build_dungeons.gd`): The Burrows and The Hollow, 4 rooms each, rooms lock with barriers until cleared, exits wait for the last room; Hollow gate in town unlocks once reached
 - [x] New enemies: Cave Bat (fast chaser), Hollow Shade (spiral/burst bullet patterns); Iron Ore material
-- [ ] 1 multi-phase boss (the sealed "Heart of the Hollow" door waits for it)
+- [x] Boss: The Hollow Warden (`src/entities/enemies/boss/`, tuned by `BossData`), 3 phases at 66%/33% with roars (invulnerable, clears bullets); telegraphed slam + charge, fan/ring/spiral patterns, bat summons (capped), enrage speed; HUD boss bar; arena `heart.tscn` behind the Hollow's Heart door; quest "The Heart of the Hollow" (epic reward)
 - [ ] Crafting bench (anvil placeholder is in town)
 - [ ] Echo system (1 Echo), talents (1 branch per class)
 - [ ] Hardcore toggle, audio pass, original art pass

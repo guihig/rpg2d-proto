@@ -1,0 +1,207 @@
+extends EnemyState
+## The boss AI: dormant until the player comes close, then a loop of
+## approach → telegraphed attack → recover, using the current phase's attack
+## list. Phase changes interrupt with a roar. All timers use game time.
+
+enum Step { DORMANT, ROAR, APPROACH, WINDUP, ACTING, RECOVER }
+
+const APPROACH_DISTANCE: float = 48.0
+const SLAM_RANGE: float = 60.0
+const SLAM_ACTIVE: float = 0.15
+const RECOVER_TIME: float = 0.35
+const MAX_APPROACH_TIME: float = 1.6
+
+var boss: Boss:
+	get:
+		return actor as Boss
+var step: Step = Step.DORMANT
+var attack: String = ""
+var _timer: float = 0.0
+var _attack_index: int = 0
+var _windup_total: float = 1.0
+var _approach_time: float = 0.0
+
+
+func enter(_previous: StringName, _data: Dictionary) -> void:
+	step = Step.DORMANT
+
+
+func physics_update(delta: float) -> void:
+	boss.find_target()
+	_timer -= delta
+	_check_phase()
+	match step:
+		Step.DORMANT:
+			boss.movement.decelerate(delta)
+			if boss.awake or (boss.target and boss.distance_to_target() < boss.data.aggro_range):
+				boss.wake()
+				_roar()
+		Step.ROAR:
+			boss.movement.decelerate(delta)
+			if _timer <= 0.0:
+				boss.hurtbox.invulnerable = false
+				boss.sprite.modulate = Color.WHITE
+				_start_approach()
+		Step.APPROACH:
+			_approach(delta)
+		Step.WINDUP:
+			_windup(delta)
+		Step.ACTING:
+			_acting(delta)
+		Step.RECOVER:
+			boss.movement.decelerate(delta)
+			if _timer <= 0.0:
+				_start_approach()
+	boss.movement.move(boss)
+
+
+func _check_phase() -> void:
+	if step == Step.DORMANT or step == Step.ROAR:
+		return
+	var wanted: int = boss.boss_data().phase_for(boss.health_ratio())
+	if wanted > boss.phase:
+		_cancel_attack()
+		boss.enter_phase(wanted)
+		_roar()
+
+
+func _roar() -> void:
+	step = Step.ROAR
+	_timer = boss.boss_data().roar_time
+	_attack_index = 0
+	boss.hurtbox.invulnerable = true
+	boss.sprite.modulate = Color(1.6, 0.7, 0.7)
+	var pool: ProjectilePool = ProjectilePool.find(get_tree())
+	if pool != null:
+		pool.clear()
+	Fx.shake(0.5)
+	var text: String = (
+		boss.boss_data().title if boss.phase == 0 else "%s roars!" % boss.boss_data().title
+	)
+	Fx.float_text(
+		boss.get_parent(), boss.global_position + Vector2(0, -34), text, Boss.TELEGRAPH_COLOR
+	)
+
+
+func _start_approach() -> void:
+	step = Step.APPROACH
+	_timer = boss.boss_data().cooldown_for(boss.phase)
+	_approach_time = 0.0
+	attack = _next_attack()
+
+
+func _next_attack() -> String:
+	var attacks: PackedStringArray = boss.boss_data().attacks_for(boss.phase)
+	if attacks.is_empty():
+		return "fan"
+	for i: int in attacks.size():
+		var candidate: String = attacks[_attack_index % attacks.size()]
+		_attack_index += 1
+		if candidate == "summon" and boss.living_adds() >= boss.boss_data().max_adds:
+			continue
+		return candidate
+	return "fan"
+
+
+func _approach(delta: float) -> void:
+	_approach_time += delta
+	var distance: float = boss.distance_to_target()
+	var wants_close: bool = attack == "slam"
+	var keep: float = SLAM_RANGE * 0.6 if wants_close else APPROACH_DISTANCE
+	if boss.target and distance > keep:
+		boss.movement.accelerate_towards(boss.direction_to_target(), delta)
+		boss.face(boss.direction_to_target())
+	else:
+		boss.movement.decelerate(delta)
+	var in_range: bool = not wants_close or distance <= SLAM_RANGE
+	if _timer <= 0.0 and boss.target and (in_range or _approach_time > MAX_APPROACH_TIME):
+		if wants_close and not in_range:
+			attack = "fan"  # couldn't catch up: shoot instead
+		_start_windup()
+
+
+func _start_windup() -> void:
+	step = Step.WINDUP
+	var tuning: BossData = boss.boss_data()
+	match attack:
+		"slam":
+			_windup_total = tuning.slam_windup
+			boss.slam_telegraph = 0.0
+		"charge":
+			_windup_total = tuning.charge_windup
+			boss.charge_direction = boss.direction_to_target()
+			boss.charge_telegraph = 0.0
+		"summon":
+			_windup_total = 0.5
+		_:
+			_windup_total = 0.45
+	_timer = _windup_total
+
+
+func _windup(delta: float) -> void:
+	boss.movement.decelerate(delta)
+	var progress: float = clampf(1.0 - _timer / _windup_total, 0.0, 1.0)
+	boss.sprite.modulate = Color.WHITE.lerp(Color(1.8, 0.6, 0.5), progress)
+	if attack == "slam":
+		boss.slam_telegraph = progress
+	elif attack == "charge":
+		boss.charge_telegraph = progress
+	if _timer <= 0.0:
+		boss.sprite.modulate = Color.WHITE
+		_perform()
+
+
+func _perform() -> void:
+	step = Step.ACTING
+	var tuning: BossData = boss.boss_data()
+	var aim: Vector2 = boss.direction_to_target()
+	match attack:
+		"fan", "ring", "spiral":
+			var pattern: BulletPattern = tuning.get("%s_pattern" % attack)
+			if pattern != null:
+				boss.emitter.fire(pattern, aim)
+				_timer = pattern.duration() + 0.1
+			else:
+				_timer = 0.1
+		"slam":
+			boss.slam_telegraph = -1.0
+			boss.slam_hitbox.activate()
+			Fx.shake(0.35)
+			_timer = SLAM_ACTIVE
+		"charge":
+			boss.charge_telegraph = -1.0
+			boss.charge_hitbox.activate()
+			boss.movement.set_velocity(boss.charge_direction * tuning.charge_speed)
+			boss.face(boss.charge_direction)
+			_timer = tuning.charge_time
+		"summon":
+			boss.summon()
+			_timer = 0.3
+	boss.queue_redraw()
+
+
+func _acting(_delta: float) -> void:
+	if attack == "charge":
+		boss.movement.set_velocity(boss.charge_direction * boss.boss_data().charge_speed)
+		if boss.get_slide_collision_count() > 0:
+			Fx.shake(0.3)
+			_timer = 0.0
+	if _timer <= 0.0:
+		_end_attack()
+
+
+func _end_attack() -> void:
+	boss.slam_hitbox.deactivate()
+	boss.charge_hitbox.deactivate()
+	if attack == "charge":
+		boss.movement.set_velocity(Vector2.ZERO)
+	step = Step.RECOVER
+	_timer = RECOVER_TIME
+
+
+func _cancel_attack() -> void:
+	boss.emitter.stop()
+	boss.clear_telegraphs()
+	boss.slam_hitbox.deactivate()
+	boss.charge_hitbox.deactivate()
+	boss.sprite.modulate = Color.WHITE

@@ -30,6 +30,7 @@ const ENEMIES: Dictionary = {
 	"bat": "res://src/entities/enemies/cave_bat.tscn",
 	"wisp": "res://src/entities/enemies/wisp.tscn",
 	"shade": "res://src/entities/enemies/hollow_shade.tscn",
+	"warden": "res://src/entities/enemies/boss/hollow_warden.tscn",
 }
 const HUB: String = "res://src/world/hub/hub.tscn"
 ## Atlas regions (in tiles) for gate sprites.
@@ -171,6 +172,48 @@ func _layouts() -> Array[Dictionary]:
 					"title": "Waystone to Haven",
 					"unlock": 3,
 					"locked": "The waystone is dark. Clear the sanctum first.",
+				},
+			],
+		},
+		{
+			"id": "heart",
+			"title": "The Heart of the Hollow",
+			"flag": "reached_heart",
+			"rooms":
+			[
+				{
+					"name": "Arena",
+					"rect": Rect2i(2, 2, 26, 18),
+					"enemies": {"warden": 1},
+					# Fixed spots (tiles from the room center) instead of random ones.
+					"at": {"warden": [Vector2(0, -4)]},
+				},
+			],
+			"corridors": [],
+			"spawns": {"Default": [0, Vector2(0, 7)], "FromHollow": [0, Vector2(0, 7)]},
+			"gates":
+			[
+				{
+					"name": "StairsUp",
+					"room": 0,
+					"at": Vector2(-11, 7),
+					"sprite": STAIRS,
+					"target": OUT_DIR + "hollow.tscn",
+					"spawn": "Default",
+					"prompt": "Flee",
+					"title": "Back to the Hollow",
+				},
+				{
+					"name": "WaystoneHeart",
+					"room": 0,
+					"at": Vector2(0, -6),
+					"sprite": WAYSTONE,
+					"target": HUB,
+					"spawn": "FromHollow",
+					"prompt": "Return",
+					"title": "Waystone to Haven",
+					"unlock": 0,
+					"locked": "The waystone is dark while the Warden lives.",
 				},
 			],
 		},
@@ -364,9 +407,12 @@ func _save_scene(
 		)
 		var placed: Array[Vector2] = []
 		var enemies: Dictionary = room.get("enemies", {})
+		var fixed: Dictionary = room.get("at", {})
 		for kind: String in enemies:
 			for n: int in enemies[kind]:
 				var pos: Vector2 = _free_spot(rect, placed, rng)
+				if fixed.has(kind) and n < fixed[kind].size():
+					pos = _px(rect.get_center()) + (fixed[kind][n] as Vector2) * TILE
 				placed.append(pos)
 				nodes.append(
 					(
