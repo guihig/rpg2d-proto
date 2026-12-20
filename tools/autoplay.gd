@@ -16,11 +16,9 @@ const HUB_SCENE: String = "res://src/world/hub/hub.tscn"
 ## Scripted town visit: walk to a point, tap an action, or wait.
 const HUB_TOUR: Array[Dictionary] = [
 	{"to": Vector2(216, 186)},
-	{"tap": &"interact", "wait": 1.4},
-	{"tap": &"interact", "wait": 1.4},
-	{"tap": &"interact", "wait": 1.4},
-	{"tap": &"interact", "wait": 1.4},
-	{"tap": &"interact", "wait": 0.6},
+	{"tap": &"interact", "wait": 1.6},
+	{"tap": &"interact", "wait": 1.6},
+	{"tap": &"interact", "wait": 1.0},
 	{"to": Vector2(88, 118)},
 	{"tap": &"interact", "wait": 1.0},
 	{"tap": &"ui_down", "wait": 0.6},
@@ -53,6 +51,11 @@ var _ranged: bool = false
 var _bag_shown: bool = false
 var _tour: Array[Dictionary] = []
 var _tour_wait: float = 0.0
+## Dungeon navigation: waypoints along the L-shaped corridors.
+var _route: Array[Vector2] = []
+var _room_index: int = 0
+var _level: Node
+var _exiting: bool = false
 
 
 func _initialize() -> void:
@@ -88,7 +91,7 @@ func _physics_process(delta: float) -> bool:
 	if player == null or _is_dead(player):
 		_release_all()
 		return false
-	if not _tour.is_empty():
+	if not _tour.is_empty() and _route.is_empty():
 		_run_tour(player, delta)
 		return false
 	if _show_bag():
@@ -146,7 +149,14 @@ func _drive(player: Node2D, delta: float) -> void:
 		_dodges += 1
 		return
 
-	var enemy: Node2D = _closest_enemy(player)
+	var area: Rect2 = Rect2()
+	var rooms: Array[Node] = _rooms()
+	if not rooms.is_empty():
+		var target: Node = _navigate_dungeon(player, rooms)
+		if target == null:
+			return
+		area = (target.get(&"room_rect") as Rect2).grow(48.0)
+	var enemy: Node2D = _closest_enemy(player, area)
 	if enemy == null:
 		_set_move(Vector2.ZERO)
 		return
@@ -225,11 +235,85 @@ func _release_all() -> void:
 	_charging = -1.0
 
 
-func _closest_enemy(player: Node2D) -> Node2D:
+## Rooms of a generated dungeon (nodes with `room_rect`), in layout order.
+func _rooms() -> Array[Node]:
+	var world: Node = current_scene.get_node_or_null(^"World") if current_scene else null
+	if world == null:
+		return []
+	if current_scene != _level:
+		_level = current_scene
+		_route.clear()
+		_room_index = 0
+		_exiting = false
+	return world.get_children().filter(func(n: Node) -> bool: return n.get(&"room_rect") != null)
+
+
+## Walks to the first uncleared room; returns it once the player is inside
+## (so the caller fights), or null while walking. When all are cleared, takes
+## the first unlocked gate that leads deeper (or back to town).
+func _navigate_dungeon(player: Node2D, rooms: Array[Node]) -> Node:
+	if not _route.is_empty():
+		var to_point: Vector2 = _route[0] - player.global_position
+		if to_point.length() < 6.0:
+			_route.pop_front()
+			_set_move(Vector2.ZERO)
+		else:
+			_set_move(to_point)
+		return null
+	var target_index: int = -1
+	for i: int in rooms.size():
+		if not rooms[i].get(&"is_cleared"):
+			target_index = i
+			break
+	if target_index < 0:
+		_leave_dungeon()
+		return null
+	var target: Node = rooms[target_index]
+	if (target.get(&"room_rect") as Rect2).grow(-12.0).has_point(player.global_position):
+		_room_index = target_index
+		return target
+	# Corridors run from center to center: horizontal first, then vertical.
+	for j: int in range(_room_index, target_index):
+		var a: Vector2 = (rooms[j].get(&"room_rect") as Rect2).get_center()
+		var b: Vector2 = (rooms[j + 1].get(&"room_rect") as Rect2).get_center()
+		if j == _room_index:
+			_route.append(a)
+		_route.append(Vector2(b.x, a.y))
+		_route.append(b)
+	if _route.is_empty():
+		_route.append((target.get(&"room_rect") as Rect2).get_center())
+	_room_index = target_index
+	return null
+
+
+func _leave_dungeon() -> void:
+	if _exiting:
+		return
+	for node: Node in current_scene.get_node(^"World").get_children():
+		if (
+			node.get(&"target_scene") == null
+			or node.get(&"locked")
+			or node.get(&"target_scene") == ""
+		):
+			continue
+		var target: String = node.get(&"target_scene")
+		if target.ends_with("hollow.tscn") or node.name.begins_with("WaystoneSanctum"):
+			_exiting = true
+			_tour = [
+				{"to": node.global_position + Vector2(0, 12), "wait": 0.3},
+				{"tap": &"interact", "wait": 1.5},
+			]
+			return
+	_set_move(Vector2.ZERO)
+
+
+func _closest_enemy(player: Node2D, area: Rect2 = Rect2()) -> Node2D:
 	var best: Node2D = null
 	var best_distance: float = INF
 	for node: Node in get_nodes_in_group(&"enemies"):
 		var enemy: Node2D = node as Node2D
+		if area.has_area() and not area.has_point(enemy.global_position):
+			continue
 		var d: float = enemy.global_position.distance_to(player.global_position)
 		if d < best_distance:
 			best = enemy

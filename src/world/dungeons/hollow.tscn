@@ -1,0 +1,197 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/world/dungeons/dungeon.gd" id="dungeon"]
+[ext_resource type="Script" path="res://src/world/dungeons/encounter_room.gd" id="room"]
+[ext_resource type="PackedScene" path="res://src/world/dungeons/hollow_map.tscn" id="map"]
+[ext_resource type="PackedScene" path="res://src/entities/player/player.tscn" id="player"]
+[ext_resource type="PackedScene" path="res://src/world/travel_gate.tscn" id="gate"]
+[ext_resource type="PackedScene" path="res://src/world/dungeons/barrier.tscn" id="barrier"]
+[ext_resource type="Script" path="res://src/combat/projectiles/projectile_pool.gd" id="pool"]
+[ext_resource type="PackedScene" path="res://src/ui/hud/hud.tscn" id="hud"]
+[ext_resource type="PackedScene" path="res://src/ui/inventory/inventory_screen.tscn" id="inventory"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/kenney_tiny_dungeon.png" id="sheet"]
+[ext_resource type="PackedScene" path="res://src/entities/enemies/cave_spider.tscn" id="spider"]
+[ext_resource type="PackedScene" path="res://src/entities/enemies/cave_bat.tscn" id="bat"]
+[ext_resource type="PackedScene" path="res://src/entities/enemies/wisp.tscn" id="wisp"]
+[ext_resource type="PackedScene" path="res://src/entities/enemies/hollow_shade.tscn" id="shade"]
+
+[sub_resource type="AtlasTexture" id="tex_StairsUp"]
+atlas = ExtResource("sheet")
+region = Rect2(144, 48, 16, 16)
+
+[sub_resource type="AtlasTexture" id="tex_WaystoneLanding"]
+atlas = ExtResource("sheet")
+region = Rect2(128, 32, 16, 16)
+
+[sub_resource type="AtlasTexture" id="tex_HeartDoor"]
+atlas = ExtResource("sheet")
+region = Rect2(160, 48, 32, 16)
+
+[sub_resource type="AtlasTexture" id="tex_WaystoneSanctum"]
+atlas = ExtResource("sheet")
+region = Rect2(128, 32, 16, 16)
+
+[node name="Hollow" type="Node2D"]
+script = ExtResource("dungeon")
+title = "The Hollow"
+enter_flag = &"reached_hollow"
+
+[node name="World" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="Map" parent="World" instance=ExtResource("map")]
+
+[node name="Player" parent="World" instance=ExtResource("player")]
+position = Vector2(128, 144)
+
+[node name="Landing" type="Node2D" parent="World"]
+y_sort_enabled = true
+script = ExtResource("room")
+room_rect = Rect2(32, 32, 192, 160)
+
+[node name="Enemies" type="Node2D" parent="World/Landing"]
+y_sort_enabled = true
+
+[node name="Barriers" type="Node2D" parent="World/Landing"]
+
+[node name="Drift" type="Node2D" parent="World"]
+y_sort_enabled = true
+script = ExtResource("room")
+room_rect = Rect2(320, 32, 288, 192)
+
+[node name="Enemies" type="Node2D" parent="World/Drift"]
+y_sort_enabled = true
+
+[node name="Wisp1" parent="World/Drift/Enemies" instance=ExtResource("wisp")]
+position = Vector2(460, 106)
+
+[node name="Wisp2" parent="World/Drift/Enemies" instance=ExtResource("wisp")]
+position = Vector2(398, 156)
+
+[node name="Bat1" parent="World/Drift/Enemies" instance=ExtResource("bat")]
+position = Vector2(502, 114)
+
+[node name="Bat2" parent="World/Drift/Enemies" instance=ExtResource("bat")]
+position = Vector2(403, 124)
+
+[node name="Bat3" parent="World/Drift/Enemies" instance=ExtResource("bat")]
+position = Vector2(544, 87)
+
+[node name="Barriers" type="Node2D" parent="World/Drift"]
+
+[node name="Barrier1" parent="World/Drift/Barriers" instance=ExtResource("barrier")]
+position = Vector2(464, 224)
+cells = Vector2i(3, 1)
+
+[node name="Barrier2" parent="World/Drift/Barriers" instance=ExtResource("barrier")]
+position = Vector2(304, 96)
+cells = Vector2i(1, 3)
+
+[node name="Shrine" type="Node2D" parent="World"]
+y_sort_enabled = true
+script = ExtResource("room")
+room_rect = Rect2(320, 320, 320, 224)
+
+[node name="Enemies" type="Node2D" parent="World/Shrine"]
+y_sort_enabled = true
+
+[node name="Shade1" parent="World/Shrine/Enemies" instance=ExtResource("shade")]
+position = Vector2(571, 401)
+
+[node name="Wisp1" parent="World/Shrine/Enemies" instance=ExtResource("wisp")]
+position = Vector2(395, 453)
+
+[node name="Wisp2" parent="World/Shrine/Enemies" instance=ExtResource("wisp")]
+position = Vector2(583, 417)
+
+[node name="Bat1" parent="World/Shrine/Enemies" instance=ExtResource("bat")]
+position = Vector2(420, 394)
+
+[node name="Bat2" parent="World/Shrine/Enemies" instance=ExtResource("bat")]
+position = Vector2(476, 481)
+
+[node name="Barriers" type="Node2D" parent="World/Shrine"]
+
+[node name="Barrier1" parent="World/Shrine/Barriers" instance=ExtResource("barrier")]
+position = Vector2(464, 304)
+cells = Vector2i(3, 1)
+
+[node name="Barrier2" parent="World/Shrine/Barriers" instance=ExtResource("barrier")]
+position = Vector2(304, 416)
+cells = Vector2i(1, 3)
+
+[node name="Sanctum" type="Node2D" parent="World"]
+y_sort_enabled = true
+script = ExtResource("room")
+room_rect = Rect2(32, 320, 224, 224)
+
+[node name="Enemies" type="Node2D" parent="World/Sanctum"]
+y_sort_enabled = true
+
+[node name="Shade1" parent="World/Sanctum/Enemies" instance=ExtResource("shade")]
+position = Vector2(203, 486)
+
+[node name="Shade2" parent="World/Sanctum/Enemies" instance=ExtResource("shade")]
+position = Vector2(166, 439)
+
+[node name="Wisp1" parent="World/Sanctum/Enemies" instance=ExtResource("wisp")]
+position = Vector2(144, 449)
+
+[node name="Barriers" type="Node2D" parent="World/Sanctum"]
+
+[node name="Barrier1" parent="World/Sanctum/Barriers" instance=ExtResource("barrier")]
+position = Vector2(256, 416)
+cells = Vector2i(1, 3)
+
+[node name="StairsUp" parent="World" instance=ExtResource("gate")]
+position = Vector2(80, 64)
+target_scene = "res://src/world/dungeons/burrows.tscn"
+target_spawn = &"Default"
+prompt = "Climb"
+title = "Up to the Burrows"
+texture = SubResource("tex_StairsUp")
+
+[node name="WaystoneLanding" parent="World" instance=ExtResource("gate")]
+position = Vector2(176, 64)
+target_scene = "res://src/world/hub/hub.tscn"
+target_spawn = &"FromHollow"
+prompt = "Return"
+title = "Waystone to Haven"
+texture = SubResource("tex_WaystoneLanding")
+
+[node name="HeartDoor" parent="World" instance=ExtResource("gate")]
+position = Vector2(144, 336)
+target_spawn = &"Default"
+prompt = "Open"
+title = "The Heart of the Hollow"
+texture = SubResource("tex_HeartDoor")
+unlock_room = NodePath("../BossRoom")
+locked_message = "Something vast breathes behind this door. (Boss: coming soon)"
+
+[node name="WaystoneSanctum" parent="World" instance=ExtResource("gate")]
+position = Vector2(208, 496)
+target_scene = "res://src/world/hub/hub.tscn"
+target_spawn = &"FromHollow"
+prompt = "Return"
+title = "Waystone to Haven"
+texture = SubResource("tex_WaystoneSanctum")
+unlock_room = NodePath("../Sanctum")
+locked_message = "The waystone is dark. Clear the sanctum first."
+
+[node name="Spawns" type="Node2D" parent="."]
+
+[node name="Default" type="Marker2D" parent="Spawns"]
+position = Vector2(128, 144)
+
+[node name="FromAbove" type="Marker2D" parent="Spawns"]
+position = Vector2(128, 144)
+
+[node name="FromHub" type="Marker2D" parent="Spawns"]
+position = Vector2(128, 144)
+
+[node name="Projectiles" type="Node2D" parent="."]
+script = ExtResource("pool")
+
+[node name="HUD" parent="." instance=ExtResource("hud")]
+
+[node name="InventoryScreen" parent="." instance=ExtResource("inventory")]

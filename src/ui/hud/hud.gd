@@ -22,6 +22,8 @@ func _draw() -> void:
 	if player != null:
 		_draw_status(player)
 	_draw_bag()
+	if player != null:
+		_draw_quests(player.character)
 	draw_rect(Rect2(0, 256, SCREEN_W, 14), Color(0.05, 0.03, 0.08, 0.5))
 	UiTheme.draw_text(self, Vector2(6, 266), HINT, Color(1, 1, 1, 0.7))
 
@@ -80,3 +82,29 @@ func _draw_bag() -> void:
 		HORIZONTAL_ALIGNMENT_RIGHT,
 		60.0
 	)
+
+
+## Active quests and their objectives, under the bag.
+func _draw_quests(character: Character) -> void:
+	var rows: Array[Array] = []
+	for quest_id: StringName in character.quests.active:
+		var quest: QuestData = QuestDB.get_quest(quest_id)
+		if quest == null:
+			continue
+		var ready: bool = character.quests.is_complete(quest, character.inventory)
+		rows.append([quest.title + ("  (return)" if ready else ""), UiTheme.ACCENT])
+		for i: int in quest.objectives.size():
+			var objective: QuestObjective = quest.objectives[i]
+			var done: int = character.quests.progress(quest, i, character.inventory)
+			var color: Color = UiTheme.GOOD if done >= objective.count else UiTheme.TEXT
+			rows.append(["  %s %d/%d" % [objective.label, done, objective.count], color])
+	if rows.is_empty():
+		return
+	var width: float = 150.0
+	var origin: Vector2 = Vector2(SCREEN_W - 6 - width, 40)
+	draw_rect(
+		Rect2(origin - Vector2(3, 0), Vector2(width + 5, rows.size() * 10 + 4)),
+		Color(0.05, 0.03, 0.08, 0.6)
+	)
+	for i: int in rows.size():
+		UiTheme.draw_text(self, origin + Vector2(0, 10 + i * 10), rows[i][0], rows[i][1])

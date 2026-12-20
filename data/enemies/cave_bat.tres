@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Resource" path="res://data/loot_tables/cave_bat.tres" id="1_yfj5n"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_1o2x2"]
+[ext_resource type="Script" path="res://src/entities/enemies/enemy_data.gd" id="3_f2fj4"]
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="4_c5lf7"]
+
+[sub_resource type="Resource" id="Resource_k4mx8"]
+script = ExtResource("4_c5lf7")
+max_hp = 5
+move_speed = 90.0
+crit_chance = 0.0
+
+[resource]
+script = ExtResource("3_f2fj4")
+id = &"cave_bat"
+display_name = "Cave Bat"
+stats = SubResource("Resource_k4mx8")
+xp = 2
+loot_table = ExtResource("1_yfj5n")
+gold_max = 2
+aggro_range = 120.0
+leash_range = 220.0
+attack_range = 30.0
+attack_cooldown = 0.7

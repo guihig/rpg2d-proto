@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tilesets/kenney_tiny_dungeon.png" id="1_hpw1d"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_a6rib"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_80kjf"]
+atlas = ExtResource("1_hpw1d")
+region = Rect2(96, 48, 16, 16)
+
+[resource]
+script = ExtResource("2_a6rib")
+id = &"iron_ore"
+display_name = "Iron Ore"
+icon = SubResource("AtlasTexture_80kjf")
+stack_size = 99
+value = 3
+description = "Raw ore. Tovin the smith wants it."

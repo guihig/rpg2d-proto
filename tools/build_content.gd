@@ -19,6 +19,7 @@ func _init() -> void:
 	_build_loot_tables()
 	_build_enemies()
 	_build_shops()
+	_build_quests()
 	print("Content built.")
 	quit(0)
 
@@ -160,6 +161,15 @@ func _build_items(affixes: AffixPool) -> void:
 			"value": 120,
 			"text": "Hums with a bound echo."
 		},
+		{
+			"id": &"iron_ore",
+			"name": "Iron Ore",
+			"icon": Vector2i(6, 3),
+			"rarity": r.COMMON,
+			"stack": 99,
+			"value": 3,
+			"text": "Raw ore. Tovin the smith wants it."
+		},
 		# Warrior
 		{
 			"id": &"training_sword",
@@ -243,6 +253,16 @@ func _build_items(affixes: AffixPool) -> void:
 			"mods": [[&"attack", 4], [&"crit_chance", 0.05]],
 			"text": "Long reach, longer memory."
 		},
+		{
+			"id": &"ash_spear",
+			"name": "Ash Spear",
+			"icon": Vector2i(11, 10),
+			"rarity": r.UNCOMMON,
+			"slot": weapon,
+			"type": &"spear",
+			"mods": [[&"attack", 2], [&"crit_chance", 0.03]],
+			"text": "Springy wood, iron tip."
+		},
 		# Mage
 		{
 			"id": &"oak_wand",
@@ -253,6 +273,16 @@ func _build_items(affixes: AffixPool) -> void:
 			"type": &"wand",
 			"mods": [[&"magic", 2]],
 			"text": "Smells faintly of ozone."
+		},
+		{
+			"id": &"apprentice_staff",
+			"name": "Apprentice Staff",
+			"icon": Vector2i(10, 10),
+			"rarity": r.UNCOMMON,
+			"slot": weapon,
+			"type": &"staff",
+			"mods": [[&"magic", 3]],
+			"text": "Notches mark every spell its owner failed."
 		},
 		{
 			"id": &"crystal_staff",
@@ -424,8 +454,19 @@ func _build_loot_tables() -> void:
 
 	var spider: LootTable = LootTable.new()
 	spider.nothing_weight = 5
-	spider.entries = [_sub(potions, 4), _sub(gear, 2)]
+	spider.entries = [_sub(potions, 4), _sub(gear, 2), _entry(&"iron_ore", 3, 1, 2)]
 	_save(spider, "res://data/loot_tables/cave_spider.tres")
+
+	var bat: LootTable = LootTable.new()
+	bat.nothing_weight = 6
+	bat.entries = [_sub(potions, 2), _sub(gear, 1), _entry(&"iron_ore", 3)]
+	_save(bat, "res://data/loot_tables/cave_bat.tres")
+
+	var shade: LootTable = LootTable.new()
+	shade.rolls = 2
+	shade.nothing_weight = 3
+	shade.entries = [_sub(potions, 3), _sub(gear, 4), _entry(&"spirit_shard", 1)]
+	_save(shade, "res://data/loot_tables/hollow_shade.tres")
 
 	var wisp: LootTable = LootTable.new()
 	wisp.rolls = 2
@@ -502,6 +543,65 @@ func _build_enemies() -> void:
 	wisp.patterns = [spread, ring]
 	_save(wisp, "res://data/enemies/wisp.tres")
 
+	var bat: EnemyData = EnemyData.new()
+	bat.id = &"cave_bat"
+	bat.display_name = "Cave Bat"
+	bat.stats = _stats({&"max_hp": 5, &"attack": 1, &"move_speed": 90.0, &"crit_multiplier": 1.5})
+	bat.xp = 2
+	bat.gold_min = 0
+	bat.gold_max = 2
+	bat.loot_table = load("res://data/loot_tables/cave_bat.tres")
+	bat.aggro_range = 120.0
+	bat.leash_range = 220.0
+	bat.attack_range = 30.0
+	bat.attack_cooldown = 0.7
+	_save(bat, "res://data/enemies/cave_bat.tres")
+
+	var spiral: BulletPattern = _save(
+		_pattern(
+			{
+				"count": 3,
+				"spread_degrees": 360.0,
+				"speed": 60.0,
+				"damage": 4,
+				"waves": 8,
+				"wave_delay": 0.12,
+				"rotation_per_wave_degrees": 20.0,
+				"windup": 0.5,
+			}
+		),
+		"res://data/patterns/shade_spiral.tres"
+	)
+	var burst: BulletPattern = _save(
+		_pattern(
+			{
+				"count": 5,
+				"spread_degrees": 50.0,
+				"speed": 100.0,
+				"damage": 3,
+				"windup": 0.45,
+			}
+		),
+		"res://data/patterns/shade_burst.tres"
+	)
+	var shade: EnemyData = EnemyData.new()
+	shade.id = &"hollow_shade"
+	shade.display_name = "Hollow Shade"
+	shade.stats = _stats(
+		{&"max_hp": 22, &"attack": 1, &"defense": 3, &"move_speed": 35.0, &"crit_multiplier": 1.5}
+	)
+	shade.xp = 10
+	shade.gold_min = 3
+	shade.gold_max = 7
+	shade.loot_table = load("res://data/loot_tables/hollow_shade.tres")
+	shade.aggro_range = 150.0
+	shade.leash_range = 240.0
+	shade.attack_range = 140.0
+	shade.attack_cooldown = 1.6
+	shade.preferred_distance = 90.0
+	shade.patterns = [spiral, burst]
+	_save(shade, "res://data/enemies/hollow_shade.tres")
+
 
 # --- Shops ----------------------------------------------------------------
 
@@ -522,3 +622,82 @@ func _build_shops() -> void:
 	]:
 		merchant.stock.append(_items[item_id])
 	_save(merchant, "res://data/shops/haven_merchant.tres")
+
+
+# --- Quests ---------------------------------------------------------------
+
+
+func _objective(
+	kind: QuestObjective.Kind, target: StringName, count: int, label: String
+) -> QuestObjective:
+	var objective: QuestObjective = QuestObjective.new()
+	objective.kind = kind
+	objective.target = target
+	objective.count = count
+	objective.label = label
+	return objective
+
+
+func _build_quests() -> void:
+	var kill: QuestObjective.Kind = QuestObjective.Kind.KILL
+	var collect: QuestObjective.Kind = QuestObjective.Kind.COLLECT
+
+	var brood: QuestData = QuestData.new()
+	brood.id = &"elder_1_brood"
+	brood.title = "Thin the Brood"
+	brood.giver = "Elder Maribel"
+	brood.objectives = [_objective(kill, &"cave_spider", 6, "Cave spiders slain")]
+	brood.offer_lines = [
+		"Ah, another one the caves called to.\nYou'll find Haven safe, at least.",
+		(
+			"The spiders in the Burrows breed faster than we can burn them.\n"
+			+ "Kill six of them, and the miners might go back to work."
+		),
+	]
+	brood.reminder_lines = ["Six spiders. The Burrows are through the north gate."]
+	brood.complete_lines = [
+		"You smell like web and victory.\nHere, you've earned this.",
+		"If you fall down there, you'll wake up here.\nThe caves always give us back... so far.",
+	]
+	brood.reward_gold = 25
+	brood.reward_xp = 30
+	brood.reward_items = [_items[&"greater_potion"]]
+	_save(brood, "res://data/quests/elder_1_brood.tres")
+
+	var lights: QuestData = QuestData.new()
+	lights.id = &"elder_2_lights"
+	lights.title = "Lights in the Hollow"
+	lights.giver = "Elder Maribel"
+	lights.requires = [&"elder_1_brood"]
+	lights.objectives = [
+		_objective(kill, &"wisp", 4, "Wisps dispersed"),
+		_objective(kill, &"hollow_shade", 2, "Shades put to rest"),
+	]
+	lights.offer_lines = [
+		"Below the Burrows lies the Hollow, where the lights drift.",
+		"Wisps, and shades: echoes of those the caves kept.\nPut four wisps and two shades to rest.",
+	]
+	lights.reminder_lines = ["Go deeper than the Burrows. The Hollow waits."]
+	lights.complete_lines = [
+		"So they can be put down after all.\nTake this. It served someone well, once.",
+	]
+	lights.reward_gold = 60
+	lights.reward_xp = 80
+	lights.reward_gear_rarity = ItemData.Rarity.RARE
+	_save(lights, "res://data/quests/elder_2_lights.tres")
+
+	var ore: QuestData = QuestData.new()
+	ore.id = &"smith_1_ore"
+	ore.title = "Ore for the Forge"
+	ore.giver = "Tovin the Smith"
+	ore.objectives = [_objective(collect, &"iron_ore", 5, "Iron ore")]
+	ore.offer_lines = [
+		"Forge is cold. Ore's stuck behind those cave spiders.",
+		"Bring me five chunks of iron ore and I'll make it worth your while.",
+	]
+	ore.reminder_lines = ["Five iron ore. The spiders and bats drag it into their nests."]
+	ore.complete_lines = ["Good, heavy ore. Here, take this. Fresh off the anvil."]
+	ore.reward_gold = 40
+	ore.reward_xp = 30
+	ore.reward_gear_rarity = ItemData.Rarity.UNCOMMON
+	_save(ore, "res://data/quests/smith_1_ore.tres")

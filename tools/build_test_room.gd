@@ -34,7 +34,19 @@ const CHEST: Vector2i = Vector2i(5, 7)
 
 ## Tiles with a full-tile collider.
 const SOLID: Array[Vector2i] = [
-	RIM_TL, RIM_T, RIM_TR, SIDE_L, SIDE_R, RIM_BL, RIM_B, RIM_BR, WALL_FACE
+	RIM_TL,
+	RIM_T,
+	RIM_TR,
+	SIDE_L,
+	SIDE_R,
+	RIM_BL,
+	RIM_B,
+	RIM_BR,
+	WALL_FACE,
+	# Rock "ceiling" between rooms in generated dungeons.
+	Vector2i(0, 0),
+	Vector2i(0, 1),
+	Vector2i(0, 2),
 ]
 ## Props: collider on the bottom part only, so characters can overlap their tops.
 const PROPS: Array[Vector2i] = [PILLAR, BARREL, CHEST]

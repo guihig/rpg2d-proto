@@ -56,14 +56,14 @@ prompt = "Trade"
 position = Vector2(216, 168)
 display_name = "Elder Maribel"
 texture = SubResource("elder_tex")
-lines = PackedStringArray("Ah, another one the caves called to.\nYou'll find Haven safe, at least.", "Below us the old tunnels are crawling again.\nSpiders, and worse: wisps, bound echoes of the fallen.", "Trade with Brannoc, keep your spoils in the stash,\nand take the gate north when you are ready.", "If you fall down there, you'll wake up here.\nThe caves always give us back... so far.")
+lines = PackedStringArray("The caves are quieter thanks to you.\nBut something at the Heart of the Hollow still breathes.", "Rest, trade, and go back down when you're ready.")
 
 [node name="Smith" parent="World" instance=ExtResource("4_npc")]
 position = Vector2(408, 104)
 display_name = "Tovin the Smith"
 texture = SubResource("smith_tex")
 flip = true
-lines = PackedStringArray("Forge is cold for now. Ore's stuck behind those cave spiders.", "Bring me shards and metal and I'll make something worth swinging.\n(Crafting comes later.)")
+lines = PackedStringArray("Forge is roaring again, thanks to that ore.", "Real crafting's coming. For now, Brannoc sells what I make.")
 
 [node name="StashChest" parent="World" instance=ExtResource("4_npc")]
 position = Vector2(456, 120)
@@ -74,11 +74,21 @@ bob = false
 
 [node name="CaveGate" parent="World" instance=ExtResource("5_gate")]
 position = Vector2(240, 32)
-target_scene = "res://src/world/test_room.tscn"
+target_scene = "res://src/world/dungeons/burrows.tscn"
 target_spawn = &"FromHub"
 prompt = "Descend"
-title = "Gate to the Caves"
+title = "Gate to the Burrows"
 texture = SubResource("gate_tex")
+
+[node name="HollowGate" parent="World" instance=ExtResource("5_gate")]
+position = Vector2(400, 32)
+target_scene = "res://src/world/dungeons/hollow.tscn"
+target_spawn = &"FromHub"
+prompt = "Descend"
+title = "Gate to the Hollow"
+texture = SubResource("gate_tex")
+required_flag = &"reached_hollow"
+locked_message = "Sealed. Find the way down through the Burrows first."
 
 [node name="Spawns" type="Node2D" parent="."]
 
@@ -87,6 +97,9 @@ position = Vector2(248, 232)
 
 [node name="FromDungeon" type="Marker2D" parent="Spawns"]
 position = Vector2(240, 56)
+
+[node name="FromHollow" type="Marker2D" parent="Spawns"]
+position = Vector2(400, 56)
 
 [node name="Revive" type="Marker2D" parent="Spawns"]
 position = Vector2(232, 184)

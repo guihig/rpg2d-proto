@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_hlw3k"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_8blo7"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="3_42nqp"]
+
+[sub_resource type="Resource" id="Resource_qqtmk"]
+script = ExtResource("1_hlw3k")
+kind = 1
+target = &"iron_ore"
+count = 5
+label = "Iron ore"
+
+[resource]
+script = ExtResource("3_42nqp")
+id = &"smith_1_ore"
+title = "Ore for the Forge"
+giver = "Tovin the Smith"
+objectives = Array[ExtResource("1_hlw3k")]([SubResource("Resource_qqtmk")])
+offer_lines = PackedStringArray("Forge is cold. Ore\'s stuck behind those cave spiders.", "Bring me five chunks of iron ore and I\'ll make it worth your while.")
+reminder_lines = PackedStringArray("Five iron ore. The spiders and bats drag it into their nests.")
+complete_lines = PackedStringArray("Good, heavy ore. Here, take this. Fresh off the anvil.")
+reward_gold = 40
+reward_xp = 30
+reward_gear_rarity = 1

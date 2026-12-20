@@ -36,6 +36,9 @@ var skill_xp: Dictionary[StringName, int] = {}
 var inventory: Inventory = Inventory.new(INVENTORY_SIZE)
 var stash: Inventory = Inventory.new(STASH_SIZE)
 var gold: int = 0
+var quests: QuestLog = QuestLog.new()
+## Story/progress switches (e.g. &"reached_hollow"). Saved.
+var flags: Dictionary[StringName, bool] = {}
 var equipment: Dictionary[EquipmentData.Slot, ItemStack] = {}
 
 
@@ -104,6 +107,61 @@ func spend_gold(amount: int) -> bool:
 	gold -= amount
 	gold_changed.emit(gold)
 	return true
+
+
+# --- Quests & flags -----------------------------------------------------
+
+
+func has_flag(flag: StringName) -> bool:
+	return flags.get(flag, false)
+
+
+func set_flag(flag: StringName) -> void:
+	flags[flag] = true
+
+
+func quest_state(quest: QuestData) -> QuestLog.Status:
+	return quests.state_of(quest, inventory)
+
+
+## Completes a READY quest and pays its rewards. `rng` rolls reward gear.
+## Returns the reward stacks given (for UI), or [] if it couldn't complete.
+func turn_in(quest: QuestData, rng: RandomNumberGenerator) -> Array[ItemStack]:
+	var given: Array[ItemStack] = []
+	if not quests.complete(quest, inventory):
+		return given
+	add_gold(quest.reward_gold)
+	add_xp(quest.reward_xp)
+	for item: ItemData in quest.reward_items:
+		given.append(ItemStack.new(item, 1))
+	if quest.reward_gear_rarity >= 0:
+		var gear: ItemStack = _reward_gear(quest.reward_gear_rarity, rng)
+		if gear != null:
+			given.append(gear)
+	for stack: ItemStack in given:
+		if inventory.add_stack(stack) > 0:
+			stash.add_stack(stack)  # bag full: it goes to the stash
+	return given
+
+
+## Random usable gear of `rarity`, or of the closest rarity the class has.
+func _reward_gear(rarity: int, rng: RandomNumberGenerator) -> ItemStack:
+	var options: Array[ItemData] = []
+	var best_gap: int = 99
+	for item: ItemData in ItemDB.all_items():
+		if not (item is EquipmentData and class_data.can_use(item)):
+			continue
+		var gap: int = absi(item.rarity - rarity)
+		if gap < best_gap:
+			best_gap = gap
+			options.clear()
+		if gap == best_gap:
+			options.append(item)
+	if options.is_empty():
+		return null
+	var stack: ItemStack = ItemStack.new(options[rng.randi_range(0, options.size() - 1)], 1)
+	stack.roll_affixes(rng)
+	return stack
 
 
 # --- Skills -------------------------------------------------------------
@@ -203,6 +261,8 @@ func to_dict() -> Dictionary:
 		"inventory": inventory.to_array(),
 		"stash": stash.to_array(),
 		"gold": gold,
+		"quests": quests.to_dict(),
+		"flags": flags.keys().map(func(f: StringName) -> String: return String(f)),
 	}
 
 
@@ -228,4 +288,7 @@ static func from_dict(d: Dictionary, class_lookup: Callable) -> Character:
 	character.inventory.load_array(d.get("inventory", []))
 	character.stash.load_array(d.get("stash", []))
 	character.gold = maxi(0, int(d.get("gold", 0)))
+	character.quests.load_dict(d.get("quests", {}))
+	for flag: Variant in d.get("flags", []):
+		character.flags[StringName(str(flag))] = true
 	return character

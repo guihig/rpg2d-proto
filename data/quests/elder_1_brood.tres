@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_1vq8q"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_yqye3"]
+[ext_resource type="Resource" path="res://data/items/greater_potion.tres" id="3_prp6r"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="4_ihqbg"]
+
+[sub_resource type="Resource" id="Resource_ehi0p"]
+script = ExtResource("1_1vq8q")
+target = &"cave_spider"
+count = 6
+label = "Cave spiders slain"
+
+[resource]
+script = ExtResource("4_ihqbg")
+id = &"elder_1_brood"
+title = "Thin the Brood"
+giver = "Elder Maribel"
+objectives = Array[ExtResource("1_1vq8q")]([SubResource("Resource_ehi0p")])
+offer_lines = PackedStringArray("Ah, another one the caves called to.\nYou\'ll find Haven safe, at least.", "The spiders in the Burrows breed faster than we can burn them.\nKill six of them, and the miners might go back to work.")
+reminder_lines = PackedStringArray("Six spiders. The Burrows are through the north gate.")
+complete_lines = PackedStringArray("You smell like web and victory.\nHere, you\'ve earned this.", "If you fall down there, you\'ll wake up here.\nThe caves always give us back... so far.")
+reward_gold = 25
+reward_xp = 30
+reward_items = Array[ExtResource("2_yqye3")]([ExtResource("3_prp6r")])

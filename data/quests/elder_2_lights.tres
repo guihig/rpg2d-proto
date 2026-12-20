@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_u88fb"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_r8wrm"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="3_hi6fw"]
+
+[sub_resource type="Resource" id="Resource_yt4uw"]
+script = ExtResource("1_u88fb")
+target = &"wisp"
+count = 4
+label = "Wisps dispersed"
+
+[sub_resource type="Resource" id="Resource_alnka"]
+script = ExtResource("1_u88fb")
+target = &"hollow_shade"
+count = 2
+label = "Shades put to rest"
+
+[resource]
+script = ExtResource("3_hi6fw")
+id = &"elder_2_lights"
+title = "Lights in the Hollow"
+giver = "Elder Maribel"
+objectives = Array[ExtResource("1_u88fb")]([SubResource("Resource_yt4uw"), SubResource("Resource_alnka")])
+requires = Array[StringName]([&"elder_1_brood"])
+offer_lines = PackedStringArray("Below the Burrows lies the Hollow, where the lights drift.", "Wisps, and shades: echoes of those the caves kept.\nPut four wisps and two shades to rest.")
+reminder_lines = PackedStringArray("Go deeper than the Burrows. The Hollow waits.")
+complete_lines = PackedStringArray("So they can be put down after all.\nTake this. It served someone well, once.")
+reward_gold = 60
+reward_xp = 80
+reward_gear_rarity = 2

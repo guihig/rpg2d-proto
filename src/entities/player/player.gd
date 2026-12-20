@@ -193,6 +193,7 @@ func _on_enemy_killed(enemy: Node, _position: Vector2) -> void:
 	var killed: Enemy = enemy as Enemy
 	if killed == null or killed.data == null or health.is_dead():
 		return
+	character.quests.record_kill(killed.data.id)
 	EventBus.xp_gained.emit(killed.data.xp)
 	character.add_xp(killed.data.xp)
 

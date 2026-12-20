@@ -41,12 +41,16 @@ Follow-ups noticed during M2 (not blocking):
 - Armor/accessory slots (only weapon + off-hand for now)
 - Item tooltips compare with the equipped item; sort/stack buttons in the bag
 - Balance pass: XP curve and drop rates are first guesses
+- M3 note: the Mage is fragile against packed rooms; revisit once talents/Echoes exist
 
 ## Milestone 3: Vertical slice ← current
 - [x] Hub town "Haven" (`src/world/hub/`): `Interactable` + `Npc` + dialogue box, merchant shop (`ShopData`, buy ×3 / sell, affixes sell higher), 48-slot stash, gold drops + purse (saved)
 - [x] Travel: `TravelGate` (hub gate ↔ dungeon waystone) with named spawns (`Level` base class); death wakes you in town
-- [ ] Quest NPC + quest tracking (kill/collect), crafting bench (anvil placeholder is in town)
-- [ ] 2 dungeons + 1 multi-phase boss
+- [x] Quests: `QuestData`/`QuestObjective` (kill/collect), `QuestLog` (saved), givers with !/? markers, HUD tracker, rewards (gold, XP, items, class-appropriate rolled gear). 3 quests (Elder ×2 chained, Smith ×1)
+- [x] 2 generated dungeons (`tools/build_dungeons.gd`): The Burrows and The Hollow, 4 rooms each, rooms lock with barriers until cleared, exits wait for the last room; Hollow gate in town unlocks once reached
+- [x] New enemies: Cave Bat (fast chaser), Hollow Shade (spiral/burst bullet patterns); Iron Ore material
+- [ ] 1 multi-phase boss (the sealed "Heart of the Hollow" door waits for it)
+- [ ] Crafting bench (anvil placeholder is in town)
 - [ ] Echo system (1 Echo), talents (1 branch per class)
 - [ ] Hardcore toggle, audio pass, original art pass
 
