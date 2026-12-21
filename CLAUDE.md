@@ -33,7 +33,8 @@ Read these before working on a feature:
 - Resolution: 480×270 internal viewport, integer-scaled. Stretch mode `canvas_items`, aspect
   `keep`, nearest filtering.
 - Tile grid: **16×16**. All art is original: the atlas `assets/tilesets/world_atlas.png`
-  (16×24 slots) and the hero sheet `assets/sprites/characters.png` (16×24 frames), generated
+  (16×24 slots) and the hero sheet `assets/sprites/characters.png` (32×48 frames shown at half
+  scale), generated
   by `tools/build_art.gd` from `assets/_source/palette.gpl` and the pixel maps in
   `assets/_source/art/*.txt`. Style rules and the slot map are in
   `docs/ART_PIPELINE.md`. Never hand-edit the PNG.
@@ -145,7 +146,7 @@ Milestones 0–2 are done. Milestone 3 (vertical slice) is mostly done:
   (equippable powers), talents, WoW-style bags, inventory sort, rarer drops, crafting with a
   Smithing skill.
 - **Art:** an original style (dark caves, warm earth, chibi heroes, soft tinted outlines);
-  blended dual-grid terrain, 16×24 heroes with idle/walk frames, animated doors, torches,
+  blended dual-grid terrain, chibi "puppet" heroes drawn at 2× detail (idle/walk/attack), animated doors, torches,
   waystones and enemies (`FrameAnimator`); dark caves lit by torches, a player lantern and
   glowing wisps (`src/world/lighting/`: `CaveLighting`, `FlickerLight`; anything you must
   read in the dark calls `CaveLighting.unshaded`); bosses drawn at native size.

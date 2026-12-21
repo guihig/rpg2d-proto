@@ -1,7 +1,7 @@
 extends SceneTree
 ## Builds the game's art from text sources:
 ##   assets/tilesets/world_atlas.png   tiles, props, items, enemies (16×24 grid of 16 px)
-##   assets/sprites/characters.png     heroes and townsfolk, 16×24, one row of frames each
+##   assets/sprites/characters.png     heroes and townsfolk, 32×48 frames (2× detail)
 ## Sources:
 ##   - assets/_source/palette.gpl: the project palette. The first word of each
 ##     color's name is its key ("k outline" -> 'k'). '.' is transparent.
@@ -12,14 +12,14 @@ extends SceneTree
 ##     outline: add a 1 px outline tinted from the color it touches (leave a 1 px
 ##     margin). over: keep the tile underneath. from + swap: copy another sprite,
 ##     swapping keys (a->b, c->d), e.g. a recolor or an animation frame.
-##   - hero maps in assets/_source/art/heroes.txt (`= <name> hero <row>`, 16×24),
-##     expanded into idle and walk frames by tools/content/art_heroes.gd.
+##   - heroes and townsfolk: shape-built "puppets" (tools/content/puppet_designs.gd)
+##     drawn with soft toy-like shading by tools/content/art_puppets.gd.
 ## See docs/ART_PIPELINE.md for the style rules and the slot map.
 ##   godot --headless -s tools/build_art.gd
 ## Re-running OVERWRITES both PNGs. Edit the sources instead.
 
 const ArtTerrain = preload("res://tools/content/art_terrain.gd")
-const ArtHeroes = preload("res://tools/content/art_heroes.gd")
+const ArtPuppets = preload("res://tools/content/art_puppets.gd")
 const PALETTE_PATH: String = "res://assets/_source/palette.gpl"
 const ART_DIR: String = "res://assets/_source/art/"
 const OUT_PATH: String = "res://assets/tilesets/world_atlas.png"
@@ -34,7 +34,6 @@ var palette: Dictionary[String, Color] = {}
 var errors: int = 0
 var _rng: RandomNumberGenerator = RandomNumberGenerator.new()
 var _sprites: Array[Dictionary] = []
-var _heroes: Array[Dictionary] = []
 var _by_name: Dictionary[String, Dictionary] = {}
 
 
@@ -50,13 +49,19 @@ func _init() -> void:
 		_draw_sprite(sprite)
 	_door_frames()
 	var err: Error = image.save_png(ProjectSettings.globalize_path(OUT_PATH))
-	var heroes: Image = ArtHeroes.new(self).build(_heroes)
+	var heroes: Image = ArtPuppets.new(self).build()
 	DirAccess.make_dir_recursive_absolute(HEROES_PATH.get_base_dir())
 	var hero_err: Error = heroes.save_png(ProjectSettings.globalize_path(HEROES_PATH))
 	print(
 		(
-			"Art: %d sprites, %d heroes, %d errors, save %s / %s"
-			% [_sprites.size(), _heroes.size(), errors, error_string(err), error_string(hero_err)]
+			"Art: %d sprites, %d characters, %d errors, save %s / %s"
+			% [
+				_sprites.size(),
+				heroes.get_height() / ArtPuppets.H,
+				errors,
+				error_string(err),
+				error_string(hero_err)
+			]
 		)
 	)
 	quit(0 if err == OK and hero_err == OK and errors == 0 else 1)
@@ -319,10 +324,7 @@ func _parse(path: String) -> void:
 			continue
 		if line.begins_with("="):
 			current = _header(line, path)
-			if current.hero:
-				_heroes.append(current)
-			else:
-				_sprites.append(current)
+			_sprites.append(current)
 			_by_name[current.name] = current
 		elif not line.is_empty() and not current.is_empty():
 			(current.rows as Array).append(line)
@@ -333,7 +335,6 @@ func _header(line: String, path: String) -> Dictionary:
 	var sprite: Dictionary = {
 		"name": words[0],
 		"slot": Vector2i.ZERO,
-		"hero": words[1] == "hero",
 		"size": Vector2i.ONE,
 		"outline": false,
 		"over": false,
@@ -342,9 +343,6 @@ func _header(line: String, path: String) -> Dictionary:
 		"rows": [],
 		"file": path.get_file(),
 	}
-	if sprite.hero:
-		sprite.slot = Vector2i(0, int(words[2]))
-		return sprite
 	sprite.slot = Vector2i(int(words[1]), int(words[2]))
 	for word: String in words.slice(3):
 		if word.contains("x") and word.split("x")[0].is_valid_int():

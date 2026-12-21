@@ -149,7 +149,7 @@ func _apply_class() -> void:
 ## 16×24 animated sprite: feet stay where the 16×16 sprite's feet were.
 func _use_hero_sheet(row: int) -> void:
 	FrameAnimator.use_hero_sheet(sprite, row)
-	sprite.offset = Vector2(0, -4)
+	sprite.offset = Vector2(0, -8)  # in sheet pixels (×0.5 on screen)
 	if animator == null:
 		animator = FrameAnimator.new()
 		animator.name = "Animator"

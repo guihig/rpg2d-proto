@@ -55,11 +55,11 @@ func _icon(x: int, y: int) -> AtlasTexture:
 	return icon
 
 
-## Portrait (first frame) of hero sheet row `row`, 16×24.
+## Portrait (first frame) of hero sheet row `row`, 32×48 (2× detail).
 func _hero(data: ClassData, row: int) -> void:
 	var portrait: AtlasTexture = AtlasTexture.new()
 	portrait.atlas = load("res://assets/sprites/characters.png")
-	portrait.region = Rect2(0, row * 24, 16, 24)
+	portrait.region = Rect2(0, row * 48, 32, 48)
 	data.sprite = portrait
 	data.sheet_row = row
 

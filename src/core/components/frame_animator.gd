@@ -5,13 +5,17 @@ extends Node
 ## Times count game time (delta), so it pauses with the game.
 
 const HEROES_PATH: String = "res://assets/sprites/characters.png"
-## Hero/townsfolk sheet layout (tools/content/art_heroes.gd).
-const HERO_FRAMES: int = 6
-const HERO_SIZE: Vector2i = Vector2i(16, 24)
+## Hero/townsfolk sheet layout (tools/content/art_puppets.gd): frames drawn
+## at 2× detail and shown at HERO_SCALE, so they cover 16×24 world pixels.
+const HERO_FRAMES: int = 8
+const HERO_SIZE: Vector2i = Vector2i(32, 48)
+const HERO_SCALE: float = 0.5
 const IDLE_FIRST: int = 0
 const IDLE_COUNT: int = 2
 const WALK_FIRST: int = 2
 const WALK_COUNT: int = 4
+const ATTACK_FIRST: int = 6
+const ATTACK_COUNT: int = 2
 
 @export var sprite: Sprite2D
 @export var first: int = 0
@@ -20,6 +24,8 @@ const WALK_COUNT: int = 4
 @export var row_offset: int = 0
 
 var _time: float = 0.0
+## While > 0, a one-shot (the attack) plays and idle/walk requests wait.
+var _hold: float = 0.0
 
 
 ## Puts the character at `row` of the hero sheet on `target`.
@@ -27,6 +33,7 @@ static func use_hero_sheet(target: Sprite2D, row: int) -> void:
 	var sheet: Texture2D = load(HEROES_PATH)
 	target.texture = sheet
 	target.region_enabled = false
+	target.scale = Vector2.ONE * HERO_SCALE
 	target.hframes = HERO_FRAMES
 	target.vframes = maxi(1, sheet.get_height() / HERO_SIZE.y)
 	target.frame = row * HERO_FRAMES
@@ -57,15 +64,28 @@ func play(new_first: int, new_count: int, new_fps: float) -> void:
 
 
 func play_idle() -> void:
-	play(IDLE_FIRST, IDLE_COUNT, 2.0)
+	if _hold <= 0.0:
+		play(IDLE_FIRST, IDLE_COUNT, 2.0)
 
 
 func play_walk() -> void:
-	play(WALK_FIRST, WALK_COUNT, 9.0)
+	if _hold <= 0.0:
+		play(WALK_FIRST, WALK_COUNT, 9.0)
+
+
+## Wind-up then strike, once, over `duration` seconds (then idle/walk resume).
+func play_attack(duration: float) -> void:
+	first = -1  # force a restart even if an attack is already showing
+	play(ATTACK_FIRST, ATTACK_COUNT, ATTACK_COUNT / maxf(duration, 0.05))
+	_hold = duration
 
 
 func _process(delta: float) -> void:
 	_time += delta
+	if _hold > 0.0:
+		_hold -= delta
+		if _hold <= 0.0:
+			_time = minf(_time, (count - 0.01) / fps)  # stay on the strike frame
 	_apply()
 
 

@@ -51,6 +51,8 @@ func enter(_previous: StringName, data: Dictionary) -> void:
 		_enter_ranged(charged)
 	else:
 		_enter_melee(charged)
+	if player.animator != null:
+		player.animator.play_attack(_duration)
 
 
 func _enter_melee(charged: bool) -> void:

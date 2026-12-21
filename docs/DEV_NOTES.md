@@ -65,6 +65,11 @@ weak spots, and ideas not yet done. Update it when you finish a feature (alongsi
     top-half one on the "cliff rock" above floors, so cliff faces stay lit. Occluder
     interiors are in shadow in Godot 2D, which is why the cliff row needs the half shape.
     Then a much darker boss arena (user request), with a violet glow on the Warden.
+15. **Character art v3** (2026-12-21): user asked for characters "more like Archvale mixed
+    with Zelda Echoes of Wisdom, not too pixel art". Chose (via question) hi-res sprites:
+    shape-built puppets at 2× detail. Mid-pass the user added: characters should be
+    customizable and change look only through equipment, and the game should become an
+    open world with instanced dungeons/raids on fixed maps (WoW style). Both are next.
 
 ## Design decisions and why
 - **Crafting** (`tools/content/craft_content.gd`):

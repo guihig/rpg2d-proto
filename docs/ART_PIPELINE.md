@@ -25,12 +25,16 @@ Soul** (colorful chibi heroes with bold class silhouettes).
 - **Ground:** warm earth floors; rock, cobblestones and grass/moss are *blended terrains*
   (below) with organic edges, never hard tile seams. Town walls (slate tops, brick fronts) stay
   architectural and square. Keep floors quiet so actors and bullets stand out.
-- **Characters:** 16×24 chibi, facing **right** (the game flips them): head rows 1–12, body
-  13–18, **only legs on rows 19–22** (the walk frames split them), row 23 empty. Each class
-  has one strong silhouette feature (warrior crest, mage hat, ranger hood, rogue mask,
-  summoner circlet, druid antlers) and its own color.
-- **Animation:** heroes and townsfolk get 2 idle + 4 walk frames, generated from one drawing
-  (`tools/content/art_heroes.gd`: head dip; legs step apart with a 1 px body rise). Enemies
+- **Characters (v3, "puppets"):** inspired in feel by Archvale and Zelda: Echoes of Wisdom
+  (never their content): cute chibi with a big round head, big eyes, stubby limbs, soft
+  toy-like shading and a thick dark outline. Built from shapes in
+  `tools/content/puppet_designs.gd` (balls, limbs, cones, decals) and drawn by
+  `tools/content/art_puppets.gd` at **2× detail** (32×48 frames) and shown at half scale, so
+  they cover 16×24 world pixels but look smoother than the tiles. Light comes from the top
+  left and is cut into 6 bands along palette ramps (blended between ramp colors), so they
+  keep a clean pixel-art feel. Inner contour lines separate parts; the outline is 2 px.
+- **Animation:** heroes and townsfolk get 2 idle + 4 walk + 2 attack frames: poses in
+  `art_puppets.gd` move and swing tagged parts (head, body, arms, legs). Enemies
   have 2 frames (row 16), doors 4 opening frames, the waystone a 4-frame glow, wall torches a
   4-frame flicker (an animated tile). `FrameAnimator` plays sprite frames.
 - **Enemies:** cool and violet tones so they read as hostile against the warm floor; glowing
@@ -59,8 +63,7 @@ Re-running overwrites both PNGs. Edit the sources, not the PNGs:
   terrain, offset half a tile up-left, whose cell (x, y) shows the mask of map cells
   (x-1..x, y-1..y). Ground is z -2, terrain layers and torches z -1, so the y-sorted map root
   still draws them in order.
-- **Pixel maps** in `assets/_source/art/*.txt` (`terrain`, `creatures`, `items`, and
-  `heroes` for the 16×24 sheet: `= <name> hero <row>`). Each starts with a header:
+- **Pixel maps** in `assets/_source/art/*.txt` (`terrain`, `creatures`, `items`). Each starts with a header:
   ```
   = <name> <col> <row> [<w>x<h>] [outline] [over] [from=<name>] [swap=ab,cd]
   ```
@@ -119,7 +122,7 @@ Slots kept the roles of the old placeholder atlas, so maps and scenes didn't mov
 Free for new art: the old hero slots in rows 7–9 and 11 (cols 0–4), columns 12–15 of rows
 4–11, rows 20–23.
 
-`characters.png` rows (6 frames each: idle 0–1, walk 2–5): warrior 0, ranger 1, mage 2,
+`characters.png` rows (8 frames of 32×48 each: idle 0–1, walk 2–5, attack 6–7): warrior 0, ranger 1, mage 2,
 rogue 3, summoner 4, druid 5, merchant 6, smith 7, elder 8. Classes point at their row with
 `ClassData.sheet_row`, NPCs with `Npc.sheet_row`.
 
