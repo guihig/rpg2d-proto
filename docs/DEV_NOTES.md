@@ -55,6 +55,8 @@ weak spots, and ideas not yet done. Update it when you finish a feature (alongsi
      in side-view states.
    - The Sunken Caverns level is built from an ASCII layout.
 10. **Wall jump, the Matron's Den, the Brood Matron boss.**
+11. **Crafting bench** (2026-12-21): Tovin's Forge at the Haven anvil, a Smithing skill,
+    Spider Silk and Shade Essence. Hardcore was taken off the roadmap the same day.
 
 ## Design decisions and why
 - **Side view reuses the top-down code** (inheritance for the player, shared Enemy/Boss
@@ -91,6 +93,20 @@ weak spots, and ideas not yet done. Update it when you finish a feature (alongsi
   - Attacks: leap + floor shockwave (5 damage), charge (5, stunned 1.1 s on wall hit), spit
     fan (3), high-jump ring (3, phase 2 only), two spider summons (max 2).
   - The exit is sealed until she dies; `side_matron_defeated` keeps her dead.
+- **Crafting** (`tools/content/craft_content.gd`):
+  - Recipes make items that also drop, so crafting is a reliable path to gear, not the only
+    one. Crafted gear rolls affixes like a drop; merchant gear has none.
+  - Tier 1 (Smithing 1): one weapon per class (~4 ore + 0–3 silk + 10 g, 40 xp), the shield,
+    the Linen Pouch. Tier 2: Traveler's Satchel (Smithing 2), rare weapons (Smithing 3, ~6 ore
+    + 3–4 Shade Essence + 40 g, 90 xp), Delver's Pack (Smithing 4).
+  - Smithing 3 = 174 xp = about 4–5 tier-1 crafts.
+  - Masterwork: +10% per Smithing level above the recipe (max 50%) for one extra affix.
+  - Smithing gives no stats (it isn't in `SKILL_BONUS`), so it can't be farmed for combat
+    power.
+  - Brannoc sells Iron Ore (9 g) as a gold sink and fallback. Silk and essence only drop.
+  - The new drops had to fit the "< 0.5 items per kill" test: shades and wisps got a higher
+    nothing weight (12 and 10), so they now drop a bit less of everything else. Spiders drop
+    silk on top (~0.36 items per kill, was ~0.28).
 - **Drop rates** were lowered on purpose (user request). Potions are now scarcer, so the
   potion economy is the main thing to watch.
 
@@ -125,17 +141,23 @@ the numbers to compare classes and catch regressions, not as absolute difficulty
 - XP curve and drop rates are first guesses; they need human playtests.
 
 ## Ideas not done yet
-- Hardcore toggle (delete the save on death), audio pass, original art pass (see
-  `ART_PIPELINE.md`).
+- Audio pass, original art pass (see `ART_PIPELINE.md`).
 - Talents: the other two branches per class (GDD: 3 × 5). Class active skills on keys 1–3
   (the input actions exist).
-- Crafting bench (an anvil placeholder is in town).
+- Crafting, next steps: Alchemy (potions from herbs; the potion economy is tight), a
+  "craft X" quest objective (`EventBus.item_crafted` exists), a mining/gathering skill
+  (GDD), upgrading an item's affixes at the forge.
 - Side view:
   - More levels: add to `LEVELS` in `tools/build_sideview.gd` plus a layout in
     `tools/content/<id>.txt`.
   - Abilities that open new paths (double jump, cling) to make it more Metroidvania-like.
   - A map screen, bouncing loot, parallax, side-view versions of the flying enemies.
 - Armor/accessory equipment slots; item tooltips that compare with what's equipped.
+
+## Parked on purpose
+- **Hardcore mode** (delete the save on death): taken off the roadmap for now (user
+  decision, 2026-12-21). `GameState.hardcore` and its save field still exist but nothing
+  uses them. Don't build it unless the user brings it back.
 
 ## Testing tips
 - Integration tests instance real scenes (`add_child_autofree`) and drive input with

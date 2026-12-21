@@ -1,33 +1,38 @@
 extends SceneTree
 ## Generates the placeholder content in data/: classes, items, equipment, affixes,
-## loot tables, bullet patterns and enemies.
+## loot tables, bullet patterns, enemies, shops, quests and crafting recipes.
 ##   godot --headless -s tools/build_content.gd
 ## Run once to bootstrap. After that the .tres files are the source of truth:
 ## tune them in the Inspector. Re-running OVERWRITES them.
 
 const TalentContent = preload("res://tools/content/talent_content.gd")
 const ClassContent = preload("res://tools/content/class_content.gd")
+const CraftContent = preload("res://tools/content/craft_content.gd")
 const SHEET: String = "res://assets/tilesets/kenney_tiny_dungeon.png"
 
 var _texture: Texture2D
 var _items: Dictionary[StringName, ItemData] = {}
 var _extra: TalentContent
 var _more_classes: ClassContent
+var _crafting: CraftContent
 
 
 func _init() -> void:
 	_texture = load(SHEET)
 	_extra = TalentContent.new(self)
 	_more_classes = ClassContent.new(self, _extra)
+	_crafting = CraftContent.new(self)
 	var affixes: AffixPool = _build_affixes()
 	_build_items(affixes)
 	_more_classes.build_items(affixes, _items)
 	_more_classes.build_bags(_items)
 	_items[&"wisp_echo"] = _extra.build_echoes()
+	_crafting.build_materials(_items)
 	_build_classes()
 	_build_loot_tables()
 	_build_enemies()
 	_build_shops()
+	_crafting.build_recipes(_items)
 	_build_quests()
 	print("Content built.")
 	quit(0)
@@ -177,7 +182,7 @@ func _build_items(affixes: AffixPool) -> void:
 			"rarity": r.COMMON,
 			"stack": 99,
 			"value": 3,
-			"text": "Raw ore. Tovin the smith wants it."
+			"text": "Raw ore. Tovin smelts it at his forge."
 		},
 		# Warrior
 		{
@@ -479,7 +484,13 @@ func _build_loot_tables() -> void:
 	# loot should feel like an event, not litter.
 	var spider: LootTable = LootTable.new()
 	spider.nothing_weight = 21
-	spider.entries = [_sub(potions, 3), _sub(gear, 1), _entry(&"iron_ore", 3, 1, 2), _sub(bags, 1)]
+	spider.entries = [
+		_sub(potions, 3),
+		_sub(gear, 1),
+		_entry(&"iron_ore", 3, 1, 2),
+		_entry(&"spider_silk", 4, 1, 2),
+		_sub(bags, 1),
+	]
 	_save(spider, "res://data/loot_tables/cave_spider.tres")
 
 	var bat: LootTable = LootTable.new()
@@ -488,13 +499,25 @@ func _build_loot_tables() -> void:
 	_save(bat, "res://data/loot_tables/cave_bat.tres")
 
 	var shade: LootTable = LootTable.new()
-	shade.nothing_weight = 7
-	shade.entries = [_sub(potions, 2), _sub(gear, 2), _entry(&"spirit_shard", 2), _sub(bags, 1)]
+	shade.nothing_weight = 12
+	shade.entries = [
+		_sub(potions, 2),
+		_sub(gear, 2),
+		_entry(&"spirit_shard", 2),
+		_entry(&"shade_essence", 3, 1, 2),
+		_sub(bags, 1),
+	]
 	_save(shade, "res://data/loot_tables/hollow_shade.tres")
 
 	var wisp: LootTable = LootTable.new()
-	wisp.nothing_weight = 8
-	wisp.entries = [_sub(potions, 2), _sub(gear, 1), _entry(&"spirit_shard", 2), _sub(bags, 1)]
+	wisp.nothing_weight = 10
+	wisp.entries = [
+		_sub(potions, 2),
+		_sub(gear, 1),
+		_entry(&"spirit_shard", 2),
+		_entry(&"shade_essence", 2),
+		_sub(bags, 1),
+	]
 	_save(wisp, "res://data/loot_tables/wisp.tres")
 
 
@@ -743,6 +766,7 @@ func _build_shops() -> void:
 	for item_id: StringName in [
 		&"health_potion",
 		&"greater_potion",
+		&"iron_ore",
 		&"linen_pouch",
 		&"rusty_dagger",
 		&"iron_sword",

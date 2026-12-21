@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_wl482"]
+[ext_resource type="Resource" path="res://data/items/spider_silk.tres" id="2_fpirl"]
+[ext_resource type="Resource" path="res://data/items/shade_essence.tres" id="3_ufavb"]
+[ext_resource type="Resource" path="res://data/items/iron_ore.tres" id="4_4bskg"]
+[ext_resource type="Resource" path="res://data/items/delvers_pack.tres" id="5_qt4bt"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_e7k52"]
+
+[sub_resource type="Resource" id="Resource_y8plg"]
+script = ExtResource("1_wl482")
+item = ExtResource("2_fpirl")
+count = 16
+
+[sub_resource type="Resource" id="Resource_iopc0"]
+script = ExtResource("1_wl482")
+item = ExtResource("3_ufavb")
+count = 4
+
+[sub_resource type="Resource" id="Resource_a2aty"]
+script = ExtResource("1_wl482")
+item = ExtResource("4_4bskg")
+count = 4
+
+[resource]
+script = ExtResource("6_e7k52")
+id = &"delvers_pack"
+output = ExtResource("5_qt4bt")
+ingredients = Array[ExtResource("1_wl482")]([SubResource("Resource_y8plg"), SubResource("Resource_iopc0"), SubResource("Resource_a2aty")])
+gold_cost = 60
+skill_level = 4
+xp = 120

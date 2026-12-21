@@ -27,7 +27,6 @@ const BARREL: Vector2i = Vector2i(6, 5)
 const CRATE: Vector2i = Vector2i(7, 5)
 const TABLE: Vector2i = Vector2i(0, 6)
 const STOOL: Vector2i = Vector2i(1, 6)
-const ANVIL: Vector2i = Vector2i(2, 6)
 
 ## Town size in tiles.
 const SIZE: Vector2i = Vector2i(30, 20)
@@ -104,8 +103,8 @@ func _place_props(props: TileMapLayer) -> void:
 	for cell: Vector2i in [Vector2i(2, 4), Vector2i(3, 4), Vector2i(2, 5), Vector2i(8, 4)]:
 		props.set_cell(cell, 0, BARREL)
 	props.set_cell(Vector2i(7, 4), 0, CRATE)
-	# Smithy corner (right): anvil, future crafting bench.
-	props.set_cell(Vector2i(24, 5), 0, ANVIL)
+	# Smithy corner (right). The anvil at (24, 5) is the Forge node in hub.tscn
+	# (an interactable crafting station), so it isn't painted here.
 	props.set_cell(Vector2i(26, 4), 0, CRATE)
 	props.set_cell(Vector2i(27, 4), 0, BARREL)
 	# Tavern tables (bottom left).

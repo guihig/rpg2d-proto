@@ -55,6 +55,27 @@ func test_merchant_opens_shop_and_pauses() -> void:
 	assert_false(get_tree().paused)
 
 
+func test_forge_opens_craft_screen_and_crafts() -> void:
+	await _load_hub()
+	var character: Character = GameState.ensure_character()
+	character.inventory.add(ItemDB.get_item(&"iron_ore"), 5)
+	character.add_gold(10)
+	hub.get_node(^"World/Forge").interactable.interact(hub.player)
+	var craft: CraftScreen = hub.get_node(^"CraftScreen")
+	assert_true(craft.is_open())
+	assert_true(get_tree().paused)
+	await wait_process_frames(2)
+	var focused: Button = craft.get_viewport().gui_get_focus_owner() as Button
+	assert_not_null(focused, "the first recipe has focus")
+	assert_string_contains(focused.text, "Iron Sword", "warrior recipes come first")
+	focused.pressed.emit()
+	assert_eq(character.inventory.count_of(&"iron_sword"), 1)
+	assert_eq(character.inventory.count_of(&"iron_ore"), 0)
+	assert_gt(character.skill_xp[&"smithing"], 0)
+	craft.close()
+	assert_false(get_tree().paused)
+
+
 func test_stash_chest_opens_stash() -> void:
 	await _load_hub()
 	hub.get_node(^"World/StashChest").interactable.interact(hub.player)

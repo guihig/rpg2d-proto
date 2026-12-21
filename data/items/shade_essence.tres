@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tilesets/kenney_tiny_dungeon.png" id="1_fthix"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_rbtad"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jmom3"]
+atlas = ExtResource("1_fthix")
+region = Rect2(128, 64, 16, 16)
+
+[resource]
+script = ExtResource("2_rbtad")
+id = &"shade_essence"
+display_name = "Shade Essence"
+icon = SubResource("AtlasTexture_jmom3")
+rarity = 1
+stack_size = 99
+value = 12
+description = "A cold crystal left by shades and wisps."

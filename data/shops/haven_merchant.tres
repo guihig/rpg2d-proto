@@ -1,19 +1,20 @@
 [gd_resource type="Resource" script_class="ShopData" format=3]
 
-[ext_resource type="Script" path="res://src/items/shop/shop_data.gd" id="1_b024i"]
-[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_dqvhs"]
-[ext_resource type="Resource" path="res://data/items/health_potion.tres" id="3_ynq8r"]
-[ext_resource type="Resource" path="res://data/items/greater_potion.tres" id="4_6gdxo"]
-[ext_resource type="Resource" path="res://data/items/linen_pouch.tres" id="5_frg84"]
-[ext_resource type="Resource" path="res://data/items/rusty_dagger.tres" id="6_8n0fr"]
-[ext_resource type="Resource" path="res://data/items/iron_sword.tres" id="7_c7p4e"]
-[ext_resource type="Resource" path="res://data/items/round_shield.tres" id="8_gswve"]
-[ext_resource type="Resource" path="res://data/items/war_pike.tres" id="9_gsddc"]
-[ext_resource type="Resource" path="res://data/items/crystal_staff.tres" id="10_a1a36"]
+[ext_resource type="Script" path="res://src/items/shop/shop_data.gd" id="1_dqvhs"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_ynq8r"]
+[ext_resource type="Resource" path="res://data/items/health_potion.tres" id="3_6gdxo"]
+[ext_resource type="Resource" path="res://data/items/greater_potion.tres" id="4_frg84"]
+[ext_resource type="Resource" path="res://data/items/iron_ore.tres" id="5_8n0fr"]
+[ext_resource type="Resource" path="res://data/items/linen_pouch.tres" id="6_c7p4e"]
+[ext_resource type="Resource" path="res://data/items/rusty_dagger.tres" id="7_gswve"]
+[ext_resource type="Resource" path="res://data/items/iron_sword.tres" id="8_gsddc"]
+[ext_resource type="Resource" path="res://data/items/round_shield.tres" id="9_a1a36"]
+[ext_resource type="Resource" path="res://data/items/war_pike.tres" id="10_fl3tj"]
+[ext_resource type="Resource" path="res://data/items/crystal_staff.tres" id="11_ngbba"]
 
 [resource]
-script = ExtResource("1_b024i")
+script = ExtResource("1_dqvhs")
 id = &"haven_merchant"
 display_name = "Brannoc's Supplies"
 greeting = "Coin for steel, steel for coin. Bring me what the caves spit out."
-stock = Array[ExtResource("2_dqvhs")]([ExtResource("3_ynq8r"), ExtResource("4_6gdxo"), ExtResource("5_frg84"), ExtResource("6_8n0fr"), ExtResource("7_c7p4e"), ExtResource("8_gswve"), ExtResource("9_gsddc"), ExtResource("10_a1a36")])
+stock = Array[ExtResource("2_ynq8r")]([ExtResource("3_6gdxo"), ExtResource("4_frg84"), ExtResource("5_8n0fr"), ExtResource("6_c7p4e"), ExtResource("7_gswve"), ExtResource("8_gsddc"), ExtResource("9_a1a36"), ExtResource("10_fl3tj"), ExtResource("11_ngbba")])

@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_dd46k"]
+[ext_resource type="Resource" path="res://data/items/iron_ore.tres" id="2_ejrt1"]
+[ext_resource type="Resource" path="res://data/items/spider_silk.tres" id="3_2imea"]
+[ext_resource type="Resource" path="res://data/items/shade_essence.tres" id="4_x4pi1"]
+[ext_resource type="Resource" path="res://data/items/rod_of_many.tres" id="5_ipfv2"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_j6d35"]
+
+[sub_resource type="Resource" id="Resource_0mkx2"]
+script = ExtResource("1_dd46k")
+item = ExtResource("2_ejrt1")
+count = 3
+
+[sub_resource type="Resource" id="Resource_eujlg"]
+script = ExtResource("1_dd46k")
+item = ExtResource("3_2imea")
+count = 3
+
+[sub_resource type="Resource" id="Resource_2fjno"]
+script = ExtResource("1_dd46k")
+item = ExtResource("4_x4pi1")
+count = 4
+
+[resource]
+script = ExtResource("6_j6d35")
+id = &"rod_of_many"
+output = ExtResource("5_ipfv2")
+ingredients = Array[ExtResource("1_dd46k")]([SubResource("Resource_0mkx2"), SubResource("Resource_eujlg"), SubResource("Resource_2fjno")])
+gold_cost = 40
+skill_level = 3
+xp = 90

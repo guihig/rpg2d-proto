@@ -1,0 +1,31 @@
+class_name RecipeBook
+extends Resource
+## The recipes one crafting station offers (the Haven forge…).
+
+@export var id: StringName
+@export var display_name: String = "Forge"
+@export_multiline var greeting: String = ""
+@export var recipes: Array[RecipeData] = []
+
+
+## Recipes the class can use first (gear it can equip, then everything that
+## isn't gear), then other classes' gear; each group by skill level.
+func sorted_for(class_data: ClassData) -> Array[RecipeData]:
+	var result: Array[RecipeData] = recipes.duplicate()
+	result.sort_custom(
+		func(a: RecipeData, b: RecipeData) -> bool:
+			var ga: int = _group(a, class_data)
+			var gb: int = _group(b, class_data)
+			if ga != gb:
+				return ga < gb
+			if a.skill_level != b.skill_level:
+				return a.skill_level < b.skill_level
+			return a.output.display_name < b.output.display_name
+	)
+	return result
+
+
+static func _group(recipe: RecipeData, class_data: ClassData) -> int:
+	if not recipe.output is EquipmentData:
+		return 1
+	return 0 if class_data == null or class_data.can_use(recipe.output) else 2

@@ -19,6 +19,8 @@ signal xp_gained(amount: int)
 
 # Items & quests
 signal item_picked_up(item: Resource)
+## A crafting station made something (audio, future "craft X" quests).
+signal item_crafted(item_id: StringName)
 signal quest_updated(quest_id: StringName)
 
 @warning_ignore_restore("unused_signal")

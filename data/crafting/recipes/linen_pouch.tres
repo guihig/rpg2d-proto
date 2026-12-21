@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_ixf6v"]
+[ext_resource type="Resource" path="res://data/items/spider_silk.tres" id="2_jmfmq"]
+[ext_resource type="Resource" path="res://data/items/linen_pouch.tres" id="3_0v72u"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="4_0np7a"]
+
+[sub_resource type="Resource" id="Resource_gbmp5"]
+script = ExtResource("1_ixf6v")
+item = ExtResource("2_jmfmq")
+count = 5
+
+[resource]
+script = ExtResource("4_0np7a")
+id = &"linen_pouch"
+output = ExtResource("3_0v72u")
+ingredients = Array[ExtResource("1_ixf6v")]([SubResource("Resource_gbmp5")])
+gold_cost = 5
+xp = 30

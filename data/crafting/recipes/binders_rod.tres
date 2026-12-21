@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_bfbrd"]
+[ext_resource type="Resource" path="res://data/items/iron_ore.tres" id="2_eny00"]
+[ext_resource type="Resource" path="res://data/items/spider_silk.tres" id="3_m6g3n"]
+[ext_resource type="Resource" path="res://data/items/binders_rod.tres" id="4_g1bnv"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="5_vahqo"]
+
+[sub_resource type="Resource" id="Resource_18qyf"]
+script = ExtResource("1_bfbrd")
+item = ExtResource("2_eny00")
+count = 2
+
+[sub_resource type="Resource" id="Resource_3gsv6"]
+script = ExtResource("1_bfbrd")
+item = ExtResource("3_m6g3n")
+count = 3
+
+[resource]
+script = ExtResource("5_vahqo")
+id = &"binders_rod"
+output = ExtResource("4_g1bnv")
+ingredients = Array[ExtResource("1_bfbrd")]([SubResource("Resource_18qyf"), SubResource("Resource_3gsv6")])
+gold_cost = 10

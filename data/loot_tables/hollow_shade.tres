@@ -1,32 +1,39 @@
 [gd_resource type="Resource" script_class="LootTable" format=3]
 
-[ext_resource type="Script" path="res://src/items/loot_entry.gd" id="1_sql7q"]
-[ext_resource type="Resource" path="res://data/loot_tables/potions.tres" id="2_v0gi2"]
-[ext_resource type="Resource" path="res://data/loot_tables/gear.tres" id="3_k8fcv"]
-[ext_resource type="Resource" path="res://data/items/spirit_shard.tres" id="4_f54q3"]
-[ext_resource type="Resource" path="res://data/loot_tables/bags.tres" id="5_w13p5"]
-[ext_resource type="Script" path="res://src/items/loot_table.gd" id="6_i8xov"]
-
-[sub_resource type="Resource" id="Resource_ahyhl"]
-script = ExtResource("1_sql7q")
-sub_table = ExtResource("2_v0gi2")
-weight = 2
-
-[sub_resource type="Resource" id="Resource_3pcwi"]
-script = ExtResource("1_sql7q")
-sub_table = ExtResource("3_k8fcv")
-weight = 2
+[ext_resource type="Script" path="res://src/items/loot_entry.gd" id="1_v0gi2"]
+[ext_resource type="Resource" path="res://data/loot_tables/potions.tres" id="2_k8fcv"]
+[ext_resource type="Resource" path="res://data/loot_tables/gear.tres" id="3_f54q3"]
+[ext_resource type="Resource" path="res://data/items/spirit_shard.tres" id="4_w13p5"]
+[ext_resource type="Resource" path="res://data/items/shade_essence.tres" id="5_i8xov"]
+[ext_resource type="Resource" path="res://data/loot_tables/bags.tres" id="6_ahyhl"]
+[ext_resource type="Script" path="res://src/items/loot_table.gd" id="7_3pcwi"]
 
 [sub_resource type="Resource" id="Resource_ldx46"]
-script = ExtResource("1_sql7q")
-item = ExtResource("4_f54q3")
+script = ExtResource("1_v0gi2")
+sub_table = ExtResource("2_k8fcv")
 weight = 2
 
 [sub_resource type="Resource" id="Resource_n1rvm"]
-script = ExtResource("1_sql7q")
-sub_table = ExtResource("5_w13p5")
+script = ExtResource("1_v0gi2")
+sub_table = ExtResource("3_f54q3")
+weight = 2
+
+[sub_resource type="Resource" id="Resource_cottw"]
+script = ExtResource("1_v0gi2")
+item = ExtResource("4_w13p5")
+weight = 2
+
+[sub_resource type="Resource" id="Resource_rgean"]
+script = ExtResource("1_v0gi2")
+item = ExtResource("5_i8xov")
+weight = 3
+max_count = 2
+
+[sub_resource type="Resource" id="Resource_jeeeo"]
+script = ExtResource("1_v0gi2")
+sub_table = ExtResource("6_ahyhl")
 
 [resource]
-script = ExtResource("6_i8xov")
-nothing_weight = 7
-entries = Array[ExtResource("1_sql7q")]([SubResource("Resource_ahyhl"), SubResource("Resource_3pcwi"), SubResource("Resource_ldx46"), SubResource("Resource_n1rvm")])
+script = ExtResource("7_3pcwi")
+nothing_weight = 12
+entries = Array[ExtResource("1_v0gi2")]([SubResource("Resource_ldx46"), SubResource("Resource_n1rvm"), SubResource("Resource_cottw"), SubResource("Resource_rgean"), SubResource("Resource_jeeeo")])

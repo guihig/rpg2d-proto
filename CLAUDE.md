@@ -48,7 +48,7 @@ src/core/          components (Health, Hitbox, Hurtbox, Stats, Velocity, Knockba
 src/entities/      player (+ states, ClassAbilities), enemies (+ states, boss/), minions, npcs
 src/combat/        DamageInfo/DamageCalc, projectiles (pooled), BulletPattern + PatternEmitter
 src/items/         ItemData/EquipmentData/LootTable classes, Inventory, ItemDB, bags/, echoes/,
-                   pickups, shop
+                   pickups, shop, crafting/ (RecipeData, RecipeBook)
 src/progression/   ClassData, Character (saved data), XpCurve, talents/ (TalentData, TalentBook)
 src/quests/        QuestData, QuestLog
 src/world/         Level base, hub, generated dungeons, TravelGate, test room
@@ -145,10 +145,11 @@ folder. One-off tools: `nix shell nixpkgs#xvfb-run`, `nix shell --inputs-from . 
 
 ## Current state (see docs/ROADMAP.md for detail)
 Milestones 0–2 are done. Milestone 3 (vertical slice) is mostly done:
-- **Top-down:** hub town (shop, stash, NPC dialogue, quests), two generated dungeons with
+- **Top-down:** hub town (shop, stash, forge, NPC dialogue, quests), two generated dungeons with
   rooms that lock until cleared, the Hollow Warden boss.
 - **Classes and progression:** six classes with data-driven charged attacks, Echoes
-  (equippable powers), talents, WoW-style bags, inventory sort, rarer drops.
+  (equippable powers), talents, WoW-style bags, inventory sort, rarer drops, crafting with a
+  Smithing skill.
 - **Side view:** two levels (Sunken Caverns → Matron's Den), wall jump, and the Brood Matron
   boss.
 
@@ -165,12 +166,13 @@ Key hooks:
 - **Side view:** `GameState.set_side_view(true)` switches the save slot (`side_1`) and
   `start_scene()`. Checkpoints are `GameState.side_checkpoint` +
   `side_checkpoint_level`. One-way ledge tiles are atlas (0..3, 3).
+- **Crafting:** recipes are `data/crafting/recipes/*.tres`, listed by a `RecipeBook`
+  (`haven_forge.tres`); rules in `RecipeData.check()/craft()`. Add recipes in
+  `tools/content/craft_content.gd`.
 - **Data:** `Character` (src/progression/) is pure data and is what gets saved; `Player`
   applies it (`refresh_stats`). Items are found by id through `ItemDB`.
 
 Next (from the roadmap):
-- Hardcore toggle (`GameState.hardcore`: delete the save on death).
 - Audio pass and original art.
 - The other two talent branches per class; skill keys 1–3.
-- Crafting bench.
 - Side view: more levels, a map screen, parallax.

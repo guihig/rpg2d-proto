@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_lschd"]
+[ext_resource type="Resource" path="res://data/items/iron_ore.tres" id="2_7kxcw"]
+[ext_resource type="Resource" path="res://data/items/shade_essence.tres" id="3_vj0ub"]
+[ext_resource type="Resource" path="res://data/items/nightglass_kris.tres" id="4_d8psl"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="5_56vd8"]
+
+[sub_resource type="Resource" id="Resource_drvte"]
+script = ExtResource("1_lschd")
+item = ExtResource("2_7kxcw")
+count = 5
+
+[sub_resource type="Resource" id="Resource_18qwa"]
+script = ExtResource("1_lschd")
+item = ExtResource("3_vj0ub")
+count = 4
+
+[resource]
+script = ExtResource("5_56vd8")
+id = &"nightglass_kris"
+output = ExtResource("4_d8psl")
+ingredients = Array[ExtResource("1_lschd")]([SubResource("Resource_drvte"), SubResource("Resource_18qwa")])
+gold_cost = 40
+skill_level = 3
+xp = 90

@@ -1,32 +1,39 @@
 [gd_resource type="Resource" script_class="LootTable" format=3]
 
-[ext_resource type="Script" path="res://src/items/loot_entry.gd" id="1_seqs3"]
-[ext_resource type="Resource" path="res://data/loot_tables/potions.tres" id="2_1mcvi"]
-[ext_resource type="Resource" path="res://data/loot_tables/gear.tres" id="3_8ljcj"]
-[ext_resource type="Resource" path="res://data/items/iron_ore.tres" id="4_n2k8h"]
-[ext_resource type="Resource" path="res://data/loot_tables/bags.tres" id="5_wahmv"]
-[ext_resource type="Script" path="res://src/items/loot_table.gd" id="6_ady5w"]
-
-[sub_resource type="Resource" id="Resource_t5utd"]
-script = ExtResource("1_seqs3")
-sub_table = ExtResource("2_1mcvi")
-weight = 3
-
-[sub_resource type="Resource" id="Resource_60twi"]
-script = ExtResource("1_seqs3")
-sub_table = ExtResource("3_8ljcj")
+[ext_resource type="Script" path="res://src/items/loot_entry.gd" id="1_1mcvi"]
+[ext_resource type="Resource" path="res://data/loot_tables/potions.tres" id="2_8ljcj"]
+[ext_resource type="Resource" path="res://data/loot_tables/gear.tres" id="3_n2k8h"]
+[ext_resource type="Resource" path="res://data/items/iron_ore.tres" id="4_wahmv"]
+[ext_resource type="Resource" path="res://data/items/spider_silk.tres" id="5_ady5w"]
+[ext_resource type="Resource" path="res://data/loot_tables/bags.tres" id="6_t5utd"]
+[ext_resource type="Script" path="res://src/items/loot_table.gd" id="7_60twi"]
 
 [sub_resource type="Resource" id="Resource_soo7a"]
-script = ExtResource("1_seqs3")
-item = ExtResource("4_n2k8h")
+script = ExtResource("1_1mcvi")
+sub_table = ExtResource("2_8ljcj")
+weight = 3
+
+[sub_resource type="Resource" id="Resource_o77tc"]
+script = ExtResource("1_1mcvi")
+sub_table = ExtResource("3_n2k8h")
+
+[sub_resource type="Resource" id="Resource_pw67h"]
+script = ExtResource("1_1mcvi")
+item = ExtResource("4_wahmv")
 weight = 3
 max_count = 2
 
-[sub_resource type="Resource" id="Resource_o77tc"]
-script = ExtResource("1_seqs3")
-sub_table = ExtResource("5_wahmv")
+[sub_resource type="Resource" id="Resource_0ju18"]
+script = ExtResource("1_1mcvi")
+item = ExtResource("5_ady5w")
+weight = 4
+max_count = 2
+
+[sub_resource type="Resource" id="Resource_0070h"]
+script = ExtResource("1_1mcvi")
+sub_table = ExtResource("6_t5utd")
 
 [resource]
-script = ExtResource("6_ady5w")
+script = ExtResource("7_60twi")
 nothing_weight = 21
-entries = Array[ExtResource("1_seqs3")]([SubResource("Resource_t5utd"), SubResource("Resource_60twi"), SubResource("Resource_soo7a"), SubResource("Resource_o77tc")])
+entries = Array[ExtResource("1_1mcvi")]([SubResource("Resource_soo7a"), SubResource("Resource_o77tc"), SubResource("Resource_pw67h"), SubResource("Resource_0ju18"), SubResource("Resource_0070h")])

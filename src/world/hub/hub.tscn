@@ -11,6 +11,8 @@
 [ext_resource type="Script" path="res://src/ui/shop/shop_screen.gd" id="9_shop"]
 [ext_resource type="Script" path="res://src/ui/stash/stash_screen.gd" id="10_stash"]
 [ext_resource type="Resource" path="res://data/shops/haven_merchant.tres" id="11_shopdata"]
+[ext_resource type="Script" path="res://src/ui/crafting/craft_screen.gd" id="12_craft"]
+[ext_resource type="Resource" path="res://data/crafting/haven_forge.tres" id="13_forge"]
 [ext_resource type="Texture2D" path="res://assets/tilesets/kenney_tiny_dungeon.png" id="tex"]
 
 [sub_resource type="AtlasTexture" id="merchant_tex"]
@@ -29,6 +31,10 @@ region = Rect2(48, 112, 16, 16)
 atlas = ExtResource("tex")
 region = Rect2(80, 112, 16, 16)
 
+[sub_resource type="AtlasTexture" id="anvil_tex"]
+atlas = ExtResource("tex")
+region = Rect2(32, 96, 16, 16)
+
 [sub_resource type="AtlasTexture" id="gate_tex"]
 atlas = ExtResource("tex")
 region = Rect2(160, 48, 32, 16)
@@ -37,6 +43,7 @@ region = Rect2(160, 48, 32, 16)
 [node name="Hub" type="Node2D"]
 script = ExtResource("1_hub")
 merchant_shop = ExtResource("11_shopdata")
+forge_recipes = ExtResource("13_forge")
 
 [node name="World" type="Node2D" parent="."]
 y_sort_enabled = true
@@ -63,7 +70,14 @@ position = Vector2(408, 104)
 display_name = "Tovin the Smith"
 texture = SubResource("smith_tex")
 flip = true
-lines = PackedStringArray("Forge is roaring again, thanks to that ore.", "Real crafting's coming. For now, Brannoc sells what I make.")
+lines = PackedStringArray("Forge is roaring again, thanks to that ore.", "Use my anvil any time. Ore and spider silk make good steel and grips.", "The rare stuff needs Shade Essence from the Hollow, and a practiced hand.")
+
+[node name="Forge" parent="World" instance=ExtResource("4_npc")]
+position = Vector2(392, 96)
+display_name = "Forge"
+texture = SubResource("anvil_tex")
+prompt = "Craft"
+bob = false
 
 [node name="StashChest" parent="World" instance=ExtResource("4_npc")]
 position = Vector2(456, 120)
@@ -116,3 +130,6 @@ script = ExtResource("9_shop")
 
 [node name="StashScreen" type="CanvasLayer" parent="."]
 script = ExtResource("10_stash")
+
+[node name="CraftScreen" type="CanvasLayer" parent="."]
+script = ExtResource("12_craft")

@@ -6,7 +6,7 @@ extends SceneTree
 ## wearing the Wisp Echo (add "noecho" to fight without it). The bot spends
 ## talent points as it levels and uses the Echo when enemies are close.
 ## With "hub" it starts in town: talks to the elder, buys at the merchant, uses
-## the stash, then takes the gate down and fights.
+## the stash, crafts twice at the forge, then takes the gate down and fights.
 ##   godot --path . -s tools/autoplay.gd --write-movie out.avi --fixed-fps 30 -- 15 mage
 ## Saves go to user://autoplay_saves/ so a real save is never touched.
 ## Prints a summary at the end.
@@ -33,6 +33,12 @@ const HUB_TOUR: Array[Dictionary] = [
 	{"tap": &"interact", "wait": 1.0},
 	{"tap": &"ui_accept", "wait": 1.2},
 	{"tap": &"ui_cancel", "wait": 0.4},
+	# The forge (left of Tovin): craft the first recipe twice.
+	{"to": Vector2(382, 112)},
+	{"tap": &"interact", "wait": 1.2},
+	{"tap": &"ui_accept", "wait": 1.5},
+	{"tap": &"ui_accept", "wait": 1.5},
+	{"tap": &"ui_cancel", "wait": 0.4},
 	{"to": Vector2(240, 150)},
 	{"to": Vector2(240, 46)},
 	{"tap": &"interact", "wait": 1.5},
@@ -52,6 +58,7 @@ var _hits_taken: int = 0
 var _dodges: int = 0
 var _potions: int = 0
 var _echoes: int = 0
+var _crafted: Array[String] = []
 var _deaths: int = 0
 var _max_minions_seen: int = 0
 var _class_id: StringName = &"warrior"
@@ -84,7 +91,10 @@ func _initialize() -> void:
 		change_scene_to_file("res://src/world/dungeons/heart.tscn")
 	elif args.size() > 2 and args[2] == "hub":
 		_tour = HUB_TOUR.duplicate()
-		character.call(&"add_gold", 60)
+		character.call(&"add_gold", 100)
+		var bag: Object = character.get(&"inventory")
+		bag.call(&"add", load("res://data/items/iron_ore.tres"), 10)
+		bag.call(&"add", load("res://data/items/spider_silk.tres"), 6)
 		change_scene_to_file(HUB_SCENE)
 	else:
 		change_scene_to_file(SCENE)
@@ -99,6 +109,9 @@ func _initialize() -> void:
 	root.get_node(^"EventBus").player_damaged.connect(func(_i: Object) -> void: _hits_taken += 1)
 	root.get_node(^"EventBus").player_died.connect(func() -> void: _deaths += 1)
 	root.get_node(^"EventBus").echo_used.connect(func(_e: Resource) -> void: _echoes += 1)
+	root.get_node(^"EventBus").item_crafted.connect(
+		func(id: StringName) -> void: _crafted.append(String(id))
+	)
 
 
 func _physics_process(delta: float) -> bool:
@@ -400,7 +413,7 @@ func _finish() -> void:
 		(
 			(
 				"AUTOPLAY %s %.1fs deaths=%d kills=%d hits=%d dodges=%d potions=%d echoes=%d"
-				+ " minions=%d items=%d hp=%s %s"
+				+ " minions=%d items=%d crafted=%s hp=%s %s"
 			)
 			% [
 				_class_id,
@@ -413,6 +426,7 @@ func _finish() -> void:
 				_echoes,
 				_max_minions_seen,
 				root.get_node(^"GameState").inventory.used_slots(),
+				",".join(_crafted) if not _crafted.is_empty() else "-",
 				"%d/%d" % [health.get(&"current"), health.get(&"max_health")] if health else "-",
 				_progress(),
 			]

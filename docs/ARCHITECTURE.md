@@ -10,7 +10,7 @@
 ## Autoloads (`src/autoload/`)
 | Autoload | Responsibility |
 |---|---|
-| `EventBus` | Global signals: `enemy_killed`, `enemy_damaged(info)`, `item_picked_up(item)`, `player_leveled(level)`, `xp_gained`, `skill_xp_gained(skill_id, amount)`, `skill_leveled`, `quest_updated(id)` |
+| `EventBus` | Global signals: `enemy_killed`, `enemy_damaged(info)`, `item_picked_up(item)`, `player_leveled(level)`, `xp_gained`, `skill_xp_gained(skill_id, amount)`, `skill_leveled`, `item_crafted(id)`, `quest_updated(id)` |
 | `GameState` | Current `Character` (`ensure_character()`), `CLASSES` registry, the seeded `rng`, hardcore flag |
 | `SaveManager` | `Character` ⇄ `user://saves/<slot>.json` (`slot_1` top-down, `side_1` side view) (versioned, atomic temp-file write, `migrate()` per version); autosaves on quit |
 | `SceneRouter` | Scene transitions (hub ↔ dungeon), loading screen, fade |
@@ -79,6 +79,12 @@ JSON `{version, saved_at, hardcore, character: {class_id, level, xp, skills, equ
 - **Bags:** `BagSlots` (`Character.bags`): 4 slots, and the backpack is 16 + bag sizes
   (`Inventory.resize`). Equip, swap and unequip rules live there; `Inventory.sort` merges
   stacks and orders items.
+- **Crafting** (`src/items/crafting/`): `RecipeData` (output, `RecipeIngredient`s, gold,
+  Smithing level, xp) holds the rules: `check()` returns a `Result`, `craft(character, rng)`
+  takes the inputs, rolls affixes (+1 on a masterwork) and gives Smithing XP. A `RecipeBook`
+  (`data/crafting/haven_forge.tres`) lists one station's recipes (`sorted_for(class)`).
+  `CraftScreen` (a `MenuScreen`) shows it; the hub's Forge npc opens it. Content is in
+  `tools/content/craft_content.gd`. Smithing is a `Character.SKILLS` entry with no stat bonus.
 - **Quests and flags:** `QuestData` / `QuestLog` (`Character.quests`). `Character.flags`
   gates doors (`TravelGate.required_flag`), bosses (`SideLevel.boss_flag`) and where
   Continue starts (`GameState.start_scene()`).

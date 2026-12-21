@@ -9,14 +9,16 @@ signal leveled_up(level: int)
 signal skill_leveled(skill_id: StringName, level: int)
 signal gold_changed(gold: int)
 
-const SKILLS: Array[StringName] = [&"melee", &"ranged", &"magic", &"defense"]
+const SKILLS: Array[StringName] = [&"melee", &"ranged", &"magic", &"defense", &"smithing"]
 const SKILL_NAMES: Dictionary[StringName, String] = {
 	&"melee": "Melee",
 	&"ranged": "Ranged",
 	&"magic": "Magic",
 	&"defense": "Defense",
+	&"smithing": "Smithing",
 }
-## Stat bonus per skill level above 1: [stat, flat per level].
+## Stat bonus per skill level above 1: [stat, flat per level]. Skills not listed
+## (Smithing) give no stats; they unlock things instead (see RecipeData).
 const SKILL_BONUS: Dictionary[StringName, Array] = {
 	&"melee": [&"attack", 0.3],
 	&"ranged": [&"attack", 0.3],
@@ -220,7 +222,7 @@ func modifiers() -> Array[StatModifier]:
 	result.append_array(talents.modifiers(SOURCE_TALENTS))
 	for skill: StringName in SKILLS:
 		var bonus_levels: int = skill_level(skill) - 1
-		if bonus_levels > 0:
+		if bonus_levels > 0 and SKILL_BONUS.has(skill):
 			var bonus: Array = SKILL_BONUS[skill]
 			result.append(
 				StatModifier.create(bonus[0], bonus[1] * bonus_levels, 0.0, SOURCE_SKILLS)
