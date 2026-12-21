@@ -16,7 +16,10 @@ func _ready() -> void:
 
 
 func is_active() -> bool:
-	return GameState.side_checkpoint.distance_to(global_position) < 1.0
+	return (
+		GameState.side_checkpoint_level == _level_path()
+		and GameState.side_checkpoint.distance_to(global_position) < 1.0
+	)
 
 
 func _on_body_entered(body: Node2D) -> void:
@@ -30,6 +33,12 @@ func _on_body_entered(body: Node2D) -> void:
 	for other: Node in get_tree().get_nodes_in_group(&"side_checkpoints"):
 		(other as SideCheckpoint).sprite.modulate = UNLIT
 	GameState.side_checkpoint = global_position
+	GameState.side_checkpoint_level = _level_path()
 	sprite.modulate = LIT
 	Fx.float_text(get_parent(), global_position + Vector2(0, -24), "Checkpoint", Color("8ff7d8"))
 	SaveManager.save_game()
+
+
+func _level_path() -> String:
+	var scene: Node = owner if owner != null else get_tree().current_scene
+	return scene.scene_file_path if scene != null else ""

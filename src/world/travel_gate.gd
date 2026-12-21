@@ -35,6 +35,10 @@ func _ready() -> void:
 		room.cleared.connect(_set_locked.bind(false))
 
 
+func unlock() -> void:
+	_set_locked(false)
+
+
 func _set_locked(value: bool) -> void:
 	locked = value
 	modulate = Color(0.55, 0.55, 0.65) if value else Color.WHITE

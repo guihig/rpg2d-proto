@@ -1,0 +1,47 @@
+[gd_resource type="Resource" script_class="BossData" format=3]
+
+[ext_resource type="Script" path="res://src/entities/enemies/boss/boss_data.gd" id="1_boss"]
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="2_stats"]
+[ext_resource type="Resource" path="res://data/patterns/matron_spit.tres" id="3_spit"]
+[ext_resource type="Resource" path="res://data/patterns/matron_burst.tres" id="4_burst"]
+[ext_resource type="Resource" path="res://data/patterns/matron_shockwave.tres" id="5_wave"]
+[ext_resource type="Resource" path="res://data/loot_tables/hollow_warden.tres" id="6_loot"]
+
+[sub_resource type="Resource" id="Resource_stats"]
+script = ExtResource("2_stats")
+max_hp = 320
+attack = 2
+defense = 3
+move_speed = 40.0
+crit_chance = 0.0
+
+[resource]
+script = ExtResource("1_boss")
+title = "The Brood Matron"
+phase_thresholds = PackedFloat32Array(0.5)
+phase_attacks = Array[PackedStringArray]([PackedStringArray("leap", "spit", "charge", "leap"), PackedStringArray("charge", "leap", "summon", "burst", "spit", "leap")])
+phase_cooldowns = PackedFloat32Array(1.0, 0.7)
+phase_speed_bonus = PackedFloat32Array(0, 0.4)
+roar_time = 1.1
+fan_pattern = ExtResource("3_spit")
+ring_pattern = ExtResource("4_burst")
+spiral_pattern = ExtResource("5_wave")
+slam_radius = 26.0
+slam_damage = 6
+slam_windup = 0.55
+charge_speed = 200.0
+charge_windup = 0.6
+charge_time = 1.8
+charge_damage = 5
+summon_scene = "res://src/sideview/enemies/side_spider.tscn"
+summon_count = 2
+max_adds = 2
+id = &"brood_matron"
+display_name = "The Brood Matron"
+stats = SubResource("Resource_stats")
+xp = 120
+loot_table = ExtResource("6_loot")
+gold_min = 30
+gold_max = 60
+aggro_range = 150.0
+leash_range = 9999.0

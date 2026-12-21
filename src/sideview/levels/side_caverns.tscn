@@ -32,6 +32,8 @@ size = Vector2(288, 14)
 [node name="SideCaverns" type="Node2D"]
 script = ExtResource("level")
 title = "The Sunken Caverns"
+enter_flag = &""
+boss_flag = &""
 
 [node name="World" type="Node2D" parent="."]
 
@@ -66,9 +68,10 @@ shape = SubResource("shrine_shape")
 
 [node name="Exit" parent="World" instance=ExtResource("gate")]
 position = Vector2(1552.0, 176.0)
-target_scene = "res://src/ui/title/title_screen.tscn"
-prompt = "Leave the caverns"
+target_scene = "res://src/sideview/levels/side_den.tscn"
+prompt = "Descend"
 title = "Exit"
+required_flag = &""
 texture = SubResource("door_tex")
 
 [node name="Spider1" parent="World/Enemies" instance=ExtResource("s")]

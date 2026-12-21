@@ -1,17 +1,34 @@
 extends SceneTree
-## Builds the side-view prototype level from the ASCII layout in LAYOUT_PATH:
+## Builds the side-view prototype levels from the ASCII layouts in LEVELS:
 ##   godot --headless -s tools/build_sideview.gd
-## Writes src/sideview/levels/side_caverns_map.tscn (tiles) and
-## src/sideview/levels/side_caverns.tscn (player, enemies, hazards, shrines).
+## Writes src/sideview/levels/<id>_map.tscn (tiles) and <id>.tscn (player,
+## enemies, hazards, shrines, exit door).
 ##
 ## Legend: # rock   = one-way ledge   ^ spikes   P start   C checkpoint shrine
 ##         D exit door   s spider (walks)   b bat   w wisp   h shade (fliers)
+##         M the Brood Matron (boss; the exit stays sealed until she dies)
 ## Jump height is about 3.5 tiles, so ledges are at most 3 rows apart.
+## Walls 3 tiles apart can be climbed with wall jumps.
 
 const TILESET_PATH: String = "res://assets/tilesets/tiny_dungeon.tres"
 const OUT_DIR: String = "res://src/sideview/levels/"
-const LEVEL_ID: String = "side_caverns"
-const TITLE: String = "The Sunken Caverns"
+const TITLE_SCENE: String = "res://src/ui/title/title_screen.tscn"
+const LEVELS: Array[Dictionary] = [
+	{
+		"id": "side_caverns",
+		"title": "The Sunken Caverns",
+		"exit_to": OUT_DIR + "side_den.tscn",
+		"exit_prompt": "Descend",
+	},
+	{
+		"id": "side_den",
+		"title": "The Matron's Den",
+		"exit_to": TITLE_SCENE,
+		"exit_prompt": "Leave the depths",
+		"enter_flag": "side_den_reached",
+		"boss_flag": "side_matron_defeated",
+	},
+]
 const TILE: int = 16
 
 const BRICK: Vector2i = Vector2i(4, 3)
@@ -31,26 +48,29 @@ const ENEMIES: Dictionary = {
 	"b": ["Bat", "res://src/entities/enemies/cave_bat.tscn"],
 	"w": ["Wisp", "res://src/entities/enemies/wisp.tscn"],
 	"h": ["Shade", "res://src/entities/enemies/hollow_shade.tscn"],
+	"M": ["Matron", "res://src/sideview/enemies/brood_matron.tscn"],
 }
-
-const LAYOUT_PATH: String = "res://tools/content/side_caverns.txt"
 
 var _tile_set: TileSet
 
 
 func _init() -> void:
 	_tile_set = load(TILESET_PATH)
-	var grid: Array[String] = _normalized()
-	var err: Error = _save_map(grid)
-	if err == OK:
-		err = _save_scene(grid)
-	print("Side-view level built: %s" % error_string(err))
+	var err: Error = OK
+	for level: Dictionary in LEVELS:
+		var grid: Array[String] = _normalized("res://tools/content/%s.txt" % level.id)
+		err = _save_map(level, grid)
+		if err == OK:
+			err = _save_scene(level, grid)
+		print("Side-view level %s built: %s" % [level.id, error_string(err)])
+		if err != OK:
+			break
 	quit(0 if err == OK else 1)
 
 
-## Reads the layout; pads/crops every row to the first row's width.
-func _normalized() -> Array[String]:
-	var lines: PackedStringArray = FileAccess.get_file_as_string(LAYOUT_PATH).split("\n", false)
+## Reads a layout; pads/crops every row to the first row's width.
+func _normalized(path: String) -> Array[String]:
+	var lines: PackedStringArray = FileAccess.get_file_as_string(path).split("\n", false)
 	var width: int = lines[0].length()
 	var rows: Array[String] = []
 	for row: String in lines:
@@ -64,9 +84,9 @@ func _at(grid: Array[String], x: int, y: int) -> String:
 	return grid[y][x]
 
 
-func _save_map(grid: Array[String]) -> Error:
+func _save_map(level: Dictionary, grid: Array[String]) -> Error:
 	var root: Node2D = Node2D.new()
-	root.name = "SideCavernsMap"
+	root.name = "%sMap" % String(level.id).to_pascal_case()
 	var back: TileMapLayer = _layer(root, "Background", -2)
 	back.modulate = BACK_TINT
 	back.collision_enabled = false
@@ -102,7 +122,7 @@ func _save_map(grid: Array[String]) -> Error:
 	var scene: PackedScene = PackedScene.new()
 	var err: Error = scene.pack(root)
 	if err == OK:
-		err = ResourceSaver.save(scene, OUT_DIR + LEVEL_ID + "_map.tscn")
+		err = ResourceSaver.save(scene, OUT_DIR + level.id + "_map.tscn")
 	root.free()
 	return err
 
@@ -117,10 +137,10 @@ func _layer(root: Node2D, layer_name: String, z: int) -> TileMapLayer:
 	return layer
 
 
-func _save_scene(grid: Array[String]) -> Error:
+func _save_scene(level: Dictionary, grid: Array[String]) -> Error:
 	var ext: PackedStringArray = [
 		'[ext_resource type="Script" path="res://src/sideview/levels/side_level.gd" id="level"]',
-		'[ext_resource type="PackedScene" path="%s" id="map"]' % (OUT_DIR + LEVEL_ID + "_map.tscn"),
+		'[ext_resource type="PackedScene" path="%s" id="map"]' % (OUT_DIR + level.id + "_map.tscn"),
 		(
 			'[ext_resource type="PackedScene" path="res://src/sideview/player/side_player.tscn"'
 			+ ' id="player"]'
@@ -145,16 +165,22 @@ func _save_scene(grid: Array[String]) -> Error:
 			+ ' id="sheet"]'
 		),
 	]
+	var used: String = "".join(grid)
 	for key: String in ENEMIES:
-		ext.append('[ext_resource type="PackedScene" path="%s" id="%s"]' % [ENEMIES[key][1], key])
+		if key in used:
+			ext.append(
+				'[ext_resource type="PackedScene" path="%s" id="%s"]' % [ENEMIES[key][1], key]
+			)
 	var subs: PackedStringArray = [
 		_atlas_sub("shrine_tex", SHRINE_REGION),
 		_atlas_sub("door_tex", DOOR_REGION),
 		'[sub_resource type="RectangleShape2D" id="shrine_shape"]\nsize = Vector2(20, 28)\n',
 	]
 	var nodes: PackedStringArray = [
-		'[node name="SideCaverns" type="Node2D"]\nscript = ExtResource("level")',
-		'title = "%s"\n' % TITLE,
+		'[node name="%s" type="Node2D"]' % String(level.id).to_pascal_case(),
+		'script = ExtResource("level")\ntitle = "%s"' % level.title,
+		'enter_flag = &"%s"' % level.get("enter_flag", ""),
+		'boss_flag = &"%s"\n' % level.get("boss_flag", ""),
 		'[node name="World" type="Node2D" parent="."]\n',
 		'[node name="Map" parent="World" instance=ExtResource("map")]\n',
 		'[node name="Enemies" type="Node2D" parent="World"]\n',
@@ -177,7 +203,7 @@ func _save_scene(grid: Array[String]) -> Error:
 			elif ENEMIES.has(c):
 				counts[c] = counts.get(c, 0) + 1
 				var label: String = "%s%d" % [ENEMIES[c][0], counts[c]]
-				var at: Vector2 = feet - Vector2(0, 8)
+				var at: Vector2 = feet - Vector2(0, 10 if c == "M" else 8)
 				nodes.append(
 					(
 						(
@@ -214,8 +240,9 @@ func _save_scene(grid: Array[String]) -> Error:
 					(
 						'[node name="Exit" parent="World" instance=ExtResource("gate")]\n'
 						+ "position = %s\n" % _v(feet + Vector2(TILE / 2.0, 0))
-						+ 'target_scene = "res://src/ui/title/title_screen.tscn"\n'
-						+ 'prompt = "Leave the caverns"\ntitle = "Exit"\n'
+						+ 'target_scene = "%s"\n' % level.exit_to
+						+ 'prompt = "%s"\ntitle = "Exit"\n' % level.exit_prompt
+						+ 'required_flag = &"%s"\n' % level.get("boss_flag", "")
 						+ 'texture = SubResource("door_tex")\n'
 					)
 				)
@@ -263,7 +290,7 @@ func _save_scene(grid: Array[String]) -> Error:
 		"[gd_scene format=3]\n\n%s\n\n%s\n%s\n"
 		% ["\n".join(ext), "\n".join(subs), "\n".join(nodes)]
 	)
-	var file: FileAccess = FileAccess.open(OUT_DIR + LEVEL_ID + ".tscn", FileAccess.WRITE)
+	var file: FileAccess = FileAccess.open(OUT_DIR + level.id + ".tscn", FileAccess.WRITE)
 	if file == null:
 		return FileAccess.get_open_error()
 	file.store_string(text)

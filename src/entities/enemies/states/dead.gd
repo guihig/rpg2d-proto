@@ -13,7 +13,7 @@ func enter(_previous: StringName, _data: Dictionary) -> void:
 	EventBus.enemy_killed.emit(enemy, enemy.global_position)
 	var tween: Tween = enemy.create_tween().set_parallel()
 	tween.tween_property(enemy.sprite, "modulate:a", 0.0, FADE_TIME)
-	tween.tween_property(enemy.sprite, "scale", Vector2(1.4, 0.3), FADE_TIME)
+	tween.tween_property(enemy.sprite, "scale", enemy.sprite.scale * Vector2(1.4, 0.3), FADE_TIME)
 	tween.chain().tween_callback(enemy.queue_free)
 
 
