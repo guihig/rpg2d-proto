@@ -1,11 +1,13 @@
 extends Control
-## Title screen: Continue (if a save exists), New Game -> class select, Quit.
+## Title screen: Continue (if a save exists), New Game -> class select ->
+## character creator (CharacterCreator), Quit.
 ## Built in code so it stays in sync with GameState.CLASSES automatically.
 
 const TITLE: String = "RPG2D"
 
 var _menu: VBoxContainer
 var _class_select: GridContainer
+var _creator: CharacterCreator
 var _info: Label
 var _time: float = 0.0
 
@@ -15,6 +17,10 @@ func _ready() -> void:
 	set_anchors_preset(Control.PRESET_FULL_RECT)
 	_build_menu()
 	_build_class_select()
+	_creator = CharacterCreator.new()
+	_creator.confirmed.connect(_start_new_game)
+	_creator.cancelled.connect(_show_class_select)
+	add_child(_creator)
 	_show_menu()
 
 
@@ -30,6 +36,8 @@ func _draw() -> void:
 		var x: float = fposmod(i * 53.7 + _time * (6.0 + i % 5), size.x)
 		var y: float = fposmod(i * 97.3 - _time * (10.0 + i % 7), size.y)
 		draw_rect(Rect2(roundf(x), roundf(y), 1, 1), Color(UiTheme.ACCENT, 0.15 + (i % 4) * 0.1))
+	if _creator != null and _creator.visible:
+		return
 	var bob: float = roundf(sin(_time * 2.0) * 2.0)
 	UiTheme.draw_text(
 		self, Vector2(0, 52 + bob), TITLE, UiTheme.ACCENT, 16, HORIZONTAL_ALIGNMENT_CENTER, size.x
@@ -117,7 +125,7 @@ func _build_class_select() -> void:
 func _class_card(class_data: ClassData) -> Button:
 	var card: Button = Button.new()
 	card.custom_minimum_size = Vector2(144, 78)
-	card.pressed.connect(_start_new_game.bind(class_data.id))
+	card.pressed.connect(_open_creator.bind(class_data))
 	card.mouse_entered.connect(card.grab_focus)
 	card.focus_entered.connect(_on_card_focused.bind(class_data))
 
@@ -186,10 +194,17 @@ func _on_card_focused(class_data: ClassData) -> void:
 	_info.text = "%s gear: %s   ·   Esc: back" % [class_data.display_name, ", ".join(weapons)]
 
 
-func _start_new_game(class_id: StringName) -> void:
+func _open_creator(class_data: ClassData) -> void:
+	_menu.visible = false
+	_class_select.visible = false
+	_info.visible = false
+	_creator.open(class_data)
+
+
+func _start_new_game(class_id: StringName, body: Appearance = null) -> void:
 	if SceneRouter.is_busy():
 		return
 	GameState.reseed()
-	GameState.new_character(class_id)
+	GameState.new_character(class_id, body)
 	SaveManager.save_game()
 	SceneRouter.change_scene(GameState.start_scene())

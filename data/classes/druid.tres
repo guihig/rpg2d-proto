@@ -1,22 +1,27 @@
 [gd_resource type="Resource" script_class="ClassData" format=3]
 
-[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="1_52k3s"]
-[ext_resource type="Resource" path="res://data/patterns/druid_thorns.tres" id="2_0c33o"]
-[ext_resource type="Resource" path="res://data/patterns/druid_bloom.tres" id="3_35ciw"]
-[ext_resource type="Script" path="res://src/progression/class_data.gd" id="4_g3x4n"]
-[ext_resource type="Texture2D" path="res://assets/sprites/characters.png" id="5_tslkq"]
-[ext_resource type="Script" path="res://src/items/item_data.gd" id="6_afn7e"]
-[ext_resource type="Resource" path="res://data/items/sapling_totem.tres" id="7_7lp64"]
-[ext_resource type="Resource" path="res://data/items/health_potion.tres" id="8_5dshn"]
-[ext_resource type="Script" path="res://src/progression/talents/talent_data.gd" id="9_23gt4"]
-[ext_resource type="Resource" path="res://data/talents/druid_bark_skin.tres" id="10_g4g52"]
-[ext_resource type="Resource" path="res://data/talents/druid_wild_growth.tres" id="11_qlidk"]
-[ext_resource type="Resource" path="res://data/talents/druid_rejuvenation.tres" id="12_bp66r"]
-[ext_resource type="Resource" path="res://data/talents/druid_thornguard.tres" id="13_5tdbl"]
-[ext_resource type="Resource" path="res://data/talents/druid_overgrowth.tres" id="14_7wgbf"]
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="1_afn7e"]
+[ext_resource type="Resource" path="res://data/patterns/druid_thorns.tres" id="2_7lp64"]
+[ext_resource type="Resource" path="res://data/patterns/druid_bloom.tres" id="3_5dshn"]
+[ext_resource type="Script" path="res://src/progression/class_data.gd" id="4_23gt4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/characters.png" id="5_g4g52"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="6_qlidk"]
+[ext_resource type="Resource" path="res://data/items/antler_crown.tres" id="7_bp66r"]
+[ext_resource type="Resource" path="res://data/items/moss_mantle.tres" id="8_5tdbl"]
+[ext_resource type="Resource" path="res://data/items/bark_robe.tres" id="9_7wgbf"]
+[ext_resource type="Resource" path="res://data/items/travel_trousers.tres" id="10_8dct0"]
+[ext_resource type="Resource" path="res://data/items/leather_boots.tres" id="11_sxxd6"]
+[ext_resource type="Resource" path="res://data/items/sapling_totem.tres" id="12_apfy1"]
+[ext_resource type="Resource" path="res://data/items/health_potion.tres" id="13_qsv35"]
+[ext_resource type="Script" path="res://src/progression/talents/talent_data.gd" id="14_sbaas"]
+[ext_resource type="Resource" path="res://data/talents/druid_bark_skin.tres" id="15_l3gyb"]
+[ext_resource type="Resource" path="res://data/talents/druid_wild_growth.tres" id="16_bil1q"]
+[ext_resource type="Resource" path="res://data/talents/druid_rejuvenation.tres" id="17_ysg2t"]
+[ext_resource type="Resource" path="res://data/talents/druid_thornguard.tres" id="18_m0pyd"]
+[ext_resource type="Resource" path="res://data/talents/druid_overgrowth.tres" id="19_4eapi"]
 
-[sub_resource type="Resource" id="Resource_8dct0"]
-script = ExtResource("1_52k3s")
+[sub_resource type="Resource" id="Resource_3sct8"]
+script = ExtResource("1_afn7e")
 max_hp = 30
 max_mp = 14
 defense = 3
@@ -25,8 +30,8 @@ move_speed = 92.0
 crit_chance = 0.06
 crit_multiplier = 1.75
 
-[sub_resource type="Resource" id="Resource_sxxd6"]
-script = ExtResource("1_52k3s")
+[sub_resource type="Resource" id="Resource_r180f"]
+script = ExtResource("1_afn7e")
 max_hp = 3
 max_mp = 1
 attack = 0
@@ -35,28 +40,35 @@ move_speed = 0.0
 crit_chance = 0.0
 crit_multiplier = 0.0
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_apfy1"]
-atlas = ExtResource("5_tslkq")
+[sub_resource type="AtlasTexture" id="AtlasTexture_dloyq"]
+atlas = ExtResource("5_g4g52")
 region = Rect2(0, 240, 32, 48)
 
 [resource]
-script = ExtResource("4_g3x4n")
+script = ExtResource("4_23gt4")
 id = &"druid"
 display_name = "Druid"
 description = "Sturdy caster with thorn spreads. Hold attack to bloom: heal + thorns."
-sprite = SubResource("AtlasTexture_apfy1")
+sprite = SubResource("AtlasTexture_dloyq")
 sheet_row = 5
-base_stats = SubResource("Resource_8dct0")
-growth = SubResource("Resource_sxxd6")
+default_appearance = {
+"eyes": 2,
+"face": 2,
+"hair_color": 4,
+"hair_style": 1,
+"skin": 3
+}
+base_stats = SubResource("Resource_3sct8")
+growth = SubResource("Resource_r180f")
 attack_style = 1
 attack_stat = &"magic"
 main_skill = &"magic"
-basic_pattern = ExtResource("2_0c33o")
-charged_pattern = ExtResource("3_35ciw")
+basic_pattern = ExtResource("2_7lp64")
+charged_pattern = ExtResource("3_5dshn")
 allowed_weapon_types = Array[StringName]([&"totem", &"staff"])
 charged_action = &"bloom"
 charged_mana_cost = 6
 bloom_heal = 5
-starting_items = Array[ExtResource("6_afn7e")]([ExtResource("7_7lp64"), ExtResource("8_5dshn")])
-talents = Array[ExtResource("9_23gt4")]([ExtResource("10_g4g52"), ExtResource("11_qlidk"), ExtResource("12_bp66r"), ExtResource("13_5tdbl"), ExtResource("14_7wgbf")])
+starting_items = Array[ExtResource("6_qlidk")]([ExtResource("7_bp66r"), ExtResource("8_5tdbl"), ExtResource("9_7wgbf"), ExtResource("10_8dct0"), ExtResource("11_sxxd6"), ExtResource("12_apfy1"), ExtResource("13_qsv35")])
+talents = Array[ExtResource("14_sbaas")]([ExtResource("15_l3gyb"), ExtResource("16_bil1q"), ExtResource("17_ysg2t"), ExtResource("18_m0pyd"), ExtResource("19_4eapi")])
 talent_branch_name = "Grove"

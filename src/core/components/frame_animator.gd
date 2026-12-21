@@ -28,15 +28,21 @@ var _time: float = 0.0
 var _hold: float = 0.0
 
 
-## Puts the character at `row` of the hero sheet on `target`.
+## Puts the character at `row` of the prebaked hero sheet on `target`.
 static func use_hero_sheet(target: Sprite2D, row: int) -> void:
 	var sheet: Texture2D = load(HEROES_PATH)
+	use_sheet(target, sheet, maxi(1, sheet.get_height() / HERO_SIZE.y))
+	target.frame = row * HERO_FRAMES
+
+
+## Shows a hero-layout `sheet` (HERO_FRAMES per row, `rows` rows) on `target`.
+static func use_sheet(target: Sprite2D, sheet: Texture2D, rows: int) -> void:
 	target.texture = sheet
 	target.region_enabled = false
 	target.scale = Vector2.ONE * HERO_SCALE
 	target.hframes = HERO_FRAMES
-	target.vframes = maxi(1, sheet.get_height() / HERO_SIZE.y)
-	target.frame = row * HERO_FRAMES
+	target.vframes = rows
+	target.frame = 0
 
 
 ## The first frame of a hero, as a texture (title portrait, icons).

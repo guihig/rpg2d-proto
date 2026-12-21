@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="1_3h3pj"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="2_48fi7"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="3_xredu"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_n1ekd"]
+atlas = ExtResource("1_3h3pj")
+region = Rect2(128, 320, 16, 16)
+
+[sub_resource type="Resource" id="Resource_n5h3b"]
+script = ExtResource("2_48fi7")
+stat = &"defense"
+flat = 1.0
+
+[resource]
+script = ExtResource("3_xredu")
+slot = 5
+modifiers = Array[ExtResource("2_48fi7")]([SubResource("Resource_n5h3b")])
+look = &"squire_mail"
+id = &"squire_mail"
+display_name = "Squire's Mail"
+icon = SubResource("AtlasTexture_n1ekd")
+value = 5
+description = "Mail under a red tabard."

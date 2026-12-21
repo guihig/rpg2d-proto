@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="1_gkhek"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="2_vx8s4"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="3_cv35w"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_iy8v3"]
+atlas = ExtResource("1_gkhek")
+region = Rect2(64, 320, 16, 16)
+
+[resource]
+script = ExtResource("3_cv35w")
+slot = 3
+look = &"spirit_circlet"
+id = &"spirit_circlet"
+display_name = "Spirit Circlet"
+icon = SubResource("AtlasTexture_iy8v3")
+value = 5
+description = "Two little horns of light."

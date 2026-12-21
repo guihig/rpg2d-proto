@@ -1,20 +1,25 @@
 [gd_resource type="Resource" script_class="ClassData" format=3]
 
-[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="1_c63jo"]
-[ext_resource type="Script" path="res://src/progression/class_data.gd" id="2_clxre"]
-[ext_resource type="Texture2D" path="res://assets/sprites/characters.png" id="3_oip5p"]
-[ext_resource type="Script" path="res://src/items/item_data.gd" id="4_w1bym"]
-[ext_resource type="Resource" path="res://data/items/training_sword.tres" id="5_bhkx4"]
-[ext_resource type="Resource" path="res://data/items/health_potion.tres" id="6_he2rp"]
-[ext_resource type="Script" path="res://src/progression/talents/talent_data.gd" id="7_bkjqd"]
-[ext_resource type="Resource" path="res://data/talents/warrior_toughness.tres" id="8_a5s2i"]
-[ext_resource type="Resource" path="res://data/talents/warrior_heavy_swings.tres" id="9_rujjv"]
-[ext_resource type="Resource" path="res://data/talents/warrior_whirlwind.tres" id="10_jwgmo"]
-[ext_resource type="Resource" path="res://data/talents/warrior_second_wind.tres" id="11_2ir2t"]
-[ext_resource type="Resource" path="res://data/talents/warrior_unstoppable.tres" id="12_8ov8c"]
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="1_he2rp"]
+[ext_resource type="Script" path="res://src/progression/class_data.gd" id="2_bkjqd"]
+[ext_resource type="Texture2D" path="res://assets/sprites/characters.png" id="3_a5s2i"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="4_rujjv"]
+[ext_resource type="Resource" path="res://data/items/squire_helm.tres" id="5_jwgmo"]
+[ext_resource type="Resource" path="res://data/items/iron_pauldrons.tres" id="6_2ir2t"]
+[ext_resource type="Resource" path="res://data/items/squire_mail.tres" id="7_8ov8c"]
+[ext_resource type="Resource" path="res://data/items/mail_chausses.tres" id="8_fwuxe"]
+[ext_resource type="Resource" path="res://data/items/leather_boots.tres" id="9_48voe"]
+[ext_resource type="Resource" path="res://data/items/training_sword.tres" id="10_8i4hq"]
+[ext_resource type="Resource" path="res://data/items/health_potion.tres" id="11_erjtx"]
+[ext_resource type="Script" path="res://src/progression/talents/talent_data.gd" id="12_d2qwg"]
+[ext_resource type="Resource" path="res://data/talents/warrior_toughness.tres" id="13_1iwrn"]
+[ext_resource type="Resource" path="res://data/talents/warrior_heavy_swings.tres" id="14_3718b"]
+[ext_resource type="Resource" path="res://data/talents/warrior_whirlwind.tres" id="15_eprxc"]
+[ext_resource type="Resource" path="res://data/talents/warrior_second_wind.tres" id="16_ce2g0"]
+[ext_resource type="Resource" path="res://data/talents/warrior_unstoppable.tres" id="17_n6ucg"]
 
-[sub_resource type="Resource" id="Resource_fwuxe"]
-script = ExtResource("1_c63jo")
+[sub_resource type="Resource" id="Resource_v338d"]
+script = ExtResource("1_he2rp")
 max_hp = 34
 max_mp = 5
 attack = 3
@@ -23,28 +28,35 @@ move_speed = 92.0
 crit_chance = 0.08
 crit_multiplier = 1.75
 
-[sub_resource type="Resource" id="Resource_48voe"]
-script = ExtResource("1_c63jo")
+[sub_resource type="Resource" id="Resource_t6m4f"]
+script = ExtResource("1_he2rp")
 max_hp = 4
 defense = 1
 move_speed = 0.0
 crit_chance = 0.0
 crit_multiplier = 0.0
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_8i4hq"]
-atlas = ExtResource("3_oip5p")
+[sub_resource type="AtlasTexture" id="AtlasTexture_0ciy3"]
+atlas = ExtResource("3_a5s2i")
 region = Rect2(0, 0, 32, 48)
 
 [resource]
-script = ExtResource("2_clxre")
+script = ExtResource("2_bkjqd")
 id = &"warrior"
 display_name = "Warrior"
 description = "Sturdy melee fighter. Hold attack for a spinning sweep."
-sprite = SubResource("AtlasTexture_8i4hq")
+sprite = SubResource("AtlasTexture_0ciy3")
 sheet_row = 0
-base_stats = SubResource("Resource_fwuxe")
-growth = SubResource("Resource_48voe")
+default_appearance = {
+"eyes": 0,
+"face": 1,
+"hair_color": 0,
+"hair_style": 0,
+"skin": 1
+}
+base_stats = SubResource("Resource_v338d")
+growth = SubResource("Resource_t6m4f")
 allowed_weapon_types = Array[StringName]([&"sword", &"axe", &"hammer", &"dagger", &"shield"])
-starting_items = Array[ExtResource("4_w1bym")]([ExtResource("5_bhkx4"), ExtResource("6_he2rp")])
-talents = Array[ExtResource("7_bkjqd")]([ExtResource("8_a5s2i"), ExtResource("9_rujjv"), ExtResource("10_jwgmo"), ExtResource("11_2ir2t"), ExtResource("12_8ov8c")])
+starting_items = Array[ExtResource("4_rujjv")]([ExtResource("5_jwgmo"), ExtResource("6_2ir2t"), ExtResource("7_8ov8c"), ExtResource("8_fwuxe"), ExtResource("9_48voe"), ExtResource("10_8i4hq"), ExtResource("11_erjtx")])
+talents = Array[ExtResource("12_d2qwg")]([ExtResource("13_1iwrn"), ExtResource("14_3718b"), ExtResource("15_eprxc"), ExtResource("16_ce2g0"), ExtResource("17_n6ucg")])
 talent_branch_name = "Juggernaut"

@@ -53,8 +53,8 @@ func all_classes() -> Array[ClassData]:
 	return result
 
 
-func new_character(class_id: StringName) -> Character:
-	character = Character.create(get_class_data(class_id))
+func new_character(class_id: StringName, body: Appearance = null) -> Character:
+	character = Character.create(get_class_data(class_id), body)
 	return character
 
 

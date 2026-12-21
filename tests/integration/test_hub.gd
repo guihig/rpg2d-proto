@@ -136,3 +136,23 @@ func test_gate_door_draws_behind_the_player() -> void:
 	await _load_hub()
 	var gate: TravelGate = hub.get_node(^"World/CaveGate")
 	assert_lt((gate.get_node(^"Sprite") as Sprite2D).z_index, hub.player.z_index)
+
+
+func test_equipping_armor_changes_the_player_look() -> void:
+	await _load_hub()
+	var player: Player = hub.player
+	var before: Texture2D = player.sprite.texture
+	var character: Character = player.character
+	character.unequip(EquipmentData.Slot.HEAD)
+	await wait_process_frames(1)
+	assert_ne(player.sprite.texture, before, "no helm, new look")
+	assert_eq(player.sprite.hframes, PuppetRenderer.FRAMES)
+
+
+func test_inventory_shows_armor_slots() -> void:
+	await _load_hub()
+	var inventory: InventoryScreen = hub.get_node(^"InventoryScreen")
+	inventory.open()
+	assert_eq(inventory._equip_buttons.size(), InventoryScreen.EQUIP_SLOTS.size())
+	assert_true(inventory._equip_buttons.has(EquipmentData.Slot.CHEST))
+	inventory.close()

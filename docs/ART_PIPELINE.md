@@ -27,14 +27,16 @@ Soul** (colorful chibi heroes with bold class silhouettes).
   architectural and square. Keep floors quiet so actors and bullets stand out.
 - **Characters (v3, "puppets"):** inspired in feel by Archvale and Zelda: Echoes of Wisdom
   (never their content): cute chibi with a big round head, big eyes, stubby limbs, soft
-  toy-like shading and a thick dark outline. Built from shapes in
-  `tools/content/puppet_designs.gd` (balls, limbs, cones, decals) and drawn by
-  `tools/content/art_puppets.gd` at **2× detail** (32×48 frames) and shown at half scale, so
+  toy-like shading and a thick dark outline. Built from shapes (balls, limbs, cones, decals)
+  in `src/entities/appearance/`: `PuppetParts` makes the body from an `Appearance` (skin,
+  hair style/color, eyes, face) and `GearLooks` adds one look per worn armor piece (helms
+  and hoods hide the hair; sleeves, legs and boots restyle the limbs). `PuppetRenderer`
+  draws them **at runtime** (cached) at **2× detail** (32×48 frames), shown at half scale, so
   they cover 16×24 world pixels but look smoother than the tiles. Light comes from the top
   left and is cut into 6 bands along palette ramps (blended between ramp colors), so they
   keep a clean pixel-art feel. Inner contour lines separate parts; the outline is 2 px.
 - **Animation:** heroes and townsfolk get 2 idle + 4 walk + 2 attack frames: poses in
-  `art_puppets.gd` move and swing tagged parts (head, body, arms, legs). Enemies
+  `PuppetRenderer.POSES` move and swing tagged parts (head, body, arms, legs). Enemies
   have 2 frames (row 16), doors 4 opening frames, the waystone a 4-frame glow, wall torches a
   4-frame flicker (an animated tile). `FrameAnimator` plays sprite frames.
 - **Enemies:** cool and violet tones so they read as hostile against the warm floor; glowing
@@ -120,9 +122,15 @@ Slots kept the roles of the old placeholder atlas, so maps and scenes didn't mov
 | (0..7, 15) | door opening, 4 frames of 32×16 · (8..11, 15) waystone glow · (12..15, 15) torch |
 | row 16 | 2-frame enemies: bat (0–1), wisp (2–3), shade (4–5), spider (6–7), minion (8–9) |
 Free for new art: the old hero slots in rows 7–9 and 11 (cols 0–4), columns 12–15 of rows
-4–11, rows 20–23.
+4–11 (rows 20+ now hold armor icons).
 
-`characters.png` rows (8 frames of 32×48 each: idle 0–1, walk 2–5, attack 6–7): warrior 0, ranger 1, mage 2,
+Armor icons: rows 20+ (16 per row, in `GearLooks` order), drawn from each look by
+`PuppetRenderer.icon` via `tools/content/art_puppets.gd`. Add a look in `GearLooks` plus an
+item in `tools/content/armor_content.gd`, then rebuild art and content.
+Note: `palette.gpl` is read at runtime by `PuppetRenderer`; an export build must include
+it (add `*.gpl` to the export filter).
+
+`characters.png` rows (prebaked portraits, `art_puppets.gd` BAKED; players are rendered live) (8 frames of 32×48 each: idle 0–1, walk 2–5, attack 6–7): warrior 0, ranger 1, mage 2,
 rogue 3, summoner 4, druid 5, merchant 6, smith 7, elder 8. Classes point at their row with
 `ClassData.sheet_row`, NPCs with `Npc.sheet_row`.
 

@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="1_84g7o"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="2_v8hw8"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="3_dyhw8"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dqb8v"]
+atlas = ExtResource("1_84g7o")
+region = Rect2(16, 336, 16, 16)
+
+[resource]
+script = ExtResource("3_dyhw8")
+slot = 7
+look = &"dark_trousers"
+id = &"dark_trousers"
+display_name = "Dark Trousers"
+icon = SubResource("AtlasTexture_dqb8v")
+value = 5
+description = "Quiet cloth."

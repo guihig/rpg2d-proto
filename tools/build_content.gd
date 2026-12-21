@@ -8,6 +8,7 @@ extends SceneTree
 const TalentContent = preload("res://tools/content/talent_content.gd")
 const ClassContent = preload("res://tools/content/class_content.gd")
 const CraftContent = preload("res://tools/content/craft_content.gd")
+const ArmorContent = preload("res://tools/content/armor_content.gd")
 const SHEET: String = "res://assets/tilesets/world_atlas.png"
 
 var _texture: Texture2D
@@ -15,6 +16,7 @@ var _items: Dictionary[StringName, ItemData] = {}
 var _extra: TalentContent
 var _more_classes: ClassContent
 var _crafting: CraftContent
+var _armor: ArmorContent
 
 
 func _init() -> void:
@@ -22,12 +24,14 @@ func _init() -> void:
 	_extra = TalentContent.new(self)
 	_more_classes = ClassContent.new(self, _extra)
 	_crafting = CraftContent.new(self)
+	_armor = ArmorContent.new(self)
 	var affixes: AffixPool = _build_affixes()
 	_build_items(affixes)
 	_more_classes.build_items(affixes, _items)
 	_more_classes.build_bags(_items)
 	_items[&"wisp_echo"] = _extra.build_echoes()
 	_crafting.build_materials(_items)
+	_armor.build_items(_items)
 	_build_classes()
 	_build_loot_tables()
 	_build_enemies()
@@ -55,13 +59,19 @@ func _icon(x: int, y: int) -> AtlasTexture:
 	return icon
 
 
-## Portrait (first frame) of hero sheet row `row`, 32×48 (2× detail).
+## Portrait (first frame) of hero sheet row `row`, 32×48 (2× detail), the
+## class's default body, and its starter outfit added to `starting_items`
+## (the class's own items are appended after).
 func _hero(data: ClassData, row: int) -> void:
 	var portrait: AtlasTexture = AtlasTexture.new()
 	portrait.atlas = load("res://assets/sprites/characters.png")
 	portrait.region = Rect2(0, row * 48, 32, 48)
 	data.sprite = portrait
 	data.sheet_row = row
+	data.default_appearance = _armor.default_appearance(String(data.id))
+	var items: Array[ItemData] = data.starting_items.duplicate()
+	items.append_array(_armor.outfit(String(data.id), _items))
+	data.starting_items = items
 
 
 func _stats(values: Dictionary) -> StatBlock:
@@ -350,7 +360,7 @@ func _build_classes() -> void:
 	warrior.attack_stat = &"attack"
 	warrior.main_skill = &"melee"
 	warrior.allowed_weapon_types = [&"sword", &"axe", &"hammer", &"dagger", &"shield"]
-	warrior.starting_items = [_items[&"training_sword"], _items[&"health_potion"]]
+	warrior.starting_items.append_array([_items[&"training_sword"], _items[&"health_potion"]])
 	warrior.talent_branch_name = "Juggernaut"
 	warrior.talents = _extra.warrior_talents()
 	_save(warrior, "res://data/classes/warrior.tres")
@@ -394,7 +404,7 @@ func _build_classes() -> void:
 		"res://data/patterns/ranger_volley.tres"
 	)
 	ranger.allowed_weapon_types = [&"spear", &"dagger"]
-	ranger.starting_items = [_items[&"hunting_spear"], _items[&"health_potion"]]
+	ranger.starting_items.append_array([_items[&"hunting_spear"], _items[&"health_potion"]])
 	ranger.talent_branch_name = "Marksman"
 	ranger.talents = _extra.ranger_talents()
 	_save(ranger, "res://data/classes/ranger.tres")
@@ -441,7 +451,7 @@ func _build_classes() -> void:
 		"res://data/patterns/mage_nova.tres"
 	)
 	mage.allowed_weapon_types = [&"wand", &"staff"]
-	mage.starting_items = [_items[&"oak_wand"], _items[&"health_potion"]]
+	mage.starting_items.append_array([_items[&"oak_wand"], _items[&"health_potion"]])
 	mage.talent_branch_name = "Arcanist"
 	mage.talents = _extra.mage_talents()
 	_save(mage, "res://data/classes/mage.tres")
@@ -772,17 +782,20 @@ func _build_shops() -> void:
 	merchant.id = &"haven_merchant"
 	merchant.display_name = "Brannoc's Supplies"
 	merchant.greeting = "Coin for steel, steel for coin. Bring me what the caves spit out."
-	for item_id: StringName in [
-		&"health_potion",
-		&"greater_potion",
-		&"iron_ore",
-		&"linen_pouch",
-		&"rusty_dagger",
-		&"iron_sword",
-		&"round_shield",
-		&"war_pike",
-		&"crystal_staff",
-	]:
+	for item_id: StringName in (
+		[
+			&"health_potion",
+			&"greater_potion",
+			&"iron_ore",
+			&"linen_pouch",
+			&"rusty_dagger",
+			&"iron_sword",
+			&"round_shield",
+			&"war_pike",
+			&"crystal_staff",
+		]
+		+ ArmorContent.SHOP
+	):
 		merchant.stock.append(_items[item_id])
 	_save(merchant, "res://data/shops/haven_merchant.tres")
 

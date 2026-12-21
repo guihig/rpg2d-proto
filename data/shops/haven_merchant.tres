@@ -1,20 +1,26 @@
 [gd_resource type="Resource" script_class="ShopData" format=3]
 
-[ext_resource type="Script" path="res://src/items/shop/shop_data.gd" id="1_dqvhs"]
-[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_ynq8r"]
-[ext_resource type="Resource" path="res://data/items/health_potion.tres" id="3_6gdxo"]
-[ext_resource type="Resource" path="res://data/items/greater_potion.tres" id="4_frg84"]
-[ext_resource type="Resource" path="res://data/items/iron_ore.tres" id="5_8n0fr"]
-[ext_resource type="Resource" path="res://data/items/linen_pouch.tres" id="6_c7p4e"]
-[ext_resource type="Resource" path="res://data/items/rusty_dagger.tres" id="7_gswve"]
-[ext_resource type="Resource" path="res://data/items/iron_sword.tres" id="8_gsddc"]
-[ext_resource type="Resource" path="res://data/items/round_shield.tres" id="9_a1a36"]
-[ext_resource type="Resource" path="res://data/items/war_pike.tres" id="10_fl3tj"]
-[ext_resource type="Resource" path="res://data/items/crystal_staff.tres" id="11_ngbba"]
+[ext_resource type="Script" path="res://src/items/shop/shop_data.gd" id="1_gswve"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_gsddc"]
+[ext_resource type="Resource" path="res://data/items/health_potion.tres" id="3_a1a36"]
+[ext_resource type="Resource" path="res://data/items/greater_potion.tres" id="4_fl3tj"]
+[ext_resource type="Resource" path="res://data/items/iron_ore.tres" id="5_ngbba"]
+[ext_resource type="Resource" path="res://data/items/linen_pouch.tres" id="6_s0sxs"]
+[ext_resource type="Resource" path="res://data/items/rusty_dagger.tres" id="7_ygsd2"]
+[ext_resource type="Resource" path="res://data/items/iron_sword.tres" id="8_n052k"]
+[ext_resource type="Resource" path="res://data/items/round_shield.tres" id="9_gqqgy"]
+[ext_resource type="Resource" path="res://data/items/war_pike.tres" id="10_r0v5v"]
+[ext_resource type="Resource" path="res://data/items/crystal_staff.tres" id="11_tseor"]
+[ext_resource type="Resource" path="res://data/items/leather_boots.tres" id="12_c0n8s"]
+[ext_resource type="Resource" path="res://data/items/travel_trousers.tres" id="13_0sxtt"]
+[ext_resource type="Resource" path="res://data/items/leather_jerkin.tres" id="14_3lu54"]
+[ext_resource type="Resource" path="res://data/items/woodland_hood.tres" id="15_poq3u"]
+[ext_resource type="Resource" path="res://data/items/green_cloak.tres" id="16_0v7ow"]
+[ext_resource type="Resource" path="res://data/items/pointed_hat.tres" id="17_gud2n"]
 
 [resource]
-script = ExtResource("1_dqvhs")
+script = ExtResource("1_gswve")
 id = &"haven_merchant"
 display_name = "Brannoc's Supplies"
 greeting = "Coin for steel, steel for coin. Bring me what the caves spit out."
-stock = Array[ExtResource("2_ynq8r")]([ExtResource("3_6gdxo"), ExtResource("4_frg84"), ExtResource("5_8n0fr"), ExtResource("6_c7p4e"), ExtResource("7_gswve"), ExtResource("8_gsddc"), ExtResource("9_a1a36"), ExtResource("10_fl3tj"), ExtResource("11_ngbba")])
+stock = Array[ExtResource("2_gsddc")]([ExtResource("3_a1a36"), ExtResource("4_fl3tj"), ExtResource("5_ngbba"), ExtResource("6_s0sxs"), ExtResource("7_ygsd2"), ExtResource("8_n052k"), ExtResource("9_gqqgy"), ExtResource("10_r0v5v"), ExtResource("11_tseor"), ExtResource("12_c0n8s"), ExtResource("13_0sxtt"), ExtResource("14_3lu54"), ExtResource("15_poq3u"), ExtResource("16_0v7ow"), ExtResource("17_gud2n")])

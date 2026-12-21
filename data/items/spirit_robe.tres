@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="1_2iu5d"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="2_wckoj"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="3_odsac"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gjhnd"]
+atlas = ExtResource("1_2iu5d")
+region = Rect2(192, 320, 16, 16)
+
+[sub_resource type="Resource" id="Resource_wnd53"]
+script = ExtResource("2_wckoj")
+stat = &"magic"
+flat = 1.0
+
+[resource]
+script = ExtResource("3_odsac")
+slot = 5
+modifiers = Array[ExtResource("2_wckoj")]([SubResource("Resource_wnd53")])
+look = &"spirit_robe"
+id = &"spirit_robe"
+display_name = "Spirit Robe"
+icon = SubResource("AtlasTexture_gjhnd")
+value = 5
+description = "Cool to the touch."

@@ -25,7 +25,11 @@ func sorted_for(class_data: ClassData) -> Array[RecipeData]:
 	return result
 
 
+## 0 your weapons, 1 armor (anyone wears it), 2 other items, 3 others' weapons.
 static func _group(recipe: RecipeData, class_data: ClassData) -> int:
-	if not recipe.output is EquipmentData:
+	var gear: EquipmentData = recipe.output as EquipmentData
+	if gear == null:
+		return 2
+	if gear.is_armor():
 		return 1
-	return 0 if class_data == null or class_data.can_use(recipe.output) else 2
+	return 0 if class_data == null or class_data.can_use(gear) else 3

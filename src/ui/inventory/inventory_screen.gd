@@ -12,15 +12,30 @@ const SLOT_SIZE: Vector2 = Vector2(20, 20)
 const GRID_ORIGIN: Vector2 = Vector2(150, 64)
 const GRID_COLUMNS: int = 14
 const GRID_PITCH: int = 22
-## Gear (weapon, off-hand, Echo) and bag slots share the top row.
+## Gear (six armor slots, then weapon, off-hand, Echo) and bag slots share the
+## top row.
 const EQUIP_ORIGIN: Vector2 = Vector2(150, 24)
-const BAGS_ORIGIN: Vector2 = Vector2(232, 24)
+const BAGS_ORIGIN: Vector2 = Vector2(364, 24)
 const DETAILS_RECT: Rect2 = Rect2(150, 156, 308, 88)
 const PICKUP_SCENE: PackedScene = preload("res://src/items/pickup/item_pickup.tscn")
 const EQUIP_SLOTS: Array[EquipmentData.Slot] = [
-	EquipmentData.Slot.WEAPON, EquipmentData.Slot.OFFHAND, EquipmentData.Slot.ECHO
+	EquipmentData.Slot.HEAD,
+	EquipmentData.Slot.SHOULDERS,
+	EquipmentData.Slot.CHEST,
+	EquipmentData.Slot.CLOAK,
+	EquipmentData.Slot.LEGS,
+	EquipmentData.Slot.FEET,
+	EquipmentData.Slot.WEAPON,
+	EquipmentData.Slot.OFFHAND,
+	EquipmentData.Slot.ECHO,
 ]
+## Faint letter in each empty gear slot.
+const EQUIP_HINTS: Array[String] = ["H", "S", "C", "K", "L", "F", "W", "O", "E"]
 const EQUIP_PITCH: int = 22
+## Extra space between the armor slots and the weapon slots.
+const EQUIP_GAP: int = 8
+## Where the character's look is shown, from the sheet's origin.
+const PREVIEW_OFFSET: Vector2 = Vector2(98, 24)
 const SORT_RECT: Rect2 = Rect2(410, 46, 48, 12)
 
 var _canvas: Control
@@ -101,8 +116,7 @@ func _build_buttons() -> void:
 		_bag_buttons.append(button)
 	for n: int in EQUIP_SLOTS.size():
 		var slot: EquipmentData.Slot = EQUIP_SLOTS[n]
-		var pos: Vector2 = PANEL_RECT.position + EQUIP_ORIGIN + Vector2(n * EQUIP_PITCH, 0)
-		var button: Button = _make_button(pos, empty)
+		var button: Button = _make_button(PANEL_RECT.position + _equip_pos(n), empty)
 		button.pressed.connect(_activate_equip.bind(slot))
 		button.focus_entered.connect(_on_focus.bind(-1, slot))
 		_equip_buttons[slot] = button
@@ -116,6 +130,12 @@ func _build_buttons() -> void:
 		_canvas, "Sort (O)", Rect2(PANEL_RECT.position + SORT_RECT.position, SORT_RECT.size)
 	)
 	_sort_button.pressed.connect(_sort)
+
+
+## Gear slot `n`'s position in the panel.
+func _equip_pos(n: int) -> Vector2:
+	var gap: int = EQUIP_GAP if n >= EquipmentData.ARMOR_SLOTS.size() else 0
+	return EQUIP_ORIGIN + Vector2(n * EQUIP_PITCH + gap, 0)
 
 
 func _make_button(pos: Vector2, style: StyleBox) -> Button:
@@ -276,6 +296,16 @@ func _draw_character(player: Player, at: Vector2) -> void:
 	var c: Control = _canvas
 	var character: Character = player.character
 	var stats: StatsComponent = player.stats
+	# The character as they look now (their gear), first idle frame at 2× detail.
+	var look: Texture2D = player.sprite.texture
+	if look != null:
+		var frame: Vector2 = Vector2(PuppetRenderer.W, PuppetRenderer.H)
+		c.draw_rect(
+			Rect2(at + PREVIEW_OFFSET - Vector2(2, 2), frame + Vector2(4, 4)), UiTheme.PANEL
+		)
+		c.draw_texture_rect_region(
+			look, Rect2(at + PREVIEW_OFFSET, frame), Rect2(Vector2.ZERO, frame)
+		)
 	UiTheme.draw_text(
 		c, at, "%s  Lv %d" % [character.class_data.display_name, character.level], UiTheme.ACCENT
 	)
@@ -331,10 +361,10 @@ func _draw_equipment(character: Character, o: Vector2) -> void:
 	UiTheme.draw_text(_canvas, o + EQUIP_ORIGIN + Vector2(0, -3), "Gear", UiTheme.TEXT_DIM)
 	for n: int in EQUIP_SLOTS.size():
 		var slot: EquipmentData.Slot = EQUIP_SLOTS[n]
-		var pos: Vector2 = o + EQUIP_ORIGIN + Vector2(n * EQUIP_PITCH, 0)
+		var pos: Vector2 = o + _equip_pos(n)
 		_draw_slot(pos, character.equipped(slot), _focused_equip == slot)
 		if character.equipped(slot) == null:
-			_draw_slot_hint(pos, ["W", "O", "E"][n])
+			_draw_slot_hint(pos, EQUIP_HINTS[n])
 
 
 func _draw_bag_slots(bags: BagSlots, o: Vector2) -> void:

@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="1_87we5"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="2_88u5q"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="3_bdhik"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2egir"]
+atlas = ExtResource("1_87we5")
+region = Rect2(240, 320, 16, 16)
+
+[resource]
+script = ExtResource("3_bdhik")
+slot = 6
+look = &"violet_scarf"
+id = &"violet_scarf"
+display_name = "Violet Scarf"
+icon = SubResource("AtlasTexture_2egir")
+value = 5
+description = "Long enough to trail."

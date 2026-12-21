@@ -70,6 +70,14 @@ weak spots, and ideas not yet done. Update it when you finish a feature (alongsi
     shape-built puppets at 2× detail. Mid-pass the user added: characters should be
     customizable and change look only through equipment, and the game should become an
     open world with instanced dungeons/raids on fixed maps (WoW style). Both are next.
+16. **Paperdoll + character creator** (2026-12-21): user choices (via questions): slots head,
+    shoulders, chest, cloak, legs, feet; creator options skin, hair style, hair color, eyes,
+    face; class starter outfits; build this before the open world. The player's sprite is
+    rendered at runtime by `PuppetRenderer.texture_for(appearance, looks)` (cache of 32
+    sheets, ~a frame to draw) and redrawn only when `Character.looks()` changes. Icons
+    are drawn by masking the look's own pixels on a default body (so hoods keep their face
+    hole); cloaks/scarves set `icon_alone`. Armor stats are tiny on purpose (looks first);
+    armor recipes sort after your own weapons at the forge.
 
 ## Design decisions and why
 - **Crafting** (`tools/content/craft_content.gd`):
@@ -132,7 +140,9 @@ the numbers to compare classes and catch regressions, not as absolute difficulty
 - Crafting, next steps: Alchemy (potions from herbs; the potion economy is tight), a
   "craft X" quest objective (`EventBus.item_crafted` exists), a mining/gathering skill
   (GDD), upgrading an item's affixes at the forge.
-- Armor/accessory equipment slots; item tooltips that compare with what's equipped.
+- Item tooltips that compare with what's equipped; armor with real stats/affixes as drops
+  (rare armor looks, recolors); a "transmog"-style look override; accessory slots.
+- Druid and smith prebaked looks are a bit uniformly brown.
 
 ## Parked on purpose
 - **Hardcore mode** (delete the save on death): taken off the roadmap for now (user

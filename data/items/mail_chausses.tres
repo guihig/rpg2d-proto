@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="1_4b178"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="2_1uhef"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="3_hew86"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tgqet"]
+atlas = ExtResource("1_4b178")
+region = Rect2(32, 336, 16, 16)
+
+[resource]
+script = ExtResource("3_hew86")
+slot = 7
+look = &"mail_chausses"
+id = &"mail_chausses"
+display_name = "Mail Chausses"
+icon = SubResource("AtlasTexture_tgqet")
+value = 5
+description = "Clink, clink."

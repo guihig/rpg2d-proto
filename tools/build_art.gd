@@ -12,8 +12,9 @@ extends SceneTree
 ##     outline: add a 1 px outline tinted from the color it touches (leave a 1 px
 ##     margin). over: keep the tile underneath. from + swap: copy another sprite,
 ##     swapping keys (a->b, c->d), e.g. a recolor or an animation frame.
-##   - heroes and townsfolk: shape-built "puppets" (tools/content/puppet_designs.gd)
-##     drawn with soft toy-like shading by tools/content/art_puppets.gd.
+##   - heroes and townsfolk: shape-built "puppets" (PuppetParts + GearLooks in
+##     src/entities/appearance/) drawn by PuppetRenderer; tools/content/art_puppets.gd
+##     lists the prebaked rows and paints the armor icons (atlas rows 20+).
 ## See docs/ART_PIPELINE.md for the style rules and the slot map.
 ##   godot --headless -s tools/build_art.gd
 ## Re-running OVERWRITES both PNGs. Edit the sources instead.
@@ -48,16 +49,19 @@ func _init() -> void:
 	for sprite: Dictionary in _sprites:
 		_draw_sprite(sprite)
 	_door_frames()
+	var puppets: RefCounted = ArtPuppets.new()
+	var icons: int = puppets.paint_icons(image)
 	var err: Error = image.save_png(ProjectSettings.globalize_path(OUT_PATH))
-	var heroes: Image = ArtPuppets.new(self).build()
+	var heroes: Image = puppets.build_sheet()
 	DirAccess.make_dir_recursive_absolute(HEROES_PATH.get_base_dir())
 	var hero_err: Error = heroes.save_png(ProjectSettings.globalize_path(HEROES_PATH))
 	print(
 		(
-			"Art: %d sprites, %d characters, %d errors, save %s / %s"
+			"Art: %d sprites, %d armor icons, %d characters, %d errors, save %s / %s"
 			% [
 				_sprites.size(),
-				heroes.get_height() / ArtPuppets.H,
+				icons,
+				heroes.get_height() / PuppetRenderer.H,
 				errors,
 				error_string(err),
 				error_string(hero_err)

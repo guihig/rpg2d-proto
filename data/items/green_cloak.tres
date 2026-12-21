@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="1_ygcrk"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="2_gs1rr"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="3_s0br6"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yc2l8"]
+atlas = ExtResource("1_ygcrk")
+region = Rect2(224, 320, 16, 16)
+
+[resource]
+script = ExtResource("3_s0br6")
+slot = 6
+look = &"green_cloak"
+id = &"green_cloak"
+display_name = "Green Cloak"
+icon = SubResource("AtlasTexture_yc2l8")
+value = 5
+description = "Blends with the brush."

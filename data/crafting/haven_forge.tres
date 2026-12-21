@@ -1,27 +1,30 @@
 [gd_resource type="Resource" script_class="RecipeBook" format=3]
 
-[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="1_6uvi1"]
-[ext_resource type="Resource" path="res://data/crafting/recipes/iron_sword.tres" id="2_dlct0"]
-[ext_resource type="Resource" path="res://data/crafting/recipes/round_shield.tres" id="3_5f6oy"]
-[ext_resource type="Resource" path="res://data/crafting/recipes/ash_spear.tres" id="4_sq00q"]
-[ext_resource type="Resource" path="res://data/crafting/recipes/twin_fang.tres" id="5_lugh2"]
-[ext_resource type="Resource" path="res://data/crafting/recipes/apprentice_staff.tres" id="6_yody8"]
-[ext_resource type="Resource" path="res://data/crafting/recipes/binders_rod.tres" id="7_ggvh5"]
-[ext_resource type="Resource" path="res://data/crafting/recipes/mossbound_totem.tres" id="8_r7fy5"]
-[ext_resource type="Resource" path="res://data/crafting/recipes/linen_pouch.tres" id="9_6c5nc"]
-[ext_resource type="Resource" path="res://data/crafting/recipes/travelers_satchel.tres" id="10_n47b3"]
-[ext_resource type="Resource" path="res://data/crafting/recipes/battle_axe.tres" id="11_2cft2"]
-[ext_resource type="Resource" path="res://data/crafting/recipes/war_pike.tres" id="12_pe78m"]
-[ext_resource type="Resource" path="res://data/crafting/recipes/nightglass_kris.tres" id="13_1liqw"]
-[ext_resource type="Resource" path="res://data/crafting/recipes/crystal_staff.tres" id="14_pk2os"]
-[ext_resource type="Resource" path="res://data/crafting/recipes/rod_of_many.tres" id="15_dw6je"]
-[ext_resource type="Resource" path="res://data/crafting/recipes/heartwood_totem.tres" id="16_hv602"]
-[ext_resource type="Resource" path="res://data/crafting/recipes/delvers_pack.tres" id="17_iynbp"]
-[ext_resource type="Script" path="res://src/items/crafting/recipe_book.gd" id="18_mag36"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="1_sq00q"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/iron_sword.tres" id="2_lugh2"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/round_shield.tres" id="3_yody8"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/ash_spear.tres" id="4_ggvh5"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/twin_fang.tres" id="5_r7fy5"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/apprentice_staff.tres" id="6_6c5nc"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/binders_rod.tres" id="7_n47b3"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/mossbound_totem.tres" id="8_2cft2"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/linen_pouch.tres" id="9_pe78m"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/travelers_satchel.tres" id="10_1liqw"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/battle_axe.tres" id="11_pk2os"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/war_pike.tres" id="12_dw6je"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/nightglass_kris.tres" id="13_hv602"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/crystal_staff.tres" id="14_iynbp"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/rod_of_many.tres" id="15_mag36"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/heartwood_totem.tres" id="16_u5mj8"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/delvers_pack.tres" id="17_dff5t"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/squire_helm.tres" id="18_7fdcq"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/iron_pauldrons.tres" id="19_ktopc"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/squire_mail.tres" id="20_lf3wv"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_book.gd" id="21_vsre5"]
 
 [resource]
-script = ExtResource("18_mag36")
+script = ExtResource("21_vsre5")
 id = &"haven_forge"
 display_name = "Tovin's Forge"
 greeting = "Bring me ore, silk and whatever the shades leave behind."
-recipes = Array[ExtResource("1_6uvi1")]([ExtResource("2_dlct0"), ExtResource("3_5f6oy"), ExtResource("4_sq00q"), ExtResource("5_lugh2"), ExtResource("6_yody8"), ExtResource("7_ggvh5"), ExtResource("8_r7fy5"), ExtResource("9_6c5nc"), ExtResource("10_n47b3"), ExtResource("11_2cft2"), ExtResource("12_pe78m"), ExtResource("13_1liqw"), ExtResource("14_pk2os"), ExtResource("15_dw6je"), ExtResource("16_hv602"), ExtResource("17_iynbp")])
+recipes = Array[ExtResource("1_sq00q")]([ExtResource("2_lugh2"), ExtResource("3_yody8"), ExtResource("4_ggvh5"), ExtResource("5_r7fy5"), ExtResource("6_6c5nc"), ExtResource("7_n47b3"), ExtResource("8_2cft2"), ExtResource("9_pe78m"), ExtResource("10_1liqw"), ExtResource("11_pk2os"), ExtResource("12_dw6je"), ExtResource("13_hv602"), ExtResource("14_iynbp"), ExtResource("15_mag36"), ExtResource("16_u5mj8"), ExtResource("17_dff5t"), ExtResource("18_7fdcq"), ExtResource("19_ktopc"), ExtResource("20_lf3wv")])

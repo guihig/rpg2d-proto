@@ -31,6 +31,7 @@ var mana: float = 0.0
 var abilities: ClassAbilities
 ## Plays idle/walk frames when the class has a hero sheet row (else null).
 var animator: FrameAnimator
+var _look_key: String = ""
 var _dodge_cooldown_left: float = 0.0
 var _echo_cooldown_left: float = 0.0
 var _guard_left: float = 0.0
@@ -133,10 +134,6 @@ func is_ranged() -> bool:
 
 func _apply_class() -> void:
 	var class_data: ClassData = character.class_data
-	if class_data.sheet_row >= 0:
-		_use_hero_sheet(class_data.sheet_row)
-	elif class_data.sprite != null:
-		sprite.texture = class_data.sprite
 	for hitbox: Hitbox in [slash_hitbox, spin_hitbox]:
 		hitbox.attack_stat = class_data.attack_stat
 		hitbox.skill = class_data.main_skill
@@ -146,17 +143,22 @@ func _apply_class() -> void:
 	refresh_stats()
 
 
-## 16×24 animated sprite: feet stay where the 16×16 sprite's feet were.
-func _use_hero_sheet(row: int) -> void:
-	FrameAnimator.use_hero_sheet(sprite, row)
+## The character's own look: their Appearance wearing their armor, drawn by
+## PuppetRenderer (cached), redrawn only when the look changes.
+func _refresh_look() -> void:
+	var looks: Array[StringName] = character.looks()
+	var key: String = character.appearance.key() + "|" + ",".join(looks)
+	if key == _look_key:
+		return
+	_look_key = key
+	FrameAnimator.use_sheet(sprite, PuppetRenderer.texture_for(character.appearance, looks), 1)
 	sprite.offset = Vector2(0, -8)  # in sheet pixels (×0.5 on screen)
 	if animator == null:
 		animator = FrameAnimator.new()
 		animator.name = "Animator"
 		animator.sprite = sprite
 		add_child(animator)
-	animator.row_offset = row * FrameAnimator.HERO_FRAMES
-	animator.play_idle()
+		animator.play_idle()
 
 
 ## Re-applies level, gear and skill bonuses to the StatsComponent.
@@ -166,6 +168,7 @@ func refresh_stats() -> void:
 	var weapon: ItemStack = character.equipped(EquipmentData.Slot.WEAPON)
 	weapon_sprite.texture = weapon.item.icon if weapon != null else null
 	mana = minf(mana, max_mana())
+	_refresh_look()
 
 
 func max_mana() -> int:

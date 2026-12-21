@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="1_n7d71"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="2_8u2d5"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="3_3icup"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2vnfp"]
+atlas = ExtResource("1_n7d71")
+region = Rect2(176, 320, 16, 16)
+
+[sub_resource type="Resource" id="Resource_b5gvu"]
+script = ExtResource("2_8u2d5")
+stat = &"defense"
+flat = 1.0
+
+[resource]
+script = ExtResource("3_3icup")
+slot = 5
+modifiers = Array[ExtResource("2_8u2d5")]([SubResource("Resource_b5gvu")])
+look = &"shadow_leathers"
+id = &"shadow_leathers"
+display_name = "Shadow Leathers"
+icon = SubResource("AtlasTexture_2vnfp")
+value = 5
+description = "Soft-soled, dark-dyed."

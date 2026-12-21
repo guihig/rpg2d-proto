@@ -10,9 +10,12 @@ enum AttackStyle { MELEE, RANGED }
 @export_multiline var description: String
 ## Portrait: the first frame of the character (title screen, menus).
 @export var sprite: Texture2D
-## Row in the hero sheet (assets/sprites/characters.png) with this class's
-## idle and walk frames; -1 = just show `sprite`.
+## Row in the prebaked hero sheet (assets/sprites/characters.png): the class
+## portrait with its default look and starter outfit.
 @export var sheet_row: int = -1
+## A new character's starting body (Appearance.to_dict()); the creator starts
+## from it. The look itself comes from the armor worn.
+@export var default_appearance: Dictionary = {}
 @export var base_stats: StatBlock
 ## Added once per level above 1.
 @export var growth: StatBlock
@@ -57,6 +60,8 @@ func can_use(item: ItemData) -> bool:
 	if item is EchoData:
 		return true
 	var equipment: EquipmentData = item as EquipmentData
+	if equipment != null and equipment.is_armor():
+		return true  # any class wears any armor; it changes the look
 	return equipment != null and equipment.weapon_type in allowed_weapon_types
 
 

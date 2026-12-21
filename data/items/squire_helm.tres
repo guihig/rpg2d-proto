@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="1_w6xq5"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="2_4o8e1"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="3_cvqyc"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0qgv4"]
+atlas = ExtResource("1_w6xq5")
+region = Rect2(0, 320, 16, 16)
+
+[resource]
+script = ExtResource("3_cvqyc")
+slot = 3
+look = &"squire_helm"
+id = &"squire_helm"
+display_name = "Squire's Helm"
+icon = SubResource("AtlasTexture_0qgv4")
+value = 5
+description = "Dented, plumed, honest."

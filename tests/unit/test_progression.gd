@@ -88,7 +88,8 @@ func test_equipment_modifiers_apply() -> void:
 	var stats: StatsComponent = autofree(StatsComponent.new())
 	stats.set_base(character.stat_block())
 	stats.replace_modifiers([Character.SOURCE_EQUIPMENT], character.modifiers())
-	assert_eq(stats.get_stat(&"defense"), float(WARRIOR.base_stats.defense + 4))
+	# Shield +4, starter Squire's Mail +1.
+	assert_eq(stats.get_stat(&"defense"), float(WARRIOR.base_stats.defense + 4 + 1))
 	assert_eq(stats.get_stat(&"attack"), float(WARRIOR.base_stats.attack + 1), "training sword")
 
 

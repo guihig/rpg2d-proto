@@ -49,7 +49,8 @@ Read these before working on a feature:
 src/autoload/      EventBus, GameState, SaveManager, SceneRouter, Fx
 src/core/          components (Health, Hitbox, Hurtbox, Stats, Velocity, Knockback,
                    FrameAnimator…), StateMachine, interaction (Interactable)
-src/entities/      player (+ states, ClassAbilities), enemies (+ states, boss/), minions, npcs
+src/entities/      player (+ states, ClassAbilities), enemies (+ states, boss/), minions, npcs,
+                   appearance/ (Appearance, GearLooks, PuppetParts, PuppetRenderer)
 src/combat/        DamageInfo/DamageCalc, projectiles (pooled), BulletPattern + PatternEmitter
 src/items/         ItemData/EquipmentData/LootTable classes, Inventory, ItemDB, bags/, echoes/,
                    pickups, shop, crafting/ (RecipeData, RecipeBook)
@@ -147,7 +148,8 @@ Milestones 0–2 are done. Milestone 3 (vertical slice) is mostly done:
   Smithing skill.
 - **Art:** an original style (dark caves, warm earth, chibi heroes, soft tinted outlines);
   blended dual-grid terrain, chibi "puppet" heroes drawn at 2× detail (idle/walk/attack), animated doors, torches,
-  waystones and enemies (`FrameAnimator`); dark caves lit by torches, a player lantern and
+  waystones and enemies (`FrameAnimator`); paperdoll looks (body from a character creator +
+  six armor slots that change how you look); dark caves lit by torches, a player lantern and
   glowing wisps (`src/world/lighting/`: `CaveLighting`, `FlickerLight`; anything you must
   read in the dark calls `CaveLighting.unshaded`); bosses drawn at native size.
 
@@ -165,7 +167,12 @@ Key hooks:
   `tools/content/craft_content.gd`.
 - **Data:** `Character` (src/progression/) is pure data and is what gets saved; `Player`
   applies it (`refresh_stats`). Items are found by id through `ItemDB`.
+- **Looks:** `src/entities/appearance/`: `Appearance` (body from the creator, saved in
+  `Character.appearance`) + `GearLooks` (one look per armor item, `EquipmentData.look`) →
+  `PuppetParts` → `PuppetRenderer` draws the player's sheet at runtime. New armor: a look in
+  `GearLooks` + an entry in `tools/content/armor_content.gd`, then rebuild art + content.
 
 Next (from the roadmap):
-- Audio pass; art follow-ups: attack frames, pixel font.
+- Open world: overworld zones + instanced dungeons/raids on fixed maps (planned next).
+- Audio pass; art follow-ups: pixel font.
 - The other two talent branches per class; skill keys 1–3.

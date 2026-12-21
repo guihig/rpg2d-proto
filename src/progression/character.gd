@@ -51,6 +51,8 @@ var talents: TalentBook
 ## Story/progress switches (e.g. &"reached_hollow"). Saved.
 var flags: Dictionary[StringName, bool] = {}
 var equipment: Dictionary[EquipmentData.Slot, ItemStack] = {}
+## The body chosen at creation (skin, hair, eyes, face). Saved.
+var appearance: Appearance = Appearance.new()
 
 
 func _init(p_class: ClassData = null) -> void:
@@ -62,9 +64,14 @@ func _init(p_class: ClassData = null) -> void:
 		skill_xp[skill] = 0
 
 
-## New character with the class's starting items equipped (or in the bag).
-static func create(p_class: ClassData) -> Character:
+## New character with the class's starting items equipped (or in the bag),
+## looking like `body` (default: the class's default appearance).
+static func create(p_class: ClassData, body: Appearance = null) -> Character:
 	var character: Character = Character.new(p_class)
+	if body != null:
+		character.appearance = body.duplicate_look()
+	elif p_class != null:
+		character.appearance = Appearance.from_dict(p_class.default_appearance)
 	for item: ItemData in p_class.starting_items:
 		var stack: ItemStack = ItemStack.new(item, 1)
 		var equipment_item: EquipmentData = item as EquipmentData
@@ -237,6 +244,16 @@ func equipped(slot: EquipmentData.Slot) -> ItemStack:
 	return equipment.get(slot)
 
 
+## GearLooks ids of the armor worn, in slot order (what the character looks like).
+func looks() -> Array[StringName]:
+	var out: Array[StringName] = []
+	for slot: EquipmentData.Slot in EquipmentData.ARMOR_SLOTS:
+		var stack: ItemStack = equipment.get(slot)
+		if stack != null and (stack.item as EquipmentData).look != &"":
+			out.append((stack.item as EquipmentData).look)
+	return out
+
+
 func can_equip(stack: ItemStack) -> bool:
 	return stack != null and class_data.can_use(stack.item)
 
@@ -281,6 +298,7 @@ func to_dict() -> Dictionary:
 		"xp": xp,
 		"skills": skills,
 		"equipment": gear,
+		"appearance": appearance.to_dict(),
 		"inventory": inventory.to_array(),
 		"bags": bags.to_array(),
 		"stash": stash.to_array(),
@@ -303,6 +321,10 @@ static func from_dict(d: Dictionary, class_lookup: Callable) -> Character:
 	var skills: Dictionary = d.get("skills", {})
 	for skill: StringName in SKILLS:
 		character.skill_xp[skill] = maxi(0, int(skills.get(String(skill), 0)))
+	if d.has("appearance"):
+		character.appearance = Appearance.from_dict(d.appearance)
+	else:
+		character.appearance = Appearance.from_dict(p_class.default_appearance)
 	var gear: Dictionary = d.get("equipment", {})
 	for slot_name: String in gear:
 		if not EquipmentData.Slot.has(slot_name):

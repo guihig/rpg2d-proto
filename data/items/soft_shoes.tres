@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="1_k0wuu"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="2_mpscf"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="3_idwhc"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ad77w"]
+atlas = ExtResource("1_k0wuu")
+region = Rect2(64, 336, 16, 16)
+
+[resource]
+script = ExtResource("3_idwhc")
+slot = 8
+look = &"soft_shoes"
+id = &"soft_shoes"
+display_name = "Soft Shoes"
+icon = SubResource("AtlasTexture_ad77w")
+value = 5
+description = "Made for tiptoeing."

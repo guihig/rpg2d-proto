@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="1_4iewi"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="2_hskoy"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="3_j8auv"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dooph"]
+atlas = ExtResource("1_4iewi")
+region = Rect2(16, 320, 16, 16)
+
+[resource]
+script = ExtResource("3_j8auv")
+slot = 3
+look = &"woodland_hood"
+id = &"woodland_hood"
+display_name = "Woodland Hood"
+icon = SubResource("AtlasTexture_dooph")
+value = 5
+description = "Smells of pine and rain."

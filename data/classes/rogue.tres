@@ -1,20 +1,25 @@
 [gd_resource type="Resource" script_class="ClassData" format=3]
 
-[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="1_5ea5m"]
-[ext_resource type="Script" path="res://src/progression/class_data.gd" id="2_deoox"]
-[ext_resource type="Texture2D" path="res://assets/sprites/characters.png" id="3_v7efc"]
-[ext_resource type="Script" path="res://src/items/item_data.gd" id="4_ypi2k"]
-[ext_resource type="Resource" path="res://data/items/rusty_dagger.tres" id="5_4qwqn"]
-[ext_resource type="Resource" path="res://data/items/health_potion.tres" id="6_5m8ep"]
-[ext_resource type="Script" path="res://src/progression/talents/talent_data.gd" id="7_pehxp"]
-[ext_resource type="Resource" path="res://data/talents/rogue_keen_edge.tres" id="8_g0b3c"]
-[ext_resource type="Resource" path="res://data/talents/rogue_quickness.tres" id="9_3pdey"]
-[ext_resource type="Resource" path="res://data/talents/rogue_shadow_dance.tres" id="10_oe6dt"]
-[ext_resource type="Resource" path="res://data/talents/rogue_lethality.tres" id="11_ikqum"]
-[ext_resource type="Resource" path="res://data/talents/rogue_flurry.tres" id="12_0emij"]
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="1_5m8ep"]
+[ext_resource type="Script" path="res://src/progression/class_data.gd" id="2_pehxp"]
+[ext_resource type="Texture2D" path="res://assets/sprites/characters.png" id="3_g0b3c"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="4_3pdey"]
+[ext_resource type="Resource" path="res://data/items/shadow_hood.tres" id="5_oe6dt"]
+[ext_resource type="Resource" path="res://data/items/shadow_leathers.tres" id="6_ikqum"]
+[ext_resource type="Resource" path="res://data/items/violet_scarf.tres" id="7_0emij"]
+[ext_resource type="Resource" path="res://data/items/dark_trousers.tres" id="8_cd0hf"]
+[ext_resource type="Resource" path="res://data/items/soft_shoes.tres" id="9_0he5m"]
+[ext_resource type="Resource" path="res://data/items/rusty_dagger.tres" id="10_pcq5u"]
+[ext_resource type="Resource" path="res://data/items/health_potion.tres" id="11_8a7xo"]
+[ext_resource type="Script" path="res://src/progression/talents/talent_data.gd" id="12_uoua5"]
+[ext_resource type="Resource" path="res://data/talents/rogue_keen_edge.tres" id="13_sk7uj"]
+[ext_resource type="Resource" path="res://data/talents/rogue_quickness.tres" id="14_wxxqm"]
+[ext_resource type="Resource" path="res://data/talents/rogue_shadow_dance.tres" id="15_otxit"]
+[ext_resource type="Resource" path="res://data/talents/rogue_lethality.tres" id="16_rdxgb"]
+[ext_resource type="Resource" path="res://data/talents/rogue_flurry.tres" id="17_b82gf"]
 
-[sub_resource type="Resource" id="Resource_cd0hf"]
-script = ExtResource("1_5ea5m")
+[sub_resource type="Resource" id="Resource_25oyl"]
+script = ExtResource("1_5m8ep")
 max_hp = 26
 max_mp = 6
 attack = 3
@@ -23,29 +28,36 @@ move_speed = 108.0
 crit_chance = 0.2
 crit_multiplier = 2.0
 
-[sub_resource type="Resource" id="Resource_0he5m"]
-script = ExtResource("1_5ea5m")
+[sub_resource type="Resource" id="Resource_ivf2v"]
+script = ExtResource("1_5m8ep")
 max_hp = 3
 move_speed = 0.0
 crit_chance = 0.0
 crit_multiplier = 0.0
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_pcq5u"]
-atlas = ExtResource("3_v7efc")
+[sub_resource type="AtlasTexture" id="AtlasTexture_4xnjy"]
+atlas = ExtResource("3_g0b3c")
 region = Rect2(0, 144, 32, 48)
 
 [resource]
-script = ExtResource("2_deoox")
+script = ExtResource("2_pehxp")
 id = &"rogue"
 display_name = "Rogue"
 description = "Quick stabs, deadly crits. Hold attack to shadowstep through foes."
-sprite = SubResource("AtlasTexture_pcq5u")
+sprite = SubResource("AtlasTexture_4xnjy")
 sheet_row = 3
-base_stats = SubResource("Resource_cd0hf")
-growth = SubResource("Resource_0he5m")
+default_appearance = {
+"eyes": 4,
+"face": 0,
+"hair_color": 1,
+"hair_style": 0,
+"skin": 1
+}
+base_stats = SubResource("Resource_25oyl")
+growth = SubResource("Resource_ivf2v")
 allowed_weapon_types = Array[StringName]([&"dagger"])
 charged_action = &"shadowstep"
 attack_speed = 1.4
-starting_items = Array[ExtResource("4_ypi2k")]([ExtResource("5_4qwqn"), ExtResource("6_5m8ep")])
-talents = Array[ExtResource("7_pehxp")]([ExtResource("8_g0b3c"), ExtResource("9_3pdey"), ExtResource("10_oe6dt"), ExtResource("11_ikqum"), ExtResource("12_0emij")])
+starting_items = Array[ExtResource("4_3pdey")]([ExtResource("5_oe6dt"), ExtResource("6_ikqum"), ExtResource("7_0emij"), ExtResource("8_cd0hf"), ExtResource("9_0he5m"), ExtResource("10_pcq5u"), ExtResource("11_8a7xo")])
+talents = Array[ExtResource("12_uoua5")]([ExtResource("13_sk7uj"), ExtResource("14_wxxqm"), ExtResource("15_otxit"), ExtResource("16_rdxgb"), ExtResource("17_b82gf")])
 talent_branch_name = "Assassin"

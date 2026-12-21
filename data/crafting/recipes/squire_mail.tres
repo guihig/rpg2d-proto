@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_dhn2l"]
+[ext_resource type="Resource" path="res://data/items/iron_ore.tres" id="2_wrmku"]
+[ext_resource type="Resource" path="res://data/items/spider_silk.tres" id="3_2cdut"]
+[ext_resource type="Resource" path="res://data/items/squire_mail.tres" id="4_blh3k"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="5_sx7pk"]
+
+[sub_resource type="Resource" id="Resource_cl4rj"]
+script = ExtResource("1_dhn2l")
+item = ExtResource("2_wrmku")
+count = 5
+
+[sub_resource type="Resource" id="Resource_fn8hu"]
+script = ExtResource("1_dhn2l")
+item = ExtResource("3_2cdut")
+count = 2
+
+[resource]
+script = ExtResource("5_sx7pk")
+id = &"squire_mail"
+output = ExtResource("4_blh3k")
+ingredients = Array[ExtResource("1_dhn2l")]([SubResource("Resource_cl4rj"), SubResource("Resource_fn8hu")])
+gold_cost = 15
+skill_level = 2
+xp = 50

@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="1_oa2oc"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="2_x7qjv"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="3_a7uq2"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yrvl2"]
+atlas = ExtResource("1_oa2oc")
+region = Rect2(32, 320, 16, 16)
+
+[resource]
+script = ExtResource("3_a7uq2")
+slot = 3
+look = &"pointed_hat"
+id = &"pointed_hat"
+display_name = "Pointed Hat"
+icon = SubResource("AtlasTexture_yrvl2")
+value = 5
+description = "Taller than it needs to be."

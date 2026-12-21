@@ -190,7 +190,7 @@ func _rogue(items: Dictionary) -> void:
 	rogue.charged_action = &"shadowstep"
 	rogue.attack_speed = 1.4
 	rogue.allowed_weapon_types = [&"dagger"]
-	rogue.starting_items = [items[&"rusty_dagger"], items[&"health_potion"]]
+	rogue.starting_items.append_array([items[&"rusty_dagger"], items[&"health_potion"]])
 	rogue.talent_branch_name = "Assassin"
 	rogue.talents = _talents.rogue_talents()
 	_builder._save(rogue, "res://data/classes/rogue.tres")
@@ -241,7 +241,7 @@ func _summoner(items: Dictionary) -> void:
 	summoner.max_minions = 2
 	summoner.minion_lifetime = 15.0
 	summoner.allowed_weapon_types = [&"rod", &"wand"]
-	summoner.starting_items = [items[&"bone_rod"], items[&"health_potion"]]
+	summoner.starting_items.append_array([items[&"bone_rod"], items[&"health_potion"]])
 	summoner.talent_branch_name = "Conjurer"
 	summoner.talents = _talents.summoner_talents()
 	_builder._save(summoner, "res://data/classes/summoner.tres")
@@ -315,7 +315,7 @@ func _druid(items: Dictionary) -> void:
 	druid.charged_mana_cost = 6
 	druid.bloom_heal = 5
 	druid.allowed_weapon_types = [&"totem", &"staff"]
-	druid.starting_items = [items[&"sapling_totem"], items[&"health_potion"]]
+	druid.starting_items.append_array([items[&"sapling_totem"], items[&"health_potion"]])
 	druid.talent_branch_name = "Grove"
 	druid.talents = _talents.druid_talents()
 	_builder._save(druid, "res://data/classes/druid.tres")

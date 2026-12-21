@@ -1,22 +1,27 @@
 [gd_resource type="Resource" script_class="ClassData" format=3]
 
-[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="1_3hcux"]
-[ext_resource type="Resource" path="res://data/patterns/ranger_shot.tres" id="2_doyp5"]
-[ext_resource type="Resource" path="res://data/patterns/ranger_volley.tres" id="3_i4360"]
-[ext_resource type="Script" path="res://src/progression/class_data.gd" id="4_wxfjo"]
-[ext_resource type="Texture2D" path="res://assets/sprites/characters.png" id="5_i6qni"]
-[ext_resource type="Script" path="res://src/items/item_data.gd" id="6_viavt"]
-[ext_resource type="Resource" path="res://data/items/hunting_spear.tres" id="7_ml2om"]
-[ext_resource type="Resource" path="res://data/items/health_potion.tres" id="8_k0t3w"]
-[ext_resource type="Script" path="res://src/progression/talents/talent_data.gd" id="9_6sech"]
-[ext_resource type="Resource" path="res://data/talents/ranger_keen_eye.tres" id="10_v4pus"]
-[ext_resource type="Resource" path="res://data/talents/ranger_fleet_foot.tres" id="11_m4amc"]
-[ext_resource type="Resource" path="res://data/talents/ranger_split_shot.tres" id="12_dtvib"]
-[ext_resource type="Resource" path="res://data/talents/ranger_deadly_aim.tres" id="13_u0ij7"]
-[ext_resource type="Resource" path="res://data/talents/ranger_volley_master.tres" id="14_rhu4a"]
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="1_viavt"]
+[ext_resource type="Resource" path="res://data/patterns/ranger_shot.tres" id="2_ml2om"]
+[ext_resource type="Resource" path="res://data/patterns/ranger_volley.tres" id="3_k0t3w"]
+[ext_resource type="Script" path="res://src/progression/class_data.gd" id="4_6sech"]
+[ext_resource type="Texture2D" path="res://assets/sprites/characters.png" id="5_v4pus"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="6_m4amc"]
+[ext_resource type="Resource" path="res://data/items/woodland_hood.tres" id="7_dtvib"]
+[ext_resource type="Resource" path="res://data/items/leather_jerkin.tres" id="8_u0ij7"]
+[ext_resource type="Resource" path="res://data/items/green_cloak.tres" id="9_rhu4a"]
+[ext_resource type="Resource" path="res://data/items/travel_trousers.tres" id="10_3720j"]
+[ext_resource type="Resource" path="res://data/items/leather_boots.tres" id="11_fe2od"]
+[ext_resource type="Resource" path="res://data/items/hunting_spear.tres" id="12_xq6by"]
+[ext_resource type="Resource" path="res://data/items/health_potion.tres" id="13_yimvv"]
+[ext_resource type="Script" path="res://src/progression/talents/talent_data.gd" id="14_htsvr"]
+[ext_resource type="Resource" path="res://data/talents/ranger_keen_eye.tres" id="15_ls5ky"]
+[ext_resource type="Resource" path="res://data/talents/ranger_fleet_foot.tres" id="16_3dk0j"]
+[ext_resource type="Resource" path="res://data/talents/ranger_split_shot.tres" id="17_30c1r"]
+[ext_resource type="Resource" path="res://data/talents/ranger_deadly_aim.tres" id="18_1lewc"]
+[ext_resource type="Resource" path="res://data/talents/ranger_volley_master.tres" id="19_p75ma"]
 
-[sub_resource type="Resource" id="Resource_3720j"]
-script = ExtResource("1_3hcux")
+[sub_resource type="Resource" id="Resource_egeo7"]
+script = ExtResource("1_viavt")
 max_hp = 26
 max_mp = 8
 attack = 3
@@ -25,31 +30,38 @@ move_speed = 104.0
 crit_chance = 0.12
 crit_multiplier = 2.0
 
-[sub_resource type="Resource" id="Resource_fe2od"]
-script = ExtResource("1_3hcux")
+[sub_resource type="Resource" id="Resource_p13gv"]
+script = ExtResource("1_viavt")
 max_hp = 3
 move_speed = 0.0
 crit_chance = 0.0
 crit_multiplier = 0.0
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_xq6by"]
-atlas = ExtResource("5_i6qni")
+[sub_resource type="AtlasTexture" id="AtlasTexture_q58u5"]
+atlas = ExtResource("5_v4pus")
 region = Rect2(0, 48, 32, 48)
 
 [resource]
-script = ExtResource("4_wxfjo")
+script = ExtResource("4_6sech")
 id = &"ranger"
 display_name = "Ranger"
 description = "Fast and fragile, fights from range. Hold attack for a piercing volley."
-sprite = SubResource("AtlasTexture_xq6by")
+sprite = SubResource("AtlasTexture_q58u5")
 sheet_row = 1
-base_stats = SubResource("Resource_3720j")
-growth = SubResource("Resource_fe2od")
+default_appearance = {
+"eyes": 2,
+"face": 1,
+"hair_color": 3,
+"hair_style": 4,
+"skin": 0
+}
+base_stats = SubResource("Resource_egeo7")
+growth = SubResource("Resource_p13gv")
 attack_style = 1
 main_skill = &"ranged"
-basic_pattern = ExtResource("2_doyp5")
-charged_pattern = ExtResource("3_i4360")
+basic_pattern = ExtResource("2_ml2om")
+charged_pattern = ExtResource("3_k0t3w")
 allowed_weapon_types = Array[StringName]([&"spear", &"dagger"])
-starting_items = Array[ExtResource("6_viavt")]([ExtResource("7_ml2om"), ExtResource("8_k0t3w")])
-talents = Array[ExtResource("9_6sech")]([ExtResource("10_v4pus"), ExtResource("11_m4amc"), ExtResource("12_dtvib"), ExtResource("13_u0ij7"), ExtResource("14_rhu4a")])
+starting_items = Array[ExtResource("6_m4amc")]([ExtResource("7_dtvib"), ExtResource("8_u0ij7"), ExtResource("9_rhu4a"), ExtResource("10_3720j"), ExtResource("11_fe2od"), ExtResource("12_xq6by"), ExtResource("13_yimvv")])
+talents = Array[ExtResource("14_htsvr")]([ExtResource("15_ls5ky"), ExtResource("16_3dk0j"), ExtResource("17_30c1r"), ExtResource("18_1lewc"), ExtResource("19_p75ma")])
 talent_branch_name = "Marksman"
