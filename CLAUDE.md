@@ -1,86 +1,176 @@
 # rpg2d (working title)
 
-Single-player, top-down 2D **action RPG** built with **Godot 4 (GDScript)**.
-Original game. Its feel is inspired by Shining Soul II (GBA), Realm of the Mad God,
-World of Warcraft and RuneScape. **No names, characters, art, music or levels from those
-games**: borrow mechanics and feel, never content.
+Single-player **2D action RPG** built with **Godot 4 (GDScript)**, with two modes:
+- **Top-down** (the main game): town hub, generated dungeons, a boss.
+- **Side-view prototype**: a platformer that reuses the same characters and RPG systems.
+
+Original game. The feel is inspired by Shining Soul II (GBA), Realm of the Mad God, World of
+Warcraft and RuneScape (top-down), and by Hollow Knight / Vagante (side view). **No names,
+characters, art, music or levels from those games**: borrow mechanics and feel, never content.
+Never recreate a specific existing game.
 
 Read these before working on a feature:
+- `docs/DEV_NOTES.md`: **start here.** History, design reasons, balance numbers, known issues,
+  next ideas, and how the user likes to work. It is the hand-off from earlier sessions.
+- `docs/ROADMAP.md`: milestones and what is done
 - `docs/GDD.md`: game design (pillars, loop, classes, combat, loot, scope)
 - `docs/ARCHITECTURE.md`: code structure, patterns, data model
 - `docs/ART_PIPELINE.md`: pixel-art specs and asset rules
-- `docs/ROADMAP.md`: milestones and current status
 - `docs/RESEARCH.md`: research notes and sources behind these decisions
+
+## Working with the user
+- Build features end to end: code → tests → lint → bot run or recording → docs (ROADMAP,
+  this file, DEV_NOTES) → **commit when the feature lands** (the user approves commits as
+  features land; never push). Use the attribution lines the session gives you.
+- Then report briefly: what changed, how to try it, balance numbers, anything that's still
+  weak. Send a short gameplay video or screenshots when the change is visible (record with
+  the bots; see Commands).
+- Say honestly when something doesn't work or a number was wrong earlier.
+- Refer to the user as they/them.
 
 ## Core decisions (change only on purpose, and update the docs when you do)
 - Engine: Godot 4.7 (pinned by `flake.lock`), GDScript with **static typing everywhere**.
-- Resolution: 480×270 internal viewport, integer-scaled (×4 = 1080p). Stretch mode `canvas_items`, aspect `keep`, nearest filtering.
-- Tile grid: **16×16**. Characters are 16×24 or 24×24.
-- Architecture: composition first (component nodes), with a finite state machine per actor, an EventBus autoload for cross-system signals, and Godot custom `Resource`s for all game data.
-- Data-driven: classes, items, enemies, skills and loot tables are `.tres` files in `data/`. Gameplay code never hard-codes stats.
-- Tests: GUT (`addons/gut`) for pure logic such as stats, damage, loot rolls and leveling.
+- Resolution: 480×270 internal viewport, integer-scaled. Stretch mode `canvas_items`, aspect
+  `keep`, nearest filtering.
+- Tile grid: **16×16**. Placeholder art is the Kenney Tiny Dungeon atlas
+  (`assets/tilesets/kenney_tiny_dungeon.png`, 12×11 tiles, CC0).
+- Architecture: composition first (component nodes), a finite state machine per actor, an
+  EventBus autoload for cross-system signals, and custom `Resource`s for all game data.
+- Data-driven: classes, items, enemies, bosses, patterns and loot tables are `.tres` files in
+  `data/`. Gameplay code never hard-codes stats.
+- Tests: GUT (`addons/gut`): unit tests for pure logic, integration tests that instance scenes.
 
 ## Layout
 ```
-src/autoload/      EventBus, GameState, SaveManager (registered as autoloads)
-src/core/          reusable components (Health, Hitbox, Hurtbox, Stats…) and the StateMachine
-src/entities/      player, enemies, npcs: scenes plus scripts, each scene next to its script
-src/combat/        damage calc, projectiles, bullet patterns, status effects
-src/items/         ItemData / EquipmentData / LootTable resource *classes* (scripts)
-src/skills/        SkillData resources and skill runtime
-src/world/         hub town and dungeon scenes, spawners, transitions
-src/ui/            HUD, menus, inventory
-src/sideview/      side-view prototype mode: SidePlayer + states, ground enemy states, levels
-data/              .tres *instances* (the actual content)
-assets/            exported art/audio; assets/_source holds .aseprite/.wav sources
-tests/             GUT tests
-tools/             editor scripts and import helpers
+src/autoload/      EventBus, GameState, SaveManager, SceneRouter, Fx
+src/core/          components (Health, Hitbox, Hurtbox, Stats, Velocity, Knockback…), StateMachine,
+                   interaction (Interactable)
+src/entities/      player (+ states, ClassAbilities), enemies (+ states, boss/), minions, npcs
+src/combat/        DamageInfo/DamageCalc, projectiles (pooled), BulletPattern + PatternEmitter
+src/items/         ItemData/EquipmentData/LootTable classes, Inventory, ItemDB, bags/, echoes/,
+                   pickups, shop
+src/progression/   ClassData, Character (saved data), XpCurve, talents/ (TalentData, TalentBook)
+src/quests/        QuestData, QuestLog
+src/world/         Level base, hub, generated dungeons, TravelGate, test room
+src/ui/            HUD, title, inventory, stash, shop, talents, dialogue, menus, UiTheme
+src/sideview/      side-view mode: player/ (SidePlayer + states), enemies/ (walker, Matron boss),
+                   levels/ (SideLevel, shrines, spikes, generated levels)
+data/              .tres instances (the actual content)
+tools/             generators (content, maps, levels, input map) and the autoplay bots
+tools/content/     content builders + side-view ASCII level layouts (<id>.txt)
+tests/unit|integration/   GUT tests
 ```
 
 ## Conventions
-- Files and folders use snake_case. Classes use PascalCase via `class_name`. Signals are past tense (`died`, `item_picked_up`).
-- One scene = one responsibility. Parents call children directly; children talk upward only through signals ("call down, signal up").
-- Use EventBus only for events that cross systems (e.g. `enemy_killed` → quests, XP, achievements). Don't route local wiring through it.
-- No `get_node("../../..")`. Use `@export` references or `%UniqueName`.
-- Use `const` and preloads for scenes and resources, and avoid string paths scattered through the code.
-- Keep pure logic (damage formula, loot roll, XP curve) in static funcs or RefCounted classes so GUT can test them without scenes.
-- Seed RNG through one place (`GameState.rng`) so loot and runs are reproducible in tests. Cosmetic randomness (shake, text jitter) uses `randf()` so it never shifts gameplay rolls.
-- Timers/cooldowns count **game time** (`delta` in `_physics_process`), never `Time.get_ticks_msec()`: wall-clock breaks under hitstop and slow frames.
-- Toggle Area2D `monitoring`/`monitorable` with `set_deferred` (or `Hitbox.activate()`), and add nodes from physics callbacks with `call_deferred`.
-- `-s` tool scripts compile before autoloads exist: they must not reference classes that use `EventBus`/`GameState`/`Fx` (use groups + `get()`/`call()`).
+- Files and folders use snake_case. Classes use PascalCase via `class_name`. Signals are past
+  tense (`died`, `item_picked_up`).
+- "Call down, signal up." EventBus only for events that cross systems (`enemy_killed` → quests,
+  XP). No `get_node("../../..")`; use `@export` references or `%UniqueName`.
+- Pure logic (damage, loot rolls, XP, talents, inventory sort) lives in static funcs or
+  RefCounted classes so GUT can test it without scenes.
+- Gameplay RNG goes through `GameState.rng` (seeded). Cosmetic randomness uses `randf()`.
+- Timers count **game time** (`delta`), never `Time.get_ticks_msec()`.
+- Toggle Area2D `monitoring`/`monitorable` with `set_deferred` (or `Hitbox.activate()`); add
+  nodes from physics callbacks with `call_deferred`.
+- Content generators OVERWRITE their outputs. Edit the generator or layout, then rebuild; don't
+  hand-edit generated `.tscn` maps.
+
+## Lint rules that bite (gdlint)
+- Max line length 100 (counted in **bytes**: `·` and other non-ASCII count double), max 1000
+  lines per file, max 20 public methods per class, max 6 returns per function, no unused args.
+- Class order: consts → exports → public vars → private vars → onready vars.
+- When a class hits the public-method limit, move logic into a helper (e.g. `TalentBook`,
+  `ClassAbilities`, `BagSlots`) instead of making methods private just to pass.
+
+## Godot gotchas learned the hard way
+- `Input.action_press` sends **no input event**, so `_unhandled_input` states never see it.
+  Bots and tests use `Input.parse_input_event(InputEventAction)`.
+- Parsed input events apply a frame later. A bot that checks `Input.is_action_pressed` before
+  sending a press can skip it. Track your own held state (see `tools/autoplay_side.gd`
+  `_hold`).
+- `-s` tool scripts compile before autoloads exist. They must not reference classes that use
+  `EventBus`/`GameState`/`Fx`; use groups + `get()`/`call()` instead.
+- New `class_name` scripts need `godot --headless --import` before tool scripts can see them.
+- A Control's size set before `add_child` gets overwritten by the theme; set it after
+  (see `UiTheme.small_button`).
+- Code-built `PatternEmitter`s have no owner: set `emitter.source` so hits give skill XP.
+- `PatternEmitter.fire()` shoots on its **next** physics frame, from where it is then. Use a
+  separate emitter node placed where the shots should start (e.g. the Matron's
+  `GroundEmitter`).
+- Headless runs have no textures. Screenshots and recordings need `xvfb-run` +
+  `--rendering-driver opengl3`.
+- Grounded bodies (`motion_mode` 0, side view): `VelocityComponent.move` zeroes vertical speed
+  on floor or ceiling. Top-down bodies are `motion_mode` 1 (floating).
 
 ## Collision layers
 | Layer | Name | Who is on it | Who scans it |
 |---|---|---|---|
-| 1 | world | wall/prop tiles | player, enemies, projectiles |
-| 2 | player | player body | pickups |
-| 3 | enemies | enemy bodies | enemies |
-| 4 | player_hurtbox | player Hurtbox | enemy Hitboxes, enemy projectiles |
-| 5 | enemy_hurtbox | enemy Hurtboxes | player Hitboxes |
-| 6 | pickups | ItemPickup | – |
+| 1 (1) | world | wall/prop tiles, one-way ledges | player, enemies, projectiles |
+| 2 (2) | player | player body | pickups, side-view shrines/spikes |
+| 3 (4) | enemies | enemy bodies | (top-down) enemies |
+| 4 (8) | player_hurtbox | player Hurtbox | enemy Hitboxes, enemy projectiles |
+| 5 (16) | enemy_hurtbox | enemy Hurtboxes | player Hitboxes |
+| 6 (32) | pickups | ItemPickup | – |
 
 ## Commands
-- Dev shell: `nix develop` (Godot, gdtoolkit, Aseprite, sfxr, imagemagick)
-- Run the game: `godot --path .` (or open the folder in the editor)
-- Format/lint: `gdformat src tests tools && gdlint src tests tools`
-- Regenerate input map: `godot --headless -s tools/setup_input_map.gd` (edit ACTIONS there, not by hand)
-- Rebuild tileset + test room map: `godot --headless -s tools/build_test_room.gd` (overwrites `src/world/test_room_map.tscn`)
-- Rebuild the hub map: `godot --headless -s tools/build_hub.gd` (overwrites `src/world/hub/hub_map.tscn`; NPCs/gates live in `hub.tscn`)
-- Regenerate dungeons: `godot --headless -s tools/build_dungeons.gd` (layouts live in that file; OVERWRITES `src/world/dungeons/<id>.tscn` + `<id>_map.tscn`)
-- Regenerate placeholder content: `godot --headless -s tools/build_content.gd` (OVERWRITES `data/`; normally edit the .tres instead)
-- Bot smoke test: `godot --headless --path . -s tools/autoplay.gd -- 15 [warrior|ranger|mage|rogue|summoner|druid] [hub|boss]` (`boss` = level 4 + Wisp Echo in the Warden's arena, prints the fight time; add `noecho` to compare) (`hub` = town tour, then clears the dungeons room by room) (prints kills/hits/items/level/skills; saves to `user://autoplay_saves/`)
-- Side-view levels: `godot --headless -s tools/build_sideview.gd` (LEVELS list in that file; layouts in `tools/content/<id>.txt`; OVERWRITES `src/sideview/levels/<id>*.tscn`). Bot: `godot --headless --path . -s tools/autoplay_side.gd -- 110 [class] [den]` (Caverns → Den → boss → exit; prints exited_at/boss_dead_at/kills/deaths; `SIDE_TRACE=1` prints position every 2 s)
-- Record gameplay: `xvfb-run -a godot --path . --rendering-driver opengl3 -s tools/autoplay.gd --write-movie .tmp/rec/frame.png --fixed-fps 30 -- 20 mage` (`.tmp/` is gitignored)
-- Play from the title screen: `godot --path .` (main scene `src/ui/title/title_screen.tscn`); the test room can still be run directly (it creates a default Warrior)
-- Run tests: `godot --headless -s addons/gut/gut_cmdln.gd -gdir=res://tests -gexit`
-- Editor setup: Neovim with the GDScript LSP (Godot editor open, port 6005)
+Run everything inside `nix develop` (Godot, gdtoolkit, Aseprite, imagemagick), from the project
+folder. One-off tools: `nix shell nixpkgs#xvfb-run`, `nix shell --inputs-from . nixpkgs#ffmpeg`.
+- Play: `godot --path .` (title screen → New Game / Continue / **Side-view (prototype)**)
+- Format + lint: `gdformat src tests tools && gdlint src tests tools`
+- Tests: `godot --headless -s addons/gut/gut_cmdln.gd -gdir=res://tests/unit,res://tests/integration -gexit`
+  (one file: `-gtest=res://tests/integration/test_sideview.gd`; one test: add
+  `-gunit_test_name=<part of name>`)
+- Re-import after adding `class_name` scripts: `godot --headless --import`
+- Input map: `godot --headless -s tools/setup_input_map.gd` (edit ACTIONS there, not
+  project.godot)
+- Tileset + test room: `godot --headless -s tools/build_test_room.gd` (also defines the tile
+  collision: SOLID, ONE_WAY, PROPS)
+- Hub map: `godot --headless -s tools/build_hub.gd` · Dungeons:
+  `godot --headless -s tools/build_dungeons.gd`
+- Side-view levels: `godot --headless -s tools/build_sideview.gd` (LEVELS list in that file;
+  layouts in `tools/content/<id>.txt`; legend at the top of the script)
+- Content: `godot --headless -s tools/build_content.gd` (OVERWRITES `data/`; normally edit the
+  .tres instead)
+- Top-down bot: `godot --headless --path . -s tools/autoplay.gd -- <secs> <class> [hub|boss] [noecho]`
+- Side-view bot: `godot --headless --path . -s tools/autoplay_side.gd -- <secs> <class> [den]`
+  (`SIDE_TRACE=1` prints position every 2 s). Prints exited_at, boss_dead_at, kills, hits,
+  deaths and the damage it dealt the boss.
+- Record a bot run:
+  `xvfb-run -a -s "-screen 0 1600x900x24" godot --path . --rendering-driver opengl3 -s tools/autoplay_side.gd --write-movie .tmp/rec/frame.png --fixed-fps 30 -- 50 warrior`
+  then `ffmpeg -framerate 30 -i .tmp/rec/frame%08d.png -vf "scale=960:540:flags=neighbor" -c:v libx264 -pix_fmt yuv420p out.mp4`.
+  Contact sheet: `magick montage <frames> -tile 3x3 -geometry 480x270+2+2 sheet.png`.
+- Scratch files go in a **fresh** `.tmp/<name>/` folder (gitignored). Never glob-delete
+  (`rm .tmp/x/*`).
+- Classes: warrior, ranger, mage, rogue, summoner, druid.
 
-## Next steps
-Milestones 0–2 are done: title → class select → town → dungeon, with leveling, skills, gear with affixes, inventory, shop, stash and saves.
-Quests: `data/quests/*.tres` (`QuestData.giver` = the Npc's `display_name`), progress in `Character.quests`; story switches in `Character.flags`. Dungeon rooms are `EncounterRoom`s; gates can wait for a room (`unlock_room`) or a flag (`required_flag`).
-Menus that pause the game extend `MenuScreen` (one open at a time: `open()` refuses while the tree is paused). Levels extend `Level` (spawn markers + camera limits).
-See `docs/ROADMAP.md` → **Milestone 3** (vertical slice). Done so far: hub town (shop, stash, dialogue, gold), quests, two generated dungeons with locking rooms, the Hollow Warden boss (`Boss` extends `Enemy`; AI in its `Fight` state; tuning in `data/enemies/hollow_warden.tres`), six classes (charged attacks driven by `ClassData.charged_action`: default spin/volley, `shadowstep`, `summon` → `Minion`, `bloom`; handled in the Attack state + `ClassAbilities`; Rogue/Summoner/Druid content in `tools/content/class_content.gd`), Echoes (`EchoData`, used by `Player.use_echo`) and talents (`Character.talents: TalentBook`; effects read via `talents.value(&"special")`; branch content in `tools/content/talent_content.gd`). Next:
-Side-view mode: `GameState.set_side_view(true)` switches the save slot (`side_1`) and `GameState.start_scene()`; one-way ledge tiles are atlas (0..3, 3); grounded bodies (`motion_mode` 0) get vertical speed zeroed on floor/ceiling by `VelocityComponent.move`.
-1. Hardcore toggle (`GameState.hardcore`: delete save on death), audio pass, original art.
+## Current state (see docs/ROADMAP.md for detail)
+Milestones 0–2 are done. Milestone 3 (vertical slice) is mostly done:
+- **Top-down:** hub town (shop, stash, NPC dialogue, quests), two generated dungeons with
+  rooms that lock until cleared, the Hollow Warden boss.
+- **Classes and progression:** six classes with data-driven charged attacks, Echoes
+  (equippable powers), talents, WoW-style bags, inventory sort, rarer drops.
+- **Side view:** two levels (Sunken Caverns → Matron's Den), wall jump, and the Brood Matron
+  boss.
 
-Data notes: `Character` (src/progression/) is pure data (class, level, skills, bag, gear) and is what gets saved; `Player` applies it to its components (`refresh_stats`). Content lives in `data/` (generated once by `tools/build_content.gd`, then edited as .tres). Items are found by id through `ItemDB` (scans `data/items/`).
+Key hooks:
+- **Quests:** `data/quests/*.tres` (`QuestData.giver` = the Npc's `display_name`). Progress is
+  saved in `Character.quests`; story switches go in `Character.flags`.
+- **Gates:** `TravelGate` can wait for a room (`unlock_room`) or a flag (`required_flag`), and
+  has `unlock()`.
+- **Menus** that pause the game extend `MenuScreen` (one open at a time). **Levels** extend
+  `Level` (spawn markers + camera limits); side-view levels extend `SideLevel`.
+- **Bosses:** `Boss` extends `Enemy` (phases, roar, telegraphs, HUD bar via group `boss`) and
+  is tuned in `BossData` .tres. The AI is a `Fight` state: `boss_fight.gd` (top-down),
+  `side_boss_fight.gd` (side view).
+- **Side view:** `GameState.set_side_view(true)` switches the save slot (`side_1`) and
+  `start_scene()`. Checkpoints are `GameState.side_checkpoint` +
+  `side_checkpoint_level`. One-way ledge tiles are atlas (0..3, 3).
+- **Data:** `Character` (src/progression/) is pure data and is what gets saved; `Player`
+  applies it (`refresh_stats`). Items are found by id through `ItemDB`.
+
+Next (from the roadmap):
+- Hardcore toggle (`GameState.hardcore`: delete the save on death).
+- Audio pass and original art.
+- The other two talent branches per class; skill keys 1–3.
+- Crafting bench.
+- Side view: more levels, a map screen, parallax.
