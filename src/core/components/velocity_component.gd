@@ -35,7 +35,3 @@ func move(body: CharacterBody2D) -> void:
 	var extra: Vector2 = knockback.velocity if knockback else Vector2.ZERO
 	body.velocity = velocity + extra
 	body.move_and_slide()
-	# Side view (grounded bodies): landing or bumping a ceiling stops vertical speed.
-	if body.motion_mode == CharacterBody2D.MOTION_MODE_GROUNDED:
-		if (body.is_on_floor() and velocity.y > 0.0) or (body.is_on_ceiling() and velocity.y < 0.0):
-			velocity.y = 0.0

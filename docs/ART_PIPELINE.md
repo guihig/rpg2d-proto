@@ -24,7 +24,7 @@ Soul** (colorful chibi heroes with bold class silhouettes).
   mage hat, ranger hood, rogue mask, summoner circlet, druid antlers) and its own color.
 - **Enemies:** cool and violet tones so they read as hostile against the warm floor; glowing
   eyes in red/violet.
-- **Bosses** are drawn at native size (Warden 32×32, Matron 48×32) and shown at scale 1.
+- **Bosses** are drawn at native size (Warden 32×32) and shown at scale 1.
   Never scale sprites by fractions; prefer drawing bigger over scaling.
 - **Items:** weapons stand upright, point up (the player's swing rotates the icon). Recolors
   (`from=` + `swap=`) give related items their own icon cheaply.
@@ -47,9 +47,9 @@ Re-running overwrites the atlas. Edit the sources, not the PNG:
 - The bosses' pixel maps were made with a small shape script (ellipses for bodies, lines for
   legs); edit their rows directly now.
 
-The tileset (`assets/tilesets/world_tiles.tres`, collisions: SOLID, ONE_WAY, PROPS) is built
+The tileset (`assets/tilesets/world_tiles.tres`, collisions: SOLID, PROPS) is built
 by `tools/build_test_room.gd`. After changing tiles, rebuild the maps that use them
-(`build_hub`, `build_dungeons`, `build_sideview`); after moving an item icon, edit its coords in
+(`build_hub`, `build_dungeons`); after moving an item icon, edit its coords in
 `tools/build_content.gd` / `tools/content/*.gd` and run `build_content`.
 
 ## Slot map (col, row)
@@ -58,16 +58,15 @@ Slots kept the roles of the old placeholder atlas, so maps and scenes didn't mov
 |---|---|
 | (0,0) (0,1) (0,2) | rock / void (solid); rubble; crack |
 | (1..3, 0..2) | wall tops: corners, edges, center (solid) |
-| (5,2) | wall front with banner · (4,3) wall front (bricks; side-view solid surface) |
-| (0..3, 3) | wooden one-way platforms: left, middle, right, single |
-| (5,3) spikes · (6,3) cobblestones · (9,3) stairs down · (10..11, 3) double door (32×16) |
+| (5,2) | wall front with banner · (4,3) wall front (bricks) |
+| (6,3) cobblestones · (9,3) stairs down · (10..11, 3) double door (32×16) |
 | (0,4) floor · (1,4) floor with pebbles · (2,4) floor in wall shadow · (5,4) bones |
 | (6,4) spider silk · (8,4) shade essence |
 | (4,5) pillar · (6,5) barrel · (7,5) crate · (0,6) table · (1,6) stool · (2,6) anvil · (5,6) bars |
-| (8,1..2) shrine (16×32); its lower half (8,2) is the dungeon waystone |
+| (8,2) waystone (dungeon travel point) |
 | (0,7) mage · (2,7) merchant · (3,7) smith · (0,8) warrior · (3,8) summoner · (4,8) druid · (3,9) rogue · (4,9) ranger · (1,11) elder |
 | (0,9) wisp (also the Wisp Echo) · (0,10) bat · (1,10) shade · (2,10) spider · (2,11) summoner minion |
-| (12..13, 0..1) Hollow Warden 32×32 · (12..14, 2..3) Brood Matron 48×32 |
+| (12..13, 0..1) Hollow Warden 32×32 |
 | (5,7) chest / Linen Pouch · (6,7) Traveler's Satchel · (7,7) Delver's Pack · (10,11) Hollowsilk Bag |
 | rows 8–11, cols 5–11 | weapons, shield, potions, shard, ore (see `items.txt` headers) |
 Free for new art: most of rows 12–15, columns 12–15 below row 4, and the gaps in rows 4–7.
@@ -76,8 +75,8 @@ Free for new art: most of rows 12–15, columns 12–15 below row 4, and the gap
 - Animations: everything is one frame plus procedural bob/squash/flash. Next: 2-frame walk
   and idle for heroes, wing flaps for bats, flicker for wisps (add frames in free slots and
   switch `Sprite2D` to `hframes` or `AnimatedSprite2D`).
-- Pixel font (the HUD still uses Godot's default font), particles, parallax backgrounds for
-  the side view, tile variants with autotiling.
+- Pixel font (the HUD still uses Godot's default font), particles, tile variants with
+  autotiling.
 
 ## Juice checklist
 Hit flash shader, 2–4 frame hitstop, screen shake (small), damage numbers, particle burst on

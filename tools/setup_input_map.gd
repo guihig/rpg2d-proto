@@ -49,9 +49,6 @@ const ACTIONS: Dictionary = {
 	"skill_2": [["key", KEY_2], ["joy", JOY_BUTTON_LEFT_SHOULDER]],
 	"skill_3": [["key", KEY_3]],
 	"pause": [["key", KEY_ESCAPE], ["joy", JOY_BUTTON_START]],
-	# Side-view mode only (shares keys with dodge/interact, which it ignores).
-	"jump": [["key", KEY_SPACE], ["key", KEY_K], ["joy", JOY_BUTTON_A]],
-	"dash": [["key", KEY_SHIFT], ["key", KEY_L], ["joy", JOY_BUTTON_B]],
 }
 
 

@@ -66,21 +66,7 @@ func _build_menu() -> void:
 	if SaveManager.has_save():
 		_menu.add_child(_button("Continue", _on_continue))
 	_menu.add_child(_button("New Game", _show_class_select))
-	if GameState.side_view:
-		_menu.add_child(_button("Back to Top-down", _toggle_mode))
-	else:
-		_menu.add_child(_button("Side-view (prototype)", _toggle_mode))
 	_menu.add_child(_button("Quit", get_tree().quit))
-
-
-## Switches between the top-down game and the side-view prototype (own save).
-func _toggle_mode() -> void:
-	GameState.set_side_view(not GameState.side_view)
-	_build_menu()
-	_show_menu()
-	if GameState.side_view:
-		_info.visible = true
-		_info.text = "Side-view: jump Space/K · dash Shift/L · W/S + attack aims up/down"
 
 
 func _button(text: String, callback: Callable) -> Button:
@@ -101,7 +87,6 @@ func _show_menu() -> void:
 
 func _on_continue() -> void:
 	if SaveManager.load_game() == OK:
-		GameState.side_checkpoint = Vector2.INF
 		SceneRouter.change_scene(GameState.start_scene())
 	else:
 		_info.visible = true
@@ -206,6 +191,5 @@ func _start_new_game(class_id: StringName) -> void:
 		return
 	GameState.reseed()
 	GameState.new_character(class_id)
-	GameState.side_checkpoint = Vector2.INF
 	SaveManager.save_game()
 	SceneRouter.change_scene(GameState.start_scene())

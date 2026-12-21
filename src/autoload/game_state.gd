@@ -12,10 +12,6 @@ const CLASSES: Dictionary[StringName, String] = {
 }
 const DEFAULT_CLASS: StringName = &"warrior"
 const HUB_SCENE: String = "res://src/world/hub/hub.tscn"
-const SIDE_SCENE: String = "res://src/sideview/levels/side_caverns.tscn"
-const SIDE_DEN_SCENE: String = "res://src/sideview/levels/side_den.tscn"
-## Set when the side-view player reaches the Den (Continue starts there).
-const SIDE_DEN_FLAG: StringName = &"side_den_reached"
 const TITLE_SCENE: String = "res://src/ui/title/title_screen.tscn"
 
 var rng: RandomNumberGenerator = RandomNumberGenerator.new()
@@ -25,12 +21,6 @@ var hardcore: bool = false
 var character: Character
 ## Marker under the next level's Spawns node where the player appears.
 var spawn_point: StringName = &"Default"
-## Side-view prototype mode: own save slot, own levels (see src/sideview/).
-var side_view: bool = false
-## Last side-view checkpoint touched (Vector2.INF = level start). Not saved.
-var side_checkpoint: Vector2 = Vector2.INF
-## The level (scene path) side_checkpoint belongs to.
-var side_checkpoint_level: String = ""
 
 ## Shortcut kept for systems that only care about the bag.
 var inventory: Inventory:
@@ -76,18 +66,6 @@ func ensure_character() -> Character:
 	return character
 
 
-## Where a new or loaded game starts for the current mode.
+## Where a new or loaded game starts.
 func start_scene() -> String:
-	if not side_view:
-		return HUB_SCENE
-	if character != null and character.has_flag(SIDE_DEN_FLAG):
-		return SIDE_DEN_SCENE
-	return SIDE_SCENE
-
-
-## Switches between the top-down game and the side-view prototype, each with
-## its own save file.
-func set_side_view(enabled: bool) -> void:
-	side_view = enabled
-	side_checkpoint = Vector2.INF
-	SaveManager.slot = "side_1" if enabled else "slot_1"
+	return HUB_SCENE

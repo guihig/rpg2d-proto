@@ -1,11 +1,11 @@
 # rpg2d (working title)
 
-Single-player **2D action RPG** built with **Godot 4 (GDScript)**, with two modes:
-- **Top-down** (the main game): town hub, generated dungeons, a boss.
-- **Side-view prototype**: a platformer that reuses the same characters and RPG systems.
+Single-player top-down **2D action RPG** built with **Godot 4 (GDScript)**: a town hub,
+generated dungeons and a boss. (A side-view platformer mode existed and was removed on
+2026-12-21; it is in git history.)
 
 Original game. The feel is inspired by Shining Soul II (GBA), Realm of the Mad God, World of
-Warcraft and RuneScape (top-down), and by Hollow Knight / Vagante (side view). **No names,
+Warcraft and RuneScape, with art inspired by Vagante and Terraria. **No names,
 characters, art, music or levels from those games**: borrow mechanics and feel, never content.
 Never recreate a specific existing game.
 
@@ -55,11 +55,9 @@ src/progression/   ClassData, Character (saved data), XpCurve, talents/ (TalentD
 src/quests/        QuestData, QuestLog
 src/world/         Level base, hub, generated dungeons, TravelGate, test room
 src/ui/            HUD, title, inventory, stash, shop, talents, dialogue, menus, UiTheme
-src/sideview/      side-view mode: player/ (SidePlayer + states), enemies/ (walker, Matron boss),
-                   levels/ (SideLevel, shrines, spikes, generated levels)
 data/              .tres instances (the actual content)
 tools/             generators (content, maps, levels, input map) and the autoplay bots
-tools/content/     content builders + side-view ASCII level layouts (<id>.txt)
+tools/content/     content builders (talents, classes, crafting)
 assets/_source/    palette.gpl + art/*.txt pixel maps (the atlas source)
 tests/unit|integration/   GUT tests
 ```
@@ -89,8 +87,7 @@ tests/unit|integration/   GUT tests
 - `Input.action_press` sends **no input event**, so `_unhandled_input` states never see it.
   Bots and tests use `Input.parse_input_event(InputEventAction)`.
 - Parsed input events apply a frame later. A bot that checks `Input.is_action_pressed` before
-  sending a press can skip it. Track your own held state (see `tools/autoplay_side.gd`
-  `_hold`).
+  sending a press can skip it. Track your own held state (keep it in the bot).
 - `-s` tool scripts compile before autoloads exist. They must not reference classes that use
   `EventBus`/`GameState`/`Fx`; use groups + `get()`/`call()` instead.
 - New `class_name` scripts need `godot --headless --import` before tool scripts can see them.
@@ -98,18 +95,15 @@ tests/unit|integration/   GUT tests
   (see `UiTheme.small_button`).
 - Code-built `PatternEmitter`s have no owner: set `emitter.source` so hits give skill XP.
 - `PatternEmitter.fire()` shoots on its **next** physics frame, from where it is then. Use a
-  separate emitter node placed where the shots should start (e.g. the Matron's
-  `GroundEmitter`).
+  separate emitter node placed where the shots should start.
 - Headless runs have no textures. Screenshots and recordings need `xvfb-run` +
   `--rendering-driver opengl3`.
-- Grounded bodies (`motion_mode` 0, side view): `VelocityComponent.move` zeroes vertical speed
-  on floor or ceiling. Top-down bodies are `motion_mode` 1 (floating).
 
 ## Collision layers
 | Layer | Name | Who is on it | Who scans it |
 |---|---|---|---|
-| 1 (1) | world | wall/prop tiles, one-way ledges | player, enemies, projectiles |
-| 2 (2) | player | player body | pickups, side-view shrines/spikes |
+| 1 (1) | world | wall/prop tiles | player, enemies, projectiles |
+| 2 (2) | player | player body | pickups |
 | 3 (4) | enemies | enemy bodies | (top-down) enemies |
 | 4 (8) | player_hurtbox | player Hurtbox | enemy Hitboxes, enemy projectiles |
 | 5 (16) | enemy_hurtbox | enemy Hurtboxes | player Hitboxes |
@@ -118,29 +112,24 @@ tests/unit|integration/   GUT tests
 ## Commands
 Run everything inside `nix develop` (Godot, gdtoolkit, Aseprite, imagemagick), from the project
 folder. One-off tools: `nix shell nixpkgs#xvfb-run`, `nix shell --inputs-from . nixpkgs#ffmpeg`.
-- Play: `godot --path .` (title screen → New Game / Continue / **Side-view (prototype)**)
+- Play: `godot --path .` (title screen → New Game / Continue)
 - Format + lint: `gdformat src tests tools && gdlint src tests tools`
 - Tests: `godot --headless -s addons/gut/gut_cmdln.gd -gdir=res://tests/unit,res://tests/integration -gexit`
-  (one file: `-gtest=res://tests/integration/test_sideview.gd`; one test: add
+  (one file: `-gtest=res://tests/integration/test_hub.gd`; one test: add
   `-gunit_test_name=<part of name>`)
 - Re-import after adding `class_name` scripts: `godot --headless --import`
 - Input map: `godot --headless -s tools/setup_input_map.gd` (edit ACTIONS there, not
   project.godot)
 - Art atlas: `godot --headless -s tools/build_art.gd`, then `godot --headless --import`
 - Tileset + test room: `godot --headless -s tools/build_test_room.gd` (also defines the tile
-  collision: SOLID, ONE_WAY, PROPS)
+  collision: SOLID, PROPS)
 - Hub map: `godot --headless -s tools/build_hub.gd` · Dungeons:
   `godot --headless -s tools/build_dungeons.gd`
-- Side-view levels: `godot --headless -s tools/build_sideview.gd` (LEVELS list in that file;
-  layouts in `tools/content/<id>.txt`; legend at the top of the script)
 - Content: `godot --headless -s tools/build_content.gd` (OVERWRITES `data/`; normally edit the
   .tres instead)
 - Top-down bot: `godot --headless --path . -s tools/autoplay.gd -- <secs> <class> [hub|boss] [noecho]`
-- Side-view bot: `godot --headless --path . -s tools/autoplay_side.gd -- <secs> <class> [den]`
-  (`SIDE_TRACE=1` prints position every 2 s). Prints exited_at, boss_dead_at, kills, hits,
-  deaths and the damage it dealt the boss.
 - Record a bot run:
-  `xvfb-run -a -s "-screen 0 1600x900x24" godot --path . --rendering-driver opengl3 -s tools/autoplay_side.gd --write-movie .tmp/rec/frame.png --fixed-fps 30 -- 50 warrior`
+  `xvfb-run -a -s "-screen 0 1600x900x24" godot --path . --rendering-driver opengl3 -s tools/autoplay.gd --write-movie .tmp/rec/frame.png --fixed-fps 30 -- 40 warrior hub`
   then `ffmpeg -framerate 30 -i .tmp/rec/frame%08d.png -vf "scale=960:540:flags=neighbor" -c:v libx264 -pix_fmt yuv420p out.mp4`.
   Contact sheet: `magick montage <frames> -tile 3x3 -geometry 480x270+2+2 sheet.png`.
 - Scratch files go in a **fresh** `.tmp/<name>/` folder (gitignored). Never glob-delete
@@ -154,8 +143,6 @@ Milestones 0–2 are done. Milestone 3 (vertical slice) is mostly done:
 - **Classes and progression:** six classes with data-driven charged attacks, Echoes
   (equippable powers), talents, WoW-style bags, inventory sort, rarer drops, crafting with a
   Smithing skill.
-- **Side view:** two levels (Sunken Caverns → Matron's Den), wall jump, and the Brood Matron
-  boss.
 - **Art:** an original style (dark caves, warm earth, chibi heroes, 1 px outlines); bosses
   drawn at native size. Still single-frame sprites.
 
@@ -165,13 +152,9 @@ Key hooks:
 - **Gates:** `TravelGate` can wait for a room (`unlock_room`) or a flag (`required_flag`), and
   has `unlock()`.
 - **Menus** that pause the game extend `MenuScreen` (one open at a time). **Levels** extend
-  `Level` (spawn markers + camera limits); side-view levels extend `SideLevel`.
+  `Level` (spawn markers + camera limits).
 - **Bosses:** `Boss` extends `Enemy` (phases, roar, telegraphs, HUD bar via group `boss`) and
-  is tuned in `BossData` .tres. The AI is a `Fight` state: `boss_fight.gd` (top-down),
-  `side_boss_fight.gd` (side view).
-- **Side view:** `GameState.set_side_view(true)` switches the save slot (`side_1`) and
-  `start_scene()`. Checkpoints are `GameState.side_checkpoint` +
-  `side_checkpoint_level`. One-way ledge tiles are atlas (0..3, 3).
+  is tuned in `BossData` .tres. The AI is a `Fight` state: `boss_fight.gd`.
 - **Crafting:** recipes are `data/crafting/recipes/*.tres`, listed by a `RecipeBook`
   (`haven_forge.tres`); rules in `RecipeData.check()/craft()`. Add recipes in
   `tools/content/craft_content.gd`.
@@ -179,6 +162,5 @@ Key hooks:
   applies it (`refresh_stats`). Items are found by id through `ItemDB`.
 
 Next (from the roadmap):
-- Audio pass; art follow-ups: animation frames, pixel font, side-view parallax.
+- Audio pass; art follow-ups: animation frames, pixel font.
 - The other two talent branches per class; skill keys 1–3.
-- Side view: more levels, a map screen, parallax.
