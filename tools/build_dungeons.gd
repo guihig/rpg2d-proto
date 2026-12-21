@@ -7,20 +7,20 @@ extends SceneTree
 ## NOTE: the playable scene is written as text, because loading the game's
 ## scripts here would fail (autoloads don't exist in -s mode).
 
+const Terrain = preload("res://tools/content/terrain_painter.gd")
 const TILESET_PATH: String = "res://assets/tilesets/world_tiles.tres"
 const OUT_DIR: String = "res://src/world/dungeons/"
 const TILE: int = 16
 const CORRIDOR_WIDTH: int = 3
 
-const WALL_FACE: Vector2i = Vector2i(4, 3)
 const FLOOR: Vector2i = Vector2i(0, 4)
 const FLOOR_SPECKS: Vector2i = Vector2i(1, 4)
-const FLOOR_STONES: Vector2i = Vector2i(6, 3)
-const FLOOR_SHADOW: Vector2i = Vector2i(2, 4)
-## Rock between rooms: mostly plain, some rubble.
-const VOID_TILES: Array[Vector2i] = [
-	Vector2i(0, 0), Vector2i(0, 0), Vector2i(0, 0), Vector2i(0, 0), Vector2i(0, 1), Vector2i(0, 2)
-]
+## Rock between rooms (solid). The blended Rock layer draws over it.
+const VOID_TILES: Array[Vector2i] = [Vector2i(0, 0), Vector2i(0, 1), Vector2i(0, 2)]
+## Animated wall torch (4 frames, see tools/build_test_room.gd).
+const TORCH: Vector2i = Vector2i(12, 15)
+## Torches hang on the wall every this many tiles along a room's top edge.
+const TORCH_EVERY: int = 6
 const PILLAR: Vector2i = Vector2i(4, 5)
 const BARREL: Vector2i = Vector2i(6, 5)
 const BONES: Vector2i = Vector2i(5, 4)
@@ -33,10 +33,11 @@ const ENEMIES: Dictionary = {
 	"warden": "res://src/entities/enemies/boss/hollow_warden.tscn",
 }
 const HUB: String = "res://src/world/hub/hub.tscn"
-## Atlas regions (in tiles) for gate sprites.
-const WAYSTONE: Rect2i = Rect2i(8, 2, 1, 1)
+## Atlas regions (in tiles) for gate sprites: the waystone's 4 glow frames,
+## the stairs, the door's 4 opening frames.
+const WAYSTONE: Rect2i = Rect2i(8, 15, 4, 1)
 const STAIRS: Rect2i = Rect2i(9, 3, 1, 1)
-const DOOR: Rect2i = Rect2i(10, 3, 2, 1)
+const DOOR: Rect2i = Rect2i(0, 15, 8, 1)
 
 var _tile_set: TileSet
 
@@ -284,7 +285,7 @@ func _save_map(
 	var ground: TileMapLayer = TileMapLayer.new()
 	ground.name = "Ground"
 	ground.tile_set = _tile_set
-	ground.z_index = -1
+	ground.z_index = -2  # under the blended layers (z -1)
 	root.add_child(ground)
 	ground.owner = root
 	var props: TileMapLayer = TileMapLayer.new()
@@ -294,25 +295,17 @@ func _save_map(
 	root.add_child(props)
 	props.owner = root
 
+	var rock: Dictionary = {}
 	for y: int in range(bounds.position.y, bounds.end.y):
 		for x: int in range(bounds.position.x, bounds.end.x):
 			var cell: Vector2i = Vector2i(x, y)
 			var h: int = posmod((x * 73856093) ^ (y * 19349663), 97)
-			var tile: Vector2i
-			if cells.has(cell):
-				if not cells.has(cell + Vector2i.UP):
-					tile = FLOOR_SHADOW
-				elif h % 23 == 0:
-					tile = FLOOR_STONES
-				elif h % 11 == 0:
-					tile = FLOOR_SPECKS
-				else:
-					tile = FLOOR
-			elif cells.has(cell + Vector2i.DOWN):
-				tile = WALL_FACE
-			else:
+			var tile: Vector2i = FLOOR_SPECKS if h % 9 == 0 else FLOOR
+			if not cells.has(cell):
 				tile = VOID_TILES[h % VOID_TILES.size()]
+				rock[cell] = true
 			ground.set_cell(cell, 0, tile)
+	_paint_blends(root, rock, cells, bounds, rooms)
 
 	# Pillars in the corners of big rooms, bones scattered by hash.
 	for rect: Rect2i in rooms:
@@ -334,6 +327,59 @@ func _save_map(
 		err = ResourceSaver.save(scene, _map_path(layout))
 	root.free()
 	return err
+
+
+## Soft terrain over the hard grid (tools/content/terrain_painter.gd): worn
+## cobbles in the middle of big rooms, moss in corners, rock with a cliff face
+## and shadow around everything, then torches on the walls.
+func _paint_blends(
+	root: Node2D,
+	rock: Dictionary,
+	cells: Dictionary[Vector2i, bool],
+	bounds: Rect2i,
+	rooms: Array[Rect2i]
+) -> void:
+	var cobble: Dictionary = {}
+	var moss: Dictionary = {}
+	for rect: Rect2i in rooms:
+		if rect.size.x >= 12 and rect.size.y >= 9:
+			_blob(cobble, rect.get_center(), Vector2(rect.size) * 0.3, cells)
+		var corner: Vector2i = Vector2i(rect.end.x - 2, rect.position.y + 1)
+		if posmod(rect.position.x * 31 + rect.position.y, 2) == 0:
+			corner = Vector2i(rect.position.x + 1, rect.end.y - 2)
+		_blob(moss, corner, Vector2(2.6, 2.2), cells)
+	var layers: Array = [["Cobbles", cobble, Terrain.COBBLE_ROW], ["Moss", moss, Terrain.GRASS_ROW]]
+	layers.append(["Rock", rock, Terrain.ROCK_ROW])
+	for entry: Array in layers:
+		var layer: TileMapLayer = Terrain.make_layer(entry[0], _tile_set)
+		root.add_child(layer)
+		layer.owner = root
+		Terrain.paint(layer, entry[1], entry[2], bounds)
+	var torches: TileMapLayer = TileMapLayer.new()
+	torches.name = "Torches"
+	torches.tile_set = _tile_set
+	torches.position = Vector2(0, 5)  # hang on the cliff face, not its top
+	torches.z_index = -1
+	root.add_child(torches)
+	torches.owner = root
+	for rect: Rect2i in rooms:
+		for x: int in range(rect.position.x + 2, rect.end.x - 1, TORCH_EVERY):
+			var wall: Vector2i = Vector2i(x, rect.position.y - 1)
+			if rock.has(wall) and cells.has(wall + Vector2i.DOWN):
+				torches.set_cell(wall, 0, TORCH)
+
+
+## Marks floor cells inside an ellipse with a wobbly edge.
+func _blob(
+	into: Dictionary, center: Vector2i, radius: Vector2, cells: Dictionary[Vector2i, bool]
+) -> void:
+	for y: int in range(center.y - ceili(radius.y) - 1, center.y + ceili(radius.y) + 2):
+		for x: int in range(center.x - ceili(radius.x) - 1, center.x + ceili(radius.x) + 2):
+			var cell: Vector2i = Vector2i(x, y)
+			var d: Vector2 = Vector2(cell - center) / radius
+			var wobble: float = 0.25 * (posmod((x * 7349) ^ (y * 1931), 7) / 6.0)
+			if cells.has(cell) and d.length() < 1.0 + wobble:
+				into[cell] = true
 
 
 func _map_path(layout: Dictionary) -> String:
@@ -472,6 +518,10 @@ func _save_scene(
 		nodes.append('prompt = "%s"' % gate.prompt)
 		nodes.append('title = "%s"' % gate.title)
 		nodes.append('texture = SubResource("%s")' % sub_id)
+		if region == WAYSTONE or region == DOOR:
+			nodes.append("frames = 4")
+		if region == WAYSTONE:
+			nodes.append("loop = true")
 		if gate.has("unlock"):
 			var room_index: int = gate.unlock
 			# 99 = never unlocks (points at a node that doesn't exist yet).

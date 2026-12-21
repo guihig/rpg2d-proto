@@ -1,22 +1,23 @@
 [gd_resource type="Resource" script_class="ClassData" format=3]
 
-[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="1_56pw6"]
-[ext_resource type="Resource" path="res://data/patterns/summoner_bolt.tres" id="2_caktl"]
-[ext_resource type="Resource" path="res://data/patterns/spirit_bolt.tres" id="3_4jwic"]
-[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="4_lc8de"]
-[ext_resource type="Script" path="res://src/progression/class_data.gd" id="5_lxuhe"]
-[ext_resource type="Script" path="res://src/items/item_data.gd" id="6_5lmwt"]
-[ext_resource type="Resource" path="res://data/items/bone_rod.tres" id="7_m6okj"]
-[ext_resource type="Resource" path="res://data/items/health_potion.tres" id="8_uqpa7"]
-[ext_resource type="Script" path="res://src/progression/talents/talent_data.gd" id="9_575ts"]
-[ext_resource type="Resource" path="res://data/talents/summoner_soul_well.tres" id="10_otwj5"]
-[ext_resource type="Resource" path="res://data/talents/summoner_dark_pact.tres" id="11_b88tc"]
-[ext_resource type="Resource" path="res://data/talents/summoner_legion.tres" id="12_nhxnd"]
-[ext_resource type="Resource" path="res://data/talents/summoner_lingering.tres" id="13_4w8ym"]
-[ext_resource type="Resource" path="res://data/talents/summoner_empowered.tres" id="14_2h3fq"]
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="1_caktl"]
+[ext_resource type="Resource" path="res://data/patterns/summoner_bolt.tres" id="2_4jwic"]
+[ext_resource type="Resource" path="res://data/patterns/spirit_bolt.tres" id="3_lc8de"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="4_lxuhe"]
+[ext_resource type="Script" path="res://src/progression/class_data.gd" id="5_5lmwt"]
+[ext_resource type="Texture2D" path="res://assets/sprites/characters.png" id="6_m6okj"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="7_uqpa7"]
+[ext_resource type="Resource" path="res://data/items/bone_rod.tres" id="8_575ts"]
+[ext_resource type="Resource" path="res://data/items/health_potion.tres" id="9_otwj5"]
+[ext_resource type="Script" path="res://src/progression/talents/talent_data.gd" id="10_b88tc"]
+[ext_resource type="Resource" path="res://data/talents/summoner_soul_well.tres" id="11_nhxnd"]
+[ext_resource type="Resource" path="res://data/talents/summoner_dark_pact.tres" id="12_4w8ym"]
+[ext_resource type="Resource" path="res://data/talents/summoner_legion.tres" id="13_2h3fq"]
+[ext_resource type="Resource" path="res://data/talents/summoner_lingering.tres" id="14_fmgmt"]
+[ext_resource type="Resource" path="res://data/talents/summoner_empowered.tres" id="15_ta0u8"]
 
-[sub_resource type="Resource" id="Resource_fmgmt"]
-script = ExtResource("1_56pw6")
+[sub_resource type="Resource" id="Resource_vn3e3"]
+script = ExtResource("1_caktl")
 max_hp = 24
 max_mp = 24
 defense = 1
@@ -24,8 +25,8 @@ magic = 3
 move_speed = 90.0
 crit_multiplier = 1.75
 
-[sub_resource type="Resource" id="Resource_ta0u8"]
-script = ExtResource("1_56pw6")
+[sub_resource type="Resource" id="Resource_cgqku"]
+script = ExtResource("1_caktl")
 max_hp = 2
 max_mp = 2
 attack = 0
@@ -34,32 +35,33 @@ move_speed = 0.0
 crit_chance = 0.0
 crit_multiplier = 0.0
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_vn3e3"]
-atlas = ExtResource("4_lc8de")
-region = Rect2(32, 176, 16, 16)
+[sub_resource type="AtlasTexture" id="AtlasTexture_3axqk"]
+atlas = ExtResource("4_lxuhe")
+region = Rect2(128, 256, 32, 16)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_cgqku"]
-atlas = ExtResource("4_lc8de")
-region = Rect2(48, 128, 16, 16)
+[sub_resource type="AtlasTexture" id="AtlasTexture_cd80h"]
+atlas = ExtResource("6_m6okj")
+region = Rect2(0, 96, 16, 24)
 
 [resource]
-script = ExtResource("5_lxuhe")
+script = ExtResource("5_5lmwt")
 id = &"summoner"
 display_name = "Summoner"
 description = "Weak bolts, loyal spirits. Hold attack to bind a spirit (mana)."
-sprite = SubResource("AtlasTexture_cgqku")
-base_stats = SubResource("Resource_fmgmt")
-growth = SubResource("Resource_ta0u8")
+sprite = SubResource("AtlasTexture_cd80h")
+sheet_row = 4
+base_stats = SubResource("Resource_vn3e3")
+growth = SubResource("Resource_cgqku")
 attack_style = 1
 attack_stat = &"magic"
 main_skill = &"magic"
-basic_pattern = ExtResource("2_caktl")
+basic_pattern = ExtResource("2_4jwic")
 allowed_weapon_types = Array[StringName]([&"rod", &"wand"])
 charged_action = &"summon"
 charged_mana_cost = 8
-minion_texture = SubResource("AtlasTexture_vn3e3")
-minion_pattern = ExtResource("3_4jwic")
+minion_texture = SubResource("AtlasTexture_3axqk")
+minion_pattern = ExtResource("3_lc8de")
 max_minions = 2
-starting_items = Array[ExtResource("6_5lmwt")]([ExtResource("7_m6okj"), ExtResource("8_uqpa7")])
-talents = Array[ExtResource("9_575ts")]([ExtResource("10_otwj5"), ExtResource("11_b88tc"), ExtResource("12_nhxnd"), ExtResource("13_4w8ym"), ExtResource("14_2h3fq")])
+starting_items = Array[ExtResource("7_uqpa7")]([ExtResource("8_575ts"), ExtResource("9_otwj5")])
+talents = Array[ExtResource("10_b88tc")]([ExtResource("11_nhxnd"), ExtResource("12_4w8ym"), ExtResource("13_2h3fq"), ExtResource("14_fmgmt"), ExtResource("15_ta0u8")])
 talent_branch_name = "Conjurer"

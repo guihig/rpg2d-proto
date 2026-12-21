@@ -1,0 +1,49 @@
+extends RefCounted
+## Places blended terrain ("dual grid") for the map generators. A transition
+## layer sits half a tile up-left of the map; its tile at (x, y) covers the
+## corner shared by map cells (x-1, y-1), (x, y-1), (x-1, y) and (x, y), and
+## shows the atlas tile whose column is the mask of which of them hold the
+## terrain (top-left 1, top-right 2, bottom-left 4, bottom-right 8). The tiles
+## themselves come from tools/content/art_terrain.gd.
+
+const ROCK_ROW: int = 12
+const COBBLE_ROW: int = 13
+const GRASS_ROW: int = 14
+const TILE: int = 16
+## Rows between a terrain's variants (see art_terrain.gd).
+const VARIANT_OFFSET: int = 5
+const VARIANTS: int = 2
+
+
+## A TileMapLayer for one terrain, already offset half a tile.
+static func make_layer(layer_name: String, tile_set: TileSet) -> TileMapLayer:
+	var layer: TileMapLayer = TileMapLayer.new()
+	layer.name = layer_name
+	layer.tile_set = tile_set
+	layer.position = Vector2(-TILE / 2.0, -TILE / 2.0)
+	layer.z_index = -1
+	return layer
+
+
+static func mask_at(cells: Dictionary, cell: Vector2i) -> int:
+	var mask: int = 0
+	if cells.has(cell + Vector2i(-1, -1)):
+		mask |= 1
+	if cells.has(cell + Vector2i(0, -1)):
+		mask |= 2
+	if cells.has(cell + Vector2i(-1, 0)):
+		mask |= 4
+	if cells.has(cell):
+		mask |= 8
+	return mask
+
+
+## Paints `cells` (a set of map cells) as terrain `row` over `bounds` (in map
+## cells; one extra row and column are covered for the far edges).
+static func paint(layer: TileMapLayer, cells: Dictionary, row: int, bounds: Rect2i) -> void:
+	for y: int in range(bounds.position.y, bounds.end.y + 1):
+		for x: int in range(bounds.position.x, bounds.end.x + 1):
+			var mask: int = mask_at(cells, Vector2i(x, y))
+			if mask != 0:
+				var variant: int = posmod((x * 73856093) ^ (y * 19349663), 7) % VARIANTS
+				layer.set_cell(Vector2i(x, y), 0, Vector2i(mask, row + variant * VARIANT_OFFSET))

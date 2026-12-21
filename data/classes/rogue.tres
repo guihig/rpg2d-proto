@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="1_5ea5m"]
 [ext_resource type="Script" path="res://src/progression/class_data.gd" id="2_deoox"]
-[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="3_v7efc"]
+[ext_resource type="Texture2D" path="res://assets/sprites/characters.png" id="3_v7efc"]
 [ext_resource type="Script" path="res://src/items/item_data.gd" id="4_ypi2k"]
 [ext_resource type="Resource" path="res://data/items/rusty_dagger.tres" id="5_4qwqn"]
 [ext_resource type="Resource" path="res://data/items/health_potion.tres" id="6_5m8ep"]
@@ -32,7 +32,7 @@ crit_multiplier = 0.0
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_pcq5u"]
 atlas = ExtResource("3_v7efc")
-region = Rect2(48, 144, 16, 16)
+region = Rect2(0, 72, 16, 24)
 
 [resource]
 script = ExtResource("2_deoox")
@@ -40,6 +40,7 @@ id = &"rogue"
 display_name = "Rogue"
 description = "Quick stabs, deadly crits. Hold attack to shadowstep through foes."
 sprite = SubResource("AtlasTexture_pcq5u")
+sheet_row = 3
 base_stats = SubResource("Resource_cd0hf")
 growth = SubResource("Resource_0he5m")
 allowed_weapon_types = Array[StringName]([&"dagger"])

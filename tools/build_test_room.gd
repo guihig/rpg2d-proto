@@ -10,7 +10,7 @@ const TILESET_PATH: String = "res://assets/tilesets/world_tiles.tres"
 const SCENE_PATH: String = "res://src/world/test_room_map.tscn"
 
 const TILE: int = 16
-const SHEET: Vector2i = Vector2i(16, 16)
+const SHEET: Vector2i = Vector2i(16, 24)
 ## Physics layer 1 = "world" (see [layer_names] in project.godot).
 const WORLD_LAYER: int = 1
 
@@ -50,6 +50,10 @@ const SOLID: Array[Vector2i] = [
 ]
 ## Props: collider on the bottom part only, so characters can overlap their tops.
 const PROPS: Array[Vector2i] = [PILLAR, BARREL, CHEST]
+
+## Animated tiles: first frame -> [frame count, seconds per frame]. The other
+## frames sit to its right in the atlas and are not tiles of their own.
+const ANIMATED: Dictionary[Vector2i, Array] = {Vector2i(12, 15): [4, 0.12]}
 
 ## Room size in tiles (bigger than the 30×17 screen so the camera scrolls).
 const ROOM: Vector2i = Vector2i(40, 26)
@@ -92,10 +96,21 @@ func _build_tile_set(texture: Texture2D) -> TileSet:
 	var base: PackedVector2Array = [
 		Vector2(-6, 0), Vector2(6, 0), Vector2(6, half), Vector2(-6, half)
 	]
+	var skip: Dictionary[Vector2i, bool] = {}
+	for first: Vector2i in ANIMATED:
+		for i: int in range(1, ANIMATED[first][0]):
+			skip[first + Vector2i(i, 0)] = true
 	for y: int in SHEET.y:
 		for x: int in SHEET.x:
 			var coords: Vector2i = Vector2i(x, y)
+			if skip.has(coords):
+				continue
 			source.create_tile(coords)
+			if ANIMATED.has(coords):
+				source.set_tile_animation_columns(coords, ANIMATED[coords][0])
+				source.set_tile_animation_frames_count(coords, ANIMATED[coords][0])
+				for i: int in ANIMATED[coords][0]:
+					source.set_tile_animation_frame_duration(coords, i, ANIMATED[coords][1])
 			var shape: PackedVector2Array = []
 			if coords in SOLID:
 				shape = full
@@ -117,7 +132,7 @@ func _build_scene(tile_set: TileSet) -> Error:
 	var ground: TileMapLayer = TileMapLayer.new()
 	ground.name = "Ground"
 	ground.tile_set = tile_set
-	ground.z_index = -1
+	ground.z_index = -2
 	_add(root, ground, root)
 	_paint_room(ground)
 

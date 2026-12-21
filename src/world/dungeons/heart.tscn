@@ -22,7 +22,7 @@ region = Rect2(144, 48, 16, 16)
 
 [sub_resource type="AtlasTexture" id="tex_WaystoneHeart"]
 atlas = ExtResource("sheet")
-region = Rect2(128, 32, 16, 16)
+region = Rect2(128, 240, 64, 16)
 
 [node name="Heart" type="Node2D"]
 script = ExtResource("dungeon")
@@ -65,6 +65,8 @@ target_spawn = &"FromHollow"
 prompt = "Return"
 title = "Waystone to Haven"
 texture = SubResource("tex_WaystoneHeart")
+frames = 4
+loop = true
 unlock_room = NodePath("../Arena")
 locked_message = "The waystone is dark while the Warden lives."
 

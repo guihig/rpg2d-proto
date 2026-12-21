@@ -54,6 +54,9 @@ weak spots, and ideas not yet done. Update it when you finish a feature (alongsi
     Spider Silk and Shade Essence. Hardcore was taken off the roadmap the same day.
 12. **Original art pass** (2026-12-21, user asked for "a new art style… like Vagante,
     Terraria, Shining Soul"): the Kenney atlas was replaced by a generated one.
+13. **Art v2** (2026-12-21, user asked for "more smoother art with scenery that blends well,
+    doors with animations"; picked all of: softer shading, blended transitions, animated
+    scenery, bigger heroes with walk frames).
 
 ## Design decisions and why
 - **Crafting** (`tools/content/craft_content.gd`):
@@ -79,6 +82,12 @@ weak spots, and ideas not yet done. Update it when you finish a feature (alongsi
 - **The new atlas keeps the old slot roles** (floor at (0,4), warrior at (0,8)…), so the swap
   only changed one texture path in 66 files and no map moved. New art goes in free slots
   (see the slot map in `ART_PIPELINE.md`).
+- **Blended terrain uses a dual grid** (one layer per terrain, offset half a tile) instead of
+  Godot's terrain autotiler: 16 tiles per terrain instead of 47, generated, and the
+  collision grid stays the plain square one underneath. The seam test in `test_art.gd`
+  caught a 1 px step once (noise not quite 0 on the border); keep that window exact.
+- **Hero frames are generated, not drawn**: one 16×24 drawing per character → 6 frames. It
+  only works if the legs are alone on rows 19–22 (the elder's cane had to stop at row 18).
 - **Readability rules that came out of the first in-game look:** keep floors quiet (the first
   floor had a pebble in every tile and showed a grid); the old grey stone slab tile read as
   random blocks where dungeons scatter it, so it became warm cobblestones.
@@ -94,15 +103,16 @@ the numbers to compare classes and catch regressions, not as absolute difficulty
   (fewer potions).
 
 ## Known issues / weak spots
-- Art is original but single-frame: no walk/attack animations yet (procedural bob, squash and
-  flash only). The HUD still uses Godot's default font.
+- Heroes walk and idle, but attacks are still the rotating weapon icon, and sprites only
+  face left/right. The bot's test room still uses the old square walls (it's a dev room).
+  The HUD still uses Godot's default font.
 - No audio yet.
 - The top-down bot can't aim ranged attacks (should fake mouse input).
 - Mage is fragile in packed rooms.
 - XP curve and drop rates are first guesses; they need human playtests.
 
 ## Ideas not done yet
-- Audio pass, original art pass (see `ART_PIPELINE.md`).
+- Audio pass; art follow-ups (attack frames, torch lighting; see `ART_PIPELINE.md`).
 - Talents: the other two branches per class (GDD: 3 × 5). Class active skills on keys 1–3
   (the input actions exist).
 - Crafting, next steps: Alchemy (potions from herbs; the potion economy is tight), a

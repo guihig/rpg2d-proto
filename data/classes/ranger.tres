@@ -4,7 +4,7 @@
 [ext_resource type="Resource" path="res://data/patterns/ranger_shot.tres" id="2_doyp5"]
 [ext_resource type="Resource" path="res://data/patterns/ranger_volley.tres" id="3_i4360"]
 [ext_resource type="Script" path="res://src/progression/class_data.gd" id="4_wxfjo"]
-[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="5_i6qni"]
+[ext_resource type="Texture2D" path="res://assets/sprites/characters.png" id="5_i6qni"]
 [ext_resource type="Script" path="res://src/items/item_data.gd" id="6_viavt"]
 [ext_resource type="Resource" path="res://data/items/hunting_spear.tres" id="7_ml2om"]
 [ext_resource type="Resource" path="res://data/items/health_potion.tres" id="8_k0t3w"]
@@ -34,7 +34,7 @@ crit_multiplier = 0.0
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_xq6by"]
 atlas = ExtResource("5_i6qni")
-region = Rect2(64, 144, 16, 16)
+region = Rect2(0, 24, 16, 24)
 
 [resource]
 script = ExtResource("4_wxfjo")
@@ -42,6 +42,7 @@ id = &"ranger"
 display_name = "Ranger"
 description = "Fast and fragile, fights from range. Hold attack for a piercing volley."
 sprite = SubResource("AtlasTexture_xq6by")
+sheet_row = 1
 base_stats = SubResource("Resource_3720j")
 growth = SubResource("Resource_fe2od")
 attack_style = 1

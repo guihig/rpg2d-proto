@@ -15,6 +15,9 @@ signal interacted(npc: Npc)
 @export var lines: PackedStringArray = []
 ## Idle bob (off for objects like chests).
 @export var bob: bool = true
+## Row in the hero sheet (assets/sprites/characters.png): 16×24 with idle
+## frames. -1 = a plain `texture`.
+@export var sheet_row: int = -1
 
 var _time: float = 0.0
 var _marker: String = ""
@@ -26,11 +29,26 @@ var _marker_timer: float = 0.0
 
 func _ready() -> void:
 	sprite.texture = texture
+	if sheet_row >= 0:
+		_use_hero_sheet()
 	sprite.flip_h = flip
 	interactable.prompt = prompt
 	interactable.title = display_name
 	interactable.interacted.connect(_on_interacted)
 	_time = randf() * TAU
+
+
+func _use_hero_sheet() -> void:
+	FrameAnimator.use_hero_sheet(sprite, sheet_row)
+	sprite.position.y = -12.0
+	bob = false  # the idle frames breathe on their own
+	var animator: FrameAnimator = FrameAnimator.new()
+	animator.sprite = sprite
+	animator.row_offset = sheet_row * FrameAnimator.HERO_FRAMES
+	animator.first = FrameAnimator.IDLE_FIRST
+	animator.count = FrameAnimator.IDLE_COUNT
+	animator.fps = 1.6
+	add_child(animator)
 
 
 func _process(delta: float) -> void:

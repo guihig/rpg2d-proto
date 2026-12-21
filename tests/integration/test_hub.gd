@@ -98,3 +98,24 @@ func test_gate_is_reachable_from_its_spawn() -> void:
 	await _load_hub()
 	await wait_physics_frames(2)
 	assert_eq(hub.player.focused_interactable, hub.get_node(^"World/CaveGate/Interactable"))
+
+
+func test_cave_gate_door_opens_when_the_player_comes_near() -> void:
+	await _load_hub()
+	var gate: TravelGate = hub.get_node(^"World/CaveGate")
+	assert_false(gate.is_open())
+	hub.player.global_position = gate.global_position + Vector2(0, 24)
+	await wait_seconds(0.5)
+	assert_true(gate.is_open())
+	assert_eq((gate.get_node(^"Sprite") as Sprite2D).frame, gate.frames - 1, "fully open")
+	hub.player.global_position = gate.global_position + Vector2(0, 160)
+	await wait_seconds(0.5)
+	assert_false(gate.is_open(), "closes behind the player")
+
+
+func test_townsfolk_use_the_animated_sheet() -> void:
+	await _load_hub()
+	var smith: Npc = hub.get_node(^"World/Smith")
+	assert_eq(smith.sprite.hframes, FrameAnimator.HERO_FRAMES)
+	assert_eq(hub.player.sprite.hframes, FrameAnimator.HERO_FRAMES)
+	assert_not_null(hub.player.animator)

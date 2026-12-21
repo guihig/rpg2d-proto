@@ -15,18 +15,6 @@
 [ext_resource type="Resource" path="res://data/crafting/haven_forge.tres" id="13_forge"]
 [ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="tex"]
 
-[sub_resource type="AtlasTexture" id="merchant_tex"]
-atlas = ExtResource("tex")
-region = Rect2(32, 112, 16, 16)
-
-[sub_resource type="AtlasTexture" id="elder_tex"]
-atlas = ExtResource("tex")
-region = Rect2(16, 176, 16, 16)
-
-[sub_resource type="AtlasTexture" id="smith_tex"]
-atlas = ExtResource("tex")
-region = Rect2(48, 112, 16, 16)
-
 [sub_resource type="AtlasTexture" id="chest_tex"]
 atlas = ExtResource("tex")
 region = Rect2(80, 112, 16, 16)
@@ -37,7 +25,7 @@ region = Rect2(32, 96, 16, 16)
 
 [sub_resource type="AtlasTexture" id="gate_tex"]
 atlas = ExtResource("tex")
-region = Rect2(160, 48, 32, 16)
+region = Rect2(0, 240, 128, 16)
 
 
 [node name="Hub" type="Node2D"]
@@ -56,19 +44,19 @@ position = Vector2(248, 232)
 [node name="Merchant" parent="World" instance=ExtResource("4_npc")]
 position = Vector2(88, 94)
 display_name = "Brannoc"
-texture = SubResource("merchant_tex")
+sheet_row = 6
 prompt = "Trade"
 
 [node name="Elder" parent="World" instance=ExtResource("4_npc")]
 position = Vector2(216, 168)
 display_name = "Elder Maribel"
-texture = SubResource("elder_tex")
+sheet_row = 8
 lines = PackedStringArray("The caves are quieter thanks to you.\nBut something at the Heart of the Hollow still breathes.", "Rest, trade, and go back down when you're ready.")
 
 [node name="Smith" parent="World" instance=ExtResource("4_npc")]
 position = Vector2(408, 104)
 display_name = "Tovin the Smith"
-texture = SubResource("smith_tex")
+sheet_row = 7
 flip = true
 lines = PackedStringArray("Forge is roaring again, thanks to that ore.", "Use my anvil any time. Ore and spider silk make good steel and grips.", "The rare stuff needs Shade Essence from the Hollow, and a practiced hand.")
 
@@ -93,6 +81,7 @@ target_spawn = &"FromHub"
 prompt = "Descend"
 title = "Gate to the Burrows"
 texture = SubResource("gate_tex")
+frames = 4
 
 [node name="HollowGate" parent="World" instance=ExtResource("5_gate")]
 position = Vector2(400, 32)
@@ -101,6 +90,7 @@ target_spawn = &"FromHub"
 prompt = "Descend"
 title = "Gate to the Hollow"
 texture = SubResource("gate_tex")
+frames = 4
 required_flag = &"reached_hollow"
 locked_message = "Sealed. Find the way down through the Burrows first."
 

@@ -22,15 +22,15 @@ region = Rect2(144, 48, 16, 16)
 
 [sub_resource type="AtlasTexture" id="tex_WaystoneLanding"]
 atlas = ExtResource("sheet")
-region = Rect2(128, 32, 16, 16)
+region = Rect2(128, 240, 64, 16)
 
 [sub_resource type="AtlasTexture" id="tex_HeartDoor"]
 atlas = ExtResource("sheet")
-region = Rect2(160, 48, 32, 16)
+region = Rect2(0, 240, 128, 16)
 
 [sub_resource type="AtlasTexture" id="tex_WaystoneSanctum"]
 atlas = ExtResource("sheet")
-region = Rect2(128, 32, 16, 16)
+region = Rect2(128, 240, 64, 16)
 
 [node name="Hollow" type="Node2D"]
 script = ExtResource("dungeon")
@@ -159,6 +159,8 @@ target_spawn = &"FromHollow"
 prompt = "Return"
 title = "Waystone to Haven"
 texture = SubResource("tex_WaystoneLanding")
+frames = 4
+loop = true
 
 [node name="HeartDoor" parent="World" instance=ExtResource("gate")]
 position = Vector2(144, 336)
@@ -166,6 +168,7 @@ target_spawn = &"Default"
 prompt = "Open"
 title = "The Heart of the Hollow"
 texture = SubResource("tex_HeartDoor")
+frames = 4
 unlock_room = NodePath("../BossRoom")
 locked_message = "Something vast breathes behind this door. (Boss: coming soon)"
 
@@ -176,6 +179,8 @@ target_spawn = &"FromHollow"
 prompt = "Return"
 title = "Waystone to Haven"
 texture = SubResource("tex_WaystoneSanctum")
+frames = 4
+loop = true
 unlock_room = NodePath("../Sanctum")
 locked_message = "The waystone is dark. Clear the sanctum first."
 

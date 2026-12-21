@@ -4,7 +4,7 @@
 [ext_resource type="Resource" path="res://data/patterns/mage_bolt.tres" id="2_ntoji"]
 [ext_resource type="Resource" path="res://data/patterns/mage_nova.tres" id="3_7i70b"]
 [ext_resource type="Script" path="res://src/progression/class_data.gd" id="4_b4jg5"]
-[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="5_srxku"]
+[ext_resource type="Texture2D" path="res://assets/sprites/characters.png" id="5_srxku"]
 [ext_resource type="Script" path="res://src/items/item_data.gd" id="6_wtygw"]
 [ext_resource type="Resource" path="res://data/items/oak_wand.tres" id="7_ttxsn"]
 [ext_resource type="Resource" path="res://data/items/health_potion.tres" id="8_4clds"]
@@ -37,7 +37,7 @@ crit_multiplier = 0.0
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_sw8na"]
 atlas = ExtResource("5_srxku")
-region = Rect2(0, 112, 16, 16)
+region = Rect2(0, 48, 16, 24)
 
 [resource]
 script = ExtResource("4_b4jg5")
@@ -45,6 +45,7 @@ id = &"mage"
 display_name = "Mage"
 description = "Glass cannon with magic bolts. Hold attack for a close-range nova."
 sprite = SubResource("AtlasTexture_sw8na")
+sheet_row = 2
 base_stats = SubResource("Resource_gaqei")
 growth = SubResource("Resource_bcgfw")
 attack_style = 1

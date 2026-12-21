@@ -18,7 +18,7 @@
 
 [sub_resource type="AtlasTexture" id="tex_WaystoneEntrance"]
 atlas = ExtResource("sheet")
-region = Rect2(128, 32, 16, 16)
+region = Rect2(128, 240, 64, 16)
 
 [sub_resource type="AtlasTexture" id="tex_StairsDown"]
 atlas = ExtResource("sheet")
@@ -26,7 +26,7 @@ region = Rect2(144, 48, 16, 16)
 
 [sub_resource type="AtlasTexture" id="tex_WaystoneDeep"]
 atlas = ExtResource("sheet")
-region = Rect2(128, 32, 16, 16)
+region = Rect2(128, 240, 64, 16)
 
 [node name="Burrows" type="Node2D"]
 script = ExtResource("dungeon")
@@ -150,6 +150,8 @@ target_spawn = &"FromDungeon"
 prompt = "Return"
 title = "Waystone to Haven"
 texture = SubResource("tex_WaystoneEntrance")
+frames = 4
+loop = true
 
 [node name="StairsDown" parent="World" instance=ExtResource("gate")]
 position = Vector2(96, 320)
@@ -168,6 +170,8 @@ target_spawn = &"FromDungeon"
 prompt = "Return"
 title = "Waystone to Haven"
 texture = SubResource("tex_WaystoneDeep")
+frames = 4
+loop = true
 unlock_room = NodePath("../DeepNest")
 locked_message = "The waystone is dark. Clear the nest first."
 

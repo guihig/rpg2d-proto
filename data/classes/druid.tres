@@ -4,7 +4,7 @@
 [ext_resource type="Resource" path="res://data/patterns/druid_thorns.tres" id="2_0c33o"]
 [ext_resource type="Resource" path="res://data/patterns/druid_bloom.tres" id="3_35ciw"]
 [ext_resource type="Script" path="res://src/progression/class_data.gd" id="4_g3x4n"]
-[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="5_tslkq"]
+[ext_resource type="Texture2D" path="res://assets/sprites/characters.png" id="5_tslkq"]
 [ext_resource type="Script" path="res://src/items/item_data.gd" id="6_afn7e"]
 [ext_resource type="Resource" path="res://data/items/sapling_totem.tres" id="7_7lp64"]
 [ext_resource type="Resource" path="res://data/items/health_potion.tres" id="8_5dshn"]
@@ -37,7 +37,7 @@ crit_multiplier = 0.0
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_apfy1"]
 atlas = ExtResource("5_tslkq")
-region = Rect2(64, 128, 16, 16)
+region = Rect2(0, 120, 16, 24)
 
 [resource]
 script = ExtResource("4_g3x4n")
@@ -45,6 +45,7 @@ id = &"druid"
 display_name = "Druid"
 description = "Sturdy caster with thorn spreads. Hold attack to bloom: heal + thorns."
 sprite = SubResource("AtlasTexture_apfy1")
+sheet_row = 5
 base_stats = SubResource("Resource_8dct0")
 growth = SubResource("Resource_sxxd6")
 attack_style = 1

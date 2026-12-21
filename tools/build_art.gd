@@ -1,52 +1,68 @@
 extends SceneTree
-## Builds the game's own art atlas, assets/tilesets/world_atlas.png (16×16 grid
-## of 16 px tiles), from:
+## Builds the game's art from text sources:
+##   assets/tilesets/world_atlas.png   tiles, props, items, enemies (16×24 grid of 16 px)
+##   assets/sprites/characters.png     heroes and townsfolk, 16×24, one row of frames each
+## Sources:
 ##   - assets/_source/palette.gpl: the project palette. The first word of each
 ##     color's name is its key ("k outline" -> 'k'). '.' is transparent.
-##   - procedural tiles painted below (floors, rock, wall tops, bricks, slabs),
-##     seeded, so every run gives the same pixels;
-##   - pixel maps in assets/_source/art/*.txt, drawn on top:
+##   - procedural ground (here) and blended terrain transitions
+##     (tools/content/art_terrain.gd), seeded, so every run gives the same pixels;
+##   - pixel maps in assets/_source/art/*.txt:
 ##       = <name> <col> <row> [<w>x<h>] [outline] [over] [from=<name>] [swap=ab,cd]
-##       <h*16 rows of w*16 keys>
-##     outline: add a 1 px 'k' outline around the shape (leave a 1 px margin).
-##     over: draw over what is there (keep the tile underneath) instead of
-##     clearing the slot. from + swap: copy another sprite, swapping keys
-##     (a->b, c->d), e.g. a recolored item.
-## Slots keep the roles of the old placeholder atlas (see docs/ART_PIPELINE.md),
-## so maps, items and scenes find the same things at the same coordinates.
+##     outline: add a 1 px outline tinted from the color it touches (leave a 1 px
+##     margin). over: keep the tile underneath. from + swap: copy another sprite,
+##     swapping keys (a->b, c->d), e.g. a recolor or an animation frame.
+##   - hero maps in assets/_source/art/heroes.txt (`= <name> hero <row>`, 16×24),
+##     expanded into idle and walk frames by tools/content/art_heroes.gd.
+## See docs/ART_PIPELINE.md for the style rules and the slot map.
 ##   godot --headless -s tools/build_art.gd
-## Re-running OVERWRITES the atlas. Edit the pixel maps or this file instead.
+## Re-running OVERWRITES both PNGs. Edit the sources instead.
 
+const ArtTerrain = preload("res://tools/content/art_terrain.gd")
+const ArtHeroes = preload("res://tools/content/art_heroes.gd")
 const PALETTE_PATH: String = "res://assets/_source/palette.gpl"
 const ART_DIR: String = "res://assets/_source/art/"
 const OUT_PATH: String = "res://assets/tilesets/world_atlas.png"
+const HEROES_PATH: String = "res://assets/sprites/characters.png"
 const TILE: int = 16
-const SHEET: Vector2i = Vector2i(16, 16)
+const SHEET: Vector2i = Vector2i(16, 24)
+const BAYER: Array[int] = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5]
+const SHADOW: Color = Color(0.08, 0.04, 0.12)
 
-var _palette: Dictionary[String, Color] = {}
-var _image: Image
+var image: Image
+var palette: Dictionary[String, Color] = {}
+var errors: int = 0
 var _rng: RandomNumberGenerator = RandomNumberGenerator.new()
 var _sprites: Array[Dictionary] = []
+var _heroes: Array[Dictionary] = []
 var _by_name: Dictionary[String, Dictionary] = {}
-var _errors: int = 0
 
 
 func _init() -> void:
 	_load_palette()
-	_image = Image.create_empty(SHEET.x * TILE, SHEET.y * TILE, false, Image.FORMAT_RGBA8)
-	_rng.seed = 20261221
+	image = Image.create_empty(SHEET.x * TILE, SHEET.y * TILE, false, Image.FORMAT_RGBA8)
 	_paint_tiles()
+	ArtTerrain.new(self).paint()
 	for file: String in DirAccess.get_files_at(ART_DIR):
 		if file.ends_with(".txt"):
 			_parse(ART_DIR + file)
 	for sprite: Dictionary in _sprites:
 		_draw_sprite(sprite)
-	var err: Error = _image.save_png(ProjectSettings.globalize_path(OUT_PATH))
-	print("Art: %d sprites, %d errors, save %s" % [_sprites.size(), _errors, error_string(err)])
-	quit(0 if err == OK and _errors == 0 else 1)
+	_door_frames()
+	var err: Error = image.save_png(ProjectSettings.globalize_path(OUT_PATH))
+	var heroes: Image = ArtHeroes.new(self).build(_heroes)
+	DirAccess.make_dir_recursive_absolute(HEROES_PATH.get_base_dir())
+	var hero_err: Error = heroes.save_png(ProjectSettings.globalize_path(HEROES_PATH))
+	print(
+		(
+			"Art: %d sprites, %d heroes, %d errors, save %s / %s"
+			% [_sprites.size(), _heroes.size(), errors, error_string(err), error_string(hero_err)]
+		)
+	)
+	quit(0 if err == OK and hero_err == OK and errors == 0 else 1)
 
 
-# --- Palette and pixels ------------------------------------------------------
+# --- Palette and pixels (also used by the helpers) ----------------------------
 
 
 func _load_palette() -> void:
@@ -55,42 +71,78 @@ func _load_palette() -> void:
 		var words: PackedStringArray = line.replace("\t", " ").split(" ", false)
 		if words.size() < 4 or not words[0].is_valid_int():
 			continue
-		_palette[words[3]] = Color8(int(words[0]), int(words[1]), int(words[2]))
+		palette[words[3]] = Color8(int(words[0]), int(words[1]), int(words[2]))
 
 
-func _put(slot: Vector2i, x: int, y: int, key: String) -> void:
+func color(key: String) -> Color:
 	if key == ".":
-		_image.set_pixel(slot.x * TILE + x, slot.y * TILE + y, Color(0, 0, 0, 0))
-		return
-	if not _palette.has(key):
+		return Color(0, 0, 0, 0)
+	if not palette.has(key):
 		push_error("Art: unknown palette key '%s'" % key)
-		_errors += 1
-		return
-	_image.set_pixel(slot.x * TILE + x, slot.y * TILE + y, _palette[key])
+		errors += 1
+		return Color.MAGENTA
+	return palette[key]
 
 
-func _pixel(slot: Vector2i, x: int, y: int) -> Color:
-	return _image.get_pixel(slot.x * TILE + x, slot.y * TILE + y)
+func put(slot: Vector2i, x: int, y: int, key: String) -> void:
+	image.set_pixel(slot.x * TILE + x, slot.y * TILE + y, color(key))
 
 
-## A stable 0..1 value per pixel, so tiles look the same on every run.
-func _noise(slot: Vector2i, x: int, y: int, salt: int = 0) -> float:
-	var h: int = (slot.x * 73856093) ^ (slot.y * 19349663) ^ (x * 83492791) ^ (y * 2654435)
-	h = (h ^ (salt * 668265263)) & 0x7fffffff
+func put_color(slot: Vector2i, x: int, y: int, value: Color) -> void:
+	image.set_pixel(slot.x * TILE + x, slot.y * TILE + y, value)
+
+
+func pixel(slot: Vector2i, x: int, y: int) -> Color:
+	return image.get_pixel(slot.x * TILE + x, slot.y * TILE + y)
+
+
+## Smooth noise that repeats every 16 px in both directions (-1..1), so tiles
+## built from it join without seams. `salt` picks a different pattern.
+func wave(x: float, y: float, salt: int) -> float:
+	_rng.seed = 7919 * (salt + 1)
+	var total: float = 0.0
+	for i: int in 3:
+		var fx: int = _rng.randi_range(-2, 2)
+		var fy: int = _rng.randi_range(-2, 2)
+		if fx == 0 and fy == 0:
+			fx = 1
+		var phase: float = _rng.randf() * TAU
+		total += sin(TAU * (fx * x + fy * y) / TILE + phase) / (i + 1.0)
+	return total / 1.83
+
+
+## Ordered-dither threshold (0..1) for pixel (x, y): turns smooth values into
+## soft pixel patterns instead of noise.
+func dither(x: int, y: int) -> float:
+	return (BAYER[(y % 4) * 4 + (x % 4)] + 0.5) / 16.0
+
+
+## Picks one of `ramp` (dark..light) for a 0..1 value. Dithered between steps
+## by default; `clusters` rounds instead, giving clean patches of each tone.
+func ramp_key(ramp: String, value: float, x: int, y: int, clusters: bool = false) -> String:
+	var scaled: float = clampf(value, 0.0, 0.999) * (ramp.length() - 1)
+	var index: int = int(scaled)
+	if scaled - index > (0.5 if clusters else dither(x, y)):
+		index += 1
+	return ramp[mini(index, ramp.length() - 1)]
+
+
+## A stable 0..1 hash per pixel.
+func hash01(x: int, y: int, salt: int) -> float:
+	var h: int = (x * 73856093) ^ (y * 19349663) ^ (salt * 668265263)
 	h = ((h >> 13) ^ h) * 1274126177 & 0x7fffffff
 	return float(h % 10007) / 10007.0
 
 
-# --- Procedural tiles ----------------------------------------------------------
+# --- Base tiles ------------------------------------------------------------------
 
 
 func _paint_tiles() -> void:
-	# Rock between rooms (top-down void, side-view solid ground).
-	_rock(Vector2i(0, 0), 0)
-	_rock(Vector2i(0, 1), 1)
-	_rock(Vector2i(0, 2), 2)
-	# Wall tops: the side that faces the room gets a lit lip.
-	_cap(Vector2i(1, 0), [], [Vector2i(1, 1)])  # top-left corner
+	# Rock between rooms (solid; mostly hidden under the blended rock layer).
+	for variant: int in 3:
+		_rock(Vector2i(0, variant), variant)
+	# Town wall tops: the side that faces the town gets a lit lip.
+	_cap(Vector2i(1, 0), [], [Vector2i(1, 1)])
 	_cap(Vector2i(2, 0), [Vector2i.DOWN], [])
 	_cap(Vector2i(3, 0), [], [Vector2i(-1, 1)])
 	_cap(Vector2i(1, 1), [Vector2i.RIGHT], [])
@@ -99,59 +151,41 @@ func _paint_tiles() -> void:
 	_cap(Vector2i(1, 2), [], [Vector2i(1, -1)])
 	_cap(Vector2i(2, 2), [Vector2i.UP], [])
 	_cap(Vector2i(3, 2), [], [Vector2i(-1, -1)])
-	# Wall fronts (the banner is drawn over (5, 2) by a pixel map).
+	# Town wall fronts (the banner is drawn over (5, 2) by a pixel map).
 	_bricks(Vector2i(4, 3))
 	_bricks(Vector2i(5, 2))
-	# Floors.
-	_floor(Vector2i(0, 4), 0, 3)
-	_floor(Vector2i(1, 4), 3, 4)
-	_floor(Vector2i(2, 4), 0, 3)
+	# Floors: plain, with pebbles, in the shadow of a wall.
+	_floor(Vector2i(0, 4), 0, 11)
+	_floor(Vector2i(1, 4), 3, 12)
+	_floor(Vector2i(2, 4), 0, 11)
 	_shade_top(Vector2i(2, 4))
-	_slabs(Vector2i(6, 3))
+	_cobbles(Vector2i(6, 3))
 
 
 func _rock(slot: Vector2i, variant: int) -> void:
 	for y: int in TILE:
 		for x: int in TILE:
-			var n: float = _noise(slot, x, y)
-			_put(slot, x, y, "1" if n < 0.025 else "K")
-	if variant == 0:
-		return
-	# Rubble: a few lit chunks (variant 1) or a long crack (variant 2).
-	_rng.seed = 100 + variant
-	if variant == 1:
-		for i: int in 4:
-			var at: Vector2i = Vector2i(_rng.randi_range(1, 12), _rng.randi_range(1, 12))
-			_put(slot, at.x, at.y, "2")
-			_put(slot, at.x + 1, at.y, "1")
-			_put(slot, at.x, at.y + 1, "1")
-	else:
-		var x: int = 4
-		for y: int in range(2, 14):
-			_put(slot, x, y, "k")
-			if _rng.randf() < 0.4:
-				x = clampi(x + (1 if _rng.randf() < 0.6 else -1), 1, 14)
-			_put(slot, x + 1, y, "1")
+			var v: float = 0.35 + 0.3 * wave(x, y, 20 + variant)
+			put(slot, x, y, ramp_key("KK1", v, x, y, true))
 
 
-## Top of a wall seen from above: dark stone, a lit lip toward the room.
+## Top of a town wall seen from above: dark slate, a lit lip toward the town.
 func _cap(slot: Vector2i, lips: Array[Vector2i], corners: Array[Vector2i]) -> void:
 	for y: int in TILE:
 		for x: int in TILE:
-			var n: float = _noise(slot, x, y)
-			_put(slot, x, y, "1" if n < 0.03 else ("3" if n > 0.985 else "2"))
+			put(slot, x, y, ramp_key("123", 0.45 + 0.25 * wave(x, y, 30), x, y))
 	for lip: Vector2i in lips:
 		for i: int in TILE:
-			var edge: Vector2i = _edge_pixel(lip, i, 0)
-			var inner: Vector2i = _edge_pixel(lip, i, 1)
-			_put(slot, edge.x, edge.y, "4")
-			_put(slot, inner.x, inner.y, "3")
+			for depth: int in 3:
+				var at: Vector2i = _edge_pixel(lip, i, depth)
+				put(slot, at.x, at.y, ["5", "4", "3"][depth])
 	for corner: Vector2i in corners:
 		var cx: int = 15 if corner.x > 0 else 0
 		var cy: int = 15 if corner.y > 0 else 0
-		_put(slot, cx, cy, "4")
-		_put(slot, cx - corner.x, cy, "3")
-		_put(slot, cx, cy - corner.y, "3")
+		put(slot, cx, cy, "5")
+		put(slot, cx - corner.x, cy, "4")
+		put(slot, cx, cy - corner.y, "4")
+		put(slot, cx - corner.x, cy - corner.y, "3")
 
 
 ## Pixel `i` along the edge facing `side`, `depth` pixels in from it.
@@ -165,7 +199,7 @@ func _edge_pixel(side: Vector2i, i: int, depth: int) -> Vector2i:
 	return Vector2i(depth, i)
 
 
-## Wall front: rows of 4 px bricks, offset every other row.
+## Town wall front: 4 px brick courses, offset every other row, soft shading.
 func _bricks(slot: Vector2i) -> void:
 	for y: int in TILE:
 		var row: int = y / 4
@@ -174,101 +208,106 @@ func _bricks(slot: Vector2i) -> void:
 		for x: int in TILE:
 			var bx: int = (x + offset) % 8
 			var brick: int = (x + offset) / 8 + row * 3
-			var key: String = "3"
+			var tone: float = 0.45 + 0.2 * hash01(brick, row, 5) - 0.12 * in_row
+			var key: String = ramp_key("2345", tone, x, y)
 			if in_row == 3 or bx == 7:
 				key = "1"
 			elif in_row == 0:
-				key = "4"
-			elif in_row == 2 or bx == 6:
-				key = "2"
-			elif _noise(slot, brick, row, 7) < 0.3:
-				key = "2" if _noise(slot, x, y, 3) < 0.5 else "3"
-			_put(slot, x, y, key)
-	# Dark foot where the wall meets the floor.
+				key = "4" if bx > 0 else "3"
+			put(slot, x, y, key)
+	# Darker foot and a soft shadow line where the wall meets the floor.
 	for x: int in TILE:
-		_put(slot, x, 15, "1")
+		put(slot, x, 15, "1")
+		put(slot, x, 14, ramp_key("12", 0.5, x, 14))
 
 
-## Packed earth with a few pebbles and specks.
-func _floor(slot: Vector2i, pebbles: int, specks: int) -> void:
+## Packed earth: soft dithered patches, a few pebbles.
+func _floor(slot: Vector2i, pebbles: int, salt: int) -> void:
 	for y: int in TILE:
 		for x: int in TILE:
-			var n: float = _noise(slot, x, y)
-			var key: String = "8"
-			if n < 0.025:
-				key = "7"
-			elif n > 0.985:
-				key = "9"
-			_put(slot, x, y, key)
+			var v: float = 0.5 + 0.3 * wave(x, y, salt) + 0.12 * wave(x * 2, y * 2, salt + 50)
+			put(slot, x, y, ramp_key("789", v, x, y, true))
 	_rng.seed = slot.x * 31 + slot.y * 7 + 1
 	for i: int in pebbles:
 		var at: Vector2i = Vector2i(_rng.randi_range(1, 12), _rng.randi_range(1, 12))
-		_put(slot, at.x, at.y, "0")
-		_put(slot, at.x + 1, at.y, "9")
-		_put(slot, at.x, at.y + 1, "9")
-		_put(slot, at.x + 1, at.y + 1, "9")
-		_put(slot, at.x + 1, at.y + 2, "7")
-		_put(slot, at.x + 2, at.y + 1, "7")
-	for i: int in specks:
-		_put(slot, _rng.randi_range(0, 15), _rng.randi_range(0, 15), "7")
+		put(slot, at.x, at.y, "0")
+		put(slot, at.x + 1, at.y, "9")
+		put(slot, at.x, at.y + 1, "9")
+		put(slot, at.x + 1, at.y + 1, "8")
+		put(slot, at.x + 1, at.y + 2, "7")
 
 
-## Shadow cast by the wall above: the top rows go one step darker.
+## Shadow cast by the town wall above: a soft dark gradient over the floor.
 func _shade_top(slot: Vector2i) -> void:
-	var darker: Dictionary[Color, String] = {
-		_palette["9"]: "8", _palette["8"]: "7", _palette["7"]: "6", _palette["0"]: "9"
-	}
-	for y: int in 6:
+	for y: int in 7:
+		var strength: float = 0.55 * (1.0 - y / 7.0)
 		for x: int in TILE:
-			if y >= 3 and (x + y) % 2 == 1 and y != 3:
-				continue
-			if y == 5 and x % 4 != 0:
-				continue
-			var key: String = darker.get(_pixel(slot, x, y), "6")
-			_put(slot, x, y, key if y > 0 else "6")
+			var under: Color = pixel(slot, x, y)
+			put_color(slot, x, y, under.lerp(SHADOW, strength))
 
 
-## Cobblestones (town plaza, dungeon floor patches): irregular warm stones
-## from a wrapping Voronoi pattern, so the tile repeats without seams.
-func _slabs(slot: Vector2i) -> void:
+## Cobblestones: irregular warm stones from a wrapping Voronoi pattern.
+func _cobbles(slot: Vector2i) -> void:
+	for y: int in TILE:
+		for x: int in TILE:
+			put(slot, x, y, cobble_key(x, y))
+
+
+## Cobble pixel at (x, y) (wraps every 16 px). Also used by the blended layer.
+func cobble_key(x: int, y: int) -> String:
+	var edge: Callable = func(px: int, py: int) -> bool: return _cobble_edge(px, py)
+	if edge.call(x, y):
+		return "7"
+	if edge.call(x, y - 1) or edge.call(x - 1, y):
+		return "0"
+	if edge.call(x, y + 1) or edge.call(x + 1, y):
+		return "8"
+	return ramp_key("89", 0.6 + 0.3 * wave(x, y, 40), x, y)
+
+
+func _cobble_edge(x: int, y: int) -> bool:
+	x = posmod(x, TILE)
+	y = posmod(y, TILE)
 	_rng.seed = 6303
-	var centers: Array[Vector2] = []
+	var best: float = INF
+	var second: float = INF
 	for i: int in 5:
-		centers.append(Vector2(_rng.randf_range(0, TILE), _rng.randf_range(0, TILE)))
-	var cell: Array[int] = []
-	cell.resize(TILE * TILE)
-	var edge: Array[bool] = []
-	edge.resize(TILE * TILE)
-	for y: int in TILE:
-		for x: int in TILE:
-			var best: float = INF
-			var second: float = INF
-			var owner_index: int = 0
-			for i: int in centers.size():
-				var d: Vector2 = (Vector2(x + 0.5, y + 0.5) - centers[i]).abs()
-				d = Vector2(minf(d.x, TILE - d.x), minf(d.y, TILE - d.y))
-				var dist: float = d.length()
-				if dist < best:
-					second = best
-					best = dist
-					owner_index = i
-				elif dist < second:
-					second = dist
-			cell[y * TILE + x] = owner_index
-			edge[y * TILE + x] = second - best < 0.9
-	for y: int in TILE:
-		for x: int in TILE:
-			var key: String = "9"
-			if edge[y * TILE + x]:
-				key = "7"
-			elif edge[posmod(y - 1, TILE) * TILE + x] or edge[y * TILE + posmod(x - 1, TILE)]:
-				key = "0"
-			elif edge[posmod(y + 1, TILE) * TILE + x] or edge[y * TILE + posmod(x + 1, TILE)]:
-				key = "8"
-			_put(slot, x, y, key)
+		var c: Vector2 = Vector2(_rng.randf_range(0, TILE), _rng.randf_range(0, TILE))
+		var d: Vector2 = (Vector2(x + 0.5, y + 0.5) - c).abs()
+		d = Vector2(minf(d.x, TILE - d.x), minf(d.y, TILE - d.y))
+		var dist: float = d.length()
+		if dist < best:
+			second = best
+			best = dist
+		elif dist < second:
+			second = dist
+	return second - best < 0.9
 
 
-# --- Pixel maps ----------------------------------------------------------------
+# --- Door frames -----------------------------------------------------------------
+
+
+## The double door (10, 3)-(11, 3) opening in 4 frames at row 15, cols 0-7: the
+## two leaves slide apart and the dark doorway shows through.
+func _door_frames() -> void:
+	var closed: Image = image.get_region(Rect2i(10 * TILE, 3 * TILE, 2 * TILE, TILE))
+	for frame: int in 4:
+		var origin: Vector2i = Vector2i(frame * 2 * TILE, 15 * TILE)
+		var gap: int = [0, 4, 8, 11][frame]
+		for y: int in TILE:
+			for x: int in 2 * TILE:
+				var source: Color = closed.get_pixel(x, y)
+				var leaf: bool = x >= 4 and x < 28 and y >= 3 and y < 14
+				if leaf:
+					var from_x: int = x + gap if x < 16 else x - gap
+					var inside: bool = (x < 16 and from_x < 16) or (x >= 16 and from_x >= 16)
+					source = closed.get_pixel(from_x, y) if inside else color("K")
+					if not inside and y >= 10:
+						source = color("1")
+				image.set_pixelv(origin + Vector2i(x, y), source)
+
+
+# --- Pixel maps --------------------------------------------------------------------
 
 
 func _parse(path: String) -> void:
@@ -280,7 +319,10 @@ func _parse(path: String) -> void:
 			continue
 		if line.begins_with("="):
 			current = _header(line, path)
-			_sprites.append(current)
+			if current.hero:
+				_heroes.append(current)
+			else:
+				_sprites.append(current)
 			_by_name[current.name] = current
 		elif not line.is_empty() and not current.is_empty():
 			(current.rows as Array).append(line)
@@ -290,7 +332,8 @@ func _header(line: String, path: String) -> Dictionary:
 	var words: PackedStringArray = line.substr(1).split(" ", false)
 	var sprite: Dictionary = {
 		"name": words[0],
-		"slot": Vector2i(int(words[1]), int(words[2])),
+		"slot": Vector2i.ZERO,
+		"hero": words[1] == "hero",
 		"size": Vector2i.ONE,
 		"outline": false,
 		"over": false,
@@ -299,6 +342,10 @@ func _header(line: String, path: String) -> Dictionary:
 		"rows": [],
 		"file": path.get_file(),
 	}
+	if sprite.hero:
+		sprite.slot = Vector2i(0, int(words[2]))
+		return sprite
+	sprite.slot = Vector2i(int(words[1]), int(words[2]))
 	for word: String in words.slice(3):
 		if word.contains("x") and word.split("x")[0].is_valid_int():
 			sprite.size = Vector2i(int(word.split("x")[0]), int(word.split("x")[1]))
@@ -317,47 +364,60 @@ func _draw_sprite(sprite: Dictionary) -> void:
 	if sprite.from != "":
 		var source: Dictionary = _by_name.get(sprite.from, {})
 		if source.is_empty():
-			_fail(sprite, "unknown from=%s" % sprite.from)
+			fail(sprite, "unknown from=%s" % sprite.from)
 			return
 		rows = source.rows
 		if not sprite.outline:
 			sprite.outline = source.outline
 	var size: Vector2i = (sprite.size as Vector2i) * TILE
 	if rows.size() != size.y:
-		_fail(sprite, "has %d rows, needs %d" % [rows.size(), size.y])
+		fail(sprite, "has %d rows, needs %d" % [rows.size(), size.y])
 		return
-	var slot: Vector2i = sprite.slot
-	var mask: Array[PackedByteArray] = []
+	var keys: Array[String] = []
 	for y: int in size.y:
 		var row: String = rows[y]
 		if row.length() != size.x:
-			_fail(sprite, "row %d is %d wide, needs %d" % [y, row.length(), size.x])
+			fail(sprite, "row %d is %d wide, needs %d" % [y, row.length(), size.x])
 			return
-		var bits: PackedByteArray = PackedByteArray()
-		bits.resize(size.x)
 		for x: int in size.x:
-			var key: String = sprite.swap.get(row[x], row[x])
-			bits[x] = 0 if key == "." else 1
-			if key != "." or not sprite.over:
-				_put(slot, x, y, key)
-		mask.append(bits)
-	if sprite.outline:
-		_outline(slot, size, mask)
-
-
-## 1 px outline on every empty pixel next to (4-way) a filled one.
-func _outline(slot: Vector2i, size: Vector2i, mask: Array[PackedByteArray]) -> void:
+			keys.append(sprite.swap.get(row[x], row[x]))
+	var slot: Vector2i = sprite.slot
+	var target: Rect2i = Rect2i(slot * TILE, size)
 	for y: int in size.y:
 		for x: int in size.x:
-			if mask[y][x] == 1:
+			var key: String = keys[y * size.x + x]
+			if key != "." or not sprite.over:
+				image.set_pixelv(target.position + Vector2i(x, y), color(key))
+	if sprite.outline:
+		outline(image, target)
+
+
+## 1 px outline around every shape inside `rect`: each empty pixel next to a
+## filled one (4-way) takes a dark shade of that neighbor's color, so edges
+## stay soft (a "selective" outline) instead of flat black.
+func outline(target: Image, rect: Rect2i) -> void:
+	var filled: Array[bool] = []
+	filled.resize(rect.size.x * rect.size.y)
+	for y: int in rect.size.y:
+		for x: int in rect.size.x:
+			filled[y * rect.size.x + x] = (
+				target.get_pixel(rect.position.x + x, rect.position.y + y).a > 0.5
+			)
+	var dark: Color = color("k")
+	for y: int in rect.size.y:
+		for x: int in rect.size.x:
+			if filled[y * rect.size.x + x]:
 				continue
-			for d: Vector2i in [Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN]:
+			for d: Vector2i in [Vector2i.DOWN, Vector2i.UP, Vector2i.LEFT, Vector2i.RIGHT]:
 				var n: Vector2i = Vector2i(x, y) + d
-				if n.x >= 0 and n.y >= 0 and n.x < size.x and n.y < size.y and mask[n.y][n.x]:
-					_put(slot, x, y, "k")
+				if n.x < 0 or n.y < 0 or n.x >= rect.size.x or n.y >= rect.size.y:
+					continue
+				if filled[n.y * rect.size.x + n.x]:
+					var touched: Color = target.get_pixelv(rect.position + n)
+					target.set_pixelv(rect.position + Vector2i(x, y), dark.lerp(touched, 0.28))
 					break
 
 
-func _fail(sprite: Dictionary, why: String) -> void:
+func fail(sprite: Dictionary, why: String) -> void:
 	push_error("Art: %s (%s) %s" % [sprite.name, sprite.file, why])
-	_errors += 1
+	errors += 1

@@ -22,6 +22,8 @@ func physics_update(delta: float) -> void:
 	player.update_facing(input)
 	player.movement.accelerate_towards(input, delta)
 	player.movement.move(player)
+	if player.animator != null:
+		return  # the walk frames carry their own bob
 	_time += delta
 	player.sprite.position.y = -1.0 if fmod(_time * BOB_SPEED, TAU) < PI else 0.0
 

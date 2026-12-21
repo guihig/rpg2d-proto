@@ -2,12 +2,23 @@ class_name TravelGate
 extends Node2D
 ## Door/portal to another level. Interact → fade to `target_scene`, placing the
 ## player at the Marker2D named `target_spawn` under the new level's Spawns.
+## Animated when `texture` is a strip of `frames`: a door swings open while the
+## player is near (and closes behind them), a waystone pulses.
+
+## How close the player must be for a door to open.
+const OPEN_RADIUS: float = 48.0
+const DOOR_FPS: float = 10.0
+const LOOP_FPS: float = 5.0
 
 @export_file("*.tscn") var target_scene: String
 @export var target_spawn: StringName = &"Default"
 @export var prompt: String = "Enter"
 @export var title: String = ""
 @export var texture: Texture2D
+## Frames side by side in `texture` (1 = a still image).
+@export var frames: int = 1
+## true: the frames loop (a glow); false: a door that opens near the player.
+@export var loop: bool = false
 ## Locked until this EncounterRoom is cleared (optional).
 @export var unlock_room: NodePath
 ## Locked until the character has this flag (optional).
@@ -16,14 +27,18 @@ extends Node2D
 @export var locked_message: String = "Sealed."
 
 var locked: bool = false
+var _sprite: Sprite2D
+var _open: float = 0.0
+var _time: float = 0.0
 
 @onready var interactable: Interactable = $Interactable
 
 
 func _ready() -> void:
-	var sprite: Sprite2D = get_node_or_null(^"Sprite")
-	if sprite != null and texture != null:
-		sprite.texture = texture
+	_sprite = get_node_or_null(^"Sprite")
+	if _sprite != null and texture != null:
+		_sprite.texture = texture
+		_sprite.hframes = maxi(1, frames)
 	interactable.prompt = prompt
 	interactable.title = title
 	interactable.interacted.connect(_on_interacted)
@@ -33,6 +48,31 @@ func _ready() -> void:
 	if room != null and not room.is_cleared:
 		_set_locked(true)
 		room.cleared.connect(_set_locked.bind(false))
+
+
+func _process(delta: float) -> void:
+	if _sprite == null or frames <= 1:
+		return
+	if loop:
+		if not locked:
+			_time += delta
+		_sprite.frame = int(_time * LOOP_FPS) % frames
+		return
+	var target: float = 0.0
+	if not locked and _player_near():
+		target = frames - 1.0
+	_open = move_toward(_open, target, delta * DOOR_FPS)
+	_sprite.frame = roundi(_open)
+
+
+## True while the door is (partly) open.
+func is_open() -> bool:
+	return _open > 0.0
+
+
+func _player_near() -> bool:
+	var player: Node2D = get_tree().get_first_node_in_group(&"player") as Node2D
+	return player != null and player.global_position.distance_to(global_position) < OPEN_RADIUS
 
 
 func unlock() -> void:

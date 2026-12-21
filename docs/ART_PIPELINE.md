@@ -1,7 +1,8 @@
 # Art & Asset Pipeline
 
 All art is original and built from text: `tools/build_art.gd` paints
-`assets/tilesets/world_atlas.png` (256×256, a 16×16 grid of 16 px tiles) from the palette and
+`assets/tilesets/world_atlas.png` (256×384, a 16×24 grid of 16 px tiles) and
+`assets/sprites/characters.png` (heroes and townsfolk, 16×24 frames) from the palette and
 pixel maps in `assets/_source/`. No third-party art is used. (The Kenney Tiny Dungeon
 placeholder pack was removed in the art pass, 2026-12-21.)
 
@@ -14,14 +15,24 @@ Soul** (colorful chibi heroes with bold class silhouettes).
   skin, white, plus `k` outline and `K` void. No pure black: the darkest tones lean purple.
   Use only palette keys; add a color to the palette (with a key) before using it.
 - **Light** from the top-left: highlights on top and left edges, shade on bottom and right.
-- **Outlines:** sprites (characters, enemies, items, props) get a 1 px `k` outline, added
-  automatically (`outline` flag). Ground tiles have no outline.
-- **Ground:** warm earth floors, cobblestone streets and patches, dark slate wall tops with a
-  lit lip toward the room, brick wall fronts, near-black purple rock between rooms. Keep
-  floors quiet (few details) so actors and bullets stand out.
-- **Characters:** 16×16 chibi, facing **right** (the game flips them): head about rows 2–8, a
-  short body, feet on row 14. Each class has one strong silhouette feature (warrior crest,
-  mage hat, ranger hood, rogue mask, summoner circlet, druid antlers) and its own color.
+- **Shading (v2):** soft. Ramps are blended with a 4×4 ordered dither or rounded into clean
+  patches (`ramp_key`), driven by smooth noise that wraps every 16 px (`wave`), never per-pixel
+  static.
+- **Outlines:** sprites (characters, enemies, items, props) get a 1 px *selective* outline,
+  added automatically (`outline` flag): each outline pixel is a dark shade of the color it
+  touches (`k` mixed 28% toward it), so edges stay soft instead of flat black. Ground tiles
+  have no outline.
+- **Ground:** warm earth floors; rock, cobblestones and grass/moss are *blended terrains*
+  (below) with organic edges, never hard tile seams. Town walls (slate tops, brick fronts) stay
+  architectural and square. Keep floors quiet so actors and bullets stand out.
+- **Characters:** 16×24 chibi, facing **right** (the game flips them): head rows 1–12, body
+  13–18, **only legs on rows 19–22** (the walk frames split them), row 23 empty. Each class
+  has one strong silhouette feature (warrior crest, mage hat, ranger hood, rogue mask,
+  summoner circlet, druid antlers) and its own color.
+- **Animation:** heroes and townsfolk get 2 idle + 4 walk frames, generated from one drawing
+  (`tools/content/art_heroes.gd`: head dip; legs step apart with a 1 px body rise). Enemies
+  have 2 frames (row 16), doors 4 opening frames, the waystone a 4-frame glow, wall torches a
+  4-frame flicker (an animated tile). `FrameAnimator` plays sprite frames.
 - **Enemies:** cool and violet tones so they read as hostile against the warm floor; glowing
   eyes in red/violet.
 - **Bosses** are drawn at native size (Warden 32×32) and shown at scale 1.
@@ -31,14 +42,25 @@ Soul** (colorful chibi heroes with bold class silhouettes).
 
 ## Building the atlas
 ```
-godot --headless -s tools/build_art.gd      # writes assets/tilesets/world_atlas.png
+godot --headless -s tools/build_art.gd      # writes world_atlas.png + characters.png
 godot --headless --import                   # then re-import
 ```
-Re-running overwrites the atlas. Edit the sources, not the PNG:
-- **Procedural tiles** (in `tools/build_art.gd`, seeded so output never changes by itself):
-  rock, wall tops, bricks, floors, floor shadow, cobblestones.
-- **Pixel maps** in `assets/_source/art/*.txt` (`terrain`, `characters`, `creatures`,
-  `items`). Each starts with a header:
+Re-running overwrites both PNGs. Edit the sources, not the PNGs:
+- **Procedural tiles** (in `tools/build_art.gd`, deterministic): rock, wall tops, bricks,
+  floors, floor shadow, cobblestones, and the door's opening frames.
+- **Blended terrains** (`tools/content/art_terrain.gd`), "dual grid" autotiling: 16 tiles
+  per terrain, one per corner mask (top-left 1, top-right 2, bottom-left 4, bottom-right 8).
+  The edge follows a smooth field (the four corners blended plus wrapping noise that is 0 on
+  the tile border), so any two tiles meet without a seam (`tests/unit/test_art.gd` checks).
+  Rock has a cliff face on its south side and casts a soft shadow; cobbles leave loose stones
+  past the edge; grass has tufts and an overhang. Two variants per terrain, mixed by hash.
+- **Placing them** (`tools/content/terrain_painter.gd`): the map generators keep the normal
+  grid for floors and collision (rock tiles are solid), and add one `TileMapLayer` per
+  terrain, offset half a tile up-left, whose cell (x, y) shows the mask of map cells
+  (x-1..x, y-1..y). Ground is z -2, terrain layers and torches z -1, so the y-sorted map root
+  still draws them in order.
+- **Pixel maps** in `assets/_source/art/*.txt` (`terrain`, `creatures`, `items`, and
+  `heroes` for the 16×24 sheet: `= <name> hero <row>`). Each starts with a header:
   ```
   = <name> <col> <row> [<w>x<h>] [outline] [over] [from=<name>] [swap=ab,cd]
   ```
@@ -64,19 +86,27 @@ Slots kept the roles of the old placeholder atlas, so maps and scenes didn't mov
 | (6,4) spider silk · (8,4) shade essence |
 | (4,5) pillar · (6,5) barrel · (7,5) crate · (0,6) table · (1,6) stool · (2,6) anvil · (5,6) bars |
 | (8,2) waystone (dungeon travel point) |
-| (0,7) mage · (2,7) merchant · (3,7) smith · (0,8) warrior · (3,8) summoner · (4,8) druid · (3,9) rogue · (4,9) ranger · (1,11) elder |
 | (0,9) wisp (also the Wisp Echo) · (0,10) bat · (1,10) shade · (2,10) spider · (2,11) summoner minion |
 | (12..13, 0..1) Hollow Warden 32×32 |
 | (5,7) chest / Linen Pouch · (6,7) Traveler's Satchel · (7,7) Delver's Pack · (10,11) Hollowsilk Bag |
 | rows 8–11, cols 5–11 | weapons, shield, potions, shard, ore (see `items.txt` headers) |
-Free for new art: most of rows 12–15, columns 12–15 below row 4, and the gaps in rows 4–7.
+| row 12 / 17 | rock terrain, column = corner mask (variant 1 / 2) |
+| row 13 / 18 | cobblestone terrain · row 14 / 19 grass/moss terrain |
+| (0..7, 15) | door opening, 4 frames of 32×16 · (8..11, 15) waystone glow · (12..15, 15) torch |
+| row 16 | 2-frame enemies: bat (0–1), wisp (2–3), shade (4–5), spider (6–7), minion (8–9) |
+Free for new art: the old hero slots in rows 7–9 and 11 (cols 0–4), columns 12–15 of rows
+4–11, rows 20–23.
+
+`characters.png` rows (6 frames each: idle 0–1, walk 2–5): warrior 0, ranger 1, mage 2,
+rogue 3, summoner 4, druid 5, merchant 6, smith 7, elder 8. Classes point at their row with
+`ClassData.sheet_row`, NPCs with `Npc.sheet_row`.
 
 ## Still to do
-- Animations: everything is one frame plus procedural bob/squash/flash. Next: 2-frame walk
-  and idle for heroes, wing flaps for bats, flicker for wisps (add frames in free slots and
-  switch `Sprite2D` to `hframes` or `AnimatedSprite2D`).
-- Pixel font (the HUD still uses Godot's default font), particles, tile variants with
-  autotiling.
+- Attack frames for heroes (the weapon swing is still a rotating icon), facing up/down
+  frames, enemy attack poses, an animated boss.
+- Light: torches don't light anything yet (a `CanvasModulate` + `PointLight2D` pass would
+  suit the caves).
+- Pixel font (the HUD still uses Godot's default font), particles.
 
 ## Juice checklist
 Hit flash shader, 2–4 frame hitstop, screen shake (small), damage numbers, particle burst on

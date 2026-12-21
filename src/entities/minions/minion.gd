@@ -27,6 +27,14 @@ func _ready() -> void:
 	z_index = 1
 	_sprite = Sprite2D.new()
 	_sprite.texture = texture
+	if texture != null and texture.get_width() > texture.get_height():
+		# A strip of frames side by side (e.g. the summoner's flickering spirit).
+		_sprite.hframes = texture.get_width() / texture.get_height()
+		var frames: FrameAnimator = FrameAnimator.new()
+		frames.sprite = _sprite
+		frames.count = _sprite.hframes
+		frames.fps = 5.0
+		add_child(frames)
 	_sprite.modulate = Color(0.85, 0.75, 1.0, 0.85)
 	add_child(_sprite)
 	_emitter = PatternEmitter.new()

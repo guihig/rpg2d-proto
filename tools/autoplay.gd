@@ -1,12 +1,13 @@
 extends SceneTree
 ## Bot that plays the test room through the real input actions, for smoke tests
 ## and recordings (it presses the same actions a player would).
-##   godot --path . -s tools/autoplay.gd -- [seconds] [class id] [hub|boss] [noecho]
+##   godot --path . -s tools/autoplay.gd -- [seconds] [class id] [hub|boss|burrows|hollow] [noecho]
 ## With "boss" it starts in the Warden's arena with a level 4 character
 ## wearing the Wisp Echo (add "noecho" to fight without it). The bot spends
 ## talent points as it levels and uses the Echo when enemies are close.
 ## With "hub" it starts in town: talks to the elder, buys at the merchant, uses
 ## the stash, crafts twice at the forge, then takes the gate down and fights.
+## With "burrows" or "hollow" it starts at that dungeon's entrance.
 ##   godot --path . -s tools/autoplay.gd --write-movie out.avi --fixed-fps 30 -- 15 mage
 ## Saves go to user://autoplay_saves/ so a real save is never touched.
 ## Prints a summary at the end.
@@ -96,6 +97,8 @@ func _initialize() -> void:
 		bag.call(&"add", load("res://data/items/iron_ore.tres"), 10)
 		bag.call(&"add", load("res://data/items/spider_silk.tres"), 6)
 		change_scene_to_file(HUB_SCENE)
+	elif args.size() > 2 and args[2] in ["burrows", "hollow"]:
+		change_scene_to_file("res://src/world/dungeons/%s.tscn" % args[2])
 	else:
 		change_scene_to_file(SCENE)
 	await process_frame

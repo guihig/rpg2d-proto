@@ -168,7 +168,7 @@ func _rogue(items: Dictionary) -> void:
 	rogue.id = &"rogue"
 	rogue.display_name = "Rogue"
 	rogue.description = "Quick stabs, deadly crits. Hold attack to shadowstep through foes."
-	rogue.sprite = _builder._icon(3, 9)
+	_builder._hero(rogue, 3)
 	rogue.base_stats = (
 		_builder
 		. _stats(
@@ -201,7 +201,7 @@ func _summoner(items: Dictionary) -> void:
 	summoner.id = &"summoner"
 	summoner.display_name = "Summoner"
 	summoner.description = "Weak bolts, loyal spirits. Hold attack to bind a spirit (mana)."
-	summoner.sprite = _builder._icon(3, 8)
+	_builder._hero(summoner, 4)
 	summoner.base_stats = (
 		_builder
 		. _stats(
@@ -229,7 +229,9 @@ func _summoner(items: Dictionary) -> void:
 	)
 	summoner.charged_action = &"summon"
 	summoner.charged_mana_cost = 8
-	summoner.minion_texture = _builder._icon(2, 11)
+	var spirit: AtlasTexture = _builder._icon(8, 16)
+	spirit.region.size.x = 32  # two frames: minion_0, minion_1
+	summoner.minion_texture = spirit
 	summoner.minion_pattern = _builder._save(
 		_builder._pattern(
 			{"count": 1, "speed": 190.0, "damage": 2, "lifetime": 0.7, "windup": 0.0}
@@ -250,7 +252,7 @@ func _druid(items: Dictionary) -> void:
 	druid.id = &"druid"
 	druid.display_name = "Druid"
 	druid.description = "Sturdy caster with thorn spreads. Hold attack to bloom: heal + thorns."
-	druid.sprite = _builder._icon(4, 8)
+	_builder._hero(druid, 5)
 	druid.base_stats = (
 		_builder
 		. _stats(

@@ -55,6 +55,15 @@ func _icon(x: int, y: int) -> AtlasTexture:
 	return icon
 
 
+## Portrait (first frame) of hero sheet row `row`, 16×24.
+func _hero(data: ClassData, row: int) -> void:
+	var portrait: AtlasTexture = AtlasTexture.new()
+	portrait.atlas = load("res://assets/sprites/characters.png")
+	portrait.region = Rect2(0, row * 24, 16, 24)
+	data.sprite = portrait
+	data.sheet_row = row
+
+
 func _stats(values: Dictionary) -> StatBlock:
 	var stats: StatBlock = StatBlock.zero()
 	for stat: StringName in values:
@@ -324,7 +333,7 @@ func _build_classes() -> void:
 	warrior.id = &"warrior"
 	warrior.display_name = "Warrior"
 	warrior.description = "Sturdy melee fighter. Hold attack for a spinning sweep."
-	warrior.sprite = _icon(0, 8)
+	_hero(warrior, 0)
 	warrior.base_stats = _stats(
 		{
 			&"max_hp": 34,
@@ -350,7 +359,7 @@ func _build_classes() -> void:
 	ranger.id = &"ranger"
 	ranger.display_name = "Ranger"
 	ranger.description = "Fast and fragile, fights from range. Hold attack for a piercing volley."
-	ranger.sprite = _icon(4, 9)
+	_hero(ranger, 1)
 	ranger.base_stats = _stats(
 		{
 			&"max_hp": 26,
@@ -394,7 +403,7 @@ func _build_classes() -> void:
 	mage.id = &"mage"
 	mage.display_name = "Mage"
 	mage.description = "Glass cannon with magic bolts. Hold attack for a close-range nova."
-	mage.sprite = _icon(0, 7)
+	_hero(mage, 2)
 	mage.base_stats = _stats(
 		{
 			&"max_hp": 22,

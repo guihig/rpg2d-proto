@@ -29,6 +29,8 @@ var focused_interactable: Interactable
 var mana: float = 0.0
 ## Class-specific charged attacks (summon, bloom, mana costs).
 var abilities: ClassAbilities
+## Plays idle/walk frames when the class has a hero sheet row (else null).
+var animator: FrameAnimator
 var _dodge_cooldown_left: float = 0.0
 var _echo_cooldown_left: float = 0.0
 var _guard_left: float = 0.0
@@ -85,6 +87,11 @@ func _process(_delta: float) -> void:
 		sprite.visible = (Time.get_ticks_msec() / 60) % 2 == 0
 	else:
 		sprite.visible = true
+	if animator != null and not health.is_dead():
+		if velocity.length() > 12.0:
+			animator.play_walk()
+		else:
+			animator.play_idle()
 
 
 func _physics_process(delta: float) -> void:
@@ -126,7 +133,9 @@ func is_ranged() -> bool:
 
 func _apply_class() -> void:
 	var class_data: ClassData = character.class_data
-	if class_data.sprite != null:
+	if class_data.sheet_row >= 0:
+		_use_hero_sheet(class_data.sheet_row)
+	elif class_data.sprite != null:
 		sprite.texture = class_data.sprite
 	for hitbox: Hitbox in [slash_hitbox, spin_hitbox]:
 		hitbox.attack_stat = class_data.attack_stat
@@ -135,6 +144,19 @@ func _apply_class() -> void:
 	emitter.attack_stat = class_data.attack_stat
 	emitter.skill = class_data.main_skill
 	refresh_stats()
+
+
+## 16×24 animated sprite: feet stay where the 16×16 sprite's feet were.
+func _use_hero_sheet(row: int) -> void:
+	FrameAnimator.use_hero_sheet(sprite, row)
+	sprite.offset = Vector2(0, -4)
+	if animator == null:
+		animator = FrameAnimator.new()
+		animator.name = "Animator"
+		animator.sprite = sprite
+		add_child(animator)
+	animator.row_offset = row * FrameAnimator.HERO_FRAMES
+	animator.play_idle()
 
 
 ## Re-applies level, gear and skill bonuses to the StatsComponent.

@@ -8,8 +8,11 @@ enum AttackStyle { MELEE, RANGED }
 @export var id: StringName
 @export var display_name: String
 @export_multiline var description: String
-## Character sprite (16×16 region of the tileset).
+## Portrait: the first frame of the character (title screen, menus).
 @export var sprite: Texture2D
+## Row in the hero sheet (assets/sprites/characters.png) with this class's
+## idle and walk frames; -1 = just show `sprite`.
+@export var sheet_row: int = -1
 @export var base_stats: StatBlock
 ## Added once per level above 1.
 @export var growth: StatBlock
