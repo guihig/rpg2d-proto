@@ -121,3 +121,8 @@ func test_dungeon_maps_are_dark_with_torch_lights() -> void:
 		var lights: Node = map.get_node(^"TorchLights")
 		assert_gt(lights.get_child_count(), 0, "%s has torch lights" % id)
 		assert_eq(lights.get_child_count(), torches.get_used_cells().size(), "a light per torch")
+		var ground: TileMapLayer = map.get_node(^"Ground")
+		for cell: Vector2i in torches.get_used_cells():
+			assert_eq(
+				ground.get_cell_atlas_coords(cell), Vector2i(0, 1), "torch hangs on cliff rock"
+			)

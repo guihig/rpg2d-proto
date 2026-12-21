@@ -81,6 +81,11 @@ by `tools/build_test_room.gd`. After changing tiles, rebuild the maps that use t
 - Each wall torch gets a `FlickerLight` (warm, radius 88), placed by `build_dungeons.gd`
   under the map's `TorchLights`. Wisps carry a teal `FlickerLight` and an unshaded sprite;
   waystones glow teal in time with their pulse (off while sealed).
+- **Walls block light.** The tileset has an occlusion layer: rock tiles (0,0) and (0,2)
+  occlude the whole tile; the cliff rock (0,1), which `build_dungeons.gd` puts right above a
+  floor, occludes only its top half, so the cliff face drawn there still catches light from
+  the room. All cave lights cast hard-edged shadows (`CaveLighting.cast_shadows`). Torch
+  lights sit 5 px into the floor below the wall, outside the occluders.
 - Light textures are **banded** (5 hard rings, `CaveLighting.light_texture`) so light reads
   as pixel art, not a smooth blur.
 - **Readability rule:** anything that can hurt you or that you must read is unshaded

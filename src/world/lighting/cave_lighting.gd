@@ -56,13 +56,22 @@ static func unshaded(item: CanvasItem, children: bool = true) -> void:
 			(child as CanvasItem).use_parent_material = true
 
 
-## A soft point light of `radius` px.
+## A point light of `radius` px that casts shadows from the rock's occluders.
 static func make_light(radius: int, tint: Color, energy: float) -> PointLight2D:
 	var light: PointLight2D = PointLight2D.new()
 	light.texture = light_texture(radius)
 	light.color = tint
 	light.energy = energy
+	cast_shadows(light)
 	return light
+
+
+## Rock occluders (tile occlusion layer, see tools/build_test_room.gd) stop
+## this light: hard-edged shadows, to match the banded light.
+static func cast_shadows(light: Light2D) -> void:
+	light.shadow_enabled = true
+	light.shadow_filter = Light2D.SHADOW_FILTER_NONE
+	light.shadow_color = Color(0, 0, 0, 1)
 
 
 func _ready() -> void:

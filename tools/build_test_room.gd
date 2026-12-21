@@ -1,6 +1,6 @@
 extends SceneTree
-## Builds the placeholder TileSet (Kenney Tiny Dungeon, CC0) and paints the test
-## room's map (tiles + props only; actors live in src/world/test_room.tscn).
+## Builds the TileSet from the generated atlas (collision + light occluders)
+## and paints the test room's map (tiles + props only; actors live in src/world/test_room.tscn).
 ##   godot --headless --import && godot --headless -s tools/build_test_room.gd
 ## Re-running overwrites src/world/test_room_map.tscn. Once you paint the map in
 ## the editor, stop running this script (or change the layout here first).
@@ -50,6 +50,11 @@ const SOLID: Array[Vector2i] = [
 	Vector2i(0, 1),
 	Vector2i(0, 2),
 ]
+## Rock that blocks light (cave lights cast shadows, see CaveLighting): the
+## whole tile, except the cliff rock that build_dungeons.gd places above a
+## floor, which blocks only its top half so its cliff face still catches light.
+const OCCLUDE_FULL: Array[Vector2i] = [Vector2i(0, 0), Vector2i(0, 2)]
+const OCCLUDE_TOP_HALF: Array[Vector2i] = [Vector2i(0, 1)]
 ## Props: collider on the bottom part only, so characters can overlap their tops.
 const PROPS: Array[Vector2i] = [PILLAR, BARREL, CHEST]
 
@@ -85,6 +90,7 @@ func _build_tile_set(texture: Texture2D) -> TileSet:
 	tile_set.add_physics_layer()
 	tile_set.set_physics_layer_collision_layer(0, WORLD_LAYER)
 	tile_set.set_physics_layer_collision_mask(0, 0)
+	tile_set.add_occlusion_layer()
 
 	var source: TileSetAtlasSource = TileSetAtlasSource.new()
 	source.texture = texture
@@ -122,6 +128,19 @@ func _build_tile_set(texture: Texture2D) -> TileSet:
 				var data: TileData = source.get_tile_data(coords, 0)
 				data.add_collision_polygon(0)
 				data.set_collision_polygon_points(0, 0, shape)
+			var occluder: PackedVector2Array = []
+			if coords in OCCLUDE_FULL:
+				occluder = full
+			elif coords in OCCLUDE_TOP_HALF:
+				occluder = [
+					Vector2(-half, -half), Vector2(half, -half), Vector2(half, 0), Vector2(-half, 0)
+				]
+			if not occluder.is_empty():
+				var polygon: OccluderPolygon2D = OccluderPolygon2D.new()
+				polygon.polygon = occluder
+				var tile: TileData = source.get_tile_data(coords, 0)
+				tile.set_occluder_polygons_count(0, 1)
+				tile.set_occluder_polygon(0, 0, polygon)
 	return tile_set
 
 

@@ -15,8 +15,11 @@ const CORRIDOR_WIDTH: int = 3
 
 const FLOOR: Vector2i = Vector2i(0, 4)
 const FLOOR_SPECKS: Vector2i = Vector2i(1, 4)
-## Rock between rooms (solid). The blended Rock layer draws over it.
-const VOID_TILES: Array[Vector2i] = [Vector2i(0, 0), Vector2i(0, 1), Vector2i(0, 2)]
+## Rock between rooms (solid, blocks light). The blended Rock layer draws over it.
+const VOID_TILES: Array[Vector2i] = [Vector2i(0, 0), Vector2i(0, 2)]
+## Rock right above a floor: blocks light only in its top half, so the cliff
+## face drawn there (by the Rock layer) is lit from the room.
+const CLIFF_ROCK: Vector2i = Vector2i(0, 1)
 ## Animated wall torch (4 frames, see tools/build_test_room.gd).
 const TORCH: Vector2i = Vector2i(12, 15)
 ## Torches hang on the wall every this many tiles along a room's top edge.
@@ -308,6 +311,8 @@ func _save_map(
 			var tile: Vector2i = FLOOR_SPECKS if h % 9 == 0 else FLOOR
 			if not cells.has(cell):
 				tile = VOID_TILES[h % VOID_TILES.size()]
+				if cells.has(cell + Vector2i.DOWN):
+					tile = CLIFF_ROCK
 				rock[cell] = true
 			ground.set_cell(cell, 0, tile)
 	_paint_blends(root, rock, cells, bounds, rooms)

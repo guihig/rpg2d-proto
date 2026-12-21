@@ -115,3 +115,27 @@ func test_unshaded_reaches_children_unless_asked_not_to() -> void:
 	add_child_autofree(boss_like)
 	CaveLighting.unshaded(boss_like, false)
 	assert_false(body.use_parent_material, "the body stays lit by the scene")
+
+
+func test_rock_tiles_block_light_and_cliff_rock_only_its_top_half() -> void:
+	var tile_set: TileSet = load("res://assets/tilesets/world_tiles.tres")
+	var source: TileSetAtlasSource = tile_set.get_source(0)
+	assert_eq(tile_set.get_occlusion_layers_count(), 1)
+	var rock: TileData = source.get_tile_data(Vector2i(0, 0), 0)
+	assert_eq(rock.get_occluder_polygons_count(0), 1)
+	var cliff: OccluderPolygon2D = source.get_tile_data(Vector2i(0, 1), 0).get_occluder_polygon(
+		0, 0
+	)
+	for point: Vector2 in cliff.polygon:
+		assert_lte(point.y, 0.0, "cliff rock leaves its lower half (the cliff face) lit")
+	var floor_tile: TileData = source.get_tile_data(Vector2i(0, 4), 0)
+	assert_eq(floor_tile.get_occluder_polygons_count(0), 0)
+
+
+func test_cave_lights_cast_shadows() -> void:
+	var light: PointLight2D = CaveLighting.make_light(16, Color.WHITE, 1.0)
+	assert_true(light.shadow_enabled)
+	light.free()
+	var torch: FlickerLight = FlickerLight.new()
+	add_child_autofree(torch)
+	assert_true(torch.shadow_enabled)

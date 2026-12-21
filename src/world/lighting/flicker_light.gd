@@ -18,6 +18,7 @@ func _ready() -> void:
 	texture = CaveLighting.light_texture(radius)
 	color = tint
 	energy = strength
+	CaveLighting.cast_shadows(self)
 	_time = randf() * 100.0
 	_speed = randf_range(0.8, 1.25)
 

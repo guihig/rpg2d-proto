@@ -61,6 +61,9 @@ weak spots, and ideas not yet done. Update it when you finish a feature (alongsi
     The user also spotted that the player could walk into the town wall at the banners and
     seemed to stand inside gate doors: the banner tile was never solid (since art v1), and
     the door sprite tied with the player in the y-sort. Both fixed, with hub tests.
+    Then light occluders on the rock (user request): a full-tile occluder on rock, a
+    top-half one on the "cliff rock" above floors, so cliff faces stay lit. Occluder
+    interiors are in shadow in Godot 2D, which is why the cliff row needs the half shape.
 
 ## Design decisions and why
 - **Crafting** (`tools/content/craft_content.gd`):
@@ -116,9 +119,8 @@ the numbers to compare classes and catch regressions, not as absolute difficulty
 - XP curve and drop rates are first guesses; they need human playtests.
 
 ## Ideas not done yet
-- Audio pass; art follow-ups (attack frames; see `ART_PIPELINE.md`). Lighting ideas: light
-  occluders on rock so light doesn't spill over walls, glowing projectiles that light the
-  floor, a darker Heart arena for the boss.
+- Audio pass; art follow-ups (attack frames; see `ART_PIPELINE.md`). Lighting ideas:
+  glowing projectiles that light the floor, a darker Heart arena for the boss.
 - Talents: the other two branches per class (GDD: 3 × 5). Class active skills on keys 1–3
   (the input actions exist).
 - Crafting, next steps: Alchemy (potions from herbs; the potion economy is tight), a
