@@ -16,6 +16,7 @@ var _pierce_left: int = 0
 
 func _ready() -> void:
 	super._ready()
+	CaveLighting.unshaded(self)  # bullets always read, even in the dark
 	body_entered.connect(_on_body_entered)
 	hit.connect(_on_hit)
 	hit_once_per_target = true

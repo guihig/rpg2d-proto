@@ -24,6 +24,7 @@ const RIM_BL: Vector2i = Vector2i(1, 2)
 const RIM_B: Vector2i = Vector2i(2, 2)
 const RIM_BR: Vector2i = Vector2i(3, 2)
 const WALL_FACE: Vector2i = Vector2i(4, 3)
+const WALL_BANNER: Vector2i = Vector2i(5, 2)
 const FLOOR: Vector2i = Vector2i(0, 4)
 const FLOOR_SPECKS: Vector2i = Vector2i(1, 4)
 const FLOOR_STONES: Vector2i = Vector2i(6, 3)
@@ -43,6 +44,7 @@ const SOLID: Array[Vector2i] = [
 	RIM_B,
 	RIM_BR,
 	WALL_FACE,
+	WALL_BANNER,
 	# Rock "ceiling" between rooms in generated dungeons.
 	Vector2i(0, 0),
 	Vector2i(0, 1),

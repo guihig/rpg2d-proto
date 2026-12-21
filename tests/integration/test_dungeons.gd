@@ -108,3 +108,16 @@ func test_elder_offers_then_completes_quest() -> void:
 	box._close()
 	assert_eq(GameState.character.quest_state(quest), QuestLog.Status.DONE)
 	assert_gte(GameState.character.gold, quest.reward_gold)
+
+
+func test_dungeon_maps_are_dark_with_torch_lights() -> void:
+	for id: String in ["burrows", "hollow", "heart"]:
+		var map: Node = (
+			(load("res://src/world/dungeons/%s_map.tscn" % id) as PackedScene).instantiate()
+		)
+		add_child_autofree(map)
+		assert_true(map.get_node(^"Darkness") is CaveLighting, "%s is dark" % id)
+		var torches: TileMapLayer = map.get_node(^"Torches")
+		var lights: Node = map.get_node(^"TorchLights")
+		assert_gt(lights.get_child_count(), 0, "%s has torch lights" % id)
+		assert_eq(lights.get_child_count(), torches.get_used_cells().size(), "a light per torch")

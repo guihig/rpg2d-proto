@@ -3,6 +3,7 @@
 [ext_resource type="Script" path="res://src/entities/enemies/enemy.gd" id="1_enemy"]
 [ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_sheet"]
 [ext_resource type="Script" path="res://src/core/components/frame_animator.gd" id="40_frames"]
+[ext_resource type="Script" path="res://src/world/lighting/flicker_light.gd" id="41_light"]
 [ext_resource type="Resource" path="res://data/enemies/wisp.tres" id="3_data"]
 [ext_resource type="Script" path="res://src/core/components/stats_component.gd" id="4_stats"]
 [ext_resource type="Script" path="res://src/core/components/health_component.gd" id="5_health"]
@@ -23,6 +24,9 @@
 atlas = ExtResource("2_sheet")
 region = Rect2(32, 256, 32, 16)
 
+[sub_resource type="CanvasItemMaterial" id="Material_glow"]
+light_mode = 1
+
 [sub_resource type="CircleShape2D" id="CircleShape2D_body"]
 radius = 4.0
 
@@ -37,8 +41,16 @@ script = ExtResource("1_enemy")
 data = ExtResource("3_data")
 
 [node name="Sprite" type="Sprite2D" parent="."]
+material = SubResource("Material_glow")
 texture = SubResource("AtlasTexture_body")
 hframes = 2
+
+[node name="Glow" type="PointLight2D" parent="."]
+script = ExtResource("41_light")
+radius = 40
+tint = Color(0.5, 0.95, 1, 1)
+strength = 0.8
+flicker = 0.2
 
 [node name="Frames" type="Node" parent="."]
 script = ExtResource("40_frames")

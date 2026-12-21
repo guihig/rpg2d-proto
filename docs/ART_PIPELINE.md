@@ -74,6 +74,20 @@ by `tools/build_test_room.gd`. After changing tiles, rebuild the maps that use t
 (`build_hub`, `build_dungeons`); after moving an item icon, edit its coords in
 `tools/build_content.gd` / `tools/content/*.gd` and run `build_content`.
 
+## Lighting (caves only; the town is daylight)
+- `CaveLighting` (a `CanvasModulate`, `src/world/lighting/`) darkens each generated dungeon
+  map to `DARK` and hangs a small warm lantern (radius 96) on the player. The HUD is on a
+  CanvasLayer, so it is never darkened.
+- Each wall torch gets a `FlickerLight` (warm, radius 88), placed by `build_dungeons.gd`
+  under the map's `TorchLights`. Wisps carry a teal `FlickerLight` and an unshaded sprite;
+  waystones glow teal in time with their pulse (off while sealed).
+- Light textures are **banded** (5 hard rings, `CaveLighting.light_texture`) so light reads
+  as pixel art, not a smooth blur.
+- **Readability rule:** anything that can hurt you or that you must read is unshaded
+  (`CaveLighting.unshaded`): projectiles, damage/float text, interaction prompts, pickups,
+  boss telegraphs (the boss's body stays lit normally). The darkness was lightened once
+  after spiders and bats nearly vanished in dark corners; keep enemies visible.
+
 ## Slot map (col, row)
 Slots kept the roles of the old placeholder atlas, so maps and scenes didn't move.
 | Slots | What |
@@ -104,8 +118,6 @@ rogue 3, summoner 4, druid 5, merchant 6, smith 7, elder 8. Classes point at the
 ## Still to do
 - Attack frames for heroes (the weapon swing is still a rotating icon), facing up/down
   frames, enemy attack poses, an animated boss.
-- Light: torches don't light anything yet (a `CanvasModulate` + `PointLight2D` pass would
-  suit the caves).
 - Pixel font (the HUD still uses Godot's default font), particles.
 
 ## Juice checklist

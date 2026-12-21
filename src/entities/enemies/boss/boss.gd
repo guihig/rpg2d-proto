@@ -26,6 +26,8 @@ var charge_direction: Vector2 = Vector2.RIGHT
 func _ready() -> void:
 	super._ready()
 	add_to_group(BOSS_GROUP)
+	# Telegraphs (drawn here) stay readable in the dark; the body is lit normally.
+	CaveLighting.unshaded(self, false)
 	var boss_data: BossData = data as BossData
 	(slam_hitbox.get_node(^"Shape").shape as CircleShape2D).radius = boss_data.slam_radius
 	slam_hitbox.base_damage = boss_data.slam_damage

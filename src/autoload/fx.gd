@@ -55,6 +55,7 @@ func float_text(parent: Node, world_pos: Vector2, text: String, color: Color) ->
 	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	label.size = Vector2(64, 12)
 	label.z_index = 50
+	CaveLighting.unshaded(label)
 	var frame: int = Engine.get_physics_frames()
 	if frame - _last_text_frame < 12 and world_pos.distance_to(_last_text_pos) < 24.0:
 		_text_stack += 1

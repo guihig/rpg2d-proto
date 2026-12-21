@@ -21,6 +21,11 @@ const VOID_TILES: Array[Vector2i] = [Vector2i(0, 0), Vector2i(0, 1), Vector2i(0,
 const TORCH: Vector2i = Vector2i(12, 15)
 ## Torches hang on the wall every this many tiles along a room's top edge.
 const TORCH_EVERY: int = 6
+## Where a torch's light sits in its cell: just under the flame, so it pools
+## on the floor in front of the wall.
+const TORCH_LIGHT_OFFSET: Vector2 = Vector2(8, 16)
+const CAVE_LIGHTING: String = "res://src/world/lighting/cave_lighting.gd"
+const TORCH_LIGHT: String = "res://src/world/lighting/flicker_light.gd"
 const PILLAR: Vector2i = Vector2i(4, 5)
 const BARREL: Vector2i = Vector2i(6, 5)
 const BONES: Vector2i = Vector2i(5, 4)
@@ -367,6 +372,27 @@ func _paint_blends(
 			var wall: Vector2i = Vector2i(x, rect.position.y - 1)
 			if rock.has(wall) and cells.has(wall + Vector2i.DOWN):
 				torches.set_cell(wall, 0, TORCH)
+	_add_lights(root, torches)
+
+
+## The cave's darkness (CaveLighting) and a FlickerLight per torch.
+func _add_lights(root: Node2D, torches: TileMapLayer) -> void:
+	var darkness: CanvasModulate = CanvasModulate.new()
+	darkness.name = "Darkness"
+	darkness.set_script(load(CAVE_LIGHTING))
+	root.add_child(darkness)
+	darkness.owner = root
+	var lights: Node2D = Node2D.new()
+	lights.name = "TorchLights"
+	root.add_child(lights)
+	lights.owner = root
+	for cell: Vector2i in torches.get_used_cells():
+		var light: PointLight2D = PointLight2D.new()
+		light.name = "Torch%d_%d" % [cell.x, cell.y]
+		light.set_script(load(TORCH_LIGHT))
+		light.position = torches.position + Vector2(cell * TILE) + TORCH_LIGHT_OFFSET
+		lights.add_child(light)
+		light.owner = root
 
 
 ## Marks floor cells inside an ellipse with a wobbly edge.

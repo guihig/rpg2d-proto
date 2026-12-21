@@ -26,6 +26,7 @@ static func make(item: ItemData, count: int = 1) -> ItemStack:
 
 func _ready() -> void:
 	monitoring = false
+	CaveLighting.unshaded(self)
 	body_entered.connect(_on_body_entered)
 	if stack != null:
 		sprite.texture = stack.item.icon

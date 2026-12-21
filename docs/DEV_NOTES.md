@@ -57,6 +57,10 @@ weak spots, and ideas not yet done. Update it when you finish a feature (alongsi
 13. **Art v2** (2026-12-21, user asked for "more smoother art with scenery that blends well,
     doors with animations"; picked all of: softer shading, blended transitions, animated
     scenery, bigger heroes with walk frames).
+14. **Cave lighting** (2026-12-21): dark dungeons lit by torches, a lantern, wisps.
+    The user also spotted that the player could walk into the town wall at the banners and
+    seemed to stand inside gate doors: the banner tile was never solid (since art v1), and
+    the door sprite tied with the player in the y-sort. Both fixed, with hub tests.
 
 ## Design decisions and why
 - **Crafting** (`tools/content/craft_content.gd`):
@@ -112,7 +116,9 @@ the numbers to compare classes and catch regressions, not as absolute difficulty
 - XP curve and drop rates are first guesses; they need human playtests.
 
 ## Ideas not done yet
-- Audio pass; art follow-ups (attack frames, torch lighting; see `ART_PIPELINE.md`).
+- Audio pass; art follow-ups (attack frames; see `ART_PIPELINE.md`). Lighting ideas: light
+  occluders on rock so light doesn't spill over walls, glowing projectiles that light the
+  floor, a darker Heart arena for the boss.
 - Talents: the other two branches per class (GDD: 3 × 5). Class active skills on keys 1–3
   (the input actions exist).
 - Crafting, next steps: Alchemy (potions from herbs; the potion economy is tight), a

@@ -54,7 +54,7 @@ src/items/         ItemData/EquipmentData/LootTable classes, Inventory, ItemDB, 
                    pickups, shop, crafting/ (RecipeData, RecipeBook)
 src/progression/   ClassData, Character (saved data), XpCurve, talents/ (TalentData, TalentBook)
 src/quests/        QuestData, QuestLog
-src/world/         Level base, hub, generated dungeons, TravelGate, test room
+src/world/         Level base, hub, generated dungeons, TravelGate, lighting, test room
 src/ui/            HUD, title, inventory, stash, shop, talents, dialogue, menus, UiTheme
 data/              .tres instances (the actual content)
 tools/             generators (content, maps, levels, input map) and the autoplay bots
@@ -146,7 +146,9 @@ Milestones 0–2 are done. Milestone 3 (vertical slice) is mostly done:
   Smithing skill.
 - **Art:** an original style (dark caves, warm earth, chibi heroes, soft tinted outlines);
   blended dual-grid terrain, 16×24 heroes with idle/walk frames, animated doors, torches,
-  waystones and enemies (`FrameAnimator`); bosses drawn at native size.
+  waystones and enemies (`FrameAnimator`); dark caves lit by torches, a player lantern and
+  glowing wisps (`src/world/lighting/`: `CaveLighting`, `FlickerLight`; anything you must
+  read in the dark calls `CaveLighting.unshaded`); bosses drawn at native size.
 
 Key hooks:
 - **Quests:** `data/quests/*.tres` (`QuestData.giver` = the Npc's `display_name`). Progress is
@@ -164,5 +166,5 @@ Key hooks:
   applies it (`refresh_stats`). Items are found by id through `ItemDB`.
 
 Next (from the roadmap):
-- Audio pass; art follow-ups: attack frames, torch lighting, pixel font.
+- Audio pass; art follow-ups: attack frames, pixel font.
 - The other two talent branches per class; skill keys 1–3.

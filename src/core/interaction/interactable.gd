@@ -29,6 +29,7 @@ var focused: bool = false:
 func _ready() -> void:
 	add_to_group(GROUP)
 	z_index = 5
+	CaveLighting.unshaded(self)
 
 
 func interact(player: Node2D) -> void:

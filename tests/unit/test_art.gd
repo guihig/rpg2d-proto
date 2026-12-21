@@ -90,3 +90,28 @@ func test_terrain_tiles_meet_without_seams() -> void:
 				if left.a > 0.9 and right.a > 0.9:
 					continue
 				assert_eq(left.a > 0.9, right.a > 0.9, "mask %d -> %d row %d" % [a, b, y])
+
+
+func test_light_texture_is_banded_and_cached() -> void:
+	var texture: Texture2D = CaveLighting.light_texture(32)
+	assert_eq(texture.get_width(), 64)
+	assert_same(CaveLighting.light_texture(32), texture, "one texture per radius")
+	var gradient: Gradient = (texture as GradientTexture2D).gradient
+	assert_eq(gradient.interpolation_mode, Gradient.GRADIENT_INTERPOLATE_CONSTANT)
+
+
+func test_unshaded_reaches_children_unless_asked_not_to() -> void:
+	var parent: Node2D = Node2D.new()
+	var child: Sprite2D = Sprite2D.new()
+	parent.add_child(child)
+	add_child_autofree(parent)
+	CaveLighting.unshaded(parent)
+	var material: CanvasItemMaterial = parent.material
+	assert_eq(material.light_mode, CanvasItemMaterial.LIGHT_MODE_UNSHADED)
+	assert_true(child.use_parent_material)
+	var boss_like: Node2D = Node2D.new()
+	var body: Sprite2D = Sprite2D.new()
+	boss_like.add_child(body)
+	add_child_autofree(boss_like)
+	CaveLighting.unshaded(boss_like, false)
+	assert_false(body.use_parent_material, "the body stays lit by the scene")

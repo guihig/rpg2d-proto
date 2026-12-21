@@ -119,3 +119,20 @@ func test_townsfolk_use_the_animated_sheet() -> void:
 	assert_eq(smith.sprite.hframes, FrameAnimator.HERO_FRAMES)
 	assert_eq(hub.player.sprite.hframes, FrameAnimator.HERO_FRAMES)
 	assert_not_null(hub.player.animator)
+
+
+func test_town_wall_blocks_the_player_at_banners_and_gates() -> void:
+	await _load_hub()
+	var player: Player = hub.player
+	for x: int in [9, 15, 20]:  # banner, gate, banner
+		player.global_position = Vector2(x * 16 + 8, 64)
+		for i: int in 40:
+			player.velocity = Vector2(0, -120)
+			player.move_and_slide()
+		assert_gte(player.global_position.y, 32.0, "wall at column %d stops the player" % x)
+
+
+func test_gate_door_draws_behind_the_player() -> void:
+	await _load_hub()
+	var gate: TravelGate = hub.get_node(^"World/CaveGate")
+	assert_lt((gate.get_node(^"Sprite") as Sprite2D).z_index, hub.player.z_index)

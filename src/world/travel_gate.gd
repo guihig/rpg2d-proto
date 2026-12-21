@@ -9,6 +9,9 @@ extends Node2D
 const OPEN_RADIUS: float = 48.0
 const DOOR_FPS: float = 10.0
 const LOOP_FPS: float = 5.0
+## A looping gate (a waystone) glows: a soft teal light that pulses with it.
+const GLOW_COLOR: Color = Color(0.45, 1.0, 0.9)
+const GLOW_RADIUS: int = 40
 
 @export_file("*.tscn") var target_scene: String
 @export var target_spawn: StringName = &"Default"
@@ -30,6 +33,7 @@ var locked: bool = false
 var _sprite: Sprite2D
 var _open: float = 0.0
 var _time: float = 0.0
+var _glow: PointLight2D
 
 @onready var interactable: Interactable = $Interactable
 
@@ -39,6 +43,14 @@ func _ready() -> void:
 	if _sprite != null and texture != null:
 		_sprite.texture = texture
 		_sprite.hframes = maxi(1, frames)
+	if not loop:
+		# Doors and stairs are part of the wall/floor: always behind characters,
+		# even when a player standing at the wall ties with the gate's y.
+		_sprite.z_index = -1
+	if loop and frames > 1:
+		_glow = CaveLighting.make_light(GLOW_RADIUS, GLOW_COLOR, 0.8)
+		_glow.position = Vector2(0, -8)
+		add_child(_glow)
 	interactable.prompt = prompt
 	interactable.title = title
 	interactable.interacted.connect(_on_interacted)
@@ -57,6 +69,9 @@ func _process(delta: float) -> void:
 		if not locked:
 			_time += delta
 		_sprite.frame = int(_time * LOOP_FPS) % frames
+		if _glow != null:
+			_glow.enabled = not locked
+			_glow.energy = 0.7 + 0.25 * sin(_time * TAU * LOOP_FPS / frames)
 		return
 	var target: float = 0.0
 	if not locked and _player_near():
