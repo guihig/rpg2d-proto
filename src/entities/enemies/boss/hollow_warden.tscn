@@ -15,6 +15,7 @@
 [ext_resource type="Script" path="res://src/entities/enemies/states/dead.gd" id="15_dead"]
 [ext_resource type="Script" path="res://src/combat/patterns/pattern_emitter.gd" id="16_emitter"]
 [ext_resource type="Script" path="res://src/core/components/hitbox.gd" id="18_hitbox"]
+[ext_resource type="Script" path="res://src/world/lighting/flicker_light.gd" id="40_light"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_body"]
 atlas = ExtResource("2_sheet")
@@ -47,6 +48,14 @@ polygon = PackedVector2Array(-12, -2, 0, -4, 12, -2, 12, 2, 0, 4, -12, 2)
 [node name="Sprite" type="Sprite2D" parent="."]
 modulate = Color(1, 1, 1, 1)
 texture = SubResource("AtlasTexture_body")
+
+[node name="Glow" type="PointLight2D" parent="."]
+position = Vector2(0, -6)
+script = ExtResource("40_light")
+radius = 56
+tint = Color(0.72, 0.5, 1, 1)
+strength = 0.65
+flicker = 0.18
 
 [node name="Collision" type="CollisionShape2D" parent="."]
 position = Vector2(0, 6)

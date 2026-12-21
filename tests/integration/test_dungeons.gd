@@ -126,3 +126,15 @@ func test_dungeon_maps_are_dark_with_torch_lights() -> void:
 			assert_eq(
 				ground.get_cell_atlas_coords(cell), Vector2i(0, 1), "torch hangs on cliff rock"
 			)
+
+
+func test_boss_arena_is_darker_than_the_caves() -> void:
+	var heart: Node = (load("res://src/world/dungeons/heart_map.tscn") as PackedScene).instantiate()
+	var burrows: Node = (
+		(load("res://src/world/dungeons/burrows_map.tscn") as PackedScene).instantiate()
+	)
+	add_child_autofree(heart)
+	add_child_autofree(burrows)
+	var arena: Color = (heart.get_node(^"Darkness") as CaveLighting).color
+	var cave: Color = (burrows.get_node(^"Darkness") as CaveLighting).color
+	assert_lt(arena.get_luminance(), cave.get_luminance() * 0.6)

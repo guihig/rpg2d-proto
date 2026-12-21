@@ -81,6 +81,9 @@ by `tools/build_test_room.gd`. After changing tiles, rebuild the maps that use t
 - Each wall torch gets a `FlickerLight` (warm, radius 88), placed by `build_dungeons.gd`
   under the map's `TorchLights`. Wisps carry a teal `FlickerLight` and an unshaded sprite;
   waystones glow teal in time with their pulse (off while sealed).
+- **The boss arena is much darker** (`"darkness"` in the Heart's layout →
+  `CaveLighting.dark`), so the torches, the lantern and the Warden's own violet glow
+  (a `FlickerLight` in `hollow_warden.tscn`) pool in it. Telegraphs and bullets stay unshaded.
 - **Walls block light.** The tileset has an occlusion layer: rock tiles (0,0) and (0,2)
   occlude the whole tile; the cliff rock (0,1), which `build_dungeons.gd` puts right above a
   floor, occludes only its top half, so the cliff face drawn there still catches light from

@@ -187,6 +187,9 @@ func _layouts() -> Array[Dictionary]:
 		{
 			"id": "heart",
 			"title": "The Heart of the Hollow",
+			# Much deeper dark than the other caves (CaveLighting.DARK), so the
+			# torches, the lantern and the Warden's glow pool in it.
+			"darkness": Color(0.2, 0.17, 0.29),
 			"flag": "reached_heart",
 			"rooms":
 			[
@@ -316,6 +319,8 @@ func _save_map(
 				rock[cell] = true
 			ground.set_cell(cell, 0, tile)
 	_paint_blends(root, rock, cells, bounds, rooms)
+	if layout.has("darkness"):
+		root.get_node(^"Darkness").set(&"dark", layout.darkness)
 
 	# Pillars in the corners of big rooms, bones scattered by hash.
 	for rect: Rect2i in rooms:

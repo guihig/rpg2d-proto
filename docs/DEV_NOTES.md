@@ -64,6 +64,7 @@ weak spots, and ideas not yet done. Update it when you finish a feature (alongsi
     Then light occluders on the rock (user request): a full-tile occluder on rock, a
     top-half one on the "cliff rock" above floors, so cliff faces stay lit. Occluder
     interiors are in shadow in Godot 2D, which is why the cliff row needs the half shape.
+    Then a much darker boss arena (user request), with a violet glow on the Warden.
 
 ## Design decisions and why
 - **Crafting** (`tools/content/craft_content.gd`):
@@ -120,7 +121,7 @@ the numbers to compare classes and catch regressions, not as absolute difficulty
 
 ## Ideas not done yet
 - Audio pass; art follow-ups (attack frames; see `ART_PIPELINE.md`). Lighting ideas:
-  glowing projectiles that light the floor, a darker Heart arena for the boss.
+  glowing projectiles that light the floor; the Warden's glow could flare on its roars.
 - Talents: the other two branches per class (GDD: 3 × 5). Class active skills on keys 1–3
   (the input actions exist).
 - Crafting, next steps: Alchemy (potions from herbs; the potion economy is tight), a

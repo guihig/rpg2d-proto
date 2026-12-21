@@ -18,6 +18,10 @@ const BANDS: int = 5
 static var _textures: Dictionary[int, Texture2D] = {}
 static var _unshaded: CanvasItemMaterial
 
+## Darkness away from any light (set per level by tools/build_dungeons.gd; the
+## boss arena is much darker).
+@export var dark: Color = DARK
+
 
 ## A round, banded light texture `radius` px across its half.
 static func light_texture(radius: int) -> Texture2D:
@@ -76,7 +80,7 @@ static func cast_shadows(light: Light2D) -> void:
 
 func _ready() -> void:
 	add_to_group(GROUP)
-	color = DARK
+	color = dark
 	_add_lantern.call_deferred()
 
 
