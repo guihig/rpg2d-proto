@@ -13,7 +13,7 @@
 [ext_resource type="Resource" path="res://data/shops/haven_merchant.tres" id="11_shopdata"]
 [ext_resource type="Script" path="res://src/ui/crafting/craft_screen.gd" id="12_craft"]
 [ext_resource type="Resource" path="res://data/crafting/haven_forge.tres" id="13_forge"]
-[ext_resource type="Texture2D" path="res://assets/tilesets/kenney_tiny_dungeon.png" id="tex"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="tex"]
 
 [sub_resource type="AtlasTexture" id="merchant_tex"]
 atlas = ExtResource("tex")
@@ -21,7 +21,7 @@ region = Rect2(32, 112, 16, 16)
 
 [sub_resource type="AtlasTexture" id="elder_tex"]
 atlas = ExtResource("tex")
-region = Rect2(64, 128, 16, 16)
+region = Rect2(16, 176, 16, 16)
 
 [sub_resource type="AtlasTexture" id="smith_tex"]
 atlas = ExtResource("tex")

@@ -8,7 +8,7 @@ extends SceneTree
 const TalentContent = preload("res://tools/content/talent_content.gd")
 const ClassContent = preload("res://tools/content/class_content.gd")
 const CraftContent = preload("res://tools/content/craft_content.gd")
-const SHEET: String = "res://assets/tilesets/kenney_tiny_dungeon.png"
+const SHEET: String = "res://assets/tilesets/world_atlas.png"
 
 var _texture: Texture2D
 var _items: Dictionary[StringName, ItemData] = {}
@@ -178,7 +178,7 @@ func _build_items(affixes: AffixPool) -> void:
 		{
 			"id": &"iron_ore",
 			"name": "Iron Ore",
-			"icon": Vector2i(6, 3),
+			"icon": Vector2i(0, 11),
 			"rarity": r.COMMON,
 			"stack": 99,
 			"value": 3,
@@ -250,7 +250,7 @@ func _build_items(affixes: AffixPool) -> void:
 		{
 			"id": &"hunting_spear",
 			"name": "Hunting Spear",
-			"icon": Vector2i(11, 10),
+			"icon": Vector2i(3, 11),
 			"rarity": r.COMMON,
 			"slot": weapon,
 			"type": &"spear",
@@ -260,7 +260,7 @@ func _build_items(affixes: AffixPool) -> void:
 		{
 			"id": &"war_pike",
 			"name": "War Pike",
-			"icon": Vector2i(11, 10),
+			"icon": Vector2i(4, 11),
 			"rarity": r.RARE,
 			"slot": weapon,
 			"type": &"spear",
@@ -301,7 +301,7 @@ func _build_items(affixes: AffixPool) -> void:
 		{
 			"id": &"crystal_staff",
 			"name": "Crystal Staff",
-			"icon": Vector2i(10, 10),
+			"icon": Vector2i(9, 11),
 			"rarity": r.RARE,
 			"slot": weapon,
 			"type": &"staff",

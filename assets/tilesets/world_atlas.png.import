@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://usu1j7iuqxtd"
-path="res://.godot/imported/kenney_tiny_dungeon.png-56cb8cd18be11ce948b1315c1e66bbb2.ctex"
+uid="uid://ep7lt0bumuuf"
+path="res://.godot/imported/world_atlas.png-dce515b27697ebe5949eacdd8ce9610e.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/tilesets/kenney_tiny_dungeon.png"
-dest_files=["res://.godot/imported/kenney_tiny_dungeon.png-56cb8cd18be11ce948b1315c1e66bbb2.ctex"]
+source_file="res://assets/tilesets/world_atlas.png"
+dest_files=["res://.godot/imported/world_atlas.png-dce515b27697ebe5949eacdd8ce9610e.ctex"]
 
 [params]
 

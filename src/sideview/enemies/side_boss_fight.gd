@@ -23,7 +23,7 @@ const STUN_TIME: float = 1.1
 const RECOVER_TIME: float = 0.4
 const MAX_LEAP_X: float = 200.0
 ## The scene's sprite scale (squashed while winding up).
-const SPRITE_SCALE: Vector2 = Vector2(3.0, 3.0)
+const SPRITE_SCALE: Vector2 = Vector2.ONE
 
 var boss: Boss:
 	get:

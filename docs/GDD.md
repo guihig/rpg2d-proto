@@ -54,5 +54,5 @@ Each class has a basic attack, a charged attack, 3 active skills, 1 Echo slot an
 
 ## Open questions
 - Procedural or hand-made dungeon rooms? (Proposed: hand-made rooms stitched in random order.)
-- Art: original pixel art, or start from a CC0 pack (Kenney, OpenGameArt) as placeholders?
+- ~~Art: original or a CC0 placeholder pack?~~ Original pixel art, generated from text sources (see `ART_PIPELINE.md`).
 - Working title and setting/lore.

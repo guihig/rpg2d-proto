@@ -57,6 +57,8 @@ weak spots, and ideas not yet done. Update it when you finish a feature (alongsi
 10. **Wall jump, the Matron's Den, the Brood Matron boss.**
 11. **Crafting bench** (2026-12-21): Tovin's Forge at the Haven anvil, a Smithing skill,
     Spider Silk and Shade Essence. Hardcore was taken off the roadmap the same day.
+12. **Original art pass** (2026-12-21, user asked for "a new art style… like Vagante,
+    Terraria, Shining Soul"): the Kenney atlas was replaced by a generated one.
 
 ## Design decisions and why
 - **Side view reuses the top-down code** (inheritance for the player, shared Enemy/Boss
@@ -110,6 +112,16 @@ weak spots, and ideas not yet done. Update it when you finish a feature (alongsi
 - **Drop rates** were lowered on purpose (user request). Potions are now scarcer, so the
   potion economy is the main thing to watch.
 
+- **Art is generated from text** (`tools/build_art.gd` + `assets/_source/`), like the levels:
+  reproducible, diffable, and editable without a paint program. Aseprite is in the dev shell
+  if hand-painting is ever wanted; export into the same slots.
+- **The new atlas keeps the old slot roles** (floor at (0,4), warrior at (0,8)…), so the swap
+  only changed one texture path in 66 files and no map moved. New art goes in free slots
+  (see the slot map in `ART_PIPELINE.md`).
+- **Readability rules that came out of the first in-game look:** keep floors quiet (the first
+  floor had a pebble in every tile and showed a grid); the old grey stone slab tile read as
+  random blocks where dungeons scatter it, so it became warm cobblestones.
+
 ## Balance measured with the bots
 The bots aren't players: they don't dodge bullets well, and they don't aim the mouse. Use
 the numbers to compare classes and catch regressions, not as absolute difficulty.
@@ -128,7 +140,8 @@ the numbers to compare classes and catch regressions, not as absolute difficulty
   (fewer potions).
 
 ## Known issues / weak spots
-- Placeholder art everywhere (Kenney atlas, scaled sprites). The Matron is a 3× spider tile.
+- Art is original but single-frame: no walk/attack animations yet (procedural bob, squash and
+  flash only). The HUD still uses Godot's default font.
 - No audio yet.
 - The top-down bot can't aim ranged attacks (should fake mouse input).
 - Side view:

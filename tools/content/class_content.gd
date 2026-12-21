@@ -24,7 +24,7 @@ func build_items(affixes: AffixPool, items: Dictionary) -> void:
 		{
 			"id": &"twin_fang",
 			"name": "Twin Fang",
-			"icon": Vector2i(7, 8),
+			"icon": Vector2i(5, 11),
 			"rarity": r.UNCOMMON,
 			"type": &"dagger",
 			"mods": [[&"attack", 2], [&"crit_chance", 0.06]],
@@ -33,7 +33,7 @@ func build_items(affixes: AffixPool, items: Dictionary) -> void:
 		{
 			"id": &"nightglass_kris",
 			"name": "Nightglass Kris",
-			"icon": Vector2i(7, 8),
+			"icon": Vector2i(6, 11),
 			"rarity": r.RARE,
 			"type": &"dagger",
 			"mods": [[&"attack", 3], [&"crit_chance", 0.08], [&"crit_multiplier", 0.25]],
@@ -71,7 +71,7 @@ func build_items(affixes: AffixPool, items: Dictionary) -> void:
 		{
 			"id": &"sapling_totem",
 			"name": "Sapling Totem",
-			"icon": Vector2i(7, 10),
+			"icon": Vector2i(7, 11),
 			"rarity": r.COMMON,
 			"type": &"totem",
 			"mods": [[&"magic", 1], [&"max_hp", 3]],
@@ -89,7 +89,7 @@ func build_items(affixes: AffixPool, items: Dictionary) -> void:
 		{
 			"id": &"heartwood_totem",
 			"name": "Heartwood Totem",
-			"icon": Vector2i(7, 10),
+			"icon": Vector2i(8, 11),
 			"rarity": r.RARE,
 			"type": &"totem",
 			"mods": [[&"magic", 4], [&"defense", 2], [&"max_hp", 6]],
@@ -139,7 +139,7 @@ func build_bags(items: Dictionary) -> void:
 			"Hollowsilk Bag",
 			ItemData.Rarity.EPIC,
 			10,
-			Vector2i(6, 7),
+			Vector2i(10, 11),
 			500,
 			"Spun from the threads in the Warden's lair. Weighs nothing."
 		],
@@ -229,7 +229,7 @@ func _summoner(items: Dictionary) -> void:
 	)
 	summoner.charged_action = &"summon"
 	summoner.charged_mana_cost = 8
-	summoner.minion_texture = _builder._icon(1, 10)
+	summoner.minion_texture = _builder._icon(2, 11)
 	summoner.minion_pattern = _builder._save(
 		_builder._pattern(
 			{"count": 1, "speed": 190.0, "damage": 2, "lifetime": 0.7, "windup": 0.0}

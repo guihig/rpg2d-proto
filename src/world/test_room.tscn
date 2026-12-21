@@ -9,7 +9,7 @@
 [ext_resource type="PackedScene" path="res://src/ui/hud/hud.tscn" id="7_hud"]
 [ext_resource type="PackedScene" path="res://src/ui/inventory/inventory_screen.tscn" id="8_inv"]
 [ext_resource type="PackedScene" path="res://src/world/travel_gate.tscn" id="9_gate"]
-[ext_resource type="Texture2D" path="res://assets/tilesets/kenney_tiny_dungeon.png" id="tex"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="tex"]
 
 [sub_resource type="AtlasTexture" id="waystone_tex"]
 atlas = ExtResource("tex")

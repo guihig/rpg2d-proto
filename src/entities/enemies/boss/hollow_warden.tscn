@@ -1,7 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://src/entities/enemies/boss/boss.gd" id="1_enemy"]
-[ext_resource type="Texture2D" path="res://assets/tilesets/kenney_tiny_dungeon.png" id="2_sheet"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_sheet"]
 [ext_resource type="Resource" path="res://data/enemies/hollow_warden.tres" id="3_data"]
 [ext_resource type="Script" path="res://src/core/components/stats_component.gd" id="4_stats"]
 [ext_resource type="Script" path="res://src/core/components/health_component.gd" id="5_health"]
@@ -18,7 +18,7 @@
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_body"]
 atlas = ExtResource("2_sheet")
-region = Rect2(16, 144, 16, 16)
+region = Rect2(192, 0, 32, 32)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_body"]
 radius = 9.0
@@ -46,8 +46,6 @@ polygon = PackedVector2Array(-12, -2, 0, -4, 12, -2, 12, 2, 0, 4, -12, 2)
 
 [node name="Sprite" type="Sprite2D" parent="."]
 modulate = Color(1, 1, 1, 1)
-self_modulate = Color(0.85, 0.75, 1, 1)
-scale = Vector2(2, 2)
 texture = SubResource("AtlasTexture_body")
 
 [node name="Collision" type="CollisionShape2D" parent="."]

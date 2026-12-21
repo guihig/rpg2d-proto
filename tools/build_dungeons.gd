@@ -7,7 +7,7 @@ extends SceneTree
 ## NOTE: the playable scene is written as text, because loading the game's
 ## scripts here would fail (autoloads don't exist in -s mode).
 
-const TILESET_PATH: String = "res://assets/tilesets/tiny_dungeon.tres"
+const TILESET_PATH: String = "res://assets/tilesets/world_tiles.tres"
 const OUT_DIR: String = "res://src/world/dungeons/"
 const TILE: int = 16
 const CORRIDOR_WIDTH: int = 3
@@ -365,7 +365,7 @@ func _save_scene(
 			+ ' id="inventory"]'
 		),
 		(
-			'[ext_resource type="Texture2D" path="res://assets/tilesets/kenney_tiny_dungeon.png"'
+			'[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png"'
 			+ ' id="sheet"]'
 		),
 	]

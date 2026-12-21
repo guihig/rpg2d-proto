@@ -1,7 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://src/entities/player/player.gd" id="1_player"]
-[ext_resource type="Texture2D" path="res://assets/tilesets/kenney_tiny_dungeon.png" id="2_sheet"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_sheet"]
 [ext_resource type="Script" path="res://src/core/components/stats_component.gd" id="3_stats"]
 [ext_resource type="Script" path="res://src/core/components/health_component.gd" id="5_health"]
 [ext_resource type="Script" path="res://src/core/components/velocity_component.gd" id="6_velocity"]

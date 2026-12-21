@@ -5,7 +5,7 @@ extends SceneTree
 ##   godot --headless -s tools/build_hub.gd
 ## Re-running overwrites the map scene.
 
-const TILESET_PATH: String = "res://assets/tilesets/tiny_dungeon.tres"
+const TILESET_PATH: String = "res://assets/tilesets/world_tiles.tres"
 const SCENE_PATH: String = "res://src/world/hub/hub_map.tscn"
 
 const RIM_TL: Vector2i = Vector2i(1, 0)

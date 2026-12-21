@@ -5,12 +5,12 @@ extends SceneTree
 ## Re-running overwrites src/world/test_room_map.tscn. Once you paint the map in
 ## the editor, stop running this script (or change the layout here first).
 
-const TEXTURE_PATH: String = "res://assets/tilesets/kenney_tiny_dungeon.png"
-const TILESET_PATH: String = "res://assets/tilesets/tiny_dungeon.tres"
+const TEXTURE_PATH: String = "res://assets/tilesets/world_atlas.png"
+const TILESET_PATH: String = "res://assets/tilesets/world_tiles.tres"
 const SCENE_PATH: String = "res://src/world/test_room_map.tscn"
 
 const TILE: int = 16
-const SHEET: Vector2i = Vector2i(12, 11)
+const SHEET: Vector2i = Vector2i(16, 16)
 ## Physics layer 1 = "world" (see [layer_names] in project.godot).
 const WORLD_LAYER: int = 1
 

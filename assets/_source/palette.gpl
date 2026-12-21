@@ -1,0 +1,43 @@
+GIMP Palette
+Name: rpg2d
+Columns: 8
+# Project palette. The first word of each name is the key used in
+# assets/_source/art/*.txt (tools/build_art.gd). '.' is transparent.
+ 20  12  28	k outline
+ 36  26  48	K void
+ 46  44  63	1 stone-1
+ 69  67  90	2 stone-2
+ 98  95 122	3 stone-3
+138 135 160	4 stone-4
+189 185 207	5 stone-5
+ 61  43  42	6 earth-1
+ 94  64  52	7 earth-2
+127  90  67	8 earth-3
+163 123  88	9 earth-4
+201 165 122	0 earth-5
+ 74  42  30	n wood-1
+116  67  42	m wood-2
+160 102  58	l wood-3
+212 154  90	j wood-4
+ 94  26  38	r red-1
+163  48  58	R red-2
+224  88  74	q red-3
+140  85  24	y gold-1
+217 149  43	Y gold-2
+255 216  96	z gold-3
+ 30  63  46	g green-1
+ 58 115  57	G green-2
+116 184  74	h green-3
+184 224 122	H green-4
+ 28  44  94	b blue-1
+ 47  98 176	B blue-2
+ 95 176 236	c blue-3
+ 31  94 102	t spirit-1
+ 59 184 176	T spirit-2
+159 245 230	u spirit-3
+ 58  31  92	p violet-1
+119  64 168	P violet-2
+192 122 232	v violet-3
+181 108  79	s skin-1
+240 184 150	S skin-2
+242 238 230	w white

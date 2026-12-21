@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="1_c63jo"]
 [ext_resource type="Script" path="res://src/progression/class_data.gd" id="2_clxre"]
-[ext_resource type="Texture2D" path="res://assets/tilesets/kenney_tiny_dungeon.png" id="3_oip5p"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="3_oip5p"]
 [ext_resource type="Script" path="res://src/items/item_data.gd" id="4_w1bym"]
 [ext_resource type="Resource" path="res://data/items/training_sword.tres" id="5_bhkx4"]
 [ext_resource type="Resource" path="res://data/items/health_potion.tres" id="6_he2rp"]

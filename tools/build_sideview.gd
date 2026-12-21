@@ -10,7 +10,7 @@ extends SceneTree
 ## Jump height is about 3.5 tiles, so ledges are at most 3 rows apart.
 ## Walls 3 tiles apart can be climbed with wall jumps.
 
-const TILESET_PATH: String = "res://assets/tilesets/tiny_dungeon.tres"
+const TILESET_PATH: String = "res://assets/tilesets/world_tiles.tres"
 const OUT_DIR: String = "res://src/sideview/levels/"
 const TITLE_SCENE: String = "res://src/ui/title/title_screen.tscn"
 const LEVELS: Array[Dictionary] = [
@@ -161,7 +161,7 @@ func _save_scene(level: Dictionary, grid: Array[String]) -> Error:
 			+ ' id="inventory"]'
 		),
 		(
-			'[ext_resource type="Texture2D" path="res://assets/tilesets/kenney_tiny_dungeon.png"'
+			'[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png"'
 			+ ' id="sheet"]'
 		),
 	]

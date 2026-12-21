@@ -5,7 +5,7 @@ extends StaticBody2D
 ## dungeon scenes only need `cells`.
 
 const TILE: int = 16
-const SHEET: Texture2D = preload("res://assets/tilesets/kenney_tiny_dungeon.png")
+const SHEET: Texture2D = preload("res://assets/tilesets/world_atlas.png")
 const BARS_REGION: Rect2 = Rect2(80, 96, 16, 16)
 
 @export var cells: Vector2i = Vector2i(1, 3)

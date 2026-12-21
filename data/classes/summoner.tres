@@ -3,7 +3,7 @@
 [ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="1_56pw6"]
 [ext_resource type="Resource" path="res://data/patterns/summoner_bolt.tres" id="2_caktl"]
 [ext_resource type="Resource" path="res://data/patterns/spirit_bolt.tres" id="3_4jwic"]
-[ext_resource type="Texture2D" path="res://assets/tilesets/kenney_tiny_dungeon.png" id="4_lc8de"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="4_lc8de"]
 [ext_resource type="Script" path="res://src/progression/class_data.gd" id="5_lxuhe"]
 [ext_resource type="Script" path="res://src/items/item_data.gd" id="6_5lmwt"]
 [ext_resource type="Resource" path="res://data/items/bone_rod.tres" id="7_m6okj"]
@@ -36,7 +36,7 @@ crit_multiplier = 0.0
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_vn3e3"]
 atlas = ExtResource("4_lc8de")
-region = Rect2(16, 160, 16, 16)
+region = Rect2(32, 176, 16, 16)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_cgqku"]
 atlas = ExtResource("4_lc8de")

@@ -1,13 +1,13 @@
 [gd_resource type="Resource" script_class="EquipmentData" format=3]
 
 [ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_0yqy2"]
-[ext_resource type="Texture2D" path="res://assets/tilesets/kenney_tiny_dungeon.png" id="2_lvprc"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_lvprc"]
 [ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_ebg4m"]
 [ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_dmexi"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_lm55a"]
 atlas = ExtResource("2_lvprc")
-region = Rect2(176, 160, 16, 16)
+region = Rect2(48, 176, 16, 16)
 
 [sub_resource type="Resource" id="Resource_lyf08"]
 script = ExtResource("3_ebg4m")
