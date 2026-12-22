@@ -72,7 +72,13 @@ Follow-ups noticed during M2 (not blocking):
   (head, shoulders, chest, cloak, legs, feet), 22 armor items with generated icons; each
   class starts in its own outfit; 6 pieces at the merchant, 3 forge recipes. Armor is mostly
   cosmetic (chest +1 defense or magic) for now
-- [ ] Open world: overworld zones + instanced dungeons/raids on fixed maps (next)
+- [ ] Open world (plan: `docs/OPEN_WORLD.md`): seamless map with Haven + 4 zones, respawning
+  camps with zone levels, dungeons/raid as instances that reset on leave, waystones
+  - [ ] Phase 1: framework + Hearthmeadow (Burrows instance)
+  - [ ] Phase 2: Whisperwood (Hollow instance)
+  - [ ] Phase 3: Mirefen + world map / fast travel
+  - [ ] Phase 4: Ashen Ridge + the Warden raid (lockout, world clock)
+  - [ ] Phase 5: balance pass
 - [ ] Art follow-ups: pixel font
 
 ## Milestone 4+

@@ -1,0 +1,98 @@
+# Open world plan
+
+User request (2026-12-21): "the game should be an open world, with dungeons/raids being
+instanced zones with predefined maps (like WoW)". Decisions (asked):
+- **Seamless map.** One big outdoor map with Haven inside it; no loading between zones.
+- **Haven + 4 zones** (the user chose "3–4"; zone 4 is the last phase and can be cut).
+- **Instances reset on leave.** Each entry is a fresh copy of a fixed map. The raid (the
+  Warden) has a loot lockout: its loot once per in-game day; you can still fight it.
+- **Respawning camps.** WoW-style fixed camps and wanderers; zones have level ranges; a
+  cleared camp comes back after ~90 s of game time.
+
+## The world
+
+```
+ +-------------------------+-------------------------+
+ | Whisperwood   (3–5)     | Ashen Ridge   (7–9)     |
+ | dim old forest, river   | cliffs, ash, embers     |
+ | ▼ The Hollow (4–6)      | ▼ Warden's Heart (raid) |
+ +-----------  pass  ------+-------  bridge  ---------+
+ | Hearthmeadow  (1–3)     | Mirefen       (5–7)     |
+ | fields, farms, HAVEN    | marsh, pools, fog       |
+ | ▼ The Burrows (2–4)     |                         |
+ +-------------------------+-------------------------+
+```
+- Each zone is about 96×72 tiles (1536×1152 px, ~3×4 screens); the world is ~192×144
+  tiles. Borders are natural (cliffs, river, dense trees) with a few passes, so zones are
+  read as places and the route through them follows the level ranges.
+- **Haven** sits in Hearthmeadow: today's town, with its walls and gates opening onto the
+  fields. Its NPCs and services stay as they are.
+- **Instances** are the existing dungeons on their fixed maps: the Burrows (entrance in
+  Hearthmeadow), the Hollow (in Whisperwood), and the Warden's Heart raid (moved from
+  behind the Hollow to Ashen Ridge, and harder). An entrance is a cave mouth / ruin with
+  a `TravelGate`; leaving or dying puts you back at the entrance outside.
+- **Waystones** (one or two per zone): touching one discovers it (saved). You respawn at
+  the nearest discovered waystone when you die, and the world map (M) can fast-travel
+  between them.
+
+## How it's built (code)
+
+- `tools/build_world.gd` + `tools/content/world_layout.gd`: like the hub and dungeon
+  builders, a **layout file** (zone rects, biome per zone, borders and passes, paths,
+  water, landmarks, camps, waystones, instance entrances) is painted into
+  `src/world/overworld/world_map.tscn`. The generator overwrites the map; edit the layout.
+  Painting is seeded per zone, so the map is fixed (a "predefined map"), not random.
+- `src/world/overworld/overworld.tscn` (`Overworld extends Level`) replaces `hub.tscn` as
+  the start scene. Haven's NPC/service wiring moves from `hub.gd` into it, keeping node
+  names (World/Merchant, World/Forge…) so the hub tests port over.
+- `ZoneData` (.tres per zone): id, name, level range, rect, ambient tint (Whisperwood is
+  dimmer, Mirefen foggy), enemy roster. A `ZoneTracker` on the player emits
+  `EventBus.zone_entered`, shows a banner ("Whisperwood · 3–5") and blends the tint.
+- `Camp` node: spawn points + enemy ids + level. It **spawns its enemies only when the
+  player comes within ~1.5 screens** and despawns them (if not fighting) when they leave,
+  so only nearby camps cost anything. When all are dead it waits `respawn_time` (game
+  time) before it can spawn again. Wanderers are camps with one enemy and a patrol path.
+- **Enemy levels:** `EnemyScaling` (pure, tested): stats grow per level above the enemy's
+  base (≈ +20% HP, +10% attack per level); XP follows the level gap (enemies 5+ levels
+  below you give little, WoW's "grey" mobs). Existing `EnemyData` stay the base; camps set
+  the level.
+- `InstanceData`: id, scene, kind (dungeon/raid), level range, entrance spawn, lockout.
+  Raid lockout uses a saved **world clock** (`GameState.world_time`, game time; one
+  in-game day = 20 minutes of play). Locked: the boss drops no loot and the screen says so.
+- Saving: `Character` keeps discovered waystones, lockouts and its last position (saved
+  when touching a waystone, leaving an instance and on the save points that exist now).
+  Continue puts you back where you were. Old saves start at Haven.
+- Quests get an **explore** objective (reach a landmark/zone) and per-zone quest givers in
+  Haven and at outposts.
+- Performance: one big TileMapLayer per layer is fine at this size; enemies only exist
+  near the player; outdoor maps use no 2D lights (daylight), only the zone tint.
+
+## Art needed (all original, through `tools/build_art.gd`)
+- Outdoor terrain: grass is there; add **dirt path**, **water** (shore edges, animated,
+  solid), **marsh mud**, **ash/stone** ground, **cliff ledges** (rock terrain exists).
+- Props: trees (2×3 tiles, canopy drawn over the player, solid trunk), bushes, flowers,
+  rocks, fences, crops, bridges, reeds, dead trees, ember vents, ruins, cave mouths.
+- New enemies (2 per zone, original): Hearthmeadow: *Thornback Boar* (charges), *Dewling*
+  (hops, small rings). Whisperwood: *Barkling* (walking stump, seed shots), plus spiders
+  and wisps above ground. Mirefen: *Bog Lurker* (ambush from pools), *Marsh Shade*.
+  Ashen Ridge: *Cinder Imp* (fast, fire spirals), *Stone Sentinel* (slow elite). They reuse
+  the existing enemy states and bullet patterns; mostly new data + art.
+
+## Phases (each one ends tested, bot-checked, documented and committed)
+1. **Framework + Hearthmeadow.** World builder and layout, Overworld scene with Haven
+   inside, ZoneData + banner, Camps (spawn near / despawn far / respawn), enemy levels and
+   XP gap, the Burrows as an instance (enter/leave/death returns outside), waystones with
+   discovery and death respawn, saved position. Outdoor art for the meadow (path, water,
+   trees, flowers, fences) and its two enemies. Bot: walks out of Haven to the Burrows.
+2. **Whisperwood + the Hollow entrance.** Forest art, Barkling, zone tint, explore
+   quests, outposts.
+3. **Mirefen + world map.** Marsh art and enemies, M map with zone names, discovered
+   waystones and fast travel.
+4. **Ashen Ridge + the raid.** Ridge art and enemies, the Warden's Heart moved here and
+   tuned as a raid (level 8+), the world clock and loot lockout.
+5. **Balance pass** with bots across the zone levels; docs.
+
+## Open points (decide when we get there)
+- Day/night on the world clock (it exists for lockouts anyway).
+- Mounts or faster travel inside zones (the world is ~6×8 screens across).
+- Gathering nodes (herbs, ore veins) for Alchemy / Mining in the zones.

@@ -17,6 +17,7 @@ Read these before working on a feature:
 - `docs/ARCHITECTURE.md`: code structure, patterns, data model
 - `docs/ART_PIPELINE.md`: pixel-art specs and asset rules
 - `docs/RESEARCH.md`: research notes and sources behind these decisions
+- `docs/OPEN_WORLD.md`: the open-world plan (zones, instances, camps) and its phases
 
 ## Working with the user
 - Build features end to end: code → tests → lint → bot run or recording → docs (ROADMAP,
@@ -173,6 +174,6 @@ Key hooks:
   `GearLooks` + an entry in `tools/content/armor_content.gd`, then rebuild art + content.
 
 Next (from the roadmap):
-- Open world: overworld zones + instanced dungeons/raids on fixed maps (planned next).
+- Open world: see `docs/OPEN_WORLD.md` (decided plan and phases).
 - Audio pass; art follow-ups: pixel font.
 - The other two talent branches per class; skill keys 1–3.
