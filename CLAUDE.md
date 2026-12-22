@@ -34,7 +34,7 @@ Read these before working on a feature:
 - Resolution: 480×270 internal viewport, integer-scaled. Stretch mode `canvas_items`, aspect
   `keep`, nearest filtering.
 - Tile grid: **16×16**. All art is original: the atlas `assets/tilesets/world_atlas.png`
-  (16×32 slots) and the hero sheet `assets/sprites/characters.png` (20×24 native pixel frames;
+  (16×38 slots) and the hero sheet `assets/sprites/characters.png` (20×24 native pixel frames;
   scale), generated
   by `tools/build_art.gd` from `assets/_source/palette.gpl` and the pixel maps in
   `assets/_source/art/*.txt`. Style rules and the slot map are in
@@ -129,12 +129,13 @@ folder. One-off tools: `nix shell nixpkgs#xvfb-run`, `nix shell --inputs-from . 
 - Tileset + test room: `godot --headless -s tools/build_test_room.gd` (also defines the tile
   collision: SOLID, PROPS)
 - Open world (Haven + zones; layout in `tools/content/world_layout.gd`):
-  `godot --headless -s tools/build_world.gd` (writes the map, `overworld.tscn`, `data/zones/`)
+  `godot --headless -s tools/build_world.gd` (writes the map, `overworld.tscn`, `data/zones/`, the
+  map picture; then `godot --headless --import`)
   · Dungeons:
   `godot --headless -s tools/build_dungeons.gd`
 - Content: `godot --headless -s tools/build_content.gd` (OVERWRITES `data/`; normally edit the
   .tres instead)
-- Top-down bot: `godot --headless --path . -s tools/autoplay.gd -- <secs> <class> [hub|boss|burrows|hollow|wood] [noecho]`
+- Top-down bot: `godot --headless --path . -s tools/autoplay.gd -- <secs> <class> [hub|boss|burrows|hollow|wood|mire] [noecho]`
 - Record a bot run:
   `xvfb-run -a -s "-screen 0 1600x900x24" godot --path . --rendering-driver opengl3 -s tools/autoplay.gd --write-movie .tmp/rec/frame.png --fixed-fps 30 -- 40 warrior hub`
   then `ffmpeg -framerate 30 -i .tmp/rec/frame%08d.png -vf "scale=960:540:flags=neighbor" -c:v libx264 -pix_fmt yuv420p out.mp4`.
@@ -145,11 +146,13 @@ folder. One-off tools: `nix shell nixpkgs#xvfb-run`, `nix shell --inputs-from . 
 
 ## Current state (see docs/ROADMAP.md for detail)
 Milestones 0–2 are done. Milestone 3 (vertical slice) is mostly done:
-- **Top-down:** an open world (phases 1–2 of `docs/OPEN_WORLD.md`): Haven (shop, stash,
-  forge, NPC dialogue, quests) inside Hearthmeadow (levels 1–3), and Whisperwood (3–5,
-  dimmer, Thornwatch outpost, the Hollow's mouth) north of it: one seamless map with
-  respawning enemy camps, waystones, landmarks and cave entrances; two dungeons as
-  instances (rooms lock until cleared), the Hollow Warden boss.
+- **Top-down:** an open world (phases 1–3 of `docs/OPEN_WORLD.md`): Haven (shop, stash,
+  forge, NPC dialogue, quests) inside Hearthmeadow (levels 1–3), Whisperwood (3–5,
+  dimmer, Thornwatch outpost, the Hollow's mouth) north of it and Mirefen (5–7, foggy
+  marsh, Mirestead, ambushing lurkers) east of it: one seamless map with respawning
+  enemy camps, waystones, landmarks and cave entrances, and a world map (M) with fast
+  travel between found waystones; two dungeons as instances (rooms lock until cleared),
+  the Hollow Warden boss.
 - **Classes and progression:** six classes with data-driven charged attacks, Echoes
   (equippable powers), talents, WoW-style bags, inventory sort, rarer drops, crafting with a
   Smithing skill.
@@ -172,7 +175,9 @@ Key hooks:
   scale stats/XP (`EnemyScaling`, `EnemyData.level`). Dungeons are instances: their
   `exit_spawn` is where you come out (and wake after dying inside). Zones (rect, levels,
   tint, style) and everything placed in them live in `tools/content/world_layout.gd`.
-  `Landmark`s fire `EventBus.place_reached` for EXPLORE quest goals.
+  `Landmark`s fire `EventBus.place_reached` for EXPLORE quest goals. Zone styles can
+  swap terrains and add pools/fog; the build also writes the world map picture
+  (`assets/sprites/world_map.png`) for `WorldMapScreen`.
 - **Menus** that pause the game extend `MenuScreen` (one open at a time). **Levels** extend
   `Level` (spawn markers + camera limits).
 - **Bosses:** `Boss` extends `Enemy` (phases, roar, telegraphs, HUD bar via group `boss`) and

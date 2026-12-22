@@ -17,7 +17,8 @@ var _subs: PackedStringArray = []
 var _nodes: PackedStringArray = []
 
 
-func write(layout: Object) -> Error:
+## `map_origin`: the world's top-left cell (the world map picture starts there).
+func write(layout: Object, map_origin: Vector2i) -> Error:
 	_ext_resources(layout)
 	_root(layout)
 	_nodes.append('[node name="World" type="Node2D" parent="."]\ny_sort_enabled = true\n')
@@ -47,7 +48,7 @@ func write(layout: Object) -> Error:
 	for gate: Dictionary in layout.ENTRANCES:
 		_entrance(gate)
 	_spawns(layout)
-	_ui()
+	_ui(map_origin)
 	var text: String = (
 		"[gd_scene format=3]\n\n%s\n\n%s\n%s\n"
 		% ["\n".join(_ext), "\n".join(_subs), "\n".join(_nodes)]
@@ -78,6 +79,7 @@ func _ext_resources(layout: Object) -> void:
 		["Script", "res://src/ui/shop/shop_screen.gd", "shop"],
 		["Script", "res://src/ui/stash/stash_screen.gd", "stash"],
 		["Script", "res://src/ui/crafting/craft_screen.gd", "craft"],
+		["Script", "res://src/ui/world_map/world_map_screen.gd", "world_map"],
 		["Resource", "res://data/shops/haven_merchant.tres", "shop_data"],
 		["Resource", "res://data/crafting/haven_forge.tres", "forge_data"],
 		["Texture2D", "res://assets/tilesets/world_atlas.png", "sheet"],
@@ -236,7 +238,7 @@ func _spawns(layout: Object) -> void:
 		)
 
 
-func _ui() -> void:
+func _ui(map_origin: Vector2i) -> void:
 	_nodes.append(
 		'[node name="Projectiles" type="Node2D" parent="."]\nscript = ExtResource("pool")\n'
 	)
@@ -248,6 +250,15 @@ func _ui() -> void:
 		_nodes.append(
 			'[node name="%s" type="CanvasLayer" parent="."]\nscript = ExtResource("%s")\n' % screen
 		)
+	_nodes.append(
+		(
+			'[node name="WorldMapScreen" type="CanvasLayer" parent="."]\n'
+			+ (
+				'script = ExtResource("world_map")\nmap_origin = Vector2i(%d, %d)\n'
+				% [map_origin.x, map_origin.y]
+			)
+		)
+	)
 
 
 ## Spawn marker / node name of a waystone (same rule as Waystone.marker_for,

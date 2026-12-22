@@ -5,7 +5,9 @@ extends Control
 const SCREEN_W: int = 480
 const SLOTS_SHOWN: int = 8
 const SLOT: int = 18
-const HINT: String = "WASD move · J attack · Space dodge · Q potion · R echo · B bag · T talents"
+const HINT: String = (
+	"WASD move · J attack · Space dodge · Q potion · R echo · B bag · T talents" + " · M map"
+)
 
 
 func _ready() -> void:

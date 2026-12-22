@@ -10,7 +10,7 @@ const TILESET_PATH: String = "res://assets/tilesets/world_tiles.tres"
 const SCENE_PATH: String = "res://src/world/test_room_map.tscn"
 
 const TILE: int = 16
-const SHEET: Vector2i = Vector2i(16, 32)
+const SHEET: Vector2i = Vector2i(16, 38)
 ## Physics layer 1 = "world" (see [layer_names] in project.godot).
 const WORLD_LAYER: int = 1
 
@@ -83,6 +83,7 @@ const BIG: Dictionary[Vector2i, Vector2i] = {
 	Vector2i(4, 26): Vector2i(2, 3),
 	Vector2i(0, 29): Vector2i(2, 3),
 	Vector2i(2, 29): Vector2i(2, 3),
+	Vector2i(0, 33): Vector2i(2, 3),
 }
 
 ## Animated tiles: first frame -> [frame count, seconds per frame]. The other

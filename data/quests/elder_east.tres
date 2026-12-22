@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_rwsxv"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_7rvix"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="3_2cvoy"]
+
+[sub_resource type="Resource" id="Resource_8rlrf"]
+script = ExtResource("1_rwsxv")
+kind = 2
+target = &"mirestead"
+label = "Reach Mirestead"
+
+[resource]
+script = ExtResource("3_2cvoy")
+id = &"elder_east"
+title = "East of the Fields"
+giver = "Elder Maribel"
+objectives = Array[ExtResource("1_rwsxv")]([SubResource("Resource_8rlrf")])
+requires = Array[StringName]([&"elder_north"])
+offer_lines = PackedStringArray("Past the farm, the road turns to boards and the boards turn to mud. Mirefen.", "Hale keeps the last dry ground out there, at Mirestead. Take them my regards.", "And don\'t go wading. Not there.")
+reminder_lines = PackedStringArray("Follow the farm track east, over the causeway.")
+complete_lines = PackedStringArray("Hale\'s still out there? Stubborn as the mud itself.")
+reward_gold = 30
+reward_xp = 70

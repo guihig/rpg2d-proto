@@ -100,6 +100,18 @@ weak spots, and ideas not yet done. Update it when you finish a feature (alongsi
     flag is still set inside but no gate waits for it). Bot "wood" mode (level 4 at
     Thornwatch, 90 s): warrior 26 kills, mage 20, ranger 20, no deaths, but the bot
     dodges almost perfectly, so the zone is surely harder for people.
+20. **Open world, phase 3** (2026-12-21): Mirefen east of the meadow. Zone styles can
+    swap terrains (`grass_row`/`water_row`; the builder splits each terrain into one
+    layer per row) and scatter pools by noise; dry ground is kept around everything
+    placed. Atlas grew to 16×38 (marsh rows 32–37). Fog is a CanvasLayer (layer 1,
+    under the banner and HUD) with a shader; it anchors to the camera's view so it
+    drifts with the world. The map picture is generated with the world. Fast travel
+    only from a found waystone (WoW-style): it reloads the overworld at the other
+    waystone's spawn marker. Bot "mire" (level 6 at Mirestead, 90 s): warrior 10 kills,
+    ranger 10, rogue 6, mage 5, no deaths; the kill rate is low because the bot walks
+    straight lines and the pools make a maze (it sidesteps; people won't have that
+    problem). First try had the moss terrain striped and the fog too white/thick
+    (0.42 → 0.3, greener), and pools too dense (threshold 0.16 → 0.21).
 
 ## Design decisions and why
 - **Crafting** (`tools/content/craft_content.gd`):

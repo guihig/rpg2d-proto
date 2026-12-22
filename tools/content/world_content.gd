@@ -2,20 +2,25 @@ extends RefCounted
 ## Open-world content for tools/build_content.gd (docs/OPEN_WORLD.md): the
 ## zone enemies (Thornback Boar, Dewling, Barkling) with their loot, the base
 ## level of every enemy (EnemyData.level; camps field them at other levels)
-## and the Whisperwood quests (Elder Maribel -> Scout Fenna at Thornwatch).
+## and the zone quests (Elder Maribel -> Scout Fenna at Thornwatch, and
+## Bogwarden Hale at Mirestead).
 ##
 ## Balance: Hearthmeadow is levels 1–3. A boar is a slow, hard-hitting charger
 ## (telegraphed 0.6 s, so it can be dodged); dewlings are weak and keep their
 ## distance, spitting slow rings. Both give a little less XP than cave enemies,
 ## since camps respawn. Whisperwood is levels 3–5: barklings are slow, tough
 ## (defense 2) and shoot aimed 3-seed volleys; spiders, wisps and a few shades
-## come out of the Hollow into the wood.
+## come out of the Hollow into the wood. Mirefen is levels 5–7: bog lurkers
+## hide in the mud (can't be hit) until you're close, then lunge hard; marsh
+## shades drift and fire slow, wide spirals.
 
 ## Enemy id -> base level. Dungeon enemies sit at their dungeon's range.
 const LEVELS: Dictionary[StringName, int] = {
 	&"dewling": 1,
 	&"thornback_boar": 2,
 	&"barkling": 4,
+	&"bog_lurker": 6,
+	&"marsh_shade": 6,
 	&"cave_spider": 2,
 	&"cave_bat": 2,
 	&"wisp": 4,
@@ -93,6 +98,74 @@ func build_enemies() -> void:
 	dewling.patterns = [rings]
 	_save(dewling, "res://data/enemies/dewling.tres")
 	_build_barkling(potions, gear)
+	_build_mire(potions, gear)
+
+
+func _build_mire(potions: LootTable, gear: LootTable) -> void:
+	var loot: LootTable = LootTable.new()
+	loot.nothing_weight = 16
+	loot.entries = [_sub(potions, 3), _sub(gear, 2), _builder.call(&"_entry", &"iron_ore", 2)]
+	var lurker: EnemyData = EnemyData.new()
+	lurker.id = &"bog_lurker"
+	lurker.display_name = "Bog Lurker"
+	lurker.stats = _builder.call(
+		&"_stats",
+		{&"max_hp": 26, &"attack": 4, &"defense": 1, &"move_speed": 46.0, &"crit_multiplier": 1.5}
+	)
+	lurker.xp = 12
+	lurker.gold_min = 3
+	lurker.gold_max = 8
+	lurker.gold_chance = 0.4
+	lurker.loot_table = _save(loot, "res://data/loot_tables/bog_lurker.tres")
+	lurker.aggro_range = 70.0
+	lurker.leash_range = 200.0
+	lurker.attack_range = 60.0
+	lurker.attack_cooldown = 1.6
+	_save(lurker, "res://data/enemies/bog_lurker.tres")
+
+	var spiral: BulletPattern = _save(
+		(
+			_builder
+			. call(
+				&"_pattern",
+				{
+					"count": 4,
+					"spread_degrees": 360.0,
+					"speed": 58.0,
+					"damage": 4,
+					"waves": 6,
+					"wave_delay": 0.16,
+					"rotation_per_wave_degrees": 28.0,
+					"windup": 0.55,
+				}
+			)
+		),
+		"res://data/patterns/marsh_spiral.tres"
+	)
+	var shade_loot: LootTable = LootTable.new()
+	shade_loot.nothing_weight = 16
+	shade_loot.entries = [
+		_sub(potions, 3), _sub(gear, 2), _builder.call(&"_entry", &"spirit_shard", 2)
+	]
+	var shade: EnemyData = EnemyData.new()
+	shade.id = &"marsh_shade"
+	shade.display_name = "Marsh Shade"
+	shade.stats = _builder.call(
+		&"_stats",
+		{&"max_hp": 24, &"attack": 1, &"defense": 2, &"move_speed": 32.0, &"crit_multiplier": 1.5}
+	)
+	shade.xp = 12
+	shade.gold_min = 4
+	shade.gold_max = 9
+	shade.gold_chance = 0.5
+	shade.loot_table = _save(shade_loot, "res://data/loot_tables/marsh_shade.tres")
+	shade.aggro_range = 140.0
+	shade.leash_range = 240.0
+	shade.attack_range = 130.0
+	shade.attack_cooldown = 2.0
+	shade.preferred_distance = 95.0
+	shade.patterns = [spiral]
+	_save(shade, "res://data/enemies/marsh_shade.tres")
 
 
 func _build_barkling(potions: LootTable, gear: LootTable) -> void:
@@ -201,6 +274,59 @@ func build_quests(items: Dictionary[StringName, ItemData]) -> void:
 	eyes.reward_xp = 120
 	eyes.reward_gear_rarity = ItemData.Rarity.RARE
 	_save(eyes, "res://data/quests/scout_2_eyes.tres")
+	_build_mire_quests()
+
+
+func _build_mire_quests() -> void:
+	var explore: QuestObjective.Kind = QuestObjective.Kind.EXPLORE
+	var kill: QuestObjective.Kind = QuestObjective.Kind.KILL
+	var east: QuestData = _quest(&"elder_east", "East of the Fields", "Elder Maribel")
+	east.requires = [&"elder_north"]
+	east.objectives = [_objective(explore, &"mirestead", "Reach Mirestead")]
+	east.offer_lines = [
+		"Past the farm, the road turns to boards and the boards turn to mud. Mirefen.",
+		"Hale keeps the last dry ground out there, at Mirestead. Take them my regards.",
+		"And don't go wading. Not there.",
+	]
+	east.reminder_lines = ["Follow the farm track east, over the causeway."]
+	east.complete_lines = ["Hale's still out there? Stubborn as the mud itself."]
+	east.reward_gold = 30
+	east.reward_xp = 70
+	_save(east, "res://data/quests/elder_east.tres")
+
+	var teeth: QuestData = _quest(&"mire_1_lurkers", "Teeth in the Mud", "Bogwarden Hale")
+	teeth.objectives = [_builder.call(&"_objective", kill, &"bog_lurker", 6, "Bog lurkers slain")]
+	teeth.offer_lines = [
+		"The lurkers sit under the mud with their mouths open. You won't see them.",
+		"You'll see the mud move, though. When it does, swing. Six of them, if you can.",
+	]
+	teeth.reminder_lines = ["Six lurkers. Walk slow near the pools and let them come up."]
+	teeth.complete_lines = ["Six! The ferry folk might even come back. Here, for your trouble."]
+	teeth.reward_gold = 70
+	teeth.reward_xp = 160
+	teeth.reward_gear_rarity = ItemData.Rarity.UNCOMMON
+	_save(teeth, "res://data/quests/mire_1_lurkers.tres")
+
+	var shrine: QuestData = _quest(&"mire_2_shrine", "The Drowned Shrine", "Bogwarden Hale")
+	shrine.requires = [&"mire_1_lurkers"]
+	shrine.objectives = [
+		_objective(explore, &"sunken_shrine", "Find the Sunken Shrine"),
+		_builder.call(&"_objective", kill, &"marsh_shade", 4, "Marsh shades laid to rest"),
+	]
+	shrine.offer_lines = [
+		"North-east, there's a ring of old stones half under the water. A shrine, once.",
+		"Something there glows at night, and the shades gather to it. Go and look.",
+		"And if four of them go back to sleep for good, I won't complain.",
+	]
+	shrine.reminder_lines = ["The shrine is north-east, past the shades' pools."]
+	shrine.complete_lines = [
+		"Green light and old stone. Whatever the shrine was for, it still remembers.",
+		"Take this. I found it in the mud, and I'd rather it went somewhere useful.",
+	]
+	shrine.reward_gold = 100
+	shrine.reward_xp = 240
+	shrine.reward_gear_rarity = ItemData.Rarity.RARE
+	_save(shrine, "res://data/quests/mire_2_shrine.tres")
 
 
 func _quest(id: StringName, title: String, giver: String) -> QuestData:

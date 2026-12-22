@@ -54,6 +54,54 @@ func test_whisperwood_is_north_and_dimmer() -> void:
 	assert_lt(tint.color.v, 0.95, "the light blends toward the wood's")
 
 
+func test_mirefen_is_east_and_foggy() -> void:
+	await _load_world()
+	var fog: ZoneFog = world.get_node(^"ZoneFog")
+	assert_eq(fog.amount, 0.0, "no fog in town")
+	world.player.global_position = _cell_center(Vector2i(80, 21))
+	await wait_physics_frames(2)
+	assert_eq(world.zone.id, &"mirefen")
+	assert_string_contains(world.zone.banner_text(), "Lv 5–7")
+	await wait_physics_frames(30)
+	assert_gt(fog.amount, 0.0, "the fog rolls in")
+	assert_lte(fog.amount, world.zone.fog)
+
+
+func test_bog_lurker_hides_until_you_come_close() -> void:
+	await _load_world()
+	var camp: Camp = world.get_node(^"World/Camp20")
+	assert_eq(camp.members[0].resource_path.get_file(), "bog_lurker.tscn")
+	world.player.global_position = camp.global_position + Vector2(0, 200)
+	await wait_physics_frames(20)
+	assert_eq(camp.alive().size(), camp.members.size(), "the camp woke")
+	var lurker: Enemy = camp.alive()[0]
+	assert_eq(lurker.state_machine.get_current_name(), &"Idle")
+	assert_false(lurker.hurtbox.monitorable, "can't be hit while sunk")
+	world.player.global_position = lurker.global_position + Vector2(30, 0)
+	await wait_physics_frames(40)
+	assert_true(lurker.hurtbox.monitorable, "surfaced")
+	assert_ne(lurker.state_machine.get_current_name(), &"Idle")
+
+
+func test_world_map_travels_between_found_waystones() -> void:
+	await _load_world()
+	var screen: WorldMapScreen = world.get_node(^"WorldMapScreen")
+	GameState.character.set_flag(Waystone.flag_for(&"mirestead"))
+	var stones: Array[Waystone] = screen.discovered()
+	assert_eq(stones.size(), 2, "Haven's and Mirestead")
+	world.player.global_position = Vector2(400, 300)
+	assert_eq(screen.travel_target(1), &"", "only from a waystone")
+	var haven: Waystone = world.get_node(^"World/WaystoneHaven")
+	world.player.global_position = haven.global_position + Vector2(0, 12)
+	assert_eq(screen.standing_at(), haven)
+	var mirestead: int = stones.find(world.get_node(^"World/WaystoneMirestead"))
+	assert_eq(screen.travel_target(mirestead), &"WaystoneMirestead")
+	assert_eq(screen.travel_target(stones.find(haven)), &"", "not to where you stand")
+	assert_true(screen.open())
+	assert_true(get_tree().paused)
+	screen.close()
+
+
 func test_landmark_is_discovered_and_counts_for_quests() -> void:
 	await _load_world()
 	var quest: QuestData = QuestDB.get_quest(&"elder_north")

@@ -18,6 +18,7 @@ const TINT_SPEED: float = 1.2
 var zone: ZoneData
 var _banner: ZoneBanner
 var _tint: CanvasModulate
+var _fog: ZoneFog
 
 @onready var _merchant: Npc = $World/Merchant
 @onready var _stash_chest: Npc = $World/StashChest
@@ -39,6 +40,9 @@ func _ready() -> void:
 	_tint = CanvasModulate.new()
 	_tint.name = "ZoneTint"
 	add_child(_tint)
+	_fog = ZoneFog.new()
+	_fog.name = "ZoneFog"
+	add_child(_fog)
 	_merchant.interacted.connect(func(_npc: Npc) -> void: _shop_screen.open_shop(merchant_shop))
 	_stash_chest.interacted.connect(func(_npc: Npc) -> void: _stash_screen.open())
 	_forge.interacted.connect(func(_npc: Npc) -> void: _craft_screen.open_book(forge_recipes))
@@ -48,11 +52,16 @@ func _ready() -> void:
 	_update_zone()
 	if zone != null:
 		_tint.color = zone.tint
+		_fog.target = zone.fog
+		_fog.settle()
 
 
 func _physics_process(delta: float) -> void:
 	if zone != null:
 		_tint.color = _tint.color.lerp(zone.tint, minf(1.0, delta * TINT_SPEED))
+		_fog.target = zone.fog
+	var view: Vector2 = get_viewport().get_visible_rect().size
+	_fog.follow(player.camera.get_screen_center_position() - view / 2.0, delta)
 	if player.health.is_dead():
 		return
 	var character: Character = GameState.ensure_character()

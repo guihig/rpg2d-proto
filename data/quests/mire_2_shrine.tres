@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_xlu30"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_1rpqi"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="3_3dg0w"]
+
+[sub_resource type="Resource" id="Resource_2g5lk"]
+script = ExtResource("1_xlu30")
+kind = 2
+target = &"sunken_shrine"
+label = "Find the Sunken Shrine"
+
+[sub_resource type="Resource" id="Resource_3aixv"]
+script = ExtResource("1_xlu30")
+target = &"marsh_shade"
+count = 4
+label = "Marsh shades laid to rest"
+
+[resource]
+script = ExtResource("3_3dg0w")
+id = &"mire_2_shrine"
+title = "The Drowned Shrine"
+giver = "Bogwarden Hale"
+objectives = Array[ExtResource("1_xlu30")]([SubResource("Resource_2g5lk"), SubResource("Resource_3aixv")])
+requires = Array[StringName]([&"mire_1_lurkers"])
+offer_lines = PackedStringArray("North-east, there\'s a ring of old stones half under the water. A shrine, once.", "Something there glows at night, and the shades gather to it. Go and look.", "And if four of them go back to sleep for good, I won\'t complain.")
+reminder_lines = PackedStringArray("The shrine is north-east, past the shades\' pools.")
+complete_lines = PackedStringArray("Green light and old stone. Whatever the shrine was for, it still remembers.", "Take this. I found it in the mud, and I\'d rather it went somewhere useful.")
+reward_gold = 100
+reward_xp = 240
+reward_gear_rarity = 2

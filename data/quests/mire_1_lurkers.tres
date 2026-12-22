@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_einun"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_jy5fs"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="3_0fygs"]
+
+[sub_resource type="Resource" id="Resource_3j1he"]
+script = ExtResource("1_einun")
+target = &"bog_lurker"
+count = 6
+label = "Bog lurkers slain"
+
+[resource]
+script = ExtResource("3_0fygs")
+id = &"mire_1_lurkers"
+title = "Teeth in the Mud"
+giver = "Bogwarden Hale"
+objectives = Array[ExtResource("1_einun")]([SubResource("Resource_3j1he")])
+offer_lines = PackedStringArray("The lurkers sit under the mud with their mouths open. You won\'t see them.", "You\'ll see the mud move, though. When it does, swing. Six of them, if you can.")
+reminder_lines = PackedStringArray("Six lurkers. Walk slow near the pools and let them come up.")
+complete_lines = PackedStringArray("Six! The ferry folk might even come back. Here, for your trouble.")
+reward_gold = 70
+reward_xp = 160
+reward_gear_rarity = 1

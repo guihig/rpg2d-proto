@@ -5,14 +5,16 @@ extends SceneTree
 ##   src/world/overworld/overworld.tscn   the playable scene: Haven's folk,
 ##       camps, waystones, instance entrances, spawns, UI (written as text)
 ##   data/zones/<id>.tres                 one ZoneData per zone
+##   assets/sprites/world_map.png         the world map picture (1 px per cell)
 ## Painting is seeded, so the same layout always gives the same map.
 ##   godot --headless -s tools/build_world.gd
-## Re-running OVERWRITES all three. Edit the layout instead.
+## Re-running OVERWRITES all of them. Edit the layout instead.
 
 const Terrain = preload("res://tools/content/terrain_painter.gd")
 const Layout = preload("res://tools/content/world_layout.gd")
 const HavenPainter = preload("res://tools/content/haven_painter.gd")
 const SceneWriter = preload("res://tools/content/world_scene_writer.gd")
+const Minimap = preload("res://tools/content/world_minimap.gd")
 
 const TILESET_PATH: String = "res://assets/tilesets/world_tiles.tres"
 const MAP_PATH: String = "res://src/world/overworld/world_map.tscn"
@@ -68,7 +70,9 @@ func _init() -> void:
 	if err == OK:
 		err = _save_zones()
 	if err == OK:
-		err = SceneWriter.new().write(Layout)
+		err = Minimap.new().save(self)
+	if err == OK:
+		err = SceneWriter.new().write(Layout, world.position)
 	print("World built: %s (%d trees)" % [error_string(err), trees.size()])
 	quit(0 if err == OK else 1)
 
@@ -85,6 +89,7 @@ func _plan() -> void:
 				rock[cell] = true
 	for pond: Array in Layout.PONDS:
 		_fill_ellipse(water, pond[0], pond[1], 0.18)
+	_plan_pools()
 	for creek: Dictionary in Layout.CREEKS:
 		_fill_line(water, creek.points, creek.width, 0.3)
 	for line: Dictionary in Layout.PATHS:
@@ -144,6 +149,35 @@ func _is_rock(cell: Vector2i) -> bool:
 		if d.length() + 0.25 * _noise.get_noise_2d(cell.x * 3.0, cell.y * 3.0) < 1.0:
 			return true
 	return false
+
+
+## Marsh pools: zones whose style has "pools" (a noise threshold) get water
+## wherever the noise is above it, away from their edges.
+func _plan_pools() -> void:
+	for zone: Dictionary in zones:
+		if not zone.style.has("pools"):
+			continue
+		var rect: Rect2i = (zone.rect as Rect2i).grow(-6)
+		for y: int in range(rect.position.y, rect.end.y):
+			for x: int in range(rect.position.x, rect.end.x):
+				var n: float = _noise.get_noise_2d(x * 1.7 + 900.0, y * 1.7 - 300.0)
+				if n > zone.style.pools and not rock.has(Vector2i(x, y)):
+					water[Vector2i(x, y)] = true
+	# Keep dry ground around everything placed in the world.
+	var spots: Array[Vector2i] = []
+	for entry: Dictionary in Layout.CAMPS + Layout.WAYSTONES + Layout.LANDMARKS:
+		spots.append(entry.cell)
+	for entry: Array in Layout.PROPS:
+		spots.append(entry[0])
+	for npc: Dictionary in Layout.NPCS:
+		spots.append(Vector2i((npc.pos as Vector2) / 16.0))
+	for spot: Vector2i in spots:
+		if not _style_at(spot).has("pools"):
+			continue
+		for y: int in range(-3, 4):
+			for x: int in range(-3, 4):
+				if Vector2(x, y).length() < 3.5:
+					water.erase(spot + Vector2i(x, y))
 
 
 ## Rows between `cell` and Haven's nearest gate (north or south).
@@ -242,13 +276,18 @@ func _save_map(tile_set: TileSet) -> Error:
 	var ground: TileMapLayer = _layer(root, "Ground", tile_set)
 	ground.z_index = -2
 	_paint_ground(ground)
-	for entry: Array in [
-		["Cobbles", cobbles, Terrain.COBBLE_ROW, Terrain.VARIANTS],
-		["Grass", grass, Terrain.GRASS_ROW, Terrain.VARIANTS],
-		["Water", water, Terrain.WATER_ROW, 1],
-		# Outdoor rock is a grassy plateau with cliff faces, drawn over the grass.
-		["Plateau", rock, Terrain.PLATEAU_ROW, 1],
-	]:
+	# Zones may swap the grass and water terrains (style "grass_row" and
+	# "water_row"): each terrain gets its own layer.
+	var terrains: Array[Array] = [["Cobbles", cobbles, Terrain.COBBLE_ROW, Terrain.VARIANTS]]
+	terrains.append_array(_split(grass, "Grass", "grass_row", Terrain.GRASS_ROW, Terrain.VARIANTS))
+	terrains.append_array(_split(water, "Water", "water_row", Terrain.WATER_ROW, 1))
+	for entry: Array in (
+		terrains
+		+ [
+			# Outdoor rock is a grassy plateau with cliff faces, drawn over the grass.
+			["Plateau", rock, Terrain.PLATEAU_ROW, 1],
+		]
+	):
 		var blend: TileMapLayer = Terrain.make_layer(entry[0], tile_set)
 		_add(root, blend)
 		Terrain.paint(blend, entry[1], entry[2], world, entry[3])
@@ -272,6 +311,24 @@ func _save_map(tile_set: TileSet) -> Error:
 		err = ResourceSaver.save(scene, MAP_PATH)
 	root.free()
 	return err
+
+
+## [layer name, cells, row, variants] per terrain row used by `cells`: the
+## style's `key` row, or `default_row` (with `variants`) when it has none.
+func _split(
+	cells: Dictionary, layer_name: String, key: String, default_row: int, variants: int
+) -> Array[Array]:
+	var by_row: Dictionary[int, Dictionary] = {}
+	for cell: Vector2i in cells:
+		var row: int = _style_at(cell).get(key, default_row)
+		if not by_row.has(row):
+			by_row[row] = {}
+		by_row[row][cell] = true
+	var out: Array[Array] = []
+	for row: int in by_row:
+		var name: String = layer_name if row == default_row else "%s%d" % [layer_name, row]
+		out.append([name, by_row[row], row, variants if row == default_row else 1])
+	return out
 
 
 func _paint_ground(layer: TileMapLayer) -> void:
@@ -318,10 +375,12 @@ func _paint_scenery(props: TileMapLayer, decor: TileMapLayer, blockers: TileMapL
 	for y: int in range(world.position.y, world.end.y):
 		for x: int in range(world.position.x, world.end.x):
 			var cell: Vector2i = Vector2i(x, y)
+			if water.has(cell) and not _zone_of(cell).is_empty():
+				_float_decor(decor, cell)
+				continue
 			if (
 				_zone_of(cell).is_empty()
 				or rock.has(cell)
-				or water.has(cell)
 				or HavenPainter.RECT.grow(1).has_point(cell)
 			):
 				continue
@@ -340,6 +399,20 @@ func _paint_scenery(props: TileMapLayer, decor: TileMapLayer, blockers: TileMapL
 			var tuft: Vector2i = _pick(style.decor, _rng.randf())
 			if tuft.x >= 0:
 				decor.set_cell(cell, 0, tuft)
+
+
+## Lily pads and the like ("water_decor") on open water, away from the banks.
+func _float_decor(decor: TileMapLayer, cell: Vector2i) -> void:
+	var entries: Array = _style_at(cell).get("water_decor", [])
+	if entries.is_empty():
+		return
+	for dy: int in range(-1, 2):
+		for dx: int in range(-1, 2):
+			if not water.has(cell + Vector2i(dx, dy)):
+				return
+	var tile: Vector2i = _pick(entries, _rng.randf())
+	if tile.x >= 0:
+		decor.set_cell(cell, 0, tile)
 
 
 ## The tile of the entry `roll` (0..1) falls in ([tile, chance] list), or
@@ -422,6 +495,7 @@ func _save_zones() -> Error:
 		zone.level_min = entry.levels.x
 		zone.level_max = entry.levels.y
 		zone.tint = entry.get("tint", Color.WHITE)
+		zone.fog = entry.get("fog", 0.0)
 		var err: Error = ResourceSaver.save(zone, ZONE_DIR + "%s.tres" % entry.id)
 		if err != OK:
 			return err

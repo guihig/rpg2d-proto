@@ -85,7 +85,11 @@ Follow-ups noticed during M2 (not blocking):
     dead tree, ferns, mushrooms, logs, campfire), zone tint, the Barkling, 10 camps,
     Thornwatch outpost (Scout Fenna, waystone), the Moonpool, the Hollow's mouth (open
     entrance); EXPLORE quest goals via `Landmark`s; 3 new quests; "wood" bot mode
-  - [ ] Phase 3: Mirefen + world map / fast travel
+  - [x] Phase 3: Mirefen (levels 5–7) east over the causeway: marsh terrains, pools,
+    willows, reeds, fog (`ZoneFog`); Bog Lurker (ambush from the mud) and Marsh Shade;
+    10 camps; Mirestead (Bogwarden Hale), the Sunken Shrine, the Old Ferry; 3 quests;
+    world map on M (generated picture, zones, waystones, landmarks) with fast travel
+    between found waystones; "mire" bot mode
   - [ ] Phase 4: Ashen Ridge + the Warden raid (lockout, world clock)
   - [ ] Phase 5: balance pass
 - [ ] Art follow-ups: pixel font

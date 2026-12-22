@@ -16,18 +16,22 @@
 [ext_resource type="Script" path="res://src/ui/shop/shop_screen.gd" id="shop"]
 [ext_resource type="Script" path="res://src/ui/stash/stash_screen.gd" id="stash"]
 [ext_resource type="Script" path="res://src/ui/crafting/craft_screen.gd" id="craft"]
+[ext_resource type="Script" path="res://src/ui/world_map/world_map_screen.gd" id="world_map"]
 [ext_resource type="Resource" path="res://data/shops/haven_merchant.tres" id="shop_data"]
 [ext_resource type="Resource" path="res://data/crafting/haven_forge.tres" id="forge_data"]
 [ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="sheet"]
 [ext_resource type="Resource" path="res://data/zones/haven.tres" id="zone_haven"]
 [ext_resource type="Resource" path="res://data/zones/hearthmeadow.tres" id="zone_hearthmeadow"]
 [ext_resource type="Resource" path="res://data/zones/whisperwood.tres" id="zone_whisperwood"]
+[ext_resource type="Resource" path="res://data/zones/mirefen.tres" id="zone_mirefen"]
 [ext_resource type="PackedScene" path="res://src/entities/enemies/dewling.tscn" id="enemy_dewling"]
 [ext_resource type="PackedScene" path="res://src/entities/enemies/thornback_boar.tscn" id="enemy_thornback_boar"]
 [ext_resource type="PackedScene" path="res://src/entities/enemies/cave_spider.tscn" id="enemy_cave_spider"]
 [ext_resource type="PackedScene" path="res://src/entities/enemies/barkling.tscn" id="enemy_barkling"]
 [ext_resource type="PackedScene" path="res://src/entities/enemies/wisp.tscn" id="enemy_wisp"]
 [ext_resource type="PackedScene" path="res://src/entities/enemies/hollow_shade.tscn" id="enemy_hollow_shade"]
+[ext_resource type="PackedScene" path="res://src/entities/enemies/bog_lurker.tscn" id="enemy_bog_lurker"]
+[ext_resource type="PackedScene" path="res://src/entities/enemies/marsh_shade.tscn" id="enemy_marsh_shade"]
 
 [sub_resource type="AtlasTexture" id="tex_Forge"]
 atlas = ExtResource("sheet")
@@ -45,7 +49,7 @@ region = Rect2(192, 416, 32, 32)
 script = ExtResource("overworld")
 merchant_shop = ExtResource("shop_data")
 forge_recipes = ExtResource("forge_data")
-zones = Array[ExtResource("zone_script")]([ExtResource("zone_haven"), ExtResource("zone_hearthmeadow"), ExtResource("zone_whisperwood")])
+zones = Array[ExtResource("zone_script")]([ExtResource("zone_haven"), ExtResource("zone_hearthmeadow"), ExtResource("zone_whisperwood"), ExtResource("zone_mirefen")])
 
 [node name="World" type="Node2D" parent="."]
 y_sort_enabled = true
@@ -94,6 +98,12 @@ display_name = "Scout Fenna"
 sheet_row = 9
 flip = true
 lines = PackedStringArray("Keep your voice down. The trees listen, and some of them walk.", "The Hollow's mouth is west of here, past the barkling thickets.")
+
+[node name="Bogwarden" parent="World" instance=ExtResource("npc")]
+position = Vector2(1272.0, 312.0)
+display_name = "Bogwarden Hale"
+sheet_row = 10
+lines = PackedStringArray("Mind where you step. Half this marsh is mud, and the mud has teeth.", "If the ground looks at you, run. Or hit it. Hitting works.")
 
 [node name="Camp1" type="Node2D" parent="World"]
 position = Vector2(-104.0, 200.0)
@@ -209,6 +219,66 @@ script = ExtResource("camp")
 members = Array[PackedScene]([ExtResource("enemy_cave_spider"), ExtResource("enemy_cave_spider"), ExtResource("enemy_barkling")])
 level = 5
 
+[node name="Camp20" type="Node2D" parent="World"]
+position = Vector2(1128.0, 488.0)
+script = ExtResource("camp")
+members = Array[PackedScene]([ExtResource("enemy_bog_lurker"), ExtResource("enemy_bog_lurker")])
+level = 5
+
+[node name="Camp21" type="Node2D" parent="World"]
+position = Vector2(1224.0, 72.0)
+script = ExtResource("camp")
+members = Array[PackedScene]([ExtResource("enemy_wisp"), ExtResource("enemy_wisp"), ExtResource("enemy_bog_lurker")])
+level = 5
+
+[node name="Camp22" type="Node2D" parent="World"]
+position = Vector2(1480.0, 360.0)
+script = ExtResource("camp")
+members = Array[PackedScene]([ExtResource("enemy_bog_lurker"), ExtResource("enemy_bog_lurker"), ExtResource("enemy_bog_lurker")])
+level = 5
+
+[node name="Camp23" type="Node2D" parent="World"]
+position = Vector2(1576.0, 40.0)
+script = ExtResource("camp")
+members = Array[PackedScene]([ExtResource("enemy_marsh_shade"), ExtResource("enemy_bog_lurker")])
+level = 6
+
+[node name="Camp24" type="Node2D" parent="World"]
+position = Vector2(1672.0, 616.0)
+script = ExtResource("camp")
+members = Array[PackedScene]([ExtResource("enemy_bog_lurker"), ExtResource("enemy_bog_lurker"), ExtResource("enemy_marsh_shade")])
+level = 6
+
+[node name="Camp25" type="Node2D" parent="World"]
+position = Vector2(1800.0, 264.0)
+script = ExtResource("camp")
+members = Array[PackedScene]([ExtResource("enemy_marsh_shade"), ExtResource("enemy_marsh_shade")])
+level = 6
+
+[node name="Camp26" type="Node2D" parent="World"]
+position = Vector2(2248.0, 392.0)
+script = ExtResource("camp")
+members = Array[PackedScene]([ExtResource("enemy_bog_lurker"), ExtResource("enemy_bog_lurker"), ExtResource("enemy_wisp")])
+level = 6
+
+[node name="Camp27" type="Node2D" parent="World"]
+position = Vector2(1896.0, -216.0)
+script = ExtResource("camp")
+members = Array[PackedScene]([ExtResource("enemy_marsh_shade"), ExtResource("enemy_marsh_shade"), ExtResource("enemy_bog_lurker")])
+level = 7
+
+[node name="Camp28" type="Node2D" parent="World"]
+position = Vector2(2216.0, -24.0)
+script = ExtResource("camp")
+members = Array[PackedScene]([ExtResource("enemy_marsh_shade"), ExtResource("enemy_hollow_shade")])
+level = 7
+
+[node name="Camp29" type="Node2D" parent="World"]
+position = Vector2(2344.0, -248.0)
+script = ExtResource("camp")
+members = Array[PackedScene]([ExtResource("enemy_bog_lurker"), ExtResource("enemy_bog_lurker"), ExtResource("enemy_marsh_shade")])
+level = 7
+
 [node name="WaystoneHaven" type="Node2D" parent="World"]
 position = Vector2(376.0, 200.0)
 script = ExtResource("waystone")
@@ -240,6 +310,18 @@ script = ExtResource("waystone")
 id = &"hollow_mouth"
 title = "Hollow Waystone"
 
+[node name="WaystoneMirestead" type="Node2D" parent="World"]
+position = Vector2(1352.0, 280.0)
+script = ExtResource("waystone")
+id = &"mirestead"
+title = "Mirestead Waystone"
+
+[node name="WaystoneSunkenShrine" type="Node2D" parent="World"]
+position = Vector2(1960.0, 8.0)
+script = ExtResource("waystone")
+id = &"sunken_shrine"
+title = "Shrine Waystone"
+
 [node name="Thornwatch" type="Node2D" parent="World"]
 position = Vector2(232.0, -696.0)
 script = ExtResource("landmark")
@@ -259,11 +341,41 @@ script = ExtResource("landmark")
 id = &"hollow_mouth"
 title = "The Hollow's Mouth"
 
+[node name="Mirestead" type="Node2D" parent="World"]
+position = Vector2(1272.0, 312.0)
+script = ExtResource("landmark")
+id = &"mirestead"
+title = "Mirestead"
+
+[node name="SunkenShrine" type="Node2D" parent="World"]
+position = Vector2(2056.0, -72.0)
+script = ExtResource("landmark")
+id = &"sunken_shrine"
+title = "The Sunken Shrine"
+
+[node name="FerryLanding" type="Node2D" parent="World"]
+position = Vector2(1880.0, 600.0)
+script = ExtResource("landmark")
+id = &"ferry_landing"
+title = "The Old Ferry"
+
 [node name="Light1" type="PointLight2D" parent="World"]
 position = Vector2(200.0, -712.0)
 script = ExtResource("light")
 radius = 80
 tint = Color(1.0, 0.69999998807907, 0.40000000596046, 1)
+
+[node name="Light2" type="PointLight2D" parent="World"]
+position = Vector2(1240.0, 296.0)
+script = ExtResource("light")
+radius = 80
+tint = Color(1.0, 0.69999998807907, 0.40000000596046, 1)
+
+[node name="Light3" type="PointLight2D" parent="World"]
+position = Vector2(2056.0, -88.0)
+script = ExtResource("light")
+radius = 64
+tint = Color(0.5, 1.0, 0.80000001192093, 1)
 
 [node name="BurrowsEntrance" parent="World" instance=ExtResource("gate")]
 position = Vector2(792.0, 600.0)
@@ -310,6 +422,12 @@ position = Vector2(312.0, -632.0)
 [node name="WaystoneHollowMouth" type="Marker2D" parent="Spawns"]
 position = Vector2(-152.0, -1000.0)
 
+[node name="WaystoneMirestead" type="Marker2D" parent="Spawns"]
+position = Vector2(1352.0, 296.0)
+
+[node name="WaystoneSunkenShrine" type="Marker2D" parent="Spawns"]
+position = Vector2(1960.0, 24.0)
+
 [node name="Projectiles" type="Node2D" parent="."]
 script = ExtResource("pool")
 
@@ -325,4 +443,8 @@ script = ExtResource("stash")
 
 [node name="CraftScreen" type="CanvasLayer" parent="."]
 script = ExtResource("craft")
+
+[node name="WorldMapScreen" type="CanvasLayer" parent="."]
+script = ExtResource("world_map")
+map_origin = Vector2i(-37, -100)
 

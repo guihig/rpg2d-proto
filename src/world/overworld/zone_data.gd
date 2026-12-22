@@ -15,6 +15,8 @@ extends Resource
 ## The light outdoors here (a CanvasModulate color; white = plain daylight).
 ## The Overworld blends to it when you walk in.
 @export var tint: Color = Color.WHITE
+## Drifting fog over the zone (0 = none, 1 = thick). The Overworld blends it.
+@export var fog: float = 0.0
 
 
 func has_cell(cell: Vector2i) -> bool:

@@ -10,6 +10,7 @@ extends RefCounted
 ##   rows 12 / 17: rock over floor (cliff face on the south side, soft shadow)
 ##   rows 13 / 18: cobblestones over earth (loose stones along the edge)
 ##   rows 14 / 19: grass over earth (tufts, a dark overhang and a soft shadow)
+##   row 36: marsh moss over earth (Mirefen's grass; one variant)
 ##   row 25: grassy plateau over earth (the outdoor cliffs: rock's cliff face
 ##           with grass on top instead of dark cave rock; one variant)
 ## Each terrain has two variants (VARIANT_OFFSET rows apart) with different
@@ -24,6 +25,7 @@ const GRASS_ROW: int = 14
 const VARIANT_OFFSET: int = 5
 const VARIANTS: int = 2
 const PLATEAU_ROW: int = 25
+const MOSS_ROW: int = 36
 const CLIFF: int = 8
 
 var _b: Object
@@ -48,6 +50,7 @@ func paint() -> void:
 	_grassy = true
 	for mask: int in 16:
 		_rock(Vector2i(mask, PLATEAU_ROW), mask)
+		_grass(mask, MOSS_ROW - GRASS_ROW, "gGG", "y")
 	_grassy = false
 
 
@@ -181,7 +184,7 @@ func _cobble(mask: int, shift: int) -> void:
 # --- Grass -------------------------------------------------------------------------
 
 
-func _grass(mask: int, shift: int) -> void:
+func _grass(mask: int, shift: int, ramp: String = "gGh", speck: String = "H") -> void:
 	var slot: Vector2i = Vector2i(mask, GRASS_ROW + shift)
 	for y: int in TILE:
 		for x: int in TILE:
@@ -189,11 +192,11 @@ func _grass(mask: int, shift: int) -> void:
 			if f > 0.5:
 				var below: float = _field(mask, x, y + 1, 5, 0.22) if y < TILE - 1 else f
 				var tone: float = 0.45 + 0.3 * _b.call(&"wave", x, y, 6 + _salt)
-				var key: String = _b.call(&"ramp_key", "gGh", tone, x, y, true)
+				var key: String = _b.call(&"ramp_key", ramp, tone, x, y, true)
 				if below <= 0.5:
 					key = "g"  # overhang: dark lip on the south edge
 				elif _b.call(&"hash01", x, y, 11 + _salt) < 0.05:
-					key = "H"
+					key = speck
 				_b.call(&"put", slot, x, y, key)
 			elif f > 0.42 and x % 3 == 1 and _field(mask, x, y + 1, 5, 0.22) > 0.5:
 				# Tufts poking out of the top edge.

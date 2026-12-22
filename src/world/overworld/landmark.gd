@@ -16,6 +16,10 @@ static func flag_for(place_id: StringName) -> StringName:
 	return StringName("place_%s" % place_id)
 
 
+func _ready() -> void:
+	add_to_group(&"landmarks")
+
+
 func _physics_process(_delta: float) -> void:
 	var player: Node2D = get_tree().get_first_node_in_group(Player.GROUP) as Node2D
 	var near: bool = player != null and player.global_position.distance_to(global_position) < radius

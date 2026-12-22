@@ -5,12 +5,18 @@ extends RefCounted
 ##   rows 26–28: trees (2×3 slots: oak (0,26), round oak (2,26), pine (4,26)),
 ##           bush (6,26), rock (8,26), stump (9,26).
 ##   row 29: Whisperwood trees (2×3): dark oak (0,29), dead tree (2,29).
+##   row 37: bog water over earth (Mirefen; murky green, one variant).
+##   rows 33–35: Mirefen willow (2×3) at (0,33).
 ## Trees and the like are built from shaded shapes with PuppetRenderer.prop.
 ## Small props (flowers, fences, crops, cave mouth) and the meadow enemies are
 ## pixel maps in assets/_source/art/outdoor.txt.
 
 const TILE: int = 16
 const WATER_ROW: int = 24
+const BOG_ROW: int = 37
+## Water keys: bank shadow, shallow rim, open water, glint.
+const WATER_KEYS: String = "bcBc"
+const BOG_KEYS: String = "gGtG"
 const OAK: Vector2i = Vector2i(0, 26)
 const ROUND_OAK: Vector2i = Vector2i(2, 26)
 const PINE: Vector2i = Vector2i(4, 26)
@@ -19,6 +25,7 @@ const ROCK: Vector2i = Vector2i(8, 26)
 const STUMP: Vector2i = Vector2i(9, 26)
 const DARK_OAK: Vector2i = Vector2i(0, 29)
 const DEAD_TREE: Vector2i = Vector2i(2, 29)
+const WILLOW: Vector2i = Vector2i(0, 33)
 const LEAVES: String = "gGhH"
 const BARK: String = "nml"
 
@@ -31,7 +38,8 @@ func _init(builder: Object) -> void:
 
 func paint(atlas: Image) -> void:
 	for mask: int in 16:
-		_water(mask)
+		_water(mask, WATER_ROW, WATER_KEYS)
+		_water(mask, BOG_ROW, BOG_KEYS)
 	var renderer: PuppetRenderer = PuppetRenderer.new()
 	_blit(atlas, renderer.prop(_oak(), Vector2i(32, 48)), OAK)
 	_blit(atlas, renderer.prop(_round_oak(), Vector2i(32, 48)), ROUND_OAK)
@@ -41,6 +49,7 @@ func paint(atlas: Image) -> void:
 	_blit(atlas, renderer.prop(_stump(), Vector2i(16, 16)), STUMP)
 	_blit(atlas, renderer.prop(_dark_oak(), Vector2i(32, 48)), DARK_OAK)
 	_blit(atlas, renderer.prop(_dead_tree(), Vector2i(32, 48)), DEAD_TREE)
+	_blit(atlas, renderer.prop(_willow(), Vector2i(32, 48)), WILLOW)
 
 
 func _blit(atlas: Image, image: Image, slot: Vector2i) -> void:
@@ -61,8 +70,8 @@ func _field(mask: int, x: int, y: int) -> float:
 	return lerpf(top, bottom, v) + 0.14 * window * _b.call(&"wave", x, y, 31)
 
 
-func _water(mask: int) -> void:
-	var slot: Vector2i = Vector2i(mask, WATER_ROW)
+func _water(mask: int, row: int, keys: String) -> void:
+	var slot: Vector2i = Vector2i(mask, row)
 	for y: int in TILE:
 		for x: int in TILE:
 			var f: float = _field(mask, x, y)
@@ -76,14 +85,14 @@ func _water(mask: int) -> void:
 			var above: float = _field(mask, x, y - 2) if y >= 2 else 1.0
 			var key: String
 			if above <= 0.5:
-				key = "b"  # the bank's shadow on the water
+				key = keys[0]  # the bank's shadow on the water
 			elif f < 0.56:
-				key = "c"  # shallow rim
+				key = keys[1]  # shallow rim
 			else:
 				# Calm open water with a few darker patches and rare glints.
-				key = "B"
+				key = keys[2]
 				if _b.call(&"hash01", x / 2, y, 35) < 0.04 and y % 5 == 2:
-					key = "c"
+					key = keys[3]
 			_b.call(&"put", slot, x, y, key)
 
 
@@ -124,6 +133,31 @@ func _dark_oak() -> Array[Dictionary]:
 		[Vector2(15, 5), Vector2(6, 4.5)],
 	]:
 		parts.append(PuppetParts.ball("leaves", 10 + parts.size(), blob[0], blob[1], "kgGh"))
+	return parts
+
+
+## Mirefen's willow: a leaning trunk under a drooping, grey-green crown with
+## long hanging strands.
+func _willow() -> Array[Dictionary]:
+	var parts: Array[Dictionary] = _trunk(22.0, 3.0)
+	for blob: Array in [
+		[Vector2(16, 14), Vector2(12, 7)],
+		[Vector2(9, 12), Vector2(6, 5)],
+		[Vector2(23, 12), Vector2(6, 5)],
+		[Vector2(16, 8), Vector2(8, 5)],
+	]:
+		parts.append(PuppetParts.ball("crown", 10 + parts.size(), blob[0], blob[1], "gGh"))
+	for x: float in [5.0, 9.0, 13.0, 19.0, 23.0, 27.0]:
+		var drop: float = 26.0 + fmod(x * 7.0, 6.0)
+		parts.append(
+			PuppetParts.limb(
+				"strand",
+				20 + parts.size(),
+				[Vector2(x, 15), Vector2(x, drop)],
+				Vector2(1.1, 0.8),
+				"gG"
+			)
+		)
 	return parts
 
 

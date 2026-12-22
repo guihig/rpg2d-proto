@@ -95,6 +95,22 @@ and "Eyes on the Wood" (find the Moonpool and the Hollow's mouth). The world bui
 now takes any number of outdoor zones, each with a style (tree mix, density, clutter,
 decor) in the layout.
 
+Phase 3 is done (2026-12-21): Mirefen (levels 5–7) east of Hearthmeadow over the east
+causeway (the farm track continues east). Marsh look from the layout style: its own
+terrains (marsh moss, murky bog water), noise-scattered pools ("pools"), lily pads,
+reeds, cattails, willows; a pale green tint and drifting fog (`ZoneData.fog`,
+`ZoneFog`: a shader overlay anchored to world pixels, cut into 4 alpha steps). Enemies:
+the Bog Lurker (sunk in the mud, dim and unhittable until you're within 70 px, then it
+surfaces and lunges; `Lurk` state) and the Marsh Shade (slow 4-way spirals). 10 camps.
+Mirestead (campfire, waystone, Bogwarden Hale), the Sunken Shrine (pillar ring, green
+light, waystone), the Old Ferry. Quests: Maribel's "East of the Fields" (reach
+Mirestead), Hale's "Teeth in the Mud" (6 lurkers) and "The Drowned Shrine" (find it + 4
+shades). **World map (M):** `tools/build_world.gd` also draws
+`assets/sprites/world_map.png` (1 px per cell); `WorldMapScreen` shows it with zone
+names, found waystones and landmarks and you; standing at a found waystone you pick
+another and travel (the overworld reloads at its marker). Not done: hiding unexplored
+parts of the map.
+
 ## Phases (each one ends tested, bot-checked, documented and committed)
 1. **Framework + Hearthmeadow.** World builder and layout, Overworld scene with Haven
    inside, ZoneData + banner, Camps (spawn near / despawn far / respawn), enemy levels and

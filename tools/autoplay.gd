@@ -1,7 +1,7 @@
 extends SceneTree
 ## Bot that plays the test room through the real input actions, for smoke tests
 ## and recordings (it presses the same actions a player would).
-##   godot --path . -s tools/autoplay.gd -- [secs] [class] [hub|boss|burrows|hollow|wood] [noecho]
+##   godot --path . -s tools/autoplay.gd -- [secs] [class] [hub|boss|burrows|hollow|wood|mire]
 ## With "boss" it starts in the Warden's arena with a level 4 character
 ## wearing the Wisp Echo (add "noecho" to fight without it). The bot spends
 ## talent points as it levels and uses the Echo when enemies are close.
@@ -11,7 +11,8 @@ extends SceneTree
 ## With "burrows" or "hollow" it starts at that dungeon's entrance.
 ## With "wood" it starts at Thornwatch in Whisperwood with a level 4
 ## character and hunts the camps around (walking to the next camp when none
-## are awake near it).
+## are awake near it). "mire" does the same in Mirefen from Mirestead with a
+## level 6 character.
 ##   godot --path . -s tools/autoplay.gd --write-movie out.avi --fixed-fps 30 -- 15 mage
 ## Saves go to user://autoplay_saves/ so a real save is never touched.
 ## Prints a summary at the end.
@@ -83,6 +84,8 @@ var _level: Node
 var _exiting: bool = false
 ## Open-world hunting ("wood"): camps already visited, and a stuck check.
 var _hunt: bool = false
+## Where the hunted camps are (map pixels).
+var _hunt_area: Rect2 = Rect2()
 var _visited: Array[Node] = []
 var _last_spot: Vector2 = Vector2.ZERO
 var _stuck_timer: float = 0.0
@@ -112,10 +115,15 @@ func _initialize() -> void:
 		bag.call(&"add", load("res://data/items/iron_ore.tres"), 10)
 		bag.call(&"add", load("res://data/items/spider_silk.tres"), 6)
 		change_scene_to_file(HUB_SCENE)
-	elif args.size() > 2 and args[2] == "wood":
+	elif args.size() > 2 and args[2] in ["wood", "mire"]:
 		_hunt = true
-		character.call(&"add_xp", 150)
-		root.get_node(^"GameState").set(&"spawn_point", &"WaystoneThornwatch")
+		var wood: bool = args[2] == "wood"
+		character.call(&"add_xp", 150 if wood else 420)
+		_hunt_area = Rect2(-33, -96, 96, 72) if wood else Rect2(63, -24, 96, 72)
+		_hunt_area = Rect2(_hunt_area.position * 16.0, _hunt_area.size * 16.0)
+		root.get_node(^"GameState").set(
+			&"spawn_point", &"WaystoneThornwatch" if wood else &"WaystoneMirestead"
+		)
 		change_scene_to_file(HUB_SCENE)
 	elif args.size() > 2 and args[2] in ["burrows", "hollow"]:
 		change_scene_to_file("res://src/world/dungeons/%s.tscn" % args[2])
@@ -410,7 +418,7 @@ func _walk_to_camp(player: Node2D, delta: float) -> void:
 		var camp: Node2D = node as Node2D
 		if camp == null or not camp.name.begins_with("Camp") or camp in _visited:
 			continue
-		if camp.global_position.y > -24 * 16:
+		if not _hunt_area.has_point(camp.global_position):
 			continue
 		var d: float = camp.global_position.distance_to(player.global_position)
 		if best == null or d < best.global_position.distance_to(player.global_position):

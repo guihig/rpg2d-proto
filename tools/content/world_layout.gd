@@ -5,7 +5,8 @@ extends RefCounted
 ##
 ## Zones so far: Hearthmeadow (levels 1–3) around Haven; Whisperwood (3–5)
 ## north of it through the north pass, with Thornwatch, the Moonpool and the
-## Hollow's mouth.
+## Hollow's mouth; Mirefen (5–7), a foggy marsh east of the meadow through the
+## east causeway, with Mirestead and the Sunken Shrine.
 
 const SEED: int = 11
 
@@ -25,10 +26,20 @@ const FLOWERS_B: Vector2i = Vector2i(7, 27)
 const TALL_GRASS: Vector2i = Vector2i(8, 27)
 const MUSHROOMS: Vector2i = Vector2i(4, 29)
 const FERNS: Vector2i = Vector2i(5, 29)
+const WILLOW: Vector2i = Vector2i(0, 33)
+const REEDS: Vector2i = Vector2i(2, 32)
+const CATTAILS: Vector2i = Vector2i(3, 32)
+const LILIES: Vector2i = Vector2i(4, 32)
+const PILLAR: Vector2i = Vector2i(4, 5)
+## Mirefen's own terrains (atlas rows): marsh moss and bog water.
+const MOSS_ROW: int = 36
+const BOG_ROW: int = 37
 
 ## A zone's look: tree mix [tile, weight]; tree chance away from cliffs
 ## (base), in groves and near cliffs; clutter (solid props) and decor
-## [tile, chance per grass cell].
+## [tile, chance per grass cell]. Optional: grass_row / water_row (other
+## terrains), pools (noise threshold for scattered water; lower = wetter),
+## water_decor (on open water).
 const MEADOW_STYLE: Dictionary = {
 	"trees": [[OAK, 3.0], [ROUND_OAK, 1.0], [PINE, 2.0]],
 	"tree_base": 0.012,
@@ -44,6 +55,18 @@ const WOOD_STYLE: Dictionary = {
 	"tree_edge": 0.4,
 	"clutter": [[BUSH, 0.01], [LOG, 0.007], [STUMP, 0.006], [STONE, 0.004]],
 	"decor": [[FERNS, 0.08], [MUSHROOMS, 0.03], [TALL_GRASS, 0.03]],
+}
+const MIRE_STYLE: Dictionary = {
+	"trees": [[WILLOW, 3.0], [DEAD_TREE, 2.0], [PINE, 0.5]],
+	"tree_base": 0.02,
+	"tree_grove": 0.2,
+	"tree_edge": 0.25,
+	"clutter": [[STUMP, 0.006], [LOG, 0.005], [STONE, 0.004]],
+	"decor": [[REEDS, 0.08], [CATTAILS, 0.05], [MUSHROOMS, 0.01]],
+	"water_decor": [[LILIES, 0.12]],
+	"grass_row": MOSS_ROW,
+	"water_row": BOG_ROW,
+	"pools": 0.21,
 }
 
 ## Every zone: id, name, rect (cells), level range (0 = safe), outdoor light
@@ -65,6 +88,15 @@ const ZONES: Array[Dictionary] = [
 		"levels": Vector2i(3, 5),
 		"tint": Color(0.58, 0.66, 0.8),
 		"style": WOOD_STYLE,
+	},
+	{
+		"id": &"mirefen",
+		"name": "Mirefen",
+		"rect": Rect2i(63, -24, 96, 72),
+		"levels": Vector2i(5, 7),
+		"tint": Color(0.74, 0.8, 0.72),
+		"fog": 0.3,
+		"style": MIRE_STYLE,
 	},
 ]
 ## Rock around the playable land, in cells (noisy cliffs inside its edge).
@@ -96,6 +128,17 @@ const PATHS: Array[Dictionary] = [
 		"width": 2.0,
 	},
 	{"points": [Vector2(14, -42), Vector2(28, -50), Vector2(32, -55)], "width": 1.6},
+	# The east causeway: the farm track on to Mirestead, then the Sunken Shrine
+	# (north-east) and the old ferry landing (south-east).
+	{
+		"points": [Vector2(38.5, 24), Vector2(52, 26), Vector2(66, 23), Vector2(80, 21)],
+		"width": 2.2,
+	},
+	{
+		"points": [Vector2(80, 21), Vector2(96, 12), Vector2(112, 6), Vector2(126, -2)],
+		"width": 1.8,
+	},
+	{"points": [Vector2(80, 21), Vector2(96, 30), Vector2(116, 36)], "width": 1.8},
 ]
 const COBBLE_ROAD: int = 3
 
@@ -156,6 +199,8 @@ const WAYSTONES: Array[Dictionary] = [
 	{"id": &"old_quarry", "cell": Vector2i(-14, -11), "title": "Old Quarry Waystone"},
 	{"id": &"thornwatch", "cell": Vector2i(19, -41), "title": "Thornwatch Waystone"},
 	{"id": &"hollow_mouth", "cell": Vector2i(-10, -64), "title": "Hollow Waystone"},
+	{"id": &"mirestead", "cell": Vector2i(84, 17), "title": "Mirestead Waystone"},
+	{"id": &"sunken_shrine", "cell": Vector2i(122, 0), "title": "Shrine Waystone"},
 ]
 
 ## Named places (Landmark nodes) that EXPLORE quest objectives point at.
@@ -163,10 +208,29 @@ const LANDMARKS: Array[Dictionary] = [
 	{"id": &"thornwatch", "cell": Vector2i(14, -44), "title": "Thornwatch"},
 	{"id": &"moonpool", "cell": Vector2i(33, -57), "title": "The Moonpool", "radius": 72.0},
 	{"id": &"hollow_mouth", "cell": Vector2i(-16, -67), "title": "The Hollow's Mouth"},
+	{"id": &"mirestead", "cell": Vector2i(79, 19), "title": "Mirestead"},
+	{"id": &"sunken_shrine", "cell": Vector2i(128, -5), "title": "The Sunken Shrine"},
+	{"id": &"ferry_landing", "cell": Vector2i(117, 37), "title": "The Old Ferry"},
 ]
 ## Fixed props [cell, atlas tile] and lights [cell, radius, color].
-const PROPS: Array[Array] = [[Vector2i(12, -45), CAMPFIRE], [Vector2i(10, -45), LOG]]
-const LIGHTS: Array[Array] = [[Vector2i(12, -45), 80, Color(1.0, 0.7, 0.4)]]
+const PROPS: Array[Array] = [
+	[Vector2i(12, -45), CAMPFIRE],
+	[Vector2i(10, -45), LOG],
+	# Mirestead's fire.
+	[Vector2i(77, 18), CAMPFIRE],
+	[Vector2i(75, 18), LOG],
+	# The Sunken Shrine: a ring of old pillars.
+	[Vector2i(124, -8), PILLAR],
+	[Vector2i(128, -10), PILLAR],
+	[Vector2i(132, -8), PILLAR],
+	[Vector2i(124, -3), PILLAR],
+	[Vector2i(132, -3), PILLAR],
+]
+const LIGHTS: Array[Array] = [
+	[Vector2i(12, -45), 80, Color(1.0, 0.7, 0.4)],
+	[Vector2i(77, 18), 80, Color(1.0, 0.7, 0.4)],
+	[Vector2i(128, -6), 64, Color(0.5, 1.0, 0.8)],
+]
 
 ## Enemy camps: cell, members (enemy ids), level.
 const CAMPS: Array[Dictionary] = [
@@ -214,6 +278,33 @@ const CAMPS: Array[Dictionary] = [
 		"members": [&"cave_spider", &"cave_spider", &"barkling"],
 		"level": 5
 	},
+	# Mirefen (5–7).
+	{"cell": Vector2i(70, 30), "members": [&"bog_lurker", &"bog_lurker"], "level": 5},
+	{"cell": Vector2i(76, 4), "members": [&"wisp", &"wisp", &"bog_lurker"], "level": 5},
+	{
+		"cell": Vector2i(92, 22),
+		"members": [&"bog_lurker", &"bog_lurker", &"bog_lurker"],
+		"level": 5
+	},
+	{"cell": Vector2i(98, 2), "members": [&"marsh_shade", &"bog_lurker"], "level": 6},
+	{
+		"cell": Vector2i(104, 38),
+		"members": [&"bog_lurker", &"bog_lurker", &"marsh_shade"],
+		"level": 6
+	},
+	{"cell": Vector2i(112, 16), "members": [&"marsh_shade", &"marsh_shade"], "level": 6},
+	{"cell": Vector2i(140, 24), "members": [&"bog_lurker", &"bog_lurker", &"wisp"], "level": 6},
+	{
+		"cell": Vector2i(118, -14),
+		"members": [&"marsh_shade", &"marsh_shade", &"bog_lurker"],
+		"level": 7
+	},
+	{"cell": Vector2i(138, -2), "members": [&"marsh_shade", &"hollow_shade"], "level": 7},
+	{
+		"cell": Vector2i(146, -16),
+		"members": [&"bog_lurker", &"bog_lurker", &"marsh_shade"],
+		"level": 7
+	},
 ]
 const ENEMY_SCENES: Dictionary[StringName, String] = {
 	&"dewling": "res://src/entities/enemies/dewling.tscn",
@@ -222,6 +313,8 @@ const ENEMY_SCENES: Dictionary[StringName, String] = {
 	&"barkling": "res://src/entities/enemies/barkling.tscn",
 	&"wisp": "res://src/entities/enemies/wisp.tscn",
 	&"hollow_shade": "res://src/entities/enemies/hollow_shade.tscn",
+	&"bog_lurker": "res://src/entities/enemies/bog_lurker.tscn",
+	&"marsh_shade": "res://src/entities/enemies/marsh_shade.tscn",
 }
 
 ## Spawn markers (cells; placed at the cell's center).
@@ -290,6 +383,18 @@ const NPCS: Array[Dictionary] = [
 		[
 			"Keep your voice down. The trees listen, and some of them walk.",
 			"The Hollow's mouth is west of here, past the barkling thickets.",
+		],
+	},
+	# Mirestead, the last dry ground before the marsh.
+	{
+		"name": "Bogwarden",
+		"pos": Vector2(1272, 312),
+		"display": "Bogwarden Hale",
+		"row": 10,
+		"lines":
+		[
+			"Mind where you step. Half this marsh is mud, and the mud has teeth.",
+			"If the ground looks at you, run. Or hit it. Hitting works.",
 		],
 	},
 ]
