@@ -44,6 +44,8 @@ enum AttackStyle { MELEE, RANGED }
 ## Bloom: heals this much plus the attack stat.
 @export var bloom_heal: int = 0
 @export_group("")
+## Active skills on keys 1–3, in key order (SkillData.unlock_level gates them).
+@export var skills: Array[SkillData] = []
 ## Equipped (if possible) or added to the inventory on character creation.
 @export var starting_items: Array[ItemData] = []
 ## Talent branch, in unlock order (each node needs the previous one).

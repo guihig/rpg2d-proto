@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="1_ab04i"]
+[ext_resource type="Script" path="res://src/progression/skills/skill_data.gd" id="2_mplu2"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7yvlu"]
+atlas = ExtResource("1_ab04i")
+region = Rect2(192, 64, 16, 16)
+
+[resource]
+script = ExtResource("2_mplu2")
+id = &"shield_rush"
+display_name = "Shield Rush"
+description = "Charge forward, striking everything in your path."
+icon = SubResource("AtlasTexture_7yvlu")
+kind = 1
+cooldown = 5.0
+color = Color(1, 0.8039216, 0.45882353, 1)
+power = 2.0
+distance = 72.0
+guard_time = 0.22

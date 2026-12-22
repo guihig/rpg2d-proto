@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="1_d8qum"]
+[ext_resource type="Script" path="res://src/progression/skills/skill_data.gd" id="2_bd3w3"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_86rp1"]
+atlas = ExtResource("1_d8qum")
+region = Rect2(192, 80, 16, 16)
+
+[resource]
+script = ExtResource("2_bd3w3")
+id = &"vault"
+display_name = "Vault"
+description = "Leap back out of reach, untouchable while airborne."
+icon = SubResource("AtlasTexture_86rp1")
+kind = 1
+unlock_level = 3
+color = Color(0.60784316, 0.8980392, 0.39215687, 1)
+distance = -80.0
+guard_time = 0.35

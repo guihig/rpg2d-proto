@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="1_fbm8g"]
+[ext_resource type="Script" path="res://src/progression/skills/skill_data.gd" id="2_rha1u"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ceaf5"]
+atlas = ExtResource("1_fbm8g")
+region = Rect2(224, 64, 16, 16)
+
+[resource]
+script = ExtResource("2_rha1u")
+id = &"battle_cry"
+display_name = "Battle Cry"
+description = "+40% attack and +3 defense for 8 seconds."
+icon = SubResource("AtlasTexture_ceaf5")
+kind = 3
+unlock_level = 5
+cooldown = 22.0
+color = Color(1, 0.56078434, 0.3529412, 1)
+buffs = Dictionary[StringName, Vector2]({
+&"attack": Vector2(0, 0.4),
+&"defense": Vector2(3, 0)
+})
+duration = 8.0

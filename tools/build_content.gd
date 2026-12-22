@@ -7,6 +7,7 @@ extends SceneTree
 
 const TalentContent = preload("res://tools/content/talent_content.gd")
 const ClassContent = preload("res://tools/content/class_content.gd")
+const SkillContent = preload("res://tools/content/skill_content.gd")
 const CraftContent = preload("res://tools/content/craft_content.gd")
 const AlchemyContent = preload("res://tools/content/alchemy_content.gd")
 const ArmorContent = preload("res://tools/content/armor_content.gd")
@@ -17,6 +18,7 @@ var _texture: Texture2D
 var _items: Dictionary[StringName, ItemData] = {}
 var _extra: TalentContent
 var _more_classes: ClassContent
+var _skills: SkillContent
 var _crafting: CraftContent
 var _armor: ArmorContent
 
@@ -24,6 +26,7 @@ var _armor: ArmorContent
 func _init() -> void:
 	_texture = load(SHEET)
 	_extra = TalentContent.new(self)
+	_skills = SkillContent.new(self)
 	_more_classes = ClassContent.new(self, _extra)
 	_crafting = CraftContent.new(self)
 	_armor = ArmorContent.new(self)
@@ -374,6 +377,7 @@ func _build_classes() -> void:
 	warrior.starting_items.append_array([_items[&"training_sword"], _items[&"health_potion"]])
 	warrior.talent_branch_name = "Juggernaut"
 	warrior.talents = _extra.warrior_talents()
+	warrior.skills = _skills.for_class(&"warrior")
 	_save(warrior, "res://data/classes/warrior.tres")
 
 	var ranger: ClassData = ClassData.new()
@@ -418,6 +422,7 @@ func _build_classes() -> void:
 	ranger.starting_items.append_array([_items[&"hunting_spear"], _items[&"health_potion"]])
 	ranger.talent_branch_name = "Marksman"
 	ranger.talents = _extra.ranger_talents()
+	ranger.skills = _skills.for_class(&"ranger")
 	_save(ranger, "res://data/classes/ranger.tres")
 
 	var mage: ClassData = ClassData.new()
@@ -465,6 +470,7 @@ func _build_classes() -> void:
 	mage.starting_items.append_array([_items[&"oak_wand"], _items[&"health_potion"]])
 	mage.talent_branch_name = "Arcanist"
 	mage.talents = _extra.mage_talents()
+	mage.skills = _skills.for_class(&"mage")
 	_save(mage, "res://data/classes/mage.tres")
 	_more_classes.build_classes(_items)
 

@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="1_1hbye"]
+[ext_resource type="Script" path="res://src/progression/skills/skill_data.gd" id="2_ai44u"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o5yxv"]
+atlas = ExtResource("1_1hbye")
+region = Rect2(192, 128, 16, 16)
+
+[resource]
+script = ExtResource("2_ai44u")
+id = &"rejuvenate"
+display_name = "Rejuvenate"
+description = "Heal 8 plus twice your magic."
+icon = SubResource("AtlasTexture_o5yxv")
+kind = 4
+unlock_level = 3
+mana_cost = 6
+cooldown = 14.0
+color = Color(0.60784316, 0.8980392, 0.39215687, 1)
+power = 2.0
+amount = 8

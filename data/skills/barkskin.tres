@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="1_dd00i"]
+[ext_resource type="Script" path="res://src/progression/skills/skill_data.gd" id="2_bbym0"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4csh5"]
+atlas = ExtResource("1_dd00i")
+region = Rect2(208, 128, 16, 16)
+
+[resource]
+script = ExtResource("2_bbym0")
+id = &"barkskin"
+display_name = "Barkskin"
+description = "+5 defense and +20% magic for 10 seconds."
+icon = SubResource("AtlasTexture_4csh5")
+kind = 3
+unlock_level = 5
+mana_cost = 6
+cooldown = 24.0
+color = Color(0.7882353, 0.6392157, 0.47843137, 1)
+buffs = Dictionary[StringName, Vector2]({
+&"defense": Vector2(5, 0),
+&"magic": Vector2(0, 0.2)
+})
+duration = 10.0

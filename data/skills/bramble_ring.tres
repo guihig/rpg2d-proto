@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="1_wyprf"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_p2llj"]
+[ext_resource type="Script" path="res://src/progression/skills/skill_data.gd" id="3_hf7wy"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6vgk7"]
+atlas = ExtResource("1_wyprf")
+region = Rect2(240, 112, 16, 16)
+
+[sub_resource type="Resource" id="Resource_eo6yc"]
+script = ExtResource("2_p2llj")
+count = 14
+spread_degrees = 360.0
+damage = 2
+lifetime = 0.8
+pierce = 2
+windup = 0.0
+
+[resource]
+script = ExtResource("3_hf7wy")
+id = &"bramble_ring"
+display_name = "Bramble Ring"
+description = "A slow ring of thorns that tears through crowds."
+icon = SubResource("AtlasTexture_6vgk7")
+mana_cost = 4
+color = Color(0.60784316, 0.8980392, 0.39215687, 1)
+pattern = SubResource("Resource_eo6yc")

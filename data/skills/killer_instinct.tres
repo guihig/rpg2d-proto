@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="1_72t4t"]
+[ext_resource type="Script" path="res://src/progression/skills/skill_data.gd" id="2_l1qn8"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i461o"]
+atlas = ExtResource("1_72t4t")
+region = Rect2(240, 96, 16, 16)
+
+[resource]
+script = ExtResource("2_l1qn8")
+id = &"killer_instinct"
+display_name = "Killer Instinct"
+description = "+40% crit chance and harder crits for 6 seconds."
+icon = SubResource("AtlasTexture_i461o")
+kind = 3
+unlock_level = 5
+cooldown = 20.0
+color = Color(0.8784314, 0.34509805, 0.2901961, 1)
+buffs = Dictionary[StringName, Vector2]({
+&"crit_chance": Vector2(0.4, 0),
+&"crit_multiplier": Vector2(0.5, 0)
+})
+duration = 6.0

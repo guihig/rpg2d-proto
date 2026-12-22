@@ -175,6 +175,12 @@ pick and enemies. Campfires in Haven (new, by the south benches), Thornwatch, Mi
 and Emberwatch let you rest until dawn or nightfall: it heals, regrows herbs and refills
 emptied camps. Bots: day XP/min up about 10–25% from the patrols.
 
+Phase 9 is done (2026-12-22): **class skills** (not an open-world feature, but the
+next phase the user picked). Three active skills per class on keys 1–3, unlocking at
+levels 1, 3 and 5 (see GDD), with cooldowns, mana costs (none for warrior and rogue), a
+HUD skill bar and a Skills page in the talent screen. Bots: 26% fewer hits taken,
+deaths 5 → 1 over 24 runs; the warrior's XP/min rose 34–111% and no longer trails.
+
 ## Phases (each one ends tested, bot-checked, documented and committed)
 1. **Framework + Hearthmeadow.** World builder and layout, Overworld scene with Haven
    inside, ZoneData + banner, Camps (spawn near / despawn far / respawn), enemy levels and
@@ -195,6 +201,8 @@ emptied camps. Bots: day XP/min up about 10–25% from the patrols.
    and the torches; camps are stronger at night, night-only camps and herbs.
 8. **Living world.** Enemy level tags, patrols on the roads, a corner minimap and
    campfires to rest at until dawn or nightfall.
+9. **Class skills.** Three active skills per class on keys 1–3 (bursts, dashes, a
+   blink, buffs, a heal, a double summon), HUD bar, Skills page, bot support.
 
 ## Open points (decide when we get there)
 - Mounts or faster travel inside zones (the world is ~6×8 screens across).

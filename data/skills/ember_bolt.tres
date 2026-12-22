@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="1_cefkm"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_uof3k"]
+[ext_resource type="Script" path="res://src/progression/skills/skill_data.gd" id="3_djccr"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_54b3y"]
+atlas = ExtResource("1_cefkm")
+region = Rect2(224, 80, 16, 16)
+
+[sub_resource type="Resource" id="Resource_ci7p0"]
+script = ExtResource("2_uof3k")
+speed = 150.0
+damage = 6
+lifetime = 1.0
+pierce = 2
+windup = 0.0
+
+[resource]
+script = ExtResource("3_djccr")
+id = &"ember_bolt"
+display_name = "Ember Bolt"
+description = "A slow, burning bolt that hits hard and passes through."
+icon = SubResource("AtlasTexture_54b3y")
+mana_cost = 4
+cooldown = 2.5
+color = Color(1, 0.56078434, 0.3529412, 1)
+pattern = SubResource("Resource_ci7p0")

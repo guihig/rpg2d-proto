@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="1_kfx6b"]
+[ext_resource type="Script" path="res://src/progression/skills/skill_data.gd" id="2_dae0u"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3nwhc"]
+atlas = ExtResource("1_kfx6b")
+region = Rect2(224, 96, 16, 16)
+
+[resource]
+script = ExtResource("2_dae0u")
+id = &"smoke_veil"
+display_name = "Smoke Veil"
+description = "Untouchable for a second, then +30% speed for 4 seconds."
+icon = SubResource("AtlasTexture_3nwhc")
+kind = 3
+unlock_level = 3
+cooldown = 14.0
+color = Color(0.55, 0.5, 0.8, 1)
+buffs = Dictionary[StringName, Vector2]({
+&"move_speed": Vector2(0, 0.3)
+})
+duration = 4.0
+guard_time = 1.0

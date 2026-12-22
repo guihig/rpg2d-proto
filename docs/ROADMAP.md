@@ -37,7 +37,7 @@ Follow-ups noticed during M1 (not blocking):
 - [x] 95 GUT tests; `tools/autoplay.gd -- <seconds> <class>` plays any class
 
 Follow-ups noticed during M2 (not blocking):
-- Mana: regenerates (1/s + 5% of max) and is spent by Echo powers; class active skills (1–3 keys) still to come
+- Mana: regenerates (1/s + 5% of max) and is spent by Echo powers and class skills (keys 1–3, phase 9)
 - Armor/accessory slots (only weapon + off-hand for now)
 - Item tooltips compare with the equipped item; sort/stack buttons in the bag
 - Balance pass: XP curve and drop rates are first guesses
@@ -114,6 +114,10 @@ Follow-ups noticed during M2 (not blocking):
     6 patrols walking the roads, a corner minimap (waystones, rest spots, herbs, enemies),
     campfires to rest at (Haven, Thornwatch, Mirestead, Emberwatch: skip to dawn or
     nightfall, heal, regrow herbs, refill camps); the hub bot rests
+  - [x] Phase 9: class skills: three active skills per class on keys 1–3 (unlocking at
+    levels 1, 3 and 5; bursts, dashes, a blink, buffs, a heal, a double summon) with
+    cooldowns and mana, a HUD skill bar beside the Echo, a Skills page in the talent
+    screen, 18 new icons; the bots cast them (`noskills` to compare)
 - [ ] Art follow-ups: pixel font
 
 ## Milestone 4+

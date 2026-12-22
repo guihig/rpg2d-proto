@@ -135,10 +135,11 @@ folder. One-off tools: `nix shell nixpkgs#xvfb-run`, `nix shell --inputs-from . 
   `godot --headless -s tools/build_dungeons.gd`
 - Content: `godot --headless -s tools/build_content.gd` (OVERWRITES `data/`; normally edit the
   .tres instead)
-- Top-down bot: `godot --headless --path . -s tools/autoplay.gd -- <secs> <class> [hub|boss|burrows|hollow|meadow|wood|mire|ridge] [noecho] [lv<N>] [gather] [night|dusk]`
+- Top-down bot: `godot --headless --path . -s tools/autoplay.gd -- <secs> <class> [hub|boss|burrows|hollow|meadow|wood|mire|ridge] [noecho] [noskills] [lv<N>] [gather] [night|dusk]`
   (hunts path with A* and get a zone weapon; it prints `xp_min` for balance checks;
   `gather` also picks herb patches and veins and prints `harvests`; `night` starts at
-  22:00, `dusk` at 19:00)
+  22:00, `dusk` at 19:00; it casts class skills when they fit and prints `skills=`,
+  `noskills` turns that off)
 - Record a bot run:
   `xvfb-run -a -s "-screen 0 1600x900x24" godot --path . --rendering-driver opengl3 -s tools/autoplay.gd --write-movie .tmp/rec/frame.png --fixed-fps 30 -- 40 warrior hub`
   then `ffmpeg -framerate 30 -i .tmp/rec/frame%08d.png -vf "scale=960:540:flags=neighbor" -c:v libx264 -pix_fmt yuv420p out.mp4`.
@@ -163,7 +164,8 @@ Milestones 0–2 are done. Milestone 3 (vertical slice) is mostly done:
   lit torches, camps a level higher, night-only wisp/shade camps, moonpetals. Enemies
   show their level (colored by the gap to yours), patrols walk the roads, a corner
   minimap, and campfires to rest at until dawn or nightfall.
-- **Classes and progression:** six classes with data-driven charged attacks, Echoes
+- **Classes and progression:** six classes with data-driven charged attacks, three
+  active skills each on keys 1–3 (unlocking at levels 1, 3 and 5), Echoes
   (equippable powers), talents, WoW-style bags, inventory sort, rarer drops, crafting with a
   Smithing skill, Gathering, and Alchemy (potions brewed from the zones' herbs).
 - **Art:** an original style (dark caves, warm earth, chibi heroes, soft tinted outlines);
@@ -210,6 +212,12 @@ Key hooks:
   `EnemyLevelTag` on every non-boss enemy (`EnemyScaling.tag_color`); `Minimap`
   (`src/ui/hud/`, added by the Overworld); `RestSpot` (layout RESTS; `WorldClock.skip_to`,
   regrows `gather_nodes`, calls `rested()` on `camps`).
+- **Class skills:** `SkillData` (`data/skills/*.tres`, kinds BURST/DASH/BLINK/BUFF/HEAL/
+  SUMMON) listed in `ClassData.skills` (key order); `ClassSkills` on the Player casts
+  them (cooldowns, mana, buffs as `buff_<id>` stat modifiers); DASH runs in the
+  `SkillDash` state. Add or tune skills in `tools/content/skill_content.gd` (icons in
+  `assets/_source/art/skills.txt`), then rebuild art + content. HUD bar beside the Echo;
+  the talent screen has a Skills page (key 1).
 - **Data:** `Character` (src/progression/) is pure data and is what gets saved; `Player`
   applies it (`refresh_stats`). Items are found by id through `ItemDB`.
 - **Looks:** `src/entities/appearance/`: `Appearance` (body from the creator, saved in
@@ -220,4 +228,4 @@ Key hooks:
 Next (from the roadmap):
 - Open world: see `docs/OPEN_WORLD.md` (decided plan and phases).
 - Audio pass; art follow-ups: pixel font.
-- The other two talent branches per class; skill keys 1–3.
+- The other two talent branches per class.

@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="1_2os0h"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_jca0s"]
+[ext_resource type="Script" path="res://src/progression/skills/skill_data.gd" id="3_ajwxj"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_826bc"]
+atlas = ExtResource("1_2os0h")
+region = Rect2(208, 96, 16, 16)
+
+[sub_resource type="Resource" id="Resource_v05ia"]
+script = ExtResource("2_jca0s")
+count = 8
+spread_degrees = 360.0
+speed = 210.0
+damage = 2
+lifetime = 0.3
+pierce = 1
+windup = 0.0
+
+[resource]
+script = ExtResource("3_ajwxj")
+id = &"knife_fan"
+display_name = "Knife Fan"
+description = "Throw knives in every direction."
+icon = SubResource("AtlasTexture_826bc")
+cooldown = 4.0
+color = Color(0.8745098, 0.9019608, 1, 1)
+pattern = SubResource("Resource_v05ia")

@@ -111,6 +111,17 @@ JSON `{version, saved_at, hardcore, character: {class_id, level, xp, skills, equ
   groups `gather_nodes`, `rest_spots`, `waystones` and `enemies`. `RestSpot` pauses,
   fades out, `WorldClock.skip_to(dawn or 20:00)`, heals, and calls `regrow_now()` /
   `rested()` on the `gather_nodes` and `camps` groups.
+- **Class skills** (phase 9): `SkillData` (src/progression/skills/) is one active skill:
+  a `kind` (BURST fires `pattern`; DASH rushes `distance` px with the spin hitbox at
+  `power`; BLINK teleports via `move_and_collide`, so walls stop it; BUFF adds `buffs`
+  (stat -> Vector2(flat, percent)) for `duration`; HEAL; SUMMON reuses
+  `ClassAbilities.summon`), `unlock_level`, `mana_cost`, `cooldown`, `guard_time`.
+  `ClassData.skills` lists three in key order. `ClassSkills` (a Player child, like
+  `ClassAbilities`) holds the cooldowns and buff timers, owns a `SkillEmitter`, and
+  `SkillData.block_reason()` (pure) says why a cast fails. Buffs are stat modifiers with
+  source `buff_<id>`, outside `Player.MOD_SOURCES`, so `refresh_stats` keeps them. Keys
+  1–3 are read in `Player.handle_action_input` (Idle/Move); DASH moves through the
+  `SkillDash` state. `EventBus.skill_used` / `skill_unlocked`.
 - **Quests and flags:** `QuestData` / `QuestLog` (`Character.quests`). `Character.flags`
   gates doors (`TravelGate.required_flag`), and where
   Continue starts (`GameState.start_scene()`).

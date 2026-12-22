@@ -32,6 +32,17 @@ Hub (shop, craft, quests, stash) → choose a dungeon → fight, loot and level 
 
 Each class has a basic attack, a charged attack, 3 active skills, 1 Echo slot and a talent tree.
 
+Active skills (keys 1–3; unlock at levels 1 / 3 / 5; cooldown, some cost mana):
+| Class | 1 | 2 | 3 |
+|---|---|---|---|
+| Warrior | Shield Rush (dash strike, 5 s) | Quake (shard ring, 8 s) | Battle Cry (+40% attack, +3 defense, 8 s; 22 s) |
+| Ranger | Piercing Shot (pierces 5, 3 s, 2 MP) | Vault (leap back, untouchable, 6 s) | Arrow Storm (3 fans of 7, 12 s, 6 MP) |
+| Mage | Ember Bolt (heavy piercing bolt, 2.5 s, 4 MP) | Blink (teleport 72 px, 6 s, 4 MP) | Arcane Storm (4 turning rings, 14 s, 10 MP) |
+| Rogue | Knife Fan (ring of 8 knives, 4 s) | Smoke Veil (1 s untouchable, +30% speed; 14 s) | Killer Instinct (+40% crit, +0.5 crit damage, 6 s; 20 s) |
+| Summoner | Spirit Lash (3 bolts, 2.5 s, 3 MP) | Call the Pack (2 spirits, 18 s, 12 MP) | Soul Ward (+4 defense, +25% magic, 10 s; 20 s, 8 MP) |
+| Druid | Bramble Ring (slow thorn ring, 6 s, 4 MP) | Rejuvenate (heal 8 + 2× magic, 14 s, 6 MP) | Barkskin (+5 defense, +20% magic, 10 s; 24 s, 6 MP) |
+Warrior and Rogue skills cost no mana (their pools are tiny); cooldowns gate them.
+
 ## Combat
 - 8-directional movement. Dodge roll with i-frames and a stamina cost.
 - Hitbox/Hurtbox areas. Damage = f(attack, weapon, skill level, defense, resistances, crit).

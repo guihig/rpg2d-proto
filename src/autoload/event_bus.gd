@@ -28,5 +28,9 @@ signal zone_entered(zone_id: StringName)
 ## with EXPLORE objectives listen to this.
 signal place_reached(place_id: StringName)
 
-@warning_ignore_restore("unused_signal")
 signal echo_used(echo: Resource)
+## A class skill (keys 1–3) was cast / became available on level up.
+signal skill_used(skill: Resource)
+signal skill_unlocked(skill: Resource)
+
+@warning_ignore_restore("unused_signal")

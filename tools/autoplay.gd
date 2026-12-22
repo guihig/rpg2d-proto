@@ -1,7 +1,7 @@
 extends SceneTree
 ## Bot that plays the test room through the real input actions, for smoke tests
 ## and recordings (it presses the same actions a player would).
-##   godot --path . -s tools/autoplay.gd -- [secs] [class] [mode] [noecho] [lv<N>]
+##   godot --path . -s tools/autoplay.gd -- [secs] [class] [mode] [noecho] [noskills] [lv<N>]
 ## Modes: hub, boss, burrows, hollow, meadow, wood, mire, ridge.
 ## With "boss" it starts in the Warden's raid arena (the Warden is level 9) with a
 ## level 8 character (or the level given as "lv<N>") with a rare weapon and
@@ -109,6 +109,12 @@ var _dodges: int = 0
 var _next_dodge: float = 0.0
 var _potions: int = 0
 var _echoes: int = 0
+var _skills_used: int = 0
+## "noskills": never press keys 1–3 (to compare against).
+var _no_skills: bool = false
+## Short gap between skill presses (a press can land during an attack and be
+## ignored; the bot just tries again).
+var _skill_wait: float = 0.0
 var _crafted: Array[String] = []
 var _deaths: int = 0
 var _max_minions_seen: int = 0
@@ -162,6 +168,7 @@ func _initialize() -> void:
 	root.get_node(^"GameState").call(&"reseed", 4242)
 	var character: Object = root.get_node(^"GameState").call(&"new_character", _class_id)
 	_ranged = character.get(&"class_data").get(&"attack_style") == 1
+	_no_skills = "noskills" in args
 	if "night" in args:
 		character.get(&"clock").call(&"set_hour", 22.0)
 	elif "dusk" in args:
@@ -210,6 +217,7 @@ func _initialize() -> void:
 	root.get_node(^"EventBus").player_damaged.connect(func(_i: Object) -> void: _hits_taken += 1)
 	root.get_node(^"EventBus").player_died.connect(func() -> void: _deaths += 1)
 	root.get_node(^"EventBus").echo_used.connect(func(_e: Resource) -> void: _echoes += 1)
+	root.get_node(^"EventBus").skill_used.connect(func(_s: Resource) -> void: _skills_used += 1)
 	root.get_node(^"EventBus").item_crafted.connect(
 		func(id: StringName) -> void: _crafted.append(String(id))
 	)
@@ -300,6 +308,9 @@ func _drive(player: Node2D, delta: float) -> void:
 	var distance: float = to_enemy.length()
 	if distance < 70.0 and _ready_echo(player):
 		_tap(&"echo")
+	_skill_wait -= delta
+	if _charging < 0.0 and _skill_wait <= 0.0 and not _no_skills:
+		_use_skills(player, to_enemy)
 
 	if _charging >= 0.0:
 		_charging += delta
@@ -323,6 +334,45 @@ func _drive(player: Node2D, delta: float) -> void:
 		elif _attack_timer <= 0.0:
 			_tap(&"attack")
 			_attack_timer = 0.32
+
+
+## Casts the first ready skill (keys 1–3) that suits the moment.
+func _use_skills(player: Node2D, to_enemy: Vector2) -> void:
+	var skills: Object = player.get(&"skills")
+	for slot: int in 3:
+		if skills.call(&"block_reason", slot) != "":
+			continue
+		if _skill_fits(player, skills.call(&"skill", slot), to_enemy):
+			_tap(StringName("skill_%d" % (slot + 1)))
+			_skill_wait = 0.5
+			return
+
+
+## SkillData.Kind: 0 burst, 1 dash, 2 blink, 3 buff, 4 heal, 5 summon.
+func _skill_fits(player: Node2D, skill: Resource, to_enemy: Vector2) -> bool:
+	var distance: float = to_enemy.length()
+	var facing_enemy: bool = (player.get(&"facing") as Vector2).dot(to_enemy) > 0.0
+	var reach: float = float(skill.get(&"distance"))
+	var fits: bool = false
+	match int(skill.get(&"kind")):
+		0:
+			var pattern: Resource = skill.get(&"pattern")
+			var range_px: float = float(pattern.get(&"speed")) * float(pattern.get(&"lifetime"))
+			var ring: bool = float(pattern.get(&"spread_degrees")) >= 360.0
+			fits = distance < range_px * (0.7 if ring else 0.9) and (ring or facing_enemy)
+		1:
+			if reach > 0.0:
+				fits = facing_enemy and distance > 24.0 and distance < reach + 10.0
+			else:
+				fits = facing_enemy and distance < 40.0
+		2:
+			fits = not facing_enemy and distance < 45.0
+		3, 5:
+			fits = distance < 90.0
+		4:
+			var health: Object = player.get(&"health")
+			fits = health.get(&"current") < health.get(&"max_health") * 0.6
+	return fits
 
 
 ## Keeps 50-100 px away, facing the enemy, shooting (charged every few seconds).
@@ -758,6 +808,7 @@ func _finish() -> void:
 		(
 			(
 				"AUTOPLAY %s %.1fs deaths=%d kills=%d hits=%d dodges=%d potions=%d echoes=%d"
+				+ " skills=%d"
 				+ " minions=%d items=%d crafted=%s hp=%s at=%s %s"
 			)
 			% [
@@ -769,6 +820,7 @@ func _finish() -> void:
 				_dodges,
 				_potions,
 				_echoes,
+				_skills_used,
 				_max_minions_seen,
 				root.get_node(^"GameState").inventory.used_slots(),
 				",".join(_crafted) if not _crafted.is_empty() else "-",

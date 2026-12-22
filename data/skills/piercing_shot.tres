@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="1_7ueyt"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_mreqn"]
+[ext_resource type="Script" path="res://src/progression/skills/skill_data.gd" id="3_a1dr4"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a4bnt"]
+atlas = ExtResource("1_7ueyt")
+region = Rect2(240, 64, 16, 16)
+
+[sub_resource type="Resource" id="Resource_a0mw6"]
+script = ExtResource("2_mreqn")
+speed = 330.0
+damage = 4
+lifetime = 0.6
+pierce = 5
+windup = 0.0
+
+[resource]
+script = ExtResource("3_a1dr4")
+id = &"piercing_shot"
+display_name = "Piercing Shot"
+description = "A heavy arrow that flies through a whole line of foes."
+icon = SubResource("AtlasTexture_a4bnt")
+mana_cost = 2
+cooldown = 3.0
+color = Color(0.84705883, 0.9411765, 0.5411765, 1)
+pattern = SubResource("Resource_a0mw6")

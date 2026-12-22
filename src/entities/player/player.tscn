@@ -19,6 +19,7 @@
 [ext_resource type="Script" path="res://src/entities/player/states/dead.gd" id="18_dead"]
 [ext_resource type="Script" path="res://src/core/fx/shake_camera.gd" id="19_camera"]
 [ext_resource type="Script" path="res://src/combat/patterns/pattern_emitter.gd" id="20_emitter"]
+[ext_resource type="Script" path="res://src/entities/player/states/skill_dash.gd" id="21_skill_dash"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_body"]
 atlas = ExtResource("2_sheet")
@@ -154,6 +155,9 @@ script = ExtResource("15_attack")
 
 [node name="Dodge" type="Node" parent="StateMachine"]
 script = ExtResource("16_dodge")
+
+[node name="SkillDash" type="Node" parent="StateMachine"]
+script = ExtResource("21_skill_dash")
 
 [node name="Hurt" type="Node" parent="StateMachine"]
 script = ExtResource("17_hurt")

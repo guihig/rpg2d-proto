@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="1_fpeid"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_7jack"]
+[ext_resource type="Script" path="res://src/progression/skills/skill_data.gd" id="3_6trsv"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dyt5l"]
+atlas = ExtResource("1_fpeid")
+region = Rect2(208, 64, 16, 16)
+
+[sub_resource type="Resource" id="Resource_mnquk"]
+script = ExtResource("2_7jack")
+count = 12
+spread_degrees = 360.0
+speed = 140.0
+lifetime = 0.32
+pierce = 3
+windup = 0.0
+
+[resource]
+script = ExtResource("3_6trsv")
+id = &"quake"
+display_name = "Quake"
+description = "Slam the ground: a ring of stone shards bursts around you."
+icon = SubResource("AtlasTexture_dyt5l")
+unlock_level = 3
+cooldown = 8.0
+color = Color(0.7882353, 0.6392157, 0.47843137, 1)
+pattern = SubResource("Resource_mnquk")

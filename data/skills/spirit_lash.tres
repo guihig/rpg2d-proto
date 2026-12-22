@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="1_s0snk"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_sa2he"]
+[ext_resource type="Script" path="res://src/progression/skills/skill_data.gd" id="3_ufxtw"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dlyf8"]
+atlas = ExtResource("1_s0snk")
+region = Rect2(192, 112, 16, 16)
+
+[sub_resource type="Resource" id="Resource_4mh1c"]
+script = ExtResource("2_sa2he")
+count = 3
+spread_degrees = 24.0
+speed = 190.0
+damage = 2
+lifetime = 0.6
+windup = 0.0
+
+[resource]
+script = ExtResource("3_ufxtw")
+id = &"spirit_lash"
+display_name = "Spirit Lash"
+description = "Three spirit bolts in a fan."
+icon = SubResource("AtlasTexture_dlyf8")
+mana_cost = 3
+cooldown = 2.5
+color = Color(0.7647059, 0.6509804, 1, 1)
+pattern = SubResource("Resource_4mh1c")

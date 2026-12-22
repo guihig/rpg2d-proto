@@ -1,25 +1,29 @@
 [gd_resource type="Resource" script_class="ClassData" format=3]
 
-[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="1_5m8ep"]
-[ext_resource type="Script" path="res://src/progression/class_data.gd" id="2_pehxp"]
-[ext_resource type="Texture2D" path="res://assets/sprites/characters.png" id="3_g0b3c"]
-[ext_resource type="Script" path="res://src/items/item_data.gd" id="4_3pdey"]
-[ext_resource type="Resource" path="res://data/items/shadow_hood.tres" id="5_oe6dt"]
-[ext_resource type="Resource" path="res://data/items/shadow_leathers.tres" id="6_ikqum"]
-[ext_resource type="Resource" path="res://data/items/violet_scarf.tres" id="7_0emij"]
-[ext_resource type="Resource" path="res://data/items/dark_trousers.tres" id="8_cd0hf"]
-[ext_resource type="Resource" path="res://data/items/soft_shoes.tres" id="9_0he5m"]
-[ext_resource type="Resource" path="res://data/items/rusty_dagger.tres" id="10_pcq5u"]
-[ext_resource type="Resource" path="res://data/items/health_potion.tres" id="11_8a7xo"]
-[ext_resource type="Script" path="res://src/progression/talents/talent_data.gd" id="12_uoua5"]
-[ext_resource type="Resource" path="res://data/talents/rogue_keen_edge.tres" id="13_sk7uj"]
-[ext_resource type="Resource" path="res://data/talents/rogue_quickness.tres" id="14_wxxqm"]
-[ext_resource type="Resource" path="res://data/talents/rogue_shadow_dance.tres" id="15_otxit"]
-[ext_resource type="Resource" path="res://data/talents/rogue_lethality.tres" id="16_rdxgb"]
-[ext_resource type="Resource" path="res://data/talents/rogue_flurry.tres" id="17_b82gf"]
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="1_oe6dt"]
+[ext_resource type="Script" path="res://src/progression/class_data.gd" id="2_ikqum"]
+[ext_resource type="Script" path="res://src/progression/skills/skill_data.gd" id="3_0emij"]
+[ext_resource type="Resource" path="res://data/skills/knife_fan.tres" id="4_cd0hf"]
+[ext_resource type="Resource" path="res://data/skills/smoke_veil.tres" id="5_0he5m"]
+[ext_resource type="Resource" path="res://data/skills/killer_instinct.tres" id="6_pcq5u"]
+[ext_resource type="Texture2D" path="res://assets/sprites/characters.png" id="7_8a7xo"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="8_uoua5"]
+[ext_resource type="Resource" path="res://data/items/shadow_hood.tres" id="9_sk7uj"]
+[ext_resource type="Resource" path="res://data/items/shadow_leathers.tres" id="10_wxxqm"]
+[ext_resource type="Resource" path="res://data/items/violet_scarf.tres" id="11_otxit"]
+[ext_resource type="Resource" path="res://data/items/dark_trousers.tres" id="12_rdxgb"]
+[ext_resource type="Resource" path="res://data/items/soft_shoes.tres" id="13_b82gf"]
+[ext_resource type="Resource" path="res://data/items/rusty_dagger.tres" id="14_25oyl"]
+[ext_resource type="Resource" path="res://data/items/health_potion.tres" id="15_ivf2v"]
+[ext_resource type="Script" path="res://src/progression/talents/talent_data.gd" id="16_4xnjy"]
+[ext_resource type="Resource" path="res://data/talents/rogue_keen_edge.tres" id="17_fln0d"]
+[ext_resource type="Resource" path="res://data/talents/rogue_quickness.tres" id="18_jly0f"]
+[ext_resource type="Resource" path="res://data/talents/rogue_shadow_dance.tres" id="19_4lq7h"]
+[ext_resource type="Resource" path="res://data/talents/rogue_lethality.tres" id="20_t0ne3"]
+[ext_resource type="Resource" path="res://data/talents/rogue_flurry.tres" id="21_vpr7q"]
 
-[sub_resource type="Resource" id="Resource_25oyl"]
-script = ExtResource("1_5m8ep")
+[sub_resource type="Resource" id="Resource_1r5sd"]
+script = ExtResource("1_oe6dt")
 max_hp = 26
 max_mp = 6
 attack = 3
@@ -28,24 +32,24 @@ move_speed = 108.0
 crit_chance = 0.2
 crit_multiplier = 2.0
 
-[sub_resource type="Resource" id="Resource_ivf2v"]
-script = ExtResource("1_5m8ep")
+[sub_resource type="Resource" id="Resource_o48wn"]
+script = ExtResource("1_oe6dt")
 max_hp = 4
 defense = 1
 move_speed = 0.0
 crit_chance = 0.0
 crit_multiplier = 0.0
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_4xnjy"]
-atlas = ExtResource("3_g0b3c")
+[sub_resource type="AtlasTexture" id="AtlasTexture_d2uyi"]
+atlas = ExtResource("7_8a7xo")
 region = Rect2(0, 72, 20, 24)
 
 [resource]
-script = ExtResource("2_pehxp")
+script = ExtResource("2_ikqum")
 id = &"rogue"
 display_name = "Rogue"
 description = "Quick stabs, deadly crits. Hold attack to shadowstep through foes."
-sprite = SubResource("AtlasTexture_4xnjy")
+sprite = SubResource("AtlasTexture_d2uyi")
 sheet_row = 3
 default_appearance = {
 "eyes": 4,
@@ -54,11 +58,12 @@ default_appearance = {
 "hair_style": 0,
 "skin": 1
 }
-base_stats = SubResource("Resource_25oyl")
-growth = SubResource("Resource_ivf2v")
+base_stats = SubResource("Resource_1r5sd")
+growth = SubResource("Resource_o48wn")
 allowed_weapon_types = Array[StringName]([&"dagger"])
 charged_action = &"shadowstep"
 attack_speed = 1.4
-starting_items = Array[ExtResource("4_3pdey")]([ExtResource("5_oe6dt"), ExtResource("6_ikqum"), ExtResource("7_0emij"), ExtResource("8_cd0hf"), ExtResource("9_0he5m"), ExtResource("10_pcq5u"), ExtResource("11_8a7xo")])
-talents = Array[ExtResource("12_uoua5")]([ExtResource("13_sk7uj"), ExtResource("14_wxxqm"), ExtResource("15_otxit"), ExtResource("16_rdxgb"), ExtResource("17_b82gf")])
+skills = Array[ExtResource("3_0emij")]([ExtResource("4_cd0hf"), ExtResource("5_0he5m"), ExtResource("6_pcq5u")])
+starting_items = Array[ExtResource("8_uoua5")]([ExtResource("9_sk7uj"), ExtResource("10_wxxqm"), ExtResource("11_otxit"), ExtResource("12_rdxgb"), ExtResource("13_b82gf"), ExtResource("14_25oyl"), ExtResource("15_ivf2v")])
+talents = Array[ExtResource("16_4xnjy")]([ExtResource("17_fln0d"), ExtResource("18_jly0f"), ExtResource("19_4lq7h"), ExtResource("20_t0ne3"), ExtResource("21_vpr7q")])
 talent_branch_name = "Assassin"

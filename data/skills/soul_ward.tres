@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="1_nm73r"]
+[ext_resource type="Script" path="res://src/progression/skills/skill_data.gd" id="2_21uxc"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7rb7e"]
+atlas = ExtResource("1_nm73r")
+region = Rect2(224, 112, 16, 16)
+
+[resource]
+script = ExtResource("2_21uxc")
+id = &"soul_ward"
+display_name = "Soul Ward"
+description = "+4 defense and +25% magic for 10 seconds."
+icon = SubResource("AtlasTexture_7rb7e")
+kind = 3
+unlock_level = 5
+mana_cost = 8
+cooldown = 20.0
+color = Color(0.56078434, 0.96862745, 0.84705883, 1)
+buffs = Dictionary[StringName, Vector2]({
+&"defense": Vector2(4, 0),
+&"magic": Vector2(0, 0.25)
+})
+duration = 10.0
+guard_time = 0.6

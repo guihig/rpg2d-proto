@@ -193,6 +193,7 @@ func _rogue(items: Dictionary) -> void:
 	rogue.starting_items.append_array([items[&"rusty_dagger"], items[&"health_potion"]])
 	rogue.talent_branch_name = "Assassin"
 	rogue.talents = _talents.rogue_talents()
+	rogue.skills = _builder._skills.for_class(&"rogue")
 	_builder._save(rogue, "res://data/classes/rogue.tres")
 
 
@@ -244,6 +245,7 @@ func _summoner(items: Dictionary) -> void:
 	summoner.starting_items.append_array([items[&"bone_rod"], items[&"health_potion"]])
 	summoner.talent_branch_name = "Conjurer"
 	summoner.talents = _talents.summoner_talents()
+	summoner.skills = _builder._skills.for_class(&"summoner")
 	_builder._save(summoner, "res://data/classes/summoner.tres")
 
 
@@ -318,4 +320,5 @@ func _druid(items: Dictionary) -> void:
 	druid.starting_items.append_array([items[&"sapling_totem"], items[&"health_potion"]])
 	druid.talent_branch_name = "Grove"
 	druid.talents = _talents.druid_talents()
+	druid.skills = _builder._skills.for_class(&"druid")
 	_builder._save(druid, "res://data/classes/druid.tres")

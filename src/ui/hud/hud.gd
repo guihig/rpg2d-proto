@@ -6,8 +6,11 @@ const SCREEN_W: int = 480
 const SLOTS_SHOWN: int = 8
 const SLOT: int = 18
 const HINT: String = (
-	"WASD move · J attack · Space dodge · Q potion · R echo · B bag · T talents" + " · M map"
+	"WASD move · J attack · Space dodge · 1-3 skills · Q potion · R echo · B bag"
+	+ " · T talents · M map"
 )
+## The skill bar (keys 1–3) right of the Echo slot.
+const SKILL_BAR: Vector2 = Vector2(152, 6)
 
 
 func _ready() -> void:
@@ -59,6 +62,7 @@ func _draw_status(player: Player) -> void:
 	UiTheme.draw_text(self, Vector2(6, 31), "Q potions: %d" % potions, UiTheme.TEXT_DIM)
 	UiTheme.draw_text(self, Vector2(76, 31), "%d gold" % character.gold, Color("ffd23f"))
 	_draw_echo(player)
+	_draw_skills(player)
 	if character.talents.points_free() > 0:
 		UiTheme.draw_text(
 			self,
@@ -94,6 +98,53 @@ func _draw_echo(player: Player) -> void:
 		)
 	draw_rect(cell, Color("8ff7d8") if ready and affordable else UiTheme.BORDER, false, 1.0)
 	UiTheme.draw_text(self, cell.position + Vector2(5, 27), "R", UiTheme.TEXT_DIM)
+
+
+## Skills 1–3: dim with the unlock level while locked, a dark sweep while
+## recharging, bluish without the mana.
+func _draw_skills(player: Player) -> void:
+	for slot: int in ClassSkills.SLOTS:
+		var skill: SkillData = player.skills.skill(slot)
+		if skill == null:
+			continue
+		var cell: Rect2 = Rect2(SKILL_BAR + Vector2(slot * 22, 0), Vector2(18, 18))
+		draw_rect(cell.grow(1), Color(0.05, 0.03, 0.08, 0.8))
+		draw_rect(cell, UiTheme.PANEL)
+		var unlocked: bool = player.skills.is_unlocked(slot)
+		var ready: bool = unlocked and player.skills.cooldown_left(slot) <= 0.0
+		var affordable: bool = player.mana >= skill.mana_cost
+		var tint: Color = Color.WHITE
+		if not unlocked:
+			tint = Color(0.3, 0.3, 0.35)
+		elif not affordable:
+			tint = Color(0.45, 0.5, 0.85)
+		elif not ready:
+			tint = Color(0.6, 0.6, 0.7)
+		draw_texture(skill.icon, cell.position + Vector2(1, 1), tint)
+		var ratio: float = player.skills.cooldown_ratio(slot)
+		if unlocked and ratio > 0.0:
+			draw_rect(
+				Rect2(cell.position, Vector2(cell.size.x, roundf(cell.size.y * ratio))),
+				Color(0, 0, 0, 0.55)
+			)
+		if player.skills.is_buffed(skill.id) and skill.duration > 0.0:
+			var left: float = player.skills.buff_left(skill.id) / skill.duration
+			draw_rect(
+				Rect2(cell.position + Vector2(0, cell.size.y + 1), Vector2(18 * left, 2)),
+				skill.color
+			)
+		var lit: bool = ready and affordable
+		draw_rect(cell, skill.color if lit else UiTheme.BORDER, false, 1.0)
+		var label: String = str(slot + 1) if unlocked else "Lv%d" % skill.unlock_level
+		UiTheme.draw_text(
+			self,
+			cell.position + Vector2(0, 27),
+			label,
+			UiTheme.TEXT_DIM,
+			UiTheme.FONT_SIZE,
+			HORIZONTAL_ALIGNMENT_CENTER,
+			cell.size.x
+		)
 
 
 func _draw_bag() -> void:

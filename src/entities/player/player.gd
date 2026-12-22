@@ -29,6 +29,8 @@ var focused_interactable: Interactable
 var mana: float = 0.0
 ## Class-specific charged attacks (summon, bloom, mana costs).
 var abilities: ClassAbilities
+## The class's active skills on keys 1–3.
+var skills: ClassSkills
 ## Plays idle/walk frames when the class has a hero sheet row (else null).
 var animator: FrameAnimator
 var _look_key: String = ""
@@ -81,6 +83,10 @@ func _ready() -> void:
 	abilities.name = "ClassAbilities"
 	abilities.player = self
 	add_child(abilities)
+	skills = ClassSkills.new()
+	skills.name = "ClassSkills"
+	skills.player = self
+	add_child(skills)
 	mana = max_mana()
 
 
@@ -245,14 +251,15 @@ func handle_action_input(state: State, event: InputEvent) -> bool:
 		return true
 	if event.is_action_pressed(&"quick_potion"):
 		drink_potion()
-		return true
-	if event.is_action_pressed(&"echo"):
+	elif event.is_action_pressed(&"echo"):
 		use_echo()
-		return true
-	if event.is_action_pressed(&"interact") and is_instance_valid(focused_interactable):
+	elif skills.handle_input(event):
+		pass  # keys 1–3
+	elif event.is_action_pressed(&"interact") and is_instance_valid(focused_interactable):
 		focused_interactable.interact(self)
-		return true
-	return false
+	else:
+		return false
+	return true
 
 
 func set_charge_glow(amount: float) -> void:

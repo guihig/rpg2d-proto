@@ -188,6 +188,12 @@ weak spots, and ideas not yet done. Update it when you finish a feature (alongsi
     campfires (Haven got one by its south benches). Recording note: several `xvfb-run -a`
     recordings started at the same moment can share a display and kill each other ("X
     connection broken"); record one at a time or give each its own `-n`.
+28. **Phase 9: class skills** (2026-12-22): picked from four candidates (class skills,
+    map fog + world polish, talent branches, audio). Three active skills per class on
+    keys 1–3 (`SkillData`, `ClassSkills`, `SkillDash` state), unlocking at levels 1/3/5,
+    a HUD skill bar beside the Echo, a Skills page in the talent screen (key 1 flips it),
+    18 icons. The bots cast skills when they fit (`noskills` turns that off). Skills
+    are kinds, not code per skill, so new ones are data in `skill_content.gd`.
 
 ## Design decisions and why
 - **Crafting** (`tools/content/craft_content.gd`):
@@ -275,6 +281,15 @@ the numbers to compare classes and catch regressions, not as absolute difficulty
   +10–25% from the 6 patrols (more enemies, and the bot walks to where a patrol is). 0–1
   deaths per run; the warrior still trails (mire 125, ridge 202). The hub bot rests at
   Haven's fire (to nightfall), then clears the Burrows as before (14 kills, 0 deaths).
+- **Class skills (phase 9, day, 150 s, all six classes, 4 zones, `noskills` vs with
+  skills, same seed):** hits taken 520 → 387 (−26%), deaths 5 → 1, kills 979 → 1005.
+  The warrior finally keeps up: XP/min wood 86 → 115, mire 109 → 167, ridge 169 → 356
+  (deaths 4 → 0; Shield Rush closes gaps, Battle Cry doubles as defense). Rogue +15–20%
+  in mire/ridge. Ranged classes and summoner/druid stay within ±10% (their XP is bound
+  by how fast the bot finds the next camp, not by damage; single runs vary ±20%):
+  ranger wood −23% and mage ridge −16% look like noise from different routes, not a
+  loss. XP/min with skills: meadow 45–60, wood 88–120, mire 167–255, ridge
+  322–356. Reproduce: `autoplay.gd -- 150 <class> <zone> [noskills]`.
 - **Raid (8× HP Warden, level 9; bot with a rare weapon, Wisp Echo, 5 potions):** every
   class wins at level 8 and 9 in 34–70 s; with 1 potion about half die once.
 
@@ -290,8 +305,11 @@ the numbers to compare classes and catch regressions, not as absolute difficulty
 ## Ideas not done yet
 - Audio pass; art follow-ups (attack frames; see `ART_PIPELINE.md`). Lighting ideas:
   glowing projectiles that light the floor; the Warden's glow could flare on its roars.
-- Talents: the other two branches per class (GDD: 3 × 5). Class active skills on keys 1–3
-  (the input actions exist).
+- Talents: the other two branches per class (GDD: 3 × 5); talents that modify skills.
+- Class skills follow-ups: skill ranks/upgrades, skill-specific sounds and hit effects
+  (bursts reuse the plain projectile look), a gamepad binding for skills 1 and 3 (only
+  skill 2 has one), the bot never uses Blink to escape well (it only blinks when
+  already facing away).
 - Crafting, next steps: upgrading an item's affixes at the forge; Alchemy beyond healing
   (buffs, mana once spells use it); gathering tools or a short channel time; nodes that
   remember being picked across a reload.

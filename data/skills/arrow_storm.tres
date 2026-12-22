@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="1_2cibj"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_t8qhu"]
+[ext_resource type="Script" path="res://src/progression/skills/skill_data.gd" id="3_a02bp"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_e7qkx"]
+atlas = ExtResource("1_2cibj")
+region = Rect2(208, 80, 16, 16)
+
+[sub_resource type="Resource" id="Resource_512sb"]
+script = ExtResource("2_t8qhu")
+count = 7
+spread_degrees = 60.0
+speed = 260.0
+damage = 2
+waves = 3
+wave_delay = 0.12
+lifetime = 0.55
+pierce = 1
+windup = 0.0
+
+[resource]
+script = ExtResource("3_a02bp")
+id = &"arrow_storm"
+display_name = "Arrow Storm"
+description = "Three quick fans of arrows."
+icon = SubResource("AtlasTexture_e7qkx")
+unlock_level = 5
+mana_cost = 6
+cooldown = 12.0
+color = Color(1, 0.8235294, 0.24705882, 1)
+pattern = SubResource("Resource_512sb")
