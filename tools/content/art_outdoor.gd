@@ -3,8 +3,9 @@ extends RefCounted
 ##   row 24: water over earth, blended "dual grid" terrain (see art_terrain.gd);
 ##           one variant. A wet earth bank and a dark lip below the north shore.
 ##   rows 26–28: trees (2×3 slots: oak (0,26), round oak (2,26), pine (4,26)),
-##           bush (6,26), rock (8,26), stump (9,26). Built from shaded shapes with
-##           PuppetRenderer.prop, so they share the characters' soft look.
+##           bush (6,26), rock (8,26), stump (9,26).
+##   row 29: Whisperwood trees (2×3): dark oak (0,29), dead tree (2,29).
+## Trees and the like are built from shaded shapes with PuppetRenderer.prop.
 ## Small props (flowers, fences, crops, cave mouth) and the meadow enemies are
 ## pixel maps in assets/_source/art/outdoor.txt.
 
@@ -16,6 +17,8 @@ const PINE: Vector2i = Vector2i(4, 26)
 const BUSH: Vector2i = Vector2i(6, 26)
 const ROCK: Vector2i = Vector2i(8, 26)
 const STUMP: Vector2i = Vector2i(9, 26)
+const DARK_OAK: Vector2i = Vector2i(0, 29)
+const DEAD_TREE: Vector2i = Vector2i(2, 29)
 const LEAVES: String = "gGhH"
 const BARK: String = "nml"
 
@@ -36,6 +39,8 @@ func paint(atlas: Image) -> void:
 	_blit(atlas, renderer.prop(_bush(), Vector2i(16, 16)), BUSH)
 	_blit(atlas, renderer.prop(_rock(), Vector2i(16, 16)), ROCK)
 	_blit(atlas, renderer.prop(_stump(), Vector2i(16, 16)), STUMP)
+	_blit(atlas, renderer.prop(_dark_oak(), Vector2i(32, 48)), DARK_OAK)
+	_blit(atlas, renderer.prop(_dead_tree(), Vector2i(32, 48)), DEAD_TREE)
 
 
 func _blit(atlas: Image, image: Image, slot: Vector2i) -> void:
@@ -104,6 +109,39 @@ func _oak() -> Array[Dictionary]:
 		[Vector2(20, 10), Vector2(7.5, 6.5)],
 	]:
 		parts.append(PuppetParts.ball("leaves", 10 + parts.size(), blob[0], blob[1], LEAVES))
+	return parts
+
+
+## Whisperwood's old trees: a wide, dark crown hanging low.
+func _dark_oak() -> Array[Dictionary]:
+	var parts: Array[Dictionary] = _trunk(28.0, 3.4)
+	for blob: Array in [
+		[Vector2(8, 22), Vector2(7, 6)],
+		[Vector2(24, 22), Vector2(7, 6)],
+		[Vector2(16, 17), Vector2(13, 10)],
+		[Vector2(10, 10), Vector2(7, 6)],
+		[Vector2(21, 9), Vector2(8, 6.5)],
+		[Vector2(15, 5), Vector2(6, 4.5)],
+	]:
+		parts.append(PuppetParts.ball("leaves", 10 + parts.size(), blob[0], blob[1], "kgGh"))
+	return parts
+
+
+## Bare and twisted: a trunk and a few branches.
+func _dead_tree() -> Array[Dictionary]:
+	var parts: Array[Dictionary] = _trunk(14.0, 2.8)
+	for branch: Array in [
+		[Vector2(16, 24), Vector2(7, 14), 1.4],
+		[Vector2(16, 20), Vector2(25, 11), 1.3],
+		[Vector2(16, 15), Vector2(12, 5), 1.1],
+		[Vector2(8, 15), Vector2(4, 12), 0.9],
+		[Vector2(23, 13), Vector2(27, 7), 0.9],
+	]:
+		parts.append(
+			PuppetParts.limb(
+				"branch", 5, [branch[0], branch[1]], Vector2(branch[2], branch[2] * 0.7), BARK
+			)
+		)
 	return parts
 
 

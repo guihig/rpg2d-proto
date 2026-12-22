@@ -80,14 +80,12 @@ func test_exit_gates_wait_for_the_last_room() -> void:
 	assert_false(dungeon.get_node(^"World/WaystoneEntrance").locked, "entrance waystone is open")
 
 
-func test_hollow_gate_in_town_needs_the_flag() -> void:
+func test_hollow_mouth_in_whisperwood_is_open() -> void:
 	var hub: Level = await _load(HUB)
-	assert_true(hub.get_node(^"World/HollowEntrance").locked)
-	hub.queue_free()
-	await wait_physics_frames(1)
-	GameState.character.set_flag(&"reached_hollow")
-	hub = await _load(HUB)
-	assert_false(hub.get_node(^"World/HollowEntrance").locked)
+	var gate: TravelGate = hub.get_node(^"World/HollowEntrance")
+	assert_false(gate.locked, "walking there is the gate")
+	var wood: ZoneData = load("res://data/zones/whisperwood.tres")
+	assert_true(Rect2(wood.rect.position * 16, wood.rect.size * 16).has_point(gate.position))
 
 
 func test_elder_offers_then_completes_quest() -> void:

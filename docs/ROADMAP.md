@@ -81,7 +81,10 @@ Follow-ups noticed during M2 (not blocking):
     (9 camps, levels 1–3); enemy levels (stats/XP, grey enemies); Thornback Boar + Dewling;
     waystones (found by touch, death respawn at the nearest); Burrows/Hollow as instances
     with cave entrances; Continue resumes where you stood
-  - [ ] Phase 2: Whisperwood (Hollow instance)
+  - [x] Phase 2: Whisperwood (levels 3–5) through the north pass: forest art (dark oak,
+    dead tree, ferns, mushrooms, logs, campfire), zone tint, the Barkling, 10 camps,
+    Thornwatch outpost (Scout Fenna, waystone), the Moonpool, the Hollow's mouth (open
+    entrance); EXPLORE quest goals via `Landmark`s; 3 new quests; "wood" bot mode
   - [ ] Phase 3: Mirefen + world map / fast travel
   - [ ] Phase 4: Ashen Ridge + the Warden raid (lockout, world clock)
   - [ ] Phase 5: balance pass

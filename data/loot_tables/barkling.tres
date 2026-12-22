@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="LootTable" format=3]
+
+[ext_resource type="Script" path="res://src/items/loot_entry.gd" id="1_3oinu"]
+[ext_resource type="Resource" path="res://data/loot_tables/potions.tres" id="2_q5lrq"]
+[ext_resource type="Resource" path="res://data/loot_tables/gear.tres" id="3_esgww"]
+[ext_resource type="Resource" path="res://data/items/spider_silk.tres" id="4_v7qhm"]
+[ext_resource type="Script" path="res://src/items/loot_table.gd" id="5_qny6w"]
+
+[sub_resource type="Resource" id="Resource_1maw3"]
+script = ExtResource("1_3oinu")
+sub_table = ExtResource("2_q5lrq")
+weight = 3
+
+[sub_resource type="Resource" id="Resource_y4unm"]
+script = ExtResource("1_3oinu")
+sub_table = ExtResource("3_esgww")
+
+[sub_resource type="Resource" id="Resource_vu553"]
+script = ExtResource("1_3oinu")
+item = ExtResource("4_v7qhm")
+weight = 2
+
+[resource]
+script = ExtResource("5_qny6w")
+nothing_weight = 18
+entries = Array[ExtResource("1_3oinu")]([SubResource("Resource_1maw3"), SubResource("Resource_y4unm"), SubResource("Resource_vu553")])

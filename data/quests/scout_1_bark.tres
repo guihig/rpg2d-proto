@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_bslud"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_81sf4"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="3_oef1a"]
+
+[sub_resource type="Resource" id="Resource_xk1rh"]
+script = ExtResource("1_bslud")
+target = &"barkling"
+count = 5
+label = "Barklings felled"
+
+[resource]
+script = ExtResource("3_oef1a")
+id = &"scout_1_bark"
+title = "Walking Wood"
+giver = "Scout Fenna"
+objectives = Array[ExtResource("1_bslud")]([SubResource("Resource_xk1rh")])
+requires = Array[StringName]([&"elder_north"])
+offer_lines = PackedStringArray("See those stumps? Watch them long enough and they walk.", "Barklings. They spit seeds hard enough to break skin. Fell five for me.")
+reminder_lines = PackedStringArray("Five barklings. They\'re slow; their seeds aren\'t.")
+complete_lines = PackedStringArray("Five less trees with a grudge. Take this, you\'ve earned it.")
+reward_gold = 45
+reward_xp = 90
+reward_gear_rarity = 1

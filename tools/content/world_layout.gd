@@ -3,12 +3,52 @@ extends RefCounted
 ## Everything is in map cells (16 px). Haven is at (0, 0)–(29, 19); the zones
 ## are placed around it. Edit this, then rebuild; never hand-edit the outputs.
 ##
-## Phase 1: Haven + Hearthmeadow (levels 1–3). The north pass (to Whisperwood)
-## is still closed by rock; the Hollow's entrance sits in the meadow's
-## north-west until Whisperwood exists.
+## Zones so far: Hearthmeadow (levels 1–3) around Haven; Whisperwood (3–5)
+## north of it through the north pass, with Thornwatch, the Moonpool and the
+## Hollow's mouth.
 
-## Every zone: id, name, rect (cells), level range (0 = safe). Listed first
-## wins where they overlap.
+const SEED: int = 11
+
+## Atlas tiles used by the zone styles (see docs/ART_PIPELINE.md).
+const OAK: Vector2i = Vector2i(0, 26)
+const ROUND_OAK: Vector2i = Vector2i(2, 26)
+const PINE: Vector2i = Vector2i(4, 26)
+const DARK_OAK: Vector2i = Vector2i(0, 29)
+const DEAD_TREE: Vector2i = Vector2i(2, 29)
+const BUSH: Vector2i = Vector2i(6, 26)
+const STONE: Vector2i = Vector2i(8, 26)
+const STUMP: Vector2i = Vector2i(9, 26)
+const LOG: Vector2i = Vector2i(6, 29)
+const CAMPFIRE: Vector2i = Vector2i(7, 29)
+const FLOWERS: Vector2i = Vector2i(6, 27)
+const FLOWERS_B: Vector2i = Vector2i(7, 27)
+const TALL_GRASS: Vector2i = Vector2i(8, 27)
+const MUSHROOMS: Vector2i = Vector2i(4, 29)
+const FERNS: Vector2i = Vector2i(5, 29)
+
+## A zone's look: tree mix [tile, weight]; tree chance away from cliffs
+## (base), in groves and near cliffs; clutter (solid props) and decor
+## [tile, chance per grass cell].
+const MEADOW_STYLE: Dictionary = {
+	"trees": [[OAK, 3.0], [ROUND_OAK, 1.0], [PINE, 2.0]],
+	"tree_base": 0.012,
+	"tree_grove": 0.3,
+	"tree_edge": 0.32,
+	"clutter": [[BUSH, 0.012], [STONE, 0.005], [STUMP, 0.003]],
+	"decor": [[FLOWERS, 0.035], [FLOWERS_B, 0.035], [TALL_GRASS, 0.06]],
+}
+const WOOD_STYLE: Dictionary = {
+	"trees": [[DARK_OAK, 4.0], [PINE, 4.0], [DEAD_TREE, 1.0]],
+	"tree_base": 0.04,
+	"tree_grove": 0.4,
+	"tree_edge": 0.4,
+	"clutter": [[BUSH, 0.01], [LOG, 0.007], [STUMP, 0.006], [STONE, 0.004]],
+	"decor": [[FERNS, 0.08], [MUSHROOMS, 0.03], [TALL_GRASS, 0.03]],
+}
+
+## Every zone: id, name, rect (cells), level range (0 = safe), outdoor light
+## (tint, default white). Outdoor zones have a style. Listed first wins where
+## they overlap (Haven sits inside Hearthmeadow).
 const ZONES: Array[Dictionary] = [
 	{"id": &"haven", "name": "Haven", "rect": Rect2i(0, 0, 30, 20), "levels": Vector2i.ZERO},
 	{
@@ -16,7 +56,15 @@ const ZONES: Array[Dictionary] = [
 		"name": "Hearthmeadow",
 		"rect": Rect2i(-33, -24, 96, 72),
 		"levels": Vector2i(1, 3),
-		"seed": 11,
+		"style": MEADOW_STYLE,
+	},
+	{
+		"id": &"whisperwood",
+		"name": "Whisperwood",
+		"rect": Rect2i(-33, -96, 96, 72),
+		"levels": Vector2i(3, 5),
+		"tint": Color(0.58, 0.66, 0.8),
+		"style": WOOD_STYLE,
 	},
 ]
 ## Rock around the playable land, in cells (noisy cliffs inside its edge).
@@ -25,9 +73,9 @@ const BORDER: int = 4
 ## Paths (earth, no grass): polylines with a width. The first cells next to
 ## Haven's gates are cobbled.
 const PATHS: Array[Dictionary] = [
-	# North gate -> fork -> the Hollow cave (west) / the closed north pass.
+	# North gate -> fork -> the old quarry (west) / the north pass to Whisperwood.
 	{"points": [Vector2(14.5, -1), Vector2(14.5, -8), Vector2(4, -13), Vector2(-24, -13)]},
-	{"points": [Vector2(14.5, -8), Vector2(14.5, -22)], "width": 1.6},
+	{"points": [Vector2(14.5, -8), Vector2(14.5, -34), Vector2(14, -42)], "width": 2.2},
 	# South gate -> the Burrows cave (south-east).
 	{
 		"points":
@@ -42,11 +90,20 @@ const PATHS: Array[Dictionary] = [
 	},
 	# Farm track.
 	{"points": [Vector2(14.5, 24), Vector2(38.5, 24), Vector2(38.5, 13)], "width": 1.6},
+	# Whisperwood: Thornwatch -> the Hollow's mouth (west) / the Moonpool (east).
+	{
+		"points": [Vector2(14, -42), Vector2(0, -54), Vector2(-16, -60), Vector2(-16, -68)],
+		"width": 2.0,
+	},
+	{"points": [Vector2(14, -42), Vector2(28, -50), Vector2(32, -55)], "width": 1.6},
 ]
 const COBBLE_ROAD: int = 3
 
 ## Ponds: center + radii. Creeks: polylines with a width.
-const PONDS: Array[Array] = [[Vector2(-17, 18), Vector2(8, 5.5)]]
+const PONDS: Array[Array] = [
+	[Vector2(-17, 18), Vector2(8, 5.5)],
+	[Vector2(39, -60), Vector2(6, 4)],
+]
 const CREEKS: Array[Dictionary] = [
 	{
 		"points": [Vector2(-17, 22), Vector2(-13, 32), Vector2(-16, 40), Vector2(-14, 50)],
@@ -64,10 +121,15 @@ const OUTCROPS: Array[Array] = [
 	[Vector2(28, -16), Vector2(4, 3)],
 	[Vector2(-28, 36), Vector2(4, 3)],
 	[Vector2(56, 6), Vector2(3, 4)],
+	# Whisperwood: the Hollow's hill and a few rocks.
+	[Vector2(-16, -73), Vector2(7, 4.2)],
+	[Vector2(42, -40), Vector2(3, 3)],
+	[Vector2(-27, -88), Vector2(4, 3)],
+	[Vector2(52, -80), Vector2(3, 3)],
 ]
 
 ## Instance entrances (TravelGates): cell, scene, spawn inside, the spawn
-## marker outside (where you come back), prompt/title, lock.
+## marker outside (where you come back), title, optional flag lock.
 const ENTRANCES: Array[Dictionary] = [
 	{
 		"name": "BurrowsEntrance",
@@ -79,13 +141,11 @@ const ENTRANCES: Array[Dictionary] = [
 	},
 	{
 		"name": "HollowEntrance",
-		"cell": Vector2i(-24, -14),
+		"cell": Vector2i(-16, -69),
 		"scene": "res://src/world/dungeons/hollow.tscn",
 		"spawn": "FromHub",
 		"outside": "FromHollow",
 		"title": "The Hollow",
-		"flag": "reached_hollow",
-		"locked": "Sealed. Find the way down through the Burrows first.",
 	},
 ]
 
@@ -94,7 +154,19 @@ const WAYSTONES: Array[Dictionary] = [
 	{"id": &"haven", "cell": Vector2i(23, 12), "title": "Haven Waystone", "known": true},
 	{"id": &"burrows", "cell": Vector2i(43, 42), "title": "Burrows Waystone"},
 	{"id": &"old_quarry", "cell": Vector2i(-14, -11), "title": "Old Quarry Waystone"},
+	{"id": &"thornwatch", "cell": Vector2i(19, -41), "title": "Thornwatch Waystone"},
+	{"id": &"hollow_mouth", "cell": Vector2i(-10, -64), "title": "Hollow Waystone"},
 ]
+
+## Named places (Landmark nodes) that EXPLORE quest objectives point at.
+const LANDMARKS: Array[Dictionary] = [
+	{"id": &"thornwatch", "cell": Vector2i(14, -44), "title": "Thornwatch"},
+	{"id": &"moonpool", "cell": Vector2i(33, -57), "title": "The Moonpool", "radius": 72.0},
+	{"id": &"hollow_mouth", "cell": Vector2i(-16, -67), "title": "The Hollow's Mouth"},
+]
+## Fixed props [cell, atlas tile] and lights [cell, radius, color].
+const PROPS: Array[Array] = [[Vector2i(12, -45), CAMPFIRE], [Vector2i(10, -45), LOG]]
+const LIGHTS: Array[Array] = [[Vector2i(12, -45), 80, Color(1.0, 0.7, 0.4)]]
 
 ## Enemy camps: cell, members (enemy ids), level.
 const CAMPS: Array[Dictionary] = [
@@ -115,11 +187,41 @@ const CAMPS: Array[Dictionary] = [
 		"level": 3
 	},
 	{"cell": Vector2i(2, -18), "members": [&"thornback_boar", &"thornback_boar"], "level": 3},
+	# Whisperwood (3–5).
+	{
+		"cell": Vector2i(4, -34),
+		"members": [&"cave_spider", &"cave_spider", &"cave_spider"],
+		"level": 3
+	},
+	{"cell": Vector2i(26, -34), "members": [&"barkling", &"barkling"], "level": 3},
+	{
+		"cell": Vector2i(-10, -46),
+		"members": [&"barkling", &"cave_spider", &"cave_spider"],
+		"level": 4
+	},
+	{
+		"cell": Vector2i(-26, -56),
+		"members": [&"cave_spider", &"cave_spider", &"cave_spider"],
+		"level": 4
+	},
+	{"cell": Vector2i(4, -64), "members": [&"barkling", &"barkling", &"barkling"], "level": 4},
+	{"cell": Vector2i(26, -46), "members": [&"wisp", &"wisp"], "level": 4},
+	{"cell": Vector2i(46, -68), "members": [&"wisp", &"wisp", &"barkling"], "level": 5},
+	{"cell": Vector2i(-6, -84), "members": [&"hollow_shade", &"wisp"], "level": 5},
+	{"cell": Vector2i(20, -80), "members": [&"barkling", &"barkling"], "level": 5},
+	{
+		"cell": Vector2i(48, -88),
+		"members": [&"cave_spider", &"cave_spider", &"barkling"],
+		"level": 5
+	},
 ]
 const ENEMY_SCENES: Dictionary[StringName, String] = {
 	&"dewling": "res://src/entities/enemies/dewling.tscn",
 	&"thornback_boar": "res://src/entities/enemies/thornback_boar.tscn",
 	&"cave_spider": "res://src/entities/enemies/cave_spider.tscn",
+	&"barkling": "res://src/entities/enemies/barkling.tscn",
+	&"wisp": "res://src/entities/enemies/wisp.tscn",
+	&"hollow_shade": "res://src/entities/enemies/hollow_shade.tscn",
 }
 
 ## Spawn markers (cells; placed at the cell's center).
@@ -127,10 +229,10 @@ const SPAWNS: Dictionary[String, Vector2] = {
 	"Default": Vector2(15, 14),
 	"Revive": Vector2(14, 11),
 	"FromBurrows": Vector2(49, 38),
-	"FromHollow": Vector2(-24, -13),
+	"FromHollow": Vector2(-16, -67),
 }
 
-## Haven's townsfolk and services (pixel positions, as before the open world).
+## Townsfolk and services (pixel positions; Haven's as before the open world).
 const PLAYER_START: Vector2 = Vector2(248, 232)
 const NPCS: Array[Dictionary] = [
 	{"name": "Merchant", "pos": Vector2(88, 94), "display": "Brannoc", "row": 6, "prompt": "Trade"},
@@ -176,5 +278,18 @@ const NPCS: Array[Dictionary] = [
 		"texture": Rect2(80, 112, 16, 16),
 		"prompt": "Open",
 		"still": true,
+	},
+	# Thornwatch, the scouts' camp in Whisperwood.
+	{
+		"name": "Scout",
+		"pos": Vector2(232, -720),
+		"display": "Scout Fenna",
+		"row": 9,
+		"flip": true,
+		"lines":
+		[
+			"Keep your voice down. The trees listen, and some of them walk.",
+			"The Hollow's mouth is west of here, past the barkling thickets.",
+		],
 	},
 ]

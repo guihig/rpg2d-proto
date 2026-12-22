@@ -42,6 +42,7 @@ func _init() -> void:
 	_build_shops()
 	_crafting.build_recipes(_items)
 	_build_quests()
+	world.build_quests(_items)
 	print("Content built.")
 	quit(0)
 
@@ -835,7 +836,7 @@ func _build_quests() -> void:
 			+ "Kill six of them, and the miners might go back to work."
 		),
 	]
-	brood.reminder_lines = ["Six spiders. The Burrows are through the north gate."]
+	brood.reminder_lines = ["Six spiders. The Burrows are out the south gate, to the east."]
 	brood.complete_lines = [
 		"You smell like web and victory.\nHere, you've earned this.",
 		"If you fall down there, you'll wake up here.\nThe caves always give us back... so far.",
@@ -858,7 +859,9 @@ func _build_quests() -> void:
 		"Below the Burrows lies the Hollow, where the lights drift.",
 		"Wisps, and shades: echoes of those the caves kept.\nPut four wisps and two shades to rest.",
 	]
-	lights.reminder_lines = ["Go deeper than the Burrows. The Hollow waits."]
+	lights.reminder_lines = [
+		"Go deeper than the Burrows, or find the Hollow's mouth in Whisperwood."
+	]
 	lights.complete_lines = [
 		"So they can be put down after all.\nTake this. It served someone well, once.",
 	]

@@ -22,6 +22,9 @@ func _quest(id: StringName) -> QuestData:
 
 
 func test_all_quests_are_valid() -> void:
+	var world_text: String = FileAccess.get_file_as_string(
+		"res://src/world/overworld/overworld.tscn"
+	)
 	var quests: Array[QuestData] = QuestDB.all_quests()
 	assert_gte(quests.size(), 3)
 	for quest: QuestData in quests:
@@ -32,6 +35,14 @@ func test_all_quests_are_valid() -> void:
 		for objective: QuestObjective in quest.objectives:
 			if objective.kind == QuestObjective.Kind.COLLECT:
 				assert_not_null(ItemDB.get_item(objective.target), "collect target exists")
+			elif objective.kind == QuestObjective.Kind.EXPLORE:
+				assert_true(
+					(
+						ResourceLoader.exists("res://data/zones/%s.tres" % objective.target)
+						or world_text.contains('id = &"%s"' % objective.target)
+					),
+					"place %s is a zone or landmark" % objective.target
+				)
 			else:
 				assert_true(
 					ResourceLoader.exists("res://data/enemies/%s.tres" % objective.target),
@@ -61,6 +72,19 @@ func test_kill_quest_flow() -> void:
 	assert_eq(character.gold, gold + quest.reward_gold)
 	assert_eq(rewards.size(), quest.reward_items.size())
 	assert_true(character.turn_in(quest, rng).is_empty(), "can't turn in twice")
+
+
+func test_explore_quest_is_done_on_arrival() -> void:
+	var quest: QuestData = _quest(&"scout_2_eyes")
+	character.quests.record_place(&"moonpool")
+	character.quests.accept(quest)
+	assert_eq(character.quests.progress(quest, 0, character.inventory), 0, "before doesn't count")
+	character.quests.record_place(&"moonpool")
+	character.quests.record_place(&"thornwatch")
+	assert_eq(character.quests.progress(quest, 0, character.inventory), 1)
+	assert_eq(character.quest_state(quest), QuestLog.Status.ACTIVE, "one place to go")
+	character.quests.record_place(&"hollow_mouth")
+	assert_eq(character.quest_state(quest), QuestLog.Status.READY)
 
 
 func test_prerequisites() -> void:

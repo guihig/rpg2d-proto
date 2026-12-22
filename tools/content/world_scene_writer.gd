@@ -1,8 +1,8 @@
 extends RefCounted
 ## Writes src/world/overworld/overworld.tscn as text for tools/build_world.gd
 ## (like tools/build_dungeons.gd does for dungeons): the Overworld root with
-## its zones, the map, Haven's folk, camps, waystones, instance entrances,
-## spawn markers and the UI. Scripts that need autoloads are only referenced
+## its zones, the map, townsfolk, camps, waystones, landmarks, lights,
+## instance entrances, spawn markers and the UI. Scripts that need autoloads are only referenced
 ## by path, never loaded here (tool scripts run before autoloads exist).
 
 const SCENE_PATH: String = "res://src/world/overworld/overworld.tscn"
@@ -34,6 +34,10 @@ func write(layout: Object) -> Error:
 		_camp(i, layout.CAMPS[i])
 	for stone: Dictionary in layout.WAYSTONES:
 		_waystone(stone)
+	for place: Dictionary in layout.LANDMARKS:
+		_landmark(place)
+	for i: int in layout.LIGHTS.size():
+		_light(i, layout.LIGHTS[i])
 	_subs.append(
 		(
 			'[sub_resource type="AtlasTexture" id="cave_tex"]\natlas = ExtResource("sheet")\n'
@@ -62,6 +66,8 @@ func _ext_resources(layout: Object) -> void:
 		["Script", "res://src/world/overworld/zone_data.gd", "zone_script"],
 		["Script", "res://src/world/overworld/camp.gd", "camp"],
 		["Script", "res://src/world/overworld/waystone.gd", "waystone"],
+		["Script", "res://src/world/overworld/landmark.gd", "landmark"],
+		["Script", "res://src/world/lighting/flicker_light.gd", "light"],
 		["PackedScene", MAP_PATH, "map"],
 		["PackedScene", "res://src/entities/player/player.tscn", "player"],
 		["PackedScene", "res://src/entities/npcs/npc.tscn", "npc"],
@@ -163,6 +169,41 @@ func _waystone(stone: Dictionary) -> void:
 	if stone.get("known", false):
 		lines.append("known_from_start = true")
 	_nodes.append("\n".join(lines) + "\n")
+
+
+func _landmark(place: Dictionary) -> void:
+	var lines: PackedStringArray = [
+		'[node name="%s" type="Node2D" parent="World"]' % String(place.id).to_pascal_case(),
+		"position = %s" % _v(_center(Vector2(place.cell))),
+		'script = ExtResource("landmark")',
+		'id = &"%s"' % place.id,
+		'title = "%s"' % place.title,
+	]
+	if place.has("radius"):
+		lines.append("radius = %s" % place.radius)
+	_nodes.append("\n".join(lines) + "\n")
+
+
+## A flickering light: [cell, radius, color].
+func _light(index: int, light: Array) -> void:
+	var tint: Color = light[2]
+	(
+		_nodes
+		. append(
+			(
+				"\n"
+				. join(
+					[
+						'[node name="Light%d" type="PointLight2D" parent="World"]' % (index + 1),
+						"position = %s" % _v(_center(Vector2(light[0]))),
+						'script = ExtResource("light")',
+						"radius = %d" % light[1],
+						"tint = Color(%s, %s, %s, 1)\n" % [tint.r, tint.g, tint.b],
+					]
+				)
+			)
+		)
+	)
 
 
 func _entrance(gate: Dictionary) -> void:

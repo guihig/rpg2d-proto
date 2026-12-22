@@ -137,7 +137,10 @@ func _draw_quests(character: Character) -> void:
 			var objective: QuestObjective = quest.objectives[i]
 			var done: int = character.quests.progress(quest, i, character.inventory)
 			var color: Color = UiTheme.GOOD if done >= objective.count else UiTheme.TEXT
-			rows.append(["  %s %d/%d" % [objective.label, done, objective.count], color])
+			var text: String = "  %s %d/%d" % [objective.label, done, objective.count]
+			if objective.kind == QuestObjective.Kind.EXPLORE:
+				text = "  %s" % objective.label
+			rows.append([text, color])
 	if rows.is_empty():
 		return
 	var width: float = 150.0

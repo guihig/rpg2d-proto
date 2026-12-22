@@ -125,6 +125,7 @@ Slots kept the roles of the old placeholder atlas, so maps and scenes didn't mov
 | row 16 | 2-frame enemies: bat (0–1), wisp (2–3), shade (4–5), spider (6–7), minion (8–9), boar (10–11), dewling (12–13) |
 | row 24 | water terrain (art_outdoor.gd) · row 25 grassy plateau (outdoor cliffs, art_terrain.gd) |
 | rows 26–28 | outdoor: trees 2×3 at (0,26) (2,26) (4,26), bush (6,26), rock (8,26), stump (9,26), fence (10,26), post (11,26), cave mouth 2×2 (12,26), flowers (6–7,27), tall grass (8,27), signpost (9,27), crops (6–7,28); invisible blockers (15,26) full and (15,27) trunk |
+| row 29 | Whisperwood (`assets/_source/art/forest.txt` + shapes): dark oak 2×3 (0,29), dead tree 2×3 (2,29), mushrooms (4,29), ferns (5,29), log (6,29), campfire 4 frames (7–10,29); Barkling 2 frames (14–15,16) |
 Free for new art: the old hero slots in rows 7–9 and 11 (cols 0–4), columns 12–15 of rows
 4–11 (rows 20+ now hold armor icons).
 
@@ -135,7 +136,7 @@ Note: `palette.gpl` is read at runtime by `PuppetRenderer`; an export build must
 it (add `*.gpl` to the export filter).
 
 `characters.png` rows (prebaked portraits, `art_puppets.gd` BAKED; players are rendered live) (8 frames of 20×24 each: idle 0–1, walk 2–5, attack 6–7): warrior 0, ranger 1, mage 2,
-rogue 3, summoner 4, druid 5, merchant 6, smith 7, elder 8. Classes point at their row with
+rogue 3, summoner 4, druid 5, merchant 6, smith 7, elder 8, scout 9. Classes point at their row with
 `ClassData.sheet_row`, NPCs with `Npc.sheet_row`.
 
 ## Still to do

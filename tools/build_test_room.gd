@@ -57,8 +57,17 @@ const OCCLUDE_FULL: Array[Vector2i] = [Vector2i(0, 0), Vector2i(0, 2)]
 const OCCLUDE_TOP_HALF: Array[Vector2i] = [Vector2i(0, 1)]
 ## Props: collider on the bottom part only, so characters can overlap their tops.
 ## Outdoors: bush (6,26), rock (8,26), stump (9,26), signpost (9,27).
+## Forest: log (6,29), campfire (7,29).
 const PROPS: Array[Vector2i] = [
-	PILLAR, BARREL, CHEST, Vector2i(6, 26), Vector2i(8, 26), Vector2i(9, 26), Vector2i(9, 27)
+	PILLAR,
+	BARREL,
+	CHEST,
+	Vector2i(6, 26),
+	Vector2i(8, 26),
+	Vector2i(9, 26),
+	Vector2i(9, 27),
+	Vector2i(6, 29),
+	Vector2i(7, 29),
 ]
 ## Fence and fence post: a full-width collider on the bottom half.
 const FENCES: Array[Vector2i] = [Vector2i(10, 26), Vector2i(11, 26)]
@@ -71,12 +80,16 @@ const BLOCK_TRUNK: Vector2i = Vector2i(15, 27)
 const BIG: Dictionary[Vector2i, Vector2i] = {
 	Vector2i(0, 26): Vector2i(2, 3),
 	Vector2i(2, 26): Vector2i(2, 3),
-	Vector2i(4, 26): Vector2i(2, 3)
+	Vector2i(4, 26): Vector2i(2, 3),
+	Vector2i(0, 29): Vector2i(2, 3),
+	Vector2i(2, 29): Vector2i(2, 3),
 }
 
 ## Animated tiles: first frame -> [frame count, seconds per frame]. The other
 ## frames sit to its right in the atlas and are not tiles of their own.
-const ANIMATED: Dictionary[Vector2i, Array] = {Vector2i(12, 15): [4, 0.12]}
+const ANIMATED: Dictionary[Vector2i, Array] = {
+	Vector2i(12, 15): [4, 0.12], Vector2i(7, 29): [4, 0.11]
+}
 
 ## Room size in tiles (bigger than the 30×17 screen so the camera scrolls).
 const ROOM: Vector2i = Vector2i(40, 26)

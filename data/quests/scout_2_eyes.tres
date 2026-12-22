@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_v4u24"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_5i0lh"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="3_bhgwj"]
+
+[sub_resource type="Resource" id="Resource_njpyl"]
+script = ExtResource("1_v4u24")
+kind = 2
+target = &"moonpool"
+label = "Find the Moonpool"
+
+[sub_resource type="Resource" id="Resource_2dqdu"]
+script = ExtResource("1_v4u24")
+kind = 2
+target = &"hollow_mouth"
+label = "Find the Hollow's mouth"
+
+[resource]
+script = ExtResource("3_bhgwj")
+id = &"scout_2_eyes"
+title = "Eyes on the Wood"
+giver = "Scout Fenna"
+objectives = Array[ExtResource("1_v4u24")]([SubResource("Resource_njpyl"), SubResource("Resource_2dqdu")])
+requires = Array[StringName]([&"scout_1_bark"])
+offer_lines = PackedStringArray("Lights have been drifting out of the Hollow, east to the Moonpool and back.", "Look at both for me: the pool to the north-east, the cave mouth to the west.")
+reminder_lines = PackedStringArray("The Moonpool, north-east. The Hollow\'s mouth, west.")
+complete_lines = PackedStringArray("Wisps at the pool, shades at the mouth. Whatever\'s in the Hollow is waking.", "Tell Maribel. And take this; it\'s better on you than in my pack.")
+reward_gold = 60
+reward_xp = 120
+reward_gear_rarity = 2

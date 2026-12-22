@@ -91,6 +91,15 @@ weak spots, and ideas not yet done. Update it when you finish a feature (alongsi
     gear looks) but render natively: 20×24 frames at scale 0.42, 3 flat tones, 1 px
     outline, no inner contours, min eye size; pose offsets count in frame pixels. About
     25% smaller on screen than the 2× detail version. Props (trees) keep contours.
+19. **Open world, phase 2** (2026-12-21): Whisperwood north of Hearthmeadow (same size,
+    96×72 cells). Zones in `world_layout.gd` carry a style (trees, density, clutter,
+    decor) and a tint; the rock between two zones is just both zones' noisy edges, and a
+    path through it is the pass. EXPLORE objectives are a third `QuestObjective.Kind`,
+    progressed by `EventBus.place_reached` (Landmarks on arrival, zones on entry); only
+    arrivals after accepting count. The Hollow's mouth is open now (the `reached_hollow`
+    flag is still set inside but no gate waits for it). Bot "wood" mode (level 4 at
+    Thornwatch, 90 s): warrior 26 kills, mage 20, ranger 20, no deaths, but the bot
+    dodges almost perfectly, so the zone is surely harder for people.
 
 ## Design decisions and why
 - **Crafting** (`tools/content/craft_content.gd`):

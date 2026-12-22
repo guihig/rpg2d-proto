@@ -22,14 +22,8 @@ const ROCK: Vector2i = Vector2i(0, 0)
 const CLIFF_ROCK: Vector2i = Vector2i(0, 1)
 const FLOOR: Vector2i = Vector2i(0, 4)
 const FLOOR_SPECKS: Vector2i = Vector2i(1, 4)
-const TREES: Array[Vector2i] = [Vector2i(0, 26), Vector2i(2, 26), Vector2i(4, 26)]
-const BUSH: Vector2i = Vector2i(6, 26)
-const STONE: Vector2i = Vector2i(8, 26)
-const STUMP: Vector2i = Vector2i(9, 26)
 const FENCE: Vector2i = Vector2i(10, 26)
 const POST: Vector2i = Vector2i(11, 26)
-const FLOWERS: Array[Vector2i] = [Vector2i(6, 27), Vector2i(7, 27)]
-const TALL_GRASS: Vector2i = Vector2i(8, 27)
 const SIGNPOST: Vector2i = Vector2i(9, 27)
 const WHEAT: Vector2i = Vector2i(6, 28)
 const CABBAGES: Vector2i = Vector2i(7, 28)
@@ -38,7 +32,8 @@ const BLOCK_TRUNK: Vector2i = Vector2i(15, 27)
 ## Signposts (cells): at the north fork and before the closed north pass.
 const SIGNS: Array[Vector2i] = [Vector2i(17, -9), Vector2i(12, -20), Vector2i(17, 27)]
 
-var land: Rect2i
+## Outdoor zones (layout ZONES with a "style"); the world covers them all.
+var zones: Array[Dictionary] = []
 var world: Rect2i
 var rock: Dictionary = {}
 var water: Dictionary = {}
@@ -60,12 +55,14 @@ func _init() -> void:
 		push_error("Missing %s, run tools/build_test_room.gd first" % TILESET_PATH)
 		quit(1)
 		return
-	var meadow: Dictionary = Layout.ZONES[1]
-	land = meadow.rect
-	world = land.grow(Layout.BORDER)
-	_noise.seed = meadow.seed
+	for zone: Dictionary in Layout.ZONES:
+		if zone.has("style"):
+			zones.append(zone)
+			world = zone.rect if world.size == Vector2i.ZERO else world.merge(zone.rect)
+	world = world.grow(Layout.BORDER)
+	_noise.seed = Layout.SEED
 	_noise.frequency = 0.08
-	_rng.seed = meadow.seed
+	_rng.seed = Layout.SEED
 	_plan()
 	var err: Error = _save_map(tile_set)
 	if err == OK:
@@ -112,10 +109,30 @@ func _plan() -> void:
 	_plan_reserved()
 
 
-## Rock: everything past the land's noisy edge, plus the outcrops.
+## The outdoor zone holding `cell`, or {} (then it's rock).
+func _zone_of(cell: Vector2i) -> Dictionary:
+	for zone: Dictionary in zones:
+		if (zone.rect as Rect2i).has_point(cell):
+			return zone
+	return {}
+
+
+## The style (trees, clutter, decor) for `cell`: its zone's, or for the rock
+## between zones the closest zone's.
+func _style_at(cell: Vector2i) -> Dictionary:
+	for grow: int in [0, Layout.BORDER, Layout.BORDER * 3]:
+		for zone: Dictionary in zones:
+			if (zone.rect as Rect2i).grow(grow).has_point(cell):
+				return zone.style
+	return zones[0].style
+
+
+## Rock: everything past each zone's noisy edge, plus the outcrops.
 func _is_rock(cell: Vector2i) -> bool:
-	if not land.has_point(cell):
+	var zone: Dictionary = _zone_of(cell)
+	if zone.is_empty():
 		return true
+	var land: Rect2i = zone.rect
 	var edge: int = mini(
 		mini(cell.x - land.position.x, land.end.x - 1 - cell.x),
 		mini(cell.y - land.position.y, land.end.y - 1 - cell.y)
@@ -135,11 +152,12 @@ func _haven_gap(cell: Vector2i) -> int:
 
 
 func _plan_grass(haven_zone: Rect2i) -> void:
-	for y: int in range(land.position.y, land.end.y):
-		for x: int in range(land.position.x, land.end.x):
+	for y: int in range(world.position.y, world.end.y):
+		for x: int in range(world.position.x, world.end.x):
 			var cell: Vector2i = Vector2i(x, y)
 			if (
-				haven_zone.has_point(cell)
+				_zone_of(cell).is_empty()
+				or haven_zone.has_point(cell)
 				or rock.has(cell)
 				or path.has(cell)
 				or field.has(cell)
@@ -169,6 +187,12 @@ func _plan_reserved() -> void:
 		_reserve(Vector2i(spot), 2)
 	for sign: Vector2i in SIGNS:
 		_reserve(sign, 1)
+	for spot: Array in Layout.PROPS:
+		_reserve(spot[0], 2)
+	for place: Dictionary in Layout.LANDMARKS:
+		_reserve(place.cell, 2)
+	for npc: Dictionary in Layout.NPCS:
+		_reserve(Vector2i((npc.pos as Vector2) / 16.0), 2)
 
 
 func _reserve(center: Vector2i, radius: int) -> void:
@@ -288,33 +312,45 @@ func _paint_fields(props: TileMapLayer, decor: TileMapLayer) -> void:
 func _paint_scenery(props: TileMapLayer, decor: TileMapLayer, blockers: TileMapLayer) -> void:
 	for sign: Vector2i in SIGNS:
 		props.set_cell(sign, 0, SIGNPOST)
+	for spot: Array in Layout.PROPS:
+		props.set_cell(spot[0], 0, spot[1])
 	_plant_highlands(props)
-	for y: int in range(land.position.y, land.end.y):
-		for x: int in range(land.position.x, land.end.x):
+	for y: int in range(world.position.y, world.end.y):
+		for x: int in range(world.position.x, world.end.x):
 			var cell: Vector2i = Vector2i(x, y)
-			if rock.has(cell) or water.has(cell) or HavenPainter.RECT.grow(1).has_point(cell):
+			if (
+				_zone_of(cell).is_empty()
+				or rock.has(cell)
+				or water.has(cell)
+				or HavenPainter.RECT.grow(1).has_point(cell)
+			):
 				continue
-			if not reserved.has(cell) and _wants_tree(cell):
-				var kind: Vector2i = _tree_kind(cell)
-				props.set_cell(cell, 0, kind)
+			var style: Dictionary = _style_at(cell)
+			if not reserved.has(cell) and _wants_tree(cell, style):
+				props.set_cell(cell, 0, _tree_kind(style))
 				blockers.set_cell(cell, 0, BLOCK_TRUNK)
 				trees[cell] = true
 				continue
 			if trees.has(cell + Vector2i.UP) or not grass.has(cell):
 				continue
-			var roll: float = _rng.randf()
-			if reserved.has(cell) and not path.has(cell):
-				roll = 0.5 + roll * 0.5  # near paths: flowers and tufts only
-			if roll < 0.012 and not reserved.has(cell):
-				props.set_cell(cell, 0, BUSH)
-			elif roll < 0.017 and not reserved.has(cell):
-				props.set_cell(cell, 0, STONE)
-			elif roll < 0.02 and not reserved.has(cell):
-				props.set_cell(cell, 0, STUMP)
-			elif roll > 0.93:
-				decor.set_cell(cell, 0, FLOWERS[_rng.randi() % FLOWERS.size()])
-			elif roll > 0.87:
-				decor.set_cell(cell, 0, TALL_GRASS)
+			var clutter: Vector2i = _pick(style.clutter, _rng.randf())
+			if clutter.x >= 0 and not reserved.has(cell):
+				props.set_cell(cell, 0, clutter)
+				continue
+			var tuft: Vector2i = _pick(style.decor, _rng.randf())
+			if tuft.x >= 0:
+				decor.set_cell(cell, 0, tuft)
+
+
+## The tile of the entry `roll` (0..1) falls in ([tile, chance] list), or
+## (-1, -1) for none.
+func _pick(entries: Array, roll: float) -> Vector2i:
+	var total: float = 0.0
+	for entry: Array in entries:
+		total += entry[1]
+		if roll < total:
+			return entry[0]
+	return Vector2i(-1, -1)
 
 
 ## Forest on the plateaus (rock is solid, so these need no blockers). Not on
@@ -330,32 +366,34 @@ func _plant_highlands(props: TileMapLayer) -> void:
 			if trees.has(cell + Vector2i.UP) or trees.has(cell + Vector2i(1, -1)):
 				continue
 			if _rng.randf() < 0.55:
-				props.set_cell(cell, 0, _tree_kind(cell))
+				props.set_cell(cell, 0, _tree_kind(_style_at(cell)))
 				trees[cell] = true
 
 
-## Dense near the cliffs, groves where the noise is high, a few strays.
-func _wants_tree(cell: Vector2i) -> bool:
+## Dense near the cliffs, groves where the noise is high, a few strays (the
+## zone's style sets how many).
+func _wants_tree(cell: Vector2i, style: Dictionary) -> bool:
 	for dy: int in range(-1, 2):
 		for dx: int in range(-1, 2):
 			if trees.has(cell + Vector2i(dx, dy)):
 				return false
 	if _near(rock, cell + Vector2i.UP, 1) or rock.has(cell + Vector2i(0, -2)):
 		return false
-	var chance: float = 0.012
+	var chance: float = style.tree_base
 	if _near(rock, cell, 4):
-		chance = 0.32
+		chance = style.tree_edge
 	elif _noise.get_noise_2d(cell.x * 1.3 + 400.0, cell.y * 1.3) > 0.25:
-		chance = 0.3
+		chance = style.tree_grove
 	return _rng.randf() < chance
 
 
-## Pines in the north (toward Whisperwood), oaks elsewhere, some with fruit.
-func _tree_kind(cell: Vector2i) -> Vector2i:
-	var north: float = clampf(float(-cell.y) / 24.0, 0.0, 1.0)
-	if _rng.randf() < 0.2 + 0.6 * north:
-		return TREES[2]
-	return TREES[1] if _rng.randf() < 0.25 else TREES[0]
+## A tree from the style's weighted mix.
+func _tree_kind(style: Dictionary) -> Vector2i:
+	var total: float = 0.0
+	for entry: Array in style.trees:
+		total += entry[1]
+	var tree: Vector2i = _pick(style.trees, _rng.randf() * total)
+	return tree if tree.x >= 0 else style.trees[0][0]
 
 
 func _layer(root: Node2D, layer_name: String, tile_set: TileSet) -> TileMapLayer:
@@ -383,6 +421,7 @@ func _save_zones() -> Error:
 		zone.rect = entry.rect
 		zone.level_min = entry.levels.x
 		zone.level_max = entry.levels.y
+		zone.tint = entry.get("tint", Color.WHITE)
 		var err: Error = ResourceSaver.save(zone, ZONE_DIR + "%s.tres" % entry.id)
 		if err != OK:
 			return err

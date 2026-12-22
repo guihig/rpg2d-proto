@@ -42,6 +42,32 @@ func test_zones_and_banner() -> void:
 	assert_string_contains(world.zone.banner_text(), "Lv 1–3")
 
 
+func test_whisperwood_is_north_and_dimmer() -> void:
+	await _load_world()
+	world.player.global_position = _cell_center(Vector2i(14, -44))
+	await wait_physics_frames(2)
+	assert_eq(world.zone.id, &"whisperwood")
+	assert_string_contains(world.zone.banner_text(), "Lv 3–5")
+	assert_lt(world.zone.tint.v, 0.9, "the wood is darker than the meadow")
+	await wait_physics_frames(60)
+	var tint: CanvasModulate = world.get_node(^"ZoneTint")
+	assert_lt(tint.color.v, 0.95, "the light blends toward the wood's")
+
+
+func test_landmark_is_discovered_and_counts_for_quests() -> void:
+	await _load_world()
+	var quest: QuestData = QuestDB.get_quest(&"elder_north")
+	GameState.character.quests.accept(quest)
+	var place: Landmark = world.get_node(^"World/Thornwatch")
+	world.player.global_position = place.global_position + Vector2(0, 200)
+	await wait_physics_frames(3)
+	assert_false(GameState.character.has_flag(Landmark.flag_for(&"thornwatch")))
+	world.player.global_position = place.global_position + Vector2(10, 10)
+	await wait_physics_frames(3)
+	assert_true(GameState.character.has_flag(Landmark.flag_for(&"thornwatch")))
+	assert_eq(GameState.character.quest_state(quest), QuestLog.Status.READY)
+
+
 func test_camp_wakes_near_sleeps_far_and_respawns() -> void:
 	await _load_world()
 	var camp: Camp = world.get_node(^"World/Camp6")

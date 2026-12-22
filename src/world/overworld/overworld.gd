@@ -2,11 +2,13 @@ class_name Overworld
 extends Level
 ## The open world (docs/OPEN_WORLD.md): one seamless map with Haven inside it,
 ## built by tools/build_world.gd. Wires Haven's merchant, stash and forge,
-## shows zone banners, remembers where the player stands (saved, for Continue)
-## and picks the waystone to wake at after a death.
+## shows zone banners, tints the light per zone, remembers where the player
+## stands (saved, for Continue) and picks the waystone to wake at after a death.
 
 ## Spawn point name meaning "the saved position" (Continue).
 const SAVED_SPAWN: StringName = &"Saved"
+## How fast the outdoor light blends to a new zone's tint (per second).
+const TINT_SPEED: float = 1.2
 
 @export var merchant_shop: ShopData
 @export var forge_recipes: RecipeBook
@@ -15,6 +17,7 @@ const SAVED_SPAWN: StringName = &"Saved"
 
 var zone: ZoneData
 var _banner: ZoneBanner
+var _tint: CanvasModulate
 
 @onready var _merchant: Npc = $World/Merchant
 @onready var _stash_chest: Npc = $World/StashChest
@@ -33,6 +36,9 @@ func _ready() -> void:
 		player.camera.reset_smoothing()
 	_banner = ZoneBanner.new()
 	add_child(_banner)
+	_tint = CanvasModulate.new()
+	_tint.name = "ZoneTint"
+	add_child(_tint)
 	_merchant.interacted.connect(func(_npc: Npc) -> void: _shop_screen.open_shop(merchant_shop))
 	_stash_chest.interacted.connect(func(_npc: Npc) -> void: _stash_screen.open())
 	_forge.interacted.connect(func(_npc: Npc) -> void: _craft_screen.open_book(forge_recipes))
@@ -40,9 +46,13 @@ func _ready() -> void:
 	if player.health.current < player.health.max_health:
 		player.health.heal(player.health.max_health)
 	_update_zone()
+	if zone != null:
+		_tint.color = zone.tint
 
 
-func _physics_process(_delta: float) -> void:
+func _physics_process(delta: float) -> void:
+	if zone != null:
+		_tint.color = _tint.color.lerp(zone.tint, minf(1.0, delta * TINT_SPEED))
 	if player.health.is_dead():
 		return
 	var character: Character = GameState.ensure_character()
@@ -82,3 +92,4 @@ func _update_zone() -> void:
 	zone = now
 	_banner.show_text(zone.banner_text())
 	EventBus.zone_entered.emit(zone.id)
+	EventBus.place_reached.emit(zone.id)

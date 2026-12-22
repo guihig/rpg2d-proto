@@ -52,6 +52,24 @@ func record_kill(enemy_id: StringName) -> void:
 				changed.emit(quest_id)
 
 
+## Marks EXPLORE objectives for `place_id` (a zone or landmark) as reached.
+func record_place(place_id: StringName) -> void:
+	for quest_id: StringName in active:
+		var quest: QuestData = QuestDB.get_quest(quest_id)
+		if quest == null:
+			continue
+		var counts: Array = active[quest_id]
+		for i: int in quest.objectives.size():
+			var objective: QuestObjective = quest.objectives[i]
+			if (
+				objective.kind == QuestObjective.Kind.EXPLORE
+				and objective.target == place_id
+				and counts[i] < objective.count
+			):
+				counts[i] = objective.count
+				changed.emit(quest_id)
+
+
 func progress(quest: QuestData, index: int, inventory: Inventory) -> int:
 	var objective: QuestObjective = quest.objectives[index]
 	if objective.kind == QuestObjective.Kind.COLLECT:

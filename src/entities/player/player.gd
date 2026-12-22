@@ -64,6 +64,7 @@ func _ready() -> void:
 	character.leveled_up.connect(_on_leveled_up)
 	character.skill_leveled.connect(_on_skill_leveled)
 	EventBus.enemy_killed.connect(_on_enemy_killed)
+	EventBus.place_reached.connect(_on_place_reached)
 	EventBus.enemy_damaged.connect(_on_enemy_damaged)
 	health.heal(health.max_health)
 	_echo_emitter = PatternEmitter.new()
@@ -331,6 +332,10 @@ func guard(seconds: float, tint: Color) -> void:
 
 
 # --- XP -----------------------------------------------------------------
+
+
+func _on_place_reached(place_id: StringName) -> void:
+	character.quests.record_place(place_id)
 
 
 func _on_enemy_killed(enemy: Node, _position: Vector2) -> void:

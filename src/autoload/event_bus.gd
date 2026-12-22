@@ -24,6 +24,9 @@ signal item_crafted(item_id: StringName)
 signal quest_updated(quest_id: StringName)
 ## The player walked into another open-world zone (ZoneData.id).
 signal zone_entered(zone_id: StringName)
+## The player reached a place: a zone (on entering) or a Landmark. Quests
+## with EXPLORE objectives listen to this.
+signal place_reached(place_id: StringName)
 
 @warning_ignore_restore("unused_signal")
 signal echo_used(echo: Resource)

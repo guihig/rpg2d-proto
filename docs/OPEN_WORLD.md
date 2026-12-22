@@ -83,6 +83,18 @@ Phase 1 is done (2026-12-21). What differs from the plan above: outdoor cliffs a
 grassy plateau terrain covered in trees (the cave rock read as a black pit in daylight),
 and zone tints wait for Whisperwood. Camps don't patrol yet (no wanderers).
 
+Phase 2 is done (2026-12-21): Whisperwood (levels 3–5) north of Hearthmeadow through the
+north pass, dimmer (a blue-grey zone tint the Overworld blends to), with dark oaks, dead
+trees, ferns, mushrooms and logs; the Barkling; 10 camps (spiders, barklings, wisps, a
+shade); Thornwatch, the scouts' outpost (campfire, waystone, Scout Fenna); the Moonpool;
+and the Hollow's mouth, now the Hollow's real entrance (open: walking there is the gate;
+the old sealed cave in the meadow is gone). New quest goal EXPLORE ("reach a place"),
+fired by `Landmark` nodes and zone entry (`EventBus.place_reached`). Quests: Elder
+Maribel's "The Road North" (reach Thornwatch), then Fenna's "Walking Wood" (5 barklings)
+and "Eyes on the Wood" (find the Moonpool and the Hollow's mouth). The world builder
+now takes any number of outdoor zones, each with a style (tree mix, density, clutter,
+decor) in the layout.
+
 ## Phases (each one ends tested, bot-checked, documented and committed)
 1. **Framework + Hearthmeadow.** World builder and layout, Overworld scene with Haven
    inside, ZoneData + banner, Camps (spawn near / despawn far / respawn), enemy levels and

@@ -134,7 +134,7 @@ folder. One-off tools: `nix shell nixpkgs#xvfb-run`, `nix shell --inputs-from . 
   `godot --headless -s tools/build_dungeons.gd`
 - Content: `godot --headless -s tools/build_content.gd` (OVERWRITES `data/`; normally edit the
   .tres instead)
-- Top-down bot: `godot --headless --path . -s tools/autoplay.gd -- <secs> <class> [hub|boss|burrows|hollow] [noecho]`
+- Top-down bot: `godot --headless --path . -s tools/autoplay.gd -- <secs> <class> [hub|boss|burrows|hollow|wood] [noecho]`
 - Record a bot run:
   `xvfb-run -a -s "-screen 0 1600x900x24" godot --path . --rendering-driver opengl3 -s tools/autoplay.gd --write-movie .tmp/rec/frame.png --fixed-fps 30 -- 40 warrior hub`
   then `ffmpeg -framerate 30 -i .tmp/rec/frame%08d.png -vf "scale=960:540:flags=neighbor" -c:v libx264 -pix_fmt yuv420p out.mp4`.
@@ -145,10 +145,11 @@ folder. One-off tools: `nix shell nixpkgs#xvfb-run`, `nix shell --inputs-from . 
 
 ## Current state (see docs/ROADMAP.md for detail)
 Milestones 0–2 are done. Milestone 3 (vertical slice) is mostly done:
-- **Top-down:** an open world (phase 1 of `docs/OPEN_WORLD.md`): Haven (shop, stash, forge,
-  NPC dialogue, quests) inside Hearthmeadow, a seamless zone with respawning enemy camps,
-  waystones and cave entrances; two dungeons as instances (rooms lock until cleared), the
-  Hollow Warden boss.
+- **Top-down:** an open world (phases 1–2 of `docs/OPEN_WORLD.md`): Haven (shop, stash,
+  forge, NPC dialogue, quests) inside Hearthmeadow (levels 1–3), and Whisperwood (3–5,
+  dimmer, Thornwatch outpost, the Hollow's mouth) north of it: one seamless map with
+  respawning enemy camps, waystones, landmarks and cave entrances; two dungeons as
+  instances (rooms lock until cleared), the Hollow Warden boss.
 - **Classes and progression:** six classes with data-driven charged attacks, Echoes
   (equippable powers), talents, WoW-style bags, inventory sort, rarer drops, crafting with a
   Smithing skill.
@@ -169,7 +170,9 @@ Key hooks:
   (`Character.world_position`, Continue resumes there) and picks the respawn waystone.
   `Camp`s spawn their enemies only near the player and respawn after 90 s; enemy levels
   scale stats/XP (`EnemyScaling`, `EnemyData.level`). Dungeons are instances: their
-  `exit_spawn` is where you come out (and wake after dying inside).
+  `exit_spawn` is where you come out (and wake after dying inside). Zones (rect, levels,
+  tint, style) and everything placed in them live in `tools/content/world_layout.gd`.
+  `Landmark`s fire `EventBus.place_reached` for EXPLORE quest goals.
 - **Menus** that pause the game extend `MenuScreen` (one open at a time). **Levels** extend
   `Level` (spawn markers + camera limits).
 - **Bosses:** `Boss` extends `Enemy` (phases, roar, telegraphs, HUD bar via group `boss`) and

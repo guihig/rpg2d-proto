@@ -1,7 +1,7 @@
 extends SceneTree
 ## Bot that plays the test room through the real input actions, for smoke tests
 ## and recordings (it presses the same actions a player would).
-##   godot --path . -s tools/autoplay.gd -- [seconds] [class id] [hub|boss|burrows|hollow] [noecho]
+##   godot --path . -s tools/autoplay.gd -- [secs] [class] [hub|boss|burrows|hollow|wood] [noecho]
 ## With "boss" it starts in the Warden's arena with a level 4 character
 ## wearing the Wisp Echo (add "noecho" to fight without it). The bot spends
 ## talent points as it levels and uses the Echo when enemies are close.
@@ -9,6 +9,9 @@ extends SceneTree
 ## the stash, crafts twice at the forge, then walks out of the south gate along
 ## the road through Hearthmeadow to the Burrows cave and fights inside.
 ## With "burrows" or "hollow" it starts at that dungeon's entrance.
+## With "wood" it starts at Thornwatch in Whisperwood with a level 4
+## character and hunts the camps around (walking to the next camp when none
+## are awake near it).
 ##   godot --path . -s tools/autoplay.gd --write-movie out.avi --fixed-fps 30 -- 15 mage
 ## Saves go to user://autoplay_saves/ so a real save is never touched.
 ## Prints a summary at the end.
@@ -78,6 +81,12 @@ var _route: Array[Vector2] = []
 var _room_index: int = 0
 var _level: Node
 var _exiting: bool = false
+## Open-world hunting ("wood"): camps already visited, and a stuck check.
+var _hunt: bool = false
+var _visited: Array[Node] = []
+var _last_spot: Vector2 = Vector2.ZERO
+var _stuck_timer: float = 0.0
+var _sidestep: float = 0.0
 
 
 func _initialize() -> void:
@@ -102,6 +111,11 @@ func _initialize() -> void:
 		var bag: Object = character.get(&"inventory")
 		bag.call(&"add", load("res://data/items/iron_ore.tres"), 10)
 		bag.call(&"add", load("res://data/items/spider_silk.tres"), 6)
+		change_scene_to_file(HUB_SCENE)
+	elif args.size() > 2 and args[2] == "wood":
+		_hunt = true
+		character.call(&"add_xp", 150)
+		root.get_node(^"GameState").set(&"spawn_point", &"WaystoneThornwatch")
 		change_scene_to_file(HUB_SCENE)
 	elif args.size() > 2 and args[2] in ["burrows", "hollow"]:
 		change_scene_to_file("res://src/world/dungeons/%s.tscn" % args[2])
@@ -205,6 +219,9 @@ func _drive(player: Node2D, delta: float) -> void:
 			return
 		area = (target.get(&"room_rect") as Rect2).grow(48.0)
 	var enemy: Node2D = _closest_enemy(player, area)
+	if _hunt and (enemy == null or enemy.global_position.distance_to(player.global_position) > 220):
+		_walk_to_camp(player, delta)
+		return
 	if enemy == null:
 		_set_move(Vector2.ZERO)
 		return
@@ -383,6 +400,38 @@ func _leave_dungeon() -> void:
 			]
 			return
 	_set_move(Vector2.ZERO)
+
+
+## Open world: walk to the closest Whisperwood camp not visited yet, side-
+## stepping when a tree blocks the way.
+func _walk_to_camp(player: Node2D, delta: float) -> void:
+	var best: Node2D = null
+	for node: Node in current_scene.get_node(^"World").get_children():
+		var camp: Node2D = node as Node2D
+		if camp == null or not camp.name.begins_with("Camp") or camp in _visited:
+			continue
+		if camp.global_position.y > -24 * 16:
+			continue
+		var d: float = camp.global_position.distance_to(player.global_position)
+		if best == null or d < best.global_position.distance_to(player.global_position):
+			best = camp
+	if best == null:
+		_visited.clear()
+		return
+	var to_camp: Vector2 = best.global_position - player.global_position
+	if to_camp.length() < 48.0:
+		_visited.append(best)
+	_stuck_timer += delta
+	if _stuck_timer > 1.0:
+		if player.global_position.distance_to(_last_spot) < 6.0:
+			_sidestep = 0.7
+		_last_spot = player.global_position
+		_stuck_timer = 0.0
+	if _sidestep > 0.0:
+		_sidestep -= delta
+		_set_move(to_camp.orthogonal())
+		return
+	_set_move(to_camp)
 
 
 func _closest_enemy(player: Node2D, area: Rect2 = Rect2()) -> Node2D:

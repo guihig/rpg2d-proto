@@ -12,6 +12,9 @@ extends Resource
 ## 0 / 0 = a safe place (no level shown).
 @export var level_min: int = 0
 @export var level_max: int = 0
+## The light outdoors here (a CanvasModulate color; white = plain daylight).
+## The Overworld blends to it when you walk in.
+@export var tint: Color = Color.WHITE
 
 
 func has_cell(cell: Vector2i) -> bool:
