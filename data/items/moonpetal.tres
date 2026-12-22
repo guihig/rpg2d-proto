@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="1_rio7a"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_hfqf7"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4pe6u"]
+atlas = ExtResource("1_rio7a")
+region = Rect2(160, 496, 16, 16)
+
+[resource]
+script = ExtResource("2_hfqf7")
+id = &"moonpetal"
+display_name = "Moonpetal"
+icon = SubResource("AtlasTexture_4pe6u")
+rarity = 1
+stack_size = 99
+value = 8
+description = "A pale flower that opens only at night."

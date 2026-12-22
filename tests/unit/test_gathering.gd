@@ -102,7 +102,7 @@ func test_cauldron_recipes_are_valid_and_forge_is_still_smithing() -> void:
 		assert_eq(recipe.skill, &"alchemy")
 		assert_false(recipe.ingredients.is_empty())
 		heals.append(recipe.output.heal_amount)
-	assert_eq(heals, [POTION.heal_amount, GREATER.heal_amount, 55, 90], "tiers grow")
+	assert_eq(heals, [POTION.heal_amount, GREATER.heal_amount, 45, 55, 90], "tiers grow")
 	assert_eq(SUPERIOR.heal_amount, 55)
 	assert_eq(ELIXIR.heal_amount, 90)
 

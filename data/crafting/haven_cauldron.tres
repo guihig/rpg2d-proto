@@ -1,16 +1,17 @@
 [gd_resource type="Resource" script_class="RecipeBook" format=3]
 
-[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="1_xefxw"]
-[ext_resource type="Resource" path="res://data/crafting/recipes/brew_health_potion.tres" id="2_w7uqw"]
-[ext_resource type="Resource" path="res://data/crafting/recipes/brew_greater_potion.tres" id="3_1tsif"]
-[ext_resource type="Resource" path="res://data/crafting/recipes/brew_superior_potion.tres" id="4_45jnk"]
-[ext_resource type="Resource" path="res://data/crafting/recipes/brew_ember_elixir.tres" id="5_jpmf4"]
-[ext_resource type="Script" path="res://src/items/crafting/recipe_book.gd" id="6_r3s8g"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="1_w7uqw"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/brew_health_potion.tres" id="2_1tsif"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/brew_greater_potion.tres" id="3_45jnk"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/brew_moonlit_draught.tres" id="4_jpmf4"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/brew_superior_potion.tres" id="5_r3s8g"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/brew_ember_elixir.tres" id="6_bkmdy"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_book.gd" id="7_ux4u6"]
 
 [resource]
-script = ExtResource("6_r3s8g")
+script = ExtResource("7_ux4u6")
 id = &"haven_cauldron"
 display_name = "Wren's Cauldron"
 skill = &"alchemy"
 greeting = "Herbs in, potions out. Mind the steam."
-recipes = Array[ExtResource("1_xefxw")]([ExtResource("2_w7uqw"), ExtResource("3_1tsif"), ExtResource("4_45jnk"), ExtResource("5_jpmf4")])
+recipes = Array[ExtResource("1_w7uqw")]([ExtResource("2_1tsif"), ExtResource("3_45jnk"), ExtResource("4_jpmf4"), ExtResource("5_r3s8g"), ExtResource("6_bkmdy")])

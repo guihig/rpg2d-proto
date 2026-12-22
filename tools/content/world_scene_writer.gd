@@ -153,23 +153,16 @@ func _camp(index: int, camp: Dictionary) -> void:
 	var members: PackedStringArray = []
 	for id: StringName in camp.members:
 		members.append('ExtResource("enemy_%s")' % id)
-	(
-		_nodes
-		. append(
-			(
-				"\n"
-				. join(
-					[
-						'[node name="Camp%d" type="Node2D" parent="World"]' % (index + 1),
-						"position = %s" % _v(_center(Vector2(camp.cell))),
-						'script = ExtResource("camp")',
-						"members = Array[PackedScene]([%s])" % ", ".join(members),
-						"level = %d\n" % camp.level,
-					]
-				)
-			)
-		)
-	)
+	var lines: PackedStringArray = [
+		'[node name="Camp%d" type="Node2D" parent="World"]' % (index + 1),
+		"position = %s" % _v(_center(Vector2(camp.cell))),
+		'script = ExtResource("camp")',
+		"members = Array[PackedScene]([%s])" % ", ".join(members),
+		"level = %d" % camp.level,
+	]
+	if camp.get("night", false):
+		lines.append("night_only = true")
+	_nodes.append("\n".join(lines) + "\n")
 
 
 func _waystone(stone: Dictionary) -> void:

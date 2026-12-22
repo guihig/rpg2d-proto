@@ -51,6 +51,9 @@ Each class has a basic attack, a charged attack, 3 active skills, 1 Echo slot an
 - Skill levels 1–50 by use (weapon skills, magic schools, gathering).
   Non-combat skills so far: Smithing (forge), Gathering (herb patches and ore veins in the
   zones; each zone's herb needs a level) and Alchemy (potions at Wren's cauldron).
+- Day and night (20-minute days on the world clock): night outdoors is darker (a lantern
+  lights the way), camps fight a level higher for more XP, wisps and shades come out, and
+  moonpetals open. Risk for reward; nothing forces you out at night.
 - Talents: one point per character level.
 
 ## Scope

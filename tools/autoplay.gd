@@ -22,6 +22,8 @@ extends SceneTree
 ## around walls, water and lava (A*) and dodge at most once per 0.8 s.
 ## Add "gather" to a hunt to pick every herb patch and vein it can on the way
 ## (it fights what comes within 90 px); it prints harvests and Gathering XP.
+## Add "night" to start at 22:00 (night: camps a level higher, night-only
+## camps out, moonpetals open), "dusk" to start at 19:00 (night falls in ~50 s).
 ##   godot --path . -s tools/autoplay.gd --write-movie out.avi --fixed-fps 30 -- 15 mage
 ## Saves go to user://autoplay_saves/ so a real save is never touched.
 ## Prints a summary at the end.
@@ -154,6 +156,10 @@ func _initialize() -> void:
 	root.get_node(^"GameState").call(&"reseed", 4242)
 	var character: Object = root.get_node(^"GameState").call(&"new_character", _class_id)
 	_ranged = character.get(&"class_data").get(&"attack_style") == 1
+	if "night" in args:
+		character.get(&"clock").call(&"set_hour", 22.0)
+	elif "dusk" in args:
+		character.get(&"clock").call(&"set_hour", 19.0)
 	if args.size() > 2 and args[2] == "boss":
 		_level_up(character, _level_arg(args, 8))
 		_gear_up(character, 2)
@@ -620,10 +626,10 @@ func _closest_gather_node(player: Node2D) -> Node2D:
 	for node: Node in get_nodes_in_group(&"gather_nodes"):
 		var spot: Node2D = node as Node2D
 		if (
-			not spot.call(&"is_ready")
+			not spot.call(&"can_pick")
 			or _ignored.get(spot, 0.0) > _time
 			or not _hunt_area.has_point(spot.global_position)
-			or spot.get(&"data").call(&"check", character) != 0
+			or spot.get(&"data").call(&"check", character, true) != 0
 		):
 			continue
 		var d: float = spot.global_position.distance_to(player.global_position)
@@ -788,6 +794,7 @@ func _progress() -> String:
 				]
 			)
 	var weapon: Object = character.call(&"equipped", 0)
+	boss += " clock=%s" % character.get(&"clock").call(&"hour_text")
 	if _gather:
 		boss += " harvests=%d harvests_min=%.1f" % [_harvests, _harvests * 60.0 / maxf(_time, 1.0)]
 	return (

@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_dunja"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_s53tc"]
+[ext_resource type="Resource" path="res://data/items/moonlit_draught.tres" id="3_5crxn"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="4_glths"]
+
+[sub_resource type="Resource" id="Resource_cbv83"]
+script = ExtResource("1_dunja")
+kind = 1
+target = &"moonpetal"
+count = 4
+label = "Moonpetals"
+
+[resource]
+script = ExtResource("4_glths")
+id = &"herb_4_moonpetals"
+title = "Petals by Moonlight"
+giver = "Wren the Herbalist"
+objectives = Array[ExtResource("1_dunja")]([SubResource("Resource_cbv83")])
+requires = Array[StringName]([&"herb_3_glowcaps"])
+offer_lines = PackedStringArray("Have you been out after dark? The meadow grows a flower that sleeps all day.", "Moonpetals. They open when night falls and glow pale blue. Bring me four.")
+reminder_lines = PackedStringArray("Four moonpetals. Wait for night; look in the meadow and by the Moonpool.")
+complete_lines = PackedStringArray("Still cool to the touch. Two parts petal, one sunleaf: try it.")
+reward_gold = 45
+reward_xp = 70
+reward_items = Array[ExtResource("2_s53tc")]([ExtResource("3_5crxn")])

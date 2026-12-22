@@ -116,6 +116,10 @@ func _plan() -> void:
 		var at: Vector2i = spot[0]
 		if rock.has(at) or water.has(at) or _zone_of(at).is_empty():
 			push_warning("Gathering node %s at %s is not on open ground" % [spot[1], at])
+	for camp: Dictionary in Layout.CAMPS:
+		var cell: Vector2i = camp.cell
+		if rock.has(cell) or water.has(cell) or _zone_of(cell).is_empty():
+			push_warning("Camp at %s is not on open ground" % cell)
 
 
 ## The outdoor zone holding `cell`, or {} (then it's rock).
@@ -294,6 +298,11 @@ func _save_map(tile_set: TileSet) -> Error:
 		var blend: TileMapLayer = Terrain.make_layer(entry[0], tile_set)
 		_add(root, blend)
 		Terrain.paint(blend, entry[1], entry[2], world, entry[3])
+		if entry[2] == Layout.LAVA_ROW:
+			# Lava glows through the night (unshaded: no darkness, no tint).
+			var glow: CanvasItemMaterial = CanvasItemMaterial.new()
+			glow.light_mode = CanvasItemMaterial.LIGHT_MODE_UNSHADED
+			blend.material = glow
 	var decor: TileMapLayer = _layer(root, "Decor", tile_set)
 	decor.z_index = -1
 	var torches: TileMapLayer = _layer(root, "Torches", tile_set)

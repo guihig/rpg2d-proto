@@ -135,9 +135,10 @@ folder. One-off tools: `nix shell nixpkgs#xvfb-run`, `nix shell --inputs-from . 
   `godot --headless -s tools/build_dungeons.gd`
 - Content: `godot --headless -s tools/build_content.gd` (OVERWRITES `data/`; normally edit the
   .tres instead)
-- Top-down bot: `godot --headless --path . -s tools/autoplay.gd -- <secs> <class> [hub|boss|burrows|hollow|meadow|wood|mire|ridge] [noecho] [lv<N>] [gather]`
+- Top-down bot: `godot --headless --path . -s tools/autoplay.gd -- <secs> <class> [hub|boss|burrows|hollow|meadow|wood|mire|ridge] [noecho] [lv<N>] [gather] [night|dusk]`
   (hunts path with A* and get a zone weapon; it prints `xp_min` for balance checks;
-  `gather` also picks herb patches and veins and prints `harvests`)
+  `gather` also picks herb patches and veins and prints `harvests`; `night` starts at
+  22:00, `dusk` at 19:00)
 - Record a bot run:
   `xvfb-run -a -s "-screen 0 1600x900x24" godot --path . --rendering-driver opengl3 -s tools/autoplay.gd --write-movie .tmp/rec/frame.png --fixed-fps 30 -- 40 warrior hub`
   then `ffmpeg -framerate 30 -i .tmp/rec/frame%08d.png -vf "scale=960:540:flags=neighbor" -c:v libx264 -pix_fmt yuv420p out.mp4`.
@@ -148,7 +149,7 @@ folder. One-off tools: `nix shell nixpkgs#xvfb-run`, `nix shell --inputs-from . 
 
 ## Current state (see docs/ROADMAP.md for detail)
 Milestones 0–2 are done. Milestone 3 (vertical slice) is mostly done:
-- **Top-down:** an open world (phases 1–6 of `docs/OPEN_WORLD.md`): Haven (shop, stash,
+- **Top-down:** an open world (phases 1–7 of `docs/OPEN_WORLD.md`): Haven (shop, stash,
   forge, Wren's cauldron, NPC dialogue, quests) inside Hearthmeadow (levels 1–3), Whisperwood (3–5,
   dimmer, Thornwatch outpost, the Hollow's mouth) north of it, Mirefen (5–7, foggy
   marsh, Mirestead, ambushing lurkers) east of it and Ashen Ridge (7–9, ash and lava,
@@ -158,6 +159,8 @@ Milestones 0–2 are done. Milestone 3 (vertical slice) is mostly done:
   and the Warden's Heart raid (the Hollow Warden at level 9 with 8× HP, loot once per
   in-game day). Melee swings cut enemy bullets; kiting enemies back off slower. Herb
   patches (one herb per zone) and ore veins regrow after picking (Gathering skill).
+  Day and night on the world clock (20-minute days): darker nights with a lantern and
+  lit torches, camps a level higher, night-only wisp/shade camps, moonpetals.
 - **Classes and progression:** six classes with data-driven charged attacks, Echoes
   (equippable powers), talents, WoW-style bags, inventory sort, rarer drops, crafting with a
   Smithing skill, Gathering, and Alchemy (potions brewed from the zones' herbs).
@@ -196,6 +199,10 @@ Key hooks:
   Quest goals: KILL, COLLECT, EXPLORE, CRAFT.
 - **Gathering:** `GatherData` (`data/gathering/*.tres`: item, Gathering level, XP, regrow,
   sprites) + `GatherNode` in the world, placed by `world_layout.gd` GATHER.
+- **Day/night:** `WorldClock.hour()/daylight()/is_night()/set_hour()`; `DayNight` (made by
+  the Overworld) tints the sky, lights the lantern and dims `FlickerLight`s by day.
+  Camps read the clock (`Camp.night_only`, `NIGHT_LEVELS`; layout CAMPS `"night": true`,
+  listed last so day camps keep their names); `GatherData.night_only` for moonpetals.
 - **Data:** `Character` (src/progression/) is pure data and is what gets saved; `Player`
   applies it (`refresh_stats`). Items are found by id through `ItemDB`.
 - **Looks:** `src/entities/appearance/`: `Appearance` (body from the creator, saved in

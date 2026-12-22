@@ -155,6 +155,16 @@ forge and the cauldron. A new CRAFT quest goal counts brews. Q now drinks the we
 potion that heals what's missing. Bots ("gather" hunts): 4–5.6 harvests a minute, about
 a Gathering level per zone in 2.5 bot-minutes, at a quarter less hunting XP.
 
+Phase 7 is done (2026-12-22): **day and night**. The world clock (20-minute days, from
+06:00) now drives the outdoors: `DayNight` multiplies the zone tint by the sky (a cool
+blue at night, 20:00–05:00), lights the player's lantern and turns fires, torches and
+glows up at night; Haven's wall torches got lights and ridge lava glows. Camps spawn a
+level higher at night, and 8 night-only camps (wisps and shades, two per zone) come out
+after dusk and leave at dawn. Moonpetals (Gathering 2, in the meadow and around the
+Moonpool) open only at night and make the Moonlit Draught (45 HP, Alchemy 4); Wren has
+a 4th quest for them. A sun/moon clock sits on the HUD; banners say when night falls.
+Bots: night hunts give about +40–50% XP per minute for 10–50% more hits.
+
 ## Phases (each one ends tested, bot-checked, documented and committed)
 1. **Framework + Hearthmeadow.** World builder and layout, Overworld scene with Haven
    inside, ZoneData + banner, Camps (spawn near / despawn far / respawn), enemy levels and
@@ -171,7 +181,8 @@ a Gathering level per zone in 2.5 bot-minutes, at a quarter less hunting XP.
 6. **Gathering + Alchemy.** Herb patches and ore veins in every zone (Gathering skill),
    Wren the Herbalist and her cauldron in Haven (Alchemy skill), stronger potions,
    CRAFT quest goals, a "gather" bot mode.
+7. **Day and night.** The world clock drives the outdoor light, the player's lantern
+   and the torches; camps are stronger at night, night-only camps and herbs.
 
 ## Open points (decide when we get there)
-- Day/night on the world clock (it exists for lockouts anyway).
 - Mounts or faster travel inside zones (the world is ~6×8 screens across).

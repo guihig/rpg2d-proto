@@ -90,7 +90,16 @@ JSON `{version, saved_at, hardcore, character: {class_id, level, xp, skills, equ
   data says what a node gives (1–2 of an item), the Gathering level it needs, its XP and
   regrow time and its sprite regions; `check()` / `gather(character, rng)` are pure. A
   `GatherNode` (group `gather_nodes`) adds an `Interactable` in code and shows the spent
-  look until it regrows (game time, not saved).
+  look until it regrows (game time, not saved). `night_only` nodes (moonpetals) return
+  `CLOSED` by day (`check(character, night)`) and show `closed_region`.
+- **Day and night** (`WorldClock` + `src/world/lighting/DayNight`): the saved world clock
+  (20 minutes a day, starting 06:00) gives `hour()`, `daylight()` (1 from 07:00 to 18:00,
+  0 from 21:00 to 04:00, ramps between) and `is_night()` (daylight under 0.35, about
+  20:00–05:00). The Overworld adds a `DayNight` node: its `sky()` multiplies the zone tint,
+  it lights the player's lantern, sets `FlickerLight.dim` on every light and emits
+  `night_changed` (the zone banner then says so). Camps (`spawn_level()`: +1 at night;
+  `night_only` camps sleep by day and leave at dawn), moonpetals and the HUD clock read the
+  clock themselves. Dungeons ignore the time of day.
 - **Quests and flags:** `QuestData` / `QuestLog` (`Character.quests`). `Character.flags`
   gates doors (`TravelGate.required_flag`), and where
   Continue starts (`GameState.start_scene()`).

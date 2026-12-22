@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="GatherData" format=3]
+
+[ext_resource type="Resource" path="res://data/items/moonpetal.tres" id="1_wdqxq"]
+[ext_resource type="Script" path="res://src/items/gathering/gather_data.gd" id="2_h1h1f"]
+
+[resource]
+script = ExtResource("2_h1h1f")
+id = &"moonpetal"
+display_name = "Moonpetal"
+item = ExtResource("1_wdqxq")
+skill_level = 2
+xp = 24
+region = Rect2(192, 480, 16, 16)
+spent_region = Rect2(176, 480, 16, 16)
+night_only = true
+closed_region = Rect2(208, 480, 16, 16)

@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_umnw8"]
+[ext_resource type="Resource" path="res://data/items/moonpetal.tres" id="2_x32q2"]
+[ext_resource type="Resource" path="res://data/items/sunleaf.tres" id="3_h6yul"]
+[ext_resource type="Resource" path="res://data/items/moonlit_draught.tres" id="4_oqkrh"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="5_xqq0p"]
+
+[sub_resource type="Resource" id="Resource_hpco7"]
+script = ExtResource("1_umnw8")
+item = ExtResource("2_x32q2")
+count = 2
+
+[sub_resource type="Resource" id="Resource_wvs4a"]
+script = ExtResource("1_umnw8")
+item = ExtResource("3_h6yul")
+
+[resource]
+script = ExtResource("5_xqq0p")
+id = &"brew_moonlit_draught"
+output = ExtResource("4_oqkrh")
+output_count = 2
+ingredients = Array[ExtResource("1_umnw8")]([SubResource("Resource_hpco7"), SubResource("Resource_wvs4a")])
+gold_cost = 6
+skill = &"alchemy"
+skill_level = 4
+xp = 50

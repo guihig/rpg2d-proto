@@ -5,10 +5,15 @@ extends Node2D
 ## `sleep_distance` unless fighting), so a big world costs only what's close.
 ## When all are dead the camp waits `respawn_time` seconds of game time before
 ## it can spawn again (and not while the player stands in it).
+## At night (WorldClock.is_night) camps field their enemies NIGHT_LEVELS higher
+## (more HP and damage, more XP), and `night_only` camps (wisps and shades)
+## come out only then and fade away at dawn unless they're fighting.
 
 enum Phase { ASLEEP, AWAKE, RESPAWNING }
 
 const CHECK_EVERY: float = 0.25
+## Levels added to a camp spawned at night (not to night-only camps).
+const NIGHT_LEVELS: int = 1
 
 ## One enemy scene per member.
 @export var members: Array[PackedScene] = []
@@ -18,6 +23,8 @@ const CHECK_EVERY: float = 0.25
 @export var respawn_time: float = 90.0
 @export var wake_distance: float = 360.0
 @export var sleep_distance: float = 520.0
+## Only out at night (spawns after dusk, leaves at dawn).
+@export var night_only: bool = false
 
 var phase: Phase = Phase.ASLEEP
 var _enemies: Array[Enemy] = []
@@ -42,13 +49,13 @@ func _physics_process(delta: float) -> void:
 	)
 	match phase:
 		Phase.ASLEEP:
-			if distance < wake_distance:
+			if distance < wake_distance and is_out():
 				spawn()
 		Phase.AWAKE:
 			if alive().is_empty():
 				phase = Phase.RESPAWNING
 				_timer = respawn_time
-			elif distance > sleep_distance and not _fighting():
+			elif (distance > sleep_distance or not is_out()) and not _fighting():
 				despawn()
 		Phase.RESPAWNING:
 			if _timer <= 0.0 and distance > spread * 4.0:
@@ -63,11 +70,22 @@ func alive() -> Array[Enemy]:
 	return _enemies
 
 
+## Whether the camp is out now (night-only camps sleep by day).
+func is_out() -> bool:
+	return not night_only or _night()
+
+
+## The level its enemies spawn at now.
+func spawn_level() -> int:
+	return level + (NIGHT_LEVELS if _night() and not night_only else 0)
+
+
 func spawn() -> void:
 	phase = Phase.AWAKE
+	var at_level: int = spawn_level()
 	for i: int in members.size():
 		var enemy: Enemy = members[i].instantiate() as Enemy
-		enemy.level = level
+		enemy.level = at_level
 		var angle: float = TAU * i / maxf(1.0, members.size()) + 0.6
 		enemy.position = Vector2.from_angle(angle) * (spread if members.size() > 1 else 0.0)
 		add_child(enemy)
@@ -80,6 +98,10 @@ func despawn() -> void:
 			enemy.queue_free()
 	_enemies.clear()
 	phase = Phase.ASLEEP
+
+
+func _night() -> bool:
+	return GameState.ensure_character().clock.is_night()
 
 
 func _fighting() -> bool:

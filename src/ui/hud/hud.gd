@@ -25,6 +25,7 @@ func _draw() -> void:
 		_draw_status(player)
 	_draw_bag()
 	if player != null:
+		_draw_clock(player.character.clock)
 		_draw_quests(player.character)
 	_draw_boss_bar()
 	draw_rect(Rect2(0, 256, SCREEN_W, 14), Color(0.05, 0.03, 0.08, 0.5))
@@ -124,6 +125,18 @@ func _draw_bag() -> void:
 		HORIZONTAL_ALIGNMENT_RIGHT,
 		60.0
 	)
+
+
+## The time of day left of the bag: a sun by day, a moon at night.
+func _draw_clock(clock: WorldClock) -> void:
+	var at: Vector2 = Vector2(SCREEN_W - 6 - SLOTS_SHOWN * SLOT - 42, 10)
+	draw_rect(Rect2(at - Vector2(6, 7), Vector2(41, 14)), Color(0.05, 0.03, 0.08, 0.6))
+	if clock.is_night():
+		draw_circle(at, 3.5, Color("dfe6ff"))
+		draw_circle(at + Vector2(1.5, -1.0), 3.0, Color(0.08, 0.05, 0.12))
+	else:
+		draw_circle(at, 3.0, Color("ffd23f").lerp(Color("e07b3c"), 1.0 - clock.daylight()))
+	UiTheme.draw_text(self, at + Vector2(6, 4), clock.hour_text(), UiTheme.TEXT_DIM)
 
 
 ## Active quests and their objectives, under the bag.

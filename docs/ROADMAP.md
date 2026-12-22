@@ -105,6 +105,11 @@ Follow-ups noticed during M2 (not blocking):
     Haven (Alchemy skill, 4 potion recipes, Superior Potion and Ember Elixir); recipes
     name their skill; CRAFT quest goal; 3 herbalist quests; Q drinks the best-fitting
     potion; "gather" bot mode
+  - [x] Phase 7: day and night on the world clock (20-minute days): a darker blue
+    night outdoors with the player's lantern, Haven's torches and glowing lava; camps
+    one level higher at night; 8 night-only wisp/shade camps; Moonpetals (night-only
+    herb, Gathering 2) and the Moonlit Draught; Wren's 4th quest; HUD clock; "night" and
+    "dusk" bot flags
 - [ ] Art follow-ups: pixel font
 
 ## Milestone 4+

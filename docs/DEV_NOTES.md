@@ -174,6 +174,14 @@ weak spots, and ideas not yet done. Update it when you finish a feature (alongsi
     potions, a CRAFT quest goal (`QuestLog.record_craft`), Q drinks the best-fitting
     potion (`Inventory.best_heal_slot`). `RecipeData.skill` replaced the old
     `RecipeData.SKILL` constant, so one `CraftScreen` serves both stations.
+26. **Open world phase 7: day and night** (2026-12-22): the user picked it from four
+    candidates (day/night, a "living world" with patrols and a minimap, class skills on
+    1–3, Alchemy depth). The existing `WorldClock` (20-minute days) now drives the outdoor
+    light (`DayNight`), the lantern and torches, camps (+1 level at night, 8 night-only
+    wisp/shade camps listed last in CAMPS), moonpetals (night-only herb) and a HUD clock.
+    While placing things, the build learned to warn about camps on rock: the meadow's
+    cave-spider camp at (30, 44) had sat on top of the south cliff since phase 1 (its
+    spiders spawned in the rock); it moved to (30, 40).
 
 ## Design decisions and why
 - **Crafting** (`tools/content/craft_content.gd`):
@@ -209,6 +217,16 @@ weak spots, and ideas not yet done. Update it when you finish a feature (alongsi
   floor had a pebble in every tile and showed a grid); the old grey stone slab tile read as
   random blocks where dungeons scatter it, so it became warm cobblestones.
 
+- **Day and night** (`WorldClock`, `DayNight`):
+  - Night is a cool blue dusk (zone tint × `NIGHT_SKY`), not cave-dark: enemies must stay
+    readable outside the lantern. It's 20:00–05:00, about 7.5 of each 20 minutes.
+  - Night is optional risk for reward: camps a level higher (+20% HP, +10% attack, +25%
+    XP), extra night camps, and a herb you can only get then. Nothing is locked behind
+    night except moonpetals (one potion tier that has a day-time neighbor anyway).
+  - `set_hour()` moves inside the current day (06:00 to 06:00), so bots and tests can
+    jump to night without touching raid lockouts. There's no sleeping or waiting yet.
+  - Night camps are listed after all day camps so `Camp1..N` names in tests stay put.
+
 ## Balance measured with the bots
 The bots aren't players: they don't dodge bullets well, and they don't aim the mouse. Use
 the numbers to compare classes and catch regressions, not as absolute difficulty.
@@ -230,6 +248,13 @@ the numbers to compare classes and catch regressions, not as absolute difficulty
   quarter below pure hunting). One meadow run's sunleaf (~21) brews 14 health potions
   for 14 gold (Brannoc sells them at 15 g each). Reproduce:
   `autoplay.gd -- 150 <class> <zone> gather` and compare `harvests`, `xp_min`.
+- **Day vs night (phase 7, 150 s hunts, ranger/warrior/mage, same seed):** night XP/min
+  meadow 41–49 → 62–70, wood 90–98 → 102–147, mire 122–163 → 173–245, ridge 190–279 →
+  186–513 (about +40–50%: camps a level higher plus the night camps). Hits taken go up
+  10–50%; deaths stay rare (2 of 12 night runs died, ridge ranger twice and ridge warrior
+  once; by day the mire and ridge warriors died once each). The warrior gains least
+  (wood +13%, ridge none, 57 hits). Reproduce: `autoplay.gd -- 150 <class> <zone>
+  [night]`.
 - **Raid (8× HP Warden, level 9; bot with a rare weapon, Wisp Echo, 5 potions):** every
   class wins at level 8 and 9 in 34–70 s; with 1 potion about half die once.
 
@@ -255,6 +280,8 @@ the numbers to compare classes and catch regressions, not as absolute difficulty
 - Druid and smith prebaked looks are a bit uniformly brown.
 - Open world: wandering enemies/patrols; enemy level shown on the enemy; a minimap; the
   plateau edge could read more clearly from the sides.
+- Day/night follow-ups: a bed or campfire to wait until dawn/dusk; show enemy levels so
+  the night's +1 is visible; fireflies or stars; night-only drops or quests beyond Wren's.
 
 ## Parked on purpose
 - **Hardcore mode** (delete the save on death): taken off the roadmap for now (user

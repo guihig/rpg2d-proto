@@ -298,6 +298,13 @@ const LIGHTS: Array[Array] = [
 	[Vector2i(128, -6), 64, Color(0.5, 1.0, 0.8)],
 	[Vector2i(106, -41), 80, Color(1.0, 0.7, 0.4)],
 	[Vector2i(120, -83), 72, Color(1.0, 0.45, 0.3)],
+	# Haven's wall torches (haven_painter.gd TORCH_COLUMNS), lit at night.
+	[Vector2i(3, 1), 56, Color(1.0, 0.72, 0.4)],
+	[Vector2i(7, 1), 56, Color(1.0, 0.72, 0.4)],
+	[Vector2i(12, 1), 56, Color(1.0, 0.72, 0.4)],
+	[Vector2i(18, 1), 56, Color(1.0, 0.72, 0.4)],
+	[Vector2i(23, 1), 56, Color(1.0, 0.72, 0.4)],
+	[Vector2i(27, 1), 56, Color(1.0, 0.72, 0.4)],
 ]
 
 ## Gathering nodes (GatherNode): [cell, kind] where kind is a
@@ -324,6 +331,15 @@ const GATHER: Array[Array] = [
 	[Vector2i(-28, -70), &"glowcap"],
 	[Vector2i(44, -50), &"glowcap"],
 	[Vector2i(-6, -90), &"glowcap"],
+	# Moonpetals (open only at night): the meadow and around the Moonpool.
+	[Vector2i(-20, 30), &"moonpetal"],
+	[Vector2i(12, 30), &"moonpetal"],
+	[Vector2i(44, 4), &"moonpetal"],
+	[Vector2i(-8, -20), &"moonpetal"],
+	[Vector2i(28, -61), &"moonpetal"],
+	[Vector2i(42, -55), &"moonpetal"],
+	[Vector2i(28, -52), &"moonpetal"],
+	[Vector2i(38, -52), &"moonpetal"],
 	# Mirefen: bogbloom.
 	[Vector2i(72, 12), &"bogbloom"],
 	[Vector2i(88, 32), &"bogbloom"],
@@ -354,7 +370,7 @@ const CAMPS: Array[Dictionary] = [
 	{"cell": Vector2i(24, 40), "members": [&"thornback_boar", &"thornback_boar"], "level": 2},
 	{"cell": Vector2i(48, 18), "members": [&"thornback_boar", &"thornback_boar"], "level": 2},
 	{
-		"cell": Vector2i(30, 44),
+		"cell": Vector2i(30, 40),
 		"members": [&"cave_spider", &"cave_spider", &"cave_spider"],
 		"level": 3
 	},
@@ -444,6 +460,31 @@ const CAMPS: Array[Dictionary] = [
 		"cell": Vector2i(80, -88),
 		"members": [&"hollow_shade", &"cinder_imp", &"cinder_imp"],
 		"level": 9
+	},
+	# Night-only camps ("night": out from dusk to dawn): wisps and shades.
+	# Listed last so the day camps keep their node names (Camp1..).
+	{"cell": Vector2i(-10, 28), "members": [&"wisp", &"wisp"], "level": 2, "night": true},
+	{"cell": Vector2i(46, -4), "members": [&"wisp", &"wisp"], "level": 3, "night": true},
+	{"cell": Vector2i(12, -50), "members": [&"hollow_shade", &"wisp"], "level": 4, "night": true},
+	{
+		"cell": Vector2i(36, -84),
+		"members": [&"hollow_shade", &"hollow_shade"],
+		"level": 5,
+		"night": true
+	},
+	{
+		"cell": Vector2i(86, -10),
+		"members": [&"marsh_shade", &"marsh_shade", &"wisp"],
+		"level": 6,
+		"night": true
+	},
+	{"cell": Vector2i(124, 30), "members": [&"marsh_shade", &"wisp"], "level": 7, "night": true},
+	{"cell": Vector2i(116, -50), "members": [&"hollow_shade", &"wisp"], "level": 8, "night": true},
+	{
+		"cell": Vector2i(94, -82),
+		"members": [&"hollow_shade", &"hollow_shade"],
+		"level": 9,
+		"night": true
 	},
 ]
 const ENEMY_SCENES: Dictionary[StringName, String] = {

@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="1_i6ndy"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_ixcui"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vtatv"]
+atlas = ExtResource("1_i6ndy")
+region = Rect2(176, 496, 16, 16)
+
+[resource]
+script = ExtResource("2_ixcui")
+id = &"moonlit_draught"
+display_name = "Moonlit Draught"
+icon = SubResource("AtlasTexture_vtatv")
+rarity = 2
+stack_size = 10
+value = 24
+description = "Restores 45 HP."
+heal_amount = 45

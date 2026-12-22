@@ -250,10 +250,55 @@ func test_wren_and_her_cauldron_are_in_haven() -> void:
 	await _load_world()
 	var wren: Npc = world.get_node(^"World/Herbalist")
 	assert_eq(world.zone_at(wren.global_position).id, &"haven")
-	assert_eq(QuestDB.quests_for(wren.display_name).size(), 3, "Wren has three quests")
+	assert_eq(QuestDB.quests_for(wren.display_name).size(), 4, "Wren has four quests")
 	var cauldron: Npc = world.get_node(^"World/Cauldron")
 	cauldron.interacted.emit(cauldron)
 	var screen: CraftScreen = world.get_node(^"CraftScreen")
 	assert_true(screen.is_open())
 	assert_eq(screen.book.skill, &"alchemy")
 	screen.close()
+
+
+func test_night_darkens_the_world_and_lights_the_lantern() -> void:
+	GameState.character.clock.set_hour(12.0)
+	await _load_world()
+	var day: Color = world.light_color()
+	var lantern: PointLight2D = world.player.get_node(^"Lantern")
+	assert_false(lantern.visible, "no lantern at noon")
+	GameState.character.clock.set_hour(23.0)
+	await wait_physics_frames(3)
+	assert_true(world.is_night())
+	assert_lt(world.light_color().get_luminance(), day.get_luminance() * 0.6, "darker")
+	assert_true(lantern.visible, "the lantern is lit")
+	var torches: int = 0
+	for node: Node in get_tree().get_nodes_in_group(FlickerLight.GROUP):
+		if world.zone_at((node as Node2D).global_position).id == &"haven":
+			torches += 1
+			assert_eq((node as FlickerLight).dim, 1.0, "torches burn bright at night")
+	assert_gte(torches, 6, "Haven's wall torches give light")
+
+
+func test_moonpetals_bloom_at_night_and_night_camps_wake() -> void:
+	GameState.character.clock.set_hour(12.0)
+	GameState.character.add_skill_xp(GatherData.SKILL, XpCurve.skill_xp_for_level(2))
+	await _load_world()
+	var petal: GatherNode = null
+	var night_camps: Array[Camp] = []
+	for node: Node in world.get_node(^"World").get_children():
+		if node is GatherNode and (node as GatherNode).data.id == &"moonpetal" and petal == null:
+			petal = node
+		if node is Camp and (node as Camp).night_only:
+			night_camps.append(node)
+	assert_gte(night_camps.size(), 8, "two night camps per zone")
+	assert_not_null(petal)
+	assert_false(petal.can_pick(), "closed by day")
+	assert_eq(petal.harvest(GameState.character), 0)
+	GameState.character.clock.set_hour(22.0)
+	await wait_process_frames(2)
+	assert_true(petal.can_pick(), "open at night")
+	assert_gt(petal.harvest(GameState.character), 0)
+	assert_gt(GameState.character.inventory.count_of(&"moonpetal"), 0)
+	var camp: Camp = night_camps[0]
+	world.player.global_position = camp.global_position + Vector2(0, 150)
+	await wait_physics_frames(20)
+	assert_eq(camp.alive().size(), camp.members.size(), "the wisps are out")

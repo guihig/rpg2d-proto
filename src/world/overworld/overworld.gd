@@ -2,14 +2,16 @@ class_name Overworld
 extends Level
 ## The open world (docs/OPEN_WORLD.md): one seamless map with Haven inside it,
 ## built by tools/build_world.gd. Wires Haven's merchant, stash, forge and
-## Wren's cauldron, shows zone banners, tints the light per zone, remembers
-## where the player stands (saved, for Continue) and picks the waystone to wake
-## at after a death.
+## Wren's cauldron, shows zone banners, tints the light per zone and by the
+## time of day (DayNight), remembers where the player stands (saved, for
+## Continue) and picks the waystone to wake at after a death.
 
 ## Spawn point name meaning "the saved position" (Continue).
 const SAVED_SPAWN: StringName = &"Saved"
 ## How fast the outdoor light blends to a new zone's tint (per second).
 const TINT_SPEED: float = 1.2
+const NIGHT_TEXT: String = "Night falls · enemies grow bolder"
+const DAWN_TEXT: String = "Day breaks"
 
 @export var merchant_shop: ShopData
 @export var forge_recipes: RecipeBook
@@ -21,6 +23,7 @@ var zone: ZoneData
 var _banner: ZoneBanner
 var _tint: CanvasModulate
 var _fog: ZoneFog
+var _day_night: DayNight
 
 @onready var _merchant: Npc = $World/Merchant
 @onready var _stash_chest: Npc = $World/StashChest
@@ -46,6 +49,10 @@ func _ready() -> void:
 	_fog = ZoneFog.new()
 	_fog.name = "ZoneFog"
 	add_child(_fog)
+	_day_night = DayNight.new()
+	_day_night.name = "DayNight"
+	add_child(_day_night)
+	_day_night.night_changed.connect(_on_night_changed)
 	_merchant.interacted.connect(func(_npc: Npc) -> void: _shop_screen.open_shop(merchant_shop))
 	_stash_chest.interacted.connect(func(_npc: Npc) -> void: _stash_screen.open())
 	_forge.interacted.connect(func(_npc: Npc) -> void: _craft_screen.open_book(forge_recipes))
@@ -55,14 +62,14 @@ func _ready() -> void:
 		player.health.heal(player.health.max_health)
 	_update_zone()
 	if zone != null:
-		_tint.color = zone.tint
+		_tint.color = light_color()
 		_fog.target = zone.fog
 		_fog.settle()
 
 
 func _physics_process(delta: float) -> void:
 	if zone != null:
-		_tint.color = _tint.color.lerp(zone.tint, minf(1.0, delta * TINT_SPEED))
+		_tint.color = _tint.color.lerp(light_color(), minf(1.0, delta * TINT_SPEED))
 		_fog.target = zone.fog
 	var view: Vector2 = get_viewport().get_visible_rect().size
 	_fog.follow(player.camera.get_screen_center_position() - view / 2.0, delta)
@@ -72,6 +79,16 @@ func _physics_process(delta: float) -> void:
 	character.world_position = player.global_position
 	character.has_world_position = true
 	_update_zone()
+
+
+## The outdoor light to blend to: the zone's tint under the sky's color.
+func light_color() -> Color:
+	var tint: Color = Color.WHITE if zone == null else zone.tint
+	return tint * _day_night.sky()
+
+
+func is_night() -> bool:
+	return _day_night.night
 
 
 ## The cell (map coordinates) under a world position.
@@ -96,6 +113,10 @@ func respawn_point(at: Vector2) -> StringName:
 		):
 			best = stone
 	return super.respawn_point(at) if best == null else Waystone.marker_for(best.id)
+
+
+func _on_night_changed(night: bool) -> void:
+	_banner.show_text(NIGHT_TEXT if night else DAWN_TEXT)
 
 
 func _update_zone() -> void:

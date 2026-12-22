@@ -10,6 +10,9 @@ extends RefCounted
 ## Gathering to 3, and the same Sunleaf brewed as health potions takes Alchemy
 ## to 3. Each potion tier needs the next zone's herb, so brewing keeps pace
 ## with the zones. Brewing is cheaper than buying but costs the walk.
+## Moonpetals (phase 7) open only at night, in the meadow and around the
+## Moonpool: Gathering 2, more XP than sunleaf, and they make the Moonlit
+## Draught (45 HP, Alchemy 4), between the greater and superior potions.
 
 ## [id, name, icon (atlas cell), rarity, value, description]
 const HERBS: Array[Array] = [
@@ -17,15 +20,19 @@ const HERBS: Array[Array] = [
 	[&"glowcap", "Glowcap", Vector2i(5, 31), 0, 4, "A mushroom from Whisperwood that glows."],
 	[&"bogbloom", "Bogbloom", Vector2i(6, 31), 1, 7, "A violet marsh flower, bitter and strong."],
 	[&"emberroot", "Emberroot", Vector2i(7, 31), 1, 10, "A root from the ash. Still warm."],
+	[&"moonpetal", "Moonpetal", Vector2i(10, 31), 1, 8, "A pale flower that opens only at night."],
 ]
 ## [id, name, icon, rarity, value, heal]
 const POTIONS: Array[Array] = [
 	[&"superior_potion", "Superior Potion", Vector2i(8, 31), 2, 30, 55],
 	[&"ember_elixir", "Ember Elixir", Vector2i(9, 31), 3, 60, 90],
+	[&"moonlit_draught", "Moonlit Draught", Vector2i(11, 31), 2, 24, 45],
 ]
 ## Spent looks (atlas cells): a picked herb patch, a mined-out vein.
 const PICKED: Vector2i = Vector2i(11, 30)
 const SPENT_VEIN: Vector2i = Vector2i(9, 30)
+## Night-only nodes and their closed look by day.
+const CLOSED: Dictionary[StringName, Vector2i] = {&"moonpetal": Vector2i(13, 30)}
 ## [id, name, verb, item, gathering level, xp, node cell, respawn s]
 const NODES: Array[Array] = [
 	[&"sunleaf", "Sunleaf", "Pick", &"sunleaf", 1, 12, Vector2i(4, 30), 120.0],
@@ -33,11 +40,13 @@ const NODES: Array[Array] = [
 	[&"bogbloom", "Bogbloom", "Pick", &"bogbloom", 5, 35, Vector2i(6, 30), 120.0],
 	[&"emberroot", "Emberroot", "Dig up", &"emberroot", 7, 50, Vector2i(7, 30), 120.0],
 	[&"iron_vein", "Iron Vein", "Mine", &"iron_ore", 1, 15, Vector2i(8, 30), 180.0],
+	[&"moonpetal", "Moonpetal", "Pick", &"moonpetal", 2, 24, Vector2i(12, 30), 120.0],
 ]
 ## [output, count, alchemy level, gold, xp, {herb: count}]
 const RECIPES: Array[Array] = [
 	[&"health_potion", 2, 1, 2, 25, {&"sunleaf": 3}],
 	[&"greater_potion", 2, 3, 5, 40, {&"glowcap": 2, &"sunleaf": 2}],
+	[&"moonlit_draught", 2, 4, 6, 50, {&"moonpetal": 2, &"sunleaf": 1}],
 	[&"superior_potion", 2, 5, 10, 60, {&"bogbloom": 2, &"glowcap": 1}],
 	[&"ember_elixir", 1, 7, 20, 90, {&"emberroot": 2, &"bogbloom": 1}],
 ]
@@ -77,6 +86,9 @@ func build_rest(items: Dictionary[StringName, ItemData]) -> void:
 		node.region = _region(def[6])
 		node.spent_region = _region(SPENT_VEIN if node.id == &"iron_vein" else PICKED)
 		node.respawn_time = def[7]
+		if CLOSED.has(node.id):
+			node.night_only = true
+			node.closed_region = _region(CLOSED[node.id])
 		_builder.call(&"_save", node, "res://data/gathering/%s.tres" % node.id)
 	var book: RecipeBook = RecipeBook.new()
 	book.id = &"haven_cauldron"
@@ -145,6 +157,22 @@ func _build_quests(items: Dictionary[StringName, ItemData]) -> void:
 	glow.reward_xp = 80
 	glow.reward_items = [items[&"superior_potion"]]
 	_builder.call(&"_save", glow, "res://data/quests/herb_3_glowcaps.tres")
+
+	var moon: QuestData = _quest(&"herb_4_moonpetals", "Petals by Moonlight")
+	moon.requires = [&"herb_3_glowcaps"]
+	moon.objectives = [_objective(QuestObjective.Kind.COLLECT, &"moonpetal", 4, "Moonpetals")]
+	moon.offer_lines = [
+		"Have you been out after dark? The meadow grows a flower that sleeps all day.",
+		"Moonpetals. They open when night falls and glow pale blue. Bring me four.",
+	]
+	moon.reminder_lines = [
+		"Four moonpetals. Wait for night; look in the meadow and by the Moonpool.",
+	]
+	moon.complete_lines = ["Still cool to the touch. Two parts petal, one sunleaf: try it."]
+	moon.reward_gold = 45
+	moon.reward_xp = 70
+	moon.reward_items = [items[&"moonlit_draught"]]
+	_builder.call(&"_save", moon, "res://data/quests/herb_4_moonpetals.tres")
 
 
 func _new_item(def: Array) -> ItemData:

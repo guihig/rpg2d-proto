@@ -89,7 +89,7 @@ by `tools/build_test_room.gd`. After changing tiles, rebuild the maps that use t
 (`build_world`, `build_dungeons`); after moving an item icon, edit its coords in
 `tools/build_content.gd` / `tools/content/*.gd` and run `build_content`.
 
-## Lighting (caves only; the town is daylight)
+## Lighting (caves, and the open world at night)
 - `CaveLighting` (a `CanvasModulate`, `src/world/lighting/`) darkens each generated dungeon
   map to `DARK` and hangs a small warm lantern (radius 96) on the player. The HUD is on a
   CanvasLayer, so it is never darkened.
@@ -110,6 +110,13 @@ by `tools/build_test_room.gd`. After changing tiles, rebuild the maps that use t
   (`CaveLighting.unshaded`): projectiles, damage/float text, interaction prompts, pickups,
   boss telegraphs (the boss's body stays lit normally). The darkness was lightened once
   after spiders and bats nearly vanished in dark corners; keep enemies visible.
+- **Night outdoors** (`DayNight`, open world phase 7): the Overworld's light is the zone
+  tint times the sky (`DayNight.sky_at`: white by day, `NIGHT_SKY` (0.36, 0.40, 0.66) at
+  the darkest hour), so night is a cool blue dusk, not a cave. The player's lantern
+  (radius 112 outdoors) fades in as daylight goes. Every `FlickerLight` (campfires, the
+  Sunken Shrine, Haven's six wall torches, wisps) burns at 45% by day and full at night
+  (`FlickerLight.dim`). Ridge lava is unshaded, so it glows through the night. Moonpetals
+  carry a small pale-blue light while open.
 
 ## Slot map (col, row)
 Slots kept the roles of the old placeholder atlas, so maps and scenes didn't move.
@@ -134,8 +141,8 @@ Slots kept the roles of the old placeholder atlas, so maps and scenes didn't mov
 | row 24 | water terrain (art_outdoor.gd) · row 25 grassy plateau (outdoor cliffs, art_terrain.gd) |
 | rows 26–28 | outdoor: trees 2×3 at (0,26) (2,26) (4,26), bush (6,26), rock (8,26), stump (9,26), fence (10,26), post (11,26), cave mouth 2×2 (12,26), flowers (6–7,27), tall grass (8,27), signpost (9,27), crops (6–7,28); invisible blockers (15,26) full and (15,27) trunk |
 | row 29 | Whisperwood (`assets/_source/art/forest.txt` + shapes): dark oak 2×3 (0,29), dead tree 2×3 (2,29), mushrooms (4,29), ferns (5,29), log (6,29), campfire 4 frames (7–10,29); Barkling 2 frames (14–15,16) |
-| row 30 | gathering (`assets/_source/art/gathering.txt`): Sunleaf (4,30), Glowcap (5,30), Bogbloom (6,30), Emberroot (7,30), iron vein (8,30), spent vein (9,30), Wren's cauldron (10,30), picked stub (11,30) |
-| row 31 | herb icons: Sunleaf (4,31), Glowcap (5,31), Bogbloom (6,31), Emberroot (7,31); Superior Potion (8,31), Ember Elixir (9,31) |
+| row 30 | gathering (`assets/_source/art/gathering.txt`): Sunleaf (4,30), Glowcap (5,30), Bogbloom (6,30), Emberroot (7,30), iron vein (8,30), spent vein (9,30), Wren's cauldron (10,30), picked stub (11,30), moonpetal open (12,30) and closed by day (13,30) |
+| row 31 | herb icons: Sunleaf (4,31), Glowcap (5,31), Bogbloom (6,31), Emberroot (7,31); Superior Potion (8,31), Ember Elixir (9,31), Moonpetal (10,31), Moonlit Draught (11,31) |
 | row 32 | Mirefen (`assets/_source/art/mire.txt`): reeds (2,32), cattails (3,32), lily pads (4,32), Bog Lurker 2 frames (5–6,32), Marsh Shade 2 frames (7–8,32) |
 | rows 33–35 | willow 2×3 at (0,33) (shapes, art_outdoor.gd) |
 | row 36 / 37 | marsh moss terrain (art_terrain.gd) / bog water terrain (art_outdoor.gd), one variant each |
