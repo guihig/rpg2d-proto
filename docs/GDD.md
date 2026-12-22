@@ -53,7 +53,9 @@ Each class has a basic attack, a charged attack, 3 active skills, 1 Echo slot an
   zones; each zone's herb needs a level) and Alchemy (potions at Wren's cauldron).
 - Day and night (20-minute days on the world clock): night outdoors is darker (a lantern
   lights the way), camps fight a level higher for more XP, wisps and shades come out, and
-  moonpetals open. Risk for reward; nothing forces you out at night.
+  moonpetals open. Risk for reward; nothing forces you out at night. Campfires (Haven and
+  the outposts) let you rest until dawn or nightfall.
+- Enemies show their level, colored by how it compares to yours (WoW-style con colors).
 - Talents: one point per character level.
 
 ## Scope

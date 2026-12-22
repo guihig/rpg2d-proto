@@ -1,0 +1,88 @@
+class_name RestSpot
+extends Node2D
+## A campfire to rest at (open world phase 8): in Haven and at the outposts.
+## Resting skips the world clock to dawn (at night) or to nightfall (by day),
+## heals you, regrows picked herbs and veins and lets emptied camps come back.
+## The screen fades to black meanwhile (the game is paused).
+
+## The hours a rest wakes you at.
+const DAWN: float = 6.0
+const NIGHTFALL: float = 20.0
+const FADE: float = 0.5
+
+var _interactable: Interactable
+var _resting: bool = false
+
+
+## The hour a rest started now would end at.
+static func wake_hour(night: bool) -> float:
+	return DAWN if night else NIGHTFALL
+
+
+func _ready() -> void:
+	add_to_group(&"rest_spots")
+	_interactable = Interactable.new()
+	_interactable.title = "Campfire"
+	_interactable.radius = 28.0
+	_interactable.prompt_offset = Vector2(0, -20)
+	_interactable.interacted.connect(func(_player: Node2D) -> void: rest())
+	add_child(_interactable)
+	_update_prompt()
+
+
+func _process(_delta: float) -> void:
+	_update_prompt()
+
+
+func is_resting() -> bool:
+	return _resting
+
+
+## Rests here: fades out, moves the clock on, heals, fades back in.
+func rest() -> void:
+	if _resting:
+		return
+	_resting = true
+	var layer: CanvasLayer = CanvasLayer.new()
+	layer.layer = 20
+	layer.process_mode = Node.PROCESS_MODE_ALWAYS
+	var black: ColorRect = ColorRect.new()
+	black.color = Color(0, 0, 0, 0)
+	black.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	black.set_anchors_preset(Control.PRESET_FULL_RECT)
+	layer.add_child(black)
+	add_child(layer)
+	get_tree().paused = true
+	var tween: Tween = layer.create_tween()
+	tween.tween_property(black, ^"color:a", 1.0, FADE)
+	tween.tween_callback(pass_time)
+	tween.tween_interval(FADE)
+	tween.tween_property(black, ^"color:a", 0.0, FADE)
+	tween.tween_callback(
+		func() -> void:
+			get_tree().paused = false
+			layer.queue_free()
+			_resting = false
+	)
+
+
+## The rest itself (no fade): clock, healing, regrowth, camps.
+func pass_time() -> void:
+	var clock: WorldClock = GameState.ensure_character().clock
+	var night: bool = clock.is_night()
+	clock.skip_to(wake_hour(night))
+	var player: Player = get_tree().get_first_node_in_group(Player.GROUP) as Player
+	if player != null:
+		player.health.heal(player.health.max_health)
+	get_tree().call_group(&"gather_nodes", &"regrow_now")
+	get_tree().call_group(&"camps", &"rested")
+	var text: String = "You rest until dawn" if night else "You rest until nightfall"
+	Fx.float_text(get_parent(), global_position + Vector2(0, -28), text, Color("ffcd75"))
+
+
+func _update_prompt() -> void:
+	var night: bool = GameState.ensure_character().clock.is_night()
+	var prompt: String = "Rest until dawn" if night else "Rest until night"
+	if _interactable.prompt != prompt:
+		_interactable.prompt = prompt
+		_interactable.queue_redraw()

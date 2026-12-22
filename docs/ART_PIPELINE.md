@@ -107,7 +107,8 @@ by `tools/build_test_room.gd`. After changing tiles, rebuild the maps that use t
 - Light textures are **banded** (5 hard rings, `CaveLighting.light_texture`) so light reads
   as pixel art, not a smooth blur.
 - **Readability rule:** anything that can hurt you or that you must read is unshaded
-  (`CaveLighting.unshaded`): projectiles, damage/float text, interaction prompts, pickups,
+  (`CaveLighting.unshaded`): projectiles, damage/float text, interaction prompts, enemy level
+  tags, pickups,
   boss telegraphs (the boss's body stays lit normally). The darkness was lightened once
   after spiders and bats nearly vanished in dark corners; keep enemies visible.
 - **Night outdoors** (`DayNight`, open world phase 7): the Overworld's light is the zone

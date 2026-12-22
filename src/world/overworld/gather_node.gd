@@ -80,6 +80,12 @@ func can_pick() -> bool:
 	return is_ready() and _open
 
 
+## Grows back at once (time passed while you rested).
+func regrow_now() -> void:
+	regrow_left = 0.0
+	_show_state()
+
+
 func _process(delta: float) -> void:
 	if regrow_left > 0.0:
 		regrow_left -= delta

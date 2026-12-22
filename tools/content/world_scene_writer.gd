@@ -42,6 +42,13 @@ func write(layout: Object, map_origin: Vector2i) -> Error:
 		_light(i, layout.LIGHTS[i])
 	for i: int in layout.GATHER.size():
 		_gather(i, layout.GATHER[i])
+	for i: int in layout.RESTS.size():
+		var lines: PackedStringArray = [
+			'[node name="Rest%d" type="Node2D" parent="World"]' % (i + 1),
+			"position = %s" % _v(_center(Vector2(layout.RESTS[i]))),
+			'script = ExtResource("rest")\n',
+		]
+		_nodes.append("\n".join(lines))
 	_subs.append(
 		(
 			'[sub_resource type="AtlasTexture" id="cave_tex"]\natlas = ExtResource("sheet")\n'
@@ -72,6 +79,7 @@ func _ext_resources(layout: Object) -> void:
 		["Script", "res://src/world/overworld/waystone.gd", "waystone"],
 		["Script", "res://src/world/overworld/landmark.gd", "landmark"],
 		["Script", "res://src/world/overworld/gather_node.gd", "gather"],
+		["Script", "res://src/world/overworld/rest_spot.gd", "rest"],
 		["Script", "res://src/world/lighting/flicker_light.gd", "light"],
 		["PackedScene", MAP_PATH, "map"],
 		["PackedScene", "res://src/entities/player/player.tscn", "player"],
@@ -162,6 +170,12 @@ func _camp(index: int, camp: Dictionary) -> void:
 	]
 	if camp.get("night", false):
 		lines.append("night_only = true")
+	if camp.has("route"):
+		var points: PackedStringArray = []
+		for cell: Vector2i in camp.route:
+			var at: Vector2 = _center(Vector2(cell))
+			points.append("%s, %s" % [at.x, at.y])
+		lines.append("route = PackedVector2Array(%s)" % ", ".join(points))
 	_nodes.append("\n".join(lines) + "\n")
 
 

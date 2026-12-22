@@ -100,6 +100,17 @@ JSON `{version, saved_at, hardcore, character: {class_id, level, xp, skills, equ
   `night_changed` (the zone banner then says so). Camps (`spawn_level()`: +1 at night;
   `night_only` camps sleep by day and leave at dawn), moonpetals and the HUD clock read the
   clock themselves. Dungeons ignore the time of day.
+- **Living world** (phase 8): a `Camp` with a `route` is a patrol. Its leader point
+  (`center()`) walks the route back and forth at `PATROL_PACE` while nobody fights, waiting
+  up to `PATROL_WAIT` s for members more than `PATROL_SLACK` px from their spot; members
+  get `Enemy.wander_target`/`wandering` and the `Idle` state walks them there at half
+  speed. `EnemyLevelTag` (added by `Enemy._ready`, not on bosses) draws the level in
+  `EnemyScaling.tag_color` (red 3+ above you, orange 1–2, yellow, green while XP
+  shrinks, grey 5+ below). `Minimap` (a CanvasLayer the Overworld adds; hidden while
+  paused) draws the world map picture at 2 px per cell around you with dots from the
+  groups `gather_nodes`, `rest_spots`, `waystones` and `enemies`. `RestSpot` pauses,
+  fades out, `WorldClock.skip_to(dawn or 20:00)`, heals, and calls `regrow_now()` /
+  `rested()` on the `gather_nodes` and `camps` groups.
 - **Quests and flags:** `QuestData` / `QuestLog` (`Character.quests`). `Character.flags`
   gates doors (`TravelGate.required_flag`), and where
   Continue starts (`GameState.start_scene()`).

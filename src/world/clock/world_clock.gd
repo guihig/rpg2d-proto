@@ -61,6 +61,12 @@ func is_night() -> bool:
 	return daylight() < NIGHT_BELOW
 
 
+## Moves the clock forward to the next `at` o'clock (resting; this can cross
+## into the next day, which resets raid lockouts).
+func skip_to(at: float) -> void:
+	time += fposmod(at - hour(), 24.0) / 24.0 * DAY_LENGTH
+
+
 ## Moves the clock to `at` o'clock within the current day (the day still
 ## starts at START_HOUR, so raid lockouts don't change). For bots and tests.
 func set_hour(at: float) -> void:

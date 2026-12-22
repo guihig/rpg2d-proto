@@ -182,6 +182,12 @@ weak spots, and ideas not yet done. Update it when you finish a feature (alongsi
     While placing things, the build learned to warn about camps on rock: the meadow's
     cave-spider camp at (30, 44) had sat on top of the south cliff since phase 1 (its
     spiders spawned in the rock); it moved to (30, 40).
+27. **Open world phase 8: a living world** (2026-12-22): picked from four candidates
+    (living world, class skills, Alchemy depth, faster travel). Level tags on enemies,
+    6 road patrols (`Camp.route`), a corner minimap, and rest spots at the four
+    campfires (Haven got one by its south benches). Recording note: several `xvfb-run -a`
+    recordings started at the same moment can share a display and kill each other ("X
+    connection broken"); record one at a time or give each its own `-n`.
 
 ## Design decisions and why
 - **Crafting** (`tools/content/craft_content.gd`):
@@ -226,6 +232,15 @@ weak spots, and ideas not yet done. Update it when you finish a feature (alongsi
   - `set_hour()` moves inside the current day (06:00 to 06:00), so bots and tests can
     jump to night without touching raid lockouts. There's no sleeping or waiting yet.
   - Night camps are listed after all day camps so `Camp1..N` names in tests stay put.
+- **Living world:**
+  - Level tag colors follow the XP rules, not raw danger: yellow means full XP, green
+    means less XP, grey means almost none. Red/orange warn about stronger enemies.
+  - Patrols walk on the roads only (roads are clear of trees), slowly (22 px/s leader,
+    members at half speed) so you can see them coming. They stop while fighting; after a
+    leash the members walk back to their spots.
+  - Resting crosses 06:00 when you rest at night, which starts a new day and resets raid
+    lockouts. Accepted: you can rest to dawn only from 20:00, so a lockout lasts at
+    least ~12 minutes of play instead of 20. Revisit if raids get farmed that way.
 
 ## Balance measured with the bots
 The bots aren't players: they don't dodge bullets well, and they don't aim the mouse. Use
@@ -255,6 +270,11 @@ the numbers to compare classes and catch regressions, not as absolute difficulty
   once; by day the mire and ridge warriors died once each). The warrior gains least
   (wood +13%, ridge none, 57 hits). Reproduce: `autoplay.gd -- 150 <class> <zone>
   [night]`.
+- **With patrols (phase 8, day, 150 s, ranger/warrior/mage):** XP/min meadow 45–54 (was
+  41–49), wood 93–122 (90–98), mire 125–208 (122–163), ridge 202–355 (190–279): about
+  +10–25% from the 6 patrols (more enemies, and the bot walks to where a patrol is). 0–1
+  deaths per run; the warrior still trails (mire 125, ridge 202). The hub bot rests at
+  Haven's fire (to nightfall), then clears the Burrows as before (14 kills, 0 deaths).
 - **Raid (8× HP Warden, level 9; bot with a rare weapon, Wisp Echo, 5 potions):** every
   class wins at level 8 and 9 in 34–70 s; with 1 potion about half die once.
 
@@ -280,8 +300,9 @@ the numbers to compare classes and catch regressions, not as absolute difficulty
 - Druid and smith prebaked looks are a bit uniformly brown.
 - Open world: wandering enemies/patrols; enemy level shown on the enemy; a minimap; the
   plateau edge could read more clearly from the sides.
-- Day/night follow-ups: a bed or campfire to wait until dawn/dusk; show enemy levels so
-  the night's +1 is visible; fireflies or stars; night-only drops or quests beyond Wren's.
+- Day/night follow-ups: fireflies or stars; night-only drops or quests beyond Wren's.
+- Living world follow-ups: patrols that cross between zones or visit outposts; a bigger
+  minimap toggle; showing undiscovered parts of the map as fog.
 
 ## Parked on purpose
 - **Hardcore mode** (delete the save on death): taken off the roadmap for now (user

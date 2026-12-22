@@ -9,7 +9,8 @@ extends SceneTree
 ## wearing the Wisp Echo (add "noecho" to fight without it). The bot spends
 ## talent points as it levels and uses the Echo when enemies are close.
 ## With "hub" it starts in Haven: talks to the elder, buys at the merchant, uses
-## the stash, brews twice at Wren's cauldron, crafts twice at the forge, then
+## the stash, brews twice at Wren's cauldron, crafts twice at the forge, rests at
+## the campfire (to nightfall, or to dawn at night), then
 ## walks out of the south gate along the road through Hearthmeadow to the
 ## Burrows cave and fights inside.
 ## With "burrows" or "hollow" it starts at that dungeon's entrance.
@@ -62,6 +63,11 @@ const HUB_TOUR: Array[Dictionary] = [
 	{"tap": &"ui_accept", "wait": 1.5},
 	{"tap": &"ui_accept", "wait": 1.5},
 	{"tap": &"ui_cancel", "wait": 0.4},
+	# Rest at Haven's fire by the south benches (skips to nightfall or dawn).
+	{"to": Vector2(240, 150)},
+	{"to": Vector2(200, 282)},
+	{"to": Vector2(156, 282)},
+	{"tap": &"interact", "wait": 2.4},
 	# Out of the south gate and along the road to the Burrows (cells ×16 + 8).
 	{"to": Vector2(240, 150)},
 	{"to": Vector2(240, 472)},
@@ -561,19 +567,22 @@ func _level_up(character: Object, target: int) -> void:
 ## the camp up after a few tries (water or lava in between).
 func _walk_to_camp(player: Node2D, delta: float) -> void:
 	var best: Node2D = null
+	var best_at: Vector2 = Vector2.ZERO
 	for node: Node in current_scene.get_node(^"World").get_children():
 		var camp: Node2D = node as Node2D
 		if camp == null or not camp.name.begins_with("Camp") or camp in _visited:
 			continue
-		if not _hunt_area.has_point(camp.global_position):
+		var at: Vector2 = camp.call(&"center")
+		if not _hunt_area.has_point(at):
 			continue
-		var d: float = camp.global_position.distance_to(player.global_position)
-		if best == null or d < best.global_position.distance_to(player.global_position):
+		var d: float = at.distance_to(player.global_position)
+		if best == null or d < best_at.distance_to(player.global_position):
 			best = camp
+			best_at = at
 	if best == null:
 		_visited.clear()
 		return
-	var to_camp: Vector2 = best.global_position - player.global_position
+	var to_camp: Vector2 = best_at - player.global_position
 	if to_camp.length() < 48.0 or _stuck_count > 6:
 		_visited.append(best)
 		_stuck_count = 0
@@ -588,7 +597,7 @@ func _walk_to_camp(player: Node2D, delta: float) -> void:
 		_sidestep -= delta
 		_set_move(to_camp.orthogonal() * (1.0 if _stuck_count % 2 == 1 else -1.0))
 		return
-	_set_move(_steer(player, best.global_position))
+	_set_move(_steer(player, best_at))
 
 
 ## "gather": walks to the closest herb patch or vein it can harvest and picks

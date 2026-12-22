@@ -12,6 +12,9 @@ const GROUP: StringName = &"enemies"
 @export var hp_scale: float = 1.0
 
 var target: Player
+## Patrols: where to walk while idle (the Camp sets it; Idle walks there).
+var wander_target: Vector2 = Vector2.ZERO
+var wandering: bool = false
 var pattern_index: int = 0
 var _attack_cooldown_left: float = 0.0
 
@@ -40,6 +43,10 @@ func _enter_tree() -> void:
 
 func _ready() -> void:
 	add_to_group(GROUP)
+	if not is_in_group(&"boss"):
+		var tag: EnemyLevelTag = EnemyLevelTag.new()
+		tag.position = Vector2(0, roundf(sprite.position.y - sprite.get_rect().size.y * 0.5) - 3)
+		add_child(tag)
 	health.died.connect(_on_died)
 	hurtbox.hurt.connect(_on_hurt)
 

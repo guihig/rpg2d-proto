@@ -6,6 +6,7 @@
 [ext_resource type="Script" path="res://src/world/overworld/waystone.gd" id="waystone"]
 [ext_resource type="Script" path="res://src/world/overworld/landmark.gd" id="landmark"]
 [ext_resource type="Script" path="res://src/world/overworld/gather_node.gd" id="gather"]
+[ext_resource type="Script" path="res://src/world/overworld/rest_spot.gd" id="rest"]
 [ext_resource type="Script" path="res://src/world/lighting/flicker_light.gd" id="light"]
 [ext_resource type="PackedScene" path="res://src/world/overworld/world_map.tscn" id="map"]
 [ext_resource type="PackedScene" path="res://src/entities/player/player.tscn" id="player"]
@@ -434,6 +435,48 @@ members = Array[PackedScene]([ExtResource("enemy_hollow_shade"), ExtResource("en
 level = 9
 night_only = true
 
+[node name="Camp48" type="Node2D" parent="World"]
+position = Vector2(72.0, -200.0)
+script = ExtResource("camp")
+members = Array[PackedScene]([ExtResource("enemy_dewling"), ExtResource("enemy_dewling"), ExtResource("enemy_dewling")])
+level = 1
+route = PackedVector2Array(72.0, -200.0, -312.0, -200.0)
+
+[node name="Camp49" type="Node2D" parent="World"]
+position = Vector2(488.0, 520.0)
+script = ExtResource("camp")
+members = Array[PackedScene]([ExtResource("enemy_thornback_boar"), ExtResource("enemy_thornback_boar")])
+level = 2
+route = PackedVector2Array(488.0, 520.0, 648.0, 648.0, 760.0, 648.0)
+
+[node name="Camp50" type="Node2D" parent="World"]
+position = Vector2(24.0, -840.0)
+script = ExtResource("camp")
+members = Array[PackedScene]([ExtResource("enemy_cave_spider"), ExtResource("enemy_cave_spider"), ExtResource("enemy_cave_spider")])
+level = 4
+route = PackedVector2Array(24.0, -840.0, -232.0, -952.0, -248.0, -1000.0)
+
+[node name="Camp51" type="Node2D" parent="World"]
+position = Vector2(1544.0, 200.0)
+script = ExtResource("camp")
+members = Array[PackedScene]([ExtResource("enemy_marsh_shade"), ExtResource("enemy_marsh_shade")])
+level = 6
+route = PackedVector2Array(1544.0, 200.0, 1800.0, 104.0, 1976.0, 8.0)
+
+[node name="Camp52" type="Node2D" parent="World"]
+position = Vector2(1800.0, -856.0)
+script = ExtResource("camp")
+members = Array[PackedScene]([ExtResource("enemy_cinder_imp"), ExtResource("enemy_cinder_imp"), ExtResource("enemy_cinder_imp")])
+level = 8
+route = PackedVector2Array(1800.0, -856.0, 1896.0, -1112.0)
+
+[node name="Camp53" type="Node2D" parent="World"]
+position = Vector2(2056.0, -728.0)
+script = ExtResource("camp")
+members = Array[PackedScene]([ExtResource("enemy_cinder_imp"), ExtResource("enemy_stone_sentinel")])
+level = 8
+route = PackedVector2Array(2056.0, -728.0, 2344.0, -888.0)
+
 [node name="WaystoneHaven" type="Node2D" parent="World"]
 position = Vector2(376.0, 200.0)
 script = ExtResource("waystone")
@@ -609,6 +652,12 @@ position = Vector2(440.0, 24.0)
 script = ExtResource("light")
 radius = 56
 tint = Color(1.0, 0.72000002861023, 0.40000000596046, 1)
+
+[node name="Light12" type="PointLight2D" parent="World"]
+position = Vector2(136.0, 280.0)
+script = ExtResource("light")
+radius = 72
+tint = Color(1.0, 0.69999998807907, 0.40000000596046, 1)
 
 [node name="Gather1" type="Node2D" parent="World"]
 position = Vector2(-40.0, 392.0)
@@ -829,6 +878,22 @@ data = ExtResource("gather_iron_vein")
 position = Vector2(2184.0, -1048.0)
 script = ExtResource("gather")
 data = ExtResource("gather_iron_vein")
+
+[node name="Rest1" type="Node2D" parent="World"]
+position = Vector2(136.0, 280.0)
+script = ExtResource("rest")
+
+[node name="Rest2" type="Node2D" parent="World"]
+position = Vector2(200.0, -712.0)
+script = ExtResource("rest")
+
+[node name="Rest3" type="Node2D" parent="World"]
+position = Vector2(1240.0, 296.0)
+script = ExtResource("rest")
+
+[node name="Rest4" type="Node2D" parent="World"]
+position = Vector2(1704.0, -648.0)
+script = ExtResource("rest")
 
 [node name="BurrowsEntrance" parent="World" instance=ExtResource("gate")]
 position = Vector2(792.0, 600.0)

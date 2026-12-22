@@ -117,9 +117,9 @@ func _plan() -> void:
 		if rock.has(at) or water.has(at) or _zone_of(at).is_empty():
 			push_warning("Gathering node %s at %s is not on open ground" % [spot[1], at])
 	for camp: Dictionary in Layout.CAMPS:
-		var cell: Vector2i = camp.cell
-		if rock.has(cell) or water.has(cell) or _zone_of(cell).is_empty():
-			push_warning("Camp at %s is not on open ground" % cell)
+		for cell: Vector2i in [camp.cell] + camp.get("route", []):
+			if rock.has(cell) or water.has(cell) or _zone_of(cell).is_empty():
+				push_warning("Camp at %s is not on open ground" % cell)
 
 
 ## The outdoor zone holding `cell`, or {} (then it's rock).

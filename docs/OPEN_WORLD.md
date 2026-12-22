@@ -165,6 +165,16 @@ Moonpool) open only at night and make the Moonlit Draught (45 HP, Alchemy 4); Wr
 a 4th quest for them. A sun/moon clock sits on the HUD; banners say when night falls.
 Bots: night hunts give about +40–50% XP per minute for 10–50% more hits.
 
+Phase 8 is done (2026-12-22): **a living world**. Enemies show their level over their
+heads, colored by the gap to yours (red/orange above, yellow even, green and grey for
+less XP). Six patrols walk the roads (dewlings on the quarry road, boars by the Burrows,
+spiders toward the Hollow, marsh shades to the Sunken Shrine, imps toward the Obsidian
+Gate and the smoldering fields); they stop to fight and walk back to their spots after.
+A corner minimap shows the land around you with waystones, rest spots, herbs you can
+pick and enemies. Campfires in Haven (new, by the south benches), Thornwatch, Mirestead
+and Emberwatch let you rest until dawn or nightfall: it heals, regrows herbs and refills
+emptied camps. Bots: day XP/min up about 10–25% from the patrols.
+
 ## Phases (each one ends tested, bot-checked, documented and committed)
 1. **Framework + Hearthmeadow.** World builder and layout, Overworld scene with Haven
    inside, ZoneData + banner, Camps (spawn near / despawn far / respawn), enemy levels and
@@ -183,6 +193,8 @@ Bots: night hunts give about +40–50% XP per minute for 10–50% more hits.
    CRAFT quest goals, a "gather" bot mode.
 7. **Day and night.** The world clock drives the outdoor light, the player's lantern
    and the torches; camps are stronger at night, night-only camps and herbs.
+8. **Living world.** Enemy level tags, patrols on the roads, a corner minimap and
+   campfires to rest at until dawn or nightfall.
 
 ## Open points (decide when we get there)
 - Mounts or faster travel inside zones (the world is ~6×8 screens across).

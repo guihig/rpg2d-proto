@@ -149,7 +149,7 @@ folder. One-off tools: `nix shell nixpkgs#xvfb-run`, `nix shell --inputs-from . 
 
 ## Current state (see docs/ROADMAP.md for detail)
 Milestones 0–2 are done. Milestone 3 (vertical slice) is mostly done:
-- **Top-down:** an open world (phases 1–7 of `docs/OPEN_WORLD.md`): Haven (shop, stash,
+- **Top-down:** an open world (phases 1–8 of `docs/OPEN_WORLD.md`): Haven (shop, stash,
   forge, Wren's cauldron, NPC dialogue, quests) inside Hearthmeadow (levels 1–3), Whisperwood (3–5,
   dimmer, Thornwatch outpost, the Hollow's mouth) north of it, Mirefen (5–7, foggy
   marsh, Mirestead, ambushing lurkers) east of it and Ashen Ridge (7–9, ash and lava,
@@ -160,7 +160,9 @@ Milestones 0–2 are done. Milestone 3 (vertical slice) is mostly done:
   in-game day). Melee swings cut enemy bullets; kiting enemies back off slower. Herb
   patches (one herb per zone) and ore veins regrow after picking (Gathering skill).
   Day and night on the world clock (20-minute days): darker nights with a lantern and
-  lit torches, camps a level higher, night-only wisp/shade camps, moonpetals.
+  lit torches, camps a level higher, night-only wisp/shade camps, moonpetals. Enemies
+  show their level (colored by the gap to yours), patrols walk the roads, a corner
+  minimap, and campfires to rest at until dawn or nightfall.
 - **Classes and progression:** six classes with data-driven charged attacks, Echoes
   (equippable powers), talents, WoW-style bags, inventory sort, rarer drops, crafting with a
   Smithing skill, Gathering, and Alchemy (potions brewed from the zones' herbs).
@@ -203,6 +205,11 @@ Key hooks:
   the Overworld) tints the sky, lights the lantern and dims `FlickerLight`s by day.
   Camps read the clock (`Camp.night_only`, `NIGHT_LEVELS`; layout CAMPS `"night": true`,
   listed last so day camps keep their names); `GatherData.night_only` for moonpetals.
+- **Living world:** `Camp.route` makes a patrol (leader point walks the route, members
+  walk to `Enemy.wander_target` in `Idle`; `Camp.center()` is where it is now);
+  `EnemyLevelTag` on every non-boss enemy (`EnemyScaling.tag_color`); `Minimap`
+  (`src/ui/hud/`, added by the Overworld); `RestSpot` (layout RESTS; `WorldClock.skip_to`,
+  regrows `gather_nodes`, calls `rested()` on `camps`).
 - **Data:** `Character` (src/progression/) is pure data and is what gets saved; `Player`
   applies it (`refresh_stats`). Items are found by id through `ItemDB`.
 - **Looks:** `src/entities/appearance/`: `Appearance` (body from the creator, saved in

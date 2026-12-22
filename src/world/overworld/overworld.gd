@@ -53,6 +53,10 @@ func _ready() -> void:
 	_day_night.name = "DayNight"
 	add_child(_day_night)
 	_day_night.night_changed.connect(_on_night_changed)
+	var minimap: Minimap = Minimap.new()
+	minimap.name = "Minimap"
+	minimap.map_origin = ($WorldMapScreen as WorldMapScreen).map_origin
+	add_child(minimap)
 	_merchant.interacted.connect(func(_npc: Npc) -> void: _shop_screen.open_shop(merchant_shop))
 	_stash_chest.interacted.connect(func(_npc: Npc) -> void: _stash_screen.open())
 	_forge.interacted.connect(func(_npc: Npc) -> void: _craft_screen.open_book(forge_recipes))

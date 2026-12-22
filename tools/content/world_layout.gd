@@ -291,6 +291,8 @@ const PROPS: Array[Array] = [
 	# Emberwatch's fire.
 	[Vector2i(106, -41), CAMPFIRE],
 	[Vector2i(104, -41), LOG],
+	# Haven's fire by the south benches (a rest spot).
+	[Vector2i(8, 17), CAMPFIRE],
 ]
 const LIGHTS: Array[Array] = [
 	[Vector2i(12, -45), 80, Color(1.0, 0.7, 0.4)],
@@ -305,6 +307,11 @@ const LIGHTS: Array[Array] = [
 	[Vector2i(18, 1), 56, Color(1.0, 0.72, 0.4)],
 	[Vector2i(23, 1), 56, Color(1.0, 0.72, 0.4)],
 	[Vector2i(27, 1), 56, Color(1.0, 0.72, 0.4)],
+	[Vector2i(8, 17), 72, Color(1.0, 0.7, 0.4)],
+]
+## Campfires to rest at (RestSpot): Haven, Thornwatch, Mirestead, Emberwatch.
+const RESTS: Array[Vector2i] = [
+	Vector2i(8, 17), Vector2i(12, -45), Vector2i(77, 18), Vector2i(106, -41)
 ]
 
 ## Gathering nodes (GatherNode): [cell, kind] where kind is a
@@ -485,6 +492,44 @@ const CAMPS: Array[Dictionary] = [
 		"members": [&"hollow_shade", &"hollow_shade"],
 		"level": 9,
 		"night": true
+	},
+	# Patrols ("route": waypoint cells, walked back and forth along the roads;
+	# "cell" is the first waypoint). Listed last, like the night camps.
+	{
+		"cell": Vector2i(4, -13),
+		"route": [Vector2i(4, -13), Vector2i(-20, -13)],
+		"members": [&"dewling", &"dewling", &"dewling"],
+		"level": 1
+	},
+	{
+		"cell": Vector2i(30, 32),
+		"route": [Vector2i(30, 32), Vector2i(40, 40), Vector2i(47, 40)],
+		"members": [&"thornback_boar", &"thornback_boar"],
+		"level": 2
+	},
+	{
+		"cell": Vector2i(1, -53),
+		"route": [Vector2i(1, -53), Vector2i(-15, -60), Vector2i(-16, -63)],
+		"members": [&"cave_spider", &"cave_spider", &"cave_spider"],
+		"level": 4
+	},
+	{
+		"cell": Vector2i(96, 12),
+		"route": [Vector2i(96, 12), Vector2i(112, 6), Vector2i(123, 0)],
+		"members": [&"marsh_shade", &"marsh_shade"],
+		"level": 6
+	},
+	{
+		"cell": Vector2i(112, -54),
+		"route": [Vector2i(112, -54), Vector2i(118, -70)],
+		"members": [&"cinder_imp", &"cinder_imp", &"cinder_imp"],
+		"level": 8
+	},
+	{
+		"cell": Vector2i(128, -46),
+		"route": [Vector2i(128, -46), Vector2i(146, -56)],
+		"members": [&"cinder_imp", &"stone_sentinel"],
+		"level": 8
 	},
 ]
 const ENEMY_SCENES: Dictionary[StringName, String] = {

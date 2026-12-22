@@ -110,6 +110,10 @@ Follow-ups noticed during M2 (not blocking):
     one level higher at night; 8 night-only wisp/shade camps; Moonpetals (night-only
     herb, Gathering 2) and the Moonlit Draught; Wren's 4th quest; HUD clock; "night" and
     "dusk" bot flags
+  - [x] Phase 8: a living world: enemy level tags (colored by the gap to your level),
+    6 patrols walking the roads, a corner minimap (waystones, rest spots, herbs, enemies),
+    campfires to rest at (Haven, Thornwatch, Mirestead, Emberwatch: skip to dawn or
+    nightfall, heal, regrow herbs, refill camps); the hub bot rests
 - [ ] Art follow-ups: pixel font
 
 ## Milestone 4+
