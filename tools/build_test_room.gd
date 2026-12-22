@@ -10,7 +10,7 @@ const TILESET_PATH: String = "res://assets/tilesets/world_tiles.tres"
 const SCENE_PATH: String = "res://src/world/test_room_map.tscn"
 
 const TILE: int = 16
-const SHEET: Vector2i = Vector2i(16, 38)
+const SHEET: Vector2i = Vector2i(16, 45)
 ## Physics layer 1 = "world" (see [layer_names] in project.godot).
 const WORLD_LAYER: int = 1
 
@@ -57,7 +57,8 @@ const OCCLUDE_FULL: Array[Vector2i] = [Vector2i(0, 0), Vector2i(0, 2)]
 const OCCLUDE_TOP_HALF: Array[Vector2i] = [Vector2i(0, 1)]
 ## Props: collider on the bottom part only, so characters can overlap their tops.
 ## Outdoors: bush (6,26), rock (8,26), stump (9,26), signpost (9,27).
-## Forest: log (6,29), campfire (7,29).
+## Forest: log (6,29), campfire (7,29). Ridge: obsidian (2,41), charred stump
+## (5,41).
 const PROPS: Array[Vector2i] = [
 	PILLAR,
 	BARREL,
@@ -68,6 +69,8 @@ const PROPS: Array[Vector2i] = [
 	Vector2i(9, 27),
 	Vector2i(6, 29),
 	Vector2i(7, 29),
+	Vector2i(2, 41),
+	Vector2i(5, 41),
 ]
 ## Fence and fence post: a full-width collider on the bottom half.
 const FENCES: Array[Vector2i] = [Vector2i(10, 26), Vector2i(11, 26)]
@@ -84,6 +87,7 @@ const BIG: Dictionary[Vector2i, Vector2i] = {
 	Vector2i(0, 29): Vector2i(2, 3),
 	Vector2i(2, 29): Vector2i(2, 3),
 	Vector2i(0, 33): Vector2i(2, 3),
+	Vector2i(0, 42): Vector2i(2, 3),
 }
 
 ## Animated tiles: first frame -> [frame count, seconds per frame]. The other

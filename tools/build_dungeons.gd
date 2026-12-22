@@ -171,7 +171,7 @@ func _layouts() -> Array[Dictionary]:
 					"prompt": "Open",
 					"title": "The Heart of the Hollow",
 					"unlock": 99,
-					"locked": "Something vast breathes behind this door. (Boss: coming soon)",
+					"locked": "Sealed by old stone. The Heart lies far beneath Ashen Ridge now.",
 				},
 				{
 					"name": "WaystoneSanctum",
@@ -189,7 +189,7 @@ func _layouts() -> Array[Dictionary]:
 		},
 		{
 			"id": "heart",
-			"exit": "FromHollow",
+			"exit": "FromHeart",
 			"title": "The Heart of the Hollow",
 			# Much deeper dark than the other caves (CaveLighting.DARK), so the
 			# torches, the lantern and the Warden's glow pool in it.
@@ -201,12 +201,16 @@ func _layouts() -> Array[Dictionary]:
 					"name": "Arena",
 					"rect": Rect2i(2, 2, 26, 18),
 					"enemies": {"warden": 1},
+					# A raid: the Warden fights at level 9 here (EnemyScaling) with six
+					# times the HP, so a level 8 hero needs about a minute.
+					"levels": {"warden": 9},
+					"hp_scale": {"warden": 6.0},
 					# Fixed spots (tiles from the room center) instead of random ones.
 					"at": {"warden": [Vector2(0, -4)]},
 				},
 			],
 			"corridors": [],
-			"spawns": {"Default": [0, Vector2(0, 7)], "FromHollow": [0, Vector2(0, 7)]},
+			"spawns": {"Default": [0, Vector2(0, 7)], "FromRidge": [0, Vector2(0, 7)]},
 			"gates":
 			[
 				{
@@ -214,10 +218,10 @@ func _layouts() -> Array[Dictionary]:
 					"room": 0,
 					"at": Vector2(-11, 7),
 					"sprite": STAIRS,
-					"target": OUT_DIR + "hollow.tscn",
-					"spawn": "Default",
+					"target": HUB,
+					"spawn": "FromHeart",
 					"prompt": "Flee",
-					"title": "Back to the Hollow",
+					"title": "Back up to the ridge",
 				},
 				{
 					"name": "WaystoneHeart",
@@ -225,7 +229,7 @@ func _layouts() -> Array[Dictionary]:
 					"at": Vector2(0, -6),
 					"sprite": WAYSTONE,
 					"target": HUB,
-					"spawn": "FromHollow",
+					"spawn": "FromHeart",
 					"prompt": "Return",
 					"title": "Waystone: back outside",
 					"unlock": 0,
@@ -495,21 +499,24 @@ func _save_scene(
 		var placed: Array[Vector2] = []
 		var enemies: Dictionary = room.get("enemies", {})
 		var fixed: Dictionary = room.get("at", {})
+		var levels: Dictionary = room.get("levels", {})
+		var hp_scales: Dictionary = room.get("hp_scale", {})
 		for kind: String in enemies:
 			for n: int in enemies[kind]:
 				var pos: Vector2 = _free_spot(rect, placed, rng)
 				if fixed.has(kind) and n < fixed[kind].size():
 					pos = _px(rect.get_center()) + (fixed[kind][n] as Vector2) * TILE
 				placed.append(pos)
-				nodes.append(
-					(
-						(
-							'[node name="%s%d" parent="%s/Enemies" instance=ExtResource("%s")]\n'
-							+ "position = %s\n"
-						)
-						% [kind.capitalize(), n + 1, path, kind, _v(pos)]
-					)
+				var text: String = (
+					'[node name="%s%d" parent="%s/Enemies" instance=ExtResource("%s")]\n'
+					% [kind.capitalize(), n + 1, path, kind]
 				)
+				text += "position = %s\n" % _v(pos)
+				if levels.has(kind):
+					text += "level = %d\n" % levels[kind]
+				if hp_scales.has(kind):
+					text += "hp_scale = %s\n" % hp_scales[kind]
+				nodes.append(text)
 		nodes.append('[node name="Barriers" type="Node2D" parent="%s"]\n' % path)
 		if not enemies.is_empty():
 			var b: int = 0

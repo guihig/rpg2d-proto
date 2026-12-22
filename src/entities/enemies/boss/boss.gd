@@ -46,7 +46,25 @@ func wake() -> void:
 	if awake:
 		return
 	awake = true
+	if is_locked_out():
+		var drop: LootDropComponent = get_node_or_null(^"LootDrop")
+		if drop != null:
+			drop.loot_table = null
+			drop.gold_range = Vector2i.ZERO
+		var minutes: int = ceili(GameState.ensure_character().clock.time_to_reset() / 60.0)
+		Fx.float_text(
+			get_parent(),
+			global_position + Vector2(0, -40),
+			"Locked: no spoils until tomorrow (%d min)" % minutes,
+			Color("94b0c2")
+		)
 	awakened.emit()
+
+
+## True when this raid boss's loot was already taken today.
+func is_locked_out() -> bool:
+	var id: StringName = boss_data().lockout_id
+	return id != &"" and GameState.ensure_character().clock.is_locked(id)
 
 
 func enter_phase(new_phase: int) -> void:
@@ -134,4 +152,6 @@ func _on_died() -> void:
 		"%s falls!" % boss_data().title,
 		Color("ffd23f")
 	)
+	if boss_data().lockout_id != &"" and not is_locked_out():
+		GameState.ensure_character().clock.lock(boss_data().lockout_id)
 	super._on_died()

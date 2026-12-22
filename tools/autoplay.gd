@@ -1,8 +1,9 @@
 extends SceneTree
 ## Bot that plays the test room through the real input actions, for smoke tests
 ## and recordings (it presses the same actions a player would).
-##   godot --path . -s tools/autoplay.gd -- [secs] [class] [hub|boss|burrows|hollow|wood|mire]
-## With "boss" it starts in the Warden's arena with a level 4 character
+##   godot --path . -s tools/autoplay.gd -- [secs] [class] [hub|boss|burrows|hollow|wood|mire|ridge]
+## With "boss" it starts in the Warden's raid arena (the Warden is level 9) with a
+## level 8 character (or the level given as "lv<N>")
 ## wearing the Wisp Echo (add "noecho" to fight without it). The bot spends
 ## talent points as it levels and uses the Echo when enemies are close.
 ## With "hub" it starts in Haven: talks to the elder, buys at the merchant, uses
@@ -12,7 +13,7 @@ extends SceneTree
 ## With "wood" it starts at Thornwatch in Whisperwood with a level 4
 ## character and hunts the camps around (walking to the next camp when none
 ## are awake near it). "mire" does the same in Mirefen from Mirestead with a
-## level 6 character.
+## level 6 character, "ridge" on Ashen Ridge from Emberwatch at level 8.
 ##   godot --path . -s tools/autoplay.gd --write-movie out.avi --fixed-fps 30 -- 15 mage
 ## Saves go to user://autoplay_saves/ so a real save is never touched.
 ## Prints a summary at the end.
@@ -54,6 +55,12 @@ const HUB_TOUR: Array[Dictionary] = [
 	{"to": Vector2(792, 616)},
 	{"tap": &"interact", "wait": 1.5},
 ]
+## Open-world hunts: mode -> [character level, zone rect (cells), start marker].
+const HUNTS: Dictionary = {
+	"wood": [4, Rect2(-33, -96, 96, 72), &"WaystoneThornwatch"],
+	"mire": [6, Rect2(63, -24, 96, 72), &"WaystoneMirestead"],
+	"ridge": [8, Rect2(63, -96, 96, 72), &"WaystoneEmberwatch"],
+}
 const SPIN_EVERY: float = 3.5
 const CHARGE_TIME: float = 0.55
 
@@ -90,6 +97,7 @@ var _visited: Array[Node] = []
 var _last_spot: Vector2 = Vector2.ZERO
 var _stuck_timer: float = 0.0
 var _sidestep: float = 0.0
+var _stuck_count: int = 0
 
 
 func _initialize() -> void:
@@ -103,7 +111,11 @@ func _initialize() -> void:
 	var character: Object = root.get_node(^"GameState").call(&"new_character", _class_id)
 	_ranged = character.get(&"class_data").get(&"attack_style") == 1
 	if args.size() > 2 and args[2] == "boss":
-		character.call(&"add_xp", 150)
+		var target_level: int = 8
+		for arg: String in args:
+			if arg.begins_with("lv"):
+				target_level = int(arg.substr(2))
+		_level_up(character, target_level)
 		if not "noecho" in args:
 			var echo: Resource = load("res://data/items/wisp_echo.tres")
 			character.get(&"equipment")[echo.get(&"slot")] = ItemStack.new(echo, 1)
@@ -115,15 +127,12 @@ func _initialize() -> void:
 		bag.call(&"add", load("res://data/items/iron_ore.tres"), 10)
 		bag.call(&"add", load("res://data/items/spider_silk.tres"), 6)
 		change_scene_to_file(HUB_SCENE)
-	elif args.size() > 2 and args[2] in ["wood", "mire"]:
+	elif args.size() > 2 and HUNTS.has(args[2]):
 		_hunt = true
-		var wood: bool = args[2] == "wood"
-		character.call(&"add_xp", 150 if wood else 420)
-		_hunt_area = Rect2(-33, -96, 96, 72) if wood else Rect2(63, -24, 96, 72)
-		_hunt_area = Rect2(_hunt_area.position * 16.0, _hunt_area.size * 16.0)
-		root.get_node(^"GameState").set(
-			&"spawn_point", &"WaystoneThornwatch" if wood else &"WaystoneMirestead"
-		)
+		var hunt: Array = HUNTS[args[2]]
+		_level_up(character, hunt[0])
+		_hunt_area = Rect2((hunt[1] as Rect2).position * 16.0, (hunt[1] as Rect2).size * 16.0)
+		root.get_node(^"GameState").set(&"spawn_point", hunt[2])
 		change_scene_to_file(HUB_SCENE)
 	elif args.size() > 2 and args[2] in ["burrows", "hollow"]:
 		change_scene_to_file("res://src/world/dungeons/%s.tscn" % args[2])
@@ -410,8 +419,14 @@ func _leave_dungeon() -> void:
 	_set_move(Vector2.ZERO)
 
 
-## Open world: walk to the closest Whisperwood camp not visited yet, side-
-## stepping when a tree blocks the way.
+func _level_up(character: Object, target: int) -> void:
+	while int(character.get(&"level")) < target:
+		character.call(&"add_xp", character.call(&"xp_to_next"))
+
+
+## Open world: walk to the closest camp in the hunt area not visited yet,
+## sidestepping (alternating sides) when something blocks the way, and giving
+## the camp up after a few tries (water or lava in between).
 func _walk_to_camp(player: Node2D, delta: float) -> void:
 	var best: Node2D = null
 	for node: Node in current_scene.get_node(^"World").get_children():
@@ -427,17 +442,19 @@ func _walk_to_camp(player: Node2D, delta: float) -> void:
 		_visited.clear()
 		return
 	var to_camp: Vector2 = best.global_position - player.global_position
-	if to_camp.length() < 48.0:
+	if to_camp.length() < 48.0 or _stuck_count > 6:
 		_visited.append(best)
+		_stuck_count = 0
 	_stuck_timer += delta
 	if _stuck_timer > 1.0:
 		if player.global_position.distance_to(_last_spot) < 6.0:
-			_sidestep = 0.7
+			_sidestep = 0.9
+			_stuck_count += 1
 		_last_spot = player.global_position
 		_stuck_timer = 0.0
 	if _sidestep > 0.0:
 		_sidestep -= delta
-		_set_move(to_camp.orthogonal())
+		_set_move(to_camp.orthogonal() * (1.0 if _stuck_count % 2 == 1 else -1.0))
 		return
 	_set_move(to_camp)
 

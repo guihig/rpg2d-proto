@@ -700,6 +700,7 @@ func _build_boss() -> void:
 	boss.id = &"hollow_warden"
 	boss.display_name = "The Hollow Warden"
 	boss.title = "The Hollow Warden"
+	boss.lockout_id = &"warden_heart"
 	boss.stats = _stats(
 		{
 			&"max_hp": 450,
@@ -879,12 +880,14 @@ func _build_quests() -> void:
 	heart.offer_lines = [
 		"The lights you scattered were drawn to something. A warden, the old songs say.",
 		(
-			"It sleeps behind the great door in the Hollow's sanctum.\n"
-			+ "Clear the sanctum, open the door, and end it."
+			"It sleeps in the Heart, far beneath Ashen Ridge, past the marsh.\n"
+			+ "Go through the Obsidian Gate, and end it."
 		),
-		"It will roar when it's hurt. When it does, give it room.",
+		"Don't go before you're seasoned: level eight, at least. It roars when it's hurt.",
 	]
-	heart.reminder_lines = ["The Warden still breathes. I can feel it in the floor."]
+	heart.reminder_lines = [
+		"The Warden still breathes. The Obsidian Gate is on Ashen Ridge, north of Mirefen."
+	]
 	heart.complete_lines = [
 		"It's quiet. For the first time in years, the Hollow is quiet.",
 		"Haven owes you more than this, but take it anyway.",

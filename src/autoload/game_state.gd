@@ -33,6 +33,12 @@ func _ready() -> void:
 	reseed()
 
 
+## The world clock runs while you play (it stops with the game when paused).
+func _process(delta: float) -> void:
+	if character != null:
+		character.clock.advance(delta)
+
+
 ## Reseed the RNG. Pass a seed for reproducible runs; 0 picks a random one.
 func reseed(new_seed: int = 0) -> void:
 	seed_value = (

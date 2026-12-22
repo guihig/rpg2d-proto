@@ -171,7 +171,7 @@ title = "The Heart of the Hollow"
 texture = SubResource("tex_HeartDoor")
 frames = 4
 unlock_room = NodePath("../BossRoom")
-locked_message = "Something vast breathes behind this door. (Boss: coming soon)"
+locked_message = "Sealed by old stone. The Heart lies far beneath Ashen Ridge now."
 
 [node name="WaystoneSanctum" parent="World" instance=ExtResource("gate")]
 position = Vector2(208, 496)

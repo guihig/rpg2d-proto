@@ -6,7 +6,9 @@ extends RefCounted
 ## Zones so far: Hearthmeadow (levels 1–3) around Haven; Whisperwood (3–5)
 ## north of it through the north pass, with Thornwatch, the Moonpool and the
 ## Hollow's mouth; Mirefen (5–7), a foggy marsh east of the meadow through the
-## east causeway, with Mirestead and the Sunken Shrine.
+## east causeway, with Mirestead and the Sunken Shrine; Ashen Ridge (7–9)
+## north of the marsh up the Cinder Steps, with Emberwatch and the Obsidian
+## Gate down into the Warden's Heart (a raid).
 
 const SEED: int = 11
 
@@ -34,12 +36,21 @@ const PILLAR: Vector2i = Vector2i(4, 5)
 ## Mirefen's own terrains (atlas rows): marsh moss and bog water.
 const MOSS_ROW: int = 36
 const BOG_ROW: int = 37
+## Ashen Ridge: ash ground, lava, an ash-topped plateau and its props.
+const ASH_ROW: int = 38
+const LAVA_ROW: int = 39
+const ASH_PLATEAU_ROW: int = 40
+const EMBERS: Vector2i = Vector2i(0, 41)
+const ASH_TUFT: Vector2i = Vector2i(1, 41)
+const OBSIDIAN: Vector2i = Vector2i(2, 41)
+const CHARRED_STUMP: Vector2i = Vector2i(5, 41)
+const BURNT_TREE: Vector2i = Vector2i(0, 42)
 
 ## A zone's look: tree mix [tile, weight]; tree chance away from cliffs
 ## (base), in groves and near cliffs; clutter (solid props) and decor
 ## [tile, chance per grass cell]. Optional: grass_row / water_row (other
 ## terrains), pools (noise threshold for scattered water; lower = wetter),
-## water_decor (on open water).
+## water_decor (on open water), plateau_row (the cliffs' top).
 const MEADOW_STYLE: Dictionary = {
 	"trees": [[OAK, 3.0], [ROUND_OAK, 1.0], [PINE, 2.0]],
 	"tree_base": 0.012,
@@ -67,6 +78,18 @@ const MIRE_STYLE: Dictionary = {
 	"grass_row": MOSS_ROW,
 	"water_row": BOG_ROW,
 	"pools": 0.21,
+}
+const ASH_STYLE: Dictionary = {
+	"trees": [[BURNT_TREE, 3.0], [DEAD_TREE, 2.0]],
+	"tree_base": 0.015,
+	"tree_grove": 0.14,
+	"tree_edge": 0.22,
+	"clutter": [[OBSIDIAN, 0.008], [CHARRED_STUMP, 0.006], [STONE, 0.006]],
+	"decor": [[EMBERS, 0.03], [ASH_TUFT, 0.06]],
+	"grass_row": ASH_ROW,
+	"water_row": LAVA_ROW,
+	"plateau_row": ASH_PLATEAU_ROW,
+	"pools": 0.3,
 }
 
 ## Every zone: id, name, rect (cells), level range (0 = safe), outdoor light
@@ -97,6 +120,14 @@ const ZONES: Array[Dictionary] = [
 		"tint": Color(0.74, 0.8, 0.72),
 		"fog": 0.3,
 		"style": MIRE_STYLE,
+	},
+	{
+		"id": &"ashen_ridge",
+		"name": "Ashen Ridge",
+		"rect": Rect2i(63, -96, 96, 72),
+		"levels": Vector2i(7, 9),
+		"tint": Color(0.92, 0.78, 0.72),
+		"style": ASH_STYLE,
 	},
 ]
 ## Rock around the playable land, in cells (noisy cliffs inside its edge).
@@ -139,6 +170,24 @@ const PATHS: Array[Dictionary] = [
 		"width": 1.8,
 	},
 	{"points": [Vector2(80, 21), Vector2(96, 30), Vector2(116, 36)], "width": 1.8},
+	# The Cinder Steps: from the shrine north up to Emberwatch, then on to the
+	# Obsidian Gate (north) and the smoldering fields (east).
+	{
+		"points":
+		[
+			Vector2(122, 1),
+			Vector2(117, -6),
+			Vector2(113, -18),
+			Vector2(112, -30),
+			Vector2(110, -40)
+		],
+		"width": 2.0,
+	},
+	{
+		"points": [Vector2(110, -40), Vector2(112, -54), Vector2(118, -70), Vector2(120, -80)],
+		"width": 2.0,
+	},
+	{"points": [Vector2(110, -40), Vector2(128, -46), Vector2(146, -56)], "width": 1.6},
 ]
 const COBBLE_ROAD: int = 3
 
@@ -190,6 +239,15 @@ const ENTRANCES: Array[Dictionary] = [
 		"outside": "FromHollow",
 		"title": "The Hollow",
 	},
+	{
+		"name": "HeartEntrance",
+		"cell": Vector2i(120, -82),
+		"scene": "res://src/world/dungeons/heart.tscn",
+		"spawn": "FromRidge",
+		"outside": "FromHeart",
+		"title": "The Warden's Heart (raid, level 8+)",
+		"texture": Rect2(32, 672, 32, 32),
+	},
 ]
 
 ## Waystones: id, cell, name. Haven's is known from the start.
@@ -201,6 +259,8 @@ const WAYSTONES: Array[Dictionary] = [
 	{"id": &"hollow_mouth", "cell": Vector2i(-10, -64), "title": "Hollow Waystone"},
 	{"id": &"mirestead", "cell": Vector2i(84, 17), "title": "Mirestead Waystone"},
 	{"id": &"sunken_shrine", "cell": Vector2i(122, 0), "title": "Shrine Waystone"},
+	{"id": &"emberwatch", "cell": Vector2i(114, -41), "title": "Emberwatch Waystone"},
+	{"id": &"obsidian_gate", "cell": Vector2i(126, -78), "title": "Obsidian Gate Waystone"},
 ]
 
 ## Named places (Landmark nodes) that EXPLORE quest objectives point at.
@@ -211,6 +271,9 @@ const LANDMARKS: Array[Dictionary] = [
 	{"id": &"mirestead", "cell": Vector2i(79, 19), "title": "Mirestead"},
 	{"id": &"sunken_shrine", "cell": Vector2i(128, -5), "title": "The Sunken Shrine"},
 	{"id": &"ferry_landing", "cell": Vector2i(117, 37), "title": "The Old Ferry"},
+	{"id": &"cinder_steps", "cell": Vector2i(112, -28), "title": "The Cinder Steps"},
+	{"id": &"emberwatch", "cell": Vector2i(108, -40), "title": "Emberwatch"},
+	{"id": &"obsidian_gate", "cell": Vector2i(120, -80), "title": "The Obsidian Gate"},
 ]
 ## Fixed props [cell, atlas tile] and lights [cell, radius, color].
 const PROPS: Array[Array] = [
@@ -225,11 +288,16 @@ const PROPS: Array[Array] = [
 	[Vector2i(132, -8), PILLAR],
 	[Vector2i(124, -3), PILLAR],
 	[Vector2i(132, -3), PILLAR],
+	# Emberwatch's fire.
+	[Vector2i(106, -41), CAMPFIRE],
+	[Vector2i(104, -41), LOG],
 ]
 const LIGHTS: Array[Array] = [
 	[Vector2i(12, -45), 80, Color(1.0, 0.7, 0.4)],
 	[Vector2i(77, 18), 80, Color(1.0, 0.7, 0.4)],
 	[Vector2i(128, -6), 64, Color(0.5, 1.0, 0.8)],
+	[Vector2i(106, -41), 80, Color(1.0, 0.7, 0.4)],
+	[Vector2i(120, -83), 72, Color(1.0, 0.45, 0.3)],
 ]
 
 ## Enemy camps: cell, members (enemy ids), level.
@@ -305,6 +373,33 @@ const CAMPS: Array[Dictionary] = [
 		"members": [&"bog_lurker", &"bog_lurker", &"marsh_shade"],
 		"level": 7
 	},
+	# Ashen Ridge (7–9).
+	{"cell": Vector2i(104, -32), "members": [&"cinder_imp", &"cinder_imp"], "level": 7},
+	{
+		"cell": Vector2i(122, -36),
+		"members": [&"cinder_imp", &"cinder_imp", &"cinder_imp"],
+		"level": 7
+	},
+	{"cell": Vector2i(96, -50), "members": [&"stone_sentinel"], "level": 7},
+	{"cell": Vector2i(126, -56), "members": [&"cinder_imp", &"stone_sentinel"], "level": 8},
+	{"cell": Vector2i(142, -48), "members": [&"cinder_imp", &"cinder_imp", &"wisp"], "level": 8},
+	{"cell": Vector2i(84, -66), "members": [&"stone_sentinel", &"cinder_imp"], "level": 8},
+	{
+		"cell": Vector2i(106, -70),
+		"members": [&"cinder_imp", &"cinder_imp", &"cinder_imp"],
+		"level": 8
+	},
+	{"cell": Vector2i(146, -72), "members": [&"stone_sentinel", &"stone_sentinel"], "level": 9},
+	{
+		"cell": Vector2i(132, -88),
+		"members": [&"cinder_imp", &"cinder_imp", &"stone_sentinel"],
+		"level": 9
+	},
+	{
+		"cell": Vector2i(80, -88),
+		"members": [&"hollow_shade", &"cinder_imp", &"cinder_imp"],
+		"level": 9
+	},
 ]
 const ENEMY_SCENES: Dictionary[StringName, String] = {
 	&"dewling": "res://src/entities/enemies/dewling.tscn",
@@ -315,6 +410,8 @@ const ENEMY_SCENES: Dictionary[StringName, String] = {
 	&"hollow_shade": "res://src/entities/enemies/hollow_shade.tscn",
 	&"bog_lurker": "res://src/entities/enemies/bog_lurker.tscn",
 	&"marsh_shade": "res://src/entities/enemies/marsh_shade.tscn",
+	&"cinder_imp": "res://src/entities/enemies/cinder_imp.tscn",
+	&"stone_sentinel": "res://src/entities/enemies/stone_sentinel.tscn",
 }
 
 ## Spawn markers (cells; placed at the cell's center).
@@ -323,6 +420,7 @@ const SPAWNS: Dictionary[String, Vector2] = {
 	"Revive": Vector2(14, 11),
 	"FromBurrows": Vector2(49, 38),
 	"FromHollow": Vector2(-16, -67),
+	"FromHeart": Vector2(120, -80),
 }
 
 ## Townsfolk and services (pixel positions; Haven's as before the open world).
@@ -395,6 +493,18 @@ const NPCS: Array[Dictionary] = [
 		[
 			"Mind where you step. Half this marsh is mud, and the mud has teeth.",
 			"If the ground looks at you, run. Or hit it. Hitting works.",
+		],
+	},
+	# Emberwatch, the watch post on Ashen Ridge.
+	{
+		"name": "Ashkeeper",
+		"pos": Vector2(1752, -632),
+		"display": "Ashkeeper Corin",
+		"row": 11,
+		"lines":
+		[
+			"Ash in your hair, embers in your boots. Welcome to the ridge.",
+			"The Obsidian Gate is north. What sleeps under it doesn't sleep well.",
 		],
 	},
 ]

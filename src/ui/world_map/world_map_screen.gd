@@ -3,7 +3,8 @@ extends MenuScreen
 ## The world map (M): the picture tools/build_world.gd draws (1 px per cell),
 ## zone names, discovered waystones and landmarks, and where you are. Standing
 ## at a discovered waystone you can pick another one (up/down) and travel
-## there (accept): the overworld reloads at that waystone.
+## there (accept): the overworld reloads at that waystone. It also shows the
+## world clock and whether the raid's spoils are taken today.
 
 const MAP_PATH: String = "res://assets/sprites/world_map.png"
 const MAP_POS: Vector2 = Vector2(8, 8)
@@ -12,6 +13,8 @@ const ROW_H: float = 12.0
 ## How close to a waystone you must stand to travel from it.
 const TRAVEL_RADIUS: float = 40.0
 const STONE_COLOR: Color = Color(0.45, 1.0, 0.9)
+## Raids listed under the clock: [lockout id, name].
+const RAIDS: Array[Array] = [[&"warden_heart", "Warden's Heart"]]
 
 ## The world's top-left cell (where the picture starts). Set by the builder.
 @export var map_origin: Vector2i = Vector2i.ZERO
@@ -178,6 +181,19 @@ func _draw_zones() -> void:
 		)
 
 
+func _draw_clock(top: float) -> void:
+	var clock: WorldClock = character().clock
+	UiTheme.draw_text(_view, Vector2(LIST_X, top), clock.text(), UiTheme.ACCENT)
+	for raid: Array in RAIDS:
+		var text: String = "%s: spoils ready" % raid[1]
+		var color: Color = UiTheme.GOOD
+		if clock.is_locked(raid[0]):
+			text = "%s: looted (%d min)" % [raid[1], ceili(clock.time_to_reset() / 60.0)]
+			color = UiTheme.TEXT_DIM
+		UiTheme.draw_text(_view, Vector2(LIST_X, top + ROW_H), text, color)
+		top += ROW_H
+
+
 func _draw_list(stones: Array[Waystone]) -> void:
 	UiTheme.draw_text(_view, Vector2(LIST_X, 16), "Waystones", UiTheme.ACCENT)
 	var here: Waystone = standing_at()
@@ -189,3 +205,4 @@ func _draw_list(stones: Array[Waystone]) -> void:
 		UiTheme.draw_text(
 			_view, Vector2(LIST_X, 30 + i * ROW_H), ("> " if i == selected else "  ") + text, color
 		)
+	_draw_clock(30 + (stones.size() + 1) * ROW_H)

@@ -11,6 +11,8 @@ extends RefCounted
 ##   rows 13 / 18: cobblestones over earth (loose stones along the edge)
 ##   rows 14 / 19: grass over earth (tufts, a dark overhang and a soft shadow)
 ##   row 36: marsh moss over earth (Mirefen's grass; one variant)
+##   row 38: ash over earth (Ashen Ridge's ground; grey, ember specks)
+##   row 40: ashen plateau (Ashen Ridge's cliffs: the plateau with an ash top)
 ##   row 25: grassy plateau over earth (the outdoor cliffs: rock's cliff face
 ##           with grass on top instead of dark cave rock; one variant)
 ## Each terrain has two variants (VARIANT_OFFSET rows apart) with different
@@ -26,12 +28,18 @@ const VARIANT_OFFSET: int = 5
 const VARIANTS: int = 2
 const PLATEAU_ROW: int = 25
 const MOSS_ROW: int = 36
+const ASH_ROW: int = 38
+const ASH_PLATEAU_ROW: int = 40
+## Plateau tops: [ramp, edge lip, speck].
+const MEADOW_TOP: Array[String] = ["gGh", "g", "H"]
+const ASH_TOP: Array[String] = ["234", "1", "q"]
 const CLIFF: int = 8
 
 var _b: Object
 var _salt: int = 0
 ## Painting the plateau: rock's top surface becomes grass.
 var _grassy: bool = false
+var _top: Array[String] = MEADOW_TOP
 
 
 func _init(builder: Object) -> void:
@@ -51,6 +59,11 @@ func paint() -> void:
 	for mask: int in 16:
 		_rock(Vector2i(mask, PLATEAU_ROW), mask)
 		_grass(mask, MOSS_ROW - GRASS_ROW, "gGG", "y")
+		_grass(mask, ASH_ROW - GRASS_ROW, "234", "q", "1", "3")
+	_top = ASH_TOP
+	for mask: int in 16:
+		_rock(Vector2i(mask, ASH_PLATEAU_ROW), mask)
+	_top = MEADOW_TOP
 	_grassy = false
 
 
@@ -126,13 +139,13 @@ func _rock_key(mask: int, x: int, y: int) -> String:
 ## Plateau top: meadow grass, a light lip where it meets the cliff or the edge.
 func _plateau_top_key(mask: int, x: int, y: int) -> String:
 	if _distance(mask, x, y, Vector2i.DOWN, CLIFF + 1) == CLIFF + 1:
-		return "H"
+		return _top[2]
 	if _touches_floor(mask, x, y):
-		return "g"  # a dark lip so the plateau's edge reads against the meadow
+		return _top[1]  # a dark lip so the plateau's edge reads against the ground
 	var tone: float = 0.45 + 0.3 * _b.call(&"wave", x, y, 6)
 	if _b.call(&"hash01", x, y, 13) < 0.05:
-		return "H"
-	return _b.call(&"ramp_key", "gGh", tone, x, y, true)
+		return _top[2]
+	return _b.call(&"ramp_key", _top[0], tone, x, y, true)
 
 
 ## True if the pixel is at the tile's open edge rather than the tile border.
@@ -184,7 +197,14 @@ func _cobble(mask: int, shift: int) -> void:
 # --- Grass -------------------------------------------------------------------------
 
 
-func _grass(mask: int, shift: int, ramp: String = "gGh", speck: String = "H") -> void:
+func _grass(
+	mask: int,
+	shift: int,
+	ramp: String = "gGh",
+	speck: String = "H",
+	lip: String = "g",
+	tuft: String = "G"
+) -> void:
 	var slot: Vector2i = Vector2i(mask, GRASS_ROW + shift)
 	for y: int in TILE:
 		for x: int in TILE:
@@ -194,13 +214,13 @@ func _grass(mask: int, shift: int, ramp: String = "gGh", speck: String = "H") ->
 				var tone: float = 0.45 + 0.3 * _b.call(&"wave", x, y, 6 + _salt)
 				var key: String = _b.call(&"ramp_key", ramp, tone, x, y, true)
 				if below <= 0.5:
-					key = "g"  # overhang: dark lip on the south edge
+					key = lip  # overhang: dark lip on the south edge
 				elif _b.call(&"hash01", x, y, 11 + _salt) < 0.05:
 					key = speck
 				_b.call(&"put", slot, x, y, key)
 			elif f > 0.42 and x % 3 == 1 and _field(mask, x, y + 1, 5, 0.22) > 0.5:
 				# Tufts poking out of the top edge.
-				_b.call(&"put", slot, x, y, "G")
+				_b.call(&"put", slot, x, y, tuft)
 			else:
 				var above: float = _field(mask, x, y - 2, 5, 0.22) if y >= 2 else 0.0
 				_b.call(&"put_color", slot, x, y, _shadow(0.28 if above > 0.5 else 0.0))

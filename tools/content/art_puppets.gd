@@ -53,6 +53,11 @@ const BAKED: Array[Array] = [
 		[&"leather_jerkin", &"green_cloak", &"travel_trousers", &"leather_boots"]
 	],
 	["bogwarden", [2, 2, 2, 0, 3], [&"leather_jerkin", &"dark_trousers", &"leather_boots"]],
+	[
+		"ashkeeper",
+		[3, 5, 0, 1, 3],
+		[&"iron_pauldrons", &"leather_jerkin", &"dark_trousers", &"leather_boots"]
+	],
 ]
 
 

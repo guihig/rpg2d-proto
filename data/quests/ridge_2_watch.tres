@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_sggmw"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_k48em"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="3_01har"]
+
+[sub_resource type="Resource" id="Resource_25i2h"]
+script = ExtResource("1_sggmw")
+target = &"stone_sentinel"
+count = 3
+label = "Stone sentinels broken"
+
+[sub_resource type="Resource" id="Resource_t0b6h"]
+script = ExtResource("1_sggmw")
+kind = 2
+target = &"obsidian_gate"
+label = "Find the Obsidian Gate"
+
+[resource]
+script = ExtResource("3_01har")
+id = &"ridge_2_watch"
+title = "The Stone Watch"
+giver = "Ashkeeper Corin"
+objectives = Array[ExtResource("1_sggmw")]([SubResource("Resource_25i2h"), SubResource("Resource_t0b6h")])
+requires = Array[StringName]([&"ridge_1_imps"])
+offer_lines = PackedStringArray("The sentinels guard the way to the Gate. Old stone, older orders.", "They\'re slow. When they crouch, they\'re about to jump: step aside, then strike.", "Break three, and find the Gate. Then you\'ll know what you\'re walking into.")
+reminder_lines = PackedStringArray("Three sentinels, and the Gate, north of here.")
+complete_lines = PackedStringArray("You saw it. The Heart is below, and the Warden in it.", "Its spoils come back once a day, they say. Like the tide, but hotter.")
+reward_gold = 160
+reward_xp = 400
+reward_gear_rarity = 2

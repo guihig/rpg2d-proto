@@ -4,6 +4,9 @@ extends EnemyData
 ## `phase_attacks`: fan, ring, spiral, slam, charge, summon.
 
 @export var title: String = ""
+## Raid lockout id ("" = none): its loot drops once per in-game day
+## (WorldClock); later kills that day drop nothing.
+@export var lockout_id: StringName = &""
 ## HP ratios where the next phase starts (descending).
 @export var phase_thresholds: PackedFloat32Array = [0.66, 0.33]
 ## One attack list per phase, cycled in order.

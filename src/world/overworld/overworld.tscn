@@ -24,6 +24,7 @@
 [ext_resource type="Resource" path="res://data/zones/hearthmeadow.tres" id="zone_hearthmeadow"]
 [ext_resource type="Resource" path="res://data/zones/whisperwood.tres" id="zone_whisperwood"]
 [ext_resource type="Resource" path="res://data/zones/mirefen.tres" id="zone_mirefen"]
+[ext_resource type="Resource" path="res://data/zones/ashen_ridge.tres" id="zone_ashen_ridge"]
 [ext_resource type="PackedScene" path="res://src/entities/enemies/dewling.tscn" id="enemy_dewling"]
 [ext_resource type="PackedScene" path="res://src/entities/enemies/thornback_boar.tscn" id="enemy_thornback_boar"]
 [ext_resource type="PackedScene" path="res://src/entities/enemies/cave_spider.tscn" id="enemy_cave_spider"]
@@ -32,6 +33,8 @@
 [ext_resource type="PackedScene" path="res://src/entities/enemies/hollow_shade.tscn" id="enemy_hollow_shade"]
 [ext_resource type="PackedScene" path="res://src/entities/enemies/bog_lurker.tscn" id="enemy_bog_lurker"]
 [ext_resource type="PackedScene" path="res://src/entities/enemies/marsh_shade.tscn" id="enemy_marsh_shade"]
+[ext_resource type="PackedScene" path="res://src/entities/enemies/cinder_imp.tscn" id="enemy_cinder_imp"]
+[ext_resource type="PackedScene" path="res://src/entities/enemies/stone_sentinel.tscn" id="enemy_stone_sentinel"]
 
 [sub_resource type="AtlasTexture" id="tex_Forge"]
 atlas = ExtResource("sheet")
@@ -45,11 +48,15 @@ region = Rect2(80, 112, 16, 16)
 atlas = ExtResource("sheet")
 region = Rect2(192, 416, 32, 32)
 
+[sub_resource type="AtlasTexture" id="tex_HeartEntrance"]
+atlas = ExtResource("sheet")
+region = Rect2(32, 672, 32, 32)
+
 [node name="Overworld" type="Node2D"]
 script = ExtResource("overworld")
 merchant_shop = ExtResource("shop_data")
 forge_recipes = ExtResource("forge_data")
-zones = Array[ExtResource("zone_script")]([ExtResource("zone_haven"), ExtResource("zone_hearthmeadow"), ExtResource("zone_whisperwood"), ExtResource("zone_mirefen")])
+zones = Array[ExtResource("zone_script")]([ExtResource("zone_haven"), ExtResource("zone_hearthmeadow"), ExtResource("zone_whisperwood"), ExtResource("zone_mirefen"), ExtResource("zone_ashen_ridge")])
 
 [node name="World" type="Node2D" parent="."]
 y_sort_enabled = true
@@ -104,6 +111,12 @@ position = Vector2(1272.0, 312.0)
 display_name = "Bogwarden Hale"
 sheet_row = 10
 lines = PackedStringArray("Mind where you step. Half this marsh is mud, and the mud has teeth.", "If the ground looks at you, run. Or hit it. Hitting works.")
+
+[node name="Ashkeeper" parent="World" instance=ExtResource("npc")]
+position = Vector2(1752.0, -632.0)
+display_name = "Ashkeeper Corin"
+sheet_row = 11
+lines = PackedStringArray("Ash in your hair, embers in your boots. Welcome to the ridge.", "The Obsidian Gate is north. What sleeps under it doesn't sleep well.")
 
 [node name="Camp1" type="Node2D" parent="World"]
 position = Vector2(-104.0, 200.0)
@@ -279,6 +292,66 @@ script = ExtResource("camp")
 members = Array[PackedScene]([ExtResource("enemy_bog_lurker"), ExtResource("enemy_bog_lurker"), ExtResource("enemy_marsh_shade")])
 level = 7
 
+[node name="Camp30" type="Node2D" parent="World"]
+position = Vector2(1672.0, -504.0)
+script = ExtResource("camp")
+members = Array[PackedScene]([ExtResource("enemy_cinder_imp"), ExtResource("enemy_cinder_imp")])
+level = 7
+
+[node name="Camp31" type="Node2D" parent="World"]
+position = Vector2(1960.0, -568.0)
+script = ExtResource("camp")
+members = Array[PackedScene]([ExtResource("enemy_cinder_imp"), ExtResource("enemy_cinder_imp"), ExtResource("enemy_cinder_imp")])
+level = 7
+
+[node name="Camp32" type="Node2D" parent="World"]
+position = Vector2(1544.0, -792.0)
+script = ExtResource("camp")
+members = Array[PackedScene]([ExtResource("enemy_stone_sentinel")])
+level = 7
+
+[node name="Camp33" type="Node2D" parent="World"]
+position = Vector2(2024.0, -888.0)
+script = ExtResource("camp")
+members = Array[PackedScene]([ExtResource("enemy_cinder_imp"), ExtResource("enemy_stone_sentinel")])
+level = 8
+
+[node name="Camp34" type="Node2D" parent="World"]
+position = Vector2(2280.0, -760.0)
+script = ExtResource("camp")
+members = Array[PackedScene]([ExtResource("enemy_cinder_imp"), ExtResource("enemy_cinder_imp"), ExtResource("enemy_wisp")])
+level = 8
+
+[node name="Camp35" type="Node2D" parent="World"]
+position = Vector2(1352.0, -1048.0)
+script = ExtResource("camp")
+members = Array[PackedScene]([ExtResource("enemy_stone_sentinel"), ExtResource("enemy_cinder_imp")])
+level = 8
+
+[node name="Camp36" type="Node2D" parent="World"]
+position = Vector2(1704.0, -1112.0)
+script = ExtResource("camp")
+members = Array[PackedScene]([ExtResource("enemy_cinder_imp"), ExtResource("enemy_cinder_imp"), ExtResource("enemy_cinder_imp")])
+level = 8
+
+[node name="Camp37" type="Node2D" parent="World"]
+position = Vector2(2344.0, -1144.0)
+script = ExtResource("camp")
+members = Array[PackedScene]([ExtResource("enemy_stone_sentinel"), ExtResource("enemy_stone_sentinel")])
+level = 9
+
+[node name="Camp38" type="Node2D" parent="World"]
+position = Vector2(2120.0, -1400.0)
+script = ExtResource("camp")
+members = Array[PackedScene]([ExtResource("enemy_cinder_imp"), ExtResource("enemy_cinder_imp"), ExtResource("enemy_stone_sentinel")])
+level = 9
+
+[node name="Camp39" type="Node2D" parent="World"]
+position = Vector2(1288.0, -1400.0)
+script = ExtResource("camp")
+members = Array[PackedScene]([ExtResource("enemy_hollow_shade"), ExtResource("enemy_cinder_imp"), ExtResource("enemy_cinder_imp")])
+level = 9
+
 [node name="WaystoneHaven" type="Node2D" parent="World"]
 position = Vector2(376.0, 200.0)
 script = ExtResource("waystone")
@@ -322,6 +395,18 @@ script = ExtResource("waystone")
 id = &"sunken_shrine"
 title = "Shrine Waystone"
 
+[node name="WaystoneEmberwatch" type="Node2D" parent="World"]
+position = Vector2(1832.0, -648.0)
+script = ExtResource("waystone")
+id = &"emberwatch"
+title = "Emberwatch Waystone"
+
+[node name="WaystoneObsidianGate" type="Node2D" parent="World"]
+position = Vector2(2024.0, -1240.0)
+script = ExtResource("waystone")
+id = &"obsidian_gate"
+title = "Obsidian Gate Waystone"
+
 [node name="Thornwatch" type="Node2D" parent="World"]
 position = Vector2(232.0, -696.0)
 script = ExtResource("landmark")
@@ -359,6 +444,24 @@ script = ExtResource("landmark")
 id = &"ferry_landing"
 title = "The Old Ferry"
 
+[node name="CinderSteps" type="Node2D" parent="World"]
+position = Vector2(1800.0, -440.0)
+script = ExtResource("landmark")
+id = &"cinder_steps"
+title = "The Cinder Steps"
+
+[node name="Emberwatch" type="Node2D" parent="World"]
+position = Vector2(1736.0, -632.0)
+script = ExtResource("landmark")
+id = &"emberwatch"
+title = "Emberwatch"
+
+[node name="ObsidianGate" type="Node2D" parent="World"]
+position = Vector2(1928.0, -1272.0)
+script = ExtResource("landmark")
+id = &"obsidian_gate"
+title = "The Obsidian Gate"
+
 [node name="Light1" type="PointLight2D" parent="World"]
 position = Vector2(200.0, -712.0)
 script = ExtResource("light")
@@ -377,12 +480,25 @@ script = ExtResource("light")
 radius = 64
 tint = Color(0.5, 1.0, 0.80000001192093, 1)
 
+[node name="Light4" type="PointLight2D" parent="World"]
+position = Vector2(1704.0, -648.0)
+script = ExtResource("light")
+radius = 80
+tint = Color(1.0, 0.69999998807907, 0.40000000596046, 1)
+
+[node name="Light5" type="PointLight2D" parent="World"]
+position = Vector2(1928.0, -1320.0)
+script = ExtResource("light")
+radius = 72
+tint = Color(1.0, 0.44999998807907, 0.30000001192093, 1)
+
 [node name="BurrowsEntrance" parent="World" instance=ExtResource("gate")]
 position = Vector2(792.0, 600.0)
 target_scene = "res://src/world/dungeons/burrows.tscn"
 target_spawn = &"FromHub"
 prompt = "Enter"
 title = "The Burrows"
+behind = false
 texture = SubResource("cave_tex")
 
 [node name="HollowEntrance" parent="World" instance=ExtResource("gate")]
@@ -391,7 +507,17 @@ target_scene = "res://src/world/dungeons/hollow.tscn"
 target_spawn = &"FromHub"
 prompt = "Enter"
 title = "The Hollow"
+behind = false
 texture = SubResource("cave_tex")
+
+[node name="HeartEntrance" parent="World" instance=ExtResource("gate")]
+position = Vector2(1928.0, -1304.0)
+target_scene = "res://src/world/dungeons/heart.tscn"
+target_spawn = &"FromRidge"
+prompt = "Enter"
+title = "The Warden's Heart (raid, level 8+)"
+behind = false
+texture = SubResource("tex_HeartEntrance")
 
 [node name="Spawns" type="Node2D" parent="."]
 
@@ -406,6 +532,9 @@ position = Vector2(792.0, 616.0)
 
 [node name="FromHollow" type="Marker2D" parent="Spawns"]
 position = Vector2(-248.0, -1064.0)
+
+[node name="FromHeart" type="Marker2D" parent="Spawns"]
+position = Vector2(1928.0, -1272.0)
 
 [node name="WaystoneHaven" type="Marker2D" parent="Spawns"]
 position = Vector2(376.0, 216.0)
@@ -427,6 +556,12 @@ position = Vector2(1352.0, 296.0)
 
 [node name="WaystoneSunkenShrine" type="Marker2D" parent="Spawns"]
 position = Vector2(1960.0, 24.0)
+
+[node name="WaystoneEmberwatch" type="Marker2D" parent="Spawns"]
+position = Vector2(1832.0, -632.0)
+
+[node name="WaystoneObsidianGate" type="Marker2D" parent="Spawns"]
+position = Vector2(2024.0, -1224.0)
 
 [node name="Projectiles" type="Node2D" parent="."]
 script = ExtResource("pool")

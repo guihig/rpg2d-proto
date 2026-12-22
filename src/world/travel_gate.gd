@@ -22,6 +22,10 @@ const GLOW_RADIUS: int = 40
 @export var frames: int = 1
 ## true: the frames loop (a glow); false: a door that opens near the player.
 @export var loop: bool = false
+## Doors and stairs sit in the wall/floor (drawn behind characters). Off for
+## free-standing entrances outdoors (cave mouths, the raid gate): those
+## y-sort with the world, since z -1 would put them under the ground tiles.
+@export var behind: bool = true
 ## Locked until this EncounterRoom is cleared (optional).
 @export var unlock_room: NodePath
 ## Locked until the character has this flag (optional).
@@ -43,7 +47,7 @@ func _ready() -> void:
 	if _sprite != null and texture != null:
 		_sprite.texture = texture
 		_sprite.hframes = maxi(1, frames)
-	if not loop:
+	if not loop and behind:
 		# Doors and stairs are part of the wall/floor: always behind characters,
 		# even when a player standing at the wall ties with the gate's y.
 		_sprite.z_index = -1

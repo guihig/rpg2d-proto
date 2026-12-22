@@ -90,7 +90,11 @@ Follow-ups noticed during M2 (not blocking):
     10 camps; Mirestead (Bogwarden Hale), the Sunken Shrine, the Old Ferry; 3 quests;
     world map on M (generated picture, zones, waystones, landmarks) with fast travel
     between found waystones; "mire" bot mode
-  - [ ] Phase 4: Ashen Ridge + the Warden raid (lockout, world clock)
+  - [x] Phase 4: Ashen Ridge (levels 7–9) up the Cinder Steps: ash/lava terrains, ash
+    plateau, burnt trees; Cinder Imp and Stone Sentinel (32×32 elite); 10 camps;
+    Emberwatch (Ashkeeper Corin) and the Obsidian Gate; the Warden's Heart as a raid
+    (level 9, 6× HP, loot once per in-game day via `WorldClock` lockouts, clock and
+    raid status on the map); 2 ridge quests; "ridge" bot mode, boss bot at level 8
   - [ ] Phase 5: balance pass
 - [ ] Art follow-ups: pixel font
 

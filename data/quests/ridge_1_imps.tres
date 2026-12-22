@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_udhbg"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_2k2ci"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="3_wstkm"]
+
+[sub_resource type="Resource" id="Resource_1brx8"]
+script = ExtResource("1_udhbg")
+target = &"cinder_imp"
+count = 8
+label = "Cinder imps doused"
+
+[resource]
+script = ExtResource("3_wstkm")
+id = &"ridge_1_imps"
+title = "Sparks on the Wind"
+giver = "Ashkeeper Corin"
+objectives = Array[ExtResource("1_udhbg")]([SubResource("Resource_1brx8")])
+offer_lines = PackedStringArray("The imps blow in off the vents and set everything they touch alight.", "Douse eight of them. They dodge, so don\'t stand still while they spin.")
+reminder_lines = PackedStringArray("Eight imps. They fly at you in spirals, so move sideways.")
+complete_lines = PackedStringArray("Quieter already. Here, you\'ll want better than that on the ridge.")
+reward_gold = 120
+reward_xp = 300
+reward_gear_rarity = 2

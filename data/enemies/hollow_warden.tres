@@ -19,6 +19,7 @@ crit_chance = 0.0
 [resource]
 script = ExtResource("5_172wo")
 title = "The Hollow Warden"
+lockout_id = &"warden_heart"
 phase_thresholds = PackedFloat32Array(0.66, 0.33)
 phase_attacks = Array[PackedStringArray]([PackedStringArray("fan", "slam", "ring", "fan"), PackedStringArray("summon", "spiral", "slam", "fan", "ring"), PackedStringArray("charge", "spiral", "charge", "ring", "slam", "fan")])
 phase_cooldowns = PackedFloat32Array(1.4, 1.1, 0.8)

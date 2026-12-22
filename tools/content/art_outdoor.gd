@@ -7,6 +7,8 @@ extends RefCounted
 ##   row 29: Whisperwood trees (2×3): dark oak (0,29), dead tree (2,29).
 ##   row 37: bog water over earth (Mirefen; murky green, one variant).
 ##   rows 33–35: Mirefen willow (2×3) at (0,33).
+##   row 39: lava over earth (Ashen Ridge; one variant).
+##   rows 42–44: burnt tree (2×3) at (0,42).
 ## Trees and the like are built from shaded shapes with PuppetRenderer.prop.
 ## Small props (flowers, fences, crops, cave mouth) and the meadow enemies are
 ## pixel maps in assets/_source/art/outdoor.txt.
@@ -17,6 +19,8 @@ const BOG_ROW: int = 37
 ## Water keys: bank shadow, shallow rim, open water, glint.
 const WATER_KEYS: String = "bcBc"
 const BOG_KEYS: String = "gGtG"
+const LAVA_ROW: int = 39
+const LAVA_KEYS: String = "rYRz"
 const OAK: Vector2i = Vector2i(0, 26)
 const ROUND_OAK: Vector2i = Vector2i(2, 26)
 const PINE: Vector2i = Vector2i(4, 26)
@@ -26,6 +30,7 @@ const STUMP: Vector2i = Vector2i(9, 26)
 const DARK_OAK: Vector2i = Vector2i(0, 29)
 const DEAD_TREE: Vector2i = Vector2i(2, 29)
 const WILLOW: Vector2i = Vector2i(0, 33)
+const BURNT_TREE: Vector2i = Vector2i(0, 42)
 const LEAVES: String = "gGhH"
 const BARK: String = "nml"
 
@@ -40,6 +45,7 @@ func paint(atlas: Image) -> void:
 	for mask: int in 16:
 		_water(mask, WATER_ROW, WATER_KEYS)
 		_water(mask, BOG_ROW, BOG_KEYS)
+		_water(mask, LAVA_ROW, LAVA_KEYS)
 	var renderer: PuppetRenderer = PuppetRenderer.new()
 	_blit(atlas, renderer.prop(_oak(), Vector2i(32, 48)), OAK)
 	_blit(atlas, renderer.prop(_round_oak(), Vector2i(32, 48)), ROUND_OAK)
@@ -50,6 +56,7 @@ func paint(atlas: Image) -> void:
 	_blit(atlas, renderer.prop(_dark_oak(), Vector2i(32, 48)), DARK_OAK)
 	_blit(atlas, renderer.prop(_dead_tree(), Vector2i(32, 48)), DEAD_TREE)
 	_blit(atlas, renderer.prop(_willow(), Vector2i(32, 48)), WILLOW)
+	_blit(atlas, renderer.prop(_burnt_tree(), Vector2i(32, 48)), BURNT_TREE)
 
 
 func _blit(atlas: Image, image: Image, slot: Vector2i) -> void:
@@ -156,6 +163,25 @@ func _willow() -> Array[Dictionary]:
 				[Vector2(x, 15), Vector2(x, drop)],
 				Vector2(1.1, 0.8),
 				"gG"
+			)
+		)
+	return parts
+
+
+## Ashen Ridge: a charred trunk with a few stubby, blackened branches.
+func _burnt_tree() -> Array[Dictionary]:
+	var parts: Array[Dictionary] = [
+		PuppetParts.limb("trunk", 0, [Vector2(16, 46), Vector2(16, 16)], Vector2(3.0, 2.2), "K12"),
+		PuppetParts.ball("roots", 1, Vector2(16, 45.5), Vector2(5.0, 1.6), "K12"),
+	]
+	for branch: Array in [
+		[Vector2(16, 26), Vector2(9, 18), 1.3],
+		[Vector2(16, 22), Vector2(23, 14), 1.2],
+		[Vector2(16, 17), Vector2(13, 9), 1.0],
+	]:
+		parts.append(
+			PuppetParts.limb(
+				"branch", 5, [branch[0], branch[1]], Vector2(branch[2], branch[2] * 0.7), "K12"
 			)
 		)
 	return parts

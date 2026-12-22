@@ -3,7 +3,7 @@ extends RefCounted
 ## zone enemies (Thornback Boar, Dewling, Barkling) with their loot, the base
 ## level of every enemy (EnemyData.level; camps field them at other levels)
 ## and the zone quests (Elder Maribel -> Scout Fenna at Thornwatch, and
-## Bogwarden Hale at Mirestead).
+## Bogwarden Hale at Mirestead, Ashkeeper Corin at Emberwatch).
 ##
 ## Balance: Hearthmeadow is levels 1–3. A boar is a slow, hard-hitting charger
 ## (telegraphed 0.6 s, so it can be dodged); dewlings are weak and keep their
@@ -12,7 +12,10 @@ extends RefCounted
 ## (defense 2) and shoot aimed 3-seed volleys; spiders, wisps and a few shades
 ## come out of the Hollow into the wood. Mirefen is levels 5–7: bog lurkers
 ## hide in the mud (can't be hit) until you're close, then lunge hard; marsh
-## shades drift and fire slow, wide spirals.
+## shades drift and fire slow, wide spirals. Ashen Ridge is levels 7–9: cinder
+## imps are quick and throw tight fire spirals and aimed bursts; stone
+## sentinels are slow elites (90 HP, defense 6, hardly pushed back) with a
+## long, readable 0.9 s windup before a heavy lunge.
 
 ## Enemy id -> base level. Dungeon enemies sit at their dungeon's range.
 const LEVELS: Dictionary[StringName, int] = {
@@ -21,6 +24,8 @@ const LEVELS: Dictionary[StringName, int] = {
 	&"barkling": 4,
 	&"bog_lurker": 6,
 	&"marsh_shade": 6,
+	&"cinder_imp": 8,
+	&"stone_sentinel": 8,
 	&"cave_spider": 2,
 	&"cave_bat": 2,
 	&"wisp": 4,
@@ -99,6 +104,81 @@ func build_enemies() -> void:
 	_save(dewling, "res://data/enemies/dewling.tres")
 	_build_barkling(potions, gear)
 	_build_mire(potions, gear)
+	_build_ridge(potions, gear)
+
+
+func _build_ridge(potions: LootTable, gear: LootTable) -> void:
+	var spiral: BulletPattern = _save(
+		(
+			_builder
+			. call(
+				&"_pattern",
+				{
+					"count": 3,
+					"spread_degrees": 360.0,
+					"speed": 85.0,
+					"damage": 5,
+					"waves": 8,
+					"wave_delay": 0.08,
+					"rotation_per_wave_degrees": 25.0,
+					"windup": 0.45,
+				}
+			)
+		),
+		"res://data/patterns/cinder_spiral.tres"
+	)
+	var burst: BulletPattern = _save(
+		_builder.call(
+			&"_pattern",
+			{"count": 3, "spread_degrees": 30.0, "speed": 120.0, "damage": 5, "windup": 0.4}
+		),
+		"res://data/patterns/cinder_burst.tres"
+	)
+	var imp_loot: LootTable = LootTable.new()
+	imp_loot.nothing_weight = 14
+	imp_loot.entries = [_sub(potions, 3), _sub(gear, 2)]
+	var imp: EnemyData = EnemyData.new()
+	imp.id = &"cinder_imp"
+	imp.display_name = "Cinder Imp"
+	imp.stats = _builder.call(
+		&"_stats",
+		{&"max_hp": 22, &"attack": 1, &"defense": 1, &"move_speed": 68.0, &"crit_multiplier": 1.5}
+	)
+	imp.xp = 14
+	imp.gold_min = 5
+	imp.gold_max = 10
+	imp.gold_chance = 0.5
+	imp.loot_table = _save(imp_loot, "res://data/loot_tables/cinder_imp.tres")
+	imp.aggro_range = 150.0
+	imp.leash_range = 260.0
+	imp.attack_range = 120.0
+	imp.attack_cooldown = 1.5
+	imp.preferred_distance = 70.0
+	imp.patterns = [spiral, burst]
+	_save(imp, "res://data/enemies/cinder_imp.tres")
+
+	var stone_loot: LootTable = LootTable.new()
+	stone_loot.nothing_weight = 6
+	stone_loot.entries = [
+		_sub(potions, 3), _sub(gear, 4), _builder.call(&"_entry", &"iron_ore", 3, 1, 3)
+	]
+	var sentinel: EnemyData = EnemyData.new()
+	sentinel.id = &"stone_sentinel"
+	sentinel.display_name = "Stone Sentinel"
+	sentinel.stats = _builder.call(
+		&"_stats",
+		{&"max_hp": 90, &"attack": 5, &"defense": 6, &"move_speed": 24.0, &"crit_multiplier": 1.5}
+	)
+	sentinel.xp = 40
+	sentinel.gold_min = 10
+	sentinel.gold_max = 20
+	sentinel.gold_chance = 0.8
+	sentinel.loot_table = _save(stone_loot, "res://data/loot_tables/stone_sentinel.tres")
+	sentinel.aggro_range = 110.0
+	sentinel.leash_range = 220.0
+	sentinel.attack_range = 70.0
+	sentinel.attack_cooldown = 2.2
+	_save(sentinel, "res://data/enemies/stone_sentinel.tres")
 
 
 func _build_mire(potions: LootTable, gear: LootTable) -> void:
@@ -327,6 +407,44 @@ func _build_mire_quests() -> void:
 	shrine.reward_xp = 240
 	shrine.reward_gear_rarity = ItemData.Rarity.RARE
 	_save(shrine, "res://data/quests/mire_2_shrine.tres")
+	_build_ridge_quests()
+
+
+func _build_ridge_quests() -> void:
+	var kill: QuestObjective.Kind = QuestObjective.Kind.KILL
+	var imps: QuestData = _quest(&"ridge_1_imps", "Sparks on the Wind", "Ashkeeper Corin")
+	imps.objectives = [_builder.call(&"_objective", kill, &"cinder_imp", 8, "Cinder imps doused")]
+	imps.offer_lines = [
+		"The imps blow in off the vents and set everything they touch alight.",
+		"Douse eight of them. They dodge, so don't stand still while they spin.",
+	]
+	imps.reminder_lines = ["Eight imps. They fly at you in spirals, so move sideways."]
+	imps.complete_lines = ["Quieter already. Here, you'll want better than that on the ridge."]
+	imps.reward_gold = 120
+	imps.reward_xp = 300
+	imps.reward_gear_rarity = ItemData.Rarity.RARE
+	_save(imps, "res://data/quests/ridge_1_imps.tres")
+
+	var watch: QuestData = _quest(&"ridge_2_watch", "The Stone Watch", "Ashkeeper Corin")
+	watch.requires = [&"ridge_1_imps"]
+	watch.objectives = [
+		_builder.call(&"_objective", kill, &"stone_sentinel", 3, "Stone sentinels broken"),
+		_objective(QuestObjective.Kind.EXPLORE, &"obsidian_gate", "Find the Obsidian Gate"),
+	]
+	watch.offer_lines = [
+		"The sentinels guard the way to the Gate. Old stone, older orders.",
+		"They're slow. When they crouch, they're about to jump: step aside, then strike.",
+		"Break three, and find the Gate. Then you'll know what you're walking into.",
+	]
+	watch.reminder_lines = ["Three sentinels, and the Gate, north of here."]
+	watch.complete_lines = [
+		"You saw it. The Heart is below, and the Warden in it.",
+		"Its spoils come back once a day, they say. Like the tide, but hotter.",
+	]
+	watch.reward_gold = 160
+	watch.reward_xp = 400
+	watch.reward_gear_rarity = ItemData.Rarity.RARE
+	_save(watch, "res://data/quests/ridge_2_watch.tres")
 
 
 func _quest(id: StringName, title: String, giver: String) -> QuestData:

@@ -281,13 +281,10 @@ func _save_map(tile_set: TileSet) -> Error:
 	var terrains: Array[Array] = [["Cobbles", cobbles, Terrain.COBBLE_ROW, Terrain.VARIANTS]]
 	terrains.append_array(_split(grass, "Grass", "grass_row", Terrain.GRASS_ROW, Terrain.VARIANTS))
 	terrains.append_array(_split(water, "Water", "water_row", Terrain.WATER_ROW, 1))
-	for entry: Array in (
-		terrains
-		+ [
-			# Outdoor rock is a grassy plateau with cliff faces, drawn over the grass.
-			["Plateau", rock, Terrain.PLATEAU_ROW, 1],
-		]
-	):
+	# Outdoor rock is a plateau with cliff faces, drawn over the grass. Where two
+	# plateau looks meet, both layers overlap a cell so no seam shows.
+	terrains.append_array(_split(rock, "Plateau", "plateau_row", Terrain.PLATEAU_ROW, 1, true))
+	for entry: Array in terrains:
 		var blend: TileMapLayer = Terrain.make_layer(entry[0], tile_set)
 		_add(root, blend)
 		Terrain.paint(blend, entry[1], entry[2], world, entry[3])
@@ -316,7 +313,12 @@ func _save_map(tile_set: TileSet) -> Error:
 ## [layer name, cells, row, variants] per terrain row used by `cells`: the
 ## style's `key` row, or `default_row` (with `variants`) when it has none.
 func _split(
-	cells: Dictionary, layer_name: String, key: String, default_row: int, variants: int
+	cells: Dictionary,
+	layer_name: String,
+	key: String,
+	default_row: int,
+	variants: int,
+	overlap: bool = false
 ) -> Array[Array]:
 	var by_row: Dictionary[int, Dictionary] = {}
 	for cell: Vector2i in cells:
@@ -324,6 +326,10 @@ func _split(
 		if not by_row.has(row):
 			by_row[row] = {}
 		by_row[row][cell] = true
+		if overlap:
+			for d: Vector2i in [Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN]:
+				if cells.has(cell + d):
+					by_row[row][cell + d] = true
 	var out: Array[Array] = []
 	for row: int in by_row:
 		var name: String = layer_name if row == default_row else "%s%d" % [layer_name, row]

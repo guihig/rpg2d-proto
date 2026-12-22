@@ -34,7 +34,7 @@ Read these before working on a feature:
 - Resolution: 480×270 internal viewport, integer-scaled. Stretch mode `canvas_items`, aspect
   `keep`, nearest filtering.
 - Tile grid: **16×16**. All art is original: the atlas `assets/tilesets/world_atlas.png`
-  (16×38 slots) and the hero sheet `assets/sprites/characters.png` (20×24 native pixel frames;
+  (16×45 slots) and the hero sheet `assets/sprites/characters.png` (20×24 native pixel frames;
   scale), generated
   by `tools/build_art.gd` from `assets/_source/palette.gpl` and the pixel maps in
   `assets/_source/art/*.txt`. Style rules and the slot map are in
@@ -135,7 +135,7 @@ folder. One-off tools: `nix shell nixpkgs#xvfb-run`, `nix shell --inputs-from . 
   `godot --headless -s tools/build_dungeons.gd`
 - Content: `godot --headless -s tools/build_content.gd` (OVERWRITES `data/`; normally edit the
   .tres instead)
-- Top-down bot: `godot --headless --path . -s tools/autoplay.gd -- <secs> <class> [hub|boss|burrows|hollow|wood|mire] [noecho]`
+- Top-down bot: `godot --headless --path . -s tools/autoplay.gd -- <secs> <class> [hub|boss|burrows|hollow|wood|mire|ridge] [noecho] [lv<N>]`
 - Record a bot run:
   `xvfb-run -a -s "-screen 0 1600x900x24" godot --path . --rendering-driver opengl3 -s tools/autoplay.gd --write-movie .tmp/rec/frame.png --fixed-fps 30 -- 40 warrior hub`
   then `ffmpeg -framerate 30 -i .tmp/rec/frame%08d.png -vf "scale=960:540:flags=neighbor" -c:v libx264 -pix_fmt yuv420p out.mp4`.
@@ -146,13 +146,15 @@ folder. One-off tools: `nix shell nixpkgs#xvfb-run`, `nix shell --inputs-from . 
 
 ## Current state (see docs/ROADMAP.md for detail)
 Milestones 0–2 are done. Milestone 3 (vertical slice) is mostly done:
-- **Top-down:** an open world (phases 1–3 of `docs/OPEN_WORLD.md`): Haven (shop, stash,
+- **Top-down:** an open world (phases 1–4 of `docs/OPEN_WORLD.md`): Haven (shop, stash,
   forge, NPC dialogue, quests) inside Hearthmeadow (levels 1–3), Whisperwood (3–5,
-  dimmer, Thornwatch outpost, the Hollow's mouth) north of it and Mirefen (5–7, foggy
-  marsh, Mirestead, ambushing lurkers) east of it: one seamless map with respawning
+  dimmer, Thornwatch outpost, the Hollow's mouth) north of it, Mirefen (5–7, foggy
+  marsh, Mirestead, ambushing lurkers) east of it and Ashen Ridge (7–9, ash and lava,
+  Emberwatch, the Obsidian Gate) north of the marsh: one seamless map with respawning
   enemy camps, waystones, landmarks and cave entrances, and a world map (M) with fast
-  travel between found waystones; two dungeons as instances (rooms lock until cleared),
-  the Hollow Warden boss.
+  travel between found waystones; two dungeons as instances (rooms lock until cleared)
+  and the Warden's Heart raid (the Hollow Warden at level 9 with 6× HP, loot once per
+  in-game day).
 - **Classes and progression:** six classes with data-driven charged attacks, Echoes
   (equippable powers), talents, WoW-style bags, inventory sort, rarer drops, crafting with a
   Smithing skill.
@@ -181,7 +183,9 @@ Key hooks:
 - **Menus** that pause the game extend `MenuScreen` (one open at a time). **Levels** extend
   `Level` (spawn markers + camera limits).
 - **Bosses:** `Boss` extends `Enemy` (phases, roar, telegraphs, HUD bar via group `boss`) and
-  is tuned in `BossData` .tres. The AI is a `Fight` state: `boss_fight.gd`.
+  is tuned in `BossData` .tres. Raids: `BossData.lockout_id` + `WorldClock` (saved in
+  `Character.clock`) give loot once per in-game day; dungeon rooms can set enemy
+  `levels` and `hp_scale`. The AI is a `Fight` state: `boss_fight.gd`.
 - **Crafting:** recipes are `data/crafting/recipes/*.tres`, listed by a `RecipeBook`
   (`haven_forge.tres`); rules in `RecipeData.check()/craft()`. Add recipes in
   `tools/content/craft_content.gd`.

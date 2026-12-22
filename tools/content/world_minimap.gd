@@ -17,11 +17,13 @@ const GROUND: Dictionary[StringName, Color] = {
 	&"hearthmeadow": Color("4f8f43"),
 	&"whisperwood": Color("356a3c"),
 	&"mirefen": Color("5a6e3e"),
+	&"ashen_ridge": Color("6b6680"),
 }
 const WATER: Dictionary[StringName, Color] = {
 	&"hearthmeadow": Color("2f62b0"),
 	&"whisperwood": Color("2a559a"),
 	&"mirefen": Color("24585a"),
+	&"ashen_ridge": Color("c0453b"),
 }
 
 

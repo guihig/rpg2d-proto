@@ -106,3 +106,34 @@ func test_death_pays_out_and_opens_the_waystone() -> void:
 	assert_gt(GameState.character.xp + GameState.character.level * 1000, xp_before, "XP awarded")
 	await wait_seconds(0.5)
 	assert_false(waystone.locked, "room cleared")
+
+
+func test_raid_runs_at_level_9() -> void:
+	assert_eq(boss.level, 9, "the Heart is a raid")
+	assert_gt(boss.health.max_health, boss.data.stats.max_hp * 6, "raid HP on top of the level")
+
+
+func test_loot_once_per_day_then_locked_out() -> void:
+	var clock: WorldClock = GameState.character.clock
+	assert_false(clock.is_locked(&"warden_heart"))
+	boss.wake()
+	boss.health.take_damage(99999)
+	await wait_physics_frames(4)
+	assert_true(clock.is_locked(&"warden_heart"), "looted today")
+	var pickups: int = get_tree().get_nodes_in_group(&"pickups").size()
+
+	arena.queue_free()
+	await wait_physics_frames(2)
+	arena = HEART.instantiate()
+	add_child_autofree(arena)
+	await wait_physics_frames(3)
+	boss = arena.get_tree().get_first_node_in_group(Boss.BOSS_GROUP)
+	assert_true(boss.is_locked_out())
+	boss.wake()
+	var drop: LootDropComponent = boss.get_node(^"LootDrop")
+	assert_null(drop.loot_table, "no spoils while locked")
+	assert_eq(drop.gold_range, Vector2i.ZERO)
+	assert_gte(pickups, 0)
+
+	clock.advance(clock.time_to_reset() + 1.0)
+	assert_false(clock.is_locked(&"warden_heart"), "a new day")

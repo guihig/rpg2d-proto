@@ -67,6 +67,17 @@ func test_mirefen_is_east_and_foggy() -> void:
 	assert_lte(fog.amount, world.zone.fog)
 
 
+func test_ashen_ridge_is_north_of_the_marsh() -> void:
+	await _load_world()
+	world.player.global_position = _cell_center(Vector2i(110, -42))
+	await wait_physics_frames(2)
+	assert_eq(world.zone.id, &"ashen_ridge")
+	assert_string_contains(world.zone.banner_text(), "Lv 7–9")
+	var gate: TravelGate = world.get_node(^"World/HeartEntrance")
+	assert_true(world.zone_at(gate.global_position).id == &"ashen_ridge")
+	assert_false(gate.behind, "outdoor gates y-sort, not under the ground")
+
+
 func test_bog_lurker_hides_until_you_come_close() -> void:
 	await _load_world()
 	var camp: Camp = world.get_node(^"World/Camp20")
@@ -163,7 +174,7 @@ func test_dying_in_an_instance_wakes_you_at_its_entrance() -> void:
 
 func test_every_entrance_and_exit_links_up() -> void:
 	await _load_world()
-	for gate_name: String in ["BurrowsEntrance", "HollowEntrance"]:
+	for gate_name: String in ["BurrowsEntrance", "HollowEntrance", "HeartEntrance"]:
 		var gate: TravelGate = world.get_node(NodePath("World/" + gate_name))
 		var inside: Level = (load(gate.target_scene) as PackedScene).instantiate()
 		assert_not_null(inside.get_node_or_null(NodePath("Spawns/" + gate.target_spawn)))

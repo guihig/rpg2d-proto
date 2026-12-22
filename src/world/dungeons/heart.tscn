@@ -28,7 +28,7 @@ region = Rect2(128, 240, 64, 16)
 script = ExtResource("dungeon")
 title = "The Heart of the Hollow"
 enter_flag = &"reached_heart"
-exit_spawn = &"FromHollow"
+exit_spawn = &"FromHeart"
 
 [node name="World" type="Node2D" parent="."]
 y_sort_enabled = true
@@ -48,21 +48,23 @@ y_sort_enabled = true
 
 [node name="Warden1" parent="World/Arena/Enemies" instance=ExtResource("warden")]
 position = Vector2(240, 112)
+level = 9
+hp_scale = 6.0
 
 [node name="Barriers" type="Node2D" parent="World/Arena"]
 
 [node name="StairsUp" parent="World" instance=ExtResource("gate")]
 position = Vector2(64, 288)
-target_scene = "res://src/world/dungeons/hollow.tscn"
-target_spawn = &"Default"
+target_scene = "res://src/world/overworld/overworld.tscn"
+target_spawn = &"FromHeart"
 prompt = "Flee"
-title = "Back to the Hollow"
+title = "Back up to the ridge"
 texture = SubResource("tex_StairsUp")
 
 [node name="WaystoneHeart" parent="World" instance=ExtResource("gate")]
 position = Vector2(240, 80)
 target_scene = "res://src/world/overworld/overworld.tscn"
-target_spawn = &"FromHollow"
+target_spawn = &"FromHeart"
 prompt = "Return"
 title = "Waystone: back outside"
 texture = SubResource("tex_WaystoneHeart")
@@ -76,7 +78,7 @@ locked_message = "The waystone is dark while the Warden lives."
 [node name="Default" type="Marker2D" parent="Spawns"]
 position = Vector2(240, 288)
 
-[node name="FromHollow" type="Marker2D" parent="Spawns"]
+[node name="FromRidge" type="Marker2D" parent="Spawns"]
 position = Vector2(240, 288)
 
 [node name="Projectiles" type="Node2D" parent="."]

@@ -112,6 +112,17 @@ weak spots, and ideas not yet done. Update it when you finish a feature (alongsi
     straight lines and the pools make a maze (it sidesteps; people won't have that
     problem). First try had the moss terrain striped and the fog too white/thick
     (0.42 → 0.3, greener), and pools too dense (threshold 0.16 → 0.21).
+21. **Open world, phase 4** (2026-12-22): Ashen Ridge + the raid. The Warden at level 9
+    alone died in 6–13 s to level 8 bots (level scaling only adds ~60% HP, and the
+    boss's bullet/slam damage is fixed in BossData), so raids get `hp_scale` (6×): now
+    warrior 43 s and ranger 46 s wins, while mage and rogue each died once and didn't
+    finish in 150 s. That's a raid on a first try; revisit after a real playtest.
+    Lockout: loot is stripped when a locked boss wakes; the lock is set on the kill
+    (after LootDrop has dropped, since it connects to `died` first). Ridge hunts
+    (level 8, 90 s): warrior 12 kills / 1 death, rogue 10, mage 6, ranger 3 (it keeps
+    range on enemies across lava; a bot limit). Bug found: `TravelGate` sprites at
+    z -1 lost the y-sort against the map layers north of y 0, so the Hollow's mouth
+    (phase 2) was invisible; outdoor entrances now set `behind = false`.
 
 ## Design decisions and why
 - **Crafting** (`tools/content/craft_content.gd`):

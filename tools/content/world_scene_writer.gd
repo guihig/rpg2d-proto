@@ -216,8 +216,22 @@ func _entrance(gate: Dictionary) -> void:
 		'target_spawn = &"%s"' % gate.spawn,
 		'prompt = "Enter"',
 		'title = "%s"' % gate.title,
-		'texture = SubResource("cave_tex")',
+		"behind = false",
 	]
+	if gate.has("texture"):
+		var sub_id: String = "tex_%s" % gate.name
+		_subs.append(
+			(
+				(
+					'[sub_resource type="AtlasTexture" id="%s"]\natlas = ExtResource("sheet")\n'
+					% sub_id
+				)
+				+ "region = %s\n" % _rect(gate.texture)
+			)
+		)
+		lines.append('texture = SubResource("%s")' % sub_id)
+	else:
+		lines.append('texture = SubResource("cave_tex")')
 	if gate.has("flag"):
 		lines.append('required_flag = &"%s"' % gate.flag)
 		lines.append('locked_message = "%s"' % gate.locked)

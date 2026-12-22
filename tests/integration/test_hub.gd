@@ -120,10 +120,19 @@ func test_town_wall_blocks_the_player_at_banners_and_gates() -> void:
 		assert_gte(player.global_position.y, 32.0, "wall at column %d stops the player" % x)
 
 
-func test_gate_door_draws_behind_the_player() -> void:
+func test_gate_doors_draw_behind_and_caves_y_sort() -> void:
 	await _load_hub()
-	var gate: TravelGate = hub.get_node(^"World/BurrowsEntrance")
-	assert_lt((gate.get_node(^"Sprite") as Sprite2D).z_index, hub.player.z_index)
+	var cave: TravelGate = hub.get_node(^"World/BurrowsEntrance")
+	assert_eq(
+		(cave.get_node(^"Sprite") as Sprite2D).z_index,
+		hub.player.z_index,
+		"outdoor caves y-sort with the world (z -1 would hide them under the ground)"
+	)
+	var hollow: Level = (load("res://src/world/dungeons/hollow.tscn") as PackedScene).instantiate()
+	add_child_autofree(hollow)
+	await wait_physics_frames(1)
+	var door: TravelGate = hollow.get_node(^"World/HeartDoor")
+	assert_lt((door.get_node(^"Sprite") as Sprite2D).z_index, 0, "doors sit in the wall")
 
 
 func test_equipping_armor_changes_the_player_look() -> void:

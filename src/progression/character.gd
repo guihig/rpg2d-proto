@@ -56,6 +56,8 @@ var appearance: Appearance = Appearance.new()
 ## Where the player last stood in the open world (Continue puts them back).
 var world_position: Vector2 = Vector2.ZERO
 var has_world_position: bool = false
+## World time and raid lockouts. Saved.
+var clock: WorldClock = WorldClock.new()
 
 
 func _init(p_class: ClassData = null) -> void:
@@ -310,6 +312,7 @@ func to_dict() -> Dictionary:
 		"quests": quests.to_dict(),
 		"talents": talents.to_dict(),
 		"flags": flags.keys().map(func(f: StringName) -> String: return String(f)),
+		"clock": clock.to_dict(),
 	}
 
 
@@ -351,4 +354,5 @@ static func from_dict(d: Dictionary, class_lookup: Callable) -> Character:
 	character.talents.load_dict(d.get("talents", {}))
 	for flag: Variant in d.get("flags", []):
 		character.flags[StringName(str(flag))] = true
+	character.clock.load_dict(d.get("clock", {}))
 	return character

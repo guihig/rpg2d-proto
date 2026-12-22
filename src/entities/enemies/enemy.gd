@@ -8,6 +8,8 @@ const GROUP: StringName = &"enemies"
 @export var data: EnemyData
 ## 0 = the data's own level. Camps set it before adding the enemy.
 @export var level: int = 0
+## Extra HP multiplier on top of the level (raid bosses: a long fight).
+@export var hp_scale: float = 1.0
 
 var target: Player
 var pattern_index: int = 0
@@ -25,9 +27,9 @@ func _enter_tree() -> void:
 	if data != null:
 		if level <= 0:
 			level = data.level
-		(get_node(^"Stats") as StatsComponent).base = EnemyScaling.stats(
-			data.stats, data.level, level
-		)
+		var scaled: StatBlock = EnemyScaling.stats(data.stats, data.level, level)
+		scaled.max_hp = maxi(1, roundi(scaled.max_hp * hp_scale))
+		(get_node(^"Stats") as StatsComponent).base = scaled
 		var drop: LootDropComponent = get_node_or_null(^"LootDrop")
 		if drop != null and drop.loot_table == null:
 			drop.loot_table = data.loot_table

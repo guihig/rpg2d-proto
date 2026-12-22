@@ -111,6 +111,23 @@ names, found waystones and landmarks and you; standing at a found waystone you p
 another and travel (the overworld reloads at its marker). Not done: hiding unexplored
 parts of the map.
 
+Phase 4 is done (2026-12-22): Ashen Ridge (levels 7–9) north of Mirefen, up the Cinder
+Steps from the Sunken Shrine. Grey ash ground with ember specks, lava pools (solid,
+like water), an ash-topped plateau (`plateau_row`; two plateau looks overlap a cell so
+no seam shows), burnt and dead trees, ember vents, obsidian rocks. Enemies: the Cinder
+Imp (fast, tight fire spirals and aimed bursts) and the Stone Sentinel (32×32 elite,
+90 HP, defense 6, 0.9 s windup before a heavy lunge). 10 camps; Emberwatch (Ashkeeper
+Corin, waystone) and the Obsidian Gate (raid entrance, waystone). **The Warden's Heart
+is a raid now:** its entrance is the Obsidian Gate (the Hollow's Heart door is sealed),
+the Warden fights at level 9 with 6× HP (`Enemy.hp_scale`, set per room in
+`build_dungeons.gd`), and its loot drops **once per in-game day**: `WorldClock`
+(`Character.clock`, saved; GameState advances it while unpaused; a day is 20 minutes)
+keeps `lockouts`; a locked Warden says so when it wakes and drops nothing; the world
+map shows the clock and the raid's status. Quests: Corin's "Sparks on the Wind" (8
+imps) and "The Stone Watch" (3 sentinels + find the Gate); the Elder's "Heart of the
+Hollow" now points at the ridge (level 8+). Fixed on the way: outdoor cave mouths north
+of Haven were drawn under the ground tiles (`TravelGate.behind`).
+
 ## Phases (each one ends tested, bot-checked, documented and committed)
 1. **Framework + Hearthmeadow.** World builder and layout, Overworld scene with Haven
    inside, ZoneData + banner, Camps (spawn near / despawn far / respawn), enemy levels and
