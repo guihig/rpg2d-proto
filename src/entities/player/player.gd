@@ -152,7 +152,8 @@ func _refresh_look() -> void:
 		return
 	_look_key = key
 	FrameAnimator.use_sheet(sprite, PuppetRenderer.texture_for(character.appearance, looks), 1)
-	sprite.offset = Vector2(0, -8)  # in sheet pixels (×0.5 on screen)
+	# Feet 7 px below the body's origin (where the collision circle sits).
+	sprite.offset = Vector2(0, 7 - (FrameAnimator.HERO_FOOT - FrameAnimator.HERO_SIZE.y / 2))
 	if animator == null:
 		animator = FrameAnimator.new()
 		animator.name = "Animator"

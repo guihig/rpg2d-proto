@@ -1,7 +1,7 @@
 extends SceneTree
 ## Builds the game's art from text sources:
 ##   assets/tilesets/world_atlas.png   tiles, props, items, enemies (16×32 grid of 16 px)
-##   assets/sprites/characters.png     heroes and townsfolk, 32×48 frames (2× detail)
+##   assets/sprites/characters.png     heroes and townsfolk, 20×24 native pixel frames
 ## Sources:
 ##   - assets/_source/palette.gpl: the project palette. The first word of each
 ##     color's name is its key ("k outline" -> 'k'). '.' is transparent.

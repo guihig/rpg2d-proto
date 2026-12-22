@@ -5,11 +5,13 @@ extends Node
 ## Times count game time (delta), so it pauses with the game.
 
 const HEROES_PATH: String = "res://assets/sprites/characters.png"
-## Hero/townsfolk sheet layout (tools/content/art_puppets.gd): frames drawn
-## at 2× detail and shown at HERO_SCALE, so they cover 16×24 world pixels.
+## Hero/townsfolk sheet layout (tools/content/art_puppets.gd): native pixel
+## frames (PuppetRenderer.W×H, about 18 px tall), shown at HERO_SCALE.
 const HERO_FRAMES: int = 8
-const HERO_SIZE: Vector2i = Vector2i(32, 48)
-const HERO_SCALE: float = 0.5
+const HERO_SIZE: Vector2i = Vector2i(PuppetRenderer.W, PuppetRenderer.H)
+const HERO_SCALE: float = 1.0
+## Row of the frame the feet stand on.
+const HERO_FOOT: int = PuppetRenderer.FOOT
 const IDLE_FIRST: int = 0
 const IDLE_COUNT: int = 2
 const WALK_FIRST: int = 2

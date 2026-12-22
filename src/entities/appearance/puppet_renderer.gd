@@ -1,23 +1,34 @@
 class_name PuppetRenderer
 extends RefCounted
 ## Draws a puppet (PuppetParts) into pixels: each pixel gets a 3D normal from
-## its shape, is lit like a soft toy from the top-left, and the light is cut
-## into a few bands along a palette ramp, so it stays clean like pixel art.
-## Parts drawn in front get a soft contour line; the figure gets a thick dark
-## outline. Drawn at 2× detail (32×48) and shown at half scale in the game.
+## its shape, is lit from the top-left, and the light is cut into 3 flat tones
+## of a palette ramp (no blending), with a 1 px dark outline, so characters are
+## plain pixel art (Archvale / Vagante feel). Parts are designed in a 32×48
+## space (DESIGN) and drawn natively at SCALE into W×H frames (~18 px tall).
 ## A sheet is one row of FRAMES: 0-1 idle, 2-5 walk, 6-7 attack.
 ## Used at runtime (the player's look follows their gear) and by
 ## tools/build_art.gd (portraits, townsfolk, armor icons). No autoloads here.
 
 const PALETTE_PATH: String = "res://assets/_source/palette.gpl"
-const W: int = 32
-const H: int = 48
+## The space PuppetParts are designed in.
+const DESIGN: Vector2i = Vector2i(32, 48)
+## A frame: the design drawn at SCALE, moved by SHIFT (feet on row FOOT).
+const W: int = 20
+const H: int = 24
+const SCALE: float = 0.42
+const SHIFT: Vector2 = Vector2(3.3, 3.0)
+const FOOT: int = 22
 const FRAMES: int = 8
 const LIGHT: Vector3 = Vector3(-0.45, -0.65, 0.62)
-const BANDS: int = 6
+const BANDS: int = 3
 const AMBIENT: float = 0.42
-const CONTOUR: float = 0.5
-const OUTLINE_MIX: float = 0.28
+## Inner contour lines between parts: off for characters (they muddy small
+## sprites), on for props (a tree's leaf clumps).
+const CONTOUR: float = 0.0
+const PROP_CONTOUR: float = 0.5
+const OUTLINE_MIX: float = 0.12
+## Smallest eye (frame px) so faces survive the small scale.
+const MIN_EYE: Vector2 = Vector2(0.55, 0.95)
 ## Rendered sheets kept for reuse (key: look); cleared past this size.
 const CACHE_LIMIT: int = 32
 
@@ -77,6 +88,7 @@ static var _palette: Dictionary[String, Color] = {}
 static var _cache: Dictionary[String, ImageTexture] = {}
 
 var _light: Vector3 = LIGHT.normalized()
+var _contour: float = CONTOUR
 var _half: Vector3 = (LIGHT.normalized() + Vector3(0, 0, 1)).normalized()
 var _size: Vector2i = Vector2i(W, H)
 var _color: PackedColorArray = PackedColorArray()
@@ -84,7 +96,7 @@ var _normal: PackedVector3Array = PackedVector3Array()
 var _id: PackedInt32Array = PackedInt32Array()
 
 
-## The animated sheet (FRAMES × 32×48) for `body` wearing `looks`, cached.
+## The animated sheet (FRAMES × W×H) for `body` wearing `looks`, cached.
 static func texture_for(body: Appearance, looks: Array[StringName]) -> ImageTexture:
 	var key: String = body.key() + "|" + ",".join(looks)
 	if _cache.has(key):
@@ -140,15 +152,22 @@ func sheet(parts: Array[Dictionary]) -> Image:
 	return out
 
 
-## One pose, 32×48 with a 2 px outline.
+## One pose as a W×H frame with a 1 px outline. Pose offsets count in frame
+## pixels (a 1 px bob stays 1 px at any SCALE).
 func render(parts: Array[Dictionary], pose: Dictionary) -> Image:
-	return _draw(parts, pose, 1.0, Vector2i(W, H), 2)
+	var moved: Dictionary = {}
+	for tag: String in pose:
+		moved[tag] = [(pose[tag][0] as Vector2) / SCALE, pose[tag][1]]
+	return _draw(parts, moved, SCALE, Vector2i(W, H), 1, &"", SHIFT)
 
 
 ## Still shapes (a tree, a bush) drawn with the same shading on a `size`
 ## canvas, with `passes` px of outline. Used by the art builder for props.
 func prop(parts: Array[Dictionary], size: Vector2i, passes: int = 1) -> Image:
-	return _draw(parts, {}, 1.0, size, passes)
+	_contour = PROP_CONTOUR
+	var image: Image = _draw(parts, {}, 1.0, size, passes)
+	_contour = CONTOUR
+	return image
 
 
 ## A 16×16 item icon for look `id`: a default body wearing it is drawn, then
@@ -159,12 +178,12 @@ func icon(id: StringName) -> Image:
 	if GearLooks.find(id).get("icon_alone", false):
 		parts = parts.filter(func(part: Dictionary) -> bool: return part.get("look", &"") == id)
 	var out: Image = Image.create_empty(16, 16, false, Image.FORMAT_RGBA8)
-	var full: Image = _draw(parts, {}, 1.0, Vector2i(W, H), 0, id)
+	var full: Image = _draw(parts, {}, 1.0, DESIGN, 0, id)
 	var used: Rect2i = full.get_used_rect()
 	if used.size == Vector2i.ZERO:
 		return out
 	var scale: float = minf(1.0, 14.0 / maxf(used.size.x, used.size.y))
-	var size: Vector2i = Vector2i(ceili(W * scale), ceili(H * scale))
+	var size: Vector2i = Vector2i(ceili(DESIGN.x * scale), ceili(DESIGN.y * scale))
 	var drawn: Image = _draw(parts, {}, scale, size, 1, id)
 	used = drawn.get_used_rect()
 	var crop: Vector2i = used.size.min(Vector2i(16, 16))
@@ -179,7 +198,8 @@ func _draw(
 	scale: float,
 	size: Vector2i,
 	passes: int,
-	only: StringName = &""
+	only: StringName = &"",
+	shift: Vector2 = Vector2.ZERO
 ) -> Image:
 	_size = size
 	var count: int = size.x * size.y
@@ -193,7 +213,7 @@ func _draw(
 	_id.fill(-1)
 	var names: Dictionary[String, int] = {}
 	for index: int in parts.size():
-		var part: Dictionary = _scaled(_posed(parts[index], pose), scale)
+		var part: Dictionary = _scaled(_posed(parts[index], pose), scale, shift)
 		_paint(part, index, names)
 		var part_name: String = part.get("name", "")
 		if part_name != "":
@@ -233,18 +253,24 @@ func _posed(part: Dictionary, pose: Dictionary) -> Dictionary:
 	return out
 
 
-func _scaled(part: Dictionary, scale: float) -> Dictionary:
-	if is_equal_approx(scale, 1.0):
+func _scaled(part: Dictionary, scale: float, shift: Vector2 = Vector2.ZERO) -> Dictionary:
+	if is_equal_approx(scale, 1.0) and shift == Vector2.ZERO:
 		return part
 	var out: Dictionary = part.duplicate()
-	for key: String in ["c", "r", "a", "b", "top", "bottom"]:
+	for key: String in ["c", "a", "b", "top", "bottom"]:
 		if out.has(key):
-			out[key] = (out[key] as Vector2) * scale
+			out[key] = (out[key] as Vector2) * scale + shift
+	if out.has("r"):
+		out.r = (out.r as Vector2) * scale
+		if out.shape == "eye":
+			out.r = (out.r as Vector2).max(MIN_EYE)
 	for key: String in ["r0", "r1", "top_hw", "bottom_hw", "bulge"]:
 		if out.has(key):
 			out[key] = float(out[key]) * scale
 	if out.has("rect"):
-		out.rect = Rect2((out.rect as Rect2).position * scale, (out.rect as Rect2).size * scale)
+		out.rect = Rect2(
+			(out.rect as Rect2).position * scale + shift, (out.rect as Rect2).size * scale
+		)
 	return out
 
 
@@ -352,7 +378,10 @@ func _shade(part: Dictionary, n: Vector3, p: Vector2) -> Color:
 	var ramp: String = part.ramp
 	if part.shape == "eye":
 		var glint: Vector2 = (part.c as Vector2) + (part.r as Vector2) * Vector2(-0.3, -0.45)
-		if p.distance_to(glint) < 0.9 * (part.r as Vector2).x / 1.5:
+		if (
+			(part.r as Vector2).x >= 1.0
+			and p.distance_to(glint) < 0.9 * (part.r as Vector2).x / 1.5
+		):
 			return palette_color("w")
 		return palette_color(ramp[0])
 	if part.get("flat", false):
@@ -370,12 +399,14 @@ func _ramp_color(ramp: String, value: float) -> Color:
 	if ramp.length() == 1:
 		return palette_color(ramp)
 	var scaled: float = clampf(value, 0.0, 1.0) * (ramp.length() - 1)
-	var low: int = mini(int(scaled), ramp.length() - 2)
-	return palette_color(ramp[low]).lerp(palette_color(ramp[low + 1]), scaled - low)
+	# Flat pixel-art tones: the nearest ramp color, no blending.
+	return palette_color(ramp[mini(roundi(scaled), ramp.length() - 1)])
 
 
 ## A soft dark line on a part where a part drawn in front of it begins.
 func _contours(parts: Array[Dictionary]) -> void:
+	if _contour <= 0.0:
+		return
 	var lined: PackedColorArray = _color.duplicate()
 	var dark: Color = palette_color("k")
 	for y: int in _size.y:
@@ -395,6 +426,6 @@ func _contours(parts: Array[Dictionary]) -> void:
 					and parts[other].get("seam", true)
 					and parts[other].shape != "decal"
 				):
-					lined[i] = _color[i].lerp(dark, CONTOUR)
+					lined[i] = _color[i].lerp(dark, _contour)
 					break
 	_color = lined

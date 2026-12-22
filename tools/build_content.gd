@@ -63,13 +63,14 @@ func _icon(x: int, y: int) -> AtlasTexture:
 	return icon
 
 
-## Portrait (first frame) of hero sheet row `row`, 32×48 (2× detail), the
+## Portrait (first frame) of hero sheet row `row` (FrameAnimator.HERO_SIZE), the
 ## class's default body, and its starter outfit added to `starting_items`
 ## (the class's own items are appended after).
 func _hero(data: ClassData, row: int) -> void:
 	var portrait: AtlasTexture = AtlasTexture.new()
 	portrait.atlas = load("res://assets/sprites/characters.png")
-	portrait.region = Rect2(0, row * 48, 32, 48)
+	var size: Vector2i = FrameAnimator.HERO_SIZE
+	portrait.region = Rect2(0, row * size.y, size.x, size.y)
 	data.sprite = portrait
 	data.sheet_row = row
 	data.default_appearance = _armor.default_appearance(String(data.id))

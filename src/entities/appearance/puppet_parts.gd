@@ -2,7 +2,8 @@ class_name PuppetParts
 extends RefCounted
 ## Builds a character "puppet" (the parts list PuppetRenderer draws) from an
 ## Appearance (body: skin, hair, eyes, face) and the looks of the armor worn
-## (GearLooks). Frame is 32×48 (2× detail), facing right in a 3/4 view.
+## (GearLooks). Designed in a 32×48 space (PuppetRenderer draws it smaller),
+## facing right in a 3/4 view.
 ##
 ## Part dictionaries (coordinates in frame pixels):
 ##   ball:  c, r                    ellipsoid

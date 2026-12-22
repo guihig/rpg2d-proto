@@ -66,7 +66,8 @@ Follow-ups noticed during M2 (not blocking):
 - [ ] Audio pass
 - [x] Art v2 (smoother): selective tinted outlines and dithered soft shading; blended "dual grid" terrains (rock with cliff faces and shadows, cobbles, grass/moss) with no tile seams; heroes and townsfolk at 16×24 with idle + walk frames (`assets/sprites/characters.png`); doors that swing open as you approach, pulsing waystones, flickering wall torches, 2-frame enemies (`FrameAnimator`)
 - [x] Cave lighting: dark dungeons (`CaveLighting`), flickering torch lights, a player lantern, glowing wisps and waystones; bullets, text, prompts, loot and boss telegraphs stay unshaded; rock occludes light (hard shadows), so light no longer leaks through walls; the boss arena is much darker and the Warden glows violet. Fixed: the town wall's banner tiles had no collision, and gate doors drew over a player standing at the wall
-- [x] Character art v3: shape-built chibi "puppets" at 2× detail (idle/walk/attack)
+- [x] Character art v3: shape-built chibi "puppets" (idle/walk/attack); first at 2× detail,
+  then (user feedback) native pixel art ~18 px tall with flat tones, Archvale/Vagante-like
 - [x] Paperdoll looks: the player's look = body (chosen in a character creator after the class
   card: skin, hairstyle, hair color, eyes, face; saved) + the armor worn. Six armor slots
   (head, shoulders, chest, cloak, legs, feet), 22 armor items with generated icons; each

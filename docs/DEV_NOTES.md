@@ -86,6 +86,11 @@ weak spots, and ideas not yet done. Update it when you finish a feature (alongsi
     NPC positions, tests and the bot's town tour still work. Trees are 2×3 atlas tiles
     (texture_origin puts the foot on the cell); their collision is an invisible trunk tile
     on a Blockers layer, as is water. Camps cost nothing until you're within 360 px.
+18. **Smaller pixel heroes** (2026-12-21): user: the characters "feel wrong a bit, they
+    should be smaller", back to the Archvale / Vagante idea. Kept the paperdoll (shapes +
+    gear looks) but render natively: 20×24 frames at scale 0.42, 3 flat tones, 1 px
+    outline, no inner contours, min eye size; pose offsets count in frame pixels. About
+    25% smaller on screen than the 2× detail version. Props (trees) keep contours.
 
 ## Design decisions and why
 - **Crafting** (`tools/content/craft_content.gd`):

@@ -296,15 +296,15 @@ func _draw_character(player: Player, at: Vector2) -> void:
 	var c: Control = _canvas
 	var character: Character = player.character
 	var stats: StatsComponent = player.stats
-	# The character as they look now (their gear), first idle frame at 2× detail.
+	# The character as they look now (their gear), first idle frame at 2×.
 	var look: Texture2D = player.sprite.texture
 	if look != null:
 		var frame: Vector2 = Vector2(PuppetRenderer.W, PuppetRenderer.H)
 		c.draw_rect(
-			Rect2(at + PREVIEW_OFFSET - Vector2(2, 2), frame + Vector2(4, 4)), UiTheme.PANEL
+			Rect2(at + PREVIEW_OFFSET - Vector2(2, 2), frame * 2.0 + Vector2(4, 4)), UiTheme.PANEL
 		)
 		c.draw_texture_rect_region(
-			look, Rect2(at + PREVIEW_OFFSET, frame), Rect2(Vector2.ZERO, frame)
+			look, Rect2(at + PREVIEW_OFFSET, frame * 2.0), Rect2(Vector2.ZERO, frame)
 		)
 	UiTheme.draw_text(
 		c, at, "%s  Lv %d" % [character.class_data.display_name, character.level], UiTheme.ACCENT

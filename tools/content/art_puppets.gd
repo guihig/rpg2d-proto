@@ -45,7 +45,7 @@ const BAKED: Array[Array] = [
 		[1, 0, 0, 0, 3],
 		[&"merchant_cap", &"merchant_apron", &"travel_trousers", &"leather_boots"]
 	],
-	["smith", [2, 5, 3, 0, 4], [&"smith_apron", &"dark_trousers", &"leather_boots"]],
+	["smith", [2, 5, 3, 0, 3], [&"smith_apron", &"dark_trousers", &"leather_boots"]],
 	["elder", [0, 2, 4, 0, 1], [&"elder_shawl", &"elder_dress", &"soft_shoes"]],
 ]
 

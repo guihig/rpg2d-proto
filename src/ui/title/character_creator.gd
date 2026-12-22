@@ -12,8 +12,8 @@ signal cancelled
 const OPTIONS: Array[StringName] = [&"skin", &"hair_style", &"hair_color", &"eyes", &"face"]
 const OPTION_NAMES: Array[String] = ["Skin", "Hair", "Hair color", "Eyes", "Face"]
 const PREVIEW_AT: Vector2 = Vector2(96, 70)
-## The preview is drawn at 2× the sheet (4× world size) so details read.
-const PREVIEW_SCALE: float = 2.0
+## The preview is drawn at 4× the sheet so details read.
+const PREVIEW_SCALE: float = 4.0
 const ROWS_AT: Vector2 = Vector2(232, 78)
 const ROW_SIZE: Vector2 = Vector2(150, 16)
 

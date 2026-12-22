@@ -1,8 +1,8 @@
 # Art & Asset Pipeline
 
 All art is original and built from text: `tools/build_art.gd` paints
-`assets/tilesets/world_atlas.png` (256×384, a 16×24 grid of 16 px tiles) and
-`assets/sprites/characters.png` (heroes and townsfolk, 16×24 frames) from the palette and
+`assets/tilesets/world_atlas.png` (256×512, a 16×32 grid of 16 px tiles) and
+`assets/sprites/characters.png` (heroes and townsfolk, 20×24 frames) from the palette and
 pixel maps in `assets/_source/`. No third-party art is used. (The Kenney Tiny Dungeon
 placeholder pack was removed in the art pass, 2026-12-21.)
 
@@ -31,10 +31,12 @@ Soul** (colorful chibi heroes with bold class silhouettes).
   in `src/entities/appearance/`: `PuppetParts` makes the body from an `Appearance` (skin,
   hair style/color, eyes, face) and `GearLooks` adds one look per worn armor piece (helms
   and hoods hide the hair; sleeves, legs and boots restyle the limbs). `PuppetRenderer`
-  draws them **at runtime** (cached) at **2× detail** (32×48 frames), shown at half scale, so
-  they cover 16×24 world pixels but look smoother than the tiles. Light comes from the top
-  left and is cut into 6 bands along palette ramps (blended between ramp colors), so they
-  keep a clean pixel-art feel. Inner contour lines separate parts; the outline is 2 px.
+  draws them **at runtime** (cached). Parts are designed in a 32×48 space and drawn
+  **natively** at scale 0.42 into 20×24 frames (about 18 px tall, feet on row 22), at the
+  same pixel size as the tiles: plain pixel art in the spirit of Archvale / Vagante (user
+  feedback 2026-12-21: the 2× detail heroes were too big and too smooth). Light from the
+  top left gives 3 flat tones per ramp (no blending), a 1 px dark outline, no inner
+  contours (props keep them). Eyes have a minimum size so faces survive.
 - **Animation:** heroes and townsfolk get 2 idle + 4 walk + 2 attack frames: poses in
   `PuppetRenderer.POSES` move and swing tagged parts (head, body, arms, legs). Enemies
   have 2 frames (row 16), doors 4 opening frames, the waystone a 4-frame glow, wall torches a
@@ -132,7 +134,7 @@ item in `tools/content/armor_content.gd`, then rebuild art and content.
 Note: `palette.gpl` is read at runtime by `PuppetRenderer`; an export build must include
 it (add `*.gpl` to the export filter).
 
-`characters.png` rows (prebaked portraits, `art_puppets.gd` BAKED; players are rendered live) (8 frames of 32×48 each: idle 0–1, walk 2–5, attack 6–7): warrior 0, ranger 1, mage 2,
+`characters.png` rows (prebaked portraits, `art_puppets.gd` BAKED; players are rendered live) (8 frames of 20×24 each: idle 0–1, walk 2–5, attack 6–7): warrior 0, ranger 1, mage 2,
 rogue 3, summoner 4, druid 5, merchant 6, smith 7, elder 8. Classes point at their row with
 `ClassData.sheet_row`, NPCs with `Npc.sheet_row`.
 

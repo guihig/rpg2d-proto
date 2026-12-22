@@ -15,7 +15,7 @@ signal interacted(npc: Npc)
 @export var lines: PackedStringArray = []
 ## Idle bob (off for objects like chests).
 @export var bob: bool = true
-## Row in the hero sheet (assets/sprites/characters.png): 16×24 with idle
+## Row in the hero sheet (assets/sprites/characters.png): 20×24 with idle
 ## frames. -1 = a plain `texture`.
 @export var sheet_row: int = -1
 
@@ -40,7 +40,8 @@ func _ready() -> void:
 
 func _use_hero_sheet() -> void:
 	FrameAnimator.use_hero_sheet(sprite, sheet_row)
-	sprite.position.y = -12.0
+	# Feet on the node's origin.
+	sprite.position.y = -(FrameAnimator.HERO_FOOT - FrameAnimator.HERO_SIZE.y / 2.0)
 	bob = false  # the idle frames breathe on their own
 	var animator: FrameAnimator = FrameAnimator.new()
 	animator.sprite = sprite
