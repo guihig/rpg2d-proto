@@ -9,6 +9,10 @@ extends RefCounted
 const ROCK_ROW: int = 12
 const COBBLE_ROW: int = 13
 const GRASS_ROW: int = 14
+## Water over earth (tools/content/art_outdoor.gd): one variant.
+const WATER_ROW: int = 24
+## Grassy plateau with cliff faces (outdoor rock; art_terrain.gd): one variant.
+const PLATEAU_ROW: int = 25
 const TILE: int = 16
 ## Rows between a terrain's variants (see art_terrain.gd).
 const VARIANT_OFFSET: int = 5
@@ -40,10 +44,13 @@ static func mask_at(cells: Dictionary, cell: Vector2i) -> int:
 
 ## Paints `cells` (a set of map cells) as terrain `row` over `bounds` (in map
 ## cells; one extra row and column are covered for the far edges).
-static func paint(layer: TileMapLayer, cells: Dictionary, row: int, bounds: Rect2i) -> void:
+## `variants`: how many variant rows the terrain has (VARIANT_OFFSET apart).
+static func paint(
+	layer: TileMapLayer, cells: Dictionary, row: int, bounds: Rect2i, variants: int = VARIANTS
+) -> void:
 	for y: int in range(bounds.position.y, bounds.end.y + 1):
 		for x: int in range(bounds.position.x, bounds.end.x + 1):
 			var mask: int = mask_at(cells, Vector2i(x, y))
 			if mask != 0:
-				var variant: int = posmod((x * 73856093) ^ (y * 19349663), 7) % VARIANTS
+				var variant: int = posmod((x * 73856093) ^ (y * 19349663), 7) % variants
 				layer.set_cell(Vector2i(x, y), 0, Vector2i(mask, row + variant * VARIANT_OFFSET))

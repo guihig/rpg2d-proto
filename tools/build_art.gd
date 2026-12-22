@@ -1,6 +1,6 @@
 extends SceneTree
 ## Builds the game's art from text sources:
-##   assets/tilesets/world_atlas.png   tiles, props, items, enemies (16×24 grid of 16 px)
+##   assets/tilesets/world_atlas.png   tiles, props, items, enemies (16×32 grid of 16 px)
 ##   assets/sprites/characters.png     heroes and townsfolk, 32×48 frames (2× detail)
 ## Sources:
 ##   - assets/_source/palette.gpl: the project palette. The first word of each
@@ -21,12 +21,13 @@ extends SceneTree
 
 const ArtTerrain = preload("res://tools/content/art_terrain.gd")
 const ArtPuppets = preload("res://tools/content/art_puppets.gd")
+const ArtOutdoor = preload("res://tools/content/art_outdoor.gd")
 const PALETTE_PATH: String = "res://assets/_source/palette.gpl"
 const ART_DIR: String = "res://assets/_source/art/"
 const OUT_PATH: String = "res://assets/tilesets/world_atlas.png"
 const HEROES_PATH: String = "res://assets/sprites/characters.png"
 const TILE: int = 16
-const SHEET: Vector2i = Vector2i(16, 24)
+const SHEET: Vector2i = Vector2i(16, 32)
 const BAYER: Array[int] = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5]
 const SHADOW: Color = Color(0.08, 0.04, 0.12)
 
@@ -43,6 +44,7 @@ func _init() -> void:
 	image = Image.create_empty(SHEET.x * TILE, SHEET.y * TILE, false, Image.FORMAT_RGBA8)
 	_paint_tiles()
 	ArtTerrain.new(self).paint()
+	ArtOutdoor.new(self).paint(image)
 	for file: String in DirAccess.get_files_at(ART_DIR):
 		if file.ends_with(".txt"):
 			_parse(ART_DIR + file)

@@ -1,0 +1,125 @@
+extends GutTest
+## The open world (docs/OPEN_WORLD.md): zones, camps, waystones, instances,
+## saved position.
+
+const WORLD: PackedScene = preload("res://src/world/overworld/overworld.tscn")
+const BURROWS: PackedScene = preload("res://src/world/dungeons/burrows.tscn")
+
+var world: Overworld
+var _old_save_dir: String
+
+
+func before_each() -> void:
+	_old_save_dir = SaveManager.save_dir
+	SaveManager.save_dir = "user://test_saves_world/"
+	GameState.new_character(&"warrior")
+	GameState.spawn_point = &"Default"
+
+
+func after_each() -> void:
+	get_tree().paused = false
+	SaveManager.delete_save()
+	SaveManager.save_dir = _old_save_dir
+	GameState.spawn_point = &"Default"
+
+
+func _load_world() -> void:
+	world = WORLD.instantiate()
+	add_child_autofree(world)
+	await wait_physics_frames(2)
+
+
+func _cell_center(cell: Vector2i) -> Vector2:
+	return Vector2(cell * 16) + Vector2(8, 8)
+
+
+func test_zones_and_banner() -> void:
+	await _load_world()
+	assert_eq(world.zone.id, &"haven", "the start is in town")
+	world.player.global_position = Vector2(240, 520)
+	await wait_physics_frames(2)
+	assert_eq(world.zone.id, &"hearthmeadow")
+	assert_string_contains(world.zone.banner_text(), "Lv 1–3")
+
+
+func test_camp_wakes_near_sleeps_far_and_respawns() -> void:
+	await _load_world()
+	var camp: Camp = world.get_node(^"World/Camp6")
+	assert_gt(world.player.global_position.distance_to(camp.global_position), camp.wake_distance)
+	assert_eq(camp.phase, Camp.Phase.ASLEEP, "far camps have no enemies")
+	assert_eq(camp.alive().size(), 0)
+	world.player.global_position = camp.global_position + Vector2(0, 200)
+	await wait_physics_frames(20)
+	assert_eq(camp.phase, Camp.Phase.AWAKE)
+	assert_eq(camp.alive().size(), camp.members.size())
+	assert_eq(camp.alive()[0].level, camp.level)
+	world.player.global_position = camp.global_position + Vector2(-camp.sleep_distance - 40, 0)
+	await wait_physics_frames(20)
+	assert_eq(camp.phase, Camp.Phase.ASLEEP, "left alone, the camp sleeps again")
+	camp.spawn()
+	for enemy: Enemy in camp.alive():
+		enemy.health.take_damage(9999)
+	await wait_physics_frames(20)
+	assert_eq(camp.phase, Camp.Phase.RESPAWNING)
+	camp._timer = 0.0
+	await wait_physics_frames(20)
+	assert_eq(camp.phase, Camp.Phase.ASLEEP, "back after the timer")
+
+
+func test_waystone_is_found_by_walking_up_and_used_on_death() -> void:
+	await _load_world()
+	var stone: Waystone = world.get_node(^"World/WaystoneBurrows")
+	assert_false(stone.is_discovered())
+	var far_corner: Vector2 = stone.global_position + Vector2(40, 40)
+	assert_eq(world.respawn_point(far_corner), &"WaystoneHaven", "only Haven's is known")
+	world.player.global_position = stone.global_position + Vector2(0, 10)
+	await wait_physics_frames(3)
+	assert_true(stone.is_discovered())
+	assert_true(GameState.character.has_flag(Waystone.flag_for(&"burrows")))
+	assert_eq(world.respawn_point(far_corner), &"WaystoneBurrows")
+	assert_not_null(world.get_node(^"Spawns/WaystoneBurrows"))
+
+
+func test_dying_in_an_instance_wakes_you_at_its_entrance() -> void:
+	var dungeon: Dungeon = BURROWS.instantiate()
+	add_child_autofree(dungeon)
+	await wait_physics_frames(2)
+	assert_eq(dungeon.respawn_point(Vector2.ZERO), &"FromBurrows")
+
+
+func test_every_entrance_and_exit_links_up() -> void:
+	await _load_world()
+	for gate_name: String in ["BurrowsEntrance", "HollowEntrance"]:
+		var gate: TravelGate = world.get_node(NodePath("World/" + gate_name))
+		var inside: Level = (load(gate.target_scene) as PackedScene).instantiate()
+		assert_not_null(inside.get_node_or_null(NodePath("Spawns/" + gate.target_spawn)))
+		for node: Node in inside.get_node(^"World").get_children():
+			var exit: TravelGate = node as TravelGate
+			if exit != null and exit.target_scene == GameState.WORLD_SCENE:
+				assert_not_null(
+					world.get_node_or_null(NodePath("Spawns/" + exit.target_spawn)),
+					"%s leads to a spawn that exists" % exit.name
+				)
+		inside.free()
+
+
+func test_continue_puts_you_where_you_stood() -> void:
+	var character: Character = GameState.character
+	character.world_position = Vector2(-300, 400)
+	character.has_world_position = true
+	var copy: Character = Character.from_dict(character.to_dict(), GameState.get_class_data)
+	assert_eq(copy.world_position, Vector2(-300, 400))
+	GameState.spawn_point = Overworld.SAVED_SPAWN
+	await _load_world()
+	assert_eq(world.player.global_position, Vector2(-300, 400))
+
+
+func test_water_and_trees_block_the_way() -> void:
+	await _load_world()
+	var player: Player = world.player
+	var pond: Vector2 = _cell_center(Vector2i(-17, 18))
+	player.global_position = pond + Vector2(0, -12 * 16)
+	for i: int in 120:
+		player.velocity = Vector2(0, 120)
+		player.move_and_slide()
+	assert_lt(player.global_position.y, pond.y - 3 * 16, "the pond stops the player")

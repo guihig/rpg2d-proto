@@ -78,6 +78,11 @@ instanced zones with predefined maps (like WoW)". Decisions (asked):
   Ashen Ridge: *Cinder Imp* (fast, fire spirals), *Stone Sentinel* (slow elite). They reuse
   the existing enemy states and bullet patterns; mostly new data + art.
 
+## Status
+Phase 1 is done (2026-12-21). What differs from the plan above: outdoor cliffs are a
+grassy plateau terrain covered in trees (the cave rock read as a black pit in daylight),
+and zone tints wait for Whisperwood. Camps don't patrol yet (no wanderers).
+
 ## Phases (each one ends tested, bot-checked, documented and committed)
 1. **Framework + Hearthmeadow.** World builder and layout, Overworld scene with Haven
    inside, ZoneData + banner, Camps (spawn near / despawn far / respawn), enemy levels and

@@ -95,6 +95,7 @@ func _show_menu() -> void:
 
 func _on_continue() -> void:
 	if SaveManager.load_game() == OK:
+		GameState.spawn_point = Overworld.SAVED_SPAWN
 		SceneRouter.change_scene(GameState.start_scene())
 	else:
 		_info.visible = true

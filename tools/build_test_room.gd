@@ -10,7 +10,7 @@ const TILESET_PATH: String = "res://assets/tilesets/world_tiles.tres"
 const SCENE_PATH: String = "res://src/world/test_room_map.tscn"
 
 const TILE: int = 16
-const SHEET: Vector2i = Vector2i(16, 24)
+const SHEET: Vector2i = Vector2i(16, 32)
 ## Physics layer 1 = "world" (see [layer_names] in project.godot).
 const WORLD_LAYER: int = 1
 
@@ -56,7 +56,23 @@ const SOLID: Array[Vector2i] = [
 const OCCLUDE_FULL: Array[Vector2i] = [Vector2i(0, 0), Vector2i(0, 2)]
 const OCCLUDE_TOP_HALF: Array[Vector2i] = [Vector2i(0, 1)]
 ## Props: collider on the bottom part only, so characters can overlap their tops.
-const PROPS: Array[Vector2i] = [PILLAR, BARREL, CHEST]
+## Outdoors: bush (6,26), rock (8,26), stump (9,26), signpost (9,27).
+const PROPS: Array[Vector2i] = [
+	PILLAR, BARREL, CHEST, Vector2i(6, 26), Vector2i(8, 26), Vector2i(9, 26), Vector2i(9, 27)
+]
+## Fence and fence post: a full-width collider on the bottom half.
+const FENCES: Array[Vector2i] = [Vector2i(10, 26), Vector2i(11, 26)]
+## Invisible blockers the world builder paints on its Blockers layer: a full
+## tile (water) and a trunk (under trees, whose big tiles have no collider).
+const BLOCK_FULL: Vector2i = Vector2i(15, 26)
+const BLOCK_TRUNK: Vector2i = Vector2i(15, 27)
+## Big tiles (trees): first cell -> size in cells. Drawn with their foot on
+## the cell (texture_origin), y-sorted by the foot.
+const BIG: Dictionary[Vector2i, Vector2i] = {
+	Vector2i(0, 26): Vector2i(2, 3),
+	Vector2i(2, 26): Vector2i(2, 3),
+	Vector2i(4, 26): Vector2i(2, 3)
+}
 
 ## Animated tiles: first frame -> [frame count, seconds per frame]. The other
 ## frames sit to its right in the atlas and are not tiles of their own.
@@ -108,22 +124,39 @@ func _build_tile_set(texture: Texture2D) -> TileSet:
 	for first: Vector2i in ANIMATED:
 		for i: int in range(1, ANIMATED[first][0]):
 			skip[first + Vector2i(i, 0)] = true
+	for first: Vector2i in BIG:
+		for dy: int in BIG[first].y:
+			for dx: int in BIG[first].x:
+				if dx != 0 or dy != 0:
+					skip[first + Vector2i(dx, dy)] = true
 	for y: int in SHEET.y:
 		for x: int in SHEET.x:
 			var coords: Vector2i = Vector2i(x, y)
 			if skip.has(coords):
 				continue
-			source.create_tile(coords)
+			source.create_tile(coords, BIG.get(coords, Vector2i.ONE))
+			if BIG.has(coords):
+				# Foot on the cell: the texture's bottom row sits 6 px below its center.
+				var big: Vector2i = BIG[coords] * TILE
+				source.get_tile_data(coords, 0).texture_origin = Vector2i(
+					0, big.y / 2 - TILE / 2 - 6
+				)
 			if ANIMATED.has(coords):
 				source.set_tile_animation_columns(coords, ANIMATED[coords][0])
 				source.set_tile_animation_frames_count(coords, ANIMATED[coords][0])
 				for i: int in ANIMATED[coords][0]:
 					source.set_tile_animation_frame_duration(coords, i, ANIMATED[coords][1])
 			var shape: PackedVector2Array = []
-			if coords in SOLID:
+			if coords in SOLID or coords == BLOCK_FULL:
 				shape = full
 			elif coords in PROPS:
 				shape = base
+			elif coords in FENCES:
+				shape = [
+					Vector2(-half, 0), Vector2(half, 0), Vector2(half, half), Vector2(-half, half)
+				]
+			elif coords == BLOCK_TRUNK:
+				shape = [Vector2(-4, -2), Vector2(4, -2), Vector2(4, 6), Vector2(-4, 6)]
 			if not shape.is_empty():
 				var data: TileData = source.get_tile_data(coords, 0)
 				data.add_collision_polygon(0)

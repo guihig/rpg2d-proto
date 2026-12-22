@@ -26,6 +26,12 @@ func _place_player() -> void:
 	GameState.spawn_point = &"Default"
 
 
+## Spawn marker to wake at after the player dies at `at` (the scene to load is
+## always GameState.start_scene()). Overworld and Dungeon override it.
+func respawn_point(_at: Vector2) -> StringName:
+	return &"Revive"
+
+
 func _fit_camera() -> void:
 	var ground: TileMapLayer = map.get_node(^"Ground")
 	var used: Rect2i = ground.get_used_rect()

@@ -1,0 +1,228 @@
+extends RefCounted
+## Writes src/world/overworld/overworld.tscn as text for tools/build_world.gd
+## (like tools/build_dungeons.gd does for dungeons): the Overworld root with
+## its zones, the map, Haven's folk, camps, waystones, instance entrances,
+## spawn markers and the UI. Scripts that need autoloads are only referenced
+## by path, never loaded here (tool scripts run before autoloads exist).
+
+const SCENE_PATH: String = "res://src/world/overworld/overworld.tscn"
+const MAP_PATH: String = "res://src/world/overworld/world_map.tscn"
+const ZONE_DIR: String = "res://data/zones/"
+const TILE: int = 16
+## The cave mouth (atlas (12, 26), 2×2 tiles).
+const CAVE_REGION: Rect2 = Rect2(192, 416, 32, 32)
+
+var _ext: PackedStringArray = []
+var _subs: PackedStringArray = []
+var _nodes: PackedStringArray = []
+
+
+func write(layout: Object) -> Error:
+	_ext_resources(layout)
+	_root(layout)
+	_nodes.append('[node name="World" type="Node2D" parent="."]\ny_sort_enabled = true\n')
+	_nodes.append('[node name="Map" parent="World" instance=ExtResource("map")]\n')
+	_nodes.append(
+		(
+			'[node name="Player" parent="World" instance=ExtResource("player")]\nposition = %s\n'
+			% _v(layout.PLAYER_START)
+		)
+	)
+	for npc: Dictionary in layout.NPCS:
+		_npc(npc)
+	for i: int in layout.CAMPS.size():
+		_camp(i, layout.CAMPS[i])
+	for stone: Dictionary in layout.WAYSTONES:
+		_waystone(stone)
+	_subs.append(
+		(
+			'[sub_resource type="AtlasTexture" id="cave_tex"]\natlas = ExtResource("sheet")\n'
+			+ "region = %s\n" % _rect(CAVE_REGION)
+		)
+	)
+	for gate: Dictionary in layout.ENTRANCES:
+		_entrance(gate)
+	_spawns(layout)
+	_ui()
+	var text: String = (
+		"[gd_scene format=3]\n\n%s\n\n%s\n%s\n"
+		% ["\n".join(_ext), "\n".join(_subs), "\n".join(_nodes)]
+	)
+	var file: FileAccess = FileAccess.open(SCENE_PATH, FileAccess.WRITE)
+	if file == null:
+		return FileAccess.get_open_error()
+	file.store_string(text)
+	file.close()
+	return OK
+
+
+func _ext_resources(layout: Object) -> void:
+	var paths: Array[Array] = [
+		["Script", "res://src/world/overworld/overworld.gd", "overworld"],
+		["Script", "res://src/world/overworld/zone_data.gd", "zone_script"],
+		["Script", "res://src/world/overworld/camp.gd", "camp"],
+		["Script", "res://src/world/overworld/waystone.gd", "waystone"],
+		["PackedScene", MAP_PATH, "map"],
+		["PackedScene", "res://src/entities/player/player.tscn", "player"],
+		["PackedScene", "res://src/entities/npcs/npc.tscn", "npc"],
+		["PackedScene", "res://src/world/travel_gate.tscn", "gate"],
+		["Script", "res://src/combat/projectiles/projectile_pool.gd", "pool"],
+		["PackedScene", "res://src/ui/hud/hud.tscn", "hud"],
+		["PackedScene", "res://src/ui/inventory/inventory_screen.tscn", "inventory"],
+		["Script", "res://src/ui/shop/shop_screen.gd", "shop"],
+		["Script", "res://src/ui/stash/stash_screen.gd", "stash"],
+		["Script", "res://src/ui/crafting/craft_screen.gd", "craft"],
+		["Resource", "res://data/shops/haven_merchant.tres", "shop_data"],
+		["Resource", "res://data/crafting/haven_forge.tres", "forge_data"],
+		["Texture2D", "res://assets/tilesets/world_atlas.png", "sheet"],
+	]
+	for zone: Dictionary in layout.ZONES:
+		paths.append(["Resource", ZONE_DIR + "%s.tres" % zone.id, "zone_%s" % zone.id])
+	for id: StringName in layout.ENEMY_SCENES:
+		paths.append(["PackedScene", layout.ENEMY_SCENES[id], "enemy_%s" % id])
+	for entry: Array in paths:
+		_ext.append('[ext_resource type="%s" path="%s" id="%s"]' % entry)
+
+
+func _root(layout: Object) -> void:
+	var zones: PackedStringArray = []
+	for zone: Dictionary in layout.ZONES:
+		zones.append('ExtResource("zone_%s")' % zone.id)
+	_nodes.append('[node name="Overworld" type="Node2D"]')
+	_nodes.append('script = ExtResource("overworld")')
+	_nodes.append('merchant_shop = ExtResource("shop_data")')
+	_nodes.append('forge_recipes = ExtResource("forge_data")')
+	_nodes.append('zones = Array[ExtResource("zone_script")]([%s])\n' % ", ".join(zones))
+
+
+func _npc(npc: Dictionary) -> void:
+	var lines: PackedStringArray = [
+		'[node name="%s" parent="World" instance=ExtResource("npc")]' % npc.name,
+		"position = %s" % _v(npc.pos),
+		'display_name = "%s"' % npc.display,
+	]
+	if npc.has("row"):
+		lines.append("sheet_row = %d" % npc.row)
+	if npc.get("flip", false):
+		lines.append("flip = true")
+	if npc.has("texture"):
+		var sub_id: String = "tex_%s" % npc.name
+		_subs.append(
+			(
+				(
+					'[sub_resource type="AtlasTexture" id="%s"]\natlas = ExtResource("sheet")\n'
+					% sub_id
+				)
+				+ "region = %s\n" % _rect(npc.texture)
+			)
+		)
+		lines.append('texture = SubResource("%s")' % sub_id)
+	if npc.has("prompt"):
+		lines.append('prompt = "%s"' % npc.prompt)
+	if npc.get("still", false):
+		lines.append("bob = false")
+	if npc.has("lines"):
+		var quoted: PackedStringArray = []
+		for line: String in npc.lines:
+			quoted.append('"%s"' % line)
+		lines.append("lines = PackedStringArray(%s)" % ", ".join(quoted))
+	_nodes.append("\n".join(lines) + "\n")
+
+
+func _camp(index: int, camp: Dictionary) -> void:
+	var members: PackedStringArray = []
+	for id: StringName in camp.members:
+		members.append('ExtResource("enemy_%s")' % id)
+	(
+		_nodes
+		. append(
+			(
+				"\n"
+				. join(
+					[
+						'[node name="Camp%d" type="Node2D" parent="World"]' % (index + 1),
+						"position = %s" % _v(_center(Vector2(camp.cell))),
+						'script = ExtResource("camp")',
+						"members = Array[PackedScene]([%s])" % ", ".join(members),
+						"level = %d\n" % camp.level,
+					]
+				)
+			)
+		)
+	)
+
+
+func _waystone(stone: Dictionary) -> void:
+	var lines: PackedStringArray = [
+		'[node name="%s" type="Node2D" parent="World"]' % _marker(stone.id),
+		"position = %s" % _v(_center(Vector2(stone.cell))),
+		'script = ExtResource("waystone")',
+		'id = &"%s"' % stone.id,
+		'title = "%s"' % stone.title,
+	]
+	if stone.get("known", false):
+		lines.append("known_from_start = true")
+	_nodes.append("\n".join(lines) + "\n")
+
+
+func _entrance(gate: Dictionary) -> void:
+	var lines: PackedStringArray = [
+		'[node name="%s" parent="World" instance=ExtResource("gate")]' % gate.name,
+		"position = %s" % _v(_center(Vector2(gate.cell))),
+		'target_scene = "%s"' % gate.scene,
+		'target_spawn = &"%s"' % gate.spawn,
+		'prompt = "Enter"',
+		'title = "%s"' % gate.title,
+		'texture = SubResource("cave_tex")',
+	]
+	if gate.has("flag"):
+		lines.append('required_flag = &"%s"' % gate.flag)
+		lines.append('locked_message = "%s"' % gate.locked)
+	_nodes.append("\n".join(lines) + "\n")
+
+
+func _spawns(layout: Object) -> void:
+	_nodes.append('[node name="Spawns" type="Node2D" parent="."]\n')
+	var spots: Dictionary[String, Vector2] = layout.SPAWNS.duplicate()
+	for stone: Dictionary in layout.WAYSTONES:
+		spots[String(_marker(stone.id))] = Vector2(stone.cell + Vector2i(0, 1))
+	for spot: String in spots:
+		_nodes.append(
+			(
+				'[node name="%s" type="Marker2D" parent="Spawns"]\nposition = %s\n'
+				% [spot, _v(_center(spots[spot]))]
+			)
+		)
+
+
+func _ui() -> void:
+	_nodes.append(
+		'[node name="Projectiles" type="Node2D" parent="."]\nscript = ExtResource("pool")\n'
+	)
+	_nodes.append('[node name="HUD" parent="." instance=ExtResource("hud")]\n')
+	_nodes.append('[node name="InventoryScreen" parent="." instance=ExtResource("inventory")]\n')
+	for screen: Array in [
+		["ShopScreen", "shop"], ["StashScreen", "stash"], ["CraftScreen", "craft"]
+	]:
+		_nodes.append(
+			'[node name="%s" type="CanvasLayer" parent="."]\nscript = ExtResource("%s")\n' % screen
+		)
+
+
+## Spawn marker / node name of a waystone (same rule as Waystone.marker_for,
+## which can't be loaded here).
+func _marker(id: StringName) -> String:
+	return "Waystone%s" % String(id).to_pascal_case()
+
+
+## Pixel center of a cell (Vector2 cells may be fractional).
+func _center(cell: Vector2) -> Vector2:
+	return cell * TILE + Vector2(TILE, TILE) / 2.0
+
+
+func _v(at: Vector2) -> String:
+	return "Vector2(%s, %s)" % [at.x, at.y]
+
+
+func _rect(r: Rect2) -> String:
+	return "Rect2(%d, %d, %d, %d)" % [r.position.x, r.position.y, r.size.x, r.size.y]

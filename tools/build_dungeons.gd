@@ -40,7 +40,8 @@ const ENEMIES: Dictionary = {
 	"shade": "res://src/entities/enemies/hollow_shade.tscn",
 	"warden": "res://src/entities/enemies/boss/hollow_warden.tscn",
 }
-const HUB: String = "res://src/world/hub/hub.tscn"
+## Exits lead back out to the open world, to the spawn at the entrance.
+const HUB: String = "res://src/world/overworld/overworld.tscn"
 ## Atlas regions (in tiles) for gate sprites: the waystone's 4 glow frames,
 ## the stairs, the door's 4 opening frames.
 const WAYSTONE: Rect2i = Rect2i(8, 15, 4, 1)
@@ -54,6 +55,7 @@ func _layouts() -> Array[Dictionary]:
 	return [
 		{
 			"id": "burrows",
+			"exit": "FromBurrows",
 			"title": "The Burrows",
 			"flag": "reached_burrows",
 			"rooms":
@@ -81,9 +83,9 @@ func _layouts() -> Array[Dictionary]:
 					"at": Vector2(-4, -3),
 					"sprite": WAYSTONE,
 					"target": HUB,
-					"spawn": "FromDungeon",
+					"spawn": "FromBurrows",
 					"prompt": "Return",
-					"title": "Waystone to Haven",
+					"title": "Waystone: back outside",
 				},
 				{
 					"name": "StairsDown",
@@ -103,9 +105,9 @@ func _layouts() -> Array[Dictionary]:
 					"at": Vector2(4, -5),
 					"sprite": WAYSTONE,
 					"target": HUB,
-					"spawn": "FromDungeon",
+					"spawn": "FromBurrows",
 					"prompt": "Return",
-					"title": "Waystone to Haven",
+					"title": "Waystone: back outside",
 					"unlock": 3,
 					"locked": "The waystone is dark. Clear the nest first.",
 				},
@@ -113,6 +115,7 @@ func _layouts() -> Array[Dictionary]:
 		},
 		{
 			"id": "hollow",
+			"exit": "FromHollow",
 			"title": "The Hollow",
 			"flag": "reached_hollow",
 			"rooms":
@@ -157,7 +160,7 @@ func _layouts() -> Array[Dictionary]:
 					"target": HUB,
 					"spawn": "FromHollow",
 					"prompt": "Return",
-					"title": "Waystone to Haven",
+					"title": "Waystone: back outside",
 				},
 				{
 					"name": "HeartDoor",
@@ -178,7 +181,7 @@ func _layouts() -> Array[Dictionary]:
 					"target": HUB,
 					"spawn": "FromHollow",
 					"prompt": "Return",
-					"title": "Waystone to Haven",
+					"title": "Waystone: back outside",
 					"unlock": 3,
 					"locked": "The waystone is dark. Clear the sanctum first.",
 				},
@@ -186,6 +189,7 @@ func _layouts() -> Array[Dictionary]:
 		},
 		{
 			"id": "heart",
+			"exit": "FromHollow",
 			"title": "The Heart of the Hollow",
 			# Much deeper dark than the other caves (CaveLighting.DARK), so the
 			# torches, the lantern and the Warden's glow pool in it.
@@ -223,7 +227,7 @@ func _layouts() -> Array[Dictionary]:
 					"target": HUB,
 					"spawn": "FromHollow",
 					"prompt": "Return",
-					"title": "Waystone to Haven",
+					"title": "Waystone: back outside",
 					"unlock": 0,
 					"locked": "The waystone is dark while the Warden lives.",
 				},
@@ -459,7 +463,8 @@ func _save_scene(
 	nodes.append('[node name="%s" type="Node2D"]' % String(layout.id).capitalize())
 	nodes.append('script = ExtResource("dungeon")')
 	nodes.append('title = "%s"' % layout.title)
-	nodes.append('enter_flag = &"%s"\n' % layout.flag)
+	nodes.append('enter_flag = &"%s"' % layout.flag)
+	nodes.append('exit_spawn = &"%s"\n' % layout.exit)
 	nodes.append('[node name="World" type="Node2D" parent="."]\ny_sort_enabled = true\n')
 	nodes.append('[node name="Map" parent="World" instance=ExtResource("map")]\n')
 	var start: Vector2 = _px(rooms[0].get_center()) + Vector2(0, 2 * TILE)

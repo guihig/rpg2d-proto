@@ -26,5 +26,8 @@ func physics_update(delta: float) -> void:
 	player.movement.move(player)
 	if _time >= RESTART_DELAY and not _restarting:
 		_restarting = true
-		GameState.spawn_point = &"Revive"
-		SceneRouter.change_scene(GameState.HUB_SCENE)
+		var level: Level = player.get_tree().current_scene as Level
+		GameState.spawn_point = (
+			level.respawn_point(player.global_position) if level != null else &"Revive"
+		)
+		SceneRouter.change_scene(GameState.start_scene())

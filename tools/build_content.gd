@@ -9,6 +9,7 @@ const TalentContent = preload("res://tools/content/talent_content.gd")
 const ClassContent = preload("res://tools/content/class_content.gd")
 const CraftContent = preload("res://tools/content/craft_content.gd")
 const ArmorContent = preload("res://tools/content/armor_content.gd")
+const WorldContent = preload("res://tools/content/world_content.gd")
 const SHEET: String = "res://assets/tilesets/world_atlas.png"
 
 var _texture: Texture2D
@@ -35,6 +36,9 @@ func _init() -> void:
 	_build_classes()
 	_build_loot_tables()
 	_build_enemies()
+	var world: WorldContent = WorldContent.new(self)
+	world.build_enemies()
+	world.apply_levels()
 	_build_shops()
 	_crafting.build_recipes(_items)
 	_build_quests()

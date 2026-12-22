@@ -10,6 +10,8 @@ extends RefCounted
 ##   rows 12 / 17: rock over floor (cliff face on the south side, soft shadow)
 ##   rows 13 / 18: cobblestones over earth (loose stones along the edge)
 ##   rows 14 / 19: grass over earth (tufts, a dark overhang and a soft shadow)
+##   row 25: grassy plateau over earth (the outdoor cliffs: rock's cliff face
+##           with grass on top instead of dark cave rock; one variant)
 ## Each terrain has two variants (VARIANT_OFFSET rows apart) with different
 ## noise. The noise fades out near tile borders, so any variant meets any other
 ## without a seam and the painter can mix them freely.
@@ -21,10 +23,13 @@ const COBBLE_ROW: int = 13
 const GRASS_ROW: int = 14
 const VARIANT_OFFSET: int = 5
 const VARIANTS: int = 2
+const PLATEAU_ROW: int = 25
 const CLIFF: int = 8
 
 var _b: Object
 var _salt: int = 0
+## Painting the plateau: rock's top surface becomes grass.
+var _grassy: bool = false
 
 
 func _init(builder: Object) -> void:
@@ -36,9 +41,14 @@ func paint() -> void:
 		_salt = variant * 100
 		var shift: int = variant * VARIANT_OFFSET
 		for mask: int in 16:
-			_rock(mask, shift)
+			_rock(Vector2i(mask, ROCK_ROW + shift), mask)
 			_cobble(mask, shift)
 			_grass(mask, shift)
+	_salt = 0
+	_grassy = true
+	for mask: int in 16:
+		_rock(Vector2i(mask, PLATEAU_ROW), mask)
+	_grassy = false
 
 
 ## Terrain amount (0..1, edge at 0.5) at pixel (x, y) of the tile for `mask`.
@@ -67,8 +77,7 @@ func _shadow(amount: float) -> Color:
 # --- Rock ------------------------------------------------------------------------
 
 
-func _rock(mask: int, shift: int) -> void:
-	var slot: Vector2i = Vector2i(mask, ROCK_ROW + shift)
+func _rock(slot: Vector2i, mask: int) -> void:
 	for y: int in TILE:
 		for x: int in TILE:
 			if _inside(mask, x, y, 1, 0.16):
@@ -100,6 +109,8 @@ func _rock_key(mask: int, x: int, y: int) -> String:
 		if (y + int(2.0 * _b.call(&"wave", x, 0, 2))) % 4 == 0:
 			tone -= 0.3
 		return _b.call(&"ramp_key", "1234", tone, x, y, true)
+	if _grassy:
+		return _plateau_top_key(mask, x, y)
 	# Top surface: dark rock with soft patches; lit rim on edges facing up/left.
 	if not _inside(mask, x, y - 1, 1, 0.16) or not _inside(mask, x - 1, y, 1, 0.16):
 		if _touches_floor(mask, x, y):
@@ -107,6 +118,18 @@ func _rock_key(mask: int, x: int, y: int) -> String:
 	if not _inside(mask, x + 1, y, 1, 0.16) and _touches_floor(mask, x, y):
 		return "2"
 	return _b.call(&"ramp_key", "KK1", 0.35 + 0.3 * _b.call(&"wave", x, y, 21), x, y, true)
+
+
+## Plateau top: meadow grass, a light lip where it meets the cliff or the edge.
+func _plateau_top_key(mask: int, x: int, y: int) -> String:
+	if _distance(mask, x, y, Vector2i.DOWN, CLIFF + 1) == CLIFF + 1:
+		return "H"
+	if _touches_floor(mask, x, y):
+		return "g"  # a dark lip so the plateau's edge reads against the meadow
+	var tone: float = 0.45 + 0.3 * _b.call(&"wave", x, y, 6)
+	if _b.call(&"hash01", x, y, 13) < 0.05:
+		return "H"
+	return _b.call(&"ramp_key", "gGh", tone, x, y, true)
 
 
 ## True if the pixel is at the tile's open edge rather than the tile border.

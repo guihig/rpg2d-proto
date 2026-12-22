@@ -4,7 +4,7 @@ extends GutTest
 
 const BURROWS: PackedScene = preload("res://src/world/dungeons/burrows.tscn")
 const HOLLOW: PackedScene = preload("res://src/world/dungeons/hollow.tscn")
-const HUB: PackedScene = preload("res://src/world/hub/hub.tscn")
+const HUB: PackedScene = preload("res://src/world/overworld/overworld.tscn")
 
 var _old_save_dir: String
 
@@ -82,12 +82,12 @@ func test_exit_gates_wait_for_the_last_room() -> void:
 
 func test_hollow_gate_in_town_needs_the_flag() -> void:
 	var hub: Level = await _load(HUB)
-	assert_true(hub.get_node(^"World/HollowGate").locked)
+	assert_true(hub.get_node(^"World/HollowEntrance").locked)
 	hub.queue_free()
 	await wait_physics_frames(1)
 	GameState.character.set_flag(&"reached_hollow")
 	hub = await _load(HUB)
-	assert_false(hub.get_node(^"World/HollowGate").locked)
+	assert_false(hub.get_node(^"World/HollowEntrance").locked)
 
 
 func test_elder_offers_then_completes_quest() -> void:

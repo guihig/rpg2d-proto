@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ZoneData" format=3]
+
+[ext_resource type="Script" path="res://src/world/overworld/zone_data.gd" id="1_j2nev"]
+
+[resource]
+script = ExtResource("1_j2nev")
+id = &"hearthmeadow"
+display_name = "Hearthmeadow"
+rect = Rect2i(-33, -24, 96, 72)
+level_min = 1
+level_max = 3

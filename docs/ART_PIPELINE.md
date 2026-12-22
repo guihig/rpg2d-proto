@@ -76,7 +76,7 @@ Re-running overwrites both PNGs. Edit the sources, not the PNGs:
 
 The tileset (`assets/tilesets/world_tiles.tres`, collisions: SOLID, PROPS) is built
 by `tools/build_test_room.gd`. After changing tiles, rebuild the maps that use them
-(`build_hub`, `build_dungeons`); after moving an item icon, edit its coords in
+(`build_world`, `build_dungeons`); after moving an item icon, edit its coords in
 `tools/build_content.gd` / `tools/content/*.gd` and run `build_content`.
 
 ## Lighting (caves only; the town is daylight)
@@ -120,7 +120,9 @@ Slots kept the roles of the old placeholder atlas, so maps and scenes didn't mov
 | row 12 / 17 | rock terrain, column = corner mask (variant 1 / 2) |
 | row 13 / 18 | cobblestone terrain · row 14 / 19 grass/moss terrain |
 | (0..7, 15) | door opening, 4 frames of 32×16 · (8..11, 15) waystone glow · (12..15, 15) torch |
-| row 16 | 2-frame enemies: bat (0–1), wisp (2–3), shade (4–5), spider (6–7), minion (8–9) |
+| row 16 | 2-frame enemies: bat (0–1), wisp (2–3), shade (4–5), spider (6–7), minion (8–9), boar (10–11), dewling (12–13) |
+| row 24 | water terrain (art_outdoor.gd) · row 25 grassy plateau (outdoor cliffs, art_terrain.gd) |
+| rows 26–28 | outdoor: trees 2×3 at (0,26) (2,26) (4,26), bush (6,26), rock (8,26), stump (9,26), fence (10,26), post (11,26), cave mouth 2×2 (12,26), flowers (6–7,27), tall grass (8,27), signpost (9,27), crops (6–7,28); invisible blockers (15,26) full and (15,27) trunk |
 Free for new art: the old hero slots in rows 7–9 and 11 (cols 0–4), columns 12–15 of rows
 4–11 (rows 20+ now hold armor icons).
 

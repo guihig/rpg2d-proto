@@ -6,6 +6,8 @@ extends CharacterBody2D
 const GROUP: StringName = &"enemies"
 
 @export var data: EnemyData
+## 0 = the data's own level. Camps set it before adding the enemy.
+@export var level: int = 0
 
 var target: Player
 var pattern_index: int = 0
@@ -21,7 +23,11 @@ var _attack_cooldown_left: float = 0.0
 func _enter_tree() -> void:
 	# Runs before the children's _ready, so Health/Velocity see the right stats.
 	if data != null:
-		(get_node(^"Stats") as StatsComponent).base = data.stats
+		if level <= 0:
+			level = data.level
+		(get_node(^"Stats") as StatsComponent).base = EnemyScaling.stats(
+			data.stats, data.level, level
+		)
 		var drop: LootDropComponent = get_node_or_null(^"LootDrop")
 		if drop != null and drop.loot_table == null:
 			drop.loot_table = data.loot_table
@@ -39,6 +45,11 @@ func _ready() -> void:
 func _physics_process(delta: float) -> void:
 	if _attack_cooldown_left > 0.0:
 		_attack_cooldown_left -= delta
+
+
+## XP for killing this enemy at player level `player_level`.
+func xp_for(player_level: int) -> int:
+	return EnemyScaling.xp(data.xp, data.level, maxi(level, 1), player_level)
 
 
 func find_target() -> Player:

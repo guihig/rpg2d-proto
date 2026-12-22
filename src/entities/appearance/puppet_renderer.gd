@@ -145,6 +145,12 @@ func render(parts: Array[Dictionary], pose: Dictionary) -> Image:
 	return _draw(parts, pose, 1.0, Vector2i(W, H), 2)
 
 
+## Still shapes (a tree, a bush) drawn with the same shading on a `size`
+## canvas, with `passes` px of outline. Used by the art builder for props.
+func prop(parts: Array[Dictionary], size: Vector2i, passes: int = 1) -> Image:
+	return _draw(parts, {}, 1.0, size, passes)
+
+
 ## A 16×16 item icon for look `id`: a default body wearing it is drawn, then
 ## only the look's own pixels are kept (so a hood keeps its face opening),
 ## scaled to fill the icon, with a 1 px outline.

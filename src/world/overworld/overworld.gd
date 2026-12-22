@@ -1,0 +1,84 @@
+class_name Overworld
+extends Level
+## The open world (docs/OPEN_WORLD.md): one seamless map with Haven inside it,
+## built by tools/build_world.gd. Wires Haven's merchant, stash and forge,
+## shows zone banners, remembers where the player stands (saved, for Continue)
+## and picks the waystone to wake at after a death.
+
+## Spawn point name meaning "the saved position" (Continue).
+const SAVED_SPAWN: StringName = &"Saved"
+
+@export var merchant_shop: ShopData
+@export var forge_recipes: RecipeBook
+## Haven first: zones listed first win where they overlap.
+@export var zones: Array[ZoneData] = []
+
+var zone: ZoneData
+var _banner: ZoneBanner
+
+@onready var _merchant: Npc = $World/Merchant
+@onready var _stash_chest: Npc = $World/StashChest
+@onready var _forge: Npc = $World/Forge
+@onready var _shop_screen: ShopScreen = $ShopScreen
+@onready var _stash_screen: StashScreen = $StashScreen
+@onready var _craft_screen: CraftScreen = $CraftScreen
+
+
+func _ready() -> void:
+	var character: Character = GameState.ensure_character()
+	var resume: bool = GameState.spawn_point == SAVED_SPAWN and character.has_world_position
+	super._ready()
+	if resume:
+		player.global_position = character.world_position
+		player.camera.reset_smoothing()
+	_banner = ZoneBanner.new()
+	add_child(_banner)
+	_merchant.interacted.connect(func(_npc: Npc) -> void: _shop_screen.open_shop(merchant_shop))
+	_stash_chest.interacted.connect(func(_npc: Npc) -> void: _stash_screen.open())
+	_forge.interacted.connect(func(_npc: Npc) -> void: _craft_screen.open_book(forge_recipes))
+	# Waking after a defeat: full health (the Player heals on _ready too).
+	if player.health.current < player.health.max_health:
+		player.health.heal(player.health.max_health)
+	_update_zone()
+
+
+func _physics_process(_delta: float) -> void:
+	if player.health.is_dead():
+		return
+	var character: Character = GameState.ensure_character()
+	character.world_position = player.global_position
+	character.has_world_position = true
+	_update_zone()
+
+
+## The cell (map coordinates) under a world position.
+func cell_at(at: Vector2) -> Vector2i:
+	return Vector2i((at / 16.0).floor())
+
+
+func zone_at(at: Vector2) -> ZoneData:
+	return ZoneData.find(zones, cell_at(at))
+
+
+## After a death here: the discovered waystone nearest to `at`.
+func respawn_point(at: Vector2) -> StringName:
+	var best: Waystone = null
+	for node: Node in get_tree().get_nodes_in_group(&"waystones"):
+		var stone: Waystone = node as Waystone
+		if stone == null or not stone.is_discovered():
+			continue
+		if (
+			best == null
+			or at.distance_to(stone.global_position) < at.distance_to(best.global_position)
+		):
+			best = stone
+	return super.respawn_point(at) if best == null else Waystone.marker_for(best.id)
+
+
+func _update_zone() -> void:
+	var now: ZoneData = zone_at(player.global_position)
+	if now == null or now == zone:
+		return
+	zone = now
+	_banner.show_text(zone.banner_text())
+	EventBus.zone_entered.emit(zone.id)

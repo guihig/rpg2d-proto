@@ -17,6 +17,7 @@ id = &"cave_bat"
 display_name = "Cave Bat"
 stats = SubResource("Resource_k4mx8")
 xp = 2
+level = 2
 loot_table = ExtResource("1_yfj5n")
 gold_min = 1
 gold_max = 3

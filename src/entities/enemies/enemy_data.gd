@@ -6,6 +6,9 @@ extends Resource
 @export var display_name: String
 @export var stats: StatBlock
 @export var xp: int = 1
+## The level these stats and `xp` are tuned for; camps can field the enemy at
+## other levels (EnemyScaling).
+@export var level: int = 1
 @export var loot_table: LootTable
 ## Gold dropped on death, rolled in [gold_min, gold_max].
 @export var gold_min: int = 0

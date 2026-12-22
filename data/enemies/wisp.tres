@@ -21,6 +21,7 @@ id = &"wisp"
 display_name = "Wisp"
 stats = SubResource("Resource_08rgv")
 xp = 6
+level = 4
 loot_table = ExtResource("1_sdlcr")
 gold_min = 3
 gold_max = 6

@@ -11,7 +11,8 @@ const CLASSES: Dictionary[StringName, String] = {
 	&"druid": "res://data/classes/druid.tres",
 }
 const DEFAULT_CLASS: StringName = &"warrior"
-const HUB_SCENE: String = "res://src/world/hub/hub.tscn"
+## The open world (Haven is inside it).
+const WORLD_SCENE: String = "res://src/world/overworld/overworld.tscn"
 const TITLE_SCENE: String = "res://src/ui/title/title_screen.tscn"
 
 var rng: RandomNumberGenerator = RandomNumberGenerator.new()
@@ -68,4 +69,4 @@ func ensure_character() -> Character:
 
 ## Where a new or loaded game starts.
 func start_scene() -> String:
-	return HUB_SCENE
+	return WORLD_SCENE

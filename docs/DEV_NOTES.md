@@ -78,6 +78,14 @@ weak spots, and ideas not yet done. Update it when you finish a feature (alongsi
     are drawn by masking the look's own pixels on a default body (so hoods keep their face
     hole); cloaks/scarves set `icon_alone`. Armor stats are tiny on purpose (looks first);
     armor recipes sort after your own weapons at the forge.
+17. **Open world, phase 1** (2026-12-21): plan in `docs/OPEN_WORLD.md` (user chose: seamless
+    map, Haven + 3–4 zones, instances reset on leave with a raid lockout, respawning camps).
+    `build_hub.gd` became `build_world.gd` + `world_layout.gd` + `haven_painter.gd`; the
+    whole `overworld.tscn` is written as text like the dungeons (tool scripts can't load
+    scripts that use autoloads, e.g. Waystone). Haven kept its coordinates (0,0)–(29,19), so
+    NPC positions, tests and the bot's town tour still work. Trees are 2×3 atlas tiles
+    (texture_origin puts the foot on the cell); their collision is an invisible trunk tile
+    on a Blockers layer, as is water. Camps cost nothing until you're within 360 px.
 
 ## Design decisions and why
 - **Crafting** (`tools/content/craft_content.gd`):
@@ -143,6 +151,8 @@ the numbers to compare classes and catch regressions, not as absolute difficulty
 - Item tooltips that compare with what's equipped; armor with real stats/affixes as drops
   (rare armor looks, recolors); a "transmog"-style look override; accessory slots.
 - Druid and smith prebaked looks are a bit uniformly brown.
+- Open world: wandering enemies/patrols; enemy level shown on the enemy; a minimap; the
+  plateau edge could read more clearly from the sides.
 
 ## Parked on purpose
 - **Hardcore mode** (delete the save on death): taken off the roadmap for now (user

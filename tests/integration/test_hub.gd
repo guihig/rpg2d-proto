@@ -1,7 +1,8 @@
 extends GutTest
-## Loads the real hub scene: NPCs open their menus, spawns and gates work.
+## Haven inside the open world (overworld.tscn): NPCs open their menus,
+## spawns and gates work.
 
-const HUB: PackedScene = preload("res://src/world/hub/hub.tscn")
+const HUB: PackedScene = preload("res://src/world/overworld/overworld.tscn")
 
 var hub: Level
 var _old_save_dir: String
@@ -28,9 +29,9 @@ func _load_hub() -> void:
 
 
 func test_player_spawns_at_requested_marker() -> void:
-	GameState.spawn_point = &"FromDungeon"
+	GameState.spawn_point = &"FromBurrows"
 	await _load_hub()
-	var marker: Marker2D = hub.get_node(^"Spawns/FromDungeon")
+	var marker: Marker2D = hub.get_node(^"Spawns/FromBurrows")
 	assert_eq(hub.player.global_position, marker.global_position)
 	assert_eq(GameState.spawn_point, &"Default", "spawn request is consumed")
 
@@ -94,23 +95,10 @@ func test_elder_talks() -> void:
 
 
 func test_gate_is_reachable_from_its_spawn() -> void:
-	GameState.spawn_point = &"FromDungeon"
+	GameState.spawn_point = &"FromBurrows"
 	await _load_hub()
 	await wait_physics_frames(2)
-	assert_eq(hub.player.focused_interactable, hub.get_node(^"World/CaveGate/Interactable"))
-
-
-func test_cave_gate_door_opens_when_the_player_comes_near() -> void:
-	await _load_hub()
-	var gate: TravelGate = hub.get_node(^"World/CaveGate")
-	assert_false(gate.is_open())
-	hub.player.global_position = gate.global_position + Vector2(0, 24)
-	await wait_seconds(0.5)
-	assert_true(gate.is_open())
-	assert_eq((gate.get_node(^"Sprite") as Sprite2D).frame, gate.frames - 1, "fully open")
-	hub.player.global_position = gate.global_position + Vector2(0, 160)
-	await wait_seconds(0.5)
-	assert_false(gate.is_open(), "closes behind the player")
+	assert_eq(hub.player.focused_interactable, hub.get_node(^"World/BurrowsEntrance/Interactable"))
 
 
 func test_townsfolk_use_the_animated_sheet() -> void:
@@ -124,7 +112,7 @@ func test_townsfolk_use_the_animated_sheet() -> void:
 func test_town_wall_blocks_the_player_at_banners_and_gates() -> void:
 	await _load_hub()
 	var player: Player = hub.player
-	for x: int in [9, 15, 20]:  # banner, gate, banner
+	for x: int in [5, 9, 20]:  # wall, banner, banner (15 is the north gate now)
 		player.global_position = Vector2(x * 16 + 8, 64)
 		for i: int in 40:
 			player.velocity = Vector2(0, -120)
@@ -134,7 +122,7 @@ func test_town_wall_blocks_the_player_at_banners_and_gates() -> void:
 
 func test_gate_door_draws_behind_the_player() -> void:
 	await _load_hub()
-	var gate: TravelGate = hub.get_node(^"World/CaveGate")
+	var gate: TravelGate = hub.get_node(^"World/BurrowsEntrance")
 	assert_lt((gate.get_node(^"Sprite") as Sprite2D).z_index, hub.player.z_index)
 
 

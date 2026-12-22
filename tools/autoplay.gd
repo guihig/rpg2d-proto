@@ -5,8 +5,9 @@ extends SceneTree
 ## With "boss" it starts in the Warden's arena with a level 4 character
 ## wearing the Wisp Echo (add "noecho" to fight without it). The bot spends
 ## talent points as it levels and uses the Echo when enemies are close.
-## With "hub" it starts in town: talks to the elder, buys at the merchant, uses
-## the stash, crafts twice at the forge, then takes the gate down and fights.
+## With "hub" it starts in Haven: talks to the elder, buys at the merchant, uses
+## the stash, crafts twice at the forge, then walks out of the south gate along
+## the road through Hearthmeadow to the Burrows cave and fights inside.
 ## With "burrows" or "hollow" it starts at that dungeon's entrance.
 ##   godot --path . -s tools/autoplay.gd --write-movie out.avi --fixed-fps 30 -- 15 mage
 ## Saves go to user://autoplay_saves/ so a real save is never touched.
@@ -16,7 +17,7 @@ extends SceneTree
 ## (EventBus, GameState…) would fail to compile. Use groups + duck typing.
 
 const SCENE: String = "res://src/world/test_room.tscn"
-const HUB_SCENE: String = "res://src/world/hub/hub.tscn"
+const HUB_SCENE: String = "res://src/world/overworld/overworld.tscn"
 ## Scripted town visit: walk to a point, tap an action, or wait.
 const HUB_TOUR: Array[Dictionary] = [
 	{"to": Vector2(216, 186)},
@@ -40,8 +41,13 @@ const HUB_TOUR: Array[Dictionary] = [
 	{"tap": &"ui_accept", "wait": 1.5},
 	{"tap": &"ui_accept", "wait": 1.5},
 	{"tap": &"ui_cancel", "wait": 0.4},
+	# Out of the south gate and along the road to the Burrows (cells ×16 + 8).
 	{"to": Vector2(240, 150)},
-	{"to": Vector2(240, 46)},
+	{"to": Vector2(240, 472)},
+	{"to": Vector2(488, 520)},
+	{"to": Vector2(648, 648)},
+	{"to": Vector2(792, 648)},
+	{"to": Vector2(792, 616)},
 	{"tap": &"interact", "wait": 1.5},
 ]
 const SPIN_EVERY: float = 3.5

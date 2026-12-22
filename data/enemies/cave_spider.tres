@@ -17,6 +17,7 @@ id = &"cave_spider"
 display_name = "Cave Spider"
 stats = SubResource("Resource_qm03k")
 xp = 3
+level = 2
 loot_table = ExtResource("1_dvjp2")
 gold_min = 2
 gold_max = 4

@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Resource" path="res://data/loot_tables/dewling.tres" id="1_s7hkb"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_j72qk"]
+[ext_resource type="Resource" path="res://data/patterns/dewling_ring.tres" id="3_n0gef"]
+[ext_resource type="Script" path="res://src/entities/enemies/enemy_data.gd" id="4_76ewi"]
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="5_pe2x2"]
+
+[sub_resource type="Resource" id="Resource_afap3"]
+script = ExtResource("5_pe2x2")
+max_hp = 7
+move_speed = 38.0
+crit_chance = 0.0
+
+[resource]
+script = ExtResource("4_76ewi")
+id = &"dewling"
+display_name = "Dewling"
+stats = SubResource("Resource_afap3")
+xp = 2
+loot_table = ExtResource("1_s7hkb")
+gold_min = 1
+gold_max = 2
+gold_chance = 0.3
+aggro_range = 120.0
+attack_range = 110.0
+attack_cooldown = 2.0
+preferred_distance = 70.0
+patterns = Array[ExtResource("2_j72qk")]([ExtResource("3_n0gef")])

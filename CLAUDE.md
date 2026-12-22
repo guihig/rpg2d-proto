@@ -1,7 +1,7 @@
 # rpg2d (working title)
 
-Single-player top-down **2D action RPG** built with **Godot 4 (GDScript)**: a town hub,
-generated dungeons and a boss. (A side-view platformer mode existed and was removed on
+Single-player top-down **2D action RPG** built with **Godot 4 (GDScript)**: an open world
+(the town Haven inside it), instanced dungeons and a boss. (A side-view platformer mode existed and was removed on
 2026-12-21; it is in git history.)
 
 Original game. The feel is inspired by Shining Soul II (GBA), Realm of the Mad God, World of
@@ -57,7 +57,8 @@ src/items/         ItemData/EquipmentData/LootTable classes, Inventory, ItemDB, 
                    pickups, shop, crafting/ (RecipeData, RecipeBook)
 src/progression/   ClassData, Character (saved data), XpCurve, talents/ (TalentData, TalentBook)
 src/quests/        QuestData, QuestLog
-src/world/         Level base, hub, generated dungeons, TravelGate, lighting, test room
+src/world/         Level base, overworld/ (Overworld, Camp, Waystone, ZoneData), generated
+                   dungeons, TravelGate, lighting, test room
 src/ui/            HUD, title, inventory, stash, shop, talents, dialogue, menus, UiTheme
 data/              .tres instances (the actual content)
 tools/             generators (content, maps, levels, input map) and the autoplay bots
@@ -127,7 +128,9 @@ folder. One-off tools: `nix shell nixpkgs#xvfb-run`, `nix shell --inputs-from . 
 - Art atlas: `godot --headless -s tools/build_art.gd`, then `godot --headless --import`
 - Tileset + test room: `godot --headless -s tools/build_test_room.gd` (also defines the tile
   collision: SOLID, PROPS)
-- Hub map: `godot --headless -s tools/build_hub.gd` · Dungeons:
+- Open world (Haven + zones; layout in `tools/content/world_layout.gd`):
+  `godot --headless -s tools/build_world.gd` (writes the map, `overworld.tscn`, `data/zones/`)
+  · Dungeons:
   `godot --headless -s tools/build_dungeons.gd`
 - Content: `godot --headless -s tools/build_content.gd` (OVERWRITES `data/`; normally edit the
   .tres instead)
@@ -142,8 +145,10 @@ folder. One-off tools: `nix shell nixpkgs#xvfb-run`, `nix shell --inputs-from . 
 
 ## Current state (see docs/ROADMAP.md for detail)
 Milestones 0–2 are done. Milestone 3 (vertical slice) is mostly done:
-- **Top-down:** hub town (shop, stash, forge, NPC dialogue, quests), two generated dungeons with
-  rooms that lock until cleared, the Hollow Warden boss.
+- **Top-down:** an open world (phase 1 of `docs/OPEN_WORLD.md`): Haven (shop, stash, forge,
+  NPC dialogue, quests) inside Hearthmeadow, a seamless zone with respawning enemy camps,
+  waystones and cave entrances; two dungeons as instances (rooms lock until cleared), the
+  Hollow Warden boss.
 - **Classes and progression:** six classes with data-driven charged attacks, Echoes
   (equippable powers), talents, WoW-style bags, inventory sort, rarer drops, crafting with a
   Smithing skill.
@@ -159,6 +164,11 @@ Key hooks:
   saved in `Character.quests`; story switches go in `Character.flags`.
 - **Gates:** `TravelGate` can wait for a room (`unlock_room`) or a flag (`required_flag`), and
   has `unlock()`.
+- **Open world:** `Overworld` (start scene) finds the zone (`ZoneData`), saves the position
+  (`Character.world_position`, Continue resumes there) and picks the respawn waystone.
+  `Camp`s spawn their enemies only near the player and respawn after 90 s; enemy levels
+  scale stats/XP (`EnemyScaling`, `EnemyData.level`). Dungeons are instances: their
+  `exit_spawn` is where you come out (and wake after dying inside).
 - **Menus** that pause the game extend `MenuScreen` (one open at a time). **Levels** extend
   `Level` (spawn markers + camera limits).
 - **Bosses:** `Boss` extends `Enemy` (phases, roar, telegraphs, HUD bar via group `boss`) and

@@ -28,6 +28,7 @@ region = Rect2(128, 240, 64, 16)
 script = ExtResource("dungeon")
 title = "The Heart of the Hollow"
 enter_flag = &"reached_heart"
+exit_spawn = &"FromHollow"
 
 [node name="World" type="Node2D" parent="."]
 y_sort_enabled = true
@@ -60,10 +61,10 @@ texture = SubResource("tex_StairsUp")
 
 [node name="WaystoneHeart" parent="World" instance=ExtResource("gate")]
 position = Vector2(240, 80)
-target_scene = "res://src/world/hub/hub.tscn"
+target_scene = "res://src/world/overworld/overworld.tscn"
 target_spawn = &"FromHollow"
 prompt = "Return"
-title = "Waystone to Haven"
+title = "Waystone: back outside"
 texture = SubResource("tex_WaystoneHeart")
 frames = 4
 loop = true

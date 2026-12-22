@@ -53,6 +53,9 @@ var flags: Dictionary[StringName, bool] = {}
 var equipment: Dictionary[EquipmentData.Slot, ItemStack] = {}
 ## The body chosen at creation (skin, hair, eyes, face). Saved.
 var appearance: Appearance = Appearance.new()
+## Where the player last stood in the open world (Continue puts them back).
+var world_position: Vector2 = Vector2.ZERO
+var has_world_position: bool = false
 
 
 func _init(p_class: ClassData = null) -> void:
@@ -299,6 +302,7 @@ func to_dict() -> Dictionary:
 		"skills": skills,
 		"equipment": gear,
 		"appearance": appearance.to_dict(),
+		"world_position": [world_position.x, world_position.y] if has_world_position else [],
 		"inventory": inventory.to_array(),
 		"bags": bags.to_array(),
 		"stash": stash.to_array(),
@@ -321,6 +325,10 @@ static func from_dict(d: Dictionary, class_lookup: Callable) -> Character:
 	var skills: Dictionary = d.get("skills", {})
 	for skill: StringName in SKILLS:
 		character.skill_xp[skill] = maxi(0, int(skills.get(String(skill), 0)))
+	var at: Array = d.get("world_position", [])
+	if at.size() == 2:
+		character.world_position = Vector2(float(at[0]), float(at[1]))
+		character.has_world_position = true
 	if d.has("appearance"):
 		character.appearance = Appearance.from_dict(d.appearance)
 	else:

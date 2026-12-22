@@ -340,8 +340,9 @@ func _on_enemy_killed(enemy: Node, _position: Vector2) -> void:
 	var heal_ratio: float = character.talents.value(&"heal_on_kill")
 	if heal_ratio > 0.0:
 		health.heal(maxi(1, roundi(health.max_health * heal_ratio)))
-	EventBus.xp_gained.emit(killed.data.xp)
-	character.add_xp(killed.data.xp)
+	var amount: int = killed.xp_for(character.level)
+	EventBus.xp_gained.emit(amount)
+	character.add_xp(amount)
 
 
 func _on_enemy_damaged(info: DamageInfo) -> void:

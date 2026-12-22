@@ -74,7 +74,12 @@ Follow-ups noticed during M2 (not blocking):
   cosmetic (chest +1 defense or magic) for now
 - [ ] Open world (plan: `docs/OPEN_WORLD.md`): seamless map with Haven + 4 zones, respawning
   camps with zone levels, dungeons/raid as instances that reset on leave, waystones
-  - [ ] Phase 1: framework + Hearthmeadow (Burrows instance)
+  - [x] Phase 1: framework + Hearthmeadow (Burrows instance): seamless world map built by
+    `tools/build_world.gd` from a layout; Haven with gates onto the meadow; forested
+    highlands, a pond and creek, a farm; zone banners; camps that sleep when far and respawn
+    (9 camps, levels 1–3); enemy levels (stats/XP, grey enemies); Thornback Boar + Dewling;
+    waystones (found by touch, death respawn at the nearest); Burrows/Hollow as instances
+    with cave entrances; Continue resumes where you stood
   - [ ] Phase 2: Whisperwood (Hollow instance)
   - [ ] Phase 3: Mirefen + world map / fast travel
   - [ ] Phase 4: Ashen Ridge + the Warden raid (lockout, world clock)

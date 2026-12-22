@@ -22,6 +22,8 @@ signal item_picked_up(item: Resource)
 ## A crafting station made something (audio, future "craft X" quests).
 signal item_crafted(item_id: StringName)
 signal quest_updated(quest_id: StringName)
+## The player walked into another open-world zone (ZoneData.id).
+signal zone_entered(zone_id: StringName)
 
 @warning_ignore_restore("unused_signal")
 signal echo_used(echo: Resource)
