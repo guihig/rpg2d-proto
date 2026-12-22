@@ -133,6 +133,8 @@ func test_gate_doors_draw_behind_and_caves_y_sort() -> void:
 	await wait_physics_frames(1)
 	var door: TravelGate = hollow.get_node(^"World/HeartDoor")
 	assert_lt((door.get_node(^"Sprite") as Sprite2D).z_index, 0, "doors sit in the wall")
+	assert_true(door.locked, "the old door to the Heart is sealed (the raid is on Ashen Ridge)")
+	assert_string_contains(door.locked_message, "Obsidian Gate")
 
 
 func test_equipping_armor_changes_the_player_look() -> void:

@@ -76,7 +76,7 @@ prompt = "Trade"
 position = Vector2(216.0, 168.0)
 display_name = "Elder Maribel"
 sheet_row = 8
-lines = PackedStringArray("The caves are quieter thanks to you.\nBut something at the Heart of the Hollow still breathes.", "Rest, trade, and go back out when you're ready.")
+lines = PackedStringArray("The caves are quieter thanks to you.\nBut the Warden still breathes, under Ashen Ridge.", "Rest, trade, and go back out when you're ready.")
 
 [node name="Smith" parent="World" instance=ExtResource("npc")]
 position = Vector2(408.0, 104.0)

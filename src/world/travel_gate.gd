@@ -13,6 +13,7 @@ const LOOP_FPS: float = 5.0
 const GLOW_COLOR: Color = Color(0.45, 1.0, 0.9)
 const GLOW_RADIUS: int = 40
 
+## Empty = a sealed door: always locked, it shows `locked_message`.
 @export_file("*.tscn") var target_scene: String
 @export var target_spawn: StringName = &"Default"
 @export var prompt: String = "Enter"
@@ -58,6 +59,8 @@ func _ready() -> void:
 	interactable.prompt = prompt
 	interactable.title = title
 	interactable.interacted.connect(_on_interacted)
+	if target_scene == "":
+		_set_locked(true)
 	if required_flag != &"" and not GameState.ensure_character().has_flag(required_flag):
 		_set_locked(true)
 	var room: EncounterRoom = get_node_or_null(unlock_room) as EncounterRoom

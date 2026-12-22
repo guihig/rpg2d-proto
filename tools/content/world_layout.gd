@@ -435,8 +435,8 @@ const NPCS: Array[Dictionary] = [
 		"lines":
 		[
 			(
-				"The caves are quieter thanks to you.\\nBut something at the Heart of the"
-				+ " Hollow still breathes."
+				"The caves are quieter thanks to you.\\nBut the Warden still breathes,"
+				+ " under Ashen Ridge."
 			),
 			"Rest, trade, and go back out when you're ready.",
 		],

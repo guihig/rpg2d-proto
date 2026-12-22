@@ -150,3 +150,18 @@ func test_strike_frame_reaches_forward() -> void:
 	)
 	assert_gt(strike.end.x, idle.end.x + 1, "the hand reaches out in front (sheets face right)")
 	assert_true(strike.position.x >= idle.position.x - 1, "nothing swings out behind")
+
+
+func test_body_turns_the_way_the_face_looks() -> void:
+	var parts: Array[Dictionary] = PuppetParts.assemble(Appearance.new(), [])
+	var eyes: Array[Dictionary] = parts.filter(func(p: Dictionary) -> bool: return p.shape == "eye")
+	var head_x: float = PuppetParts.HEAD_C.x
+	for eye: Dictionary in eyes:
+		assert_gte((eye.c as Vector2).x, head_x, "eyes sit on the facing (right) half")
+	var near: Dictionary = (
+		eyes[0] if (eyes[0].c as Vector2).x < (eyes[1].c as Vector2).x else eyes[1]
+	)
+	var far: Dictionary = eyes[1] if near == eyes[0] else eyes[0]
+	assert_gt((near.r as Vector2).x, (far.r as Vector2).x, "the near (left) eye is the wider one")
+	assert_lt(PuppetParts.L_ARM_F, PuppetParts.L_BODY, "the facing-side arm is the far one")
+	assert_gt(PuppetParts.L_ARM_B, PuppetParts.L_BODY, "the other arm is the near one")

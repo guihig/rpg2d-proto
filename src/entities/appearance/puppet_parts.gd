@@ -21,14 +21,14 @@ extends RefCounted
 ## Draw layers, back to front.
 const L_CLOAK: int = 0
 const L_HAIR_BACK: int = 5
-const L_ARM_B: int = 10
-const L_ARM_B_GEAR: int = 12
+const L_ARM_F: int = 10
+const L_ARM_F_GEAR: int = 12
 const L_LEGS: int = 20
 const L_FEET: int = 22
 const L_BODY: int = 30
 const L_BODY_GEAR: int = 32
-const L_ARM_F: int = 40
-const L_ARM_F_GEAR: int = 42
+const L_ARM_B: int = 40
+const L_ARM_B_GEAR: int = 42
 const L_MANTLE: int = 44
 const L_BEHIND_HEAD: int = 46
 const L_HEAD: int = 50
@@ -181,7 +181,7 @@ static func head_part() -> Dictionary:
 static func eyes(key: String, tall: float = 2.6) -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
 	for eye: Array in [
-		[Vector2(14, 17), Vector2(1.3, tall)], [Vector2(20.5, 17), Vector2(1.7, tall)]
+		[Vector2(16, 17), Vector2(1.7, tall)], [Vector2(22, 17), Vector2(1.3, tall)]
 	]:
 		out.append(
 			{"shape": "eye", "tag": "head", "layer": L_EYES, "c": eye[0], "r": eye[1], "ramp": key}

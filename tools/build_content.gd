@@ -874,7 +874,7 @@ func _build_quests() -> void:
 
 	var heart: QuestData = QuestData.new()
 	heart.id = &"elder_3_heart"
-	heart.title = "The Heart of the Hollow"
+	heart.title = "The Warden's Heart"
 	heart.giver = "Elder Maribel"
 	heart.requires = [&"elder_2_lights"]
 	heart.objectives = [_objective(kill, &"hollow_warden", 1, "The Hollow Warden")]

@@ -169,9 +169,12 @@ func _layouts() -> Array[Dictionary]:
 					"sprite": DOOR,
 					"target": "",
 					"prompt": "Open",
-					"title": "The Heart of the Hollow",
-					"unlock": 99,
-					"locked": "Sealed by old stone. The Heart lies far beneath Ashen Ridge now.",
+					"title": "Sealed door",
+					"locked":
+					(
+						"Sealed by old stone. The Warden's Heart is reached through"
+						+ " the Obsidian Gate on Ashen Ridge, north of Mirefen."
+					),
 				},
 				{
 					"name": "WaystoneSanctum",
@@ -190,7 +193,7 @@ func _layouts() -> Array[Dictionary]:
 		{
 			"id": "heart",
 			"exit": "FromHeart",
-			"title": "The Heart of the Hollow",
+			"title": "The Warden's Heart",
 			# Much deeper dark than the other caves (CaveLighting.DARK), so the
 			# torches, the lantern and the Warden's glow pool in it.
 			"darkness": Color(0.2, 0.17, 0.29),
@@ -571,13 +574,11 @@ func _save_scene(
 		if region == WAYSTONE:
 			nodes.append("loop = true")
 		if gate.has("unlock"):
-			var room_index: int = gate.unlock
-			# 99 = never unlocks (points at a node that doesn't exist yet).
-			var room_name: String = (
-				layout.rooms[room_index].name if room_index < layout.rooms.size() else "BossRoom"
-			)
+			var room_name: String = layout.rooms[gate.unlock].name
 			nodes.append('unlock_room = NodePath("../%s")' % room_name)
-			nodes.append('locked_message = "%s"' % gate.get("locked", "Sealed."))
+		if gate.has("locked"):
+			# A gate with no target and a message stays sealed (TravelGate).
+			nodes.append('locked_message = "%s"' % gate.locked)
 		nodes.append("")
 
 	nodes.append('[node name="Spawns" type="Node2D" parent="."]\n')

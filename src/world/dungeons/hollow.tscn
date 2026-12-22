@@ -167,11 +167,10 @@ loop = true
 position = Vector2(144, 336)
 target_spawn = &"Default"
 prompt = "Open"
-title = "The Heart of the Hollow"
+title = "Sealed door"
 texture = SubResource("tex_HeartDoor")
 frames = 4
-unlock_room = NodePath("../BossRoom")
-locked_message = "Sealed by old stone. The Heart lies far beneath Ashen Ridge now."
+locked_message = "Sealed by old stone. The Warden's Heart is reached through the Obsidian Gate on Ashen Ridge, north of Mirefen."
 
 [node name="WaystoneSanctum" parent="World" instance=ExtResource("gate")]
 position = Vector2(208, 496)

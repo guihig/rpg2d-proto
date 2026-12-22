@@ -42,6 +42,9 @@ Soul** (colorful chibi heroes with bold class silhouettes).
   legs:** `PuppetRenderer.chibi` drops the hips `LEG_CUT` (3 design px) toward the feet
   and everything above with them (feet stay on the ground row); icons are unaffected.
   The strike frame thrusts the front arm forward; nothing swings out behind.
+  **3/4 turn:** the face looks right (both eyes on the right half, the near left eye
+  wider) and the body turns with it: the facing-side arm (`arm_f`, the weapon arm) is
+  the far one, drawn behind the body (`L_ARM_F` < `L_BODY`), the left arm in front.
 - **Animation:** heroes and townsfolk get 2 idle + 4 walk + 2 attack frames: poses in
   `PuppetRenderer.POSES` move and swing tagged parts (head, body, arms, legs). Enemies
   have 2 frames (row 16), doors 4 opening frames, the waystone a 4-frame glow, wall torches a

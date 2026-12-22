@@ -158,6 +158,15 @@ weak spots, and ideas not yet done. Update it when you finish a feature (alongsi
     and down, back arm tucked), lit heroes from their front, and cut the legs to stubs
     (`PuppetRenderer.chibi`). Tests: legs shorter with feet in place, strike reaches
     forward.
+24. **Walking still looked backwards; the sealed Heart door** (2026-12-22): the face
+    looked right but the body was turned left: the right arm was drawn over the body (a
+    near-side arm) and the right eye was the wider "near" one. Now the right (weapon)
+    arm is the far one behind the body, the left eye is the wider one, and both eyes
+    sit on the right half of the head. Also the Hollow's old Heart door was never
+    locked (its `unlock_room` pointed at a missing node): it showed "Open", opened,
+    and did nothing. A `TravelGate` with no target is now always sealed and says the
+    raid is through the Obsidian Gate; the raid and its quest are named "The Warden's
+    Heart" everywhere (no more "Heart of the Hollow").
 
 ## Design decisions and why
 - **Crafting** (`tools/content/craft_content.gd`):
