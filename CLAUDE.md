@@ -135,7 +135,8 @@ folder. One-off tools: `nix shell nixpkgs#xvfb-run`, `nix shell --inputs-from . 
   `godot --headless -s tools/build_dungeons.gd`
 - Content: `godot --headless -s tools/build_content.gd` (OVERWRITES `data/`; normally edit the
   .tres instead)
-- Top-down bot: `godot --headless --path . -s tools/autoplay.gd -- <secs> <class> [hub|boss|burrows|hollow|wood|mire|ridge] [noecho] [lv<N>]`
+- Top-down bot: `godot --headless --path . -s tools/autoplay.gd -- <secs> <class> [hub|boss|burrows|hollow|meadow|wood|mire|ridge] [noecho] [lv<N>]`
+  (hunts path with A* and get a zone weapon; it prints `xp_min` for balance checks)
 - Record a bot run:
   `xvfb-run -a -s "-screen 0 1600x900x24" godot --path . --rendering-driver opengl3 -s tools/autoplay.gd --write-movie .tmp/rec/frame.png --fixed-fps 30 -- 40 warrior hub`
   then `ffmpeg -framerate 30 -i .tmp/rec/frame%08d.png -vf "scale=960:540:flags=neighbor" -c:v libx264 -pix_fmt yuv420p out.mp4`.
@@ -146,15 +147,15 @@ folder. One-off tools: `nix shell nixpkgs#xvfb-run`, `nix shell --inputs-from . 
 
 ## Current state (see docs/ROADMAP.md for detail)
 Milestones 0–2 are done. Milestone 3 (vertical slice) is mostly done:
-- **Top-down:** an open world (phases 1–4 of `docs/OPEN_WORLD.md`): Haven (shop, stash,
+- **Top-down:** an open world (phases 1–5 of `docs/OPEN_WORLD.md`): Haven (shop, stash,
   forge, NPC dialogue, quests) inside Hearthmeadow (levels 1–3), Whisperwood (3–5,
   dimmer, Thornwatch outpost, the Hollow's mouth) north of it, Mirefen (5–7, foggy
   marsh, Mirestead, ambushing lurkers) east of it and Ashen Ridge (7–9, ash and lava,
   Emberwatch, the Obsidian Gate) north of the marsh: one seamless map with respawning
   enemy camps, waystones, landmarks and cave entrances, and a world map (M) with fast
   travel between found waystones; two dungeons as instances (rooms lock until cleared)
-  and the Warden's Heart raid (the Hollow Warden at level 9 with 6× HP, loot once per
-  in-game day).
+  and the Warden's Heart raid (the Hollow Warden at level 9 with 8× HP, loot once per
+  in-game day). Melee swings cut enemy bullets; kiting enemies back off slower.
 - **Classes and progression:** six classes with data-driven charged attacks, Echoes
   (equippable powers), talents, WoW-style bags, inventory sort, rarer drops, crafting with a
   Smithing skill.

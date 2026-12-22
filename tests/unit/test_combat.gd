@@ -100,3 +100,14 @@ func test_knockback_decays_to_zero() -> void:
 	assert_eq(kb.velocity, Vector2(45, 0))
 	kb.tick(1.0)
 	assert_false(kb.is_active())
+
+
+func test_bullet_cut_arc() -> void:
+	var at: Vector2 = Vector2(100, 100)
+	assert_true(ProjectilePool.in_arc(at + Vector2(20, 5), at, Vector2.RIGHT, 24.0, 2.2))
+	assert_false(ProjectilePool.in_arc(at + Vector2(-20, 0), at, Vector2.RIGHT, 24.0, 2.2))
+	assert_false(
+		ProjectilePool.in_arc(at + Vector2(30, 0), at, Vector2.RIGHT, 24.0, 2.2), "too far"
+	)
+	assert_true(ProjectilePool.in_arc(at + Vector2(-20, 0), at, Vector2.RIGHT, 24.0, TAU), "spin")
+	assert_true(ProjectilePool.in_arc(at + Vector2(-2, 0), at, Vector2.RIGHT, 24.0, 2.2), "on top")

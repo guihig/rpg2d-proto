@@ -183,7 +183,7 @@ func _rogue(items: Dictionary) -> void:
 			}
 		)
 	)
-	rogue.growth = _builder._stats({&"max_hp": 3, &"attack": 1})
+	rogue.growth = _builder._stats({&"max_hp": 4, &"attack": 1, &"defense": 1})
 	rogue.attack_style = ClassData.AttackStyle.MELEE
 	rogue.attack_stat = &"attack"
 	rogue.main_skill = &"melee"

@@ -119,7 +119,7 @@ Imp (fast, tight fire spirals and aimed bursts) and the Stone Sentinel (32×32 e
 90 HP, defense 6, 0.9 s windup before a heavy lunge). 10 camps; Emberwatch (Ashkeeper
 Corin, waystone) and the Obsidian Gate (raid entrance, waystone). **The Warden's Heart
 is a raid now:** its entrance is the Obsidian Gate (the Hollow's Heart door is sealed),
-the Warden fights at level 9 with 6× HP (`Enemy.hp_scale`, set per room in
+the Warden fights at level 9 with 6× HP (8× after phase 5; `Enemy.hp_scale`, set per room in
 `build_dungeons.gd`), and its loot drops **once per in-game day**: `WorldClock`
 (`Character.clock`, saved; GameState advances it while unpaused; a day is 20 minutes)
 keeps `lockouts`; a locked Warden says so when it wakes and drops nothing; the world
@@ -127,6 +127,19 @@ map shows the clock and the raid's status. Quests: Corin's "Sparks on the Wind" 
 imps) and "The Stone Watch" (3 sentinels + find the Gate); the Elder's "Heart of the
 Hollow" now points at the ridge (level 8+). Fixed on the way: outdoor cave mouths north
 of Haven were drawn under the ground tiles (`TravelGate.behind`).
+
+Phase 5 is done (2026-12-22): a balance pass with the bots, all six classes, 180 s
+hunts at each zone's middle level (meadow 2, wood 4, mire 6, ridge 8) with a weapon a
+player would have by then, plus the raid at levels 8 and 9. Most of the work was making
+the bot trustworthy first (pathfinding, human dodge rate, telegraph reading; see
+DEV_NOTES 22). Zone pacing came out even: a zone's two levels take the bots 1.4 / 2.0 /
+2.8 / 2.7 minutes (meadow → ridge; people will take a few times longer), so XP and
+enemy numbers were left alone. Changes: melee swings cut enemy bullets, kiting enemies
+back off at 60% speed, warrior (attack speed 1.15, +5 HP and +2 defense per level,
+speed 96) and rogue (+4 HP and +1 defense per level) tuned, and the raid Warden has 8×
+HP (6× before; the slam/charge stayed). With 4 extra potions every class wins the raid
+at level 8 and 9 in 34–70 s, most drinking 3–5 potions; without them about half the
+bots die once.
 
 ## Phases (each one ends tested, bot-checked, documented and committed)
 1. **Framework + Hearthmeadow.** World builder and layout, Overworld scene with Haven

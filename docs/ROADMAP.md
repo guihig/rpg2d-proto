@@ -93,9 +93,12 @@ Follow-ups noticed during M2 (not blocking):
   - [x] Phase 4: Ashen Ridge (levels 7–9) up the Cinder Steps: ash/lava terrains, ash
     plateau, burnt trees; Cinder Imp and Stone Sentinel (32×32 elite); 10 camps;
     Emberwatch (Ashkeeper Corin) and the Obsidian Gate; the Warden's Heart as a raid
-    (level 9, 6× HP, loot once per in-game day via `WorldClock` lockouts, clock and
+    (level 9, 8× HP after phase 5, loot once per in-game day via `WorldClock` lockouts, clock and
     raid status on the map); 2 ridge quests; "ridge" bot mode, boss bot at level 8
-  - [ ] Phase 5: balance pass
+  - [x] Phase 5: balance pass with the bots in every zone and the raid (all six
+    classes): hunting bots path around walls/water/lava (A*), dodge like a person
+    (once per 0.8 s), carry zone weapons; melee swings cut bullets, kiting enemies back
+    off slower; warrior and rogue tuned; the raid Warden at 8× HP
 - [ ] Art follow-ups: pixel font
 
 ## Milestone 4+

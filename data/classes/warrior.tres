@@ -24,14 +24,14 @@ max_hp = 34
 max_mp = 5
 attack = 3
 defense = 4
-move_speed = 92.0
+move_speed = 96.0
 crit_chance = 0.08
 crit_multiplier = 1.75
 
 [sub_resource type="Resource" id="Resource_t6m4f"]
 script = ExtResource("1_he2rp")
-max_hp = 4
-defense = 1
+max_hp = 5
+defense = 2
 move_speed = 0.0
 crit_chance = 0.0
 crit_multiplier = 0.0
@@ -57,6 +57,7 @@ default_appearance = {
 base_stats = SubResource("Resource_v338d")
 growth = SubResource("Resource_t6m4f")
 allowed_weapon_types = Array[StringName]([&"sword", &"axe", &"hammer", &"dagger", &"shield"])
+attack_speed = 1.15
 starting_items = Array[ExtResource("4_rujjv")]([ExtResource("5_jwgmo"), ExtResource("6_2ir2t"), ExtResource("7_8ov8c"), ExtResource("8_fwuxe"), ExtResource("9_48voe"), ExtResource("10_8i4hq"), ExtResource("11_erjtx")])
 talents = Array[ExtResource("12_d2qwg")]([ExtResource("13_1iwrn"), ExtResource("14_3718b"), ExtResource("15_eprxc"), ExtResource("16_ce2g0"), ExtResource("17_n6ucg")])
 talent_branch_name = "Juggernaut"

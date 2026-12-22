@@ -204,7 +204,7 @@ func _layouts() -> Array[Dictionary]:
 					# A raid: the Warden fights at level 9 here (EnemyScaling) with six
 					# times the HP, so a level 8 hero needs about a minute.
 					"levels": {"warden": 9},
-					"hp_scale": {"warden": 6.0},
+					"hp_scale": {"warden": 8.0},
 					# Fixed spots (tiles from the room center) instead of random ones.
 					"at": {"warden": [Vector2(0, -4)]},
 				},

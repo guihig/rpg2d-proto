@@ -123,6 +123,32 @@ weak spots, and ideas not yet done. Update it when you finish a feature (alongsi
     range on enemies across lava; a bot limit). Bug found: `TravelGate` sprites at
     z -1 lost the y-sort against the map layers north of y 0, so the Hollow's mouth
     (phase 2) was invisible; outdoor entrances now set `behind = false`.
+22. **Open world, phase 5: balance pass** (2026-12-22). The first matrix (6 classes × 4
+    zones) said Mirefen was slow and deadly and the rogue was hopeless in the meadow.
+    Both were bot bugs: it walked straight at enemies behind Haven's wall, water and
+    lava. Fixed in this order, each found by tracing a bad run:
+    - **A\* pathing** in hunts (`AStarGrid2D` from every tile with collision); plus an
+      "ignore an enemy you haven't hurt in 4 s" rule. Meadow rogue 9 → 39 kills.
+    - **Weapons by zone** (`_gear_up`: rarest the class can use, rarity 0/1/2/2).
+    - **Dodge at most once per 0.8 s.** The warrior bot dodged 1008 times in 150 s
+      (Unstoppable halves the cooldown; every bullet in a spiral triggered it) and never
+      attacked.
+    - **Reads boss telegraphs** (walks out of the slam circle / charge line); raid
+      deaths were mostly 10–11 damage slams a person would have stepped out of.
+    - **Raid kit:** 4 extra potions (the bot had only the starting one).
+    With an honest bot, zones pace evenly (table in OPEN_WORLD.md) and casters/ranged
+    are within ~15% of each other. Melee lagged: warrior 50–80% of the median XP/min,
+    rogue 3–5 deaths per 3 min in Mirefen/Ridge. Hit tracing showed melee bots take most
+    hits **while walking**, chasing kiters that back off at full speed. Changes: kiting
+    enemies retreat at 60% speed (`Chase.RETREAT_FACTOR`), melee swings cut bullets
+    (`ProjectilePool.cut`; only 3–13 cuts a run for the bot, a person timing swings
+    will get more), warrior attack speed 1.15 / growth +5 HP +2 def / speed 96, rogue
+    growth +4 HP +1 def. After: warrior ~85–90% of the median in wood/mire (ridge
+    131–207 vs 283: stone sentinels are slow to chew through), rogue at the median with
+    0–1 deaths. Raid: 6× HP was too easy for the fixed bot (11/12 won in 31–44 s);
+    9× with harder slam/charge/shorter rests went too far (5/12); 8× with the original
+    attacks + the potion kit: 12/12 win in 34–70 s, mostly drinking 3–5 potions.
+    Raid bot runs are noisy (one death ends the attempt): run each class twice.
 
 ## Design decisions and why
 - **Crafting** (`tools/content/craft_content.gd`):
@@ -167,6 +193,13 @@ the numbers to compare classes and catch regressions, not as absolute difficulty
   - Ranger and Mage lose. The top-down bot can't aim; ranged classes face where they walk.
 - **Hub bot after the rarer drops:** the Warrior and Mage sometimes die in the dungeons
   (fewer potions).
+- **Open-world hunts (phase 5, 180 s, zone's middle level, zone weapon):** median XP/min
+  meadow 43, wood ~113, mire ~167, ridge 283 → 1.4 / 2.0 / 2.8 / 2.7 bot-minutes per
+  zone. Casters and ranger near the median with ~0 deaths; warrior lowest (85–90%, less
+  on the ridge); rogue at the median, 0–1 deaths. Reproduce: run the hunt modes for all
+  classes (8–12 at once with `xargs -P`) and compare `xp_min`, `deaths`, `hits`.
+- **Raid (8× HP Warden, level 9; bot with a rare weapon, Wisp Echo, 5 potions):** every
+  class wins at level 8 and 9 in 34–70 s; with 1 potion about half die once.
 
 ## Known issues / weak spots
 - Heroes walk and idle, but attacks are still the rotating weapon icon, and sprites only

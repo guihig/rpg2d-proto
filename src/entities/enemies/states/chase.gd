@@ -1,6 +1,10 @@
 extends EnemyState
 ## Approaches the player. Ranged enemies (data.preferred_distance > 0) hold that
-## distance and strafe. Switches to `attack_state` when in range and off cooldown.
+## distance and strafe, backing off slower than they come (so melee can catch
+## them). Switches to `attack_state` when in range and off cooldown.
+
+## Speed kept while backing away from a target that came too close.
+const RETREAT_FACTOR: float = 0.6
 
 @export var attack_state: StringName = &"Attack"
 
@@ -21,7 +25,7 @@ func physics_update(delta: float) -> void:
 	var keep: float = enemy.data.preferred_distance
 	if keep > 0.0:
 		if distance < keep - 12.0:
-			direction = -to_target
+			direction = -to_target * RETREAT_FACTOR
 		elif distance <= keep + 12.0:
 			direction = to_target.orthogonal() * _strafe_sign
 	enemy.face(to_target)

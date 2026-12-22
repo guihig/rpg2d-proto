@@ -37,6 +37,9 @@ Each class has a basic attack, a charged attack, 3 active skills, 1 Echo slot an
 - Hitbox/Hurtbox areas. Damage = f(attack, weapon, skill level, defense, resistances, crit).
 - Enemy archetypes: chaser, shooter (bullet patterns), charger, summoner, elite modifiers (WoW/Diablo-style affixes).
 - Bosses: 2–3 phases with telegraphed patterns.
+- Melee against bullets: a slash cuts enemy bullets inside its arc (24 px, during most of
+  the swing), a charged spin cuts all around. Kiting enemies back off at 60% speed, so a
+  melee hero can catch them.
 
 ## Loot
 - Rarity tiers: Common, Uncommon, Rare, Epic, Legendary(Echo).

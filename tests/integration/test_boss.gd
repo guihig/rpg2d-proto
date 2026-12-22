@@ -110,7 +110,7 @@ func test_death_pays_out_and_opens_the_waystone() -> void:
 
 func test_raid_runs_at_level_9() -> void:
 	assert_eq(boss.level, 9, "the Heart is a raid")
-	assert_gt(boss.health.max_health, boss.data.stats.max_hp * 6, "raid HP on top of the level")
+	assert_gt(boss.health.max_health, boss.data.stats.max_hp * 8, "raid HP on top of the level")
 
 
 func test_loot_once_per_day_then_locked_out() -> void:

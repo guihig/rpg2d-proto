@@ -1,10 +1,12 @@
 extends Node
-## Game-feel helpers: hitstop, screen shake, floating text.
+## Game-feel helpers: hitstop, screen shake, floating text, sparks.
 ## Cosmetic randomness here uses randf() on purpose: it must not consume
 ## GameState.rng, or visuals would change loot/combat outcomes.
 
 const TEXT_RISE: float = 14.0
 const TEXT_TIME: float = 0.6
+const SPARK_COLOR: Color = Color(1.0, 0.95, 0.75)
+const SPARK_TIME: float = 0.16
 
 ## Unscaled seconds of hitstop left. Counted in frame time (not wall-clock), so
 ## it stays correct when frames are slow (recording, weak machines).
@@ -43,6 +45,26 @@ func shake(trauma: float) -> void:
 	var camera: Camera2D = get_viewport().get_camera_2d()
 	if camera != null and camera.has_method(&"add_trauma"):
 		camera.call(&"add_trauma", trauma)
+
+
+## A tiny flash at a world position (a bullet cut by a swing).
+func spark(parent: Node, world_pos: Vector2) -> void:
+	if parent == null or not parent.is_inside_tree():
+		return
+	var flash: Polygon2D = Polygon2D.new()
+	flash.polygon = PackedVector2Array(
+		[Vector2(0, -3), Vector2(3, 0), Vector2(0, 3), Vector2(-3, 0)]
+	)
+	flash.color = SPARK_COLOR
+	flash.z_index = 40
+	flash.rotation = randf() * TAU
+	CaveLighting.unshaded(flash)
+	parent.add_child(flash)
+	flash.global_position = world_pos
+	var tween: Tween = flash.create_tween().set_parallel()
+	tween.tween_property(flash, "scale", Vector2(2.2, 2.2), SPARK_TIME)
+	tween.tween_property(flash, "modulate:a", 0.0, SPARK_TIME)
+	tween.chain().tween_callback(flash.queue_free)
 
 
 ## Floating text (damage numbers, pickup names) at a world position.

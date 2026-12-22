@@ -1,9 +1,11 @@
 extends SceneTree
 ## Bot that plays the test room through the real input actions, for smoke tests
 ## and recordings (it presses the same actions a player would).
-##   godot --path . -s tools/autoplay.gd -- [secs] [class] [hub|boss|burrows|hollow|wood|mire|ridge]
+##   godot --path . -s tools/autoplay.gd -- [secs] [class] [mode] [noecho] [lv<N>]
+## Modes: hub, boss, burrows, hollow, meadow, wood, mire, ridge.
 ## With "boss" it starts in the Warden's raid arena (the Warden is level 9) with a
-## level 8 character (or the level given as "lv<N>")
+## level 8 character (or the level given as "lv<N>") with a rare weapon and
+## 4 extra potions,
 ## wearing the Wisp Echo (add "noecho" to fight without it). The bot spends
 ## talent points as it levels and uses the Echo when enemies are close.
 ## With "hub" it starts in Haven: talks to the elder, buys at the merchant, uses
@@ -13,7 +15,10 @@ extends SceneTree
 ## With "wood" it starts at Thornwatch in Whisperwood with a level 4
 ## character and hunts the camps around (walking to the next camp when none
 ## are awake near it). "mire" does the same in Mirefen from Mirestead with a
-## level 6 character, "ridge" on Ashen Ridge from Emberwatch at level 8.
+## level 6 character, "ridge" on Ashen Ridge from Emberwatch at level 8, and
+## "meadow" in Hearthmeadow from the Burrows waystone at level 2 ("lv<N>" sets
+## the level). Hunters get a weapon a player would have found by then, path
+## around walls, water and lava (A*) and dodge at most once per 0.8 s.
 ##   godot --path . -s tools/autoplay.gd --write-movie out.avi --fixed-fps 30 -- 15 mage
 ## Saves go to user://autoplay_saves/ so a real save is never touched.
 ## Prints a summary at the end.
@@ -55,12 +60,19 @@ const HUB_TOUR: Array[Dictionary] = [
 	{"to": Vector2(792, 616)},
 	{"tap": &"interact", "wait": 1.5},
 ]
-## Open-world hunts: mode -> [character level, zone rect (cells), start marker].
+## Open-world hunts: mode -> [character level, zone rect (cells), start marker,
+## best weapon rarity the bot gets for its class (what a player would have found)].
 const HUNTS: Dictionary = {
-	"wood": [4, Rect2(-33, -96, 96, 72), &"WaystoneThornwatch"],
-	"mire": [6, Rect2(63, -24, 96, 72), &"WaystoneMirestead"],
-	"ridge": [8, Rect2(63, -96, 96, 72), &"WaystoneEmberwatch"],
+	"meadow": [2, Rect2(-33, -24, 96, 72), &"WaystoneBurrows", 0],
+	"wood": [4, Rect2(-33, -96, 96, 72), &"WaystoneThornwatch", 1],
+	"mire": [6, Rect2(63, -24, 96, 72), &"WaystoneMirestead", 2],
+	"ridge": [8, Rect2(63, -96, 96, 72), &"WaystoneEmberwatch", 2],
 }
+## Hunt pathfinding grid: cells covering every outdoor zone.
+const NAV_REGION: Rect2i = Rect2i(-40, -100, 205, 155)
+const NAV_CELL: float = 16.0
+## A person can't dodge every bullet: at most one dodge this often (seconds).
+const DODGE_EVERY: float = 0.8
 const SPIN_EVERY: float = 3.5
 const CHARGE_TIME: float = 0.55
 
@@ -74,6 +86,7 @@ var _boss_awake_at: float = -1.0
 var _boss_dead_at: float = -1.0
 var _hits_taken: int = 0
 var _dodges: int = 0
+var _next_dodge: float = 0.0
 var _potions: int = 0
 var _echoes: int = 0
 var _crafted: Array[String] = []
@@ -98,6 +111,19 @@ var _last_spot: Vector2 = Vector2.ZERO
 var _stuck_timer: float = 0.0
 var _sidestep: float = 0.0
 var _stuck_count: int = 0
+## Hunts: enemies the bot couldn't reach -> time it stops ignoring them.
+var _ignored: Dictionary = {}
+var _chase_target: Node2D = null
+var _chase_timer: float = 0.0
+var _chase_hp: float = -1.0
+## Hunts: a grid of the map's solid tiles, and the path being walked.
+var _nav: AStarGrid2D = null
+var _path: PackedVector2Array = []
+var _path_goal: Vector2i = Vector2i.ZERO
+## When the path was planned (run time).
+var _path_age: float = 0.0
+## Total XP when the run started (to report XP per minute).
+var _xp_start: int = 0
 
 
 func _initialize() -> void:
@@ -111,11 +137,10 @@ func _initialize() -> void:
 	var character: Object = root.get_node(^"GameState").call(&"new_character", _class_id)
 	_ranged = character.get(&"class_data").get(&"attack_style") == 1
 	if args.size() > 2 and args[2] == "boss":
-		var target_level: int = 8
-		for arg: String in args:
-			if arg.begins_with("lv"):
-				target_level = int(arg.substr(2))
-		_level_up(character, target_level)
+		_level_up(character, _level_arg(args, 8))
+		_gear_up(character, 2)
+		# A raid kit: what a player would buy at the shop first.
+		character.get(&"inventory").call(&"add", load("res://data/items/health_potion.tres"), 4)
 		if not "noecho" in args:
 			var echo: Resource = load("res://data/items/wisp_echo.tres")
 			character.get(&"equipment")[echo.get(&"slot")] = ItemStack.new(echo, 1)
@@ -130,7 +155,8 @@ func _initialize() -> void:
 	elif args.size() > 2 and HUNTS.has(args[2]):
 		_hunt = true
 		var hunt: Array = HUNTS[args[2]]
-		_level_up(character, hunt[0])
+		_level_up(character, _level_arg(args, hunt[0]))
+		_gear_up(character, hunt[3])
 		_hunt_area = Rect2((hunt[1] as Rect2).position * 16.0, (hunt[1] as Rect2).size * 16.0)
 		root.get_node(^"GameState").set(&"spawn_point", hunt[2])
 		change_scene_to_file(HUB_SCENE)
@@ -138,6 +164,7 @@ func _initialize() -> void:
 		change_scene_to_file("res://src/world/dungeons/%s.tscn" % args[2])
 	else:
 		change_scene_to_file(SCENE)
+	_xp_start = _total_xp(character)
 	await process_frame
 	await process_frame
 	root.get_node(^"EventBus").enemy_killed.connect(
@@ -219,13 +246,7 @@ func _drive(player: Node2D, delta: float) -> void:
 
 	_spend_talents(player.get(&"character"))
 
-	# Dodge away from the closest enemy bullet if one is about to hit.
-	var bullet: Node2D = _closest_bullet(player)
-	if bullet != null and player.call(&"can_dodge") and _charging < 0.0:
-		var away: Vector2 = (player.global_position - bullet.global_position).orthogonal()
-		_set_move(away)
-		_tap(&"dodge")
-		_dodges += 1
+	if _avoid_telegraph(player) or _dodge_bullet(player):
 		return
 
 	var area: Rect2 = Rect2()
@@ -236,8 +257,7 @@ func _drive(player: Node2D, delta: float) -> void:
 			return
 		area = (target.get(&"room_rect") as Rect2).grow(48.0)
 	var enemy: Node2D = _closest_enemy(player, area)
-	if _hunt and (enemy == null or enemy.global_position.distance_to(player.global_position) > 220):
-		_walk_to_camp(player, delta)
+	if _hunt and _hunt_elsewhere(player, enemy, delta):
 		return
 	if enemy == null:
 		_set_move(Vector2.ZERO)
@@ -257,10 +277,10 @@ func _drive(player: Node2D, delta: float) -> void:
 		return
 
 	if _ranged:
-		_drive_ranged(to_enemy, distance)
+		_drive_ranged(player, enemy, distance)
 		return
 	if distance > 18.0:
-		_set_move(to_enemy)
+		_set_move(_steer(player, enemy.global_position))
 	else:
 		_set_move(to_enemy * 0.05)  # face it without walking through
 		if _spin_timer <= 0.0:
@@ -272,13 +292,15 @@ func _drive(player: Node2D, delta: float) -> void:
 
 
 ## Keeps 50-100 px away, facing the enemy, shooting (charged every few seconds).
-func _drive_ranged(to_enemy: Vector2, distance: float) -> void:
+func _drive_ranged(player: Node2D, enemy: Node2D, distance: float) -> void:
+	var to_enemy: Vector2 = enemy.global_position - player.global_position
 	if distance < 45.0:
 		_set_move(-to_enemy + to_enemy.orthogonal())
 		return
-	_set_move(to_enemy)
 	if distance > 110.0:
+		_set_move(_steer(player, enemy.global_position))
 		return
+	_set_move(to_enemy)  # ranged attacks go where the hero faces
 	if _spin_timer <= 0.0:
 		_hold(&"attack", true)
 		_charging = 0.0
@@ -295,6 +317,49 @@ func _spend_talents(character: Object) -> void:
 	for talent: Resource in character.get(&"class_data").get(&"talents"):
 		if book.call(&"learn", talent):
 			return
+
+
+## Dodges sideways from the closest enemy bullet about to hit (at most once
+## per DODGE_EVERY). True when it dodged.
+func _dodge_bullet(player: Node2D) -> bool:
+	# Dodge away from the closest enemy bullet if one is about to hit.
+	var bullet: Node2D = _closest_bullet(player)
+	if bullet != null and player.call(&"can_dodge") and _charging < 0.0 and _time > _next_dodge:
+		_next_dodge = _time + DODGE_EVERY
+		var away: Vector2 = (player.global_position - bullet.global_position).orthogonal()
+		_set_move(away)
+		_tap(&"dodge")
+		_dodges += 1
+		return true
+	return false
+
+
+## Walks out of a boss's telegraphed slam circle or charge line, as a player
+## reading the warning would. True while doing so.
+func _avoid_telegraph(player: Node2D) -> bool:
+	var boss: Node2D = get_first_node_in_group(&"boss") as Node2D
+	if boss == null:
+		return false
+	var away: Vector2 = player.global_position - boss.global_position
+	if boss.get(&"slam_telegraph") >= 0.0:
+		var radius: float = boss.call(&"boss_data").get(&"slam_radius")
+		if away.length() < radius + 14.0:
+			_release_charge()
+			_set_move(away)
+			return true
+	if boss.get(&"charge_telegraph") >= 0.0:
+		var line: Vector2 = boss.get(&"charge_direction")
+		if away.dot(line) > 0.0 and absf(away.cross(line)) < 24.0:
+			_release_charge()
+			_set_move(line.orthogonal() * signf(away.cross(line) + 0.01))
+			return true
+	return false
+
+
+func _release_charge() -> void:
+	if _charging >= 0.0:
+		_hold(&"attack", false)
+		_charging = -1.0
 
 
 func _ready_echo(player: Node2D) -> bool:
@@ -419,6 +484,45 @@ func _leave_dungeon() -> void:
 	_set_move(Vector2.ZERO)
 
 
+## The level given as "lv<N>" among the arguments, else `fallback`.
+func _level_arg(args: PackedStringArray, fallback: int) -> int:
+	for arg: String in args:
+		if arg.begins_with("lv"):
+			return int(arg.substr(2))
+	return fallback
+
+
+## All XP earned so far (levels included).
+func _total_xp(character: Object) -> int:
+	var total: int = character.get(&"xp")
+	for level: int in range(1, int(character.get(&"level"))):
+		total += roundi(15.0 * pow(level, 1.6))  # XpCurve.xp_to_next
+	return total
+
+
+## Equips the rarest weapon (up to `max_rarity`) the class can use; on a tie,
+## one of the kind it starts with.
+func _gear_up(character: Object, max_rarity: int) -> void:
+	var class_data: Object = character.get(&"class_data")
+	var allowed: Array = class_data.get(&"allowed_weapon_types")
+	var start_kinds: Array = class_data.get(&"starting_items").map(
+		func(item: Resource) -> Variant: return item.get(&"weapon_type")
+	)
+	var best: Resource = null
+	var best_score: int = -1
+	for file: String in DirAccess.get_files_at("res://data/items/"):
+		var item: Resource = load("res://data/items/" + file.trim_suffix(".remap"))
+		var kind: Variant = item.get(&"weapon_type")
+		if kind == null or not kind in allowed or int(item.get(&"rarity")) > max_rarity:
+			continue
+		var score: int = int(item.get(&"rarity")) * 2 + (1 if kind in start_kinds else 0)
+		if score > best_score:
+			best = item
+			best_score = score
+	if best != null:
+		character.get(&"equipment")[best.get(&"slot")] = ItemStack.new(best, 1)
+
+
 func _level_up(character: Object, target: int) -> void:
 	while int(character.get(&"level")) < target:
 		character.call(&"add_xp", character.call(&"xp_to_next"))
@@ -456,7 +560,77 @@ func _walk_to_camp(player: Node2D, delta: float) -> void:
 		_sidestep -= delta
 		_set_move(to_camp.orthogonal() * (1.0 if _stuck_count % 2 == 1 else -1.0))
 		return
-	_set_move(to_camp)
+	_set_move(_steer(player, best.global_position))
+
+
+## Hunts: true when the bot walks to a camp instead of fighting `enemy`.
+func _hunt_elsewhere(player: Node2D, enemy: Node2D, delta: float) -> bool:
+	if enemy == null or enemy.global_position.distance_to(player.global_position) > 220:
+		_walk_to_camp(player, delta)
+		return true
+	return _chase_stuck(enemy, delta)
+
+
+## Hunts: true (and the enemy ignored for 15 s) when the bot hasn't hurt
+## its target for 4 s, e.g. with water, a cliff or a wall between.
+func _chase_stuck(enemy: Node2D, delta: float) -> bool:
+	_chase_timer += delta
+	var hp: float = enemy.get(&"health").get(&"current")
+	if enemy != _chase_target or hp != _chase_hp:
+		_chase_target = enemy
+		_chase_hp = hp
+		_chase_timer = 0.0
+		return false
+	if _chase_timer < 4.0:
+		return false
+	_ignored[enemy] = _time + 15.0
+	_chase_timer = 0.0
+	return true
+
+
+## Direction to walk toward `goal`: along an A* path around solid tiles in
+## the open world, straight elsewhere (or when no path is found).
+func _steer(player: Node2D, goal: Vector2) -> Vector2:
+	var direct: Vector2 = goal - player.global_position
+	if not _hunt:
+		return direct
+	if _nav == null:
+		_build_nav()
+	var from: Vector2i = Vector2i((player.global_position / NAV_CELL).floor())
+	var to: Vector2i = Vector2i((goal / NAV_CELL).floor())
+	if not _nav.is_in_boundsv(from) or not _nav.is_in_boundsv(to) or _nav.is_point_solid(from):
+		return direct
+	if to != _path_goal or _time - _path_age > 0.5 or _path.is_empty():
+		_path = _nav.get_point_path(from, to, true)
+		_path_goal = to
+		_path_age = _time
+	while _path.size() > 1 and player.global_position.distance_to(_path[0]) < 6.0:
+		_path.remove_at(0)
+	if _path.size() <= 1:
+		return direct
+	return _path[0] - player.global_position
+
+
+## Marks every cell holding a tile with collision (any layer of the map).
+func _build_nav() -> void:
+	_nav = AStarGrid2D.new()
+	_nav.region = NAV_REGION
+	_nav.cell_size = Vector2(NAV_CELL, NAV_CELL)
+	_nav.offset = Vector2(NAV_CELL, NAV_CELL) * 0.5
+	_nav.diagonal_mode = AStarGrid2D.DIAGONAL_MODE_ONLY_IF_NO_OBSTACLES
+	_nav.update()
+	for node: Node in current_scene.find_children("*", "TileMapLayer", true, false):
+		var layer: TileMapLayer = node as TileMapLayer
+		if layer.tile_set == null or layer.tile_set.get_physics_layers_count() == 0:
+			continue
+		for cell: Vector2i in layer.get_used_cells():
+			var data: TileData = layer.get_cell_tile_data(cell)
+			if data == null or data.get_collision_polygons_count(0) == 0:
+				continue
+			var at: Vector2 = layer.to_global(layer.map_to_local(cell))
+			var grid: Vector2i = Vector2i((at / NAV_CELL).floor())
+			if _nav.is_in_boundsv(grid):
+				_nav.set_point_solid(grid)
 
 
 func _closest_enemy(player: Node2D, area: Rect2 = Rect2()) -> Node2D:
@@ -464,6 +638,8 @@ func _closest_enemy(player: Node2D, area: Rect2 = Rect2()) -> Node2D:
 	var best_distance: float = INF
 	for node: Node in get_nodes_in_group(&"enemies"):
 		var enemy: Node2D = node as Node2D
+		if _ignored.get(enemy, 0.0) > _time:
+			continue
 		if area.has_area() and not area.has_point(enemy.global_position):
 			continue
 		var d: float = enemy.global_position.distance_to(player.global_position)
@@ -496,7 +672,7 @@ func _finish() -> void:
 		(
 			(
 				"AUTOPLAY %s %.1fs deaths=%d kills=%d hits=%d dodges=%d potions=%d echoes=%d"
-				+ " minions=%d items=%d crafted=%s hp=%s %s"
+				+ " minions=%d items=%d crafted=%s hp=%s at=%s %s"
 			)
 			% [
 				_class_id,
@@ -511,6 +687,7 @@ func _finish() -> void:
 				root.get_node(^"GameState").inventory.used_slots(),
 				",".join(_crafted) if not _crafted.is_empty() else "-",
 				"%d/%d" % [health.get(&"current"), health.get(&"max_health")] if health else "-",
+				player.global_position.round() if player else Vector2.ZERO,
 				_progress(),
 			]
 		)
@@ -539,11 +716,14 @@ func _progress() -> String:
 					player.get(&"state_machine").get(&"current").name,
 				]
 			)
+	var weapon: Object = character.call(&"equipped", 0)
 	return (
-		"level=%d xp=%d talents=%d skills=%s%s"
+		"level=%d xp=%d xp_min=%d weapon=%s talents=%d skills=%s%s"
 		% [
 			character.get(&"level"),
 			character.get(&"xp"),
+			roundi((_total_xp(character) - _xp_start) * 60.0 / maxf(_time, 1.0)),
+			weapon.get(&"item").get(&"id") if weapon else "-",
 			character.get(&"talents").call(&"points_spent"),
 			skills,
 			boss

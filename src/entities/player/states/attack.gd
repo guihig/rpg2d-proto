@@ -18,6 +18,11 @@ const HEAVY_MOVE_FACTOR: float = 0.65
 const SHADOWSTEP_TIME: float = 0.2
 const SHADOWSTEP_SPEED: float = 340.0
 const SHADOW_COLOR: Color = Color(0.55, 0.5, 0.8, 0.7)
+## Melee swings cut enemy bullets this close, in the slash's arc (a bit wider)
+## or all around for the spin, during this share of the swing.
+const CUT_RADIUS: float = 24.0
+const CUT_ARC_BONUS: float = 0.4
+const CUT_WINDOW: float = 0.7
 
 var _time: float = 0.0
 var _duration: float = 0.0
@@ -29,6 +34,8 @@ var _dashing: bool = false
 var _move_factor: float = MOVE_FACTOR
 ## Attack pressed during this attack: start the next one right after.
 var _queued: bool = false
+## Arc (radians) in which this swing cuts enemy bullets; negative: none.
+var _cut_arc: float = -1.0
 
 
 func enter(_previous: StringName, data: Dictionary) -> void:
@@ -38,6 +45,7 @@ func enter(_previous: StringName, data: Dictionary) -> void:
 	_dashing = false
 	_second_pulse = false
 	_queued = false
+	_cut_arc = -1.0
 	_move_factor = HEAVY_MOVE_FACTOR if charged else MOVE_FACTOR
 	player.weapon_sprite.visible = player.weapon_sprite.texture != null
 	var action: StringName = player.character.class_data.charged_action
@@ -62,6 +70,7 @@ func _enter_melee(charged: bool) -> void:
 	_second_pulse = charged and player.character.talents.value(&"spin_double") > 0.0
 	_hitbox = player.spin_hitbox if charged else player.slash_hitbox
 	_hitbox.activate()
+	_cut_arc = TAU if charged else SLASH_ARC + CUT_ARC_BONUS
 	var base_angle: float = player.facing.angle()
 	_tween = create_tween().set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 	if charged:
@@ -111,6 +120,16 @@ func _enter_summon() -> void:
 	player.abilities.summon()
 
 
+func _cut_bullets() -> void:
+	var pool: ProjectilePool = ProjectilePool.find(player.get_tree())
+	if pool == null:
+		return
+	for spot: Vector2 in pool.cut(
+		player.global_position, player.facing, CUT_RADIUS, _cut_arc, &"enemy"
+	):
+		Fx.spark(player.get_parent(), spot)
+
+
 ## Lunge / recoil only when standing still; walking input wins otherwise.
 func _nudge(velocity: Vector2) -> void:
 	if player.get_input_vector() == Vector2.ZERO:
@@ -130,6 +149,8 @@ func physics_update(delta: float) -> void:
 	if _second_pulse and _time >= _duration * 0.5 and _hitbox != null:
 		_second_pulse = false
 		_hitbox.pulse()
+	if _cut_arc > 0.0 and _time <= _duration * CUT_WINDOW:
+		_cut_bullets()
 	var input: Vector2 = player.get_input_vector()
 	if _dashing:
 		player.movement.set_velocity(player.facing * SHADOWSTEP_SPEED)
