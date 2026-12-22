@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_etb56"]
+[ext_resource type="Resource" path="res://data/items/bogbloom.tres" id="2_4j7le"]
+[ext_resource type="Resource" path="res://data/items/glowcap.tres" id="3_n0d3j"]
+[ext_resource type="Resource" path="res://data/items/superior_potion.tres" id="4_hh2j8"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="5_cdxk5"]
+
+[sub_resource type="Resource" id="Resource_85l7k"]
+script = ExtResource("1_etb56")
+item = ExtResource("2_4j7le")
+count = 2
+
+[sub_resource type="Resource" id="Resource_0t87i"]
+script = ExtResource("1_etb56")
+item = ExtResource("3_n0d3j")
+
+[resource]
+script = ExtResource("5_cdxk5")
+id = &"brew_superior_potion"
+output = ExtResource("4_hh2j8")
+output_count = 2
+ingredients = Array[ExtResource("1_etb56")]([SubResource("Resource_85l7k"), SubResource("Resource_0t87i")])
+gold_cost = 10
+skill = &"alchemy"
+skill_level = 5
+xp = 60

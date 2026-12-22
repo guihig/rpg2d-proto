@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="GatherData" format=3]
+
+[ext_resource type="Resource" path="res://data/items/iron_ore.tres" id="1_70i6a"]
+[ext_resource type="Script" path="res://src/items/gathering/gather_data.gd" id="2_kfkde"]
+
+[resource]
+script = ExtResource("2_kfkde")
+id = &"iron_vein"
+display_name = "Iron Vein"
+verb = "Mine"
+item = ExtResource("1_70i6a")
+respawn_time = 180.0
+region = Rect2(128, 480, 16, 16)
+spent_region = Rect2(144, 480, 16, 16)

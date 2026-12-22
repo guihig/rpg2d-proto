@@ -1,9 +1,11 @@
 class_name RecipeBook
 extends Resource
-## The recipes one crafting station offers (the Haven forge…).
+## The recipes one crafting station offers (the Haven forge, Wren's cauldron).
 
 @export var id: StringName
 @export var display_name: String = "Forge"
+## The skill its recipes train (shown at the top of the CraftScreen).
+@export var skill: StringName = &"smithing"
 @export_multiline var greeting: String = ""
 @export var recipes: Array[RecipeData] = []
 

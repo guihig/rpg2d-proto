@@ -1,9 +1,10 @@
 class_name Overworld
 extends Level
 ## The open world (docs/OPEN_WORLD.md): one seamless map with Haven inside it,
-## built by tools/build_world.gd. Wires Haven's merchant, stash and forge,
-## shows zone banners, tints the light per zone, remembers where the player
-## stands (saved, for Continue) and picks the waystone to wake at after a death.
+## built by tools/build_world.gd. Wires Haven's merchant, stash, forge and
+## Wren's cauldron, shows zone banners, tints the light per zone, remembers
+## where the player stands (saved, for Continue) and picks the waystone to wake
+## at after a death.
 
 ## Spawn point name meaning "the saved position" (Continue).
 const SAVED_SPAWN: StringName = &"Saved"
@@ -12,6 +13,7 @@ const TINT_SPEED: float = 1.2
 
 @export var merchant_shop: ShopData
 @export var forge_recipes: RecipeBook
+@export var cauldron_recipes: RecipeBook
 ## Haven first: zones listed first win where they overlap.
 @export var zones: Array[ZoneData] = []
 
@@ -23,6 +25,7 @@ var _fog: ZoneFog
 @onready var _merchant: Npc = $World/Merchant
 @onready var _stash_chest: Npc = $World/StashChest
 @onready var _forge: Npc = $World/Forge
+@onready var _cauldron: Npc = $World/Cauldron
 @onready var _shop_screen: ShopScreen = $ShopScreen
 @onready var _stash_screen: StashScreen = $StashScreen
 @onready var _craft_screen: CraftScreen = $CraftScreen
@@ -46,6 +49,7 @@ func _ready() -> void:
 	_merchant.interacted.connect(func(_npc: Npc) -> void: _shop_screen.open_shop(merchant_shop))
 	_stash_chest.interacted.connect(func(_npc: Npc) -> void: _stash_screen.open())
 	_forge.interacted.connect(func(_npc: Npc) -> void: _craft_screen.open_book(forge_recipes))
+	_cauldron.interacted.connect(func(_npc: Npc) -> void: _craft_screen.open_book(cauldron_recipes))
 	# Waking after a defeat: full health (the Player heals on _ready too).
 	if player.health.current < player.health.max_health:
 		player.health.heal(player.health.max_health)

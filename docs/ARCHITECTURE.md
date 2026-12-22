@@ -79,11 +79,18 @@ JSON `{version, saved_at, hardcore, character: {class_id, level, xp, skills, equ
   (`Inventory.resize`). Equip, swap and unequip rules live there; `Inventory.sort` merges
   stacks and orders items.
 - **Crafting** (`src/items/crafting/`): `RecipeData` (output, `RecipeIngredient`s, gold,
-  Smithing level, xp) holds the rules: `check()` returns a `Result`, `craft(character, rng)`
-  takes the inputs, rolls affixes (+1 on a masterwork) and gives Smithing XP. A `RecipeBook`
-  (`data/crafting/haven_forge.tres`) lists one station's recipes (`sorted_for(class)`).
-  `CraftScreen` (a `MenuScreen`) shows it; the hub's Forge npc opens it. Content is in
-  `tools/content/craft_content.gd`. Smithing is a `Character.SKILLS` entry with no stat bonus.
+  skill + level, xp) holds the rules: `check()` returns a `Result`, `craft(character, rng)`
+  takes the inputs, rolls affixes (+1 on a masterwork) and gives XP in the recipe's skill.
+  A `RecipeBook` (`data/crafting/haven_forge.tres` on Smithing, `haven_cauldron.tres` on
+  Alchemy) lists one station's recipes (`sorted_for(class)`). `CraftScreen` (a
+  `MenuScreen`) shows either; the Forge and Cauldron npcs open them. Content is in
+  `tools/content/craft_content.gd` and `alchemy_content.gd`. Smithing, Gathering and
+  Alchemy are `Character.SKILLS` entries with no stat bonus.
+- **Gathering** (`src/items/gathering/GatherData`, `src/world/overworld/GatherNode`): the
+  data says what a node gives (1–2 of an item), the Gathering level it needs, its XP and
+  regrow time and its sprite regions; `check()` / `gather(character, rng)` are pure. A
+  `GatherNode` (group `gather_nodes`) adds an `Interactable` in code and shows the spent
+  look until it regrows (game time, not saved).
 - **Quests and flags:** `QuestData` / `QuestLog` (`Character.quests`). `Character.flags`
   gates doors (`TravelGate.required_flag`), and where
   Continue starts (`GameState.start_scene()`).

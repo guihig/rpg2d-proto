@@ -112,6 +112,10 @@ func _plan() -> void:
 	_haven.add_terrain(cobbles, grass)
 	_plan_grass(haven_zone)
 	_plan_reserved()
+	for spot: Array in Layout.GATHER:
+		var at: Vector2i = spot[0]
+		if rock.has(at) or water.has(at) or _zone_of(at).is_empty():
+			push_warning("Gathering node %s at %s is not on open ground" % [spot[1], at])
 
 
 ## The outdoor zone holding `cell`, or {} (then it's rock).
@@ -167,7 +171,7 @@ func _plan_pools() -> void:
 	var spots: Array[Vector2i] = []
 	for entry: Dictionary in Layout.CAMPS + Layout.WAYSTONES + Layout.LANDMARKS:
 		spots.append(entry.cell)
-	for entry: Array in Layout.PROPS:
+	for entry: Array in Layout.PROPS + Layout.GATHER:
 		spots.append(entry[0])
 	for npc: Dictionary in Layout.NPCS:
 		spots.append(Vector2i((npc.pos as Vector2) / 16.0))
@@ -225,6 +229,8 @@ func _plan_reserved() -> void:
 		_reserve(spot[0], 2)
 	for place: Dictionary in Layout.LANDMARKS:
 		_reserve(place.cell, 2)
+	for spot: Array in Layout.GATHER:
+		_reserve(spot[0], 1)
 	for npc: Dictionary in Layout.NPCS:
 		_reserve(Vector2i((npc.pos as Vector2) / 16.0), 2)
 

@@ -2,13 +2,13 @@ class_name RecipeData
 extends Resource
 ## A crafting recipe: ingredients from the bag + gold -> `output`. The rules are
 ## here (pure, testable); CraftScreen only shows them.
-## Crafted gear rolls affixes like a drop. Each Smithing level above
+## The skill is Smithing at the forge, Alchemy at the cauldron.
+## Crafted gear rolls affixes like a drop. Each level of the skill above
 ## `skill_level` adds MASTERWORK_PER_LEVEL chance (up to MASTERWORK_MAX) of a
 ## masterwork: one extra affix.
 
 enum Result { OK, LOW_SKILL, MISSING, NO_GOLD, BAG_FULL }
 
-const SKILL: StringName = &"smithing"
 const MASTERWORK_PER_LEVEL: float = 0.1
 const MASTERWORK_MAX: float = 0.5
 
@@ -17,14 +17,16 @@ const MASTERWORK_MAX: float = 0.5
 @export_range(1, 99) var output_count: int = 1
 @export var ingredients: Array[RecipeIngredient] = []
 @export var gold_cost: int = 0
-## Smithing level needed.
+## The crafting skill this recipe uses and trains.
+@export var skill: StringName = &"smithing"
+## Level of `skill` needed.
 @export_range(1, 50) var skill_level: int = 1
-## Smithing XP for each craft.
+## Skill XP for each craft.
 @export var xp: int = 40
 
 
 func check(character: Character) -> Result:
-	if character.skill_level(SKILL) < skill_level:
+	if character.skill_level(skill) < skill_level:
 		return Result.LOW_SKILL
 	for ingredient: RecipeIngredient in ingredients:
 		if character.inventory.count_of(ingredient.item.id) < ingredient.count:
@@ -39,11 +41,11 @@ func check(character: Character) -> Result:
 func masterwork_chance(character: Character) -> float:
 	if not output is EquipmentData:
 		return 0.0
-	var above: int = character.skill_level(SKILL) - skill_level
+	var above: int = character.skill_level(skill) - skill_level
 	return clampf(above * MASTERWORK_PER_LEVEL, 0.0, MASTERWORK_MAX)
 
 
-## Crafts once if check() is OK: takes ingredients and gold, gives Smithing XP
+## Crafts once if check() is OK: takes ingredients and gold, gives skill XP
 ## and puts the result in the bag. Returns the crafted stack, or null.
 func craft(character: Character, rng: RandomNumberGenerator) -> ItemStack:
 	if check(character) != Result.OK:
@@ -60,7 +62,7 @@ func craft(character: Character, rng: RandomNumberGenerator) -> ItemStack:
 		stack.affixes = equipment.affix_pool.roll(count, rng)
 	# Checked before taking anything, so this always fits.
 	character.inventory.add_stack(stack)
-	character.add_skill_xp(SKILL, xp)
+	character.add_skill_xp(skill, xp)
 	return stack
 
 

@@ -8,6 +8,7 @@ extends RefCounted
 const SCENE_PATH: String = "res://src/world/overworld/overworld.tscn"
 const MAP_PATH: String = "res://src/world/overworld/world_map.tscn"
 const ZONE_DIR: String = "res://data/zones/"
+const GATHER_DIR: String = "res://data/gathering/"
 const TILE: int = 16
 ## The cave mouth (atlas (12, 26), 2×2 tiles).
 const CAVE_REGION: Rect2 = Rect2(192, 416, 32, 32)
@@ -39,6 +40,8 @@ func write(layout: Object, map_origin: Vector2i) -> Error:
 		_landmark(place)
 	for i: int in layout.LIGHTS.size():
 		_light(i, layout.LIGHTS[i])
+	for i: int in layout.GATHER.size():
+		_gather(i, layout.GATHER[i])
 	_subs.append(
 		(
 			'[sub_resource type="AtlasTexture" id="cave_tex"]\natlas = ExtResource("sheet")\n'
@@ -68,6 +71,7 @@ func _ext_resources(layout: Object) -> void:
 		["Script", "res://src/world/overworld/camp.gd", "camp"],
 		["Script", "res://src/world/overworld/waystone.gd", "waystone"],
 		["Script", "res://src/world/overworld/landmark.gd", "landmark"],
+		["Script", "res://src/world/overworld/gather_node.gd", "gather"],
 		["Script", "res://src/world/lighting/flicker_light.gd", "light"],
 		["PackedScene", MAP_PATH, "map"],
 		["PackedScene", "res://src/entities/player/player.tscn", "player"],
@@ -82,10 +86,17 @@ func _ext_resources(layout: Object) -> void:
 		["Script", "res://src/ui/world_map/world_map_screen.gd", "world_map"],
 		["Resource", "res://data/shops/haven_merchant.tres", "shop_data"],
 		["Resource", "res://data/crafting/haven_forge.tres", "forge_data"],
+		["Resource", "res://data/crafting/haven_cauldron.tres", "cauldron_data"],
 		["Texture2D", "res://assets/tilesets/world_atlas.png", "sheet"],
 	]
 	for zone: Dictionary in layout.ZONES:
 		paths.append(["Resource", ZONE_DIR + "%s.tres" % zone.id, "zone_%s" % zone.id])
+	var kinds: Array[StringName] = []
+	for spot: Array in layout.GATHER:
+		if spot[1] not in kinds:
+			kinds.append(spot[1])
+	for kind: StringName in kinds:
+		paths.append(["Resource", GATHER_DIR + "%s.tres" % kind, "gather_%s" % kind])
 	for id: StringName in layout.ENEMY_SCENES:
 		paths.append(["PackedScene", layout.ENEMY_SCENES[id], "enemy_%s" % id])
 	for entry: Array in paths:
@@ -100,6 +111,7 @@ func _root(layout: Object) -> void:
 	_nodes.append('script = ExtResource("overworld")')
 	_nodes.append('merchant_shop = ExtResource("shop_data")')
 	_nodes.append('forge_recipes = ExtResource("forge_data")')
+	_nodes.append('cauldron_recipes = ExtResource("cauldron_data")')
 	_nodes.append('zones = Array[ExtResource("zone_script")]([%s])\n' % ", ".join(zones))
 
 
@@ -184,6 +196,17 @@ func _landmark(place: Dictionary) -> void:
 	if place.has("radius"):
 		lines.append("radius = %s" % place.radius)
 	_nodes.append("\n".join(lines) + "\n")
+
+
+## A herb patch or ore vein: [cell, kind].
+func _gather(index: int, spot: Array) -> void:
+	var lines: PackedStringArray = [
+		'[node name="Gather%d" type="Node2D" parent="World"]' % (index + 1),
+		"position = %s" % _v(_center(Vector2(spot[0]))),
+		'script = ExtResource("gather")',
+		'data = ExtResource("gather_%s")\n' % spot[1],
+	]
+	_nodes.append("\n".join(lines))
 
 
 ## A flickering light: [cell, radius, color].

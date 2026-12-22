@@ -167,6 +167,13 @@ weak spots, and ideas not yet done. Update it when you finish a feature (alongsi
     and did nothing. A `TravelGate` with no target is now always sealed and says the
     raid is through the Obsidian Gate; the raid and its quest are named "The Warden's
     Heart" everywhere (no more "Heart of the Hollow").
+25. **Open world phase 6: gathering and Alchemy** (2026-12-22): the user picked it as
+    phase 6 (the plan ended at 5; other candidates were day/night and faster travel).
+    Herb patches and ore veins (`GatherNode` / `GatherData`), one herb per zone gated by
+    Gathering 1/3/5/7, Wren the Herbalist + cauldron in Haven, Alchemy, two stronger
+    potions, a CRAFT quest goal (`QuestLog.record_craft`), Q drinks the best-fitting
+    potion (`Inventory.best_heal_slot`). `RecipeData.skill` replaced the old
+    `RecipeData.SKILL` constant, so one `CraftScreen` serves both stations.
 
 ## Design decisions and why
 - **Crafting** (`tools/content/craft_content.gd`):
@@ -216,6 +223,13 @@ the numbers to compare classes and catch regressions, not as absolute difficulty
   zone. Casters and ranger near the median with ~0 deaths; warrior lowest (85–90%, less
   on the ridge); rogue at the median, 0–1 deaths. Reproduce: run the hunt modes for all
   classes (8–12 at once with `xargs -P`) and compare `xp_min`, `deaths`, `hits`.
+- **Gathering (phase 6, "gather" hunts, 150 s, ranger/warrior/mage):** 4–5.6 harvests a
+  minute (11–14 per run, every node reached); Gathering goes from the zone's herb level
+  to the next one in one run (meadow 0 → 177 xp = level 3, wood → 5, mire → 7). Hunting XP
+  while gathering: meadow ~32, wood ~85, mire ~117, ridge ~238 per minute (about a
+  quarter below pure hunting). One meadow run's sunleaf (~21) brews 14 health potions
+  for 14 gold (Brannoc sells them at 15 g each). Reproduce:
+  `autoplay.gd -- 150 <class> <zone> gather` and compare `harvests`, `xp_min`.
 - **Raid (8× HP Warden, level 9; bot with a rare weapon, Wisp Echo, 5 potions):** every
   class wins at level 8 and 9 in 34–70 s; with 1 potion about half die once.
 
@@ -233,9 +247,9 @@ the numbers to compare classes and catch regressions, not as absolute difficulty
   glowing projectiles that light the floor; the Warden's glow could flare on its roars.
 - Talents: the other two branches per class (GDD: 3 × 5). Class active skills on keys 1–3
   (the input actions exist).
-- Crafting, next steps: Alchemy (potions from herbs; the potion economy is tight), a
-  "craft X" quest objective (`EventBus.item_crafted` exists), a mining/gathering skill
-  (GDD), upgrading an item's affixes at the forge.
+- Crafting, next steps: upgrading an item's affixes at the forge; Alchemy beyond healing
+  (buffs, mana once spells use it); gathering tools or a short channel time; nodes that
+  remember being picked across a reload.
 - Item tooltips that compare with what's equipped; armor with real stats/affixes as drops
   (rare armor looks, recolors); a "transmog"-style look override; accessory slots.
 - Druid and smith prebaked looks are a bit uniformly brown.

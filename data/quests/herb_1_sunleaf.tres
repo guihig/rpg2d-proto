@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_ipg2e"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_bag5o"]
+[ext_resource type="Resource" path="res://data/items/greater_potion.tres" id="3_t4h8g"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="4_r3ypd"]
+
+[sub_resource type="Resource" id="Resource_c4koj"]
+script = ExtResource("1_ipg2e")
+kind = 1
+target = &"sunleaf"
+count = 6
+label = "Sunleaf"
+
+[resource]
+script = ExtResource("4_r3ypd")
+id = &"herb_1_sunleaf"
+title = "A Fistful of Sunleaf"
+giver = "Wren the Herbalist"
+objectives = Array[ExtResource("1_ipg2e")]([SubResource("Resource_c4koj")])
+offer_lines = PackedStringArray("Potions don\'t grow in bottles, you know. They grow in the meadow.", "Sunleaf: low, broad leaves with a golden bud. Bring me six.")
+reminder_lines = PackedStringArray("Six sunleaf. Walk up to a patch outside the walls and pick it.")
+complete_lines = PackedStringArray("Lovely and fresh. Here, a bottle from the last batch.")
+reward_gold = 15
+reward_xp = 25
+reward_items = Array[ExtResource("2_bag5o")]([ExtResource("3_t4h8g")])

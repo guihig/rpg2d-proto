@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="1_wy8a8"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_cvdj1"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hs3m2"]
+atlas = ExtResource("1_wy8a8")
+region = Rect2(128, 496, 16, 16)
+
+[resource]
+script = ExtResource("2_cvdj1")
+id = &"superior_potion"
+display_name = "Superior Potion"
+icon = SubResource("AtlasTexture_hs3m2")
+rarity = 2
+stack_size = 10
+value = 30
+description = "Restores 55 HP."
+heal_amount = 55

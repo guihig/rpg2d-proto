@@ -300,6 +300,51 @@ const LIGHTS: Array[Array] = [
 	[Vector2i(120, -83), 72, Color(1.0, 0.45, 0.3)],
 ]
 
+## Gathering nodes (GatherNode): [cell, kind] where kind is a
+## data/gathering/<kind>.tres. One herb per zone, iron veins by the rocks.
+const GATHER: Array[Array] = [
+	# Hearthmeadow: sunleaf; iron veins at the old quarry and the north rocks.
+	[Vector2i(-3, 24), &"sunleaf"],
+	[Vector2i(5, -6), &"sunleaf"],
+	[Vector2i(-12, -14), &"sunleaf"],
+	[Vector2i(22, 27), &"sunleaf"],
+	[Vector2i(40, 30), &"sunleaf"],
+	[Vector2i(-28, 4), &"sunleaf"],
+	[Vector2i(34, -8), &"sunleaf"],
+	[Vector2i(54, 42), &"sunleaf"],
+	[Vector2i(-28, -12), &"iron_vein"],
+	[Vector2i(-18, -12), &"iron_vein"],
+	[Vector2i(28, -12), &"iron_vein"],
+	# Whisperwood: glowcaps in the dark.
+	[Vector2i(-2, -40), &"glowcap"],
+	[Vector2i(20, -56), &"glowcap"],
+	[Vector2i(-22, -44), &"glowcap"],
+	[Vector2i(8, -74), &"glowcap"],
+	[Vector2i(36, -72), &"glowcap"],
+	[Vector2i(-28, -70), &"glowcap"],
+	[Vector2i(44, -50), &"glowcap"],
+	[Vector2i(-6, -90), &"glowcap"],
+	# Mirefen: bogbloom.
+	[Vector2i(72, 12), &"bogbloom"],
+	[Vector2i(88, 32), &"bogbloom"],
+	[Vector2i(100, 10), &"bogbloom"],
+	[Vector2i(108, 28), &"bogbloom"],
+	[Vector2i(126, 30), &"bogbloom"],
+	[Vector2i(134, 10), &"bogbloom"],
+	[Vector2i(150, 6), &"bogbloom"],
+	[Vector2i(150, 36), &"bogbloom"],
+	# Ashen Ridge: emberroot; iron veins in the rocks.
+	[Vector2i(98, -36), &"emberroot"],
+	[Vector2i(116, -48), &"emberroot"],
+	[Vector2i(134, -40), &"emberroot"],
+	[Vector2i(92, -76), &"emberroot"],
+	[Vector2i(112, -88), &"emberroot"],
+	[Vector2i(150, -60), &"emberroot"],
+	[Vector2i(140, -84), &"emberroot"],
+	[Vector2i(100, -60), &"iron_vein"],
+	[Vector2i(136, -66), &"iron_vein"],
+]
+
 ## Enemy camps: cell, members (enemy ids), level.
 const CAMPS: Array[Dictionary] = [
 	{"cell": Vector2i(-7, 12), "members": [&"dewling", &"dewling", &"dewling"], "level": 1},
@@ -460,6 +505,26 @@ const NPCS: Array[Dictionary] = [
 		"display": "Forge",
 		"texture": Rect2(32, 96, 16, 16),
 		"prompt": "Craft",
+		"still": true,
+	},
+	# Wren's herb garden, west side of Haven.
+	{
+		"name": "Herbalist",
+		"pos": Vector2(40, 136),
+		"display": "Wren the Herbalist",
+		"row": 12,
+		"lines":
+		[
+			"Sunleaf in the meadow, glowcaps in the wood, bogbloom in the marsh.",
+			"Bring me herbs and use my cauldron. Potions are cheaper than funerals.",
+		],
+	},
+	{
+		"name": "Cauldron",
+		"pos": Vector2(64, 152),
+		"display": "Cauldron",
+		"texture": Rect2(160, 480, 16, 16),
+		"prompt": "Brew",
 		"still": true,
 	},
 	{

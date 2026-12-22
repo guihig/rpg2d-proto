@@ -99,6 +99,12 @@ Follow-ups noticed during M2 (not blocking):
     classes): hunting bots path around walls/water/lava (A*), dodge like a person
     (once per 0.8 s), carry zone weapons; melee swings cut bullets, kiting enemies back
     off slower; warrior and rogue tuned; the raid Warden at 8× HP
+  - [x] Phase 6: gathering and Alchemy: herb patches (Sunleaf, Glowcap, Bogbloom,
+    Emberroot; one per zone, Gathering 1/3/5/7) and iron veins (`GatherNode`,
+    `GatherData`), regrowing after 2–3 minutes; Wren the Herbalist and her cauldron in
+    Haven (Alchemy skill, 4 potion recipes, Superior Potion and Ember Elixir); recipes
+    name their skill; CRAFT quest goal; 3 herbalist quests; Q drinks the best-fitting
+    potion; "gather" bot mode
 - [ ] Art follow-ups: pixel font
 
 ## Milestone 4+

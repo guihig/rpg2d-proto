@@ -206,3 +206,25 @@ static func _key_less(a: Array, b: Array) -> bool:
 		if a[i] != b[i]:
 			return a[i] < b[i]
 	return false
+
+
+## The slot of the healing item to drink when `missing` HP is gone: the weakest
+## one that heals all of it, else the strongest. -1 when there is none.
+func best_heal_slot(missing: int) -> int:
+	var best: int = -1
+	for i: int in slots.size():
+		if slots[i] == null or slots[i].item.heal_amount <= 0:
+			continue
+		if best < 0:
+			best = i
+			continue
+		var heal: int = slots[i].item.heal_amount
+		var best_heal: int = slots[best].item.heal_amount
+		var covers: bool = heal >= missing
+		var best_covers: bool = best_heal >= missing
+		if (
+			(covers and (not best_covers or heal < best_heal))
+			or (not covers and not best_covers and heal > best_heal)
+		):
+			best = i
+	return best

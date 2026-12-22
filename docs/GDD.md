@@ -49,6 +49,8 @@ Each class has a basic attack, a charged attack, 3 active skills, 1 Echo slot an
 ## Progression
 - Character level 1–30 (MVP: 1–10).
 - Skill levels 1–50 by use (weapon skills, magic schools, gathering).
+  Non-combat skills so far: Smithing (forge), Gathering (herb patches and ore veins in the
+  zones; each zone's herb needs a level) and Alchemy (potions at Wren's cauldron).
 - Talents: one point per character level.
 
 ## Scope

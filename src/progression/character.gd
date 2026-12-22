@@ -9,16 +9,20 @@ signal leveled_up(level: int)
 signal skill_leveled(skill_id: StringName, level: int)
 signal gold_changed(gold: int)
 
-const SKILLS: Array[StringName] = [&"melee", &"ranged", &"magic", &"defense", &"smithing"]
+const SKILLS: Array[StringName] = [
+	&"melee", &"ranged", &"magic", &"defense", &"smithing", &"gathering", &"alchemy"
+]
 const SKILL_NAMES: Dictionary[StringName, String] = {
 	&"melee": "Melee",
 	&"ranged": "Ranged",
 	&"magic": "Magic",
 	&"defense": "Defense",
 	&"smithing": "Smithing",
+	&"gathering": "Gathering",
+	&"alchemy": "Alchemy",
 }
 ## Stat bonus per skill level above 1: [stat, flat per level]. Skills not listed
-## (Smithing) give no stats; they unlock things instead (see RecipeData).
+## (Smithing, Gathering, Alchemy) give no stats; they unlock things instead (see RecipeData).
 const SKILL_BONUS: Dictionary[StringName, Array] = {
 	&"melee": [&"attack", 0.3],
 	&"ranged": [&"attack", 0.3],

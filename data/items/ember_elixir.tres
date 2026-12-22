@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="1_ekrj0"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_qhdwl"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xq7qb"]
+atlas = ExtResource("1_ekrj0")
+region = Rect2(144, 496, 16, 16)
+
+[resource]
+script = ExtResource("2_qhdwl")
+id = &"ember_elixir"
+display_name = "Ember Elixir"
+icon = SubResource("AtlasTexture_xq7qb")
+rarity = 3
+stack_size = 10
+value = 60
+description = "Restores 90 HP."
+heal_amount = 90

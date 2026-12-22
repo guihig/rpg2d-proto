@@ -79,9 +79,12 @@ func _on_open() -> void:
 
 func _refresh() -> void:
 	var c: Character = character()
-	var level: int = c.skill_level(RecipeData.SKILL)
-	var xp: int = c.skill_xp[RecipeData.SKILL]
-	_skill.text = "Smithing %d  (%d/%d xp)" % [level, xp, XpCurve.skill_xp_for_level(level + 1)]
+	var level: int = c.skill_level(book.skill)
+	var xp: int = c.skill_xp[book.skill]
+	_skill.text = (
+		"%s %d  (%d/%d xp)"
+		% [_skill_name(book.skill), level, xp, XpCurve.skill_xp_for_level(level + 1)]
+	)
 	_gold.text = "%d gold" % c.gold
 	for i: int in _recipes.size():
 		var recipe: RecipeData = _recipes[i]
@@ -90,7 +93,7 @@ func _refresh() -> void:
 		var count: String = " x%d" % recipe.output_count if recipe.output_count > 1 else ""
 		button.text = recipe.output.display_name + count
 		if result == RecipeData.Result.LOW_SKILL:
-			button.text += "  (Smithing %d)" % recipe.skill_level
+			button.text += "  (%s %d)" % [_skill_name(recipe.skill), recipe.skill_level]
 		var color: Color = UiTheme.TEXT if result == RecipeData.Result.OK else UiTheme.TEXT_DIM
 		if result == RecipeData.Result.LOW_SKILL:
 			color = UiTheme.BORDER
@@ -114,16 +117,23 @@ func _show(index: int) -> void:
 		)
 	if recipe.gold_cost > 0:
 		text += _need_line("%d gold" % recipe.gold_cost, c.gold >= recipe.gold_cost)
-	var skill_ok: bool = c.skill_level(RecipeData.SKILL) >= recipe.skill_level
-	text += _need_line("Smithing %d" % recipe.skill_level, skill_ok)
+	var skill_ok: bool = c.skill_level(recipe.skill) >= recipe.skill_level
+	text += _need_line("%s %d" % [_skill_name(recipe.skill), recipe.skill_level], skill_ok)
 	var masterwork: float = recipe.masterwork_chance(c)
 	if masterwork > 0.0:
 		text += (
 			"\n[color=%s]Masterwork chance %d%% (+1 affix)[/color]"
 			% [UiTheme.ACCENT.to_html(), roundi(masterwork * 100.0)]
 		)
-	text += "\n[color=%s]+%d Smithing xp[/color]" % [UiTheme.XP.to_html(), recipe.xp]
+	text += (
+		"\n[color=%s]+%d %s xp[/color]"
+		% [UiTheme.XP.to_html(), recipe.xp, _skill_name(recipe.skill)]
+	)
 	_details.text = text
+
+
+static func _skill_name(skill: StringName) -> String:
+	return Character.SKILL_NAMES.get(skill, String(skill))
 
 
 func _need_line(text: String, ok: bool) -> String:
@@ -135,7 +145,10 @@ func _craft(index: int) -> void:
 	var recipe: RecipeData = _recipes[index]
 	match recipe.check(character()):
 		RecipeData.Result.LOW_SKILL:
-			say("You need Smithing %d for that." % recipe.skill_level, UiTheme.BAD)
+			say(
+				"You need %s %d for that." % [_skill_name(recipe.skill), recipe.skill_level],
+				UiTheme.BAD
+			)
 		RecipeData.Result.MISSING:
 			say("You're missing materials.", UiTheme.BAD)
 		RecipeData.Result.NO_GOLD:

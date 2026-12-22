@@ -7,7 +7,7 @@ signal changed(quest_id: StringName)
 
 enum Status { UNAVAILABLE, AVAILABLE, ACTIVE, READY, DONE }
 
-## quest id -> kill counts, one per objective (COLLECT entries stay 0).
+## quest id -> counts (kills, crafts, places), one per objective (COLLECT stays 0).
 var active: Dictionary[StringName, Array] = {}
 var done: Array[StringName] = []
 
@@ -36,6 +36,15 @@ func accept(quest: QuestData) -> bool:
 
 ## Counts a kill for every active quest that wants this enemy.
 func record_kill(enemy_id: StringName) -> void:
+	_count(QuestObjective.Kind.KILL, enemy_id)
+
+
+## Counts a craft for every active quest that wants this item crafted.
+func record_craft(item_id: StringName) -> void:
+	_count(QuestObjective.Kind.CRAFT, item_id)
+
+
+func _count(kind: QuestObjective.Kind, target: StringName) -> void:
 	for quest_id: StringName in active:
 		var quest: QuestData = QuestDB.get_quest(quest_id)
 		if quest == null:
@@ -44,8 +53,8 @@ func record_kill(enemy_id: StringName) -> void:
 		for i: int in quest.objectives.size():
 			var objective: QuestObjective = quest.objectives[i]
 			if (
-				objective.kind == QuestObjective.Kind.KILL
-				and objective.target == enemy_id
+				objective.kind == kind
+				and objective.target == target
 				and counts[i] < objective.count
 			):
 				counts[i] += 1

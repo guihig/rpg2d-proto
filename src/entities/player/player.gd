@@ -65,6 +65,7 @@ func _ready() -> void:
 	character.skill_leveled.connect(_on_skill_leveled)
 	EventBus.enemy_killed.connect(_on_enemy_killed)
 	EventBus.place_reached.connect(_on_place_reached)
+	EventBus.item_crafted.connect(_on_item_crafted)
 	EventBus.enemy_damaged.connect(_on_enemy_damaged)
 	health.heal(health.max_health)
 	_echo_emitter = PatternEmitter.new()
@@ -275,12 +276,11 @@ func use_item(index: int) -> bool:
 	return true
 
 
-## Drinks the first healing item in the bag.
+## Drinks the potion that fits the missing HP best (Inventory.best_heal_slot).
 func drink_potion() -> bool:
-	for i: int in character.inventory.size():
-		var stack: ItemStack = character.inventory.slots[i]
-		if stack != null and stack.item.heal_amount > 0:
-			return use_item(i)
+	var index: int = character.inventory.best_heal_slot(health.max_health - health.current)
+	if index >= 0:
+		return use_item(index)
 	Fx.float_text(get_parent(), global_position, "No potions", Color(0.8, 0.8, 0.8))
 	return false
 
@@ -336,6 +336,10 @@ func guard(seconds: float, tint: Color) -> void:
 
 func _on_place_reached(place_id: StringName) -> void:
 	character.quests.record_place(place_id)
+
+
+func _on_item_crafted(item_id: StringName) -> void:
+	character.quests.record_craft(item_id)
 
 
 func _on_enemy_killed(enemy: Node, _position: Vector2) -> void:

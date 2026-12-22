@@ -208,3 +208,52 @@ func test_water_and_trees_block_the_way() -> void:
 		player.velocity = Vector2(0, 120)
 		player.move_and_slide()
 	assert_lt(player.global_position.y, pond.y - 3 * 16, "the pond stops the player")
+
+
+func test_herbs_grow_in_their_zones_and_regrow_after_picking() -> void:
+	await _load_world()
+	var homes: Dictionary[StringName, StringName] = {
+		&"sunleaf": &"hearthmeadow",
+		&"glowcap": &"whisperwood",
+		&"bogbloom": &"mirefen",
+		&"emberroot": &"ashen_ridge",
+	}
+	var found: Dictionary[StringName, int] = {}
+	for node: Node in get_tree().get_nodes_in_group(&"gather_nodes"):
+		var patch: GatherNode = node as GatherNode
+		found[patch.data.id] = found.get(patch.data.id, 0) + 1
+		if homes.has(patch.data.id):
+			assert_eq(
+				world.zone_at(patch.global_position).id,
+				homes[patch.data.id],
+				"%s grows in %s" % [patch.data.id, homes[patch.data.id]]
+			)
+	for id: StringName in homes:
+		assert_gte(found.get(id, 0), 6, "plenty of %s" % id)
+	assert_gte(found.get(&"iron_vein", 0), 3, "iron veins")
+
+	var sunleaf: GatherNode = world.get_node(^"World/Gather1")
+	world.player.global_position = sunleaf.global_position + Vector2(0, 8)
+	await wait_physics_frames(2)
+	assert_eq(world.player.focused_interactable.get_parent(), sunleaf, "walk up to it")
+	var got: int = sunleaf.harvest(GameState.character)
+	assert_gt(got, 0)
+	assert_eq(GameState.character.inventory.count_of(&"sunleaf"), got)
+	assert_false(sunleaf.is_ready(), "picked")
+	assert_eq(sunleaf.harvest(GameState.character), 0, "nothing left to pick")
+	sunleaf.regrow_left = 0.01
+	await wait_process_frames(2)
+	assert_true(sunleaf.is_ready(), "grows back")
+
+
+func test_wren_and_her_cauldron_are_in_haven() -> void:
+	await _load_world()
+	var wren: Npc = world.get_node(^"World/Herbalist")
+	assert_eq(world.zone_at(wren.global_position).id, &"haven")
+	assert_eq(QuestDB.quests_for(wren.display_name).size(), 3, "Wren has three quests")
+	var cauldron: Npc = world.get_node(^"World/Cauldron")
+	cauldron.interacted.emit(cauldron)
+	var screen: CraftScreen = world.get_node(^"CraftScreen")
+	assert_true(screen.is_open())
+	assert_eq(screen.book.skill, &"alchemy")
+	screen.close()

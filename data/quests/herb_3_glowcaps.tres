@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_ixasw"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_s8ekb"]
+[ext_resource type="Resource" path="res://data/items/superior_potion.tres" id="3_oowin"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="4_hwtv6"]
+
+[sub_resource type="Resource" id="Resource_jfa63"]
+script = ExtResource("1_ixasw")
+kind = 1
+target = &"glowcap"
+count = 5
+label = "Glowcaps"
+
+[resource]
+script = ExtResource("4_hwtv6")
+id = &"herb_3_glowcaps"
+title = "Lights Under the Leaves"
+giver = "Wren the Herbalist"
+objectives = Array[ExtResource("1_ixasw")]([SubResource("Resource_jfa63")])
+requires = Array[StringName]([&"herb_2_brew"])
+offer_lines = PackedStringArray("Greater potions need glowcaps. They grow in the dark of Whisperwood.", "You\'ll need a practiced hand to pick them: Gathering 3. Bring me five.")
+reminder_lines = PackedStringArray("Five glowcaps from Whisperwood. They glow; you can\'t miss them.")
+complete_lines = PackedStringArray("Oh, they\'re still glowing. Take these, and my thanks.")
+reward_gold = 60
+reward_xp = 80
+reward_items = Array[ExtResource("2_s8ekb")]([ExtResource("3_oowin")])

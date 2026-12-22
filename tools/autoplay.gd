@@ -9,8 +9,9 @@ extends SceneTree
 ## wearing the Wisp Echo (add "noecho" to fight without it). The bot spends
 ## talent points as it levels and uses the Echo when enemies are close.
 ## With "hub" it starts in Haven: talks to the elder, buys at the merchant, uses
-## the stash, crafts twice at the forge, then walks out of the south gate along
-## the road through Hearthmeadow to the Burrows cave and fights inside.
+## the stash, brews twice at Wren's cauldron, crafts twice at the forge, then
+## walks out of the south gate along the road through Hearthmeadow to the
+## Burrows cave and fights inside.
 ## With "burrows" or "hollow" it starts at that dungeon's entrance.
 ## With "wood" it starts at Thornwatch in Whisperwood with a level 4
 ## character and hunts the camps around (walking to the next camp when none
@@ -19,6 +20,8 @@ extends SceneTree
 ## "meadow" in Hearthmeadow from the Burrows waystone at level 2 ("lv<N>" sets
 ## the level). Hunters get a weapon a player would have found by then, path
 ## around walls, water and lava (A*) and dodge at most once per 0.8 s.
+## Add "gather" to a hunt to pick every herb patch and vein it can on the way
+## (it fights what comes within 90 px); it prints harvests and Gathering XP.
 ##   godot --path . -s tools/autoplay.gd --write-movie out.avi --fixed-fps 30 -- 15 mage
 ## Saves go to user://autoplay_saves/ so a real save is never touched.
 ## Prints a summary at the end.
@@ -38,6 +41,12 @@ const HUB_TOUR: Array[Dictionary] = [
 	{"tap": &"interact", "wait": 1.0},
 	{"tap": &"ui_down", "wait": 0.6},
 	{"tap": &"ui_accept", "wait": 1.2},
+	{"tap": &"ui_cancel", "wait": 0.4},
+	# Wren's cauldron (west garden): brew health potions twice.
+	{"to": Vector2(64, 170)},
+	{"tap": &"interact", "wait": 1.2},
+	{"tap": &"ui_accept", "wait": 1.5},
+	{"tap": &"ui_accept", "wait": 1.5},
 	{"tap": &"ui_cancel", "wait": 0.4},
 	{"to": Vector2(200, 150)},
 	{"to": Vector2(440, 150)},
@@ -68,6 +77,9 @@ const HUNTS: Dictionary = {
 	"mire": [6, Rect2(63, -24, 96, 72), &"WaystoneMirestead", 2],
 	"ridge": [8, Rect2(63, -96, 96, 72), &"WaystoneEmberwatch", 2],
 }
+## "gather": Gathering XP for the level a player would have by each zone
+## (levels 1, 3, 5, 7; XpCurve.skill_xp_for_level).
+const GATHER_XP: Dictionary = {"meadow": 0, "wood": 174, "mire": 388, "ridge": 650}
 ## Hunt pathfinding grid: cells covering every outdoor zone.
 const NAV_REGION: Rect2i = Rect2i(-40, -100, 205, 155)
 const NAV_CELL: float = 16.0
@@ -124,6 +136,12 @@ var _path_goal: Vector2i = Vector2i.ZERO
 var _path_age: float = 0.0
 ## Total XP when the run started (to report XP per minute).
 var _xp_start: int = 0
+## "gather": herb patches and veins harvested.
+var _gather: bool = false
+var _harvests: int = 0
+var _gather_target: Node2D = null
+var _gather_timer: float = 0.0
+var _interact_wait: float = 0.0
 
 
 func _initialize() -> void:
@@ -151,9 +169,13 @@ func _initialize() -> void:
 		var bag: Object = character.get(&"inventory")
 		bag.call(&"add", load("res://data/items/iron_ore.tres"), 10)
 		bag.call(&"add", load("res://data/items/spider_silk.tres"), 6)
+		bag.call(&"add", load("res://data/items/sunleaf.tres"), 6)
 		change_scene_to_file(HUB_SCENE)
 	elif args.size() > 2 and HUNTS.has(args[2]):
 		_hunt = true
+		_gather = "gather" in args
+		if _gather:
+			character.call(&"add_skill_xp", &"gathering", GATHER_XP[args[2]])
 		var hunt: Array = HUNTS[args[2]]
 		_level_up(character, _level_arg(args, hunt[0]))
 		_gear_up(character, hunt[3])
@@ -563,8 +585,57 @@ func _walk_to_camp(player: Node2D, delta: float) -> void:
 	_set_move(_steer(player, best.global_position))
 
 
+## "gather": walks to the closest herb patch or vein it can harvest and picks
+## it, unless an enemy is within 90 px. True while doing that.
+func _go_gather(player: Node2D, enemy: Node2D, delta: float) -> bool:
+	_interact_wait -= delta
+	if is_instance_valid(_gather_target) and not _gather_target.call(&"is_ready"):
+		_harvests += 1
+		_gather_target = null
+	if enemy != null and enemy.global_position.distance_to(player.global_position) < 90.0:
+		return false
+	var node: Node2D = _closest_gather_node(player)
+	if node == null:
+		return false
+	if node != _gather_target:
+		_gather_target = node
+		_gather_timer = 0.0
+	_gather_timer += delta
+	if _gather_timer > 25.0:
+		_ignored[node] = _time + 60.0
+		return false
+	if node.global_position.distance_to(player.global_position) > 12.0:
+		_set_move(_steer(player, node.global_position + Vector2(0, 6)))
+	else:
+		_set_move(Vector2.ZERO)
+		if _interact_wait <= 0.0:
+			_tap(&"interact")
+			_interact_wait = 0.4
+	return true
+
+
+func _closest_gather_node(player: Node2D) -> Node2D:
+	var character: Object = player.get(&"character")
+	var best: Node2D = null
+	for node: Node in get_nodes_in_group(&"gather_nodes"):
+		var spot: Node2D = node as Node2D
+		if (
+			not spot.call(&"is_ready")
+			or _ignored.get(spot, 0.0) > _time
+			or not _hunt_area.has_point(spot.global_position)
+			or spot.get(&"data").call(&"check", character) != 0
+		):
+			continue
+		var d: float = spot.global_position.distance_to(player.global_position)
+		if best == null or d < best.global_position.distance_to(player.global_position):
+			best = spot
+	return best
+
+
 ## Hunts: true when the bot walks to a camp instead of fighting `enemy`.
 func _hunt_elsewhere(player: Node2D, enemy: Node2D, delta: float) -> bool:
+	if _gather and _go_gather(player, enemy, delta):
+		return true
 	if enemy == null or enemy.global_position.distance_to(player.global_position) > 220:
 		_walk_to_camp(player, delta)
 		return true
@@ -717,6 +788,8 @@ func _progress() -> String:
 				]
 			)
 	var weapon: Object = character.call(&"equipped", 0)
+	if _gather:
+		boss += " harvests=%d harvests_min=%.1f" % [_harvests, _harvests * 60.0 / maxf(_time, 1.0)]
 	return (
 		"level=%d xp=%d xp_min=%d weapon=%s talents=%d skills=%s%s"
 		% [

@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_yfhdi"]
+[ext_resource type="Resource" path="res://data/items/sunleaf.tres" id="2_s32hj"]
+[ext_resource type="Resource" path="res://data/items/health_potion.tres" id="3_f0m8j"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="4_jje68"]
+
+[sub_resource type="Resource" id="Resource_gsitt"]
+script = ExtResource("1_yfhdi")
+item = ExtResource("2_s32hj")
+count = 3
+
+[resource]
+script = ExtResource("4_jje68")
+id = &"brew_health_potion"
+output = ExtResource("3_f0m8j")
+output_count = 2
+ingredients = Array[ExtResource("1_yfhdi")]([SubResource("Resource_gsitt")])
+gold_cost = 2
+skill = &"alchemy"
+xp = 25

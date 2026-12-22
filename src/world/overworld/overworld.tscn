@@ -5,6 +5,7 @@
 [ext_resource type="Script" path="res://src/world/overworld/camp.gd" id="camp"]
 [ext_resource type="Script" path="res://src/world/overworld/waystone.gd" id="waystone"]
 [ext_resource type="Script" path="res://src/world/overworld/landmark.gd" id="landmark"]
+[ext_resource type="Script" path="res://src/world/overworld/gather_node.gd" id="gather"]
 [ext_resource type="Script" path="res://src/world/lighting/flicker_light.gd" id="light"]
 [ext_resource type="PackedScene" path="res://src/world/overworld/world_map.tscn" id="map"]
 [ext_resource type="PackedScene" path="res://src/entities/player/player.tscn" id="player"]
@@ -19,12 +20,18 @@
 [ext_resource type="Script" path="res://src/ui/world_map/world_map_screen.gd" id="world_map"]
 [ext_resource type="Resource" path="res://data/shops/haven_merchant.tres" id="shop_data"]
 [ext_resource type="Resource" path="res://data/crafting/haven_forge.tres" id="forge_data"]
+[ext_resource type="Resource" path="res://data/crafting/haven_cauldron.tres" id="cauldron_data"]
 [ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="sheet"]
 [ext_resource type="Resource" path="res://data/zones/haven.tres" id="zone_haven"]
 [ext_resource type="Resource" path="res://data/zones/hearthmeadow.tres" id="zone_hearthmeadow"]
 [ext_resource type="Resource" path="res://data/zones/whisperwood.tres" id="zone_whisperwood"]
 [ext_resource type="Resource" path="res://data/zones/mirefen.tres" id="zone_mirefen"]
 [ext_resource type="Resource" path="res://data/zones/ashen_ridge.tres" id="zone_ashen_ridge"]
+[ext_resource type="Resource" path="res://data/gathering/sunleaf.tres" id="gather_sunleaf"]
+[ext_resource type="Resource" path="res://data/gathering/iron_vein.tres" id="gather_iron_vein"]
+[ext_resource type="Resource" path="res://data/gathering/glowcap.tres" id="gather_glowcap"]
+[ext_resource type="Resource" path="res://data/gathering/bogbloom.tres" id="gather_bogbloom"]
+[ext_resource type="Resource" path="res://data/gathering/emberroot.tres" id="gather_emberroot"]
 [ext_resource type="PackedScene" path="res://src/entities/enemies/dewling.tscn" id="enemy_dewling"]
 [ext_resource type="PackedScene" path="res://src/entities/enemies/thornback_boar.tscn" id="enemy_thornback_boar"]
 [ext_resource type="PackedScene" path="res://src/entities/enemies/cave_spider.tscn" id="enemy_cave_spider"]
@@ -39,6 +46,10 @@
 [sub_resource type="AtlasTexture" id="tex_Forge"]
 atlas = ExtResource("sheet")
 region = Rect2(32, 96, 16, 16)
+
+[sub_resource type="AtlasTexture" id="tex_Cauldron"]
+atlas = ExtResource("sheet")
+region = Rect2(160, 480, 16, 16)
 
 [sub_resource type="AtlasTexture" id="tex_StashChest"]
 atlas = ExtResource("sheet")
@@ -56,6 +67,7 @@ region = Rect2(32, 672, 32, 32)
 script = ExtResource("overworld")
 merchant_shop = ExtResource("shop_data")
 forge_recipes = ExtResource("forge_data")
+cauldron_recipes = ExtResource("cauldron_data")
 zones = Array[ExtResource("zone_script")]([ExtResource("zone_haven"), ExtResource("zone_hearthmeadow"), ExtResource("zone_whisperwood"), ExtResource("zone_mirefen"), ExtResource("zone_ashen_ridge")])
 
 [node name="World" type="Node2D" parent="."]
@@ -90,6 +102,19 @@ position = Vector2(392.0, 96.0)
 display_name = "Forge"
 texture = SubResource("tex_Forge")
 prompt = "Craft"
+bob = false
+
+[node name="Herbalist" parent="World" instance=ExtResource("npc")]
+position = Vector2(40.0, 136.0)
+display_name = "Wren the Herbalist"
+sheet_row = 12
+lines = PackedStringArray("Sunleaf in the meadow, glowcaps in the wood, bogbloom in the marsh.", "Bring me herbs and use my cauldron. Potions are cheaper than funerals.")
+
+[node name="Cauldron" parent="World" instance=ExtResource("npc")]
+position = Vector2(64.0, 152.0)
+display_name = "Cauldron"
+texture = SubResource("tex_Cauldron")
+prompt = "Brew"
 bob = false
 
 [node name="StashChest" parent="World" instance=ExtResource("npc")]
@@ -491,6 +516,186 @@ position = Vector2(1928.0, -1320.0)
 script = ExtResource("light")
 radius = 72
 tint = Color(1.0, 0.44999998807907, 0.30000001192093, 1)
+
+[node name="Gather1" type="Node2D" parent="World"]
+position = Vector2(-40.0, 392.0)
+script = ExtResource("gather")
+data = ExtResource("gather_sunleaf")
+
+[node name="Gather2" type="Node2D" parent="World"]
+position = Vector2(88.0, -88.0)
+script = ExtResource("gather")
+data = ExtResource("gather_sunleaf")
+
+[node name="Gather3" type="Node2D" parent="World"]
+position = Vector2(-184.0, -216.0)
+script = ExtResource("gather")
+data = ExtResource("gather_sunleaf")
+
+[node name="Gather4" type="Node2D" parent="World"]
+position = Vector2(360.0, 440.0)
+script = ExtResource("gather")
+data = ExtResource("gather_sunleaf")
+
+[node name="Gather5" type="Node2D" parent="World"]
+position = Vector2(648.0, 488.0)
+script = ExtResource("gather")
+data = ExtResource("gather_sunleaf")
+
+[node name="Gather6" type="Node2D" parent="World"]
+position = Vector2(-440.0, 72.0)
+script = ExtResource("gather")
+data = ExtResource("gather_sunleaf")
+
+[node name="Gather7" type="Node2D" parent="World"]
+position = Vector2(552.0, -120.0)
+script = ExtResource("gather")
+data = ExtResource("gather_sunleaf")
+
+[node name="Gather8" type="Node2D" parent="World"]
+position = Vector2(872.0, 680.0)
+script = ExtResource("gather")
+data = ExtResource("gather_sunleaf")
+
+[node name="Gather9" type="Node2D" parent="World"]
+position = Vector2(-440.0, -184.0)
+script = ExtResource("gather")
+data = ExtResource("gather_iron_vein")
+
+[node name="Gather10" type="Node2D" parent="World"]
+position = Vector2(-280.0, -184.0)
+script = ExtResource("gather")
+data = ExtResource("gather_iron_vein")
+
+[node name="Gather11" type="Node2D" parent="World"]
+position = Vector2(456.0, -184.0)
+script = ExtResource("gather")
+data = ExtResource("gather_iron_vein")
+
+[node name="Gather12" type="Node2D" parent="World"]
+position = Vector2(-24.0, -632.0)
+script = ExtResource("gather")
+data = ExtResource("gather_glowcap")
+
+[node name="Gather13" type="Node2D" parent="World"]
+position = Vector2(328.0, -888.0)
+script = ExtResource("gather")
+data = ExtResource("gather_glowcap")
+
+[node name="Gather14" type="Node2D" parent="World"]
+position = Vector2(-344.0, -696.0)
+script = ExtResource("gather")
+data = ExtResource("gather_glowcap")
+
+[node name="Gather15" type="Node2D" parent="World"]
+position = Vector2(136.0, -1176.0)
+script = ExtResource("gather")
+data = ExtResource("gather_glowcap")
+
+[node name="Gather16" type="Node2D" parent="World"]
+position = Vector2(584.0, -1144.0)
+script = ExtResource("gather")
+data = ExtResource("gather_glowcap")
+
+[node name="Gather17" type="Node2D" parent="World"]
+position = Vector2(-440.0, -1112.0)
+script = ExtResource("gather")
+data = ExtResource("gather_glowcap")
+
+[node name="Gather18" type="Node2D" parent="World"]
+position = Vector2(712.0, -792.0)
+script = ExtResource("gather")
+data = ExtResource("gather_glowcap")
+
+[node name="Gather19" type="Node2D" parent="World"]
+position = Vector2(-88.0, -1432.0)
+script = ExtResource("gather")
+data = ExtResource("gather_glowcap")
+
+[node name="Gather20" type="Node2D" parent="World"]
+position = Vector2(1160.0, 200.0)
+script = ExtResource("gather")
+data = ExtResource("gather_bogbloom")
+
+[node name="Gather21" type="Node2D" parent="World"]
+position = Vector2(1416.0, 520.0)
+script = ExtResource("gather")
+data = ExtResource("gather_bogbloom")
+
+[node name="Gather22" type="Node2D" parent="World"]
+position = Vector2(1608.0, 168.0)
+script = ExtResource("gather")
+data = ExtResource("gather_bogbloom")
+
+[node name="Gather23" type="Node2D" parent="World"]
+position = Vector2(1736.0, 456.0)
+script = ExtResource("gather")
+data = ExtResource("gather_bogbloom")
+
+[node name="Gather24" type="Node2D" parent="World"]
+position = Vector2(2024.0, 488.0)
+script = ExtResource("gather")
+data = ExtResource("gather_bogbloom")
+
+[node name="Gather25" type="Node2D" parent="World"]
+position = Vector2(2152.0, 168.0)
+script = ExtResource("gather")
+data = ExtResource("gather_bogbloom")
+
+[node name="Gather26" type="Node2D" parent="World"]
+position = Vector2(2408.0, 104.0)
+script = ExtResource("gather")
+data = ExtResource("gather_bogbloom")
+
+[node name="Gather27" type="Node2D" parent="World"]
+position = Vector2(2408.0, 584.0)
+script = ExtResource("gather")
+data = ExtResource("gather_bogbloom")
+
+[node name="Gather28" type="Node2D" parent="World"]
+position = Vector2(1576.0, -568.0)
+script = ExtResource("gather")
+data = ExtResource("gather_emberroot")
+
+[node name="Gather29" type="Node2D" parent="World"]
+position = Vector2(1864.0, -760.0)
+script = ExtResource("gather")
+data = ExtResource("gather_emberroot")
+
+[node name="Gather30" type="Node2D" parent="World"]
+position = Vector2(2152.0, -632.0)
+script = ExtResource("gather")
+data = ExtResource("gather_emberroot")
+
+[node name="Gather31" type="Node2D" parent="World"]
+position = Vector2(1480.0, -1208.0)
+script = ExtResource("gather")
+data = ExtResource("gather_emberroot")
+
+[node name="Gather32" type="Node2D" parent="World"]
+position = Vector2(1800.0, -1400.0)
+script = ExtResource("gather")
+data = ExtResource("gather_emberroot")
+
+[node name="Gather33" type="Node2D" parent="World"]
+position = Vector2(2408.0, -952.0)
+script = ExtResource("gather")
+data = ExtResource("gather_emberroot")
+
+[node name="Gather34" type="Node2D" parent="World"]
+position = Vector2(2248.0, -1336.0)
+script = ExtResource("gather")
+data = ExtResource("gather_emberroot")
+
+[node name="Gather35" type="Node2D" parent="World"]
+position = Vector2(1608.0, -952.0)
+script = ExtResource("gather")
+data = ExtResource("gather_iron_vein")
+
+[node name="Gather36" type="Node2D" parent="World"]
+position = Vector2(2184.0, -1048.0)
+script = ExtResource("gather")
+data = ExtResource("gather_iron_vein")
 
 [node name="BurrowsEntrance" parent="World" instance=ExtResource("gate")]
 position = Vector2(792.0, 600.0)

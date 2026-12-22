@@ -43,6 +43,8 @@ func test_all_quests_are_valid() -> void:
 					),
 					"place %s is a zone or landmark" % objective.target
 				)
+			elif objective.kind == QuestObjective.Kind.CRAFT:
+				assert_not_null(ItemDB.get_item(objective.target), "craft target exists")
 			else:
 				assert_true(
 					ResourceLoader.exists("res://data/enemies/%s.tres" % objective.target),

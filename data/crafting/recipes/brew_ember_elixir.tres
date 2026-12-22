@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_x51hd"]
+[ext_resource type="Resource" path="res://data/items/emberroot.tres" id="2_cw7gm"]
+[ext_resource type="Resource" path="res://data/items/bogbloom.tres" id="3_um54g"]
+[ext_resource type="Resource" path="res://data/items/ember_elixir.tres" id="4_6obhf"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="5_0qvgd"]
+
+[sub_resource type="Resource" id="Resource_53bhn"]
+script = ExtResource("1_x51hd")
+item = ExtResource("2_cw7gm")
+count = 2
+
+[sub_resource type="Resource" id="Resource_mhe7t"]
+script = ExtResource("1_x51hd")
+item = ExtResource("3_um54g")
+
+[resource]
+script = ExtResource("5_0qvgd")
+id = &"brew_ember_elixir"
+output = ExtResource("4_6obhf")
+ingredients = Array[ExtResource("1_x51hd")]([SubResource("Resource_53bhn"), SubResource("Resource_mhe7t")])
+gold_cost = 20
+skill = &"alchemy"
+skill_level = 7
+xp = 90

@@ -75,7 +75,7 @@ Re-running overwrites both PNGs. Edit the sources, not the PNGs:
   terrain, offset half a tile up-left, whose cell (x, y) shows the mask of map cells
   (x-1..x, y-1..y). Ground is z -2, terrain layers and torches z -1, so the y-sorted map root
   still draws them in order.
-- **Pixel maps** in `assets/_source/art/*.txt` (`terrain`, `creatures`, `items`). Each starts with a header:
+- **Pixel maps** in `assets/_source/art/*.txt` (`terrain`, `creatures`, `items`, zone files, `gathering`). Each starts with a header:
   ```
   = <name> <col> <row> [<w>x<h>] [outline] [over] [from=<name>] [swap=ab,cd]
   ```
@@ -134,6 +134,8 @@ Slots kept the roles of the old placeholder atlas, so maps and scenes didn't mov
 | row 24 | water terrain (art_outdoor.gd) · row 25 grassy plateau (outdoor cliffs, art_terrain.gd) |
 | rows 26–28 | outdoor: trees 2×3 at (0,26) (2,26) (4,26), bush (6,26), rock (8,26), stump (9,26), fence (10,26), post (11,26), cave mouth 2×2 (12,26), flowers (6–7,27), tall grass (8,27), signpost (9,27), crops (6–7,28); invisible blockers (15,26) full and (15,27) trunk |
 | row 29 | Whisperwood (`assets/_source/art/forest.txt` + shapes): dark oak 2×3 (0,29), dead tree 2×3 (2,29), mushrooms (4,29), ferns (5,29), log (6,29), campfire 4 frames (7–10,29); Barkling 2 frames (14–15,16) |
+| row 30 | gathering (`assets/_source/art/gathering.txt`): Sunleaf (4,30), Glowcap (5,30), Bogbloom (6,30), Emberroot (7,30), iron vein (8,30), spent vein (9,30), Wren's cauldron (10,30), picked stub (11,30) |
+| row 31 | herb icons: Sunleaf (4,31), Glowcap (5,31), Bogbloom (6,31), Emberroot (7,31); Superior Potion (8,31), Ember Elixir (9,31) |
 | row 32 | Mirefen (`assets/_source/art/mire.txt`): reeds (2,32), cattails (3,32), lily pads (4,32), Bog Lurker 2 frames (5–6,32), Marsh Shade 2 frames (7–8,32) |
 | rows 33–35 | willow 2×3 at (0,33) (shapes, art_outdoor.gd) |
 | row 36 / 37 | marsh moss terrain (art_terrain.gd) / bog water terrain (art_outdoor.gd), one variant each |
@@ -154,7 +156,7 @@ Note: `palette.gpl` is read at runtime by `PuppetRenderer`; an export build must
 it (add `*.gpl` to the export filter).
 
 `characters.png` rows (prebaked portraits, `art_puppets.gd` BAKED; players are rendered live) (8 frames of 20×24 each: idle 0–1, walk 2–5, attack 6–7): warrior 0, ranger 1, mage 2,
-rogue 3, summoner 4, druid 5, merchant 6, smith 7, elder 8, scout 9, bogwarden 10, ashkeeper 11. Classes point at their row with
+rogue 3, summoner 4, druid 5, merchant 6, smith 7, elder 8, scout 9, bogwarden 10, ashkeeper 11, herbalist 12. Classes point at their row with
 `ClassData.sheet_row`, NPCs with `Npc.sheet_row`.
 
 ## Still to do

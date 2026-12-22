@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="GatherData" format=3]
+
+[ext_resource type="Resource" path="res://data/items/emberroot.tres" id="1_ast68"]
+[ext_resource type="Script" path="res://src/items/gathering/gather_data.gd" id="2_g7blu"]
+
+[resource]
+script = ExtResource("2_g7blu")
+id = &"emberroot"
+display_name = "Emberroot"
+verb = "Dig up"
+item = ExtResource("1_ast68")
+skill_level = 7
+xp = 50
+region = Rect2(112, 480, 16, 16)
+spent_region = Rect2(176, 480, 16, 16)

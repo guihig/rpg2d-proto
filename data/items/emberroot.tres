@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="1_yl284"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_n6m68"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wclbn"]
+atlas = ExtResource("1_yl284")
+region = Rect2(112, 496, 16, 16)
+
+[resource]
+script = ExtResource("2_n6m68")
+id = &"emberroot"
+display_name = "Emberroot"
+icon = SubResource("AtlasTexture_wclbn")
+rarity = 1
+stack_size = 99
+value = 10
+description = "A root from the ash. Still warm."

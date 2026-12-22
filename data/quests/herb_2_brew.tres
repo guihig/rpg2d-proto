@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_a87ka"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_6ylw4"]
+[ext_resource type="Resource" path="res://data/items/superior_potion.tres" id="3_mrmfo"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="4_v12x8"]
+
+[sub_resource type="Resource" id="Resource_u5d87"]
+script = ExtResource("1_a87ka")
+kind = 3
+target = &"health_potion"
+count = 2
+label = "Health potions brewed"
+
+[resource]
+script = ExtResource("4_v12x8")
+id = &"herb_2_brew"
+title = "First Brew"
+giver = "Wren the Herbalist"
+objectives = Array[ExtResource("1_a87ka")]([SubResource("Resource_u5d87")])
+requires = Array[StringName]([&"herb_1_sunleaf"])
+offer_lines = PackedStringArray("Now you try. The cauldron\'s right here.", "Three sunleaf and a couple of coins make two potions. Brew twice.")
+reminder_lines = PackedStringArray("Brew health potions at my cauldron, twice. Sunleaf goes in first.")
+complete_lines = PackedStringArray("Not bad! Keep at it and you\'ll be brewing the strong stuff.")
+reward_gold = 30
+reward_xp = 40
+reward_items = Array[ExtResource("2_6ylw4")]([ExtResource("3_mrmfo")])

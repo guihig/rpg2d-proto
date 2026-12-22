@@ -141,6 +141,20 @@ HP (6× before; the slam/charge stayed). With 4 extra potions every class wins t
 at level 8 and 9 in 34–70 s, most drinking 3–5 potions; without them about half the
 bots die once.
 
+Phase 6 is done (2026-12-22): **gathering and Alchemy**. Herb patches and ore veins
+(`GatherNode` + `GatherData` in `data/gathering/`, placed by `world_layout.gd` GATHER):
+one herb per zone (Sunleaf in the meadow, Glowcap in the wood, Bogbloom in the marsh,
+Emberroot on the ridge; 7–8 patches each) and iron veins at the old quarry and on the
+ridge. Use one (E) to harvest 1–2 for Gathering XP; it shows a picked stub and regrows
+after 2 minutes (veins 3; game time, not saved). Each herb needs a Gathering level (1 / 3
+/ 5 / 7), so it opens as you reach its zone. In Haven, Wren the Herbalist (west garden)
+gives three quests and her cauldron brews potions on the new **Alchemy** skill: health
+(Sunleaf), greater (Glowcap), the new Superior Potion (55 HP, Bogbloom) and Ember Elixir
+(90 HP, Emberroot). Recipes now name their skill, so the same `CraftScreen` serves the
+forge and the cauldron. A new CRAFT quest goal counts brews. Q now drinks the weakest
+potion that heals what's missing. Bots ("gather" hunts): 4–5.6 harvests a minute, about
+a Gathering level per zone in 2.5 bot-minutes, at a quarter less hunting XP.
+
 ## Phases (each one ends tested, bot-checked, documented and committed)
 1. **Framework + Hearthmeadow.** World builder and layout, Overworld scene with Haven
    inside, ZoneData + banner, Camps (spawn near / despawn far / respawn), enemy levels and
@@ -154,8 +168,10 @@ bots die once.
 4. **Ashen Ridge + the raid.** Ridge art and enemies, the Warden's Heart moved here and
    tuned as a raid (level 8+), the world clock and loot lockout.
 5. **Balance pass** with bots across the zone levels; docs.
+6. **Gathering + Alchemy.** Herb patches and ore veins in every zone (Gathering skill),
+   Wren the Herbalist and her cauldron in Haven (Alchemy skill), stronger potions,
+   CRAFT quest goals, a "gather" bot mode.
 
 ## Open points (decide when we get there)
 - Day/night on the world clock (it exists for lockouts anyway).
 - Mounts or faster travel inside zones (the world is ~6×8 screens across).
-- Gathering nodes (herbs, ore veins) for Alchemy / Mining in the zones.
