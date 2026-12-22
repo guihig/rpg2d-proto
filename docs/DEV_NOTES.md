@@ -149,6 +149,15 @@ weak spots, and ideas not yet done. Update it when you finish a feature (alongsi
     9× with harder slam/charge/shorter rests went too far (5/12); 8× with the original
     attacks + the potion kit: 12/12 win in 34–70 s, mostly drinking 3–5 potions.
     Raid bot runs are noisy (one death ends the attempt): run each class twice.
+23. **Heroes face the right way, tiny legs** (2026-12-22): user: the characters "feel like
+    they're backwards" and asked for tiny legs. Cause: in the strike frame the front arm
+    pointed forward at shoulder height, hidden behind the body, while the back arm swung
+    back and was the biggest skin shape: every hit read as hitting behind. And the
+    top-left light shaded the front of the face and lit the back of the head. Not mirrored
+    (that would turn the face away instead); fixed the poses (front arm thrusts forward
+    and down, back arm tucked), lit heroes from their front, and cut the legs to stubs
+    (`PuppetRenderer.chibi`). Tests: legs shorter with feet in place, strike reaches
+    forward.
 
 ## Design decisions and why
 - **Crafting** (`tools/content/craft_content.gd`):

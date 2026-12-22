@@ -34,9 +34,14 @@ Soul** (colorful chibi heroes with bold class silhouettes).
   draws them **at runtime** (cached). Parts are designed in a 32×48 space and drawn
   **natively** at scale 0.42 into 20×24 frames (about 18 px tall, feet on row 22), at the
   same pixel size as the tiles: plain pixel art in the spirit of Archvale / Vagante (user
-  feedback 2026-12-21: the 2× detail heroes were too big and too smooth). Light from the
-  top left gives 3 flat tones per ramp (no blending), a 1 px dark outline, no inner
-  contours (props keep them). Eyes have a minimum size so faces survive.
+  feedback 2026-12-21: the 2× detail heroes were too big and too smooth). 3 flat tones per
+  ramp (no blending), a 1 px dark outline, no inner contours (props keep them). Eyes have
+  a minimum size so faces survive. Sheets face **right** (the game flips them to face
+  left), and characters are lit from their front (`HERO_LIGHT`, top-right) so the face is
+  lit and the back of the head shaded; props and icons keep the top-left light. **Chibi
+  legs:** `PuppetRenderer.chibi` drops the hips `LEG_CUT` (3 design px) toward the feet
+  and everything above with them (feet stay on the ground row); icons are unaffected.
+  The strike frame thrusts the front arm forward; nothing swings out behind.
 - **Animation:** heroes and townsfolk get 2 idle + 4 walk + 2 attack frames: poses in
   `PuppetRenderer.POSES` move and swing tagged parts (head, body, arms, legs). Enemies
   have 2 frames (row 16), doors 4 opening frames, the waystone a 4-frame glow, wall torches a

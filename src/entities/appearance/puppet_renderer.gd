@@ -20,6 +20,13 @@ const SHIFT: Vector2 = Vector2(3.3, 3.0)
 const FOOT: int = 22
 const FRAMES: int = 8
 const LIGHT: Vector3 = Vector3(-0.45, -0.65, 0.62)
+## Characters face right in their sheet (flipped to face left), so they are lit
+## from the front: a lit face and a shaded back of the head read as "facing".
+const HERO_LIGHT: Vector3 = Vector3(0.45, -0.65, 0.62)
+## Chibi legs: hips drop this far (design px) toward the feet, and everything
+## above them drops with them, so the feet stay on FOOT.
+const LEG_CUT: float = 3.0
+const FEET_Y: float = 43.5
 const BANDS: int = 3
 const AMBIENT: float = 0.42
 ## Inner contour lines between parts: off for characters (they muddy small
@@ -68,17 +75,17 @@ const POSES: Array[Dictionary] = [
 		"leg_f": [Vector2(0, -2), 0.0],
 	},
 	{
-		"body": [Vector2(-1, 0), 0.0],
-		"head": [Vector2(-1.5, 0), 0.0],
-		"arm_f": [Vector2(-1, 0), 1.1],
-		"arm_b": [Vector2(-1, 0), -0.3],
+		"body": [Vector2(-0.5, 0), 0.0],
+		"head": [Vector2(-1, 0), 0.0],
+		"arm_f": [Vector2(-0.5, 0), 0.7],
+		"arm_b": [Vector2(-0.5, 0), -0.2],
 		"leg_b": [Vector2.ZERO, 0.2],
 	},
 	{
-		"body": [Vector2(1.5, 0), 0.0],
-		"head": [Vector2(2.5, 0.5), 0.0],
-		"arm_f": [Vector2(1.5, 0), -1.6],
-		"arm_b": [Vector2(1, 0), 0.6],
+		"body": [Vector2(1, 0), 0.0],
+		"head": [Vector2(1.5, 0.5), 0.0],
+		"arm_f": [Vector2(2, -0.5), -1.15],
+		"arm_b": [Vector2(1, 0), -0.25],
 		"leg_f": [Vector2(1, 0), -0.35],
 		"leg_b": [Vector2.ZERO, 0.3],
 	},
@@ -154,11 +161,43 @@ func sheet(parts: Array[Dictionary]) -> Image:
 
 ## One pose as a W×H frame with a 1 px outline. Pose offsets count in frame
 ## pixels (a 1 px bob stays 1 px at any SCALE).
+## Characters get chibi legs and the HERO_LIGHT.
 func render(parts: Array[Dictionary], pose: Dictionary) -> Image:
 	var moved: Dictionary = {}
 	for tag: String in pose:
 		moved[tag] = [(pose[tag][0] as Vector2) / SCALE, pose[tag][1]]
-	return _draw(parts, moved, SCALE, Vector2i(W, H), 1, &"", SHIFT)
+	_set_light(HERO_LIGHT)
+	var image: Image = _draw(chibi(parts), moved, SCALE, Vector2i(W, H), 1, &"", SHIFT)
+	_set_light(LIGHT)
+	return image
+
+
+## `parts` with short legs: leg tops (hips) drop by LEG_CUT and every other
+## part drops with them (never below the feet). Returns copies.
+static func chibi(parts: Array[Dictionary]) -> Array[Dictionary]:
+	var out: Array[Dictionary] = []
+	for part: Dictionary in parts:
+		var copy: Dictionary = part.duplicate()
+		if String(part.get("tag", "")).begins_with("leg"):
+			copy.a = (part.a as Vector2) + Vector2(0, LEG_CUT)
+		else:
+			for key: String in ["c", "a", "b", "top", "bottom"]:
+				if copy.has(key):
+					copy[key] = _dropped(copy[key])
+			if copy.has("rect"):
+				var rect: Rect2 = copy.rect
+				copy.rect = Rect2(_dropped(rect.position), rect.size)
+		out.append(copy)
+	return out
+
+
+static func _dropped(point: Vector2) -> Vector2:
+	return Vector2(point.x, minf(point.y + LEG_CUT, maxf(point.y, FEET_Y)))
+
+
+func _set_light(light: Vector3) -> void:
+	_light = light.normalized()
+	_half = (_light + Vector3(0, 0, 1)).normalized()
 
 
 ## Still shapes (a tree, a bush) drawn with the same shading on a `size`
@@ -377,7 +416,9 @@ func _cone_normal(part: Dictionary, p: Vector2) -> Vector3:
 func _shade(part: Dictionary, n: Vector3, p: Vector2) -> Color:
 	var ramp: String = part.ramp
 	if part.shape == "eye":
-		var glint: Vector2 = (part.c as Vector2) + (part.r as Vector2) * Vector2(-0.3, -0.45)
+		var glint: Vector2 = (
+			(part.c as Vector2) + (part.r as Vector2) * Vector2(0.3 * signf(_light.x), -0.45)
+		)
 		if (
 			(part.r as Vector2).x >= 1.0
 			and p.distance_to(glint) < 0.9 * (part.r as Vector2).x / 1.5

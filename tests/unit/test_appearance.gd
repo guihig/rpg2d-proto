@@ -123,3 +123,30 @@ func test_every_item_look_has_an_item_and_an_icon() -> void:
 		assert_false(
 			atlas.get_region(Rect2i(cell * 16, Vector2i(16, 16))).is_invisible(), "%s icon" % id
 		)
+
+
+func test_heroes_have_chibi_legs_with_feet_on_the_ground() -> void:
+	var parts: Array[Dictionary] = PuppetParts.assemble(Appearance.new(), [])
+	var short: Array[Dictionary] = PuppetRenderer.chibi(parts)
+	for i: int in parts.size():
+		if String(parts[i].get("tag", "")).begins_with("leg"):
+			var before: float = (parts[i].b as Vector2).y - (parts[i].a as Vector2).y
+			var after: float = (short[i].b as Vector2).y - (short[i].a as Vector2).y
+			assert_lt(after, before * 0.6, "legs are stubs")
+			assert_eq(short[i].b, parts[i].b, "feet stay put")
+		elif parts[i].get("name", "") == "head":
+			assert_gt((short[i].c as Vector2).y, (parts[i].c as Vector2).y, "head sits lower")
+
+
+func test_strike_frame_reaches_forward() -> void:
+	var sheet: Image = PuppetRenderer.new().sheet(PuppetParts.assemble(Appearance.new(), []))
+	var idle: Rect2i = (
+		sheet.get_region(Rect2i(0, 0, PuppetRenderer.W, PuppetRenderer.H)).get_used_rect()
+	)
+	var strike: Rect2i = (
+		sheet
+		. get_region(Rect2i(PuppetRenderer.W * 7, 0, PuppetRenderer.W, PuppetRenderer.H))
+		. get_used_rect()
+	)
+	assert_gt(strike.end.x, idle.end.x + 1, "the hand reaches out in front (sheets face right)")
+	assert_true(strike.position.x >= idle.position.x - 1, "nothing swings out behind")
