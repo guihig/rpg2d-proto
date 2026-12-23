@@ -56,7 +56,7 @@ src/entities/      player (+ states, ClassAbilities), enemies (+ states, boss/),
 src/combat/        DamageInfo/DamageCalc, projectiles (pooled), BulletPattern + PatternEmitter
 src/items/         ItemData/EquipmentData/LootTable classes, Inventory, ItemDB, bags/, echoes/,
                    pickups, shop, crafting/ (RecipeData, RecipeBook)
-src/progression/   ClassData, Character (saved data), XpCurve, talents/ (TalentData, TalentBook)
+src/progression/   ClassData, Character (saved data), XpCurve, talents/ (TalentData, TalentWheel, TalentBook)
 src/quests/        QuestData, QuestLog
 src/world/         Level base, overworld/ (Overworld, Camp, Waystone, ZoneData), generated
                    dungeons, TravelGate, lighting, test room
@@ -136,7 +136,7 @@ folder. One-off tools: `nix shell nixpkgs#xvfb-run`, `nix shell --inputs-from . 
   `godot --headless -s tools/build_dungeons.gd`
 - Content: `godot --headless -s tools/build_content.gd` (OVERWRITES `data/`; normally edit the
   .tres instead)
-- Top-down bot: `godot --headless --path . -s tools/autoplay.gd -- <secs> <class> [hub|boss|burrows|hollow|meadow|wood|mire|ridge] [noecho] [noskills] [lv<N>] [gather] [night|dusk]`
+- Top-down bot: `godot --headless --path . -s tools/autoplay.gd -- <secs> <class> [hub|boss|burrows|hollow|meadow|wood|mire|ridge] [noecho] [noskills] [notalents] [build=<talent key>,..] [lv<N>] [gather] [night|dusk]`
   (hunts path with A* and get a zone weapon; it prints `xp_min` for balance checks;
   `gather` also picks herb patches and veins and prints `harvests`; `night` starts at
   22:00, `dusk` at 19:00; it casts class skills when they fit and prints `skills=`,
@@ -225,6 +225,14 @@ Key hooks:
   `SkillDash` state. Add or tune skills in `tools/content/skill_content.gd` (icons in
   `assets/_source/art/skills.txt`), then rebuild art + content. HUD bar beside the Echo;
   the talent screen has a Skills page (key 1).
+- **Talents:** one circular wheel (528 spots) shared by all classes: `TalentWheel`
+  (`data/talents/wheel.tres`: spots, links, wedges) and `TalentBook` (`Character.talents`: what
+  is taken, points, `learn(spot)` buys the whole path, `refund(spot)`). 2 points per level
+  after the first, plus 1 per 5 levels of the class's attack skill and of Defense. Effects live
+  in `TalentData`: stat `modifiers` (`power` = the class's attack stat), `specials` read with
+  `talents.value(&"name")`, and skill changes applied to a copy by `SkillTuner`. Text and
+  numbers: `tools/content/talent_content.gd`; shape: `talent_wheel_layout.gd`; rebuild with
+  build_content. Saves store spot keys, so never rename one. `finished = false` locks a talent.
 - **Data:** `Character` (src/progression/) is pure data and is what gets saved; `Player`
   applies it (`refresh_stats`). Items are found by id through `ItemDB`.
 - **Looks:** `src/entities/appearance/`: `Appearance` (body from the creator, saved in
@@ -235,4 +243,4 @@ Key hooks:
 Next (from the roadmap):
 - Open world: see `docs/OPEN_WORLD.md` (decided plan and phases).
 - Audio pass; art follow-ups: pixel font.
-- The other two talent branches per class.
+- Talent wheel: major talents and capstones for Wild, Spirit, Hunt and Shadow; balance pass.

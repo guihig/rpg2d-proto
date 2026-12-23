@@ -29,6 +29,9 @@ extends SceneTree
 ##   godot --path . -s tools/autoplay.gd --write-movie out.avi --fixed-fps 30 -- 15 mage
 ## Saves go to user://autoplay_saves/ so a real save is never touched.
 ## Prints a summary at the end.
+## Talents: the class's own first, then its wedge. "build=might_iron_vow,..."
+## (keys from data/talents/wheel.tres) goes for those first; "notalents" spends
+## nothing, to compare against. "lv<N>" also gives matching combat skill levels.
 ## NOTE: no game class names (Player, Enemy…) in this file. In -s mode this script
 ## compiles before the autoloads exist, and referencing classes that use them
 ## (EventBus, GameState…) would fail to compile. Use groups + duck typing.
@@ -117,6 +120,8 @@ var _skills_used: int = 0
 var _build: PackedStringArray = []
 var _build_spots: Array[int] = []
 var _talent_goals: Array[int] = []
+## Points left over after the last look: nothing was cheap enough.
+var _points_kept: int = 0
 ## "notalents": leave every point unspent (to compare against).
 var _no_talents: bool = false
 ## "noskills": never press keys 1–3 (to compare against).
@@ -410,14 +415,17 @@ func _drive_ranged(player: Node2D, enemy: Node2D, distance: float) -> void:
 ## then its wedge's major talents and capstones (each with the path to it).
 func _spend_talents(character: Object) -> void:
 	var book: Object = character.get(&"talents")
-	if _no_talents or book.call(&"points_free") <= 0:
-		return
+	var free: int = book.call(&"points_free")
+	if _no_talents or free <= 0 or free == _points_kept:
+		return  # looking for a path every frame is slow
+	_points_kept = free
 	if _talent_goals.is_empty():
 		_talent_goals = _plan_talents(book.get(&"wheel"))
 	for spot: int in _talent_goals:
 		if book.call(&"has", spot):
 			continue
 		if book.call(&"learn", spot):
+			_points_kept = 0
 			return
 		if spot in _build_spots:
 			return  # save up for it

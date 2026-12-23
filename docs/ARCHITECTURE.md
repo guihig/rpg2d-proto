@@ -51,7 +51,7 @@ Hitbox(DamageInfo) ─area_entered─▶ Hurtbox ─▶ DamageCalc.resolve(info,
 ## Data model (Resources)
 ```
 ClassData:  id, name, sprite, base_stats, growth, attack_style, attack_stat, main_skill,
-            basic/charged_pattern, allowed_weapon_types, starting_items  (talents: M3)
+            basic/charged_pattern, allowed_weapon_types, starting_items
 ItemData:   id, name, icon, rarity, stack_size, value, heal_amount
   └ EquipmentData: slot, weapon_type, modifiers[], affix_pool
 AffixPool:  affixes[AffixData{label, prefix?, stat, min..max, percent, weight}]
@@ -73,8 +73,11 @@ JSON `{version, saved_at, hardcore, character: {class_id, level, xp, skills, equ
   is dispatched by the player's Attack state, with costs and minions in `ClassAbilities`.
   `Minion` orbits the player and shoots.
 - **Echoes and talents:** `EchoData` extends `EquipmentData` (ECHO slot; `Player.use_echo`).
-  `TalentBook` (`Character.talents`) has points, ranks, `modifiers()` and
-  `value(&"special")`. Content is in `tools/content/talent_content.gd`.
+  `TalentBook` (`Character.talents`) holds the taken spots of the shared
+  `TalentWheel`, the points, `path_to()`, `modifiers()`, `value(&"special")` and
+  `tuned_skill()` (a changed copy of a `SkillData`, made by `SkillTuner`). Content is in
+  `tools/content/talent_content.gd`, the wheel's shape in `talent_wheel_layout.gd`. The screen
+  is `TalentScreen` (rules, card, input) around `WheelView` (drawing, selecting).
 - **Bags:** `BagSlots` (`Character.bags`): 4 slots, and the backpack is 16 + bag sizes
   (`Inventory.resize`). Equip, swap and unequip rules live there; `Inventory.sort` merges
   stacks and orders items.
