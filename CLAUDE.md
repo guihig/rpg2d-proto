@@ -38,7 +38,8 @@ Read these before working on a feature:
   scale), generated
   by `tools/build_art.gd` from `assets/_source/palette.gpl` and the pixel maps in
   `assets/_source/art/*.txt`. Style rules and the slot map are in
-  `docs/ART_PIPELINE.md`. Never hand-edit the PNG.
+  `docs/ART_PIPELINE.md`. Outdoor scenery has its own sheet, `assets/tilesets/scenery.png`
+  (`tools/content/art_scenery.gd`, `scenery_sheet.gd`). Never hand-edit the PNGs.
 - Architecture: composition first (component nodes), a finite state machine per actor, an
   EventBus autoload for cross-system signals, and custom `Resource`s for all game data.
 - Data-driven: classes, items, enemies, bosses, patterns and loot tables are `.tres` files in
@@ -190,6 +191,10 @@ Key hooks:
   `Landmark`s fire `EventBus.place_reached` for EXPLORE quest goals. Zone styles can
   swap terrains and add pools/fog; the build also writes the world map picture
   (`assets/sprites/world_map.png`) for `WorldMapScreen`.
+- **Scenery:** `tools/content/scenery_planner.gd` shapes the cliffs and places trees, props and
+  plants by rules (nothing covers a cliff face, path, entrance or placed thing); don't move
+  props by hand. `ENTRANCES` cells are the bottom row of a cliff (a hill is raised if needed)
+  with a `cave` picture. New art → rebuild art, tileset (`build_test_room.gd`) and world.
 - **Menus** that pause the game extend `MenuScreen` (one open at a time). **Levels** extend
   `Level` (spawn markers + camera limits).
 - **Bosses:** `Boss` extends `Enemy` (phases, roar, telegraphs, HUD bar via group `boss`) and

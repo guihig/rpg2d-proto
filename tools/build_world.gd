@@ -1,7 +1,8 @@
 extends SceneTree
 ## Builds the open world from tools/content/world_layout.gd:
 ##   src/world/overworld/world_map.tscn   tiles: ground, blended terrain (rock,
-##       cobbles, grass, water), decor, props (trees…), invisible blockers
+##       cobbles, grass, water), cliffs, shadows, decor, props (trees…), invisible
+##       blockers
 ##   src/world/overworld/overworld.tscn   the playable scene: Haven's folk,
 ##       camps, waystones, instance entrances, spawns, UI (written as text)
 ##   data/zones/<id>.tres                 one ZoneData per zone
@@ -14,6 +15,7 @@ const Terrain = preload("res://tools/content/terrain_painter.gd")
 const Layout = preload("res://tools/content/world_layout.gd")
 const HavenPainter = preload("res://tools/content/haven_painter.gd")
 const SceneWriter = preload("res://tools/content/world_scene_writer.gd")
+const SceneryPlanner = preload("res://tools/content/scenery_planner.gd")
 const Minimap = preload("res://tools/content/world_minimap.gd")
 
 const TILESET_PATH: String = "res://assets/tilesets/world_tiles.tres"
@@ -30,7 +32,6 @@ const SIGNPOST: Vector2i = Vector2i(9, 27)
 const WHEAT: Vector2i = Vector2i(6, 28)
 const CABBAGES: Vector2i = Vector2i(7, 28)
 const BLOCK_FULL: Vector2i = Vector2i(15, 26)
-const BLOCK_TRUNK: Vector2i = Vector2i(15, 27)
 ## Signposts (cells): at the north fork and before the closed north pass.
 const SIGNS: Array[Vector2i] = [Vector2i(17, -9), Vector2i(12, -20), Vector2i(17, 27)]
 
@@ -46,6 +47,8 @@ var field: Dictionary = {}
 ## Cells kept clear of trees and clutter.
 var reserved: Dictionary = {}
 var trees: Dictionary = {}
+## Cliff shapes and everything that stands on the ground.
+var scenery: SceneryPlanner
 var _noise: FastNoiseLite = FastNoiseLite.new()
 var _rng: RandomNumberGenerator = RandomNumberGenerator.new()
 var _haven: HavenPainter = HavenPainter.new()
@@ -65,6 +68,8 @@ func _init() -> void:
 	_noise.seed = Layout.SEED
 	_noise.frequency = 0.08
 	_rng.seed = Layout.SEED
+	scenery = SceneryPlanner.new(self, Layout.new())
+	trees = scenery.trees
 	_plan()
 	var err: Error = _save_map(tile_set)
 	if err == OK:
@@ -109,6 +114,7 @@ func _plan() -> void:
 		for y: int in range(rect.position.y, rect.end.y):
 			for x: int in range(rect.position.x, rect.end.x):
 				field[Vector2i(x, y)] = true
+	scenery.shape_cliffs()
 	_haven.add_terrain(cobbles, grass)
 	_plan_grass(haven_zone)
 	_plan_reserved()
@@ -203,7 +209,6 @@ func _plan_grass(haven_zone: Rect2i) -> void:
 				or rock.has(cell)
 				or path.has(cell)
 				or field.has(cell)
-				or _near(water, cell, 1)
 			):
 				continue
 			grass[cell] = true
@@ -289,20 +294,19 @@ func _save_map(tile_set: TileSet) -> Error:
 	# Zones may swap the grass and water terrains (style "grass_row" and
 	# "water_row"): each terrain gets its own layer.
 	var terrains: Array[Array] = [["Cobbles", cobbles, Terrain.COBBLE_ROW, Terrain.VARIANTS]]
-	terrains.append_array(_split(grass, "Grass", "grass_row", Terrain.GRASS_ROW, Terrain.VARIANTS))
+	var ground_cover: Dictionary = scenery.under_cliffs(grass)
+	terrains.append_array(
+		_split(ground_cover, "Grass", "grass_row", Terrain.GRASS_ROW, Terrain.VARIANTS)
+	)
 	terrains.append_array(_split(water, "Water", "water_row", Terrain.WATER_ROW, 1))
-	# Outdoor rock is a plateau with cliff faces, drawn over the grass. Where two
-	# plateau looks meet, both layers overlap a cell so no seam shows.
-	terrains.append_array(_split(rock, "Plateau", "plateau_row", Terrain.PLATEAU_ROW, 1, true))
-	for entry: Array in terrains:
-		var blend: TileMapLayer = Terrain.make_layer(entry[0], tile_set)
-		_add(root, blend)
-		Terrain.paint(blend, entry[1], entry[2], world, entry[3])
-		if entry[2] == Layout.LAVA_ROW:
-			# Lava glows through the night (unshaded: no darkness, no tint).
-			var glow: CanvasItemMaterial = CanvasItemMaterial.new()
-			glow.light_mode = CanvasItemMaterial.LIGHT_MODE_UNSHADED
-			blend.material = glow
+	_paint_terrains(root, tile_set, terrains)
+	# Outdoor rock: a stone face two cells tall with a plateau on top, drawn over
+	# the ground. Where two looks meet, both layers overlap a cell so no seam shows.
+	_paint_cliffs(root, tile_set)
+	terrains = _split(scenery.tops, "Plateau", "plateau_row", Terrain.PLATEAU_ROW, 1, true)
+	_paint_terrains(root, tile_set, terrains)
+	var shadows: TileMapLayer = _layer(root, "Shadows", tile_set)
+	shadows.z_index = -1
 	var decor: TileMapLayer = _layer(root, "Decor", tile_set)
 	decor.z_index = -1
 	var torches: TileMapLayer = _layer(root, "Torches", tile_set)
@@ -314,7 +318,9 @@ func _save_map(tile_set: TileSet) -> Error:
 	var blockers: TileMapLayer = _layer(root, "Blockers", tile_set)
 	_haven.paint_props(props)
 	_paint_fields(props, decor)
-	_paint_scenery(props, decor, blockers)
+	for sign: Vector2i in SIGNS:
+		props.set_cell(sign, 0, SIGNPOST)
+	scenery.paint(props, decor, shadows)
 	for cell: Vector2i in water:
 		blockers.set_cell(cell, 0, BLOCK_FULL)
 	var scene: PackedScene = PackedScene.new()
@@ -323,6 +329,36 @@ func _save_map(tile_set: TileSet) -> Error:
 		err = ResourceSaver.save(scene, MAP_PATH)
 	root.free()
 	return err
+
+
+func _paint_terrains(root: Node2D, tile_set: TileSet, terrains: Array[Array]) -> void:
+	for entry: Array in terrains:
+		var blend: TileMapLayer = Terrain.make_layer(entry[0], tile_set)
+		_add(root, blend)
+		Terrain.paint(blend, entry[1], entry[2], world, entry[3])
+		if entry[2] == Layout.LAVA_ROW:
+			# Lava glows through the night (unshaded: no darkness, no tint).
+			var glow: CanvasItemMaterial = CanvasItemMaterial.new()
+			glow.light_mode = CanvasItemMaterial.LIGHT_MODE_UNSHADED
+			blend.material = glow
+
+
+## One layer of cliff faces per look (style "cliff", default "cliff").
+func _paint_cliffs(root: Node2D, tile_set: TileSet) -> void:
+	var by_look: Dictionary[StringName, Dictionary] = {}
+	for cell: Vector2i in rock:
+		var look: StringName = _style_at(cell).get("cliff", &"cliff")
+		if not by_look.has(look):
+			by_look[look] = {}
+		for d: Vector2i in [
+			Vector2i.ZERO, Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN
+		]:
+			if rock.has(cell + d):
+				by_look[look][cell + d] = true
+	for look: StringName in by_look:
+		var layer: TileMapLayer = Terrain.make_layer("Cliff_%s" % look, tile_set)
+		_add(root, layer)
+		Terrain.paint_cliffs(layer, by_look[look], look, world)
 
 
 ## [layer name, cells, row, variants] per terrain row used by `cells`: the
@@ -385,109 +421,6 @@ func _paint_fields(props: TileMapLayer, decor: TileMapLayer) -> void:
 				else:
 					var west: bool = x < rect.position.x + rect.size.x / 2
 					decor.set_cell(cell, 0, WHEAT if west else CABBAGES)
-
-
-func _paint_scenery(props: TileMapLayer, decor: TileMapLayer, blockers: TileMapLayer) -> void:
-	for sign: Vector2i in SIGNS:
-		props.set_cell(sign, 0, SIGNPOST)
-	for spot: Array in Layout.PROPS:
-		props.set_cell(spot[0], 0, spot[1])
-	_plant_highlands(props)
-	for y: int in range(world.position.y, world.end.y):
-		for x: int in range(world.position.x, world.end.x):
-			var cell: Vector2i = Vector2i(x, y)
-			if water.has(cell) and not _zone_of(cell).is_empty():
-				_float_decor(decor, cell)
-				continue
-			if (
-				_zone_of(cell).is_empty()
-				or rock.has(cell)
-				or HavenPainter.RECT.grow(1).has_point(cell)
-			):
-				continue
-			var style: Dictionary = _style_at(cell)
-			if not reserved.has(cell) and _wants_tree(cell, style):
-				props.set_cell(cell, 0, _tree_kind(style))
-				blockers.set_cell(cell, 0, BLOCK_TRUNK)
-				trees[cell] = true
-				continue
-			if trees.has(cell + Vector2i.UP) or not grass.has(cell):
-				continue
-			var clutter: Vector2i = _pick(style.clutter, _rng.randf())
-			if clutter.x >= 0 and not reserved.has(cell):
-				props.set_cell(cell, 0, clutter)
-				continue
-			var tuft: Vector2i = _pick(style.decor, _rng.randf())
-			if tuft.x >= 0:
-				decor.set_cell(cell, 0, tuft)
-
-
-## Lily pads and the like ("water_decor") on open water, away from the banks.
-func _float_decor(decor: TileMapLayer, cell: Vector2i) -> void:
-	var entries: Array = _style_at(cell).get("water_decor", [])
-	if entries.is_empty():
-		return
-	for dy: int in range(-1, 2):
-		for dx: int in range(-1, 2):
-			if not water.has(cell + Vector2i(dx, dy)):
-				return
-	var tile: Vector2i = _pick(entries, _rng.randf())
-	if tile.x >= 0:
-		decor.set_cell(cell, 0, tile)
-
-
-## The tile of the entry `roll` (0..1) falls in ([tile, chance] list), or
-## (-1, -1) for none.
-func _pick(entries: Array, roll: float) -> Vector2i:
-	var total: float = 0.0
-	for entry: Array in entries:
-		total += entry[1]
-		if roll < total:
-			return entry[0]
-	return Vector2i(-1, -1)
-
-
-## Forest on the plateaus (rock is solid, so these need no blockers). Not on
-## the cliff edge, so the faces stay visible.
-func _plant_highlands(props: TileMapLayer) -> void:
-	for y: int in range(world.position.y + 2, world.end.y + 1):
-		for x: int in range(world.position.x, world.end.x):
-			var cell: Vector2i = Vector2i(x, y)
-			if not (rock.has(cell) and rock.has(cell + Vector2i.DOWN)):
-				continue
-			if trees.has(cell + Vector2i.LEFT) or trees.has(cell + Vector2i(-1, -1)):
-				continue
-			if trees.has(cell + Vector2i.UP) or trees.has(cell + Vector2i(1, -1)):
-				continue
-			if _rng.randf() < 0.55:
-				props.set_cell(cell, 0, _tree_kind(_style_at(cell)))
-				trees[cell] = true
-
-
-## Dense near the cliffs, groves where the noise is high, a few strays (the
-## zone's style sets how many).
-func _wants_tree(cell: Vector2i, style: Dictionary) -> bool:
-	for dy: int in range(-1, 2):
-		for dx: int in range(-1, 2):
-			if trees.has(cell + Vector2i(dx, dy)):
-				return false
-	if _near(rock, cell + Vector2i.UP, 1) or rock.has(cell + Vector2i(0, -2)):
-		return false
-	var chance: float = style.tree_base
-	if _near(rock, cell, 4):
-		chance = style.tree_edge
-	elif _noise.get_noise_2d(cell.x * 1.3 + 400.0, cell.y * 1.3) > 0.25:
-		chance = style.tree_grove
-	return _rng.randf() < chance
-
-
-## A tree from the style's weighted mix.
-func _tree_kind(style: Dictionary) -> Vector2i:
-	var total: float = 0.0
-	for entry: Array in style.trees:
-		total += entry[1]
-	var tree: Vector2i = _pick(style.trees, _rng.randf() * total)
-	return tree if tree.x >= 0 else style.trees[0][0]
 
 
 func _layer(root: Node2D, layer_name: String, tile_set: TileSet) -> TileMapLayer:

@@ -118,6 +118,8 @@ Follow-ups noticed during M2 (not blocking):
     levels 1, 3 and 5; bursts, dashes, a blink, buffs, a heal, a double summon) with
     cooldowns and mana, a HUD skill bar beside the Echo, a Skills page in the talent
     screen, 18 new icons; the bots cast them (`noskills` to compare)
+  - [x] Scenery redraw: cartoon-like trees, bushes, rocks and plants with variants (their own
+    sheet), two-tile cliffs, cave mouths built into them, placement rules against overlaps
 - [ ] Art follow-ups: pixel font
 
 ## Milestone 4+

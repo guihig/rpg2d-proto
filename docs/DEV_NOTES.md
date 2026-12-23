@@ -195,6 +195,16 @@ weak spots, and ideas not yet done. Update it when you finish a feature (alongsi
     18 icons. The bots cast skills when they fit (`noskills` turns that off). Skills
     are kinds, not code per skill, so new ones are data in `skill_content.gd`.
 
+- **Scenery redraw** (2026-12-23): user: the trees "look like made by a child", props and
+  scenery mix "in a junk way", the dungeon entrance overlaps the background; wanted pixel art
+  mixed with cartoon in the spirit of Archvale and Shining Soul II. New scenery sheet and
+  generator, quieter ground, two-tile cliffs, and placement rules in `scenery_planner.gd`.
+  The old cave picture was 32 px tall on an 8 px cliff, so it could only ever overlap: now
+  faces are 32 px and the builder raises a hill where an entrance has none (the raid gate used
+  to stand in an open field). Grass runs up to the water, which removed the brown rings around
+  every pool. Bots (60 s, wood/mire/ridge; 110 s hub): no deaths, the hub bot still reaches
+  the Burrows.
+
 ## Design decisions and why
 - **Crafting** (`tools/content/craft_content.gd`):
   - Recipes make items that also drop, so crafting is a reliable path to gear, not the only
@@ -294,6 +304,10 @@ the numbers to compare classes and catch regressions, not as absolute difficulty
   class wins at level 8 and 9 in 34–70 s; with 1 potion about half die once.
 
 ## Known issues / weak spots
+- Tall trees hide whoever stands right behind them (the crowns are bigger than before). If
+  that hurts fights, fade a crown when the player is under it.
+- `test_waystone_is_found_by_walking_up_and_used_on_death` can fail on a slow or headless
+  machine: it waits physics frames, but `Waystone` looks for the player in `_process`.
 - Heroes walk and idle, but attacks are still the rotating weapon icon, and sprites only
   face left/right. The bot's test room still uses the old square walls (it's a dev room).
   The HUD still uses Godot's default font.
