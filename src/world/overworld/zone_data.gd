@@ -1,21 +1,25 @@
 class_name ZoneData
 extends Resource
 ## One open-world zone (docs/OPEN_WORLD.md): a named area of the world map
-## with a level range. The world builder paints it; the Overworld finds the
-## player's zone and shows its banner.
+## with a level range. Towns are a rect with walls; outdoor regions are
+## `hearts` that fade into each other (RegionField). The world builder paints
+## them; the Overworld finds the player's zone and shows its banner.
 
 @export var id: StringName
 @export var display_name: String
-## In map cells. Zones listed first win where they overlap (Haven sits inside
-## Hearthmeadow).
+## Towns only, in map cells (empty for outdoor regions).
 @export var rect: Rect2i
+## Outdoor regions only: circles in map cells (x, y, radius).
+@export var hearts: PackedVector3Array = PackedVector3Array()
+## Where the world map writes the name (map cell).
+@export var label: Vector2i
 ## 0 / 0 = a safe place (no level shown).
 @export var level_min: int = 0
 @export var level_max: int = 0
 ## The light outdoors here (a CanvasModulate color; white = plain daylight).
-## The Overworld blends to it when you walk in.
+## The Overworld mixes it by how much of the region is around you.
 @export var tint: Color = Color.WHITE
-## Drifting fog over the zone (0 = none, 1 = thick). The Overworld blends it.
+## Drifting fog over the zone (0 = none, 1 = thick). Mixed like the tint.
 @export var fog: float = 0.0
 
 
@@ -28,11 +32,3 @@ func banner_text() -> String:
 	if level_max <= 0:
 		return display_name
 	return "%s · Lv %d–%d" % [display_name, level_min, level_max]
-
-
-## The first zone in `zones` that holds `cell`, or null.
-static func find(zones: Array[ZoneData], cell: Vector2i) -> ZoneData:
-	for zone: ZoneData in zones:
-		if zone.has_cell(cell):
-			return zone
-	return null

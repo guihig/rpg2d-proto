@@ -8,7 +8,7 @@ extends MenuScreen
 
 const MAP_PATH: String = "res://assets/sprites/world_map.png"
 const MAP_POS: Vector2 = Vector2(8, 8)
-const LIST_X: float = 232.0
+const LIST_X: float = 308.0
 const ROW_H: float = 12.0
 ## How close to a waystone you must stand to travel from it.
 const TRAVEL_RADIUS: float = 40.0
@@ -159,12 +159,7 @@ func _draw_zones() -> void:
 	for zone: ZoneData in zones:
 		if zone.level_min <= 0:
 			continue
-		var center: Vector2 = (
-			MAP_POS
-			+ Vector2(
-				zone.rect.get_center().x - map_origin.x, zone.rect.position.y + 8 - map_origin.y
-			)
-		)
+		var center: Vector2 = MAP_POS + Vector2(zone.label - map_origin)
 		var text: String = "%s %d–%d" % [zone.display_name, zone.level_min, zone.level_max]
 		for shadow: Vector2 in [Vector2(1, 1), Vector2(-1, 1), Vector2(1, -1), Vector2(-1, -1)]:
 			UiTheme.draw_text(
@@ -185,7 +180,7 @@ func _draw_clock(top: float) -> void:
 	var clock: WorldClock = character().clock
 	UiTheme.draw_text(_view, Vector2(LIST_X, top), clock.text(), UiTheme.ACCENT)
 	for raid: Array in RAIDS:
-		var text: String = "%s: spoils ready" % raid[1]
+		var text: String = "%s: ready" % raid[1]
 		var color: Color = UiTheme.GOOD
 		if clock.is_locked(raid[0]):
 			text = "%s: looted (%d min)" % [raid[1], ceili(clock.time_to_reset() / 60.0)]

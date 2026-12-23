@@ -1,15 +1,20 @@
 class_name Overworld
 extends Level
 ## The open world (docs/OPEN_WORLD.md): one seamless map with Haven inside it,
-## built by tools/build_world.gd. Wires Haven's merchant, stash, forge and
-## Wren's cauldron, shows zone banners, tints the light per zone and by the
-## time of day (DayNight), remembers where the player stands (saved, for
-## Continue) and picks the waystone to wake at after a death.
+## built by tools/build_world.gd. Its regions fade into each other (RegionField):
+## light and fog follow the mix around you, and only the name changes. Wires
+## Haven's merchant, stash, forge and Wren's cauldron, shows zone banners,
+## tints the light by region and by the time of day (DayNight), remembers where
+## the player stands (saved, for Continue) and picks the waystone to wake at
+## after a death.
 
 ## Spawn point name meaning "the saved position" (Continue).
 const SAVED_SPAWN: StringName = &"Saved"
-## How fast the outdoor light blends to a new zone's tint (per second).
+## How fast the outdoor light follows the regions around you (per second).
 const TINT_SPEED: float = 1.2
+## How much more of another region than the current one must be around you
+## before the name changes (so walking along a border doesn't flicker).
+const NAME_MARGIN: float = 0.15
 const NIGHT_TEXT: String = "Night falls · enemies grow bolder"
 const DAWN_TEXT: String = "Day breaks"
 
@@ -20,6 +25,10 @@ const DAWN_TEXT: String = "Day breaks"
 @export var zones: Array[ZoneData] = []
 
 var zone: ZoneData
+## The light and fog of the regions around the player, mixed.
+var region_tint: Color = Color.WHITE
+var region_fog: float = 0.0
+var _regions: RegionField
 var _banner: ZoneBanner
 var _tint: CanvasModulate
 var _fog: ZoneFog
@@ -36,10 +45,15 @@ var _day_night: DayNight
 
 func _ready() -> void:
 	var character: Character = GameState.ensure_character()
+	_regions = RegionField.new(zones)
 	var resume: bool = GameState.spawn_point == SAVED_SPAWN and character.has_world_position
 	super._ready()
 	if resume:
-		player.global_position = character.world_position
+		var saved: Vector2 = character.world_position
+		if not is_open(saved):  # the map was rebuilt since: wake close by
+			var stone: Node2D = $Spawns.get_node_or_null(NodePath(respawn_point(saved)))
+			saved = player.global_position if stone == null else stone.global_position
+		player.global_position = saved
 		player.camera.reset_smoothing()
 	_banner = ZoneBanner.new()
 	add_child(_banner)
@@ -67,14 +81,14 @@ func _ready() -> void:
 	_update_zone()
 	if zone != null:
 		_tint.color = light_color()
-		_fog.target = zone.fog
+		_fog.target = region_fog
 		_fog.settle()
 
 
 func _physics_process(delta: float) -> void:
 	if zone != null:
 		_tint.color = _tint.color.lerp(light_color(), minf(1.0, delta * TINT_SPEED))
-		_fog.target = zone.fog
+		_fog.target = region_fog
 	var view: Vector2 = get_viewport().get_visible_rect().size
 	_fog.follow(player.camera.get_screen_center_position() - view / 2.0, delta)
 	if player.health.is_dead():
@@ -85,10 +99,9 @@ func _physics_process(delta: float) -> void:
 	_update_zone()
 
 
-## The outdoor light to blend to: the zone's tint under the sky's color.
+## The outdoor light to blend to: the regions' tint under the sky's color.
 func light_color() -> Color:
-	var tint: Color = Color.WHITE if zone == null else zone.tint
-	return tint * _day_night.sky()
+	return region_tint * _day_night.sky()
 
 
 func is_night() -> bool:
@@ -100,8 +113,29 @@ func cell_at(at: Vector2) -> Vector2i:
 	return Vector2i((at / 16.0).floor())
 
 
+## The town around a world position, or the strongest region there.
 func zone_at(at: Vector2) -> ZoneData:
-	return ZoneData.find(zones, cell_at(at))
+	var town: ZoneData = _town_at(at)
+	return town if town != null else _regions.regions[_regions.strongest(at / 16.0)]
+
+
+func _town_at(at: Vector2) -> ZoneData:
+	for town: ZoneData in zones:
+		if town.has_cell(cell_at(at)):
+			return town
+	return null
+
+
+## Whether you can stand at a world position (on the map, no solid tile).
+func is_open(at: Vector2) -> bool:
+	if not (map.get_node(^"Ground") as TileMapLayer).get_used_rect().has_point(cell_at(at)):
+		return false
+	for node: Node in map.find_children("*", "TileMapLayer", true, false):
+		var layer: TileMapLayer = node as TileMapLayer
+		var data: TileData = layer.get_cell_tile_data(layer.local_to_map(layer.to_local(at)))
+		if data != null and data.get_collision_polygons_count(0) > 0:
+			return false
+	return true
 
 
 ## After a death here: the discovered waystone nearest to `at`.
@@ -124,8 +158,27 @@ func _on_night_changed(night: bool) -> void:
 
 
 func _update_zone() -> void:
-	var now: ZoneData = zone_at(player.global_position)
-	if now == null or now == zone:
+	var at: Vector2 = player.global_position
+	var shares: PackedFloat32Array = _regions.weights(at / 16.0)
+	region_tint = Color(0, 0, 0)
+	region_fog = 0.0
+	var best: int = 0
+	var here: float = 0.0
+	for i: int in shares.size():
+		var region: ZoneData = _regions.regions[i]
+		region_tint += region.tint * shares[i]
+		region_fog += region.fog * shares[i]
+		if shares[i] > shares[best]:
+			best = i
+		if region == zone:
+			here = shares[i]
+	region_tint.a = 1.0
+	var now: ZoneData = _town_at(at)
+	if now == null:
+		if here > 0.0 and shares[best] < here + NAME_MARGIN:
+			return
+		now = _regions.regions[best]
+	if now == zone:
 		return
 	zone = now
 	_banner.show_text(zone.banner_text())

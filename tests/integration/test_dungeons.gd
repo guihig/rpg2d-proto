@@ -84,8 +84,7 @@ func test_hollow_mouth_in_whisperwood_is_open() -> void:
 	var hub: Level = await _load(HUB)
 	var gate: TravelGate = hub.get_node(^"World/HollowEntrance")
 	assert_false(gate.locked, "walking there is the gate")
-	var wood: ZoneData = load("res://data/zones/whisperwood.tres")
-	assert_true(Rect2(wood.rect.position * 16, wood.rect.size * 16).has_point(gate.position))
+	assert_eq((hub as Overworld).zone_at(gate.global_position).id, &"whisperwood")
 
 
 func test_elder_offers_then_completes_quest() -> void:

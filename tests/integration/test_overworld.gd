@@ -64,7 +64,7 @@ func test_mirefen_is_east_and_foggy() -> void:
 	assert_string_contains(world.zone.banner_text(), "Lv 5–7")
 	await wait_physics_frames(30)
 	assert_gt(fog.amount, 0.0, "the fog rolls in")
-	assert_lte(fog.amount, world.zone.fog)
+	assert_lte(fog.amount, world.region_fog + 0.001)
 
 
 func test_ashen_ridge_is_north_of_the_marsh() -> void:
@@ -158,7 +158,7 @@ func test_waystone_is_found_by_walking_up_and_used_on_death() -> void:
 	var far_corner: Vector2 = stone.global_position + Vector2(40, 40)
 	assert_eq(world.respawn_point(far_corner), &"WaystoneHaven", "only Haven's is known")
 	world.player.global_position = stone.global_position + Vector2(0, 10)
-	await wait_physics_frames(3)
+	await wait_process_frames(3)  # waystones look for the player in _process
 	assert_true(stone.is_discovered())
 	assert_true(GameState.character.has_flag(Waystone.flag_for(&"burrows")))
 	assert_eq(world.respawn_point(far_corner), &"WaystoneBurrows")
