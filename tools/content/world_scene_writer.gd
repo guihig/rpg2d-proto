@@ -5,13 +5,12 @@ extends RefCounted
 ## instance entrances, spawn markers and the UI. Scripts that need autoloads are only referenced
 ## by path, never loaded here (tool scripts run before autoloads exist).
 
+const Scenery = preload("res://tools/content/scenery_sheet.gd")
 const SCENE_PATH: String = "res://src/world/overworld/overworld.tscn"
 const MAP_PATH: String = "res://src/world/overworld/world_map.tscn"
 const ZONE_DIR: String = "res://data/zones/"
 const GATHER_DIR: String = "res://data/gathering/"
 const TILE: int = 16
-## The cave mouth (atlas (12, 26), 2×2 tiles).
-const CAVE_REGION: Rect2 = Rect2(192, 416, 32, 32)
 
 var _ext: PackedStringArray = []
 var _subs: PackedStringArray = []
@@ -49,12 +48,6 @@ func write(layout: Object, map_origin: Vector2i) -> Error:
 			'script = ExtResource("rest")\n',
 		]
 		_nodes.append("\n".join(lines))
-	_subs.append(
-		(
-			'[sub_resource type="AtlasTexture" id="cave_tex"]\natlas = ExtResource("sheet")\n'
-			+ "region = %s\n" % _rect(CAVE_REGION)
-		)
-	)
 	for gate: Dictionary in layout.ENTRANCES:
 		_entrance(gate)
 	_spawns(layout)
@@ -96,6 +89,7 @@ func _ext_resources(layout: Object) -> void:
 		["Resource", "res://data/crafting/haven_forge.tres", "forge_data"],
 		["Resource", "res://data/crafting/haven_cauldron.tres", "cauldron_data"],
 		["Texture2D", "res://assets/tilesets/world_atlas.png", "sheet"],
+		["Texture2D", Scenery.PATH, "scenery"],
 	]
 	for zone: Dictionary in layout.ZONES:
 		paths.append(["Resource", ZONE_DIR + "%s.tres" % zone.id, "zone_%s" % zone.id])
@@ -248,20 +242,14 @@ func _entrance(gate: Dictionary) -> void:
 		'title = "%s"' % gate.title,
 		"behind = false",
 	]
-	if gate.has("texture"):
-		var sub_id: String = "tex_%s" % gate.name
-		_subs.append(
-			(
-				(
-					'[sub_resource type="AtlasTexture" id="%s"]\natlas = ExtResource("sheet")\n'
-					% sub_id
-				)
-				+ "region = %s\n" % _rect(gate.texture)
-			)
+	var sub_id: String = "tex_%s" % gate.name
+	_subs.append(
+		(
+			'[sub_resource type="AtlasTexture" id="%s"]\natlas = ExtResource("scenery")\n' % sub_id
+			+ "region = %s\n" % _rect(Scenery.cave_region(gate.cave))
 		)
-		lines.append('texture = SubResource("%s")' % sub_id)
-	else:
-		lines.append('texture = SubResource("cave_tex")')
+	)
+	lines.append('texture = SubResource("%s")' % sub_id)
 	if gate.has("flag"):
 		lines.append('required_flag = &"%s"' % gate.flag)
 		lines.append('locked_message = "%s"' % gate.locked)

@@ -5,6 +5,7 @@ extends SceneTree
 ## Re-running overwrites src/world/test_room_map.tscn. Once you paint the map in
 ## the editor, stop running this script (or change the layout here first).
 
+const Scenery = preload("res://tools/content/scenery_sheet.gd")
 const TEXTURE_PATH: String = "res://assets/tilesets/world_atlas.png"
 const TILESET_PATH: String = "res://assets/tilesets/world_tiles.tres"
 const SCENE_PATH: String = "res://src/world/test_room_map.tscn"
@@ -56,39 +57,19 @@ const SOLID: Array[Vector2i] = [
 const OCCLUDE_FULL: Array[Vector2i] = [Vector2i(0, 0), Vector2i(0, 2)]
 const OCCLUDE_TOP_HALF: Array[Vector2i] = [Vector2i(0, 1)]
 ## Props: collider on the bottom part only, so characters can overlap their tops.
-## Outdoors: bush (6,26), rock (8,26), stump (9,26), signpost (9,27).
-## Forest: log (6,29), campfire (7,29). Ridge: obsidian (2,41), charred stump
-## (5,41).
+## Outdoors: signpost (9,27), campfire (7,29). Trees, bushes and rocks are in
+## the scenery sheet (_add_scenery).
 const PROPS: Array[Vector2i] = [
 	PILLAR,
 	BARREL,
 	CHEST,
-	Vector2i(6, 26),
-	Vector2i(8, 26),
-	Vector2i(9, 26),
 	Vector2i(9, 27),
-	Vector2i(6, 29),
 	Vector2i(7, 29),
-	Vector2i(2, 41),
-	Vector2i(5, 41),
 ]
 ## Fence and fence post: a full-width collider on the bottom half.
 const FENCES: Array[Vector2i] = [Vector2i(10, 26), Vector2i(11, 26)]
-## Invisible blockers the world builder paints on its Blockers layer: a full
-## tile (water) and a trunk (under trees, whose big tiles have no collider).
+## Invisible blocker the world builder paints on its Blockers layer (water).
 const BLOCK_FULL: Vector2i = Vector2i(15, 26)
-const BLOCK_TRUNK: Vector2i = Vector2i(15, 27)
-## Big tiles (trees): first cell -> size in cells. Drawn with their foot on
-## the cell (texture_origin), y-sorted by the foot.
-const BIG: Dictionary[Vector2i, Vector2i] = {
-	Vector2i(0, 26): Vector2i(2, 3),
-	Vector2i(2, 26): Vector2i(2, 3),
-	Vector2i(4, 26): Vector2i(2, 3),
-	Vector2i(0, 29): Vector2i(2, 3),
-	Vector2i(2, 29): Vector2i(2, 3),
-	Vector2i(0, 33): Vector2i(2, 3),
-	Vector2i(0, 42): Vector2i(2, 3),
-}
 
 ## Animated tiles: first frame -> [frame count, seconds per frame]. The other
 ## frames sit to its right in the atlas and are not tiles of their own.
@@ -142,23 +123,12 @@ func _build_tile_set(texture: Texture2D) -> TileSet:
 	for first: Vector2i in ANIMATED:
 		for i: int in range(1, ANIMATED[first][0]):
 			skip[first + Vector2i(i, 0)] = true
-	for first: Vector2i in BIG:
-		for dy: int in BIG[first].y:
-			for dx: int in BIG[first].x:
-				if dx != 0 or dy != 0:
-					skip[first + Vector2i(dx, dy)] = true
 	for y: int in SHEET.y:
 		for x: int in SHEET.x:
 			var coords: Vector2i = Vector2i(x, y)
 			if skip.has(coords):
 				continue
-			source.create_tile(coords, BIG.get(coords, Vector2i.ONE))
-			if BIG.has(coords):
-				# Foot on the cell: the texture's bottom row sits 6 px below its center.
-				var big: Vector2i = BIG[coords] * TILE
-				source.get_tile_data(coords, 0).texture_origin = Vector2i(
-					0, big.y / 2 - TILE / 2 - 6
-				)
+			source.create_tile(coords)
 			if ANIMATED.has(coords):
 				source.set_tile_animation_columns(coords, ANIMATED[coords][0])
 				source.set_tile_animation_frames_count(coords, ANIMATED[coords][0])
@@ -173,8 +143,6 @@ func _build_tile_set(texture: Texture2D) -> TileSet:
 				shape = [
 					Vector2(-half, 0), Vector2(half, 0), Vector2(half, half), Vector2(-half, half)
 				]
-			elif coords == BLOCK_TRUNK:
-				shape = [Vector2(-4, -2), Vector2(4, -2), Vector2(4, 6), Vector2(-4, 6)]
 			if not shape.is_empty():
 				var data: TileData = source.get_tile_data(coords, 0)
 				data.add_collision_polygon(0)
@@ -192,7 +160,60 @@ func _build_tile_set(texture: Texture2D) -> TileSet:
 				var tile: TileData = source.get_tile_data(coords, 0)
 				tile.set_occluder_polygons_count(0, 1)
 				tile.set_occluder_polygon(0, 0, polygon)
+	_add_scenery(tile_set)
 	return tile_set
+
+
+## The scenery sheet as the tileset's second source: trees and props stand with
+## their foot on the cell and carry their own collider; trees also come in
+## alternatives nudged off the grid (Scenery.JITTER).
+func _add_scenery(tile_set: TileSet) -> void:
+	var source: TileSetAtlasSource = TileSetAtlasSource.new()
+	source.texture = load(Scenery.PATH)
+	source.texture_region_size = Vector2i(TILE, TILE)
+	tile_set.add_source(source, Scenery.SOURCE)
+	for name: StringName in Scenery.SPRITES:
+		var slot: Vector2i = Scenery.slot(name)
+		var tall: Vector2i = Scenery.size(name)
+		source.create_tile(slot, tall)
+		var kind: Scenery.Kind = Scenery.kind(name)
+		# The picture's bottom edge sits on the cell's bottom edge.
+		var origin: Vector2i = Vector2i(0, (tall.y - 1) * TILE / 2)
+		var reach: float = 5.0 if kind == Scenery.Kind.TREE else 9.0
+		_stand(source.get_tile_data(slot, 0), kind, origin, reach, Vector2i.ZERO)
+		if kind != Scenery.Kind.TREE and name != &"tree_shadow":
+			continue
+		for i: int in Scenery.JITTER.size():
+			source.create_alternative_tile(slot, i + 1)
+			var data: TileData = source.get_tile_data(slot, i + 1)
+			_stand(data, kind, origin, reach, Scenery.JITTER[i])
+	for ramp: StringName in Scenery.CLIFFS:
+		for y: int in Scenery.CLIFF_PHASE * Scenery.CLIFF_PHASE:
+			for x: int in 16:
+				source.create_tile(Scenery.CLIFFS[ramp] + Vector2i(x, y))
+
+
+func _stand(
+	data: TileData, kind: Scenery.Kind, origin: Vector2i, reach: float, nudge: Vector2i
+) -> void:
+	if kind == Scenery.Kind.SHADOW:
+		nudge += Vector2i(2, 5)  # under the foot, falling away from the light
+	data.texture_origin = origin - nudge
+	if kind != Scenery.Kind.TREE and kind != Scenery.Kind.SOLID:
+		return
+	data.y_sort_origin = 4 + nudge.y
+	var at: Vector2 = Vector2(nudge)
+	data.add_collision_polygon(0)
+	data.set_collision_polygon_points(
+		0,
+		0,
+		[
+			at + Vector2(-reach, -2),
+			at + Vector2(reach, -2),
+			at + Vector2(reach, 6),
+			at + Vector2(-reach, 6)
+		]
+	)
 
 
 func _build_scene(tile_set: TileSet) -> Error:

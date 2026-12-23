@@ -23,6 +23,7 @@
 [ext_resource type="Resource" path="res://data/crafting/haven_forge.tres" id="forge_data"]
 [ext_resource type="Resource" path="res://data/crafting/haven_cauldron.tres" id="cauldron_data"]
 [ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="sheet"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/scenery.png" id="scenery"]
 [ext_resource type="Resource" path="res://data/zones/haven.tres" id="zone_haven"]
 [ext_resource type="Resource" path="res://data/zones/hearthmeadow.tres" id="zone_hearthmeadow"]
 [ext_resource type="Resource" path="res://data/zones/whisperwood.tres" id="zone_whisperwood"]
@@ -57,13 +58,17 @@ region = Rect2(160, 480, 16, 16)
 atlas = ExtResource("sheet")
 region = Rect2(80, 112, 16, 16)
 
-[sub_resource type="AtlasTexture" id="cave_tex"]
-atlas = ExtResource("sheet")
-region = Rect2(192, 416, 32, 32)
+[sub_resource type="AtlasTexture" id="tex_BurrowsEntrance"]
+atlas = ExtResource("scenery")
+region = Rect2(0, 176, 48, 48)
+
+[sub_resource type="AtlasTexture" id="tex_HollowEntrance"]
+atlas = ExtResource("scenery")
+region = Rect2(48, 176, 48, 48)
 
 [sub_resource type="AtlasTexture" id="tex_HeartEntrance"]
-atlas = ExtResource("sheet")
-region = Rect2(32, 672, 32, 32)
+atlas = ExtResource("scenery")
+region = Rect2(96, 176, 48, 48)
 
 [node name="Overworld" type="Node2D"]
 script = ExtResource("overworld")
@@ -1095,7 +1100,7 @@ target_spawn = &"FromHub"
 prompt = "Enter"
 title = "The Burrows"
 behind = false
-texture = SubResource("cave_tex")
+texture = SubResource("tex_BurrowsEntrance")
 
 [node name="HollowEntrance" parent="World" instance=ExtResource("gate")]
 position = Vector2(-248.0, -1096.0)
@@ -1104,7 +1109,7 @@ target_spawn = &"FromHub"
 prompt = "Enter"
 title = "The Hollow"
 behind = false
-texture = SubResource("cave_tex")
+texture = SubResource("tex_HollowEntrance")
 
 [node name="HeartEntrance" parent="World" instance=ExtResource("gate")]
 position = Vector2(1928.0, -1304.0)
