@@ -14,7 +14,9 @@ func enter(_previous: StringName, _data: Dictionary) -> void:
 	player.update_facing(direction)
 	player.movement.set_velocity(direction * SPEED)
 	player.hurtbox.invulnerable = true
-	player.sprite.modulate.a = 0.5
+	player.sprite.modulate.a = 0.7
+	if player.animator != null:
+		player.animator.play_roll(DURATION)
 
 
 func exit() -> void:

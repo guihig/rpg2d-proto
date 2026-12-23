@@ -34,10 +34,10 @@ Read these before working on a feature:
 - Resolution: 480×270 internal viewport, integer-scaled. Stretch mode `canvas_items`, aspect
   `keep`, nearest filtering.
 - Tile grid: **16×16**. All art is original: the atlas `assets/tilesets/world_atlas.png`
-  (16×45 slots) and the hero sheet `assets/sprites/characters.png` (20×24 native pixel frames;
-  scale), generated
+  (16×45 slots) and the hero sheet `assets/sprites/characters.png` (24×24 native pixel
+  frames), generated
   by `tools/build_art.gd` from `assets/_source/palette.gpl` and the pixel maps in
-  `assets/_source/art/*.txt`. Style rules and the slot map are in
+  `assets/_source/art/*.txt` and `assets/_source/heroes/*.txt`. Style rules and the slot map are in
   `docs/ART_PIPELINE.md`. Never hand-edit the PNG.
 - Architecture: composition first (component nodes), a finite state machine per actor, an
   EventBus autoload for cross-system signals, and custom `Resource`s for all game data.
@@ -51,7 +51,8 @@ src/autoload/      EventBus, GameState, SaveManager, SceneRouter, Fx
 src/core/          components (Health, Hitbox, Hurtbox, Stats, Velocity, Knockback,
                    FrameAnimator…), StateMachine, interaction (Interactable)
 src/entities/      player (+ states, ClassAbilities), enemies (+ states, boss/), minions, npcs,
-                   appearance/ (Appearance, GearLooks, PuppetParts, PuppetRenderer)
+                   appearance/ (Appearance, GearLooks, HeroSheet, HeroPieces, HeroMotion; PuppetParts
+                   and PuppetRenderer for props and icons)
 src/combat/        DamageInfo/DamageCalc, projectiles (pooled), BulletPattern + PatternEmitter
 src/items/         ItemData/EquipmentData/LootTable classes, Inventory, ItemDB, bags/, echoes/,
                    pickups, shop, crafting/ (RecipeData, RecipeBook)
@@ -169,8 +170,8 @@ Milestones 0–2 are done. Milestone 3 (vertical slice) is mostly done:
   (equippable powers), talents, WoW-style bags, inventory sort, rarer drops, crafting with a
   Smithing skill, Gathering, and Alchemy (potions brewed from the zones' herbs).
 - **Art:** an original style (dark caves, warm earth, chibi heroes, soft tinted outlines);
-  blended dual-grid terrain, small pixel-art "puppet" heroes (~18 px, flat tones,
-  idle/walk/attack), animated doors, torches,
+  blended dual-grid terrain, small hand-drawn heroes (~18 px, front/back/side
+  views, idle/walk/attack/hurt/roll), animated doors, torches,
   waystones and enemies (`FrameAnimator`); paperdoll looks (body from a character creator +
   six armor slots that change how you look); dark caves lit by torches, a player lantern and
   glowing wisps (`src/world/lighting/`: `CaveLighting`, `FlickerLight`; anything you must
@@ -222,8 +223,10 @@ Key hooks:
   applies it (`refresh_stats`). Items are found by id through `ItemDB`.
 - **Looks:** `src/entities/appearance/`: `Appearance` (body from the creator, saved in
   `Character.appearance`) + `GearLooks` (one look per armor item, `EquipmentData.look`) →
-  `PuppetParts` → `PuppetRenderer` draws the player's sheet at runtime. New armor: a look in
-  `GearLooks` + an entry in `tools/content/armor_content.gd`, then rebuild art + content.
+  `HeroSheet` draws the player's sheet at runtime from `HeroPieces`
+  (`assets/_source/heroes/*.txt`) in `HeroMotion` poses. Every piece needs front, back and
+  side views; `FrameAnimator.face()` picks the view. New armor: a look in
+  `GearLooks` + its pieces in `heroes/gear.txt` + an entry in `tools/content/armor_content.gd`, then rebuild art + content.
 
 Next (from the roadmap):
 - Open world: see `docs/OPEN_WORLD.md` (decided plan and phases).

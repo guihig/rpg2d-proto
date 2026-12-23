@@ -1,9 +1,9 @@
 class_name PuppetParts
 extends RefCounted
-## Builds a character "puppet" (the parts list PuppetRenderer draws) from an
-## Appearance (body: skin, hair, eyes, face) and the looks of the armor worn
-## (GearLooks). Designed in a 32×48 space (PuppetRenderer draws it smaller),
-## facing right in a 3/4 view.
+## Builds a "puppet" (the parts list PuppetRenderer draws) from an Appearance
+## and GearLooks. Only used for the armor item icons and as part helpers for
+## props; the characters you see are drawn by HeroSheet from HeroPieces.
+## Designed in a 32×48 space.
 ##
 ## Part dictionaries (coordinates in frame pixels):
 ##   ball:  c, r                    ellipsoid

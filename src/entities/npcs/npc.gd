@@ -15,11 +15,11 @@ signal interacted(npc: Npc)
 @export var lines: PackedStringArray = []
 ## Idle bob (off for objects like chests).
 @export var bob: bool = true
-## Row in the hero sheet (assets/sprites/characters.png): 20×24 with idle
-## frames. -1 = a plain `texture`.
+## Row in the hero sheet (assets/sprites/characters.png): HeroSheet frames. -1 = a plain `texture`.
 @export var sheet_row: int = -1
 
 var _time: float = 0.0
+var _animator: FrameAnimator
 var _marker: String = ""
 var _marker_timer: float = 0.0
 
@@ -29,9 +29,9 @@ var _marker_timer: float = 0.0
 
 func _ready() -> void:
 	sprite.texture = texture
+	sprite.flip_h = flip
 	if sheet_row >= 0:
 		_use_hero_sheet()
-	sprite.flip_h = flip
 	interactable.prompt = prompt
 	interactable.title = display_name
 	interactable.interacted.connect(_on_interacted)
@@ -43,13 +43,12 @@ func _use_hero_sheet() -> void:
 	# Feet on the node's origin.
 	sprite.position.y = -(FrameAnimator.HERO_FOOT - FrameAnimator.HERO_SIZE.y / 2.0)
 	bob = false  # the idle frames breathe on their own
-	var animator: FrameAnimator = FrameAnimator.new()
-	animator.sprite = sprite
-	animator.row_offset = sheet_row * FrameAnimator.HERO_FRAMES
-	animator.first = FrameAnimator.IDLE_FIRST
-	animator.count = FrameAnimator.IDLE_COUNT
-	animator.fps = 1.6
-	add_child(animator)
+	sprite.flip_h = false  # they face the camera until someone talks to them
+	_animator = FrameAnimator.new()
+	_animator.sprite = sprite
+	_animator.row_offset = sheet_row * FrameAnimator.HERO_FRAMES
+	add_child(_animator)
+	_animator.play_idle()
 
 
 func _process(delta: float) -> void:
@@ -61,7 +60,9 @@ func _process(delta: float) -> void:
 
 
 func _on_interacted(player: Node2D) -> void:
-	if player != null:
+	if player != null and _animator != null:
+		_animator.face(player.global_position - global_position)
+	elif player != null:
 		sprite.flip_h = player.global_position.x < global_position.x
 	if interacted.get_connections().is_empty():
 		var quest: QuestData = current_quest()

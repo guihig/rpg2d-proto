@@ -5,25 +5,29 @@ extends Node
 ## Times count game time (delta), so it pauses with the game.
 
 const HEROES_PATH: String = "res://assets/sprites/characters.png"
-## Hero/townsfolk sheet layout (tools/content/art_puppets.gd): native pixel
-## frames (PuppetRenderer.W×H, about 18 px tall), shown at HERO_SCALE.
-const HERO_FRAMES: int = 8
-const HERO_SIZE: Vector2i = Vector2i(PuppetRenderer.W, PuppetRenderer.H)
+## Hero/townsfolk sheet layout: HeroSheet frames, one row per character, a
+## front, back and side block of HeroMotion.FRAMES columns each.
+const HERO_FRAMES: int = HeroSheet.FRAMES
+const HERO_SIZE: Vector2i = Vector2i(HeroSheet.W, HeroSheet.H)
 const HERO_SCALE: float = 1.0
 ## Row of the frame the feet stand on.
-const HERO_FOOT: int = PuppetRenderer.FOOT
-const IDLE_FIRST: int = 0
-const IDLE_COUNT: int = 2
-const WALK_FIRST: int = 2
-const WALK_COUNT: int = 4
-const ATTACK_FIRST: int = 6
-const ATTACK_COUNT: int = 2
+const HERO_FOOT: int = HeroSheet.FOOT
+const IDLE_FPS: float = 5.0
+const WALK_FPS: float = 14.0
+## A blink replaces the first idle frame once in this many breaths.
+const BLINK_EVERY: int = 3
+## How much longer one axis must be before a character turns to it, so
+## diagonal walking doesn't flicker between two views.
+const TURN_BIAS: float = 1.2
 
 @export var sprite: Sprite2D
 @export var first: int = 0
 @export var count: int = 1
 @export var fps: float = 4.0
 @export var row_offset: int = 0
+
+## Which way a hero looks (HeroPieces.FRONT, BACK or SIDE).
+var view: int = HeroPieces.FRONT
 
 var _time: float = 0.0
 ## While > 0, a one-shot (the attack) plays and idle/walk requests wait.
@@ -73,18 +77,47 @@ func play(new_first: int, new_count: int, new_fps: float) -> void:
 
 func play_idle() -> void:
 	if _hold <= 0.0:
-		play(IDLE_FIRST, IDLE_COUNT, 2.0)
+		play(HeroMotion.IDLE_FIRST, HeroMotion.IDLE_COUNT, IDLE_FPS)
 
 
-func play_walk() -> void:
+## `pace` 1 is a normal walk; slower or faster feet follow the real speed.
+func play_walk(pace: float = 1.0) -> void:
 	if _hold <= 0.0:
-		play(WALK_FIRST, WALK_COUNT, 9.0)
+		play(HeroMotion.WALK_FIRST, HeroMotion.WALK_COUNT, WALK_FPS * pace)
 
 
-## Wind-up then strike, once, over `duration` seconds (then idle/walk resume).
+## Wind-up, strike and settle, once, over `duration` seconds (then idle/walk
+## resume).
 func play_attack(duration: float) -> void:
-	first = -1  # force a restart even if an attack is already showing
-	play(ATTACK_FIRST, ATTACK_COUNT, ATTACK_COUNT / maxf(duration, 0.05))
+	_play_once(HeroMotion.ATTACK_FIRST, HeroMotion.ATTACK_COUNT, duration)
+
+
+func play_roll(duration: float) -> void:
+	_play_once(HeroMotion.ROLL_FIRST, HeroMotion.ROLL_COUNT, duration)
+
+
+func play_hurt(duration: float) -> void:
+	_play_once(HeroMotion.HURT, 1, duration)
+
+
+## Turns a hero toward `direction`: the front view walking down, the back view
+## walking up, the side view (mirrored for left) otherwise.
+func face(direction: Vector2) -> void:
+	if direction == Vector2.ZERO:
+		return
+	var size: Vector2 = direction.abs()
+	if size.x > size.y * TURN_BIAS or (view == HeroPieces.SIDE and size.y <= size.x * TURN_BIAS):
+		view = HeroPieces.SIDE
+	else:
+		view = HeroPieces.FRONT if direction.y > 0.0 else HeroPieces.BACK
+	if sprite != null:
+		sprite.flip_h = view == HeroPieces.SIDE and direction.x < 0.0
+	_apply()
+
+
+func _play_once(new_first: int, new_count: int, duration: float) -> void:
+	first = -1  # restart even if the same one is already showing
+	play(new_first, new_count, new_count / maxf(duration, 0.05))
 	_hold = duration
 
 
@@ -93,13 +126,18 @@ func _process(delta: float) -> void:
 	if _hold > 0.0:
 		_hold -= delta
 		if _hold <= 0.0:
-			_time = minf(_time, (count - 0.01) / fps)  # stay on the strike frame
+			_time = minf(_time, (count - 0.01) / fps)  # stay on the last frame
 	_apply()
 
 
 func _apply() -> void:
 	if sprite == null or count <= 0:
 		return
-	var index: int = row_offset + first + int(_time * fps) % count
-	if index < sprite.hframes * sprite.vframes:
-		sprite.frame = index
+	var step: int = int(_time * fps)
+	var frame: int = first + step % count
+	if sprite.hframes == HERO_FRAMES:
+		if first == HeroMotion.IDLE_FIRST and step % (count * BLINK_EVERY) == count:
+			frame = HeroMotion.BLINK
+		frame += view * HeroMotion.FRAMES
+	if row_offset + frame < sprite.hframes * sprite.vframes:
+		sprite.frame = row_offset + frame

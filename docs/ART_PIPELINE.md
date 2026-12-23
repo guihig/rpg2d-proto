@@ -25,30 +25,23 @@ Soul** (colorful chibi heroes with bold class silhouettes).
 - **Ground:** warm earth floors; rock, cobblestones and grass/moss are *blended terrains*
   (below) with organic edges, never hard tile seams. Town walls (slate tops, brick fronts) stay
   architectural and square. Keep floors quiet so actors and bullets stand out.
-- **Characters (v3, "puppets"):** inspired in feel by Archvale and Zelda: Echoes of Wisdom
-  (never their content): cute chibi with a big round head, big eyes, stubby limbs, soft
-  toy-like shading and a thick dark outline. Built from shapes (balls, limbs, cones, decals)
-  in `src/entities/appearance/`: `PuppetParts` makes the body from an `Appearance` (skin,
-  hair style/color, eyes, face) and `GearLooks` adds one look per worn armor piece (helms
-  and hoods hide the hair; sleeves, legs and boots restyle the limbs). `PuppetRenderer`
-  draws them **at runtime** (cached). Parts are designed in a 32×48 space and drawn
-  **natively** at scale 0.42 into 20×24 frames (about 18 px tall, feet on row 22), at the
-  same pixel size as the tiles: plain pixel art in the spirit of Archvale / Vagante (user
-  feedback 2026-12-21: the 2× detail heroes were too big and too smooth). 3 flat tones per
-  ramp (no blending), a 1 px dark outline, no inner contours (props keep them). Eyes have
-  a minimum size so faces survive. Sheets face **right** (the game flips them to face
-  left), and characters are lit from their front (`HERO_LIGHT`, top-right) so the face is
-  lit and the back of the head shaded; props and icons keep the top-left light. **Chibi
-  legs:** `PuppetRenderer.chibi` drops the hips `LEG_CUT` (3 design px) toward the feet
-  and everything above with them (feet stay on the ground row); icons are unaffected.
-  The strike frame thrusts the front arm forward; nothing swings out behind.
-  **3/4 turn:** the face looks right (both eyes on the right half, the near left eye
-  wider) and the body turns with it: the facing-side arm (`arm_f`, the weapon arm) is
-  the far one, drawn behind the body (`L_ARM_F` < `L_BODY`), the left arm in front.
-- **Animation:** heroes and townsfolk get 2 idle + 4 walk + 2 attack frames: poses in
-  `PuppetRenderer.POSES` move and swing tagged parts (head, body, arms, legs). Enemies
+- **Characters (v4, hand-drawn pieces):** small chibi heroes in the spirit of Archvale
+  (never its content): a big round head, two-pixel eyes, a tiny body, flat tones and a 1 px
+  outline in a dark shade of each color. About 18 px tall in 24×24 frames, feet on row 22.
+  `HeroSheet` (`src/entities/appearance/`) puts them together **at runtime** (cached, ~12 ms
+  a sheet) from the pixel maps in `assets/_source/heroes/*.txt` (`HeroPieces`): one piece per
+  view for heads, hair, faces, helms, torsos, shoulders and cloaks. Arms, legs and boots are
+  short strokes colored by the look (`GearLooks` sleeve / legs / boots).
+- **Three real views, always:** *front* (walking down, both eyes), *back* (walking up, no
+  face) and *side* (walking right, one eye near the leading edge; mirrored for left). Up to
+  v3 there was one 3/4 drawing for every direction, so walking up or down looked back to
+  front; no pose or light tweak can fix that. A new piece needs all three views.
+- **Animation:** 25 frames per view, posed in `HeroMotion`: idle 6 + a blink, walk 8, attack 5
+  (wind-up, strike held, settle), hurt 1, roll 4. The head and loose cloth follow the body a
+  frame late. `FrameAnimator` plays them; `face(direction)` picks the view (diagonals keep
+  the current one) and the walk speed follows the real speed. Enemies
   have 2 frames (row 16), doors 4 opening frames, the waystone a 4-frame glow, wall torches a
-  4-frame flicker (an animated tile). `FrameAnimator` plays sprite frames.
+  4-frame flicker (an animated tile).
 - **Enemies:** cool and violet tones so they read as hostile against the warm floor; glowing
   eyes in red/violet.
 - **Bosses** are drawn at native size (Warden 32×32) and shown at scale 1.
@@ -158,19 +151,21 @@ The world map picture `assets/sprites/world_map.png` (1 px per map cell) is gene
 Free for new art: the old hero slots in rows 7–9 and 11 (cols 0–4), (14..15, 8) and
 columns 12–15 of rows 9–11 (rows 20+ now hold armor icons).
 
-Armor icons: rows 20+ (16 per row, in `GearLooks` order), drawn from each look by
-`PuppetRenderer.icon` via `tools/content/art_puppets.gd`. Add a look in `GearLooks` plus an
-item in `tools/content/armor_content.gd`, then rebuild art and content.
-Note: `palette.gpl` is read at runtime by `PuppetRenderer`; an export build must include
-it (add `*.gpl` to the export filter).
+Armor icons: rows 20+ (16 per row, in `GearLooks` order), drawn from the look's icon shapes
+by `PuppetRenderer.icon` via `tools/content/art_puppets.gd`. New armor: a look in `GearLooks`
+(icon shapes, sleeve/legs/boots colors), its front, back and side pieces in
+`assets/_source/heroes/gear.txt`, and an item in `tools/content/armor_content.gd`; then
+rebuild art and content.
+Note: `palette.gpl` and `assets/_source/heroes/*.txt` are read at runtime; an export build
+must include them (add `*.gpl` and `assets/_source/heroes/*.txt` to the export filter).
 
-`characters.png` rows (prebaked portraits, `art_puppets.gd` BAKED; players are rendered live) (8 frames of 20×24 each: idle 0–1, walk 2–5, attack 6–7): warrior 0, ranger 1, mage 2,
+`characters.png` rows (prebaked portraits, `art_puppets.gd` BAKED; players are rendered live) (75 frames of 24×24 each: front, back, side blocks of idle 0–5, blink 6, walk 7–14, attack 15–19, hurt 20, roll 21–24): warrior 0, ranger 1, mage 2,
 rogue 3, summoner 4, druid 5, merchant 6, smith 7, elder 8, scout 9, bogwarden 10, ashkeeper 11, herbalist 12. Classes point at their row with
 `ClassData.sheet_row`, NPCs with `Npc.sheet_row`.
 
 ## Still to do
-- Attack frames for heroes (the weapon swing is still a rotating icon), facing up/down
-  frames, enemy attack poses, an animated boss.
+- Enemy views and more enemy frames (they still have 2), enemy attack poses, an animated
+  boss. The hero's weapon is still a rotating item icon.
 - Pixel font (the HUD still uses Godot's default font), particles.
 
 ## Juice checklist

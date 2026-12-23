@@ -145,7 +145,7 @@ func test_equipping_armor_changes_the_player_look() -> void:
 	character.unequip(EquipmentData.Slot.HEAD)
 	await wait_process_frames(1)
 	assert_ne(player.sprite.texture, before, "no helm, new look")
-	assert_eq(player.sprite.hframes, PuppetRenderer.FRAMES)
+	assert_eq(player.sprite.hframes, HeroSheet.FRAMES)
 
 
 func test_inventory_shows_armor_slots() -> void:

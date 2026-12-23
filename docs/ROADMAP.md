@@ -68,6 +68,8 @@ Follow-ups noticed during M2 (not blocking):
 - [x] Cave lighting: dark dungeons (`CaveLighting`), flickering torch lights, a player lantern, glowing wisps and waystones; bullets, text, prompts, loot and boss telegraphs stay unshaded; rock occludes light (hard shadows), so light no longer leaks through walls; the boss arena is much darker and the Warden glows violet. Fixed: the town wall's banner tiles had no collision, and gate doors drew over a player standing at the wall
 - [x] Character art v3: shape-built chibi "puppets" (idle/walk/attack); first at 2× detail,
   then (user feedback) native pixel art ~18 px tall with flat tones, Archvale/Vagante-like
+- [x] Character art v4: hand-drawn pieces with front, back and side views; smoother idle,
+  walk, attack, hurt and roll
 - [x] Paperdoll looks: the player's look = body (chosen in a character creator after the class
   card: skin, hairstyle, hair color, eyes, face; saved) + the armor worn. Six armor slots
   (head, shoulders, chest, cloak, legs, feet), 22 armor items with generated icons; each

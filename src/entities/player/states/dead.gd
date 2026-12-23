@@ -12,6 +12,8 @@ func enter(_previous: StringName, _data: Dictionary) -> void:
 	_restarting = false
 	player.movement.set_velocity(Vector2.ZERO)
 	player.weapon_sprite.visible = false
+	if player.animator != null:
+		player.animator.play_hurt(RESTART_DELAY)
 	player.hurtbox.set_deferred(&"monitorable", false)
 	player.sprite.modulate = Color(0.6, 0.6, 0.7)
 	create_tween().tween_property(player.sprite, "rotation", PI / 2.0, 0.25)

@@ -43,7 +43,7 @@ crit_multiplier = 0.0
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_dg1ou"]
 atlas = ExtResource("9_yimvv")
-region = Rect2(0, 24, 20, 24)
+region = Rect2(0, 24, 24, 24)
 
 [resource]
 script = ExtResource("4_u0ij7")

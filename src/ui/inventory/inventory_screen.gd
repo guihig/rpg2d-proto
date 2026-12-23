@@ -299,7 +299,7 @@ func _draw_character(player: Player, at: Vector2) -> void:
 	# The character as they look now (their gear), first idle frame at 2×.
 	var look: Texture2D = player.sprite.texture
 	if look != null:
-		var frame: Vector2 = Vector2(PuppetRenderer.W, PuppetRenderer.H)
+		var frame: Vector2 = Vector2(HeroSheet.W, HeroSheet.H)
 		c.draw_rect(
 			Rect2(at + PREVIEW_OFFSET - Vector2(2, 2), frame * 2.0 + Vector2(4, 4)), UiTheme.PANEL
 		)

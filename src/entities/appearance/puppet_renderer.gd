@@ -1,119 +1,34 @@
 class_name PuppetRenderer
 extends RefCounted
-## Draws a puppet (PuppetParts) into pixels: each pixel gets a 3D normal from
+## Draws shapes (PuppetParts) into pixels: each pixel gets a 3D normal from
 ## its shape, is lit from the top-left, and the light is cut into 3 flat tones
-## of a palette ramp (no blending), with a 1 px dark outline, so characters are
-## plain pixel art (Archvale / Vagante feel). Parts are designed in a 32×48
-## space (DESIGN) and drawn natively at SCALE into W×H frames (~18 px tall).
-## A sheet is one row of FRAMES: 0-1 idle, 2-5 walk, 6-7 attack.
-## Used at runtime (the player's look follows their gear) and by
-## tools/build_art.gd (portraits, townsfolk, armor icons). No autoloads here.
+## of a palette ramp (no blending), with a 1 px dark outline. Used by
+## tools/build_art.gd for props (trees, bushes) and armor item icons, and by
+## everyone for `palette_color`. Characters are drawn by HeroSheet instead.
+## Parts are designed in a 32×48 space (DESIGN). No autoloads here.
 
 const PALETTE_PATH: String = "res://assets/_source/palette.gpl"
 ## The space PuppetParts are designed in.
 const DESIGN: Vector2i = Vector2i(32, 48)
-## A frame: the design drawn at SCALE, moved by SHIFT (feet on row FOOT).
-const W: int = 20
-const H: int = 24
-const SCALE: float = 0.42
-const SHIFT: Vector2 = Vector2(3.3, 3.0)
-const FOOT: int = 22
-const FRAMES: int = 8
 const LIGHT: Vector3 = Vector3(-0.45, -0.65, 0.62)
-## Characters face right in their sheet (flipped to face left), so they are lit
-## from the front: a lit face and a shaded back of the head read as "facing".
-const HERO_LIGHT: Vector3 = Vector3(0.45, -0.65, 0.62)
-## Chibi legs: hips drop this far (design px) toward the feet, and everything
-## above them drops with them, so the feet stay on FOOT.
-const LEG_CUT: float = 3.0
-const FEET_Y: float = 43.5
 const BANDS: int = 3
 const AMBIENT: float = 0.42
-## Inner contour lines between parts: off for characters (they muddy small
-## sprites), on for props (a tree's leaf clumps).
+## Inner contour lines between parts: off for icons, on for props (a tree's
+## leaf clumps).
 const CONTOUR: float = 0.0
 const PROP_CONTOUR: float = 0.5
 const OUTLINE_MIX: float = 0.12
 ## Smallest eye (frame px) so faces survive the small scale.
 const MIN_EYE: Vector2 = Vector2(0.55, 0.95)
-## Rendered sheets kept for reuse (key: look); cleared past this size.
-const CACHE_LIMIT: int = 32
-
-## Per frame: tag -> [offset (px), angle (radians; limbs swing about their
-## first point, positive = toward the back)].
-const POSES: Array[Dictionary] = [
-	{},
-	{
-		"head": [Vector2(0, 1), 0.0],
-		"arm_f": [Vector2(0, 0.5), 0.0],
-		"arm_b": [Vector2(0, 0.5), 0.0]
-	},
-	{
-		"arm_f": [Vector2.ZERO, 0.5],
-		"arm_b": [Vector2.ZERO, -0.5],
-		"leg_f": [Vector2.ZERO, -0.42],
-		"leg_b": [Vector2.ZERO, 0.42],
-	},
-	{
-		"body": [Vector2(0, -1), 0.0],
-		"head": [Vector2(0, -1), 0.0],
-		"arm_f": [Vector2(0, -1), 0.0],
-		"arm_b": [Vector2(0, -1), 0.0],
-		"leg_b": [Vector2(0, -2), 0.0],
-	},
-	{
-		"arm_f": [Vector2.ZERO, -0.5],
-		"arm_b": [Vector2.ZERO, 0.5],
-		"leg_f": [Vector2.ZERO, 0.42],
-		"leg_b": [Vector2.ZERO, -0.42],
-	},
-	{
-		"body": [Vector2(0, -1), 0.0],
-		"head": [Vector2(0, -1), 0.0],
-		"arm_f": [Vector2(0, -1), 0.0],
-		"arm_b": [Vector2(0, -1), 0.0],
-		"leg_f": [Vector2(0, -2), 0.0],
-	},
-	{
-		"body": [Vector2(-0.5, 0), 0.0],
-		"head": [Vector2(-1, 0), 0.0],
-		"arm_f": [Vector2(-0.5, 0), 0.7],
-		"arm_b": [Vector2(-0.5, 0), -0.2],
-		"leg_b": [Vector2.ZERO, 0.2],
-	},
-	{
-		"body": [Vector2(1, 0), 0.0],
-		"head": [Vector2(1.5, 0.5), 0.0],
-		"arm_f": [Vector2(2, -0.5), -1.15],
-		"arm_b": [Vector2(1, 0), -0.25],
-		"leg_f": [Vector2(1, 0), -0.35],
-		"leg_b": [Vector2.ZERO, 0.3],
-	},
-]
-
 static var _palette: Dictionary[String, Color] = {}
-static var _cache: Dictionary[String, ImageTexture] = {}
 
 var _light: Vector3 = LIGHT.normalized()
 var _contour: float = CONTOUR
 var _half: Vector3 = (LIGHT.normalized() + Vector3(0, 0, 1)).normalized()
-var _size: Vector2i = Vector2i(W, H)
+var _size: Vector2i = DESIGN
 var _color: PackedColorArray = PackedColorArray()
 var _normal: PackedVector3Array = PackedVector3Array()
 var _id: PackedInt32Array = PackedInt32Array()
-
-
-## The animated sheet (FRAMES × W×H) for `body` wearing `looks`, cached.
-static func texture_for(body: Appearance, looks: Array[StringName]) -> ImageTexture:
-	var key: String = body.key() + "|" + ",".join(looks)
-	if _cache.has(key):
-		return _cache[key]
-	if _cache.size() >= CACHE_LIMIT:
-		_cache.clear()
-	var sheet: Image = PuppetRenderer.new().sheet(PuppetParts.assemble(body, looks))
-	var texture: ImageTexture = ImageTexture.create_from_image(sheet)
-	_cache[key] = texture
-	return texture
 
 
 static func palette_color(key: String) -> Color:
@@ -151,60 +66,11 @@ static func outline(image: Image, rect: Rect2i) -> void:
 					break
 
 
-## All FRAMES poses side by side.
-func sheet(parts: Array[Dictionary]) -> Image:
-	var out: Image = Image.create_empty(W * FRAMES, H, false, Image.FORMAT_RGBA8)
-	for frame: int in FRAMES:
-		out.blit_rect(render(parts, POSES[frame]), Rect2i(0, 0, W, H), Vector2i(frame * W, 0))
-	return out
-
-
-## One pose as a W×H frame with a 1 px outline. Pose offsets count in frame
-## pixels (a 1 px bob stays 1 px at any SCALE).
-## Characters get chibi legs and the HERO_LIGHT.
-func render(parts: Array[Dictionary], pose: Dictionary) -> Image:
-	var moved: Dictionary = {}
-	for tag: String in pose:
-		moved[tag] = [(pose[tag][0] as Vector2) / SCALE, pose[tag][1]]
-	_set_light(HERO_LIGHT)
-	var image: Image = _draw(chibi(parts), moved, SCALE, Vector2i(W, H), 1, &"", SHIFT)
-	_set_light(LIGHT)
-	return image
-
-
-## `parts` with short legs: leg tops (hips) drop by LEG_CUT and every other
-## part drops with them (never below the feet). Returns copies.
-static func chibi(parts: Array[Dictionary]) -> Array[Dictionary]:
-	var out: Array[Dictionary] = []
-	for part: Dictionary in parts:
-		var copy: Dictionary = part.duplicate()
-		if String(part.get("tag", "")).begins_with("leg"):
-			copy.a = (part.a as Vector2) + Vector2(0, LEG_CUT)
-		else:
-			for key: String in ["c", "a", "b", "top", "bottom"]:
-				if copy.has(key):
-					copy[key] = _dropped(copy[key])
-			if copy.has("rect"):
-				var rect: Rect2 = copy.rect
-				copy.rect = Rect2(_dropped(rect.position), rect.size)
-		out.append(copy)
-	return out
-
-
-static func _dropped(point: Vector2) -> Vector2:
-	return Vector2(point.x, minf(point.y + LEG_CUT, maxf(point.y, FEET_Y)))
-
-
-func _set_light(light: Vector3) -> void:
-	_light = light.normalized()
-	_half = (_light + Vector3(0, 0, 1)).normalized()
-
-
 ## Still shapes (a tree, a bush) drawn with the same shading on a `size`
 ## canvas, with `passes` px of outline. Used by the art builder for props.
 func prop(parts: Array[Dictionary], size: Vector2i, passes: int = 1) -> Image:
 	_contour = PROP_CONTOUR
-	var image: Image = _draw(parts, {}, 1.0, size, passes)
+	var image: Image = _draw(parts, 1.0, size, passes)
 	_contour = CONTOUR
 	return image
 
@@ -217,13 +83,13 @@ func icon(id: StringName) -> Image:
 	if GearLooks.find(id).get("icon_alone", false):
 		parts = parts.filter(func(part: Dictionary) -> bool: return part.get("look", &"") == id)
 	var out: Image = Image.create_empty(16, 16, false, Image.FORMAT_RGBA8)
-	var full: Image = _draw(parts, {}, 1.0, DESIGN, 0, id)
+	var full: Image = _draw(parts, 1.0, DESIGN, 0, id)
 	var used: Rect2i = full.get_used_rect()
 	if used.size == Vector2i.ZERO:
 		return out
 	var scale: float = minf(1.0, 14.0 / maxf(used.size.x, used.size.y))
 	var size: Vector2i = Vector2i(ceili(DESIGN.x * scale), ceili(DESIGN.y * scale))
-	var drawn: Image = _draw(parts, {}, scale, size, 1, id)
+	var drawn: Image = _draw(parts, scale, size, 1, id)
 	used = drawn.get_used_rect()
 	var crop: Vector2i = used.size.min(Vector2i(16, 16))
 	out.blit_rect(drawn, Rect2i(used.position, crop), (Vector2i(16, 16) - crop) / 2)
@@ -232,13 +98,7 @@ func icon(id: StringName) -> Image:
 
 ## Draws `parts`; with `only` set, keeps just the pixels of that look's parts.
 func _draw(
-	parts: Array[Dictionary],
-	pose: Dictionary,
-	scale: float,
-	size: Vector2i,
-	passes: int,
-	only: StringName = &"",
-	shift: Vector2 = Vector2.ZERO
+	parts: Array[Dictionary], scale: float, size: Vector2i, passes: int, only: StringName = &""
 ) -> Image:
 	_size = size
 	var count: int = size.x * size.y
@@ -252,7 +112,7 @@ func _draw(
 	_id.fill(-1)
 	var names: Dictionary[String, int] = {}
 	for index: int in parts.size():
-		var part: Dictionary = _scaled(_posed(parts[index], pose), scale, shift)
+		var part: Dictionary = _scaled(parts[index], scale)
 		_paint(part, index, names)
 		var part_name: String = part.get("name", "")
 		if part_name != "":
@@ -274,31 +134,13 @@ func _draw(
 	return image
 
 
-## A copy of `part` moved/rotated by the pose of its tag.
-func _posed(part: Dictionary, pose: Dictionary) -> Dictionary:
-	var entry: Array = pose.get(part.get("tag", ""), [])
-	if entry.is_empty():
-		return part
-	var offset: Vector2 = entry[0]
-	var out: Dictionary = part.duplicate()
-	for key: String in ["c", "a", "top", "bottom"]:
-		if out.has(key):
-			out[key] = (out[key] as Vector2) + offset
-	if out.has("rect"):
-		out.rect = Rect2((out.rect as Rect2).position + offset, (out.rect as Rect2).size)
-	if out.has("b"):
-		var a: Vector2 = part.a
-		out.b = a + ((part.b as Vector2) - a).rotated(entry[1]) + offset
-	return out
-
-
-func _scaled(part: Dictionary, scale: float, shift: Vector2 = Vector2.ZERO) -> Dictionary:
-	if is_equal_approx(scale, 1.0) and shift == Vector2.ZERO:
+func _scaled(part: Dictionary, scale: float) -> Dictionary:
+	if is_equal_approx(scale, 1.0):
 		return part
 	var out: Dictionary = part.duplicate()
 	for key: String in ["c", "a", "b", "top", "bottom"]:
 		if out.has(key):
-			out[key] = (out[key] as Vector2) * scale + shift
+			out[key] = (out[key] as Vector2) * scale
 	if out.has("r"):
 		out.r = (out.r as Vector2) * scale
 		if out.shape == "eye":
@@ -307,9 +149,7 @@ func _scaled(part: Dictionary, scale: float, shift: Vector2 = Vector2.ZERO) -> D
 		if out.has(key):
 			out[key] = float(out[key]) * scale
 	if out.has("rect"):
-		out.rect = Rect2(
-			(out.rect as Rect2).position * scale + shift, (out.rect as Rect2).size * scale
-		)
+		out.rect = Rect2((out.rect as Rect2).position * scale, (out.rect as Rect2).size * scale)
 	return out
 
 

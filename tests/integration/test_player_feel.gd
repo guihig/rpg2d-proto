@@ -19,7 +19,7 @@ func before_each() -> void:
 
 
 func after_each() -> void:
-	for action: StringName in [&"move_right", &"move_left", &"attack"]:
+	for action: StringName in [&"move_right", &"move_left", &"move_up", &"move_down", &"attack"]:
 		Input.action_release(action)
 
 
@@ -66,3 +66,26 @@ func test_attack_pressed_mid_swing_is_queued() -> void:
 	await wait_seconds(0.4)
 	var state: StringName = player.state_machine.current.name
 	assert_true(state == &"Attack" or state == &"Charge", "follow-up attack started: %s" % state)
+
+
+func test_hero_looks_where_they_walk() -> void:
+	var expected: Dictionary = {
+		&"move_down": [HeroPieces.FRONT, false],
+		&"move_up": [HeroPieces.BACK, false],
+		&"move_right": [HeroPieces.SIDE, false],
+		&"move_left": [HeroPieces.SIDE, true],
+	}
+	for action: StringName in expected:
+		Input.action_press(action)
+		await wait_seconds(0.2)
+		var view: int = expected[action][0]
+		var frame: int = player.sprite.frame - view * HeroMotion.FRAMES
+		assert_between(
+			frame,
+			HeroMotion.WALK_FIRST,
+			HeroMotion.WALK_FIRST + HeroMotion.WALK_COUNT - 1,
+			"%s shows a walk frame of its own view" % action
+		)
+		assert_eq(player.sprite.flip_h, expected[action][1], "%s mirrored" % action)
+		Input.action_release(action)
+		await wait_physics_frames(3)

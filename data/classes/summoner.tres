@@ -49,7 +49,7 @@ region = Rect2(128, 256, 32, 16)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_31ywm"]
 atlas = ExtResource("10_3axqk")
-region = Rect2(0, 96, 20, 24)
+region = Rect2(0, 96, 24, 24)
 
 [resource]
 script = ExtResource("5_2h3fq")
