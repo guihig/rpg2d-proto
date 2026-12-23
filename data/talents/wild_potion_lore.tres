@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="TalentData" format=3]
+
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="1_vtx6v"]
+[ext_resource type="Script" path="res://src/progression/talents/talent_data.gd" id="2_uwlah"]
+
+[resource]
+script = ExtResource("2_uwlah")
+id = &"wild_potion_lore"
+display_name = "Potion Lore"
+description = "Potions heal 40% more."
+kind = 1
+glyph = &"drop"
+finished = false

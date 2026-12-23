@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="TalentData" format=3]
+
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="1_0nurq"]
+[ext_resource type="Script" path="res://src/progression/talents/talent_data.gd" id="2_dhek7"]
+
+[resource]
+script = ExtResource("2_dhek7")
+id = &"rogue_red_focus"
+display_name = "Red Focus"
+description = "Killer Instinct lasts 3 s longer."
+kind = 2
+glyph = &""
+level_required = 5
+skill_id = &"killer_instinct"
+skill_changes = Dictionary[StringName, Vector2]({
+&"duration": Vector2(3, 0)
+})

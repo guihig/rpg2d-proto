@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="TalentData" format=3]
+
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="1_hiqjx"]
+[ext_resource type="Script" path="res://src/progression/talents/talent_data.gd" id="2_d8buu"]
+
+[resource]
+script = ExtResource("2_d8buu")
+id = &"hunt_walking_fire"
+display_name = "Walking Fire"
+description = "No slowdown while attacking or charging."
+kind = 1
+glyph = &"boot"
+finished = false

@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="TalentData" format=3]
+
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="1_x3sxc"]
+[ext_resource type="Script" path="res://src/progression/talents/talent_data.gd" id="2_xbolw"]
+
+[resource]
+script = ExtResource("2_xbolw")
+id = &"small_spirits"
+display_name = "Spirits deal +3% damage"
+description = "Spirits deal +3% damage"
+glyph = &"ghost"
+specials = Dictionary[StringName, float]({
+&"minion_power": 0.03
+})

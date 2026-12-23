@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="TalentData" format=3]
+
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="1_i7gio"]
+[ext_resource type="Script" path="res://src/progression/talents/talent_data.gd" id="2_3sb3p"]
+
+[resource]
+script = ExtResource("2_3sb3p")
+id = &"hunt_never_still"
+display_name = "Never Still"
+description = "+25% power while moving, but -25% while standing."
+kind = 3
+glyph = &"boot"
+finished = false

@@ -8,6 +8,8 @@ script = ExtResource("2_y7gq7")
 id = &"warrior_unstoppable"
 display_name = "Unstoppable"
 description = "Dodge cooldown -50%."
-level_required = 7
-special = &"dodge_cooldown"
-special_value = -0.5
+kind = 2
+glyph = &"boot"
+specials = Dictionary[StringName, float]({
+&"dodge_cooldown": -0.5
+})

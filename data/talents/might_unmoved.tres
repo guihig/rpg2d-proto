@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="TalentData" format=3]
+
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="1_owcth"]
+[ext_resource type="Script" path="res://src/progression/talents/talent_data.gd" id="2_yahuv"]
+
+[resource]
+script = ExtResource("2_yahuv")
+id = &"might_unmoved"
+display_name = "Unmoved"
+description = "Take 30% less damage, but dodging is twice as slow to recharge."
+kind = 3
+glyph = &"shield"
+specials = Dictionary[StringName, float]({
+&"damage_taken": -0.3,
+&"dodge_cooldown": 1.0
+})

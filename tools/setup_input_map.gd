@@ -46,9 +46,9 @@ const ACTIONS: Dictionary = {
 	"echo": [["key", KEY_R], ["joy", JOY_BUTTON_RIGHT_SHOULDER]],
 	"talents": [["key", KEY_T], ["joy", JOY_BUTTON_LEFT_STICK]],
 	"world_map": [["key", KEY_M], ["joy", JOY_BUTTON_RIGHT_STICK]],
-	"skill_1": [["key", KEY_1]],
+	"skill_1": [["key", KEY_1], ["axis", JOY_AXIS_TRIGGER_LEFT, 1.0]],
 	"skill_2": [["key", KEY_2], ["joy", JOY_BUTTON_LEFT_SHOULDER]],
-	"skill_3": [["key", KEY_3]],
+	"skill_3": [["key", KEY_3], ["axis", JOY_AXIS_TRIGGER_RIGHT, 1.0]],
 	"pause": [["key", KEY_ESCAPE], ["joy", JOY_BUTTON_START]],
 }
 

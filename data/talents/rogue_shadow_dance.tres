@@ -7,7 +7,9 @@
 script = ExtResource("2_xfrc4")
 id = &"rogue_shadow_dance"
 display_name = "Shadow Dance"
-description = "Stay untouchable 0.4s longer after a shadowstep."
-level_required = 4
-special = &"dash_guard"
-special_value = 0.4
+description = "Untouchable 0.4 s longer after a shadowstep."
+kind = 2
+glyph = &"ghost"
+specials = Dictionary[StringName, float]({
+&"dash_guard": 0.4
+})

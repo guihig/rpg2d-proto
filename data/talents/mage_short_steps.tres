@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="TalentData" format=3]
+
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="1_f6uql"]
+[ext_resource type="Script" path="res://src/progression/talents/talent_data.gd" id="2_8q3lb"]
+
+[resource]
+script = ExtResource("2_8q3lb")
+id = &"mage_short_steps"
+display_name = "Short Steps"
+description = "Blink cooldown -20%."
+kind = 2
+glyph = &""
+level_required = 3
+skill_id = &"blink"
+skill_changes = Dictionary[StringName, Vector2]({
+&"cooldown": Vector2(0, -0.2)
+})

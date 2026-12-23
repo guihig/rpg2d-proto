@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="TalentData" format=3]
+
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="1_1lw4n"]
+[ext_resource type="Script" path="res://src/progression/talents/talent_data.gd" id="2_nfmvy"]
+
+[resource]
+script = ExtResource("2_nfmvy")
+id = &"arcane_borrowed_hours"
+display_name = "Borrowed Hours"
+description = "Skill cooldowns -35%, but every skill costs 4 more MP."
+kind = 3
+glyph = &"bolt"
+specials = Dictionary[StringName, float]({
+&"skill_cooldown": -0.35
+})
+skill_kinds = Array[int]([0, 1, 2, 3, 4, 5])
+skill_changes = Dictionary[StringName, Vector2]({
+&"mana_cost": Vector2(4, 0)
+})

@@ -2,11 +2,13 @@ extends PlayerState
 ## A DASH skill (ClassSkills): rush SkillData.distance px along facing
 ## (backwards if negative) in DURATION, hitting everything on the way with the
 ## spin hitbox at SkillData.power (none if power is 0). Walls stop the rush.
-## data: {"skill": SkillData}
+## data: {"skill": SkillData, "slot": int}
 
 const DURATION: float = 0.22
 
 var _time: float = 0.0
+var _skill: SkillData
+var _slot: int = 0
 var _velocity: Vector2 = Vector2.ZERO
 var _hitting: bool = false
 var _power_before: float = 1.0
@@ -14,6 +16,8 @@ var _power_before: float = 1.0
 
 func enter(_previous: StringName, data: Dictionary) -> void:
 	var skill: SkillData = data.get("skill") as SkillData
+	_skill = skill
+	_slot = data.get("slot", 0)
 	_time = 0.0
 	_velocity = player.facing * (skill.distance / DURATION)
 	_hitting = skill.power > 0.0
@@ -44,4 +48,5 @@ func physics_update(delta: float) -> void:
 	player.movement.set_velocity(_velocity)
 	player.movement.move(player)
 	if _time >= DURATION:
+		player.skills.fire_extra(_slot, _skill)
 		transition_to(&"Move" if player.get_input_vector() != Vector2.ZERO else &"Idle")

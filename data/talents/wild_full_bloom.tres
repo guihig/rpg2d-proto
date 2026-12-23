@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="TalentData" format=3]
+
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="1_omr7w"]
+[ext_resource type="Script" path="res://src/progression/talents/talent_data.gd" id="2_xy3ot"]
+
+[resource]
+script = ExtResource("2_xy3ot")
+id = &"wild_full_bloom"
+display_name = "Full Bloom"
+description = "Burst skills fire 2 more bullets."
+kind = 1
+glyph = &"leaf"
+finished = false

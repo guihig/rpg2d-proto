@@ -6,13 +6,13 @@
 [sub_resource type="Resource" id="Resource_0cw78"]
 script = ExtResource("1_l5838")
 stat = &"move_speed"
-percent = 0.05
+percent = 0.1
 
 [resource]
 script = ExtResource("2_4j3nd")
 id = &"rogue_quickness"
 display_name = "Quickness"
-description = "+5% move speed per rank."
-max_rank = 3
-level_required = 3
+description = "+10% move speed."
+kind = 2
+glyph = &"boot"
 modifiers = Array[ExtResource("1_l5838")]([SubResource("Resource_0cw78")])

@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="TalentData" format=3]
+
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="1_g7maf"]
+[ext_resource type="Script" path="res://src/progression/talents/talent_data.gd" id="2_4hhqk"]
+
+[resource]
+script = ExtResource("2_4hhqk")
+id = &"wild_green_hands"
+display_name = "Green Hands"
+description = "Healing skills restore 30% more."
+kind = 1
+glyph = &"heart"
+finished = false

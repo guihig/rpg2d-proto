@@ -1,15 +1,13 @@
 extends RefCounted
 ## Rogue, Summoner and Druid for tools/build_content.gd: their weapons and
-## class data; also the bags (build_bags). Talents come from talent_content.gd. Calls back into the
+## class data; also the bags (build_bags). Calls back into the
 ## builder for _item/_stats/_pattern/_save/_icon.
 
 var _builder: Object
-var _talents: RefCounted
 
 
-func _init(builder: Object, talents: RefCounted) -> void:
+func _init(builder: Object) -> void:
 	_builder = builder
-	_talents = talents
 
 
 func build_items(affixes: AffixPool, items: Dictionary) -> void:
@@ -191,8 +189,6 @@ func _rogue(items: Dictionary) -> void:
 	rogue.attack_speed = 1.4
 	rogue.allowed_weapon_types = [&"dagger"]
 	rogue.starting_items.append_array([items[&"rusty_dagger"], items[&"health_potion"]])
-	rogue.talent_branch_name = "Assassin"
-	rogue.talents = _talents.rogue_talents()
 	rogue.skills = _builder._skills.for_class(&"rogue")
 	_builder._save(rogue, "res://data/classes/rogue.tres")
 
@@ -243,8 +239,6 @@ func _summoner(items: Dictionary) -> void:
 	summoner.minion_lifetime = 15.0
 	summoner.allowed_weapon_types = [&"rod", &"wand"]
 	summoner.starting_items.append_array([items[&"bone_rod"], items[&"health_potion"]])
-	summoner.talent_branch_name = "Conjurer"
-	summoner.talents = _talents.summoner_talents()
 	summoner.skills = _builder._skills.for_class(&"summoner")
 	_builder._save(summoner, "res://data/classes/summoner.tres")
 
@@ -318,7 +312,5 @@ func _druid(items: Dictionary) -> void:
 	druid.bloom_heal = 5
 	druid.allowed_weapon_types = [&"totem", &"staff"]
 	druid.starting_items.append_array([items[&"sapling_totem"], items[&"health_potion"]])
-	druid.talent_branch_name = "Grove"
-	druid.talents = _talents.druid_talents()
 	druid.skills = _builder._skills.for_class(&"druid")
 	_builder._save(druid, "res://data/classes/druid.tres")

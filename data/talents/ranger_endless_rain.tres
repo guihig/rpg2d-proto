@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="TalentData" format=3]
+
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="1_dv2uv"]
+[ext_resource type="Script" path="res://src/progression/talents/talent_data.gd" id="2_ojg62"]
+
+[resource]
+script = ExtResource("2_ojg62")
+id = &"ranger_endless_rain"
+display_name = "Endless Rain"
+description = "Arrow Storm cooldown -30%, and its arrows pierce 2 more foes."
+kind = 2
+glyph = &""
+level_required = 5
+skill_id = &"arrow_storm"
+skill_changes = Dictionary[StringName, Vector2]({
+&"cooldown": Vector2(0, -0.3),
+&"pattern.pierce": Vector2(2, 0)
+})

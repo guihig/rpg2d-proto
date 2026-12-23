@@ -1,6 +1,12 @@
 extends RefCounted
-## Talent branches and Echoes for tools/build_content.gd (split out to keep
-## that file small). Calls back into the builder for _save/_icon/_pattern.
+## What the talent wheel's talents do, and the Echoes, for
+## tools/build_content.gd. talent_wheel_layout.gd places the talents.
+## Numbers are first drafts: tune them here, then rebuild the content.
+## Calls back into the builder for _save/_icon/_pattern.
+
+const DIR: String = "res://data/talents/"
+## Skills unlock at these levels (keys 1–3), and so do talents about them.
+const SKILL_LEVELS: Array[int] = [1, 3, 5]
 
 var _builder: Object
 
@@ -9,262 +15,655 @@ func _init(builder: Object) -> void:
 	_builder = builder
 
 
-func warrior_talents() -> Array[TalentData]:
-	return [
-		_talent(
-			&"warrior_toughness", "Toughness", "+2 defense per rank.", 3, 2, [_mod(&"defense", 2)]
-		),
-		_talent(
-			&"warrior_heavy_swings",
-			"Heavy Swings",
-			"+8% attack per rank.",
-			3,
-			3,
-			[_mod(&"attack", 0, 0.08)]
-		),
-		_talent(
-			&"warrior_whirlwind",
-			"Whirlwind",
-			"Your charged spin hits everything twice.",
-			1,
-			4,
-			[],
-			&"spin_double",
-			1.0
-		),
-		_talent(
-			&"warrior_second_wind",
-			"Second Wind",
-			"Heal 3% of max HP per rank on every kill.",
-			2,
-			5,
-			[],
-			&"heal_on_kill",
-			0.03
-		),
-		_talent(
-			&"warrior_unstoppable",
-			"Unstoppable",
-			"Dodge cooldown -50%.",
-			1,
-			7,
-			[],
-			&"dodge_cooldown",
-			-0.5
-		),
-	]
+## Small talents of a wedge, in the order the layout cycles through them.
+func small(wedge: StringName) -> Array[TalentData]:
+	var defs: Dictionary = {
+		&"might": ["power", "defense", "max_hp"],
+		&"wild": ["max_hp", "power", "defense"],
+		&"spirit": ["spirits", "max_mp", "power"],
+		&"arcane": ["power", "max_mp", "haste"],
+		&"hunt": ["crit_chance", "move_speed", "power"],
+		&"shadow": ["crit_multiplier", "crit_chance", "move_speed"],
+	}
+	var kinds: Dictionary = {
+		"power": ["+2% power", "sword", {"mods": {&"power": Vector2(0, 0.02)}}],
+		"defense": ["+1 defense", "shield", {"mods": {&"defense": Vector2(1, 0)}}],
+		"max_hp": ["+3 max HP", "heart", {"mods": {&"max_hp": Vector2(3, 0)}}],
+		"max_mp": ["+2 max MP", "drop", {"mods": {&"max_mp": Vector2(2, 0)}}],
+		"crit_chance": ["+1% crit chance", "star", {"mods": {&"crit_chance": Vector2(0.01, 0)}}],
+		"crit_multiplier":
+		["+4% crit damage", "sword", {"mods": {&"crit_multiplier": Vector2(0.04, 0)}}],
+		"move_speed": ["+1% move speed", "boot", {"mods": {&"move_speed": Vector2(0, 0.01)}}],
+		"haste": ["Skill cooldowns -1%", "bolt", {"specials": {&"skill_cooldown": -0.01}}],
+		"spirits": ["Spirits deal +3% damage", "ghost", {"specials": {&"minion_power": 0.03}}],
+	}
+	var result: Array[TalentData] = []
+	for id: String in defs[wedge]:
+		var def: Array = kinds[id]
+		var small_id: StringName = StringName("small_%s" % id)
+		result.append(_talent(small_id, TalentData.Kind.SMALL, [def[0], def[0], def[1], def[2]]))
+	return result
 
 
-func ranger_talents() -> Array[TalentData]:
-	return [
-		_talent(
-			&"ranger_keen_eye",
-			"Keen Eye",
-			"+4% crit chance per rank.",
-			3,
-			2,
-			[_mod(&"crit_chance", 0.04)]
-		),
-		_talent(
-			&"ranger_fleet_foot",
-			"Fleet Foot",
-			"+5% move speed per rank.",
-			3,
-			3,
-			[_mod(&"move_speed", 0, 0.05)]
-		),
-		_talent(
-			&"ranger_split_shot",
-			"Split Shot",
-			"Basic shots fire 2 extra arrows.",
-			1,
-			4,
-			[],
-			&"extra_shots",
-			2.0
-		),
-		_talent(
-			&"ranger_deadly_aim",
-			"Deadly Aim",
-			"+20% crit damage per rank.",
-			2,
-			5,
-			[_mod(&"crit_multiplier", 0.2)]
-		),
-		_talent(
-			&"ranger_volley_master",
-			"Volley Master",
-			"Charged volleys fire 2 extra arrows.",
-			1,
-			7,
-			[],
-			&"extra_charged_shots",
-			2.0
-		),
-	]
+func start(class_id: StringName, class_title: String) -> TalentData:
+	return _talent(
+		StringName("start_%s" % class_id),
+		TalentData.Kind.START,
+		[class_title, "Every %s starts here." % class_title, "star", {}]
+	)
 
 
-func mage_talents() -> Array[TalentData]:
-	return [
-		_talent(
-			&"mage_arcane_mind", "Arcane Mind", "+2 magic per rank.", 3, 2, [_mod(&"magic", 2)]
-		),
-		_talent(
-			&"mage_deep_reserves",
-			"Deep Reserves",
-			"+5 max MP and +25% mana regen per rank.",
-			3,
-			3,
-			[_mod(&"max_mp", 5)],
-			&"mana_regen",
-			0.25
-		),
-		_talent(
-			&"mage_twin_bolts",
-			"Twin Bolts",
-			"Basic bolts fire an extra bolt.",
-			1,
-			4,
-			[],
-			&"extra_shots",
-			1.0
-		),
-		_talent(
-			&"mage_warding",
-			"Warding",
-			"+3 defense and +5 max HP per rank.",
-			2,
-			5,
-			[_mod(&"defense", 3), _mod(&"max_hp", 5)]
-		),
-		_talent(
-			&"mage_echo_attunement",
-			"Echo Attunement",
-			"Echo powers recharge 40% faster and cost 30% less mana.",
-			1,
-			7,
-			[],
-			&"echo_efficiency",
-			0.4
-		),
-	]
+## Seven majors (three inner, four outer) of a wedge, then its two capstones.
+func named(wedge: StringName) -> Array[TalentData]:
+	var result: Array[TalentData] = []
+	var defs: Array = _wedge_defs()[wedge]
+	for i: int in defs.size():
+		var kind: TalentData.Kind = TalentData.Kind.MAJOR if i < 7 else TalentData.Kind.CAPSTONE
+		var id: String = String(defs[i][0]).to_snake_case().replace("'", "")
+		result.append(_talent(StringName("%s_%s" % [wedge, id]), kind, defs[i]))
+	return result
 
 
-func rogue_talents() -> Array[TalentData]:
-	return [
-		_talent(
-			&"rogue_keen_edge",
-			"Keen Edge",
-			"+5% crit chance per rank.",
-			3,
-			2,
-			[_mod(&"crit_chance", 0.05)]
-		),
-		_talent(
-			&"rogue_quickness",
-			"Quickness",
-			"+5% move speed per rank.",
-			3,
-			3,
-			[_mod(&"move_speed", 0, 0.05)]
-		),
-		_talent(
-			&"rogue_shadow_dance",
-			"Shadow Dance",
-			"Stay untouchable 0.4s longer after a shadowstep.",
-			1,
-			4,
-			[],
-			&"dash_guard",
-			0.4
-		),
-		_talent(
-			&"rogue_lethality",
-			"Lethality",
-			"+25% crit damage per rank.",
-			2,
-			5,
-			[_mod(&"crit_multiplier", 0.25)]
-		),
-		_talent(
-			&"rogue_flurry", "Flurry", "Basic stabs are 30% faster.", 1, 7, [], &"attack_speed", 0.3
-		),
-	]
+## A class's ten own talents: five petals of two (inner, outer).
+func class_talents(class_id: StringName) -> Array[TalentData]:
+	var result: Array[TalentData] = []
+	for def: Array in _class_defs()[class_id]:
+		var id: String = String(def[0]).to_snake_case()
+		result.append(
+			_talent(StringName("%s_%s" % [class_id, id]), TalentData.Kind.CLASS, def, class_id)
+		)
+	return result
 
 
-func summoner_talents() -> Array[TalentData]:
-	return [
-		_talent(
-			&"summoner_soul_well", "Soul Well", "+5 max MP per rank.", 3, 2, [_mod(&"max_mp", 5)]
-		),
-		_talent(
-			&"summoner_dark_pact", "Dark Pact", "+2 magic per rank.", 3, 3, [_mod(&"magic", 2)]
-		),
-		_talent(
-			&"summoner_legion",
-			"Legion",
-			"One more spirit at a time.",
-			1,
-			4,
-			[],
-			&"extra_minions",
-			1.0
-		),
-		_talent(
-			&"summoner_lingering",
-			"Lingering Spirits",
-			"Spirits last 50% longer per rank.",
-			2,
-			5,
-			[],
-			&"minion_duration",
-			0.5
-		),
-		_talent(
-			&"summoner_empowered",
-			"Empowered Spirits",
-			"Spirits fire an extra bolt.",
-			1,
-			7,
-			[],
-			&"minion_shots",
-			1.0
-		),
-	]
+## `def`: [name, description, glyph or skill slot (0–2), effects]. Effects:
+## mods/changes/buffs (name -> Vector2(flat, percent)), specials, kinds, extra
+## (a pattern). An empty def[3] on a named talent = not made yet.
+func _talent(
+	id: StringName, kind: TalentData.Kind, def: Array, class_id: StringName = &""
+) -> TalentData:
+	var talent: TalentData = TalentData.new()
+	var effects: Dictionary = def[3]
+	talent.id = id
+	talent.kind = kind
+	talent.display_name = def[0]
+	talent.description = def[1]
+	talent.finished = not effects.is_empty() or kind == TalentData.Kind.START
+	if def[2] is int:
+		var skill: SkillData = _builder._skills.for_class(class_id)[def[2]]
+		talent.skill_id = skill.id
+		talent.glyph = &""
+		talent.level_required = SKILL_LEVELS[def[2]]
+	else:
+		talent.glyph = StringName(def[2])
+	for stat: StringName in effects.get("mods", {}):
+		var change: Vector2 = effects.mods[stat]
+		talent.modifiers.append(StatModifier.create(stat, change.x, change.y))
+	talent.specials.assign(effects.get("specials", {}))
+	talent.skill_kinds.assign(effects.get("kinds", []))
+	talent.skill_changes.assign(effects.get("changes", {}))
+	talent.skill_buffs.assign(effects.get("buffs", {}))
+	if effects.has("extra"):
+		talent.extra_pattern = _builder._pattern(effects.extra)
+	return _builder._save(talent, DIR + "%s.tres" % id)
 
 
-func druid_talents() -> Array[TalentData]:
-	return [
-		_talent(
-			&"druid_bark_skin", "Bark Skin", "+2 defense per rank.", 3, 2, [_mod(&"defense", 2)]
-		),
-		_talent(
-			&"druid_wild_growth", "Wild Growth", "+2 magic per rank.", 3, 3, [_mod(&"magic", 2)]
-		),
-		_talent(
-			&"druid_rejuvenation",
-			"Rejuvenation",
-			"Bloom heals 50% more.",
-			1,
-			4,
-			[],
-			&"bloom_heal",
-			0.5
-		),
-		_talent(
-			&"druid_thornguard", "Thornguard", "+6 max HP per rank.", 2, 5, [_mod(&"max_hp", 6)]
-		),
-		_talent(
-			&"druid_overgrowth",
-			"Overgrowth",
-			"Bloom fires 6 more thorns.",
-			1,
-			7,
-			[],
-			&"extra_charged_shots",
-			6.0
-		),
-	]
+## A ring or fan for `extra`; `power` keeps these below the skill itself.
+func _burst(count: int, spread: float, speed: float, lifetime: float) -> Dictionary:
+	return {
+		"count": count,
+		"spread_degrees": spread,
+		"speed": speed,
+		"damage": 2,
+		"lifetime": lifetime,
+		"power": 0.6,
+		"windup": 0.0,
+	}
+
+
+func _wedge_defs() -> Dictionary:
+	return {
+		&"might":
+		[
+			[
+				"Plated Heart",
+				"+4 defense and +4 max HP.",
+				"shield",
+				{"mods": {&"defense": Vector2(4, 0), &"max_hp": Vector2(4, 0)}}
+			],
+			[
+				"Red Harvest",
+				"Heal 3% of max HP on every kill.",
+				"heart",
+				{"specials": {&"heal_on_kill": 0.03}}
+			],
+			[
+				"Far Rumble",
+				"Burst skills reach 30% farther.",
+				"bolt",
+				{"kinds": [SkillData.Kind.BURST], "changes": {&"pattern.lifetime": Vector2(0, 0.3)}}
+			],
+			[
+				"Running Start",
+				"Dash skills hit 40% harder.",
+				"boot",
+				{"kinds": [SkillData.Kind.DASH], "changes": {&"power": Vector2(0, 0.4)}}
+			],
+			[
+				"Long Shout",
+				"Buff skills last 20% longer.",
+				"star",
+				{"kinds": [SkillData.Kind.BUFF], "changes": {&"duration": Vector2(0, 0.2)}}
+			],
+			[
+				"Bullet Breaker",
+				"Melee swings cut bullets in a 40% wider area.",
+				"sword",
+				{"specials": {&"cut_radius": 0.4}}
+			],
+			[
+				"Heavier Hand",
+				"Charged attacks deal 25% more damage.",
+				"sword",
+				{"specials": {&"charged_power": 0.25}}
+			],
+			[
+				"Iron Vow",
+				"+50% defense, but you can no longer crit.",
+				"shield",
+				{"mods": {&"defense": Vector2(0, 0.5), &"crit_chance": Vector2(0, -10)}}
+			],
+			[
+				"Unmoved",
+				"Take 30% less damage, but dodging is twice as slow to recharge.",
+				"shield",
+				{"specials": {&"damage_taken": -0.3, &"dodge_cooldown": 1.0}}
+			],
+		],
+		&"wild":
+		[
+			["Deep Roots", "+12 max HP.", "heart", {}],
+			["Bristle", "Getting hit fires a ring of 8 thorns (every 2 s).", "leaf", {}],
+			["Green Hands", "Healing skills restore 30% more.", "heart", {}],
+			["Potion Lore", "Potions heal 40% more.", "drop", {}],
+			["Slow Breath", "Regain 1% of max HP per second when unhurt for 4 s.", "leaf", {}],
+			["Weathered", "+6 defense while below half HP.", "shield", {}],
+			["Full Bloom", "Burst skills fire 2 more bullets.", "leaf", {}],
+			[
+				"Evergreen",
+				"Healing past full HP becomes a shield of up to 25% of max HP, but potions heal half as much.",
+				"leaf",
+				{}
+			],
+			["Planted", "+35% power while standing still, but -15% move speed.", "leaf", {}],
+		],
+		&"spirit":
+		[
+			["Second Voice", "Spirits deal 20% more damage.", "ghost", {}],
+			["Echo Friend", "Your Echo recharges 25% faster.", "star", {}],
+			["Quiet Offering", "Kills restore 2 MP.", "drop", {}],
+			["Eager Dead", "Spirits shoot 20% faster.", "ghost", {}],
+			["Soul Lantern", "Buff skills cost no mana.", "drop", {}],
+			["Guardian Shade", "While a spirit is out, take 8% less damage.", "shield", {}],
+			["Long Leash", "Spirits see and shoot 30% farther.", "ghost", {}],
+			[
+				"One Loyal Shade",
+				"Any class: one spirit always fights beside you, but you deal 15% less damage.",
+				"ghost",
+				{}
+			],
+			[
+				"Shared Life",
+				"Spirits heal you for 5% of the damage they deal, but never crit.",
+				"heart",
+				{}
+			],
+		],
+		&"arcane":
+		[
+			["Deep Well", "+10 max MP.", "drop", {"mods": {&"max_mp": Vector2(10, 0)}}],
+			[
+				"Quick Study",
+				"Skill cooldowns -8%.",
+				"bolt",
+				{"specials": {&"skill_cooldown": -0.08}}
+			],
+			["Clear Mind", "+40% mana regen.", "drop", {"specials": {&"mana_regen": 0.4}}],
+			[
+				"Afterwave",
+				"Burst skills fire one more wave at half damage.",
+				"bolt",
+				{"kinds": [SkillData.Kind.BURST], "changes": {&"after_power": Vector2(0.5, 0)}}
+			],
+			[
+				"Slipstream",
+				"Blinks and dashes go 25% farther.",
+				"boot",
+				{
+					"kinds": [SkillData.Kind.DASH, SkillData.Kind.BLINK],
+					"changes": {&"distance": Vector2(0, 0.25)}
+				}
+			],
+			[
+				"Overcharge",
+				"Charged attacks charge 20% faster.",
+				"star",
+				{"specials": {&"charge_time": -0.2}}
+			],
+			[
+				"Bright Edge",
+				"+15% power while above 80% mana.",
+				"star",
+				{"specials": {&"high_mana_power": 0.15}}
+			],
+			[
+				"Borrowed Hours",
+				"Skill cooldowns -35%, but every skill costs 4 more MP.",
+				"bolt",
+				{
+					"specials": {&"skill_cooldown": -0.35},
+					"kinds":
+					[
+						SkillData.Kind.BURST,
+						SkillData.Kind.DASH,
+						SkillData.Kind.BLINK,
+						SkillData.Kind.BUFF,
+						SkillData.Kind.HEAL,
+						SkillData.Kind.SUMMON
+					],
+					"changes": {&"mana_cost": Vector2(4, 0)}
+				}
+			],
+			[
+				"Single Focus",
+				"Skill 3 recharges twice as fast, but skill 1 is sealed.",
+				"star",
+				{"specials": {&"skill_3_cooldown": -0.5, &"skill_1_sealed": 1.0}}
+			],
+		],
+		&"hunt":
+		[
+			["Long Sight", "Bullets fly 20% farther.", "bolt", {}],
+			["Light Step", "+6% move speed.", "boot", {}],
+			["Sharp Sight", "+6% crit chance.", "star", {}],
+			["Clean Through", "Bullets pierce one more foe.", "bolt", {}],
+			["Open Ground", "+15% damage to foes far from you.", "bolt", {}],
+			["Walking Fire", "No slowdown while attacking or charging.", "boot", {}],
+			["Marked Prey", "+20% damage to bosses and elites.", "sword", {}],
+			["Far Hunter", "+35% damage to distant foes, but -35% to close ones.", "bolt", {}],
+			["Never Still", "+25% power while moving, but -25% while standing.", "boot", {}],
+		],
+		&"shadow":
+		[
+			["Cruel Edge", "+25% crit damage.", "sword", {}],
+			["Slip Step", "Dodge cooldown -25%.", "boot", {}],
+			["First Cut", "+30% damage to foes at full HP.", "sword", {}],
+			["Chain of Knives", "Kills take 0.5 s off every skill cooldown.", "bolt", {}],
+			["Ghost Step", "Untouchable 0.2 s longer after dashes and blinks.", "ghost", {}],
+			["Fast Hands", "Basic attacks are 12% faster.", "sword", {}],
+			["Deep Pockets", "+20% gold from foes.", "star", {}],
+			[
+				"All or Nothing",
+				"Crits deal 60% more damage, but other hits deal 25% less.",
+				"sword",
+				{}
+			],
+			["Paper Thin", "Dodge recharges 80% faster, but max HP is 35% lower.", "ghost", {}],
+		],
+	}
+
+
+func _class_defs() -> Dictionary:
+	return {
+		&"warrior":
+		[
+			["Toughness", "+4 defense.", "shield", {"mods": {&"defense": Vector2(4, 0)}}],
+			[
+				"Unstoppable",
+				"Dodge cooldown -50%.",
+				"boot",
+				{"specials": {&"dodge_cooldown": -0.5}}
+			],
+			["Heavy Swings", "+12% attack.", "sword", {"mods": {&"attack": Vector2(0, 0.12)}}],
+			[
+				"Whirlwind",
+				"Your charged spin hits everything twice.",
+				"sword",
+				{"specials": {&"spin_double": 1.0}}
+			],
+			[
+				"Momentum",
+				"Shield Rush cooldown -20%.",
+				0,
+				{"changes": {&"cooldown": Vector2(0, -0.2)}}
+			],
+			[
+				"Breakthrough",
+				"Shield Rush goes 40% farther and ends in a ring of 8 shards.",
+				0,
+				{"changes": {&"distance": Vector2(0, 0.4)}, "extra": _burst(8, 360.0, 140.0, 0.32)}
+			],
+			[
+				"Stonebreaker",
+				"Quake shards +2 damage.",
+				1,
+				{"changes": {&"pattern.damage": Vector2(2, 0)}}
+			],
+			[
+				"Second Tremor",
+				"Quake bursts twice.",
+				1,
+				{"changes": {&"pattern.waves": Vector2(1, 0)}}
+			],
+			[
+				"Lasting Cry",
+				"Battle Cry lasts 4 s longer.",
+				2,
+				{"changes": {&"duration": Vector2(4, 0)}}
+			],
+			[
+				"Rallying Roar",
+				"Battle Cry also heals 15% of max HP and gives +15% move speed.",
+				2,
+				{
+					"changes": {&"cast_heal": Vector2(0.15, 0)},
+					"buffs": {&"move_speed": Vector2(0, 0.15)}
+				}
+			],
+		],
+		&"druid":
+		[
+			["Thick Hide", "+4 defense.", "shield", {"mods": {&"defense": Vector2(4, 0)}}],
+			["Thornguard", "+12 max HP.", "heart", {"mods": {&"max_hp": Vector2(12, 0)}}],
+			["Wild Growth", "+4 magic.", "star", {"mods": {&"magic": Vector2(4, 0)}}],
+			[
+				"Overgrowth",
+				"Bloom fires 6 more thorns.",
+				"leaf",
+				{"specials": {&"extra_charged_shots": 6.0}}
+			],
+			["Deep Bloom", "Bloom heals 50% more.", "heart", {"specials": {&"bloom_heal": 0.5}}],
+			[
+				"Sheltering Leaves",
+				"Rejuvenate also gives +3 defense for 5 s.",
+				1,
+				{"changes": {&"duration": Vector2(5, 0)}, "buffs": {&"defense": Vector2(3, 0)}}
+			],
+			[
+				"Long Thorns",
+				"Bramble Ring +2 damage.",
+				0,
+				{"changes": {&"pattern.damage": Vector2(2, 0)}}
+			],
+			[
+				"Double Ring",
+				"Bramble Ring fires a second, turned ring.",
+				0,
+				{
+					"changes":
+					{
+						&"pattern.waves": Vector2(1, 0),
+						&"pattern.rotation_per_wave_degrees": Vector2(12.8, 0)
+					}
+				}
+			],
+			[
+				"Old Bark",
+				"Barkskin lasts 4 s longer.",
+				2,
+				{"changes": {&"duration": Vector2(4, 0)}}
+			],
+			[
+				"Living Wall",
+				"Barkskin also fires a ring of 14 thorns.",
+				2,
+				{"extra": _burst(14, 360.0, 90.0, 0.8)}
+			],
+		],
+		&"summoner":
+		[
+			[
+				"Lingering Spirits",
+				"Spirits last 60% longer.",
+				"ghost",
+				{"specials": {&"minion_duration": 0.6}}
+			],
+			["Legion", "Hold one more spirit.", "ghost", {"specials": {&"extra_minions": 1.0}}],
+			["Dark Pact", "+4 magic.", "star", {"mods": {&"magic": Vector2(4, 0)}}],
+			[
+				"Empowered Spirits",
+				"Spirits fire an extra bolt.",
+				"ghost",
+				{"specials": {&"minion_shots": 1.0}}
+			],
+			[
+				"Quick Call",
+				"Call the Pack cooldown -20%.",
+				1,
+				{"changes": {&"cooldown": Vector2(0, -0.2)}}
+			],
+			[
+				"Full Pack",
+				"Call the Pack binds one more spirit, and you can hold one more.",
+				1,
+				{"specials": {&"extra_minions": 1.0}, "changes": {&"amount": Vector2(1, 0)}}
+			],
+			[
+				"Sharp Whispers",
+				"Spirit Lash +2 damage.",
+				0,
+				{"changes": {&"pattern.damage": Vector2(2, 0)}}
+			],
+			[
+				"Wide Lash",
+				"Spirit Lash fires 2 more bolts.",
+				0,
+				{
+					"changes":
+					{&"pattern.count": Vector2(2, 0), &"pattern.spread_degrees": Vector2(20, 0)}
+				}
+			],
+			[
+				"Lasting Ward",
+				"Soul Ward lasts 4 s longer.",
+				2,
+				{"changes": {&"duration": Vector2(4, 0)}}
+			],
+			[
+				"Ward of Names",
+				"Soul Ward also heals 20% of max HP and gives +15% move speed.",
+				2,
+				{
+					"changes": {&"cast_heal": Vector2(0.2, 0)},
+					"buffs": {&"move_speed": Vector2(0, 0.15)}
+				}
+			],
+		],
+		&"mage":
+		[
+			["Arcane Mind", "+4 magic.", "star", {"mods": {&"magic": Vector2(4, 0)}}],
+			[
+				"Twin Bolts",
+				"Basic attacks fire an extra bolt.",
+				"bolt",
+				{"specials": {&"extra_shots": 1.0}}
+			],
+			[
+				"Warding",
+				"+4 defense and +6 max HP.",
+				"shield",
+				{"mods": {&"defense": Vector2(4, 0), &"max_hp": Vector2(6, 0)}}
+			],
+			[
+				"Echo Attunement",
+				"Echo recharges 40% faster and costs 30% less mana.",
+				"star",
+				{"specials": {&"echo_efficiency": 0.4}}
+			],
+			[
+				"Kindling",
+				"Ember Bolt +2 damage.",
+				0,
+				{"changes": {&"pattern.damage": Vector2(2, 0)}}
+			],
+			[
+				"Wide Flame",
+				"Ember Bolt fires 3 bolts in a fan, but its cooldown is 25% longer.",
+				0,
+				{
+					"changes":
+					{
+						&"pattern.count": Vector2(2, 0),
+						&"pattern.spread_degrees": Vector2(24, 0),
+						&"cooldown": Vector2(0, 0.25)
+					}
+				}
+			],
+			[
+				"Short Steps",
+				"Blink cooldown -20%.",
+				1,
+				{"changes": {&"cooldown": Vector2(0, -0.2)}}
+			],
+			[
+				"Rift Burst",
+				"Blink leaves a ring of 10 bolts where you land.",
+				1,
+				{"extra": _burst(10, 360.0, 130.0, 0.45)}
+			],
+			[
+				"Deep Reserves",
+				"+10 max MP and +40% mana regen.",
+				"drop",
+				{"mods": {&"max_mp": Vector2(10, 0)}, "specials": {&"mana_regen": 0.4}}
+			],
+			[
+				"Turning Sky",
+				"Arcane Storm fires 2 more rings.",
+				2,
+				{"changes": {&"pattern.waves": Vector2(2, 0)}}
+			],
+		],
+		&"ranger":
+		[
+			["Keen Eye", "+8% crit chance.", "star", {"mods": {&"crit_chance": Vector2(0.08, 0)}}],
+			[
+				"Deadly Aim",
+				"+40% crit damage.",
+				"sword",
+				{"mods": {&"crit_multiplier": Vector2(0.4, 0)}}
+			],
+			[
+				"Split Shot",
+				"Basic attacks fire 2 extra arrows.",
+				"bolt",
+				{"specials": {&"extra_shots": 2.0}}
+			],
+			[
+				"Volley Master",
+				"Charged volleys fire 2 extra arrows.",
+				"bolt",
+				{"specials": {&"extra_charged_shots": 2.0}}
+			],
+			[
+				"Spring Heel",
+				"Vault cooldown -20%.",
+				1,
+				{"changes": {&"cooldown": Vector2(0, -0.2)}}
+			],
+			[
+				"Parting Volley",
+				"Vault ends with a fan of 5 arrows.",
+				1,
+				{"extra": _burst(5, 50.0, 250.0, 0.55)}
+			],
+			[
+				"Barbed Tips",
+				"Piercing Shot +2 damage.",
+				0,
+				{"changes": {&"pattern.damage": Vector2(2, 0)}}
+			],
+			[
+				"Triple Lance",
+				"Piercing Shot fires 3 arrows in a narrow fan.",
+				0,
+				{
+					"changes":
+					{&"pattern.count": Vector2(2, 0), &"pattern.spread_degrees": Vector2(16, 0)}
+				}
+			],
+			[
+				"Storm Front",
+				"Arrow Storm fires 1 more fan.",
+				2,
+				{"changes": {&"pattern.waves": Vector2(1, 0)}}
+			],
+			[
+				"Endless Rain",
+				"Arrow Storm cooldown -30%, and its arrows pierce 2 more foes.",
+				2,
+				{"changes": {&"cooldown": Vector2(0, -0.3), &"pattern.pierce": Vector2(2, 0)}}
+			],
+		],
+		&"rogue":
+		[
+			["Keen Edge", "+10% crit chance.", "star", {"mods": {&"crit_chance": Vector2(0.1, 0)}}],
+			[
+				"Lethality",
+				"+50% crit damage.",
+				"sword",
+				{"mods": {&"crit_multiplier": Vector2(0.5, 0)}}
+			],
+			["Quickness", "+10% move speed.", "boot", {"mods": {&"move_speed": Vector2(0, 0.1)}}],
+			[
+				"Flurry",
+				"Basic stabs are 30% faster.",
+				"sword",
+				{"specials": {&"attack_speed": 0.3}}
+			],
+			[
+				"Honed Knives",
+				"Knife Fan +2 damage.",
+				0,
+				{"changes": {&"pattern.damage": Vector2(2, 0)}}
+			],
+			[
+				"Storm of Knives",
+				"Knife Fan throws a second ring.",
+				0,
+				{
+					"changes":
+					{
+						&"pattern.waves": Vector2(1, 0),
+						&"pattern.rotation_per_wave_degrees": Vector2(22.5, 0)
+					}
+				}
+			],
+			[
+				"Thick Smoke",
+				"Smoke Veil's speed lasts 3 s longer.",
+				1,
+				{"changes": {&"duration": Vector2(3, 0)}}
+			],
+			[
+				"Unseen Edge",
+				"Smoke Veil also gives +20% crit chance.",
+				1,
+				{"buffs": {&"crit_chance": Vector2(0.2, 0)}}
+			],
+			[
+				"Red Focus",
+				"Killer Instinct lasts 3 s longer.",
+				2,
+				{"changes": {&"duration": Vector2(3, 0)}}
+			],
+			[
+				"Shadow Dance",
+				"Untouchable 0.4 s longer after a shadowstep.",
+				"ghost",
+				{"specials": {&"dash_guard": 0.4}}
+			],
+		],
+	}
 
 
 func build_echoes() -> EchoData:
@@ -308,30 +707,6 @@ func build_echoes() -> EchoData:
 		)
 	)
 	return _builder._save(echo, "res://data/items/wisp_echo.tres")
-
-
-func _talent(
-	id: StringName,
-	name: String,
-	description: String,
-	max_rank: int,
-	level_required: int,
-	mods: Array,
-	special: StringName = &"",
-	special_value: float = 0.0
-) -> TalentData:
-	var talent: TalentData = TalentData.new()
-	talent.id = id
-	talent.display_name = name
-	talent.description = description
-	talent.max_rank = max_rank
-	talent.level_required = level_required
-	var typed: Array[StatModifier] = []
-	typed.assign(mods)
-	talent.modifiers = typed
-	talent.special = special
-	talent.special_value = special_value
-	return _builder._save(talent, "res://data/talents/%s.tres" % id)
 
 
 func _mod(stat: StringName, flat: float, percent: float = 0.0) -> StatModifier:

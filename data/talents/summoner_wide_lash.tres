@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="TalentData" format=3]
+
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="1_2j5f8"]
+[ext_resource type="Script" path="res://src/progression/talents/talent_data.gd" id="2_poc6y"]
+
+[resource]
+script = ExtResource("2_poc6y")
+id = &"summoner_wide_lash"
+display_name = "Wide Lash"
+description = "Spirit Lash fires 2 more bolts."
+kind = 2
+glyph = &""
+skill_id = &"spirit_lash"
+skill_changes = Dictionary[StringName, Vector2]({
+&"pattern.count": Vector2(2, 0),
+&"pattern.spread_degrees": Vector2(20, 0)
+})

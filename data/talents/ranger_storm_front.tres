@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="TalentData" format=3]
+
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="1_3q14f"]
+[ext_resource type="Script" path="res://src/progression/talents/talent_data.gd" id="2_150ob"]
+
+[resource]
+script = ExtResource("2_150ob")
+id = &"ranger_storm_front"
+display_name = "Storm Front"
+description = "Arrow Storm fires 1 more fan."
+kind = 2
+glyph = &""
+level_required = 5
+skill_id = &"arrow_storm"
+skill_changes = Dictionary[StringName, Vector2]({
+&"pattern.waves": Vector2(1, 0)
+})

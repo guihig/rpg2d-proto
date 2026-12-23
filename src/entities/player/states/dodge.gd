@@ -18,7 +18,7 @@ func enter(_previous: StringName, _data: Dictionary) -> void:
 
 
 func exit() -> void:
-	player.hurtbox.invulnerable = false
+	player.hurtbox.invulnerable = player.is_guarded()
 	player.sprite.modulate.a = 1.0
 	player.movement.set_velocity(player.movement.velocity * 0.3)
 	player.start_dodge_cooldown()

@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="TalentData" format=3]
+
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="1_us5ea"]
+[ext_resource type="Script" path="res://src/progression/talents/talent_data.gd" id="2_xnj7y"]
+
+[resource]
+script = ExtResource("2_xnj7y")
+id = &"might_running_start"
+display_name = "Running Start"
+description = "Dash skills hit 40% harder."
+kind = 1
+glyph = &"boot"
+skill_kinds = Array[int]([1])
+skill_changes = Dictionary[StringName, Vector2]({
+&"power": Vector2(0, 0.4)
+})

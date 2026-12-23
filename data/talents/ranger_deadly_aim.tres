@@ -6,13 +6,13 @@
 [sub_resource type="Resource" id="Resource_ib71t"]
 script = ExtResource("1_p65j8")
 stat = &"crit_multiplier"
-flat = 0.2
+flat = 0.4
 
 [resource]
 script = ExtResource("2_hu0y8")
 id = &"ranger_deadly_aim"
 display_name = "Deadly Aim"
-description = "+20% crit damage per rank."
-max_rank = 2
-level_required = 5
+description = "+40% crit damage."
+kind = 2
+glyph = &"sword"
 modifiers = Array[ExtResource("1_p65j8")]([SubResource("Resource_ib71t")])

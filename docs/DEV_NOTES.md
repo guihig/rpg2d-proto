@@ -204,6 +204,13 @@ weak spots, and ideas not yet done. Update it when you finish a feature (alongsi
   to stand in an open field). Grass runs up to the water, which removed the brown rings around
   every pool. Bots (60 s, wood/mire/ridge; 110 s hub): no deaths, the hub bot still reaches
   the Burrows.
+- **Talent wheel, first part** (2026-12-23, user request: "a massive circular talent tree"):
+  one wheel for all six classes replaces the branches (the user picked shared over one wheel
+  per class). Built: 408 small talents, 60 class talents, and the Might and Arcane major
+  talents and capstones. The other four wedges show their major talents and capstones as "Not
+  made yet" until the user has played this part. Two skill bugs went with it: bursts shared
+  one emitter, so a second cast cut off the first one's waves, and leaving a dodge ended Smoke
+  Veil's protection. Version 1 saves get all their points back.
 
 ## Design decisions and why
 - **Crafting** (`tools/content/craft_content.gd`):
@@ -220,6 +227,13 @@ weak spots, and ideas not yet done. Update it when you finish a feature (alongsi
   - The new drops had to fit the "< 0.5 items per kill" test: shades and wisps got a higher
     nothing weight (12 and 10), so they now drop a bit less of everything else. Spiders drop
     silk on top (~0.36 items per kill, was ~0.28).
+- **Talent wheel:**
+  - Points come from levels and from the skills you fight with, so using your weapon also
+    grows the wheel. Smithing, Gathering and Alchemy give none.
+  - Buying a far spot buys the path to it; refunds are free and drop what gets cut off. Trying
+    builds should cost nothing while numbers still move.
+  - Cooldown talents stop at 40% of the original and buffs at 70% uptime (`SkillTuner`).
+  - Glyphs are drawn at runtime (`TalentGlyphs`), not in the atlas.
 - **Drop rates** were lowered on purpose (user request). Potions are now scarcer, so the
   potion economy is the main thing to watch.
 
@@ -302,8 +316,16 @@ the numbers to compare classes and catch regressions, not as absolute difficulty
   322–356. Reproduce: `autoplay.gd -- 150 <class> <zone> [noskills]`.
 - **Raid (8× HP Warden, level 9; bot with a rare weapon, Wisp Echo, 5 potions):** every
   class wins at level 8 and 9 in 34–70 s; with 1 potion about half die once.
+- **Talent wheel** (ridge, level 9, 90 s, four or more runs each; wheel vs the old branches):
+  Warrior 23–27 → 32–36 kills and ~316 → ~525 XP/min; Mage 29–34 → 31–32 kills and ~418 →
+  ~454 XP/min. The bot's wheel hero also starts with combat skills at 15, the old one at 1;
+  a Warrior with the skills but no talents got 25 kills. Warden at level 9: Warrior 33 → 29 s,
+  Mage 32 → 27 s (one run each). Fights give about 12–20 melee XP per character XP, so expect
+  ~25 points at level 9 and up to 78 at level 30 with both skills at 50.
 
 ## Known issues / weak spots
+- The Warrior gains far more from the wheel than the Mage; numbers are first drafts.
+- The bot can't judge builds: it buys the class talents, then its own wedge.
 - Tall trees hide whoever stands right behind them (the crowns are bigger than before). If
   that hurts fights, fade a crown when the player is under it.
 - One land (2026-12-23): the outer lands are thin on things to do (camps, herbs and four
@@ -320,10 +342,9 @@ the numbers to compare classes and catch regressions, not as absolute difficulty
 ## Ideas not done yet
 - Audio pass; art follow-ups (attack frames; see `ART_PIPELINE.md`). Lighting ideas:
   glowing projectiles that light the floor; the Warden's glow could flare on its roars.
-- Talents: the other two branches per class (GDD: 3 × 5); talents that modify skills.
-- Class skills follow-ups: skill ranks/upgrades, skill-specific sounds and hit effects
-  (bursts reuse the plain projectile look), a gamepad binding for skills 1 and 3 (only
-  skill 2 has one), the bot never uses Blink to escape well (it only blinks when
+- Talent wheel: the other four wedges, then a balance pass; saved builds.
+- Class skills follow-ups: skill-specific sounds and hit effects
+  (bursts reuse the plain projectile look), the bot never uses Blink to escape well (it only blinks when
   already facing away).
 - Crafting, next steps: upgrading an item's affixes at the forge; Alchemy beyond healing
   (buffs, mana once spells use it); gathering tools or a short channel time; nodes that

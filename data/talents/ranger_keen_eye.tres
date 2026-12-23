@@ -6,12 +6,12 @@
 [sub_resource type="Resource" id="Resource_ggan0"]
 script = ExtResource("1_k2t81")
 stat = &"crit_chance"
-flat = 0.04
+flat = 0.08
 
 [resource]
 script = ExtResource("2_epga7")
 id = &"ranger_keen_eye"
 display_name = "Keen Eye"
-description = "+4% crit chance per rank."
-max_rank = 3
+description = "+8% crit chance."
+kind = 2
 modifiers = Array[ExtResource("1_k2t81")]([SubResource("Resource_ggan0")])

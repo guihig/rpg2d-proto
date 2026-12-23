@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="TalentData" format=3]
+
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="1_llmkr"]
+[ext_resource type="Script" path="res://src/progression/talents/talent_data.gd" id="2_p6hxb"]
+
+[resource]
+script = ExtResource("2_p6hxb")
+id = &"hunt_far_hunter"
+display_name = "Far Hunter"
+description = "+35% damage to distant foes, but -35% to close ones."
+kind = 3
+glyph = &"bolt"
+finished = false

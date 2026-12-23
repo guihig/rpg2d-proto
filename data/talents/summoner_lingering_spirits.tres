@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="TalentData" format=3]
+
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="1_w2ayn"]
+[ext_resource type="Script" path="res://src/progression/talents/talent_data.gd" id="2_bykow"]
+
+[resource]
+script = ExtResource("2_bykow")
+id = &"summoner_lingering_spirits"
+display_name = "Lingering Spirits"
+description = "Spirits last 60% longer."
+kind = 2
+glyph = &"ghost"
+specials = Dictionary[StringName, float]({
+&"minion_duration": 0.6
+})

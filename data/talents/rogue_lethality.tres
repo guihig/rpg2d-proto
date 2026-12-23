@@ -6,13 +6,13 @@
 [sub_resource type="Resource" id="Resource_kgiyo"]
 script = ExtResource("1_jyode")
 stat = &"crit_multiplier"
-flat = 0.25
+flat = 0.5
 
 [resource]
 script = ExtResource("2_kalpw")
 id = &"rogue_lethality"
 display_name = "Lethality"
-description = "+25% crit damage per rank."
-max_rank = 2
-level_required = 5
+description = "+50% crit damage."
+kind = 2
+glyph = &"sword"
 modifiers = Array[ExtResource("1_jyode")]([SubResource("Resource_kgiyo")])

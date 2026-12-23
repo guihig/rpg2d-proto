@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="TalentData" format=3]
+
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="1_jywpn"]
+[ext_resource type="Script" path="res://src/progression/talents/talent_data.gd" id="2_ucbd4"]
+
+[resource]
+script = ExtResource("2_ucbd4")
+id = &"might_far_rumble"
+display_name = "Far Rumble"
+description = "Burst skills reach 30% farther."
+kind = 1
+glyph = &"bolt"
+skill_kinds = Array[int]([0])
+skill_changes = Dictionary[StringName, Vector2]({
+&"pattern.lifetime": Vector2(0, 0.3)
+})

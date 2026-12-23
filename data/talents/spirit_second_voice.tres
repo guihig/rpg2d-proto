@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="TalentData" format=3]
+
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="1_eyhqg"]
+[ext_resource type="Script" path="res://src/progression/talents/talent_data.gd" id="2_eqs1d"]
+
+[resource]
+script = ExtResource("2_eqs1d")
+id = &"spirit_second_voice"
+display_name = "Second Voice"
+description = "Spirits deal 20% more damage."
+kind = 1
+glyph = &"ghost"
+finished = false
