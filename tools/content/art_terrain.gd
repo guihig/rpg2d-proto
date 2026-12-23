@@ -12,9 +12,9 @@ extends RefCounted
 ##   rows 14 / 19: grass over earth (tufts, a dark overhang and a soft shadow)
 ##   row 36: marsh moss over earth (Mirefen's grass; one variant)
 ##   row 38: ash over earth (Ashen Ridge's ground; grey, ember specks)
-##   row 40: ashen plateau (Ashen Ridge's cliffs: the plateau with an ash top)
-##   row 25: grassy plateau over earth (the outdoor cliffs: rock's cliff face
-##           with grass on top instead of dark cave rock; one variant)
+##   row 25: grassy plateau, row 40: ashen plateau (the top of the outdoor
+##           cliffs: a raised edge that hangs over the face, which is drawn
+##           below it from the scenery sheet; one variant each)
 ## Each terrain has two variants (VARIANT_OFFSET rows apart) with different
 ## noise. The noise fades out near tile borders, so any variant meets any other
 ## without a seam and the painter can mix them freely.
@@ -30,16 +30,14 @@ const PLATEAU_ROW: int = 25
 const MOSS_ROW: int = 36
 const ASH_ROW: int = 38
 const ASH_PLATEAU_ROW: int = 40
-## Plateau tops: [ramp, edge lip, speck].
-const MEADOW_TOP: Array[String] = ["gGh", "g", "H"]
-const ASH_TOP: Array[String] = ["234", "1", "q"]
+## Outdoor ground keys, dark to light, from assets/_source/scenery.gpl.
+const GRASS: Array[String] = ["grass0", "grass1", "grass2", "grass3", "grass4"]
+const MOSS: Array[String] = ["moss0", "moss1", "moss2", "moss3", "moss4"]
+const ASH: Array[String] = ["ash0", "ash1", "ash2", "ash3", "ash4"]
 const CLIFF: int = 8
 
 var _b: Object
 var _salt: int = 0
-## Painting the plateau: rock's top surface becomes grass.
-var _grassy: bool = false
-var _top: Array[String] = MEADOW_TOP
 
 
 func _init(builder: Object) -> void:
@@ -53,18 +51,13 @@ func paint() -> void:
 		for mask: int in 16:
 			_rock(Vector2i(mask, ROCK_ROW + shift), mask)
 			_cobble(mask, shift)
-			_grass(mask, shift)
+			_grass(mask, GRASS_ROW + shift, GRASS)
 	_salt = 0
-	_grassy = true
 	for mask: int in 16:
-		_rock(Vector2i(mask, PLATEAU_ROW), mask)
-		_grass(mask, MOSS_ROW - GRASS_ROW, "gGG", "y")
-		_grass(mask, ASH_ROW - GRASS_ROW, "234", "q", "1", "3")
-	_top = ASH_TOP
-	for mask: int in 16:
-		_rock(Vector2i(mask, ASH_PLATEAU_ROW), mask)
-	_top = MEADOW_TOP
-	_grassy = false
+		_plateau(Vector2i(mask, PLATEAU_ROW), mask, GRASS)
+		_plateau(Vector2i(mask, ASH_PLATEAU_ROW), mask, ASH)
+		_grass(mask, MOSS_ROW, MOSS)
+		_grass(mask, ASH_ROW, ASH)
 
 
 ## Terrain amount (0..1, edge at 0.5) at pixel (x, y) of the tile for `mask`.
@@ -125,8 +118,6 @@ func _rock_key(mask: int, x: int, y: int) -> String:
 		if (y + int(2.0 * _b.call(&"wave", x, 0, 2))) % 4 == 0:
 			tone -= 0.3
 		return _b.call(&"ramp_key", "1234", tone, x, y, true)
-	if _grassy:
-		return _plateau_top_key(mask, x, y)
 	# Top surface: dark rock with soft patches; lit rim on edges facing up/left.
 	if not _inside(mask, x, y - 1, 1, 0.16) or not _inside(mask, x - 1, y, 1, 0.16):
 		if _touches_floor(mask, x, y):
@@ -136,16 +127,48 @@ func _rock_key(mask: int, x: int, y: int) -> String:
 	return _b.call(&"ramp_key", "KK1", 0.35 + 0.3 * _b.call(&"wave", x, y, 21), x, y, true)
 
 
-## Plateau top: meadow grass, a light lip where it meets the cliff or the edge.
-func _plateau_top_key(mask: int, x: int, y: int) -> String:
-	if _distance(mask, x, y, Vector2i.DOWN, CLIFF + 1) == CLIFF + 1:
-		return _top[2]
-	if _touches_floor(mask, x, y):
-		return _top[1]  # a dark lip so the plateau's edge reads against the ground
-	var tone: float = 0.45 + 0.3 * _b.call(&"wave", x, y, 6)
-	if _b.call(&"hash01", x, y, 13) < 0.05:
-		return _top[2]
-	return _b.call(&"ramp_key", _top[0], tone, x, y, true)
+## The top of an outdoor cliff: ground with a light rim and a dark edge, blades
+## hanging over the face on its south side and a shadow on the stones below.
+func _plateau(slot: Vector2i, mask: int, keys: Array[String]) -> void:
+	for y: int in TILE:
+		for x: int in TILE:
+			var hang: int = [0, 1, 2, 1, 0, 1, 3, 1][x % 8]
+			if _inside(mask, x, y, 1, 0.0):
+				var key: String = _ground_key(keys, x, y)
+				key = keys[mini(keys.find(key) + 1, 4)]  # higher ground catches more light
+				var south: int = _to_edge(mask, x, y, Vector2i.DOWN, 3)
+				var rim: int = 9
+				for side: Vector2i in [Vector2i.UP, Vector2i.LEFT, Vector2i.RIGHT]:
+					var steps: int = _to_edge(mask, x, y, side, 2)
+					rim = mini(rim, steps if steps > 0 else 9)
+				if south > 0:
+					key = keys[4]
+				elif rim < 9:
+					key = keys[0] if rim == 1 else keys[4]
+				_b.call(&"put", slot, x, y, key)
+				continue
+			var above: int = _to_edge(mask, x, y, Vector2i.UP, 7)
+			if above > 0 and above <= hang:
+				_b.call(&"put", slot, x, y, keys[2])
+			elif above == hang + 1:
+				_b.call(&"put", slot, x, y, keys[0])
+			elif above > 0:
+				_b.call(&"put_color", slot, x, y, _shadow(0.5 - 0.06 * (above - hang)))
+			else:
+				_b.call(&"put_color", slot, x, y, _shadow(0.0))
+
+
+## Steps from (x, y) in `dir` to the other side of the smooth plateau edge, up
+## to `limit`; 0 if none within the tile.
+func _to_edge(mask: int, x: int, y: int, dir: Vector2i, limit: int) -> int:
+	var start: bool = _inside(mask, x, y, 1, 0.0)
+	for step: int in range(1, limit + 1):
+		var p: Vector2i = Vector2i(x, y) + dir * step
+		if p.x < 0 or p.y < 0 or p.x >= TILE or p.y >= TILE:
+			return 0
+		if _inside(mask, p.x, p.y, 1, 0.0) != start:
+			return step
+	return 0
 
 
 ## True if the pixel is at the tile's open edge rather than the tile border.
@@ -197,30 +220,33 @@ func _cobble(mask: int, shift: int) -> void:
 # --- Grass -------------------------------------------------------------------------
 
 
-func _grass(
-	mask: int,
-	shift: int,
-	ramp: String = "gGh",
-	speck: String = "H",
-	lip: String = "g",
-	tuft: String = "G"
-) -> void:
-	var slot: Vector2i = Vector2i(mask, GRASS_ROW + shift)
+## Quiet ground, so props and actors stand out: one tone with soft patches
+## and a few short blades. The scattered plants come from scenery_planner.gd.
+func _ground_key(keys: Array[String], x: int, y: int) -> String:
+	# Blades: 2 px strokes, a light tip over a dark root.
+	for blade: Vector2i in [Vector2i(3, 4), Vector2i(11, 9)] if _salt == 0 else [Vector2i(7, 12)]:
+		if x == blade.x and y == blade.y:
+			return keys[3]
+		if x == blade.x and y == blade.y + 1:
+			return keys[1]
+	# Only the second variant has patches, or they would repeat on every tile.
+	if _salt > 0 and _b.call(&"wave", x, y, 6 + _salt) > 0.6:
+		return keys[3]
+	return keys[2]
+
+
+func _grass(mask: int, row: int, keys: Array[String]) -> void:
+	var slot: Vector2i = Vector2i(mask, row)
 	for y: int in TILE:
 		for x: int in TILE:
 			var f: float = _field(mask, x, y, 5, 0.22)
 			if f > 0.5:
 				var below: float = _field(mask, x, y + 1, 5, 0.22) if y < TILE - 1 else f
-				var tone: float = 0.45 + 0.3 * _b.call(&"wave", x, y, 6 + _salt)
-				var key: String = _b.call(&"ramp_key", ramp, tone, x, y, true)
-				if below <= 0.5:
-					key = lip  # overhang: dark lip on the south edge
-				elif _b.call(&"hash01", x, y, 11 + _salt) < 0.05:
-					key = speck
-				_b.call(&"put", slot, x, y, key)
+				# Overhang: a dark lip on the south edge.
+				_b.call(&"put", slot, x, y, keys[0] if below <= 0.5 else _ground_key(keys, x, y))
 			elif f > 0.42 and x % 3 == 1 and _field(mask, x, y + 1, 5, 0.22) > 0.5:
 				# Tufts poking out of the top edge.
-				_b.call(&"put", slot, x, y, tuft)
+				_b.call(&"put", slot, x, y, keys[3])
 			else:
 				var above: float = _field(mask, x, y - 2, 5, 0.22) if y >= 2 else 0.0
 				_b.call(&"put_color", slot, x, y, _shadow(0.28 if above > 0.5 else 0.0))

@@ -13,26 +13,28 @@ extends RefCounted
 
 const SEED: int = 11
 
-## Atlas tiles used by the zone styles (see docs/ART_PIPELINE.md).
-const OAK: Vector2i = Vector2i(0, 26)
-const ROUND_OAK: Vector2i = Vector2i(2, 26)
-const PINE: Vector2i = Vector2i(4, 26)
-const DARK_OAK: Vector2i = Vector2i(0, 29)
-const DEAD_TREE: Vector2i = Vector2i(2, 29)
-const BUSH: Vector2i = Vector2i(6, 26)
-const STONE: Vector2i = Vector2i(8, 26)
-const STUMP: Vector2i = Vector2i(9, 26)
-const LOG: Vector2i = Vector2i(6, 29)
+## Scenery used by the zone styles: sprite groups in scenery_sheet.gd (the
+## builder picks one of a group's variants).
+const OAK: StringName = &"oak"
+const ROUND_OAK: StringName = &"fruit"
+const GOLDEN_OAK: StringName = &"golden"
+const PINE: StringName = &"pine"
+const DARK_OAK: StringName = &"dark_oak"
+const DEAD_TREE: StringName = &"dead"
+const BUSH: StringName = &"bush"
+const STONE: StringName = &"stone"
+const STUMP: StringName = &"stump"
+const LOG: StringName = &"log"
+const FLOWERS: StringName = &"flowers"
+const TALL_GRASS: StringName = &"tall_grass"
+const MUSHROOMS: StringName = &"mushrooms"
+const FERNS: StringName = &"ferns"
+const WILLOW: StringName = &"willow"
+const REEDS: StringName = &"reeds"
+const CATTAILS: StringName = &"cattails"
+const LILIES: StringName = &"lilies"
+## Props from the world atlas (cells; see docs/ART_PIPELINE.md).
 const CAMPFIRE: Vector2i = Vector2i(7, 29)
-const FLOWERS: Vector2i = Vector2i(6, 27)
-const FLOWERS_B: Vector2i = Vector2i(7, 27)
-const TALL_GRASS: Vector2i = Vector2i(8, 27)
-const MUSHROOMS: Vector2i = Vector2i(4, 29)
-const FERNS: Vector2i = Vector2i(5, 29)
-const WILLOW: Vector2i = Vector2i(0, 33)
-const REEDS: Vector2i = Vector2i(2, 32)
-const CATTAILS: Vector2i = Vector2i(3, 32)
-const LILIES: Vector2i = Vector2i(4, 32)
 const PILLAR: Vector2i = Vector2i(4, 5)
 ## Mirefen's own terrains (atlas rows): marsh moss and bog water.
 const MOSS_ROW: int = 36
@@ -41,30 +43,32 @@ const BOG_ROW: int = 37
 const ASH_ROW: int = 38
 const LAVA_ROW: int = 39
 const ASH_PLATEAU_ROW: int = 40
-const EMBERS: Vector2i = Vector2i(0, 41)
-const ASH_TUFT: Vector2i = Vector2i(1, 41)
-const OBSIDIAN: Vector2i = Vector2i(2, 41)
-const CHARRED_STUMP: Vector2i = Vector2i(5, 41)
-const BURNT_TREE: Vector2i = Vector2i(0, 42)
+const EMBERS: StringName = &"embers"
+const ASH_TUFT: StringName = &"ash_tuft"
+const OBSIDIAN: StringName = &"obsidian"
+const SLAG: StringName = &"slag"
+const CHARRED_STUMP: StringName = &"charred_stump"
+const BURNT_TREE: StringName = &"burnt"
 
-## A zone's look: tree mix [tile, weight]; tree chance away from cliffs
+## A zone's look: tree mix [group, weight]; tree chance away from cliffs
 ## (base), in groves and near cliffs; clutter (solid props) and decor
-## [tile, chance per grass cell]. Optional: grass_row / water_row (other
-## terrains), pools (noise threshold for scattered water; lower = wetter),
-## water_decor (on open water), plateau_row (the cliffs' top).
+## [group, chance per grass cell]; scenery_planner.gd keeps them apart.
+## Optional: grass_row / water_row (other terrains), pools (noise threshold for
+## scattered water; lower = wetter), water_decor (on pools), plateau_row (the
+## cliffs' top; build_world.gd CLIFF_LOOKS picks the matching face).
 const MEADOW_STYLE: Dictionary = {
-	"trees": [[OAK, 3.0], [ROUND_OAK, 1.0], [PINE, 2.0]],
+	"trees": [[OAK, 5.0], [ROUND_OAK, 1.5], [PINE, 2.0], [GOLDEN_OAK, 0.5]],
 	"tree_base": 0.012,
-	"tree_grove": 0.3,
+	"tree_grove": 0.4,
 	"tree_edge": 0.32,
 	"clutter": [[BUSH, 0.012], [STONE, 0.005], [STUMP, 0.003]],
-	"decor": [[FLOWERS, 0.035], [FLOWERS_B, 0.035], [TALL_GRASS, 0.06]],
+	"decor": [[FLOWERS, 0.05], [TALL_GRASS, 0.09]],
 }
 const WOOD_STYLE: Dictionary = {
 	"trees": [[DARK_OAK, 4.0], [PINE, 4.0], [DEAD_TREE, 1.0]],
-	"tree_base": 0.04,
-	"tree_grove": 0.4,
-	"tree_edge": 0.4,
+	"tree_base": 0.09,
+	"tree_grove": 0.6,
+	"tree_edge": 0.5,
 	"clutter": [[BUSH, 0.01], [LOG, 0.007], [STUMP, 0.006], [STONE, 0.004]],
 	"decor": [[FERNS, 0.08], [MUSHROOMS, 0.03], [TALL_GRASS, 0.03]],
 }
@@ -85,7 +89,7 @@ const ASH_STYLE: Dictionary = {
 	"tree_base": 0.015,
 	"tree_grove": 0.14,
 	"tree_edge": 0.22,
-	"clutter": [[OBSIDIAN, 0.008], [CHARRED_STUMP, 0.006], [STONE, 0.006]],
+	"clutter": [[OBSIDIAN, 0.008], [CHARRED_STUMP, 0.006], [SLAG, 0.008]],
 	"decor": [[EMBERS, 0.03], [ASH_TUFT, 0.06]],
 	"grass_row": ASH_ROW,
 	"water_row": LAVA_ROW,
@@ -375,7 +379,9 @@ const OUTCROPS: Array[Array] = [
 	[Vector2(52, -80), Vector2(3, 3)],
 ]
 
-## Instance entrances (TravelGates): cell, scene, spawn inside, the spawn
+## Instance entrances (TravelGates): the cell (the doorway, in the bottom row
+## of a cliff; the builder raises a hill around it if there is none), the cave
+## picture (scenery_sheet.gd CAVES), scene, spawn inside, the spawn
 ## marker outside (where you come back), title, optional flag lock.
 const ENTRANCES: Array[Dictionary] = [
 	{
@@ -385,6 +391,7 @@ const ENTRANCES: Array[Dictionary] = [
 		"spawn": "FromHub",
 		"outside": "FromBurrows",
 		"title": "The Burrows",
+		"cave": &"cave_timber",
 	},
 	{
 		"name": "HollowEntrance",
@@ -393,6 +400,7 @@ const ENTRANCES: Array[Dictionary] = [
 		"spawn": "FromHub",
 		"outside": "FromHollow",
 		"title": "The Hollow",
+		"cave": &"cave_roots",
 	},
 	{
 		"name": "HeartEntrance",
@@ -401,7 +409,7 @@ const ENTRANCES: Array[Dictionary] = [
 		"spawn": "FromRidge",
 		"outside": "FromHeart",
 		"title": "The Warden's Heart (raid, level 8+)",
-		"texture": Rect2(32, 672, 32, 32),
+		"cave": &"cave_obsidian",
 	},
 ]
 
@@ -434,7 +442,7 @@ const LANDMARKS: Array[Dictionary] = [
 	{"id": &"high_pass", "cell": Vector2i(68, -63), "title": "The High Pass"},
 	{"id": &"cinder_shore", "cell": Vector2i(171, -38), "title": "Cinder Shore"},
 ]
-## Fixed props [cell, atlas tile] and lights [cell, radius, color].
+## Fixed props [cell, atlas tile or scenery group] and lights [cell, radius, color].
 const PROPS: Array[Array] = [
 	[Vector2i(12, -45), CAMPFIRE],
 	[Vector2i(10, -45), LOG],
