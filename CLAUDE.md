@@ -185,9 +185,11 @@ Key hooks:
 - **Open world:** `Overworld` (start scene) finds the zone (`ZoneData`), saves the position
   (`Character.world_position`, Continue resumes there) and picks the respawn waystone.
   `Camp`s spawn their enemies only near the player and respawn after 90 s; enemy levels
-  scale stats/XP (`EnemyScaling`, `EnemyData.level`). Dungeons are instances: their
-  `exit_spawn` is where you come out (and wake after dying inside). Zones (rect, levels,
-  tint, style) and everything placed in them live in `tools/content/world_layout.gd`.
+  scale stats/XP (`EnemyScaling`, `EnemyData.level`). Regions have no edges: `RegionField`
+  gives every cell a weight per region (`ZoneData.hearts`), used by the builder and the light.
+  Dungeons are instances: their
+  `exit_spawn` is where you come out (and wake after dying inside). Zones (hearts, levels,
+  tint, style), the coast, mountains and everything placed in them live in `tools/content/world_layout.gd`.
   `Landmark`s fire `EventBus.place_reached` for EXPLORE quest goals. Zone styles can
   swap terrains and add pools/fog; the build also writes the world map picture
   (`assets/sprites/world_map.png`) for `WorldMapScreen`.

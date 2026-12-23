@@ -306,8 +306,9 @@ the numbers to compare classes and catch regressions, not as absolute difficulty
 ## Known issues / weak spots
 - Tall trees hide whoever stands right behind them (the crowns are bigger than before). If
   that hurts fights, fade a crown when the player is under it.
-- `test_waystone_is_found_by_walking_up_and_used_on_death` can fail on a slow or headless
-  machine: it waits physics frames, but `Waystone` looks for the player in `_process`.
+- One land (2026-12-23): the outer lands are thin on things to do (camps, herbs and four
+  landmarks, no waystones, quests or folk yet), and nothing but enemy levels warns you at
+  the High Pass.
 - Heroes walk and idle, but attacks are still the rotating weapon icon, and sprites only
   face left/right. The bot's test room still uses the old square walls (it's a dev room).
   The HUD still uses Godot's default font.

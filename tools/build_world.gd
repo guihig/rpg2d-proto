@@ -32,10 +32,21 @@ const SIGNPOST: Vector2i = Vector2i(9, 27)
 const WHEAT: Vector2i = Vector2i(6, 28)
 const CABBAGES: Vector2i = Vector2i(7, 28)
 const BLOCK_FULL: Vector2i = Vector2i(15, 26)
+## How far (cells) a hilltop looks when it picks its look.
+const HILL_REACH: int = 6
+## Plateau atlas row -> its cliff face in scenery_sheet.gd CLIFFS.
+const CLIFF_LOOKS: Dictionary[int, StringName] = {
+	Terrain.PLATEAU_ROW: &"cliff", Layout.ASH_PLATEAU_ROW: &"slag"
+}
 ## Signposts (cells): at the north fork and before the closed north pass.
 const SIGNS: Array[Vector2i] = [Vector2i(17, -9), Vector2i(12, -20), Vector2i(17, 27)]
 
-## Outdoor zones (layout ZONES with a "style"); the world covers them all.
+## A region's ground or water shows where its share of a cell, nudged by noise,
+## passes this. Water wants a surer place, so lava never sits in a meadow.
+const GROUND_SHARE: float = 0.5
+const POOL_SHARE: float = 0.72
+
+## Outdoor regions (layout ZONES with a "style"), in RegionField order.
 var zones: Array[Dictionary] = []
 var world: Rect2i
 var rock: Dictionary = {}
@@ -49,6 +60,15 @@ var reserved: Dictionary = {}
 var trees: Dictionary = {}
 ## Cliff shapes and everything that stands on the ground.
 var scenery: SceneryPlanner
+## Cells of the open sea (also in `water`).
+var sea: Dictionary = {}
+## Marsh and lava pools (also in `water`): cell -> atlas row.
+var pools: Dictionary = {}
+var field_of: RegionField
+## Region weights per cell (PackedFloat32Array), filled as they are needed.
+var _weights: Dictionary = {}
+## Plateau row of every rock cell by its region alone, filled by `_row_for`.
+var _hill_rows: Dictionary[Vector2i, int] = {}
 var _noise: FastNoiseLite = FastNoiseLite.new()
 var _rng: RandomNumberGenerator = RandomNumberGenerator.new()
 var _haven: HavenPainter = HavenPainter.new()
@@ -60,11 +80,13 @@ func _init() -> void:
 		push_error("Missing %s, run tools/build_test_room.gd first" % TILESET_PATH)
 		quit(1)
 		return
+	var data: Array[ZoneData] = []
 	for zone: Dictionary in Layout.ZONES:
 		if zone.has("style"):
 			zones.append(zone)
-			world = zone.rect if world.size == Vector2i.ZERO else world.merge(zone.rect)
-	world = world.grow(Layout.BORDER)
+			data.append(_zone_data(zone))
+	field_of = RegionField.new(data)
+	world = Layout.WORLD
 	_noise.seed = Layout.SEED
 	_noise.frequency = 0.08
 	_rng.seed = Layout.SEED
@@ -87,22 +109,24 @@ func _init() -> void:
 
 func _plan() -> void:
 	var haven_zone: Rect2i = HavenPainter.RECT.grow(1)
-	for y: int in range(world.position.y - 1, world.end.y + 1):
-		for x: int in range(world.position.x - 1, world.end.x + 1):
-			var cell: Vector2i = Vector2i(x, y)
-			if not haven_zone.has_point(cell) and _is_rock(cell):
-				rock[cell] = true
+	_plan_sea()
+	_plan_rock(haven_zone)
+	water.merge(sea)
 	for pond: Array in Layout.PONDS:
 		_fill_ellipse(water, pond[0], pond[1], 0.18)
-	_plan_pools()
 	for creek: Dictionary in Layout.CREEKS:
-		_fill_line(water, creek.points, creek.width, 0.3)
+		_fill_line(water, _curve(creek.points), creek.width, 0.6)
+	_plan_pools()
 	for line: Dictionary in Layout.PATHS:
-		_fill_line(path, line.points, line.get("width", 2.4), 0.35)
+		var points: Array = line.points if line.get("straight", false) else _curve(line.points)
+		_fill_line(path, points, line.get("width", 2.4), 0.35)
 	for cell: Vector2i in water.keys():
 		if rock.has(cell) or haven_zone.has_point(cell):
 			water.erase(cell)
 	for cell: Vector2i in path.keys():
+		if sea.has(cell):
+			path.erase(cell)
+			continue
 		rock.erase(cell)
 		water.erase(cell)
 		if HavenPainter.RECT.has_point(cell):
@@ -128,55 +152,118 @@ func _plan() -> void:
 				push_warning("Camp at %s is not on open ground" % cell)
 
 
-## The outdoor zone holding `cell`, or {} (then it's rock).
+## The outdoor region `cell` belongs to most, or {} at sea.
 func _zone_of(cell: Vector2i) -> Dictionary:
-	for zone: Dictionary in zones:
-		if (zone.rect as Rect2i).has_point(cell):
-			return zone
-	return {}
+	if sea.has(cell) or not world.has_point(cell):
+		return {}
+	var shares: PackedFloat32Array = weights_at(cell)
+	var best: int = 0
+	for i: int in shares.size():
+		if shares[i] > shares[best]:
+			best = i
+	return zones[best]
 
 
-## The style (trees, clutter, decor) for `cell`: its zone's, or for the rock
-## between zones the closest zone's.
+## Each region's share of `cell` (RegionField.weights, kept).
+func weights_at(cell: Vector2i) -> PackedFloat32Array:
+	if not _weights.has(cell):
+		_weights[cell] = field_of.weights(Vector2(cell))
+	return _weights[cell]
+
+
+## The style (trees, clutter, decor) for `cell`. Where regions meet, each cell
+## picks one of them by its share, so their trees and plants mingle.
 func _style_at(cell: Vector2i) -> Dictionary:
-	for grow: int in [0, Layout.BORDER, Layout.BORDER * 3]:
-		for zone: Dictionary in zones:
-			if (zone.rect as Rect2i).grow(grow).has_point(cell):
-				return zone.style
+	var roll: float = posmod(hash(cell), 1000) / 1000.0
+	var shares: PackedFloat32Array = weights_at(cell)
+	for i: int in shares.size():
+		roll -= shares[i]
+		if roll < 0.0:
+			return zones[i].style
 	return zones[0].style
 
 
-## Rock: everything past each zone's noisy edge, plus the outcrops.
-func _is_rock(cell: Vector2i) -> bool:
-	var zone: Dictionary = _zone_of(cell)
-	if zone.is_empty():
-		return true
-	var land: Rect2i = zone.rect
-	var edge: int = mini(
-		mini(cell.x - land.position.x, land.end.x - 1 - cell.x),
-		mini(cell.y - land.position.y, land.end.y - 1 - cell.y)
-	)
-	if edge < 2.0 + 2.5 * (0.5 + 0.5 * _noise.get_noise_2d(cell.x * 2.0, cell.y * 2.0)):
-		return true
+## The atlas row a terrain uses at `cell`: the region's own (style `key`) in
+## soft-edged patches that thin out toward its neighbors, else `default_row`.
+func _row_at(cell: Vector2i, key: String, default_row: int) -> int:
+	var shares: PackedFloat32Array = weights_at(cell)
+	var ragged: float = 0.5 * _noise.get_noise_2d(cell.x * 1.6 - 700.0, cell.y * 1.6 + 200.0)
+	ragged += 0.35 * _noise.get_noise_2d(cell.x * 4.0 + 300.0, cell.y * 4.0)
+	for i: int in shares.size():
+		if zones[i].style.has(key) and shares[i] + ragged > GROUND_SHARE:
+			return zones[i].style[key]
+	return default_row
+
+
+## `_row_at`, but hills follow the rock around them, so a hilltop near a border
+## has one look (and one cliff) instead of small patches of the other.
+func _row_for(cell: Vector2i, key: String, default_row: int) -> int:
+	if key != "plateau_row":
+		return _row_at(cell, key, default_row)
+	if _hill_rows.is_empty():
+		for at: Vector2i in rock:
+			_hill_rows[at] = _row_at(at, key, default_row)
+	var votes: Dictionary[int, int] = {default_row: 0}
+	for dy: int in range(-HILL_REACH, HILL_REACH + 1):
+		for dx: int in range(-HILL_REACH, HILL_REACH + 1):
+			var row: int = _hill_rows.get(cell + Vector2i(dx, dy), -1)
+			if row >= 0:
+				votes[row] = votes.get(row, 0) + 1
+	var best: int = default_row
+	for row: int in votes:
+		if votes[row] > votes[best]:
+			best = row
+	return best
+
+
+## Everything past the coast (its line roughened by noise), except islands.
+func _plan_sea() -> void:
+	var line: PackedVector2Array = Layout.COAST
+	for y: int in range(world.position.y, world.end.y):
+		for x: int in range(world.position.x, world.end.x):
+			var at: Vector2 = Vector2(x, y)
+			var inland: float = INF
+			for i: int in line.size():
+				var near: Vector2 = Geometry2D.get_closest_point_to_segment(
+					at, line[i], line[(i + 1) % line.size()]
+				)
+				inland = minf(inland, at.distance_to(near))
+			if not Geometry2D.is_point_in_polygon(at, line):
+				inland = -inland
+			inland += 6.0 * _noise.get_noise_2d(x * 0.7, y * 0.7)
+			inland += 2.0 * _noise.get_noise_2d(x * 2.5 + 80.0, y * 2.5)
+			if inland < 0.0:
+				sea[Vector2i(x, y)] = true
+	for island: Array in Layout.ISLANDS:
+		var land: Dictionary = {}
+		_fill_ellipse(land, island[0], island[1], 0.4)
+		for cell: Vector2i in land:
+			sea.erase(cell)
+
+
+## Rock: mountain ranges and outcrops, with noisy outlines.
+func _plan_rock(haven_zone: Rect2i) -> void:
+	for chain: Dictionary in Layout.RANGES:
+		_fill_line(rock, _curve(chain.points), chain.width, 5.0)
 	for outcrop: Array in Layout.OUTCROPS:
-		var d: Vector2 = (Vector2(cell) - (outcrop[0] as Vector2)) / (outcrop[1] as Vector2)
-		if d.length() + 0.25 * _noise.get_noise_2d(cell.x * 3.0, cell.y * 3.0) < 1.0:
-			return true
-	return false
+		_fill_ellipse(rock, outcrop[0], outcrop[1], 0.25)
+	for cell: Vector2i in rock.keys():
+		if haven_zone.has_point(cell) or _near(sea, cell, 2):
+			rock.erase(cell)
 
 
-## Marsh pools: zones whose style has "pools" (a noise threshold) get water
-## wherever the noise is above it, away from their edges.
+## Pools: styles with "pools" (a noise threshold) get water wherever the noise
+## is above it, deep enough inside their region and clear of other water.
 func _plan_pools() -> void:
-	for zone: Dictionary in zones:
-		if not zone.style.has("pools"):
-			continue
-		var rect: Rect2i = (zone.rect as Rect2i).grow(-6)
-		for y: int in range(rect.position.y, rect.end.y):
-			for x: int in range(rect.position.x, rect.end.x):
-				var n: float = _noise.get_noise_2d(x * 1.7 + 900.0, y * 1.7 - 300.0)
-				if n > zone.style.pools and not rock.has(Vector2i(x, y)):
-					water[Vector2i(x, y)] = true
+	for y: int in range(world.position.y, world.end.y):
+		for x: int in range(world.position.x, world.end.x):
+			var cell: Vector2i = Vector2i(x, y)
+			var style: Dictionary = _zone_of(cell).get("style", {})
+			if not style.has("pools") or rock.has(cell) or _share(cell) < POOL_SHARE:
+				continue
+			var n: float = _noise.get_noise_2d(x * 1.7 + 900.0, y * 1.7 - 300.0)
+			if n > style.pools and not _near(water, cell, 3):
+				pools[cell] = style.water_row
 	# Keep dry ground around everything placed in the world.
 	var spots: Array[Vector2i] = []
 	for entry: Dictionary in Layout.CAMPS + Layout.WAYSTONES + Layout.LANDMARKS:
@@ -186,12 +273,19 @@ func _plan_pools() -> void:
 	for npc: Dictionary in Layout.NPCS:
 		spots.append(Vector2i((npc.pos as Vector2) / 16.0))
 	for spot: Vector2i in spots:
-		if not _style_at(spot).has("pools"):
-			continue
 		for y: int in range(-3, 4):
 			for x: int in range(-3, 4):
 				if Vector2(x, y).length() < 3.5:
-					water.erase(spot + Vector2i(x, y))
+					pools.erase(spot + Vector2i(x, y))
+	water.merge(pools)
+
+
+## The strongest region's share of `cell`.
+func _share(cell: Vector2i) -> float:
+	var best: float = 0.0
+	for share: float in weights_at(cell):
+		best = maxf(best, share)
+	return best
 
 
 ## Rows between `cell` and Haven's nearest gate (north or south).
@@ -226,6 +320,11 @@ func _plan_reserved() -> void:
 			reserved[Vector2i(x, y)] = true
 	for camp: Dictionary in Layout.CAMPS:
 		_reserve(camp.cell, 4)
+		# Patrols walk straight from point to point: no trees in their way.
+		var lane: Dictionary = {}
+		_fill_line(lane, camp.get("route", []), 2.0, 0.0)
+		for cell: Vector2i in lane:
+			reserved[cell] = true
 	for stone: Dictionary in Layout.WAYSTONES:
 		_reserve(stone.cell, 3)
 	for gate: Dictionary in Layout.ENTRANCES:
@@ -266,6 +365,21 @@ func _fill_ellipse(cells: Dictionary, center: Vector2, radii: Vector2, wobble: f
 				cells[Vector2i(x, y)] = true
 
 
+## The polyline as a smooth curve through the same points.
+func _curve(points: Array) -> Array[Vector2]:
+	var out: Array[Vector2] = []
+	for i: int in points.size() - 1:
+		var a: Vector2 = points[i]
+		var b: Vector2 = points[i + 1]
+		var before: Vector2 = points[maxi(i - 1, 0)]
+		var after: Vector2 = points[mini(i + 2, points.size() - 1)]
+		var steps: int = maxi(1, ceili(a.distance_to(b) / 3.0))
+		for step: int in steps:
+			out.append(a.cubic_interpolate(b, before, after, float(step) / steps))
+	out.append(points.back())
+	return out
+
+
 func _fill_line(cells: Dictionary, points: Array, width: float, wobble: float) -> void:
 	for i: int in points.size() - 1:
 		var a: Vector2 = points[i]
@@ -291,19 +405,20 @@ func _save_map(tile_set: TileSet) -> Error:
 	var ground: TileMapLayer = _layer(root, "Ground", tile_set)
 	ground.z_index = -2
 	_paint_ground(ground)
-	# Zones may swap the grass and water terrains (style "grass_row" and
-	# "water_row"): each terrain gets its own layer.
+	# Regions may swap the grass and water terrains (style "grass_row" and
+	# "water_row"): each terrain gets its own layer. Moss and ash lie on top of
+	# grass that runs on under their edges, so patches blend without a seam.
 	var terrains: Array[Array] = [["Cobbles", cobbles, Terrain.COBBLE_ROW, Terrain.VARIANTS]]
 	var ground_cover: Dictionary = scenery.under_cliffs(grass)
 	terrains.append_array(
 		_split(ground_cover, "Grass", "grass_row", Terrain.GRASS_ROW, Terrain.VARIANTS)
 	)
-	terrains.append_array(_split(water, "Water", "water_row", Terrain.WATER_ROW, 1))
+	terrains.append_array(_split_water())
 	_paint_terrains(root, tile_set, terrains)
 	# Outdoor rock: a stone face two cells tall with a plateau on top, drawn over
 	# the ground. Where two looks meet, both layers overlap a cell so no seam shows.
 	_paint_cliffs(root, tile_set)
-	terrains = _split(scenery.tops, "Plateau", "plateau_row", Terrain.PLATEAU_ROW, 1, true)
+	terrains = _split(scenery.tops, "Plateau", "plateau_row", Terrain.PLATEAU_ROW, 1)
 	_paint_terrains(root, tile_set, terrains)
 	var shadows: TileMapLayer = _layer(root, "Shadows", tile_set)
 	shadows.z_index = -1
@@ -343,11 +458,11 @@ func _paint_terrains(root: Node2D, tile_set: TileSet, terrains: Array[Array]) ->
 			blend.material = glow
 
 
-## One layer of cliff faces per look (style "cliff", default "cliff").
+## One layer of cliff faces per look, chosen by the plateau on top.
 func _paint_cliffs(root: Node2D, tile_set: TileSet) -> void:
 	var by_look: Dictionary[StringName, Dictionary] = {}
 	for cell: Vector2i in rock:
-		var look: StringName = _style_at(cell).get("cliff", &"cliff")
+		var look: StringName = CLIFF_LOOKS[_row_for(cell, "plateau_row", Terrain.PLATEAU_ROW)]
 		if not by_look.has(look):
 			by_look[look] = {}
 		for d: Vector2i in [
@@ -362,29 +477,46 @@ func _paint_cliffs(root: Node2D, tile_set: TileSet) -> void:
 
 
 ## [layer name, cells, row, variants] per terrain row used by `cells`: the
-## style's `key` row, or `default_row` (with `variants`) when it has none.
+## region's `key` row, or `default_row` (with `variants`) when it has none. The
+## default comes first and runs on under the others' edges.
 func _split(
-	cells: Dictionary,
-	layer_name: String,
-	key: String,
-	default_row: int,
-	variants: int,
-	overlap: bool = false
+	cells: Dictionary, layer_name: String, key: String, default_row: int, variants: int
 ) -> Array[Array]:
-	var by_row: Dictionary[int, Dictionary] = {}
+	var by_row: Dictionary[int, Dictionary] = {default_row: {}}
+	var rows: Dictionary[Vector2i, int] = {}
 	for cell: Vector2i in cells:
-		var row: int = _style_at(cell).get(key, default_row)
+		var row: int = _row_for(cell, key, default_row)
+		rows[cell] = row
 		if not by_row.has(row):
 			by_row[row] = {}
 		by_row[row][cell] = true
-		if overlap:
-			for d: Vector2i in [Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN]:
-				if cells.has(cell + d):
-					by_row[row][cell + d] = true
+	for cell: Vector2i in cells:
+		for dy: int in range(-1, 2):
+			for dx: int in range(-1, 2):
+				var other: Vector2i = cell + Vector2i(dx, dy)
+				if cells.has(other) and rows[other] != rows[cell]:
+					by_row[default_row][cell] = true
 	var out: Array[Array] = []
 	for row: int in by_row:
 		var name: String = layer_name if row == default_row else "%s%d" % [layer_name, row]
 		out.append([name, by_row[row], row, variants if row == default_row else 1])
+	return out
+
+
+## Sea, rivers and ponds in one layer, then a layer per kind of pool.
+func _split_water() -> Array[Array]:
+	var open: Dictionary = {}
+	var by_row: Dictionary[int, Dictionary] = {}
+	for cell: Vector2i in water:
+		if not pools.has(cell):
+			open[cell] = true
+			continue
+		if not by_row.has(pools[cell]):
+			by_row[pools[cell]] = {}
+		by_row[pools[cell]][cell] = true
+	var out: Array[Array] = [["Water", open, Terrain.WATER_ROW, 1]]
+	for row: int in by_row:
+		out.append(["Water%d" % row, by_row[row], row, 1])
 	return out
 
 
@@ -442,15 +574,21 @@ func _add(parent: Node, child: Node) -> void:
 func _save_zones() -> Error:
 	DirAccess.make_dir_recursive_absolute(ZONE_DIR)
 	for entry: Dictionary in Layout.ZONES:
-		var zone: ZoneData = ZoneData.new()
-		zone.id = entry.id
-		zone.display_name = entry.name
-		zone.rect = entry.rect
-		zone.level_min = entry.levels.x
-		zone.level_max = entry.levels.y
-		zone.tint = entry.get("tint", Color.WHITE)
-		zone.fog = entry.get("fog", 0.0)
-		var err: Error = ResourceSaver.save(zone, ZONE_DIR + "%s.tres" % entry.id)
+		var err: Error = ResourceSaver.save(_zone_data(entry), ZONE_DIR + "%s.tres" % entry.id)
 		if err != OK:
 			return err
 	return OK
+
+
+func _zone_data(entry: Dictionary) -> ZoneData:
+	var zone: ZoneData = ZoneData.new()
+	zone.id = entry.id
+	zone.display_name = entry.name
+	zone.rect = entry.get("rect", Rect2i())
+	zone.hearts = PackedVector3Array(entry.get("hearts", []))
+	zone.label = entry.get("label", Vector2i.ZERO)
+	zone.level_min = entry.levels.x
+	zone.level_max = entry.levels.y
+	zone.tint = entry.get("tint", Color.WHITE)
+	zone.fog = entry.get("fog", 0.0)
+	return zone

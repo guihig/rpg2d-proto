@@ -117,12 +117,13 @@ func _seat_entrances() -> void:
 			for up: int in rows:
 				var cell: Vector2i = door + Vector2i(x, -up)
 				rock[cell] = true
-				for other: StringName in [&"water", &"path", &"cobbles", &"field"]:
+				for other: StringName in [&"water", &"pools", &"path", &"cobbles", &"field"]:
 					_cells(other).erase(cell)
 		for x: int in range(-APRON.x, APRON.x + 1):
 			for down: int in range(1, APRON.y + 1):
 				rock.erase(door + Vector2i(x, down))
 				_cells(&"water").erase(door + Vector2i(x, down))
+				_cells(&"pools").erase(door + Vector2i(x, down))
 		# Worn ground on the doorstep, so the road always reaches the door.
 		for x: int in range(-1, 2):
 			for down: int in range(1, 3):
@@ -266,8 +267,10 @@ func _fits(cell: Vector2i, prop: StringName) -> bool:
 	return true
 
 
-## Lily pads and the like ("water_decor") on open water, away from the banks.
+## Lily pads and the like ("water_decor") on pools, away from the banks.
 func _float_plant(decor: TileMapLayer, cell: Vector2i) -> void:
+	if not _cells(&"pools").has(cell):
+		return
 	var entries: Array = _b.call(&"_style_at", cell).get("water_decor", [])
 	if entries.is_empty() or decor.get_cell_source_id(cell + Vector2i.LEFT) >= 0:
 		return
