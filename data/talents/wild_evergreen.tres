@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="TalentData" format=3]
+
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="1_jc75n"]
+[ext_resource type="Script" path="res://src/progression/talents/talent_data.gd" id="2_bj8h0"]
+
+[resource]
+script = ExtResource("2_bj8h0")
+id = &"wild_evergreen"
+display_name = "Evergreen"
+description = "Healing past full HP becomes a shield of up to 25% of max HP, but potions heal half as much."
+kind = 3
+glyph = &"leaf"
+finished = false

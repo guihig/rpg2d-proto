@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="TalentData" format=3]
+
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="1_mpxqg"]
+[ext_resource type="Script" path="res://src/progression/talents/talent_data.gd" id="2_kis7t"]
+
+[resource]
+script = ExtResource("2_kis7t")
+id = &"druid_old_bark"
+display_name = "Old Bark"
+description = "Barkskin lasts 4 s longer."
+kind = 2
+glyph = &""
+level_required = 5
+skill_id = &"barkskin"
+skill_changes = Dictionary[StringName, Vector2]({
+&"duration": Vector2(4, 0)
+})

@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="TalentData" format=3]
+
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="1_vkd11"]
+[ext_resource type="Script" path="res://src/progression/talents/talent_data.gd" id="2_ul3v5"]
+
+[resource]
+script = ExtResource("2_ul3v5")
+id = &"hunt_open_ground"
+display_name = "Open Ground"
+description = "+15% damage to foes far from you."
+kind = 1
+glyph = &"bolt"
+finished = false

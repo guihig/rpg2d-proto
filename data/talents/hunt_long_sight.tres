@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="TalentData" format=3]
+
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="1_iwaev"]
+[ext_resource type="Script" path="res://src/progression/talents/talent_data.gd" id="2_ycuq1"]
+
+[resource]
+script = ExtResource("2_ycuq1")
+id = &"hunt_long_sight"
+display_name = "Long Sight"
+description = "Bullets fly 20% farther."
+kind = 1
+glyph = &"bolt"
+finished = false

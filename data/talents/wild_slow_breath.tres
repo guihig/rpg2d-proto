@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="TalentData" format=3]
+
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="1_54b8k"]
+[ext_resource type="Script" path="res://src/progression/talents/talent_data.gd" id="2_liecs"]
+
+[resource]
+script = ExtResource("2_liecs")
+id = &"wild_slow_breath"
+display_name = "Slow Breath"
+description = "Regain 1% of max HP per second when unhurt for 4 s."
+kind = 1
+glyph = &"leaf"
+finished = false

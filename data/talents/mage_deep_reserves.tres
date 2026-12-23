@@ -6,15 +6,16 @@
 [sub_resource type="Resource" id="Resource_ha1ap"]
 script = ExtResource("1_ak0fp")
 stat = &"max_mp"
-flat = 5.0
+flat = 10.0
 
 [resource]
 script = ExtResource("2_v02cy")
 id = &"mage_deep_reserves"
 display_name = "Deep Reserves"
-description = "+5 max MP and +25% mana regen per rank."
-max_rank = 3
-level_required = 3
+description = "+10 max MP and +40% mana regen."
+kind = 2
+glyph = &"drop"
 modifiers = Array[ExtResource("1_ak0fp")]([SubResource("Resource_ha1ap")])
-special = &"mana_regen"
-special_value = 0.25
+specials = Dictionary[StringName, float]({
+&"mana_regen": 0.4
+})

@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="TalentData" format=3]
+
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="1_ys5k4"]
+[ext_resource type="Script" path="res://src/progression/talents/talent_data.gd" id="2_rq0fr"]
+
+[resource]
+script = ExtResource("2_rq0fr")
+id = &"druid_deep_bloom"
+display_name = "Deep Bloom"
+description = "Bloom heals 50% more."
+kind = 2
+glyph = &"heart"
+specials = Dictionary[StringName, float]({
+&"bloom_heal": 0.5
+})

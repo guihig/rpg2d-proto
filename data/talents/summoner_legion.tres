@@ -7,7 +7,9 @@
 script = ExtResource("2_4hr0k")
 id = &"summoner_legion"
 display_name = "Legion"
-description = "One more spirit at a time."
-level_required = 4
-special = &"extra_minions"
-special_value = 1.0
+description = "Hold one more spirit."
+kind = 2
+glyph = &"ghost"
+specials = Dictionary[StringName, float]({
+&"extra_minions": 1.0
+})

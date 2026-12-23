@@ -18,6 +18,8 @@ signal hurt(info: DamageInfo)
 @export var invulnerability_time: float = 0.0
 
 var invulnerable: bool = false
+## Multiplier on hits before defense (talents).
+var damage_taken: float = 1.0
 var _iframes_left: float = 0.0
 
 
@@ -42,6 +44,8 @@ func receive(info: DamageInfo) -> bool:
 	if health != null and health.is_dead():
 		return false
 	var defense: float = stats.get_stat(&"defense") if stats else 0.0
+	if damage_taken != 1.0:
+		info.amount = maxi(1, roundi(info.amount * damage_taken))
 	info.amount = DamageCalc.mitigate(info.amount, defense)
 	if invulnerability_time > 0.0:
 		_iframes_left = invulnerability_time

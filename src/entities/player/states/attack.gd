@@ -36,6 +36,7 @@ var _move_factor: float = MOVE_FACTOR
 var _queued: bool = false
 ## Arc (radians) in which this swing cuts enemy bullets; negative: none.
 var _cut_arc: float = -1.0
+var _power_before: float = 1.0
 
 
 func enter(_previous: StringName, data: Dictionary) -> void:
@@ -69,6 +70,7 @@ func _enter_melee(charged: bool) -> void:
 	_duration = SPIN_TIME if charged else SLASH_TIME / speed
 	_second_pulse = charged and player.character.talents.value(&"spin_double") > 0.0
 	_hitbox = player.spin_hitbox if charged else player.slash_hitbox
+	_power_up(charged)
 	_hitbox.activate()
 	_cut_arc = TAU if charged else SLASH_ARC + CUT_ARC_BONUS
 	var base_angle: float = player.facing.angle()
@@ -106,6 +108,7 @@ func _enter_shadowstep() -> void:
 	_duration = SHADOWSTEP_TIME
 	_dashing = true
 	_hitbox = player.spin_hitbox
+	_power_up(true)
 	_hitbox.activate()
 	player.weapon_pivot.rotation = player.facing.angle()
 	player.movement.set_velocity(player.facing * SHADOWSTEP_SPEED)
@@ -120,12 +123,20 @@ func _enter_summon() -> void:
 	player.abilities.summon()
 
 
+## Sets this swing's damage; exit() puts the hitbox back.
+func _power_up(charged: bool) -> void:
+	_power_before = _hitbox.power
+	if charged:
+		_hitbox.power *= 1.0 + player.character.talents.value(&"charged_power")
+
+
 func _cut_bullets() -> void:
 	var pool: ProjectilePool = ProjectilePool.find(player.get_tree())
 	if pool == null:
 		return
+	var radius: float = CUT_RADIUS * (1.0 + player.character.talents.value(&"cut_radius"))
 	for spot: Vector2 in pool.cut(
-		player.global_position, player.facing, CUT_RADIUS, _cut_arc, &"enemy"
+		player.global_position, player.facing, radius, _cut_arc, &"enemy"
 	):
 		Fx.spark(player.get_parent(), spot)
 
@@ -141,6 +152,7 @@ func exit() -> void:
 		_tween.kill()
 	if _hitbox != null:
 		_hitbox.deactivate()
+		_hitbox.power = _power_before
 	player.weapon_sprite.visible = false
 
 

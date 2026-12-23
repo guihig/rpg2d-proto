@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="TalentData" format=3]
+
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="1_khned"]
+[ext_resource type="Script" path="res://src/progression/talents/talent_data.gd" id="2_llsnw"]
+
+[resource]
+script = ExtResource("2_llsnw")
+id = &"might_bullet_breaker"
+display_name = "Bullet Breaker"
+description = "Melee swings cut bullets in a 40% wider area."
+kind = 1
+glyph = &"sword"
+specials = Dictionary[StringName, float]({
+&"cut_radius": 0.4
+})

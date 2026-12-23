@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="TalentData" format=3]
+
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="1_a4cgp"]
+[ext_resource type="Script" path="res://src/progression/talents/talent_data.gd" id="2_2qgpg"]
+
+[sub_resource type="Resource" id="Resource_5gd5c"]
+script = ExtResource("1_a4cgp")
+stat = &"defense"
+flat = 4.0
+
+[resource]
+script = ExtResource("2_2qgpg")
+id = &"druid_thick_hide"
+display_name = "Thick Hide"
+description = "+4 defense."
+kind = 2
+glyph = &"shield"
+modifiers = Array[ExtResource("1_a4cgp")]([SubResource("Resource_5gd5c")])

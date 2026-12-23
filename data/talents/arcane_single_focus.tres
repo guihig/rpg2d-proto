@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="TalentData" format=3]
+
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="1_yebot"]
+[ext_resource type="Script" path="res://src/progression/talents/talent_data.gd" id="2_fqk23"]
+
+[resource]
+script = ExtResource("2_fqk23")
+id = &"arcane_single_focus"
+display_name = "Single Focus"
+description = "Skill 3 recharges twice as fast, but skill 1 is sealed."
+kind = 3
+specials = Dictionary[StringName, float]({
+&"skill_1_sealed": 1.0,
+&"skill_3_cooldown": -0.5
+})

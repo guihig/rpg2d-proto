@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="TalentData" format=3]
+
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="1_v2pls"]
+[ext_resource type="Script" path="res://src/progression/talents/talent_data.gd" id="2_rv1nb"]
+
+[resource]
+script = ExtResource("2_rv1nb")
+id = &"summoner_full_pack"
+display_name = "Full Pack"
+description = "Call the Pack binds one more spirit, and you can hold one more."
+kind = 2
+glyph = &""
+level_required = 3
+specials = Dictionary[StringName, float]({
+&"extra_minions": 1.0
+})
+skill_id = &"call_the_pack"
+skill_changes = Dictionary[StringName, Vector2]({
+&"amount": Vector2(1, 0)
+})

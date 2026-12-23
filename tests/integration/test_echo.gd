@@ -76,8 +76,8 @@ func test_echo_attunement_cuts_cost_and_cooldown() -> void:
 	var echo: EchoData = await _equip_echo()
 	var character: Character = player.character
 	character.level = 10
-	for talent: TalentData in character.class_data.talents:
-		assert_true(character.talents.learn(talent), talent.display_name)
+	var talents: TalentBook = character.talents
+	assert_true(talents.learn(talents.wheel.keys.find(&"mage_echo_attunement")))
 	assert_lt(player.echo_cost(echo), echo.mana_cost)
 	assert_almost_eq(player.echo_cooldown(echo), echo.cooldown * 0.6, 0.001)
 
@@ -87,7 +87,6 @@ func test_extra_shot_talents_widen_patterns() -> void:
 	var basic: BulletPattern = character.class_data.basic_pattern
 	assert_eq(player.boosted_pattern(basic, false), basic, "unchanged without talents")
 	character.level = 4
-	for i: int in 3:
-		character.talents.learn(character.class_data.talents[i])
+	character.talents.learn(character.talents.wheel.keys.find(&"mage_twin_bolts"))
 	assert_eq(player.boosted_pattern(basic, false).count, basic.count + 1)
 	assert_eq(basic.count, character.class_data.basic_pattern.count, "original untouched")

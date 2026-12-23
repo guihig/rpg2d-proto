@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="TalentData" format=3]
+
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="1_j8tl2"]
+[ext_resource type="Script" path="res://src/progression/talents/talent_data.gd" id="2_qmra8"]
+
+[resource]
+script = ExtResource("2_qmra8")
+id = &"rogue_thick_smoke"
+display_name = "Thick Smoke"
+description = "Smoke Veil's speed lasts 3 s longer."
+kind = 2
+glyph = &""
+level_required = 3
+skill_id = &"smoke_veil"
+skill_changes = Dictionary[StringName, Vector2]({
+&"duration": Vector2(3, 0)
+})

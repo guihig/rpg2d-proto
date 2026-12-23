@@ -1,7 +1,8 @@
 extends SceneTree
 ## Bot that plays the test room through the real input actions, for smoke tests
 ## and recordings (it presses the same actions a player would).
-##   godot --path . -s tools/autoplay.gd -- [secs] [class] [mode] [noecho] [noskills] [lv<N>]
+##   godot --path . -s tools/autoplay.gd -- [secs] [class] [mode] [noecho] [noskills] [notalents]
+##     [build=<talent key>,...] [lv<N>]
 ## Modes: hub, boss, burrows, hollow, meadow, wood, mire, ridge.
 ## With "boss" it starts in the Warden's raid arena (the Warden is level 9) with a
 ## level 8 character (or the level given as "lv<N>") with a rare weapon and
@@ -95,6 +96,8 @@ const NAV_CELL: float = 16.0
 const DODGE_EVERY: float = 0.8
 const SPIN_EVERY: float = 3.5
 const CHARGE_TIME: float = 0.55
+## A guess at how combat skills keep up with the level (9 -> 15).
+const SKILL_LEVELS_PER_LEVEL: float = 1.7
 
 var _duration: float = 15.0
 var _time: float = 0.0
@@ -110,6 +113,12 @@ var _next_dodge: float = 0.0
 var _potions: int = 0
 var _echoes: int = 0
 var _skills_used: int = 0
+## "build=<key>,<key>": talents to take first (TalentWheel.keys).
+var _build: PackedStringArray = []
+var _build_spots: Array[int] = []
+var _talent_goals: Array[int] = []
+## "notalents": leave every point unspent (to compare against).
+var _no_talents: bool = false
 ## "noskills": never press keys 1–3 (to compare against).
 var _no_skills: bool = false
 ## Short gap between skill presses (a press can land during an attack and be
@@ -169,6 +178,10 @@ func _initialize() -> void:
 	var character: Object = root.get_node(^"GameState").call(&"new_character", _class_id)
 	_ranged = character.get(&"class_data").get(&"attack_style") == 1
 	_no_skills = "noskills" in args
+	_no_talents = "notalents" in args
+	for arg: String in args:
+		if arg.begins_with("build="):
+			_build = arg.trim_prefix("build=").split(",")
 	if "night" in args:
 		character.get(&"clock").call(&"set_hour", 22.0)
 	elif "dusk" in args:
@@ -393,14 +406,37 @@ func _drive_ranged(player: Node2D, enemy: Node2D, distance: float) -> void:
 		_attack_timer = 0.3
 
 
-## Greedy: first node in branch order that takes a point, repeatedly.
+## Spends points on the talents named by "build=" first, then the class's own,
+## then its wedge's major talents and capstones (each with the path to it).
 func _spend_talents(character: Object) -> void:
 	var book: Object = character.get(&"talents")
-	if book.call(&"points_free") <= 0:
+	if _no_talents or book.call(&"points_free") <= 0:
 		return
-	for talent: Resource in character.get(&"class_data").get(&"talents"):
-		if book.call(&"learn", talent):
+	if _talent_goals.is_empty():
+		_talent_goals = _plan_talents(book.get(&"wheel"))
+	for spot: int in _talent_goals:
+		if book.call(&"has", spot):
+			continue
+		if book.call(&"learn", spot):
 			return
+		if spot in _build_spots:
+			return  # save up for it
+
+
+func _plan_talents(wheel: Resource) -> Array[int]:
+	var keys: Array = wheel.get(&"keys")
+	for key: String in _build:
+		if keys.has(StringName(key)):
+			_build_spots.append(keys.find(StringName(key)))
+		else:
+			push_warning("build: no talent '%s'" % key)
+	var goals: Array[int] = _build_spots.duplicate()
+	for kind: int in [2, 1, 3]:  # class, major, capstone (TalentData.Kind)
+		for spot: int in keys.size():
+			var talent: Resource = wheel.get(&"talents")[spot]
+			if talent.get(&"kind") == kind and wheel.call(&"class_of", spot) == _class_id:
+				goals.append(spot)
+	return goals
 
 
 ## Dodges sideways from the closest enemy bullet about to hit (at most once
@@ -610,6 +646,11 @@ func _gear_up(character: Object, max_rarity: int) -> void:
 func _level_up(character: Object, target: int) -> void:
 	while int(character.get(&"level")) < target:
 		character.call(&"add_xp", character.call(&"xp_to_next"))
+	# Combat skills a hero this far would have (they give talent points too).
+	for skill: StringName in [character.get(&"class_data").get(&"main_skill"), &"defense"]:
+		var skill_target: int = roundi(target * SKILL_LEVELS_PER_LEVEL)
+		while int(character.call(&"skill_level", skill)) < skill_target:
+			character.call(&"add_skill_xp", skill, 50)
 
 
 ## Open world: walk to the closest camp in the hunt area not visited yet,

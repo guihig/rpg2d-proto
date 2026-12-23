@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="TalentData" format=3]
+
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="1_4tcv4"]
+[ext_resource type="Script" path="res://src/progression/talents/talent_data.gd" id="2_uhidy"]
+
+[resource]
+script = ExtResource("2_uhidy")
+id = &"hunt_marked_prey"
+display_name = "Marked Prey"
+description = "+20% damage to bosses and elites."
+kind = 1
+glyph = &"sword"
+finished = false

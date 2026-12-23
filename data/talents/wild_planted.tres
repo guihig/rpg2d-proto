@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="TalentData" format=3]
+
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="1_8phad"]
+[ext_resource type="Script" path="res://src/progression/talents/talent_data.gd" id="2_fvxhg"]
+
+[resource]
+script = ExtResource("2_fvxhg")
+id = &"wild_planted"
+display_name = "Planted"
+description = "+35% power while standing still, but -15% move speed."
+kind = 3
+glyph = &"leaf"
+finished = false

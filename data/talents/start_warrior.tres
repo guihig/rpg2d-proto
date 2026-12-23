@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="TalentData" format=3]
+
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="1_op373"]
+[ext_resource type="Script" path="res://src/progression/talents/talent_data.gd" id="2_vu8d4"]
+
+[resource]
+script = ExtResource("2_vu8d4")
+id = &"start_warrior"
+display_name = "Warrior"
+description = "Every Warrior starts here."
+kind = 4

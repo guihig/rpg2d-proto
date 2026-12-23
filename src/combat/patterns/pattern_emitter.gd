@@ -69,6 +69,7 @@ func _emit_wave() -> void:
 			_pattern.lifetime
 		)
 		if projectile != null:
+			projectile.power = _pattern.power
 			projectile.configure_source(
 				source if source != null else owner, stats, attack_stat, skill, _pattern.pierce
 			)

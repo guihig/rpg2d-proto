@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="TalentData" format=3]
+
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="1_rqhym"]
+[ext_resource type="Script" path="res://src/progression/talents/talent_data.gd" id="2_tekky"]
+
+[resource]
+script = ExtResource("2_tekky")
+id = &"mage_wide_flame"
+display_name = "Wide Flame"
+description = "Ember Bolt fires 3 bolts in a fan, but its cooldown is 25% longer."
+kind = 2
+glyph = &""
+skill_id = &"ember_bolt"
+skill_changes = Dictionary[StringName, Vector2]({
+&"cooldown": Vector2(0, 0.25),
+&"pattern.count": Vector2(2, 0),
+&"pattern.spread_degrees": Vector2(24, 0)
+})

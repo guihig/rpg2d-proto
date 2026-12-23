@@ -7,7 +7,8 @@
 script = ExtResource("2_hf4pj")
 id = &"mage_echo_attunement"
 display_name = "Echo Attunement"
-description = "Echo powers recharge 40% faster and cost 30% less mana."
-level_required = 7
-special = &"echo_efficiency"
-special_value = 0.4
+description = "Echo recharges 40% faster and costs 30% less mana."
+kind = 2
+specials = Dictionary[StringName, float]({
+&"echo_efficiency": 0.4
+})

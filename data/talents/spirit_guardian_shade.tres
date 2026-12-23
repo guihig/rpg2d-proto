@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="TalentData" format=3]
+
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="1_ebwyn"]
+[ext_resource type="Script" path="res://src/progression/talents/talent_data.gd" id="2_kjc87"]
+
+[resource]
+script = ExtResource("2_kjc87")
+id = &"spirit_guardian_shade"
+display_name = "Guardian Shade"
+description = "While a spirit is out, take 8% less damage."
+kind = 1
+glyph = &"shield"
+finished = false

@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="TalentData" format=3]
+
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="1_nhehv"]
+[ext_resource type="Script" path="res://src/progression/talents/talent_data.gd" id="2_rcnmc"]
+
+[resource]
+script = ExtResource("2_rcnmc")
+id = &"ranger_triple_lance"
+display_name = "Triple Lance"
+description = "Piercing Shot fires 3 arrows in a narrow fan."
+kind = 2
+glyph = &""
+skill_id = &"piercing_shot"
+skill_changes = Dictionary[StringName, Vector2]({
+&"pattern.count": Vector2(2, 0),
+&"pattern.spread_degrees": Vector2(16, 0)
+})

@@ -6,13 +6,13 @@
 [sub_resource type="Resource" id="Resource_e1xl8"]
 script = ExtResource("1_q3ajh")
 stat = &"attack"
-percent = 0.08
+percent = 0.12
 
 [resource]
 script = ExtResource("2_gj13w")
 id = &"warrior_heavy_swings"
 display_name = "Heavy Swings"
-description = "+8% attack per rank."
-max_rank = 3
-level_required = 3
+description = "+12% attack."
+kind = 2
+glyph = &"sword"
 modifiers = Array[ExtResource("1_q3ajh")]([SubResource("Resource_e1xl8")])
