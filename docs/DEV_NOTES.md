@@ -294,6 +294,9 @@ the numbers to compare classes and catch regressions, not as absolute difficulty
   class wins at level 8 and 9 in 34–70 s; with 1 potion about half die once.
 
 ## Known issues / weak spots
+- One land (2026-12-23): the outer lands are thin on things to do (camps, herbs and four
+  landmarks, no waystones, quests or folk yet), and nothing but enemy levels warns you at
+  the High Pass.
 - Heroes walk and idle, but attacks are still the rotating weapon icon, and sprites only
   face left/right. The bot's test room still uses the old square walls (it's a dev room).
   The HUD still uses Godot's default font.

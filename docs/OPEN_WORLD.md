@@ -35,6 +35,30 @@ instanced zones with predefined maps (like WoW)". Decisions (asked):
   the nearest discovered waystone when you die, and the world map (M) can fast-travel
   between them.
 
+## One land (2026-12-23, replaces the zone grid above)
+
+User request (2026-12-23): "The map shouldnt be divided by zones soo abruptly, make one big
+map, that intersects the zones smoothly without looking like it". The four walled
+rectangles are gone; the places kept their cells, so quests, saves and bots still fit.
+
+- **World:** 288×216 cells (was 200×152), one landmass with a coastline (`COAST`) and sea
+  at the edge instead of rock. Mountains (`RANGES`) and the Emberrun river are landforms
+  with ways through, not borders. Roads curve and join into loops.
+- **Regions** (`RegionField`): each outdoor `ZoneData` is a few circles (`hearts`) bent by
+  noise. A cell has a weight per region (they add up to 1) that fades over a wide band.
+  - Ground: moss and ash lie in ragged patches over grass that runs on underneath.
+  - Trees, clutter and decor: `_style_at(cell)` picks a region by weight, so they mingle.
+  - Pools (bog, lava) need a 72% share, so they thin out before the border.
+  - Light and fog: the Overworld mixes `tint` and `fog` by weight where you stand.
+  - The name (banner, quests) is the strongest region, with a margin against flicker.
+- **More ways round:** Whisperwood now joins Ashen Ridge directly over the High Pass. The
+  level gap (3–5 to 7–9) is the only guard.
+- **Outer lands:** 19 more camps, 11 herb patches and 4 landmarks (Gull Point, the South
+  Strand, the High Pass, Cinder Shore).
+- Saves standing where a hill or water is now wake at the nearest found waystone.
+- `tests/integration/test_seamless_world.gd` walks the map: no jumps in light or fog, every
+  place can be reached from Haven, camp levels fit their region.
+
 ## How it's built (code)
 
 - `tools/build_world.gd` + `tools/content/world_layout.gd`: like the hub and dungeon

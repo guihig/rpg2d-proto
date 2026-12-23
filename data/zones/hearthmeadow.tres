@@ -6,6 +6,7 @@
 script = ExtResource("1_j2nev")
 id = &"hearthmeadow"
 display_name = "Hearthmeadow"
-rect = Rect2i(-33, -24, 96, 72)
+hearts = PackedVector3Array(14, 14, 30, -24, 22, 25, 24, 50, 24, 42, -24, 17)
+label = Vector2i(2, 34)
 level_min = 1
 level_max = 3

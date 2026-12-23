@@ -73,6 +73,8 @@ Follow-ups noticed during M2 (not blocking):
   (head, shoulders, chest, cloak, legs, feet), 22 armor items with generated icons; each
   class starts in its own outfit; 6 pieces at the merchant, 3 forge recipes. Armor is mostly
   cosmetic (chest +1 defense or magic) for now
+- [x] One land (2026-12-23): the zone rectangles became one continent whose regions fade into
+  each other (`RegionField`; see "One land" in `docs/OPEN_WORLD.md`)
 - [ ] Open world (plan: `docs/OPEN_WORLD.md`): seamless map with Haven + 4 zones, respawning
   camps with zone levels, dungeons/raid as instances that reset on leave, waystones
   - [x] Phase 1: framework + Hearthmeadow (Burrows instance): seamless world map built by

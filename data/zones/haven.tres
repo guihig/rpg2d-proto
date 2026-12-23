@@ -7,3 +7,4 @@ script = ExtResource("1_u2wyg")
 id = &"haven"
 display_name = "Haven"
 rect = Rect2i(0, 0, 30, 20)
+hearts = PackedVector3Array()

@@ -77,19 +77,19 @@ const HUB_TOUR: Array[Dictionary] = [
 	{"to": Vector2(792, 616)},
 	{"tap": &"interact", "wait": 1.5},
 ]
-## Open-world hunts: mode -> [character level, zone rect (cells), start marker,
+## Open-world hunts: mode -> [character level, region id, start marker,
 ## best weapon rarity the bot gets for its class (what a player would have found)].
 const HUNTS: Dictionary = {
-	"meadow": [2, Rect2(-33, -24, 96, 72), &"WaystoneBurrows", 0],
-	"wood": [4, Rect2(-33, -96, 96, 72), &"WaystoneThornwatch", 1],
-	"mire": [6, Rect2(63, -24, 96, 72), &"WaystoneMirestead", 2],
-	"ridge": [8, Rect2(63, -96, 96, 72), &"WaystoneEmberwatch", 2],
+	"meadow": [2, &"hearthmeadow", &"WaystoneBurrows", 0],
+	"wood": [4, &"whisperwood", &"WaystoneThornwatch", 1],
+	"mire": [6, &"mirefen", &"WaystoneMirestead", 2],
+	"ridge": [8, &"ashen_ridge", &"WaystoneEmberwatch", 2],
 }
 ## "gather": Gathering XP for the level a player would have by each zone
 ## (levels 1, 3, 5, 7; XpCurve.skill_xp_for_level).
 const GATHER_XP: Dictionary = {"meadow": 0, "wood": 174, "mire": 388, "ridge": 650}
 ## Hunt pathfinding grid: cells covering every outdoor zone.
-const NAV_REGION: Rect2i = Rect2i(-40, -100, 205, 155)
+const NAV_REGION: Rect2i = Rect2i(-81, -132, 288, 216)
 const NAV_CELL: float = 16.0
 ## A person can't dodge every bullet: at most one dodge this often (seconds).
 const DODGE_EVERY: float = 0.8
@@ -130,8 +130,8 @@ var _level: Node
 var _exiting: bool = false
 ## Open-world hunting ("wood"): camps already visited, and a stuck check.
 var _hunt: bool = false
-## Where the hunted camps are (map pixels).
-var _hunt_area: Rect2 = Rect2()
+## The region whose camps are hunted.
+var _hunt_region: StringName = &""
 var _visited: Array[Node] = []
 var _last_spot: Vector2 = Vector2.ZERO
 var _stuck_timer: float = 0.0
@@ -198,7 +198,7 @@ func _initialize() -> void:
 		var hunt: Array = HUNTS[args[2]]
 		_level_up(character, _level_arg(args, hunt[0]))
 		_gear_up(character, hunt[3])
-		_hunt_area = Rect2((hunt[1] as Rect2).position * 16.0, (hunt[1] as Rect2).size * 16.0)
+		_hunt_region = hunt[1]
 		root.get_node(^"GameState").set(&"spawn_point", hunt[2])
 		change_scene_to_file(HUB_SCENE)
 	elif args.size() > 2 and args[2] in ["burrows", "hollow"]:
@@ -623,7 +623,7 @@ func _walk_to_camp(player: Node2D, delta: float) -> void:
 		if camp == null or not camp.name.begins_with("Camp") or camp in _visited:
 			continue
 		var at: Vector2 = camp.call(&"center")
-		if not _hunt_area.has_point(at):
+		if not _in_hunt_region(at):
 			continue
 		var d: float = at.distance_to(player.global_position)
 		if best == null or d < best_at.distance_to(player.global_position):
@@ -687,7 +687,7 @@ func _closest_gather_node(player: Node2D) -> Node2D:
 		if (
 			not spot.call(&"can_pick")
 			or _ignored.get(spot, 0.0) > _time
-			or not _hunt_area.has_point(spot.global_position)
+			or not _in_hunt_region(spot.global_position)
 			or spot.get(&"data").call(&"check", character, true) != 0
 		):
 			continue
@@ -767,6 +767,10 @@ func _build_nav() -> void:
 			var grid: Vector2i = Vector2i((at / NAV_CELL).floor())
 			if _nav.is_in_boundsv(grid):
 				_nav.set_point_solid(grid)
+
+
+func _in_hunt_region(at: Vector2) -> bool:
+	return (current_scene.call(&"zone_at", at) as Resource).get(&"id") == _hunt_region
 
 
 func _closest_enemy(player: Node2D, area: Rect2 = Rect2()) -> Node2D:
