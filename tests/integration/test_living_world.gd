@@ -89,7 +89,7 @@ func test_minimap_centers_on_the_player() -> void:
 	await _load_world()
 	var minimap: Minimap = world.get_node(^"Minimap")
 	var at: Vector2 = world.player.global_position
-	assert_eq(minimap.to_screen(at, at), Minimap.POS + Minimap.SIZE / 2.0)
+	assert_eq(minimap.to_screen(at, at), Minimap.CENTER)
 	var east: Vector2 = minimap.to_screen(at + Vector2(160, 0), at)
-	assert_eq(east.x - (Minimap.POS.x + Minimap.SIZE.x / 2.0), 10.0 * Minimap.MAP_SCALE)
+	assert_eq(east.x - Minimap.CENTER.x, 10.0 * Minimap.MAP_SCALE)
 	assert_eq(minimap.map_origin, (world.get_node(^"WorldMapScreen") as WorldMapScreen).map_origin)

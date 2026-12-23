@@ -205,6 +205,17 @@ weak spots, and ideas not yet done. Update it when you finish a feature (alongsi
   every pool. Bots (60 s, wood/mire/ridge; 110 s hub): no deaths, the hub bot still reaches
   the Burrows.
 
+- **New UI, part 1: the HUD** (2026-12-23): user picked a "wooden bar and book" UI, then "two
+  lanterns" for life and mana, because orbs were "too close to path of exile". Life is a hearth
+  flame and mana a spirit flame, one at each end of a plank with skills 1–3, the Echo (R) and
+  the potion (Q). The minimap is round in the top right with the clock on a sign, quests are
+  under it, the boss plaque is at the top. Dropped from the screen: the bag strip (a "Bag full"
+  sign replaces it), gold (now on the bag screen), the class name, and the key line (shown only
+  at level 1). The bar and the plaque fade while the hero is behind them.
+  A blackletter title font was tried and dropped: "Warden" read as "Marden".
+  **Still to do:** the book for the menus (bag, talents, skills, quests, map); the menus still
+  have the old navy boxes and Godot's default font.
+
 ## Design decisions and why
 - **Crafting** (`tools/content/craft_content.gd`):
   - Recipes make items that also drop, so crafting is a reliable path to gear, not the only
@@ -311,7 +322,7 @@ the numbers to compare classes and catch regressions, not as absolute difficulty
   the High Pass.
 - Heroes walk and idle, but attacks are still the rotating weapon icon, and sprites only
   face left/right. The bot's test room still uses the old square walls (it's a dev room).
-  The HUD still uses Godot's default font.
+  The menus and floating numbers still use Godot's default font.
 - No audio yet.
 - The top-down bot can't aim ranged attacks (should fake mouse input).
 - Mage is fragile in packed rooms.
