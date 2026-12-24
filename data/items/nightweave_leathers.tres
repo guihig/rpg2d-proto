@@ -35,6 +35,7 @@ specials = Dictionary[StringName, float]({
 &"attack_speed": 0.08
 })
 power_text = "Melee attacks are 8% faster."
+set_id = &"the_nameless_hour"
 id = &"nightweave_leathers"
 display_name = "Nightweave Leathers"
 icon = SubResource("AtlasTexture_20ex3")

@@ -35,6 +35,7 @@ specials = Dictionary[StringName, float]({
 &"mana_regen": 0.25
 })
 power_text = "Bloom heals 50% more and mana comes back 25% faster."
+set_id = &"the_eldertide"
 id = &"eldest_root"
 display_name = "Eldest Root"
 icon = SubResource("AtlasTexture_gywcv")

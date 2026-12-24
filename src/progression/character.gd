@@ -242,11 +242,13 @@ func stat_block() -> StatBlock:
 	return class_data.stats_at_level(level)
 
 
-## Equipment + skill bonuses, as StatModifiers tagged by source.
+## Equipment, set, talent and skill bonuses, as StatModifiers tagged by source.
 func modifiers() -> Array[StatModifier]:
 	var result: Array[StatModifier] = []
 	for stack: ItemStack in equipment.values():
 		result.append_array(stack.modifiers(SOURCE_EQUIPMENT))
+	for bonus: SetBonus in GearSets.active(equipment):
+		result.append_array(bonus.modifiers_for(class_data, SOURCE_EQUIPMENT))
 	result.append_array(talents.modifiers(SOURCE_TALENTS))
 	for skill: StringName in SKILLS:
 		var bonus_levels: int = skill_level(skill) - 1
@@ -305,14 +307,9 @@ func unequip(slot: EquipmentData.Slot) -> bool:
 	return true
 
 
-## Legendary powers work like talents: TalentBook.value adds them up.
+## Legendary powers and set bonuses work like talents: TalentBook.value adds them up.
 func _sync_gear_powers() -> void:
-	var specials: Dictionary[StringName, float] = {}
-	for stack: ItemStack in equipment.values():
-		var worn: Dictionary[StringName, float] = (stack.item as EquipmentData).specials
-		for special: StringName in worn:
-			specials[special] = specials.get(special, 0.0) + worn[special]
-	talents.set_gear_specials(specials)
+	talents.set_gear_specials(GearSets.specials(equipment))
 
 
 # --- Save data ----------------------------------------------------------

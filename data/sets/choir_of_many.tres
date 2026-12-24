@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="GearSetData" format=3]
+
+[ext_resource type="Script" path="res://src/items/equipment/set_bonus.gd" id="1_heton"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="2_12hms"]
+[ext_resource type="Script" path="res://src/items/equipment/gear_set_data.gd" id="3_g1jm7"]
+
+[sub_resource type="Resource" id="Resource_f0qis"]
+script = ExtResource("2_12hms")
+stat = &"max_hp"
+flat = 10.0
+
+[sub_resource type="Resource" id="Resource_u2j8e"]
+script = ExtResource("2_12hms")
+stat = &"defense"
+flat = 5.0
+
+[sub_resource type="Resource" id="Resource_jglys"]
+script = ExtResource("1_heton")
+modifiers = Array[ExtResource("2_12hms")]([SubResource("Resource_f0qis"), SubResource("Resource_u2j8e")])
+
+[sub_resource type="Resource" id="Resource_lk50b"]
+script = ExtResource("1_heton")
+pieces = 3
+specials = Dictionary[StringName, float]({
+&"mana_regen": 0.2,
+&"minion_power": 0.2
+})
+text = "Spirits deal 20% more damage and mana comes back 20% faster."
+
+[resource]
+script = ExtResource("3_g1jm7")
+id = &"choir_of_many"
+display_name = "Choir of Many"
+made_for = &"summoner"
+pieces = Array[StringName]([&"choirbound_rod", &"lanternhorn_circlet", &"many_voices_vestment"])
+bonuses = Array[ExtResource("1_heton")]([SubResource("Resource_jglys"), SubResource("Resource_lk50b")])

@@ -34,6 +34,7 @@ specials = Dictionary[StringName, float]({
 &"spin_double": 1.0
 })
 power_text = "Your charged spin strikes twice."
+set_id = &"oath_of_the_sun"
 id = &"mountainfall"
 display_name = "Mountainfall"
 icon = SubResource("AtlasTexture_8wk12")

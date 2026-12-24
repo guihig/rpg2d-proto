@@ -34,6 +34,7 @@ specials = Dictionary[StringName, float]({
 &"skill_cooldown": -0.15
 })
 power_text = "Skills are ready 15% sooner."
+set_id = &"the_quiet_stars"
 id = &"skyglass_staff"
 display_name = "Skyglass Staff"
 icon = SubResource("AtlasTexture_udbos")

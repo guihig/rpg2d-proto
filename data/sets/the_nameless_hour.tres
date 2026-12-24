@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="GearSetData" format=3]
+
+[ext_resource type="Script" path="res://src/items/equipment/set_bonus.gd" id="1_ouqnk"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="2_gosju"]
+[ext_resource type="Script" path="res://src/items/equipment/gear_set_data.gd" id="3_fd8p8"]
+
+[sub_resource type="Resource" id="Resource_qfxg4"]
+script = ExtResource("2_gosju")
+stat = &"max_hp"
+flat = 10.0
+
+[sub_resource type="Resource" id="Resource_48byl"]
+script = ExtResource("2_gosju")
+stat = &"move_speed"
+percent = 0.04
+
+[sub_resource type="Resource" id="Resource_tpuaw"]
+script = ExtResource("1_ouqnk")
+modifiers = Array[ExtResource("2_gosju")]([SubResource("Resource_qfxg4"), SubResource("Resource_48byl")])
+
+[sub_resource type="Resource" id="Resource_uhh2g"]
+script = ExtResource("1_ouqnk")
+pieces = 3
+specials = Dictionary[StringName, float]({
+&"dash_guard": 0.2,
+&"heal_on_kill": 0.02
+})
+text = "Shadowstep shields you longer and kills heal 2% of your health."
+
+[resource]
+script = ExtResource("3_fd8p8")
+id = &"the_nameless_hour"
+display_name = "The Nameless Hour"
+made_for = &"rogue"
+pieces = Array[StringName]([&"hushfang", &"thornkiss", &"nameless_cowl", &"nightweave_leathers"])
+bonuses = Array[ExtResource("1_ouqnk")]([SubResource("Resource_tpuaw"), SubResource("Resource_uhh2g")])

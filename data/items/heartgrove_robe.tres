@@ -35,6 +35,7 @@ specials = Dictionary[StringName, float]({
 &"bloom_heal": 0.4
 })
 power_text = "Bloom heals 40% more."
+set_id = &"the_eldertide"
 id = &"heartgrove_robe"
 display_name = "Heartgrove Robe"
 icon = SubResource("AtlasTexture_smwft")

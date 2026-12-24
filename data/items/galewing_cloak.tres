@@ -30,6 +30,7 @@ specials = Dictionary[StringName, float]({
 &"extra_charged_shots": 1.0
 })
 power_text = "Charged volleys fire one more shot."
+set_id = &"flight_of_the_gale"
 id = &"galewing_cloak"
 display_name = "Galewing Cloak"
 icon = SubResource("AtlasTexture_u1dpf")

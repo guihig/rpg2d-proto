@@ -30,6 +30,7 @@ specials = Dictionary[StringName, float]({
 &"mana_regen": 0.3
 })
 power_text = "Mana comes back 30% faster."
+set_id = &"the_quiet_stars"
 id = &"quiet_stars_robe"
 display_name = "Robe of Quiet Stars"
 icon = SubResource("AtlasTexture_0abf0")

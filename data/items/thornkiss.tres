@@ -34,6 +34,7 @@ specials = Dictionary[StringName, float]({
 &"heal_on_kill": 0.04
 })
 power_text = "Kills heal 4% of your health."
+set_id = &"the_nameless_hour"
 id = &"thornkiss"
 display_name = "Thornkiss"
 icon = SubResource("AtlasTexture_clgb1")

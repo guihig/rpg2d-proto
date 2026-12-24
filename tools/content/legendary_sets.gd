@@ -1,0 +1,95 @@
+extends RefCounted
+## The set each class's legendary gear makes up (see set_content.gd for the
+## format). A class has one weapon slot and two armor pieces in its set, so the
+## first bonus comes with two pieces and the last with all three.
+##
+## The two-piece bonus keeps you alive (legendaries hit harder than epics but
+## are not tougher); the three-piece bonus feeds the class's own way to fight.
+
+const DEFS: Dictionary[StringName, Array] = {
+	&"oath_of_the_sun":
+	[
+		"Oath of the Sun",
+		&"warrior",
+		[&"dawnkeeper", &"mountainfall", &"sunforged_helm", &"sunforged_plate"],
+		[
+			[2, [[&"max_hp", 10], [&"defense", 3]]],
+			[
+				3,
+				[],
+				{&"charge_time": -0.2, &"charged_power": 0.1},
+				"Charged attacks are ready 20% sooner and hit 10% harder."
+			],
+		]
+	],
+	&"flight_of_the_gale":
+	[
+		"Flight of the Gale",
+		&"ranger",
+		[&"skysplinter", &"galewoven_jerkin", &"galewing_cloak"],
+		[
+			[2, [[&"max_hp", 10], [&"defense", 4]]],
+			[
+				3,
+				[],
+				{&"extra_charged_shots": 1.0, &"charge_time": -0.2},
+				"Charged volleys are ready 20% sooner and fire one more shot."
+			],
+		]
+	],
+	&"the_quiet_stars":
+	[
+		"The Quiet Stars",
+		&"mage",
+		[&"skyglass_staff", &"first_light_quill", &"starbrim_hat", &"quiet_stars_robe"],
+		[
+			[2, [[&"max_hp", 10], [&"defense", 5]]],
+			[
+				3,
+				[],
+				{&"skill_cooldown": -0.15, &"mana_regen": 0.2},
+				"Skills are ready 15% sooner and mana comes back 20% faster."
+			],
+		]
+	],
+	&"the_nameless_hour":
+	[
+		"The Nameless Hour",
+		&"rogue",
+		[&"hushfang", &"thornkiss", &"nameless_cowl", &"nightweave_leathers"],
+		[
+			[2, [[&"max_hp", 10], [&"move_speed", 0, 0.04]]],
+			[
+				3,
+				[],
+				{&"dash_guard": 0.2, &"heal_on_kill": 0.02},
+				"Shadowstep shields you longer and kills heal 2% of your health."
+			],
+		]
+	],
+	&"choir_of_many":
+	[
+		"Choir of Many",
+		&"summoner",
+		[&"choirbound_rod", &"lanternhorn_circlet", &"many_voices_vestment"],
+		[
+			[2, [[&"max_hp", 10], [&"defense", 5]]],
+			[
+				3,
+				[],
+				{&"minion_power": 0.2, &"mana_regen": 0.2},
+				"Spirits deal 20% more damage and mana comes back 20% faster."
+			],
+		]
+	],
+	&"the_eldertide":
+	[
+		"The Eldertide",
+		&"druid",
+		[&"eldest_root", &"eldertide_crown", &"heartgrove_robe"],
+		[
+			[2, [[&"max_hp", 10], [&"max_mp", 10]]],
+			[3, [[&"power", 0, 0.12]], {&"bloom_heal": 0.25}, "Bloom heals 25% more."],
+		]
+	],
+}
