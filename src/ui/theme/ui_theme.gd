@@ -65,21 +65,9 @@ static func draw_bar(
 	)
 
 
-static func draw_text(
-	canvas: CanvasItem,
-	pos: Vector2,
-	text: String,
-	color: Color = TEXT,
-	size: int = FONT_SIZE,
-	align: HorizontalAlignment = HORIZONTAL_ALIGNMENT_LEFT,
-	width: float = -1.0
-) -> void:
-	canvas.draw_string(ThemeDB.fallback_font, pos, text, align, width, size, color)
-
-
 ## Splits text into lines that fit `width` pixels (word wrap; keeps "\n").
 static func wrap(text: String, width: float, size: int = FONT_SIZE) -> PackedStringArray:
-	var font: Font = ThemeDB.fallback_font
+	var font: Font = PixelText.SMALL
 	var result: PackedStringArray = []
 	for paragraph: String in text.split("\n"):
 		var line: String = ""

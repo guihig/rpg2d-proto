@@ -20,7 +20,7 @@
 - [x] 64 GUT tests (unit + integration on real scenes) and `tools/autoplay.gd` bot for smoke tests/recordings
 
 Follow-ups noticed during M1 (not blocking):
-- Pixel font for HUD/damage numbers (the default font is a placeholder)
+- ~~Pixel font for HUD/damage numbers~~ (done: Tiny5 and Jersey 10)
 - Real sprite animations (current: single frames + procedural bob/squash)
 - Stamina for dodge (GDD) and enemy wandering while idle
 - Enemy bodies don't block the player (intentional for now; revisit with real level design)
@@ -155,7 +155,8 @@ Follow-ups noticed during M2 (not blocking):
     boss plaque, pixel fonts
   - [x] Menus as an open book: bag (compares with worn gear), talents, skills, quests, map,
     shop, stash, crafting; dialogue, title and character creator in the same look
-- [x] Pixel font everywhere (Tiny5 is the project's default font)
+- [x] Pixel font everywhere (Tiny5 is the project's default font), at its own size on whole pixels
+  for world text too (floating text, quest marks, names, prompts)
 - [ ] Art follow-ups: attack frames, particles
 
 ## Milestone 4+

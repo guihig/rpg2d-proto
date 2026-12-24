@@ -3,15 +3,12 @@ extends Node
 ## Cosmetic randomness here uses randf() on purpose: it must not consume
 ## GameState.rng, or visuals would change loot/combat outcomes.
 
-const TEXT_RISE: float = 14.0
-const TEXT_TIME: float = 0.6
 const SPARK_COLOR: Color = Color(1.0, 0.95, 0.75)
 const SPARK_TIME: float = 0.16
 
 ## Unscaled seconds of hitstop left. Counted in frame time (not wall-clock), so
 ## it stays correct when frames are slow (recording, weak machines).
 var _hitstop_left: float = 0.0
-var _label_settings: Dictionary[Color, LabelSettings] = {}
 # Stacking for texts spawned close together, so they don't overlap.
 var _last_text_pos: Vector2 = Vector2.INF
 var _last_text_frame: int = -1000
@@ -71,13 +68,6 @@ func spark(parent: Node, world_pos: Vector2) -> void:
 func float_text(parent: Node, world_pos: Vector2, text: String, color: Color) -> void:
 	if parent == null or not parent.is_inside_tree():
 		return
-	var label: Label = Label.new()
-	label.text = text
-	label.label_settings = _settings_for(color)
-	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	label.size = Vector2(64, 12)
-	label.z_index = 50
-	CaveLighting.unshaded(label)
 	var frame: int = Engine.get_physics_frames()
 	if frame - _last_text_frame < 12 and world_pos.distance_to(_last_text_pos) < 24.0:
 		_text_stack += 1
@@ -85,22 +75,7 @@ func float_text(parent: Node, world_pos: Vector2, text: String, color: Color) ->
 		_text_stack = 0
 	_last_text_frame = frame
 	_last_text_pos = world_pos
-	label.position = world_pos + Vector2(-32 + randf_range(-3, 3), -14 - 11 * _text_stack)
-	parent.add_child(label)
-	var tween: Tween = label.create_tween().set_parallel()
-	tween.tween_property(label, "position:y", label.position.y - TEXT_RISE, TEXT_TIME).set_ease(
-		Tween.EASE_OUT
-	)
-	tween.tween_property(label, "modulate:a", 0.0, TEXT_TIME * 0.4).set_delay(TEXT_TIME * 0.6)
-	tween.chain().tween_callback(label.queue_free)
-
-
-func _settings_for(color: Color) -> LabelSettings:
-	if not _label_settings.has(color):
-		var settings: LabelSettings = LabelSettings.new()
-		settings.font_size = 8
-		settings.font_color = color
-		settings.outline_size = 3
-		settings.outline_color = Color(0.08, 0.05, 0.1)
-		_label_settings[color] = settings
-	return _label_settings[color]
+	var floating: FloatingText = FloatingText.new(text, color)
+	floating.position = world_pos + Vector2(randf_range(-3, 3), -6 - 11 * _text_stack)
+	parent.add_child(floating)
+	floating.rise()
