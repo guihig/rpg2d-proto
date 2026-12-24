@@ -8,6 +8,8 @@ const GROUP: StringName = &"player"
 ## Hold attack this long for a charged attack.
 const CHARGE_TIME: float = 0.55
 const DODGE_COOLDOWN: float = 0.35
+## Talents never cut the dodge cooldown below this share.
+const MIN_DODGE_RATIO: float = 0.15
 const CHARGE_COLOR: Color = Color(1.0, 0.85, 0.35)
 ## Skill XP per point of damage dealt / taken.
 const SKILL_XP_PER_DAMAGE: int = 4
@@ -87,6 +89,10 @@ func _ready() -> void:
 	skills.name = "ClassSkills"
 	skills.player = self
 	add_child(skills)
+	var effects: TalentEffects = TalentEffects.new()
+	effects.name = "TalentEffects"
+	effects.player = self
+	add_child(effects)
 	mana = max_mana()
 
 
@@ -110,7 +116,7 @@ func _physics_process(delta: float) -> void:
 		_echo_cooldown_left -= delta
 	if _guard_left > 0.0:
 		_guard_left -= delta
-		if _guard_left <= 0.0:
+		if _guard_left <= 0.0 and state_machine.get_current_name() != &"Dodge":
 			hurtbox.invulnerable = false
 			sprite.modulate = Color.WHITE
 	if not health.is_dead():
@@ -184,30 +190,39 @@ func max_mana() -> int:
 	return int(stats.get_stat(&"max_mp"))
 
 
-## Minion shot plus the Empowered Spirits talent's extra bolts.
+## Minion shot with the talents' extra bolts and power.
 func boosted_minion_pattern(pattern: BulletPattern) -> BulletPattern:
-	var extra: int = int(character.talents.value(&"minion_shots"))
-	if pattern == null or extra <= 0:
-		return pattern
-	var boosted: BulletPattern = pattern.duplicate()
-	boosted.count += extra
-	boosted.spread_degrees = maxf(boosted.spread_degrees, 0.0) + 12.0 * extra
-	return boosted
+	return _boosted(
+		pattern,
+		int(character.talents.value(&"minion_shots")),
+		12.0,
+		character.talents.value(&"minion_power")
+	)
 
 
 ## Class pattern plus talent extra shots (spread widened to fit them).
 func boosted_pattern(pattern: BulletPattern, charged: bool) -> BulletPattern:
-	if pattern == null:
-		return null
-	var extra: int = int(
-		character.talents.value(&"extra_charged_shots" if charged else &"extra_shots")
-	)
-	if extra <= 0:
+	var talents: TalentBook = character.talents
+	if charged:
+		return _boosted(
+			pattern,
+			int(talents.value(&"extra_charged_shots")),
+			10.0,
+			talents.value(&"charged_power")
+		)
+	return _boosted(pattern, int(talents.value(&"extra_shots")), 10.0, 0.0)
+
+
+func _boosted(
+	pattern: BulletPattern, extra: int, degrees_each: float, power: float
+) -> BulletPattern:
+	if pattern == null or (extra <= 0 and power == 0.0):
 		return pattern
 	var boosted: BulletPattern = pattern.duplicate()
 	boosted.count += extra
+	boosted.power *= 1.0 + power
 	if boosted.spread_degrees < 360.0:
-		boosted.spread_degrees = maxf(boosted.spread_degrees, 0.0) + 10.0 * extra
+		boosted.spread_degrees = maxf(boosted.spread_degrees, 0.0) + degrees_each * extra
 	return boosted
 
 
@@ -235,7 +250,9 @@ func can_dodge() -> bool:
 
 
 func start_dodge_cooldown() -> void:
-	_dodge_cooldown_left = DODGE_COOLDOWN * (1.0 + character.talents.value(&"dodge_cooldown"))
+	_dodge_cooldown_left = (
+		DODGE_COOLDOWN * maxf(MIN_DODGE_RATIO, 1.0 + character.talents.value(&"dodge_cooldown"))
+	)
 
 
 ## Shared by Idle and Move: attacks, dodges, potions. True if handled.
@@ -336,6 +353,10 @@ func guard(seconds: float, tint: Color) -> void:
 	_guard_left = maxf(_guard_left, seconds)
 	hurtbox.invulnerable = true
 	sprite.modulate = tint
+
+
+func is_guarded() -> bool:
+	return _guard_left > 0.0
 
 
 # --- XP -----------------------------------------------------------------

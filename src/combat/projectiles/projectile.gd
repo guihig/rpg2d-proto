@@ -34,6 +34,7 @@ func launch(
 	velocity = p_velocity
 	team = p_team
 	base_damage = damage
+	power = 1.0
 	collision_mask = hurtbox_mask | WORLD_MASK
 	color = Color("ff4f6d") if p_team == &"enemy" else Color("6fe3ff")
 	_life = lifetime

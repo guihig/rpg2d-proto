@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="TalentData" format=3]
+
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="1_mmd3r"]
+[ext_resource type="Script" path="res://src/progression/talents/talent_data.gd" id="2_v764k"]
+
+[resource]
+script = ExtResource("2_v764k")
+id = &"warrior_lasting_cry"
+display_name = "Lasting Cry"
+description = "Battle Cry lasts 4 s longer."
+kind = 2
+glyph = &""
+level_required = 5
+skill_id = &"battle_cry"
+skill_changes = Dictionary[StringName, Vector2]({
+&"duration": Vector2(4, 0)
+})

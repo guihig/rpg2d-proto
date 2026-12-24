@@ -8,6 +8,8 @@ script = ExtResource("2_vgcef")
 id = &"ranger_volley_master"
 display_name = "Volley Master"
 description = "Charged volleys fire 2 extra arrows."
-level_required = 7
-special = &"extra_charged_shots"
-special_value = 2.0
+kind = 2
+glyph = &"bolt"
+specials = Dictionary[StringName, float]({
+&"extra_charged_shots": 2.0
+})

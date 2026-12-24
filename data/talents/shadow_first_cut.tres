@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="TalentData" format=3]
+
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="1_gh8xm"]
+[ext_resource type="Script" path="res://src/progression/talents/talent_data.gd" id="2_lb6u5"]
+
+[resource]
+script = ExtResource("2_lb6u5")
+id = &"shadow_first_cut"
+display_name = "First Cut"
+description = "+30% damage to foes at full HP."
+kind = 1
+glyph = &"sword"
+finished = false

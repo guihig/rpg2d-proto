@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="TalentData" format=3]
+
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="1_mcmno"]
+[ext_resource type="Script" path="res://src/progression/talents/talent_data.gd" id="2_aepwe"]
+
+[resource]
+script = ExtResource("2_aepwe")
+id = &"arcane_slipstream"
+display_name = "Slipstream"
+description = "Blinks and dashes go 25% farther."
+kind = 1
+glyph = &"boot"
+skill_kinds = Array[int]([1, 2])
+skill_changes = Dictionary[StringName, Vector2]({
+&"distance": Vector2(0, 0.25)
+})

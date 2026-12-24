@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="TalentData" format=3]
+
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="1_n1xtj"]
+[ext_resource type="Script" path="res://src/progression/talents/talent_data.gd" id="2_vyj8t"]
+
+[resource]
+script = ExtResource("2_vyj8t")
+id = &"might_long_shout"
+display_name = "Long Shout"
+description = "Buff skills last 20% longer."
+kind = 1
+skill_kinds = Array[int]([3])
+skill_changes = Dictionary[StringName, Vector2]({
+&"duration": Vector2(0, 0.2)
+})

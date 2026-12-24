@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="TalentData" format=3]
+
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="1_oe4bb"]
+[ext_resource type="Script" path="res://src/progression/talents/talent_data.gd" id="2_3xp3f"]
+
+[resource]
+script = ExtResource("2_3xp3f")
+id = &"spirit_shared_life"
+display_name = "Shared Life"
+description = "Spirits heal you for 5% of the damage they deal, but never crit."
+kind = 3
+glyph = &"heart"
+finished = false

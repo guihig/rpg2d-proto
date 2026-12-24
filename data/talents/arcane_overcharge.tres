@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="TalentData" format=3]
+
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="1_p4hu5"]
+[ext_resource type="Script" path="res://src/progression/talents/talent_data.gd" id="2_4m735"]
+
+[resource]
+script = ExtResource("2_4m735")
+id = &"arcane_overcharge"
+display_name = "Overcharge"
+description = "Charged attacks charge 20% faster."
+kind = 1
+specials = Dictionary[StringName, float]({
+&"charge_time": -0.2
+})

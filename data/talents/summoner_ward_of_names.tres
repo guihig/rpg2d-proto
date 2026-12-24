@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="TalentData" format=3]
+
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="1_yirda"]
+[ext_resource type="Script" path="res://src/progression/talents/talent_data.gd" id="2_yinec"]
+
+[resource]
+script = ExtResource("2_yinec")
+id = &"summoner_ward_of_names"
+display_name = "Ward of Names"
+description = "Soul Ward also heals 20% of max HP and gives +15% move speed."
+kind = 2
+glyph = &""
+level_required = 5
+skill_id = &"soul_ward"
+skill_changes = Dictionary[StringName, Vector2]({
+&"cast_heal": Vector2(0.2, 0)
+})
+skill_buffs = Dictionary[StringName, Vector2]({
+&"move_speed": Vector2(0, 0.15)
+})

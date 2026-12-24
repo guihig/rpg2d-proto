@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="TalentData" format=3]
+
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="1_46ff5"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="2_oen8n"]
+[ext_resource type="Script" path="res://src/progression/talents/talent_data.gd" id="3_ys3we"]
+
+[sub_resource type="Resource" id="Resource_ywrpb"]
+script = ExtResource("1_46ff5")
+count = 5
+spread_degrees = 50.0
+speed = 250.0
+damage = 2
+power = 0.6
+lifetime = 0.55
+windup = 0.0
+
+[resource]
+script = ExtResource("3_ys3we")
+id = &"ranger_parting_volley"
+display_name = "Parting Volley"
+description = "Vault ends with a fan of 5 arrows."
+kind = 2
+glyph = &""
+level_required = 3
+skill_id = &"vault"
+extra_pattern = SubResource("Resource_ywrpb")

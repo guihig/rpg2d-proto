@@ -7,6 +7,8 @@ extends Resource
 @export_range(0.0, 360.0) var spread_degrees: float = 0.0
 @export var speed: float = 90.0
 @export var damage: int = 3
+## Multiplier on each bullet's whole hit (damage + attack stat).
+@export var power: float = 1.0
 @export_range(1, 32) var waves: int = 1
 @export var wave_delay: float = 0.2
 @export var rotation_per_wave_degrees: float = 0.0

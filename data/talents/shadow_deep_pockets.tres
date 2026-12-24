@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="TalentData" format=3]
+
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="1_u15i5"]
+[ext_resource type="Script" path="res://src/progression/talents/talent_data.gd" id="2_k6h0l"]
+
+[resource]
+script = ExtResource("2_k6h0l")
+id = &"shadow_deep_pockets"
+display_name = "Deep Pockets"
+description = "+20% gold from foes."
+kind = 1
+finished = false

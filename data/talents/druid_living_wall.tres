@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="TalentData" format=3]
+
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="1_cu0j6"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="2_gof3w"]
+[ext_resource type="Script" path="res://src/progression/talents/talent_data.gd" id="3_h3ypm"]
+
+[sub_resource type="Resource" id="Resource_6eeqa"]
+script = ExtResource("1_cu0j6")
+count = 14
+spread_degrees = 360.0
+damage = 2
+power = 0.6
+lifetime = 0.8
+windup = 0.0
+
+[resource]
+script = ExtResource("3_h3ypm")
+id = &"druid_living_wall"
+display_name = "Living Wall"
+description = "Barkskin also fires a ring of 14 thorns."
+kind = 2
+glyph = &""
+level_required = 5
+skill_id = &"barkskin"
+extra_pattern = SubResource("Resource_6eeqa")

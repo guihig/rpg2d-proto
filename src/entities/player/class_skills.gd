@@ -6,31 +6,38 @@ extends Node
 
 const SLOTS: int = 3
 const HINT_COLOR: Color = Color(0.8, 0.8, 0.8)
+## Pause between a burst's last wave and its after-wave.
+const AFTER_WAVE_DELAY: float = 0.18
 const BUFF_SOURCE_PREFIX: String = "buff_"
 
 var player: Player
 var _cooldowns: Array[float] = [0.0, 0.0, 0.0]
 ## Buff source -> seconds left.
 var _buffs: Dictionary[StringName, float] = {}
-var _emitter: PatternEmitter
+## One per key, so a skill never cuts off another one's later waves.
+var _emitters: Array[PatternEmitter] = []
+## Same, for SkillData.extra_pattern and the after-wave.
+var _extra_emitters: Array[PatternEmitter] = []
+## Seconds until each key's after-wave (0 = none coming).
+var _after_left: Array[float] = [0.0, 0.0, 0.0]
+var _after_aim: Array[Vector2] = [Vector2.ZERO, Vector2.ZERO, Vector2.ZERO]
+var _after_pattern: Array[BulletPattern] = [null, null, null]
 
 
 func _ready() -> void:
-	_emitter = PatternEmitter.new()
-	_emitter.name = "SkillEmitter"
-	_emitter.team = &"player"
-	_emitter.hurtbox_mask = 16
-	_emitter.stats = player.stats
-	_emitter.attack_stat = class_data().attack_stat
-	_emitter.skill = class_data().main_skill
-	_emitter.source = player
-	player.add_child(_emitter)
+	for slot: int in SLOTS:
+		_emitters.append(_make_emitter("SkillEmitter%d" % (slot + 1)))
+		_extra_emitters.append(_make_emitter("ExtraEmitter%d" % (slot + 1)))
 	player.character.leveled_up.connect(_on_leveled_up)
 
 
 func _physics_process(delta: float) -> void:
 	for i: int in SLOTS:
 		_cooldowns[i] = maxf(0.0, _cooldowns[i] - delta)
+		if _after_left[i] > 0.0:
+			_after_left[i] -= delta
+			if _after_left[i] <= 0.0 and not player.health.is_dead():
+				_extra_emitters[i].fire(_after_pattern[i], _after_aim[i])
 	for source: StringName in _buffs.keys():
 		_buffs[source] -= delta
 		if _buffs[source] <= 0.0:
@@ -42,15 +49,19 @@ func class_data() -> ClassData:
 	return player.character.class_data
 
 
-## The skill on key `slot + 1` (null if the class has none there).
+## The skill on key `slot + 1` as the talents tune it (null if there is none).
 func skill(slot: int) -> SkillData:
 	var skills: Array[SkillData] = class_data().skills
-	return skills[slot] if slot >= 0 and slot < skills.size() else null
+	if slot < 0 or slot >= skills.size():
+		return null
+	return player.character.talents.tuned_skill(skills[slot])
 
 
 func is_unlocked(slot: int) -> bool:
 	var data: SkillData = skill(slot)
-	return data != null and player.character.level >= data.unlock_level
+	if data == null or _is_sealed(slot):
+		return false
+	return player.character.level >= data.unlock_level
 
 
 func cooldown_left(slot: int) -> float:
@@ -68,6 +79,8 @@ func cooldown_ratio(slot: int) -> float:
 func block_reason(slot: int) -> String:
 	if player.health.is_dead():
 		return "Dead"
+	if _is_sealed(slot):
+		return "Sealed by a talent"
 	return SkillData.block_reason(
 		skill(slot), player.character.level, player.mana, cooldown_left(slot)
 	)
@@ -81,11 +94,19 @@ func buff_left(skill_id: StringName) -> float:
 	return _buffs.get(_buff_source(skill_id), 0.0)
 
 
+## True when `event` starts pressing `action`. A gamepad trigger sends events all
+## the way down; only the one that crosses the threshold counts.
+static func is_press(event: InputEvent, action: StringName) -> bool:
+	if not event.is_action_pressed(action):
+		return false
+	return not (event is InputEventJoypadMotion) or Input.is_action_just_pressed(action)
+
+
 ## Keys 1–3 cast (Player.handle_action_input, from Idle/Move). True if one
 ## of them was pressed, cast or not.
 func handle_input(event: InputEvent) -> bool:
 	for slot: int in SLOTS:
-		if event.is_action_pressed(StringName("skill_%d" % (slot + 1))):
+		if is_press(event, StringName("skill_%d" % (slot + 1))):
 			use(slot)
 			return true
 	return false
@@ -106,19 +127,24 @@ func use(slot: int) -> bool:
 		player.guard(data.guard_time, data.color)
 	match data.kind:
 		SkillData.Kind.BURST:
-			_emitter.fire(data.pattern, player.facing)
+			_emitters[slot].fire(data.pattern, player.facing)
+			_plan_after_wave(slot, data)
 			Fx.shake(0.12)
 		SkillData.Kind.DASH:
-			player.state_machine.transition_to(&"SkillDash", {"skill": data})
+			player.state_machine.transition_to(&"SkillDash", {"skill": data, "slot": slot})
 		SkillData.Kind.BLINK:
 			_blink(data)
-		SkillData.Kind.BUFF:
-			_buff(data)
 		SkillData.Kind.HEAL:
 			_heal(data)
 		SkillData.Kind.SUMMON:
 			for i: int in data.amount:
 				player.abilities.summon()
+	if data.duration > 0.0 and not data.buffs.is_empty():
+		_buff(data)
+	if data.cast_heal > 0.0:
+		_restore(data.cast_heal * player.health.max_health, data.color)
+	if data.kind != SkillData.Kind.DASH:  # a dash fires it where it ends
+		fire_extra(slot, data)
 	if data.kind != SkillData.Kind.HEAL:
 		Fx.float_text(
 			player.get_parent(),
@@ -147,10 +173,48 @@ func _buff(data: SkillData) -> void:
 
 func _heal(data: SkillData) -> void:
 	var amount: float = data.amount + player.stats.get_stat(class_data().attack_stat) * data.power
+	_restore(amount, data.color)
+
+
+func _restore(amount: float, color: Color) -> void:
 	var healed: int = player.health.heal(roundi(amount))
 	Fx.float_text(
-		player.get_parent(), player.global_position + Vector2(0, -10), "+%d" % healed, data.color
+		player.get_parent(), player.global_position + Vector2(0, -10), "+%d" % healed, color
 	)
+
+
+## Fires the skill's extra pattern from where the player stands now.
+func fire_extra(slot: int, data: SkillData) -> void:
+	if data.extra_pattern != null:
+		_extra_emitters[slot].fire(data.extra_pattern, player.facing)
+
+
+func _plan_after_wave(slot: int, data: SkillData) -> void:
+	if data.after_power <= 0.0:
+		return
+	var wave: BulletPattern = data.pattern.duplicate()
+	wave.waves = 1
+	wave.power *= data.after_power
+	_after_pattern[slot] = wave
+	_after_aim[slot] = player.facing
+	_after_left[slot] = data.pattern.duration() + AFTER_WAVE_DELAY
+
+
+func _is_sealed(slot: int) -> bool:
+	return slot == 0 and player.character.talents.value(&"skill_1_sealed") > 0.0
+
+
+func _make_emitter(node_name: String) -> PatternEmitter:
+	var emitter: PatternEmitter = PatternEmitter.new()
+	emitter.name = node_name
+	emitter.team = &"player"
+	emitter.hurtbox_mask = 16
+	emitter.stats = player.stats
+	emitter.attack_stat = class_data().attack_stat
+	emitter.skill = class_data().main_skill
+	emitter.source = player
+	player.add_child(emitter)
+	return emitter
 
 
 func _buff_source(skill_id: StringName) -> StringName:

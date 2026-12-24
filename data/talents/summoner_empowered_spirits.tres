@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="TalentData" format=3]
+
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="1_v5btc"]
+[ext_resource type="Script" path="res://src/progression/talents/talent_data.gd" id="2_n0627"]
+
+[resource]
+script = ExtResource("2_n0627")
+id = &"summoner_empowered_spirits"
+display_name = "Empowered Spirits"
+description = "Spirits fire an extra bolt."
+kind = 2
+glyph = &"ghost"
+specials = Dictionary[StringName, float]({
+&"minion_shots": 1.0
+})

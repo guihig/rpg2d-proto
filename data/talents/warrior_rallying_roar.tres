@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="TalentData" format=3]
+
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="1_p52ip"]
+[ext_resource type="Script" path="res://src/progression/talents/talent_data.gd" id="2_hfjhg"]
+
+[resource]
+script = ExtResource("2_hfjhg")
+id = &"warrior_rallying_roar"
+display_name = "Rallying Roar"
+description = "Battle Cry also heals 15% of max HP and gives +15% move speed."
+kind = 2
+glyph = &""
+level_required = 5
+skill_id = &"battle_cry"
+skill_changes = Dictionary[StringName, Vector2]({
+&"cast_heal": Vector2(0.15, 0)
+})
+skill_buffs = Dictionary[StringName, Vector2]({
+&"move_speed": Vector2(0, 0.15)
+})

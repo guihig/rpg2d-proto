@@ -1,31 +1,25 @@
 [gd_resource type="Resource" script_class="ClassData" format=3]
 
-[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="1_v4pus"]
-[ext_resource type="Resource" path="res://data/patterns/ranger_shot.tres" id="2_m4amc"]
-[ext_resource type="Resource" path="res://data/patterns/ranger_volley.tres" id="3_dtvib"]
-[ext_resource type="Script" path="res://src/progression/class_data.gd" id="4_u0ij7"]
-[ext_resource type="Script" path="res://src/progression/skills/skill_data.gd" id="5_rhu4a"]
-[ext_resource type="Resource" path="res://data/skills/piercing_shot.tres" id="6_3720j"]
-[ext_resource type="Resource" path="res://data/skills/vault.tres" id="7_fe2od"]
-[ext_resource type="Resource" path="res://data/skills/arrow_storm.tres" id="8_xq6by"]
-[ext_resource type="Texture2D" path="res://assets/sprites/characters.png" id="9_yimvv"]
-[ext_resource type="Script" path="res://src/items/item_data.gd" id="10_htsvr"]
-[ext_resource type="Resource" path="res://data/items/woodland_hood.tres" id="11_ls5ky"]
-[ext_resource type="Resource" path="res://data/items/leather_jerkin.tres" id="12_3dk0j"]
-[ext_resource type="Resource" path="res://data/items/green_cloak.tres" id="13_30c1r"]
-[ext_resource type="Resource" path="res://data/items/travel_trousers.tres" id="14_1lewc"]
-[ext_resource type="Resource" path="res://data/items/leather_boots.tres" id="15_p75ma"]
-[ext_resource type="Resource" path="res://data/items/hunting_spear.tres" id="16_egeo7"]
-[ext_resource type="Resource" path="res://data/items/health_potion.tres" id="17_p13gv"]
-[ext_resource type="Script" path="res://src/progression/talents/talent_data.gd" id="18_q58u5"]
-[ext_resource type="Resource" path="res://data/talents/ranger_keen_eye.tres" id="19_yqwj7"]
-[ext_resource type="Resource" path="res://data/talents/ranger_fleet_foot.tres" id="20_fc4h2"]
-[ext_resource type="Resource" path="res://data/talents/ranger_split_shot.tres" id="21_vje1m"]
-[ext_resource type="Resource" path="res://data/talents/ranger_deadly_aim.tres" id="22_iy2v0"]
-[ext_resource type="Resource" path="res://data/talents/ranger_volley_master.tres" id="23_vwlki"]
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="1_wxfjo"]
+[ext_resource type="Resource" path="res://data/patterns/ranger_shot.tres" id="2_i6qni"]
+[ext_resource type="Resource" path="res://data/patterns/ranger_volley.tres" id="3_viavt"]
+[ext_resource type="Script" path="res://src/progression/class_data.gd" id="4_ml2om"]
+[ext_resource type="Script" path="res://src/progression/skills/skill_data.gd" id="5_k0t3w"]
+[ext_resource type="Resource" path="res://data/skills/piercing_shot.tres" id="6_6sech"]
+[ext_resource type="Resource" path="res://data/skills/vault.tres" id="7_v4pus"]
+[ext_resource type="Resource" path="res://data/skills/arrow_storm.tres" id="8_m4amc"]
+[ext_resource type="Texture2D" path="res://assets/sprites/characters.png" id="9_dtvib"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="10_u0ij7"]
+[ext_resource type="Resource" path="res://data/items/woodland_hood.tres" id="11_rhu4a"]
+[ext_resource type="Resource" path="res://data/items/leather_jerkin.tres" id="12_3720j"]
+[ext_resource type="Resource" path="res://data/items/green_cloak.tres" id="13_fe2od"]
+[ext_resource type="Resource" path="res://data/items/travel_trousers.tres" id="14_xq6by"]
+[ext_resource type="Resource" path="res://data/items/leather_boots.tres" id="15_yimvv"]
+[ext_resource type="Resource" path="res://data/items/hunting_spear.tres" id="16_htsvr"]
+[ext_resource type="Resource" path="res://data/items/health_potion.tres" id="17_ls5ky"]
 
-[sub_resource type="Resource" id="Resource_fv2m5"]
-script = ExtResource("1_v4pus")
+[sub_resource type="Resource" id="Resource_3dk0j"]
+script = ExtResource("1_wxfjo")
 max_hp = 26
 max_mp = 8
 attack = 3
@@ -34,23 +28,23 @@ move_speed = 104.0
 crit_chance = 0.12
 crit_multiplier = 2.0
 
-[sub_resource type="Resource" id="Resource_xrjxe"]
-script = ExtResource("1_v4pus")
+[sub_resource type="Resource" id="Resource_30c1r"]
+script = ExtResource("1_wxfjo")
 max_hp = 3
 move_speed = 0.0
 crit_chance = 0.0
 crit_multiplier = 0.0
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_dg1ou"]
-atlas = ExtResource("9_yimvv")
+[sub_resource type="AtlasTexture" id="AtlasTexture_1lewc"]
+atlas = ExtResource("9_dtvib")
 region = Rect2(0, 24, 20, 24)
 
 [resource]
-script = ExtResource("4_u0ij7")
+script = ExtResource("4_ml2om")
 id = &"ranger"
 display_name = "Ranger"
 description = "Fast and fragile, fights from range. Hold attack for a piercing volley."
-sprite = SubResource("AtlasTexture_dg1ou")
+sprite = SubResource("AtlasTexture_1lewc")
 sheet_row = 1
 default_appearance = {
 "eyes": 2,
@@ -59,14 +53,12 @@ default_appearance = {
 "hair_style": 4,
 "skin": 0
 }
-base_stats = SubResource("Resource_fv2m5")
-growth = SubResource("Resource_xrjxe")
+base_stats = SubResource("Resource_3dk0j")
+growth = SubResource("Resource_30c1r")
 attack_style = 1
 main_skill = &"ranged"
-basic_pattern = ExtResource("2_m4amc")
-charged_pattern = ExtResource("3_dtvib")
+basic_pattern = ExtResource("2_i6qni")
+charged_pattern = ExtResource("3_viavt")
 allowed_weapon_types = Array[StringName]([&"spear", &"dagger"])
-skills = Array[ExtResource("5_rhu4a")]([ExtResource("6_3720j"), ExtResource("7_fe2od"), ExtResource("8_xq6by")])
-starting_items = Array[ExtResource("10_htsvr")]([ExtResource("11_ls5ky"), ExtResource("12_3dk0j"), ExtResource("13_30c1r"), ExtResource("14_1lewc"), ExtResource("15_p75ma"), ExtResource("16_egeo7"), ExtResource("17_p13gv")])
-talents = Array[ExtResource("18_q58u5")]([ExtResource("19_yqwj7"), ExtResource("20_fc4h2"), ExtResource("21_vje1m"), ExtResource("22_iy2v0"), ExtResource("23_vwlki")])
-talent_branch_name = "Marksman"
+skills = Array[ExtResource("5_k0t3w")]([ExtResource("6_6sech"), ExtResource("7_v4pus"), ExtResource("8_m4amc")])
+starting_items = Array[ExtResource("10_u0ij7")]([ExtResource("11_rhu4a"), ExtResource("12_3720j"), ExtResource("13_fe2od"), ExtResource("14_xq6by"), ExtResource("15_yimvv"), ExtResource("16_htsvr"), ExtResource("17_ls5ky")])

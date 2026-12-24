@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="TalentData" format=3]
+
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="1_xuhkg"]
+[ext_resource type="Script" path="res://src/progression/talents/talent_data.gd" id="2_tkpsq"]
+
+[resource]
+script = ExtResource("2_tkpsq")
+id = &"summoner_sharp_whispers"
+display_name = "Sharp Whispers"
+description = "Spirit Lash +2 damage."
+kind = 2
+glyph = &""
+skill_id = &"spirit_lash"
+skill_changes = Dictionary[StringName, Vector2]({
+&"pattern.damage": Vector2(2, 0)
+})

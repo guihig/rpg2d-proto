@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="TalentData" format=3]
+
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="1_3o7t8"]
+[ext_resource type="Script" path="res://src/progression/talents/talent_data.gd" id="2_6pd6m"]
+
+[resource]
+script = ExtResource("2_6pd6m")
+id = &"wild_bristle"
+display_name = "Bristle"
+description = "Getting hit fires a ring of 8 thorns (every 2 s)."
+kind = 1
+glyph = &"leaf"
+finished = false

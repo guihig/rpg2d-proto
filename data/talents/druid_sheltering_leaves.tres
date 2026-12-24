@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="TalentData" format=3]
+
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="1_i404s"]
+[ext_resource type="Script" path="res://src/progression/talents/talent_data.gd" id="2_tqpyl"]
+
+[resource]
+script = ExtResource("2_tqpyl")
+id = &"druid_sheltering_leaves"
+display_name = "Sheltering Leaves"
+description = "Rejuvenate also gives +3 defense for 5 s."
+kind = 2
+glyph = &""
+level_required = 3
+skill_id = &"rejuvenate"
+skill_changes = Dictionary[StringName, Vector2]({
+&"duration": Vector2(5, 0)
+})
+skill_buffs = Dictionary[StringName, Vector2]({
+&"defense": Vector2(3, 0)
+})

@@ -6,13 +6,13 @@
 [sub_resource type="Resource" id="Resource_kg75k"]
 script = ExtResource("1_2w2f0")
 stat = &"max_hp"
-flat = 6.0
+flat = 12.0
 
 [resource]
 script = ExtResource("2_cuqqt")
 id = &"druid_thornguard"
 display_name = "Thornguard"
-description = "+6 max HP per rank."
-max_rank = 2
-level_required = 5
+description = "+12 max HP."
+kind = 2
+glyph = &"heart"
 modifiers = Array[ExtResource("1_2w2f0")]([SubResource("Resource_kg75k")])

@@ -6,18 +6,18 @@
 [sub_resource type="Resource" id="Resource_ahext"]
 script = ExtResource("1_jqolb")
 stat = &"defense"
-flat = 3.0
+flat = 4.0
 
 [sub_resource type="Resource" id="Resource_kjvg6"]
 script = ExtResource("1_jqolb")
 stat = &"max_hp"
-flat = 5.0
+flat = 6.0
 
 [resource]
 script = ExtResource("2_63dam")
 id = &"mage_warding"
 display_name = "Warding"
-description = "+3 defense and +5 max HP per rank."
-max_rank = 2
-level_required = 5
+description = "+4 defense and +6 max HP."
+kind = 2
+glyph = &"shield"
 modifiers = Array[ExtResource("1_jqolb")]([SubResource("Resource_ahext"), SubResource("Resource_kjvg6")])

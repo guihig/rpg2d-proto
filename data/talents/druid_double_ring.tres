@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="TalentData" format=3]
+
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="1_4ssq8"]
+[ext_resource type="Script" path="res://src/progression/talents/talent_data.gd" id="2_5ljmk"]
+
+[resource]
+script = ExtResource("2_5ljmk")
+id = &"druid_double_ring"
+display_name = "Double Ring"
+description = "Bramble Ring fires a second, turned ring."
+kind = 2
+glyph = &""
+skill_id = &"bramble_ring"
+skill_changes = Dictionary[StringName, Vector2]({
+&"pattern.rotation_per_wave_degrees": Vector2(12.8, 0),
+&"pattern.waves": Vector2(1, 0)
+})

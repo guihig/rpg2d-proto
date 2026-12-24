@@ -71,6 +71,7 @@ func _init(p_class: ClassData = null) -> void:
 	talents.changed.connect(stats_changed.emit)
 	for skill: StringName in SKILLS:
 		skill_xp[skill] = 0
+	_sync_talent_points()
 
 
 ## New character with the class's starting items equipped (or in the bag),
@@ -217,10 +218,20 @@ func add_skill_xp(skill: StringName, amount: int) -> int:
 	skill_xp[skill] += amount
 	var after: int = skill_level(skill)
 	if after > before:
+		_sync_talent_points()
 		skill_leveled.emit(skill, after)
 		stats_changed.emit()
 		return after
 	return 0
+
+
+## Talent points earned by using combat skills (TalentBook).
+func _sync_talent_points() -> void:
+	var points: int = 0
+	if class_data != null:
+		for skill: StringName in [class_data.main_skill, &"defense"]:
+			points += floori(float(skill_level(skill)) / TalentBook.SKILL_LEVELS_PER_POINT)
+	talents.skill_points = points
 
 
 # --- Stats --------------------------------------------------------------
@@ -314,7 +325,7 @@ func to_dict() -> Dictionary:
 		"stash": stash.to_array(),
 		"gold": gold,
 		"quests": quests.to_dict(),
-		"talents": talents.to_dict(),
+		"talents": talents.to_array(),
 		"flags": flags.keys().map(func(f: StringName) -> String: return String(f)),
 		"clock": clock.to_dict(),
 	}
@@ -355,7 +366,8 @@ static func from_dict(d: Dictionary, class_lookup: Callable) -> Character:
 		character.stash.add_stack(stack)
 	character.gold = maxi(0, int(d.get("gold", 0)))
 	character.quests.load_dict(d.get("quests", {}))
-	character.talents.load_dict(d.get("talents", {}))
+	character._sync_talent_points()
+	character.talents.load_array(d.get("talents", []))
 	for flag: Variant in d.get("flags", []):
 		character.flags[StringName(str(flag))] = true
 	character.clock.load_dict(d.get("clock", {}))

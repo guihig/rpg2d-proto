@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="TalentData" format=3]
+
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="1_tkk6c"]
+[ext_resource type="Script" path="res://src/progression/talents/talent_data.gd" id="2_6cnac"]
+
+[sub_resource type="Resource" id="Resource_dsl1o"]
+script = ExtResource("1_tkk6c")
+stat = &"max_mp"
+flat = 10.0
+
+[resource]
+script = ExtResource("2_6cnac")
+id = &"arcane_deep_well"
+display_name = "Deep Well"
+description = "+10 max MP."
+kind = 1
+glyph = &"drop"
+modifiers = Array[ExtResource("1_tkk6c")]([SubResource("Resource_dsl1o")])

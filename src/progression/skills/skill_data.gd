@@ -28,9 +28,15 @@ enum Kind { BURST, DASH, BLINK, BUFF, HEAL, SUMMON }
 @export var distance: float = 0.0
 ## HEAL: flat amount. SUMMON: spirits bound.
 @export var amount: int = 0
-## BUFF: stat -> Vector2(flat, percent), kept for `duration` seconds.
+## Any kind (BUFF needs it): stat -> Vector2(flat, percent), kept for `duration` seconds.
 @export var buffs: Dictionary[StringName, Vector2] = {}
 @export var duration: float = 0.0
+## Heals this share of max HP when cast (talents).
+@export var cast_heal: float = 0.0
+## A second pattern: where a DASH or BLINK ends, else at once (talents).
+@export var extra_pattern: BulletPattern
+## BURST: one more wave at this share of the damage (talents; 0 = none).
+@export var after_power: float = 0.0
 ## Untouchable for this long when cast.
 @export var guard_time: float = 0.0
 

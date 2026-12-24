@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="TalentData" format=3]
+
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="1_dis6c"]
+[ext_resource type="Script" path="res://src/progression/talents/talent_data.gd" id="2_3l2hf"]
+
+[resource]
+script = ExtResource("2_3l2hf")
+id = &"spirit_quiet_offering"
+display_name = "Quiet Offering"
+description = "Kills restore 2 MP."
+kind = 1
+glyph = &"drop"
+finished = false

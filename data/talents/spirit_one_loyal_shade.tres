@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="TalentData" format=3]
+
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="1_lgc2f"]
+[ext_resource type="Script" path="res://src/progression/talents/talent_data.gd" id="2_mr4b5"]
+
+[resource]
+script = ExtResource("2_mr4b5")
+id = &"spirit_one_loyal_shade"
+display_name = "One Loyal Shade"
+description = "Any class: one spirit always fights beside you, but you deal 15% less damage."
+kind = 3
+glyph = &"ghost"
+finished = false

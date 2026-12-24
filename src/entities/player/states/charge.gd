@@ -9,11 +9,13 @@ const GLOW_DELAY: float = 0.12
 
 var _time: float = 0.0
 var _charged: bool = false
+var _charge_time: float = Player.CHARGE_TIME
 
 
 func enter(_previous: StringName, _data: Dictionary) -> void:
 	_time = 0.0
 	_charged = false
+	_charge_time = Player.CHARGE_TIME * (1.0 + player.character.talents.value(&"charge_time"))
 
 
 func exit() -> void:
@@ -22,13 +24,13 @@ func exit() -> void:
 
 func physics_update(delta: float) -> void:
 	_time += delta
-	if not _charged and _time >= Player.CHARGE_TIME:
+	if not _charged and _time >= _charge_time:
 		_charged = true
 	if _charged:
 		# Pulse when fully charged.
 		player.set_charge_glow(0.6 + 0.4 * sin(_time * 30.0))
 	elif _time > GLOW_DELAY:
-		player.set_charge_glow((_time - GLOW_DELAY) / (Player.CHARGE_TIME - GLOW_DELAY) * 0.5)
+		player.set_charge_glow((_time - GLOW_DELAY) / (_charge_time - GLOW_DELAY) * 0.5)
 
 	var input: Vector2 = player.get_input_vector()
 	if player.aim_with_mouse:

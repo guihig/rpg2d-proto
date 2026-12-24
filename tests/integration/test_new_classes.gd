@@ -98,8 +98,8 @@ func test_new_class_talents_apply() -> void:
 	await _spawn(&"summoner")
 	var character: Character = player.character
 	character.level = 10
-	for talent: TalentData in character.class_data.talents:
-		assert_true(character.talents.learn(talent), talent.display_name)
+	for id: StringName in [&"summoner_legion", &"summoner_empowered_spirits"]:
+		assert_true(character.talents.learn(character.talents.wheel.keys.find(id)), id)
 	assert_eq(player.abilities.max_minions(), 3)
 	var boosted: BulletPattern = player.boosted_minion_pattern(character.class_data.minion_pattern)
 	assert_eq(boosted.count, 2)

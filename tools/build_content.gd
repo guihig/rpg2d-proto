@@ -6,6 +6,7 @@ extends SceneTree
 ## tune them in the Inspector. Re-running OVERWRITES them.
 
 const TalentContent = preload("res://tools/content/talent_content.gd")
+const WheelLayout = preload("res://tools/content/talent_wheel_layout.gd")
 const ClassContent = preload("res://tools/content/class_content.gd")
 const SkillContent = preload("res://tools/content/skill_content.gd")
 const CraftContent = preload("res://tools/content/craft_content.gd")
@@ -27,7 +28,7 @@ func _init() -> void:
 	_texture = load(SHEET)
 	_extra = TalentContent.new(self)
 	_skills = SkillContent.new(self)
-	_more_classes = ClassContent.new(self, _extra)
+	_more_classes = ClassContent.new(self)
 	_crafting = CraftContent.new(self)
 	_armor = ArmorContent.new(self)
 	var affixes: AffixPool = _build_affixes()
@@ -40,6 +41,7 @@ func _init() -> void:
 	alchemy.build_items(_items)
 	_armor.build_items(_items)
 	_build_classes()
+	_save(WheelLayout.new().build(_extra), TalentWheel.PATH)
 	_build_loot_tables()
 	_build_enemies()
 	var world: WorldContent = WorldContent.new(self)
@@ -375,8 +377,6 @@ func _build_classes() -> void:
 	warrior.main_skill = &"melee"
 	warrior.allowed_weapon_types = [&"sword", &"axe", &"hammer", &"dagger", &"shield"]
 	warrior.starting_items.append_array([_items[&"training_sword"], _items[&"health_potion"]])
-	warrior.talent_branch_name = "Juggernaut"
-	warrior.talents = _extra.warrior_talents()
 	warrior.skills = _skills.for_class(&"warrior")
 	_save(warrior, "res://data/classes/warrior.tres")
 
@@ -420,8 +420,6 @@ func _build_classes() -> void:
 	)
 	ranger.allowed_weapon_types = [&"spear", &"dagger"]
 	ranger.starting_items.append_array([_items[&"hunting_spear"], _items[&"health_potion"]])
-	ranger.talent_branch_name = "Marksman"
-	ranger.talents = _extra.ranger_talents()
 	ranger.skills = _skills.for_class(&"ranger")
 	_save(ranger, "res://data/classes/ranger.tres")
 
@@ -468,8 +466,6 @@ func _build_classes() -> void:
 	)
 	mage.allowed_weapon_types = [&"wand", &"staff"]
 	mage.starting_items.append_array([_items[&"oak_wand"], _items[&"health_potion"]])
-	mage.talent_branch_name = "Arcanist"
-	mage.talents = _extra.mage_talents()
 	mage.skills = _skills.for_class(&"mage")
 	_save(mage, "res://data/classes/mage.tres")
 	_more_classes.build_classes(_items)
