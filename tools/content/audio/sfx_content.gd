@@ -89,7 +89,10 @@ func _pings(freqs: Array[float], every: float, seconds: float) -> Array[Dictiona
 
 func _hero() -> void:
 	for ground: Array in [
-		["grass", 2600.0, 1100.0, 0.09], ["stone", 1500.0, 500.0, 0.06], ["mud", 700.0, 260.0, 0.13]
+		["grass", 2600.0, 1100.0, 0.09],
+		["stone", 1500.0, 500.0, 0.06],
+		["mud", 700.0, 260.0, 0.13],
+		["sand", 3400.0, 1500.0, 0.12],
 	]:
 		_add(
 			"step_%s" % ground[0],

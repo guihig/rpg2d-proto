@@ -14,6 +14,12 @@ const GRASS_ROW: int = 14
 const WATER_ROW: int = 24
 ## Grassy top of the outdoor cliffs (art_terrain.gd): one variant.
 const PLATEAU_ROW: int = 25
+## The Amberlands: sand, red earth, oasis grass and their hilltops.
+const SAND_ROW: int = 86
+const RED_ROW: int = 87
+const OASIS_ROW: int = 88
+const SAND_PLATEAU_ROW: int = 89
+const RED_PLATEAU_ROW: int = 90
 const TILE: int = 16
 ## Rows between a terrain's variants (see art_terrain.gd).
 const VARIANT_OFFSET: int = 5

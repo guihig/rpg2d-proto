@@ -19,6 +19,8 @@ const DungeonGear = preload("res://tools/content/dungeon_gear.gd")
 const BurrowsContent = preload("res://tools/content/burrows_content.gd")
 const HollowContent = preload("res://tools/content/hollow_content.gd")
 const HeartContent = preload("res://tools/content/heart_content.gd")
+const AmberItems = preload("res://tools/content/amber_items.gd")
+const AmberContent = preload("res://tools/content/amber_content.gd")
 const EnemyRoles = preload("res://tools/content/enemy_roles.gd")
 const WorldContent = preload("res://tools/content/world_content.gd")
 const SHEET: String = "res://assets/tilesets/world_atlas.png"
@@ -50,6 +52,7 @@ func _init() -> void:
 	_more_classes.build_items(affixes, _items)
 	_weapons.build_items(affixes, _items)
 	DungeonGear.build_weapons(self, affixes, _items)
+	AmberItems.build_weapons(self, affixes, _items)
 	_ranged.build_items(_armor_affixes, _items)
 	_more_classes.build_bags(_items)
 	_items[&"wisp_echo"] = _extra.build_echoes()
@@ -57,6 +60,8 @@ func _init() -> void:
 	_crafting.build_materials(_items)
 	var alchemy: AlchemyContent = AlchemyContent.new(self)
 	alchemy.build_items(_items)
+	var amber: AmberContent = AmberContent.new(self)
+	amber.build_items(_items)
 	_armor.build_items(_armor_affixes, _items)
 	SetContent.new(self).build_sets(_items)
 	_build_classes()
@@ -66,10 +71,12 @@ func _init() -> void:
 	var world: WorldContent = WorldContent.new(self)
 	world.build_enemies()
 	world.apply_levels()
+	amber.build_enemies(_items)
 	var dungeons: Array[Object] = [
 		BurrowsContent.new(self), HollowContent.new(self), HeartContent.new(self)
 	]
 	_build_shops()
+	amber.build_shop(_items)
 	for dungeon: Object in dungeons:
 		dungeon.call(&"build_enemies")
 		dungeon.call(&"build_bosses")
@@ -77,8 +84,10 @@ func _init() -> void:
 	EnemyRoles.new(self).apply()
 	_crafting.build_recipes(_items)
 	alchemy.build_rest(_items)
+	amber.build_crafting(_items)
 	_build_quests()
 	world.build_quests(_items)
+	amber.build_quests(_items)
 	for dungeon: Object in dungeons:
 		dungeon.call(&"build_quests")
 	print("Content built.")
@@ -206,7 +215,8 @@ func _item(def: Dictionary) -> ItemData:
 	if item is EquipmentData:
 		var gear: EquipmentData = item
 		gear.stack_size = 1
-		gear.value = [5, 20, 60, 150, 400][gear.rarity]
+		gear.tier = def.get("tier", 1)
+		gear.value = [5, 20, 60, 150, 400][gear.rarity] * gear.tier
 		gear.slot = def.slot
 		gear.weapon_type = def.type
 		gear.affix_pool = def.affixes

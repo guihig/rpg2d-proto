@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_vcea7"]
+[ext_resource type="Resource" path="res://data/items/raw_amber.tres" id="2_7gt3h"]
+[ext_resource type="Resource" path="res://data/items/palmheart.tres" id="3_afyaf"]
+[ext_resource type="Resource" path="res://data/items/spider_silk.tres" id="4_lo5j7"]
+[ext_resource type="Resource" path="res://data/items/acacia_longbow.tres" id="5_lyb4c"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_mj851"]
+
+[sub_resource type="Resource" id="Resource_jeisl"]
+script = ExtResource("1_vcea7")
+item = ExtResource("2_7gt3h")
+count = 4
+
+[sub_resource type="Resource" id="Resource_85cb4"]
+script = ExtResource("1_vcea7")
+item = ExtResource("3_afyaf")
+count = 3
+
+[sub_resource type="Resource" id="Resource_cob2x"]
+script = ExtResource("1_vcea7")
+item = ExtResource("4_lo5j7")
+count = 6
+
+[resource]
+script = ExtResource("6_mj851")
+id = &"amber_acacia_longbow"
+output = ExtResource("5_lyb4c")
+ingredients = Array[ExtResource("1_vcea7")]([SubResource("Resource_jeisl"), SubResource("Resource_85cb4"), SubResource("Resource_cob2x")])
+gold_cost = 150
+skill_level = 7
+xp = 260

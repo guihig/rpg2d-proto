@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="GatherData" format=3]
+
+[ext_resource type="Resource" path="res://data/items/palmheart.tres" id="1_6ra56"]
+[ext_resource type="Script" path="res://src/items/gathering/gather_data.gd" id="2_p1roi"]
+
+[resource]
+script = ExtResource("2_p1roi")
+id = &"palmheart"
+display_name = "Palmheart"
+verb = "Cut"
+item = ExtResource("1_6ra56")
+skill_level = 11
+xp = 90
+region = Rect2(80, 1552, 16, 16)
+spent_region = Rect2(176, 480, 16, 16)

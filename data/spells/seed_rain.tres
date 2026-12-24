@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="SpellData" format=3]
+
+[ext_resource type="Resource" path="res://data/patterns/frondling_seeds.tres" id="1_ort6a"]
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="2_tft52"]
+
+[resource]
+script = ExtResource("2_tft52")
+id = &"seed_rain"
+display_name = "Seed Rain"
+pattern = ExtResource("1_ort6a")
+power = 2.2
+density = 1.35

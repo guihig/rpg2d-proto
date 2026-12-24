@@ -26,7 +26,10 @@ const STOOL: Vector2i = Vector2i(1, 6)
 
 ## Town size in tiles; it starts at cell (0, 0).
 const SIZE: Vector2i = Vector2i(30, 20)
+const WALLED: bool = true
 const RECT: Rect2i = Rect2i(Vector2i.ZERO, SIZE)
+## Cobbled cells of the roads outside each gate.
+const ROAD: int = 3
 ## Gate columns in the north and south walls.
 const GATE_COLUMNS: Array[int] = [14, 15]
 ## Wall columns with a torch (clear of the banners at 9/20 and the gate).
@@ -39,6 +42,11 @@ const GRASS: Array[Array] = [
 	[Vector2i(22, 13), Vector2(2.0, 1.5)],
 	[Vector2i(6, 18), Vector2(3.0, 1.2)],
 ]
+
+
+## The cobbled start of the roads outside the gates.
+func is_gate_road(cell: Vector2i) -> bool:
+	return absi(cell.x - 14) <= 2 and mini(absi(cell.y), absi(cell.y - SIZE.y + 1)) <= ROAD
 
 
 static func is_gate(cell: Vector2i) -> bool:

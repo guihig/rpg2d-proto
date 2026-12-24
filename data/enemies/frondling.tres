@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Resource" path="res://data/loot_tables/frondling.tres" id="1_gckdl"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_c8tfk"]
+[ext_resource type="Script" path="res://src/entities/enemies/enemy_data.gd" id="3_ttpon"]
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="4_kvydk"]
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="5_fthwu"]
+[ext_resource type="Resource" path="res://data/spells/green_mending.tres" id="5_ttpon"]
+[ext_resource type="Resource" path="res://data/spells/seed_rain.tres" id="6_kvydk"]
+
+[sub_resource type="Resource" id="Resource_7gxel"]
+script = ExtResource("5_fthwu")
+max_hp = 200
+attack = 2
+defense = 4
+move_speed = 34.0
+crit_chance = 0.0
+
+[resource]
+script = ExtResource("3_ttpon")
+id = &"frondling"
+display_name = "Frondling"
+roles = 4
+voice = &"plant"
+stats = SubResource("Resource_7gxel")
+xp = 38
+skill_xp_scale = 0.22
+level = 11
+loot_table = ExtResource("1_gckdl")
+gold_min = 5
+gold_max = 10
+gold_chance = 0.4
+aggro_range = 140.0
+leash_range = 240.0
+attack_range = 135.0
+attack_cooldown = 1.9
+preferred_distance = 95.0
+spells = Array[ExtResource("4_kvydk")]([ExtResource("5_ttpon"), ExtResource("6_kvydk")])

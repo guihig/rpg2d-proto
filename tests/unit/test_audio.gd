@@ -90,7 +90,7 @@ func test_every_place_has_music_and_a_background() -> void:
 		var zone: ZoneData = load("res://data/zones/" + file)
 		assert_true(Soundscape.PLACES.has(zone.id), "%s" % zone.id)
 	for place: StringName in Soundscape.PLACES:
-		pieces.append(place)
+		pieces.append(Soundscape.piece_for(place, false, true))
 		assert_true(ResourceLoader.exists(Soundscape.AMBIENCE_PATH % Soundscape.PLACES[place][0]))
 		assert_true(ResourceLoader.exists(Soundscape.AMBIENCE_PATH % Soundscape.PLACES[place][1]))
 		_has("step_%s" % Soundscape.PLACES[place][2])

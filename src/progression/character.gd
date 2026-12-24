@@ -59,7 +59,9 @@ var flags: Dictionary[StringName, bool] = {}
 var equipment: Dictionary[EquipmentData.Slot, ItemStack] = {}
 ## The body chosen at creation (skin, hair, eyes, face). Saved.
 var appearance: Appearance = Appearance.new()
-## Where the player last stood in the open world (Continue puts them back).
+## The land the hero is in (Lands) and where they last stood in it (Continue
+## puts them back).
+var land: StringName = Lands.HOME
 var world_position: Vector2 = Vector2.ZERO
 var has_world_position: bool = false
 ## World time and raid lockouts. Saved.
@@ -179,7 +181,7 @@ func turn_in(quest: QuestData, rng: RandomNumberGenerator) -> Array[ItemStack]:
 	for item: ItemData in quest.reward_items:
 		given.append(ItemStack.new(item, 1))
 	if quest.reward_gear_rarity >= 0:
-		var gear: ItemStack = _reward_gear(quest.reward_gear_rarity, rng)
+		var gear: ItemStack = _reward_gear(quest.reward_gear_rarity, quest.reward_gear_tier, rng)
 		if gear != null:
 			given.append(gear)
 	for stack: ItemStack in given:
@@ -188,14 +190,14 @@ func turn_in(quest: QuestData, rng: RandomNumberGenerator) -> Array[ItemStack]:
 	return given
 
 
-## Random usable gear of `rarity`, or of the closest rarity the class has.
-func _reward_gear(rarity: int, rng: RandomNumberGenerator) -> ItemStack:
+## Random usable gear of `tier` and `rarity`, or of the closest rarity the class has.
+func _reward_gear(rarity: int, tier: int, rng: RandomNumberGenerator) -> ItemStack:
 	var options: Array[ItemData] = []
 	var best_gap: int = 99
 	for item: ItemData in ItemDB.all_items():
 		if not (item is EquipmentData and class_data.can_use(item)) or item is EchoData:
 			continue
-		if (item as EquipmentData).is_boss_only():
+		if (item as EquipmentData).is_boss_only() or (item as EquipmentData).tier != tier:
 			continue
 		var gap: int = absi(item.rarity - rarity)
 		if gap < best_gap:
@@ -346,6 +348,7 @@ func to_dict() -> Dictionary:
 		"skills": skills,
 		"equipment": gear,
 		"appearance": appearance.to_dict(),
+		"land": String(land),
 		"world_position": [world_position.x, world_position.y] if has_world_position else [],
 		"inventory": inventory.to_array(),
 		"nocked": String(nocked),
@@ -372,6 +375,7 @@ static func from_dict(d: Dictionary, class_lookup: Callable) -> Character:
 	var skills: Dictionary = d.get("skills", {})
 	for skill: StringName in SKILLS:
 		character.skill_xp[skill] = maxi(0, int(skills.get(String(skill), 0)))
+	character.land = Lands.known(StringName(str(d.get("land", Lands.HOME))))
 	var at: Array = d.get("world_position", [])
 	if at.size() == 2:
 		character.world_position = Vector2(float(at[0]), float(at[1]))

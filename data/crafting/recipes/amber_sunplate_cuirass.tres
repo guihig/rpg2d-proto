@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_dtfgv"]
+[ext_resource type="Resource" path="res://data/items/raw_amber.tres" id="2_guvau"]
+[ext_resource type="Resource" path="res://data/items/rustroot.tres" id="3_jcmah"]
+[ext_resource type="Resource" path="res://data/items/iron_ore.tres" id="4_11su0"]
+[ext_resource type="Resource" path="res://data/items/sunplate_cuirass.tres" id="5_fe1ji"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_kwie1"]
+
+[sub_resource type="Resource" id="Resource_1oupx"]
+script = ExtResource("1_dtfgv")
+item = ExtResource("2_guvau")
+count = 18
+
+[sub_resource type="Resource" id="Resource_lggu7"]
+script = ExtResource("1_dtfgv")
+item = ExtResource("3_jcmah")
+count = 6
+
+[sub_resource type="Resource" id="Resource_w0kw0"]
+script = ExtResource("1_dtfgv")
+item = ExtResource("4_11su0")
+count = 20
+
+[resource]
+script = ExtResource("6_kwie1")
+id = &"amber_sunplate_cuirass"
+output = ExtResource("5_fe1ji")
+ingredients = Array[ExtResource("1_dtfgv")]([SubResource("Resource_1oupx"), SubResource("Resource_lggu7"), SubResource("Resource_w0kw0")])
+gold_cost = 700
+skill_level = 11
+xp = 700

@@ -18,6 +18,8 @@ const LOOPS: Dictionary[StringName, float] = {
 	&"cave": 0.05,
 	&"deep": 0.07,
 	&"fire": 0.07,
+	&"shore": 0.06,
+	&"dunes": 0.05,
 }
 
 var _rng: RandomNumberGenerator = RandomNumberGenerator.new()
@@ -58,6 +60,14 @@ func render(name: StringName) -> PackedFloat32Array:
 		&"fire":
 			_wind(300.0, 0.35, 7)
 			_scatter(150, _crackle)
+		&"shore":
+			_wind(300.0, 0.3, 3)
+			_waves()
+			_scatter(5, _gull)
+		&"dunes":
+			_wind(520.0, 0.6, 2)
+			_wind(1700.0, 0.12, 5)
+			_scatter(3, _bird)
 	Synth.scale(_out, LOOPS[name] / maxf(Synth.loudness(_out, 1.0), 0.0001))
 	Synth.limit(_out)
 	return _out
@@ -74,6 +84,24 @@ func _wind(cutoff: float, gain: float, gusts: int) -> void:
 		air[i] *= 0.65 + 0.25 * sin(turn * gusts) + 0.1 * sin(turn * (gusts * 2 + 1) + 1.0)
 	# As loud as `gain` says, whatever the filter left of it.
 	Synth.mix(_out, air, 0, gain * 0.05 / maxf(Synth.loudness(air, 1.0), 0.0001))
+
+
+## Swells that roll in and drain off the sand, one every six seconds.
+func _waves() -> void:
+	var foam: PackedFloat32Array = Synth.noise(int((SECONDS + OVERLAP) * RATE), _rng)
+	Synth.soften(foam, 1100.0)
+	foam = Synth.seamless(foam, OVERLAP)
+	for i: int in foam.size():
+		var turn: float = fmod(float(i) / RATE, 6.0) / 6.0
+		var swell: float = smoothstep(0.0, 0.3, turn) * (1.0 - smoothstep(0.3, 1.0, turn))
+		foam[i] *= swell * swell
+	Synth.mix(_out, foam, 0, 0.05 / maxf(Synth.loudness(foam, 1.0), 0.0001))
+
+
+func _gull(at: float) -> void:
+	var from: float = _rng.randf_range(1100.0, 1500.0)
+	for i: int in _rng.randi_range(2, 4):
+		_put(at + i * 0.34, 0.07, _blip(from * 1.3, from * 0.8, 0.26, {"a": 0.04, "p": 1.3}))
 
 
 func _scatter(count: int, make: Callable) -> void:

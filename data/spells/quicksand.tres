@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="SpellData" format=3]
+
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="1_f4ckr"]
+
+[resource]
+script = ExtResource("1_f4ckr")
+id = &"quicksand"
+display_name = "Quicksand"
+kind = 1
+cooldown = 9.0
+power = 2.2
+density = 1.35
+count = 4
+lasts = 4.0
+slow = 0.5
+damage = 8
+tint = Color(0.95, 0.75, 0.35, 1)

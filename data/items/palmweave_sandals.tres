@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_ysyx3"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_dbop0"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_lr1fp"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_k5hlw"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pnp1y"]
+atlas = ExtResource("2_dbop0")
+region = Rect2(224, 1472, 16, 16)
+
+[sub_resource type="Resource" id="Resource_gwqlk"]
+script = ExtResource("3_lr1fp")
+stat = &"max_mp"
+flat = 8.0
+
+[sub_resource type="Resource" id="Resource_4ep32"]
+script = ExtResource("3_lr1fp")
+stat = &"move_speed"
+percent = 0.04
+
+[resource]
+script = ExtResource("4_k5hlw")
+slot = 8
+modifiers = Array[ExtResource("3_lr1fp")]([SubResource("Resource_gwqlk"), SubResource("Resource_4ep32")])
+affix_pool = ExtResource("1_ysyx3")
+look = &"palmweave_sandals"
+tier = 2
+id = &"palmweave_sandals"
+display_name = "Palmweave Sandals"
+icon = SubResource("AtlasTexture_pnp1y")
+rarity = 2
+value = 120
+description = "Last one summer. It is always summer."

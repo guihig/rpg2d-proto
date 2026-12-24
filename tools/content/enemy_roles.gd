@@ -28,9 +28,12 @@ const SPELL_DENSITY: float = 1.35
 ## Circles or adds a boss's cast brings on top of its usual number.
 const BOSS_EXTRA: int = 1
 
-## An average basic attack of a hero of level 1 to 9 dressed for it (all classes,
-## an uncommon weapon from level 3, rare gear from 8, crits counted, no skills).
-const HERO_HIT: Array[float] = [7.0, 8.5, 12.0, 13.6, 15.4, 16.8, 18.5, 28.8, 30.3]
+## An average basic attack of a hero of level 1 to 15 dressed for it (all classes, an
+## uncommon weapon from level 3, rare gear from 8, crits counted, no skills). From
+## level 10 on: gear of the Amberlands, uncommon at first, rare from 13.
+const HERO_HIT: Array[float] = [
+	7.0, 8.5, 12.0, 13.6, 15.4, 16.8, 18.5, 28.8, 30.3, 33.0, 36.0, 39.0, 43.0, 46.0, 49.0
+]
 ## Enemy id -> how many such attacks it takes from a hero of its own level. Nobody
 ## falls in two or three: even the smallest should get to do something.
 const TOUGHNESS: Dictionary[StringName, int] = {
@@ -53,6 +56,15 @@ const TOUGHNESS: Dictionary[StringName, int] = {
 	&"gnawer_mound": 8,
 	&"silk_clutch": 8,
 	&"ember_clutch": 10,
+	&"tide_crab": 7,
+	&"wrecker": 6,
+	&"palmcat": 7,
+	&"frondling": 6,
+	&"dune_skitter": 7,
+	&"sand_wraith": 7,
+	&"mesa_reaver": 9,
+	&"sun_acolyte": 7,
+	&"clay_colossus": 13,
 }
 ## A tougher enemy is worth more XP, by this share of how much longer it lives.
 const TOUGH_XP: float = 0.09
@@ -78,6 +90,15 @@ const ROLES: Dictionary[StringName, int] = {
 	&"gnawer_mound": CASTER,
 	&"silk_clutch": CASTER,
 	&"ember_clutch": CASTER,
+	&"tide_crab": MELEE,
+	&"wrecker": RANGED,
+	&"palmcat": MELEE,
+	&"frondling": CASTER,
+	&"dune_skitter": MELEE | RANGED,
+	&"sand_wraith": CASTER,
+	&"mesa_reaver": MELEE,
+	&"sun_acolyte": CASTER,
+	&"clay_colossus": MELEE,
 	&"gnawjaw": MELEE,
 	&"rootknot": CASTER,
 	&"overburden": MELEE | CASTER,
@@ -111,6 +132,15 @@ const VOICES: Dictionary[StringName, StringName] = {
 	&"gnawer_mound": &"beast",
 	&"silk_clutch": &"critter",
 	&"ember_clutch": &"fire",
+	&"tide_crab": &"critter",
+	&"wrecker": &"folk",
+	&"palmcat": &"beast",
+	&"frondling": &"plant",
+	&"dune_skitter": &"critter",
+	&"sand_wraith": &"spirit",
+	&"mesa_reaver": &"folk",
+	&"sun_acolyte": &"folk",
+	&"clay_colossus": &"stone",
 	&"gnawjaw": &"beast",
 	&"rootknot": &"plant",
 	&"overburden": &"stone",
@@ -130,6 +160,8 @@ const SHOTS: Dictionary[StringName, Array] = {
 	&"dewling": ["dewling_spit"],
 	&"wisp": ["wisp_spread"],
 	&"cinder_imp": ["cinder_burst"],
+	&"wrecker": ["wrecker_harpoon"],
+	&"dune_skitter": ["skitter_spines"],
 }
 ## Enemy id -> its spells, the most wanted first:
 ## [id, name, kind, cast seconds, own cooldown, {field: value}].
@@ -179,6 +211,43 @@ const SPELLS: Dictionary[StringName, Array] = {
 			9.0,
 			{"count": 6, "damage": 7, "spread": 44.0, "reach": 140.0}
 		]
+	],
+	&"frondling":
+	[
+		["green_mending", "Green Mending", MEND, 2.0, 9.0, {"heal_share": 0.6, "reach": 130.0}],
+		["seed_rain", "Seed Rain", BOLTS, 1.4, 0.0, {"pattern": "frondling_seeds"}],
+	],
+	&"sand_wraith":
+	[
+		[
+			"quicksand",
+			"Quicksand",
+			GROUND,
+			1.4,
+			9.0,
+			{"count": 4, "lasts": 4.0, "slow": 0.5, "damage": 8, "tint": Color(0.95, 0.75, 0.35)}
+		],
+		["sandstorm", "Sandstorm", BOLTS, 1.6, 6.0, {"pattern": "wraith_storm"}],
+		["dry_gust", "Dry Gust", BOLTS, 1.0, 0.0, {"pattern": "wraith_gust"}],
+	],
+	&"sun_acolyte":
+	[
+		[
+			"high_noon",
+			"High Noon",
+			GROUND,
+			1.6,
+			9.0,
+			{
+				"count": 6,
+				"damage": 17,
+				"spread": 46.0,
+				"reach": 145.0,
+				"tint": Color(1.0, 0.85, 0.3)
+			}
+		],
+		["blinding_ring", "Blinding Ring", BOLTS, 1.5, 6.0, {"pattern": "acolyte_ring"}],
+		["glare", "Glare", BOLTS, 1.0, 0.0, {"pattern": "acolyte_glare"}],
 	],
 	&"gnawer_mound": [["dig_out", "Digging Out", SPECIAL, 1.8, 0.0, {}]],
 	&"silk_clutch": [["silk_hatching", "Hatching", SPECIAL, 1.8, 0.0, {}]],

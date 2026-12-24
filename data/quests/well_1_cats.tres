@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_dnogd"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_151ho"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="3_6utmo"]
+
+[sub_resource type="Resource" id="Resource_la2r2"]
+script = ExtResource("1_dnogd")
+target = &"palmcat"
+count = 8
+label = "Palmcats chased off"
+
+[resource]
+script = ExtResource("3_6utmo")
+id = &"well_1_cats"
+title = "Claws in the Shade"
+giver = "Wellkeeper Tamsin"
+objectives = Array[ExtResource("1_dnogd")]([SubResource("Resource_la2r2")])
+offer_lines = PackedStringArray("Everything that\'s thirsty comes to Greenwell. The palmcats know it.", "They crouch, and then they\'re on you. Eight fewer and the herds can drink.")
+reminder_lines = PackedStringArray("Eight palmcats. When one crouches, step aside, then hit it while it finds its feet.")
+complete_lines = PackedStringArray("The goats came back this morning. They never say thank you, so I will.")
+reward_gold = 220
+reward_xp = 460
+reward_gear_rarity = 2
+reward_gear_tier = 2

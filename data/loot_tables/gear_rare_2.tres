@@ -1,0 +1,140 @@
+[gd_resource type="Resource" script_class="LootTable" format=3]
+
+[ext_resource type="Script" path="res://src/items/loot_entry.gd" id="1_nuy1q"]
+[ext_resource type="Resource" path="res://data/items/tidehook_blade.tres" id="2_10ahu"]
+[ext_resource type="Resource" path="res://data/items/copperhorn_axe.tres" id="3_ii4o5"]
+[ext_resource type="Resource" path="res://data/items/skitterfang.tres" id="4_i2l4d"]
+[ext_resource type="Resource" path="res://data/items/harpooners_spear.tres" id="5_tgal1"]
+[ext_resource type="Resource" path="res://data/items/palmheart_staff.tres" id="6_gk1bl"]
+[ext_resource type="Resource" path="res://data/items/wellkeepers_rod.tres" id="7_pymmx"]
+[ext_resource type="Resource" path="res://data/items/sandstone_totem.tres" id="8_aguil"]
+[ext_resource type="Resource" path="res://data/items/crabshell_shield.tres" id="9_wj5a3"]
+[ext_resource type="Resource" path="res://data/items/acacia_longbow.tres" id="10_jgb8l"]
+[ext_resource type="Resource" path="res://data/items/brassbolt_arbalest.tres" id="11_3cbw1"]
+[ext_resource type="Resource" path="res://data/items/sandglass_wand.tres" id="12_mis5k"]
+[ext_resource type="Resource" path="res://data/items/palmweave_hat.tres" id="13_x3xq2"]
+[ext_resource type="Resource" path="res://data/items/palmweave_mantle.tres" id="14_q6h5r"]
+[ext_resource type="Resource" path="res://data/items/palmweave_robe.tres" id="15_7b6hv"]
+[ext_resource type="Resource" path="res://data/items/palmweave_leggings.tres" id="16_28fss"]
+[ext_resource type="Resource" path="res://data/items/palmweave_sandals.tres" id="17_lpfep"]
+[ext_resource type="Resource" path="res://data/items/caravaneer_helm.tres" id="18_jmw4t"]
+[ext_resource type="Resource" path="res://data/items/caravaneer_spaulders.tres" id="19_dqioo"]
+[ext_resource type="Resource" path="res://data/items/caravaneer_brigandine.tres" id="20_ebbf1"]
+[ext_resource type="Resource" path="res://data/items/caravaneer_chaps.tres" id="21_pdflf"]
+[ext_resource type="Resource" path="res://data/items/caravaneer_boots.tres" id="22_6bcyv"]
+[ext_resource type="Resource" path="res://data/items/saltwind_cloak.tres" id="23_1x7q8"]
+[ext_resource type="Script" path="res://src/items/loot_table.gd" id="24_t4wvr"]
+
+[sub_resource type="Resource" id="Resource_abvdp"]
+script = ExtResource("1_nuy1q")
+item = ExtResource("2_10ahu")
+weight = 11
+
+[sub_resource type="Resource" id="Resource_v823t"]
+script = ExtResource("1_nuy1q")
+item = ExtResource("3_ii4o5")
+weight = 11
+
+[sub_resource type="Resource" id="Resource_4i0aw"]
+script = ExtResource("1_nuy1q")
+item = ExtResource("4_i2l4d")
+weight = 11
+
+[sub_resource type="Resource" id="Resource_tnov0"]
+script = ExtResource("1_nuy1q")
+item = ExtResource("5_tgal1")
+weight = 11
+
+[sub_resource type="Resource" id="Resource_1ui6i"]
+script = ExtResource("1_nuy1q")
+item = ExtResource("6_gk1bl")
+weight = 11
+
+[sub_resource type="Resource" id="Resource_oyrno"]
+script = ExtResource("1_nuy1q")
+item = ExtResource("7_pymmx")
+weight = 11
+
+[sub_resource type="Resource" id="Resource_skooa"]
+script = ExtResource("1_nuy1q")
+item = ExtResource("8_aguil")
+weight = 11
+
+[sub_resource type="Resource" id="Resource_l5bb8"]
+script = ExtResource("1_nuy1q")
+item = ExtResource("9_wj5a3")
+weight = 11
+
+[sub_resource type="Resource" id="Resource_1k18r"]
+script = ExtResource("1_nuy1q")
+item = ExtResource("10_jgb8l")
+weight = 11
+
+[sub_resource type="Resource" id="Resource_m61fx"]
+script = ExtResource("1_nuy1q")
+item = ExtResource("11_3cbw1")
+weight = 11
+
+[sub_resource type="Resource" id="Resource_pirg3"]
+script = ExtResource("1_nuy1q")
+item = ExtResource("12_mis5k")
+weight = 11
+
+[sub_resource type="Resource" id="Resource_bbj7l"]
+script = ExtResource("1_nuy1q")
+item = ExtResource("13_x3xq2")
+weight = 11
+
+[sub_resource type="Resource" id="Resource_pdqgu"]
+script = ExtResource("1_nuy1q")
+item = ExtResource("14_q6h5r")
+weight = 11
+
+[sub_resource type="Resource" id="Resource_fhrw3"]
+script = ExtResource("1_nuy1q")
+item = ExtResource("15_7b6hv")
+weight = 11
+
+[sub_resource type="Resource" id="Resource_ya5qs"]
+script = ExtResource("1_nuy1q")
+item = ExtResource("16_28fss")
+weight = 11
+
+[sub_resource type="Resource" id="Resource_exn4l"]
+script = ExtResource("1_nuy1q")
+item = ExtResource("17_lpfep")
+weight = 11
+
+[sub_resource type="Resource" id="Resource_0i7j5"]
+script = ExtResource("1_nuy1q")
+item = ExtResource("18_jmw4t")
+weight = 11
+
+[sub_resource type="Resource" id="Resource_effla"]
+script = ExtResource("1_nuy1q")
+item = ExtResource("19_dqioo")
+weight = 11
+
+[sub_resource type="Resource" id="Resource_sym51"]
+script = ExtResource("1_nuy1q")
+item = ExtResource("20_ebbf1")
+weight = 11
+
+[sub_resource type="Resource" id="Resource_acj8k"]
+script = ExtResource("1_nuy1q")
+item = ExtResource("21_pdflf")
+weight = 11
+
+[sub_resource type="Resource" id="Resource_c4h4h"]
+script = ExtResource("1_nuy1q")
+item = ExtResource("22_6bcyv")
+weight = 11
+
+[sub_resource type="Resource" id="Resource_di0j7"]
+script = ExtResource("1_nuy1q")
+item = ExtResource("23_1x7q8")
+weight = 11
+
+[resource]
+script = ExtResource("24_t4wvr")
+entries = Array[ExtResource("1_nuy1q")]([SubResource("Resource_abvdp"), SubResource("Resource_v823t"), SubResource("Resource_4i0aw"), SubResource("Resource_tnov0"), SubResource("Resource_1ui6i"), SubResource("Resource_oyrno"), SubResource("Resource_skooa"), SubResource("Resource_l5bb8"), SubResource("Resource_1k18r"), SubResource("Resource_m61fx"), SubResource("Resource_pirg3"), SubResource("Resource_bbj7l"), SubResource("Resource_pdqgu"), SubResource("Resource_fhrw3"), SubResource("Resource_ya5qs"), SubResource("Resource_exn4l"), SubResource("Resource_0i7j5"), SubResource("Resource_effla"), SubResource("Resource_sym51"), SubResource("Resource_acj8k"), SubResource("Resource_c4h4h"), SubResource("Resource_di0j7")])

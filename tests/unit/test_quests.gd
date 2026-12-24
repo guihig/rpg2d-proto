@@ -22,9 +22,9 @@ func _quest(id: StringName) -> QuestData:
 
 
 func test_all_quests_are_valid() -> void:
-	var world_text: String = FileAccess.get_file_as_string(
-		"res://src/world/overworld/overworld.tscn"
-	)
+	var world_text: String = ""
+	for land: StringName in Lands.ALL:
+		world_text += FileAccess.get_file_as_string(Lands.scene(land))
 	var quests: Array[QuestData] = QuestDB.all_quests()
 	assert_gte(quests.size(), 3)
 	for quest: QuestData in quests:
@@ -50,6 +50,30 @@ func test_all_quests_are_valid() -> void:
 					ResourceLoader.exists("res://data/enemies/%s.tres" % objective.target),
 					"kill target %s exists" % objective.target
 				)
+
+
+func test_every_quest_giver_lives_somewhere() -> void:
+	var folk: String = ""
+	for path: String in DirAccess.get_files_at("res://src/world/overworld/"):
+		if path.ends_with(".tscn"):
+			folk += FileAccess.get_file_as_string("res://src/world/overworld/" + path)
+	for path: String in DirAccess.get_files_at("res://src/world/dungeons/"):
+		if path.ends_with(".tscn"):
+			folk += FileAccess.get_file_as_string("res://src/world/dungeons/" + path)
+	for quest: QuestData in QuestDB.all_quests():
+		assert_string_contains(folk, 'display_name = "%s"' % quest.giver)
+
+
+func test_quest_gear_is_from_the_quests_land() -> void:
+	var quest: QuestData = _quest(&"port_1_crabs")
+	assert_eq(quest.reward_gear_tier, 2)
+	character.quests.accept(quest)
+	for i: int in 8:
+		character.quests.record_kill(&"tide_crab")
+	for stack: ItemStack in character.turn_in(quest, rng):
+		if stack.item is EquipmentData:
+			assert_eq((stack.item as EquipmentData).tier, 2)
+			assert_true(WARRIOR.can_use(stack.item))
 
 
 func test_kill_quest_flow() -> void:

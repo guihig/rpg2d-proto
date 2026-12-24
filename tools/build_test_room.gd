@@ -11,7 +11,9 @@ const TILESET_PATH: String = "res://assets/tilesets/world_tiles.tres"
 const SCENE_PATH: String = "res://src/world/test_room_map.tscn"
 
 const TILE: int = 16
-const SHEET: Vector2i = Vector2i(16, 45)
+const COLUMNS: int = 16
+## The atlas rows with tiles (the rest are icons): first, last.
+const ROWS: Array[Vector2i] = [Vector2i(0, 44), Vector2i(86, 94)]
 ## Physics layer 1 = "world" (see [layer_names] in project.godot).
 const WORLD_LAYER: int = 1
 
@@ -123,8 +125,11 @@ func _build_tile_set(texture: Texture2D) -> TileSet:
 	for first: Vector2i in ANIMATED:
 		for i: int in range(1, ANIMATED[first][0]):
 			skip[first + Vector2i(i, 0)] = true
-	for y: int in SHEET.y:
-		for x: int in SHEET.x:
+	var rows: Array = []
+	for part: Vector2i in ROWS:
+		rows.append_array(range(part.x, part.y + 1))
+	for y: int in rows:
+		for x: int in COLUMNS:
 			var coords: Vector2i = Vector2i(x, y)
 			if skip.has(coords):
 				continue
@@ -199,6 +204,8 @@ func _stand(
 	if kind == Scenery.Kind.SHADOW:
 		nudge += Vector2i(2, 5)  # under the foot, falling away from the light
 	data.texture_origin = origin - nudge
+	if kind == Scenery.Kind.HOUSE:
+		data.y_sort_origin = 0  # the builder blocks its footprint
 	if kind != Scenery.Kind.TREE and kind != Scenery.Kind.SOLID:
 		return
 	data.y_sort_origin = 4 + nudge.y

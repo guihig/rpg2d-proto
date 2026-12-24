@@ -33,9 +33,20 @@ const ROWS: Array[StringName] = [
 	&"marsh",
 	&"wisp",
 	&"dewling",
+	&"crab",
+	&"wrecker",
+	&"palmcat",
+	&"frondling",
+	&"skitter",
+	&"sandwraith",
+	&"reaver",
+	&"acolyte",
+	&"colossus",
 ]
 ## Highest painted pixel row of each row's idle frame (a test checks it).
-const TOPS: Array[int] = [10, 10, 7, 10, 10, 7, 5, 11, 13, 15, 9, 7, 6, 6, 6, 12]
+const TOPS: Array[int] = [
+	10, 10, 7, 10, 10, 7, 5, 11, 13, 15, 9, 7, 6, 6, 6, 12, 13, 10, 12, 6, 6, 6, 10, 8, 5
+]
 
 ## The heroes' companions (Companion), drawn the same way: rows, highest rows.
 const COMPANION_PATH: String = "res://assets/sprites/companions.png"

@@ -1,0 +1,101 @@
+# The armor of the Amberlands worn (GearLooksAmber). Format: see body.txt; "all" and
+# "from=" as in gear_loot.txt.
+
+# --- Dunewalker: sun-bleached cloth, a red band against the glare ------
+
+@ head_gear.dunewalker_wrap front 5 2
+.....iAAAi....
+...iAAwwAAai..
+..iAwwAAAAaai.
+..iAAAAaaaAai.
+.iaAAaaAAAaai.
+.rRRRqqqRRRRr.
+.iaaaAAAAaaai.
+.iai......iai.
+.ia........ai.
+.a..........a.
+
+@ head_gear.dunewalker_wrap side 5 2
+....iAAAi.....
+..iaAAwwAAi...
+.iaaAAAwwAAi..
+.iaAaaAAAAAi..
+iaaAAaaaAAAai.
+rRRRRRRqqqqqR.
+iaaaaaaAAAAai.
+iaaaaai.......
+iaiaai........
+.i.ia.........
+
+@ head_gear.dunewalker_wrap back 5 2
+.....iAAAi....
+...iAAwwAAai..
+..iAwwAAAAaai.
+..iAAAAaaaAai.
+.iaAAaaAAAaai.
+.rRRRRRRRRRRr.
+.iaaaRrraaaai.
+.iaaaaRRraaai.
+.iaaaarRraaai.
+..iaaa.Rr.ai..
+
+@ mantle.dunewalker_mantle all from=mantle.moss_mantle swap=ha,Gi,g7
+
+@ torso.dunewalker_tunic all from=torso.leather_jerkin swap=jA,0w,la,ni,YR
+
+# --- Harborguard: bronze scale and sea-blue cloth ----------------------
+
+@ head_gear.harborguard_helm all from=head_gear.squire_helm swap=3m,4l,5j,RB,qc,yn,Yy,zY
+
+@ shoulders.harborguard_pauldrons all from=shoulders.iron_pauldrons swap=3m,4l,5j
+
+@ torso.harborguard_mail all from=torso.squire_mail swap=RB,qc,4l,5j,3m
+
+# --- Palmweave: plaited leaf over cream linen --------------------------
+
+@ head_gear.palmweave_hat all from=head_gear.kettle_helm swap=3m,4j,5A
+
+@ circlet.palmweave_hat all 7 5
+GhGGhhGhGG
+
+@ mantle.palmweave_mantle all from=mantle.moss_mantle swap=hH,Gh,gG
+
+@ torso.palmweave_robe all from=torso.apprentice_robe swap=cA,Ba,w5,5h,YG,yg,zh
+
+# --- Caravaneer: riveted leather for the long road ---------------------
+
+@ head_gear.caravaneer_helm all from=head_gear.delver_helm swap=2f,3s,4D,5S,zc,wu,ym,nK
+
+@ shoulders.caravaneer_spaulders all from=shoulders.iron_pauldrons swap=3n,4s,5D
+
+@ torso.caravaneer_brigandine all from=torso.squire_mail swap=Rs,qD,4f,5Y,3n,Ym,zj
+
+# --- Sunplate: gilded plate with the noon sun on it --------------------
+
+@ head_gear.sunplate_helm all from=head_gear.vowkeeper_helm swap=2y,3y,4Y,5z,Rw,q5,r4,YR,zq
+
+@ circlet.sunplate_helm all from=circlet.sunforged_helm swap=5z,wz
+
+@ shoulders.sunplate_pauldrons all from=shoulders.bellwarden_pauldrons swap=zw,Yz,yY
+
+@ torso.sunplate_cuirass all from=torso.vowkeeper_plate swap=2y,3Y,4Y,5z,qw,Yq,Rr,rn
+
+# --- Noonsilk: white and crimson silk, gold thread ---------------------
+
+@ head_gear.noonsilk_veil all from=head_gear.shadow_hood swap=1r,2R,3q
+
+@ circlet.noonsilk_veil all from=circlet.slagscale_hood swap=2.,qY,RY,zw
+
+@ mantle.noonsilk_mantle all from=mantle.marrowsong_mantle swap=az,Aw,wz
+
+@ torso.noonsilk_robe all from=torso.lampwright_robe swap=Bq,bR,ur,Tr,zw
+
+# --- Cloaks ------------------------------------------------------------
+
+@ cloak.saltwind_cloak all from=cloak.green_cloak swap=Gc,gB,hu
+
+@ mantle.saltwind_cloak all from=mantle.green_cloak swap=hu,qw,R5
+
+@ cloak.goldthread_cape all from=cloak.green_cloak swap=Gr,gn,hY
+
+@ mantle.goldthread_cape all from=mantle.green_cloak swap=hY,qw,Rz

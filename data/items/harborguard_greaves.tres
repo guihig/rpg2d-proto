@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_6ybuc"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_nve7i"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_yditl"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_5o31r"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6agh6"]
+atlas = ExtResource("2_nve7i")
+region = Rect2(128, 1472, 16, 16)
+
+[sub_resource type="Resource" id="Resource_f6nf4"]
+script = ExtResource("3_yditl")
+stat = &"defense"
+flat = 4.0
+
+[resource]
+script = ExtResource("4_5o31r")
+slot = 7
+modifiers = Array[ExtResource("3_yditl")]([SubResource("Resource_f6nf4")])
+affix_pool = ExtResource("1_6ybuc")
+look = &"harborguard_greaves"
+tier = 2
+id = &"harborguard_greaves"
+display_name = "Harborguard Greaves"
+icon = SubResource("AtlasTexture_6agh6")
+rarity = 1
+value = 40
+description = "Blue enough to be seen from a ship."

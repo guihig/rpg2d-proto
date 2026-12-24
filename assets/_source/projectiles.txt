@@ -134,3 +134,5 @@ p.PvwwvvP
 + moon from=star swap=yp,Yv,zE
 + frost from=arcane swap=bb,Bc,cu
 + venom from=gloom swap=pg,PG,vh
++ harpoon from=barbed_arrow swap=Bw,bB,lm,44,55
++ sand from=gloom swap=py,Pj,vA

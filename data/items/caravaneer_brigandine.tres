@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_th2mu"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_70yoe"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_p6jor"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_cc8v4"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u0p3m"]
+atlas = ExtResource("2_70yoe")
+region = Rect2(16, 1488, 16, 16)
+
+[sub_resource type="Resource" id="Resource_gb607"]
+script = ExtResource("3_p6jor")
+stat = &"defense"
+flat = 8.0
+
+[sub_resource type="Resource" id="Resource_w20hg"]
+script = ExtResource("3_p6jor")
+stat = &"attack"
+flat = 2.0
+
+[sub_resource type="Resource" id="Resource_xf8pi"]
+script = ExtResource("3_p6jor")
+stat = &"max_hp"
+flat = 6.0
+
+[resource]
+script = ExtResource("4_cc8v4")
+slot = 5
+modifiers = Array[ExtResource("3_p6jor")]([SubResource("Resource_gb607"), SubResource("Resource_w20hg"), SubResource("Resource_xf8pi")])
+affix_pool = ExtResource("1_th2mu")
+look = &"caravaneer_brigandine"
+tier = 2
+id = &"caravaneer_brigandine"
+display_name = "Caravaneer Brigandine"
+icon = SubResource("AtlasTexture_u0p3m")
+rarity = 2
+value = 120
+description = "The plates are sewn in, and so is the money."

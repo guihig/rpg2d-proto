@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_ya2q3"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_cs7eu"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_00wri"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_ucs2f"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ieaut"]
+atlas = ExtResource("2_cs7eu")
+region = Rect2(32, 1488, 16, 16)
+
+[sub_resource type="Resource" id="Resource_oee7v"]
+script = ExtResource("3_00wri")
+stat = &"defense"
+flat = 5.0
+
+[sub_resource type="Resource" id="Resource_wht2y"]
+script = ExtResource("3_00wri")
+stat = &"max_hp"
+flat = 5.0
+
+[resource]
+script = ExtResource("4_ucs2f")
+slot = 7
+modifiers = Array[ExtResource("3_00wri")]([SubResource("Resource_oee7v"), SubResource("Resource_wht2y")])
+affix_pool = ExtResource("1_ya2q3")
+look = &"caravaneer_chaps"
+tier = 2
+id = &"caravaneer_chaps"
+display_name = "Caravaneer Chaps"
+icon = SubResource("AtlasTexture_ieaut")
+rarity = 2
+value = 120
+description = "Camel-proof."

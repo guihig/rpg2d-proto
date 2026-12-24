@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_nbn37"]
+[ext_resource type="Resource" path="res://data/items/brinebell.tres" id="2_uluqk"]
+[ext_resource type="Resource" path="res://data/items/superior_potion.tres" id="3_l5jbo"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="4_gbcyd"]
+
+[sub_resource type="Resource" id="Resource_rpxnr"]
+script = ExtResource("1_nbn37")
+item = ExtResource("2_uluqk")
+count = 2
+
+[resource]
+script = ExtResource("4_gbcyd")
+id = &"amber_brew_superior_potion"
+output = ExtResource("3_l5jbo")
+output_count = 2
+ingredients = Array[ExtResource("1_nbn37")]([SubResource("Resource_rpxnr")])
+gold_cost = 14
+skill = &"alchemy"
+skill_level = 5
+xp = 60

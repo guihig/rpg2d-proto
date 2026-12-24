@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_i5mxd"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_1i76e"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_2rxov"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_6y0bt"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ia41l"]
+atlas = ExtResource("2_1i76e")
+region = Rect2(48, 1472, 16, 16)
+
+[sub_resource type="Resource" id="Resource_pfvue"]
+script = ExtResource("3_2rxov")
+stat = &"defense"
+flat = 2.0
+
+[sub_resource type="Resource" id="Resource_pjryf"]
+script = ExtResource("3_2rxov")
+stat = &"max_hp"
+flat = 5.0
+
+[resource]
+script = ExtResource("4_6y0bt")
+slot = 7
+modifiers = Array[ExtResource("3_2rxov")]([SubResource("Resource_pfvue"), SubResource("Resource_pjryf")])
+affix_pool = ExtResource("1_i5mxd")
+look = &"dunewalker_trousers"
+tier = 2
+id = &"dunewalker_trousers"
+display_name = "Dunewalker Trousers"
+icon = SubResource("AtlasTexture_ia41l")
+rarity = 1
+value = 40
+description = "Eleven pockets, all of them full of sand."

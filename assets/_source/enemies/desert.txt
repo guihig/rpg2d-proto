@@ -1,0 +1,821 @@
+# The Amberlands' enemies: crab and scorpion (kind "crab"), palmcat, wrecker, frondling,
+# sand wraith, mesa reaver, sun acolyte, clay colossus.
+# Read by tools/content/art_enemies.gd. Format and canvas as in beasts.txt.
+
+# --- Tide Crab: a wide shell with barnacles, two big claws ---
+
+@ body.crab front 4 9
+.....k....k.....
+.....w....w.....
+....ew....we....
+...qqqqqqqqqR...
+.qqqSSqqqqqqRRr.
+qqqSSqqqqqwqqRRr
+qqqqqqqqqwewqRRr
+RqqwqqqqqqwqRRRr
+RRqqqqqqqqqRRRrr
+.rRRkRRRRkRRRrr.
+...rrrkkkkrrr...
+
+@ body.crab side 4 9
+..........k.....
+..........w.k...
+..........w.w...
+....qqqqqqqqR...
+..qqSSqqqqqqRR..
+.qqSSqqwqqqqqRR.
+qqqqqqwewqqqqRR.
+RqqqqqqwqqqqRRRr
+RRqqqqqqqqqRRkRr
+.rRRRRRRRRRRRrr.
+...rrrrrrrrrr...
+
+@ body.crab back 4 9
+.....k....k.....
+.....w....w.....
+....qqqqqqqR....
+..qqqSSqqqqqRR..
+.qqqSSqqwqqqqRR.
+qqqqqqqwewqqqRRr
+qqqqqqqqwqqqqRRr
+RqqwqqqqqqqqRRRr
+RRqqqqqqqqqRRRrr
+.rRRRRRRRRRRRrr.
+...rrrrrrrrrr...
+
+@ claw_r.crab front 0 10
+.qq..
+qqqq.
+qq.qq
+q..qR
+.qqRR
+..RR.
+
+@ claw_l.crab front 19 10
+..qq.
+.qqqR
+qq.qR
+qq..R
+qqRR.
+.RR..
+
+@ claw_r.crab side 18 12
+..qq.
+qq.qq
+qqq.R
+RqqqR
+.RRR.
+
+@ claw_l.crab side 16 10
+..RR.
+RR.RR
+RRR.r
+.rrr.
+
+@ claw_r.crab back 18 8
+..qq.
+.qqqR
+qq.qR
+qqRR.
+.R...
+
+@ claw_l.crab back 1 8
+.qq..
+qqqq.
+qq.RR
+.qRR.
+...R.
+
+# --- Dune Skitter: a scorpion the color of the dunes ---
+
+@ body.skitter front 6 11
+...zYYYYz...
+..zYYYYYYy..
+.zYYyyyyYYy.
+.YYYYYYYYYy.
+YYKzYYYYKzYy
+YYKKYYYYKKYy
+.yYYYYYYYyy.
+..yynyynyy..
+
+@ body.skitter side 5 12
+...zzYYYz.....
+.zYYyYYyYYYz..
+zYYYyYYyYYYYY.
+YYYyYYYyYYYKzY
+yYYyYYyYYYYKKY
+.yyyYyyYYYYYy.
+...yyyyyyyyn..
+
+@ body.skitter back 6 11
+...zYYYYz...
+..zYYYYYYy..
+.zYYyyyyYYy.
+.YYYYYYYYYy.
+YYYyyyyyyYYy
+YYYYYYYYYYYy
+.yYyyyyyyYy.
+..yyyyyyyy..
+
+@ tail.skitter front 9 1
+..vv..
+.vPYz.
+.P.zYy
+...YYy
+..zYy.
+..YYy.
+..zYy.
+..YYy.
+..YYy.
+..YYy.
+
+@ tail.skitter side 0 2
+....zYYYv..
+...zYy.yPv.
+..zYy....P.
+..YYy....p.
+.zYy.......
+.YYy.......
+.zYy.......
+.YYy.......
+..YYy......
+..yYYY.....
+...yYYY....
+
+@ tail.skitter back 9 2
+..zYy.
+..YYy.
+...vP.
+..zYy.
+..YYy.
+..zYy.
+..YYy.
+..zYy.
+..YYy.
+..YYyy
+
+@ claw_r.skitter front 1 14
+.zY.
+YYYy
+Y.Yy
+YyY.
+.yy.
+
+@ claw_l.skitter front 19 14
+.Yz.
+YYYy
+YY.y
+.YYy
+.yy.
+
+@ claw_r.skitter side 18 14
+.zYy.
+YY.Yy
+YYYY.
+.yyy.
+
+@ claw_l.skitter side 18 12
+.yyy.
+yy.yy
+yyy..
+
+@ claw_r.skitter back 19 11
+.Yz.
+Y.Yy
+YYYy
+.yy.
+
+@ claw_l.skitter back 1 11
+.zY.
+YY.y
+YYYy
+.yy.
+
+# --- Palmcat: a lean striped cat, green eyes ---
+
+@ body.palmcat side 3 11
+..jjjjjjjjjjj...
+.jjnjjjnjjjnjj..
+jjjnljjnljnnlll.
+jjjlljjlljjlllll
+jljlllljlljllllm
+.lllmlllmllllmm.
+..mmmmmmmmmmmm..
+
+@ head.palmcat side 14 8
+.l..l....
+jljlnl...
+jjjnjnj..
+jjjjGHkl.
+jnjjjjkww
+lljjjwwwE
+.llwwwkk.
+..mwwww..
+
+@ tail.palmcat side -1 7
+.nn..
+njj..
+.jl..
+.nj..
+.jl..
+..nj.
+..jll
+
+@ body.palmcat front 7 11
+..jjjjjj...
+.jjnjjnjj..
+jjnnjjnnjl.
+jnjjjjjjnl.
+jljjjjjj.l.
+lljjwwwwwll
+.llwwwwwlm.
+..mwwwwmm..
+
+@ head.palmcat front 6 7
+.l.......l..
+ljl.....ljl.
+ljlljnjlljl.
+.jjnjnjnjjl.
+.jjjnjnjjjl.
+jjHGjjjHGjll
+jjHKjjjHKjll
+ljjjwEwjjjll
+.llwwkwwllm.
+..llwwwwlm..
+
+@ body.palmcat back 6 10
+...jjjjjj....
+..jjnjjnjj...
+.jjnnjjnnjl..
+.jjjjnnjjjl..
+jjnjjjjjjnll.
+jjnnjjjjnnll.
+jjjjnnnnjjll.
+ljljjjjjjl.lm
+.llllllllm...
+
+@ head.palmcat back 6 7
+.l........l.
+ljl......ljl
+ljlljjjjlljl
+.jjjjjjjjll.
+.jjnjnnjnjl.
+.jjjnjjnjll.
+..lllllllm..
+
+@ tail.palmcat back 11 9
+.n.
+nj.
+jn.
+.jn
+.nj
+.jn
+nj.
+nn.
+
+# --- Wrecker: a coastal cutthroat in a rope-bound headscarf, a harpoon in hand ---
+
+@ head.wrecker front 6 5
+...cccccB...
+..ccccccBBB.
+.cccwcccBBBb
+.cccccccBBBb
+.wwwwwwwwwwb
+.DDDDDDDDddb
+.DKDDDDKDd.b
+.DKDDDDKDd..
+.dDDDDDDdd..
+.nnmnnmnnn..
+..nnnnnnn...
+
+@ head.wrecker side 5 5
+....ccccB....
+..cccccccBB..
+.ccccwccccBB.
+.cccccccccBB.
+bwwwwwwwwwww.
+bb.DDDDDDDDD.
+b..DDDDDKDDD.
+b..DDDDDKDDDD
+...ddDDDDDDD.
+...nnnnmnnnn.
+....nnnnnnn..
+
+@ head.wrecker back 6 5
+...cccccB...
+..ccccccBBB.
+.ccccccBBBb.
+.cccwccBBBb.
+.wwwwwwwwww.
+.BccwwBBBb..
+.BccBbbBBb..
+.BcB..bBBb..
+.dBb..dbbd..
+.ddddddddd..
+..ddddddd...
+
+@ torso.wrecker front 8 15
+.wBwBwB.
+wBwBwBwb
+nnnYznnn
+Bmmmmmmb
+
+@ torso.wrecker side 9 15
+.wBwB.
+wBwBwB
+nnnYzn
+Bmmmmb
+
+@ torso.wrecker back 8 15
+.wBwBwB.
+wBwBwBwb
+nnnnnnnn
+Bmmmmmmb
+
+@ weapon.wrecker front 4 7
+.w..
+w5w.
+.5..
+.l..
+.l..
+.l..
+.l..
+.l..
+.l..
+.l..
+.l..
+.m..
+.m..
+
+@ weapon.wrecker back 18 7
+.w..
+w5w.
+.5..
+.l..
+.l..
+.l..
+.l..
+.l..
+.l..
+.l..
+.l..
+.m..
+.m..
+
+@ weapon.wrecker side 11 7
+..w.
+.w5w
+..5.
+..l.
+..l.
+.ll.
+.l..
+.l..
+.l..
+.l..
+.m..
+.m..
+
+@ strike.wrecker side 6 17
+........w...
+mmllllll5ww.
+........w...
+
+@ strike.wrecker front 6 13
+.l..
+.l..
+.l..
+.l..
+.l..
+w5w.
+.5..
+.w..
+
+@ strike.wrecker back 17 9
+.w..
+w5w.
+.5..
+.l..
+.l..
+.l..
+.l..
+.l..
+.m..
+
+# --- Frondling: a walking palm shoot with a fringe of leaves ---
+
+@ head.frondling front 4 1
+.....h...hh.....
+.hh.hHh.hHh.hh..
+hHHhhHHhHHhhHHh.
+hHhhHhhHhhHhhHHh
+GhHHhHHhHHhHHhGG
+GG.hhHhhHhhHh.GG
+G..mllllllllm..G
+...lljjllljjlm..
+...lkkjllkkjlm..
+...lzkllllzklm..
+...lllllllllmm..
+...mllkkkkllmn..
+....mllllllmn...
+.....mmmmmmn....
+
+@ head.frondling side 4 1
+....hh..hh......
+.hhhHHhhHHhhh...
+hHHHhhHHhhHHHhh.
+hhhhHHhhHHhhhHHh
+GGhHHhhHHhhHHhhG
+G.GhhHHhhHHhh..G
+G..mllllllllm...
+...mllllllljjl..
+...mlllllllkkj..
+...mlllllllzkl..
+...nmllllllllll.
+...nmlllllllkk..
+....nmmllllll...
+.....nnmmmmm....
+
+@ head.frondling back 4 1
+.....h...hh.....
+.hh.hHh.hHh.hh..
+hHHhhHHhHHhhHHh.
+hHhhHhhHhhHhhHHh
+GhHHhHHhHHhHHhGG
+GGhhHhhHhhHhhGGG
+G.GhHhGGhHhGh..G
+..GhHGllGhHGGm..
+...GhGlllGhGlm..
+...lGllmllGllm..
+...llllmlllllm..
+...mllllmllmmn..
+....mllllllmn...
+.....mmmmmmn....
+
+@ torso.frondling front 8 15
+.mllllm.
+mlhllhlm
+.mlllmn.
+
+@ torso.frondling side 9 15
+.mlll.
+mlhlln
+.mlln.
+
+@ torso.frondling back 8 15
+.mllllm.
+mllmmllm
+.mlllmn.
+
+# --- Sand Wraith: a whirl of sand that remembers a face ---
+
+@ body.sandwraith front 5 1
+.....0AA0.....
+...0AAAAA00...
+..0AA000AA00..
+.0AA0999900A0.
+.0A099KKK9900.
+.0A09KKKKK990.
+.00KKuTKuTK90.
+.90KKuTKuTK99.
+..09KKKKKK99..
+.0A99KKKK9900.
+0AAA009990AA00
+0A0000AAAA0009
+90AAAA0009AA09
+.900009AAA009.
+..0AAAA00009..
+..900009AAA9..
+...0AAA0009...
+...900099A....
+....0AA09.....
+.....909......
+
+@ body.sandwraith side 5 1
+....0AAA0.....
+..0AAAAAA00...
+.0AA0000AAA0..
+.0A099999900..
+0AA0999KKKK9..
+0A009KKKKKKK..
+0A009KKKuTK9..
+00A09KKKuTK9..
+.0A099KKKK9...
+.00A0999990A0.
+0AAAA0000AA00.
+0A0000AAAA0009
+90AAAA0009AA9.
+.900009AAA09..
+.0AAAA00009...
+.900009AAA9...
+..0AAA0009....
+..900099A.....
+...0AA09......
+....909.......
+
+@ body.sandwraith back 5 1
+.....0AA0.....
+...0AAAAA00...
+..0AA000AA00..
+.0AA0000A0A0..
+.0A00AAA00A00.
+.0A0A000A00A0.
+.00A0AA00A090.
+.90A000AA0A99.
+..0AAAAA00A9..
+.0A000000AA00.
+0AAA00A00AA000
+0A0000AAAA0009
+90AAAA0009AA09
+.900009AAA009.
+..0AAAA00009..
+..900009AAA9..
+...0AAA0009...
+...900099A....
+....0AA09.....
+.....909......
+
+# --- Mesa Reaver: bone mask, red wraps, a hooked blade ---
+
+@ head.reaver front 6 5
+.w...RR...w.
+.5w.RRRr.w5.
+..wRRRRRrw..
+.RRRRRRRRrr.
+RRwwwwwwwwrr
+RwwwwwwwwwAr
+RwKKwwwKKwAr
+RwKqwwwKqwAr
+.rwwwkwwwAr.
+.rrwkwkwArr.
+..rrwwwArr..
+
+@ head.reaver side 5 5
+..w....RR....
+..5w.RRRRr...
+...wRRRRRRr..
+..RRRRRRRRRr.
+.RRRRRRwwwww.
+.RRRRRwwwwwww
+RRRRRwwwwKKww
+RRrRRwwwwKqww
+r..rRwwwwwwk.
+r..rrrwwwwkw.
+.....rrwwww..
+
+@ head.reaver back 6 5
+.w...RR...w.
+.5w.RRRr.w5.
+..wRRRRRrw..
+.RRRRRRRRrr.
+RRRRRRRRRRrr
+RRRRrRRRRRrr
+RrrrRrrrrrrr
+RRRRRRRRRRrr
+.RRRrRRRrrr.
+.rRr.rRrrrr.
+..r...rrrr..
+
+@ torso.reaver front 8 15
+RDDRrDDr
+DDRrDDDd
+nnYnnnnn
+RRrRRrRr
+
+@ torso.reaver side 9 15
+.RDDr.
+RRDDDd
+nnnYnn
+RRrRRr
+
+@ torso.reaver back 8 15
+RDDRrDDr
+DDDDRrDd
+nnnnnnnn
+RRrRRrRr
+
+@ weapon.reaver front 2 11
+.ww..
+w55..
+w5...
+w5...
+.w5..
+..n..
+..n..
+
+@ weapon.reaver back 18 11
+..ww.
+..55w
+...5w
+...5w
+..5w.
+..n..
+..n..
+
+@ weapon.reaver side 12 11
+..ww.
+.w55w
+.w5.w
+.w5..
+..w5.
+..n..
+..n..
+
+@ strike.reaver side 10 16
+...ww...
+nnw55ww.
+nn5...5w
+......5w
+.....w5.
+
+@ strike.reaver front 4 18
+.nn..
+.w5..
+w5...
+w5..w
+.w55.
+
+@ strike.reaver back 17 9
+.55w.
+w..5w
+...5w
+..5w.
+..nn.
+
+# --- Sun Acolyte: a robed figure whose hood is a rising sun ---
+
+@ head.acolyte front 5 3
+......zz......
+..z...zz...z..
+...z.zYYz.z...
+....zYYYYz....
+.zzYYzzzzYYzz.
+...YzwwwwzYy..
+.zYzwwwwwwzYy.
+..YwKKKKKKwYy.
+zzYwKuKKuKwYyy
+..YwKKKKKKwYy.
+..yYwKKKKwYyy.
+...yYwwwwYyy..
+....yyyyyyy...
+
+@ head.acolyte side 4 3
+......zz......
+..z...zz..z...
+...z.zYYz.....
+....zYYYYYz...
+.zzYYYYzzzYz..
+...YYYzwwwwY..
+.zYYYYwwwwwww.
+..YYYYwwKKKKK.
+zzYYYYwwKKuK..
+..yYYYwwKKKKK.
+..yyYYYwwKKK..
+...yyYYYwwww..
+....yyyyyyy...
+
+@ head.acolyte back 5 3
+......zz......
+..z...zz...z..
+...z.zYYz.z...
+....zYYYYz....
+.zzYYYYYYYYzz.
+...YYYzzYYYy..
+.zYYYzYYzYYYy.
+..YYzYYYYzYYy.
+zzYYYzYYzYYYyy
+..YYYYzzYYYYy.
+..yYYYYYYYYyy.
+...yYYYYYYyy..
+....yyyyyyy...
+
+@ torso.acolyte front 7 15
+.AwzYYzwA.
+AwwAzzAwwA
+AwAAYYAAwa
+aAAaYYaAAi
+aaaiYYiaai
+
+@ torso.acolyte side 8 15
+..AwwzY.
+.AwwAAz.
+.AwAAAY.
+aAAAaAY.
+aaaaiaYi
+
+@ torso.acolyte back 7 15
+.AwwzzwwA.
+AwwwAAwwwA
+AwAAAAAAwa
+aAAaAAaAAi
+aaaiaaiaai
+
+@ weapon.acolyte front 3 8
+.zz.
+zYYz
+zYYz
+.zz.
+.j..
+.j..
+.l..
+.l..
+.l..
+.l..
+.m..
+.m..
+
+@ weapon.acolyte back 18 8
+.zz.
+zYYz
+zYYz
+.zz.
+.j..
+.j..
+.l..
+.l..
+.l..
+.l..
+.m..
+.m..
+
+@ weapon.acolyte side 11 8
+.zz.
+zYYz
+zYYz
+.zz.
+.j..
+.j..
+.l..
+.l..
+.l..
+.l..
+.m..
+.m..
+
+# --- Clay Colossus: fired clay, a kiln glow in its cracks ---
+
+@ head.colossus front 7 0
+.sssssd...
+ssSSssssd.
+sddddddddd
+sKKKssKKKd
+sKzKssKzKd
+.sssddssd.
+..sddddd..
+
+@ head.colossus side 8 0
+.sssssd...
+ssSSssssd.
+sddddddddd
+sssssKKKKd
+ssssdKKzK.
+.ssssddsd.
+..sddddd..
+
+@ head.colossus back 7 0
+.sssssd...
+ssSSssssd.
+sddddddddd
+sssssssssd
+ssssdssssd
+.ssssdssd.
+..sddddd..
+
+@ torso.colossus front 4 6
+..ssssssssssd...
+.ssSSsssssssddd.
+sssSssssssqssddd
+sssssssqqqzssddd
+TTsTTsTTqTzTTdTt
+sTTsTTsTTzTTsTTt
+.ssssssqzssssdd.
+.ssssssqsssssdd.
+..sssssqssssdd..
+...dsssssssdd...
+...dddddddddd...
+
+@ torso.colossus side 6 6
+...sssssd...
+.ssSSssssdd.
+ssSSssssssdd
+sssssssssqzd
+TTsTTsTTsTqz
+sTTsTTsTTzTt
+.sssssssqsd.
+.ssssssssdd.
+..sssssssd..
+..dsssssdd..
+..dddddddd..
+
+@ torso.colossus back 4 6
+..ssssssssssd...
+.ssSSsssssssddd.
+sssSssssssssddd.
+ssssssssssssdddd
+TTsTTsTTsTTsTTdt
+sTTsTTsTTsTTsTTt
+.ssssdsssssssdd.
+.ssssddssssssdd.
+..sssssdsssddd..
+...dsssssssdd...
+...dddddddddd...

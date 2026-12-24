@@ -72,6 +72,7 @@ region = Rect2(96, 176, 48, 48)
 
 [node name="Overworld" type="Node2D"]
 script = ExtResource("overworld")
+land = &"hearthlands"
 merchant_shop = ExtResource("shop_data")
 forge_recipes = ExtResource("forge_data")
 cauldron_recipes = ExtResource("cauldron_data")
@@ -651,6 +652,12 @@ script = ExtResource("waystone")
 id = &"obsidian_gate"
 title = "Obsidian Gate Waystone"
 
+[node name="WaystoneOldFerry" type="Node2D" parent="World"]
+position = Vector2(1944.0, 568.0)
+script = ExtResource("waystone")
+id = &"old_ferry"
+title = "Old Ferry Waystone"
+
 [node name="Thornwatch" type="Node2D" parent="World"]
 position = Vector2(232.0, -696.0)
 script = ExtResource("landmark")
@@ -1120,6 +1127,14 @@ title = "The Warden's Heart (raid, level 8+)"
 behind = false
 texture = SubResource("tex_HeartEntrance")
 
+[node name="OldFerry" parent="World" instance=ExtResource("gate")]
+position = Vector2(1880.0, 824.0)
+target_scene = "res://src/world/overworld/amberlands.tscn"
+target_spawn = &"FromHearthlands"
+prompt = "Sail"
+title = "Port Amber (level 9+)"
+behind = false
+
 [node name="Spawns" type="Node2D" parent="."]
 
 [node name="Default" type="Marker2D" parent="Spawns"]
@@ -1136,6 +1151,9 @@ position = Vector2(-248.0, -1064.0)
 
 [node name="FromHeart" type="Marker2D" parent="Spawns"]
 position = Vector2(1928.0, -1272.0)
+
+[node name="FromAmberlands" type="Marker2D" parent="Spawns"]
+position = Vector2(1864.0, 792.0)
 
 [node name="WaystoneHaven" type="Marker2D" parent="Spawns"]
 position = Vector2(376.0, 216.0)
@@ -1164,6 +1182,9 @@ position = Vector2(1832.0, -632.0)
 [node name="WaystoneObsidianGate" type="Marker2D" parent="Spawns"]
 position = Vector2(2024.0, -1224.0)
 
+[node name="WaystoneOldFerry" type="Marker2D" parent="Spawns"]
+position = Vector2(1944.0, 584.0)
+
 [node name="Projectiles" type="Node2D" parent="."]
 script = ExtResource("pool")
 
@@ -1182,5 +1203,6 @@ script = ExtResource("craft")
 
 [node name="WorldMapScreen" type="CanvasLayer" parent="."]
 script = ExtResource("world_map")
+land = &"hearthlands"
 map_origin = Vector2i(-81, -132)
 

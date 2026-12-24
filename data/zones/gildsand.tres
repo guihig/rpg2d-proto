@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ZoneData" format=3]
+
+[ext_resource type="Script" path="res://src/world/overworld/zone_data.gd" id="1_v5cju"]
+
+[resource]
+script = ExtResource("1_v5cju")
+id = &"gildsand"
+display_name = "Gildsand"
+hearts = PackedVector3Array(98, -20, 34, 150, 14, 28, 74, -62, 20)
+label = Vector2i(104, -4)
+level_min = 11
+level_max = 13
+tint = Color(1, 0.95, 0.85, 1)

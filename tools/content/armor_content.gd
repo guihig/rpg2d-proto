@@ -10,6 +10,7 @@ extends RefCounted
 ## wear any armor.
 
 const ArmorLoot = preload("res://tools/content/armor_loot.gd")
+const AmberItems = preload("res://tools/content/amber_items.gd")
 const DungeonGear = preload("res://tools/content/dungeon_gear.gd")
 const ArtPuppets = preload("res://tools/content/art_puppets.gd")
 
@@ -83,6 +84,8 @@ func build_items(affixes: AffixPool, items: Dictionary[StringName, ItemData]) ->
 			values["dropped_by"] = DungeonGear.boss_name(def[5])
 		elif def.size() > 5:
 			values["power"] = def.slice(5)
+		if AmberItems.ARMOR.has(id):
+			values["tier"] = AmberItems.TIER
 		var item: EquipmentData = _builder.call(&"_item", values)
 		item.look = id
 		items[id] = _builder.call(&"_save", item, "res://data/items/%s.tres" % id)
@@ -96,6 +99,8 @@ func _def(id: StringName) -> Array:
 	var dungeon_def: Array = DungeonGear.armor(id)
 	if not dungeon_def.is_empty():
 		return dungeon_def
+	if AmberItems.ARMOR.has(id):
+		return AmberItems.ARMOR[id]
 	return ArmorLoot.DEFS.get(id, ArmorLoot.LEGENDARIES.get(id, []))
 
 

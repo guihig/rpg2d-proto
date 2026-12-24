@@ -95,7 +95,9 @@ func spots() -> Array[Vector2i]:
 		out.append(entry[0])
 	for npc: Dictionary in _layout.NPCS:
 		out.append(Vector2i(((npc.pos as Vector2) / Scenery.TILE).floor()))
-	out.append_array(_b.get(&"SIGNS"))
+	out.append_array(_b.get(&"signs"))
+	for house: Array in _layout.HOUSES:
+		out.append_array(Scenery.footprint(house[1], house[0]))
 	return out
 
 
@@ -181,7 +183,13 @@ func paint(props: TileMapLayer, decor: TileMapLayer, shadows: TileMapLayer) -> v
 func _plan_keep() -> void:
 	for cells: StringName in [&"path", &"cobbles", &"field", &"water"]:
 		keep.merge(_cells(cells))
+	keep.merge(_cells(&"pier"))
 	keep.merge(faces)
+	for house: Array in _layout.HOUSES:
+		var picture: Rect2i = Scenery.picture_cells(house[1], house[0])
+		for y: int in range(picture.position.y, picture.end.y):
+			for x: int in range(picture.position.x, picture.end.x):
+				keep[Vector2i(x, y)] = true
 	for spot: Vector2i in spots():
 		used[spot] = true
 		for y: int in range(-1, 2):
@@ -236,6 +244,8 @@ func _try_plants(
 ) -> void:
 	if _cells(&"water").has(cell):
 		_float_plant(decor, cell)
+		return
+	if _cells(&"pier").has(cell):
 		return
 	if not _cells(&"grass").has(cell) or used.has(cell) or hidden.has(cell):
 		return

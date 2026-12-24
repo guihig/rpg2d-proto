@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_pbj2d"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_ey26n"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="3_7b37x"]
+
+[sub_resource type="Resource" id="Resource_vbqjb"]
+script = ExtResource("1_pbj2d")
+kind = 1
+target = &"raw_amber"
+count = 5
+label = "Raw amber"
+
+[resource]
+script = ExtResource("3_7b37x")
+id = &"brass_1_amber"
+title = "Old Sunlight"
+giver = "Orrin Brasshand"
+objectives = Array[ExtResource("1_pbj2d")]([SubResource("Resource_vbqjb")])
+offer_lines = PackedStringArray("See this? Not stone. Sunlight that sat down in a tree and never got up.", "It\'s in the rocks out there, in lumps. Bring me five and I\'ll show you what it does.")
+reminder_lines = PackedStringArray("Five lumps of raw amber. Look for gold in brown rock, all over the dunes.")
+complete_lines = PackedStringArray("Look at it drink the fire! Here. The first one is on the house.")
+reward_gold = 160
+reward_xp = 360
+reward_gear_rarity = 2
+reward_gear_tier = 2

@@ -2,6 +2,7 @@ extends GutTest
 ## One land (docs/OPEN_WORLD.md): regions fade into each other, and every place
 ## can be walked to from Haven.
 
+const LandChecks = preload("res://tests/integration/land_checks.gd")
 const WORLD: PackedScene = preload("res://src/world/overworld/overworld.tscn")
 
 var world: Overworld
@@ -73,55 +74,14 @@ func test_the_name_does_not_flicker_on_a_border() -> void:
 
 func test_everything_can_be_walked_to_from_haven() -> void:
 	await _load_world()
-	var solid: Dictionary[Vector2i, bool] = {}
-	var ground: TileMapLayer = world.map.get_node(^"Ground")
-	for node: Node in world.map.find_children("*", "TileMapLayer", true, false):
-		var layer: TileMapLayer = node as TileMapLayer
-		for cell: Vector2i in layer.get_used_cells():
-			var data: TileData = layer.get_cell_tile_data(cell)
-			if data != null and data.get_collision_polygons_count(0) > 0:
-				solid[world.cell_at(layer.to_global(layer.map_to_local(cell)))] = true
-	var land: Rect2i = ground.get_used_rect()
-	var seen: Dictionary[Vector2i, bool] = {Vector2i(15, 14): true}
-	var queue: Array[Vector2i] = [Vector2i(15, 14)]
-	while not queue.is_empty():
-		var cell: Vector2i = queue.pop_back()
-		for d: Vector2i in [Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN]:
-			var next: Vector2i = cell + d
-			if land.has_point(next) and not solid.has(next) and not seen.has(next):
-				seen[next] = true
-				queue.append(next)
-	var places: Dictionary[String, Vector2] = {}
-	for marker: Node in world.get_node(^"Spawns").get_children():
-		places[marker.name] = (marker as Node2D).global_position
-	for group: StringName in [&"camps", &"landmarks", &"gather_nodes", &"rest_spots"]:
-		for node: Node in get_tree().get_nodes_in_group(group):
-			places[node.name] = (node as Node2D).global_position
-			if node is Camp:
-				for i: int in (node as Camp).route.size():
-					places["%s stop %d" % [node.name, i]] = (node as Camp).route[i]
+	var places: Array[String] = []
+	assert_eq(LandChecks.unreached(world, Vector2i(15, 14), places), [] as Array[String])
 	assert_gt(places.size(), 100)
-	for place: String in places:
-		var cell: Vector2i = world.cell_at(places[place])
-		var reached: bool = false
-		for d: Vector2i in [
-			Vector2i.ZERO, Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN
-		]:
-			reached = reached or seen.has(cell + d)
-		assert_true(reached, "%s at %s can be reached" % [place, cell])
 
 
 func test_camp_levels_fit_the_land_around_them() -> void:
 	await _load_world()
-	for node: Node in get_tree().get_nodes_in_group(&"camps"):
-		var camp: Camp = node as Camp
-		var zone: ZoneData = world.zone_at(camp.global_position)
-		assert_between(
-			camp.level,
-			zone.level_min - 1,
-			zone.level_max + 1,
-			"%s at %s in %s" % [camp.name, world.cell_at(camp.global_position), zone.id]
-		)
+	assert_eq(LandChecks.misplaced_camps(world), [] as Array[String])
 
 
 func test_an_old_save_inside_a_new_hill_wakes_at_a_waystone() -> void:

@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_pflg1"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_x44rj"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="3_5jsw8"]
+
+[sub_resource type="Resource" id="Resource_simbs"]
+script = ExtResource("1_pflg1")
+kind = 2
+target = &"broken_masts"
+label = "Find the Broken Masts"
+
+[sub_resource type="Resource" id="Resource_v62th"]
+script = ExtResource("1_pflg1")
+target = &"wrecker"
+count = 8
+label = "Wreckers driven off"
+
+[resource]
+script = ExtResource("3_5jsw8")
+id = &"port_2_wreckers"
+title = "False Lights"
+giver = "Harbormaster Ilse"
+objectives = Array[ExtResource("1_pflg1")]([SubResource("Resource_simbs"), SubResource("Resource_v62th")])
+requires = Array[StringName]([&"port_1_crabs"])
+offer_lines = PackedStringArray("Three ships this year. They follow a harbor light, and it isn\'t mine.", "Wreckers, up the coast at the Broken Masts. They pull you in, then they pick you clean.", "See where they burn it, and take eight of them off my books.")
+reminder_lines = PackedStringArray("North along the shore to the Broken Masts. Mind the harpoons: keep moving.")
+complete_lines = PackedStringArray("One light on this coast from now on. Mine. Have something from the salvage.")
+reward_gold = 200
+reward_xp = 420
+reward_gear_rarity = 2
+reward_gear_tier = 2

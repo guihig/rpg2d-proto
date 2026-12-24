@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_nxcnd"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_twbob"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_qwonx"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_73kwc"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lgme2"]
+atlas = ExtResource("2_twbob")
+region = Rect2(128, 1488, 16, 16)
+
+[sub_resource type="Resource" id="Resource_svleu"]
+script = ExtResource("3_qwonx")
+stat = &"defense"
+flat = 6.0
+
+[sub_resource type="Resource" id="Resource_gmhxf"]
+script = ExtResource("3_qwonx")
+stat = &"max_hp"
+flat = 9.0
+
+[resource]
+script = ExtResource("4_73kwc")
+slot = 8
+modifiers = Array[ExtResource("3_qwonx")]([SubResource("Resource_svleu"), SubResource("Resource_gmhxf")])
+affix_pool = ExtResource("1_nxcnd")
+look = &"sunplate_sabatons"
+tier = 2
+id = &"sunplate_sabatons"
+display_name = "Sunplate Sabatons"
+icon = SubResource("AtlasTexture_lgme2")
+rarity = 3
+value = 300
+description = "They leave little scorched commas in the sand."

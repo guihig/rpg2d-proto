@@ -12,6 +12,20 @@ extends RefCounted
 ## Gate down into the Warden's Heart (a raid).
 
 const SEED: int = 11
+const MAP_PATH: String = "res://src/world/overworld/world_map.tscn"
+## The town's painter and the services' data.
+const TOWN: GDScript = preload("res://tools/content/haven_painter.gd")
+const SHOP: String = "res://data/shops/haven_merchant.tres"
+const FORGE: String = "res://data/crafting/haven_forge.tres"
+const CAULDRON: String = "res://data/crafting/haven_cauldron.tres"
+## The ground everywhere: its layer's name and atlas row (regions lay their own
+## "grass_row" over it), the hills' top row and the bare earth tiles under it all.
+const GROUND: String = "Grass"
+const GROUND_ROW: int = 14
+const PLATEAU: int = 25
+const EARTH: Array[Vector2i] = [Vector2i(0, 4), Vector2i(1, 4)]
+## Signposts (cells): at the north fork and before the closed north pass.
+const SIGNS: Array[Vector2i] = [Vector2i(17, -9), Vector2i(12, -20), Vector2i(17, 27)]
 
 ## Scenery used by the zone styles: sprite groups in scenery_sheet.gd (the
 ## builder picks one of a group's variants).
@@ -248,7 +262,10 @@ const PATHS: Array[Dictionary] = [
 		"points": [Vector2(80, 21), Vector2(96, 12), Vector2(112, 6), Vector2(126, -2)],
 		"width": 1.8,
 	},
-	{"points": [Vector2(80, 21), Vector2(96, 30), Vector2(116, 36)], "width": 1.8},
+	{
+		"points": [Vector2(80, 21), Vector2(96, 30), Vector2(114, 35), Vector2(116, 42)],
+		"width": 1.8,
+	},
 	# The Cinder Steps: from the shrine north up to Emberwatch, then on to the
 	# Obsidian Gate (north) and the smoldering fields (east).
 	{
@@ -333,7 +350,22 @@ const PATHS: Array[Dictionary] = [
 		"width": 1.6,
 	},
 ]
-const COBBLE_ROAD: int = 3
+## Piers (cells of boards, over land and sea).
+const PIERS: Array[Rect2i] = [Rect2i(115, 41, 3, 12)]
+## Big things placed by hand: [middle cell of the bottom row, scenery sprite].
+const HOUSES: Array[Array] = [[Vector2i(122, 53), &"ship"]]
+## Ships to other lands: gate name, cell, land, spawn there, your spawn when you
+## come back, title.
+const FERRIES: Array[Dictionary] = [
+	{
+		"name": "OldFerry",
+		"cell": Vector2i(117, 51),
+		"land": &"amberlands",
+		"spawn": "FromHearthlands",
+		"outside": "FromAmberlands",
+		"title": "Port Amber (level 9+)",
+	},
+]
 
 ## Ponds: center + radii. Creeks: polylines with a width.
 const PONDS: Array[Array] = [
@@ -424,6 +456,7 @@ const WAYSTONES: Array[Dictionary] = [
 	{"id": &"sunken_shrine", "cell": Vector2i(122, 0), "title": "Shrine Waystone"},
 	{"id": &"emberwatch", "cell": Vector2i(114, -41), "title": "Emberwatch Waystone"},
 	{"id": &"obsidian_gate", "cell": Vector2i(126, -78), "title": "Obsidian Gate Waystone"},
+	{"id": &"old_ferry", "cell": Vector2i(121, 35), "title": "Old Ferry Waystone"},
 ]
 
 ## Named places (Landmark nodes) that EXPLORE quest objectives point at.
@@ -767,6 +800,7 @@ const SPAWNS: Dictionary[String, Vector2] = {
 	"FromBurrows": Vector2(49, 38),
 	"FromHollow": Vector2(-16, -67),
 	"FromHeart": Vector2(120, -80),
+	"FromAmberlands": Vector2(116, 49),
 }
 
 ## Townsfolk and services (pixel positions; Haven's as before the open world).

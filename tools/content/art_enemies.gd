@@ -10,6 +10,7 @@ const SOURCES: Array[String] = [
 	"res://assets/_source/enemies/folk.txt",
 	"res://assets/_source/enemies/beasts.txt",
 	"res://assets/_source/enemies/spirits.txt",
+	"res://assets/_source/enemies/desert.txt",
 	"res://assets/_source/enemies/companions.txt",
 ]
 

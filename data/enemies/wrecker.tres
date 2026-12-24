@@ -1,0 +1,37 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Resource" path="res://data/loot_tables/wrecker.tres" id="1_x762o"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_ocoe1"]
+[ext_resource type="Resource" path="res://data/patterns/wrecker_harpoon.tres" id="3_ocoe1"]
+[ext_resource type="Script" path="res://src/entities/enemies/enemy_data.gd" id="3_t7xf5"]
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="4_bkfw3"]
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="5_ufu7k"]
+
+[sub_resource type="Resource" id="Resource_aftrk"]
+script = ExtResource("5_ufu7k")
+max_hp = 187
+attack = 2
+defense = 3
+move_speed = 48.0
+crit_chance = 0.0
+
+[resource]
+script = ExtResource("3_t7xf5")
+id = &"wrecker"
+display_name = "Wrecker"
+roles = 2
+voice = &"folk"
+stats = SubResource("Resource_aftrk")
+xp = 32
+skill_xp_scale = 0.21
+level = 10
+loot_table = ExtResource("1_x762o")
+gold_min = 8
+gold_max = 16
+gold_chance = 0.55
+aggro_range = 165.0
+leash_range = 270.0
+attack_range = 150.0
+attack_cooldown = 1.7
+preferred_distance = 105.0
+patterns = Array[ExtResource("2_ocoe1")]([ExtResource("3_ocoe1")])

@@ -4,6 +4,7 @@ extends RefCounted
 ## with their foot at y 29; ground plants are 16×16.
 
 const Sheet = preload("res://tools/content/scenery_sheet.gd")
+const Amber = preload("res://tools/content/art_scenery_amber.gd")
 const TILE: int = 16
 const PROP: Vector2i = Vector2i(32, 32)
 const CAVE: Vector2i = Vector2i(48, 48)
@@ -43,6 +44,7 @@ func paint(sheet: Image) -> void:
 	_cave(sheet, &"cave_timber")
 	_cave(sheet, &"cave_roots")
 	_cave(sheet, &"cave_obsidian")
+	Amber.new(_art, self).paint(sheet)
 	for ramp: StringName in Sheet.CLIFFS:
 		_cliffs(sheet, ramp)
 

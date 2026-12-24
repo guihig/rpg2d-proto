@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_o58jh"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_t3044"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_imlic"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_a2rca"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_odb17"]
+atlas = ExtResource("2_t3044")
+region = Rect2(112, 1472, 16, 16)
+
+[sub_resource type="Resource" id="Resource_brj1a"]
+script = ExtResource("3_imlic")
+stat = &"defense"
+flat = 7.0
+
+[sub_resource type="Resource" id="Resource_nodn0"]
+script = ExtResource("3_imlic")
+stat = &"max_hp"
+flat = 5.0
+
+[resource]
+script = ExtResource("4_a2rca")
+slot = 5
+modifiers = Array[ExtResource("3_imlic")]([SubResource("Resource_brj1a"), SubResource("Resource_nodn0")])
+affix_pool = ExtResource("1_o58jh")
+look = &"harborguard_mail"
+tier = 2
+id = &"harborguard_mail"
+display_name = "Harborguard Mail"
+icon = SubResource("AtlasTexture_odb17")
+rarity = 1
+value = 40
+description = "Bronze doesn't rust. The guards do."

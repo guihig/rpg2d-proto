@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_6blgn"]
+[ext_resource type="Resource" path="res://data/items/raw_amber.tres" id="2_ybhfb"]
+[ext_resource type="Resource" path="res://data/items/rustroot.tres" id="3_f3guc"]
+[ext_resource type="Resource" path="res://data/items/spirit_shard.tres" id="4_bu2w8"]
+[ext_resource type="Resource" path="res://data/items/hourglass_rod.tres" id="5_v4a2e"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_idrae"]
+
+[sub_resource type="Resource" id="Resource_u6xac"]
+script = ExtResource("1_6blgn")
+item = ExtResource("2_ybhfb")
+count = 12
+
+[sub_resource type="Resource" id="Resource_23fjj"]
+script = ExtResource("1_6blgn")
+item = ExtResource("3_f3guc")
+count = 4
+
+[sub_resource type="Resource" id="Resource_bs0iu"]
+script = ExtResource("1_6blgn")
+item = ExtResource("4_bu2w8")
+count = 3
+
+[resource]
+script = ExtResource("6_idrae")
+id = &"amber_hourglass_rod"
+output = ExtResource("5_v4a2e")
+ingredients = Array[ExtResource("1_6blgn")]([SubResource("Resource_u6xac"), SubResource("Resource_23fjj"), SubResource("Resource_bs0iu")])
+gold_cost = 500
+skill_level = 10
+xp = 600

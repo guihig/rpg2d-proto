@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_uuvyl"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_qs6eg"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_yy0xj"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_ggihc"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2muqq"]
+atlas = ExtResource("2_qs6eg")
+region = Rect2(32, 1520, 16, 16)
+
+[sub_resource type="Resource" id="Resource_m7sap"]
+script = ExtResource("3_yy0xj")
+stat = &"attack"
+flat = 11.0
+
+[sub_resource type="Resource" id="Resource_4fwfv"]
+script = ExtResource("3_yy0xj")
+stat = &"crit_chance"
+flat = 0.06
+
+[resource]
+script = ExtResource("4_ggihc")
+weapon_type = &"sword"
+modifiers = Array[ExtResource("3_yy0xj")]([SubResource("Resource_m7sap"), SubResource("Resource_4fwfv")])
+affix_pool = ExtResource("1_uuvyl")
+tier = 2
+id = &"sunshard"
+display_name = "Sunshard"
+icon = SubResource("AtlasTexture_2muqq")
+rarity = 3
+value = 300
+description = "Amber, folded nine times. Warm in the hand at midnight."

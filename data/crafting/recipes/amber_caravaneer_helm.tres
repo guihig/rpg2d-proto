@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_fg8ip"]
+[ext_resource type="Resource" path="res://data/items/raw_amber.tres" id="2_yd6k2"]
+[ext_resource type="Resource" path="res://data/items/iron_ore.tres" id="3_ajg2y"]
+[ext_resource type="Resource" path="res://data/items/caravaneer_helm.tres" id="4_cd1hs"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="5_5wurq"]
+
+[sub_resource type="Resource" id="Resource_31v14"]
+script = ExtResource("1_fg8ip")
+item = ExtResource("2_yd6k2")
+count = 5
+
+[sub_resource type="Resource" id="Resource_h4812"]
+script = ExtResource("1_fg8ip")
+item = ExtResource("3_ajg2y")
+count = 8
+
+[resource]
+script = ExtResource("5_5wurq")
+id = &"amber_caravaneer_helm"
+output = ExtResource("4_cd1hs")
+ingredients = Array[ExtResource("1_fg8ip")]([SubResource("Resource_31v14"), SubResource("Resource_h4812")])
+gold_cost = 120
+skill_level = 7
+xp = 220

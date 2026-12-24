@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="RecipeBook" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="1_wg806"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/amber_brew_superior_potion.tres" id="2_mkymy"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/amber_brew_brine_tonic.tres" id="3_vwsum"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/amber_brew_palmheart_cordial.tres" id="4_nx3uf"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/amber_brew_noonfire_elixir.tres" id="5_pfrys"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_book.gd" id="6_q6xen"]
+
+[resource]
+script = ExtResource("6_q6xen")
+id = &"amber_cauldron"
+display_name = "Mother Quill's Cauldron"
+skill = &"alchemy"
+greeting = "Stir slowly. It has been waiting longer than you have."
+recipes = Array[ExtResource("1_wg806")]([ExtResource("2_mkymy"), ExtResource("3_vwsum"), ExtResource("4_nx3uf"), ExtResource("5_pfrys")])

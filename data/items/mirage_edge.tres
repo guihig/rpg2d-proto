@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_8n4hn"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_a8g34"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_0kyvx"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_av11t"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8xaaw"]
+atlas = ExtResource("2_a8g34")
+region = Rect2(160, 1520, 16, 16)
+
+[sub_resource type="Resource" id="Resource_xd6yl"]
+script = ExtResource("3_0kyvx")
+stat = &"attack"
+flat = 10.0
+
+[sub_resource type="Resource" id="Resource_4deae"]
+script = ExtResource("3_0kyvx")
+stat = &"crit_chance"
+flat = 0.08
+
+[sub_resource type="Resource" id="Resource_t0bro"]
+script = ExtResource("3_0kyvx")
+stat = &"crit_multiplier"
+flat = 0.15
+
+[resource]
+script = ExtResource("4_av11t")
+weapon_type = &"dagger"
+modifiers = Array[ExtResource("3_0kyvx")]([SubResource("Resource_xd6yl"), SubResource("Resource_4deae"), SubResource("Resource_t0bro")])
+affix_pool = ExtResource("1_8n4hn")
+tier = 2
+id = &"mirage_edge"
+display_name = "Mirage Edge"
+icon = SubResource("AtlasTexture_8xaaw")
+rarity = 3
+value = 300
+description = "Always a hand's width from where they look."

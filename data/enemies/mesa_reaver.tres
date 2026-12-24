@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Resource" path="res://data/loot_tables/mesa_reaver.tres" id="1_a6b6l"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_yykdx"]
+[ext_resource type="Script" path="res://src/entities/enemies/enemy_data.gd" id="3_2mbm5"]
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="4_q1rel"]
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="5_raij4"]
+
+[sub_resource type="Resource" id="Resource_cv1cx"]
+script = ExtResource("5_raij4")
+max_hp = 357
+attack = 13
+defense = 8
+move_speed = 60.0
+crit_chance = 0.0
+
+[resource]
+script = ExtResource("3_2mbm5")
+id = &"mesa_reaver"
+display_name = "Mesa Reaver"
+voice = &"folk"
+stats = SubResource("Resource_cv1cx")
+xp = 58
+skill_xp_scale = 0.16
+level = 14
+loot_table = ExtResource("1_a6b6l")
+gold_min = 12
+gold_max = 24
+gold_chance = 0.6
+aggro_range = 140.0
+leash_range = 260.0
+attack_range = 68.0

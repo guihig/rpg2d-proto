@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_tdk54"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_1wc6t"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_xlqeq"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_lpej3"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8kh3w"]
+atlas = ExtResource("2_1wc6t")
+region = Rect2(112, 1536, 16, 16)
+
+[sub_resource type="Resource" id="Resource_jjonq"]
+script = ExtResource("3_xlqeq")
+stat = &"defense"
+flat = 7.0
+
+[resource]
+script = ExtResource("4_lpej3")
+slot = 1
+weapon_type = &"shield"
+modifiers = Array[ExtResource("3_xlqeq")]([SubResource("Resource_jjonq")])
+affix_pool = ExtResource("1_tdk54")
+tier = 2
+id = &"harbor_buckler"
+display_name = "Harbor Buckler"
+icon = SubResource("AtlasTexture_8kh3w")
+rarity = 1
+value = 40
+description = "Painted twice a year, like the boats."

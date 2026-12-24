@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_pdk8h"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_o5bkh"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_aoh8q"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_nc80o"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vxtqc"]
+atlas = ExtResource("2_o5bkh")
+region = Rect2(192, 1472, 16, 16)
+
+[sub_resource type="Resource" id="Resource_uscrj"]
+script = ExtResource("3_aoh8q")
+stat = &"magic"
+flat = 4.0
+
+[sub_resource type="Resource" id="Resource_sjusa"]
+script = ExtResource("3_aoh8q")
+stat = &"defense"
+flat = 3.0
+
+[sub_resource type="Resource" id="Resource_x350v"]
+script = ExtResource("3_aoh8q")
+stat = &"max_mp"
+flat = 8.0
+
+[resource]
+script = ExtResource("4_nc80o")
+slot = 5
+modifiers = Array[ExtResource("3_aoh8q")]([SubResource("Resource_uscrj"), SubResource("Resource_sjusa"), SubResource("Resource_x350v")])
+affix_pool = ExtResource("1_pdk8h")
+look = &"palmweave_robe"
+tier = 2
+id = &"palmweave_robe"
+display_name = "Palmweave Robe"
+icon = SubResource("AtlasTexture_vxtqc")
+rarity = 2
+value = 120
+description = "Every shepherd in Greenwell wove one row of it."

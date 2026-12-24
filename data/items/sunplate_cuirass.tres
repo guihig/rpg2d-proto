@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_ryfm1"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_e51og"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_6e6cy"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_fxls0"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y8hn7"]
+atlas = ExtResource("2_e51og")
+region = Rect2(96, 1488, 16, 16)
+
+[sub_resource type="Resource" id="Resource_ao6o6"]
+script = ExtResource("3_6e6cy")
+stat = &"defense"
+flat = 13.0
+
+[sub_resource type="Resource" id="Resource_w60wt"]
+script = ExtResource("3_6e6cy")
+stat = &"attack"
+flat = 2.0
+
+[sub_resource type="Resource" id="Resource_352wr"]
+script = ExtResource("3_6e6cy")
+stat = &"max_hp"
+flat = 14.0
+
+[resource]
+script = ExtResource("4_fxls0")
+slot = 5
+modifiers = Array[ExtResource("3_6e6cy")]([SubResource("Resource_ao6o6"), SubResource("Resource_w60wt"), SubResource("Resource_352wr")])
+affix_pool = ExtResource("1_ryfm1")
+look = &"sunplate_cuirass"
+tier = 2
+id = &"sunplate_cuirass"
+display_name = "Sunplate Cuirass"
+icon = SubResource("AtlasTexture_y8hn7")
+rarity = 3
+value = 300
+description = "The acolytes polish it with prayer and lemon."

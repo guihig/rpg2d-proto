@@ -100,6 +100,34 @@ const BAKED: Array[Array] = [
 		[&"fur_collar", &"smith_apron", &"dark_trousers", &"leather_boots"]
 	],
 	["chaplain", [1, 1, 4, 4, 0], [&"moonsilk_hat", &"elder_shawl", &"adept_robe", &"soft_shoes"]],
+	# The Amberlands
+	[
+		"spicer",
+		[2, 1, 1, 0, 1],
+		[&"violet_scarf", &"merchant_apron", &"dark_trousers", &"sandals"]
+	],
+	[
+		"harbormaster",
+		[3, 4, 4, 1, 1],
+		[&"feathered_cap", &"rust_cloak", &"leather_jerkin", &"dark_trousers", &"trail_boots"]
+	],
+	["brasshand", [3, 5, 0, 0, 3], [&"smith_apron", &"patched_breeches", &"leather_boots"]],
+	["quill", [2, 3, 5, 3, 0], [&"elder_shawl", &"bark_robe", &"travel_trousers", &"sandals"]],
+	[
+		"wellkeeper",
+		[3, 1, 0, 2, 1],
+		[&"woodland_hood", &"moss_mantle", &"elder_dress", &"travel_trousers", &"sandals"]
+	],
+	[
+		"digmaster",
+		[3, 0, 5, 0, 3],
+		[&"kettle_helm", &"merchant_apron", &"travel_trousers", &"trail_boots"]
+	],
+	[
+		"watcher",
+		[2, 2, 0, 1, 3],
+		[&"studded_spaulders", &"hunters_vest", &"rust_cloak", &"dark_trousers", &"trail_boots"]
+	],
 ]
 
 ## Icons of plain trousers and boots (on the body they are just recolored legs):

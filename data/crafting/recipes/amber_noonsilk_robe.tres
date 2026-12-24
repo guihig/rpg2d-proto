@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_vnv5b"]
+[ext_resource type="Resource" path="res://data/items/raw_amber.tres" id="2_qwhiv"]
+[ext_resource type="Resource" path="res://data/items/rustroot.tres" id="3_5h41y"]
+[ext_resource type="Resource" path="res://data/items/spider_silk.tres" id="4_knx14"]
+[ext_resource type="Resource" path="res://data/items/noonsilk_robe.tres" id="5_8a7n4"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_nk03a"]
+
+[sub_resource type="Resource" id="Resource_0f0km"]
+script = ExtResource("1_vnv5b")
+item = ExtResource("2_qwhiv")
+count = 12
+
+[sub_resource type="Resource" id="Resource_1lbvc"]
+script = ExtResource("1_vnv5b")
+item = ExtResource("3_5h41y")
+count = 6
+
+[sub_resource type="Resource" id="Resource_vsnha"]
+script = ExtResource("1_vnv5b")
+item = ExtResource("4_knx14")
+count = 20
+
+[resource]
+script = ExtResource("6_nk03a")
+id = &"amber_noonsilk_robe"
+output = ExtResource("5_8a7n4")
+ingredients = Array[ExtResource("1_vnv5b")]([SubResource("Resource_0f0km"), SubResource("Resource_1lbvc"), SubResource("Resource_vsnha")])
+gold_cost = 700
+skill_level = 11
+xp = 700

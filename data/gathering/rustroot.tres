@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="GatherData" format=3]
+
+[ext_resource type="Resource" path="res://data/items/rustroot.tres" id="1_wki2g"]
+[ext_resource type="Script" path="res://src/items/gathering/gather_data.gd" id="2_pqtbg"]
+
+[resource]
+script = ExtResource("2_pqtbg")
+id = &"rustroot"
+display_name = "Rustroot"
+verb = "Dig up"
+item = ExtResource("1_wki2g")
+skill_level = 15
+xp = 145
+region = Rect2(112, 1552, 16, 16)
+spent_region = Rect2(176, 480, 16, 16)

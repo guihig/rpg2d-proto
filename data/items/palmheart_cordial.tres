@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="1_3wrvr"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_ec8gd"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4x5sx"]
+atlas = ExtResource("1_3wrvr")
+region = Rect2(0, 1568, 16, 16)
+
+[resource]
+script = ExtResource("2_ec8gd")
+id = &"palmheart_cordial"
+display_name = "Palmheart Cordial"
+icon = SubResource("AtlasTexture_4x5sx")
+rarity = 3
+stack_size = 10
+value = 110
+description = "Restores 145 HP."
+heal_amount = 145

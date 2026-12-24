@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Resource" path="res://data/loot_tables/sun_acolyte.tres" id="1_cj1uy"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_y44fp"]
+[ext_resource type="Script" path="res://src/entities/enemies/enemy_data.gd" id="3_dd07i"]
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="4_j78ct"]
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="5_d7cex"]
+[ext_resource type="Resource" path="res://data/spells/high_noon.tres" id="5_j78ct"]
+[ext_resource type="Resource" path="res://data/spells/blinding_ring.tres" id="6_d7cex"]
+[ext_resource type="Resource" path="res://data/spells/glare.tres" id="7_lakfx"]
+
+[sub_resource type="Resource" id="Resource_lakfx"]
+script = ExtResource("5_d7cex")
+max_hp = 293
+attack = 3
+defense = 5
+move_speed = 40.0
+crit_chance = 0.0
+
+[resource]
+script = ExtResource("3_dd07i")
+id = &"sun_acolyte"
+display_name = "Sun Acolyte"
+roles = 4
+voice = &"folk"
+stats = SubResource("Resource_lakfx")
+xp = 58
+skill_xp_scale = 0.19
+level = 14
+loot_table = ExtResource("1_cj1uy")
+gold_min = 14
+gold_max = 28
+gold_chance = 0.6
+aggro_range = 155.0
+leash_range = 260.0
+attack_range = 145.0
+attack_cooldown = 1.8
+preferred_distance = 105.0
+spells = Array[ExtResource("4_j78ct")]([ExtResource("5_j78ct"), ExtResource("6_d7cex"), ExtResource("7_lakfx")])

@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_h0jcd"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_3mppw"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_tqjxt"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_8wftv"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tvq1a"]
+atlas = ExtResource("2_3mppw")
+region = Rect2(0, 1488, 16, 16)
+
+[sub_resource type="Resource" id="Resource_os8yr"]
+script = ExtResource("3_tqjxt")
+stat = &"defense"
+flat = 3.0
+
+[sub_resource type="Resource" id="Resource_rme04"]
+script = ExtResource("3_tqjxt")
+stat = &"attack"
+flat = 1.0
+
+[sub_resource type="Resource" id="Resource_tjib5"]
+script = ExtResource("3_tqjxt")
+stat = &"max_hp"
+flat = 4.0
+
+[resource]
+script = ExtResource("4_8wftv")
+slot = 4
+modifiers = Array[ExtResource("3_tqjxt")]([SubResource("Resource_os8yr"), SubResource("Resource_rme04"), SubResource("Resource_tjib5")])
+affix_pool = ExtResource("1_h0jcd")
+look = &"caravaneer_spaulders"
+tier = 2
+id = &"caravaneer_spaulders"
+display_name = "Caravaneer Spaulders"
+icon = SubResource("AtlasTexture_tvq1a")
+rarity = 2
+value = 120
+description = "Worn smooth by a thousand straps."

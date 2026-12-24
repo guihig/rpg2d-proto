@@ -98,3 +98,49 @@ Columns: 6
 226  88  48	lava2
 246 140  60	lava3
 255 206 104	lava4
+# The Amberlands.
+122  88  66	sand0
+184 146  98	sand1
+204 167 114	sand2
+214 179 126	sand3
+234 206 152	sand4
+ 84  44  48	redearth0
+158  90  66	redearth1
+174 102  74	redearth2
+186 114  82	redearth3
+212 146 106	redearth4
+ 50  84  58	oasis0
+100 140  66	oasis1
+112 152  72	oasis2
+126 164  78	oasis3
+160 192  94	oasis4
+ 62  40  50	sandstone0
+110  76  66	sandstone1
+150 110  82	sandstone2
+186 146 102	sandstone3
+216 182 130	sandstone4
+240 216 168	sandstone5
+ 50  24  40	redrock0
+ 92  44  52	redrock1
+134  66  58	redrock2
+170  92  68	redrock3
+204 128  88	redrock4
+232 170 122	redrock5
+ 24  50  48	palm0
+ 36  88  62	palm1
+ 62 124  62	palm2
+110 162  68	palm3
+168 202  84	palm4
+226 234 130	palm5
+ 24  52  52	cactus0
+ 38  88  72	cactus1
+ 60 122  82	cactus2
+ 98 154  92	cactus3
+150 188 112	cactus4
+206 222 150	cactus5
+ 78  54  64	plaster0
+142 104  96	plaster1
+190 150 122	plaster2
+222 190 152	plaster3
+240 218 182	plaster4
+252 240 214	plaster5

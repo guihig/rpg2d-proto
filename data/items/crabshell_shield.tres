@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_vt5x4"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_60mi2"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_5hn2m"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_x8f6u"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5xdky"]
+atlas = ExtResource("2_60mi2")
+region = Rect2(128, 1536, 16, 16)
+
+[sub_resource type="Resource" id="Resource_d844l"]
+script = ExtResource("3_5hn2m")
+stat = &"defense"
+flat = 9.0
+
+[sub_resource type="Resource" id="Resource_7cygn"]
+script = ExtResource("3_5hn2m")
+stat = &"max_hp"
+flat = 8.0
+
+[resource]
+script = ExtResource("4_x8f6u")
+slot = 1
+weapon_type = &"shield"
+modifiers = Array[ExtResource("3_5hn2m")]([SubResource("Resource_d844l"), SubResource("Resource_7cygn")])
+affix_pool = ExtResource("1_vt5x4")
+tier = 2
+id = &"crabshell_shield"
+display_name = "Crabshell Shield"
+icon = SubResource("AtlasTexture_5xdky")
+rarity = 2
+value = 120
+description = "The crab was finished with it. Mostly."
