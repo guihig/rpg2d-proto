@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="SpellData" format=3]
+
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="1_xfxqs"]
+
+[resource]
+script = ExtResource("1_xfxqs")
+id = &"mending_verse"
+display_name = "Mending Verse"
+kind = 2
+cast_time = 2.0
+cooldown = 9.0
+reach = 140.0
+heal_share = 0.7

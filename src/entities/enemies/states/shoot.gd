@@ -21,13 +21,14 @@ func enter(_previous: StringName, _data: Dictionary) -> void:
 	if _pattern == null:
 		transition_to(&"Chase")
 		return
-	enemy.acted.emit(&"cast", _pattern.windup)
+	enemy.acted.emit(&"windup", _pattern.windup)
 
 
 func exit() -> void:
 	emitter.stop()
 	enemy.sprite.modulate = Color.WHITE
 	enemy.start_attack_cooldown()
+	enemy.acted.emit(&"idle", 0.0)
 
 
 func physics_update(delta: float) -> void:
@@ -40,7 +41,7 @@ func physics_update(delta: float) -> void:
 			_time = 0.0
 			enemy.sprite.modulate = Color.WHITE
 			enemy.face(enemy.direction_to_target())
-			enemy.acted.emit(&"strike", _pattern.duration() + AFTER_DELAY)
 			emitter.fire(_pattern, enemy.direction_to_target())
+			enemy.acted.emit(&"strike", _pattern.duration() + AFTER_DELAY)
 	elif _time >= _pattern.duration() + AFTER_DELAY:
 		transition_to(&"Chase")

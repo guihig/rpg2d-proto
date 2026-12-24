@@ -1,9 +1,13 @@
 class_name SkillScreen
 extends BookPage
 ## The skills page: the class's three skills (keys 1–3) as the talents tune
-## them, and the Echo you wear (R).
+## them, its interrupt (F) and the Echo you wear (R).
 
-const ENTRY_HEIGHT: float = 92.0
+## Top and height of each entry: skills 1 and 2 on the left page; skill 3, the
+## interrupt and the Echo on the right one.
+const PLACES: Array[Vector2] = [
+	Vector2(24, 92), Vector2(116, 92), Vector2(24, 76), Vector2(100, 58), Vector2(158, 50)
+]
 const TEXT_X: float = 26.0
 const LINE: float = 9.0
 
@@ -42,6 +46,7 @@ func _draw_page() -> void:
 	var entries: Array[Array] = []
 	for slot: int in hero.class_data.skills.size():
 		entries.append(skill_entry(hero, slot))
+	entries.append(interrupt_entry(hero))
 	var echo: EchoData = hero.equipped_echo()
 	if echo != null:
 		entries.append(
@@ -56,7 +61,7 @@ func _draw_page() -> void:
 		)
 	for i: int in entries.size():
 		var x: float = LEFT_X if i < 2 else RIGHT_X
-		_draw_entry(Vector2(x, 24 + (i % 2) * ENTRY_HEIGHT), entries[i])
+		_draw_entry(Vector2(x, PLACES[i].x), entries[i], PLACES[i].y)
 
 
 ## [icon, key, name, facts, [[text, color]…], usable] for one class skill.
@@ -75,7 +80,21 @@ static func skill_entry(hero: Character, slot: int) -> Array:
 	return [skill.icon, str(slot + 1), skill.display_name, facts, lines, unlocked]
 
 
-func _draw_entry(at: Vector2, entry: Array) -> void:
+## The same for the class's interrupt.
+static func interrupt_entry(hero: Character) -> Array:
+	var skill: SkillData = hero.talents.tuned_skill(hero.class_data.interrupt)
+	var seconds: String = str(snappedf(skill.cooldown, 0.1)).trim_suffix(".0")
+	return [
+		skill.icon,
+		ClassInterrupt.KEY,
+		skill.display_name,
+		"Interrupt   %s s" % seconds,
+		[[skill.description, Paper.INK]],
+		true
+	]
+
+
+func _draw_entry(at: Vector2, entry: Array, height: float) -> void:
 	BookArt.piece(_ink, BookSheet.SLOT, at)
 	_ink.draw_texture(
 		entry[0], at + Vector2(2, 2), Color.WHITE if entry[5] else Color(0.35, 0.3, 0.3)
@@ -86,7 +105,7 @@ func _draw_entry(at: Vector2, entry: Array) -> void:
 	var y: float = 31.0
 	for line: Array in entry[4]:
 		for part: String in UiTheme.wrap(line[0], PAGE_WIDTH - TEXT_X):
-			if y > ENTRY_HEIGHT - 4.0:
+			if y > height - 4.0:
 				return
 			BookArt.ink(_ink, at + Vector2(TEXT_X, y), part, line[1])
 			y += LINE

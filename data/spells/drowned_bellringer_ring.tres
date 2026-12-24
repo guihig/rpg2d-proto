@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="SpellData" format=3]
+
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="1_8vss4"]
+
+[resource]
+script = ExtResource("1_8vss4")
+id = &"drowned_bellringer_ring"
+display_name = "Drowned Toll"
+kind = 3
+power = 1.8
+density = 1.35
+extra = 1

@@ -1,27 +1,30 @@
 [gd_resource type="Resource" script_class="EnemyData" format=3]
 
-[ext_resource type="Resource" path="res://data/loot_tables/hollow_shade.tres" id="1_mc0yq"]
-[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_3a1iw"]
-[ext_resource type="Resource" path="res://data/patterns/shade_spiral.tres" id="3_pc8rm"]
-[ext_resource type="Resource" path="res://data/patterns/shade_burst.tres" id="4_pptge"]
-[ext_resource type="Script" path="res://src/entities/enemies/enemy_data.gd" id="5_by63e"]
-[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="6_fmlmh"]
+[ext_resource type="Resource" path="res://data/loot_tables/hollow_shade.tres" id="1_tfcyx"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_mc0yq"]
+[ext_resource type="Script" path="res://src/entities/enemies/enemy_data.gd" id="3_3a1iw"]
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="4_pc8rm"]
+[ext_resource type="Resource" path="res://data/spells/hollow_spiral.tres" id="5_3a1iw"]
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="5_pptge"]
+[ext_resource type="Resource" path="res://data/spells/umbral_burst.tres" id="6_pc8rm"]
 
-[sub_resource type="Resource" id="Resource_tg6tf"]
-script = ExtResource("6_fmlmh")
-max_hp = 22
+[sub_resource type="Resource" id="Resource_by63e"]
+script = ExtResource("5_pptge")
+max_hp = 87
 defense = 3
 move_speed = 35.0
 crit_chance = 0.0
 
 [resource]
-script = ExtResource("5_by63e")
+script = ExtResource("3_3a1iw")
 id = &"hollow_shade"
 display_name = "Hollow Shade"
-stats = SubResource("Resource_tg6tf")
-xp = 10
+roles = 4
+stats = SubResource("Resource_by63e")
+xp = 13
+skill_xp_scale = 0.25
 level = 5
-loot_table = ExtResource("1_mc0yq")
+loot_table = ExtResource("1_tfcyx")
 gold_min = 4
 gold_max = 8
 gold_chance = 0.5
@@ -30,4 +33,4 @@ leash_range = 240.0
 attack_range = 140.0
 attack_cooldown = 1.6
 preferred_distance = 90.0
-patterns = Array[ExtResource("2_3a1iw")]([ExtResource("3_pc8rm"), ExtResource("4_pptge")])
+spells = Array[ExtResource("4_pc8rm")]([ExtResource("5_3a1iw"), ExtResource("6_pc8rm")])

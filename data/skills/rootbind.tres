@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="1_alp7c"]
+[ext_resource type="Script" path="res://src/progression/skills/skill_data.gd" id="2_wj8vd"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cswve"]
+atlas = ExtResource("1_alp7c")
+region = Rect2(240, 144, 16, 16)
+
+[resource]
+script = ExtResource("2_wj8vd")
+id = &"rootbind"
+display_name = "Rootbind"
+description = "Raise a treant (8 mana, 45 s). While it stands, its roots silence for 4 s."
+icon = SubResource("AtlasTexture_cswve")
+kind = 6
+cooldown = 10.0
+color = Color(0.60784316, 0.8980392, 0.39215687, 1)
+power = 1.0
+duration = 45.0
+reach = 130.0
+lock_time = 4.0
+means = 4
+pet_name = "The treant"
+pet_health = 40
+pet_health_per_level = 14
+pet_rest = 10.0
+call_cost = 8

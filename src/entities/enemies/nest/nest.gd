@@ -47,6 +47,19 @@ func _on_hurt(info: DamageInfo) -> void:
 	EventBus.enemy_damaged.emit(info)
 
 
+func _on_interrupted() -> void:
+	state_machine.current.call(&"set_back")
+	acted.emit(&"hurt", REEL_TIME)
+
+
+func can_be_stunned() -> bool:
+	return false
+
+
+func _on_stunned(_seconds: float) -> void:
+	pass  # starting over is all it can do
+
+
 func _on_leaving() -> void:
 	if health.is_dead():
 		return

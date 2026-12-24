@@ -9,7 +9,15 @@ extends Resource
 ## (negative = backwards), hitting what you pass if `power` > 0. BLINK:
 ## teleport `distance` px (stops at walls). BUFF: `buffs` for `duration` s.
 ## HEAL: `amount` + attack stat × `power`. SUMMON: bind `amount` spirits.
-enum Kind { BURST, DASH, BLINK, BUFF, HEAL, SUMMON }
+## INTERRUPT (ClassData.interrupt, cast by ClassInterrupt): breaks a cast within
+## `reach` px, locks the caster's spells for `lock_time` s and hits for the attack
+## stat × `power`; `distance` > 0 leaps that far to it.
+enum Kind { BURST, DASH, BLINK, BUFF, HEAL, SUMMON, INTERRUPT }
+## Who does a class's interrupt: the HERO, the hero with a blow that STUNs
+## (`stun_time`, also without a cast to break), a bound SPIRIT that is spent, the
+## Ranger's HOUND, or the Druid's TREANT (raised for `duration` s). No living
+## spirit, hound or treant, no interrupt.
+enum Means { HERO, STUN, SPIRIT, HOUND, TREANT }
 
 @export var id: StringName
 @export var display_name: String
@@ -39,6 +47,18 @@ enum Kind { BURST, DASH, BLINK, BUFF, HEAL, SUMMON }
 @export var after_power: float = 0.0
 ## Untouchable for this long when cast.
 @export var guard_time: float = 0.0
+@export_group("Interrupt")
+@export var reach: float = 0.0
+@export var lock_time: float = 0.0
+@export var means: Means = Means.HERO
+@export var stun_time: float = 0.0
+## The hound or treant: name, HP, seconds until a fallen one can be back, and
+## the mana to raise it.
+@export var pet_name: String
+@export var pet_health: int = 0
+@export var pet_health_per_level: int = 0
+@export var pet_rest: float = 0.0
+@export var call_cost: int = 0
 
 
 ## Why it can't be cast right now ("" = it can). Pure, for tests.

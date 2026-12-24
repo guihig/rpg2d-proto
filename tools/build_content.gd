@@ -18,6 +18,7 @@ const DungeonGear = preload("res://tools/content/dungeon_gear.gd")
 const BurrowsContent = preload("res://tools/content/burrows_content.gd")
 const HollowContent = preload("res://tools/content/hollow_content.gd")
 const HeartContent = preload("res://tools/content/heart_content.gd")
+const EnemyRoles = preload("res://tools/content/enemy_roles.gd")
 const WorldContent = preload("res://tools/content/world_content.gd")
 const SHEET: String = "res://assets/tilesets/world_atlas.png"
 
@@ -66,6 +67,7 @@ func _init() -> void:
 		dungeon.call(&"build_enemies")
 		dungeon.call(&"build_bosses")
 		dungeon.call(&"build_shop", _items)
+	EnemyRoles.new(self).apply()
 	_crafting.build_recipes(_items)
 	alchemy.build_rest(_items)
 	_build_quests()
@@ -417,6 +419,7 @@ func _build_classes() -> void:
 	warrior.allowed_weapon_types = [&"sword", &"axe", &"hammer", &"dagger", &"shield"]
 	warrior.starting_items.append_array([_items[&"training_sword"], _items[&"health_potion"]])
 	warrior.skills = _skills.for_class(&"warrior")
+	warrior.interrupt = _skills.interrupt_for(&"warrior")
 	_save(warrior, "res://data/classes/warrior.tres")
 
 	var ranger: ClassData = ClassData.new()
@@ -460,6 +463,7 @@ func _build_classes() -> void:
 	ranger.allowed_weapon_types = [&"spear", &"dagger"]
 	ranger.starting_items.append_array([_items[&"hunting_spear"], _items[&"health_potion"]])
 	ranger.skills = _skills.for_class(&"ranger")
+	ranger.interrupt = _skills.interrupt_for(&"ranger")
 	_save(ranger, "res://data/classes/ranger.tres")
 
 	var mage: ClassData = ClassData.new()
@@ -506,6 +510,7 @@ func _build_classes() -> void:
 	mage.allowed_weapon_types = [&"wand", &"staff"]
 	mage.starting_items.append_array([_items[&"oak_wand"], _items[&"health_potion"]])
 	mage.skills = _skills.for_class(&"mage")
+	mage.interrupt = _skills.interrupt_for(&"mage")
 	_save(mage, "res://data/classes/mage.tres")
 	_more_classes.build_classes(_items)
 
@@ -592,7 +597,7 @@ func _build_loot_tables() -> void:
 
 
 func _build_enemies() -> void:
-	var spread: BulletPattern = _save(
+	_save(
 		_pattern(
 			{
 				"count": 3,
@@ -606,7 +611,7 @@ func _build_enemies() -> void:
 		),
 		"res://data/patterns/wisp_spread.tres"
 	)
-	var ring: BulletPattern = _save(
+	_save(
 		_pattern(
 			{
 				"count": 10,
@@ -655,7 +660,6 @@ func _build_enemies() -> void:
 	wisp.attack_range = 130.0
 	wisp.attack_cooldown = 1.4
 	wisp.preferred_distance = 80.0
-	wisp.patterns = [spread, ring]
 	_save(wisp, "res://data/enemies/wisp.tres")
 
 	var bat: EnemyData = EnemyData.new()
@@ -673,7 +677,7 @@ func _build_enemies() -> void:
 	bat.attack_cooldown = 0.7
 	_save(bat, "res://data/enemies/cave_bat.tres")
 
-	var spiral: BulletPattern = _save(
+	_save(
 		_pattern(
 			{
 				"count": 3,
@@ -688,7 +692,7 @@ func _build_enemies() -> void:
 		),
 		"res://data/patterns/shade_spiral.tres"
 	)
-	var burst: BulletPattern = _save(
+	_save(
 		_pattern(
 			{
 				"count": 5,
@@ -716,7 +720,6 @@ func _build_enemies() -> void:
 	shade.attack_range = 140.0
 	shade.attack_cooldown = 1.6
 	shade.preferred_distance = 90.0
-	shade.patterns = [spiral, burst]
 	_save(shade, "res://data/enemies/hollow_shade.tres")
 
 

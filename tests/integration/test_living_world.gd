@@ -52,11 +52,7 @@ func test_patrols_walk_their_route_and_stop_to_fight() -> void:
 	assert_gt(patrol.center().distance_to(start), 20.0, "the leader moved along the road")
 	assert_gt(enemy.global_position.distance_to(enemy_start), 15.0, "the members follow")
 	assert_eq(enemy.state_machine.get_current_name(), &"Idle", "walking, not chasing")
-	var tag: EnemyLevelTag = null
-	for child: Node in enemy.get_children():
-		if child is EnemyLevelTag:
-			tag = child
-	assert_not_null(tag, "enemies show their level")
+	assert_not_null(enemy.get_node_or_null(^"Nameplate"), "enemies show their level")
 	world.player.global_position = enemy.global_position + Vector2(0, 40)
 	await wait_physics_frames(10)
 	var held: Vector2 = patrol.center()

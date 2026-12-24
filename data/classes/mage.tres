@@ -1,24 +1,25 @@
 [gd_resource type="Resource" script_class="ClassData" format=3]
 
-[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="1_7i70b"]
-[ext_resource type="Resource" path="res://data/patterns/mage_bolt.tres" id="2_b4jg5"]
-[ext_resource type="Resource" path="res://data/patterns/mage_nova.tres" id="3_srxku"]
-[ext_resource type="Script" path="res://src/progression/class_data.gd" id="4_wtygw"]
-[ext_resource type="Script" path="res://src/progression/skills/skill_data.gd" id="5_ttxsn"]
-[ext_resource type="Resource" path="res://data/skills/ember_bolt.tres" id="6_4clds"]
-[ext_resource type="Resource" path="res://data/skills/blink.tres" id="7_6eowd"]
-[ext_resource type="Resource" path="res://data/skills/arcane_storm.tres" id="8_tm5w4"]
-[ext_resource type="Texture2D" path="res://assets/sprites/characters.png" id="9_7pgy1"]
-[ext_resource type="Script" path="res://src/items/item_data.gd" id="10_dfke3"]
-[ext_resource type="Resource" path="res://data/items/pointed_hat.tres" id="11_3rej4"]
-[ext_resource type="Resource" path="res://data/items/apprentice_robe.tres" id="12_2lla4"]
-[ext_resource type="Resource" path="res://data/items/dark_trousers.tres" id="13_gaqei"]
-[ext_resource type="Resource" path="res://data/items/soft_shoes.tres" id="14_bcgfw"]
-[ext_resource type="Resource" path="res://data/items/oak_wand.tres" id="15_sw8na"]
-[ext_resource type="Resource" path="res://data/items/health_potion.tres" id="16_aivfd"]
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="1_b4jg5"]
+[ext_resource type="Resource" path="res://data/patterns/mage_bolt.tres" id="2_srxku"]
+[ext_resource type="Resource" path="res://data/patterns/mage_nova.tres" id="3_wtygw"]
+[ext_resource type="Resource" path="res://data/skills/spellbreak.tres" id="4_ttxsn"]
+[ext_resource type="Script" path="res://src/progression/class_data.gd" id="5_4clds"]
+[ext_resource type="Script" path="res://src/progression/skills/skill_data.gd" id="6_6eowd"]
+[ext_resource type="Resource" path="res://data/skills/ember_bolt.tres" id="7_tm5w4"]
+[ext_resource type="Resource" path="res://data/skills/blink.tres" id="8_7pgy1"]
+[ext_resource type="Resource" path="res://data/skills/arcane_storm.tres" id="9_dfke3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/characters.png" id="10_3rej4"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="11_2lla4"]
+[ext_resource type="Resource" path="res://data/items/pointed_hat.tres" id="12_gaqei"]
+[ext_resource type="Resource" path="res://data/items/apprentice_robe.tres" id="13_bcgfw"]
+[ext_resource type="Resource" path="res://data/items/dark_trousers.tres" id="14_sw8na"]
+[ext_resource type="Resource" path="res://data/items/soft_shoes.tres" id="15_aivfd"]
+[ext_resource type="Resource" path="res://data/items/oak_wand.tres" id="16_r16k1"]
+[ext_resource type="Resource" path="res://data/items/health_potion.tres" id="17_br7wy"]
 
-[sub_resource type="Resource" id="Resource_r16k1"]
-script = ExtResource("1_7i70b")
+[sub_resource type="Resource" id="Resource_gb278"]
+script = ExtResource("1_b4jg5")
 max_hp = 22
 max_mp = 20
 defense = 1
@@ -27,8 +28,8 @@ move_speed = 88.0
 crit_chance = 0.06
 crit_multiplier = 1.75
 
-[sub_resource type="Resource" id="Resource_br7wy"]
-script = ExtResource("1_7i70b")
+[sub_resource type="Resource" id="Resource_6m1k4"]
+script = ExtResource("1_b4jg5")
 max_hp = 2
 max_mp = 2
 attack = 0
@@ -37,16 +38,16 @@ move_speed = 0.0
 crit_chance = 0.0
 crit_multiplier = 0.0
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_gb278"]
-atlas = ExtResource("9_7pgy1")
+[sub_resource type="AtlasTexture" id="AtlasTexture_ju3hq"]
+atlas = ExtResource("10_3rej4")
 region = Rect2(0, 48, 24, 24)
 
 [resource]
-script = ExtResource("4_wtygw")
+script = ExtResource("5_4clds")
 id = &"mage"
 display_name = "Mage"
 description = "Glass cannon with magic bolts. Hold attack for a close-range nova."
-sprite = SubResource("AtlasTexture_gb278")
+sprite = SubResource("AtlasTexture_ju3hq")
 sheet_row = 2
 default_appearance = {
 "eyes": 1,
@@ -55,13 +56,14 @@ default_appearance = {
 "hair_style": 0,
 "skin": 2
 }
-base_stats = SubResource("Resource_r16k1")
-growth = SubResource("Resource_br7wy")
+base_stats = SubResource("Resource_gb278")
+growth = SubResource("Resource_6m1k4")
 attack_style = 1
 attack_stat = &"magic"
 main_skill = &"magic"
-basic_pattern = ExtResource("2_b4jg5")
-charged_pattern = ExtResource("3_srxku")
+basic_pattern = ExtResource("2_srxku")
+charged_pattern = ExtResource("3_wtygw")
 allowed_weapon_types = Array[StringName]([&"wand", &"staff"])
-skills = Array[ExtResource("5_ttxsn")]([ExtResource("6_4clds"), ExtResource("7_6eowd"), ExtResource("8_tm5w4")])
-starting_items = Array[ExtResource("10_dfke3")]([ExtResource("11_3rej4"), ExtResource("12_2lla4"), ExtResource("13_gaqei"), ExtResource("14_bcgfw"), ExtResource("15_sw8na"), ExtResource("16_aivfd")])
+skills = Array[ExtResource("6_6eowd")]([ExtResource("7_tm5w4"), ExtResource("8_7pgy1"), ExtResource("9_dfke3")])
+interrupt = ExtResource("4_ttxsn")
+starting_items = Array[ExtResource("11_2lla4")]([ExtResource("12_gaqei"), ExtResource("13_bcgfw"), ExtResource("14_sw8na"), ExtResource("15_aivfd"), ExtResource("16_r16k1"), ExtResource("17_br7wy")])

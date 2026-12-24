@@ -1,8 +1,9 @@
 extends RefCounted
 ## The six classes' active skills (keys 1–3) for tools/build_content.gd:
-## data/skills/<id>.tres, three per class, unlocking at levels 1, 3 and 5.
-## Icons sit in the atlas at cols 12–15 from row 4, in this order
-## (assets/_source/art/skills.txt). Calls back into the builder for _icon/_save.
+## data/skills/<id>.tres, three per class, unlocking at levels 1, 3 and 5, and
+## each class's interrupt (F, from level 1, no mana).
+## Icons sit in the atlas at cols 12–15 from row 4, in this order, the interrupts
+## last (assets/_source/art/skills.txt). Calls back into the builder for _icon/_save.
 
 const UNLOCKS: Array[int] = [1, 3, 5]
 const ICON_COL: int = 12
@@ -10,6 +11,7 @@ const ICON_ROW: int = 4
 
 var _builder: Object
 var _by_class: Dictionary = {}
+var _interrupts: Dictionary[StringName, SkillData] = {}
 
 
 func _init(builder: Object) -> void:
@@ -23,12 +25,117 @@ func _init(builder: Object) -> void:
 			skills.append(_skill(defs[i], UNLOCKS[i], index))
 			index += 1
 		_by_class[class_id] = skills
+	for def: Dictionary in _interrupt_defs():
+		var class_id: StringName = def.class_id
+		def.erase("class_id")
+		def["kind"] = SkillData.Kind.INTERRUPT
+		_interrupts[class_id] = _skill(def, 1, index)
+		index += 1
 
 
 func for_class(class_id: StringName) -> Array[SkillData]:
 	var skills: Array[SkillData] = []
 	skills.assign(_by_class.get(class_id, []))
 	return skills
+
+
+func interrupt_for(class_id: StringName) -> SkillData:
+	return _interrupts[class_id]
+
+
+## Each class breaks casts its own way (SkillData.Means). The warrior stuns, up
+## close; the mage and the rogue just do it; the summoner spends a bound spirit,
+## so it is ready often; the hound has to get there; the treant has to be up and
+## near, and reaches any caster around it.
+func _interrupt_defs() -> Array[Dictionary]:
+	return [
+		{
+			"class_id": &"warrior",
+			"id": &"shield_bash",
+			"display_name": "Shield Bash",
+			"description":
+			"Stun a foe for 2.5 s, casting or not. Broken spells stay locked for 4 s.",
+			"means": SkillData.Means.STUN,
+			"stun_time": 2.5,
+			"cooldown": 10.0,
+			"reach": 44.0,
+			"lock_time": 4.0,
+			"power": 1.5,
+			"color": Color("ffcd75"),
+		},
+		{
+			"class_id": &"ranger",
+			"id": &"hounds_leap",
+			"display_name": "Hound's Leap",
+			"description": "Your hound leaps at a caster: no spells for 4 s. It must be alive.",
+			"means": SkillData.Means.HOUND,
+			"pet_name": "Your hound",
+			"pet_health": 24,
+			"pet_health_per_level": 9,
+			"pet_rest": 15.0,
+			"cooldown": 12.0,
+			"reach": 170.0,
+			"lock_time": 4.0,
+			"power": 1.0,
+			"color": Color("d8f08a"),
+		},
+		{
+			"class_id": &"mage",
+			"id": &"spellbreak",
+			"display_name": "Spellbreak",
+			"description": "Shatter a spell as it forms. No spells for 6 seconds.",
+			"cooldown": 16.0,
+			"reach": 170.0,
+			"lock_time": 6.0,
+			"power": 0.5,
+			"color": Color("c3a6ff"),
+		},
+		{
+			"class_id": &"rogue",
+			"id": &"throat_jab",
+			"display_name": "Throat Jab",
+			"description": "Step in and strike with the hilt. No spells for 3 seconds.",
+			"cooldown": 8.0,
+			"reach": 56.0,
+			"distance": 40.0,
+			"guard_time": 0.15,
+			"lock_time": 3.0,
+			"power": 1.0,
+			"color": Color("dfe6ff"),
+		},
+		{
+			"class_id": &"summoner",
+			"id": &"spirit_snare",
+			"display_name": "Spirit Snare",
+			"description":
+			"Spend a bound spirit to silence a caster for 5 s. None bound, no snare.",
+			"means": SkillData.Means.SPIRIT,
+			"cooldown": 8.0,
+			"reach": 160.0,
+			"lock_time": 5.0,
+			"power": 1.0,
+			"color": Color("8ff7d8"),
+		},
+		{
+			"class_id": &"druid",
+			"id": &"rootbind",
+			"display_name": "Rootbind",
+			"description":
+			"Raise a treant (8 mana, 45 s). While it stands, its roots silence for 4 s.",
+			"means": SkillData.Means.TREANT,
+			"pet_name": "The treant",
+			"pet_health": 40,
+			"pet_health_per_level": 14,
+			"pet_rest": 10.0,
+			"call_cost": 8,
+			"duration": 45.0,
+			"cooldown": 10.0,
+			"reach": 130.0,
+			"lock_time": 4.0,
+			"power": 1.0,
+			"color": Color("9be564"),
+		},
+	]
 
 
 func _skill(def: Dictionary, unlock: int, index: int) -> SkillData:

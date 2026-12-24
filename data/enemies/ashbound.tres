@@ -1,29 +1,34 @@
 [gd_resource type="Resource" script_class="EnemyData" format=3]
 
-[ext_resource type="Resource" path="res://data/loot_tables/ashbound.tres" id="1_rvec6"]
-[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_te5pu"]
-[ext_resource type="Script" path="res://src/entities/enemies/enemy_data.gd" id="3_1onsa"]
-[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="4_h4xmy"]
+[ext_resource type="Resource" path="res://data/loot_tables/ashbound.tres" id="1_te5pu"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_1onsa"]
+[ext_resource type="Script" path="res://src/entities/enemies/enemy_data.gd" id="3_h4xmy"]
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="4_yyq63"]
+[ext_resource type="Resource" path="res://data/spells/ash_eruption.tres" id="5_1onsa"]
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="5_em3pk"]
 
-[sub_resource type="Resource" id="Resource_yyq63"]
-script = ExtResource("4_h4xmy")
-max_hp = 72
+[sub_resource type="Resource" id="Resource_fuac7"]
+script = ExtResource("5_em3pk")
+max_hp = 240
 attack = 4
 defense = 4
 move_speed = 60.0
 crit_chance = 0.0
 
 [resource]
-script = ExtResource("3_1onsa")
+script = ExtResource("3_h4xmy")
 id = &"ashbound"
 display_name = "Ashbound"
-stats = SubResource("Resource_yyq63")
-xp = 24
+roles = 5
+stats = SubResource("Resource_fuac7")
+xp = 29
+skill_xp_scale = 0.3
 level = 8
-loot_table = ExtResource("1_rvec6")
+loot_table = ExtResource("1_te5pu")
 gold_min = 5
 gold_max = 11
 gold_chance = 0.4
 leash_range = 230.0
 attack_range = 54.0
 attack_cooldown = 1.4
+spells = Array[ExtResource("4_yyq63")]([ExtResource("5_1onsa")])

@@ -44,7 +44,10 @@ const ACTIONS: Dictionary = {
 	"drop_item": [["key", KEY_X], ["key", KEY_DELETE]],
 	# Equipped Echo's power.
 	"echo": [["key", KEY_R], ["joy", JOY_BUTTON_RIGHT_SHOULDER]],
-	"talents": [["key", KEY_T], ["joy", JOY_BUTTON_LEFT_STICK]],
+	# On a gamepad the talents page is a turn (LB/RB) away from the bag page.
+	"talents": [["key", KEY_T]],
+	# Breaks an enemy's cast (ClassInterrupt).
+	"interrupt": [["key", KEY_F], ["mouse", MOUSE_BUTTON_RIGHT], ["joy", JOY_BUTTON_LEFT_STICK]],
 	"world_map": [["key", KEY_M], ["joy", JOY_BUTTON_RIGHT_STICK]],
 	"quests": [["key", KEY_L]],
 	"skill_page": [["key", KEY_P]],

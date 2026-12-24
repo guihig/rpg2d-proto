@@ -46,6 +46,8 @@ enum AttackStyle { MELEE, RANGED }
 @export_group("")
 ## Active skills on keys 1–3, in key order (SkillData.unlock_level gates them).
 @export var skills: Array[SkillData] = []
+## Breaks an enemy's cast (F); every class has it from level 1.
+@export var interrupt: SkillData
 ## Equipped (if possible) or added to the inventory on character creation.
 @export var starting_items: Array[ItemData] = []
 

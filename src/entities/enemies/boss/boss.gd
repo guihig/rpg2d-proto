@@ -31,7 +31,7 @@ var charge_direction: Vector2 = Vector2.RIGHT
 
 
 func _ready() -> void:
-	add_to_group(BOSS_GROUP)  # first: bosses wear no level tag
+	add_to_group(BOSS_GROUP)
 	super._ready()
 	# Telegraphs (drawn here) stay readable in the dark; the body is lit normally.
 	CaveLighting.unshaded(self, false)
@@ -95,31 +95,34 @@ func living_adds() -> int:
 	return count
 
 
-func summon() -> void:
+## `extra` more than its data says (a cast that got through).
+func summon(extra: int = 0) -> void:
 	var path: String = boss_data().summon_scene
 	if path == "":
 		return
 	var scene: PackedScene = load(path)
 	var room: int = maxi(0, boss_data().max_adds - living_adds())
-	for i: int in mini(boss_data().summon_count, room):
+	var wanted: int = boss_data().summon_count + extra
+	for i: int in mini(wanted, room):
 		var add: Enemy = scene.instantiate()
-		var angle: float = TAU * float(i) / float(boss_data().summon_count) + randf() * 0.5
+		var angle: float = TAU * float(i) / float(wanted) + randf() * 0.5
 		add.position = position + Vector2.from_angle(angle) * 26.0
 		get_parent().add_child.call_deferred(add)
 	Fx.float_text(get_parent(), global_position + Vector2(0, -30), "Rise!", TELEGRAPH_COLOR)
 
 
 ## The "hazard" attack: marks circles on the ground, the first one under the
-## player and the others around them.
-func drop_hazards() -> void:
+## player and the others around them. A `spell` that got through makes it worse.
+func drop_hazards(spell: SpellData = null) -> void:
 	if target == null:
 		return
 	var tuning: BossData = boss_data()
 	var rng: RandomNumberGenerator = GameState.rng
-	for i: int in tuning.hazard_count:
+	var count: int = tuning.hazard_count + (spell.extra if spell != null else 0)
+	for i: int in count:
 		var offset: Vector2 = Vector2.ZERO
 		if i > 0:
-			var angle: float = TAU * i / maxf(tuning.hazard_count - 1.0, 1.0) + rng.randf()
+			var angle: float = TAU * i / maxf(count - 1.0, 1.0) + rng.randf()
 			offset = Vector2.from_angle(angle) * tuning.hazard_spread * rng.randf_range(0.6, 1.0)
 		var hazard: GroundHazard = GroundHazard.new()
 		hazard.radius = tuning.hazard_radius
@@ -127,6 +130,7 @@ func drop_hazards() -> void:
 		hazard.lasts = tuning.hazard_lasts
 		hazard.slow = tuning.hazard_slow
 		hazard.damage = tuning.hazard_damage
+		hazard.power = spell.power if spell != null else 1.0
 		hazard.tint = tuning.hazard_tint
 		hazard.region = tuning.hazard_region
 		hazard.falls = tuning.hazard_falls
@@ -201,7 +205,21 @@ func _on_hurt(info: DamageInfo) -> void:
 		wake()
 
 
+func _on_interrupted() -> void:
+	Fx.shake(0.35)
+	state_machine.current.call(&"stagger")
+
+
+func can_be_stunned() -> bool:
+	return false
+
+
+func _on_stunned(seconds: float) -> void:
+	state_machine.current.call(&"stagger", seconds)
+
+
 func _on_died() -> void:
+	caster.stop()
 	clear_telegraphs()
 	emitter.stop()
 	slam_hitbox.deactivate()

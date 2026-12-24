@@ -138,7 +138,7 @@ folder. One-off tools: `nix shell nixpkgs#xvfb-run`, `nix shell --inputs-from . 
   `godot --headless -s tools/build_dungeons.gd [-- <burrows|hollow|heart>]`
 - Content: `godot --headless -s tools/build_content.gd` (OVERWRITES `data/`; normally edit the
   .tres instead)
-- Top-down bot: `godot --headless --path . -s tools/autoplay.gd -- <secs> <class> [hub|meadow|wood|mire|ridge] [noecho] [noskills] [notalents] [build=<talent key>,..] [lv<N>] [gear=<0-4>] [gather] [night|dusk]`
+- Top-down bot: `godot --headless --path . -s tools/autoplay.gd -- <secs> <class> [hub|meadow|wood|mire|ridge] [noecho] [noskills] [nointerrupt] [notalents] [build=<talent key>,..] [lv<N>] [gear=<0-4>] [gather] [night|dusk]`
   (hunts path with A* and get a zone weapon; it prints `xp_min` for balance checks;
   `gather` also picks herb patches and veins and prints `harvests`; `night` starts at
   22:00, `dusk` at 19:00; it casts class skills when they fit and prints `skills=`,
@@ -240,7 +240,7 @@ Key hooks:
   listed last so day camps keep their names); `GatherData.night_only` for moonpetals.
 - **Living world:** `Camp.route` makes a patrol (leader point walks the route, members
   walk to `Enemy.wander_target` in `Idle`; `Camp.center()` is where it is now);
-  `EnemyLevelTag` on every non-boss enemy (`EnemyScaling.tag_color`); `Minimap`
+  the level on nameplates (`EnemyScaling.tag_color`); `Minimap`
   (`src/ui/hud/`, added by the Overworld); `RestSpot` (layout RESTS; `WorldClock.skip_to`,
   regrows `gather_nodes`, calls `rested()` on `camps`).
 - **HUD:** `hud.gd` makes `HeroBar` (plank, slots, lanterns) and `BossPlaque`; art regions in
@@ -252,6 +252,15 @@ Key hooks:
   `SkillDash` state. Add or tune skills in `tools/content/skill_content.gd` (icons in
   `assets/_source/art/skills.txt`), then rebuild art + content. HUD slots in `HeroBar`;
   the book has a Skills page (`SkillScreen`; key 1 flips between it and the talents).
+- **Enemy roles, casts, interrupts:** all in `tools/content/enemy_roles.gd` (runs last in
+  build_content): `ROLES`, quick `SHOTS`, `SPELLS` (`SpellData`, `data/spells/`) and
+  `BOSS_CASTS`. A new enemy needs a row there; a CASTER must have an interruptible spell and
+  nobody else may (the nameplate's violet promises it; tested). `EnemyCaster` runs casts, the
+  `Cast` state is added by `Enemy`. Class interrupts: `ClassData.interrupt`, tuned in
+  `skill_content.gd` (`_interrupt_defs`), used by `ClassInterrupt` (F, right mouse, left stick
+  click); `SkillData.means`: hero, stun, spirit, or a living `Companion`
+  (`src/entities/companions/`). Enemy life: `TOUGHNESS` there (basic hits from a hero of its
+  level; HP written in other builders is only the base for XP). Plates: `src/entities/enemies/nameplate/`.
 - **Talents:** one circular wheel (528 spots) shared by all classes: `TalentWheel`
   (`data/talents/wheel.tres`: spots, links, wedges) and `TalentBook` (`Character.talents`: what
   is taken, points, `learn(spot)` buys the whole path, `refund(spot)`). 2 points per level
@@ -271,7 +280,7 @@ Key hooks:
   Armor found as loot has its own files: `GearLooksLoot`, `heroes/gear_loot.txt`
   (pieces can copy and recolor others), `tools/content/armor_loot.gd`.
 - **Enemy art:** pieces in `assets/_source/enemies/*.txt`, rigs in `tools/content/enemy_rigs.gd`,
-  sheet layout in `EnemySheet`; build_art writes `enemies.png` and `bosses.png`. States emit
+  sheet layout in `EnemySheet`; build_art writes `enemies.png`, `companions.png` and `bosses.png`. States emit
   `Enemy.acted` (windup, strike, cast, hurt, idle) and `Enemy.face()` sets `facing`;
   `EnemyAnimator` picks frames and view. `EnemySheet.top_of(sprite)` = top of the drawing.
 - **Gear pool:** 199 pieces, common to legendary (60 of them only from dungeon bosses). Weapons and drop chances per rarity:

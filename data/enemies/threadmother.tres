@@ -1,14 +1,17 @@
 [gd_resource type="Resource" script_class="BossData" format=3]
 
-[ext_resource type="Resource" path="res://data/patterns/threadmother_fan.tres" id="1_lgjp8"]
-[ext_resource type="Resource" path="res://data/loot_tables/threadmother.tres" id="2_mi8fu"]
-[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="3_dxbr0"]
-[ext_resource type="Resource" path="res://data/patterns/threadmother_ring.tres" id="4_7djj8"]
-[ext_resource type="Script" path="res://src/entities/enemies/boss/boss_data.gd" id="5_auas6"]
-[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="6_aybyk"]
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="1_mi8fu"]
+[ext_resource type="Resource" path="res://data/spells/threadmother_hazard.tres" id="2_7djj8"]
+[ext_resource type="Resource" path="res://data/patterns/threadmother_fan.tres" id="2_dxbr0"]
+[ext_resource type="Resource" path="res://data/loot_tables/threadmother.tres" id="3_7djj8"]
+[ext_resource type="Resource" path="res://data/spells/threadmother_summon.tres" id="3_auas6"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="4_auas6"]
+[ext_resource type="Resource" path="res://data/patterns/threadmother_ring.tres" id="5_aybyk"]
+[ext_resource type="Script" path="res://src/entities/enemies/boss/boss_data.gd" id="6_t1s8d"]
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="7_ox86u"]
 
-[sub_resource type="Resource" id="Resource_t1s8d"]
-script = ExtResource("6_aybyk")
+[sub_resource type="Resource" id="Resource_rm5a7"]
+script = ExtResource("7_ox86u")
 max_hp = 2900
 attack = 2
 defense = 3
@@ -16,14 +19,18 @@ move_speed = 42.0
 crit_chance = 0.0
 
 [resource]
-script = ExtResource("5_auas6")
+script = ExtResource("6_t1s8d")
 title = "The Threadmother"
 phase_thresholds = PackedFloat32Array(0.5)
 phase_attacks = Array[PackedStringArray]([PackedStringArray("hazard", "fan", "charge", "fan"), PackedStringArray("summon", "hazard", "charge", "ring", "fan")])
 phase_cooldowns = PackedFloat32Array(1.3, 1)
 phase_speed_bonus = PackedFloat32Array(0, 0.25)
-fan_pattern = ExtResource("1_lgjp8")
-ring_pattern = ExtResource("4_7djj8")
+casts = Dictionary[StringName, ExtResource("1_mi8fu")]({
+&"hazard": ExtResource("2_7djj8"),
+&"summon": ExtResource("3_auas6")
+})
+fan_pattern = ExtResource("2_dxbr0")
+ring_pattern = ExtResource("5_aybyk")
 charge_speed = 210.0
 summon_scene = "res://src/entities/enemies/cave_spider.tscn"
 max_adds = 4
@@ -37,11 +44,12 @@ hazard_tint = Color(0.9, 0.9, 1, 1)
 hazard_region = Rect2(160, 1024, 32, 32)
 id = &"threadmother"
 display_name = "The Threadmother"
-stats = SubResource("Resource_t1s8d")
+roles = 5
+stats = SubResource("Resource_rm5a7")
 xp = 110
 skill_xp_scale = 0.25
 level = 5
-loot_table = ExtResource("2_mi8fu")
+loot_table = ExtResource("3_7djj8")
 gold_min = 20
 gold_max = 40
 aggro_range = 400.0

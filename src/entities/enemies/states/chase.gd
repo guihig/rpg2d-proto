@@ -33,5 +33,29 @@ func physics_update(delta: float) -> void:
 	enemy.movement.move(enemy)
 	if enemy.get_slide_collision_count() > 0:
 		_strafe_sign = -_strafe_sign
-	if distance <= enemy.data.attack_range and enemy.attack_ready():
-		transition_to(attack_state)
+	_attack(distance)
+
+
+## A spell first, then what the roles allow at this distance. A pure caster whose
+## spells are locked or cooling down has nothing else to do.
+func _attack(distance: float) -> void:
+	if not enemy.attack_ready():
+		return
+	var data: EnemyData = enemy.data
+	if not data.spells.is_empty():
+		var hurt: bool = data.spells.any(
+			func(s: SpellData) -> bool:
+				return s.kind == SpellData.Kind.MEND and not enemy.hurt_allies(s.reach).is_empty()
+		)
+		var spell: SpellData = enemy.caster.choose(data.spells, distance, hurt)
+		if spell != null:
+			transition_to(&"Cast", {"spell": spell})
+			return
+	var melee: bool = data.has_role(EnemyData.MELEE)
+	if distance <= data.attack_range:
+		if melee or data.has_role(EnemyData.RANGED):
+			transition_to(attack_state)
+	elif melee and data.has_role(EnemyData.RANGED):
+		if distance <= data.shoot_range and enemy.shoot_ready():
+			enemy.start_shoot_cooldown()
+			transition_to(&"Shoot")

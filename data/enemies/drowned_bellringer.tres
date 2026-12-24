@@ -1,14 +1,17 @@
 [gd_resource type="Resource" script_class="BossData" format=3]
 
-[ext_resource type="Resource" path="res://data/patterns/bellringer_fan.tres" id="1_wf52t"]
-[ext_resource type="Resource" path="res://data/loot_tables/drowned_bellringer.tres" id="2_sl0q8"]
-[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="3_p5nvk"]
-[ext_resource type="Resource" path="res://data/patterns/bellringer_toll.tres" id="4_rm4lk"]
-[ext_resource type="Script" path="res://src/entities/enemies/boss/boss_data.gd" id="5_crc5w"]
-[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="6_kfoxe"]
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="1_sl0q8"]
+[ext_resource type="Resource" path="res://data/patterns/bellringer_fan.tres" id="2_p5nvk"]
+[ext_resource type="Resource" path="res://data/spells/drowned_bellringer_ring.tres" id="2_rm4lk"]
+[ext_resource type="Resource" path="res://data/spells/drowned_bellringer_slam.tres" id="3_crc5w"]
+[ext_resource type="Resource" path="res://data/loot_tables/drowned_bellringer.tres" id="3_rm4lk"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="4_crc5w"]
+[ext_resource type="Resource" path="res://data/patterns/bellringer_toll.tres" id="5_kfoxe"]
+[ext_resource type="Script" path="res://src/entities/enemies/boss/boss_data.gd" id="6_2iyu5"]
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="7_soih7"]
 
-[sub_resource type="Resource" id="Resource_2iyu5"]
-script = ExtResource("6_kfoxe")
+[sub_resource type="Resource" id="Resource_wj1in"]
+script = ExtResource("7_soih7")
 max_hp = 3000
 attack = 2
 defense = 5
@@ -16,14 +19,18 @@ move_speed = 30.0
 crit_chance = 0.0
 
 [resource]
-script = ExtResource("5_crc5w")
+script = ExtResource("6_2iyu5")
 title = "The Drowned Bellringer"
 phase_thresholds = PackedFloat32Array(0.5)
 phase_attacks = Array[PackedStringArray]([PackedStringArray("hazard", "ring", "slam", "fan"), PackedStringArray("hazard", "ring", "hazard", "slam", "ring")])
 phase_cooldowns = PackedFloat32Array(1.4, 1)
 phase_speed_bonus = PackedFloat32Array(0, 0.3)
-fan_pattern = ExtResource("1_wf52t")
-ring_pattern = ExtResource("4_rm4lk")
+casts = Dictionary[StringName, ExtResource("1_sl0q8")]({
+&"ring": ExtResource("2_rm4lk"),
+&"slam": ExtResource("3_crc5w")
+})
+fan_pattern = ExtResource("2_p5nvk")
+ring_pattern = ExtResource("5_kfoxe")
 slam_radius = 52.0
 slam_damage = 7
 slam_windup = 0.9
@@ -36,11 +43,12 @@ hazard_region = Rect2(0, 1024, 32, 32)
 hazard_falls = true
 id = &"drowned_bellringer"
 display_name = "The Drowned Bellringer"
-stats = SubResource("Resource_2iyu5")
+roles = 5
+stats = SubResource("Resource_wj1in")
 xp = 110
 skill_xp_scale = 0.25
 level = 5
-loot_table = ExtResource("2_sl0q8")
+loot_table = ExtResource("3_rm4lk")
 gold_min = 20
 gold_max = 40
 aggro_range = 400.0

@@ -4,18 +4,23 @@ extends Node2D
 ## range with `pattern` (scaled by the player's stats, credited to the player)
 ## and fades after `lifetime`. Can't be hurt.
 
+## It reached the enemy it was sent to silence (ClassInterrupt) and is spent.
+signal snared(enemy: Enemy)
+
 const GROUP: StringName = &"minions"
 const FIRE_INTERVAL: float = 0.85
 const RANGE: float = 130.0
 const ORBIT_RADIUS: float = 20.0
 const ORBIT_SPEED: float = 1.6
 const FOLLOW_RATE: float = 8.0
+const SNARE_SPEED: float = 380.0
 
 var player: Player
 var pattern: BulletPattern
 var lifetime: float = 15.0
 var texture: Texture2D
 var orbit_offset: float = 0.0
+var _prey: Enemy
 var _time: float = 0.0
 var _fire_timer: float = 0.3
 var _sprite: Sprite2D
@@ -51,9 +56,19 @@ func time_left() -> float:
 	return lifetime - _time
 
 
+## Flies into `enemy` to break its cast. The spirit doesn't come back.
+func snare(enemy: Enemy) -> void:
+	_prey = enemy
+	remove_from_group(GROUP)
+	_sprite.visible = true
+
+
 func _physics_process(delta: float) -> void:
 	if not is_instance_valid(player) or player.health.is_dead():
 		queue_free()
+		return
+	if _prey != null:
+		_fly_at_prey(delta)
 		return
 	_time += delta
 	if _time >= lifetime:
@@ -71,6 +86,16 @@ func _physics_process(delta: float) -> void:
 		if enemy != null:
 			_emitter.fire(pattern, enemy.global_position - global_position)
 			_fire_timer = FIRE_INTERVAL
+
+
+func _fly_at_prey(delta: float) -> void:
+	if not is_instance_valid(_prey):
+		queue_free()
+		return
+	global_position = global_position.move_toward(_prey.global_position, SNARE_SPEED * delta)
+	if global_position.distance_to(_prey.global_position) <= _prey.body_radius() + 4.0:
+		snared.emit(_prey)
+		queue_free()
 
 
 func _nearest_enemy() -> Node2D:

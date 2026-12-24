@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="1_m5dpx"]
+[ext_resource type="Script" path="res://src/progression/skills/skill_data.gd" id="2_8jeqa"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cky3i"]
+atlas = ExtResource("1_m5dpx")
+region = Rect2(240, 128, 16, 16)
+
+[resource]
+script = ExtResource("2_8jeqa")
+id = &"hounds_leap"
+display_name = "Hound's Leap"
+description = "Your hound leaps at a caster: no spells for 4 s. It must be alive."
+icon = SubResource("AtlasTexture_cky3i")
+kind = 6
+cooldown = 12.0
+color = Color(0.84705883, 0.9411765, 0.5411765, 1)
+power = 1.0
+reach = 170.0
+lock_time = 4.0
+means = 3
+pet_name = "Your hound"
+pet_health = 24
+pet_health_per_level = 9
+pet_rest = 15.0

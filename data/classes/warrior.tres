@@ -1,23 +1,24 @@
 [gd_resource type="Resource" script_class="ClassData" format=3]
 
-[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="1_w1bym"]
-[ext_resource type="Script" path="res://src/progression/class_data.gd" id="2_bhkx4"]
-[ext_resource type="Script" path="res://src/progression/skills/skill_data.gd" id="3_he2rp"]
-[ext_resource type="Resource" path="res://data/skills/shield_rush.tres" id="4_bkjqd"]
-[ext_resource type="Resource" path="res://data/skills/quake.tres" id="5_a5s2i"]
-[ext_resource type="Resource" path="res://data/skills/battle_cry.tres" id="6_rujjv"]
-[ext_resource type="Texture2D" path="res://assets/sprites/characters.png" id="7_jwgmo"]
-[ext_resource type="Script" path="res://src/items/item_data.gd" id="8_2ir2t"]
-[ext_resource type="Resource" path="res://data/items/squire_helm.tres" id="9_8ov8c"]
-[ext_resource type="Resource" path="res://data/items/iron_pauldrons.tres" id="10_fwuxe"]
-[ext_resource type="Resource" path="res://data/items/squire_mail.tres" id="11_48voe"]
-[ext_resource type="Resource" path="res://data/items/mail_chausses.tres" id="12_8i4hq"]
-[ext_resource type="Resource" path="res://data/items/leather_boots.tres" id="13_erjtx"]
-[ext_resource type="Resource" path="res://data/items/training_sword.tres" id="14_d2qwg"]
-[ext_resource type="Resource" path="res://data/items/health_potion.tres" id="15_1iwrn"]
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="1_bhkx4"]
+[ext_resource type="Resource" path="res://data/skills/shield_bash.tres" id="2_he2rp"]
+[ext_resource type="Script" path="res://src/progression/class_data.gd" id="3_bkjqd"]
+[ext_resource type="Script" path="res://src/progression/skills/skill_data.gd" id="4_a5s2i"]
+[ext_resource type="Resource" path="res://data/skills/shield_rush.tres" id="5_rujjv"]
+[ext_resource type="Resource" path="res://data/skills/quake.tres" id="6_jwgmo"]
+[ext_resource type="Resource" path="res://data/skills/battle_cry.tres" id="7_2ir2t"]
+[ext_resource type="Texture2D" path="res://assets/sprites/characters.png" id="8_8ov8c"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="9_fwuxe"]
+[ext_resource type="Resource" path="res://data/items/squire_helm.tres" id="10_48voe"]
+[ext_resource type="Resource" path="res://data/items/iron_pauldrons.tres" id="11_8i4hq"]
+[ext_resource type="Resource" path="res://data/items/squire_mail.tres" id="12_erjtx"]
+[ext_resource type="Resource" path="res://data/items/mail_chausses.tres" id="13_d2qwg"]
+[ext_resource type="Resource" path="res://data/items/leather_boots.tres" id="14_1iwrn"]
+[ext_resource type="Resource" path="res://data/items/training_sword.tres" id="15_3718b"]
+[ext_resource type="Resource" path="res://data/items/health_potion.tres" id="16_eprxc"]
 
-[sub_resource type="Resource" id="Resource_3718b"]
-script = ExtResource("1_w1bym")
+[sub_resource type="Resource" id="Resource_ce2g0"]
+script = ExtResource("1_bhkx4")
 max_hp = 34
 max_mp = 5
 attack = 3
@@ -26,24 +27,24 @@ move_speed = 96.0
 crit_chance = 0.08
 crit_multiplier = 1.75
 
-[sub_resource type="Resource" id="Resource_eprxc"]
-script = ExtResource("1_w1bym")
+[sub_resource type="Resource" id="Resource_n6ucg"]
+script = ExtResource("1_bhkx4")
 max_hp = 5
 defense = 2
 move_speed = 0.0
 crit_chance = 0.0
 crit_multiplier = 0.0
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_ce2g0"]
-atlas = ExtResource("7_jwgmo")
+[sub_resource type="AtlasTexture" id="AtlasTexture_v338d"]
+atlas = ExtResource("8_8ov8c")
 region = Rect2(0, 0, 24, 24)
 
 [resource]
-script = ExtResource("2_bhkx4")
+script = ExtResource("3_bkjqd")
 id = &"warrior"
 display_name = "Warrior"
 description = "Sturdy melee fighter. Hold attack for a spinning sweep."
-sprite = SubResource("AtlasTexture_ce2g0")
+sprite = SubResource("AtlasTexture_v338d")
 sheet_row = 0
 default_appearance = {
 "eyes": 0,
@@ -52,9 +53,10 @@ default_appearance = {
 "hair_style": 0,
 "skin": 1
 }
-base_stats = SubResource("Resource_3718b")
-growth = SubResource("Resource_eprxc")
+base_stats = SubResource("Resource_ce2g0")
+growth = SubResource("Resource_n6ucg")
 allowed_weapon_types = Array[StringName]([&"sword", &"axe", &"hammer", &"dagger", &"shield"])
 attack_speed = 1.15
-skills = Array[ExtResource("3_he2rp")]([ExtResource("4_bkjqd"), ExtResource("5_a5s2i"), ExtResource("6_rujjv")])
-starting_items = Array[ExtResource("8_2ir2t")]([ExtResource("9_8ov8c"), ExtResource("10_fwuxe"), ExtResource("11_48voe"), ExtResource("12_8i4hq"), ExtResource("13_erjtx"), ExtResource("14_d2qwg"), ExtResource("15_1iwrn")])
+skills = Array[ExtResource("4_a5s2i")]([ExtResource("5_rujjv"), ExtResource("6_jwgmo"), ExtResource("7_2ir2t")])
+interrupt = ExtResource("2_he2rp")
+starting_items = Array[ExtResource("9_fwuxe")]([ExtResource("10_48voe"), ExtResource("11_8i4hq"), ExtResource("12_erjtx"), ExtResource("13_d2qwg"), ExtResource("14_1iwrn"), ExtResource("15_3718b"), ExtResource("16_eprxc")])

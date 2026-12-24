@@ -20,6 +20,7 @@ func enter(_previous: StringName, _data: Dictionary) -> void:
 	_phase = 0
 	enemy.movement.set_velocity(Vector2.ZERO)
 	enemy.sprite.modulate = TELEGRAPH_COLOR
+	enemy.face(enemy.direction_to_target())
 	enemy.acted.emit(&"windup", windup)
 
 
@@ -28,6 +29,7 @@ func exit() -> void:
 	enemy.sprite.modulate = Color.WHITE
 	enemy.sprite.position = Vector2.ZERO
 	enemy.start_attack_cooldown()
+	enemy.acted.emit(&"idle", 0.0)
 
 
 func physics_update(delta: float) -> void:

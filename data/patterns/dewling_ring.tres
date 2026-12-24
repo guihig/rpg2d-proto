@@ -8,4 +8,7 @@ count = 6
 spread_degrees = 360.0
 speed = 50.0
 damage = 2
+waves = 2
+wave_delay = 0.4
+rotation_per_wave_degrees = 30.0
 windup = 0.5

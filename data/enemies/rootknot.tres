@@ -1,15 +1,18 @@
 [gd_resource type="Resource" script_class="BossData" format=3]
 
-[ext_resource type="Resource" path="res://data/patterns/rootknot_seeds.tres" id="1_11584"]
-[ext_resource type="Resource" path="res://data/loot_tables/rootknot.tres" id="2_mqnqm"]
-[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="3_f0lvb"]
-[ext_resource type="Resource" path="res://data/patterns/rootknot_ring.tres" id="4_islrt"]
-[ext_resource type="Script" path="res://src/entities/enemies/boss/boss_data.gd" id="5_ccch0"]
-[ext_resource type="Resource" path="res://data/patterns/rootknot_spiral.tres" id="6_p7l1f"]
-[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="7_jr83c"]
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="1_mqnqm"]
+[ext_resource type="Resource" path="res://data/patterns/rootknot_seeds.tres" id="2_f0lvb"]
+[ext_resource type="Resource" path="res://data/spells/rootknot_ring.tres" id="2_islrt"]
+[ext_resource type="Resource" path="res://data/spells/rootknot_spiral.tres" id="3_ccch0"]
+[ext_resource type="Resource" path="res://data/loot_tables/rootknot.tres" id="3_islrt"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="4_ccch0"]
+[ext_resource type="Resource" path="res://data/patterns/rootknot_ring.tres" id="5_p7l1f"]
+[ext_resource type="Script" path="res://src/entities/enemies/boss/boss_data.gd" id="6_jr83c"]
+[ext_resource type="Resource" path="res://data/patterns/rootknot_spiral.tres" id="7_ufuo0"]
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="8_gy8pi"]
 
-[sub_resource type="Resource" id="Resource_ufuo0"]
-script = ExtResource("7_jr83c")
+[sub_resource type="Resource" id="Resource_3ejvu"]
+script = ExtResource("8_gy8pi")
 max_hp = 1700
 attack = 2
 defense = 2
@@ -17,15 +20,19 @@ move_speed = 14.0
 crit_chance = 0.0
 
 [resource]
-script = ExtResource("5_ccch0")
+script = ExtResource("6_jr83c")
 title = "The Rootknot"
 phase_thresholds = PackedFloat32Array(0.5)
 phase_attacks = Array[PackedStringArray]([PackedStringArray("hazard", "ring", "fan", "hazard"), PackedStringArray("hazard", "spiral", "hazard", "fan", "ring")])
 phase_cooldowns = PackedFloat32Array(1.5, 1.1)
 phase_speed_bonus = PackedFloat32Array(0, 0)
-fan_pattern = ExtResource("1_11584")
-ring_pattern = ExtResource("4_islrt")
-spiral_pattern = ExtResource("6_p7l1f")
+casts = Dictionary[StringName, ExtResource("1_mqnqm")]({
+&"ring": ExtResource("2_islrt"),
+&"spiral": ExtResource("3_ccch0")
+})
+fan_pattern = ExtResource("2_f0lvb")
+ring_pattern = ExtResource("5_p7l1f")
+spiral_pattern = ExtResource("7_ufuo0")
 hazard_count = 4
 hazard_radius = 19.0
 hazard_delay = 1.1
@@ -37,11 +44,12 @@ hazard_tint = Color(0.55, 1, 0.45, 1)
 hazard_region = Rect2(0, 1280, 32, 32)
 id = &"rootknot"
 display_name = "The Rootknot"
-stats = SubResource("Resource_ufuo0")
+roles = 4
+stats = SubResource("Resource_3ejvu")
 xp = 40
 skill_xp_scale = 0.25
 level = 3
-loot_table = ExtResource("2_mqnqm")
+loot_table = ExtResource("3_islrt")
 gold_min = 20
 gold_max = 40
 aggro_range = 400.0

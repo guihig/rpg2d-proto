@@ -37,6 +37,11 @@ const ROWS: Array[StringName] = [
 ## Highest painted pixel row of each row's idle frame (a test checks it).
 const TOPS: Array[int] = [10, 10, 7, 10, 10, 7, 5, 11, 13, 15, 9, 7, 6, 6, 6, 12]
 
+## The heroes' companions (Companion), drawn the same way: rows, highest rows.
+const COMPANION_PATH: String = "res://assets/sprites/companions.png"
+const COMPANIONS: Array[StringName] = [&"hound", &"treant"]
+const COMPANION_TOPS: Array[int] = [8, 1]
+
 const BOSS_PATH: String = "res://assets/sprites/bosses.png"
 const BOSS_CELL: int = 64
 ## Rows of bosses.png: [name, region of its drawing in the world atlas (two

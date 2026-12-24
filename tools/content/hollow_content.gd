@@ -61,10 +61,8 @@ func build_enemies() -> void:
 	chanter.attack_range = 130.0
 	chanter.attack_cooldown = 1.9
 	chanter.preferred_distance = 90.0
-	chanter.patterns = [
-		_pattern("chanter_hymn", {"count": 2, "spread_degrees": 14.0, "waves": 3, "speed": 90.0}),
-		_pattern("chanter_ring", {"count": 8, "spread_degrees": 360.0, "speed": 58.0}),
-	]
+	_pattern("chanter_hymn", {"count": 2, "spread_degrees": 14.0, "waves": 3, "speed": 90.0})
+	_pattern("chanter_ring", {"count": 12, "spread_degrees": 360.0, "waves": 2, "speed": 58.0})
 	_store(chanter)
 
 	var silk: LootTable = LootTable.new()

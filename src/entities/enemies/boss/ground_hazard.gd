@@ -19,6 +19,8 @@ var delay: float = 0.9
 var lasts: float = 0.0
 var slow: float = 0.0
 var damage: int = 5
+## Multiplies the whole hit.
+var power: float = 1.0
 var tint: Color = Boss.TELEGRAPH_COLOR
 ## Atlas region shown on it (none = only the circle).
 var region: Rect2 = Rect2()
@@ -42,6 +44,7 @@ func _ready() -> void:
 	_hitbox = Hitbox.new()
 	_hitbox.team = &"enemy"
 	_hitbox.base_damage = damage
+	_hitbox.power = power
 	_hitbox.stats = stats
 	_hitbox.source_node = source
 	_hitbox.knockback_force = 60.0

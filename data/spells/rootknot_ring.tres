@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="SpellData" format=3]
+
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="1_ryb1u"]
+
+[resource]
+script = ExtResource("1_ryb1u")
+id = &"rootknot_ring"
+display_name = "Thorn Chorus"
+kind = 3
+cast_time = 1.3
+power = 1.8
+density = 1.35
+extra = 1

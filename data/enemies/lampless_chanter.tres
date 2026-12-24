@@ -1,27 +1,31 @@
 [gd_resource type="Resource" script_class="EnemyData" format=3]
 
-[ext_resource type="Resource" path="res://data/loot_tables/lampless.tres" id="1_dq45v"]
-[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_tfw3l"]
-[ext_resource type="Resource" path="res://data/patterns/chanter_hymn.tres" id="3_rj8ob"]
-[ext_resource type="Resource" path="res://data/patterns/chanter_ring.tres" id="4_auqge"]
-[ext_resource type="Script" path="res://src/entities/enemies/enemy_data.gd" id="5_0yakf"]
-[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="6_4t7o2"]
+[ext_resource type="Resource" path="res://data/loot_tables/lampless.tres" id="1_up5lb"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_dq45v"]
+[ext_resource type="Script" path="res://src/entities/enemies/enemy_data.gd" id="3_tfw3l"]
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="4_rj8ob"]
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="5_auqge"]
+[ext_resource type="Resource" path="res://data/spells/mending_verse.tres" id="5_rj8ob"]
+[ext_resource type="Resource" path="res://data/spells/dirge.tres" id="6_auqge"]
+[ext_resource type="Resource" path="res://data/spells/low_hymn.tres" id="7_0yakf"]
 
-[sub_resource type="Resource" id="Resource_n3v4w"]
-script = ExtResource("6_4t7o2")
-max_hp = 18
+[sub_resource type="Resource" id="Resource_0yakf"]
+script = ExtResource("5_auqge")
+max_hp = 80
 defense = 1
 move_speed = 34.0
 crit_chance = 0.0
 
 [resource]
-script = ExtResource("5_0yakf")
+script = ExtResource("3_tfw3l")
 id = &"lampless_chanter"
 display_name = "Lampless Chanter"
-stats = SubResource("Resource_n3v4w")
-xp = 10
+roles = 4
+stats = SubResource("Resource_0yakf")
+xp = 13
+skill_xp_scale = 0.22
 level = 4
-loot_table = ExtResource("1_dq45v")
+loot_table = ExtResource("1_up5lb")
 gold_min = 2
 gold_max = 6
 gold_chance = 0.4
@@ -30,4 +34,4 @@ leash_range = 230.0
 attack_range = 130.0
 attack_cooldown = 1.9
 preferred_distance = 90.0
-patterns = Array[ExtResource("2_tfw3l")]([ExtResource("3_rj8ob"), ExtResource("4_auqge")])
+spells = Array[ExtResource("4_rj8ob")]([ExtResource("5_rj8ob"), ExtResource("6_auqge"), ExtResource("7_0yakf")])

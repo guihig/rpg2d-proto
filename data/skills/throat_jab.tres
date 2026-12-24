@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="1_hb3je"]
+[ext_resource type="Script" path="res://src/progression/skills/skill_data.gd" id="2_7ggc5"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k7o0p"]
+atlas = ExtResource("1_hb3je")
+region = Rect2(208, 144, 16, 16)
+
+[resource]
+script = ExtResource("2_7ggc5")
+id = &"throat_jab"
+display_name = "Throat Jab"
+description = "Step in and strike with the hilt. No spells for 3 seconds."
+icon = SubResource("AtlasTexture_k7o0p")
+kind = 6
+cooldown = 8.0
+color = Color(0.8745098, 0.9019608, 1, 1)
+power = 1.0
+distance = 40.0
+guard_time = 0.15
+reach = 56.0
+lock_time = 3.0
