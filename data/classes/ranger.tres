@@ -1,26 +1,28 @@
 [gd_resource type="Resource" script_class="ClassData" format=3]
 
-[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="1_i6qni"]
-[ext_resource type="Resource" path="res://data/patterns/ranger_shot.tres" id="2_viavt"]
-[ext_resource type="Resource" path="res://data/patterns/ranger_volley.tres" id="3_ml2om"]
-[ext_resource type="Resource" path="res://data/skills/hounds_leap.tres" id="4_k0t3w"]
-[ext_resource type="Script" path="res://src/progression/class_data.gd" id="5_6sech"]
-[ext_resource type="Script" path="res://src/progression/skills/skill_data.gd" id="6_v4pus"]
-[ext_resource type="Resource" path="res://data/skills/piercing_shot.tres" id="7_m4amc"]
-[ext_resource type="Resource" path="res://data/skills/vault.tres" id="8_dtvib"]
-[ext_resource type="Resource" path="res://data/skills/arrow_storm.tres" id="9_u0ij7"]
-[ext_resource type="Texture2D" path="res://assets/sprites/characters.png" id="10_rhu4a"]
-[ext_resource type="Script" path="res://src/items/item_data.gd" id="11_3720j"]
-[ext_resource type="Resource" path="res://data/items/woodland_hood.tres" id="12_fe2od"]
-[ext_resource type="Resource" path="res://data/items/leather_jerkin.tres" id="13_xq6by"]
-[ext_resource type="Resource" path="res://data/items/green_cloak.tres" id="14_yimvv"]
-[ext_resource type="Resource" path="res://data/items/travel_trousers.tres" id="15_htsvr"]
-[ext_resource type="Resource" path="res://data/items/leather_boots.tres" id="16_ls5ky"]
-[ext_resource type="Resource" path="res://data/items/hunting_spear.tres" id="17_3dk0j"]
-[ext_resource type="Resource" path="res://data/items/health_potion.tres" id="18_30c1r"]
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="1_ml2om"]
+[ext_resource type="Resource" path="res://data/patterns/ranger_shot.tres" id="2_k0t3w"]
+[ext_resource type="Resource" path="res://data/patterns/ranger_volley.tres" id="3_6sech"]
+[ext_resource type="Resource" path="res://data/skills/hounds_leap.tres" id="4_v4pus"]
+[ext_resource type="Script" path="res://src/progression/class_data.gd" id="5_m4amc"]
+[ext_resource type="Script" path="res://src/progression/skills/skill_data.gd" id="6_dtvib"]
+[ext_resource type="Resource" path="res://data/skills/piercing_shot.tres" id="7_u0ij7"]
+[ext_resource type="Resource" path="res://data/skills/vault.tres" id="8_rhu4a"]
+[ext_resource type="Resource" path="res://data/skills/arrow_storm.tres" id="9_3720j"]
+[ext_resource type="Texture2D" path="res://assets/sprites/characters.png" id="10_fe2od"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="11_xq6by"]
+[ext_resource type="Resource" path="res://data/items/woodland_hood.tres" id="12_yimvv"]
+[ext_resource type="Resource" path="res://data/items/leather_jerkin.tres" id="13_htsvr"]
+[ext_resource type="Resource" path="res://data/items/green_cloak.tres" id="14_ls5ky"]
+[ext_resource type="Resource" path="res://data/items/travel_trousers.tres" id="15_3dk0j"]
+[ext_resource type="Resource" path="res://data/items/leather_boots.tres" id="16_30c1r"]
+[ext_resource type="Resource" path="res://data/items/hunting_spear.tres" id="17_1lewc"]
+[ext_resource type="Resource" path="res://data/items/short_bow.tres" id="18_p75ma"]
+[ext_resource type="Resource" path="res://data/items/plain_arrow.tres" id="19_egeo7"]
+[ext_resource type="Resource" path="res://data/items/health_potion.tres" id="20_p13gv"]
 
-[sub_resource type="Resource" id="Resource_1lewc"]
-script = ExtResource("1_i6qni")
+[sub_resource type="Resource" id="Resource_q58u5"]
+script = ExtResource("1_ml2om")
 max_hp = 26
 max_mp = 8
 attack = 3
@@ -29,23 +31,23 @@ move_speed = 104.0
 crit_chance = 0.12
 crit_multiplier = 2.0
 
-[sub_resource type="Resource" id="Resource_p75ma"]
-script = ExtResource("1_i6qni")
+[sub_resource type="Resource" id="Resource_yqwj7"]
+script = ExtResource("1_ml2om")
 max_hp = 3
 move_speed = 0.0
 crit_chance = 0.0
 crit_multiplier = 0.0
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_egeo7"]
-atlas = ExtResource("10_rhu4a")
+[sub_resource type="AtlasTexture" id="AtlasTexture_fc4h2"]
+atlas = ExtResource("10_fe2od")
 region = Rect2(0, 24, 24, 24)
 
 [resource]
-script = ExtResource("5_6sech")
+script = ExtResource("5_m4amc")
 id = &"ranger"
 display_name = "Ranger"
-description = "Fast and fragile, fights from range. Hold attack for a piercing volley."
-sprite = SubResource("AtlasTexture_egeo7")
+description = "Fast and fragile, lives by the bow. Hold attack for a piercing volley."
+sprite = SubResource("AtlasTexture_fc4h2")
 sheet_row = 1
 default_appearance = {
 "eyes": 2,
@@ -54,13 +56,14 @@ default_appearance = {
 "hair_style": 4,
 "skin": 0
 }
-base_stats = SubResource("Resource_1lewc")
-growth = SubResource("Resource_p75ma")
+base_stats = SubResource("Resource_q58u5")
+growth = SubResource("Resource_yqwj7")
 attack_style = 1
 main_skill = &"ranged"
-basic_pattern = ExtResource("2_viavt")
-charged_pattern = ExtResource("3_ml2om")
-allowed_weapon_types = Array[StringName]([&"spear", &"dagger"])
-skills = Array[ExtResource("6_v4pus")]([ExtResource("7_m4amc"), ExtResource("8_dtvib"), ExtResource("9_u0ij7")])
-interrupt = ExtResource("4_k0t3w")
-starting_items = Array[ExtResource("11_3720j")]([ExtResource("12_fe2od"), ExtResource("13_xq6by"), ExtResource("14_yimvv"), ExtResource("15_htsvr"), ExtResource("16_ls5ky"), ExtResource("17_3dk0j"), ExtResource("18_30c1r")])
+basic_pattern = ExtResource("2_k0t3w")
+charged_pattern = ExtResource("3_6sech")
+charged_arrows = 2
+allowed_weapon_types = Array[StringName]([&"spear", &"dagger", &"bow", &"crossbow"])
+skills = Array[ExtResource("6_dtvib")]([ExtResource("7_u0ij7"), ExtResource("8_rhu4a"), ExtResource("9_3720j")])
+interrupt = ExtResource("4_v4pus")
+starting_items = Array[ExtResource("11_xq6by")]([ExtResource("12_yimvv"), ExtResource("13_htsvr"), ExtResource("14_ls5ky"), ExtResource("15_3dk0j"), ExtResource("16_30c1r"), ExtResource("17_1lewc"), ExtResource("18_p75ma"), ExtResource("19_egeo7"), ExtResource("19_egeo7"), ExtResource("19_egeo7"), ExtResource("19_egeo7"), ExtResource("20_p13gv")])

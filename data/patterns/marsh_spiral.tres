@@ -11,4 +11,5 @@ damage = 4
 waves = 6
 wave_delay = 0.16
 rotation_per_wave_degrees = 28.0
+look = &"venom"
 windup = 0.55

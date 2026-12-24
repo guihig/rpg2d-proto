@@ -1,19 +1,22 @@
 class_name HeroBar
 extends Control
-## The wooden bar under the hero: skills 1–3, the interrupt (F), the Echo (R) and
-## the healing potion (Q) on a plank, between two brass lanterns. The hearth flame on the
-## left is life and the spirit flame on the right is mana: a flame's height is
-## how much is left.
+## The wooden bar under the hero: skills 1–3, the interrupt (F), the ranged weapon
+## and its arrows (C), the Echo (R) and the healing potion (Q) on a plank, between two
+## brass lanterns. The hearth flame on the left is life and the spirit flame on the
+## right is mana: a flame's height is how much is left.
 
 const PLANK_AT: Vector2 = Vector2(154, 239)
 const LIFE_AT: Vector2 = Vector2(132, 214)
 const MANA_AT: Vector2 = Vector2(321, 214)
-## Icon corners of the six slots (skills 1–3, interrupt, Echo, potion).
+## Icon corners of the seven slots (skills 1–3, interrupt, ranged, Echo, potion).
 const SLOT_Y: float = 245.0
-const SLOT_X: Array[float] = [175.0, 197.0, 219.0, 241.0, 266.0, 288.0]
+const SLOT_X: Array[float] = [164.0, 185.0, 206.0, 227.0, 253.0, 274.0, 295.0]
 const INTERRUPT_SLOT: int = 3
-const ECHO_SLOT: int = 4
-const POTION_SLOT: int = 5
+const RANGED_SLOT: int = 4
+const ECHO_SLOT: int = 5
+const POTION_SLOT: int = 6
+## Fewer arrows than this turn red.
+const FEW_ARROWS: int = 15
 const XP_RECT: Rect2 = Rect2(175, 236, 130, 2)
 const LEVEL_AT: Vector2 = Vector2(230, 230)
 ## Screen area of the whole bar (it fades while the hero is behind it).
@@ -96,6 +99,7 @@ func _draw() -> void:
 	for slot: int in ClassSkills.SLOTS:
 		_draw_skill(slot)
 	_draw_interrupt()
+	_draw_ranged()
 	_draw_echo()
 	_draw_potion()
 	_draw_level(_player.character)
@@ -253,6 +257,34 @@ func _draw_interrupt() -> void:
 ## Whole seconds left on a cooldown ("" once ready).
 static func seconds_label(left: float) -> String:
 	return str(ceili(left)) if left > 0.0 else ""
+
+
+## The bow, crossbow or wand, and how many arrows are left for it.
+func _draw_ranged() -> void:
+	var hero: Character = _player.character
+	var weapon: EquipmentData = Quiver.weapon(hero)
+	if weapon == null:
+		_draw_slot(RANGED_SLOT, null, "C", DARK_BRASS, Color.WHITE, 0.0, "")
+		return
+	var ready: bool = Quiver.problem(hero) == ""
+	_draw_slot(
+		RANGED_SLOT,
+		weapon.icon,
+		"C",
+		BRASS if ready else DARK_BRASS,
+		Color.WHITE if ready else Color(0.4, 0.4, 0.45),
+		0.0,
+		""
+	)
+	if weapon.uses_arrows():
+		var left: int = Quiver.count(hero)
+		PixelText.draw(
+			self,
+			Vector2(SLOT_X[RANGED_SLOT] + 17, SLOT_Y + 5),
+			str(left),
+			LIFE_FLAME[1] if left < FEW_ARROWS else PixelText.CREAM,
+			PixelText.Align.RIGHT
+		)
 
 
 func _draw_echo() -> void:

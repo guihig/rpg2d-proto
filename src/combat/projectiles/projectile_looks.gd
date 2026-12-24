@@ -1,0 +1,66 @@
+class_name ProjectileLooks
+extends RefCounted
+## Every kind of bullet: how it looks, and whether it is a thing (an arrow, a knife,
+## a stone) or a spell. The two should never be mistaken for each other:
+##   - physical: a small object pointing where it flies, over its own shadow. Fast
+##     and straight; armor stops it; it sticks where it lands.
+##   - magic: a glowing, flickering bolt with a tail. It lights the ground, bursts
+##     when it ends, and armor only half stops it (DamageCalc).
+## Enemy bullets have a red rim, the hero's never do.
+## The sheet is painted by tools/content/art_projectiles.gd from
+## assets/_source/projectiles.txt, in this order; keep this script free of autoloads.
+
+const PATH: String = "res://assets/sprites/projectiles.png"
+const CELL: int = 20
+## Drawings per turn: pixel art looks torn when the engine turns it.
+const ANGLES: int = 32
+const FRAMES: int = 2
+const FALLBACK: StringName = &"gloom"
+## Look -> [magic, dark color, bright color] (sparks, glow and splinters).
+const LOOKS: Dictionary[StringName, Array] = {
+	&"arrow": [false, Color("74432a"), Color("d49a5a")],
+	&"barbed_arrow": [false, Color("626ea0"), Color("bdb9cf")],
+	&"ember_arrow": [false, Color("a3303a"), Color("ffd860")],
+	&"knife": [false, Color("626ea0"), Color("bdb9cf")],
+	&"stone": [false, Color("5e4034"), Color("a37b58")],
+	&"seed": [false, Color("7f5a43"), Color("c9a57a")],
+	&"thorn": [false, Color("3a7339"), Color("b8e07a")],
+	&"bone": [false, Color("c9ab7a"), Color("f2eee6")],
+	&"arcane": [true, Color("2f62b0"), Color("5fb0ec")],
+	&"ember": [true, Color("a3303a"), Color("ff9f4a")],
+	&"spirit": [true, Color("1f5e66"), Color("9ff5e6")],
+	&"moon": [true, Color("7740a8"), Color("e4c4ff")],
+	&"star": [true, Color("d9952b"), Color("ffe08a")],
+	&"leaf": [true, Color("3a7339"), Color("b8e07a")],
+	&"frost": [true, Color("2f62b0"), Color("b8ecff")],
+	&"gloom": [true, Color("773fa8"), Color("c07ae8")],
+	&"venom": [true, Color("3a7339"), Color("9be564")],
+}
+
+
+static func has(look: StringName) -> bool:
+	return LOOKS.has(look)
+
+
+static func is_magic(look: StringName) -> bool:
+	return LOOKS.get(look, LOOKS[FALLBACK])[0]
+
+
+static func dark(look: StringName) -> Color:
+	return LOOKS.get(look, LOOKS[FALLBACK])[1]
+
+
+static func bright(look: StringName) -> Color:
+	return LOOKS.get(look, LOOKS[FALLBACK])[2]
+
+
+static func sheet_size() -> Vector2i:
+	return Vector2i(ANGLES * CELL, LOOKS.size() * FRAMES * 2 * CELL)
+
+
+## Where the drawing of `look` flying at `angle` (radians) is in the sheet.
+static func region(look: StringName, angle: float, frame: int, enemy: bool) -> Rect2i:
+	var row: int = maxi(0, LOOKS.keys().find(look if has(look) else FALLBACK))
+	var turn: int = posmod(roundi(angle / TAU * ANGLES), ANGLES)
+	var line: int = (row * 2 + (1 if enemy else 0)) * FRAMES + frame % FRAMES
+	return Rect2i(turn * CELL, line * CELL, CELL, CELL)

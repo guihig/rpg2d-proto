@@ -26,6 +26,7 @@ var recipes: Array[Dictionary] = []
 func _init() -> void:
 	_hero()
 	_classes()
+	recipes.append_array(preload("res://tools/content/audio/sfx_shots.gd").new().recipes)
 	_warrior_and_rogue_skills()
 	_ranger_and_druid_skills()
 	_mage_and_summoner_skills()
@@ -184,16 +185,6 @@ func _classes() -> void:
 			_air(2500, 5200, 0.1, 0.8, {"at": 0.12, "a": 0.02}),
 			_tone("sine", 420, 120, 0.25, 0.4)
 		]
-	)
-	_add(
-		"attack_ranger",
-		-9.0,
-		[
-			_tone("tri", 240, 150, 0.12, 1.0, {"p": 4}),
-			_air(3000, 1300, 0.13, 0.6, {"at": 0.015}),
-			_dust(1200, 300, 0.04, 0.6)
-		],
-		{"takes": 3}
 	)
 	_add(
 		"charged_ranger",
@@ -659,10 +650,21 @@ func _enemies() -> void:
 		[_air(600, 1500, 0.14, 1.0, {"a": 0.04, "q": 1.4})],
 		{"takes": 2, "gap": 0.06}
 	)
+	# A throw, and a spell let go.
 	_add(
 		"enemy_shot",
 		-14.0,
-		[_tone("square", 520, 230, 0.12, 0.5, {"lp": [1800, 600]}), _air(1600, 800, 0.1, 0.6)],
+		[_air(1200, 2800, 0.12, 0.9, {"a": 0.02}), _dust(900, 300, 0.05, 0.5)],
+		{"takes": 2, "gap": 0.07}
+	)
+	_add(
+		"enemy_magic",
+		-14.0,
+		[
+			_tone("square", 520, 230, 0.14, 0.5, {"lp": [1800, 600]}),
+			_tone("sine", 780, 350, 0.18, 0.4, {"vib": [16.0, 0.05], "p": 2}),
+			_air(1600, 800, 0.1, 0.4)
+		],
 		{"takes": 2, "gap": 0.07}
 	)
 

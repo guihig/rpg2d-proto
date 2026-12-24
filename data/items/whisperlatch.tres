@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_daise"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_vesne"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_xoiiy"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_bm640"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_68mqc"]
+atlas = ExtResource("2_vesne")
+region = Rect2(160, 1360, 16, 16)
+
+[sub_resource type="Resource" id="Resource_swhpw"]
+script = ExtResource("3_xoiiy")
+stat = &"crit_chance"
+flat = 0.05
+
+[resource]
+script = ExtResource("4_bm640")
+slot = 9
+weapon_type = &"crossbow"
+modifiers = Array[ExtResource("3_xoiiy")]([SubResource("Resource_swhpw")])
+shot_damage = 5
+shot_power = 1.5
+shot_speed = 1.2
+shot_pierce = 1
+shot_time = 1.55
+affix_pool = ExtResource("1_daise")
+made_for = &"rogue"
+specials = Dictionary[StringName, float]({
+&"far_foes": 0.2
+})
+power_text = "You deal 20% more damage to foes 5 tiles away or more."
+set_id = &"the_nameless_hour"
+id = &"whisperlatch"
+display_name = "Whisperlatch"
+icon = SubResource("AtlasTexture_68mqc")
+rarity = 4
+value = 400
+description = "It clicks once, softly, like a door you left open."

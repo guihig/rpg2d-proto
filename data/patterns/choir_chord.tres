@@ -11,4 +11,5 @@ damage = 4
 waves = 4
 wave_delay = 0.45
 rotation_per_wave_degrees = 11.25
+look = &"bone"
 windup = 0.45

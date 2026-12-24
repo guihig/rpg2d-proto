@@ -24,9 +24,13 @@ enum AttackStyle { MELEE, RANGED }
 @export var attack_stat: StringName = &"attack"
 ## Skill that levels from this class's attacks (&"melee", &"ranged", &"magic").
 @export var main_skill: StringName = &"melee"
-## RANGED only: patterns for tap and charged attacks.
+## The class's own shot, before its bow or wand adds to it (Shots), and the
+## seconds it takes. RANGED classes tap for it, the others press C.
 @export var basic_pattern: BulletPattern
+@export var shot_time: float = 0.2
+## RANGED only: the charged attack, and the arrows it takes with a bow.
 @export var charged_pattern: BulletPattern
+@export var charged_arrows: int = 1
 @export var allowed_weapon_types: Array[StringName] = []
 @export_group("Charged attack")
 ## &"" = default (melee spin / ranged charged_pattern), &"shadowstep" (dash

@@ -34,6 +34,9 @@ Then run `godot --headless --import`.
 | Name | For |
 |---|---|
 | `attack_<class>`, `charged_<class>` | the six classes |
+| `shot_bow`, `shot_crossbow` | shooting arrows (wands use the caster's `attack_<class>`) |
+| `arrow_stick`, `magic_fizz` | a shot that hits a wall: a thing sticks, a spell goes out |
+| `enemy_shot`, `enemy_magic` | an enemy throws something / casts |
 | `skill_<skill id>` | class skills and interrupts |
 | `alert_<voice>`, `die_<voice>` | `EnemyData.voice`, set by `VOICES` in `enemy_roles.gd` |
 | `hit_<material>` | `EnemyVoice.MATERIALS`: voice → material |

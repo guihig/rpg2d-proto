@@ -6,7 +6,7 @@ extends ItemData
 ## `look` names its parts in GearLooks. Any class can wear any armor.
 
 ## New slots go at the end: .tres files store the number.
-enum Slot { WEAPON, OFFHAND, ECHO, HEAD, SHOULDERS, CHEST, CLOAK, LEGS, FEET }
+enum Slot { WEAPON, OFFHAND, ECHO, HEAD, SHOULDERS, CHEST, CLOAK, LEGS, FEET, RANGED }
 
 const SLOT_NAMES: Dictionary[Slot, String] = {
 	Slot.WEAPON: "Weapon",
@@ -18,12 +18,15 @@ const SLOT_NAMES: Dictionary[Slot, String] = {
 	Slot.CLOAK: "Cloak",
 	Slot.LEGS: "Legs",
 	Slot.FEET: "Feet",
+	Slot.RANGED: "Ranged",
 }
 const ARMOR_SLOTS: Array[Slot] = [
 	Slot.HEAD, Slot.SHOULDERS, Slot.CHEST, Slot.CLOAK, Slot.LEGS, Slot.FEET
 ]
+## Weapon types that shoot arrows from the bag (wands need none).
+const ARROW_TYPES: Array[StringName] = [&"bow", &"crossbow"]
 ## Affixes rolled per rarity (index = Rarity). Armor rolls fewer: there are six
-## pieces of it.
+## pieces of it. So do ranged weapons, which come on top of the main one.
 const AFFIXES_PER_RARITY: Array[int] = [0, 1, 2, 3, 3]
 const ARMOR_AFFIXES_PER_RARITY: Array[int] = [0, 1, 1, 2, 2]
 
@@ -32,6 +35,18 @@ const ARMOR_AFFIXES_PER_RARITY: Array[int] = [0, 1, 1, 2, 2]
 ## ClassData.allowed_weapon_types decides who can equip it.
 @export var weapon_type: StringName
 @export var modifiers: Array[StatModifier] = []
+@export_group("Ranged slot")
+## Bows, crossbows and wands: what the weapon does to the class's shot (Shots).
+## `shot_damage` only counts for shots, so a bow never sharpens a sword.
+@export var shot_damage: int = 0
+@export var shot_power: float = 1.0
+@export var shot_speed: float = 1.0
+@export var shot_pierce: int = 0
+## Time each shot takes, against the class's own pace.
+@export var shot_time: float = 1.0
+## Wands: how the bolt looks (ProjectileLooks; &"" = the class's own).
+@export var shot_look: StringName = &""
+@export_group("")
 @export var affix_pool: AffixPool
 ## Armor only: the GearLooks id drawn on the character when worn.
 @export var look: StringName = &""
@@ -57,6 +72,10 @@ func is_armor() -> bool:
 	return slot in ARMOR_SLOTS
 
 
+func uses_arrows() -> bool:
+	return weapon_type in ARROW_TYPES
+
+
 func get_type_label() -> String:
 	if weapon_type == &"":
 		return SLOT_NAMES[slot]
@@ -64,4 +83,6 @@ func get_type_label() -> String:
 
 
 func affix_count() -> int:
-	return ARMOR_AFFIXES_PER_RARITY[rarity] if is_armor() else AFFIXES_PER_RARITY[rarity]
+	if is_armor() or slot == Slot.RANGED:
+		return ARMOR_AFFIXES_PER_RARITY[rarity]
+	return AFFIXES_PER_RARITY[rarity]

@@ -41,7 +41,7 @@ func build_materials(items: Dictionary[StringName, ItemData]) -> void:
 
 ## Saves every recipe and the forge's book. Needs the items built first.
 func build_recipes(items: Dictionary[StringName, ItemData]) -> void:
-	# [output, smithing level, gold, xp, {material: count}]
+	# [output, smithing level, gold, xp, {material: count}, how many (default 1)]
 	var defs: Array[Array] = [
 		# Tier 1: a step up from the starting weapon, for every class.
 		[&"iron_sword", 1, 10, 40, {&"iron_ore": 5}],
@@ -63,6 +63,7 @@ func build_recipes(items: Dictionary[StringName, ItemData]) -> void:
 		[&"delvers_pack", 4, 60, 120, {&"spider_silk": 16, &"shade_essence": 4, &"iron_ore": 4}],
 	]
 	defs.append_array(preload("res://tools/content/weapon_content.gd").RECIPES)
+	defs.append_array(preload("res://tools/content/ranged_content.gd").RECIPES)
 	defs.append_array(preload("res://tools/content/armor_content.gd").RECIPES)
 	defs.append_array(preload("res://tools/content/armor_loot.gd").RECIPES)
 	var book: RecipeBook = RecipeBook.new()
@@ -76,6 +77,7 @@ func build_recipes(items: Dictionary[StringName, ItemData]) -> void:
 		recipe.skill_level = def[1]
 		recipe.gold_cost = def[2]
 		recipe.xp = def[3]
+		recipe.output_count = def[5] if def.size() > 5 else 1
 		var inputs: Dictionary = def[4]
 		for material: StringName in inputs:
 			recipe.ingredients.append(RecipeIngredient.create(items[material], inputs[material]))

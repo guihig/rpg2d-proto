@@ -18,6 +18,7 @@ waves = 3
 wave_delay = 0.12
 lifetime = 0.55
 pierce = 1
+look = &"arrow"
 windup = 0.0
 
 [resource]

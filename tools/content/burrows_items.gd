@@ -123,7 +123,7 @@ const WEAPONS: Dictionary[StringName, Array] = {
 		"Lodelight Wand",
 		&"wand",
 		"RARE",
-		[[&"magic", 4], [&"crit_chance", 0.03]],
+		[[&"shot", 3], [&"crit_chance", 0.03]],
 		"It points at gold. It is usually right.",
 		&"overburden"
 	],

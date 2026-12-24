@@ -110,13 +110,17 @@ func _talent(
 ## Bristle's ring (TalentEffects fires it).
 func build_thorns() -> void:
 	_builder._save(
-		_builder._pattern(_burst(8, 360.0, 120.0, 0.45)), "res://data/patterns/bristle.tres"
+		_builder._pattern(_burst(8, 360.0, 120.0, 0.45, &"thorn")),
+		"res://data/patterns/bristle.tres"
 	)
 
 
 ## A ring or fan for `extra`; `power` keeps these below the skill itself.
-func _burst(count: int, spread: float, speed: float, lifetime: float) -> Dictionary:
+func _burst(
+	count: int, spread: float, speed: float, lifetime: float, look: StringName
+) -> Dictionary:
 	return {
+		"look": look,
 		"count": count,
 		"spread_degrees": spread,
 		"speed": speed,
@@ -476,7 +480,10 @@ func _class_defs() -> Dictionary:
 				"Breakthrough",
 				"Shield Rush goes 40% farther and ends in a ring of 8 shards.",
 				0,
-				{"changes": {&"distance": Vector2(0, 0.4)}, "extra": _burst(8, 360.0, 140.0, 0.32)}
+				{
+					"changes": {&"distance": Vector2(0, 0.4)},
+					"extra": _burst(8, 360.0, 140.0, 0.32, &"stone")
+				}
 			],
 			[
 				"Stonebreaker",
@@ -552,7 +559,7 @@ func _class_defs() -> Dictionary:
 				"Living Wall",
 				"Barkskin also fires a ring of 14 thorns.",
 				2,
-				{"extra": _burst(14, 360.0, 90.0, 0.8)}
+				{"extra": _burst(14, 360.0, 90.0, 0.8, &"thorn")}
 			],
 		],
 		&"summoner":
@@ -664,7 +671,7 @@ func _class_defs() -> Dictionary:
 				"Rift Burst",
 				"Blink leaves a ring of 10 bolts where you land.",
 				1,
-				{"extra": _burst(10, 360.0, 130.0, 0.45)}
+				{"extra": _burst(10, 360.0, 130.0, 0.45, &"arcane")}
 			],
 			[
 				"Deep Reserves",
@@ -710,7 +717,7 @@ func _class_defs() -> Dictionary:
 				"Parting Volley",
 				"Vault ends with a fan of 5 arrows.",
 				1,
-				{"extra": _burst(5, 50.0, 250.0, 0.55)}
+				{"extra": _burst(5, 50.0, 250.0, 0.55, &"arrow")}
 			],
 			[
 				"Barbed Tips",

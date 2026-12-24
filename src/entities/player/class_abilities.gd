@@ -1,17 +1,38 @@
 class_name ClassAbilities
 extends Node
-## Charged-attack powers beyond the default spin / volley, driven by
+## What the hero holds and can shoot, and the charged-attack powers beyond the
+## default spin / volley, driven by
 ## ClassData.charged_action: mana costs, Summoner spirits, Druid bloom.
 ## The Attack state calls these; the Rogue's shadowstep lives in that state.
 
 const BLOOM_COLOR: Color = Color("9be564")
 const SUMMON_COLOR: Color = Color("c3a6ff")
+## How a weapon's picture is turned in the hand: they are drawn upright, except
+## bows, which are drawn aiming right.
+const WEAPON_TURN: float = PI / 2.0
 
 var player: Player
 
 
 func class_data() -> ClassData:
 	return player.character.class_data
+
+
+## Takes the weapon of `slot` in hand (what attacks show).
+func hold(slot: EquipmentData.Slot) -> void:
+	var stack: ItemStack = player.character.equipped(slot)
+	player.weapon_sprite.texture = stack.item.icon if stack != null else null
+	var is_bow: bool = stack != null and (stack.item as EquipmentData).weapon_type == &"bow"
+	player.weapon_sprite.rotation = 0.0 if is_bow else WEAPON_TURN
+
+
+## Whether the ranged weapon has what it needs; `tell` says what is missing.
+func can_shoot(tell: bool = false) -> bool:
+	var problem: String = Quiver.problem(player.character)
+	if problem != "" and tell:
+		Audio.play(&"denied")
+		Fx.float_text(player.get_parent(), player.global_position, problem, Color(0.8, 0.8, 0.8))
+	return problem == ""
 
 
 ## Takes the charged attack's mana. False (with a hint) if there isn't enough.

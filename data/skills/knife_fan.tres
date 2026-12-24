@@ -16,6 +16,7 @@ speed = 210.0
 damage = 2
 lifetime = 0.3
 pierce = 1
+look = &"knife"
 windup = 0.0
 
 [resource]

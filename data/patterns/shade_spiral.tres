@@ -11,4 +11,5 @@ damage = 4
 waves = 8
 wave_delay = 0.12
 rotation_per_wave_degrees = 20.0
+look = &"gloom"
 windup = 0.5

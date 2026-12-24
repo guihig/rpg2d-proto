@@ -32,5 +32,5 @@ script = ExtResource("3_g1jm7")
 id = &"choir_of_many"
 display_name = "Choir of Many"
 made_for = &"summoner"
-pieces = Array[StringName]([&"choirbound_rod", &"lanternhorn_circlet", &"many_voices_vestment"])
+pieces = Array[StringName]([&"choirbound_rod", &"soulthread_wand", &"lanternhorn_circlet", &"many_voices_vestment"])
 bonuses = Array[ExtResource("1_heton")]([SubResource("Resource_jglys"), SubResource("Resource_lk50b")])

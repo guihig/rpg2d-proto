@@ -203,20 +203,20 @@ const DEFS: Dictionary[StringName, Array] = {
 		"The sky has a chip missing. This is it.",
 		&"ranger",
 		{&"extra_shots": 1.0},
-		"Basic attacks throw one more shot."
+		"Basic attacks shoot one more arrow."
 	],
 	&"copper_wand":
-	["Copper Wand", &"wand", "UNCOMMON", [[&"magic", 3], [&"max_mp", 3]], "Tingles before rain."],
+	["Copper Wand", &"wand", "UNCOMMON", [[&"shot", 2], [&"max_mp", 3]], "Tingles before rain."],
 	&"moonpetal_wand":
-	["Moonpetal Wand", &"wand", "RARE", [[&"magic", 5], [&"max_mp", 6]], "Opens only after dark."],
+	["Moonpetal Wand", &"wand", "RARE", [[&"shot", 3], [&"max_mp", 6]], "Opens only after dark."],
 	&"falling_embers":
-	["Wand of Falling Embers", &"wand", "EPIC", [[&"magic", 7], [&"max_mp", 8]], "Wave gently."],
+	["Wand of Falling Embers", &"wand", "EPIC", [[&"shot", 4], [&"max_mp", 8]], "Wave gently."],
 	&"first_light_quill":
 	[
 		"Quill of First Light",
 		&"wand",
 		"LEGENDARY",
-		[[&"magic", 8], [&"max_mp", 10]],
+		[[&"shot", 5], [&"max_mp", 10]],
 		"It wrote the word for morning.",
 		&"mage",
 		{&"extra_shots": 1.0},

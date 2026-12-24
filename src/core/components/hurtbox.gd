@@ -44,6 +44,7 @@ func receive(info: DamageInfo) -> bool:
 	if health != null and health.is_dead():
 		return false
 	var defense: float = stats.get_stat(&"defense") if stats else 0.0
+	defense = DamageCalc.defense_against(info.type, defense)
 	if damage_taken != 1.0:
 		info.amount = maxi(1, roundi(info.amount * damage_taken))
 	info.amount = DamageCalc.mitigate(info.amount, defense)

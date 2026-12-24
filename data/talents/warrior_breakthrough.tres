@@ -12,6 +12,7 @@ speed = 140.0
 damage = 2
 power = 0.6
 lifetime = 0.32
+look = &"stone"
 windup = 0.0
 
 [resource]

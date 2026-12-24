@@ -24,18 +24,15 @@ func _wear(hero: Character, id: StringName) -> void:
 	assert_true(hero.equip_from_inventory(hero.inventory.find(id)), "%s equips" % id)
 
 
-func test_every_class_finds_a_weapon_of_every_rarity() -> void:
-	for class_data: ClassData in GameState.all_classes():
-		for rarity: int in ItemData.Rarity.values():
-			var found: bool = _gear().any(
-				func(g: EquipmentData) -> bool:
-					return (
-						g.slot == EquipmentData.Slot.WEAPON
-						and g.rarity == rarity
-						and class_data.can_use(g)
-					)
-			)
-			assert_true(found, "%s weapon of rarity %d" % [class_data.id, rarity])
+func test_every_class_finds_both_weapons_of_every_rarity() -> void:
+	for slot: EquipmentData.Slot in [EquipmentData.Slot.WEAPON, EquipmentData.Slot.RANGED]:
+		for class_data: ClassData in GameState.all_classes():
+			for rarity: int in ItemData.Rarity.values():
+				var found: bool = _gear().any(
+					func(g: EquipmentData) -> bool:
+						return g.slot == slot and g.rarity == rarity and class_data.can_use(g)
+				)
+				assert_true(found, "%s slot %d rarity %d" % [class_data.id, slot, rarity])
 
 
 func test_every_armor_slot_has_common_to_epic() -> void:
@@ -50,15 +47,19 @@ func test_every_armor_slot_has_common_to_epic() -> void:
 func test_every_class_has_one_or_two_legendary_weapons_and_armors() -> void:
 	for class_data: ClassData in GameState.all_classes():
 		var weapons: int = 0
+		var ranged: int = 0
 		var armor: int = 0
 		for gear: EquipmentData in _gear():
 			if gear.rarity == LEGENDARY and gear.made_for == class_data.id:
 				assert_true(class_data.can_use(gear), "%s for %s" % [gear.id, class_data.id])
 				if gear.is_armor():
 					armor += 1
+				elif gear.slot == EquipmentData.Slot.RANGED:
+					ranged += 1
 				else:
 					weapons += 1
 		assert_between(weapons, 1, 2, "%s legendary weapons" % class_data.id)
+		assert_eq(ranged, 1, "%s legendary bow, crossbow or wand" % class_data.id)
 		assert_between(armor, 1, 2, "%s legendary armor" % class_data.id)
 
 

@@ -9,4 +9,5 @@ spread_degrees = 360.0
 speed = 80.0
 damage = 6
 wave_delay = 0.28
+look = &"stone"
 windup = 0.45

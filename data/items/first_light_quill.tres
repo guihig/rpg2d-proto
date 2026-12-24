@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="EquipmentData" format=3]
 
-[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_7fhju"]
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_7fhju"]
 [ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_qf8ww"]
 [ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_w4wmf"]
 [ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_yoywo"]
@@ -11,18 +11,16 @@ region = Rect2(160, 816, 16, 16)
 
 [sub_resource type="Resource" id="Resource_dwvyt"]
 script = ExtResource("3_w4wmf")
-stat = &"magic"
-flat = 8.0
-
-[sub_resource type="Resource" id="Resource_fu6i6"]
-script = ExtResource("3_w4wmf")
 stat = &"max_mp"
 flat = 10.0
 
 [resource]
 script = ExtResource("4_yoywo")
+slot = 9
 weapon_type = &"wand"
-modifiers = Array[ExtResource("3_w4wmf")]([SubResource("Resource_dwvyt"), SubResource("Resource_fu6i6")])
+modifiers = Array[ExtResource("3_w4wmf")]([SubResource("Resource_dwvyt")])
+shot_damage = 5
+shot_look = &"star"
 affix_pool = ExtResource("1_7fhju")
 made_for = &"mage"
 specials = Dictionary[StringName, float]({

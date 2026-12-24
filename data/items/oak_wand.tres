@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="EquipmentData" format=3]
 
-[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_s8d0m"]
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_s8d0m"]
 [ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_thcna"]
 [ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_dm1gf"]
 [ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_2lapd"]
@@ -9,15 +9,11 @@
 atlas = ExtResource("2_thcna")
 region = Rect2(144, 160, 16, 16)
 
-[sub_resource type="Resource" id="Resource_qt7tr"]
-script = ExtResource("3_dm1gf")
-stat = &"magic"
-flat = 2.0
-
 [resource]
 script = ExtResource("4_2lapd")
+slot = 9
 weapon_type = &"wand"
-modifiers = Array[ExtResource("3_dm1gf")]([SubResource("Resource_qt7tr")])
+shot_damage = 1
 affix_pool = ExtResource("1_s8d0m")
 id = &"oak_wand"
 display_name = "Oak Wand"

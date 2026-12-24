@@ -10,4 +10,5 @@ speed = 120.0
 damage = 2
 lifetime = 0.5
 pierce = 1
+look = &"leaf"
 windup = 0.0

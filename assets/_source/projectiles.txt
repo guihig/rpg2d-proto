@@ -1,0 +1,136 @@
+# The bullets, pointing right, for tools/content/art_projectiles.gd. One map per look of
+# ProjectileLooks: '= <look>', then the drawing ('.' = clear, letters from palette.gpl).
+# The middle of the map is the middle of the bullet; the tool turns it 32 ways and adds
+# the outline (dark for the hero's, red for enemies'). Spells have a second frame after
+# '-', things don't move. '+ <look> from=<look> swap=ab,cd' recolors another one.
+
+= arrow
+ww.........4..
+.wejjjjjjjj555
+ww.........4..
+
+= barbed_arrow
+BB........4...
+.BBllllll4455w
+BB........4...
+
+= ember_arrow
+qq........q...
+.zqmmmmmqqzzYw
+qq........q...
+
+= knife
+....y.44455..
+nnmmY5555555w
+....y.444....
+
+= stone
+..344..
+.34455.
+3344554
+2334444
+.22333.
+
+= seed
+...990..
+.8899900
+78889990
+.778889.
+
+= thorn
+gG......
+.gGGhhHHw
+gG......
+
+= bone
+aa.......
+aAAAAAwww
+aa.......
+
+= arcane
+........BBB..
+..b...BBcccB.
+b..bBBBccwwcB
+..b...BBcccB.
+........BBB..
+-
+.......BBB...
+.b...BBcccB..
+...bBBcccwwcB
+.b...BBcccB..
+.......BBB...
+
+= ember
+.....r..RRR..
+..r.RRRqqqqR.
+.R.RqqqzzwwzR
+r..RRRqqzzqR.
+....r...RRR..
+-
+..r.....RRR..
+....RRRqqzqR.
+r.RRqqzzwwwzR
+..R.RRRqqqqR.
+.....r..RRR..
+
+= spirit
+.t......TTT..
+..TT..TTuuuT.
+....TTuuuwwuT
+..TT..TTuuuT.
+.t......TTT..
+-
+........TTT..
+.TT...TTuuuT.
+t..TTTuuuwwuT
+.TT...TTuuuT.
+........TTT..
+
+= star
+.......Y....
+.......z....
+..y..YzwzY..
+y..yYzwwwwzY
+..y..YzwzY..
+.......z....
+.......Y....
+-
+............
+......Y.Y...
+.y...YzwzY..
+...yYzwwwz..
+.y...YzwzY..
+......Y.Y...
+............
+
+= leaf
+......GGG...
+.g..GGhhHG..
+g.gGhhHHHHHG
+.g..GGGhhG..
+......GGG...
+-
+......GGG...
+g...GGhhG...
+.ggGhHHHHHHG
+g...GGhhHG..
+......GGG...
+
+= gloom
+....PPPP.
+.p.PvvvvP
+p.PvvwwvP
+.pPvvwwvP
+p.PvvvvvP
+.p.PPPPP.
+-
+...PPPP..
+p.PvvvvP.
+.pPvvwwvP
+p.PvwwvvP
+.pPvvvvP.
+...PPPP..
+
++ moon from=star swap=yp,Yv,zE
++ frost from=arcane swap=bb,Bc,cu
++ venom from=gloom swap=pg,PG,vh

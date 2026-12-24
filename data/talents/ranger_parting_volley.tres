@@ -12,6 +12,7 @@ speed = 250.0
 damage = 2
 power = 0.6
 lifetime = 0.55
+look = &"arrow"
 windup = 0.0
 
 [resource]

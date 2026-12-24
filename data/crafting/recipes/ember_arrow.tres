@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_301bg"]
+[ext_resource type="Resource" path="res://data/items/iron_ore.tres" id="2_ss883"]
+[ext_resource type="Resource" path="res://data/items/emberroot.tres" id="3_a6efs"]
+[ext_resource type="Resource" path="res://data/items/shade_essence.tres" id="4_55m2c"]
+[ext_resource type="Resource" path="res://data/items/ember_arrow.tres" id="5_glwpy"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_kpd2i"]
+
+[sub_resource type="Resource" id="Resource_gpejt"]
+script = ExtResource("1_301bg")
+item = ExtResource("2_ss883")
+count = 2
+
+[sub_resource type="Resource" id="Resource_qfhbw"]
+script = ExtResource("1_301bg")
+item = ExtResource("3_a6efs")
+
+[sub_resource type="Resource" id="Resource_o4hfl"]
+script = ExtResource("1_301bg")
+item = ExtResource("4_55m2c")
+
+[resource]
+script = ExtResource("6_kpd2i")
+id = &"ember_arrow"
+output = ExtResource("5_glwpy")
+output_count = 40
+ingredients = Array[ExtResource("1_301bg")]([SubResource("Resource_gpejt"), SubResource("Resource_qfhbw"), SubResource("Resource_o4hfl")])
+gold_cost = 8
+skill_level = 4
+xp = 24

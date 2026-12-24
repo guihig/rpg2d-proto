@@ -10,8 +10,9 @@ extends Resource
 @export var recipes: Array[RecipeData] = []
 
 
-## Recipes the class can use first (gear it can equip, then everything that
-## isn't gear), then other classes' gear; each group by skill level.
+## Recipes the class can use first (its main weapons, its bows or wands and the arrows
+## for them, armor, then everything that isn't gear), then other classes' gear; each
+## group by skill level.
 func sorted_for(class_data: ClassData) -> Array[RecipeData]:
 	var result: Array[RecipeData] = recipes.duplicate()
 	result.sort_custom(
@@ -27,11 +28,16 @@ func sorted_for(class_data: ClassData) -> Array[RecipeData]:
 	return result
 
 
-## 0 your weapons, 1 armor (anyone wears it), 2 other items, 3 others' weapons.
+## 0 your weapons, 1 what you shoot with, 2 armor (anyone wears it), 3 other items,
+## 4 others' weapons and arrows.
 static func _group(recipe: RecipeData, class_data: ClassData) -> int:
 	var gear: EquipmentData = recipe.output as EquipmentData
+	if recipe.output is AmmoData:
+		return 1 if class_data == null or &"bow" in class_data.allowed_weapon_types else 4
 	if gear == null:
-		return 2
+		return 3
 	if gear.is_armor():
-		return 1
-	return 0 if class_data == null or class_data.can_use(gear) else 3
+		return 2
+	if class_data != null and not class_data.can_use(gear):
+		return 4
+	return 1 if gear.slot == EquipmentData.Slot.RANGED else 0

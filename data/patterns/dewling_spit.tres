@@ -6,4 +6,5 @@
 script = ExtResource("1_eseps")
 speed = 70.0
 damage = 2
+look = &"frost"
 windup = 0.5

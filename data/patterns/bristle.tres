@@ -10,4 +10,5 @@ speed = 120.0
 damage = 2
 power = 0.6
 lifetime = 0.45
+look = &"thorn"
 windup = 0.0

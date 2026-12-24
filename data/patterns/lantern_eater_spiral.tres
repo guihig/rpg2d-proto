@@ -11,4 +11,5 @@ damage = 4
 waves = 12
 wave_delay = 0.1
 rotation_per_wave_degrees = 17.0
+look = &"star"
 windup = 0.45

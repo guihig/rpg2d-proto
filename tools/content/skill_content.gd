@@ -199,6 +199,7 @@ func _warrior(k: Dictionary) -> Array:
 			"color": Color("c9a37a"),
 			"pattern":
 			{
+				"look": &"stone",
 				"count": 12,
 				"spread_degrees": 360.0,
 				"speed": 140.0,
@@ -230,7 +231,8 @@ func _ranger(k: Dictionary) -> Array:
 			"cooldown": 3.0,
 			"mana_cost": 2,
 			"color": Color("d8f08a"),
-			"pattern": {"speed": 330.0, "damage": 4, "lifetime": 0.6, "pierce": 5},
+			"pattern":
+			{"look": &"arrow", "speed": 330.0, "damage": 4, "lifetime": 0.6, "pierce": 5},
 		},
 		{
 			"id": &"vault",
@@ -252,6 +254,7 @@ func _ranger(k: Dictionary) -> Array:
 			"color": Color("ffd23f"),
 			"pattern":
 			{
+				"look": &"arrow",
 				"count": 7,
 				"spread_degrees": 60.0,
 				"speed": 260.0,
@@ -275,7 +278,8 @@ func _mage(k: Dictionary) -> Array:
 			"cooldown": 2.5,
 			"mana_cost": 4,
 			"color": Color("ff8f5a"),
-			"pattern": {"speed": 150.0, "damage": 6, "lifetime": 1.0, "pierce": 2},
+			"pattern":
+			{"look": &"ember", "speed": 150.0, "damage": 6, "lifetime": 1.0, "pierce": 2},
 		},
 		{
 			"id": &"blink",
@@ -298,6 +302,7 @@ func _mage(k: Dictionary) -> Array:
 			"color": Color("8fb8ff"),
 			"pattern":
 			{
+				"look": &"arcane",
 				"count": 10,
 				"spread_degrees": 360.0,
 				"speed": 110.0,
@@ -322,6 +327,7 @@ func _rogue(k: Dictionary) -> Array:
 			"color": Color("dfe6ff"),
 			"pattern":
 			{
+				"look": &"knife",
 				"count": 8,
 				"spread_degrees": 360.0,
 				"speed": 210.0,
@@ -366,6 +372,7 @@ func _summoner(k: Dictionary) -> Array:
 			"color": Color("c3a6ff"),
 			"pattern":
 			{
+				"look": &"spirit",
 				"count": 3,
 				"spread_degrees": 24.0,
 				"speed": 190.0,
@@ -410,6 +417,7 @@ func _druid(k: Dictionary) -> Array:
 			"color": Color("9be564"),
 			"pattern":
 			{
+				"look": &"leaf",
 				"count": 14,
 				"spread_degrees": 360.0,
 				"speed": 90.0,

@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_0olat"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_k1qoc"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_8b4ao"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_paib5"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0jtrd"]
+atlas = ExtResource("2_k1qoc")
+region = Rect2(32, 1360, 16, 16)
+
+[sub_resource type="Resource" id="Resource_lwkq3"]
+script = ExtResource("3_8b4ao")
+stat = &"crit_chance"
+flat = 0.03
+
+[resource]
+script = ExtResource("4_paib5")
+slot = 9
+weapon_type = &"bow"
+modifiers = Array[ExtResource("3_8b4ao")]([SubResource("Resource_lwkq3")])
+shot_damage = 3
+affix_pool = ExtResource("1_0olat")
+id = &"nightheron_bow"
+display_name = "Nightheron Bow"
+icon = SubResource("AtlasTexture_0jtrd")
+rarity = 2
+value = 60
+description = "Quiet as a bird over black water."

@@ -23,12 +23,28 @@ by using them and grow a character that feels distinctly yours.
 Hub (shop, craft, quests, stash) → choose a dungeon → fight, loot and level skills → boss → return (or die: lose the run's unbanked loot, or the character in Hardcore) → craft and upgrade → repeat.
 
 ## Classes (6)
-- **Warrior**: melee, a charged spin, high defense. Uses swords, axes, hammers, daggers and shields.
-- **Ranger**: ranged, a charged piercing volley, mobility. Uses spears and daggers.
-- **Mage**: projectile spells, a charged nova, the most magic. Uses wands and staffs.
-- **Rogue**: very fast melee stabs, high crit. Charged **Shadowstep**: dash through enemies, untouchable, hitting all of them. Uses daggers.
-- **Summoner**: weak bolts. Charged **Bind Spirit** (mana): spirits orbit you and shoot nearby enemies for 15 s (2 at a time). Uses rods and wands.
-- **Druid**: sturdy caster with short thorn spreads. Charged **Bloom** (mana): heal yourself and burst a ring of thorns. Uses totems and staffs.
+- **Warrior**: melee, a charged spin, high defense. Uses swords, axes, hammers, daggers and shields; shoots a bow or crossbow on the side.
+- **Ranger**: ranged, a charged piercing volley, mobility. Lives by the bow or crossbow; a spear or dagger for when the arrows run out.
+- **Mage**: projectile spells, a charged nova, the most magic. Uses a staff and a wand.
+- **Rogue**: very fast melee stabs, high crit. Charged **Shadowstep**: dash through enemies, untouchable, hitting all of them. Uses daggers, and a bow or crossbow.
+- **Summoner**: weak bolts. Charged **Bind Spirit** (mana): spirits orbit you and shoot nearby enemies for 15 s (2 at a time). Uses a rod and a wand.
+- **Druid**: sturdy caster with short thorn spreads. Charged **Bloom** (mana): heal yourself and burst a ring of thorns. Uses a totem or staff and a wand.
+
+**Ranged weapons** have their own slot. C (middle mouse, right stick click) shoots for everyone;
+the ranger and the casters also shoot with the normal attack. Bows are quick, crossbows slow and
+heavy (x1.5, pierce 1). Both use **arrows**, bought or made at the forge; wands need none.
+| Arrow | Damage | From |
+|---|---|---|
+| Plain | +0 | shops, 25 for 3 gold; forge, 30 from an iron ore |
+| Barbed | +1 | shops, 25 for 12 gold; forge (Smithing 2) |
+| Ember | +2, pierces 1 | forge only (Smithing 4), 40 at a time |
+
+A shot costs an arrow, the volley two, skills none. The best arrows go first unless you pick a
+stack in the bag. With none left the ranger fights with the spear in hand; the others lose only C.
+
+**Things and magic:** arrows, stones and knives fly straight and fast, shove, meet all of the
+target's defense and stick where they land. Magic glows, bends toward its target (the heroes'
+basic bolts and spirits), meets half of the defense and bursts. Enemy bullets of both kinds have a red rim.
 
 Each class has a basic attack, a charged attack, 3 active skills, 1 Echo slot and a start on the talent wheel.
 
