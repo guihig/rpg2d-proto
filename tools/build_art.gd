@@ -40,7 +40,7 @@ const ART_DIR: String = "res://assets/_source/art/"
 const OUT_PATH: String = "res://assets/tilesets/world_atlas.png"
 const HEROES_PATH: String = "res://assets/sprites/characters.png"
 const TILE: int = 16
-const SHEET: Vector2i = Vector2i(16, 124)
+const SHEET: Vector2i = Vector2i(16, 128)
 const BAYER: Array[int] = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5]
 const SHADOW: Color = Color(0.08, 0.04, 0.12)
 

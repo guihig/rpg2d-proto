@@ -201,6 +201,8 @@ Slots kept the roles of the old placeholder atlas, so maps and scenes didn't mov
 | rows 113–119 | their props, nests and floor hazards (`art/cistern.txt`, `art/tombs.txt`) |
 | rows 120–121 | mining (`assets/_source/art/mining.txt`): veins, rich veins and their spent looks, ore, gem, bar and pickaxe icons |
 | rows 122–123 | icons of the forged armor (`GearLooksForge`); the rest is free |
+| row 124 | leather (`assets/_source/art/leather.txt`): nine hides, five knives, the quiver, the workbench |
+| rows 125–127 | icons of the leather armor (`GearLooksHide`, `heroes/gear_hide.txt`); the rest is free |
 
 **HUD** (`assets/ui/hud.png`, 256×128): carved wood and brass, painted by
 `tools/content/art_hud.gd` as part of build_art; `HudSheet` (`src/ui/hud/hud_sheet.gd`) holds

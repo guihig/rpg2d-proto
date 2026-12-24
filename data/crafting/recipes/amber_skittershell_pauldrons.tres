@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_qmgx1"]
+[ext_resource type="Resource" path="res://data/items/sunfast_hide.tres" id="2_bqmx6"]
+[ext_resource type="Resource" path="res://data/items/skitter_shell.tres" id="3_as3na"]
+[ext_resource type="Resource" path="res://data/items/red_gold_bar.tres" id="4_ubdwq"]
+[ext_resource type="Resource" path="res://data/items/skittershell_pauldrons.tres" id="5_4tyx0"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_5wl8m"]
+
+[sub_resource type="Resource" id="Resource_i07ki"]
+script = ExtResource("1_qmgx1")
+item = ExtResource("2_bqmx6")
+
+[sub_resource type="Resource" id="Resource_evd4c"]
+script = ExtResource("1_qmgx1")
+item = ExtResource("3_as3na")
+count = 4
+
+[sub_resource type="Resource" id="Resource_h3ipj"]
+script = ExtResource("1_qmgx1")
+item = ExtResource("4_ubdwq")
+
+[resource]
+script = ExtResource("6_5wl8m")
+id = &"amber_skittershell_pauldrons"
+output = ExtResource("5_4tyx0")
+ingredients = Array[ExtResource("1_qmgx1")]([SubResource("Resource_i07ki"), SubResource("Resource_evd4c"), SubResource("Resource_h3ipj")])
+gold_cost = 450
+skill = &"leatherworking"
+skill_level = 12
+xp = 560

@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_01ar2"]
+[ext_resource type="Resource" path="res://data/items/palmcat_pelt.tres" id="2_xcjgu"]
+[ext_resource type="Resource" path="res://data/items/raw_amber.tres" id="3_pmw7f"]
+[ext_resource type="Resource" path="res://data/items/palmcat_mantle.tres" id="4_pa87n"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="5_k476t"]
+
+[sub_resource type="Resource" id="Resource_kyguw"]
+script = ExtResource("1_01ar2")
+item = ExtResource("2_xcjgu")
+count = 4
+
+[sub_resource type="Resource" id="Resource_d61n2"]
+script = ExtResource("1_01ar2")
+item = ExtResource("3_pmw7f")
+count = 2
+
+[resource]
+script = ExtResource("5_k476t")
+id = &"amber_palmcat_mantle"
+output = ExtResource("4_pa87n")
+ingredients = Array[ExtResource("1_01ar2")]([SubResource("Resource_kyguw"), SubResource("Resource_d61n2")])
+gold_cost = 140
+skill = &"leatherworking"
+skill_level = 10
+xp = 260

@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_26xta"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_2wp2x"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_8j43m"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_bt1tn"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cmo6y"]
+atlas = ExtResource("2_2wp2x")
+region = Rect2(240, 2000, 16, 16)
+
+[sub_resource type="Resource" id="Resource_sus2a"]
+script = ExtResource("3_8j43m")
+stat = &"attack"
+flat = 2.0
+
+[sub_resource type="Resource" id="Resource_sclqq"]
+script = ExtResource("3_8j43m")
+stat = &"crit_chance"
+flat = 0.05
+
+[resource]
+script = ExtResource("4_bt1tn")
+slot = 6
+modifiers = Array[ExtResource("3_8j43m")]([SubResource("Resource_sus2a"), SubResource("Resource_sclqq")])
+affix_pool = ExtResource("1_26xta")
+look = &"ashscale_cloak"
+id = &"ashscale_cloak"
+display_name = "Ashscale Cloak"
+icon = SubResource("AtlasTexture_cmo6y")
+rarity = 3
+value = 150
+description = "Sparks jump off it when you run."

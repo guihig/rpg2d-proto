@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="GatherData" format=3]
+
+[ext_resource type="Resource" path="res://data/items/sunfast_hide.tres" id="1_mbd24"]
+[ext_resource type="Resource" path="res://data/items/skitter_shell.tres" id="2_1ot71"]
+[ext_resource type="Script" path="res://src/items/gathering/gather_data.gd" id="3_y65sn"]
+
+[resource]
+script = ExtResource("3_y65sn")
+id = &"body_dune_skitter"
+display_name = "Dune Skitter"
+verb = "Skin"
+item = ExtResource("2_1ot71")
+skill = &"skinning"
+skill_level = 12
+xp = 60
+respawn_time = 60.0
+work_time = 1.0
+tool = &"knife"
+gem = ExtResource("1_mbd24")
+gem_chance = 0.05

@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="GatherData" format=3]
+
+[ext_resource type="Resource" path="res://data/items/sunfast_hide.tres" id="1_3firs"]
+[ext_resource type="Script" path="res://src/items/gathering/gather_data.gd" id="2_oi7v6"]
+
+[resource]
+script = ExtResource("2_oi7v6")
+id = &"body_brassback"
+display_name = "Old Brassback"
+verb = "Skin"
+item = ExtResource("1_3firs")
+max_yield = 1
+skill = &"skinning"
+skill_level = 10
+xp = 220
+respawn_time = 600.0
+work_time = 2.0
+tool = &"knife"

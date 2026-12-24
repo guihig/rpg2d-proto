@@ -15,6 +15,7 @@ const TOWN: GDScript = preload("res://tools/content/port_painter.gd")
 const SHOP: String = "res://data/shops/amber_merchant.tres"
 const FORGE: String = "res://data/crafting/amber_forge.tres"
 const CAULDRON: String = "res://data/crafting/amber_cauldron.tres"
+const WORKBENCH: String = "res://data/crafting/amber_workbench.tres"
 const GROUND: String = "Sand"
 const GROUND_ROW: int = 86
 const PLATEAU: int = 89
@@ -661,6 +662,26 @@ const NPCS: Array[Dictionary] = [
 		"display": "Cauldron",
 		"texture": Rect2(160, 480, 16, 16),
 		"prompt": "Brew",
+		"still": true,
+	},
+	{
+		"name": "Tanner",
+		"pos": Vector2(504, 224),
+		"display": "Zarifa Softhand",
+		"row": 45,
+		"flip": true,
+		"lines":
+		[
+			"Palmcat for the quick, skitter shell for the ones who want to be old.",
+			"A clean cut is half the work. The other half is keeping the sand out.",
+		],
+	},
+	{
+		"name": "Workbench",
+		"pos": Vector2(488, 224),
+		"display": "Workbench",
+		"texture": Rect2(240, 1984, 16, 16),
+		"prompt": "Craft",
 		"still": true,
 	},
 	{

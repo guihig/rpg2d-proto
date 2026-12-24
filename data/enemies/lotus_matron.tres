@@ -1,5 +1,6 @@
 [gd_resource type="Resource" script_class="BossData" format=3]
 
+[ext_resource type="Resource" path="res://data/gathering/body_lotus_matron.tres" id="1_0o1hf"]
 [ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="1_p2qn7"]
 [ext_resource type="Resource" path="res://data/spells/lotus_matron_ring.tres" id="2_861rn"]
 [ext_resource type="Resource" path="res://data/patterns/matron_petals.tres" id="2_errqw"]
@@ -54,5 +55,6 @@ level = 11
 loot_table = ExtResource("3_wip2d")
 gold_min = 60
 gold_max = 110
+carcass = ExtResource("1_0o1hf")
 aggro_range = 400.0
 leash_range = 9999.0

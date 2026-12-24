@@ -17,6 +17,7 @@ const STONE_COLOR: Color = Color(0.45, 1.0, 0.9)
 const REST_COLOR: Color = Color("ffb347")
 const HERB_COLOR: Color = Color("b8e07a")
 const VEIN_COLOR: Color = Color("f0a860")
+const BODY_COLOR: Color = Color("e0a878")
 
 ## The world's top-left cell (where the picture starts).
 var map_origin: Vector2i = Vector2i.ZERO
@@ -59,6 +60,7 @@ func _draw_map() -> void:
 	_draw_picture(center)
 	_dots(&"gather_nodes", center, HERB_COLOR, 1.0, _is_herb)
 	_dots(&"gather_nodes", center, VEIN_COLOR, 1.0, _is_vein)
+	_dots(&"gather_nodes", center, BODY_COLOR, 1.0, _is_body)
 	_dots(&"rest_spots", center, REST_COLOR, 1.5, Callable())
 	_dots(&"waystones", center, STONE_COLOR, 1.5, _discovered)
 	_dots(Enemy.GROUP, center, ENEMY_COLOR, 1.0, _alive)
@@ -100,11 +102,15 @@ func _dots(group: StringName, center: Vector2, color: Color, half: float, keep: 
 
 
 func _is_herb(node: Node2D) -> bool:
-	return _can_pick(node) and (node as GatherNode).data.skill != &"mining"
+	return _can_pick(node) and (node as GatherNode).data.skill == &"gathering"
 
 
 func _is_vein(node: Node2D) -> bool:
 	return _can_pick(node) and (node as GatherNode).data.skill == &"mining"
+
+
+func _is_body(node: Node2D) -> bool:
+	return _can_pick(node) and (node as GatherNode).data.skill == &"skinning"
 
 
 func _can_pick(node: Node2D) -> bool:

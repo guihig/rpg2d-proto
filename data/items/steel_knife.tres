@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="ToolData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="1_qjvyb"]
+[ext_resource type="Script" path="res://src/items/tools/tool_data.gd" id="2_b0bun"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3hdi8"]
+atlas = ExtResource("1_qjvyb")
+region = Rect2(176, 1984, 16, 16)
+
+[resource]
+script = ExtResource("2_b0bun")
+kind = &"knife"
+speed = 1.35
+bonus_yield = 0.1
+luck = 2.0
+id = &"steel_knife"
+display_name = "Steel Knife"
+icon = SubResource("AtlasTexture_3hdi8")
+rarity = 2
+value = 60
+description = "Hold still. Oh. You are."

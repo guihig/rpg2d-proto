@@ -552,7 +552,6 @@ const RECIPES: Array[Array] = [
 	[&"sandglass_wand", 7, 150, 260, {&"raw_amber": 5, &"sunspine": 3}],
 	[&"caravaneer_helm", 7, 120, 220, AMBER_R],
 	[&"caravaneer_brigandine", 8, 220, 320, {&"raw_amber": 8, &"iron_bar": 6}],
-	[&"palmweave_robe", 8, 220, 320, {&"raw_amber": 6, &"palmheart": 6, &"spider_silk": 8}],
 	[&"sunshard", 10, 500, 600, AMBER_E],
 	[&"noonsplitter", 10, 500, 600, AMBER_E],
 	[&"mirage_edge", 10, 500, 600, AMBER_E],
@@ -561,7 +560,6 @@ const RECIPES: Array[Array] = [
 	[&"hourglass_rod", 10, 500, 600, AMBER_E],
 	[&"amber_idol", 10, 500, 600, AMBER_E],
 	[&"sunplate_cuirass", 11, 700, 700, {&"red_gold_bar": 6, &"rustroot": 6, &"iron_bar": 6}],
-	[&"noonsilk_robe", 11, 700, 700, {&"raw_amber": 12, &"rustroot": 6, &"spider_silk": 20}],
 ]
 
 

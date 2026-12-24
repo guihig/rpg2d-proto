@@ -14,6 +14,8 @@ var slots: Array[ItemStack] = []
 ## doesn't). It grows, so it always has room; counting, removing and clearing
 ## include it. Null = materials take slots like everything else.
 var pouch: Inventory
+## With a quiver on the belt (ToolBelt) arrows go in the pouch too.
+var quiver_worn: bool = false
 ## Adds slots instead of turning things away (pouches).
 var grows: bool = false
 
@@ -81,7 +83,16 @@ func add_stack(stack: ItemStack) -> int:
 
 
 func goes_in_pouch(item: ItemData) -> bool:
-	return pouch != null and item.is_material()
+	return pouch != null and (item.is_material() or (quiver_worn and item is AmmoData))
+
+
+## Every stack carried, the pouch's too.
+func all_stacks() -> Array[ItemStack]:
+	var out: Array[ItemStack] = []
+	for stack: ItemStack in slots + (pouch.slots if pouch != null else [] as Array[ItemStack]):
+		if stack != null:
+			out.append(stack)
+	return out
 
 
 ## Moves the materials in the slots, and those among `others`, to the pouch.

@@ -18,6 +18,7 @@ const TOWN: GDScript = preload("res://tools/content/haven_painter.gd")
 const SHOP: String = "res://data/shops/haven_merchant.tres"
 const FORGE: String = "res://data/crafting/haven_forge.tres"
 const CAULDRON: String = "res://data/crafting/haven_cauldron.tres"
+const WORKBENCH: String = "res://data/crafting/haven_workbench.tres"
 ## The ground everywhere: its layer's name and atlas row (regions lay their own
 ## "grass_row" over it), the hills' top row and the bare earth tiles under it all.
 const GROUND: String = "Grass"
@@ -641,27 +642,19 @@ const CAMPS: Array[Dictionary] = [
 		"members": [&"cave_spider", &"cave_spider", &"cave_spider"],
 		"level": 3
 	},
-	{"cell": Vector2i(26, -34), "members": [&"barkling", &"barkling"], "level": 3},
+	{"cell": Vector2i(26, -34), "members": [&"duskfang", &"duskfang"], "level": 3},
 	{
 		"cell": Vector2i(-10, -46),
 		"members": [&"barkling", &"cave_spider", &"cave_spider"],
 		"level": 4
 	},
-	{
-		"cell": Vector2i(-26, -56),
-		"members": [&"cave_spider", &"cave_spider", &"cave_spider"],
-		"level": 4
-	},
+	{"cell": Vector2i(-26, -56), "members": [&"duskfang", &"duskfang", &"duskfang"], "level": 4},
 	{"cell": Vector2i(4, -64), "members": [&"barkling", &"barkling", &"barkling"], "level": 4},
 	{"cell": Vector2i(26, -46), "members": [&"wisp", &"wisp"], "level": 4},
 	{"cell": Vector2i(46, -68), "members": [&"wisp", &"wisp", &"barkling"], "level": 5},
 	{"cell": Vector2i(-6, -84), "members": [&"hollow_shade", &"wisp"], "level": 5},
 	{"cell": Vector2i(20, -80), "members": [&"barkling", &"barkling"], "level": 5},
-	{
-		"cell": Vector2i(48, -88),
-		"members": [&"cave_spider", &"cave_spider", &"barkling"],
-		"level": 5
-	},
+	{"cell": Vector2i(48, -88), "members": [&"duskfang", &"duskfang", &"duskfang"], "level": 5},
 	# Mirefen (5–7).
 	{"cell": Vector2i(70, 30), "members": [&"bog_lurker", &"bog_lurker"], "level": 5},
 	{"cell": Vector2i(76, 4), "members": [&"wisp", &"wisp", &"bog_lurker"], "level": 5},
@@ -691,24 +684,16 @@ const CAMPS: Array[Dictionary] = [
 	},
 	# Ashen Ridge (7–9).
 	{"cell": Vector2i(104, -32), "members": [&"cinder_imp", &"cinder_imp"], "level": 7},
-	{
-		"cell": Vector2i(122, -36),
-		"members": [&"cinder_imp", &"cinder_imp", &"cinder_imp"],
-		"level": 7
-	},
+	{"cell": Vector2i(122, -36), "members": [&"ashscale", &"ashscale", &"cinder_imp"], "level": 7},
 	{"cell": Vector2i(96, -50), "members": [&"stone_sentinel"], "level": 7},
 	{"cell": Vector2i(126, -56), "members": [&"cinder_imp", &"stone_sentinel"], "level": 8},
 	{"cell": Vector2i(142, -48), "members": [&"cinder_imp", &"cinder_imp", &"wisp"], "level": 8},
-	{"cell": Vector2i(84, -66), "members": [&"stone_sentinel", &"cinder_imp"], "level": 8},
-	{
-		"cell": Vector2i(106, -70),
-		"members": [&"cinder_imp", &"cinder_imp", &"cinder_imp"],
-		"level": 8
-	},
+	{"cell": Vector2i(84, -66), "members": [&"ashscale", &"ashscale"], "level": 8},
+	{"cell": Vector2i(106, -70), "members": [&"ashscale", &"ashscale", &"cinder_imp"], "level": 8},
 	{"cell": Vector2i(146, -72), "members": [&"stone_sentinel", &"stone_sentinel"], "level": 9},
 	{
 		"cell": Vector2i(132, -88),
-		"members": [&"cinder_imp", &"cinder_imp", &"stone_sentinel"],
+		"members": [&"ashscale", &"cinder_imp", &"stone_sentinel"],
 		"level": 9
 	},
 	{
@@ -758,7 +743,7 @@ const CAMPS: Array[Dictionary] = [
 	{
 		"cell": Vector2i(1, -53),
 		"route": [Vector2i(1, -53), Vector2i(-15, -60), Vector2i(-16, -63)],
-		"members": [&"cave_spider", &"cave_spider", &"cave_spider"],
+		"members": [&"duskfang", &"duskfang"],
 		"level": 4
 	},
 	{
@@ -827,6 +812,8 @@ const ENEMY_SCENES: Dictionary[StringName, String] = {
 	&"marsh_shade": "res://src/entities/enemies/marsh_shade.tscn",
 	&"cinder_imp": "res://src/entities/enemies/cinder_imp.tscn",
 	&"stone_sentinel": "res://src/entities/enemies/stone_sentinel.tscn",
+	&"duskfang": "res://src/entities/enemies/duskfang.tscn",
+	&"ashscale": "res://src/entities/enemies/ashscale.tscn",
 }
 
 ## Spawn markers (cells; placed at the cell's center).
@@ -896,6 +883,26 @@ const NPCS: Array[Dictionary] = [
 		"display": "Cauldron",
 		"texture": Rect2(160, 480, 16, 16),
 		"prompt": "Brew",
+		"still": true,
+	},
+	{
+		"name": "Tanner",
+		"pos": Vector2(376, 152),
+		"display": "Ansel the Tanner",
+		"row": 44,
+		"flip": true,
+		"lines":
+		[
+			"Metal stops the blow. Leather was never there when it landed.",
+			"Any beast you put down, skin it. My workbench does the rest.",
+		],
+	},
+	{
+		"name": "Workbench",
+		"pos": Vector2(360, 152),
+		"display": "Workbench",
+		"texture": Rect2(240, 1984, 16, 16),
+		"prompt": "Craft",
 		"still": true,
 	},
 	{

@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Resource" path="res://data/gathering/body_ashscale.tres" id="1_87n4o"]
+[ext_resource type="Resource" path="res://data/loot_tables/ashscale.tres" id="1_nfsax"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_87n4o"]
+[ext_resource type="Script" path="res://src/entities/enemies/enemy_data.gd" id="3_sgf61"]
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="4_srdps"]
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="5_ok7yt"]
+
+[sub_resource type="Resource" id="Resource_gpjmm"]
+script = ExtResource("5_ok7yt")
+max_hp = 236
+attack = 7
+defense = 5
+move_speed = 42.0
+crit_chance = 0.0
+
+[resource]
+script = ExtResource("3_sgf61")
+id = &"ashscale"
+display_name = "Ashscale"
+stats = SubResource("Resource_gpjmm")
+xp = 26
+skill_xp_scale = 0.17
+level = 8
+loot_table = ExtResource("1_nfsax")
+gold_min = 4
+gold_max = 9
+gold_chance = 0.4
+carcass = ExtResource("1_87n4o")
+aggro_range = 95.0
+leash_range = 220.0
+attack_range = 68.0
+attack_cooldown = 1.7
+steady = true

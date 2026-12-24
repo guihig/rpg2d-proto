@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_ceg88"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_vw5tj"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_jed8u"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_7ui8f"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lsgs8"]
+atlas = ExtResource("2_vw5tj")
+region = Rect2(192, 2000, 16, 16)
+
+[sub_resource type="Resource" id="Resource_dkrwg"]
+script = ExtResource("3_jed8u")
+stat = &"attack"
+flat = 2.0
+
+[sub_resource type="Resource" id="Resource_11n6t"]
+script = ExtResource("3_jed8u")
+stat = &"defense"
+flat = 1.0
+
+[sub_resource type="Resource" id="Resource_3t3ie"]
+script = ExtResource("3_jed8u")
+stat = &"crit_chance"
+flat = 0.03
+
+[resource]
+script = ExtResource("4_7ui8f")
+slot = 3
+modifiers = Array[ExtResource("3_jed8u")]([SubResource("Resource_dkrwg"), SubResource("Resource_11n6t"), SubResource("Resource_3t3ie")])
+affix_pool = ExtResource("1_ceg88")
+look = &"ashscale_hood"
+id = &"ashscale_hood"
+display_name = "Ashscale Hood"
+icon = SubResource("AtlasTexture_lsgs8")
+rarity = 3
+value = 150
+description = "The crest goes up when you are angry."

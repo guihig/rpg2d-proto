@@ -1,0 +1,40 @@
+[gd_resource type="Resource" script_class="RecipeBook" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="1_nk8fm"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/leather_boots.tres" id="2_vrewi"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/leather_jerkin.tres" id="3_5itlt"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/linen_pouch.tres" id="4_8jim7"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/adept_robe.tres" id="5_l1xu8"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/travelers_satchel.tres" id="6_sxnfl"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/hide_quiver.tres" id="7_hxqji"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/delvers_pack.tres" id="8_uttbm"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/shadestitched_leathers.tres" id="9_kxmju"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/moonsilk_robe.tres" id="10_716f1"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/voidsilk_robe.tres" id="11_856j3"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/duskfang_hood.tres" id="12_dpnhu"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/duskfang_mantle.tres" id="13_1sckw"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/duskfang_jerkin.tres" id="14_2yd8u"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/duskfang_cloak.tres" id="15_61i5q"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/duskfang_leggings.tres" id="16_vhbnx"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/duskfang_boots.tres" id="17_v1q2t"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/lurkerskin_hood.tres" id="18_45imf"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/lurkerskin_mantle.tres" id="19_1aj18"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/lurkerskin_jerkin.tres" id="20_ecssc"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/lurkerskin_cloak.tres" id="21_aqqn1"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/lurkerskin_leggings.tres" id="22_x2fdd"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/lurkerskin_boots.tres" id="23_6g6ju"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/ashscale_hood.tres" id="24_cbm10"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/ashscale_mantle.tres" id="25_qvfij"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/ashscale_jerkin.tres" id="26_16ssn"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/ashscale_cloak.tres" id="27_t8oxv"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/ashscale_leggings.tres" id="28_h5mot"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/ashscale_boots.tres" id="29_q3iu1"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_book.gd" id="30_tu614"]
+
+[resource]
+script = ExtResource("30_tu614")
+id = &"haven_workbench"
+display_name = "Ansel's Workbench"
+skill = &"leatherworking"
+greeting = "Hides, silk and patience. You bring all three."
+recipes = Array[ExtResource("1_nk8fm")]([ExtResource("2_vrewi"), ExtResource("3_5itlt"), ExtResource("4_8jim7"), ExtResource("5_l1xu8"), ExtResource("6_sxnfl"), ExtResource("7_hxqji"), ExtResource("8_uttbm"), ExtResource("9_kxmju"), ExtResource("10_716f1"), ExtResource("11_856j3"), ExtResource("12_dpnhu"), ExtResource("13_1sckw"), ExtResource("14_2yd8u"), ExtResource("15_61i5q"), ExtResource("16_vhbnx"), ExtResource("17_v1q2t"), ExtResource("18_45imf"), ExtResource("19_1aj18"), ExtResource("20_ecssc"), ExtResource("21_aqqn1"), ExtResource("22_x2fdd"), ExtResource("23_6g6ju"), ExtResource("24_cbm10"), ExtResource("25_qvfij"), ExtResource("26_16ssn"), ExtResource("27_t8oxv"), ExtResource("28_h5mot"), ExtResource("29_q3iu1")])

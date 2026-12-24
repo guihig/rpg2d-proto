@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_oy1wg"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_2nmo7"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_bx0g3"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_sues6"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_20hxu"]
+atlas = ExtResource("2_2nmo7")
+region = Rect2(64, 2000, 16, 16)
+
+[sub_resource type="Resource" id="Resource_p3rno"]
+script = ExtResource("3_bx0g3")
+stat = &"defense"
+flat = 1.0
+
+[sub_resource type="Resource" id="Resource_57ly4"]
+script = ExtResource("3_bx0g3")
+stat = &"attack"
+flat = 1.0
+
+[sub_resource type="Resource" id="Resource_uct63"]
+script = ExtResource("3_bx0g3")
+stat = &"move_speed"
+percent = 0.02
+
+[resource]
+script = ExtResource("4_sues6")
+slot = 7
+modifiers = Array[ExtResource("3_bx0g3")]([SubResource("Resource_p3rno"), SubResource("Resource_57ly4"), SubResource("Resource_uct63")])
+affix_pool = ExtResource("1_oy1wg")
+look = &"duskfang_leggings"
+id = &"duskfang_leggings"
+display_name = "Duskfang Leggings"
+icon = SubResource("AtlasTexture_20hxu")
+rarity = 2
+value = 60
+description = "Made for the last hundred steps."

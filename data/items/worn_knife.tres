@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="ToolData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="1_ddso8"]
+[ext_resource type="Script" path="res://src/items/tools/tool_data.gd" id="2_xhgwd"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_54g2q"]
+atlas = ExtResource("1_ddso8")
+region = Rect2(144, 1984, 16, 16)
+
+[resource]
+script = ExtResource("2_xhgwd")
+kind = &"knife"
+id = &"worn_knife"
+display_name = "Worn Knife"
+icon = SubResource("AtlasTexture_54g2q")
+description = "Good for bread, and for this."

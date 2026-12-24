@@ -6,7 +6,8 @@ extends Node2D
 ## spent look and grows back after `data.respawn_time` seconds of game time (not
 ## saved: a reload regrows it). Night-only herbs (moonpetals) stay closed by day
 ## and glow at night. Veins in dungeons are there `once` a run: the OpenDungeon
-## listens to `harvested` and calls exhaust() for the ones already taken.
+## listens to `harvested` and calls exhaust() for the ones already taken. Dead
+## beasts are Carcass nodes.
 
 signal harvested
 
@@ -18,6 +19,14 @@ const GLOW_COLOR: Color = Color(0.6, 0.85, 1.0)
 const BAR_COLOR: Color = Color("ffcd75")
 const BAR: Rect2 = Rect2(-9, -20, 18, 3)
 const ART_AT: Vector2 = Vector2(0, -6)
+
+## What each kind of work sounds like: every blow, and the end of it.
+const BLOWS: Dictionary[StringName, StringName] = {
+	&"mining": &"mine_strike", &"skinning": &"skin_cut"
+}
+const HARVESTS: Dictionary[StringName, StringName] = {
+	&"gathering": &"gather_herb", &"mining": &"gather_ore", &"skinning": &"gather_hide"
+}
 
 @export var data: GatherData
 ## Doesn't grow back until the dungeon's next run.
@@ -79,7 +88,7 @@ func harvest(character: Character) -> int:
 		_say("%s!" % gem.display_name, GEM_COLOR)
 		EventBus.item_picked_up.emit(gem)
 		Audio.play(&"drop_rare")
-	Audio.play(&"gather_herb" if data.work_time <= 0.0 else &"gather_ore")
+	Audio.play(HARVESTS[data.skill])
 	exhaust()
 	harvested.emit()
 	return count
@@ -113,10 +122,11 @@ func set_progress(ratio: float) -> void:
 	_bar.queue_redraw()
 
 
-## One blow of the pickaxe lands (the `blow`th, from 1).
+## One blow of the pickaxe (or cut of the knife) lands, the `blow`th, from 1.
 func struck(blow: int) -> void:
-	Audio.play_at(&"mine_strike", global_position, 0.0, 0.94 + 0.06 * blow)
-	Fx.spark(get_parent(), global_position + ART_AT + Vector2(randf_range(-4, 4), 0))
+	Audio.play_at(BLOWS[data.skill], global_position, 0.0, 0.94 + 0.06 * blow)
+	if data.skill == &"mining":
+		Fx.spark(get_parent(), global_position + ART_AT + Vector2(randf_range(-4, 4), 0))
 	var tween: Tween = create_tween()
 	tween.tween_property(_sprite, "position:x", 1.0, 0.03)
 	tween.tween_property(_sprite, "position:x", -1.0, 0.05)

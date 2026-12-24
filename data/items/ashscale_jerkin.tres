@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_k7bqa"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_xfpkh"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_ml8jx"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_y02qd"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_g1rjx"]
+atlas = ExtResource("2_xfpkh")
+region = Rect2(224, 2000, 16, 16)
+
+[sub_resource type="Resource" id="Resource_bn4mu"]
+script = ExtResource("3_ml8jx")
+stat = &"attack"
+flat = 3.0
+
+[sub_resource type="Resource" id="Resource_kg8wd"]
+script = ExtResource("3_ml8jx")
+stat = &"defense"
+flat = 4.0
+
+[sub_resource type="Resource" id="Resource_orbmo"]
+script = ExtResource("3_ml8jx")
+stat = &"crit_chance"
+flat = 0.03
+
+[resource]
+script = ExtResource("4_y02qd")
+slot = 5
+modifiers = Array[ExtResource("3_ml8jx")]([SubResource("Resource_bn4mu"), SubResource("Resource_kg8wd"), SubResource("Resource_orbmo")])
+affix_pool = ExtResource("1_k7bqa")
+look = &"ashscale_jerkin"
+id = &"ashscale_jerkin"
+display_name = "Ashscale Jerkin"
+icon = SubResource("AtlasTexture_g1rjx")
+rarity = 3
+value = 150
+description = "Warm on the outside, too."

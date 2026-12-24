@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_kne3g"]
+[ext_resource type="Resource" path="res://data/items/duskfang_pelt.tres" id="2_mswhp"]
+[ext_resource type="Resource" path="res://data/items/shade_essence.tres" id="3_7luq2"]
+[ext_resource type="Resource" path="res://data/items/duskfang_leggings.tres" id="4_x4v48"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="5_me5ba"]
+
+[sub_resource type="Resource" id="Resource_23dcf"]
+script = ExtResource("1_kne3g")
+item = ExtResource("2_mswhp")
+count = 5
+
+[sub_resource type="Resource" id="Resource_e4keu"]
+script = ExtResource("1_kne3g")
+item = ExtResource("3_7luq2")
+
+[resource]
+script = ExtResource("5_me5ba")
+id = &"duskfang_leggings"
+output = ExtResource("4_x4v48")
+ingredients = Array[ExtResource("1_kne3g")]([SubResource("Resource_23dcf"), SubResource("Resource_e4keu")])
+gold_cost = 50
+skill = &"leatherworking"
+skill_level = 5
+xp = 100

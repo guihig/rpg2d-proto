@@ -1,32 +1,45 @@
 class_name CraftScreen
 extends MenuScreen
 ## Crafts from a RecipeBook: recipe list on the left, what it makes and needs on
-## the right. Enter/click: craft one · Esc: leave. A forge has tabs (TABS; G turns to
-## the next one), the last of which is the GearBench.
+## the right. Enter/click: craft one · Esc: leave. Forges and workbenches have tabs
+## (TABS; G turns to the next one), the last of which works on gear you have
+## (GearBench, PatchBench).
 
-enum Tab { WEAPONS, ARMOR, BARS, IMPROVE }
+enum Tab { WEAPONS, ARMOR, BARS, IMPROVE, BAGS, PATCH }
 
-const TABS: Dictionary[Tab, String] = {
-	Tab.WEAPONS: "Weapons",
-	Tab.ARMOR: "Armor",
-	Tab.BARS: "Bars & more",
-	Tab.IMPROVE: "Improve",
+## Tab -> [name, width of its button].
+const TABS: Dictionary[Tab, Array] = {
+	Tab.WEAPONS: ["Weapons", 43.0],
+	Tab.ARMOR: ["Armor", 34.0],
+	Tab.BARS: ["Bars & more", 56.0],
+	Tab.IMPROVE: ["Improve", 41.0],
+	Tab.BAGS: ["Bags & more", 58.0],
+	Tab.PATCH: ["Patch", 34.0],
 }
-const TAB_WIDTHS: Array[float] = [43.0, 34.0, 56.0, 41.0]
+## The tabs of each craft's station; crafts that aren't here show one list.
+const STATIONS: Dictionary[StringName, Array] = {
+	GearWork.SKILL: [Tab.WEAPONS, Tab.ARMOR, Tab.BARS, Tab.IMPROVE],
+	GearPatch.SKILL: [Tab.ARMOR, Tab.BAGS, Tab.PATCH],
+}
+const SOUNDS: Dictionary[StringName, StringName] = {
+	&"alchemy": &"craft_brew", GearPatch.SKILL: &"craft_leather"
+}
 const TABS_Y: float = 28.0
 const LIST: Rect2 = Rect2(LEFT_X, 32, PAGE_WIDTH, 160)
 const FORGE_LIST: Rect2 = Rect2(LEFT_X, 44, PAGE_WIDTH, 148)
 
 var book: RecipeBook
-## The tab a forge is on. It opens on the one you left it at.
+## The tab on show. A station opens on the one you left it at.
 var tab: Tab = Tab.WEAPONS
+## Craft -> the tab its station was left at.
+var _left_at: Dictionary[StringName, Tab] = {}
 var _recipes: Array[RecipeData] = []
 var _list: VBoxContainer
 var _skill: Label
 var _details: RichTextLabel
 var _focused: int = 0
-var _tab_buttons: Array[Button] = []
-var _bench: GearBench
+var _tab_buttons: Dictionary[Tab, Button] = {}
+var _benches: Dictionary[Tab, GearBench] = {}
 
 
 func open_book(p_book: RecipeBook) -> bool:
@@ -36,19 +49,18 @@ func open_book(p_book: RecipeBook) -> bool:
 
 func _build(parent: Control) -> void:
 	_list = scroll_list(parent, LIST)
-	_bench = GearBench.new()
-	parent.add_child(_bench)
-	_bench.setup(self, FORGE_LIST)
-	_bench.told.connect(say)
-	_bench.worked.connect(_refresh_skill)
-	var x: float = LEFT_X
+	_benches = {Tab.IMPROVE: GearBench.new(), Tab.PATCH: PatchBench.new()}
+	for bench: GearBench in _benches.values():
+		parent.add_child(bench)
+		bench.setup(self, FORGE_LIST)
+		bench.told.connect(say)
+		bench.worked.connect(_refresh_skill)
 	for i: Tab in TABS:
 		var button: Button = UiTheme.small_button(
-			parent, TABS[i], Rect2(x, TABS_Y, TAB_WIDTHS[i], 13)
+			parent, TABS[i][0], Rect2(LEFT_X, TABS_Y, TABS[i][1], 13)
 		)
 		button.pressed.connect(turn_to.bind(i))
-		_tab_buttons.append(button)
-		x += TAB_WIDTHS[i] + 2.0
+		_tab_buttons[i] = button
 	_skill = label("", Paper.BLUE)
 	_skill.position = Vector2(LEFT_X, 19)
 	parent.add_child(_skill)
@@ -57,54 +69,67 @@ func _build(parent: Control) -> void:
 
 func _on_open() -> void:
 	set_heading(0, book.display_name)
-	var forge: bool = _has_tabs()
-	for button: Button in _tab_buttons:
-		button.visible = forge
-	var area: Rect2 = FORGE_LIST if forge else LIST
+	var tabs: Array = _tabs()
+	var x: float = LEFT_X
+	for i: Tab in _tab_buttons:
+		_tab_buttons[i].visible = i in tabs
+		if i in tabs:
+			_tab_buttons[i].position.x = x
+			x += TABS[i][1] + 2.0
+	var area: Rect2 = LIST if tabs.is_empty() else FORGE_LIST
 	var scroll: ScrollContainer = _list.get_parent()
 	scroll.position = area.position
 	scroll.size = area.size
-	turn_to(tab)
+	turn_to(_left_at.get(book.skill, tabs[0] if not tabs.is_empty() else tab))
 	say(book.greeting)
 
 
-## Shows the recipes of `to`, or the bench. Stations without tabs show everything.
+## Shows the recipes of `to`, or its bench. Stations without tabs show everything.
 func turn_to(to: Tab) -> void:
 	tab = to
-	var bench: bool = _has_tabs() and tab == Tab.IMPROVE
-	for i: int in _tab_buttons.size():
+	var tabbed: bool = not _tabs().is_empty()
+	if tabbed:
+		_left_at[book.skill] = tab
+	var bench: GearBench = _benches.get(tab) if tabbed else null
+	for i: Tab in _tab_buttons:
 		var color: Color = Paper.INK if i == tab else Paper.DIM
 		for state: StringName in [&"font_color", &"font_hover_color"]:
 			_tab_buttons[i].add_theme_color_override(state, color)
-	_bench.visible = bench
-	(_list.get_parent() as Control).visible = not bench
-	_details.visible = not bench
+	for other: GearBench in _benches.values():
+		other.visible = other == bench
+	(_list.get_parent() as Control).visible = bench == null
+	_details.visible = bench == null
 	_focused = 0
 	_recipes = book.sorted_for(character().class_data)
-	if _has_tabs():
+	if tabbed:
 		_recipes = _recipes.filter(func(r: RecipeData) -> bool: return tab_of(r) == tab)
-	var next: String = "   G: next list" if _has_tabs() else ""
-	hint("Enter: %s   Esc: leave%s" % ["improve" if bench else "make one", next])
+	var verb: String = "make one"
+	if bench != null:
+		verb = "patch" if tab == Tab.PATCH else "improve"
+	hint("Enter: %s   Esc: leave%s" % [verb, "   G: next list" if tabbed else ""])
 	_fill()
-	if bench:
-		_bench.open()
+	if bench != null:
+		bench.open()
 
 
-## The tab a forge shows `recipe` on.
+## The tab a forge or workbench shows `recipe` on.
 static func tab_of(recipe: RecipeData) -> Tab:
 	var gear: EquipmentData = recipe.output as EquipmentData
 	if gear != null and gear.is_armor():
 		return Tab.ARMOR
+	if recipe.skill == GearPatch.SKILL:
+		return Tab.BAGS
 	return Tab.WEAPONS if gear != null or recipe.output is AmmoData else Tab.BARS
 
 
-func _has_tabs() -> bool:
-	return book.skill == GearWork.SKILL
+func _tabs() -> Array:
+	return STATIONS.get(book.skill, [])
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if visible and _has_tabs() and event.is_action_pressed(&"pouch"):
-		turn_to((tab + 1) % TABS.size() as Tab)
+	if visible and not _tabs().is_empty() and event.is_action_pressed(&"pouch"):
+		var tabs: Array = _tabs()
+		turn_to(tabs[(tabs.find(tab) + 1) % tabs.size()])
 		Audio.play(&"page_turn")
 		get_viewport().set_input_as_handled()
 		return
@@ -135,7 +160,7 @@ func _refresh_skill() -> void:
 		"%s %d  (%d/%d xp)"
 		% [_skill_name(book.skill), level, xp, XpCurve.skill_xp_for_level(level + 1)]
 	)
-	set_heading(1, "Gear" if _bench.visible else "Recipe", "%d gold" % c.gold)
+	set_heading(1, "Gear" if not _details.visible else "Recipe", "%d gold" % c.gold)
 
 
 func _refresh() -> void:
@@ -220,7 +245,6 @@ func _craft(index: int) -> void:
 			if masterwork:
 				text = "Masterwork! " + text
 			say(text, Paper.ACCENT if masterwork else Paper.GOOD)
-			var brews: bool = recipe.skill == &"alchemy"
-			Audio.play(&"craft_brew" if brews else &"craft_smith")
+			Audio.play(SOUNDS.get(recipe.skill, &"craft_smith"))
 			EventBus.item_crafted.emit(stack.item.id)
 	_refresh()

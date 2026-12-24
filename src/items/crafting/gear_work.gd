@@ -64,7 +64,10 @@ static func is_gear(stack: ItemStack) -> bool:
 
 ## Whether a step would change anything: plain pieces have no numbers to raise.
 static func can_grow(stack: ItemStack) -> bool:
-	return is_gear(stack) and (stack.shot_damage() > 0 or not stack.modifiers(&"").is_empty())
+	if not is_gear(stack):
+		return false
+	var gear: EquipmentData = stack.item as EquipmentData
+	return gear.shot_damage > 0 or not gear.modifiers.is_empty() or not stack.affixes.is_empty()
 
 
 static func check_upgrade(character: Character, stack: ItemStack) -> Result:

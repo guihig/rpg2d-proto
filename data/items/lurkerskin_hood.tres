@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_ho5a0"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_xotxg"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_c4u6a"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_mwvhq"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k6qwm"]
+atlas = ExtResource("2_xotxg")
+region = Rect2(96, 2000, 16, 16)
+
+[sub_resource type="Resource" id="Resource_5wab2"]
+script = ExtResource("3_c4u6a")
+stat = &"max_hp"
+flat = 6.0
+
+[sub_resource type="Resource" id="Resource_xwhs2"]
+script = ExtResource("3_c4u6a")
+stat = &"defense"
+flat = 1.0
+
+[resource]
+script = ExtResource("4_mwvhq")
+slot = 3
+modifiers = Array[ExtResource("3_c4u6a")]([SubResource("Resource_5wab2"), SubResource("Resource_xwhs2")])
+affix_pool = ExtResource("1_ho5a0")
+look = &"lurkerskin_hood"
+id = &"lurkerskin_hood"
+display_name = "Lurkerskin Hood"
+icon = SubResource("AtlasTexture_k6qwm")
+rarity = 2
+value = 60
+description = "Something is watching over you. From up there."

@@ -15,13 +15,18 @@ extends RefCounted
 ## shades drift and fire slow, wide spirals. Ashen Ridge is levels 7–9: cinder
 ## imps are quick and throw tight fire spirals and aimed bursts; stone
 ## sentinels are slow elites (90 HP, defense 6, hardly pushed back) with a
-## long, readable 0.9 s windup before a heavy lunge.
+## long, readable 0.9 s windup before a heavy lunge. Two beasts are there for their
+## hides too: the duskfang of Whisperwood is quick and comes in packs, with a short
+## crouch and a long leap; the ashscale of the Ridge is slow and armored, and its
+## rush can't be stopped once it has begun.
 
 ## Enemy id -> base level. Dungeon enemies sit at their dungeon's range.
 const LEVELS: Dictionary[StringName, int] = {
 	&"dewling": 1,
 	&"thornback_boar": 2,
 	&"barkling": 4,
+	&"duskfang": 4,
+	&"ashscale": 8,
 	&"bog_lurker": 6,
 	&"marsh_shade": 6,
 	&"cinder_imp": 8,
@@ -104,6 +109,7 @@ func build_enemies() -> void:
 	_save(dewling, "res://data/enemies/dewling.tres")
 	_build_barkling(potions, gear)
 	var gear_fine: LootTable = load("res://data/loot_tables/gear_fine.tres")
+	_build_beasts(potions, gear, gear_fine)
 	_build_mire(potions, gear_fine)
 	_build_ridge(potions, gear_fine)
 
@@ -245,6 +251,52 @@ func _build_mire(potions: LootTable, gear: LootTable) -> void:
 	shade.attack_cooldown = 2.0
 	shade.preferred_distance = 95.0
 	_save(shade, "res://data/enemies/marsh_shade.tres")
+
+
+func _build_beasts(potions: LootTable, gear: LootTable, gear_fine: LootTable) -> void:
+	var wolf_loot: LootTable = LootTable.new()
+	wolf_loot.nothing_weight = 22
+	wolf_loot.entries = [_sub(potions, 3), _sub(gear, 1)]
+	var wolf: EnemyData = EnemyData.new()
+	wolf.id = &"duskfang"
+	wolf.display_name = "Duskfang"
+	wolf.stats = _builder.call(
+		&"_stats", {&"max_hp": 15, &"attack": 2, &"move_speed": 74.0, &"crit_multiplier": 1.5}
+	)
+	wolf.xp = 7
+	wolf.gold_min = 1
+	wolf.gold_max = 4
+	wolf.gold_chance = 0.25
+	wolf.loot_table = _save(wolf_loot, "res://data/loot_tables/duskfang.tres")
+	wolf.aggro_range = 125.0
+	wolf.leash_range = 250.0
+	wolf.attack_range = 72.0
+	wolf.attack_cooldown = 1.7
+	_save(wolf, "res://data/enemies/duskfang.tres")
+
+	var scale_loot: LootTable = LootTable.new()
+	scale_loot.nothing_weight = 16
+	scale_loot.entries = [
+		_sub(potions, 3), _sub(gear_fine, 2), _builder.call(&"_entry", &"iron_ore", 2, 1, 2)
+	]
+	var ashscale: EnemyData = EnemyData.new()
+	ashscale.id = &"ashscale"
+	ashscale.display_name = "Ashscale"
+	ashscale.stats = _builder.call(
+		&"_stats",
+		{&"max_hp": 40, &"attack": 7, &"defense": 5, &"move_speed": 42.0, &"crit_multiplier": 1.5}
+	)
+	ashscale.xp = 18
+	ashscale.gold_min = 4
+	ashscale.gold_max = 9
+	ashscale.gold_chance = 0.4
+	ashscale.loot_table = _save(scale_loot, "res://data/loot_tables/ashscale.tres")
+	ashscale.steady = true
+	ashscale.aggro_range = 95.0
+	ashscale.leash_range = 220.0
+	ashscale.attack_range = 68.0
+	ashscale.attack_cooldown = 1.7
+	_save(ashscale, "res://data/enemies/ashscale.tres")
 
 
 func _build_barkling(potions: LootTable, gear: LootTable) -> void:

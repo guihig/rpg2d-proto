@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_ieprj"]
+[ext_resource type="Resource" path="res://data/items/fine_hide.tres" id="2_7btwa"]
+[ext_resource type="Resource" path="res://data/items/ashscale_hide.tres" id="3_n56t8"]
+[ext_resource type="Resource" path="res://data/items/emberroot.tres" id="4_o6btj"]
+[ext_resource type="Resource" path="res://data/items/ashscale_cloak.tres" id="5_h7upk"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_fwjl3"]
+
+[sub_resource type="Resource" id="Resource_5ly54"]
+script = ExtResource("1_ieprj")
+item = ExtResource("2_7btwa")
+
+[sub_resource type="Resource" id="Resource_uhvbd"]
+script = ExtResource("1_ieprj")
+item = ExtResource("3_n56t8")
+count = 5
+
+[sub_resource type="Resource" id="Resource_esbxd"]
+script = ExtResource("1_ieprj")
+item = ExtResource("4_o6btj")
+count = 2
+
+[resource]
+script = ExtResource("6_fwjl3")
+id = &"ashscale_cloak"
+output = ExtResource("5_h7upk")
+ingredients = Array[ExtResource("1_ieprj")]([SubResource("Resource_5ly54"), SubResource("Resource_uhvbd"), SubResource("Resource_esbxd")])
+gold_cost = 180
+skill = &"leatherworking"
+skill_level = 7
+xp = 200

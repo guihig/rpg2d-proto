@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="1_phltx"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_p0pua"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wrcin"]
+atlas = ExtResource("1_phltx")
+region = Rect2(112, 1984, 16, 16)
+
+[resource]
+script = ExtResource("2_p0pua")
+id = &"fine_hide"
+display_name = "Fine Hide"
+icon = SubResource("AtlasTexture_wrcin")
+rarity = 2
+stack_size = 99
+value = 60
+description = "Not a scratch on it. Epic leather starts with one."

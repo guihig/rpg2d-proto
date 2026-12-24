@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_fj3tt"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_6qhvg"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_n13yy"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_aq2ev"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_eta7p"]
+atlas = ExtResource("2_6qhvg")
+region = Rect2(64, 2016, 16, 16)
+
+[sub_resource type="Resource" id="Resource_1a44k"]
+script = ExtResource("3_n13yy")
+stat = &"attack"
+flat = 3.0
+
+[sub_resource type="Resource" id="Resource_ruxwb"]
+script = ExtResource("3_n13yy")
+stat = &"defense"
+flat = 4.0
+
+[sub_resource type="Resource" id="Resource_k6u5a"]
+script = ExtResource("3_n13yy")
+stat = &"crit_chance"
+flat = 0.04
+
+[resource]
+script = ExtResource("4_aq2ev")
+slot = 5
+modifiers = Array[ExtResource("3_n13yy")]([SubResource("Resource_1a44k"), SubResource("Resource_ruxwb"), SubResource("Resource_k6u5a")])
+affix_pool = ExtResource("1_fj3tt")
+look = &"palmcat_jerkin"
+tier = 2
+id = &"palmcat_jerkin"
+display_name = "Palmcat Jerkin"
+icon = SubResource("AtlasTexture_eta7p")
+rarity = 2
+value = 120
+description = "It purrs when the wind is right."

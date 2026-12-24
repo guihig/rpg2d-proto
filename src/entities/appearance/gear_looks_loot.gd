@@ -252,29 +252,29 @@ static func mantle(ramp: String, tall: float = 4.0) -> Dictionary:
 
 static func _chests() -> Array[Array]:
 	return [
-		[&"chain_hauberk", tunic("234", [[_belt(), "nm"], [_collar(), "45"]])],
-		[&"hunters_vest", tunic("gGh", [[_belt(), "nm"], [_middle(), "mlj"]])],
-		[&"adept_robe", robe("pPv", [[_hem(), "yYz"], [_middle(), "yYz"]])],
-		[&"steel_cuirass", tunic("45w", [[_belt(), "bBc"], [_middle(), "34"]])],
-		[&"shadestitched_leathers", tunic("K12", [[_belt(), "tTu"], [_middle(), "tT"]])],
-		[&"moonsilk_robe", robe("45w", [[_hem(), "pPv"], [_middle(), "Pv"]])],
-		[&"obsidian_plate", tunic("K12", [[_belt(), "RqY"], [_middle(), "Rq"]])],
-		[&"voidsilk_robe", robe("KpP", [[_hem(), "Pvw"], [_middle(), "vw"]])],
-		[&"wyrmhide_jerkin", tunic("rRq", [[_belt(), "K1"], [_middle(), "yYz"]])],
-		[&"sunforged_plate", tunic("yYz", [[_belt(), "bBc"], [_middle(), "5w"]])],
-		[&"galewoven_jerkin", tunic("tTu", [[_belt(), "yYz"], [_middle(), "5w"]])],
+		[&"chain_hauberk", tunic("234", [[belt(), "nm"], [_collar(), "45"]])],
+		[&"hunters_vest", tunic("gGh", [[belt(), "nm"], [middle(), "mlj"]])],
+		[&"adept_robe", robe("pPv", [[_hem(), "yYz"], [middle(), "yYz"]])],
+		[&"steel_cuirass", tunic("45w", [[belt(), "bBc"], [middle(), "34"]])],
+		[&"shadestitched_leathers", tunic("K12", [[belt(), "tTu"], [middle(), "tT"]])],
+		[&"moonsilk_robe", robe("45w", [[_hem(), "pPv"], [middle(), "Pv"]])],
+		[&"obsidian_plate", tunic("K12", [[belt(), "RqY"], [middle(), "Rq"]])],
+		[&"voidsilk_robe", robe("KpP", [[_hem(), "Pvw"], [middle(), "vw"]])],
+		[&"wyrmhide_jerkin", tunic("rRq", [[belt(), "K1"], [middle(), "yYz"]])],
+		[&"sunforged_plate", tunic("yYz", [[belt(), "bBc"], [middle(), "5w"]])],
+		[&"galewoven_jerkin", tunic("tTu", [[belt(), "yYz"], [middle(), "5w"]])],
 		[&"quiet_stars_robe", _starry_robe()],
-		[&"nightweave_leathers", tunic("Kpp", [[_belt(), "Tu"], [_middle(), "Pv"]])],
-		[&"many_voices_vestment", robe("5ww", [[_hem(), "Tu"], [_middle(), "yYz"]])],
-		[&"heartgrove_robe", robe("gGh", [[_hem(), "yYz"], [_middle(), "hH"]])],
+		[&"nightweave_leathers", tunic("Kpp", [[belt(), "Tu"], [middle(), "Pv"]])],
+		[&"many_voices_vestment", robe("5ww", [[_hem(), "Tu"], [middle(), "yYz"]])],
+		[&"heartgrove_robe", robe("gGh", [[_hem(), "yYz"], [middle(), "hH"]])],
 	]
 
 
-static func _belt() -> Rect2:
+static func belt() -> Rect2:
 	return Rect2(6, 32.5, 20, 2.4)
 
 
-static func _middle() -> Rect2:
+static func middle() -> Rect2:
 	return Rect2(14.5, 24, 3.2, 17)
 
 

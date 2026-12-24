@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_ejj83"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_r5i3x"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_enx5s"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_wqjea"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ca4gh"]
+atlas = ExtResource("2_r5i3x")
+region = Rect2(160, 2016, 16, 16)
+
+[sub_resource type="Resource" id="Resource_2c0sn"]
+script = ExtResource("3_enx5s")
+stat = &"attack"
+flat = 4.0
+
+[sub_resource type="Resource" id="Resource_mne4p"]
+script = ExtResource("3_enx5s")
+stat = &"defense"
+flat = 7.0
+
+[sub_resource type="Resource" id="Resource_3bk1w"]
+script = ExtResource("3_enx5s")
+stat = &"crit_chance"
+flat = 0.05
+
+[resource]
+script = ExtResource("4_wqjea")
+slot = 5
+modifiers = Array[ExtResource("3_enx5s")]([SubResource("Resource_2c0sn"), SubResource("Resource_mne4p"), SubResource("Resource_3bk1w")])
+affix_pool = ExtResource("1_ejj83")
+look = &"skittershell_cuirass"
+tier = 2
+id = &"skittershell_cuirass"
+display_name = "Skittershell Cuirass"
+icon = SubResource("AtlasTexture_ca4gh")
+rarity = 3
+value = 300
+description = "Folds like a tail, and holds like a wall."

@@ -1,6 +1,7 @@
 [gd_resource type="Resource" script_class="BossData" format=3]
 
 [ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="1_7g6s5"]
+[ext_resource type="Resource" path="res://data/gathering/body_gnawjaw.tres" id="1_76c4j"]
 [ext_resource type="Resource" path="res://data/spells/gnawjaw_slam.tres" id="2_76c4j"]
 [ext_resource type="Resource" path="res://data/patterns/gnawjaw_dirt.tres" id="2_cjvem"]
 [ext_resource type="Resource" path="res://data/loot_tables/gnawjaw.tres" id="3_76c4j"]
@@ -50,5 +51,6 @@ level = 3
 loot_table = ExtResource("3_76c4j")
 gold_min = 20
 gold_max = 40
+carcass = ExtResource("1_76c4j")
 aggro_range = 400.0
 leash_range = 9999.0

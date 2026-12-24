@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_shbkx"]
+[ext_resource type="Resource" path="res://data/items/duskfang_pelt.tres" id="2_jk3tp"]
+[ext_resource type="Resource" path="res://data/items/shade_essence.tres" id="3_71sf2"]
+[ext_resource type="Resource" path="res://data/items/duskfang_mantle.tres" id="4_id8eq"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="5_e3psv"]
+
+[sub_resource type="Resource" id="Resource_kjpxl"]
+script = ExtResource("1_shbkx")
+item = ExtResource("2_jk3tp")
+count = 4
+
+[sub_resource type="Resource" id="Resource_4h5ha"]
+script = ExtResource("1_shbkx")
+item = ExtResource("3_71sf2")
+
+[resource]
+script = ExtResource("5_e3psv")
+id = &"duskfang_mantle"
+output = ExtResource("4_id8eq")
+ingredients = Array[ExtResource("1_shbkx")]([SubResource("Resource_kjpxl"), SubResource("Resource_4h5ha")])
+gold_cost = 50
+skill = &"leatherworking"
+skill_level = 4
+xp = 100

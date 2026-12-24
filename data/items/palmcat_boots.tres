@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_dpyi1"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_wpe7b"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_o2cwg"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_40coq"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_linc2"]
+atlas = ExtResource("2_wpe7b")
+region = Rect2(112, 2016, 16, 16)
+
+[sub_resource type="Resource" id="Resource_0swu5"]
+script = ExtResource("3_o2cwg")
+stat = &"attack"
+flat = 1.0
+
+[sub_resource type="Resource" id="Resource_08p67"]
+script = ExtResource("3_o2cwg")
+stat = &"move_speed"
+percent = 0.05
+
+[resource]
+script = ExtResource("4_40coq")
+slot = 8
+modifiers = Array[ExtResource("3_o2cwg")]([SubResource("Resource_0swu5"), SubResource("Resource_08p67")])
+affix_pool = ExtResource("1_dpyi1")
+look = &"palmcat_boots"
+tier = 2
+id = &"palmcat_boots"
+display_name = "Palmcat Boots"
+icon = SubResource("AtlasTexture_linc2")
+rarity = 2
+value = 120
+description = "You always land on them."

@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_1xdak"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_vounb"]
+[ext_resource type="Resource" path="res://data/items/iron_knife.tres" id="3_1qbco"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="4_crfa0"]
+
+[sub_resource type="Resource" id="Resource_25wm1"]
+script = ExtResource("1_1xdak")
+kind = 1
+target = &"boar_hide"
+count = 4
+label = "Boar hides"
+
+[sub_resource type="Resource" id="Resource_jer32"]
+script = ExtResource("1_1xdak")
+kind = 3
+target = &"leather_boots"
+label = "Leather boots made"
+
+[resource]
+script = ExtResource("4_crfa0")
+id = &"tanner_1_hides"
+title = "Waste Nothing"
+giver = "Ansel the Tanner"
+objectives = Array[ExtResource("1_1xdak")]([SubResource("Resource_25wm1"), SubResource("Resource_jer32")])
+offer_lines = PackedStringArray("You fight boars and leave them lying there? With those hides on?", "You have a knife. Kneel by the body, hold on and keep cutting. They lie a minute.", "Four hides for me. And a pair of boots, made by you, at my workbench.")
+reminder_lines = PackedStringArray("Four hides, and the boots. Boars dig all over the meadow.")
+complete_lines = PackedStringArray("Look at that seam. Crooked as a boar\'s tail. You\'ll do. Here, a real knife.")
+reward_gold = 20
+reward_xp = 45
+reward_items = Array[ExtResource("2_vounb")]([ExtResource("3_1qbco")])

@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_h11pa"]
+[ext_resource type="Resource" path="res://data/items/iron_bar.tres" id="2_uqrrd"]
+[ext_resource type="Resource" path="res://data/items/boar_hide.tres" id="3_7esw5"]
+[ext_resource type="Resource" path="res://data/items/iron_knife.tres" id="4_tcf8v"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="5_31g46"]
+
+[sub_resource type="Resource" id="Resource_cy5o6"]
+script = ExtResource("1_h11pa")
+item = ExtResource("2_uqrrd")
+count = 2
+
+[sub_resource type="Resource" id="Resource_olvl0"]
+script = ExtResource("1_h11pa")
+item = ExtResource("3_7esw5")
+
+[resource]
+script = ExtResource("5_31g46")
+id = &"iron_knife"
+output = ExtResource("4_tcf8v")
+ingredients = Array[ExtResource("1_h11pa")]([SubResource("Resource_cy5o6"), SubResource("Resource_olvl0")])
+gold_cost = 10

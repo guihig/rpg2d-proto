@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="RecipeBook" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="1_6djst"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/linen_pouch.tres" id="2_d6g4m"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/travelers_satchel.tres" id="3_ftx7b"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/hide_quiver.tres" id="4_mr1s0"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/delvers_pack.tres" id="5_tbv6o"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/amber_palmweave_robe.tres" id="6_28vrb"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/amber_noonsilk_robe.tres" id="7_3dekm"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/amber_palmcat_hood.tres" id="8_10863"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/amber_palmcat_mantle.tres" id="9_ubcfa"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/amber_palmcat_jerkin.tres" id="10_3n7tn"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/amber_palmcat_cloak.tres" id="11_ym6oe"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/amber_palmcat_leggings.tres" id="12_2xyoy"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/amber_palmcat_boots.tres" id="13_m3wcp"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/amber_skittershell_helm.tres" id="14_roo22"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/amber_skittershell_pauldrons.tres" id="15_yfhd5"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/amber_skittershell_cuirass.tres" id="16_5whx8"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/amber_skittershell_cloak.tres" id="17_33r8n"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/amber_skittershell_leggings.tres" id="18_3dxm7"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/amber_skittershell_boots.tres" id="19_1mnu3"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_book.gd" id="20_gie8q"]
+
+[resource]
+script = ExtResource("20_gie8q")
+id = &"amber_workbench"
+display_name = "Zarifa's Workbench"
+skill = &"leatherworking"
+greeting = "Wash your hands. Sand ruins everything it loves."
+recipes = Array[ExtResource("1_6djst")]([ExtResource("2_d6g4m"), ExtResource("3_ftx7b"), ExtResource("4_mr1s0"), ExtResource("5_tbv6o"), ExtResource("6_28vrb"), ExtResource("7_3dekm"), ExtResource("8_10863"), ExtResource("9_ubcfa"), ExtResource("10_3n7tn"), ExtResource("11_ym6oe"), ExtResource("12_2xyoy"), ExtResource("13_m3wcp"), ExtResource("14_roo22"), ExtResource("15_yfhd5"), ExtResource("16_5whx8"), ExtResource("17_33r8n"), ExtResource("18_3dxm7"), ExtResource("19_1mnu3")])
