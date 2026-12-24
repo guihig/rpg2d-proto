@@ -6,5 +6,9 @@ extends ItemData
 @export_range(1, 10) var slots: int = 4
 
 
+func is_material() -> bool:
+	return false
+
+
 func get_type_label() -> String:
 	return "Bag · %d slots" % slots

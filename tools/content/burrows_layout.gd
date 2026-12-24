@@ -80,6 +80,14 @@ const ENEMIES: Dictionary[String, String] = {
 	"gnawjaw": "res://src/entities/enemies/boss/gnawjaw.tscn",
 	"overburden": "res://src/entities/enemies/boss/overburden.tscn",
 }
+## Rich veins (GatherNode, once a run), off the ways behind the camps: [cell, kind].
+const VEINS: Array[Array] = [
+	[Vector2i(76, 50), &"rich_iron_vein"],
+	[Vector2i(12, 26), &"rich_iron_vein"],
+	[Vector2i(46, 27), &"rich_iron_vein"],
+	[Vector2i(25, 53), &"rich_iron_vein"],
+	[Vector2i(91, 30), &"rich_iron_vein"],
+]
 const CAMPS: Array[Array] = [
 	# The Old Nest
 	[Vector2i(24, 56), 2, ["spider", "spider", "spider"], ""],

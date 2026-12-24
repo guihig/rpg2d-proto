@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_0qfs7"]
+[ext_resource type="Resource" path="res://data/items/obsidian_bar.tres" id="2_6wwnw"]
+[ext_resource type="Resource" path="res://data/items/emberroot.tres" id="3_5xuts"]
+[ext_resource type="Resource" path="res://data/items/spirit_shard.tres" id="4_mpbi4"]
+[ext_resource type="Resource" path="res://data/items/emberhorn_pauldrons.tres" id="5_e8ikw"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_q57iw"]
+
+[sub_resource type="Resource" id="Resource_6s16i"]
+script = ExtResource("1_0qfs7")
+item = ExtResource("2_6wwnw")
+count = 3
+
+[sub_resource type="Resource" id="Resource_706m6"]
+script = ExtResource("1_0qfs7")
+item = ExtResource("3_5xuts")
+count = 3
+
+[sub_resource type="Resource" id="Resource_76mbp"]
+script = ExtResource("1_0qfs7")
+item = ExtResource("4_mpbi4")
+count = 2
+
+[resource]
+script = ExtResource("6_q57iw")
+id = &"emberhorn_pauldrons"
+output = ExtResource("5_e8ikw")
+ingredients = Array[ExtResource("1_0qfs7")]([SubResource("Resource_6s16i"), SubResource("Resource_706m6"), SubResource("Resource_76mbp")])
+gold_cost = 180
+skill_level = 6
+xp = 200

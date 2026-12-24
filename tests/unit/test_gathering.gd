@@ -1,5 +1,5 @@
 extends GutTest
-## Gathering and Alchemy (open world phase 6): GatherData rules, Wren's
+## Herbalism, Mining and Alchemy (open world phase 6): GatherData rules, Wren's
 ## cauldron (RecipeData on the Alchemy skill), CRAFT quest goals and which
 ## potion Q drinks.
 
@@ -41,6 +41,8 @@ func test_gathering_gives_herbs_and_xp() -> void:
 	assert_eq(character.skill_xp[&"gathering"], SUNLEAF_NODE.xp)
 	assert_eq(VEIN.item, ORE, "veins give iron ore")
 	assert_gt(VEIN.gather(character, rng), 0)
+	assert_eq(character.skill_xp[&"mining"], VEIN.xp, "veins train Mining")
+	assert_eq(character.skill_xp[&"gathering"], SUNLEAF_NODE.xp, "not Herbalism")
 
 
 func test_harder_herbs_need_gathering_levels() -> void:
@@ -50,10 +52,14 @@ func test_harder_herbs_need_gathering_levels() -> void:
 	assert_eq(GLOWCAP_NODE.check(character), GatherData.Result.OK)
 
 
-func test_full_bag_blocks_gathering_unless_a_stack_has_room() -> void:
+func test_a_full_bag_never_stops_gathering() -> void:
 	for i: int in character.inventory.size():
-		character.inventory.slots[i] = ItemStack.new(ORE, ORE.stack_size)
-	assert_eq(SUNLEAF_NODE.check(character), GatherData.Result.BAG_FULL)
+		character.inventory.slots[i] = ItemStack.new(POTION, POTION.stack_size)
+	assert_eq(SUNLEAF_NODE.check(character), GatherData.Result.OK, "it goes in the pouch")
+	assert_gt(SUNLEAF_NODE.gather(character, rng), 0)
+	assert_gt(character.inventory.pouch.count_of(&"sunleaf"), 0)
+	character.inventory.pouch = null
+	assert_eq(SUNLEAF_NODE.check(character), GatherData.Result.BAG_FULL, "without one it does")
 	character.inventory.slots[0] = ItemStack.new(SUNLEAF, 3)
 	assert_eq(SUNLEAF_NODE.check(character), GatherData.Result.OK)
 

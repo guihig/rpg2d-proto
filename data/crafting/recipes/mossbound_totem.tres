@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="RecipeData" format=3]
 
 [ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_6sd8d"]
-[ext_resource type="Resource" path="res://data/items/iron_ore.tres" id="2_f0mbj"]
+[ext_resource type="Resource" path="res://data/items/iron_bar.tres" id="2_f0mbj"]
 [ext_resource type="Resource" path="res://data/items/spider_silk.tres" id="3_824nc"]
 [ext_resource type="Resource" path="res://data/items/mossbound_totem.tres" id="4_hq1bb"]
 [ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="5_lu68t"]
@@ -9,7 +9,6 @@
 [sub_resource type="Resource" id="Resource_887j0"]
 script = ExtResource("1_6sd8d")
 item = ExtResource("2_f0mbj")
-count = 2
 
 [sub_resource type="Resource" id="Resource_eey4f"]
 script = ExtResource("1_6sd8d")

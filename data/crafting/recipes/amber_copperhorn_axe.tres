@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_6jgmj"]
 [ext_resource type="Resource" path="res://data/items/raw_amber.tres" id="2_xs27e"]
-[ext_resource type="Resource" path="res://data/items/iron_ore.tres" id="3_ib30x"]
+[ext_resource type="Resource" path="res://data/items/iron_bar.tres" id="3_ib30x"]
 [ext_resource type="Resource" path="res://data/items/copperhorn_axe.tres" id="4_0pg2p"]
 [ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="5_ggavx"]
 
@@ -14,7 +14,7 @@ count = 5
 [sub_resource type="Resource" id="Resource_cl7g6"]
 script = ExtResource("1_6jgmj")
 item = ExtResource("3_ib30x")
-count = 8
+count = 4
 
 [resource]
 script = ExtResource("5_ggavx")

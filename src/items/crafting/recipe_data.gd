@@ -2,7 +2,7 @@ class_name RecipeData
 extends Resource
 ## A crafting recipe: ingredients from the bag + gold -> `output`. The rules are
 ## here (pure, testable); CraftScreen only shows them.
-## The skill is Smithing at the forge, Alchemy at the cauldron.
+## The skill is Blacksmithing at the forge, Alchemy at the cauldron.
 ## Crafted gear rolls affixes like a drop. Each level of the skill above
 ## `skill_level` adds MASTERWORK_PER_LEVEL chance (up to MASTERWORK_MAX) of a
 ## masterwork: one extra affix.
@@ -68,10 +68,12 @@ func craft(character: Character, rng: RandomNumberGenerator) -> ItemStack:
 
 ## True if the result fits, counting the slots the ingredients free up.
 func _has_room(inventory: Inventory) -> bool:
-	if inventory.free_slot() >= 0:
+	if inventory.free_slot() >= 0 or inventory.goes_in_pouch(output):
 		return true
-	# Using up every one of an ingredient empties at least one slot.
+	# Using up every one of an ingredient in the bag empties at least one slot.
 	for ingredient: RecipeIngredient in ingredients:
+		if inventory.goes_in_pouch(ingredient.item):
+			continue
 		if inventory.count_of(ingredient.item.id) == ingredient.count:
 			return true
 	if output is EquipmentData or output.stack_size <= 1:

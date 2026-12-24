@@ -1,14 +1,20 @@
 [gd_resource type="Resource" script_class="GatherData" format=3]
 
-[ext_resource type="Resource" path="res://data/items/iron_ore.tres" id="1_70i6a"]
-[ext_resource type="Script" path="res://src/items/gathering/gather_data.gd" id="2_kfkde"]
+[ext_resource type="Resource" path="res://data/items/garnet.tres" id="1_kfkde"]
+[ext_resource type="Resource" path="res://data/items/iron_ore.tres" id="2_2ay4a"]
+[ext_resource type="Script" path="res://src/items/gathering/gather_data.gd" id="3_xh63x"]
 
 [resource]
-script = ExtResource("2_kfkde")
+script = ExtResource("3_xh63x")
 id = &"iron_vein"
 display_name = "Iron Vein"
 verb = "Mine"
-item = ExtResource("1_70i6a")
+item = ExtResource("2_2ay4a")
+skill = &"mining"
 respawn_time = 180.0
+work_time = 1.5
+tool = &"pickaxe"
+gem = ExtResource("1_kfkde")
+gem_chance = 0.04
 region = Rect2(128, 480, 16, 16)
 spent_region = Rect2(144, 480, 16, 16)

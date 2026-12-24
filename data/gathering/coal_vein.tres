@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="GatherData" format=3]
+
+[ext_resource type="Resource" path="res://data/items/garnet.tres" id="1_y7u3v"]
+[ext_resource type="Resource" path="res://data/items/coal.tres" id="2_k6bli"]
+[ext_resource type="Script" path="res://src/items/gathering/gather_data.gd" id="3_1vs67"]
+
+[resource]
+script = ExtResource("3_1vs67")
+id = &"coal_vein"
+display_name = "Coal Seam"
+verb = "Mine"
+item = ExtResource("2_k6bli")
+skill = &"mining"
+skill_level = 3
+xp = 24
+respawn_time = 180.0
+work_time = 1.5
+tool = &"pickaxe"
+gem = ExtResource("1_y7u3v")
+gem_chance = 0.05
+region = Rect2(0, 1920, 16, 16)
+spent_region = Rect2(16, 1920, 16, 16)

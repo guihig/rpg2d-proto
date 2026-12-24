@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="1_hkdee"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_u02ol"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fbak0"]
+atlas = ExtResource("1_hkdee")
+region = Rect2(64, 1936, 16, 16)
+
+[resource]
+script = ExtResource("2_u02ol")
+id = &"steel_bar"
+display_name = "Steel Bar"
+icon = SubResource("AtlasTexture_fbak0")
+rarity = 1
+stack_size = 99
+value = 20
+description = "Iron that learned something."

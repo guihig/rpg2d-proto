@@ -14,4 +14,4 @@ display_name = "Iron Ore"
 icon = SubResource("AtlasTexture_80kjf")
 stack_size = 99
 value = 3
-description = "Raw ore. Tovin smelts it at his forge."
+description = "Raw ore. Two make a bar at a forge."

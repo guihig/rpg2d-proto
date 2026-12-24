@@ -10,6 +10,12 @@ static func weapon(character: Character) -> EquipmentData:
 	return stack.item as EquipmentData if stack != null else null
 
 
+## Damage the upgrades of the ranged weapon worn add to its shots.
+static func upgrade_damage(character: Character) -> int:
+	var stack: ItemStack = character.equipped(EquipmentData.Slot.RANGED)
+	return stack.shot_damage() - weapon(character).shot_damage if stack != null else 0
+
+
 ## True when the ranged weapon worn needs arrows (wands don't).
 static func needs_arrows(character: Character) -> bool:
 	var worn: EquipmentData = weapon(character)

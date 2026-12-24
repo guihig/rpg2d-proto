@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="1_yocek"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_43rls"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ktw1q"]
+atlas = ExtResource("1_yocek")
+region = Rect2(80, 1936, 16, 16)
+
+[resource]
+script = ExtResource("2_43rls")
+id = &"obsidian_bar"
+display_name = "Obsidian Bar"
+icon = SubResource("AtlasTexture_ktw1q")
+rarity = 2
+stack_size = 99
+value = 34
+description = "Black glass, folded into metal."

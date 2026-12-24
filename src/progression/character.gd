@@ -10,19 +10,28 @@ signal skill_leveled(skill_id: StringName, level: int)
 signal gold_changed(gold: int)
 
 const SKILLS: Array[StringName] = [
-	&"melee", &"ranged", &"magic", &"defense", &"smithing", &"gathering", &"alchemy"
+	&"melee",
+	&"ranged",
+	&"magic",
+	&"defense",
+	&"mining",
+	&"smithing",
+	&"gathering",
+	&"alchemy",
 ]
+## `gathering` and `smithing` keep their first ids, which saves and data use.
 const SKILL_NAMES: Dictionary[StringName, String] = {
 	&"melee": "Melee",
 	&"ranged": "Ranged",
 	&"magic": "Magic",
 	&"defense": "Defense",
-	&"smithing": "Smithing",
-	&"gathering": "Gathering",
+	&"mining": "Mining",
+	&"smithing": "Blacksmithing",
+	&"gathering": "Herbalism",
 	&"alchemy": "Alchemy",
 }
-## Stat bonus per skill level above 1: [stat, flat per level]. Skills not listed
-## (Smithing, Gathering, Alchemy) give no stats; they unlock things instead (see RecipeData).
+## Stat bonus per skill level above 1: [stat, flat per level]. Skills not listed (Mining,
+## Blacksmithing, Herbalism, Alchemy) give no stats; they unlock things (see RecipeData).
 const SKILL_BONUS: Dictionary[StringName, Array] = {
 	&"melee": [&"attack", 0.3],
 	&"ranged": [&"attack", 0.3],
@@ -51,6 +60,8 @@ var stash: Inventory = Inventory.new(STASH_SIZE)
 var nocked: StringName = &""
 ## Four bag slots that grow `inventory`.
 var bags: BagSlots = BagSlots.new(inventory)
+## Pickaxe and later tools, worn apart from the bag.
+var belt: ToolBelt = ToolBelt.new(inventory)
 var gold: int = 0
 var quests: QuestLog = QuestLog.new()
 var talents: TalentBook
@@ -72,6 +83,7 @@ var dungeon_runs: DungeonRuns = DungeonRuns.new()
 
 func _init(p_class: ClassData = null) -> void:
 	class_data = p_class
+	inventory.add_pouch()
 	talents = TalentBook.new(p_class)
 	talents.level = level
 	talents.changed.connect(stats_changed.emit)
@@ -351,6 +363,8 @@ func to_dict() -> Dictionary:
 		"land": String(land),
 		"world_position": [world_position.x, world_position.y] if has_world_position else [],
 		"inventory": inventory.to_array(),
+		"pouch": inventory.pouch.to_array(),
+		"tools": belt.to_dict(),
 		"nocked": String(nocked),
 		"bags": bags.to_array(),
 		"stash": stash.to_array(),
@@ -395,6 +409,10 @@ static func from_dict(d: Dictionary, class_lookup: Callable) -> Character:
 	character.bags.load_array(d.get("bags", []))
 	var overflow: Array[ItemStack] = character.inventory.load_array(d.get("inventory", []))
 	var stash_overflow: Array[ItemStack] = character.stash.load_array(d.get("stash", []))
+	character.inventory.pouch.load_array(d.get("pouch", []))
+	character.belt.load_dict(d.get("tools", {}))
+	# Saves from before the pouch kept materials in the bag.
+	overflow = character.inventory.stow_materials(overflow)
 	# Old saves had a 24-slot bag: whatever no longer fits waits in the stash.
 	for stack: ItemStack in overflow + stash_overflow:
 		character.stash.add_stack(stack)

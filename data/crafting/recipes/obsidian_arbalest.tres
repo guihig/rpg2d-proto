@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="RecipeData" format=3]
 
 [ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_md562"]
-[ext_resource type="Resource" path="res://data/items/iron_ore.tres" id="2_spnhc"]
+[ext_resource type="Resource" path="res://data/items/obsidian_bar.tres" id="2_spnhc"]
 [ext_resource type="Resource" path="res://data/items/shade_essence.tres" id="3_1sqa5"]
 [ext_resource type="Resource" path="res://data/items/spirit_shard.tres" id="4_txpkv"]
 [ext_resource type="Resource" path="res://data/items/obsidian_arbalest.tres" id="5_vss34"]
@@ -10,7 +10,7 @@
 [sub_resource type="Resource" id="Resource_14c4n"]
 script = ExtResource("1_md562")
 item = ExtResource("2_spnhc")
-count = 14
+count = 3
 
 [sub_resource type="Resource" id="Resource_t0luo"]
 script = ExtResource("1_md562")

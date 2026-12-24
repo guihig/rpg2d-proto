@@ -1,17 +1,17 @@
 extends RefCounted
-## Gathering and Alchemy (open world phase 6) for tools/build_content.gd: the
+## Herbalism and Alchemy (open world phase 6) for tools/build_content.gd: the
 ## herbs, the two new potions, the gathering nodes (data/gathering/), Wren's
 ## cauldron (a RecipeBook on the Alchemy skill) and Wren's quests.
 ##
-## Balance: one herb per zone, each a zone's worth of Gathering later
+## Balance: one herb per zone, each a zone's worth of Herbalism later
 ## (Sunleaf 1 in the meadow, Glowcap 3 in the wood, Bogbloom 5 in the marsh,
 ## Emberroot 7 on the ridge); iron veins (level 1) in rocky spots. A harvest
 ## gives 1–2 and regrows in 2 minutes (veins 3). About 14 Sunleaf picks take
-## Gathering to 3, and the same Sunleaf brewed as health potions takes Alchemy
+## Herbalism to 3, and the same Sunleaf brewed as health potions takes Alchemy
 ## to 3. Each potion tier needs the next zone's herb, so brewing keeps pace
 ## with the zones. Brewing is cheaper than buying but costs the walk.
 ## Moonpetals (phase 7) open only at night, in the meadow and around the
-## Moonpool: Gathering 2, more XP than sunleaf, and they make the Moonlit
+## Moonpool: Herbalism 2, more XP than sunleaf, and they make the Moonlit
 ## Draught (45 HP, Alchemy 4), between the greater and superior potions.
 
 ## [id, name, icon (atlas cell), rarity, value, description]
@@ -28,18 +28,16 @@ const POTIONS: Array[Array] = [
 	[&"ember_elixir", "Ember Elixir", Vector2i(9, 31), 3, 60, 90],
 	[&"moonlit_draught", "Moonlit Draught", Vector2i(11, 31), 2, 24, 45],
 ]
-## Spent looks (atlas cells): a picked herb patch, a mined-out vein.
+## What a picked herb patch looks like (atlas cell).
 const PICKED: Vector2i = Vector2i(11, 30)
-const SPENT_VEIN: Vector2i = Vector2i(9, 30)
 ## Night-only nodes and their closed look by day.
 const CLOSED: Dictionary[StringName, Vector2i] = {&"moonpetal": Vector2i(13, 30)}
-## [id, name, verb, item, gathering level, xp, node cell, respawn s]
+## [id, name, verb, item, herbalism level, xp, node cell, respawn s]
 const NODES: Array[Array] = [
 	[&"sunleaf", "Sunleaf", "Pick", &"sunleaf", 1, 12, Vector2i(4, 30), 120.0],
 	[&"glowcap", "Glowcap", "Pick", &"glowcap", 3, 22, Vector2i(5, 30), 120.0],
 	[&"bogbloom", "Bogbloom", "Pick", &"bogbloom", 5, 35, Vector2i(6, 30), 120.0],
 	[&"emberroot", "Emberroot", "Dig up", &"emberroot", 7, 50, Vector2i(7, 30), 120.0],
-	[&"iron_vein", "Iron Vein", "Mine", &"iron_ore", 1, 15, Vector2i(8, 30), 180.0],
 	[&"moonpetal", "Moonpetal", "Pick", &"moonpetal", 2, 24, Vector2i(12, 30), 120.0],
 ]
 ## [output, count, alchemy level, gold, xp, {herb: count}]
@@ -84,7 +82,7 @@ func build_rest(items: Dictionary[StringName, ItemData]) -> void:
 		node.skill_level = def[4]
 		node.xp = def[5]
 		node.region = _region(def[6])
-		node.spent_region = _region(SPENT_VEIN if node.id == &"iron_vein" else PICKED)
+		node.spent_region = _region(PICKED)
 		node.respawn_time = def[7]
 		if CLOSED.has(node.id):
 			node.night_only = true
@@ -149,7 +147,7 @@ func _build_quests(items: Dictionary[StringName, ItemData]) -> void:
 	glow.objectives = [_objective(QuestObjective.Kind.COLLECT, &"glowcap", 5, "Glowcaps")]
 	glow.offer_lines = [
 		"Greater potions need glowcaps. They grow in the dark of Whisperwood.",
-		"You'll need a practiced hand to pick them: Gathering 3. Bring me five.",
+		"You'll need a practiced hand to pick them: Herbalism 3. Bring me five.",
 	]
 	glow.reminder_lines = ["Five glowcaps from Whisperwood. They glow; you can't miss them."]
 	glow.complete_lines = ["Oh, they're still glowing. Take these, and my thanks."]

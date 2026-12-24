@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_jbjnx"]
+[ext_resource type="Resource" path="res://data/items/red_gold_bar.tres" id="2_0t7ax"]
+[ext_resource type="Resource" path="res://data/items/spirit_shard.tres" id="3_rdi6n"]
+[ext_resource type="Resource" path="res://data/items/sunplate_legguards.tres" id="4_oaq0t"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="5_tvanq"]
+
+[sub_resource type="Resource" id="Resource_lflar"]
+script = ExtResource("1_jbjnx")
+item = ExtResource("2_0t7ax")
+count = 5
+
+[sub_resource type="Resource" id="Resource_nrq6e"]
+script = ExtResource("1_jbjnx")
+item = ExtResource("3_rdi6n")
+count = 2
+
+[resource]
+script = ExtResource("5_tvanq")
+id = &"amber_sunplate_legguards"
+output = ExtResource("4_oaq0t")
+ingredients = Array[ExtResource("1_jbjnx")]([SubResource("Resource_lflar"), SubResource("Resource_nrq6e")])
+gold_cost = 480
+skill_level = 11
+xp = 580

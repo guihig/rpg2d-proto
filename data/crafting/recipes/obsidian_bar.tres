@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_qbqsp"]
+[ext_resource type="Resource" path="res://data/items/obsidian.tres" id="2_1v1xs"]
+[ext_resource type="Resource" path="res://data/items/coal.tres" id="3_3uumv"]
+[ext_resource type="Resource" path="res://data/items/obsidian_bar.tres" id="4_h83l3"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="5_has3j"]
+
+[sub_resource type="Resource" id="Resource_pkmnk"]
+script = ExtResource("1_qbqsp")
+item = ExtResource("2_1v1xs")
+count = 2
+
+[sub_resource type="Resource" id="Resource_66vsl"]
+script = ExtResource("1_qbqsp")
+item = ExtResource("3_3uumv")
+
+[resource]
+script = ExtResource("5_has3j")
+id = &"obsidian_bar"
+output = ExtResource("4_h83l3")
+ingredients = Array[ExtResource("1_qbqsp")]([SubResource("Resource_pkmnk"), SubResource("Resource_66vsl")])
+gold_cost = 2
+skill_level = 6
+xp = 45

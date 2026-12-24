@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_yndab"]
+[ext_resource type="Resource" path="res://data/items/obsidian_bar.tres" id="2_pakxo"]
+[ext_resource type="Resource" path="res://data/items/spirit_shard.tres" id="3_frkud"]
+[ext_resource type="Resource" path="res://data/items/obsidian_legplates.tres" id="4_xsbhs"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="5_ai12b"]
+
+[sub_resource type="Resource" id="Resource_rm1dm"]
+script = ExtResource("1_yndab")
+item = ExtResource("2_pakxo")
+count = 4
+
+[sub_resource type="Resource" id="Resource_41rp6"]
+script = ExtResource("1_yndab")
+item = ExtResource("3_frkud")
+count = 2
+
+[resource]
+script = ExtResource("5_ai12b")
+id = &"obsidian_legplates"
+output = ExtResource("4_xsbhs")
+ingredients = Array[ExtResource("1_yndab")]([SubResource("Resource_rm1dm"), SubResource("Resource_41rp6")])
+gold_cost = 180
+skill_level = 7
+xp = 200

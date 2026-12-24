@@ -24,6 +24,7 @@ const TombsContent = preload("res://tools/content/tombs_content.gd")
 const AmberItems = preload("res://tools/content/amber_items.gd")
 const AmberContent = preload("res://tools/content/amber_content.gd")
 const EnemyRoles = preload("res://tools/content/enemy_roles.gd")
+const MiningContent = preload("res://tools/content/mining_content.gd")
 const WorldContent = preload("res://tools/content/world_content.gd")
 const SHEET: String = "res://assets/tilesets/world_atlas.png"
 
@@ -64,6 +65,8 @@ func _init() -> void:
 	alchemy.build_items(_items)
 	var amber: AmberContent = AmberContent.new(self)
 	amber.build_items(_items)
+	var mining: MiningContent = MiningContent.new(self)
+	mining.build_items(_items)
 	_armor.build_items(_armor_affixes, _items)
 	SetContent.new(self).build_sets(_items)
 	_build_classes()
@@ -94,6 +97,8 @@ func _init() -> void:
 	_build_quests()
 	world.build_quests(_items)
 	amber.build_quests(_items)
+	mining.build_veins(_items)
+	mining.build_quests(_items)
 	for dungeon: Object in dungeons:
 		dungeon.call(&"build_quests")
 	print("Content built.")
@@ -287,7 +292,7 @@ func _build_items(affixes: AffixPool) -> void:
 			"rarity": r.COMMON,
 			"stack": 99,
 			"value": 3,
-			"text": "Raw ore. Tovin smelts it at his forge."
+			"text": "Raw ore. Two make a bar at a forge."
 		},
 		# Warrior
 		{
@@ -917,10 +922,12 @@ func _build_quests() -> void:
 	ore.giver = "Tovin the Smith"
 	ore.objectives = [_objective(collect, &"iron_ore", 5, "Iron ore")]
 	ore.offer_lines = [
-		"Forge is cold. Ore's stuck behind those cave spiders.",
+		"Forge is cold. Ore's stuck in the hills, and the hills are full of teeth.",
 		"Bring me five chunks of iron ore and I'll make it worth your while.",
 	]
-	ore.reminder_lines = ["Five iron ore. The spiders and bats drag it into their nests."]
+	ore.reminder_lines = [
+		"Five iron ore. Mine it from the cliffs, or take it off the spiders and bats."
+	]
 	ore.complete_lines = ["Good, heavy ore. Here, take this. Fresh off the anvil."]
 	ore.reward_gold = 40
 	ore.reward_xp = 30

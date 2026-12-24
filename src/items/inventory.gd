@@ -1,15 +1,31 @@
 class_name Inventory
 extends RefCounted
 ## Fixed-size slot inventory with stacking. Pure data: UI listens to `changed`.
-## Items with rolled affixes are unique and always take their own slot.
+## Items with rolled affixes or upgrades are unique and always take their own slot.
 
 signal changed
 
+const POUCH_SIZE: int = 24
+## A pouch grows by a row of this many slots when it is full.
+const POUCH_ROW: int = 8
+
 var slots: Array[ItemStack] = []
+## Where materials go instead of the slots (the hero's bag has one, the stash
+## doesn't). It grows, so it always has room; counting, removing and clearing
+## include it. Null = materials take slots like everything else.
+var pouch: Inventory
+## Adds slots instead of turning things away (pouches).
+var grows: bool = false
 
 
 func _init(size: int = 24) -> void:
 	slots.resize(size)
+
+
+func add_pouch() -> void:
+	pouch = Inventory.new(POUCH_SIZE)
+	pouch.grows = true
+	pouch.changed.connect(changed.emit)
 
 
 func size() -> int:
@@ -32,6 +48,8 @@ func add(item: ItemData, count: int = 1) -> int:
 
 ## Adds a stack (plain or unique). Returns how many did NOT fit.
 func add_stack(stack: ItemStack) -> int:
+	if goes_in_pouch(stack.item):
+		return pouch.add_stack(stack)
 	var left: int = stack.count
 	if stack.is_unique():
 		var index: int = free_slot()
@@ -48,6 +66,8 @@ func add_stack(stack: ItemStack) -> int:
 			var moved: int = mini(left, item.stack_size - existing.count)
 			existing.count += moved
 			left -= moved
+	if grows:
+		_grow_for(ceili(float(left) / item.stack_size))
 	for i: int in slots.size():
 		if left == 0:
 			break
@@ -58,6 +78,34 @@ func add_stack(stack: ItemStack) -> int:
 	if left != stack.count:
 		changed.emit()
 	return left
+
+
+func goes_in_pouch(item: ItemData) -> bool:
+	return pouch != null and item.is_material()
+
+
+## Moves the materials in the slots, and those among `others`, to the pouch.
+## Returns the rest of `others`.
+func stow_materials(others: Array[ItemStack] = []) -> Array[ItemStack]:
+	var rest: Array[ItemStack] = []
+	for stack: ItemStack in others:
+		if add_stack_to_pouch(stack) > 0:
+			rest.append(stack)
+	for i: int in slots.size():
+		if slots[i] != null and add_stack_to_pouch(slots[i]) == 0:
+			slots[i] = null
+	changed.emit()
+	return rest
+
+
+## How many of `stack` the pouch did not take (all, if it isn't a material).
+func add_stack_to_pouch(stack: ItemStack) -> int:
+	return pouch.add_stack(stack) if goes_in_pouch(stack.item) else stack.count
+
+
+func _grow_for(stacks: int) -> void:
+	while slots.count(null) < stacks:
+		slots.resize(slots.size() + POUCH_ROW)
 
 
 ## Removes up to `count` of an item. Returns how many were removed.
@@ -73,6 +121,8 @@ func remove(item_id: StringName, count: int = 1) -> int:
 			removed += taken
 			if stack.count == 0:
 				slots[i] = null
+	if pouch != null and removed < count:
+		removed += pouch.remove(item_id, count - removed)
 	if removed > 0:
 		changed.emit()
 	return removed
@@ -102,6 +152,8 @@ func sort(class_data: ClassData = null) -> void:
 	)
 	for i: int in slots.size():
 		slots[i] = merged[i] if i < merged.size() else null
+	if pouch != null:
+		pouch.sort(class_data)
 	changed.emit()
 
 
@@ -125,7 +177,7 @@ func count_of(item_id: StringName) -> int:
 	for stack: ItemStack in slots:
 		if stack != null and stack.item.id == item_id:
 			total += stack.count
-	return total
+	return total + (pouch.count_of(item_id) if pouch != null else 0)
 
 
 ## Index of the first slot holding `item_id`, or -1.
@@ -147,6 +199,8 @@ func used_slots() -> int:
 
 func clear() -> void:
 	slots.fill(null)
+	if pouch != null:
+		pouch.clear()
 	changed.emit()
 
 
@@ -163,6 +217,8 @@ func to_array() -> Array:
 ## slots first.
 func load_array(data: Array) -> Array[ItemStack]:
 	slots.fill(null)
+	if grows and data.size() > slots.size():
+		slots.resize(data.size())
 	var overflow: Array[ItemStack] = []
 	for i: int in data.size():
 		if not data[i] is Dictionary:
@@ -193,12 +249,19 @@ static func _sort_key(stack: ItemStack, class_data: ClassData) -> Array:
 	if equipment != null:
 		group = 0 if class_data == null or class_data.can_use(item) else 1
 		slot = equipment.slot
-	elif item is BagData:
+	elif item is BagData or item is ToolData:
 		group = 1
-		slot = 99
+		slot = 99 if item is BagData else 98
 	elif item.is_usable() or item is AmmoData:
 		group = 2
-	return [group, slot, -item.rarity, item.display_name, -stack.affixes.size(), -stack.count]
+	return [
+		group,
+		slot,
+		-item.rarity,
+		item.display_name,
+		-stack.affixes.size() - stack.upgrade,
+		-stack.count
+	]
 
 
 static func _key_less(a: Array, b: Array) -> bool:

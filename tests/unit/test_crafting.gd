@@ -1,6 +1,6 @@
 extends GutTest
 ## RecipeData rules (skill, materials, gold, bag room, masterwork), the Haven
-## forge's RecipeBook and the Smithing skill.
+## forge's RecipeBook and the Blacksmithing skill.
 
 const WARRIOR: ClassData = preload("res://data/classes/warrior.tres")
 const MAGE: ClassData = preload("res://data/classes/mage.tres")
@@ -8,7 +8,8 @@ const FORGE: RecipeBook = preload("res://data/crafting/haven_forge.tres")
 const IRON_SWORD_RECIPE: RecipeData = preload("res://data/crafting/recipes/iron_sword.tres")
 const POUCH_RECIPE: RecipeData = preload("res://data/crafting/recipes/linen_pouch.tres")
 const AXE_RECIPE: RecipeData = preload("res://data/crafting/recipes/battle_axe.tres")
-const ORE: ItemData = preload("res://data/items/iron_ore.tres")
+const BAR: ItemData = preload("res://data/items/iron_bar.tres")
+const STEEL: ItemData = preload("res://data/items/steel_bar.tres")
 const SILK: ItemData = preload("res://data/items/spider_silk.tres")
 const ESSENCE: ItemData = preload("res://data/items/shade_essence.tres")
 const POTION: ItemData = preload("res://data/items/health_potion.tres")
@@ -34,13 +35,13 @@ func _fill_bag() -> void:
 
 
 func test_craft_takes_materials_and_gold_and_gives_xp() -> void:
-	character.inventory.add(ORE, 7)
+	character.inventory.add(BAR, 5)
 	character.add_gold(25)
 	assert_eq(IRON_SWORD_RECIPE.check(character), RecipeData.Result.OK)
 	var stack: ItemStack = IRON_SWORD_RECIPE.craft(character, rng)
 	assert_not_null(stack)
 	assert_eq(stack.item.id, &"iron_sword")
-	assert_eq(character.inventory.count_of(&"iron_ore"), 2)
+	assert_eq(character.inventory.count_of(&"iron_bar"), 2)
 	assert_eq(character.inventory.count_of(&"iron_sword"), 1)
 	assert_eq(character.gold, 15)
 	assert_eq(character.skill_xp[&"smithing"], IRON_SWORD_RECIPE.xp)
@@ -48,7 +49,7 @@ func test_craft_takes_materials_and_gold_and_gives_xp() -> void:
 
 func test_crafted_gear_rolls_affixes_like_a_drop() -> void:
 	var sword: EquipmentData = IRON_SWORD_RECIPE.output
-	character.inventory.add(ORE, 5)
+	character.inventory.add(BAR, 3)
 	character.add_gold(10)
 	var stack: ItemStack = IRON_SWORD_RECIPE.craft(character, rng)
 	assert_eq(stack.affixes.size(), sword.affix_count(), "no masterwork at the recipe's level")
@@ -56,14 +57,14 @@ func test_crafted_gear_rolls_affixes_like_a_drop() -> void:
 
 func test_check_reports_what_is_missing() -> void:
 	assert_eq(IRON_SWORD_RECIPE.check(character), RecipeData.Result.MISSING)
-	character.inventory.add(ORE, 5)
+	character.inventory.add(BAR, 3)
 	assert_eq(IRON_SWORD_RECIPE.check(character), RecipeData.Result.NO_GOLD)
 	assert_null(IRON_SWORD_RECIPE.craft(character, rng), "nothing crafted")
-	assert_eq(character.inventory.count_of(&"iron_ore"), 5, "nothing taken")
+	assert_eq(character.inventory.count_of(&"iron_bar"), 3, "nothing taken")
 
 
 func test_rare_recipes_need_smithing() -> void:
-	character.inventory.add(ORE, 8)
+	character.inventory.add(STEEL, 3)
 	character.inventory.add(ESSENCE, 3)
 	character.add_gold(100)
 	assert_eq(AXE_RECIPE.check(character), RecipeData.Result.LOW_SKILL)
@@ -73,6 +74,11 @@ func test_rare_recipes_need_smithing() -> void:
 
 func test_full_bag_blocks_unless_an_ingredient_frees_a_slot() -> void:
 	character.add_gold(100)
+	character.inventory.add(SILK, 6)
+	_fill_bag()
+	assert_eq(POUCH_RECIPE.check(character), RecipeData.Result.BAG_FULL, "silk is in the pouch")
+	character.inventory.clear()
+	character.inventory.pouch = null
 	character.inventory.add(SILK, 6)
 	_fill_bag()
 	assert_eq(POUCH_RECIPE.check(character), RecipeData.Result.BAG_FULL, "1 silk would stay")
@@ -96,7 +102,7 @@ func test_masterwork_adds_an_affix() -> void:
 	var sword: EquipmentData = IRON_SWORD_RECIPE.output
 	var extra: int = 0
 	for i: int in 40:
-		character.inventory.add(ORE, 5)
+		character.inventory.add(BAR, 3)
 		character.add_gold(10)
 		var stack: ItemStack = IRON_SWORD_RECIPE.craft(character, rng)
 		character.inventory.remove(&"iron_sword", 1)

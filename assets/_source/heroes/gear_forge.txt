@@ -1,0 +1,12 @@
+# The smith's pieces that fill the iron, steel and obsidian sets (GearLooksForge).
+# Format: see body.txt; "all" and "from=" as in gear_loot.txt.
+
+@ cloak.ironlink_cape all from=cloak.green_cloak swap=G3,g2,h5
+
+@ mantle.ironlink_cape all from=mantle.green_cloak swap=h5,qw,R4
+
+@ shoulders.steel_pauldrons all from=shoulders.iron_pauldrons swap=34,45,5w
+
+@ cloak.steelguard_cape all from=cloak.green_cloak swap=GB,gb,h5
+
+@ mantle.steelguard_cape all from=mantle.green_cloak swap=h5,qw,Rc

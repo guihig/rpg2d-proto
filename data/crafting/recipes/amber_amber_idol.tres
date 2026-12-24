@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="RecipeData" format=3]
 
 [ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_1gmwq"]
-[ext_resource type="Resource" path="res://data/items/raw_amber.tres" id="2_d6rdi"]
+[ext_resource type="Resource" path="res://data/items/red_gold_bar.tres" id="2_d6rdi"]
 [ext_resource type="Resource" path="res://data/items/rustroot.tres" id="3_mco76"]
 [ext_resource type="Resource" path="res://data/items/spirit_shard.tres" id="4_qujxo"]
 [ext_resource type="Resource" path="res://data/items/amber_idol.tres" id="5_yyr6d"]
@@ -10,7 +10,7 @@
 [sub_resource type="Resource" id="Resource_vv4f3"]
 script = ExtResource("1_1gmwq")
 item = ExtResource("2_d6rdi")
-count = 12
+count = 4
 
 [sub_resource type="Resource" id="Resource_cscwx"]
 script = ExtResource("1_1gmwq")

@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_ktoyi"]
+[ext_resource type="Resource" path="res://data/items/red_gold_ore.tres" id="2_hcfy2"]
+[ext_resource type="Resource" path="res://data/items/raw_amber.tres" id="3_hj32p"]
+[ext_resource type="Resource" path="res://data/items/red_gold_bar.tres" id="4_0p20y"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="5_l83rx"]
+
+[sub_resource type="Resource" id="Resource_rxfmk"]
+script = ExtResource("1_ktoyi")
+item = ExtResource("2_hcfy2")
+count = 2
+
+[sub_resource type="Resource" id="Resource_p82ld"]
+script = ExtResource("1_ktoyi")
+item = ExtResource("3_hj32p")
+
+[resource]
+script = ExtResource("5_l83rx")
+id = &"amber_red_gold_bar"
+output = ExtResource("4_0p20y")
+ingredients = Array[ExtResource("1_ktoyi")]([SubResource("Resource_rxfmk"), SubResource("Resource_p82ld")])
+gold_cost = 10
+skill_level = 10
+xp = 120

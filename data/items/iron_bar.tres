@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="1_ceaqr"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_btvxu"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ejlru"]
+atlas = ExtResource("1_ceaqr")
+region = Rect2(48, 1936, 16, 16)
+
+[resource]
+script = ExtResource("2_btvxu")
+id = &"iron_bar"
+display_name = "Iron Bar"
+icon = SubResource("AtlasTexture_ejlru")
+stack_size = 99
+value = 8
+description = "Two chunks of ore and a hot forge."

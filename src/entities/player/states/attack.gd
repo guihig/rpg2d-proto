@@ -133,7 +133,7 @@ func _fire(base: BulletPattern, charged: bool, arrows: int) -> void:
 	var pattern: BulletPattern = base
 	if not charged or Quiver.needs_arrows(hero):
 		var ammo: AmmoData = Quiver.take(hero, arrows) if Quiver.needs_arrows(hero) else null
-		pattern = Shots.build(base, Quiver.weapon(hero), ammo)
+		pattern = Shots.build(base, Quiver.weapon(hero), ammo, Quiver.upgrade_damage(hero))
 		player.abilities.hold(EquipmentData.Slot.RANGED)
 	# A warrior's or rogue's shots train Ranged, not Melee.
 	var ranged: bool = Quiver.needs_arrows(hero)

@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_b1hf6"]
+[ext_resource type="Resource" path="res://data/items/steel_bar.tres" id="2_s8k7f"]
+[ext_resource type="Resource" path="res://data/items/shade_essence.tres" id="3_ijakp"]
+[ext_resource type="Resource" path="res://data/items/steel_pauldrons.tres" id="4_qjc5r"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="5_qikqk"]
+
+[sub_resource type="Resource" id="Resource_nqyiy"]
+script = ExtResource("1_b1hf6")
+item = ExtResource("2_s8k7f")
+count = 3
+
+[sub_resource type="Resource" id="Resource_4rsi5"]
+script = ExtResource("1_b1hf6")
+item = ExtResource("3_ijakp")
+
+[resource]
+script = ExtResource("5_qikqk")
+id = &"steel_pauldrons"
+output = ExtResource("4_qjc5r")
+ingredients = Array[ExtResource("1_b1hf6")]([SubResource("Resource_nqyiy"), SubResource("Resource_4rsi5")])
+gold_cost = 50
+skill_level = 4
+xp = 100

@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_csfav"]
+[ext_resource type="Resource" path="res://data/items/red_gold_bar.tres" id="2_ye6bc"]
+[ext_resource type="Resource" path="res://data/items/spirit_shard.tres" id="3_yla5r"]
+[ext_resource type="Resource" path="res://data/items/sunplate_sabatons.tres" id="4_wojx4"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="5_r5m0d"]
+
+[sub_resource type="Resource" id="Resource_8vi51"]
+script = ExtResource("1_csfav")
+item = ExtResource("2_ye6bc")
+count = 3
+
+[sub_resource type="Resource" id="Resource_2sdsv"]
+script = ExtResource("1_csfav")
+item = ExtResource("3_yla5r")
+count = 2
+
+[resource]
+script = ExtResource("5_r5m0d")
+id = &"amber_sunplate_sabatons"
+output = ExtResource("4_wojx4")
+ingredients = Array[ExtResource("1_csfav")]([SubResource("Resource_8vi51"), SubResource("Resource_2sdsv")])
+gold_cost = 450
+skill_level = 11
+xp = 560

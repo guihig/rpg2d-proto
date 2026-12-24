@@ -6,6 +6,7 @@ extends RefCounted
 
 const ArtPuppets = preload("res://tools/content/art_puppets.gd")
 const TILE: int = 16
+const GATHER_DIR: String = "res://data/gathering/"
 const CHEST: Rect2i = Rect2i(5, 7, 1, 1)
 ## The regions' reach is their mean radius times this (so names change where
 ## you'd expect, between areas).
@@ -36,6 +37,8 @@ func write() -> Error:
 	_people()
 	for i: int in _layout.CAMPS.size():
 		_camp(i, _layout.CAMPS[i])
+	for i: int in _layout.VEINS.size():
+		_vein(i, _layout.VEINS[i])
 	for lair: Array in _layout.LAIRS:
 		_lair(lair)
 	_seal_gate()
@@ -88,6 +91,7 @@ func _ext_resources() -> void:
 		["Script", "res://src/world/overworld/waystone.gd", "waystone"],
 		["Script", "res://src/world/overworld/landmark.gd", "landmark"],
 		["Script", "res://src/world/overworld/rest_spot.gd", "rest"],
+		["Script", "res://src/world/overworld/gather_node.gd", "gather"],
 		["PackedScene", _b.map_path(), "map"],
 		["PackedScene", "res://src/entities/player/player.tscn", "player"],
 		["PackedScene", "res://src/entities/npcs/npc.tscn", "npc"],
@@ -103,6 +107,11 @@ func _ext_resources() -> void:
 	]
 	for kind: String in _layout.ENEMIES:
 		paths.append(["PackedScene", _layout.ENEMIES[kind], "enemy_%s" % kind])
+	var kinds: Array[StringName] = []
+	for vein: Array in _layout.VEINS:
+		if vein[1] not in kinds:
+			kinds.append(vein[1])
+			paths.append(["Resource", GATHER_DIR + "%s.tres" % vein[1], "gather_%s" % vein[1]])
 	for entry: Array in paths:
 		_ext.append('[ext_resource type="%s" path="%s" id="%s"]' % entry)
 
@@ -224,6 +233,13 @@ func _camp(index: int, camp: Array) -> void:
 			points.append("%d, %d" % [at.x, at.y])
 		lines.append("route = PackedVector2Array(%s)" % ", ".join(points))
 	_node("Camp%d" % (index + 1), "Node2D", "World", lines)
+
+
+## A rich vein, there once a run (OpenDungeon._wire_vein).
+func _vein(index: int, vein: Array) -> void:
+	var lines: Array[String] = [_at(vein[0]), 'script = ExtResource("gather")']
+	lines.append('data = ExtResource("gather_%s")\nonce = true' % vein[1])
+	_node("Vein%d" % (index + 1), "Node2D", "World", lines)
 
 
 func _lair(lair: Array) -> void:

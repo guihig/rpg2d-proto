@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="RecipeData" format=3]
 
 [ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_crgs7"]
-[ext_resource type="Resource" path="res://data/items/iron_ore.tres" id="2_nov04"]
+[ext_resource type="Resource" path="res://data/items/steel_bar.tres" id="2_nov04"]
 [ext_resource type="Resource" path="res://data/items/shade_essence.tres" id="3_fr3lj"]
 [ext_resource type="Resource" path="res://data/items/duskforged_blade.tres" id="4_mfbma"]
 [ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="5_nqb8t"]
@@ -9,7 +9,7 @@
 [sub_resource type="Resource" id="Resource_u8455"]
 script = ExtResource("1_crgs7")
 item = ExtResource("2_nov04")
-count = 8
+count = 3
 
 [sub_resource type="Resource" id="Resource_nwqhu"]
 script = ExtResource("1_crgs7")

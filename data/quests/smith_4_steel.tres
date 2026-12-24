@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_x1w18"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_c6tbt"]
+[ext_resource type="Resource" path="res://data/items/garnet.tres" id="3_4sauq"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="4_wc7bx"]
+
+[sub_resource type="Resource" id="Resource_jd3ng"]
+script = ExtResource("1_x1w18")
+kind = 1
+target = &"coal"
+count = 6
+label = "Coal"
+
+[sub_resource type="Resource" id="Resource_gaqc7"]
+script = ExtResource("1_x1w18")
+kind = 3
+target = &"steel_bar"
+count = 2
+label = "Steel bars smelted"
+
+[resource]
+script = ExtResource("4_wc7bx")
+id = &"smith_4_steel"
+title = "Coal and Patience"
+giver = "Tovin the Smith"
+objectives = Array[ExtResource("1_x1w18")]([SubResource("Resource_jd3ng"), SubResource("Resource_gaqc7")])
+requires = Array[StringName]([&"smith_3_bars"])
+offer_lines = PackedStringArray("Iron bends. Steel argues.", "There\'s coal in Whisperwood and down in the Hollow. Six lumps for my fire,", "and two steel bars from your own hands. You\'ll need Mining 3.")
+reminder_lines = PackedStringArray("Six coal for me, two steel bars from you. Look in Whisperwood.")
+complete_lines = PackedStringArray("Hear that ring? That\'s steel.", "Take the garnet. Show me a piece of gear and I\'ll trade one bonus on it for another.")
+reward_gold = 60
+reward_xp = 90
+reward_items = Array[ExtResource("2_c6tbt")]([ExtResource("3_4sauq"), ExtResource("3_4sauq")])
+reward_gear_rarity = 2

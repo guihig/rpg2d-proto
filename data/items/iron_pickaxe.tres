@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ToolData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="1_n1qyv"]
+[ext_resource type="Script" path="res://src/items/tools/tool_data.gd" id="2_2yieb"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_eyq3v"]
+atlas = ExtResource("1_n1qyv")
+region = Rect2(160, 1936, 16, 16)
+
+[resource]
+script = ExtResource("2_2yieb")
+speed = 1.2
+id = &"iron_pickaxe"
+display_name = "Iron Pickaxe"
+icon = SubResource("AtlasTexture_eyq3v")
+rarity = 1
+value = 25
+description = "Keeps its point."
