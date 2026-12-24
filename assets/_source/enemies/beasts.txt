@@ -1,0 +1,345 @@
+# Beasts, the spider and the bat.
+# Read by tools/content/art_enemies.gd. Format and canvas as in ../heroes/body.txt
+# (columns 11/12 are the middle, soles on row 21), but the canvas is larger: columns
+# -3 to 26 and rows -5 to 24 can be used. Side views face RIGHT. How the parts move is in
+# tools/content/enemy_rigs.gd.
+
+@ body.boar side 2 8
+....n..n..n......
+...nmn.mn.mn.....
+..nmmmnmmnmmn....
+.mmmlllmmmmmmmn..
+.mmllllllllmmmm..
+mmmlllllllllmmmm.
+mmmmlllllllmmmmm.
+nmmmmmmmmmmmmmmn.
+nnmmmmmmmmmmmmn..
+.nnnnmmmmmnnnn...
+
+@ head.boar side 13 10
+..mm.....
+.mmmm....
+mmmmmmm..
+mmmmkmmm.
+mmmmkmmjj
+nmmmmmjjk
+nnmmwmjjj
+.nnnwwnn.
+....w....
+
+@ tail.boar side 0 11
+n.
+nn
+.m
+
+@ body.boar front 5 6
+...n..nn..n...
+..nmn.mm.nmn..
+.nmmmnmmnmmmn.
+.mmmmmmmmmmmm.
+mmmmmmmmmmmmmm
+mmmmmmmmmmmmmm
+mmmmmmmmmmmmmm
+nmmmmmmmmmmmmn
+nnmmmmmmmmmmnn
+.nnmmmmmmmmnn.
+..nnnnnnnnnn..
+
+@ head.boar front 6 9
+.mm......mm.
+mmmmllllmmmm
+.mmllllllmm.
+mmkmllllmkmm
+mmkmmmmmmkmm
+mmmmjjjjmmmm
+wmmjjjjjjmmw
+w.mjkjjkjm.w
+ww.jjjjjj.ww
+...nnnnnn...
+
+@ body.boar back 5 6
+...n..nn..n...
+..nmn.mm.nmn..
+.nmmmnmmnmmmn.
+.mmmmmnnmmmmm.
+mmmmnmmmmnmmmm
+mmmmmmmmmmmmmm
+mmllmmnnmmllmm
+mmlllmmnmllmmm
+mmlllmnmmlllmm
+nmmllmmmmllmmn
+.nmmmmmmmmmmn.
+..nnnnnnnnnn..
+
+@ tail.boar back 11 11
+.n
+nn
+n.
+mn
+
+@ body.gnawer side 3 10
+.....99999.....
+...999999998...
+..99990099998..
+.9999000999988.
+99999999999988.
+99999999999888.
+89999999998888.
+.888998888888..
+..8888888877...
+
+@ head.gnawer side 13 11
+..ee.......
+.eEe99.....
+9ee9999....
+99999k99...
+99999k9999.
+8999999999E
+8899988EEEe
+.88888ww...
+......ww...
+
+@ tail.gnawer side -1 15
+e....
+Ee...
+.Ee..
+..EEe
+
+@ body.gnawer front 6 9
+...99999988..
+..9999999988.
+.999999999888
+.999999999888
+9999999999888
+9999999999888
+8999999998887
+.88999988887.
+..888888877..
+
+@ head.gnawer front 6 10
+.ee......ee.
+eEEe9999eEEe
+.ee999999ee.
+..99999999..
+.99k9999k99.
+.99k9999k98.
+.8999EE9988.
+..88EeeE88..
+...8wwww8...
+....w5w5....
+
+@ body.gnawer back 6 9
+...99999988..
+..9990099988.
+.999000999888
+.999009999888
+9999999999888
+9999999999888
+8999999998887
+.89999998887.
+..888888877..
+
+@ ears.gnawer back 7 8
+ee......ee
+Ee......eE
+
+@ tail.gnawer back 11 15
+ee.
+Ee.
+.Ee
+.Ee
+eE.
+E..
+
+@ body.lurker side 2 10
+......8778........
+....887777776.....
+..8877G7777776....
+.88777gG7777766...
+887777777777h766..
+8777777777777zK66.
+8777777777777zK777
+777776677777777776
+67777666K5K5K5K5K.
+.6777766KRRRRRRK..
+..66666665K5K56...
+
+@ body.lurker front 3 10
+.....877778.......
+...88777777766....
+..8877G7777G776...
+.8877gG77777g776..
+.877zz777777zz776.
+8777zK777777Kz7776
+87777777777777777.
+6775K5K5K5K5K5776.
+667KRRRRRRRRRK766.
+.6665K5K5K5K56666.
+...666666666666...
+
+@ body.lurker back 3 10
+.....877778.......
+...8877777766.....
+..8877G77777776...
+.887gGG7777G7776..
+.8777G77777gG776..
+877777777777g77766
+877777766777777776
+67777766667777776.
+667777766777777666
+.6667777777776666.
+...666666666666...
+
+@ abdomen.spider side 1 7
+...33322....
+..34433222..
+.3444332222.
+344433322221
+3443332q2221
+333332qq2221
+333322q22211
+.3322222211.
+..32222211..
+...222111...
+
+@ head.spider side 12 11
+.333..
+33q332
+3qq3q2
+332qq2
+.222w.
+...w..
+
+@ abdomen.spider front 6 5
+...333322...
+..34433222..
+.3444332222.
+334433322221
+333333222221
+333332222211
+333322222211
+.3322222211.
+..22222211..
+
+@ head.spider front 8 12
+.333322.
+3q3333q2
+3qq33qq2
+332qq222
+.322222.
+..w..w..
+
+@ abdomen.spider back 6 7
+...333322...
+..34433222..
+.3444332222.
+33443q322221
+3333qqq22221
+33333q222221
+33332q222211
+3332qqq22211
+.3222q22211.
+..22222211..
+....2211....
+
+@ head.spider back 9 4
+.3332.
+333322
+332222
+
+@ body.bat front 8 7
+p......p
+Pp....pP
+PPp..pPP
+PPPPPPPp
+PPPPPPPp
+PqzPPzqp
+PqqPPqqp
+PPPppPPp
+.PwKKwp.
+.pPPPPp.
+..pppp..
+..p..p..
+
+@ body.bat back 8 7
+p......p
+Pp....pP
+PPp..pPP
+PPPPPPPp
+PPPPPPPp
+PPPvvPPp
+PPvPPPPp
+PPPPPPpp
+.PPPPpp.
+.pPPPpp.
+..pppp..
+..p..p..
+
+@ body.bat side 7 7
+..p..p....
+..Pp.Pp...
+..PPpPP...
+.PPPPPPP..
+PPPPPPPPP.
+PPPPPPzqP.
+pPPPPPqqPP
+pPPPPPPPp.
+.pPPPPwKw.
+..pPPPPp..
+...ppp....
+...p.p....
+
+@ wing_up.bat front 15 3
+.....pp.
+...ppPp.
+..pPPPp.
+.pPPvPpp
+pPPvPPPp
+PPvPPpPp
+PPPp..p.
+pp......
+
+@ wing_mid.bat front 15 8
+..pppppp..
+pPPPPPPPpp
+PPvvvPPPPp
+PPPPPPpPPp
+ppPPp.pp.p
+..pp...p..
+
+@ wing_down.bat front 15 10
+ppp.....
+PPPpp...
+PvPPPp..
+PPvPPPp.
+pPPvPPp.
+.pPPPPPp
+..pp.pPp
+......p.
+
+@ wing_up.bat side 4 1
+p......
+pPp....
+pPPp...
+.pPPp..
+.pPvPp.
+..PPvPp
+..pPPPP
+...pPPP
+
+@ wing_mid.bat side 1 9
+ppppp....
+.pPPPPpp.
+..pPvvPPP
+.pPPPPPPP
+.pp.ppPPp
+.....pp..
+
+@ wing_down.bat side 3 11
+....pPPP
+...pPPvP
+..pPPvPp
+.pPPPPp.
+pPPPpp..
+pPPp....
+pp......

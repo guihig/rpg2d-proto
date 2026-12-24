@@ -39,19 +39,29 @@ Soul** (colorful chibi heroes with bold class silhouettes).
 - **Animation:** 25 frames per view, posed in `HeroMotion`: idle 6 + a blink, walk 8, attack 5
   (wind-up, strike held, settle), hurt 1, roll 4. The head and loose cloth follow the body a
   frame late. `FrameAnimator` plays them; `face(direction)` picks the view (diagonals keep
-  the current one) and the walk speed follows the real speed. Enemies
-  have 2 frames (row 16), doors 4 opening frames, the waystone a 4-frame glow, wall torches a
+  the current one) and the walk speed follows the real speed. Nests and minions
+  have 2 frames, doors 4 opening frames, the waystone a 4-frame glow, wall torches a
   4-frame flicker (an animated tile).
 - **Enemies:** cool and violet tones so they read as hostile against the warm floor; glowing
-  eyes in red/violet.
-- **Bosses** are drawn at native size (Warden 32×32) and shown at scale 1.
+  eyes in red/violet. Regular enemies are drawn like the heroes: pieces with front, back and
+  side views in `assets/_source/enemies/*.txt`, put together and posed by
+  `tools/content/enemy_rigs.gd` (kinds: folk, beast, spider, bat, spirit, blob) at build time
+  into `assets/sprites/enemies.png` (`art_enemies.gd`; layout: `EnemySheet`). 32×32 cells,
+  feet on row 28, 25 frames per view: the heroes' layout with a 4-frame **casting** loop in
+  place of the roll. `EnemyAnimator` plays them from `Enemy.acted` and `Enemy.facing`.
+  New enemy: its pieces, a rig, a name at the END of `EnemySheet.ROWS` and its `TOPS`, and
+  a scene with `vframes` and `row_offset` set (every other scene's `vframes` grows too).
+- **Bosses** are drawn at native size in the atlas and shown at scale 1. `art_enemies.gd`
+  moves the rows of their two drawings into 25 frames (breathe, step or sway, wind up,
+  strike, cast) in `assets/sprites/bosses.png`. They have one view, mirrored for left, so
+  draw them facing RIGHT (or list them in `DRAWN_LEFT`).
   Never scale sprites by fractions; prefer drawing bigger over scaling.
 - **Items:** weapons stand upright, point up (the player's swing rotates the icon). Recolors
   (`from=` + `swap=`) give related items their own icon cheaply.
 
 ## Building the atlas
 ```
-godot --headless -s tools/build_art.gd      # writes world_atlas.png + characters.png
+godot --headless -s tools/build_art.gd      # writes the atlas, characters, enemies, bosses…
 godot --headless --import                   # then re-import
 ```
 Re-running overwrites both PNGs. Edit the sources, not the PNGs:
@@ -152,7 +162,7 @@ Slots kept the roles of the old placeholder atlas, so maps and scenes didn't mov
 | row 12 / 17 | rock terrain, column = corner mask (variant 1 / 2) |
 | row 13 / 18 | cobblestone terrain · row 14 / 19 grass/moss terrain |
 | (0..7, 15) | door opening, 4 frames of 32×16 · (8..11, 15) waystone glow · (12..15, 15) torch |
-| row 16 | 2-frame enemies: bat (0–1), wisp (2–3), shade (4–5), spider (6–7), minion (8–9), boar (10–11), dewling (12–13) |
+| row 16 | old 2-frame enemies, only the minion is still used: bat (0–1), wisp (2–3), shade (4–5), spider (6–7), minion (8–9), boar (10–11), dewling (12–13) |
 | row 24 | water terrain (art_outdoor.gd) · row 25 grassy cliff top (art_terrain.gd; the face is in the scenery sheet) |
 | rows 26–28 | outdoor: fence (10,26), post (11,26), signpost (9,27), crops (6–7,28); invisible blocker (15,26); the rest is free |
 | row 29 | campfire 4 frames (7–10,29); the rest is free (Barkling: 2 frames at (14–15,16)) |
@@ -209,8 +219,8 @@ rogue 3, summoner 4, druid 5, merchant 6, smith 7, elder 8, scout 9, bogwarden 1
 `ClassData.sheet_row`, NPCs with `Npc.sheet_row`.
 
 ## Still to do
-- Enemy views and more enemy frames (they still have 2), enemy attack poses, an animated
-  boss. The hero's weapon is still a rotating item icon.
+- Back views for the bosses and drawn attack poses (theirs are the same drawing, moved).
+  The hero's weapon is still a rotating item icon.
 - Particles.
 
 ## Juice checklist

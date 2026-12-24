@@ -1,8 +1,8 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://src/entities/enemies/enemy.gd" id="1_enemy"]
-[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_sheet"]
-[ext_resource type="Script" path="res://src/core/components/frame_animator.gd" id="40_frames"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies.png" id="2_sheet"]
+[ext_resource type="Script" path="res://src/entities/enemies/enemy_animator.gd" id="40_frames"]
 [ext_resource type="Resource" path="res://data/enemies/lampless_cutter.tres" id="3_data"]
 [ext_resource type="Script" path="res://src/core/components/stats_component.gd" id="4_stats"]
 [ext_resource type="Script" path="res://src/core/components/health_component.gd" id="5_health"]
@@ -18,10 +18,6 @@
 [ext_resource type="Script" path="res://src/entities/enemies/states/dead.gd" id="15_dead"]
 [ext_resource type="Script" path="res://src/core/components/hitbox.gd" id="16_hitbox"]
 [ext_resource type="Script" path="res://src/entities/enemies/states/lunge.gd" id="17_lunge"]
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_body"]
-atlas = ExtResource("2_sheet")
-region = Rect2(96, 944, 32, 16)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_body"]
 radius = 5.0
@@ -40,15 +36,17 @@ script = ExtResource("1_enemy")
 data = ExtResource("3_data")
 
 [node name="Sprite" type="Sprite2D" parent="."]
-texture = SubResource("AtlasTexture_body")
-hframes = 2
+texture = ExtResource("2_sheet")
+offset = Vector2(0, -5)
+hframes = 75
+vframes = 16
+frame = 0
 
-[node name="Frames" type="Node" parent="."]
+[node name="Frames" type="Node" parent="." node_paths=PackedStringArray("sprite")]
 script = ExtResource("40_frames")
 sprite = NodePath("../Sprite")
-count = 2
-fps = 6.0
-
+count = 6
+fps = 5.0
 
 [node name="Collision" type="CollisionShape2D" parent="."]
 position = Vector2(0, 3)

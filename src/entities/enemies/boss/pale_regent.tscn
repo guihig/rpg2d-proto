@@ -1,7 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://src/entities/enemies/boss/boss.gd" id="1_enemy"]
-[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_sheet"]
+[ext_resource type="Texture2D" path="res://assets/sprites/bosses.png" id="2_sheet"]
 [ext_resource type="Resource" path="res://data/enemies/pale_regent.tres" id="3_data"]
 [ext_resource type="Script" path="res://src/core/components/stats_component.gd" id="4_stats"]
 [ext_resource type="Script" path="res://src/core/components/health_component.gd" id="5_health"]
@@ -15,12 +15,8 @@
 [ext_resource type="Script" path="res://src/entities/enemies/states/dead.gd" id="15_dead"]
 [ext_resource type="Script" path="res://src/combat/patterns/pattern_emitter.gd" id="16_emitter"]
 [ext_resource type="Script" path="res://src/core/components/hitbox.gd" id="18_hitbox"]
-[ext_resource type="Script" path="res://src/core/components/frame_animator.gd" id="41_frames"]
+[ext_resource type="Script" path="res://src/entities/enemies/enemy_animator.gd" id="41_frames"]
 [ext_resource type="Script" path="res://src/world/lighting/flicker_light.gd" id="40_light"]
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_body"]
-atlas = ExtResource("2_sheet")
-region = Rect2(0, 944, 96, 48)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_body"]
 radius = 10.0
@@ -47,14 +43,17 @@ color = Color(0, 0, 0, 0.35)
 polygon = PackedVector2Array(-15, -2, 0, -4, 15, -2, 15, 2, 0, 4, -15, 2)
 
 [node name="Sprite" type="Sprite2D" parent="."]
-texture = SubResource("AtlasTexture_body")
-hframes = 2
+texture = ExtResource("2_sheet")
+hframes = 25
+vframes = 11
+frame = 75
 
 [node name="Frames" type="Node" parent="." node_paths=PackedStringArray("sprite")]
 script = ExtResource("41_frames")
 sprite = NodePath("../Sprite")
-count = 2
-fps = 3.0
+count = 6
+fps = 5.0
+row_offset = 75
 
 [node name="Glow" type="PointLight2D" parent="."]
 position = Vector2(0, -6)
