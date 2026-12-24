@@ -32,5 +32,5 @@ script = ExtResource("3_fd8p8")
 id = &"the_nameless_hour"
 display_name = "The Nameless Hour"
 made_for = &"rogue"
-pieces = Array[StringName]([&"hushfang", &"thornkiss", &"nameless_cowl", &"nightweave_leathers"])
+pieces = Array[StringName]([&"hushfang", &"thornkiss", &"whisperlatch", &"nameless_cowl", &"nightweave_leathers"])
 bonuses = Array[ExtResource("1_ouqnk")]([SubResource("Resource_tpuaw"), SubResource("Resource_uhh2g")])

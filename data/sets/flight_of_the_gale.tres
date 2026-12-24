@@ -32,5 +32,5 @@ script = ExtResource("3_7ejnb")
 id = &"flight_of_the_gale"
 display_name = "Flight of the Gale"
 made_for = &"ranger"
-pieces = Array[StringName]([&"skysplinter", &"galewoven_jerkin", &"galewing_cloak"])
+pieces = Array[StringName]([&"skysplinter", &"windwhistle", &"galewoven_jerkin", &"galewing_cloak"])
 bonuses = Array[ExtResource("1_7s5on")]([SubResource("Resource_28vcy"), SubResource("Resource_tk8n2")])

@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="AmmoData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="1_q2fk2"]
+[ext_resource type="Script" path="res://src/items/ammo/ammo_data.gd" id="2_rex5m"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ks3fh"]
+atlas = ExtResource("1_q2fk2")
+region = Rect2(240, 1360, 16, 16)
+
+[resource]
+script = ExtResource("2_rex5m")
+shot_damage = 2
+pierce = 1
+look = &"ember_arrow"
+id = &"ember_arrow"
+display_name = "Ember Arrow"
+icon = SubResource("AtlasTexture_ks3fh")
+rarity = 2
+stack_size = 250
+value = 10
+bundle = 25
+description = "Still burning when it leaves the far side."

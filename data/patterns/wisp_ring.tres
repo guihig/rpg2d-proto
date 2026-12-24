@@ -10,4 +10,5 @@ speed = 55.0
 waves = 2
 wave_delay = 0.35
 rotation_per_wave_degrees = 18.0
+look = &"spirit"
 windup = 0.55

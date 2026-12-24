@@ -8,4 +8,5 @@ count = 3
 spread_degrees = 30.0
 waves = 2
 wave_delay = 0.28
+look = &"seed"
 windup = 0.45

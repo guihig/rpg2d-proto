@@ -47,6 +47,8 @@ var xp: int = 0
 var skill_xp: Dictionary[StringName, int] = {}
 var inventory: Inventory = Inventory.new(INVENTORY_SIZE)
 var stash: Inventory = Inventory.new(STASH_SIZE)
+## The arrows picked in the bag to shoot first (&"" = the strongest). Saved.
+var nocked: StringName = &""
 ## Four bag slots that grow `inventory`.
 var bags: BagSlots = BagSlots.new(inventory)
 var gold: int = 0
@@ -85,7 +87,7 @@ static func create(p_class: ClassData, body: Appearance = null) -> Character:
 	elif p_class != null:
 		character.appearance = Appearance.from_dict(p_class.default_appearance)
 	for item: ItemData in p_class.starting_items:
-		var stack: ItemStack = ItemStack.new(item, 1)
+		var stack: ItemStack = ItemStack.new(item, item.bundle)
 		var equipment_item: EquipmentData = item as EquipmentData
 		if (
 			equipment_item != null
@@ -316,6 +318,17 @@ func _sync_gear_powers() -> void:
 	talents.set_gear_specials(GearSets.specials(equipment))
 
 
+## A save from before bows and arrows: the class's first ones, and its first main
+## weapon if that hand is empty now.
+func _hand_out_ranged_gear() -> void:
+	for item: ItemData in class_data.starting_items:
+		var gear: EquipmentData = item as EquipmentData
+		if gear != null and not gear.is_armor() and not equipment.has(gear.slot):
+			equipment[gear.slot] = ItemStack.new(gear, 1)
+		elif item is AmmoData and inventory.add(item, item.bundle) > 0:
+			stash.add(item, item.bundle)
+
+
 # --- Save data ----------------------------------------------------------
 
 
@@ -335,6 +348,7 @@ func to_dict() -> Dictionary:
 		"appearance": appearance.to_dict(),
 		"world_position": [world_position.x, world_position.y] if has_world_position else [],
 		"inventory": inventory.to_array(),
+		"nocked": String(nocked),
 		"bags": bags.to_array(),
 		"stash": stash.to_array(),
 		"gold": gold,
@@ -372,13 +386,17 @@ static func from_dict(d: Dictionary, class_lookup: Callable) -> Character:
 			continue
 		var stack: ItemStack = ItemStack.from_dict(gear[slot_name])
 		if stack != null:
-			character.equipment[EquipmentData.Slot[slot_name]] = stack
+			# By the item, not the name: wands used to be main weapons.
+			character.equipment[(stack.item as EquipmentData).slot] = stack
 	character.bags.load_array(d.get("bags", []))
 	var overflow: Array[ItemStack] = character.inventory.load_array(d.get("inventory", []))
 	var stash_overflow: Array[ItemStack] = character.stash.load_array(d.get("stash", []))
 	# Old saves had a 24-slot bag: whatever no longer fits waits in the stash.
 	for stack: ItemStack in overflow + stash_overflow:
 		character.stash.add_stack(stack)
+	character.nocked = StringName(str(d.get("nocked", "")))
+	if not d.has("nocked"):
+		character._hand_out_ranged_gear()
 	character.gold = maxi(0, int(d.get("gold", 0)))
 	character.quests.load_dict(d.get("quests", {}))
 	character._sync_talent_points()

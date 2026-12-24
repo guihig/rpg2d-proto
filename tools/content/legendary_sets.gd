@@ -1,7 +1,7 @@
 extends RefCounted
 ## The set each class's legendary gear makes up (see set_content.gd for the
-## format). A class has one weapon slot and two armor pieces in its set, so the
-## first bonus comes with two pieces and the last with all three.
+## format). A class has a main weapon, a ranged one and two armor pieces in its set:
+## the first bonus comes with any two of them and the last with any three.
 ##
 ## The two-piece bonus keeps you alive (legendaries hit harder than epics but
 ## are not tougher), except the warrior's, who is tough enough: it adds speed.
@@ -12,7 +12,7 @@ const DEFS: Dictionary[StringName, Array] = {
 	[
 		"Oath of the Sun",
 		&"warrior",
-		[&"dawnkeeper", &"mountainfall", &"sunforged_helm", &"sunforged_plate"],
+		[&"dawnkeeper", &"mountainfall", &"final_word", &"sunforged_helm", &"sunforged_plate"],
 		[
 			[2, [[&"max_hp", 5], [&"move_speed", 0, 0.05]]],
 			[
@@ -27,7 +27,7 @@ const DEFS: Dictionary[StringName, Array] = {
 	[
 		"Flight of the Gale",
 		&"ranger",
-		[&"skysplinter", &"galewoven_jerkin", &"galewing_cloak"],
+		[&"skysplinter", &"windwhistle", &"galewoven_jerkin", &"galewing_cloak"],
 		[
 			[2, [[&"max_hp", 10], [&"defense", 4]]],
 			[
@@ -57,7 +57,7 @@ const DEFS: Dictionary[StringName, Array] = {
 	[
 		"The Nameless Hour",
 		&"rogue",
-		[&"hushfang", &"thornkiss", &"nameless_cowl", &"nightweave_leathers"],
+		[&"hushfang", &"thornkiss", &"whisperlatch", &"nameless_cowl", &"nightweave_leathers"],
 		[
 			[2, [[&"max_hp", 10], [&"move_speed", 0, 0.04]]],
 			[
@@ -72,7 +72,7 @@ const DEFS: Dictionary[StringName, Array] = {
 	[
 		"Choir of Many",
 		&"summoner",
-		[&"choirbound_rod", &"lanternhorn_circlet", &"many_voices_vestment"],
+		[&"choirbound_rod", &"soulthread_wand", &"lanternhorn_circlet", &"many_voices_vestment"],
 		[
 			[2, [[&"max_hp", 10], [&"defense", 5]]],
 			[
@@ -87,7 +87,7 @@ const DEFS: Dictionary[StringName, Array] = {
 	[
 		"The Eldertide",
 		&"druid",
-		[&"eldest_root", &"eldertide_crown", &"heartgrove_robe"],
+		[&"eldest_root", &"springwake", &"eldertide_crown", &"heartgrove_robe"],
 		[
 			[2, [[&"max_hp", 10], [&"max_mp", 10]]],
 			[3, [[&"power", 0, 0.12]], {&"bloom_heal": 0.25}, "Bloom heals 25% more."],

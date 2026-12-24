@@ -7,6 +7,7 @@ const SPIDER: PackedScene = preload("res://src/entities/enemies/cave_spider.tscn
 const WISP: PackedScene = preload("res://src/entities/enemies/wisp.tscn")
 const POOL_SCRIPT: GDScript = preload("res://src/combat/projectiles/projectile_pool.gd")
 const POTION: ItemData = preload("res://data/items/health_potion.tres")
+const ARROW: AmmoData = preload("res://data/items/plain_arrow.tres")
 
 var level: Node2D
 var player: Player
@@ -20,6 +21,7 @@ func before_each() -> void:
 	SaveManager.save_dir = "user://test_saves_integration/"
 	GameState.new_character(_class_id())
 	GameState.inventory.clear()
+	GameState.inventory.add(ARROW, 20)
 	level = Node2D.new()
 	add_child_autofree(level)
 	player = PLAYER.instantiate()

@@ -1,9 +1,12 @@
 # Art & Asset Pipeline
 
 All art is original and built from text: `tools/build_art.gd` paints
-`assets/tilesets/world_atlas.png` (256×1360, a 16×85 grid of 16 px tiles) and
+`assets/tilesets/world_atlas.png` (256×1376, a 16×86 grid of 16 px tiles) and
 `assets/sprites/characters.png` (heroes and townsfolk, 24×24 frames) from the palette and
-pixel maps in `assets/_source/`. No third-party art is used. (The Kenney Tiny Dungeon
+pixel maps in `assets/_source/`. Shots have their own sheet, `assets/sprites/projectiles.png`: drawings in
+`assets/_source/projectiles.txt`, painted by `tools/content/art_projectiles.gd` in 8 directions,
+plain and with the red rim of enemy bullets; `ProjectileLooks.LOOKS` lists them and says which are magic.
+No third-party art is used. (The Kenney Tiny Dungeon
 placeholder pack was removed in the art pass, 2026-12-21.)
 
 ## Style

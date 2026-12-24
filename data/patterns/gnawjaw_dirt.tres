@@ -8,4 +8,5 @@ count = 5
 spread_degrees = 60.0
 speed = 85.0
 wave_delay = 0.28
+look = &"stone"
 windup = 0.45

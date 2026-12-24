@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="BulletPattern" format=3]
+
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="1_t24fb"]
+
+[resource]
+script = ExtResource("1_t24fb")
+speed = 240.0
+damage = 0
+power = 0.9
+lifetime = 0.55
+look = &"arrow"
+knockback = 95.0
+windup = 0.0

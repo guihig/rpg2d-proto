@@ -1,0 +1,40 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_nx2il"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_31olo"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_rwep4"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_73e74"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8djqt"]
+atlas = ExtResource("2_31olo")
+region = Rect2(64, 1360, 16, 16)
+
+[sub_resource type="Resource" id="Resource_03yvg"]
+script = ExtResource("3_rwep4")
+stat = &"crit_chance"
+flat = 0.05
+
+[sub_resource type="Resource" id="Resource_vs5fg"]
+script = ExtResource("3_rwep4")
+stat = &"move_speed"
+percent = 0.03
+
+[resource]
+script = ExtResource("4_73e74")
+slot = 9
+weapon_type = &"bow"
+modifiers = Array[ExtResource("3_rwep4")]([SubResource("Resource_03yvg"), SubResource("Resource_vs5fg")])
+shot_damage = 5
+affix_pool = ExtResource("1_nx2il")
+made_for = &"ranger"
+specials = Dictionary[StringName, float]({
+&"attack_speed": 0.12
+})
+power_text = "Attacks are 12% faster."
+set_id = &"flight_of_the_gale"
+id = &"windwhistle"
+display_name = "Windwhistle"
+icon = SubResource("AtlasTexture_8djqt")
+rarity = 4
+value = 400
+description = "You hear it after it has hit you."

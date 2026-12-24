@@ -1,16 +1,18 @@
 [gd_resource type="Resource" script_class="ShopData" format=3]
 
-[ext_resource type="Script" path="res://src/items/shop/shop_data.gd" id="1_pjcwd"]
-[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_hdejo"]
-[ext_resource type="Resource" path="res://data/items/health_potion.tres" id="3_cbt71"]
-[ext_resource type="Resource" path="res://data/items/iron_ore.tres" id="4_hoom4"]
-[ext_resource type="Resource" path="res://data/items/linen_pouch.tres" id="5_wlfiy"]
-[ext_resource type="Resource" path="res://data/items/leather_boots.tres" id="6_smpa5"]
-[ext_resource type="Resource" path="res://data/items/kettle_helm.tres" id="7_6kh55"]
+[ext_resource type="Script" path="res://src/items/shop/shop_data.gd" id="1_cbt71"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_hoom4"]
+[ext_resource type="Resource" path="res://data/items/plain_arrow.tres" id="3_wlfiy"]
+[ext_resource type="Resource" path="res://data/items/barbed_arrow.tres" id="4_smpa5"]
+[ext_resource type="Resource" path="res://data/items/health_potion.tres" id="5_6kh55"]
+[ext_resource type="Resource" path="res://data/items/iron_ore.tres" id="6_i2rfy"]
+[ext_resource type="Resource" path="res://data/items/linen_pouch.tres" id="7_w8lvv"]
+[ext_resource type="Resource" path="res://data/items/leather_boots.tres" id="8_rsmt0"]
+[ext_resource type="Resource" path="res://data/items/kettle_helm.tres" id="9_tgw3g"]
 
 [resource]
-script = ExtResource("1_pjcwd")
+script = ExtResource("1_cbt71")
 id = &"burrows_trader"
 display_name = "The Company Store"
 greeting = "Lamp oil's gone. Soup's gone. Everything else has a price."
-stock = Array[ExtResource("2_hdejo")]([ExtResource("3_cbt71"), ExtResource("4_hoom4"), ExtResource("5_wlfiy"), ExtResource("6_smpa5"), ExtResource("7_6kh55")])
+stock = Array[ExtResource("2_hoom4")]([ExtResource("3_wlfiy"), ExtResource("4_smpa5"), ExtResource("5_6kh55"), ExtResource("6_i2rfy"), ExtResource("7_w8lvv"), ExtResource("8_rsmt0"), ExtResource("9_tgw3g")])

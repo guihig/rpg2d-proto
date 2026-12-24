@@ -165,7 +165,7 @@ func _rogue(items: Dictionary) -> void:
 	var rogue: ClassData = ClassData.new()
 	rogue.id = &"rogue"
 	rogue.display_name = "Rogue"
-	rogue.description = "Quick stabs, deadly crits. Hold attack to shadowstep through foes."
+	rogue.description = "Quick stabs, deadly crits. Hold attack to shadowstep; C shoots."
 	_builder._hero(rogue, 3)
 	rogue.base_stats = (
 		_builder
@@ -187,8 +187,27 @@ func _rogue(items: Dictionary) -> void:
 	rogue.main_skill = &"melee"
 	rogue.charged_action = &"shadowstep"
 	rogue.attack_speed = 1.4
-	rogue.allowed_weapon_types = [&"dagger"]
-	rogue.starting_items.append_array([items[&"rusty_dagger"], items[&"health_potion"]])
+	rogue.allowed_weapon_types = [&"dagger", &"bow", &"crossbow"]
+	rogue.shot_time = 0.38
+	rogue.basic_pattern = _builder._save(
+		_builder._pattern(
+			{"speed": 240.0, "damage": 0, "power": 0.9, "lifetime": 0.55, "windup": 0.0}
+		),
+		"res://data/patterns/rogue_shot.tres"
+	)
+	(
+		rogue
+		. starting_items
+		. append_array(
+			[
+				items[&"rusty_dagger"],
+				items[&"short_bow"],
+				items[&"plain_arrow"],
+				items[&"plain_arrow"],
+				items[&"health_potion"],
+			]
+		)
+	)
 	rogue.skills = _builder._skills.for_class(&"rogue")
 	rogue.interrupt = _builder._skills.interrupt_for(&"rogue")
 	_builder._save(rogue, "res://data/classes/rogue.tres")
@@ -221,7 +240,7 @@ func _summoner(items: Dictionary) -> void:
 	summoner.main_skill = &"magic"
 	summoner.basic_pattern = _builder._save(
 		_builder._pattern(
-			{"count": 1, "speed": 170.0, "damage": 1, "lifetime": 0.7, "windup": 0.0}
+			{"count": 1, "speed": 170.0, "damage": 0, "lifetime": 0.7, "windup": 0.0}
 		),
 		"res://data/patterns/summoner_bolt.tres"
 	)
@@ -239,7 +258,9 @@ func _summoner(items: Dictionary) -> void:
 	summoner.max_minions = 2
 	summoner.minion_lifetime = 15.0
 	summoner.allowed_weapon_types = [&"rod", &"wand"]
-	summoner.starting_items.append_array([items[&"bone_rod"], items[&"health_potion"]])
+	summoner.starting_items.append_array(
+		[items[&"bone_rod"], items[&"oak_wand"], items[&"health_potion"]]
+	)
 	summoner.skills = _builder._skills.for_class(&"summoner")
 	summoner.interrupt = _builder._skills.interrupt_for(&"summoner")
 	_builder._save(summoner, "res://data/classes/summoner.tres")
@@ -280,7 +301,7 @@ func _druid(items: Dictionary) -> void:
 						"count": 2,
 						"spread_degrees": 14.0,
 						"speed": 170.0,
-						"damage": 1,
+						"damage": 0,
 						"lifetime": 0.45,
 						"windup": 0.0,
 					}
@@ -312,8 +333,10 @@ func _druid(items: Dictionary) -> void:
 	druid.charged_action = &"bloom"
 	druid.charged_mana_cost = 6
 	druid.bloom_heal = 5
-	druid.allowed_weapon_types = [&"totem", &"staff"]
-	druid.starting_items.append_array([items[&"sapling_totem"], items[&"health_potion"]])
+	druid.allowed_weapon_types = [&"totem", &"staff", &"wand"]
+	druid.starting_items.append_array(
+		[items[&"sapling_totem"], items[&"oak_wand"], items[&"health_potion"]]
+	)
 	druid.skills = _builder._skills.for_class(&"druid")
 	druid.interrupt = _builder._skills.interrupt_for(&"druid")
 	_builder._save(druid, "res://data/classes/druid.tres")

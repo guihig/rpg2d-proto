@@ -15,6 +15,7 @@ spread_degrees = 360.0
 damage = 2
 lifetime = 0.8
 pierce = 2
+look = &"leaf"
 windup = 0.0
 
 [resource]

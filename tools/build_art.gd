@@ -1,7 +1,8 @@
 extends SceneTree
 ## Builds the game's art from text sources:
-##   assets/tilesets/world_atlas.png   tiles, props, items, enemies (16×85 grid of 16 px)
+##   assets/tilesets/world_atlas.png   tiles, props, items, enemies (16×86 grid of 16 px)
 ##   assets/tilesets/scenery.png       trees, bushes, rocks, cave mouths, cliffs
+##   assets/sprites/projectiles.png  the bullets (tools/content/art_projectiles.gd)
 ##   assets/ui/hud.png                 the HUD's wood and brass (tools/content/art_hud.gd)
 ##   assets/ui/book.png                the menus' book (tools/content/art_book.gd)
 ##   assets/sprites/characters.png     heroes and townsfolk, one HeroSheet row each
@@ -28,6 +29,7 @@ const ArtEnemies = preload("res://tools/content/art_enemies.gd")
 const ArtPuppets = preload("res://tools/content/art_puppets.gd")
 const ArtOutdoor = preload("res://tools/content/art_outdoor.gd")
 const ArtScenery = preload("res://tools/content/art_scenery.gd")
+const ArtProjectiles = preload("res://tools/content/art_projectiles.gd")
 const ArtHud = preload("res://tools/content/art_hud.gd")
 const ArtBook = preload("res://tools/content/art_book.gd")
 const BookArtSheet = preload("res://src/ui/book/book_sheet.gd")
@@ -38,7 +40,7 @@ const ART_DIR: String = "res://assets/_source/art/"
 const OUT_PATH: String = "res://assets/tilesets/world_atlas.png"
 const HEROES_PATH: String = "res://assets/sprites/characters.png"
 const TILE: int = 16
-const SHEET: Vector2i = Vector2i(16, 85)
+const SHEET: Vector2i = Vector2i(16, 86)
 const BAYER: Array[int] = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5]
 const SHADOW: Color = Color(0.08, 0.04, 0.12)
 
@@ -69,6 +71,11 @@ func _init() -> void:
 	if err == OK:
 		var scenery: Image = ArtScenery.new().build_sheet()
 		err = scenery.save_png(ProjectSettings.globalize_path(ScenerySheet.PATH))
+	if err == OK:
+		var bullets: RefCounted = ArtProjectiles.new(self)
+		var shots: Image = bullets.build_sheet()
+		err = shots.save_png(ProjectSettings.globalize_path(ProjectileLooks.PATH))
+		errors += bullets.errors
 	if err == OK:
 		var hud: Image = ArtHud.new(self).build_sheet()
 		err = hud.save_png(ProjectSettings.globalize_path(HudArtSheet.PATH))

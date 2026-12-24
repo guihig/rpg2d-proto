@@ -7,4 +7,7 @@ script = ExtResource("1_341pk")
 speed = 190.0
 damage = 2
 lifetime = 0.7
+look = &"spirit"
+homing = 110.0
+knockback = 35.0
 windup = 0.0

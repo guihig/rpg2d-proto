@@ -5,6 +5,7 @@ extends RefCounted
 ## through tools/build_content.gd.
 
 const DungeonGear = preload("res://tools/content/dungeon_gear.gd")
+const RangedContent = preload("res://tools/content/ranged_content.gd")
 
 var _builder: Object
 ## Enemy and boss id -> level.
@@ -30,7 +31,7 @@ func _shop(
 	shop.id = id
 	shop.display_name = title
 	shop.greeting = greeting
-	for item: StringName in stock:
+	for item: StringName in RangedContent.SHOP_ARROWS + stock:
 		shop.stock.append(items[item])
 	_save(shop, "res://data/shops/%s.tres" % id)
 

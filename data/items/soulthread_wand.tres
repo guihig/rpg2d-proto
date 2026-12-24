@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_h3we8"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_j47mu"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_n8syf"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_ngl3q"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sinx6"]
+atlas = ExtResource("2_j47mu")
+region = Rect2(176, 1360, 16, 16)
+
+[sub_resource type="Resource" id="Resource_m423n"]
+script = ExtResource("3_n8syf")
+stat = &"max_mp"
+flat = 10.0
+
+[resource]
+script = ExtResource("4_ngl3q")
+slot = 9
+weapon_type = &"wand"
+modifiers = Array[ExtResource("3_n8syf")]([SubResource("Resource_m423n")])
+shot_damage = 5
+shot_look = &"spirit"
+affix_pool = ExtResource("1_h3we8")
+made_for = &"summoner"
+specials = Dictionary[StringName, float]({
+&"minion_haste": 0.15
+})
+power_text = "Your spirits shoot 15% faster."
+set_id = &"choir_of_many"
+id = &"soulthread_wand"
+display_name = "Soulthread Wand"
+icon = SubResource("AtlasTexture_sinx6")
+rarity = 4
+value = 400
+description = "Every spirit it touches is tied to the next."

@@ -1,17 +1,33 @@
 class_name Projectile
 extends Hitbox
-## Pooled bullet. A Hitbox that flies straight, and returns to its pool when it
-## hits a hurtbox, touches a wall (physics layer "world") or runs out of lifetime.
+## Pooled bullet. A Hitbox that flies straight (a hero's wand bolts bend a little),
+## and returns to its pool when it hits a hurtbox, touches a wall (physics layer
+## "world") or runs out of lifetime. ProjectileLooks says how it looks and what it is.
 
 const WORLD_MASK: int = 1
+const SHEET: Texture2D = preload(ProjectileLooks.PATH)
+## A thing in the air throws a shadow this far below it.
+const HEIGHT: float = 7.0
+const SHADOW: Color = Color(0.0, 0.0, 0.0, 0.28)
+const FLICKER: float = 0.09
+## Homing bullets look for foes this near and this far off their way.
+const SEEK_RANGE: float = 70.0
+const SEEK_ARC: float = 0.9
+const SEEK_EVERY: float = 0.08
 
 var velocity: Vector2 = Vector2.ZERO
 var active: bool = false
 var pool: ProjectilePool
-var color: Color = Color("ff4f6d")
+var look: StringName = ProjectileLooks.FALLBACK
+## Radians per second it turns toward the closest foe ahead.
+var homing: float = 0.0
 
 var _life: float = 0.0
 var _pierce_left: int = 0
+var _age: float = 0.0
+var _frame: int = 0
+var _seek_left: float = 0.0
+var _prey: Node2D
 
 
 func _ready() -> void:
@@ -36,7 +52,14 @@ func launch(
 	base_damage = damage
 	power = 1.0
 	collision_mask = hurtbox_mask | WORLD_MASK
-	color = Color("ff4f6d") if p_team == &"enemy" else Color("6fe3ff")
+	look = ProjectileLooks.FALLBACK
+	damage_type = DamageCalc.MAGIC
+	knockback_force = 60.0
+	homing = 0.0
+	_age = 0.0
+	_frame = 0
+	_seek_left = 0.0
+	_prey = null
 	_life = lifetime
 	_pierce_left = 0
 	source_node = null
@@ -66,6 +89,15 @@ func configure_source(
 	_pierce_left = p_pierce
 
 
+## Takes the pattern's look, and with it what kind of hit this is.
+func dress(pattern: BulletPattern) -> void:
+	look = pattern.look if ProjectileLooks.has(pattern.look) else ProjectileLooks.FALLBACK
+	damage_type = DamageCalc.MAGIC if ProjectileLooks.is_magic(look) else DamageCalc.PHYSICAL
+	knockback_force = pattern.knockback
+	homing = deg_to_rad(pattern.homing)
+	queue_redraw()
+
+
 ## Returns the projectile to the pool. Safe to call more than once.
 func recycle() -> void:
 	if not active:
@@ -88,24 +120,85 @@ func park() -> void:
 
 
 func _physics_process(delta: float) -> void:
+	if homing > 0.0:
+		_bend(delta)
 	position += velocity * delta
 	_life -= delta
+	_age += delta
+	var frame: int = int(_age / FLICKER) % ProjectileLooks.FRAMES
+	if frame != _frame and damage_type == DamageCalc.MAGIC:
+		_frame = frame
+		queue_redraw()
 	if _life <= 0.0:
+		_leave_mark(false)
 		recycle()
 
 
+func _bend(delta: float) -> void:
+	_seek_left -= delta
+	if _seek_left <= 0.0:
+		_seek_left = SEEK_EVERY
+		_prey = _closest_ahead()
+	if not is_instance_valid(_prey):
+		return
+	var off: float = velocity.angle_to(_prey.global_position - global_position)
+	velocity = velocity.rotated(clampf(off, -homing * delta, homing * delta))
+	queue_redraw()
+
+
+func _closest_ahead() -> Node2D:
+	var best: Node2D = null
+	var best_distance: float = SEEK_RANGE
+	for node: Node in get_tree().get_nodes_in_group(Enemy.GROUP):
+		var enemy: Enemy = node as Enemy
+		if enemy == null or enemy.health.is_dead() or _already_hit.has(enemy.hurtbox):
+			continue
+		var offset: Vector2 = enemy.global_position - global_position
+		if offset.length() < best_distance and absf(velocity.angle_to(offset)) < SEEK_ARC:
+			best = enemy
+			best_distance = offset.length()
+	return best
+
+
 func _on_body_entered(_body: Node2D) -> void:
+	if active:
+		_leave_mark(false)
+		if team == &"player":
+			Audio.play_at(
+				&"magic_fizz" if damage_type == DamageCalc.MAGIC else &"arrow_stick",
+				global_position
+			)
 	recycle()
 
 
 func _on_hit(_hurtbox: Hurtbox, _info: DamageInfo) -> void:
+	_leave_mark(true)
 	if _pierce_left > 0:
 		_pierce_left -= 1
 		return
 	recycle()
 
 
+## A spell bursts; a thing breaks on a body, and sticks in anything else.
+func _leave_mark(on_body: bool) -> void:
+	var kind: ShotMark.Kind = ShotMark.Kind.BURST
+	if damage_type != DamageCalc.MAGIC:
+		kind = ShotMark.Kind.SPLINTERS if on_body else ShotMark.Kind.STUCK
+	if pool != null:
+		ShotMark.leave(
+			pool.get_parent(), global_position, kind, look, velocity.angle(), team == &"enemy"
+		)
+
+
 func _draw() -> void:
-	draw_circle(Vector2.ZERO, 3.5, Color(0, 0, 0, 0.6))
-	draw_circle(Vector2.ZERO, 2.5, color)
-	draw_circle(Vector2.ZERO, 1.0, Color.WHITE)
+	var cell: Vector2 = Vector2.ONE * ProjectileLooks.CELL
+	var region: Rect2 = ProjectileLooks.region(look, velocity.angle(), _frame, team == &"enemy")
+	if damage_type == DamageCalc.MAGIC:
+		var glow: Color = ProjectileLooks.bright(look)
+		draw_circle(Vector2.ZERO, 9.0, Color(glow, 0.1))
+		draw_circle(Vector2.ZERO, 6.0, Color(glow, 0.16))
+	else:
+		draw_texture_rect_region(
+			SHEET, Rect2(-cell / 2.0 + Vector2(0, HEIGHT), cell), region, SHADOW
+		)
+	draw_texture_rect_region(SHEET, Rect2(-cell / 2.0, cell), region)

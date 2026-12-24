@@ -8,6 +8,7 @@ const ROW_PITCH: float = 24.0
 const KEYS: Array[Array] = [
 	["WASD", "move"],
 	["J / left mouse", "attack (hold: charged)"],
+	["C / middle mouse", "shoot your bow, crossbow or wand"],
 	["Space", "dodge"],
 	["F / right mouse", "interrupt a cast"],
 	["1  2  3", "skills"],

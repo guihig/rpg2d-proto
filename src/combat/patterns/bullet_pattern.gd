@@ -15,6 +15,12 @@ extends Resource
 @export var lifetime: float = 3.0
 ## Extra targets each bullet passes through (0 = stops at the first hit).
 @export_range(0, 10) var pierce: int = 0
+## How the bullets look, and by that what they are: physical ones are stopped by
+## armor, magic ones only half (ProjectileLooks).
+@export var look: StringName = &""
+## Degrees per second a bullet bends toward the closest foe ahead (0 = straight).
+@export var homing: float = 0.0
+@export var knockback: float = 60.0
 ## Telegraph time before the first wave (enemy flashes so players can react).
 @export var windup: float = 0.35
 

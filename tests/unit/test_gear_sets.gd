@@ -81,7 +81,7 @@ func test_either_weapon_of_a_class_completes_its_set() -> void:
 	for weapon: StringName in [&"dawnkeeper", &"mountainfall"]:
 		var hero: Character = _hero(&"warrior", [weapon, &"sunforged_helm", &"sunforged_plate"])
 		assert_eq(GearSets.count(hero.equipment, &"oath_of_the_sun"), 3, weapon)
-	assert_eq(GearSetData.get_set(&"oath_of_the_sun").size(), 3)
+	assert_eq(GearSetData.get_set(&"oath_of_the_sun").size(), 4, "with the crossbow")
 
 
 func test_taking_a_piece_off_ends_the_bonus() -> void:
@@ -110,7 +110,7 @@ func test_tooltip_shows_the_set_and_what_a_swap_does_to_it() -> void:
 	var hero: Character = _hero(&"warrior", [&"sunforged_helm", &"sunforged_plate", &"iron_sword"])
 	var hammer: ItemStack = ItemStack.new(ItemDB.get_item(&"mountainfall"))
 	var text: String = ItemTooltip.bbcode(hammer, hero)
-	assert_string_contains(text, "Oath of the Sun (2/3)")
+	assert_string_contains(text, "Oath of the Sun (2/4)")
 	assert_string_contains(text, "Gains a set bonus")
 	_wear(hero, &"mountainfall")
 	var sword: ItemStack = ItemStack.new(ItemDB.get_item(&"iron_sword"))

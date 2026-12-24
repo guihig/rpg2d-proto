@@ -10,4 +10,5 @@ speed = 68.0
 damage = 5
 waves = 2
 wave_delay = 0.28
+look = &"ember"
 windup = 0.45

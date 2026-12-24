@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_3y7c6"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_u7p0s"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_ldqfj"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_j0bjc"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xpkub"]
+atlas = ExtResource("2_u7p0s")
+region = Rect2(0, 1360, 16, 16)
+
+[resource]
+script = ExtResource("4_j0bjc")
+slot = 9
+weapon_type = &"bow"
+shot_damage = 1
+affix_pool = ExtResource("1_3y7c6")
+id = &"short_bow"
+display_name = "Short Bow"
+icon = SubResource("AtlasTexture_xpkub")
+value = 5
+description = "Bends easily. So did its maker."

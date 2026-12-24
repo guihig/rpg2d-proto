@@ -196,7 +196,7 @@ static func _sort_key(stack: ItemStack, class_data: ClassData) -> Array:
 	elif item is BagData:
 		group = 1
 		slot = 99
-	elif item.is_usable():
+	elif item.is_usable() or item is AmmoData:
 		group = 2
 	return [group, slot, -item.rarity, item.display_name, -stack.affixes.size(), -stack.count]
 

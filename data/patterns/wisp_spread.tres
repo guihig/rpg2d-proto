@@ -9,4 +9,5 @@ spread_degrees = 36.0
 speed = 85.0
 waves = 3
 wave_delay = 0.18
+look = &"spirit"
 windup = 0.4

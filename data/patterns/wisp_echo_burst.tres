@@ -13,4 +13,5 @@ wave_delay = 0.12
 rotation_per_wave_degrees = 11.25
 lifetime = 0.6
 pierce = 1
+look = &"spirit"
 windup = 0.0

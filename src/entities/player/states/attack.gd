@@ -1,15 +1,16 @@
 extends PlayerState
 ## Melee: slash (arc in front) or charged spin (full circle).
-## Ranged: fires the class's basic or charged BulletPattern toward `facing`.
+## Ranged: a shot from the bow, crossbow or wand toward `facing`, or the class's
+## charged pattern. Casters and the ranger tap for it, everyone can press shoot (C).
+## Without a ranged weapon or arrows they fight with the main weapon like the rest.
 ## ClassData.charged_action swaps the charged attack: shadowstep (dash strike,
 ## untouchable), summon (bind a spirit), bloom (heal + charged pattern).
-## data: {"charged": bool}
+## data: {"charged": bool, "shoot": bool}
 
 const SLASH_TIME: float = 0.26
 const SPIN_TIME: float = 0.42
 const SLASH_ARC: float = 2.2
 const LUNGE_SPEED: float = 60.0
-const SHOT_TIME: float = 0.2
 const CHARGED_SHOT_TIME: float = 0.34
 const RECOIL_SPEED: float = 35.0
 ## Walking speed kept while attacking (attacks never root you in place).
@@ -34,6 +35,8 @@ var _dashing: bool = false
 var _move_factor: float = MOVE_FACTOR
 ## Attack pressed during this attack: start the next one right after.
 var _queued: bool = false
+## Same for the shoot key.
+var _shot_queued: bool = false
 ## Arc (radians) in which this swing cuts enemy bullets; negative: none.
 var _cut_arc: float = -1.0
 var _power_before: float = 1.0
@@ -46,24 +49,31 @@ func enter(_previous: StringName, data: Dictionary) -> void:
 	_dashing = false
 	_second_pulse = false
 	_queued = false
+	_shot_queued = false
 	_cut_arc = -1.0
 	_move_factor = HEAVY_MOVE_FACTOR if charged else MOVE_FACTOR
 	if player.character.talents.value(&"free_moving") > 0.0:
 		_move_factor = 1.0
-	player.weapon_sprite.visible = player.weapon_sprite.texture != null
 	var action: StringName = player.character.class_data.charged_action
 	if charged and not player.abilities.pay_charged_cost():
 		charged = false
+	var shoot: bool = data.get("shoot", false)
+	var sound: String = (
+		"%s_%s" % ["charged" if charged else "attack", player.character.class_data.id]
+	)
+	player.abilities.hold(EquipmentData.Slot.WEAPON)
 	if charged and action == &"shadowstep":
 		_enter_shadowstep()
 	elif charged and action == &"summon":
 		_enter_summon()
-	elif player.is_ranged():
-		_enter_ranged(charged)
+	elif charged and player.is_ranged() and _can_charge():
+		_enter_charged_shot()
+	elif not charged and (shoot or player.is_ranged()) and player.abilities.can_shoot():
+		sound = _enter_shot(sound)
 	else:
 		_enter_melee(charged)
-	var kind: String = "charged" if charged else "attack"
-	Audio.play(StringName("%s_%s" % [kind, player.character.class_data.id]))
+	player.weapon_sprite.visible = player.weapon_sprite.texture != null
+	Audio.play(StringName(sound))
 	if player.animator != null:
 		player.animator.play_attack(_duration)
 
@@ -91,21 +101,47 @@ func _enter_melee(charged: bool) -> void:
 		_nudge(player.facing * LUNGE_SPEED)
 
 
-func _enter_ranged(charged: bool) -> void:
+## The ranger's volley needs a bow and arrows; casters' charged spells need nothing.
+func _can_charge() -> bool:
+	return player.character.class_data.attack_stat == &"magic" or player.abilities.can_shoot()
+
+
+## One shot of the ranged weapon. Returns what it sounds like: casters have a sound
+## of their own, bows and crossbows theirs.
+func _enter_shot(sound: String) -> String:
 	var class_data: ClassData = player.character.class_data
-	var pattern: BulletPattern = player.boosted_pattern(
-		class_data.charged_pattern if charged else class_data.basic_pattern, charged
-	)
+	var weapon: EquipmentData = Quiver.weapon(player.character)
 	var speed: float = 1.0 + player.character.talents.value(&"attack_speed")
-	_duration = CHARGED_SHOT_TIME if charged else SHOT_TIME / speed
+	_duration = class_data.shot_time * weapon.shot_time / speed
+	_fire(class_data.basic_pattern, false, 1)
+	return "shot_%s" % weapon.weapon_type if weapon.uses_arrows() else sound
+
+
+func _enter_charged_shot() -> void:
+	var class_data: ClassData = player.character.class_data
+	_duration = CHARGED_SHOT_TIME
+	_fire(class_data.charged_pattern, true, class_data.charged_arrows)
+	Fx.shake(0.15)
+	if class_data.charged_action == &"bloom":
+		player.abilities.bloom()
+
+
+## Shoots `base` with the ranged weapon in hand, taking up to `arrows` for it. The
+## casters' charged spells come from their staff, rod or totem instead.
+func _fire(base: BulletPattern, charged: bool, arrows: int) -> void:
+	var hero: Character = player.character
+	var pattern: BulletPattern = base
+	if not charged or Quiver.needs_arrows(hero):
+		var ammo: AmmoData = Quiver.take(hero, arrows) if Quiver.needs_arrows(hero) else null
+		pattern = Shots.build(base, Quiver.weapon(hero), ammo)
+		player.abilities.hold(EquipmentData.Slot.RANGED)
+	# A warrior's or rogue's shots train Ranged, not Melee.
+	var ranged: bool = Quiver.needs_arrows(hero)
+	player.emitter.skill = &"ranged" if ranged else hero.class_data.main_skill
 	player.weapon_pivot.rotation = player.facing.angle()
 	if pattern != null:
-		player.emitter.fire(pattern, player.facing)
+		player.emitter.fire(player.boosted_pattern(pattern, charged), player.facing)
 	_nudge(-player.facing * RECOIL_SPEED)
-	if charged:
-		Fx.shake(0.15)
-		if class_data.charged_action == &"bloom":
-			player.abilities.bloom()
 
 
 ## Rogue: dash through enemies along `facing`, untouchable, hitting all of them.
@@ -180,7 +216,9 @@ func physics_update(delta: float) -> void:
 		player.movement.decelerate(delta)
 	player.movement.move(player)
 	if _time >= _duration:
-		if _queued:
+		if _shot_queued and player.abilities.can_shoot():
+			transition_to(&"Attack", {"shoot": true})
+		elif _queued:
 			transition_to(&"Charge")
 		else:
 			transition_to(&"Move" if input != Vector2.ZERO else &"Idle")
@@ -189,6 +227,10 @@ func physics_update(delta: float) -> void:
 func handle_input(event: InputEvent) -> void:
 	if event.is_action_pressed(&"attack"):
 		_queued = true
+		_shot_queued = false
+		player.aim_with_mouse = event is InputEventMouseButton
+	elif event.is_action_pressed(&"shoot"):
+		_shot_queued = true
 		player.aim_with_mouse = event is InputEventMouseButton
 	# Dodge cancels any attack except a shadowstep in progress.
 	elif event.is_action_pressed(&"dodge") and player.can_dodge() and not _dashing:

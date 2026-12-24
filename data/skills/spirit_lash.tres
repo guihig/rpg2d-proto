@@ -15,6 +15,7 @@ spread_degrees = 24.0
 speed = 190.0
 damage = 2
 lifetime = 0.6
+look = &"spirit"
 windup = 0.0
 
 [resource]

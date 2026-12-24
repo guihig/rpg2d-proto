@@ -4,6 +4,10 @@ extends RefCounted
 
 ## Defense constant: defense == DEFENSE_K halves incoming damage.
 const DEFENSE_K: float = 50.0
+## Damage types: armor counts only this much against magic.
+const PHYSICAL: StringName = &"physical"
+const MAGIC: StringName = &"magic"
+const MAGIC_DEFENSE: float = 0.5
 
 
 ## Outgoing damage before the target's defense. Returns {amount: int, is_crit: bool}.
@@ -21,6 +25,11 @@ static func roll_outgoing(
 	if is_crit:
 		raw *= crit_multiplier
 	return {"amount": maxi(1, roundi(raw)), "is_crit": is_crit}
+
+
+## The share of `defense` that counts against a hit of `type`.
+static func defense_against(type: StringName, defense: float) -> float:
+	return defense * MAGIC_DEFENSE if type == MAGIC else defense
 
 
 ## Damage after defense, using diminishing returns: raw * K / (K + defense).

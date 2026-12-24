@@ -206,8 +206,6 @@ func _refresh_look() -> void:
 func refresh_stats() -> void:
 	stats.set_base(character.stat_block())
 	stats.replace_modifiers(MOD_SOURCES, character.modifiers())
-	var weapon: ItemStack = character.equipped(EquipmentData.Slot.WEAPON)
-	weapon_sprite.texture = weapon.item.icon if weapon != null else null
 	mana = minf(mana, max_mana())
 	_refresh_look()
 
@@ -293,6 +291,13 @@ func handle_action_input(state: State, event: InputEvent) -> bool:
 		if aim_with_mouse:
 			face_mouse()
 		state.transition_to(&"Charge")
+		return true
+	if event.is_action_pressed(&"shoot"):
+		aim_with_mouse = event is InputEventMouseButton
+		if abilities.can_shoot(true):
+			if aim_with_mouse:
+				face_mouse()
+			state.transition_to(&"Attack", {"shoot": true})
 		return true
 	if event.is_action_pressed(&"dodge") and can_dodge():
 		state.transition_to(&"Dodge")

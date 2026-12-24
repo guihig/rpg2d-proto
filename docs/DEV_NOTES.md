@@ -314,6 +314,17 @@ weak spots, and ideas not yet done. Update it when you finish a feature (alongsi
     winds up; damage and timing are unchanged. Weak spots: left is the side view mirrored, so
     its light flips, and wide bosses look narrow from the side.
 
+40. **Bows, arrows, wands; magic against things** (2026-12-24), user: "hunters, warriors, and rogues
+    should have a bow/crossbow", with arrows "you have to buy or craft", casters "a wand", and
+    "rework the magic projectiles versus the physical one".
+    - Chosen, not asked for: ranged weapons get their own slot (nobody gives up a sword or staff);
+      out of arrows the ranger fights with the spear and the melee classes just can't shoot; the
+      charged spells come from the staff, so a caster without a wand still has them.
+    - Wands used to be main weapons. Old saves: worn gear moves to its item's own slot, and a save
+      without `nocked` gets the class's starting ranged weapon and arrows once.
+    - A ranged weapon's damage (`shot_damage`) counts for shots only, or two weapons would add up.
+    - Enemy bullets have a red rim, since a hero's and an enemy's magic can share a color.
+
 ## Design decisions and why
 - **Crafting** (`tools/content/craft_content.gd`):
   - Recipes make items that also drop, so crafting is a reliable path to gear, not the only
@@ -469,6 +480,14 @@ druid 38/69. Deaths over the Hollow and the raid, six classes: 10 with, 34 witho
 and luck is large: the mage's raid went from 0 to 12 deaths between seeds of one build. The bot
 kicks 0.5 s into every cast; people will miss some.
 
+**Ranged weapons** (2026-12-24, against main; 90 s hunts at each zone's level, dungeon clears on
+two seeds): casters' XP per minute 87-116% of before, ranger 83-193% (up most on the ridge, where the
+bow and barbed arrows help; at level 10 it is 106%). Dungeon clears take about as long as before.
+A ranger uses 50-60 arrows a minute, 240-390 per dungeon clear (plain: 3 gold for 25). A warrior
+bot that shoots on the way in earns about 15-30% less XP per minute than one that only swings
+(it stands still to shoot); without shooting they are as before. The rogue loses nothing. The mage's raid still
+varies from 0 to 7 deaths between seeds.
+
 **Gear tiers** (2026-12-24, level 9, best set of each rarity with random affixes, no
 talents; average hit counting crits, and HP counting defense). Calculated, not played:
 | Hit / HP | all rare | all epic | all legendary, with its set |
@@ -489,6 +508,8 @@ legendary, 23% epic.
 ## Known issues / weak spots
 - All dungeons: the summoner still kills bosses fastest (about 1.5x the mage and druid), the mage dies most. Balance
   comes from bots at one level per dungeon. A drop left on the floor is lost if you die or leave.
+- No dungeon boss drops a bow or crossbow yet. For the warrior the bow is for foes they can't reach,
+  not for more damage. The "Gear tiers" table predates the ranged slot.
 - The raid is hard for the mage and the rogue (3 and 6 bot deaths in the last runs). Knobs:
   `SPELL_POWER`, `BOSS_POWER`, `TOUGHNESS` in `enemy_roles.gd`.
 - Enemies never hunt the hound or the treant, and both hide behind big bosses.

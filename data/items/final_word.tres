@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_h1r20"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_0hj1q"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_q4fsw"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_nsiyr"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_arvm0"]
+atlas = ExtResource("2_0hj1q")
+region = Rect2(144, 1360, 16, 16)
+
+[sub_resource type="Resource" id="Resource_4v30t"]
+script = ExtResource("3_q4fsw")
+stat = &"max_hp"
+flat = 6.0
+
+[resource]
+script = ExtResource("4_nsiyr")
+slot = 9
+weapon_type = &"crossbow"
+modifiers = Array[ExtResource("3_q4fsw")]([SubResource("Resource_4v30t")])
+shot_damage = 5
+shot_power = 1.5
+shot_speed = 1.2
+shot_pierce = 1
+shot_time = 1.55
+affix_pool = ExtResource("1_h1r20")
+made_for = &"warrior"
+specials = Dictionary[StringName, float]({
+&"unhurt_foes": 0.25
+})
+power_text = "You deal 25% more damage to foes at full health."
+set_id = &"oath_of_the_sun"
+id = &"final_word"
+display_name = "The Final Word"
+icon = SubResource("AtlasTexture_arvm0")
+rarity = 4
+value = 400
+description = "There is no answer to it."

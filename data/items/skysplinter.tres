@@ -33,7 +33,7 @@ made_for = &"ranger"
 specials = Dictionary[StringName, float]({
 &"extra_shots": 1.0
 })
-power_text = "Basic attacks throw one more shot."
+power_text = "Basic attacks shoot one more arrow."
 set_id = &"flight_of_the_gale"
 id = &"skysplinter"
 display_name = "Skysplinter"

@@ -10,4 +10,5 @@ speed = 62.0
 damage = 4
 waves = 2
 wave_delay = 0.28
+look = &"moon"
 windup = 0.45

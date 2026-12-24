@@ -8,4 +8,5 @@ count = 12
 spread_degrees = 360.0
 speed = 56.0
 wave_delay = 0.28
+look = &"thorn"
 windup = 0.45

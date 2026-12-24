@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_eiiar"]
+[ext_resource type="Resource" path="res://data/items/iron_ore.tres" id="2_i0m84"]
+[ext_resource type="Resource" path="res://data/items/spider_silk.tres" id="3_ybbrf"]
+[ext_resource type="Resource" path="res://data/items/barbed_arrow.tres" id="4_y17t6"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="5_8ic4b"]
+
+[sub_resource type="Resource" id="Resource_ajptn"]
+script = ExtResource("1_eiiar")
+item = ExtResource("2_i0m84")
+count = 2
+
+[sub_resource type="Resource" id="Resource_5rgqq"]
+script = ExtResource("1_eiiar")
+item = ExtResource("3_ybbrf")
+
+[resource]
+script = ExtResource("5_8ic4b")
+id = &"barbed_arrow"
+output = ExtResource("4_y17t6")
+output_count = 30
+ingredients = Array[ExtResource("1_eiiar")]([SubResource("Resource_ajptn"), SubResource("Resource_5rgqq")])
+gold_cost = 3
+skill_level = 2
+xp = 14

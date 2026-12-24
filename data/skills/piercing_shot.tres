@@ -14,6 +14,7 @@ speed = 330.0
 damage = 4
 lifetime = 0.6
 pierce = 5
+look = &"arrow"
 windup = 0.0
 
 [resource]

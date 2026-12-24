@@ -12,6 +12,7 @@ const SkillContent = preload("res://tools/content/skill_content.gd")
 const CraftContent = preload("res://tools/content/craft_content.gd")
 const AlchemyContent = preload("res://tools/content/alchemy_content.gd")
 const WeaponContent = preload("res://tools/content/weapon_content.gd")
+const RangedContent = preload("res://tools/content/ranged_content.gd")
 const ArmorContent = preload("res://tools/content/armor_content.gd")
 const SetContent = preload("res://tools/content/set_content.gd")
 const DungeonGear = preload("res://tools/content/dungeon_gear.gd")
@@ -30,6 +31,8 @@ var _skills: SkillContent
 var _crafting: CraftContent
 var _weapons: WeaponContent
 var _armor: ArmorContent
+var _ranged: RangedContent
+var _armor_affixes: AffixPool
 
 
 func _init() -> void:
@@ -40,18 +43,21 @@ func _init() -> void:
 	_crafting = CraftContent.new(self)
 	_weapons = WeaponContent.new(self)
 	_armor = ArmorContent.new(self)
+	_ranged = RangedContent.new(self)
+	_armor_affixes = _build_armor_affixes()
 	var affixes: AffixPool = _build_affixes()
 	_build_items(affixes)
 	_more_classes.build_items(affixes, _items)
 	_weapons.build_items(affixes, _items)
 	DungeonGear.build_weapons(self, affixes, _items)
+	_ranged.build_items(_armor_affixes, _items)
 	_more_classes.build_bags(_items)
 	_items[&"wisp_echo"] = _extra.build_echoes()
 	_extra.build_thorns()
 	_crafting.build_materials(_items)
 	var alchemy: AlchemyContent = AlchemyContent.new(self)
 	alchemy.build_items(_items)
-	_armor.build_items(_build_armor_affixes(), _items)
+	_armor.build_items(_armor_affixes, _items)
 	SetContent.new(self).build_sets(_items)
 	_build_classes()
 	_save(WheelLayout.new().build(_extra), TalentWheel.PATH)
@@ -83,6 +89,10 @@ func _init() -> void:
 ## reference it as an external file instead of embedding a copy.
 func _save(resource: Resource, path: String) -> Resource:
 	DirAccess.make_dir_recursive_absolute(path.get_base_dir())
+	if resource is BulletPattern:
+		var values: Dictionary = _ranged.pattern_values(path.get_file().get_basename())
+		for key: String in values:
+			resource.set(key, values[key])
 	var err: Error = ResourceSaver.save(resource, path)
 	if err != OK:
 		push_error("Saving %s failed: %s" % [path, error_string(err)])
@@ -202,7 +212,10 @@ func _item(def: Dictionary) -> ItemData:
 		gear.affix_pool = def.affixes
 		gear.dropped_by = def.get("dropped_by", "")
 		var mods: Array[StatModifier] = []
-		for m: Array in def.mods:
+		var stats: Array = RangedContent.fit(gear, def.mods)
+		if gear.slot == EquipmentData.Slot.RANGED:
+			gear.affix_pool = _armor_affixes
+		for m: Array in stats:
 			mods.append(StatModifier.create(m[0], m[1], m[2] if m.size() > 2 else 0.0))
 		gear.modifiers = mods
 		if def.has("power"):
@@ -361,7 +374,7 @@ func _build_items(affixes: AffixPool) -> void:
 			"rarity": r.COMMON,
 			"slot": weapon,
 			"type": &"wand",
-			"mods": [[&"magic", 2]],
+			"mods": [[&"shot", 1]],
 			"text": "Smells faintly of ozone."
 		},
 		{
@@ -399,7 +412,7 @@ func _build_classes() -> void:
 	var warrior: ClassData = ClassData.new()
 	warrior.id = &"warrior"
 	warrior.display_name = "Warrior"
-	warrior.description = "Sturdy melee fighter. Hold attack for a spinning sweep."
+	warrior.description = "Sturdy melee fighter. Hold attack for a spinning sweep; C shoots."
 	_hero(warrior, 0)
 	warrior.base_stats = _stats(
 		{
@@ -417,8 +430,27 @@ func _build_classes() -> void:
 	warrior.attack_style = ClassData.AttackStyle.MELEE
 	warrior.attack_stat = &"attack"
 	warrior.main_skill = &"melee"
-	warrior.allowed_weapon_types = [&"sword", &"axe", &"hammer", &"dagger", &"shield"]
-	warrior.starting_items.append_array([_items[&"training_sword"], _items[&"health_potion"]])
+	warrior.allowed_weapon_types = [
+		&"sword", &"axe", &"hammer", &"dagger", &"shield", &"bow", &"crossbow"
+	]
+	warrior.shot_time = 0.45
+	warrior.basic_pattern = _save(
+		_pattern({"speed": 230.0, "damage": 0, "power": 0.9, "lifetime": 0.6, "windup": 0.0}),
+		"res://data/patterns/warrior_shot.tres"
+	)
+	(
+		warrior
+		. starting_items
+		. append_array(
+			[
+				_items[&"training_sword"],
+				_items[&"light_crossbow"],
+				_items[&"plain_arrow"],
+				_items[&"plain_arrow"],
+				_items[&"health_potion"],
+			]
+		)
+	)
 	warrior.skills = _skills.for_class(&"warrior")
 	warrior.interrupt = _skills.interrupt_for(&"warrior")
 	_save(warrior, "res://data/classes/warrior.tres")
@@ -426,7 +458,7 @@ func _build_classes() -> void:
 	var ranger: ClassData = ClassData.new()
 	ranger.id = &"ranger"
 	ranger.display_name = "Ranger"
-	ranger.description = "Fast and fragile, fights from range. Hold attack for a piercing volley."
+	ranger.description = "Fast and fragile, lives by the bow. Hold attack for a piercing volley."
 	_hero(ranger, 1)
 	ranger.base_stats = _stats(
 		{
@@ -444,7 +476,7 @@ func _build_classes() -> void:
 	ranger.attack_stat = &"attack"
 	ranger.main_skill = &"ranged"
 	ranger.basic_pattern = _save(
-		_pattern({"count": 1, "speed": 230.0, "damage": 1, "lifetime": 0.55, "windup": 0.0}),
+		_pattern({"count": 1, "speed": 250.0, "damage": 0, "lifetime": 0.55, "windup": 0.0}),
 		"res://data/patterns/ranger_shot.tres"
 	)
 	ranger.charged_pattern = _save(
@@ -461,8 +493,23 @@ func _build_classes() -> void:
 		),
 		"res://data/patterns/ranger_volley.tres"
 	)
-	ranger.allowed_weapon_types = [&"spear", &"dagger"]
-	ranger.starting_items.append_array([_items[&"hunting_spear"], _items[&"health_potion"]])
+	ranger.allowed_weapon_types = [&"spear", &"dagger", &"bow", &"crossbow"]
+	ranger.charged_arrows = 2
+	(
+		ranger
+		. starting_items
+		. append_array(
+			[
+				_items[&"hunting_spear"],
+				_items[&"short_bow"],
+				_items[&"plain_arrow"],
+				_items[&"plain_arrow"],
+				_items[&"plain_arrow"],
+				_items[&"plain_arrow"],
+				_items[&"health_potion"],
+			]
+		)
+	)
 	ranger.skills = _skills.for_class(&"ranger")
 	ranger.interrupt = _skills.interrupt_for(&"ranger")
 	_save(ranger, "res://data/classes/ranger.tres")
@@ -508,8 +555,10 @@ func _build_classes() -> void:
 		),
 		"res://data/patterns/mage_nova.tres"
 	)
-	mage.allowed_weapon_types = [&"wand", &"staff"]
-	mage.starting_items.append_array([_items[&"oak_wand"], _items[&"health_potion"]])
+	mage.allowed_weapon_types = [&"staff", &"wand"]
+	mage.starting_items.append_array(
+		[_items[&"walking_staff"], _items[&"oak_wand"], _items[&"health_potion"]]
+	)
 	mage.skills = _skills.for_class(&"mage")
 	mage.interrupt = _skills.interrupt_for(&"mage")
 	_save(mage, "res://data/classes/mage.tres")
@@ -736,6 +785,8 @@ func _build_shops() -> void:
 		[
 			&"health_potion",
 			&"greater_potion",
+			&"plain_arrow",
+			&"barbed_arrow",
 			&"iron_ore",
 			&"linen_pouch",
 			&"rusty_dagger",
@@ -744,6 +795,7 @@ func _build_shops() -> void:
 			&"war_pike",
 			&"crystal_staff",
 		]
+		+ RangedContent.SHOP
 		+ WeaponContent.SHOP
 		+ ArmorContent.SHOP
 		+ ArmorContent.ArmorLoot.SHOP

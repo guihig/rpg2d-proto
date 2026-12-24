@@ -10,4 +10,5 @@ speed = 95.0
 damage = 5
 waves = 2
 wave_delay = 0.3
+look = &"gloom"
 windup = 0.0
