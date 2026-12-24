@@ -34,6 +34,7 @@ func hatch() -> void:
 	if hatched >= hatch_limit or living_brood() >= max_brood:
 		return
 	hatched += 1
+	Audio.play_at(&"hatch", global_position)
 	var child: Enemy = brood_scene.instantiate() as Enemy
 	child.level = level
 	child.position = position + direction_to_target().rotated(randf_range(-0.7, 0.7)) * 18.0

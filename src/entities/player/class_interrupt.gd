@@ -133,6 +133,7 @@ func use() -> bool:
 		return true
 	var reason: String = block_reason()
 	if reason != "":
+		Audio.play(&"denied")
 		_say(reason, HINT_COLOR)
 		return false
 	var skill: SkillData = data()
@@ -212,6 +213,7 @@ func _bring_companion() -> void:
 		treant.lifetime = skill.duration
 		companion = treant
 		_say(skill.pet_name, skill.color)
+		Audio.play(&"treant_rise")
 	else:
 		companion = Hound.new()
 	companion.player = player

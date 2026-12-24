@@ -1,0 +1,129 @@
+class_name Soundscape
+extends Node
+## Chooses the music and the background sound: it looks at where the player is a
+## few times a second (scene, region, hour, a boss that is awake) and fades to
+## what belongs there. Pieces are named after the place: a zone's id, a
+## dungeon's id, "title", "night", "boss" and "last_boss".
+
+const MUSIC_PATH: String = "res://assets/audio/music/%s.ogg"
+const AMBIENCE_PATH: String = "res://assets/audio/ambience/%s.ogg"
+const MUSIC_DB: float = -9.0
+const AMBIENCE_DB: float = -4.0
+const LOOK_EVERY: float = 0.25
+const FADE: float = 2.5
+const BOSS_FADE: float = 0.4
+## Out in the world the music plays this long, then leaves you alone with the
+## wind for a while.
+const PLAY_FOR: float = 170.0
+const REST_FOR: float = 45.0
+const TITLE: StringName = &"title"
+const NIGHT: StringName = &"night"
+const BOSS: StringName = &"boss"
+const LAST_BOSS: StringName = &"last_boss"
+## Place -> [ambience by day, ambience at night, what the ground sounds like].
+const PLACES: Dictionary[StringName, Array] = {
+	&"haven": [&"meadow", &"night", &"stone"],
+	&"hearthmeadow": [&"meadow", &"night", &"grass"],
+	&"whisperwood": [&"wood", &"night", &"grass"],
+	&"mirefen": [&"marsh", &"marsh", &"mud"],
+	&"ashen_ridge": [&"ridge", &"ridge", &"stone"],
+	&"burrows": [&"cave", &"cave", &"stone"],
+	&"hollow": [&"cave", &"cave", &"stone"],
+	&"heart": [&"deep", &"deep", &"stone"],
+}
+## Regions that keep their own music at night (they are dark enough by day).
+const OWN_NIGHTS: Array[StringName] = [&"mirefen", &"ashen_ridge"]
+
+var mix: SoundMix
+## Zone or dungeon id ("" on the title and in test rooms).
+var place: StringName = &""
+var music: LoopFader
+var ambience: LoopFader
+var _wait: float = 0.0
+## Seconds this place's music has played (> 0) or still rests (< 0).
+var _played: float = 0.0
+var _piece: StringName = &""
+
+
+## The piece for a place at this hour, without bosses.
+static func piece_for(at: StringName, night: bool, dungeon: bool) -> StringName:
+	if night and not dungeon and not OWN_NIGHTS.has(at):
+		return NIGHT
+	return at
+
+
+func _init(desk: SoundMix = null) -> void:
+	mix = desk
+	music = LoopFader.new(SoundMix.MUSIC, MUSIC_DB)
+	ambience = LoopFader.new(SoundMix.AMBIENCE, AMBIENCE_DB)
+	add_child(music)
+	add_child(ambience)
+
+
+func _process(delta: float) -> void:
+	_wait -= delta
+	if _wait > 0.0:
+		return
+	look(LOOK_EVERY - _wait)
+	_wait = LOOK_EVERY
+
+
+## What the ground of this place sounds like underfoot.
+func ground() -> StringName:
+	return PLACES[place][2] if PLACES.has(place) else &"stone"
+
+
+## Looks around and changes the music and the background if they should.
+func look(passed: float = 0.0) -> void:
+	var scene: Node = get_tree().current_scene
+	mix.set_muffled(get_tree().paused and scene is Level)
+	if scene == null:
+		return
+	var dungeon: bool = scene is OpenDungeon
+	var night: bool = false
+	place = &""
+	if dungeon:
+		place = (scene as OpenDungeon).dungeon_id
+	elif scene is Overworld:
+		var world: Overworld = scene
+		place = world.zone.id if world.zone != null else &""
+		night = world.is_night()
+	mix.set_cave(dungeon)
+	var piece: StringName = &""
+	if scene.scene_file_path == GameState.TITLE_SCENE:
+		piece = TITLE
+	elif PLACES.has(place):
+		piece = piece_for(place, night, dungeon)
+	var boss: Boss = _boss_awake()
+	if boss != null:
+		var last: bool = dungeon and (scene as OpenDungeon).final_boss == boss.data.id
+		piece = LAST_BOSS if last else BOSS
+	_play(piece, passed)
+	var air: StringName = PLACES[place][int(night)] if PLACES.has(place) else &""
+	ambience.fade_to("" if air == &"" else AMBIENCE_PATH % air, FADE)
+
+
+func _play(piece: StringName, passed: float) -> void:
+	var fight: bool = piece == BOSS or piece == LAST_BOSS
+	if piece != _piece:
+		# A new region soon after the last one doesn't cut a rest short.
+		if _played >= 0.0 or fight or piece == TITLE:
+			_played = 0.0
+		_piece = piece
+	_played += passed
+	if fight or piece == TITLE:
+		_played = maxf(_played, 0.0)
+	elif _played > PLAY_FOR:
+		_played = -REST_FOR
+	if piece == &"" or _played < 0.0:
+		music.fade_to("", FADE * 2.0)
+	else:
+		music.fade_to(MUSIC_PATH % piece, BOSS_FADE if fight else FADE, not fight)
+
+
+func _boss_awake() -> Boss:
+	for node: Node in get_tree().get_nodes_in_group(Boss.BOSS_GROUP):
+		var boss: Boss = node as Boss
+		if boss != null and boss.awake and not boss.health.is_dead():
+			return boss
+	return null

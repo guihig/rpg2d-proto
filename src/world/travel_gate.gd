@@ -83,6 +83,8 @@ func _process(delta: float) -> void:
 	var target: float = 0.0
 	if not locked and _player_near():
 		target = frames - 1.0
+		if _open <= 0.0:
+			Audio.play_at(&"door", global_position)
 	_open = move_toward(_open, target, delta * DOOR_FPS)
 	_sprite.frame = roundi(_open)
 
@@ -110,6 +112,7 @@ func _set_locked(value: bool) -> void:
 
 func _on_interacted(_player: Node2D) -> void:
 	if locked:
+		Audio.play(&"locked")
 		Fx.float_text(
 			get_parent(), global_position + Vector2(0, -26), locked_message, Color(0.8, 0.8, 0.8)
 		)
@@ -120,6 +123,7 @@ func _on_interacted(_player: Node2D) -> void:
 func travel() -> void:
 	if SceneRouter.is_busy() or target_scene == "":
 		return
+	Audio.play(&"travel")
 	GameState.spawn_point = target_spawn
 	SaveManager.save_game()
 	SceneRouter.change_scene(target_scene)

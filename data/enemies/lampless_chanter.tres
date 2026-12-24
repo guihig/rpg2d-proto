@@ -21,6 +21,7 @@ script = ExtResource("3_tfw3l")
 id = &"lampless_chanter"
 display_name = "Lampless Chanter"
 roles = 4
+voice = &"folk"
 stats = SubResource("Resource_0yakf")
 xp = 13
 skill_xp_scale = 0.22

@@ -45,6 +45,7 @@ hazard_region = Rect2(0, 1280, 32, 32)
 id = &"rootknot"
 display_name = "The Rootknot"
 roles = 4
+voice = &"plant"
 stats = SubResource("Resource_3ejvu")
 xp = 40
 skill_xp_scale = 0.25

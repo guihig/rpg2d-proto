@@ -21,6 +21,7 @@ script = ExtResource("3_h1dud")
 id = &"marrow_piper"
 display_name = "Marrow Piper"
 roles = 4
+voice = &"folk"
 stats = SubResource("Resource_qjkhg")
 xp = 31
 skill_xp_scale = 0.33

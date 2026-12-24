@@ -83,6 +83,8 @@ func open() -> bool:
 
 ## Shows the menu and pauses, whatever was open before.
 func reveal() -> void:
+	# Already paused: turned to from another page.
+	Audio.play(&"page_turn" if get_tree().paused else &"book_open")
 	visible = true
 	get_tree().paused = true
 	get_tree().call_group(&"hud", &"hide")
@@ -94,14 +96,17 @@ func close() -> void:
 	if not visible:
 		return
 	visible = false
+	Audio.play(&"book_close")
 	get_tree().paused = false
 	get_tree().call_group(&"hud", &"show")
 	SaveManager.save_game()
 	closed.emit()
 
 
-## News for the player, at the bottom of the left page.
+## News for the player, at the bottom of the left page. Bad news has a sound.
 func say(text: String, color: Color = Paper.DIM) -> void:
+	if color == Paper.BAD:
+		Audio.play(&"denied")
 	_message.text = text
 	_message.add_theme_color_override(&"font_color", color)
 

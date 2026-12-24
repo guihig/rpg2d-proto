@@ -27,6 +27,7 @@ func _ready() -> void:
 	_interactable.prompt_offset = Vector2(0, -20)
 	_interactable.interacted.connect(func(_player: Node2D) -> void: rest())
 	add_child(_interactable)
+	add_child(FireSound.new())
 	_update_prompt()
 
 
@@ -43,6 +44,7 @@ func rest() -> void:
 	if _resting:
 		return
 	_resting = true
+	Audio.play(&"rest")
 	var layer: CanvasLayer = CanvasLayer.new()
 	layer.layer = 20
 	layer.process_mode = Node.PROCESS_MODE_ALWAYS

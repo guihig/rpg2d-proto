@@ -63,6 +63,7 @@ func is_open() -> bool:
 
 ## Shows which seals are broken; `run` and `dungeon` say what is dead.
 func refresh(run: DungeonRuns, dungeon: StringName) -> void:
+	var was_shut: bool = _barrier.closed
 	broken = 0
 	for i: int in seals.size():
 		var fallen: bool = run.is_done(dungeon, DungeonRuns.boss_key(seals[i]))
@@ -70,6 +71,8 @@ func refresh(run: DungeonRuns, dungeon: StringName) -> void:
 		(_sprites[i].texture as AtlasTexture).region = POST_LIT if fallen else POST_OUT
 		_lights[i].enabled = fallen
 	_barrier.set_closed(not is_open())
+	if was_shut and is_open():
+		Audio.play(&"gate_open")
 	_interactable.enabled = not is_open()
 
 

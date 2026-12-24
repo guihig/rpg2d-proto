@@ -8,6 +8,12 @@ extends Area2D
 const MAGNET_RANGE: float = 28.0
 const MAGNET_SPEED: float = 140.0
 const GOLD_COLOR: Color = Color("ffd23f")
+## Gear worth running for is heard as it falls.
+const DROP_SOUNDS: Dictionary[ItemData.Rarity, StringName] = {
+	ItemData.Rarity.RARE: &"drop_rare",
+	ItemData.Rarity.EPIC: &"drop_epic",
+	ItemData.Rarity.LEGENDARY: &"drop_legendary",
+}
 
 var stack: ItemStack
 var gold: int = 0
@@ -30,6 +36,8 @@ func _ready() -> void:
 	body_entered.connect(_on_body_entered)
 	if stack != null:
 		sprite.texture = stack.item.icon
+		if magnet and stack.item is EquipmentData and DROP_SOUNDS.has(stack.item.rarity):
+			Audio.play(DROP_SOUNDS[stack.item.rarity])
 	# Hop out of the corpse.
 	sprite.position.y = 0.0
 	var tween: Tween = create_tween()
@@ -64,6 +72,7 @@ func _on_body_entered(body: Node2D) -> void:
 		GameState.ensure_character().add_gold(gold)
 		Fx.float_text(get_parent(), global_position, "+%d gold" % gold, GOLD_COLOR)
 		gold = 0
+		Audio.play(&"coins")
 		queue_free()
 		return
 	if stack == null:
@@ -72,9 +81,11 @@ func _on_body_entered(body: Node2D) -> void:
 	var left: int = GameState.inventory.add_stack(stack)
 	var taken: int = before - left
 	if taken <= 0:
+		Audio.play(&"denied")
 		Fx.float_text(get_parent(), global_position, "Bag full", Color(0.8, 0.8, 0.8))
 		return
 	EventBus.item_picked_up.emit(stack.item)
+	Audio.play(&"pickup")
 	var label: String = stack.display_name()
 	if taken > 1:
 		label += " x%d" % taken

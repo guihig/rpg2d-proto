@@ -68,5 +68,6 @@ func _physics_process(_delta: float) -> void:
 
 func _set_locked(value: bool) -> void:
 	is_locked = value
+	Audio.play(&"gate_shut" if value else &"gate_open")
 	for node: Node in _barriers.get_children():
 		(node as Barrier).set_closed(value)

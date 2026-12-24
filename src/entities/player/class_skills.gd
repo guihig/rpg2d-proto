@@ -116,6 +116,7 @@ func handle_input(event: InputEvent) -> bool:
 func use(slot: int) -> bool:
 	var reason: String = block_reason(slot)
 	if reason != "":
+		Audio.play(&"denied")
 		Fx.float_text(player.get_parent(), player.global_position, reason, HINT_COLOR)
 		return false
 	var data: SkillData = skill(slot)

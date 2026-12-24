@@ -50,6 +50,7 @@ hazard_tint = Color(0.75, 0.45, 1, 1)
 id = &"hollow_warden"
 display_name = "The Hollow Warden"
 roles = 5
+voice = &"stone"
 stats = SubResource("Resource_yx38k")
 xp = 480
 skill_xp_scale = 0.25

@@ -62,6 +62,8 @@ func enter(_previous: StringName, data: Dictionary) -> void:
 		_enter_ranged(charged)
 	else:
 		_enter_melee(charged)
+	var kind: String = "charged" if charged else "attack"
+	Audio.play(StringName("%s_%s" % [kind, player.character.class_data.id]))
 	if player.animator != null:
 		player.animator.play_attack(_duration)
 
@@ -144,6 +146,7 @@ func _cut_bullets() -> void:
 		player.global_position, player.facing, radius, _cut_arc, &"enemy"
 	):
 		Fx.spark(player.get_parent(), spot)
+		Audio.play_at(&"cut_bullet", spot)
 
 
 ## Lunge / recoil only when standing still; walking input wins otherwise.

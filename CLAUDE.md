@@ -17,6 +17,7 @@ Read these before working on a feature:
 - `docs/ARCHITECTURE.md`: code structure, patterns, data model
 - `docs/ART_PIPELINE.md`: pixel-art specs and asset rules
 - `docs/RESEARCH.md`: research notes and sources behind these decisions
+- `docs/AUDIO.md`: how sound and music are made and played, how to add one
 - `docs/OPEN_WORLD.md`: the open-world plan (zones, instances, camps) and its phases
 
 ## Working with the user
@@ -48,7 +49,8 @@ Read these before working on a feature:
 
 ## Layout
 ```
-src/autoload/      EventBus, GameState, SaveManager, SceneRouter, Fx
+src/autoload/      EventBus, GameState, SaveManager, SceneRouter, Fx, Audio
+src/audio/         sound bank, buses and volumes, music and ambience (Soundscape), SoundCues
 src/core/          components (Health, Hitbox, Hurtbox, Stats, Velocity, Knockback,
                    FrameAnimator…), StateMachine, interaction (Interactable)
 src/entities/      player (+ states, ClassAbilities), enemies (+ states, boss/), minions, npcs,
@@ -65,7 +67,7 @@ src/ui/            HUD, title, book/ (the paper look and its pages), inventory, 
                    stash, shop, dialogue, UiTheme
 data/              .tres instances (the actual content)
 tools/             generators (content, maps, levels, input map) and the autoplay bots
-tools/content/     content builders (talents, classes, crafting)
+tools/content/     content builders (talents, classes, crafting; audio/ = the synthesizer)
 assets/_source/    palette.gpl + art/*.txt pixel maps (the atlas source)
 tests/unit|integration/   GUT tests
 ```
@@ -129,6 +131,8 @@ folder. One-off tools: `nix shell nixpkgs#xvfb-run`, `nix shell --inputs-from . 
 - Input map: `godot --headless -s tools/setup_input_map.gd` (edit ACTIONS there, not
   project.godot)
 - Art atlas: `godot --headless -s tools/build_art.gd`, then `godot --headless --import`
+- Sound and music: `godot --headless -s tools/build_audio.gd [-- sfx|ambience|music|<piece>..]`
+  (needs ffmpeg; about a minute for all), then `godot --headless --import`
 - Tileset + test room: `godot --headless -s tools/build_test_room.gd` (also defines the tile
   collision: SOLID, PROPS)
 - Open world (Haven + zones; layout in `tools/content/world_layout.gd`):
@@ -272,6 +276,12 @@ Key hooks:
   shade) are in `TalentEffects`; about hits (far, unhurt, bosses, crits) in `HitBonuses`, shared
   by the hero's hitboxes and emitters (`Player.blows`). Heals go through `Player.effects.mend()`.
   A test fails if a special is read nowhere. Saves store spot keys, so never rename one. `finished = false` locks a talent.
+- **Sound:** `Audio.play(&"id")` (hero, menus) or `Audio.play_at(&"id", position)`; ids by
+  name: `attack_/charged_<class>`, `skill_<id>`, `alert_/die_<voice>`, `hit_<material>`,
+  `step_<ground>`, `drop_<rarity>`. Recipes in `tools/content/audio/sfx_content.gd`, scores in
+  `assets/_source/music/*.txt`. A new class, skill, enemy (`VOICES` in `enemy_roles.gd`) or
+  place (`Soundscape.PLACES`) needs its sounds; tests fail without them. Volumes: `SoundMix`,
+  set on `SettingsScreen` (Esc), saved in `user://settings.cfg`. Tests read `Audio.heard`.
 - **Data:** `Character` (src/progression/) is pure data and is what gets saved; `Player`
   applies it (`refresh_stats`). Items are found by id through `ItemDB`.
 - **Looks:** `src/entities/appearance/`: `Appearance` (body from the creator, saved in
@@ -298,5 +308,5 @@ Key hooks:
 
 Next (from the roadmap):
 - Open world: see `docs/OPEN_WORLD.md` (decided plan and phases).
-- Audio pass; art follow-ups.
+- Audio: tune by ear; art follow-ups.
 - Talent wheel follow-ups: saved builds; the mage in the raid.

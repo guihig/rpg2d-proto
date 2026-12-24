@@ -1,0 +1,24 @@
+# Night outdoors: stars over the fields
+bpm 66
+beats 4
+room 0.95 0.5
+play A B A
+voice pad pad vol=-17 fold=e3
+voice harp harp vol=-9 pan=-0.3 oct=3 echo=0.3
+voice bell bell vol=-8 pan=0.3 echo=0.4
+voice lead flute vol=-9 pan=0.1 echo=0.3
+voice low bass vol=-14 oct=2
+
+part A
+chords F | Em | Dm | C | F | G | Am | Am
+pad@4 ~ 1+3+5+7
+low@4 ~ 1
+harp ~ 1 5, 8, 10,
+bell a5*2 e5*2 | g5*2 d5*2 | f5 e5 c5*2 | g5*4 | a5*2 c6*2 | b5*2 g5*2 | c6 b5 a5*2 | e5*4
+
+part B
+chords Dm | G | C | Am | Dm | G | C | E
+pad@4 ~ 1+3+5
+low@4 ~ 1
+harp@.5 ~ 1 5, 8, 10, 12, 10, 8, 5,
+lead f5*2 a5*2 | g5*1.5 f5*.5 d5*2 | e5*3 g5 | c5*3 - | d5 f5 a5*2 | b5*1.5 a5*.5 g5*2 | g5*2 e5*2 | e5*2 g#5*2

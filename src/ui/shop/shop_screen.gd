@@ -59,6 +59,7 @@ func _buy(index: int) -> void:
 	match shop.buy(character(), index):
 		ShopData.Result.OK:
 			say("Bought %s." % item.display_name, Paper.GOOD)
+			Audio.play(&"trade")
 		ShopData.Result.NO_GOLD:
 			say("Not enough gold.", Paper.BAD)
 		ShopData.Result.BAG_FULL:
@@ -73,6 +74,7 @@ func _sell(index: int) -> void:
 	var name: String = stack.display_name()
 	var gold: int = ShopData.sell(character(), index)
 	say("Sold %s for %d gold." % [name, gold], Paper.GOOD)
+	Audio.play(&"trade")
 	_refresh_gold()
 	_on_bag_focus(index)
 

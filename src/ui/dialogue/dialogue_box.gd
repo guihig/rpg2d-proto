@@ -41,6 +41,7 @@ func _ready() -> void:
 	add_child(_canvas)
 	get_tree().paused = true
 	get_tree().call_group(&"hud", &"hide")
+	Audio.play(&"talk")
 
 
 func _process(delta: float) -> void:
@@ -58,6 +59,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 		_time = 0.0
 		_index += 1
+		Audio.play(&"talk")
 		if _index >= _lines.size():
 			_close()
 	elif event.is_action_pressed(&"ui_cancel"):

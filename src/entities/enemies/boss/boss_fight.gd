@@ -84,6 +84,7 @@ func _roar() -> void:
 	if pool != null:
 		pool.clear()
 	Fx.shake(0.5)
+	Audio.play_at(&"boss_roar", boss.global_position)
 	var text: String = (
 		boss.boss_data().title if boss.phase == 0 else "%s roars!" % boss.boss_data().title
 	)
@@ -195,15 +196,18 @@ func _perform() -> void:
 		"slam":
 			boss.slam_telegraph = -1.0
 			boss.slam_hitbox.activate()
+			Audio.play_at(&"boss_slam", boss.global_position)
 			Fx.shake(0.35)
 			_timer = SLAM_ACTIVE
 		"charge":
 			boss.charge_telegraph = -1.0
 			boss.charge_hitbox.activate()
+			Audio.play_at(&"boss_charge", boss.global_position)
 			boss.movement.set_velocity(boss.charge_direction * tuning.charge_speed)
 			boss.face(boss.charge_direction)
 			_timer = tuning.charge_time
 		"summon":
+			Audio.play_at(&"hatch", boss.global_position)
 			boss.summon(spell.extra if spell != null else 0)
 			_timer = 0.3
 		"hazard":

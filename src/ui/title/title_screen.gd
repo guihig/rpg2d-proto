@@ -1,6 +1,6 @@
 extends Control
 ## Title screen: Continue (if a save exists), New Game -> class select ->
-## character creator (CharacterCreator), Quit.
+## character creator (CharacterCreator), Sound (SettingsScreen), Quit.
 ## Built in code so it stays in sync with GameState.CLASSES automatically.
 
 const TITLE: String = "RPG2D"
@@ -9,12 +9,16 @@ var _menu: VBoxContainer
 var _class_select: GridContainer
 var _creator: CharacterCreator
 var _info: Label
+var _settings: SettingsScreen
 var _time: float = 0.0
 
 
 func _ready() -> void:
 	theme = Paper.get_theme()
 	set_anchors_preset(Control.PRESET_FULL_RECT)
+	_settings = SettingsScreen.new()
+	_settings.closed.connect(_show_menu)
+	add_child(_settings)
 	_build_menu()
 	_build_class_select()
 	_creator = CharacterCreator.new()
@@ -73,6 +77,7 @@ func _build_menu() -> void:
 	if SaveManager.has_save():
 		_menu.add_child(_button("Continue", _on_continue))
 	_menu.add_child(_button("New Game", _show_class_select))
+	_menu.add_child(_button("Sound", _settings.open))
 	_menu.add_child(_button("Quit", get_tree().quit))
 
 

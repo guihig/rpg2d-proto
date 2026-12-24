@@ -216,6 +216,7 @@ func _activate_bag(index: int) -> void:
 	if stack.item is BagData:
 		var problem: String = player.character.bags.equip_from(index)
 		if problem == "":
+			Audio.play(&"equip")
 			say(
 				"Equipped %s (+%d slots)." % [stack.item.display_name, stack.item.slots], Paper.GOOD
 			)
@@ -228,6 +229,7 @@ func _activate_bag(index: int) -> void:
 	elif stack.item is EquipmentData:
 		if player.character.equip_from_inventory(index):
 			say("Equipped %s." % stack.display_name(), Paper.GOOD)
+			Audio.play(&"equip")
 		else:
 			say("A %s can't use that." % player.character.class_data.display_name, Paper.BAD)
 	_ink.queue_redraw()
@@ -240,6 +242,7 @@ func _activate_equip(slot: EquipmentData.Slot) -> void:
 		return
 	if character.unequip(slot):
 		say("Unequipped %s." % stack.display_name(), Paper.DIM)
+		Audio.play(&"unequip")
 	else:
 		say("Bag is full.", Paper.BAD)
 	_ink.queue_redraw()
@@ -254,6 +257,7 @@ func _activate_bag_slot(index: int) -> void:
 		var problem: String = bags.unequip(index)
 		if problem == "":
 			say("Took off %s." % bag.display_name, Paper.DIM)
+			Audio.play(&"unequip")
 		else:
 			say(problem, Paper.BAD)
 		_sync_buttons()
@@ -264,6 +268,7 @@ func _sort() -> void:
 	var character: Character = _player().character
 	character.inventory.sort(character.class_data)
 	say("Bag sorted.", Paper.DIM)
+	Audio.play(&"sort")
 	_ink.queue_redraw()
 
 
@@ -279,6 +284,7 @@ func _drop(index: int) -> void:
 	pickup.position = player.position + player.facing * 16.0
 	player.get_parent().add_child(pickup)
 	say("Dropped %s." % stack.display_name(), Paper.DIM)
+	Audio.play(&"unequip")
 	_ink.queue_redraw()
 
 

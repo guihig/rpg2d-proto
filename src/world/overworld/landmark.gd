@@ -33,6 +33,7 @@ func reach() -> void:
 	if not character.has_flag(flag_for(id)):
 		character.set_flag(flag_for(id))
 		if title != "":
+			Audio.play(&"discover")
 			Fx.float_text(
 				get_parent(),
 				global_position + Vector2(0, -28),

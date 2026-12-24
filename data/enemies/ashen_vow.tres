@@ -41,6 +41,7 @@ max_adds = 1
 blink_distance = 60.0
 id = &"ashen_vow"
 display_name = "The Ashen Vow"
+voice = &"stone"
 stats = SubResource("Resource_6e1x4")
 xp = 260
 skill_xp_scale = 0.25

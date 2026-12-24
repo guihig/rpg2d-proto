@@ -43,6 +43,7 @@ hazard_tint = Color(1, 0.45, 0.1, 1)
 id = &"cinder_maw"
 display_name = "The Cinder Maw"
 roles = 6
+voice = &"fire"
 stats = SubResource("Resource_ir5vl")
 xp = 260
 skill_xp_scale = 0.25

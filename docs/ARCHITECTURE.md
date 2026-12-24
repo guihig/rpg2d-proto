@@ -14,6 +14,7 @@
 | `GameState` | Current `Character` (`ensure_character()`), `CLASSES` registry, the seeded `rng`, hardcore flag |
 | `SaveManager` | `Character` ⇄ `user://saves/<slot>.json` (`slot_1`) (versioned, atomic temp-file write, `migrate()` per version); autosaves on quit |
 | `SceneRouter` | Scene transitions (hub ↔ dungeon), loading screen, fade |
+| `Audio` | All sound: `play(id)`, `play_at(id, position)`, the volumes (`mix`), and the music and ambience that choose themselves (`scape`). See `AUDIO.md` |
 | `Fx` | Game feel: hitstop (game-time based), screen shake (via `ShakeCamera`), floating text |
 
 ## Components (`src/core/components/`)

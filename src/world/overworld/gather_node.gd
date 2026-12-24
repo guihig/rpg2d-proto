@@ -71,6 +71,7 @@ func harvest(character: Character) -> int:
 	EventBus.skill_xp_gained.emit(GatherData.SKILL, data.xp)
 	EventBus.item_picked_up.emit(data.item)
 	regrow_left = data.respawn_time
+	Audio.play(&"gather_ore" if data.verb == "Mine" else &"gather_herb")
 	_show_state()
 	return count
 
@@ -115,4 +116,6 @@ func _night() -> bool:
 
 
 func _say(text: String, color: Color) -> void:
+	if color == BAD_COLOR:
+		Audio.play(&"denied")
 	Fx.float_text(get_parent(), global_position + Vector2(0, -24), text, color)

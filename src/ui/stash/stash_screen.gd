@@ -38,6 +38,7 @@ func _on_open() -> void:
 func _sort(stash: bool) -> void:
 	var target: Inventory = character().stash if stash else character().inventory
 	target.sort(character().class_data)
+	Audio.play(&"sort")
 	say("%s sorted." % ("Stash" if stash else "Bag"), Paper.DIM)
 
 

@@ -29,6 +29,7 @@
 
             # Audio
             sfxr             # retro sound effect generator
+            ffmpeg           # writes the .ogg files of tools/build_audio.gd; recordings
             # audacity
 
             # Misc

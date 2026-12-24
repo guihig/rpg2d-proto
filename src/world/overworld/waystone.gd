@@ -70,6 +70,7 @@ func discover() -> void:
 		return
 	GameState.ensure_character().set_flag(flag_for(id))
 	Fx.float_text(get_parent(), global_position + Vector2(0, -26), "%s found" % title, GLOW_COLOR)
+	Audio.play(&"waystone")
 	_show_state()
 	SaveManager.save_game()
 

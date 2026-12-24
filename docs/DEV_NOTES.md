@@ -290,6 +290,16 @@ weak spots, and ideas not yet done. Update it when you finish a feature (alongsi
     shade takes no summoner slot and comes back 10 s after an interrupt spends it. The bullet pool
     ran dry at 200 with the bigger enemy casts, so it is 320 now.
 
+38. **Audio pass** (2026-12-24, user: "yes, start on that", to sound effects, music and
+    ambience). How it works and how to add a sound: `docs/AUDIO.md`.
+    - Made like the art: generated from text sources in the repo, no samples. The files are
+      about 18 MB, most of it music.
+    - Nobody has judged it by ear yet: it was made in a cloud session without speakers and
+      checked with numbers only (tuning, clashing notes, loudness, clipping).
+    - At the starting volumes (7 of 10) the bots measured about -21 LUFS in the woods and
+      -17 in the Warden's fight, with peaks under 0 dB.
+    - Esc now opens a pause page (volumes and keys); nothing used it in the world before.
+
 ## Design decisions and why
 - **Crafting** (`tools/content/craft_content.gd`):
   - Recipes make items that also drop, so crafting is a reliable path to gear, not the only
@@ -482,16 +492,19 @@ legendary, 23% epic.
   the High Pass.
 - Heroes walk and idle, but attacks are still the rotating weapon icon, and sprites only
   face left/right. The bot's test room still uses the old square walls (it's a dev room).
-- No audio yet.
+- The sound and music were never tuned by ear (history 38). Godot may print "resources still
+  in use at exit" when it quits while sounds play; nothing is lost.
 - The top-down bot can't aim ranged attacks (should fake mouse input).
 - Mage is fragile in packed rooms.
 - XP curve and drop rates are first guesses; they need human playtests.
 
 ## Ideas not done yet
-- Audio pass; art follow-ups (attack frames; see `ART_PIPELINE.md`). Lighting ideas:
+- Art follow-ups (attack frames; see `ART_PIPELINE.md`). Lighting ideas:
   glowing projectiles that light the floor; the Warden's glow could flare on its roars.
 - Talent wheel: saved builds.
-- Class skills follow-ups: skill-specific sounds and hit effects
+- Audio follow-ups: more takes of the common blows, a theme per dungeon boss, victory music,
+  gamepad names on the keys page.
+- Class skills follow-ups: skill-specific hit effects
   (bursts reuse the plain projectile look), the bot never uses Blink to escape well (it only blinks when
   already facing away).
 - Crafting, next steps: upgrading an item's affixes at the forge; Alchemy beyond healing

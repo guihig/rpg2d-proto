@@ -1,0 +1,32 @@
+# The lantern theme (its first four notes, 5 1 2 3, turn up all over the game)
+bpm 84
+beats 3
+room 0.8 0.4
+play I A A B A
+voice harp harp vol=-5 pan=-0.25 oct=3
+voice pad strings vol=-15 pan=0.1 fold=f3
+voice low bass vol=-10 oct=2
+voice lead flute vol=-7 pan=0.15 echo=0.2
+voice high strings vol=-11 pan=-0.1
+voice bell bell vol=-16 pan=0.4 echo=0.35
+
+part I
+chords Dm | Bb | F | C | Dm | Bb | Gm | A
+harp@.5 ~ 1 5 8 10 8 5
+low@3 ~ 1
+bell - - a5 | - - f5 | - - c6 | - - g5 | - - a5 | - - f5 | - d6 bb5 | a5 - -
+
+part A
+chords Dm | Bb | F | C | Dm | Bb | Gm | A
+harp@.5 ~ 1 5 8 10 8 5
+low@3 ~ 1
+pad@3 ~ 1+3+5
+lead a4 d5 e5 | f5*2 e5*.5 d5*.5 | c5*2 a4 | g4*3 | a4 d5 e5 | f5*2 g5 | g5*1.5 f5*.5 d5 | e5*2 c#5
+
+part B
+chords F | C | Gm | Dm | Bb | F | Gm | A
+harp@.5 ~ 1 5 8 12 10 8
+low@3 ~ 1
+pad@3 ~ 1+3+5
+high a5*2 g5*.5 f5*.5 | g5*2 e5 | bb5*2 a5*.5 g5*.5 | a5*3 | d5 f5 bb5 | a5*1.5 g5*.5 f5 | g5*2 d5 | e5*3
+bell - - c6 | - - g5 | - - d6 | - - a5 | - - f5 | - - c6 | - - bb5 | - - a5

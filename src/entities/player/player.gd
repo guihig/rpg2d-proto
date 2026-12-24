@@ -112,6 +112,10 @@ func _ready() -> void:
 	effects.name = "TalentEffects"
 	effects.player = self
 	add_child(effects)
+	var steps: Footsteps = Footsteps.new()
+	steps.name = "Footsteps"
+	steps.player = self
+	add_child(steps)
 	mana = max_mana()
 
 
@@ -320,9 +324,11 @@ func use_item(index: int) -> bool:
 		return false
 	if stack.item.heal_amount > 0 and not health.can_heal():
 		Fx.float_text(get_parent(), global_position, "HP full", Color(0.8, 0.8, 0.8))
+		Audio.play(&"denied")
 		return false
 	var healed: int = health.heal(effects.potion_heal(stack.item.heal_amount))
 	character.inventory.take(index, 1)
+	Audio.play(&"potion")
 	Fx.float_text(get_parent(), global_position, "+%d" % healed, Color("6ee06e"))
 	return true
 
@@ -332,6 +338,7 @@ func drink_potion() -> bool:
 	var index: int = character.inventory.best_heal_slot(health.max_health - health.current)
 	if index >= 0:
 		return use_item(index)
+	Audio.play(&"denied")
 	Fx.float_text(get_parent(), global_position, "No potions", Color(0.8, 0.8, 0.8))
 	return false
 
@@ -364,6 +371,7 @@ func use_echo() -> bool:
 	elif mana < echo_cost(echo):
 		message = "Not enough mana"
 	if message != "" or health.is_dead():
+		Audio.play(&"denied")
 		Fx.float_text(get_parent(), global_position, message, Color(0.8, 0.8, 0.8))
 		return false
 	mana -= echo_cost(echo)

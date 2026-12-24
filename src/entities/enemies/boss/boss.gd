@@ -158,6 +158,7 @@ func blink() -> void:
 			best = spot
 			best_gap = gap
 	global_position = best
+	Audio.play_at(&"boss_blink", best)
 	reset_physics_interpolation()
 	sprite.modulate.a = 0.0
 	create_tween().tween_property(sprite, ^"modulate:a", 1.0, 0.25)

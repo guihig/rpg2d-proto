@@ -66,6 +66,10 @@ func _ready() -> void:
 	add_child(Nameplate.new())
 	health.died.connect(_on_died)
 	hurtbox.hurt.connect(_on_hurt)
+	var voice: EnemyVoice = EnemyVoice.new()
+	voice.name = "Voice"
+	voice.enemy = self
+	add_child(voice)
 
 
 func _physics_process(delta: float) -> void:
