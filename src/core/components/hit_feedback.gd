@@ -10,6 +10,13 @@ const FLASH_TIME: float = 0.12
 @export var sprite: CanvasItem
 ## Player hits use red numbers and stronger shake/hitstop.
 @export var is_player: bool = false
+## How much of every light the sprite takes. Bosses stand in their own glow, so
+## theirs is lower, and lowest for the pale ones (set in their scenes).
+@export_range(0.0, 1.0) var light_share: float = 1.0:
+	set(value):
+		light_share = value
+		if _material != null:
+			_material.set_shader_parameter(&"light_share", value)
 
 var _material: ShaderMaterial
 var _tween: Tween
@@ -20,6 +27,7 @@ func _ready() -> void:
 		# Own material per instance so flashes don't leak to other actors.
 		_material = ShaderMaterial.new()
 		_material.shader = FLASH_SHADER
+		_material.set_shader_parameter(&"light_share", light_share)
 		sprite.material = _material
 	if hurtbox != null:
 		hurtbox.hurt.connect(_on_hurt)

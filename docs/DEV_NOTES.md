@@ -311,8 +311,12 @@ weak spots, and ideas not yet done. Update it when you finish a feature (alongsi
     and hit. They are small solid models drawn as pixels (`docs/ART_PIPELINE.md`), because
     hand-drawing 111 matching frames per boss would drift between views. `boss_fight.gd` only
     emits more `acted` names (`rear`, `charge`, `release`, `roar`) and faces the target when it
-    winds up; damage and timing are unchanged. Weak spots: left is the side view mirrored, so
-    its light flips, and wide bosses look narrow from the side.
+    winds up; damage and timing are unchanged. Weak spot: left is the side view mirrored, so
+    its light flips.
+    - Fixed right after: a boss stands in its own glow and next to the lantern, and lights add
+      up (about 1.8 times its colors), so pale ones turned white. `HitFeedback.light_share`
+      (set per boss scene) lowers what it takes. The Overburden and the Hollow Warden turn a
+      little toward the viewer from the side (`BossCanvas.turn`), so both arms show.
 
 40. **Bows, arrows, wands; magic against things** (2026-12-24), user: "hunters, warriors, and rogues
     should have a bow/crossbow", with arrows "you have to buy or craft", casters "a wand", and

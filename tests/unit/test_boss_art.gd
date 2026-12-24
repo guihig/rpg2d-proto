@@ -113,3 +113,15 @@ func test_it_shows_what_the_fight_does() -> void:
 	boss.acted.emit(&"idle", 0.0)
 	frames._process(0.01)
 	assert_eq(frames.playing, &"idle")
+
+
+## Its own glow and the hero's lantern add up; a pale boss would turn white.
+func test_pale_bosses_take_less_light() -> void:
+	for id: StringName in [&"pale_regent", &"marrow_choir"]:
+		var boss: Boss = _spawn(id)
+		var glow: FlickerLight = boss.get_node(^"Glow")
+		var light: float = glow.strength + CaveLighting.LANTERN_ENERGY
+		var share: float = (boss.sprite.material as ShaderMaterial).get_shader_parameter(
+			&"light_share"
+		)
+		assert_lt(CaveLighting.DARK.g + light * share, 1.15, "%s keeps its colors" % id)

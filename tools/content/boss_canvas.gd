@@ -24,6 +24,9 @@ var view: int = FRONT
 var lean: float = 0.0
 var sway: float = 0.0
 var bob: float = 0.0
+## Radians the side view turns toward the viewer, so a boss that is much wider
+## than deep keeps both arms in sight. Not for cones.
+var turn: float = 0.0
 ## Moves the whole boss (jumps, lunges).
 var shift: Vector3 = Vector3.ZERO
 
@@ -46,6 +49,7 @@ func begin(new_view: int, foot: int) -> void:
 	lean = 0.0
 	sway = 0.0
 	bob = 0.0
+	turn = 0.0
 	shift = Vector3.ZERO
 	_foot = Vector2(_size / 2.0, foot)
 	_depth = PackedFloat32Array()
@@ -60,8 +64,9 @@ func begin(new_view: int, foot: int) -> void:
 ## An egg with radii `r`. `glows`: lit from inside (light in the middle).
 func ball(at: Vector3, r: Vector3, ramp: String, glows: bool = false) -> void:
 	var c: Vector3 = _project(at)
-	var a: float = r.z if view == SIDE else r.x
-	var d: float = r.x if view == SIDE else r.z
+	var seen: Vector2 = _seen(r)
+	var a: float = seen.x
+	var d: float = seen.y
 	var id: int = _ramp_id(ramp)
 	var steps: int = ramp.length()
 	for y: int in range(maxi(0, floori(c.y - r.y)), mini(_size, ceili(c.y + r.y) + 1)):
@@ -166,8 +171,9 @@ func cone(
 ## A block with half sizes `half`: a front face and a lighter top.
 func box(at: Vector3, half: Vector3, ramp: String) -> void:
 	var c: Vector3 = _project(at)
-	var a: float = half.z if view == SIDE else half.x
-	var d: float = half.x if view == SIDE else half.z
+	var seen: Vector2 = _seen(half)
+	var a: float = seen.x
+	var d: float = seen.y
 	var id: int = _ramp_id(ramp)
 	var steps: int = ramp.length()
 	var face: float = c.y - half.y + d * TILT
@@ -261,9 +267,18 @@ func _project(p: Vector3) -> Vector3:
 		across = -p.x
 		close = -p.z
 	elif view == SIDE:
-		across = p.z
-		close = -p.x
+		across = p.z * cos(turn) + p.x * sin(turn)
+		close = p.z * sin(turn) - p.x * cos(turn)
 	return Vector3(_foot.x + across, _foot.y - p.y + close * TILT, close)
+
+
+## How wide and how deep something with half sizes `r` is on screen.
+func _seen(r: Vector3) -> Vector2:
+	if view != SIDE:
+		return Vector2(r.x, r.z)
+	var across: Vector2 = Vector2(r.z * cos(turn), r.x * sin(turn))
+	var close: Vector2 = Vector2(r.x * cos(turn), r.z * sin(turn))
+	return Vector2(across.length(), close.length())
 
 
 func _light(normal: Vector3, steps: int) -> int:
