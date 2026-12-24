@@ -249,6 +249,13 @@ weak spots, and ideas not yet done. Update it when you finish a feature (alongsi
     legendaries hit harder than epics but weren't tougher (speed for the warrior, who was).
     The bag shows the chosen piece's set in place of the skill levels, the stash under its
     grid: the item text was already as long as the page.
+32. **The Hollow, reworked** (2026-12-24): user: "an instanced environment, villages, monsters
+    camps, spawns, multiple bosses in diferents areas… A nom linear progress", and per boss "a
+    fixed loot table, that only drop 1 of the items per run". The four locked rooms became a
+    128×104 map (see GDD, Dungeons). The Burrows and the raid are unchanged. Reading chosen: a
+    run lasts until you reset it or beat the last boss, with no daily lockout, so it can be
+    farmed; boss HP gives a quarter of the usual skill XP (`EnemyData.skill_xp_scale`), or one
+    clear would have given 53k (skill level 44).
 
 ## Design decisions and why
 - **Crafting** (`tools/content/craft_content.gd`):
@@ -361,6 +368,13 @@ the numbers to compare classes and catch regressions, not as absolute difficulty
   Mage 32 → 27 s (one run each). Fights give about 12–20 melee XP per character XP, so expect
   ~25 points at level 9 and up to 78 at level 30 with both skills at 50.
 
+**The Hollow** (2026-12-24, level 5, uncommon weapon, no armor, talents spent, 5 potions; one
+or two full clears per class, `autoplay_dungeon.gd`): lieutenants (2900–3300 HP) fall in 17–48 s,
+the summoner needs 11–13 s; the Regent (4800 HP) in 19–49 s. A clear takes the bot 140–300 s;
+people will explore and take several times that. Deaths per clear: 0 for warrior, summoner and druid,
+0–1 rogue, 1–2 ranger, 0–6 mage. Loot (3000 simulated heroes per class and set): 2 pieces of a
+chosen set after 2.2 runs on average, 4 after 6 (9 of 10 heroes by run 10).
+
 **Gear tiers** (2026-12-24, level 9, best set of each rarity with random affixes, no
 talents; average hit counting crits, and HP counting defense). Calculated, not played:
 | Hit / HP | all rare | all epic | all legendary, with its set |
@@ -379,6 +393,10 @@ Chance of each rarity in a gear drop (common to legendary): early zones 56 / 28 
 legendary, 23% epic.
 
 ## Known issues / weak spots
+- The Hollow: the summoner kills bosses twice as fast as the others, the mage dies most. Balance
+  comes from bots at level 5 only. A drop left on the floor is lost if you die or leave.
+- `build_dungeons.gd` rewrites the Burrows and raid scenes with new ids only; `git checkout` them
+  when their layout didn't change.
 - Legendary gear and its sets are a first draft: the raid has not been retuned for them.
 - The Warrior gains far more from the wheel than the Mage; numbers are first drafts.
 - The bot can't judge builds: it buys the class talents, then its own wedge.

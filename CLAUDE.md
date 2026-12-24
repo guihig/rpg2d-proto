@@ -34,7 +34,7 @@ Read these before working on a feature:
 - Resolution: 480×270 internal viewport, integer-scaled. Stretch mode `canvas_items`, aspect
   `keep`, nearest filtering.
 - Tile grid: **16×16**. All art is original: the atlas `assets/tilesets/world_atlas.png`
-  (16×53 slots) and the hero sheet `assets/sprites/characters.png` (24×24 native pixel
+  (16×67 slots) and the hero sheet `assets/sprites/characters.png` (24×24 native pixel
   frames), generated
   by `tools/build_art.gd` from `assets/_source/palette.gpl` and the pixel maps in
   `assets/_source/art/*.txt` and `assets/_source/heroes/*.txt`. Style rules and the slot map are in
@@ -138,11 +138,14 @@ folder. One-off tools: `nix shell nixpkgs#xvfb-run`, `nix shell --inputs-from . 
   `godot --headless -s tools/build_dungeons.gd`
 - Content: `godot --headless -s tools/build_content.gd` (OVERWRITES `data/`; normally edit the
   .tres instead)
-- Top-down bot: `godot --headless --path . -s tools/autoplay.gd -- <secs> <class> [hub|boss|burrows|hollow|meadow|wood|mire|ridge] [noecho] [noskills] [notalents] [build=<talent key>,..] [lv<N>] [gear=<0-4>] [gather] [night|dusk]`
+- Top-down bot: `godot --headless --path . -s tools/autoplay.gd -- <secs> <class> [hub|boss|burrows|meadow|wood|mire|ridge] [noecho] [noskills] [notalents] [build=<talent key>,..] [lv<N>] [gear=<0-4>] [gather] [night|dusk]`
   (hunts path with A* and get a zone weapon; it prints `xp_min` for balance checks;
   `gather` also picks herb patches and veins and prints `harvests`; `night` starts at
   22:00, `dusk` at 19:00; it casts class skills when they fit and prints `skills=`,
   `noskills` turns that off; `gear=4` wears a full legendary set in boss and hunt modes)
+- Hollow bot: `godot --headless --path . --fixed-fps 60 -s tools/autoplay_dungeon.gd -- <secs> <class> [route=<boss>,..] [at=<boss>] [lv<N>] [gear=<0-4>] [seed=<N>]`
+  (walks from boss to boss; prints each fight's length, deaths and drops; `at` starts at one
+  boss's door; a full clear takes 200–300 game seconds, about 15 real ones)
 - Record a bot run:
   `xvfb-run -a -s "-screen 0 1600x900x24" godot --path . --rendering-driver opengl3 -s tools/autoplay.gd --write-movie .tmp/rec/frame.png --fixed-fps 30 -- 40 warrior hub`
   then `ffmpeg -framerate 30 -i .tmp/rec/frame%08d.png -vf "scale=960:540:flags=neighbor" -c:v libx264 -pix_fmt yuv420p out.mp4`.
@@ -159,7 +162,8 @@ Milestones 0–2 are done. Milestone 3 (vertical slice) is mostly done:
   marsh, Mirestead, ambushing lurkers) east of it and Ashen Ridge (7–9, ash and lava,
   Emberwatch, the Obsidian Gate) north of the marsh: one seamless map with respawning
   enemy camps, waystones, landmarks and cave entrances, and a world map (M) with fast
-  travel between found waystones; two dungeons as instances (rooms lock until cleared)
+  travel between found waystones; two dungeons as instances (the Burrows: rooms that lock
+  until cleared; the Hollow: an open dungeon with a village, camps and four bosses)
   and the Warden's Heart raid (the Hollow Warden at level 9 with 8× HP, loot once per
   in-game day). Melee swings cut enemy bullets; kiting enemies back off slower. Herb
   patches (one herb per zone) and ore veins regrow after picking (Gathering skill).
@@ -198,6 +202,14 @@ Key hooks:
   `Landmark`s fire `EventBus.place_reached` for EXPLORE quest goals. Zone styles can
   swap terrains and add pools/fog; the build also writes the world map picture
   (`assets/sprites/world_map.png`) for `WorldMapScreen`.
+- **Open dungeons** (the Hollow): `OpenDungeon` + `BossLair`, `SealGate`, `DungeonProp`, `Nest`,
+  `GroundHazard`. Everything placed is in `tools/content/hollow_layout.gd` (areas, ways, lairs,
+  camps, folk, props; a prop that overlaps another or a wall fails the build), built by
+  `open_dungeon_builder.gd` through build_dungeons. Enemies, bosses, shop and quests:
+  `hollow_content.gd`; items, sets and who drops what: `hollow_items.gd`. What is dead is saved
+  per run in `Character.dungeon_runs` (`DungeonRuns`). A boss's `LootTable.personal` drops exactly
+  one listed item the class can use; `EquipmentData.dropped_by` keeps it out of every other
+  drop. M shows `DungeonMapScreen` (bosses and their loot).
 - **Scenery:** `tools/content/scenery_planner.gd` shapes the cliffs and places trees, props and
   plants by rules (nothing covers a cliff face, path, entrance or placed thing); don't move
   props by hand. `ENTRANCES` cells are the bottom row of a cliff (a hill is raised if needed)
