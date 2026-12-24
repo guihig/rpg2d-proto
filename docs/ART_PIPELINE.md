@@ -196,6 +196,9 @@ Slots kept the roles of the old placeholder atlas, so maps and scenes didn't mov
 | rows 92–93 | tier 2 armor icons (`GearLooksAmber`, `heroes/gear_amber.txt`) |
 | row 94 | pier boards and posts, packed desert earth; the rest is free |
 | rows 95–98 | the Amberlands' weapons, herbs and potions (`assets/_source/art/amber.txt`); the end of 98 and row 99 are free |
+| rows 100–108 | the stone, floors, water and sand of the two Amberlands dungeons (`THEMES` in `art_terrain.gd`; ramps `cistern0–9`, `tomb0–9` in `scenery.gpl`) |
+| rows 109–112 | their armor icons, then their weapons |
+| rows 113–119 | their props, nests and floor hazards (`art/cistern.txt`, `art/tombs.txt`) |
 
 **HUD** (`assets/ui/hud.png`, 256×128): carved wood and brass, painted by
 `tools/content/art_hud.gd` as part of build_art; `HudSheet` (`src/ui/hud/hud_sheet.gd`) holds

@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Resource" path="res://data/loot_tables/scarab_urn.tres" id="1_kxnuc"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_cd2hv"]
+[ext_resource type="Script" path="res://src/entities/enemies/enemy_data.gd" id="3_bcknf"]
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="4_1uw4t"]
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="5_815ts"]
+[ext_resource type="Resource" path="res://data/spells/urn_hatching.tres" id="5_cd2hv"]
+
+[sub_resource type="Resource" id="Resource_6pki1"]
+script = ExtResource("5_815ts")
+max_hp = 453
+attack = 0
+defense = 7
+move_speed = 0.0
+crit_chance = 0.0
+
+[resource]
+script = ExtResource("3_bcknf")
+id = &"scarab_urn"
+display_name = "Rattling Urn"
+roles = 4
+voice = &"stone"
+stats = SubResource("Resource_6pki1")
+xp = 54
+skill_xp_scale = 0.11
+level = 13
+loot_table = ExtResource("1_kxnuc")
+gold_min = 8
+gold_max = 16
+gold_chance = 0.6
+aggro_range = 150.0
+spells = Array[ExtResource("4_1uw4t")]([ExtResource("5_cd2hv")])

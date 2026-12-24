@@ -1,0 +1,46 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_idfrw"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_cq68k"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_tkhbh"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_sn481"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j2pna"]
+atlas = ExtResource("2_cq68k")
+region = Rect2(144, 1792, 16, 16)
+
+[sub_resource type="Resource" id="Resource_gdftb"]
+script = ExtResource("3_tkhbh")
+stat = &"attack"
+flat = 13.0
+
+[sub_resource type="Resource" id="Resource_08cc8"]
+script = ExtResource("3_tkhbh")
+stat = &"crit_chance"
+flat = 0.08
+
+[sub_resource type="Resource" id="Resource_inidu"]
+script = ExtResource("3_tkhbh")
+stat = &"move_speed"
+percent = 0.04
+
+[resource]
+script = ExtResource("4_sn481")
+weapon_type = &"spear"
+modifiers = Array[ExtResource("3_tkhbh")]([SubResource("Resource_gdftb"), SubResource("Resource_08cc8"), SubResource("Resource_inidu")])
+affix_pool = ExtResource("1_idfrw")
+made_for = &"ranger"
+specials = Dictionary[StringName, float]({
+&"dodge_cooldown": -0.1,
+&"extra_shots": 1.0
+})
+power_text = "Basic attacks shoot one more arrow. Dodges are ready 10% sooner."
+set_id = &"flight_of_the_gale"
+tier = 2
+dropped_by = "the King of Hours"
+id = &"horizons_edge"
+display_name = "Horizon's Edge"
+icon = SubResource("AtlasTexture_j2pna")
+rarity = 4
+value = 800
+description = "However far you throw it, it lands a little farther."

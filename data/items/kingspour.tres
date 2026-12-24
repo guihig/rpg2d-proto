@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_pdt2c"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_gpbtc"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_35ebu"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_faf03"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_icx24"]
+atlas = ExtResource("2_gpbtc")
+region = Rect2(96, 1776, 16, 16)
+
+[sub_resource type="Resource" id="Resource_t4cds"]
+script = ExtResource("3_35ebu")
+stat = &"attack"
+flat = 11.0
+
+[sub_resource type="Resource" id="Resource_7hpgs"]
+script = ExtResource("3_35ebu")
+stat = &"crit_chance"
+flat = 0.04
+
+[sub_resource type="Resource" id="Resource_6c5kk"]
+script = ExtResource("3_35ebu")
+stat = &"max_hp"
+flat = 12.0
+
+[resource]
+script = ExtResource("4_faf03")
+weapon_type = &"sword"
+modifiers = Array[ExtResource("3_35ebu")]([SubResource("Resource_t4cds"), SubResource("Resource_7hpgs"), SubResource("Resource_6c5kk")])
+affix_pool = ExtResource("1_pdt2c")
+tier = 2
+dropped_by = "the Cupbearer"
+id = &"kingspour"
+display_name = "King's Pour"
+icon = SubResource("AtlasTexture_icx24")
+rarity = 3
+value = 300
+description = "It cuts the way water does: slowly, then all at once."

@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_tk3f5"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_7ofmh"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_3pxlc"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_xcbmg"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_chygs"]
+atlas = ExtResource("2_7ofmh")
+region = Rect2(0, 1776, 16, 16)
+
+[sub_resource type="Resource" id="Resource_c07ho"]
+script = ExtResource("3_3pxlc")
+stat = &"attack"
+flat = 9.0
+
+[sub_resource type="Resource" id="Resource_v8ln7"]
+script = ExtResource("3_3pxlc")
+stat = &"max_hp"
+flat = 8.0
+
+[sub_resource type="Resource" id="Resource_7pxns"]
+script = ExtResource("3_3pxlc")
+stat = &"move_speed"
+percent = -0.02
+
+[resource]
+script = ExtResource("4_xcbmg")
+weapon_type = &"axe"
+modifiers = Array[ExtResource("3_3pxlc")]([SubResource("Resource_c07ho"), SubResource("Resource_v8ln7"), SubResource("Resource_7pxns")])
+affix_pool = ExtResource("1_tk3f5")
+tier = 2
+dropped_by = "Old Brassback"
+id = &"shellsplitter"
+display_name = "Shellsplitter"
+icon = SubResource("AtlasTexture_chygs")
+rarity = 2
+value = 120
+description = "Two halves of one shell, still arguing."

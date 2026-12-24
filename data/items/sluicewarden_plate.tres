@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_araqn"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_7ao5t"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_guk3i"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_hljvd"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_djfk6"]
+atlas = ExtResource("2_7ao5t")
+region = Rect2(32, 1744, 16, 16)
+
+[sub_resource type="Resource" id="Resource_l6wao"]
+script = ExtResource("3_guk3i")
+stat = &"defense"
+flat = 13.0
+
+[sub_resource type="Resource" id="Resource_cij43"]
+script = ExtResource("3_guk3i")
+stat = &"attack"
+flat = 2.0
+
+[sub_resource type="Resource" id="Resource_sk7a7"]
+script = ExtResource("3_guk3i")
+stat = &"max_hp"
+flat = 14.0
+
+[resource]
+script = ExtResource("4_hljvd")
+slot = 5
+modifiers = Array[ExtResource("3_guk3i")]([SubResource("Resource_l6wao"), SubResource("Resource_cij43"), SubResource("Resource_sk7a7")])
+affix_pool = ExtResource("1_araqn")
+look = &"sluicewarden_plate"
+set_id = &"sluicewarden"
+tier = 2
+dropped_by = "the Cupbearer"
+id = &"sluicewarden_plate"
+display_name = "Sluicewarden Plate"
+icon = SubResource("AtlasTexture_djfk6")
+rarity = 3
+value = 300
+description = "Holds water out, or in, as you like."

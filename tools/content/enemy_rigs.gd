@@ -188,6 +188,16 @@ const RIGS: Dictionary = {
 		"hip_r": [Vector2i(6, 15), Vector2i(13, 15), Vector2i(8, 15)],
 		"hip_l": [Vector2i(13, 15), Vector2i(6, 15), Vector2i(12, 15)],
 	},
+	# The Amberlands' dungeons (tombs.txt).
+	&"gulper": {"kind": "blob"},
+	&"spoutling": {"kind": "folk", "sleeve": "fdD", "hand": "yY", "legs": "fd", "boots": "nyY"},
+	&"keeper":
+	{"kind": "folk", "motes": "uc", "sleeve": "bBB", "hand": "tT", "legs": "bB", "boots": "gG"},
+	&"guard": {"kind": "folk", "sleeve": "9ia", "hand": "yY", "legs": "9a", "boots": "nm"},
+	&"scarab": {"kind": "crab", "legs": "Kby", "wide": 9},
+	&"archer": {"kind": "folk", "sleeve": "9ia", "hand": "90", "legs": "9a", "boots": "nm"},
+	&"priest":
+	{"kind": "folk", "motes": "zY", "sleeve": "pPv", "hand": "aA", "legs": "pP", "boots": "yY"},
 }
 
 ## Wing piece for each idle and walk frame of the bat.

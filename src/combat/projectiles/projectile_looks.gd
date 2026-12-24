@@ -37,6 +37,9 @@ const LOOKS: Dictionary[StringName, Array] = {
 	&"venom": [true, Color("3a7339"), Color("9be564")],
 	&"harpoon": [false, Color("2f62b0"), Color("d8d4e4")],
 	&"sand": [true, Color("a5763c"), Color("ffe2a0")],
+	&"glass": [false, Color("2f62b0"), Color("9ff5e6")],
+	&"water": [true, Color("2f62b0"), Color("5fb0ec")],
+	&"petal": [true, Color("c07ae8"), Color("fcd8c2")],
 }
 
 

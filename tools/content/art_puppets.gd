@@ -124,6 +124,36 @@ const BAKED: Array[Array] = [
 		[2, 2, 0, 1, 3],
 		[&"studded_spaulders", &"hunters_vest", &"rust_cloak", &"dark_trousers", &"trail_boots"]
 	],
+	# The Sunken Cistern and the Hourglass Tombs
+	[
+		"wellwarden",
+		[2, 3, 5, 2, 1],
+		[&"sluicewarden_pauldrons", &"elder_dress", &"travel_trousers", &"sluicewarden_boots"]
+	],
+	["bucketeer", [3, 1, 3, 1, 0], [&"woodland_hood", &"smith_apron", &"patched_breeches"]],
+	["frogger", [1, 5, 1, 3, 2], [&"hunters_vest", &"patched_breeches", &"sandals"]],
+	[
+		"surveyor",
+		[2, 4, 0, 1, 2],
+		[
+			&"dunewalker_wrap",
+			&"studded_spaulders",
+			&"leather_jerkin",
+			&"travel_trousers",
+			&"trail_boots"
+		]
+	],
+	[
+		"relic_seller",
+		[0, 0, 5, 0, 3],
+		[&"feathered_cap", &"violet_scarf", &"merchant_apron", &"dark_trousers", &"soft_shoes"]
+	],
+	[
+		"porter",
+		[3, 5, 0, 1, 3],
+		[&"kettle_helm", &"hunters_vest", &"patched_breeches", &"trail_boots"]
+	],
+	["scribe", [1, 2, 3, 4, 0], [&"adept_robe", &"dark_trousers", &"sandals"]],
 ]
 
 ## Icons of plain trousers and boots (on the body they are just recolored legs):

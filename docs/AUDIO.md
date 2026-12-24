@@ -53,7 +53,8 @@ The pieces share a four-note motif (the "lantern theme", steps 5 1 2 3 of the sc
 world sounds like one place. New pieces should use it somewhere.
 
 Two regions can share a piece: `Soundscape.SHARED` (Saltwind Coast plays Palmshade's, Redstep Mesa
-plays Gildsand's). The Amberlands have their own background sound, `shore` and `dunes`.
+plays Gildsand's). The Amberlands have their own background sound, `shore` and `dunes`;
+their dungeons have a piece each (`cistern`, `tombs`) over the older cave sounds.
 
 ## Volumes
 `SoundMix` makes the buses in code: Music, Effects, Ambience, and Interface (follows Effects).

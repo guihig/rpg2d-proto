@@ -15,7 +15,8 @@ extends RefCounted
 ## no item. Each item look gets an icon in the world atlas (rows ICON_ROW+),
 ## drawn by tools/build_art.gd in catalog order; see icon_slot().
 ## Looks for the armor that only drops, sells or gets forged are in GearLooksLoot,
-## the dungeon sets in GearLooksHollow and GearLooksDeep, the Amberlands' in GearLooksAmber.
+## the dungeon sets in GearLooksHollow and GearLooksDeep, the Amberlands' in
+## GearLooksAmber and those of its dungeons in GearLooksTombs.
 ## Original designs; the style is chibi "toy" (see docs/ART_PIPELINE.md).
 
 const ICON_ROW: int = 45
@@ -53,6 +54,7 @@ static func icon_slot(id: StringName) -> Vector2i:
 	# The later catalogs, at the end of the list, have icon rows of their own.
 	var first: int = item_looks().size()
 	for block: Array in [
+		[GearLooksTombs.all().size(), GearLooksTombs.ICON_ROW],
 		[GearLooksAmber.all().size(), GearLooksAmber.ICON_ROW],
 		[GearLooksDeep.all().size(), GearLooksDeep.ICON_ROW],
 		[GearLooksHollow.all().size(), GearLooksHollow.ICON_ROW],
@@ -73,6 +75,7 @@ static func _ensure() -> void:
 		GearLooksHollow.all(),
 		GearLooksDeep.all(),
 		GearLooksAmber.all(),
+		GearLooksTombs.all(),
 	]
 	for entry: Array in catalogs.reduce(func(sum: Array, more: Array) -> Array: return sum + more):
 		_catalog[entry[0]] = entry[1]

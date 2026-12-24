@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Resource" path="res://data/loot_tables/scarab.tres" id="1_h5yhr"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_7e7qo"]
+[ext_resource type="Script" path="res://src/entities/enemies/enemy_data.gd" id="3_nvrhr"]
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="4_hfv8f"]
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="5_358kx"]
+
+[sub_resource type="Resource" id="Resource_xf1c1"]
+script = ExtResource("5_358kx")
+max_hp = 269
+attack = 12
+defense = 6
+move_speed = 78.0
+crit_chance = 0.0
+
+[resource]
+script = ExtResource("3_nvrhr")
+id = &"scarab"
+display_name = "Scarab"
+voice = &"critter"
+stats = SubResource("Resource_xf1c1")
+xp = 30
+skill_xp_scale = 0.19
+level = 13
+loot_table = ExtResource("1_h5yhr")
+gold_min = 3
+gold_max = 8
+gold_chance = 0.3
+aggro_range = 130.0
+leash_range = 250.0
+attack_range = 56.0
+attack_cooldown = 1.1

@@ -1,0 +1,307 @@
+# The sets of the Sunken Cistern and the Hourglass Tombs worn (GearLooksTombs). Format:
+# see body.txt; "all" and "from=" as in gear_loot.txt.
+
+# --- Sluicewarden: green bronze with a valve wheel for a crest ----------
+
+@ head_gear.sluicewarden_helm front 5 2
+.....RqqR.....
+....RYzzYR....
+...tR.YY.Rt...
+..tTTRqqRTTt..
+.tTuuTTTTTTTt.
+.tTuTTTTTTTTt.
+YYzzzzzzzzYYYy
+tTTYKKYYKKYTTt
+tTt..........t
+tTt........tTt
+.tt........tt.
+
+@ head_gear.sluicewarden_helm side 5 2
+.....RqqR.....
+....RYzzYR....
+...tR.YY.Rt...
+..tTTRqqRTTt..
+.tTuuTTTTTTTt.
+.tTuTTTTTTTTT.
+yYYYYYzzzzzzzY
+tTTTTTTYKKYY..
+tTTTTTt.......
+.tTTTt........
+..ttt.........
+
+@ head_gear.sluicewarden_helm back 5 2
+.....RqqR.....
+....RYzzYR....
+...tR.YY.Rt...
+..tTTRqqRTTt..
+.tTuuTTTTTTTt.
+.tTuTTTTTTTTt.
+yYYYYYYYYYYYYy
+tTTTTTTTTTTTTt
+tTTtTTtTTtTTTt
+.tTtTTtTTtTTt.
+..tttttttttt..
+
+@ shoulders.sluicewarden_pauldrons all from=shoulders.iron_pauldrons swap=3t,4T,5u,2b
+
+@ torso.sluicewarden_plate front 8 15
+.tTYYTt.
+tTuYYTTt
+tTTzYTTt
+yYYYYYYy
+
+@ torso.sluicewarden_plate side 9 15
+.tTTY.
+tTuTYT
+tTTTzT
+yYYYYY
+
+@ torso.sluicewarden_plate back 8 15
+.tTTTTt.
+tTuTTTTt
+tTTTTTTt
+yYYYYYYy
+
+# --- Lotusborne: petals over deep green ---------------------------------
+
+@ head_gear.lotusborne_crown front 4 2
+.E...EwEEwE...E.
+.wE..EwzzwE..Ew.
+.EwE.vwzzwv.EwE.
+..EwEvEwwEvEwE..
+..vEwEvEEvEwEv..
+..GhvEhvvhEvhG..
+...GhhhhhhhhG...
+
+@ head_gear.lotusborne_crown side 5 2
+.E...EwEEwE...
+.wE..EwEwzwE..
+.EwE.vwEwzwv..
+..EwEvEwEwwE..
+..vEwEvEvEwE..
+..GhvEhvhvEh..
+...GhhhhhhhG..
+
+@ head_gear.lotusborne_crown back 4 2
+.E...EwEEwE...E.
+.wE..EwEEwE..Ew.
+.EwE.vwEEwv.EwE.
+..EwEvEwwEvEwE..
+..vEwEvEEvEwEv..
+..GhvEhvvhEvhG..
+...GhhhGGhhhG...
+
+@ mantle.lotusborne_mantle front 5 15
+.EwE......EwE.
+EwEwE....EwEwE
+v.E.v....v.E.v
+
+@ mantle.lotusborne_mantle side 7 15
+..EwEwE..
+.EwEwEwE.
+.v.E.v.E.
+
+@ mantle.lotusborne_mantle back 5 15
+.EwEwEEwEwEwE.
+EwEwEwEEwEwEwE
+v.E.v.vv.v.E.v
+
+@ torso.lotusborne_robe front 7 15
+..GhuuhG..
+.GhhuuhhG.
+.GhGTTGhG.
+.GhGuuGhG.
+GhhGTTGhhG
+EwEEwwEEwE
+
+@ torso.lotusborne_robe side 8 15
+..Ghhu..
+.GhhGu..
+.GhhhGT.
+GhhGhGu.
+GhhGhhGT
+EwEEwEEw
+
+@ torso.lotusborne_robe back 7 15
+..GhhhhG..
+.GhhGGhhG.
+.GhGhhGhG.
+.GhGhhGhG.
+GhhGhhGhhG
+EwEEwwEEwE
+
+# --- Tombguard: blue and gold over linen ---------------------------------
+
+@ head_gear.tombguard_helm front 5 2
+......zz......
+....BBYYBB....
+...cBBYYBBb...
+..cBYBBBBYBb..
+.cBBYBBBBYBBb.
+.YzzzzzzzzzYy.
+BcY........YbB
+cYB........BYb
+BcB........BbB
+cYB........BYb
+.BB........Bb.
+
+@ head_gear.tombguard_helm side 5 2
+.......zz.....
+....BBBYYB....
+...cBBBBYYBb..
+..cBBYBBBBYB..
+.cBBYBBBBBBYb.
+.YYYYYzzzzzzz.
+BcBBYBBY......
+cYBYBBYB......
+BcBBYBBB......
+cYBYBBYb......
+.BBBBBb.......
+
+@ head_gear.tombguard_helm back 5 2
+......zz......
+....BBYYBB....
+...cBBBBBBb...
+..cBYBBBBYBb..
+.cBBYBBBBYBBb.
+.YYYYYYYYYYYy.
+BcBYBBYYBBYBbB
+cYBBYBBBBYBBYb
+BcBYBBYYBBYBbB
+cYBBYBBBBYBBYb
+.BBBBYBBYBBBb.
+
+@ shoulders.tombguard_pauldrons all from=shoulders.iron_pauldrons swap=3y,4Y,5z,2n
+
+@ torso.tombguard_plate front 8 15
+.YzYYzY.
+YBzYYzBy
+aAaAAaAa
+bBYBBYBb
+
+@ torso.tombguard_plate side 9 15
+.YzYz.
+YBzYYz
+aAaAAa
+bBYBBY
+
+@ torso.tombguard_plate back 8 15
+.YzYYzY.
+aYYYYYYi
+aAaAAaAa
+bBYBBYBb
+
+# --- Scarabhide: black-blue shell with gold seams --------------------------
+
+@ head_gear.scarabhide_hood all from=head_gear.shadow_hood swap=1b,2b,3B
+
+@ circlet.scarabhide_hood front 5 2
+..Y........Y..
+..YY..zz..YY..
+...YyYzzYyY...
+.B..bYYYYb..B.
+
+@ circlet.scarabhide_hood side 6 2
+.......Y..Y.
+..B...zYY.YY
+.BcB.YzzYYY.
+..bBBbYYb...
+
+@ circlet.scarabhide_hood back 5 2
+..Y........Y..
+..YY..BB..YY..
+...YyBYYByY...
+.B..BBYYBB..B.
+
+@ shoulders.scarabhide_spaulders all from=shoulders.iron_pauldrons swap=3b,4B,5c,2K
+
+@ torso.scarabhide_jerkin front 8 15
+.BcYYcB.
+bBBYYBBb
+KbBYYBbK
+nyYYYYyn
+
+@ torso.scarabhide_jerkin side 9 15
+.bBcY.
+bBBBBY
+KbBBBY
+nyYYYY
+
+@ torso.scarabhide_jerkin back 8 15
+.BcYYcB.
+bBcYYcBb
+KbBYYBbK
+nyYYYYyn
+
+# --- Hourkeeper: violet and gold, time running down the front --------------
+
+@ head_gear.hourkeeper_cowl all from=head_gear.shadow_hood swap=1p,2P,3v
+
+@ circlet.hourkeeper_cowl front 5 2
+..z..zYYz..z..
+...z.YwwY.z...
+....zYwwYz....
+..zYYYYYYYYz..
+
+@ circlet.hourkeeper_cowl side 6 2
+..z..zYYz..z
+...z.YYwwYz.
+....zYYwwY..
+..yYYYYYYYYz
+
+@ circlet.hourkeeper_cowl back 5 2
+..z..zYYz..z..
+...z.YYYY.z...
+....zYyyYz....
+..yYYYYYYYYy..
+
+@ mantle.hourkeeper_mantle front 5 15
+.zYz......zYz.
+zYvYz....zYvYz
+y.Y.y....y.Y.y
+
+@ mantle.hourkeeper_mantle side 7 15
+..zYzYz..
+.zYvYvYz.
+.y.Y.y.Y.
+
+@ mantle.hourkeeper_mantle back 5 15
+.zYzYzzYzYzYz.
+zYvYvYYvYvYvYz
+y.Y.y.yy.y.Y.y
+
+@ torso.hourkeeper_robe front 7 15
+..PvzzvP..
+.PvvzwvvP.
+.PvPYYPvP.
+.PvPzzPvP.
+PvvPwzPvvP
+zYYzYYzYYz
+
+@ torso.hourkeeper_robe side 8 15
+..Pvvz..
+.PvvPz..
+.PvvvPY.
+PvvPvPz.
+PvvPvvPw
+zYYzYYzY
+
+@ torso.hourkeeper_robe back 7 15
+..PvvvvP..
+.PvvPPvvP.
+.PvPvvPvP.
+.PvPvvPvP.
+PvvPvvPvvP
+zYYzYYzYYz
+
+# --- The Cape of the Last Hour ------------------------------------------------
+
+@ cloak.last_hour_cape front from=cloak.green_cloak swap=hP,Gp,gK
+
+@ cloak.last_hour_cape side from=cloak.green_cloak swap=hP,Gp,gK
+
+@ cloak.last_hour_cape back from=cloak.green_cloak swap=hP,Gp,gK
+
+@ mantle.last_hour_cape front from=mantle.green_cloak swap=hP,Gp,gK,qz,RY
+
+@ mantle.last_hour_cape side from=mantle.green_cloak swap=hP,Gp,gK,qz,RY

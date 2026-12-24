@@ -1,0 +1,62 @@
+[gd_resource type="Resource" script_class="BossData" format=3]
+
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="1_unoe5"]
+[ext_resource type="Resource" path="res://data/spells/cupbearer_ring.tres" id="2_b8ohe"]
+[ext_resource type="Resource" path="res://data/patterns/cup_splash.tres" id="2_qp12u"]
+[ext_resource type="Resource" path="res://data/spells/cupbearer_hazard.tres" id="3_5eoir"]
+[ext_resource type="Resource" path="res://data/loot_tables/cupbearer.tres" id="3_hcv8p"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="4_b8ohe"]
+[ext_resource type="Resource" path="res://data/spells/cupbearer_slam.tres" id="4_emvvh"]
+[ext_resource type="Resource" path="res://data/patterns/cup_overflow.tres" id="5_5eoir"]
+[ext_resource type="Script" path="res://src/entities/enemies/boss/boss_data.gd" id="6_emvvh"]
+[ext_resource type="Resource" path="res://data/patterns/cup_whirl.tres" id="7_l7kw8"]
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="8_m2lnr"]
+
+[sub_resource type="Resource" id="Resource_c5ik5"]
+script = ExtResource("8_m2lnr")
+max_hp = 12500
+attack = 6
+defense = 9
+move_speed = 30.0
+crit_chance = 0.0
+
+[resource]
+script = ExtResource("6_emvvh")
+title = "The Cupbearer"
+phase_thresholds = PackedFloat32Array(0.66, 0.33)
+phase_attacks = Array[PackedStringArray]([PackedStringArray("fan", "slam", "hazard", "fan", "ring"), PackedStringArray("hazard", "ring", "slam", "spiral", "fan"), PackedStringArray("hazard", "spiral", "slam", "ring", "hazard", "summon", "fan")])
+phase_cooldowns = PackedFloat32Array(1.35, 1.15, 0.95)
+phase_speed_bonus = PackedFloat32Array(0, 0.1, 0.4)
+casts = Dictionary[StringName, ExtResource("1_unoe5")]({
+&"hazard": ExtResource("3_5eoir"),
+&"ring": ExtResource("2_b8ohe"),
+&"slam": ExtResource("4_emvvh")
+})
+fan_pattern = ExtResource("2_qp12u")
+ring_pattern = ExtResource("5_5eoir")
+spiral_pattern = ExtResource("7_l7kw8")
+slam_radius = 50.0
+slam_damage = 20
+slam_windup = 0.85
+summon_scene = "res://src/entities/enemies/spoutling.tscn"
+max_adds = 2
+hazard_count = 5
+hazard_radius = 22.0
+hazard_lasts = 1.6
+hazard_damage = 9
+hazard_spread = 72.0
+hazard_tint = Color(0.35, 0.75, 1, 1)
+hazard_region = Rect2(224, 1808, 32, 32)
+id = &"cupbearer"
+display_name = "The Cupbearer"
+roles = 5
+voice = &"stone"
+stats = SubResource("Resource_c5ik5")
+xp = 760
+skill_xp_scale = 0.25
+level = 12
+loot_table = ExtResource("3_hcv8p")
+gold_min = 120
+gold_max = 200
+aggro_range = 400.0
+leash_range = 9999.0

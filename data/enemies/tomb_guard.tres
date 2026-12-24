@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Resource" path="res://data/loot_tables/tomb_guard.tres" id="1_i477b"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_crco7"]
+[ext_resource type="Script" path="res://src/entities/enemies/enemy_data.gd" id="3_bk6ct"]
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="4_g83l7"]
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="5_gthqa"]
+
+[sub_resource type="Resource" id="Resource_i0wl4"]
+script = ExtResource("5_gthqa")
+max_hp = 473
+attack = 16
+defense = 9
+move_speed = 54.0
+crit_chance = 0.0
+
+[resource]
+script = ExtResource("3_bk6ct")
+id = &"tomb_guard"
+display_name = "Tomb Guard"
+voice = &"folk"
+stats = SubResource("Resource_i0wl4")
+xp = 54
+skill_xp_scale = 0.11
+level = 13
+loot_table = ExtResource("1_i477b")
+gold_min = 10
+gold_max = 20
+gold_chance = 0.5
+aggro_range = 120.0
+leash_range = 240.0
+attack_range = 64.0
+steady = true

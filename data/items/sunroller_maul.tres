@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_ub2db"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_lr4sh"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_attgs"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_pbbli"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qielu"]
+atlas = ExtResource("2_lr4sh")
+region = Rect2(0, 1792, 16, 16)
+
+[sub_resource type="Resource" id="Resource_6euwg"]
+script = ExtResource("3_attgs")
+stat = &"attack"
+flat = 12.0
+
+[sub_resource type="Resource" id="Resource_ba1a4"]
+script = ExtResource("3_attgs")
+stat = &"max_hp"
+flat = 14.0
+
+[resource]
+script = ExtResource("4_pbbli")
+weapon_type = &"hammer"
+modifiers = Array[ExtResource("3_attgs")]([SubResource("Resource_6euwg"), SubResource("Resource_ba1a4")])
+affix_pool = ExtResource("1_ub2db")
+tier = 2
+dropped_by = "the Sunroller"
+id = &"sunroller_maul"
+display_name = "Little Sun"
+icon = SubResource("AtlasTexture_qielu")
+rarity = 3
+value = 300
+description = "It pushed this up every morning. Your turn."

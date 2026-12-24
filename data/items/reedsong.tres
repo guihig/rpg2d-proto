@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_50ajc"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_x8h07"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_1jyfw"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_8v0ab"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_umcsu"]
+atlas = ExtResource("2_x8h07")
+region = Rect2(128, 1776, 16, 16)
+
+[sub_resource type="Resource" id="Resource_v1xaw"]
+script = ExtResource("3_1jyfw")
+stat = &"crit_chance"
+flat = 0.05
+
+[resource]
+script = ExtResource("4_8v0ab")
+slot = 9
+weapon_type = &"bow"
+modifiers = Array[ExtResource("3_1jyfw")]([SubResource("Resource_v1xaw")])
+shot_damage = 6
+affix_pool = ExtResource("1_50ajc")
+tier = 2
+dropped_by = "the Lotus Matron"
+id = &"reedsong"
+display_name = "Reedsong"
+icon = SubResource("AtlasTexture_umcsu")
+rarity = 2
+value = 120
+description = "It hums in a crosswind, a little flat."

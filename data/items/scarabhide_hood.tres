@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_6ja3b"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_5r02k"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_flvmb"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_03sl8"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0vkai"]
+atlas = ExtResource("2_5r02k")
+region = Rect2(208, 1744, 16, 16)
+
+[sub_resource type="Resource" id="Resource_do0e6"]
+script = ExtResource("3_flvmb")
+stat = &"crit_chance"
+flat = 0.06
+
+[sub_resource type="Resource" id="Resource_i235f"]
+script = ExtResource("3_flvmb")
+stat = &"crit_multiplier"
+flat = 0.18
+
+[resource]
+script = ExtResource("4_03sl8")
+slot = 3
+modifiers = Array[ExtResource("3_flvmb")]([SubResource("Resource_do0e6"), SubResource("Resource_i235f")])
+affix_pool = ExtResource("1_6ja3b")
+look = &"scarabhide_hood"
+set_id = &"scarabhide"
+tier = 2
+dropped_by = "the Glasswright"
+id = &"scarabhide_hood"
+display_name = "Scarabhide Hood"
+icon = SubResource("AtlasTexture_0vkai")
+rarity = 3
+value = 300
+description = "The feelers move on their own. Mostly."

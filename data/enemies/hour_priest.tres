@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Resource" path="res://data/loot_tables/hour_priest.tres" id="1_awu51"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_t4tty"]
+[ext_resource type="Script" path="res://src/entities/enemies/enemy_data.gd" id="3_xlbk2"]
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="4_2q68c"]
+[ext_resource type="Resource" path="res://data/spells/stolen_minute.tres" id="5_2q68c"]
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="5_3nvfs"]
+[ext_resource type="Resource" path="res://data/spells/last_bell.tres" id="6_3nvfs"]
+[ext_resource type="Resource" path="res://data/spells/counting.tres" id="7_arqy1"]
+
+[sub_resource type="Resource" id="Resource_arqy1"]
+script = ExtResource("5_3nvfs")
+max_hp = 391
+attack = 6
+defense = 5
+move_speed = 36.0
+crit_chance = 0.0
+
+[resource]
+script = ExtResource("3_xlbk2")
+id = &"hour_priest"
+display_name = "Hour Priest"
+roles = 4
+voice = &"spirit"
+stats = SubResource("Resource_arqy1")
+xp = 54
+skill_xp_scale = 0.13
+level = 13
+loot_table = ExtResource("1_awu51")
+gold_min = 13
+gold_max = 26
+gold_chance = 0.6
+aggro_range = 155.0
+leash_range = 250.0
+attack_range = 145.0
+attack_cooldown = 1.4
+preferred_distance = 100.0
+spells = Array[ExtResource("4_2q68c")]([ExtResource("5_2q68c"), ExtResource("6_3nvfs"), ExtResource("7_arqy1")])

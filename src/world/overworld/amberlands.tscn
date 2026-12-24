@@ -56,6 +56,14 @@ region = Rect2(160, 480, 16, 16)
 atlas = ExtResource("sheet")
 region = Rect2(80, 112, 16, 16)
 
+[sub_resource type="AtlasTexture" id="tex_CisternEntrance"]
+atlas = ExtResource("scenery")
+region = Rect2(144, 176, 48, 48)
+
+[sub_resource type="AtlasTexture" id="tex_TombsEntrance"]
+atlas = ExtResource("scenery")
+region = Rect2(192, 176, 48, 48)
+
 [node name="Overworld" type="Node2D"]
 script = ExtResource("overworld")
 land = &"amberlands"
@@ -858,6 +866,24 @@ script = ExtResource("rest")
 position = Vector2(2824.0, -600.0)
 script = ExtResource("rest")
 
+[node name="CisternEntrance" parent="World" instance=ExtResource("gate")]
+position = Vector2(1960.0, 920.0)
+target_scene = "res://src/world/dungeons/cistern.tscn"
+target_spawn = &"FromHub"
+prompt = "Enter"
+title = "The Sunken Cistern"
+behind = false
+texture = SubResource("tex_CisternEntrance")
+
+[node name="TombsEntrance" parent="World" instance=ExtResource("gate")]
+position = Vector2(1624.0, -968.0)
+target_scene = "res://src/world/dungeons/tombs.tscn"
+target_spawn = &"FromHub"
+prompt = "Enter"
+title = "The Hourglass Tombs"
+behind = false
+texture = SubResource("tex_TombsEntrance")
+
 [node name="Ferry" parent="World" instance=ExtResource("gate")]
 position = Vector2(-232.0, 168.0)
 target_scene = "res://src/world/overworld/overworld.tscn"
@@ -867,6 +893,12 @@ title = "The Hearthlands"
 behind = false
 
 [node name="Spawns" type="Node2D" parent="."]
+
+[node name="FromCistern" type="Marker2D" parent="Spawns"]
+position = Vector2(1960.0, 952.0)
+
+[node name="FromTombs" type="Marker2D" parent="Spawns"]
+position = Vector2(1624.0, -936.0)
 
 [node name="Default" type="Marker2D" parent="Spawns"]
 position = Vector2(280.0, 216.0)

@@ -44,21 +44,27 @@ func test_every_armor_slot_has_common_to_epic() -> void:
 			assert_true(found, "slot %d has rarity %d" % [slot, rarity])
 
 
+## Each tier has its own; tier 2 has weapons only until its raid.
 func test_every_class_has_one_or_two_legendary_weapons_and_armors() -> void:
 	for class_data: ClassData in GameState.all_classes():
 		var weapons: int = 0
+		var amber_weapons: int = 0
 		var ranged: int = 0
 		var armor: int = 0
 		for gear: EquipmentData in _gear():
 			if gear.rarity == LEGENDARY and gear.made_for == class_data.id:
 				assert_true(class_data.can_use(gear), "%s for %s" % [gear.id, class_data.id])
-				if gear.is_armor():
+				if gear.tier == 2:
+					assert_false(gear.is_armor(), String(gear.id))
+					amber_weapons += 1
+				elif gear.is_armor():
 					armor += 1
 				elif gear.slot == EquipmentData.Slot.RANGED:
 					ranged += 1
 				else:
 					weapons += 1
 		assert_between(weapons, 1, 2, "%s legendary weapons" % class_data.id)
+		assert_between(amber_weapons, 1, 2, "%s legendary weapons of tier 2" % class_data.id)
 		assert_eq(ranged, 1, "%s legendary bow, crossbow or wand" % class_data.id)
 		assert_between(armor, 1, 2, "%s legendary armor" % class_data.id)
 

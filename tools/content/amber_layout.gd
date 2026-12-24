@@ -275,15 +275,13 @@ const HOUSES: Array[Array] = [
 	[Vector2i(84, 46), &"stall_blue"],
 	[Vector2i(68, 58), &"tent_red"],
 	# The Cistern Steps.
-	[Vector2i(122, 57), &"arch_ruin"],
 	[Vector2i(114, 58), &"obelisk"],
-	[Vector2i(130, 58), &"obelisk"],
+	[Vector2i(131, 62), &"obelisk"],
 	# Halfmoon Dig.
 	[Vector2i(98, -21), &"tent_red"],
 	[Vector2i(120, -27), &"arch_ruin"],
 	[Vector2i(112, -24), &"obelisk"],
 	# The Hourglass Tombs.
-	[Vector2i(101, -61), &"arch_ruin"],
 	[Vector2i(94, -58), &"obelisk"],
 	[Vector2i(109, -58), &"obelisk"],
 	# Highstep.
@@ -340,7 +338,26 @@ const OUTCROPS: Array[Array] = [
 	[Vector2(136, -58), Vector2(5, 3.5)],
 ]
 const SIGNS: Array[Vector2i] = [Vector2i(39, 9), Vector2i(20, -4), Vector2i(20, 27)]
-const ENTRANCES: Array[Dictionary] = []
+const ENTRANCES: Array[Dictionary] = [
+	{
+		"name": "CisternEntrance",
+		"cell": Vector2i(122, 57),
+		"scene": "res://src/world/dungeons/cistern.tscn",
+		"spawn": "FromHub",
+		"outside": "FromCistern",
+		"title": "The Sunken Cistern",
+		"cave": &"cave_cistern",
+	},
+	{
+		"name": "TombsEntrance",
+		"cell": Vector2i(101, -61),
+		"scene": "res://src/world/dungeons/tombs.tscn",
+		"spawn": "FromHub",
+		"outside": "FromTombs",
+		"title": "The Hourglass Tombs",
+		"cave": &"cave_tombs",
+	},
+]
 
 const WAYSTONES: Array[Dictionary] = [
 	{"id": &"port_amber", "cell": Vector2i(20, 14), "title": "Port Amber Waystone", "known": true},
@@ -568,6 +585,8 @@ const ENEMY_SCENES: Dictionary[StringName, String] = {
 }
 
 const SPAWNS: Dictionary[String, Vector2] = {
+	"FromCistern": Vector2(122, 59),
+	"FromTombs": Vector2(101, -59),
 	"Default": Vector2(17, 13),
 	"Revive": Vector2(19, 15),
 	"FromHearthlands": Vector2(-13, 11),

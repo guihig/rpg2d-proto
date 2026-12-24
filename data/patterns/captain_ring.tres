@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="BulletPattern" format=3]
+
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="1_lnang"]
+
+[resource]
+script = ExtResource("1_lnang")
+count = 16
+spread_degrees = 360.0
+speed = 82.0
+damage = 9
+waves = 2
+wave_delay = 0.4
+rotation_per_wave_degrees = 11.25
+look = &"sand"
+windup = 0.45

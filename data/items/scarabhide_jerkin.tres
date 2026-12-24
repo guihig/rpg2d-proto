@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_ao6vj"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_035y3"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_kpwnf"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_s1gkj"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i3fvn"]
+atlas = ExtResource("2_035y3")
+region = Rect2(240, 1744, 16, 16)
+
+[sub_resource type="Resource" id="Resource_dbw7n"]
+script = ExtResource("3_kpwnf")
+stat = &"defense"
+flat = 8.0
+
+[sub_resource type="Resource" id="Resource_vxqyw"]
+script = ExtResource("3_kpwnf")
+stat = &"attack"
+flat = 3.0
+
+[sub_resource type="Resource" id="Resource_wd11p"]
+script = ExtResource("3_kpwnf")
+stat = &"crit_chance"
+flat = 0.05
+
+[resource]
+script = ExtResource("4_s1gkj")
+slot = 5
+modifiers = Array[ExtResource("3_kpwnf")]([SubResource("Resource_dbw7n"), SubResource("Resource_vxqyw"), SubResource("Resource_wd11p")])
+affix_pool = ExtResource("1_ao6vj")
+look = &"scarabhide_jerkin"
+set_id = &"scarabhide"
+tier = 2
+dropped_by = "the King of Hours"
+id = &"scarabhide_jerkin"
+display_name = "Scarabhide Jerkin"
+icon = SubResource("AtlasTexture_i3fvn")
+rarity = 3
+value = 300
+description = "Polished by something that only had sand."

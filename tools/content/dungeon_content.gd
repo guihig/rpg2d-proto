@@ -1,6 +1,6 @@
 extends RefCounted
-## What the content of an open dungeon is made with (hollow_content.gd,
-## burrows_content.gd, heart_content.gd extend this): enemies, bosses with their
+## What the content of an open dungeon is made with (every <id>_content.gd of a
+## dungeon extends this): enemies, bosses with their
 ## fixed loot list, bullet patterns, the village's shop and quests. Saving goes
 ## through tools/build_content.gd.
 
@@ -55,6 +55,57 @@ func _enemy(id: StringName, label: String, xp: int, loot: LootTable) -> EnemyDat
 	data.gold_chance = 0.4
 	data.loot_table = loot
 	return data
+
+
+## An enemy of the Amberlands' dungeons from a row like those of amber_content.gd:
+## [name, XP, stats, {field: value}, [least gold, most gold, chance],
+## [weight of nothing, {item: weight}]]. Its HP comes from EnemyRoles.TOUGHNESS.
+func _amber_enemy(id: StringName, def: Array) -> void:
+	var loot: LootTable = LootTable.new()
+	loot.nothing_weight = def[5][0]
+	loot.entries = [
+		_builder.call(&"_sub", load("res://data/loot_tables/potions_amber.tres"), 3),
+		_builder.call(&"_sub", load("res://data/loot_tables/gear_amber.tres"), 3),
+	]
+	for item: StringName in def[5][1]:
+		loot.entries.append(_builder.call(&"_entry", item, def[5][1][item], 1, 2))
+	var path: String = "res://data/loot_tables/%s.tres" % id
+	var data: EnemyData = _enemy(id, def[0], def[1], _save(loot, path))
+	data.stats = _stats(def[2])
+	data.stats.max_hp = data.level * 4
+	data.stats.crit_multiplier = 1.5
+	for field: String in def[3]:
+		data.set(field, def[3][field])
+	data.gold_min = def[4][0]
+	data.gold_max = def[4][1]
+	data.gold_chance = def[4][2]
+	_store(data)
+
+
+## A boss of the Amberlands: it hits as hard as its land does.
+func _amber_boss(id: StringName, title: String, hp: int, defense: int, speed: float) -> BossData:
+	var boss: BossData = _boss(id, title, hp, defense, speed)
+	boss.stats.attack = 6
+	boss.xp = 420 + 70 * (boss.level - 11)
+	boss.gold_min = 60
+	boss.gold_max = 110
+	return boss
+
+
+## A quest that pays in this land's gear.
+func _amber_quest(id: StringName, def: Array) -> void:
+	var quest: QuestData = _quest(id, def[0])
+	quest.requires.assign(def[1])
+	for goal: Array in def[2]:
+		quest.objectives.append(_builder.call(&"_objective", goal[0], goal[1], goal[2], goal[3]))
+	quest.offer_lines = PackedStringArray(def[3])
+	quest.reminder_lines = PackedStringArray(def[4])
+	quest.complete_lines = PackedStringArray(def[5])
+	quest.reward_gold = def[6]
+	quest.reward_xp = def[7]
+	quest.reward_gear_rarity = def[8]
+	quest.reward_gear_tier = 2
+	_save(quest, "res://data/quests/%s.tres" % id)
 
 
 func _boss(id: StringName, title: String, hp: int, defense: int, speed: float) -> BossData:

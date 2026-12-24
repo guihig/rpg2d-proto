@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="LootTable" format=3]
+
+[ext_resource type="Script" path="res://src/items/loot_entry.gd" id="1_1ev80"]
+[ext_resource type="Resource" path="res://data/items/sluicewarden_helm.tres" id="2_x768i"]
+[ext_resource type="Resource" path="res://data/items/sluicewarden_plate.tres" id="3_t4pmf"]
+[ext_resource type="Resource" path="res://data/items/lotusborne_crown.tres" id="4_tf5a8"]
+[ext_resource type="Resource" path="res://data/items/lotusborne_robe.tres" id="5_g4oqy"]
+[ext_resource type="Resource" path="res://data/items/kingspour.tres" id="6_6pyav"]
+[ext_resource type="Resource" path="res://data/items/overflow.tres" id="7_kooa6"]
+[ext_resource type="Resource" path="res://data/items/floodgate.tres" id="8_xy7ny"]
+[ext_resource type="Script" path="res://src/items/loot_table.gd" id="9_idyyv"]
+
+[sub_resource type="Resource" id="Resource_dy3cx"]
+script = ExtResource("1_1ev80")
+item = ExtResource("2_x768i")
+
+[sub_resource type="Resource" id="Resource_x5cw5"]
+script = ExtResource("1_1ev80")
+item = ExtResource("3_t4pmf")
+
+[sub_resource type="Resource" id="Resource_li85j"]
+script = ExtResource("1_1ev80")
+item = ExtResource("4_tf5a8")
+
+[sub_resource type="Resource" id="Resource_vlhk1"]
+script = ExtResource("1_1ev80")
+item = ExtResource("5_g4oqy")
+
+[sub_resource type="Resource" id="Resource_k7uip"]
+script = ExtResource("1_1ev80")
+item = ExtResource("6_6pyav")
+
+[sub_resource type="Resource" id="Resource_mdlu3"]
+script = ExtResource("1_1ev80")
+item = ExtResource("7_kooa6")
+
+[sub_resource type="Resource" id="Resource_b8x0p"]
+script = ExtResource("1_1ev80")
+item = ExtResource("8_xy7ny")
+
+[resource]
+script = ExtResource("9_idyyv")
+personal = true
+entries = Array[ExtResource("1_1ev80")]([SubResource("Resource_dy3cx"), SubResource("Resource_x5cw5"), SubResource("Resource_li85j"), SubResource("Resource_vlhk1"), SubResource("Resource_k7uip"), SubResource("Resource_mdlu3"), SubResource("Resource_b8x0p")])

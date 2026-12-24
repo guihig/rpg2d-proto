@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_h6ss8"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_nmldo"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="3_bet76"]
+
+[sub_resource type="Resource" id="Resource_jifdc"]
+script = ExtResource("1_h6ss8")
+target = &"sunroller"
+label = "The Sunroller (south-west)"
+
+[sub_resource type="Resource" id="Resource_05wn4"]
+script = ExtResource("1_h6ss8")
+target = &"wrapped_captain"
+label = "The Wrapped Captain (north-west)"
+
+[sub_resource type="Resource" id="Resource_q1vco"]
+script = ExtResource("1_h6ss8")
+target = &"glasswright"
+label = "The Glasswright (north-east)"
+
+[resource]
+script = ExtResource("3_bet76")
+id = &"tombs_2_company"
+title = "The King's Company"
+giver = "Surveyor Amara"
+objectives = Array[ExtResource("1_h6ss8")]([SubResource("Resource_jifdc"), SubResource("Resource_05wn4"), SubResource("Resource_q1vco")])
+requires = Array[StringName]([&"tombs_1_jars"])
+offer_lines = PackedStringArray("I can read the dial gate now. It wants two of three seals broken. I\'d like all three.", "A beetle that pushes his sun. A captain who guards his door. A master who blew his glass.", "Each of them holds a little of his time. Take it back.")
+reminder_lines = PackedStringArray("Beetle south-west, captain north-west, glass north-east. Any order.")
+complete_lines = PackedStringArray("The dial moved. Lio fainted. This is the best week of my life.")
+reward_gold = 240
+reward_xp = 1400
+reward_gear_rarity = 3
+reward_gear_tier = 2

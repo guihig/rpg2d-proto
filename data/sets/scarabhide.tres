@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="GearSetData" format=3]
+
+[ext_resource type="Script" path="res://src/items/equipment/set_bonus.gd" id="1_03kgo"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="2_orlfw"]
+[ext_resource type="Script" path="res://src/items/equipment/gear_set_data.gd" id="3_w6d15"]
+
+[sub_resource type="Resource" id="Resource_auqej"]
+script = ExtResource("2_orlfw")
+stat = &"crit_chance"
+flat = 0.06
+
+[sub_resource type="Resource" id="Resource_xjnsw"]
+script = ExtResource("2_orlfw")
+stat = &"max_hp"
+flat = 14.0
+
+[sub_resource type="Resource" id="Resource_pp7ru"]
+script = ExtResource("1_03kgo")
+modifiers = Array[ExtResource("2_orlfw")]([SubResource("Resource_auqej"), SubResource("Resource_xjnsw")])
+
+[sub_resource type="Resource" id="Resource_aewff"]
+script = ExtResource("2_orlfw")
+stat = &"crit_multiplier"
+flat = 0.35
+
+[sub_resource type="Resource" id="Resource_6cq5n"]
+script = ExtResource("1_03kgo")
+pieces = 4
+modifiers = Array[ExtResource("2_orlfw")]([SubResource("Resource_aewff")])
+specials = Dictionary[StringName, float]({
+&"attack_speed": 0.06,
+&"dodge_cooldown": -0.2
+})
+text = "Dodges are ready 20% sooner and melee attacks are 6% faster."
+
+[resource]
+script = ExtResource("3_w6d15")
+id = &"scarabhide"
+display_name = "Scarabhide"
+pieces = Array[StringName]([&"scarabhide_hood", &"scarabhide_spaulders", &"scarabhide_jerkin", &"scarabhide_leggings", &"scarabhide_boots"])
+bonuses = Array[ExtResource("1_03kgo")]([SubResource("Resource_pp7ru"), SubResource("Resource_6cq5n")])

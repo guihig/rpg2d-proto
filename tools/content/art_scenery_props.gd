@@ -44,6 +44,8 @@ func paint(sheet: Image) -> void:
 	_cave(sheet, &"cave_timber")
 	_cave(sheet, &"cave_roots")
 	_cave(sheet, &"cave_obsidian")
+	_cave(sheet, &"cave_cistern")
+	_cave(sheet, &"cave_tombs")
 	Amber.new(_art, self).paint(sheet)
 	for ramp: StringName in Sheet.CLIFFS:
 		_cliffs(sheet, ramp)
@@ -378,6 +380,14 @@ func _cave(sheet: Image, name: StringName) -> void:
 			_opening(image, 10.0, 13, true)
 			_arch(image, "slag", 10.0, 13)
 			_obsidian_posts(image)
+		&"cave_cistern":
+			_opening(image, 11.0, 14, false)
+			_arch(image, "sandstone", 11.0, 14)
+			_cistern_front(image)
+		&"cave_tombs":
+			_opening(image, 9.0, 15, false)
+			_arch(image, "sandstone", 9.0, 15)
+			_tomb_front(image)
 	_doorstep(image)
 	sheet.blit_rect(image, Rect2i(Vector2i.ZERO, CAVE), Sheet.CAVES[name] * TILE)
 
@@ -499,6 +509,60 @@ func _obsidian_posts(image: Image) -> void:
 	for at: Vector2i in [Vector2i(24, 10), Vector2i(17, 13), Vector2i(31, 13)]:
 		_block(image, Rect2i(at.x - 1, at.y, 2, 2), Color("ff7a45"))
 		_dot(image, at.x - 1, at.y, Color("ffd27a"))
+
+
+## The Sunken Cistern: blue tiles around the arch, water down the steps, a cup
+## carved over the door.
+func _cistern_front(image: Image) -> void:
+	for y: int in range(28, FACE_FOOT):
+		for x: int in range(20, 28):
+			if (x * 3 + y * 5) % 7 != 0:
+				var step: float = 0.35 if (y + x / 3) % 4 == 0 else 0.0
+				_dot(image, x, y, Color("2f8f9c").lerp(Color("bff3ee"), step))
+	for x: int in [6, 38]:
+		_pillar(image, x, 4, 13, "sandstone")
+		for y: int in range(17, 33, 5):
+			_block(image, Rect2i(x + 1, y, 2, 2), Color("2f9aa6"))
+			_dot(image, x + 1, y, Color("8fe6e0"))
+	_block(image, Rect2i(21, 5, 7, 1), Color("bff3ee"))
+	_block(image, Rect2i(21, 6, 7, 2), Color("3fb0b8"))
+	_block(image, Rect2i(22, 8, 5, 1), Color("2f8f9c"))
+	_block(image, Rect2i(24, 9, 1, 2), Color("2f8f9c"))
+
+
+## The Hourglass Tombs: two thick columns, a lintel, and a gold hourglass.
+func _tomb_front(image: Image) -> void:
+	for x: int in [5, 38]:
+		_pillar(image, x, 5, 11, "sandstone")
+		_block(image, Rect2i(x, 19, 5, 2), Color("c98a2e"))
+		_block(image, Rect2i(x, 19, 2, 1), Color("ffd878"))
+	var lintel: Image = _canvas(CAVE)
+	for y: int in range(5, 11):
+		for x: int in range(3, 45):
+			_dot(lintel, x, y, _color("sandstone", [5, 5, 4, 3, 3, 2][y - 5]))
+	_outline(lintel, _color("sandstone", 0))
+	image.blend_rect(lintel, Rect2i(Vector2i.ZERO, CAVE), Vector2i.ZERO)
+	var glass: Image = _canvas(CAVE)
+	for y: int in range(1, 14):
+		var half: int = 4 if y in [1, 13] else maxi(0, ceili(absf(y - 7) * 0.6))
+		for x: int in range(24 - half, 25 + half):
+			var gold: bool = y in [1, 13] or y > 10 or (y < 7 and y > 4) or x == 24
+			_dot(glass, x, y, Color("ffc94d") if gold else Color("d8eef0"))
+	_outline(glass, Color("5a3514"))
+	image.blend_rect(glass, Rect2i(Vector2i.ZERO, CAVE), Vector2i.ZERO)
+	for x: int in [16, 31]:
+		_block(image, Rect2i(x, 6, 2, 3), Color("c98a2e"))
+
+
+func _pillar(image: Image, at: int, wide: int, top: int, ramp: String) -> void:
+	var post: Image = _canvas(CAVE)
+	for y: int in range(top, FACE_FOOT):
+		var cap: int = 1 if y < top + 3 or y > FACE_FOOT - 4 else 0
+		for x: int in range(at - cap, at + wide + cap):
+			var step: int = 5 if x <= at else (2 if x >= at + wide - 1 else 4)
+			_dot(post, x, y, _color(ramp, step - (1 if y == top + 3 else 0)))
+	_outline(post, _color(ramp, 0))
+	image.blend_rect(post, Rect2i(Vector2i.ZERO, CAVE), Vector2i.ZERO)
 
 
 func _rubble(image: Image, ramp: String) -> void:

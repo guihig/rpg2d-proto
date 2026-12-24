@@ -168,8 +168,9 @@ Follow-ups noticed during M2 (not blocking):
 Plan: "Lands" in `docs/OPEN_WORLD.md`.
 - [x] Several lands with ships between them; the Amberlands (9–15): Port Amber, four regions, nine
   enemies, 12 quests, four herbs, three potions, 67 pieces of gear, music
-- [ ] The Sunken Cistern and the Hourglass Tombs, with their loot and sets
-- [ ] The Kiln (raid) and the Amberlands' legendaries
+- [x] The Sunken Cistern (11–12) and the Hourglass Tombs (13–14): two villages, seven bosses, seven
+  enemies, six quests, 50 pieces of gear, five sets, six legendary weapons
+- [ ] The Kiln (raid) and the Amberlands' legendary armor and ranged weapons
 - [ ] The Rimelands (15–22)
 - [ ] The Duskmere (22–30) and an ending
 

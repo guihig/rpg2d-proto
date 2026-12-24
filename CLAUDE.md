@@ -35,7 +35,7 @@ Read these before working on a feature:
 - Resolution: 480×270 internal viewport, integer-scaled. Stretch mode `canvas_items`, aspect
   `keep`, nearest filtering.
 - Tile grid: **16×16**. All art is original: the atlas `assets/tilesets/world_atlas.png`
-  (16×100 slots) and the hero sheet `assets/sprites/characters.png` (24×24 native pixel
+  (16×120 slots) and the hero sheet `assets/sprites/characters.png` (24×24 native pixel
   frames), generated
   by `tools/build_art.gd` from `assets/_source/palette.gpl` and the pixel maps in
   `assets/_source/art/*.txt` and `assets/_source/heroes/*.txt`. Style rules and the slot map are in
@@ -143,7 +143,7 @@ folder. One-off tools: `nix shell nixpkgs#xvfb-run`, `nix shell --inputs-from . 
   `godot --headless -s tools/build_world.gd [-- <hearthlands|amberlands>]` (writes the land's map,
   scene, `data/zones/` and map picture; then `godot --headless --import`)
   · Dungeons:
-  `godot --headless -s tools/build_dungeons.gd [-- <burrows|hollow|heart>]`
+  `godot --headless -s tools/build_dungeons.gd [-- <burrows|hollow|heart|cistern|tombs>]`
 - Content: `godot --headless -s tools/build_content.gd` (OVERWRITES `data/`; normally edit the
   .tres instead)
 - Top-down bot: `godot --headless --path . -s tools/autoplay.gd -- <secs> <class> [hub|meadow|wood|mire|ridge|coast|palms|dunes|mesa] [noecho] [noskills] [nointerrupt] [notalents] [build=<talent key>,..] [lv<N>] [gear=<0-4>] [gather] [night|dusk]`
@@ -152,7 +152,7 @@ folder. One-off tools: `nix shell nixpkgs#xvfb-run`, `nix shell --inputs-from . 
   22:00, `dusk` at 19:00; it casts class skills when they fit and prints `skills=`,
   `noskills` turns that off; hunters carry 500 arrows (`arrows=<N>`), melee
   classes shoot on the way in (`noshoot`: never); `gear=4` wears a full legendary set in hunt modes)
-- Dungeon bot: `godot --headless --path . --fixed-fps 60 -s tools/autoplay_dungeon.gd -- <secs> <class> [burrows|hollow|heart] [route=<boss>,..] [at=<boss>] [lv<N>] [gear=<0-4>] [seed=<N>]`
+- Dungeon bot: `godot --headless --path . --fixed-fps 60 -s tools/autoplay_dungeon.gd -- <secs> <class> [burrows|hollow|heart|cistern|tombs] [route=<boss>,..] [at=<boss>] [lv<N>] [gear=<0-4>] [seed=<N>]`
   (walks from boss to boss; prints each fight's length, deaths and drops; `at` starts at one
   boss's door; level, gear and potions default to what fits the dungeon; a full clear takes
   100–350 game seconds, about 15 real ones)
@@ -172,10 +172,10 @@ Milestones 0–2 are done. Milestone 3 (vertical slice) is mostly done:
   marsh, Mirestead, ambushing lurkers) east of it and Ashen Ridge (7–9, ash and lava,
   Emberwatch, the Obsidian Gate) north of the marsh: one seamless map with respawning
   enemy camps, waystones, landmarks and cave entrances, and a world map (M) with fast
-  travel between found waystones; three open dungeons as instances, each with a village,
+  travel between found waystones; five open dungeons as instances, each with a village,
   camps and lieutenants in any order before a last boss (the Burrows, levels 2–4, three
   bosses; the Hollow, 4–6, four; the Warden's Heart raid, 8–9, four, one run per in-game
-  day). Melee swings cut enemy bullets; kiting enemies back off slower. Herb
+  day; in the Amberlands the Sunken Cistern, 11–12, three, and the Hourglass Tombs, 13–14, four). Melee swings cut enemy bullets; kiting enemies back off slower. Herb
   patches (one herb per zone) and ore veins regrow after picking (Gathering skill).
   Day and night on the world clock (20-minute days): darker nights with a lantern and
   lit torches, camps a level higher, night-only wisp/shade camps, moonpetals. Enemies
@@ -198,7 +198,8 @@ Milestones 0–2 are done. Milestone 3 (vertical slice) is mostly done:
 
 - **The Amberlands** (levels 9–15): the second land, reached by the ferry east of Haven. Port
   Amber (shop, stash, forge, cauldron), Saltwind Coast, Palmshade, Gildsand and Redstep Mesa, nine
-  enemies, 12 quests, four herbs, 67 pieces of tier 2 gear. No dungeons there yet.
+  enemies, 12 quests, four herbs, 117 pieces of tier 2 gear (50 only from its two dungeons).
+  Its raid, the Kiln, is not built.
 
 Key hooks:
 - **Lands:** `Lands.ALL` (id → name, scene, picture); the hero's is `Character.land`. A land is a
@@ -222,13 +223,14 @@ Key hooks:
   `Landmark`s fire `EventBus.place_reached` for EXPLORE quest goals. Zone styles can
   swap terrains and add pools/fog; the build also writes the world map picture
   (`assets/sprites/world_map.png`) for `WorldMapScreen`.
-- **Open dungeons** (Burrows, Hollow, Heart): `OpenDungeon` + `BossLair`, `SealGate`, `DungeonProp`, `Nest`,
+- **Open dungeons** (Burrows, Hollow, Heart, Cistern, Tombs): `OpenDungeon` + `BossLair`, `SealGate`, `DungeonProp`, `Nest`,
   `GroundHazard`. Everything placed is in `tools/content/<id>_layout.gd` (areas, ways, lairs,
   camps, folk, props; a prop that overlaps another or a wall fails the build), built by
   `open_dungeon_builder.gd` through build_dungeons. Enemies, bosses, shop and quests:
   `<id>_content.gd` (shared helpers: `dungeon_content.gd`); items, sets and who drops what:
   `<id>_items.gd` (`dungeon_gear.gd`); props: `dungeon_props.gd`. `DAILY` in a layout makes the
-  run renew with the in-game day (the raid) instead of at the stone. What is dead is saved
+  run renew with the in-game day (the raid) instead of at the stone; `THEME` (cave, cistern, tomb) picks
+  the stone and floors (`THEMES` in the builder). What is dead is saved
   per run in `Character.dungeon_runs` (`DungeonRuns`). A boss's `LootTable.personal` drops exactly
   one listed item the class can use; `EquipmentData.dropped_by` keeps it out of every other
   drop. M shows `DungeonMapScreen` (bosses and their loot).
@@ -324,7 +326,7 @@ Key hooks:
 - **Boss art:** solid models (`tools/content/boss_models_*.gd`, `BossCanvas`, `BossPose`) drawn from
   three views into `bosses.png` by build_bosses; layout in `BossSheet`, played by `BossAnimator`
   (also `rear`, `charge`, `release`, `roar`). A new boss needs a model and a row in `BossSheet`.
-- **Gear pool:** 285 pieces, common to legendary (66 of them only from dungeon bosses, 67 of tier 2). Weapons and drop chances per rarity:
+- **Gear pool:** 335 pieces, common to legendary (116 of them only from dungeon bosses, 117 of tier 2). Weapons and drop chances per rarity:
   `tools/content/weapon_content.gd` (`gear` table for early zones, `gear_fine` from level 5).
   Legendaries have a power: `EquipmentData.specials` (the same names talents use; worn gear is
   added into `TalentBook.value`) + `power_text`, and `made_for` a class (drops lean to it,
@@ -335,7 +337,7 @@ Key hooks:
   `legendary_sets.gd`); the build writes `EquipmentData.set_id`. Shown by `ItemTooltip.set_lines`.
 
 Next (from the roadmap):
-- The next lands: see "Lands" in `docs/OPEN_WORLD.md`. First the Amberlands' dungeons (Sunken
-  Cistern, Hourglass Tombs, then the Kiln raid).
+- The next lands: see "Lands" in `docs/OPEN_WORLD.md`. First the Kiln, the
+  Amberlands' raid.
 - Audio: tune by ear; art follow-ups.
 - Talent wheel follow-ups: saved builds; the mage in the raid.

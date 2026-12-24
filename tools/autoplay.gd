@@ -659,6 +659,8 @@ func _wear_set(character: Object, rarity: int) -> void:
 			continue
 		if int(item.get(&"tier")) > _tier:
 			continue
+		if _tier > 1 and rarity < 3 and item.get(&"dropped_by"):
+			continue  # dungeon loot comes from the run itself
 		var score: float = int(item.get(&"tier")) * 1000.0 + int(item.get(&"rarity")) * 100.0
 		score += float(item.get(&"shot_damage"))
 		for mod: Resource in item.get(&"modifiers"):
@@ -812,6 +814,12 @@ func _steer(player: Node2D, goal: Vector2) -> Vector2:
 		_path = _nav.get_point_path(from, to, true)
 		_path_goal = to
 		_path_age = _time
+		# The first point is this cell's middle; going back to it on every new
+		# path makes the bot shake in place.
+		if _path.size() > 1:
+			var stride: float = _path[0].distance_to(_path[1])
+			if player.global_position.distance_to(_path[1]) < stride:
+				_path.remove_at(0)
 	while _path.size() > 1 and player.global_position.distance_to(_path[0]) < 6.0:
 		_path.remove_at(0)
 	if _path.size() <= 1:

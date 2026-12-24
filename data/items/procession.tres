@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_6gclc"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_d2h7n"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_5377k"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_j6jp7"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_m7cjt"]
+atlas = ExtResource("2_d2h7n")
+region = Rect2(192, 1792, 16, 16)
+
+[sub_resource type="Resource" id="Resource_av3v0"]
+script = ExtResource("3_5377k")
+stat = &"magic"
+flat = 13.0
+
+[sub_resource type="Resource" id="Resource_3qd7d"]
+script = ExtResource("3_5377k")
+stat = &"max_mp"
+flat = 22.0
+
+[resource]
+script = ExtResource("4_j6jp7")
+weapon_type = &"rod"
+modifiers = Array[ExtResource("3_5377k")]([SubResource("Resource_av3v0"), SubResource("Resource_3qd7d")])
+affix_pool = ExtResource("1_6gclc")
+made_for = &"summoner"
+specials = Dictionary[StringName, float]({
+&"extra_minions": 1.0,
+&"minion_power": 0.1
+})
+power_text = "You can hold one more spirit, and spirits deal 10% more damage."
+set_id = &"choir_of_many"
+tier = 2
+dropped_by = "the King of Hours"
+id = &"procession"
+display_name = "Procession"
+icon = SubResource("AtlasTexture_m7cjt")
+rarity = 4
+value = 800
+description = "They were buried with him. They would rather follow you."

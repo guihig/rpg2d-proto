@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="SpellData" format=3]
+
+[ext_resource type="Resource" path="res://data/patterns/keeper_bolt.tres" id="1_qre8q"]
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="2_214y4"]
+
+[resource]
+script = ExtResource("2_214y4")
+id = &"cold_bolt"
+display_name = "Cold Bolt"
+cast_time = 1.0
+pattern = ExtResource("1_qre8q")
+power = 2.2
+density = 1.35

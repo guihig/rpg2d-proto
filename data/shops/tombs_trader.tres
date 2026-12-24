@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="ShopData" format=3]
+
+[ext_resource type="Script" path="res://src/items/shop/shop_data.gd" id="1_0hdav"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_xqswp"]
+[ext_resource type="Resource" path="res://data/items/plain_arrow.tres" id="3_h37ro"]
+[ext_resource type="Resource" path="res://data/items/barbed_arrow.tres" id="4_0fqvd"]
+[ext_resource type="Resource" path="res://data/items/superior_potion.tres" id="5_o8gdt"]
+[ext_resource type="Resource" path="res://data/items/noonfire_elixir.tres" id="6_luib1"]
+[ext_resource type="Resource" path="res://data/items/palmheart_cordial.tres" id="7_fhxb5"]
+
+[resource]
+script = ExtResource("1_0hdav")
+id = &"tombs_trader"
+display_name = "Halfprice Relics"
+greeting = "Half price! Because it's half of a thing. Usually the top half."
+stock = Array[ExtResource("2_xqswp")]([ExtResource("3_h37ro"), ExtResource("4_0fqvd"), ExtResource("5_o8gdt"), ExtResource("6_luib1"), ExtResource("7_fhxb5")])

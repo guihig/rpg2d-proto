@@ -1,0 +1,46 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_lf76p"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_1mbaw"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_r044d"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_7vded"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_itvc8"]
+atlas = ExtResource("2_1mbaw")
+region = Rect2(176, 1792, 16, 16)
+
+[sub_resource type="Resource" id="Resource_kotvl"]
+script = ExtResource("3_r044d")
+stat = &"attack"
+flat = 12.0
+
+[sub_resource type="Resource" id="Resource_vyc0m"]
+script = ExtResource("3_r044d")
+stat = &"crit_chance"
+flat = 0.1
+
+[sub_resource type="Resource" id="Resource_v5q5d"]
+script = ExtResource("3_r044d")
+stat = &"crit_multiplier"
+flat = 0.2
+
+[resource]
+script = ExtResource("4_7vded")
+weapon_type = &"dagger"
+modifiers = Array[ExtResource("3_r044d")]([SubResource("Resource_kotvl"), SubResource("Resource_vyc0m"), SubResource("Resource_v5q5d")])
+affix_pool = ExtResource("1_lf76p")
+made_for = &"rogue"
+specials = Dictionary[StringName, float]({
+&"attack_speed": 0.12,
+&"heal_on_kill": 0.03
+})
+power_text = "Melee attacks are 12% faster. Kills heal 3% of your health."
+set_id = &"the_nameless_hour"
+tier = 2
+dropped_by = "the King of Hours"
+id = &"minutes_mercy"
+display_name = "Minute's Mercy"
+icon = SubResource("AtlasTexture_itvc8")
+rarity = 4
+value = 800
+description = "It gives you one. It gives them less."

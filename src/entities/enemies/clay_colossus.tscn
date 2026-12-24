@@ -39,7 +39,7 @@ data = ExtResource("3_data")
 texture = ExtResource("2_sheet")
 offset = Vector2(0, 3)
 hframes = 75
-vframes = 25
+vframes = 32
 frame = 1800
 
 [node name="Frames" type="Node" parent="." node_paths=PackedStringArray("sprite")]

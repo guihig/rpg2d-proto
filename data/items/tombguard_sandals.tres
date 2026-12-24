@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_vl2k7"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_0p1t3"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_vvewo"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_83130"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xq0p8"]
+atlas = ExtResource("2_0p1t3")
+region = Rect2(192, 1744, 16, 16)
+
+[sub_resource type="Resource" id="Resource_o2jlr"]
+script = ExtResource("3_vvewo")
+stat = &"defense"
+flat = 6.0
+
+[sub_resource type="Resource" id="Resource_f5oor"]
+script = ExtResource("3_vvewo")
+stat = &"max_hp"
+flat = 10.0
+
+[resource]
+script = ExtResource("4_83130")
+slot = 8
+modifiers = Array[ExtResource("3_vvewo")]([SubResource("Resource_o2jlr"), SubResource("Resource_f5oor")])
+affix_pool = ExtResource("1_vl2k7")
+look = &"tombguard_sandals"
+set_id = &"tombguard"
+tier = 2
+dropped_by = "the Sunroller"
+id = &"tombguard_sandals"
+display_name = "Tombguard Sandals"
+icon = SubResource("AtlasTexture_xq0p8")
+rarity = 3
+value = 300
+description = "Worn down on one side, where the door was."

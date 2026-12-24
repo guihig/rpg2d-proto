@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="GearSetData" format=3]
+
+[ext_resource type="Script" path="res://src/items/equipment/set_bonus.gd" id="1_qkwsv"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="2_mrxw6"]
+[ext_resource type="Script" path="res://src/items/equipment/gear_set_data.gd" id="3_dxnj5"]
+
+[sub_resource type="Resource" id="Resource_l6hee"]
+script = ExtResource("2_mrxw6")
+stat = &"max_mp"
+flat = 16.0
+
+[sub_resource type="Resource" id="Resource_fj6o3"]
+script = ExtResource("2_mrxw6")
+stat = &"max_hp"
+flat = 10.0
+
+[sub_resource type="Resource" id="Resource_2shht"]
+script = ExtResource("1_qkwsv")
+modifiers = Array[ExtResource("2_mrxw6")]([SubResource("Resource_l6hee"), SubResource("Resource_fj6o3")])
+
+[sub_resource type="Resource" id="Resource_tikcj"]
+script = ExtResource("2_mrxw6")
+stat = &"power"
+percent = 0.06
+
+[sub_resource type="Resource" id="Resource_mplts"]
+script = ExtResource("1_qkwsv")
+pieces = 3
+modifiers = Array[ExtResource("2_mrxw6")]([SubResource("Resource_tikcj")])
+specials = Dictionary[StringName, float]({
+&"heal_on_kill": 0.02,
+&"mana_regen": 0.25
+})
+text = "Mana comes back 25% faster and kills heal 2% of your health."
+
+[resource]
+script = ExtResource("3_dxnj5")
+id = &"lotusborne"
+display_name = "Lotusborne"
+pieces = Array[StringName]([&"lotusborne_crown", &"lotusborne_mantle", &"lotusborne_robe", &"lotusborne_sandals"])
+bonuses = Array[ExtResource("1_qkwsv")]([SubResource("Resource_2shht"), SubResource("Resource_mplts")])

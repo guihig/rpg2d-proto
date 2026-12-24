@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="SpellData" format=3]
+
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="1_fcgaq"]
+
+[resource]
+script = ExtResource("1_fcgaq")
+id = &"spawn_hatching"
+display_name = "Hatching"
+kind = 3
+cast_time = 1.8

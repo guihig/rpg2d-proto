@@ -1,0 +1,46 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_ifsjp"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_jbyx8"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_5je48"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_grory"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2wn58"]
+atlas = ExtResource("2_jbyx8")
+region = Rect2(160, 1792, 16, 16)
+
+[sub_resource type="Resource" id="Resource_0eqlv"]
+script = ExtResource("3_5je48")
+stat = &"magic"
+flat = 14.0
+
+[sub_resource type="Resource" id="Resource_dx5op"]
+script = ExtResource("3_5je48")
+stat = &"max_mp"
+flat = 14.0
+
+[sub_resource type="Resource" id="Resource_r61i5"]
+script = ExtResource("3_5je48")
+stat = &"crit_chance"
+flat = 0.06
+
+[resource]
+script = ExtResource("4_grory")
+weapon_type = &"staff"
+modifiers = Array[ExtResource("3_5je48")]([SubResource("Resource_0eqlv"), SubResource("Resource_dx5op"), SubResource("Resource_r61i5")])
+affix_pool = ExtResource("1_ifsjp")
+made_for = &"mage"
+specials = Dictionary[StringName, float]({
+&"charged_power": 0.15,
+&"skill_cooldown": -0.15
+})
+power_text = "Skills are ready 15% sooner and charged attacks hit 15% harder."
+set_id = &"the_quiet_stars"
+tier = 2
+dropped_by = "the King of Hours"
+id = &"glass_meridian"
+display_name = "Glass Meridian"
+icon = SubResource("AtlasTexture_2wn58")
+rarity = 4
+value = 800
+description = "Every hour is in there somewhere. Don't shake it."

@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_fatx5"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_bx86c"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_lha1f"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_6tvr8"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h0cbs"]
+atlas = ExtResource("2_bx86c")
+region = Rect2(160, 1744, 16, 16)
+
+[sub_resource type="Resource" id="Resource_2do2f"]
+script = ExtResource("3_lha1f")
+stat = &"defense"
+flat = 14.0
+
+[sub_resource type="Resource" id="Resource_rs5eo"]
+script = ExtResource("3_lha1f")
+stat = &"attack"
+flat = 2.0
+
+[sub_resource type="Resource" id="Resource_oiame"]
+script = ExtResource("3_lha1f")
+stat = &"max_hp"
+flat = 15.0
+
+[resource]
+script = ExtResource("4_6tvr8")
+slot = 5
+modifiers = Array[ExtResource("3_lha1f")]([SubResource("Resource_2do2f"), SubResource("Resource_rs5eo"), SubResource("Resource_oiame")])
+affix_pool = ExtResource("1_fatx5")
+look = &"tombguard_plate"
+set_id = &"tombguard"
+tier = 2
+dropped_by = "the King of Hours"
+id = &"tombguard_plate"
+display_name = "Tombguard Plate"
+icon = SubResource("AtlasTexture_h0cbs")
+rarity = 3
+value = 300
+description = "Linen, gold, linen, gold. Forty layers."

@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_ogied"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_q2lvj"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_lm14y"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_4qatk"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tji3c"]
+atlas = ExtResource("2_q2lvj")
+region = Rect2(80, 1792, 16, 16)
+
+[sub_resource type="Resource" id="Resource_tsjmo"]
+script = ExtResource("3_lm14y")
+stat = &"attack"
+flat = 11.0
+
+[sub_resource type="Resource" id="Resource_chyml"]
+script = ExtResource("3_lm14y")
+stat = &"defense"
+flat = 4.0
+
+[sub_resource type="Resource" id="Resource_exbnu"]
+script = ExtResource("3_lm14y")
+stat = &"max_hp"
+flat = 8.0
+
+[resource]
+script = ExtResource("4_4qatk")
+weapon_type = &"spear"
+modifiers = Array[ExtResource("3_lm14y")]([SubResource("Resource_tsjmo"), SubResource("Resource_chyml"), SubResource("Resource_exbnu")])
+affix_pool = ExtResource("1_ogied")
+tier = 2
+dropped_by = "the Wrapped Captain"
+id = &"burial_spear"
+display_name = "Burial Spear"
+icon = SubResource("AtlasTexture_tji3c")
+rarity = 3
+value = 300
+description = "Set at the door, point up, in case."

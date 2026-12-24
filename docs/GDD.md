@@ -118,10 +118,10 @@ Warrior and Rogue skills cost no mana (their pools are tiny); cooldowns gate the
 
 ## Scope
 ## Dungeons
-All three are instances laid out like a small zone, not a row of rooms, and share these rules:
+All five are instances laid out like a small zone, not a row of rooms, and share these rules:
 - **Areas in loops.** A safe village in the middle; every other area can be reached two ways.
-- **Lieutenants in any order.** Bosses in their own corners. One of two (Burrows) or two of
-  three (Hollow, Heart) open the last gate; the rest are optional, but the last boss has 30% more
+- **Lieutenants in any order.** Bosses in their own corners. One of two (Burrows, Cistern) or two of
+  three (Hollow, Heart, Tombs) open the last gate; the rest are optional, but the last boss has 30% more
   HP for each one left alive.
 - **A run is saved.** Kills last until a new run, through death, leaving and quitting. A new run
   starts at the forgetting stone, or when you return after the last boss's death. The

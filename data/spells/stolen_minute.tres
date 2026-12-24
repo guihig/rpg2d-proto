@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="SpellData" format=3]
+
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="1_pwatf"]
+
+[resource]
+script = ExtResource("1_pwatf")
+id = &"stolen_minute"
+display_name = "Stolen Minute"
+kind = 1
+cast_time = 1.5
+cooldown = 9.0
+power = 2.2
+density = 1.35
+count = 5
+lasts = 3.5
+slow = 0.5
+damage = 11
+tint = Color(0.8, 0.55, 1, 1)

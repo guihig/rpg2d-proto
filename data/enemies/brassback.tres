@@ -1,0 +1,48 @@
+[gd_resource type="Resource" script_class="BossData" format=3]
+
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="1_tqxpj"]
+[ext_resource type="Resource" path="res://data/spells/brassback_slam.tres" id="2_e1ne4"]
+[ext_resource type="Resource" path="res://data/patterns/brassback_spray.tres" id="2_phvf1"]
+[ext_resource type="Resource" path="res://data/loot_tables/brassback.tres" id="3_e1ne4"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="4_2007w"]
+[ext_resource type="Resource" path="res://data/patterns/brassback_ring.tres" id="5_vdroj"]
+[ext_resource type="Script" path="res://src/entities/enemies/boss/boss_data.gd" id="6_mynv5"]
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="7_m8a8a"]
+
+[sub_resource type="Resource" id="Resource_nfusw"]
+script = ExtResource("7_m8a8a")
+max_hp = 7600
+attack = 6
+defense = 10
+move_speed = 34.0
+crit_chance = 0.0
+
+[resource]
+script = ExtResource("6_mynv5")
+title = "Old Brassback"
+phase_thresholds = PackedFloat32Array(0.6, 0.3)
+phase_attacks = Array[PackedStringArray]([PackedStringArray("charge", "slam", "fan", "charge"), PackedStringArray("charge", "ring", "charge", "slam", "fan"), PackedStringArray("charge", "charge", "slam", "ring", "charge", "fan")])
+phase_cooldowns = PackedFloat32Array(1.3, 1.05, 0.8)
+phase_speed_bonus = PackedFloat32Array(0, 0.15, 0.35)
+casts = Dictionary[StringName, ExtResource("1_tqxpj")]({
+&"slam": ExtResource("2_e1ne4")
+})
+fan_pattern = ExtResource("2_phvf1")
+ring_pattern = ExtResource("5_vdroj")
+slam_radius = 48.0
+slam_damage = 18
+charge_speed = 285.0
+charge_windup = 0.65
+charge_time = 0.6
+charge_damage = 16
+id = &"brassback"
+display_name = "Old Brassback"
+stats = SubResource("Resource_nfusw")
+xp = 420
+skill_xp_scale = 0.25
+level = 11
+loot_table = ExtResource("3_e1ne4")
+gold_min = 60
+gold_max = 110
+aggro_range = 400.0
+leash_range = 9999.0

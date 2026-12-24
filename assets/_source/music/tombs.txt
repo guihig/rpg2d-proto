@@ -1,0 +1,44 @@
+# The Hourglass Tombs: a slow procession, and something counting
+bpm 84
+beats 4
+room 0.9 0.42
+play I A B A C B
+voice low bass vol=-9 oct=2
+voice tick pizz vol=-13 pan=-0.35 oct=4
+voice pad strings vol=-17 pan=0.15 fold=a2
+voice choir choir vol=-15 fold=a2
+voice lead reed vol=-9 pan=0.15 echo=0.3
+voice horn horn vol=-13 pan=-0.2
+voice toll toll vol=-14 pan=0.2
+voice drums kit vol=-11
+
+part I
+chords Am | Bb | Am | E
+low@4 ~ 1
+tick@.5 ~ 1, - 5, - 1, - 5, -
+toll a3*4, | -*4 | -*4 | -*4
+drums T! - - - | T - t, t,
+
+part A
+chords Am | Bb | Am | E | F | Dm | Bb | E
+low ~ 1*2 1 5,
+pad@4 ~ 1+3+5
+tick@.5 ~ 1, - 5, - 1, - 5, -
+drums T! - t, - | T - t, t,
+lead e5 a5 b5 c6 | bb5*1.5 a5*.5 f5*2 | e5*.5 f5*.5 e5*3 | g#5 b5 e5*2 | a5 c6 a5 f5 | d5*1.5 e5*.5 f5*2 | d5 f5 bb5 a5 | g#5*4
+
+part B
+chords F | G | Am | Am | F | G | E | E
+low ~ 1*2 5 1
+choir@4 ~ 1+3+5
+tick@.5 ~ 1, 5, 8, 5, 1, 5, 8, 5,
+drums T! - t t, | T t, T -
+horn a4*2 c5*2 | b4*2 d5*2 | c5*3 b4 | a4*4 | c5*2 f5*2 | d5*2 b4*2 | e5*3 d5 | b4*2 g#4*2
+
+part C
+chords Am | Bb | Am | E
+low@4 ~ 1
+choir@4 ~ 1+3+5
+tick@.5 ~ 1, - 5, - 1, - 5, -
+toll a3*4, | -*4 | a3*4, | -*4
+lead -*2 e5 f5 | d5*4 | -*2 c5 b4 | g#4*4

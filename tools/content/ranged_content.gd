@@ -172,13 +172,13 @@ const RECIPES: Array[Array] = [
 ## Pattern file (data/patterns/) -> its look, which also says whether armor stops it.
 ## Every pattern must be here; the ones inside skills set theirs in skill_content.gd.
 const LOOKS: Dictionary[StringName, Array] = {
-	&"arrow": ["ranger_shot", "ranger_volley", "warrior_shot", "rogue_shot"],
+	&"arrow": ["ranger_shot", "ranger_volley", "warrior_shot", "rogue_shot", "archer_volley"],
 	&"arcane": ["mage_bolt", "mage_nova"],
 	&"spirit": ["summoner_bolt", "spirit_bolt", "wisp_echo_burst", "wisp_ring", "wisp_spread"],
 	&"leaf": ["druid_thorns", "druid_bloom"],
 	&"thorn": ["bristle", "rootknot_ring", "skitter_spines"],
 	&"seed": ["barkling_seeds", "rootknot_seeds", "frondling_seeds"],
-	&"knife": ["cutter_knife", "vow_sweep"],
+	&"knife": ["cutter_knife", "vow_sweep", "captain_crescent"],
 	&"stone": ["gnawjaw_dirt", "overburden_fan", "overburden_ring", "vow_ring"],
 	&"bone": ["piper_scale", "choir_chord"],
 	&"frost": ["dewling_ring", "dewling_spit", "bellringer_fan", "bellringer_toll"],
@@ -190,16 +190,34 @@ const LOOKS: Dictionary[StringName, Array] = {
 	[
 		"acolyte_glare",
 		"acolyte_ring",
+		"king_minutes",
+		"sunroller_flare",
+		"sunroller_ring",
 		"lantern_eater_fan",
 		"lantern_eater_ring",
 		"lantern_eater_spiral",
 	],
 	&"harpoon": ["wrecker_harpoon"],
-	&"sand": ["wraith_gust", "wraith_storm"],
+	&"glass": ["glass_shards", "glass_burst", "glass_spiral"],
+	&"water":
+	[
+		"brassback_ring",
+		"brassback_spray",
+		"cup_overflow",
+		"cup_splash",
+		"cup_whirl",
+		"keeper_bolt",
+		"keeper_ring",
+		"spoutling_jet",
+	],
+	&"petal": ["matron_bloom", "matron_petals", "matron_spiral"],
+	&"sand": ["wraith_gust", "wraith_storm", "captain_ring", "king_dial", "king_hands"],
 	&"gloom":
 	[
 		"chanter_hymn",
 		"chanter_ring",
+		"priest_minutes",
+		"priest_ring",
 		"choir_canon",
 		"choir_verse",
 		"piper_round",

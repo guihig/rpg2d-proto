@@ -1,0 +1,46 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_rvjqn"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_58f6r"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_nbs16"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_fcek4"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ct2og"]
+atlas = ExtResource("2_58f6r")
+region = Rect2(208, 1792, 16, 16)
+
+[sub_resource type="Resource" id="Resource_ir2vn"]
+script = ExtResource("3_nbs16")
+stat = &"magic"
+flat = 13.0
+
+[sub_resource type="Resource" id="Resource_151wb"]
+script = ExtResource("3_nbs16")
+stat = &"defense"
+flat = 6.0
+
+[sub_resource type="Resource" id="Resource_ui2u5"]
+script = ExtResource("3_nbs16")
+stat = &"max_hp"
+flat = 18.0
+
+[resource]
+script = ExtResource("4_fcek4")
+weapon_type = &"totem"
+modifiers = Array[ExtResource("3_nbs16")]([SubResource("Resource_ir2vn"), SubResource("Resource_151wb"), SubResource("Resource_ui2u5")])
+affix_pool = ExtResource("1_rvjqn")
+made_for = &"druid"
+specials = Dictionary[StringName, float]({
+&"bloom_heal": 0.4,
+&"charged_power": 0.15
+})
+power_text = "Bloom heals 40% more and charged attacks hit 15% harder."
+set_id = &"the_eldertide"
+tier = 2
+dropped_by = "the King of Hours"
+id = &"oldest_rain"
+display_name = "The Oldest Rain"
+icon = SubResource("AtlasTexture_ct2og")
+rarity = 4
+value = 800
+description = "The desert remembers one storm. This remembers the desert."
