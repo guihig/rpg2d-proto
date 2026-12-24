@@ -132,6 +132,10 @@ Follow-ups noticed during M2 (not blocking):
   common to epic, 9 legendary weapons and 12 legendary armor pieces with powers, drop
   tables by rarity and zone, more shop stock and forge recipes
 - [x] Gear sets: bonuses for wearing 2 and 3 of a class's legendaries, shown in the bag and stash
+- [x] The Hollow as an open instance: a village (shop, stash, two quests), seven other areas
+  joined in loops, camps, patrols and nests, four bosses (any two of three lieutenants open the
+  last one's gate), one item per boss per run from a fixed list, three five-piece sets, saved
+  runs, a map page with loot lists
 - [ ] Talent wheel, second part: Wild, Spirit, Hunt and Shadow major talents and capstones
 - [x] New UI (wooden bar and book):
   - [x] HUD: plank with skills between the life and mana lanterns, round minimap, quest list,

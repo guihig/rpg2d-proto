@@ -33,7 +33,7 @@ func physics_update(delta: float) -> void:
 	match step:
 		Step.DORMANT:
 			boss.movement.decelerate(delta)
-			if boss.awake or (boss.target and boss.distance_to_target() < boss.data.aggro_range):
+			if boss.awake or (_may_wake() and boss.distance_to_target() < boss.data.aggro_range):
 				boss.wake()
 				_roar()
 		Step.ROAR:
@@ -53,6 +53,10 @@ func physics_update(delta: float) -> void:
 			if _timer <= 0.0:
 				_start_approach()
 	boss.movement.move(boss)
+
+
+func _may_wake() -> bool:
+	return boss.target != null and not boss.held
 
 
 func _check_phase() -> void:
@@ -177,6 +181,12 @@ func _perform() -> void:
 		"summon":
 			boss.summon()
 			_timer = 0.3
+		"hazard":
+			boss.drop_hazards()
+			_timer = 0.4
+		"blink":
+			boss.blink()
+			_timer = 0.25
 	boss.queue_redraw()
 
 

@@ -7,6 +7,9 @@ extends Resource
 
 const MAX_DEPTH: int = 8
 
+## A boss's fixed list (dungeon bosses): exactly one of the entries the hero's
+## class can use drops, and nothing is swapped for something off the list.
+@export var personal: bool = false
 @export_range(0, 20) var rolls: int = 1
 @export_range(0, 100000) var nothing_weight: int = 0
 @export var entries: Array[LootEntry] = []
@@ -17,6 +20,20 @@ func roll(rng: RandomNumberGenerator) -> Array[ItemStack]:
 	var out: Array[ItemStack] = []
 	_roll_into(rng, out, 0)
 	return merge_stacks(out)
+
+
+## What drops for a hero of `class_data`.
+func roll_for(class_data: ClassData, rng: RandomNumberGenerator) -> Array[ItemStack]:
+	if not personal:
+		return roll(rng)
+	var usable: LootTable = LootTable.new()
+	usable.entries = entries_for(class_data)
+	return usable.roll(rng)
+
+
+## The entries a hero of `class_data` can use.
+func entries_for(class_data: ClassData) -> Array[LootEntry]:
+	return entries.filter(func(e: LootEntry) -> bool: return class_data.can_use(e.item))
 
 
 func _roll_into(rng: RandomNumberGenerator, out: Array[ItemStack], depth: int) -> void:

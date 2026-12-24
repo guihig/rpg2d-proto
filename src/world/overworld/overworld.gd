@@ -140,17 +140,7 @@ func is_open(at: Vector2) -> bool:
 
 ## After a death here: the discovered waystone nearest to `at`.
 func respawn_point(at: Vector2) -> StringName:
-	var best: Waystone = null
-	for node: Node in get_tree().get_nodes_in_group(&"waystones"):
-		var stone: Waystone = node as Waystone
-		if stone == null or not stone.is_discovered():
-			continue
-		if (
-			best == null
-			or at.distance_to(stone.global_position) < at.distance_to(best.global_position)
-		):
-			best = stone
-	return super.respawn_point(at) if best == null else Waystone.marker_for(best.id)
+	return Waystone.nearest_marker(get_tree(), at, super.respawn_point(at))
 
 
 func _on_night_changed(night: bool) -> void:

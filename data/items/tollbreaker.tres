@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_801hr"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_0ptcp"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_7f5xe"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_b4mb7"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nevtx"]
+atlas = ExtResource("2_0ptcp")
+region = Rect2(0, 864, 16, 16)
+
+[sub_resource type="Resource" id="Resource_apfe4"]
+script = ExtResource("3_7f5xe")
+stat = &"attack"
+flat = 5.0
+
+[sub_resource type="Resource" id="Resource_j8sum"]
+script = ExtResource("3_7f5xe")
+stat = &"defense"
+flat = 2.0
+
+[sub_resource type="Resource" id="Resource_k6bhk"]
+script = ExtResource("3_7f5xe")
+stat = &"crit_multiplier"
+flat = 0.15
+
+[resource]
+script = ExtResource("4_b4mb7")
+weapon_type = &"hammer"
+modifiers = Array[ExtResource("3_7f5xe")]([SubResource("Resource_apfe4"), SubResource("Resource_j8sum"), SubResource("Resource_k6bhk")])
+affix_pool = ExtResource("1_801hr")
+dropped_by = "the Drowned Bellringer"
+id = &"tollbreaker"
+display_name = "Tollbreaker"
+icon = SubResource("AtlasTexture_nevtx")
+rarity = 2
+value = 60
+description = "A bell on a stick. It works."

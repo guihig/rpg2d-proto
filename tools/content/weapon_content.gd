@@ -411,7 +411,9 @@ func _rarity_table(items: Dictionary[StringName, ItemData], rarity: int) -> Loot
 	var armor: Array[StringName] = []
 	for id: StringName in items:
 		var gear: EquipmentData = items[id] as EquipmentData
-		if gear != null and not gear is EchoData and gear.rarity == rarity:
+		if gear == null or gear is EchoData or gear.is_boss_only():
+			continue
+		if gear.rarity == rarity:
 			(armor if gear.is_armor() else weapons).append(id)
 	var table: LootTable = LootTable.new()
 	for id: StringName in weapons:

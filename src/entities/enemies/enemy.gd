@@ -56,6 +56,15 @@ func _physics_process(delta: float) -> void:
 		_attack_cooldown_left -= delta
 
 
+## Changes how much HP it has compared to its level (at full health again).
+func set_hp_scale(value: float) -> void:
+	hp_scale = value
+	var scaled: StatBlock = EnemyScaling.stats(data.stats, data.level, level)
+	scaled.max_hp = maxi(1, roundi(scaled.max_hp * hp_scale))
+	(get_node(^"Stats") as StatsComponent).set_base(scaled)
+	health.heal(health.max_health)
+
+
 ## XP for killing this enemy at player level `player_level`.
 func xp_for(player_level: int) -> int:
 	return EnemyScaling.xp(data.xp, data.level, maxi(level, 1), player_level)
@@ -99,6 +108,7 @@ func face(direction: Vector2) -> void:
 
 
 func _on_hurt(info: DamageInfo) -> void:
+	info.skill_xp_scale = data.skill_xp_scale
 	EventBus.enemy_damaged.emit(info)
 	if not health.is_dead():
 		state_machine.transition_to(&"Hurt")

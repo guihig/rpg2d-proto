@@ -1,0 +1,76 @@
+class_name DungeonRuns
+extends RefCounted
+## What is done in the current run of each open dungeon (OpenDungeon), saved in
+## Character.dungeon_runs: dead bosses, cleared camps and broken nests stay that
+## way until a new run starts. Dying or walking out keeps the run.
+## Keys look like &"boss:pale_regent" or &"camp:Camp3".
+
+## Dungeon id -> {key: true}
+var _done: Dictionary[StringName, Dictionary] = {}
+## Dungeon id -> runs started after the first.
+var _resets: Dictionary[StringName, int] = {}
+
+
+static func boss_key(boss_id: StringName) -> StringName:
+	return StringName("boss:%s" % boss_id)
+
+
+static func camp_key(camp_name: StringName) -> StringName:
+	return StringName("camp:%s" % camp_name)
+
+
+func is_done(dungeon: StringName, key: StringName) -> bool:
+	return _done.has(dungeon) and _done[dungeon].has(key)
+
+
+func mark(dungeon: StringName, key: StringName) -> void:
+	if not _done.has(dungeon):
+		_done[dungeon] = {}
+	_done[dungeon][key] = true
+
+
+## How many of `keys` are done.
+func count(dungeon: StringName, keys: Array[StringName]) -> int:
+	var total: int = 0
+	for key: StringName in keys:
+		if is_done(dungeon, key):
+			total += 1
+	return total
+
+
+## True once anything was done in this run.
+func is_started(dungeon: StringName) -> bool:
+	return _done.has(dungeon) and not _done[dungeon].is_empty()
+
+
+## The run's number, from 1.
+func number(dungeon: StringName) -> int:
+	return _resets.get(dungeon, 0) + 1
+
+
+## Everything is alive again.
+func start_new(dungeon: StringName) -> void:
+	_done.erase(dungeon)
+	_resets[dungeon] = _resets.get(dungeon, 0) + 1
+
+
+func to_dict() -> Dictionary:
+	var out: Dictionary = {}
+	for dungeon: StringName in _done:
+		out[String(dungeon)] = {
+			"done": _done[dungeon].keys().map(func(k: StringName) -> String: return String(k)),
+			"resets": _resets.get(dungeon, 0),
+		}
+	for dungeon: StringName in _resets:
+		if not out.has(String(dungeon)):
+			out[String(dungeon)] = {"done": [], "resets": _resets[dungeon]}
+	return out
+
+
+func load_dict(d: Dictionary) -> void:
+	_done.clear()
+	_resets.clear()
+	for dungeon: String in d:
+		for key: Variant in d[dungeon].get("done", []):
+			mark(StringName(dungeon), StringName(str(key)))
+		_resets[StringName(dungeon)] = maxi(0, int(d[dungeon].get("resets", 0)))

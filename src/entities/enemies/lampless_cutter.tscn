@@ -1,0 +1,134 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/entities/enemies/enemy.gd" id="1_enemy"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_sheet"]
+[ext_resource type="Script" path="res://src/core/components/frame_animator.gd" id="40_frames"]
+[ext_resource type="Resource" path="res://data/enemies/lampless_cutter.tres" id="3_data"]
+[ext_resource type="Script" path="res://src/core/components/stats_component.gd" id="4_stats"]
+[ext_resource type="Script" path="res://src/core/components/health_component.gd" id="5_health"]
+[ext_resource type="Script" path="res://src/core/components/velocity_component.gd" id="6_velocity"]
+[ext_resource type="Script" path="res://src/core/components/knockback_component.gd" id="7_knockback"]
+[ext_resource type="Script" path="res://src/core/components/hurtbox.gd" id="8_hurtbox"]
+[ext_resource type="Script" path="res://src/core/components/hit_feedback.gd" id="9_feedback"]
+[ext_resource type="Script" path="res://src/items/loot_drop_component.gd" id="10_loot"]
+[ext_resource type="Script" path="res://src/core/state_machine/state_machine.gd" id="11_sm"]
+[ext_resource type="Script" path="res://src/entities/enemies/states/idle.gd" id="12_idle"]
+[ext_resource type="Script" path="res://src/entities/enemies/states/chase.gd" id="13_chase"]
+[ext_resource type="Script" path="res://src/entities/enemies/states/hurt.gd" id="14_hurt"]
+[ext_resource type="Script" path="res://src/entities/enemies/states/dead.gd" id="15_dead"]
+[ext_resource type="Script" path="res://src/core/components/hitbox.gd" id="16_hitbox"]
+[ext_resource type="Script" path="res://src/entities/enemies/states/lunge.gd" id="17_lunge"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_body"]
+atlas = ExtResource("2_sheet")
+region = Rect2(96, 944, 32, 16)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_body"]
+radius = 5.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hurt"]
+size = Vector2(12, 12)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_lunge"]
+radius = 7.0
+
+[node name="LamplessCutter" type="CharacterBody2D"]
+collision_layer = 4
+collision_mask = 5
+motion_mode = 1
+script = ExtResource("1_enemy")
+data = ExtResource("3_data")
+
+[node name="Sprite" type="Sprite2D" parent="."]
+texture = SubResource("AtlasTexture_body")
+hframes = 2
+
+[node name="Frames" type="Node" parent="."]
+script = ExtResource("40_frames")
+sprite = NodePath("../Sprite")
+count = 2
+fps = 6.0
+
+
+[node name="Collision" type="CollisionShape2D" parent="."]
+position = Vector2(0, 3)
+shape = SubResource("CircleShape2D_body")
+
+[node name="Stats" type="Node" parent="."]
+script = ExtResource("4_stats")
+
+[node name="Health" type="Node" parent="." node_paths=PackedStringArray("stats")]
+script = ExtResource("5_health")
+stats = NodePath("../Stats")
+
+[node name="Knockback" type="Node" parent="."]
+script = ExtResource("7_knockback")
+resistance = 0.0
+
+[node name="Velocity" type="Node" parent="." node_paths=PackedStringArray("stats", "knockback")]
+script = ExtResource("6_velocity")
+acceleration = 600.0
+friction = 900.0
+stats = NodePath("../Stats")
+knockback = NodePath("../Knockback")
+
+[node name="Hurtbox" type="Area2D" parent="." node_paths=PackedStringArray("health", "stats", "knockback")]
+collision_layer = 16
+collision_mask = 0
+monitoring = false
+script = ExtResource("8_hurtbox")
+health = NodePath("../Health")
+stats = NodePath("../Stats")
+knockback = NodePath("../Knockback")
+
+[node name="Shape" type="CollisionShape2D" parent="Hurtbox"]
+position = Vector2(0, 1)
+shape = SubResource("RectangleShape2D_hurt")
+
+[node name="HitFeedback" type="Node" parent="." node_paths=PackedStringArray("hurtbox", "sprite")]
+script = ExtResource("9_feedback")
+hurtbox = NodePath("../Hurtbox")
+sprite = NodePath("../Sprite")
+
+[node name="LootDrop" type="Node" parent="." node_paths=PackedStringArray("health")]
+script = ExtResource("10_loot")
+health = NodePath("../Health")
+
+[node name="LungeHitbox" type="Area2D" parent="." node_paths=PackedStringArray("stats")]
+collision_layer = 0
+collision_mask = 8
+monitoring = false
+monitorable = false
+script = ExtResource("16_hitbox")
+team = &"enemy"
+base_damage = 4
+knockback_force = 220.0
+stats = NodePath("../Stats")
+
+[node name="Shape" type="CollisionShape2D" parent="LungeHitbox"]
+position = Vector2(0, 1)
+shape = SubResource("CircleShape2D_lunge")
+
+[node name="StateMachine" type="Node" parent="." node_paths=PackedStringArray("initial_state")]
+script = ExtResource("11_sm")
+initial_state = NodePath("Idle")
+
+[node name="Idle" type="Node" parent="StateMachine"]
+script = ExtResource("12_idle")
+
+[node name="Chase" type="Node" parent="StateMachine"]
+script = ExtResource("13_chase")
+
+[node name="Attack" type="Node" parent="StateMachine" node_paths=PackedStringArray("hitbox")]
+script = ExtResource("17_lunge")
+hitbox = NodePath("../../LungeHitbox")
+windup = 0.6
+dash_time = 0.4
+dash_speed = 190.0
+recover = 0.6
+
+[node name="Hurt" type="Node" parent="StateMachine"]
+script = ExtResource("14_hurt")
+
+[node name="Dead" type="Node" parent="StateMachine"]
+script = ExtResource("15_dead")

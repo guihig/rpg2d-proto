@@ -30,7 +30,8 @@ instanced zones with predefined maps (like WoW)". Decisions (asked):
 - **Instances** are the existing dungeons on their fixed maps: the Burrows (entrance in
   Hearthmeadow), the Hollow (in Whisperwood), and the Warden's Heart raid (moved from
   behind the Hollow to Ashen Ridge, and harder). An entrance is a cave mouth / ruin with
-  a `TravelGate`; leaving or dying puts you back at the entrance outside.
+  a `TravelGate`; leaving or dying puts you back at the entrance outside. (Since 2026-12-24 the
+  Hollow is an `OpenDungeon`: you wake at a waystone inside and the run is saved.)
 - **Waystones** (one or two per zone): touching one discovers it (saved). You respawn at
   the nearest discovered waystone when you die, and the world map (M) can fast-travel
   between them.

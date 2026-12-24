@@ -1,7 +1,7 @@
 # Art & Asset Pipeline
 
 All art is original and built from text: `tools/build_art.gd` paints
-`assets/tilesets/world_atlas.png` (256×848, a 16×53 grid of 16 px tiles) and
+`assets/tilesets/world_atlas.png` (256×1072, a 16×67 grid of 16 px tiles) and
 `assets/sprites/characters.png` (heroes and townsfolk, 24×24 frames) from the palette and
 pixel maps in `assets/_source/`. No third-party art is used. (The Kenney Tiny Dungeon
 placeholder pack was removed in the art pass, 2026-12-21.)
@@ -166,6 +166,10 @@ Slots kept the roles of the old placeholder atlas, so maps and scenes didn't mov
 | rows 42–44 | Stone Sentinel 2 frames of 32×32 (4,42) and (6,42) |
 | cols 12–15, rows 4–8 | class skill icons (`assets/_source/art/skills.txt`), 18 in `skill_content.gd` order from (12,4): warrior, ranger, mage, rogue, summoner, druid, three each; (14,8) and (15,8) still free |
 
+| row 53 | armor icons of the Hollow's sets (`GearLooksHollow`) |
+| row 54 | the Hollow's weapons (`assets/_source/art/hollow.txt`) |
+| rows 56–66 | the Hollow: bosses, Lampless, village, ruins, plants, seal posts (`hollow.txt`; regions in `hollow_layout.gd` PROPS) |
+
 **HUD** (`assets/ui/hud.png`, 256×128): carved wood and brass, painted by
 `tools/content/art_hud.gd` as part of build_art; `HudSheet` (`src/ui/hud/hud_sheet.gd`) holds
 the regions for both the painter and the game. The lantern flames are drawn at runtime.
@@ -195,7 +199,7 @@ Note: `palette.gpl` and `assets/_source/heroes/*.txt` are read at runtime; an ex
 must include them (add `*.gpl` and `assets/_source/heroes/*.txt` to the export filter).
 
 `characters.png` rows (prebaked portraits, `art_puppets.gd` BAKED; players are rendered live) (75 frames of 24×24 each: front, back, side blocks of idle 0–5, blink 6, walk 7–14, attack 15–19, hurt 20, roll 21–24): warrior 0, ranger 1, mage 2,
-rogue 3, summoner 4, druid 5, merchant 6, smith 7, elder 8, scout 9, bogwarden 10, ashkeeper 11, herbalist 12. Classes point at their row with
+rogue 3, summoner 4, druid 5, merchant 6, smith 7, elder 8, scout 9, bogwarden 10, ashkeeper 11, herbalist 12, lampkeeper 13, peddler 14, digger 15, mourner 16. Classes point at their row with
 `ClassData.sheet_row`, NPCs with `Npc.sheet_row`.
 
 ## Still to do

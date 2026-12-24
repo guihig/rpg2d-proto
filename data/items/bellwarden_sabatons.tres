@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_ej32g"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_s4e00"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_kfsrg"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_15qvy"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cln06"]
+atlas = ExtResource("2_s4e00")
+region = Rect2(64, 848, 16, 16)
+
+[sub_resource type="Resource" id="Resource_w5edj"]
+script = ExtResource("3_kfsrg")
+stat = &"defense"
+flat = 3.0
+
+[sub_resource type="Resource" id="Resource_6ru4x"]
+script = ExtResource("3_kfsrg")
+stat = &"max_hp"
+flat = 2.0
+
+[resource]
+script = ExtResource("4_15qvy")
+slot = 8
+modifiers = Array[ExtResource("3_kfsrg")]([SubResource("Resource_w5edj"), SubResource("Resource_6ru4x")])
+affix_pool = ExtResource("1_ej32g")
+look = &"bellwarden_sabatons"
+set_id = &"bellwarden"
+dropped_by = "the Threadmother"
+id = &"bellwarden_sabatons"
+display_name = "Bellwarden Sabatons"
+icon = SubResource("AtlasTexture_cln06")
+rarity = 2
+value = 60
+description = "Someone wrapped them in silk to keep them quiet."

@@ -35,8 +35,9 @@ func _on_died() -> void:
 	if loot_table == null:
 		return
 	var class_data: ClassData = GameState.ensure_character().class_data
-	for stack: ItemStack in loot_table.roll(rng):
-		stack = bias_to_class(stack, class_data, rng)
+	for stack: ItemStack in loot_table.roll_for(class_data, rng):
+		if not loot_table.personal:
+			stack = bias_to_class(stack, class_data, rng)
 		stack.roll_affixes(rng)
 		var pickup: ItemPickup = PICKUP_SCENE.instantiate()
 		pickup.stack = stack
@@ -77,6 +78,8 @@ static func bias_to_class(
 	return ItemStack.new(pool[rng.randi_range(0, pool.size() - 1)], 1)
 
 
-## Usable, and not a legendary themed for another class.
+## Usable, not a legendary themed for another class, and found anywhere.
 static func _suits(item: EquipmentData, class_data: ClassData) -> bool:
+	if item.is_boss_only():
+		return false
 	return class_data.can_use(item) and item.made_for in [&"", class_data.id]

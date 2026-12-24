@@ -6,6 +6,9 @@ extends Resource
 @export var display_name: String
 @export var stats: StatBlock
 @export var xp: int = 1
+## Hits on it give this share of the usual skill XP. Below 1 for bosses with a
+## lot of HP, so farming them doesn't outpace everything else.
+@export_range(0.0, 1.0) var skill_xp_scale: float = 1.0
 ## The level these stats and `xp` are tuned for; camps can field the enemy at
 ## other levels (EnemyScaling).
 @export var level: int = 1

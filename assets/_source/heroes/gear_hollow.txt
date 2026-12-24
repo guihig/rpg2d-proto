@@ -1,0 +1,215 @@
+# The dungeon sets worn (GearLooksHollow). Format: see body.txt; "all" and
+# "from=" as in gear_loot.txt.
+
+# --- Bellwarden: green bronze from under the water, a bell for a helm --
+
+@ head_gear.bellwarden_helm front 5 2
+......YY......
+....YzzYYy....
+...YzYYYYyy...
+...YzYYYTyy...
+..YzYTYYYYyy..
+..YzYYYYYYyy..
+.YzYYYYYYTyyy.
+zzzzzYYYYYYyyy
+yyyyyyyyyyyyyy
+.y..........y.
+.y..........y.
+.yy........yy.
+
+@ head_gear.bellwarden_helm side 5 2
+.....YY......
+...YzzYYy....
+..YzYYYYyy...
+..YzTYYYyy...
+.YzYYYYYYyy..
+.YzYYYTYYyy..
+YzYYYYYYYYyy.
+zzzzYYYYYYyyy
+yyyyyyyyyyyyy
+.yyy.........
+.yyy.........
+.yyy.........
+..yyy........
+
+@ head_gear.bellwarden_helm back 5 2
+......YY......
+....YzzYYy....
+...YzYYYYyy...
+...YzTYYYyy...
+..YzYYYYTYyy..
+..YzYYYYYYyy..
+.YzYTYYYYYyyy.
+zzzzzYYYYYYyyy
+yyyyyyyyyyyyyy
+.yYYYYYYYYyyy.
+.yYYYYYYYYyyy.
+..yyYYYYyyyy..
+
+@ shoulders.bellwarden_pauldrons front 4 14
+..zY........Yy..
+.zYYT......YYyy.
+zYYYy......YYYyy
+yyyy........yyyy
+
+@ shoulders.bellwarden_pauldrons side 8 14
+.zYy.
+zYYTy
+YYYyy
+yyyy.
+
+@ shoulders.bellwarden_pauldrons back from=shoulders.bellwarden_pauldrons:front
+
+@ torso.bellwarden_plate front 8 15
+.tTzzTt.
+tTTYYTTt
+yYYzzYYy
+btTTTTtb
+
+@ torso.bellwarden_plate side 9 15
+.tTTz.
+tTTTYY
+yYYYYz
+btTTTt
+
+@ torso.bellwarden_plate back 8 15
+.tTTTTt.
+tTTTTTTt
+yYYYYYYy
+btTTTTtb
+
+# --- Threadstalker: pale silk over black, and one red thread ----------
+
+@ head_gear.threadstalker_hood all from=head_gear.shadow_hood swap=1K,21,32
+
+@ circlet.threadstalker_hood front 5 3
+...w......w...
+..5.w....w.5..
+.5...5ww5...5.
+....w.RR.w....
+
+@ circlet.threadstalker_hood side 4 3
+....w.....w..
+...5.w...w...
+..5...5w5....
+.......wRR...
+
+@ circlet.threadstalker_hood back 5 3
+..w...ww...w..
+...w.5..5.w...
+....w.55.w....
+...5.w..w.5...
+..5...ww...5..
+.....5..5.....
+
+@ mantle.threadstalker_spaulders front 5 15
+.w5w......w5w.
+w5w5w....w5w5w
+5w..5....5..w5
+.5..........5.
+
+@ mantle.threadstalker_spaulders side 7 15
+..w5w5w..
+.5w5w5w5.
+..5..w.5.
+
+@ mantle.threadstalker_spaulders back 5 15
+.w5w5wwww5w5w.
+w5w5wR55Rw5w5w
+.5w5..RR..5w5.
+..5..5..5..5..
+
+@ torso.threadstalker_jerkin front 8 15
+.1w11w1.
+11Rw5R11
+KRRRRRRK
+115RR511
+
+@ torso.threadstalker_jerkin side 9 15
+.11w1.
+111wR1
+KRRRRR
+1115w1
+
+@ torso.threadstalker_jerkin back 8 15
+.1w11w1.
+11w55w11
+KRRRRRRK
+1w1551w1
+
+# --- Lampwright: night blue, brass, and a light that never went out ---
+
+@ head_gear.lampwright_hat front 4 2
+.......zz.......
+......zwwz......
+......YzzY......
+....bBBBBBbb....
+..bBBcBBBBBBbb..
+..yyYYYzzYYYyy..
+.bBBBBBBBBBBBbb.
+bbBBcBBBBBBBBbbb
+.bbbbbbbbbbbbbb.
+
+@ head_gear.lampwright_hat side 3 2
+.........zz......
+........zwwz.....
+........YzzY.....
+.....bBBBBBbb....
+...bBBcBBBBBbbb..
+...yyYYYzzzYYyyb.
+..bBBBBBBBBBBBbb.
+.bBBcBBBBBBBBBBbb
+..bbbbbbbbbbbbbb.
+
+@ head_gear.lampwright_hat back 4 2
+.......zz.......
+......zwwz......
+......YYYY......
+....bBBBBBbb....
+..bBBcBBBBBBbb..
+..yyYYYYYYYYyy..
+.bBBBBBBBBBBBbb.
+bbBBcBBBBBBBBbbb
+.bbbbbbbbbbbbbb.
+
+@ mantle.lampwright_mantle all from=mantle.moss_mantle swap=hB,Gb,gY
+
+@ circlet.lampwright_mantle front 11 16
+zz
+zz
+
+@ torso.lampwright_robe front 7 15
+..BBzzBB..
+.bBBuuBBb.
+.bBBTTBBb.
+.bbBuuBbb.
+bbBBTTBBbb
+yYYzYYzYYy
+
+@ torso.lampwright_robe side 8 15
+..BBBz..
+.bBBBu..
+.bBBBTb.
+bbBBBub.
+bbBBBBTb
+yYYYzYYz
+
+@ torso.lampwright_robe back 7 15
+..BBBBBB..
+.bBBBBBBb.
+.bBBzzBBb.
+.bbBYYBbb.
+bbBBbbBBbb
+yYYYYYYYYy
+
+# --- The Regent's Pall ------------------------------------------------
+
+@ cloak.regents_pall front from=cloak.green_cloak swap=hw,G5,g4
+
+@ cloak.regents_pall side from=cloak.green_cloak swap=hw,G5,g4
+
+@ cloak.regents_pall back from=cloak.green_cloak swap=hw,G5,g4
+
+@ mantle.regents_pall front from=mantle.green_cloak swap=hP,GP,gp
+
+@ mantle.regents_pall side from=mantle.green_cloak swap=hP,GP,gp

@@ -11,6 +11,13 @@ const BOSS_GROUP: StringName = &"boss"
 const TELEGRAPH_COLOR: Color = Color(1.0, 0.25, 0.2)
 
 var awake: bool = false
+## Waits, unhurt, until its BossLair lets it fight.
+var held: bool = false:
+	set(value):
+		held = value
+		hurtbox.invulnerable = value
+## Where it may stand (a blink stays inside; empty = anywhere).
+var arena: Rect2 = Rect2()
 var phase: int = 0
 ## Telegraphs drawn under the sprite (0..1 progress; < 0 = hidden).
 var slam_telegraph: float = -1.0
@@ -24,8 +31,8 @@ var charge_direction: Vector2 = Vector2.RIGHT
 
 
 func _ready() -> void:
+	add_to_group(BOSS_GROUP)  # first: bosses wear no level tag
 	super._ready()
-	add_to_group(BOSS_GROUP)
 	# Telegraphs (drawn here) stay readable in the dark; the body is lit normally.
 	CaveLighting.unshaded(self, false)
 	var boss_data: BossData = data as BossData
@@ -43,7 +50,7 @@ func health_ratio() -> float:
 
 
 func wake() -> void:
-	if awake:
+	if awake or held:
 		return
 	awake = true
 	if is_locked_out():
@@ -102,6 +109,63 @@ func summon() -> void:
 	Fx.float_text(get_parent(), global_position + Vector2(0, -30), "Rise!", TELEGRAPH_COLOR)
 
 
+## The "hazard" attack: marks circles on the ground, the first one under the
+## player and the others around them.
+func drop_hazards() -> void:
+	if target == null:
+		return
+	var tuning: BossData = boss_data()
+	var rng: RandomNumberGenerator = GameState.rng
+	for i: int in tuning.hazard_count:
+		var offset: Vector2 = Vector2.ZERO
+		if i > 0:
+			var angle: float = TAU * i / maxf(tuning.hazard_count - 1.0, 1.0) + rng.randf()
+			offset = Vector2.from_angle(angle) * tuning.hazard_spread * rng.randf_range(0.6, 1.0)
+		var hazard: GroundHazard = GroundHazard.new()
+		hazard.radius = tuning.hazard_radius
+		hazard.delay = tuning.hazard_delay + 0.12 * i
+		hazard.lasts = tuning.hazard_lasts
+		hazard.slow = tuning.hazard_slow
+		hazard.damage = tuning.hazard_damage
+		hazard.tint = tuning.hazard_tint
+		hazard.region = tuning.hazard_region
+		hazard.falls = tuning.hazard_falls
+		hazard.stats = stats
+		hazard.source = self
+		hazard.position = (get_parent() as Node2D).to_local(
+			_inside_arena(target.global_position + offset, 8.0)
+		)
+		get_parent().add_child.call_deferred(hazard)
+
+
+## The "blink" attack: gone, and back at another side of the player.
+func blink() -> void:
+	if target == null:
+		return
+	var rng: RandomNumberGenerator = GameState.rng
+	var best: Vector2 = global_position
+	var best_gap: float = -1.0
+	for i: int in 6:
+		var step: Vector2 = Vector2.from_angle(rng.randf() * TAU) * boss_data().blink_distance
+		var spot: Vector2 = _inside_arena(target.global_position + step, 28.0)
+		# The farthest from the player: not cut short by a wall.
+		var gap: float = spot.distance_to(target.global_position)
+		if gap > best_gap:
+			best = spot
+			best_gap = gap
+	global_position = best
+	reset_physics_interpolation()
+	sprite.modulate.a = 0.0
+	create_tween().tween_property(sprite, ^"modulate:a", 1.0, 0.25)
+
+
+func _inside_arena(at: Vector2, margin: float) -> Vector2:
+	if not arena.has_area():
+		return at
+	var inner: Rect2 = arena.grow(-margin)
+	return at.clamp(inner.position, inner.end)
+
+
 func _process(_delta: float) -> void:
 	if slam_telegraph >= 0.0 or charge_telegraph >= 0.0:
 		queue_redraw()
@@ -131,6 +195,7 @@ func _draw() -> void:
 
 func _on_hurt(info: DamageInfo) -> void:
 	# Bosses don't stagger; the Fight state watches HP for phase changes.
+	info.skill_xp_scale = data.skill_xp_scale
 	EventBus.enemy_damaged.emit(info)
 	if not awake:
 		wake()
@@ -144,6 +209,7 @@ func _on_died() -> void:
 	var pool: ProjectilePool = ProjectilePool.find(get_tree())
 	if pool != null:
 		pool.clear()
+	get_tree().call_group(GroundHazard.GROUP, &"queue_free")
 	Fx.shake(0.8)
 	Fx.hitstop(0.25)
 	Fx.float_text(

@@ -30,6 +30,21 @@ static func marker_for(waystone_id: StringName) -> StringName:
 	return StringName("Waystone%s" % String(waystone_id).to_pascal_case())
 
 
+## Spawn marker of the discovered waystone nearest to `at` (`fallback` if none).
+static func nearest_marker(tree: SceneTree, at: Vector2, fallback: StringName) -> StringName:
+	var best: Waystone = null
+	for node: Node in tree.get_nodes_in_group(&"waystones"):
+		var stone: Waystone = node as Waystone
+		if stone == null or not stone.is_discovered():
+			continue
+		if (
+			best == null
+			or at.distance_to(stone.global_position) < at.distance_to(best.global_position)
+		):
+			best = stone
+	return fallback if best == null else marker_for(best.id)
+
+
 func _ready() -> void:
 	add_to_group(&"waystones")
 	_sprite = Sprite2D.new()

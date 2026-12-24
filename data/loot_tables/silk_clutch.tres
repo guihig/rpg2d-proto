@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="LootTable" format=3]
+
+[ext_resource type="Script" path="res://src/items/loot_entry.gd" id="1_tluix"]
+[ext_resource type="Resource" path="res://data/items/spider_silk.tres" id="2_88w7y"]
+[ext_resource type="Script" path="res://src/items/loot_table.gd" id="3_euc0u"]
+
+[sub_resource type="Resource" id="Resource_tc8tf"]
+script = ExtResource("1_tluix")
+item = ExtResource("2_88w7y")
+max_count = 3
+
+[resource]
+script = ExtResource("3_euc0u")
+entries = Array[ExtResource("1_tluix")]([SubResource("Resource_tc8tf")])

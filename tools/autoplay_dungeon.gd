@@ -1,0 +1,232 @@
+extends "res://tools/autoplay.gd"
+## The bot of tools/autoplay.gd in the Hollow (an OpenDungeon): it walks from
+## boss to boss around the walls, fighting what it meets, and wakes at a waystone
+## when it dies.
+##   godot --headless --path . --fixed-fps 60 -s tools/autoplay_dungeon.gd -- <secs> <class>
+##     [route=<boss>,<boss>..] [at=<boss>] [lv<N>] [gear=<0-4>] [seed=<N>] [noskills] [notalents]
+## "route" is the order of the bosses (default: all three lieutenants, then the
+## Regent). "at" starts at the door of the first boss of the route, to test one
+## fight; the level is 5 and the weapon uncommon unless you say otherwise.
+## Prints each fight's length, the deaths and what the bosses dropped.
+
+const DUNGEON: String = "res://src/world/dungeons/hollow.tscn"
+const ROUTE: PackedStringArray = [
+	"threadmother", "drowned_bellringer", "lantern_eater", "pale_regent"
+]
+const LAIRS: Dictionary[String, String] = {
+	"threadmother": "BroodHall",
+	"lantern_eater": "DarkGlade",
+	"drowned_bellringer": "Belfry",
+	"pale_regent": "RegentsHall",
+}
+## Enemies farther than this are left alone on the way.
+const FIGHT_RANGE: float = 120.0
+const POTIONS: int = 5
+
+var _bosses: PackedStringArray = ROUTE
+var _at_door: bool = false
+var _fight_from: float = -1.0
+var _fight_name: String = ""
+var _log: PackedStringArray = []
+var _seed: int = 4242
+
+
+func _initialize() -> void:
+	var args: PackedStringArray = OS.get_cmdline_user_args()
+	_duration = float(args[0]) if args.size() > 0 else 300.0
+	_class_id = StringName(args[1]) if args.size() > 1 else &"warrior"
+	_no_skills = "noskills" in args
+	_no_talents = "notalents" in args
+	for arg: String in args:
+		if arg.begins_with("route="):
+			_bosses = arg.trim_prefix("route=").split(",")
+		elif arg.begins_with("at="):
+			_bosses = [arg.trim_prefix("at=")]
+			_at_door = true
+		elif arg.begins_with("seed="):
+			_seed = int(arg.trim_prefix("seed="))
+	root.get_node(^"SaveManager").set(&"save_dir", "user://autoplay_saves/")
+	root.get_node(^"GameState").call(&"reseed", _seed)
+	seed(_seed)
+	var character: Object = root.get_node(^"GameState").call(&"new_character", _class_id)
+	_ranged = character.get(&"class_data").get(&"attack_style") == 1
+	_level_up(character, _level_arg(args, 5))
+	_gear_up(character, 1, args)
+	character.get(&"inventory").call(
+		&"add", load("res://data/items/health_potion.tres"), POTIONS - 1
+	)
+	_hunt = true
+	_xp_start = _total_xp(character)
+	var bus: Node = root.get_node(^"EventBus")
+	bus.enemy_killed.connect(_on_killed)
+	bus.player_damaged.connect(func(_i: Object) -> void: _hits_taken += 1)
+	bus.player_died.connect(_on_died)
+	bus.skill_used.connect(func(_s: Resource) -> void: _skills_used += 1)
+	change_scene_to_file(DUNGEON)
+
+
+func _physics_process(delta: float) -> bool:
+	if _bosses.is_empty() and _time < _duration - 4.0:
+		_duration = _time + 4.0  # pick up the loot, then stop
+	if _at_door and current_scene != null and current_scene.is_node_ready():
+		_at_door = false
+		_go_to_door()
+	return super._physics_process(delta)
+
+
+## Stands the hero just outside the first boss's room.
+func _go_to_door() -> void:
+	var lair: Node = _lair()
+	var bars: Node2D = lair.get_node(^"Barriers").get_child(0)
+	var player: Node2D = get_first_node_in_group(&"player") as Node2D
+	var door: Vector2 = bars.global_position + Vector2(bars.get(&"cells")) * 8.0
+	var center: Vector2 = (lair.get(&"room_rect") as Rect2).get_center()
+	var out: Vector2 = door - center
+	out = Vector2(signf(out.x), 0) if absf(out.x) > absf(out.y) * 1.4 else Vector2(0, 1)
+	player.global_position = door + out * 24.0
+	player.get(&"camera").call(&"reset_smoothing")
+
+
+func _lair() -> Node:
+	if _bosses.is_empty() or current_scene == null:
+		return null
+	return current_scene.get_node_or_null("World/" + LAIRS[_bosses[0]])
+
+
+func _on_killed(enemy: Node, _at: Vector2) -> void:
+	_kills += 1
+	if not enemy.is_in_group(&"boss"):
+		return
+	var id: String = String(enemy.get(&"data").get(&"id"))
+	_log.append("%s won in %.0fs (at %.0fs)" % [id, _time - _fight_from, _time])
+	_fight_from = -1.0
+	if id in _bosses:
+		_bosses.remove_at(_bosses.find(id))
+
+
+func _on_died() -> void:
+	_deaths += 1
+	if _fight_from >= 0.0:
+		_log.append("%s LOST after %.0fs, %s" % [_fight_name, _time - _fight_from, _boss_hp()])
+	else:
+		_log.append("died to monsters at %.0fs" % _time)
+	_fight_from = -1.0
+
+
+func _boss_hp() -> String:
+	var boss: Node = _awake_boss()
+	if boss == null:
+		return "?"
+	return "%d%% left" % roundi(100.0 * float(boss.call(&"health_ratio")))
+
+
+func _awake_boss() -> Node2D:
+	for node: Node in get_nodes_in_group(&"boss"):
+		if node.get(&"awake") and not _is_dead(node):
+			return node as Node2D
+	return null
+
+
+# --- Overrides ------------------------------------------------------------------
+
+
+## The rooms-and-corridors navigation is not for here.
+func _rooms() -> Array[Node]:
+	return []
+
+
+func _nav_region() -> Rect2i:
+	return Rect2i(0, 0, 128, 104)
+
+
+## Houses, tents and other standing props block the way too.
+func _build_nav() -> void:
+	super._build_nav()
+	for node: Node in current_scene.get_node(^"World").get_children():
+		var solid: Variant = node.get(&"solid")
+		if solid == null or solid == Vector2.ZERO:
+			continue
+		var foot: Vector2 = (node as Node2D).global_position
+		var from: Vector2i = Vector2i(((foot - Vector2(solid.x / 2.0, solid.y)) / 16.0).floor())
+		var to: Vector2i = Vector2i(((foot + Vector2(solid.x / 2.0, 0)) / 16.0).floor())
+		for y: int in range(from.y, to.y + 1):
+			for x: int in range(from.x, to.x + 1):
+				_nav.set_point_solid(Vector2i(x, y))
+
+
+## Beside a prop the hero can stand in a cell that counts as blocked: step out
+## to the closest free one first.
+func _steer(player: Node2D, goal: Vector2) -> Vector2:
+	if _nav == null:
+		_build_nav()
+	var from: Vector2i = Vector2i((player.global_position / 16.0).floor())
+	if not _nav.is_in_boundsv(from) or not _nav.is_point_solid(from):
+		return super._steer(player, goal)
+	var best: Vector2 = goal - player.global_position
+	var best_distance: float = INF
+	for y: int in range(-1, 2):
+		for x: int in range(-1, 2):
+			var cell: Vector2i = from + Vector2i(x, y)
+			if not _nav.is_in_boundsv(cell) or _nav.is_point_solid(cell):
+				continue
+			var way: Vector2 = _nav.get_point_position(cell) - player.global_position
+			if way.length() < best_distance:
+				best = way
+				best_distance = way.length()
+	return best
+
+
+func _hunt_elsewhere(player: Node2D, enemy: Node2D, delta: float) -> bool:
+	var boss: Node2D = _awake_boss()
+	if boss != null:
+		if _fight_from < 0.0:
+			_fight_from = _time
+			_fight_name = String(boss.get(&"data").get(&"id"))
+		return false
+	if enemy != null and enemy.global_position.distance_to(player.global_position) < FIGHT_RANGE:
+		return _chase_stuck(enemy, delta)
+	var lair: Node = _lair()
+	if lair == null:
+		_set_move(Vector2.ZERO)
+		return true
+	_set_move(_steer(player, (lair.get(&"room_rect") as Rect2).get_center()))
+	return true
+
+
+## Bosses asleep in their halls are not targets yet; an awake one comes first
+## unless something is closer.
+func _closest_enemy(player: Node2D, area: Rect2 = Rect2()) -> Node2D:
+	for node: Node in get_nodes_in_group(&"boss"):
+		if not node.get(&"awake"):
+			_ignored[node] = _time + 0.05
+	return super._closest_enemy(player, area)
+
+
+func _avoid_telegraph(player: Node2D) -> bool:
+	for node: Node in get_nodes_in_group(&"ground_hazards"):
+		var hazard: Node2D = node as Node2D
+		var away: Vector2 = player.global_position - hazard.global_position
+		if hazard.call(&"is_dangerous") and away.length() < float(hazard.get(&"radius")) + 8.0:
+			_release_charge()
+			_set_move(away if away.length() > 2.0 else Vector2.RIGHT)
+			return true
+	var boss: Node2D = _awake_boss()
+	return boss != null and _avoid_boss(player, boss)
+
+
+func _finish() -> void:
+	# Drops leave no trace once worn or left on the floor, so look everywhere.
+	var stacks: Array = []
+	var character: Object = root.get_node(^"GameState").get(&"character")
+	stacks.append_array(character.get(&"inventory").get(&"slots"))
+	for slot: int in 8:
+		stacks.append(character.call(&"equipped", slot))
+	for node: Node in current_scene.find_children("*", "Area2D", true, false):
+		if node.get(&"stack") != null:
+			stacks.append(node.get(&"stack"))
+	var found: PackedStringArray = []
+	for stack: Object in stacks:
+		if stack != null and stack.get(&"item").get(&"dropped_by"):
+			found.append(String(stack.get(&"item").get(&"id")))
+	print("RUN %s: %s | loot: %s" % [_class_id, "; ".join(_log), ", ".join(found)])
+	super._finish()

@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_72wh2"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_xiiux"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="3_j2mec"]
+
+[sub_resource type="Resource" id="Resource_l82n5"]
+script = ExtResource("1_72wh2")
+target = &"pale_regent"
+label = "The Pale Regent slain"
+
+[resource]
+script = ExtResource("3_j2mec")
+id = &"hollow_2_regent"
+title = "The Pale Regent"
+giver = "Lampkeeper Wyn"
+objectives = Array[ExtResource("1_72wh2")]([SubResource("Resource_l82n5")])
+requires = Array[StringName]([&"hollow_1_lamps"])
+offer_lines = PackedStringArray("He asked us to put the lights out so the dark would not look for us. We believed him.", "His hall is up the stair, past the gate. Put him out.")
+reminder_lines = PackedStringArray("North, up the Regent\'s Stair.")
+complete_lines = PackedStringArray("It is quiet. I had forgotten that quiet can be good.", "He will be back. The Hollow forgets things, even endings. But so will you.")
+reward_gold = 150
+reward_xp = 350
+reward_gear_rarity = 3

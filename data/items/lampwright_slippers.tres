@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_5acua"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_3ndv7"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_v7cmn"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_dky3n"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gswrl"]
+atlas = ExtResource("2_3ndv7")
+region = Rect2(224, 848, 16, 16)
+
+[sub_resource type="Resource" id="Resource_rojil"]
+script = ExtResource("3_v7cmn")
+stat = &"magic"
+flat = 1.0
+
+[sub_resource type="Resource" id="Resource_w3ejl"]
+script = ExtResource("3_v7cmn")
+stat = &"max_mp"
+flat = 5.0
+
+[resource]
+script = ExtResource("4_dky3n")
+slot = 8
+modifiers = Array[ExtResource("3_v7cmn")]([SubResource("Resource_rojil"), SubResource("Resource_w3ejl")])
+affix_pool = ExtResource("1_5acua")
+look = &"lampwright_slippers"
+set_id = &"lampwright"
+dropped_by = "the Threadmother"
+id = &"lampwright_slippers"
+display_name = "Lampwright's Slippers"
+icon = SubResource("AtlasTexture_gswrl")
+rarity = 2
+value = 60
+description = "Found empty, side by side, in a web."

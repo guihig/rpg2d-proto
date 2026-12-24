@@ -1,0 +1,40 @@
+[gd_resource type="Resource" script_class="GearSetData" format=3]
+
+[ext_resource type="Script" path="res://src/items/equipment/set_bonus.gd" id="1_bwih3"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="2_0rkyk"]
+[ext_resource type="Script" path="res://src/items/equipment/gear_set_data.gd" id="3_x3dao"]
+
+[sub_resource type="Resource" id="Resource_0hipx"]
+script = ExtResource("2_0rkyk")
+stat = &"crit_chance"
+flat = 0.05
+
+[sub_resource type="Resource" id="Resource_t0g2x"]
+script = ExtResource("2_0rkyk")
+stat = &"move_speed"
+percent = 0.03
+
+[sub_resource type="Resource" id="Resource_4xlxq"]
+script = ExtResource("1_bwih3")
+modifiers = Array[ExtResource("2_0rkyk")]([SubResource("Resource_0hipx"), SubResource("Resource_t0g2x")])
+
+[sub_resource type="Resource" id="Resource_bt45h"]
+script = ExtResource("2_0rkyk")
+stat = &"crit_multiplier"
+flat = 0.3
+
+[sub_resource type="Resource" id="Resource_xv1k8"]
+script = ExtResource("1_bwih3")
+pieces = 4
+modifiers = Array[ExtResource("2_0rkyk")]([SubResource("Resource_bt45h")])
+specials = Dictionary[StringName, float]({
+&"dodge_cooldown": -0.2
+})
+text = "You can dodge 20% sooner."
+
+[resource]
+script = ExtResource("3_x3dao")
+id = &"threadstalker"
+display_name = "Threadstalker"
+pieces = Array[StringName]([&"threadstalker_hood", &"threadstalker_spaulders", &"threadstalker_jerkin", &"threadstalker_leggings", &"threadstalker_boots"])
+bonuses = Array[ExtResource("1_bwih3")]([SubResource("Resource_4xlxq"), SubResource("Resource_xv1k8")])

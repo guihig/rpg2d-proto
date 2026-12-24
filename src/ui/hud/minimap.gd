@@ -3,7 +3,7 @@ extends CanvasLayer
 ## The round minimap in the open world's top-right corner: the world map
 ## picture (1 px per cell) around you at MAP_SCALE, with discovered waystones,
 ## rest spots, herbs you can pick and enemies near you, in a brass ring with
-## the time of day on a sign below. The Overworld adds it.
+## the time of day on a sign below. The Overworld and OpenDungeon add it.
 
 const MAP_PATH: String = "res://assets/sprites/world_map.png"
 const GROUP: StringName = &"minimap"
@@ -20,6 +20,8 @@ const HERB_COLOR: Color = Color("b8e07a")
 
 ## The world's top-left cell (where the picture starts).
 var map_origin: Vector2i = Vector2i.ZERO
+## The map picture (1 px per cell).
+var map_path: String = MAP_PATH
 var _texture: Texture2D
 var _canvas: Control
 var _time: float = 0.0
@@ -29,7 +31,7 @@ func _ready() -> void:
 	layer = 9
 	add_to_group(GROUP)
 	process_mode = Node.PROCESS_MODE_ALWAYS
-	_texture = load(MAP_PATH) if ResourceLoader.exists(MAP_PATH) else null
+	_texture = load(map_path) if ResourceLoader.exists(map_path) else null
 	_canvas = Control.new()
 	_canvas.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_canvas.set_anchors_preset(Control.PRESET_FULL_RECT)

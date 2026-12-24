@@ -59,6 +59,23 @@ const BAKED: Array[Array] = [
 		[&"iron_pauldrons", &"leather_jerkin", &"dark_trousers", &"leather_boots"]
 	],
 	["herbalist", [1, 3, 5, 3, 0], [&"moss_mantle", &"bark_robe", &"travel_trousers", &"sandals"]],
+	# Lanternrest, in the Hollow
+	[
+		"lampkeeper",
+		[0, 1, 5, 3, 1],
+		[&"lampwright_hat", &"adept_robe", &"dark_trousers", &"soft_shoes"]
+	],
+	[
+		"peddler",
+		[2, 5, 2, 0, 3],
+		[&"feathered_cap", &"fur_collar", &"leather_jerkin", &"travel_trousers", &"trail_boots"]
+	],
+	[
+		"digger",
+		[1, 0, 3, 1, 3],
+		[&"kettle_helm", &"hunters_vest", &"patched_breeches", &"leather_boots"]
+	],
+	["mourner", [3, 2, 4, 0, 1], [&"elder_shawl", &"spirit_robe", &"soft_shoes"]],
 ]
 
 ## Icons of plain trousers and boots (on the body they are just recolored legs):

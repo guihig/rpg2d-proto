@@ -17,11 +17,19 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
-	_boss = get_tree().get_first_node_in_group(Boss.BOSS_GROUP) as Boss
+	_boss = awake_boss(get_tree())
 	visible = is_shown_for(_boss)
 	var player: Node2D = get_tree().get_first_node_in_group(Player.GROUP) as Node2D
 	HudArt.fade_over_hero(self, Rect2(AT, HudSheet.PLAQUE.size), player, delta)
 	queue_redraw()
+
+
+## The boss being fought (a dungeon can hold several, asleep), or null.
+static func awake_boss(tree: SceneTree) -> Boss:
+	for node: Node in tree.get_nodes_in_group(Boss.BOSS_GROUP):
+		if is_shown_for(node as Boss):
+			return node as Boss
+	return null
 
 
 static func is_shown_for(boss: Boss) -> bool:

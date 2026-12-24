@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_ciec5"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_qrrxj"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_y5bhd"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_0h4tp"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_shqpf"]
+atlas = ExtResource("2_qrrxj")
+region = Rect2(96, 848, 16, 16)
+
+[sub_resource type="Resource" id="Resource_vb0fo"]
+script = ExtResource("3_y5bhd")
+stat = &"defense"
+flat = 2.0
+
+[sub_resource type="Resource" id="Resource_v262s"]
+script = ExtResource("3_y5bhd")
+stat = &"crit_chance"
+flat = 0.04
+
+[resource]
+script = ExtResource("4_0h4tp")
+slot = 4
+modifiers = Array[ExtResource("3_y5bhd")]([SubResource("Resource_vb0fo"), SubResource("Resource_v262s")])
+affix_pool = ExtResource("1_ciec5")
+look = &"threadstalker_spaulders"
+set_id = &"threadstalker"
+dropped_by = "the Pale Regent"
+id = &"threadstalker_spaulders"
+display_name = "Threadstalker Spaulders"
+icon = SubResource("AtlasTexture_shqpf")
+rarity = 3
+value = 150
+description = "The silk remembers how to hold on."

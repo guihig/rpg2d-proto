@@ -75,10 +75,23 @@ Warrior and Rogue skills cost no mana (their pools are tiny); cooldowns gate the
   Refunds are free. Every capstone has a cost.
 
 ## Scope
+## Dungeons
+The Hollow is the model: an instance laid out like a small zone, not a row of rooms.
+- **Areas in loops.** A safe village in the middle; every other area can be reached two ways.
+- **Lieutenants in any order.** Three bosses in their own corners. Any two open the last gate; the
+  third is optional, but the Pale Regent has 30% more HP for each one left alive.
+- **A run is saved.** Kills last until a new run, through death, leaving and quitting. A new run
+  starts at the forgetting stone, or when you return after the Regent's death.
+- **Loot.** Each boss has a fixed, visible list and drops exactly one item of it per run, always
+  one your class can use. Those items drop nowhere else.
+- **Sets.** Three sets of five; bonuses at 2 and 4 pieces, so one slot stays free. The pieces of a
+  set are spread over all four bosses, so every boss matters to everyone.
+  Bellwarden (tough), Threadstalker (crits and dodges), Lampwright (skills and mana).
+
 **MVP / vertical slice:** 1 hub, 2 dungeons + 1 boss, 3 classes, ~30 items, 6 enemy types, save/load.
 **Out of scope for now:** multiplayer, procedural world, story beyond flavor text, controller remapping UI.
 
 ## Open questions
-- Procedural or hand-made dungeon rooms? (Proposed: hand-made rooms stitched in random order.)
+- Procedural or hand-made dungeon rooms? (Decided: fixed, hand-laid maps; see Dungeons.)
 - ~~Art: original or a CC0 placeholder pack?~~ Original pixel art, generated from text sources (see `ART_PIPELINE.md`).
 - Working title and setting/lore.

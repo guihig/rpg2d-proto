@@ -37,6 +37,8 @@ static func lines(stack: ItemStack, class_data: ClassData = null) -> Array[Array
 			result.append([", ".join(stats), Paper.INK])
 		if not rolled.is_empty():
 			result.append([", ".join(rolled), Paper.BLUE])
+		if equipment.is_boss_only():
+			result.append(["Dropped by %s" % equipment.dropped_by, Paper.DIM])
 		if class_data != null and not class_data.can_use(item):
 			result.append(["%s can't use this" % class_data.display_name, Paper.BAD])
 	if item.heal_amount > 0:

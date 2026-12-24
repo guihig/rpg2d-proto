@@ -27,3 +27,13 @@ Custom Resources separate data from logic and are editable in the Inspector. Exi
 ## Inspirations
 - Shining Soul II: 8 classes, charged attacks, crafting, monster cards, "souls" any class can equip, challenge arena. https://www.giantbomb.com/games/3030-14289/ · https://almarsguides.com/retro/walkthroughs/gba/games/shiningsoul/misc/classguides/
 - Realm of the Mad God: bullet hell + roguelike + MMO, permadeath, a simple move/shoot/loot loop. The common criticism is loot for other classes. https://en.wikipedia.org/wiki/Realm_of_the_Mad_God · https://www.giantbomb.com/realm-of-the-mad-god/3030-32017/user-reviews/2200-31512/
+
+## Dungeons in MMOs (2026-12-24)
+What we took, and from where. Structure only; places, bosses and items are our own.
+- Places before corridors: the big early WoW dungeons were cities with people, shops and optional bosses. https://www.engadget.com/2012-06-29-wow-archivist-blackrock-depths-wows-ultimate-dungeon.html
+- Their price: long, and people got lost. Hence one map, loops through a hub and a map page. https://mein-mmo.de/en/why-were-dungeons-in-wow-classic-so-damn-big,457597
+- Blizzard's own view that exploration was lost to timed corridors. https://www.pcgamer.com/uk/games/world-of-warcraft/wow-lead-says-they-lost-something-along-the-way-by-building-dungeons-for-sweaty-mythic-timers-instead-of-20-boss-mazes-like-the-good-old-days-but-labyrinths-could-be-the-solution/
+- Leaving mini-bosses alive strengthens a later boss; drops are listed per boss. https://www.icy-veins.com/wow/the-dawnbreaker-dungeon-guide
+- Personal loot: you only get what your class can use. https://warcraft.wiki.gg/wiki/Personal_loot
+- Dungeon sets with small steps, and slots tied to bosses. https://en.uesp.net/wiki/Online:Dungeon_Sets
+- Side paths without rewards are skipped, so every side area here ends in a boss. https://forum.square-enix.com/ffxiv/threads/484540-Linear-linear-linear?p=6284616

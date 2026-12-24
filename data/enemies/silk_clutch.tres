@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Resource" path="res://data/loot_tables/silk_clutch.tres" id="1_jeq3h"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_vetdh"]
+[ext_resource type="Script" path="res://src/entities/enemies/enemy_data.gd" id="3_4pr5f"]
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="4_0bsjt"]
+
+[sub_resource type="Resource" id="Resource_agei4"]
+script = ExtResource("4_0bsjt")
+max_hp = 45
+attack = 0
+defense = 1
+move_speed = 0.0
+crit_chance = 0.0
+
+[resource]
+script = ExtResource("3_4pr5f")
+id = &"silk_clutch"
+display_name = "Silk Clutch"
+stats = SubResource("Resource_agei4")
+xp = 8
+level = 4
+loot_table = ExtResource("1_jeq3h")
+gold_min = 2
+gold_max = 6
+gold_chance = 0.0
+aggro_range = 150.0
