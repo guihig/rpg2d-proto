@@ -20,6 +20,10 @@ const GROUND: SpellData.Kind = SpellData.Kind.GROUND
 const MEND: SpellData.Kind = SpellData.Kind.MEND
 const SPECIAL: SpellData.Kind = SpellData.Kind.SPECIAL
 
+## Damage of a cast that gets through, against the same shots as a quick attack.
+const SPELL_POWER: float = 1.5
+const BOSS_POWER: float = 1.4
+
 ## Enemy id -> its roles.
 const ROLES: Dictionary[StringName, int] = {
 	&"cave_spider": MELEE,
@@ -194,6 +198,10 @@ func _spell(
 	spell.kind = kind
 	spell.cast_time = seconds
 	spell.cooldown = wait
+	if kind == BOLTS:
+		spell.power = SPELL_POWER
+	elif kind == SPECIAL and more.get("interruptible", false):
+		spell.power = BOSS_POWER
 	for field: String in more:
 		spell.set(field, _pattern(more[field]) if field == "pattern" else more[field])
 	return _builder.call(&"_save", spell, "res://data/spells/%s.tres" % id)

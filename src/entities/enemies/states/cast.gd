@@ -50,7 +50,7 @@ func _release() -> void:
 	_after = AFTER_DELAY
 	match _spell.kind:
 		SpellData.Kind.BOLTS:
-			emitter.fire(_spell.pattern, enemy.direction_to_target())
+			emitter.fire(_spell.empowered(_spell.pattern), enemy.direction_to_target())
 			_after += _spell.pattern.duration()
 		SpellData.Kind.GROUND:
 			_mark_ground()

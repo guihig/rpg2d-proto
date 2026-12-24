@@ -8,3 +8,4 @@ id = &"pale_regent_spiral"
 display_name = "Pale Decree"
 kind = 3
 cast_time = 1.6
+power = 1.4

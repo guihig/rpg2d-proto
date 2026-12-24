@@ -8,3 +8,4 @@ id = &"threadmother_summon"
 display_name = "Brood Call"
 kind = 3
 cast_time = 1.5
+power = 1.4

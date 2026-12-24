@@ -13,7 +13,7 @@ const SLAM_ACTIVE: float = 0.15
 const RECOVER_TIME: float = 0.35
 const MAX_APPROACH_TIME: float = 1.6
 ## How long a broken cast leaves it open.
-const STAGGER_TIME: float = 1.5
+const STAGGER_TIME: float = 1.2
 
 var boss: Boss:
 	get:
@@ -76,6 +76,7 @@ func _check_phase() -> void:
 func _roar() -> void:
 	step = Step.ROAR
 	_timer = boss.boss_data().roar_time
+	boss.acted.emit(&"cast", _timer)
 	_attack_index = 0
 	boss.hurtbox.invulnerable = true
 	boss.sprite.modulate = Color(1.6, 0.7, 0.7)
@@ -93,6 +94,7 @@ func _roar() -> void:
 
 func _start_approach() -> void:
 	step = Step.APPROACH
+	boss.acted.emit(&"idle", 0.0)
 	_timer = boss.boss_data().cooldown_for(boss.phase)
 	_approach_time = 0.0
 	attack = _next_attack()
@@ -156,8 +158,8 @@ func _start_windup() -> void:
 		_windup_total = spell.cast_time
 		boss.caster.begin(spell)
 	_timer = _windup_total
-	var action: StringName = &"cast" if spell != null and spell.interruptible else &"windup"
-	boss.acted.emit(action, _windup_total)
+	var swings: bool = attack == "slam" or attack == "charge"
+	boss.acted.emit(&"windup" if swings else &"cast", _windup_total)
 
 
 func _windup(delta: float) -> void:
@@ -182,7 +184,8 @@ func _perform() -> void:
 		"fan", "ring", "spiral":
 			var pattern: BulletPattern = tuning.get("%s_pattern" % attack)
 			if pattern != null:
-				boss.emitter.fire(pattern, aim)
+				var spell: SpellData = tuning.casts.get(StringName(attack))
+				boss.emitter.fire(pattern if spell == null else spell.empowered(pattern), aim)
 				_timer = pattern.duration() + 0.1
 			else:
 				_timer = 0.1

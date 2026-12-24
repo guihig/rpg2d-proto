@@ -7,7 +7,7 @@ extends CharacterBody2D
 
 ## It started doing something for `seconds`: &"windup" (a telegraph), &"strike"
 ## (the hit, shot or spell goes off), &"cast", &"hurt", or &"idle" (over, or cut
-## short). For the animation.
+## short). EnemyAnimator shows it.
 signal acted(action: StringName, seconds: float)
 
 const GROUP: StringName = &"enemies"
@@ -26,10 +26,10 @@ var target: Player
 ## Patrols: where to walk while idle (the Camp sets it; Idle walks there).
 var wander_target: Vector2 = Vector2.ZERO
 var wandering: bool = false
+## Where it looks (EnemyAnimator picks the view).
+var facing: Vector2 = Vector2.DOWN
 var pattern_index: int = 0
 var caster: EnemyCaster
-## The way it looks.
-var facing: Vector2 = Vector2.DOWN
 var _attack_cooldown_left: float = 0.0
 var _shoot_cooldown_left: float = 0.0
 
@@ -144,7 +144,7 @@ func interrupt(lock: float) -> bool:
 
 ## Top of the drawing, from the enemy's origin (the nameplate sits on it).
 func head_y() -> float:
-	return sprite.offset.y - sprite.get_rect().size.y * 0.5
+	return EnemySheet.top_of(sprite)
 
 
 ## About how far its body reaches from its middle (from the hurtbox).
@@ -164,8 +164,6 @@ func next_pattern() -> BulletPattern:
 func face(direction: Vector2) -> void:
 	if direction != Vector2.ZERO:
 		facing = direction.normalized()
-	if absf(direction.x) > 0.01:
-		sprite.flip_h = direction.x < 0.0
 
 
 func _on_hurt(info: DamageInfo) -> void:

@@ -10,3 +10,4 @@ display_name = "Dew Burst"
 cast_time = 1.6
 cooldown = 5.0
 pattern = ExtResource("1_wt0gv")
+power = 1.5

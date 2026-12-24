@@ -8,3 +8,4 @@ script = ExtResource("2_ktsxu")
 id = &"fen_spiral"
 display_name = "Fen Spiral"
 pattern = ExtResource("1_eob15")
+power = 1.5

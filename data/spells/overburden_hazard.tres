@@ -7,3 +7,4 @@ script = ExtResource("1_4xjl5")
 id = &"overburden_hazard"
 display_name = "Cave-In"
 kind = 3
+power = 1.4

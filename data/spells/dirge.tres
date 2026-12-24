@@ -10,3 +10,4 @@ display_name = "Dirge"
 cast_time = 1.6
 cooldown = 6.0
 pattern = ExtResource("1_exg00")
+power = 1.5

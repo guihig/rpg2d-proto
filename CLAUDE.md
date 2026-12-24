@@ -182,7 +182,7 @@ Milestones 0–2 are done. Milestone 3 (vertical slice) is mostly done:
 - **Art:** an original style (dark caves, warm earth, chibi heroes, soft tinted outlines);
   blended dual-grid terrain, small hand-drawn heroes (~18 px, front/back/side
   views, idle/walk/attack/hurt/roll), animated doors, torches,
-  waystones and enemies (`FrameAnimator`); paperdoll looks (body from a character creator +
+  waystones and enemies (`FrameAnimator`; three views for enemies, `EnemyAnimator`); paperdoll looks (body from a character creator +
   six armor slots that change how you look); dark caves lit by torches, a player lantern and
   glowing wisps (`src/world/lighting/`: `CaveLighting`, `FlickerLight`; anything you must
   read in the dark calls `CaveLighting.unshaded`); bosses drawn at native size.
@@ -270,6 +270,10 @@ Key hooks:
   `GearLooks` + its pieces in `heroes/gear.txt` + an entry in `tools/content/armor_content.gd`, then rebuild art + content.
   Armor found as loot has its own files: `GearLooksLoot`, `heroes/gear_loot.txt`
   (pieces can copy and recolor others), `tools/content/armor_loot.gd`.
+- **Enemy art:** pieces in `assets/_source/enemies/*.txt`, rigs in `tools/content/enemy_rigs.gd`,
+  sheet layout in `EnemySheet`; build_art writes `enemies.png` and `bosses.png`. States emit
+  `Enemy.acted` (windup, strike, cast, hurt, idle) and `Enemy.face()` sets `facing`;
+  `EnemyAnimator` picks frames and view. `EnemySheet.top_of(sprite)` = top of the drawing.
 - **Gear pool:** 199 pieces, common to legendary (60 of them only from dungeon bosses). Weapons and drop chances per rarity:
   `tools/content/weapon_content.gd` (`gear` table for early zones, `gear_fine` from level 5).
   Legendaries have a power: `EquipmentData.specials` (the same names talents use; worn gear is

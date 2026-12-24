@@ -21,6 +21,9 @@ enum Kind { BOLTS, GROUND, MEND, SPECIAL }
 ## Cast when the player is this close (px). MEND: how far it can heal.
 @export var reach: float = 130.0
 @export var pattern: BulletPattern
+## BOLTS: multiplies the pattern's damage: a cast that gets through should hurt.
+## For a boss's attack too (SPECIAL).
+@export var power: float = 1.0
 ## MEND: share of the ally's max HP.
 @export var heal_share: float = 0.25
 
@@ -33,3 +36,12 @@ enum Kind { BOLTS, GROUND, MEND, SPECIAL }
 @export var damage: int = 5
 @export var spread: float = 40.0
 @export var tint: Color = Color(1.0, 0.45, 0.1)
+
+
+## `shots` at this spell's power (a copy, unless nothing changes).
+func empowered(shots: BulletPattern) -> BulletPattern:
+	if is_equal_approx(power, 1.0):
+		return shots
+	var strong: BulletPattern = shots.duplicate()
+	strong.power *= power
+	return strong

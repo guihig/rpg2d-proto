@@ -24,6 +24,7 @@ extends SceneTree
 ## Re-running OVERWRITES the PNGs. Edit the sources instead.
 
 const ArtTerrain = preload("res://tools/content/art_terrain.gd")
+const ArtEnemies = preload("res://tools/content/art_enemies.gd")
 const ArtPuppets = preload("res://tools/content/art_puppets.gd")
 const ArtOutdoor = preload("res://tools/content/art_outdoor.gd")
 const ArtScenery = preload("res://tools/content/art_scenery.gd")
@@ -74,6 +75,13 @@ func _init() -> void:
 	if err == OK:
 		var book: Image = ArtBook.new(self).build_sheet()
 		err = book.save_png(ProjectSettings.globalize_path(BookArtSheet.PATH))
+	if err == OK:
+		var enemies: RefCounted = ArtEnemies.new()
+		err = enemies.build_enemies().save_png(ProjectSettings.globalize_path(EnemySheet.PATH))
+		if err == OK:
+			var bosses: Image = enemies.build_bosses(image)
+			err = bosses.save_png(ProjectSettings.globalize_path(EnemySheet.BOSS_PATH))
+		errors += enemies.errors
 	var heroes: Image = puppets.build_sheet()
 	DirAccess.make_dir_recursive_absolute(HEROES_PATH.get_base_dir())
 	var hero_err: Error = heroes.save_png(ProjectSettings.globalize_path(HEROES_PATH))

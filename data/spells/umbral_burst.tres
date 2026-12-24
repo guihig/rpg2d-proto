@@ -9,3 +9,4 @@ id = &"umbral_burst"
 display_name = "Umbral Burst"
 cast_time = 1.0
 pattern = ExtResource("1_0pobo")
+power = 1.5
