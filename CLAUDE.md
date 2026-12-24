@@ -165,6 +165,8 @@ Milestones 0–2 are done. Milestone 3 (vertical slice) is mostly done:
   lit torches, camps a level higher, night-only wisp/shade camps, moonpetals. Enemies
   show their level (colored by the gap to yours), patrols walk the roads, a corner
   minimap, and campfires to rest at until dawn or nightfall.
+- **HUD:** a wooden bar (skills, Echo, potion) between two lanterns whose flames are life
+  and mana, a round minimap with the clock, a boss plaque. The menus are next (as a book).
 - **Classes and progression:** six classes with data-driven charged attacks, three
   active skills each on keys 1–3 (unlocking at levels 1, 3 and 5), Echoes
   (equippable powers), talents, WoW-style bags, inventory sort, rarer drops, crafting with a
@@ -219,11 +221,14 @@ Key hooks:
   `EnemyLevelTag` on every non-boss enemy (`EnemyScaling.tag_color`); `Minimap`
   (`src/ui/hud/`, added by the Overworld); `RestSpot` (layout RESTS; `WorldClock.skip_to`,
   regrows `gather_nodes`, calls `rested()` on `camps`).
+- **HUD:** `hud.gd` makes `HeroBar` (plank, slots, lanterns) and `BossPlaque`; art regions in
+  `HudSheet` (painted by `tools/content/art_hud.gd`, part of build_art), drawn via `HudArt`;
+  text via `PixelText` (Tiny5, Jersey 10; crisp only at the sizes set there).
 - **Class skills:** `SkillData` (`data/skills/*.tres`, kinds BURST/DASH/BLINK/BUFF/HEAL/
   SUMMON) listed in `ClassData.skills` (key order); `ClassSkills` on the Player casts
   them (cooldowns, mana, buffs as `buff_<id>` stat modifiers); DASH runs in the
   `SkillDash` state. Add or tune skills in `tools/content/skill_content.gd` (icons in
-  `assets/_source/art/skills.txt`), then rebuild art + content. HUD bar beside the Echo;
+  `assets/_source/art/skills.txt`), then rebuild art + content. HUD slots in `HeroBar`;
   the talent screen has a Skills page (key 1).
 - **Talents:** one circular wheel (528 spots) shared by all classes: `TalentWheel`
   (`data/talents/wheel.tres`: spots, links, wedges) and `TalentBook` (`Character.talents`: what

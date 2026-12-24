@@ -321,6 +321,15 @@ func _draw_character(player: Player, at: Vector2) -> void:
 		"XP %d / %d" % [character.xp, character.xp_to_next()],
 		UiTheme.TEXT_DIM
 	)
+	UiTheme.draw_text(
+		c,
+		at + Vector2(0, 17),
+		"%d gold" % character.gold,
+		UiTheme.ACCENT,
+		UiTheme.FONT_SIZE,
+		HORIZONTAL_ALIGNMENT_RIGHT,
+		128.0
+	)
 	var base: StatBlock = character.stat_block()
 	var rows: Array = [
 		["HP", "%d/%d" % [player.health.current, player.health.max_health], 0.0],
