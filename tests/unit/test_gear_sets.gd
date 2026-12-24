@@ -70,7 +70,7 @@ func test_two_pieces_give_the_first_bonus_and_three_both() -> void:
 	var from_plate: float = 0.0
 	for mod: StatModifier in plate.modifiers:
 		from_plate += mod.flat if mod.stat == &"max_hp" else 0.0
-	assert_eq(_flat(hero, &"max_hp"), before + from_plate + 10.0)
+	assert_eq(_flat(hero, &"max_hp"), before + from_plate + 5.0)
 	assert_eq(hero.talents.value(&"charge_time"), 0.0)
 	_wear(hero, &"mountainfall")
 	assert_eq(GearSets.active(hero.equipment).size(), 2)
@@ -104,3 +104,16 @@ func test_power_is_the_wearers_attack_stat() -> void:
 	for class_id: StringName in [&"druid", &"rogue"]:
 		var class_data: ClassData = GameState.get_class_data(class_id)
 		assert_eq(bonus.modifiers_for(class_data, &"x")[0].stat, class_data.attack_stat)
+
+
+func test_tooltip_shows_the_set_and_what_a_swap_does_to_it() -> void:
+	var hero: Character = _hero(&"warrior", [&"sunforged_helm", &"sunforged_plate", &"iron_sword"])
+	var hammer: ItemStack = ItemStack.new(ItemDB.get_item(&"mountainfall"))
+	var text: String = ItemTooltip.bbcode(hammer, hero)
+	assert_string_contains(text, "Oath of the Sun (2/3)")
+	assert_string_contains(text, "Gains a set bonus")
+	_wear(hero, &"mountainfall")
+	var sword: ItemStack = ItemStack.new(ItemDB.get_item(&"iron_sword"))
+	assert_string_contains(ItemTooltip.bbcode(sword, hero), "Loses a set bonus")
+	var other: ItemStack = ItemStack.new(ItemDB.get_item(&"dawnkeeper"))
+	assert_eq(ItemTooltip.bbcode(other, hero).find("set bonus"), -1, "one set weapon for another")

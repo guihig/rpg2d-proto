@@ -87,7 +87,7 @@ func _on_bag_focus(index: int) -> void:
 		_details.text = ""
 		return
 	_details.text = (
-		ItemTooltip.bbcode(stack, character())
+		ItemTooltip.bbcode(stack, character(), false)
 		+ (
 			"\n[color=#%s]Sells for %d gold[/color]"
 			% [Paper.GOLD.to_html(false), ShopData.sell_price(stack)]
