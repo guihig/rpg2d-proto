@@ -20,6 +20,7 @@ func enter(_previous: StringName, _data: Dictionary) -> void:
 	_phase = 0
 	enemy.movement.set_velocity(Vector2.ZERO)
 	enemy.sprite.modulate = TELEGRAPH_COLOR
+	enemy.acted.emit(&"windup", windup)
 
 
 func exit() -> void:
@@ -43,6 +44,7 @@ func physics_update(delta: float) -> void:
 				enemy.face(_direction)
 				enemy.movement.set_velocity(_direction * dash_speed)
 				hitbox.activate()
+				enemy.acted.emit(&"strike", dash_time + recover)
 		1:
 			if _time >= dash_time:
 				_phase = 2

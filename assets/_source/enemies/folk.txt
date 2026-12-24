@@ -1,0 +1,690 @@
+# Enemies on two legs: head, torso, weapon (and "strike", the weapon while hitting).
+# Read by tools/content/art_enemies.gd. Format and canvas as in ../heroes/body.txt
+# (columns 11/12 are the middle, soles on row 21), but the canvas is larger: columns
+# -3 to 26 and rows -5 to 24 can be used. Side views face RIGHT. How the parts move is in
+# tools/content/enemy_rigs.gd.
+
+@ head.cutter front 6 5
+....4443....
+..44444433..
+.4444443333.
+444443333332
+444KKKKKK332
+43KKKKKKKK32
+43KzKKKKzK32
+33KRKKKKRK22
+.3KKKKKKKK2.
+.33KKKKKK22.
+..33222222..
+
+@ head.cutter side 5 5
+.....4443....
+...44444433..
+..4444444333.
+.444444433332
+4444444KKKK32
+44444433KKKKK
+3444433KKKzK.
+3.44333KKKRK.
+..33333KKKKK.
+...33322KKK2.
+....222222...
+
+@ head.cutter back 6 5
+....4443....
+..44444433..
+.4444444333.
+444444433332
+444444333332
+444443333332
+344433333332
+333333333322
+.3333333322.
+.3322332222.
+..22222222..
+
+@ torso.cutter front 8 15
+.332222.
+33322222
+rRRRRrrr
+22211112
+
+@ torso.cutter side 9 15
+.3322.
+333222
+rRRRrr
+222111
+
+@ torso.cutter back 8 15
+.332222.
+33322222
+rRRRrrrr
+22221111
+
+@ weapon.cutter side 12 13
+..w
+.w5
+.w5
+w5.
+nn.
+
+@ weapon.cutter front 4 13
+w.
+w5
+w5
+w5
+nn
+
+@ weapon.cutter back 18 13
+.w
+w5
+w5
+w5
+nn
+
+@ strike.cutter side 12 17
+n.....
+nwwwww
+n5555.
+
+@ strike.cutter front 6 19
+nn
+w5
+w5
+w5
+.w
+
+@ strike.cutter back 17 12
+.w
+w5
+w5
+w5
+nn
+
+@ head.chanter front 6 5
+....qqqR....
+..qqqqqqRR..
+.qqqqqqRRRR.
+qqqqqRRRRRRr
+qqqKKKKKKRRr
+qRKKKKKKKKRr
+qRKzKKKKzKRr
+RRKYKKKKYKrr
+.RKKKKKKKKr.
+.RRKKKKKKrr.
+..RRrrrrrr..
+
+@ head.chanter side 5 5
+.....qqqR....
+...qqqqqqRR..
+..qqqqqqqRRR.
+.qqqqqqqRRRRr
+qqqqqqqKKKKRr
+qqqqqqRRKKKKK
+RqqqqRRKKKzK.
+R.qqRRRKKKYK.
+..RRRRRKKKKK.
+...RRRrrKKKr.
+....rrrrrr...
+
+@ head.chanter back 6 5
+....qqqR....
+..qqqqqqRR..
+.qqqqqqqRRR.
+qqqqqqqRRRRr
+qqqqqqRRRRRr
+qqqqqRRRRRRr
+RqqqRRRRRRRr
+RRRRRRRRRRrr
+.RRRRRRRRrr.
+.RRrrRRrrrr.
+..rrrrrrrr..
+
+@ torso.chanter front 7 15
+..RzYzYr..
+.RRRYrrrr.
+.RRrYrrrr.
+.YYYyyyyy.
+RRrrrrrrrr
+RrrRrrrRrr
+
+@ torso.chanter side 8 15
+..RRzY..
+.RRRrY..
+.RRrrrr.
+.YYYyyy.
+RRrrrrrr
+RrrRrrRr
+
+@ torso.chanter back 7 15
+..RRRrrr..
+.RRRRrrrr.
+.RRRrrrrr.
+.YYYyyyyy.
+RRrrrrrrrr
+RrrRrrrRrr
+
+@ weapon.chanter front 3 9
+.111.
+1KpK1
+1KvK1
+.111.
+..l..
+..l..
+..l..
+..l..
+..l..
+..l..
+..m..
+..m..
+..m..
+
+@ weapon.chanter back 16 9
+.111.
+1KpK1
+1KvK1
+.111.
+..l..
+..l..
+..l..
+..l..
+..l..
+..l..
+..m..
+..m..
+..m..
+
+@ weapon.chanter side 11 9
+.111.
+1KpK1
+1KvK1
+.111.
+..l..
+..l..
+..l..
+..l..
+..l..
+..l..
+..m..
+..m..
+..m..
+
+@ strike.chanter front 4 9
+.zYz.
+zKvKz
+zvwvz
+.zYz.
+..l..
+..l..
+..l..
+..l..
+..l..
+..m..
+
+@ strike.chanter back 15 10
+.zYz.
+zKvKz
+zvwvz
+.zYz.
+..l..
+..l..
+..l..
+..l..
+..l..
+..m..
+
+@ strike.chanter side 10 9
+.zYz.
+zKvKz
+zvwvz
+.zYz.
+..l..
+..l..
+..l..
+..l..
+..l..
+..m..
+
+@ head.ashbound front 5 2
+......qq......
+.....RqqR.....
+.....Rqq......
+....333332....
+..3444333322..
+.344433333222.
+.334333332222.
+33111111111122
+331KzYKKzYK122
+331KYqKKYqK122
+.3311133111222
+.333313313222.
+..3323132322..
+....222222....
+
+@ head.ashbound side 4 2
+.....Rqqq.....
+...RRRqqR.....
+..rRRRqR......
+..rR.333332...
+.rR3444333322.
+.r344433333322
+..334333333322
+..333331111111
+..33332KKKzYK.
+..23332KKKYqK.
+..23333311112.
+..22333331132.
+...2233332322.
+.....222222...
+
+@ head.ashbound back 5 2
+......qq......
+.....RqqR.....
+.....RqqR.....
+....3RqqR2....
+..344RqqR322..
+.3444RRRR3222.
+.334333332222.
+33333333333222
+33333333332222
+23333333332222
+.2333333322222
+.223333332222.
+..2222222222..
+....222222....
+
+@ torso.ashbound front 7 15
+.33333222.
+3334332222
+333qY33222
+223Yq22222
+yYYYYYyyyy
+
+@ torso.ashbound side 8 15
+.333322.
+33443322
+3333qY22
+2233Yq22
+yYYYYyyy
+
+@ torso.ashbound back 7 15
+.33333222.
+3334333222
+3333333222
+22R3332R22
+yYRYYYyRyy
+
+@ shoulders.ashbound front 4 15
+.344......332.
+34433....33222
+2332......2221
+
+@ shoulders.ashbound back 4 15
+.344......332.
+34433....33222
+2332......2221
+
+@ shoulders.ashbound side 8 14
+.3443.
+344433
+233322
+.2222.
+
+@ weapon.ashbound side 12 8
+...z.
+..zYq
+..YYq
+..YqR
+..YqR
+..YqR
+..YqR
+.YqR.
+.YqR.
+yyyyy
+.nn..
+
+@ weapon.ashbound front 2 8
+.z..
+zYq.
+YYq.
+YqR.
+YqR.
+YqR.
+YqR.
+YqR.
+YqR.
+yyyy
+.nn.
+
+@ weapon.ashbound back 18 8
+..z.
+.zYq
+.YYq
+.YqR
+.YqR
+.YqR
+.YqR
+.YqR
+.YqR
+yyyy
+.nn.
+
+@ strike.ashbound side 5 16
+.....y.......
+.....yYYYYYY.
+...nnyYzzzzYz
+.....yqqqqqq.
+.....y.......
+
+@ strike.ashbound front 5 19
+.nn.
+yyyy
+YqR.
+zYq.
+.z..
+
+@ strike.ashbound back 16 8
+..z.
+.zYq
+.YYq
+.YqR
+.YqR
+.YqR
+yyyy
+.nn.
+
+@ head.piper front 6 5
+...vPPPPp...
+..vPPPPPPp..
+.vPPwwwwPPp.
+vPwwwwwwwwPp
+Pwwwwwwwww5p
+PwKKwwwwKK5p
+PwKvwwwwKv5p
+PwKKwwwwKK5p
+.wwwwKKwww5.
+..5wwwwww5..
+..5K5K5K55..
+
+@ head.piper side 5 5
+....vPPPPp...
+..vvPPPPPPp..
+.vPPPPwwwwPp.
+vPPPwwwwwwwP.
+PPPwwwwwwwww.
+PPPwwwwwKKww.
+pPPwwwwwKvww.
+.pPwwwwwKKwK.
+.pp5wwwwwwww.
+...55wwwwww..
+....55K5K5...
+
+@ head.piper back 6 5
+...vPPPPp...
+..vPPPPPPp..
+.vPPPPPPPpp.
+vPPPPPPPPPpp
+PPPPPPPPPPpp
+PPPPPPPPPPpp
+pPPPPPPPPppp
+pPPPPPPPPppp
+.pPPPPPPppp.
+..pPPPPppp..
+...pppppp...
+
+@ torso.piper front 7 15
+..Pw55wp..
+.PP5ww5pp.
+.PPw55wpp.
+.Pp5ww5pp.
+PPppppppKp
+Pp.ppp.ppK
+
+@ torso.piper side 8 15
+..PPw5..
+.PPP5w..
+.PPpw5p.
+.PPp5wp.
+PPpppppp
+Pp.pp.pp
+
+@ torso.piper back 7 15
+..PPPPpp..
+.PPPPpppp.
+.PPPppppp.
+.PPpppppp.
+PPpppppppK
+Pp.ppp.ppK
+
+@ weapon.piper front 5 15
+......w
+.....w5
+....w5.
+.ww5...
+
+@ weapon.piper side 12 15
+w5...
+.w5w.
+...w5
+
+@ weapon.piper back 18 15
+w5
+w5
+
+@ strike.piper front 4 16
+w5.....
+.w5w5w5
+
+@ strike.piper side 10 14
+...u...
+w5w5w5w
+.5.5.5.
+.....u.
+
+@ strike.piper back 17 13
+u.
+w5
+w5
+w5
+
+@ head.imp front 6 5
+yj........jy
+yYj......jYy
+.yqq.qq.qqy.
+.qqqqqqqqqR.
+qqqqqqqqqqRR
+qRRqqqqqqRRR
+qqkzqqqqzkRR
+qqzzqqqqzzRR
+RqqqqqqqqqRr
+.RRkwkkwkRr.
+..RRRRRRrr..
+
+@ head.imp side 5 5
+..yj...jy....
+..yYj..jYy...
+...yqqqqqyR..
+..qqqqqqqqqR.
+.qqqqqqqqqqR.
+RqqqqqqqRRqqq
+RRqqqqqqzkqqq
+RRqqqqqqzzqR.
+rRRqqqqqqqqR.
+.rRRRRqkwkw..
+...rrRRRRR...
+
+@ head.imp back 6 5
+yj........jy
+yYj......jYy
+.yqq.qq.qqy.
+.qqqqqqqqqR.
+qqqqqqqqqqRR
+qqqqqqqqqRRR
+qqqqqqqqqRRR
+RqqqqqqqRRRR
+RRqqqqqRRRRr
+.RRRRRRRRrr.
+..rrRRRrrr..
+
+@ torso.imp front 8 15
+.RYYYYr.
+RRYzzYrr
+RRYYYYrr
+.RRyyrr.
+
+@ torso.imp side 9 15
+.RRYY.
+RRRYzY
+RRRYYY
+.RRry.
+
+@ torso.imp back 8 15
+.RRRRrr.
+RRRRRRrr
+RRRRRrrr
+.RRrrrr.
+
+@ tail.imp side 2 13
+.z....
+zYq...
+YqR...
+.R....
+.RR.RR
+..RRR.
+
+@ tail.imp back 13 16
+.....z.
+....zYq
+..RRYqR
+rRR.R..
+rr.....
+
+@ tail.imp front 16 15
+...z.
+..zYq
+..YqR
+rrrR.
+.rr..
+
+@ head.barkling front 5 2
+.....hh.......
+..hhhhh.hhh...
+.hhGhhhhhGhh..
+hhGGGhhGGGhGG.
+GGGgGGGGgGGGGg
+.gGlgGGgllgGg.
+..jllllllllm..
+..jllllllllm..
+..jnnlllnnlm..
+..lKHnllKHnm..
+..lKHllmKHlm..
+..llllllllmm..
+..jlnnnnnnlm..
+..jlKKwKwnmm..
+..llnnnnnlmm..
+..lmllmllmmn..
+.lmmnmmnmmmnn.
+
+@ head.barkling side 5 2
+......hh......
+...hhhhhhh....
+.hhhGhhhGhhh..
+hhGGGhGGGhGGG.
+GGgGGGGgGGGGg.
+.gglgGgllgGg..
+..mllllllllj..
+..mlllllllljm.
+..mmllllnnnlmm
+..mmlllllKHlm.
+..mmllmllKHl..
+..mllllllllj..
+..mmllllnnnn..
+..mmlllnKwKn..
+..mmllllnnnl..
+..nmmllmlllm..
+.nnmmnmmmnmmm.
+
+@ head.barkling back 5 2
+.......hh.....
+...hhh.hhhhh..
+..hhGhhhhhGhh.
+.GGhGGGhhGGGhh
+gGGGGgGGGGgGGG
+.gGgllgGGglGg.
+..jllllllllm..
+..jllmlllmlm..
+..llmmllmmlm..
+..lllmlllmmm..
+..jlllnnllmm..
+..jllnmmnlmm..
+..llnmjjmnmm..
+..llnmmmmnmm..
+..lllnnnnlmm..
+..lmllmllmmn..
+.lmmnmmnmmmnn.
+
+@ head.sentinel front 8 0
+..4444..
+.444433.
+44443333
+4zYkkzY3
+4Yq33Yq2
+34333322
+.333322.
+
+@ head.sentinel side 9 0
+..4444..
+.4444433
+44443333
+44433zYk
+34433Yq3
+33333322
+.333222.
+
+@ head.sentinel back 8 0
+..4444..
+.444433.
+44443333
+44443333
+34433332
+33333322
+.333322.
+
+@ torso.sentinel front 4 5
+...4444444433...
+.44445444433333.
+4444444444333332
+4444344443333332
+34433qYYq3333222
+.3333YzzY333222.
+..333YzzY33222..
+..3333qYq33222..
+...33343332222..
+...3333333222...
+...2223322222...
+
+@ torso.sentinel side 6 5
+...444443...
+.4444454433.
+444444444333
+4444344443Y3
+3444433333zY
+3344433333zY
+.33333333Y2.
+.3333433322.
+..33333322..
+..33333222..
+..22233222..
+
+@ torso.sentinel back 4 5
+...4444444433...
+.44444444433333.
+4444454444333332
+4443444443343332
+3443444433343222
+.33344433334222.
+..334333333222..
+..333333332222..
+...33343332222..
+...3333333222...
+...2223322222...

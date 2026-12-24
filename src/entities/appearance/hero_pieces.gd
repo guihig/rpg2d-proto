@@ -66,6 +66,12 @@ static func tone(ramp: String, level: int) -> Color:
 	return PuppetRenderer.palette_color(steps[index])
 
 
+## Reads more pieces (the art builder adds the enemies').
+static func add_file(path: String) -> void:
+	_all()
+	_parse(FileAccess.get_file_as_string(path))
+
+
 static func _key(piece: String, view: int) -> String:
 	return piece + " " + VIEW_NAMES[view]
 

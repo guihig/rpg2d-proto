@@ -263,6 +263,13 @@ weak spots, and ideas not yet done. Update it when you finish a feature (alongsi
     in a few levels. The locked-room dungeons and their bot modes (`boss`, `burrows` in
     `autoplay.gd`) were removed. Each boss's list shows on the map page (M); long lists hide
     other classes' items.
+34. **Enemies redrawn** (2026-12-24): user: "rework the enemies", after the heroes got three
+    views. All 16 regular enemies have front, back and side views and walk, wind-up, strike,
+    cast and hurt frames; the 11 bosses keep their drawings but now breathe, step, wind up,
+    strike and cast. The poses are the heroes' (`HeroMotion`), so everyone shares one rhythm.
+    States only emit `Enemy.acted(action, seconds)`; `EnemyAnimator` does the rest. The idle
+    bob and the swell before a shot are gone (the drawings do that). The Cinder Maw was drawn
+    facing left and so moved backwards; `DRAWN_LEFT` mirrors it. Fights are unchanged.
 
 ## Design decisions and why
 - **Crafting** (`tools/content/craft_content.gd`):

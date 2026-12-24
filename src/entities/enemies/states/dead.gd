@@ -9,6 +9,7 @@ func enter(_previous: StringName, _data: Dictionary) -> void:
 	enemy.movement.set_velocity(Vector2.ZERO)
 	enemy.hurtbox.set_deferred(&"monitorable", false)
 	enemy.set_deferred(&"collision_layer", 0)
+	enemy.acted.emit(&"hurt", 1.0)
 	enemy.remove_from_group(Enemy.GROUP)
 	EventBus.enemy_killed.emit(enemy, enemy.global_position)
 	var tween: Tween = enemy.create_tween().set_parallel()

@@ -136,7 +136,7 @@ func sheet() -> Image:
 		for i: int in poses.size():
 			var x: int = (view * HeroMotion.FRAMES + i) * W
 			fill.blit_rect(frame(view, poses[i]), Rect2i(0, 0, W, H), Vector2i(x, 0))
-	return _outlined(fill)
+	return outlined(fill)
 
 
 ## One pose without its outline.
@@ -286,7 +286,7 @@ static func _turned(image: Image, turns: int) -> Image:
 
 ## `fill` over a dark copy of itself moved 1 px each way. Whole-image calls,
 ## so a sheet of 75 frames costs no more than a few; frames need a 1 px margin.
-static func _outlined(fill: Image) -> Image:
+static func outlined(fill: Image) -> Image:
 	var dark: Image = fill.duplicate()
 	dark.adjust_bcs(OUTLINE_BRIGHTNESS, 1.0, 1.0)
 	var out: Image = Image.create_empty(
