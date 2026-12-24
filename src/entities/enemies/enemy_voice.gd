@@ -50,7 +50,7 @@ func _on_hurt(info: DamageInfo) -> void:
 
 
 func _on_acted(action: StringName, _seconds: float) -> void:
-	if action == &"windup":
+	if action == &"windup" or action == &"rear":
 		Audio.play_at(StringName("alert_%s" % enemy.data.voice), global_position, _louder, _pitch)
 
 

@@ -88,9 +88,6 @@ func _init() -> void:
 		if err == OK:
 			var pets: Image = enemies.build_companions()
 			err = pets.save_png(ProjectSettings.globalize_path(EnemySheet.COMPANION_PATH))
-		if err == OK:
-			var bosses: Image = enemies.build_bosses(image)
-			err = bosses.save_png(ProjectSettings.globalize_path(EnemySheet.BOSS_PATH))
 		errors += enemies.errors
 	var heroes: Image = puppets.build_sheet()
 	DirAccess.make_dir_recursive_absolute(HEROES_PATH.get_base_dir())

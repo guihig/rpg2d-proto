@@ -15,7 +15,7 @@
 [ext_resource type="Script" path="res://src/entities/enemies/states/dead.gd" id="15_dead"]
 [ext_resource type="Script" path="res://src/combat/patterns/pattern_emitter.gd" id="16_emitter"]
 [ext_resource type="Script" path="res://src/core/components/hitbox.gd" id="18_hitbox"]
-[ext_resource type="Script" path="res://src/entities/enemies/enemy_animator.gd" id="41_frames"]
+[ext_resource type="Script" path="res://src/entities/enemies/boss/boss_animator.gd" id="41_frames"]
 [ext_resource type="Script" path="res://src/world/lighting/flicker_light.gd" id="40_light"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_body"]
@@ -44,16 +44,16 @@ polygon = PackedVector2Array(-20, -2, 0, -4, 20, -2, 20, 2, 0, 4, -20, 2)
 
 [node name="Sprite" type="Sprite2D" parent="."]
 texture = ExtResource("2_sheet")
-hframes = 25
-vframes = 11
-frame = 225
+hframes = 37
+vframes = 33
+frame = 999
 
 [node name="Frames" type="Node" parent="." node_paths=PackedStringArray("sprite")]
 script = ExtResource("41_frames")
 sprite = NodePath("../Sprite")
 count = 6
 fps = 5.0
-row_offset = 225
+row_offset = 999
 
 [node name="Glow" type="PointLight2D" parent="."]
 position = Vector2(0, -6)

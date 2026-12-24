@@ -54,18 +54,21 @@ Soul** (colorful chibi heroes with bold class silhouettes).
   place of the roll. `EnemyAnimator` plays them from `Enemy.acted` and `Enemy.facing`.
   New enemy: its pieces, a rig, a name at the END of `EnemySheet.ROWS` and its `TOPS`, and
   a scene with `vframes` and `row_offset` set (every other scene's `vframes` grows too).
-- **Bosses** are drawn at native size in the atlas and shown at scale 1. `art_enemies.gd`
-  moves the rows of their two drawings into 25 frames (breathe, step or sway, wind up,
-  strike, cast) in `assets/sprites/bosses.png`. The hound and treant are drawn like enemies
-  (`enemies/companions.txt`) into `companions.png`. They have one view, mirrored for left, so
-  draw them facing RIGHT (or list them in `DRAWN_LEFT`).
+- **Bosses** are drawn at native size and shown at scale 1. Each is modeled once from simple
+  solids (balls, limbs, cones, boxes) in `tools/content/boss_models_<dungeon>.gd`, and
+  `BossCanvas` draws that model as palette pixels from the front, back and side, so the views
+  always agree. `BossPose` turns a frame into pose numbers (arms, feet, lean, jaw). In a model
+  (0,0,0) is the ground under it, x+ its own left, y+ up, z+ forward. Sheet layout: `BossSheet`
+  (96×96 cells, 37 frames, three rows per boss); check that a pose stays inside its cell.
+- The hound and treant are drawn like enemies (`enemies/companions.txt`) into `companions.png`.
   Never scale sprites by fractions; prefer drawing bigger over scaling.
 - **Items:** weapons stand upright, point up (the player's swing rotates the icon). Recolors
   (`from=` + `swap=`) give related items their own icon cheaply.
 
 ## Building the atlas
 ```
-godot --headless -s tools/build_art.gd      # writes the atlas, characters, enemies, bosses…
+godot --headless -s tools/build_art.gd      # writes the atlas, characters, enemies…
+godot --headless -s tools/build_bosses.gd   # writes bosses.png (about 10 s)
 godot --headless --import                   # then re-import
 ```
 Re-running overwrites both PNGs. Edit the sources, not the PNGs:
@@ -88,8 +91,8 @@ Re-running overwrites both PNGs. Edit the sources, not the PNGs:
   ```
   then `h*16` rows of `w*16` palette keys (`.` = transparent). `over` draws on top of the
   procedural tile in that slot. Leave a 1 px margin for outlined sprites.
-- The bosses' pixel maps were made with a small shape script (ellipses for bodies, lines for
-  legs); edit their rows directly now.
+- The boss drawings in `burrows.txt`, `hollow.txt` and `heart.txt` are the old ones and no
+  longer shown; change the models instead (see Bosses above).
 
 The tileset (`assets/tilesets/world_tiles.tres`, collisions: SOLID, PROPS) is built
 by `tools/build_test_room.gd`. After changing tiles, rebuild the maps that use them
@@ -227,8 +230,7 @@ rogue 3, summoner 4, druid 5, merchant 6, smith 7, elder 8, scout 9, bogwarden 1
 `ClassData.sheet_row`, NPCs with `Npc.sheet_row`.
 
 ## Still to do
-- Back views for the bosses and drawn attack poses (theirs are the same drawing, moved).
-  The hero's weapon is still a rotating item icon.
+- The hero's weapon is still a rotating item icon.
 - Particles.
 
 ## Juice checklist

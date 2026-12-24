@@ -306,7 +306,15 @@ weak spots, and ideas not yet done. Update it when you finish a feature (alongsi
       -17 in the Warden's fight, with peaks under 0 dB.
     - Esc now opens a pause page (volumes and keys); nothing used it in the world before.
 
-39. **Bows, arrows, wands; magic against things** (2026-12-24), user: "hunters, warriors, and rogues
+39. **Bosses redrawn** (2026-12-24, user: "you can rework the bosses as well"): all 11 have front,
+    back and side views and their own frames for walk, wind-up, slam, charge, shot, cast, roar
+    and hit. They are small solid models drawn as pixels (`docs/ART_PIPELINE.md`), because
+    hand-drawing 111 matching frames per boss would drift between views. `boss_fight.gd` only
+    emits more `acted` names (`rear`, `charge`, `release`, `roar`) and faces the target when it
+    winds up; damage and timing are unchanged. Weak spots: left is the side view mirrored, so
+    its light flips, and wide bosses look narrow from the side.
+
+40. **Bows, arrows, wands; magic against things** (2026-12-24), user: "hunters, warriors, and rogues
     should have a bow/crossbow", with arrows "you have to buy or craft", casters "a wand", and
     "rework the magic projectiles versus the physical one".
     - Chosen, not asked for: ranged weapons get their own slot (nobody gives up a sword or staff);
