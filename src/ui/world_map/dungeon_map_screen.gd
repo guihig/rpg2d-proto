@@ -164,7 +164,7 @@ func _draw_item(item: ItemData, usable: bool, y: float) -> void:
 		note = "not for your class"
 	elif gear != null and gear.set_id != &"":
 		note = "%s · %s set" % [note, GearSetData.get_set(gear.set_id).display_name]
-	BookArt.ink(_view, Vector2(RIGHT_X + 20, y + 15), note, Color(Paper.DIM, ink))
+	BookArt.ink(_view, Vector2(RIGHT_X + 20, y + 16), note, Color(Paper.DIM, ink))
 	if owns(item):
 		BookArt.ink(
 			_view, Vector2(RIGHT_X + PAGE_WIDTH, y + 8), "owned", Paper.GOOD, PixelText.Align.RIGHT

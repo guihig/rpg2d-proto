@@ -237,6 +237,10 @@ weak spots, and ideas not yet done. Update it when you finish a feature (alongsi
   default font, so world text (level tags, damage, names) uses it too. Later that day the last
   strays joined `PixelText`: quest marks were drawn at size 9, names had no outline, and
   damage numbers slid between pixels (`FloatingText` now moves in whole pixels).
+- **Our own fonts** (2026-12-24): user: "can you draw an original font?" Lantern and Lantern
+  Sign replaced the free Tiny5 and Jersey 10. Digits stay 5 px tall, one less than capitals,
+  because the HUD slots and cast bars were laid out for that. Small text runs about 6% wider
+  than before; the longest talent, item and quest texts were measured and still fit.
 30. **Bigger loot pool** (2026-12-24): user: "we need to make this loot pool bigger… 1 or 2
     legendary weapons and armors for each class". 42 pieces became 139: 38 weapons, 3
     shields and 56 armor pieces added. "Armor for each class" was read as class-themed: any

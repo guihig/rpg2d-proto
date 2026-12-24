@@ -1,0 +1,17 @@
+[remap]
+
+importer="font_data_bmfont"
+type="FontFile"
+uid="uid://cgl1r1x15h313"
+path="res://.godot/imported/lantern_sign.fnt-052dac045cfac4ca6e0ae65dfed3d065.fontdata"
+
+[deps]
+
+source_file="res://assets/fonts/lantern_sign.fnt"
+dest_files=["res://.godot/imported/lantern_sign.fnt-052dac045cfac4ca6e0ae65dfed3d065.fontdata"]
+
+[params]
+
+fallbacks=[]
+compress=true
+scaling_mode=2
