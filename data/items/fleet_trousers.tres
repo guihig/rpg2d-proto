@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_len1y"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_dljwh"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_x41fw"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_6e4j6"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rkwvh"]
+atlas = ExtResource("2_dljwh")
+region = Rect2(64, 784, 16, 16)
+
+[sub_resource type="Resource" id="Resource_0or1h"]
+script = ExtResource("3_x41fw")
+stat = &"move_speed"
+percent = 0.02
+
+[resource]
+script = ExtResource("4_6e4j6")
+slot = 7
+modifiers = Array[ExtResource("3_x41fw")]([SubResource("Resource_0or1h")])
+affix_pool = ExtResource("1_len1y")
+look = &"fleet_trousers"
+id = &"fleet_trousers"
+display_name = "Fleet Trousers"
+icon = SubResource("AtlasTexture_rkwvh")
+rarity = 1
+value = 20
+description = "Cut for running."

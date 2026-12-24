@@ -4,11 +4,12 @@ extends RefCounted
 ## BAKED), shop stock and forge recipes. Calls back into the builder for
 ## _item/_save/_icon.
 ##
-## Balance: armor is about looks for now. Only chest pieces give a stat (+1
-## defense, robes +1 magic), so starter outfits barely move combat balance.
-## Stronger armor (rarer, with affixes) can come with drops later. Any class
-## can wear any armor.
+## Balance: the common armor here is about looks. Only chest pieces give a stat
+## (+1 defense, robes +1 magic), so starter outfits barely move combat balance.
+## Stronger armor (uncommon to legendary) is in armor_loot.gd. Any class can
+## wear any armor.
 
+const ArmorLoot = preload("res://tools/content/armor_loot.gd")
 const ArtPuppets = preload("res://tools/content/art_puppets.gd")
 
 ## id -> [name, slot, [[stat, flat, percent?], ...], description]
@@ -60,32 +61,36 @@ func _init(builder: Object) -> void:
 
 
 ## Saves every armor item into `items` (data/items/<id>.tres).
-func build_items(items: Dictionary[StringName, ItemData]) -> void:
+func build_items(affixes: AffixPool, items: Dictionary[StringName, ItemData]) -> void:
 	for id: StringName in GearLooks.item_looks():
-		if not DEFS.has(id):
+		var def: Array = _def(id)
+		if def.is_empty():
 			push_error("Armor: look %s has no item definition" % id)
 			continue
-		var def: Array = DEFS[id]
-		var cell: Vector2i = GearLooks.icon_slot(id)
-		var item: EquipmentData = (
-			_builder
-			. call(
-				&"_item",
-				{
-					"id": id,
-					"name": def[0],
-					"icon": cell,
-					"rarity": ItemData.Rarity.COMMON,
-					"slot": EquipmentData.Slot[def[1]],
-					"type": &"",
-					"affixes": null,
-					"mods": def[2],
-					"text": def[3],
-				}
-			)
-		)
+		var values: Dictionary = {
+			"id": id,
+			"name": def[0],
+			"icon": GearLooks.icon_slot(id),
+			"rarity": ItemData.Rarity[def[2]],
+			"slot": EquipmentData.Slot[def[1]],
+			"type": &"",
+			"affixes": affixes if def[2] != "COMMON" else null,
+			"mods": def[3],
+			"text": def[4],
+		}
+		if def.size() > 5:
+			values["power"] = def.slice(5)
+		var item: EquipmentData = _builder.call(&"_item", values)
 		item.look = id
 		items[id] = _builder.call(&"_save", item, "res://data/items/%s.tres" % id)
+
+
+## [name, slot, rarity, modifiers, description, ...] of armor `id` ([] if none).
+func _def(id: StringName) -> Array:
+	if DEFS.has(id):
+		var def: Array = DEFS[id]
+		return [def[0], def[1], "COMMON", def[2], def[3]]
+	return ArmorLoot.DEFS.get(id, ArmorLoot.LEGENDARIES.get(id, []))
 
 
 ## The starter outfit of prebaked row `row_name` (see ArtPuppets.BAKED).

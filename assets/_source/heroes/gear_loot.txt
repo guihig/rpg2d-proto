@@ -1,0 +1,298 @@
+# The armor found as loot (GearLooksLoot), worn. Format: see body.txt. Two more
+# headers here: the view "all" draws one piece in every view, and
+#   @ <piece> <view|all> from=<piece>[:<view>] [swap=ab,cd]
+# copies another piece written earlier (in any of the files), swapping letters
+# a->b, c->d.
+
+# --- Head -------------------------------------------------------------
+
+@ head_gear.padded_cap all from=head_gear.merchant_cap swap=q0,R9,r7
+
+@ head_gear.kettle_helm all 4 3
+.....455554.....
+....45555w54....
+...3455555543...
+...3445555443...
+.33444444444433.
+3344444444444433
+
+@ head_gear.feathered_cap all from=head_gear.merchant_cap swap=qh,RG,rm
+
+@ circlet.feathered_cap front 15 2
+..qq
+.qR.
+qqR.
+qR..
+R...
+
+@ circlet.feathered_cap side 4 2
+qq...
+Rqq..
+.Rqq.
+..Rqq
+...RR
+
+@ circlet.feathered_cap back 5 2
+qq..
+.Rq.
+.Rqq
+..Rq
+...R
+
+@ head_gear.scholars_cap all 4 3
+..cccccccccccc..
+.BBBBBBBBBBBBBB.
+..bbbbbbbbbbbb..
+....BBBBBBBB.z..
+...BBBBBBBBBBz..
+...yYYYYYYYYYY..
+
+@ head_gear.knights_greathelm front 6 2
+....BccB....
+...5BccB5...
+..55Bccw55..
+.445555w555.
+444555ww5554
+yYYYYzzYYYYy
+444555555554
+444444444444
+344......443
+34........43
+34........43
+34........43
+344......443
+.3444..4443.
+
+@ head_gear.knights_greathelm side 4 2
+...BBBcccc....
+..BBBcccB.....
+.bBB4555554...
+.bB445555w555.
+.b444555ww5554
+..yYYYYYYzzYYz
+..444455555554
+..444444444444
+..33444444....
+..3344444.....
+..3344444.....
+..3344444.....
+..33444444..4.
+...3344444444.
+
+@ head_gear.knights_greathelm back from=head_gear.squire_helm swap=RB,qc,5w,45,34
+
+@ head_gear.mirage_hood all from=head_gear.woodland_hood swap=h0,G9,gT
+
+@ head_gear.moonsilk_hat all from=head_gear.pointed_hat swap=P5,vw,p4,yp,YP,zv
+
+@ head_gear.ashen_warhelm all from=head_gear.knights_greathelm swap=BR,cq,br,41,52,w3,3K,yr,YR,zY
+
+@ circlet.ashen_warhelm front 3 2
+3................3
+2................2
+22..............22
+.22............22.
+..222........222..
+
+@ circlet.ashen_warhelm side 16 2
+...3
+...2
+..22
+222.
+
+@ circlet.ashen_warhelm back from=circlet.ashen_warhelm:front
+
+@ head_gear.briar_crown all 5 4
+..n...n...n...
+..m..qq...m...
+.qq.qRRq.qq...
+.RRmmRRmmRRmG.
+GgmGgmmGgmGgG.
+.G..G...G..G..
+
+@ head_gear.sunforged_helm all from=head_gear.knights_greathelm swap=B5,cw,b4,4Y,5z,3y,y4,Y5,zw
+
+@ circlet.sunforged_helm front 2 2
+5w................w5
+5ww..............ww5
+.5ww............ww5.
+..5ww..........ww5..
+...55..........55...
+
+@ circlet.sunforged_helm side 1 3
+5w.....
+55ww...
+.55www.
+..555ww
+....555
+
+@ circlet.sunforged_helm back from=circlet.sunforged_helm:front
+
+@ head_gear.starbrim_hat front 4 2
+........zw......
+......BBzz......
+.....bBBBB......
+....bBzBBBB.....
+....yYYzzYYy....
+..bBBBzBBBBzBB..
+bBBzBBBBBBBBBBBb
+.bbbbBBBBBBbbbb.
+
+@ head_gear.starbrim_hat side 3 2
+zw...............
+zzBBBB...........
+.bBBBBzBBB.......
+....bBBBBBzBB....
+....yYYYYzzYy....
+..bBBzBBBBBBzBB..
+bBBBBBBBzBBBBBBBB
+.bbbbbBBBBBbbbbb.
+
+@ head_gear.starbrim_hat back from=head_gear.pointed_hat swap=Pb,vB,pb
+
+# The dark covers the face: two lights look out.
+@ head_gear.nameless_cowl front 5 3
+......33......
+....223333....
+...22333332...
+..2223333322..
+.222223333222.
+.PvvvvvvvvvvP.
+.22KKKKKKKK22.
+.22KKKKKKKK22.
+.22KKKKKKKK22.
+.22KuuKKuuK22.
+.22KKKKKKKK22.
+.221KKKKKK122.
+..1221111221..
+
+@ head_gear.nameless_cowl side 3 3
+.......333.....
+.....2333332...
+....223333332..
+..22222333322..
+.22222223333222
+1PPPPPPPvvvvvv.
+.2222222KKKKKK.
+...22222KKKKKK.
+...22222KKKKKK.
+...22222KKKuuK.
+....2222KKKKK..
+....12222111...
+.....11122.....
+
+@ head_gear.nameless_cowl back from=head_gear.shadow_hood swap=1p
+
+@ head_gear.lanternhorn_circlet all from=head_gear.spirit_circlet swap=ty,TY
+
+@ circlet.lanternhorn_circlet all from=circlet.spirit_circlet swap=TY
+
+@ head_gear.eldertide_crown all from=head_gear.antler_crown swap=jw,l5,m4,hH,Gh,gG
+
+# --- Shoulders --------------------------------------------------------
+
+@ shoulders.canvas_spaulders all from=shoulders.iron_pauldrons swap=38,49,50
+
+@ mantle.fur_collar all from=mantle.moss_mantle swap=hl,Gm,gn
+
+@ shoulders.studded_spaulders all from=shoulders.iron_pauldrons swap=3n,4m,5Y
+
+@ mantle.scribes_mantle all from=mantle.moss_mantle swap=hc,GB,gb
+
+@ mantle.bear_mantle all from=mantle.moss_mantle swap=h8,G7,g6
+
+@ mantle.runed_mantle all from=mantle.moss_mantle swap=h2,G1,gT
+
+@ shoulders.emberhorn_pauldrons front 4 14
+q..............q
+.Y2..........2Y.
+.2211......1122.
+.11R........R11.
+
+@ shoulders.emberhorn_pauldrons side 8 14
+q....
+.Y2..
+22112
+11R1.
+
+@ shoulders.emberhorn_pauldrons back from=shoulders.emberhorn_pauldrons:front
+
+@ mantle.wispfeather_mantle all from=mantle.moss_mantle swap=hw,G5,gT
+
+# --- Chest ------------------------------------------------------------
+
+@ torso.chain_hauberk all from=torso.squire_mail swap=43,54,32,R4,q5,Ym,yn,zY
+
+@ torso.hunters_vest all from=torso.leather_jerkin swap=jG,0h,lg,nm
+
+@ torso.adept_robe all from=torso.apprentice_robe swap=cv,BP,wz,5Y
+
+@ torso.steel_cuirass all from=torso.squire_mail swap=45,5w,34,R3,q4,YB,yb,zc
+
+@ torso.shadestitched_leathers all from=torso.shadow_leathers swap=1K,21,32,PT,vu,zw
+
+@ torso.moonsilk_robe all from=torso.apprentice_robe swap=cw,B5,wv,5P,YP,yp,zv
+
+@ torso.obsidian_plate all from=torso.squire_mail swap=41,52,3K,YR,yr,zY
+
+@ torso.voidsilk_robe all from=torso.apprentice_robe swap=cP,Bp,5v,Yv,yP,zw
+
+@ torso.wyrmhide_jerkin all from=torso.leather_jerkin swap=jq,0z,lR,n1
+
+@ torso.sunforged_plate all from=torso.squire_mail swap=4Y,5z,3y,R5,qw,YB,yb,zc
+
+@ torso.galewoven_jerkin all from=torso.leather_jerkin swap=ju,0w,lT,nY,Yw
+
+@ torso.quiet_stars_robe front 7 15
+..BBBBBB..
+.bBzBBBBb.
+.bBBBBzBb.
+.bbBzBBBb.
+bbBBBBBBbb
+yYYzYYzYYy
+
+@ torso.quiet_stars_robe side 8 15
+..BBBB..
+.bBBzB..
+.bBBBBB.
+bbBzBBB.
+bbBBBBzB
+yYYYzYYz
+
+@ torso.quiet_stars_robe back from=torso.quiet_stars_robe:front
+
+@ torso.nightweave_leathers all from=torso.shadow_leathers swap=1K,2p,3P,PT,vu,zw
+
+@ torso.many_voices_vestment all from=torso.spirit_robe swap=TY,uz
+
+@ torso.heartgrove_robe all from=torso.spirit_robe swap=wh,5G,TY,uz
+
+# --- Cloaks -----------------------------------------------------------
+
+@ cloak.grey_cloak all from=cloak.green_cloak swap=G3,g2,h4
+
+@ mantle.grey_cloak all from=mantle.green_cloak swap=h4,ql,Rm
+
+@ cloak.rust_cloak all from=cloak.green_cloak swap=G7,g6,h8
+
+@ mantle.rust_cloak all from=mantle.green_cloak swap=h8,qz,RY
+
+@ cloak.tidecloth_cloak all from=cloak.green_cloak swap=GB,gb,hc
+
+@ mantle.tidecloth_cloak all from=mantle.green_cloak swap=hc,qw,R5
+
+@ cloak.emberlined_cloak all from=cloak.green_cloak swap=GR,gr,hq
+
+@ mantle.emberlined_cloak all from=mantle.green_cloak swap=hq,qY,Ry
+
+@ cloak.mist_cloak all from=cloak.green_cloak swap=G5,g4,hw
+
+@ mantle.mist_cloak all from=mantle.green_cloak swap=hw,qu,RT
+
+@ cloak.cinder_cloak all from=cloak.green_cloak swap=G1,gq,h2
+
+@ mantle.cinder_cloak all from=mantle.green_cloak swap=h2,qz,RY
+
+@ cloak.galewing_cloak all from=cloak.green_cloak swap=GT,gw,hu
+
+@ mantle.galewing_cloak all from=mantle.green_cloak swap=hu,qz,RY

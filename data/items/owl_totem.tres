@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_2rqkk"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_i146o"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_lpnpb"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_ueni0"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l4s0e"]
+atlas = ExtResource("2_i146o")
+region = Rect2(32, 832, 16, 16)
+
+[sub_resource type="Resource" id="Resource_d3wwb"]
+script = ExtResource("3_lpnpb")
+stat = &"magic"
+flat = 3.0
+
+[sub_resource type="Resource" id="Resource_yhkmg"]
+script = ExtResource("3_lpnpb")
+stat = &"crit_chance"
+flat = 0.02
+
+[resource]
+script = ExtResource("4_ueni0")
+weapon_type = &"totem"
+modifiers = Array[ExtResource("3_lpnpb")]([SubResource("Resource_d3wwb"), SubResource("Resource_yhkmg")])
+affix_pool = ExtResource("1_2rqkk")
+id = &"owl_totem"
+display_name = "Owl Totem"
+icon = SubResource("AtlasTexture_l4s0e")
+rarity = 1
+value = 20
+description = "It blinks when you don't look."

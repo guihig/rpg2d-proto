@@ -1,0 +1,42 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_5fixv"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_kgqve"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_wcoch"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_wpq6a"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rjvmj"]
+atlas = ExtResource("2_kgqve")
+region = Rect2(96, 816, 16, 16)
+
+[sub_resource type="Resource" id="Resource_jshjt"]
+script = ExtResource("3_wcoch")
+stat = &"attack"
+flat = 8.0
+
+[sub_resource type="Resource" id="Resource_nlvlg"]
+script = ExtResource("3_wcoch")
+stat = &"crit_chance"
+flat = 0.08
+
+[sub_resource type="Resource" id="Resource_7atl7"]
+script = ExtResource("3_wcoch")
+stat = &"move_speed"
+percent = 0.03
+
+[resource]
+script = ExtResource("4_wpq6a")
+weapon_type = &"spear"
+modifiers = Array[ExtResource("3_wcoch")]([SubResource("Resource_jshjt"), SubResource("Resource_nlvlg"), SubResource("Resource_7atl7")])
+affix_pool = ExtResource("1_5fixv")
+made_for = &"ranger"
+specials = Dictionary[StringName, float]({
+&"extra_shots": 1.0
+})
+power_text = "Basic attacks throw one more shot."
+id = &"skysplinter"
+display_name = "Skysplinter"
+icon = SubResource("AtlasTexture_rjvmj")
+rarity = 4
+value = 400
+description = "The sky has a chip missing. This is it."

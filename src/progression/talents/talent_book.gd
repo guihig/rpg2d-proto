@@ -18,6 +18,8 @@ var skill_points: int = 0
 var taken: Dictionary[int, bool] = {}
 
 var _values: Dictionary[StringName, float] = {}
+## Powers of the gear worn (EquipmentData.specials, summed).
+var _gear: Dictionary[StringName, float] = {}
 var _tuned: Dictionary[StringName, SkillData] = {}
 
 
@@ -95,7 +97,13 @@ func reset() -> void:
 	_refresh()
 
 
-## Sum of `special` over the taken talents.
+## Sets the powers of the gear worn; they add up with the talents' specials.
+func set_gear_specials(specials: Dictionary[StringName, float]) -> void:
+	_gear = specials
+	_recount()
+
+
+## Sum of `special` over the taken talents and the gear worn.
 func value(special: StringName) -> float:
 	return _values.get(special, 0.0)
 
@@ -160,9 +168,13 @@ func _restart() -> void:
 
 
 func _refresh() -> void:
+	_recount()
+	changed.emit()
+
+
+func _recount() -> void:
 	_tuned.clear()
-	_values.clear()
+	_values = _gear.duplicate()
 	for talent: TalentData in taken_talents():
 		for special: StringName in talent.specials:
 			_values[special] = value(special) + talent.specials[special]
-	changed.emit()

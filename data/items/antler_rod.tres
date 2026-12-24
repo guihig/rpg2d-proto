@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_hry77"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_d4twg"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_ve82v"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_g5drh"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_v7mu6"]
+atlas = ExtResource("2_d4twg")
+region = Rect2(240, 816, 16, 16)
+
+[sub_resource type="Resource" id="Resource_igfxy"]
+script = ExtResource("3_ve82v")
+stat = &"magic"
+flat = 3.0
+
+[sub_resource type="Resource" id="Resource_ynk6s"]
+script = ExtResource("3_ve82v")
+stat = &"max_mp"
+flat = 3.0
+
+[resource]
+script = ExtResource("4_g5drh")
+weapon_type = &"rod"
+modifiers = Array[ExtResource("3_ve82v")]([SubResource("Resource_igfxy"), SubResource("Resource_ynk6s")])
+affix_pool = ExtResource("1_hry77")
+id = &"antler_rod"
+display_name = "Antler Rod"
+icon = SubResource("AtlasTexture_v7mu6")
+rarity = 1
+value = 20
+description = "Spirits perch on it."

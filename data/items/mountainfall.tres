@@ -1,0 +1,42 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_ljbga"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_e50mt"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_ddivl"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_8oi48"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8wk12"]
+atlas = ExtResource("2_e50mt")
+region = Rect2(176, 800, 16, 16)
+
+[sub_resource type="Resource" id="Resource_87t8w"]
+script = ExtResource("3_ddivl")
+stat = &"attack"
+flat = 10.0
+
+[sub_resource type="Resource" id="Resource_ccgem"]
+script = ExtResource("3_ddivl")
+stat = &"crit_multiplier"
+flat = 0.4
+
+[sub_resource type="Resource" id="Resource_s1amt"]
+script = ExtResource("3_ddivl")
+stat = &"move_speed"
+percent = -0.05
+
+[resource]
+script = ExtResource("4_8oi48")
+weapon_type = &"hammer"
+modifiers = Array[ExtResource("3_ddivl")]([SubResource("Resource_87t8w"), SubResource("Resource_ccgem"), SubResource("Resource_s1amt")])
+affix_pool = ExtResource("1_ljbga")
+made_for = &"warrior"
+specials = Dictionary[StringName, float]({
+&"spin_double": 1.0
+})
+power_text = "Your charged spin strikes twice."
+id = &"mountainfall"
+display_name = "Mountainfall"
+icon = SubResource("AtlasTexture_8wk12")
+rarity = 4
+value = 400
+description = "A piece of the Ridge that wanted to travel."

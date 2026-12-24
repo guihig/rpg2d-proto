@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_rhal7"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_m4cv3"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_x2qjk"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_ba8w8"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ahboo"]
+atlas = ExtResource("2_m4cv3")
+region = Rect2(80, 816, 16, 16)
+
+[sub_resource type="Resource" id="Resource_eh3lh"]
+script = ExtResource("3_x2qjk")
+stat = &"attack"
+flat = 6.0
+
+[sub_resource type="Resource" id="Resource_vmgxx"]
+script = ExtResource("3_x2qjk")
+stat = &"crit_chance"
+flat = 0.08
+
+[resource]
+script = ExtResource("4_ba8w8")
+weapon_type = &"spear"
+modifiers = Array[ExtResource("3_x2qjk")]([SubResource("Resource_eh3lh"), SubResource("Resource_vmgxx")])
+affix_pool = ExtResource("1_rhal7")
+id = &"cinderlance"
+display_name = "Cinderlance"
+icon = SubResource("AtlasTexture_ahboo")
+rarity = 3
+value = 150
+description = "Thrown once, it lit the whole Ridge."

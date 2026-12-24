@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_r3cop"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_adagd"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_6u7ks"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_x3d3n"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_owi6j"]
+atlas = ExtResource("2_adagd")
+region = Rect2(240, 768, 16, 16)
+
+[sub_resource type="Resource" id="Resource_b1ki7"]
+script = ExtResource("3_6u7ks")
+stat = &"move_speed"
+percent = 0.04
+
+[resource]
+script = ExtResource("4_x3d3n")
+slot = 6
+modifiers = Array[ExtResource("3_6u7ks")]([SubResource("Resource_b1ki7")])
+affix_pool = ExtResource("1_r3cop")
+look = &"mist_cloak"
+id = &"mist_cloak"
+display_name = "Mist Cloak"
+icon = SubResource("AtlasTexture_owi6j")
+rarity = 2
+value = 60
+description = "Mirefen fog, folded twice."

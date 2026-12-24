@@ -1,0 +1,42 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_83eb0"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_xivts"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_o8n8t"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_6kc3f"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_udbos"]
+atlas = ExtResource("2_xivts")
+region = Rect2(224, 816, 16, 16)
+
+[sub_resource type="Resource" id="Resource_15abe"]
+script = ExtResource("3_o8n8t")
+stat = &"magic"
+flat = 10.0
+
+[sub_resource type="Resource" id="Resource_w3x8b"]
+script = ExtResource("3_o8n8t")
+stat = &"max_mp"
+flat = 8.0
+
+[sub_resource type="Resource" id="Resource_11u0t"]
+script = ExtResource("3_o8n8t")
+stat = &"crit_chance"
+flat = 0.05
+
+[resource]
+script = ExtResource("4_6kc3f")
+weapon_type = &"staff"
+modifiers = Array[ExtResource("3_o8n8t")]([SubResource("Resource_15abe"), SubResource("Resource_w3x8b"), SubResource("Resource_11u0t")])
+affix_pool = ExtResource("1_83eb0")
+made_for = &"mage"
+specials = Dictionary[StringName, float]({
+&"skill_cooldown": -0.15
+})
+power_text = "Skills are ready 15% sooner."
+id = &"skyglass_staff"
+display_name = "Skyglass Staff"
+icon = SubResource("AtlasTexture_udbos")
+rarity = 4
+value = 400
+description = "Look through it and it is always noon."

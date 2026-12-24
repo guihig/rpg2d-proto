@@ -28,6 +28,8 @@ static func lines(stack: ItemStack, class_data: ClassData = null) -> Array[Array
 			result.append([mod.describe(), Paper.INK])
 		for affix: AffixRoll in stack.affixes:
 			result.append([affix.describe(), Paper.BLUE])
+		if equipment.power_text != "":
+			result.append([equipment.power_text, Paper.GOLD])
 		if class_data != null and not class_data.can_use(item):
 			result.append(["%s can't use this" % class_data.display_name, Paper.BAD])
 	if item.heal_amount > 0:
@@ -50,6 +52,9 @@ static func compare(stack: ItemStack, character: Character) -> Array[Array]:
 	result.append(["Instead of %s:" % worn.display_name(), Paper.DIM])
 	for change: Array in changes(stack, worn):
 		result.append([change[0], Paper.GOOD if change[1] > 0.0 else Paper.BAD])
+	var lost: String = (worn.item as EquipmentData).power_text
+	if lost != "":
+		result.append(["No more: %s" % lost, Paper.BAD])
 	if result.size() == 1:
 		result.append(["The same stats", Paper.DIM])
 	return result

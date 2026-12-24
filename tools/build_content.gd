@@ -11,6 +11,7 @@ const ClassContent = preload("res://tools/content/class_content.gd")
 const SkillContent = preload("res://tools/content/skill_content.gd")
 const CraftContent = preload("res://tools/content/craft_content.gd")
 const AlchemyContent = preload("res://tools/content/alchemy_content.gd")
+const WeaponContent = preload("res://tools/content/weapon_content.gd")
 const ArmorContent = preload("res://tools/content/armor_content.gd")
 const WorldContent = preload("res://tools/content/world_content.gd")
 const SHEET: String = "res://assets/tilesets/world_atlas.png"
@@ -21,6 +22,7 @@ var _extra: TalentContent
 var _more_classes: ClassContent
 var _skills: SkillContent
 var _crafting: CraftContent
+var _weapons: WeaponContent
 var _armor: ArmorContent
 
 
@@ -30,16 +32,18 @@ func _init() -> void:
 	_skills = SkillContent.new(self)
 	_more_classes = ClassContent.new(self)
 	_crafting = CraftContent.new(self)
+	_weapons = WeaponContent.new(self)
 	_armor = ArmorContent.new(self)
 	var affixes: AffixPool = _build_affixes()
 	_build_items(affixes)
 	_more_classes.build_items(affixes, _items)
+	_weapons.build_items(affixes, _items)
 	_more_classes.build_bags(_items)
 	_items[&"wisp_echo"] = _extra.build_echoes()
 	_crafting.build_materials(_items)
 	var alchemy: AlchemyContent = AlchemyContent.new(self)
 	alchemy.build_items(_items)
-	_armor.build_items(_items)
+	_armor.build_items(_build_armor_affixes(), _items)
 	_build_classes()
 	_save(WheelLayout.new().build(_extra), TalentWheel.PATH)
 	_build_loot_tables()
@@ -143,6 +147,20 @@ func _build_affixes() -> AffixPool:
 	return _save(pool, "res://data/affixes/basic_pool.tres")
 
 
+## Six pieces of armor add up, so these are smaller, and mostly about lasting.
+func _build_armor_affixes() -> AffixPool:
+	var pool: AffixPool = AffixPool.new()
+	pool.affixes = [
+		_affix(&"sturdy", "Sturdy", true, &"defense", Vector2(1, 2)),
+		_affix(&"flowing", "Flowing", true, &"max_mp", Vector2(2, 5)),
+		_affix(&"keen", "Keen", true, &"crit_chance", Vector2(0.01, 0.03), false, 6),
+		_affix(&"vigor", "of Vigor", false, &"max_hp", Vector2(2, 5)),
+		_affix(&"swiftness", "of Swiftness", false, &"move_speed", Vector2(0.01, 0.03), true, 6),
+		_affix(&"ruin", "of Ruin", false, &"crit_multiplier", Vector2(0.04, 0.1), false, 4),
+	]
+	return _save(pool, "res://data/affixes/armor_pool.tres")
+
+
 # --- Items ----------------------------------------------------------------
 
 
@@ -167,6 +185,10 @@ func _item(def: Dictionary) -> ItemData:
 		for m: Array in def.mods:
 			mods.append(StatModifier.create(m[0], m[1], m[2] if m.size() > 2 else 0.0))
 		gear.modifiers = mods
+		if def.has("power"):
+			gear.made_for = def.power[0]
+			gear.specials.assign(def.power[1])
+			gear.power_text = def.power[2]
 	return item
 
 
@@ -497,13 +519,9 @@ func _build_loot_tables() -> void:
 	]
 	potions = _save(potions, "res://data/loot_tables/potions.tres")
 
-	# Gear weighted by rarity: common 10, uncommon 5, rare 2, epic 1.
-	var gear: LootTable = LootTable.new()
-	var weights: Array[int] = [10, 5, 2, 1, 1]
-	for item: ItemData in _items.values():
-		if item is EquipmentData and not item is EchoData:
-			gear.entries.append(_entry(item.id, weights[item.rarity]))
-	gear = _save(gear, "res://data/loot_tables/gear.tres")
+	_weapons.build_gear_tables(_items)
+	var gear: LootTable = load("res://data/loot_tables/gear.tres")
+	var gear_fine: LootTable = load("res://data/loot_tables/gear_fine.tres")
 
 	# Bags: rare finds, mostly small ones.
 	var bags: LootTable = LootTable.new()
@@ -534,7 +552,7 @@ func _build_loot_tables() -> void:
 	shade.nothing_weight = 12
 	shade.entries = [
 		_sub(potions, 2),
-		_sub(gear, 2),
+		_sub(gear_fine, 2),
 		_entry(&"spirit_shard", 2),
 		_entry(&"shade_essence", 3, 1, 2),
 		_sub(bags, 1),
@@ -691,12 +709,16 @@ func _build_enemies() -> void:
 
 func _build_boss() -> void:
 	var gear: LootTable = LootTable.new()
-	for item: ItemData in _items.values():
-		if item is EquipmentData and item.rarity >= ItemData.Rarity.UNCOMMON:
-			# Echoes included: the Warden is the one random source of them.
-			gear.entries.append(_entry(item.id, [0, 2, 5, 3, 1][item.rarity]))
-	gear.entries.append(_entry(&"delvers_pack", 4))
-	gear.entries.append(_entry(&"hollowsilk_bag", 3))
+	gear.entries = [
+		_sub(load("res://data/loot_tables/gear_uncommon.tres"), 20),
+		_sub(load("res://data/loot_tables/gear_rare.tres"), 40),
+		_sub(load("res://data/loot_tables/gear_epic.tres"), 23),
+		_sub(load("res://data/loot_tables/gear_legendary.tres"), 8),
+		# The Warden is the one random source of Echoes.
+		_entry(&"wisp_echo", 2),
+		_entry(&"delvers_pack", 4),
+		_entry(&"hollowsilk_bag", 3),
+	]
 	var loot: LootTable = LootTable.new()
 	loot.rolls = 2
 	loot.entries = [_sub(gear, 1)]
@@ -808,7 +830,9 @@ func _build_shops() -> void:
 			&"war_pike",
 			&"crystal_staff",
 		]
+		+ WeaponContent.SHOP
 		+ ArmorContent.SHOP
+		+ ArmorContent.ArmorLoot.SHOP
 	):
 		merchant.stock.append(_items[item_id])
 	_save(merchant, "res://data/shops/haven_merchant.tres")

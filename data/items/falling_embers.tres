@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_3ghe2"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_77i3w"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_mjsph"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_sgydw"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dsjy4"]
+atlas = ExtResource("2_77i3w")
+region = Rect2(144, 816, 16, 16)
+
+[sub_resource type="Resource" id="Resource_jo3pp"]
+script = ExtResource("3_mjsph")
+stat = &"magic"
+flat = 7.0
+
+[sub_resource type="Resource" id="Resource_5vcab"]
+script = ExtResource("3_mjsph")
+stat = &"max_mp"
+flat = 8.0
+
+[resource]
+script = ExtResource("4_sgydw")
+weapon_type = &"wand"
+modifiers = Array[ExtResource("3_mjsph")]([SubResource("Resource_jo3pp"), SubResource("Resource_5vcab")])
+affix_pool = ExtResource("1_3ghe2")
+id = &"falling_embers"
+display_name = "Wand of Falling Embers"
+icon = SubResource("AtlasTexture_dsjy4")
+rarity = 3
+value = 150
+description = "Wave gently."

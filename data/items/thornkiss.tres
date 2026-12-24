@@ -1,0 +1,42 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_pkel7"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_d4xu4"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_ca6s4"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_a7hnc"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_clgb1"]
+atlas = ExtResource("2_d4xu4")
+region = Rect2(16, 816, 16, 16)
+
+[sub_resource type="Resource" id="Resource_lie77"]
+script = ExtResource("3_ca6s4")
+stat = &"attack"
+flat = 8.0
+
+[sub_resource type="Resource" id="Resource_kbu50"]
+script = ExtResource("3_ca6s4")
+stat = &"crit_chance"
+flat = 0.08
+
+[sub_resource type="Resource" id="Resource_xkha5"]
+script = ExtResource("3_ca6s4")
+stat = &"max_hp"
+flat = 6.0
+
+[resource]
+script = ExtResource("4_a7hnc")
+weapon_type = &"dagger"
+modifiers = Array[ExtResource("3_ca6s4")]([SubResource("Resource_lie77"), SubResource("Resource_kbu50"), SubResource("Resource_xkha5")])
+affix_pool = ExtResource("1_pkel7")
+made_for = &"rogue"
+specials = Dictionary[StringName, float]({
+&"heal_on_kill": 0.04
+})
+power_text = "Kills heal 4% of your health."
+id = &"thornkiss"
+display_name = "Thornkiss"
+icon = SubResource("AtlasTexture_clgb1")
+rarity = 4
+value = 400
+description = "It drinks, and it shares."

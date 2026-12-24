@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_1f4t1"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_r6mtk"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_cybeb"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_381td"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_iv5wr"]
+atlas = ExtResource("2_r6mtk")
+region = Rect2(128, 736, 16, 16)
+
+[sub_resource type="Resource" id="Resource_ti0em"]
+script = ExtResource("3_cybeb")
+stat = &"crit_chance"
+flat = 0.02
+
+[resource]
+script = ExtResource("4_381td")
+slot = 3
+modifiers = Array[ExtResource("3_cybeb")]([SubResource("Resource_ti0em")])
+affix_pool = ExtResource("1_1f4t1")
+look = &"feathered_cap"
+id = &"feathered_cap"
+display_name = "Feathered Cap"
+icon = SubResource("AtlasTexture_iv5wr")
+rarity = 1
+value = 20
+description = "The bird was glad to help."

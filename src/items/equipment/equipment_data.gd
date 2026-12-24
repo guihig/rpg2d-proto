@@ -22,8 +22,10 @@ const SLOT_NAMES: Dictionary[Slot, String] = {
 const ARMOR_SLOTS: Array[Slot] = [
 	Slot.HEAD, Slot.SHOULDERS, Slot.CHEST, Slot.CLOAK, Slot.LEGS, Slot.FEET
 ]
-## Affixes rolled per rarity (index = Rarity).
+## Affixes rolled per rarity (index = Rarity). Armor rolls fewer: there are six
+## pieces of it.
 const AFFIXES_PER_RARITY: Array[int] = [0, 1, 2, 3, 3]
+const ARMOR_AFFIXES_PER_RARITY: Array[int] = [0, 1, 1, 2, 2]
 
 @export var slot: Slot = Slot.WEAPON
 ## &"sword", &"axe", &"hammer", &"dagger", &"spear", &"wand", &"staff", &"shield"…
@@ -33,6 +35,12 @@ const AFFIXES_PER_RARITY: Array[int] = [0, 1, 2, 3, 3]
 @export var affix_pool: AffixPool
 ## Armor only: the GearLooks id drawn on the character when worn.
 @export var look: StringName = &""
+## Legendaries: the class it is themed for (drops lean toward that class; who can
+## equip it doesn't change) and its power. `specials` are the named effects
+## talents use too (see TalentData); `power_text` says what they do.
+@export var made_for: StringName = &""
+@export var specials: Dictionary[StringName, float] = {}
+@export var power_text: String = ""
 
 
 func is_armor() -> bool:
@@ -46,4 +54,4 @@ func get_type_label() -> String:
 
 
 func affix_count() -> int:
-	return AFFIXES_PER_RARITY[rarity]
+	return ARMOR_AFFIXES_PER_RARITY[rarity] if is_armor() else AFFIXES_PER_RARITY[rarity]

@@ -6,7 +6,7 @@
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_tgqet"]
 atlas = ExtResource("1_4b178")
-region = Rect2(32, 336, 16, 16)
+region = Rect2(32, 736, 16, 16)
 
 [resource]
 script = ExtResource("3_hew86")

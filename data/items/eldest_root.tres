@@ -1,0 +1,43 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_kqdh2"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_p0k7m"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_lcbmo"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_elgh3"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gywcv"]
+atlas = ExtResource("2_p0k7m")
+region = Rect2(80, 832, 16, 16)
+
+[sub_resource type="Resource" id="Resource_timn8"]
+script = ExtResource("3_lcbmo")
+stat = &"magic"
+flat = 8.0
+
+[sub_resource type="Resource" id="Resource_gkfk8"]
+script = ExtResource("3_lcbmo")
+stat = &"defense"
+flat = 4.0
+
+[sub_resource type="Resource" id="Resource_fumlj"]
+script = ExtResource("3_lcbmo")
+stat = &"max_hp"
+flat = 12.0
+
+[resource]
+script = ExtResource("4_elgh3")
+weapon_type = &"totem"
+modifiers = Array[ExtResource("3_lcbmo")]([SubResource("Resource_timn8"), SubResource("Resource_gkfk8"), SubResource("Resource_fumlj")])
+affix_pool = ExtResource("1_kqdh2")
+made_for = &"druid"
+specials = Dictionary[StringName, float]({
+&"bloom_heal": 0.5,
+&"mana_regen": 0.25
+})
+power_text = "Bloom heals 50% more and mana comes back 25% faster."
+id = &"eldest_root"
+display_name = "Eldest Root"
+icon = SubResource("AtlasTexture_gywcv")
+rarity = 4
+value = 400
+description = "Every tree in the wood is its grandchild."

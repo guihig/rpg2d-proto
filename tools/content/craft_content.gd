@@ -62,7 +62,9 @@ func build_recipes(items: Dictionary[StringName, ItemData]) -> void:
 		[&"heartwood_totem", 3, 40, 90, {&"iron_ore": 3, &"spider_silk": 3, &"shade_essence": 4}],
 		[&"delvers_pack", 4, 60, 120, {&"spider_silk": 16, &"shade_essence": 4, &"iron_ore": 4}],
 	]
+	defs.append_array(preload("res://tools/content/weapon_content.gd").RECIPES)
 	defs.append_array(preload("res://tools/content/armor_content.gd").RECIPES)
+	defs.append_array(preload("res://tools/content/armor_loot.gd").RECIPES)
 	var book: RecipeBook = RecipeBook.new()
 	book.id = &"haven_forge"
 	book.display_name = "Tovin's Forge"

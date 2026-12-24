@@ -93,8 +93,29 @@ func _draw() -> void:
 		return
 	var glow: Color = stack.item.get_rarity_color()
 	var pulse: float = 0.25 + 0.15 * sin(_time * 5.0)
+	if stack.item.rarity >= ItemData.Rarity.EPIC and stack.item is EquipmentData:
+		_draw_beam(glow, pulse)
 	draw_circle(Vector2(0, 6), 6.0, Color(glow, pulse))
 	draw_circle(Vector2(0, 6), 3.0, Color(glow, pulse + 0.2))
+
+
+## Epic and legendary gear stands in a column of light, seen from afar.
+func _draw_beam(glow: Color, pulse: float) -> void:
+	var tall: float = 44.0 if stack.item.rarity == ItemData.Rarity.LEGENDARY else 26.0
+	for half: float in [4.0, 2.0]:
+		var clear: Color = Color(glow, 0.0)
+		var bright: Color = Color(glow, pulse)
+		draw_polygon(
+			PackedVector2Array(
+				[
+					Vector2(-half, 6),
+					Vector2(half, 6),
+					Vector2(half, 6 - tall),
+					Vector2(-half, 6 - tall)
+				]
+			),
+			PackedColorArray([bright, bright, clear, clear])
+		)
 
 
 func _draw_coins() -> void:

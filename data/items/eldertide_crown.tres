@@ -1,0 +1,43 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_qpmao"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_atuba"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_03qgt"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_jdbnx"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vmpdv"]
+atlas = ExtResource("2_atuba")
+region = Rect2(48, 752, 16, 16)
+
+[sub_resource type="Resource" id="Resource_q4b5f"]
+script = ExtResource("3_03qgt")
+stat = &"magic"
+flat = 3.0
+
+[sub_resource type="Resource" id="Resource_1paxb"]
+script = ExtResource("3_03qgt")
+stat = &"defense"
+flat = 3.0
+
+[sub_resource type="Resource" id="Resource_0om8o"]
+script = ExtResource("3_03qgt")
+stat = &"max_hp"
+flat = 6.0
+
+[resource]
+script = ExtResource("4_jdbnx")
+slot = 3
+modifiers = Array[ExtResource("3_03qgt")]([SubResource("Resource_q4b5f"), SubResource("Resource_1paxb"), SubResource("Resource_0om8o")])
+affix_pool = ExtResource("1_qpmao")
+look = &"eldertide_crown"
+made_for = &"druid"
+specials = Dictionary[StringName, float]({
+&"heal_on_kill": 0.02
+})
+power_text = "Kills heal 2% of your health."
+id = &"eldertide_crown"
+display_name = "Eldertide Crown"
+icon = SubResource("AtlasTexture_vmpdv")
+rarity = 4
+value = 400
+description = "The forest bows first."

@@ -93,6 +93,7 @@ static func create(p_class: ClassData, body: Appearance = null) -> Character:
 			character.equipment[equipment_item.slot] = stack
 		else:
 			character.inventory.add_stack(stack)
+	character._sync_gear_powers()
 	return character
 
 
@@ -286,6 +287,7 @@ func equip_from_inventory(index: int) -> bool:
 	var slot: EquipmentData.Slot = (stack.item as EquipmentData).slot
 	inventory.slots[index] = equipment.get(slot)  # swap (may be null)
 	equipment[slot] = stack
+	_sync_gear_powers()
 	inventory.changed.emit()
 	stats_changed.emit()
 	return true
@@ -298,8 +300,19 @@ func unequip(slot: EquipmentData.Slot) -> bool:
 		return false
 	inventory.add_stack(stack)
 	equipment.erase(slot)
+	_sync_gear_powers()
 	stats_changed.emit()
 	return true
+
+
+## Legendary powers work like talents: TalentBook.value adds them up.
+func _sync_gear_powers() -> void:
+	var specials: Dictionary[StringName, float] = {}
+	for stack: ItemStack in equipment.values():
+		var worn: Dictionary[StringName, float] = (stack.item as EquipmentData).specials
+		for special: StringName in worn:
+			specials[special] = specials.get(special, 0.0) + worn[special]
+	talents.set_gear_specials(specials)
 
 
 # --- Save data ----------------------------------------------------------
@@ -367,6 +380,7 @@ static func from_dict(d: Dictionary, class_lookup: Callable) -> Character:
 	character.gold = maxi(0, int(d.get("gold", 0)))
 	character.quests.load_dict(d.get("quests", {}))
 	character._sync_talent_points()
+	character._sync_gear_powers()
 	character.talents.load_array(d.get("talents", []))
 	for flag: Variant in d.get("flags", []):
 		character.flags[StringName(str(flag))] = true

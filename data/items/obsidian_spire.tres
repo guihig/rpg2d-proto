@@ -1,0 +1,37 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_8w8dt"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_jdrpw"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_anawb"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_2i7a6"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kx2xn"]
+atlas = ExtResource("2_jdrpw")
+region = Rect2(208, 816, 16, 16)
+
+[sub_resource type="Resource" id="Resource_5da8t"]
+script = ExtResource("3_anawb")
+stat = &"magic"
+flat = 7.0
+
+[sub_resource type="Resource" id="Resource_2bidv"]
+script = ExtResource("3_anawb")
+stat = &"max_hp"
+flat = 8.0
+
+[sub_resource type="Resource" id="Resource_0rlrh"]
+script = ExtResource("3_anawb")
+stat = &"crit_chance"
+flat = 0.04
+
+[resource]
+script = ExtResource("4_2i7a6")
+weapon_type = &"staff"
+modifiers = Array[ExtResource("3_anawb")]([SubResource("Resource_5da8t"), SubResource("Resource_2bidv"), SubResource("Resource_0rlrh")])
+affix_pool = ExtResource("1_8w8dt")
+id = &"obsidian_spire"
+display_name = "Obsidian Spire"
+icon = SubResource("AtlasTexture_kx2xn")
+rarity = 3
+value = 150
+description = "One ember, held very tightly."

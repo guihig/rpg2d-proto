@@ -1,0 +1,37 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_5ng2o"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_8jeav"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_2yd0n"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_ewng5"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_c14wg"]
+atlas = ExtResource("2_8jeav")
+region = Rect2(112, 800, 16, 16)
+
+[sub_resource type="Resource" id="Resource_s3bbx"]
+script = ExtResource("3_2yd0n")
+stat = &"attack"
+flat = 8.0
+
+[sub_resource type="Resource" id="Resource_lpo8k"]
+script = ExtResource("3_2yd0n")
+stat = &"crit_multiplier"
+flat = 0.2
+
+[sub_resource type="Resource" id="Resource_cqvvn"]
+script = ExtResource("3_2yd0n")
+stat = &"move_speed"
+percent = -0.05
+
+[resource]
+script = ExtResource("4_ewng5")
+weapon_type = &"axe"
+modifiers = Array[ExtResource("3_2yd0n")]([SubResource("Resource_s3bbx"), SubResource("Resource_lpo8k"), SubResource("Resource_cqvvn")])
+affix_pool = ExtResource("1_5ng2o")
+id = &"ashsplitter"
+display_name = "Ashsplitter"
+icon = SubResource("AtlasTexture_c14wg")
+rarity = 3
+value = 150
+description = "Two edges, both hungry."

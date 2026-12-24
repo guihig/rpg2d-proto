@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_ygepq"]
+[ext_resource type="Resource" path="res://data/items/iron_ore.tres" id="2_04mha"]
+[ext_resource type="Resource" path="res://data/items/emberroot.tres" id="3_ckixt"]
+[ext_resource type="Resource" path="res://data/items/spirit_shard.tres" id="4_cbpug"]
+[ext_resource type="Resource" path="res://data/items/cinderbrand.tres" id="5_8h8j3"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_1ad75"]
+
+[sub_resource type="Resource" id="Resource_qmfag"]
+script = ExtResource("1_ygepq")
+item = ExtResource("2_04mha")
+count = 18
+
+[sub_resource type="Resource" id="Resource_40ec7"]
+script = ExtResource("1_ygepq")
+item = ExtResource("3_ckixt")
+count = 6
+
+[sub_resource type="Resource" id="Resource_ufxou"]
+script = ExtResource("1_ygepq")
+item = ExtResource("4_cbpug")
+count = 3
+
+[resource]
+script = ExtResource("6_1ad75")
+id = &"cinderbrand"
+output = ExtResource("5_8h8j3")
+ingredients = Array[ExtResource("1_ygepq")]([SubResource("Resource_qmfag"), SubResource("Resource_40ec7"), SubResource("Resource_ufxou")])
+gold_cost = 200
+skill_level = 6
+xp = 220

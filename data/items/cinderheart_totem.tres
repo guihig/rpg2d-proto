@@ -1,0 +1,37 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_1pbsp"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_co8t2"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_q8e3u"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_4hhuy"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ykqto"]
+atlas = ExtResource("2_co8t2")
+region = Rect2(64, 832, 16, 16)
+
+[sub_resource type="Resource" id="Resource_phvae"]
+script = ExtResource("3_q8e3u")
+stat = &"magic"
+flat = 6.0
+
+[sub_resource type="Resource" id="Resource_j4alb"]
+script = ExtResource("3_q8e3u")
+stat = &"defense"
+flat = 3.0
+
+[sub_resource type="Resource" id="Resource_jhimp"]
+script = ExtResource("3_q8e3u")
+stat = &"max_hp"
+flat = 8.0
+
+[resource]
+script = ExtResource("4_4hhuy")
+weapon_type = &"totem"
+modifiers = Array[ExtResource("3_q8e3u")]([SubResource("Resource_phvae"), SubResource("Resource_j4alb"), SubResource("Resource_jhimp")])
+affix_pool = ExtResource("1_1pbsp")
+id = &"cinderheart_totem"
+display_name = "Cinderheart Totem"
+icon = SubResource("AtlasTexture_ykqto")
+rarity = 3
+value = 150
+description = "Burnt wood that never finished burning."

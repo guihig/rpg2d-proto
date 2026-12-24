@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_3nifo"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_dkw8j"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_g5lun"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_6lhnm"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_58ntn"]
+atlas = ExtResource("2_dkw8j")
+region = Rect2(128, 832, 16, 16)
+
+[sub_resource type="Resource" id="Resource_v3plq"]
+script = ExtResource("3_g5lun")
+stat = &"defense"
+flat = 8.0
+
+[sub_resource type="Resource" id="Resource_0r428"]
+script = ExtResource("3_g5lun")
+stat = &"max_hp"
+flat = 8.0
+
+[resource]
+script = ExtResource("4_6lhnm")
+slot = 1
+weapon_type = &"shield"
+modifiers = Array[ExtResource("3_g5lun")]([SubResource("Resource_v3plq"), SubResource("Resource_0r428")])
+affix_pool = ExtResource("1_3nifo")
+id = &"obsidian_aegis"
+display_name = "Obsidian Aegis"
+icon = SubResource("AtlasTexture_58ntn")
+rarity = 3
+value = 150
+description = "The ember in it watches back."

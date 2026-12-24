@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="1_rsw4f"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="2_e37k5"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="3_pkbej"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tpf87"]
+atlas = ExtResource("1_rsw4f")
+region = Rect2(128, 784, 16, 16)
+
+[resource]
+script = ExtResource("3_pkbej")
+slot = 8
+look = &"wooden_clogs"
+id = &"wooden_clogs"
+display_name = "Wooden Clogs"
+icon = SubResource("AtlasTexture_tpf87")
+value = 5
+description = "Clop, clop."

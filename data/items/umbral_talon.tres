@@ -1,0 +1,37 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_bun55"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_wl2x1"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_i7t2v"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_u822g"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r8mby"]
+atlas = ExtResource("2_wl2x1")
+region = Rect2(240, 800, 16, 16)
+
+[sub_resource type="Resource" id="Resource_pwwr1"]
+script = ExtResource("3_i7t2v")
+stat = &"attack"
+flat = 5.0
+
+[sub_resource type="Resource" id="Resource_25p3i"]
+script = ExtResource("3_i7t2v")
+stat = &"crit_chance"
+flat = 0.1
+
+[sub_resource type="Resource" id="Resource_1m1js"]
+script = ExtResource("3_i7t2v")
+stat = &"crit_multiplier"
+flat = 0.3
+
+[resource]
+script = ExtResource("4_u822g")
+weapon_type = &"dagger"
+modifiers = Array[ExtResource("3_i7t2v")]([SubResource("Resource_pwwr1"), SubResource("Resource_25p3i"), SubResource("Resource_1m1js")])
+affix_pool = ExtResource("1_bun55")
+id = &"umbral_talon"
+display_name = "Umbral Talon"
+icon = SubResource("AtlasTexture_r8mby")
+rarity = 3
+value = 150
+description = "Shades leave them where they were afraid."

@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_0l2ja"]
+[ext_resource type="Resource" path="res://data/items/spider_silk.tres" id="2_q6dfw"]
+[ext_resource type="Resource" path="res://data/items/emberroot.tres" id="3_cu27i"]
+[ext_resource type="Resource" path="res://data/items/spirit_shard.tres" id="4_jnul8"]
+[ext_resource type="Resource" path="res://data/items/cinderheart_totem.tres" id="5_1p2j3"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_sqy2q"]
+
+[sub_resource type="Resource" id="Resource_d24so"]
+script = ExtResource("1_0l2ja")
+item = ExtResource("2_q6dfw")
+count = 8
+
+[sub_resource type="Resource" id="Resource_mxsfm"]
+script = ExtResource("1_0l2ja")
+item = ExtResource("3_cu27i")
+count = 6
+
+[sub_resource type="Resource" id="Resource_fo1sx"]
+script = ExtResource("1_0l2ja")
+item = ExtResource("4_jnul8")
+count = 3
+
+[resource]
+script = ExtResource("6_sqy2q")
+id = &"cinderheart_totem"
+output = ExtResource("5_1p2j3")
+ingredients = Array[ExtResource("1_0l2ja")]([SubResource("Resource_d24so"), SubResource("Resource_mxsfm"), SubResource("Resource_fo1sx")])
+gold_cost = 200
+skill_level = 6
+xp = 220

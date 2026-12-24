@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_0tg5s"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_s462a"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_7hj8n"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_5y18e"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7smmn"]
+atlas = ExtResource("2_s462a")
+region = Rect2(112, 752, 16, 16)
+
+[sub_resource type="Resource" id="Resource_lf6ue"]
+script = ExtResource("3_7hj8n")
+stat = &"max_mp"
+flat = 5.0
+
+[resource]
+script = ExtResource("4_5y18e")
+slot = 4
+modifiers = Array[ExtResource("3_7hj8n")]([SubResource("Resource_lf6ue")])
+affix_pool = ExtResource("1_0tg5s")
+look = &"scribes_mantle"
+id = &"scribes_mantle"
+display_name = "Scribe's Mantle"
+icon = SubResource("AtlasTexture_7smmn")
+rarity = 1
+value = 20
+description = "Ink does not show on it."

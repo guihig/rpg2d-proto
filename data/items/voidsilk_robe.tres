@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_1i158"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_03hkv"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_j7pgv"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_loi2o"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bnlsl"]
+atlas = ExtResource("2_03hkv")
+region = Rect2(48, 768, 16, 16)
+
+[sub_resource type="Resource" id="Resource_ff7e2"]
+script = ExtResource("3_j7pgv")
+stat = &"magic"
+flat = 5.0
+
+[sub_resource type="Resource" id="Resource_plqyj"]
+script = ExtResource("3_j7pgv")
+stat = &"max_mp"
+flat = 8.0
+
+[resource]
+script = ExtResource("4_loi2o")
+slot = 5
+modifiers = Array[ExtResource("3_j7pgv")]([SubResource("Resource_ff7e2"), SubResource("Resource_plqyj")])
+affix_pool = ExtResource("1_1i158")
+look = &"voidsilk_robe"
+id = &"voidsilk_robe"
+display_name = "Voidsilk Robe"
+icon = SubResource("AtlasTexture_bnlsl")
+rarity = 3
+value = 150
+description = "Light falls into it."

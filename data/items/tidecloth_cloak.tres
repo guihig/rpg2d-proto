@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_4hgny"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_tgi61"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_keerh"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_v7mno"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bcjpn"]
+atlas = ExtResource("2_tgi61")
+region = Rect2(208, 768, 16, 16)
+
+[sub_resource type="Resource" id="Resource_iitwr"]
+script = ExtResource("3_keerh")
+stat = &"max_mp"
+flat = 5.0
+
+[resource]
+script = ExtResource("4_v7mno")
+slot = 6
+modifiers = Array[ExtResource("3_keerh")]([SubResource("Resource_iitwr")])
+affix_pool = ExtResource("1_4hgny")
+look = &"tidecloth_cloak"
+id = &"tidecloth_cloak"
+display_name = "Tidecloth Cloak"
+icon = SubResource("AtlasTexture_bcjpn")
+rarity = 1
+value = 20
+description = "Never entirely dry."

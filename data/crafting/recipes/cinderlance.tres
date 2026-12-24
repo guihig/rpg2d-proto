@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_nargn"]
+[ext_resource type="Resource" path="res://data/items/iron_ore.tres" id="2_0cpob"]
+[ext_resource type="Resource" path="res://data/items/emberroot.tres" id="3_l7n1v"]
+[ext_resource type="Resource" path="res://data/items/spirit_shard.tres" id="4_5jnsn"]
+[ext_resource type="Resource" path="res://data/items/cinderlance.tres" id="5_rmhm0"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_8m8e3"]
+
+[sub_resource type="Resource" id="Resource_bvcra"]
+script = ExtResource("1_nargn")
+item = ExtResource("2_0cpob")
+count = 14
+
+[sub_resource type="Resource" id="Resource_qebo2"]
+script = ExtResource("1_nargn")
+item = ExtResource("3_l7n1v")
+count = 6
+
+[sub_resource type="Resource" id="Resource_h5ocj"]
+script = ExtResource("1_nargn")
+item = ExtResource("4_5jnsn")
+count = 3
+
+[resource]
+script = ExtResource("6_8m8e3")
+id = &"cinderlance"
+output = ExtResource("5_rmhm0")
+ingredients = Array[ExtResource("1_nargn")]([SubResource("Resource_bvcra"), SubResource("Resource_qebo2"), SubResource("Resource_h5ocj")])
+gold_cost = 200
+skill_level = 6
+xp = 220

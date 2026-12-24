@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_knjph"]
+[ext_resource type="Resource" path="res://data/items/spider_silk.tres" id="2_gu0p8"]
+[ext_resource type="Resource" path="res://data/items/moonpetal.tres" id="3_uq8ry"]
+[ext_resource type="Resource" path="res://data/items/moonsilk_robe.tres" id="4_oolen"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="5_0usgl"]
+
+[sub_resource type="Resource" id="Resource_tfl4w"]
+script = ExtResource("1_knjph")
+item = ExtResource("2_gu0p8")
+count = 14
+
+[sub_resource type="Resource" id="Resource_7kyhk"]
+script = ExtResource("1_knjph")
+item = ExtResource("3_uq8ry")
+count = 3
+
+[resource]
+script = ExtResource("5_0usgl")
+id = &"moonsilk_robe"
+output = ExtResource("4_oolen")
+ingredients = Array[ExtResource("1_knjph")]([SubResource("Resource_tfl4w"), SubResource("Resource_7kyhk")])
+gold_cost = 60
+skill_level = 4
+xp = 120

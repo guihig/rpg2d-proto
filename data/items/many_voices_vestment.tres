@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_sn2n0"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_d6o2x"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_tncrh"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_nu1eq"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gue4n"]
+atlas = ExtResource("2_d6o2x")
+region = Rect2(144, 768, 16, 16)
+
+[sub_resource type="Resource" id="Resource_hqgw3"]
+script = ExtResource("3_tncrh")
+stat = &"magic"
+flat = 6.0
+
+[sub_resource type="Resource" id="Resource_fhq5f"]
+script = ExtResource("3_tncrh")
+stat = &"max_mp"
+flat = 12.0
+
+[resource]
+script = ExtResource("4_nu1eq")
+slot = 5
+modifiers = Array[ExtResource("3_tncrh")]([SubResource("Resource_hqgw3"), SubResource("Resource_fhq5f")])
+affix_pool = ExtResource("1_sn2n0")
+look = &"many_voices_vestment"
+made_for = &"summoner"
+specials = Dictionary[StringName, float]({
+&"minion_power": 0.15
+})
+power_text = "Spirits deal 15% more damage."
+id = &"many_voices_vestment"
+display_name = "Vestment of Many Voices"
+icon = SubResource("AtlasTexture_gue4n")
+rarity = 4
+value = 400
+description = "Every thread hums its own note."

@@ -12,9 +12,10 @@ extends RefCounted
 ## EquipmentData.look picks one. Looks marked "npc" are townsfolk outfits with
 ## no item. Each item look gets an icon in the world atlas (rows ICON_ROW+),
 ## drawn by tools/build_art.gd in catalog order; see icon_slot().
+## Looks for the armor that only drops, sells or gets forged are in GearLooksLoot.
 ## Original designs; the style is chibi "toy" (see docs/ART_PIPELINE.md).
 
-const ICON_ROW: int = 20
+const ICON_ROW: int = 45
 const ICON_COLUMNS: int = 16
 
 static var _catalog: Dictionary[StringName, Dictionary] = {}
@@ -52,7 +53,7 @@ static func icon_slot(id: StringName) -> Vector2i:
 static func _ensure() -> void:
 	if not _catalog.is_empty():
 		return
-	for entry: Array in _all():
+	for entry: Array in _all() + GearLooksLoot.all():
 		_catalog[entry[0]] = entry[1]
 		_order.append(entry[0])
 
