@@ -6,7 +6,8 @@ extends RefCounted
 ## final HP and XP).
 ##
 ## Balance: XP per kill follows the curve so a level still takes 20-25 kills. Shots
-## hit for 9-13 (the ridge: 6), lunges for 14-29.
+## hit for 11-15 (the ridge: 6), lunges for 16-35.
+## The heavy fighters are steady: hits don't stop a lunge they have started.
 ##   Tide Crab 9       buried in the sand until you step close, armored, sidles
 ##   Wrecker 10        keeps far away and throws fast harpoons
 ##   Palmcat 11        the longest, fastest pounce; soft when it lands
@@ -87,9 +88,15 @@ const ENEMIES: Dictionary[StringName, Array] = {
 	[
 		"Tide Crab",
 		9,
-		21,
-		{&"attack": 8, &"defense": 8, &"move_speed": 42.0},
-		{"aggro_range": 75.0, "leash_range": 210.0, "attack_range": 58.0, "attack_cooldown": 1.7},
+		18,
+		{&"attack": 10, &"defense": 8, &"move_speed": 52.0},
+		{
+			"steady": true,
+			"aggro_range": 75.0,
+			"leash_range": 210.0,
+			"attack_range": 58.0,
+			"attack_cooldown": 1.3
+		},
 		[6, 12, 0.4],
 		[16, 2, {&"iron_ore": 2}],
 	],
@@ -97,13 +104,13 @@ const ENEMIES: Dictionary[StringName, Array] = {
 	[
 		"Wrecker",
 		10,
-		24,
-		{&"attack": 2, &"defense": 3, &"move_speed": 48.0},
+		20,
+		{&"attack": 4, &"defense": 3, &"move_speed": 48.0},
 		{
 			"aggro_range": 165.0,
 			"leash_range": 270.0,
 			"attack_range": 150.0,
-			"attack_cooldown": 1.7,
+			"attack_cooldown": 1.3,
 			"preferred_distance": 105.0
 		},
 		[8, 16, 0.55],
@@ -113,9 +120,15 @@ const ENEMIES: Dictionary[StringName, Array] = {
 	[
 		"Palmcat",
 		11,
-		27,
-		{&"attack": 9, &"defense": 3, &"move_speed": 72.0},
-		{"aggro_range": 130.0, "leash_range": 260.0, "attack_range": 82.0, "attack_cooldown": 1.9},
+		23,
+		{&"attack": 12, &"defense": 3, &"move_speed": 72.0},
+		{
+			"steady": true,
+			"aggro_range": 130.0,
+			"leash_range": 260.0,
+			"attack_range": 82.0,
+			"attack_cooldown": 1.4
+		},
 		[4, 9, 0.3],
 		[16, 2, {}],
 	],
@@ -123,13 +136,13 @@ const ENEMIES: Dictionary[StringName, Array] = {
 	[
 		"Frondling",
 		11,
-		29,
-		{&"attack": 2, &"defense": 4, &"move_speed": 34.0},
+		25,
+		{&"attack": 4, &"defense": 4, &"move_speed": 34.0},
 		{
 			"aggro_range": 140.0,
 			"leash_range": 240.0,
 			"attack_range": 135.0,
-			"attack_cooldown": 1.9,
+			"attack_cooldown": 1.5,
 			"preferred_distance": 95.0
 		},
 		[5, 10, 0.4],
@@ -139,15 +152,15 @@ const ENEMIES: Dictionary[StringName, Array] = {
 	[
 		"Dune Skitter",
 		12,
-		31,
-		{&"attack": 8, &"defense": 5, &"move_speed": 62.0},
+		26,
+		{&"attack": 11, &"defense": 5, &"move_speed": 62.0},
 		{
 			"aggro_range": 140.0,
 			"leash_range": 260.0,
 			"attack_range": 62.0,
-			"attack_cooldown": 1.5,
+			"attack_cooldown": 1.2,
 			"shoot_range": 135.0,
-			"shoot_cooldown": 3.5
+			"shoot_cooldown": 2.5
 		},
 		[6, 12, 0.35],
 		[14, 2, {&"raw_amber": 1}],
@@ -156,13 +169,13 @@ const ENEMIES: Dictionary[StringName, Array] = {
 	[
 		"Sand Wraith",
 		12,
-		34,
-		{&"attack": 3, &"defense": 4, &"move_speed": 38.0},
+		28,
+		{&"attack": 5, &"defense": 4, &"move_speed": 38.0},
 		{
 			"aggro_range": 155.0,
 			"leash_range": 260.0,
 			"attack_range": 140.0,
-			"attack_cooldown": 1.7,
+			"attack_cooldown": 1.4,
 			"preferred_distance": 95.0
 		},
 		[9, 18, 0.5],
@@ -172,9 +185,15 @@ const ENEMIES: Dictionary[StringName, Array] = {
 	[
 		"Mesa Reaver",
 		14,
-		39,
-		{&"attack": 13, &"defense": 8, &"move_speed": 60.0},
-		{"aggro_range": 140.0, "leash_range": 260.0, "attack_range": 68.0, "attack_cooldown": 1.2},
+		32,
+		{&"attack": 17, &"defense": 8, &"move_speed": 74.0},
+		{
+			"steady": true,
+			"aggro_range": 140.0,
+			"leash_range": 260.0,
+			"attack_range": 68.0,
+			"attack_cooldown": 0.8
+		},
 		[12, 24, 0.6],
 		[12, 3, {&"raw_amber": 1}],
 	],
@@ -182,13 +201,13 @@ const ENEMIES: Dictionary[StringName, Array] = {
 	[
 		"Sun Acolyte",
 		14,
-		42,
-		{&"attack": 3, &"defense": 5, &"move_speed": 40.0},
+		34,
+		{&"attack": 6, &"defense": 5, &"move_speed": 40.0},
 		{
 			"aggro_range": 155.0,
 			"leash_range": 260.0,
 			"attack_range": 145.0,
-			"attack_cooldown": 1.8,
+			"attack_cooldown": 1.4,
 			"preferred_distance": 105.0
 		},
 		[14, 28, 0.6],
@@ -198,9 +217,15 @@ const ENEMIES: Dictionary[StringName, Array] = {
 	[
 		"Clay Colossus",
 		14,
-		78,
-		{&"attack": 16, &"defense": 14, &"move_speed": 26.0},
-		{"aggro_range": 115.0, "leash_range": 230.0, "attack_range": 74.0, "attack_cooldown": 2.2},
+		62,
+		{&"attack": 22, &"defense": 14, &"move_speed": 34.0},
+		{
+			"steady": true,
+			"aggro_range": 115.0,
+			"leash_range": 230.0,
+			"attack_range": 74.0,
+			"attack_cooldown": 1.7
+		},
 		[25, 45, 0.85],
 		[5, 5, {&"raw_amber": 4}],
 	],

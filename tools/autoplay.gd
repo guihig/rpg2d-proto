@@ -3,8 +3,8 @@ extends SceneTree
 ## and recordings (it presses the same actions a player would).
 ##   godot --path . -s tools/autoplay.gd -- [secs] [class] [mode] [noecho] [noskills] [notalents]
 ##     [build=<talent key>,...] [lv<N>] [gear=<0-4>] [arrows=<N>] [noshoot]
-## Modes: hub, meadow, wood, mire, ridge. (The dungeons and their bosses have a
-## bot of their own: tools/autoplay_dungeon.gd.)
+## Modes: hub, meadow, wood, mire, ridge, and over the water coast, palms, dunes, mesa.
+## (The dungeons and their bosses have a bot of their own: tools/autoplay_dungeon.gd.)
 ## With "hub" it starts in Haven: talks to the elder, buys at the merchant, uses
 ## the stash, brews twice at Wren's cauldron, crafts twice at the forge, rests at
 ## the campfire (to nightfall, or to dawn at night), then
@@ -87,12 +87,28 @@ const HUNTS: Dictionary = {
 	"wood": [4, &"whisperwood", &"WaystoneThornwatch", 1],
 	"mire": [6, &"mirefen", &"WaystoneMirestead", 2],
 	"ridge": [8, &"ashen_ridge", &"WaystoneEmberwatch", 2],
+	"coast": [9, &"saltwind_coast", &"WaystoneBrokenMasts", 1],
+	"palms": [11, &"palmshade", &"WaystoneGreenwell", 1],
+	"dunes": [12, &"gildsand", &"WaystoneHalfmoonDig", 2],
+	"mesa": [14, &"redstep_mesa", &"WaystoneHighstep", 2],
 }
+const AMBER_SCENE: String = "res://src/world/overworld/amberlands.tscn"
+## Hunts in the Amberlands: the hero wears that land's gear (EquipmentData.tier 2).
+const AMBER_HUNTS: Array[String] = ["coast", "palms", "dunes", "mesa"]
 ## "gather": Gathering XP for the level a player would have by each zone
-## (levels 1, 3, 5, 7; XpCurve.skill_xp_for_level).
-const GATHER_XP: Dictionary = {"meadow": 0, "wood": 174, "mire": 388, "ridge": 650}
-## Hunt pathfinding grid: cells covering every outdoor zone.
-const NAV_REGION: Rect2i = Rect2i(-81, -132, 288, 216)
+## (levels 1, 3, 5, 7, 9, 11, 13, 15; XpCurve.skill_xp_for_level).
+const GATHER_XP: Dictionary = {
+	"meadow": 0,
+	"wood": 174,
+	"mire": 388,
+	"ridge": 650,
+	"coast": 969,
+	"palms": 1358,
+	"dunes": 1833,
+	"mesa": 2411
+}
+## Hunt pathfinding grid: cells covering every outdoor zone of both lands.
+const NAV_REGION: Rect2i = Rect2i(-81, -132, 330, 240)
 const NAV_CELL: float = 16.0
 ## A person can't dodge every bullet: at most one dodge this often (seconds).
 const DODGE_EVERY: float = 0.8
@@ -153,6 +169,8 @@ var _tour_wait: float = 0.0
 var _hunt: bool = false
 ## The region whose camps are hunted.
 var _hunt_region: StringName = &""
+## The land whose gear the hero may have (EquipmentData.tier).
+var _tier: int = 1
 var _visited: Array[Node] = []
 var _last_spot: Vector2 = Vector2.ZERO
 var _stuck_timer: float = 0.0
@@ -214,12 +232,13 @@ func _initialize() -> void:
 		if _gather:
 			character.call(&"add_skill_xp", &"gathering", GATHER_XP[args[2]])
 		var hunt: Array = HUNTS[args[2]]
+		_tier = 2 if args[2] in AMBER_HUNTS else 1
 		_level_up(character, _level_arg(args, hunt[0]))
 		_gear_up(character, hunt[3], args)
 		_give_arrows(character, hunt[3], args)
 		_hunt_region = hunt[1]
 		root.get_node(^"GameState").set(&"spawn_point", hunt[2])
-		change_scene_to_file(HUB_SCENE)
+		change_scene_to_file(AMBER_SCENE if _tier == 2 else HUB_SCENE)
 	else:
 		change_scene_to_file(SCENE)
 	_xp_start = _total_xp(character)
@@ -576,6 +595,9 @@ func _gear_up(character: Object, max_rarity: int, args: PackedStringArray) -> vo
 		if arg.begins_with("gear="):
 			_wear_set(character, int(arg.trim_prefix("gear=")))
 			return
+	if _tier > 1:
+		_wear_set(character, max_rarity)
+		return
 	var class_data: Object = character.get(&"class_data")
 	var allowed: Array = class_data.get(&"allowed_weapon_types")
 	var start_kinds: Array = class_data.get(&"starting_items").map(
@@ -588,6 +610,8 @@ func _gear_up(character: Object, max_rarity: int, args: PackedStringArray) -> vo
 		var item: Resource = load("res://data/items/" + file.trim_suffix(".remap"))
 		var kind: Variant = item.get(&"weapon_type")
 		if kind == null or not kind in allowed or int(item.get(&"rarity")) > max_rarity:
+			continue
+		if int(item.get(&"tier")) > _tier:
 			continue
 		var slot: int = item.get(&"slot")
 		if slot == SHIELD_SLOT:
@@ -633,7 +657,10 @@ func _wear_set(character: Object, rarity: int) -> void:
 		var own: bool = item.get(&"made_for") in [&"", class_data.get(&"id")]
 		if int(item.get(&"rarity")) > rarity or not own or not class_data.call(&"can_use", item):
 			continue
-		var score: float = int(item.get(&"rarity")) * 100.0 + float(item.get(&"shot_damage"))
+		if int(item.get(&"tier")) > _tier:
+			continue
+		var score: float = int(item.get(&"tier")) * 1000.0 + int(item.get(&"rarity")) * 100.0
+		score += float(item.get(&"shot_damage"))
 		for mod: Resource in item.get(&"modifiers"):
 			if mod.get(&"stat") == class_data.get(&"attack_stat"):
 				score += float(mod.get(&"flat"))

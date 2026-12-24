@@ -9,8 +9,8 @@
 
 [sub_resource type="Resource" id="Resource_0qvsn"]
 script = ExtResource("5_r0vcx")
-max_hp = 248
-attack = 8
+max_hp = 319
+attack = 11
 defense = 5
 move_speed = 62.0
 crit_chance = 0.0
@@ -22,8 +22,8 @@ display_name = "Dune Skitter"
 roles = 3
 voice = &"critter"
 stats = SubResource("Resource_0qvsn")
-xp = 43
-skill_xp_scale = 0.19
+xp = 39
+skill_xp_scale = 0.15
 level = 12
 loot_table = ExtResource("1_qh2vx")
 gold_min = 6
@@ -32,7 +32,6 @@ gold_chance = 0.35
 aggro_range = 140.0
 leash_range = 260.0
 attack_range = 62.0
-attack_cooldown = 1.5
 patterns = Array[ExtResource("2_ruevy")]([ExtResource("3_ruevy")])
 shoot_range = 135.0
-shoot_cooldown = 3.5
+shoot_cooldown = 2.5

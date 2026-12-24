@@ -8,8 +8,8 @@
 
 [sub_resource type="Resource" id="Resource_qed8d"]
 script = ExtResource("5_sq64o")
-max_hp = 238
-attack = 9
+max_hp = 306
+attack = 12
 defense = 3
 move_speed = 72.0
 crit_chance = 0.0
@@ -19,8 +19,8 @@ script = ExtResource("3_w3s8f")
 id = &"palmcat"
 display_name = "Palmcat"
 stats = SubResource("Resource_qed8d")
-xp = 38
-skill_xp_scale = 0.18
+xp = 35
+skill_xp_scale = 0.14
 level = 11
 loot_table = ExtResource("1_8oxul")
 gold_min = 4
@@ -29,4 +29,5 @@ gold_chance = 0.3
 aggro_range = 130.0
 leash_range = 260.0
 attack_range = 82.0
-attack_cooldown = 1.9
+attack_cooldown = 1.4
+steady = true

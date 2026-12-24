@@ -277,7 +277,12 @@ func _grass(mask: int, row: int, keys: Array[String]) -> void:
 				var below: float = _field(mask, x, y + 1, 5, 0.22) if y < TILE - 1 else f
 				# Overhang: a dark lip on the south edge.
 				_b.call(&"put", slot, x, y, keys[0] if below <= 0.5 else _ground_key(keys, x, y))
-			elif f > 0.42 and not keys in BARE and x % 3 == 1 and _field(mask, x, y + 1, 5, 0.22) > 0.5:
+			elif (
+				f > 0.42
+				and not keys in BARE
+				and x % 3 == 1
+				and _field(mask, x, y + 1, 5, 0.22) > 0.5
+			):
 				# Tufts poking out of the top edge.
 				_b.call(&"put", slot, x, y, keys[3])
 			else:

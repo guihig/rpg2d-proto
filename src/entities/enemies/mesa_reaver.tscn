@@ -121,8 +121,8 @@ script = ExtResource("13_chase")
 [node name="Attack" type="Node" parent="StateMachine" node_paths=PackedStringArray("hitbox")]
 script = ExtResource("17_lunge")
 hitbox = NodePath("../../LungeHitbox")
-windup = 0.5
-dash_time = 0.32
+windup = 0.42
+dash_time = 0.36
 dash_speed = 240.0
 recover = 0.55
 

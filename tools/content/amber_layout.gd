@@ -57,7 +57,8 @@ const PALM_STYLE: Dictionary = {
 	"water_decor": [[&"lilies", 0.1]],
 	"grass_row": OASIS_ROW,
 	"water_row": 24,
-	"pools": 0.33,
+	"pools": 0.38,
+	"pool_grain": 0.8,
 }
 const DUNE_STYLE: Dictionary = {
 	"trees": [[CACTUS, 5.0], [ACACIA, 1.0], [BLEACHED, 1.5]],
@@ -122,6 +123,8 @@ const ZONES: Array[Dictionary] = [
 	},
 ]
 
+## Round the pools off and drop puddles (LandBuilder._tidy_pools).
+const TIDY_POOLS: bool = true
 const WORLD: Rect2i = Rect2i(-40, -110, 288, 216)
 const COAST: PackedVector2Array = [
 	Vector2(-17, -40),

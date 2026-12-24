@@ -39,6 +39,8 @@ const PIER_FRONT: Vector2i = Vector2i(2, 94)
 ## A region's ground or water shows where its share of a cell, nudged by noise,
 ## passes this. Water wants a surer place, so lava never sits in a meadow.
 const GROUND_SHARE: float = 0.5
+## The smallest pool that _tidy_pools keeps, in cells.
+const MIN_POOL: int = 12
 const POOL_SHARE: float = 0.72
 
 ## Signposts (cells).
@@ -123,10 +125,10 @@ func _plan() -> void:
 		_fill_ellipse(water, pond[0], pond[1], 0.18)
 	for creek: Dictionary in _layout.CREEKS:
 		_fill_line(water, _curve(creek.points), creek.width, 0.6)
-	_plan_pools()
 	for line: Dictionary in _layout.PATHS:
 		var points: Array = line.points if line.get("straight", false) else _curve(line.points)
 		_fill_line(path, points, line.get("width", 2.4), 0.35)
+	_plan_pools()
 	for cell: Vector2i in water.keys():
 		if rock.has(cell) or town_zone.has_point(cell):
 			water.erase(cell)
@@ -292,6 +294,7 @@ func _plan_rock(town_zone: Rect2i) -> void:
 
 ## Pools: styles with "pools" (a noise threshold) get water wherever the noise
 ## is above it, deep enough inside their region and clear of other water.
+## "pool_grain" sets their size: a smaller grain makes fewer, larger pools.
 func _plan_pools() -> void:
 	for y: int in range(world.position.y, world.end.y):
 		for x: int in range(world.position.x, world.end.x):
@@ -299,9 +302,12 @@ func _plan_pools() -> void:
 			var style: Dictionary = _zone_of(cell).get("style", {})
 			if not style.has("pools") or rock.has(cell) or _share(cell) < POOL_SHARE:
 				continue
-			var n: float = _noise.get_noise_2d(x * 1.7 + 900.0, y * 1.7 - 300.0)
+			var grain: float = style.get("pool_grain", 1.7)
+			var n: float = _noise.get_noise_2d(x * grain + 900.0, y * grain - 300.0)
 			if n > style.pools and not _near(water, cell, 3):
 				pools[cell] = style.water_row
+	if _layout.TIDY_POOLS:
+		_tidy_pools()
 	# Keep dry ground around everything placed in the world.
 	var spots: Array[Vector2i] = []
 	for entry: Dictionary in _layout.CAMPS + _layout.WAYSTONES + _layout.LANDMARKS:
@@ -316,6 +322,48 @@ func _plan_pools() -> void:
 				if Vector2(x, y).length() < 3.5:
 					pools.erase(spot + Vector2i(x, y))
 	water.merge(pools)
+
+
+## Rounds the pools off, away from the paths: fills their pinholes, then drops loose
+## cells and puddles.
+func _tidy_pools() -> void:
+	for cell: Vector2i in pools.keys():
+		if _near(path, cell, 2):
+			pools.erase(cell)
+	for pass_index: int in 3:
+		var next: Dictionary = {}
+		for cell: Vector2i in pools:
+			for y: int in range(-1, 2):
+				for x: int in range(-1, 2):
+					var spot: Vector2i = cell + Vector2i(x, y)
+					if not next.has(spot) and not rock.has(spot) and _pools_around(spot) >= 5:
+						next[spot] = pools[cell]
+		pools = next
+	var seen: Dictionary = {}
+	for start: Vector2i in pools.keys():
+		if seen.has(start):
+			continue
+		var pool: Array[Vector2i] = [start]
+		seen[start] = true
+		var index: int = 0
+		while index < pool.size():
+			for step: Vector2i in [Vector2i.UP, Vector2i.DOWN, Vector2i.LEFT, Vector2i.RIGHT]:
+				var spot: Vector2i = pool[index] + step
+				if pools.has(spot) and not seen.has(spot):
+					seen[spot] = true
+					pool.append(spot)
+			index += 1
+		if pool.size() < MIN_POOL:
+			for cell: Vector2i in pool:
+				pools.erase(cell)
+
+
+func _pools_around(cell: Vector2i) -> int:
+	var count: int = 0
+	for y: int in range(-1, 2):
+		for x: int in range(-1, 2):
+			count += int(pools.has(cell + Vector2i(x, y)))
+	return count
 
 
 ## The strongest region's share of `cell`.
@@ -452,9 +500,7 @@ func _save_map(tile_set: TileSet) -> Error:
 	var terrains: Array[Array] = [["Cobbles", cobbles, Terrain.COBBLE_ROW, Terrain.VARIANTS]]
 	var ground_cover: Dictionary = scenery.under_cliffs(grass)
 	terrains.append_array(
-		_split(
-			ground_cover, _layout.GROUND, "grass_row", _layout.GROUND_ROW, Terrain.VARIANTS
-		)
+		_split(ground_cover, _layout.GROUND, "grass_row", _layout.GROUND_ROW, Terrain.VARIANTS)
 	)
 	terrains.append_array(_split_water())
 	_paint_terrains(root, tile_set, terrains)

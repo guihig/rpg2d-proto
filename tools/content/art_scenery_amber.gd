@@ -112,7 +112,9 @@ func _palm(variant: int) -> Image:
 	_outline(trunk, _color("bark", 0))
 	var back: Image = _canvas(TREE)
 	var front: Image = _canvas(TREE)
-	for reach: Array in [[-160.0, 17.0], [-20.0, 17.0], [-125.0, 14.0], [-55.0, 14.0], [-90.0, 12.0]]:
+	for reach: Array in [
+		[-160.0, 17.0], [-20.0, 17.0], [-125.0, 14.0], [-55.0, 14.0], [-90.0, 12.0]
+	]:
 		_frond(back, top, reach[0] + variant * 7.0, reach[1], -1)
 	for reach: Array in [[172.0, 19.0], [8.0, 19.0], [140.0, 15.0], [42.0, 15.0]]:
 		_frond(front, top, reach[0] - variant * 5.0, reach[1], 0)
@@ -439,8 +441,18 @@ func _house(dome: bool) -> Image:
 					continue
 				var tone: float = 0.55 - 0.4 * d.x - 0.35 * d.y
 				var step: int = 1 + clampi(int(tone * 5.0), 0, 4)
-				_dot(image, x, y, [Color("1f5f6e"), Color("2f8a8c"), Color("4fb0a2"),
-					Color("84d0b4"), Color("c4ecca")][step - 1])
+				_dot(
+					image,
+					x,
+					y,
+					[
+						Color("1f5f6e"),
+						Color("2f8a8c"),
+						Color("4fb0a2"),
+						Color("84d0b4"),
+						Color("c4ecca")
+					][step - 1]
+				)
 		_block(image, Rect2i(9, 31, 36, 3), _color("plaster", 5))
 		_block(image, Rect2i(26, 1, 2, 7), Color("d9952b"))
 		_block(image, Rect2i(25, 2, 4, 3), Color("ffd860"))
@@ -569,8 +581,16 @@ func _obelisk() -> Image:
 		var half: float = lerpf(5.0, 8.0, (y - 14) / 58.0) if y >= 14 else (y - 4) * 0.5
 		for x: int in range(ceili(24 - half), floori(24 + half)):
 			var step: int = 4 if x < 23 else 2
-			_dot(image, x, y, Color("ffd860") if y < 14 and x < 23 else (
-				Color("d9952b") if y < 14 else _color("sandstone", step)))
+			_dot(
+				image,
+				x,
+				y,
+				(
+					Color("ffd860")
+					if y < 14 and x < 23
+					else (Color("d9952b") if y < 14 else _color("sandstone", step))
+				)
+			)
 	# Marks nobody reads any more.
 	for i: int in 5:
 		var y: int = 22 + i * 9
@@ -606,7 +626,10 @@ func _ship() -> Image:
 			var d: float = Vector2(x - (72.0 + belly * 0.6), y - 38.0).length()
 			if d < 11.0:
 				key = Color("d8703a") if d < 8.0 else Color("ffc24d")
-			elif d < 16.0 and int(rad_to_deg(atan2(y - 38.0, x - 72.0 - belly * 0.6)) + 360) % 45 < 14:
+			elif (
+				d < 16.0
+				and int(rad_to_deg(atan2(y - 38.0, x - 72.0 - belly * 0.6)) + 360) % 45 < 14
+			):
 				key = Color("ffc24d")
 			_dot(image, x, y, key)
 	_branch(image, Vector2(40, 12), Vector2(100, 12), 1.5, 1.5, "bark")

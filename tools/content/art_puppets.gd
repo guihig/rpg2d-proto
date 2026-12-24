@@ -101,11 +101,7 @@ const BAKED: Array[Array] = [
 	],
 	["chaplain", [1, 1, 4, 4, 0], [&"moonsilk_hat", &"elder_shawl", &"adept_robe", &"soft_shoes"]],
 	# The Amberlands
-	[
-		"spicer",
-		[2, 1, 1, 0, 1],
-		[&"violet_scarf", &"merchant_apron", &"dark_trousers", &"sandals"]
-	],
+	["spicer", [2, 1, 1, 0, 1], [&"violet_scarf", &"merchant_apron", &"dark_trousers", &"sandals"]],
 	[
 		"harbormaster",
 		[3, 4, 4, 1, 1],

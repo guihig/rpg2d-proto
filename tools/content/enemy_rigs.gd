@@ -445,9 +445,7 @@ func _crab(view: int, i: int, pose: HeroMotion.Pose) -> void:
 				var out: int = 1 if side == 0 else -1
 				var middle: int = 12 if side == 0 else 11
 				hip = Vector2i(middle + out * 4, 16 + n)
-				foot = Vector2i(
-					middle + out * (_rig.wide - n * 2), 19 + n + step.y
-				)
+				foot = Vector2i(middle + out * (_rig.wide - n * 2), 19 + n + step.y)
 			var key: Color = HeroPieces.tone(_rig.legs, 1 if far else 2)
 			var length: int = maxi(1, maxi(absi(foot.x - hip.x), absi(foot.y - hip.y)))
 			for k: int in length + 1:

@@ -161,6 +161,8 @@ const ZONES: Array[Dictionary] = [
 
 ## The whole map in cells. Everything outside COAST is sea; the coast stays at
 ## least 10 cells inside so there is always open water at the edge.
+## Round the pools off and drop puddles (LandBuilder._tidy_pools).
+const TIDY_POOLS: bool = false
 const WORLD: Rect2i = Rect2i(-81, -132, 288, 216)
 ## The shoreline (clockwise from the north-west), roughened by noise.
 const COAST: PackedVector2Array = [

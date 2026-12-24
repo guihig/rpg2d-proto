@@ -8,10 +8,10 @@
 
 [sub_resource type="Resource" id="Resource_6y64b"]
 script = ExtResource("5_yv834")
-max_hp = 467
-attack = 16
+max_hp = 647
+attack = 22
 defense = 14
-move_speed = 26.0
+move_speed = 34.0
 crit_chance = 0.0
 
 [resource]
@@ -20,8 +20,8 @@ id = &"clay_colossus"
 display_name = "Clay Colossus"
 voice = &"stone"
 stats = SubResource("Resource_6y64b")
-xp = 100
-skill_xp_scale = 0.24
+xp = 89
+skill_xp_scale = 0.17
 level = 14
 loot_table = ExtResource("1_ew6ve")
 gold_min = 25
@@ -30,4 +30,5 @@ gold_chance = 0.85
 aggro_range = 115.0
 leash_range = 230.0
 attack_range = 74.0
-attack_cooldown = 2.2
+attack_cooldown = 1.7
+steady = true

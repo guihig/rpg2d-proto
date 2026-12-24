@@ -38,6 +38,8 @@ const ROLE_NAMES: Dictionary[int, String] = {MELEE: "Melee", RANGED: "Ranged", C
 @export var attack_cooldown: float = 1.2
 ## Ranged enemies keep this distance (0 = walk straight in).
 @export var preferred_distance: float = 0.0
+## Once it has started a lunge or a shot, hits don't stop it (a stun does).
+@export var steady: bool = false
 ## Bullet patterns, used in order by ranged attacks.
 @export var patterns: Array[BulletPattern] = []
 ## A melee fighter that also shoots does it from farther than `attack_range`, up

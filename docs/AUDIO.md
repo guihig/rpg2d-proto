@@ -52,6 +52,9 @@ so you hear the place. An open menu muffles the music. Caves add an echo to the 
 The pieces share a four-note motif (the "lantern theme", steps 5 1 2 3 of the scale), so the
 world sounds like one place. New pieces should use it somewhere.
 
+Two regions can share a piece: `Soundscape.SHARED` (Saltwind Coast plays Palmshade's, Redstep Mesa
+plays Gildsand's). The Amberlands have their own background sound, `shore` and `dunes`.
+
 ## Volumes
 `SoundMix` makes the buses in code: Music, Effects, Ambience, and Interface (follows Effects).
 The player sets 0 to 10 on the Esc page or with "Sound" on the title (`SettingsScreen`); it is

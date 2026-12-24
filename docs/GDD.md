@@ -79,10 +79,10 @@ Warrior and Rogue skills cost no mana (their pools are tiny); cooldowns gate the
 - Enemy types: **melee** (telegraphed lunge), **ranged** (quick shots, any hit stops them) and
   **caster** (1–2 s casts that ignore hits; only an interrupt stops them), or a mix of two.
   Spells are wide patterns, fire or mire underfoot, and heals for hurt allies. Nests hatch by
-  casting. A cast that gets through hits 2.2x as hard as a shot with a third more bullets, and
+  casting. Heavy fighters are **steady**: hits don't stop a lunge they have started, a stun does. A cast that gets through hits 2.2x as hard as a shot with a third more bullets, and
   heals mend every hurt ally around. Later: elite modifiers.
 - Enemy life is set in hits: an enemy of your level takes 4 (bats, spiders, dewlings) to 11
-  (sentinels) basic attacks, most of them 6–7.
+  (sentinels) basic attacks, most of them 6–7. In the Amberlands it is 8–12, and 18 for a colossus.
 - Heavy boss blows show a shielded cast bar: dodge them, they can't be interrupted. A boss
   whose cast is broken stands open for 1.2 s.
 - Bosses: 2–3 phases with telegraphed patterns.

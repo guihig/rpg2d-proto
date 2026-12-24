@@ -8,6 +8,7 @@ const WISP: PackedScene = preload("res://src/entities/enemies/wisp.tscn")
 const SPIDER: PackedScene = preload("res://src/entities/enemies/cave_spider.tscn")
 const CUTTER: PackedScene = preload("res://src/entities/enemies/lampless_cutter.tscn")
 const ASHBOUND: PackedScene = preload("res://src/entities/enemies/ashbound.tscn")
+const REAVER: PackedScene = preload("res://src/entities/enemies/mesa_reaver.tscn")
 const NEST: PackedScene = preload("res://src/entities/enemies/nest/silk_clutch.tscn")
 const WARDEN: PackedScene = preload("res://src/entities/enemies/boss/hollow_warden.tscn")
 const POOL_SCRIPT: GDScript = preload("res://src/combat/projectiles/projectile_pool.gd")
@@ -193,6 +194,22 @@ func test_a_bash_stuns_even_without_a_cast() -> void:
 	assert_eq(spider.state_machine.get_current_name(), &"Hurt", "hits don't wake it")
 	await wait_seconds(0.7)
 	assert_ne(spider.state_machine.get_current_name(), &"Hurt")
+
+
+func test_a_steady_enemy_finishes_its_lunge_unless_stunned() -> void:
+	await _make(&"warrior")
+	var reaver: Enemy = _spawn(REAVER, Vector2(40, 0))
+	var spider: Enemy = _spawn(SPIDER, Vector2(-40, 0))
+	for enemy: Enemy in [reaver, spider]:
+		enemy.health.set_max_health(200)
+		enemy.health.heal(200)
+		enemy.state_machine.transition_to(&"Attack")
+		enemy.hurtbox.receive(DamageInfo.create(1, &"player"))
+	assert_true(reaver.data.steady)
+	assert_eq(reaver.state_machine.get_current_name(), &"Attack", "a hit doesn't stop it")
+	assert_eq(spider.state_machine.get_current_name(), &"Hurt", "others flinch")
+	reaver.stun(1.0)
+	assert_eq(reaver.state_machine.get_current_name(), &"Hurt", "a stun stops it")
 
 
 func test_nothing_to_break_costs_nothing() -> void:

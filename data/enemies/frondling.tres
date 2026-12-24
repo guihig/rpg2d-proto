@@ -10,8 +10,8 @@
 
 [sub_resource type="Resource" id="Resource_7gxel"]
 script = ExtResource("5_fthwu")
-max_hp = 200
-attack = 2
+max_hp = 267
+attack = 4
 defense = 4
 move_speed = 34.0
 crit_chance = 0.0
@@ -23,8 +23,8 @@ display_name = "Frondling"
 roles = 4
 voice = &"plant"
 stats = SubResource("Resource_7gxel")
-xp = 38
-skill_xp_scale = 0.22
+xp = 36
+skill_xp_scale = 0.16
 level = 11
 loot_table = ExtResource("1_gckdl")
 gold_min = 5
@@ -33,6 +33,6 @@ gold_chance = 0.4
 aggro_range = 140.0
 leash_range = 240.0
 attack_range = 135.0
-attack_cooldown = 1.9
+attack_cooldown = 1.5
 preferred_distance = 95.0
 spells = Array[ExtResource("4_kvydk")]([ExtResource("5_ttpon"), ExtResource("6_kvydk")])

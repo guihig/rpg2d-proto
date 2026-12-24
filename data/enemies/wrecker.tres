@@ -9,8 +9,8 @@
 
 [sub_resource type="Resource" id="Resource_aftrk"]
 script = ExtResource("5_ufu7k")
-max_hp = 187
-attack = 2
+max_hp = 249
+attack = 4
 defense = 3
 move_speed = 48.0
 crit_chance = 0.0
@@ -22,8 +22,8 @@ display_name = "Wrecker"
 roles = 2
 voice = &"folk"
 stats = SubResource("Resource_aftrk")
-xp = 32
-skill_xp_scale = 0.21
+xp = 29
+skill_xp_scale = 0.16
 level = 10
 loot_table = ExtResource("1_x762o")
 gold_min = 8
@@ -32,6 +32,6 @@ gold_chance = 0.55
 aggro_range = 165.0
 leash_range = 270.0
 attack_range = 150.0
-attack_cooldown = 1.7
+attack_cooldown = 1.3
 preferred_distance = 105.0
 patterns = Array[ExtResource("2_ocoe1")]([ExtResource("3_ocoe1")])
