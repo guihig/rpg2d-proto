@@ -127,11 +127,13 @@ Follow-ups noticed during M2 (not blocking):
   skills, and the Might and Arcane major talents and capstones; full-screen wheel with find,
   zoom and refunds by mouse, keyboard and gamepad; skills 1 and 3 on the triggers
 - [ ] Talent wheel, second part: Wild, Spirit, Hunt and Shadow major talents and capstones
-- [ ] New UI (wooden bar and book):
+- [x] New UI (wooden bar and book):
   - [x] HUD: plank with skills between the life and mana lanterns, round minimap, quest list,
     boss plaque, pixel fonts
-  - [ ] Menus as an open book: bag, talents, skills, quests, map; then shop, stash, crafting
-- [ ] Art follow-ups: pixel font in the menus and floating numbers
+  - [x] Menus as an open book: bag (compares with worn gear), talents, skills, quests, map,
+    shop, stash, crafting; dialogue, title and character creator in the same look
+- [x] Pixel font everywhere (Tiny5 is the project's default font)
+- [ ] Art follow-ups: attack frames, particles
 
 ## Milestone 4+
 More classes, gathering/crafting skills, more content, balancing, export builds.

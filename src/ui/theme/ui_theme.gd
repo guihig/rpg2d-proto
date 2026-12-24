@@ -97,24 +97,18 @@ static func wrap(text: String, width: float, size: int = FONT_SIZE) -> PackedStr
 	return result
 
 
-## A small flat button (no padding) added to `parent` at `rect`. Size is set
+## A small button that takes no focus, added to `parent` at `rect`. Size is set
 ## after add_child because the theme resizes a Control when it enters the tree.
 static func small_button(parent: Control, text: String, rect: Rect2) -> Button:
 	var button: Button = Button.new()
 	button.text = text
 	button.focus_mode = Control.FOCUS_NONE
-	button.add_theme_font_size_override(&"font_size", FONT_SIZE)
-	var style: StyleBoxFlat = StyleBoxFlat.new()
-	style.bg_color = PANEL
-	style.border_color = BORDER
-	style.set_border_width_all(1)
-	style.set_content_margin_all(0)
-	var hover: StyleBoxFlat = style.duplicate()
-	hover.border_color = ACCENT
 	for state: StringName in [&"normal", &"focus", &"disabled"]:
-		button.add_theme_stylebox_override(state, style)
+		button.add_theme_stylebox_override(state, BookArt.patch(BookSheet.BUTTON_PLAIN, 0))
 	for state: StringName in [&"hover", &"pressed"]:
-		button.add_theme_stylebox_override(state, hover)
+		button.add_theme_stylebox_override(state, BookArt.patch(BookSheet.BUTTON, 0))
+	for state: StringName in [&"font_color", &"font_hover_color", &"font_pressed_color"]:
+		button.add_theme_color_override(state, Paper.INK)
 	parent.add_child(button)
 	button.position = rect.position
 	button.size = rect.size

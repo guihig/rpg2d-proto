@@ -1,17 +1,17 @@
 class_name TalentScreen
-extends MenuScreen
-## The talent wheel, full screen: pick a talent to see its price and path, pick
-## it again to take it (with the path) or give it back. A second page lists the
-## class skills (keys 1–3) as the talents tune them.
-## Arrows/stick: move · Enter/click: take or refund · +/- or wheel: zoom ·
-## F: find · 1: skills · T/Esc: close.
+extends BookPage
+## The talent wheel, full screen in a wooden frame: pick a talent to see its
+## price and path, pick it again to take it (with the path) or give it back.
+## Arrows/stick: move · Enter/click: take or refund · +/-, triggers or wheel:
+## zoom · F: find · 1: skills page · T/Esc: close.
 
 const SCREEN: Rect2 = Rect2(0, 0, 480, 270)
-const CARD: Rect2 = Rect2(6, 192, 176, 72)
-const HINT: String = "Enter/click: take or refund  ·  +/-: zoom  ·  F: find  ·  Esc: close"
-const HINT_PAD: String = "A: take or refund  ·  LB/RB: zoom  ·  LT: skills  ·  B: close"
-const TOP_BAR: float = 24.0
-const HINT_BAR: Rect2 = Rect2(182, 252, 298, 18)
+const CARD: Rect2 = Rect2(10, 174, 176, 76)
+const HINT: String = "Enter: take or refund   +/-: zoom   F: find"
+const HINT_PAD: String = "A: take or refund   LT/RT: zoom"
+const TOP_BAR: Rect2 = Rect2(-4, -4, 488, 30)
+const BOTTOM_BAR: Rect2 = Rect2(-4, 252, 488, 24)
+const FRAME_SIDE: float = 6.0
 const DIRECTIONS: Dictionary[StringName, Vector2] = {
 	&"move_left": Vector2.LEFT,
 	&"move_right": Vector2.RIGHT,
@@ -27,7 +27,6 @@ const KIND_NAMES: Dictionary[TalentData.Kind, String] = {
 }
 
 var view: WheelView
-var _header: Label
 var _points: Label
 var _card: Panel
 var _name: Label
@@ -35,15 +34,22 @@ var _kind: Label
 var _effect: Label
 var _status: Label
 var _find: LineEdit
-var _skill_page: Panel
-var _skill_rows: VBoxContainer
-var _page_button: Button
 var _reset_button: Button
 ## Stick held over: one step per push.
 var _stick_held: bool = false
 
 
+func page() -> Page:
+	return Page.TALENTS
+
+
+func open_action() -> StringName:
+	return &"talents"
+
+
 func _build(parent: Control) -> void:
+	_book.visible = false
+	_hint.visible = false
 	parent.position = SCREEN.position
 	parent.size = SCREEN.size
 	view = WheelView.new()
@@ -52,43 +58,54 @@ func _build(parent: Control) -> void:
 	view.size = SCREEN.size
 	view.selected.connect(func(_spot: int) -> void: _refresh())
 	view.picked.connect(_pick)
-	_build_top(parent)
+	_build_frame(parent)
 	_build_card(parent)
-	_build_skill_page(parent)
-	_message.position = Vector2(188, 255)
+	_message.autowrap_mode = TextServer.AUTOWRAP_OFF
+	_message.position = Vector2(100, 256)
+	_message.size = Vector2(270, 10)
 	parent.move_child(_message, -1)
+	# The tabs hang on the frame, over the wheel.
+	var root: Node = parent.get_parent()
+	for other: Page in _tabs:
+		root.move_child(_tabs[other], -1)
 
 
-func _build_top(parent: Control) -> void:
-	_bar(parent, Rect2(0, 0, SCREEN.size.x, TOP_BAR))
-	_bar(parent, HINT_BAR)
-	_header = label("", UiTheme.ACCENT)
-	_header.position = Vector2(8, 5)
-	parent.add_child(_header)
-	_points = label("", UiTheme.GOOD)
-	_points.position = Vector2(122, 5)
+func _build_frame(parent: Control) -> void:
+	var side: Vector2 = Vector2(FRAME_SIDE + 4.0, SCREEN.size.y)
+	for rect: Rect2 in [
+		Rect2(Vector2(-4, 0), side),
+		Rect2(Vector2(SCREEN.size.x - FRAME_SIDE, 0), side),
+		TOP_BAR,
+		BOTTOM_BAR
+	]:
+		_plank(parent, rect)
+	_points = label("", BookArt.GOLD_RING)
 	parent.add_child(_points)
+	_points.position = Vector2(364, 9)
+	_points.size = Vector2(108, 10)
+	_points.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	_find = LineEdit.new()
 	_find.placeholder_text = "F: find"
-	_find.add_theme_stylebox_override(&"normal", UiTheme.box(UiTheme.BG, UiTheme.BORDER, 1, 4, 0))
 	_find.text_changed.connect(_on_find_changed)
 	_find.text_submitted.connect(_on_find_submitted)
 	parent.add_child(_find)
-	_find.position = Vector2(272, 4)
+	_find.position = Vector2(10, 254)
 	_find.size = Vector2(80, 14)
-	_page_button = UiTheme.small_button(parent, "1: Skills", Rect2(356, 4, 50, 14))
-	_page_button.pressed.connect(_flip_page)
-	_reset_button = UiTheme.small_button(parent, "Refund all", Rect2(410, 4, 62, 14))
+	_reset_button = UiTheme.small_button(parent, "Refund all", Rect2(414, 254, 56, 14))
 	_reset_button.pressed.connect(_reset)
 
 
-## A dark strip so text never sits on top of the wheel.
-func _bar(parent: Control, rect: Rect2) -> void:
-	var bar: ColorRect = ColorRect.new()
-	bar.color = WheelView.DARK
-	parent.add_child(bar)
-	bar.position = rect.position
-	bar.size = rect.size
+func _plank(parent: Control, rect: Rect2) -> void:
+	var plank: NinePatchRect = NinePatchRect.new()
+	plank.texture = BookArt.SHEET
+	plank.region_rect = BookSheet.PLANK
+	for edge: Side in [SIDE_LEFT, SIDE_TOP, SIDE_RIGHT, SIDE_BOTTOM]:
+		plank.set_patch_margin(edge, BookSheet.PATCH_MARGIN)
+	plank.axis_stretch_horizontal = NinePatchRect.AXIS_STRETCH_MODE_TILE
+	plank.axis_stretch_vertical = NinePatchRect.AXIS_STRETCH_MODE_TILE
+	parent.add_child(plank)
+	plank.position = rect.position
+	plank.size = rect.size
 
 
 func _build_card(parent: Control) -> void:
@@ -97,111 +114,43 @@ func _build_card(parent: Control) -> void:
 	_card.position = CARD.position
 	_card.size = CARD.size
 	_card.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_name = _card_line(3, UiTheme.ACCENT)
-	_kind = _card_line(14, UiTheme.TEXT_DIM)
-	_effect = _card_line(26, UiTheme.TEXT)
-	_status = _card_line(58, UiTheme.GOOD)
+	_name = _card_line(5, Paper.ACCENT)
+	_kind = _card_line(15, Paper.DIM)
+	_effect = _card_line(28, Paper.INK)
+	_status = _card_line(61, Paper.GOOD)
 
 
 func _card_line(y: float, color: Color) -> Label:
 	var line: Label = label("", color)
-	line.position = Vector2(6, y)
-	line.add_theme_constant_override(&"line_spacing", -1)
+	line.position = Vector2(8, y)
 	_card.add_child(line)
 	return line
-
-
-func _build_skill_page(parent: Control) -> void:
-	_skill_page = Panel.new()
-	parent.add_child(_skill_page)
-	_skill_page.position = Vector2(20, 26)
-	_skill_page.size = Vector2(440, 222)
-	_skill_page.add_theme_stylebox_override(&"panel", UiTheme.box(UiTheme.BG, UiTheme.BORDER))
-	_skill_rows = VBoxContainer.new()
-	_skill_rows.position = Vector2(10, 10)
-	_skill_rows.add_theme_constant_override(&"separation", 10)
-	_skill_page.add_child(_skill_rows)
 
 
 func _on_open() -> void:
 	_find.text = ""
 	view.show_book(character().talents)
-	_show_skills(false)
-
-
-func is_showing_skills() -> bool:
-	return _skill_page.visible
-
-
-func _flip_page() -> void:
-	_show_skills(not _skill_page.visible)
-
-
-func _show_skills(on: bool) -> void:
-	_skill_page.visible = on
-	_card.visible = not on
-	_page_button.text = "1: Talents" if on else "1: Skills"
-	if on:
-		_fill_skills()
-		say("1: talents  ·  Esc: close")
-	else:
-		say(HINT if Input.get_connected_joypads().is_empty() else HINT_PAD)
-		view.grab_focus.call_deferred()
+	say(HINT if Input.get_connected_joypads().is_empty() else HINT_PAD)
+	view.grab_focus.call_deferred()
 	_refresh()
 
 
-## The class's three skills with the talents applied, and which ones apply.
-func _fill_skills() -> void:
-	for child: Node in _skill_rows.get_children():
-		child.queue_free()
-	var c: Character = character()
-	for slot: int in c.class_data.skills.size():
-		var skill: SkillData = c.talents.tuned_skill(c.class_data.skills[slot])
-		var row: HBoxContainer = HBoxContainer.new()
-		row.add_theme_constant_override(&"separation", 6)
-		var icon: TextureRect = TextureRect.new()
-		icon.texture = skill.icon
-		icon.custom_minimum_size = Vector2(16, 16)
-		icon.stretch_mode = TextureRect.STRETCH_KEEP_CENTERED
-		var unlocked: bool = c.level >= skill.unlock_level
-		if not unlocked:
-			icon.modulate = Color(0.4, 0.4, 0.45)
-		row.add_child(icon)
-		var status: String = "" if unlocked else "  (unlocks at level %d)" % skill.unlock_level
-		var column: VBoxContainer = VBoxContainer.new()
-		column.add_child(
-			label(
-				"[%d] %s%s\n%s" % [slot + 1, skill.summary(), status, skill.description],
-				UiTheme.TEXT if unlocked else UiTheme.TEXT_DIM
-			)
-		)
-		var names: PackedStringArray = _talents_on(skill)
-		if not names.is_empty():
-			var lines: PackedStringArray = UiTheme.wrap("Talents: " + ", ".join(names), 390.0)
-			column.add_child(label("\n".join(lines), UiTheme.GOOD))
-		row.add_child(column)
-		_skill_rows.add_child(row)
-
-
-func _talents_on(skill: SkillData) -> PackedStringArray:
-	var names: PackedStringArray = []
-	for talent: TalentData in character().talents.taken_talents():
-		if talent.changes_skill(skill):
-			names.append("%s (%s)" % [talent.display_name, talent.description.trim_suffix(".")])
-	return names
+## The bottom bar is wood, so news is written light on it.
+func say(text: String, color: Color = Paper.DIM) -> void:
+	var light: Dictionary[Color, Color] = {Paper.GOOD: UiTheme.GOOD, Paper.BAD: Color("ff9d8a")}
+	super.say(text, light.get(color, PixelText.CREAM))
 
 
 func _refresh() -> void:
 	var talents: TalentBook = character().talents
 	var wheel: TalentWheel = talents.wheel
 	var free: int = talents.points_free()
-	_header.text = "%s · talent wheel" % talents.class_data.display_name
 	_points.text = "%d of %d points left" % [free, talents.points_total()]
 	var talent: TalentData = wheel.talents[view.spot]
 	var wedge: int = wheel.wedges[view.spot]
 	_name.text = talent.display_name
-	_kind.text = "%s · %s" % [KIND_NAMES[talent.kind], wheel.wedge_names[wedge]]
-	_effect.text = "\n".join(UiTheme.wrap(talent.description, CARD.size.x - 14.0))
+	_kind.text = "%s, %s" % [KIND_NAMES[talent.kind], wheel.wedge_names[wedge]]
+	_effect.text = "\n".join(UiTheme.wrap(talent.description, CARD.size.x - 16.0))
 	if talent.kind == TalentData.Kind.SMALL:
 		_effect.text = "Leads on to stronger talents."
 	var reason: String = talents.block_reason(view.spot)
@@ -216,7 +165,7 @@ func _refresh() -> void:
 		_status.text = "Take for %d point%s" % [price, "" if price == 1 else "s"]
 	else:
 		_status.text = reason
-	_status.add_theme_color_override(&"font_color", UiTheme.GOOD if good else UiTheme.BAD)
+	_status.add_theme_color_override(&"font_color", Paper.GOOD if good else Paper.BAD)
 
 
 ## Takes the talent and the path to it, or gives it back.
@@ -229,9 +178,9 @@ func _pick(spot: int) -> void:
 		var freed: int = talents.refund(spot)
 		say("Refunded %d point%s." % [freed, "" if freed == 1 else "s"])
 	elif talents.learn(spot):
-		say("Learned %s." % talent.display_name, UiTheme.GOOD)
+		say("Learned %s." % talent.display_name, Paper.GOOD)
 	else:
-		say(talents.block_reason(spot) + ".", UiTheme.BAD)
+		say(talents.block_reason(spot) + ".", Paper.BAD)
 	view.refresh()
 	_refresh()
 
@@ -263,7 +212,7 @@ func _on_find_changed(text: String) -> void:
 func _on_find_submitted(_text: String) -> void:
 	view.grab_focus()
 	if view.matches.is_empty():
-		say("Nothing found.", UiTheme.BAD)
+		say("Nothing found.", Paper.BAD)
 		return
 	var next: int = (view.matches.find(view.spot) + 1) % view.matches.size()
 	view.select(view.matches[next])
@@ -273,7 +222,7 @@ func _on_find_submitted(_text: String) -> void:
 
 
 func _input(event: InputEvent) -> void:
-	if not visible or _skill_page.visible:
+	if not visible:
 		return
 	if _find.has_focus():
 		if event.is_action_pressed(&"ui_cancel"):
@@ -305,31 +254,22 @@ func _move(event: InputEvent) -> bool:
 func _command(event: InputEvent) -> bool:
 	var key: InputEventKey = event as InputEventKey
 	var code: Key = key.keycode if key != null and key.pressed else KEY_NONE
-	var pad: InputEventJoypadButton = event as InputEventJoypadButton
-	var button: JoyButton = pad.button_index if pad != null and pad.pressed else JOY_BUTTON_INVALID
+	var pulled: bool = event is InputEventJoypadMotion
 	if event.is_action_pressed(&"ui_accept"):
 		_pick(view.spot)
-	elif code in [KEY_PLUS, KEY_EQUAL, KEY_KP_ADD] or button == JOY_BUTTON_RIGHT_SHOULDER:
+	elif (
+		code in [KEY_PLUS, KEY_EQUAL, KEY_KP_ADD]
+		or (pulled and ClassSkills.is_press(event, &"skill_3"))
+	):
 		view.zoom_by(WheelView.ZOOM_STEP)
-	elif code in [KEY_MINUS, KEY_KP_SUBTRACT] or button == JOY_BUTTON_LEFT_SHOULDER:
+	elif (
+		code in [KEY_MINUS, KEY_KP_SUBTRACT] or (pulled and ClassSkills.is_press(event, &"skill_1"))
+	):
 		view.zoom_by(1.0 / WheelView.ZOOM_STEP)
 	elif code == KEY_F:
 		_find.grab_focus()
+	elif not pulled and event.is_action_pressed(&"skill_1"):
+		turn_to(Page.SKILLS)
 	else:
 		return false
 	return true
-
-
-func _unhandled_input(event: InputEvent) -> void:
-	if visible and ClassSkills.is_press(event, &"skill_1"):
-		_flip_page()
-		get_viewport().set_input_as_handled()
-		return
-	if event.is_action_pressed(&"talents"):
-		if visible:
-			close()
-		else:
-			open()
-		get_viewport().set_input_as_handled()
-		return
-	super._unhandled_input(event)

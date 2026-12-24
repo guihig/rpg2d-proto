@@ -220,8 +220,13 @@ weak spots, and ideas not yet done. Update it when you finish a feature (alongsi
   sign replaces it), gold (now on the bag screen), the class name, and the key line (shown only
   at level 1). The bar and the plaque fade while the hero is behind them.
   A blackletter title font was tried and dropped: "Warden" read as "Marden".
-  **Still to do:** the book for the menus (bag, talents, skills, quests, map); the menus still
-  have the old navy boxes and Godot's default font.
+- **New UI, part 2: the book** (2026-12-24): every menu is an open paper book in a leather
+  cover. Bag (I), talents (T), skills (P), quests (L, new) and map (M) are pages with tabs;
+  a page's key opens it, turns to it, or closes it, and PageUp/PageDown (LB/RB) turn pages.
+  Shop, stash and crafting use the same paper without tabs. The wheel keeps the whole screen
+  in a wooden frame: a page is too small for 528 spots. The bag says what changes against
+  the gear you wear. The HUD hides while a menu or dialogue is open. Tiny5 is the project's
+  default font, so world text (level tags, damage, names) uses it too.
 
 ## Design decisions and why
 - **Crafting** (`tools/content/craft_content.gd`):
@@ -344,7 +349,6 @@ the numbers to compare classes and catch regressions, not as absolute difficulty
   the High Pass.
 - Heroes walk and idle, but attacks are still the rotating weapon icon, and sprites only
   face left/right. The bot's test room still uses the old square walls (it's a dev room).
-  The menus and floating numbers still use Godot's default font.
 - No audio yet.
 - The top-down bot can't aim ranged attacks (should fake mouse input).
 - Mage is fragile in packed rooms.
@@ -360,7 +364,7 @@ the numbers to compare classes and catch regressions, not as absolute difficulty
 - Crafting, next steps: upgrading an item's affixes at the forge; Alchemy beyond healing
   (buffs, mana once spells use it); gathering tools or a short channel time; nodes that
   remember being picked across a reload.
-- Item tooltips that compare with what's equipped; armor with real stats/affixes as drops
+- Armor with real stats/affixes as drops
   (rare armor looks, recolors); a "transmog"-style look override; accessory slots.
 - Druid and smith prebaked looks are a bit uniformly brown.
 - Open world: wandering enemies/patrols; enemy level shown on the enemy; a minimap; the

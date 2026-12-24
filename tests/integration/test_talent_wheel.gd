@@ -246,9 +246,14 @@ func test_find_and_skill_page() -> void:
 	assert_eq(screen.view.matches.size(), 1)
 	screen._on_find_submitted("")
 	assert_eq(screen.view.spot, _spot(&"might_iron_vow"))
-	assert_false(screen.is_showing_skills())
+	var skills: SkillScreen = SkillScreen.new()
+	add_child_autofree(skills)
+	screen.view.grab_focus()
 	await _press(&"skill_1")
-	assert_true(screen.is_showing_skills())
+	assert_true(skills.is_open(), "key 1 turns to the skills")
+	assert_false(screen.is_open())
+	await _press(&"skill_1")
+	assert_true(screen.is_open(), "and back")
 	await _press(&"talents")
 	assert_false(screen.is_open())
 
@@ -265,10 +270,11 @@ func test_a_trigger_pull_casts_once() -> void:
 	assert_gt(player.skills.buff_left(&"battle_cry"), 0.0, "right trigger: skill 3")
 	_pull(JOY_AXIS_TRIGGER_RIGHT, 0.0)
 	await _open_screen(&"warrior")
+	var zoom: float = screen.view._zoom
 	for value: float in [0.6, 1.0]:
 		_pull(JOY_AXIS_TRIGGER_LEFT, value)
 		await wait_process_frames(3)
-	assert_true(screen.is_showing_skills(), "one flip per pull")
+	assert_almost_eq(screen.view._zoom, zoom / WheelView.ZOOM_STEP, 0.001, "one zoom per pull")
 	_pull(JOY_AXIS_TRIGGER_LEFT, 0.0)
 	await wait_process_frames(2)
 

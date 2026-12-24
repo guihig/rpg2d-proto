@@ -284,7 +284,7 @@ func _draw_names(view: Rect2) -> void:
 	for w: int in wheel.wedge_names.size():
 		var out: Vector2 = Vector2.from_angle(deg_to_rad(w * 60.0 - 120.0)) * (RIM - 45.0)
 		var tone: Color = wheel.wedge_colors[w].lerp(Color.WHITE, 0.25)
-		_name(out, wheel.wedge_names[w], tone, 10)
+		_name(out, wheel.wedge_names[w], tone)
 	for other: int in wheel.size():
 		var kind: TalentData.Kind = wheel.talents[other].kind
 		if kind == TalentData.Kind.START and _zoom < CLASS_NAME_ZOOM:
@@ -293,26 +293,20 @@ func _draw_names(view: Rect2) -> void:
 			_name(
 				wheel.positions[other] + Vector2(0, 130),
 				wheel.talents[other].display_name,
-				UiTheme.TEXT,
-				8
+				PixelText.CREAM
 			)
 		elif _zoom >= NAME_ZOOM and view.has_point(wheel.positions[other]):
 			if kind == TalentData.Kind.MAJOR or kind == TalentData.Kind.CAPSTONE:
 				_name(
 					wheel.positions[other] + Vector2(0, 76),
 					wheel.talents[other].display_name,
-					UiTheme.TEXT_DIM,
-					7
+					PixelText.CREAM
 				)
 
 
-## Text at a wheel position, always `font_size` pixels tall on screen.
-func _name(at: Vector2, text: String, color: Color, font_size: int) -> void:
-	var where: Vector2 = size / 2.0 + (at - _center) * _zoom
+## Text at a wheel position, always the same size on screen.
+func _name(at: Vector2, text: String, color: Color) -> void:
 	draw_set_transform(Vector2.ZERO)
-	var from: Vector2 = where - Vector2(60, -3)
-	draw_string_outline(
-		ThemeDB.fallback_font, from, text, HORIZONTAL_ALIGNMENT_CENTER, 120, font_size, 3, DARK
-	)
-	UiTheme.draw_text(self, from, text, color, font_size, HORIZONTAL_ALIGNMENT_CENTER, 120)
+	var where: Vector2 = size / 2.0 + (at - _center) * _zoom + Vector2(0, 3)
+	PixelText.draw(self, where, text, color, PixelText.Align.CENTER)
 	draw_set_transform(size / 2.0 - _center * _zoom, 0.0, Vector2.ONE * _zoom)

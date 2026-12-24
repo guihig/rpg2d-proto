@@ -13,7 +13,7 @@ var _time: float = 0.0
 
 
 func _ready() -> void:
-	theme = UiTheme.get_theme()
+	theme = Paper.get_theme()
 	set_anchors_preset(Control.PRESET_FULL_RECT)
 	_build_menu()
 	_build_class_select()
@@ -30,26 +30,25 @@ func _process(delta: float) -> void:
 
 
 func _draw() -> void:
-	draw_rect(Rect2(Vector2.ZERO, size), UiTheme.BG)
+	draw_rect(Rect2(Vector2.ZERO, size), PixelText.INK)
 	# Drifting embers.
 	for i: int in 40:
 		var x: float = fposmod(i * 53.7 + _time * (6.0 + i % 5), size.x)
 		var y: float = fposmod(i * 97.3 - _time * (10.0 + i % 7), size.y)
-		draw_rect(Rect2(roundf(x), roundf(y), 1, 1), Color(UiTheme.ACCENT, 0.15 + (i % 4) * 0.1))
+		draw_rect(Rect2(roundf(x), roundf(y), 1, 1), Color(HeroBar.GOLD, 0.15 + (i % 4) * 0.1))
 	if _creator != null and _creator.visible:
 		return
 	var bob: float = roundf(sin(_time * 2.0) * 2.0)
-	UiTheme.draw_text(
-		self, Vector2(0, 52 + bob), TITLE, UiTheme.ACCENT, 16, HORIZONTAL_ALIGNMENT_CENTER, size.x
-	)
-	UiTheme.draw_text(
+	# The title hangs on a plank, like Haven's signs.
+	var sign_at: Vector2 = Vector2(180, 32 + bob)
+	draw_style_box(BookArt.patch(BookSheet.PLANK), Rect2(sign_at, Vector2(120, 26)))
+	PixelText.draw_title(self, sign_at + Vector2(60, 18), TITLE, HeroBar.GOLD)
+	PixelText.draw(
 		self,
-		Vector2(0, 66),
-		"working title  ·  prototype build",
-		UiTheme.TEXT_DIM,
-		UiTheme.FONT_SIZE,
-		HORIZONTAL_ALIGNMENT_CENTER,
-		size.x
+		Vector2(size.x / 2.0, 72),
+		"working title, prototype build",
+		PixelText.CREAM,
+		PixelText.Align.CENTER
 	)
 
 
@@ -118,7 +117,7 @@ func _build_class_select() -> void:
 	_info.position = Vector2(48, 250)
 	_info.size = Vector2(384, 12)
 	_info.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_info.add_theme_color_override(&"font_color", UiTheme.TEXT_DIM)
+	_info.add_theme_color_override(&"font_color", PixelText.CREAM)
 	add_child(_info)
 
 
@@ -126,6 +125,7 @@ func _build_class_select() -> void:
 func _class_card(class_data: ClassData) -> Button:
 	var card: Button = Button.new()
 	card.custom_minimum_size = Vector2(144, 78)
+	card.add_theme_stylebox_override(&"normal", BookArt.patch(BookSheet.CARD))
 	card.pressed.connect(_open_creator.bind(class_data))
 	card.mouse_entered.connect(card.grab_focus)
 	card.focus_entered.connect(_on_card_focused.bind(class_data))
@@ -155,17 +155,16 @@ func _class_card(class_data: ClassData) -> Button:
 	box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	box.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	row.add_child(box)
-	box.add_child(_label(class_data.display_name, UiTheme.ACCENT))
+	box.add_child(_label(class_data.display_name, Paper.ACCENT))
 	var stats: StatBlock = class_data.base_stats
 	var main_stat: String = "MAG" if class_data.attack_stat == &"magic" else "ATK"
 	var main_value: int = stats.magic if class_data.attack_stat == &"magic" else stats.attack
 	box.add_child(
 		_label(
-			"HP %d %s %d DEF %d" % [stats.max_hp, main_stat, main_value, stats.defense],
-			UiTheme.TEXT
+			"HP %d %s %d DEF %d" % [stats.max_hp, main_stat, main_value, stats.defense], Paper.INK
 		)
 	)
-	var description: Label = _label(class_data.description, UiTheme.TEXT_DIM)
+	var description: Label = _label(class_data.description, Paper.INK)
 	description.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	description.custom_minimum_size = Vector2(108, 0)
 	box.add_child(description)

@@ -4,6 +4,8 @@ extends Control
 ## things that need you. It polls the player each frame (cheap) instead of
 ## wiring many signals.
 
+## Menus and dialogue hide this group while they are open.
+const GROUP: StringName = &"hud"
 const RIGHT: float = 472.0
 const LINE: float = 10.0
 ## Quests start here under the minimap, or higher where there is no minimap.
@@ -16,7 +18,7 @@ const BAG_SIGN: Vector2 = Vector2(139, 254)
 ## The keys, above the bar, until the first level-up.
 const HINT_LEVEL: int = 1
 const HINTS: Array[String] = [
-	"WASD move   J attack   Space dodge   E use", "B bag   T talents   M map   Esc close"
+	"WASD move   J attack   Space dodge   E use", "B bag   T talents   L quests   M map"
 ]
 const HINT_AT: Vector2 = Vector2(240, 199)
 
@@ -25,6 +27,7 @@ var plaque: BossPlaque
 
 
 func _ready() -> void:
+	add_to_group(GROUP)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	set_anchors_preset(Control.PRESET_FULL_RECT)
 	bar = HeroBar.new()
