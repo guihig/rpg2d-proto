@@ -1,0 +1,46 @@
+extends GutTest
+## The pixel fonts are only crisp at their own size, so all text goes through
+## PixelText, and they must have every sign that names and descriptions use.
+
+
+func _files(dir: String, ending: String) -> PackedStringArray:
+	var found: PackedStringArray = []
+	for file: String in DirAccess.get_files_at(dir):
+		if file.ends_with(ending):
+			found.append(dir.path_join(file))
+	for sub: String in DirAccess.get_directories_at(dir):
+		found.append_array(_files(dir.path_join(sub), ending))
+	return found
+
+
+func test_only_pixel_text_draws_strings() -> void:
+	for path: String in _files("res://src", ".gd"):
+		if path.ends_with("/pixel_text.gd"):
+			continue
+		var code: String = FileAccess.get_file_as_string(path)
+		assert_false("draw_string(" in code, "%s should use PixelText" % path)
+		assert_false("ThemeDB.fallback_font" in code, "%s should use PixelText" % path)
+
+
+func test_small_font_has_every_sign_in_the_content() -> void:
+	var missing: Dictionary[String, String] = {}
+	for path: String in _files("res://data", ".tres"):
+		for sign: String in FileAccess.get_file_as_string(path):
+			var code: int = sign.unicode_at(0)
+			if code > 126 and not PixelText.SMALL.has_char(code):
+				missing[sign] = path
+	assert_eq(missing.size(), 0, "missing: %s" % missing)
+
+
+func test_floating_text_moves_in_whole_pixels() -> void:
+	var world: Node2D = Node2D.new()
+	add_child_autofree(world)
+	Fx.float_text(world, Vector2(10.4, 50.7), "17", Color.WHITE)
+	var shown: FloatingText = world.get_child(0) as FloatingText
+	var start: float = shown.position.y
+	assert_eq(shown.position, shown.position.round())
+	await wait_seconds(0.2)
+	assert_lt(shown.position.y, start, "it rises")
+	assert_eq(shown.position, shown.position.round())
+	await wait_seconds(0.8)
+	assert_eq(world.get_child_count(), 0, "it goes away")

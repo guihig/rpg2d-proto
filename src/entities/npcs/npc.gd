@@ -164,12 +164,4 @@ func _draw() -> void:
 	var at: Vector2 = Vector2(10, -14)
 	draw_rect(Rect2(at.x - 4, at.y - 8, 8, 10), Color(0.05, 0.03, 0.08, 0.85))
 	draw_rect(Rect2(at.x - 4, at.y - 8, 8, 10), Color("ffd23f"), false, 1.0)
-	draw_string(
-		ThemeDB.fallback_font,
-		at + Vector2(-10, 0),
-		_marker,
-		HORIZONTAL_ALIGNMENT_CENTER,
-		20,
-		9,
-		Color("ffd23f")
-	)
+	PixelText.draw(self, at, _marker, Color("ffd23f"), PixelText.Align.CENTER, false)

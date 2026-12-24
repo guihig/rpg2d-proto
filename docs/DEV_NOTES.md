@@ -234,7 +234,9 @@ weak spots, and ideas not yet done. Update it when you finish a feature (alongsi
   Shop, stash and crafting use the same paper without tabs. The wheel keeps the whole screen
   in a wooden frame: a page is too small for 528 spots. The bag says what changes against
   the gear you wear. The HUD hides while a menu or dialogue is open. Tiny5 is the project's
-  default font, so world text (level tags, damage, names) uses it too.
+  default font, so world text (level tags, damage, names) uses it too. Later that day the last
+  strays joined `PixelText`: quest marks were drawn at size 9, names had no outline, and
+  damage numbers slid between pixels (`FloatingText` now moves in whole pixels).
 30. **Bigger loot pool** (2026-12-24): user: "we need to make this loot pool bigger… 1 or 2
     legendary weapons and armors for each class". 42 pieces became 139: 38 weapons, 3
     shields and 56 armor pieces added. "Armor for each class" was read as class-themed: any

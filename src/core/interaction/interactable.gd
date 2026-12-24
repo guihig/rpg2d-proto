@@ -59,15 +59,14 @@ static func closest(tree: SceneTree, from: Vector2) -> Interactable:
 func _draw() -> void:
 	if not focused:
 		return
-	var font: Font = ThemeDB.fallback_font
 	var text: String = "E: %s" % prompt
-	var y: float = prompt_offset.y
+	var at: Vector2 = prompt_offset.round()
 	if title != "":
-		draw_string(
-			font, Vector2(-60, y - 9), title, HORIZONTAL_ALIGNMENT_CENTER, 120, 8, Color.WHITE
-		)
-	var width: float = font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, 8).x
-	var box: Rect2 = Rect2(prompt_offset.x - width / 2.0 - 3, y - 8, width + 6, 11)
+		PixelText.draw(self, at + Vector2(0, -12), title, Color.WHITE, PixelText.Align.CENTER)
+	var width: float = ceilf(PixelText.width(text))
+	var box: Rect2 = Rect2(at.x - ceilf(width / 2.0) - 3, at.y - 8, width + 6, 11)
 	draw_rect(box, Color(0.05, 0.03, 0.08, 0.8))
 	draw_rect(box, PROMPT_COLOR, false, 1.0)
-	draw_string(font, Vector2(-60, y), text, HORIZONTAL_ALIGNMENT_CENTER, 120, 8, PROMPT_COLOR)
+	PixelText.draw(
+		self, Vector2(box.position.x + 3, at.y), text, PROMPT_COLOR, PixelText.Align.LEFT, false
+	)
