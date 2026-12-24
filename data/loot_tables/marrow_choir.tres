@@ -1,39 +1,44 @@
 [gd_resource type="Resource" script_class="LootTable" format=3]
 
-[ext_resource type="Script" path="res://src/items/loot_entry.gd" id="1_e6xao"]
-[ext_resource type="Resource" path="res://data/items/vowkeeper_helm.tres" id="2_ve310"]
-[ext_resource type="Resource" path="res://data/items/slagscale_hood.tres" id="3_yb2gy"]
-[ext_resource type="Resource" path="res://data/items/marrowsong_cowl.tres" id="4_kn3gj"]
-[ext_resource type="Resource" path="res://data/items/chorister_rod.tres" id="5_jngtd"]
-[ext_resource type="Resource" path="res://data/items/grinning_totem.tres" id="6_mhuy4"]
-[ext_resource type="Resource" path="res://data/items/marrow_wand.tres" id="7_mkssu"]
-[ext_resource type="Script" path="res://src/items/loot_table.gd" id="8_urw8f"]
-
-[sub_resource type="Resource" id="Resource_ebshl"]
-script = ExtResource("1_e6xao")
-item = ExtResource("2_ve310")
-
-[sub_resource type="Resource" id="Resource_ac43w"]
-script = ExtResource("1_e6xao")
-item = ExtResource("3_yb2gy")
+[ext_resource type="Script" path="res://src/items/loot_entry.gd" id="1_ve310"]
+[ext_resource type="Resource" path="res://data/items/vowkeeper_helm.tres" id="2_yb2gy"]
+[ext_resource type="Resource" path="res://data/items/slagscale_hood.tres" id="3_kn3gj"]
+[ext_resource type="Resource" path="res://data/items/marrowsong_cowl.tres" id="4_jngtd"]
+[ext_resource type="Resource" path="res://data/items/chorister_rod.tres" id="5_mhuy4"]
+[ext_resource type="Resource" path="res://data/items/grinning_totem.tres" id="6_mkssu"]
+[ext_resource type="Resource" path="res://data/items/marrow_wand.tres" id="7_urw8f"]
+[ext_resource type="Resource" path="res://data/items/ribcage_arbalest.tres" id="8_ebshl"]
+[ext_resource type="Script" path="res://src/items/loot_table.gd" id="9_ac43w"]
 
 [sub_resource type="Resource" id="Resource_8mxme"]
-script = ExtResource("1_e6xao")
-item = ExtResource("4_kn3gj")
+script = ExtResource("1_ve310")
+item = ExtResource("2_yb2gy")
 
 [sub_resource type="Resource" id="Resource_kb2op"]
-script = ExtResource("1_e6xao")
-item = ExtResource("5_jngtd")
+script = ExtResource("1_ve310")
+item = ExtResource("3_kn3gj")
 
 [sub_resource type="Resource" id="Resource_brwjs"]
-script = ExtResource("1_e6xao")
-item = ExtResource("6_mhuy4")
+script = ExtResource("1_ve310")
+item = ExtResource("4_jngtd")
 
 [sub_resource type="Resource" id="Resource_omf6l"]
-script = ExtResource("1_e6xao")
-item = ExtResource("7_mkssu")
+script = ExtResource("1_ve310")
+item = ExtResource("5_mhuy4")
+
+[sub_resource type="Resource" id="Resource_q7ph8"]
+script = ExtResource("1_ve310")
+item = ExtResource("6_mkssu")
+
+[sub_resource type="Resource" id="Resource_4vjn2"]
+script = ExtResource("1_ve310")
+item = ExtResource("7_urw8f")
+
+[sub_resource type="Resource" id="Resource_d2h66"]
+script = ExtResource("1_ve310")
+item = ExtResource("8_ebshl")
 
 [resource]
-script = ExtResource("8_urw8f")
+script = ExtResource("9_ac43w")
 personal = true
-entries = Array[ExtResource("1_e6xao")]([SubResource("Resource_ebshl"), SubResource("Resource_ac43w"), SubResource("Resource_8mxme"), SubResource("Resource_kb2op"), SubResource("Resource_brwjs"), SubResource("Resource_omf6l")])
+entries = Array[ExtResource("1_ve310")]([SubResource("Resource_8mxme"), SubResource("Resource_kb2op"), SubResource("Resource_brwjs"), SubResource("Resource_omf6l"), SubResource("Resource_q7ph8"), SubResource("Resource_4vjn2"), SubResource("Resource_d2h66")])

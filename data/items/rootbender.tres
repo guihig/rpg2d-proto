@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_xglog"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_8m7a8"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_0q8jr"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_6pqvb"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y7pq6"]
+atlas = ExtResource("2_8m7a8")
+region = Rect2(224, 1104, 16, 16)
+
+[sub_resource type="Resource" id="Resource_fdeys"]
+script = ExtResource("3_0q8jr")
+stat = &"crit_chance"
+flat = 0.03
+
+[sub_resource type="Resource" id="Resource_ann2x"]
+script = ExtResource("3_0q8jr")
+stat = &"max_hp"
+flat = 2.0
+
+[resource]
+script = ExtResource("4_6pqvb")
+slot = 9
+weapon_type = &"bow"
+modifiers = Array[ExtResource("3_0q8jr")]([SubResource("Resource_fdeys"), SubResource("Resource_ann2x")])
+shot_damage = 2
+affix_pool = ExtResource("1_xglog")
+dropped_by = "the Rootknot"
+id = &"rootbender"
+display_name = "Rootbender"
+icon = SubResource("AtlasTexture_y7pq6")
+rarity = 1
+value = 20
+description = "Cut from the living root. It still pulls back."

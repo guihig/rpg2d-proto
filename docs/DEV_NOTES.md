@@ -325,6 +325,13 @@ weak spots, and ideas not yet done. Update it when you finish a feature (alongsi
     - A ranged weapon's damage (`shot_damage`) counts for shots only, or two weapons would add up.
     - Enemy bullets have a red rim, since a hero's and an enemy's magic can share a color.
 
+41. **Bow drops from dungeon bosses** (2026-12-24, user: "go for the fixes"): each dungeon has a bow
+    and a crossbow of its own (`RANGED` in `<id>_items.gd`), one item per boss, themed to it. They
+    went to bosses that had little for the ranger, warrior and rogue. The Warden's list also got
+    the five legendary ranged weapons. An archer's chance of a ranged weapon is 17-33% per listed
+    boss, 12% from the Warden (6 of 11 bosses); a legendary from him is 7-10% (was 7-8%).
+    His list was already too long for the map page; long lists now have one line per item.
+
 ## Design decisions and why
 - **Crafting** (`tools/content/craft_content.gd`):
   - Recipes make items that also drop, so crafting is a reliable path to gear, not the only
@@ -508,7 +515,7 @@ legendary, 23% epic.
 ## Known issues / weak spots
 - All dungeons: the summoner still kills bosses fastest (about 1.5x the mage and druid), the mage dies most. Balance
   comes from bots at one level per dungeon. A drop left on the floor is lost if you die or leave.
-- No dungeon boss drops a bow or crossbow yet. For the warrior the bow is for foes they can't reach,
+- For the warrior the bow is for foes they can't reach,
   not for more damage. The "Gear tiers" table predates the ranged slot.
 - The raid is hard for the mage and the rogue (3 and 6 bot deaths in the last runs). Knobs:
   `SPELL_POWER`, `BOSS_POWER`, `TOUGHNESS` in `enemy_roles.gd`.

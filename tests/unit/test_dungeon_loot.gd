@@ -75,7 +75,7 @@ func test_boss_items_name_their_boss_and_drop_nowhere_else() -> void:
 			var gear: EquipmentData = entry.item as EquipmentData
 			if gear != null and gear.is_boss_only():
 				listed[entry.item.id] = boss
-	assert_eq(listed.size(), 14 + 22 + 24)
+	assert_eq(listed.size(), 16 + 24 + 26)
 	for item: ItemData in ItemDB.all_items():
 		var gear: EquipmentData = item as EquipmentData
 		if gear != null:
@@ -102,6 +102,18 @@ func test_class_bias_never_swaps_in_a_boss_item() -> void:
 			assert_false((got.item as EquipmentData).is_boss_only(), String(got.item.id))
 
 
+func test_every_dungeon_arms_every_class_from_afar() -> void:
+	for bosses: Array in [BOSSES.slice(0, 3), BOSSES.slice(3, 7), BOSSES.slice(7)]:
+		for id: StringName in CLASSES:
+			var found: int = 0
+			for boss: StringName in bosses:
+				for entry: LootEntry in _table(boss).entries_for(_class(id)):
+					var gear: EquipmentData = entry.item as EquipmentData
+					if gear != null and gear.is_boss_only():
+						found += int(gear.slot == EquipmentData.Slot.RANGED)
+			assert_gt(found, 0, "%s: a ranged weapon for a %s" % [bosses[0], id])
+
+
 func test_each_set_needs_several_bosses() -> void:
 	for id: StringName in SETS:
 		var gear_set: GearSetData = load("res://data/sets/%s.tres" % id) as GearSetData
@@ -122,7 +134,7 @@ func test_the_warden_offers_only_your_own_legendaries() -> void:
 				if not entry.item is EchoData:
 					legendaries += 1
 					assert_eq((entry.item as EquipmentData).made_for, id)
-		assert_between(legendaries, 2, 4, "%s has legendaries to hope for" % id)
+		assert_between(legendaries, 2, 5, "%s has legendaries to hope for" % id)
 
 
 func test_a_raid_run_lasts_a_day() -> void:

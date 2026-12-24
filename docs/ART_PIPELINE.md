@@ -184,10 +184,10 @@ Slots kept the roles of the old placeholder atlas, so maps and scenes didn't mov
 | cols 12–15, rows 4–8 | class skill icons (`assets/_source/art/skills.txt`), 18 in `skill_content.gd` order from (12,4): warrior, ranger, mage, rogue, summoner, druid, three each; then the six interrupts from (14,8) to (15,9) in class order |
 
 | row 53 | armor icons of the Hollow's sets (`GearLooksHollow`) |
-| row 54 | the Hollow's weapons (`assets/_source/art/hollow.txt`) |
+| row 54 | the Hollow's weapons, its bow and crossbow (`assets/_source/art/hollow.txt`), then the raid's (cols 8–9, `heart.txt`) |
 | rows 56–66 | the Hollow: bosses, Lampless, village, ruins, plants, seal posts (`hollow.txt`; regions in `dungeon_props.gd`) |
 | rows 67–68 | armor icons of the Burrows' and the raid's sets (`GearLooksDeep`, `heroes/gear_deep.txt`) |
-| row 69 | their weapons |
+| row 69 | their weapons; cols 14–15 the Burrows' bow and crossbow |
 | rows 70–75 | bosses 32×32: Gnawjaw, the Rootknot, the Overburden, Cinder Maw, Ashen Vow, Marrow Choir |
 | rows 72, 80 | small monsters (gnawer, ashbound, marrow piper) |
 | rows 76–79 | props · rows 80–81: ground hazards |

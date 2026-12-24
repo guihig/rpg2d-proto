@@ -1,6 +1,6 @@
 extends RefCounted
 ## What the three bosses of the Burrows drop (dungeon_gear.gd reads this): two
-## four-piece sets and six weapons, a hero's first themed gear.
+## four-piece sets and eight weapons, a hero's first themed gear.
 ##
 ## Balance: Gnawjaw and the Rootknot drop uncommon pieces, the Overburden rare
 ## ones. The full bonus comes at three pieces of four, since a hero outgrows the
@@ -8,6 +8,8 @@ extends RefCounted
 
 ## Icons of the weapons: atlas cell of the first; the rest follow, in WEAPONS order.
 const WEAPON_ICONS: Vector2i = Vector2i(0, 69)
+## The same for RANGED.
+const RANGED_ICONS: Vector2i = Vector2i(14, 69)
 ## Boss id -> name.
 const BOSSES: Dictionary[StringName, String] = {
 	&"gnawjaw": "Gnawjaw",
@@ -144,6 +146,27 @@ const WEAPONS: Dictionary[StringName, Array] = {
 		[[&"magic", 3], [&"defense", 1], [&"max_hp", 3]],
 		"Still holding on to something down there.",
 		&"rootknot"
+	],
+}
+## Bows and crossbows, in the format of WEAPONS; &"shot" as in ranged_content.gd.
+const RANGED: Dictionary[StringName, Array] = {
+	&"rootbender":
+	[
+		"Rootbender",
+		&"bow",
+		"UNCOMMON",
+		[[&"shot", 2], [&"crit_chance", 0.03], [&"max_hp", 2]],
+		"Cut from the living root. It still pulls back.",
+		&"rootknot"
+	],
+	&"propsplitter":
+	[
+		"Propsplitter",
+		&"crossbow",
+		"RARE",
+		[[&"shot", 3], [&"max_hp", 5]],
+		"It held up the roof until somebody needed it more.",
+		&"overburden"
 	],
 }
 ## The sets, in the format of set_content.gd. Any class may wear any of them.
