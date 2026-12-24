@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_2e63x"]
+[ext_resource type="Resource" path="res://data/items/iron_ore.tres" id="2_v8ve1"]
+[ext_resource type="Resource" path="res://data/items/iron_bar.tres" id="3_32x5t"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="4_68iur"]
+
+[sub_resource type="Resource" id="Resource_hvos7"]
+script = ExtResource("1_2e63x")
+item = ExtResource("2_v8ve1")
+count = 2
+
+[resource]
+script = ExtResource("4_68iur")
+id = &"amber_iron_bar"
+output = ExtResource("3_32x5t")
+ingredients = Array[ExtResource("1_2e63x")]([SubResource("Resource_hvos7")])
+xp = 10

@@ -222,7 +222,8 @@ HP (6× before; the slam/charge stayed). With 4 extra potions every class wins t
 at level 8 and 9 in 34–70 s, most drinking 3–5 potions; without them about half the
 bots die once.
 
-Phase 6 is done (2026-12-22): **gathering and Alchemy**. Herb patches and ore veins
+Phase 6 is done (2026-12-22): **gathering and Alchemy**. (Since 2026-12-24 the skill
+shows as Herbalism, and veins are worked with Mining: see DEV_NOTES history 44.) Herb patches and ore veins
 (`GatherNode` + `GatherData` in `data/gathering/`, placed by `world_layout.gd` GATHER):
 one herb per zone (Sunleaf in the meadow, Glowcap in the wood, Bogbloom in the marsh,
 Emberroot on the ridge; 7–8 patches each) and iron veins at the old quarry and on the

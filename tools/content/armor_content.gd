@@ -50,9 +50,9 @@ const SHOP: Array[StringName] = [
 ]
 ## [output, smithing level, gold, xp, {material: count}] for Tovin's forge.
 const RECIPES: Array[Array] = [
-	[&"squire_helm", 1, 8, 30, {&"iron_ore": 3}],
-	[&"iron_pauldrons", 1, 8, 30, {&"iron_ore": 3}],
-	[&"squire_mail", 2, 15, 50, {&"iron_ore": 5, &"spider_silk": 2}],
+	[&"squire_helm", 1, 8, 30, {&"iron_bar": 2}],
+	[&"iron_pauldrons", 1, 8, 30, {&"iron_bar": 2}],
+	[&"squire_mail", 2, 15, 50, {&"iron_bar": 3, &"spider_silk": 2}],
 ]
 
 var _builder: Object

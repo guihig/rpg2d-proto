@@ -59,7 +59,7 @@ func test_merchant_opens_shop_and_pauses() -> void:
 func test_forge_opens_craft_screen_and_crafts() -> void:
 	await _load_hub()
 	var character: Character = GameState.ensure_character()
-	character.inventory.add(ItemDB.get_item(&"iron_ore"), 5)
+	character.inventory.add(ItemDB.get_item(&"iron_bar"), 3)
 	character.add_gold(10)
 	hub.get_node(^"World/Forge").interactable.interact(hub.player)
 	var craft: CraftScreen = hub.get_node(^"CraftScreen")
@@ -71,7 +71,7 @@ func test_forge_opens_craft_screen_and_crafts() -> void:
 	assert_string_contains(focused.text, "Iron Sword", "warrior recipes come first")
 	focused.pressed.emit()
 	assert_eq(character.inventory.count_of(&"iron_sword"), 1)
-	assert_eq(character.inventory.count_of(&"iron_ore"), 0)
+	assert_eq(character.inventory.count_of(&"iron_bar"), 0)
 	assert_gt(character.skill_xp[&"smithing"], 0)
 	craft.close()
 	assert_false(get_tree().paused)

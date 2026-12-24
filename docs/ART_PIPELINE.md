@@ -199,6 +199,8 @@ Slots kept the roles of the old placeholder atlas, so maps and scenes didn't mov
 | rows 100–108 | the stone, floors, water and sand of the two Amberlands dungeons (`THEMES` in `art_terrain.gd`; ramps `cistern0–9`, `tomb0–9` in `scenery.gpl`) |
 | rows 109–112 | their armor icons, then their weapons |
 | rows 113–119 | their props, nests and floor hazards (`art/cistern.txt`, `art/tombs.txt`) |
+| rows 120–121 | mining (`assets/_source/art/mining.txt`): veins, rich veins and their spent looks, ore, gem, bar and pickaxe icons |
+| rows 122–123 | icons of the forged armor (`GearLooksForge`); the rest is free |
 
 **HUD** (`assets/ui/hud.png`, 256×128): carved wood and brass, painted by
 `tools/content/art_hud.gd` as part of build_art; `HudSheet` (`src/ui/hud/hud_sheet.gd`) holds

@@ -18,7 +18,7 @@ extends SceneTree
 ## the level). Hunters get a weapon a player would have found by then, path
 ## around walls, water and lava (A*) and dodge at most once per 0.8 s.
 ## Add "gather" to a hunt to pick every herb patch and vein it can on the way
-## (it fights what comes within 90 px); it prints harvests and Gathering XP.
+## (it fights what comes within 90 px); it prints harvests, veins and skill XP.
 ## Add "night" to start at 22:00 (night: camps a level higher, night-only
 ## camps out, moonpetals open), "dusk" to start at 19:00 (night falls in ~50 s).
 ##   godot --path . -s tools/autoplay.gd --write-movie out.avi --fixed-fps 30 -- 15 mage
@@ -95,7 +95,7 @@ const HUNTS: Dictionary = {
 const AMBER_SCENE: String = "res://src/world/overworld/amberlands.tscn"
 ## Hunts in the Amberlands: the hero wears that land's gear (EquipmentData.tier 2).
 const AMBER_HUNTS: Array[String] = ["coast", "palms", "dunes", "mesa"]
-## "gather": Gathering XP for the level a player would have by each zone
+## "gather": Herbalism and Mining XP for the level a player would have by each zone
 ## (levels 1, 3, 5, 7, 9, 11, 13, 15; XpCurve.skill_xp_for_level).
 const GATHER_XP: Dictionary = {
 	"meadow": 0,
@@ -189,9 +189,12 @@ var _path_goal: Vector2i = Vector2i.ZERO
 var _path_age: float = 0.0
 ## Total XP when the run started (to report XP per minute).
 var _xp_start: int = 0
-## "gather": herb patches and veins harvested.
+## "gather": herb patches and veins harvested (and how many were veins).
 var _gather: bool = false
 var _harvests: int = 0
+var _veins: int = 0
+## Holding interact at a vein.
+var _working: bool = false
 var _gather_target: Node2D = null
 var _gather_timer: float = 0.0
 var _interact_wait: float = 0.0
@@ -222,7 +225,7 @@ func _initialize() -> void:
 		_tour = HUB_TOUR.duplicate()
 		character.call(&"add_gold", 100)
 		var bag: Object = character.get(&"inventory")
-		bag.call(&"add", load("res://data/items/iron_ore.tres"), 10)
+		bag.call(&"add", load("res://data/items/iron_bar.tres"), 8)
 		bag.call(&"add", load("res://data/items/spider_silk.tres"), 6)
 		bag.call(&"add", load("res://data/items/sunleaf.tres"), 6)
 		change_scene_to_file(HUB_SCENE)
@@ -230,7 +233,8 @@ func _initialize() -> void:
 		_hunt = true
 		_gather = "gather" in args
 		if _gather:
-			character.call(&"add_skill_xp", &"gathering", GATHER_XP[args[2]])
+			for skill: StringName in [&"gathering", &"mining"]:
+				character.call(&"add_skill_xp", skill, GATHER_XP[args[2]])
 		var hunt: Array = HUNTS[args[2]]
 		_tier = 2 if args[2] in AMBER_HUNTS else 1
 		_level_up(character, _level_arg(args, hunt[0]))
@@ -730,8 +734,12 @@ func _go_gather(player: Node2D, enemy: Node2D, delta: float) -> bool:
 	_interact_wait -= delta
 	if is_instance_valid(_gather_target) and not _gather_target.call(&"is_ready"):
 		_harvests += 1
+		if _gather_target.get(&"data").get(&"work_time") > 0.0:
+			_veins += 1
 		_gather_target = null
+		_work(false)
 	if enemy != null and enemy.global_position.distance_to(player.global_position) < 90.0:
+		_work(false)
 		return false
 	var node: Node2D = _closest_gather_node(player)
 	if node == null:
@@ -739,18 +747,31 @@ func _go_gather(player: Node2D, enemy: Node2D, delta: float) -> bool:
 	if node != _gather_target:
 		_gather_target = node
 		_gather_timer = 0.0
+		_work(false)
 	_gather_timer += delta
 	if _gather_timer > 25.0:
 		_ignored[node] = _time + 60.0
+		_work(false)
 		return false
 	if node.global_position.distance_to(player.global_position) > 12.0:
 		_set_move(_steer(player, node.global_position + Vector2(0, 6)))
 	else:
 		_set_move(Vector2.ZERO)
 		if _interact_wait <= 0.0:
-			_tap(&"interact")
 			_interact_wait = 0.4
+			if node.get(&"data").get(&"work_time") <= 0.0:
+				_tap(&"interact")
+			elif player.get(&"state_machine").get(&"current").name != &"Work":
+				# Press again after a hit made the hero drop the work.
+				_work(false)
+				_work(true)
 	return true
+
+
+func _work(on: bool) -> void:
+	if on != _working:
+		_working = on
+		_hold(&"interact", on)
 
 
 func _closest_gather_node(player: Node2D) -> Node2D:
@@ -928,7 +949,8 @@ func _progress() -> String:
 	var weapon: Object = character.call(&"equipped", 0)
 	var extra: String = " clock=%s" % character.get(&"clock").call(&"hour_text")
 	if _gather:
-		extra += " harvests=%d harvests_min=%.1f" % [_harvests, _harvests * 60.0 / maxf(_time, 1.0)]
+		extra += " harvests=%d veins=%d" % [_harvests, _veins]
+		extra += " harvests_min=%.1f" % (_harvests * 60.0 / maxf(_time, 1.0))
 	return (
 		"level=%d xp=%d xp_min=%d weapon=%s arrows=%d talents=%d skills=%s%s"
 		% [

@@ -90,6 +90,14 @@ const ENEMIES: Dictionary[String, String] = {
 	"marrow_choir": "res://src/entities/enemies/boss/marrow_choir.tscn",
 	"hollow_warden": "res://src/entities/enemies/boss/hollow_warden.tscn",
 }
+## Rich veins (GatherNode, once a run), off the ways behind the camps: [cell, kind].
+const VEINS: Array[Array] = [
+	[Vector2i(97, 55), &"rich_obsidian_vein"],
+	[Vector2i(25, 36), &"rich_obsidian_vein"],
+	[Vector2i(81, 32), &"rich_obsidian_vein"],
+	[Vector2i(26, 61), &"rich_obsidian_vein"],
+	[Vector2i(50, 35), &"rich_obsidian_vein"],
+]
 const CAMPS: Array[Array] = [
 	# The Slag Flows: break the clutches or the imps keep coming
 	[Vector2i(20, 64), 8, ["ember_clutch", "imp"], ""],

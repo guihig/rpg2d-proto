@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_m50u6"]
+[ext_resource type="Resource" path="res://data/items/steel_bar.tres" id="2_l4me2"]
+[ext_resource type="Resource" path="res://data/items/shade_essence.tres" id="3_kiuef"]
+[ext_resource type="Resource" path="res://data/items/knights_greathelm.tres" id="4_aynj8"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="5_gtm2a"]
+
+[sub_resource type="Resource" id="Resource_0pgo8"]
+script = ExtResource("1_m50u6")
+item = ExtResource("2_l4me2")
+count = 3
+
+[sub_resource type="Resource" id="Resource_dy07u"]
+script = ExtResource("1_m50u6")
+item = ExtResource("3_kiuef")
+
+[resource]
+script = ExtResource("5_gtm2a")
+id = &"knights_greathelm"
+output = ExtResource("4_aynj8")
+ingredients = Array[ExtResource("1_m50u6")]([SubResource("Resource_0pgo8"), SubResource("Resource_dy07u")])
+gold_cost = 50
+skill_level = 3
+xp = 100

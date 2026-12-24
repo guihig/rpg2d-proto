@@ -75,6 +75,14 @@ const DEFS: Dictionary[StringName, Array] = {
 	],
 	&"runed_mantle":
 	["Runed Mantle", "SHOULDERS", "RARE", [[&"magic", 2]], "The runes read you back."],
+	&"steel_pauldrons":
+	[
+		"Steel Pauldrons",
+		"SHOULDERS",
+		"RARE",
+		[[&"defense", 3], [&"max_hp", 2]],
+		"They turn a blow, and heads."
+	],
 	&"emberhorn_pauldrons":
 	[
 		"Emberhorn Pauldrons",
@@ -143,6 +151,16 @@ const DEFS: Dictionary[StringName, Array] = {
 	["Emberlined Cloak", "CLOAK", "RARE", [[&"attack", 2]], "Warm on the coldest night."],
 	&"mist_cloak":
 	["Mist Cloak", "CLOAK", "RARE", [[&"move_speed", 0, 0.04]], "Mirefen fog, folded twice."],
+	&"ironlink_cape":
+	["Ironlink Cape", "CLOAK", "UNCOMMON", [[&"defense", 2]], "It doesn't flutter. It clinks."],
+	&"steelguard_cape":
+	[
+		"Steelguard Cape",
+		"CLOAK",
+		"RARE",
+		[[&"defense", 2], [&"max_hp", 3]],
+		"Blue cloth, steel in the hem."
+	],
 	&"cinder_cloak":
 	[
 		"Cinder Cloak",
@@ -178,6 +196,14 @@ const DEFS: Dictionary[StringName, Array] = {
 	["Steel Sabatons", "FEET", "RARE", [[&"defense", 3], [&"max_hp", 2]], "Leave deep prints."],
 	&"fenstrider_boots":
 	["Fenstrider Boots", "FEET", "RARE", [[&"move_speed", 0, 0.05]], "The marsh lets go of them."],
+	&"obsidian_sabatons":
+	[
+		"Obsidian Sabatons",
+		"FEET",
+		"EPIC",
+		[[&"defense", 4], [&"max_hp", 5]],
+		"The ground remembers each step."
+	],
 	&"cinderstep_boots":
 	[
 		"Cinderstep Boots",
@@ -334,14 +360,14 @@ const SHOP: Array[StringName] = [
 ]
 ## Tovin's forge, like ArmorContent.RECIPES. Epics need Spirit Shards.
 const RECIPES: Array[Array] = [
-	[&"iron_sabatons", 2, 15, 50, {&"iron_ore": 5}],
-	[&"riveted_greaves", 2, 15, 50, {&"iron_ore": 5, &"spider_silk": 1}],
-	[&"studded_spaulders", 2, 15, 50, {&"iron_ore": 3, &"spider_silk": 3}],
-	[&"chain_hauberk", 2, 20, 60, {&"iron_ore": 8, &"spider_silk": 2}],
+	[&"iron_sabatons", 2, 15, 50, {&"iron_bar": 3}],
+	[&"riveted_greaves", 2, 15, 50, {&"iron_bar": 3, &"spider_silk": 1}],
+	[&"studded_spaulders", 2, 15, 50, {&"iron_bar": 1, &"spider_silk": 4}],
+	[&"chain_hauberk", 2, 20, 60, {&"iron_bar": 5, &"spider_silk": 2}],
 	[&"adept_robe", 2, 20, 60, {&"spider_silk": 8, &"shade_essence": 1}],
-	[&"steel_cuirass", 4, 60, 120, {&"iron_ore": 14, &"spider_silk": 4, &"shade_essence": 4}],
+	[&"steel_cuirass", 4, 60, 120, {&"steel_bar": 5, &"spider_silk": 4, &"shade_essence": 2}],
 	[&"shadestitched_leathers", 4, 60, 120, {&"spider_silk": 12, &"shade_essence": 6}],
 	[&"moonsilk_robe", 4, 60, 120, {&"spider_silk": 14, &"moonpetal": 3}],
-	[&"obsidian_plate", 6, 200, 220, {&"iron_ore": 24, &"shade_essence": 8, &"spirit_shard": 3}],
+	[&"obsidian_plate", 6, 200, 220, {&"obsidian_bar": 6, &"shade_essence": 4, &"spirit_shard": 3}],
 	[&"voidsilk_robe", 6, 200, 220, {&"spider_silk": 24, &"shade_essence": 8, &"spirit_shard": 3}],
 ]

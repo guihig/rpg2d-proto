@@ -92,7 +92,7 @@ func test_night_camps_come_out_at_night_and_leave_at_dawn() -> void:
 
 func test_moonpetals_open_only_at_night() -> void:
 	var character: Character = Character.create(WARRIOR)
-	character.add_skill_xp(GatherData.SKILL, XpCurve.skill_xp_for_level(2))
+	character.add_skill_xp(&"gathering", XpCurve.skill_xp_for_level(2))
 	var rng: RandomNumberGenerator = RandomNumberGenerator.new()
 	assert_true(MOONPETAL_NODE.night_only)
 	assert_ne(MOONPETAL_NODE.closed_region, MOONPETAL_NODE.region, "closed looks different")

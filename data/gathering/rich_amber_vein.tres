@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="GatherData" format=3]
+
+[ext_resource type="Resource" path="res://data/items/opal.tres" id="1_lbgsj"]
+[ext_resource type="Resource" path="res://data/items/raw_amber.tres" id="2_q12er"]
+[ext_resource type="Script" path="res://src/items/gathering/gather_data.gd" id="3_0nac4"]
+
+[resource]
+script = ExtResource("3_0nac4")
+id = &"rich_amber_vein"
+display_name = "Rich Amber Vein"
+verb = "Mine"
+item = ExtResource("2_q12er")
+min_yield = 3
+max_yield = 5
+skill = &"mining"
+skill_level = 8
+xp = 200
+respawn_time = 180.0
+work_time = 2.4
+tool = &"pickaxe"
+gem = ExtResource("1_lbgsj")
+gem_chance = 0.15000000000000002
+region = Rect2(160, 1920, 16, 16)
+spent_region = Rect2(192, 1920, 16, 16)
+glint = Color(1, 0.75, 0.35, 0.5)

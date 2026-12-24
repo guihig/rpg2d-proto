@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_ioht2"]
+[ext_resource type="Resource" path="res://data/items/raw_amber.tres" id="2_allin"]
+[ext_resource type="Resource" path="res://data/items/spider_silk.tres" id="3_bcd37"]
+[ext_resource type="Resource" path="res://data/items/saltwind_cloak.tres" id="4_f607d"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="5_5nu35"]
+
+[sub_resource type="Resource" id="Resource_efrxr"]
+script = ExtResource("1_ioht2")
+item = ExtResource("2_allin")
+count = 4
+
+[sub_resource type="Resource" id="Resource_rhmim"]
+script = ExtResource("1_ioht2")
+item = ExtResource("3_bcd37")
+count = 10
+
+[resource]
+script = ExtResource("5_5nu35")
+id = &"amber_saltwind_cloak"
+output = ExtResource("4_f607d")
+ingredients = Array[ExtResource("1_ioht2")]([SubResource("Resource_efrxr"), SubResource("Resource_rhmim")])
+gold_cost = 120
+skill_level = 7
+xp = 220

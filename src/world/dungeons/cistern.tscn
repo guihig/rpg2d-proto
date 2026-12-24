@@ -9,6 +9,7 @@
 [ext_resource type="Script" path="res://src/world/overworld/waystone.gd" id="waystone"]
 [ext_resource type="Script" path="res://src/world/overworld/landmark.gd" id="landmark"]
 [ext_resource type="Script" path="res://src/world/overworld/rest_spot.gd" id="rest"]
+[ext_resource type="Script" path="res://src/world/overworld/gather_node.gd" id="gather"]
 [ext_resource type="PackedScene" path="res://src/world/dungeons/cistern_map.tscn" id="map"]
 [ext_resource type="PackedScene" path="res://src/entities/player/player.tscn" id="player"]
 [ext_resource type="PackedScene" path="res://src/entities/npcs/npc.tscn" id="npc"]
@@ -29,6 +30,7 @@
 [ext_resource type="PackedScene" path="res://src/entities/enemies/boss/brassback.tscn" id="enemy_brassback"]
 [ext_resource type="PackedScene" path="res://src/entities/enemies/boss/lotus_matron.tscn" id="enemy_lotus_matron"]
 [ext_resource type="PackedScene" path="res://src/entities/enemies/boss/cupbearer.tscn" id="enemy_cupbearer"]
+[ext_resource type="Resource" path="res://data/gathering/rich_amber_vein.tres" id="gather_rich_amber_vein"]
 
 [sub_resource type="AtlasTexture" id="tex_banner0"]
 atlas = ExtResource("sheet")
@@ -635,77 +637,77 @@ script = ExtResource("prop")
 region = Rect2(192, 1808, 16, 32)
 
 [node name="Reeds73" type="Node2D" parent="World"]
-position = Vector2(1416, 1069)
-script = ExtResource("prop")
-region = Rect2(192, 1808, 16, 32)
-
-[node name="Reeds74" type="Node2D" parent="World"]
 position = Vector2(1592, 1101)
 script = ExtResource("prop")
 region = Rect2(192, 1808, 16, 32)
 
-[node name="Reeds75" type="Node2D" parent="World"]
-position = Vector2(1608, 1053)
-script = ExtResource("prop")
-region = Rect2(192, 1808, 16, 32)
-
-[node name="Reeds76" type="Node2D" parent="World"]
+[node name="Reeds74" type="Node2D" parent="World"]
 position = Vector2(1672, 1197)
 script = ExtResource("prop")
 region = Rect2(192, 1808, 16, 32)
 
-[node name="Reeds77" type="Node2D" parent="World"]
+[node name="Reeds75" type="Node2D" parent="World"]
 position = Vector2(1416, 1101)
 script = ExtResource("prop")
 region = Rect2(192, 1808, 16, 32)
 
-[node name="Reeds78" type="Node2D" parent="World"]
+[node name="Reeds76" type="Node2D" parent="World"]
 position = Vector2(1656, 1149)
 script = ExtResource("prop")
 region = Rect2(192, 1808, 16, 32)
 
-[node name="Reeds79" type="Node2D" parent="World"]
+[node name="Reeds77" type="Node2D" parent="World"]
 position = Vector2(1480, 1069)
 script = ExtResource("prop")
 region = Rect2(192, 1808, 16, 32)
 
-[node name="Reeds80" type="Node2D" parent="World"]
+[node name="Reeds78" type="Node2D" parent="World"]
 position = Vector2(1720, 1181)
 script = ExtResource("prop")
 region = Rect2(192, 1808, 16, 32)
 
-[node name="Reeds81" type="Node2D" parent="World"]
-position = Vector2(1624, 1037)
-script = ExtResource("prop")
-region = Rect2(192, 1808, 16, 32)
-
-[node name="Reeds82" type="Node2D" parent="World"]
+[node name="Reeds79" type="Node2D" parent="World"]
 position = Vector2(1592, 1021)
 script = ExtResource("prop")
 region = Rect2(192, 1808, 16, 32)
 
-[node name="Reeds83" type="Node2D" parent="World"]
+[node name="Reeds80" type="Node2D" parent="World"]
 position = Vector2(1432, 1229)
 script = ExtResource("prop")
 region = Rect2(192, 1808, 16, 32)
 
-[node name="Reeds84" type="Node2D" parent="World"]
+[node name="Reeds81" type="Node2D" parent="World"]
 position = Vector2(1368, 1069)
 script = ExtResource("prop")
 region = Rect2(192, 1808, 16, 32)
 
-[node name="Reeds85" type="Node2D" parent="World"]
+[node name="Reeds82" type="Node2D" parent="World"]
 position = Vector2(1464, 1069)
 script = ExtResource("prop")
 region = Rect2(192, 1808, 16, 32)
 
-[node name="Reeds86" type="Node2D" parent="World"]
+[node name="Reeds83" type="Node2D" parent="World"]
 position = Vector2(1304, 1165)
 script = ExtResource("prop")
 region = Rect2(192, 1808, 16, 32)
 
+[node name="Reeds84" type="Node2D" parent="World"]
+position = Vector2(1512, 1229)
+script = ExtResource("prop")
+region = Rect2(192, 1808, 16, 32)
+
+[node name="Reeds85" type="Node2D" parent="World"]
+position = Vector2(1688, 1213)
+script = ExtResource("prop")
+region = Rect2(192, 1808, 16, 32)
+
+[node name="Reeds86" type="Node2D" parent="World"]
+position = Vector2(1672, 1165)
+script = ExtResource("prop")
+region = Rect2(192, 1808, 16, 32)
+
 [node name="GlowLily87" type="Node2D" parent="World"]
-position = Vector2(1464, 1181)
+position = Vector2(1544, 1293)
 script = ExtResource("prop")
 region = Rect2(144, 1840, 16, 16)
 frames = 1
@@ -714,7 +716,7 @@ glow_tint = Color(0.75, 0.55000001192093, 1.0, 1)
 glow_height = 8.0
 
 [node name="GlowLily88" type="Node2D" parent="World"]
-position = Vector2(1512, 1229)
+position = Vector2(1496, 1213)
 script = ExtResource("prop")
 region = Rect2(144, 1840, 16, 16)
 frames = 1
@@ -723,7 +725,7 @@ glow_tint = Color(0.75, 0.55000001192093, 1.0, 1)
 glow_height = 8.0
 
 [node name="GlowLily89" type="Node2D" parent="World"]
-position = Vector2(1480, 1085)
+position = Vector2(1288, 1181)
 script = ExtResource("prop")
 region = Rect2(144, 1840, 16, 16)
 frames = 1
@@ -732,7 +734,7 @@ glow_tint = Color(0.75, 0.55000001192093, 1.0, 1)
 glow_height = 8.0
 
 [node name="GlowLily90" type="Node2D" parent="World"]
-position = Vector2(1688, 1213)
+position = Vector2(1512, 1021)
 script = ExtResource("prop")
 region = Rect2(144, 1840, 16, 16)
 frames = 1
@@ -741,7 +743,7 @@ glow_tint = Color(0.75, 0.55000001192093, 1.0, 1)
 glow_height = 8.0
 
 [node name="GlowLily91" type="Node2D" parent="World"]
-position = Vector2(1400, 1197)
+position = Vector2(1320, 1165)
 script = ExtResource("prop")
 region = Rect2(144, 1840, 16, 16)
 frames = 1
@@ -750,7 +752,7 @@ glow_tint = Color(0.75, 0.55000001192093, 1.0, 1)
 glow_height = 8.0
 
 [node name="GlowLily92" type="Node2D" parent="World"]
-position = Vector2(1496, 1021)
+position = Vector2(1576, 1309)
 script = ExtResource("prop")
 region = Rect2(144, 1840, 16, 16)
 frames = 1
@@ -759,7 +761,7 @@ glow_tint = Color(0.75, 0.55000001192093, 1.0, 1)
 glow_height = 8.0
 
 [node name="GlowLily93" type="Node2D" parent="World"]
-position = Vector2(1368, 1085)
+position = Vector2(1560, 1165)
 script = ExtResource("prop")
 region = Rect2(144, 1840, 16, 16)
 frames = 1
@@ -768,7 +770,7 @@ glow_tint = Color(0.75, 0.55000001192093, 1.0, 1)
 glow_height = 8.0
 
 [node name="GlowLily94" type="Node2D" parent="World"]
-position = Vector2(1432, 1037)
+position = Vector2(1544, 1245)
 script = ExtResource("prop")
 region = Rect2(144, 1840, 16, 16)
 frames = 1
@@ -777,7 +779,7 @@ glow_tint = Color(0.75, 0.55000001192093, 1.0, 1)
 glow_height = 8.0
 
 [node name="GlowLily95" type="Node2D" parent="World"]
-position = Vector2(1672, 1165)
+position = Vector2(1592, 1325)
 script = ExtResource("prop")
 region = Rect2(144, 1840, 16, 16)
 frames = 1
@@ -785,97 +787,7 @@ glow_radius = 36
 glow_tint = Color(0.75, 0.55000001192093, 1.0, 1)
 glow_height = 8.0
 
-[node name="LilyPads96" type="Node2D" parent="World"]
-position = Vector2(1480, 1208)
-script = ExtResource("prop")
-region = Rect2(144, 1888, 32, 32)
-flat = true
-
-[node name="BrokenPillar97" type="Node2D" parent="World"]
-position = Vector2(1528, 1213)
-script = ExtResource("prop")
-region = Rect2(0, 1856, 32, 32)
-solid = Vector2(27, 9)
-
-[node name="BrokenPillar98" type="Node2D" parent="World"]
-position = Vector2(1576, 1325)
-script = ExtResource("prop")
-region = Rect2(0, 1856, 32, 32)
-solid = Vector2(27, 9)
-
-[node name="GlowLily99" type="Node2D" parent="World"]
-position = Vector2(1464, 781)
-script = ExtResource("prop")
-region = Rect2(144, 1840, 16, 16)
-frames = 1
-glow_radius = 36
-glow_tint = Color(0.75, 0.55000001192093, 1.0, 1)
-glow_height = 8.0
-
-[node name="GlowLily100" type="Node2D" parent="World"]
-position = Vector2(1416, 637)
-script = ExtResource("prop")
-region = Rect2(144, 1840, 16, 16)
-frames = 1
-glow_radius = 36
-glow_tint = Color(0.75, 0.55000001192093, 1.0, 1)
-glow_height = 8.0
-
-[node name="GlowLily101" type="Node2D" parent="World"]
-position = Vector2(1528, 557)
-script = ExtResource("prop")
-region = Rect2(144, 1840, 16, 16)
-frames = 1
-glow_radius = 36
-glow_tint = Color(0.75, 0.55000001192093, 1.0, 1)
-glow_height = 8.0
-
-[node name="GlowLily102" type="Node2D" parent="World"]
-position = Vector2(1496, 637)
-script = ExtResource("prop")
-region = Rect2(144, 1840, 16, 16)
-frames = 1
-glow_radius = 36
-glow_tint = Color(0.75, 0.55000001192093, 1.0, 1)
-glow_height = 8.0
-
-[node name="GlowLily103" type="Node2D" parent="World"]
-position = Vector2(1512, 557)
-script = ExtResource("prop")
-region = Rect2(144, 1840, 16, 16)
-frames = 1
-glow_radius = 36
-glow_tint = Color(0.75, 0.55000001192093, 1.0, 1)
-glow_height = 8.0
-
-[node name="GlowLily104" type="Node2D" parent="World"]
-position = Vector2(1496, 765)
-script = ExtResource("prop")
-region = Rect2(144, 1840, 16, 16)
-frames = 1
-glow_radius = 36
-glow_tint = Color(0.75, 0.55000001192093, 1.0, 1)
-glow_height = 8.0
-
-[node name="GlowLily105" type="Node2D" parent="World"]
-position = Vector2(1704, 589)
-script = ExtResource("prop")
-region = Rect2(144, 1840, 16, 16)
-frames = 1
-glow_radius = 36
-glow_tint = Color(0.75, 0.55000001192093, 1.0, 1)
-glow_height = 8.0
-
-[node name="GlowLily106" type="Node2D" parent="World"]
-position = Vector2(1352, 621)
-script = ExtResource("prop")
-region = Rect2(144, 1840, 16, 16)
-frames = 1
-glow_radius = 36
-glow_tint = Color(0.75, 0.55000001192093, 1.0, 1)
-glow_height = 8.0
-
-[node name="GlowLily107" type="Node2D" parent="World"]
+[node name="GlowLily96" type="Node2D" parent="World"]
 position = Vector2(1368, 653)
 script = ExtResource("prop")
 region = Rect2(144, 1840, 16, 16)
@@ -884,7 +796,7 @@ glow_radius = 36
 glow_tint = Color(0.75, 0.55000001192093, 1.0, 1)
 glow_height = 8.0
 
-[node name="GlowLily108" type="Node2D" parent="World"]
+[node name="GlowLily97" type="Node2D" parent="World"]
 position = Vector2(1592, 685)
 script = ExtResource("prop")
 region = Rect2(144, 1840, 16, 16)
@@ -893,7 +805,7 @@ glow_radius = 36
 glow_tint = Color(0.75, 0.55000001192093, 1.0, 1)
 glow_height = 8.0
 
-[node name="GlowLily109" type="Node2D" parent="World"]
+[node name="GlowLily98" type="Node2D" parent="World"]
 position = Vector2(1432, 765)
 script = ExtResource("prop")
 region = Rect2(144, 1840, 16, 16)
@@ -902,7 +814,7 @@ glow_radius = 36
 glow_tint = Color(0.75, 0.55000001192093, 1.0, 1)
 glow_height = 8.0
 
-[node name="GlowLily110" type="Node2D" parent="World"]
+[node name="GlowLily99" type="Node2D" parent="World"]
 position = Vector2(1592, 605)
 script = ExtResource("prop")
 region = Rect2(144, 1840, 16, 16)
@@ -911,191 +823,269 @@ glow_radius = 36
 glow_tint = Color(0.75, 0.55000001192093, 1.0, 1)
 glow_height = 8.0
 
-[node name="Reeds111" type="Node2D" parent="World"]
+[node name="GlowLily100" type="Node2D" parent="World"]
 position = Vector2(1480, 781)
 script = ExtResource("prop")
-region = Rect2(192, 1808, 16, 32)
+region = Rect2(144, 1840, 16, 16)
+frames = 1
+glow_radius = 36
+glow_tint = Color(0.75, 0.55000001192093, 1.0, 1)
+glow_height = 8.0
 
-[node name="Reeds112" type="Node2D" parent="World"]
+[node name="GlowLily101" type="Node2D" parent="World"]
+position = Vector2(1496, 637)
+script = ExtResource("prop")
+region = Rect2(144, 1840, 16, 16)
+frames = 1
+glow_radius = 36
+glow_tint = Color(0.75, 0.55000001192093, 1.0, 1)
+glow_height = 8.0
+
+[node name="GlowLily102" type="Node2D" parent="World"]
 position = Vector2(1448, 781)
 script = ExtResource("prop")
-region = Rect2(192, 1808, 16, 32)
+region = Rect2(144, 1840, 16, 16)
+frames = 1
+glow_radius = 36
+glow_tint = Color(0.75, 0.55000001192093, 1.0, 1)
+glow_height = 8.0
 
-[node name="Reeds113" type="Node2D" parent="World"]
-position = Vector2(1672, 589)
+[node name="GlowLily103" type="Node2D" parent="World"]
+position = Vector2(1368, 669)
 script = ExtResource("prop")
-region = Rect2(192, 1808, 16, 32)
+region = Rect2(144, 1840, 16, 16)
+frames = 1
+glow_radius = 36
+glow_tint = Color(0.75, 0.55000001192093, 1.0, 1)
+glow_height = 8.0
 
-[node name="Reeds114" type="Node2D" parent="World"]
+[node name="GlowLily104" type="Node2D" parent="World"]
+position = Vector2(1448, 541)
+script = ExtResource("prop")
+region = Rect2(144, 1840, 16, 16)
+frames = 1
+glow_radius = 36
+glow_tint = Color(0.75, 0.55000001192093, 1.0, 1)
+glow_height = 8.0
+
+[node name="GlowLily105" type="Node2D" parent="World"]
+position = Vector2(1736, 589)
+script = ExtResource("prop")
+region = Rect2(144, 1840, 16, 16)
+frames = 1
+glow_radius = 36
+glow_tint = Color(0.75, 0.55000001192093, 1.0, 1)
+glow_height = 8.0
+
+[node name="GlowLily106" type="Node2D" parent="World"]
+position = Vector2(1416, 637)
+script = ExtResource("prop")
+region = Rect2(144, 1840, 16, 16)
+frames = 1
+glow_radius = 36
+glow_tint = Color(0.75, 0.55000001192093, 1.0, 1)
+glow_height = 8.0
+
+[node name="GlowLily107" type="Node2D" parent="World"]
+position = Vector2(1464, 621)
+script = ExtResource("prop")
+region = Rect2(144, 1840, 16, 16)
+frames = 1
+glow_radius = 36
+glow_tint = Color(0.75, 0.55000001192093, 1.0, 1)
+glow_height = 8.0
+
+[node name="Reeds108" type="Node2D" parent="World"]
 position = Vector2(1384, 701)
 script = ExtResource("prop")
 region = Rect2(192, 1808, 16, 32)
 
-[node name="Reeds115" type="Node2D" parent="World"]
+[node name="Reeds109" type="Node2D" parent="World"]
 position = Vector2(1352, 669)
 script = ExtResource("prop")
 region = Rect2(192, 1808, 16, 32)
 
-[node name="Reeds116" type="Node2D" parent="World"]
+[node name="Reeds110" type="Node2D" parent="World"]
 position = Vector2(1720, 685)
 script = ExtResource("prop")
 region = Rect2(192, 1808, 16, 32)
 
-[node name="Reeds117" type="Node2D" parent="World"]
+[node name="Reeds111" type="Node2D" parent="World"]
+position = Vector2(1464, 781)
+script = ExtResource("prop")
+region = Rect2(192, 1808, 16, 32)
+
+[node name="Reeds112" type="Node2D" parent="World"]
 position = Vector2(1480, 541)
 script = ExtResource("prop")
 region = Rect2(192, 1808, 16, 32)
 
-[node name="LilyPads118" type="Node2D" parent="World"]
+[node name="Reeds113" type="Node2D" parent="World"]
+position = Vector2(1736, 685)
+script = ExtResource("prop")
+region = Rect2(192, 1808, 16, 32)
+
+[node name="Reeds114" type="Node2D" parent="World"]
+position = Vector2(1496, 557)
+script = ExtResource("prop")
+region = Rect2(192, 1808, 16, 32)
+
+[node name="LilyPads115" type="Node2D" parent="World"]
+position = Vector2(1512, 760)
+script = ExtResource("prop")
+region = Rect2(144, 1888, 32, 32)
+flat = true
+
+[node name="LilyPads116" type="Node2D" parent="World"]
 position = Vector2(1704, 616)
 script = ExtResource("prop")
 region = Rect2(144, 1888, 32, 32)
 flat = true
 
-[node name="BrokenPillar119" type="Node2D" parent="World"]
+[node name="BrokenPillar117" type="Node2D" parent="World"]
 position = Vector2(344, 653)
 script = ExtResource("prop")
 region = Rect2(0, 1856, 32, 32)
 solid = Vector2(27, 9)
 
-[node name="BrokenPillar120" type="Node2D" parent="World"]
+[node name="BrokenPillar118" type="Node2D" parent="World"]
 position = Vector2(424, 797)
 script = ExtResource("prop")
 region = Rect2(0, 1856, 32, 32)
 solid = Vector2(27, 9)
 
-[node name="BrokenPillar121" type="Node2D" parent="World"]
+[node name="BrokenPillar119" type="Node2D" parent="World"]
 position = Vector2(136, 669)
 script = ExtResource("prop")
 region = Rect2(0, 1856, 32, 32)
 solid = Vector2(27, 9)
 
-[node name="GreatJar122" type="Node2D" parent="World"]
+[node name="GreatJar120" type="Node2D" parent="World"]
 position = Vector2(504, 653)
 script = ExtResource("prop")
 region = Rect2(160, 1808, 16, 32)
 solid = Vector2(11, 6)
 
-[node name="GreatJar123" type="Node2D" parent="World"]
+[node name="GreatJar121" type="Node2D" parent="World"]
 position = Vector2(392, 669)
 script = ExtResource("prop")
 region = Rect2(160, 1808, 16, 32)
 solid = Vector2(11, 6)
 
-[node name="GreatJar124" type="Node2D" parent="World"]
+[node name="GreatJar122" type="Node2D" parent="World"]
 position = Vector2(488, 701)
 script = ExtResource("prop")
 region = Rect2(160, 1808, 16, 32)
 solid = Vector2(11, 6)
 
-[node name="GreatJar125" type="Node2D" parent="World"]
+[node name="GreatJar123" type="Node2D" parent="World"]
 position = Vector2(296, 829)
 script = ExtResource("prop")
 region = Rect2(160, 1808, 16, 32)
 solid = Vector2(11, 6)
 
-[node name="Reeds126" type="Node2D" parent="World"]
+[node name="Reeds124" type="Node2D" parent="World"]
 position = Vector2(296, 781)
 script = ExtResource("prop")
 region = Rect2(192, 1808, 16, 32)
 
-[node name="Reeds127" type="Node2D" parent="World"]
+[node name="Reeds125" type="Node2D" parent="World"]
 position = Vector2(264, 717)
 script = ExtResource("prop")
 region = Rect2(192, 1808, 16, 32)
 
-[node name="Reeds128" type="Node2D" parent="World"]
+[node name="Reeds126" type="Node2D" parent="World"]
 position = Vector2(280, 701)
 script = ExtResource("prop")
 region = Rect2(192, 1808, 16, 32)
 
-[node name="Reeds129" type="Node2D" parent="World"]
+[node name="Reeds127" type="Node2D" parent="World"]
 position = Vector2(392, 813)
 script = ExtResource("prop")
 region = Rect2(192, 1808, 16, 32)
 
-[node name="Reeds130" type="Node2D" parent="World"]
+[node name="Reeds128" type="Node2D" parent="World"]
 position = Vector2(312, 573)
 script = ExtResource("prop")
 region = Rect2(192, 1808, 16, 32)
 
-[node name="Rubble131" type="Node2D" parent="World"]
+[node name="Rubble129" type="Node2D" parent="World"]
 position = Vector2(488, 653)
 script = ExtResource("prop")
 region = Rect2(80, 992, 16, 16)
 solid = Vector2(12, 6)
 
-[node name="Rubble132" type="Node2D" parent="World"]
+[node name="Rubble130" type="Node2D" parent="World"]
 position = Vector2(328, 605)
 script = ExtResource("prop")
 region = Rect2(80, 992, 16, 16)
 solid = Vector2(12, 6)
 
-[node name="Rubble133" type="Node2D" parent="World"]
+[node name="Rubble131" type="Node2D" parent="World"]
 position = Vector2(104, 685)
 script = ExtResource("prop")
 region = Rect2(80, 992, 16, 16)
 solid = Vector2(12, 6)
 
-[node name="BrokenPillar134" type="Node2D" parent="World"]
+[node name="BrokenPillar132" type="Node2D" parent="World"]
 position = Vector2(904, 1053)
 script = ExtResource("prop")
 region = Rect2(0, 1856, 32, 32)
 solid = Vector2(27, 9)
 
-[node name="BrokenPillar135" type="Node2D" parent="World"]
+[node name="BrokenPillar133" type="Node2D" parent="World"]
 position = Vector2(648, 973)
 script = ExtResource("prop")
 region = Rect2(0, 1856, 32, 32)
 solid = Vector2(27, 9)
 
-[node name="BrokenPillar136" type="Node2D" parent="World"]
+[node name="BrokenPillar134" type="Node2D" parent="World"]
 position = Vector2(904, 1005)
 script = ExtResource("prop")
 region = Rect2(0, 1856, 32, 32)
 solid = Vector2(27, 9)
 
-[node name="Reeds137" type="Node2D" parent="World"]
+[node name="Reeds135" type="Node2D" parent="World"]
 position = Vector2(1192, 813)
 script = ExtResource("prop")
 region = Rect2(192, 1808, 16, 32)
 
-[node name="Reeds138" type="Node2D" parent="World"]
+[node name="Reeds136" type="Node2D" parent="World"]
 position = Vector2(1144, 765)
 script = ExtResource("prop")
 region = Rect2(192, 1808, 16, 32)
 
-[node name="Reeds139" type="Node2D" parent="World"]
+[node name="Reeds137" type="Node2D" parent="World"]
 position = Vector2(696, 813)
 script = ExtResource("prop")
 region = Rect2(192, 1808, 16, 32)
 
-[node name="Reeds140" type="Node2D" parent="World"]
+[node name="Reeds138" type="Node2D" parent="World"]
 position = Vector2(632, 893)
 script = ExtResource("prop")
 region = Rect2(192, 1808, 16, 32)
 
-[node name="Reeds141" type="Node2D" parent="World"]
+[node name="Reeds139" type="Node2D" parent="World"]
 position = Vector2(632, 941)
 script = ExtResource("prop")
 region = Rect2(192, 1808, 16, 32)
 
-[node name="Reeds142" type="Node2D" parent="World"]
+[node name="Reeds140" type="Node2D" parent="World"]
 position = Vector2(920, 733)
 script = ExtResource("prop")
 region = Rect2(192, 1808, 16, 32)
 
-[node name="Reeds143" type="Node2D" parent="World"]
+[node name="Reeds141" type="Node2D" parent="World"]
 position = Vector2(1080, 973)
 script = ExtResource("prop")
 region = Rect2(192, 1808, 16, 32)
 
-[node name="Reeds144" type="Node2D" parent="World"]
+[node name="Reeds142" type="Node2D" parent="World"]
 position = Vector2(1192, 973)
 script = ExtResource("prop")
 region = Rect2(192, 1808, 16, 32)
 
-[node name="GlowLily145" type="Node2D" parent="World"]
+[node name="GlowLily143" type="Node2D" parent="World"]
 position = Vector2(1160, 765)
 script = ExtResource("prop")
 region = Rect2(144, 1840, 16, 16)
@@ -1104,7 +1094,7 @@ glow_radius = 36
 glow_tint = Color(0.75, 0.55000001192093, 1.0, 1)
 glow_height = 8.0
 
-[node name="GlowLily146" type="Node2D" parent="World"]
+[node name="GlowLily144" type="Node2D" parent="World"]
 position = Vector2(920, 701)
 script = ExtResource("prop")
 region = Rect2(144, 1840, 16, 16)
@@ -1113,7 +1103,7 @@ glow_radius = 36
 glow_tint = Color(0.75, 0.55000001192093, 1.0, 1)
 glow_height = 8.0
 
-[node name="GlowLily147" type="Node2D" parent="World"]
+[node name="GlowLily145" type="Node2D" parent="World"]
 position = Vector2(1192, 989)
 script = ExtResource("prop")
 region = Rect2(144, 1840, 16, 16)
@@ -1122,7 +1112,7 @@ glow_radius = 36
 glow_tint = Color(0.75, 0.55000001192093, 1.0, 1)
 glow_height = 8.0
 
-[node name="GlowLily148" type="Node2D" parent="World"]
+[node name="GlowLily146" type="Node2D" parent="World"]
 position = Vector2(904, 717)
 script = ExtResource("prop")
 region = Rect2(144, 1840, 16, 16)
@@ -1131,7 +1121,7 @@ glow_radius = 36
 glow_tint = Color(0.75, 0.55000001192093, 1.0, 1)
 glow_height = 8.0
 
-[node name="GlowLily149" type="Node2D" parent="World"]
+[node name="GlowLily147" type="Node2D" parent="World"]
 position = Vector2(968, 765)
 script = ExtResource("prop")
 region = Rect2(144, 1840, 16, 16)
@@ -1140,101 +1130,101 @@ glow_radius = 36
 glow_tint = Color(0.75, 0.55000001192093, 1.0, 1)
 glow_height = 8.0
 
-[node name="GreatJar150" type="Node2D" parent="World"]
+[node name="GreatJar148" type="Node2D" parent="World"]
 position = Vector2(888, 717)
 script = ExtResource("prop")
 region = Rect2(160, 1808, 16, 32)
 solid = Vector2(11, 6)
 
-[node name="GreatJar151" type="Node2D" parent="World"]
+[node name="GreatJar149" type="Node2D" parent="World"]
 position = Vector2(984, 717)
 script = ExtResource("prop")
 region = Rect2(160, 1808, 16, 32)
 solid = Vector2(11, 6)
 
-[node name="GreatJar152" type="Node2D" parent="World"]
+[node name="GreatJar150" type="Node2D" parent="World"]
 position = Vector2(1016, 1053)
 script = ExtResource("prop")
 region = Rect2(160, 1808, 16, 32)
 solid = Vector2(11, 6)
 
-[node name="GreatJar153" type="Node2D" parent="World"]
+[node name="GreatJar151" type="Node2D" parent="World"]
 position = Vector2(888, 541)
 script = ExtResource("prop")
 region = Rect2(160, 1808, 16, 32)
 solid = Vector2(11, 6)
 
-[node name="GreatJar154" type="Node2D" parent="World"]
+[node name="GreatJar152" type="Node2D" parent="World"]
 position = Vector2(984, 589)
 script = ExtResource("prop")
 region = Rect2(160, 1808, 16, 32)
 solid = Vector2(11, 6)
 
-[node name="Rubble155" type="Node2D" parent="World"]
+[node name="Rubble153" type="Node2D" parent="World"]
 position = Vector2(776, 461)
 script = ExtResource("prop")
 region = Rect2(80, 992, 16, 16)
 solid = Vector2(12, 6)
 
-[node name="Rubble156" type="Node2D" parent="World"]
+[node name="Rubble154" type="Node2D" parent="World"]
 position = Vector2(1080, 541)
 script = ExtResource("prop")
 region = Rect2(80, 992, 16, 16)
 solid = Vector2(12, 6)
 
-[node name="Reeds157" type="Node2D" parent="World"]
+[node name="Reeds155" type="Node2D" parent="World"]
 position = Vector2(1064, 525)
 script = ExtResource("prop")
 region = Rect2(192, 1808, 16, 32)
 
-[node name="Reeds158" type="Node2D" parent="World"]
+[node name="Reeds156" type="Node2D" parent="World"]
 position = Vector2(968, 541)
 script = ExtResource("prop")
 region = Rect2(192, 1808, 16, 32)
 
-[node name="Rubble159" type="Node2D" parent="World"]
+[node name="Rubble157" type="Node2D" parent="World"]
 position = Vector2(856, 1469)
 script = ExtResource("prop")
 region = Rect2(80, 992, 16, 16)
 solid = Vector2(12, 6)
 
-[node name="Rubble160" type="Node2D" parent="World"]
+[node name="Rubble158" type="Node2D" parent="World"]
 position = Vector2(984, 1469)
 script = ExtResource("prop")
 region = Rect2(80, 992, 16, 16)
 solid = Vector2(12, 6)
 
-[node name="Reeds161" type="Node2D" parent="World"]
+[node name="Reeds159" type="Node2D" parent="World"]
 position = Vector2(904, 1501)
 script = ExtResource("prop")
 region = Rect2(192, 1808, 16, 32)
 
-[node name="Reeds162" type="Node2D" parent="World"]
+[node name="Reeds160" type="Node2D" parent="World"]
 position = Vector2(920, 1501)
 script = ExtResource("prop")
 region = Rect2(192, 1808, 16, 32)
 
-[node name="Reeds163" type="Node2D" parent="World"]
+[node name="Reeds161" type="Node2D" parent="World"]
 position = Vector2(904, 1373)
 script = ExtResource("prop")
 region = Rect2(192, 1808, 16, 32)
 
-[node name="Reeds164" type="Node2D" parent="World"]
+[node name="Reeds162" type="Node2D" parent="World"]
 position = Vector2(440, 1261)
 script = ExtResource("prop")
 region = Rect2(192, 1808, 16, 32)
 
-[node name="Reeds165" type="Node2D" parent="World"]
+[node name="Reeds163" type="Node2D" parent="World"]
 position = Vector2(200, 1229)
 script = ExtResource("prop")
 region = Rect2(192, 1808, 16, 32)
 
-[node name="Reeds166" type="Node2D" parent="World"]
+[node name="Reeds164" type="Node2D" parent="World"]
 position = Vector2(312, 1085)
 script = ExtResource("prop")
 region = Rect2(192, 1808, 16, 32)
 
-[node name="Reeds167" type="Node2D" parent="World"]
+[node name="Reeds165" type="Node2D" parent="World"]
 position = Vector2(312, 1117)
 script = ExtResource("prop")
 region = Rect2(192, 1808, 16, 32)
@@ -1403,6 +1393,36 @@ level = 11
 once = true
 spread = 24.0
 route = PackedVector2Array(1384, 744, 1224, 840)
+
+[node name="Vein1" type="Node2D" parent="World"]
+position = Vector2(136, 600)
+script = ExtResource("gather")
+data = ExtResource("gather_rich_amber_vein")
+once = true
+
+[node name="Vein2" type="Node2D" parent="World"]
+position = Vector2(1400, 1048)
+script = ExtResource("gather")
+data = ExtResource("gather_rich_amber_vein")
+once = true
+
+[node name="Vein3" type="Node2D" parent="World"]
+position = Vector2(888, 440)
+script = ExtResource("gather")
+data = ExtResource("gather_rich_amber_vein")
+once = true
+
+[node name="Vein4" type="Node2D" parent="World"]
+position = Vector2(1688, 568)
+script = ExtResource("gather")
+data = ExtResource("gather_rich_amber_vein")
+once = true
+
+[node name="Vein5" type="Node2D" parent="World"]
+position = Vector2(1624, 1016)
+script = ExtResource("gather")
+data = ExtResource("gather_rich_amber_vein")
+once = true
 
 [node name="SluiceHall" type="Node2D" parent="World"]
 y_sort_enabled = true

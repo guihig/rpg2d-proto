@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="1_wkukq"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_0px5d"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mwvwm"]
+atlas = ExtResource("1_wkukq")
+region = Rect2(0, 1936, 16, 16)
+
+[resource]
+script = ExtResource("2_0px5d")
+id = &"coal"
+display_name = "Coal"
+icon = SubResource("AtlasTexture_mwvwm")
+stack_size = 99
+value = 4
+description = "Burns hot enough to turn iron into steel."

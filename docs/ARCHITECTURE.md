@@ -87,17 +87,24 @@ JSON `{version, saved_at, hardcore, character: {class_id, level, xp, skills, equ
 - **Crafting** (`src/items/crafting/`): `RecipeData` (output, `RecipeIngredient`s, gold,
   skill + level, xp) holds the rules: `check()` returns a `Result`, `craft(character, rng)`
   takes the inputs, rolls affixes (+1 on a masterwork) and gives XP in the recipe's skill.
-  A `RecipeBook` (`data/crafting/haven_forge.tres` on Smithing, `haven_cauldron.tres` on
+  A `RecipeBook` (`data/crafting/haven_forge.tres` on Blacksmithing, `haven_cauldron.tres` on
   Alchemy) lists one station's recipes (`sorted_for(class)`). `CraftScreen` (a
   `MenuScreen`) shows either; the Forge and Cauldron npcs open them. Content is in
-  `tools/content/craft_content.gd` and `alchemy_content.gd`. Smithing, Gathering and
-  Alchemy are `Character.SKILLS` entries with no stat bonus.
+  `tools/content/craft_content.gd` and `alchemy_content.gd`. Mining, Blacksmithing
+  (`smithing`), Herbalism (`gathering`) and Alchemy are `Character.SKILLS` entries with no stat bonus.
+  `GearWork` holds the rules for improving a piece (`ItemStack.upgrade`) and rerolling a bonus;
+  `GearBench` is its page, the last of the forge's four tabs.
+- **Materials pouch** (`Inventory.pouch`): a second `Inventory` that takes every `is_material()` item
+  and grows when full; `count_of` and `remove` look in both. Old saves are sorted into it on load.
+- **Tools** (`src/items/tools/`): `ToolData` (speed, extra yield) worn in `Character.belt`.
 - **Gathering** (`src/items/gathering/GatherData`, `src/world/overworld/GatherNode`): the
-  data says what a node gives (1–2 of an item), the Gathering level it needs, its XP and
+  data says what a node gives (1–2 of an item), the skill and level it needs, its XP and
   regrow time and its sprite regions; `check()` / `gather(character, rng)` are pure. A
   `GatherNode` (group `gather_nodes`) adds an `Interactable` in code and shows the spent
   look until it regrows (game time, not saved). `night_only` nodes (moonpetals) return
-  `CLOSED` by day (`check(character, night)`) and show `closed_region`.
+  `CLOSED` by day (`check(character, night)`) and show `closed_region`. Nodes with a
+  `work_time` (veins) start the player's `Work` state instead of giving at once: three swings while
+  interact is held. `once` nodes (dungeon veins) emit `harvested`, which `OpenDungeon` saves for the run.
 - **Day and night** (`WorldClock` + `src/world/lighting/DayNight`): the saved world clock
   (20 minutes a day, starting 06:00) gives `hour()`, `daylight()` (1 from 07:00 to 18:00,
   0 from 21:00 to 04:00, ramps between) and `is_night()` (daylight under 0.35, about

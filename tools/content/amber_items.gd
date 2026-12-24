@@ -530,8 +530,10 @@ const SHOP: Array[StringName] = [
 	&"harborguard_helm",
 	&"harborguard_mail",
 ]
-const AMBER_R: Dictionary[StringName, int] = {&"raw_amber": 5, &"iron_ore": 8}
-const AMBER_E: Dictionary[StringName, int] = {&"raw_amber": 12, &"rustroot": 4, &"spirit_shard": 3}
+const AMBER_R: Dictionary[StringName, int] = {&"raw_amber": 5, &"iron_bar": 4}
+const AMBER_E: Dictionary[StringName, int] = {
+	&"red_gold_bar": 4, &"rustroot": 4, &"spirit_shard": 3
+}
 ## Orrin's forge: [output, smithing level, gold, xp, {material: count}, how many].
 ## One recipe of each rarity for every class's weapons, and the plate.
 const RECIPES: Array[Array] = [
@@ -549,7 +551,7 @@ const RECIPES: Array[Array] = [
 	[&"brassbolt_arbalest", 7, 150, 260, AMBER_R],
 	[&"sandglass_wand", 7, 150, 260, {&"raw_amber": 5, &"sunspine": 3}],
 	[&"caravaneer_helm", 7, 120, 220, AMBER_R],
-	[&"caravaneer_brigandine", 8, 220, 320, {&"raw_amber": 8, &"iron_ore": 12}],
+	[&"caravaneer_brigandine", 8, 220, 320, {&"raw_amber": 8, &"iron_bar": 6}],
 	[&"palmweave_robe", 8, 220, 320, {&"raw_amber": 6, &"palmheart": 6, &"spider_silk": 8}],
 	[&"sunshard", 10, 500, 600, AMBER_E],
 	[&"noonsplitter", 10, 500, 600, AMBER_E],
@@ -558,7 +560,7 @@ const RECIPES: Array[Array] = [
 	[&"highnoon_staff", 10, 500, 600, AMBER_E],
 	[&"hourglass_rod", 10, 500, 600, AMBER_E],
 	[&"amber_idol", 10, 500, 600, AMBER_E],
-	[&"sunplate_cuirass", 11, 700, 700, {&"raw_amber": 18, &"rustroot": 6, &"iron_ore": 20}],
+	[&"sunplate_cuirass", 11, 700, 700, {&"red_gold_bar": 6, &"rustroot": 6, &"iron_bar": 6}],
 	[&"noonsilk_robe", 11, 700, 700, {&"raw_amber": 12, &"rustroot": 6, &"spider_silk": 20}],
 ]
 

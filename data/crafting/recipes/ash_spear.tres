@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="RecipeData" format=3]
 
 [ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_ketnc"]
-[ext_resource type="Resource" path="res://data/items/iron_ore.tres" id="2_ja6t6"]
+[ext_resource type="Resource" path="res://data/items/iron_bar.tres" id="2_ja6t6"]
 [ext_resource type="Resource" path="res://data/items/spider_silk.tres" id="3_6i3qn"]
 [ext_resource type="Resource" path="res://data/items/ash_spear.tres" id="4_bk4sg"]
 [ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="5_xvsf2"]
@@ -9,7 +9,7 @@
 [sub_resource type="Resource" id="Resource_u8ch0"]
 script = ExtResource("1_ketnc")
 item = ExtResource("2_ja6t6")
-count = 3
+count = 2
 
 [sub_resource type="Resource" id="Resource_20g2e"]
 script = ExtResource("1_ketnc")

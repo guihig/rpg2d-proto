@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_ax3ci"]
+[ext_resource type="Resource" path="res://data/items/iron_bar.tres" id="2_xkb6m"]
+[ext_resource type="Resource" path="res://data/items/coal.tres" id="3_755uc"]
+[ext_resource type="Resource" path="res://data/items/steel_bar.tres" id="4_0ssws"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="5_on3r5"]
+
+[sub_resource type="Resource" id="Resource_lfum8"]
+script = ExtResource("1_ax3ci")
+item = ExtResource("2_xkb6m")
+
+[sub_resource type="Resource" id="Resource_xfjeo"]
+script = ExtResource("1_ax3ci")
+item = ExtResource("3_755uc")
+count = 2
+
+[resource]
+script = ExtResource("5_on3r5")
+id = &"amber_steel_bar"
+output = ExtResource("4_0ssws")
+ingredients = Array[ExtResource("1_ax3ci")]([SubResource("Resource_lfum8"), SubResource("Resource_xfjeo")])
+skill_level = 3
+xp = 20

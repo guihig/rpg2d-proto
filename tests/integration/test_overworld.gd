@@ -281,7 +281,7 @@ func test_night_darkens_the_world_and_lights_the_lantern() -> void:
 
 func test_moonpetals_bloom_at_night_and_night_camps_wake() -> void:
 	GameState.character.clock.set_hour(12.0)
-	GameState.character.add_skill_xp(GatherData.SKILL, XpCurve.skill_xp_for_level(2))
+	GameState.character.add_skill_xp(&"gathering", XpCurve.skill_xp_for_level(2))
 	await _load_world()
 	var petal: GatherNode = null
 	var night_camps: Array[Camp] = []

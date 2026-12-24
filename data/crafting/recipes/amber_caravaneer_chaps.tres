@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_rqrtv"]
+[ext_resource type="Resource" path="res://data/items/raw_amber.tres" id="2_3lpkb"]
+[ext_resource type="Resource" path="res://data/items/iron_bar.tres" id="3_8ix2r"]
+[ext_resource type="Resource" path="res://data/items/caravaneer_chaps.tres" id="4_sych8"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="5_ehncl"]
+
+[sub_resource type="Resource" id="Resource_1wbwd"]
+script = ExtResource("1_rqrtv")
+item = ExtResource("2_3lpkb")
+count = 6
+
+[sub_resource type="Resource" id="Resource_raf3y"]
+script = ExtResource("1_rqrtv")
+item = ExtResource("3_8ix2r")
+count = 4
+
+[resource]
+script = ExtResource("5_ehncl")
+id = &"amber_caravaneer_chaps"
+output = ExtResource("4_sych8")
+ingredients = Array[ExtResource("1_rqrtv")]([SubResource("Resource_1wbwd"), SubResource("Resource_raf3y")])
+gold_cost = 140
+skill_level = 8
+xp = 240

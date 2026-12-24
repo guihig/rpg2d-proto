@@ -28,13 +28,13 @@ static func lines(stack: ItemStack, class_data: ClassData = null) -> Array[Array
 			result.append([equipment.power_text, Paper.GOLD])
 		# One line each, so gear with a lot on it still fits the page.
 		var stats: PackedStringArray = []
-		for mod: StatModifier in equipment.modifiers:
-			stats.append(mod.describe())
 		var rolled: PackedStringArray = []
-		for affix: AffixRoll in stack.affixes:
-			rolled.append(affix.describe())
+		var all: Array[StatModifier] = stack.modifiers(&"")
+		for i: int in all.size():
+			var part: PackedStringArray = stats if i < equipment.modifiers.size() else rolled
+			part.append(all[i].describe())
 		if equipment.slot == EquipmentData.Slot.RANGED:
-			result.append([_shot_line(equipment), Paper.INK])
+			result.append([_shot_line(stack), Paper.INK])
 		if not stats.is_empty():
 			result.append([", ".join(stats), Paper.INK])
 		if not rolled.is_empty():
@@ -49,6 +49,8 @@ static func lines(stack: ItemStack, class_data: ClassData = null) -> Array[Array
 		if ammo.pierce > 0:
 			hits += ", goes through %d foe" % ammo.pierce
 		result.append([hits, Paper.INK])
+	if item is ToolData:
+		result.append([(item as ToolData).describe(), Paper.INK])
 	if item.heal_amount > 0:
 		result.append(["Heals %d HP" % item.heal_amount, Paper.GOOD])
 	if item.description != "":
@@ -57,8 +59,9 @@ static func lines(stack: ItemStack, class_data: ClassData = null) -> Array[Array
 
 
 ## "+3 Shot damage. Slow, 50% harder, goes through 1 foe. Needs arrows."
-static func _shot_line(weapon: EquipmentData) -> String:
-	var parts: PackedStringArray = ["+%d Shot damage" % weapon.shot_damage]
+static func _shot_line(stack: ItemStack) -> String:
+	var weapon: EquipmentData = stack.item as EquipmentData
+	var parts: PackedStringArray = ["+%d Shot damage" % stack.shot_damage()]
 	if weapon.shot_power != 1.0:
 		parts.append("hits %d%% harder" % roundi((weapon.shot_power - 1.0) * 100.0))
 	if weapon.shot_time > 1.0:
@@ -118,15 +121,13 @@ static func set_lines(gear_set: GearSetData, character: Character) -> Array[Arra
 static func changes(stack: ItemStack, worn: ItemStack) -> Array[Array]:
 	var totals: Dictionary[Array, float] = {}
 	for side: Array in [[stack, 1.0], [worn, -1.0]]:
-		for mod: StatModifier in _modifiers(side[0]):
+		for mod: StatModifier in (side[0] as ItemStack).modifiers(&"compare"):
 			for part: Array in [[mod.flat, false], [mod.percent, true]]:
 				if part[0] != 0.0:
 					var key: Array = [mod.stat, part[1]]
 					totals[key] = totals.get(key, 0.0) + part[0] * side[1]
 	var result: Array[Array] = []
-	var shot: int = (
-		(stack.item as EquipmentData).shot_damage - (worn.item as EquipmentData).shot_damage
-	)
+	var shot: int = stack.shot_damage() - worn.shot_damage()
 	if shot != 0:
 		result.append(["%+d Shot damage" % shot, float(shot)])
 	for key: Array in totals:
@@ -135,24 +136,16 @@ static func changes(stack: ItemStack, worn: ItemStack) -> Array[Array]:
 	return result
 
 
-static func _modifiers(stack: ItemStack) -> Array[StatModifier]:
-	var result: Array[StatModifier] = []
-	result.append_array((stack.item as EquipmentData).modifiers)
-	for affix: AffixRoll in stack.affixes:
-		result.append(affix.to_modifier(&"compare"))
-	return result
-
-
 ## All of it as BBCode; with a `character` it ends with its set (unless the
 ## screen shows that elsewhere: see set_bbcode) and the comparison, on one line.
 static func bbcode(stack: ItemStack, character: Character = null, with_set: bool = true) -> String:
-	var parts: PackedStringArray = _colored(
+	var parts: PackedStringArray = colored(
 		lines(stack, character.class_data if character != null else null)
 	)
 	if character != null:
 		if with_set and set_of(stack) != null:
 			parts.append(set_bbcode(stack, character))
-		var changed: PackedStringArray = _colored(compare(stack, character))
+		var changed: PackedStringArray = colored(compare(stack, character))
 		if not changed.is_empty():
 			parts.append(changed[0] + " " + ", ".join(changed.slice(1)))
 	return "\n".join(parts)
@@ -161,10 +154,11 @@ static func bbcode(stack: ItemStack, character: Character = null, with_set: bool
 ## The set `stack` is a piece of as BBCode ("" = none).
 static func set_bbcode(stack: ItemStack, character: Character) -> String:
 	var gear_set: GearSetData = set_of(stack)
-	return "\n".join(_colored(set_lines(gear_set, character))) if gear_set != null else ""
+	return "\n".join(colored(set_lines(gear_set, character))) if gear_set != null else ""
 
 
-static func _colored(from: Array[Array]) -> PackedStringArray:
+## Tooltip lines as BBCode.
+static func colored(from: Array[Array]) -> PackedStringArray:
 	var parts: PackedStringArray = []
 	for line: Array in from:
 		parts.append("[color=#%s]%s[/color]" % [(line[1] as Color).to_html(false), line[0]])

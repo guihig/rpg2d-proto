@@ -86,6 +86,14 @@ const ENEMIES: Dictionary[String, String] = {
 	"wrapped_captain": "res://src/entities/enemies/boss/wrapped_captain.tscn",
 	"king_of_hours": "res://src/entities/enemies/boss/king_of_hours.tscn",
 }
+## Rich veins (GatherNode, once a run), off the ways behind the camps: [cell, kind].
+const VEINS: Array[Array] = [
+	[Vector2i(24, 33), &"rich_red_gold_vein"],
+	[Vector2i(108, 69), &"rich_red_gold_vein"],
+	[Vector2i(36, 68), &"rich_red_gold_vein"],
+	[Vector2i(98, 34), &"rich_red_gold_vein"],
+	[Vector2i(17, 64), &"rich_red_gold_vein"],
+]
 const CAMPS: Array[Array] = [
 	# The Jar Galleries: break the urns or the scarabs keep coming
 	[Vector2i(30, 70), 13, [URN, SCARAB, SCARAB], ""],

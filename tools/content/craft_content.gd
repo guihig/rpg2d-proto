@@ -2,10 +2,10 @@ extends RefCounted
 ## Crafting materials, recipes and the Haven forge's RecipeBook for
 ## tools/build_content.gd. Calls back into the builder for _save/_icon.
 ##
-## Balance: a tier-1 class weapon is ~4 ore + 2 silk + 10 g (40 xp) and is
-## open at Smithing 1. Rare weapons need Smithing 3 (174 xp, about 4 crafts) and
-## Shade Essence from the Hollow. Recipe outputs are things that also drop, so
-## crafting is a reliable path, not the only one.
+## Balance: a tier-1 class weapon is ~2 iron bars (4 ore) + 2 silk + 10 g (40 xp) and
+## is open at Blacksmithing 1. Rare weapons need Blacksmithing 3 (174 xp, about 3
+## crafts with their bars), steel, and Shade Essence from the Hollow. Recipe outputs
+## are things that also drop, so crafting is a reliable path, not the only one.
 
 var _builder: Object
 
@@ -44,32 +44,33 @@ func build_recipes(items: Dictionary[StringName, ItemData]) -> void:
 	# [output, smithing level, gold, xp, {material: count}, how many (default 1)]
 	var defs: Array[Array] = [
 		# Tier 1: a step up from the starting weapon, for every class.
-		[&"iron_sword", 1, 10, 40, {&"iron_ore": 5}],
-		[&"round_shield", 1, 10, 40, {&"iron_ore": 4, &"spider_silk": 1}],
-		[&"ash_spear", 1, 10, 40, {&"iron_ore": 3, &"spider_silk": 2}],
-		[&"twin_fang", 1, 10, 40, {&"iron_ore": 4, &"spider_silk": 1}],
-		[&"apprentice_staff", 1, 10, 40, {&"iron_ore": 2, &"spider_silk": 3}],
-		[&"binders_rod", 1, 10, 40, {&"iron_ore": 2, &"spider_silk": 3}],
-		[&"mossbound_totem", 1, 10, 40, {&"iron_ore": 2, &"spider_silk": 3}],
+		[&"iron_sword", 1, 10, 40, {&"iron_bar": 3}],
+		[&"round_shield", 1, 10, 40, {&"iron_bar": 2, &"spider_silk": 1}],
+		[&"ash_spear", 1, 10, 40, {&"iron_bar": 2, &"spider_silk": 2}],
+		[&"twin_fang", 1, 10, 40, {&"iron_bar": 2, &"spider_silk": 1}],
+		[&"apprentice_staff", 1, 10, 40, {&"iron_bar": 1, &"spider_silk": 3}],
+		[&"binders_rod", 1, 10, 40, {&"iron_bar": 1, &"spider_silk": 3}],
+		[&"mossbound_totem", 1, 10, 40, {&"iron_bar": 1, &"spider_silk": 3}],
 		[&"linen_pouch", 1, 5, 30, {&"spider_silk": 5}],
 		# Tier 2: rare weapons, Hollow materials.
 		[&"travelers_satchel", 2, 20, 60, {&"spider_silk": 10, &"shade_essence": 2}],
-		[&"battle_axe", 3, 40, 90, {&"iron_ore": 8, &"shade_essence": 3}],
-		[&"war_pike", 3, 40, 90, {&"iron_ore": 6, &"spider_silk": 2, &"shade_essence": 3}],
-		[&"nightglass_kris", 3, 40, 90, {&"iron_ore": 5, &"shade_essence": 4}],
-		[&"crystal_staff", 3, 40, 90, {&"iron_ore": 3, &"spider_silk": 3, &"shade_essence": 4}],
-		[&"rod_of_many", 3, 40, 90, {&"iron_ore": 3, &"spider_silk": 3, &"shade_essence": 4}],
-		[&"heartwood_totem", 3, 40, 90, {&"iron_ore": 3, &"spider_silk": 3, &"shade_essence": 4}],
-		[&"delvers_pack", 4, 60, 120, {&"spider_silk": 16, &"shade_essence": 4, &"iron_ore": 4}],
+		[&"battle_axe", 3, 40, 90, {&"steel_bar": 3, &"shade_essence": 3}],
+		[&"war_pike", 3, 40, 90, {&"steel_bar": 2, &"spider_silk": 2, &"shade_essence": 3}],
+		[&"nightglass_kris", 3, 40, 90, {&"steel_bar": 2, &"shade_essence": 4}],
+		[&"crystal_staff", 3, 40, 90, {&"steel_bar": 1, &"spider_silk": 3, &"shade_essence": 4}],
+		[&"rod_of_many", 3, 40, 90, {&"steel_bar": 1, &"spider_silk": 3, &"shade_essence": 4}],
+		[&"heartwood_totem", 3, 40, 90, {&"steel_bar": 1, &"spider_silk": 3, &"shade_essence": 4}],
+		[&"delvers_pack", 4, 60, 120, {&"spider_silk": 16, &"shade_essence": 4, &"iron_bar": 2}],
 	]
 	defs.append_array(preload("res://tools/content/weapon_content.gd").RECIPES)
 	defs.append_array(preload("res://tools/content/ranged_content.gd").RECIPES)
 	defs.append_array(preload("res://tools/content/armor_content.gd").RECIPES)
 	defs.append_array(preload("res://tools/content/armor_loot.gd").RECIPES)
+	defs.append_array(preload("res://tools/content/mining_content.gd").haven_recipes())
 	var book: RecipeBook = RecipeBook.new()
 	book.id = &"haven_forge"
 	book.display_name = "Tovin's Forge"
-	book.greeting = "Bring me ore, silk and whatever the shades leave behind."
+	book.greeting = "Bring me ore, coal, silk and whatever the shades leave behind."
 	for def: Array in defs:
 		var recipe: RecipeData = RecipeData.new()
 		recipe.id = def[0]

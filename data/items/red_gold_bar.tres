@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="1_a6btq"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_tlx3j"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ucipr"]
+atlas = ExtResource("1_a6btq")
+region = Rect2(96, 1936, 16, 16)
+
+[resource]
+script = ExtResource("2_tlx3j")
+id = &"red_gold_bar"
+display_name = "Red Gold Bar"
+icon = SubResource("AtlasTexture_ucipr")
+rarity = 3
+stack_size = 99
+value = 80
+description = "Amber keeps it from cracking."

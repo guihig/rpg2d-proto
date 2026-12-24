@@ -268,6 +268,8 @@ func _reserve() -> void:
 		var size: Vector2i = Vector2i.ONE * CLEARING
 		for cell: Vector2i in _rect_cells(Rect2i(spot - size / 2, size)):
 			taken[cell] = true
+	for vein: Array in layout.VEINS:
+		_reserve_vein(vein[0], vein[1])
 	for prop: Array in layout.PLACED:
 		var clash: String = _clash(prop[0], prop[1], false)
 		if clash != "":
@@ -277,6 +279,16 @@ func _reserve() -> void:
 	for camp: Array in layout.CAMPS:
 		if camp[3] is String and camp[3] == "tents":
 			_pitch(camp[0])
+
+
+## A vein stands on open floor, off the ways, with room around it to work.
+func _reserve_vein(at: Vector2i, kind: StringName) -> void:
+	if not floors.has(at) or water.has(at) or taken.has(at):
+		_clashes += 1
+		push_error("%s: the %s at %s is not on free floor" % [layout.ID, kind, at])
+	_prop_cells[at] = kind
+	for cell: Vector2i in _rect_cells(Rect2i(at - Vector2i.ONE, Vector2i(3, 3))):
+		taken[cell] = true
 
 
 ## Up to two tents around a camp's fire, on the first free spots (one is a must).

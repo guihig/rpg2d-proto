@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="1_e87oe"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_ls013"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j0kl0"]
+atlas = ExtResource("1_e87oe")
+region = Rect2(32, 1936, 16, 16)
+
+[resource]
+script = ExtResource("2_ls013")
+id = &"red_gold_ore"
+display_name = "Red Gold Ore"
+icon = SubResource("AtlasTexture_j0kl0")
+rarity = 2
+stack_size = 99
+value = 24
+description = "Warm, even at midnight."

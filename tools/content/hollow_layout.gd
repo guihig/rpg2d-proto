@@ -116,6 +116,15 @@ const ENEMIES: Dictionary[String, String] = {
 	"drowned_bellringer": "res://src/entities/enemies/boss/drowned_bellringer.tscn",
 	"pale_regent": "res://src/entities/enemies/boss/pale_regent.tscn",
 }
+## Rich veins (GatherNode, once a run), off the ways behind the camps: [cell, kind].
+const VEINS: Array[Array] = [
+	[Vector2i(22, 53), &"rich_coal_vein"],
+	[Vector2i(119, 54), &"rich_coal_vein"],
+	[Vector2i(85, 21), &"rich_coal_vein"],
+	[Vector2i(88, 81), &"rich_coal_vein"],
+	[Vector2i(40, 16), &"rich_coal_vein"],
+	[Vector2i(45, 84), &"rich_coal_vein"],
+]
 ## [cell, level, members, kind]. "tents": a campfire with tents behind it.
 ## A route (a list of cells) makes a patrol.
 const CAMPS: Array[Array] = [

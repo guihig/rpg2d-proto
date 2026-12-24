@@ -37,6 +37,8 @@
 [ext_resource type="Resource" path="res://data/gathering/moonpetal.tres" id="gather_moonpetal"]
 [ext_resource type="Resource" path="res://data/gathering/bogbloom.tres" id="gather_bogbloom"]
 [ext_resource type="Resource" path="res://data/gathering/emberroot.tres" id="gather_emberroot"]
+[ext_resource type="Resource" path="res://data/gathering/coal_vein.tres" id="gather_coal_vein"]
+[ext_resource type="Resource" path="res://data/gathering/obsidian_vein.tres" id="gather_obsidian_vein"]
 [ext_resource type="PackedScene" path="res://src/entities/enemies/dewling.tscn" id="enemy_dewling"]
 [ext_resource type="PackedScene" path="res://src/entities/enemies/thornback_boar.tscn" id="enemy_thornback_boar"]
 [ext_resource type="PackedScene" path="res://src/entities/enemies/cave_spider.tscn" id="enemy_cave_spider"]
@@ -1085,6 +1087,171 @@ data = ExtResource("gather_emberroot")
 position = Vector2(1928.0, -1688.0)
 script = ExtResource("gather")
 data = ExtResource("gather_emberroot")
+
+[node name="Gather56" type="Node2D" parent="World"]
+position = Vector2(-360.0, -168.0)
+script = ExtResource("gather")
+data = ExtResource("gather_iron_vein")
+
+[node name="Gather57" type="Node2D" parent="World"]
+position = Vector2(792.0, 696.0)
+script = ExtResource("gather")
+data = ExtResource("gather_iron_vein")
+
+[node name="Gather58" type="Node2D" parent="World"]
+position = Vector2(616.0, -392.0)
+script = ExtResource("gather")
+data = ExtResource("gather_iron_vein")
+
+[node name="Gather59" type="Node2D" parent="World"]
+position = Vector2(888.0, -328.0)
+script = ExtResource("gather")
+data = ExtResource("gather_iron_vein")
+
+[node name="Gather60" type="Node2D" parent="World"]
+position = Vector2(760.0, -600.0)
+script = ExtResource("gather")
+data = ExtResource("gather_iron_vein")
+
+[node name="Gather61" type="Node2D" parent="World"]
+position = Vector2(968.0, 72.0)
+script = ExtResource("gather")
+data = ExtResource("gather_iron_vein")
+
+[node name="Gather62" type="Node2D" parent="World"]
+position = Vector2(-504.0, 504.0)
+script = ExtResource("gather")
+data = ExtResource("gather_iron_vein")
+
+[node name="Gather63" type="Node2D" parent="World"]
+position = Vector2(1064.0, -1128.0)
+script = ExtResource("gather")
+data = ExtResource("gather_coal_vein")
+
+[node name="Gather64" type="Node2D" parent="World"]
+position = Vector2(-680.0, -360.0)
+script = ExtResource("gather")
+data = ExtResource("gather_coal_vein")
+
+[node name="Gather65" type="Node2D" parent="World"]
+position = Vector2(-808.0, -1464.0)
+script = ExtResource("gather")
+data = ExtResource("gather_coal_vein")
+
+[node name="Gather66" type="Node2D" parent="World"]
+position = Vector2(1096.0, -1448.0)
+script = ExtResource("gather")
+data = ExtResource("gather_coal_vein")
+
+[node name="Gather67" type="Node2D" parent="World"]
+position = Vector2(-120.0, -1112.0)
+script = ExtResource("gather")
+data = ExtResource("gather_coal_vein")
+
+[node name="Gather68" type="Node2D" parent="World"]
+position = Vector2(-760.0, -616.0)
+script = ExtResource("gather")
+data = ExtResource("gather_coal_vein")
+
+[node name="Gather69" type="Node2D" parent="World"]
+position = Vector2(-344.0, -1352.0)
+script = ExtResource("gather")
+data = ExtResource("gather_coal_vein")
+
+[node name="Gather70" type="Node2D" parent="World"]
+position = Vector2(-696.0, -1688.0)
+script = ExtResource("gather")
+data = ExtResource("gather_coal_vein")
+
+[node name="Gather71" type="Node2D" parent="World"]
+position = Vector2(2472.0, -424.0)
+script = ExtResource("gather")
+data = ExtResource("gather_coal_vein")
+
+[node name="Gather72" type="Node2D" parent="World"]
+position = Vector2(1336.0, -424.0)
+script = ExtResource("gather")
+data = ExtResource("gather_coal_vein")
+
+[node name="Gather73" type="Node2D" parent="World"]
+position = Vector2(2088.0, -376.0)
+script = ExtResource("gather")
+data = ExtResource("gather_coal_vein")
+
+[node name="Gather74" type="Node2D" parent="World"]
+position = Vector2(920.0, 600.0)
+script = ExtResource("gather")
+data = ExtResource("gather_coal_vein")
+
+[node name="Gather75" type="Node2D" parent="World"]
+position = Vector2(1368.0, -616.0)
+script = ExtResource("gather")
+data = ExtResource("gather_coal_vein")
+
+[node name="Gather76" type="Node2D" parent="World"]
+position = Vector2(1208.0, -520.0)
+script = ExtResource("gather")
+data = ExtResource("gather_coal_vein")
+
+[node name="Gather77" type="Node2D" parent="World"]
+position = Vector2(2264.0, -424.0)
+script = ExtResource("gather")
+data = ExtResource("gather_coal_vein")
+
+[node name="Gather78" type="Node2D" parent="World"]
+position = Vector2(2552.0, -1496.0)
+script = ExtResource("gather")
+data = ExtResource("gather_obsidian_vein")
+
+[node name="Gather79" type="Node2D" parent="World"]
+position = Vector2(2792.0, -1176.0)
+script = ExtResource("gather")
+data = ExtResource("gather_obsidian_vein")
+
+[node name="Gather80" type="Node2D" parent="World"]
+position = Vector2(1192.0, -824.0)
+script = ExtResource("gather")
+data = ExtResource("gather_obsidian_vein")
+
+[node name="Gather81" type="Node2D" parent="World"]
+position = Vector2(2728.0, -1608.0)
+script = ExtResource("gather")
+data = ExtResource("gather_obsidian_vein")
+
+[node name="Gather82" type="Node2D" parent="World"]
+position = Vector2(2344.0, -616.0)
+script = ExtResource("gather")
+data = ExtResource("gather_obsidian_vein")
+
+[node name="Gather83" type="Node2D" parent="World"]
+position = Vector2(2664.0, -1320.0)
+script = ExtResource("gather")
+data = ExtResource("gather_obsidian_vein")
+
+[node name="Gather84" type="Node2D" parent="World"]
+position = Vector2(1208.0, -1272.0)
+script = ExtResource("gather")
+data = ExtResource("gather_obsidian_vein")
+
+[node name="Gather85" type="Node2D" parent="World"]
+position = Vector2(2040.0, -1336.0)
+script = ExtResource("gather")
+data = ExtResource("gather_obsidian_vein")
+
+[node name="Gather86" type="Node2D" parent="World"]
+position = Vector2(2536.0, -1688.0)
+script = ExtResource("gather")
+data = ExtResource("gather_iron_vein")
+
+[node name="Gather87" type="Node2D" parent="World"]
+position = Vector2(1192.0, -1144.0)
+script = ExtResource("gather")
+data = ExtResource("gather_iron_vein")
+
+[node name="Gather88" type="Node2D" parent="World"]
+position = Vector2(2488.0, -552.0)
+script = ExtResource("gather")
+data = ExtResource("gather_iron_vein")
 
 [node name="Rest1" type="Node2D" parent="World"]
 position = Vector2(136.0, 280.0)

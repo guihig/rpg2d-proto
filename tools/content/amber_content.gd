@@ -19,6 +19,7 @@ extends RefCounted
 ##   Clay Colossus 14  the elite: slow, heavy, hardly moved
 
 const AmberItems = preload("res://tools/content/amber_items.gd")
+const MiningContent = preload("res://tools/content/mining_content.gd")
 
 const KILL: QuestObjective.Kind = QuestObjective.Kind.KILL
 const COLLECT: QuestObjective.Kind = QuestObjective.Kind.COLLECT
@@ -260,15 +261,13 @@ const POTIONS: Array[Array] = [
 	[&"noonfire_elixir", "Noonfire Elixir", Vector2i(1, 98), 3, 160, 190],
 ]
 const PICKED: Vector2i = Vector2i(11, 30)
-const SPENT_AMBER: Vector2i = Vector2i(9, 97)
-## [id, name, verb, item, gathering level, xp, node cell, respawn s]. One herb per
-## region, a region's worth of Gathering apart, as in the Hearthlands.
+## [id, name, verb, item, herbalism level, xp, node cell, respawn s]. One herb per
+## region, a region's worth of Herbalism apart, as in the Hearthlands.
 const NODES: Array[Array] = [
 	[&"brinebell", "Brinebell", "Pick", &"brinebell", 9, 70, Vector2i(4, 97), 120.0],
 	[&"palmheart", "Palmheart", "Cut", &"palmheart", 11, 90, Vector2i(5, 97), 120.0],
 	[&"sunspine", "Sunspine", "Pick", &"sunspine", 13, 115, Vector2i(6, 97), 120.0],
 	[&"rustroot", "Rustroot", "Dig up", &"rustroot", 15, 145, Vector2i(7, 97), 120.0],
-	[&"amber_vein", "Amber Vein", "Mine", &"raw_amber", 8, 80, Vector2i(8, 97), 180.0],
 ]
 ## [output, count, alchemy level, gold, xp, {herb: count}]
 const BREWS: Array[Array] = [
@@ -363,7 +362,7 @@ const QUESTS: Dictionary[StringName, Array] = {
 			"My hands know forty herbs and none of them like to be climbed for anymore.",
 			"Brinebells grow where the spray lands. Blue, and they ring. Five, please, gently.",
 		],
-		["Five brinebells from the shore. You'll need Gathering 9 to lift them whole."],
+		["Five brinebells from the shore. You'll need Herbalism 9 to lift them whole."],
 		["Hear that? Still ringing. That means they'll work."],
 		110,
 		300,
@@ -603,7 +602,7 @@ func build_crafting(items: Dictionary[StringName, ItemData]) -> void:
 		node.skill_level = def[4]
 		node.xp = def[5]
 		node.region = _region(def[6])
-		node.spent_region = _region(SPENT_AMBER if node.id == &"amber_vein" else PICKED)
+		node.spent_region = _region(PICKED)
 		node.respawn_time = def[7]
 		_save(node, "res://data/gathering/%s.tres" % node.id)
 
@@ -620,7 +619,7 @@ func build_crafting(items: Dictionary[StringName, ItemData]) -> void:
 	forge.id = &"amber_forge"
 	forge.display_name = "Orrin's Forge"
 	forge.greeting = "Amber wants a low fire and a kind word. I supply the fire."
-	for def: Array in AmberItems.RECIPES:
+	for def: Array in AmberItems.RECIPES + MiningContent.port_recipes():
 		var count: int = def[5] if def.size() > 5 else 1
 		forge.recipes.append(_recipe(items, "amber_", &"smithing", def[0], def.slice(1), count))
 	_save(forge, "res://data/crafting/amber_forge.tres")

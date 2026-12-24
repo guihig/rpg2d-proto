@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_pnehn"]
+[ext_resource type="Resource" path="res://data/items/obsidian_bar.tres" id="2_eyhh3"]
+[ext_resource type="Resource" path="res://data/items/spider_silk.tres" id="3_elvgj"]
+[ext_resource type="Resource" path="res://data/items/spirit_shard.tres" id="4_h811t"]
+[ext_resource type="Resource" path="res://data/items/cinder_cloak.tres" id="5_7mvvj"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_56fp2"]
+
+[sub_resource type="Resource" id="Resource_buwhw"]
+script = ExtResource("1_pnehn")
+item = ExtResource("2_eyhh3")
+count = 2
+
+[sub_resource type="Resource" id="Resource_543wo"]
+script = ExtResource("1_pnehn")
+item = ExtResource("3_elvgj")
+count = 12
+
+[sub_resource type="Resource" id="Resource_ixkg1"]
+script = ExtResource("1_pnehn")
+item = ExtResource("4_h811t")
+count = 2
+
+[resource]
+script = ExtResource("6_56fp2")
+id = &"cinder_cloak"
+output = ExtResource("5_7mvvj")
+ingredients = Array[ExtResource("1_pnehn")]([SubResource("Resource_buwhw"), SubResource("Resource_543wo"), SubResource("Resource_ixkg1")])
+gold_cost = 180
+skill_level = 7
+xp = 200

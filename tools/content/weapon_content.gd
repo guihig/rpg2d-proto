@@ -341,16 +341,16 @@ const SHOP: Array[StringName] = [
 ]
 ## Tovin's forge: [output, smithing level, gold, xp, {material: count}].
 const RECIPES: Array[Array] = [
-	[&"plank_shield", 1, 5, 30, {&"iron_ore": 2, &"spider_silk": 1}],
-	[&"copper_wand", 1, 10, 40, {&"iron_ore": 3, &"spider_silk": 2}],
-	[&"duskforged_blade", 3, 40, 90, {&"iron_ore": 8, &"shade_essence": 3}],
-	[&"bell_hammer", 3, 40, 90, {&"iron_ore": 9, &"shade_essence": 2}],
+	[&"plank_shield", 1, 5, 30, {&"iron_bar": 1, &"spider_silk": 1}],
+	[&"copper_wand", 1, 10, 40, {&"iron_bar": 2, &"spider_silk": 2}],
+	[&"duskforged_blade", 3, 40, 90, {&"steel_bar": 3, &"shade_essence": 3}],
+	[&"bell_hammer", 3, 40, 90, {&"steel_bar": 3, &"shade_essence": 2}],
 	[&"moonpetal_wand", 3, 40, 90, {&"spider_silk": 4, &"moonpetal": 2, &"shade_essence": 2}],
-	[&"tower_shield", 4, 60, 120, {&"iron_ore": 14, &"shade_essence": 3}],
-	[&"cinderbrand", 6, 200, 220, {&"iron_ore": 18, &"emberroot": 6, &"spirit_shard": 3}],
-	[&"umbral_talon", 6, 200, 220, {&"iron_ore": 10, &"shade_essence": 10, &"spirit_shard": 3}],
-	[&"cinderlance", 6, 200, 220, {&"iron_ore": 14, &"emberroot": 6, &"spirit_shard": 3}],
-	[&"obsidian_spire", 6, 200, 220, {&"iron_ore": 10, &"emberroot": 6, &"spirit_shard": 3}],
+	[&"tower_shield", 4, 60, 120, {&"steel_bar": 5, &"shade_essence": 3}],
+	[&"cinderbrand", 6, 200, 220, {&"obsidian_bar": 4, &"emberroot": 6, &"spirit_shard": 3}],
+	[&"umbral_talon", 6, 200, 220, {&"obsidian_bar": 3, &"shade_essence": 10, &"spirit_shard": 3}],
+	[&"cinderlance", 6, 200, 220, {&"obsidian_bar": 3, &"emberroot": 6, &"spirit_shard": 3}],
+	[&"obsidian_spire", 6, 200, 220, {&"obsidian_bar": 3, &"emberroot": 6, &"spirit_shard": 3}],
 	[&"hollowsong_rod", 6, 200, 220, {&"spider_silk": 10, &"shade_essence": 8, &"spirit_shard": 3}],
 	[&"cinderheart_totem", 6, 200, 220, {&"spider_silk": 8, &"emberroot": 6, &"spirit_shard": 3}],
 ]
