@@ -55,7 +55,9 @@ ClassData:  id, name, sprite, base_stats, growth, attack_style, attack_stat, mai
 ItemData:   id, name, icon, rarity, stack_size, value, heal_amount
   └ EquipmentData: slot, weapon_type, modifiers[], affix_pool
 AffixPool:  affixes[AffixData{label, prefix?, stat, min..max, percent, weight}]
-EnemyData:  id, name, scene, base_stats, xp, loot_table, behaviors
+EnemyData:  id, name, roles (melee|ranged|caster), stats, xp, level, loot_table, ranges, patterns, spells[SpellData]
+  └ BossData: phases, attacks, casts{attack -> SpellData}
+SpellData:  id, name, kind, cast_time, cooldown, interruptible, reach, pattern, power, ground fields
 SkillData:  id, name, cooldown, cost, scaling, effect scene
 LootTable:  entries[{item|sub_table, weight, min,max}], rolls, guaranteed[]
 ```
@@ -115,7 +117,7 @@ JSON `{version, saved_at, hardcore, character: {class_id, level, xp, skills, equ
   (`center()`) walks the route back and forth at `PATROL_PACE` while nobody fights, waiting
   up to `PATROL_WAIT` s for members more than `PATROL_SLACK` px from their spot; members
   get `Enemy.wander_target`/`wandering` and the `Idle` state walks them there at half
-  speed. `EnemyLevelTag` (added by `Enemy._ready`, not on bosses) draws the level in
+  speed. The `Nameplate` draws the level in
   `EnemyScaling.tag_color` (red 3+ above you, orange 1–2, yellow, green while XP
   shrinks, grey 5+ below). `Minimap` (a CanvasLayer the Overworld adds; hidden while
   paused) draws the world map picture at 2 px per cell around you with dots from the
@@ -133,6 +135,19 @@ JSON `{version, saved_at, hardcore, character: {class_id, level, xp, skills, equ
   source `buff_<id>`, outside `Player.MOD_SOURCES`, so `refresh_stats` keeps them. Keys
   1–3 are read in `Player.handle_action_input` (Idle/Move); DASH moves through the
   `SkillDash` state. `EventBus.skill_used` / `skill_unlocked`.
+- **Enemy roles and casts:** `EnemyData.roles` (flags MELEE, RANGED, CASTER). `Chase` picks
+  what to do: a spell that is ready, else a lunge or a quick shot, by role. `Enemy` adds the
+  `Cast` state (and `Shoot` for melee fighters that throw) in `_enter_tree`, so scenes don't
+  list them. `EnemyCaster` (a child of every enemy) holds the running `SpellData`, cooldowns
+  and the lock. A hit makes an enemy flinch, but never while it casts. `Enemy.interrupt(lock)`
+  breaks the cast; `_on_interrupted()` is what follows: reel (enemies), start over (`Nest`),
+  stagger (`Boss` → `boss_fight.gd`). Bosses cast the attacks listed in `BossData.casts`.
+- **Interrupts:** `ClassData.interrupt` is a `SkillData` of kind INTERRUPT; `ClassInterrupt`
+  (a Player child) reads the action itself, so it works in any state. `target()` is the enemy
+  it would hit. `EventBus.cast_interrupted`.
+- **Nameplates** (`src/entities/enemies/nameplate/`): `Nameplate` is added to every enemy, sits
+  on `Enemy.head_y()` and redraws only when something it shows changes. `NameplateStack` moves
+  overlapping plates up, once per frame.
 - **Quests and flags:** `QuestData` / `QuestLog` (`Character.quests`). `Character.flags`
   gates doors (`TravelGate.required_flag`), and where
   Continue starts (`GameState.start_scene()`).

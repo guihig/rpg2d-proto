@@ -13,6 +13,8 @@ signal acted(action: StringName, seconds: float)
 const GROUP: StringName = &"enemies"
 const CastState: GDScript = preload("res://src/entities/enemies/states/cast.gd")
 const ShootState: GDScript = preload("res://src/entities/enemies/states/shoot.gd")
+## Shortest pause between two attacks.
+const MIN_PAUSE: float = 0.4
 ## How long an interrupted enemy reels.
 const REEL_TIME: float = 0.6
 
@@ -105,8 +107,9 @@ func attack_ready() -> bool:
 	return _attack_cooldown_left <= 0.0
 
 
-func start_attack_cooldown() -> void:
-	_attack_cooldown_left = data.attack_cooldown
+## `less`: seconds off the usual pause.
+func start_attack_cooldown(less: float = 0.0) -> void:
+	_attack_cooldown_left = maxf(MIN_PAUSE, data.attack_cooldown - less)
 
 
 func shoot_ready() -> bool:

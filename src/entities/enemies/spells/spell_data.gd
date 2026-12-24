@@ -10,6 +10,8 @@ extends Resource
 ## does the rest itself (a nest hatching, a boss's attack).
 enum Kind { BOLTS, GROUND, MEND, SPECIAL }
 
+const PLAIN_WINDUP: float = 0.45
+
 @export var id: StringName
 @export var display_name: String
 @export var kind: Kind = Kind.BOLTS
@@ -36,6 +38,12 @@ enum Kind { BOLTS, GROUND, MEND, SPECIAL }
 @export var damage: int = 5
 @export var spread: float = 40.0
 @export var tint: Color = Color(1.0, 0.45, 0.1)
+
+
+## How much longer it takes than a plain wind-up. Whoever cast it rests that much
+## less, so casting announces an attack without making a fight slower.
+func extra_time() -> float:
+	return maxf(0.0, cast_time - PLAIN_WINDUP)
 
 
 ## `shots` at this spell's power (a copy, unless nothing changes).

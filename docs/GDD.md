@@ -41,12 +41,28 @@ Active skills (keys 1–3; unlock at levels 1 / 3 / 5; cooldown, some cost mana)
 | Rogue | Knife Fan (ring of 8 knives, 4 s) | Smoke Veil (1 s untouchable, +30% speed; 14 s) | Killer Instinct (+40% crit, +0.5 crit damage, 6 s; 20 s) |
 | Summoner | Spirit Lash (3 bolts, 2.5 s, 3 MP) | Call the Pack (2 spirits, 18 s, 12 MP) | Soul Ward (+4 defense, +25% magic, 10 s; 20 s, 8 MP) |
 | Druid | Bramble Ring (slow thorn ring, 6 s, 4 MP) | Rejuvenate (heal 8 + 2× magic, 14 s, 6 MP) | Barkskin (+5 defense, +20% magic, 10 s; 24 s, 6 MP) |
+Interrupts (F, from level 1, no mana): break the spell an enemy is casting and lock its spells.
+| Class | Interrupt | Reach | Cooldown | Lock |
+|---|---|---|---|---|
+| Warrior | Shield Bash | 44 px | 10 s | 4 s |
+| Rogue | Throat Jab (steps in) | 56 px | 8 s | 3 s |
+| Druid | Antler Rush (charges to the caster) | 100 px | 12 s | 4 s |
+| Ranger | Hush Arrow | 170 px | 14 s | 3 s |
+| Summoner | Spirit Snare | 150 px | 15 s | 5 s |
+| Mage | Spellbreak | 170 px | 16 s | 6 s |
+Only spent when there is a cast to break.
+
 Warrior and Rogue skills cost no mana (their pools are tiny); cooldowns gate them.
 
 ## Combat
 - 8-directional movement. Dodge roll with i-frames and a stamina cost.
 - Hitbox/Hurtbox areas. Damage = f(attack, weapon, skill level, defense, resistances, crit).
-- Enemy archetypes: chaser, shooter (bullet patterns), charger, summoner, elite modifiers (WoW/Diablo-style affixes).
+- Enemy types: **melee** (telegraphed lunge), **ranged** (quick shots, any hit stops them) and
+  **caster** (1–2 s casts that ignore hits; only an interrupt stops them), or a mix of two.
+  Spells are wide patterns, fire or mire underfoot, and heals for hurt allies. Nests hatch by
+  casting. Later: elite modifiers.
+- Heavy boss blows show a shielded cast bar: dodge them, they can't be interrupted. A boss
+  whose cast is broken stands open for 1.2 s.
 - Bosses: 2–3 phases with telegraphed patterns.
 - Melee against bullets: a slash cuts enemy bullets inside its arc (24 px, during most of
   the swing), a charged spin cuts all around. Kiting enemies back off at 60% speed, so a
@@ -68,7 +84,11 @@ Warrior and Rogue skills cost no mana (their pools are tiny); cooldowns gate the
   lights the way), camps fight a level higher for more XP, wisps and shades come out, and
   moonpetals open. Risk for reward; nothing forces you out at night. Campfires (Haven and
   the outposts) let you rest until dawn or nightfall.
-- Enemies show their level, colored by how it compares to yours (WoW-style con colors).
+- Nameplates over every enemy: name, level (colored by how it compares to yours), life and
+  casts. The life bar is violet for casters, amber for ranged, red for melee, with a small sign
+  per role. The cast bar is gold when your interrupt is ready (it shows F on the one it would
+  hit), rust while it isn't, with a tick where it will be, and grey with a shield if the cast
+  can't be interrupted.
 - Talents: one big circular wheel shared by all classes. Each class starts at its own point,
   has ten talents only it can take, and can grow into any other wedge. Two points per character
   level after the first, plus one per 5 levels of the class's attack skill and of Defense.

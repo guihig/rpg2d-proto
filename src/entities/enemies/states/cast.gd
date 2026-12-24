@@ -10,13 +10,15 @@ const MEND_COLOR: Color = Color("6ee06e")
 var emitter: PatternEmitter
 
 var _spell: SpellData
-## Seconds left after the spell went off (< 0 = still casting).
+## Seconds left after the spell went off.
 var _after: float = -1.0
+var _released: bool = false
 
 
 func enter(_previous: StringName, data: Dictionary) -> void:
 	_spell = data.spell
 	_after = -1.0
+	_released = false
 	enemy.movement.set_velocity(Vector2.ZERO)
 	enemy.face(enemy.direction_to_target())
 	enemy.caster.begin(_spell)
@@ -27,14 +29,14 @@ func exit() -> void:
 	enemy.caster.stop()
 	emitter.stop()
 	enemy.sprite.modulate = Color.WHITE
-	enemy.start_attack_cooldown()
+	enemy.start_attack_cooldown(_spell.extra_time() if _released else 0.0)
 	enemy.acted.emit(&"idle", 0.0)
 
 
 func physics_update(delta: float) -> void:
 	enemy.movement.decelerate(delta)
 	enemy.movement.move(enemy)
-	if _after >= 0.0:
+	if _released:
 		_after -= delta
 		if _after <= 0.0:
 			transition_to(&"Chase")
@@ -48,6 +50,7 @@ func physics_update(delta: float) -> void:
 
 func _release() -> void:
 	_after = AFTER_DELAY
+	_released = true
 	match _spell.kind:
 		SpellData.Kind.BOLTS:
 			emitter.fire(_spell.empowered(_spell.pattern), enemy.direction_to_target())

@@ -270,6 +270,14 @@ weak spots, and ideas not yet done. Update it when you finish a feature (alongsi
     States only emit `Enemy.acted(action, seconds)`; `EnemyAnimator` does the rest. The idle
     bob and the swell before a shot are gone (the drawings do that). The Cinder Maw was drawn
     facing left and so moved backwards; `DRAWN_LEFT` mirrors it. Fights are unchanged.
+35. **Roles, casts, nameplates, interrupts** (2026-12-24): user: every enemy is "a melee, a caster,
+    a ranged enemie" or a mix, with "nameplates anove their heads", a health bar color that
+    shows casters, and an interrupt for each class. Rule: CASTER means "has a spell you can
+    interrupt", so a violet plate always promises something to break. Casts don't flinch; only
+    an interrupt or death stops them, and the spells are then locked for 3-6 s. An interrupt is
+    only spent when there is a cast to break. Bosses stagger for 1.2 s, nests start over. Cast
+    bar: gold = your interrupt is ready, rust = on cooldown, grey with a shield = can't be
+    interrupted. The left stick click was Talents; on a gamepad, turn there from the bag.
 
 ## Design decisions and why
 - **Crafting** (`tools/content/craft_content.gd`):
@@ -399,6 +407,15 @@ druid and summoner clear without dying, ranger with 0–1 deaths. The mage lost 
 every run at 13000 HP and defense 8; at 11000 and 6 it wins with a full run behind it, but still
 dies 0–4 times (three runs). Loot: 2 pieces after ~2.3 days, 4 after ~6.7; ~13% for a legendary per Warden kill.
 
+**Casts and interrupts** (2026-12-24, same bots before and after, one 500 s dungeon run or 120 s
+hunt each): a cast that gets through hits 1.5x (bosses 1.4x), and the time a cast takes comes off
+the pause after it (without that, fights were half as dangerous). Hits taken per clear, before
+-> after: warrior Hollow 76 -> 39 and raid 138 -> 91, rogue Hollow 73 -> 35, druid raid
+112 -> 66. Fight lengths and XP per minute stay close. Raid deaths: ranger 9 -> 0, rogue 7 -> 1;
+mage, four runs each, 2/8/12/12 -> 11/0/6/6 (still mostly luck). Without interrupts
+(`nointerrupt`): warrior Hollow 51 hits instead of 39, and the rogue loses to the Cinder Maw 6 times in the raid
+instead of clearing it with 1 death. The bot kicks 0.5 s into every cast; people will miss some.
+
 **Gear tiers** (2026-12-24, level 9, best set of each rarity with random affixes, no
 talents; average hit counting crits, and HP counting defense). Calculated, not played:
 | Hit / HP | all rare | all epic | all legendary, with its set |
@@ -419,6 +436,8 @@ legendary, 23% epic.
 ## Known issues / weak spots
 - All dungeons: the summoner kills bosses twice as fast as the others, the mage dies most. Balance
   comes from bots at one level per dungeon. A drop left on the floor is lost if you die or leave.
+- Enemies that cast are easier than the old ones for a player who interrupts well (see "Casts and
+  interrupts"). Harder: `SPELL_POWER`, `BOSS_POWER` and cast times in `enemy_roles.gd`.
 - `build_dungeons.gd` rewrites every dungeon scene, partly with new ids only; pass an id
   (`-- burrows`) to build just one.
 - The raid's ash floor and dark monsters are a little dim.

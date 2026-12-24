@@ -95,9 +95,12 @@ func _roar() -> void:
 func _start_approach() -> void:
 	step = Step.APPROACH
 	boss.acted.emit(&"idle", 0.0)
-	_timer = boss.boss_data().cooldown_for(boss.phase)
 	_approach_time = 0.0
 	attack = _next_attack()
+	_timer = boss.boss_data().cooldown_for(boss.phase)
+	var spell: SpellData = boss.boss_data().casts.get(StringName(attack))
+	if spell != null:
+		_timer = maxf(Enemy.MIN_PAUSE, _timer - spell.extra_time())
 
 
 func _next_attack() -> String:

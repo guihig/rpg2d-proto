@@ -142,6 +142,9 @@ Follow-ups noticed during M2 (not blocking):
   two lieutenants in any order, the Overburden, 2 four-piece sets) and the raid (war camp, three
   lieutenants, the Hollow Warden redrawn at 48×48, 3 five-piece epic sets, one run per in-game
   day). The old locked rooms are gone
+- [x] Enemy types, nameplates and interrupts: every enemy and boss is melee, ranged, a caster or
+  a mix; 17 spells with cast bars, 22 named boss attacks, nameplates colored
+  by type, and an interrupt for each class on F
 - [ ] Talent wheel, second part: Wild, Spirit, Hunt and Shadow major talents and capstones
 - [x] New UI (wooden bar and book):
   - [x] HUD: plank with skills between the life and mana lanterns, round minimap, quest list,
