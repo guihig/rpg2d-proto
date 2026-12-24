@@ -14,6 +14,8 @@ const AlchemyContent = preload("res://tools/content/alchemy_content.gd")
 const WeaponContent = preload("res://tools/content/weapon_content.gd")
 const ArmorContent = preload("res://tools/content/armor_content.gd")
 const SetContent = preload("res://tools/content/set_content.gd")
+const HollowItems = preload("res://tools/content/hollow_items.gd")
+const HollowContent = preload("res://tools/content/hollow_content.gd")
 const WorldContent = preload("res://tools/content/world_content.gd")
 const SHEET: String = "res://assets/tilesets/world_atlas.png"
 
@@ -39,6 +41,7 @@ func _init() -> void:
 	_build_items(affixes)
 	_more_classes.build_items(affixes, _items)
 	_weapons.build_items(affixes, _items)
+	HollowItems.build_weapons(self, affixes, _items)
 	_more_classes.build_bags(_items)
 	_items[&"wisp_echo"] = _extra.build_echoes()
 	_crafting.build_materials(_items)
@@ -53,11 +56,16 @@ func _init() -> void:
 	var world: WorldContent = WorldContent.new(self)
 	world.build_enemies()
 	world.apply_levels()
+	var hollow: HollowContent = HollowContent.new(self)
+	hollow.build_enemies()
+	hollow.build_bosses()
 	_build_shops()
+	hollow.build_shop(_items)
 	_crafting.build_recipes(_items)
 	alchemy.build_rest(_items)
 	_build_quests()
 	world.build_quests(_items)
+	hollow.build_quests()
 	print("Content built.")
 	quit(0)
 
@@ -183,6 +191,7 @@ func _item(def: Dictionary) -> ItemData:
 		gear.slot = def.slot
 		gear.weapon_type = def.type
 		gear.affix_pool = def.affixes
+		gear.dropped_by = def.get("dropped_by", "")
 		var mods: Array[StatModifier] = []
 		for m: Array in def.mods:
 			mods.append(StatModifier.create(m[0], m[1], m[2] if m.size() > 2 else 0.0))

@@ -9,6 +9,7 @@ extends RefCounted
 ## stats describe themselves.
 
 const LegendarySets = preload("res://tools/content/legendary_sets.gd")
+const HollowItems = preload("res://tools/content/hollow_items.gd")
 
 var _builder: Object
 
@@ -19,7 +20,7 @@ func _init(builder: Object) -> void:
 
 ## Runs after every item is saved and before anything refers to them.
 func build_sets(items: Dictionary[StringName, ItemData]) -> void:
-	for defs: Dictionary[StringName, Array] in [LegendarySets.DEFS]:
+	for defs: Dictionary[StringName, Array] in [LegendarySets.DEFS, HollowItems.SETS]:
 		for id: StringName in defs:
 			_build(id, defs[id], items)
 

@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_h46mf"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_4pw8i"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_crdtw"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_meihj"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1njr5"]
+atlas = ExtResource("2_4pw8i")
+region = Rect2(80, 864, 16, 16)
+
+[sub_resource type="Resource" id="Resource_o12w8"]
+script = ExtResource("3_crdtw")
+stat = &"magic"
+flat = 4.0
+
+[sub_resource type="Resource" id="Resource_nkxjr"]
+script = ExtResource("3_crdtw")
+stat = &"defense"
+flat = 3.0
+
+[sub_resource type="Resource" id="Resource_7hley"]
+script = ExtResource("3_crdtw")
+stat = &"max_hp"
+flat = 5.0
+
+[resource]
+script = ExtResource("4_meihj")
+weapon_type = &"totem"
+modifiers = Array[ExtResource("3_crdtw")]([SubResource("Resource_o12w8"), SubResource("Resource_nkxjr"), SubResource("Resource_7hley")])
+affix_pool = ExtResource("1_h46mf")
+dropped_by = "the Drowned Bellringer"
+id = &"drowned_idol"
+display_name = "Drowned Idol"
+icon = SubResource("AtlasTexture_1njr5")
+rarity = 2
+value = 60
+description = "The town prayed to it for dry weather."

@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_41ncr"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_7p8eu"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_b20bm"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_mbhwq"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_msvqf"]
+atlas = ExtResource("2_7p8eu")
+region = Rect2(64, 864, 16, 16)
+
+[sub_resource type="Resource" id="Resource_fx3ha"]
+script = ExtResource("3_b20bm")
+stat = &"magic"
+flat = 4.0
+
+[sub_resource type="Resource" id="Resource_crd0m"]
+script = ExtResource("3_b20bm")
+stat = &"max_mp"
+flat = 12.0
+
+[resource]
+script = ExtResource("4_mbhwq")
+weapon_type = &"rod"
+modifiers = Array[ExtResource("3_b20bm")]([SubResource("Resource_fx3ha"), SubResource("Resource_crd0m")])
+affix_pool = ExtResource("1_41ncr")
+dropped_by = "the Lantern Eater"
+id = &"lantern_rod"
+display_name = "Lantern Rod"
+icon = SubResource("AtlasTexture_msvqf")
+rarity = 2
+value = 60
+description = "Spirits come to it like moths."

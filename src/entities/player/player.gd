@@ -397,7 +397,7 @@ func _on_enemy_killed(enemy: Node, _position: Vector2) -> void:
 func _on_enemy_damaged(info: DamageInfo) -> void:
 	if info.source != self or info.skill == &"":
 		return
-	var amount: int = info.amount * SKILL_XP_PER_DAMAGE
+	var amount: int = roundi(info.amount * SKILL_XP_PER_DAMAGE * info.skill_xp_scale)
 	EventBus.skill_xp_gained.emit(info.skill, amount)
 	character.add_skill_xp(info.skill, amount)
 

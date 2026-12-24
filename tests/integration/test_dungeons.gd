@@ -36,14 +36,11 @@ func _kill_all(room: EncounterRoom) -> void:
 
 
 func test_dungeons_load_with_rooms_and_spawns() -> void:
-	for scene: PackedScene in [BURROWS, HOLLOW]:
-		var dungeon: Dungeon = await _load(scene)
-		assert_eq(dungeon.rooms().size(), 4)
-		assert_gt(dungeon.rooms()[1].living_enemies(), 0, "rooms have enemies")
-		assert_true(dungeon.rooms()[0].is_cleared, "entrance is safe")
-		assert_not_null(dungeon.get_node_or_null(^"Spawns/Default"))
-		dungeon.queue_free()
-		await wait_physics_frames(1)
+	var dungeon: Dungeon = await _load(BURROWS)
+	assert_eq(dungeon.rooms().size(), 4)
+	assert_gt(dungeon.rooms()[1].living_enemies(), 0, "rooms have enemies")
+	assert_true(dungeon.rooms()[0].is_cleared, "entrance is safe")
+	assert_not_null(dungeon.get_node_or_null(^"Spawns/Default"))
 
 
 func test_entering_flag_is_set() -> void:
@@ -117,7 +114,8 @@ func test_dungeon_maps_are_dark_with_torch_lights() -> void:
 		var torches: TileMapLayer = map.get_node(^"Torches")
 		var lights: Node = map.get_node(^"TorchLights")
 		assert_gt(lights.get_child_count(), 0, "%s has torch lights" % id)
-		assert_eq(lights.get_child_count(), torches.get_used_cells().size(), "a light per torch")
+		# (campfires have one too)
+		assert_gte(lights.get_child_count(), torches.get_used_cells().size(), "a light per torch")
 		var ground: TileMapLayer = map.get_node(^"Ground")
 		for cell: Vector2i in torches.get_used_cells():
 			assert_eq(

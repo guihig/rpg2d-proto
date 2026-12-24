@@ -3,7 +3,7 @@ extends SceneTree
 ## and recordings (it presses the same actions a player would).
 ##   godot --path . -s tools/autoplay.gd -- [secs] [class] [mode] [noecho] [noskills] [notalents]
 ##     [build=<talent key>,...] [lv<N>] [gear=<0-4>]
-## Modes: hub, boss, burrows, hollow, meadow, wood, mire, ridge.
+## Modes: hub, boss, burrows, meadow, wood, mire, ridge.
 ## With "boss" it starts in the Warden's raid arena (the Warden is level 9) with a
 ## level 8 character (or the level given as "lv<N>") with a rare weapon and
 ## 4 extra potions,
@@ -14,7 +14,8 @@ extends SceneTree
 ## the campfire (to nightfall, or to dawn at night), then
 ## walks out of the south gate along the road through Hearthmeadow to the
 ## Burrows cave and fights inside.
-## With "burrows" or "hollow" it starts at that dungeon's entrance.
+## With "burrows" it starts at that dungeon's entrance (the Hollow is an open
+## dungeon and has its own bot: tools/autoplay_dungeon.gd).
 ## With "wood" it starts at Thornwatch in Whisperwood with a level 4
 ## character and hunts the camps around (walking to the next camp when none
 ## are awake near it). "mire" does the same in Mirefen from Mirestead with a
@@ -221,7 +222,7 @@ func _initialize() -> void:
 		_hunt_region = hunt[1]
 		root.get_node(^"GameState").set(&"spawn_point", hunt[2])
 		change_scene_to_file(HUB_SCENE)
-	elif args.size() > 2 and args[2] in ["burrows", "hollow"]:
+	elif args.size() > 2 and args[2] == "burrows":
 		change_scene_to_file("res://src/world/dungeons/%s.tscn" % args[2])
 	else:
 		change_scene_to_file(SCENE)
@@ -468,8 +469,10 @@ func _dodge_bullet(player: Node2D) -> bool:
 ## reading the warning would. True while doing so.
 func _avoid_telegraph(player: Node2D) -> bool:
 	var boss: Node2D = get_first_node_in_group(&"boss") as Node2D
-	if boss == null:
-		return false
+	return boss != null and _avoid_boss(player, boss)
+
+
+func _avoid_boss(player: Node2D, boss: Node2D) -> bool:
 	var away: Vector2 = player.global_position - boss.global_position
 	if boss.get(&"slam_telegraph") >= 0.0:
 		var radius: float = boss.call(&"boss_data").get(&"slam_radius")
@@ -557,7 +560,7 @@ func _rooms() -> Array[Node]:
 
 ## Walks to the first uncleared room; returns it once the player is inside
 ## (so the caller fights), or null while walking. When all are cleared, takes
-## the first unlocked gate that leads deeper (or back to town).
+## the waystone out.
 func _navigate_dungeon(player: Node2D, rooms: Array[Node]) -> Node:
 	if not _route.is_empty():
 		var to_point: Vector2 = _route[0] - player.global_position
@@ -603,8 +606,7 @@ func _leave_dungeon() -> void:
 			or node.get(&"target_scene") == ""
 		):
 			continue
-		var target: String = node.get(&"target_scene")
-		if target.ends_with("hollow.tscn") or node.name.begins_with("WaystoneSanctum"):
+		if node.name.begins_with("WaystoneDeep"):
 			_exiting = true
 			_tour = [
 				{"to": node.global_position + Vector2(0, 12), "wait": 0.3},
@@ -829,10 +831,14 @@ func _steer(player: Node2D, goal: Vector2) -> Vector2:
 	return _path[0] - player.global_position
 
 
+func _nav_region() -> Rect2i:
+	return NAV_REGION
+
+
 ## Marks every cell holding a tile with collision (any layer of the map).
 func _build_nav() -> void:
 	_nav = AStarGrid2D.new()
-	_nav.region = NAV_REGION
+	_nav.region = _nav_region()
 	_nav.cell_size = Vector2(NAV_CELL, NAV_CELL)
 	_nav.offset = Vector2(NAV_CELL, NAV_CELL) * 0.5
 	_nav.diagonal_mode = AStarGrid2D.DIAGONAL_MODE_ONLY_IF_NO_OBSTACLES

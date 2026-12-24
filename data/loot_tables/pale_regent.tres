@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="LootTable" format=3]
+
+[ext_resource type="Script" path="res://src/items/loot_entry.gd" id="1_rkswm"]
+[ext_resource type="Resource" path="res://data/items/bellwarden_pauldrons.tres" id="2_egr8b"]
+[ext_resource type="Resource" path="res://data/items/bellwarden_plate.tres" id="3_fteyg"]
+[ext_resource type="Resource" path="res://data/items/threadstalker_spaulders.tres" id="4_xa87a"]
+[ext_resource type="Resource" path="res://data/items/threadstalker_jerkin.tres" id="5_1a25g"]
+[ext_resource type="Resource" path="res://data/items/lampwright_mantle.tres" id="6_yd76c"]
+[ext_resource type="Resource" path="res://data/items/lampwright_robe.tres" id="7_swtpq"]
+[ext_resource type="Resource" path="res://data/items/regents_pall.tres" id="8_p6gtg"]
+[ext_resource type="Script" path="res://src/items/loot_table.gd" id="9_wccwp"]
+
+[sub_resource type="Resource" id="Resource_a4m8i"]
+script = ExtResource("1_rkswm")
+item = ExtResource("2_egr8b")
+
+[sub_resource type="Resource" id="Resource_qqlk2"]
+script = ExtResource("1_rkswm")
+item = ExtResource("3_fteyg")
+
+[sub_resource type="Resource" id="Resource_i3w3m"]
+script = ExtResource("1_rkswm")
+item = ExtResource("4_xa87a")
+
+[sub_resource type="Resource" id="Resource_dt8n7"]
+script = ExtResource("1_rkswm")
+item = ExtResource("5_1a25g")
+
+[sub_resource type="Resource" id="Resource_557v7"]
+script = ExtResource("1_rkswm")
+item = ExtResource("6_yd76c")
+
+[sub_resource type="Resource" id="Resource_savme"]
+script = ExtResource("1_rkswm")
+item = ExtResource("7_swtpq")
+
+[sub_resource type="Resource" id="Resource_jtak6"]
+script = ExtResource("1_rkswm")
+item = ExtResource("8_p6gtg")
+
+[resource]
+script = ExtResource("9_wccwp")
+personal = true
+entries = Array[ExtResource("1_rkswm")]([SubResource("Resource_a4m8i"), SubResource("Resource_qqlk2"), SubResource("Resource_i3w3m"), SubResource("Resource_dt8n7"), SubResource("Resource_557v7"), SubResource("Resource_savme"), SubResource("Resource_jtak6")])

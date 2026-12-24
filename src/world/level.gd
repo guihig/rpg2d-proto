@@ -26,8 +26,13 @@ func _place_player() -> void:
 	GameState.spawn_point = &"Default"
 
 
-## Spawn marker to wake at after the player dies at `at` (the scene to load is
-## always GameState.start_scene()). Overworld and Dungeon override it.
+## The scene to wake in after a death.
+func respawn_scene() -> String:
+	return GameState.start_scene()
+
+
+## Spawn marker of respawn_scene() to wake at after the player dies at `at`.
+## Overworld and Dungeon override it.
 func respawn_point(_at: Vector2) -> StringName:
 	return &"Revive"
 

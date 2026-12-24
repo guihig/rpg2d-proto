@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_gy8it"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_57sqx"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_d8fex"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_afo1l"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ngqwy"]
+atlas = ExtResource("2_57sqx")
+region = Rect2(32, 848, 16, 16)
+
+[sub_resource type="Resource" id="Resource_in8m1"]
+script = ExtResource("3_d8fex")
+stat = &"defense"
+flat = 7.0
+
+[sub_resource type="Resource" id="Resource_1sxjk"]
+script = ExtResource("3_d8fex")
+stat = &"max_hp"
+flat = 8.0
+
+[resource]
+script = ExtResource("4_afo1l")
+slot = 5
+modifiers = Array[ExtResource("3_d8fex")]([SubResource("Resource_in8m1"), SubResource("Resource_1sxjk")])
+affix_pool = ExtResource("1_gy8it")
+look = &"bellwarden_plate"
+set_id = &"bellwarden"
+dropped_by = "the Pale Regent"
+id = &"bellwarden_plate"
+display_name = "Bellwarden Plate"
+icon = SubResource("AtlasTexture_ngqwy")
+rarity = 3
+value = 150
+description = "Green with forty years of water."

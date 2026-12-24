@@ -2,12 +2,16 @@ extends SceneTree
 ## Generates the dungeons from the layouts below: for each one a tile map scene
 ## (<id>_map.tscn, painted from rooms + corridors) and the playable scene
 ## (<id>.tscn: player, EncounterRooms with enemies and barriers, gates, spawns).
+## The Hollow is an open dungeon with its own layout (tools/content/hollow_layout.gd)
+## and builder (open_dungeon_builder.gd), run from here too.
 ##   godot --headless -s tools/build_dungeons.gd
 ## Re-running OVERWRITES src/world/dungeons/<id>*.tscn. Tweak layouts here.
 ## NOTE: the playable scene is written as text, because loading the game's
 ## scripts here would fail (autoloads don't exist in -s mode).
 
 const Terrain = preload("res://tools/content/terrain_painter.gd")
+const OpenDungeonBuilder = preload("res://tools/content/open_dungeon_builder.gd")
+const HollowLayout = preload("res://tools/content/hollow_layout.gd")
 const TILESET_PATH: String = "res://assets/tilesets/world_tiles.tres"
 const OUT_DIR: String = "res://src/world/dungeons/"
 const TILE: int = 16
@@ -37,7 +41,6 @@ const ENEMIES: Dictionary = {
 	"spider": "res://src/entities/enemies/cave_spider.tscn",
 	"bat": "res://src/entities/enemies/cave_bat.tscn",
 	"wisp": "res://src/entities/enemies/wisp.tscn",
-	"shade": "res://src/entities/enemies/hollow_shade.tscn",
 	"warden": "res://src/entities/enemies/boss/hollow_warden.tscn",
 }
 ## Exits lead back out to the open world, to the spawn at the entrance.
@@ -114,83 +117,6 @@ func _layouts() -> Array[Dictionary]:
 			],
 		},
 		{
-			"id": "hollow",
-			"exit": "FromHollow",
-			"title": "The Hollow",
-			"flag": "reached_hollow",
-			"rooms":
-			[
-				{"name": "Landing", "rect": Rect2i(2, 2, 12, 10)},
-				{"name": "Drift", "rect": Rect2i(20, 2, 18, 12), "enemies": {"wisp": 2, "bat": 3}},
-				{
-					"name": "Shrine",
-					"rect": Rect2i(20, 20, 20, 14),
-					"enemies": {"shade": 1, "wisp": 2, "bat": 2},
-				},
-				{
-					"name": "Sanctum",
-					"rect": Rect2i(2, 20, 14, 14),
-					"enemies": {"shade": 2, "wisp": 1},
-				},
-			],
-			"corridors": [[0, 1], [1, 2], [2, 3]],
-			"spawns":
-			{
-				"Default": [0, Vector2(0, 2)],
-				"FromAbove": [0, Vector2(0, 2)],
-				"FromHub": [0, Vector2(0, 2)],
-			},
-			"gates":
-			[
-				{
-					"name": "StairsUp",
-					"room": 0,
-					"at": Vector2(-3, -3),
-					"sprite": STAIRS,
-					"target": OUT_DIR + "burrows.tscn",
-					"spawn": "Default",
-					"prompt": "Climb",
-					"title": "Up to the Burrows",
-				},
-				{
-					"name": "WaystoneLanding",
-					"room": 0,
-					"at": Vector2(3, -3),
-					"sprite": WAYSTONE,
-					"target": HUB,
-					"spawn": "FromHollow",
-					"prompt": "Return",
-					"title": "Waystone: back outside",
-				},
-				{
-					"name": "HeartDoor",
-					"room": 3,
-					"at": Vector2(0, -6),
-					"sprite": DOOR,
-					"target": "",
-					"prompt": "Open",
-					"title": "Sealed door",
-					"locked":
-					(
-						"Sealed by old stone. The Warden's Heart is reached through"
-						+ " the Obsidian Gate on Ashen Ridge, north of Mirefen."
-					),
-				},
-				{
-					"name": "WaystoneSanctum",
-					"room": 3,
-					"at": Vector2(4, 4),
-					"sprite": WAYSTONE,
-					"target": HUB,
-					"spawn": "FromHollow",
-					"prompt": "Return",
-					"title": "Waystone: back outside",
-					"unlock": 3,
-					"locked": "The waystone is dark. Clear the sanctum first.",
-				},
-			],
-		},
-		{
 			"id": "heart",
 			"exit": "FromHeart",
 			"title": "The Warden's Heart",
@@ -255,7 +181,9 @@ func _init() -> void:
 		if err != OK:
 			quit(1)
 			return
-	quit(0)
+	var hollow: Error = OpenDungeonBuilder.new(HollowLayout.new()).build()
+	print("Dungeon %s: %s" % [HollowLayout.ID, error_string(hollow)])
+	quit(0 if hollow == OK else 1)
 
 
 func _build(layout: Dictionary) -> Error:

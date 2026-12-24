@@ -1,7 +1,8 @@
 class_name BossData
 extends EnemyData
 ## A boss: EnemyData plus phases and attack tuning. Attack names used in
-## `phase_attacks`: fan, ring, spiral, slam, charge, summon.
+## `phase_attacks`: fan, ring, spiral, slam, charge, summon,
+## hazard (marked circles on the ground, GroundHazard) and blink.
 
 @export var title: String = ""
 ## Raid lockout id ("" = none): its loot drops once per in-game day
@@ -37,6 +38,27 @@ extends EnemyData
 @export_file("*.tscn") var summon_scene: String
 @export var summon_count: int = 2
 @export var max_adds: int = 3
+
+@export_group("Hazard")
+@export var hazard_count: int = 3
+@export var hazard_radius: float = 24.0
+## Seconds between the mark and the strike.
+@export var hazard_delay: float = 0.9
+## Seconds it stays after that (0 = one strike).
+@export var hazard_lasts: float = 0.0
+## Move speed lost inside it while it stays (0.4 = -40%).
+@export var hazard_slow: float = 0.0
+@export var hazard_damage: int = 5
+## How far from the player the later ones land, at most.
+@export var hazard_spread: float = 60.0
+@export var hazard_tint: Color = Color(1.0, 0.25, 0.2)
+## Atlas region drawn on it, and whether it falls from above.
+@export var hazard_region: Rect2 = Rect2()
+@export var hazard_falls: bool = false
+
+@export_group("Blink")
+## How far from the player it comes back.
+@export var blink_distance: float = 80.0
 
 
 func phase_count() -> int:

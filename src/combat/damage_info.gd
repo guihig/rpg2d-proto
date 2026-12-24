@@ -10,6 +10,8 @@ var team: StringName = &""
 var source: Node
 ## Skill that earns XP from this hit (&"melee", &"ranged", &"magic", or &"").
 var skill: StringName = &""
+## Skill XP per point of damage, against the usual (EnemyData.skill_xp_scale).
+var skill_xp_scale: float = 1.0
 
 
 static func create(

@@ -1,5 +1,5 @@
 extends PlayerState
-## Falls over, then wakes up in town (softcore: nothing is lost). No transitions out.
+## Falls over, then wakes up at a waystone (softcore: nothing is lost). No transitions out.
 
 const RESTART_DELAY: float = 1.6
 
@@ -32,4 +32,6 @@ func physics_update(delta: float) -> void:
 		GameState.spawn_point = (
 			level.respawn_point(player.global_position) if level != null else &"Revive"
 		)
-		SceneRouter.change_scene(GameState.start_scene())
+		SceneRouter.change_scene(
+			level.respawn_scene() if level != null else GameState.start_scene()
+		)

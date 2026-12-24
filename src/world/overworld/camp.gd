@@ -12,7 +12,10 @@ extends Node2D
 ## the route back and forth at PATROL_PACE and the members walk their spots
 ## around it (Enemy.wandering); it waits for stragglers and stops while they fight.
 
-enum Phase { ASLEEP, AWAKE, RESPAWNING }
+## Every member is dead.
+signal cleared
+
+enum Phase { ASLEEP, AWAKE, RESPAWNING, CLEARED }
 
 const CHECK_EVERY: float = 0.25
 ## Levels added to a camp spawned at night (not to night-only camps).
@@ -30,6 +33,9 @@ const PATROL_WAIT: float = 4.0
 @export var spread: float = 22.0
 @export var respawn_time: float = 90.0
 @export var wake_distance: float = 360.0
+## Camps in a dungeon: dead is dead until the next run (OpenDungeon), and night
+## changes nothing down there.
+@export var once: bool = false
 @export var sleep_distance: float = 520.0
 ## Only out at night (spawns after dusk, leaves at dawn).
 @export var night_only: bool = false
@@ -81,8 +87,9 @@ func _physics_process(delta: float) -> void:
 				spawn()
 		Phase.AWAKE:
 			if alive().is_empty():
-				phase = Phase.RESPAWNING
+				phase = Phase.CLEARED if once else Phase.RESPAWNING
 				_timer = respawn_time
+				cleared.emit()
 			elif (distance > sleep_distance or not is_out()) and not _fighting():
 				despawn()
 		Phase.RESPAWNING:
@@ -99,7 +106,7 @@ func rested() -> void:
 ## Members still alive.
 func alive() -> Array[Enemy]:
 	_enemies = _enemies.filter(
-		func(e: Enemy) -> bool: return is_instance_valid(e) and not e.health.is_dead()
+		func(e: Variant) -> bool: return is_instance_valid(e) and not e.health.is_dead()
 	)
 	return _enemies
 
@@ -167,7 +174,7 @@ func _patrol(delta: float) -> void:
 
 
 func _night() -> bool:
-	return GameState.ensure_character().clock.is_night()
+	return not once and GameState.ensure_character().clock.is_night()
 
 
 func _fighting() -> bool:

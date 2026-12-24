@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="LootTable" format=3]
+
+[ext_resource type="Script" path="res://src/items/loot_entry.gd" id="1_bwuf0"]
+[ext_resource type="Resource" path="res://data/items/bellwarden_sabatons.tres" id="2_uu3wu"]
+[ext_resource type="Resource" path="res://data/items/threadstalker_boots.tres" id="3_lfb4r"]
+[ext_resource type="Resource" path="res://data/items/lampwright_slippers.tres" id="4_onsm4"]
+[ext_resource type="Resource" path="res://data/items/threadneedle.tres" id="5_4otlo"]
+[ext_resource type="Resource" path="res://data/items/spinneret_pike.tres" id="6_xe4ty"]
+[ext_resource type="Script" path="res://src/items/loot_table.gd" id="7_uxm3i"]
+
+[sub_resource type="Resource" id="Resource_bnl2u"]
+script = ExtResource("1_bwuf0")
+item = ExtResource("2_uu3wu")
+
+[sub_resource type="Resource" id="Resource_15rc8"]
+script = ExtResource("1_bwuf0")
+item = ExtResource("3_lfb4r")
+
+[sub_resource type="Resource" id="Resource_mq6s5"]
+script = ExtResource("1_bwuf0")
+item = ExtResource("4_onsm4")
+
+[sub_resource type="Resource" id="Resource_odbnl"]
+script = ExtResource("1_bwuf0")
+item = ExtResource("5_4otlo")
+
+[sub_resource type="Resource" id="Resource_vepe2"]
+script = ExtResource("1_bwuf0")
+item = ExtResource("6_xe4ty")
+
+[resource]
+script = ExtResource("7_uxm3i")
+personal = true
+entries = Array[ExtResource("1_bwuf0")]([SubResource("Resource_bnl2u"), SubResource("Resource_15rc8"), SubResource("Resource_mq6s5"), SubResource("Resource_odbnl"), SubResource("Resource_vepe2")])

@@ -1,0 +1,40 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_d0f2m"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_q4m5s"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_f8n8e"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_j73j0"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kgsuw"]
+atlas = ExtResource("2_q4m5s")
+region = Rect2(128, 848, 16, 16)
+
+[sub_resource type="Resource" id="Resource_o3k4s"]
+script = ExtResource("3_f8n8e")
+stat = &"defense"
+flat = 1.0
+
+[sub_resource type="Resource" id="Resource_gphb4"]
+script = ExtResource("3_f8n8e")
+stat = &"crit_chance"
+flat = 0.02
+
+[sub_resource type="Resource" id="Resource_ej6q0"]
+script = ExtResource("3_f8n8e")
+stat = &"move_speed"
+percent = 0.02
+
+[resource]
+script = ExtResource("4_j73j0")
+slot = 7
+modifiers = Array[ExtResource("3_f8n8e")]([SubResource("Resource_o3k4s"), SubResource("Resource_gphb4"), SubResource("Resource_ej6q0")])
+affix_pool = ExtResource("1_d0f2m")
+look = &"threadstalker_leggings"
+set_id = &"threadstalker"
+dropped_by = "the Drowned Bellringer"
+id = &"threadstalker_leggings"
+display_name = "Threadstalker Leggings"
+icon = SubResource("AtlasTexture_kgsuw")
+rarity = 2
+value = 60
+description = "Dried out twice. Still a little damp."

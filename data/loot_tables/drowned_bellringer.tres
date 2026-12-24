@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="LootTable" format=3]
+
+[ext_resource type="Script" path="res://src/items/loot_entry.gd" id="1_legwf"]
+[ext_resource type="Resource" path="res://data/items/bellwarden_greaves.tres" id="2_wccir"]
+[ext_resource type="Resource" path="res://data/items/threadstalker_leggings.tres" id="3_i8ak3"]
+[ext_resource type="Resource" path="res://data/items/lampwright_leggings.tres" id="4_rj3fw"]
+[ext_resource type="Resource" path="res://data/items/tollbreaker.tres" id="5_eeg37"]
+[ext_resource type="Resource" path="res://data/items/drowned_idol.tres" id="6_6sx07"]
+[ext_resource type="Script" path="res://src/items/loot_table.gd" id="7_2sr17"]
+
+[sub_resource type="Resource" id="Resource_clnla"]
+script = ExtResource("1_legwf")
+item = ExtResource("2_wccir")
+
+[sub_resource type="Resource" id="Resource_qsc74"]
+script = ExtResource("1_legwf")
+item = ExtResource("3_i8ak3")
+
+[sub_resource type="Resource" id="Resource_35x53"]
+script = ExtResource("1_legwf")
+item = ExtResource("4_rj3fw")
+
+[sub_resource type="Resource" id="Resource_e8owy"]
+script = ExtResource("1_legwf")
+item = ExtResource("5_eeg37")
+
+[sub_resource type="Resource" id="Resource_v2gjg"]
+script = ExtResource("1_legwf")
+item = ExtResource("6_6sx07")
+
+[resource]
+script = ExtResource("7_2sr17")
+personal = true
+entries = Array[ExtResource("1_legwf")]([SubResource("Resource_clnla"), SubResource("Resource_qsc74"), SubResource("Resource_35x53"), SubResource("Resource_e8owy"), SubResource("Resource_v2gjg")])

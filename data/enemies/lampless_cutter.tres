@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Resource" path="res://data/loot_tables/lampless.tres" id="1_q377l"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_s0uak"]
+[ext_resource type="Script" path="res://src/entities/enemies/enemy_data.gd" id="3_r075f"]
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="4_ugt3h"]
+
+[sub_resource type="Resource" id="Resource_tpd4x"]
+script = ExtResource("4_ugt3h")
+max_hp = 22
+attack = 2
+defense = 1
+move_speed = 56.0
+crit_chance = 0.0
+
+[resource]
+script = ExtResource("3_r075f")
+id = &"lampless_cutter"
+display_name = "Lampless Cutter"
+stats = SubResource("Resource_tpd4x")
+xp = 9
+level = 4
+loot_table = ExtResource("1_q377l")
+gold_min = 2
+gold_max = 6
+gold_chance = 0.4
+aggro_range = 105.0
+leash_range = 220.0
+attack_range = 52.0
+attack_cooldown = 1.5

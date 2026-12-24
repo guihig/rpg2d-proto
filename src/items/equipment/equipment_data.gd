@@ -44,6 +44,14 @@ const ARMOR_AFFIXES_PER_RARITY: Array[int] = [0, 1, 1, 2, 2]
 ## The GearSetData this is a piece of (&"" = none).
 @export var set_id: StringName = &""
 
+## The boss that drops it ("" = found anywhere). Boss gear never comes from
+## random drops, swaps, quests or shops.
+@export var dropped_by: String = ""
+
+
+func is_boss_only() -> bool:
+	return dropped_by != ""
+
 
 func is_armor() -> bool:
 	return slot in ARMOR_SLOTS

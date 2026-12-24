@@ -1,0 +1,40 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_lnbq5"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_4rtf7"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_uncd6"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_d8cqo"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_naabc"]
+atlas = ExtResource("2_4rtf7")
+region = Rect2(112, 848, 16, 16)
+
+[sub_resource type="Resource" id="Resource_i1k42"]
+script = ExtResource("3_uncd6")
+stat = &"defense"
+flat = 4.0
+
+[sub_resource type="Resource" id="Resource_fo565"]
+script = ExtResource("3_uncd6")
+stat = &"attack"
+flat = 2.0
+
+[sub_resource type="Resource" id="Resource_ki3xg"]
+script = ExtResource("3_uncd6")
+stat = &"crit_chance"
+flat = 0.04
+
+[resource]
+script = ExtResource("4_d8cqo")
+slot = 5
+modifiers = Array[ExtResource("3_uncd6")]([SubResource("Resource_i1k42"), SubResource("Resource_fo565"), SubResource("Resource_ki3xg")])
+affix_pool = ExtResource("1_lnbq5")
+look = &"threadstalker_jerkin"
+set_id = &"threadstalker"
+dropped_by = "the Pale Regent"
+id = &"threadstalker_jerkin"
+display_name = "Threadstalker Jerkin"
+icon = SubResource("AtlasTexture_naabc")
+rarity = 3
+value = 150
+description = "One red thread. Pull it and see."

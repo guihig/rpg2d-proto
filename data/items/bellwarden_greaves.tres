@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_t158u"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_hjruk"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_4n6nk"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_ubwde"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s2jh1"]
+atlas = ExtResource("2_hjruk")
+region = Rect2(48, 848, 16, 16)
+
+[sub_resource type="Resource" id="Resource_8odnn"]
+script = ExtResource("3_4n6nk")
+stat = &"defense"
+flat = 3.0
+
+[sub_resource type="Resource" id="Resource_ijuix"]
+script = ExtResource("3_4n6nk")
+stat = &"max_hp"
+flat = 3.0
+
+[resource]
+script = ExtResource("4_ubwde")
+slot = 7
+modifiers = Array[ExtResource("3_4n6nk")]([SubResource("Resource_8odnn"), SubResource("Resource_ijuix")])
+affix_pool = ExtResource("1_t158u")
+look = &"bellwarden_greaves"
+set_id = &"bellwarden"
+dropped_by = "the Drowned Bellringer"
+id = &"bellwarden_greaves"
+display_name = "Bellwarden Greaves"
+icon = SubResource("AtlasTexture_s2jh1")
+rarity = 2
+value = 60
+description = "They toll when you run."

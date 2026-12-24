@@ -10,6 +10,7 @@ extends RefCounted
 ## wear any armor.
 
 const ArmorLoot = preload("res://tools/content/armor_loot.gd")
+const HollowItems = preload("res://tools/content/hollow_items.gd")
 const ArtPuppets = preload("res://tools/content/art_puppets.gd")
 
 ## id -> [name, slot, [[stat, flat, percent?], ...], description]
@@ -78,7 +79,9 @@ func build_items(affixes: AffixPool, items: Dictionary[StringName, ItemData]) ->
 			"mods": def[3],
 			"text": def[4],
 		}
-		if def.size() > 5:
+		if HollowItems.ARMOR.has(id):
+			values["dropped_by"] = HollowItems.BOSSES[def[5]]
+		elif def.size() > 5:
 			values["power"] = def.slice(5)
 		var item: EquipmentData = _builder.call(&"_item", values)
 		item.look = id
@@ -90,6 +93,8 @@ func _def(id: StringName) -> Array:
 	if DEFS.has(id):
 		var def: Array = DEFS[id]
 		return [def[0], def[1], "COMMON", def[2], def[3]]
+	if HollowItems.ARMOR.has(id):
+		return HollowItems.ARMOR[id]
 	return ArmorLoot.DEFS.get(id, ArmorLoot.LEGENDARIES.get(id, []))
 
 

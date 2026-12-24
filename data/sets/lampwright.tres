@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="GearSetData" format=3]
+
+[ext_resource type="Script" path="res://src/items/equipment/set_bonus.gd" id="1_d2ihm"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="2_yd28e"]
+[ext_resource type="Script" path="res://src/items/equipment/gear_set_data.gd" id="3_nsgoi"]
+
+[sub_resource type="Resource" id="Resource_xm64j"]
+script = ExtResource("2_yd28e")
+stat = &"max_mp"
+flat = 12.0
+
+[sub_resource type="Resource" id="Resource_e25t8"]
+script = ExtResource("2_yd28e")
+stat = &"power"
+percent = 0.05
+
+[sub_resource type="Resource" id="Resource_hq26i"]
+script = ExtResource("1_d2ihm")
+modifiers = Array[ExtResource("2_yd28e")]([SubResource("Resource_xm64j"), SubResource("Resource_e25t8")])
+
+[sub_resource type="Resource" id="Resource_en78o"]
+script = ExtResource("1_d2ihm")
+pieces = 4
+specials = Dictionary[StringName, float]({
+&"mana_regen": 0.25,
+&"skill_cooldown": -0.12
+})
+text = "Skills are ready 12% sooner and mana comes back 25% faster."
+
+[resource]
+script = ExtResource("3_nsgoi")
+id = &"lampwright"
+display_name = "Lampwright"
+pieces = Array[StringName]([&"lampwright_hat", &"lampwright_mantle", &"lampwright_robe", &"lampwright_leggings", &"lampwright_slippers"])
+bonuses = Array[ExtResource("1_d2ihm")]([SubResource("Resource_hq26i"), SubResource("Resource_en78o")])

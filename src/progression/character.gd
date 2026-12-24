@@ -62,6 +62,8 @@ var world_position: Vector2 = Vector2.ZERO
 var has_world_position: bool = false
 ## World time and raid lockouts. Saved.
 var clock: WorldClock = WorldClock.new()
+## What is done in the current run of each open dungeon. Saved.
+var dungeon_runs: DungeonRuns = DungeonRuns.new()
 
 
 func _init(p_class: ClassData = null) -> void:
@@ -190,6 +192,8 @@ func _reward_gear(rarity: int, rng: RandomNumberGenerator) -> ItemStack:
 	var best_gap: int = 99
 	for item: ItemData in ItemDB.all_items():
 		if not (item is EquipmentData and class_data.can_use(item)) or item is EchoData:
+			continue
+		if (item as EquipmentData).is_boss_only():
 			continue
 		var gap: int = absi(item.rarity - rarity)
 		if gap < best_gap:
@@ -338,6 +342,7 @@ func to_dict() -> Dictionary:
 		"talents": talents.to_array(),
 		"flags": flags.keys().map(func(f: StringName) -> String: return String(f)),
 		"clock": clock.to_dict(),
+		"dungeon_runs": dungeon_runs.to_dict(),
 	}
 
 
@@ -382,4 +387,5 @@ static func from_dict(d: Dictionary, class_lookup: Callable) -> Character:
 	for flag: Variant in d.get("flags", []):
 		character.flags[StringName(str(flag))] = true
 	character.clock.load_dict(d.get("clock", {}))
+	character.dungeon_runs.load_dict(d.get("dungeon_runs", {}))
 	return character

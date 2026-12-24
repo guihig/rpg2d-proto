@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="ShopData" format=3]
+
+[ext_resource type="Script" path="res://src/items/shop/shop_data.gd" id="1_y3u3j"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_ofkxr"]
+[ext_resource type="Resource" path="res://data/items/health_potion.tres" id="3_jvgd1"]
+[ext_resource type="Resource" path="res://data/items/greater_potion.tres" id="4_vwo8u"]
+[ext_resource type="Resource" path="res://data/items/iron_ore.tres" id="5_wf7wl"]
+[ext_resource type="Resource" path="res://data/items/spider_silk.tres" id="6_o8urh"]
+[ext_resource type="Resource" path="res://data/items/travelers_satchel.tres" id="7_t4oup"]
+
+[resource]
+script = ExtResource("1_y3u3j")
+id = &"hollow_trader"
+display_name = "Moss's Barrow"
+greeting = "Potions, mostly. Nobody down here buys hats."
+stock = Array[ExtResource("2_ofkxr")]([ExtResource("3_jvgd1"), ExtResource("4_vwo8u"), ExtResource("5_wf7wl"), ExtResource("6_o8urh"), ExtResource("7_t4oup")])

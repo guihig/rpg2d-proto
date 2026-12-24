@@ -1,0 +1,115 @@
+extends GutTest
+## What the Hollow's bosses drop (fixed lists, one item per kill) and the log
+## of what is done in a run.
+
+const BOSSES: Array[StringName] = [
+	&"threadmother", &"lantern_eater", &"drowned_bellringer", &"pale_regent"
+]
+const CLASSES: Array[StringName] = [&"warrior", &"ranger", &"mage", &"rogue", &"summoner", &"druid"]
+const SETS: Array[StringName] = [&"bellwarden", &"threadstalker", &"lampwright"]
+
+var _rng: RandomNumberGenerator
+
+
+func before_each() -> void:
+	_rng = RandomNumberGenerator.new()
+	_rng.seed = 11
+
+
+func _table(boss: StringName) -> LootTable:
+	return (load("res://data/enemies/%s.tres" % boss) as BossData).loot_table
+
+
+func _class(id: StringName) -> ClassData:
+	return load("res://data/classes/%s.tres" % id) as ClassData
+
+
+func test_a_boss_drops_one_usable_item_of_its_own_list() -> void:
+	for boss: StringName in BOSSES:
+		var table: LootTable = _table(boss)
+		var listed: Array = table.entries.map(func(e: LootEntry) -> ItemData: return e.item)
+		for id: StringName in CLASSES:
+			for i: int in 60:
+				var drops: Array[ItemStack] = table.roll_for(_class(id), _rng)
+				if drops.size() != 1 or drops[0].count != 1:
+					fail_test("%s gave %d stacks to a %s" % [boss, drops.size(), id])
+					return
+				assert_has(listed, drops[0].item)
+				assert_true(_class(id).can_use(drops[0].item), "%s for a %s" % [boss, id])
+
+
+func test_everything_usable_on_a_list_can_drop() -> void:
+	for boss: StringName in BOSSES:
+		var seen: Dictionary[StringName, bool] = {}
+		for i: int in 400:
+			seen[_table(boss).roll_for(_class(&"warrior"), _rng)[0].item.id] = true
+		assert_eq(seen.size(), _table(boss).entries_for(_class(&"warrior")).size(), String(boss))
+
+
+func test_boss_items_name_their_boss_and_drop_nowhere_else() -> void:
+	var listed: Dictionary[StringName, StringName] = {}
+	for boss: StringName in BOSSES:
+		for entry: LootEntry in _table(boss).entries:
+			assert_false(listed.has(entry.item.id), "%s is on one list" % entry.item.id)
+			listed[entry.item.id] = boss
+	for item: ItemData in ItemDB.all_items():
+		var gear: EquipmentData = item as EquipmentData
+		if gear != null:
+			assert_eq(gear.is_boss_only(), listed.has(gear.id), String(gear.id))
+	for file: String in DirAccess.get_files_at("res://data/loot_tables"):
+		var table: LootTable = load("res://data/loot_tables/" + file) as LootTable
+		if table.personal:
+			continue
+		for entry: LootEntry in table.entries + table.guaranteed:
+			if entry.item != null:
+				assert_false(listed.has(entry.item.id), "%s in %s" % [entry.item.id, file])
+
+
+func test_class_bias_never_swaps_in_a_boss_item() -> void:
+	var class_data: ClassData = _class(&"mage")
+	for item: ItemData in ItemDB.all_items():
+		var gear: EquipmentData = item as EquipmentData
+		if gear == null or gear is EchoData or gear.is_boss_only():
+			continue
+		for i: int in 4:
+			var got: ItemStack = LootDropComponent.bias_to_class(
+				ItemStack.new(gear, 1), class_data, _rng
+			)
+			assert_false((got.item as EquipmentData).is_boss_only(), String(got.item.id))
+
+
+func test_each_set_needs_several_bosses() -> void:
+	for id: StringName in SETS:
+		var gear_set: GearSetData = load("res://data/sets/%s.tres" % id) as GearSetData
+		assert_eq(gear_set.pieces.size(), 5)
+		assert_eq(gear_set.bonuses.size(), 2)
+		var from: Dictionary[String, int] = {}
+		for piece: StringName in gear_set.pieces:
+			var boss: String = String((ItemDB.get_item(piece) as EquipmentData).dropped_by)
+			from[boss] = from.get(boss, 0) + 1
+		assert_eq(from.size(), 4, "%s comes from all four bosses" % id)
+
+
+func test_run_log_remembers_and_starts_over() -> void:
+	var runs: DungeonRuns = DungeonRuns.new()
+	var key: StringName = DungeonRuns.boss_key(&"threadmother")
+	assert_false(runs.is_started(&"hollow"))
+	assert_eq(runs.number(&"hollow"), 1)
+	runs.mark(&"hollow", key)
+	assert_true(runs.is_done(&"hollow", key))
+	assert_false(runs.is_done(&"other", key))
+	var text: String = JSON.stringify(runs.to_dict())
+	var loaded: DungeonRuns = DungeonRuns.new()
+	loaded.load_dict(JSON.parse_string(text))
+	assert_true(loaded.is_done(&"hollow", key))
+	loaded.start_new(&"hollow")
+	assert_false(loaded.is_done(&"hollow", key))
+	assert_eq(loaded.number(&"hollow"), 2)
+
+
+func test_runs_are_saved_with_the_character() -> void:
+	var hero: Character = GameState.new_character(&"rogue")
+	hero.dungeon_runs.mark(&"hollow", &"camp:Camp1")
+	var text: String = JSON.stringify(hero.to_dict())
+	var loaded: Character = Character.from_dict(JSON.parse_string(text), GameState.get_class_data)
+	assert_true(loaded.dungeon_runs.is_done(&"hollow", &"camp:Camp1"))

@@ -1,0 +1,500 @@
+extends RefCounted
+## Builds an open dungeon (OpenDungeon) for tools/build_dungeons.gd from a layout
+## like tools/content/hollow_layout.gd: carves the areas, ways and lairs, paints
+## the map (<id>_map.tscn), strews props where nothing overlaps, writes the
+## playable scene (<id>.tscn, as text: the game's scripts can't be loaded in -s
+## mode) and the map picture (assets/sprites/<id>_map.png, 1 px per cell).
+
+const Terrain = preload("res://tools/content/terrain_painter.gd")
+const SceneText = preload("res://tools/content/open_dungeon_scene.gd")
+const TILESET_PATH: String = "res://assets/tilesets/world_tiles.tres"
+const OUT_DIR: String = "res://src/world/dungeons/"
+const CAVE_LIGHTING: String = "res://src/world/lighting/cave_lighting.gd"
+const TORCH_LIGHT: String = "res://src/world/lighting/flicker_light.gd"
+const TILE: int = 16
+const FLOOR: Vector2i = Vector2i(0, 4)
+const FLOOR_SPECKS: Vector2i = Vector2i(1, 4)
+const VOID_TILES: Array[Vector2i] = [Vector2i(0, 0), Vector2i(0, 2)]
+const CLIFF_ROCK: Vector2i = Vector2i(0, 1)
+const TORCH: Vector2i = Vector2i(12, 15)
+const BLOCK_FULL: Vector2i = Vector2i(15, 26)
+const CAMPFIRE: Vector2i = Vector2i(7, 29)
+const BONES: Vector2i = Vector2i(5, 4)
+const MOSS_ROW: int = 36
+const BOG_ROW: int = 37
+## Rock thinner than this (cells) between two floors is opened up, so every wall
+## has room for its cliff face.
+const THIN: int = 3
+## Torches hang on the walls over town floors this far apart.
+const TORCH_GAP: int = 9
+## Floor cells kept free of strewn props around camps, gates and people.
+const CLEARING: int = 3
+const PIC_ROCK: Color = Color("241f33")
+const PIC_WALL: Color = Color("4a4262")
+const PIC_ROAD: Color = Color("c9a57a")
+const PIC_WATER: Color = Color("2f7a86")
+const PIC_LAIR: Color = Color("9a5560")
+const PIC_FLOORS: Dictionary[String, Color] = {
+	"town": Color("94806c"),
+	"moss": Color("4c7d55"),
+	"mud": Color("7c6154"),
+	"ruin": Color("71688a"),
+}
+## Where a camp's tents may go, from its fire (best first).
+const TENT_SPOTS: Array[Vector2i] = [
+	Vector2i(-4, -1),
+	Vector2i(4, -1),
+	Vector2i(-1, -3),
+	Vector2i(-4, 1),
+	Vector2i(4, 1),
+	Vector2i(3, -3),
+	Vector2i(-4, -3),
+	Vector2i(-3, 4),
+	Vector2i(3, 4),
+]
+
+var layout: Object
+var floors: Dictionary[Vector2i, bool] = {}
+## Cells no strewn prop may stand on (ways, roads, camps, placed props…).
+var taken: Dictionary[Vector2i, bool] = {}
+var water: Dictionary[Vector2i, bool] = {}
+var road: Dictionary[Vector2i, bool] = {}
+## Region or lair name -> its cells.
+var areas: Dictionary[String, Dictionary] = {}
+## Every prop: [name, cell of its foot].
+var props: Array[Array] = []
+var _tile_set: TileSet
+## Cell -> the prop whose picture covers it.
+var _prop_cells: Dictionary[Vector2i, String] = {}
+var _clashes: int = 0
+var _rng: RandomNumberGenerator = RandomNumberGenerator.new()
+
+
+func _init(p_layout: Object) -> void:
+	layout = p_layout
+
+
+func build() -> Error:
+	_tile_set = load(TILESET_PATH)
+	_rng.seed = hash(layout.ID)
+	_carve()
+	_reserve()
+	_strew()
+	var err: Error = _save_map()
+	if err == OK:
+		err = _save_picture()
+	if err == OK:
+		err = SceneText.new(self).write()
+	return err if _clashes == 0 else FAILED
+
+
+func map_path() -> String:
+	return OUT_DIR + "%s_map.tscn" % layout.ID
+
+
+func scene_path() -> String:
+	return OUT_DIR + "%s.tscn" % layout.ID
+
+
+func picture_path() -> String:
+	return "res://assets/sprites/%s_map.png" % layout.ID
+
+
+# --- Ground -----------------------------------------------------------------------
+
+
+func _carve() -> void:
+	var walls: Dictionary[Vector2i, bool] = {}
+	for lair: Array in layout.LAIRS:
+		for cell: Vector2i in _rect_cells((lair[2] as Rect2i).grow(THIN)):
+			walls[cell] = true
+	for region: Array in layout.REGIONS:
+		var cells: Dictionary = _blob(region[1], region[2])
+		for cell: Vector2i in cells.keys():
+			if walls.has(cell):
+				cells.erase(cell)
+			else:
+				floors[cell] = true
+		areas[region[0]] = cells
+	for way: Array in layout.WAYS:
+		_way(way)
+	_open_thin_walls(walls)
+	for lair: Array in layout.LAIRS:
+		areas[lair[1]] = {}
+		for cell: Vector2i in _rect_cells(lair[2]):
+			floors[cell] = true
+			areas[lair[1]][cell] = true
+	for line: Array in layout.ROADS:
+		for cell: Vector2i in _line(line, 2, false):
+			if floors.has(cell):
+				road[cell] = true
+	for pool: Array in layout.POOLS:
+		for cell: Vector2i in _blob(pool[0], pool[1]):
+			if floors.has(cell) and not taken.has(cell) and not road.has(cell):
+				water[cell] = true
+
+
+## An ellipse with a soft, uneven edge.
+func _blob(center: Vector2i, radii: Vector2) -> Dictionary:
+	var cells: Dictionary = {}
+	var phase: float = hash(center) % 628 / 100.0
+	var reach: Vector2i = Vector2i(radii.ceil()) + Vector2i(2, 2)
+	for cell: Vector2i in _rect_cells(Rect2i(center - reach, reach * 2 + Vector2i.ONE)):
+		var d: Vector2 = Vector2(cell - center) / radii
+		var angle: float = d.angle()
+		var edge: float = 1.0 + 0.07 * sin(angle * 3.0 + phase) + 0.05 * sin(angle * 5.0 - phase)
+		if d.length() < edge:
+			cells[cell] = true
+	return cells
+
+
+## Carves a way and keeps strewn props and water off its middle.
+func _way(way: Array) -> void:
+	var points: Array = way.slice(1)
+	for cell: Vector2i in _line(points, way[0], true):
+		floors[cell] = true
+	for cell: Vector2i in _line(points, 3, false):
+		taken[cell] = true
+
+
+## The cells within `width` of a line through `points`; `rough` edges it.
+func _line(points: Array, width: int, rough: bool) -> Array[Vector2i]:
+	var cells: Dictionary[Vector2i, bool] = {}
+	for i: int in range(1, points.size()):
+		var from: Vector2 = Vector2(points[i - 1])
+		var to: Vector2 = Vector2(points[i])
+		var steps: int = ceili(from.distance_to(to) * 2.0)
+		# Straight up-and-down or sideways legs keep clean edges (lair doors).
+		var straight: bool = from.x == to.x or from.y == to.y
+		for s: int in steps + 1:
+			var at: Vector2 = from.lerp(to, float(s) / steps)
+			var size: int = width
+			if rough and not straight and hash(Vector2i(at / 3.0)) % 3 == 0:
+				size += 1
+			var corner: Vector2i = Vector2i((at - Vector2.ONE * (size / 2.0 - 0.5)).round())
+			for cell: Vector2i in _rect_cells(Rect2i(corner, Vector2i(size, size))):
+				cells[cell] = true
+	return cells.keys()
+
+
+func _open_thin_walls(walls: Dictionary[Vector2i, bool]) -> void:
+	for step: Vector2i in [Vector2i.DOWN, Vector2i.RIGHT]:
+		var opened: Array[Vector2i] = []
+		for cell: Vector2i in floors:
+			for gap: int in range(1, THIN):
+				if floors.has(cell + step):
+					break
+				if floors.has(cell + step * (gap + 1)):
+					for i: int in gap:
+						opened.append(cell + step * (i + 1))
+					break
+		for cell: Vector2i in opened:
+			if not walls.has(cell):
+				floors[cell] = true
+
+
+func _rect_cells(rect: Rect2i) -> Array[Vector2i]:
+	var cells: Array[Vector2i] = []
+	for y: int in range(rect.position.y, rect.end.y):
+		for x: int in range(rect.position.x, rect.end.x):
+			cells.append(Vector2i(x, y))
+	return cells
+
+
+# --- Props ------------------------------------------------------------------------
+
+
+## Marks what must stay clear, and places the props set by hand (moved off the
+## ways only by whoever writes the layout: a clash is an error).
+func _reserve() -> void:
+	for cell: Vector2i in road:
+		taken[cell] = true
+	for cell: Vector2i in water:
+		for near: Vector2i in _rect_cells(Rect2i(cell - Vector2i.ONE, Vector2i(3, 3))):
+			taken[near] = true
+	for camp: Array in layout.CAMPS:
+		for cell: Vector2i in _rect_cells(Rect2i(camp[0] - Vector2i(2, 2), Vector2i(5, 5))):
+			taken[cell] = true
+	var spots: Array[Vector2i] = [layout.REST, layout.STASH]
+	for stone: Array in layout.WAYSTONES:
+		spots.append(stone[2])
+	for gate: Array in layout.GATES:
+		spots.append(gate[1])
+	for npc: Array in layout.NPCS:
+		spots.append(npc[2])
+	for spot: Vector2i in spots:
+		var size: Vector2i = Vector2i.ONE * CLEARING
+		for cell: Vector2i in _rect_cells(Rect2i(spot - size / 2, size)):
+			taken[cell] = true
+	for prop: Array in layout.PLACED:
+		var clash: String = _clash(prop[0], prop[1], false)
+		if clash != "":
+			_clashes += 1
+			push_error("%s: %s at %s %s" % [layout.ID, prop[0], prop[1], clash])
+		_put(prop[0], prop[1])
+	for camp: Array in layout.CAMPS:
+		if camp[3] is String and camp[3] == "tents":
+			_pitch(camp[0])
+
+
+## Up to two tents around a camp's fire, on the first free spots (one is a must).
+func _pitch(fire: Vector2i) -> void:
+	var left: int = 2
+	for side: Vector2i in TENT_SPOTS:
+		if left > 0 and _clash("camp_tent", fire + side, true) == "":
+			_put("camp_tent", fire + side)
+			left -= 1
+	if left == 2:
+		_clashes += 1
+		push_error("%s: no room for tents at the camp %s" % [layout.ID, fire])
+
+
+## The cells a prop's picture covers when its foot is on `at`.
+func _covered(prop: String, at: Vector2i) -> Rect2i:
+	var size: Vector2i = (layout.PROPS[prop][0] as Rect2i).size
+	if prop in layout.FLAT_PROPS:
+		return Rect2i(at - size / 2, size + Vector2i(1, 1))
+	return Rect2i(at - Vector2i(size.x / 2, size.y - 1), Vector2i(size.x / 2 * 2 + 1, size.y))
+
+
+## Why `prop` can't stand on `at` ("" = it can): its whole picture must lie on
+## open floor, clear of every other one and, when `strict`, of the ways.
+func _clash(prop: String, at: Vector2i, strict: bool) -> String:
+	for cell: Vector2i in _rect_cells(_covered(prop, at)):
+		if not floors.has(cell):
+			return "covers the wall at %s" % cell
+		if water.has(cell):
+			return "stands in water at %s" % cell
+		if strict and taken.has(cell):
+			return "is in the way at %s" % cell
+		if _prop_cells.has(cell):
+			return "overlaps %s" % _prop_cells[cell]
+	return ""
+
+
+func _put(prop: String, at: Vector2i) -> void:
+	props.append([prop, at])
+	for cell: Vector2i in _rect_cells(_covered(prop, at)):
+		_prop_cells[cell] = prop
+		taken[cell] = true
+
+
+func _strew() -> void:
+	for area: String in layout.SCATTER:
+		var cells: Array = areas[area].keys()
+		cells.sort()
+		for kind: Array in layout.SCATTER[area]:
+			var left: int = kind[1]
+			for attempt: int in 300:
+				if left == 0:
+					break
+				var at: Vector2i = cells[_rng.randi_range(0, cells.size() - 1)]
+				if _clash(kind[0], at, true) == "":
+					_put(kind[0], at)
+					left -= 1
+
+
+# --- Map scene ----------------------------------------------------------------------
+
+
+func _save_map() -> Error:
+	var bounds: Rect2i = Rect2i(Vector2i.ZERO, layout.SIZE)
+	var root: Node2D = Node2D.new()
+	root.name = "%sMap" % String(layout.ID).capitalize()
+	root.y_sort_enabled = true
+	var ground: TileMapLayer = _layer(root, "Ground")
+	ground.z_index = -2
+	var rock: Dictionary = {}
+	for cell: Vector2i in _rect_cells(bounds):
+		var h: int = posmod((cell.x * 73856093) ^ (cell.y * 19349663), 97)
+		var tile: Vector2i = FLOOR_SPECKS if h % 9 == 0 else FLOOR
+		if not floors.has(cell):
+			tile = VOID_TILES[h % VOID_TILES.size()]
+			if floors.has(cell + Vector2i.DOWN):
+				tile = CLIFF_ROCK
+			rock[cell] = true
+		ground.set_cell(cell, 0, tile)
+	var tile_props: TileMapLayer = _layer(root, "Props")
+	tile_props.y_sort_enabled = true
+	tile_props.set_cell(layout.REST, 0, CAMPFIRE)
+	for camp: Array in layout.CAMPS:
+		if camp[3] is String and camp[3] == "tents":
+			tile_props.set_cell(camp[0], 0, CAMPFIRE)
+	for lair: Array in layout.LAIRS:
+		var rect: Rect2i = lair[2]
+		for corner: Vector2i in [Vector2i(3, 2), Vector2i(rect.size.x - 4, rect.size.y - 2)]:
+			if (
+				not water.has(rect.position + corner)
+				and not _prop_cells.has(rect.position + corner)
+			):
+				tile_props.set_cell(rect.position + corner, 0, BONES)
+	var blockers: TileMapLayer = _layer(root, "Blockers")
+	for cell: Vector2i in water:
+		blockers.set_cell(cell, 0, BLOCK_FULL)
+	var moss: Dictionary = {}
+	var cobbles: Dictionary = {}
+	_cover(moss, cobbles)
+	for entry: Array in [
+		["Moss", moss, MOSS_ROW, 1],
+		["Cobbles", cobbles, Terrain.COBBLE_ROW, Terrain.VARIANTS],
+		["Water", water, BOG_ROW, 1],
+		["Rock", rock, Terrain.ROCK_ROW, Terrain.VARIANTS],
+	]:
+		var layer: TileMapLayer = Terrain.make_layer(entry[0], _tile_set)
+		root.add_child(layer)
+		layer.owner = root
+		Terrain.paint(layer, entry[1], entry[2], bounds, entry[3])
+	_light(root)
+	var scene: PackedScene = PackedScene.new()
+	var err: Error = scene.pack(root)
+	if err == OK:
+		err = ResourceSaver.save(scene, map_path())
+	root.free()
+	return err
+
+
+func _layer(root: Node2D, layer_name: String) -> TileMapLayer:
+	var layer: TileMapLayer = TileMapLayer.new()
+	layer.name = layer_name
+	layer.tile_set = _tile_set
+	root.add_child(layer)
+	layer.owner = root
+	return layer
+
+
+## Moss, paving and roads by the kind of floor each area has.
+func _cover(moss: Dictionary, cobbles: Dictionary) -> void:
+	for region: Array in layout.REGIONS:
+		for cell: Vector2i in areas[region[0]]:
+			var wave: float = _wave(cell)
+			match region[3]:
+				"town":
+					# Paved in the middle, broken up toward the walls.
+					var far: float = (Vector2(cell - region[1]) / region[2]).length()
+					if far + 0.25 * wave < 0.72:
+						cobbles[cell] = true
+				"ruin":
+					if wave > 0.05:
+						cobbles[cell] = true
+				"moss":
+					if wave > -0.45:
+						moss[cell] = true
+				"mud":
+					if wave < -0.55:
+						moss[cell] = true
+	for lair: Array in layout.LAIRS:
+		var rect: Rect2i = lair[2]
+		for cell: Vector2i in _rect_cells(rect.grow(-3)):
+			var d: Vector2 = Vector2(cell - rect.get_center()) / (Vector2(rect.size) * 0.36)
+			if d.length() < 1.0 + 0.15 * _wave(cell):
+				cobbles[cell] = true
+	for cell: Vector2i in road:
+		cobbles[cell] = true
+
+
+## Slow noise over the map, -1..1.
+func _wave(cell: Vector2i) -> float:
+	var p: Vector2 = Vector2(cell)
+	return (
+		0.5 * sin(p.x * 0.61 + sin(p.y * 0.37) * 1.7)
+		+ 0.5 * sin(p.y * 0.53 + sin(p.x * 0.29 + 2.0) * 1.9)
+	)
+
+
+## The dark, and torches on the walls of the lairs and Lanternrest.
+func _light(root: Node2D) -> void:
+	var darkness: CanvasModulate = CanvasModulate.new()
+	darkness.name = "Darkness"
+	darkness.set_script(load(CAVE_LIGHTING))
+	darkness.set(&"dark", layout.DARKNESS)
+	root.add_child(darkness)
+	darkness.owner = root
+	var torches: TileMapLayer = _layer(root, "Torches")
+	torches.position = Vector2(0, 5)
+	torches.z_index = -1
+	for lair: Array in layout.LAIRS:
+		var rect: Rect2i = lair[2]
+		for x: int in [rect.position.x + 3, rect.end.x - 4]:
+			torches.set_cell(Vector2i(x, rect.position.y - 1), 0, TORCH)
+	var last: int = -TORCH_GAP
+	var town: Dictionary = areas[layout.REGIONS[1][0]]
+	for x: int in layout.SIZE.x:
+		for y: int in range(1, layout.SIZE.y):
+			var cell: Vector2i = Vector2i(x, y)
+			if x - last >= TORCH_GAP and town.has(cell) and not floors.has(cell + Vector2i.UP):
+				torches.set_cell(cell + Vector2i.UP, 0, TORCH)
+				last = x
+	var lights: Node2D = Node2D.new()
+	lights.name = "TorchLights"
+	root.add_child(lights)
+	lights.owner = root
+	var at: Array[Vector2] = []
+	for cell: Vector2i in torches.get_used_cells():
+		at.append(torches.position + Vector2(cell * TILE) + Vector2(8, 16))
+	at.append(center(layout.REST))
+	for camp: Array in layout.CAMPS:
+		if camp[3] is String and camp[3] == "tents":
+			at.append(center(camp[0]))
+	for i: int in at.size():
+		var light: PointLight2D = PointLight2D.new()
+		light.name = "Torch%d" % (i + 1)
+		light.set_script(load(TORCH_LIGHT))
+		light.position = at[i]
+		lights.add_child(light)
+		light.owner = root
+
+
+# --- Picture --------------------------------------------------------------------------
+
+
+func _save_picture() -> Error:
+	var image: Image = Image.create_empty(layout.SIZE.x, layout.SIZE.y, false, Image.FORMAT_RGBA8)
+	image.fill(PIC_ROCK)
+	for cell: Vector2i in floors:
+		image.set_pixelv(cell, PIC_FLOORS["mud"])
+		if not floors.has(cell + Vector2i.UP) and cell.y > 0:
+			image.set_pixelv(cell + Vector2i.UP, PIC_WALL)
+	for region: Array in layout.REGIONS:
+		for cell: Vector2i in areas[region[0]]:
+			image.set_pixelv(cell, PIC_FLOORS[region[3]])
+	for lair: Array in layout.LAIRS:
+		for cell: Vector2i in areas[lair[1]]:
+			image.set_pixelv(cell, PIC_LAIR)
+	for cell: Vector2i in road:
+		image.set_pixelv(cell, PIC_ROAD)
+	for cell: Vector2i in water:
+		image.set_pixelv(cell, PIC_WATER)
+	for prop: Array in props:
+		if (layout.PROPS[prop[0]][0] as Rect2i).size.x == 3:
+			for cell: Vector2i in _rect_cells(Rect2i(prop[1] - Vector2i(1, 1), Vector2i(3, 2))):
+				image.set_pixelv(cell, PIC_WALL)
+	return image.save_png(picture_path())
+
+
+## Pixel center of a cell.
+func center(cell: Vector2i) -> Vector2:
+	return Vector2(cell * TILE) + Vector2(TILE, TILE) / 2.0
+
+
+## Corridor mouths of a lair: floor cells just outside its edge, in runs.
+func openings(rect: Rect2i) -> Array[Rect2i]:
+	var result: Array[Rect2i] = []
+	for y: int in [rect.position.y - 1, rect.end.y]:
+		var start: int = -1
+		for x: int in range(rect.position.x, rect.end.x + 1):
+			var open: bool = x < rect.end.x and floors.has(Vector2i(x, y))
+			if open and start < 0:
+				start = x
+			elif not open and start >= 0:
+				result.append(Rect2i(start, y, x - start, 1))
+				start = -1
+	for x: int in [rect.position.x - 1, rect.end.x]:
+		var start: int = -1
+		for y: int in range(rect.position.y, rect.end.y + 1):
+			var open: bool = y < rect.end.y and floors.has(Vector2i(x, y))
+			if open and start < 0:
+				start = y
+			elif not open and start >= 0:
+				result.append(Rect2i(x, start, 1, y - start))
+				start = -1
+	return result

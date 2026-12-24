@@ -52,12 +52,7 @@ static func _bell_helm() -> Dictionary:
 	var p: Array[Dictionary] = []
 	p.append(
 		PuppetParts.ball(
-			HEAD,
-			GEAR,
-			Vector2(16, 12),
-			Vector2(9.5, 10.5),
-			"yYYz",
-			{"name": "helm", "gloss": true}
+			HEAD, GEAR, Vector2(16, 12), Vector2(9.5, 10.5), "yYYz", {"name": "helm", "gloss": true}
 		)
 	)
 	p.append(PuppetParts.face_window(Vector2(18, 20), Vector2(6.4, 4.5), ["head", "helm"]))
