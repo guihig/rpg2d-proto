@@ -4,7 +4,7 @@ extends SceneTree
 ##   assets/tilesets/scenery.png       trees, bushes, rocks, cave mouths, cliffs
 ##   assets/ui/hud.png                 the HUD's wood and brass (tools/content/art_hud.gd)
 ##   assets/ui/book.png                the menus' book (tools/content/art_book.gd)
-##   assets/sprites/characters.png     heroes and townsfolk, 20×24 native pixel frames
+##   assets/sprites/characters.png     heroes and townsfolk, one HeroSheet row each
 ## Sources:
 ##   - tools/content/art_scenery.gd + assets/_source/scenery.gpl: the scenery sheet;
 ##   - assets/_source/palette.gpl: the project palette. The first word of each
@@ -16,8 +16,8 @@ extends SceneTree
 ##     outline: add a 1 px outline tinted from the color it touches (leave a 1 px
 ##     margin). over: keep the tile underneath. from + swap: copy another sprite,
 ##     swapping keys (a->b, c->d), e.g. a recolor or an animation frame.
-##   - heroes and townsfolk: shape-built "puppets" (PuppetParts + GearLooks in
-##     src/entities/appearance/) drawn by PuppetRenderer; tools/content/art_puppets.gd
+##   - heroes and townsfolk: pixel pieces in assets/_source/heroes/*.txt put
+##     together by HeroSheet (src/entities/appearance/); tools/content/art_puppets.gd
 ##     lists the prebaked rows and paints the armor icons (atlas rows 20+).
 ## See docs/ART_PIPELINE.md for the style rules and the slot map.
 ##   godot --headless -s tools/build_art.gd
@@ -83,7 +83,7 @@ func _init() -> void:
 			% [
 				_sprites.size(),
 				icons,
-				heroes.get_height() / PuppetRenderer.H,
+				heroes.get_height() / HeroSheet.H,
 				errors,
 				error_string(err),
 				error_string(hero_err)

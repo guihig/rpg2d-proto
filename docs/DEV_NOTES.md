@@ -194,6 +194,14 @@ weak spots, and ideas not yet done. Update it when you finish a feature (alongsi
     a HUD skill bar beside the Echo, a Skills page in the talent screen (key 1 flips it),
     18 icons. The bots cast skills when they fit (`noskills` turns that off). Skills
     are kinds, not code per skill, so new ones are data in `skill_content.gd`.
+29. **Character art v4: three views** (2026-12-23): user: smoother little models close to
+    Archvale's feel, and "walking forward the model looks like is with its back to the
+    front". The two earlier fixes (23, 24) tuned a single 3/4 drawing, but that drawing was
+    used for all directions: walking up showed the face, walking down showed a side. Now
+    there are front, back and side views, tested by where the eyes are. The shapes also
+    broke up at 18 px (squashed eyes), so heroes are hand-drawn pixel pieces now
+    (`assets/_source/heroes/`, `HeroPieces`, `HeroSheet`, `HeroMotion`); 25 frames per view
+    instead of 8. `PuppetParts`/`PuppetRenderer` stay for the armor icons.
 
 - **Scenery redraw** (2026-12-23): user: the trees "look like made by a child", props and
   scenery mix "in a junk way", the dungeon entrance overlaps the background; wanted pixel art

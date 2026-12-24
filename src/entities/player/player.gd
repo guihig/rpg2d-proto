@@ -20,6 +20,11 @@ const MOD_SOURCES: Array[StringName] = [
 ## Mana regen per second: flat + this fraction of max MP.
 const MANA_REGEN_FLAT: float = 1.0
 const MANA_REGEN_RATIO: float = 0.05
+## Speed (px/s) at which the walk animation plays at its normal rate.
+const WALK_PACE: float = 95.0
+## How far from the body the weapon is drawn (the hitbox doesn't move).
+const WEAPON_REACH: float = 10.0
+const WEAPON_REACH_AWAY: float = 17.0
 const ECHO_COLOR: Color = Color("8ff7d8")
 
 var facing: Vector2 = Vector2.DOWN
@@ -33,7 +38,7 @@ var mana: float = 0.0
 var abilities: ClassAbilities
 ## The class's active skills on keys 1–3.
 var skills: ClassSkills
-## Plays idle/walk frames when the class has a hero sheet row (else null).
+## Plays the hero sheet's animations and picks its front, back or side view.
 var animator: FrameAnimator
 var _look_key: String = ""
 var _dodge_cooldown_left: float = 0.0
@@ -104,7 +109,7 @@ func _process(_delta: float) -> void:
 		sprite.visible = true
 	if animator != null and not health.is_dead():
 		if velocity.length() > 12.0:
-			animator.play_walk()
+			animator.play_walk(clampf(velocity.length() / WALK_PACE, 0.6, 1.4))
 		else:
 			animator.play_idle()
 
@@ -158,14 +163,14 @@ func _apply_class() -> void:
 
 
 ## The character's own look: their Appearance wearing their armor, drawn by
-## PuppetRenderer (cached), redrawn only when the look changes.
+## HeroSheet (cached), redrawn only when the look changes.
 func _refresh_look() -> void:
 	var looks: Array[StringName] = character.looks()
 	var key: String = character.appearance.key() + "|" + ",".join(looks)
 	if key == _look_key:
 		return
 	_look_key = key
-	FrameAnimator.use_sheet(sprite, PuppetRenderer.texture_for(character.appearance, looks), 1)
+	FrameAnimator.use_sheet(sprite, HeroSheet.texture_for(character.appearance, looks), 1)
 	# Feet 7 px below the body's origin (where the collision circle sits).
 	sprite.offset = Vector2(0, 7 - (FrameAnimator.HERO_FOOT - FrameAnimator.HERO_SIZE.y / 2))
 	if animator == null:
@@ -173,6 +178,7 @@ func _refresh_look() -> void:
 		animator.name = "Animator"
 		animator.sprite = sprite
 		add_child(animator)
+		animator.face(facing)
 		animator.play_idle()
 
 
@@ -237,8 +243,13 @@ func update_facing(direction: Vector2) -> void:
 	if direction == Vector2.ZERO:
 		return
 	facing = direction.normalized()
-	if absf(direction.x) > 0.01:
-		sprite.flip_h = direction.x < 0.0
+	if animator != null:
+		animator.face(facing)
+	# Reaching away from the camera, the weapon is behind the body, held out
+	# far enough to clear the head.
+	var away: bool = facing.y < -0.5
+	weapon_pivot.show_behind_parent = away
+	weapon_sprite.position.x = WEAPON_REACH_AWAY if away else WEAPON_REACH
 
 
 func face_mouse() -> void:

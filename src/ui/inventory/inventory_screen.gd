@@ -313,7 +313,7 @@ func _draw_hero(player: Player) -> void:
 	BookArt.frame(_ink, PORTRAIT, Paper.FAINT)
 	var look: Texture2D = player.sprite.texture
 	if look != null:
-		var frame: Vector2 = Vector2(PuppetRenderer.W, PuppetRenderer.H)
+		var frame: Vector2 = Vector2(HeroSheet.W, HeroSheet.H)
 		var at: Vector2 = PORTRAIT.position + Vector2((PORTRAIT.size.x - frame.x * 3.0) / 2.0, -5)
 		_ink.draw_texture_rect_region(look, Rect2(at, frame * 3.0), Rect2(Vector2.ZERO, frame))
 	for n: int in EQUIP_SLOTS.size():

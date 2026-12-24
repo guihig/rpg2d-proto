@@ -14,6 +14,8 @@ const OPTION_NAMES: Array[String] = ["Skin", "Hair", "Hair color", "Eyes", "Face
 const PREVIEW_AT: Vector2 = Vector2(96, 70)
 ## The preview is drawn at 4× the sheet so details read.
 const PREVIEW_SCALE: float = 4.0
+const PREVIEW_VIEWS: Array[int] = [HeroPieces.FRONT, HeroPieces.SIDE, HeroPieces.BACK]
+const PREVIEW_VIEW_TIME: float = 2.4
 const ROWS_AT: Vector2 = Vector2(232, 78)
 const ROW_SIZE: Vector2 = Vector2(150, 16)
 
@@ -74,16 +76,19 @@ func _draw() -> void:
 		"Create your %s" % _class.display_name.to_lower(),
 		HeroBar.GOLD
 	)
-	var frame: Vector2 = Vector2(PuppetRenderer.W, PuppetRenderer.H)
+	var frame: Vector2 = Vector2(HeroSheet.W, HeroSheet.H)
 	var shown: Vector2 = frame * PREVIEW_SCALE
 	draw_style_box(
 		BookArt.patch(BookSheet.CARD), Rect2(PREVIEW_AT - Vector2(6, 6), shown + Vector2(12, 12))
 	)
-	# Idle for a moment, then a few steps, so both read.
-	var index: int = int(_time * 2.0) % 2
-	if fmod(_time, 4.0) > 2.0:
-		index = 2 + int(_time * 8.0) % 4
-	var sheet: Texture2D = PuppetRenderer.texture_for(body, _looks)
+	# Turn around like a mannequin: each view stands for a moment, then walks.
+	var view: int = PREVIEW_VIEWS[int(_time / PREVIEW_VIEW_TIME) % PREVIEW_VIEWS.size()]
+	var index: int = int(_time * FrameAnimator.IDLE_FPS) % HeroMotion.IDLE_COUNT
+	if fmod(_time, PREVIEW_VIEW_TIME) > PREVIEW_VIEW_TIME * 0.5:
+		index = int(_time * FrameAnimator.WALK_FPS) % HeroMotion.WALK_COUNT
+		index += HeroMotion.WALK_FIRST
+	index += view * HeroMotion.FRAMES
+	var sheet: Texture2D = HeroSheet.texture_for(body, _looks)
 	draw_texture_rect_region(
 		sheet, Rect2(PREVIEW_AT, shown), Rect2(Vector2(index * frame.x, 0), frame)
 	)

@@ -1,6 +1,6 @@
 extends RefCounted
 ## Prebaked characters for tools/build_art.gd: assets/sprites/characters.png,
-## one row of PuppetRenderer.FRAMES per entry of BAKED (class portraits with
+## one HeroSheet row per entry of BAKED (class portraits with
 ## their default look and starter outfit, then the townsfolk), plus an icon
 ## in the world atlas for every armor look (GearLooks.icon_slot).
 ## The player's own sprite is drawn at runtime from their Appearance and gear;
@@ -107,18 +107,14 @@ static func row_of(row_name: String) -> int:
 
 
 func build_sheet() -> Image:
-	var renderer: PuppetRenderer = PuppetRenderer.new()
-	var w: int = PuppetRenderer.W
-	var h: int = PuppetRenderer.H
+	var row_size: Vector2i = Vector2i(HeroSheet.W * HeroSheet.FRAMES, HeroSheet.H)
 	var sheet: Image = Image.create_empty(
-		w * PuppetRenderer.FRAMES, h * BAKED.size(), false, Image.FORMAT_RGBA8
+		row_size.x, row_size.y * BAKED.size(), false, Image.FORMAT_RGBA8
 	)
 	for row: int in BAKED.size():
-		var parts: Array[Dictionary] = PuppetParts.assemble(
-			appearance_of(BAKED[row]), looks_of(BAKED[row])
-		)
+		var hero: HeroSheet = HeroSheet.create(appearance_of(BAKED[row]), looks_of(BAKED[row]))
 		sheet.blit_rect(
-			renderer.sheet(parts), Rect2i(0, 0, w * PuppetRenderer.FRAMES, h), Vector2i(0, row * h)
+			hero.sheet(), Rect2i(Vector2i.ZERO, row_size), Vector2i(0, row * row_size.y)
 		)
 	return sheet
 

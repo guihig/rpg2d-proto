@@ -1,8 +1,9 @@
 class_name GearLooks
 extends RefCounted
-## What armor looks like on a character: look id -> parts (see PuppetParts for
-## the part format) plus body styling:
-##   parts        Array of parts (with layers: helm over hair, cloak behind…)
+## The armor looks: look id -> body styling for the hero sheet, plus the shapes
+## its item icon is drawn from. On a character the look itself is the pixel
+## pieces named after the id in assets/_source/heroes/gear.txt (HeroPieces).
+##   parts        icon shapes (see PuppetParts for the format)
 ##   sleeve       ramp for both sleeves (a chest piece); PuppetParts.SKIN = bare
 ##   sleeve_width thicker sleeves for robes
 ##   legs         ramp for the legs (trousers)

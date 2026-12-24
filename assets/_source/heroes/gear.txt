@@ -1,0 +1,610 @@
+# What armor and outfits look like on a hero, one piece per view (format and
+# canvas: see body.txt). The first part of the name is the slot, which decides
+# what it is drawn over (HeroPieces.ORDER); the second is the GearLooks id.
+# Torsos: rows 15-18 (tunics) or 15-20 (robes); row 15 hides behind the chin.
+
+# --- Head -------------------------------------------------------------
+
+@ head_gear.squire_helm front 6 2
+....RqqR....
+...RRqqqR...
+...3Rqq54...
+..34455554..
+.3444555544.
+334444455444
+yYYYYzzYYYYy
+344......443
+34........43
+33........33
+33........33
+.3........3.
+
+@ head_gear.squire_helm side 4 2
+...RRRqqqq...
+..RRRqqqR....
+.rRR34455544..
+.rR3444555544.
+.r334444455544
+..yYYYYYYzzYYz
+..334444444...
+..33344444....
+..33334444....
+..33333444....
+...333334.....
+....3333......
+
+@ head_gear.squire_helm back 6 2
+....RqqR....
+...RRqqRR...
+...3RqqR4...
+..34RqqR54..
+.344RqqR554.
+3344RRRR5444
+yYYYYRRYYYYy
+334444444433
+334444444433
+333444444333
+333333333333
+.3333333333.
+..33333333..
+
+@ head_gear.woodland_hood front 5 3
+......hh......
+....hhhhhh....
+...GhhhhhhG...
+..GGhhhhhhGG..
+.GGGGhhhhGGGG.
+.GGGGGGGGGGGG.
+.GGGggggggGGG.
+.GGg......gGG.
+.GG........GG.
+.GG........GG.
+.gGG......GGg.
+..gGG....GGg..
+...gGGGGGGg...
+
+@ head_gear.woodland_hood side 3 3
+.......hhh.....
+.....hhhhhhh...
+....GhhhhhhhG..
+...GGGhhhhhhGG.
+.GGGGGGhhhhGGGG
+GGGGGGGGGGGGGG.
+gGGGGGGGGggg...
+.ggGGGGGg......
+...GGGGGg......
+...GGGGGg......
+...gGGGGGg.....
+....gGGGGGg....
+.....ggggg.....
+
+@ head_gear.woodland_hood back 5 3
+......hh......
+....hhhhhh....
+...GhhhhhhG...
+..GGhhhhhhGG..
+.GGGGhhhhGGGG.
+.GGGGGhhGGGGG.
+.GGGGGhhGGGGG.
+.GGGGGGGGGGGG.
+.gGGGGGGGGGGg.
+.gGGGGggGGGGg.
+.ggGGGggGGGgg.
+..ggGGggGGgg..
+....gGGGGg....
+.....gGGg.....
+......gg......
+
+@ head_gear.pointed_hat front 4 2
+........vv......
+......Pvvv......
+.....PPPvvv.....
+....PPPPvvvv....
+....yYYzzYYy....
+..PPPPvvvvPPPP..
+pPPPPvvvvvvPPPPp
+.ppppPPPPPPpppp.
+
+@ head_gear.pointed_hat side 3 2
+.Pvv.............
+.pPPvvv..........
+....PPPPvvvv.....
+....PPPPPvvvv....
+....yYYYYzzYy....
+..PPPPPvvvvvPPPP.
+pPPPPPvvvvvvvPPPP
+.pppppPPPPPPpppp.
+
+@ head_gear.pointed_hat back 4 2
+......vv........
+......vvvP......
+.....vvvPPP.....
+....vvvvPPPP....
+....yYYYYYYy....
+..PPPPvvvvPPPP..
+pPPPPvvvvvvPPPPp
+.ppPPPPPPPPPPpp.
+
+@ head_gear.shadow_hood front 5 3
+......33......
+....223333....
+...22333332...
+..2223333322..
+.222223333222.
+.222222222222.
+.221111111122.
+.22........22.
+.22........22.
+.22........22.
+.221111111122.
+.121111111121.
+..1221111221..
+
+@ head_gear.shadow_hood side 3 3
+.......333.....
+.....2333332...
+....223333332..
+..22222333322..
+.22222223333222
+1222222222222..
+.1122222211....
+...2222221.....
+...2222221.....
+...2222221.....
+...12222221111.
+....1222222111.
+.....1112222...
+
+@ head_gear.shadow_hood back 5 3
+......33......
+....223333....
+...22333332...
+..2223333322..
+.222223333222.
+.222222332222.
+.222222332222.
+.222222222222.
+.122222222221.
+.122222222221.
+.112222222211.
+..1122222211..
+....111111....
+
+@ head_gear.spirit_circlet front 5 2
+.uT........Tu.
+.uTT......TTu.
+..TTT....TTT..
+...tT....Tt...
+
+@ circlet.spirit_circlet front 6 9
+yYYYYzzYYYYy
+....TuuT....
+.....TT.....
+
+@ head_gear.spirit_circlet side 6 2
+.uT...uT.....
+.uTT..uTT....
+..TT...TT....
+..tT...tT....
+
+@ circlet.spirit_circlet side 6 9
+yYYYYYYYzzuT
+..........T.
+
+@ head_gear.spirit_circlet back 5 2
+.uT........Tu.
+.uTT......TTu.
+..TTT....TTT..
+...tT....Tt...
+
+@ circlet.spirit_circlet back 6 9
+yYYYYYYYYYYy
+
+@ head_gear.antler_crown front 3 2
+.j..j........j..j.
+.l..l........l..l.
+..lll........lll..
+...ml..hhhh..lm...
+....mhhhGGhhhm....
+....GhGGhhGGhG....
+.....gG.gg.Gg.....
+
+@ head_gear.antler_crown side 4 2
+..j..j...j..j...
+..l..l...l..l...
+...lll...lll....
+....ml.hh.lm....
+...hhhhGGhhhh...
+..gGhGGhhGGhGG..
+...gg.GG.gG.g...
+
+@ head_gear.antler_crown back 3 2
+.j..j........j..j.
+.l..l........l..l.
+..lll........lll..
+...ml..hhhh..lm...
+....mhhhGGhhhm....
+....GhGGhhGGhG....
+.....gGGggGGg.....
+
+@ head_gear.merchant_cap front 6 4
+....qqqq....
+..RRqqqqRR..
+.RRRqqqqRRR.
+RRRRRqqRRRRR
+rrrrrrrrrrrr
+
+@ head_gear.merchant_cap side 6 4
+...qqqqq.....
+.RRRqqqqqR...
+RRRRRqqqqRR..
+RRRRRRqqRRRR.
+rrrrrrrrrrrrrr
+
+@ head_gear.merchant_cap back 6 4
+....qqqq....
+..RRqqqqRR..
+.RRRqqqqRRR.
+RRRRRqqRRRRR
+RRRRRRRRRRRR
+rrrrrrrrrrrr
+
+# --- Shoulders --------------------------------------------------------
+
+@ shoulders.iron_pauldrons front 5 15
+.45........54.
+4455......5544
+334........433
+
+@ shoulders.iron_pauldrons side 8 15
+.455.
+44554
+3344.
+
+@ shoulders.iron_pauldrons back 5 15
+.45........54.
+4455......5544
+334........433
+
+@ mantle.moss_mantle front 5 15
+..GhhhhhhhhG..
+.GGhhGhhGhhGG.
+.gGGgGGGGgGGg.
+..g..g..g..g..
+
+@ mantle.moss_mantle side 7 15
+.GGhhhhh.
+GGhhGhhhG
+gGGgGGGg.
+.g..g.g..
+
+@ mantle.moss_mantle back 5 15
+..GhhhhhhhhG..
+.GGhhGhhGhhGG.
+.gGGGGGGGGGGg.
+..gg.gGGg.gg..
+
+@ mantle.elder_shawl front 5 15
+..PvvvvvvvvP..
+.PPvvPvvPvvPP.
+.pPPPPzzPPPPp.
+..ppPPPPPPpp..
+
+@ mantle.elder_shawl side 7 15
+.PPvvvvv.
+PPvvPvvvP
+pPPPPPPz.
+.ppPPPp..
+
+@ mantle.elder_shawl back 5 15
+..PvvvvvvvvP..
+.PPvvvvvvvvPP.
+.pPPvvvvvvPPp.
+..ppPPPPPPpp..
+.....pPPp.....
+
+# --- Cloaks: "cloak" hangs behind (front) or over (back) the body --------
+
+@ cloak.green_cloak front 5 15
+..GGGGGGGGGG..
+.GGGGGGGGGGGG.
+.GGGGGGGGGGGG.
+gGGGGGGGGGGGGg
+gGgGGGGGGGGgGg
+gg.gggggggg.gg
+
+@ mantle.green_cloak front 7 15
+hhh.qq.hhh
+...hRRh...
+
+@ cloak.green_cloak side 4 15
+.....GGG
+...GGGGG
+..GGGGGG
+.GGGGGGG
+gGGGGGg.
+ggggg...
+
+@ mantle.green_cloak side 9 15
+hhhhqR
+
+@ cloak.green_cloak back 6 15
+.hhhhhhhhhh.
+GGhhhhhhhhGG
+GGGhhGGhhGGG
+GGGhGGGGhGGG
+gGGGGGGGGGGg
+.ggGgggGgGg.
+
+@ cloak.violet_scarf front 3 15
+...vv
+..PvP
+.PPp
+.pp
+
+@ mantle.violet_scarf front 7 15
+PPvvvvvvPP
+.pPPPPPPp.
+
+@ cloak.violet_scarf side 3 15
+...Pvvvv
+.PPvvPPp
+PPPpp
+pp
+
+@ mantle.violet_scarf side 8 15
+Pvvvvvv.
+.PPPPPp.
+
+@ mantle.violet_scarf back 7 15
+PPvvvvvvPP
+.PPPPPPPP.
+...PvvP...
+...PvP....
+...pP.....
+
+# --- Chest --------------------------------------------------------------
+
+@ torso.shirt front 8 15
+.999999.
+90099009
+90000009
+89999998
+
+@ torso.shirt side 9 15
+.9999.
+900009
+900009
+889999
+
+@ torso.shirt back 8 15
+.999999.
+90000009
+90000009
+89999998
+
+@ torso.squire_mail front 8 15
+.4RqqR4.
+45RqqR54
+yYYzzYYy
+34RqqR43
+
+@ torso.squire_mail side 9 15
+.444R.
+44555q
+yYYYYz
+33444R
+
+@ torso.squire_mail back 8 15
+.444444.
+45555554
+yYYYYYYy
+34444443
+
+@ torso.leather_jerkin front 8 15
+.jj00jj.
+ljjnnjjl
+nnnYznnn
+lljnnjll
+
+@ torso.leather_jerkin side 9 15
+.jjjj.
+ljjjjn
+nnnnnY
+lljjjn
+
+@ torso.leather_jerkin back 8 15
+.jjjjjj.
+ljjjjjjl
+nnnnnnnn
+lljjjjll
+
+@ torso.apprentice_robe front 7 15
+..ccwwcc..
+.BccwwccB.
+.Bccw5ccB.
+.BBcw5cBB.
+BBccw5ccBB
+yYYzYYzYYy
+
+@ torso.apprentice_robe side 8 15
+..cccw..
+.Bcccw..
+.Bcccw5.
+BBcccc5.
+BBcccccw
+yYYYzYYz
+
+@ torso.apprentice_robe back 7 15
+..cccccc..
+.BccccccB.
+.BccccccB.
+.BBccccBB.
+BBccBBccBB
+yYYYYYYYYy
+
+@ torso.shadow_leathers front 8 15
+.231132.
+23311332
+PPvvzvPP
+22311322
+
+@ torso.shadow_leathers side 9 15
+.2331.
+233331
+PPvvvz
+223331
+
+@ torso.shadow_leathers back 8 15
+.233332.
+23333332
+PPvvvvPP
+22333322
+
+@ torso.spirit_robe front 7 15
+..wwTTww..
+.5wwuuww5.
+.5wwTTww5.
+.5wwTTww5.
+5wwwTTwww5
+TTuuTTuuTT
+
+@ torso.spirit_robe side 8 15
+..wwwT..
+.5wwwu..
+.5wwwwT.
+5wwwwwT.
+5wwwwwwT
+TTTuuTTu
+
+@ torso.spirit_robe back 7 15
+..wwwwww..
+.5wwwwww5.
+.5wwwwww5.
+.55wwww55.
+5www55www5
+TTTuuuuTTT
+
+@ torso.bark_robe front 7 15
+..lljjll..
+.mlljjllm.
+.mllnjllm.
+.mmlnjlmm.
+mmlljnjlmm
+nmmlnmlmmn
+
+@ torso.bark_robe side 8 15
+..lljj..
+.mlljj..
+.mlljnj.
+mmlljnj.
+mmlljjnj
+nmmllmlm
+
+@ torso.bark_robe back 7 15
+..lljjll..
+.mlljjllm.
+.mlljnllm.
+.mmljnlmm.
+mmllnjllmm
+nmmllllmmn
+
+@ torso.merchant_apron front 7 15
+..l5555l..
+.lwwwwwwl.
+.nwwwwwwYz
+.lwwwwwwyY
+..5wwww5..
+
+@ torso.merchant_apron side 8 15
+..ll55..
+.llllww.
+.nnnnww.
+.lllyzw.
+..ll5w..
+
+@ torso.merchant_apron back 7 15
+..l5ll5l..
+.llj55jll.
+.wwww5www.
+.lljjjjll.
+..mlllll..
+
+@ torso.smith_apron front 7 15
+..2m..m2..
+.2mllllm2.
+.2lllllj2.
+.2mllllm2.
+..mmmmmm..
+
+@ torso.smith_apron side 8 15
+..222m..
+.2333ll.
+.mmmmlj.
+.2333ll.
+..22mm..
+
+@ torso.smith_apron back 7 15
+..2m33m2..
+.233mm332.
+.mmmmmmmm.
+.23333332.
+..222222..
+
+@ torso.elder_dress front 7 15
+..999999..
+.89900998.
+.89900998.
+.88900988.
+8899009988
+7888888887
+
+@ torso.elder_dress side 8 15
+..9999..
+.89900..
+.899009.
+8899009.
+88990099
+78888888
+
+@ torso.elder_dress back 7 15
+..999999..
+.89900998.
+.89900998.
+.88999988.
+8899889988
+7888888887
+
+# The elder's walking stick.
+@ prop.elder_dress front 18 13
+jl
+jl
+.l
+.l
+.l
+.l
+.l
+.m
+.m
+
+@ prop.elder_dress side 17 13
+jl
+.l
+.l
+.l
+.l
+.l
+.l
+.m
+.m
+
+@ prop.elder_dress back 4 13
+lj
+lj
+l.
+l.
+l.
+l.
+l.
+m.
+m.

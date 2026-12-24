@@ -31,7 +31,7 @@ func test_frame_animator_cycles_with_game_time() -> void:
 
 
 func test_frame_animator_play_switches_range_once() -> void:
-	var sprite: Sprite2D = _sprite_with_frames(12)
+	var sprite: Sprite2D = _sprite_with_frames(24)
 	var frames: FrameAnimator = FrameAnimator.new()
 	frames.sprite = sprite
 	frames.row_offset = 6
@@ -42,10 +42,10 @@ func test_frame_animator_play_switches_range_once() -> void:
 	frames.play_walk()
 	assert_eq(sprite.frame, mid_walk, "replaying the same range doesn't restart it")
 	frames.play_idle()
-	assert_eq(sprite.frame, 6 + FrameAnimator.IDLE_FIRST)
+	assert_eq(sprite.frame, 6 + HeroMotion.IDLE_FIRST)
 
 
-func test_hero_sheet_has_a_row_per_class_with_six_frames() -> void:
+func test_hero_sheet_has_a_row_per_class() -> void:
 	var sheet: Texture2D = load(HEROES)
 	assert_eq(sheet.get_width(), FrameAnimator.HERO_FRAMES * FrameAnimator.HERO_SIZE.x)
 	for id: StringName in CLASSES:
@@ -59,7 +59,7 @@ func test_walk_frames_differ_from_idle() -> void:
 	var image: Image = (load(HEROES) as Texture2D).get_image()
 	var size: Vector2i = FrameAnimator.HERO_SIZE
 	var idle: Image = image.get_region(Rect2i(Vector2i.ZERO, size))
-	for frame: int in [2, 4]:
+	for frame: int in [HeroMotion.WALK_FIRST, HeroMotion.WALK_FIRST + 4]:
 		var walk: Image = image.get_region(Rect2i(Vector2i(frame * size.x, 0), size))
 		assert_ne(walk.get_data(), idle.get_data(), "walk frame %d moves" % frame)
 
