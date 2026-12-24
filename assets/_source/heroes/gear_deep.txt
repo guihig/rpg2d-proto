@@ -1,0 +1,314 @@
+# The sets of the Burrows and the Warden's Heart worn (GearLooksDeep). Format:
+# see body.txt; "all" and "from=" as in gear_loot.txt.
+
+# --- Delver: iron, leather, and a lamp on the brow ---------------------
+
+@ head_gear.delver_helm front 5 3
+.....4444.....
+...44555544...
+..4455zz5443..
+..345zwwz433..
+.3345zwwz4332.
+.33344zz43332.
+33333333333322
+.222222222222.
+
+@ head_gear.delver_helm side 5 3
+.....4444.....
+...44555544...
+..344555444z..
+..33455544zwz.
+.33344544zwwz.
+.233344443zz..
+22333333333333
+.222222222222.
+
+@ head_gear.delver_helm back 5 3
+.....4444.....
+...44555544...
+..4455555443..
+..3455554433..
+.334444443332.
+.333444433332.
+33nnnnnnnnnn22
+.222222222222.
+
+@ shoulders.delver_pauldrons all from=shoulders.iron_pauldrons swap=32,43,54
+
+@ torso.delver_jack front 8 15
+.lmYYml.
+lmmYymml
+lm3223ml
+nn2222nn
+
+@ torso.delver_jack side 9 15
+.lmmY.
+lmmmmY
+lm3323
+nn2222
+
+@ torso.delver_jack back 8 15
+.lmmmml.
+lmnmmnml
+lm3223ml
+nn2222nn
+
+# --- Rootwoven: bark, moss and pale flowers ----------------------------
+
+@ head_gear.rootwoven_crown front 4 2
+..l..........l..
+..ml..l..l..lm..
+...m..m..m..m...
+...mlmmllmmlm...
+..vwvmmvwvmmvwv.
+..gvmlmmvmmlmvg.
+..nmmnnnnnnnmmn.
+
+@ head_gear.rootwoven_crown side 5 2
+.l......l.....
+.ml..l..ml..l.
+..m..m...m..m.
+..mlmmlmmmlmm.
+.vwvmmmvwvmmv.
+.gvmlmmmvmmlm.
+.nmmnnnnnnnnn.
+
+@ head_gear.rootwoven_crown back 4 2
+..l..........l..
+..ml..l..l..lm..
+...m..m..m..m...
+...mlmmllmmlm...
+..vwvmmgGgmmvwv.
+..gvmlmmgmmlmvg.
+..nmmnnnnnnnmmn.
+
+@ mantle.rootwoven_mantle all from=mantle.moss_mantle swap=hh,Gm,gn
+
+@ torso.rootwoven_robe front 7 15
+..mlwwlm..
+.mmlvvlmm.
+.mnlvvlnm.
+.mmlPPlmm.
+mmnlPPlnmm
+GhGGhGGhGG
+
+@ torso.rootwoven_robe side 8 15
+..mmlw..
+.mnmlv..
+.mmmlvm.
+mnmmlPm.
+mmnmmlPm
+GhGGhGGh
+
+@ torso.rootwoven_robe back 7 15
+..mmmmmm..
+.mmnllnmm.
+.mnmllmnm.
+.mmnllnmm.
+mmnmllmnmm
+GhGGhGGhGG
+
+# --- Vowkeeper: grey plate with an oath still burning in it ------------
+
+@ head_gear.vowkeeper_helm front 6 2
+...RRRqqqR..
+...344R554..
+..34455554..
+.3444555544.
+.3444555544.
+334445554443
+3KKKKKKKKKK3
+3KYzKKKKYzK3
+334444444433
+.3343443433.
+.2343443432.
+..22222222..
+
+@ head_gear.vowkeeper_helm side 4 2
+..RRRqqqRR...
+.rRR34455544.
+.rR34445555..
+.r.3444555544
+...3344555544
+...3344455444
+...334KKKKKKK
+...334KKKYzKK
+...3344444444
+....334434343
+....223434342
+.....22222222
+
+@ head_gear.vowkeeper_helm back 6 2
+...RRRqqRR..
+...34RqqR4..
+..344RqqR4..
+.3444RqqR44.
+.3444RRRR44.
+334444RR4443
+334444444433
+334444444433
+233444444332
+.2333333332.
+.2233333322.
+..22222222..
+
+@ shoulders.vowkeeper_pauldrons front 4 14
+..45........54..
+.4554......4554.
+44553......35544
+q33q........q33q
+
+@ shoulders.vowkeeper_pauldrons side 8 14
+.455.
+44554
+44533
+q33q.
+
+@ shoulders.vowkeeper_pauldrons back from=shoulders.vowkeeper_pauldrons:front
+
+@ torso.vowkeeper_plate front 8 15
+.45qq54.
+44qYYq44
+344qq443
+rRRqqRRr
+
+@ torso.vowkeeper_plate side 9 15
+.445q.
+4444qY
+34444q
+rRRRRq
+
+@ torso.vowkeeper_plate back 8 15
+.445544.
+44455444
+34444443
+rRRRRRRr
+
+# --- Slagscale: cooled lava, not quite cooled ---------------------------
+
+@ head_gear.slagscale_hood all from=head_gear.shadow_hood swap=1K,21,32
+
+@ circlet.slagscale_hood front 5 3
+...2......2...
+..R.2....2.R..
+.q...RqqR...q.
+Y..RqYzzYqR..Y
+
+@ circlet.slagscale_hood side 4 3
+...2..2..2...
+..R..R..R....
+.q..RqRRqR...
+.Y.....RqYzY.
+
+@ circlet.slagscale_hood back 5 3
+..2...22...2..
+..R...RR...R..
+..q..RqqR..q..
+.....qYYq.....
+...R..qq..R...
+
+@ mantle.slagscale_spaulders front 5 15
+.2q2......2q2.
+21Y12....21Y12
+1R1q......q1R1
+
+@ mantle.slagscale_spaulders side 7 15
+..2q2q2..
+.21Y1Y12.
+..1R1q1..
+
+@ mantle.slagscale_spaulders back 5 15
+.2q22qq22q22q.
+21Y12Y12Y121Y1
+1R1q1R1q1R1q1R
+
+@ torso.slagscale_jerkin front 8 15
+.12qq21.
+2q2112q2
+1R1qq1R1
+K1R11R1K
+
+@ torso.slagscale_jerkin side 9 15
+.122q.
+2q2121
+1R1q1R
+K1R1R1
+
+@ torso.slagscale_jerkin back 8 15
+.122221.
+2q2qq2q2
+1R1RR1R1
+K1R11R1K
+
+# --- Marrowsong: violet, bone, and a tune ------------------------------
+
+@ head_gear.marrowsong_cowl all from=head_gear.shadow_hood swap=1p,2P,3v
+
+@ circlet.marrowsong_cowl front 6 2
+.A...ww...A.
+.A..wwww..A.
+.aA.KwwK.Aa.
+..aAwKKwAa..
+
+@ circlet.marrowsong_cowl side 7 2
+...A..ww..A
+...A.wwww.A
+..aA.wwKw..
+...aAwwwK..
+
+@ circlet.marrowsong_cowl back 6 2
+.A...ww...A.
+.A..wwww..A.
+.aA.wwww.Aa.
+..aAaaaaAa..
+
+@ mantle.marrowsong_mantle front 5 15
+.wAw......wAw.
+wAaAw....wAaAw
+A.a.A....A.a.A
+
+@ mantle.marrowsong_mantle side 7 15
+..wAwAw..
+.wAaAaAw.
+.A.a.a.A.
+
+@ mantle.marrowsong_mantle back 5 15
+.wAwwAAwwAwAw.
+wAaAwAAwAaAwAw
+A.a.A.a.A.a.A.
+
+@ torso.marrowsong_robe front 7 15
+..PPwwPP..
+.pPAwwAPp.
+.pPPAAPPp.
+.pPAwwAPp.
+ppPPAAPPpp
+AwaAwwAawA
+
+@ torso.marrowsong_robe side 8 15
+..PPPw..
+.pPPAw..
+.pPPPAp.
+pPPPAwp.
+pPPPPPAp
+AwaAwaAw
+
+@ torso.marrowsong_robe back 7 15
+..PPwwPP..
+.pPPAAPPp.
+.pPPwwPPp.
+.pPPAAPPp.
+ppPPwwPPpp
+AwaAwwAawA
+
+# --- The Warden's Shroud ------------------------------------------------
+
+@ cloak.wardens_shroud front from=cloak.green_cloak swap=hR,Gr,gK
+
+@ cloak.wardens_shroud side from=cloak.green_cloak swap=hR,Gr,gK
+
+@ cloak.wardens_shroud back from=cloak.green_cloak swap=hR,Gr,gK
+
+@ mantle.wardens_shroud front from=mantle.green_cloak swap=hR,Gr,gK,qz,RY
+
+@ mantle.wardens_shroud side from=mantle.green_cloak swap=hR,Gr,gK,qz,RY

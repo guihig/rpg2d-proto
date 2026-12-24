@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_6sv8q"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_fbmej"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_5563p"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_2mtms"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3g8qh"]
+atlas = ExtResource("2_fbmej")
+region = Rect2(48, 1104, 16, 16)
+
+[sub_resource type="Resource" id="Resource_iio5j"]
+script = ExtResource("3_5563p")
+stat = &"magic"
+flat = 4.0
+
+[sub_resource type="Resource" id="Resource_q3i1p"]
+script = ExtResource("3_5563p")
+stat = &"crit_chance"
+flat = 0.03
+
+[resource]
+script = ExtResource("4_2mtms")
+weapon_type = &"wand"
+modifiers = Array[ExtResource("3_5563p")]([SubResource("Resource_iio5j"), SubResource("Resource_q3i1p")])
+affix_pool = ExtResource("1_6sv8q")
+dropped_by = "the Overburden"
+id = &"lodelight_wand"
+display_name = "Lodelight Wand"
+icon = SubResource("AtlasTexture_3g8qh")
+rarity = 2
+value = 60
+description = "It points at gold. It is usually right."

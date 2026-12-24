@@ -137,6 +137,8 @@ func _root() -> void:
 	_nodes.append("region_reach = PackedFloat32Array(%s)" % ", ".join(reach))
 	_nodes.append("lieutenants = Array[StringName]([%s])" % ", ".join(lieutenants))
 	_nodes.append('final_boss = &"%s"' % _layout.FINAL)
+	if _layout.DAILY:
+		_nodes.append("daily = true")
 	_nodes.append('shop = ExtResource("shop_data")')
 	_nodes.append('map_picture = "%s"\n' % _b.picture_path())
 
@@ -198,7 +200,7 @@ func _banner(index: int, cell: Vector2i) -> void:
 		[
 			"z_index = -1",
 			"position = %s" % _v(_b.center(cell) + Vector2(0, -16)),
-			"texture = %s" % _atlas("banner%d" % index, _layout.PROPS["regent_banner"][0])
+			"texture = %s" % _atlas("banner%d" % index, _layout.PROPS[_layout.BANNER][0])
 		]
 	)
 
@@ -278,7 +280,9 @@ func _seal_gate() -> void:
 		[
 			"position = %s" % _v(corner),
 			'script = ExtResource("seal_gate")',
+			'title = "%s"' % _layout.SEAL_TITLE,
 			"seals = Array[StringName]([%s])" % ", ".join(seals),
+			"needed = %d" % _layout.SEALS_NEEDED,
 			"cells = Vector2i(%d, %d)" % [_layout.SEAL_CELLS.x, _layout.SEAL_CELLS.y],
 			"posts = PackedVector2Array(%s)" % ", ".join(posts)
 		]

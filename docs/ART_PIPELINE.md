@@ -1,7 +1,7 @@
 # Art & Asset Pipeline
 
 All art is original and built from text: `tools/build_art.gd` paints
-`assets/tilesets/world_atlas.png` (256×1072, a 16×67 grid of 16 px tiles) and
+`assets/tilesets/world_atlas.png` (256×1360, a 16×85 grid of 16 px tiles) and
 `assets/sprites/characters.png` (heroes and townsfolk, 24×24 frames) from the palette and
 pixel maps in `assets/_source/`. No third-party art is used. (The Kenney Tiny Dungeon
 placeholder pack was removed in the art pass, 2026-12-21.)
@@ -146,7 +146,7 @@ Slots kept the roles of the old placeholder atlas, so maps and scenes didn't mov
 | (4,5) pillar · (6,5) barrel · (7,5) crate · (0,6) table · (1,6) stool · (2,6) anvil · (5,6) bars |
 | (8,2) waystone (dungeon travel point) |
 | (0,9) wisp (also the Wisp Echo) · (0,10) bat · (1,10) shade · (2,10) spider · (2,11) summoner minion |
-| (12..13, 0..1) Hollow Warden 32×32 |
+| (12..13, 0..1) free (the old 32×32 Hollow Warden; it is on rows 82–84 now) |
 | (5,7) chest / Linen Pouch · (6,7) Traveler's Satchel · (7,7) Delver's Pack · (10,11) Hollowsilk Bag |
 | rows 8–11, cols 5–11 | weapons, shield, potions, shard, ore (see `items.txt` headers) |
 | row 12 / 17 | rock terrain, column = corner mask (variant 1 / 2) |
@@ -168,7 +168,13 @@ Slots kept the roles of the old placeholder atlas, so maps and scenes didn't mov
 
 | row 53 | armor icons of the Hollow's sets (`GearLooksHollow`) |
 | row 54 | the Hollow's weapons (`assets/_source/art/hollow.txt`) |
-| rows 56–66 | the Hollow: bosses, Lampless, village, ruins, plants, seal posts (`hollow.txt`; regions in `hollow_layout.gd` PROPS) |
+| rows 56–66 | the Hollow: bosses, Lampless, village, ruins, plants, seal posts (`hollow.txt`; regions in `dungeon_props.gd`) |
+| rows 67–68 | armor icons of the Burrows' and the raid's sets (`GearLooksDeep`, `heroes/gear_deep.txt`) |
+| row 69 | their weapons |
+| rows 70–75 | bosses 32×32: Gnawjaw, the Rootknot, the Overburden, Cinder Maw, Ashen Vow, Marrow Choir |
+| rows 72, 80 | small monsters (gnawer, ashbound, marrow piper) |
+| rows 76–79 | props · rows 80–81: ground hazards |
+| rows 82–84 | the Hollow Warden, 48×48 frames (`burrows.txt` and `heart.txt` hold rows 69–84) |
 
 **HUD** (`assets/ui/hud.png`, 256×128): carved wood and brass, painted by
 `tools/content/art_hud.gd` as part of build_art; `HudSheet` (`src/ui/hud/hud_sheet.gd`) holds

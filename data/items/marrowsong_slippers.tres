@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_gy850"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_3gwvy"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_3xwsa"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_qlv0q"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f42q4"]
+atlas = ExtResource("2_3gwvy")
+region = Rect2(96, 1088, 16, 16)
+
+[sub_resource type="Resource" id="Resource_pe4iy"]
+script = ExtResource("3_3xwsa")
+stat = &"magic"
+flat = 2.0
+
+[sub_resource type="Resource" id="Resource_y212r"]
+script = ExtResource("3_3xwsa")
+stat = &"move_speed"
+percent = 0.03
+
+[resource]
+script = ExtResource("4_qlv0q")
+slot = 8
+modifiers = Array[ExtResource("3_3xwsa")]([SubResource("Resource_pe4iy"), SubResource("Resource_y212r")])
+affix_pool = ExtResource("1_gy850")
+look = &"marrowsong_slippers"
+set_id = &"marrowsong"
+dropped_by = "the Cinder Maw"
+id = &"marrowsong_slippers"
+display_name = "Marrowsong Slippers"
+icon = SubResource("AtlasTexture_f42q4")
+rarity = 3
+value = 150
+description = "Not a sound on ash."

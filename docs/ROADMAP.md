@@ -136,6 +136,10 @@ Follow-ups noticed during M2 (not blocking):
   joined in loops, camps, patrols and nests, four bosses (any two of three lieutenants open the
   last one's gate), one item per boss per run from a fixed list, three five-piece sets, saved
   runs, a map page with loot lists
+- [x] The Burrows and the Warden's Heart reworked the same way: the Burrows (Propside village,
+  two lieutenants in any order, the Overburden, 2 four-piece sets) and the raid (war camp, three
+  lieutenants, the Hollow Warden redrawn at 48×48, 3 five-piece epic sets, one run per in-game
+  day). The old locked rooms are gone
 - [ ] Talent wheel, second part: Wild, Spirit, Hunt and Shadow major talents and capstones
 - [x] New UI (wooden bar and book):
   - [x] HUD: plank with skills between the life and mana lanterns, round minimap, quest list,

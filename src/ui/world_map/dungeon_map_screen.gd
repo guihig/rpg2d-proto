@@ -8,6 +8,9 @@ const MAP_AT: Vector2 = Vector2(32, 20)
 const BOSS_Y: float = 138.0
 const ROW_H: float = 13.0
 const ITEM_H: float = 18.0
+## Longer lists leave out what the hero can't get, and close up.
+const LONG_LIST: int = 11
+const LONG_H: float = 16.0
 const DEAD_COLOR: Color = Color("6f8f6a")
 const ALIVE_COLOR: Color = Color("ff5a4a")
 const STONE_COLOR: Color = Color(0.45, 1.0, 0.9)
@@ -41,15 +44,18 @@ func _build(parent: Control) -> void:
 func _on_open() -> void:
 	var path: String = dungeon().map_picture
 	_texture = load(path) if ResourceLoader.exists(path) else null
-	set_heading(0, dungeon().title, "Run %d" % dungeon().runs().number(dungeon().dungeon_id))
+	var run: String = "Run %d" % dungeon().runs().number(dungeon().dungeon_id)
+	if dungeon().daily:
+		run = "Today's run"
+	set_heading(0, dungeon().title, run)
 	_select(selected)
 
 
-## The items on a boss's list, and whether the hero's class can use them.
+## The items on a boss's list, and whether they can drop for the hero's class.
 func loot_of(boss: BossData) -> Array[Array]:
 	var out: Array[Array] = []
 	for entry: LootEntry in boss.loot_table.entries:
-		out.append([entry.item, character().class_data.can_use(entry.item)])
+		out.append([entry.item, LootTable.is_for(entry.item, character().class_data)])
 	return out
 
 
@@ -127,35 +133,39 @@ func _draw_boss_row(index: int, boss: BossData, dead: bool) -> void:
 	BookArt.ink(
 		_view,
 		Vector2(LEFT_X + PAGE_WIDTH, y),
-		"dead this run" if dead else "alive",
+		("dead today" if dungeon().daily else "dead this run") if dead else "alive",
 		Paper.GOOD if dead else Paper.BAD,
 		PixelText.Align.RIGHT
 	)
 
 
 func _draw_loot(boss: BossData) -> void:
+	var list: Array[Array] = loot_of(boss)
+	var step: float = ITEM_H
+	if list.size() > LONG_LIST:
+		list = list.filter(func(line: Array) -> bool: return line[1])
+		step = LONG_H
 	BookArt.ink(_view, Vector2(RIGHT_X, 26), "Drops one of these per run:", Paper.DIM)
 	var y: float = 32.0
-	for line: Array in loot_of(boss):
-		var gear: EquipmentData = line[0] as EquipmentData
-		var ink: float = 1.0 if line[1] else 0.4
-		_view.draw_texture(gear.icon, Vector2(RIGHT_X, y), Color(1, 1, 1, ink))
+	for line: Array in list:
+		_draw_item(line[0], line[1], y)
+		y += step
+
+
+func _draw_item(item: ItemData, usable: bool, y: float) -> void:
+	var ink: float = 1.0 if usable else 0.4
+	_view.draw_texture(item.icon, Vector2(RIGHT_X, y), Color(1, 1, 1, ink))
+	BookArt.ink(
+		_view, Vector2(RIGHT_X + 20, y + 8), item.display_name, Color(Paper.rarity(item), ink)
+	)
+	var note: String = item.get_type_label()
+	var gear: EquipmentData = item as EquipmentData
+	if not usable:
+		note = "not for your class"
+	elif gear != null and gear.set_id != &"":
+		note = "%s · %s set" % [note, GearSetData.get_set(gear.set_id).display_name]
+	BookArt.ink(_view, Vector2(RIGHT_X + 20, y + 15), note, Color(Paper.DIM, ink))
+	if owns(item):
 		BookArt.ink(
-			_view, Vector2(RIGHT_X + 20, y + 8), gear.display_name, Color(Paper.rarity(gear), ink)
+			_view, Vector2(RIGHT_X + PAGE_WIDTH, y + 8), "owned", Paper.GOOD, PixelText.Align.RIGHT
 		)
-		var gear_set: GearSetData = GearSetData.get_set(gear.set_id)
-		var note: String = gear.get_type_label()
-		if gear_set != null:
-			note = "%s · %s set" % [note, gear_set.display_name]
-		if not line[1]:
-			note = "not for your class"
-		BookArt.ink(_view, Vector2(RIGHT_X + 20, y + 15), note, Color(Paper.DIM, ink))
-		if owns(gear):
-			BookArt.ink(
-				_view,
-				Vector2(RIGHT_X + PAGE_WIDTH, y + 8),
-				"owned",
-				Paper.GOOD,
-				PixelText.Align.RIGHT
-			)
-		y += ITEM_H

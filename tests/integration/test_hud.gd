@@ -79,6 +79,7 @@ func test_boss_plaque_shows_only_for_an_awake_living_boss() -> void:
 	var boss: Boss = WARDEN.instantiate()
 	boss.position = Vector2(400, 100)
 	level.add_child(boss)
+	boss.held = true
 	await wait_physics_frames(1)
 	assert_false(BossPlaque.is_shown_for(boss), "asleep")
 	boss.awake = true

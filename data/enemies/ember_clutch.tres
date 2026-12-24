@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Resource" path="res://data/loot_tables/ember_clutch.tres" id="1_t3p1n"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_4l8l5"]
+[ext_resource type="Script" path="res://src/entities/enemies/enemy_data.gd" id="3_an2av"]
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="4_7q4df"]
+
+[sub_resource type="Resource" id="Resource_nvqdw"]
+script = ExtResource("4_7q4df")
+max_hp = 130
+attack = 0
+defense = 4
+move_speed = 0.0
+crit_chance = 0.0
+
+[resource]
+script = ExtResource("3_an2av")
+id = &"ember_clutch"
+display_name = "Ember Clutch"
+stats = SubResource("Resource_nvqdw")
+xp = 20
+level = 8
+loot_table = ExtResource("1_t3p1n")
+gold_min = 2
+gold_max = 6
+gold_chance = 0.0
+aggro_range = 150.0

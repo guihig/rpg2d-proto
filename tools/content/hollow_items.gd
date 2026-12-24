@@ -8,8 +8,8 @@ extends RefCounted
 ## each on par with other gear of its rarity (see armor_loot.gd). A set's worth
 ## is in its bonuses: at two pieces, and at four of the five.
 
-## Icons of the weapons: assets/_source/art/hollow.txt, this row, in DEFS order.
-const WEAPON_ROW: int = 54
+## Icons of the weapons: atlas cell of the first; the rest follow, in WEAPONS order.
+const WEAPON_ICONS: Vector2i = Vector2i(0, 54)
 ## Boss id -> name.
 const BOSSES: Dictionary[StringName, String] = {
 	&"threadmother": "the Threadmother",
@@ -292,40 +292,3 @@ const SETS: Dictionary[StringName, Array] = {
 		]
 	],
 }
-
-
-## The items on a boss's list, armor first.
-static func drops_of(boss: StringName) -> Array[StringName]:
-	var out: Array[StringName] = []
-	for id: StringName in ARMOR:
-		if ARMOR[id][5] == boss:
-			out.append(id)
-	for id: StringName in WEAPONS:
-		if WEAPONS[id][5] == boss:
-			out.append(id)
-	return out
-
-
-## Saves the weapons (the armor comes with every other look: armor_content.gd).
-static func build_weapons(
-	builder: Object, affixes: AffixPool, items: Dictionary[StringName, ItemData]
-) -> void:
-	var column: int = 0
-	for id: StringName in WEAPONS:
-		var def: Array = WEAPONS[id]
-		var values: Dictionary = {
-			"id": id,
-			"name": def[0],
-			"icon": Vector2i(column, WEAPON_ROW),
-			"rarity": ItemData.Rarity[def[2]],
-			"slot": EquipmentData.Slot.WEAPON,
-			"type": def[1],
-			"mods": def[3],
-			"affixes": affixes,
-			"text": def[4],
-			"dropped_by": BOSSES[def[5]],
-		}
-		items[id] = builder.call(
-			&"_save", builder.call(&"_item", values), "res://data/items/%s.tres" % id
-		)
-		column += 1

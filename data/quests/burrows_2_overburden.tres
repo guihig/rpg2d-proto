@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_5vuww"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_qhqvm"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="3_66kf3"]
+
+[sub_resource type="Resource" id="Resource_nndag"]
+script = ExtResource("1_5vuww")
+target = &"overburden"
+label = "The Overburden broken up"
+
+[resource]
+script = ExtResource("3_66kf3")
+id = &"burrows_2_overburden"
+title = "The Overburden"
+giver = "Foreman Dagna"
+objectives = Array[ExtResource("1_5vuww")]([SubResource("Resource_nndag")])
+requires = Array[StringName]([&"burrows_1_ways"])
+offer_lines = PackedStringArray("Forty years we\'ve tipped our waste rock down the same pit. Overburden, it\'s called.", "Last week the pit stood up. It\'s between us and the lower stairs.", "North, through the winch gate. When its arms go up, look up too.")
+reminder_lines = PackedStringArray("North, through the winch gate.")
+complete_lines = PackedStringArray("Then the pit\'s just a pit again. We\'ll be tipping somewhere else.", "The stairs behind it go down to the Hollow. We never dug those. Mind that.")
+reward_gold = 80
+reward_xp = 160
+reward_gear_rarity = 2

@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="LootTable" format=3]
+
+[ext_resource type="Script" path="res://src/items/loot_entry.gd" id="1_xoyek"]
+[ext_resource type="Resource" path="res://data/items/vowkeeper_sabatons.tres" id="2_m0rpq"]
+[ext_resource type="Resource" path="res://data/items/slagscale_boots.tres" id="3_iq1qc"]
+[ext_resource type="Resource" path="res://data/items/marrowsong_slippers.tres" id="4_y43nx"]
+[ext_resource type="Resource" path="res://data/items/slagcleaver.tres" id="5_57js2"]
+[ext_resource type="Resource" path="res://data/items/magma_pike.tres" id="6_xbt0s"]
+[ext_resource type="Script" path="res://src/items/loot_table.gd" id="7_cc3fs"]
+
+[sub_resource type="Resource" id="Resource_df57c"]
+script = ExtResource("1_xoyek")
+item = ExtResource("2_m0rpq")
+
+[sub_resource type="Resource" id="Resource_55tr7"]
+script = ExtResource("1_xoyek")
+item = ExtResource("3_iq1qc")
+
+[sub_resource type="Resource" id="Resource_bo5ft"]
+script = ExtResource("1_xoyek")
+item = ExtResource("4_y43nx")
+
+[sub_resource type="Resource" id="Resource_y1u5u"]
+script = ExtResource("1_xoyek")
+item = ExtResource("5_57js2")
+
+[sub_resource type="Resource" id="Resource_86kd4"]
+script = ExtResource("1_xoyek")
+item = ExtResource("6_xbt0s")
+
+[resource]
+script = ExtResource("7_cc3fs")
+personal = true
+entries = Array[ExtResource("1_xoyek")]([SubResource("Resource_df57c"), SubResource("Resource_55tr7"), SubResource("Resource_bo5ft"), SubResource("Resource_y1u5u"), SubResource("Resource_86kd4")])

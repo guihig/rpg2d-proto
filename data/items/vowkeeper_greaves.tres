@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_4sreh"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_18y5x"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_f7es4"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_giut3"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_upau6"]
+atlas = ExtResource("2_18y5x")
+region = Rect2(176, 1072, 16, 16)
+
+[sub_resource type="Resource" id="Resource_u73an"]
+script = ExtResource("3_f7es4")
+stat = &"defense"
+flat = 5.0
+
+[sub_resource type="Resource" id="Resource_l5k23"]
+script = ExtResource("3_f7es4")
+stat = &"max_hp"
+flat = 5.0
+
+[resource]
+script = ExtResource("4_giut3")
+slot = 7
+modifiers = Array[ExtResource("3_f7es4")]([SubResource("Resource_u73an"), SubResource("Resource_l5k23")])
+affix_pool = ExtResource("1_4sreh")
+look = &"vowkeeper_greaves"
+set_id = &"vowkeeper"
+dropped_by = "the Ashen Vow"
+id = &"vowkeeper_greaves"
+display_name = "Vowkeeper Greaves"
+icon = SubResource("AtlasTexture_upau6")
+rarity = 3
+value = 150
+description = "They have only ever walked forward."

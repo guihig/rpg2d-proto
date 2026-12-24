@@ -1798,7 +1798,9 @@ cells = Vector2i(4, 1)
 [node name="SealGate" type="Node2D" parent="World"]
 position = Vector2(1008, 400)
 script = ExtResource("seal_gate")
+title = "The Regent's gate"
 seals = Array[StringName]([&"threadmother", &"lantern_eater", &"drowned_bellringer"])
+needed = 2
 cells = Vector2i(4, 1)
 posts = PackedVector2Array(-40, 88, -8, 88, 88, 88)
 

@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_w8yal"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_0swxt"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_oyp5k"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_jpyps"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_adv3i"]
+atlas = ExtResource("2_0swxt")
+region = Rect2(208, 1072, 16, 16)
+
+[sub_resource type="Resource" id="Resource_tg06s"]
+script = ExtResource("3_oyp5k")
+stat = &"crit_chance"
+flat = 0.05
+
+[sub_resource type="Resource" id="Resource_a1a77"]
+script = ExtResource("3_oyp5k")
+stat = &"crit_multiplier"
+flat = 0.15
+
+[resource]
+script = ExtResource("4_jpyps")
+slot = 3
+modifiers = Array[ExtResource("3_oyp5k")]([SubResource("Resource_tg06s"), SubResource("Resource_a1a77")])
+affix_pool = ExtResource("1_w8yal")
+look = &"slagscale_hood"
+set_id = &"slagscale"
+dropped_by = "the Marrow Choir"
+id = &"slagscale_hood"
+display_name = "Slagscale Hood"
+icon = SubResource("AtlasTexture_adv3i")
+rarity = 3
+value = 150
+description = "It hisses in the rain."

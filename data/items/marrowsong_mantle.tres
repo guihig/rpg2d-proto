@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_w72jt"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_l2bft"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_fygbv"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_4prhi"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kejmn"]
+atlas = ExtResource("2_l2bft")
+region = Rect2(48, 1088, 16, 16)
+
+[sub_resource type="Resource" id="Resource_1n4gs"]
+script = ExtResource("3_fygbv")
+stat = &"magic"
+flat = 3.0
+
+[sub_resource type="Resource" id="Resource_tqtlq"]
+script = ExtResource("3_fygbv")
+stat = &"max_mp"
+flat = 8.0
+
+[resource]
+script = ExtResource("4_4prhi")
+slot = 4
+modifiers = Array[ExtResource("3_fygbv")]([SubResource("Resource_1n4gs"), SubResource("Resource_tqtlq")])
+affix_pool = ExtResource("1_w72jt")
+look = &"marrowsong_mantle"
+set_id = &"marrowsong"
+dropped_by = "the Hollow Warden"
+id = &"marrowsong_mantle"
+display_name = "Marrowsong Mantle"
+icon = SubResource("AtlasTexture_kejmn")
+rarity = 3
+value = 150
+description = "Forty small bones, all in tune."

@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="LootTable" format=3]
+
+[ext_resource type="Script" path="res://src/items/loot_entry.gd" id="1_e6xao"]
+[ext_resource type="Resource" path="res://data/items/vowkeeper_helm.tres" id="2_ve310"]
+[ext_resource type="Resource" path="res://data/items/slagscale_hood.tres" id="3_yb2gy"]
+[ext_resource type="Resource" path="res://data/items/marrowsong_cowl.tres" id="4_kn3gj"]
+[ext_resource type="Resource" path="res://data/items/chorister_rod.tres" id="5_jngtd"]
+[ext_resource type="Resource" path="res://data/items/grinning_totem.tres" id="6_mhuy4"]
+[ext_resource type="Resource" path="res://data/items/marrow_wand.tres" id="7_mkssu"]
+[ext_resource type="Script" path="res://src/items/loot_table.gd" id="8_urw8f"]
+
+[sub_resource type="Resource" id="Resource_ebshl"]
+script = ExtResource("1_e6xao")
+item = ExtResource("2_ve310")
+
+[sub_resource type="Resource" id="Resource_ac43w"]
+script = ExtResource("1_e6xao")
+item = ExtResource("3_yb2gy")
+
+[sub_resource type="Resource" id="Resource_8mxme"]
+script = ExtResource("1_e6xao")
+item = ExtResource("4_kn3gj")
+
+[sub_resource type="Resource" id="Resource_kb2op"]
+script = ExtResource("1_e6xao")
+item = ExtResource("5_jngtd")
+
+[sub_resource type="Resource" id="Resource_brwjs"]
+script = ExtResource("1_e6xao")
+item = ExtResource("6_mhuy4")
+
+[sub_resource type="Resource" id="Resource_omf6l"]
+script = ExtResource("1_e6xao")
+item = ExtResource("7_mkssu")
+
+[resource]
+script = ExtResource("8_urw8f")
+personal = true
+entries = Array[ExtResource("1_e6xao")]([SubResource("Resource_ebshl"), SubResource("Resource_ac43w"), SubResource("Resource_8mxme"), SubResource("Resource_kb2op"), SubResource("Resource_brwjs"), SubResource("Resource_omf6l")])

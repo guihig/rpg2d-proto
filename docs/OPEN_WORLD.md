@@ -30,8 +30,8 @@ instanced zones with predefined maps (like WoW)". Decisions (asked):
 - **Instances** are the existing dungeons on their fixed maps: the Burrows (entrance in
   Hearthmeadow), the Hollow (in Whisperwood), and the Warden's Heart raid (moved from
   behind the Hollow to Ashen Ridge, and harder). An entrance is a cave mouth / ruin with
-  a `TravelGate`; leaving or dying puts you back at the entrance outside. (Since 2026-12-24 the
-  Hollow is an `OpenDungeon`: you wake at a waystone inside and the run is saved.)
+  a `TravelGate`; leaving or dying puts you back at the entrance outside. (Since 2026-12-24 all
+  three are `OpenDungeon`s: you wake at a waystone inside and the run is saved.)
 - **Waystones** (one or two per zone): touching one discovers it (saved). You respawn at
   the nearest discovered waystone when you die, and the world map (M) can fast-travel
   between them.
@@ -147,7 +147,7 @@ is a raid now:** its entrance is the Obsidian Gate (the Hollow's Heart door is s
 the Warden fights at level 9 with 6× HP (8× after phase 5; `Enemy.hp_scale`, set per room in
 `build_dungeons.gd`), and its loot drops **once per in-game day**: `WorldClock`
 (`Character.clock`, saved; GameState advances it while unpaused; a day is 20 minutes)
-keeps `lockouts`; a locked Warden says so when it wakes and drops nothing; the world
+keeps `lockouts` (since 2026-12-24 the whole raid run is daily, with four bosses); a locked Warden says so when it wakes and drops nothing; the world
 map shows the clock and the raid's status. Quests: Corin's "Sparks on the Wind" (8
 imps) and "The Stone Watch" (3 sentinels + find the Gate); the Elder's "Heart of the
 Hollow" now points at the ridge (level 8+). Fixed on the way: outdoor cave mouths north

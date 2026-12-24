@@ -9,6 +9,8 @@ const POST_OUT: Rect2 = Rect2(192, 992, 16, 32)
 const POST_LIT: Rect2 = Rect2(208, 992, 16, 32)
 const LIT_COLOR: Color = Color(0.45, 1.0, 0.9)
 
+## What its prompt calls it.
+@export var title: String = "Sealed gate"
 ## Boss ids (EnemyData.id).
 @export var seals: Array[StringName] = []
 @export var needed: int = 2
@@ -46,7 +48,7 @@ func _ready() -> void:
 		add_child(light)
 		_lights.append(light)
 	_interactable = Interactable.new()
-	_interactable.title = "The Regent's gate"
+	_interactable.title = title
 	_interactable.prompt = "Look"
 	_interactable.radius = 30.0
 	_interactable.position = Vector2(cells * Barrier.TILE) / 2.0 + Vector2(0, 12)

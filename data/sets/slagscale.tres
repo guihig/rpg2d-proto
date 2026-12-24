@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="GearSetData" format=3]
+
+[ext_resource type="Script" path="res://src/items/equipment/set_bonus.gd" id="1_jmji7"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="2_v1oku"]
+[ext_resource type="Script" path="res://src/items/equipment/gear_set_data.gd" id="3_bxagq"]
+
+[sub_resource type="Resource" id="Resource_p3jbt"]
+script = ExtResource("2_v1oku")
+stat = &"crit_chance"
+flat = 0.06
+
+[sub_resource type="Resource" id="Resource_ndkov"]
+script = ExtResource("2_v1oku")
+stat = &"max_hp"
+flat = 8.0
+
+[sub_resource type="Resource" id="Resource_bgq1u"]
+script = ExtResource("1_jmji7")
+modifiers = Array[ExtResource("2_v1oku")]([SubResource("Resource_p3jbt"), SubResource("Resource_ndkov")])
+
+[sub_resource type="Resource" id="Resource_oonmk"]
+script = ExtResource("2_v1oku")
+stat = &"crit_multiplier"
+flat = 0.35
+
+[sub_resource type="Resource" id="Resource_h70ty"]
+script = ExtResource("1_jmji7")
+pieces = 4
+modifiers = Array[ExtResource("2_v1oku")]([SubResource("Resource_oonmk")])
+specials = Dictionary[StringName, float]({
+&"charge_time": -0.15,
+&"dodge_cooldown": -0.15
+})
+text = "Charged attacks and dodges are ready 15% sooner."
+
+[resource]
+script = ExtResource("3_bxagq")
+id = &"slagscale"
+display_name = "Slagscale"
+pieces = Array[StringName]([&"slagscale_hood", &"slagscale_spaulders", &"slagscale_jerkin", &"slagscale_leggings", &"slagscale_boots"])
+bonuses = Array[ExtResource("1_jmji7")]([SubResource("Resource_bgq1u"), SubResource("Resource_h70ty")])

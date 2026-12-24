@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_5odr3"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_5e0pd"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_4fq5v"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_bimq3"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_45xcp"]
+atlas = ExtResource("2_5e0pd")
+region = Rect2(192, 1072, 16, 16)
+
+[sub_resource type="Resource" id="Resource_1d4am"]
+script = ExtResource("3_4fq5v")
+stat = &"defense"
+flat = 4.0
+
+[sub_resource type="Resource" id="Resource_wubig"]
+script = ExtResource("3_4fq5v")
+stat = &"max_hp"
+flat = 6.0
+
+[resource]
+script = ExtResource("4_bimq3")
+slot = 8
+modifiers = Array[ExtResource("3_4fq5v")]([SubResource("Resource_1d4am"), SubResource("Resource_wubig")])
+affix_pool = ExtResource("1_5odr3")
+look = &"vowkeeper_sabatons"
+set_id = &"vowkeeper"
+dropped_by = "the Cinder Maw"
+id = &"vowkeeper_sabatons"
+display_name = "Vowkeeper Sabatons"
+icon = SubResource("AtlasTexture_45xcp")
+rarity = 3
+value = 150
+description = "Fused once in the slag, and pried apart."

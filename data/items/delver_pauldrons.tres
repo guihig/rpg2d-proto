@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_giarb"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_he8v7"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_c50wv"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_oqd6b"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_27jg5"]
+atlas = ExtResource("2_he8v7")
+region = Rect2(16, 1072, 16, 16)
+
+[sub_resource type="Resource" id="Resource_vmang"]
+script = ExtResource("3_c50wv")
+stat = &"defense"
+flat = 2.0
+
+[sub_resource type="Resource" id="Resource_grtw4"]
+script = ExtResource("3_c50wv")
+stat = &"max_hp"
+flat = 2.0
+
+[resource]
+script = ExtResource("4_oqd6b")
+slot = 4
+modifiers = Array[ExtResource("3_c50wv")]([SubResource("Resource_vmang"), SubResource("Resource_grtw4")])
+affix_pool = ExtResource("1_giarb")
+look = &"delver_pauldrons"
+set_id = &"delver"
+dropped_by = "the Rootknot"
+id = &"delver_pauldrons"
+display_name = "Delver's Pauldrons"
+icon = SubResource("AtlasTexture_27jg5")
+rarity = 1
+value = 20
+description = "Dented by falling rock, mostly."

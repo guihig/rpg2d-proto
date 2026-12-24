@@ -1,0 +1,40 @@
+[gd_resource type="Resource" script_class="GearSetData" format=3]
+
+[ext_resource type="Script" path="res://src/items/equipment/set_bonus.gd" id="1_lfwj0"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="2_txlwm"]
+[ext_resource type="Script" path="res://src/items/equipment/gear_set_data.gd" id="3_c5c3k"]
+
+[sub_resource type="Resource" id="Resource_xtg2w"]
+script = ExtResource("2_txlwm")
+stat = &"max_mp"
+flat = 8.0
+
+[sub_resource type="Resource" id="Resource_syuf8"]
+script = ExtResource("2_txlwm")
+stat = &"max_hp"
+flat = 5.0
+
+[sub_resource type="Resource" id="Resource_clc0p"]
+script = ExtResource("1_lfwj0")
+modifiers = Array[ExtResource("2_txlwm")]([SubResource("Resource_xtg2w"), SubResource("Resource_syuf8")])
+
+[sub_resource type="Resource" id="Resource_adg7g"]
+script = ExtResource("2_txlwm")
+stat = &"power"
+percent = 0.05
+
+[sub_resource type="Resource" id="Resource_w4j5b"]
+script = ExtResource("1_lfwj0")
+pieces = 3
+modifiers = Array[ExtResource("2_txlwm")]([SubResource("Resource_adg7g")])
+specials = Dictionary[StringName, float]({
+&"mana_regen": 0.2
+})
+text = "Mana comes back 20% faster."
+
+[resource]
+script = ExtResource("3_c5c3k")
+id = &"rootwoven"
+display_name = "Rootwoven"
+pieces = Array[StringName]([&"rootwoven_crown", &"rootwoven_mantle", &"rootwoven_robe", &"rootwoven_sandals"])
+bonuses = Array[ExtResource("1_lfwj0")]([SubResource("Resource_clc0p"), SubResource("Resource_w4j5b")])

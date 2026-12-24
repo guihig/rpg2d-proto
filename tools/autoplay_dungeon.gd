@@ -1,29 +1,28 @@
 extends "res://tools/autoplay.gd"
-## The bot of tools/autoplay.gd in the Hollow (an OpenDungeon): it walks from
+## The bot of tools/autoplay.gd in an open dungeon (OpenDungeon): it walks from
 ## boss to boss around the walls, fighting what it meets, and wakes at a waystone
 ## when it dies.
 ##   godot --headless --path . --fixed-fps 60 -s tools/autoplay_dungeon.gd -- <secs> <class>
-##     [route=<boss>,<boss>..] [at=<boss>] [lv<N>] [gear=<0-4>] [seed=<N>] [noskills] [notalents]
-## "route" is the order of the bosses (default: all three lieutenants, then the
-## Regent). "at" starts at the door of the first boss of the route, to test one
-## fight; the level is 5 and the weapon uncommon unless you say otherwise.
+##     [burrows|hollow|heart] [route=<boss>,<boss>..] [at=<boss>] [lv<N>] [gear=<0-4>] [seed=<N>]
+##     [noskills] [notalents]
+## The dungeon is the Hollow unless you say otherwise. "route" is the order of the
+## bosses (default: every lieutenant, then the last boss). "at" starts at the
+## door of one boss, to test that fight. Level and weapon fit the dungeon unless
+## given (DUNGEONS).
 ## Prints each fight's length, the deaths and what the bosses dropped.
 
-const DUNGEON: String = "res://src/world/dungeons/hollow.tscn"
-const ROUTE: PackedStringArray = [
-	"threadmother", "drowned_bellringer", "lantern_eater", "pale_regent"
-]
-const LAIRS: Dictionary[String, String] = {
-	"threadmother": "BroodHall",
-	"lantern_eater": "DarkGlade",
-	"drowned_bellringer": "Belfry",
-	"pale_regent": "RegentsHall",
+const SCENES: String = "res://src/world/dungeons/%s.tscn"
+## Dungeon -> [boss order, hero level, rarest weapon found by then, extra potions,
+## rarity of a full set of armor (-1 = only the starting clothes)].
+const DUNGEONS: Dictionary[String, Array] = {
+	"burrows": ["gnawjaw,rootknot,overburden", 3, 0, 3, -1],
+	"hollow": ["threadmother,drowned_bellringer,lantern_eater,pale_regent", 5, 1, 4, -1],
+	"heart": ["cinder_maw,ashen_vow,marrow_choir,hollow_warden", 8, 2, 6, 2],
 }
 ## Enemies farther than this are left alone on the way.
 const FIGHT_RANGE: float = 120.0
-const POTIONS: int = 5
 
-var _bosses: PackedStringArray = ROUTE
+var _bosses: PackedStringArray = []
 var _at_door: bool = false
 var _fight_from: float = -1.0
 var _fight_name: String = ""
@@ -37,6 +36,12 @@ func _initialize() -> void:
 	_class_id = StringName(args[1]) if args.size() > 1 else &"warrior"
 	_no_skills = "noskills" in args
 	_no_talents = "notalents" in args
+	var dungeon: String = "hollow"
+	for arg: String in args:
+		if DUNGEONS.has(arg):
+			dungeon = arg
+	var plan: Array = DUNGEONS[dungeon]
+	_bosses = plan[0].split(",")
 	for arg: String in args:
 		if arg.begins_with("route="):
 			_bosses = arg.trim_prefix("route=").split(",")
@@ -50,11 +55,11 @@ func _initialize() -> void:
 	seed(_seed)
 	var character: Object = root.get_node(^"GameState").call(&"new_character", _class_id)
 	_ranged = character.get(&"class_data").get(&"attack_style") == 1
-	_level_up(character, _level_arg(args, 5))
-	_gear_up(character, 1, args)
-	character.get(&"inventory").call(
-		&"add", load("res://data/items/health_potion.tres"), POTIONS - 1
-	)
+	_level_up(character, _level_arg(args, plan[1]))
+	_gear_up(character, plan[2], args)
+	if plan[4] >= 0 and not "gear=" in " ".join(args):
+		_wear_set(character, plan[4])
+	character.get(&"inventory").call(&"add", load("res://data/items/health_potion.tres"), plan[3])
 	_hunt = true
 	_xp_start = _total_xp(character)
 	var bus: Node = root.get_node(^"EventBus")
@@ -62,7 +67,7 @@ func _initialize() -> void:
 	bus.player_damaged.connect(func(_i: Object) -> void: _hits_taken += 1)
 	bus.player_died.connect(_on_died)
 	bus.skill_used.connect(func(_s: Resource) -> void: _skills_used += 1)
-	change_scene_to_file(DUNGEON)
+	change_scene_to_file(SCENES % dungeon)
 
 
 func _physics_process(delta: float) -> bool:
@@ -90,7 +95,10 @@ func _go_to_door() -> void:
 func _lair() -> Node:
 	if _bosses.is_empty() or current_scene == null:
 		return null
-	return current_scene.get_node_or_null("World/" + LAIRS[_bosses[0]])
+	for node: Node in current_scene.get_node(^"World").get_children():
+		if node.has_meta(&"boss_data") and node.get_meta(&"boss_data").get(&"id") == _bosses[0]:
+			return node
+	return null
 
 
 func _on_killed(enemy: Node, _at: Vector2) -> void:
@@ -130,13 +138,9 @@ func _awake_boss() -> Node2D:
 # --- Overrides ------------------------------------------------------------------
 
 
-## The rooms-and-corridors navigation is not for here.
-func _rooms() -> Array[Node]:
-	return []
-
-
 func _nav_region() -> Rect2i:
-	return Rect2i(0, 0, 128, 104)
+	var ground: Node = current_scene.find_children("Ground", "TileMapLayer", true, false)[0]
+	return ground.call(&"get_used_rect")
 
 
 ## Houses, tents and other standing props block the way too.

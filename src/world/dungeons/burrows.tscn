@@ -1,20 +1,39 @@
 [gd_scene format=3]
 
-[ext_resource type="Script" path="res://src/world/dungeons/dungeon.gd" id="dungeon"]
-[ext_resource type="Script" path="res://src/world/dungeons/encounter_room.gd" id="room"]
+[ext_resource type="Script" path="res://src/world/dungeons/open_dungeon.gd" id="dungeon"]
+[ext_resource type="Script" path="res://src/world/dungeons/boss_lair.gd" id="lair"]
+[ext_resource type="Script" path="res://src/world/dungeons/seal_gate.gd" id="seal_gate"]
+[ext_resource type="Script" path="res://src/world/dungeons/dungeon_prop.gd" id="prop"]
+[ext_resource type="PackedScene" path="res://src/world/dungeons/barrier.tscn" id="barrier"]
+[ext_resource type="Script" path="res://src/world/overworld/camp.gd" id="camp"]
+[ext_resource type="Script" path="res://src/world/overworld/waystone.gd" id="waystone"]
+[ext_resource type="Script" path="res://src/world/overworld/landmark.gd" id="landmark"]
+[ext_resource type="Script" path="res://src/world/overworld/rest_spot.gd" id="rest"]
 [ext_resource type="PackedScene" path="res://src/world/dungeons/burrows_map.tscn" id="map"]
 [ext_resource type="PackedScene" path="res://src/entities/player/player.tscn" id="player"]
+[ext_resource type="PackedScene" path="res://src/entities/npcs/npc.tscn" id="npc"]
 [ext_resource type="PackedScene" path="res://src/world/travel_gate.tscn" id="gate"]
-[ext_resource type="PackedScene" path="res://src/world/dungeons/barrier.tscn" id="barrier"]
 [ext_resource type="Script" path="res://src/combat/projectiles/projectile_pool.gd" id="pool"]
 [ext_resource type="PackedScene" path="res://src/ui/hud/hud.tscn" id="hud"]
 [ext_resource type="PackedScene" path="res://src/ui/inventory/inventory_screen.tscn" id="inventory"]
+[ext_resource type="Script" path="res://src/ui/shop/shop_screen.gd" id="shop"]
+[ext_resource type="Script" path="res://src/ui/stash/stash_screen.gd" id="stash"]
+[ext_resource type="Script" path="res://src/ui/world_map/dungeon_map_screen.gd" id="dungeon_map"]
+[ext_resource type="Resource" path="res://data/shops/burrows_trader.tres" id="shop_data"]
 [ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="sheet"]
-[ext_resource type="PackedScene" path="res://src/entities/enemies/cave_spider.tscn" id="spider"]
-[ext_resource type="PackedScene" path="res://src/entities/enemies/cave_bat.tscn" id="bat"]
-[ext_resource type="PackedScene" path="res://src/entities/enemies/wisp.tscn" id="wisp"]
-[ext_resource type="PackedScene" path="res://src/entities/enemies/hollow_shade.tscn" id="shade"]
-[ext_resource type="PackedScene" path="res://src/entities/enemies/boss/hollow_warden.tscn" id="warden"]
+[ext_resource type="PackedScene" path="res://src/entities/enemies/cave_spider.tscn" id="enemy_spider"]
+[ext_resource type="PackedScene" path="res://src/entities/enemies/cave_bat.tscn" id="enemy_bat"]
+[ext_resource type="PackedScene" path="res://src/entities/enemies/wisp.tscn" id="enemy_wisp"]
+[ext_resource type="PackedScene" path="res://src/entities/enemies/gnawer.tscn" id="enemy_gnawer"]
+[ext_resource type="PackedScene" path="res://src/entities/enemies/nest/silk_clutch.tscn" id="enemy_silk_clutch"]
+[ext_resource type="PackedScene" path="res://src/entities/enemies/nest/gnawer_mound.tscn" id="enemy_gnawer_mound"]
+[ext_resource type="PackedScene" path="res://src/entities/enemies/boss/rootknot.tscn" id="enemy_rootknot"]
+[ext_resource type="PackedScene" path="res://src/entities/enemies/boss/gnawjaw.tscn" id="enemy_gnawjaw"]
+[ext_resource type="PackedScene" path="res://src/entities/enemies/boss/overburden.tscn" id="enemy_overburden"]
+
+[sub_resource type="AtlasTexture" id="tex_StashChest"]
+atlas = ExtResource("sheet")
+region = Rect2(80, 112, 16, 16)
 
 [sub_resource type="AtlasTexture" id="tex_WaystoneEntrance"]
 atlas = ExtResource("sheet")
@@ -33,119 +52,1112 @@ script = ExtResource("dungeon")
 title = "The Burrows"
 enter_flag = &"reached_burrows"
 exit_spawn = &"FromBurrows"
+dungeon_id = &"burrows"
+level_range = Vector2i(2, 4)
+region_names = PackedStringArray("The Mouth", "Propside", "The Old Nest", "The Root Galleries", "The Ore Cut", "The Long Drift", "The Winch", "The Taproot", "The Gnawed Hall", "The Spoil Pit")
+region_centers = PackedVector2Array(808, 1224, 808, 872, 296, 968, 312, 536, 1304, 968, 1304, 552, 808, 520, 296, 200, 1304, 200, 808, 200)
+region_reach = PackedFloat32Array(7.5, 11.5, 11.0, 10.5, 11.5, 10.0, 8.5, 8.2, 8.5, 10.0)
+lieutenants = Array[StringName]([&"rootknot", &"gnawjaw"])
+final_boss = &"overburden"
+shop = ExtResource("shop_data")
+map_picture = "res://assets/sprites/burrows_map.png"
 
 [node name="World" type="Node2D" parent="."]
 y_sort_enabled = true
 
 [node name="Map" parent="World" instance=ExtResource("map")]
 
+
 [node name="Player" parent="World" instance=ExtResource("player")]
-position = Vector2(144, 144)
+position = Vector2(808, 1256)
 
-[node name="Entrance" type="Node2D" parent="World"]
+[node name="MineTimber1" type="Node2D" parent="World"]
+position = Vector2(824, 1021)
+script = ExtResource("prop")
+region = Rect2(64, 1216, 32, 32)
+solid = Vector2(26, 6)
+frames = 1
+glow_radius = 60
+glow_tint = Color(1.0, 0.75, 0.44999998807907, 1)
+glow_height = 14.0
+
+[node name="MineTimber2" type="Node2D" parent="World"]
+position = Vector2(792, 749)
+script = ExtResource("prop")
+region = Rect2(64, 1216, 32, 32)
+solid = Vector2(26, 6)
+frames = 1
+glow_radius = 60
+glow_tint = Color(1.0, 0.75, 0.44999998807907, 1)
+glow_height = 14.0
+
+[node name="VillageTent3" type="Node2D" parent="World"]
+position = Vector2(648, 845)
+script = ExtResource("prop")
+region = Rect2(128, 960, 32, 32)
+solid = Vector2(28, 9)
+
+[node name="VillageTent4" type="Node2D" parent="World"]
+position = Vector2(648, 941)
+script = ExtResource("prop")
+region = Rect2(128, 960, 32, 32)
+solid = Vector2(28, 9)
+
+[node name="VillageTent5" type="Node2D" parent="World"]
+position = Vector2(984, 877)
+script = ExtResource("prop")
+region = Rect2(128, 960, 32, 32)
+solid = Vector2(28, 9)
+
+[node name="MarketStall6" type="Node2D" parent="World"]
+position = Vector2(920, 813)
+script = ExtResource("prop")
+region = Rect2(160, 960, 32, 32)
+solid = Vector2(28, 9)
+
+[node name="MineCrates7" type="Node2D" parent="World"]
+position = Vector2(712, 797)
+script = ExtResource("prop")
+region = Rect2(128, 1216, 32, 32)
+solid = Vector2(26, 9)
+
+[node name="MineCrates8" type="Node2D" parent="World"]
+position = Vector2(952, 957)
+script = ExtResource("prop")
+region = Rect2(128, 1216, 32, 32)
+solid = Vector2(26, 9)
+
+[node name="MineCart9" type="Node2D" parent="World"]
+position = Vector2(904, 989)
+script = ExtResource("prop")
+region = Rect2(0, 1216, 32, 32)
+solid = Vector2(26, 9)
+
+[node name="PitLamp10" type="Node2D" parent="World"]
+position = Vector2(760, 973)
+script = ExtResource("prop")
+region = Rect2(192, 1216, 16, 32)
+solid = Vector2(6, 5)
+frames = 1
+glow_radius = 72
+glow_tint = Color(1.0, 0.75, 0.44999998807907, 1)
+glow_height = 14.0
+
+[node name="PitLamp11" type="Node2D" parent="World"]
+position = Vector2(856, 797)
+script = ExtResource("prop")
+region = Rect2(192, 1216, 16, 32)
+solid = Vector2(6, 5)
+frames = 1
+glow_radius = 72
+glow_tint = Color(1.0, 0.75, 0.44999998807907, 1)
+glow_height = 14.0
+
+[node name="PitLamp12" type="Node2D" parent="World"]
+position = Vector2(728, 845)
+script = ExtResource("prop")
+region = Rect2(192, 1216, 16, 32)
+solid = Vector2(6, 5)
+frames = 1
+glow_radius = 72
+glow_tint = Color(1.0, 0.75, 0.44999998807907, 1)
+glow_height = 14.0
+
+[node name="PitLamp13" type="Node2D" parent="World"]
+position = Vector2(888, 893)
+script = ExtResource("prop")
+region = Rect2(192, 1216, 16, 32)
+solid = Vector2(6, 5)
+frames = 1
+glow_radius = 72
+glow_tint = Color(1.0, 0.75, 0.44999998807907, 1)
+glow_height = 14.0
+
+[node name="PitLamp14" type="Node2D" parent="World"]
+position = Vector2(600, 893)
+script = ExtResource("prop")
+region = Rect2(192, 1216, 16, 32)
+solid = Vector2(6, 5)
+frames = 1
+glow_radius = 72
+glow_tint = Color(1.0, 0.75, 0.44999998807907, 1)
+glow_height = 14.0
+
+[node name="PitLamp15" type="Node2D" parent="World"]
+position = Vector2(1016, 941)
+script = ExtResource("prop")
+region = Rect2(192, 1216, 16, 32)
+solid = Vector2(6, 5)
+frames = 1
+glow_radius = 72
+glow_tint = Color(1.0, 0.75, 0.44999998807907, 1)
+glow_height = 14.0
+
+[node name="PitLamp16" type="Node2D" parent="World"]
+position = Vector2(712, 973)
+script = ExtResource("prop")
+region = Rect2(192, 1216, 16, 32)
+solid = Vector2(6, 5)
+frames = 1
+glow_radius = 72
+glow_tint = Color(1.0, 0.75, 0.44999998807907, 1)
+glow_height = 14.0
+
+[node name="MournerStatue17" type="Node2D" parent="World"]
+position = Vector2(920, 1229)
+script = ExtResource("prop")
+region = Rect2(240, 960, 16, 32)
+solid = Vector2(12, 7)
+
+[node name="PitLamp18" type="Node2D" parent="World"]
+position = Vector2(776, 1165)
+script = ExtResource("prop")
+region = Rect2(192, 1216, 16, 32)
+solid = Vector2(6, 5)
+frames = 1
+glow_radius = 72
+glow_tint = Color(1.0, 0.75, 0.44999998807907, 1)
+glow_height = 14.0
+
+[node name="MineCrates19" type="Node2D" parent="World"]
+position = Vector2(696, 1261)
+script = ExtResource("prop")
+region = Rect2(128, 1216, 32, 32)
+solid = Vector2(26, 9)
+
+[node name="MineCart20" type="Node2D" parent="World"]
+position = Vector2(1160, 1005)
+script = ExtResource("prop")
+region = Rect2(0, 1216, 32, 32)
+solid = Vector2(26, 9)
+
+[node name="MineTimber21" type="Node2D" parent="World"]
+position = Vector2(1336, 813)
+script = ExtResource("prop")
+region = Rect2(64, 1216, 32, 32)
+solid = Vector2(26, 6)
+frames = 1
+glow_radius = 60
+glow_tint = Color(1.0, 0.75, 0.44999998807907, 1)
+glow_height = 14.0
+
+[node name="PitLamp22" type="Node2D" parent="World"]
+position = Vector2(1272, 941)
+script = ExtResource("prop")
+region = Rect2(192, 1216, 16, 32)
+solid = Vector2(6, 5)
+frames = 1
+glow_radius = 72
+glow_tint = Color(1.0, 0.75, 0.44999998807907, 1)
+glow_height = 14.0
+
+[node name="OreLode23" type="Node2D" parent="World"]
+position = Vector2(1448, 989)
+script = ExtResource("prop")
+region = Rect2(32, 1216, 32, 32)
+solid = Vector2(26, 9)
+frames = 1
+glow_radius = 40
+glow_tint = Color(1.0, 0.85000002384186, 0.40000000596046, 1)
+glow_height = 12.0
+
+[node name="OreLode24" type="Node2D" parent="World"]
+position = Vector2(1320, 1085)
+script = ExtResource("prop")
+region = Rect2(32, 1216, 32, 32)
+solid = Vector2(26, 9)
+frames = 1
+glow_radius = 40
+glow_tint = Color(1.0, 0.85000002384186, 0.40000000596046, 1)
+glow_height = 12.0
+
+[node name="MineCart25" type="Node2D" parent="World"]
+position = Vector2(1288, 621)
+script = ExtResource("prop")
+region = Rect2(0, 1216, 32, 32)
+solid = Vector2(26, 9)
+
+[node name="MineTimber26" type="Node2D" parent="World"]
+position = Vector2(696, 477)
+script = ExtResource("prop")
+region = Rect2(64, 1216, 32, 32)
+solid = Vector2(26, 6)
+frames = 1
+glow_radius = 60
+glow_tint = Color(1.0, 0.75, 0.44999998807907, 1)
+glow_height = 14.0
+
+[node name="MineCrates27" type="Node2D" parent="World"]
+position = Vector2(936, 493)
+script = ExtResource("prop")
+region = Rect2(128, 1216, 32, 32)
+solid = Vector2(26, 9)
+
+[node name="PitLamp28" type="Node2D" parent="World"]
+position = Vector2(856, 605)
+script = ExtResource("prop")
+region = Rect2(192, 1216, 16, 32)
+solid = Vector2(6, 5)
+frames = 1
+glow_radius = 72
+glow_tint = Color(1.0, 0.75, 0.44999998807907, 1)
+glow_height = 14.0
+
+[node name="GreatRoot29" type="Node2D" parent="World"]
+position = Vector2(168, 157)
+script = ExtResource("prop")
+region = Rect2(96, 1216, 32, 32)
+solid = Vector2(26, 8)
+
+[node name="GreatRoot30" type="Node2D" parent="World"]
+position = Vector2(408, 157)
+script = ExtResource("prop")
+region = Rect2(96, 1216, 32, 32)
+solid = Vector2(26, 8)
+
+[node name="GreatRoot31" type="Node2D" parent="World"]
+position = Vector2(168, 285)
+script = ExtResource("prop")
+region = Rect2(96, 1216, 32, 32)
+solid = Vector2(26, 8)
+
+[node name="PaleBloom32" type="Node2D" parent="World"]
+position = Vector2(392, 285)
+script = ExtResource("prop")
+region = Rect2(208, 1216, 16, 32)
+frames = 1
+glow_radius = 40
+glow_tint = Color(0.75, 0.55000001192093, 1.0, 1)
+glow_height = 22.0
+
+[node name="PaleBloom33" type="Node2D" parent="World"]
+position = Vector2(216, 141)
+script = ExtResource("prop")
+region = Rect2(208, 1216, 16, 32)
+frames = 1
+glow_radius = 40
+glow_tint = Color(0.75, 0.55000001192093, 1.0, 1)
+glow_height = 22.0
+
+[node name="OreLode34" type="Node2D" parent="World"]
+position = Vector2(1176, 157)
+script = ExtResource("prop")
+region = Rect2(32, 1216, 32, 32)
+solid = Vector2(26, 9)
+frames = 1
+glow_radius = 40
+glow_tint = Color(1.0, 0.85000002384186, 0.40000000596046, 1)
+glow_height = 12.0
+
+[node name="SpoilHeap35" type="Node2D" parent="World"]
+position = Vector2(1432, 157)
+script = ExtResource("prop")
+region = Rect2(160, 1216, 32, 32)
+solid = Vector2(26, 9)
+
+[node name="MineCart36" type="Node2D" parent="World"]
+position = Vector2(1192, 285)
+script = ExtResource("prop")
+region = Rect2(0, 1216, 32, 32)
+solid = Vector2(26, 9)
+
+[node name="SpoilHeap37" type="Node2D" parent="World"]
+position = Vector2(648, 237)
+script = ExtResource("prop")
+region = Rect2(160, 1216, 32, 32)
+solid = Vector2(26, 9)
+
+[node name="SpoilHeap38" type="Node2D" parent="World"]
+position = Vector2(968, 237)
+script = ExtResource("prop")
+region = Rect2(160, 1216, 32, 32)
+solid = Vector2(26, 9)
+
+[node name="MineCart39" type="Node2D" parent="World"]
+position = Vector2(664, 301)
+script = ExtResource("prop")
+region = Rect2(0, 1216, 32, 32)
+solid = Vector2(26, 9)
+
+[node name="OreLode40" type="Node2D" parent="World"]
+position = Vector2(952, 301)
+script = ExtResource("prop")
+region = Rect2(32, 1216, 32, 32)
+solid = Vector2(26, 9)
+frames = 1
+glow_radius = 40
+glow_tint = Color(1.0, 0.85000002384186, 0.40000000596046, 1)
+glow_height = 12.0
+
+[node name="Cocoon41" type="Node2D" parent="World"]
+position = Vector2(360, 1037)
+script = ExtResource("prop")
+region = Rect2(224, 960, 16, 32)
+solid = Vector2(10, 6)
+
+[node name="Cocoon42" type="Node2D" parent="World"]
+position = Vector2(232, 1037)
+script = ExtResource("prop")
+region = Rect2(224, 960, 16, 32)
+solid = Vector2(10, 6)
+
+[node name="Cocoon43" type="Node2D" parent="World"]
+position = Vector2(440, 1037)
+script = ExtResource("prop")
+region = Rect2(224, 960, 16, 32)
+solid = Vector2(10, 6)
+
+[node name="Cocoon44" type="Node2D" parent="World"]
+position = Vector2(168, 989)
+script = ExtResource("prop")
+region = Rect2(224, 960, 16, 32)
+solid = Vector2(10, 6)
+
+[node name="Cocoon45" type="Node2D" parent="World"]
+position = Vector2(200, 1005)
+script = ExtResource("prop")
+region = Rect2(224, 960, 16, 32)
+solid = Vector2(10, 6)
+
+[node name="Cocoon46" type="Node2D" parent="World"]
+position = Vector2(344, 1021)
+script = ExtResource("prop")
+region = Rect2(224, 960, 16, 32)
+solid = Vector2(10, 6)
+
+[node name="Cocoon47" type="Node2D" parent="World"]
+position = Vector2(248, 941)
+script = ExtResource("prop")
+region = Rect2(224, 960, 16, 32)
+solid = Vector2(10, 6)
+
+[node name="FloorWeb48" type="Node2D" parent="World"]
+position = Vector2(392, 1016)
+script = ExtResource("prop")
+region = Rect2(160, 1024, 32, 32)
+flat = true
+
+[node name="FloorWeb49" type="Node2D" parent="World"]
+position = Vector2(200, 856)
+script = ExtResource("prop")
+region = Rect2(160, 1024, 32, 32)
+flat = true
+
+[node name="FloorWeb50" type="Node2D" parent="World"]
+position = Vector2(200, 1032)
+script = ExtResource("prop")
+region = Rect2(160, 1024, 32, 32)
+flat = true
+
+[node name="FloorWeb51" type="Node2D" parent="World"]
+position = Vector2(216, 1096)
+script = ExtResource("prop")
+region = Rect2(160, 1024, 32, 32)
+flat = true
+
+[node name="FloorWeb52" type="Node2D" parent="World"]
+position = Vector2(152, 1032)
+script = ExtResource("prop")
+region = Rect2(160, 1024, 32, 32)
+flat = true
+
+[node name="FloorWeb53" type="Node2D" parent="World"]
+position = Vector2(440, 1064)
+script = ExtResource("prop")
+region = Rect2(160, 1024, 32, 32)
+flat = true
+
+[node name="FloorWeb54" type="Node2D" parent="World"]
+position = Vector2(248, 984)
+script = ExtResource("prop")
+region = Rect2(160, 1024, 32, 32)
+flat = true
+
+[node name="Rubble55" type="Node2D" parent="World"]
+position = Vector2(424, 1021)
+script = ExtResource("prop")
+region = Rect2(80, 992, 16, 16)
+solid = Vector2(12, 6)
+
+[node name="Rubble56" type="Node2D" parent="World"]
+position = Vector2(280, 1117)
+script = ExtResource("prop")
+region = Rect2(80, 992, 16, 16)
+solid = Vector2(12, 6)
+
+[node name="Rubble57" type="Node2D" parent="World"]
+position = Vector2(216, 1069)
+script = ExtResource("prop")
+region = Rect2(80, 992, 16, 16)
+solid = Vector2(12, 6)
+
+[node name="Rubble58" type="Node2D" parent="World"]
+position = Vector2(152, 957)
+script = ExtResource("prop")
+region = Rect2(80, 992, 16, 16)
+solid = Vector2(12, 6)
+
+[node name="MineTimber59" type="Node2D" parent="World"]
+position = Vector2(328, 845)
+script = ExtResource("prop")
+region = Rect2(64, 1216, 32, 32)
+solid = Vector2(26, 6)
+frames = 1
+glow_radius = 60
+glow_tint = Color(1.0, 0.75, 0.44999998807907, 1)
+glow_height = 14.0
+
+[node name="GreatRoot60" type="Node2D" parent="World"]
+position = Vector2(344, 477)
+script = ExtResource("prop")
+region = Rect2(96, 1216, 32, 32)
+solid = Vector2(26, 8)
+
+[node name="GreatRoot61" type="Node2D" parent="World"]
+position = Vector2(200, 461)
+script = ExtResource("prop")
+region = Rect2(96, 1216, 32, 32)
+solid = Vector2(26, 8)
+
+[node name="GreatRoot62" type="Node2D" parent="World"]
+position = Vector2(152, 541)
+script = ExtResource("prop")
+region = Rect2(96, 1216, 32, 32)
+solid = Vector2(26, 8)
+
+[node name="GreatRoot63" type="Node2D" parent="World"]
+position = Vector2(472, 621)
+script = ExtResource("prop")
+region = Rect2(96, 1216, 32, 32)
+solid = Vector2(26, 8)
+
+[node name="GreatRoot64" type="Node2D" parent="World"]
+position = Vector2(344, 445)
+script = ExtResource("prop")
+region = Rect2(96, 1216, 32, 32)
+solid = Vector2(26, 8)
+
+[node name="PaleBloom65" type="Node2D" parent="World"]
+position = Vector2(344, 509)
+script = ExtResource("prop")
+region = Rect2(208, 1216, 16, 32)
+frames = 1
+glow_radius = 40
+glow_tint = Color(0.75, 0.55000001192093, 1.0, 1)
+glow_height = 22.0
+
+[node name="PaleBloom66" type="Node2D" parent="World"]
+position = Vector2(264, 445)
+script = ExtResource("prop")
+region = Rect2(208, 1216, 16, 32)
+frames = 1
+glow_radius = 40
+glow_tint = Color(0.75, 0.55000001192093, 1.0, 1)
+glow_height = 22.0
+
+[node name="PaleBloom67" type="Node2D" parent="World"]
+position = Vector2(248, 477)
+script = ExtResource("prop")
+region = Rect2(208, 1216, 16, 32)
+frames = 1
+glow_radius = 40
+glow_tint = Color(0.75, 0.55000001192093, 1.0, 1)
+glow_height = 22.0
+
+[node name="PaleBloom68" type="Node2D" parent="World"]
+position = Vector2(152, 573)
+script = ExtResource("prop")
+region = Rect2(208, 1216, 16, 32)
+frames = 1
+glow_radius = 40
+glow_tint = Color(0.75, 0.55000001192093, 1.0, 1)
+glow_height = 22.0
+
+[node name="PaleBloom69" type="Node2D" parent="World"]
+position = Vector2(376, 477)
+script = ExtResource("prop")
+region = Rect2(208, 1216, 16, 32)
+frames = 1
+glow_radius = 40
+glow_tint = Color(0.75, 0.55000001192093, 1.0, 1)
+glow_height = 22.0
+
+[node name="PaleBloom70" type="Node2D" parent="World"]
+position = Vector2(376, 509)
+script = ExtResource("prop")
+region = Rect2(208, 1216, 16, 32)
+frames = 1
+glow_radius = 40
+glow_tint = Color(0.75, 0.55000001192093, 1.0, 1)
+glow_height = 22.0
+
+[node name="PaleBloom71" type="Node2D" parent="World"]
+position = Vector2(168, 461)
+script = ExtResource("prop")
+region = Rect2(208, 1216, 16, 32)
+frames = 1
+glow_radius = 40
+glow_tint = Color(0.75, 0.55000001192093, 1.0, 1)
+glow_height = 22.0
+
+[node name="PaleBloom72" type="Node2D" parent="World"]
+position = Vector2(168, 573)
+script = ExtResource("prop")
+region = Rect2(208, 1216, 16, 32)
+frames = 1
+glow_radius = 40
+glow_tint = Color(0.75, 0.55000001192093, 1.0, 1)
+glow_height = 22.0
+
+[node name="GlowcapSmall73" type="Node2D" parent="World"]
+position = Vector2(184, 429)
+script = ExtResource("prop")
+region = Rect2(32, 992, 16, 16)
+frames = 1
+glow_radius = 30
+glow_tint = Color(0.40000000596046, 1.0, 0.87999999523163, 1)
+glow_height = 8.0
+
+[node name="GlowcapSmall74" type="Node2D" parent="World"]
+position = Vector2(504, 605)
+script = ExtResource("prop")
+region = Rect2(32, 992, 16, 16)
+frames = 1
+glow_radius = 30
+glow_tint = Color(0.40000000596046, 1.0, 0.87999999523163, 1)
+glow_height = 8.0
+
+[node name="GlowcapSmall75" type="Node2D" parent="World"]
+position = Vector2(232, 573)
+script = ExtResource("prop")
+region = Rect2(32, 992, 16, 16)
+frames = 1
+glow_radius = 30
+glow_tint = Color(0.40000000596046, 1.0, 0.87999999523163, 1)
+glow_height = 8.0
+
+[node name="GlowcapSmall76" type="Node2D" parent="World"]
+position = Vector2(328, 637)
+script = ExtResource("prop")
+region = Rect2(32, 992, 16, 16)
+frames = 1
+glow_radius = 30
+glow_tint = Color(0.40000000596046, 1.0, 0.87999999523163, 1)
+glow_height = 8.0
+
+[node name="GlowcapSmall77" type="Node2D" parent="World"]
+position = Vector2(488, 525)
+script = ExtResource("prop")
+region = Rect2(32, 992, 16, 16)
+frames = 1
+glow_radius = 30
+glow_tint = Color(0.40000000596046, 1.0, 0.87999999523163, 1)
+glow_height = 8.0
+
+[node name="GlowcapSmall78" type="Node2D" parent="World"]
+position = Vector2(200, 573)
+script = ExtResource("prop")
+region = Rect2(32, 992, 16, 16)
+frames = 1
+glow_radius = 30
+glow_tint = Color(0.40000000596046, 1.0, 0.87999999523163, 1)
+glow_height = 8.0
+
+[node name="Rubble79" type="Node2D" parent="World"]
+position = Vector2(440, 605)
+script = ExtResource("prop")
+region = Rect2(80, 992, 16, 16)
+solid = Vector2(12, 6)
+
+[node name="Rubble80" type="Node2D" parent="World"]
+position = Vector2(136, 573)
+script = ExtResource("prop")
+region = Rect2(80, 992, 16, 16)
+solid = Vector2(12, 6)
+
+[node name="Rubble81" type="Node2D" parent="World"]
+position = Vector2(328, 605)
+script = ExtResource("prop")
+region = Rect2(80, 992, 16, 16)
+solid = Vector2(12, 6)
+
+[node name="OreLode82" type="Node2D" parent="World"]
+position = Vector2(1240, 861)
+script = ExtResource("prop")
+region = Rect2(32, 1216, 32, 32)
+solid = Vector2(26, 9)
+frames = 1
+glow_radius = 40
+glow_tint = Color(1.0, 0.85000002384186, 0.40000000596046, 1)
+glow_height = 12.0
+
+[node name="OreLode83" type="Node2D" parent="World"]
+position = Vector2(1288, 829)
+script = ExtResource("prop")
+region = Rect2(32, 1216, 32, 32)
+solid = Vector2(26, 9)
+frames = 1
+glow_radius = 40
+glow_tint = Color(1.0, 0.85000002384186, 0.40000000596046, 1)
+glow_height = 12.0
+
+[node name="OreLode84" type="Node2D" parent="World"]
+position = Vector2(1368, 1069)
+script = ExtResource("prop")
+region = Rect2(32, 1216, 32, 32)
+solid = Vector2(26, 9)
+frames = 1
+glow_radius = 40
+glow_tint = Color(1.0, 0.85000002384186, 0.40000000596046, 1)
+glow_height = 12.0
+
+[node name="SpoilHeap85" type="Node2D" parent="World"]
+position = Vector2(1224, 909)
+script = ExtResource("prop")
+region = Rect2(160, 1216, 32, 32)
+solid = Vector2(26, 9)
+
+[node name="SpoilHeap86" type="Node2D" parent="World"]
+position = Vector2(1352, 989)
+script = ExtResource("prop")
+region = Rect2(160, 1216, 32, 32)
+solid = Vector2(26, 9)
+
+[node name="SpoilHeap87" type="Node2D" parent="World"]
+position = Vector2(1160, 1069)
+script = ExtResource("prop")
+region = Rect2(160, 1216, 32, 32)
+solid = Vector2(26, 9)
+
+[node name="MineCrates88" type="Node2D" parent="World"]
+position = Vector2(1336, 1037)
+script = ExtResource("prop")
+region = Rect2(128, 1216, 32, 32)
+solid = Vector2(26, 9)
+
+[node name="MineCrates89" type="Node2D" parent="World"]
+position = Vector2(1272, 909)
+script = ExtResource("prop")
+region = Rect2(128, 1216, 32, 32)
+solid = Vector2(26, 9)
+
+[node name="Rubble90" type="Node2D" parent="World"]
+position = Vector2(1432, 1037)
+script = ExtResource("prop")
+region = Rect2(80, 992, 16, 16)
+solid = Vector2(12, 6)
+
+[node name="Rubble91" type="Node2D" parent="World"]
+position = Vector2(1304, 1021)
+script = ExtResource("prop")
+region = Rect2(80, 992, 16, 16)
+solid = Vector2(12, 6)
+
+[node name="Rubble92" type="Node2D" parent="World"]
+position = Vector2(1448, 941)
+script = ExtResource("prop")
+region = Rect2(80, 992, 16, 16)
+solid = Vector2(12, 6)
+
+[node name="Rubble93" type="Node2D" parent="World"]
+position = Vector2(1416, 1021)
+script = ExtResource("prop")
+region = Rect2(80, 992, 16, 16)
+solid = Vector2(12, 6)
+
+[node name="Rubble94" type="Node2D" parent="World"]
+position = Vector2(1192, 861)
+script = ExtResource("prop")
+region = Rect2(80, 992, 16, 16)
+solid = Vector2(12, 6)
+
+[node name="OreLode95" type="Node2D" parent="World"]
+position = Vector2(1224, 493)
+script = ExtResource("prop")
+region = Rect2(32, 1216, 32, 32)
+solid = Vector2(26, 9)
+frames = 1
+glow_radius = 40
+glow_tint = Color(1.0, 0.85000002384186, 0.40000000596046, 1)
+glow_height = 12.0
+
+[node name="OreLode96" type="Node2D" parent="World"]
+position = Vector2(1256, 525)
+script = ExtResource("prop")
+region = Rect2(32, 1216, 32, 32)
+solid = Vector2(26, 9)
+frames = 1
+glow_radius = 40
+glow_tint = Color(1.0, 0.85000002384186, 0.40000000596046, 1)
+glow_height = 12.0
+
+[node name="OreLode97" type="Node2D" parent="World"]
+position = Vector2(1208, 525)
+script = ExtResource("prop")
+region = Rect2(32, 1216, 32, 32)
+solid = Vector2(26, 9)
+frames = 1
+glow_radius = 40
+glow_tint = Color(1.0, 0.85000002384186, 0.40000000596046, 1)
+glow_height = 12.0
+
+[node name="SpoilHeap98" type="Node2D" parent="World"]
+position = Vector2(1496, 557)
+script = ExtResource("prop")
+region = Rect2(160, 1216, 32, 32)
+solid = Vector2(26, 9)
+
+[node name="SpoilHeap99" type="Node2D" parent="World"]
+position = Vector2(1208, 653)
+script = ExtResource("prop")
+region = Rect2(160, 1216, 32, 32)
+solid = Vector2(26, 9)
+
+[node name="PitLamp100" type="Node2D" parent="World"]
+position = Vector2(1448, 525)
+script = ExtResource("prop")
+region = Rect2(192, 1216, 16, 32)
+solid = Vector2(6, 5)
+frames = 1
+glow_radius = 72
+glow_tint = Color(1.0, 0.75, 0.44999998807907, 1)
+glow_height = 14.0
+
+[node name="PitLamp101" type="Node2D" parent="World"]
+position = Vector2(1464, 557)
+script = ExtResource("prop")
+region = Rect2(192, 1216, 16, 32)
+solid = Vector2(6, 5)
+frames = 1
+glow_radius = 72
+glow_tint = Color(1.0, 0.75, 0.44999998807907, 1)
+glow_height = 14.0
+
+[node name="Rubble102" type="Node2D" parent="World"]
+position = Vector2(1352, 461)
+script = ExtResource("prop")
+region = Rect2(80, 992, 16, 16)
+solid = Vector2(12, 6)
+
+[node name="Rubble103" type="Node2D" parent="World"]
+position = Vector2(1352, 525)
+script = ExtResource("prop")
+region = Rect2(80, 992, 16, 16)
+solid = Vector2(12, 6)
+
+[node name="Rubble104" type="Node2D" parent="World"]
+position = Vector2(1480, 509)
+script = ExtResource("prop")
+region = Rect2(80, 992, 16, 16)
+solid = Vector2(12, 6)
+
+[node name="Rubble105" type="Node2D" parent="World"]
+position = Vector2(1240, 653)
+script = ExtResource("prop")
+region = Rect2(80, 992, 16, 16)
+solid = Vector2(12, 6)
+
+[node name="Rubble106" type="Node2D" parent="World"]
+position = Vector2(920, 589)
+script = ExtResource("prop")
+region = Rect2(80, 992, 16, 16)
+solid = Vector2(12, 6)
+
+[node name="Rubble107" type="Node2D" parent="World"]
+position = Vector2(888, 461)
+script = ExtResource("prop")
+region = Rect2(80, 992, 16, 16)
+solid = Vector2(12, 6)
+
+[node name="Rubble108" type="Node2D" parent="World"]
+position = Vector2(712, 589)
+script = ExtResource("prop")
+region = Rect2(80, 992, 16, 16)
+solid = Vector2(12, 6)
+
+[node name="Rubble109" type="Node2D" parent="World"]
+position = Vector2(728, 493)
+script = ExtResource("prop")
+region = Rect2(80, 992, 16, 16)
+solid = Vector2(12, 6)
+
+[node name="SpoilHeap110" type="Node2D" parent="World"]
+position = Vector2(888, 493)
+script = ExtResource("prop")
+region = Rect2(160, 1216, 32, 32)
+solid = Vector2(26, 9)
+
+[node name="Rubble111" type="Node2D" parent="World"]
+position = Vector2(840, 1261)
+script = ExtResource("prop")
+region = Rect2(80, 992, 16, 16)
+solid = Vector2(12, 6)
+
+[node name="Rubble112" type="Node2D" parent="World"]
+position = Vector2(840, 1197)
+script = ExtResource("prop")
+region = Rect2(80, 992, 16, 16)
+solid = Vector2(12, 6)
+
+[node name="Rubble113" type="Node2D" parent="World"]
+position = Vector2(792, 1261)
+script = ExtResource("prop")
+region = Rect2(80, 992, 16, 16)
+solid = Vector2(12, 6)
+
+[node name="GlowcapSmall114" type="Node2D" parent="World"]
+position = Vector2(728, 1277)
+script = ExtResource("prop")
+region = Rect2(32, 992, 16, 16)
+frames = 1
+glow_radius = 30
+glow_tint = Color(0.40000000596046, 1.0, 0.87999999523163, 1)
+glow_height = 8.0
+
+[node name="GlowcapSmall115" type="Node2D" parent="World"]
+position = Vector2(664, 1277)
+script = ExtResource("prop")
+region = Rect2(32, 992, 16, 16)
+frames = 1
+glow_radius = 30
+glow_tint = Color(0.40000000596046, 1.0, 0.87999999523163, 1)
+glow_height = 8.0
+
+[node name="Foreman" parent="World" instance=ExtResource("npc")]
+position = Vector2(776, 824)
+display_name = "Foreman Dagna"
+sheet_row = 17
+lines = PackedStringArray("Props on the left, props on the right, and pray for the middle.", "Nobody digs until I say so. I haven't said so.")
+
+[node name="Trader" parent="World" instance=ExtResource("npc")]
+position = Vector2(920, 856)
+display_name = "Bram the Cook"
+sheet_row = 18
+
+[node name="Miner" parent="World" instance=ExtResource("npc")]
+position = Vector2(680, 856)
+display_name = "Ives"
+sheet_row = 19
+lines = PackedStringArray("Hear the scratching? When the ground heaps up, break the heap. More come out of it.", "The big one can't see. It runs at noise. Stand still, step aside, hit it in the back.", "Either beast dead frees the winch. You choose which.")
+
+[node name="StashChest" parent="World" instance=ExtResource("npc")]
+position = Vector2(952, 904)
+display_name = "Stash"
+prompt = "Open"
+bob = false
+texture = SubResource("tex_StashChest")
+
+[node name="RunStone" parent="World" instance=ExtResource("npc")]
+position = Vector2(920, 1240)
+display_name = "Forgetting stone"
+prompt = "Touch"
+bob = false
+
+[node name="Camp1" type="Node2D" parent="World"]
+position = Vector2(392, 904)
+script = ExtResource("camp")
+members = Array[PackedScene]([ExtResource("enemy_spider"), ExtResource("enemy_spider"), ExtResource("enemy_spider")])
+level = 2
+once = true
+spread = 24.0
+
+[node name="Camp2" type="Node2D" parent="World"]
+position = Vector2(200, 920)
+script = ExtResource("camp")
+members = Array[PackedScene]([ExtResource("enemy_silk_clutch"), ExtResource("enemy_spider"), ExtResource("enemy_spider")])
+level = 2
+once = true
+spread = 24.0
+
+[node name="Camp3" type="Node2D" parent="World"]
+position = Vector2(280, 1064)
+script = ExtResource("camp")
+members = Array[PackedScene]([ExtResource("enemy_silk_clutch"), ExtResource("enemy_spider")])
+level = 2
+once = true
+spread = 24.0
+
+[node name="Camp4" type="Node2D" parent="World"]
+position = Vector2(392, 584)
+script = ExtResource("camp")
+members = Array[PackedScene]([ExtResource("enemy_spider"), ExtResource("enemy_bat"), ExtResource("enemy_bat")])
+level = 2
+once = true
+spread = 24.0
+
+[node name="Camp5" type="Node2D" parent="World"]
+position = Vector2(216, 520)
+script = ExtResource("camp")
+members = Array[PackedScene]([ExtResource("enemy_wisp"), ExtResource("enemy_bat")])
+level = 3
+once = true
+spread = 24.0
+
+[node name="Camp6" type="Node2D" parent="World"]
+position = Vector2(1224, 1032)
+script = ExtResource("camp")
+members = Array[PackedScene]([ExtResource("enemy_gnawer_mound"), ExtResource("enemy_gnawer")])
+level = 2
+once = true
+spread = 24.0
+
+[node name="Camp7" type="Node2D" parent="World"]
+position = Vector2(1400, 920)
+script = ExtResource("camp")
+members = Array[PackedScene]([ExtResource("enemy_gnawer_mound"), ExtResource("enemy_gnawer"), ExtResource("enemy_gnawer")])
+level = 2
+once = true
+spread = 24.0
+
+[node name="Camp8" type="Node2D" parent="World"]
+position = Vector2(1208, 584)
+script = ExtResource("camp")
+members = Array[PackedScene]([ExtResource("enemy_gnawer"), ExtResource("enemy_gnawer"), ExtResource("enemy_gnawer")])
+level = 3
+once = true
+spread = 24.0
+
+[node name="Camp9" type="Node2D" parent="World"]
+position = Vector2(1400, 520)
+script = ExtResource("camp")
+members = Array[PackedScene]([ExtResource("enemy_gnawer_mound"), ExtResource("enemy_bat"), ExtResource("enemy_bat")])
+level = 3
+once = true
+spread = 24.0
+
+[node name="Camp10" type="Node2D" parent="World"]
+position = Vector2(712, 536)
+script = ExtResource("camp")
+members = Array[PackedScene]([ExtResource("enemy_gnawer"), ExtResource("enemy_spider"), ExtResource("enemy_spider")])
+level = 3
+once = true
+spread = 24.0
+
+[node name="Camp11" type="Node2D" parent="World"]
+position = Vector2(536, 1208)
+script = ExtResource("camp")
+members = Array[PackedScene]([ExtResource("enemy_bat"), ExtResource("enemy_bat")])
+level = 2
+once = true
+spread = 24.0
+route = PackedVector2Array(536, 1208, 408, 1112)
+
+[node name="Camp12" type="Node2D" parent="World"]
+position = Vector2(1080, 1224)
+script = ExtResource("camp")
+members = Array[PackedScene]([ExtResource("enemy_gnawer"), ExtResource("enemy_gnawer")])
+level = 2
+once = true
+spread = 24.0
+route = PackedVector2Array(1080, 1224, 1224, 1112)
+
+[node name="Camp13" type="Node2D" parent="World"]
+position = Vector2(1064, 552)
+script = ExtResource("camp")
+members = Array[PackedScene]([ExtResource("enemy_bat"), ExtResource("enemy_bat")])
+level = 3
+once = true
+spread = 24.0
+route = PackedVector2Array(1128, 552, 936, 536)
+
+[node name="TaprootHall" type="Node2D" parent="World"]
 y_sort_enabled = true
-script = ExtResource("room")
-room_rect = Rect2(32, 32, 224, 160)
+script = ExtResource("lair")
+room_rect = Rect2(128, 96, 320, 208)
 
-[node name="Enemies" type="Node2D" parent="World/Entrance"]
+[node name="Enemies" type="Node2D" parent="World/TaprootHall"]
 y_sort_enabled = true
 
-[node name="Barriers" type="Node2D" parent="World/Entrance"]
+[node name="Rootknot" parent="World/TaprootHall/Enemies" instance=ExtResource("enemy_rootknot")]
+position = Vector2(296, 184)
+level = 3
 
-[node name="Nest" type="Node2D" parent="World"]
+[node name="Barriers" type="Node2D" parent="World/TaprootHall"]
+
+
+[node name="Barrier1" parent="World/TaprootHall/Barriers" instance=ExtResource("barrier")]
+position = Vector2(272, 304)
+cells = Vector2i(4, 1)
+
+[node name="GnawedHall" type="Node2D" parent="World"]
 y_sort_enabled = true
-script = ExtResource("room")
-room_rect = Rect2(352, 32, 288, 192)
+script = ExtResource("lair")
+room_rect = Rect2(1136, 96, 336, 208)
 
-[node name="Enemies" type="Node2D" parent="World/Nest"]
-y_sort_enabled = true
-
-[node name="Spider1" parent="World/Nest/Enemies" instance=ExtResource("spider")]
-position = Vector2(492, 152)
-
-[node name="Spider2" parent="World/Nest/Enemies" instance=ExtResource("spider")]
-position = Vector2(583, 98)
-
-[node name="Spider3" parent="World/Nest/Enemies" instance=ExtResource("spider")]
-position = Vector2(564, 86)
-
-[node name="Barriers" type="Node2D" parent="World/Nest"]
-
-[node name="Barrier1" parent="World/Nest/Barriers" instance=ExtResource("barrier")]
-position = Vector2(496, 224)
-cells = Vector2i(3, 1)
-
-[node name="Barrier2" parent="World/Nest/Barriers" instance=ExtResource("barrier")]
-position = Vector2(336, 96)
-cells = Vector2i(1, 3)
-
-[node name="Gallery" type="Node2D" parent="World"]
-y_sort_enabled = true
-script = ExtResource("room")
-room_rect = Rect2(352, 320, 320, 208)
-
-[node name="Enemies" type="Node2D" parent="World/Gallery"]
+[node name="Enemies" type="Node2D" parent="World/GnawedHall"]
 y_sort_enabled = true
 
-[node name="Spider1" parent="World/Gallery/Enemies" instance=ExtResource("spider")]
-position = Vector2(512, 421)
+[node name="Gnawjaw" parent="World/GnawedHall/Enemies" instance=ExtResource("enemy_gnawjaw")]
+position = Vector2(1304, 184)
+level = 3
 
-[node name="Spider2" parent="World/Gallery/Enemies" instance=ExtResource("spider")]
-position = Vector2(477, 383)
+[node name="Barriers" type="Node2D" parent="World/GnawedHall"]
 
-[node name="Spider3" parent="World/Gallery/Enemies" instance=ExtResource("spider")]
-position = Vector2(454, 473)
 
-[node name="Bat1" parent="World/Gallery/Enemies" instance=ExtResource("bat")]
-position = Vector2(520, 385)
+[node name="Barrier1" parent="World/GnawedHall/Barriers" instance=ExtResource("barrier")]
+position = Vector2(1280, 304)
+cells = Vector2i(4, 1)
 
-[node name="Bat2" parent="World/Gallery/Enemies" instance=ExtResource("bat")]
-position = Vector2(576, 460)
-
-[node name="Barriers" type="Node2D" parent="World/Gallery"]
-
-[node name="Barrier1" parent="World/Gallery/Barriers" instance=ExtResource("barrier")]
-position = Vector2(496, 304)
-cells = Vector2i(3, 1)
-
-[node name="Barrier2" parent="World/Gallery/Barriers" instance=ExtResource("barrier")]
-position = Vector2(336, 400)
-cells = Vector2i(1, 3)
-
-[node name="DeepNest" type="Node2D" parent="World"]
+[node name="SpoilPit" type="Node2D" parent="World"]
 y_sort_enabled = true
-script = ExtResource("room")
-room_rect = Rect2(32, 288, 256, 224)
+script = ExtResource("lair")
+room_rect = Rect2(608, 80, 400, 240)
 
-[node name="Enemies" type="Node2D" parent="World/DeepNest"]
+[node name="Enemies" type="Node2D" parent="World/SpoilPit"]
 y_sort_enabled = true
 
-[node name="Spider1" parent="World/DeepNest/Enemies" instance=ExtResource("spider")]
-position = Vector2(105, 459)
+[node name="Overburden" parent="World/SpoilPit/Enemies" instance=ExtResource("enemy_overburden")]
+position = Vector2(808, 184)
+level = 4
 
-[node name="Spider2" parent="World/DeepNest/Enemies" instance=ExtResource("spider")]
-position = Vector2(189, 350)
+[node name="Barriers" type="Node2D" parent="World/SpoilPit"]
 
-[node name="Spider3" parent="World/DeepNest/Enemies" instance=ExtResource("spider")]
-position = Vector2(145, 353)
 
-[node name="Bat1" parent="World/DeepNest/Enemies" instance=ExtResource("bat")]
-position = Vector2(104, 428)
+[node name="Barrier1" parent="World/SpoilPit/Barriers" instance=ExtResource("barrier")]
+position = Vector2(784, 320)
+cells = Vector2i(4, 1)
 
-[node name="Bat2" parent="World/DeepNest/Enemies" instance=ExtResource("bat")]
-position = Vector2(124, 411)
+[node name="SealGate" type="Node2D" parent="World"]
+position = Vector2(784, 368)
+script = ExtResource("seal_gate")
+title = "The winch gate"
+seals = Array[StringName]([&"rootknot", &"gnawjaw"])
+needed = 1
+cells = Vector2i(4, 1)
+posts = PackedVector2Array(-24, 88, 88, 88)
 
-[node name="Wisp1" parent="World/DeepNest/Enemies" instance=ExtResource("wisp")]
-position = Vector2(112, 350)
+[node name="WaystoneBurrowsMouth" type="Node2D" parent="World"]
+position = Vector2(744, 1192)
+script = ExtResource("waystone")
+id = &"burrows_mouth"
+title = "Mouth Waystone"
+known_from_start = true
 
-[node name="Barriers" type="Node2D" parent="World/DeepNest"]
+[node name="WaystoneBurrowsPropside" type="Node2D" parent="World"]
+position = Vector2(856, 936)
+script = ExtResource("waystone")
+id = &"burrows_propside"
+title = "Propside Waystone"
 
-[node name="Barrier1" parent="World/DeepNest/Barriers" instance=ExtResource("barrier")]
-position = Vector2(288, 400)
-cells = Vector2i(1, 3)
+[node name="WaystoneBurrowsWinch" type="Node2D" parent="World"]
+position = Vector2(904, 536)
+script = ExtResource("waystone")
+id = &"burrows_winch"
+title = "Winch Waystone"
+
+[node name="PropsidePlace" type="Node2D" parent="World"]
+position = Vector2(808, 872)
+script = ExtResource("landmark")
+id = &"propside"
+title = "Propside"
+radius = 120.0
+
+[node name="Rest" type="Node2D" parent="World"]
+position = Vector2(744, 904)
+script = ExtResource("rest")
 
 [node name="WaystoneEntrance" parent="World" instance=ExtResource("gate")]
-position = Vector2(80, 64)
+position = Vector2(872, 1192)
 target_scene = "res://src/world/overworld/overworld.tscn"
 target_spawn = &"FromBurrows"
 prompt = "Return"
@@ -155,17 +1167,17 @@ frames = 4
 loop = true
 
 [node name="StairsDown" parent="World" instance=ExtResource("gate")]
-position = Vector2(96, 320)
+position = Vector2(696, 136)
 target_scene = "res://src/world/dungeons/hollow.tscn"
 target_spawn = &"FromAbove"
 prompt = "Descend"
 title = "Down to the Hollow"
 texture = SubResource("tex_StairsDown")
-unlock_room = NodePath("../DeepNest")
-locked_message = "Bars block the way. Clear the nest first."
+unlock_room = NodePath("../SpoilPit")
+locked_message = "The spoil has buried the stairs. It would have to get up first."
 
 [node name="WaystoneDeep" parent="World" instance=ExtResource("gate")]
-position = Vector2(224, 320)
+position = Vector2(920, 136)
 target_scene = "res://src/world/overworld/overworld.tscn"
 target_spawn = &"FromBurrows"
 prompt = "Return"
@@ -173,20 +1185,45 @@ title = "Waystone: back outside"
 texture = SubResource("tex_WaystoneDeep")
 frames = 4
 loop = true
-unlock_room = NodePath("../DeepNest")
-locked_message = "The waystone is dark. Clear the nest first."
+unlock_room = NodePath("../SpoilPit")
+locked_message = "The waystone is dark while the Overburden stands."
 
 [node name="Spawns" type="Node2D" parent="."]
 
+
 [node name="Default" type="Marker2D" parent="Spawns"]
-position = Vector2(144, 144)
+position = Vector2(808, 1256)
 
 [node name="FromHub" type="Marker2D" parent="Spawns"]
-position = Vector2(144, 144)
+position = Vector2(808, 1256)
+
+[node name="FromBelow" type="Marker2D" parent="Spawns"]
+position = Vector2(856, 1256)
+
+[node name="WaystoneBurrowsMouth" type="Marker2D" parent="Spawns"]
+position = Vector2(744, 1208)
+
+[node name="WaystoneBurrowsPropside" type="Marker2D" parent="Spawns"]
+position = Vector2(856, 952)
+
+[node name="WaystoneBurrowsWinch" type="Marker2D" parent="Spawns"]
+position = Vector2(904, 552)
 
 [node name="Projectiles" type="Node2D" parent="."]
 script = ExtResource("pool")
 
 [node name="HUD" parent="." instance=ExtResource("hud")]
 
+
 [node name="InventoryScreen" parent="." instance=ExtResource("inventory")]
+
+
+[node name="ShopScreen" type="CanvasLayer" parent="."]
+script = ExtResource("shop")
+
+[node name="StashScreen" type="CanvasLayer" parent="."]
+script = ExtResource("stash")
+
+[node name="DungeonMapScreen" type="CanvasLayer" parent="."]
+script = ExtResource("dungeon_map")
+

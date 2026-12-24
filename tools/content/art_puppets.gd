@@ -76,6 +76,30 @@ const BAKED: Array[Array] = [
 		[&"kettle_helm", &"hunters_vest", &"patched_breeches", &"leather_boots"]
 	],
 	["mourner", [3, 2, 4, 0, 1], [&"elder_shawl", &"spirit_robe", &"soft_shoes"]],
+	# Propside, in the Burrows
+	[
+		"foreman",
+		[2, 3, 1, 0, 1],
+		[&"delver_helm", &"studded_spaulders", &"hunters_vest", &"dark_trousers", &"leather_boots"]
+	],
+	["cook", [1, 5, 3, 2, 3], [&"merchant_apron", &"patched_breeches", &"trail_boots"]],
+	[
+		"miner",
+		[3, 0, 2, 0, 2],
+		[&"kettle_helm", &"leather_jerkin", &"dark_trousers", &"trail_boots"]
+	],
+	# The Last Fire, in the Warden's Heart
+	[
+		"captain",
+		[2, 4, 0, 1, 1],
+		[&"iron_pauldrons", &"steel_cuirass", &"rust_cloak", &"steel_greaves", &"steel_sabatons"]
+	],
+	[
+		"quartermaster",
+		[0, 5, 5, 0, 3],
+		[&"fur_collar", &"smith_apron", &"dark_trousers", &"leather_boots"]
+	],
+	["chaplain", [1, 1, 4, 4, 0], [&"moonsilk_hat", &"elder_shawl", &"adept_robe", &"soft_shoes"]],
 ]
 
 ## Icons of plain trousers and boots (on the body they are just recolored legs):

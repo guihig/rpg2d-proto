@@ -28,4 +28,4 @@ func test_xp_follows_level_and_gap() -> void:
 func test_enemies_have_base_levels() -> void:
 	assert_eq(SPIDER.level, 2)
 	assert_eq((load("res://data/enemies/dewling.tres") as EnemyData).level, 1)
-	assert_eq((load("res://data/enemies/hollow_warden.tres") as EnemyData).level, 6)
+	assert_eq((load("res://data/enemies/hollow_warden.tres") as EnemyData).level, 9)

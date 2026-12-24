@@ -106,7 +106,9 @@ JSON `{version, saved_at, hardcore, character: {class_id, level, xp, skills, equ
 - **Open dungeons** (`src/world/dungeons/`): `OpenDungeon` (a `Dungeon`) reads
   `Character.dungeon_runs` (`DungeonRuns`: boss and camp keys per dungeon) on load and removes
   what is dead. `BossLair` (an `EncounterRoom`) holds its `Boss` (`held`) until the player is
-  inside, `SealGate` counts dead lieutenants, `Camp.once` stays cleared. `Boss` attacks gained
+  inside, `SealGate` counts dead lieutenants, `Camp.once` stays cleared.
+  `daily` (the raid) starts a new run when you enter on a later in-game day; the others
+  renew at the stone or after the last boss. `Boss` attacks gained
   `hazard` (`GroundHazard`: warning, strike, lingering) and `blink`. `Level.respawn_scene()` and
   `respawn_point()` decide where you wake.
 - **Living world** (phase 8): a `Camp` with a `route` is a patrol. Its leader point

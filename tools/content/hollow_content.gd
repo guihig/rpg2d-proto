@@ -1,4 +1,4 @@
-extends RefCounted
+extends "res://tools/content/dungeon_content.gd"
 ## The Hollow's own content for tools/build_content.gd: the Lampless and the silk
 ## clutches that hatch spiders, its four bosses with their attack patterns and
 ## fixed loot lists (items: hollow_items.gd), the trader of Lanternrest and
@@ -8,7 +8,6 @@ extends RefCounted
 ## level about a minute, the Pale Regent about a minute and a half with every
 ## lieutenant dead (+30% HP for each one left alive).
 
-const HollowItems = preload("res://tools/content/hollow_items.gd")
 const LEVELS: Dictionary[StringName, int] = {
 	&"lampless_cutter": 4,
 	&"lampless_chanter": 4,
@@ -25,11 +24,9 @@ const SHOP: Array[StringName] = [
 const WEB_ART: Rect2 = Rect2(160, 1024, 32, 32)
 const BELL_ART: Rect2 = Rect2(0, 1024, 32, 32)
 
-var _builder: Object
-
 
 func _init(builder: Object) -> void:
-	_builder = builder
+	super(builder, LEVELS, "Lampkeeper Wyn")
 
 
 func build_enemies() -> void:
@@ -252,13 +249,13 @@ func _regent() -> void:
 
 
 func build_shop(items: Dictionary[StringName, ItemData]) -> void:
-	var trader: ShopData = ShopData.new()
-	trader.id = &"hollow_trader"
-	trader.display_name = "Moss's Barrow"
-	trader.greeting = "Potions, mostly. Nobody down here buys hats."
-	for id: StringName in SHOP:
-		trader.stock.append(items[id])
-	_save(trader, "res://data/shops/hollow_trader.tres")
+	_shop(
+		&"hollow_trader",
+		"Moss's Barrow",
+		"Potions, mostly. Nobody down here buys hats.",
+		SHOP,
+		items
+	)
 
 
 func build_quests() -> void:
@@ -301,77 +298,3 @@ func build_quests() -> void:
 	regent.reward_xp = 350
 	regent.reward_gear_rarity = ItemData.Rarity.EPIC
 	_save(regent, "res://data/quests/hollow_2_regent.tres")
-
-
-func _quest(id: StringName, title: String) -> QuestData:
-	var quest: QuestData = QuestData.new()
-	quest.id = id
-	quest.title = title
-	quest.giver = "Lampkeeper Wyn"
-	return quest
-
-
-func _enemy(id: StringName, label: String, xp: int, loot: LootTable) -> EnemyData:
-	var data: EnemyData = EnemyData.new()
-	data.id = id
-	data.display_name = label
-	data.level = LEVELS[id]
-	data.xp = xp
-	data.gold_min = 2
-	data.gold_max = 6
-	data.gold_chance = 0.4
-	data.loot_table = loot
-	return data
-
-
-func _boss(id: StringName, title: String, hp: int, defense: int, speed: float) -> BossData:
-	var boss: BossData = BossData.new()
-	boss.id = id
-	boss.display_name = title
-	boss.title = title
-	boss.level = LEVELS[id]
-	boss.stats = _stats(
-		{
-			&"max_hp": hp,
-			&"attack": 2,
-			&"defense": defense,
-			&"move_speed": speed,
-			&"crit_multiplier": 1.5
-		}
-	)
-	boss.xp = 110
-	boss.skill_xp_scale = 0.25
-	boss.gold_min = 20
-	boss.gold_max = 40
-	boss.aggro_range = 400.0
-	boss.leash_range = 9999.0
-	return boss
-
-
-## Adds the boss's fixed loot list and saves it.
-func _finish(boss: BossData) -> void:
-	var loot: LootTable = LootTable.new()
-	loot.personal = true
-	for id: StringName in HollowItems.drops_of(boss.id):
-		loot.entries.append(_builder.call(&"_entry", id, 1))
-	boss.loot_table = _save(loot, "res://data/loot_tables/%s.tres" % boss.id)
-	_store(boss)
-
-
-func _store(data: EnemyData) -> void:
-	_save(data, "res://data/enemies/%s.tres" % data.id)
-
-
-func _stats(values: Dictionary) -> StatBlock:
-	return _builder.call(&"_stats", values)
-
-
-## A saved pattern; damage 4 and a short wind-up unless `values` say otherwise.
-func _pattern(id: String, values: Dictionary) -> BulletPattern:
-	var all: Dictionary = {"damage": 4, "wave_delay": 0.28, "windup": 0.45}
-	all.merge(values, true)
-	return _save(_builder.call(&"_pattern", all), "res://data/patterns/%s.tres" % id)
-
-
-func _save(resource: Resource, path: String) -> Resource:
-	return _builder.call(&"_save", resource, path)

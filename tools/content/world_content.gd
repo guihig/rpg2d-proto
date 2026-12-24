@@ -30,7 +30,6 @@ const LEVELS: Dictionary[StringName, int] = {
 	&"cave_bat": 2,
 	&"wisp": 4,
 	&"hollow_shade": 5,
-	&"hollow_warden": 6,
 }
 
 var _builder: Object

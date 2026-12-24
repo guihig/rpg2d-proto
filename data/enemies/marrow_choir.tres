@@ -1,0 +1,49 @@
+[gd_resource type="Resource" script_class="BossData" format=3]
+
+[ext_resource type="Resource" path="res://data/patterns/choir_verse.tres" id="1_8by6u"]
+[ext_resource type="Resource" path="res://data/loot_tables/marrow_choir.tres" id="2_m304n"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="3_m3pay"]
+[ext_resource type="Resource" path="res://data/patterns/choir_chord.tres" id="4_4pj2s"]
+[ext_resource type="Script" path="res://src/entities/enemies/boss/boss_data.gd" id="5_j8gmy"]
+[ext_resource type="Resource" path="res://data/patterns/choir_canon.tres" id="6_tutdg"]
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="7_7ahe0"]
+
+[sub_resource type="Resource" id="Resource_hqelw"]
+script = ExtResource("7_7ahe0")
+max_hp = 8500
+attack = 4
+defense = 5
+move_speed = 20.0
+crit_chance = 0.0
+
+[resource]
+script = ExtResource("5_j8gmy")
+title = "The Marrow Choir"
+phase_thresholds = PackedFloat32Array(0.66, 0.33)
+phase_attacks = Array[PackedStringArray]([PackedStringArray("ring", "fan", "spiral", "fan"), PackedStringArray("spiral", "hazard", "ring", "summon", "fan"), PackedStringArray("spiral", "ring", "hazard", "spiral", "fan")])
+phase_cooldowns = PackedFloat32Array(1.1, 0.95, 0.75)
+phase_speed_bonus = PackedFloat32Array(0, 0, 0.3)
+fan_pattern = ExtResource("1_8by6u")
+ring_pattern = ExtResource("4_4pj2s")
+spiral_pattern = ExtResource("6_tutdg")
+summon_scene = "res://src/entities/enemies/marrow_piper.tscn"
+summon_count = 1
+max_adds = 1
+hazard_count = 5
+hazard_radius = 20.0
+hazard_lasts = 1.2
+hazard_damage = 6
+hazard_spread = 66.0
+hazard_tint = Color(0.8, 0.7, 1, 1)
+hazard_region = Rect2(32, 1280, 32, 32)
+id = &"marrow_choir"
+display_name = "The Marrow Choir"
+stats = SubResource("Resource_hqelw")
+xp = 260
+skill_xp_scale = 0.25
+level = 8
+loot_table = ExtResource("2_m304n")
+gold_min = 40
+gold_max = 70
+aggro_range = 400.0
+leash_range = 9999.0

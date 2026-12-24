@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_mdp8k"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_xlqpr"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_0ah7f"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_q1m8l"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jdftb"]
+atlas = ExtResource("2_xlqpr")
+region = Rect2(128, 1104, 16, 16)
+
+[sub_resource type="Resource" id="Resource_f2ple"]
+script = ExtResource("3_0ah7f")
+stat = &"attack"
+flat = 7.0
+
+[sub_resource type="Resource" id="Resource_8qiyi"]
+script = ExtResource("3_0ah7f")
+stat = &"crit_chance"
+flat = 0.08
+
+[resource]
+script = ExtResource("4_q1m8l")
+weapon_type = &"dagger"
+modifiers = Array[ExtResource("3_0ah7f")]([SubResource("Resource_f2ple"), SubResource("Resource_8qiyi")])
+affix_pool = ExtResource("1_mdp8k")
+dropped_by = "the Ashen Vow"
+id = &"oathsplinter"
+display_name = "Oathsplinter"
+icon = SubResource("AtlasTexture_jdftb")
+rarity = 3
+value = 150
+description = "Broken off, like a promise."

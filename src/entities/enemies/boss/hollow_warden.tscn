@@ -15,23 +15,24 @@
 [ext_resource type="Script" path="res://src/entities/enemies/states/dead.gd" id="15_dead"]
 [ext_resource type="Script" path="res://src/combat/patterns/pattern_emitter.gd" id="16_emitter"]
 [ext_resource type="Script" path="res://src/core/components/hitbox.gd" id="18_hitbox"]
+[ext_resource type="Script" path="res://src/core/components/frame_animator.gd" id="41_frames"]
 [ext_resource type="Script" path="res://src/world/lighting/flicker_light.gd" id="40_light"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_body"]
 atlas = ExtResource("2_sheet")
-region = Rect2(192, 0, 32, 32)
+region = Rect2(0, 1312, 96, 48)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_body"]
-radius = 9.0
+radius = 11.0
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_hurt"]
-size = Vector2(24, 28)
+size = Vector2(34, 42)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_slam"]
 radius = 42.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_charge"]
-radius = 14.0
+radius = 18.0
 
 [node name="HollowWarden" type="CharacterBody2D"]
 collision_layer = 4
@@ -41,24 +42,30 @@ script = ExtResource("1_enemy")
 data = ExtResource("3_data")
 
 [node name="Shadow" type="Polygon2D" parent="."]
-position = Vector2(0, 12)
+position = Vector2(0, 22)
 color = Color(0, 0, 0, 0.35)
-polygon = PackedVector2Array(-12, -2, 0, -4, 12, -2, 12, 2, 0, 4, -12, 2)
+polygon = PackedVector2Array(-20, -2, 0, -4, 20, -2, 20, 2, 0, 4, -20, 2)
 
 [node name="Sprite" type="Sprite2D" parent="."]
-modulate = Color(1, 1, 1, 1)
 texture = SubResource("AtlasTexture_body")
+hframes = 2
+
+[node name="Frames" type="Node" parent="." node_paths=PackedStringArray("sprite")]
+script = ExtResource("41_frames")
+sprite = NodePath("../Sprite")
+count = 2
+fps = 2.0
 
 [node name="Glow" type="PointLight2D" parent="."]
 position = Vector2(0, -6)
 script = ExtResource("40_light")
-radius = 56
+radius = 84
 tint = Color(0.72, 0.5, 1, 1)
-strength = 0.65
+strength = 0.55
 flicker = 0.18
 
 [node name="Collision" type="CollisionShape2D" parent="."]
-position = Vector2(0, 6)
+position = Vector2(0, 15)
 shape = SubResource("CircleShape2D_body")
 
 [node name="Stats" type="Node" parent="."]

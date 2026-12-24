@@ -1,10 +1,10 @@
 extends GutTest
 ## The Hollow as an open instance: bosses wait in their lairs, kills last for
-## the run, the Regent's gate opens after any two of the three others.
+## the run, the Regent's gate opens after any two of the three others. What every open
+## dungeon has is in test_all_dungeons.gd.
 
 const HOLLOW: PackedScene = preload("res://src/world/dungeons/hollow.tscn")
 const ID: StringName = &"hollow"
-const LAYOUT: GDScript = preload("res://tools/content/hollow_layout.gd")
 
 var hollow: OpenDungeon
 var _old_save_dir: String
@@ -136,17 +136,6 @@ func test_you_wake_up_inside_at_a_waystone() -> void:
 	assert_not_null(hollow.get_node_or_null("Spawns/%s" % marker), String(marker))
 
 
-func test_village_has_a_shop_a_stash_and_quests() -> void:
-	for path: String in ["Trader", "StashChest", "RunStone"]:
-		assert_not_null(hollow.get_node_or_null("World/" + path), path)
-	assert_gt(hollow.shop.stock.size(), 0)
-	var givers: int = 0
-	for node: Node in hollow.get_node(^"World").get_children():
-		if node is Npc and (node as Npc).current_quest() != null:
-			givers += 1
-	assert_gt(givers, 0, "someone offers a quest")
-
-
 func test_map_page_lists_bosses_and_their_loot() -> void:
 	var screen: DungeonMapScreen
 	for node: Node in hollow.get_children():
@@ -159,32 +148,6 @@ func test_map_page_lists_bosses_and_their_loot() -> void:
 	assert_false(screen.owns(item))
 	GameState.character.inventory.add(item, 1)
 	assert_true(screen.owns(item))
-
-
-func test_every_area_can_be_reached() -> void:
-	var map: TileMapLayer = hollow.find_children("Rock", "TileMapLayer", true, false)[0]
-	var grid: AStarGrid2D = AStarGrid2D.new()
-	grid.region = Rect2i(Vector2i.ZERO, LAYOUT.SIZE)
-	grid.diagonal_mode = AStarGrid2D.DIAGONAL_MODE_NEVER
-	grid.update()
-	for layer: Node in map.get_parent().find_children("*", "TileMapLayer", true, false):
-		var tiles: TileMapLayer = layer as TileMapLayer
-		if tiles.tile_set.get_physics_layers_count() == 0:
-			continue
-		for cell: Vector2i in tiles.get_used_cells():
-			var data: TileData = tiles.get_cell_tile_data(cell)
-			if (
-				data != null
-				and data.get_collision_polygons_count(0) > 0
-				and grid.is_in_boundsv(cell)
-			):
-				grid.set_point_solid(cell)
-	var from: Vector2i = Vector2i((hollow.player.global_position / 16.0).floor())
-	for lair: Array in LAYOUT.LAIRS:
-		assert_gt(grid.get_id_path(from, lair[5]).size(), 0, "a way to %s" % lair[1])
-	for camp: Array in LAYOUT.CAMPS:
-		var beside: Vector2i = camp[0] + Vector2i(1, 0)  # (a fire is solid)
-		assert_gt(grid.get_id_path(from, beside).size(), 0, "a way to the camp %s" % camp[0])
 
 
 func test_nest_hatches_up_to_its_limit() -> void:

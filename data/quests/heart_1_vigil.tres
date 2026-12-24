@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_c6yyy"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_3a6yt"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="3_cx516"]
+
+[sub_resource type="Resource" id="Resource_bk0hn"]
+script = ExtResource("1_c6yyy")
+target = &"cinder_maw"
+label = "The Cinder Maw (north-west)"
+
+[sub_resource type="Resource" id="Resource_taqhn"]
+script = ExtResource("1_c6yyy")
+target = &"ashen_vow"
+label = "The Ashen Vow (north-east)"
+
+[sub_resource type="Resource" id="Resource_tiqlt"]
+script = ExtResource("1_c6yyy")
+target = &"marrow_choir"
+label = "The Marrow Choir (south-east)"
+
+[resource]
+script = ExtResource("3_cx516")
+id = &"heart_1_vigil"
+title = "Three Chambers"
+giver = "Captain Isaura"
+objectives = Array[ExtResource("1_c6yyy")]([SubResource("Resource_bk0hn"), SubResource("Resource_taqhn"), SubResource("Resource_tiqlt")])
+offer_lines = PackedStringArray("Forty of us came down here. You\'re looking at who\'s left.", "The Heart has three chambers, and something keeps each one beating.", "Stop any two and the Warden\'s gate gives. Stop all three, and it will be weak.", "Once a day it beats, and everything stands up again. So don\'t dawdle.")
+reminder_lines = PackedStringArray("Maw north-west, Vow north-east, Choir south-east. Any order.")
+complete_lines = PackedStringArray("All three. I\'ll write it down, so somebody believes it.")
+reward_gold = 200
+reward_xp = 500
+reward_gear_rarity = 3

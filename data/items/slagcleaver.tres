@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_rcvcs"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_s32fc"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_qqcvu"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_crmtk"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r3pc4"]
+atlas = ExtResource("2_s32fc")
+region = Rect2(112, 1104, 16, 16)
+
+[sub_resource type="Resource" id="Resource_6u43y"]
+script = ExtResource("3_qqcvu")
+stat = &"attack"
+flat = 9.0
+
+[sub_resource type="Resource" id="Resource_q4d3m"]
+script = ExtResource("3_qqcvu")
+stat = &"crit_multiplier"
+flat = 0.2
+
+[sub_resource type="Resource" id="Resource_uk66n"]
+script = ExtResource("3_qqcvu")
+stat = &"move_speed"
+percent = -0.04
+
+[resource]
+script = ExtResource("4_crmtk")
+weapon_type = &"axe"
+modifiers = Array[ExtResource("3_qqcvu")]([SubResource("Resource_6u43y"), SubResource("Resource_q4d3m"), SubResource("Resource_uk66n")])
+affix_pool = ExtResource("1_rcvcs")
+dropped_by = "the Cinder Maw"
+id = &"slagcleaver"
+display_name = "Slagcleaver"
+icon = SubResource("AtlasTexture_r3pc4")
+rarity = 3
+value = 150
+description = "The edge is the part that never cooled."

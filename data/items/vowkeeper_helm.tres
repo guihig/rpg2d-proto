@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_gu7wt"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_2u2x7"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_totxw"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_nxu36"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xmvnh"]
+atlas = ExtResource("2_2u2x7")
+region = Rect2(128, 1072, 16, 16)
+
+[sub_resource type="Resource" id="Resource_3gurt"]
+script = ExtResource("3_totxw")
+stat = &"defense"
+flat = 5.0
+
+[sub_resource type="Resource" id="Resource_pg050"]
+script = ExtResource("3_totxw")
+stat = &"max_hp"
+flat = 7.0
+
+[resource]
+script = ExtResource("4_nxu36")
+slot = 3
+modifiers = Array[ExtResource("3_totxw")]([SubResource("Resource_3gurt"), SubResource("Resource_pg050")])
+affix_pool = ExtResource("1_gu7wt")
+look = &"vowkeeper_helm"
+set_id = &"vowkeeper"
+dropped_by = "the Marrow Choir"
+id = &"vowkeeper_helm"
+display_name = "Vowkeeper Helm"
+icon = SubResource("AtlasTexture_xmvnh")
+rarity = 3
+value = 150
+description = "Nobody inside. It still turns to look."
