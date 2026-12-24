@@ -4,7 +4,8 @@ extends RefCounted
 ## first bonus comes with two pieces and the last with all three.
 ##
 ## The two-piece bonus keeps you alive (legendaries hit harder than epics but
-## are not tougher); the three-piece bonus feeds the class's own way to fight.
+## are not tougher), except the warrior's, who is tough enough: it adds speed.
+## The three-piece bonus feeds the class's own way to fight.
 
 const DEFS: Dictionary[StringName, Array] = {
 	&"oath_of_the_sun":
@@ -13,7 +14,7 @@ const DEFS: Dictionary[StringName, Array] = {
 		&"warrior",
 		[&"dawnkeeper", &"mountainfall", &"sunforged_helm", &"sunforged_plate"],
 		[
-			[2, [[&"max_hp", 10], [&"defense", 3]]],
+			[2, [[&"max_hp", 5], [&"move_speed", 0, 0.05]]],
 			[
 				3,
 				[],

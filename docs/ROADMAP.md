@@ -131,6 +131,7 @@ Follow-ups noticed during M2 (not blocking):
 - [x] Bigger loot pool: 139 pieces of gear (was 42), every weapon kind and armor slot from
   common to epic, 9 legendary weapons and 12 legendary armor pieces with powers, drop
   tables by rarity and zone, more shop stock and forge recipes
+- [x] Gear sets: bonuses for wearing 2 and 3 of a class's legendaries, shown in the bag and stash
 - [ ] Talent wheel, second part: Wild, Spirit, Hunt and Shadow major talents and capstones
 - [x] New UI (wooden bar and book):
   - [x] HUD: plank with skills between the life and mana lanterns, round minimap, quest list,

@@ -18,6 +18,7 @@ const SORT_RECT: Rect2 = Rect2(RIGHT_X + 148, 92, 32, 14)
 const DETAILS_AT: Vector2 = Vector2(RIGHT_X, 120)
 const DETAILS_LINES: int = 10
 const LINE: float = 9.0
+const SET_LINE: float = 8.0
 const PICKUP_SCENE: PackedScene = preload("res://src/items/pickup/item_pickup.tscn")
 const EQUIP_SLOTS: Array[EquipmentData.Slot] = [
 	EquipmentData.Slot.HEAD,
@@ -296,7 +297,11 @@ func _draw_pages() -> void:
 	set_heading_text(hero)
 	_draw_hero(player)
 	_draw_stats(player)
-	_draw_skills(hero)
+	var gear_set: GearSetData = ItemTooltip.set_of(_focused_stack(hero))
+	if gear_set == null:
+		_draw_skills(hero)
+	else:
+		_draw_set(hero, gear_set)
 	_draw_bag(hero)
 	_draw_details(hero)
 
@@ -375,6 +380,23 @@ func _draw_skills(hero: Character) -> void:
 		)
 
 
+## In place of the skills while a piece of a set is chosen: the set's bonuses and
+## its pieces (faint = not worn).
+func _draw_set(hero: Character, gear_set: GearSetData) -> void:
+	BookArt.rule(_ink, Vector2(LEFT_X, SKILLS_Y - 10.0), PAGE_WIDTH)
+	var at: Vector2 = Vector2(LEFT_X, SKILLS_Y - 1.0)
+	var lines: Array[Array] = _wrapped(ItemTooltip.set_lines(gear_set, hero), PAGE_WIDTH)
+	for line: Array in lines:
+		BookArt.ink(_ink, at, line[0], line[1])
+		at.y += SET_LINE
+	for i: int in gear_set.pieces.size():
+		var piece: EquipmentData = ItemDB.get_item(gear_set.pieces[i])
+		var worn: ItemStack = hero.equipped(piece.slot)
+		var has: bool = worn != null and worn.item.id == piece.id
+		var icon_at: Vector2 = Vector2(LEFT_X + i * 18.0, at.y - 6.0)
+		_ink.draw_texture(piece.icon, icon_at, Color.WHITE if has else Color(1, 1, 1, 0.35))
+
+
 func _draw_bag(hero: Character) -> void:
 	var inventory: Inventory = hero.inventory
 	var first: int = _top_row * GRID_COLUMNS
@@ -411,14 +433,18 @@ func _draw_bag(hero: Character) -> void:
 	BookArt.rule(_ink, Vector2(RIGHT_X, 111), PAGE_WIDTH)
 
 
-func _draw_details(hero: Character) -> void:
-	var stack: ItemStack = null
+func _focused_stack(hero: Character) -> ItemStack:
 	if _focused_bag >= 0 and _focused_bag < hero.inventory.size():
-		stack = hero.inventory.slots[_focused_bag]
-	elif _focused_equip >= 0:
-		stack = hero.equipped(_focused_equip as EquipmentData.Slot)
-	elif _focused_bag_slot >= 0:
-		stack = hero.bags.bags[_focused_bag_slot]
+		return hero.inventory.slots[_focused_bag]
+	if _focused_equip >= 0:
+		return hero.equipped(_focused_equip as EquipmentData.Slot)
+	if _focused_bag_slot >= 0:
+		return hero.bags.bags[_focused_bag_slot]
+	return null
+
+
+func _draw_details(hero: Character) -> void:
+	var stack: ItemStack = _focused_stack(hero)
 	if stack == null:
 		var text: String = "Empty slot"
 		if _focused_bag_slot >= 0:

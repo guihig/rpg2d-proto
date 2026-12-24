@@ -7,12 +7,12 @@
 [sub_resource type="Resource" id="Resource_o2qqq"]
 script = ExtResource("2_evc8h")
 stat = &"max_hp"
-flat = 10.0
+flat = 5.0
 
 [sub_resource type="Resource" id="Resource_vvml7"]
 script = ExtResource("2_evc8h")
-stat = &"defense"
-flat = 3.0
+stat = &"move_speed"
+percent = 0.05
 
 [sub_resource type="Resource" id="Resource_5w4q6"]
 script = ExtResource("1_ij1kx")
