@@ -90,6 +90,39 @@ const ROLES: Dictionary[StringName, int] = {
 	&"marrow_choir": CASTER,
 	&"hollow_warden": MELEE | CASTER,
 }
+## Enemy id -> what it sounds like (EnemyVoice.MATERIALS).
+const VOICES: Dictionary[StringName, StringName] = {
+	&"cave_spider": &"critter",
+	&"cave_bat": &"bat",
+	&"thornback_boar": &"beast",
+	&"gnawer": &"beast",
+	&"bog_lurker": &"beast",
+	&"stone_sentinel": &"stone",
+	&"lampless_cutter": &"folk",
+	&"ashbound": &"folk",
+	&"barkling": &"plant",
+	&"dewling": &"plant",
+	&"wisp": &"spirit",
+	&"cinder_imp": &"fire",
+	&"lampless_chanter": &"folk",
+	&"hollow_shade": &"spirit",
+	&"marsh_shade": &"spirit",
+	&"marrow_piper": &"folk",
+	&"gnawer_mound": &"beast",
+	&"silk_clutch": &"critter",
+	&"ember_clutch": &"fire",
+	&"gnawjaw": &"beast",
+	&"rootknot": &"plant",
+	&"overburden": &"stone",
+	&"threadmother": &"critter",
+	&"lantern_eater": &"spirit",
+	&"drowned_bellringer": &"folk",
+	&"pale_regent": &"folk",
+	&"cinder_maw": &"fire",
+	&"ashen_vow": &"stone",
+	&"marrow_choir": &"spirit",
+	&"hollow_warden": &"stone",
+}
 ## Enemy id -> the patterns (data/patterns/) of its quick shots.
 const SHOTS: Dictionary[StringName, Array] = {
 	&"lampless_cutter": ["cutter_knife"],
@@ -191,6 +224,7 @@ func apply() -> void:
 		var path: String = "res://data/enemies/%s.tres" % id
 		var data: EnemyData = load(path)
 		data.roles = ROLES[id]
+		data.voice = VOICES[id]
 		data.patterns.clear()
 		for shot: String in SHOTS.get(id, []):
 			data.patterns.append(_pattern(shot))

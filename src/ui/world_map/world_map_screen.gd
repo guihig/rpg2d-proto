@@ -99,6 +99,7 @@ func travel(index: int) -> bool:
 		return false
 	GameState.spawn_point = marker
 	close()
+	Audio.play(&"travel")
 	SceneRouter.change_scene(GameState.WORLD_SCENE)
 	return true
 
@@ -113,8 +114,10 @@ func _unhandled_input(event: InputEvent) -> void:
 	var count: int = discovered().size() if visible else 0
 	if count > 0 and event.is_action_pressed(&"ui_up"):
 		selected = posmod(selected - 1, count)
+		Audio.play(&"ui_move")
 	elif count > 0 and event.is_action_pressed(&"ui_down"):
 		selected = posmod(selected + 1, count)
+		Audio.play(&"ui_move")
 	elif visible and event.is_action_pressed(&"ui_accept"):
 		travel(selected)
 	else:

@@ -1,0 +1,34 @@
+# Haven: a slow village dance
+bpm 104
+beats 3
+room 0.45 0.25
+play A A B A C B
+voice lute lute vol=-7 pan=-0.3 oct=3
+voice low pizz vol=-7 oct=2
+voice pad strings vol=-18 pan=0.2 fold=g3
+voice lead flute vol=-8 pan=0.2
+voice solo harp vol=-4 pan=0.1 echo=0.15
+voice drums kit vol=-15 pan=0.1
+
+part A
+chords G | Em | C | D | G | Em | Am | D
+lute@.5 ~ 1 5 8 10 8 5
+low ~ 1 5, 5,
+pad@3 ~ 1+3+5
+drums k x x
+lead d5 g5 a5 | b5*2 a5*.5 g5*.5 | e5*2 g5 | f#5*1.5 e5*.5 d5 | d5 g5 a5 | b5*2 g5 | c6*1.5 b5*.5 a5 | a5*1.5 g5*.5 f#5
+
+part B
+chords C | G | Am | Em | C | G | D | G
+lute@.5 ~ 1 5 8 10 8 5
+low ~ 1 5, 5,
+pad@3 ~ 1+3+5
+drums@.5 k - x - x x,
+lead e5 g5 c6 | b5*2 g5 | a5*1.5 b5*.5 c6 | b5*2 g5 | e5 g5 c6 | d6*1.5 c6*.5 b5 | a5*1.5 g5*.5 f#5 | g5*3
+
+part C
+chords Em | Bm | C | G | Am | Em | D | D
+lute ~ 1 5, 8,
+low@3 ~ 1
+pad@3 ~ 1+3+5
+solo e5 g5 b5 | f#5*2 d5 | e5 g5*.5 e5*.5 c5 | d5*3 | c5 e5 a5 | g5*2 e5 | f#5 a5*.5 g5*.5 f#5 | d5*3

@@ -13,6 +13,8 @@ const ROLE_NAMES: Dictionary[int, String] = {MELEE: "Melee", RANGED: "Ranged", C
 ## MELEE lunges, RANGED shoots `patterns`, CASTER casts `spells` that can be
 ## interrupted. The nameplate shows it: its color says caster or not.
 @export_flags("Melee", "Ranged", "Caster") var roles: int = MELEE
+## What it sounds like (EnemyVoice.MATERIALS lists the families).
+@export var voice: StringName = &"beast"
 @export var stats: StatBlock
 @export var xp: int = 1
 ## Hits on it give this share of the usual skill XP. Below 1 for bosses with a

@@ -20,6 +20,7 @@ script = ExtResource("3_h4xmy")
 id = &"ashbound"
 display_name = "Ashbound"
 roles = 5
+voice = &"folk"
 stats = SubResource("Resource_fuac7")
 xp = 29
 skill_xp_scale = 0.3

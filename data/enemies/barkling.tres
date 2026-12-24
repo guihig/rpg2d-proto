@@ -19,6 +19,7 @@ script = ExtResource("3_drlin")
 id = &"barkling"
 display_name = "Barkling"
 roles = 2
+voice = &"plant"
 stats = SubResource("Resource_wy658")
 xp = 10
 skill_xp_scale = 0.26

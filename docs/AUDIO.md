@@ -1,0 +1,55 @@
+# Audio
+
+All sound is original and made from text in the repo, like the art. No samples. Never edit
+the files in `assets/audio/`: change the source and rebuild.
+
+| What | Source | Built files |
+|---|---|---|
+| Sound effects | `tools/content/audio/sfx_content.gd` | `assets/audio/sfx/*.wav`, `data/audio/sounds.tres` |
+| Music | `assets/_source/music/*.txt` | `assets/audio/music/*.ogg` |
+| Ambience | `tools/content/audio/ambience_content.gd` | `assets/audio/ambience/*.ogg` |
+
+`godot --headless -s tools/build_audio.gd` builds everything in about a minute (it needs
+ffmpeg). Name what you changed to build only that: `-- sfx`, `-- ambience`, `-- haven boss`.
+Then run `godot --headless --import`.
+
+## Changing a sound
+- **How loud one sound is:** the second argument of its `_add` in `sfx_content.gd`. Every take
+  is first brought to the same loudness, so the numbers compare.
+- **How loud an instrument is:** `vol=` of its `voice` line in the score.
+- **The whole mix:** `SoundMix.MAKEUP_DB`; music and ambience against the effects:
+  `MUSIC_DB` and `AMBIENCE_DB` in `soundscape.gd`.
+- The score format is described at the top of `music_maker.gd`, the effect layers at the top
+  of `sfx_maker.gd`. A bar that doesn't add up fails the build.
+
+## Playing a sound
+- `Audio.play(&"coins")` for the hero and menus; `Audio.play_at(&"hatch", position)` for the
+  world (softer from afar, panned, silent beyond `EARSHOT`).
+- A sound can't stack on itself: its `gap` says how soon it may play again.
+- Sounds for `EventBus` signals and for every button are in `SoundCues`. Enemies have an
+  `EnemyVoice` child, the hero `Footsteps`.
+- An unknown id only prints a warning in the game, but `tests/unit/test_audio.gd` fails on it.
+
+## Names put together by the code
+| Name | For |
+|---|---|
+| `attack_<class>`, `charged_<class>` | the six classes |
+| `skill_<skill id>` | class skills and interrupts |
+| `alert_<voice>`, `die_<voice>` | `EnemyData.voice`, set by `VOICES` in `enemy_roles.gd` |
+| `hit_<material>` | `EnemyVoice.MATERIALS`: voice → material |
+| `step_<ground>` | the third entry of `Soundscape.PLACES` |
+| `drop_<rarity>` | loot falling to the ground |
+
+## Music and ambience
+`Soundscape` looks at the scene four times a second and picks the piece: a boss fight first,
+then the night (outdoors, except in the zones of `OWN_NIGHTS`), then the place. A piece you come back
+to goes on where it was. In the open world a piece plays for a few minutes, then rests a while
+so you hear the place. An open menu muffles the music. Caves add an echo to the effects.
+
+The pieces share a four-note motif (the "lantern theme", steps 5 1 2 3 of the scale), so the
+world sounds like one place. New pieces should use it somewhere.
+
+## Volumes
+`SoundMix` makes the buses in code: Music, Effects, Ambience, and Interface (follows Effects).
+The player sets 0 to 10 on the Esc page or with "Sound" on the title (`SettingsScreen`); it is
+kept in `user://settings.cfg`, outside the saves. A limiter on Master stops clipping.

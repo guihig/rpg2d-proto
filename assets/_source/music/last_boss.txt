@@ -1,0 +1,46 @@
+# The last boss of a dungeon: the march of the Heart, running
+bpm 154
+beats 4
+room 0.55 0.25
+play I A A B A C
+voice low bass vol=-6 oct=2
+voice cello cello vol=-9 pan=-0.25 oct=2
+voice drums kit vol=-7
+voice lead horn vol=-8 pan=0.1
+voice edge pulse vol=-18 pan=0.2
+voice high strings vol=-9 pan=-0.15
+voice choir choir vol=-13 fold=c3
+voice toll toll vol=-12
+
+part I
+chords Cm | Cm | Db | G
+toll c3*4 | -*4 | db3*4 | -*4
+low@.5 ~ 1! 1, 1, 1 1, 1, 1 1,
+cello@.5 ~ 1! 1, 1, 1 1, 1, 1 1,
+choir@4 ~ 1+3+5
+drums@.5 T! - - T - - T -
+
+part A
+chords Cm | Ab | Fm | G | Cm | Eb | Db | G
+low@.5 ~ 1! 1, 1, 1 1, 1, 8 1,
+cello@.5 ~ 1! 5, 8 1 5, 8, 5 1,
+choir@4 ~ 1+3+5
+drums@.5 k+T! h s h k h s k, | k! h s k h k s s,
+lead g4*.5 c5*.5 d5*.5 eb5*1.5 d5*.5 c5*.5 | c5*1.5 bb4*.5 ab4*2 | f5*1.5 eb5*.5 c5 ab4 | b4*2 d5*2 | g4*.5 c5*.5 d5*.5 eb5*1.5 g5 | bb5*1.5 g5*.5 eb5*2 | ab5*1.5 f5*.5 db5 f5 | g5*2 d5 b4
+edge g4*.5 c5*.5 d5*.5 eb5*1.5 d5*.5 c5*.5 | c5*1.5 bb4*.5 ab4*2 | f5*1.5 eb5*.5 c5 ab4 | b4*2 d5*2 | g4*.5 c5*.5 d5*.5 eb5*1.5 g5 | bb5*1.5 g5*.5 eb5*2 | ab5*1.5 f5*.5 db5 f5 | g5*2 d5 b4
+
+part B
+chords Ab | Bb | Cm | Cm | Ab | Bb | Db | G
+low@.5 ~ 1! 1, 8 1, 1 1, 8 1,
+cello@.5 ~ 1! 5, 8 5, 10 5, 8 5,
+choir@4 ~ 1+3+5
+drums@.5 k! h h h s h h h | k! h k h s h k, h
+high c6*3 ab5 | bb5*2 d6*2 | eb6*3 d6 | c6*2 g5*2 | c6*2 ab5*2 | bb5*2 f5*2 | ab5*2 f5*2 | g5*2 b5*2
+
+part C
+chords Cm | Fm | Db | G
+toll c3*4 | -*4 | -*4 | -*4
+low@.5 ~ 1! - - 1 - - 1 1
+cello@.5 ~ 1! - - 1 - - 1 1
+choir@4 ~ 1+3+5
+drums@.5 T! - - T - - T - | T! - - T - s s s

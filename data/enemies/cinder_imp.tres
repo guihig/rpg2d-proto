@@ -20,6 +20,7 @@ script = ExtResource("3_n46ml")
 id = &"cinder_imp"
 display_name = "Cinder Imp"
 roles = 6
+voice = &"fire"
 stats = SubResource("Resource_fbf6c")
 xp = 22
 skill_xp_scale = 0.13

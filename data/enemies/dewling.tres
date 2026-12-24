@@ -19,6 +19,7 @@ script = ExtResource("3_n0gef")
 id = &"dewling"
 display_name = "Dewling"
 roles = 6
+voice = &"plant"
 stats = SubResource("Resource_afap3")
 xp = 3
 skill_xp_scale = 0.25

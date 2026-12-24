@@ -61,6 +61,8 @@ func _emit_wave() -> void:
 	if pool == null:
 		push_warning("PatternEmitter: no ProjectilePool in the scene")
 		return
+	if team == &"enemy":  # the hero's shots sound like the class (Attack)
+		Audio.play_at(&"enemy_shot", global_position)
 	var lifetime: float = _pattern.lifetime
 	var pierce: int = _pattern.pierce
 	if bonuses != null:

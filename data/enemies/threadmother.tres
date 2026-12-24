@@ -45,6 +45,7 @@ hazard_region = Rect2(160, 1024, 32, 32)
 id = &"threadmother"
 display_name = "The Threadmother"
 roles = 5
+voice = &"critter"
 stats = SubResource("Resource_rm5a7")
 xp = 110
 skill_xp_scale = 0.25

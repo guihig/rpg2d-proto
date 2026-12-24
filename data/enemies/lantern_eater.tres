@@ -44,6 +44,7 @@ hazard_tint = Color(0.6, 0.35, 1, 1)
 id = &"lantern_eater"
 display_name = "The Lantern Eater"
 roles = 4
+voice = &"spirit"
 stats = SubResource("Resource_oyoxy")
 xp = 110
 skill_xp_scale = 0.25

@@ -20,6 +20,7 @@ script = ExtResource("3_0bsjt")
 id = &"silk_clutch"
 display_name = "Silk Clutch"
 roles = 4
+voice = &"critter"
 stats = SubResource("Resource_far5t")
 xp = 9
 skill_xp_scale = 0.42

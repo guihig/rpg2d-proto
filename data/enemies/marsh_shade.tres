@@ -20,6 +20,7 @@ script = ExtResource("3_751sm")
 id = &"marsh_shade"
 display_name = "Marsh Shade"
 roles = 4
+voice = &"spirit"
 stats = SubResource("Resource_lqow8")
 xp = 15
 skill_xp_scale = 0.25

@@ -176,8 +176,10 @@ func _pick(spot: int) -> void:
 		return
 	if talents.has(spot):
 		var freed: int = talents.refund(spot)
+		Audio.play(&"talent_back")
 		say("Refunded %d point%s." % [freed, "" if freed == 1 else "s"])
 	elif talents.learn(spot):
+		Audio.play(&"talent")
 		say("Learned %s." % talent.display_name, Paper.GOOD)
 	else:
 		say(talents.block_reason(spot) + ".", Paper.BAD)
@@ -187,6 +189,7 @@ func _pick(spot: int) -> void:
 
 func _reset() -> void:
 	character().talents.reset()
+	Audio.play(&"talent_back")
 	say("All points refunded.")
 	view.refresh()
 	_refresh()

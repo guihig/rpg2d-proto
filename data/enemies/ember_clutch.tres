@@ -20,6 +20,7 @@ script = ExtResource("3_7q4df")
 id = &"ember_clutch"
 display_name = "Ember Clutch"
 roles = 4
+voice = &"fire"
 stats = SubResource("Resource_etjwe")
 xp = 22
 skill_xp_scale = 0.49

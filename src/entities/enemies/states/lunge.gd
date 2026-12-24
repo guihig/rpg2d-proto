@@ -46,6 +46,7 @@ func physics_update(delta: float) -> void:
 				enemy.face(_direction)
 				enemy.movement.set_velocity(_direction * dash_speed)
 				hitbox.activate()
+				Audio.play_at(&"enemy_strike", enemy.global_position)
 				enemy.acted.emit(&"strike", dash_time + recover)
 		1:
 			if _time >= dash_time:

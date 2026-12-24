@@ -14,6 +14,8 @@ const ORBIT_RADIUS: float = 20.0
 const ORBIT_SPEED: float = 1.6
 const FOLLOW_RATE: float = 8.0
 const SNARE_SPEED: float = 380.0
+## Its shots stay under the hero's own sounds (dB).
+const SHOT_QUIETER: float = -7.0
 
 var player: Player
 var pattern: BulletPattern
@@ -94,6 +96,7 @@ func _physics_process(delta: float) -> void:
 		var enemy: Node2D = _nearest_enemy()
 		if enemy != null:
 			_emitter.fire(pattern, enemy.global_position - global_position)
+			Audio.play_at(&"attack_summoner", global_position, SHOT_QUIETER)
 			_fire_timer = FIRE_INTERVAL / (1.0 + haste)
 
 

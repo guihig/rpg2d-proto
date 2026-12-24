@@ -16,6 +16,7 @@ crit_chance = 0.0
 script = ExtResource("3_c5lf7")
 id = &"cave_bat"
 display_name = "Cave Bat"
+voice = &"bat"
 stats = SubResource("Resource_k03un")
 xp = 3
 skill_xp_scale = 0.15

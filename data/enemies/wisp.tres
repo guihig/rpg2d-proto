@@ -22,6 +22,7 @@ script = ExtResource("3_yah6w")
 id = &"wisp"
 display_name = "Wisp"
 roles = 6
+voice = &"spirit"
 stats = SubResource("Resource_mgs4s")
 xp = 8
 skill_xp_scale = 0.22

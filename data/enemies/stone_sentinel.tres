@@ -18,6 +18,7 @@ crit_chance = 0.0
 script = ExtResource("3_t2qk4")
 id = &"stone_sentinel"
 display_name = "Stone Sentinel"
+voice = &"stone"
 stats = SubResource("Resource_622iw")
 xp = 48
 skill_xp_scale = 0.32

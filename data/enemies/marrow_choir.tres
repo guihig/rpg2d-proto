@@ -46,6 +46,7 @@ hazard_region = Rect2(32, 1280, 32, 32)
 id = &"marrow_choir"
 display_name = "The Marrow Choir"
 roles = 4
+voice = &"spirit"
 stats = SubResource("Resource_ler7f")
 xp = 260
 skill_xp_scale = 0.25

@@ -48,6 +48,7 @@ hazard_falls = true
 id = &"overburden"
 display_name = "The Overburden"
 roles = 5
+voice = &"stone"
 stats = SubResource("Resource_wlalx")
 xp = 80
 skill_xp_scale = 0.25

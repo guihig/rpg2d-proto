@@ -44,6 +44,7 @@ hazard_falls = true
 id = &"drowned_bellringer"
 display_name = "The Drowned Bellringer"
 roles = 5
+voice = &"folk"
 stats = SubResource("Resource_wj1in")
 xp = 110
 skill_xp_scale = 0.25

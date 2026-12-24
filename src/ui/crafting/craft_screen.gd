@@ -133,5 +133,7 @@ func _craft(index: int) -> void:
 			if masterwork:
 				text = "Masterwork! " + text
 			say(text, Paper.ACCENT if masterwork else Paper.GOOD)
+			var brews: bool = recipe.skill == &"alchemy"
+			Audio.play(&"craft_brew" if brews else &"craft_smith")
 			EventBus.item_crafted.emit(stack.item.id)
 	_refresh()

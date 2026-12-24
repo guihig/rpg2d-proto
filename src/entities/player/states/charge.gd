@@ -28,6 +28,7 @@ func physics_update(delta: float) -> void:
 	_time += delta
 	if not _charged and _time >= _charge_time:
 		_charged = true
+		Audio.play(&"charge_ready")
 	if _charged:
 		# Pulse when fully charged.
 		player.set_charge_glow(0.6 + 0.4 * sin(_time * 30.0))

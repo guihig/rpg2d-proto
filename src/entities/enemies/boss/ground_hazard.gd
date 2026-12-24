@@ -86,6 +86,7 @@ func _physics_process(delta: float) -> void:
 		return
 	if not _struck:
 		_struck = true
+		Audio.play_at(&"hazard", global_position)
 		_hitbox.activate()
 		if falls:
 			Fx.shake(0.25)
