@@ -99,7 +99,8 @@ func test_long_loot_lists_hide_what_is_not_for_you() -> void:
 		func(line: Array) -> bool: return line[1]
 	)
 	assert_gt(screen.loot_of(warden).size(), DungeonMapScreen.LONG_LIST)
-	assert_lt(32.0 + mine.size() * DungeonMapScreen.LONG_H, 246.0, "fits the page")
+	var height: float = mine.size() * DungeonMapScreen.row_height(mine.size())
+	assert_lte(DungeonMapScreen.LIST_Y + height, DungeonMapScreen.LIST_END, "fits the page")
 
 
 func test_mounds_and_clutches_hatch_their_own() -> void:

@@ -1,39 +1,44 @@
 [gd_resource type="Resource" script_class="LootTable" format=3]
 
-[ext_resource type="Script" path="res://src/items/loot_entry.gd" id="1_qf2j4"]
-[ext_resource type="Resource" path="res://data/items/delver_helm.tres" id="2_56kx0"]
-[ext_resource type="Resource" path="res://data/items/delver_jack.tres" id="3_n6gc3"]
-[ext_resource type="Resource" path="res://data/items/rootwoven_crown.tres" id="4_rgkil"]
-[ext_resource type="Resource" path="res://data/items/rootwoven_robe.tres" id="5_bd2de"]
-[ext_resource type="Resource" path="res://data/items/spoilbreaker.tres" id="6_ucrbk"]
-[ext_resource type="Resource" path="res://data/items/lodelight_wand.tres" id="7_1rhf6"]
-[ext_resource type="Script" path="res://src/items/loot_table.gd" id="8_tdewx"]
-
-[sub_resource type="Resource" id="Resource_etq6e"]
-script = ExtResource("1_qf2j4")
-item = ExtResource("2_56kx0")
-
-[sub_resource type="Resource" id="Resource_bs6kk"]
-script = ExtResource("1_qf2j4")
-item = ExtResource("3_n6gc3")
+[ext_resource type="Script" path="res://src/items/loot_entry.gd" id="1_56kx0"]
+[ext_resource type="Resource" path="res://data/items/delver_helm.tres" id="2_n6gc3"]
+[ext_resource type="Resource" path="res://data/items/delver_jack.tres" id="3_rgkil"]
+[ext_resource type="Resource" path="res://data/items/rootwoven_crown.tres" id="4_bd2de"]
+[ext_resource type="Resource" path="res://data/items/rootwoven_robe.tres" id="5_ucrbk"]
+[ext_resource type="Resource" path="res://data/items/spoilbreaker.tres" id="6_1rhf6"]
+[ext_resource type="Resource" path="res://data/items/lodelight_wand.tres" id="7_tdewx"]
+[ext_resource type="Resource" path="res://data/items/propsplitter.tres" id="8_etq6e"]
+[ext_resource type="Script" path="res://src/items/loot_table.gd" id="9_bs6kk"]
 
 [sub_resource type="Resource" id="Resource_kdr2k"]
-script = ExtResource("1_qf2j4")
-item = ExtResource("4_rgkil")
+script = ExtResource("1_56kx0")
+item = ExtResource("2_n6gc3")
 
 [sub_resource type="Resource" id="Resource_jcjad"]
-script = ExtResource("1_qf2j4")
-item = ExtResource("5_bd2de")
+script = ExtResource("1_56kx0")
+item = ExtResource("3_rgkil")
 
 [sub_resource type="Resource" id="Resource_636n2"]
-script = ExtResource("1_qf2j4")
-item = ExtResource("6_ucrbk")
+script = ExtResource("1_56kx0")
+item = ExtResource("4_bd2de")
 
 [sub_resource type="Resource" id="Resource_iaads"]
-script = ExtResource("1_qf2j4")
-item = ExtResource("7_1rhf6")
+script = ExtResource("1_56kx0")
+item = ExtResource("5_ucrbk")
+
+[sub_resource type="Resource" id="Resource_w4mdn"]
+script = ExtResource("1_56kx0")
+item = ExtResource("6_1rhf6")
+
+[sub_resource type="Resource" id="Resource_t4b7t"]
+script = ExtResource("1_56kx0")
+item = ExtResource("7_tdewx")
+
+[sub_resource type="Resource" id="Resource_0wone"]
+script = ExtResource("1_56kx0")
+item = ExtResource("8_etq6e")
 
 [resource]
-script = ExtResource("8_tdewx")
+script = ExtResource("9_bs6kk")
 personal = true
-entries = Array[ExtResource("1_qf2j4")]([SubResource("Resource_etq6e"), SubResource("Resource_bs6kk"), SubResource("Resource_kdr2k"), SubResource("Resource_jcjad"), SubResource("Resource_636n2"), SubResource("Resource_iaads")])
+entries = Array[ExtResource("1_56kx0")]([SubResource("Resource_kdr2k"), SubResource("Resource_jcjad"), SubResource("Resource_636n2"), SubResource("Resource_iaads"), SubResource("Resource_w4mdn"), SubResource("Resource_t4b7t"), SubResource("Resource_0wone")])

@@ -11,6 +11,11 @@ const ITEM_H: float = 18.0
 ## Longer lists leave out what the hero can't get, and close up.
 const LONG_LIST: int = 11
 const LONG_H: float = 16.0
+## When even that is too tall for the page, each item gets one line.
+const LINE_H: float = 12.0
+## The list goes from here down to the hint at the bottom of the page.
+const LIST_Y: float = 22.0
+const LIST_END: float = 204.0
 const DEAD_COLOR: Color = Color("6f8f6a")
 const ALIVE_COLOR: Color = Color("ff5a4a")
 const STONE_COLOR: Color = Color(0.45, 1.0, 0.9)
@@ -70,7 +75,7 @@ func owns(item: ItemData) -> bool:
 func _select(index: int) -> void:
 	var bosses: Array[BossData] = dungeon().bosses()
 	selected = posmod(index, maxi(1, bosses.size()))
-	set_heading(1, bosses[selected].display_name if not bosses.is_empty() else "")
+	set_heading(1, bosses[selected].display_name if not bosses.is_empty() else "", "drops one")
 	hint("Up and down: pick a boss   M: close")
 	_view.queue_redraw()
 
@@ -139,17 +144,42 @@ func _draw_boss_row(index: int, boss: BossData, dead: bool) -> void:
 	)
 
 
+## Height of each item in a list of `count`: the roomiest that fits the page.
+static func row_height(count: int) -> float:
+	for height: float in [ITEM_H, LONG_H]:
+		if count * height <= LIST_END - LIST_Y:
+			return height
+	return LINE_H
+
+
 func _draw_loot(boss: BossData) -> void:
 	var list: Array[Array] = loot_of(boss)
-	var step: float = ITEM_H
 	if list.size() > LONG_LIST:
 		list = list.filter(func(line: Array) -> bool: return line[1])
-		step = LONG_H
-	BookArt.ink(_view, Vector2(RIGHT_X, 26), "Drops one of these per run:", Paper.DIM)
-	var y: float = 32.0
+	var step: float = row_height(list.size())
+	var y: float = LIST_Y
 	for line: Array in list:
-		_draw_item(line[0], line[1], y)
+		if step == LINE_H:
+			_draw_line(line[0], y)
+		else:
+			_draw_item(line[0], line[1], y)
 		y += step
+
+
+## One line for an item the hero can use.
+func _draw_line(item: ItemData, y: float) -> void:
+	# The icon without its first and last two rows, so neighbors don't overlap.
+	var icon: Rect2 = Rect2(0, 2, 16, LINE_H)
+	_view.draw_texture_rect_region(item.icon, Rect2(RIGHT_X, y, 16, LINE_H), icon)
+	BookArt.ink(_view, Vector2(RIGHT_X + 20, y + 9), item.display_name, Paper.rarity(item))
+	var owned: bool = owns(item)
+	BookArt.ink(
+		_view,
+		Vector2(RIGHT_X + PAGE_WIDTH, y + 9),
+		"owned" if owned else item.get_type_label(),
+		Paper.GOOD if owned else Paper.DIM,
+		PixelText.Align.RIGHT
+	)
 
 
 func _draw_item(item: ItemData, usable: bool, y: float) -> void:

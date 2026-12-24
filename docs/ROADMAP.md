@@ -161,6 +161,7 @@ Follow-ups noticed during M2 (not blocking):
 - [x] Ranged weapons and arrows: a ranged slot (bows and crossbows for ranger, warrior and rogue,
   wands for the casters), arrows to buy or craft, C to shoot, 13 new weapons, and magic shots
   that look, sound and act differently from thrown and shot things
+- [x] Bows and crossbows on the dungeon bosses' loot lists: one of each per dungeon
 - [ ] Art follow-ups: attack frames, particles
 
 ## Milestone 4+

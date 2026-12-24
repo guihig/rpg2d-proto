@@ -1,6 +1,6 @@
 extends RefCounted
 ## What the four bosses of the Hollow drop (docs/GDD.md, Dungeons): three
-## five-piece armor sets, six weapons and the Regent's cloak. Nothing else in the
+## five-piece armor sets, eight weapons and the Regent's cloak. Nothing else in the
 ## game gives them (EquipmentData.dropped_by), and each boss drops exactly one
 ## thing of its list per run (LootTable.personal).
 ##
@@ -10,6 +10,8 @@ extends RefCounted
 
 ## Icons of the weapons: atlas cell of the first; the rest follow, in WEAPONS order.
 const WEAPON_ICONS: Vector2i = Vector2i(0, 54)
+## The same for RANGED.
+const RANGED_ICONS: Vector2i = Vector2i(6, 54)
 ## Boss id -> name.
 const BOSSES: Dictionary[StringName, String] = {
 	&"threadmother": "the Threadmother",
@@ -223,6 +225,27 @@ const WEAPONS: Dictionary[StringName, Array] = {
 		"RARE",
 		[[&"magic", 4], [&"defense", 3], [&"max_hp", 5]],
 		"The town prayed to it for dry weather.",
+		&"drowned_bellringer"
+	],
+}
+## Bows and crossbows, in the format of WEAPONS; &"shot" as in ranged_content.gd.
+const RANGED: Dictionary[StringName, Array] = {
+	&"lamplighters_bow":
+	[
+		"Lamplighter's Bow",
+		&"bow",
+		"RARE",
+		[[&"shot", 3], [&"crit_chance", 0.04]],
+		"He lit the far side of the square without crossing it.",
+		&"lantern_eater"
+	],
+	&"belfry_arbalest":
+	[
+		"Belfry Arbalest",
+		&"crossbow",
+		"RARE",
+		[[&"shot", 3], [&"defense", 2]],
+		"Wound with bell rope. Every bolt leaves on the hour.",
 		&"drowned_bellringer"
 	],
 }

@@ -2,7 +2,7 @@ extends RefCounted
 ## The gear of every open dungeon for the content builders: hollow_items.gd,
 ## burrows_items.gd and heart_items.gd in one place. Each of their bosses drops
 ## exactly one thing of its list per run (LootTable.personal), and nothing else in
-## the game gives an item listed in ARMOR or WEAPONS (EquipmentData.dropped_by).
+## the game gives an item listed in ARMOR, WEAPONS or RANGED (EquipmentData.dropped_by).
 
 const HollowItems = preload("res://tools/content/hollow_items.gd")
 const BurrowsItems = preload("res://tools/content/burrows_items.gd")
@@ -40,7 +40,7 @@ static func drops_of(boss: StringName) -> Array[Array]:
 	var out: Array[Array] = []
 	var extras: Array = HeartItems.EXTRAS.get(boss, [])
 	for source: GDScript in sources():
-		for defs: Dictionary in [source.ARMOR, source.WEAPONS]:
+		for defs: Dictionary in [source.ARMOR, source.WEAPONS, source.RANGED]:
 			for id: StringName in defs:
 				if defs[id][5] == boss:
 					out.append([id, 1 if extras.is_empty() else HeartItems.OWN_WEIGHT])
@@ -53,22 +53,33 @@ static func build_weapons(
 	builder: Object, affixes: AffixPool, items: Dictionary[StringName, ItemData]
 ) -> void:
 	for source: GDScript in sources():
-		var icon: Vector2i = source.WEAPON_ICONS
-		for id: StringName in source.WEAPONS:
-			var def: Array = source.WEAPONS[id]
-			var values: Dictionary = {
-				"id": id,
-				"name": def[0],
-				"icon": icon,
-				"rarity": ItemData.Rarity[def[2]],
-				"slot": EquipmentData.Slot.WEAPON,
-				"type": def[1],
-				"mods": def[3],
-				"affixes": affixes,
-				"text": def[4],
-				"dropped_by": boss_name(def[5]),
-			}
-			items[id] = builder.call(
-				&"_save", builder.call(&"_item", values), "res://data/items/%s.tres" % id
-			)
-			icon.x += 1
+		_build_list(builder, affixes, items, source.WEAPONS, source.WEAPON_ICONS)
+		_build_list(builder, affixes, items, source.RANGED, source.RANGED_ICONS)
+
+
+static func _build_list(
+	builder: Object,
+	affixes: AffixPool,
+	items: Dictionary[StringName, ItemData],
+	defs: Dictionary,
+	first_icon: Vector2i
+) -> void:
+	var icon: Vector2i = first_icon
+	for id: StringName in defs:
+		var def: Array = defs[id]
+		var values: Dictionary = {
+			"id": id,
+			"name": def[0],
+			"icon": icon,
+			"rarity": ItemData.Rarity[def[2]],
+			"slot": EquipmentData.Slot.WEAPON,
+			"type": def[1],
+			"mods": def[3],
+			"affixes": affixes,
+			"text": def[4],
+			"dropped_by": boss_name(def[5]),
+		}
+		items[id] = builder.call(
+			&"_save", builder.call(&"_item", values), "res://data/items/%s.tres" % id
+		)
+		icon.x += 1

@@ -1,34 +1,39 @@
 [gd_resource type="Resource" script_class="LootTable" format=3]
 
-[ext_resource type="Script" path="res://src/items/loot_entry.gd" id="1_06myl"]
-[ext_resource type="Resource" path="res://data/items/bellwarden_helm.tres" id="2_skjty"]
-[ext_resource type="Resource" path="res://data/items/threadstalker_hood.tres" id="3_g8omv"]
-[ext_resource type="Resource" path="res://data/items/lampwright_hat.tres" id="4_gs08l"]
-[ext_resource type="Resource" path="res://data/items/wickflame_wand.tres" id="5_rl10x"]
-[ext_resource type="Resource" path="res://data/items/lantern_rod.tres" id="6_sddmg"]
-[ext_resource type="Script" path="res://src/items/loot_table.gd" id="7_sodvj"]
-
-[sub_resource type="Resource" id="Resource_0kqjp"]
-script = ExtResource("1_06myl")
-item = ExtResource("2_skjty")
-
-[sub_resource type="Resource" id="Resource_nx803"]
-script = ExtResource("1_06myl")
-item = ExtResource("3_g8omv")
+[ext_resource type="Script" path="res://src/items/loot_entry.gd" id="1_skjty"]
+[ext_resource type="Resource" path="res://data/items/bellwarden_helm.tres" id="2_g8omv"]
+[ext_resource type="Resource" path="res://data/items/threadstalker_hood.tres" id="3_gs08l"]
+[ext_resource type="Resource" path="res://data/items/lampwright_hat.tres" id="4_rl10x"]
+[ext_resource type="Resource" path="res://data/items/wickflame_wand.tres" id="5_sddmg"]
+[ext_resource type="Resource" path="res://data/items/lantern_rod.tres" id="6_sodvj"]
+[ext_resource type="Resource" path="res://data/items/lamplighters_bow.tres" id="7_0kqjp"]
+[ext_resource type="Script" path="res://src/items/loot_table.gd" id="8_nx803"]
 
 [sub_resource type="Resource" id="Resource_m3va8"]
-script = ExtResource("1_06myl")
-item = ExtResource("4_gs08l")
+script = ExtResource("1_skjty")
+item = ExtResource("2_g8omv")
 
 [sub_resource type="Resource" id="Resource_fgf1m"]
-script = ExtResource("1_06myl")
-item = ExtResource("5_rl10x")
+script = ExtResource("1_skjty")
+item = ExtResource("3_gs08l")
 
 [sub_resource type="Resource" id="Resource_ids1j"]
-script = ExtResource("1_06myl")
-item = ExtResource("6_sddmg")
+script = ExtResource("1_skjty")
+item = ExtResource("4_rl10x")
+
+[sub_resource type="Resource" id="Resource_j84ar"]
+script = ExtResource("1_skjty")
+item = ExtResource("5_sddmg")
+
+[sub_resource type="Resource" id="Resource_1oftr"]
+script = ExtResource("1_skjty")
+item = ExtResource("6_sodvj")
+
+[sub_resource type="Resource" id="Resource_wjhao"]
+script = ExtResource("1_skjty")
+item = ExtResource("7_0kqjp")
 
 [resource]
-script = ExtResource("7_sodvj")
+script = ExtResource("8_nx803")
 personal = true
-entries = Array[ExtResource("1_06myl")]([SubResource("Resource_0kqjp"), SubResource("Resource_nx803"), SubResource("Resource_m3va8"), SubResource("Resource_fgf1m"), SubResource("Resource_ids1j")])
+entries = Array[ExtResource("1_skjty")]([SubResource("Resource_m3va8"), SubResource("Resource_fgf1m"), SubResource("Resource_ids1j"), SubResource("Resource_j84ar"), SubResource("Resource_1oftr"), SubResource("Resource_wjhao")])

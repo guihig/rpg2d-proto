@@ -9,6 +9,8 @@ extends RefCounted
 
 ## Icons of the weapons: atlas cell of the first; the rest follow, in WEAPONS order.
 const WEAPON_ICONS: Vector2i = Vector2i(6, 69)
+## The same for RANGED.
+const RANGED_ICONS: Vector2i = Vector2i(8, 54)
 ## Boss id -> name.
 const BOSSES: Dictionary[StringName, String] = {
 	&"cinder_maw": "the Cinder Maw",
@@ -238,6 +240,27 @@ const WEAPONS: Dictionary[StringName, Array] = {
 		&"marrow_choir"
 	],
 }
+## Bows and crossbows, in the format of WEAPONS; &"shot" as in ranged_content.gd.
+const RANGED: Dictionary[StringName, Array] = {
+	&"ribcage_arbalest":
+	[
+		"Ribcage Arbalest",
+		&"crossbow",
+		"EPIC",
+		[[&"shot", 4], [&"crit_multiplier", 0.2]],
+		"It draws a breath before every shot.",
+		&"marrow_choir"
+	],
+	&"heartstring":
+	[
+		"Heartstring",
+		&"bow",
+		"EPIC",
+		[[&"shot", 4], [&"crit_chance", 0.06], [&"move_speed", 0, 0.03]],
+		"Pluck it once and the whole mountain hears.",
+		&"hollow_warden"
+	],
+}
 ## The sets, in the format of set_content.gd. Any class may wear any of them.
 const SETS: Dictionary[StringName, Array] = {
 	&"vowkeeper":
@@ -334,5 +357,10 @@ const EXTRAS: Dictionary[StringName, Array] = {
 		[&"eldest_root", 2],
 		[&"eldertide_crown", 1],
 		[&"heartgrove_robe", 1],
+		[&"windwhistle", 1],
+		[&"final_word", 1],
+		[&"whisperlatch", 1],
+		[&"soulthread_wand", 1],
+		[&"springwake", 1],
 	],
 }
