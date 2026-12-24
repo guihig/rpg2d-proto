@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="1_nmo5l"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_vqjlm"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kycmd"]
+atlas = ExtResource("1_nmo5l")
+region = Rect2(16, 1936, 16, 16)
+
+[resource]
+script = ExtResource("2_vqjlm")
+id = &"obsidian"
+display_name = "Obsidian"
+icon = SubResource("AtlasTexture_kycmd")
+rarity = 1
+stack_size = 99
+value = 10
+description = "Glass from the Ridge. It cuts back."

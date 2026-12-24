@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_8xdce"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_v7dpf"]
+[ext_resource type="Resource" path="res://data/items/iron_pickaxe.tres" id="3_n5ws8"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="4_hwpbv"]
+
+[sub_resource type="Resource" id="Resource_b3ali"]
+script = ExtResource("1_8xdce")
+kind = 3
+target = &"iron_bar"
+count = 4
+label = "Iron bars smelted"
+
+[resource]
+script = ExtResource("4_hwpbv")
+id = &"smith_3_bars"
+title = "Swing, Don't Scratch"
+giver = "Tovin the Smith"
+objectives = Array[ExtResource("1_8xdce")]([SubResource("Resource_b3ali")])
+requires = Array[StringName]([&"smith_1_ore"])
+offer_lines = PackedStringArray("You\'ve been begging ore off spiders. There\'s iron in the rocks, you know.", "Find a vein by the cliffs, hold on and keep swinging that pickaxe.", "Then smelt four bars here, at my forge. Two ore to a bar.")
+reminder_lines = PackedStringArray("Four iron bars, smelted by you. The veins sit along the north cliffs.")
+complete_lines = PackedStringArray("Straight and clean. That old pickaxe is a disgrace, though. Take this one.")
+reward_gold = 20
+reward_xp = 40
+reward_items = Array[ExtResource("2_v7dpf")]([ExtResource("3_n5ws8")])

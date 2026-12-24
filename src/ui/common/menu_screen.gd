@@ -14,6 +14,8 @@ const RIGHT_X: float = 218.0
 const PAGE_WIDTH: float = 180.0
 const MESSAGE_AT: Vector2 = Vector2(LEFT_X, 196)
 const HINT_AT: Vector2 = Vector2(RIGHT_X, 206)
+## The button that flips the right page between the bag and the materials pouch.
+const POUCH_BUTTON: Rect2 = Rect2(RIGHT_X + 78, 3, 52, 13)
 const TAB_AT: Vector2 = Vector2(48, 7)
 
 var panel: Control
@@ -152,6 +154,16 @@ func scroll_list(parent: Control, rect: Rect2) -> VBoxContainer:
 	list.custom_minimum_size = Vector2(rect.size.x - 5.0, 0)
 	scroll.add_child(list)
 	return list
+
+
+## Focuses the first button of `list` once this frame is over, if it still shows.
+func focus_first(list: Control) -> void:
+	_focus_first.call_deferred(list)
+
+
+func _focus_first(list: Control) -> void:
+	if list.is_visible_in_tree() and list.get_child_count() > 0:
+		(list.get_child(0) as Control).grab_focus()
 
 
 ## The big heading of a page (0 left, 1 right) and a note at its right end.

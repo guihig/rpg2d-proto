@@ -1,17 +1,27 @@
 class_name GatherNode
 extends Node2D
-## A herb patch or ore vein in the open world (GatherData says which). Use it
-## (interact) to harvest: items go to the bag, Gathering XP to the character.
-## A harvested node shows its spent look and grows back after
-## `data.respawn_time` seconds of game time (not saved: a reload regrows it).
-## Night-only herbs (moonpetals) stay closed by day and glow at night.
+## A herb patch or ore vein (GatherData says which). Herbs are picked with one
+## press of `interact`; veins are worked by holding it (the player's Work state).
+## Items go to the bag, skill XP to the character. A harvested node shows its
+## spent look and grows back after `data.respawn_time` seconds of game time (not
+## saved: a reload regrows it). Night-only herbs (moonpetals) stay closed by day
+## and glow at night. Veins in dungeons are there `once` a run: the OpenDungeon
+## listens to `harvested` and calls exhaust() for the ones already taken.
+
+signal harvested
 
 const TEXTURE: Texture2D = preload("res://assets/tilesets/world_atlas.png")
 const GOOD_COLOR: Color = Color("b8e07a")
 const BAD_COLOR: Color = Color(0.8, 0.8, 0.8)
+const GEM_COLOR: Color = Color("ff9ad5")
 const GLOW_COLOR: Color = Color(0.6, 0.85, 1.0)
+const BAR_COLOR: Color = Color("ffcd75")
+const BAR: Rect2 = Rect2(-9, -20, 18, 3)
+const ART_AT: Vector2 = Vector2(0, -6)
 
 @export var data: GatherData
+## Doesn't grow back until the dungeon's next run.
+@export var once: bool = false
 
 ## Seconds until it grows back (0 = ready).
 var regrow_left: float = 0.0
@@ -20,6 +30,8 @@ var _atlas: AtlasTexture
 var _interactable: Interactable
 var _glow: FlickerLight
 var _open: bool = true
+var _bar: Node2D
+var _progress: float = 0.0
 
 
 func _ready() -> void:
@@ -28,21 +40,24 @@ func _ready() -> void:
 	_atlas.atlas = TEXTURE
 	_sprite = Sprite2D.new()
 	_sprite.texture = _atlas
-	_sprite.offset = Vector2(0, -6)
+	_sprite.offset = ART_AT
 	add_child(_sprite)
 	_interactable = Interactable.new()
-	_interactable.prompt = data.verb
+	_interactable.prompt = data.verb if data.work_time <= 0.0 else "%s (hold)" % data.verb
 	_interactable.title = data.display_name
 	_interactable.prompt_offset = Vector2(0, -20)
 	_interactable.interacted.connect(_on_interacted)
 	add_child(_interactable)
 	if data.night_only:
-		_glow = FlickerLight.new()
-		_glow.radius = 36
-		_glow.tint = GLOW_COLOR
-		_glow.strength = 0.9
-		_glow.position = Vector2(0, -6)
-		add_child(_glow)
+		_add_glow(36, GLOW_COLOR, 0.9)
+	elif data.glint.a > 0.0:
+		_add_glow(22, Color(data.glint, 1.0), data.glint.a)
+	_bar = Node2D.new()
+	_bar.z_index = 6
+	_bar.visible = false
+	_bar.draw.connect(_draw_bar)
+	CaveLighting.unshaded(_bar)
+	add_child(_bar)
 	_open = data.is_open(_night())
 	_show_state()
 
@@ -53,27 +68,27 @@ func is_ready() -> bool:
 
 ## Harvests for `character` (the player's). Returns how many items it gave.
 func harvest(character: Character) -> int:
-	if not is_ready():
+	if not is_ready() or not _allows(character):
 		return 0
-	var night: bool = _night()
-	match data.check(character, night):
-		GatherData.Result.CLOSED:
-			_say("It only opens at night", BAD_COLOR)
-			return 0
-		GatherData.Result.LOW_SKILL:
-			_say("Needs Gathering %d" % data.skill_level, BAD_COLOR)
-			return 0
-		GatherData.Result.BAG_FULL:
-			_say("Your bag is full", BAD_COLOR)
-			return 0
-	var count: int = data.gather(character, GameState.rng, night)
+	var count: int = data.gather(character, GameState.rng, _night())
 	_say("+%d %s" % [count, data.item.display_name], GOOD_COLOR)
-	EventBus.skill_xp_gained.emit(GatherData.SKILL, data.xp)
+	EventBus.skill_xp_gained.emit(data.skill, data.xp)
 	EventBus.item_picked_up.emit(data.item)
-	regrow_left = data.respawn_time
-	Audio.play(&"gather_ore" if data.verb == "Mine" else &"gather_herb")
-	_show_state()
+	var gem: ItemData = data.find_gem(character, GameState.rng)
+	if gem != null:
+		_say("%s!" % gem.display_name, GEM_COLOR)
+		EventBus.item_picked_up.emit(gem)
+		Audio.play(&"drop_rare")
+	Audio.play(&"gather_herb" if data.work_time <= 0.0 else &"gather_ore")
+	exhaust()
+	harvested.emit()
 	return count
+
+
+## Taken: it shows its spent look until it grows back.
+func exhaust() -> void:
+	regrow_left = INF if once else data.respawn_time
+	_show_state()
 
 
 ## Whether it can be picked now (grown back, and open at this hour).
@@ -83,8 +98,29 @@ func can_pick() -> bool:
 
 ## Grows back at once (time passed while you rested).
 func regrow_now() -> void:
+	if once:
+		return
 	regrow_left = 0.0
 	_show_state()
+
+
+## How far the work on it is, 0..1 (0 = nobody works on it). The bar takes the
+## place of the prompt.
+func set_progress(ratio: float) -> void:
+	_progress = clampf(ratio, 0.0, 1.0)
+	_bar.visible = _progress > 0.0
+	_interactable.enabled = is_ready() and not _bar.visible
+	_bar.queue_redraw()
+
+
+## One blow of the pickaxe lands (the `blow`th, from 1).
+func struck(blow: int) -> void:
+	Audio.play_at(&"mine_strike", global_position, 0.0, 0.94 + 0.06 * blow)
+	Fx.spark(get_parent(), global_position + ART_AT + Vector2(randf_range(-4, 4), 0))
+	var tween: Tween = create_tween()
+	tween.tween_property(_sprite, "position:x", 1.0, 0.03)
+	tween.tween_property(_sprite, "position:x", -1.0, 0.05)
+	tween.tween_property(_sprite, "position:x", 0.0, 0.04)
 
 
 func _process(delta: float) -> void:
@@ -97,8 +133,35 @@ func _process(delta: float) -> void:
 		_show_state()
 
 
-func _on_interacted(_player: Node2D) -> void:
-	harvest(GameState.ensure_character())
+func _on_interacted(user: Node2D) -> void:
+	var player: Player = user as Player
+	if data.work_time <= 0.0 or player == null:
+		harvest(GameState.ensure_character())
+	elif is_ready() and _allows(player.character):
+		player.state_machine.transition_to(&"Work", {"node": self})
+
+
+## Whether `character` can take it; says why not.
+func _allows(character: Character) -> bool:
+	match data.check(character, _night()):
+		GatherData.Result.CLOSED:
+			_say("It only opens at night", BAD_COLOR)
+		GatherData.Result.LOW_SKILL:
+			_say("Needs %s %d" % [Character.SKILL_NAMES[data.skill], data.skill_level], BAD_COLOR)
+		GatherData.Result.BAG_FULL:
+			_say("Your bag is full", BAD_COLOR)
+		_:
+			return true
+	return false
+
+
+func _add_glow(radius: int, tint: Color, strength: float) -> void:
+	_glow = FlickerLight.new()
+	_glow.radius = radius
+	_glow.tint = tint
+	_glow.strength = strength
+	_glow.position = ART_AT
+	add_child(_glow)
 
 
 func _show_state() -> void:
@@ -109,6 +172,12 @@ func _show_state() -> void:
 	_interactable.enabled = ready
 	if _glow != null:
 		_glow.visible = ready and _open
+
+
+func _draw_bar() -> void:
+	_bar.draw_rect(BAR.grow(1), PixelText.INK)
+	var width: float = roundf(BAR.size.x * _progress)
+	_bar.draw_rect(Rect2(BAR.position, Vector2(width, BAR.size.y)), BAR_COLOR)
 
 
 func _night() -> bool:

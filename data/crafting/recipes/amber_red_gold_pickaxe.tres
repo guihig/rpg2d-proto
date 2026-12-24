@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_yn631"]
+[ext_resource type="Resource" path="res://data/items/red_gold_bar.tres" id="2_wkepi"]
+[ext_resource type="Resource" path="res://data/items/raw_amber.tres" id="3_48qmf"]
+[ext_resource type="Resource" path="res://data/items/opal.tres" id="4_axsqs"]
+[ext_resource type="Resource" path="res://data/items/red_gold_pickaxe.tres" id="5_wuk7i"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_tk7xw"]
+
+[sub_resource type="Resource" id="Resource_x3k2q"]
+script = ExtResource("1_yn631")
+item = ExtResource("2_wkepi")
+count = 3
+
+[sub_resource type="Resource" id="Resource_bschk"]
+script = ExtResource("1_yn631")
+item = ExtResource("3_48qmf")
+count = 4
+
+[sub_resource type="Resource" id="Resource_tkc2c"]
+script = ExtResource("1_yn631")
+item = ExtResource("4_axsqs")
+
+[resource]
+script = ExtResource("6_tk7xw")
+id = &"amber_red_gold_pickaxe"
+output = ExtResource("5_wuk7i")
+ingredients = Array[ExtResource("1_yn631")]([SubResource("Resource_x3k2q"), SubResource("Resource_bschk"), SubResource("Resource_tkc2c")])
+gold_cost = 400
+skill_level = 11
+xp = 520

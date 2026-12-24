@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="1_larps"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_h205m"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ga5rp"]
+atlas = ExtResource("1_larps")
+region = Rect2(128, 1936, 16, 16)
+
+[resource]
+script = ExtResource("2_h205m")
+id = &"opal"
+display_name = "Opal"
+icon = SubResource("AtlasTexture_ga5rp")
+rarity = 2
+stack_size = 99
+value = 90
+description = "Changes its mind, and your gear's."

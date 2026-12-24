@@ -67,6 +67,8 @@ func _ready() -> void:
 	for node: Node in $World.get_children():
 		if node is Camp:
 			_wire_camp(node as Camp)
+		elif node is GatherNode:
+			_wire_vein(node as GatherNode)
 	_wire_village()
 	_refresh_gates()
 	_update_region()
@@ -179,6 +181,15 @@ func _wire_camp(camp: Camp) -> void:
 		camp.phase = Camp.Phase.CLEARED
 	else:
 		camp.cleared.connect(func() -> void: runs().mark(dungeon_id, key))
+
+
+## A vein taken in this run stays empty until the next one.
+func _wire_vein(vein: GatherNode) -> void:
+	var key: StringName = DungeonRuns.vein_key(vein.name)
+	if runs().is_done(dungeon_id, key):
+		vein.exhaust()
+	else:
+		vein.harvested.connect(func() -> void: runs().mark(dungeon_id, key))
 
 
 func _wire_village() -> void:

@@ -101,6 +101,14 @@ const ENEMIES: Dictionary[String, String] = {
 	"lotus_matron": "res://src/entities/enemies/boss/lotus_matron.tscn",
 	"cupbearer": "res://src/entities/enemies/boss/cupbearer.tscn",
 }
+## Rich veins (GatherNode, once a run), off the ways behind the camps: [cell, kind].
+const VEINS: Array[Array] = [
+	[Vector2i(8, 37), &"rich_amber_vein"],
+	[Vector2i(87, 65), &"rich_amber_vein"],
+	[Vector2i(55, 27), &"rich_amber_vein"],
+	[Vector2i(105, 35), &"rich_amber_vein"],
+	[Vector2i(101, 63), &"rich_amber_vein"],
+]
 const CAMPS: Array[Array] = [
 	# The Reed Halls: break the spawn or the gulpers keep coming
 	[Vector2i(88, 71), 11, [GULPER, GULPER, SPOUTLING], ""],

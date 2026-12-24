@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_p07l0"]
+[ext_resource type="Resource" path="res://data/items/obsidian_bar.tres" id="2_1jb37"]
+[ext_resource type="Resource" path="res://data/items/spirit_shard.tres" id="3_3ppvy"]
+[ext_resource type="Resource" path="res://data/items/obsidian_sabatons.tres" id="4_oynth"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="5_uj0ke"]
+
+[sub_resource type="Resource" id="Resource_3dv5m"]
+script = ExtResource("1_p07l0")
+item = ExtResource("2_1jb37")
+count = 3
+
+[sub_resource type="Resource" id="Resource_f1oo6"]
+script = ExtResource("1_p07l0")
+item = ExtResource("3_3ppvy")
+count = 2
+
+[resource]
+script = ExtResource("5_uj0ke")
+id = &"obsidian_sabatons"
+output = ExtResource("4_oynth")
+ingredients = Array[ExtResource("1_p07l0")]([SubResource("Resource_3dv5m"), SubResource("Resource_f1oo6")])
+gold_cost = 160
+skill_level = 6
+xp = 190

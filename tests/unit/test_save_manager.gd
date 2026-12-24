@@ -54,6 +54,16 @@ func test_migrates_v0() -> void:
 	assert_eq(data.character.class_id, "mage")
 
 
+func test_v3_starts_mining_where_gathering_was() -> void:
+	var v2: Dictionary = {
+		"version": 2, "character": {"skills": {"gathering": 500, "smithing": 200}}
+	}
+	var skills: Dictionary = SaveManager.migrate(v2).character.skills
+	assert_eq(skills.mining, 500)
+	assert_eq(skills.gathering, 500, "Herbalism goes on too")
+	assert_eq(skills.smithing, 200)
+
+
 func test_newer_version_is_refused() -> void:
 	assert_eq(SaveManager.migrate({"version": SaveManager.VERSION + 1}), {})
 	assert_push_error("newer than the game")

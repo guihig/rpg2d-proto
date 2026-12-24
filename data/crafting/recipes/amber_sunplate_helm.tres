@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_li3tt"]
+[ext_resource type="Resource" path="res://data/items/red_gold_bar.tres" id="2_7hydu"]
+[ext_resource type="Resource" path="res://data/items/spirit_shard.tres" id="3_kx5ru"]
+[ext_resource type="Resource" path="res://data/items/sunplate_helm.tres" id="4_nujqb"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="5_baoia"]
+
+[sub_resource type="Resource" id="Resource_mg4vl"]
+script = ExtResource("1_li3tt")
+item = ExtResource("2_7hydu")
+count = 4
+
+[sub_resource type="Resource" id="Resource_1nvb7"]
+script = ExtResource("1_li3tt")
+item = ExtResource("3_kx5ru")
+count = 2
+
+[resource]
+script = ExtResource("5_baoia")
+id = &"amber_sunplate_helm"
+output = ExtResource("4_nujqb")
+ingredients = Array[ExtResource("1_li3tt")]([SubResource("Resource_mg4vl"), SubResource("Resource_1nvb7")])
+gold_cost = 450
+skill_level = 10
+xp = 560

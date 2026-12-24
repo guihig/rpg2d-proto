@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_cg3l7"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_6k3v0"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_hrjrt"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_8bn3s"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sbj2b"]
+atlas = ExtResource("2_6k3v0")
+region = Rect2(0, 1952, 16, 16)
+
+[sub_resource type="Resource" id="Resource_tci6c"]
+script = ExtResource("3_hrjrt")
+stat = &"defense"
+flat = 2.0
+
+[resource]
+script = ExtResource("4_8bn3s")
+slot = 6
+modifiers = Array[ExtResource("3_hrjrt")]([SubResource("Resource_tci6c")])
+affix_pool = ExtResource("1_cg3l7")
+look = &"ironlink_cape"
+id = &"ironlink_cape"
+display_name = "Ironlink Cape"
+icon = SubResource("AtlasTexture_sbj2b")
+rarity = 1
+value = 20
+description = "It doesn't flutter. It clinks."

@@ -3,7 +3,7 @@ extends Node
 ## Never stores node paths or resources: only ids and plain values.
 ## Bump VERSION when the format changes and add a step to _migrate().
 
-const VERSION: int = 2
+const VERSION: int = 3
 
 ## Overridable (tests point it at a scratch folder).
 var save_dir: String = "user://saves/"
@@ -85,6 +85,13 @@ func migrate(data: Dictionary) -> Dictionary:
 			1:
 				# v2 replaced talent branches with the wheel: refund every point.
 				(data.get("character", {}) as Dictionary)["talents"] = []
+			2:
+				# v3 split Mining from Gathering (now Herbalism): both go on from
+				# what was learned together.
+				var hero: Dictionary = data.get("character", {})
+				var skills: Dictionary = hero.get("skills", {})
+				if skills.has("gathering"):
+					skills["mining"] = skills["gathering"]
 		version += 1
 		data["version"] = version
 	return data

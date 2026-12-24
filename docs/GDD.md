@@ -36,8 +36,8 @@ heavy (x1.5, pierce 1). Both use **arrows**, bought or made at the forge; wands 
 | Arrow | Damage | From |
 |---|---|---|
 | Plain | +0 | shops, 25 for 3 gold; forge, 30 from an iron ore |
-| Barbed | +1 | shops, 25 for 12 gold; forge (Smithing 2) |
-| Ember | +2, pierces 1 | forge only (Smithing 4), 40 at a time |
+| Barbed | +1 | shops, 25 for 12 gold; forge (Blacksmithing 2) |
+| Ember | +2, pierces 1 | forge only (Blacksmithing 4), 40 at a time |
 
 A shot costs an arrow, the volley two, skills none. The best arrows go first unless you pick a
 stack in the bag. With none left the ranger fights with the spear in hand; the others lose only C.
@@ -100,8 +100,9 @@ Warrior and Rogue skills cost no mana (their pools are tiny); cooldowns gate the
 ## Progression
 - Character level 1–30 (MVP: 1–10).
 - Skill levels 1–50 by use (weapon skills, magic schools, gathering).
-  Non-combat skills so far: Smithing (forge), Gathering (herb patches and ore veins in the
-  zones; each zone's herb needs a level) and Alchemy (potions at Wren's cauldron).
+  Non-combat skills so far: Mining (veins outdoors and rich ones in dungeons), Blacksmithing
+  (bars, metal gear, improving gear), Herbalism (each zone's herb needs a level) and Alchemy
+  (potions at Wren's cauldron). Next: Skinning, Leatherworking, Fishing, Cooking, camps.
 - Day and night (20-minute days on the world clock): night outdoors is darker (a lantern
   lights the way), camps fight a level higher for more XP, wisps and shades come out, and
   moonpetals open. Risk for reward; nothing forces you out at night. Campfires (Haven and

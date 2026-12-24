@@ -6,6 +6,7 @@ extends BookPage
 ## same way.
 ##   Enter/click/A: equip or use · X/Delete/right-click: drop
 ##   O/Y or the Sort button: sort + stack · B/Tab/Esc: close
+##   G or the button by the heading: flip to the materials pouch (and the tools)
 
 const SLOT_SIZE: Vector2 = BookArt.SLOT_SIZE
 ## The backpack (panel coordinates) shows this many rows and scrolls.
@@ -50,7 +51,8 @@ const EQUIP_AT: Array[Vector2] = [
 const EQUIP_HINTS: Array[String] = ["H", "S", "C", "K", "L", "F", "W", "O", "R", "E"]
 const PORTRAIT: Rect2 = Rect2(60, 20, 70, 68)
 const STATS_Y: float = 126.0
-const SKILLS_Y: float = 162.0
+const SKILLS_Y: float = 161.0
+const SKILL_PITCH: float = 10.0
 
 var _bag_buttons: Array[Button] = []
 var _equip_buttons: Dictionary[EquipmentData.Slot, Button] = {}
@@ -58,6 +60,9 @@ var _bag_slot_buttons: Array[Button] = []
 var _focused_bag_slot: int = -1
 var _focused_bag: int = -1
 var _focused_equip: int = -1
+## The pouch and the tools are on show instead of the backpack and the bags.
+var _in_pouch: bool = false
+var _flip: Button
 ## First backpack row on show.
 var _top_row: int = 0
 
@@ -85,11 +90,8 @@ func _build(_parent: Control) -> void:
 
 
 func _on_open() -> void:
-	hint("Enter: use   X: drop   O: sort")
-	_top_row = 0
-	_sync_buttons()
-	(_bag_buttons[0] as Button).grab_focus()
-	_ink.queue_redraw()
+	hint("Enter: use   X: drop   O: sort   G: materials")
+	_show_pouch(false)
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -97,10 +99,28 @@ func _unhandled_input(event: InputEvent) -> void:
 		_sort()
 	elif visible and event.is_action_pressed(&"drop_item") and _focused_bag >= 0:
 		_drop(_focused_bag)
+	elif visible and event.is_action_pressed(&"pouch"):
+		_show_pouch(not _in_pouch)
 	else:
 		super._unhandled_input(event)
 		return
 	get_viewport().set_input_as_handled()
+
+
+## Shows the materials pouch (or the backpack again) on the right page.
+func _show_pouch(pouch: bool) -> void:
+	_in_pouch = pouch
+	_flip.text = "Bag" if pouch else "Materials"
+	_top_row = 0
+	set_heading_text(character())
+	_sync_buttons()
+	(_bag_buttons[0] as Button).grab_focus()
+	_on_focus(0, -1)
+
+
+## What the grid shows: the backpack or the pouch.
+func _shown() -> Inventory:
+	return character().inventory.pouch if _in_pouch else character().inventory
 
 
 func _gui_scroll(event: InputEvent) -> void:
@@ -117,12 +137,7 @@ func _gui_scroll(event: InputEvent) -> void:
 
 
 func _build_buttons() -> void:
-	for i: int in BagSlots.MAX_SIZE:
-		var button: Button = _make_button(Vector2.ZERO)
-		button.pressed.connect(_activate_bag.bind(i))
-		button.focus_entered.connect(_on_bag_focus.bind(i))
-		button.gui_input.connect(_on_bag_gui_input.bind(i))
-		_bag_buttons.append(button)
+	_add_grid_buttons(BagSlots.MAX_SIZE)
 	for n: int in EQUIP_SLOTS.size():
 		var slot: EquipmentData.Slot = EQUIP_SLOTS[n]
 		var button: Button = _make_button(EQUIP_AT[n])
@@ -135,6 +150,18 @@ func _build_buttons() -> void:
 		button.focus_entered.connect(_on_bag_slot_focus.bind(n))
 		_bag_slot_buttons.append(button)
 	UiTheme.small_button(panel, "Sort", SORT_RECT).pressed.connect(_sort)
+	_flip = UiTheme.small_button(panel, "Materials", POUCH_BUTTON)
+	_flip.pressed.connect(func() -> void: _show_pouch(not _in_pouch))
+
+
+## Buttons over the grid, up to `count` of them (a pouch can outgrow any bag).
+func _add_grid_buttons(count: int) -> void:
+	for i: int in range(_bag_buttons.size(), count):
+		var button: Button = _make_button(Vector2.ZERO)
+		button.pressed.connect(_activate_bag.bind(i))
+		button.focus_entered.connect(_on_bag_focus.bind(i))
+		button.gui_input.connect(_on_bag_gui_input.bind(i))
+		_bag_buttons.append(button)
 
 
 func _make_button(at: Vector2) -> Button:
@@ -172,7 +199,7 @@ func _on_bag_slot_focus(index: int) -> void:
 
 
 func _rows() -> int:
-	return ceili(float(character().inventory.size()) / GRID_COLUMNS)
+	return ceili(float(_shown().size()) / GRID_COLUMNS)
 
 
 func _scroll_to(row: int) -> void:
@@ -184,7 +211,8 @@ func _scroll_to(row: int) -> void:
 ## Places the buttons for the rows on show. The row just above and just below
 ## keep an unseen strip of button at the edge, so the arrow keys can scroll.
 func _sync_buttons() -> void:
-	var size: int = character().inventory.size()
+	var size: int = _shown().size()
+	_add_grid_buttons(size)
 	for i: int in _bag_buttons.size():
 		var row: int = i / GRID_COLUMNS - _top_row
 		var button: Button = _bag_buttons[i]
@@ -198,6 +226,8 @@ func _sync_buttons() -> void:
 			button.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	if _focused_bag >= size:
 		_bag_buttons[size - 1].grab_focus()
+	for n: int in _bag_slot_buttons.size():
+		_bag_slot_buttons[n].visible = not _in_pouch or n < ToolBelt.KINDS.size()
 
 
 func _on_bag_gui_input(event: InputEvent, index: int) -> void:
@@ -212,10 +242,16 @@ func _on_bag_gui_input(event: InputEvent, index: int) -> void:
 
 func _activate_bag(index: int) -> void:
 	var player: Player = _player()
-	var stack: ItemStack = player.character.inventory.slots[index]
+	var stack: ItemStack = _shown().slots[index]
 	if stack == null:
 		return
-	if stack.item is BagData:
+	if _in_pouch:
+		say("Forges, cauldrons and quests take it from here.")
+	elif stack.item is ToolData:
+		if player.character.belt.equip_from(index):
+			say("You work with the %s now." % stack.item.display_name, Paper.GOOD)
+			Audio.play(&"equip")
+	elif stack.item is BagData:
 		var problem: String = player.character.bags.equip_from(index)
 		if problem == "":
 			Audio.play(&"equip")
@@ -255,6 +291,9 @@ func _activate_equip(slot: EquipmentData.Slot) -> void:
 
 
 func _activate_bag_slot(index: int) -> void:
+	if _in_pouch:
+		say("Use a better tool from your bag to swap it.")
+		return
 	var bags: BagSlots = _player().character.bags
 	var bag: BagData = bags.bag(index)
 	if bag == null:
@@ -273,14 +312,14 @@ func _activate_bag_slot(index: int) -> void:
 func _sort() -> void:
 	var character: Character = _player().character
 	character.inventory.sort(character.class_data)
-	say("Bag sorted.", Paper.DIM)
+	say("Bag and materials sorted.", Paper.DIM)
 	Audio.play(&"sort")
 	_ink.queue_redraw()
 
 
 func _drop(index: int) -> void:
 	var player: Player = _player()
-	var stack: ItemStack = player.character.inventory.take(index)
+	var stack: ItemStack = _shown().take(index)
 	if stack == null:
 		return
 	var pickup: ItemPickup = PICKUP_SCENE.instantiate()
@@ -321,7 +360,7 @@ func _draw_pages() -> void:
 ## Headings change with the gold and the level, so they are set while drawing.
 func set_heading_text(hero: Character) -> void:
 	_headings[0] = [hero.class_data.display_name, "Level %d" % hero.level]
-	_headings[1] = ["Bag", "%d gold" % hero.gold]
+	_headings[1] = ["Materials" if _in_pouch else "Bag", "%d gold" % hero.gold]
 
 
 ## The hero as they look now (their gear), between the gear slots.
@@ -382,7 +421,7 @@ func _draw_skills(hero: Character) -> void:
 		rows.append([Character.SKILL_NAMES[skill], str(level), ratio])
 	var half: int = ceili(rows.size() / 2.0)
 	for i: int in rows.size():
-		var at: Vector2 = Vector2(LEFT_X + (i / half) * 96.0, SKILLS_Y + (i % half) * 12.0)
+		var at: Vector2 = Vector2(LEFT_X + (i / half) * 96.0, SKILLS_Y + (i % half) * SKILL_PITCH)
 		BookArt.ink(_ink, at, rows[i][0], Paper.DIM)
 		BookArt.ink(_ink, at + Vector2(84, 0), rows[i][1], Paper.INK, PixelText.Align.RIGHT)
 		_ink.draw_rect(Rect2(at + Vector2(0, 2), Vector2(84, 2)), Color(Paper.FAINT, 0.6))
@@ -410,7 +449,7 @@ func _draw_set(hero: Character, gear_set: GearSetData) -> void:
 
 
 func _draw_bag(hero: Character) -> void:
-	var inventory: Inventory = hero.inventory
+	var inventory: Inventory = _shown()
 	var first: int = _top_row * GRID_COLUMNS
 	for i: int in range(first, mini(first + GRID_ROWS * GRID_COLUMNS, inventory.size())):
 		var cell: Vector2 = Vector2(i % GRID_COLUMNS, i / GRID_COLUMNS - _top_row) * GRID_PITCH
@@ -427,14 +466,12 @@ func _draw_bag(hero: Character) -> void:
 			),
 			Paper.DIM
 		)
-	for n: int in BagSlots.COUNT:
-		BookArt.slot(
-			_ink,
-			BAGS_ORIGIN + Vector2(n * GRID_PITCH, 0),
-			hero.bags.bags[n],
-			_focused_bag_slot == n,
-			"+"
-		)
+	var below: Array[ItemStack] = hero.bags.bags
+	if _in_pouch:
+		below = hero.belt.tools.values()
+	for n: int in below.size():
+		var at: Vector2 = BAGS_ORIGIN + Vector2(n * GRID_PITCH, 0)
+		BookArt.slot(_ink, at, below[n], _focused_bag_slot == n, "+")
 	BookArt.ink(
 		_ink,
 		Vector2(RIGHT_X + 142, 102),
@@ -446,10 +483,12 @@ func _draw_bag(hero: Character) -> void:
 
 
 func _focused_stack(hero: Character) -> ItemStack:
-	if _focused_bag >= 0 and _focused_bag < hero.inventory.size():
-		return hero.inventory.slots[_focused_bag]
+	if _focused_bag >= 0 and _focused_bag < _shown().size():
+		return _shown().slots[_focused_bag]
 	if _focused_equip >= 0:
 		return hero.equipped(_focused_equip as EquipmentData.Slot)
+	if _focused_bag_slot >= 0 and _in_pouch:
+		return hero.belt.tools.values()[_focused_bag_slot]
 	if _focused_bag_slot >= 0:
 		return hero.bags.bags[_focused_bag_slot]
 	return null

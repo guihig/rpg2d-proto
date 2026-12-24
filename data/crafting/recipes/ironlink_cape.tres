@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_wsy0n"]
+[ext_resource type="Resource" path="res://data/items/iron_bar.tres" id="2_aod7r"]
+[ext_resource type="Resource" path="res://data/items/spider_silk.tres" id="3_7qse1"]
+[ext_resource type="Resource" path="res://data/items/ironlink_cape.tres" id="4_sdalg"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="5_ujhau"]
+
+[sub_resource type="Resource" id="Resource_peflu"]
+script = ExtResource("1_wsy0n")
+item = ExtResource("2_aod7r")
+count = 2
+
+[sub_resource type="Resource" id="Resource_t56ws"]
+script = ExtResource("1_wsy0n")
+item = ExtResource("3_7qse1")
+count = 3
+
+[resource]
+script = ExtResource("5_ujhau")
+id = &"ironlink_cape"
+output = ExtResource("4_sdalg")
+ingredients = Array[ExtResource("1_wsy0n")]([SubResource("Resource_peflu"), SubResource("Resource_t56ws")])
+gold_cost = 15
+skill_level = 2
+xp = 50

@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_dcu7t"]
+[ext_resource type="Resource" path="res://data/items/steel_bar.tres" id="2_st3oq"]
+[ext_resource type="Resource" path="res://data/items/spider_silk.tres" id="3_76i6b"]
+[ext_resource type="Resource" path="res://data/items/steel_sabatons.tres" id="4_ybdh5"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="5_myeat"]
+
+[sub_resource type="Resource" id="Resource_rsy7d"]
+script = ExtResource("1_dcu7t")
+item = ExtResource("2_st3oq")
+count = 2
+
+[sub_resource type="Resource" id="Resource_etc46"]
+script = ExtResource("1_dcu7t")
+item = ExtResource("3_76i6b")
+count = 2
+
+[resource]
+script = ExtResource("5_myeat")
+id = &"steel_sabatons"
+output = ExtResource("4_ybdh5")
+ingredients = Array[ExtResource("1_dcu7t")]([SubResource("Resource_rsy7d"), SubResource("Resource_etc46")])
+gold_cost = 45
+skill_level = 3
+xp = 90

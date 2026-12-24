@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_78dkb"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_ed64b"]
+[ext_resource type="Resource" path="res://data/items/opal.tres" id="3_ptmr2"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="4_fwkfs"]
+
+[sub_resource type="Resource" id="Resource_nogmu"]
+script = ExtResource("1_78dkb")
+kind = 1
+target = &"red_gold_ore"
+count = 6
+label = "Red gold ore"
+
+[resource]
+script = ExtResource("4_fwkfs")
+id = &"orrin_red_gold"
+title = "The Red in the Rock"
+giver = "Orrin Brasshand"
+objectives = Array[ExtResource("1_78dkb")]([SubResource("Resource_nogmu")])
+requires = Array[StringName]([&"elder_across"])
+offer_lines = PackedStringArray("Amber I have. What I want is red gold, from the Mesa, where the rock bleeds.", "Six pieces. Mind your fingers: Mining 12, or it laughs at you.")
+reminder_lines = PackedStringArray("Six red gold ore, from Redstep Mesa. The tombs hide fatter veins, they say.")
+complete_lines = PackedStringArray("Look at it. Look. Here, an opal. You brought me something better.")
+reward_gold = 200
+reward_xp = 900
+reward_items = Array[ExtResource("2_ed64b")]([ExtResource("3_ptmr2"), ExtResource("3_ptmr2")])
+reward_gear_tier = 2

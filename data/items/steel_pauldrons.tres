@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_a87il"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_c565w"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_osceq"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_v2gei"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4cmou"]
+atlas = ExtResource("2_c565w")
+region = Rect2(16, 1952, 16, 16)
+
+[sub_resource type="Resource" id="Resource_by2gi"]
+script = ExtResource("3_osceq")
+stat = &"defense"
+flat = 3.0
+
+[sub_resource type="Resource" id="Resource_g6neo"]
+script = ExtResource("3_osceq")
+stat = &"max_hp"
+flat = 2.0
+
+[resource]
+script = ExtResource("4_v2gei")
+slot = 4
+modifiers = Array[ExtResource("3_osceq")]([SubResource("Resource_by2gi"), SubResource("Resource_g6neo")])
+affix_pool = ExtResource("1_a87il")
+look = &"steel_pauldrons"
+id = &"steel_pauldrons"
+display_name = "Steel Pauldrons"
+icon = SubResource("AtlasTexture_4cmou")
+rarity = 2
+value = 60
+description = "They turn a blow, and heads."

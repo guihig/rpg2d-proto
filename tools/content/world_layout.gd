@@ -517,7 +517,8 @@ const RESTS: Array[Vector2i] = [
 ]
 
 ## Gathering nodes (GatherNode): [cell, kind] where kind is a
-## data/gathering/<kind>.tres. One herb per zone, iron veins by the rocks.
+## data/gathering/<kind>.tres. One herb per zone; veins by the rocks, one
+## metal per stretch of the land (mining_content.gd).
 const GATHER: Array[Array] = [
 	# Hearthmeadow: sunleaf; iron veins at the old quarry and the north rocks.
 	[Vector2i(-3, 24), &"sunleaf"],
@@ -580,6 +581,42 @@ const GATHER: Array[Array] = [
 	[Vector2i(180, 0), &"bogbloom"],
 	[Vector2i(178, -90), &"emberroot"],
 	[Vector2i(120, -106), &"emberroot"],
+	# Hearthmeadow: more iron, by the quarry, the Burrows and the hills around.
+	[Vector2i(-23, -11), &"iron_vein"],
+	[Vector2i(49, 43), &"iron_vein"],
+	[Vector2i(38, -25), &"iron_vein"],
+	[Vector2i(55, -21), &"iron_vein"],
+	[Vector2i(47, -38), &"iron_vein"],
+	[Vector2i(60, 4), &"iron_vein"],
+	[Vector2i(-32, 31), &"iron_vein"],
+	# Coal: Whisperwood's rocks and the dry edges of Mirefen.
+	[Vector2i(66, -71), &"coal_vein"],
+	[Vector2i(-43, -23), &"coal_vein"],
+	[Vector2i(-51, -92), &"coal_vein"],
+	[Vector2i(68, -91), &"coal_vein"],
+	[Vector2i(-8, -70), &"coal_vein"],
+	[Vector2i(-48, -39), &"coal_vein"],
+	[Vector2i(-22, -85), &"coal_vein"],
+	[Vector2i(-44, -106), &"coal_vein"],
+	[Vector2i(154, -27), &"coal_vein"],
+	[Vector2i(83, -27), &"coal_vein"],
+	[Vector2i(130, -24), &"coal_vein"],
+	[Vector2i(57, 37), &"coal_vein"],
+	[Vector2i(85, -39), &"coal_vein"],
+	[Vector2i(75, -33), &"coal_vein"],
+	[Vector2i(141, -27), &"coal_vein"],
+	# Ashen Ridge: obsidian where the lava cooled, and iron.
+	[Vector2i(159, -94), &"obsidian_vein"],
+	[Vector2i(174, -74), &"obsidian_vein"],
+	[Vector2i(74, -52), &"obsidian_vein"],
+	[Vector2i(170, -101), &"obsidian_vein"],
+	[Vector2i(146, -39), &"obsidian_vein"],
+	[Vector2i(166, -83), &"obsidian_vein"],
+	[Vector2i(75, -80), &"obsidian_vein"],
+	[Vector2i(127, -84), &"obsidian_vein"],
+	[Vector2i(158, -106), &"iron_vein"],
+	[Vector2i(74, -72), &"iron_vein"],
+	[Vector2i(155, -35), &"iron_vein"],
 ]
 
 ## Enemy camps: cell, members (enemy ids), level.

@@ -358,6 +358,20 @@ weak spots, and ideas not yet done. Update it when you finish a feature (alongsi
     - The bot used to shake in place for minutes when two goals took turns: every new path sent it back
       to the middle of its own cell. Fixed in `_steer`.
 
+44. **Mining and Blacksmithing** (2026-12-24), user: "gathering other than herbalism, mining (ore
+    veins) inside dungeons or in the open world", then "add blacksmithing, skinning, leatherworking
+    to the plan" and "start on mining and blacksmithing". First of five planned updates (ROADMAP).
+    - Gathering split in two. The old skill keeps its saved id (`gathering`) and shows as Herbalism;
+      Mining starts at its level in old saves (save version 3). Smithing only changed its name.
+    - Veins take about 1.5 s of holding E and a hit stops you; herbs stay instant. Working is the
+      risk that makes a vein in a dungeon camp a choice.
+    - Bars stand between ore and gear, so every forge recipe that took ore was changed. A bar is two
+      ore, and recipes ask for about half as many bars as they asked for ore.
+    - Materials left the bag for a pouch that never fills: four new ores, bars and gems would have
+      taken the whole backpack.
+    - Improving is small on purpose (4% a step, three steps): it keeps a liked piece useful for a
+      level or two and never beats the next rarity. Plain pieces without numbers can't be improved.
+
 ## Design decisions and why
 - **Crafting** (`tools/content/craft_content.gd`):
   - Recipes make items that also drop, so crafting is a reliable path to gear, not the only
@@ -373,6 +387,12 @@ weak spots, and ideas not yet done. Update it when you finish a feature (alongsi
   - The new drops had to fit the "< 0.5 items per kill" test: shades and wisps got a higher
     nothing weight (12 and 10), so they now drop a bit less of everything else. Spiders drop
     silk on top (~0.36 items per kill, was ~0.28).
+- **Mining and Blacksmithing** (`tools/content/mining_content.gd`):
+  - Ore: iron, coal, obsidian, raw amber, red gold at Mining 1/3/6/8/12, 15/24/45/80/110 XP;
+    a rich vein gives 3–5 ore and 2.5 times the XP. Gems: 4–8% per vein, three times that in rich ones.
+  - Improving takes one bar for the first step, two and three for the next (common and uncommon iron,
+    rare steel, epic and legendary obsidian; tier 2 amber, epics red gold).
+  - A reroll never gives the same bonus back, so a gem always changes something.
 - **Talent wheel:**
   - Points come from levels and from the skills you fight with, so using your weapon also
     grows the wheel. Smithing, Gathering and Alchemy give none.
@@ -558,7 +578,14 @@ Ridge, 300 s: warrior 71 hits taken / 1 death / 342 XP per minute, ranger 26 / 1
 One run each, so read them loosely. A level takes 1.2–1.8 bot minutes. `HERO_HIT` from level 10
 on is what the bots' heroes hit for in tier 2 gear.
 
+- **Mining ("gather" hunts, 90 s, one run each):** 7–9 harvests a minute, 4–8 of 10–14 a vein. A bot that
+  stops for everything earns 24–75% of the hunting XP (meadow 49 against 81 a minute, dunes 426 against
+  739, mire 98 against 407), so gathering costs levels; one seed each, so read them loosely.
+
 ## Known issues / weak spots
+- Resting twice at a campfire regrows every vein and starts a new raid day at once. To fix with the
+  camps update.
+- Smithing costs and vein XP are guesses; no bot crafts its way up yet.
 - Amberlands: no raid yet, so legendary armor and ranged weapons of tier 1 stay good for a while.
 - The two Amberlands dungeons are hard for the ranger and the mage (King of Hours, Cupbearer). Knobs:
   `phase_cooldowns` and the pattern damage in `tombs_content.gd` and `cistern_content.gd`. A run gives
@@ -602,8 +629,7 @@ on is what the bots' heroes hit for in tier 2 gear.
 - Class skills follow-ups: skill-specific hit effects
   (bursts reuse the plain projectile look), the bot never uses Blink to escape well (it only blinks when
   already facing away).
-- Crafting, next steps: upgrading an item's affixes at the forge; Alchemy beyond healing
-  (buffs, mana once spells use it); gathering tools or a short channel time; nodes that
+- Crafting, next steps: Alchemy beyond healing (buffs, mana once spells use it); nodes that
   remember being picked across a reload.
 - A "transmog"-style look override; accessory slots; set bonuses; affixes that suit the
   weapon (a wand can roll attack).

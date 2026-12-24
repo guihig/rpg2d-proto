@@ -11,5 +11,9 @@ extends ItemData
 @export var look: StringName = &"arrow"
 
 
+func is_material() -> bool:
+	return false
+
+
 func get_type_label() -> String:
 	return "Arrow"

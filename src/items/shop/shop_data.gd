@@ -43,19 +43,21 @@ func buy(character: Character, stock_index: int) -> Result:
 	return Result.OK
 
 
-## Sells one item (or bundle) from bag slot `index`. Returns the gold earned (0 if nothing).
-static func sell(character: Character, index: int) -> int:
-	var stack: ItemStack = character.inventory.slots[index]
+## Sells one item (or bundle) from slot `index` of the bag, or of `from` (the
+## materials pouch). Returns the gold earned (0 if nothing).
+static func sell(character: Character, index: int, from: Inventory = null) -> int:
+	var bag: Inventory = from if from != null else character.inventory
+	var stack: ItemStack = bag.slots[index]
 	if stack == null:
 		return 0
 	var price: int = sell_price(stack)
-	character.inventory.take(index, stack.item.bundle)
+	bag.take(index, stack.item.bundle)
 	character.add_gold(price)
 	return price
 
 
 static func _fits(inventory: Inventory, stack: ItemStack) -> bool:
-	if inventory.free_slot() >= 0:
+	if inventory.free_slot() >= 0 or inventory.goes_in_pouch(stack.item):
 		return true
 	if stack.is_unique():
 		return false

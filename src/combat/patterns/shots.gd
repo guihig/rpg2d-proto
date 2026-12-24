@@ -4,12 +4,15 @@ extends RefCounted
 ## weapon's and the arrow's part added. Pure, for tests.
 
 
-## `ammo` is null for wands. The class's pattern is never changed.
-static func build(base: BulletPattern, weapon: EquipmentData, ammo: AmmoData) -> BulletPattern:
+## `ammo` is null for wands; `extra` is damage on top (the weapon's upgrades).
+## The class's pattern is never changed.
+static func build(
+	base: BulletPattern, weapon: EquipmentData, ammo: AmmoData, extra: int = 0
+) -> BulletPattern:
 	if base == null or weapon == null:
 		return base
 	var shot: BulletPattern = base.duplicate()
-	shot.damage += weapon.shot_damage
+	shot.damage += weapon.shot_damage + extra
 	shot.power *= weapon.shot_power
 	shot.speed *= weapon.shot_speed
 	shot.pierce += weapon.shot_pierce

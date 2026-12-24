@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_5n5e8"]
+[ext_resource type="Resource" path="res://data/items/iron_bar.tres" id="2_4jwdb"]
+[ext_resource type="Resource" path="res://data/items/spider_silk.tres" id="3_nv16r"]
+[ext_resource type="Resource" path="res://data/items/iron_pickaxe.tres" id="4_s7xye"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="5_ceui2"]
+
+[sub_resource type="Resource" id="Resource_hn2a5"]
+script = ExtResource("1_5n5e8")
+item = ExtResource("2_4jwdb")
+count = 3
+
+[sub_resource type="Resource" id="Resource_mojvu"]
+script = ExtResource("1_5n5e8")
+item = ExtResource("3_nv16r")
+count = 2
+
+[resource]
+script = ExtResource("5_ceui2")
+id = &"iron_pickaxe"
+output = ExtResource("4_s7xye")
+ingredients = Array[ExtResource("1_5n5e8")]([SubResource("Resource_hn2a5"), SubResource("Resource_mojvu")])
+gold_cost = 15
+skill_level = 2
+xp = 50

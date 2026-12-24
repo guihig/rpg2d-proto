@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_ghvl6"]
+[ext_resource type="Resource" path="res://data/items/iron_bar.tres" id="2_qt8i3"]
+[ext_resource type="Resource" path="res://data/items/kettle_helm.tres" id="3_clg51"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="4_8cdbp"]
+
+[sub_resource type="Resource" id="Resource_hvpyi"]
+script = ExtResource("1_ghvl6")
+item = ExtResource("2_qt8i3")
+count = 3
+
+[resource]
+script = ExtResource("4_8cdbp")
+id = &"kettle_helm"
+output = ExtResource("3_clg51")
+ingredients = Array[ExtResource("1_ghvl6")]([SubResource("Resource_hvpyi")])
+gold_cost = 12
+xp = 45

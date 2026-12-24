@@ -468,6 +468,22 @@ const GATHER: Array[Array] = [
 	[Vector2i(164, -52), &"amber_vein"],
 	[Vector2i(186, 12), &"amber_vein"],
 	[Vector2i(208, -20), &"amber_vein"],
+	[Vector2i(40, -36), &"amber_vein"],
+	[Vector2i(1, -46), &"amber_vein"],
+	[Vector2i(153, 72), &"amber_vein"],
+	[Vector2i(71, 27), &"amber_vein"],
+	[Vector2i(166, 48), &"amber_vein"],
+	[Vector2i(115, -65), &"amber_vein"],
+	# Red gold: only in the rock of Redstep Mesa.
+	[Vector2i(188, 51), &"red_gold_vein"],
+	[Vector2i(186, -79), &"red_gold_vein"],
+	[Vector2i(223, -55), &"red_gold_vein"],
+	[Vector2i(124, -81), &"red_gold_vein"],
+	[Vector2i(204, -84), &"red_gold_vein"],
+	[Vector2i(213, 39), &"red_gold_vein"],
+	[Vector2i(195, -4), &"red_gold_vein"],
+	[Vector2i(170, -25), &"red_gold_vein"],
+	[Vector2i(137, -54), &"red_gold_vein"],
 ]
 
 const CAMPS: Array[Dictionary] = [

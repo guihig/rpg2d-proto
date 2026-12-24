@@ -46,6 +46,13 @@ func is_usable() -> bool:
 	return heal_amount > 0
 
 
+## Ore, herbs, silk…: things only recipes and quests want. The hero keeps them
+## in the pouch (Inventory.pouch), not in the bag. Subclasses that are something
+## else say so.
+func is_material() -> bool:
+	return not is_usable()
+
+
 ## Short type line for tooltips ("Consumable", "Sword", …).
 func get_type_label() -> String:
 	return "Consumable" if is_usable() else "Material"

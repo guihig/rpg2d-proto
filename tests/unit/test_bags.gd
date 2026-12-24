@@ -10,9 +10,9 @@ func _bag(id: StringName) -> ItemStack:
 
 
 func _fill(inv: Inventory, count: int) -> void:
-	var ore: ItemData = ItemDB.get_item(&"iron_ore")
+	var potion: ItemData = ItemDB.get_item(&"health_potion")
 	for i: int in count:
-		inv.slots[i] = ItemStack.new(ore, 1)
+		inv.slots[i] = ItemStack.new(potion, 1)
 
 
 func test_new_character_has_base_backpack_and_empty_bag_slots() -> void:
@@ -68,14 +68,14 @@ func test_unequip_moves_items_in_and_needs_room() -> void:
 		c.inventory.slots[i] = null
 	assert_eq(c.bags.unequip(0), "")
 	assert_eq(c.inventory.size(), 16)
-	var ore: int = 0
+	var potions: int = 0
 	var bags: int = 0
 	for stack: ItemStack in c.inventory.slots:
 		if stack != null and stack.item is BagData:
 			bags += 1
 		elif stack != null:
-			ore += stack.count
-	assert_eq(ore, 15, "items from the bag's slots moved in")
+			potions += stack.count
+	assert_eq(potions, 15, "items from the bag's slots moved in")
 	assert_eq(bags, 1, "the bag itself is back in the backpack")
 
 
@@ -83,7 +83,7 @@ func test_bags_save_and_load() -> void:
 	var c: Character = Character.create(WARRIOR)
 	c.inventory.slots[3] = _bag(&"travelers_satchel")
 	c.bags.equip_from(3)
-	c.inventory.slots[20] = ItemStack.new(ItemDB.get_item(&"iron_ore"), 2)
+	c.inventory.slots[20] = ItemStack.new(ItemDB.get_item(&"health_potion"), 2)
 	var lookup: Callable = func(_id: StringName) -> ClassData: return WARRIOR
 	var loaded: Character = Character.from_dict(c.to_dict(), lookup)
 	assert_eq(loaded.bags.bag(0).id, &"travelers_satchel")
@@ -97,12 +97,12 @@ func test_old_24_slot_save_spills_into_the_stash() -> void:
 	var d: Dictionary = c.to_dict()
 	var items: Array = []
 	for i: int in 24:
-		items.append({"id": "iron_ore", "count": 1})
+		items.append({"id": "health_potion", "count": 1})
 	d["inventory"] = items
 	d.erase("bags")
 	var loaded: Character = Character.from_dict(d, lookup)
 	assert_eq(loaded.inventory.used_slots(), 16)
-	assert_eq(loaded.stash.count_of(&"iron_ore"), 8, "nothing lost")
+	assert_eq(loaded.stash.count_of(&"health_potion"), 8, "nothing lost")
 
 
 func test_bags_come_from_quests_shop_and_loot() -> void:

@@ -2,7 +2,7 @@ class_name Minimap
 extends CanvasLayer
 ## The round minimap in the open world's top-right corner: the world map
 ## picture (1 px per cell) around you at MAP_SCALE, with discovered waystones,
-## rest spots, herbs you can pick and enemies near you, in a brass ring with
+## rest spots, herbs and veins you can take and enemies near you, in a brass ring with
 ## the time of day on a sign below. The Overworld and OpenDungeon add it.
 
 const GROUP: StringName = &"minimap"
@@ -16,6 +16,7 @@ const ENEMY_COLOR: Color = Color("ff5a4a")
 const STONE_COLOR: Color = Color(0.45, 1.0, 0.9)
 const REST_COLOR: Color = Color("ffb347")
 const HERB_COLOR: Color = Color("b8e07a")
+const VEIN_COLOR: Color = Color("f0a860")
 
 ## The world's top-left cell (where the picture starts).
 var map_origin: Vector2i = Vector2i.ZERO
@@ -56,7 +57,8 @@ func _draw_map() -> void:
 		return
 	var center: Vector2 = player.global_position
 	_draw_picture(center)
-	_dots(&"gather_nodes", center, HERB_COLOR, 1.0, _can_pick)
+	_dots(&"gather_nodes", center, HERB_COLOR, 1.0, _is_herb)
+	_dots(&"gather_nodes", center, VEIN_COLOR, 1.0, _is_vein)
 	_dots(&"rest_spots", center, REST_COLOR, 1.5, Callable())
 	_dots(&"waystones", center, STONE_COLOR, 1.5, _discovered)
 	_dots(Enemy.GROUP, center, ENEMY_COLOR, 1.0, _alive)
@@ -95,6 +97,14 @@ func _dots(group: StringName, center: Vector2, color: Color, half: float, keep: 
 		var at: Vector2 = to_screen(item.global_position, center).floor()
 		if at.distance_to(CENTER) <= RADIUS - half:
 			_canvas.draw_rect(Rect2(at - Vector2(half, half), Vector2(half, half) * 2.0), color)
+
+
+func _is_herb(node: Node2D) -> bool:
+	return _can_pick(node) and (node as GatherNode).data.skill != &"mining"
+
+
+func _is_vein(node: Node2D) -> bool:
+	return _can_pick(node) and (node as GatherNode).data.skill == &"mining"
 
 
 func _can_pick(node: Node2D) -> bool:

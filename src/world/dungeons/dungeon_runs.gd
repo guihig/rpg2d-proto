@@ -1,9 +1,9 @@
 class_name DungeonRuns
 extends RefCounted
 ## What is done in the current run of each open dungeon (OpenDungeon), saved in
-## Character.dungeon_runs: dead bosses, cleared camps and broken nests stay that
-## way until a new run starts. Dying or walking out keeps the run.
-## Keys look like &"boss:pale_regent" or &"camp:Camp3".
+## Character.dungeon_runs: dead bosses, cleared camps, broken nests and mined
+## veins stay that way until a new run starts. Dying or walking out keeps the run.
+## Keys look like &"boss:pale_regent", &"camp:Camp3" or &"vein:Vein2".
 
 ## Dungeon id -> {key: true}
 var _done: Dictionary[StringName, Dictionary] = {}
@@ -19,6 +19,10 @@ static func boss_key(boss_id: StringName) -> StringName:
 
 static func camp_key(camp_name: StringName) -> StringName:
 	return StringName("camp:%s" % camp_name)
+
+
+static func vein_key(vein_name: StringName) -> StringName:
+	return StringName("vein:%s" % vein_name)
 
 
 func is_done(dungeon: StringName, key: StringName) -> bool:

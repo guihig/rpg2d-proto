@@ -174,5 +174,16 @@ Plan: "Lands" in `docs/OPEN_WORLD.md`.
 - [ ] The Rimelands (15–22)
 - [ ] The Duskmere (22–30) and an ending
 
+## Professions and camps ← also current
+Plan: https://claude.ai/artifact/9ix7coUXuYZKDUQtVZ4WjW (in the user's Claude Docs)
+- [x] Mining and Blacksmithing: own Mining skill, veins you work by holding E (48 more outdoors, 26
+  rich ones in the dungeons), coal, obsidian and red gold, gems, bars, four better pickaxes, a six-piece
+  metal set per ore, improving gear and rerolling a bonus, a materials pouch
+- [ ] Skinning and Leatherworking
+- [ ] Fishing
+- [ ] Cooking
+- [ ] Camps (tent, campfire, rest place)
+- [ ] Later: a plot of land with a house and farming spots
+
 ## Milestone 5+
 More classes, gathering/crafting skills, more content, balancing, export builds.

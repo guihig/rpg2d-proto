@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_ltsjs"]
+[ext_resource type="Resource" path="res://data/items/iron_bar.tres" id="2_31222"]
+[ext_resource type="Resource" path="res://data/items/coal.tres" id="3_6obhu"]
+[ext_resource type="Resource" path="res://data/items/steel_bar.tres" id="4_tyo7d"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="5_3wwko"]
+
+[sub_resource type="Resource" id="Resource_g7yt6"]
+script = ExtResource("1_ltsjs")
+item = ExtResource("2_31222")
+
+[sub_resource type="Resource" id="Resource_d4nsp"]
+script = ExtResource("1_ltsjs")
+item = ExtResource("3_6obhu")
+count = 2
+
+[resource]
+script = ExtResource("5_3wwko")
+id = &"steel_bar"
+output = ExtResource("4_tyo7d")
+ingredients = Array[ExtResource("1_ltsjs")]([SubResource("Resource_g7yt6"), SubResource("Resource_d4nsp")])
+skill_level = 3
+xp = 20

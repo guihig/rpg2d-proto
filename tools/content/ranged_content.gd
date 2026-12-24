@@ -162,12 +162,18 @@ const RECIPES: Array[Array] = [
 	[&"plain_arrow", 1, 0, 8, {&"iron_ore": 1}, 30],
 	[&"barbed_arrow", 2, 3, 14, {&"iron_ore": 2, &"spider_silk": 1}, 30],
 	[&"ember_arrow", 4, 8, 24, {&"iron_ore": 2, &"emberroot": 1, &"shade_essence": 1}, 40],
-	[&"ash_longbow", 1, 10, 40, {&"iron_ore": 1, &"spider_silk": 4}],
-	[&"militia_crossbow", 1, 10, 40, {&"iron_ore": 4, &"spider_silk": 2}],
-	[&"nightheron_bow", 3, 40, 90, {&"iron_ore": 2, &"spider_silk": 6, &"shade_essence": 3}],
-	[&"tunnel_arbalest", 3, 40, 90, {&"iron_ore": 8, &"spider_silk": 2, &"shade_essence": 2}],
+	[&"ash_longbow", 1, 10, 40, {&"iron_bar": 1, &"spider_silk": 4}],
+	[&"militia_crossbow", 1, 10, 40, {&"iron_bar": 2, &"spider_silk": 2}],
+	[&"nightheron_bow", 3, 40, 90, {&"steel_bar": 1, &"spider_silk": 6, &"shade_essence": 3}],
+	[&"tunnel_arbalest", 3, 40, 90, {&"steel_bar": 3, &"spider_silk": 2, &"shade_essence": 2}],
 	[&"emberstring", 6, 200, 220, {&"spider_silk": 10, &"emberroot": 6, &"spirit_shard": 3}],
-	[&"obsidian_arbalest", 6, 200, 220, {&"iron_ore": 14, &"shade_essence": 8, &"spirit_shard": 3}],
+	[
+		&"obsidian_arbalest",
+		6,
+		200,
+		220,
+		{&"obsidian_bar": 3, &"shade_essence": 8, &"spirit_shard": 3}
+	],
 ]
 ## Pattern file (data/patterns/) -> its look, which also says whether armor stops it.
 ## Every pattern must be here; the ones inside skills set theirs in skill_content.gd.

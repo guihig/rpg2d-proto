@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_3sf6w"]
+[ext_resource type="Resource" path="res://data/items/steel_bar.tres" id="2_e3anm"]
+[ext_resource type="Resource" path="res://data/items/spider_silk.tres" id="3_78m6e"]
+[ext_resource type="Resource" path="res://data/items/steel_greaves.tres" id="4_jf7cx"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="5_dcral"]
+
+[sub_resource type="Resource" id="Resource_rvfj3"]
+script = ExtResource("1_3sf6w")
+item = ExtResource("2_e3anm")
+count = 3
+
+[sub_resource type="Resource" id="Resource_a3xev"]
+script = ExtResource("1_3sf6w")
+item = ExtResource("3_78m6e")
+count = 2
+
+[resource]
+script = ExtResource("5_dcral")
+id = &"steel_greaves"
+output = ExtResource("4_jf7cx")
+ingredients = Array[ExtResource("1_3sf6w")]([SubResource("Resource_rvfj3"), SubResource("Resource_a3xev")])
+gold_cost = 50
+skill_level = 4
+xp = 100

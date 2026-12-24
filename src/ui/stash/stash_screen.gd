@@ -2,13 +2,15 @@ class_name StashScreen
 extends MenuScreen
 ## Moves items between the bag and the stash (shared storage in town).
 ## Enter/click: move the stack to the other side · O/Y or Sort buttons: sort
-## both sides · Esc: close.
+## both sides · G or the button: bag or materials pouch · Esc: close.
 
 var _bag: ItemGrid
 var _stash: ItemGrid
 var _details: RichTextLabel
 ## The chosen piece's set, under the stash.
 var _set: RichTextLabel
+var _in_pouch: bool = false
+var _flip: Button
 
 
 func _build(parent: Control) -> void:
@@ -22,17 +24,32 @@ func _build(parent: Control) -> void:
 		var x: float = (LEFT_X if side == 0 else RIGHT_X) + PAGE_WIDTH - 32.0
 		var sort: Button = UiTheme.small_button(parent, "Sort", Rect2(x, 3, 32, 13))
 		sort.pressed.connect(_sort.bind(side == 0))
+	_flip = UiTheme.small_button(parent, "Materials", POUCH_BUTTON)
+	_flip.pressed.connect(func() -> void: _show_pouch(not _in_pouch))
 	_details = details_box(parent, Rect2(RIGHT_X, 96, PAGE_WIDTH, 108))
 	_set = details_box(parent, Rect2(LEFT_X, 156, PAGE_WIDTH, 50))
 
 
 func _on_open() -> void:
 	set_heading(0, "Stash")
-	set_heading(1, "Your bag")
 	_stash.bind(character().stash, 8)
-	_bag.bind(character().inventory, 8)
+	_show_pouch(false)
 	_bag.focus_slot.call_deferred(0)
-	hint("Enter: move   O: sort   Esc: close")
+	hint("Enter: move   O: sort   G: materials")
+
+
+func _show_pouch(pouch: bool) -> void:
+	_in_pouch = pouch
+	_flip.text = "Bag" if pouch else "Materials"
+	set_heading(1, "Materials" if pouch else "Your bag")
+	_details.text = ""
+	_set.text = ""
+	_bag.bind(_carried(), 8)
+
+
+## What the right page shows.
+func _carried() -> Inventory:
+	return character().inventory.pouch if _in_pouch else character().inventory
 
 
 func _sort(stash: bool) -> void:
@@ -49,12 +66,16 @@ func _unhandled_input(event: InputEvent) -> void:
 		say("Stash and bag sorted.", Paper.DIM)
 		get_viewport().set_input_as_handled()
 		return
+	if visible and event.is_action_pressed(&"pouch"):
+		_show_pouch(not _in_pouch)
+		get_viewport().set_input_as_handled()
+		return
 	super._unhandled_input(event)
 
 
 ## Moves the whole stack from one side to the other.
 func _move(index: int, from_stash: bool) -> void:
-	var source: Inventory = character().stash if from_stash else character().inventory
+	var source: Inventory = character().stash if from_stash else _carried()
 	var target: Inventory = character().inventory if from_stash else character().stash
 	var stack: ItemStack = source.slots[index]
 	if stack == null:
@@ -72,6 +93,6 @@ func _move(index: int, from_stash: bool) -> void:
 
 
 func _show(index: int, from_stash: bool) -> void:
-	var source: Inventory = character().stash if from_stash else character().inventory
+	var source: Inventory = character().stash if from_stash else _carried()
 	_details.text = ItemTooltip.bbcode(source.slots[index], character(), false)
 	_set.text = ItemTooltip.set_bbcode(source.slots[index], character())

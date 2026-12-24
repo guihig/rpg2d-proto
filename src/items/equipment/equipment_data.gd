@@ -79,6 +79,10 @@ func uses_arrows() -> bool:
 	return weapon_type in ARROW_TYPES
 
 
+func is_material() -> bool:
+	return false
+
+
 func get_type_label() -> String:
 	if weapon_type == &"":
 		return SLOT_NAMES[slot]

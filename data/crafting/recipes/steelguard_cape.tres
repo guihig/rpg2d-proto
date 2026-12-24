@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_dl18e"]
+[ext_resource type="Resource" path="res://data/items/steel_bar.tres" id="2_m7q4m"]
+[ext_resource type="Resource" path="res://data/items/spider_silk.tres" id="3_pid63"]
+[ext_resource type="Resource" path="res://data/items/steelguard_cape.tres" id="4_qufct"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="5_utpwj"]
+
+[sub_resource type="Resource" id="Resource_daqvq"]
+script = ExtResource("1_dl18e")
+item = ExtResource("2_m7q4m")
+count = 2
+
+[sub_resource type="Resource" id="Resource_7vs2e"]
+script = ExtResource("1_dl18e")
+item = ExtResource("3_pid63")
+count = 6
+
+[resource]
+script = ExtResource("5_utpwj")
+id = &"steelguard_cape"
+output = ExtResource("4_qufct")
+ingredients = Array[ExtResource("1_dl18e")]([SubResource("Resource_daqvq"), SubResource("Resource_7vs2e")])
+gold_cost = 50
+skill_level = 4
+xp = 100
