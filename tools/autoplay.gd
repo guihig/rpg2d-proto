@@ -19,7 +19,8 @@ extends SceneTree
 ## the level). Hunters get a weapon a player would have found by then, path
 ## around walls, water and lava (A*) and dodge at most once per 0.8 s.
 ## Add "gather" to a hunt to pick every herb patch and vein it can on the way
-## (it fights what comes within 90 px); it prints harvests, veins and skill XP.
+## (it fights what comes within 90 px) and skins what it kills; it prints
+## harvests, veins, skins and skill XP.
 ## Add "night" to start at 22:00 (night: camps a level higher, night-only
 ## camps out, moonpetals open), "dusk" to start at 19:00 (night falls in ~50 s).
 ##   godot --path . -s tools/autoplay.gd --write-movie out.avi --fixed-fps 30 -- 15 mage
@@ -200,10 +201,11 @@ var _path_goal: Vector2i = Vector2i.ZERO
 var _path_age: float = 0.0
 ## Total XP when the run started (to report XP per minute).
 var _xp_start: int = 0
-## "gather": herb patches and veins harvested (and how many were veins).
+## "gather": everything harvested (and how many were veins or skinned bodies).
 var _gather: bool = false
 var _harvests: int = 0
 var _veins: int = 0
+var _skins: int = 0
 ## Holding interact at a vein.
 var _working: bool = false
 var _gather_target: Node2D = null
@@ -244,7 +246,7 @@ func _initialize() -> void:
 		_hunt = true
 		_gather = "gather" in args
 		if _gather:
-			for skill: StringName in [&"gathering", &"mining"]:
+			for skill: StringName in [&"gathering", &"mining", &"skinning"]:
 				character.call(&"add_skill_xp", skill, GATHER_XP[args[2]])
 		var hunt: Array = HUNTS[args[2]]
 		_tier = 2 if args[2] in AMBER_HUNTS else 1
@@ -740,14 +742,17 @@ func _walk_to_camp(player: Node2D, delta: float) -> void:
 	_set_move(_steer(player, best_at))
 
 
-## "gather": walks to the closest herb patch or vein it can harvest and picks
+## "gather": walks to the closest herb patch, vein or body it can harvest and picks
 ## it, unless an enemy is within 90 px. True while doing that.
 func _go_gather(player: Node2D, enemy: Node2D, delta: float) -> bool:
 	_interact_wait -= delta
 	if is_instance_valid(_gather_target) and not _gather_target.call(&"is_ready"):
 		_harvests += 1
-		if _gather_target.get(&"data").get(&"work_time") > 0.0:
-			_veins += 1
+		match _gather_target.get(&"data").get(&"skill"):
+			&"mining":
+				_veins += 1
+			&"skinning":
+				_skins += 1
 		_gather_target = null
 		_work(false)
 	if enemy != null and enemy.global_position.distance_to(player.global_position) < 90.0:
@@ -961,7 +966,7 @@ func _progress() -> String:
 	var weapon: Object = character.call(&"equipped", 0)
 	var extra: String = " clock=%s" % character.get(&"clock").call(&"hour_text")
 	if _gather:
-		extra += " harvests=%d veins=%d" % [_harvests, _veins]
+		extra += " harvests=%d veins=%d skins=%d" % [_harvests, _veins, _skins]
 		extra += " harvests_min=%.1f" % (_harvests * 60.0 / maxf(_time, 1.0))
 	return (
 		"level=%d xp=%d xp_min=%d weapon=%s arrows=%d talents=%d skills=%s%s"

@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_i1vmd"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_0e5rs"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_10fyd"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_h3peg"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xpy4h"]
+atlas = ExtResource("2_0e5rs")
+region = Rect2(192, 2016, 16, 16)
+
+[sub_resource type="Resource" id="Resource_15g6r"]
+script = ExtResource("3_10fyd")
+stat = &"attack"
+flat = 3.0
+
+[sub_resource type="Resource" id="Resource_apb8o"]
+script = ExtResource("3_10fyd")
+stat = &"defense"
+flat = 4.0
+
+[sub_resource type="Resource" id="Resource_1vi07"]
+script = ExtResource("3_10fyd")
+stat = &"move_speed"
+percent = 0.03
+
+[resource]
+script = ExtResource("4_h3peg")
+slot = 7
+modifiers = Array[ExtResource("3_10fyd")]([SubResource("Resource_15g6r"), SubResource("Resource_apb8o"), SubResource("Resource_1vi07")])
+affix_pool = ExtResource("1_i1vmd")
+look = &"skittershell_leggings"
+tier = 2
+id = &"skittershell_leggings"
+display_name = "Skittershell Leggings"
+icon = SubResource("AtlasTexture_xpy4h")
+rarity = 3
+value = 300
+description = "Eight legs gave up their plates for two."

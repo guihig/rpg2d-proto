@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_bxot2"]
+[ext_resource type="Resource" path="res://data/items/lurker_skin.tres" id="2_w36pa"]
+[ext_resource type="Resource" path="res://data/items/spirit_shard.tres" id="3_pvesm"]
+[ext_resource type="Resource" path="res://data/items/lurkerskin_jerkin.tres" id="4_a1bo2"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="5_gghdo"]
+
+[sub_resource type="Resource" id="Resource_yjk4n"]
+script = ExtResource("1_bxot2")
+item = ExtResource("2_w36pa")
+count = 6
+
+[sub_resource type="Resource" id="Resource_qqa1e"]
+script = ExtResource("1_bxot2")
+item = ExtResource("3_pvesm")
+count = 2
+
+[resource]
+script = ExtResource("5_gghdo")
+id = &"lurkerskin_jerkin"
+output = ExtResource("4_a1bo2")
+ingredients = Array[ExtResource("1_bxot2")]([SubResource("Resource_yjk4n"), SubResource("Resource_qqa1e")])
+gold_cost = 100
+skill = &"leatherworking"
+skill_level = 6
+xp = 180

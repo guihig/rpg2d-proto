@@ -30,6 +30,8 @@ static func lines(stack: ItemStack, class_data: ClassData = null) -> Array[Array
 		var stats: PackedStringArray = []
 		var rolled: PackedStringArray = []
 		var all: Array[StatModifier] = stack.modifiers(&"")
+		if stack.patched:
+			all.pop_back()
 		for i: int in all.size():
 			var part: PackedStringArray = stats if i < equipment.modifiers.size() else rolled
 			part.append(all[i].describe())
@@ -39,6 +41,8 @@ static func lines(stack: ItemStack, class_data: ClassData = null) -> Array[Array
 			result.append([", ".join(stats), Paper.INK])
 		if not rolled.is_empty():
 			result.append([", ".join(rolled), Paper.BLUE])
+		if stack.patched:
+			result.append(["Patched: +%d Defense" % GearPatch.defense(equipment), Paper.GOOD])
 		if equipment.is_boss_only():
 			result.append(["Dropped by %s" % equipment.dropped_by, Paper.DIM])
 		if class_data != null and not class_data.can_use(item):

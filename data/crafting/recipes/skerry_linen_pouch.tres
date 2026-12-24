@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_5kvn8"]
+[ext_resource type="Resource" path="res://data/items/burrhorn_fleece.tres" id="2_e1251"]
+[ext_resource type="Resource" path="res://data/items/linen_pouch.tres" id="3_361oo"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="4_l1ppv"]
+
+[sub_resource type="Resource" id="Resource_g8sub"]
+script = ExtResource("1_5kvn8")
+item = ExtResource("2_e1251")
+count = 3
+
+[resource]
+script = ExtResource("4_l1ppv")
+id = &"skerry_linen_pouch"
+output = ExtResource("3_361oo")
+ingredients = Array[ExtResource("1_5kvn8")]([SubResource("Resource_g8sub")])
+gold_cost = 5
+skill = &"leatherworking"
+xp = 35

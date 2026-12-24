@@ -148,7 +148,7 @@ folder. One-off tools: `nix shell nixpkgs#xvfb-run`, `nix shell --inputs-from . 
   .tres instead)
 - Top-down bot: `godot --headless --path . -s tools/autoplay.gd -- <secs> <class> [hub|meadow|wood|mire|ridge|coast|palms|dunes|mesa|drift|kelp|bell|storm] [noecho] [noskills] [nointerrupt] [notalents] [build=<talent key>,..] [lv<N>] [gear=<0-4>] [gather] [night|dusk]`
   (hunts path with A* and get a zone weapon; it prints `xp_min` for balance checks;
-  `gather` also picks herb patches and works veins and prints `harvests` and `veins`; `night` starts at
+  `gather` also picks herb patches, works veins and skins bodies and prints `harvests`, `veins` and `skins`; `night` starts at
   22:00, `dusk` at 19:00; it casts class skills when they fit and prints `skills=`,
   `noskills` turns that off; hunters carry 500 arrows (`arrows=<N>`), melee
   classes shoot on the way in (`noshoot`: never); `gear=4` wears a full legendary set in hunt modes)
@@ -189,6 +189,7 @@ Milestones 0–2 are done. Milestone 3 (vertical slice) is mostly done:
   active skills each on keys 1–3 (unlocking at levels 1, 3 and 5), Echoes
   (equippable powers), talents, WoW-style bags, inventory sort, rarer drops, Mining and
   Blacksmithing (bars, a metal armor set per ore, better pickaxes, improving and rerolling gear),
+  Skinning and Leatherworking (light armor, robes, bags, patches, a quiver, at workbenches),
   Herbalism and Alchemy (potions brewed from the zones' herbs). Materials have their own pouch.
 - **Art:** an original style (dark caves, warm earth, chibi heroes, soft tinted outlines);
   blended dual-grid terrain, small hand-drawn heroes (~18 px, front/back/side
@@ -203,7 +204,7 @@ Milestones 0–2 are done. Milestone 3 (vertical slice) is mostly done:
   enemies, 12 quests, four herbs, 117 pieces of tier 2 gear (50 only from its two dungeons).
   Its raid, the Kiln, is not built.
 - **The Skerrows** (levels 1–12): the second starting land, four islands joined by bridges. Driftholm
-  (shop, stash, forge, cauldron), Kelpmoor, Bellcliff and Stormshoal, ten enemies, 16 quests, four
+  (shop, stash, forge, cauldron, workbench), Kelpmoor, Bellcliff and Stormshoal, ten enemies, 16 quests, four
   herbs, 46 pieces of tier 1 gear. Its dungeons, the Drowned Belfry and the Gullet, are not built.
 - **Midwater:** the safe harbor island where all ships meet (shop, stash, forge, cauldron, inn,
   lighthouse, two quests). Level cap 50; the plan for ten more lands is in `docs/OPEN_WORLD.md`.
@@ -269,8 +270,14 @@ Key hooks:
   a hit stops it). Everything is in `tools/content/mining_content.gd`: ores, gems, bars, pickaxes,
   outdoor `VEINS`, dungeon `RICH` veins, smelting, armor recipes, quests. A dungeon layout's
   `VEINS` lists cells against a wall; a mined one is `GatherNode.once`, saved in `DungeonRuns`.
-- **Tools and pouch:** `ToolData` items sit in `Character.belt` (`ToolBelt`, one per kind, shown on
-  the bag's Materials page). Anything with `is_material()` goes to `Inventory.pouch` (24 slots, grows
+- **Skinning and Leatherworking:** everything is in `tools/content/leather_content.gd` (hides, knives, which
+  beast leaves which body, workbench recipes, quests); the armor in `armor_hide.gd` with looks in
+  `GearLooksHide`. `EnemyData.carcass` makes a dead beast leave a `Carcass` (a `GatherNode` worked once,
+  gone after a minute). A new beast needs a row in `BODIES`. Workbenches are `RecipeBook`s on
+  `leatherworking`, placed by a layout's `WORKBENCH`; tabs per station: `CraftScreen.STATIONS`. Patches:
+  `GearPatch` (rules, `ItemStack.patched`) and `PatchBench`.
+- **Tools and pouch:** `ToolData` items sit in `Character.belt` (`ToolBelt`: pickaxe, knife, quiver; shown on
+  the bag's Materials page). With the quiver on, arrows go to the pouch. Anything with `is_material()` goes to `Inventory.pouch` (24 slots, grows
   when full, counts in `count_of`/`remove`); action `pouch` (G, gamepad X) flips bag, shop and
   stash to it and turns the forge's tabs.
 - **Improving gear:** `GearWork` (rules, metal and gem tables) and `GearBench` (the forge's Improve
@@ -346,7 +353,7 @@ Key hooks:
 - **Boss art:** solid models (`tools/content/boss_models_*.gd`, `BossCanvas`, `BossPose`) drawn from
   three views into `bosses.png` by build_bosses; layout in `BossSheet`, played by `BossAnimator`
   (also `rear`, `charge`, `release`, `roar`). A new boss needs a model and a row in `BossSheet`.
-- **Gear pool:** 385 pieces, common to legendary (116 of them only from dungeon bosses, 117 of tier 2). Weapons and drop chances per rarity:
+- **Gear pool:** 415 pieces, common to legendary (116 of them only from dungeon bosses, 129 of tier 2, 30 leather ones only from workbenches). Weapons and drop chances per rarity:
   `tools/content/weapon_content.gd` (`gear` table for early zones, `gear_fine` from level 5).
   Legendaries have a power: `EquipmentData.specials` (the same names talents use; worn gear is
   added into `TalentBook.value`) + `power_text`, and `made_for` a class (drops lean to it,

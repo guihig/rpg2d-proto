@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="GatherData" format=3]
+
+[ext_resource type="Resource" path="res://data/items/fine_hide.tres" id="1_0l06w"]
+[ext_resource type="Resource" path="res://data/items/duskfang_pelt.tres" id="2_ak4uk"]
+[ext_resource type="Script" path="res://src/items/gathering/gather_data.gd" id="3_2msbi"]
+
+[resource]
+script = ExtResource("3_2msbi")
+id = &"body_duskfang"
+display_name = "Duskfang"
+verb = "Skin"
+item = ExtResource("2_ak4uk")
+skill = &"skinning"
+skill_level = 3
+xp = 14
+respawn_time = 60.0
+work_time = 1.0
+tool = &"knife"
+gem = ExtResource("1_0l06w")
+gem_chance = 0.05

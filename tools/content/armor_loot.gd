@@ -358,16 +358,13 @@ const SHOP: Array[StringName] = [
 	&"hunters_vest",
 	&"trail_boots",
 ]
-## Tovin's forge, like ArmorContent.RECIPES. Epics need Spirit Shards.
+## Tovin's forge, like ArmorContent.RECIPES. Epics need Spirit Shards. The robes and
+## leathers are made at the workbench (leather_content.gd).
 const RECIPES: Array[Array] = [
 	[&"iron_sabatons", 2, 15, 50, {&"iron_bar": 3}],
 	[&"riveted_greaves", 2, 15, 50, {&"iron_bar": 3, &"spider_silk": 1}],
 	[&"studded_spaulders", 2, 15, 50, {&"iron_bar": 1, &"spider_silk": 4}],
 	[&"chain_hauberk", 2, 20, 60, {&"iron_bar": 5, &"spider_silk": 2}],
-	[&"adept_robe", 2, 20, 60, {&"spider_silk": 8, &"shade_essence": 1}],
 	[&"steel_cuirass", 4, 60, 120, {&"steel_bar": 5, &"spider_silk": 4, &"shade_essence": 2}],
-	[&"shadestitched_leathers", 4, 60, 120, {&"spider_silk": 12, &"shade_essence": 6}],
-	[&"moonsilk_robe", 4, 60, 120, {&"spider_silk": 14, &"moonpetal": 3}],
 	[&"obsidian_plate", 6, 200, 220, {&"obsidian_bar": 6, &"shade_essence": 4, &"spirit_shard": 3}],
-	[&"voidsilk_robe", 6, 200, 220, {&"spider_silk": 24, &"shade_essence": 8, &"spirit_shard": 3}],
 ]

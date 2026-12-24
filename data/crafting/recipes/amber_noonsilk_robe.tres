@@ -28,5 +28,6 @@ id = &"amber_noonsilk_robe"
 output = ExtResource("5_8a7n4")
 ingredients = Array[ExtResource("1_vnv5b")]([SubResource("Resource_0f0km"), SubResource("Resource_1lbvc"), SubResource("Resource_vsnha")])
 gold_cost = 700
+skill = &"leatherworking"
 skill_level = 11
 xp = 700

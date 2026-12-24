@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_cn04q"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_m4o0n"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_cf1x7"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_jc176"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_odchv"]
+atlas = ExtResource("2_m4o0n")
+region = Rect2(80, 2000, 16, 16)
+
+[sub_resource type="Resource" id="Resource_qbvqp"]
+script = ExtResource("3_cf1x7")
+stat = &"attack"
+flat = 1.0
+
+[sub_resource type="Resource" id="Resource_p32p3"]
+script = ExtResource("3_cf1x7")
+stat = &"move_speed"
+percent = 0.03
+
+[resource]
+script = ExtResource("4_jc176")
+slot = 8
+modifiers = Array[ExtResource("3_cf1x7")]([SubResource("Resource_qbvqp"), SubResource("Resource_p32p3")])
+affix_pool = ExtResource("1_cn04q")
+look = &"duskfang_boots"
+id = &"duskfang_boots"
+display_name = "Duskfang Boots"
+icon = SubResource("AtlasTexture_odchv")
+rarity = 2
+value = 60
+description = "Pads on the soles. Nobody will hear."

@@ -174,6 +174,18 @@ const BAKED: Array[Array] = [
 	],
 	["innkeeper", [2, 3, 3, 0, 3], [&"merchant_apron", &"patched_breeches", &"soft_shoes"]],
 	["sailor", [3, 0, 0, 0, 2], [&"shadow_hood", &"patched_breeches", &"sandals"]],
+	# The leatherworkers of Haven, Port Amber and Midwater.
+	[
+		"tanner",
+		[2, 5, 0, 0, 3],
+		[&"smith_apron", &"bear_mantle", &"dark_trousers", &"leather_boots"]
+	],
+	[
+		"furrier",
+		[3, 3, 1, 3, 1],
+		[&"leather_jerkin", &"palmcat_mantle", &"dunewalker_trousers", &"palmcat_boots"]
+	],
+	["sailmaker", [0, 4, 2, 1, 1], [&"tidecloth_cloak", &"hunters_vest", &"patched_breeches"]],
 	# The Skerrows
 	["netmender", [0, 4, 3, 1, 2], [&"saltwool_shawl", &"merchant_apron", &"saltwool_leggings"]],
 	[

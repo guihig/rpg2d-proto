@@ -187,7 +187,9 @@ Plan: https://claude.ai/artifact/9ix7coUXuYZKDUQtVZ4WjW (in the user's Claude Do
 - [x] Mining and Blacksmithing: own Mining skill, veins you work by holding E (48 more outdoors, 26
   rich ones in the dungeons), coal, obsidian and red gold, gems, bars, four better pickaxes, a six-piece
   metal set per ore, improving gear and rerolling a bonus, a materials pouch
-- [ ] Skinning and Leatherworking
+- [x] Skinning and Leatherworking: beasts leave a body you skin by holding E, duskfangs and ashscales,
+  seven hides and two fine ones, four better knives, workbenches in Haven, Port Amber and Midwater, five
+  six-piece leather sets, armor patches, a quiver, three quests
 - [ ] Fishing
 - [ ] Cooking
 - [ ] Camps (tent, campfire, rest place)

@@ -1,6 +1,7 @@
 [gd_resource type="Resource" script_class="EnemyData" format=3]
 
 [ext_resource type="Resource" path="res://data/loot_tables/palmcat.tres" id="1_8oxul"]
+[ext_resource type="Resource" path="res://data/gathering/body_palmcat.tres" id="1_ria8q"]
 [ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_ria8q"]
 [ext_resource type="Script" path="res://src/entities/enemies/enemy_data.gd" id="3_w3s8f"]
 [ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="4_xdmsi"]
@@ -26,6 +27,7 @@ loot_table = ExtResource("1_8oxul")
 gold_min = 4
 gold_max = 9
 gold_chance = 0.3
+carcass = ExtResource("1_ria8q")
 aggro_range = 130.0
 leash_range = 260.0
 attack_range = 82.0

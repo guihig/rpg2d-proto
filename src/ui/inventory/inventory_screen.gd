@@ -52,7 +52,7 @@ const EQUIP_HINTS: Array[String] = ["H", "S", "C", "K", "L", "F", "W", "O", "R",
 const PORTRAIT: Rect2 = Rect2(60, 20, 70, 68)
 const STATS_Y: float = 126.0
 const SKILLS_Y: float = 161.0
-const SKILL_PITCH: float = 10.0
+const SKILL_PITCH: float = 9.0
 
 var _bag_buttons: Array[Button] = []
 var _equip_buttons: Dictionary[EquipmentData.Slot, Button] = {}
@@ -245,11 +245,19 @@ func _activate_bag(index: int) -> void:
 	var stack: ItemStack = _shown().slots[index]
 	if stack == null:
 		return
-	if _in_pouch:
-		say("Forges, cauldrons and quests take it from here.")
+	if stack.item is AmmoData:
+		player.character.nocked = stack.item.id
+		Audio.play(&"equip")
+		say("You shoot %ss first now." % stack.item.display_name, Paper.GOOD)
+	elif _in_pouch:
+		say("Forges, workbenches, cauldrons and quests take it from here.")
 	elif stack.item is ToolData:
 		if player.character.belt.equip_from(index):
-			say("You work with the %s now." % stack.item.display_name, Paper.GOOD)
+			var quiver: bool = (stack.item as ToolData).kind == ToolBelt.QUIVER
+			var news: String = "Your arrows are with your materials now."
+			if not quiver:
+				news = "You work with the %s now." % stack.item.display_name
+			say(news, Paper.GOOD)
 			Audio.play(&"equip")
 	elif stack.item is BagData:
 		var problem: String = player.character.bags.equip_from(index)
@@ -261,10 +269,6 @@ func _activate_bag(index: int) -> void:
 		else:
 			say(problem, Paper.BAD)
 		_sync_buttons()
-	elif stack.item is AmmoData:
-		player.character.nocked = stack.item.id
-		Audio.play(&"equip")
-		say("You shoot %ss first now." % stack.item.display_name, Paper.GOOD)
 	elif stack.item.is_usable():
 		if player.use_item(index):
 			say("Used %s." % stack.item.display_name, Paper.GOOD)
@@ -468,7 +472,7 @@ func _draw_bag(hero: Character) -> void:
 		)
 	var below: Array[ItemStack] = hero.bags.bags
 	if _in_pouch:
-		below = hero.belt.tools.values()
+		below = hero.belt.stacks()
 	for n: int in below.size():
 		var at: Vector2 = BAGS_ORIGIN + Vector2(n * GRID_PITCH, 0)
 		BookArt.slot(_ink, at, below[n], _focused_bag_slot == n, "+")
@@ -488,7 +492,7 @@ func _focused_stack(hero: Character) -> ItemStack:
 	if _focused_equip >= 0:
 		return hero.equipped(_focused_equip as EquipmentData.Slot)
 	if _focused_bag_slot >= 0 and _in_pouch:
-		return hero.belt.tools.values()[_focused_bag_slot]
+		return hero.belt.stacks()[_focused_bag_slot]
 	if _focused_bag_slot >= 0:
 		return hero.bags.bags[_focused_bag_slot]
 	return null
@@ -500,6 +504,8 @@ func _draw_details(hero: Character) -> void:
 		var text: String = "Empty slot"
 		if _focused_bag_slot >= 0:
 			text = "Use a bag from your backpack to put it here."
+			if _in_pouch:
+				text = "Use a quiver here and arrows take no bag space."
 		BookArt.ink(_ink, DETAILS_AT, text, Paper.DIM)
 		return
 	var better: Array[Array] = []

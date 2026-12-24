@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_mwvcg"]
+[ext_resource type="Resource" path="res://data/items/burrhorn_fleece.tres" id="2_7xsp2"]
+[ext_resource type="Resource" path="res://data/items/moorcotton.tres" id="3_ays58"]
+[ext_resource type="Resource" path="res://data/items/travelers_satchel.tres" id="4_drmeb"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="5_xr1jo"]
+
+[sub_resource type="Resource" id="Resource_bit12"]
+script = ExtResource("1_mwvcg")
+item = ExtResource("2_7xsp2")
+count = 5
+
+[sub_resource type="Resource" id="Resource_3mivf"]
+script = ExtResource("1_mwvcg")
+item = ExtResource("3_ays58")
+count = 3
+
+[resource]
+script = ExtResource("5_xr1jo")
+id = &"skerry_travelers_satchel"
+output = ExtResource("4_drmeb")
+ingredients = Array[ExtResource("1_mwvcg")]([SubResource("Resource_bit12"), SubResource("Resource_3mivf")])
+gold_cost = 20
+skill = &"leatherworking"
+skill_level = 2
+xp = 60

@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="ToolData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="1_dwbl7"]
+[ext_resource type="Script" path="res://src/items/tools/tool_data.gd" id="2_wgtu3"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ejhox"]
+atlas = ExtResource("1_dwbl7")
+region = Rect2(160, 1984, 16, 16)
+
+[resource]
+script = ExtResource("2_wgtu3")
+kind = &"knife"
+speed = 1.2
+luck = 1.5
+id = &"iron_knife"
+display_name = "Iron Knife"
+icon = SubResource("AtlasTexture_ejhox")
+rarity = 1
+value = 20
+description = "It cuts where you mean it to."

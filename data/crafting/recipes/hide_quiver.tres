@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_jwonr"]
+[ext_resource type="Resource" path="res://data/items/gnawer_pelt.tres" id="2_f8u5b"]
+[ext_resource type="Resource" path="res://data/items/duskfang_pelt.tres" id="3_b6yfq"]
+[ext_resource type="Resource" path="res://data/items/spider_silk.tres" id="4_crdis"]
+[ext_resource type="Resource" path="res://data/items/hide_quiver.tres" id="5_ftdn3"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_861ra"]
+
+[sub_resource type="Resource" id="Resource_n6wjm"]
+script = ExtResource("1_jwonr")
+item = ExtResource("2_f8u5b")
+count = 2
+
+[sub_resource type="Resource" id="Resource_2bvsl"]
+script = ExtResource("1_jwonr")
+item = ExtResource("3_b6yfq")
+count = 3
+
+[sub_resource type="Resource" id="Resource_05w6i"]
+script = ExtResource("1_jwonr")
+item = ExtResource("4_crdis")
+count = 3
+
+[resource]
+script = ExtResource("6_861ra")
+id = &"hide_quiver"
+output = ExtResource("5_ftdn3")
+ingredients = Array[ExtResource("1_jwonr")]([SubResource("Resource_n6wjm"), SubResource("Resource_2bvsl"), SubResource("Resource_05w6i")])
+gold_cost = 40
+skill = &"leatherworking"
+skill_level = 3
+xp = 90

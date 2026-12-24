@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_mmxnn"]
+[ext_resource type="Resource" path="res://data/items/obsidian_bar.tres" id="2_61mew"]
+[ext_resource type="Resource" path="res://data/items/galehound_pelt.tres" id="3_r7hv4"]
+[ext_resource type="Resource" path="res://data/items/garnet.tres" id="4_cjxtc"]
+[ext_resource type="Resource" path="res://data/items/obsidian_knife.tres" id="5_iobg1"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_1c6j4"]
+
+[sub_resource type="Resource" id="Resource_tb07l"]
+script = ExtResource("1_mmxnn")
+item = ExtResource("2_61mew")
+count = 2
+
+[sub_resource type="Resource" id="Resource_meyw5"]
+script = ExtResource("1_mmxnn")
+item = ExtResource("3_r7hv4")
+count = 2
+
+[sub_resource type="Resource" id="Resource_dmhrb"]
+script = ExtResource("1_mmxnn")
+item = ExtResource("4_cjxtc")
+
+[resource]
+script = ExtResource("6_1c6j4")
+id = &"skerry_obsidian_knife"
+output = ExtResource("5_iobg1")
+ingredients = Array[ExtResource("1_mmxnn")]([SubResource("Resource_tb07l"), SubResource("Resource_meyw5"), SubResource("Resource_dmhrb")])
+gold_cost = 130
+skill_level = 7
+xp = 200

@@ -1,7 +1,8 @@
 class_name Quiver
 extends RefCounted
 ## The arrows a hero shoots: which kind is next, how many are left, and taking
-## them. Pure rules over the bag; arrows are plain stacks in it.
+## them. Pure rules over the bag; arrows are plain stacks in it, or in its pouch once
+## a quiver is worn (ToolBelt).
 
 
 ## The bow, crossbow or wand worn (null = none).
@@ -26,8 +27,8 @@ static func needs_arrows(character: Character) -> bool:
 ## strongest in the bag. Null when there are none.
 static func next(character: Character) -> AmmoData:
 	var best: AmmoData = null
-	for stack: ItemStack in character.inventory.slots:
-		var ammo: AmmoData = stack.item as AmmoData if stack != null else null
+	for stack: ItemStack in character.inventory.all_stacks():
+		var ammo: AmmoData = stack.item as AmmoData
 		if ammo == null:
 			continue
 		if ammo.id == character.nocked:
@@ -40,8 +41,8 @@ static func next(character: Character) -> AmmoData:
 ## All the arrows in the bag, of every kind.
 static func count(character: Character) -> int:
 	var total: int = 0
-	for stack: ItemStack in character.inventory.slots:
-		if stack != null and stack.item is AmmoData:
+	for stack: ItemStack in character.inventory.all_stacks():
+		if stack.item is AmmoData:
 			total += stack.count
 	return total
 

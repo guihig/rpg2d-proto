@@ -201,7 +201,8 @@ Slots kept the roles of the old placeholder atlas, so maps and scenes didn't mov
 | rows 113–119 | their props, nests and floor hazards (`art/cistern.txt`, `art/tombs.txt`) |
 | rows 120–121 | mining (`assets/_source/art/mining.txt`): veins, rich veins and their spent looks, ore, gem, bar and pickaxe icons |
 | rows 122–123 | icons of the forged armor (`GearLooksForge`); the rest is free |
-| rows 124–131 | kept for skinning and leatherworking |
+| row 124 | leather (`assets/_source/art/leather.txt`): nine hides, five knives, the quiver, the workbench |
+| rows 125–127 | icons of the leather armor (`GearLooksHide`, `heroes/gear_hide.txt`); the rest is free |
 | rows 132–137 | the Skerrows' ground: turf, heath and shingle |
 | rows 138–142 | the Skerrows' herbs and potions, armor icons (139–140) and weapons (`art/skerry.txt`) |
 

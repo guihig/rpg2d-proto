@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="1_4u5ey"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_ne7b7"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pt7un"]
+atlas = ExtResource("1_4u5ey")
+region = Rect2(48, 1984, 16, 16)
+
+[resource]
+script = ExtResource("2_ne7b7")
+id = &"lurker_skin"
+display_name = "Lurker Skin"
+icon = SubResource("AtlasTexture_pt7un")
+rarity = 1
+stack_size = 99
+value = 14
+description = "Never dries. That is the point of it."

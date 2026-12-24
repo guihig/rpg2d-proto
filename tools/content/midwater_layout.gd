@@ -12,6 +12,7 @@ const TOWN: GDScript = preload("res://tools/content/midwater_painter.gd")
 const SHOP: String = "res://data/shops/midwater_chandlery.tres"
 const FORGE: String = "res://data/crafting/midwater_forge.tres"
 const CAULDRON: String = "res://data/crafting/midwater_cauldron.tres"
+const WORKBENCH: String = "res://data/crafting/midwater_workbench.tres"
 const GROUND: String = World.GROUND
 const GROUND_ROW: int = World.GROUND_ROW
 const PLATEAU: int = World.PLATEAU
@@ -238,6 +239,25 @@ const NPCS: Array[Dictionary] = [
 		"display": "Cauldron",
 		"texture": Rect2(160, 480, 16, 16),
 		"prompt": "Brew",
+		"still": true,
+	},
+	{
+		"name": "Tanner",
+		"pos": Vector2(640, 168),
+		"display": "Runa Sailstitch",
+		"row": 46,
+		"lines":
+		[
+			"A sail, a boot, a bag. It's all one stitch, only the swearing changes.",
+			"Hides from either shore will do. The bench is there, mind the needles.",
+		],
+	},
+	{
+		"name": "Workbench",
+		"pos": Vector2(656, 168),
+		"display": "Workbench",
+		"texture": Rect2(240, 1984, 16, 16),
+		"prompt": "Craft",
 		"still": true,
 	},
 	{

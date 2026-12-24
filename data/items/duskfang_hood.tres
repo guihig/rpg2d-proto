@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_w2x44"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_6mhjr"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_8e2dc"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_isg02"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wvpkx"]
+atlas = ExtResource("2_6mhjr")
+region = Rect2(0, 2000, 16, 16)
+
+[sub_resource type="Resource" id="Resource_te2bh"]
+script = ExtResource("3_8e2dc")
+stat = &"attack"
+flat = 1.0
+
+[sub_resource type="Resource" id="Resource_5nh3u"]
+script = ExtResource("3_8e2dc")
+stat = &"crit_chance"
+flat = 0.03
+
+[resource]
+script = ExtResource("4_isg02")
+slot = 3
+modifiers = Array[ExtResource("3_8e2dc")]([SubResource("Resource_te2bh"), SubResource("Resource_5nh3u")])
+affix_pool = ExtResource("1_w2x44")
+look = &"duskfang_hood"
+id = &"duskfang_hood"
+display_name = "Duskfang Hood"
+icon = SubResource("AtlasTexture_wvpkx")
+rarity = 2
+value = 60
+description = "The ears still turn toward noises."

@@ -64,7 +64,9 @@ func test_driftholm_has_what_a_town_needs() -> void:
 		var npc: Npc = world.get_node(NodePath("World/" + id))
 		assert_eq(world.zone_at(npc.global_position).id, TOWN, id)
 	var screen: CraftScreen = world.get_node(^"CraftScreen")
-	for book: Array in [["Forge", &"smithing"], ["Cauldron", &"alchemy"]]:
+	for book: Array in [
+		["Forge", &"smithing"], ["Cauldron", &"alchemy"], ["Workbench", &"leatherworking"]
+	]:
 		var bench: Npc = world.get_node(NodePath("World/" + book[0]))
 		bench.interacted.emit(bench)
 		assert_true(screen.is_open(), book[0])

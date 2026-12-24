@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="GatherData" format=3]
+
+[ext_resource type="Resource" path="res://data/items/fine_hide.tres" id="1_vj8t5"]
+[ext_resource type="Resource" path="res://data/items/lurker_skin.tres" id="2_nflv7"]
+[ext_resource type="Script" path="res://src/items/gathering/gather_data.gd" id="3_ewaum"]
+
+[resource]
+script = ExtResource("3_ewaum")
+id = &"body_bog_lurker"
+display_name = "Bog Lurker"
+verb = "Skin"
+item = ExtResource("2_nflv7")
+skill = &"skinning"
+skill_level = 5
+xp = 22
+respawn_time = 60.0
+work_time = 1.0
+tool = &"knife"
+gem = ExtResource("1_vj8t5")
+gem_chance = 0.05

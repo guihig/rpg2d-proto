@@ -1,5 +1,6 @@
 [gd_resource type="Resource" script_class="EnemyData" format=3]
 
+[ext_resource type="Resource" path="res://data/gathering/body_thornback_boar.tres" id="1_ltoao"]
 [ext_resource type="Resource" path="res://data/loot_tables/thornback_boar.tres" id="1_sep5u"]
 [ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_ltoao"]
 [ext_resource type="Script" path="res://src/entities/enemies/enemy_data.gd" id="3_q7a4v"]
@@ -25,6 +26,7 @@ loot_table = ExtResource("1_sep5u")
 gold_min = 1
 gold_max = 4
 gold_chance = 0.3
+carcass = ExtResource("1_ltoao")
 aggro_range = 100.0
 leash_range = 220.0
 attack_range = 60.0

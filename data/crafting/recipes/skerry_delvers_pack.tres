@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_7trpd"]
+[ext_resource type="Resource" path="res://data/items/burrhorn_fleece.tres" id="2_5tkfc"]
+[ext_resource type="Resource" path="res://data/items/moorcotton.tres" id="3_dvv2i"]
+[ext_resource type="Resource" path="res://data/items/delvers_pack.tres" id="4_abutf"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="5_o233u"]
+
+[sub_resource type="Resource" id="Resource_530ka"]
+script = ExtResource("1_7trpd")
+item = ExtResource("2_5tkfc")
+count = 8
+
+[sub_resource type="Resource" id="Resource_thi4e"]
+script = ExtResource("1_7trpd")
+item = ExtResource("3_dvv2i")
+count = 6
+
+[resource]
+script = ExtResource("5_o233u")
+id = &"skerry_delvers_pack"
+output = ExtResource("4_abutf")
+ingredients = Array[ExtResource("1_7trpd")]([SubResource("Resource_530ka"), SubResource("Resource_thi4e")])
+gold_cost = 60
+skill = &"leatherworking"
+skill_level = 4
+xp = 120

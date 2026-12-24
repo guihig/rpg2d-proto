@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="GatherData" format=3]
+
+[ext_resource type="Resource" path="res://data/items/fine_hide.tres" id="1_lngmx"]
+[ext_resource type="Script" path="res://src/items/gathering/gather_data.gd" id="2_t782v"]
+
+[resource]
+script = ExtResource("2_t782v")
+id = &"body_gnawjaw"
+display_name = "Gnawjaw"
+verb = "Skin"
+item = ExtResource("1_lngmx")
+max_yield = 1
+skill = &"skinning"
+skill_level = 2
+xp = 60
+respawn_time = 600.0
+work_time = 2.0
+tool = &"knife"

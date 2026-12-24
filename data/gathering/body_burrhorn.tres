@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="GatherData" format=3]
+
+[ext_resource type="Resource" path="res://data/items/fine_hide.tres" id="1_k43ax"]
+[ext_resource type="Resource" path="res://data/items/burrhorn_fleece.tres" id="2_88ce7"]
+[ext_resource type="Script" path="res://src/items/gathering/gather_data.gd" id="3_xp5ra"]
+
+[resource]
+script = ExtResource("3_xp5ra")
+id = &"body_burrhorn"
+display_name = "Burrhorn"
+verb = "Skin"
+item = ExtResource("2_88ce7")
+skill = &"skinning"
+skill_level = 2
+xp = 11
+respawn_time = 60.0
+work_time = 1.0
+tool = &"knife"
+gem = ExtResource("1_k43ax")
+gem_chance = 0.05

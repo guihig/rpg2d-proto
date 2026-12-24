@@ -1,5 +1,6 @@
 [gd_resource type="Resource" script_class="EnemyData" format=3]
 
+[ext_resource type="Resource" path="res://data/gathering/body_dune_skitter.tres" id="1_icaau"]
 [ext_resource type="Resource" path="res://data/loot_tables/dune_skitter.tres" id="1_qh2vx"]
 [ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_ruevy"]
 [ext_resource type="Script" path="res://src/entities/enemies/enemy_data.gd" id="3_icaau"]
@@ -29,6 +30,7 @@ loot_table = ExtResource("1_qh2vx")
 gold_min = 6
 gold_max = 12
 gold_chance = 0.35
+carcass = ExtResource("1_icaau")
 aggro_range = 140.0
 leash_range = 260.0
 attack_range = 62.0

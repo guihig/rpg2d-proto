@@ -24,6 +24,7 @@
 [ext_resource type="Resource" path="res://data/shops/haven_merchant.tres" id="shop_data"]
 [ext_resource type="Resource" path="res://data/crafting/haven_forge.tres" id="forge_data"]
 [ext_resource type="Resource" path="res://data/crafting/haven_cauldron.tres" id="cauldron_data"]
+[ext_resource type="Resource" path="res://data/crafting/haven_workbench.tres" id="workbench_data"]
 [ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="sheet"]
 [ext_resource type="Texture2D" path="res://assets/tilesets/scenery.png" id="scenery"]
 [ext_resource type="Resource" path="res://data/zones/haven.tres" id="zone_haven"]
@@ -49,6 +50,8 @@
 [ext_resource type="PackedScene" path="res://src/entities/enemies/marsh_shade.tscn" id="enemy_marsh_shade"]
 [ext_resource type="PackedScene" path="res://src/entities/enemies/cinder_imp.tscn" id="enemy_cinder_imp"]
 [ext_resource type="PackedScene" path="res://src/entities/enemies/stone_sentinel.tscn" id="enemy_stone_sentinel"]
+[ext_resource type="PackedScene" path="res://src/entities/enemies/duskfang.tscn" id="enemy_duskfang"]
+[ext_resource type="PackedScene" path="res://src/entities/enemies/ashscale.tscn" id="enemy_ashscale"]
 
 [sub_resource type="AtlasTexture" id="tex_Forge"]
 atlas = ExtResource("sheet")
@@ -57,6 +60,10 @@ region = Rect2(32, 96, 16, 16)
 [sub_resource type="AtlasTexture" id="tex_Cauldron"]
 atlas = ExtResource("sheet")
 region = Rect2(160, 480, 16, 16)
+
+[sub_resource type="AtlasTexture" id="tex_Workbench"]
+atlas = ExtResource("sheet")
+region = Rect2(240, 1984, 16, 16)
 
 [sub_resource type="AtlasTexture" id="tex_StashChest"]
 atlas = ExtResource("sheet")
@@ -80,6 +87,7 @@ land = &"hearthlands"
 merchant_shop = ExtResource("shop_data")
 forge_recipes = ExtResource("forge_data")
 cauldron_recipes = ExtResource("cauldron_data")
+workbench_recipes = ExtResource("workbench_data")
 zones = Array[ExtResource("zone_script")]([ExtResource("zone_haven"), ExtResource("zone_hearthmeadow"), ExtResource("zone_whisperwood"), ExtResource("zone_mirefen"), ExtResource("zone_ashen_ridge")])
 
 [node name="World" type="Node2D" parent="."]
@@ -127,6 +135,20 @@ position = Vector2(64.0, 152.0)
 display_name = "Cauldron"
 texture = SubResource("tex_Cauldron")
 prompt = "Brew"
+bob = false
+
+[node name="Tanner" parent="World" instance=ExtResource("npc")]
+position = Vector2(376.0, 152.0)
+display_name = "Ansel the Tanner"
+sheet_row = 44
+flip = true
+lines = PackedStringArray("Metal stops the blow. Leather was never there when it landed.", "Any beast you put down, skin it. My workbench does the rest.")
+
+[node name="Workbench" parent="World" instance=ExtResource("npc")]
+position = Vector2(360.0, 152.0)
+display_name = "Workbench"
+texture = SubResource("tex_Workbench")
+prompt = "Craft"
 bob = false
 
 [node name="StashChest" parent="World" instance=ExtResource("npc")]
@@ -218,7 +240,7 @@ level = 3
 [node name="Camp11" type="Node2D" parent="World"]
 position = Vector2(424.0, -536.0)
 script = ExtResource("camp")
-members = Array[PackedScene]([ExtResource("enemy_barkling"), ExtResource("enemy_barkling")])
+members = Array[PackedScene]([ExtResource("enemy_duskfang"), ExtResource("enemy_duskfang")])
 level = 3
 
 [node name="Camp12" type="Node2D" parent="World"]
@@ -230,7 +252,7 @@ level = 4
 [node name="Camp13" type="Node2D" parent="World"]
 position = Vector2(-408.0, -888.0)
 script = ExtResource("camp")
-members = Array[PackedScene]([ExtResource("enemy_cave_spider"), ExtResource("enemy_cave_spider"), ExtResource("enemy_cave_spider")])
+members = Array[PackedScene]([ExtResource("enemy_duskfang"), ExtResource("enemy_duskfang"), ExtResource("enemy_duskfang")])
 level = 4
 
 [node name="Camp14" type="Node2D" parent="World"]
@@ -266,7 +288,7 @@ level = 5
 [node name="Camp19" type="Node2D" parent="World"]
 position = Vector2(776.0, -1400.0)
 script = ExtResource("camp")
-members = Array[PackedScene]([ExtResource("enemy_cave_spider"), ExtResource("enemy_cave_spider"), ExtResource("enemy_barkling")])
+members = Array[PackedScene]([ExtResource("enemy_duskfang"), ExtResource("enemy_duskfang"), ExtResource("enemy_duskfang")])
 level = 5
 
 [node name="Camp20" type="Node2D" parent="World"]
@@ -338,7 +360,7 @@ level = 7
 [node name="Camp31" type="Node2D" parent="World"]
 position = Vector2(1960.0, -568.0)
 script = ExtResource("camp")
-members = Array[PackedScene]([ExtResource("enemy_cinder_imp"), ExtResource("enemy_cinder_imp"), ExtResource("enemy_cinder_imp")])
+members = Array[PackedScene]([ExtResource("enemy_ashscale"), ExtResource("enemy_ashscale"), ExtResource("enemy_cinder_imp")])
 level = 7
 
 [node name="Camp32" type="Node2D" parent="World"]
@@ -362,13 +384,13 @@ level = 8
 [node name="Camp35" type="Node2D" parent="World"]
 position = Vector2(1352.0, -1048.0)
 script = ExtResource("camp")
-members = Array[PackedScene]([ExtResource("enemy_stone_sentinel"), ExtResource("enemy_cinder_imp")])
+members = Array[PackedScene]([ExtResource("enemy_ashscale"), ExtResource("enemy_ashscale")])
 level = 8
 
 [node name="Camp36" type="Node2D" parent="World"]
 position = Vector2(1704.0, -1112.0)
 script = ExtResource("camp")
-members = Array[PackedScene]([ExtResource("enemy_cinder_imp"), ExtResource("enemy_cinder_imp"), ExtResource("enemy_cinder_imp")])
+members = Array[PackedScene]([ExtResource("enemy_ashscale"), ExtResource("enemy_ashscale"), ExtResource("enemy_cinder_imp")])
 level = 8
 
 [node name="Camp37" type="Node2D" parent="World"]
@@ -380,7 +402,7 @@ level = 9
 [node name="Camp38" type="Node2D" parent="World"]
 position = Vector2(2120.0, -1400.0)
 script = ExtResource("camp")
-members = Array[PackedScene]([ExtResource("enemy_cinder_imp"), ExtResource("enemy_cinder_imp"), ExtResource("enemy_stone_sentinel")])
+members = Array[PackedScene]([ExtResource("enemy_ashscale"), ExtResource("enemy_cinder_imp"), ExtResource("enemy_stone_sentinel")])
 level = 9
 
 [node name="Camp39" type="Node2D" parent="World"]
@@ -462,7 +484,7 @@ route = PackedVector2Array(488.0, 520.0, 648.0, 648.0, 760.0, 648.0)
 [node name="Camp50" type="Node2D" parent="World"]
 position = Vector2(24.0, -840.0)
 script = ExtResource("camp")
-members = Array[PackedScene]([ExtResource("enemy_cave_spider"), ExtResource("enemy_cave_spider"), ExtResource("enemy_cave_spider")])
+members = Array[PackedScene]([ExtResource("enemy_duskfang"), ExtResource("enemy_duskfang")])
 level = 4
 route = PackedVector2Array(24.0, -840.0, -232.0, -952.0, -248.0, -1000.0)
 

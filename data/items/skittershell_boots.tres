@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_5mng4"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_o2pqh"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_j0lwo"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_yivgb"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bq2qa"]
+atlas = ExtResource("2_o2pqh")
+region = Rect2(208, 2016, 16, 16)
+
+[sub_resource type="Resource" id="Resource_6oxej"]
+script = ExtResource("3_j0lwo")
+stat = &"attack"
+flat = 2.0
+
+[sub_resource type="Resource" id="Resource_hrfai"]
+script = ExtResource("3_j0lwo")
+stat = &"defense"
+flat = 2.0
+
+[sub_resource type="Resource" id="Resource_sq4sg"]
+script = ExtResource("3_j0lwo")
+stat = &"move_speed"
+percent = 0.06
+
+[resource]
+script = ExtResource("4_yivgb")
+slot = 8
+modifiers = Array[ExtResource("3_j0lwo")]([SubResource("Resource_6oxej"), SubResource("Resource_hrfai"), SubResource("Resource_sq4sg")])
+affix_pool = ExtResource("1_5mng4")
+look = &"skittershell_boots"
+tier = 2
+id = &"skittershell_boots"
+display_name = "Skittershell Boots"
+icon = SubResource("AtlasTexture_bq2qa")
+rarity = 3
+value = 300
+description = "They barely touch the sand."

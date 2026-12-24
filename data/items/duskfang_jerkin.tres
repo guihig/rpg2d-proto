@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_7sgjv"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_74bqh"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_44w7h"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_jq0fk"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b5mr7"]
+atlas = ExtResource("2_74bqh")
+region = Rect2(32, 2000, 16, 16)
+
+[sub_resource type="Resource" id="Resource_s5c0c"]
+script = ExtResource("3_44w7h")
+stat = &"defense"
+flat = 2.0
+
+[sub_resource type="Resource" id="Resource_scu6q"]
+script = ExtResource("3_44w7h")
+stat = &"attack"
+flat = 2.0
+
+[sub_resource type="Resource" id="Resource_e3wnn"]
+script = ExtResource("3_44w7h")
+stat = &"crit_chance"
+flat = 0.02
+
+[resource]
+script = ExtResource("4_jq0fk")
+slot = 5
+modifiers = Array[ExtResource("3_44w7h")]([SubResource("Resource_s5c0c"), SubResource("Resource_scu6q"), SubResource("Resource_e3wnn")])
+affix_pool = ExtResource("1_7sgjv")
+look = &"duskfang_jerkin"
+id = &"duskfang_jerkin"
+display_name = "Duskfang Jerkin"
+icon = SubResource("AtlasTexture_b5mr7")
+rarity = 2
+value = 60
+description = "Smells of wet leaves and trouble."

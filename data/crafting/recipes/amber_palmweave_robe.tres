@@ -28,5 +28,6 @@ id = &"amber_palmweave_robe"
 output = ExtResource("5_4ouwm")
 ingredients = Array[ExtResource("1_f3j0s")]([SubResource("Resource_js7rx"), SubResource("Resource_ngfuy"), SubResource("Resource_ibbfg")])
 gold_cost = 220
+skill = &"leatherworking"
 skill_level = 8
 xp = 320

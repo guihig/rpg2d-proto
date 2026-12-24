@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="1_rfes5"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_1ne2h"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0so2f"]
+atlas = ExtResource("1_rfes5")
+region = Rect2(32, 1984, 16, 16)
+
+[resource]
+script = ExtResource("2_1ne2h")
+id = &"duskfang_pelt"
+display_name = "Duskfang Pelt"
+icon = SubResource("AtlasTexture_0so2f")
+rarity = 1
+stack_size = 99
+value = 10
+description = "It darkens a little every evening."

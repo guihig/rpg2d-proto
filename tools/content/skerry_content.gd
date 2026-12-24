@@ -237,6 +237,8 @@ const MATERIALS: Array[Array] = [
 	[&"moorcotton", "Moor Cotton", Vector2i(5, 138), 0, 5, "Grows where the ground would eat you."],
 	[&"bellheather", "Bell Heather", Vector2i(6, 138), 1, 9, "It nods when the bells ring."],
 	[&"stormkelp", "Stormkelp", Vector2i(7, 138), 1, 15, "Still trying to pull you in."],
+	[&"burrhorn_fleece", "Burrhorn Fleece", Vector2i(10, 138), 0, 6, "Half wool, half burrs."],
+	[&"galehound_pelt", "Galehound Pelt", Vector2i(11, 138), 1, 20, "It leans into the wind."],
 ]
 const POTIONS: Array[Array] = [
 	[&"heather_mead", "Heather Mead", Vector2i(8, 138), 2, 42, 70],
@@ -256,6 +258,25 @@ const BREWS: Array[Array] = [
 	[&"heather_mead", 6, 16, 80, {&"bellheather": 3}, 2],
 	[&"stormkelp_broth", 8, 28, 115, {&"stormkelp": 3, &"bellheather": 1}, 2],
 ]
+## Knives for Dagny's forge, and what Inga's workbench makes (leather_content.gd says which
+## beast leaves which hide).
+const KNIVES: Array[Array] = [
+	[&"iron_knife", 1, 10, 40, {&"iron_bar": 2, &"burrhorn_fleece": 1}],
+	[&"steel_knife", 4, 40, 100, {&"steel_bar": 2, &"burrhorn_fleece": 3}],
+	[&"obsidian_knife", 7, 130, 200, {&"obsidian_bar": 2, &"galehound_pelt": 2, &"garnet": 1}],
+]
+const BENCH: Array[Array] = [
+	[&"linen_pouch", 1, 5, 35, {&"burrhorn_fleece": 3}],
+	[&"travelers_satchel", 2, 20, 60, {&"burrhorn_fleece": 5, &"moorcotton": 3}],
+	[&"hide_quiver", 3, 40, 90, {&"burrhorn_fleece": 6, &"moorcotton": 3}],
+	[&"saltwool_hood", 3, 25, 70, {&"burrhorn_fleece": 4, &"moorcotton": 1}],
+	[&"saltwool_shawl", 3, 25, 70, {&"burrhorn_fleece": 4, &"moorcotton": 1}],
+	[&"saltwool_robe", 4, 35, 95, {&"burrhorn_fleece": 6, &"moorcotton": 3}],
+	[&"saltwool_leggings", 4, 30, 80, {&"burrhorn_fleece": 5, &"moorcotton": 2}],
+	[&"saltwool_socks", 3, 20, 60, {&"burrhorn_fleece": 3, &"moorcotton": 1}],
+	[&"delvers_pack", 4, 60, 120, {&"burrhorn_fleece": 8, &"moorcotton": 6}],
+	[&"fogbank_cloak", 7, 150, 190, {&"galehound_pelt": 5, &"stormkelp": 3}],
+]
 ## What Dagny makes the way Tovin does in Haven, so a hero who starts here misses nothing
 ## of the first steps.
 const COMMON_FORGE: Array[StringName] = [
@@ -274,8 +295,6 @@ const COMMON_FORGE: Array[StringName] = [
 	&"apprentice_staff",
 	&"binders_rod",
 	&"mossbound_totem",
-	&"linen_pouch",
-	&"travelers_satchel",
 ]
 const STOCK: Array[StringName] = [
 	&"health_potion",
@@ -623,7 +642,8 @@ func build_shop(items: Dictionary[StringName, ItemData]) -> void:
 	save(shop, "res://data/shops/skerry_merchant.tres")
 
 
-## Gathering nodes, Dagny's forge and Old Sunniva's cauldron. Needs Haven's forge.
+## Gathering nodes, Dagny's forge, Old Sunniva's cauldron and Inga's workbench. Needs
+## Haven's forge.
 func build_crafting(items: Dictionary[StringName, ItemData]) -> void:
 	make_nodes(NODES, items)
 	var pot: RecipeBook = RecipeBook.new()
@@ -642,7 +662,18 @@ func build_crafting(items: Dictionary[StringName, ItemData]) -> void:
 	forge.recipes.append_array(borrow_recipes("haven_forge", COMMON_FORGE))
 	for def: Array in SkerryItems.RECIPES:
 		forge.recipes.append(make_recipe(items, "skerry_", &"smithing", def))
+	for def: Array in KNIVES:
+		forge.recipes.append(make_recipe(items, "skerry_", &"smithing", def))
 	save(forge, "res://data/crafting/skerry_forge.tres")
+
+	var bench: RecipeBook = RecipeBook.new()
+	bench.id = &"skerry_workbench"
+	bench.display_name = "Inga's Workbench"
+	bench.skill = &"leatherworking"
+	bench.greeting = "Wet wool, dry wool, no difference. Sit."
+	for def: Array in BENCH:
+		bench.recipes.append(make_recipe(items, "skerry_", &"leatherworking", def))
+	save(bench, "res://data/crafting/skerry_workbench.tres")
 
 
 func build_quests(items: Dictionary[StringName, ItemData]) -> void:

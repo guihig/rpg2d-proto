@@ -379,10 +379,21 @@ weak spots, and ideas not yet done. Update it when you finish a feature (alongsi
     - `EnemyRoles.hero_hit` guesses 6% more damage a level past 15. Measure it with each land's gear.
     - All ships meet in one city, plus a few direct ones between neighbors, so a dozen lands need
       no web of routes and the next land only adds itself to `Lands.ALL`.
-46. **The Skerrows** (2026-12-24), user: "merge both, and start the next point". The second land a hero
+46. **Skinning and Leatherworking** (2026-12-24), user: "add blacksmithing, skinning, leatherworking to
+    the plan", then "merge both, and start the next point". Second of the five planned updates.
+    - Beasts leave a body for a minute (a boss ten). Skinning is the vein's work: hold E, a hit stops you.
+      The body is a `GatherNode`, so the prompt, the bar, the XP and the tool rules came for free.
+    - Whisperwood and Ashen Ridge had no beasts, so they got the duskfang and the ashscale.
+    - Leatherworking starts at the old Smithing XP in old saves (save version 4): bags, leather and robes
+      moved from the forges to the workbenches, and nobody should lose a recipe they had.
+    - Leather leans to attack, crits and speed where metal leans to defense; Lurkerskin is the one
+      for staying alive. A patch is flat defense, once per piece, so it helps old and cheap gear most.
+    - The quiver sends arrows to the materials pouch. It is a tool, not a seventh armor slot.
+47. **The Skerrows** (2026-12-24), user: "merge both, and start the next point". The second land a hero
     can start in (levels 1–12), four islands joined by plank bridges on one map.
     - The creator got a Home row (`Lands.HOMES`); everything else follows from `Character.land`. Both
-      homes have work, a shop, a forge and a cauldron for a level 1 hero.
+      homes have work, a shop, a forge, a cauldron and a workbench for a level 1 hero. Burrhorns
+      and galehounds have hides; Inga's workbench turns the fleece into the saltwool set and bags.
     - Its levels overlap the Hearthlands and the first Amberlands zones on purpose, so gear is tier 1
       with the same numbers: a second road, not a better one.
     - The enemies differ by how they fight, not by their numbers: hops, dives, long charges, nets, a
@@ -413,6 +424,12 @@ weak spots, and ideas not yet done. Update it when you finish a feature (alongsi
   - Improving takes one bar for the first step, two and three for the next (common and uncommon iron,
     rare steel, epic and legendary obsidian; tier 2 amber, epics red gold).
   - A reroll never gives the same bonus back, so a gem always changes something.
+- **Skinning and Leatherworking** (`tools/content/leather_content.gd`, `armor_hide.gd`):
+  - Hides at Skinning 1/2/3/5/7/10/12 for 8/11/14/22/32/45/60 XP, about half a vein's: beasts are fought
+    anyway. Six pieces of a set take 24–30 hides.
+  - Epic leather needs fine hides: 5% a skin, times the knife's luck (1/1.5/2/3/4), and always one from a
+    beast that is a dungeon boss (Gnawjaw, Brassback, the Lotus Matron).
+  - Patch: 2 hides, +2 defense (Leatherworking 3) on tier 1 gear, +4 (9) on tier 2.
 - **Talent wheel:**
   - Points come from levels and from the skills you fight with, so using your weapon also
     grows the wheel. Smithing, Gathering and Alchemy give none.
@@ -602,6 +619,10 @@ on is what the bots' heroes hit for in tier 2 gear.
   stops for everything earns 24–75% of the hunting XP (meadow 49 against 81 a minute, dunes 426 against
   739, mire 98 against 407), so gathering costs levels; one seed each, so read them loosely.
 
+- **Skinning ("gather" hunts, 90 s, one run each):** no deaths; 5 bodies of 15 kills on the meadow, 8 of 12
+  in Palmshade, 7 of 10 in the dunes, but only 0–2 in the wood and on the ridge, where beasts are one
+  camp among others. The bot's harvests a minute stay at 9–12 with herbs and veins.
+
 **The Skerrows** (2026-12-24, 60 s hunts, one run each, next to an older region of about that level):
 | Region | XP per minute | compare |
 |---|---|---|
@@ -613,9 +634,11 @@ on is what the bots' heroes hit for in tier 2 gear.
 ## Known issues / weak spots
 - The Skerrows: no dungeons yet, so from level 4 on the other lands give better loot; Driftholm and its
   town share a tune, and so do Kelpmoor and Stormshoal. Not heard by ear or played by a person.
+- Whisperwood and Ashen Ridge give few hides an hour (see the skinning numbers); more duskfang and ashscale
+  camps in `world_layout.gd` would fix it. Leather costs are guesses.
 - Resting twice at a campfire regrows every vein and starts a new raid day at once. To fix with the
   camps update.
-- Smithing costs and vein XP are guesses; no bot crafts its way up yet.
+- Smithing costs and vein XP are guesses too; no bot crafts its way up yet.
 - Amberlands: no raid yet, so legendary armor and ranged weapons of tier 1 stay good for a while.
 - The two Amberlands dungeons are hard for the ranger and the mage (King of Hours, Cupbearer). Knobs:
   `phase_cooldowns` and the pattern damage in `tombs_content.gd` and `cistern_content.gd`. A run gives

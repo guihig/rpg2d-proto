@@ -16,6 +16,7 @@ const TOWN: GDScript = preload("res://tools/content/driftholm_painter.gd")
 const SHOP: String = "res://data/shops/skerry_merchant.tres"
 const FORGE: String = "res://data/crafting/skerry_forge.tres"
 const CAULDRON: String = "res://data/crafting/skerry_cauldron.tres"
+const WORKBENCH: String = "res://data/crafting/skerry_workbench.tres"
 const GROUND: String = "Turf"
 const GROUND_ROW: int = 132
 const PLATEAU: int = 135
@@ -696,14 +697,14 @@ const NPCS: Array[Dictionary] = [
 		"name": "Merchant",
 		"pos": Vector2(232, 136),
 		"display": "Marit Netmender",
-		"row": 44,
+		"row": 47,
 		"prompt": "Trade"
 	},
 	{
 		"name": "Reeve",
 		"pos": Vector2(296, 200),
 		"display": "Reeve Osk",
-		"row": 45,
+		"row": 48,
 		"flip": true,
 		"lines":
 		[
@@ -715,7 +716,7 @@ const NPCS: Array[Dictionary] = [
 		"name": "Smith",
 		"pos": Vector2(424, 136),
 		"display": "Dagny Ironwake",
-		"row": 46,
+		"row": 49,
 		"flip": true,
 		"lines":
 		[
@@ -732,10 +733,29 @@ const NPCS: Array[Dictionary] = [
 		"still": true,
 	},
 	{
+		"name": "Tanner",
+		"pos": Vector2(328, 136),
+		"display": "Inga Shears",
+		"row": 46,
+		"lines":
+		[
+			"Burrhorn fleece first, then ask me about the hounds. You'll know which hounds.",
+			"Everything on my bench was running yesterday. Pull up a stool.",
+		],
+	},
+	{
+		"name": "Workbench",
+		"pos": Vector2(344, 136),
+		"display": "Workbench",
+		"texture": Rect2(240, 1984, 16, 16),
+		"prompt": "Craft",
+		"still": true,
+	},
+	{
 		"name": "Alchemist",
 		"pos": Vector2(120, 216),
 		"display": "Old Sunniva",
-		"row": 47,
+		"row": 50,
 		"lines":
 		[
 			"Thrift on the turf, cotton on the moor, bell heather on the white steps.",
@@ -763,7 +783,7 @@ const NPCS: Array[Dictionary] = [
 		"name": "Shepherd",
 		"pos": Vector2(952, 56),
 		"display": "Shepherd Ylva",
-		"row": 48,
+		"row": 51,
 		"lines":
 		[
 			"Forty-one sheep. I count them every night, and I never get to the end.",
@@ -775,7 +795,7 @@ const NPCS: Array[Dictionary] = [
 		"name": "Peatcutter",
 		"pos": Vector2(2408, 344),
 		"display": "Peatwarden Torvi",
-		"row": 49,
+		"row": 52,
 		"flip": true,
 		"lines":
 		[
@@ -788,7 +808,7 @@ const NPCS: Array[Dictionary] = [
 		"name": "Bellkeeper",
 		"pos": Vector2(2760, -1240),
 		"display": "Bellkeeper Hallbera",
-		"row": 50,
+		"row": 53,
 		"flip": true,
 		"lines":
 		[
@@ -801,7 +821,7 @@ const NPCS: Array[Dictionary] = [
 		"name": "Beaconkeeper",
 		"pos": Vector2(1368, -1480),
 		"display": "Beaconkeeper Ragn",
-		"row": 51,
+		"row": 54,
 		"lines":
 		[
 			"I keep the fire. The fire keeps me. That's the whole job.",

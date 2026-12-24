@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_c83gv"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_ptext"]
+[ext_resource type="Resource" path="res://data/items/sunfast_hide.tres" id="3_cebej"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="4_ghf1p"]
+
+[sub_resource type="Resource" id="Resource_inxbv"]
+script = ExtResource("1_c83gv")
+kind = 1
+target = &"palmcat_pelt"
+count = 6
+label = "Palmcat pelts"
+
+[resource]
+script = ExtResource("4_ghf1p")
+id = &"furrier_1_pelts"
+title = "Softer Than Sand"
+giver = "Zarifa Softhand"
+objectives = Array[ExtResource("1_c83gv")]([SubResource("Resource_inxbv")])
+requires = Array[StringName]([&"elder_across"])
+offer_lines = PackedStringArray("Everything here is sand. The beds, the bread, my mood.", "Six palmcat pelts, from Palmshade, and I\'ll remember what soft is.", "Skinning 10, or you\'ll only ruin them.")
+reminder_lines = PackedStringArray("Six palmcat pelts. Follow the shade south of the road.")
+complete_lines = PackedStringArray("Oh. Oh, yes. Take this one, the sun couldn\'t. It deserves a hero, not a cushion.")
+reward_gold = 180
+reward_xp = 800
+reward_items = Array[ExtResource("2_ptext")]([ExtResource("3_cebej"), ExtResource("3_cebej")])
+reward_gear_tier = 2

@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_oc11f"]
+[ext_resource type="Resource" path="res://data/items/burrhorn_fleece.tres" id="2_dxhtv"]
+[ext_resource type="Resource" path="res://data/items/moorcotton.tres" id="3_vyj2r"]
+[ext_resource type="Resource" path="res://data/items/hide_quiver.tres" id="4_hcgfi"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="5_yr2r5"]
+
+[sub_resource type="Resource" id="Resource_avuln"]
+script = ExtResource("1_oc11f")
+item = ExtResource("2_dxhtv")
+count = 6
+
+[sub_resource type="Resource" id="Resource_uqupp"]
+script = ExtResource("1_oc11f")
+item = ExtResource("3_vyj2r")
+count = 3
+
+[resource]
+script = ExtResource("5_yr2r5")
+id = &"skerry_hide_quiver"
+output = ExtResource("4_hcgfi")
+ingredients = Array[ExtResource("1_oc11f")]([SubResource("Resource_avuln"), SubResource("Resource_uqupp")])
+gold_cost = 40
+skill = &"leatherworking"
+skill_level = 3
+xp = 90

@@ -39,15 +39,15 @@ data = ExtResource("3_data")
 texture = ExtResource("2_sheet")
 offset = Vector2(0, -5)
 hframes = 75
-vframes = 42
-frame = 2925
+vframes = 44
+frame = 3075
 
 [node name="Frames" type="Node" parent="." node_paths=PackedStringArray("sprite")]
 script = ExtResource("40_frames")
 sprite = NodePath("../Sprite")
 count = 6
 fps = 5.0
-row_offset = 2925
+row_offset = 3075
 
 [node name="Collision" type="CollisionShape2D" parent="."]
 position = Vector2(0, 3)

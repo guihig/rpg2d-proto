@@ -1,20 +1,20 @@
 [gd_resource type="Resource" script_class="RecipeData" format=3]
 
 [ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_grps8"]
-[ext_resource type="Resource" path="res://data/items/spider_silk.tres" id="2_ve8n2"]
-[ext_resource type="Resource" path="res://data/items/shade_essence.tres" id="3_opav1"]
+[ext_resource type="Resource" path="res://data/items/gnawer_pelt.tres" id="2_ve8n2"]
+[ext_resource type="Resource" path="res://data/items/spider_silk.tres" id="3_opav1"]
 [ext_resource type="Resource" path="res://data/items/travelers_satchel.tres" id="4_6v8h0"]
 [ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="5_iy2hs"]
 
 [sub_resource type="Resource" id="Resource_knlhf"]
 script = ExtResource("1_grps8")
 item = ExtResource("2_ve8n2")
-count = 10
+count = 3
 
 [sub_resource type="Resource" id="Resource_q70re"]
 script = ExtResource("1_grps8")
 item = ExtResource("3_opav1")
-count = 2
+count = 8
 
 [resource]
 script = ExtResource("5_iy2hs")
@@ -22,5 +22,6 @@ id = &"travelers_satchel"
 output = ExtResource("4_6v8h0")
 ingredients = Array[ExtResource("1_grps8")]([SubResource("Resource_knlhf"), SubResource("Resource_q70re")])
 gold_cost = 20
+skill = &"leatherworking"
 skill_level = 2
 xp = 60

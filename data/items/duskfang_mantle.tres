@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_yybbr"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_gtxxi"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_elh66"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_dnx2x"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_js85k"]
+atlas = ExtResource("2_gtxxi")
+region = Rect2(16, 2000, 16, 16)
+
+[sub_resource type="Resource" id="Resource_1exi2"]
+script = ExtResource("3_elh66")
+stat = &"attack"
+flat = 2.0
+
+[resource]
+script = ExtResource("4_dnx2x")
+slot = 4
+modifiers = Array[ExtResource("3_elh66")]([SubResource("Resource_1exi2")])
+affix_pool = ExtResource("1_yybbr")
+look = &"duskfang_mantle"
+id = &"duskfang_mantle"
+display_name = "Duskfang Mantle"
+icon = SubResource("AtlasTexture_js85k")
+rarity = 2
+value = 60
+description = "A mane, second-hand."

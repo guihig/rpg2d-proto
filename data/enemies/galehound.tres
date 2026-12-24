@@ -1,5 +1,6 @@
 [gd_resource type="Resource" script_class="EnemyData" format=3]
 
+[ext_resource type="Resource" path="res://data/gathering/body_galehound.tres" id="1_4ncds"]
 [ext_resource type="Resource" path="res://data/loot_tables/galehound.tres" id="1_kwwuj"]
 [ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_4ncds"]
 [ext_resource type="Script" path="res://src/entities/enemies/enemy_data.gd" id="3_wkwvx"]
@@ -26,6 +27,7 @@ loot_table = ExtResource("1_kwwuj")
 gold_min = 4
 gold_max = 9
 gold_chance = 0.3
+carcass = ExtResource("1_4ncds")
 aggro_range = 145.0
 leash_range = 270.0
 attack_range = 84.0

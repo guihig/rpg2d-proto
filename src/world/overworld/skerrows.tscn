@@ -24,6 +24,7 @@
 [ext_resource type="Resource" path="res://data/shops/skerry_merchant.tres" id="shop_data"]
 [ext_resource type="Resource" path="res://data/crafting/skerry_forge.tres" id="forge_data"]
 [ext_resource type="Resource" path="res://data/crafting/skerry_cauldron.tres" id="cauldron_data"]
+[ext_resource type="Resource" path="res://data/crafting/skerry_workbench.tres" id="workbench_data"]
 [ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="sheet"]
 [ext_resource type="Texture2D" path="res://assets/tilesets/scenery.png" id="scenery"]
 [ext_resource type="Resource" path="res://data/zones/driftholm_town.tres" id="zone_driftholm_town"]
@@ -53,6 +54,10 @@
 atlas = ExtResource("sheet")
 region = Rect2(32, 96, 16, 16)
 
+[sub_resource type="AtlasTexture" id="tex_Workbench"]
+atlas = ExtResource("sheet")
+region = Rect2(240, 1984, 16, 16)
+
 [sub_resource type="AtlasTexture" id="tex_Cauldron"]
 atlas = ExtResource("sheet")
 region = Rect2(160, 480, 16, 16)
@@ -67,6 +72,7 @@ land = &"skerrows"
 merchant_shop = ExtResource("shop_data")
 forge_recipes = ExtResource("forge_data")
 cauldron_recipes = ExtResource("cauldron_data")
+workbench_recipes = ExtResource("workbench_data")
 zones = Array[ExtResource("zone_script")]([ExtResource("zone_driftholm_town"), ExtResource("zone_driftholm"), ExtResource("zone_kelpmoor"), ExtResource("zone_bellcliff"), ExtResource("zone_stormshoal")])
 
 [node name="World" type="Node2D" parent="."]
@@ -80,20 +86,20 @@ position = Vector2(264.0, 184.0)
 [node name="Merchant" parent="World" instance=ExtResource("npc")]
 position = Vector2(232.0, 136.0)
 display_name = "Marit Netmender"
-sheet_row = 44
+sheet_row = 47
 prompt = "Trade"
 
 [node name="Reeve" parent="World" instance=ExtResource("npc")]
 position = Vector2(296.0, 200.0)
 display_name = "Reeve Osk"
-sheet_row = 45
+sheet_row = 48
 flip = true
 lines = PackedStringArray("Four islands, one rope of boards between them. Mind the third plank.", "East is Saltcroft, then the bridge to Kelpmoor. Don't cross it before you're ready.")
 
 [node name="Smith" parent="World" instance=ExtResource("npc")]
 position = Vector2(424.0, 136.0)
 display_name = "Dagny Ironwake"
-sheet_row = 46
+sheet_row = 49
 flip = true
 lines = PackedStringArray("Salt eats iron. So I make it thick, and I make it twice.", "Bring me ore from the bluffs. Coal comes from under the peat, over the bridge.")
 
@@ -104,10 +110,23 @@ texture = SubResource("tex_Forge")
 prompt = "Craft"
 bob = false
 
+[node name="Tanner" parent="World" instance=ExtResource("npc")]
+position = Vector2(328.0, 136.0)
+display_name = "Inga Shears"
+sheet_row = 46
+lines = PackedStringArray("Burrhorn fleece first, then ask me about the hounds. You'll know which hounds.", "Everything on my bench was running yesterday. Pull up a stool.")
+
+[node name="Workbench" parent="World" instance=ExtResource("npc")]
+position = Vector2(344.0, 136.0)
+display_name = "Workbench"
+texture = SubResource("tex_Workbench")
+prompt = "Craft"
+bob = false
+
 [node name="Alchemist" parent="World" instance=ExtResource("npc")]
 position = Vector2(120.0, 216.0)
 display_name = "Old Sunniva"
-sheet_row = 47
+sheet_row = 50
 lines = PackedStringArray("Thrift on the turf, cotton on the moor, bell heather on the white steps.", "And stormkelp, if you're fool enough to go where it grows.")
 
 [node name="Cauldron" parent="World" instance=ExtResource("npc")]
@@ -127,27 +146,27 @@ bob = false
 [node name="Shepherd" parent="World" instance=ExtResource("npc")]
 position = Vector2(952.0, 56.0)
 display_name = "Shepherd Ylva"
-sheet_row = 48
+sheet_row = 51
 lines = PackedStringArray("Forty-one sheep. I count them every night, and I never get to the end.", "If a burrhorn lowers its head at you, be somewhere else.")
 
 [node name="Peatcutter" parent="World" instance=ExtResource("npc")]
 position = Vector2(2408.0, 344.0)
 display_name = "Peatwarden Torvi"
-sheet_row = 49
+sheet_row = 52
 flip = true
 lines = PackedStringArray("The moor keeps what it's given. Boots, mostly.", "The standing stones east of here were taller when I was small.")
 
 [node name="Bellkeeper" parent="World" instance=ExtResource("npc")]
 position = Vector2(2760.0, -1240.0)
 display_name = "Bellkeeper Hallbera"
-sheet_row = 50
+sheet_row = 53
 flip = true
 lines = PackedStringArray("One bell for fog, two for ships. Nobody taught me what three is for.", "The belfry in the east went into the sea. It still rings.")
 
 [node name="Beaconkeeper" parent="World" instance=ExtResource("npc")]
 position = Vector2(1368.0, -1480.0)
 display_name = "Beaconkeeper Ragn"
-sheet_row = 51
+sheet_row = 54
 lines = PackedStringArray("I keep the fire. The fire keeps me. That's the whole job.", "West of here the shore opens like a throat. We call it the Gullet.")
 
 [node name="Camp1" type="Node2D" parent="World"]

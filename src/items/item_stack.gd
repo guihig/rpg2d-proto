@@ -12,6 +12,8 @@ var count: int
 var affixes: Array[AffixRoll] = []
 ## Times it was improved at a forge (GearWork): each step makes its stats grow.
 var upgrade: int = 0
+## A hide patch is sewn on (GearPatch): some defense, on any armor.
+var patched: bool = false
 
 
 func _init(p_item: ItemData = null, p_count: int = 1) -> void:
@@ -24,7 +26,7 @@ func _to_string() -> String:
 
 
 func is_unique() -> bool:
-	return not affixes.is_empty() or upgrade > 0
+	return not affixes.is_empty() or upgrade > 0 or patched
 
 
 ## Same item and both plain (affixed items never merge).
@@ -64,7 +66,7 @@ func shot_damage() -> int:
 	return roundi(improved(weapon.shot_damage, &"shot", false)) if weapon != null else 0
 
 
-## Item modifiers + affixes, tagged with `source` for bulk removal.
+## Item modifiers + affixes + the patch (last), tagged with `source` for bulk removal.
 func modifiers(source: StringName) -> Array[StatModifier]:
 	var result: Array[StatModifier] = []
 	var equipment: EquipmentData = item as EquipmentData
@@ -78,6 +80,9 @@ func modifiers(source: StringName) -> Array[StatModifier]:
 		bonus.flat = improved(bonus.flat, bonus.stat, false)
 		bonus.percent = improved(bonus.percent, bonus.stat, true)
 		result.append(bonus)
+	if patched:
+		var guard: float = GearPatch.defense(equipment)
+		result.append(StatModifier.create(&"defense", guard, 0.0, source))
 	return result
 
 
@@ -94,6 +99,7 @@ func to_dict() -> Dictionary:
 	if is_unique():
 		d["affixes"] = affixes.map(func(a: AffixRoll) -> Dictionary: return a.to_dict())
 		d["upgrade"] = upgrade
+		d["patched"] = patched
 	return d
 
 
@@ -108,4 +114,5 @@ static func from_dict(d: Dictionary) -> ItemStack:
 		stack.affixes.append(AffixRoll.from_dict(a))
 	if item_data is EquipmentData:
 		stack.upgrade = clampi(int(d.get("upgrade", 0)), 0, GearWork.MAX_UPGRADE)
+		stack.patched = bool(d.get("patched", false)) and GearPatch.fits(stack)
 	return stack

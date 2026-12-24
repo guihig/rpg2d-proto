@@ -41,15 +41,49 @@ func open() -> void:
 	_chosen = 0
 	_fill()
 	if _gear.is_empty():
-		_details.text = "You carry no gear to work on."
+		_details.text = _nothing()
 	_screen.focus_first(_list)
+
+
+# What a bench is about; PatchBench does other work on the same pages.
+
+
+func _nothing() -> String:
+	return "You carry no gear to work on."
+
+
+func _works_on(stack: ItemStack) -> bool:
+	return GearWork.can_grow(stack)
+
+
+## Whether `hero` has all it takes to work on `stack` now.
+func _is_ready(hero: Character, stack: ItemStack) -> bool:
+	return GearWork.check_upgrade(hero, stack) == GearWork.Result.OK
+
+
+## What can be done to `stack` and what it costs, as BBCode lines.
+func _offer(stack: ItemStack) -> String:
+	var text: String = _cost_line("Improve to +%d" % (stack.upgrade + 1), stack, false)
+	if stack.upgrade >= GearWork.MAX_UPGRADE:
+		text = "[color=#%s]It can't get any better.[/color]" % Paper.ACCENT.to_html(false)
+	if not stack.affixes.is_empty():
+		text += "\n" + _cost_line("Swap a bonus", stack, true)
+	return text
+
+
+## The pieces of `stack` that can be swapped one by one.
+func _swaps(stack: ItemStack) -> PackedStringArray:
+	var out: PackedStringArray = []
+	for affix: AffixRoll in stack.affixes:
+		out.append("Swap %s" % affix.describe())
+	return out
 
 
 func _fill() -> void:
 	var hero: Character = _screen.character()
 	_gear.clear()
 	for stack: ItemStack in hero.equipment.values() + hero.inventory.slots:
-		if GearWork.can_grow(stack):
+		if _works_on(stack):
 			_gear.append(stack)
 	for child: Node in _list.get_children():
 		_list.remove_child(child)
@@ -73,7 +107,7 @@ func _refresh() -> void:
 		button.text = _gear[i].display_name()
 		if _gear[i] in hero.equipment.values():
 			button.text += "  (worn)"
-		var ready: bool = GearWork.check_upgrade(hero, _gear[i]) == GearWork.Result.OK
+		var ready: bool = _is_ready(hero, _gear[i])
 		for state: StringName in [&"font_color", &"font_focus_color", &"font_hover_color"]:
 			button.add_theme_color_override(state, Paper.INK if ready else Paper.DIM)
 	_show(_chosen)
@@ -88,16 +122,11 @@ func _show(index: int) -> void:
 	var hero: Character = _screen.character()
 	var stack: ItemStack = _gear[index]
 	var text: String = "\n".join(ItemTooltip.colored(ItemTooltip.lines(stack, hero.class_data)))
-	if stack.upgrade >= GearWork.MAX_UPGRADE:
-		text += "\n[color=#%s]It can't get any better.[/color]" % Paper.ACCENT.to_html(false)
-	else:
-		text += "\n" + _cost_line("Improve to +%d" % (stack.upgrade + 1), stack, false)
-	if not stack.affixes.is_empty():
-		text += "\n" + _cost_line("Swap a bonus", stack, true)
-	_details.text = text
-	for i: int in mini(stack.affixes.size(), MAX_BONUSES):
+	_details.text = text + "\n" + _offer(stack)
+	var swaps: PackedStringArray = _swaps(stack)
+	for i: int in mini(swaps.size(), MAX_BONUSES):
 		_bonuses[i].visible = true
-		_bonuses[i].text = "Swap %s" % stack.affixes[i].describe()
+		_bonuses[i].text = swaps[i]
 
 
 ## "Improve to +2: 2/2 Steel Bar, 50 gold, Blacksmithing 3", red where it's short.

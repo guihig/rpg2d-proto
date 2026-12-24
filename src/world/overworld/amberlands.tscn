@@ -24,6 +24,7 @@
 [ext_resource type="Resource" path="res://data/shops/amber_merchant.tres" id="shop_data"]
 [ext_resource type="Resource" path="res://data/crafting/amber_forge.tres" id="forge_data"]
 [ext_resource type="Resource" path="res://data/crafting/amber_cauldron.tres" id="cauldron_data"]
+[ext_resource type="Resource" path="res://data/crafting/amber_workbench.tres" id="workbench_data"]
 [ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="sheet"]
 [ext_resource type="Texture2D" path="res://assets/tilesets/scenery.png" id="scenery"]
 [ext_resource type="Resource" path="res://data/zones/port_amber.tres" id="zone_port_amber"]
@@ -55,6 +56,10 @@ region = Rect2(32, 96, 16, 16)
 atlas = ExtResource("sheet")
 region = Rect2(160, 480, 16, 16)
 
+[sub_resource type="AtlasTexture" id="tex_Workbench"]
+atlas = ExtResource("sheet")
+region = Rect2(240, 1984, 16, 16)
+
 [sub_resource type="AtlasTexture" id="tex_StashChest"]
 atlas = ExtResource("sheet")
 region = Rect2(80, 112, 16, 16)
@@ -73,6 +78,7 @@ land = &"amberlands"
 merchant_shop = ExtResource("shop_data")
 forge_recipes = ExtResource("forge_data")
 cauldron_recipes = ExtResource("cauldron_data")
+workbench_recipes = ExtResource("workbench_data")
 zones = Array[ExtResource("zone_script")]([ExtResource("zone_port_amber"), ExtResource("zone_saltwind_coast"), ExtResource("zone_palmshade"), ExtResource("zone_gildsand"), ExtResource("zone_redstep_mesa")])
 
 [node name="World" type="Node2D" parent="."]
@@ -120,6 +126,20 @@ position = Vector2(120.0, 248.0)
 display_name = "Cauldron"
 texture = SubResource("tex_Cauldron")
 prompt = "Brew"
+bob = false
+
+[node name="Tanner" parent="World" instance=ExtResource("npc")]
+position = Vector2(504.0, 224.0)
+display_name = "Zarifa Softhand"
+sheet_row = 45
+flip = true
+lines = PackedStringArray("Palmcat for the quick, skitter shell for the ones who want to be old.", "A clean cut is half the work. The other half is keeping the sand out.")
+
+[node name="Workbench" parent="World" instance=ExtResource("npc")]
+position = Vector2(488.0, 224.0)
+display_name = "Workbench"
+texture = SubResource("tex_Workbench")
+prompt = "Craft"
 bob = false
 
 [node name="StashChest" parent="World" instance=ExtResource("npc")]
