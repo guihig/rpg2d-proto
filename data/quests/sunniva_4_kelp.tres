@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_h8nps"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_xeemw"]
+[ext_resource type="Resource" path="res://data/items/stormkelp_broth.tres" id="3_qcat0"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="4_beiam"]
+
+[sub_resource type="Resource" id="Resource_i1vwy"]
+script = ExtResource("1_h8nps")
+kind = 1
+target = &"stormkelp"
+count = 5
+label = "Stormkelp"
+
+[resource]
+script = ExtResource("4_beiam")
+id = &"sunniva_4_kelp"
+title = "One for the Brave"
+giver = "Old Sunniva"
+objectives = Array[ExtResource("1_h8nps")]([SubResource("Resource_i1vwy")])
+requires = Array[StringName]([&"sunniva_3_cotton"])
+offer_lines = PackedStringArray("There\'s one more. I only picked it once, and I was young and showing off.", "Stormkelp, on the black rocks of Stormshoal. Herbalism 9. Five blades.")
+reminder_lines = PackedStringArray("Five blades of stormkelp from Stormshoal. Cut it low, and let go when it pulls.")
+complete_lines = PackedStringArray("It\'s still moving. Good. Here, drink this before you go anywhere like that again.")
+reward_gold = 120
+reward_xp = 320
+reward_items = Array[ExtResource("2_xeemw")]([ExtResource("3_qcat0"), ExtResource("3_qcat0")])
+reward_gear_tier = 2

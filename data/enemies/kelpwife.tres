@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Resource" path="res://data/loot_tables/kelpwife.tres" id="1_ltvwl"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_oiyti"]
+[ext_resource type="Script" path="res://src/entities/enemies/enemy_data.gd" id="3_2yg1s"]
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="4_nry0p"]
+[ext_resource type="Resource" path="res://data/spells/low_lullaby.tres" id="5_nry0p"]
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="5_x384s"]
+[ext_resource type="Resource" path="res://data/spells/kelp_snare.tres" id="6_x384s"]
+[ext_resource type="Resource" path="res://data/spells/brack_spit.tres" id="7_cqkbt"]
+
+[sub_resource type="Resource" id="Resource_cqkbt"]
+script = ExtResource("5_x384s")
+max_hp = 91
+defense = 1
+move_speed = 32.0
+crit_chance = 0.0
+
+[resource]
+script = ExtResource("3_2yg1s")
+id = &"kelpwife"
+display_name = "Kelpwife"
+roles = 4
+voice = &"folk"
+stats = SubResource("Resource_cqkbt")
+xp = 14
+skill_xp_scale = 0.26
+level = 5
+loot_table = ExtResource("1_ltvwl")
+gold_min = 3
+gold_max = 7
+gold_chance = 0.45
+aggro_range = 140.0
+leash_range = 235.0
+attack_range = 130.0
+attack_cooldown = 1.8
+preferred_distance = 90.0
+spells = Array[ExtResource("4_nry0p")]([ExtResource("5_nry0p"), ExtResource("6_x384s"), ExtResource("7_cqkbt")])

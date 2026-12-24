@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Resource" path="res://data/loot_tables/cliffjack.tres" id="1_blpuk"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_ars6e"]
+[ext_resource type="Script" path="res://src/entities/enemies/enemy_data.gd" id="3_6ggot"]
+[ext_resource type="Resource" path="res://data/patterns/jack_hook.tres" id="3_ars6e"]
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="4_0l7sp"]
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="5_wl1gg"]
+
+[sub_resource type="Resource" id="Resource_hrfwt"]
+script = ExtResource("5_wl1gg")
+max_hp = 140
+attack = 3
+defense = 3
+move_speed = 62.0
+crit_chance = 0.0
+
+[resource]
+script = ExtResource("3_6ggot")
+id = &"cliffjack"
+display_name = "Cliffjack"
+roles = 3
+voice = &"folk"
+stats = SubResource("Resource_hrfwt")
+xp = 21
+skill_xp_scale = 0.23
+level = 7
+loot_table = ExtResource("1_blpuk")
+gold_min = 5
+gold_max = 10
+gold_chance = 0.5
+aggro_range = 135.0
+leash_range = 250.0
+attack_range = 60.0
+attack_cooldown = 1.3
+patterns = Array[ExtResource("2_ars6e")]([ExtResource("3_ars6e")])
+shoot_range = 130.0
+shoot_cooldown = 2.6

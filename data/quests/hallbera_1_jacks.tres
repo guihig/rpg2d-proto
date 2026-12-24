@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_s474j"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_5t6wf"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="3_q0hvl"]
+
+[sub_resource type="Resource" id="Resource_dq112"]
+script = ExtResource("1_s474j")
+target = &"cliffjack"
+count = 8
+label = "Cliffjacks knocked off"
+
+[resource]
+script = ExtResource("3_q0hvl")
+id = &"hallbera_1_jacks"
+title = "Bronze Thieves"
+giver = "Bellkeeper Hallbera"
+objectives = Array[ExtResource("1_s474j")]([SubResource("Resource_dq112")])
+offer_lines = PackedStringArray("Shh. Hear that? That\'s four bells. Last spring it was nine.", "Cliffjacks climb up at night with hooks and carry them off for the bronze.", "Knock eight of them off my cliffs. The hook comes first, then the rest of them.")
+reminder_lines = PackedStringArray("Eight cliffjacks, all over the white steps. Step off the line of the hook.")
+complete_lines = PackedStringArray("Two bells came back this morning, hung crooked. An apology, I think.")
+reward_gold = 120
+reward_xp = 300
+reward_gear_rarity = 2

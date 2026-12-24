@@ -73,7 +73,7 @@ two lands. Each land is one seamless map with its own towns, enemies, music and 
 |---|---|---|---|
 | Midwater, the harbor island | safe | where all ships meet | built |
 | Hearthlands | 1–9 | Hearthmeadow 1–3, Whisperwood 3–5, Mirefen 5–7, Ashen Ridge 7–9 | built |
-| Skerrows, windy fishing islands (second start) | 1–12 | Driftholm 1–4, Kelpmoor 3–6, Bellcliff 6–9, Stormshoal 9–12 | next |
+| Skerrows, windy fishing islands (second start) | 1–12 | Driftholm 1–4, Kelpmoor 3–6, Bellcliff 6–9, Stormshoal 9–12 | built except its two dungeons |
 | Greenmaw, a jungle over ruins | 4–16 | Fernreach 4–7, Blossomdeep 7–10, Drumhollow 10–13, Thunderroot 13–16 | – |
 | Amberlands | 9–15 | Saltwind Coast 9–11, Palmshade 10–12, Gildsand 11–13, Redstep Mesa 13–15 | built except its raid, the Kiln |
 | Russet Marches, endless autumn | 13–25 | Applemere 13–16, Bannerfield 16–19, Crowgate 19–22, the Broken Crown 22–25 | – |
@@ -90,7 +90,7 @@ Dungeons: two per land. Raids: the Warden's Heart 9 (built), the Kiln 15, the Lo
 (Rimelands), the Last Lantern 33 (Duskmere), the Beating Dark 40 (Giantsfall), and three at 50:
 the Eye of the Storm (Skyfold), the Glass Throne (Everburn), the Final Word (Unwritten).
 
-Order: the Skerrows; the Greenmaw and the Kiln; Russet Marches and Rimelands; Undertide and
+Order: the Skerrows' dungeons; the Greenmaw and the Kiln; Russet Marches and Rimelands; Undertide and
 Duskmere; Brass Reach and Giantsfall; Skyfold, Everburn, Unwritten.
 
 - **Code:** `Lands` lists them (name, scene, map picture); `Character.land` is where the hero is.
@@ -101,7 +101,10 @@ Duskmere; Brass Reach and Giantsfall; Skyfold, Everburn, Unwritten.
   from Midwater everywhere). Levels are colored by the gap to yours; a land that starts 3 or more
   levels above you needs a second press. Every land has a spawn called `Harbor`.
 - **Midwater** (`midwater_layout.gd`, `midwater_painter.gd`, `midwater_content.gd`): no enemies; its
-  forge and cauldron know the recipes of Haven and Port Amber. A new land adds its books there.
+  forge and cauldron know the recipes of every other town. A new land adds its books there.
+- **The Skerrows** (`skerry_layout.gd`, `driftholm_painter.gd`, `skerry_content.gd`,
+  `skerry_items.gd`): four islands (`COAST` and `MORE_COASTS`) joined by bridges (`PIERS`). A new hero
+  picks a home, Haven or Driftholm (`Lands.HOMES`, the last row of the character creator).
 - **Gear follows levels:** `GearTiers.LAST_LEVEL` says which levels a tier covers (9, 15, 24, 32,
   41, 50). An enemy above its table's tier drops the next tier's gear of the same rarity; nothing
   gets weaker. Zones of the same level in two lands share a tier.

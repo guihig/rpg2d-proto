@@ -28,6 +28,8 @@ const WAND_LOOKS: Dictionary[StringName, StringName] = {
 	&"soulthread_wand": &"spirit",
 	&"springwake": &"leaf",
 	&"coral_wand": &"frost",
+	&"seaglass_wand": &"frost",
+	&"foglight_wand": &"star",
 	&"sandglass_wand": &"moon",
 	&"amberlight_wand": &"star",
 }
@@ -184,10 +186,11 @@ const LOOKS: Dictionary[StringName, Array] = {
 	&"leaf": ["druid_thorns", "druid_bloom"],
 	&"thorn": ["bristle", "rootknot_ring", "skitter_spines"],
 	&"seed": ["barkling_seeds", "rootknot_seeds", "frondling_seeds"],
-	&"knife": ["cutter_knife", "vow_sweep", "captain_crescent"],
+	&"knife": ["cutter_knife", "vow_sweep", "captain_crescent", "jack_hook"],
+	&"net": ["netter_net"],
 	&"stone": ["gnawjaw_dirt", "overburden_fan", "overburden_ring", "vow_ring"],
 	&"bone": ["piper_scale", "choir_chord"],
-	&"frost": ["dewling_ring", "dewling_spit", "bellringer_fan", "bellringer_toll"],
+	&"frost": ["dewling_ring", "dewling_spit", "bellringer_fan", "bellringer_toll", "squall_sleet"],
 	&"ember": ["cinder_burst", "cinder_spiral", "maw_ring", "maw_spiral", "maw_spit"],
 	&"venom": ["marsh_spiral", "rootknot_spiral"],
 	&"moon":
@@ -215,6 +218,8 @@ const LOOKS: Dictionary[StringName, Array] = {
 		"keeper_bolt",
 		"keeper_ring",
 		"spoutling_jet",
+		"kelpwife_brack",
+		"squall_howl",
 	],
 	&"petal": ["matron_bloom", "matron_petals", "matron_spiral"],
 	&"sand": ["wraith_gust", "wraith_storm", "captain_ring", "king_dial", "king_hands"],
@@ -232,6 +237,8 @@ const LOOKS: Dictionary[StringName, Array] = {
 		"warden_fan",
 		"warden_ring",
 		"warden_spiral",
+		"toll_ring",
+		"toll_echo",
 	],
 }
 ## The hero's wand bolts and the spirits' bend toward foes (degrees per second); what

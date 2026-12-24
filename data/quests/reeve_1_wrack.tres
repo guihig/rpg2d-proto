@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_1lhj1"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_nj1oj"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="3_q8jkn"]
+
+[sub_resource type="Resource" id="Resource_tauc4"]
+script = ExtResource("1_1lhj1")
+target = &"wrackling"
+count = 5
+label = "Wracklings raked up"
+
+[resource]
+script = ExtResource("3_q8jkn")
+id = &"reeve_1_wrack"
+title = "What the Tide Left"
+giver = "Reeve Osk"
+objectives = Array[ExtResource("1_1lhj1")]([SubResource("Resource_tauc4")])
+offer_lines = PackedStringArray("You\'re up early. Or late. Either way you have hands, and I have wracklings.", "Heaps of weed with a temper. They hop up from the beach and sulk in the lanes.", "Rake up five, just outside of town. Watch for the squat before the hop.")
+reminder_lines = PackedStringArray("Five wracklings. They\'re on the turf in every direction. Follow the smell.")
+complete_lines = PackedStringArray("Five! The lanes will be clean until the next tide. That\'s nearly a day.")
+reward_gold = 20
+reward_xp = 25
+reward_gear_rarity = 1

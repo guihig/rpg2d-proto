@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_r1u0m"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_8uist"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_swj6q"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_niunm"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2w5lj"]
+atlas = ExtResource("2_8uist")
+region = Rect2(64, 2256, 16, 16)
+
+[sub_resource type="Resource" id="Resource_5222y"]
+script = ExtResource("3_swj6q")
+stat = &"attack"
+flat = 3.0
+
+[sub_resource type="Resource" id="Resource_yw1f3"]
+script = ExtResource("3_swj6q")
+stat = &"defense"
+flat = 1.0
+
+[resource]
+script = ExtResource("4_niunm")
+weapon_type = &"hammer"
+modifiers = Array[ExtResource("3_swj6q")]([SubResource("Resource_5222y"), SubResource("Resource_yw1f3")])
+affix_pool = ExtResource("1_r1u0m")
+id = &"ballast_maul"
+display_name = "Ballast Maul"
+icon = SubResource("AtlasTexture_2w5lj")
+rarity = 1
+value = 20
+description = "A stone that used to keep a boat honest."

@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_qu4x8"]
+[ext_resource type="Resource" path="res://data/items/bellheather.tres" id="2_i34s8"]
+[ext_resource type="Resource" path="res://data/items/heather_mead.tres" id="3_ammhx"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="4_jqqy7"]
+
+[sub_resource type="Resource" id="Resource_a4124"]
+script = ExtResource("1_qu4x8")
+item = ExtResource("2_i34s8")
+count = 3
+
+[resource]
+script = ExtResource("4_jqqy7")
+id = &"skerry_brew_heather_mead"
+output = ExtResource("3_ammhx")
+output_count = 2
+ingredients = Array[ExtResource("1_qu4x8")]([SubResource("Resource_a4124")])
+gold_cost = 16
+skill = &"alchemy"
+skill_level = 6
+xp = 80

@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_ma68v"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_rbpxe"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_o17el"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_ki277"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_n8g67"]
+atlas = ExtResource("2_rbpxe")
+region = Rect2(144, 2256, 16, 16)
+
+[sub_resource type="Resource" id="Resource_2sc0m"]
+script = ExtResource("3_o17el")
+stat = &"attack"
+flat = 5.0
+
+[sub_resource type="Resource" id="Resource_tjyap"]
+script = ExtResource("3_o17el")
+stat = &"max_mp"
+flat = 5.0
+
+[resource]
+script = ExtResource("4_ki277")
+weapon_type = &"spear"
+modifiers = Array[ExtResource("3_o17el")]([SubResource("Resource_2sc0m"), SubResource("Resource_tjyap")])
+affix_pool = ExtResource("1_ma68v")
+id = &"narwhal_lance"
+display_name = "Narwhal Lance"
+icon = SubResource("AtlasTexture_n8g67")
+rarity = 2
+value = 60
+description = "Found on a beach, pointing home."

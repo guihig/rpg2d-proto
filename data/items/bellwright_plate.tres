@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_n8dni"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_m120r"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_cn24n"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_ixxl1"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o5nlw"]
+atlas = ExtResource("2_m120r")
+region = Rect2(192, 2224, 16, 16)
+
+[sub_resource type="Resource" id="Resource_emiak"]
+script = ExtResource("3_cn24n")
+stat = &"defense"
+flat = 5.0
+
+[sub_resource type="Resource" id="Resource_5ydba"]
+script = ExtResource("3_cn24n")
+stat = &"max_hp"
+flat = 6.0
+
+[resource]
+script = ExtResource("4_ixxl1")
+slot = 5
+modifiers = Array[ExtResource("3_cn24n")]([SubResource("Resource_emiak"), SubResource("Resource_5ydba")])
+affix_pool = ExtResource("1_n8dni")
+look = &"bellwright_plate"
+id = &"bellwright_plate"
+display_name = "Bellwright Plate"
+icon = SubResource("AtlasTexture_o5nlw")
+rarity = 2
+value = 60
+description = "Poured in one go on a night without wind."

@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="SpellData" format=3]
+
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="1_1hylk"]
+
+[resource]
+script = ExtResource("1_1hylk")
+id = &"stormcall"
+display_name = "Stormcall"
+kind = 1
+cast_time = 1.6
+cooldown = 9.0
+reach = 145.0
+power = 2.2
+density = 1.35
+count = 6
+damage = 13
+spread = 46.0
+tint = Color(0.6, 0.85, 1, 1)

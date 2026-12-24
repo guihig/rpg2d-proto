@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_fb0qu"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_2in7n"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_e00hd"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_ll5dg"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jo1ca"]
+atlas = ExtResource("2_2in7n")
+region = Rect2(112, 2272, 16, 16)
+
+[sub_resource type="Resource" id="Resource_cvqvc"]
+script = ExtResource("3_e00hd")
+stat = &"max_hp"
+flat = 5.0
+
+[resource]
+script = ExtResource("4_ll5dg")
+slot = 9
+weapon_type = &"wand"
+modifiers = Array[ExtResource("3_e00hd")]([SubResource("Resource_cvqvc")])
+shot_damage = 3
+shot_look = &"star"
+affix_pool = ExtResource("1_fb0qu")
+id = &"foglight_wand"
+display_name = "Foglight Wand"
+icon = SubResource("AtlasTexture_jo1ca")
+rarity = 2
+value = 60
+description = "The light goes a little way in and waits for you."

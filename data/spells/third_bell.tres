@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="SpellData" format=3]
+
+[ext_resource type="Resource" path="res://data/patterns/toll_ring.tres" id="1_r2mo2"]
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="2_b3u2d"]
+
+[resource]
+script = ExtResource("2_b3u2d")
+id = &"third_bell"
+display_name = "The Third Bell"
+cast_time = 1.7
+cooldown = 6.5
+pattern = ExtResource("1_r2mo2")
+power = 2.2
+density = 1.35

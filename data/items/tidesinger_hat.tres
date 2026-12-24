@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_evrru"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_fwpet"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_v3tco"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_3ywyl"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cn585"]
+atlas = ExtResource("2_fwpet")
+region = Rect2(240, 2224, 16, 16)
+
+[sub_resource type="Resource" id="Resource_8e0ut"]
+script = ExtResource("3_v3tco")
+stat = &"magic"
+flat = 2.0
+
+[sub_resource type="Resource" id="Resource_jwniq"]
+script = ExtResource("3_v3tco")
+stat = &"max_hp"
+flat = 4.0
+
+[resource]
+script = ExtResource("4_3ywyl")
+slot = 3
+modifiers = Array[ExtResource("3_v3tco")]([SubResource("Resource_8e0ut"), SubResource("Resource_jwniq")])
+affix_pool = ExtResource("1_evrru")
+look = &"tidesinger_hat"
+id = &"tidesinger_hat"
+display_name = "Tidesinger Hat"
+icon = SubResource("AtlasTexture_cn585")
+rarity = 2
+value = 60
+description = "Always a little wet at the brim."

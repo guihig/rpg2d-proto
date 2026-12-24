@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="GatherData" format=3]
+
+[ext_resource type="Resource" path="res://data/items/seathrift.tres" id="1_r5b02"]
+[ext_resource type="Script" path="res://src/items/gathering/gather_data.gd" id="2_oighf"]
+
+[resource]
+script = ExtResource("2_oighf")
+id = &"seathrift"
+display_name = "Sea Thrift"
+item = ExtResource("1_r5b02")
+xp = 12
+region = Rect2(0, 2208, 16, 16)
+spent_region = Rect2(176, 480, 16, 16)

@@ -22,6 +22,8 @@ const HeartContent = preload("res://tools/content/heart_content.gd")
 const CisternContent = preload("res://tools/content/cistern_content.gd")
 const TombsContent = preload("res://tools/content/tombs_content.gd")
 const AmberItems = preload("res://tools/content/amber_items.gd")
+const SkerryItems = preload("res://tools/content/skerry_items.gd")
+const SkerryContent = preload("res://tools/content/skerry_content.gd")
 const AmberContent = preload("res://tools/content/amber_content.gd")
 const MidwaterContent = preload("res://tools/content/midwater_content.gd")
 const EnemyRoles = preload("res://tools/content/enemy_roles.gd")
@@ -57,6 +59,7 @@ func _init() -> void:
 	_weapons.build_items(affixes, _items)
 	DungeonGear.build_weapons(self, affixes, _items)
 	AmberItems.build_weapons(self, affixes, _items)
+	SkerryItems.build_weapons(self, affixes, _items)
 	_ranged.build_items(_armor_affixes, _items)
 	_more_classes.build_bags(_items)
 	_items[&"wisp_echo"] = _extra.build_echoes()
@@ -66,6 +69,8 @@ func _init() -> void:
 	alchemy.build_items(_items)
 	var amber: AmberContent = AmberContent.new(self)
 	amber.build_items(_items)
+	var skerry: SkerryContent = SkerryContent.new(self)
+	skerry.build_items(_items)
 	var mining: MiningContent = MiningContent.new(self)
 	mining.build_items(_items)
 	_armor.build_items(_armor_affixes, _items)
@@ -78,6 +83,7 @@ func _init() -> void:
 	world.build_enemies()
 	world.apply_levels()
 	amber.build_enemies(_items)
+	skerry.build_enemies()
 	var dungeons: Array[Object] = [
 		BurrowsContent.new(self),
 		HollowContent.new(self),
@@ -87,6 +93,7 @@ func _init() -> void:
 	]
 	_build_shops()
 	amber.build_shop(_items)
+	skerry.build_shop(_items)
 	for dungeon: Object in dungeons:
 		dungeon.call(&"build_enemies")
 		dungeon.call(&"build_bosses")
@@ -95,9 +102,11 @@ func _init() -> void:
 	_crafting.build_recipes(_items)
 	alchemy.build_rest(_items)
 	amber.build_crafting(_items)
+	skerry.build_crafting(_items)
 	_build_quests()
 	world.build_quests(_items)
 	amber.build_quests(_items)
+	skerry.build_quests(_items)
 	mining.build_veins(_items)
 	mining.build_quests(_items)
 	MidwaterContent.new(self).build(_items)

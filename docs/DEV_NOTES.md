@@ -379,7 +379,18 @@ weak spots, and ideas not yet done. Update it when you finish a feature (alongsi
     - `EnemyRoles.hero_hit` guesses 6% more damage a level past 15. Measure it with each land's gear.
     - All ships meet in one city, plus a few direct ones between neighbors, so a dozen lands need
       no web of routes and the next land only adds itself to `Lands.ALL`.
-    - The hero still starts in Haven; choosing a home comes with the Skerrows.
+46. **The Skerrows** (2026-12-24), user: "merge both, and start the next point". The second land a hero
+    can start in (levels 1–12), four islands joined by plank bridges on one map.
+    - The creator got a Home row (`Lands.HOMES`); everything else follows from `Character.land`. Both
+      homes have work, a shop, a forge and a cauldron for a level 1 hero.
+    - Its levels overlap the Hearthlands and the first Amberlands zones on purpose, so gear is tier 1
+      with the same numbers: a second road, not a better one.
+    - The enemies differ by how they fight, not by their numbers: hops, dives, long charges, nets, a
+      healer, a hook, rings, packs, a storm caller and a slow elite.
+    - `land_content.gd` holds the helpers every later land's content needs. `MORE_COASTS` in a layout
+      makes more islands; an island cut by region hearts needs extra hearts at its far corners, or
+      patches of a neighbor's ground show up.
+    - The Drowned Belfry and the Gullet are landmarks until their dungeons are built.
 
 ## Design decisions and why
 - **Crafting** (`tools/content/craft_content.gd`):
@@ -591,7 +602,17 @@ on is what the bots' heroes hit for in tier 2 gear.
   stops for everything earns 24–75% of the hunting XP (meadow 49 against 81 a minute, dunes 426 against
   739, mire 98 against 407), so gathering costs levels; one seed each, so read them loosely.
 
+**The Skerrows** (2026-12-24, 60 s hunts, one run each, next to an older region of about that level):
+| Region | XP per minute | compare |
+|---|---|---|
+| Driftholm, level 2 | warrior 61, summoner 78 (1 death) | meadow 86, 66 (1 death) |
+| Kelpmoor, 5 | mage 276, druid 255 | mire (6) 382, 343 |
+| Bellcliff, 7 | ranger 416, mage 366 | ridge (8) 639, 549 |
+| Stormshoal, 10 | rogue 519, warrior 342 | coast (9) 508, 377 |
+
 ## Known issues / weak spots
+- The Skerrows: no dungeons yet, so from level 4 on the other lands give better loot; Driftholm and its
+  town share a tune, and so do Kelpmoor and Stormshoal. Not heard by ear or played by a person.
 - Resting twice at a campfire regrows every vein and starts a new raid day at once. To fix with the
   camps update.
 - Smithing costs and vein XP are guesses; no bot crafts its way up yet.

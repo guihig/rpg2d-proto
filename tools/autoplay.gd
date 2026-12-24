@@ -3,7 +3,8 @@ extends SceneTree
 ## and recordings (it presses the same actions a player would).
 ##   godot --path . -s tools/autoplay.gd -- [secs] [class] [mode] [noecho] [noskills] [notalents]
 ##     [build=<talent key>,...] [lv<N>] [gear=<0-4>] [arrows=<N>] [noshoot]
-## Modes: hub, meadow, wood, mire, ridge, and over the water coast, palms, dunes, mesa.
+## Modes: hub, meadow, wood, mire, ridge, and over the water coast, palms, dunes, mesa
+## (the Amberlands) or drift, kelp, bell, storm (the Skerrows).
 ## (The dungeons and their bosses have a bot of their own: tools/autoplay_dungeon.gd.)
 ## With "hub" it starts in Haven: talks to the elder, buys at the merchant, uses
 ## the stash, brews twice at Wren's cauldron, crafts twice at the forge, rests at
@@ -91,12 +92,18 @@ const HUNTS: Dictionary = {
 	"palms": [11, &"palmshade", &"WaystoneGreenwell", 1],
 	"dunes": [12, &"gildsand", &"WaystoneHalfmoonDig", 2],
 	"mesa": [14, &"redstep_mesa", &"WaystoneHighstep", 2],
+	"drift": [2, &"driftholm", &"WaystoneSaltcroft", 0],
+	"kelp": [5, &"kelpmoor", &"WaystonePeatholm", 1],
+	"bell": [7, &"bellcliff", &"WaystoneBellwatch", 2],
+	"storm": [10, &"stormshoal", &"WaystoneLastlight", 2],
 }
 const AMBER_SCENE: String = "res://src/world/overworld/amberlands.tscn"
 ## Hunts in the Amberlands: the hero wears that land's gear (EquipmentData.tier 2).
 const AMBER_HUNTS: Array[String] = ["coast", "palms", "dunes", "mesa"]
+const SKERRY_SCENE: String = "res://src/world/overworld/skerrows.tscn"
+const SKERRY_HUNTS: Array[String] = ["drift", "kelp", "bell", "storm"]
 ## "gather": Herbalism and Mining XP for the level a player would have by each zone
-## (levels 1, 3, 5, 7, 9, 11, 13, 15; XpCurve.skill_xp_for_level).
+## (levels 1, 3, 5, 7, 9, 11, 13, 15, then the Skerrows; XpCurve.skill_xp_for_level).
 const GATHER_XP: Dictionary = {
 	"meadow": 0,
 	"wood": 174,
@@ -105,10 +112,14 @@ const GATHER_XP: Dictionary = {
 	"coast": 969,
 	"palms": 1358,
 	"dunes": 1833,
-	"mesa": 2411
+	"mesa": 2411,
+	"drift": 0,
+	"kelp": 174,
+	"bell": 388,
+	"storm": 650,
 }
-## Hunt pathfinding grid: cells covering every outdoor zone of both lands.
-const NAV_REGION: Rect2i = Rect2i(-81, -132, 330, 240)
+## Hunt pathfinding grid: cells covering every outdoor zone of every land.
+const NAV_REGION: Rect2i = Rect2i(-81, -140, 330, 248)
 const NAV_CELL: float = 16.0
 ## A person can't dodge every bullet: at most one dodge this often (seconds).
 const DODGE_EVERY: float = 0.8
@@ -242,7 +253,8 @@ func _initialize() -> void:
 		_give_arrows(character, hunt[3], args)
 		_hunt_region = hunt[1]
 		root.get_node(^"GameState").set(&"spawn_point", hunt[2])
-		change_scene_to_file(AMBER_SCENE if _tier == 2 else HUB_SCENE)
+		var scene: String = AMBER_SCENE if _tier == 2 else HUB_SCENE
+		change_scene_to_file(SKERRY_SCENE if args[2] in SKERRY_HUNTS else scene)
 	else:
 		change_scene_to_file(SCENE)
 	_xp_start = _total_xp(character)

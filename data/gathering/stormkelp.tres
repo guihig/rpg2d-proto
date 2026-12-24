@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="GatherData" format=3]
+
+[ext_resource type="Resource" path="res://data/items/stormkelp.tres" id="1_lq1of"]
+[ext_resource type="Script" path="res://src/items/gathering/gather_data.gd" id="2_higew"]
+
+[resource]
+script = ExtResource("2_higew")
+id = &"stormkelp"
+display_name = "Stormkelp"
+verb = "Cut"
+item = ExtResource("1_lq1of")
+skill_level = 9
+xp = 72
+region = Rect2(48, 2208, 16, 16)
+spent_region = Rect2(176, 480, 16, 16)

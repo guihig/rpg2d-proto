@@ -17,6 +17,8 @@ extends RefCounted
 ##           below it from the scenery sheet; one variant each)
 ##   rows 86 / 91: sand (the Amberlands' ground), row 87: red earth, row 88: oasis
 ##           grass, rows 89 and 90: sandy and red plateaus
+##   rows 132 / 137: turf (the Skerrows' ground), rows 133 and 134: heath and shingle,
+##           rows 135 and 136: their plateaus
 ##   rows 100-101 / 105-106: rock and cobbles of the Sunken Cistern, 102-103 /
 ##           107-108: of the Hourglass Tombs, row 104: their plain tiles (THEMES)
 ## Each terrain has two variants (VARIANT_OFFSET rows apart) with different
@@ -44,10 +46,18 @@ const OASIS_ROW: int = 88
 const SAND_PLATEAU_ROW: int = 89
 const RED_PLATEAU_ROW: int = 90
 const SAND: Array[String] = ["sand0", "sand1", "sand2", "sand3", "sand4"]
+const TURF_ROW: int = 132
+const HEATH_ROW: int = 133
+const SHINGLE_ROW: int = 134
+const TURF_PLATEAU_ROW: int = 135
+const SHINGLE_PLATEAU_ROW: int = 136
+const TURF: Array[String] = ["turf0", "turf1", "turf2", "turf3", "turf4"]
+const HEATH: Array[String] = ["heath0", "heath1", "heath2", "heath3", "heath4"]
+const SHINGLE: Array[String] = ["shingle0", "shingle1", "shingle2", "shingle3", "shingle4"]
 const RED: Array[String] = ["redearth0", "redearth1", "redearth2", "redearth3", "redearth4"]
 const OASIS: Array[String] = ["oasis0", "oasis1", "oasis2", "oasis3", "oasis4"]
 ## Grounds without blades: the wind draws ripples in them.
-const BARE: Array[Array] = [SAND, RED]
+const BARE: Array[Array] = [SAND, RED, SHINGLE]
 const CLIFF: int = 8
 ## Dungeons with stone of their own: the cave's rock, cobbles and floor in the ramp
 ## <name>0..9 of scenery.gpl. Name -> [rock row (cobbles below it), column of its
@@ -77,6 +87,7 @@ func paint() -> void:
 			_cobble(mask, shift)
 			_grass(mask, GRASS_ROW + shift, GRASS)
 			_grass(mask, SAND_ROW + shift, SAND)
+			_grass(mask, TURF_ROW + shift, TURF)
 	_salt = 0
 	for mask: int in 16:
 		_plateau(Vector2i(mask, PLATEAU_ROW), mask, GRASS)
@@ -87,6 +98,10 @@ func paint() -> void:
 		_plateau(Vector2i(mask, RED_PLATEAU_ROW), mask, RED)
 		_grass(mask, RED_ROW, RED)
 		_grass(mask, OASIS_ROW, OASIS)
+		_grass(mask, HEATH_ROW, HEATH)
+		_grass(mask, SHINGLE_ROW, SHINGLE)
+		_plateau(Vector2i(mask, TURF_PLATEAU_ROW), mask, TURF)
+		_plateau(Vector2i(mask, SHINGLE_PLATEAU_ROW), mask, SHINGLE)
 	for theme: String in THEMES:
 		_paint_theme(theme)
 

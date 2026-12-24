@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_2vuh4"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_rob0k"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_rromp"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_8fn2x"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vh2ce"]
+atlas = ExtResource("2_rob0k")
+region = Rect2(48, 2224, 16, 16)
+
+[sub_resource type="Resource" id="Resource_mm4l5"]
+script = ExtResource("3_rromp")
+stat = &"defense"
+flat = 2.0
+
+[resource]
+script = ExtResource("4_8fn2x")
+slot = 7
+modifiers = Array[ExtResource("3_rromp")]([SubResource("Resource_mm4l5")])
+affix_pool = ExtResource("1_2vuh4")
+look = &"oilskin_trousers"
+id = &"oilskin_trousers"
+display_name = "Oilskin Trousers"
+icon = SubResource("AtlasTexture_vh2ce")
+rarity = 1
+value = 20
+description = "They stand up without you."

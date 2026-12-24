@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_jik8p"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_06thi"]
+[ext_resource type="Resource" path="res://data/items/greater_potion.tres" id="3_keds8"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="4_6m656"]
+
+[sub_resource type="Resource" id="Resource_wq0li"]
+script = ExtResource("1_jik8p")
+kind = 2
+target = &"long_bones"
+label = "Find the Long Bones"
+
+[resource]
+script = ExtResource("4_6m656")
+id = &"ylva_2_bones"
+title = "The Long Bones"
+giver = "Shepherd Ylva"
+objectives = Array[ExtResource("1_jik8p")]([SubResource("Resource_wq0li")])
+requires = Array[StringName]([&"ylva_1_horns"])
+offer_lines = PackedStringArray("My gran said a whale walked ashore south of the town and lay down to think.", "The bones are still there. The sheep won\'t graze near them. Go and see why.")
+reminder_lines = PackedStringArray("South of Driftholm, where the road bends along the shore. Big white ribs.")
+complete_lines = PackedStringArray("Just bones, and just the wind in them? Then why did you come back so fast?")
+reward_gold = 40
+reward_xp = 60
+reward_items = Array[ExtResource("2_06thi")]([ExtResource("3_keds8"), ExtResource("3_keds8")])

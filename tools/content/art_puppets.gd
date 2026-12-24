@@ -174,6 +174,35 @@ const BAKED: Array[Array] = [
 	],
 	["innkeeper", [2, 3, 3, 0, 3], [&"merchant_apron", &"patched_breeches", &"soft_shoes"]],
 	["sailor", [3, 0, 0, 0, 2], [&"shadow_hood", &"patched_breeches", &"sandals"]],
+	# The Skerrows
+	["netmender", [0, 4, 3, 1, 2], [&"saltwool_shawl", &"merchant_apron", &"saltwool_leggings"]],
+	[
+		"reeve",
+		[1, 5, 4, 3, 3],
+		[&"oilskin_hat", &"oilskin_coat", &"dark_trousers", &"oilskin_boots"]
+	],
+	["ironwake", [2, 3, 2, 1, 1], [&"smith_apron", &"dark_trousers", &"oilskin_boots"]],
+	["sunniva", [1, 2, 4, 2, 1], [&"tidesinger_mantle", &"elder_dress", &"saltwool_socks"]],
+	[
+		"shepherd",
+		[0, 1, 3, 2, 2],
+		[&"saltwool_hood", &"saltwool_robe", &"travel_trousers", &"leather_boots"]
+	],
+	[
+		"peatwarden",
+		[3, 4, 1, 0, 0],
+		[&"fur_collar", &"leather_jerkin", &"oilskin_trousers", &"oilskin_boots"]
+	],
+	[
+		"bellkeeper",
+		[2, 1, 4, 1, 1],
+		[&"bellwright_pauldrons", &"tidesinger_robe", &"dark_trousers", &"soft_shoes"]
+	],
+	[
+		"beaconkeeper",
+		[1, 5, 1, 4, 3],
+		[&"fogbank_cloak", &"oilskin_coat", &"mail_chausses", &"leather_boots"]
+	],
 ]
 
 ## Icons of plain trousers and boots (on the body they are just recolored legs):

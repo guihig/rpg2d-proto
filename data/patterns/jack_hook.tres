@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="BulletPattern" format=3]
+
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="1_wppqc"]
+
+[resource]
+script = ExtResource("1_wppqc")
+speed = 150.0
+damage = 6
+lifetime = 1.2
+look = &"knife"
+windup = 0.45

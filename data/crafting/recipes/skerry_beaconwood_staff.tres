@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_5kwt7"]
+[ext_resource type="Resource" path="res://data/items/steel_bar.tres" id="2_8qqck"]
+[ext_resource type="Resource" path="res://data/items/bellheather.tres" id="3_28md6"]
+[ext_resource type="Resource" path="res://data/items/shade_essence.tres" id="4_3euhb"]
+[ext_resource type="Resource" path="res://data/items/beaconwood_staff.tres" id="5_51l3a"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_c47mq"]
+
+[sub_resource type="Resource" id="Resource_e3xdl"]
+script = ExtResource("1_5kwt7")
+item = ExtResource("2_8qqck")
+
+[sub_resource type="Resource" id="Resource_csjch"]
+script = ExtResource("1_5kwt7")
+item = ExtResource("3_28md6")
+count = 3
+
+[sub_resource type="Resource" id="Resource_1ec77"]
+script = ExtResource("1_5kwt7")
+item = ExtResource("4_3euhb")
+count = 3
+
+[resource]
+script = ExtResource("6_c47mq")
+id = &"skerry_beaconwood_staff"
+output = ExtResource("5_51l3a")
+ingredients = Array[ExtResource("1_5kwt7")]([SubResource("Resource_e3xdl"), SubResource("Resource_csjch"), SubResource("Resource_1ec77")])
+gold_cost = 40
+skill_level = 3
+xp = 90

@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="GatherData" format=3]
+
+[ext_resource type="Resource" path="res://data/items/bellheather.tres" id="1_dvsgp"]
+[ext_resource type="Script" path="res://src/items/gathering/gather_data.gd" id="2_g1dmd"]
+
+[resource]
+script = ExtResource("2_g1dmd")
+id = &"bellheather"
+display_name = "Bell Heather"
+item = ExtResource("1_dvsgp")
+skill_level = 6
+xp = 45
+region = Rect2(32, 2208, 16, 16)
+spent_region = Rect2(176, 480, 16, 16)

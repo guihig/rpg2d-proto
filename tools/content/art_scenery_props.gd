@@ -6,6 +6,7 @@ extends RefCounted
 const Sheet = preload("res://tools/content/scenery_sheet.gd")
 const Amber = preload("res://tools/content/art_scenery_amber.gd")
 const Harbor = preload("res://tools/content/art_scenery_harbor.gd")
+const Skerry = preload("res://tools/content/art_scenery_skerry.gd")
 const TILE: int = 16
 const PROP: Vector2i = Vector2i(32, 32)
 const CAVE: Vector2i = Vector2i(48, 48)
@@ -49,7 +50,9 @@ func paint(sheet: Image) -> void:
 	_cave(sheet, &"cave_tombs")
 	var amber: Amber = Amber.new(_art, self)
 	amber.paint(sheet)
-	Harbor.new(_art, self, amber).paint(sheet)
+	var harbor: Harbor = Harbor.new(_art, self, amber)
+	harbor.paint(sheet)
+	Skerry.new(_art, self, amber, harbor).paint(sheet)
 	for ramp: StringName in Sheet.CLIFFS:
 		_cliffs(sheet, ramp)
 

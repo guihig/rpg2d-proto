@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_6caog"]
+[ext_resource type="Resource" path="res://data/items/steel_bar.tres" id="2_di8sk"]
+[ext_resource type="Resource" path="res://data/items/shade_essence.tres" id="3_g333k"]
+[ext_resource type="Resource" path="res://data/items/bellwright_plate.tres" id="4_qywpx"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="5_pt7xe"]
+
+[sub_resource type="Resource" id="Resource_7tstb"]
+script = ExtResource("1_6caog")
+item = ExtResource("2_di8sk")
+count = 5
+
+[sub_resource type="Resource" id="Resource_0mxad"]
+script = ExtResource("1_6caog")
+item = ExtResource("3_g333k")
+count = 2
+
+[resource]
+script = ExtResource("5_pt7xe")
+id = &"skerry_bellwright_plate"
+output = ExtResource("4_qywpx")
+ingredients = Array[ExtResource("1_6caog")]([SubResource("Resource_7tstb"), SubResource("Resource_0mxad")])
+gold_cost = 80
+skill_level = 4
+xp = 130

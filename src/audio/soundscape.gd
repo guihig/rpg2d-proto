@@ -34,6 +34,11 @@ const PLACES: Dictionary[StringName, Array] = {
 	&"redstep_mesa": [&"dunes", &"dunes", &"stone"],
 	&"midwater": [&"shore", &"shore", &"stone"],
 	&"midwater_isle": [&"shore", &"shore", &"grass"],
+	&"driftholm_town": [&"shore", &"shore", &"stone"],
+	&"driftholm": [&"meadow", &"shore", &"grass"],
+	&"kelpmoor": [&"marsh", &"marsh", &"mud"],
+	&"bellcliff": [&"shore", &"shore", &"grass"],
+	&"stormshoal": [&"ridge", &"ridge", &"stone"],
 	&"burrows": [&"cave", &"cave", &"stone"],
 	&"hollow": [&"cave", &"cave", &"stone"],
 	&"heart": [&"deep", &"deep", &"stone"],
@@ -45,9 +50,13 @@ const SHARED: Dictionary[StringName, StringName] = {
 	&"saltwind_coast": &"palmshade",
 	&"redstep_mesa": &"gildsand",
 	&"midwater_isle": &"midwater",
+	&"driftholm": &"driftholm_town",
+	&"stormshoal": &"kelpmoor",
 }
 ## Regions that keep their own music at night (they are dark enough by day).
-const OWN_NIGHTS: Array[StringName] = [&"mirefen", &"ashen_ridge", &"gildsand", &"redstep_mesa"]
+const OWN_NIGHTS: Array[StringName] = [
+	&"mirefen", &"ashen_ridge", &"gildsand", &"redstep_mesa", &"kelpmoor", &"stormshoal"
+]
 
 var mix: SoundMix
 ## Zone or dungeon id ("" on the title and in test rooms).

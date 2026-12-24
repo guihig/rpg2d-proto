@@ -18,6 +18,10 @@ const LANDS: Array[Array] = [
 		preload("res://tools/content/midwater_layout.gd"),
 		preload("res://src/world/overworld/midwater_map.tscn")
 	],
+	[
+		preload("res://tools/content/skerry_layout.gd"),
+		preload("res://src/world/overworld/skerrows_map.tscn")
+	],
 ]
 const ROCK: Array[Vector2i] = [Vector2i(0, 0), Vector2i(0, 1)]
 const FACE_ROWS: int = 2

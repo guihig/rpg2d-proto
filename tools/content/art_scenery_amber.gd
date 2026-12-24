@@ -606,7 +606,7 @@ func _obelisk() -> Image:
 # --- The ship (144×112), seen from its side -------------------------------------------------
 
 
-## `cloth` and `shade`: the sail's colors; `sign`: what is painted on it (sun, moon, wave).
+## `cloth` and `shade`: the sail's colors; `sign`: what is painted on it (sun, moon, wave, gull).
 func ship(cloth: Color, shade: Color, sign: StringName) -> Image:
 	var image: Image = _canvas(Vector2i(144, 112))
 	_branch(image, Vector2(70, 84), Vector2(70, 5), 2.2, 1.6, "bark")
@@ -683,10 +683,14 @@ func _sail_sign(sign: StringName, at: Vector2, cloth: Color) -> Color:
 			if d < 16.0 and int(rad_to_deg(at.angle()) + 360) % 45 < 14:
 				return Color("ffc24d")
 		&"moon":
-			if d < 12.0 and at.distance_to(Vector2(5, -3)) > 10.0:
-				return Color("f4ecc8")
-			if at.distance_to(Vector2(6, -2)) < 1.8:
-				return Color("ffe08a")
+			var star: bool = at.distance_to(Vector2(6, -2)) < 1.8
+			if star or (d < 12.0 and at.distance_to(Vector2(5, -3)) > 10.0):
+				return Color("ffe08a") if star else Color("f4ecc8")
+		&"gull":
+			var wing: float = absf(at.x)
+			var arc: float = -7.0 * sin(clampf(wing / 13.0, 0.0, 1.0) * PI * 0.8)
+			if wing < 14.0 and absf(at.y - arc) < 2.6 - wing * 0.12:
+				return Color("33415e")
 		&"wave":
 			if d < 13.0 and posmod(int(at.y + 2.5 * sin(at.x * 0.55)), 8) < 3:
 				return Color("f4ecd8")

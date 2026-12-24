@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_hcmqn"]
+[ext_resource type="Resource" path="res://data/items/steel_bar.tres" id="2_kurlo"]
+[ext_resource type="Resource" path="res://data/items/shade_essence.tres" id="3_1208x"]
+[ext_resource type="Resource" path="res://data/items/bellwright_helm.tres" id="4_w4dw7"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="5_xxlpn"]
+
+[sub_resource type="Resource" id="Resource_j3ahv"]
+script = ExtResource("1_hcmqn")
+item = ExtResource("2_kurlo")
+count = 3
+
+[sub_resource type="Resource" id="Resource_p2gci"]
+script = ExtResource("1_hcmqn")
+item = ExtResource("3_1208x")
+
+[resource]
+script = ExtResource("5_xxlpn")
+id = &"skerry_bellwright_helm"
+output = ExtResource("4_w4dw7")
+ingredients = Array[ExtResource("1_hcmqn")]([SubResource("Resource_j3ahv"), SubResource("Resource_p2gci")])
+gold_cost = 60
+skill_level = 4
+xp = 110

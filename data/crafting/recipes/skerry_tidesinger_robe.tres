@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_efeda"]
+[ext_resource type="Resource" path="res://data/items/spider_silk.tres" id="2_1nmkj"]
+[ext_resource type="Resource" path="res://data/items/moorcotton.tres" id="3_r8ge8"]
+[ext_resource type="Resource" path="res://data/items/shade_essence.tres" id="4_ikxyu"]
+[ext_resource type="Resource" path="res://data/items/tidesinger_robe.tres" id="5_q4ry5"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_uhk1r"]
+
+[sub_resource type="Resource" id="Resource_dgyis"]
+script = ExtResource("1_efeda")
+item = ExtResource("2_1nmkj")
+count = 10
+
+[sub_resource type="Resource" id="Resource_q5vvf"]
+script = ExtResource("1_efeda")
+item = ExtResource("3_r8ge8")
+count = 6
+
+[sub_resource type="Resource" id="Resource_ria31"]
+script = ExtResource("1_efeda")
+item = ExtResource("4_ikxyu")
+count = 2
+
+[resource]
+script = ExtResource("6_uhk1r")
+id = &"skerry_tidesinger_robe"
+output = ExtResource("5_q4ry5")
+ingredients = Array[ExtResource("1_efeda")]([SubResource("Resource_dgyis"), SubResource("Resource_q5vvf"), SubResource("Resource_ria31")])
+gold_cost = 80
+skill_level = 4
+xp = 130

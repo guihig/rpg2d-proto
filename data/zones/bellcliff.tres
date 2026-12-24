@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ZoneData" format=3]
+
+[ext_resource type="Script" path="res://src/world/overworld/zone_data.gd" id="1_68eeg"]
+
+[resource]
+script = ExtResource("1_68eeg")
+id = &"bellcliff"
+display_name = "Bellcliff"
+hearts = PackedVector3Array(184, -88, 46, 180, -66, 30)
+label = Vector2i(184, -102)
+level_min = 6
+level_max = 9
+tint = Color(0.97, 0.99, 1, 1)

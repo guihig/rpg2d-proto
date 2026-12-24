@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ZoneData" format=3]
+
+[ext_resource type="Script" path="res://src/world/overworld/zone_data.gd" id="1_i2iwc"]
+
+[resource]
+script = ExtResource("1_i2iwc")
+id = &"stormshoal"
+display_name = "Stormshoal"
+hearts = PackedVector3Array(42, -94, 46, 20, -84, 34, 76, -84, 34)
+label = Vector2i(44, -102)
+level_min = 9
+level_max = 12
+tint = Color(0.78, 0.84, 0.95, 1)
+fog = 0.45

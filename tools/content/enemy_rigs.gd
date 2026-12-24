@@ -198,6 +198,55 @@ const RIGS: Dictionary = {
 	&"archer": {"kind": "folk", "sleeve": "9ia", "hand": "90", "legs": "9a", "boots": "nm"},
 	&"priest":
 	{"kind": "folk", "motes": "zY", "sleeve": "pPv", "hand": "aA", "legs": "pP", "boots": "yY"},
+	# The Skerrows (skerrows.txt).
+	&"wrackling": {"kind": "blob"},
+	&"gull": {"kind": "bat"},
+	&"burrhorn":
+	{
+		"kind": "beast",
+		"legs": "223",
+		"hip": 16,
+		"feet":
+		[
+			[[7, true, false], [15, false, false]],
+			[[7, false, false], [15, true, false]],
+			[[7, true, true], [15, false, true], [4, false, false], [12, true, false]],
+		],
+	},
+	&"netter": {"kind": "folk", "sleeve": "yYY", "hand": "sS", "legs": "yY", "boots": "123"},
+	&"kelpwife":
+	{"kind": "folk", "motes": "uT", "sleeve": "gGh", "hand": "cu", "legs": "tT", "boots": "gG"},
+	&"cliffjack": {"kind": "folk", "sleeve": "233", "hand": "dD", "legs": "12", "boots": "nm"},
+	&"tollshade": {"kind": "spirit", "motes": "uz", "claws": "tTu", "tail": 1.0},
+	&"galehound":
+	{
+		"kind": "beast",
+		"legs": "334",
+		"hip": 15,
+		"feet":
+		[
+			[[8, true, false], [14, false, false]],
+			[[8, false, false], [14, true, false]],
+			[[7, true, true], [15, false, true], [4, false, false], [13, true, false]],
+		],
+	},
+	&"squall":
+	{"kind": "folk", "motes": "cw", "sleeve": "bBB", "hand": "eE", "legs": "bB", "boots": "nm"},
+	&"cairn":
+	{
+		"kind": "folk",
+		"sleeve": "234",
+		"hand": "34",
+		"legs": "23",
+		"boots": "223",
+		"leg": 4,
+		"arm": 4,
+		"arm_length": 6,
+		"shoulder_r": [Vector2i(1, 9), Vector2i(19, 9), Vector2i(9, 9)],
+		"shoulder_l": [Vector2i(19, 9), Vector2i(1, 9), Vector2i(12, 9)],
+		"hip_r": [Vector2i(6, 16), Vector2i(13, 16), Vector2i(8, 16)],
+		"hip_l": [Vector2i(13, 16), Vector2i(6, 16), Vector2i(12, 16)],
+	},
 }
 
 ## Wing piece for each idle and walk frame of the bat.
@@ -501,7 +550,7 @@ func _bat(view: int, i: int, pose: HeroMotion.Pose) -> void:
 		wing = "mid"
 	rise = {"up": 1, "mid": 0, "down": -1}[wing]
 	var at: Vector2i = Vector2i(pose.body.x, rise + (2 if _is_strike(i) and view == FRONT else 0))
-	var piece: String = "wing_%s.bat" % wing
+	var piece: String = "wing_%s.%s" % [wing, _name]
 	if view == SIDE:
 		_piece("body", view, at)
 		_piece("wing_" + wing, view, at)

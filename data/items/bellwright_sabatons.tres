@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_gyx55"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_fonxa"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_knyg3"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_78gcv"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1e03l"]
+atlas = ExtResource("2_fonxa")
+region = Rect2(224, 2224, 16, 16)
+
+[sub_resource type="Resource" id="Resource_t2yt2"]
+script = ExtResource("3_knyg3")
+stat = &"defense"
+flat = 2.0
+
+[sub_resource type="Resource" id="Resource_c2uv7"]
+script = ExtResource("3_knyg3")
+stat = &"max_hp"
+flat = 5.0
+
+[resource]
+script = ExtResource("4_78gcv")
+slot = 8
+modifiers = Array[ExtResource("3_knyg3")]([SubResource("Resource_t2yt2"), SubResource("Resource_c2uv7")])
+affix_pool = ExtResource("1_gyx55")
+look = &"bellwright_sabatons"
+id = &"bellwright_sabatons"
+display_name = "Bellwright Sabatons"
+icon = SubResource("AtlasTexture_1e03l")
+rarity = 2
+value = 60
+description = "Dong."

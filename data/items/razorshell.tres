@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_70ynj"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_81ppc"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_3c5nj"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_mxdxw"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ubd8m"]
+atlas = ExtResource("2_81ppc")
+region = Rect2(112, 2256, 16, 16)
+
+[sub_resource type="Resource" id="Resource_ymrm7"]
+script = ExtResource("3_3c5nj")
+stat = &"attack"
+flat = 4.0
+
+[sub_resource type="Resource" id="Resource_hug1d"]
+script = ExtResource("3_3c5nj")
+stat = &"crit_multiplier"
+flat = 0.2
+
+[resource]
+script = ExtResource("4_mxdxw")
+weapon_type = &"dagger"
+modifiers = Array[ExtResource("3_3c5nj")]([SubResource("Resource_ymrm7"), SubResource("Resource_hug1d")])
+affix_pool = ExtResource("1_70ynj")
+id = &"razorshell"
+display_name = "Razorshell"
+icon = SubResource("AtlasTexture_ubd8m")
+rarity = 2
+value = 60
+description = "The sea sharpened it for forty years."

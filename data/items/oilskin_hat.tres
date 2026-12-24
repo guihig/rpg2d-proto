@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_vn4tp"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_3kekc"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_ppa41"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_1m0ni"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fyaxn"]
+atlas = ExtResource("2_3kekc")
+region = Rect2(0, 2224, 16, 16)
+
+[sub_resource type="Resource" id="Resource_bbcf7"]
+script = ExtResource("3_ppa41")
+stat = &"max_hp"
+flat = 4.0
+
+[resource]
+script = ExtResource("4_1m0ni")
+slot = 3
+modifiers = Array[ExtResource("3_ppa41")]([SubResource("Resource_bbcf7")])
+affix_pool = ExtResource("1_vn4tp")
+look = &"oilskin_hat"
+id = &"oilskin_hat"
+display_name = "Oilskin Hat"
+icon = SubResource("AtlasTexture_fyaxn")
+rarity = 1
+value = 20
+description = "Rain goes down the back. Mostly."

@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_v7gdf"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_8aakq"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_p185x"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_ynuf5"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ipmtx"]
+atlas = ExtResource("2_8aakq")
+region = Rect2(176, 2224, 16, 16)
+
+[sub_resource type="Resource" id="Resource_s1gst"]
+script = ExtResource("3_p185x")
+stat = &"defense"
+flat = 3.0
+
+[sub_resource type="Resource" id="Resource_leuna"]
+script = ExtResource("3_p185x")
+stat = &"max_hp"
+flat = 3.0
+
+[resource]
+script = ExtResource("4_ynuf5")
+slot = 4
+modifiers = Array[ExtResource("3_p185x")]([SubResource("Resource_s1gst"), SubResource("Resource_leuna")])
+affix_pool = ExtResource("1_v7gdf")
+look = &"bellwright_pauldrons"
+id = &"bellwright_pauldrons"
+display_name = "Bellwright Pauldrons"
+icon = SubResource("AtlasTexture_ipmtx")
+rarity = 2
+value = 60
+description = "A pair, tuned a third apart."

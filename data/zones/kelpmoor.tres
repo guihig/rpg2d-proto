@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ZoneData" format=3]
+
+[ext_resource type="Script" path="res://src/world/overworld/zone_data.gd" id="1_0oq55"]
+
+[resource]
+script = ExtResource("1_0oq55")
+id = &"kelpmoor"
+display_name = "Kelpmoor"
+hearts = PackedVector3Array(156, 22, 46, 186, -6, 34, 116, 4, 26)
+label = Vector2i(156, 40)
+level_min = 3
+level_max = 6
+tint = Color(0.92, 0.9, 0.98, 1)
+fog = 0.3

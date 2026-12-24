@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_sgmxb"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_ly1v7"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_hljfq"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_o8et7"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cwbx4"]
+atlas = ExtResource("2_ly1v7")
+region = Rect2(80, 2240, 16, 16)
+
+[sub_resource type="Resource" id="Resource_ocvs3"]
+script = ExtResource("3_hljfq")
+stat = &"defense"
+flat = 1.0
+
+[sub_resource type="Resource" id="Resource_v53qn"]
+script = ExtResource("3_hljfq")
+stat = &"max_hp"
+flat = 6.0
+
+[resource]
+script = ExtResource("4_o8et7")
+slot = 6
+modifiers = Array[ExtResource("3_hljfq")]([SubResource("Resource_ocvs3"), SubResource("Resource_v53qn")])
+affix_pool = ExtResource("1_sgmxb")
+look = &"fogbank_cloak"
+id = &"fogbank_cloak"
+display_name = "Fogbank Cloak"
+icon = SubResource("AtlasTexture_cwbx4")
+rarity = 2
+value = 60
+description = "People keep asking where you went."

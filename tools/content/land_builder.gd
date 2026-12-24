@@ -31,6 +31,8 @@ const CLIFF_LOOKS: Dictionary[int, StringName] = {
 	40: &"slag",
 	Terrain.SAND_PLATEAU_ROW: &"sandstone",
 	Terrain.RED_PLATEAU_ROW: &"redrock",
+	Terrain.TURF_PLATEAU_ROW: &"chalk",
+	Terrain.SHINGLE_PLATEAU_ROW: &"skerry",
 }
 ## Boards of a pier, and the posts under its south edge.
 const PLANKS: Array[Vector2i] = [Vector2i(0, 94), Vector2i(1, 94)]
@@ -260,20 +262,18 @@ func _row_for(cell: Vector2i, key: String, default_row: int) -> int:
 	return best
 
 
-## Everything past the coast (its line roughened by noise), except islands.
+## Everything past the coast (its line roughened by noise), except islands. A land of
+## several big islands lists the others in MORE_COASTS.
 func _plan_sea() -> void:
-	var line: PackedVector2Array = _layout.COAST
+	var coasts: Array[PackedVector2Array] = [_layout.COAST]
+	var constants: Dictionary = (_layout.get_script() as GDScript).get_script_constant_map()
+	coasts.append_array(constants.get("MORE_COASTS", []))
 	for y: int in range(world.position.y, world.end.y):
 		for x: int in range(world.position.x, world.end.x):
 			var at: Vector2 = Vector2(x, y)
-			var inland: float = INF
-			for i: int in line.size():
-				var near: Vector2 = Geometry2D.get_closest_point_to_segment(
-					at, line[i], line[(i + 1) % line.size()]
-				)
-				inland = minf(inland, at.distance_to(near))
-			if not Geometry2D.is_point_in_polygon(at, line):
-				inland = -inland
+			var inland: float = -INF
+			for line: PackedVector2Array in coasts:
+				inland = maxf(inland, _inland(at, line))
 			inland += 6.0 * _noise.get_noise_2d(x * 0.7, y * 0.7)
 			inland += 2.0 * _noise.get_noise_2d(x * 2.5 + 80.0, y * 2.5)
 			if inland < 0.0:
@@ -283,6 +283,17 @@ func _plan_sea() -> void:
 		_fill_ellipse(land, island[0], island[1], 0.4)
 		for cell: Vector2i in land:
 			sea.erase(cell)
+
+
+## How far `at` lies inside the closed coast `line` (negative: out at sea).
+func _inland(at: Vector2, line: PackedVector2Array) -> float:
+	var shore: float = INF
+	for i: int in line.size():
+		var near: Vector2 = Geometry2D.get_closest_point_to_segment(
+			at, line[i], line[(i + 1) % line.size()]
+		)
+		shore = minf(shore, at.distance_to(near))
+	return shore if Geometry2D.is_point_in_polygon(at, line) else -shore
 
 
 ## Rock: mountain ranges and outcrops, with noisy outlines.

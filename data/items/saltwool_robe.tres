@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_r4gva"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_tva2q"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_7vqjm"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_ar6jh"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cnyag"]
+atlas = ExtResource("2_tva2q")
+region = Rect2(112, 2224, 16, 16)
+
+[sub_resource type="Resource" id="Resource_ewnkm"]
+script = ExtResource("3_7vqjm")
+stat = &"magic"
+flat = 1.0
+
+[sub_resource type="Resource" id="Resource_qot0q"]
+script = ExtResource("3_7vqjm")
+stat = &"max_hp"
+flat = 5.0
+
+[resource]
+script = ExtResource("4_ar6jh")
+slot = 5
+modifiers = Array[ExtResource("3_7vqjm")]([SubResource("Resource_ewnkm"), SubResource("Resource_qot0q")])
+affix_pool = ExtResource("1_r4gva")
+look = &"saltwool_robe"
+id = &"saltwool_robe"
+display_name = "Saltwool Robe"
+icon = SubResource("AtlasTexture_cnyag")
+rarity = 1
+value = 20
+description = "Ylva knows which sheep it was."

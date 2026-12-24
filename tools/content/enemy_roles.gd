@@ -69,6 +69,16 @@ const TOUGHNESS: Dictionary[StringName, int] = {
 	&"mesa_reaver": 12,
 	&"sun_acolyte": 9,
 	&"clay_colossus": 18,
+	&"wrackling": 4,
+	&"gull": 4,
+	&"burrhorn": 6,
+	&"netter": 6,
+	&"kelpwife": 6,
+	&"cliffjack": 8,
+	&"tollshade": 6,
+	&"galehound": 8,
+	&"squall": 8,
+	&"cairn": 17,
 	&"gulper": 9,
 	&"spoutling": 8,
 	&"drowned_keeper": 9,
@@ -112,6 +122,16 @@ const ROLES: Dictionary[StringName, int] = {
 	&"mesa_reaver": MELEE,
 	&"sun_acolyte": CASTER,
 	&"clay_colossus": MELEE,
+	&"wrackling": MELEE,
+	&"gull": MELEE,
+	&"burrhorn": MELEE,
+	&"netter": RANGED,
+	&"kelpwife": CASTER,
+	&"cliffjack": MELEE | RANGED,
+	&"tollshade": CASTER,
+	&"galehound": MELEE,
+	&"squall": CASTER,
+	&"cairn": MELEE,
 	&"gulper": MELEE,
 	&"spoutling": RANGED,
 	&"drowned_keeper": CASTER,
@@ -170,6 +190,16 @@ const VOICES: Dictionary[StringName, StringName] = {
 	&"mesa_reaver": &"folk",
 	&"sun_acolyte": &"folk",
 	&"clay_colossus": &"stone",
+	&"wrackling": &"plant",
+	&"gull": &"bat",
+	&"burrhorn": &"beast",
+	&"netter": &"folk",
+	&"kelpwife": &"folk",
+	&"cliffjack": &"folk",
+	&"tollshade": &"spirit",
+	&"galehound": &"beast",
+	&"squall": &"folk",
+	&"cairn": &"stone",
 	&"gulper": &"beast",
 	&"spoutling": &"stone",
 	&"drowned_keeper": &"folk",
@@ -207,6 +237,8 @@ const SHOTS: Dictionary[StringName, Array] = {
 	&"cinder_imp": ["cinder_burst"],
 	&"wrecker": ["wrecker_harpoon"],
 	&"dune_skitter": ["skitter_spines"],
+	&"netter": ["netter_net"],
+	&"cliffjack": ["jack_hook"],
 	&"spoutling": ["spoutling_jet"],
 	&"dust_archer": ["archer_volley"],
 }
@@ -295,6 +327,43 @@ const SPELLS: Dictionary[StringName, Array] = {
 		],
 		["blinding_ring", "Blinding Ring", BOLTS, 1.5, 6.0, {"pattern": "acolyte_ring"}],
 		["glare", "Glare", BOLTS, 1.0, 0.0, {"pattern": "acolyte_glare"}],
+	],
+	&"kelpwife":
+	[
+		["low_lullaby", "Low Tide Lullaby", MEND, 1.9, 9.0, {"heal_share": 0.6, "reach": 130.0}],
+		[
+			"kelp_snare",
+			"Kelp Snare",
+			GROUND,
+			1.4,
+			7.0,
+			{"count": 4, "lasts": 4.0, "slow": 0.45, "damage": 3, "tint": Color(0.35, 0.8, 0.6)}
+		],
+		["brack_spit", "Brack Spit", BOLTS, 1.0, 0.0, {"pattern": "kelpwife_brack"}],
+	],
+	&"tollshade":
+	[
+		["third_bell", "The Third Bell", BOLTS, 1.7, 6.5, {"pattern": "toll_ring"}],
+		["undertoll", "Undertoll", BOLTS, 1.0, 0.0, {"pattern": "toll_echo"}],
+	],
+	&"squall":
+	[
+		[
+			"stormcall",
+			"Stormcall",
+			GROUND,
+			1.6,
+			9.0,
+			{
+				"count": 6,
+				"damage": 13,
+				"spread": 46.0,
+				"reach": 145.0,
+				"tint": Color(0.6, 0.85, 1.0)
+			}
+		],
+		["howling_gale", "Howling Gale", BOLTS, 1.5, 6.0, {"pattern": "squall_howl"}],
+		["sleet", "Sleet", BOLTS, 1.0, 0.0, {"pattern": "squall_sleet"}],
 	],
 	&"drowned_keeper":
 	[

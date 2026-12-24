@@ -1,0 +1,37 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_388wv"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_kg8rp"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_nnhmg"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_aqa7f"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sop2y"]
+atlas = ExtResource("2_kg8rp")
+region = Rect2(240, 2256, 16, 16)
+
+[sub_resource type="Resource" id="Resource_67t8h"]
+script = ExtResource("3_nnhmg")
+stat = &"magic"
+flat = 4.0
+
+[sub_resource type="Resource" id="Resource_yrom2"]
+script = ExtResource("3_nnhmg")
+stat = &"defense"
+flat = 3.0
+
+[sub_resource type="Resource" id="Resource_wlvwy"]
+script = ExtResource("3_nnhmg")
+stat = &"max_hp"
+flat = 5.0
+
+[resource]
+script = ExtResource("4_aqa7f")
+weapon_type = &"totem"
+modifiers = Array[ExtResource("3_nnhmg")]([SubResource("Resource_67t8h"), SubResource("Resource_yrom2"), SubResource("Resource_wlvwy")])
+affix_pool = ExtResource("1_388wv")
+id = &"little_menhir"
+display_name = "Little Menhir"
+icon = SubResource("AtlasTexture_sop2y")
+rarity = 2
+value = 60
+description = "It stood in a ring once. It misses the others."

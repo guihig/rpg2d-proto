@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_w3r34"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_kt60r"]
+[ext_resource type="Resource" path="res://data/items/greater_potion.tres" id="3_7amxo"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="4_cnjtx"]
+
+[sub_resource type="Resource" id="Resource_8udg0"]
+script = ExtResource("1_w3r34")
+kind = 2
+target = &"saltcroft"
+label = "Walk to Saltcroft"
+
+[resource]
+script = ExtResource("4_cnjtx")
+id = &"reeve_3_croft"
+title = "Word to Saltcroft"
+giver = "Reeve Osk"
+objectives = Array[ExtResource("1_w3r34")]([SubResource("Resource_8udg0")])
+requires = Array[StringName]([&"reeve_2_gulls"])
+offer_lines = PackedStringArray("You\'ve outgrown the lanes. Go and see Ylva at Saltcroft, down the road east.", "Forty-one sheep and a problem with horns. Tell me when you\'ve been there.")
+reminder_lines = PackedStringArray("East out of town, along the road. You\'ll hear the sheep before you see them.")
+complete_lines = PackedStringArray("Good. Ylva never asks for help, so I send it. Go and talk to her.")
+reward_gold = 20
+reward_xp = 35
+reward_items = Array[ExtResource("2_kt60r")]([ExtResource("3_7amxo")])

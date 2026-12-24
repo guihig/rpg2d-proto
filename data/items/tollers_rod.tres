@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_7tkr0"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_c0g7j"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_ef78x"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_glm3j"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ji1wr"]
+atlas = ExtResource("2_c0g7j")
+region = Rect2(208, 2256, 16, 16)
+
+[sub_resource type="Resource" id="Resource_3ry6c"]
+script = ExtResource("3_ef78x")
+stat = &"magic"
+flat = 5.0
+
+[sub_resource type="Resource" id="Resource_hfsv4"]
+script = ExtResource("3_ef78x")
+stat = &"max_mp"
+flat = 8.0
+
+[resource]
+script = ExtResource("4_glm3j")
+weapon_type = &"rod"
+modifiers = Array[ExtResource("3_ef78x")]([SubResource("Resource_3ry6c"), SubResource("Resource_hfsv4")])
+affix_pool = ExtResource("1_7tkr0")
+id = &"tollers_rod"
+display_name = "Toller's Rod"
+icon = SubResource("AtlasTexture_ji1wr")
+rarity = 2
+value = 60
+description = "Ring it and something under the water counts along."

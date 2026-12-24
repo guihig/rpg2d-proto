@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_v5nuf"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_ud4j3"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="3_amvcf"]
+
+[sub_resource type="Resource" id="Resource_utxgo"]
+script = ExtResource("1_v5nuf")
+target = &"netter"
+count = 8
+label = "Skerry netters sent home"
+
+[resource]
+script = ExtResource("3_amvcf")
+id = &"torvi_1_nets"
+title = "Holes with String"
+giver = "Peatwarden Torvi"
+objectives = Array[ExtResource("1_v5nuf")]([SubResource("Resource_utxgo")])
+offer_lines = PackedStringArray("You crossed the long bridge? Then you\'ve got sense or you\'ve got none.", "Netters work the moor now. They used to catch fish. People struggle less, they say.", "Send eight of them home. A net flies slow, so don\'t stand where it\'s going.")
+reminder_lines = PackedStringArray("Eight netters, by the pools. Keep moving sideways and get close.")
+complete_lines = PackedStringArray("The peat boats went out this morning, and all of them came back in. Fancy that.")
+reward_gold = 70
+reward_xp = 150
+reward_gear_rarity = 1

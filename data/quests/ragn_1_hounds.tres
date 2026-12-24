@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_jhvwd"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_dpnhf"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="3_q3a8m"]
+
+[sub_resource type="Resource" id="Resource_7u17w"]
+script = ExtResource("1_jhvwd")
+target = &"galehound"
+count = 8
+label = "Galehounds driven off"
+
+[resource]
+script = ExtResource("3_q3a8m")
+id = &"ragn_1_hounds"
+title = "Weather with Teeth"
+giver = "Beaconkeeper Ragn"
+objectives = Array[ExtResource("1_jhvwd")]([SubResource("Resource_7u17w")])
+offer_lines = PackedStringArray("Come in by the fire. Not too close to the edge of the light, if you please.", "Galehounds. When the wind drops, that isn\'t calm. That\'s them, holding it.", "Drive off eight. They crouch before they leap. That\'s all the warning you get.")
+reminder_lines = PackedStringArray("Eight galehounds. Never turn your back on two. Never stop for three.")
+complete_lines = PackedStringArray("I slept. An hour, at least. I\'d forgotten what you do there.")
+reward_gold = 170
+reward_xp = 430
+reward_gear_rarity = 2
+reward_gear_tier = 2

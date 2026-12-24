@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_eonun"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_umger"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_1ofsb"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_n7du6"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w6f0e"]
+atlas = ExtResource("2_umger")
+region = Rect2(160, 2256, 16, 16)
+
+[sub_resource type="Resource" id="Resource_p0ys3"]
+script = ExtResource("3_1ofsb")
+stat = &"magic"
+flat = 3.0
+
+[sub_resource type="Resource" id="Resource_6og80"]
+script = ExtResource("3_1ofsb")
+stat = &"max_mp"
+flat = 3.0
+
+[resource]
+script = ExtResource("4_n7du6")
+weapon_type = &"staff"
+modifiers = Array[ExtResource("3_1ofsb")]([SubResource("Resource_p0ys3"), SubResource("Resource_6og80")])
+affix_pool = ExtResource("1_eonun")
+id = &"rowan_staff"
+display_name = "Rowan Staff"
+icon = SubResource("AtlasTexture_w6f0e")
+rarity = 1
+value = 20
+description = "Berries every autumn, even now."

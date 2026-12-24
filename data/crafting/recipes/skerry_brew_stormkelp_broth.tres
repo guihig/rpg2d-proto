@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_ff211"]
+[ext_resource type="Resource" path="res://data/items/stormkelp.tres" id="2_n21rh"]
+[ext_resource type="Resource" path="res://data/items/bellheather.tres" id="3_5tris"]
+[ext_resource type="Resource" path="res://data/items/stormkelp_broth.tres" id="4_5iy2d"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="5_73bi2"]
+
+[sub_resource type="Resource" id="Resource_anjju"]
+script = ExtResource("1_ff211")
+item = ExtResource("2_n21rh")
+count = 3
+
+[sub_resource type="Resource" id="Resource_t3o61"]
+script = ExtResource("1_ff211")
+item = ExtResource("3_5tris")
+
+[resource]
+script = ExtResource("5_73bi2")
+id = &"skerry_brew_stormkelp_broth"
+output = ExtResource("4_5iy2d")
+output_count = 2
+ingredients = Array[ExtResource("1_ff211")]([SubResource("Resource_anjju"), SubResource("Resource_t3o61")])
+gold_cost = 28
+skill = &"alchemy"
+skill_level = 8
+xp = 115

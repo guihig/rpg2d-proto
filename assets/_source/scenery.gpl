@@ -182,3 +182,61 @@ Columns: 6
 187  85  80	brick3
 218 124  92	brick4
 242 174 124	brick5
+# The Skerrows.
+ 47  90  88	turf0
+111 154 114	turf1
+123 166 122	turf2
+139 181 132	turf3
+180 211 160	turf4
+ 74  62  88	heath0
+125 106 124	heath1
+138 118 132	heath2
+152 132 140	heath3
+189 163 164	heath4
+ 76  86 112	shingle0
+142 152 166	shingle1
+156 166 178	shingle2
+171 180 189	shingle3
+204 211 214	shingle4
+ 74  82 112	chalk0
+128 136 160	chalk1
+170 176 188	chalk2
+204 208 210	chalk3
+230 230 222	chalk4
+248 246 234	chalk5
+ 26  34  56	skerry0
+ 52  62  88	skerry1
+ 80  92 120	skerry2
+112 128 154	skerry3
+152 168 186	skerry4
+198 210 218	skerry5
+ 22  48  60	wpine0
+ 31  74  80	wpine1
+ 47 106  98	wpine2
+ 76 140 116	wpine3
+134 180 140	wpine4
+192 216 168	wpine5
+ 38  56  62	thorn0
+ 62  90  80	thorn1
+ 94 124  92	thorn2
+134 160 108	thorn3
+180 196 134	thorn4
+221 226 172	thorn5
+ 52  64  46	gorse0
+ 86 106  52	gorse1
+140 138  48	gorse2
+208 168  44	gorse3
+244 210  68	gorse4
+255 240 160	gorse5
+ 52  38  74	heather0
+ 86  60 112	heather1
+126  84 154	heather2
+168 116 188	heather3
+207 156 214	heather4
+240 205 238	heather5
+ 44  64  56	sod0
+ 74 106  72	sod1
+103 138  84	sod2
+136 168 100	sod3
+178 200 128	sod4
+219 226 168	sod5

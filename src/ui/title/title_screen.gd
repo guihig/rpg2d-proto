@@ -206,10 +206,13 @@ func _open_creator(class_data: ClassData) -> void:
 	_creator.open(class_data)
 
 
-func _start_new_game(class_id: StringName, body: Appearance = null) -> void:
+func _start_new_game(
+	class_id: StringName, body: Appearance = null, home: StringName = Lands.HOME
+) -> void:
 	if SceneRouter.is_busy():
 		return
 	GameState.reseed()
 	GameState.new_character(class_id, body)
+	GameState.character.land = home
 	SaveManager.save_game()
 	SceneRouter.change_scene(GameState.start_scene())

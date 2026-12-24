@@ -119,7 +119,7 @@ func test_midwater_has_what_a_city_needs() -> void:
 		for recipe: RecipeData in screen.book.recipes:
 			assert_false(made.has(recipe.output.id), "%s is listed once" % recipe.output.id)
 			made[recipe.output.id] = true
-		for town: String in ["haven", "amber"]:
+		for town: String in ["haven", "amber", "skerry"]:
 			var book: RecipeBook = load(
 				"res://data/crafting/%s_%s.tres" % [town, bench_name.to_lower()]
 			)
@@ -134,8 +134,11 @@ func test_quest_places_exist_in_the_lands_they_name() -> void:
 		await _sail_to(id)
 		for node: Node in get_tree().get_nodes_in_group(&"landmarks"):
 			found.append((node as Landmark).id)
+		for region: ZoneData in world.zones:
+			found.append(region.id)
 		world.free()
-	for quest_id: String in ["midwater_1_light", "midwater_2_shores"]:
-		var quest: QuestData = load("res://data/quests/%s.tres" % quest_id)
+	for file: String in DirAccess.get_files_at("res://data/quests"):
+		var quest: QuestData = load("res://data/quests/" + file.trim_suffix(".remap"))
 		for goal: QuestObjective in quest.objectives:
-			assert_true(found.has(goal.target), "%s: %s" % [quest_id, goal.target])
+			if goal.kind == QuestObjective.Kind.EXPLORE:
+				assert_true(found.has(goal.target), "%s: %s" % [quest.id, goal.target])
