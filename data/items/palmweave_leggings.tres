@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_qf6nd"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_hlmq6"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_a0ykj"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_r80gj"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_eg6e5"]
+atlas = ExtResource("2_hlmq6")
+region = Rect2(208, 1472, 16, 16)
+
+[sub_resource type="Resource" id="Resource_lyuva"]
+script = ExtResource("3_a0ykj")
+stat = &"magic"
+flat = 2.0
+
+[sub_resource type="Resource" id="Resource_5lb25"]
+script = ExtResource("3_a0ykj")
+stat = &"defense"
+flat = 2.0
+
+[resource]
+script = ExtResource("4_r80gj")
+slot = 7
+modifiers = Array[ExtResource("3_a0ykj")]([SubResource("Resource_lyuva"), SubResource("Resource_5lb25")])
+affix_pool = ExtResource("1_qf6nd")
+look = &"palmweave_leggings"
+tier = 2
+id = &"palmweave_leggings"
+display_name = "Palmweave Leggings"
+icon = SubResource("AtlasTexture_eg6e5")
+rarity = 2
+value = 120
+description = "They rustle."

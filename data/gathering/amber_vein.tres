@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="GatherData" format=3]
+
+[ext_resource type="Resource" path="res://data/items/raw_amber.tres" id="1_c6785"]
+[ext_resource type="Script" path="res://src/items/gathering/gather_data.gd" id="2_rgvxw"]
+
+[resource]
+script = ExtResource("2_rgvxw")
+id = &"amber_vein"
+display_name = "Amber Vein"
+verb = "Mine"
+item = ExtResource("1_c6785")
+skill_level = 8
+xp = 80
+respawn_time = 180.0
+region = Rect2(128, 1552, 16, 16)
+spent_region = Rect2(144, 1552, 16, 16)

@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_uwttk"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_fc8i3"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_lkwbw"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_la172"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l3e3l"]
+atlas = ExtResource("2_fc8i3")
+region = Rect2(192, 1488, 16, 16)
+
+[sub_resource type="Resource" id="Resource_tdb2k"]
+script = ExtResource("3_lkwbw")
+stat = &"magic"
+flat = 3.0
+
+[sub_resource type="Resource" id="Resource_ev1y5"]
+script = ExtResource("3_lkwbw")
+stat = &"defense"
+flat = 3.0
+
+[sub_resource type="Resource" id="Resource_bsx7a"]
+script = ExtResource("3_lkwbw")
+stat = &"max_hp"
+flat = 6.0
+
+[resource]
+script = ExtResource("4_la172")
+slot = 7
+modifiers = Array[ExtResource("3_lkwbw")]([SubResource("Resource_tdb2k"), SubResource("Resource_ev1y5"), SubResource("Resource_bsx7a")])
+affix_pool = ExtResource("1_uwttk")
+look = &"noonsilk_leggings"
+tier = 2
+id = &"noonsilk_leggings"
+display_name = "Noonsilk Leggings"
+icon = SubResource("AtlasTexture_l3e3l")
+rarity = 3
+value = 300
+description = "The dye costs more than a boat."

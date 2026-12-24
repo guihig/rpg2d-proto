@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_0om8v"]
+[ext_resource type="Resource" path="res://data/items/raw_amber.tres" id="2_t7c2j"]
+[ext_resource type="Resource" path="res://data/items/rustroot.tres" id="3_tb5nq"]
+[ext_resource type="Resource" path="res://data/items/spirit_shard.tres" id="4_og08p"]
+[ext_resource type="Resource" path="res://data/items/dunepiercer.tres" id="5_u67vf"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_yud8q"]
+
+[sub_resource type="Resource" id="Resource_4fc5v"]
+script = ExtResource("1_0om8v")
+item = ExtResource("2_t7c2j")
+count = 12
+
+[sub_resource type="Resource" id="Resource_nf0e3"]
+script = ExtResource("1_0om8v")
+item = ExtResource("3_tb5nq")
+count = 4
+
+[sub_resource type="Resource" id="Resource_f1qwk"]
+script = ExtResource("1_0om8v")
+item = ExtResource("4_og08p")
+count = 3
+
+[resource]
+script = ExtResource("6_yud8q")
+id = &"amber_dunepiercer"
+output = ExtResource("5_u67vf")
+ingredients = Array[ExtResource("1_0om8v")]([SubResource("Resource_4fc5v"), SubResource("Resource_nf0e3"), SubResource("Resource_f1qwk")])
+gold_cost = 500
+skill_level = 10
+xp = 600

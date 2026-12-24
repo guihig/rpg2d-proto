@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_iiix1"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_0kds5"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_t5t8r"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_3aqil"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_42308"]
+atlas = ExtResource("2_0kds5")
+region = Rect2(208, 1536, 16, 16)
+
+[sub_resource type="Resource" id="Resource_jma81"]
+script = ExtResource("3_t5t8r")
+stat = &"max_hp"
+flat = 5.0
+
+[resource]
+script = ExtResource("4_3aqil")
+slot = 9
+weapon_type = &"crossbow"
+modifiers = Array[ExtResource("3_t5t8r")]([SubResource("Resource_jma81")])
+shot_damage = 5
+shot_power = 1.5
+shot_speed = 1.2
+shot_pierce = 1
+shot_time = 1.55
+affix_pool = ExtResource("1_iiix1")
+tier = 2
+id = &"wreckers_crossbow"
+display_name = "Wrecker's Crossbow"
+icon = SubResource("AtlasTexture_42308")
+rarity = 1
+value = 40
+description = "Made to stop ships. Slightly smaller ones, now."

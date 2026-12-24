@@ -1,24 +1,24 @@
 extends RefCounted
-## Writes src/world/overworld/overworld.tscn as text for tools/build_world.gd
+## Writes a land's scene (src/world/overworld/overworld.tscn) as text for land_builder.gd
 ## (like tools/build_dungeons.gd does for dungeons): the Overworld root with
 ## its zones, the map, townsfolk, camps, waystones, landmarks, lights,
 ## instance entrances, spawn markers and the UI. Scripts that need autoloads are only referenced
 ## by path, never loaded here (tool scripts run before autoloads exist).
 
 const Scenery = preload("res://tools/content/scenery_sheet.gd")
-const SCENE_PATH: String = "res://src/world/overworld/overworld.tscn"
-const MAP_PATH: String = "res://src/world/overworld/world_map.tscn"
 const ZONE_DIR: String = "res://data/zones/"
 const GATHER_DIR: String = "res://data/gathering/"
 const TILE: int = 16
 
+var _land: StringName
 var _ext: PackedStringArray = []
 var _subs: PackedStringArray = []
 var _nodes: PackedStringArray = []
 
 
 ## `map_origin`: the world's top-left cell (the world map picture starts there).
-func write(layout: Object, map_origin: Vector2i) -> Error:
+func write(land: StringName, layout: Object, map_origin: Vector2i) -> Error:
+	_land = land
 	_ext_resources(layout)
 	_root(layout)
 	_nodes.append('[node name="World" type="Node2D" parent="."]\ny_sort_enabled = true\n')
@@ -50,13 +50,15 @@ func write(layout: Object, map_origin: Vector2i) -> Error:
 		_nodes.append("\n".join(lines))
 	for gate: Dictionary in layout.ENTRANCES:
 		_entrance(gate)
+	for ferry: Dictionary in layout.FERRIES:
+		_ferry(ferry)
 	_spawns(layout)
 	_ui(map_origin)
 	var text: String = (
 		"[gd_scene format=3]\n\n%s\n\n%s\n%s\n"
 		% ["\n".join(_ext), "\n".join(_subs), "\n".join(_nodes)]
 	)
-	var file: FileAccess = FileAccess.open(SCENE_PATH, FileAccess.WRITE)
+	var file: FileAccess = FileAccess.open(Lands.scene(land), FileAccess.WRITE)
 	if file == null:
 		return FileAccess.get_open_error()
 	file.store_string(text)
@@ -74,7 +76,7 @@ func _ext_resources(layout: Object) -> void:
 		["Script", "res://src/world/overworld/gather_node.gd", "gather"],
 		["Script", "res://src/world/overworld/rest_spot.gd", "rest"],
 		["Script", "res://src/world/lighting/flicker_light.gd", "light"],
-		["PackedScene", MAP_PATH, "map"],
+		["PackedScene", layout.MAP_PATH, "map"],
 		["PackedScene", "res://src/entities/player/player.tscn", "player"],
 		["PackedScene", "res://src/entities/npcs/npc.tscn", "npc"],
 		["PackedScene", "res://src/world/travel_gate.tscn", "gate"],
@@ -85,9 +87,9 @@ func _ext_resources(layout: Object) -> void:
 		["Script", "res://src/ui/stash/stash_screen.gd", "stash"],
 		["Script", "res://src/ui/crafting/craft_screen.gd", "craft"],
 		["Script", "res://src/ui/world_map/world_map_screen.gd", "world_map"],
-		["Resource", "res://data/shops/haven_merchant.tres", "shop_data"],
-		["Resource", "res://data/crafting/haven_forge.tres", "forge_data"],
-		["Resource", "res://data/crafting/haven_cauldron.tres", "cauldron_data"],
+		["Resource", layout.SHOP, "shop_data"],
+		["Resource", layout.FORGE, "forge_data"],
+		["Resource", layout.CAULDRON, "cauldron_data"],
 		["Texture2D", "res://assets/tilesets/world_atlas.png", "sheet"],
 		["Texture2D", Scenery.PATH, "scenery"],
 	]
@@ -111,6 +113,7 @@ func _root(layout: Object) -> void:
 		zones.append('ExtResource("zone_%s")' % zone.id)
 	_nodes.append('[node name="Overworld" type="Node2D"]')
 	_nodes.append('script = ExtResource("overworld")')
+	_nodes.append('land = &"%s"' % _land)
 	_nodes.append('merchant_shop = ExtResource("shop_data")')
 	_nodes.append('forge_recipes = ExtResource("forge_data")')
 	_nodes.append('cauldron_recipes = ExtResource("cauldron_data")')
@@ -256,6 +259,20 @@ func _entrance(gate: Dictionary) -> void:
 	_nodes.append("\n".join(lines) + "\n")
 
 
+## A ship at the end of a pier: the picture is one of the layout's HOUSES.
+func _ferry(ferry: Dictionary) -> void:
+	var lines: PackedStringArray = [
+		'[node name="%s" parent="World" instance=ExtResource("gate")]' % ferry.name,
+		"position = %s" % _v(_center(Vector2(ferry.cell))),
+		'target_scene = "%s"' % Lands.scene(ferry.land),
+		'target_spawn = &"%s"' % ferry.spawn,
+		'prompt = "Sail"',
+		'title = "%s"' % ferry.title,
+		"behind = false",
+	]
+	_nodes.append("\n".join(lines) + "\n")
+
+
 func _spawns(layout: Object) -> void:
 	_nodes.append('[node name="Spawns" type="Node2D" parent="."]\n')
 	var spots: Dictionary[String, Vector2] = layout.SPAWNS.duplicate()
@@ -286,8 +303,8 @@ func _ui(map_origin: Vector2i) -> void:
 		(
 			'[node name="WorldMapScreen" type="CanvasLayer" parent="."]\n'
 			+ (
-				'script = ExtResource("world_map")\nmap_origin = Vector2i(%d, %d)\n'
-				% [map_origin.x, map_origin.y]
+				'script = ExtResource("world_map")\nland = &"%s"\nmap_origin = Vector2i(%d, %d)\n'
+				% [_land, map_origin.x, map_origin.y]
 			)
 		)
 	)

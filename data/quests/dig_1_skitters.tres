@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_bkq57"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_wpemm"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="3_a8udm"]
+
+[sub_resource type="Resource" id="Resource_uppbs"]
+script = ExtResource("1_bkq57")
+target = &"dune_skitter"
+count = 10
+label = "Dune skitters squashed"
+
+[resource]
+script = ExtResource("3_a8udm")
+id = &"dig_1_skitters"
+title = "The Night Shift"
+giver = "Digmaster Oduya"
+objectives = Array[ExtResource("1_bkq57")]([SubResource("Resource_uppbs")])
+offer_lines = PackedStringArray("We dig by day. The skitters dig by night. Guess who\'s faster.", "Ten of them, please. They spit spines first and come at you after.")
+reminder_lines = PackedStringArray("Ten skitters, all over the dunes. Sidestep the spines, then meet the rush.")
+complete_lines = PackedStringArray("Quiet trenches! I found a spoon this morning. A whole spoon!")
+reward_gold = 260
+reward_xp = 600
+reward_gear_rarity = 2
+reward_gear_tier = 2

@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_f8ef6"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_d80o2"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_ndtgs"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_r27mk"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bmnob"]
+atlas = ExtResource("2_d80o2")
+region = Rect2(208, 1488, 16, 16)
+
+[sub_resource type="Resource" id="Resource_wxi1q"]
+script = ExtResource("3_ndtgs")
+stat = &"crit_chance"
+flat = 0.04
+
+[sub_resource type="Resource" id="Resource_56jfe"]
+script = ExtResource("3_ndtgs")
+stat = &"move_speed"
+percent = 0.05
+
+[resource]
+script = ExtResource("4_r27mk")
+slot = 8
+modifiers = Array[ExtResource("3_ndtgs")]([SubResource("Resource_wxi1q"), SubResource("Resource_56jfe")])
+affix_pool = ExtResource("1_f8ef6")
+look = &"noonsilk_slippers"
+tier = 2
+id = &"noonsilk_slippers"
+display_name = "Noonsilk Slippers"
+icon = SubResource("AtlasTexture_bmnob")
+rarity = 3
+value = 300
+description = "Made for marble. They forgive the sand."

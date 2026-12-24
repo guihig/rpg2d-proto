@@ -15,6 +15,8 @@ extends RefCounted
 ##   row 25: grassy plateau, row 40: ashen plateau (the top of the outdoor
 ##           cliffs: a raised edge that hangs over the face, which is drawn
 ##           below it from the scenery sheet; one variant each)
+##   rows 86 / 91: sand (the Amberlands' ground), row 87: red earth, row 88: oasis
+##           grass, rows 89 and 90: sandy and red plateaus
 ## Each terrain has two variants (VARIANT_OFFSET rows apart) with different
 ## noise. The noise fades out near tile borders, so any variant meets any other
 ## without a seam and the painter can mix them freely.
@@ -34,6 +36,16 @@ const ASH_PLATEAU_ROW: int = 40
 const GRASS: Array[String] = ["grass0", "grass1", "grass2", "grass3", "grass4"]
 const MOSS: Array[String] = ["moss0", "moss1", "moss2", "moss3", "moss4"]
 const ASH: Array[String] = ["ash0", "ash1", "ash2", "ash3", "ash4"]
+const SAND_ROW: int = 86
+const RED_ROW: int = 87
+const OASIS_ROW: int = 88
+const SAND_PLATEAU_ROW: int = 89
+const RED_PLATEAU_ROW: int = 90
+const SAND: Array[String] = ["sand0", "sand1", "sand2", "sand3", "sand4"]
+const RED: Array[String] = ["redearth0", "redearth1", "redearth2", "redearth3", "redearth4"]
+const OASIS: Array[String] = ["oasis0", "oasis1", "oasis2", "oasis3", "oasis4"]
+## Grounds without blades: the wind draws ripples in them.
+const BARE: Array[Array] = [SAND, RED]
 const CLIFF: int = 8
 
 var _b: Object
@@ -52,12 +64,17 @@ func paint() -> void:
 			_rock(Vector2i(mask, ROCK_ROW + shift), mask)
 			_cobble(mask, shift)
 			_grass(mask, GRASS_ROW + shift, GRASS)
+			_grass(mask, SAND_ROW + shift, SAND)
 	_salt = 0
 	for mask: int in 16:
 		_plateau(Vector2i(mask, PLATEAU_ROW), mask, GRASS)
 		_plateau(Vector2i(mask, ASH_PLATEAU_ROW), mask, ASH)
 		_grass(mask, MOSS_ROW, MOSS)
 		_grass(mask, ASH_ROW, ASH)
+		_plateau(Vector2i(mask, SAND_PLATEAU_ROW), mask, SAND)
+		_plateau(Vector2i(mask, RED_PLATEAU_ROW), mask, RED)
+		_grass(mask, RED_ROW, RED)
+		_grass(mask, OASIS_ROW, OASIS)
 
 
 ## Terrain amount (0..1, edge at 0.5) at pixel (x, y) of the tile for `mask`.
@@ -223,6 +240,8 @@ func _cobble(mask: int, shift: int) -> void:
 ## Quiet ground, so props and actors stand out: one tone with soft patches
 ## and a few short blades. The scattered plants come from scenery_planner.gd.
 func _ground_key(keys: Array[String], x: int, y: int) -> String:
+	if keys in BARE:
+		return _ripple_key(keys, x, y)
 	# Blades: 2 px strokes, a light tip over a dark root.
 	for blade: Vector2i in [Vector2i(3, 4), Vector2i(11, 9)] if _salt == 0 else [Vector2i(7, 12)]:
 		if x == blade.x and y == blade.y:
@@ -235,6 +254,20 @@ func _ground_key(keys: Array[String], x: int, y: int) -> String:
 	return keys[2]
 
 
+## Wind ripples: short, bent light lines with a soft dark one below.
+func _ripple_key(keys: Array[String], x: int, y: int) -> String:
+	for ripple: Array in [[2, 4, 6], [9, 11, 5]] if _salt == 0 else [[6, 8, 5]]:
+		var along: int = x - ripple[0]
+		if along < 0 or along >= ripple[2]:
+			continue
+		var line: int = ripple[1] - (1 if along > 0 and along < ripple[2] - 1 else 0)
+		if y == line:
+			return keys[3]
+		if y == line + 1 and along > 0:
+			return keys[1]
+	return keys[2]
+
+
 func _grass(mask: int, row: int, keys: Array[String]) -> void:
 	var slot: Vector2i = Vector2i(mask, row)
 	for y: int in TILE:
@@ -244,7 +277,12 @@ func _grass(mask: int, row: int, keys: Array[String]) -> void:
 				var below: float = _field(mask, x, y + 1, 5, 0.22) if y < TILE - 1 else f
 				# Overhang: a dark lip on the south edge.
 				_b.call(&"put", slot, x, y, keys[0] if below <= 0.5 else _ground_key(keys, x, y))
-			elif f > 0.42 and x % 3 == 1 and _field(mask, x, y + 1, 5, 0.22) > 0.5:
+			elif (
+				f > 0.42
+				and not keys in BARE
+				and x % 3 == 1
+				and _field(mask, x, y + 1, 5, 0.22) > 0.5
+			):
 				# Tufts poking out of the top edge.
 				_b.call(&"put", slot, x, y, keys[3])
 			else:

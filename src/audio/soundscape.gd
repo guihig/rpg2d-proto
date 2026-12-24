@@ -27,12 +27,22 @@ const PLACES: Dictionary[StringName, Array] = {
 	&"whisperwood": [&"wood", &"night", &"grass"],
 	&"mirefen": [&"marsh", &"marsh", &"mud"],
 	&"ashen_ridge": [&"ridge", &"ridge", &"stone"],
+	&"port_amber": [&"shore", &"shore", &"stone"],
+	&"saltwind_coast": [&"shore", &"shore", &"sand"],
+	&"palmshade": [&"wood", &"night", &"grass"],
+	&"gildsand": [&"dunes", &"dunes", &"sand"],
+	&"redstep_mesa": [&"dunes", &"dunes", &"stone"],
 	&"burrows": [&"cave", &"cave", &"stone"],
 	&"hollow": [&"cave", &"cave", &"stone"],
 	&"heart": [&"deep", &"deep", &"stone"],
 }
+## Places that play another place's piece.
+const SHARED: Dictionary[StringName, StringName] = {
+	&"saltwind_coast": &"palmshade",
+	&"redstep_mesa": &"gildsand",
+}
 ## Regions that keep their own music at night (they are dark enough by day).
-const OWN_NIGHTS: Array[StringName] = [&"mirefen", &"ashen_ridge"]
+const OWN_NIGHTS: Array[StringName] = [&"mirefen", &"ashen_ridge", &"gildsand", &"redstep_mesa"]
 
 var mix: SoundMix
 ## Zone or dungeon id ("" on the title and in test rooms).
@@ -49,7 +59,7 @@ var _piece: StringName = &""
 static func piece_for(at: StringName, night: bool, dungeon: bool) -> StringName:
 	if night and not dungeon and not OWN_NIGHTS.has(at):
 		return NIGHT
-	return at
+	return SHARED.get(at, at)
 
 
 func _init(desk: SoundMix = null) -> void:

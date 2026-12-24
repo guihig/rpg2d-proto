@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_1gdql"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_ted0r"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="3_c1lrw"]
+
+[sub_resource type="Resource" id="Resource_8wp6j"]
+script = ExtResource("1_1gdql")
+target = &"mesa_reaver"
+count = 10
+label = "Mesa reavers beaten"
+
+[resource]
+script = ExtResource("3_c1lrw")
+id = &"mesa_1_toll"
+title = "The Reavers' Toll"
+giver = "Watcher Brannic"
+objectives = Array[ExtResource("1_1gdql")]([SubResource("Resource_8wp6j")])
+offer_lines = PackedStringArray("The Reavers used to take a toll: one coin in ten. Now they take the other nine.", "I\'ve counted every one of them from up here. Take ten off my count.")
+reminder_lines = PackedStringArray("Ten reavers. They\'re quick, so make them miss before you swing.")
+complete_lines = PackedStringArray("I\'ve got a new tally board. Yours. Try to fill it.")
+reward_gold = 340
+reward_xp = 820
+reward_gear_rarity = 2
+reward_gear_tier = 2

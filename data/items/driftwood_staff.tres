@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_tw4ln"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_arpsl"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_4ja7m"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_xrc3r"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ylb11"]
+atlas = ExtResource("2_arpsl")
+region = Rect2(224, 1520, 16, 16)
+
+[sub_resource type="Resource" id="Resource_sjg2w"]
+script = ExtResource("3_4ja7m")
+stat = &"magic"
+flat = 6.0
+
+[sub_resource type="Resource" id="Resource_qhqdy"]
+script = ExtResource("3_4ja7m")
+stat = &"max_mp"
+flat = 4.0
+
+[resource]
+script = ExtResource("4_xrc3r")
+weapon_type = &"staff"
+modifiers = Array[ExtResource("3_4ja7m")]([SubResource("Resource_sjg2w"), SubResource("Resource_qhqdy")])
+affix_pool = ExtResource("1_tw4ln")
+tier = 2
+id = &"driftwood_staff"
+display_name = "Driftwood Staff"
+icon = SubResource("AtlasTexture_ylb11")
+rarity = 1
+value = 40
+description = "It has already been everywhere you are going."

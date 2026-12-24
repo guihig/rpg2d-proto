@@ -5,18 +5,21 @@ extends RefCounted
 ## scenery_planner.gd places them. Sizes and slots are in 16 px cells.
 
 ## Tree: tall, with a trunk you bump into. Solid: a low prop you bump into.
-## Decor: flat on the ground. Shadow: drawn under trees and props.
-enum Kind { TREE, SOLID, DECOR, SHADOW }
+## Decor: flat on the ground. Shadow: drawn under trees and props. House: a big
+## thing placed by hand (layout HOUSES) that blocks its FOOTPRINTS cells.
+enum Kind { TREE, SOLID, DECOR, SHADOW, HOUSE }
 
 const PATH: String = "res://assets/tilesets/scenery.png"
 ## The sheet's source id in world_tiles.tres (0 is world_atlas.png).
 const SOURCE: int = 1
 const TILE: int = 16
-const SHEET: Vector2i = Vector2i(32, 18)
+const SHEET: Vector2i = Vector2i(32, 41)
 
 const TREE_SIZE: Vector2i = Vector2i(3, 4)
 const PROP_SIZE: Vector2i = Vector2i(2, 2)
 const ONE: Vector2i = Vector2i.ONE
+const HOUSE_SIZE: Vector2i = Vector2i(5, 5)
+const STALL_SIZE: Vector2i = Vector2i(3, 3)
 
 ## Sprite name -> [slot, size, kind]. Names end in a variant letter.
 const SPRITES: Dictionary[StringName, Array] = {
@@ -70,6 +73,62 @@ const SPRITES: Dictionary[StringName, Array] = {
 	&"embers_b": [Vector2i(17, 10), ONE, Kind.DECOR],
 	&"ash_tuft_a": [Vector2i(18, 10), ONE, Kind.DECOR],
 	&"ash_tuft_b": [Vector2i(19, 10), ONE, Kind.DECOR],
+	# The Amberlands (art_scenery_amber.gd).
+	&"palm_a": [Vector2i(0, 22), TREE_SIZE, Kind.TREE],
+	&"palm_b": [Vector2i(3, 22), TREE_SIZE, Kind.TREE],
+	&"palm_c": [Vector2i(6, 22), TREE_SIZE, Kind.TREE],
+	&"acacia_a": [Vector2i(9, 22), TREE_SIZE, Kind.TREE],
+	&"acacia_b": [Vector2i(12, 22), TREE_SIZE, Kind.TREE],
+	&"cactus_a": [Vector2i(15, 22), TREE_SIZE, Kind.TREE],
+	&"cactus_b": [Vector2i(18, 22), TREE_SIZE, Kind.TREE],
+	&"bleached_a": [Vector2i(21, 22), TREE_SIZE, Kind.TREE],
+	&"spire_a": [Vector2i(24, 22), TREE_SIZE, Kind.TREE],
+	&"spire_b": [Vector2i(27, 22), TREE_SIZE, Kind.TREE],
+	&"agave_a": [Vector2i(0, 26), PROP_SIZE, Kind.SOLID],
+	&"agave_b": [Vector2i(2, 26), PROP_SIZE, Kind.SOLID],
+	&"barrel_cactus_a": [Vector2i(4, 26), PROP_SIZE, Kind.SOLID],
+	&"sandstone_a": [Vector2i(6, 26), PROP_SIZE, Kind.SOLID],
+	&"sandstone_b": [Vector2i(8, 26), PROP_SIZE, Kind.SOLID],
+	&"redstone_a": [Vector2i(10, 26), PROP_SIZE, Kind.SOLID],
+	&"redstone_b": [Vector2i(12, 26), PROP_SIZE, Kind.SOLID],
+	&"bones_a": [Vector2i(14, 26), PROP_SIZE, Kind.SOLID],
+	&"urn_a": [Vector2i(16, 26), PROP_SIZE, Kind.SOLID],
+	&"urn_b": [Vector2i(18, 26), PROP_SIZE, Kind.SOLID],
+	&"driftwood_a": [Vector2i(20, 26), PROP_SIZE, Kind.SOLID],
+	&"dune_grass_a": [Vector2i(0, 28), ONE, Kind.DECOR],
+	&"dune_grass_b": [Vector2i(1, 28), ONE, Kind.DECOR],
+	&"dune_grass_c": [Vector2i(2, 28), ONE, Kind.DECOR],
+	&"shells_a": [Vector2i(3, 28), ONE, Kind.DECOR],
+	&"shells_b": [Vector2i(4, 28), ONE, Kind.DECOR],
+	&"dust_bloom_a": [Vector2i(5, 28), ONE, Kind.DECOR],
+	&"dust_bloom_b": [Vector2i(6, 28), ONE, Kind.DECOR],
+	&"pebbles_a": [Vector2i(7, 28), ONE, Kind.DECOR],
+	&"pebbles_b": [Vector2i(8, 28), ONE, Kind.DECOR],
+	&"red_tuft_a": [Vector2i(9, 28), ONE, Kind.DECOR],
+	&"red_tuft_b": [Vector2i(10, 28), ONE, Kind.DECOR],
+	&"ripples_a": [Vector2i(11, 28), ONE, Kind.DECOR],
+	&"ripples_b": [Vector2i(12, 28), ONE, Kind.DECOR],
+	&"house_amber": [Vector2i(0, 29), HOUSE_SIZE, Kind.HOUSE],
+	&"house_dome": [Vector2i(5, 29), HOUSE_SIZE, Kind.HOUSE],
+	&"house_tall": [Vector2i(10, 29), HOUSE_SIZE, Kind.HOUSE],
+	&"stall_red": [Vector2i(15, 29), STALL_SIZE, Kind.HOUSE],
+	&"stall_blue": [Vector2i(18, 29), STALL_SIZE, Kind.HOUSE],
+	&"tent_red": [Vector2i(21, 29), STALL_SIZE, Kind.HOUSE],
+	&"arch_ruin": [Vector2i(24, 29), HOUSE_SIZE, Kind.HOUSE],
+	&"obelisk": [Vector2i(29, 29), Vector2i(3, 5), Kind.HOUSE],
+	&"ship": [Vector2i(0, 34), Vector2i(9, 7), Kind.HOUSE],
+}
+## The cells a house blocks: [columns, rows] up from its own cell.
+const FOOTPRINTS: Dictionary[StringName, Vector2i] = {
+	&"house_amber": Vector2i(5, 2),
+	&"house_dome": Vector2i(5, 2),
+	&"house_tall": Vector2i(3, 2),
+	&"stall_red": Vector2i(3, 1),
+	&"stall_blue": Vector2i(3, 1),
+	&"tent_red": Vector2i(3, 2),
+	&"arch_ruin": Vector2i(5, 1),
+	&"obelisk": Vector2i(1, 1),
+	&"ship": Vector2i(9, 2),
 }
 
 ## Entrances (TravelGate textures), 48×48 each. Rows 8–39 of the picture fill
@@ -87,6 +146,8 @@ const CAVE_SIZE: Vector2i = Vector2i(3, 3)
 const CLIFFS: Dictionary[StringName, Vector2i] = {
 	&"cliff": Vector2i(0, 14),
 	&"slag": Vector2i(16, 14),
+	&"sandstone": Vector2i(0, 18),
+	&"redrock": Vector2i(16, 18),
 }
 const CLIFF_PHASE: int = 2
 
@@ -117,6 +178,23 @@ static func size(name: StringName) -> Vector2i:
 
 static func kind(name: StringName) -> Kind:
 	return SPRITES[name][2]
+
+
+## The map cells the picture of `name` covers when it stands on `cell` (the
+## middle of its bottom row).
+static func picture_cells(name: StringName, cell: Vector2i) -> Rect2i:
+	var tall: Vector2i = size(name)
+	return Rect2i(cell - Vector2i(tall.x / 2, tall.y - 1), tall)
+
+
+## The map cells house `name` on `cell` blocks.
+static func footprint(name: StringName, cell: Vector2i) -> Array[Vector2i]:
+	var out: Array[Vector2i] = []
+	var base: Vector2i = FOOTPRINTS[name]
+	for y: int in base.y:
+		for x: int in base.x:
+			out.append(cell + Vector2i(x - base.x / 2, -y))
+	return out
 
 
 ## The part of the sheet holding entrance `name`, in px.

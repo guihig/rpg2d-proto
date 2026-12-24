@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_mb6li"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_c4osl"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_8dxmw"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_eshmr"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xt55w"]
+atlas = ExtResource("2_c4osl")
+region = Rect2(80, 1520, 16, 16)
+
+[sub_resource type="Resource" id="Resource_8qtqt"]
+script = ExtResource("3_8dxmw")
+stat = &"attack"
+flat = 12.0
+
+[sub_resource type="Resource" id="Resource_7xyqy"]
+script = ExtResource("3_8dxmw")
+stat = &"crit_multiplier"
+flat = 0.2
+
+[sub_resource type="Resource" id="Resource_wa80j"]
+script = ExtResource("3_8dxmw")
+stat = &"move_speed"
+percent = -0.02
+
+[resource]
+script = ExtResource("4_eshmr")
+weapon_type = &"axe"
+modifiers = Array[ExtResource("3_8dxmw")]([SubResource("Resource_8qtqt"), SubResource("Resource_7xyqy"), SubResource("Resource_wa80j")])
+affix_pool = ExtResource("1_mb6li")
+tier = 2
+id = &"noonsplitter"
+display_name = "Noonsplitter"
+icon = SubResource("AtlasTexture_xt55w")
+rarity = 3
+value = 300
+description = "Casts no shadow. Neither does what it hits."

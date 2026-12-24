@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_oe8la"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_yos21"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_b3652"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_t3vso"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_okl4b"]
+atlas = ExtResource("2_yos21")
+region = Rect2(112, 1520, 16, 16)
+
+[sub_resource type="Resource" id="Resource_eerrl"]
+script = ExtResource("3_b3652")
+stat = &"attack"
+flat = 11.0
+
+[sub_resource type="Resource" id="Resource_l1sj3"]
+script = ExtResource("3_b3652")
+stat = &"max_hp"
+flat = 14.0
+
+[sub_resource type="Resource" id="Resource_fcb40"]
+script = ExtResource("3_b3652")
+stat = &"defense"
+flat = 2.0
+
+[resource]
+script = ExtResource("4_t3vso")
+weapon_type = &"hammer"
+modifiers = Array[ExtResource("3_b3652")]([SubResource("Resource_eerrl"), SubResource("Resource_l1sj3"), SubResource("Resource_fcb40")])
+affix_pool = ExtResource("1_oe8la")
+tier = 2
+id = &"kilnmaul"
+display_name = "Kilnmaul"
+icon = SubResource("AtlasTexture_okl4b")
+rarity = 3
+value = 300
+description = "Open the little door on its side and it breathes at you."

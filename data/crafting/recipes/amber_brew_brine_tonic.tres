@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_esyvo"]
+[ext_resource type="Resource" path="res://data/items/brinebell.tres" id="2_n0u1w"]
+[ext_resource type="Resource" path="res://data/items/brine_tonic.tres" id="3_fhcnp"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="4_61e87"]
+
+[sub_resource type="Resource" id="Resource_5kgmn"]
+script = ExtResource("1_esyvo")
+item = ExtResource("2_n0u1w")
+count = 3
+
+[resource]
+script = ExtResource("4_61e87")
+id = &"amber_brew_brine_tonic"
+output = ExtResource("3_fhcnp")
+output_count = 2
+ingredients = Array[ExtResource("1_esyvo")]([SubResource("Resource_5kgmn")])
+gold_cost = 30
+skill = &"alchemy"
+skill_level = 9
+xp = 120

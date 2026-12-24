@@ -336,6 +336,16 @@ weak spots, and ideas not yet done. Update it when you finish a feature (alongsi
     boss, 12% from the Warden (6 of 11 bosses); a legendary from him is 7-10% (was 7-8%).
     His list was already too long for the map page; long lists now have one line per item.
 
+42. **The Amberlands** (2026-12-24), user: "we to expand, more zones, more dungeons, more continents,
+    more enemies, many more". The plan is four lands up to level 30 (`OPEN_WORLD.md`, "Lands");
+    this is the first new one, without its dungeons.
+    - Two maps with a ship between, not one bigger map: each stays quick to load and build.
+    - Gear got tiers. Without them a level 12 drop could be a level 3 sword, and the desert's gear
+      would have leaked into the Hollow's drops.
+    - The first bot runs were too easy: heroes interrupted every lunge by hitting first. Heavy
+      enemies are now `steady` (hits don't stop a started attack, a stun does), live 8–12 hits
+      (colossus 18) and strike faster.
+
 ## Design decisions and why
 - **Crafting** (`tools/content/craft_content.gd`):
   - Recipes make items that also drop, so crafting is a reliable path to gear, not the only
@@ -516,7 +526,24 @@ Chance of each rarity in a gear drop (common to legendary): early zones 56 / 28 
 0.5%, from level 5 on 40 / 32 / 19 / 7.5 / 1.5%. Each of the Warden's two rolls: 8%
 legendary, 23% epic.
 
+**Amberlands** (2026-12-24, 200 s hunts at each region's level, tier 2 gear). Baseline: Ashen
+Ridge, 300 s: warrior 71 hits taken / 1 death / 342 XP per minute, ranger 26 / 1 / 496, mage
+47 / 4 / 456.
+| Region | hits taken / deaths / XP per minute |
+|---|---|
+| Coast | mage 12 / 0 / 350, warrior 18 / 0 / 318 |
+| Palmshade | rogue 24 / 0 / 460, mage 20 / 1 / 470 |
+| Gildsand (before `steady`) | warrior 16 / 0 / 556, mage 19 / 0 / 540 |
+| Mesa | warrior 32 / 0 / 555, ranger 13 / 0 / 818, mage 15 / 1 / 702, rogue 34 / 1 / 749 |
+
+One run each, so read them loosely. A level takes 1.2–1.8 bot minutes. `HERO_HIT` from level 10
+on is what the bots' heroes hit for in tier 2 gear.
+
 ## Known issues / weak spots
+- Amberlands: no dungeons, sets or legendaries yet, so level 9 legendaries stay good for a while.
+  Druid and summoner ran only before the last balance pass. Coast and Palmshade share a tune, and
+  so do Gildsand and the Mesa. None of it was heard by ear or played by a person.
+- The ferry takes heroes of any level.
 - All dungeons: the summoner still kills bosses fastest (about 1.5x the mage and druid), the mage dies most. Balance
   comes from bots at one level per dungeon. A drop left on the floor is lost if you die or leave.
 - For the warrior the bow is for foes they can't reach,

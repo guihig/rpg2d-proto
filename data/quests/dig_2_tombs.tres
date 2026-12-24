@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_kvqjw"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_6jkyd"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="3_8c1y2"]
+
+[sub_resource type="Resource" id="Resource_d4hwi"]
+script = ExtResource("1_kvqjw")
+kind = 2
+target = &"hourglass_tombs"
+label = "Find the Hourglass Tombs"
+
+[sub_resource type="Resource" id="Resource_84beu"]
+script = ExtResource("1_kvqjw")
+target = &"sand_wraith"
+count = 6
+label = "Sand wraiths scattered"
+
+[resource]
+script = ExtResource("3_8c1y2")
+id = &"dig_2_tombs"
+title = "Turned Over"
+giver = "Digmaster Oduya"
+objectives = Array[ExtResource("1_kvqjw")]([SubResource("Resource_d4hwi"), SubResource("Resource_84beu")])
+requires = Array[StringName]([&"dig_1_skitters"])
+offer_lines = PackedStringArray("North of here are the Hourglass Tombs. The kings had their time buried with them.", "Somebody keeps turning the glass. Each time it runs out, the wraiths get up.", "Go and look at the doors, and scatter six wraiths. Get off the soft sand quickly.")
+reminder_lines = PackedStringArray("The Tombs are north of the dig. Six wraiths; when the ground swirls, walk.")
+complete_lines = PackedStringArray("The doors were open? From the inside? ...I\'m going to go and hold my spoon.")
+reward_gold = 300
+reward_xp = 700
+reward_gear_rarity = 3
+reward_gear_tier = 2

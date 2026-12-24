@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_ehf4n"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_2mdmh"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="3_m0f56"]
+
+[sub_resource type="Resource" id="Resource_hcx8y"]
+script = ExtResource("1_ehf4n")
+kind = 2
+target = &"cistern_steps"
+label = "Find the Cistern Steps"
+
+[sub_resource type="Resource" id="Resource_w3h2r"]
+script = ExtResource("1_ehf4n")
+target = &"frondling"
+count = 6
+label = "Frondlings pulled up"
+
+[resource]
+script = ExtResource("3_m0f56")
+id = &"well_2_steps"
+title = "The Old Steps"
+giver = "Wellkeeper Tamsin"
+objectives = Array[ExtResource("1_ehf4n")]([SubResource("Resource_hcx8y"), SubResource("Resource_w3h2r")])
+requires = Array[StringName]([&"well_1_cats"])
+offer_lines = PackedStringArray("The well is dropping. A finger a day. Somebody is drinking from the bottom.", "East of here there are old steps going down. Look at them for me. Don\'t go in.", "And the frondlings are thicker there every week. Pull six. Break their singing first.")
+reminder_lines = PackedStringArray("The steps are east of Greenwell. Six frondlings, and stop them when they mend.")
+complete_lines = PackedStringArray("Wet footprints going down, and none coming up. I\'ll keep the lid on the well.")
+reward_gold = 260
+reward_xp = 540
+reward_gear_rarity = 2
+reward_gear_tier = 2

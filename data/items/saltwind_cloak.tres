@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_6b2hn"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_oi5h7"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_khi7s"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_t5xxf"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_csvgt"]
+atlas = ExtResource("2_oi5h7")
+region = Rect2(224, 1488, 16, 16)
+
+[sub_resource type="Resource" id="Resource_0sdao"]
+script = ExtResource("3_khi7s")
+stat = &"defense"
+flat = 4.0
+
+[sub_resource type="Resource" id="Resource_lbpev"]
+script = ExtResource("3_khi7s")
+stat = &"move_speed"
+percent = 0.03
+
+[resource]
+script = ExtResource("4_t5xxf")
+slot = 6
+modifiers = Array[ExtResource("3_khi7s")]([SubResource("Resource_0sdao"), SubResource("Resource_lbpev")])
+affix_pool = ExtResource("1_6b2hn")
+look = &"saltwind_cloak"
+tier = 2
+id = &"saltwind_cloak"
+display_name = "Saltwind Cloak"
+icon = SubResource("AtlasTexture_csvgt")
+rarity = 2
+value = 120
+description = "Cut from a sail that made it back."

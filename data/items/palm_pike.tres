@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_j0tp5"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_hqrac"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_pqdda"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_ht1s1"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_deyf3"]
+atlas = ExtResource("2_hqrac")
+region = Rect2(176, 1520, 16, 16)
+
+[sub_resource type="Resource" id="Resource_lcltn"]
+script = ExtResource("3_pqdda")
+stat = &"attack"
+flat = 6.0
+
+[resource]
+script = ExtResource("4_ht1s1")
+weapon_type = &"spear"
+modifiers = Array[ExtResource("3_pqdda")]([SubResource("Resource_lcltn")])
+affix_pool = ExtResource("1_j0tp5")
+tier = 2
+id = &"palm_pike"
+display_name = "Palm Pike"
+icon = SubResource("AtlasTexture_deyf3")
+rarity = 1
+value = 40
+description = "Also good for getting dates down."

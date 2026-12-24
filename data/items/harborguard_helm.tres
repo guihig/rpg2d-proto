@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_hxx1i"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_vufp7"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_frfy6"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_xt2ox"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ift5q"]
+atlas = ExtResource("2_vufp7")
+region = Rect2(80, 1472, 16, 16)
+
+[sub_resource type="Resource" id="Resource_kfhwr"]
+script = ExtResource("3_frfy6")
+stat = &"defense"
+flat = 4.0
+
+[resource]
+script = ExtResource("4_xt2ox")
+slot = 3
+modifiers = Array[ExtResource("3_frfy6")]([SubResource("Resource_kfhwr")])
+affix_pool = ExtResource("1_hxx1i")
+look = &"harborguard_helm"
+tier = 2
+id = &"harborguard_helm"
+display_name = "Harborguard Helm"
+icon = SubResource("AtlasTexture_ift5q")
+rarity = 1
+value = 40
+description = "The crest says who to blame."

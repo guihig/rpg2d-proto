@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="RecipeBook" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="1_7f6xr"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/amber_barbed_arrow.tres" id="2_xmkcf"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/amber_ember_arrow.tres" id="3_yfw5a"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/amber_tidehook_blade.tres" id="4_xypnu"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/amber_copperhorn_axe.tres" id="5_mmi7o"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/amber_skitterfang.tres" id="6_53uxy"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/amber_harpooners_spear.tres" id="7_wwwcl"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/amber_palmheart_staff.tres" id="8_xyvad"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/amber_wellkeepers_rod.tres" id="9_mdcq1"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/amber_sandstone_totem.tres" id="10_ahflh"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/amber_crabshell_shield.tres" id="11_4vuhi"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/amber_acacia_longbow.tres" id="12_jn6rd"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/amber_brassbolt_arbalest.tres" id="13_af0mw"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/amber_sandglass_wand.tres" id="14_n3vbf"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/amber_caravaneer_helm.tres" id="15_fgqoj"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/amber_caravaneer_brigandine.tres" id="16_id15d"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/amber_palmweave_robe.tres" id="17_fkvgo"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/amber_sunshard.tres" id="18_m1ltj"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/amber_noonsplitter.tres" id="19_qijv3"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/amber_mirage_edge.tres" id="20_qmbqd"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/amber_dunepiercer.tres" id="21_hhcm4"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/amber_highnoon_staff.tres" id="22_xqnfg"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/amber_hourglass_rod.tres" id="23_hy0ms"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/amber_amber_idol.tres" id="24_5xorp"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/amber_sunplate_cuirass.tres" id="25_ju0u6"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/amber_noonsilk_robe.tres" id="26_akhis"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_book.gd" id="27_c5xoe"]
+
+[resource]
+script = ExtResource("27_c5xoe")
+id = &"amber_forge"
+display_name = "Orrin's Forge"
+greeting = "Amber wants a low fire and a kind word. I supply the fire."
+recipes = Array[ExtResource("1_7f6xr")]([ExtResource("2_xmkcf"), ExtResource("3_yfw5a"), ExtResource("4_xypnu"), ExtResource("5_mmi7o"), ExtResource("6_53uxy"), ExtResource("7_wwwcl"), ExtResource("8_xyvad"), ExtResource("9_mdcq1"), ExtResource("10_ahflh"), ExtResource("11_4vuhi"), ExtResource("12_jn6rd"), ExtResource("13_af0mw"), ExtResource("14_n3vbf"), ExtResource("15_fgqoj"), ExtResource("16_id15d"), ExtResource("17_fkvgo"), ExtResource("18_m1ltj"), ExtResource("19_qijv3"), ExtResource("20_qmbqd"), ExtResource("21_hhcm4"), ExtResource("22_xqnfg"), ExtResource("23_hy0ms"), ExtResource("24_5xorp"), ExtResource("25_ju0u6"), ExtResource("26_akhis")])

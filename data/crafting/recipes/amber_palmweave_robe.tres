@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_f3j0s"]
+[ext_resource type="Resource" path="res://data/items/raw_amber.tres" id="2_g1q6f"]
+[ext_resource type="Resource" path="res://data/items/palmheart.tres" id="3_31uef"]
+[ext_resource type="Resource" path="res://data/items/spider_silk.tres" id="4_16olv"]
+[ext_resource type="Resource" path="res://data/items/palmweave_robe.tres" id="5_4ouwm"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_lo1iw"]
+
+[sub_resource type="Resource" id="Resource_js7rx"]
+script = ExtResource("1_f3j0s")
+item = ExtResource("2_g1q6f")
+count = 6
+
+[sub_resource type="Resource" id="Resource_ngfuy"]
+script = ExtResource("1_f3j0s")
+item = ExtResource("3_31uef")
+count = 6
+
+[sub_resource type="Resource" id="Resource_ibbfg"]
+script = ExtResource("1_f3j0s")
+item = ExtResource("4_16olv")
+count = 8
+
+[resource]
+script = ExtResource("6_lo1iw")
+id = &"amber_palmweave_robe"
+output = ExtResource("5_4ouwm")
+ingredients = Array[ExtResource("1_f3j0s")]([SubResource("Resource_js7rx"), SubResource("Resource_ngfuy"), SubResource("Resource_ibbfg")])
+gold_cost = 220
+skill_level = 8
+xp = 320

@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="1_dp2pq"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_3ad3h"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l33pp"]
+atlas = ExtResource("1_dp2pq")
+region = Rect2(160, 1552, 16, 16)
+
+[resource]
+script = ExtResource("2_3ad3h")
+id = &"brinebell"
+display_name = "Brinebell"
+icon = SubResource("AtlasTexture_l33pp")
+rarity = 1
+stack_size = 99
+value = 14
+description = "A blue shore flower. It rings if you flick it."

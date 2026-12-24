@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_0e8sa"]
+[ext_resource type="Resource" path="res://data/items/rustroot.tres" id="2_7dch5"]
+[ext_resource type="Resource" path="res://data/items/sunspine.tres" id="3_glnp1"]
+[ext_resource type="Resource" path="res://data/items/noonfire_elixir.tres" id="4_52qpi"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="5_0w10t"]
+
+[sub_resource type="Resource" id="Resource_rb4s8"]
+script = ExtResource("1_0e8sa")
+item = ExtResource("2_7dch5")
+count = 2
+
+[sub_resource type="Resource" id="Resource_6wg06"]
+script = ExtResource("1_0e8sa")
+item = ExtResource("3_glnp1")
+count = 2
+
+[resource]
+script = ExtResource("5_0w10t")
+id = &"amber_brew_noonfire_elixir"
+output = ExtResource("4_52qpi")
+ingredients = Array[ExtResource("1_0e8sa")]([SubResource("Resource_rb4s8"), SubResource("Resource_6wg06")])
+gold_cost = 70
+skill = &"alchemy"
+skill_level = 14
+xp = 220

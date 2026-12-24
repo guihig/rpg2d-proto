@@ -1,21 +1,35 @@
 extends GutTest
 ## The scenery rules (tools/content/scenery_planner.gd), checked on the built
-## map: entrances sit in a cliff, and trees and props cover nothing they
+## maps of every land: entrances sit in a cliff, and trees and props cover nothing they
 ## shouldn't.
 
 const Scenery = preload("res://tools/content/scenery_sheet.gd")
-const Layout = preload("res://tools/content/world_layout.gd")
-const MAP: PackedScene = preload("res://src/world/overworld/world_map.tscn")
+## [layout, map] of each land.
+const LANDS: Array[Array] = [
+	[
+		preload("res://tools/content/world_layout.gd"),
+		preload("res://src/world/overworld/world_map.tscn")
+	],
+	[
+		preload("res://tools/content/amber_layout.gd"),
+		preload("res://src/world/overworld/amberlands_map.tscn")
+	],
+]
 const ROCK: Array[Vector2i] = [Vector2i(0, 0), Vector2i(0, 1)]
 const FACE_ROWS: int = 2
 
+var layout: GDScript
 var map: Node2D
 var ground: TileMapLayer
 var props: TileMapLayer
 
 
-func before_all() -> void:
-	map = MAP.instantiate()
+## Looks at land `index` of LANDS from here on.
+func _use(index: int) -> void:
+	if map != null:
+		map.free()
+	layout = LANDS[index][0]
+	map = (LANDS[index][1] as PackedScene).instantiate()
 	add_child(map)
 	ground = map.get_node(^"Ground")
 	props = map.get_node(^"Props")
@@ -75,8 +89,11 @@ func test_sheet_slots_do_not_overlap() -> void:
 				taken[cell] = name
 
 
-func test_entrances_sit_in_a_flat_cliff_face() -> void:
-	for gate: Dictionary in Layout.ENTRANCES:
+func test_entrances_sit_in_a_flat_cliff_face(
+	land: int = use_parameters(range(LANDS.size()))
+) -> void:
+	_use(land)
+	for gate: Dictionary in layout.ENTRANCES:
 		var door: Vector2i = gate.cell
 		for x: int in range(-2, 3):
 			var foot: Vector2i = door + Vector2i(x, 0)
@@ -87,9 +104,12 @@ func test_entrances_sit_in_a_flat_cliff_face() -> void:
 		assert_true(Scenery.CAVES.has(gate.cave), "%s has a picture" % gate.name)
 
 
-func test_trees_and_props_leave_cliffs_and_entrances_in_view() -> void:
+func test_trees_and_props_leave_cliffs_and_entrances_in_view(
+	land: int = use_parameters(range(LANDS.size()))
+) -> void:
+	_use(land)
 	var doors: Dictionary[Vector2i, bool] = {}
-	for gate: Dictionary in Layout.ENTRANCES:
+	for gate: Dictionary in layout.ENTRANCES:
 		for y: int in range(-1, 3):
 			for x: int in range(-1, 2):
 				doors[(gate.cell as Vector2i) + Vector2i(x, y)] = true
@@ -105,7 +125,10 @@ func test_trees_and_props_leave_cliffs_and_entrances_in_view() -> void:
 	assert_eq(bad, [] as Array[String])
 
 
-func test_nothing_stands_behind_a_low_prop_or_in_a_tree() -> void:
+func test_nothing_stands_behind_a_low_prop_or_in_a_tree(
+	land: int = use_parameters(range(LANDS.size()))
+) -> void:
+	_use(land)
 	var cells: Dictionary[Vector2i, StringName] = {}
 	for entry: Array in _standing():
 		cells[entry[0]] = entry[1]
@@ -120,11 +143,14 @@ func test_nothing_stands_behind_a_low_prop_or_in_a_tree() -> void:
 	assert_eq(bad, [] as Array[String])
 
 
-func test_things_placed_by_hand_stay_in_view() -> void:
+func test_things_placed_by_hand_stay_in_view(
+	land: int = use_parameters(range(LANDS.size()))
+) -> void:
+	_use(land)
 	var spots: Dictionary[Vector2i, String] = {}
-	for entry: Dictionary in Layout.WAYSTONES:
+	for entry: Dictionary in layout.WAYSTONES:
 		spots[entry.cell] = entry.title
-	for entry: Array in Layout.GATHER:
+	for entry: Array in layout.GATHER:
 		spots[entry[0]] = entry[1]
 	for entry: Array in _standing():
 		for offset: Vector2i in Scenery.cover(entry[1]) + [Vector2i.ZERO]:
@@ -135,6 +161,7 @@ func test_things_placed_by_hand_stay_in_view() -> void:
 
 
 func test_trees_have_a_trunk_to_bump_into() -> void:
+	_use(0)
 	var source: TileSetAtlasSource = props.tile_set.get_source(Scenery.SOURCE)
 	for name: StringName in Scenery.SPRITES:
 		var solid: bool = Scenery.kind(name) in [Scenery.Kind.TREE, Scenery.Kind.SOLID]

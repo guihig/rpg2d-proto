@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_gaiau"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_kuvdm"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_vxqjl"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_ogehp"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pyfma"]
+atlas = ExtResource("2_kuvdm")
+region = Rect2(16, 1552, 16, 16)
+
+[sub_resource type="Resource" id="Resource_e06g1"]
+script = ExtResource("3_vxqjl")
+stat = &"crit_chance"
+flat = 0.04
+
+[resource]
+script = ExtResource("4_ogehp")
+slot = 9
+weapon_type = &"wand"
+modifiers = Array[ExtResource("3_vxqjl")]([SubResource("Resource_e06g1")])
+shot_damage = 6
+shot_look = &"moon"
+affix_pool = ExtResource("1_gaiau")
+tier = 2
+id = &"sandglass_wand"
+display_name = "Sandglass Wand"
+icon = SubResource("AtlasTexture_pyfma")
+rarity = 2
+value = 120
+description = "The petals are so thin that the wind hums in them."

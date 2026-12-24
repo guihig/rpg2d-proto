@@ -3,7 +3,8 @@ extends RefCounted
 ## The pieces are pixel maps in assets/_source/enemies/*.txt; the poses are the
 ## heroes' (HeroMotion), so everyone in the game steps, winds up and strikes with
 ## the same rhythm. Kinds: folk (two legs), beast (four), spider, bat, spirit
-## (one drawing that waves) and blob (one that squashes).
+## (one drawing that waves), blob (one that squashes) and crab (six short legs, two
+## claws and maybe a tail that stings over the head).
 ## Positions are [front, back, side], in the canvas of the text files.
 
 const FRONT: int = HeroPieces.FRONT
@@ -141,6 +142,52 @@ const RIGS: Dictionary = {
 	&"marsh": {"kind": "spirit", "motes": "uz", "claws": "tTu", "tail": 1.0},
 	&"wisp": {"kind": "spirit", "claws": "", "tail": -1.0},
 	&"dewling": {"kind": "blob"},
+	# The Amberlands (desert.txt).
+	&"crab": {"kind": "crab", "legs": "rRq", "wide": 9},
+	&"skitter": {"kind": "crab", "legs": "nyY", "wide": 8},
+	&"wrecker": {"kind": "folk", "sleeve": "dDS", "hand": "dD", "legs": "nm", "boots": "Kn"},
+	&"palmcat":
+	{
+		"kind": "beast",
+		"legs": "mlj",
+		"hip": 16,
+		"feet":
+		[
+			[[8, true, false], [14, false, false]],
+			[[8, false, false], [14, true, false]],
+			[[7, true, true], [16, false, true], [4, false, false], [14, true, false]],
+		],
+	},
+	&"frondling":
+	{
+		"kind": "folk",
+		"motes": "hH",
+		"sleeve": "gGh",
+		"hand": "hH",
+		"legs": "nm",
+		"boots": "nm",
+		"shoulder_r": [Vector2i(6, 15), Vector2i(16, 15), Vector2i(11, 15)],
+		"shoulder_l": [Vector2i(16, 15), Vector2i(6, 15), Vector2i(13, 15)],
+	},
+	&"sandwraith": {"kind": "spirit", "motes": "Az", "claws": "90A", "tail": 1.0},
+	&"reaver": {"kind": "folk", "sleeve": "dDD", "hand": "rR", "legs": "rR", "boots": "nm"},
+	&"acolyte":
+	{"kind": "folk", "motes": "zY", "sleeve": "iaA", "hand": "sS", "legs": "ia", "boots": "yY"},
+	&"colossus":
+	{
+		"kind": "folk",
+		"sleeve": "fds",
+		"hand": "ds",
+		"legs": "ds",
+		"boots": "fds",
+		"leg": 5,
+		"arm": 4,
+		"arm_length": 6,
+		"shoulder_r": [Vector2i(1, 10), Vector2i(19, 10), Vector2i(9, 10)],
+		"shoulder_l": [Vector2i(19, 10), Vector2i(1, 10), Vector2i(12, 10)],
+		"hip_r": [Vector2i(6, 15), Vector2i(13, 15), Vector2i(8, 15)],
+		"hip_l": [Vector2i(13, 15), Vector2i(6, 15), Vector2i(12, 15)],
+	},
 }
 
 ## Wing piece for each idle and walk frame of the bat.
@@ -201,6 +248,8 @@ func frame(id: StringName, view: int, i: int) -> Image:
 			_spirit(view, i, pose)
 		"blob":
 			_blob(view, i, pose)
+		"crab":
+			_crab(view, i, pose)
 	if cast >= 0:
 		_motes(cast)
 	return _image
@@ -373,6 +422,58 @@ func _spider(view: int, i: int, pose: HeroMotion.Pose) -> void:
 	_piece("abdomen", view, pose.body)
 	if view != BACK:
 		_piece("head", view, pose.head)
+
+
+## Three short legs a side, scuttling in turns; the claws reach out to strike
+## and rise for a windup or a cast, with the tail.
+func _crab(view: int, i: int, pose: HeroMotion.Pose) -> void:
+	var walk: int = i - HeroMotion.WALK_FIRST
+	var walking: bool = walk >= 0 and walk < HeroMotion.WALK_COUNT
+	for side: int in [1, 0]:
+		var far: bool = view == SIDE and side == 1
+		for n: int in 3:
+			var step: Vector2i = Vector2i.ZERO
+			if walking:
+				var phase: int = (walk + (n + side) % 2 * 4) % HeroMotion.WALK_COUNT
+				step = Vector2i(HeroMotion.STEP_X[phase], HeroMotion.STEP_LIFT[phase])
+			var hip: Vector2i
+			var foot: Vector2i
+			if view == SIDE:
+				hip = Vector2i(8 + n * 4, 17)
+				foot = Vector2i(5 + n * 6 + side * 2, SOLE_ROW - side) + step * 2 / 3
+			else:
+				var out: int = 1 if side == 0 else -1
+				var middle: int = 12 if side == 0 else 11
+				hip = Vector2i(middle + out * 4, 16 + n)
+				foot = Vector2i(middle + out * (_rig.wide - n * 2), 19 + n + step.y)
+			var key: Color = HeroPieces.tone(_rig.legs, 1 if far else 2)
+			var length: int = maxi(1, maxi(absi(foot.x - hip.x), absi(foot.y - hip.y)))
+			for k: int in length + 1:
+				var t: float = float(k) / length
+				var at: Vector2 = Vector2(hip + pose.body).lerp(foot, t)
+				at.y -= 2.0 * sin(PI * t)
+				_fill(Rect2i(Vector2i(at.round()), Vector2i.ONE), key)
+	var reach: Vector2i = Vector2i.ZERO
+	if _is_strike(i):
+		reach = [Vector2i(1, 3), Vector2i(-1, -3), Vector2i(2, 1)][view]
+	elif i == HeroMotion.ATTACK_FIRST or i >= EnemySheet.CAST_FIRST:
+		reach = Vector2i(0, -3)
+	elif walking:
+		reach = Vector2i(0, walk / 2 % 2)
+	var mirrored: Vector2i = reach if view == SIDE else Vector2i(-reach.x, reach.y)
+	var sting: Vector2i = pose.body + Vector2i(pose.sway, 0)
+	if _is_strike(i):
+		sting += [Vector2i(0, 2), Vector2i(0, -1), Vector2i(3, 2)][view]
+	if view != BACK:
+		_piece("tail", view, sting)
+	if view == SIDE:
+		_piece("claw_l", view, pose.body + mirrored)
+	_piece("body", view, pose.body)
+	if view != SIDE:
+		_piece("claw_l", view, pose.body + mirrored)
+	_piece("claw_r", view, pose.body + reach)
+	if view == BACK:
+		_piece("tail", view, sting)
 
 
 func _bat(view: int, i: int, pose: HeroMotion.Pose) -> void:

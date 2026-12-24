@@ -60,6 +60,32 @@ rectangles are gone; the places kept their cells, so quests, saves and bots stil
 - `tests/integration/test_seamless_world.gd` walks the map: no jumps in light or fog, every
   place can be reached from Haven, camp levels fit their region.
 
+## Lands (2026-12-24)
+
+User request (2026-12-24): "we to expand, more zones, more dungeons, more continents, more
+enemies, many more". The world grows by whole lands. Each is one seamless map like the first,
+with its own town, enemies, gear tier, music and dungeons; ships sail between their harbors.
+Names, themes and order are Claude's picks, not the user's.
+
+| Land | Levels | Regions | Dungeons | State |
+|---|---|---|---|---|
+| Hearthlands | 1–9 | Hearthmeadow, Whisperwood, Mirefen, Ashen Ridge | Burrows, Hollow, Heart (raid) | built |
+| Amberlands | 9–15 | Saltwind Coast 9–11, Palmshade 10–12, Gildsand 11–13, Redstep Mesa 13–15 | Sunken Cistern, Hourglass Tombs, Kiln (raid) | land built, dungeons next |
+| Rimelands | 15–22 | frozen north | planned | – |
+| Duskmere | 22–30 | endless night | planned | – |
+
+- **Code:** `Lands` lists them (name, scene, map picture); `Character.land` is where the hero is.
+  `tools/build_world.gd` builds each from its layout with `LandBuilder`. The two layouts have
+  the same constants, so a new land is a new layout file, a town painter and its art.
+- **Ships:** a `TravelGate` at the end of a pier. The Hearthlands' ferry is at the end of the
+  farm track east of Haven; it is open to any level.
+- **Waystones** only reach inside one land. A saved position from another land is ignored.
+- **Pools:** `TIDY_POOLS` rounds a layout's pools and drops puddles (off for the Hearthlands, so the
+  marsh stays as it was); `"pool_grain"` in a zone style sets their size.
+- **Dungeon mouths** in the Amberlands are landmarks for now; quests lead to them.
+- Tests: `tests/integration/test_amberlands.gd`, and `land_checks.gd` runs the seamless-world
+  checks on every land.
+
 ## How it's built (code)
 
 - `tools/build_world.gd` + `tools/content/world_layout.gd`: like the hub and dungeon

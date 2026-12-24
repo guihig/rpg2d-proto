@@ -7,6 +7,8 @@ extends RefCounted
 ## 6-8, legendary 8-10 plus a power. A lower main stat buys crit, mana, HP or
 ## defense. Legendaries only drop; they are never sold or forged.
 
+const AmberItems = preload("res://tools/content/amber_items.gd")
+
 const ICON_ROW: int = 50
 const ICON_COLUMNS: int = 16
 ## id -> [name, type, rarity, [[stat, flat, percent?], ...], description] and for
@@ -404,16 +406,25 @@ func build_gear_tables(items: Dictionary[StringName, ItemData]) -> void:
 				_builder.call(&"_sub", by_rarity[rarity], GEAR_TABLES[name][rarity])
 			)
 		_builder.call(&"_save", table, "res://data/loot_tables/%s.tres" % name)
+	var amber: LootTable = LootTable.new()
+	for rarity: int in [ItemData.Rarity.UNCOMMON, ItemData.Rarity.RARE, ItemData.Rarity.EPIC]:
+		var part: LootTable = _rarity_table(items, rarity, AmberItems.TIER)
+		amber.entries.append(_builder.call(&"_sub", part, AmberItems.TABLE[rarity - 1]))
+	var legendary: LootTable = by_rarity[ItemData.Rarity.LEGENDARY]
+	amber.entries.append(_builder.call(&"_sub", legendary, AmberItems.TABLE[3]))
+	_builder.call(&"_save", amber, "res://data/loot_tables/gear_amber.tres")
 
 
-func _rarity_table(items: Dictionary[StringName, ItemData], rarity: int) -> LootTable:
+func _rarity_table(
+	items: Dictionary[StringName, ItemData], rarity: int, tier: int = 1
+) -> LootTable:
 	var weapons: Array[StringName] = []
 	var armor: Array[StringName] = []
 	for id: StringName in items:
 		var gear: EquipmentData = items[id] as EquipmentData
 		if gear == null or gear is EchoData or gear.is_boss_only():
 			continue
-		if gear.rarity == rarity:
+		if gear.rarity == rarity and gear.tier == tier:
 			(armor if gear.is_armor() else weapons).append(id)
 	var table: LootTable = LootTable.new()
 	for id: StringName in weapons:
@@ -421,4 +432,6 @@ func _rarity_table(items: Dictionary[StringName, ItemData], rarity: int) -> Loot
 	for id: StringName in armor:
 		table.entries.append(_builder.call(&"_entry", id, weapons.size()))
 	var label: String = String(ItemData.RARITY_NAMES[rarity]).to_lower()
+	if tier > 1:
+		label += "_%d" % tier
 	return _builder.call(&"_save", table, "res://data/loot_tables/gear_%s.tres" % label)

@@ -1,9 +1,9 @@
 class_name Overworld
 extends Level
-## The open world (docs/OPEN_WORLD.md): one seamless map with Haven inside it,
-## built by tools/build_world.gd. Its regions fade into each other (RegionField):
-## light and fog follow the mix around you, and only the name changes. Wires
-## Haven's merchant, stash, forge and Wren's cauldron, shows zone banners,
+## One land of the open world (docs/OPEN_WORLD.md): a seamless map with a town
+## inside it, built by tools/build_world.gd. Its regions fade into each other
+## (RegionField): light and fog follow the mix around you, and only the name
+## changes. Wires the town's merchant, stash, forge and cauldron, shows zone banners,
 ## tints the light by region and by the time of day (DayNight), remembers where
 ## the player stands (saved, for Continue) and picks the waystone to wake at
 ## after a death.
@@ -18,10 +18,12 @@ const NAME_MARGIN: float = 0.15
 const NIGHT_TEXT: String = "Night falls · enemies grow bolder"
 const DAWN_TEXT: String = "Day breaks"
 
+## Which land this is (Lands).
+@export var land: StringName = Lands.HOME
 @export var merchant_shop: ShopData
 @export var forge_recipes: RecipeBook
 @export var cauldron_recipes: RecipeBook
-## Haven first: zones listed first win where they overlap.
+## The town first: zones listed first win where they overlap.
 @export var zones: Array[ZoneData] = []
 
 var zone: ZoneData
@@ -47,6 +49,8 @@ func _ready() -> void:
 	var character: Character = GameState.ensure_character()
 	_regions = RegionField.new(zones)
 	var resume: bool = GameState.spawn_point == SAVED_SPAWN and character.has_world_position
+	resume = resume and character.land == land
+	character.land = land
 	super._ready()
 	if resume:
 		var saved: Vector2 = character.world_position
@@ -69,6 +73,7 @@ func _ready() -> void:
 	_day_night.night_changed.connect(_on_night_changed)
 	var minimap: Minimap = Minimap.new()
 	minimap.name = "Minimap"
+	minimap.map_path = Lands.picture(land)
 	minimap.map_origin = ($WorldMapScreen as WorldMapScreen).map_origin
 	add_child(minimap)
 	_merchant.interacted.connect(func(_npc: Npc) -> void: _shop_screen.open_shop(merchant_shop))

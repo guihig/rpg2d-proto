@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="ZoneData" format=3]
+
+[ext_resource type="Script" path="res://src/world/overworld/zone_data.gd" id="1_crc0p"]
+
+[resource]
+script = ExtResource("1_crc0p")
+id = &"port_amber"
+display_name = "Port Amber"
+rect = Rect2i(0, 0, 36, 24)
+hearts = PackedVector3Array()

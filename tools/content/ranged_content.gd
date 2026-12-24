@@ -27,6 +27,9 @@ const WAND_LOOKS: Dictionary[StringName, StringName] = {
 	&"marrow_wand": &"gloom",
 	&"soulthread_wand": &"spirit",
 	&"springwake": &"leaf",
+	&"coral_wand": &"frost",
+	&"sandglass_wand": &"moon",
+	&"amberlight_wand": &"star",
 }
 ## id -> as in weapon_content.gd.
 const DEFS: Dictionary[StringName, Array] = {
@@ -173,8 +176,8 @@ const LOOKS: Dictionary[StringName, Array] = {
 	&"arcane": ["mage_bolt", "mage_nova"],
 	&"spirit": ["summoner_bolt", "spirit_bolt", "wisp_echo_burst", "wisp_ring", "wisp_spread"],
 	&"leaf": ["druid_thorns", "druid_bloom"],
-	&"thorn": ["bristle", "rootknot_ring"],
-	&"seed": ["barkling_seeds", "rootknot_seeds"],
+	&"thorn": ["bristle", "rootknot_ring", "skitter_spines"],
+	&"seed": ["barkling_seeds", "rootknot_seeds", "frondling_seeds"],
 	&"knife": ["cutter_knife", "vow_sweep"],
 	&"stone": ["gnawjaw_dirt", "overburden_fan", "overburden_ring", "vow_ring"],
 	&"bone": ["piper_scale", "choir_chord"],
@@ -183,7 +186,16 @@ const LOOKS: Dictionary[StringName, Array] = {
 	&"venom": ["marsh_spiral", "rootknot_spiral"],
 	&"moon":
 	["regent_fan", "regent_ring", "regent_spiral", "threadmother_fan", "threadmother_ring"],
-	&"star": ["lantern_eater_fan", "lantern_eater_ring", "lantern_eater_spiral"],
+	&"star":
+	[
+		"acolyte_glare",
+		"acolyte_ring",
+		"lantern_eater_fan",
+		"lantern_eater_ring",
+		"lantern_eater_spiral",
+	],
+	&"harpoon": ["wrecker_harpoon"],
+	&"sand": ["wraith_gust", "wraith_storm"],
 	&"gloom":
 	[
 		"chanter_hymn",

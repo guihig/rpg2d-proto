@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_vtlwk"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_3syxj"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_1hsyb"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_xsj1q"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hbvnj"]
+atlas = ExtResource("2_3syxj")
+region = Rect2(160, 1472, 16, 16)
+
+[sub_resource type="Resource" id="Resource_13w2u"]
+script = ExtResource("3_1hsyb")
+stat = &"magic"
+flat = 2.0
+
+[sub_resource type="Resource" id="Resource_jc5de"]
+script = ExtResource("3_1hsyb")
+stat = &"max_mp"
+flat = 8.0
+
+[resource]
+script = ExtResource("4_xsj1q")
+slot = 3
+modifiers = Array[ExtResource("3_1hsyb")]([SubResource("Resource_13w2u"), SubResource("Resource_jc5de")])
+affix_pool = ExtResource("1_vtlwk")
+look = &"palmweave_hat"
+tier = 2
+id = &"palmweave_hat"
+display_name = "Palmweave Hat"
+icon = SubResource("AtlasTexture_hbvnj")
+rarity = 2
+value = 120
+description = "Its own patch of shade, wherever you go."

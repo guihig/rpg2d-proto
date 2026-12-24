@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_1tb8m"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_b06kb"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_sjq01"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_lcl5m"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_iiivr"]
+atlas = ExtResource("2_b06kb")
+region = Rect2(240, 1488, 16, 16)
+
+[sub_resource type="Resource" id="Resource_ue1ug"]
+script = ExtResource("3_sjq01")
+stat = &"defense"
+flat = 5.0
+
+[sub_resource type="Resource" id="Resource_1l2lg"]
+script = ExtResource("3_sjq01")
+stat = &"max_hp"
+flat = 10.0
+
+[sub_resource type="Resource" id="Resource_0iyq2"]
+script = ExtResource("3_sjq01")
+stat = &"crit_chance"
+flat = 0.02
+
+[resource]
+script = ExtResource("4_lcl5m")
+slot = 6
+modifiers = Array[ExtResource("3_sjq01")]([SubResource("Resource_ue1ug"), SubResource("Resource_1l2lg"), SubResource("Resource_0iyq2")])
+affix_pool = ExtResource("1_1tb8m")
+look = &"goldthread_cape"
+tier = 2
+id = &"goldthread_cape"
+display_name = "Goldthread Cape"
+icon = SubResource("AtlasTexture_iiivr")
+rarity = 3
+value = 300
+description = "Every thread is a debt somebody paid."

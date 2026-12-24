@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_2fcac"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_cgyvb"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="3_kt4bw"]
+
+[sub_resource type="Resource" id="Resource_yii57"]
+script = ExtResource("1_2fcac")
+target = &"tide_crab"
+count = 8
+label = "Tide crabs cracked"
+
+[resource]
+script = ExtResource("3_kt4bw")
+id = &"port_1_crabs"
+title = "Toes"
+giver = "Harbormaster Ilse"
+objectives = Array[ExtResource("1_2fcac")]([SubResource("Resource_yii57")])
+offer_lines = PackedStringArray("You came off the boat? Good. Count your toes. Now count mine.", "Tide crabs. They bury themselves and wait for a foot. Crack eight of them.")
+reminder_lines = PackedStringArray("Eight crabs. If the sand has eyes, that\'s one.")
+complete_lines = PackedStringArray("Eight! The fishers are walking barefoot again. The fools.")
+reward_gold = 140
+reward_xp = 320
+reward_gear_rarity = 2
+reward_gear_tier = 2

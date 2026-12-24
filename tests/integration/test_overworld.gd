@@ -181,7 +181,7 @@ func test_every_entrance_and_exit_links_up() -> void:
 		assert_not_null(inside.get_node_or_null(NodePath("Spawns/" + gate.target_spawn)))
 		for node: Node in inside.get_node(^"World").get_children():
 			var exit: TravelGate = node as TravelGate
-			if exit != null and exit.target_scene == GameState.WORLD_SCENE:
+			if exit != null and exit.target_scene == world.scene_file_path:
 				assert_not_null(
 					world.get_node_or_null(NodePath("Spawns/" + exit.target_spawn)),
 					"%s leads to a spawn that exists" % exit.name

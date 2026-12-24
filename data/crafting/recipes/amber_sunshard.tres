@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_i78gg"]
+[ext_resource type="Resource" path="res://data/items/raw_amber.tres" id="2_fkcsa"]
+[ext_resource type="Resource" path="res://data/items/rustroot.tres" id="3_sb2hj"]
+[ext_resource type="Resource" path="res://data/items/spirit_shard.tres" id="4_du6jf"]
+[ext_resource type="Resource" path="res://data/items/sunshard.tres" id="5_4bq12"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_vrqn3"]
+
+[sub_resource type="Resource" id="Resource_efing"]
+script = ExtResource("1_i78gg")
+item = ExtResource("2_fkcsa")
+count = 12
+
+[sub_resource type="Resource" id="Resource_s4pnp"]
+script = ExtResource("1_i78gg")
+item = ExtResource("3_sb2hj")
+count = 4
+
+[sub_resource type="Resource" id="Resource_ggowa"]
+script = ExtResource("1_i78gg")
+item = ExtResource("4_du6jf")
+count = 3
+
+[resource]
+script = ExtResource("6_vrqn3")
+id = &"amber_sunshard"
+output = ExtResource("5_4bq12")
+ingredients = Array[ExtResource("1_i78gg")]([SubResource("Resource_efing"), SubResource("Resource_s4pnp"), SubResource("Resource_ggowa")])
+gold_cost = 500
+skill_level = 10
+xp = 600

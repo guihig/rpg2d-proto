@@ -15,7 +15,7 @@ extends RefCounted
 ## no item. Each item look gets an icon in the world atlas (rows ICON_ROW+),
 ## drawn by tools/build_art.gd in catalog order; see icon_slot().
 ## Looks for the armor that only drops, sells or gets forged are in GearLooksLoot,
-## the dungeon sets in GearLooksHollow and GearLooksDeep.
+## the dungeon sets in GearLooksHollow and GearLooksDeep, the Amberlands' in GearLooksAmber.
 ## Original designs; the style is chibi "toy" (see docs/ART_PIPELINE.md).
 
 const ICON_ROW: int = 45
@@ -35,7 +35,7 @@ static func has(id: StringName) -> bool:
 	return _catalog.has(id)
 
 
-## Item looks in icon order (the dungeon sets come last) (townsfolk-only looks excluded).
+## Item looks in icon order (the later catalogs come last) (townsfolk-only looks excluded).
 static func item_looks() -> Array[StringName]:
 	_ensure()
 	var out: Array[StringName] = []
@@ -50,20 +50,31 @@ static func icon_slot(id: StringName) -> Vector2i:
 	var index: int = item_looks().find(id)
 	if index < 0:
 		return Vector2i(-1, -1)
-	# The dungeon sets have icon rows of their own.
-	var deep: int = index - (item_looks().size() - GearLooksDeep.all().size())
-	if deep >= 0:
-		return Vector2i(deep % ICON_COLUMNS, GearLooksDeep.ICON_ROW + deep / ICON_COLUMNS)
-	var hollow: int = deep + GearLooksHollow.all().size()
-	if hollow >= 0:
-		return Vector2i(hollow, GearLooksHollow.ICON_ROW)
+	# The later catalogs, at the end of the list, have icon rows of their own.
+	var first: int = item_looks().size()
+	for block: Array in [
+		[GearLooksAmber.all().size(), GearLooksAmber.ICON_ROW],
+		[GearLooksDeep.all().size(), GearLooksDeep.ICON_ROW],
+		[GearLooksHollow.all().size(), GearLooksHollow.ICON_ROW],
+	]:
+		first -= block[0]
+		if index >= first:
+			var place: int = index - first
+			return Vector2i(place % ICON_COLUMNS, block[1] + place / ICON_COLUMNS)
 	return Vector2i(index % ICON_COLUMNS, ICON_ROW + index / ICON_COLUMNS)
 
 
 static func _ensure() -> void:
 	if not _catalog.is_empty():
 		return
-	for entry: Array in _all() + GearLooksLoot.all() + GearLooksHollow.all() + GearLooksDeep.all():
+	var catalogs: Array[Array] = [
+		_all(),
+		GearLooksLoot.all(),
+		GearLooksHollow.all(),
+		GearLooksDeep.all(),
+		GearLooksAmber.all(),
+	]
+	for entry: Array in catalogs.reduce(func(sum: Array, more: Array) -> Array: return sum + more):
 		_catalog[entry[0]] = entry[1]
 		_order.append(entry[0])
 

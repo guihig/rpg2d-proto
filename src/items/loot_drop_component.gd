@@ -61,7 +61,7 @@ func _place(pickup: ItemPickup, actor: Node2D) -> void:
 
 ## Swaps equipment that doesn't suit the class for some that does, with
 ## probability CLASS_BIAS: a weapon for a weapon, armor for armor, of the same
-## rarity (or the closest one there is). Echoes are never swapped in.
+## land (EquipmentData.tier) and rarity (or the closest one there is). Echoes are never swapped in.
 static func bias_to_class(
 	stack: ItemStack, class_data: ClassData, rng: RandomNumberGenerator
 ) -> ItemStack:
@@ -73,6 +73,8 @@ static func bias_to_class(
 	for item: ItemData in ItemDB.all_items():
 		var gear: EquipmentData = item as EquipmentData
 		if gear == null or gear is EchoData or gear.is_armor() != dropped.is_armor():
+			continue
+		if gear.tier != dropped.tier:
 			continue
 		var gap: int = absi(gear.rarity - dropped.rarity)
 		if gap > best_gap or not _suits(gear, class_data):

@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_5001r"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_u356s"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_1a2d5"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_p4dvm"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6ydt2"]
+atlas = ExtResource("2_u356s")
+region = Rect2(224, 1536, 16, 16)
+
+[sub_resource type="Resource" id="Resource_l3q88"]
+script = ExtResource("3_1a2d5")
+stat = &"defense"
+flat = 3.0
+
+[resource]
+script = ExtResource("4_p4dvm")
+slot = 9
+weapon_type = &"crossbow"
+modifiers = Array[ExtResource("3_1a2d5")]([SubResource("Resource_l3q88")])
+shot_damage = 6
+shot_power = 1.5
+shot_speed = 1.2
+shot_pierce = 1
+shot_time = 1.55
+affix_pool = ExtResource("1_5001r")
+tier = 2
+id = &"brassbolt_arbalest"
+display_name = "Brassbolt Arbalest"
+icon = SubResource("AtlasTexture_6ydt2")
+rarity = 2
+value = 120
+description = "Orrin signs every one, where it can bruise."

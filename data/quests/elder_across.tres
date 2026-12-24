@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_k7iqn"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_qyfgx"]
+[ext_resource type="Resource" path="res://data/items/superior_potion.tres" id="3_rcehj"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="4_5kyv2"]
+
+[sub_resource type="Resource" id="Resource_13q5o"]
+script = ExtResource("1_k7iqn")
+kind = 2
+target = &"port_amber"
+label = "Sail to Port Amber"
+
+[resource]
+script = ExtResource("4_5kyv2")
+id = &"elder_across"
+title = "Word from Across the Water"
+giver = "Elder Maribel"
+objectives = Array[ExtResource("1_k7iqn")]([SubResource("Resource_13q5o")])
+requires = Array[StringName]([&"ridge_2_watch"])
+offer_lines = PackedStringArray("There\'s a letter. Sand in the envelope, and salt on the stamp.", "Port Amber, over the water. They\'re asking for anyone who can hold a blade.", "The old ferry sails again, east past the farm. Go when you\'re level nine or so.")
+reminder_lines = PackedStringArray("The ferry is at the end of the farm track, where the land runs out.")
+complete_lines = PackedStringArray("So it\'s real, all that gold on the hills. Bring me a story next time, not sand.")
+reward_gold = 80
+reward_xp = 260
+reward_items = Array[ExtResource("2_qyfgx")]([ExtResource("3_rcehj")])
+reward_gear_tier = 2

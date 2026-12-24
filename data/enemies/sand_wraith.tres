@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Resource" path="res://data/loot_tables/sand_wraith.tres" id="1_5766k"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_3grtg"]
+[ext_resource type="Script" path="res://src/entities/enemies/enemy_data.gd" id="3_hmg8j"]
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="4_b7ff6"]
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="5_84mb3"]
+[ext_resource type="Resource" path="res://data/spells/quicksand.tres" id="5_b7ff6"]
+[ext_resource type="Resource" path="res://data/spells/sandstorm.tres" id="6_84mb3"]
+[ext_resource type="Resource" path="res://data/spells/dry_gust.tres" id="7_rq18n"]
+
+[sub_resource type="Resource" id="Resource_rq18n"]
+script = ExtResource("5_84mb3")
+max_hp = 325
+attack = 5
+defense = 4
+move_speed = 38.0
+crit_chance = 0.0
+
+[resource]
+script = ExtResource("3_hmg8j")
+id = &"sand_wraith"
+display_name = "Sand Wraith"
+roles = 4
+voice = &"spirit"
+stats = SubResource("Resource_rq18n")
+xp = 43
+skill_xp_scale = 0.15
+level = 12
+loot_table = ExtResource("1_5766k")
+gold_min = 9
+gold_max = 18
+gold_chance = 0.5
+aggro_range = 155.0
+leash_range = 260.0
+attack_range = 140.0
+attack_cooldown = 1.4
+preferred_distance = 95.0
+spells = Array[ExtResource("4_b7ff6")]([ExtResource("5_b7ff6"), ExtResource("6_84mb3"), ExtResource("7_rq18n")])

@@ -264,5 +264,5 @@ func test_echo_fits_every_class_but_never_as_quest_gear() -> void:
 	var rng: RandomNumberGenerator = RandomNumberGenerator.new()
 	for seed_value: int in 20:
 		rng.seed = seed_value
-		var stack: ItemStack = character.call(&"_reward_gear", ItemData.Rarity.LEGENDARY, rng)
+		var stack: ItemStack = character.call(&"_reward_gear", ItemData.Rarity.LEGENDARY, 1, rng)
 		assert_false(stack != null and stack.item is EchoData)

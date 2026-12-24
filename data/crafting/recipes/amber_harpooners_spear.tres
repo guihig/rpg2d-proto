@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_6bfsp"]
+[ext_resource type="Resource" path="res://data/items/raw_amber.tres" id="2_pylfg"]
+[ext_resource type="Resource" path="res://data/items/iron_ore.tres" id="3_u8id1"]
+[ext_resource type="Resource" path="res://data/items/harpooners_spear.tres" id="4_vap51"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="5_idkry"]
+
+[sub_resource type="Resource" id="Resource_gy05f"]
+script = ExtResource("1_6bfsp")
+item = ExtResource("2_pylfg")
+count = 5
+
+[sub_resource type="Resource" id="Resource_i4fwd"]
+script = ExtResource("1_6bfsp")
+item = ExtResource("3_u8id1")
+count = 8
+
+[resource]
+script = ExtResource("5_idkry")
+id = &"amber_harpooners_spear"
+output = ExtResource("4_vap51")
+ingredients = Array[ExtResource("1_6bfsp")]([SubResource("Resource_gy05f"), SubResource("Resource_i4fwd")])
+gold_cost = 150
+skill_level = 7
+xp = 260

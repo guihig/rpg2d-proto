@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_0katm"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_6gt4c"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_86ddd"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_7fvcr"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lea24"]
+atlas = ExtResource("2_6gt4c")
+region = Rect2(64, 1520, 16, 16)
+
+[sub_resource type="Resource" id="Resource_oykxk"]
+script = ExtResource("3_86ddd")
+stat = &"attack"
+flat = 9.0
+
+[sub_resource type="Resource" id="Resource_v7gfl"]
+script = ExtResource("3_86ddd")
+stat = &"move_speed"
+percent = -0.02
+
+[resource]
+script = ExtResource("4_7fvcr")
+weapon_type = &"axe"
+modifiers = Array[ExtResource("3_86ddd")]([SubResource("Resource_oykxk"), SubResource("Resource_v7gfl")])
+affix_pool = ExtResource("1_0katm")
+tier = 2
+id = &"copperhorn_axe"
+display_name = "Copperhorn Axe"
+icon = SubResource("AtlasTexture_lea24")
+rarity = 2
+value = 120
+description = "Rings like a goat bell when it lands."

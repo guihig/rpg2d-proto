@@ -5,7 +5,6 @@ extends CanvasLayer
 ## rest spots, herbs you can pick and enemies near you, in a brass ring with
 ## the time of day on a sign below. The Overworld and OpenDungeon add it.
 
-const MAP_PATH: String = "res://assets/sprites/world_map.png"
 const GROUP: StringName = &"minimap"
 ## Screen px per map cell.
 const MAP_SCALE: float = 2.0
@@ -21,7 +20,7 @@ const HERB_COLOR: Color = Color("b8e07a")
 ## The world's top-left cell (where the picture starts).
 var map_origin: Vector2i = Vector2i.ZERO
 ## The map picture (1 px per cell).
-var map_path: String = MAP_PATH
+var map_path: String = Lands.picture(Lands.HOME)
 var _texture: Texture2D
 var _canvas: Control
 var _time: float = 0.0

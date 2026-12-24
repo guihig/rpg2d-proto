@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_pbp2g"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_xw6vi"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_qq38m"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_8elcl"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ie1mk"]
+atlas = ExtResource("2_xw6vi")
+region = Rect2(240, 1472, 16, 16)
+
+[sub_resource type="Resource" id="Resource_syvea"]
+script = ExtResource("3_qq38m")
+stat = &"defense"
+flat = 5.0
+
+[sub_resource type="Resource" id="Resource_svoo1"]
+script = ExtResource("3_qq38m")
+stat = &"max_hp"
+flat = 5.0
+
+[resource]
+script = ExtResource("4_8elcl")
+slot = 3
+modifiers = Array[ExtResource("3_qq38m")]([SubResource("Resource_syvea"), SubResource("Resource_svoo1")])
+affix_pool = ExtResource("1_pbp2g")
+look = &"caravaneer_helm"
+tier = 2
+id = &"caravaneer_helm"
+display_name = "Caravaneer Helm"
+icon = SubResource("AtlasTexture_ie1mk")
+rarity = 2
+value = 120
+description = "The lamp on the brow is for the road home."

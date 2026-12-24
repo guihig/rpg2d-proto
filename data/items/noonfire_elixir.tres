@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="1_6o6d8"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_yfd85"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7tke8"]
+atlas = ExtResource("1_6o6d8")
+region = Rect2(16, 1568, 16, 16)
+
+[resource]
+script = ExtResource("2_yfd85")
+id = &"noonfire_elixir"
+display_name = "Noonfire Elixir"
+icon = SubResource("AtlasTexture_7tke8")
+rarity = 3
+stack_size = 10
+value = 160
+description = "Restores 190 HP."
+heal_amount = 190

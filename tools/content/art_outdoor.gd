@@ -2,6 +2,7 @@ extends RefCounted
 ## Open water for tools/build_art.gd (the open world, docs/OPEN_WORLD.md),
 ## blended "dual grid" terrain (see art_terrain.gd), one variant each:
 ##   row 24: water, row 37: bog water (Mirefen), row 39: lava (Ashen Ridge).
+## Row 94: the boards of a pier (2), the posts under it, packed desert earth (2).
 ## A wet earth bank, a dark lip below the north shore, a light line along the
 ## others. Trees, rocks and plants are in art_scenery.gd; small props (fences,
 ## crops, signs) and the meadow enemies are pixel maps in
@@ -11,6 +12,7 @@ const TILE: int = 16
 const WATER_ROW: int = 24
 const BOG_ROW: int = 37
 const LAVA_ROW: int = 39
+const BOARDS_ROW: int = 94
 ## Bank shadow, shallow rim, open water, ripple (scenery.gpl).
 const WATER_KEYS: Array[String] = ["water0", "water3", "water2", "water4"]
 const BOG_KEYS: Array[String] = ["mud0", "mud3", "mud2", "mud4"]
@@ -30,6 +32,10 @@ func paint() -> void:
 		_water(mask, WATER_ROW, WATER_KEYS)
 		_water(mask, BOG_ROW, BOG_KEYS)
 		_water(mask, LAVA_ROW, LAVA_KEYS)
+	for variant: int in 2:
+		_boards(variant)
+		_packed_earth(variant)
+	_posts()
 
 
 # --- Water ------------------------------------------------------------------------
@@ -70,4 +76,55 @@ func _water(mask: int, row: int, keys: Array[String]) -> void:
 				for ripple: Vector3i in RIPPLES:
 					if y == ripple.y and x >= ripple.x and x < ripple.x + ripple.z:
 						key = keys[3]
+			_b.call(&"put", slot, x, y, key)
+
+
+# --- Piers and roads -----------------------------------------------------------------
+
+
+## Two boards running across the pier, a nail at each end.
+func _boards(variant: int) -> void:
+	var slot: Vector2i = Vector2i(variant, BOARDS_ROW)
+	for y: int in TILE:
+		for x: int in TILE:
+			var row: int = y % 8
+			var key: String = "l"
+			if row == 7:
+				key = "n"
+			elif row == 0:
+				key = "j"
+			elif row == 6 or _b.call(&"hash01", x / 4, y + variant * 40, 71) < 0.16:
+				key = "m"
+			if row == 3 and x == (3 if variant == 0 else 12):
+				key = "n"
+			# The joint where one board ends.
+			if x == [5, 11][variant] and y / 8 == variant and row != 7:
+				key = "n"
+			_b.call(&"put", slot, x, y, key)
+
+
+## The pier's south edge over the water: a beam, two posts and its shade.
+func _posts() -> void:
+	var slot: Vector2i = Vector2i(2, BOARDS_ROW)
+	for y: int in TILE:
+		for x: int in TILE:
+			var post: bool = x in [2, 3, 4, 11, 12, 13] and y < 11
+			if y < 3:
+				_b.call(&"put", slot, x, y, "m" if y < 2 else "n")
+			elif post:
+				_b.call(&"put", slot, x, y, "l" if x in [2, 11] else ("m" if x in [3, 12] else "n"))
+			else:
+				_b.call(&"put_color", slot, x, y, Color(0.08, 0.04, 0.12, 0.32 if y < 8 else 0.0))
+
+
+## Trodden desert ground: paler than the earth of the Hearthlands.
+func _packed_earth(variant: int) -> void:
+	var slot: Vector2i = Vector2i(3 + variant, BOARDS_ROW)
+	for y: int in TILE:
+		for x: int in TILE:
+			var key: String = "9"
+			if _b.call(&"hash01", x / 3, y / 2, 73 + variant) < 0.07:
+				key = "0"
+			if variant == 1 and _b.call(&"hash01", x / 2, y / 2, 74) < 0.05:
+				key = "8"
 			_b.call(&"put", slot, x, y, key)

@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_xt2bp"]
+[ext_resource type="Resource" path="res://data/items/raw_amber.tres" id="2_1cqc0"]
+[ext_resource type="Resource" path="res://data/items/brinebell.tres" id="3_5qrxw"]
+[ext_resource type="Resource" path="res://data/items/wellkeepers_rod.tres" id="4_38ana"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="5_0x2g5"]
+
+[sub_resource type="Resource" id="Resource_rt78t"]
+script = ExtResource("1_xt2bp")
+item = ExtResource("2_1cqc0")
+count = 5
+
+[sub_resource type="Resource" id="Resource_q0ul4"]
+script = ExtResource("1_xt2bp")
+item = ExtResource("3_5qrxw")
+count = 4
+
+[resource]
+script = ExtResource("5_0x2g5")
+id = &"amber_wellkeepers_rod"
+output = ExtResource("4_38ana")
+ingredients = Array[ExtResource("1_xt2bp")]([SubResource("Resource_rt78t"), SubResource("Resource_q0ul4")])
+gold_cost = 150
+skill_level = 7
+xp = 260

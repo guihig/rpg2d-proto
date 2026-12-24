@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_kxm0o"]
+[ext_resource type="Resource" path="res://data/items/raw_amber.tres" id="2_2mej5"]
+[ext_resource type="Resource" path="res://data/items/rustroot.tres" id="3_gcov3"]
+[ext_resource type="Resource" path="res://data/items/spirit_shard.tres" id="4_xeojx"]
+[ext_resource type="Resource" path="res://data/items/mirage_edge.tres" id="5_ukdfe"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_lktci"]
+
+[sub_resource type="Resource" id="Resource_4xult"]
+script = ExtResource("1_kxm0o")
+item = ExtResource("2_2mej5")
+count = 12
+
+[sub_resource type="Resource" id="Resource_1k1qf"]
+script = ExtResource("1_kxm0o")
+item = ExtResource("3_gcov3")
+count = 4
+
+[sub_resource type="Resource" id="Resource_ljgfy"]
+script = ExtResource("1_kxm0o")
+item = ExtResource("4_xeojx")
+count = 3
+
+[resource]
+script = ExtResource("6_lktci")
+id = &"amber_mirage_edge"
+output = ExtResource("5_ukdfe")
+ingredients = Array[ExtResource("1_kxm0o")]([SubResource("Resource_4xult"), SubResource("Resource_1k1qf"), SubResource("Resource_ljgfy")])
+gold_cost = 500
+skill_level = 10
+xp = 600

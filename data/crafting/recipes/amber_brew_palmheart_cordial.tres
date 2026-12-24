@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_amidv"]
+[ext_resource type="Resource" path="res://data/items/palmheart.tres" id="2_puk33"]
+[ext_resource type="Resource" path="res://data/items/brinebell.tres" id="3_pwgbn"]
+[ext_resource type="Resource" path="res://data/items/palmheart_cordial.tres" id="4_cwdq1"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="5_l0ljd"]
+
+[sub_resource type="Resource" id="Resource_km7se"]
+script = ExtResource("1_amidv")
+item = ExtResource("2_puk33")
+count = 2
+
+[sub_resource type="Resource" id="Resource_0hw6s"]
+script = ExtResource("1_amidv")
+item = ExtResource("3_pwgbn")
+
+[resource]
+script = ExtResource("5_l0ljd")
+id = &"amber_brew_palmheart_cordial"
+output = ExtResource("4_cwdq1")
+output_count = 2
+ingredients = Array[ExtResource("1_amidv")]([SubResource("Resource_km7se"), SubResource("Resource_0hw6s")])
+gold_cost = 45
+skill = &"alchemy"
+skill_level = 11
+xp = 160

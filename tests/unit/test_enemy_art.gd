@@ -3,7 +3,7 @@ extends GutTest
 ## EnemyAnimator shows what the enemy does.
 
 const ENEMY_DIR: String = "res://src/entities/enemies/"
-const GLIDERS: Array[StringName] = [&"shade", &"marsh", &"wisp"]
+const GLIDERS: Array[StringName] = [&"shade", &"marsh", &"wisp", &"sandwraith"]
 
 var _sheet: Image
 

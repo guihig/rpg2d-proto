@@ -168,3 +168,31 @@ func test_legendaries_are_never_sold_or_forged() -> void:
 	var forge: RecipeBook = load("res://data/crafting/haven_forge.tres")
 	for recipe: RecipeData in forge.recipes:
 		assert_lt(recipe.output.rarity, LEGENDARY, recipe.id)
+
+
+func test_the_amberlands_have_stronger_gear_of_their_own() -> void:
+	for class_data: ClassData in GameState.all_classes():
+		for slot: EquipmentData.Slot in [EquipmentData.Slot.WEAPON, EquipmentData.Slot.RANGED]:
+			for rarity: int in [1, 2, 3]:
+				var best: Array[float] = [0.0, 0.0, 0.0]
+				for gear: EquipmentData in _gear():
+					if gear.slot != slot or gear.rarity != rarity or not class_data.can_use(gear):
+						continue
+					var power: float = gear.shot_damage
+					for mod: StatModifier in gear.modifiers:
+						if mod.stat == class_data.attack_stat:
+							power += mod.flat
+					best[gear.tier] = maxf(best[gear.tier], power)
+				assert_gt(best[2], best[1], "%s slot %d rarity %d" % [class_data.id, slot, rarity])
+
+
+func test_gear_stays_in_its_land() -> void:
+	var rogue: ClassData = GameState.get_class_data(&"rogue")
+	for table: String in ["gear", "gear_fine", "gear_amber"]:
+		var loot: LootTable = load("res://data/loot_tables/%s.tres" % table)
+		var rng: RandomNumberGenerator = _rng(9)
+		for i: int in 600:
+			var stack: ItemStack = loot.roll(rng)[0]
+			var got: EquipmentData = LootDropComponent.bias_to_class(stack, rogue, rng).item
+			var tier: int = 2 if table == "gear_amber" and got.rarity < LEGENDARY else 1
+			assert_eq(got.tier, tier, "%s from %s" % [got.id, table])

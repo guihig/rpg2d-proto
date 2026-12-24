@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_g3gtm"]
+[ext_resource type="Resource" path="res://data/items/raw_amber.tres" id="2_ljge8"]
+[ext_resource type="Resource" path="res://data/items/iron_ore.tres" id="3_ny0ch"]
+[ext_resource type="Resource" path="res://data/items/tidehook_blade.tres" id="4_l5y6f"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="5_s2aud"]
+
+[sub_resource type="Resource" id="Resource_3rrok"]
+script = ExtResource("1_g3gtm")
+item = ExtResource("2_ljge8")
+count = 5
+
+[sub_resource type="Resource" id="Resource_77gqs"]
+script = ExtResource("1_g3gtm")
+item = ExtResource("3_ny0ch")
+count = 8
+
+[resource]
+script = ExtResource("5_s2aud")
+id = &"amber_tidehook_blade"
+output = ExtResource("4_l5y6f")
+ingredients = Array[ExtResource("1_g3gtm")]([SubResource("Resource_3rrok"), SubResource("Resource_77gqs")])
+gold_cost = 150
+skill_level = 7
+xp = 260

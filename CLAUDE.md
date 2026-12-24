@@ -1,7 +1,7 @@
 # rpg2d (working title)
 
 Single-player top-down **2D action RPG** built with **Godot 4 (GDScript)**: an open world
-(the town Haven inside it), instanced dungeons and a boss. (A side-view platformer mode existed and was removed on
+(two lands so far, joined by ships; the town Haven in the first), instanced dungeons and bosses. (A side-view platformer mode existed and was removed on
 2026-12-21; it is in git history.)
 
 Original game. The feel is inspired by Shining Soul II (GBA), Realm of the Mad God, World of
@@ -35,7 +35,7 @@ Read these before working on a feature:
 - Resolution: 480×270 internal viewport, integer-scaled. Stretch mode `canvas_items`, aspect
   `keep`, nearest filtering.
 - Tile grid: **16×16**. All art is original: the atlas `assets/tilesets/world_atlas.png`
-  (16×86 slots) and the hero sheet `assets/sprites/characters.png` (24×24 native pixel
+  (16×100 slots) and the hero sheet `assets/sprites/characters.png` (24×24 native pixel
   frames), generated
   by `tools/build_art.gd` from `assets/_source/palette.gpl` and the pixel maps in
   `assets/_source/art/*.txt` and `assets/_source/heroes/*.txt`. Style rules and the slot map are in
@@ -139,14 +139,14 @@ folder. One-off tools: `nix shell nixpkgs#xvfb-run`, `nix shell --inputs-from . 
   (needs ffmpeg; about a minute for all), then `godot --headless --import`
 - Tileset + test room: `godot --headless -s tools/build_test_room.gd` (also defines the tile
   collision: SOLID, PROPS)
-- Open world (Haven + zones; layout in `tools/content/world_layout.gd`):
-  `godot --headless -s tools/build_world.gd` (writes the map, `overworld.tscn`, `data/zones/`, the
-  map picture; then `godot --headless --import`)
+- Open world (layouts: `tools/content/world_layout.gd` with Haven, `amber_layout.gd`):
+  `godot --headless -s tools/build_world.gd [-- <hearthlands|amberlands>]` (writes the land's map,
+  scene, `data/zones/` and map picture; then `godot --headless --import`)
   · Dungeons:
   `godot --headless -s tools/build_dungeons.gd [-- <burrows|hollow|heart>]`
 - Content: `godot --headless -s tools/build_content.gd` (OVERWRITES `data/`; normally edit the
   .tres instead)
-- Top-down bot: `godot --headless --path . -s tools/autoplay.gd -- <secs> <class> [hub|meadow|wood|mire|ridge] [noecho] [noskills] [nointerrupt] [notalents] [build=<talent key>,..] [lv<N>] [gear=<0-4>] [gather] [night|dusk]`
+- Top-down bot: `godot --headless --path . -s tools/autoplay.gd -- <secs> <class> [hub|meadow|wood|mire|ridge|coast|palms|dunes|mesa] [noecho] [noskills] [nointerrupt] [notalents] [build=<talent key>,..] [lv<N>] [gear=<0-4>] [gather] [night|dusk]`
   (hunts path with A* and get a zone weapon; it prints `xp_min` for balance checks;
   `gather` also picks herb patches and veins and prints `harvests`; `night` starts at
   22:00, `dusk` at 19:00; it casts class skills when they fit and prints `skills=`,
@@ -196,7 +196,17 @@ Milestones 0–2 are done. Milestone 3 (vertical slice) is mostly done:
   glowing wisps (`src/world/lighting/`: `CaveLighting`, `FlickerLight`; anything you must
   read in the dark calls `CaveLighting.unshaded`); bosses drawn at native size.
 
+- **The Amberlands** (levels 9–15): the second land, reached by the ferry east of Haven. Port
+  Amber (shop, stash, forge, cauldron), Saltwind Coast, Palmshade, Gildsand and Redstep Mesa, nine
+  enemies, 12 quests, four herbs, 67 pieces of tier 2 gear. No dungeons there yet.
+
 Key hooks:
+- **Lands:** `Lands.ALL` (id → name, scene, picture); the hero's is `Character.land`. A land is a
+  layout file with the constants of `world_layout.gd`, built by `LandBuilder`. Ferries are
+  `TravelGate`s; waystones and fast travel stay inside a land. The Amberlands' enemies, herbs,
+  shops and quests: `amber_content.gd`; gear: `amber_items.gd`, `GearLooksAmber`; town: `port_painter.gd`.
+- **Gear tiers:** `EquipmentData.tier` (1 Hearthlands, 2 Amberlands). Drops, class swaps and
+  quest rewards (`QuestData.reward_gear_tier`) stay inside one tier. A new land needs a new tier.
 - **Quests:** `data/quests/*.tres` (`QuestData.giver` = the Npc's `display_name`). Progress is
   saved in `Character.quests`; story switches go in `Character.flags`.
 - **Gates:** `TravelGate` can wait for a room (`unlock_room`) or a flag (`required_flag`), and
@@ -277,7 +287,8 @@ Key hooks:
   `Cast` state is added by `Enemy`. Class interrupts: `ClassData.interrupt`, tuned in
   `skill_content.gd` (`_interrupt_defs`), used by `ClassInterrupt` (F, right mouse, left stick
   click); `SkillData.means`: hero, stun, spirit, or a living `Companion`
-  (`src/entities/companions/`). Enemy life: `TOUGHNESS` there (basic hits from a hero of its
+  (`src/entities/companions/`). `EnemyData.steady`: hits don't stop a
+  lunge or shot it has started, a stun does. Enemy life: `TOUGHNESS` there (basic hits from a hero of its
   level; HP written in other builders is only the base for XP). Plates: `src/entities/enemies/nameplate/`.
 - **Talents:** one circular wheel (528 spots) shared by all classes: `TalentWheel`
   (`data/talents/wheel.tres`: spots, links, wedges) and `TalentBook` (`Character.talents`: what
@@ -294,7 +305,7 @@ Key hooks:
   name: `attack_/charged_<class>`, `skill_<id>`, `alert_/die_<voice>`, `hit_<material>`,
   `step_<ground>`, `drop_<rarity>`. Recipes in `tools/content/audio/sfx_content.gd`, scores in
   `assets/_source/music/*.txt`. A new class, skill, enemy (`VOICES` in `enemy_roles.gd`) or
-  place (`Soundscape.PLACES`) needs its sounds; tests fail without them. Volumes: `SoundMix`,
+  place (`Soundscape.PLACES`; `SHARED` lets two regions share a piece) needs its sounds; tests fail without them. Volumes: `SoundMix`,
   set on `SettingsScreen` (Esc), saved in `user://settings.cfg`. Tests read `Audio.heard`.
 - **Data:** `Character` (src/progression/) is pure data and is what gets saved; `Player`
   applies it (`refresh_stats`). Items are found by id through `ItemDB`.
@@ -313,7 +324,7 @@ Key hooks:
 - **Boss art:** solid models (`tools/content/boss_models_*.gd`, `BossCanvas`, `BossPose`) drawn from
   three views into `bosses.png` by build_bosses; layout in `BossSheet`, played by `BossAnimator`
   (also `rear`, `charge`, `release`, `roar`). A new boss needs a model and a row in `BossSheet`.
-- **Gear pool:** 218 pieces, common to legendary (66 of them only from dungeon bosses). Weapons and drop chances per rarity:
+- **Gear pool:** 285 pieces, common to legendary (66 of them only from dungeon bosses, 67 of tier 2). Weapons and drop chances per rarity:
   `tools/content/weapon_content.gd` (`gear` table for early zones, `gear_fine` from level 5).
   Legendaries have a power: `EquipmentData.specials` (the same names talents use; worn gear is
   added into `TalentBook.value`) + `power_text`, and `made_for` a class (drops lean to it,
@@ -324,6 +335,7 @@ Key hooks:
   `legendary_sets.gd`); the build writes `EquipmentData.set_id`. Shown by `ItemTooltip.set_lines`.
 
 Next (from the roadmap):
-- Open world: see `docs/OPEN_WORLD.md` (decided plan and phases).
+- The next lands: see "Lands" in `docs/OPEN_WORLD.md`. First the Amberlands' dungeons (Sunken
+  Cistern, Hourglass Tombs, then the Kiln raid).
 - Audio: tune by ear; art follow-ups.
 - Talent wheel follow-ups: saved builds; the mage in the raid.

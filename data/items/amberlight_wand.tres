@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_x5wx3"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_wt6eg"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_emqbu"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_nxfgc"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6mbjd"]
+atlas = ExtResource("2_wt6eg")
+region = Rect2(32, 1552, 16, 16)
+
+[sub_resource type="Resource" id="Resource_62y1q"]
+script = ExtResource("3_emqbu")
+stat = &"max_mp"
+flat = 12.0
+
+[sub_resource type="Resource" id="Resource_vguk7"]
+script = ExtResource("3_emqbu")
+stat = &"crit_chance"
+flat = 0.04
+
+[resource]
+script = ExtResource("4_nxfgc")
+slot = 9
+weapon_type = &"wand"
+modifiers = Array[ExtResource("3_emqbu")]([SubResource("Resource_62y1q"), SubResource("Resource_vguk7")])
+shot_damage = 7
+shot_look = &"star"
+affix_pool = ExtResource("1_x5wx3")
+tier = 2
+id = &"amberlight_wand"
+display_name = "Amberlight Wand"
+icon = SubResource("AtlasTexture_6mbjd")
+rarity = 3
+value = 300
+description = "Something small has been asleep in it for a very long time."

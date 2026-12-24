@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_q7gfu"]
+[ext_resource type="Resource" path="res://data/items/raw_amber.tres" id="2_gljq1"]
+[ext_resource type="Resource" path="res://data/items/iron_ore.tres" id="3_cnrav"]
+[ext_resource type="Resource" path="res://data/items/crabshell_shield.tres" id="4_y0jtv"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="5_lktkc"]
+
+[sub_resource type="Resource" id="Resource_cjk12"]
+script = ExtResource("1_q7gfu")
+item = ExtResource("2_gljq1")
+count = 5
+
+[sub_resource type="Resource" id="Resource_qqvbj"]
+script = ExtResource("1_q7gfu")
+item = ExtResource("3_cnrav")
+count = 8
+
+[resource]
+script = ExtResource("5_lktkc")
+id = &"amber_crabshell_shield"
+output = ExtResource("4_y0jtv")
+ingredients = Array[ExtResource("1_q7gfu")]([SubResource("Resource_cjk12"), SubResource("Resource_qqvbj")])
+gold_cost = 150
+skill_level = 7
+xp = 260

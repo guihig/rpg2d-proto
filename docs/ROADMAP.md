@@ -164,5 +164,14 @@ Follow-ups noticed during M2 (not blocking):
 - [x] Bows and crossbows on the dungeon bosses' loot lists: one of each per dungeon
 - [ ] Art follow-ups: attack frames, particles
 
-## Milestone 4+
+## Milestone 4: More lands ← also current
+Plan: "Lands" in `docs/OPEN_WORLD.md`.
+- [x] Several lands with ships between them; the Amberlands (9–15): Port Amber, four regions, nine
+  enemies, 12 quests, four herbs, three potions, 67 pieces of gear, music
+- [ ] The Sunken Cistern and the Hourglass Tombs, with their loot and sets
+- [ ] The Kiln (raid) and the Amberlands' legendaries
+- [ ] The Rimelands (15–22)
+- [ ] The Duskmere (22–30) and an ending
+
+## Milestone 5+
 More classes, gathering/crafting skills, more content, balancing, export builds.

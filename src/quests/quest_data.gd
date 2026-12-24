@@ -18,3 +18,5 @@ extends Resource
 @export var reward_items: Array[ItemData] = []
 ## -1 = none; else one random piece of gear of this rarity the class can use.
 @export var reward_gear_rarity: int = -1
+## The land that piece is from (EquipmentData.tier).
+@export var reward_gear_tier: int = 1

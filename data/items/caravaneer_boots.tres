@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_d2u60"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_nq41b"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_5aeck"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_mujth"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lo1ou"]
+atlas = ExtResource("2_nq41b")
+region = Rect2(48, 1488, 16, 16)
+
+[sub_resource type="Resource" id="Resource_cyan0"]
+script = ExtResource("3_5aeck")
+stat = &"defense"
+flat = 4.0
+
+[sub_resource type="Resource" id="Resource_wvr6b"]
+script = ExtResource("3_5aeck")
+stat = &"move_speed"
+percent = 0.03
+
+[resource]
+script = ExtResource("4_mujth")
+slot = 8
+modifiers = Array[ExtResource("3_5aeck")]([SubResource("Resource_cyan0"), SubResource("Resource_wvr6b")])
+affix_pool = ExtResource("1_d2u60")
+look = &"caravaneer_boots"
+tier = 2
+id = &"caravaneer_boots"
+display_name = "Caravaneer Boots"
+icon = SubResource("AtlasTexture_lo1ou")
+rarity = 2
+value = 120
+description = "They know the way."

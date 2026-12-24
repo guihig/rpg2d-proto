@@ -11,6 +11,8 @@ extends CharacterBody2D
 signal acted(action: StringName, seconds: float)
 
 const GROUP: StringName = &"enemies"
+## States a steady enemy (EnemyData.steady) finishes whatever hits it.
+const ATTACKS: Array[StringName] = [&"Attack", &"Shoot"]
 const CastState: GDScript = preload("res://src/entities/enemies/states/cast.gd")
 const ShootState: GDScript = preload("res://src/entities/enemies/states/shoot.gd")
 ## Shortest pause between two attacks.
@@ -194,7 +196,9 @@ func _on_hurt(info: DamageInfo) -> void:
 	info.skill_xp_scale = data.skill_xp_scale
 	EventBus.enemy_damaged.emit(info)
 	# A cast goes on through hits: only an interrupt (or death) stops it.
-	if not health.is_dead() and not caster.is_casting() and stun_left <= 0.0:
+	if health.is_dead() or caster.is_casting() or stun_left > 0.0:
+		return
+	if not (data.steady and state_machine.get_current_name() in ATTACKS):
 		state_machine.transition_to(&"Hurt")
 
 

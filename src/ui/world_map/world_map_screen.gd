@@ -6,7 +6,6 @@ extends BookPage
 ## there (accept): the overworld reloads at that waystone. It also shows the
 ## world clock and whether the raid's spoils are taken today.
 
-const MAP_PATH: String = "res://assets/sprites/world_map.png"
 const MAP_POS: Vector2 = Vector2(5, 1)
 const LIST_X: float = 301.0
 const LIST_WIDTH: float = 102.0
@@ -19,6 +18,8 @@ const RAIDS: Array[Array] = [[&"warden_heart", "Warden's Heart"]]
 
 ## The world's top-left cell (where the picture starts). Set by the builder.
 @export var map_origin: Vector2i = Vector2i.ZERO
+## The land this map shows (Lands). Set by the builder.
+@export var land: StringName = Lands.HOME
 
 var selected: int = 0
 var _texture: Texture2D
@@ -35,7 +36,8 @@ func open_action() -> StringName:
 
 
 func _build(parent: Control) -> void:
-	_texture = load(MAP_PATH) if ResourceLoader.exists(MAP_PATH) else null
+	var picture: String = Lands.picture(land)
+	_texture = load(picture) if ResourceLoader.exists(picture) else null
 	_view = Control.new()
 	_view.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_view.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -100,7 +102,7 @@ func travel(index: int) -> bool:
 	GameState.spawn_point = marker
 	close()
 	Audio.play(&"travel")
-	SceneRouter.change_scene(GameState.WORLD_SCENE)
+	SceneRouter.change_scene(Lands.scene(land))
 	return true
 
 
