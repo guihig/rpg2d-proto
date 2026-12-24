@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_reu7e"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_hlbo5"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_2g2tu"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_q4h5a"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7icig"]
+atlas = ExtResource("2_hlbo5")
+region = Rect2(0, 1744, 16, 16)
+
+[sub_resource type="Resource" id="Resource_1i1vf"]
+script = ExtResource("3_2g2tu")
+stat = &"defense"
+flat = 8.0
+
+[sub_resource type="Resource" id="Resource_bsjw3"]
+script = ExtResource("3_2g2tu")
+stat = &"max_hp"
+flat = 9.0
+
+[resource]
+script = ExtResource("4_q4h5a")
+slot = 3
+modifiers = Array[ExtResource("3_2g2tu")]([SubResource("Resource_1i1vf"), SubResource("Resource_bsjw3")])
+affix_pool = ExtResource("1_reu7e")
+look = &"sluicewarden_helm"
+set_id = &"sluicewarden"
+tier = 2
+dropped_by = "the Cupbearer"
+id = &"sluicewarden_helm"
+display_name = "Sluicewarden Helm"
+icon = SubResource("AtlasTexture_7icig")
+rarity = 3
+value = 300
+description = "Turn the crest left and your ears pop."

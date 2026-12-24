@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_qa8k3"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_cju2n"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="3_y0i74"]
+
+[sub_resource type="Resource" id="Resource_lbvoi"]
+script = ExtResource("1_qa8k3")
+target = &"cupbearer"
+label = "The Cupbearer silenced"
+
+[resource]
+script = ExtResource("3_y0i74")
+id = &"cistern_3_cup"
+title = "The Last Pour"
+giver = "Wellwarden Ishka"
+objectives = Array[ExtResource("1_qa8k3")]([SubResource("Resource_lbvoi")])
+requires = Array[StringName]([&"cistern_2_sluices"])
+offer_lines = PackedStringArray("There\'s a statue behind the water gate. It filled the king\'s cup.", "The king has been dead three hundred years and it has not stopped pouring.", "I\'d ask it nicely, but my aunt tried that.")
+reminder_lines = PackedStringArray("Past the King\'s Stair, behind the gate. Stay out of the puddles.")
+complete_lines = PackedStringArray("Dry stone. I had never seen the floor. There are fish painted on it.", "We\'ll have to change the name of the village. Wetfoot was never funny either.")
+reward_gold = 260
+reward_xp = 1300
+reward_gear_rarity = 3
+reward_gear_tier = 2

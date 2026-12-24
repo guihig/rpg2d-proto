@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_aakxe"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_hoyd2"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_ropl0"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_qjp71"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vlk3f"]
+atlas = ExtResource("2_hoyd2")
+region = Rect2(80, 1760, 16, 16)
+
+[sub_resource type="Resource" id="Resource_ufem6"]
+script = ExtResource("3_ropl0")
+stat = &"magic"
+flat = 3.0
+
+[sub_resource type="Resource" id="Resource_obaij"]
+script = ExtResource("3_ropl0")
+stat = &"defense"
+flat = 4.0
+
+[sub_resource type="Resource" id="Resource_g38ci"]
+script = ExtResource("3_ropl0")
+stat = &"max_hp"
+flat = 6.0
+
+[resource]
+script = ExtResource("4_qjp71")
+slot = 7
+modifiers = Array[ExtResource("3_ropl0")]([SubResource("Resource_ufem6"), SubResource("Resource_obaij"), SubResource("Resource_g38ci")])
+affix_pool = ExtResource("1_aakxe")
+look = &"hourkeeper_leggings"
+set_id = &"hourkeeper"
+tier = 2
+dropped_by = "the Wrapped Captain"
+id = &"hourkeeper_leggings"
+display_name = "Hourkeeper Leggings"
+icon = SubResource("AtlasTexture_vlk3f")
+rarity = 3
+value = 300
+description = "Cut for someone who sat a great deal."

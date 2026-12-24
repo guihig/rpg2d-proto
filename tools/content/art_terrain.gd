@@ -17,6 +17,8 @@ extends RefCounted
 ##           below it from the scenery sheet; one variant each)
 ##   rows 86 / 91: sand (the Amberlands' ground), row 87: red earth, row 88: oasis
 ##           grass, rows 89 and 90: sandy and red plateaus
+##   rows 100-101 / 105-106: rock and cobbles of the Sunken Cistern, 102-103 /
+##           107-108: of the Hourglass Tombs, row 104: their plain tiles (THEMES)
 ## Each terrain has two variants (VARIANT_OFFSET rows apart) with different
 ## noise. The noise fades out near tile borders, so any variant meets any other
 ## without a seam and the painter can mix them freely.
@@ -47,6 +49,16 @@ const OASIS: Array[String] = ["oasis0", "oasis1", "oasis2", "oasis3", "oasis4"]
 ## Grounds without blades: the wind draws ripples in them.
 const BARE: Array[Array] = [SAND, RED]
 const CLIFF: int = 8
+## Dungeons with stone of their own: the cave's rock, cobbles and floor in the ramp
+## <name>0..9 of scenery.gpl. Name -> [rock row (cobbles below it), column of its
+## plain tiles in THEME_ROW], the tiles being THEME_TILES in that order.
+const THEMES: Dictionary[String, Array] = {"cistern": [100, 0], "tomb": [102, 8]}
+const THEME_ROW: int = 104
+const THEME_TILES: Array[Vector2i] = [
+	Vector2i(0, 0), Vector2i(0, 1), Vector2i(0, 2), Vector2i(0, 4), Vector2i(1, 4)
+]
+## The keys the cave's tiles use, in the order of a theme's ramp.
+const THEME_KEYS: String = "K123457890"
 
 var _b: Object
 var _salt: int = 0
@@ -75,6 +87,31 @@ func paint() -> void:
 		_plateau(Vector2i(mask, RED_PLATEAU_ROW), mask, RED)
 		_grass(mask, RED_ROW, RED)
 		_grass(mask, OASIS_ROW, OASIS)
+	for theme: String in THEMES:
+		_paint_theme(theme)
+
+
+## The cave's tiles once more, in the colors of `theme`.
+func _paint_theme(theme: String) -> void:
+	var swap: Dictionary[int, Color] = {}
+	for i: int in THEME_KEYS.length():
+		var from: Color = _b.call(&"color", THEME_KEYS[i])
+		swap[from.to_rgba32()] = _b.call(&"color", "%s%d" % [theme, i])
+	var rows: int = THEMES[theme][0]
+	for variant: int in VARIANTS:
+		var shift: int = variant * VARIANT_OFFSET
+		for mask: int in 16:
+			_copy(Vector2i(mask, ROCK_ROW + shift), Vector2i(mask, rows + shift), swap)
+			_copy(Vector2i(mask, COBBLE_ROW + shift), Vector2i(mask, rows + 1 + shift), swap)
+	for i: int in THEME_TILES.size():
+		_copy(THEME_TILES[i], Vector2i(THEMES[theme][1] + i, THEME_ROW), swap)
+
+
+func _copy(from: Vector2i, to: Vector2i, swap: Dictionary[int, Color]) -> void:
+	for y: int in TILE:
+		for x: int in TILE:
+			var pixel: Color = _b.call(&"pixel", from, x, y)
+			_b.call(&"put_color", to, x, y, swap.get(pixel.to_rgba32(), pixel))
 
 
 ## Terrain amount (0..1, edge at 0.5) at pixel (x, y) of the tile for `mask`.

@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_p4jq7"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_kcl8t"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_y4mkh"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_35hgt"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6rj77"]
+atlas = ExtResource("2_kcl8t")
+region = Rect2(96, 1744, 16, 16)
+
+[sub_resource type="Resource" id="Resource_pylwh"]
+script = ExtResource("3_y4mkh")
+stat = &"magic"
+flat = 6.0
+
+[sub_resource type="Resource" id="Resource_k2hyb"]
+script = ExtResource("3_y4mkh")
+stat = &"defense"
+flat = 5.0
+
+[sub_resource type="Resource" id="Resource_5nobr"]
+script = ExtResource("3_y4mkh")
+stat = &"max_hp"
+flat = 12.0
+
+[resource]
+script = ExtResource("4_35hgt")
+slot = 5
+modifiers = Array[ExtResource("3_y4mkh")]([SubResource("Resource_pylwh"), SubResource("Resource_k2hyb"), SubResource("Resource_5nobr")])
+affix_pool = ExtResource("1_p4jq7")
+look = &"lotusborne_robe"
+set_id = &"lotusborne"
+tier = 2
+dropped_by = "the Cupbearer"
+id = &"lotusborne_robe"
+display_name = "Lotusborne Robe"
+icon = SubResource("AtlasTexture_6rj77")
+rarity = 3
+value = 300
+description = "Always a little damp. Never cold."

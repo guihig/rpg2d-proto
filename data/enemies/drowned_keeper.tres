@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Resource" path="res://data/loot_tables/drowned_keeper.tres" id="1_edtnx"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_s1bdx"]
+[ext_resource type="Script" path="res://src/entities/enemies/enemy_data.gd" id="3_b5jf0"]
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="4_328gf"]
+[ext_resource type="Resource" path="res://data/spells/still_water.tres" id="5_328gf"]
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="5_lsqr8"]
+[ext_resource type="Resource" path="res://data/spells/rising_ring.tres" id="6_lsqr8"]
+[ext_resource type="Resource" path="res://data/spells/cold_bolt.tres" id="7_rjox6"]
+
+[sub_resource type="Resource" id="Resource_rjox6"]
+script = ExtResource("5_lsqr8")
+max_hp = 300
+attack = 5
+defense = 4
+move_speed = 36.0
+crit_chance = 0.0
+
+[resource]
+script = ExtResource("3_b5jf0")
+id = &"drowned_keeper"
+display_name = "Drowned Keeper"
+roles = 4
+voice = &"folk"
+stats = SubResource("Resource_rjox6")
+xp = 41
+skill_xp_scale = 0.15
+level = 11
+loot_table = ExtResource("1_edtnx")
+gold_min = 9
+gold_max = 18
+gold_chance = 0.55
+aggro_range = 150.0
+leash_range = 240.0
+attack_range = 140.0
+attack_cooldown = 1.4
+preferred_distance = 98.0
+spells = Array[ExtResource("4_328gf")]([ExtResource("5_328gf"), ExtResource("6_lsqr8"), ExtResource("7_rjox6")])

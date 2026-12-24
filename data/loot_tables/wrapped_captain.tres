@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="LootTable" format=3]
+
+[ext_resource type="Script" path="res://src/items/loot_entry.gd" id="1_gtn0b"]
+[ext_resource type="Resource" path="res://data/items/tombguard_greaves.tres" id="2_vsa3t"]
+[ext_resource type="Resource" path="res://data/items/scarabhide_leggings.tres" id="3_yx6k8"]
+[ext_resource type="Resource" path="res://data/items/hourkeeper_leggings.tres" id="4_edcwg"]
+[ext_resource type="Resource" path="res://data/items/captains_sickle.tres" id="5_lplj4"]
+[ext_resource type="Resource" path="res://data/items/burial_spear.tres" id="6_hxtmt"]
+[ext_resource type="Resource" path="res://data/items/tomb_sealer.tres" id="7_q8gk4"]
+[ext_resource type="Script" path="res://src/items/loot_table.gd" id="8_ll1nx"]
+
+[sub_resource type="Resource" id="Resource_d0bqs"]
+script = ExtResource("1_gtn0b")
+item = ExtResource("2_vsa3t")
+
+[sub_resource type="Resource" id="Resource_wwwec"]
+script = ExtResource("1_gtn0b")
+item = ExtResource("3_yx6k8")
+
+[sub_resource type="Resource" id="Resource_tun1r"]
+script = ExtResource("1_gtn0b")
+item = ExtResource("4_edcwg")
+
+[sub_resource type="Resource" id="Resource_hyvw8"]
+script = ExtResource("1_gtn0b")
+item = ExtResource("5_lplj4")
+
+[sub_resource type="Resource" id="Resource_amtev"]
+script = ExtResource("1_gtn0b")
+item = ExtResource("6_hxtmt")
+
+[sub_resource type="Resource" id="Resource_2puur"]
+script = ExtResource("1_gtn0b")
+item = ExtResource("7_q8gk4")
+
+[resource]
+script = ExtResource("8_ll1nx")
+personal = true
+entries = Array[ExtResource("1_gtn0b")]([SubResource("Resource_d0bqs"), SubResource("Resource_wwwec"), SubResource("Resource_tun1r"), SubResource("Resource_hyvw8"), SubResource("Resource_amtev"), SubResource("Resource_2puur")])

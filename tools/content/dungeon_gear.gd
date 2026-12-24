@@ -1,16 +1,18 @@
 extends RefCounted
-## The gear of every open dungeon for the content builders: hollow_items.gd,
-## burrows_items.gd and heart_items.gd in one place. Each of their bosses drops
-## exactly one thing of its list per run (LootTable.personal), and nothing else in
-## the game gives an item listed in ARMOR, WEAPONS or RANGED (EquipmentData.dropped_by).
+## The gear of every open dungeon for the content builders, one <id>_items.gd each,
+## in one place. Each of their bosses drops exactly one thing of its list per run
+## (LootTable.personal), and nothing else in the game gives an item listed
+## in ARMOR, WEAPONS or RANGED (EquipmentData.dropped_by).
 
 const HollowItems = preload("res://tools/content/hollow_items.gd")
 const BurrowsItems = preload("res://tools/content/burrows_items.gd")
 const HeartItems = preload("res://tools/content/heart_items.gd")
+const CisternItems = preload("res://tools/content/cistern_items.gd")
+const TombsItems = preload("res://tools/content/tombs_items.gd")
 
 
 static func sources() -> Array[GDScript]:
-	return [BurrowsItems, HollowItems, HeartItems]
+	return [BurrowsItems, HollowItems, HeartItems, CisternItems, TombsItems]
 
 
 ## The definition of armor `id`, in ArmorLoot.DEFS format plus its boss ([] if none).
@@ -19,6 +21,23 @@ static func armor(id: StringName) -> Array:
 		if (source.ARMOR as Dictionary).has(id):
 			return source.ARMOR[id]
 	return []
+
+
+## The gear tier (EquipmentData.tier) of armor `id`.
+static func armor_tier(id: StringName) -> int:
+	for source: GDScript in sources():
+		if (source.ARMOR as Dictionary).has(id):
+			return tier_of(source)
+	return 1
+
+
+static func tier_of(source: GDScript) -> int:
+	return source.get_script_constant_map().get("TIER", 1)
+
+
+## The legendaries a dungeon's bosses have for themselves ({} if none).
+static func _legends(source: GDScript) -> Dictionary:
+	return source.get_script_constant_map().get("LEGENDS", {})
 
 
 static func boss_name(boss: StringName) -> String:
@@ -40,6 +59,11 @@ static func drops_of(boss: StringName) -> Array[Array]:
 	var out: Array[Array] = []
 	var extras: Array = HeartItems.EXTRAS.get(boss, [])
 	for source: GDScript in sources():
+		var legends: Dictionary = _legends(source)
+		for id: StringName in legends:
+			if legends[id][5] == boss:
+				extras = extras + [[id, 1]]
+	for source: GDScript in sources():
 		for defs: Dictionary in [source.ARMOR, source.WEAPONS, source.RANGED]:
 			for id: StringName in defs:
 				if defs[id][5] == boss:
@@ -53,8 +77,12 @@ static func build_weapons(
 	builder: Object, affixes: AffixPool, items: Dictionary[StringName, ItemData]
 ) -> void:
 	for source: GDScript in sources():
-		_build_list(builder, affixes, items, source.WEAPONS, source.WEAPON_ICONS)
-		_build_list(builder, affixes, items, source.RANGED, source.RANGED_ICONS)
+		var tier: int = tier_of(source)
+		_build_list(builder, affixes, items, source.WEAPONS, source.WEAPON_ICONS, tier)
+		_build_list(builder, affixes, items, source.RANGED, source.RANGED_ICONS, tier)
+		var legends: Dictionary = _legends(source)
+		if not legends.is_empty():
+			_build_list(builder, affixes, items, legends, source.LEGEND_ICONS, tier)
 
 
 static func _build_list(
@@ -62,7 +90,8 @@ static func _build_list(
 	affixes: AffixPool,
 	items: Dictionary[StringName, ItemData],
 	defs: Dictionary,
-	first_icon: Vector2i
+	first_icon: Vector2i,
+	tier: int
 ) -> void:
 	var icon: Vector2i = first_icon
 	for id: StringName in defs:
@@ -78,7 +107,10 @@ static func _build_list(
 			"affixes": affixes,
 			"text": def[4],
 			"dropped_by": boss_name(def[5]),
+			"tier": tier,
 		}
+		if def.size() > 6:
+			values["power"] = def.slice(6)
 		items[id] = builder.call(
 			&"_save", builder.call(&"_item", values), "res://data/items/%s.tres" % id
 		)

@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="LootTable" format=3]
+
+[ext_resource type="Script" path="res://src/items/loot_entry.gd" id="1_fn7b7"]
+[ext_resource type="Resource" path="res://data/items/sluicewarden_boots.tres" id="2_jbaot"]
+[ext_resource type="Resource" path="res://data/items/lotusborne_mantle.tres" id="3_b5o41"]
+[ext_resource type="Resource" path="res://data/items/shellsplitter.tres" id="4_tha5p"]
+[ext_resource type="Resource" path="res://data/items/snapjaw.tres" id="5_uct7c"]
+[ext_resource type="Resource" path="res://data/items/sluice_pike.tres" id="6_ky1hp"]
+[ext_resource type="Script" path="res://src/items/loot_table.gd" id="7_xxpvy"]
+
+[sub_resource type="Resource" id="Resource_a7a27"]
+script = ExtResource("1_fn7b7")
+item = ExtResource("2_jbaot")
+
+[sub_resource type="Resource" id="Resource_46xxa"]
+script = ExtResource("1_fn7b7")
+item = ExtResource("3_b5o41")
+
+[sub_resource type="Resource" id="Resource_xiocu"]
+script = ExtResource("1_fn7b7")
+item = ExtResource("4_tha5p")
+
+[sub_resource type="Resource" id="Resource_it0ff"]
+script = ExtResource("1_fn7b7")
+item = ExtResource("5_uct7c")
+
+[sub_resource type="Resource" id="Resource_exdqj"]
+script = ExtResource("1_fn7b7")
+item = ExtResource("6_ky1hp")
+
+[resource]
+script = ExtResource("7_xxpvy")
+personal = true
+entries = Array[ExtResource("1_fn7b7")]([SubResource("Resource_a7a27"), SubResource("Resource_46xxa"), SubResource("Resource_xiocu"), SubResource("Resource_it0ff"), SubResource("Resource_exdqj")])

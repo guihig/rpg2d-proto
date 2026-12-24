@@ -70,7 +70,7 @@ Names, themes and order are Claude's picks, not the user's.
 | Land | Levels | Regions | Dungeons | State |
 |---|---|---|---|---|
 | Hearthlands | 1–9 | Hearthmeadow, Whisperwood, Mirefen, Ashen Ridge | Burrows, Hollow, Heart (raid) | built |
-| Amberlands | 9–15 | Saltwind Coast 9–11, Palmshade 10–12, Gildsand 11–13, Redstep Mesa 13–15 | Sunken Cistern, Hourglass Tombs, Kiln (raid) | land built, dungeons next |
+| Amberlands | 9–15 | Saltwind Coast 9–11, Palmshade 10–12, Gildsand 11–13, Redstep Mesa 13–15 | Sunken Cistern, Hourglass Tombs, Kiln (raid) | built except the raid |
 | Rimelands | 15–22 | frozen north | planned | – |
 | Duskmere | 22–30 | endless night | planned | – |
 
@@ -82,7 +82,8 @@ Names, themes and order are Claude's picks, not the user's.
 - **Waystones** only reach inside one land. A saved position from another land is ignored.
 - **Pools:** `TIDY_POOLS` rounds a layout's pools and drops puddles (off for the Hearthlands, so the
   marsh stays as it was); `"pool_grain"` in a zone style sets their size.
-- **Dungeon mouths** in the Amberlands are landmarks for now; quests lead to them.
+- **Dungeon mouths** in the Amberlands: the Cistern Steps (Palmshade) and the Hourglass Tombs
+  (Gildsand). The Kiln is still only a landmark.
 - Tests: `tests/integration/test_amberlands.gd`, and `land_checks.gd` runs the seamless-world
   checks on every land.
 

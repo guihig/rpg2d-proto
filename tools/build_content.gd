@@ -19,6 +19,8 @@ const DungeonGear = preload("res://tools/content/dungeon_gear.gd")
 const BurrowsContent = preload("res://tools/content/burrows_content.gd")
 const HollowContent = preload("res://tools/content/hollow_content.gd")
 const HeartContent = preload("res://tools/content/heart_content.gd")
+const CisternContent = preload("res://tools/content/cistern_content.gd")
+const TombsContent = preload("res://tools/content/tombs_content.gd")
 const AmberItems = preload("res://tools/content/amber_items.gd")
 const AmberContent = preload("res://tools/content/amber_content.gd")
 const EnemyRoles = preload("res://tools/content/enemy_roles.gd")
@@ -73,7 +75,11 @@ func _init() -> void:
 	world.apply_levels()
 	amber.build_enemies(_items)
 	var dungeons: Array[Object] = [
-		BurrowsContent.new(self), HollowContent.new(self), HeartContent.new(self)
+		BurrowsContent.new(self),
+		HollowContent.new(self),
+		HeartContent.new(self),
+		CisternContent.new(self),
+		TombsContent.new(self),
 	]
 	_build_shops()
 	amber.build_shop(_items)

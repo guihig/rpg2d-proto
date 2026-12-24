@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_fwbgd"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_a5guw"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_7lg82"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_mq88m"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s6i6h"]
+atlas = ExtResource("2_a5guw")
+region = Rect2(224, 1744, 16, 16)
+
+[sub_resource type="Resource" id="Resource_3m1sr"]
+script = ExtResource("3_7lg82")
+stat = &"defense"
+flat = 5.0
+
+[sub_resource type="Resource" id="Resource_f3xa3"]
+script = ExtResource("3_7lg82")
+stat = &"crit_chance"
+flat = 0.05
+
+[resource]
+script = ExtResource("4_mq88m")
+slot = 4
+modifiers = Array[ExtResource("3_7lg82")]([SubResource("Resource_3m1sr"), SubResource("Resource_f3xa3")])
+affix_pool = ExtResource("1_fwbgd")
+look = &"scarabhide_spaulders"
+set_id = &"scarabhide"
+tier = 2
+dropped_by = "the King of Hours"
+id = &"scarabhide_spaulders"
+display_name = "Scarabhide Spaulders"
+icon = SubResource("AtlasTexture_s6i6h")
+rarity = 3
+value = 300
+description = "Two wing cases that never opened."

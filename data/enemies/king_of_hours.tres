@@ -1,0 +1,69 @@
+[gd_resource type="Resource" script_class="BossData" format=3]
+
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="1_xdiua"]
+[ext_resource type="Resource" path="res://data/patterns/king_minutes.tres" id="2_etnnr"]
+[ext_resource type="Resource" path="res://data/spells/king_of_hours_ring.tres" id="2_mtcxm"]
+[ext_resource type="Resource" path="res://data/spells/king_of_hours_spiral.tres" id="3_ln52b"]
+[ext_resource type="Resource" path="res://data/loot_tables/king_of_hours.tres" id="3_ycx2e"]
+[ext_resource type="Resource" path="res://data/spells/king_of_hours_hazard.tres" id="4_hkdaj"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="4_y3qul"]
+[ext_resource type="Resource" path="res://data/patterns/king_dial.tres" id="5_mtcxm"]
+[ext_resource type="Resource" path="res://data/spells/king_of_hours_slam.tres" id="5_r6hfu"]
+[ext_resource type="Script" path="res://src/entities/enemies/boss/boss_data.gd" id="6_ln52b"]
+[ext_resource type="Resource" path="res://data/patterns/king_hands.tres" id="7_hkdaj"]
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="8_r6hfu"]
+
+[sub_resource type="Resource" id="Resource_w7m6w"]
+script = ExtResource("8_r6hfu")
+max_hp = 15000
+attack = 6
+defense = 7
+move_speed = 32.0
+crit_chance = 0.0
+
+[resource]
+script = ExtResource("6_ln52b")
+title = "The King of Hours"
+phase_thresholds = PackedFloat32Array(0.7, 0.4, 0.15)
+phase_attacks = Array[PackedStringArray]([PackedStringArray("fan", "ring", "slam", "fan"), PackedStringArray("summon", "hazard", "spiral", "slam", "fan", "ring"), PackedStringArray("blink", "hazard", "spiral", "charge", "ring", "slam"), PackedStringArray("blink", "spiral", "hazard", "blink", "ring", "slam", "charge")])
+phase_cooldowns = PackedFloat32Array(1.45, 1.25, 1.05, 0.8)
+phase_speed_bonus = PackedFloat32Array(0, 0, 0.3, 0.7)
+casts = Dictionary[StringName, ExtResource("1_xdiua")]({
+&"hazard": ExtResource("4_hkdaj"),
+&"ring": ExtResource("2_mtcxm"),
+&"slam": ExtResource("5_r6hfu"),
+&"spiral": ExtResource("3_ln52b")
+})
+fan_pattern = ExtResource("2_etnnr")
+ring_pattern = ExtResource("5_mtcxm")
+spiral_pattern = ExtResource("7_hkdaj")
+slam_radius = 50.0
+slam_damage = 18
+slam_windup = 0.85
+charge_speed = 240.0
+charge_damage = 15
+summon_scene = "res://src/entities/enemies/tomb_guard.tscn"
+summon_count = 1
+max_adds = 2
+hazard_count = 6
+hazard_radius = 22.0
+hazard_lasts = 1.8
+hazard_slow = 0.35
+hazard_damage = 9
+hazard_spread = 80.0
+hazard_tint = Color(1, 0.8, 0.35, 1)
+hazard_region = Rect2(96, 1888, 32, 32)
+blink_distance = 85.0
+id = &"king_of_hours"
+display_name = "The King of Hours"
+roles = 5
+voice = &"spirit"
+stats = SubResource("Resource_w7m6w")
+xp = 1050
+skill_xp_scale = 0.25
+level = 14
+loot_table = ExtResource("3_ycx2e")
+gold_min = 180
+gold_max = 300
+aggro_range = 400.0
+leash_range = 9999.0

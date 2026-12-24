@@ -1,0 +1,650 @@
+# The Amberlands' dungeons. The Sunken Cistern: gulper (kind "blob"), spoutling, drowned
+# keeper. The Hourglass Tombs: tomb guard, scarab (kind "crab"), dust archer, hour priest.
+# Read by tools/content/art_enemies.gd. Format and canvas as in beasts.txt.
+
+# --- Gulper: a frog that is mostly mouth ---
+
+@ body.gulper front 3 9
+...GGG....GGG...
+..GzzzG..GzzzG..
+..GzkzhhhhzkzG..
+..hhzhhhhhhzhG..
+.hhhhhhhhhhhhGG.
+.hHhhhhhhhhhhGG.
+RrrrrrrrrrrrrrRR
+.RqqqqqqqqqqqqR.
+.aAAAAAAAAAAAai.
+.aAAAAAAAAAAaai.
+hhaAAAAAAAAaaihG
+hhGaaaaaaaaiiGhG
+.GG.GGG..GGG.GG.
+
+@ body.gulper side 3 9
+.........GGG....
+........GzzzG...
+...hhhhhhzkzhh..
+..hhHhhhhhzhhhh.
+.hhHhhhhhhhhhhhh
+.hhhhhGhhhhhhhhh
+hhhGhhhhhrrrrrrr
+hhhhhhhhhhRqqqqR
+GhhhGGhhhhaAAAA.
+GhhGhhhGhhaAAAa.
+GGhhhhhhGhhaaai.
+.GGhhhhGGhhGGG..
+..GGGGGG..GGGG..
+
+@ body.gulper back 3 9
+...GGG....GGG...
+..GhhhG..GhhhG..
+..GhhhhhhhhhhG..
+..hhhhGhhGhhhG..
+.hhHhhhhhhhhhGG.
+.hHhhGhhhhGhhGG.
+hhhhhhhhhhhhhhGG
+hhhhhGhhhhGhhhGG
+hhGhhhhhhhhhhGGG
+hhhGhhhhhhhhGhGG
+hhhhGhhhhhhGhhhG
+GhhhGGGGGGGhhhGG
+.GG.GGG..GGG.GG.
+
+# --- Spoutling: a cracked jug that walked off with the water in it ---
+
+@ head.spoutling front 5 2
+....cuwuc.....
+...cBccccB....
+...YYzzzYYy...
+....DsssDd....
+...DDssssDd...
+..DSsssssssd..
+.DSsssssssddd.
+.DsKKsssKKddd.
+.DsKuKsKuKddf.
+.BcBcBcBcBcBb.
+.dDsssssssddf.
+.ddDsKKKsdddf.
+..ddddddddff..
+...dddddfff...
+
+@ head.spoutling side 5 2
+....cuwuc.....
+...cBccccB....
+...YYzzzYYy...
+....DsssDd....
+...DDssssDd...
+..DDsssssSSd..
+YYDsssssssSSd.
+Y.YssssssKKSd.
+Y.YssssssKuKd.
+YYcBcBcBcBcBb.
+.dDsssssssssd.
+.ddDsssssdKKf.
+..ddddddddff..
+...dddddfff...
+
+@ head.spoutling back 5 2
+....cuwuc.....
+...cBccccB....
+...YYzzzYYy...
+....DsssDd....
+...DDssssDd...
+..DSssKssssd..
+.DSsssKKssddd.
+.DssssKsssddd.
+.DsssKKsssddf.
+.BcBcBcBcBcBb.
+.dDssssKssddf.
+.ddDsssssdddf.
+..ddddddddff..
+...dddddfff...
+
+@ torso.spoutling front 8 16
+.dDsdd.
+.YzzYy.
+..ddf..
+
+@ torso.spoutling side 9 16
+.dsdd
+.YzYy
+..dff
+
+@ torso.spoutling back 8 16
+.dDsdd.
+.YYYYy.
+..ddf..
+
+# --- Drowned Keeper: kept the sluices, and still does ---
+
+@ head.keeper front 6 4
+....gGGg....
+..GGhhGGGg..
+.GhhGGhhGGg.
+.GhGTTTTGhg.
+GhGTTuTTTGGg
+GGTTTTTTTtGg
+GGTKKTTKKtGg
+GGTKzTTzKtGg
+.GtTTTTTttG.
+.GhtTKKTtGh.
+.hG.tttt.Gh.
+.G...hG...G.
+
+@ head.keeper side 5 4
+....gGGg....
+..GGhhhGGg..
+.GhhGGhhGGg.
+.GhGGhhGTTT.
+GhGGhGGTTTTT
+GhGGhGTTTKKT
+GGhGhGTTTzKT
+GGhGGhGTTTTT
+GhG.GhGtTTT.
+.hG..GhttKK.
+.G...hG.tt..
+......G.....
+
+@ head.keeper back 6 4
+....gGGg....
+..GGhhGGGg..
+.GhhGGhhGGg.
+.GhGhhGhGhg.
+GhGGhGGhGGGg
+GGhGGhGGhGGg
+GhGhGGhGhGGg
+GGhGhGhGGhGg
+.GhGGhGhGGG.
+.GhGhGGhGGh.
+.hG.hG.hG.h.
+.G..G..h..G.
+
+@ torso.keeper front 7 15
+.TyYYYyTt.
+TTbyYybBtt
+bBBbybBBbt
+bBBBBBBBbb
+BcBbBBbBBb
+BcBBbBBcBb
+
+@ torso.keeper side 8 15
+.TyYYTt
+TTbYYBt
+bBBbBBb
+bBBBBBb
+BcBbBBb
+BcBBbBb
+
+@ torso.keeper back 7 15
+.TyYYYyTt.
+TTbyyybBtt
+bBBBBBBBbt
+bBBBbBBBbb
+BcBBbBBbBb
+BcBBbBBcBb
+
+@ weapon.keeper front 3 6
+.yYy.
+y.c.y
+Ycucy
+Yuwcy
+yBcBy
+.yYy.
+..n..
+..m..
+..m..
+..m..
+..m..
+..m..
+..m..
+..n..
+
+@ weapon.keeper back 17 6
+.yYy.
+y.c.y
+Ycucy
+Yuwcy
+yBcBy
+.yYy.
+..n..
+..m..
+..m..
+..m..
+..m..
+..m..
+..m..
+..n..
+
+@ weapon.keeper side 11 6
+.yYy.
+y.c.y
+Ycucy
+Yuwcy
+yBcBy
+.yYy.
+..n..
+..m..
+..m..
+..m..
+..m..
+..m..
+..m..
+..n..
+
+# --- Tomb Guard: linen, bronze and a round shield ---
+
+@ head.guard front 6 4
+.....zz.....
+...cBYYBb...
+..cBBYYBBb..
+.cBYBBBBYBb.
+.YzzzzzzzYy.
+BcAAAAAAAabB
+cYaaAAaaAaYb
+BcKKKAKKKibB
+cYKTKaKTKiYb
+BcaaAAAaaibB
+.YAAaaaAaiY.
+..9aAAAai9..
+
+@ head.guard side 5 4
+......zz....
+...cBBYYBb..
+..cBBBBYYBb.
+.cBBYBBBBBY.
+.YYYYzzzzzz.
+cBBYBcAAAAA.
+BYBBYBaaAAAA
+cBBYBcAKKKKA
+BYBBYBaaKTKA
+cBYBBcAAAAaa
+.YBYYBaaaAA.
+.....9aAAA..
+
+@ head.guard back 6 4
+.....zz.....
+...cBBBBb...
+..cBBBBBBb..
+.cBYBBBBYBb.
+.YYYYYYYYYy.
+BcBYBBBBYBbB
+cYBBYBBYBBYb
+BcBBBYYBBBbB
+cYBBYBBYBBYb
+BcBYBBBBYBbB
+.YBBBYYBBBY.
+..bbYBBYbb..
+
+@ torso.guard front 7 15
+.yYzYzYYy.
+.aAYzYAAa.
+.iaaAAaai.
+.nYYzzYYn.
+..BaBBaB..
+
+@ torso.guard side 8 15
+.yYzYYy
+.aAAYzY
+.iaaAAa
+.nYYYYz
+..BaBB.
+
+@ torso.guard back 7 15
+.yYzYzYYy.
+.aAAAAAAa.
+.iaaAAaai.
+.nYYYYYYn.
+..BaBBaB..
+
+@ shoulders.guard front 16 14
+.yYYy.
+yYzzYy
+YzBcYy
+YzBBYy
+yYYYyn
+.yyyn.
+
+@ shoulders.guard side 11 14
+.yYYy.
+yYzzYy
+YzBcYy
+YzBBYy
+yYYYyn
+.yyyn.
+
+@ shoulders.guard back 2 14
+.yYYy.
+yYYYYy
+YYyyYy
+YYyyYy
+yYYYyn
+.yyyn.
+
+@ weapon.guard front 3 6
+..w..
+.w5..
+.w5..
+.55..
+..Y..
+..m..
+..m..
+..m..
+..m..
+..m..
+..m..
+..m..
+..n..
+
+@ weapon.guard back 17 6
+..w..
+..5w.
+..5w.
+..55.
+..Y..
+..m..
+..m..
+..m..
+..m..
+..m..
+..m..
+..m..
+..n..
+
+@ weapon.guard side 11 6
+..w..
+.w5..
+.w5..
+.55..
+..Y..
+..m..
+..m..
+..m..
+..m..
+..m..
+..m..
+..m..
+..n..
+
+@ strike.guard side 5 17
+.........55..
+nmmmmmmmY5www
+.........55..
+
+@ strike.guard front 5 13
+..m..
+..m..
+..m..
+..m..
+..Y..
+.w55.
+.w5..
+..w..
+
+@ strike.guard back 16 9
+..w..
+..5w.
+.55w.
+..Y..
+..m..
+..m..
+..m..
+..m..
+
+# --- Scarab: a beetle the size of a dog, gold on its seams ---
+
+@ body.scarab front 5 11
+.....Y..Y.....
+...bBBYYBBb...
+..BcBBYYBBBb..
+.BccBBYYBBBBb.
+.BcBBBYYBBBBb.
+.bBYBBYYBBYBb.
+..bbbYYYYbbb..
+..KbBBBBBBbK..
+..bzBBBBBBzb..
+...yKYBBYKy...
+...yy.bb.yy...
+
+@ body.scarab side 4 11
+...........Y....
+...bBBBBBb..Y...
+..BccBBBBBb.YY..
+.BccBBBYBBBbbY..
+.BcBBBBBBBBbBBb.
+bBBYBBBYBBBbBBBy
+bYYYYYYYYYYbBzBY
+.bbbbbbbbbbbbBBY
+..KKbKKbKKb.byY.
+.............Y..
+
+@ body.scarab back 5 11
+...bBBYYBBb...
+..BcBBYYBBBb..
+.BccBBYYBBBBb.
+.BcBBBYYBBBBb.
+BccBYBYYBYBBBb
+BcBBBBYYBBBBBb
+BBBBBBYYBBBBBb
+bBYBBBYYBBBYBb
+bBBBBBYYBBBBbb
+.bbBBBYYBBBbb.
+...bbbYYbbb...
+
+# --- Dust Archer: shoots at anything that breathes ---
+
+@ head.archer front 6 5
+...00AA00...
+..0AAAA009..
+.0AAAA0009..
+.0A099900099
+00099KKK9909
+009KKKKKK909
+00KKqKKqKK99
+.0KKKKKKKK9.
+.09aAAaAA99.
+.009aaaa999.
+..00999999..
+
+@ head.archer side 5 5
+....00AA0...
+..00AAAA00..
+.00AAA00009.
+.0AA0000999.
+00A000099KK.
+00A0009KKKKK
+000009KKKKqK
+9000099KKKKK
+99.0009aAAa.
+9..00099aa..
+....09999...
+
+@ head.archer back 6 5
+...00AA00...
+..0AAAA009..
+.0AAAA0009..
+.0AA0000009.
+00A000000099
+0AA0A0000909
+00A000009099
+.0A00A00909.
+.000A000999.
+.00000099.9.
+..0.9099..9.
+
+@ torso.archer front 8 15
+.0aAa09.
+0nAaAn9n
+naAannan
+iaaaaaai
+.0i00i9.
+
+@ torso.archer side 9 15
+.0aA0.
+0nAan9
+naAnna
+iaaaai
+.0i09.
+
+@ torso.archer back 8 15
+.0Rra09.
+0mRrnn9n
+nmmnaaan
+immnaaai
+.0i00i9.
+
+@ weapon.archer front 2 9
+..Yl.
+.l.w.
+l..w.
+l..w.
+l..w.
+m..w.
+m..w.
+l..w.
+l..w.
+l..w.
+.l.w.
+..Yl.
+
+@ weapon.archer back 18 9
+.lY..
+.w.l.
+.w..l
+.w..l
+.w..l
+.w..m
+.w..m
+.w..l
+.w..l
+.w..l
+.w.l.
+.lY..
+
+@ weapon.archer side 13 9
+.lY..
+.w.l.
+.w..l
+.w..l
+.w..l
+.w..m
+.w..m
+.w..l
+.w..l
+.w..l
+.w.l.
+.lY..
+
+# --- Hour Priest: counts what is left of you ---
+
+@ head.priest front 5 3
+...zz....zz...
+..zYz....zYz..
+..zYYzzzzYYz..
+...YYzzzzYy...
+..PYwwwwwwyP..
+.PvwwwwwwwAPp.
+.PvwKKwwKKAPp.
+.PvwKvwwKvAPp.
+.PvAwwwwwAAPp.
+.PPvAwKKwAPPp.
+..PPvAAAAPPp..
+..pPPvvvPPp...
+
+@ head.priest side 5 3
+....zz..zz....
+...zYz.zYz....
+...zYYzzYYz...
+...PYYzzzzYy..
+..PPvYYwwwww..
+.PPvvPvwwwwww.
+.PPvPPvwwKKww.
+.PvvPPvwwKvww.
+.PvPPPvAwwwww.
+.PPPPPPvAwwK..
+..pPPPPPvAAA..
+...ppPPPPvv...
+
+@ head.priest back 5 3
+...zz....zz...
+..zYz....zYz..
+..zYYzzzzYYz..
+...YYYYYYYy...
+..PvvPPPPPPp..
+.PvvPPPPPPPPp.
+.PvPPPvPPPPPp.
+.PvPPPvPPPpPp.
+.PvPPvPPPPpPp.
+.PPPPvPPPPpPp.
+..PPPPPPPPPp..
+..pPPPPPPpp...
+
+@ torso.priest front 7 15
+.PYzzzzYP.
+PvPYzzYPPp
+PvPPYYPPPp
+PvPPzYPPpp
+PvPPzYPPpp
+PPpPzYPpPp
+
+@ torso.priest side 8 15
+.PYzzYP
+PvPYzYP
+PvPPYYP
+PvPPzYp
+PvPPzYp
+PPpPzYp
+
+@ torso.priest back 7 15
+.PYYYYYYP.
+PvPPYYPPPp
+PvPPPPPPPp
+PvPPvPPPpp
+PvPPvPPPpp
+PPpPvPPpPp
+
+@ weapon.priest front 2 6
+YYYYY
+.cwc.
+.czc.
+..z..
+.czc.
+czzzc
+YYYYY
+..n..
+..y..
+..y..
+..y..
+..y..
+..y..
+..n..
+
+@ weapon.priest back 17 6
+YYYYY
+.cwc.
+.czc.
+..z..
+.czc.
+czzzc
+YYYYY
+..n..
+..y..
+..y..
+..y..
+..y..
+..y..
+..n..
+
+@ weapon.priest side 11 6
+YYYYY
+.cwc.
+.czc.
+..z..
+.czc.
+czzzc
+YYYYY
+..n..
+..y..
+..y..
+..y..
+..y..
+..y..
+..n..

@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_unxfw"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_gxo28"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_qia03"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_2ml1k"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fsf1a"]
+atlas = ExtResource("2_gxo28")
+region = Rect2(128, 1744, 16, 16)
+
+[sub_resource type="Resource" id="Resource_w1apx"]
+script = ExtResource("3_qia03")
+stat = &"defense"
+flat = 8.0
+
+[sub_resource type="Resource" id="Resource_q1vqm"]
+script = ExtResource("3_qia03")
+stat = &"max_hp"
+flat = 10.0
+
+[resource]
+script = ExtResource("4_2ml1k")
+slot = 3
+modifiers = Array[ExtResource("3_qia03")]([SubResource("Resource_w1apx"), SubResource("Resource_q1vqm")])
+affix_pool = ExtResource("1_unxfw")
+look = &"tombguard_helm"
+set_id = &"tombguard"
+tier = 2
+dropped_by = "the Glasswright"
+id = &"tombguard_helm"
+display_name = "Tombguard Helm"
+icon = SubResource("AtlasTexture_fsf1a")
+rarity = 3
+value = 300
+description = "The stripes count the kings it outlived."

@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="SpellData" format=3]
+
+[ext_resource type="Resource" path="res://data/patterns/priest_minutes.tres" id="1_6k50f"]
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="2_i603a"]
+
+[resource]
+script = ExtResource("2_i603a")
+id = &"counting"
+display_name = "Counting Down"
+cast_time = 1.0
+pattern = ExtResource("1_6k50f")
+power = 2.2
+density = 1.35

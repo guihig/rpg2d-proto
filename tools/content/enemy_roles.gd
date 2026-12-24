@@ -65,6 +65,15 @@ const TOUGHNESS: Dictionary[StringName, int] = {
 	&"mesa_reaver": 12,
 	&"sun_acolyte": 9,
 	&"clay_colossus": 18,
+	&"gulper": 9,
+	&"spoutling": 8,
+	&"drowned_keeper": 9,
+	&"spawn_clutch": 11,
+	&"tomb_guard": 13,
+	&"scarab": 7,
+	&"dust_archer": 9,
+	&"hour_priest": 10,
+	&"scarab_urn": 12,
 }
 ## A tougher enemy is worth more XP, by this share of how much longer it lives.
 const TOUGH_XP: float = 0.09
@@ -99,6 +108,15 @@ const ROLES: Dictionary[StringName, int] = {
 	&"mesa_reaver": MELEE,
 	&"sun_acolyte": CASTER,
 	&"clay_colossus": MELEE,
+	&"gulper": MELEE,
+	&"spoutling": RANGED,
+	&"drowned_keeper": CASTER,
+	&"spawn_clutch": CASTER,
+	&"tomb_guard": MELEE,
+	&"scarab": MELEE,
+	&"dust_archer": RANGED,
+	&"hour_priest": CASTER,
+	&"scarab_urn": CASTER,
 	&"gnawjaw": MELEE,
 	&"rootknot": CASTER,
 	&"overburden": MELEE | CASTER,
@@ -110,6 +128,13 @@ const ROLES: Dictionary[StringName, int] = {
 	&"ashen_vow": MELEE,
 	&"marrow_choir": CASTER,
 	&"hollow_warden": MELEE | CASTER,
+	&"brassback": MELEE,
+	&"lotus_matron": CASTER,
+	&"cupbearer": MELEE | CASTER,
+	&"sunroller": MELEE,
+	&"glasswright": CASTER | RANGED,
+	&"wrapped_captain": MELEE,
+	&"king_of_hours": MELEE | CASTER,
 }
 ## Enemy id -> what it sounds like (EnemyVoice.MATERIALS).
 const VOICES: Dictionary[StringName, StringName] = {
@@ -141,6 +166,15 @@ const VOICES: Dictionary[StringName, StringName] = {
 	&"mesa_reaver": &"folk",
 	&"sun_acolyte": &"folk",
 	&"clay_colossus": &"stone",
+	&"gulper": &"beast",
+	&"spoutling": &"stone",
+	&"drowned_keeper": &"folk",
+	&"spawn_clutch": &"critter",
+	&"tomb_guard": &"folk",
+	&"scarab": &"critter",
+	&"dust_archer": &"folk",
+	&"hour_priest": &"spirit",
+	&"scarab_urn": &"stone",
 	&"gnawjaw": &"beast",
 	&"rootknot": &"plant",
 	&"overburden": &"stone",
@@ -152,6 +186,13 @@ const VOICES: Dictionary[StringName, StringName] = {
 	&"ashen_vow": &"stone",
 	&"marrow_choir": &"spirit",
 	&"hollow_warden": &"stone",
+	&"brassback": &"beast",
+	&"lotus_matron": &"beast",
+	&"cupbearer": &"stone",
+	&"sunroller": &"critter",
+	&"glasswright": &"spirit",
+	&"wrapped_captain": &"folk",
+	&"king_of_hours": &"spirit",
 }
 ## Enemy id -> the patterns (data/patterns/) of its quick shots.
 const SHOTS: Dictionary[StringName, Array] = {
@@ -162,6 +203,8 @@ const SHOTS: Dictionary[StringName, Array] = {
 	&"cinder_imp": ["cinder_burst"],
 	&"wrecker": ["wrecker_harpoon"],
 	&"dune_skitter": ["skitter_spines"],
+	&"spoutling": ["spoutling_jet"],
+	&"dust_archer": ["archer_volley"],
 }
 ## Enemy id -> its spells, the most wanted first:
 ## [id, name, kind, cast seconds, own cooldown, {field: value}].
@@ -249,6 +292,27 @@ const SPELLS: Dictionary[StringName, Array] = {
 		["blinding_ring", "Blinding Ring", BOLTS, 1.5, 6.0, {"pattern": "acolyte_ring"}],
 		["glare", "Glare", BOLTS, 1.0, 0.0, {"pattern": "acolyte_glare"}],
 	],
+	&"drowned_keeper":
+	[
+		["still_water", "Still Water", MEND, 2.0, 9.0, {"heal_share": 0.6, "reach": 135.0}],
+		["rising_ring", "Rising Ring", BOLTS, 1.6, 6.0, {"pattern": "keeper_ring"}],
+		["cold_bolt", "Cold Bolt", BOLTS, 1.0, 0.0, {"pattern": "keeper_bolt"}],
+	],
+	&"hour_priest":
+	[
+		[
+			"stolen_minute",
+			"Stolen Minute",
+			GROUND,
+			1.5,
+			9.0,
+			{"count": 5, "lasts": 3.5, "slow": 0.5, "damage": 11, "tint": Color(0.8, 0.55, 1.0)}
+		],
+		["last_bell", "Last Bell", BOLTS, 1.6, 6.0, {"pattern": "priest_ring"}],
+		["counting", "Counting Down", BOLTS, 1.0, 0.0, {"pattern": "priest_minutes"}],
+	],
+	&"spawn_clutch": [["spawn_hatching", "Hatching", SPECIAL, 1.8, 0.0, {}]],
+	&"scarab_urn": [["urn_hatching", "Hatching", SPECIAL, 1.8, 0.0, {}]],
 	&"gnawer_mound": [["dig_out", "Digging Out", SPECIAL, 1.8, 0.0, {}]],
 	&"silk_clutch": [["silk_hatching", "Hatching", SPECIAL, 1.8, 0.0, {}]],
 	&"ember_clutch": [["ember_hatching", "Hatching", SPECIAL, 1.8, 0.0, {}]],
@@ -277,6 +341,29 @@ const BOSS_CASTS: Dictionary[StringName, Array] = {
 		["spiral", "Hollow Litany", 1.5, true],
 		["summon", "Wake the Ashbound", 1.6, true],
 		["slam", "Warden's Weight", 0.8, false]
+	],
+	&"brassback": [["slam", "Shell Drop", 0.85, false]],
+	&"lotus_matron":
+	[
+		["ring", "Lotus Hymn", 1.3, true],
+		["spiral", "Pollen Whirl", 1.5, true],
+		["summon", "Spawning Song", 1.5, true]
+	],
+	&"cupbearer":
+	[
+		["ring", "Overflow", 1.4, true],
+		["hazard", "The Long Pour", 1.5, true],
+		["slam", "Full Jar", 0.85, false]
+	],
+	&"sunroller": [["slam", "Sunfall", 0.8, false]],
+	&"glasswright": [["ring", "Shatterlight", 1.3, true], ["spiral", "Molten Thread", 1.5, true]],
+	&"wrapped_captain": [["slam", "Last Watch", 0.7, false]],
+	&"king_of_hours":
+	[
+		["ring", "Twelve Strokes", 1.4, true],
+		["spiral", "The Hands Turn", 1.6, true],
+		["hazard", "Running Out", 1.5, true],
+		["slam", "Midnight", 0.85, false]
 	],
 }
 

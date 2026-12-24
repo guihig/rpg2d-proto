@@ -23,6 +23,38 @@ const BONES: Vector2i = Vector2i(5, 4)
 const MOSS_ROW: int = 36
 const ASH_ROW: int = 38
 ## What pools can hold (layout.LIQUID) -> its terrain row.
+const SAND_ROW: int = 86
+## Stone of their own for some dungeons (layout.THEME; art_terrain.gd THEMES):
+## [floor, floor with specks, rock, cliff rock, rock row, cobble row].
+const THEMES: Dictionary[String, Array] = {
+	"cave":
+	[
+		FLOOR,
+		FLOOR_SPECKS,
+		VOID_TILES,
+		CLIFF_ROCK,
+		Terrain.ROCK_ROW,
+		Terrain.COBBLE_ROW,
+	],
+	"cistern":
+	[
+		Vector2i(3, 104),
+		Vector2i(4, 104),
+		[Vector2i(0, 104), Vector2i(2, 104)],
+		Vector2i(1, 104),
+		100,
+		101,
+	],
+	"tomb":
+	[
+		Vector2i(11, 104),
+		Vector2i(12, 104),
+		[Vector2i(8, 104), Vector2i(10, 104)],
+		Vector2i(9, 104),
+		102,
+		103,
+	],
+}
 const LIQUID_ROWS: Dictionary[String, int] = {"water": 37, "lava": 39}
 const LAVA_LIGHT: Color = Color(1.0, 0.42, 0.18)
 ## Rock thinner than this (cells) between two floors is opened up, so every wall
@@ -44,6 +76,8 @@ const PIC_FLOORS: Dictionary[String, Color] = {
 	"ruin": Color("71688a"),
 	"ash": Color("5d5262"),
 	"bone": Color("9a8f86"),
+	"sand": Color("c79a5c"),
+	"flood": Color("4d6f70"),
 }
 ## Where a camp's tents may go, from its fire (best first).
 const TENT_SPOTS: Array[Vector2i] = [
@@ -59,6 +93,8 @@ const TENT_SPOTS: Array[Vector2i] = [
 ]
 
 var layout: Object
+## Its row of THEMES.
+var theme: Array
 var floors: Dictionary[Vector2i, bool] = {}
 ## Cells no strewn prop may stand on (ways, roads, camps, placed props…).
 var taken: Dictionary[Vector2i, bool] = {}
@@ -77,6 +113,7 @@ var _rng: RandomNumberGenerator = RandomNumberGenerator.new()
 
 func _init(p_layout: Object) -> void:
 	layout = p_layout
+	theme = THEMES[layout.get_script().get_script_constant_map().get("THEME", "cave")]
 
 
 func build() -> Error:
@@ -312,11 +349,11 @@ func _save_map() -> Error:
 	var rock: Dictionary = {}
 	for cell: Vector2i in _rect_cells(bounds):
 		var h: int = posmod((cell.x * 73856093) ^ (cell.y * 19349663), 97)
-		var tile: Vector2i = FLOOR_SPECKS if h % 9 == 0 else FLOOR
+		var tile: Vector2i = theme[1] if h % 9 == 0 else theme[0]
 		if not floors.has(cell):
-			tile = VOID_TILES[h % VOID_TILES.size()]
+			tile = theme[2][h % (theme[2] as Array).size()]
 			if floors.has(cell + Vector2i.DOWN):
-				tile = CLIFF_ROCK
+				tile = theme[3]
 			rock[cell] = true
 		ground.set_cell(cell, 0, tile)
 	var tile_props: TileMapLayer = _layer(root, "Props")
@@ -338,15 +375,20 @@ func _save_map() -> Error:
 		blockers.set_cell(cell, 0, BLOCK_FULL)
 	var moss: Dictionary = {}
 	var ash: Dictionary = {}
+	var sand: Dictionary = {}
 	var cobbles: Dictionary = {}
 	_cover(moss, ash, cobbles)
+	_cover_sand(sand)
 	for entry: Array in [
 		["Moss", moss, MOSS_ROW, 1],
 		["Ash", ash, ASH_ROW, 1],
-		["Cobbles", cobbles, Terrain.COBBLE_ROW, Terrain.VARIANTS],
+		["Cobbles", cobbles, theme[5], Terrain.VARIANTS],
+		["Sand", sand, SAND_ROW, Terrain.VARIANTS],
 		["Water", water, LIQUID_ROWS[layout.LIQUID], 1],
-		["Rock", rock, Terrain.ROCK_ROW, Terrain.VARIANTS],
+		["Rock", rock, theme[4], Terrain.VARIANTS],
 	]:
+		if entry[0] == "Sand" and sand.is_empty():
+			continue
 		var layer: TileMapLayer = Terrain.make_layer(entry[0], _tile_set)
 		root.add_child(layer)
 		layer.owner = root
@@ -395,6 +437,15 @@ func _cover(moss: Dictionary, ash: Dictionary, cobbles: Dictionary) -> void:
 					ash[cell] = true
 					if wave > 0.35:
 						cobbles[cell] = true
+				"flood":
+					# Broken tiles with moss in the joints.
+					if wave > -0.1:
+						cobbles[cell] = true
+					elif wave < -0.5:
+						moss[cell] = true
+				"sand":
+					if wave < -0.25:
+						cobbles[cell] = true
 				"moss":
 					if wave > -0.45:
 						moss[cell] = true
@@ -409,6 +460,20 @@ func _cover(moss: Dictionary, ash: Dictionary, cobbles: Dictionary) -> void:
 				cobbles[cell] = true
 	for cell: Vector2i in road:
 		cobbles[cell] = true
+
+
+## Sand that ran in: deep in "sand" areas, thin drifts over the paving elsewhere.
+func _cover_sand(sand: Dictionary) -> void:
+	for region: Array in layout.REGIONS:
+		if region[3] == "sand":
+			for cell: Vector2i in areas[region[0]]:
+				if _wave(cell) > -0.35 and not road.has(cell):
+					sand[cell] = true
+	if theme == THEMES["tomb"]:
+		for lair: Array in layout.LAIRS:
+			for cell: Vector2i in areas[lair[1]]:
+				if _wave(cell + Vector2i(7, 3)) > 0.55:
+					sand[cell] = true
 
 
 ## Slow noise over the map, -1..1.

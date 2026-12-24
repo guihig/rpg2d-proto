@@ -1,0 +1,40 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_ktafl"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_plig8"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_ptoss"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_d1ex5"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_df0cp"]
+atlas = ExtResource("2_plig8")
+region = Rect2(112, 1760, 16, 16)
+
+[sub_resource type="Resource" id="Resource_2vgn4"]
+script = ExtResource("3_ptoss")
+stat = &"defense"
+flat = 6.0
+
+[sub_resource type="Resource" id="Resource_p3hmt"]
+script = ExtResource("3_ptoss")
+stat = &"max_hp"
+flat = 14.0
+
+[sub_resource type="Resource" id="Resource_s4kxk"]
+script = ExtResource("3_ptoss")
+stat = &"crit_chance"
+flat = 0.02
+
+[resource]
+script = ExtResource("4_d1ex5")
+slot = 6
+modifiers = Array[ExtResource("3_ptoss")]([SubResource("Resource_2vgn4"), SubResource("Resource_p3hmt"), SubResource("Resource_s4kxk")])
+affix_pool = ExtResource("1_ktafl")
+look = &"last_hour_cape"
+tier = 2
+dropped_by = "the King of Hours"
+id = &"last_hour_cape"
+display_name = "Cape of the Last Hour"
+icon = SubResource("AtlasTexture_df0cp")
+rarity = 3
+value = 300
+description = "He was saving it for later."

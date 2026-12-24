@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_5wo25"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_2bdki"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="3_0uv7l"]
+
+[sub_resource type="Resource" id="Resource_t86oo"]
+script = ExtResource("1_5wo25")
+target = &"scarab_urn"
+count = 4
+label = "Rattling urns broken"
+
+[sub_resource type="Resource" id="Resource_b8hju"]
+script = ExtResource("1_5wo25")
+target = &"tomb_guard"
+count = 6
+label = "Tomb guards laid to rest"
+
+[resource]
+script = ExtResource("3_0uv7l")
+id = &"tombs_1_jars"
+title = "Handle With Care"
+giver = "Surveyor Amara"
+objectives = Array[ExtResource("1_5wo25")]([SubResource("Resource_t86oo"), SubResource("Resource_b8hju")])
+offer_lines = PackedStringArray("Rule one of digging: nothing in a tomb should rattle.", "The jar galleries, west. Break every urn that does. I will file it under accidents.", "And the guards have started walking their rounds again. Please make them stop.")
+reminder_lines = PackedStringArray("Urns in the galleries to the west, guards north of them.")
+complete_lines = PackedStringArray("Four urns, broken by falling rocks. Tragic. Here is your share of the tragedy.")
+reward_gold = 160
+reward_xp = 900
+reward_gear_rarity = 2
+reward_gear_tier = 2

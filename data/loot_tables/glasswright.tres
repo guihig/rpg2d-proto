@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="LootTable" format=3]
+
+[ext_resource type="Script" path="res://src/items/loot_entry.gd" id="1_eyj0f"]
+[ext_resource type="Resource" path="res://data/items/tombguard_helm.tres" id="2_r6gl5"]
+[ext_resource type="Resource" path="res://data/items/scarabhide_hood.tres" id="3_5i62s"]
+[ext_resource type="Resource" path="res://data/items/hourkeeper_cowl.tres" id="4_3ty1s"]
+[ext_resource type="Resource" path="res://data/items/glassblowers_staff.tres" id="5_s82b2"]
+[ext_resource type="Resource" path="res://data/items/shard_wand.tres" id="6_7xi14"]
+[ext_resource type="Resource" path="res://data/items/glass_recurve.tres" id="7_sxaa6"]
+[ext_resource type="Script" path="res://src/items/loot_table.gd" id="8_gxkcd"]
+
+[sub_resource type="Resource" id="Resource_8ubfy"]
+script = ExtResource("1_eyj0f")
+item = ExtResource("2_r6gl5")
+
+[sub_resource type="Resource" id="Resource_jn6dh"]
+script = ExtResource("1_eyj0f")
+item = ExtResource("3_5i62s")
+
+[sub_resource type="Resource" id="Resource_11ewj"]
+script = ExtResource("1_eyj0f")
+item = ExtResource("4_3ty1s")
+
+[sub_resource type="Resource" id="Resource_yampa"]
+script = ExtResource("1_eyj0f")
+item = ExtResource("5_s82b2")
+
+[sub_resource type="Resource" id="Resource_t7luh"]
+script = ExtResource("1_eyj0f")
+item = ExtResource("6_7xi14")
+
+[sub_resource type="Resource" id="Resource_h7442"]
+script = ExtResource("1_eyj0f")
+item = ExtResource("7_sxaa6")
+
+[resource]
+script = ExtResource("8_gxkcd")
+personal = true
+entries = Array[ExtResource("1_eyj0f")]([SubResource("Resource_8ubfy"), SubResource("Resource_jn6dh"), SubResource("Resource_11ewj"), SubResource("Resource_yampa"), SubResource("Resource_t7luh"), SubResource("Resource_h7442")])

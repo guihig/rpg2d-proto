@@ -1,0 +1,58 @@
+[gd_resource type="Resource" script_class="BossData" format=3]
+
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="1_p2qn7"]
+[ext_resource type="Resource" path="res://data/spells/lotus_matron_ring.tres" id="2_861rn"]
+[ext_resource type="Resource" path="res://data/patterns/matron_petals.tres" id="2_errqw"]
+[ext_resource type="Resource" path="res://data/spells/lotus_matron_spiral.tres" id="3_0o1hf"]
+[ext_resource type="Resource" path="res://data/loot_tables/lotus_matron.tres" id="3_wip2d"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="4_861rn"]
+[ext_resource type="Resource" path="res://data/spells/lotus_matron_summon.tres" id="4_nsedk"]
+[ext_resource type="Resource" path="res://data/patterns/matron_bloom.tres" id="5_0o1hf"]
+[ext_resource type="Script" path="res://src/entities/enemies/boss/boss_data.gd" id="6_nsedk"]
+[ext_resource type="Resource" path="res://data/patterns/matron_spiral.tres" id="7_qyp38"]
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="8_7r0b6"]
+
+[sub_resource type="Resource" id="Resource_cx1tn"]
+script = ExtResource("8_7r0b6")
+max_hp = 7000
+attack = 6
+defense = 6
+move_speed = 16.0
+crit_chance = 0.0
+
+[resource]
+script = ExtResource("6_nsedk")
+title = "The Lotus Matron"
+phase_thresholds = PackedFloat32Array(0.66, 0.33)
+phase_attacks = Array[PackedStringArray]([PackedStringArray("fan", "hazard", "ring", "fan"), PackedStringArray("summon", "spiral", "hazard", "fan", "ring"), PackedStringArray("spiral", "hazard", "summon", "ring", "hazard", "fan")])
+phase_cooldowns = PackedFloat32Array(1.25, 1.05, 0.85)
+phase_speed_bonus = PackedFloat32Array(0, 0, 0.3)
+casts = Dictionary[StringName, ExtResource("1_p2qn7")]({
+&"ring": ExtResource("2_861rn"),
+&"spiral": ExtResource("3_0o1hf"),
+&"summon": ExtResource("4_nsedk")
+})
+fan_pattern = ExtResource("2_errqw")
+ring_pattern = ExtResource("5_0o1hf")
+spiral_pattern = ExtResource("7_qyp38")
+summon_scene = "res://src/entities/enemies/gulper.tscn"
+summon_count = 1
+max_adds = 2
+hazard_count = 4
+hazard_lasts = 4.0
+hazard_slow = 0.4
+hazard_damage = 8
+hazard_spread = 70.0
+hazard_tint = Color(0.45, 0.9, 0.55, 1)
+id = &"lotus_matron"
+display_name = "The Lotus Matron"
+roles = 4
+stats = SubResource("Resource_cx1tn")
+xp = 420
+skill_xp_scale = 0.25
+level = 11
+loot_table = ExtResource("3_wip2d")
+gold_min = 60
+gold_max = 110
+aggro_range = 400.0
+leash_range = 9999.0

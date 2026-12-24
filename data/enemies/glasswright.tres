@@ -1,0 +1,55 @@
+[gd_resource type="Resource" script_class="BossData" format=3]
+
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="1_dxy21"]
+[ext_resource type="Resource" path="res://data/spells/glasswright_ring.tres" id="2_424b8"]
+[ext_resource type="Resource" path="res://data/patterns/glass_shards.tres" id="2_u7jq8"]
+[ext_resource type="Resource" path="res://data/loot_tables/glasswright.tres" id="3_424b8"]
+[ext_resource type="Resource" path="res://data/spells/glasswright_spiral.tres" id="3_bpwkr"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="4_bpwkr"]
+[ext_resource type="Resource" path="res://data/patterns/glass_burst.tres" id="5_6oqyh"]
+[ext_resource type="Script" path="res://src/entities/enemies/boss/boss_data.gd" id="6_65fyj"]
+[ext_resource type="Resource" path="res://data/patterns/glass_spiral.tres" id="7_1i1gj"]
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="8_2tm7n"]
+
+[sub_resource type="Resource" id="Resource_ttj6k"]
+script = ExtResource("8_2tm7n")
+max_hp = 9600
+attack = 6
+defense = 7
+move_speed = 30.0
+crit_chance = 0.0
+
+[resource]
+script = ExtResource("6_65fyj")
+title = "The Glasswright"
+phase_thresholds = PackedFloat32Array(0.66, 0.33)
+phase_attacks = Array[PackedStringArray]([PackedStringArray("fan", "ring", "blink", "fan"), PackedStringArray("blink", "fan", "hazard", "spiral", "fan"), PackedStringArray("blink", "spiral", "hazard", "blink", "ring", "fan")])
+phase_cooldowns = PackedFloat32Array(1.15, 0.95, 0.75)
+phase_speed_bonus = PackedFloat32Array(0, 0, 0.2)
+casts = Dictionary[StringName, ExtResource("1_dxy21")]({
+&"ring": ExtResource("2_424b8"),
+&"spiral": ExtResource("3_bpwkr")
+})
+fan_pattern = ExtResource("2_u7jq8")
+ring_pattern = ExtResource("5_6oqyh")
+spiral_pattern = ExtResource("7_1i1gj")
+hazard_count = 5
+hazard_radius = 23.0
+hazard_lasts = 3.5
+hazard_damage = 11
+hazard_spread = 74.0
+hazard_tint = Color(1, 0.5, 0.25, 1)
+blink_distance = 95.0
+id = &"glasswright"
+display_name = "The Glasswright"
+roles = 6
+voice = &"spirit"
+stats = SubResource("Resource_ttj6k")
+xp = 560
+skill_xp_scale = 0.25
+level = 13
+loot_table = ExtResource("3_424b8")
+gold_min = 60
+gold_max = 110
+aggro_range = 400.0
+leash_range = 9999.0

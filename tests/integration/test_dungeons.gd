@@ -79,7 +79,9 @@ func test_elder_offers_then_completes_quest() -> void:
 
 
 func test_dungeon_maps_are_dark_with_torch_lights() -> void:
-	for id: String in ["burrows", "hollow", "heart"]:
+	# The rock face of a cave, the Cistern's tiles and the Tombs' blocks.
+	var faces: Array = [Vector2i(0, 1), Vector2i(1, 104), Vector2i(9, 104)]
+	for id: String in ["burrows", "hollow", "heart", "cistern", "tombs"]:
 		var map: Node = (
 			(load("res://src/world/dungeons/%s_map.tscn" % id) as PackedScene).instantiate()
 		)
@@ -92,9 +94,7 @@ func test_dungeon_maps_are_dark_with_torch_lights() -> void:
 		assert_gte(lights.get_child_count(), torches.get_used_cells().size(), "a light per torch")
 		var ground: TileMapLayer = map.get_node(^"Ground")
 		for cell: Vector2i in torches.get_used_cells():
-			assert_eq(
-				ground.get_cell_atlas_coords(cell), Vector2i(0, 1), "torch hangs on cliff rock"
-			)
+			assert_has(faces, ground.get_cell_atlas_coords(cell), "torch hangs on cliff rock")
 
 
 func test_the_raid_is_darker_than_the_first_dungeon() -> void:

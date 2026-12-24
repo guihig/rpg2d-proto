@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="GearSetData" format=3]
+
+[ext_resource type="Script" path="res://src/items/equipment/set_bonus.gd" id="1_2iavj"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="2_s3ytd"]
+[ext_resource type="Script" path="res://src/items/equipment/gear_set_data.gd" id="3_g47yy"]
+
+[sub_resource type="Resource" id="Resource_qepf3"]
+script = ExtResource("2_s3ytd")
+stat = &"max_mp"
+flat = 18.0
+
+[sub_resource type="Resource" id="Resource_j06qt"]
+script = ExtResource("2_s3ytd")
+stat = &"power"
+percent = 0.06
+
+[sub_resource type="Resource" id="Resource_oi1h6"]
+script = ExtResource("1_2iavj")
+modifiers = Array[ExtResource("2_s3ytd")]([SubResource("Resource_qepf3"), SubResource("Resource_j06qt")])
+
+[sub_resource type="Resource" id="Resource_wn2c4"]
+script = ExtResource("2_s3ytd")
+stat = &"max_hp"
+flat = 16.0
+
+[sub_resource type="Resource" id="Resource_stqkb"]
+script = ExtResource("1_2iavj")
+pieces = 4
+modifiers = Array[ExtResource("2_s3ytd")]([SubResource("Resource_wn2c4")])
+specials = Dictionary[StringName, float]({
+&"charge_time": -0.1,
+&"skill_cooldown": -0.18
+})
+text = "Skills are ready 18% sooner and charged attacks 10% sooner."
+
+[resource]
+script = ExtResource("3_g47yy")
+id = &"hourkeeper"
+display_name = "Hourkeeper"
+pieces = Array[StringName]([&"hourkeeper_cowl", &"hourkeeper_mantle", &"hourkeeper_robe", &"hourkeeper_leggings", &"hourkeeper_slippers"])
+bonuses = Array[ExtResource("1_2iavj")]([SubResource("Resource_oi1h6"), SubResource("Resource_stqkb")])

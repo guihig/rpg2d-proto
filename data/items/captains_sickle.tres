@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_srwo2"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_4rarc"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_qcr7g"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_048na"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2wr2l"]
+atlas = ExtResource("2_4rarc")
+region = Rect2(64, 1792, 16, 16)
+
+[sub_resource type="Resource" id="Resource_rn6hh"]
+script = ExtResource("3_qcr7g")
+stat = &"attack"
+flat = 12.0
+
+[sub_resource type="Resource" id="Resource_gsfij"]
+script = ExtResource("3_qcr7g")
+stat = &"crit_chance"
+flat = 0.05
+
+[sub_resource type="Resource" id="Resource_jm7g3"]
+script = ExtResource("3_qcr7g")
+stat = &"max_hp"
+flat = 6.0
+
+[resource]
+script = ExtResource("4_048na")
+weapon_type = &"sword"
+modifiers = Array[ExtResource("3_qcr7g")]([SubResource("Resource_rn6hh"), SubResource("Resource_gsfij"), SubResource("Resource_jm7g3")])
+affix_pool = ExtResource("1_srwo2")
+tier = 2
+dropped_by = "the Wrapped Captain"
+id = &"captains_sickle"
+display_name = "Captain's Sickle"
+icon = SubResource("AtlasTexture_2wr2l")
+rarity = 3
+value = 300
+description = "He never sheathed it. There was never a relief."

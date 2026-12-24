@@ -144,3 +144,23 @@ Columns: 6
 222 190 152	plaster3
 240 218 182	plaster4
 252 240 214	plaster5
+ 18  30  42	cistern0
+ 28  48  60	cistern1
+ 42  74  84	cistern2
+ 62 104 108	cistern3
+100 146 140	cistern4
+160 202 184	cistern5
+ 50  64  66	cistern6
+ 66  84  82	cistern7
+ 86 106  98	cistern8
+122 142 126	cistern9
+ 42  27  28	tomb0
+ 76  49  40	tomb1
+118  79  52	tomb2
+160 111  68	tomb3
+200 149  92	tomb4
+238 199 138	tomb5
+100  72  52	tomb6
+130  96  66	tomb7
+158 120  80	tomb8
+190 151 104	tomb9

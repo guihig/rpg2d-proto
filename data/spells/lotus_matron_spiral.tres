@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="SpellData" format=3]
+
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="1_2s87p"]
+
+[resource]
+script = ExtResource("1_2s87p")
+id = &"lotus_matron_spiral"
+display_name = "Pollen Whirl"
+kind = 3
+cast_time = 1.5
+power = 1.8
+density = 1.35
+extra = 1

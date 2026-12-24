@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="ShopData" format=3]
+
+[ext_resource type="Script" path="res://src/items/shop/shop_data.gd" id="1_iliac"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_21200"]
+[ext_resource type="Resource" path="res://data/items/plain_arrow.tres" id="3_buiar"]
+[ext_resource type="Resource" path="res://data/items/barbed_arrow.tres" id="4_xwogr"]
+[ext_resource type="Resource" path="res://data/items/superior_potion.tres" id="5_jspu5"]
+[ext_resource type="Resource" path="res://data/items/ember_elixir.tres" id="6_881yt"]
+[ext_resource type="Resource" path="res://data/items/brine_tonic.tres" id="7_vo3js"]
+
+[resource]
+script = ExtResource("1_iliac")
+id = &"cistern_trader"
+display_name = "Pell's Buckets"
+greeting = "Buckets are sold out. Everything else is only a little damp."
+stock = Array[ExtResource("2_21200")]([ExtResource("3_buiar"), ExtResource("4_xwogr"), ExtResource("5_jspu5"), ExtResource("6_881yt"), ExtResource("7_vo3js")])

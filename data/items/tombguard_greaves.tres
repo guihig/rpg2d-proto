@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_x4y63"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_5gqum"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_3vj8j"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_oadw3"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8fuep"]
+atlas = ExtResource("2_5gqum")
+region = Rect2(176, 1744, 16, 16)
+
+[sub_resource type="Resource" id="Resource_8vilp"]
+script = ExtResource("3_3vj8j")
+stat = &"defense"
+flat = 8.0
+
+[sub_resource type="Resource" id="Resource_hjndp"]
+script = ExtResource("3_3vj8j")
+stat = &"max_hp"
+flat = 10.0
+
+[resource]
+script = ExtResource("4_oadw3")
+slot = 7
+modifiers = Array[ExtResource("3_3vj8j")]([SubResource("Resource_8vilp"), SubResource("Resource_hjndp")])
+affix_pool = ExtResource("1_x4y63")
+look = &"tombguard_greaves"
+set_id = &"tombguard"
+tier = 2
+dropped_by = "the Wrapped Captain"
+id = &"tombguard_greaves"
+display_name = "Tombguard Greaves"
+icon = SubResource("AtlasTexture_8fuep")
+rarity = 3
+value = 300
+description = "They stood three hundred years. Their knees are fine."

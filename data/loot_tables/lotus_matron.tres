@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="LootTable" format=3]
+
+[ext_resource type="Script" path="res://src/items/loot_entry.gd" id="1_7sotq"]
+[ext_resource type="Resource" path="res://data/items/sluicewarden_pauldrons.tres" id="2_emeso"]
+[ext_resource type="Resource" path="res://data/items/lotusborne_sandals.tres" id="3_1onts"]
+[ext_resource type="Resource" path="res://data/items/lily_totem.tres" id="4_csyab"]
+[ext_resource type="Resource" path="res://data/items/croaking_rod.tres" id="5_38wqe"]
+[ext_resource type="Resource" path="res://data/items/dewdrop_wand.tres" id="6_dehyk"]
+[ext_resource type="Resource" path="res://data/items/reedsong.tres" id="7_mosqn"]
+[ext_resource type="Script" path="res://src/items/loot_table.gd" id="8_iwpuk"]
+
+[sub_resource type="Resource" id="Resource_avquv"]
+script = ExtResource("1_7sotq")
+item = ExtResource("2_emeso")
+
+[sub_resource type="Resource" id="Resource_w0ya0"]
+script = ExtResource("1_7sotq")
+item = ExtResource("3_1onts")
+
+[sub_resource type="Resource" id="Resource_ku81q"]
+script = ExtResource("1_7sotq")
+item = ExtResource("4_csyab")
+
+[sub_resource type="Resource" id="Resource_bg0cd"]
+script = ExtResource("1_7sotq")
+item = ExtResource("5_38wqe")
+
+[sub_resource type="Resource" id="Resource_r4xqy"]
+script = ExtResource("1_7sotq")
+item = ExtResource("6_dehyk")
+
+[sub_resource type="Resource" id="Resource_bsbx7"]
+script = ExtResource("1_7sotq")
+item = ExtResource("7_mosqn")
+
+[resource]
+script = ExtResource("8_iwpuk")
+personal = true
+entries = Array[ExtResource("1_7sotq")]([SubResource("Resource_avquv"), SubResource("Resource_w0ya0"), SubResource("Resource_ku81q"), SubResource("Resource_bg0cd"), SubResource("Resource_r4xqy"), SubResource("Resource_bsbx7")])

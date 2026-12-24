@@ -1,6 +1,7 @@
 extends RefCounted
 ## The bigger props of the open dungeons (their layouts use them by name).
-## Pixel maps: assets/_source/art/hollow.txt, burrows.txt and heart.txt.
+## Pixel maps: assets/_source/art/hollow.txt, burrows.txt, heart.txt, cistern.txt
+## and tombs.txt.
 
 const WARM: Color = Color(1.0, 0.75, 0.45)
 const TEAL: Color = Color(0.4, 1.0, 0.88)
@@ -52,5 +53,30 @@ const ALL: Dictionary[String, Array] = {
 	"weapon_rack": [Rect2i(11, 78, 2, 2), Vector2(26, 7)],
 	"ember_brazier": [Rect2i(13, 78, 1, 1), Vector2(10, 6), 2, 68, EMBER, 10.0],
 	"heart_banner": [Rect2i(15, 78, 1, 2), Vector2.ZERO],
+	# The Sunken Cistern (assets/_source/art/cistern.txt)
+	"cistern_pillar": [Rect2i(0, 113, 2, 3), Vector2(22, 9)],
+	"water_king": [Rect2i(2, 113, 2, 3), Vector2(26, 10), 1, 44, TEAL, 20.0],
+	"great_jar": [Rect2i(10, 113, 1, 2), Vector2(11, 6)],
+	"tile_lamp": [Rect2i(11, 113, 1, 2), Vector2(8, 5), 1, 76, TEAL, 22.0],
+	"reeds": [Rect2i(12, 113, 1, 2), Vector2.ZERO],
+	"glow_lily": [Rect2i(9, 115, 1, 1), Vector2.ZERO, 1, 36, VIOLET, 8.0],
+	"broken_pillar": [Rect2i(0, 116, 2, 2), Vector2(27, 9)],
+	"sluice_wheel": [Rect2i(2, 116, 2, 2), Vector2(24, 8)],
+	"reed_hut": [Rect2i(4, 116, 2, 2), Vector2(26, 9)],
+	"cup_banner": [Rect2i(8, 118, 1, 2), Vector2.ZERO],
+	"lily_pads": [Rect2i(9, 118, 2, 2), Vector2.ZERO],
+	# The Hourglass Tombs (assets/_source/art/tombs.txt)
+	"tomb_pillar": [Rect2i(4, 113, 2, 3), Vector2(22, 9)],
+	"tomb_watcher": [Rect2i(6, 113, 2, 3), Vector2(26, 10), 1, 40, GOLD, 34.0],
+	"obelisk": [Rect2i(8, 113, 1, 3), Vector2(13, 7)],
+	"hour_banner": [Rect2i(9, 113, 1, 2), Vector2.ZERO],
+	"hour_lamp": [Rect2i(13, 113, 1, 2), Vector2(9, 5), 1, 76, GOLD, 18.0],
+	"fire_bowl": [Rect2i(10, 115, 1, 1), Vector2(10, 6), 2, 68, WARM, 10.0],
+	"sarcophagus": [Rect2i(6, 116, 2, 2), Vector2(27, 13)],
+	"burial_jars": [Rect2i(8, 116, 2, 2), Vector2(26, 9)],
+	"sand_drift": [Rect2i(10, 116, 2, 2), Vector2(24, 8)],
+	"gold_hoard": [Rect2i(12, 116, 2, 2), Vector2(26, 8), 1, 48, GOLD, 10.0],
+	"great_hourglass": [Rect2i(14, 116, 2, 2), Vector2(24, 8), 1, 60, GOLD, 14.0],
+	"digger_tent": [Rect2i(0, 118, 2, 2), Vector2(26, 9)],
 }
-const FLAT: Array[String] = ["floor_web"]
+const FLAT: Array[String] = ["floor_web", "lily_pads"]

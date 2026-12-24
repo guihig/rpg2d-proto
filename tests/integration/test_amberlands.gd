@@ -45,6 +45,32 @@ func test_a_ship_sails_between_the_lands_and_back() -> void:
 		assert_gt(ships, 0, "%s has a harbor" % from)
 
 
+func test_dungeon_doors_lead_in_and_back_out() -> void:
+	for from: StringName in Lands.ALL:
+		await _sail_to(from)
+		var doors: int = 0
+		for node: Node in world.get_node(^"World").get_children():
+			var door: TravelGate = node as TravelGate
+			if door == null or not door.target_scene.begins_with("res://src/world/dungeons/"):
+				continue
+			doors += 1
+			var inside: OpenDungeon = (load(door.target_scene) as PackedScene).instantiate()
+			assert_not_null(inside.get_node_or_null(NodePath("Spawns/" + door.target_spawn)))
+			var back: Node = world.get_node_or_null(NodePath("Spawns/" + inside.exit_spawn))
+			assert_not_null(back, "%s: a place to come out" % door.title)
+			for way: Node in inside.get_node(^"World").get_children():
+				var out: TravelGate = way as TravelGate
+				if out != null and out.target_spawn == inside.exit_spawn:
+					assert_eq(out.target_scene, Lands.scene(from), door.title)
+			if back != null:
+				var gap: float = (back as Marker2D).global_position.distance_to(
+					door.global_position
+				)
+				assert_lt(gap, 64.0, "%s comes out at its door" % door.title)
+			inside.free()
+		assert_gt(doors, 1, "%s has dungeons" % from)
+
+
 func test_a_save_remembers_its_land() -> void:
 	await _sail_to(AMBER)
 	var hero: Character = GameState.character

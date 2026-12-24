@@ -1,0 +1,38 @@
+# The Sunken Cistern: drops falling a long way into old water
+bpm 80
+beats 4
+room 0.95 0.48
+play I A B A C
+voice low cello vol=-11 oct=2 pan=-0.1
+voice drip harp vol=-9 pan=0.35 oct=3 echo=0.4
+voice pad choir vol=-16 fold=bb2
+voice warm strings vol=-19 pan=0.2 fold=d3
+voice lead ocarina vol=-10 pan=-0.15 echo=0.35
+voice bell bell vol=-9 pan=0.25 echo=0.35
+voice drums kit vol=-15
+
+part I
+chords Gm | Eb | Gm | D
+low@4 ~ 1
+drip@.5 ~ 8 - - 5 - 10 - - | 12 - 8 - - - 5 -
+
+part A
+chords Gm | Eb | Bb | F | Gm | Eb | Cm | D
+low@4 ~ 1
+pad@4 ~ 1+3+5
+drip@.5 ~ 8 - - 5 - 10 - - | 12 - 8 - - - 5 -
+lead d5 g5 a5 bb5 | bb5*2 g5*2 | f5 bb5 d6*2 | c6*1.5 bb5*.5 a5*2 | d5 g5 a5 bb5 | g5*2 eb5*2 | eb5 g5 c6*2 | bb5*1.5 a5*.5 f#5*2
+
+part B
+chords Eb | F | Gm | Gm | Eb | F | Bb | D
+low ~ 1*3 5,
+warm@4 ~ 1+3+5
+drip@.5 ~ 1 5 8 10 8 5 10 8
+drums@.5 t, - - r, - - t, -
+bell g5*2 bb5*2 | a5*2 c6*2 | d6*3 bb5 | g5*4 | eb5 g5 bb5*2 | a5 f5 c6*2 | d6*2 bb5*2 | a5*2 f#5*2
+
+part C
+chords Gm | Gm | Eb | D
+low@4 ~ 1
+pad@4 ~ 1+3+5
+bell -*2 d6 bb5 | g5*4 | -*2 bb5 g5 | f#5*4

@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_0sr12"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_0fgmy"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_1vyi4"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_nlege"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8cnyc"]
+atlas = ExtResource("2_0fgmy")
+region = Rect2(80, 1744, 16, 16)
+
+[sub_resource type="Resource" id="Resource_1dh0v"]
+script = ExtResource("3_1vyi4")
+stat = &"magic"
+flat = 3.0
+
+[sub_resource type="Resource" id="Resource_8bdmn"]
+script = ExtResource("3_1vyi4")
+stat = &"max_hp"
+flat = 5.0
+
+[resource]
+script = ExtResource("4_nlege")
+slot = 4
+modifiers = Array[ExtResource("3_1vyi4")]([SubResource("Resource_1dh0v"), SubResource("Resource_8bdmn")])
+affix_pool = ExtResource("1_0sr12")
+look = &"lotusborne_mantle"
+set_id = &"lotusborne"
+tier = 2
+dropped_by = "Old Brassback"
+id = &"lotusborne_mantle"
+display_name = "Lotusborne Mantle"
+icon = SubResource("AtlasTexture_8cnyc")
+rarity = 2
+value = 120
+description = "Petals never wilt while somebody wears them."

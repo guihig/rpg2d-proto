@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_w7xf1"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_6t2hd"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_dtad2"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_h6kna"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_n7s5u"]
+atlas = ExtResource("2_6t2hd")
+region = Rect2(64, 1760, 16, 16)
+
+[sub_resource type="Resource" id="Resource_whq3w"]
+script = ExtResource("3_dtad2")
+stat = &"magic"
+flat = 7.0
+
+[sub_resource type="Resource" id="Resource_me70n"]
+script = ExtResource("3_dtad2")
+stat = &"defense"
+flat = 5.0
+
+[sub_resource type="Resource" id="Resource_swhg5"]
+script = ExtResource("3_dtad2")
+stat = &"max_hp"
+flat = 12.0
+
+[resource]
+script = ExtResource("4_h6kna")
+slot = 5
+modifiers = Array[ExtResource("3_dtad2")]([SubResource("Resource_whq3w"), SubResource("Resource_me70n"), SubResource("Resource_swhg5")])
+affix_pool = ExtResource("1_w7xf1")
+look = &"hourkeeper_robe"
+set_id = &"hourkeeper"
+tier = 2
+dropped_by = "the King of Hours"
+id = &"hourkeeper_robe"
+display_name = "Hourkeeper Robe"
+icon = SubResource("AtlasTexture_n7s5u")
+rarity = 3
+value = 300
+description = "The sand down the front never reaches the hem."

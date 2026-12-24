@@ -37,5 +37,5 @@ script = ExtResource("3_s7im4")
 id = &"the_eldertide"
 display_name = "The Eldertide"
 made_for = &"druid"
-pieces = Array[StringName]([&"eldest_root", &"springwake", &"eldertide_crown", &"heartgrove_robe"])
+pieces = Array[StringName]([&"eldest_root", &"oldest_rain", &"springwake", &"eldertide_crown", &"heartgrove_robe"])
 bonuses = Array[ExtResource("1_mct7t")]([SubResource("Resource_sic73"), SubResource("Resource_gu8hu")])

@@ -1,0 +1,53 @@
+[gd_resource type="Resource" script_class="BossData" format=3]
+
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="1_p0adw"]
+[ext_resource type="Resource" path="res://data/patterns/captain_crescent.tres" id="2_1q164"]
+[ext_resource type="Resource" path="res://data/spells/wrapped_captain_slam.tres" id="2_3eecq"]
+[ext_resource type="Resource" path="res://data/loot_tables/wrapped_captain.tres" id="3_3eecq"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="4_saeh3"]
+[ext_resource type="Resource" path="res://data/patterns/captain_ring.tres" id="5_xewrw"]
+[ext_resource type="Script" path="res://src/entities/enemies/boss/boss_data.gd" id="6_iamr7"]
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="7_pmhfg"]
+
+[sub_resource type="Resource" id="Resource_m1ymc"]
+script = ExtResource("7_pmhfg")
+max_hp = 9400
+attack = 6
+defense = 11
+move_speed = 56.0
+crit_chance = 0.0
+
+[resource]
+script = ExtResource("6_iamr7")
+title = "The Wrapped Captain"
+phase_thresholds = PackedFloat32Array(0.6, 0.3)
+phase_attacks = Array[PackedStringArray]([PackedStringArray("slam", "charge", "fan", "slam"), PackedStringArray("blink", "slam", "charge", "summon", "fan"), PackedStringArray("blink", "slam", "charge", "blink", "charge", "ring")])
+phase_cooldowns = PackedFloat32Array(1.15, 0.95, 0.7)
+phase_speed_bonus = PackedFloat32Array(0, 0.2, 0.4)
+casts = Dictionary[StringName, ExtResource("1_p0adw")]({
+&"slam": ExtResource("2_3eecq")
+})
+fan_pattern = ExtResource("2_1q164")
+ring_pattern = ExtResource("5_xewrw")
+slam_radius = 46.0
+slam_damage = 21
+slam_windup = 0.7
+charge_speed = 280.0
+charge_windup = 0.5
+charge_damage = 18
+summon_scene = "res://src/entities/enemies/tomb_guard.tscn"
+summon_count = 1
+max_adds = 1
+blink_distance = 58.0
+id = &"wrapped_captain"
+display_name = "The Wrapped Captain"
+voice = &"folk"
+stats = SubResource("Resource_m1ymc")
+xp = 560
+skill_xp_scale = 0.25
+level = 13
+loot_table = ExtResource("3_3eecq")
+gold_min = 60
+gold_max = 110
+aggro_range = 400.0
+leash_range = 9999.0

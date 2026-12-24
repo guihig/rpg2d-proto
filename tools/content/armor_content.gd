@@ -82,6 +82,7 @@ func build_items(affixes: AffixPool, items: Dictionary[StringName, ItemData]) ->
 		}
 		if not DungeonGear.armor(id).is_empty():
 			values["dropped_by"] = DungeonGear.boss_name(def[5])
+			values["tier"] = DungeonGear.armor_tier(id)
 		elif def.size() > 5:
 			values["power"] = def.slice(5)
 		if AmberItems.ARMOR.has(id):

@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_85heq"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_att5r"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_pcq0x"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_nx4f5"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gwxnv"]
+atlas = ExtResource("2_att5r")
+region = Rect2(32, 1792, 16, 16)
+
+[sub_resource type="Resource" id="Resource_4ckws"]
+script = ExtResource("3_pcq0x")
+stat = &"magic"
+flat = 11.0
+
+[sub_resource type="Resource" id="Resource_1fcs2"]
+script = ExtResource("3_pcq0x")
+stat = &"crit_chance"
+flat = 0.06
+
+[sub_resource type="Resource" id="Resource_lipoh"]
+script = ExtResource("3_pcq0x")
+stat = &"max_mp"
+flat = 6.0
+
+[resource]
+script = ExtResource("4_nx4f5")
+weapon_type = &"staff"
+modifiers = Array[ExtResource("3_pcq0x")]([SubResource("Resource_4ckws"), SubResource("Resource_1fcs2"), SubResource("Resource_lipoh")])
+affix_pool = ExtResource("1_85heq")
+tier = 2
+dropped_by = "the Glasswright"
+id = &"glassblowers_staff"
+display_name = "Glassblower's Staff"
+icon = SubResource("AtlasTexture_gwxnv")
+rarity = 3
+value = 300
+description = "Breathe out slowly."

@@ -1,0 +1,46 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_ykt1g"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_2t2mn"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_oqy5g"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_q8hu8"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cmsrn"]
+atlas = ExtResource("2_2t2mn")
+region = Rect2(128, 1792, 16, 16)
+
+[sub_resource type="Resource" id="Resource_gsf8a"]
+script = ExtResource("3_oqy5g")
+stat = &"attack"
+flat = 14.0
+
+[sub_resource type="Resource" id="Resource_61cxn"]
+script = ExtResource("3_oqy5g")
+stat = &"crit_multiplier"
+flat = 0.35
+
+[sub_resource type="Resource" id="Resource_uy0b4"]
+script = ExtResource("3_oqy5g")
+stat = &"max_hp"
+flat = 14.0
+
+[resource]
+script = ExtResource("4_q8hu8")
+weapon_type = &"axe"
+modifiers = Array[ExtResource("3_oqy5g")]([SubResource("Resource_gsf8a"), SubResource("Resource_61cxn"), SubResource("Resource_uy0b4")])
+affix_pool = ExtResource("1_ykt1g")
+made_for = &"warrior"
+specials = Dictionary[StringName, float]({
+&"charge_time": -0.15,
+&"charged_power": 0.2
+})
+power_text = "Charged attacks hit 20% harder and are ready 15% sooner."
+set_id = &"oath_of_the_sun"
+tier = 2
+dropped_by = "the King of Hours"
+id = &"noonbreaker"
+display_name = "Noonbreaker"
+icon = SubResource("AtlasTexture_cmsrn")
+rarity = 4
+value = 800
+description = "The day has two halves because of this."

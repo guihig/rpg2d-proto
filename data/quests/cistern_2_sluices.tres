@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_3wd36"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_8yd41"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="3_f1lgj"]
+
+[sub_resource type="Resource" id="Resource_aevn0"]
+script = ExtResource("1_3wd36")
+target = &"brassback"
+label = "Old Brassback (north-west)"
+
+[sub_resource type="Resource" id="Resource_0qig4"]
+script = ExtResource("1_3wd36")
+target = &"lotus_matron"
+label = "The Lotus Matron (north-east)"
+
+[resource]
+script = ExtResource("3_f1lgj")
+id = &"cistern_2_sluices"
+title = "High Water"
+giver = "Wellwarden Ishka"
+objectives = Array[ExtResource("1_3wd36")]([SubResource("Resource_aevn0"), SubResource("Resource_0qig4")])
+requires = Array[StringName]([&"cistern_1_spawn"])
+offer_lines = PackedStringArray("The lake comes up a finger every week. Two things keep it from draining.", "The kings bolted a sluice wheel to a turtle, so it would never be in the wrong place.", "And the lily lady sits on the other drain. She was asked to move. Once.")
+reminder_lines = PackedStringArray("The turtle north-west, the lady north-east. Either order.")
+complete_lines = PackedStringArray("Hear that? No, listen. It\'s going down.")
+reward_gold = 180
+reward_xp = 900
+reward_gear_rarity = 3
+reward_gear_tier = 2

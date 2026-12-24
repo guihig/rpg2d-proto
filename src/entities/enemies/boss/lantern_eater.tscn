@@ -45,7 +45,7 @@ polygon = PackedVector2Array(-12, -2, 0, -4, 12, -2, 12, 2, 0, 4, -12, 2)
 [node name="Sprite" type="Sprite2D" parent="."]
 texture = ExtResource("2_sheet")
 hframes = 37
-vframes = 33
+vframes = 54
 frame = 111
 
 [node name="Frames" type="Node" parent="." node_paths=PackedStringArray("sprite")]

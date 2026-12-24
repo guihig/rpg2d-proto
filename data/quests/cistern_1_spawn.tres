@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_yrtil"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_ajj07"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="3_gyygk"]
+
+[sub_resource type="Resource" id="Resource_lsom3"]
+script = ExtResource("1_yrtil")
+target = &"spawn_clutch"
+count = 4
+label = "Gulper spawn burst"
+
+[sub_resource type="Resource" id="Resource_aghm5"]
+script = ExtResource("1_yrtil")
+target = &"gulper"
+count = 8
+label = "Gulpers thinned out"
+
+[resource]
+script = ExtResource("3_gyygk")
+id = &"cistern_1_spawn"
+title = "Something in the Water"
+giver = "Wellwarden Ishka"
+objectives = Array[ExtResource("1_yrtil")]([SubResource("Resource_lsom3"), SubResource("Resource_aghm5")])
+offer_lines = PackedStringArray("You came down the Long Steps? Nobody does that for fun.", "The gulpers used to be this big. Then something started singing to them, east of the lake.", "Burst the spawn before it hatches. Then the frogs. Then wash your boots.")
+reminder_lines = PackedStringArray("Spawn first, frogs second. The Reed Halls, east side.")
+complete_lines = PackedStringArray("The children can hear themselves think again. So can I. It\'s awful.", "Take this.")
+reward_gold = 120
+reward_xp = 620
+reward_gear_rarity = 2
+reward_gear_tier = 2

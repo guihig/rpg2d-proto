@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_xeqqj"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_pskou"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_2c1gr"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_fa5wx"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_siif3"]
+atlas = ExtResource("2_pskou")
+region = Rect2(96, 1760, 16, 16)
+
+[sub_resource type="Resource" id="Resource_pfdxq"]
+script = ExtResource("3_2c1gr")
+stat = &"max_mp"
+flat = 12.0
+
+[sub_resource type="Resource" id="Resource_aslmt"]
+script = ExtResource("3_2c1gr")
+stat = &"move_speed"
+percent = 0.05
+
+[resource]
+script = ExtResource("4_fa5wx")
+slot = 8
+modifiers = Array[ExtResource("3_2c1gr")]([SubResource("Resource_pfdxq"), SubResource("Resource_aslmt")])
+affix_pool = ExtResource("1_xeqqj")
+look = &"hourkeeper_slippers"
+set_id = &"hourkeeper"
+tier = 2
+dropped_by = "the Sunroller"
+id = &"hourkeeper_slippers"
+display_name = "Hourkeeper Slippers"
+icon = SubResource("AtlasTexture_siif3")
+rarity = 3
+value = 300
+description = "You arrive a moment before you left."
