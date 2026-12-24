@@ -1,0 +1,100 @@
+GIMP Palette
+Name: rpg2d scenery
+Columns: 6
+# Outdoor scenery ramps, dark to light (tools/content/art_scenery.gd). The
+# number 0 step is the outline. Shadows lean blue, lights lean yellow, so the
+# foliage stays soft and cartoon-like. Kept apart from palette.gpl, whose
+# one-letter keys are for the pixel maps.
+ 22  44  50	leaf0
+ 31  77  66	leaf1
+ 47 113  68	leaf2
+ 84 154  70	leaf3
+142 198  82	leaf4
+212 232 122	leaf5
+ 34  42  50	gold0
+ 62  84  58	gold1
+104 122  58	gold2
+158 164  66	gold3
+208 200  88	gold4
+244 230 138	gold5
+ 18  36  52	pine0
+ 24  62  72	pine1
+ 34  92  86	pine2
+ 54 126  96	pine3
+ 98 168 114	pine4
+166 210 140	pine5
+ 20  30  52	dusk0
+ 30  58  78	dusk1
+ 40  88  90	dusk2
+ 64 124 100	dusk3
+110 164 112	dusk4
+172 206 134	dusk5
+ 28  40  46	bog0
+ 46  70  60	bog1
+ 74 102  66	bog2
+114 138  76	bog3
+160 176  94	bog4
+208 214 134	bog5
+ 40  24  40	bark0
+ 72  44  50	bark1
+112  70  58	bark2
+156 102  70	bark3
+198 146  94	bark4
+232 194 134	bark5
+ 40  34  52	grey0
+ 70  58  72	grey1
+104  88  92	grey2
+142 124 118	grey3
+180 162 146	grey4
+214 200 178	grey5
+ 18  14  28	char0
+ 34  28  44	char1
+ 54  46  64	char2
+ 80  70  88	char3
+112 100 116	char4
+150 138 150	char5
+ 34  30  50	rock0
+ 62  58  84	rock1
+ 92  90 118	rock2
+130 130 154	rock3
+172 172 190	rock4
+212 212 220	rock5
+ 38  28  50	cliff0
+ 66  54  76	cliff1
+ 96  82  98	cliff2
+132 116 122	cliff3
+174 156 148	cliff4
+218 202 178	cliff5
+ 22  18  34	slag0
+ 42  34  54	slag1
+ 62  52  74	slag2
+ 88  74  94	slag3
+122 102 118	slag4
+164 140 148	slag5
+ 58 122  66	grass1
+ 68 136  68	grass2
+ 82 150  72	grass3
+112 176  84	grass4
+ 36  82  60	grass0
+ 72 100  62	moss1
+ 82 112  66	moss2
+ 96 124  70	moss3
+124 148  82	moss4
+ 46  68  56	moss0
+ 84  76  98	ash1
+ 96  88 110	ash2
+108  99 120	ash3
+140 128 146	ash4
+ 48  42  64	ash0
+ 30  62 112	water0
+ 52 112 180	water2
+150 214 236	water3
+ 98 164 214	water4
+ 24  46  50	mud0
+ 44  88  86	mud2
+112 142 104	mud3
+ 78 122 108	mud4
+126  30  40	lava0
+226  88  48	lava2
+246 140  60	lava3
+255 206 104	lava4

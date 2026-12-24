@@ -1,7 +1,8 @@
 extends SceneTree
 ## Bot that plays the test room through the real input actions, for smoke tests
 ## and recordings (it presses the same actions a player would).
-##   godot --path . -s tools/autoplay.gd -- [secs] [class] [mode] [noecho] [noskills] [lv<N>]
+##   godot --path . -s tools/autoplay.gd -- [secs] [class] [mode] [noecho] [noskills] [notalents]
+##     [build=<talent key>,...] [lv<N>]
 ## Modes: hub, boss, burrows, hollow, meadow, wood, mire, ridge.
 ## With "boss" it starts in the Warden's raid arena (the Warden is level 9) with a
 ## level 8 character (or the level given as "lv<N>") with a rare weapon and
@@ -28,6 +29,9 @@ extends SceneTree
 ##   godot --path . -s tools/autoplay.gd --write-movie out.avi --fixed-fps 30 -- 15 mage
 ## Saves go to user://autoplay_saves/ so a real save is never touched.
 ## Prints a summary at the end.
+## Talents: the class's own first, then its wedge. "build=might_iron_vow,..."
+## (keys from data/talents/wheel.tres) goes for those first; "notalents" spends
+## nothing, to compare against. "lv<N>" also gives matching combat skill levels.
 ## NOTE: no game class names (Player, Enemy…) in this file. In -s mode this script
 ## compiles before the autoloads exist, and referencing classes that use them
 ## (EventBus, GameState…) would fail to compile. Use groups + duck typing.
@@ -77,24 +81,26 @@ const HUB_TOUR: Array[Dictionary] = [
 	{"to": Vector2(792, 616)},
 	{"tap": &"interact", "wait": 1.5},
 ]
-## Open-world hunts: mode -> [character level, zone rect (cells), start marker,
+## Open-world hunts: mode -> [character level, region id, start marker,
 ## best weapon rarity the bot gets for its class (what a player would have found)].
 const HUNTS: Dictionary = {
-	"meadow": [2, Rect2(-33, -24, 96, 72), &"WaystoneBurrows", 0],
-	"wood": [4, Rect2(-33, -96, 96, 72), &"WaystoneThornwatch", 1],
-	"mire": [6, Rect2(63, -24, 96, 72), &"WaystoneMirestead", 2],
-	"ridge": [8, Rect2(63, -96, 96, 72), &"WaystoneEmberwatch", 2],
+	"meadow": [2, &"hearthmeadow", &"WaystoneBurrows", 0],
+	"wood": [4, &"whisperwood", &"WaystoneThornwatch", 1],
+	"mire": [6, &"mirefen", &"WaystoneMirestead", 2],
+	"ridge": [8, &"ashen_ridge", &"WaystoneEmberwatch", 2],
 }
 ## "gather": Gathering XP for the level a player would have by each zone
 ## (levels 1, 3, 5, 7; XpCurve.skill_xp_for_level).
 const GATHER_XP: Dictionary = {"meadow": 0, "wood": 174, "mire": 388, "ridge": 650}
 ## Hunt pathfinding grid: cells covering every outdoor zone.
-const NAV_REGION: Rect2i = Rect2i(-40, -100, 205, 155)
+const NAV_REGION: Rect2i = Rect2i(-81, -132, 288, 216)
 const NAV_CELL: float = 16.0
 ## A person can't dodge every bullet: at most one dodge this often (seconds).
 const DODGE_EVERY: float = 0.8
 const SPIN_EVERY: float = 3.5
 const CHARGE_TIME: float = 0.55
+## A guess at how combat skills keep up with the level (9 -> 15).
+const SKILL_LEVELS_PER_LEVEL: float = 1.7
 
 var _duration: float = 15.0
 var _time: float = 0.0
@@ -110,6 +116,14 @@ var _next_dodge: float = 0.0
 var _potions: int = 0
 var _echoes: int = 0
 var _skills_used: int = 0
+## "build=<key>,<key>": talents to take first (TalentWheel.keys).
+var _build: PackedStringArray = []
+var _build_spots: Array[int] = []
+var _talent_goals: Array[int] = []
+## Points left over after the last look: nothing was cheap enough.
+var _points_kept: int = 0
+## "notalents": leave every point unspent (to compare against).
+var _no_talents: bool = false
 ## "noskills": never press keys 1–3 (to compare against).
 var _no_skills: bool = false
 ## Short gap between skill presses (a press can land during an attack and be
@@ -130,8 +144,8 @@ var _level: Node
 var _exiting: bool = false
 ## Open-world hunting ("wood"): camps already visited, and a stuck check.
 var _hunt: bool = false
-## Where the hunted camps are (map pixels).
-var _hunt_area: Rect2 = Rect2()
+## The region whose camps are hunted.
+var _hunt_region: StringName = &""
 var _visited: Array[Node] = []
 var _last_spot: Vector2 = Vector2.ZERO
 var _stuck_timer: float = 0.0
@@ -169,6 +183,10 @@ func _initialize() -> void:
 	var character: Object = root.get_node(^"GameState").call(&"new_character", _class_id)
 	_ranged = character.get(&"class_data").get(&"attack_style") == 1
 	_no_skills = "noskills" in args
+	_no_talents = "notalents" in args
+	for arg: String in args:
+		if arg.begins_with("build="):
+			_build = arg.trim_prefix("build=").split(",")
 	if "night" in args:
 		character.get(&"clock").call(&"set_hour", 22.0)
 	elif "dusk" in args:
@@ -198,7 +216,7 @@ func _initialize() -> void:
 		var hunt: Array = HUNTS[args[2]]
 		_level_up(character, _level_arg(args, hunt[0]))
 		_gear_up(character, hunt[3])
-		_hunt_area = Rect2((hunt[1] as Rect2).position * 16.0, (hunt[1] as Rect2).size * 16.0)
+		_hunt_region = hunt[1]
 		root.get_node(^"GameState").set(&"spawn_point", hunt[2])
 		change_scene_to_file(HUB_SCENE)
 	elif args.size() > 2 and args[2] in ["burrows", "hollow"]:
@@ -393,14 +411,40 @@ func _drive_ranged(player: Node2D, enemy: Node2D, distance: float) -> void:
 		_attack_timer = 0.3
 
 
-## Greedy: first node in branch order that takes a point, repeatedly.
+## Spends points on the talents named by "build=" first, then the class's own,
+## then its wedge's major talents and capstones (each with the path to it).
 func _spend_talents(character: Object) -> void:
 	var book: Object = character.get(&"talents")
-	if book.call(&"points_free") <= 0:
-		return
-	for talent: Resource in character.get(&"class_data").get(&"talents"):
-		if book.call(&"learn", talent):
+	var free: int = book.call(&"points_free")
+	if _no_talents or free <= 0 or free == _points_kept:
+		return  # looking for a path every frame is slow
+	_points_kept = free
+	if _talent_goals.is_empty():
+		_talent_goals = _plan_talents(book.get(&"wheel"))
+	for spot: int in _talent_goals:
+		if book.call(&"has", spot):
+			continue
+		if book.call(&"learn", spot):
+			_points_kept = 0
 			return
+		if spot in _build_spots:
+			return  # save up for it
+
+
+func _plan_talents(wheel: Resource) -> Array[int]:
+	var keys: Array = wheel.get(&"keys")
+	for key: String in _build:
+		if keys.has(StringName(key)):
+			_build_spots.append(keys.find(StringName(key)))
+		else:
+			push_warning("build: no talent '%s'" % key)
+	var goals: Array[int] = _build_spots.duplicate()
+	for kind: int in [2, 1, 3]:  # class, major, capstone (TalentData.Kind)
+		for spot: int in keys.size():
+			var talent: Resource = wheel.get(&"talents")[spot]
+			if talent.get(&"kind") == kind and wheel.call(&"class_of", spot) == _class_id:
+				goals.append(spot)
+	return goals
 
 
 ## Dodges sideways from the closest enemy bullet about to hit (at most once
@@ -610,6 +654,11 @@ func _gear_up(character: Object, max_rarity: int) -> void:
 func _level_up(character: Object, target: int) -> void:
 	while int(character.get(&"level")) < target:
 		character.call(&"add_xp", character.call(&"xp_to_next"))
+	# Combat skills a hero this far would have (they give talent points too).
+	for skill: StringName in [character.get(&"class_data").get(&"main_skill"), &"defense"]:
+		var skill_target: int = roundi(target * SKILL_LEVELS_PER_LEVEL)
+		while int(character.call(&"skill_level", skill)) < skill_target:
+			character.call(&"add_skill_xp", skill, 50)
 
 
 ## Open world: walk to the closest camp in the hunt area not visited yet,
@@ -623,7 +672,7 @@ func _walk_to_camp(player: Node2D, delta: float) -> void:
 		if camp == null or not camp.name.begins_with("Camp") or camp in _visited:
 			continue
 		var at: Vector2 = camp.call(&"center")
-		if not _hunt_area.has_point(at):
+		if not _in_hunt_region(at):
 			continue
 		var d: float = at.distance_to(player.global_position)
 		if best == null or d < best_at.distance_to(player.global_position):
@@ -687,7 +736,7 @@ func _closest_gather_node(player: Node2D) -> Node2D:
 		if (
 			not spot.call(&"can_pick")
 			or _ignored.get(spot, 0.0) > _time
-			or not _hunt_area.has_point(spot.global_position)
+			or not _in_hunt_region(spot.global_position)
 			or spot.get(&"data").call(&"check", character, true) != 0
 		):
 			continue
@@ -767,6 +816,10 @@ func _build_nav() -> void:
 			var grid: Vector2i = Vector2i((at / NAV_CELL).floor())
 			if _nav.is_in_boundsv(grid):
 				_nav.set_point_solid(grid)
+
+
+func _in_hunt_region(at: Vector2) -> bool:
+	return (current_scene.call(&"zone_at", at) as Resource).get(&"id") == _hunt_region
 
 
 func _closest_enemy(player: Node2D, area: Rect2 = Rect2()) -> Node2D:

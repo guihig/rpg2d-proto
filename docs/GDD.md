@@ -16,7 +16,7 @@ by using them and grow a character that feels distinctly yours.
 |---|---|---|
 | Shining Soul II | Hub town ↔ dungeons, class choice, **charged attacks**, equippable "souls" every class can use, weapon-type skills | "Echoes": rare equippable spirits with an active ultimate and a passive bonus |
 | Realm of the Mad God | Bullet-pattern enemies, fast move-shoot-loot loop, tiered loot bags, permadeath | Permadeath is an **optional Hardcore mode** only |
-| World of Warcraft | Distinct class identity, quest givers, elites and bosses with mechanics and telegraphs, talents | Small talent tree per class (≈ 3 branches × 5 nodes) |
+| World of Warcraft | Distinct class identity, quest givers, elites and bosses with mechanics and telegraphs, talents | A talent wheel shared by the classes |
 | RuneScape | Skills levelled by use, gathering and crafting | 3–4 non-combat skills (Mining, Herbalism, Smithing, Alchemy) that feed gear and consumables |
 
 ## Core loop
@@ -30,7 +30,7 @@ Hub (shop, craft, quests, stash) → choose a dungeon → fight, loot and level 
 - **Summoner**: weak bolts. Charged **Bind Spirit** (mana): spirits orbit you and shoot nearby enemies for 15 s (2 at a time). Uses rods and wands.
 - **Druid**: sturdy caster with short thorn spreads. Charged **Bloom** (mana): heal yourself and burst a ring of thorns. Uses totems and staffs.
 
-Each class has a basic attack, a charged attack, 3 active skills, 1 Echo slot and a talent tree.
+Each class has a basic attack, a charged attack, 3 active skills, 1 Echo slot and a start on the talent wheel.
 
 Active skills (keys 1–3; unlock at levels 1 / 3 / 5; cooldown, some cost mana):
 | Class | 1 | 2 | 3 |
@@ -67,7 +67,10 @@ Warrior and Rogue skills cost no mana (their pools are tiny); cooldowns gate the
   moonpetals open. Risk for reward; nothing forces you out at night. Campfires (Haven and
   the outposts) let you rest until dawn or nightfall.
 - Enemies show their level, colored by how it compares to yours (WoW-style con colors).
-- Talents: one point per character level.
+- Talents: one big circular wheel shared by all classes. Each class starts at its own point,
+  has ten talents only it can take, and can grow into any other wedge. Two points per character
+  level after the first, plus one per 5 levels of the class's attack skill and of Defense.
+  Refunds are free. Every capstone has a cost.
 
 ## Scope
 **MVP / vertical slice:** 1 hub, 2 dungeons + 1 boss, 3 classes, ~30 items, 6 enemy types, save/load.

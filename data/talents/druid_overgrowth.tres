@@ -8,6 +8,8 @@ script = ExtResource("2_lqspn")
 id = &"druid_overgrowth"
 display_name = "Overgrowth"
 description = "Bloom fires 6 more thorns."
-level_required = 7
-special = &"extra_charged_shots"
-special_value = 6.0
+kind = 2
+glyph = &"leaf"
+specials = Dictionary[StringName, float]({
+&"extra_charged_shots": 6.0
+})

@@ -48,9 +48,6 @@ enum AttackStyle { MELEE, RANGED }
 @export var skills: Array[SkillData] = []
 ## Equipped (if possible) or added to the inventory on character creation.
 @export var starting_items: Array[ItemData] = []
-## Talent branch, in unlock order (each node needs the previous one).
-@export var talents: Array[TalentData] = []
-@export var talent_branch_name: String = ""
 
 
 func stats_at_level(level: int) -> StatBlock:
@@ -65,10 +62,3 @@ func can_use(item: ItemData) -> bool:
 	if equipment != null and equipment.is_armor():
 		return true  # any class wears any armor; it changes the look
 	return equipment != null and equipment.weapon_type in allowed_weapon_types
-
-
-func find_talent(id: StringName) -> TalentData:
-	for talent: TalentData in talents:
-		if talent.id == id:
-			return talent
-	return null

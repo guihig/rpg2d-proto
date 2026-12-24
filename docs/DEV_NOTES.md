@@ -201,7 +201,41 @@ weak spots, and ideas not yet done. Update it when you finish a feature (alongsi
     there are front, back and side views, tested by where the eyes are. The shapes also
     broke up at 18 px (squashed eyes), so heroes are hand-drawn pixel pieces now
     (`assets/_source/heroes/`, `HeroPieces`, `HeroSheet`, `HeroMotion`); 25 frames per view
-    instead of 8. `PuppetParts`/`PuppetRenderer` stay for props and armor icons.
+    instead of 8. `PuppetParts`/`PuppetRenderer` stay for the armor icons.
+
+- **Scenery redraw** (2026-12-23): user: the trees "look like made by a child", props and
+  scenery mix "in a junk way", the dungeon entrance overlaps the background; wanted pixel art
+  mixed with cartoon in the spirit of Archvale and Shining Soul II. New scenery sheet and
+  generator, quieter ground, two-tile cliffs, and placement rules in `scenery_planner.gd`.
+  The old cave picture was 32 px tall on an 8 px cliff, so it could only ever overlap: now
+  faces are 32 px and the builder raises a hill where an entrance has none (the raid gate used
+  to stand in an open field). Grass runs up to the water, which removed the brown rings around
+  every pool. Bots (60 s, wood/mire/ridge; 110 s hub): no deaths, the hub bot still reaches
+  the Burrows.
+- **Talent wheel, first part** (2026-12-23, user request: "a massive circular talent tree"):
+  one wheel for all six classes replaces the branches (the user picked shared over one wheel
+  per class). Built: 408 small talents, 60 class talents, and the Might and Arcane major
+  talents and capstones. The other four wedges show their major talents and capstones as "Not
+  made yet" until the user has played this part. Two skill bugs went with it: bursts shared
+  one emitter, so a second cast cut off the first one's waves, and leaving a dodge ended Smoke
+  Veil's protection. Version 1 saves get all their points back.
+
+- **New UI, part 1: the HUD** (2026-12-23): user picked a "wooden bar and book" UI, then "two
+  lanterns" for life and mana, because orbs were "too close to path of exile". Life is a hearth
+  flame and mana a spirit flame, one at each end of a plank with skills 1–3, the Echo (R) and
+  the potion (Q). The minimap is round in the top right with the clock on a sign, quests are
+  under it, the boss plaque is at the top. Dropped from the screen: the bag strip (a "Bag full"
+  sign replaces it), gold (now on the bag screen), the class name, and the key line (shown only
+  at level 1). The bar and the plaque fade while the hero is behind them.
+  A blackletter title font was tried and dropped: "Warden" read as "Marden".
+- **New UI, part 2: the book** (2026-12-24): every menu is an open paper book in a leather
+  cover. Bag (I), talents (T), skills (P), quests (L, new) and map (M) are pages with tabs;
+  a page's key opens it, turns to it, or closes it, and PageUp/PageDown (LB/RB) turn pages.
+  Shop, stash and crafting use the same paper without tabs. The wheel keeps the whole screen
+  in a wooden frame: a page is too small for 528 spots. The bag says what changes against
+  the gear you wear. The HUD hides while a menu or dialogue is open. Tiny5 is the project's
+  default font, so world text (level tags, damage, names) uses it too.
+
 ## Design decisions and why
 - **Crafting** (`tools/content/craft_content.gd`):
   - Recipes make items that also drop, so crafting is a reliable path to gear, not the only
@@ -217,6 +251,13 @@ weak spots, and ideas not yet done. Update it when you finish a feature (alongsi
   - The new drops had to fit the "< 0.5 items per kill" test: shades and wisps got a higher
     nothing weight (12 and 10), so they now drop a bit less of everything else. Spiders drop
     silk on top (~0.36 items per kill, was ~0.28).
+- **Talent wheel:**
+  - Points come from levels and from the skills you fight with, so using your weapon also
+    grows the wheel. Smithing, Gathering and Alchemy give none.
+  - Buying a far spot buys the path to it; refunds are free and drop what gets cut off. Trying
+    builds should cost nothing while numbers still move.
+  - Cooldown talents stop at 40% of the original and buffs at 70% uptime (`SkillTuner`).
+  - Glyphs are drawn at runtime (`TalentGlyphs`), not in the atlas.
 - **Drop rates** were lowered on purpose (user request). Potions are now scarcer, so the
   potion economy is the main thing to watch.
 
@@ -299,11 +340,23 @@ the numbers to compare classes and catch regressions, not as absolute difficulty
   322–356. Reproduce: `autoplay.gd -- 150 <class> <zone> [noskills]`.
 - **Raid (8× HP Warden, level 9; bot with a rare weapon, Wisp Echo, 5 potions):** every
   class wins at level 8 and 9 in 34–70 s; with 1 potion about half die once.
+- **Talent wheel** (ridge, level 9, 90 s, four or more runs each; wheel vs the old branches):
+  Warrior 23–27 → 32–36 kills and ~316 → ~525 XP/min; Mage 29–34 → 31–32 kills and ~418 →
+  ~454 XP/min. The bot's wheel hero also starts with combat skills at 15, the old one at 1;
+  a Warrior with the skills but no talents got 25 kills. Warden at level 9: Warrior 33 → 29 s,
+  Mage 32 → 27 s (one run each). Fights give about 12–20 melee XP per character XP, so expect
+  ~25 points at level 9 and up to 78 at level 30 with both skills at 50.
 
 ## Known issues / weak spots
+- The Warrior gains far more from the wheel than the Mage; numbers are first drafts.
+- The bot can't judge builds: it buys the class talents, then its own wedge.
+- Tall trees hide whoever stands right behind them (the crowns are bigger than before). If
+  that hurts fights, fade a crown when the player is under it.
+- One land (2026-12-23): the outer lands are thin on things to do (camps, herbs and four
+  landmarks, no waystones, quests or folk yet), and nothing but enemy levels warns you at
+  the High Pass.
 - Heroes walk and idle, but attacks are still the rotating weapon icon, and sprites only
   face left/right. The bot's test room still uses the old square walls (it's a dev room).
-  The HUD still uses Godot's default font.
 - No audio yet.
 - The top-down bot can't aim ranged attacks (should fake mouse input).
 - Mage is fragile in packed rooms.
@@ -312,15 +365,14 @@ the numbers to compare classes and catch regressions, not as absolute difficulty
 ## Ideas not done yet
 - Audio pass; art follow-ups (attack frames; see `ART_PIPELINE.md`). Lighting ideas:
   glowing projectiles that light the floor; the Warden's glow could flare on its roars.
-- Talents: the other two branches per class (GDD: 3 × 5); talents that modify skills.
-- Class skills follow-ups: skill ranks/upgrades, skill-specific sounds and hit effects
-  (bursts reuse the plain projectile look), a gamepad binding for skills 1 and 3 (only
-  skill 2 has one), the bot never uses Blink to escape well (it only blinks when
+- Talent wheel: the other four wedges, then a balance pass; saved builds.
+- Class skills follow-ups: skill-specific sounds and hit effects
+  (bursts reuse the plain projectile look), the bot never uses Blink to escape well (it only blinks when
   already facing away).
 - Crafting, next steps: upgrading an item's affixes at the forge; Alchemy beyond healing
   (buffs, mana once spells use it); gathering tools or a short channel time; nodes that
   remember being picked across a reload.
-- Item tooltips that compare with what's equipped; armor with real stats/affixes as drops
+- Armor with real stats/affixes as drops
   (rare armor looks, recolors); a "transmog"-style look override; accessory slots.
 - Druid and smith prebaked looks are a bit uniformly brown.
 - Open world: wandering enemies/patrols; enemy level shown on the enemy; a minimap; the

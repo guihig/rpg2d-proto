@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="TalentData" format=3]
+
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="1_oakhj"]
+[ext_resource type="Script" path="res://src/progression/talents/talent_data.gd" id="2_3fn2h"]
+
+[resource]
+script = ExtResource("2_3fn2h")
+id = &"shadow_ghost_step"
+display_name = "Ghost Step"
+description = "Untouchable 0.2 s longer after dashes and blinks."
+kind = 1
+glyph = &"ghost"
+finished = false

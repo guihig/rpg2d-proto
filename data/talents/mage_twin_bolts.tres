@@ -7,7 +7,9 @@
 script = ExtResource("2_i0h1r")
 id = &"mage_twin_bolts"
 display_name = "Twin Bolts"
-description = "Basic bolts fire an extra bolt."
-level_required = 4
-special = &"extra_shots"
-special_value = 1.0
+description = "Basic attacks fire an extra bolt."
+kind = 2
+glyph = &"bolt"
+specials = Dictionary[StringName, float]({
+&"extra_shots": 1.0
+})

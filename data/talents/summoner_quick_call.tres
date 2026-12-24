@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="TalentData" format=3]
+
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="1_t0ap3"]
+[ext_resource type="Script" path="res://src/progression/talents/talent_data.gd" id="2_5w0yc"]
+
+[resource]
+script = ExtResource("2_5w0yc")
+id = &"summoner_quick_call"
+display_name = "Quick Call"
+description = "Call the Pack cooldown -20%."
+kind = 2
+glyph = &""
+level_required = 3
+skill_id = &"call_the_pack"
+skill_changes = Dictionary[StringName, Vector2]({
+&"cooldown": Vector2(0, -0.2)
+})

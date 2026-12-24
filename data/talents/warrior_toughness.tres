@@ -6,12 +6,13 @@
 [sub_resource type="Resource" id="Resource_3y4ph"]
 script = ExtResource("1_0tw55")
 stat = &"defense"
-flat = 2.0
+flat = 4.0
 
 [resource]
 script = ExtResource("2_67sah")
 id = &"warrior_toughness"
 display_name = "Toughness"
-description = "+2 defense per rank."
-max_rank = 3
+description = "+4 defense."
+kind = 2
+glyph = &"shield"
 modifiers = Array[ExtResource("1_0tw55")]([SubResource("Resource_3y4ph")])

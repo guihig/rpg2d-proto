@@ -6,7 +6,8 @@
 script = ExtResource("1_xyq78")
 id = &"mirefen"
 display_name = "Mirefen"
-rect = Rect2i(63, -24, 96, 72)
+hearts = PackedVector3Array(98, 24, 29, 142, 14, 32, 74, 58, 14, 88, -22, 17)
+label = Vector2i(122, 20)
 level_min = 5
 level_max = 7
 tint = Color(0.74, 0.8, 0.72, 1)

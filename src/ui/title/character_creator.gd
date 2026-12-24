@@ -70,19 +70,17 @@ func _process(delta: float) -> void:
 func _draw() -> void:
 	if _class == null:
 		return
-	UiTheme.draw_text(
+	PixelText.draw_title(
 		self,
-		Vector2(0, 52),
-		"Create your %s" % _class.display_name,
-		UiTheme.ACCENT,
-		UiTheme.FONT_SIZE,
-		HORIZONTAL_ALIGNMENT_CENTER,
-		size.x
+		Vector2(size.x / 2.0, 52),
+		"Create your %s" % _class.display_name.to_lower(),
+		HeroBar.GOLD
 	)
 	var frame: Vector2 = Vector2(HeroSheet.W, HeroSheet.H)
 	var shown: Vector2 = frame * PREVIEW_SCALE
-	draw_rect(Rect2(PREVIEW_AT - Vector2(6, 6), shown + Vector2(12, 12)), UiTheme.PANEL)
-	draw_rect(Rect2(PREVIEW_AT - Vector2(6, 6), shown + Vector2(12, 12)), UiTheme.BORDER, false)
+	draw_style_box(
+		BookArt.patch(BookSheet.CARD), Rect2(PREVIEW_AT - Vector2(6, 6), shown + Vector2(12, 12))
+	)
 	# Turn around like a mannequin: each view stands for a moment, then walks.
 	var view: int = PREVIEW_VIEWS[int(_time / PREVIEW_VIEW_TIME) % PREVIEW_VIEWS.size()]
 	var index: int = int(_time * FrameAnimator.IDLE_FPS) % HeroMotion.IDLE_COUNT
@@ -94,14 +92,12 @@ func _draw() -> void:
 	draw_texture_rect_region(
 		sheet, Rect2(PREVIEW_AT, shown), Rect2(Vector2(index * frame.x, 0), frame)
 	)
-	UiTheme.draw_text(
+	PixelText.draw(
 		self,
-		Vector2(0, 254),
-		"Up/Down: choose  ·  Left/Right: change  ·  Esc: back",
-		UiTheme.TEXT_DIM,
-		UiTheme.FONT_SIZE,
-		HORIZONTAL_ALIGNMENT_CENTER,
-		size.x
+		Vector2(size.x / 2.0, 254),
+		"Up/Down: choose   Left/Right: change   Esc: back",
+		PixelText.CREAM,
+		PixelText.Align.CENTER
 	)
 
 

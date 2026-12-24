@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="TalentData" format=3]
+
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="1_gowpv"]
+[ext_resource type="Script" path="res://src/progression/talents/talent_data.gd" id="2_5m0t2"]
+
+[resource]
+script = ExtResource("2_5m0t2")
+id = &"spirit_eager_dead"
+display_name = "Eager Dead"
+description = "Spirits shoot 20% faster."
+kind = 1
+glyph = &"ghost"
+finished = false

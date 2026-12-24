@@ -1,15 +1,17 @@
 class_name Minimap
 extends CanvasLayer
-## The corner minimap in the open world (open world phase 8): the world map
+## The round minimap in the open world's top-right corner: the world map
 ## picture (1 px per cell) around you at MAP_SCALE, with discovered waystones,
-## rest spots, herbs you can pick and enemies near you. The Overworld adds it.
+## rest spots, herbs you can pick and enemies near you, in a brass ring with
+## the time of day on a sign below. The Overworld adds it.
 
 const MAP_PATH: String = "res://assets/sprites/world_map.png"
-const SIZE: Vector2 = Vector2(76, 56)
+const GROUP: StringName = &"minimap"
 ## Screen px per map cell.
 const MAP_SCALE: float = 2.0
-## Bottom-right, above the key hints.
-const POS: Vector2 = Vector2(480 - 6 - 76, 256 - 4 - 56)
+const CENTER: Vector2 = Vector2(444, 36)
+const RADIUS: float = float(HudSheet.MAP_RADIUS)
+const EDGE_POINTS: int = 48
 const PLAYER_COLOR: Color = Color.WHITE
 const ENEMY_COLOR: Color = Color("ff5a4a")
 const STONE_COLOR: Color = Color(0.45, 1.0, 0.9)
@@ -25,6 +27,7 @@ var _time: float = 0.0
 
 func _ready() -> void:
 	layer = 9
+	add_to_group(GROUP)
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	_texture = load(MAP_PATH) if ResourceLoader.exists(MAP_PATH) else null
 	_canvas = Control.new()
@@ -41,49 +44,55 @@ func _process(delta: float) -> void:
 	_canvas.queue_redraw()
 
 
-## Where world position `at` lands on the screen (may be outside the frame).
+## Where world position `at` lands on the screen (may be outside the ring).
 func to_screen(at: Vector2, center: Vector2) -> Vector2:
-	return POS + SIZE / 2.0 + (at - center) / 16.0 * MAP_SCALE
+	return CENTER + (at - center) / 16.0 * MAP_SCALE
 
 
 func _draw_map() -> void:
-	var player: Node2D = get_tree().get_first_node_in_group(Player.GROUP) as Node2D
+	var player: Player = get_tree().get_first_node_in_group(Player.GROUP) as Player
 	if player == null:
 		return
 	var center: Vector2 = player.global_position
-	var frame: Rect2 = Rect2(POS, SIZE)
-	_canvas.draw_rect(frame.grow(2), Color(0.05, 0.03, 0.08, 0.85))
-	_canvas.draw_rect(frame, Color(0.02, 0.02, 0.03))
-	if _texture != null:
-		var view: Vector2 = SIZE / MAP_SCALE
-		var src: Rect2 = Rect2(center / 16.0 - Vector2(map_origin) - view / 2.0, view)
-		var inside: Rect2 = src.intersection(Rect2(Vector2.ZERO, _texture.get_size()))
-		if inside.has_area():
-			var dest: Rect2 = Rect2(
-				POS + (inside.position - src.position) * MAP_SCALE, inside.size * MAP_SCALE
-			)
-			_canvas.draw_texture_rect_region(_texture, dest, inside)
-	_dots(&"gather_nodes", center, frame, HERB_COLOR, 1.0, _can_pick)
-	_dots(&"rest_spots", center, frame, REST_COLOR, 1.5, Callable())
-	_dots(&"waystones", center, frame, STONE_COLOR, 1.5, _discovered)
-	_dots(Enemy.GROUP, center, frame, ENEMY_COLOR, 1.0, _alive)
-	var blink: float = 0.6 + 0.4 * sin(_time * 6.0)
+	_draw_picture(center)
+	_dots(&"gather_nodes", center, HERB_COLOR, 1.0, _can_pick)
+	_dots(&"rest_spots", center, REST_COLOR, 1.5, Callable())
+	_dots(&"waystones", center, STONE_COLOR, 1.5, _discovered)
+	_dots(Enemy.GROUP, center, ENEMY_COLOR, 1.0, _alive)
+	var blink: float = 0.85 + 0.15 * sin(_time * 6.0)
+	_canvas.draw_rect(Rect2(CENTER - Vector2(2.5, 2.5), Vector2(5, 5)), PixelText.INK)
 	_canvas.draw_rect(
-		Rect2(POS + SIZE / 2.0 - Vector2(1.5, 1.5), Vector2(3, 3)), PLAYER_COLOR * blink
+		Rect2(CENTER - Vector2(1.5, 1.5), Vector2(3, 3)), PLAYER_COLOR.darkened(1.0 - blink)
 	)
-	_canvas.draw_rect(frame.grow(1), UiTheme.BORDER, false, 1.0)
+	var ring: Rect2i = HudSheet.MAP_RING
+	HudArt.piece(_canvas, ring, CENTER - Vector2(ring.size / 2))
+	HudArt.clock_sign(_canvas, CENTER + Vector2(0, RADIUS - 3.0), player.character.clock)
 
 
-## A dot for each node in `group` inside the frame that passes `keep`.
-func _dots(
-	group: StringName, center: Vector2, frame: Rect2, color: Color, half: float, keep: Callable
-) -> void:
+## The map picture cut to the ring's hole. Past the picture's edge its border
+## (open sea) repeats.
+func _draw_picture(center: Vector2) -> void:
+	if _texture == null:
+		_canvas.draw_circle(CENTER, RADIUS, PixelText.INK)
+		return
+	var middle: Vector2 = center / 16.0 - Vector2(map_origin)
+	var points: PackedVector2Array = []
+	var uvs: PackedVector2Array = []
+	for i: int in EDGE_POINTS:
+		var spoke: Vector2 = Vector2.from_angle(TAU * i / EDGE_POINTS) * (RADIUS + 1.0)
+		points.append(CENTER + spoke)
+		uvs.append((middle + spoke / MAP_SCALE) / _texture.get_size())
+	_canvas.draw_colored_polygon(points, Color.WHITE, uvs, _texture)
+
+
+## A dot for each node in `group` inside the ring that passes `keep`.
+func _dots(group: StringName, center: Vector2, color: Color, half: float, keep: Callable) -> void:
 	for node: Node in get_tree().get_nodes_in_group(group):
 		var item: Node2D = node as Node2D
 		if item == null or (keep.is_valid() and not keep.call(item)):
 			continue
 		var at: Vector2 = to_screen(item.global_position, center).floor()
-		if frame.grow(-half).has_point(at):
+		if at.distance_to(CENTER) <= RADIUS - half:
 			_canvas.draw_rect(Rect2(at - Vector2(half, half), Vector2(half, half) * 2.0), color)
 
 

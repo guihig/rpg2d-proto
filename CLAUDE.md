@@ -38,7 +38,8 @@ Read these before working on a feature:
   frames), generated
   by `tools/build_art.gd` from `assets/_source/palette.gpl` and the pixel maps in
   `assets/_source/art/*.txt` and `assets/_source/heroes/*.txt`. Style rules and the slot map are in
-  `docs/ART_PIPELINE.md`. Never hand-edit the PNG.
+  `docs/ART_PIPELINE.md`. Outdoor scenery has its own sheet, `assets/tilesets/scenery.png`
+  (`tools/content/art_scenery.gd`, `scenery_sheet.gd`). Never hand-edit the PNGs.
 - Architecture: composition first (component nodes), a finite state machine per actor, an
   EventBus autoload for cross-system signals, and custom `Resource`s for all game data.
 - Data-driven: classes, items, enemies, bosses, patterns and loot tables are `.tres` files in
@@ -52,15 +53,16 @@ src/core/          components (Health, Hitbox, Hurtbox, Stats, Velocity, Knockba
                    FrameAnimator…), StateMachine, interaction (Interactable)
 src/entities/      player (+ states, ClassAbilities), enemies (+ states, boss/), minions, npcs,
                    appearance/ (Appearance, GearLooks, HeroSheet, HeroPieces, HeroMotion; PuppetParts
-                   and PuppetRenderer for props and icons)
+                   and PuppetRenderer for armor icons)
 src/combat/        DamageInfo/DamageCalc, projectiles (pooled), BulletPattern + PatternEmitter
 src/items/         ItemData/EquipmentData/LootTable classes, Inventory, ItemDB, bags/, echoes/,
                    pickups, shop, crafting/ (RecipeData, RecipeBook)
-src/progression/   ClassData, Character (saved data), XpCurve, talents/ (TalentData, TalentBook)
+src/progression/   ClassData, Character (saved data), XpCurve, talents/ (TalentData, TalentWheel, TalentBook)
 src/quests/        QuestData, QuestLog
 src/world/         Level base, overworld/ (Overworld, Camp, Waystone, ZoneData), generated
                    dungeons, TravelGate, lighting, test room
-src/ui/            HUD, title, inventory, stash, shop, talents, dialogue, menus, UiTheme
+src/ui/            HUD, title, book/ (the paper look and its pages), inventory, talents, skills, quests,
+                   stash, shop, dialogue, UiTheme
 data/              .tres instances (the actual content)
 tools/             generators (content, maps, levels, input map) and the autoplay bots
 tools/content/     content builders (talents, classes, crafting)
@@ -136,7 +138,7 @@ folder. One-off tools: `nix shell nixpkgs#xvfb-run`, `nix shell --inputs-from . 
   `godot --headless -s tools/build_dungeons.gd`
 - Content: `godot --headless -s tools/build_content.gd` (OVERWRITES `data/`; normally edit the
   .tres instead)
-- Top-down bot: `godot --headless --path . -s tools/autoplay.gd -- <secs> <class> [hub|boss|burrows|hollow|meadow|wood|mire|ridge] [noecho] [noskills] [lv<N>] [gather] [night|dusk]`
+- Top-down bot: `godot --headless --path . -s tools/autoplay.gd -- <secs> <class> [hub|boss|burrows|hollow|meadow|wood|mire|ridge] [noecho] [noskills] [notalents] [build=<talent key>,..] [lv<N>] [gather] [night|dusk]`
   (hunts path with A* and get a zone weapon; it prints `xp_min` for balance checks;
   `gather` also picks herb patches and veins and prints `harvests`; `night` starts at
   22:00, `dusk` at 19:00; it casts class skills when they fit and prints `skills=`,
@@ -165,6 +167,9 @@ Milestones 0–2 are done. Milestone 3 (vertical slice) is mostly done:
   lit torches, camps a level higher, night-only wisp/shade camps, moonpetals. Enemies
   show their level (colored by the gap to yours), patrols walk the roads, a corner
   minimap, and campfires to rest at until dawn or nightfall.
+- **HUD:** a wooden bar (skills, Echo, potion) between two lanterns whose flames are life
+  and mana, a round minimap with the clock, a boss plaque. The menus are an open book
+  (bag, talents, skills, quests, map; shop, stash and crafting on the same paper).
 - **Classes and progression:** six classes with data-driven charged attacks, three
   active skills each on keys 1–3 (unlocking at levels 1, 3 and 5), Echoes
   (equippable powers), talents, WoW-style bags, inventory sort, rarer drops, crafting with a
@@ -185,13 +190,23 @@ Key hooks:
 - **Open world:** `Overworld` (start scene) finds the zone (`ZoneData`), saves the position
   (`Character.world_position`, Continue resumes there) and picks the respawn waystone.
   `Camp`s spawn their enemies only near the player and respawn after 90 s; enemy levels
-  scale stats/XP (`EnemyScaling`, `EnemyData.level`). Dungeons are instances: their
-  `exit_spawn` is where you come out (and wake after dying inside). Zones (rect, levels,
-  tint, style) and everything placed in them live in `tools/content/world_layout.gd`.
+  scale stats/XP (`EnemyScaling`, `EnemyData.level`). Regions have no edges: `RegionField`
+  gives every cell a weight per region (`ZoneData.hearts`), used by the builder and the light.
+  Dungeons are instances: their
+  `exit_spawn` is where you come out (and wake after dying inside). Zones (hearts, levels,
+  tint, style), the coast, mountains and everything placed in them live in `tools/content/world_layout.gd`.
   `Landmark`s fire `EventBus.place_reached` for EXPLORE quest goals. Zone styles can
   swap terrains and add pools/fog; the build also writes the world map picture
   (`assets/sprites/world_map.png`) for `WorldMapScreen`.
-- **Menus** that pause the game extend `MenuScreen` (one open at a time). **Levels** extend
+- **Scenery:** `tools/content/scenery_planner.gd` shapes the cliffs and places trees, props and
+  plants by rules (nothing covers a cliff face, path, entrance or placed thing); don't move
+  props by hand. `ENTRANCES` cells are the bottom row of a cliff (a hill is raised if needed)
+  with a `cave` picture. New art → rebuild art, tileset (`build_test_room.gd`) and world.
+- **Menus** that pause the game extend `MenuScreen` (one open at a time; it draws the open book
+  and hides group `hud`). Pages with a tab extend `BookPage` (`page()`, `open_action()`,
+  `turn_to()`): bag I, talents T, skills P, quests L, map M; PageUp/PageDown or LB/RB turn.
+  Paper colors and theme: `Paper`; pieces: `BookSheet` (painted by `tools/content/art_book.gd`)
+  through `BookArt`. **Levels** extend
   `Level` (spawn markers + camera limits).
 - **Bosses:** `Boss` extends `Enemy` (phases, roar, telegraphs, HUD bar via group `boss`) and
   is tuned in `BossData` .tres. Raids: `BossData.lockout_id` + `WorldClock` (saved in
@@ -213,12 +228,23 @@ Key hooks:
   `EnemyLevelTag` on every non-boss enemy (`EnemyScaling.tag_color`); `Minimap`
   (`src/ui/hud/`, added by the Overworld); `RestSpot` (layout RESTS; `WorldClock.skip_to`,
   regrows `gather_nodes`, calls `rested()` on `camps`).
+- **HUD:** `hud.gd` makes `HeroBar` (plank, slots, lanterns) and `BossPlaque`; art regions in
+  `HudSheet` (painted by `tools/content/art_hud.gd`, part of build_art), drawn via `HudArt`;
+  text via `PixelText` (Tiny5, Jersey 10; crisp only at the sizes set there).
 - **Class skills:** `SkillData` (`data/skills/*.tres`, kinds BURST/DASH/BLINK/BUFF/HEAL/
   SUMMON) listed in `ClassData.skills` (key order); `ClassSkills` on the Player casts
   them (cooldowns, mana, buffs as `buff_<id>` stat modifiers); DASH runs in the
   `SkillDash` state. Add or tune skills in `tools/content/skill_content.gd` (icons in
-  `assets/_source/art/skills.txt`), then rebuild art + content. HUD bar beside the Echo;
-  the talent screen has a Skills page (key 1).
+  `assets/_source/art/skills.txt`), then rebuild art + content. HUD slots in `HeroBar`;
+  the book has a Skills page (`SkillScreen`; key 1 flips between it and the talents).
+- **Talents:** one circular wheel (528 spots) shared by all classes: `TalentWheel`
+  (`data/talents/wheel.tres`: spots, links, wedges) and `TalentBook` (`Character.talents`: what
+  is taken, points, `learn(spot)` buys the whole path, `refund(spot)`). 2 points per level
+  after the first, plus 1 per 5 levels of the class's attack skill and of Defense. Effects live
+  in `TalentData`: stat `modifiers` (`power` = the class's attack stat), `specials` read with
+  `talents.value(&"name")`, and skill changes applied to a copy by `SkillTuner`. Text and
+  numbers: `tools/content/talent_content.gd`; shape: `talent_wheel_layout.gd`; rebuild with
+  build_content. Saves store spot keys, so never rename one. `finished = false` locks a talent.
 - **Data:** `Character` (src/progression/) is pure data and is what gets saved; `Player`
   applies it (`refresh_stats`). Items are found by id through `ItemDB`.
 - **Looks:** `src/entities/appearance/`: `Appearance` (body from the creator, saved in
@@ -230,5 +256,5 @@ Key hooks:
 
 Next (from the roadmap):
 - Open world: see `docs/OPEN_WORLD.md` (decided plan and phases).
-- Audio pass; art follow-ups: pixel font.
-- The other two talent branches per class.
+- Audio pass; art follow-ups.
+- Talent wheel: major talents and capstones for Wild, Spirit, Hunt and Shadow; balance pass.

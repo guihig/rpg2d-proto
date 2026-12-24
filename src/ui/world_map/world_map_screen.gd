@@ -1,5 +1,5 @@
 class_name WorldMapScreen
-extends MenuScreen
+extends BookPage
 ## The world map (M): the picture tools/build_world.gd draws (1 px per cell),
 ## zone names, discovered waystones and landmarks, and where you are. Standing
 ## at a discovered waystone you can pick another one (up/down) and travel
@@ -7,8 +7,9 @@ extends MenuScreen
 ## world clock and whether the raid's spoils are taken today.
 
 const MAP_PATH: String = "res://assets/sprites/world_map.png"
-const MAP_POS: Vector2 = Vector2(8, 8)
-const LIST_X: float = 232.0
+const MAP_POS: Vector2 = Vector2(5, 1)
+const LIST_X: float = 301.0
+const LIST_WIDTH: float = 102.0
 const ROW_H: float = 12.0
 ## How close to a waystone you must stand to travel from it.
 const TRAVEL_RADIUS: float = 40.0
@@ -25,6 +26,14 @@ var _view: Control
 var _time: float = 0.0
 
 
+func page() -> Page:
+	return Page.MAP
+
+
+func open_action() -> StringName:
+	return &"world_map"
+
+
 func _build(parent: Control) -> void:
 	_texture = load(MAP_PATH) if ResourceLoader.exists(MAP_PATH) else null
 	_view = Control.new()
@@ -32,6 +41,8 @@ func _build(parent: Control) -> void:
 	_view.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_view.draw.connect(_draw_view)
 	parent.add_child(_view)
+	_message.position = Vector2(LIST_X, 150)
+	_message.size = Vector2(LIST_WIDTH, 64)
 
 
 func _on_open() -> void:
@@ -41,9 +52,9 @@ func _on_open() -> void:
 	if here != null:
 		selected = maxi(0, stones.find(here))
 	if here == null:
-		say("Stand at a waystone to travel.  M/Esc: close")
+		say("Stand at a waystone to travel.")
 	else:
-		say("Up/down: pick a waystone · Enter: travel · M/Esc: close")
+		say("Up and down: pick a waystone\nEnter: travel")
 	_view.queue_redraw()
 
 
@@ -84,7 +95,7 @@ func travel(index: int) -> bool:
 	var marker: StringName = travel_target(index)
 	if marker == &"":
 		if standing_at() != null:
-			say("You are already here.", UiTheme.TEXT_DIM)
+			say("You are already here.", Paper.DIM)
 		return false
 	GameState.spawn_point = marker
 	close()
@@ -99,21 +110,12 @@ func _process(delta: float) -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed(&"world_map"):
-		if visible:
-			close()
-		else:
-			open()
-		get_viewport().set_input_as_handled()
-		return
-	if not visible:
-		return
-	var count: int = discovered().size()
-	if event.is_action_pressed(&"ui_up") and count > 0:
+	var count: int = discovered().size() if visible else 0
+	if count > 0 and event.is_action_pressed(&"ui_up"):
 		selected = posmod(selected - 1, count)
-	elif event.is_action_pressed(&"ui_down") and count > 0:
+	elif count > 0 and event.is_action_pressed(&"ui_down"):
 		selected = posmod(selected + 1, count)
-	elif event.is_action_pressed(&"ui_accept"):
+	elif visible and event.is_action_pressed(&"ui_accept"):
 		travel(selected)
 	else:
 		super._unhandled_input(event)
@@ -129,15 +131,22 @@ func _to_map(at: Vector2) -> Vector2:
 func _draw_view() -> void:
 	if _texture != null:
 		_view.draw_rect(
-			Rect2(MAP_POS - Vector2.ONE, _texture.get_size() + Vector2(2, 2)), Color.BLACK
+			Rect2(MAP_POS - Vector2.ONE, _texture.get_size() + Vector2(2, 2)), Paper.INK
 		)
 		_view.draw_texture(_texture, MAP_POS)
+		# The fold of the book runs under the map.
+		for x: int in range(-6, 7):
+			var fold: float = 0.35 * pow(1.0 - absf(x) / 7.0, 1.6)
+			_view.draw_rect(
+				Rect2(PANEL_RECT.size.x / 2.0 + x, MAP_POS.y, 1, _texture.get_height()),
+				Color(Paper.INK, fold)
+			)
 	_draw_zones()
 	for node: Node in get_tree().get_nodes_in_group(&"landmarks"):
 		var place: Landmark = node as Landmark
 		if place != null and character().has_flag(Landmark.flag_for(place.id)):
 			_view.draw_rect(
-				Rect2(_to_map(place.global_position) - Vector2.ONE, Vector2(2, 2)), UiTheme.ACCENT
+				Rect2(_to_map(place.global_position) - Vector2.ONE, Vector2(2, 2)), PixelText.CREAM
 			)
 	var stones: Array[Waystone] = discovered()
 	for i: int in stones.size():
@@ -149,7 +158,7 @@ func _draw_view() -> void:
 	var player: Node2D = get_tree().get_first_node_in_group(Player.GROUP) as Node2D
 	if player != null and int(_time * 3.0) % 3 != 0:
 		var at: Vector2 = _to_map(player.global_position)
-		_view.draw_rect(Rect2(at - Vector2(1, 1), Vector2(3, 3)), UiTheme.BAD)
+		_view.draw_rect(Rect2(at - Vector2(1, 1), Vector2(3, 3)), Color("ff5a4a"))
 	_draw_list(stones)
 
 
@@ -159,50 +168,34 @@ func _draw_zones() -> void:
 	for zone: ZoneData in zones:
 		if zone.level_min <= 0:
 			continue
-		var center: Vector2 = (
-			MAP_POS
-			+ Vector2(
-				zone.rect.get_center().x - map_origin.x, zone.rect.position.y + 8 - map_origin.y
-			)
-		)
+		var center: Vector2 = MAP_POS + Vector2(zone.label - map_origin)
 		var text: String = "%s %d–%d" % [zone.display_name, zone.level_min, zone.level_max]
-		for shadow: Vector2 in [Vector2(1, 1), Vector2(-1, 1), Vector2(1, -1), Vector2(-1, -1)]:
-			UiTheme.draw_text(
-				_view,
-				center + shadow + Vector2(-60, 3),
-				text,
-				Color.BLACK,
-				8,
-				HORIZONTAL_ALIGNMENT_CENTER,
-				120
-			)
-		UiTheme.draw_text(
-			_view, center + Vector2(-60, 3), text, UiTheme.TEXT, 8, HORIZONTAL_ALIGNMENT_CENTER, 120
-		)
+		PixelText.draw(_view, center + Vector2(0, 3), text, PixelText.CREAM, PixelText.Align.CENTER)
 
 
 func _draw_clock(top: float) -> void:
 	var clock: WorldClock = character().clock
-	UiTheme.draw_text(_view, Vector2(LIST_X, top), clock.text(), UiTheme.ACCENT)
+	BookArt.ink(_view, Vector2(LIST_X, top), clock.text(), Paper.GOLD)
 	for raid: Array in RAIDS:
-		var text: String = "%s: spoils ready" % raid[1]
-		var color: Color = UiTheme.GOOD
+		var text: String = "%s: ready" % raid[1]
+		var color: Color = Paper.GOOD
 		if clock.is_locked(raid[0]):
-			text = "%s: looted (%d min)" % [raid[1], ceili(clock.time_to_reset() / 60.0)]
-			color = UiTheme.TEXT_DIM
-		UiTheme.draw_text(_view, Vector2(LIST_X, top + ROW_H), text, color)
+			text = "%s: %d min" % [raid[1], ceili(clock.time_to_reset() / 60.0)]
+			color = Paper.DIM
+		BookArt.ink(_view, Vector2(LIST_X, top + ROW_H), text, color)
 		top += ROW_H
 
 
 func _draw_list(stones: Array[Waystone]) -> void:
-	UiTheme.draw_text(_view, Vector2(LIST_X, 16), "Waystones", UiTheme.ACCENT)
+	BookArt.title(_view, Vector2(LIST_X, 13), "Waystones")
 	var here: Waystone = standing_at()
 	for i: int in stones.size():
-		var color: Color = UiTheme.TEXT if i == selected else UiTheme.TEXT_DIM
+		var color: Color = Paper.INK if i == selected else Paper.DIM
 		var text: String = stones[i].title.trim_suffix(" Waystone")
 		if stones[i] == here:
-			text += "  (here)"
-		UiTheme.draw_text(
-			_view, Vector2(LIST_X, 30 + i * ROW_H), ("> " if i == selected else "  ") + text, color
-		)
+			text += " (here)"
+		var row: float = 28 + i * ROW_H
+		if i == selected:
+			_view.draw_rect(Rect2(LIST_X - 2, row - 8, LIST_WIDTH, 11), Color(Paper.GOLD, 0.25))
+		BookArt.ink(_view, Vector2(LIST_X + 2, row), text, color)
 	_draw_clock(30 + (stones.size() + 1) * ROW_H)

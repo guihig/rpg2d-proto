@@ -3,7 +3,7 @@ extends Node
 ## Never stores node paths or resources: only ids and plain values.
 ## Bump VERSION when the format changes and add a step to _migrate().
 
-const VERSION: int = 1
+const VERSION: int = 2
 
 ## Overridable (tests point it at a scratch folder).
 var save_dir: String = "user://saves/"
@@ -82,6 +82,9 @@ func migrate(data: Dictionary) -> Dictionary:
 			0:
 				# v0 (pre-release prototype) had no "character" wrapper.
 				data = {"version": 1, "character": data}
+			1:
+				# v2 replaced talent branches with the wheel: refund every point.
+				(data.get("character", {}) as Dictionary)["talents"] = []
 		version += 1
 		data["version"] = version
 	return data

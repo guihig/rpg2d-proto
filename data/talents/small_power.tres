@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="TalentData" format=3]
+
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="1_rj33x"]
+[ext_resource type="Script" path="res://src/progression/talents/talent_data.gd" id="2_2tk1u"]
+
+[sub_resource type="Resource" id="Resource_rj33x"]
+script = ExtResource("1_rj33x")
+stat = &"power"
+percent = 0.02
+
+[resource]
+script = ExtResource("2_2tk1u")
+id = &"small_power"
+display_name = "+2% power"
+description = "+2% power"
+glyph = &"sword"
+modifiers = Array[ExtResource("1_rj33x")]([SubResource("Resource_rj33x")])

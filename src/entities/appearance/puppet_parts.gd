@@ -1,8 +1,8 @@
 class_name PuppetParts
 extends RefCounted
 ## Builds a "puppet" (the parts list PuppetRenderer draws) from an Appearance
-## and GearLooks. Only used for the armor item icons and as part helpers for
-## props; the characters you see are drawn by HeroSheet from HeroPieces.
+## and GearLooks. Only used for the armor item icons;
+## the characters you see are drawn by HeroSheet from HeroPieces.
 ## Designed in a 32×48 space.
 ##
 ## Part dictionaries (coordinates in frame pixels):

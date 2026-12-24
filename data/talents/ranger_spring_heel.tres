@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="TalentData" format=3]
+
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="1_kqakn"]
+[ext_resource type="Script" path="res://src/progression/talents/talent_data.gd" id="2_0cr0c"]
+
+[resource]
+script = ExtResource("2_0cr0c")
+id = &"ranger_spring_heel"
+display_name = "Spring Heel"
+description = "Vault cooldown -20%."
+kind = 2
+glyph = &""
+level_required = 3
+skill_id = &"vault"
+skill_changes = Dictionary[StringName, Vector2]({
+&"cooldown": Vector2(0, -0.2)
+})

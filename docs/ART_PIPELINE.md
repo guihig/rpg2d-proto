@@ -2,7 +2,7 @@
 
 All art is original and built from text: `tools/build_art.gd` paints
 `assets/tilesets/world_atlas.png` (256×720, a 16×45 grid of 16 px tiles) and
-`assets/sprites/characters.png` (heroes and townsfolk, 20×24 frames) from the palette and
+`assets/sprites/characters.png` (heroes and townsfolk, 24×24 frames) from the palette and
 pixel maps in `assets/_source/`. No third-party art is used. (The Kenney Tiny Dungeon
 placeholder pack was removed in the art pass, 2026-12-21.)
 
@@ -10,7 +10,7 @@ placeholder pack was removed in the art pass, 2026-12-21.)
 Inspirations (feel only, never their content): **Vagante** (dark, moody caves, tiny readable
 sprites), **Terraria** (crisp 16 px tiles, chunky outlines, warm earth and wood), **Shining
 Soul** (colorful chibi heroes with bold class silhouettes).
-- **Palette:** 38 colors in `assets/_source/palette.gpl`, in short ramps: stone (cool slate,
+- **Palette:** 47 colors in `assets/_source/palette.gpl`, in short ramps: stone (cool slate,
   `1`–`5`), earth (`6`–`0`), wood (`n m l j`), red, gold, green, blue, spirit teal, violet,
   skin, white, plus `k` outline and `K` void. No pure black: the darkest tones lean purple.
   Use only palette keys; add a color to the palette (with a key) before using it.
@@ -112,6 +112,27 @@ by `tools/build_test_room.gd`. After changing tiles, rebuild the maps that use t
   (`FlickerLight.dim`). Ridge lava is unshaded, so it glows through the night. Moonpetals
   carry a small pale-blue light while open.
 
+## Scenery sheet (outdoor trees, rocks, plants, caves, cliffs)
+`assets/tilesets/scenery.png` (512×288) is its own sheet, the tileset's source 1, so it can
+change without touching the atlas. Drawn by `tools/content/art_scenery.gd` (trees) and
+`art_scenery_props.gd` (the rest); slots, sizes and kinds are in `scenery_sheet.gd`; colors are
+named ramps (`leaf0`–`leaf5`…) in `assets/_source/scenery.gpl`, also used by the outdoor ground
+and water.
+- **Look:** pixel art with a cartoon shape. Crowns are piles of round lobes, shingled with leaf
+  clumps painted from the bottom up, so each clump hangs over the next. Flat steps of a ramp, no
+  dithering; shadows lean blue, lights lean yellow; short stout trunks with flared roots; a soft
+  shadow on the ground under everything that stands.
+- **Variants:** two or three drawings per tree (`oak_a`, `oak_b`, …) and five off-grid nudges
+  (`JITTER`, tile alternatives), so rows of trees don't line up.
+- **Quiet ground:** grass, moss and ash are nearly one tone. Detail comes from placed plants.
+- **Cliffs:** a two-tile rock face (32 px pattern) under a lighter plateau with a rim. Cave
+  mouths are 48×48 and drawn to fill exactly that face.
+- **Placement** is rules, not hand-moving: see the header of `scenery_planner.gd`
+  (`tests/unit/test_scenery.gd` checks the built map).
+- To add a sprite: an entry in `scenery_sheet.gd`, a drawing in `art_scenery*.gd`, its group in a
+  zone style in `world_layout.gd`; then `build_art.gd`, import, `build_test_room.gd`,
+  `build_world.gd`, import.
+
 ## Slot map (col, row)
 Slots kept the roles of the old placeholder atlas, so maps and scenes didn't move.
 | Slots | What |
@@ -132,18 +153,28 @@ Slots kept the roles of the old placeholder atlas, so maps and scenes didn't mov
 | row 13 / 18 | cobblestone terrain · row 14 / 19 grass/moss terrain |
 | (0..7, 15) | door opening, 4 frames of 32×16 · (8..11, 15) waystone glow · (12..15, 15) torch |
 | row 16 | 2-frame enemies: bat (0–1), wisp (2–3), shade (4–5), spider (6–7), minion (8–9), boar (10–11), dewling (12–13) |
-| row 24 | water terrain (art_outdoor.gd) · row 25 grassy plateau (outdoor cliffs, art_terrain.gd) |
-| rows 26–28 | outdoor: trees 2×3 at (0,26) (2,26) (4,26), bush (6,26), rock (8,26), stump (9,26), fence (10,26), post (11,26), cave mouth 2×2 (12,26), flowers (6–7,27), tall grass (8,27), signpost (9,27), crops (6–7,28); invisible blockers (15,26) full and (15,27) trunk |
-| row 29 | Whisperwood (`assets/_source/art/forest.txt` + shapes): dark oak 2×3 (0,29), dead tree 2×3 (2,29), mushrooms (4,29), ferns (5,29), log (6,29), campfire 4 frames (7–10,29); Barkling 2 frames (14–15,16) |
+| row 24 | water terrain (art_outdoor.gd) · row 25 grassy cliff top (art_terrain.gd; the face is in the scenery sheet) |
+| rows 26–28 | outdoor: fence (10,26), post (11,26), signpost (9,27), crops (6–7,28); invisible blocker (15,26); the rest is free |
+| row 29 | campfire 4 frames (7–10,29); the rest is free (Barkling: 2 frames at (14–15,16)) |
 | row 30 | gathering (`assets/_source/art/gathering.txt`): Sunleaf (4,30), Glowcap (5,30), Bogbloom (6,30), Emberroot (7,30), iron vein (8,30), spent vein (9,30), Wren's cauldron (10,30), picked stub (11,30), moonpetal open (12,30) and closed by day (13,30) |
 | row 31 | herb icons: Sunleaf (4,31), Glowcap (5,31), Bogbloom (6,31), Emberroot (7,31); Superior Potion (8,31), Ember Elixir (9,31), Moonpetal (10,31), Moonlit Draught (11,31) |
-| row 32 | Mirefen (`assets/_source/art/mire.txt`): reeds (2,32), cattails (3,32), lily pads (4,32), Bog Lurker 2 frames (5–6,32), Marsh Shade 2 frames (7–8,32) |
-| rows 33–35 | willow 2×3 at (0,33) (shapes, art_outdoor.gd) |
+| row 32 | Mirefen (`assets/_source/art/mire.txt`): Bog Lurker 2 frames (5–6,32), Marsh Shade 2 frames (7–8,32) |
+| rows 33–35 | free |
 | row 36 / 37 | marsh moss terrain (art_terrain.gd) / bog water terrain (art_outdoor.gd), one variant each |
-| row 38 / 39 / 40 | ash terrain (art_terrain.gd) / lava terrain (art_outdoor.gd) / ash-topped plateau (art_terrain.gd) |
-| row 41 | Ashen Ridge (`assets/_source/art/ridge.txt`): ember vent (0,41), ash tuft (1,41), obsidian (2,41), Cinder Imp 2 frames (3–4,41), charred stump (5,41) |
-| rows 42–44 | burnt tree 2×3 (0,42) (shapes); raid gate 2×2 (2,42); Stone Sentinel 2 frames of 32×32 (4,42) and (6,42) |
+| row 38 / 39 / 40 | ash terrain (art_terrain.gd) / lava terrain (art_outdoor.gd) / ash cliff top (art_terrain.gd) |
+| row 41 | Ashen Ridge (`assets/_source/art/ridge.txt`): Cinder Imp 2 frames (3–4,41) |
+| rows 42–44 | Stone Sentinel 2 frames of 32×32 (4,42) and (6,42) |
 | cols 12–15, rows 4–8 | class skill icons (`assets/_source/art/skills.txt`), 18 in `skill_content.gd` order from (12,4): warrior, ranger, mage, rogue, summoner, druid, three each; (14,8) and (15,8) still free |
+
+**HUD** (`assets/ui/hud.png`, 256×128): carved wood and brass, painted by
+`tools/content/art_hud.gd` as part of build_art; `HudSheet` (`src/ui/hud/hud_sheet.gd`) holds
+the regions for both the painter and the game. The lantern flames are drawn at runtime.
+**Book** (`assets/ui/book.png`): the open book, tabs, paper cards, buttons and slots, painted by
+`tools/content/art_book.gd` in build_art; regions in `BookSheet`, drawn via `BookArt`, colors in
+`Paper`.
+**Fonts:** Tiny5 is also the project default. `PixelText` draws Tiny5 at 8 px (small text) and Jersey 10 at 18⅔ px (names).
+Each is only crisp at that size. Their imports have antialiasing, hinting and subpixel
+positioning off; keep that when you re-import.
 
 The world map picture `assets/sprites/world_map.png` (1 px per map cell) is generated by
 `tools/build_world.gd` (`tools/content/world_minimap.gd`), not by build_art.
@@ -166,7 +197,7 @@ rogue 3, summoner 4, druid 5, merchant 6, smith 7, elder 8, scout 9, bogwarden 1
 ## Still to do
 - Enemy views and more enemy frames (they still have 2), enemy attack poses, an animated
   boss. The hero's weapon is still a rotating item icon.
-- Pixel font (the HUD still uses Godot's default font), particles.
+- Particles.
 
 ## Juice checklist
 Hit flash shader, 2–4 frame hitstop, screen shake (small), damage numbers, particle burst on

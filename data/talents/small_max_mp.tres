@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="TalentData" format=3]
+
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="1_bnkm0"]
+[ext_resource type="Script" path="res://src/progression/talents/talent_data.gd" id="2_b6kvs"]
+
+[sub_resource type="Resource" id="Resource_bnkm0"]
+script = ExtResource("1_bnkm0")
+stat = &"max_mp"
+flat = 2.0
+
+[resource]
+script = ExtResource("2_b6kvs")
+id = &"small_max_mp"
+display_name = "+2 max MP"
+description = "+2 max MP"
+glyph = &"drop"
+modifiers = Array[ExtResource("1_bnkm0")]([SubResource("Resource_bnkm0")])

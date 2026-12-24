@@ -1,9 +1,10 @@
 extends RefCounted
 ## The open world's layout for tools/build_world.gd (docs/OPEN_WORLD.md).
-## Everything is in map cells (16 px). Haven is at (0, 0)–(29, 19); the zones
-## are placed around it. Edit this, then rebuild; never hand-edit the outputs.
+## Everything is in map cells (16 px). Haven is at (0, 0)–(29, 19) on one big
+## landmass (COAST) whose regions fade into each other. Edit this, then
+## rebuild; never hand-edit the outputs.
 ##
-## Zones so far: Hearthmeadow (levels 1–3) around Haven; Whisperwood (3–5)
+## Regions: Hearthmeadow (levels 1–3) around Haven; Whisperwood (3–5)
 ## north of it through the north pass, with Thornwatch, the Moonpool and the
 ## Hollow's mouth; Mirefen (5–7), a foggy marsh east of the meadow through the
 ## east causeway, with Mirestead and the Sunken Shrine; Ashen Ridge (7–9)
@@ -12,26 +13,28 @@ extends RefCounted
 
 const SEED: int = 11
 
-## Atlas tiles used by the zone styles (see docs/ART_PIPELINE.md).
-const OAK: Vector2i = Vector2i(0, 26)
-const ROUND_OAK: Vector2i = Vector2i(2, 26)
-const PINE: Vector2i = Vector2i(4, 26)
-const DARK_OAK: Vector2i = Vector2i(0, 29)
-const DEAD_TREE: Vector2i = Vector2i(2, 29)
-const BUSH: Vector2i = Vector2i(6, 26)
-const STONE: Vector2i = Vector2i(8, 26)
-const STUMP: Vector2i = Vector2i(9, 26)
-const LOG: Vector2i = Vector2i(6, 29)
+## Scenery used by the zone styles: sprite groups in scenery_sheet.gd (the
+## builder picks one of a group's variants).
+const OAK: StringName = &"oak"
+const ROUND_OAK: StringName = &"fruit"
+const GOLDEN_OAK: StringName = &"golden"
+const PINE: StringName = &"pine"
+const DARK_OAK: StringName = &"dark_oak"
+const DEAD_TREE: StringName = &"dead"
+const BUSH: StringName = &"bush"
+const STONE: StringName = &"stone"
+const STUMP: StringName = &"stump"
+const LOG: StringName = &"log"
+const FLOWERS: StringName = &"flowers"
+const TALL_GRASS: StringName = &"tall_grass"
+const MUSHROOMS: StringName = &"mushrooms"
+const FERNS: StringName = &"ferns"
+const WILLOW: StringName = &"willow"
+const REEDS: StringName = &"reeds"
+const CATTAILS: StringName = &"cattails"
+const LILIES: StringName = &"lilies"
+## Props from the world atlas (cells; see docs/ART_PIPELINE.md).
 const CAMPFIRE: Vector2i = Vector2i(7, 29)
-const FLOWERS: Vector2i = Vector2i(6, 27)
-const FLOWERS_B: Vector2i = Vector2i(7, 27)
-const TALL_GRASS: Vector2i = Vector2i(8, 27)
-const MUSHROOMS: Vector2i = Vector2i(4, 29)
-const FERNS: Vector2i = Vector2i(5, 29)
-const WILLOW: Vector2i = Vector2i(0, 33)
-const REEDS: Vector2i = Vector2i(2, 32)
-const CATTAILS: Vector2i = Vector2i(3, 32)
-const LILIES: Vector2i = Vector2i(4, 32)
 const PILLAR: Vector2i = Vector2i(4, 5)
 ## Mirefen's own terrains (atlas rows): marsh moss and bog water.
 const MOSS_ROW: int = 36
@@ -40,30 +43,32 @@ const BOG_ROW: int = 37
 const ASH_ROW: int = 38
 const LAVA_ROW: int = 39
 const ASH_PLATEAU_ROW: int = 40
-const EMBERS: Vector2i = Vector2i(0, 41)
-const ASH_TUFT: Vector2i = Vector2i(1, 41)
-const OBSIDIAN: Vector2i = Vector2i(2, 41)
-const CHARRED_STUMP: Vector2i = Vector2i(5, 41)
-const BURNT_TREE: Vector2i = Vector2i(0, 42)
+const EMBERS: StringName = &"embers"
+const ASH_TUFT: StringName = &"ash_tuft"
+const OBSIDIAN: StringName = &"obsidian"
+const SLAG: StringName = &"slag"
+const CHARRED_STUMP: StringName = &"charred_stump"
+const BURNT_TREE: StringName = &"burnt"
 
-## A zone's look: tree mix [tile, weight]; tree chance away from cliffs
+## A zone's look: tree mix [group, weight]; tree chance away from cliffs
 ## (base), in groves and near cliffs; clutter (solid props) and decor
-## [tile, chance per grass cell]. Optional: grass_row / water_row (other
-## terrains), pools (noise threshold for scattered water; lower = wetter),
-## water_decor (on open water), plateau_row (the cliffs' top).
+## [group, chance per grass cell]; scenery_planner.gd keeps them apart.
+## Optional: grass_row / water_row (other terrains), pools (noise threshold for
+## scattered water; lower = wetter), water_decor (on pools), plateau_row (the
+## cliffs' top; build_world.gd CLIFF_LOOKS picks the matching face).
 const MEADOW_STYLE: Dictionary = {
-	"trees": [[OAK, 3.0], [ROUND_OAK, 1.0], [PINE, 2.0]],
+	"trees": [[OAK, 5.0], [ROUND_OAK, 1.5], [PINE, 2.0], [GOLDEN_OAK, 0.5]],
 	"tree_base": 0.012,
-	"tree_grove": 0.3,
+	"tree_grove": 0.4,
 	"tree_edge": 0.32,
 	"clutter": [[BUSH, 0.012], [STONE, 0.005], [STUMP, 0.003]],
-	"decor": [[FLOWERS, 0.035], [FLOWERS_B, 0.035], [TALL_GRASS, 0.06]],
+	"decor": [[FLOWERS, 0.05], [TALL_GRASS, 0.09]],
 }
 const WOOD_STYLE: Dictionary = {
 	"trees": [[DARK_OAK, 4.0], [PINE, 4.0], [DEAD_TREE, 1.0]],
-	"tree_base": 0.04,
-	"tree_grove": 0.4,
-	"tree_edge": 0.4,
+	"tree_base": 0.09,
+	"tree_grove": 0.6,
+	"tree_edge": 0.5,
 	"clutter": [[BUSH, 0.01], [LOG, 0.007], [STUMP, 0.006], [STONE, 0.004]],
 	"decor": [[FERNS, 0.08], [MUSHROOMS, 0.03], [TALL_GRASS, 0.03]],
 }
@@ -84,7 +89,7 @@ const ASH_STYLE: Dictionary = {
 	"tree_base": 0.015,
 	"tree_grove": 0.14,
 	"tree_edge": 0.22,
-	"clutter": [[OBSIDIAN, 0.008], [CHARRED_STUMP, 0.006], [STONE, 0.006]],
+	"clutter": [[OBSIDIAN, 0.008], [CHARRED_STUMP, 0.006], [SLAG, 0.008]],
 	"decor": [[EMBERS, 0.03], [ASH_TUFT, 0.06]],
 	"grass_row": ASH_ROW,
 	"water_row": LAVA_ROW,
@@ -92,22 +97,27 @@ const ASH_STYLE: Dictionary = {
 	"pools": 0.3,
 }
 
-## Every zone: id, name, rect (cells), level range (0 = safe), outdoor light
-## (tint, default white). Outdoor zones have a style. Listed first wins where
-## they overlap (Haven sits inside Hearthmeadow).
+## Every zone: id, name, level range (0 = safe), outdoor light (tint, default
+## white). Haven is a walled rect; the outdoor regions have a style, a label
+## cell for the world map and "hearts": circles (x, y, radius) that overlap and
+## fade into each other (RegionField), so no region has an edge.
 const ZONES: Array[Dictionary] = [
 	{"id": &"haven", "name": "Haven", "rect": Rect2i(0, 0, 30, 20), "levels": Vector2i.ZERO},
 	{
 		"id": &"hearthmeadow",
 		"name": "Hearthmeadow",
-		"rect": Rect2i(-33, -24, 96, 72),
+		"hearts":
+		[Vector3(14, 14, 30), Vector3(-24, 22, 25), Vector3(24, 50, 24), Vector3(42, -24, 17)],
+		"label": Vector2i(2, 34),
 		"levels": Vector2i(1, 3),
 		"style": MEADOW_STYLE,
 	},
 	{
 		"id": &"whisperwood",
 		"name": "Whisperwood",
-		"rect": Rect2i(-33, -96, 96, 72),
+		"hearts":
+		[Vector3(0, -64, 32), Vector3(-44, -58, 29), Vector3(38, -88, 24), Vector3(-60, -12, 17)],
+		"label": Vector2i(-8, -92),
 		"levels": Vector2i(3, 5),
 		"tint": Color(0.58, 0.66, 0.8),
 		"style": WOOD_STYLE,
@@ -115,7 +125,9 @@ const ZONES: Array[Dictionary] = [
 	{
 		"id": &"mirefen",
 		"name": "Mirefen",
-		"rect": Rect2i(63, -24, 96, 72),
+		"hearts":
+		[Vector3(98, 24, 29), Vector3(142, 14, 32), Vector3(74, 58, 14), Vector3(88, -22, 17)],
+		"label": Vector2i(122, 20),
 		"levels": Vector2i(5, 7),
 		"tint": Color(0.74, 0.8, 0.72),
 		"fog": 0.3,
@@ -124,16 +136,78 @@ const ZONES: Array[Dictionary] = [
 	{
 		"id": &"ashen_ridge",
 		"name": "Ashen Ridge",
-		"rect": Rect2i(63, -96, 96, 72),
+		"hearts":
+		[Vector3(120, -64, 31), Vector3(160, -78, 30), Vector3(94, -94, 18), Vector3(176, -34, 17)],
+		"label": Vector2i(132, -74),
 		"levels": Vector2i(7, 9),
 		"tint": Color(0.92, 0.78, 0.72),
 		"style": ASH_STYLE,
 	},
 ]
-## Rock around the playable land, in cells (noisy cliffs inside its edge).
-const BORDER: int = 4
 
-## Paths (earth, no grass): polylines with a width. The first cells next to
+## The whole map in cells. Everything outside COAST is sea; the coast stays at
+## least 10 cells inside so there is always open water at the edge.
+const WORLD: Rect2i = Rect2i(-81, -132, 288, 216)
+## The shoreline (clockwise from the north-west), roughened by noise.
+const COAST: PackedVector2Array = [
+	Vector2(-56, -106),
+	Vector2(-30, -119),
+	Vector2(0, -110),
+	Vector2(24, -120),
+	Vector2(50, -114),
+	Vector2(64, -98),
+	Vector2(80, -113),
+	Vector2(108, -121),
+	Vector2(138, -112),
+	Vector2(160, -118),
+	Vector2(184, -102),
+	Vector2(193, -78),
+	Vector2(176, -58),
+	Vector2(186, -34),
+	Vector2(195, -8),
+	Vector2(186, 18),
+	Vector2(170, 30),
+	Vector2(162, 52),
+	Vector2(140, 63),
+	Vector2(126, 52),
+	Vector2(118, 41),
+	Vector2(109, 53),
+	Vector2(96, 68),
+	Vector2(72, 72),
+	Vector2(50, 63),
+	Vector2(30, 72),
+	Vector2(2, 71),
+	Vector2(-20, 61),
+	Vector2(-44, 66),
+	Vector2(-64, 48),
+	Vector2(-56, 28),
+	Vector2(-70, 8),
+	Vector2(-67, -18),
+	Vector2(-55, -36),
+	Vector2(-70, -58),
+	Vector2(-71, -86),
+]
+## Small islands off the coast: center + radii.
+const ISLANDS: Array[Array] = [
+	[Vector2(-64, 66), Vector2(5, 3.5)],
+	[Vector2(122, 70), Vector2(6, 4)],
+	[Vector2(64, -120), Vector2(4, 3)],
+	[Vector2(192, 42), Vector2(5, 6)],
+]
+## Mountain ranges: polylines with a width. Landforms inside the regions, not
+## walls between them: every gap is a way through.
+const RANGES: Array[Dictionary] = [
+	{"points": [Vector2(60, -90), Vector2(68, -82), Vector2(70, -74)], "width": 8.0},
+	{"points": [Vector2(66, -52), Vector2(72, -42), Vector2(84, -32)], "width": 9.0},
+	{"points": [Vector2(-52, -34), Vector2(-42, -28), Vector2(-36, -30)], "width": 7.0},
+	{"points": [Vector2(38, -28), Vector2(48, -20), Vector2(56, -22)], "width": 6.0},
+	{"points": [Vector2(134, -28), Vector2(146, -34), Vector2(154, -30)], "width": 6.0},
+	{"points": [Vector2(156, -100), Vector2(168, -92), Vector2(174, -80)], "width": 9.0},
+	{"points": [Vector2(-56, -94), Vector2(-44, -102), Vector2(-32, -106)], "width": 7.0},
+]
+
+## Paths (earth, no grass): polylines with a width, rounded into curves unless
+## "straight" (rivers and ranges curve too). The first cells next to
 ## Haven's gates are cobbled.
 const PATHS: Array[Dictionary] = [
 	# North gate -> fork -> the old quarry (west) / the north pass to Whisperwood.
@@ -150,9 +224,14 @@ const PATHS: Array[Dictionary] = [
 			Vector2(49, 40),
 			Vector2(49, 38),
 		],
+		"straight": true,
 	},
 	# Farm track.
-	{"points": [Vector2(14.5, 24), Vector2(38.5, 24), Vector2(38.5, 13)], "width": 1.6},
+	{
+		"points": [Vector2(14.5, 24), Vector2(38.5, 24), Vector2(38.5, 13)],
+		"width": 1.6,
+		"straight": true
+	},
 	# Whisperwood: Thornwatch -> the Hollow's mouth (west) / the Moonpool (east).
 	{
 		"points": [Vector2(14, -42), Vector2(0, -54), Vector2(-16, -60), Vector2(-16, -68)],
@@ -188,6 +267,71 @@ const PATHS: Array[Dictionary] = [
 		"width": 2.0,
 	},
 	{"points": [Vector2(110, -40), Vector2(128, -46), Vector2(146, -56)], "width": 1.6},
+	# The ring road joins the regions' far ends. West: the quarry -> Gull Point ->
+	# the south strand -> the river's lower ford -> Mirefen.
+	{
+		"points":
+		[
+			Vector2(-24, -13),
+			Vector2(-42, -4),
+			Vector2(-54, 10),
+			Vector2(-44, 32),
+			Vector2(-24, 46),
+			Vector2(4, 54),
+			Vector2(24, 54),
+		],
+		"width": 1.8,
+	},
+	{"points": [Vector2(14.5, 29), Vector2(16, 42), Vector2(24, 54)], "width": 1.8},
+	{
+		"points":
+		[
+			Vector2(24, 54),
+			Vector2(44, 52),
+			Vector2(64, 50),
+			Vector2(82, 46),
+			Vector2(96, 30),
+		],
+		"width": 1.8,
+	},
+	# North-west: the quarry -> up into the old wood -> the Hollow's road.
+	{
+		"points":
+		[
+			Vector2(-24, -13),
+			Vector2(-32, -24),
+			Vector2(-38, -42),
+			Vector2(-34, -56),
+			Vector2(-16, -60),
+		],
+		"width": 1.6,
+	},
+	# The High Pass: the Moonpool -> over the watershed -> Emberwatch.
+	{
+		"points":
+		[
+			Vector2(32, -55),
+			Vector2(38, -53),
+			Vector2(50, -59),
+			Vector2(68, -63),
+			Vector2(84, -57),
+			Vector2(98, -45),
+			Vector2(110, -40),
+		],
+		"width": 1.8,
+	},
+	# East coast: the shrine -> Cinder Shore -> the smoldering fields.
+	{
+		"points":
+		[
+			Vector2(126, -2),
+			Vector2(148, -6),
+			Vector2(168, -18),
+			Vector2(170, -40),
+			Vector2(146, -56),
+		],
+		"width": 1.6,
+	},
 ]
 const COBBLE_ROAD: int = 3
 
@@ -198,8 +342,23 @@ const PONDS: Array[Array] = [
 ]
 const CREEKS: Array[Dictionary] = [
 	{
-		"points": [Vector2(-17, 22), Vector2(-13, 32), Vector2(-16, 40), Vector2(-14, 50)],
+		"points": [Vector2(-17, 22), Vector2(-13, 32), Vector2(-16, 40), Vector2(-14, 64)],
 		"width": 1.7
+	},
+	# The Emberrun: from the central hills south to the sea. Roads ford it.
+	{
+		"points":
+		[
+			Vector2(70, -36),
+			Vector2(66, -18),
+			Vector2(61, -6),
+			Vector2(66, 10),
+			Vector2(61, 24),
+			Vector2(67, 38),
+			Vector2(60, 52),
+			Vector2(62, 72),
+		],
+		"width": 3.0
 	},
 ]
 ## Fenced fields: rect, crop per half (west, east), gap cells in the fence.
@@ -220,7 +379,9 @@ const OUTCROPS: Array[Array] = [
 	[Vector2(52, -80), Vector2(3, 3)],
 ]
 
-## Instance entrances (TravelGates): cell, scene, spawn inside, the spawn
+## Instance entrances (TravelGates): the cell (the doorway, in the bottom row
+## of a cliff; the builder raises a hill around it if there is none), the cave
+## picture (scenery_sheet.gd CAVES), scene, spawn inside, the spawn
 ## marker outside (where you come back), title, optional flag lock.
 const ENTRANCES: Array[Dictionary] = [
 	{
@@ -230,6 +391,7 @@ const ENTRANCES: Array[Dictionary] = [
 		"spawn": "FromHub",
 		"outside": "FromBurrows",
 		"title": "The Burrows",
+		"cave": &"cave_timber",
 	},
 	{
 		"name": "HollowEntrance",
@@ -238,6 +400,7 @@ const ENTRANCES: Array[Dictionary] = [
 		"spawn": "FromHub",
 		"outside": "FromHollow",
 		"title": "The Hollow",
+		"cave": &"cave_roots",
 	},
 	{
 		"name": "HeartEntrance",
@@ -246,7 +409,7 @@ const ENTRANCES: Array[Dictionary] = [
 		"spawn": "FromRidge",
 		"outside": "FromHeart",
 		"title": "The Warden's Heart (raid, level 8+)",
-		"texture": Rect2(32, 672, 32, 32),
+		"cave": &"cave_obsidian",
 	},
 ]
 
@@ -274,8 +437,12 @@ const LANDMARKS: Array[Dictionary] = [
 	{"id": &"cinder_steps", "cell": Vector2i(112, -28), "title": "The Cinder Steps"},
 	{"id": &"emberwatch", "cell": Vector2i(108, -40), "title": "Emberwatch"},
 	{"id": &"obsidian_gate", "cell": Vector2i(120, -80), "title": "The Obsidian Gate"},
+	{"id": &"gull_point", "cell": Vector2i(-55, 10), "title": "Gull Point"},
+	{"id": &"south_strand", "cell": Vector2i(24, 56), "title": "The South Strand"},
+	{"id": &"high_pass", "cell": Vector2i(68, -63), "title": "The High Pass"},
+	{"id": &"cinder_shore", "cell": Vector2i(171, -38), "title": "Cinder Shore"},
 ]
-## Fixed props [cell, atlas tile] and lights [cell, radius, color].
+## Fixed props [cell, atlas tile or scenery group] and lights [cell, radius, color].
 const PROPS: Array[Array] = [
 	[Vector2i(12, -45), CAMPFIRE],
 	[Vector2i(10, -45), LOG],
@@ -320,12 +487,12 @@ const GATHER: Array[Array] = [
 	# Hearthmeadow: sunleaf; iron veins at the old quarry and the north rocks.
 	[Vector2i(-3, 24), &"sunleaf"],
 	[Vector2i(5, -6), &"sunleaf"],
-	[Vector2i(-12, -14), &"sunleaf"],
+	[Vector2i(-12, -7), &"sunleaf"],
 	[Vector2i(22, 27), &"sunleaf"],
 	[Vector2i(40, 30), &"sunleaf"],
-	[Vector2i(-28, 4), &"sunleaf"],
+	[Vector2i(-21, 6), &"sunleaf"],
 	[Vector2i(34, -8), &"sunleaf"],
-	[Vector2i(54, 42), &"sunleaf"],
+	[Vector2i(40, 45), &"sunleaf"],
 	[Vector2i(-28, -12), &"iron_vein"],
 	[Vector2i(-18, -12), &"iron_vein"],
 	[Vector2i(28, -12), &"iron_vein"],
@@ -336,7 +503,7 @@ const GATHER: Array[Array] = [
 	[Vector2i(8, -74), &"glowcap"],
 	[Vector2i(36, -72), &"glowcap"],
 	[Vector2i(-28, -70), &"glowcap"],
-	[Vector2i(44, -50), &"glowcap"],
+	[Vector2i(46, -72), &"glowcap"],
 	[Vector2i(-6, -90), &"glowcap"],
 	# Moonpetals (open only at night): the meadow and around the Moonpool.
 	[Vector2i(-20, 30), &"moonpetal"],
@@ -366,6 +533,18 @@ const GATHER: Array[Array] = [
 	[Vector2i(140, -84), &"emberroot"],
 	[Vector2i(100, -60), &"iron_vein"],
 	[Vector2i(136, -66), &"iron_vein"],
+	# The outer lands.
+	[Vector2i(-40, 18), &"sunleaf"],
+	[Vector2i(-46, 40), &"sunleaf"],
+	[Vector2i(14, 64), &"sunleaf"],
+	[Vector2i(-50, -60), &"glowcap"],
+	[Vector2i(-34, -96), &"glowcap"],
+	[Vector2i(28, -108), &"glowcap"],
+	[Vector2i(86, 56), &"bogbloom"],
+	[Vector2i(146, 54), &"bogbloom"],
+	[Vector2i(180, 0), &"bogbloom"],
+	[Vector2i(178, -90), &"emberroot"],
+	[Vector2i(120, -106), &"emberroot"],
 ]
 
 ## Enemy camps: cell, members (enemy ids), level.
@@ -530,6 +709,42 @@ const CAMPS: Array[Dictionary] = [
 		"route": [Vector2i(128, -46), Vector2i(146, -56)],
 		"members": [&"cinder_imp", &"stone_sentinel"],
 		"level": 8
+	},
+	# The outer lands. New camps go last, so older ones keep their names.
+	{"cell": Vector2i(-34, 2), "members": [&"dewling", &"dewling"], "level": 1},
+	{"cell": Vector2i(-50, 24), "members": [&"dewling", &"dewling", &"dewling"], "level": 1},
+	{"cell": Vector2i(-34, 44), "members": [&"thornback_boar", &"dewling"], "level": 2},
+	{"cell": Vector2i(36, 56), "members": [&"thornback_boar", &"thornback_boar"], "level": 3},
+	{"cell": Vector2i(4, 62), "members": [&"dewling", &"dewling", &"dewling"], "level": 2},
+	{"cell": Vector2i(-44, -46), "members": [&"barkling", &"cave_spider"], "level": 4},
+	{"cell": Vector2i(-54, -70), "members": [&"barkling", &"barkling"], "level": 4},
+	{
+		"cell": Vector2i(-44, -88),
+		"members": [&"cave_spider", &"cave_spider", &"cave_spider"],
+		"level": 5
+	},
+	{"cell": Vector2i(14, -102), "members": [&"hollow_shade", &"wisp"], "level": 5},
+	{"cell": Vector2i(42, -102), "members": [&"barkling", &"barkling", &"wisp"], "level": 5},
+	{"cell": Vector2i(58, -62), "members": [&"barkling", &"cinder_imp"], "level": 6},
+	{"cell": Vector2i(82, -50), "members": [&"cinder_imp", &"cinder_imp"], "level": 7},
+	{"cell": Vector2i(76, 56), "members": [&"bog_lurker", &"bog_lurker"], "level": 5},
+	{
+		"cell": Vector2i(150, 46),
+		"members": [&"bog_lurker", &"marsh_shade", &"marsh_shade"],
+		"level": 7
+	},
+	{"cell": Vector2i(170, 8), "members": [&"marsh_shade", &"marsh_shade"], "level": 7},
+	{"cell": Vector2i(160, -20), "members": [&"marsh_shade", &"cinder_imp"], "level": 7},
+	{
+		"cell": Vector2i(168, -62),
+		"members": [&"cinder_imp", &"cinder_imp", &"stone_sentinel"],
+		"level": 9
+	},
+	{"cell": Vector2i(150, -108), "members": [&"stone_sentinel", &"stone_sentinel"], "level": 9},
+	{
+		"cell": Vector2i(102, -108),
+		"members": [&"cinder_imp", &"cinder_imp", &"hollow_shade"],
+		"level": 9
 	},
 ]
 const ENEMY_SCENES: Dictionary[StringName, String] = {

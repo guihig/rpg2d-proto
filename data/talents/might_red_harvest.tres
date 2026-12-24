@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="TalentData" format=3]
+
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="1_og4gv"]
+[ext_resource type="Script" path="res://src/progression/talents/talent_data.gd" id="2_vbdms"]
+
+[resource]
+script = ExtResource("2_vbdms")
+id = &"might_red_harvest"
+display_name = "Red Harvest"
+description = "Heal 3% of max HP on every kill."
+kind = 1
+glyph = &"heart"
+specials = Dictionary[StringName, float]({
+&"heal_on_kill": 0.03
+})

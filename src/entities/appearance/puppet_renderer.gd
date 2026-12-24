@@ -3,7 +3,7 @@ extends RefCounted
 ## Draws shapes (PuppetParts) into pixels: each pixel gets a 3D normal from
 ## its shape, is lit from the top-left, and the light is cut into 3 flat tones
 ## of a palette ramp (no blending), with a 1 px dark outline. Used by
-## tools/build_art.gd for props (trees, bushes) and armor item icons, and by
+## tools/build_art.gd for the armor item icons, and by
 ## everyone for `palette_color`. Characters are drawn by HeroSheet instead.
 ## Parts are designed in a 32×48 space (DESIGN). No autoloads here.
 

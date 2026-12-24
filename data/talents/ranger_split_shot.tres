@@ -7,7 +7,9 @@
 script = ExtResource("2_1sbq1")
 id = &"ranger_split_shot"
 display_name = "Split Shot"
-description = "Basic shots fire 2 extra arrows."
-level_required = 4
-special = &"extra_shots"
-special_value = 2.0
+description = "Basic attacks fire 2 extra arrows."
+kind = 2
+glyph = &"bolt"
+specials = Dictionary[StringName, float]({
+&"extra_shots": 2.0
+})

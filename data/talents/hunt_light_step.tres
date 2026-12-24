@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="TalentData" format=3]
+
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="1_qqqkm"]
+[ext_resource type="Script" path="res://src/progression/talents/talent_data.gd" id="2_24eld"]
+
+[resource]
+script = ExtResource("2_24eld")
+id = &"hunt_light_step"
+display_name = "Light Step"
+description = "+6% move speed."
+kind = 1
+glyph = &"boot"
+finished = false

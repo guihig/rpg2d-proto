@@ -2,6 +2,8 @@
 
 [ext_resource type="Script" path="res://src/ui/hud/hud.gd" id="1_hud"]
 [ext_resource type="Script" path="res://src/ui/talents/talent_screen.gd" id="2_talents"]
+[ext_resource type="Script" path="res://src/ui/skills/skill_screen.gd" id="3_skills"]
+[ext_resource type="Script" path="res://src/ui/quests/quest_screen.gd" id="4_quests"]
 
 [node name="HUD" type="CanvasLayer"]
 layer = 10
@@ -18,3 +20,9 @@ script = ExtResource("1_hud")
 
 [node name="TalentScreen" type="CanvasLayer" parent="."]
 script = ExtResource("2_talents")
+
+[node name="SkillScreen" type="CanvasLayer" parent="."]
+script = ExtResource("3_skills")
+
+[node name="QuestScreen" type="CanvasLayer" parent="."]
+script = ExtResource("4_quests")

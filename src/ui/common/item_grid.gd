@@ -12,8 +12,8 @@ var _buttons: Array[ItemSlotButton] = []
 
 func _init() -> void:
 	columns = 8
-	add_theme_constant_override(&"h_separation", 3)
-	add_theme_constant_override(&"v_separation", 3)
+	add_theme_constant_override(&"h_separation", 2)
+	add_theme_constant_override(&"v_separation", 2)
 
 
 ## A grid inside a vertical ScrollContainer (follows keyboard/gamepad focus),
@@ -27,8 +27,14 @@ static func scrolled(parent: Control, at: Vector2, area: Vector2) -> ItemGrid:
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	parent.add_child(scroll)
 	scroll.size = area
+	Paper.style_scroll(scroll)
+	# The focus ring is drawn just outside a slot: leave room for it.
+	var margin: MarginContainer = MarginContainer.new()
+	for side: StringName in [&"margin_left", &"margin_top", &"margin_right", &"margin_bottom"]:
+		margin.add_theme_constant_override(side, 2)
+	scroll.add_child(margin)
 	var grid: ItemGrid = ItemGrid.new()
-	scroll.add_child(grid)
+	margin.add_child(grid)
 	return grid
 
 

@@ -6,13 +6,12 @@
 [sub_resource type="Resource" id="Resource_8xp7q"]
 script = ExtResource("1_y64hp")
 stat = &"magic"
-flat = 2.0
+flat = 4.0
 
 [resource]
 script = ExtResource("2_a41xc")
 id = &"druid_wild_growth"
 display_name = "Wild Growth"
-description = "+2 magic per rank."
-max_rank = 3
-level_required = 3
+description = "+4 magic."
+kind = 2
 modifiers = Array[ExtResource("1_y64hp")]([SubResource("Resource_8xp7q")])

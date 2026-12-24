@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="TalentData" format=3]
+
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="1_jaypu"]
+[ext_resource type="Script" path="res://src/progression/talents/talent_data.gd" id="2_lt2pn"]
+
+[sub_resource type="Resource" id="Resource_jaypu"]
+script = ExtResource("1_jaypu")
+stat = &"max_hp"
+flat = 3.0
+
+[resource]
+script = ExtResource("2_lt2pn")
+id = &"small_max_hp"
+display_name = "+3 max HP"
+description = "+3 max HP"
+glyph = &"heart"
+modifiers = Array[ExtResource("1_jaypu")]([SubResource("Resource_jaypu")])

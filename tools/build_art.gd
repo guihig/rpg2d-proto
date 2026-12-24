@@ -1,8 +1,12 @@
 extends SceneTree
 ## Builds the game's art from text sources:
 ##   assets/tilesets/world_atlas.png   tiles, props, items, enemies (16×32 grid of 16 px)
+##   assets/tilesets/scenery.png       trees, bushes, rocks, cave mouths, cliffs
+##   assets/ui/hud.png                 the HUD's wood and brass (tools/content/art_hud.gd)
+##   assets/ui/book.png                the menus' book (tools/content/art_book.gd)
 ##   assets/sprites/characters.png     heroes and townsfolk, one HeroSheet row each
 ## Sources:
+##   - tools/content/art_scenery.gd + assets/_source/scenery.gpl: the scenery sheet;
 ##   - assets/_source/palette.gpl: the project palette. The first word of each
 ##     color's name is its key ("k outline" -> 'k'). '.' is transparent.
 ##   - procedural ground (here) and blended terrain transitions
@@ -17,11 +21,17 @@ extends SceneTree
 ##     lists the prebaked rows and paints the armor icons (atlas rows 20+).
 ## See docs/ART_PIPELINE.md for the style rules and the slot map.
 ##   godot --headless -s tools/build_art.gd
-## Re-running OVERWRITES both PNGs. Edit the sources instead.
+## Re-running OVERWRITES the PNGs. Edit the sources instead.
 
 const ArtTerrain = preload("res://tools/content/art_terrain.gd")
 const ArtPuppets = preload("res://tools/content/art_puppets.gd")
 const ArtOutdoor = preload("res://tools/content/art_outdoor.gd")
+const ArtScenery = preload("res://tools/content/art_scenery.gd")
+const ArtHud = preload("res://tools/content/art_hud.gd")
+const ArtBook = preload("res://tools/content/art_book.gd")
+const BookArtSheet = preload("res://src/ui/book/book_sheet.gd")
+const HudArtSheet = preload("res://src/ui/hud/hud_sheet.gd")
+const ScenerySheet = preload("res://tools/content/scenery_sheet.gd")
 const PALETTE_PATH: String = "res://assets/_source/palette.gpl"
 const ART_DIR: String = "res://assets/_source/art/"
 const OUT_PATH: String = "res://assets/tilesets/world_atlas.png"
@@ -40,11 +50,12 @@ var _by_name: Dictionary[String, Dictionary] = {}
 
 
 func _init() -> void:
-	_load_palette()
+	_load_palette(PALETTE_PATH)
+	_load_palette(ArtScenery.PALETTE_PATH)
 	image = Image.create_empty(SHEET.x * TILE, SHEET.y * TILE, false, Image.FORMAT_RGBA8)
 	_paint_tiles()
 	ArtTerrain.new(self).paint()
-	ArtOutdoor.new(self).paint(image)
+	ArtOutdoor.new(self).paint()
 	for file: String in DirAccess.get_files_at(ART_DIR):
 		if file.ends_with(".txt"):
 			_parse(ART_DIR + file)
@@ -54,6 +65,15 @@ func _init() -> void:
 	var puppets: RefCounted = ArtPuppets.new()
 	var icons: int = puppets.paint_icons(image)
 	var err: Error = image.save_png(ProjectSettings.globalize_path(OUT_PATH))
+	if err == OK:
+		var scenery: Image = ArtScenery.new().build_sheet()
+		err = scenery.save_png(ProjectSettings.globalize_path(ScenerySheet.PATH))
+	if err == OK:
+		var hud: Image = ArtHud.new(self).build_sheet()
+		err = hud.save_png(ProjectSettings.globalize_path(HudArtSheet.PATH))
+	if err == OK:
+		var book: Image = ArtBook.new(self).build_sheet()
+		err = book.save_png(ProjectSettings.globalize_path(BookArtSheet.PATH))
 	var heroes: Image = puppets.build_sheet()
 	DirAccess.make_dir_recursive_absolute(HEROES_PATH.get_base_dir())
 	var hero_err: Error = heroes.save_png(ProjectSettings.globalize_path(HEROES_PATH))
@@ -76,8 +96,8 @@ func _init() -> void:
 # --- Palette and pixels (also used by the helpers) ----------------------------
 
 
-func _load_palette() -> void:
-	var text: String = FileAccess.get_file_as_string(PALETTE_PATH)
+func _load_palette(path: String) -> void:
+	var text: String = FileAccess.get_file_as_string(path)
 	for line: String in text.split("\n"):
 		var words: PackedStringArray = line.replace("\t", " ").split(" ", false)
 		if words.size() < 4 or not words[0].is_valid_int():

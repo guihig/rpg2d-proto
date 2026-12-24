@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="TalentData" format=3]
+
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="1_tgyx3"]
+[ext_resource type="Script" path="res://src/progression/talents/talent_data.gd" id="2_c8el2"]
+
+[sub_resource type="Resource" id="Resource_tgyx3"]
+script = ExtResource("1_tgyx3")
+stat = &"crit_multiplier"
+flat = 0.04
+
+[resource]
+script = ExtResource("2_c8el2")
+id = &"small_crit_multiplier"
+display_name = "+4% crit damage"
+description = "+4% crit damage"
+glyph = &"sword"
+modifiers = Array[ExtResource("1_tgyx3")]([SubResource("Resource_tgyx3")])

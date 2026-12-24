@@ -6,12 +6,13 @@ extends RefCounted
 ## terrain (top-left 1, top-right 2, bottom-left 4, bottom-right 8). The tiles
 ## themselves come from tools/content/art_terrain.gd.
 
+const Scenery = preload("res://tools/content/scenery_sheet.gd")
 const ROCK_ROW: int = 12
 const COBBLE_ROW: int = 13
 const GRASS_ROW: int = 14
 ## Water over earth (tools/content/art_outdoor.gd): one variant.
 const WATER_ROW: int = 24
-## Grassy plateau with cliff faces (outdoor rock; art_terrain.gd): one variant.
+## Grassy top of the outdoor cliffs (art_terrain.gd): one variant.
 const PLATEAU_ROW: int = 25
 const TILE: int = 16
 ## Rows between a terrain's variants (see art_terrain.gd).
@@ -54,3 +55,18 @@ static func paint(
 			if mask != 0:
 				var variant: int = posmod((x * 73856093) ^ (y * 19349663), 7) % variants
 				layer.set_cell(Vector2i(x, y), 0, Vector2i(mask, row + variant * VARIANT_OFFSET))
+
+
+## Paints the cliff faces of `cells` (all outdoor rock) from the scenery sheet;
+## the plateau layer goes over it.
+static func paint_cliffs(
+	layer: TileMapLayer, cells: Dictionary, ramp: StringName, bounds: Rect2i
+) -> void:
+	var phase: int = Scenery.CLIFF_PHASE
+	for y: int in range(bounds.position.y, bounds.end.y + 1):
+		for x: int in range(bounds.position.x, bounds.end.x + 1):
+			var mask: int = mask_at(cells, Vector2i(x, y))
+			if mask != 0:
+				var row: int = posmod(y, phase) * phase + posmod(x, phase)
+				var slot: Vector2i = Scenery.CLIFFS[ramp] + Vector2i(mask, row)
+				layer.set_cell(Vector2i(x, y), Scenery.SOURCE, slot)

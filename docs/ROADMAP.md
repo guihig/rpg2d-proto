@@ -42,7 +42,7 @@ Follow-ups noticed during M2 (not blocking):
 - Item tooltips compare with the equipped item; sort/stack buttons in the bag
 - Balance pass: XP curve and drop rates are first guesses
 - M3 note: the Mage is fragile against packed rooms; Echo + Warding talent help, re-check in playtests
-- Next talent work: the other 2 branches per class (GDD: 3 × 5)
+- Next talent work: major talents and capstones for the Wild, Spirit, Hunt and Shadow wedges, then a balance pass (the Warrior gains most from the wheel)
 - Bot: ranged classes can't aim (they face their movement), so they lose locked rooms and the boss; teach `tools/autoplay.gd` to aim via fake mouse input
 - Fewer potion drops since the polish pass: the Warrior bot now sometimes dies in the Burrows; watch potion economy in playtests
 - Bot fixed: it "held" attack with `Input.action_press`, which sends no input event, so it never used charged attacks before the six-class update
@@ -75,6 +75,8 @@ Follow-ups noticed during M2 (not blocking):
   (head, shoulders, chest, cloak, legs, feet), 22 armor items with generated icons; each
   class starts in its own outfit; 6 pieces at the merchant, 3 forge recipes. Armor is mostly
   cosmetic (chest +1 defense or magic) for now
+- [x] One land (2026-12-23): the zone rectangles became one continent whose regions fade into
+  each other (`RegionField`; see "One land" in `docs/OPEN_WORLD.md`)
 - [ ] Open world (plan: `docs/OPEN_WORLD.md`): seamless map with Haven + 4 zones, respawning
   camps with zone levels, dungeons/raid as instances that reset on leave, waystones
   - [x] Phase 1: framework + Hearthmeadow (Burrows instance): seamless world map built by
@@ -120,7 +122,20 @@ Follow-ups noticed during M2 (not blocking):
     levels 1, 3 and 5; bursts, dashes, a blink, buffs, a heal, a double summon) with
     cooldowns and mana, a HUD skill bar beside the Echo, a Skills page in the talent
     screen, 18 new icons; the bots cast them (`noskills` to compare)
-- [ ] Art follow-ups: pixel font
+  - [x] Scenery redraw: cartoon-like trees, bushes, rocks and plants with variants (their own
+    sheet), two-tile cliffs, cave mouths built into them, placement rules against overlaps
+- [x] Talent wheel, first part: one circular tree of 528 spots shared by the six classes (it
+  replaces the branches above): all small talents, ten talents per class that change its
+  skills, and the Might and Arcane major talents and capstones; full-screen wheel with find,
+  zoom and refunds by mouse, keyboard and gamepad; skills 1 and 3 on the triggers
+- [ ] Talent wheel, second part: Wild, Spirit, Hunt and Shadow major talents and capstones
+- [x] New UI (wooden bar and book):
+  - [x] HUD: plank with skills between the life and mana lanterns, round minimap, quest list,
+    boss plaque, pixel fonts
+  - [x] Menus as an open book: bag (compares with worn gear), talents, skills, quests, map,
+    shop, stash, crafting; dialogue, title and character creator in the same look
+- [x] Pixel font everywhere (Tiny5 is the project's default font)
+- [ ] Art follow-ups: attack frames, particles
 
 ## Milestone 4+
 More classes, gathering/crafting skills, more content, balancing, export builds.

@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="TalentData" format=3]
+
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="1_m7qjm"]
+[ext_resource type="Script" path="res://src/progression/talents/talent_data.gd" id="2_rbnek"]
+
+[resource]
+script = ExtResource("2_rbnek")
+id = &"arcane_clear_mind"
+display_name = "Clear Mind"
+description = "+40% mana regen."
+kind = 1
+glyph = &"drop"
+specials = Dictionary[StringName, float]({
+&"mana_regen": 0.4
+})

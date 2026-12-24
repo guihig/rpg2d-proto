@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="TalentData" format=3]
+
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="1_chs4o"]
+[ext_resource type="Script" path="res://src/progression/talents/talent_data.gd" id="2_e070n"]
+
+[resource]
+script = ExtResource("2_e070n")
+id = &"wild_deep_roots"
+display_name = "Deep Roots"
+description = "+12 max HP."
+kind = 1
+glyph = &"heart"
+finished = false

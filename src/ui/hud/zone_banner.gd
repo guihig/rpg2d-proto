@@ -5,6 +5,8 @@ extends CanvasLayer
 
 const HOLD: float = 2.2
 const FADE: float = 0.4
+## Below the boss plaque.
+const TEXT_Y: float = 56.0
 
 var text: String = ""
 var _time: float = INF
@@ -39,14 +41,6 @@ func _draw_banner() -> void:
 	if not is_showing():
 		return
 	var alpha: float = clampf(minf(_time / FADE, (HOLD + 2.0 * FADE - _time) / FADE), 0.0, 1.0)
-	var width: float = _canvas.size.x
-	_canvas.draw_rect(Rect2(0, 56, width, 16), Color(UiTheme.BG, 0.6 * alpha))
-	UiTheme.draw_text(
-		_canvas,
-		Vector2(0, 67),
-		text,
-		Color(UiTheme.ACCENT, alpha),
-		UiTheme.FONT_SIZE,
-		HORIZONTAL_ALIGNMENT_CENTER,
-		width
+	PixelText.draw_title(
+		_canvas, Vector2(_canvas.size.x / 2.0, TEXT_Y), text, Color(HeroBar.GOLD, alpha)
 	)

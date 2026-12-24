@@ -6,7 +6,8 @@
 script = ExtResource("1_grebt")
 id = &"ashen_ridge"
 display_name = "Ashen Ridge"
-rect = Rect2i(63, -96, 96, 72)
+hearts = PackedVector3Array(120, -64, 31, 160, -78, 30, 94, -94, 18, 176, -34, 17)
+label = Vector2i(132, -74)
 level_min = 7
 level_max = 9
 tint = Color(0.92, 0.78, 0.72, 1)

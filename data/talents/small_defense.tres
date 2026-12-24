@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="TalentData" format=3]
+
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="1_7mjo5"]
+[ext_resource type="Script" path="res://src/progression/talents/talent_data.gd" id="2_wnrr8"]
+
+[sub_resource type="Resource" id="Resource_7mjo5"]
+script = ExtResource("1_7mjo5")
+stat = &"defense"
+flat = 1.0
+
+[resource]
+script = ExtResource("2_wnrr8")
+id = &"small_defense"
+display_name = "+1 defense"
+description = "+1 defense"
+glyph = &"shield"
+modifiers = Array[ExtResource("1_7mjo5")]([SubResource("Resource_7mjo5")])

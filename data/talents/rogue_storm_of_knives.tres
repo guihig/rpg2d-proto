@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="TalentData" format=3]
+
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="1_l3wto"]
+[ext_resource type="Script" path="res://src/progression/talents/talent_data.gd" id="2_f2mnd"]
+
+[resource]
+script = ExtResource("2_f2mnd")
+id = &"rogue_storm_of_knives"
+display_name = "Storm of Knives"
+description = "Knife Fan throws a second ring."
+kind = 2
+glyph = &""
+skill_id = &"knife_fan"
+skill_changes = Dictionary[StringName, Vector2]({
+&"pattern.rotation_per_wave_degrees": Vector2(22.5, 0),
+&"pattern.waves": Vector2(1, 0)
+})

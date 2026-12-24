@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="TalentData" format=3]
+
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="1_qq2og"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="2_410e3"]
+[ext_resource type="Script" path="res://src/progression/talents/talent_data.gd" id="3_xlo1k"]
+
+[sub_resource type="Resource" id="Resource_ptsmx"]
+script = ExtResource("1_qq2og")
+count = 10
+spread_degrees = 360.0
+speed = 130.0
+damage = 2
+power = 0.6
+lifetime = 0.45
+windup = 0.0
+
+[resource]
+script = ExtResource("3_xlo1k")
+id = &"mage_rift_burst"
+display_name = "Rift Burst"
+description = "Blink leaves a ring of 10 bolts where you land."
+kind = 2
+glyph = &""
+level_required = 3
+skill_id = &"blink"
+extra_pattern = SubResource("Resource_ptsmx")
