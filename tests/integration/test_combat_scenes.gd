@@ -62,7 +62,9 @@ func test_scenes_wire_up() -> void:
 	await wait_physics_frames(2)
 	var warrior: ClassData = GameState.get_class_data(&"warrior")
 	assert_eq(player.health.max_health, warrior.base_stats.max_hp, "max HP from warrior.tres")
-	assert_eq(spider.health.max_health, 8, "spider max HP from its EnemyData")
+	assert_eq(
+		spider.health.max_health, spider.data.stats.max_hp, "spider max HP from its EnemyData"
+	)
 	assert_eq(player.state_machine.get_current_name(), &"Idle")
 
 

@@ -9,7 +9,7 @@
 
 [sub_resource type="Resource" id="Resource_wy658"]
 script = ExtResource("5_7fgre")
-max_hp = 20
+max_hp = 78
 defense = 2
 move_speed = 30.0
 crit_chance = 0.0
@@ -20,7 +20,8 @@ id = &"barkling"
 display_name = "Barkling"
 roles = 2
 stats = SubResource("Resource_wy658")
-xp = 8
+xp = 10
+skill_xp_scale = 0.26
 level = 4
 loot_table = ExtResource("1_x5fkl")
 gold_min = 2

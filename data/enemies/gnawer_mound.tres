@@ -9,7 +9,7 @@
 
 [sub_resource type="Resource" id="Resource_w6xcq"]
 script = ExtResource("5_7r520")
-max_hp = 30
+max_hp = 67
 attack = 0
 defense = 1
 move_speed = 0.0
@@ -21,7 +21,8 @@ id = &"gnawer_mound"
 display_name = "Gnawer Mound"
 roles = 4
 stats = SubResource("Resource_w6xcq")
-xp = 6
+xp = 7
+skill_xp_scale = 0.45
 level = 2
 loot_table = ExtResource("1_2opqc")
 gold_min = 2

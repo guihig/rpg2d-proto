@@ -32,6 +32,8 @@ var wandering: bool = false
 var facing: Vector2 = Vector2.DOWN
 var pattern_index: int = 0
 var caster: EnemyCaster
+## Seconds it stays stunned: it does nothing, and hits don't wake it.
+var stun_left: float = 0.0
 var _attack_cooldown_left: float = 0.0
 var _shoot_cooldown_left: float = 0.0
 
@@ -67,6 +69,7 @@ func _ready() -> void:
 
 
 func _physics_process(delta: float) -> void:
+	stun_left = maxf(0.0, stun_left - delta)
 	if _attack_cooldown_left > 0.0:
 		_attack_cooldown_left -= delta
 	if _shoot_cooldown_left > 0.0:
@@ -120,20 +123,20 @@ func start_shoot_cooldown() -> void:
 	_shoot_cooldown_left = data.shoot_cooldown
 
 
-## The most hurt living enemy within `reach` px (itself too) that is worth
-## mending, or null. Bosses and nests can't be mended.
-func hurt_ally(reach: float) -> Enemy:
-	var best: Enemy = null
-	var lowest: float = EnemyCaster.MEND_BELOW
+## The living enemies within `reach` px (itself too) that are hurt enough to be
+## worth mending. Bosses and nests can't be mended.
+func hurt_allies(reach: float) -> Array[Enemy]:
+	var found: Array[Enemy] = []
 	for node: Node in get_tree().get_nodes_in_group(GROUP):
 		var other: Enemy = node as Enemy
 		if other is Boss or other is Nest or other.health.is_dead():
 			continue
 		var share: float = float(other.health.current) / float(maxi(1, other.health.max_health))
-		if share < lowest and global_position.distance_to(other.global_position) <= reach:
-			best = other
-			lowest = share
-	return best
+		if share >= EnemyCaster.MEND_BELOW:
+			continue
+		if global_position.distance_to(other.global_position) <= reach:
+			found.append(other)
+	return found
 
 
 ## The player's interrupt: breaks an interruptible cast, locks its spells for
@@ -143,6 +146,20 @@ func interrupt(lock: float) -> bool:
 		return false
 	_on_interrupted()
 	return true
+
+
+## Bosses and nests can't be stunned outside a cast that was broken.
+func can_be_stunned() -> bool:
+	return stun_left <= 0.0
+
+
+## Knocks it senseless for `seconds`, whatever it was doing.
+func stun(seconds: float) -> void:
+	if health.is_dead():
+		return
+	stun_left = seconds
+	StunStars.over(self, seconds)
+	_on_stunned(seconds)
 
 
 ## Top of the drawing, from the enemy's origin (the nameplate sits on it).
@@ -173,12 +190,16 @@ func _on_hurt(info: DamageInfo) -> void:
 	info.skill_xp_scale = data.skill_xp_scale
 	EventBus.enemy_damaged.emit(info)
 	# A cast goes on through hits: only an interrupt (or death) stops it.
-	if not health.is_dead() and not caster.is_casting():
+	if not health.is_dead() and not caster.is_casting() and stun_left <= 0.0:
 		state_machine.transition_to(&"Hurt")
 
 
 func _on_interrupted() -> void:
 	state_machine.transition_to(&"Hurt", {"time": REEL_TIME})
+
+
+func _on_stunned(seconds: float) -> void:
+	state_machine.transition_to(&"Hurt", {"time": seconds})
 
 
 ## Adds what the roles in `data` need and the scene doesn't have.

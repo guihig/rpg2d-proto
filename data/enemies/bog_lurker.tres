@@ -8,7 +8,7 @@
 
 [sub_resource type="Resource" id="Resource_qw4bf"]
 script = ExtResource("5_4siag")
-max_hp = 26
+max_hp = 115
 attack = 4
 defense = 1
 move_speed = 46.0
@@ -19,7 +19,8 @@ script = ExtResource("3_i8phs")
 id = &"bog_lurker"
 display_name = "Bog Lurker"
 stats = SubResource("Resource_qw4bf")
-xp = 12
+xp = 16
+skill_xp_scale = 0.23
 level = 6
 loot_table = ExtResource("1_uvdvy")
 gold_min = 3

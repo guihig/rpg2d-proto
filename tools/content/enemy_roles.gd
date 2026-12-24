@@ -21,8 +21,41 @@ const MEND: SpellData.Kind = SpellData.Kind.MEND
 const SPECIAL: SpellData.Kind = SpellData.Kind.SPECIAL
 
 ## Damage of a cast that gets through, against the same shots as a quick attack.
-const SPELL_POWER: float = 1.5
-const BOSS_POWER: float = 1.4
+const SPELL_POWER: float = 2.2
+const BOSS_POWER: float = 1.8
+## And how many more bullets each of its waves has.
+const SPELL_DENSITY: float = 1.35
+## Circles or adds a boss's cast brings on top of its usual number.
+const BOSS_EXTRA: int = 1
+
+## An average basic attack of a hero of level 1 to 9 dressed for it (all classes,
+## an uncommon weapon from level 3, rare gear from 8, crits counted, no skills).
+const HERO_HIT: Array[float] = [7.0, 8.5, 12.0, 13.6, 15.4, 16.8, 18.5, 28.8, 30.3]
+## Enemy id -> how many such attacks it takes from a hero of its own level. Nobody
+## falls in two or three: even the smallest should get to do something.
+const TOUGHNESS: Dictionary[StringName, int] = {
+	&"cave_bat": 4,
+	&"cave_spider": 4,
+	&"gnawer": 5,
+	&"dewling": 4,
+	&"thornback_boar": 6,
+	&"wisp": 5,
+	&"barkling": 6,
+	&"lampless_cutter": 7,
+	&"lampless_chanter": 6,
+	&"hollow_shade": 6,
+	&"bog_lurker": 7,
+	&"marsh_shade": 6,
+	&"cinder_imp": 6,
+	&"marrow_piper": 6,
+	&"ashbound": 9,
+	&"stone_sentinel": 11,
+	&"gnawer_mound": 8,
+	&"silk_clutch": 8,
+	&"ember_clutch": 10,
+}
+## A tougher enemy is worth more XP, by this share of how much longer it lives.
+const TOUGH_XP: float = 0.09
 
 ## Enemy id -> its roles.
 const ROLES: Dictionary[StringName, int] = {
@@ -71,13 +104,13 @@ const SPELLS: Dictionary[StringName, Array] = {
 	&"dewling": [["dew_burst", "Dew Burst", BOLTS, 1.6, 5.0, {"pattern": "dewling_ring"}]],
 	&"wisp":
 	[
-		["kindle", "Kindle", MEND, 1.8, 9.0, {"heal_share": 0.35, "reach": 110.0}],
+		["kindle", "Kindle", MEND, 1.8, 9.0, {"heal_share": 0.6, "reach": 110.0}],
 		["pale_ring", "Pale Ring", BOLTS, 1.4, 5.0, {"pattern": "wisp_ring"}],
 	],
 	&"cinder_imp": [["fire_coil", "Fire Coil", BOLTS, 1.2, 4.5, {"pattern": "cinder_spiral"}]],
 	&"lampless_chanter":
 	[
-		["mending_verse", "Mending Verse", MEND, 2.0, 9.0, {"heal_share": 0.4, "reach": 140.0}],
+		["mending_verse", "Mending Verse", MEND, 2.0, 9.0, {"heal_share": 0.7, "reach": 140.0}],
 		["dirge", "Dirge", BOLTS, 1.6, 6.0, {"pattern": "chanter_ring"}],
 		["low_hymn", "Low Hymn", BOLTS, 1.0, 0.0, {"pattern": "chanter_hymn"}],
 	],
@@ -94,7 +127,7 @@ const SPELLS: Dictionary[StringName, Array] = {
 			GROUND,
 			1.5,
 			9.0,
-			{"lasts": 3.0, "slow": 0.35, "damage": 3, "tint": Color(0.45, 0.9, 0.55)}
+			{"count": 4, "lasts": 4.0, "slow": 0.45, "damage": 3, "tint": Color(0.45, 0.9, 0.55)}
 		],
 		["fen_spiral", "Fen Spiral", BOLTS, 1.4, 0.0, {"pattern": "marsh_spiral"}],
 	],
@@ -111,7 +144,7 @@ const SPELLS: Dictionary[StringName, Array] = {
 			GROUND,
 			1.4,
 			9.0,
-			{"count": 4, "damage": 7, "spread": 44.0, "reach": 140.0}
+			{"count": 6, "damage": 7, "spread": 44.0, "reach": 140.0}
 		]
 	],
 	&"gnawer_mound": [["dig_out", "Digging Out", SPECIAL, 1.8, 0.0, {}]],
@@ -164,12 +197,25 @@ func apply() -> void:
 		data.spells.clear()
 		for row: Array in SPELLS.get(id, []):
 			data.spells.append(_spell(row[0], row[1], row[2], row[3], row[4], row[5]))
+		if TOUGHNESS.has(id):
+			_toughen(data, TOUGHNESS[id])
 		if data is BossData:
 			(data as BossData).casts = _boss_casts(id)
 		_builder.call(&"_save", data, path)
 
 
 ## Quick shots nobody had before.
+## Gives `data` the HP for `hits` attacks. The skill XP a whole kill gives stays
+## what it was (it is counted per damage).
+func _toughen(data: EnemyData, hits: int) -> void:
+	var before: float = data.stats.max_hp
+	var hit: float = DamageCalc.mitigate(1000, data.stats.defense) / 1000.0
+	data.stats.max_hp = roundi(hits * HERO_HIT[data.level - 1] * hit)
+	var longer: float = data.stats.max_hp / before
+	data.skill_xp_scale = snappedf(1.0 / longer, 0.01)
+	data.xp = roundi(data.xp * (1.0 + TOUGH_XP * (longer - 1.0)))
+
+
 func _build_shots() -> void:
 	var shots: Dictionary[String, Dictionary] = {
 		"dewling_spit": {"speed": 70.0, "damage": 2, "windup": 0.5},
@@ -198,10 +244,13 @@ func _spell(
 	spell.kind = kind
 	spell.cast_time = seconds
 	spell.cooldown = wait
-	if kind == BOLTS:
+	if kind == BOLTS or kind == GROUND:
 		spell.power = SPELL_POWER
+		spell.density = SPELL_DENSITY
 	elif kind == SPECIAL and more.get("interruptible", false):
 		spell.power = BOSS_POWER
+		spell.density = SPELL_DENSITY
+		spell.extra = BOSS_EXTRA
 	for field: String in more:
 		spell.set(field, _pattern(more[field]) if field == "pattern" else more[field])
 	return _builder.call(&"_save", spell, "res://data/spells/%s.tres" % id)

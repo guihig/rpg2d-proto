@@ -43,15 +43,20 @@ func interrupt_for(class_id: StringName) -> SkillData:
 	return _interrupts[class_id]
 
 
-## Up close means ready sooner; from afar, longer waits. The mage's comes back
-## last but locks the longest.
+## Each class breaks casts its own way (SkillData.Means). The warrior stuns, up
+## close; the mage and the rogue just do it; the summoner spends a bound spirit,
+## so it is ready often; the hound has to get there; the treant has to be up and
+## near, and reaches any caster around it.
 func _interrupt_defs() -> Array[Dictionary]:
 	return [
 		{
 			"class_id": &"warrior",
 			"id": &"shield_bash",
 			"display_name": "Shield Bash",
-			"description": "Slam the spell out of a caster's mouth. No spells for 4 seconds.",
+			"description":
+			"Stun a foe for 2.5 s, casting or not. Broken spells stay locked for 4 s.",
+			"means": SkillData.Means.STUN,
+			"stun_time": 2.5,
 			"cooldown": 10.0,
 			"reach": 44.0,
 			"lock_time": 4.0,
@@ -60,12 +65,17 @@ func _interrupt_defs() -> Array[Dictionary]:
 		},
 		{
 			"class_id": &"ranger",
-			"id": &"hush_arrow",
-			"display_name": "Hush Arrow",
-			"description": "An arrow that never misses a chanting mouth. No spells for 3 seconds.",
-			"cooldown": 14.0,
+			"id": &"hounds_leap",
+			"display_name": "Hound's Leap",
+			"description": "Your hound leaps at a caster: no spells for 4 s. It must be alive.",
+			"means": SkillData.Means.HOUND,
+			"pet_name": "Your hound",
+			"pet_health": 24,
+			"pet_health_per_level": 9,
+			"pet_rest": 15.0,
+			"cooldown": 12.0,
 			"reach": 170.0,
-			"lock_time": 3.0,
+			"lock_time": 4.0,
 			"power": 1.0,
 			"color": Color("d8f08a"),
 		},
@@ -97,25 +107,33 @@ func _interrupt_defs() -> Array[Dictionary]:
 			"class_id": &"summoner",
 			"id": &"spirit_snare",
 			"display_name": "Spirit Snare",
-			"description": "A spirit coils around the caster's voice. No spells for 5 seconds.",
-			"cooldown": 15.0,
-			"reach": 150.0,
+			"description":
+			"Spend a bound spirit to silence a caster for 5 s. None bound, no snare.",
+			"means": SkillData.Means.SPIRIT,
+			"cooldown": 8.0,
+			"reach": 160.0,
 			"lock_time": 5.0,
-			"power": 0.5,
+			"power": 1.0,
 			"color": Color("8ff7d8"),
 		},
 		{
 			"class_id": &"druid",
-			"id": &"antler_rush",
-			"display_name": "Antler Rush",
-			"description": "Charge a caster, horns first. No spells for 4 seconds.",
-			"cooldown": 12.0,
-			"reach": 100.0,
-			"distance": 90.0,
-			"guard_time": 0.3,
+			"id": &"rootbind",
+			"display_name": "Rootbind",
+			"description":
+			"Raise a treant (8 mana, 45 s). While it stands, its roots silence for 4 s.",
+			"means": SkillData.Means.TREANT,
+			"pet_name": "The treant",
+			"pet_health": 40,
+			"pet_health_per_level": 14,
+			"pet_rest": 10.0,
+			"call_cost": 8,
+			"duration": 45.0,
+			"cooldown": 10.0,
+			"reach": 130.0,
 			"lock_time": 4.0,
-			"power": 1.5,
-			"color": Color("c9a37a"),
+			"power": 1.0,
+			"color": Color("9be564"),
 		},
 	]
 

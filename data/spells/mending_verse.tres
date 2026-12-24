@@ -10,4 +10,4 @@ kind = 2
 cast_time = 2.0
 cooldown = 9.0
 reach = 140.0
-heal_share = 0.4
+heal_share = 0.7

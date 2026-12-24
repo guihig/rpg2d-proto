@@ -79,6 +79,7 @@ func _mark_ground() -> void:
 		hazard.lasts = _spell.lasts
 		hazard.slow = _spell.slow
 		hazard.damage = _spell.damage
+		hazard.power = _spell.power
 		hazard.tint = _spell.tint
 		hazard.source = enemy
 		hazard.position = space.to_local(enemy.target.global_position + offset)
@@ -86,8 +87,6 @@ func _mark_ground() -> void:
 
 
 func _mend() -> void:
-	var ally: Enemy = enemy.hurt_ally(_spell.reach)
-	if ally == null:
-		return
-	var healed: int = ally.health.heal(roundi(ally.health.max_health * _spell.heal_share))
-	Fx.float_text(ally.get_parent(), ally.global_position, "+%d" % healed, MEND_COLOR)
+	for ally: Enemy in enemy.hurt_allies(_spell.reach):
+		var healed: int = ally.health.heal(roundi(ally.health.max_health * _spell.heal_share))
+		Fx.float_text(ally.get_parent(), ally.global_position, "+%d" % healed, MEND_COLOR)

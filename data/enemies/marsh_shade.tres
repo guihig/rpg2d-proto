@@ -10,7 +10,7 @@
 
 [sub_resource type="Resource" id="Resource_lqow8"]
 script = ExtResource("5_au7fd")
-max_hp = 24
+max_hp = 97
 defense = 2
 move_speed = 32.0
 crit_chance = 0.0
@@ -21,7 +21,8 @@ id = &"marsh_shade"
 display_name = "Marsh Shade"
 roles = 4
 stats = SubResource("Resource_lqow8")
-xp = 12
+xp = 15
+skill_xp_scale = 0.25
 level = 6
 loot_table = ExtResource("1_0j3aa")
 gold_min = 4

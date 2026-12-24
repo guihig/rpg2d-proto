@@ -258,7 +258,9 @@ Key hooks:
   nobody else may (the nameplate's violet promises it; tested). `EnemyCaster` runs casts, the
   `Cast` state is added by `Enemy`. Class interrupts: `ClassData.interrupt`, tuned in
   `skill_content.gd` (`_interrupt_defs`), used by `ClassInterrupt` (F, right mouse, left stick
-  click). Plates: `src/entities/enemies/nameplate/`.
+  click); `SkillData.means`: hero, stun, spirit, or a living `Companion`
+  (`src/entities/companions/`). Enemy life: `TOUGHNESS` there (basic hits from a hero of its
+  level; HP written in other builders is only the base for XP). Plates: `src/entities/enemies/nameplate/`.
 - **Talents:** one circular wheel (528 spots) shared by all classes: `TalentWheel`
   (`data/talents/wheel.tres`: spots, links, wedges) and `TalentBook` (`Character.talents`: what
   is taken, points, `learn(spot)` buys the whole path, `refund(spot)`). 2 points per level
@@ -278,7 +280,7 @@ Key hooks:
   Armor found as loot has its own files: `GearLooksLoot`, `heroes/gear_loot.txt`
   (pieces can copy and recolor others), `tools/content/armor_loot.gd`.
 - **Enemy art:** pieces in `assets/_source/enemies/*.txt`, rigs in `tools/content/enemy_rigs.gd`,
-  sheet layout in `EnemySheet`; build_art writes `enemies.png` and `bosses.png`. States emit
+  sheet layout in `EnemySheet`; build_art writes `enemies.png`, `companions.png` and `bosses.png`. States emit
   `Enemy.acted` (windup, strike, cast, hurt, idle) and `Enemy.face()` sets `facing`;
   `EnemyAnimator` picks frames and view. `EnemySheet.top_of(sprite)` = top of the drawing.
 - **Gear pool:** 199 pieces, common to legendary (60 of them only from dungeon bosses). Weapons and drop chances per rarity:

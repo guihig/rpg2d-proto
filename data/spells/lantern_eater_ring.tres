@@ -8,4 +8,6 @@ id = &"lantern_eater_ring"
 display_name = "Swallowed Light"
 kind = 3
 cast_time = 1.3
-power = 1.4
+power = 1.8
+density = 1.35
+extra = 1

@@ -9,4 +9,5 @@ id = &"pale_ring"
 display_name = "Pale Ring"
 cooldown = 5.0
 pattern = ExtResource("1_gq1qh")
-power = 1.5
+power = 2.2
+density = 1.35

@@ -2,6 +2,7 @@ extends RefCounted
 ## Paints the enemy sheets for tools/build_art.gd (layout: EnemySheet):
 ##   assets/sprites/enemies.png  regular enemies, from assets/_source/enemies/*.txt
 ##                               and the rigs in enemy_rigs.gd
+##   assets/sprites/companions.png  the Ranger's hound and the Druid's treant, the same way
 ##   assets/sprites/bosses.png   bosses: their two atlas drawings, set in motion
 ##                               by moving rows (breathe, step, wind up, strike, cast)
 
@@ -10,6 +11,7 @@ const SOURCES: Array[String] = [
 	"res://assets/_source/enemies/folk.txt",
 	"res://assets/_source/enemies/beasts.txt",
 	"res://assets/_source/enemies/spirits.txt",
+	"res://assets/_source/enemies/companions.txt",
 ]
 ## Boss poses, one per frame: [drawing (0 or 1), lean of the top (px, forward),
 ## crouch (px), step (which half of the feet is lifted: -1 left, 1 right), shift].
@@ -51,21 +53,28 @@ var errors: int = 0
 func build_enemies() -> Image:
 	for path: String in SOURCES:
 		HeroPieces.add_file(path)
+	return _build_rows(EnemySheet.ROWS)
+
+
+## The heroes' companions (after build_enemies, which reads the pieces).
+func build_companions() -> Image:
+	return _build_rows(EnemySheet.COMPANIONS)
+
+
+func _build_rows(rows: Array[StringName]) -> Image:
 	var rigs: RefCounted = EnemyRigs.new()
 	var cell: int = EnemySheet.CELL
 	var columns: int = EnemySheet.FRAMES * EnemySheet.VIEWS
-	var fill: Image = _blank(cell * columns, cell * EnemySheet.ROWS.size())
-	for row: int in EnemySheet.ROWS.size():
+	var fill: Image = _blank(cell * columns, cell * rows.size())
+	for row: int in rows.size():
 		for column: int in columns:
 			var frame: Image = rigs.frame(
-				EnemySheet.ROWS[row], column / EnemySheet.FRAMES, column % EnemySheet.FRAMES
+				rows[row], column / EnemySheet.FRAMES, column % EnemySheet.FRAMES
 			)
 			var used: Rect2i = frame.get_used_rect()
 			if not Rect2i(1, 1, cell - 2, cell - 2).encloses(used):
 				errors += 1
-				push_error(
-					"%s frame %d touches its edge: %s" % [EnemySheet.ROWS[row], column, used]
-				)
+				push_error("%s frame %d touches its edge: %s" % [rows[row], column, used])
 			fill.blit_rect(frame, Rect2i(0, 0, cell, cell), Vector2i(column, row) * cell)
 	return HeroSheet.outlined(fill)
 

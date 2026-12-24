@@ -53,7 +53,8 @@ Soul** (colorful chibi heroes with bold class silhouettes).
   a scene with `vframes` and `row_offset` set (every other scene's `vframes` grows too).
 - **Bosses** are drawn at native size in the atlas and shown at scale 1. `art_enemies.gd`
   moves the rows of their two drawings into 25 frames (breathe, step or sway, wind up,
-  strike, cast) in `assets/sprites/bosses.png`. They have one view, mirrored for left, so
+  strike, cast) in `assets/sprites/bosses.png`. The hound and treant are drawn like enemies
+  (`enemies/companions.txt`) into `companions.png`. They have one view, mirrored for left, so
   draw them facing RIGHT (or list them in `DRAWN_LEFT`).
   Never scale sprites by fractions; prefer drawing bigger over scaling.
 - **Items:** weapons stand upright, point up (the player's swing rotates the icon). Recolors

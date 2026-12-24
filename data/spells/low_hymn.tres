@@ -9,4 +9,5 @@ id = &"low_hymn"
 display_name = "Low Hymn"
 cast_time = 1.0
 pattern = ExtResource("1_bxvw4")
-power = 1.5
+power = 2.2
+density = 1.35

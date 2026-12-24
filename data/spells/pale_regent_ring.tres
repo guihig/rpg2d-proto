@@ -7,4 +7,6 @@ script = ExtResource("1_rb2gl")
 id = &"pale_regent_ring"
 display_name = "Lamps Out"
 kind = 3
-power = 1.4
+power = 1.8
+density = 1.35
+extra = 1

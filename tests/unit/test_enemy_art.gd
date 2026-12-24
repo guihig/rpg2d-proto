@@ -78,6 +78,23 @@ func test_frames_keep_inside_their_cell() -> void:
 		assert_eq(EnemySheet.TOPS[row], top, "TOPS of %s" % EnemySheet.ROWS[row])
 
 
+func test_companions_are_drawn_like_enemies() -> void:
+	var sheet: Image = (load(EnemySheet.COMPANION_PATH) as Texture2D).get_image()
+	var cell: int = EnemySheet.CELL
+	for row: int in EnemySheet.COMPANIONS.size():
+		var tops: Array[int] = []
+		var views: Dictionary = {}
+		for view: int in EnemySheet.VIEWS:
+			var at: Vector2i = Vector2i(view * EnemySheet.FRAMES, row) * cell
+			var idle: Image = sheet.get_region(Rect2i(at, Vector2i(cell, cell)))
+			var used: Rect2i = idle.get_used_rect()
+			tops.append(used.position.y)
+			views[idle.get_data()] = true
+			assert_eq(used.end.y, EnemySheet.FOOT + 1, "it stands")
+		assert_eq(views.size(), 3, "front, back and side")
+		assert_eq(EnemySheet.COMPANION_TOPS[row], tops.min())
+
+
 func test_bosses_move() -> void:
 	for row: int in EnemySheet.BOSSES.size():
 		var idle: PackedByteArray = _boss_frame(row, 0).get_data()

@@ -10,4 +10,5 @@ display_name = "Marrow Round"
 cast_time = 1.7
 cooldown = 6.0
 pattern = ExtResource("1_b4omb")
-power = 1.5
+power = 2.2
+density = 1.35

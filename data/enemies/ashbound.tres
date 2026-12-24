@@ -9,7 +9,7 @@
 
 [sub_resource type="Resource" id="Resource_fuac7"]
 script = ExtResource("5_em3pk")
-max_hp = 72
+max_hp = 240
 attack = 4
 defense = 4
 move_speed = 60.0
@@ -21,7 +21,8 @@ id = &"ashbound"
 display_name = "Ashbound"
 roles = 5
 stats = SubResource("Resource_fuac7")
-xp = 24
+xp = 29
+skill_xp_scale = 0.3
 level = 8
 loot_table = ExtResource("1_te5pu")
 gold_min = 5

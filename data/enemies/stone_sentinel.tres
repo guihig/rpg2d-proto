@@ -8,7 +8,7 @@
 
 [sub_resource type="Resource" id="Resource_622iw"]
 script = ExtResource("5_82ilq")
-max_hp = 90
+max_hp = 283
 attack = 5
 defense = 6
 move_speed = 24.0
@@ -19,7 +19,8 @@ script = ExtResource("3_t2qk4")
 id = &"stone_sentinel"
 display_name = "Stone Sentinel"
 stats = SubResource("Resource_622iw")
-xp = 40
+xp = 48
+skill_xp_scale = 0.32
 level = 8
 loot_table = ExtResource("1_ys7c8")
 gold_min = 10

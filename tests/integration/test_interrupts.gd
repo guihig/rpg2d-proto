@@ -85,15 +85,27 @@ func test_a_cast_goes_on_through_hits_and_goes_off() -> void:
 	assert_lt(pool.free_count(), 80, "the spell went off")
 
 
+## What the class needs to be up before it can interrupt.
+func _prepare() -> void:
+	match player.character.class_data.interrupt.means:
+		SkillData.Means.SPIRIT:
+			player.abilities.summon()
+		SkillData.Means.TREANT:
+			player.interrupt.use()
+	await wait_physics_frames(2)
+
+
 func test_each_class_breaks_a_cast_and_locks_the_caster() -> void:
 	for id: StringName in [&"warrior", &"ranger", &"mage", &"rogue", &"summoner", &"druid"]:
 		await _make(id)
+		await _prepare()
 		var skill: SkillData = player.interrupt.data()
 		var shade: Enemy = _spawn(SHADE, Vector2(minf(skill.reach - 4.0, 90.0), 0))
 		await _until_casting(shade)
 		watch_signals(EventBus)
 		assert_eq(player.interrupt.block_reason(), "", "%s" % id)
 		await _press(&"interrupt")
+		await wait_seconds(0.35)  # a pet or a spirit has to get there
 		assert_signal_emitted(EventBus, "cast_interrupted", "%s" % id)
 		assert_false(shade.caster.is_casting(), "%s" % id)
 		assert_true(shade.caster.is_locked(), "%s" % id)
@@ -106,8 +118,85 @@ func test_each_class_breaks_a_cast_and_locks_the_caster() -> void:
 		level.free()
 
 
-func test_nothing_to_break_costs_nothing() -> void:
+func test_no_living_pet_no_interrupt() -> void:
+	for id: StringName in [&"ranger", &"summoner", &"druid"]:
+		await _make(id)
+		player.mana = 0.0
+		if id == &"ranger":
+			assert_true(player.interrupt.has_agent(), "the hound is always there")
+			player.interrupt.companion.health.take_damage(999)
+			await wait_physics_frames(2)
+		var shade: Enemy = _spawn(SHADE, Vector2(50, 0))
+		await _until_casting(shade)
+		assert_false(player.interrupt.has_agent(), "%s" % id)
+		assert_null(player.interrupt.target(), "%s" % id)
+		assert_false(player.interrupt.use(), "%s" % id)
+		assert_true(shade.caster.is_casting(), "%s" % id)
+		assert_eq(player.interrupt.cooldown_left(), 0.0, "%s" % id)
+		level.free()
+
+
+func test_a_fallen_hound_comes_back() -> void:
+	await _make(&"ranger")
+	player.interrupt.companion.health.take_damage(999)
+	assert_null(player.interrupt.companion)
+	assert_almost_eq(player.interrupt.wait_left(), player.interrupt.data().pet_rest, 0.1)
+	player.interrupt._rest_left = 0.05
+	await wait_seconds(0.2)
+	assert_not_null(player.interrupt.companion)
+
+
+func test_a_snare_spends_the_spirit() -> void:
+	await _make(&"summoner")
+	player.abilities.summon()
+	player.abilities.summon()
+	var shade: Enemy = _spawn(SHADE, Vector2(70, 0))
+	await _until_casting(shade)
+	assert_true(player.interrupt.use())
+	assert_eq(player.abilities.minions().size(), 1)
+	await wait_seconds(0.4)
+	assert_true(shade.caster.is_locked())
+
+
+func test_the_treant_costs_mana_and_wears_off() -> void:
+	await _make(&"druid")
+	player.mana = player.max_mana()
+	assert_true(player.interrupt.use(), "F raises it")
+	assert_lt(player.mana, player.max_mana() - 5.0)
+	var treant: Treant = player.interrupt.companion
+	assert_not_null(treant)
+	treant.lifetime = 0.05
+	await wait_seconds(0.2)
+	assert_null(player.interrupt.companion)
+	assert_false(player.interrupt.can_raise(), "not at once")
+
+
+func test_enemy_bullets_hurt_a_companion() -> void:
+	await _make(&"ranger")
+	var hound: Companion = player.interrupt.companion
+	var full: int = hound.health.current
+	assert_true(hound.hurtbox.receive(DamageInfo.create(4, &"enemy")))
+	assert_false(hound.hurtbox.receive(DamageInfo.create(4, &"player")))
+	assert_eq(hound.health.current, full - 4)
+
+
+func test_a_bash_stuns_even_without_a_cast() -> void:
 	await _make(&"warrior")
+	var spider: Enemy = _spawn(SPIDER, Vector2(30, 0))
+	spider.health.set_max_health(200)
+	spider.health.heal(200)
+	assert_true(player.interrupt.use())
+	var stun: float = player.interrupt.data().stun_time
+	await wait_seconds(1.0)
+	spider.hurtbox.receive(DamageInfo.create(1, &"player"))
+	await wait_seconds(stun - 1.4)
+	assert_eq(spider.state_machine.get_current_name(), &"Hurt", "hits don't wake it")
+	await wait_seconds(0.7)
+	assert_ne(spider.state_machine.get_current_name(), &"Hurt")
+
+
+func test_nothing_to_break_costs_nothing() -> void:
+	await _make(&"rogue")
 	_spawn(SPIDER, Vector2(30, 0))
 	assert_eq(player.interrupt.block_reason(), "Nothing to interrupt")
 	assert_false(player.interrupt.use())
@@ -133,7 +222,7 @@ func test_works_in_the_middle_of_an_attack() -> void:
 func test_a_wisp_mends_its_friends() -> void:
 	await _make(&"warrior")
 	var spider: Enemy = _spawn(SPIDER, Vector2(150, 60))
-	spider.health.take_damage(5)
+	spider.health.take_damage(spider.health.max_health / 2)
 	var hurt: int = spider.health.current
 	var wisp: Enemy = _spawn(WISP, Vector2(100, 0))
 	await _until_casting(wisp)

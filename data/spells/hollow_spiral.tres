@@ -10,4 +10,5 @@ display_name = "Hollow Spiral"
 cast_time = 1.6
 cooldown = 6.0
 pattern = ExtResource("1_tm6rr")
-power = 1.5
+power = 2.2
+density = 1.35

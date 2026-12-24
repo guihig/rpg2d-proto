@@ -9,4 +9,5 @@ id = &"bone_scale"
 display_name = "Bone Scale"
 cast_time = 1.0
 pattern = ExtResource("1_xou1b")
-power = 1.5
+power = 2.2
+density = 1.35

@@ -213,17 +213,21 @@ func _draw_skill(slot: int) -> void:
 		draw_rect(Rect2(SLOT_X[slot] - 1.0, SLOT_Y - 1.0, 18.0 * share, 1), skill.color)
 
 
-## Its rim lights up while there is a cast in reach it would break.
+## Its rim lights up while there is a cast in reach it would break. Dark without
+## the pet that does it, counting down to when it can be back.
 func _draw_interrupt() -> void:
 	var interrupt: ClassInterrupt = _player.interrupt
+	var ready: bool = interrupt.has_agent() or interrupt.can_raise()
 	var left: float = interrupt.cooldown_left()
+	if not interrupt.has_agent():
+		left = interrupt.rest_left()
 	var usable: bool = left <= 0.0 and interrupt.target() != null
 	_draw_slot(
 		INTERRUPT_SLOT,
 		interrupt.data().icon,
 		ClassInterrupt.KEY,
 		Nameplate.CAST_READY if usable else BRASS,
-		Color.WHITE,
+		Color.WHITE if ready else Color(0.4, 0.4, 0.45),
 		interrupt.cooldown_ratio(),
 		seconds_label(left)
 	)

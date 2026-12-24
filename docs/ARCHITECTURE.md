@@ -144,7 +144,10 @@ JSON `{version, saved_at, hardcore, character: {class_id, level, xp, skills, equ
   stagger (`Boss` → `boss_fight.gd`). Bosses cast the attacks listed in `BossData.casts`.
 - **Interrupts:** `ClassData.interrupt` is a `SkillData` of kind INTERRUPT; `ClassInterrupt`
   (a Player child) reads the action itself, so it works in any state. `target()` is the enemy
-  it would hit. `EventBus.cast_interrupted`.
+  it would hit. `EventBus.cast_interrupted`. `SkillData.means` says who does it: the hero, a
+  stun (`Enemy.stun()`), a bound `Minion` that is spent (`snare`), or a `Companion`
+  (`src/entities/companions/`: `Hound`, `Treant`), which emits `struck` on arrival and `fell`.
+  Without one, `has_agent()` is false and `wait_left()` (HUD, cast bars) says how long.
 - **Nameplates** (`src/entities/enemies/nameplate/`): `Nameplate` is added to every enemy, sits
   on `Enemy.head_y()` and redraws only when something it shows changes. `NameplateStack` moves
   overlapping plates up, once per frame.

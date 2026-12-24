@@ -41,16 +41,19 @@ Active skills (keys 1–3; unlock at levels 1 / 3 / 5; cooldown, some cost mana)
 | Rogue | Knife Fan (ring of 8 knives, 4 s) | Smoke Veil (1 s untouchable, +30% speed; 14 s) | Killer Instinct (+40% crit, +0.5 crit damage, 6 s; 20 s) |
 | Summoner | Spirit Lash (3 bolts, 2.5 s, 3 MP) | Call the Pack (2 spirits, 18 s, 12 MP) | Soul Ward (+4 defense, +25% magic, 10 s; 20 s, 8 MP) |
 | Druid | Bramble Ring (slow thorn ring, 6 s, 4 MP) | Rejuvenate (heal 8 + 2× magic, 14 s, 6 MP) | Barkskin (+5 defense, +20% magic, 10 s; 24 s, 6 MP) |
-Interrupts (F, from level 1, no mana): break the spell an enemy is casting and lock its spells.
-| Class | Interrupt | Reach | Cooldown | Lock |
-|---|---|---|---|---|
-| Warrior | Shield Bash | 44 px | 10 s | 4 s |
-| Rogue | Throat Jab (steps in) | 56 px | 8 s | 3 s |
-| Druid | Antler Rush (charges to the caster) | 100 px | 12 s | 4 s |
-| Ranger | Hush Arrow | 170 px | 14 s | 3 s |
-| Summoner | Spirit Snare | 150 px | 15 s | 5 s |
-| Mage | Spellbreak | 170 px | 16 s | 6 s |
-Only spent when there is a cast to break.
+Interrupts (F, from level 1): break the spell an enemy is casting and lock its spells. Each class
+has its own way, and those who send someone need them alive:
+| Class | Interrupt | How | Reach | Cooldown | Lock |
+|---|---|---|---|---|---|
+| Warrior | Shield Bash | stuns for 2.5 s, also a foe that isn't casting | 44 px | 10 s | 4 s |
+| Rogue | Throat Jab | steps in and strikes | 56 px | 8 s | 3 s |
+| Mage | Spellbreak | from afar, longest lock | 170 px | 16 s | 6 s |
+| Ranger | Hound's Leap | the hound, always at heel, leaps; if it falls it is back after 15 s | 170 px | 12 s | 4 s |
+| Summoner | Spirit Snare | spends one bound spirit | 160 px | 8 s | 5 s |
+| Druid | Rootbind | F raises a treant (8 mana, 45 s); then its roots do it | 130 px from the treant | 10 s | 4 s |
+
+The hound and the treant fight a little and have a life bar: enemies don't hunt them, but
+swings, bolts and fire that reach them hurt.
 
 Warrior and Rogue skills cost no mana (their pools are tiny); cooldowns gate them.
 
@@ -60,7 +63,10 @@ Warrior and Rogue skills cost no mana (their pools are tiny); cooldowns gate the
 - Enemy types: **melee** (telegraphed lunge), **ranged** (quick shots, any hit stops them) and
   **caster** (1–2 s casts that ignore hits; only an interrupt stops them), or a mix of two.
   Spells are wide patterns, fire or mire underfoot, and heals for hurt allies. Nests hatch by
-  casting. Later: elite modifiers.
+  casting. A cast that gets through hits 2.2x as hard as a shot with a third more bullets, and
+  heals mend every hurt ally around. Later: elite modifiers.
+- Enemy life is set in hits: an enemy of your level takes 4 (bats, spiders, dewlings) to 11
+  (sentinels) basic attacks, most of them 6–7.
 - Heavy boss blows show a shielded cast bar: dodge them, they can't be interrupted. A boss
   whose cast is broken stands open for 1.2 s.
 - Bosses: 2–3 phases with telegraphed patterns.

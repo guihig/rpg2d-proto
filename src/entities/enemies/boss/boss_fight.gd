@@ -183,11 +183,11 @@ func _perform() -> void:
 	step = Step.ACTING
 	var tuning: BossData = boss.boss_data()
 	var aim: Vector2 = boss.direction_to_target()
+	var spell: SpellData = tuning.casts.get(StringName(attack))
 	match attack:
 		"fan", "ring", "spiral":
 			var pattern: BulletPattern = tuning.get("%s_pattern" % attack)
 			if pattern != null:
-				var spell: SpellData = tuning.casts.get(StringName(attack))
 				boss.emitter.fire(pattern if spell == null else spell.empowered(pattern), aim)
 				_timer = pattern.duration() + 0.1
 			else:
@@ -204,10 +204,10 @@ func _perform() -> void:
 			boss.face(boss.charge_direction)
 			_timer = tuning.charge_time
 		"summon":
-			boss.summon()
+			boss.summon(spell.extra if spell != null else 0)
 			_timer = 0.3
 		"hazard":
-			boss.drop_hazards()
+			boss.drop_hazards(spell)
 			_timer = 0.4
 		"blink":
 			boss.blink()
@@ -236,12 +236,12 @@ func _end_attack() -> void:
 
 
 ## Its cast was broken (Boss._on_interrupted): it stands open for a while.
-func stagger() -> void:
+func stagger(seconds: float = STAGGER_TIME) -> void:
 	_cancel_attack()
 	boss.movement.set_velocity(Vector2.ZERO)
 	step = Step.RECOVER
-	_timer = STAGGER_TIME
-	boss.acted.emit(&"hurt", STAGGER_TIME)
+	_timer = seconds
+	boss.acted.emit(&"hurt", seconds)
 
 
 func _cancel_attack() -> void:

@@ -6,7 +6,7 @@ extends Resource
 ## while; the others (heavy blows, drawn with a shield) can only be dodged.
 
 ## BOLTS: fires `pattern` at the player. GROUND: marks circles under the player
-## (GroundHazard). MEND: heals the most hurt ally in `reach`. SPECIAL: the enemy
+## (GroundHazard). MEND: heals every hurt ally in `reach`. SPECIAL: the enemy
 ## does the rest itself (a nest hatching, a boss's attack).
 enum Kind { BOLTS, GROUND, MEND, SPECIAL }
 
@@ -26,7 +26,11 @@ const PLAIN_WINDUP: float = 0.45
 ## BOLTS: multiplies the pattern's damage: a cast that gets through should hurt.
 ## For a boss's attack too (SPECIAL).
 @export var power: float = 1.0
-## MEND: share of the ally's max HP.
+## The pattern's bullets per wave, multiplied (rounded up).
+@export var density: float = 1.0
+## SPECIAL: this many more adds or circles than the boss's own numbers.
+@export var extra: int = 0
+## MEND: share of the max HP of every hurt ally in reach.
 @export var heal_share: float = 0.25
 
 @export_group("Ground")
@@ -48,8 +52,9 @@ func extra_time() -> float:
 
 ## `shots` at this spell's power (a copy, unless nothing changes).
 func empowered(shots: BulletPattern) -> BulletPattern:
-	if is_equal_approx(power, 1.0):
+	if is_equal_approx(power, 1.0) and is_equal_approx(density, 1.0):
 		return shots
 	var strong: BulletPattern = shots.duplicate()
 	strong.power *= power
+	strong.count = ceili(shots.count * density)
 	return strong

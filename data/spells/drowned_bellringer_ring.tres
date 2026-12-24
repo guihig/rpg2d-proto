@@ -7,4 +7,6 @@ script = ExtResource("1_8vss4")
 id = &"drowned_bellringer_ring"
 display_name = "Drowned Toll"
 kind = 3
-power = 1.4
+power = 1.8
+density = 1.35
+extra = 1

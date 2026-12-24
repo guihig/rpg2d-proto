@@ -106,6 +106,35 @@ const RIGS: Dictionary = {
 			[[8, true, true], [16, false, true], [4, false, false], [13, true, false]],
 		],
 	},
+	# The heroes' companions.
+	&"hound":
+	{
+		"kind": "beast",
+		"legs": "334",
+		"hip": 15,
+		"feet":
+		[
+			[[8, true, false], [14, false, false]],
+			[[8, false, false], [14, true, false]],
+			[[8, true, true], [16, false, true], [5, false, false], [13, true, false]],
+		],
+	},
+	&"treant":
+	{
+		"kind": "folk",
+		"motes": "hH",
+		"sleeve": "nml",
+		"hand": "ml",
+		"legs": "nm",
+		"boots": "nm",
+		"leg": 3,
+		"arm": 3,
+		"arm_length": 4,
+		"shoulder_r": [Vector2i(5, 11), Vector2i(17, 11), Vector2i(10, 12)],
+		"shoulder_l": [Vector2i(17, 11), Vector2i(5, 11), Vector2i(13, 12)],
+		"hip_r": [Vector2i(8, 16), Vector2i(13, 16), Vector2i(9, 16)],
+		"hip_l": [Vector2i(13, 16), Vector2i(8, 16), Vector2i(12, 16)],
+	},
 	&"spider": {"kind": "spider"},
 	&"bat": {"kind": "bat"},
 	&"shade": {"kind": "spirit", "motes": "vz", "claws": "pPv", "tail": 1.0},

@@ -278,6 +278,12 @@ weak spots, and ideas not yet done. Update it when you finish a feature (alongsi
     only spent when there is a cast to break. Bosses stagger for 1.2 s, nests start over. Cast
     bar: gold = your interrupt is ready, rust = on cooldown, grey with a shield = can't be
     interrupted. The left stick click was Talents; on a gamepad, turn there from the bag.
+36. **Interrupts with a theme, tougher enemies** (2026-12-24): user: "each class interrupt should have
+    their own theme": hunter and summoner need a living pet, the warrior stuns, mage and rogue
+    keep normal ones, the druid needs a summoned treant; "make the casted abilities more
+    dangerous"; and "2/hitting an enemy of your level isnt supposed to happen". Readings
+    chosen: the Ranger is the hunter and always has the hound; the summoner's spirits can't
+    be hurt, so a snare spends one; F raises the treant when none is up.
 
 ## Design decisions and why
 - **Crafting** (`tools/content/craft_content.gd`):
@@ -407,14 +413,18 @@ druid and summoner clear without dying, ranger with 0–1 deaths. The mage lost 
 every run at 13000 HP and defense 8; at 11000 and 6 it wins with a full run behind it, but still
 dies 0–4 times (three runs). Loot: 2 pieces after ~2.3 days, 4 after ~6.7; ~13% for a legendary per Warden kill.
 
-**Casts and interrupts** (2026-12-24, same bots before and after, one 500 s dungeon run or 120 s
-hunt each): a cast that gets through hits 1.5x (bosses 1.4x), and the time a cast takes comes off
-the pause after it (without that, fights were half as dangerous). Hits taken per clear, before
--> after: warrior Hollow 76 -> 39 and raid 138 -> 91, rogue Hollow 73 -> 35, druid raid
-112 -> 66. Fight lengths and XP per minute stay close. Raid deaths: ranger 9 -> 0, rogue 7 -> 1;
-mage, four runs each, 2/8/12/12 -> 11/0/6/6 (still mostly luck). Without interrupts
-(`nointerrupt`): warrior Hollow 51 hits instead of 39, and the rogue loses to the Cinder Maw 6 times in the raid
-instead of clearing it with 1 death. The bot kicks 0.5 s into every cast; people will miss some.
+**Enemy life** (2026-12-24): most enemies of your level fell to 1-2 basic attacks. HP now comes from
+`TOUGHNESS` in `enemy_roles.gd` (attacks to kill) times `HERO_HIT` (a basic hit per level): cave
+spider 8 -> 34, cutter 22 -> 93, hollow shade 22 -> 87, sentinel 90 -> 283. Boss HP is unchanged.
+XP per kill is up 8-60% and skill XP per damage down to match, so XP per minute stays close (meadow
+~80-105, was ~60-90). Not raised: gold and loot per kill.
+
+**Casts and interrupts** (2026-12-24, 500 s dungeon runs, seed 2, with the bot's interrupt and with
+`nointerrupt`): a cast that gets through hits 2.2x (bosses 1.8x) with 35% more bullets. Hits
+taken with / without: Hollow warrior 43/65, ranger 32/51, mage 24/72, rogue 27/80, summoner 12/18,
+druid 38/69. Deaths over the Hollow and the raid, six classes: 10 with, 34 without. One run each,
+and luck is large: the mage's raid went from 0 to 12 deaths between seeds of one build. The bot
+kicks 0.5 s into every cast; people will miss some.
 
 **Gear tiers** (2026-12-24, level 9, best set of each rarity with random affixes, no
 talents; average hit counting crits, and HP counting defense). Calculated, not played:
@@ -436,8 +446,9 @@ legendary, 23% epic.
 ## Known issues / weak spots
 - All dungeons: the summoner kills bosses twice as fast as the others, the mage dies most. Balance
   comes from bots at one level per dungeon. A drop left on the floor is lost if you die or leave.
-- Enemies that cast are easier than the old ones for a player who interrupts well (see "Casts and
-  interrupts"). Harder: `SPELL_POWER`, `BOSS_POWER` and cast times in `enemy_roles.gd`.
+- The raid is hard for the mage and the rogue (3 and 6 bot deaths in the last runs). Knobs:
+  `SPELL_POWER`, `BOSS_POWER`, `TOUGHNESS` in `enemy_roles.gd`.
+- Enemies never hunt the hound or the treant, and both hide behind big bosses.
 - `build_dungeons.gd` rewrites every dungeon scene, partly with new ids only; pass an id
   (`-- burrows`) to build just one.
 - The raid's ash floor and dark monsters are a little dim.

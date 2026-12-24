@@ -9,7 +9,7 @@
 
 [sub_resource type="Resource" id="Resource_lf01u"]
 script = ExtResource("5_xttw0")
-max_hp = 22
+max_hp = 93
 attack = 2
 defense = 1
 move_speed = 56.0
@@ -21,7 +21,8 @@ id = &"lampless_cutter"
 display_name = "Lampless Cutter"
 roles = 3
 stats = SubResource("Resource_lf01u")
-xp = 9
+xp = 12
+skill_xp_scale = 0.24
 level = 4
 loot_table = ExtResource("1_s0uak")
 gold_min = 2

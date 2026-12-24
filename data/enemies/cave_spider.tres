@@ -8,7 +8,7 @@
 
 [sub_resource type="Resource" id="Resource_88hmb"]
 script = ExtResource("5_dkns0")
-max_hp = 8
+max_hp = 34
 move_speed = 65.0
 crit_chance = 0.0
 
@@ -17,7 +17,8 @@ script = ExtResource("3_w7r6s")
 id = &"cave_spider"
 display_name = "Cave Spider"
 stats = SubResource("Resource_88hmb")
-xp = 3
+xp = 4
+skill_xp_scale = 0.24
 level = 2
 loot_table = ExtResource("1_qrhi4")
 gold_min = 2

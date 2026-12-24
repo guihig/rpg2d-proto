@@ -124,6 +124,8 @@ var _no_skills: bool = false
 ## "nointerrupt" (an argument like noskills): never press F (to compare against).
 var _no_interrupt: bool = false
 var _interrupts: int = 0
+## A press arrives a frame later: don't send it twice.
+var _interrupt_wait: float = 0.0
 ## Short gap between skill presses (a press can land during an attack and be
 ## ignored; the bot just tries again).
 var _skill_wait: float = 0.0
@@ -299,6 +301,7 @@ func _drive(player: Node2D, delta: float) -> void:
 	if distance < 70.0 and _ready_echo(player):
 		_tap(&"echo")
 	_skill_wait -= delta
+	_interrupt_wait -= delta
 	_use_interrupt(player)
 	if _charging < 0.0 and _skill_wait <= 0.0 and not _no_skills:
 		_use_skills(player, to_enemy)
@@ -330,11 +333,18 @@ func _drive(player: Node2D, delta: float) -> void:
 ## Breaks a cast that is well under way (a person needs a moment to see it too).
 func _use_interrupt(player: Node2D) -> void:
 	var interrupt: Object = player.get(&"interrupt")
-	if _no_interrupt or float(interrupt.call(&"cooldown_left")) > 0.0:
+	if _no_interrupt or _interrupt_wait > 0.0:
+		return
+	if interrupt.call(&"can_raise") and _closest_enemy(player) != null:
+		_tap(&"interrupt")  # the druid's treant
+		_interrupt_wait = 0.3
+		return
+	if float(interrupt.call(&"cooldown_left")) > 0.0:
 		return
 	var enemy: Object = interrupt.call(&"target")
 	if enemy != null and float(enemy.get(&"caster").get(&"elapsed")) > 0.5:
 		_tap(&"interrupt")
+		_interrupt_wait = 0.3
 
 
 ## Casts the first ready skill (keys 1–3) that suits the moment.

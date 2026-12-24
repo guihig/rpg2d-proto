@@ -10,4 +10,5 @@ display_name = "Fire Coil"
 cast_time = 1.2
 cooldown = 4.5
 pattern = ExtResource("1_ibskh")
-power = 1.5
+power = 2.2
+density = 1.35

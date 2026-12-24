@@ -45,7 +45,7 @@ func _attack(distance: float) -> void:
 	if not data.spells.is_empty():
 		var hurt: bool = data.spells.any(
 			func(s: SpellData) -> bool:
-				return s.kind == SpellData.Kind.MEND and enemy.hurt_ally(s.reach) != null
+				return s.kind == SpellData.Kind.MEND and not enemy.hurt_allies(s.reach).is_empty()
 		)
 		var spell: SpellData = enemy.caster.choose(data.spells, distance, hurt)
 		if spell != null:

@@ -10,7 +10,7 @@
 
 [sub_resource type="Resource" id="Resource_fbf6c"]
 script = ExtResource("5_kjtc8")
-max_hp = 22
+max_hp = 169
 defense = 1
 move_speed = 68.0
 crit_chance = 0.0
@@ -21,7 +21,8 @@ id = &"cinder_imp"
 display_name = "Cinder Imp"
 roles = 6
 stats = SubResource("Resource_fbf6c")
-xp = 14
+xp = 22
+skill_xp_scale = 0.13
 level = 8
 loot_table = ExtResource("1_m2smj")
 gold_min = 5

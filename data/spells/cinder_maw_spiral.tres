@@ -8,4 +8,6 @@ id = &"cinder_maw_spiral"
 display_name = "Cinder Coil"
 kind = 3
 cast_time = 1.5
-power = 1.4
+power = 1.8
+density = 1.35
+extra = 1

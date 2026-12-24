@@ -11,7 +11,7 @@
 
 [sub_resource type="Resource" id="Resource_mgs4s"]
 script = ExtResource("5_r3gg1")
-max_hp = 14
+max_hp = 65
 attack = 0
 defense = 2
 move_speed = 40.0
@@ -23,7 +23,8 @@ id = &"wisp"
 display_name = "Wisp"
 roles = 6
 stats = SubResource("Resource_mgs4s")
-xp = 6
+xp = 8
+skill_xp_scale = 0.22
 level = 4
 loot_table = ExtResource("1_waxbx")
 gold_min = 3

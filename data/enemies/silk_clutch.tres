@@ -9,7 +9,7 @@
 
 [sub_resource type="Resource" id="Resource_far5t"]
 script = ExtResource("5_xb7nx")
-max_hp = 45
+max_hp = 107
 attack = 0
 defense = 1
 move_speed = 0.0
@@ -21,7 +21,8 @@ id = &"silk_clutch"
 display_name = "Silk Clutch"
 roles = 4
 stats = SubResource("Resource_far5t")
-xp = 8
+xp = 9
+skill_xp_scale = 0.42
 level = 4
 loot_table = ExtResource("1_vetdh")
 gold_min = 2

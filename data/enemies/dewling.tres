@@ -10,7 +10,7 @@
 
 [sub_resource type="Resource" id="Resource_afap3"]
 script = ExtResource("5_pe2x2")
-max_hp = 7
+max_hp = 28
 move_speed = 38.0
 crit_chance = 0.0
 
@@ -20,7 +20,8 @@ id = &"dewling"
 display_name = "Dewling"
 roles = 6
 stats = SubResource("Resource_afap3")
-xp = 2
+xp = 3
+skill_xp_scale = 0.25
 loot_table = ExtResource("1_s7hkb")
 gold_min = 1
 gold_max = 2

@@ -79,6 +79,9 @@ func _init() -> void:
 		var enemies: RefCounted = ArtEnemies.new()
 		err = enemies.build_enemies().save_png(ProjectSettings.globalize_path(EnemySheet.PATH))
 		if err == OK:
+			var pets: Image = enemies.build_companions()
+			err = pets.save_png(ProjectSettings.globalize_path(EnemySheet.COMPANION_PATH))
+		if err == OK:
 			var bosses: Image = enemies.build_bosses(image)
 			err = bosses.save_png(ProjectSettings.globalize_path(EnemySheet.BOSS_PATH))
 		errors += enemies.errors

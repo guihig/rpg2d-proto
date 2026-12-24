@@ -11,7 +11,7 @@
 
 [sub_resource type="Resource" id="Resource_0yakf"]
 script = ExtResource("5_auqge")
-max_hp = 18
+max_hp = 80
 defense = 1
 move_speed = 34.0
 crit_chance = 0.0
@@ -22,7 +22,8 @@ id = &"lampless_chanter"
 display_name = "Lampless Chanter"
 roles = 4
 stats = SubResource("Resource_0yakf")
-xp = 10
+xp = 13
+skill_xp_scale = 0.22
 level = 4
 loot_table = ExtResource("1_up5lb")
 gold_min = 2

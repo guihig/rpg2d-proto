@@ -119,7 +119,7 @@ func _cast_width(text: String) -> float:
 
 
 func _interrupt_left() -> float:
-	return _player.interrupt.cooldown_left() if _player != null else 0.0
+	return _player.interrupt.wait_left() if _player != null else 0.0
 
 
 func _is_your_target() -> bool:

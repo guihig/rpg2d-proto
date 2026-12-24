@@ -52,6 +52,14 @@ func _on_interrupted() -> void:
 	acted.emit(&"hurt", REEL_TIME)
 
 
+func can_be_stunned() -> bool:
+	return false
+
+
+func _on_stunned(_seconds: float) -> void:
+	pass  # starting over is all it can do
+
+
 func _on_leaving() -> void:
 	if health.is_dead():
 		return
