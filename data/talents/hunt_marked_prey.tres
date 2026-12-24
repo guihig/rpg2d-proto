@@ -7,7 +7,9 @@
 script = ExtResource("2_uhidy")
 id = &"hunt_marked_prey"
 display_name = "Marked Prey"
-description = "+20% damage to bosses and elites."
+description = "+20% damage to bosses."
 kind = 1
 glyph = &"sword"
-finished = false
+specials = Dictionary[StringName, float]({
+&"boss_foes": 0.2
+})

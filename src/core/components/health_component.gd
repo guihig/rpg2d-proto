@@ -11,6 +11,10 @@ signal died
 @export var stats: StatsComponent
 
 var current: int = 0
+## Takes hits before the HP does. Only filled by healing past full HP.
+var shield: int = 0
+## The shield holds up to this share of max HP (0 = no shield).
+var _overheal: float = 0.0
 
 
 func _ready() -> void:
@@ -28,22 +32,42 @@ func is_dead() -> bool:
 func take_damage(amount: int, info: DamageInfo = null) -> int:
 	if is_dead() or amount <= 0:
 		return 0
-	var applied: int = mini(amount, current)
+	var blocked: int = mini(amount, shield)
+	shield -= blocked
+	var applied: int = mini(amount - blocked, current)
 	current -= applied
-	damaged.emit(applied, info)
+	damaged.emit(applied + blocked, info)
 	health_changed.emit(current, max_health)
 	if current == 0:
 		died.emit()
 	return applied
 
 
-## Heals and returns the amount actually restored. Dead actors can't be healed.
+func shield_max() -> int:
+	return roundi(max_health * _overheal)
+
+
+func set_overheal(share: float) -> void:
+	_overheal = maxf(0.0, share)
+	shield = mini(shield, shield_max())
+
+
+## Is there anything left to heal, the shield included?
+func can_heal() -> bool:
+	return not is_dead() and (current < max_health or shield < shield_max())
+
+
+## Heals and returns the amount actually restored, what went into the shield
+## included. Dead actors can't be healed.
 func heal(amount: int) -> int:
 	if is_dead() or amount <= 0:
 		return 0
 	var applied: int = mini(amount, max_health - current)
+	var spare: int = clampi(amount - applied, 0, maxi(0, shield_max() - shield))
+	shield += spare
+	applied += spare
 	if applied > 0:
-		current += applied
+		current += applied - spare
 		healed.emit(applied)
 		health_changed.emit(current, max_health)
 	return applied

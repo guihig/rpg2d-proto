@@ -7,11 +7,12 @@
 script = ExtResource("2_qmra8")
 id = &"rogue_thick_smoke"
 display_name = "Thick Smoke"
-description = "Smoke Veil's speed lasts 3 s longer."
+description = "Smoke Veil's speed lasts 3 s longer, and it heals 15% of max HP."
 kind = 2
 glyph = &""
 level_required = 3
 skill_id = &"smoke_veil"
 skill_changes = Dictionary[StringName, Vector2]({
+&"cast_heal": Vector2(0.15, 0),
 &"duration": Vector2(3, 0)
 })

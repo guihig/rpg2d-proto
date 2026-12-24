@@ -3,6 +3,11 @@
 [ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="1_qqqkm"]
 [ext_resource type="Script" path="res://src/progression/talents/talent_data.gd" id="2_24eld"]
 
+[sub_resource type="Resource" id="Resource_fpqeu"]
+script = ExtResource("1_qqqkm")
+stat = &"move_speed"
+percent = 0.06
+
 [resource]
 script = ExtResource("2_24eld")
 id = &"hunt_light_step"
@@ -10,4 +15,4 @@ display_name = "Light Step"
 description = "+6% move speed."
 kind = 1
 glyph = &"boot"
-finished = false
+modifiers = Array[ExtResource("1_qqqkm")]([SubResource("Resource_fpqeu")])

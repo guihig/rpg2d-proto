@@ -7,7 +7,10 @@
 script = ExtResource("2_p6hxb")
 id = &"hunt_far_hunter"
 display_name = "Far Hunter"
-description = "+35% damage to distant foes, but -35% to close ones."
+description = "+35% damage to foes 5 tiles away or more, but -35% to closer ones."
 kind = 3
 glyph = &"bolt"
-finished = false
+specials = Dictionary[StringName, float]({
+&"close_foes": -0.35,
+&"far_foes": 0.35
+})

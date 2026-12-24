@@ -30,6 +30,7 @@ const FLAME_SPEED: float = 2.5
 const BRASS: Color = Color("d9952b")
 const DARK_BRASS: Color = Color("8c5518")
 const GOLD: Color = Color("ffd860")
+const SHIELD: Color = Color("b8f0c0")
 const HOLLOW: Color = Color("241522")
 const ECHO_GLOW: Color = Color("9ff5e6")
 
@@ -102,6 +103,7 @@ func _draw() -> void:
 	if _life > 0.0 and _life <= LOW_LIFE:
 		pulse = 0.5 + 0.5 * sin(_time * 8.0)
 	_draw_lantern(LIFE_AT, _life, LIFE_FLAME, _player.health.current, pulse)
+	_draw_shield(_player.health)
 	_draw_lantern(MANA_AT, _mana, MANA_FLAME, floori(_player.mana), 0.0)
 
 
@@ -129,6 +131,21 @@ func _draw_lantern(
 		draw_rect(rim, Color(LIFE_FLAME[0].lightened(0.2), pulse), false, 1.0)
 	PixelText.draw(
 		self, at + Vector2(14, 51), str(amount), PixelText.INK, PixelText.Align.CENTER, false
+	)
+
+
+## Healing past full HP: a pale ward that climbs both sides of the life lantern.
+func _draw_shield(health: HealthComponent) -> void:
+	if health.shield <= 0:
+		return
+	var glass: Rect2 = Rect2(
+		LIFE_AT + Vector2(HudSheet.LANTERN_GLASS.position), HudSheet.LANTERN_GLASS.size
+	)
+	var tall: float = ceilf(glass.size.y * health.shield / maxi(1, health.shield_max()))
+	for x: float in [glass.position.x, glass.end.x - 2.0]:
+		draw_rect(Rect2(x, glass.end.y - tall, 2.0, tall), SHIELD)
+	PixelText.draw(
+		self, LIFE_AT + Vector2(14, -6), "+%d" % health.shield, SHIELD, PixelText.Align.CENTER
 	)
 
 

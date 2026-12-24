@@ -49,4 +49,5 @@ func physics_update(delta: float) -> void:
 	player.movement.move(player)
 	if _time >= DURATION:
 		player.skills.fire_extra(_slot, _skill)
+		player.skills.guard_step(_skill.color)
 		transition_to(&"Move" if player.get_input_vector() != Vector2.ZERO else &"Idle")

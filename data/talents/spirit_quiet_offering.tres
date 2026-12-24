@@ -10,4 +10,6 @@ display_name = "Quiet Offering"
 description = "Kills restore 2 MP."
 kind = 1
 glyph = &"drop"
-finished = false
+specials = Dictionary[StringName, float]({
+&"mana_on_kill": 2.0
+})

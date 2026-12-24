@@ -26,8 +26,8 @@ var _after_pattern: Array[BulletPattern] = [null, null, null]
 
 func _ready() -> void:
 	for slot: int in SLOTS:
-		_emitters.append(_make_emitter("SkillEmitter%d" % (slot + 1)))
-		_extra_emitters.append(_make_emitter("ExtraEmitter%d" % (slot + 1)))
+		_emitters.append(make_emitter("SkillEmitter%d" % (slot + 1)))
+		_extra_emitters.append(make_emitter("ExtraEmitter%d" % (slot + 1)))
 	player.character.leveled_up.connect(_on_leveled_up)
 
 
@@ -161,6 +161,7 @@ func _blink(data: SkillData) -> void:
 	Fx.spark(player.get_parent(), player.global_position)
 	player.move_and_collide(player.facing * data.distance)
 	Fx.spark(player.get_parent(), player.global_position)
+	guard_step(data.color)
 
 
 func _buff(data: SkillData) -> void:
@@ -177,10 +178,23 @@ func _heal(data: SkillData) -> void:
 
 
 func _restore(amount: float, color: Color) -> void:
-	var healed: int = player.health.heal(roundi(amount))
+	var healed: int = player.effects.mend(amount)
 	Fx.float_text(
 		player.get_parent(), player.global_position + Vector2(0, -10), "+%d" % healed, color
 	)
+
+
+## Takes `seconds` off every cooldown.
+func hurry(seconds: float) -> void:
+	for i: int in SLOTS:
+		_cooldowns[i] = maxf(0.0, _cooldowns[i] - seconds)
+
+
+## Untouchable for a moment after a dash or blink (talents).
+func guard_step(tint: Color) -> void:
+	var seconds: float = player.character.talents.value(&"step_guard")
+	if seconds > 0.0:
+		player.guard(seconds, tint)
 
 
 ## Fires the skill's extra pattern from where the player stands now.
@@ -204,7 +218,8 @@ func _is_sealed(slot: int) -> bool:
 	return slot == 0 and player.character.talents.value(&"skill_1_sealed") > 0.0
 
 
-func _make_emitter(node_name: String) -> PatternEmitter:
+## An emitter that shoots for the hero.
+func make_emitter(node_name: String) -> PatternEmitter:
 	var emitter: PatternEmitter = PatternEmitter.new()
 	emitter.name = node_name
 	emitter.team = &"player"
@@ -213,6 +228,7 @@ func _make_emitter(node_name: String) -> PatternEmitter:
 	emitter.attack_stat = class_data().attack_stat
 	emitter.skill = class_data().main_skill
 	emitter.source = player
+	emitter.bonuses = player.blows
 	player.add_child(emitter)
 	return emitter
 

@@ -20,6 +20,11 @@ var pattern: BulletPattern
 var lifetime: float = 15.0
 var texture: Texture2D
 var orbit_offset: float = 0.0
+## Never fades and doesn't count toward the spirits the hero can hold.
+var loyal: bool = false
+## Shoots this much faster and farther (talents).
+var haste: float = 0.0
+var reach: float = 0.0
 var _prey: Enemy
 var _time: float = 0.0
 var _fire_timer: float = 0.3
@@ -42,6 +47,9 @@ func _ready() -> void:
 		add_child(frames)
 	_sprite.modulate = Color(0.85, 0.75, 1.0, 0.85)
 	add_child(_sprite)
+	if pattern != null and reach > 0.0:
+		pattern = pattern.duplicate()
+		pattern.lifetime *= 1.0 + reach
 	_emitter = PatternEmitter.new()
 	_emitter.team = &"player"
 	_emitter.hurtbox_mask = 16
@@ -49,11 +57,12 @@ func _ready() -> void:
 	_emitter.attack_stat = player.character.class_data.attack_stat
 	_emitter.skill = player.character.class_data.main_skill
 	_emitter.source = player
+	_emitter.bonuses = player.spirit_blows
 	add_child(_emitter)
 
 
 func time_left() -> float:
-	return lifetime - _time
+	return INF if loyal else lifetime - _time
 
 
 ## Flies into `enemy` to break its cast. The spirit doesn't come back.
@@ -71,7 +80,7 @@ func _physics_process(delta: float) -> void:
 		_fly_at_prey(delta)
 		return
 	_time += delta
-	if _time >= lifetime:
+	if time_left() <= 0.0:
 		queue_free()
 		return
 	var angle: float = orbit_offset + _time * ORBIT_SPEED
@@ -85,7 +94,7 @@ func _physics_process(delta: float) -> void:
 		var enemy: Node2D = _nearest_enemy()
 		if enemy != null:
 			_emitter.fire(pattern, enemy.global_position - global_position)
-			_fire_timer = FIRE_INTERVAL
+			_fire_timer = FIRE_INTERVAL / (1.0 + haste)
 
 
 func _fly_at_prey(delta: float) -> void:
@@ -100,7 +109,7 @@ func _fly_at_prey(delta: float) -> void:
 
 func _nearest_enemy() -> Node2D:
 	var best: Node2D = null
-	var best_distance: float = RANGE
+	var best_distance: float = RANGE * (1.0 + reach)
 	for node: Node in get_tree().get_nodes_in_group(Enemy.GROUP):
 		var enemy: Enemy = node as Enemy
 		if enemy == null or enemy.health.is_dead():

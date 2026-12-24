@@ -3,10 +3,15 @@
 [ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="1_hpq0m"]
 [ext_resource type="Script" path="res://src/progression/talents/talent_data.gd" id="2_hawa7"]
 
+[sub_resource type="Resource" id="Resource_gqunl"]
+script = ExtResource("1_hpq0m")
+stat = &"crit_chance"
+flat = 0.06
+
 [resource]
 script = ExtResource("2_hawa7")
 id = &"hunt_sharp_sight"
 display_name = "Sharp Sight"
 description = "+6% crit chance."
 kind = 1
-finished = false
+modifiers = Array[ExtResource("1_hpq0m")]([SubResource("Resource_gqunl")])

@@ -10,4 +10,6 @@ display_name = "Potion Lore"
 description = "Potions heal 40% more."
 kind = 1
 glyph = &"drop"
-finished = false
+specials = Dictionary[StringName, float]({
+&"potion_heal": 0.4
+})

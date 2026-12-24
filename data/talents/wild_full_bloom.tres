@@ -10,4 +10,8 @@ display_name = "Full Bloom"
 description = "Burst skills fire 2 more bullets."
 kind = 1
 glyph = &"leaf"
-finished = false
+skill_kinds = Array[int]([0])
+skill_changes = Dictionary[StringName, Vector2]({
+&"pattern.count": Vector2(2, 0),
+&"pattern.spread_degrees": Vector2(20, 0)
+})

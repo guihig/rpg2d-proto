@@ -9,12 +9,14 @@ const GLOW_DELAY: float = 0.12
 
 var _time: float = 0.0
 var _charged: bool = false
+var _move_factor: float = MOVE_FACTOR
 var _charge_time: float = Player.CHARGE_TIME
 
 
 func enter(_previous: StringName, _data: Dictionary) -> void:
 	_time = 0.0
 	_charged = false
+	_move_factor = 1.0 if player.character.talents.value(&"free_moving") > 0.0 else MOVE_FACTOR
 	_charge_time = Player.CHARGE_TIME * (1.0 + player.character.talents.value(&"charge_time"))
 
 
@@ -37,7 +39,7 @@ func physics_update(delta: float) -> void:
 		player.face_mouse()
 	else:
 		player.update_facing(input)
-	player.movement.accelerate_towards(input * MOVE_FACTOR, delta)
+	player.movement.accelerate_towards(input * _move_factor, delta)
 	player.movement.move(player)
 
 	if not Input.is_action_pressed(&"attack"):

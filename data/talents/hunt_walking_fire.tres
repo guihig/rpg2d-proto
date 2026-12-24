@@ -10,4 +10,6 @@ display_name = "Walking Fire"
 description = "No slowdown while attacking or charging."
 kind = 1
 glyph = &"boot"
-finished = false
+specials = Dictionary[StringName, float]({
+&"free_moving": 1.0
+})

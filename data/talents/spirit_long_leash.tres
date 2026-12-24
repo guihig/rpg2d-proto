@@ -10,4 +10,6 @@ display_name = "Long Leash"
 description = "Spirits see and shoot 30% farther."
 kind = 1
 glyph = &"ghost"
-finished = false
+specials = Dictionary[StringName, float]({
+&"minion_reach": 0.3
+})

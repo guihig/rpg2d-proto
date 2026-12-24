@@ -10,4 +10,6 @@ display_name = "Bristle"
 description = "Getting hit fires a ring of 8 thorns (every 2 s)."
 kind = 1
 glyph = &"leaf"
-finished = false
+specials = Dictionary[StringName, float]({
+&"thorns": 1.0
+})

@@ -10,4 +10,6 @@ display_name = "Chain of Knives"
 description = "Kills take 0.5 s off every skill cooldown."
 kind = 1
 glyph = &"bolt"
-finished = false
+specials = Dictionary[StringName, float]({
+&"kill_haste": 0.5
+})

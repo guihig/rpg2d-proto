@@ -10,4 +10,6 @@ display_name = "Shared Life"
 description = "Spirits heal you for 5% of the damage they deal, but never crit."
 kind = 3
 glyph = &"heart"
-finished = false
+specials = Dictionary[StringName, float]({
+&"spirit_leech": 0.05
+})

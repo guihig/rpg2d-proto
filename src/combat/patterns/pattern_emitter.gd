@@ -17,6 +17,8 @@ signal finished
 ## Who gets credit for hits (default: the scene owner). Set it for emitters
 ## built in code, which have no owner (Echo bursts, minions).
 var source: Node
+## What the shooter's talents change about the hits (null = nothing).
+var bonuses: HitBonuses
 
 var _pattern: BulletPattern
 var _aim: Vector2 = Vector2.RIGHT
@@ -59,17 +61,18 @@ func _emit_wave() -> void:
 	if pool == null:
 		push_warning("PatternEmitter: no ProjectilePool in the scene")
 		return
+	var lifetime: float = _pattern.lifetime
+	var pierce: int = _pattern.pierce
+	if bonuses != null:
+		lifetime *= 1.0 + bonuses.reach
+		pierce += bonuses.pierce
 	for dir: Vector2 in _pattern.directions(_aim, _wave):
 		var projectile: Projectile = pool.spawn(
-			global_position,
-			dir * _pattern.speed,
-			team,
-			_pattern.damage,
-			hurtbox_mask,
-			_pattern.lifetime
+			global_position, dir * _pattern.speed, team, _pattern.damage, hurtbox_mask, lifetime
 		)
 		if projectile != null:
 			projectile.power = _pattern.power
 			projectile.configure_source(
-				source if source != null else owner, stats, attack_stat, skill, _pattern.pierce
+				source if source != null else owner, stats, attack_stat, skill, pierce
 			)
+			projectile.bonuses = bonuses

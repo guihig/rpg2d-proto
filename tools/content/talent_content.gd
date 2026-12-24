@@ -107,6 +107,13 @@ func _talent(
 	return _builder._save(talent, DIR + "%s.tres" % id)
 
 
+## Bristle's ring (TalentEffects fires it).
+func build_thorns() -> void:
+	_builder._save(
+		_builder._pattern(_burst(8, 360.0, 120.0, 0.45)), "res://data/patterns/bristle.tres"
+	)
+
+
 ## A ring or fan for `extra`; `power` keeps these below the skill itself.
 func _burst(count: int, spread: float, speed: float, lifetime: float) -> Dictionary:
 	return {
@@ -181,41 +188,105 @@ func _wedge_defs() -> Dictionary:
 		],
 		&"wild":
 		[
-			["Deep Roots", "+12 max HP.", "heart", {}],
-			["Bristle", "Getting hit fires a ring of 8 thorns (every 2 s).", "leaf", {}],
-			["Green Hands", "Healing skills restore 30% more.", "heart", {}],
-			["Potion Lore", "Potions heal 40% more.", "drop", {}],
-			["Slow Breath", "Regain 1% of max HP per second when unhurt for 4 s.", "leaf", {}],
-			["Weathered", "+6 defense while below half HP.", "shield", {}],
-			["Full Bloom", "Burst skills fire 2 more bullets.", "leaf", {}],
+			["Deep Roots", "+12 max HP.", "heart", {"mods": {&"max_hp": Vector2(12, 0)}}],
+			[
+				"Bristle",
+				"Getting hit fires a ring of 8 thorns (every 2 s).",
+				"leaf",
+				{"specials": {&"thorns": 1.0}}
+			],
+			[
+				"Green Hands",
+				"Skills and talents heal 30% more.",
+				"heart",
+				{"specials": {&"heal_power": 0.3}}
+			],
+			["Potion Lore", "Potions heal 40% more.", "drop", {"specials": {&"potion_heal": 0.4}}],
+			[
+				"Slow Breath",
+				"Regain 1% of max HP per second when unhurt for 4 s.",
+				"leaf",
+				{"specials": {&"rest_regen": 0.01}}
+			],
+			[
+				"Weathered",
+				"+6 defense while below half HP.",
+				"shield",
+				{"specials": {&"low_hp_defense": 6.0}}
+			],
+			[
+				"Full Bloom",
+				"Burst skills fire 2 more bullets.",
+				"leaf",
+				{
+					"kinds": [SkillData.Kind.BURST],
+					"changes":
+					{&"pattern.count": Vector2(2, 0), &"pattern.spread_degrees": Vector2(20, 0)}
+				}
+			],
 			[
 				"Evergreen",
 				"Healing past full HP becomes a shield of up to 25% of max HP, but potions heal half as much.",
 				"leaf",
-				{}
+				{"specials": {&"overheal": 0.25, &"potion_heal": -0.5}}
 			],
-			["Planted", "+35% power while standing still, but -15% move speed.", "leaf", {}],
+			[
+				"Planted",
+				"+35% power while standing still, but -15% move speed.",
+				"leaf",
+				{"mods": {&"move_speed": Vector2(0, -0.15)}, "specials": {&"still_power": 0.35}}
+			],
 		],
 		&"spirit":
 		[
-			["Second Voice", "Spirits deal 20% more damage.", "ghost", {}],
-			["Echo Friend", "Your Echo recharges 25% faster.", "star", {}],
-			["Quiet Offering", "Kills restore 2 MP.", "drop", {}],
-			["Eager Dead", "Spirits shoot 20% faster.", "ghost", {}],
-			["Soul Lantern", "Buff skills cost no mana.", "drop", {}],
-			["Guardian Shade", "While a spirit is out, take 8% less damage.", "shield", {}],
-			["Long Leash", "Spirits see and shoot 30% farther.", "ghost", {}],
+			[
+				"Second Voice",
+				"Spirits deal 20% more damage.",
+				"ghost",
+				{"specials": {&"minion_power": 0.2}}
+			],
+			[
+				"Echo Friend",
+				"Your Echo recharges 25% faster.",
+				"star",
+				{"specials": {&"echo_haste": 0.25}}
+			],
+			["Quiet Offering", "Kills restore 2 MP.", "drop", {"specials": {&"mana_on_kill": 2.0}}],
+			[
+				"Eager Dead",
+				"Spirits shoot 20% faster.",
+				"ghost",
+				{"specials": {&"minion_haste": 0.2}}
+			],
+			[
+				"Soul Lantern",
+				"Buff skills cost no mana.",
+				"drop",
+				{"kinds": [SkillData.Kind.BUFF], "changes": {&"mana_cost": Vector2(0, -1)}}
+			],
+			[
+				"Guardian Shade",
+				"Take 8% less damage while a spirit, hound or treant is with you.",
+				"shield",
+				{"specials": {&"company_guard": 0.08}}
+			],
+			[
+				"Long Leash",
+				"Spirits see and shoot 30% farther.",
+				"ghost",
+				{"specials": {&"minion_reach": 0.3}}
+			],
 			[
 				"One Loyal Shade",
 				"Any class: one spirit always fights beside you, but you deal 15% less damage.",
 				"ghost",
-				{}
+				{"specials": {&"loyal_shade": 1.0, &"damage_dealt": -0.15}}
 			],
 			[
 				"Shared Life",
 				"Spirits heal you for 5% of the damage they deal, but never crit.",
 				"heart",
-				{}
+				{"specials": {&"spirit_leech": 0.05}}
 			],
 		],
 		&"arcane":
@@ -282,32 +353,97 @@ func _wedge_defs() -> Dictionary:
 		],
 		&"hunt":
 		[
-			["Long Sight", "Bullets fly 20% farther.", "bolt", {}],
-			["Light Step", "+6% move speed.", "boot", {}],
-			["Sharp Sight", "+6% crit chance.", "star", {}],
-			["Clean Through", "Bullets pierce one more foe.", "bolt", {}],
-			["Open Ground", "+15% damage to foes far from you.", "bolt", {}],
-			["Walking Fire", "No slowdown while attacking or charging.", "boot", {}],
-			["Marked Prey", "+20% damage to bosses and elites.", "sword", {}],
-			["Far Hunter", "+35% damage to distant foes, but -35% to close ones.", "bolt", {}],
-			["Never Still", "+25% power while moving, but -25% while standing.", "boot", {}],
+			[
+				"Long Sight",
+				"Bullets fly 20% farther.",
+				"bolt",
+				{"specials": {&"bullet_reach": 0.2}}
+			],
+			["Light Step", "+6% move speed.", "boot", {"mods": {&"move_speed": Vector2(0, 0.06)}}],
+			[
+				"Sharp Sight",
+				"+6% crit chance.",
+				"star",
+				{"mods": {&"crit_chance": Vector2(0.06, 0)}}
+			],
+			[
+				"Clean Through",
+				"Bullets pierce one more foe.",
+				"bolt",
+				{"specials": {&"extra_pierce": 1.0}}
+			],
+			[
+				"Open Ground",
+				"+15% damage to foes 5 tiles away or more.",
+				"bolt",
+				{"specials": {&"far_foes": 0.15}}
+			],
+			[
+				"Walking Fire",
+				"No slowdown while attacking or charging.",
+				"boot",
+				{"specials": {&"free_moving": 1.0}}
+			],
+			["Marked Prey", "+20% damage to bosses.", "sword", {"specials": {&"boss_foes": 0.2}}],
+			[
+				"Far Hunter",
+				"+35% damage to foes 5 tiles away or more, but -35% to closer ones.",
+				"bolt",
+				{"specials": {&"far_foes": 0.35, &"close_foes": -0.35}}
+			],
+			[
+				"Never Still",
+				"+25% power while moving, but -25% while standing.",
+				"boot",
+				{"specials": {&"moving_power": 0.25, &"still_power": -0.25}}
+			],
 		],
 		&"shadow":
 		[
-			["Cruel Edge", "+25% crit damage.", "sword", {}],
-			["Slip Step", "Dodge cooldown -25%.", "boot", {}],
-			["First Cut", "+30% damage to foes at full HP.", "sword", {}],
-			["Chain of Knives", "Kills take 0.5 s off every skill cooldown.", "bolt", {}],
-			["Ghost Step", "Untouchable 0.2 s longer after dashes and blinks.", "ghost", {}],
-			["Fast Hands", "Basic attacks are 12% faster.", "sword", {}],
-			["Deep Pockets", "+20% gold from foes.", "star", {}],
+			[
+				"Cruel Edge",
+				"+25% crit damage.",
+				"sword",
+				{"mods": {&"crit_multiplier": Vector2(0.25, 0)}}
+			],
+			["Slip Step", "Dodge cooldown -25%.", "boot", {"specials": {&"dodge_cooldown": -0.25}}],
+			[
+				"First Cut",
+				"+30% damage to foes at full HP.",
+				"sword",
+				{"specials": {&"unhurt_foes": 0.3}}
+			],
+			[
+				"Chain of Knives",
+				"Kills take 0.5 s off every skill cooldown.",
+				"bolt",
+				{"specials": {&"kill_haste": 0.5}}
+			],
+			[
+				"Ghost Step",
+				"Untouchable 0.2 s longer after dashes and blinks.",
+				"ghost",
+				{"specials": {&"step_guard": 0.2}}
+			],
+			[
+				"Fast Hands",
+				"Basic attacks are 12% faster.",
+				"sword",
+				{"specials": {&"attack_speed": 0.12}}
+			],
+			["Deep Pockets", "+20% gold from foes.", "star", {"specials": {&"gold_find": 0.2}}],
 			[
 				"All or Nothing",
 				"Crits deal 60% more damage, but other hits deal 25% less.",
 				"sword",
-				{}
+				{"specials": {&"crit_hits": 0.6, &"other_hits": -0.25}}
 			],
-			["Paper Thin", "Dodge recharges 80% faster, but max HP is 35% lower.", "ghost", {}],
+			[
+				"Paper Thin",
+				"Dodge recharges 80% faster, but max HP is 35% lower.",
+				"ghost",
+				{"mods": {&"max_hp": Vector2(0, -0.35)}, "specials": {&"dodge_cooldown": -0.8}}
+			],
 		],
 	}
 
@@ -431,9 +567,9 @@ func _class_defs() -> Dictionary:
 			["Dark Pact", "+4 magic.", "star", {"mods": {&"magic": Vector2(4, 0)}}],
 			[
 				"Empowered Spirits",
-				"Spirits fire an extra bolt.",
+				"Spirits fire an extra bolt, but each bolt deals 30% less damage.",
 				"ghost",
-				{"specials": {&"minion_shots": 1.0}}
+				{"specials": {&"minion_shots": 1.0, &"minion_power": -0.3}}
 			],
 			[
 				"Quick Call",
@@ -443,9 +579,9 @@ func _class_defs() -> Dictionary:
 			],
 			[
 				"Full Pack",
-				"Call the Pack binds one more spirit, and you can hold one more.",
+				"Call the Pack binds one more spirit.",
 				1,
-				{"specials": {&"extra_minions": 1.0}, "changes": {&"amount": Vector2(1, 0)}}
+				{"changes": {&"amount": Vector2(1, 0)}}
 			],
 			[
 				"Sharp Whispers",
@@ -489,9 +625,9 @@ func _class_defs() -> Dictionary:
 			],
 			[
 				"Warding",
-				"+4 defense and +6 max HP.",
+				"+6 defense and +12 max HP.",
 				"shield",
-				{"mods": {&"defense": Vector2(4, 0), &"max_hp": Vector2(6, 0)}}
+				{"mods": {&"defense": Vector2(6, 0), &"max_hp": Vector2(12, 0)}}
 			],
 			[
 				"Echo Attunement",
@@ -640,9 +776,9 @@ func _class_defs() -> Dictionary:
 			],
 			[
 				"Thick Smoke",
-				"Smoke Veil's speed lasts 3 s longer.",
+				"Smoke Veil's speed lasts 3 s longer, and it heals 15% of max HP.",
 				1,
-				{"changes": {&"duration": Vector2(3, 0)}}
+				{"changes": {&"duration": Vector2(3, 0), &"cast_heal": Vector2(0.15, 0)}}
 			],
 			[
 				"Unseen Edge",

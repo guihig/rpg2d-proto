@@ -10,4 +10,6 @@ display_name = "Eager Dead"
 description = "Spirits shoot 20% faster."
 kind = 1
 glyph = &"ghost"
-finished = false
+specials = Dictionary[StringName, float]({
+&"minion_haste": 0.2
+})

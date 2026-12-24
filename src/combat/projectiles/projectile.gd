@@ -43,6 +43,7 @@ func launch(
 	stats = null
 	attack_stat = &"attack"
 	skill = &""
+	bonuses = null
 	active = true
 	visible = true
 	set_physics_process(true)
@@ -82,6 +83,7 @@ func park() -> void:
 	set_physics_process(false)
 	stats = null
 	source_node = null
+	bonuses = null
 	deactivate()
 
 

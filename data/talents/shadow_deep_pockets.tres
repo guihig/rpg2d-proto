@@ -9,4 +9,6 @@ id = &"shadow_deep_pockets"
 display_name = "Deep Pockets"
 description = "+20% gold from foes."
 kind = 1
-finished = false
+specials = Dictionary[StringName, float]({
+&"gold_find": 0.2
+})

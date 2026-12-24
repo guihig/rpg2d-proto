@@ -7,7 +7,9 @@
 script = ExtResource("2_4hhqk")
 id = &"wild_green_hands"
 display_name = "Green Hands"
-description = "Healing skills restore 30% more."
+description = "Skills and talents heal 30% more."
 kind = 1
 glyph = &"heart"
-finished = false
+specials = Dictionary[StringName, float]({
+&"heal_power": 0.3
+})

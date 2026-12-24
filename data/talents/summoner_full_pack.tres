@@ -7,13 +7,10 @@
 script = ExtResource("2_rv1nb")
 id = &"summoner_full_pack"
 display_name = "Full Pack"
-description = "Call the Pack binds one more spirit, and you can hold one more."
+description = "Call the Pack binds one more spirit."
 kind = 2
 glyph = &""
 level_required = 3
-specials = Dictionary[StringName, float]({
-&"extra_minions": 1.0
-})
 skill_id = &"call_the_pack"
 skill_changes = Dictionary[StringName, Vector2]({
 &"amount": Vector2(1, 0)

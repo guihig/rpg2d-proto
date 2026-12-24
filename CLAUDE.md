@@ -268,7 +268,10 @@ Key hooks:
   in `TalentData`: stat `modifiers` (`power` = the class's attack stat), `specials` read with
   `talents.value(&"name")`, and skill changes applied to a copy by `SkillTuner`. Text and
   numbers: `tools/content/talent_content.gd`; shape: `talent_wheel_layout.gd`; rebuild with
-  build_content. Saves store spot keys, so never rename one. `finished = false` locks a talent.
+  build_content. Effects that depend on the moment (low HP, standing still, kills, the loyal
+  shade) are in `TalentEffects`; about hits (far, unhurt, bosses, crits) in `HitBonuses`, shared
+  by the hero's hitboxes and emitters (`Player.blows`). Heals go through `Player.effects.mend()`.
+  A test fails if a special is read nowhere. Saves store spot keys, so never rename one. `finished = false` locks a talent.
 - **Data:** `Character` (src/progression/) is pure data and is what gets saved; `Player`
   applies it (`refresh_stats`). Items are found by id through `ItemDB`.
 - **Looks:** `src/entities/appearance/`: `Appearance` (body from the creator, saved in
@@ -296,4 +299,4 @@ Key hooks:
 Next (from the roadmap):
 - Open world: see `docs/OPEN_WORLD.md` (decided plan and phases).
 - Audio pass; art follow-ups.
-- Talent wheel: major talents and capstones for Wild, Spirit, Hunt and Shadow; balance pass.
+- Talent wheel follow-ups: saved builds; the mage in the raid.

@@ -7,7 +7,9 @@
 script = ExtResource("2_ul3v5")
 id = &"hunt_open_ground"
 display_name = "Open Ground"
-description = "+15% damage to foes far from you."
+description = "+15% damage to foes 5 tiles away or more."
 kind = 1
 glyph = &"bolt"
-finished = false
+specials = Dictionary[StringName, float]({
+&"far_foes": 0.15
+})

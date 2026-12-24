@@ -10,4 +10,7 @@ display_name = "Never Still"
 description = "+25% power while moving, but -25% while standing."
 kind = 3
 glyph = &"boot"
-finished = false
+specials = Dictionary[StringName, float]({
+&"moving_power": 0.25,
+&"still_power": -0.25
+})
