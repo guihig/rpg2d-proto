@@ -7,6 +7,8 @@ const BossPose = preload("res://tools/content/boss_pose.gd")
 const FRONT: int = HeroPieces.FRONT
 const BACK: int = HeroPieces.BACK
 const SIDE: int = HeroPieces.SIDE
+## How far the widest boss turns toward the viewer when seen from the side.
+const SIDE_TURN: float = 0.75
 
 const SLAG: String = "kK123"
 const STEEL: String = "112334"
@@ -277,6 +279,7 @@ func _skull(
 
 ## The Warden: a suit of stone with a cage for a chest and a soul inside.
 func _warden(c: BossCanvas, o: BossPose) -> void:
+	c.turn = SIDE_TURN
 	c.bob = o.bob
 	c.lean = o.lean
 	for side: int in [-1, 1]:
@@ -293,8 +296,10 @@ func _warden(c: BossCanvas, o: BossPose) -> void:
 	# The cage: a dark hollow, the soul, four bars.
 	var beat: float = 0.5 + 0.5 * sin(o.phase)
 	c.ball(Vector3(0, 26, 4.6), Vector3(7.4, 8.0, 5.0), "kK")
+	# Seen from the side it sits nearer, or the hollow would cover it.
+	var near: float = -3.0 if c.view == SIDE else 0.0
 	c.ball(
-		Vector3(0, 26, 6.0),
+		Vector3(near, 26, 6.0),
 		Vector3(4.6 + beat * 0.6 + o.glow, 5.6 + beat * 0.6 + o.glow, 4.4),
 		"pPvvw",
 		true

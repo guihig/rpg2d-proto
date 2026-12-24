@@ -7,6 +7,8 @@ const BossPose = preload("res://tools/content/boss_pose.gd")
 const FRONT: int = HeroPieces.FRONT
 const BACK: int = HeroPieces.BACK
 const SIDE: int = HeroPieces.SIDE
+## How far the widest boss turns toward the viewer when seen from the side.
+const SIDE_TURN: float = 0.6
 
 const FUR: String = "6789"
 const PINK: String = "seE"
@@ -151,6 +153,7 @@ func _rootknot(c: BossCanvas, o: BossPose) -> void:
 
 ## The mine itself, risen: boulders, broken props and veins of ore.
 func _overburden(c: BossCanvas, o: BossPose) -> void:
+	c.turn = SIDE_TURN
 	c.bob = o.bob
 	c.lean = o.lean
 	for side: int in [-1, 1]:

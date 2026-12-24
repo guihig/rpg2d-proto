@@ -129,6 +129,7 @@ shape = SubResource("CircleShape2D_charge")
 script = ExtResource("9_feedback")
 hurtbox = NodePath("../Hurtbox")
 sprite = NodePath("../Sprite")
+light_share = 0.75
 
 [node name="LootDrop" type="Node" parent="." node_paths=PackedStringArray("health")]
 script = ExtResource("10_loot")
