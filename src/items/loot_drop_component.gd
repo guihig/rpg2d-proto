@@ -37,6 +37,10 @@ func _on_died() -> void:
 	var class_data: ClassData = GameState.ensure_character().class_data
 	for stack: ItemStack in loot_table.roll_for(class_data, rng):
 		if not loot_table.personal:
+			if actor is Enemy:
+				stack = GearTiers.raise(stack, (actor as Enemy).level, rng)
+			if actor is Enemy:
+				stack = GearTiers.raise(stack, (actor as Enemy).level, rng)
 			stack = bias_to_class(stack, class_data, rng)
 		stack.roll_affixes(rng)
 		var pickup: ItemPickup = PICKUP_SCENE.instantiate()

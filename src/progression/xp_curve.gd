@@ -2,7 +2,7 @@ class_name XpCurve
 extends RefCounted
 ## Experience curves. All pure/static so they are easy to test and tune.
 
-const MAX_LEVEL: int = 30
+const MAX_LEVEL: int = 50
 const MAX_SKILL_LEVEL: int = 50
 
 static var _skill_table: PackedInt32Array = []

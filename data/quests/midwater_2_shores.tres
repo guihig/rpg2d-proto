@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_xm4cw"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_f1d0t"]
+[ext_resource type="Resource" path="res://data/items/superior_potion.tres" id="3_kj08b"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="4_1simc"]
+
+[sub_resource type="Resource" id="Resource_r4nse"]
+script = ExtResource("1_xm4cw")
+kind = 2
+target = &"gull_point"
+label = "Look out from Gull Point (Hearthlands)"
+
+[sub_resource type="Resource" id="Resource_lidw2"]
+script = ExtResource("1_xm4cw")
+kind = 2
+target = &"port_quay"
+label = "Look out from Port Amber's quay"
+
+[resource]
+script = ExtResource("4_1simc")
+id = &"midwater_2_shores"
+title = "Seen from Both Shores"
+giver = "Keeper Ysolde"
+objectives = Array[ExtResource("1_xm4cw")]([SubResource("Resource_r4nse"), SubResource("Resource_lidw2")])
+requires = Array[StringName]([&"midwater_1_light"])
+offer_lines = PackedStringArray("Forty years I\'ve lit this lamp, and nobody ever tells me if it can be seen.", "Stand on Gull Point, west of Haven. Then on the quay in Port Amber. Look for me.")
+reminder_lines = PackedStringArray("Gull Point in the Hearthlands, and the quay in Port Amber. Take your time.")
+complete_lines = PackedStringArray("Both? You saw it from both? ...Well. Good. That\'s all. Mind the stairs.")
+reward_gold = 120
+reward_xp = 300
+reward_items = Array[ExtResource("2_f1d0t")]([ExtResource("3_kj08b")])

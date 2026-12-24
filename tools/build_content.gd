@@ -23,6 +23,7 @@ const CisternContent = preload("res://tools/content/cistern_content.gd")
 const TombsContent = preload("res://tools/content/tombs_content.gd")
 const AmberItems = preload("res://tools/content/amber_items.gd")
 const AmberContent = preload("res://tools/content/amber_content.gd")
+const MidwaterContent = preload("res://tools/content/midwater_content.gd")
 const EnemyRoles = preload("res://tools/content/enemy_roles.gd")
 const WorldContent = preload("res://tools/content/world_content.gd")
 const SHEET: String = "res://assets/tilesets/world_atlas.png"
@@ -94,6 +95,7 @@ func _init() -> void:
 	_build_quests()
 	world.build_quests(_items)
 	amber.build_quests(_items)
+	MidwaterContent.new(self).build(_items)
 	for dungeon: Object in dungeons:
 		dungeon.call(&"build_quests")
 	print("Content built.")

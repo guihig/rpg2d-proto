@@ -12,6 +12,8 @@
 [ext_resource type="PackedScene" path="res://src/entities/player/player.tscn" id="player"]
 [ext_resource type="PackedScene" path="res://src/entities/npcs/npc.tscn" id="npc"]
 [ext_resource type="PackedScene" path="res://src/world/travel_gate.tscn" id="gate"]
+[ext_resource type="Script" path="res://src/world/overworld/ferry.gd" id="ferry"]
+[ext_resource type="Script" path="res://src/ui/world_map/sea_chart_screen.gd" id="sea_chart"]
 [ext_resource type="Script" path="res://src/combat/projectiles/projectile_pool.gd" id="pool"]
 [ext_resource type="PackedScene" path="res://src/ui/hud/hud.tscn" id="hud"]
 [ext_resource type="PackedScene" path="res://src/ui/inventory/inventory_screen.tscn" id="inventory"]
@@ -1129,10 +1131,9 @@ texture = SubResource("tex_HeartEntrance")
 
 [node name="OldFerry" parent="World" instance=ExtResource("gate")]
 position = Vector2(1880.0, 824.0)
-target_scene = "res://src/world/overworld/amberlands.tscn"
-target_spawn = &"FromHearthlands"
+script = ExtResource("ferry")
 prompt = "Sail"
-title = "Port Amber (level 9+)"
+title = "The Old Ferry"
 behind = false
 
 [node name="Spawns" type="Node2D" parent="."]
@@ -1152,7 +1153,7 @@ position = Vector2(-248.0, -1064.0)
 [node name="FromHeart" type="Marker2D" parent="Spawns"]
 position = Vector2(1928.0, -1272.0)
 
-[node name="FromAmberlands" type="Marker2D" parent="Spawns"]
+[node name="Harbor" type="Marker2D" parent="Spawns"]
 position = Vector2(1864.0, 792.0)
 
 [node name="WaystoneHaven" type="Marker2D" parent="Spawns"]
@@ -1200,6 +1201,9 @@ script = ExtResource("stash")
 
 [node name="CraftScreen" type="CanvasLayer" parent="."]
 script = ExtResource("craft")
+
+[node name="SeaChartScreen" type="CanvasLayer" parent="."]
+script = ExtResource("sea_chart")
 
 [node name="WorldMapScreen" type="CanvasLayer" parent="."]
 script = ExtResource("world_map")

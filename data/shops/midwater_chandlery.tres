@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="ShopData" format=3]
+
+[ext_resource type="Script" path="res://src/items/shop/shop_data.gd" id="1_1gail"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_ypo1i"]
+[ext_resource type="Resource" path="res://data/items/health_potion.tres" id="3_vpd7x"]
+[ext_resource type="Resource" path="res://data/items/greater_potion.tres" id="4_4cck6"]
+[ext_resource type="Resource" path="res://data/items/superior_potion.tres" id="5_lmwct"]
+[ext_resource type="Resource" path="res://data/items/ember_elixir.tres" id="6_feow0"]
+[ext_resource type="Resource" path="res://data/items/plain_arrow.tres" id="7_py63m"]
+[ext_resource type="Resource" path="res://data/items/barbed_arrow.tres" id="8_urcdg"]
+[ext_resource type="Resource" path="res://data/items/iron_ore.tres" id="9_xf3ks"]
+[ext_resource type="Resource" path="res://data/items/spider_silk.tres" id="10_mkhgm"]
+[ext_resource type="Resource" path="res://data/items/linen_pouch.tres" id="11_hrkdv"]
+[ext_resource type="Resource" path="res://data/items/delvers_pack.tres" id="12_ewox3"]
+
+[resource]
+script = ExtResource("1_1gail")
+id = &"midwater_chandlery"
+display_name = "Odalys' Chandlery"
+greeting = "Rope, tar, potions. You look like potions."
+stock = Array[ExtResource("2_ypo1i")]([ExtResource("3_vpd7x"), ExtResource("4_4cck6"), ExtResource("5_lmwct"), ExtResource("6_feow0"), ExtResource("7_py63m"), ExtResource("8_urcdg"), ExtResource("9_xf3ks"), ExtResource("10_mkhgm"), ExtResource("11_hrkdv"), ExtResource("12_ewox3")])

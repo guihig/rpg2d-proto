@@ -62,23 +62,52 @@ rectangles are gone; the places kept their cells, so quests, saves and bots stil
 
 ## Lands (2026-12-24)
 
-User request (2026-12-24): "we to expand, more zones, more dungeons, more continents, more
-enemies, many more". The world grows by whole lands. Each is one seamless map like the first,
-with its own town, enemies, gear tier, music and dungeons; ships sail between their harbors.
-Names, themes and order are Claude's picks, not the user's.
+User requests (2026-12-24): "we to expand, more zones, more dungeons, more continents, more
+enemies, many more", then "i am planning on the max levels beign 50, and the player has to have
+multiple choices of leveling zones of same levels [...] and a harbor to connect these islands or
+continents". The user approved this plan ("yes, go ahead with this"). Names, themes and order
+are Claude's picks. From level 3 on there are three or more zones for every level, in at least
+two lands. Each land is one seamless map with its own towns, enemies, music and dungeons.
 
-| Land | Levels | Regions | Dungeons | State |
-|---|---|---|---|---|
-| Hearthlands | 1–9 | Hearthmeadow, Whisperwood, Mirefen, Ashen Ridge | Burrows, Hollow, Heart (raid) | built |
-| Amberlands | 9–15 | Saltwind Coast 9–11, Palmshade 10–12, Gildsand 11–13, Redstep Mesa 13–15 | Sunken Cistern, Hourglass Tombs, Kiln (raid) | built except the raid |
-| Rimelands | 15–22 | frozen north | planned | – |
-| Duskmere | 22–30 | endless night | planned | – |
+| Land | Levels | Zones | State |
+|---|---|---|---|
+| Midwater, the harbor island | safe | where all ships meet | built |
+| Hearthlands | 1–9 | Hearthmeadow 1–3, Whisperwood 3–5, Mirefen 5–7, Ashen Ridge 7–9 | built |
+| Skerrows, windy fishing islands (second start) | 1–12 | Driftholm 1–4, Kelpmoor 3–6, Bellcliff 6–9, Stormshoal 9–12 | next |
+| Greenmaw, a jungle over ruins | 4–16 | Fernreach 4–7, Blossomdeep 7–10, Drumhollow 10–13, Thunderroot 13–16 | – |
+| Amberlands | 9–15 | Saltwind Coast 9–11, Palmshade 10–12, Gildsand 11–13, Redstep Mesa 13–15 | built except its raid, the Kiln |
+| Russet Marches, endless autumn | 13–25 | Applemere 13–16, Bannerfield 16–19, Crowgate 19–22, the Broken Crown 22–25 | – |
+| Rimelands, frozen north | 14–25 | Pinefall 14–17, Glasswater 17–20, the White Stair 20–23, Stormcrown 22–25 | – |
+| Undertide, a walkable sea floor | 16–29 | Coral Steps 16–19, Pearlfields 19–22, Wreckwall 23–26, the Long Trench 26–29 | – |
+| Duskmere, no sun | 22–33 | Lanternless Shore 22–25, Mothwood 25–28, the Shatterfields 28–31, the Quiet 30–33 | – |
+| Brass Reach, a machine city | 25–37 | Cogwater 25–28, Smokeflats 28–31, the Idle Works 31–34, Boilerheart 34–37 | – |
+| Giantsfall, a giant's bones | 28–40 | Ribgate 28–31, Marrowmoor 31–34, the Skullcap 34–37, Heartpit 37–40 | – |
+| Skyfold, floating islands | 32–50 | Kite Isles 32–35, the Cloud Gardens 35–38, Tempest Stair 39–42, Zenith 43–46, the Open Blue 47–50 | – |
+| Everburn, glass and fire | 36–50 | Emberwood 36–39, Cinderfall 40–43, Lanternglass 43–46, Crownfire 47–50 | – |
+| Unwritten, the pale edge, the ending | 40–50 | Inkshore 40–43, the Blank Fields 43–46, the Margins 46–49, the Last Page 48–50 | – |
+
+Dungeons: two per land. Raids: the Warden's Heart 9 (built), the Kiln 15, the Long Winter 25
+(Rimelands), the Last Lantern 33 (Duskmere), the Beating Dark 40 (Giantsfall), and three at 50:
+the Eye of the Storm (Skyfold), the Glass Throne (Everburn), the Final Word (Unwritten).
+
+Order: the Skerrows; the Greenmaw and the Kiln; Russet Marches and Rimelands; Undertide and
+Duskmere; Brass Reach and Giantsfall; Skyfold, Everburn, Unwritten.
 
 - **Code:** `Lands` lists them (name, scene, map picture); `Character.land` is where the hero is.
   `tools/build_world.gd` builds each from its layout with `LandBuilder`. The two layouts have
   the same constants, so a new land is a new layout file, a town painter and its art.
-- **Ships:** a `TravelGate` at the end of a pier. The Hearthlands' ferry is at the end of the
-  farm track east of Haven; it is open to any level.
+- **Ships:** a `Ferry` (a `TravelGate`) at a pier opens the sea chart (`SeaChartScreen`): the lands
+  drawn where they lie, and where this harbor sails (`Lands.routes`: the hub and the land's `near`;
+  from Midwater everywhere). Levels are colored by the gap to yours; a land that starts 3 or more
+  levels above you needs a second press. Every land has a spawn called `Harbor`.
+- **Midwater** (`midwater_layout.gd`, `midwater_painter.gd`, `midwater_content.gd`): no enemies; its
+  forge and cauldron know the recipes of Haven and Port Amber. A new land adds its books there.
+- **Gear follows levels:** `GearTiers.LAST_LEVEL` says which levels a tier covers (9, 15, 24, 32,
+  41, 50). An enemy above its table's tier drops the next tier's gear of the same rarity; nothing
+  gets weaker. Zones of the same level in two lands share a tier.
+- **A new land** needs: a layout, a painter, an entry in `Lands.ALL` (levels, chart spot, `near`), a
+  `GROUND` color in `world_minimap.gd`, sounds in `Soundscape.PLACES`, and `build_world.gd` LAYOUTS.
+  The builder also draws its sea chart picture (`assets/sprites/chart/`).
 - **Waystones** only reach inside one land. A saved position from another land is ignored.
 - **Pools:** `TIDY_POOLS` rounds a layout's pools and drops puddles (off for the Hearthlands, so the
   marsh stays as it was); `"pool_grain"` in a zone style sets their size.

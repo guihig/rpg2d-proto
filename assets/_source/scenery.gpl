@@ -164,3 +164,21 @@ Columns: 6
 130  96  66	tomb7
 158 120  80	tomb8
 190 151 104	tomb9
+ 28  32  56	slate0
+ 47  58  98	slate1
+ 65  84 136	slate2
+ 86 115 171	slate3
+122 152 200	slate4
+170 196 226	slate5
+ 20  48  60	teal0
+ 31  77  86	teal1
+ 44 110 112	teal2
+ 63 148 138	teal3
+104 184 160	teal4
+164 220 188	teal5
+ 58  24  48	brick0
+106  40  64	brick1
+148  57  74	brick2
+187  85  80	brick3
+218 124  92	brick4
+242 174 124	brick5

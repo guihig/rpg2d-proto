@@ -27,7 +27,7 @@ Follow-ups noticed during M1 (not blocking):
 
 ## Milestone 2: RPG systems ✓ done
 - [x] `ClassData` × 3: Warrior (melee slash/spin), Ranger (shots + charged piercing volley), Mage (magic bolts + charged nova, scales with `magic`)
-- [x] Character XP/levels (`XpCurve`, cap 30, level-up = full heal + autosave), XP from `EventBus.enemy_killed`
+- [x] Character XP/levels (`XpCurve`, cap 50, level-up = full heal + autosave), XP from `EventBus.enemy_killed`
 - [x] Skill XP by use, RuneScape-style curve (Melee/Ranged/Magic from hits dealt, Defense from damage taken), small stat bonus per level
 - [x] `EquipmentData` (weapon/off-hand, base modifiers, class weapon types) + affixes rolled on drop (`AffixPool`, count by rarity, named "Sharp Iron Sword of Vigor")
 - [x] Loot class bias: ~70% of unusable gear is swapped for gear your class can use
@@ -171,8 +171,14 @@ Plan: "Lands" in `docs/OPEN_WORLD.md`.
 - [x] The Sunken Cistern (11–12) and the Hourglass Tombs (13–14): two villages, seven bosses, seven
   enemies, six quests, 50 pieces of gear, five sets, six legendary weapons
 - [ ] The Kiln (raid) and the Amberlands' legendary armor and ranged weapons
-- [ ] The Rimelands (15–22)
-- [ ] The Duskmere (22–30) and an ending
+- [x] Level 50, Midwater (the harbor city where all ships meet), the sea chart, and gear that follows
+  the enemy's level
+- [ ] The Skerrows (1–12), a second place to start
+- [ ] The Greenmaw (4–16)
+- [ ] The Russet Marches and the Rimelands (to 25)
+- [ ] The Undertide and the Duskmere (to 33)
+- [ ] The Brass Reach and Giantsfall (to 40)
+- [ ] The Skyfold, the Everburn and the Unwritten (to 50), and an ending
 
 ## Milestone 5+
 More classes, gathering/crafting skills, more content, balancing, export builds.

@@ -59,8 +59,9 @@ const ARMOR_AFFIXES_PER_RARITY: Array[int] = [0, 1, 1, 2, 2]
 ## The GearSetData this is a piece of (&"" = none).
 @export var set_id: StringName = &""
 
-## The land it belongs to: 1 Hearthlands, 2 Amberlands (stronger). Drops, swaps and
-## quest rewards stay within one tier.
+## How strong it is: 1 for levels 1–9 (Hearthlands), 2 for 10–15 (Amberlands), and so
+## on (GearTiers). Swaps and quest rewards stay within one tier; drops follow the
+## enemy's level.
 @export var tier: int = 1
 ## The boss that drops it ("" = found anywhere). Boss gear never comes from
 ## random drops, swaps, quests or shops.

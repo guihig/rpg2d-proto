@@ -6,7 +6,8 @@ extends BookPage
 ## there (accept): the overworld reloads at that waystone. It also shows the
 ## world clock and whether the raid's spoils are taken today.
 
-const MAP_POS: Vector2 = Vector2(5, 1)
+## Where the picture goes: a small land is drawn as large as fits.
+const MAP_RECT: Rect2 = Rect2(5, 1, 288, 216)
 const LIST_X: float = 301.0
 const LIST_WIDTH: float = 102.0
 const ROW_H: float = 12.0
@@ -23,6 +24,9 @@ const RAIDS: Array[Array] = [[&"warden_heart", "Warden's Heart"]]
 
 var selected: int = 0
 var _texture: Texture2D
+## Screen px per map cell, and the picture's top-left corner.
+var _zoom: int = 1
+var _corner: Vector2 = MAP_RECT.position
 var _view: Control
 var _time: float = 0.0
 
@@ -38,6 +42,10 @@ func open_action() -> StringName:
 func _build(parent: Control) -> void:
 	var picture: String = Lands.picture(land)
 	_texture = load(picture) if ResourceLoader.exists(picture) else null
+	if _texture != null:
+		var fits: Vector2 = (MAP_RECT.size / _texture.get_size()).floor()
+		_zoom = maxi(1, int(minf(fits.x, fits.y)))
+		_corner = (MAP_RECT.position + (MAP_RECT.size - _texture.get_size() * _zoom) / 2.0).floor()
 	_view = Control.new()
 	_view.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_view.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -130,20 +138,19 @@ func _unhandled_input(event: InputEvent) -> void:
 
 ## Map pixel (inside the panel) of a world position.
 func _to_map(at: Vector2) -> Vector2:
-	return MAP_POS + (at / 16.0).floor() - Vector2(map_origin)
+	return _corner + ((at / 16.0).floor() - Vector2(map_origin)) * _zoom
 
 
 func _draw_view() -> void:
 	if _texture != null:
-		_view.draw_rect(
-			Rect2(MAP_POS - Vector2.ONE, _texture.get_size() + Vector2(2, 2)), Paper.INK
-		)
-		_view.draw_texture(_texture, MAP_POS)
+		var picture: Rect2 = Rect2(_corner, _texture.get_size() * _zoom)
+		_view.draw_rect(picture.grow(1), Paper.INK)
+		_view.draw_texture_rect(_texture, picture, false)
 		# The fold of the book runs under the map.
 		for x: int in range(-6, 7):
 			var fold: float = 0.35 * pow(1.0 - absf(x) / 7.0, 1.6)
 			_view.draw_rect(
-				Rect2(PANEL_RECT.size.x / 2.0 + x, MAP_POS.y, 1, _texture.get_height()),
+				Rect2(PANEL_RECT.size.x / 2.0 + x, picture.position.y, 1, picture.size.y),
 				Color(Paper.INK, fold)
 			)
 	_draw_zones()
@@ -173,7 +180,7 @@ func _draw_zones() -> void:
 	for zone: ZoneData in zones:
 		if zone.level_min <= 0:
 			continue
-		var center: Vector2 = MAP_POS + Vector2(zone.label - map_origin)
+		var center: Vector2 = _to_map(Vector2(zone.label) * 16.0)
 		var text: String = "%s %d–%d" % [zone.display_name, zone.level_min, zone.level_max]
 		PixelText.draw(_view, center + Vector2(0, 3), text, PixelText.CREAM, PixelText.Align.CENTER)
 

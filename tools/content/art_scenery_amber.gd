@@ -48,7 +48,7 @@ func paint(sheet: Image) -> void:
 	_put(sheet, "tent_red", _tent())
 	_put(sheet, "arch_ruin", _arch())
 	_put(sheet, "obelisk", _obelisk())
-	_put(sheet, "ship", _ship())
+	_put(sheet, "ship", ship(Color("f4e4c4"), Color("dcc09a"), &"sun"))
 
 
 # --- Shorthands ----------------------------------------------------------------------
@@ -606,7 +606,8 @@ func _obelisk() -> Image:
 # --- The ship (144×112), seen from its side -------------------------------------------------
 
 
-func _ship() -> Image:
+## `cloth` and `shade`: the sail's colors; `sign`: what is painted on it (sun, moon, wave).
+func ship(cloth: Color, shade: Color, sign: StringName) -> Image:
 	var image: Image = _canvas(Vector2i(144, 112))
 	_branch(image, Vector2(70, 84), Vector2(70, 5), 2.2, 1.6, "bark")
 	_branch(image, Vector2(118, 78), Vector2(142, 60), 1.8, 1.0, "bark")
@@ -618,20 +619,12 @@ func _ship() -> Image:
 		var right: float = lerpf(96.0, 104.0, t) + belly
 		for x: int in range(int(left), int(right)):
 			var u: float = (x - left) / (right - left)
-			var key: Color = Color("f4e4c4") if u < 0.6 else Color("dcc09a")
+			var key: Color = cloth if u < 0.6 else shade
 			if absf(u - 0.33) < 0.012 or absf(u - 0.66) < 0.012:
-				key = Color("b99a78")
+				key = shade.darkened(0.15)
 			if y < 15 or y > 62:
 				key = key.darkened(0.12)
-			var d: float = Vector2(x - (72.0 + belly * 0.6), y - 38.0).length()
-			if d < 11.0:
-				key = Color("d8703a") if d < 8.0 else Color("ffc24d")
-			elif (
-				d < 16.0
-				and int(rad_to_deg(atan2(y - 38.0, x - 72.0 - belly * 0.6)) + 360) % 45 < 14
-			):
-				key = Color("ffc24d")
-			_dot(image, x, y, key)
+			_dot(image, x, y, _sail_sign(sign, Vector2(x - (72.0 + belly * 0.6), y - 38.0), key))
 	_branch(image, Vector2(40, 12), Vector2(100, 12), 1.5, 1.5, "bark")
 	_block(image, Rect2i(71, 2, 16, 6), Color("c8464a"))
 	_block(image, Rect2i(82, 4, 5, 2), Color(0, 0, 0, 0))
@@ -678,3 +671,23 @@ func _ship() -> Image:
 			_dot(image, x, 104 + (1 if posmod(x, 9) < 4 else 0), Color("96d6ec"))
 		_dot(image, x, 106, Color(Color("1e3e70"), 0.55))
 	return image
+
+
+## The color of a sail `at` this far from the middle of its sign, `cloth` outside it.
+func _sail_sign(sign: StringName, at: Vector2, cloth: Color) -> Color:
+	var d: float = at.length()
+	match sign:
+		&"sun":
+			if d < 11.0:
+				return Color("d8703a") if d < 8.0 else Color("ffc24d")
+			if d < 16.0 and int(rad_to_deg(at.angle()) + 360) % 45 < 14:
+				return Color("ffc24d")
+		&"moon":
+			if d < 12.0 and at.distance_to(Vector2(5, -3)) > 10.0:
+				return Color("f4ecc8")
+			if at.distance_to(Vector2(6, -2)) < 1.8:
+				return Color("ffe08a")
+		&"wave":
+			if d < 13.0 and posmod(int(at.y + 2.5 * sin(at.x * 0.55)), 8) < 3:
+				return Color("f4ecd8")
+	return cloth

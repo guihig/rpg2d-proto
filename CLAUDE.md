@@ -1,7 +1,7 @@
 # rpg2d (working title)
 
 Single-player top-down **2D action RPG** built with **Godot 4 (GDScript)**: an open world
-(two lands so far, joined by ships; the town Haven in the first), instanced dungeons and bosses. (A side-view platformer mode existed and was removed on
+(two lands so far, joined by ships through the harbor city Midwater; the town Haven in the first), instanced dungeons and bosses. (A side-view platformer mode existed and was removed on
 2026-12-21; it is in git history.)
 
 Original game. The feel is inspired by Shining Soul II (GBA), Realm of the Mad God, World of
@@ -139,8 +139,8 @@ folder. One-off tools: `nix shell nixpkgs#xvfb-run`, `nix shell --inputs-from . 
   (needs ffmpeg; about a minute for all), then `godot --headless --import`
 - Tileset + test room: `godot --headless -s tools/build_test_room.gd` (also defines the tile
   collision: SOLID, PROPS)
-- Open world (layouts: `tools/content/world_layout.gd` with Haven, `amber_layout.gd`):
-  `godot --headless -s tools/build_world.gd [-- <hearthlands|amberlands>]` (writes the land's map,
+- Open world (layouts: `tools/content/world_layout.gd` with Haven, `amber_layout.gd`, `midwater_layout.gd`):
+  `godot --headless -s tools/build_world.gd [-- <hearthlands|amberlands|midwater>]` (writes the land's map,
   scene, `data/zones/` and map picture; then `godot --headless --import`)
   · Dungeons:
   `godot --headless -s tools/build_dungeons.gd [-- <burrows|hollow|heart|cistern|tombs>]`
@@ -200,14 +200,17 @@ Milestones 0–2 are done. Milestone 3 (vertical slice) is mostly done:
   Amber (shop, stash, forge, cauldron), Saltwind Coast, Palmshade, Gildsand and Redstep Mesa, nine
   enemies, 12 quests, four herbs, 117 pieces of tier 2 gear (50 only from its two dungeons).
   Its raid, the Kiln, is not built.
+- **Midwater:** the safe harbor island where all ships meet (shop, stash, forge, cauldron, inn,
+  lighthouse, two quests). Level cap 50; the plan for 11 more lands is in `docs/OPEN_WORLD.md`.
 
 Key hooks:
 - **Lands:** `Lands.ALL` (id → name, scene, picture); the hero's is `Character.land`. A land is a
-  layout file with the constants of `world_layout.gd`, built by `LandBuilder`. Ferries are
-  `TravelGate`s; waystones and fast travel stay inside a land. The Amberlands' enemies, herbs,
+  layout file with the constants of `world_layout.gd`, built by `LandBuilder`. Ships are
+  `Ferry` gates that open the sea chart (`SeaChartScreen`; routes in `Lands`); waystones and fast travel stay inside a land. The Amberlands' enemies, herbs,
   shops and quests: `amber_content.gd`; gear: `amber_items.gd`, `GearLooksAmber`; town: `port_painter.gd`.
 - **Gear tiers:** `EquipmentData.tier` (1 Hearthlands, 2 Amberlands). Drops, class swaps and
-  quest rewards (`QuestData.reward_gear_tier`) stay inside one tier. A new land needs a new tier.
+  quest rewards (`QuestData.reward_gear_tier`) stay inside one tier. Lands of the same
+  levels share a tier; `GearTiers` maps enemy levels to tiers and lifts drops to it.
 - **Quests:** `data/quests/*.tres` (`QuestData.giver` = the Npc's `display_name`). Progress is
   saved in `Character.quests`; story switches go in `Character.flags`.
 - **Gates:** `TravelGate` can wait for a room (`unlock_room`) or a flag (`required_flag`), and
@@ -337,7 +340,7 @@ Key hooks:
   `legendary_sets.gd`); the build writes `EquipmentData.set_id`. Shown by `ItemTooltip.set_lines`.
 
 Next (from the roadmap):
-- The next lands: see "Lands" in `docs/OPEN_WORLD.md`. First the Kiln, the
-  Amberlands' raid.
+- The next lands: see "Lands" in `docs/OPEN_WORLD.md`. First the Skerrows (1–12), then
+  the Greenmaw and the Kiln.
 - Audio: tune by ear; art follow-ups.
 - Talent wheel follow-ups: saved builds; the mage in the raid.

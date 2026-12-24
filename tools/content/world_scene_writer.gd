@@ -80,6 +80,8 @@ func _ext_resources(layout: Object) -> void:
 		["PackedScene", "res://src/entities/player/player.tscn", "player"],
 		["PackedScene", "res://src/entities/npcs/npc.tscn", "npc"],
 		["PackedScene", "res://src/world/travel_gate.tscn", "gate"],
+		["Script", "res://src/world/overworld/ferry.gd", "ferry"],
+		["Script", "res://src/ui/world_map/sea_chart_screen.gd", "sea_chart"],
 		["Script", "res://src/combat/projectiles/projectile_pool.gd", "pool"],
 		["PackedScene", "res://src/ui/hud/hud.tscn", "hud"],
 		["PackedScene", "res://src/ui/inventory/inventory_screen.tscn", "inventory"],
@@ -264,8 +266,7 @@ func _ferry(ferry: Dictionary) -> void:
 	var lines: PackedStringArray = [
 		'[node name="%s" parent="World" instance=ExtResource("gate")]' % ferry.name,
 		"position = %s" % _v(_center(Vector2(ferry.cell))),
-		'target_scene = "%s"' % Lands.scene(ferry.land),
-		'target_spawn = &"%s"' % ferry.spawn,
+		'script = ExtResource("ferry")',
 		'prompt = "Sail"',
 		'title = "%s"' % ferry.title,
 		"behind = false",
@@ -294,7 +295,10 @@ func _ui(map_origin: Vector2i) -> void:
 	_nodes.append('[node name="HUD" parent="." instance=ExtResource("hud")]\n')
 	_nodes.append('[node name="InventoryScreen" parent="." instance=ExtResource("inventory")]\n')
 	for screen: Array in [
-		["ShopScreen", "shop"], ["StashScreen", "stash"], ["CraftScreen", "craft"]
+		["ShopScreen", "shop"],
+		["StashScreen", "stash"],
+		["CraftScreen", "craft"],
+		["SeaChartScreen", "sea_chart"],
 	]:
 		_nodes.append(
 			'[node name="%s" type="CanvasLayer" parent="."]\nscript = ExtResource("%s")\n' % screen

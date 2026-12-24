@@ -356,16 +356,13 @@ const PATHS: Array[Dictionary] = [
 const PIERS: Array[Rect2i] = [Rect2i(115, 41, 3, 12)]
 ## Big things placed by hand: [middle cell of the bottom row, scenery sprite].
 const HOUSES: Array[Array] = [[Vector2i(122, 53), &"ship"]]
-## Ships to other lands: gate name, cell, land, spawn there, your spawn when you
-## come back, title.
+## Ships (Ferry): gate name, cell, title. Where they sail is in Lands; you arrive at
+## the spawn "Harbor".
 const FERRIES: Array[Dictionary] = [
 	{
 		"name": "OldFerry",
 		"cell": Vector2i(117, 51),
-		"land": &"amberlands",
-		"spawn": "FromHearthlands",
-		"outside": "FromAmberlands",
-		"title": "Port Amber (level 9+)",
+		"title": "The Old Ferry",
 	},
 ]
 
@@ -802,7 +799,7 @@ const SPAWNS: Dictionary[String, Vector2] = {
 	"FromBurrows": Vector2(49, 38),
 	"FromHollow": Vector2(-16, -67),
 	"FromHeart": Vector2(120, -80),
-	"FromAmberlands": Vector2(116, 49),
+	"Harbor": Vector2(116, 49),
 }
 
 ## Townsfolk and services (pixel positions; Haven's as before the open world).

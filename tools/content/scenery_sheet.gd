@@ -13,7 +13,7 @@ const PATH: String = "res://assets/tilesets/scenery.png"
 ## The sheet's source id in world_tiles.tres (0 is world_atlas.png).
 const SOURCE: int = 1
 const TILE: int = 16
-const SHEET: Vector2i = Vector2i(32, 41)
+const SHEET: Vector2i = Vector2i(32, 51)
 
 const TREE_SIZE: Vector2i = Vector2i(3, 4)
 const PROP_SIZE: Vector2i = Vector2i(2, 2)
@@ -117,6 +117,16 @@ const SPRITES: Dictionary[StringName, Array] = {
 	&"arch_ruin": [Vector2i(24, 29), HOUSE_SIZE, Kind.HOUSE],
 	&"obelisk": [Vector2i(29, 29), Vector2i(3, 5), Kind.HOUSE],
 	&"ship": [Vector2i(0, 34), Vector2i(9, 7), Kind.HOUSE],
+	# Midwater (art_scenery_harbor.gd).
+	&"ship_moon": [Vector2i(9, 34), Vector2i(9, 7), Kind.HOUSE],
+	&"ship_wave": [Vector2i(18, 34), Vector2i(9, 7), Kind.HOUSE],
+	&"lighthouse": [Vector2i(0, 41), Vector2i(5, 10), Kind.HOUSE],
+	&"inn": [Vector2i(5, 41), Vector2i(7, 7), Kind.HOUSE],
+	&"house_slate": [Vector2i(12, 41), HOUSE_SIZE, Kind.HOUSE],
+	&"house_teal": [Vector2i(17, 41), HOUSE_SIZE, Kind.HOUSE],
+	&"house_brick": [Vector2i(22, 41), HOUSE_SIZE, Kind.HOUSE],
+	&"fountain": [Vector2i(27, 41), STALL_SIZE, Kind.HOUSE],
+	&"street_lamp": [Vector2i(30, 41), Vector2i(1, 3), Kind.HOUSE],
 }
 ## The cells a house blocks: [columns, rows] up from its own cell.
 const FOOTPRINTS: Dictionary[StringName, Vector2i] = {
@@ -129,6 +139,15 @@ const FOOTPRINTS: Dictionary[StringName, Vector2i] = {
 	&"arch_ruin": Vector2i(5, 1),
 	&"obelisk": Vector2i(1, 1),
 	&"ship": Vector2i(9, 2),
+	&"ship_moon": Vector2i(9, 2),
+	&"ship_wave": Vector2i(9, 2),
+	&"lighthouse": Vector2i(3, 2),
+	&"inn": Vector2i(7, 2),
+	&"house_slate": Vector2i(5, 2),
+	&"house_teal": Vector2i(5, 2),
+	&"house_brick": Vector2i(5, 2),
+	&"fountain": Vector2i(3, 2),
+	&"street_lamp": Vector2i(1, 1),
 }
 
 ## Entrances (TravelGate textures), 48×48 each. Rows 8–39 of the picture fill
