@@ -10,54 +10,39 @@ var _details: RichTextLabel
 
 
 func _build(parent: Control) -> void:
-	var title: Label = label("Stash", UiTheme.ACCENT)
-	title.position = Vector2(8, 4)
-	parent.add_child(title)
-	var stash_label: Label = label("Stored", UiTheme.TEXT_DIM)
-	stash_label.position = Vector2(8, 18)
-	parent.add_child(stash_label)
-	_stash = ItemGrid.new()
-	_stash.position = Vector2(8, 32)
+	_stash = ItemGrid.scrolled(parent, Vector2(LEFT_X - 2, 20), Vector2(184, 160))
 	_stash.slot_activated.connect(_move.bind(true))
 	_stash.slot_focused.connect(_show.bind(true))
-	parent.add_child(_stash)
-	UiTheme.small_button(parent, "Sort", Rect2(158, 15, 40, 12)).pressed.connect(_sort.bind(true))
-
-	var bag_label: Label = label("Bag", UiTheme.TEXT_DIM)
-	bag_label.position = Vector2(206, 18)
-	parent.add_child(bag_label)
-	_bag = ItemGrid.scrolled(parent, Vector2(206, 32), Vector2(194, 74))
+	_bag = ItemGrid.scrolled(parent, Vector2(RIGHT_X - 2, 20), Vector2(184, 66))
 	_bag.slot_activated.connect(_move.bind(false))
 	_bag.slot_focused.connect(_show.bind(false))
-	UiTheme.small_button(parent, "Sort", Rect2(356, 15, 40, 12)).pressed.connect(_sort.bind(false))
-
-	_details = RichTextLabel.new()
-	_details.bbcode_enabled = true
-	_details.scroll_active = false
-	_details.position = Vector2(206, 112)
-	_details.size = Vector2(194, 90)
-	_details.add_theme_font_size_override(&"normal_font_size", UiTheme.FONT_SIZE)
-	parent.add_child(_details)
+	for side: int in 2:
+		var x: float = (LEFT_X if side == 0 else RIGHT_X) + PAGE_WIDTH - 32.0
+		var sort: Button = UiTheme.small_button(parent, "Sort", Rect2(x, 3, 32, 13))
+		sort.pressed.connect(_sort.bind(side == 0))
+	_details = details_box(parent, Rect2(RIGHT_X, 96, PAGE_WIDTH, 108))
 
 
 func _on_open() -> void:
+	set_heading(0, "Stash")
+	set_heading(1, "Your bag")
 	_stash.bind(character().stash, 8)
 	_bag.bind(character().inventory, 8)
 	_bag.focus_slot.call_deferred(0)
-	say("Enter/click: move between bag and stash  ·  O: sort  ·  Esc: close")
+	hint("Enter: move   O: sort   Esc: close")
 
 
 func _sort(stash: bool) -> void:
 	var target: Inventory = character().stash if stash else character().inventory
 	target.sort(character().class_data)
-	say("%s sorted." % ("Stash" if stash else "Bag"), UiTheme.TEXT_DIM)
+	say("%s sorted." % ("Stash" if stash else "Bag"), Paper.DIM)
 
 
 func _unhandled_input(event: InputEvent) -> void:
 	if visible and event.is_action_pressed(&"sort_items"):
 		_sort(true)
 		_sort(false)
-		say("Stash and bag sorted.", UiTheme.TEXT_DIM)
+		say("Stash and bag sorted.", Paper.DIM)
 		get_viewport().set_input_as_handled()
 		return
 	super._unhandled_input(event)
@@ -72,7 +57,7 @@ func _move(index: int, from_stash: bool) -> void:
 		return
 	var left: int = target.add_stack(stack)
 	if left == stack.count:
-		say("No room.", UiTheme.BAD)
+		say("No room.", Paper.BAD)
 		return
 	if left == 0:
 		source.slots[index] = null
@@ -84,4 +69,4 @@ func _move(index: int, from_stash: bool) -> void:
 
 func _show(index: int, from_stash: bool) -> void:
 	var source: Inventory = character().stash if from_stash else character().inventory
-	_details.text = ItemTooltip.bbcode(source.slots[index], character().class_data)
+	_details.text = ItemTooltip.bbcode(source.slots[index], character())

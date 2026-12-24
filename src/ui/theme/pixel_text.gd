@@ -41,10 +41,12 @@ static func draw(
 	_draw_in(canvas, SMALL, SMALL_SIZE, 1.0, at.round(), text, color, outlined)
 
 
-## Big lettering for names on signs, centered on `at.x`.
-static func draw_title(canvas: CanvasItem, at: Vector2, text: String, color: Color = CREAM) -> void:
+## Big lettering for names on signs and pages, centered on `at.x`.
+static func draw_title(
+	canvas: CanvasItem, at: Vector2, text: String, color: Color = CREAM, outlined: bool = true
+) -> void:
 	at.x -= title_width(text) / 2.0
-	_draw_in(canvas, TITLE, TITLE_SIZE, TITLE_SCALE, at.round(), text, color, true)
+	_draw_in(canvas, TITLE, TITLE_SIZE, TITLE_SCALE, at.round(), text, color, outlined)
 
 
 static func width(text: String) -> float:

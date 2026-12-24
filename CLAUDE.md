@@ -60,7 +60,8 @@ src/progression/   ClassData, Character (saved data), XpCurve, talents/ (TalentD
 src/quests/        QuestData, QuestLog
 src/world/         Level base, overworld/ (Overworld, Camp, Waystone, ZoneData), generated
                    dungeons, TravelGate, lighting, test room
-src/ui/            HUD, title, inventory, stash, shop, talents, dialogue, menus, UiTheme
+src/ui/            HUD, title, book/ (the paper look and its pages), inventory, talents, skills, quests,
+                   stash, shop, dialogue, UiTheme
 data/              .tres instances (the actual content)
 tools/             generators (content, maps, levels, input map) and the autoplay bots
 tools/content/     content builders (talents, classes, crafting)
@@ -166,7 +167,8 @@ Milestones 0–2 are done. Milestone 3 (vertical slice) is mostly done:
   show their level (colored by the gap to yours), patrols walk the roads, a corner
   minimap, and campfires to rest at until dawn or nightfall.
 - **HUD:** a wooden bar (skills, Echo, potion) between two lanterns whose flames are life
-  and mana, a round minimap with the clock, a boss plaque. The menus are next (as a book).
+  and mana, a round minimap with the clock, a boss plaque. The menus are an open book
+  (bag, talents, skills, quests, map; shop, stash and crafting on the same paper).
 - **Classes and progression:** six classes with data-driven charged attacks, three
   active skills each on keys 1–3 (unlocking at levels 1, 3 and 5), Echoes
   (equippable powers), talents, WoW-style bags, inventory sort, rarer drops, crafting with a
@@ -199,7 +201,11 @@ Key hooks:
   plants by rules (nothing covers a cliff face, path, entrance or placed thing); don't move
   props by hand. `ENTRANCES` cells are the bottom row of a cliff (a hill is raised if needed)
   with a `cave` picture. New art → rebuild art, tileset (`build_test_room.gd`) and world.
-- **Menus** that pause the game extend `MenuScreen` (one open at a time). **Levels** extend
+- **Menus** that pause the game extend `MenuScreen` (one open at a time; it draws the open book
+  and hides group `hud`). Pages with a tab extend `BookPage` (`page()`, `open_action()`,
+  `turn_to()`): bag I, talents T, skills P, quests L, map M; PageUp/PageDown or LB/RB turn.
+  Paper colors and theme: `Paper`; pieces: `BookSheet` (painted by `tools/content/art_book.gd`)
+  through `BookArt`. **Levels** extend
   `Level` (spawn markers + camera limits).
 - **Bosses:** `Boss` extends `Enemy` (phases, roar, telegraphs, HUD bar via group `boss`) and
   is tuned in `BossData` .tres. Raids: `BossData.lockout_id` + `WorldClock` (saved in
@@ -229,7 +235,7 @@ Key hooks:
   them (cooldowns, mana, buffs as `buff_<id>` stat modifiers); DASH runs in the
   `SkillDash` state. Add or tune skills in `tools/content/skill_content.gd` (icons in
   `assets/_source/art/skills.txt`), then rebuild art + content. HUD slots in `HeroBar`;
-  the talent screen has a Skills page (key 1).
+  the book has a Skills page (`SkillScreen`; key 1 flips between it and the talents).
 - **Talents:** one circular wheel (528 spots) shared by all classes: `TalentWheel`
   (`data/talents/wheel.tres`: spots, links, wedges) and `TalentBook` (`Character.talents`: what
   is taken, points, `learn(spot)` buys the whole path, `refund(spot)`). 2 points per level
@@ -247,5 +253,5 @@ Key hooks:
 
 Next (from the roadmap):
 - Open world: see `docs/OPEN_WORLD.md` (decided plan and phases).
-- Audio pass; art follow-ups: pixel font.
+- Audio pass; art follow-ups.
 - Talent wheel: major talents and capstones for Wild, Spirit, Hunt and Shadow; balance pass.

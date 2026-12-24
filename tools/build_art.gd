@@ -3,6 +3,7 @@ extends SceneTree
 ##   assets/tilesets/world_atlas.png   tiles, props, items, enemies (16×32 grid of 16 px)
 ##   assets/tilesets/scenery.png       trees, bushes, rocks, cave mouths, cliffs
 ##   assets/ui/hud.png                 the HUD's wood and brass (tools/content/art_hud.gd)
+##   assets/ui/book.png                the menus' book (tools/content/art_book.gd)
 ##   assets/sprites/characters.png     heroes and townsfolk, 20×24 native pixel frames
 ## Sources:
 ##   - tools/content/art_scenery.gd + assets/_source/scenery.gpl: the scenery sheet;
@@ -27,6 +28,8 @@ const ArtPuppets = preload("res://tools/content/art_puppets.gd")
 const ArtOutdoor = preload("res://tools/content/art_outdoor.gd")
 const ArtScenery = preload("res://tools/content/art_scenery.gd")
 const ArtHud = preload("res://tools/content/art_hud.gd")
+const ArtBook = preload("res://tools/content/art_book.gd")
+const BookArtSheet = preload("res://src/ui/book/book_sheet.gd")
 const HudArtSheet = preload("res://src/ui/hud/hud_sheet.gd")
 const ScenerySheet = preload("res://tools/content/scenery_sheet.gd")
 const PALETTE_PATH: String = "res://assets/_source/palette.gpl"
@@ -68,6 +71,9 @@ func _init() -> void:
 	if err == OK:
 		var hud: Image = ArtHud.new(self).build_sheet()
 		err = hud.save_png(ProjectSettings.globalize_path(HudArtSheet.PATH))
+	if err == OK:
+		var book: Image = ArtBook.new(self).build_sheet()
+		err = book.save_png(ProjectSettings.globalize_path(BookArtSheet.PATH))
 	var heroes: Image = puppets.build_sheet()
 	DirAccess.make_dir_recursive_absolute(HEROES_PATH.get_base_dir())
 	var hero_err: Error = heroes.save_png(ProjectSettings.globalize_path(HEROES_PATH))

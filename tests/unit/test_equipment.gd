@@ -53,6 +53,28 @@ func test_affixes_become_modifiers() -> void:
 		assert_eq(mod.source, &"equipment")
 
 
+func test_changes_compare_two_items() -> void:
+	var better: ItemStack = ItemStack.new(IRON_SWORD)
+	var plain: ItemStack = ItemStack.new(IRON_SWORD)
+	assert_eq(ItemTooltip.changes(better, plain), [] as Array[Array], "equal items")
+	better.roll_affixes(_rng(3))
+	assert_gt(better.affixes.size(), 0)
+	var gains: Array[Array] = ItemTooltip.changes(better, plain)
+	var losses: Array[Array] = ItemTooltip.changes(plain, better)
+	assert_eq(gains.size(), losses.size())
+	for i: int in gains.size():
+		assert_gt(gains[i][1], 0.0)
+		assert_lt(losses[i][1], 0.0)
+
+
+func test_compare_only_with_other_worn_gear() -> void:
+	var hero: Character = Character.create(GameState.get_class_data(&"warrior"))
+	var worn: ItemStack = hero.equipped(IRON_SWORD.slot)
+	assert_not_null(worn)
+	assert_eq(ItemTooltip.compare(worn, hero).size(), 0, "not with itself")
+	assert_gt(ItemTooltip.compare(ItemStack.new(IRON_SWORD), hero).size(), 1)
+
+
 func test_equipment_does_not_stack() -> void:
 	var inventory: Inventory = Inventory.new(4)
 	inventory.add_stack(ItemStack.new(IRON_SWORD))

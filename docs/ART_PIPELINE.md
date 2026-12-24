@@ -10,7 +10,7 @@ placeholder pack was removed in the art pass, 2026-12-21.)
 Inspirations (feel only, never their content): **Vagante** (dark, moody caves, tiny readable
 sprites), **Terraria** (crisp 16 px tiles, chunky outlines, warm earth and wood), **Shining
 Soul** (colorful chibi heroes with bold class silhouettes).
-- **Palette:** 38 colors in `assets/_source/palette.gpl`, in short ramps: stone (cool slate,
+- **Palette:** 47 colors in `assets/_source/palette.gpl`, in short ramps: stone (cool slate,
   `1`–`5`), earth (`6`–`0`), wood (`n m l j`), red, gold, green, blue, spirit teal, violet,
   skin, white, plus `k` outline and `K` void. No pure black: the darkest tones lean purple.
   Use only palette keys; add a color to the palette (with a key) before using it.
@@ -176,7 +176,10 @@ Slots kept the roles of the old placeholder atlas, so maps and scenes didn't mov
 **HUD** (`assets/ui/hud.png`, 256×128): carved wood and brass, painted by
 `tools/content/art_hud.gd` as part of build_art; `HudSheet` (`src/ui/hud/hud_sheet.gd`) holds
 the regions for both the painter and the game. The lantern flames are drawn at runtime.
-**Fonts:** `PixelText` draws Tiny5 at 8 px (small text) and Jersey 10 at 18⅔ px (names).
+**Book** (`assets/ui/book.png`): the open book, tabs, paper cards, buttons and slots, painted by
+`tools/content/art_book.gd` in build_art; regions in `BookSheet`, drawn via `BookArt`, colors in
+`Paper`.
+**Fonts:** Tiny5 is also the project default. `PixelText` draws Tiny5 at 8 px (small text) and Jersey 10 at 18⅔ px (names).
 Each is only crisp at that size. Their imports have antialiasing, hinting and subpixel
 positioning off; keep that when you re-import.
 
@@ -199,7 +202,7 @@ rogue 3, summoner 4, druid 5, merchant 6, smith 7, elder 8, scout 9, bogwarden 1
 ## Still to do
 - Attack frames for heroes (the weapon swing is still a rotating icon), facing up/down
   frames, enemy attack poses, an animated boss.
-- Pixel font in the menus (they still use Godot's default font), particles.
+- Particles.
 
 ## Juice checklist
 Hit flash shader, 2–4 frame hitstop, screen shake (small), damage numbers, particle burst on

@@ -6,6 +6,7 @@ extends CanvasLayer
 signal finished
 
 const GROUP: StringName = &"dialogue_box"
+const BOX: Rect2 = Rect2(60, 200, 360, 54)
 
 var _speaker: String
 var _lines: PackedStringArray
@@ -39,6 +40,7 @@ func _ready() -> void:
 	_canvas.draw.connect(_draw_box)
 	add_child(_canvas)
 	get_tree().paused = true
+	get_tree().call_group(&"hud", &"hide")
 
 
 func _process(delta: float) -> void:
@@ -65,19 +67,21 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func _close() -> void:
 	get_tree().paused = false
+	get_tree().call_group(&"hud", &"show")
 	finished.emit()
 	queue_free()
 
 
+## A sheet of paper with the speaker's name on a wooden sign.
 func _draw_box() -> void:
-	var rect: Rect2 = Rect2(40, 196, 400, 56)
-	_canvas.draw_rect(rect, Color(UiTheme.BG, 0.95))
-	_canvas.draw_rect(rect, UiTheme.BORDER, false, 1.0)
-	UiTheme.draw_text(_canvas, rect.position + Vector2(8, 12), _speaker, UiTheme.ACCENT)
+	_canvas.draw_style_box(BookArt.patch(BookSheet.CARD), BOX)
+	HudArt.text_sign(_canvas, BOX.position + Vector2(8, -7), _speaker, HeroBar.GOLD)
 	var text: String = _lines[mini(_index, _lines.size() - 1)]
-	var y: float = 26.0
-	for line: String in text.split("\n"):
-		UiTheme.draw_text(_canvas, rect.position + Vector2(8, y), line)
-		y += 11.0
+	var y: float = 20.0
+	for line: String in UiTheme.wrap(text, BOX.size.x - 24.0):
+		BookArt.ink(_canvas, BOX.position + Vector2(12, y), line)
+		y += 10.0
 	if fmod(_time, 0.8) < 0.5:
-		UiTheme.draw_text(_canvas, rect.end - Vector2(12, 6), "▼", UiTheme.ACCENT)
+		var tip: Vector2 = BOX.end - Vector2(14, 10)
+		for row: int in 3:
+			_canvas.draw_rect(Rect2(tip + Vector2(row, row), Vector2(5 - 2 * row, 1)), Paper.ACCENT)

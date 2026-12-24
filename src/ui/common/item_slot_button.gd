@@ -32,15 +32,4 @@ func _gui_input(event: InputEvent) -> void:
 
 
 func _draw() -> void:
-	var rect: Rect2 = Rect2(Vector2.ZERO, size)
-	draw_rect(rect, UiTheme.PANEL)
-	var border: Color = UiTheme.BORDER
-	if stack != null:
-		border = stack.item.get_rarity_color()
-		if stack.item.icon != null:
-			draw_texture(stack.item.icon, (size - Vector2(16, 16)) / 2.0)
-		if stack.count > 1:
-			UiTheme.draw_text(self, Vector2(size.x - 9, size.y - 1), str(stack.count))
-	draw_rect(rect, border, false, 1.0)
-	if has_focus():
-		draw_rect(rect.grow(1), UiTheme.ACCENT, false, 1.0)
+	BookArt.slot(self, Vector2.ZERO, stack, has_focus())
