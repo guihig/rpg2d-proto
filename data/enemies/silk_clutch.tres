@@ -1,12 +1,14 @@
 [gd_resource type="Resource" script_class="EnemyData" format=3]
 
-[ext_resource type="Resource" path="res://data/loot_tables/silk_clutch.tres" id="1_jeq3h"]
-[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_vetdh"]
-[ext_resource type="Script" path="res://src/entities/enemies/enemy_data.gd" id="3_4pr5f"]
-[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="4_0bsjt"]
+[ext_resource type="Resource" path="res://data/loot_tables/silk_clutch.tres" id="1_vetdh"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_4pr5f"]
+[ext_resource type="Script" path="res://src/entities/enemies/enemy_data.gd" id="3_0bsjt"]
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="4_agei4"]
+[ext_resource type="Resource" path="res://data/spells/silk_hatching.tres" id="5_4pr5f"]
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="5_xb7nx"]
 
-[sub_resource type="Resource" id="Resource_agei4"]
-script = ExtResource("4_0bsjt")
+[sub_resource type="Resource" id="Resource_far5t"]
+script = ExtResource("5_xb7nx")
 max_hp = 45
 attack = 0
 defense = 1
@@ -14,14 +16,16 @@ move_speed = 0.0
 crit_chance = 0.0
 
 [resource]
-script = ExtResource("3_4pr5f")
+script = ExtResource("3_0bsjt")
 id = &"silk_clutch"
 display_name = "Silk Clutch"
-stats = SubResource("Resource_agei4")
+roles = 4
+stats = SubResource("Resource_far5t")
 xp = 8
 level = 4
-loot_table = ExtResource("1_jeq3h")
+loot_table = ExtResource("1_vetdh")
 gold_min = 2
 gold_max = 6
 gold_chance = 0.0
 aggro_range = 150.0
+spells = Array[ExtResource("4_agei4")]([ExtResource("5_4pr5f")])

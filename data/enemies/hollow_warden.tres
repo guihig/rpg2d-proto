@@ -1,15 +1,19 @@
 [gd_resource type="Resource" script_class="BossData" format=3]
 
-[ext_resource type="Resource" path="res://data/patterns/warden_fan.tres" id="1_0e42v"]
-[ext_resource type="Resource" path="res://data/loot_tables/hollow_warden.tres" id="2_qnqj7"]
-[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="3_xqhdf"]
-[ext_resource type="Resource" path="res://data/patterns/warden_ring.tres" id="4_7get7"]
-[ext_resource type="Script" path="res://src/entities/enemies/boss/boss_data.gd" id="5_172wo"]
-[ext_resource type="Resource" path="res://data/patterns/warden_spiral.tres" id="6_q1me2"]
-[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="7_osd2x"]
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="1_qnqj7"]
+[ext_resource type="Resource" path="res://data/spells/hollow_warden_spiral.tres" id="2_172wo"]
+[ext_resource type="Resource" path="res://data/patterns/warden_fan.tres" id="2_xqhdf"]
+[ext_resource type="Resource" path="res://data/loot_tables/hollow_warden.tres" id="3_7get7"]
+[ext_resource type="Resource" path="res://data/spells/hollow_warden_summon.tres" id="3_q1me2"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="4_172wo"]
+[ext_resource type="Resource" path="res://data/spells/hollow_warden_slam.tres" id="4_osd2x"]
+[ext_resource type="Resource" path="res://data/patterns/warden_ring.tres" id="5_q1me2"]
+[ext_resource type="Script" path="res://src/entities/enemies/boss/boss_data.gd" id="6_osd2x"]
+[ext_resource type="Resource" path="res://data/patterns/warden_spiral.tres" id="7_0gsyi"]
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="8_m68lm"]
 
-[sub_resource type="Resource" id="Resource_0gsyi"]
-script = ExtResource("7_osd2x")
+[sub_resource type="Resource" id="Resource_yx38k"]
+script = ExtResource("8_m68lm")
 max_hp = 11000
 attack = 4
 defense = 6
@@ -17,16 +21,21 @@ move_speed = 36.0
 crit_chance = 0.0
 
 [resource]
-script = ExtResource("5_172wo")
+script = ExtResource("6_osd2x")
 title = "The Hollow Warden"
 lockout_id = &"warden_heart"
 phase_thresholds = PackedFloat32Array(0.66, 0.33)
 phase_attacks = Array[PackedStringArray]([PackedStringArray("fan", "slam", "ring", "fan"), PackedStringArray("summon", "spiral", "slam", "hazard", "fan", "ring"), PackedStringArray("charge", "spiral", "hazard", "charge", "ring", "slam", "fan")])
 phase_cooldowns = PackedFloat32Array(1.3, 1, 0.75)
 phase_speed_bonus = PackedFloat32Array(0, 0, 0.6)
-fan_pattern = ExtResource("1_0e42v")
-ring_pattern = ExtResource("4_7get7")
-spiral_pattern = ExtResource("6_q1me2")
+casts = Dictionary[StringName, ExtResource("1_qnqj7")]({
+&"slam": ExtResource("4_osd2x"),
+&"spiral": ExtResource("2_172wo"),
+&"summon": ExtResource("3_q1me2")
+})
+fan_pattern = ExtResource("2_xqhdf")
+ring_pattern = ExtResource("5_q1me2")
+spiral_pattern = ExtResource("7_0gsyi")
 slam_radius = 50.0
 slam_damage = 10
 charge_damage = 9
@@ -40,11 +49,12 @@ hazard_spread = 80.0
 hazard_tint = Color(0.75, 0.45, 1, 1)
 id = &"hollow_warden"
 display_name = "The Hollow Warden"
-stats = SubResource("Resource_0gsyi")
+roles = 5
+stats = SubResource("Resource_yx38k")
 xp = 480
 skill_xp_scale = 0.25
 level = 9
-loot_table = ExtResource("2_qnqj7")
+loot_table = ExtResource("3_7get7")
 gold_min = 90
 gold_max = 150
 aggro_range = 400.0

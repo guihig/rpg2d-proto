@@ -1,14 +1,17 @@
 [gd_resource type="Resource" script_class="BossData" format=3]
 
-[ext_resource type="Resource" path="res://data/patterns/overburden_fan.tres" id="1_k1ijg"]
-[ext_resource type="Resource" path="res://data/loot_tables/overburden.tres" id="2_fv43c"]
-[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="3_fucv3"]
-[ext_resource type="Resource" path="res://data/patterns/overburden_ring.tres" id="4_i5gex"]
-[ext_resource type="Script" path="res://src/entities/enemies/boss/boss_data.gd" id="5_isspo"]
-[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="6_717ur"]
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="1_fv43c"]
+[ext_resource type="Resource" path="res://data/patterns/overburden_fan.tres" id="2_fucv3"]
+[ext_resource type="Resource" path="res://data/spells/overburden_hazard.tres" id="2_i5gex"]
+[ext_resource type="Resource" path="res://data/loot_tables/overburden.tres" id="3_i5gex"]
+[ext_resource type="Resource" path="res://data/spells/overburden_slam.tres" id="3_isspo"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="4_isspo"]
+[ext_resource type="Resource" path="res://data/patterns/overburden_ring.tres" id="5_717ur"]
+[ext_resource type="Script" path="res://src/entities/enemies/boss/boss_data.gd" id="6_3limr"]
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="7_jq7h1"]
 
-[sub_resource type="Resource" id="Resource_3limr"]
-script = ExtResource("6_717ur")
+[sub_resource type="Resource" id="Resource_wlalx"]
+script = ExtResource("7_jq7h1")
 max_hp = 3200
 attack = 2
 defense = 3
@@ -16,14 +19,18 @@ move_speed = 24.0
 crit_chance = 0.0
 
 [resource]
-script = ExtResource("5_isspo")
+script = ExtResource("6_3limr")
 title = "The Overburden"
 phase_thresholds = PackedFloat32Array(0.6, 0.25)
 phase_attacks = Array[PackedStringArray]([PackedStringArray("slam", "fan", "hazard", "slam"), PackedStringArray("hazard", "ring", "slam", "summon", "fan"), PackedStringArray("hazard", "slam", "ring", "hazard", "charge")])
 phase_cooldowns = PackedFloat32Array(1.5, 1.2, 0.95)
 phase_speed_bonus = PackedFloat32Array(0, 0.15, 0.4)
-fan_pattern = ExtResource("1_k1ijg")
-ring_pattern = ExtResource("4_i5gex")
+casts = Dictionary[StringName, ExtResource("1_fv43c")]({
+&"hazard": ExtResource("2_i5gex"),
+&"slam": ExtResource("3_isspo")
+})
+fan_pattern = ExtResource("2_fucv3")
+ring_pattern = ExtResource("5_717ur")
 slam_radius = 48.0
 slam_damage = 6
 slam_windup = 0.95
@@ -40,11 +47,12 @@ hazard_region = Rect2(224, 1216, 32, 32)
 hazard_falls = true
 id = &"overburden"
 display_name = "The Overburden"
-stats = SubResource("Resource_3limr")
+roles = 5
+stats = SubResource("Resource_wlalx")
 xp = 80
 skill_xp_scale = 0.25
 level = 4
-loot_table = ExtResource("2_fv43c")
+loot_table = ExtResource("3_i5gex")
 gold_min = 30
 gold_max = 50
 aggro_range = 400.0

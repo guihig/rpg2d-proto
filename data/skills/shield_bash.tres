@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="1_ct060"]
+[ext_resource type="Script" path="res://src/progression/skills/skill_data.gd" id="2_tif73"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o2gvl"]
+atlas = ExtResource("1_ct060")
+region = Rect2(224, 128, 16, 16)
+
+[resource]
+script = ExtResource("2_tif73")
+id = &"shield_bash"
+display_name = "Shield Bash"
+description = "Slam the spell out of a caster's mouth. No spells for 4 seconds."
+icon = SubResource("AtlasTexture_o2gvl")
+kind = 6
+cooldown = 10.0
+color = Color(1, 0.8039216, 0.45882353, 1)
+power = 1.5
+reach = 44.0
+lock_time = 4.0

@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="SpellData" format=3]
+
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="1_claiv"]
+
+[resource]
+script = ExtResource("1_claiv")
+id = &"gnawjaw_slam"
+display_name = "Ground Crush"
+kind = 3
+cast_time = 0.9
+interruptible = false

@@ -1,25 +1,26 @@
 [gd_resource type="Resource" script_class="EnemyData" format=3]
 
-[ext_resource type="Resource" path="res://data/loot_tables/gnawer.tres" id="1_g6one"]
-[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_vhw5x"]
-[ext_resource type="Script" path="res://src/entities/enemies/enemy_data.gd" id="3_a6bkl"]
-[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="4_o0xw6"]
+[ext_resource type="Resource" path="res://data/loot_tables/gnawer.tres" id="1_vhw5x"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_a6bkl"]
+[ext_resource type="Script" path="res://src/entities/enemies/enemy_data.gd" id="3_o0xw6"]
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="4_nm0c5"]
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="5_7d2nf"]
 
-[sub_resource type="Resource" id="Resource_nm0c5"]
-script = ExtResource("4_o0xw6")
+[sub_resource type="Resource" id="Resource_fnqjj"]
+script = ExtResource("5_7d2nf")
 max_hp = 11
 defense = 1
 move_speed = 58.0
 crit_chance = 0.0
 
 [resource]
-script = ExtResource("3_a6bkl")
+script = ExtResource("3_o0xw6")
 id = &"gnawer"
 display_name = "Gnawer"
-stats = SubResource("Resource_nm0c5")
+stats = SubResource("Resource_fnqjj")
 xp = 4
 level = 2
-loot_table = ExtResource("1_g6one")
+loot_table = ExtResource("1_vhw5x")
 gold_min = 2
 gold_max = 6
 gold_chance = 0.4

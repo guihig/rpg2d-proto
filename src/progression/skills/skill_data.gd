@@ -9,7 +9,10 @@ extends Resource
 ## (negative = backwards), hitting what you pass if `power` > 0. BLINK:
 ## teleport `distance` px (stops at walls). BUFF: `buffs` for `duration` s.
 ## HEAL: `amount` + attack stat × `power`. SUMMON: bind `amount` spirits.
-enum Kind { BURST, DASH, BLINK, BUFF, HEAL, SUMMON }
+## INTERRUPT (ClassData.interrupt, cast by ClassInterrupt): breaks a cast within
+## `reach` px, locks the caster's spells for `lock_time` s and hits for the attack
+## stat × `power`; `distance` > 0 leaps that far to it.
+enum Kind { BURST, DASH, BLINK, BUFF, HEAL, SUMMON, INTERRUPT }
 
 @export var id: StringName
 @export var display_name: String
@@ -39,6 +42,9 @@ enum Kind { BURST, DASH, BLINK, BUFF, HEAL, SUMMON }
 @export var after_power: float = 0.0
 ## Untouchable for this long when cast.
 @export var guard_time: float = 0.0
+@export_group("Interrupt")
+@export var reach: float = 0.0
+@export var lock_time: float = 0.0
 
 
 ## Why it can't be cast right now ("" = it can). Pure, for tests.

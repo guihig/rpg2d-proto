@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="SpellData" format=3]
+
+[ext_resource type="Resource" path="res://data/patterns/cinder_spiral.tres" id="1_ibskh"]
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="2_je757"]
+
+[resource]
+script = ExtResource("2_je757")
+id = &"fire_coil"
+display_name = "Fire Coil"
+cast_time = 1.2
+cooldown = 4.5
+pattern = ExtResource("1_ibskh")

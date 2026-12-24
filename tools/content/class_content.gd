@@ -190,6 +190,7 @@ func _rogue(items: Dictionary) -> void:
 	rogue.allowed_weapon_types = [&"dagger"]
 	rogue.starting_items.append_array([items[&"rusty_dagger"], items[&"health_potion"]])
 	rogue.skills = _builder._skills.for_class(&"rogue")
+	rogue.interrupt = _builder._skills.interrupt_for(&"rogue")
 	_builder._save(rogue, "res://data/classes/rogue.tres")
 
 
@@ -240,6 +241,7 @@ func _summoner(items: Dictionary) -> void:
 	summoner.allowed_weapon_types = [&"rod", &"wand"]
 	summoner.starting_items.append_array([items[&"bone_rod"], items[&"health_potion"]])
 	summoner.skills = _builder._skills.for_class(&"summoner")
+	summoner.interrupt = _builder._skills.interrupt_for(&"summoner")
 	_builder._save(summoner, "res://data/classes/summoner.tres")
 
 
@@ -313,4 +315,5 @@ func _druid(items: Dictionary) -> void:
 	druid.allowed_weapon_types = [&"totem", &"staff"]
 	druid.starting_items.append_array([items[&"sapling_totem"], items[&"health_potion"]])
 	druid.skills = _builder._skills.for_class(&"druid")
+	druid.interrupt = _builder._skills.interrupt_for(&"druid")
 	_builder._save(druid, "res://data/classes/druid.tres")

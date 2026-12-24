@@ -1,7 +1,9 @@
 extends EnemyState
 ## The boss AI: dormant until the player comes close, then a loop of
 ## approach → telegraphed attack → recover, using the current phase's attack
-## list. Phase changes interrupt with a roar. All timers use game time.
+## list. Phase changes interrupt with a roar. Attacks listed in BossData.casts
+## show a cast bar while they wind up; breaking one staggers the boss and keeps it
+## from casting for a while. All timers use game time.
 
 enum Step { DORMANT, ROAR, APPROACH, WINDUP, ACTING, RECOVER }
 
@@ -10,6 +12,8 @@ const SLAM_RANGE: float = 60.0
 const SLAM_ACTIVE: float = 0.15
 const RECOVER_TIME: float = 0.35
 const MAX_APPROACH_TIME: float = 1.6
+## How long a broken cast leaves it open.
+const STAGGER_TIME: float = 1.5
 
 var boss: Boss:
 	get:
@@ -103,8 +107,16 @@ func _next_attack() -> String:
 		_attack_index += 1
 		if candidate == "summon" and boss.living_adds() >= boss.boss_data().max_adds:
 			continue
+		if not _can_cast(candidate):
+			continue
 		return candidate
 	return "fan"
+
+
+## False for an interruptible cast while its spells are locked.
+func _can_cast(candidate: String) -> bool:
+	var spell: SpellData = boss.boss_data().casts.get(StringName(candidate))
+	return spell == null or boss.caster.is_ready(spell)
 
 
 func _approach(delta: float) -> void:
@@ -139,11 +151,18 @@ func _start_windup() -> void:
 			_windup_total = 0.5
 		_:
 			_windup_total = 0.45
+	var spell: SpellData = tuning.casts.get(StringName(attack))
+	if spell != null:
+		_windup_total = spell.cast_time
+		boss.caster.begin(spell)
 	_timer = _windup_total
+	var action: StringName = &"cast" if spell != null and spell.interruptible else &"windup"
+	boss.acted.emit(action, _windup_total)
 
 
 func _windup(delta: float) -> void:
 	boss.movement.decelerate(delta)
+	boss.caster.advance(delta)
 	var progress: float = clampf(1.0 - _timer / _windup_total, 0.0, 1.0)
 	boss.sprite.modulate = Color.WHITE.lerp(Color(1.8, 0.6, 0.5), progress)
 	if attack == "slam":
@@ -187,6 +206,7 @@ func _perform() -> void:
 		"blink":
 			boss.blink()
 			_timer = 0.25
+	boss.acted.emit(&"strike", _timer + RECOVER_TIME)
 	boss.queue_redraw()
 
 
@@ -209,7 +229,18 @@ func _end_attack() -> void:
 	_timer = RECOVER_TIME
 
 
+## Its cast was broken (Boss._on_interrupted): it stands open for a while.
+func stagger() -> void:
+	_cancel_attack()
+	boss.movement.set_velocity(Vector2.ZERO)
+	step = Step.RECOVER
+	_timer = STAGGER_TIME
+	boss.acted.emit(&"hurt", STAGGER_TIME)
+
+
 func _cancel_attack() -> void:
+	boss.caster.stop()
+	boss.acted.emit(&"idle", 0.0)
 	boss.emitter.stop()
 	boss.clear_telegraphs()
 	boss.slam_hitbox.deactivate()

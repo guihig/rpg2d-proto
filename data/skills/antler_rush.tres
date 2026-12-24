@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="1_vyx0m"]
+[ext_resource type="Script" path="res://src/progression/skills/skill_data.gd" id="2_8j332"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1koyt"]
+atlas = ExtResource("1_vyx0m")
+region = Rect2(240, 144, 16, 16)
+
+[resource]
+script = ExtResource("2_8j332")
+id = &"antler_rush"
+display_name = "Antler Rush"
+description = "Charge a caster, horns first. No spells for 4 seconds."
+icon = SubResource("AtlasTexture_1koyt")
+kind = 6
+cooldown = 12.0
+color = Color(0.7882353, 0.6392157, 0.47843137, 1)
+power = 1.5
+distance = 90.0
+guard_time = 0.3
+reach = 100.0
+lock_time = 4.0

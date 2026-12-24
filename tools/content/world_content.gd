@@ -63,7 +63,7 @@ func build_enemies() -> void:
 	boar.attack_cooldown = 1.8
 	_save(boar, "res://data/enemies/thornback_boar.tres")
 
-	var rings: BulletPattern = _save(
+	_save(
 		(
 			_builder
 			. call(
@@ -73,7 +73,9 @@ func build_enemies() -> void:
 					"spread_degrees": 360.0,
 					"speed": 50.0,
 					"damage": 2,
-					"waves": 1,
+					"waves": 2,
+					"wave_delay": 0.4,
+					"rotation_per_wave_degrees": 30.0,
 					"windup": 0.5,
 				}
 			)
@@ -99,7 +101,6 @@ func build_enemies() -> void:
 	dewling.attack_range = 110.0
 	dewling.attack_cooldown = 2.0
 	dewling.preferred_distance = 70.0
-	dewling.patterns = [rings]
 	_save(dewling, "res://data/enemies/dewling.tres")
 	_build_barkling(potions, gear)
 	var gear_fine: LootTable = load("res://data/loot_tables/gear_fine.tres")
@@ -108,7 +109,7 @@ func build_enemies() -> void:
 
 
 func _build_ridge(potions: LootTable, gear: LootTable) -> void:
-	var spiral: BulletPattern = _save(
+	_save(
 		(
 			_builder
 			. call(
@@ -127,7 +128,7 @@ func _build_ridge(potions: LootTable, gear: LootTable) -> void:
 		),
 		"res://data/patterns/cinder_spiral.tres"
 	)
-	var burst: BulletPattern = _save(
+	_save(
 		_builder.call(
 			&"_pattern",
 			{"count": 3, "spread_degrees": 30.0, "speed": 120.0, "damage": 5, "windup": 0.4}
@@ -154,7 +155,6 @@ func _build_ridge(potions: LootTable, gear: LootTable) -> void:
 	imp.attack_range = 120.0
 	imp.attack_cooldown = 1.5
 	imp.preferred_distance = 70.0
-	imp.patterns = [spiral, burst]
 	_save(imp, "res://data/enemies/cinder_imp.tres")
 
 	var stone_loot: LootTable = LootTable.new()
@@ -203,7 +203,7 @@ func _build_mire(potions: LootTable, gear: LootTable) -> void:
 	lurker.attack_cooldown = 1.6
 	_save(lurker, "res://data/enemies/bog_lurker.tres")
 
-	var spiral: BulletPattern = _save(
+	_save(
 		(
 			_builder
 			. call(
@@ -244,12 +244,11 @@ func _build_mire(potions: LootTable, gear: LootTable) -> void:
 	shade.attack_range = 130.0
 	shade.attack_cooldown = 2.0
 	shade.preferred_distance = 95.0
-	shade.patterns = [spiral]
 	_save(shade, "res://data/enemies/marsh_shade.tres")
 
 
 func _build_barkling(potions: LootTable, gear: LootTable) -> void:
-	var seeds: BulletPattern = _save(
+	_save(
 		(
 			_builder
 			. call(
@@ -287,7 +286,6 @@ func _build_barkling(potions: LootTable, gear: LootTable) -> void:
 	barkling.attack_range = 130.0
 	barkling.attack_cooldown = 1.9
 	barkling.preferred_distance = 85.0
-	barkling.patterns = [seeds]
 	_save(barkling, "res://data/enemies/barkling.tres")
 
 

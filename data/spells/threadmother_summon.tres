@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="SpellData" format=3]
+
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="1_6it4v"]
+
+[resource]
+script = ExtResource("1_6it4v")
+id = &"threadmother_summon"
+display_name = "Brood Call"
+kind = 3
+cast_time = 1.5

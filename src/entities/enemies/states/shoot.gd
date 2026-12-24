@@ -20,6 +20,8 @@ func enter(_previous: StringName, _data: Dictionary) -> void:
 	enemy.sprite.modulate = TELEGRAPH_COLOR
 	if _pattern == null:
 		transition_to(&"Chase")
+		return
+	enemy.acted.emit(&"windup", _pattern.windup)
 
 
 func exit() -> void:
@@ -27,6 +29,7 @@ func exit() -> void:
 	enemy.sprite.modulate = Color.WHITE
 	enemy.sprite.scale = Vector2.ONE
 	enemy.start_attack_cooldown()
+	enemy.acted.emit(&"idle", 0.0)
 
 
 func physics_update(delta: float) -> void:
@@ -42,5 +45,6 @@ func physics_update(delta: float) -> void:
 			enemy.sprite.modulate = Color.WHITE
 			enemy.sprite.scale = Vector2.ONE
 			emitter.fire(_pattern, enemy.direction_to_target())
+			enemy.acted.emit(&"strike", _pattern.duration() + AFTER_DELAY)
 	elif _time >= _pattern.duration() + AFTER_DELAY:
 		transition_to(&"Chase")

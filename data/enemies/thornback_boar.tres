@@ -1,25 +1,26 @@
 [gd_resource type="Resource" script_class="EnemyData" format=3]
 
-[ext_resource type="Resource" path="res://data/loot_tables/thornback_boar.tres" id="1_u2b1d"]
-[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_sep5u"]
-[ext_resource type="Script" path="res://src/entities/enemies/enemy_data.gd" id="3_ltoao"]
-[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="4_q7a4v"]
+[ext_resource type="Resource" path="res://data/loot_tables/thornback_boar.tres" id="1_sep5u"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_ltoao"]
+[ext_resource type="Script" path="res://src/entities/enemies/enemy_data.gd" id="3_q7a4v"]
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="4_wk6cs"]
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="5_siq3n"]
 
-[sub_resource type="Resource" id="Resource_wk6cs"]
-script = ExtResource("4_q7a4v")
+[sub_resource type="Resource" id="Resource_pawko"]
+script = ExtResource("5_siq3n")
 max_hp = 14
 attack = 2
 move_speed = 52.0
 crit_chance = 0.0
 
 [resource]
-script = ExtResource("3_ltoao")
+script = ExtResource("3_q7a4v")
 id = &"thornback_boar"
 display_name = "Thornback Boar"
-stats = SubResource("Resource_wk6cs")
+stats = SubResource("Resource_pawko")
 xp = 4
 level = 2
-loot_table = ExtResource("1_u2b1d")
+loot_table = ExtResource("1_sep5u")
 gold_min = 1
 gold_max = 4
 gold_chance = 0.3

@@ -1,9 +1,20 @@
 class_name Enemy
 extends CharacterBody2D
-## Shared enemy actor. The type (stats, loot, ranges, patterns) comes from
-## `data`; behavior comes from the states under StateMachine in each scene.
+## Shared enemy actor. The type (stats, roles, loot, ranges, patterns, spells)
+## comes from `data`; behavior comes from the states under StateMachine in each
+## scene. Casters get a Cast state and melee fighters that also shoot a Shoot
+## state here, so scenes only hold what is special about them.
+
+## It started doing something for `seconds`: &"windup" (a telegraph), &"strike"
+## (the hit, shot or spell goes off), &"cast", &"hurt", or &"idle" (over, or cut
+## short). For the animation.
+signal acted(action: StringName, seconds: float)
 
 const GROUP: StringName = &"enemies"
+const CastState: GDScript = preload("res://src/entities/enemies/states/cast.gd")
+const ShootState: GDScript = preload("res://src/entities/enemies/states/shoot.gd")
+## How long an interrupted enemy reels.
+const REEL_TIME: float = 0.6
 
 @export var data: EnemyData
 ## 0 = the data's own level. Camps set it before adding the enemy.
@@ -16,7 +27,11 @@ var target: Player
 var wander_target: Vector2 = Vector2.ZERO
 var wandering: bool = false
 var pattern_index: int = 0
+var caster: EnemyCaster
+## The way it looks.
+var facing: Vector2 = Vector2.DOWN
 var _attack_cooldown_left: float = 0.0
+var _shoot_cooldown_left: float = 0.0
 
 @onready var health: HealthComponent = $Health
 @onready var movement: VelocityComponent = $Velocity
@@ -39,14 +54,12 @@ func _enter_tree() -> void:
 		if drop != null:
 			drop.gold_range = Vector2i(data.gold_min, data.gold_max)
 			drop.gold_chance = data.gold_chance
+		_equip_for_roles()
 
 
 func _ready() -> void:
 	add_to_group(GROUP)
-	if not is_in_group(&"boss"):
-		var tag: EnemyLevelTag = EnemyLevelTag.new()
-		tag.position = Vector2(0, roundf(sprite.position.y - sprite.get_rect().size.y * 0.5) - 3)
-		add_child(tag)
+	add_child(Nameplate.new())
 	health.died.connect(_on_died)
 	hurtbox.hurt.connect(_on_hurt)
 
@@ -54,6 +67,8 @@ func _ready() -> void:
 func _physics_process(delta: float) -> void:
 	if _attack_cooldown_left > 0.0:
 		_attack_cooldown_left -= delta
+	if _shoot_cooldown_left > 0.0:
+		_shoot_cooldown_left -= delta
 
 
 ## Changes how much HP it has compared to its level (at full health again).
@@ -94,6 +109,50 @@ func start_attack_cooldown() -> void:
 	_attack_cooldown_left = data.attack_cooldown
 
 
+func shoot_ready() -> bool:
+	return attack_ready() and _shoot_cooldown_left <= 0.0
+
+
+func start_shoot_cooldown() -> void:
+	_shoot_cooldown_left = data.shoot_cooldown
+
+
+## The most hurt living enemy within `reach` px (itself too) that is worth
+## mending, or null. Bosses and nests can't be mended.
+func hurt_ally(reach: float) -> Enemy:
+	var best: Enemy = null
+	var lowest: float = EnemyCaster.MEND_BELOW
+	for node: Node in get_tree().get_nodes_in_group(GROUP):
+		var other: Enemy = node as Enemy
+		if other is Boss or other is Nest or other.health.is_dead():
+			continue
+		var share: float = float(other.health.current) / float(maxi(1, other.health.max_health))
+		if share < lowest and global_position.distance_to(other.global_position) <= reach:
+			best = other
+			lowest = share
+	return best
+
+
+## The player's interrupt: breaks an interruptible cast, locks its spells for
+## `lock` seconds and makes it reel. False if there was nothing to break.
+func interrupt(lock: float) -> bool:
+	if health.is_dead() or not caster.interrupt(lock):
+		return false
+	_on_interrupted()
+	return true
+
+
+## Top of the drawing, from the enemy's origin (the nameplate sits on it).
+func head_y() -> float:
+	return sprite.offset.y - sprite.get_rect().size.y * 0.5
+
+
+## About how far its body reaches from its middle (from the hurtbox).
+func body_radius() -> float:
+	var shape: Shape2D = (hurtbox.get_node(^"Shape") as CollisionShape2D).shape
+	return shape.get_rect().size.x * 0.5
+
+
 func next_pattern() -> BulletPattern:
 	if data.patterns.is_empty():
 		return null
@@ -103,6 +162,8 @@ func next_pattern() -> BulletPattern:
 
 
 func face(direction: Vector2) -> void:
+	if direction != Vector2.ZERO:
+		facing = direction.normalized()
 	if absf(direction.x) > 0.01:
 		sprite.flip_h = direction.x < 0.0
 
@@ -110,8 +171,42 @@ func face(direction: Vector2) -> void:
 func _on_hurt(info: DamageInfo) -> void:
 	info.skill_xp_scale = data.skill_xp_scale
 	EventBus.enemy_damaged.emit(info)
-	if not health.is_dead():
+	# A cast goes on through hits: only an interrupt (or death) stops it.
+	if not health.is_dead() and not caster.is_casting():
 		state_machine.transition_to(&"Hurt")
+
+
+func _on_interrupted() -> void:
+	state_machine.transition_to(&"Hurt", {"time": REEL_TIME})
+
+
+## Adds what the roles in `data` need and the scene doesn't have.
+func _equip_for_roles() -> void:
+	if caster != null:
+		return
+	caster = EnemyCaster.new()
+	caster.name = "Caster"
+	add_child(caster)
+	var states: Node = get_node(^"StateMachine")
+	if not states.has_node(^"Chase"):
+		return  # nests and bosses run their own casts
+	if not data.spells.is_empty():
+		_add_state(states, "Cast", CastState)
+	if data.has_role(EnemyData.MELEE) and data.has_role(EnemyData.RANGED):
+		_add_state(states, "Shoot", ShootState)
+
+
+func _add_state(states: Node, state_name: String, script: GDScript) -> void:
+	var shots: PatternEmitter = get_node_or_null(^"Emitter")
+	if shots == null:
+		shots = PatternEmitter.new()
+		shots.name = "Emitter"
+		shots.source = self
+		add_child(shots)
+	var state: State = script.new()
+	state.name = state_name
+	state.set(&"emitter", shots)
+	states.add_child(state)
 
 
 func _on_died() -> void:

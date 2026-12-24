@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="1_dd5bq"]
+[ext_resource type="Script" path="res://src/progression/skills/skill_data.gd" id="2_xd0d5"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2u6fm"]
+atlas = ExtResource("1_dd5bq")
+region = Rect2(224, 144, 16, 16)
+
+[resource]
+script = ExtResource("2_xd0d5")
+id = &"spirit_snare"
+display_name = "Spirit Snare"
+description = "A spirit coils around the caster's voice. No spells for 5 seconds."
+icon = SubResource("AtlasTexture_2u6fm")
+kind = 6
+cooldown = 15.0
+color = Color(0.56078434, 0.96862745, 0.84705883, 1)
+power = 0.5
+reach = 150.0
+lock_time = 5.0

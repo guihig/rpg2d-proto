@@ -1,12 +1,13 @@
 [gd_resource type="Resource" script_class="EnemyData" format=3]
 
-[ext_resource type="Resource" path="res://data/loot_tables/stone_sentinel.tres" id="1_r0e2r"]
-[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_ys7c8"]
-[ext_resource type="Script" path="res://src/entities/enemies/enemy_data.gd" id="3_kp1rf"]
-[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="4_t2qk4"]
+[ext_resource type="Resource" path="res://data/loot_tables/stone_sentinel.tres" id="1_ys7c8"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_kp1rf"]
+[ext_resource type="Script" path="res://src/entities/enemies/enemy_data.gd" id="3_t2qk4"]
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="4_yxeaw"]
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="5_82ilq"]
 
-[sub_resource type="Resource" id="Resource_yxeaw"]
-script = ExtResource("4_t2qk4")
+[sub_resource type="Resource" id="Resource_622iw"]
+script = ExtResource("5_82ilq")
 max_hp = 90
 attack = 5
 defense = 6
@@ -14,13 +15,13 @@ move_speed = 24.0
 crit_chance = 0.0
 
 [resource]
-script = ExtResource("3_kp1rf")
+script = ExtResource("3_t2qk4")
 id = &"stone_sentinel"
 display_name = "Stone Sentinel"
-stats = SubResource("Resource_yxeaw")
+stats = SubResource("Resource_622iw")
 xp = 40
 level = 8
-loot_table = ExtResource("1_r0e2r")
+loot_table = ExtResource("1_ys7c8")
 gold_min = 10
 gold_max = 20
 gold_chance = 0.8

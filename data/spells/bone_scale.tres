@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="SpellData" format=3]
+
+[ext_resource type="Resource" path="res://data/patterns/piper_scale.tres" id="1_xou1b"]
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="2_rnfay"]
+
+[resource]
+script = ExtResource("2_rnfay")
+id = &"bone_scale"
+display_name = "Bone Scale"
+cast_time = 1.0
+pattern = ExtResource("1_xou1b")

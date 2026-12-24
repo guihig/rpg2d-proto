@@ -1,12 +1,14 @@
 [gd_resource type="Resource" script_class="EnemyData" format=3]
 
-[ext_resource type="Resource" path="res://data/loot_tables/gnawer_mound.tres" id="1_tj7di"]
-[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_2opqc"]
-[ext_resource type="Script" path="res://src/entities/enemies/enemy_data.gd" id="3_nhlor"]
-[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="4_st4jc"]
+[ext_resource type="Resource" path="res://data/loot_tables/gnawer_mound.tres" id="1_2opqc"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_nhlor"]
+[ext_resource type="Script" path="res://src/entities/enemies/enemy_data.gd" id="3_st4jc"]
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="4_4wvt0"]
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="5_7r520"]
+[ext_resource type="Resource" path="res://data/spells/dig_out.tres" id="5_nhlor"]
 
-[sub_resource type="Resource" id="Resource_4wvt0"]
-script = ExtResource("4_st4jc")
+[sub_resource type="Resource" id="Resource_w6xcq"]
+script = ExtResource("5_7r520")
 max_hp = 30
 attack = 0
 defense = 1
@@ -14,14 +16,16 @@ move_speed = 0.0
 crit_chance = 0.0
 
 [resource]
-script = ExtResource("3_nhlor")
+script = ExtResource("3_st4jc")
 id = &"gnawer_mound"
 display_name = "Gnawer Mound"
-stats = SubResource("Resource_4wvt0")
+roles = 4
+stats = SubResource("Resource_w6xcq")
 xp = 6
 level = 2
-loot_table = ExtResource("1_tj7di")
+loot_table = ExtResource("1_2opqc")
 gold_min = 2
 gold_max = 6
 gold_chance = 0.0
 aggro_range = 140.0
+spells = Array[ExtResource("4_4wvt0")]([ExtResource("5_nhlor")])

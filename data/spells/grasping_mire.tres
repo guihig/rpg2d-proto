@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="SpellData" format=3]
+
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="1_r44xj"]
+
+[resource]
+script = ExtResource("1_r44xj")
+id = &"grasping_mire"
+display_name = "Grasping Mire"
+kind = 1
+cast_time = 1.5
+cooldown = 9.0
+lasts = 3.0
+slow = 0.35
+damage = 3
+tint = Color(0.45, 0.9, 0.55, 1)

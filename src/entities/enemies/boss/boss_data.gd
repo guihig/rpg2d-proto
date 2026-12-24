@@ -16,6 +16,9 @@ extends EnemyData
 @export var phase_cooldowns: PackedFloat32Array = [1.4, 1.1, 0.8]
 ## Extra move speed per phase (0.6 = +60%).
 @export var phase_speed_bonus: PackedFloat32Array = [0.0, 0.0, 0.6]
+## Attacks that show a cast bar: attack name -> SpellData (its name, cast time and
+## whether it can be interrupted). The others keep their short wind-up.
+@export var casts: Dictionary[StringName, SpellData] = {}
 @export var roar_time: float = 1.3
 
 @export_group("Bullets")

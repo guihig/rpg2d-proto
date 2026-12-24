@@ -1,8 +1,9 @@
 extends RefCounted
 ## The six classes' active skills (keys 1–3) for tools/build_content.gd:
-## data/skills/<id>.tres, three per class, unlocking at levels 1, 3 and 5.
-## Icons sit in the atlas at cols 12–15 from row 4, in this order
-## (assets/_source/art/skills.txt). Calls back into the builder for _icon/_save.
+## data/skills/<id>.tres, three per class, unlocking at levels 1, 3 and 5, and
+## each class's interrupt (F, from level 1, no mana).
+## Icons sit in the atlas at cols 12–15 from row 4, in this order, the interrupts
+## last (assets/_source/art/skills.txt). Calls back into the builder for _icon/_save.
 
 const UNLOCKS: Array[int] = [1, 3, 5]
 const ICON_COL: int = 12
@@ -10,6 +11,7 @@ const ICON_ROW: int = 4
 
 var _builder: Object
 var _by_class: Dictionary = {}
+var _interrupts: Dictionary[StringName, SkillData] = {}
 
 
 func _init(builder: Object) -> void:
@@ -23,12 +25,99 @@ func _init(builder: Object) -> void:
 			skills.append(_skill(defs[i], UNLOCKS[i], index))
 			index += 1
 		_by_class[class_id] = skills
+	for def: Dictionary in _interrupt_defs():
+		var class_id: StringName = def.class_id
+		def.erase("class_id")
+		def["kind"] = SkillData.Kind.INTERRUPT
+		_interrupts[class_id] = _skill(def, 1, index)
+		index += 1
 
 
 func for_class(class_id: StringName) -> Array[SkillData]:
 	var skills: Array[SkillData] = []
 	skills.assign(_by_class.get(class_id, []))
 	return skills
+
+
+func interrupt_for(class_id: StringName) -> SkillData:
+	return _interrupts[class_id]
+
+
+## Up close means ready sooner; from afar, longer waits. The mage's comes back
+## last but locks the longest.
+func _interrupt_defs() -> Array[Dictionary]:
+	return [
+		{
+			"class_id": &"warrior",
+			"id": &"shield_bash",
+			"display_name": "Shield Bash",
+			"description": "Slam the spell out of a caster's mouth. No spells for 4 seconds.",
+			"cooldown": 10.0,
+			"reach": 44.0,
+			"lock_time": 4.0,
+			"power": 1.5,
+			"color": Color("ffcd75"),
+		},
+		{
+			"class_id": &"ranger",
+			"id": &"hush_arrow",
+			"display_name": "Hush Arrow",
+			"description": "An arrow that never misses a chanting mouth. No spells for 3 seconds.",
+			"cooldown": 14.0,
+			"reach": 170.0,
+			"lock_time": 3.0,
+			"power": 1.0,
+			"color": Color("d8f08a"),
+		},
+		{
+			"class_id": &"mage",
+			"id": &"spellbreak",
+			"display_name": "Spellbreak",
+			"description": "Shatter a spell as it forms. No spells for 6 seconds.",
+			"cooldown": 16.0,
+			"reach": 170.0,
+			"lock_time": 6.0,
+			"power": 0.5,
+			"color": Color("c3a6ff"),
+		},
+		{
+			"class_id": &"rogue",
+			"id": &"throat_jab",
+			"display_name": "Throat Jab",
+			"description": "Step in and strike with the hilt. No spells for 3 seconds.",
+			"cooldown": 8.0,
+			"reach": 56.0,
+			"distance": 40.0,
+			"guard_time": 0.15,
+			"lock_time": 3.0,
+			"power": 1.0,
+			"color": Color("dfe6ff"),
+		},
+		{
+			"class_id": &"summoner",
+			"id": &"spirit_snare",
+			"display_name": "Spirit Snare",
+			"description": "A spirit coils around the caster's voice. No spells for 5 seconds.",
+			"cooldown": 15.0,
+			"reach": 150.0,
+			"lock_time": 5.0,
+			"power": 0.5,
+			"color": Color("8ff7d8"),
+		},
+		{
+			"class_id": &"druid",
+			"id": &"antler_rush",
+			"display_name": "Antler Rush",
+			"description": "Charge a caster, horns first. No spells for 4 seconds.",
+			"cooldown": 12.0,
+			"reach": 100.0,
+			"distance": 90.0,
+			"guard_time": 0.3,
+			"lock_time": 4.0,
+			"power": 1.5,
+			"color": Color("c9a37a"),
+		},
+	]
 
 
 func _skill(def: Dictionary, unlock: int, index: int) -> SkillData:

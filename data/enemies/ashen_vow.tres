@@ -1,14 +1,16 @@
 [gd_resource type="Resource" script_class="BossData" format=3]
 
-[ext_resource type="Resource" path="res://data/patterns/vow_sweep.tres" id="1_352nr"]
-[ext_resource type="Resource" path="res://data/loot_tables/ashen_vow.tres" id="2_f8py4"]
-[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="3_8xfvi"]
-[ext_resource type="Resource" path="res://data/patterns/vow_ring.tres" id="4_6haey"]
-[ext_resource type="Script" path="res://src/entities/enemies/boss/boss_data.gd" id="5_x3hyu"]
-[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="6_q2mrs"]
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="1_f8py4"]
+[ext_resource type="Resource" path="res://data/spells/ashen_vow_slam.tres" id="2_6haey"]
+[ext_resource type="Resource" path="res://data/patterns/vow_sweep.tres" id="2_8xfvi"]
+[ext_resource type="Resource" path="res://data/loot_tables/ashen_vow.tres" id="3_6haey"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="4_x3hyu"]
+[ext_resource type="Resource" path="res://data/patterns/vow_ring.tres" id="5_q2mrs"]
+[ext_resource type="Script" path="res://src/entities/enemies/boss/boss_data.gd" id="6_4dmv7"]
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="7_55h6r"]
 
-[sub_resource type="Resource" id="Resource_4dmv7"]
-script = ExtResource("6_q2mrs")
+[sub_resource type="Resource" id="Resource_6e1x4"]
+script = ExtResource("7_55h6r")
 max_hp = 8500
 attack = 4
 defense = 9
@@ -16,14 +18,17 @@ move_speed = 52.0
 crit_chance = 0.0
 
 [resource]
-script = ExtResource("5_x3hyu")
+script = ExtResource("6_4dmv7")
 title = "The Ashen Vow"
 phase_thresholds = PackedFloat32Array(0.6, 0.3)
 phase_attacks = Array[PackedStringArray]([PackedStringArray("charge", "slam", "fan", "charge"), PackedStringArray("charge", "charge", "slam", "summon", "fan"), PackedStringArray("blink", "slam", "charge", "blink", "charge", "ring")])
 phase_cooldowns = PackedFloat32Array(1.15, 0.95, 0.7)
 phase_speed_bonus = PackedFloat32Array(0, 0.2, 0.45)
-fan_pattern = ExtResource("1_352nr")
-ring_pattern = ExtResource("4_6haey")
+casts = Dictionary[StringName, ExtResource("1_f8py4")]({
+&"slam": ExtResource("2_6haey")
+})
+fan_pattern = ExtResource("2_8xfvi")
+ring_pattern = ExtResource("5_q2mrs")
 slam_radius = 46.0
 slam_damage = 10
 slam_windup = 0.7
@@ -36,11 +41,11 @@ max_adds = 1
 blink_distance = 60.0
 id = &"ashen_vow"
 display_name = "The Ashen Vow"
-stats = SubResource("Resource_4dmv7")
+stats = SubResource("Resource_6e1x4")
 xp = 260
 skill_xp_scale = 0.25
 level = 8
-loot_table = ExtResource("2_f8py4")
+loot_table = ExtResource("3_6haey")
 gold_min = 40
 gold_max = 70
 aggro_range = 400.0

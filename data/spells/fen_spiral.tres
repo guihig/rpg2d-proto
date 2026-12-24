@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="SpellData" format=3]
+
+[ext_resource type="Resource" path="res://data/patterns/marsh_spiral.tres" id="1_eob15"]
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="2_ktsxu"]
+
+[resource]
+script = ExtResource("2_ktsxu")
+id = &"fen_spiral"
+display_name = "Fen Spiral"
+pattern = ExtResource("1_eob15")

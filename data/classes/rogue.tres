@@ -1,23 +1,24 @@
 [gd_resource type="Resource" script_class="ClassData" format=3]
 
-[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="1_ypi2k"]
-[ext_resource type="Script" path="res://src/progression/class_data.gd" id="2_4qwqn"]
-[ext_resource type="Script" path="res://src/progression/skills/skill_data.gd" id="3_5m8ep"]
-[ext_resource type="Resource" path="res://data/skills/knife_fan.tres" id="4_pehxp"]
-[ext_resource type="Resource" path="res://data/skills/smoke_veil.tres" id="5_g0b3c"]
-[ext_resource type="Resource" path="res://data/skills/killer_instinct.tres" id="6_3pdey"]
-[ext_resource type="Texture2D" path="res://assets/sprites/characters.png" id="7_oe6dt"]
-[ext_resource type="Script" path="res://src/items/item_data.gd" id="8_ikqum"]
-[ext_resource type="Resource" path="res://data/items/shadow_hood.tres" id="9_0emij"]
-[ext_resource type="Resource" path="res://data/items/shadow_leathers.tres" id="10_cd0hf"]
-[ext_resource type="Resource" path="res://data/items/violet_scarf.tres" id="11_0he5m"]
-[ext_resource type="Resource" path="res://data/items/dark_trousers.tres" id="12_pcq5u"]
-[ext_resource type="Resource" path="res://data/items/soft_shoes.tres" id="13_8a7xo"]
-[ext_resource type="Resource" path="res://data/items/rusty_dagger.tres" id="14_uoua5"]
-[ext_resource type="Resource" path="res://data/items/health_potion.tres" id="15_sk7uj"]
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="1_4qwqn"]
+[ext_resource type="Resource" path="res://data/skills/throat_jab.tres" id="2_5m8ep"]
+[ext_resource type="Script" path="res://src/progression/class_data.gd" id="3_pehxp"]
+[ext_resource type="Script" path="res://src/progression/skills/skill_data.gd" id="4_g0b3c"]
+[ext_resource type="Resource" path="res://data/skills/knife_fan.tres" id="5_3pdey"]
+[ext_resource type="Resource" path="res://data/skills/smoke_veil.tres" id="6_oe6dt"]
+[ext_resource type="Resource" path="res://data/skills/killer_instinct.tres" id="7_ikqum"]
+[ext_resource type="Texture2D" path="res://assets/sprites/characters.png" id="8_0emij"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="9_cd0hf"]
+[ext_resource type="Resource" path="res://data/items/shadow_hood.tres" id="10_0he5m"]
+[ext_resource type="Resource" path="res://data/items/shadow_leathers.tres" id="11_pcq5u"]
+[ext_resource type="Resource" path="res://data/items/violet_scarf.tres" id="12_8a7xo"]
+[ext_resource type="Resource" path="res://data/items/dark_trousers.tres" id="13_uoua5"]
+[ext_resource type="Resource" path="res://data/items/soft_shoes.tres" id="14_sk7uj"]
+[ext_resource type="Resource" path="res://data/items/rusty_dagger.tres" id="15_wxxqm"]
+[ext_resource type="Resource" path="res://data/items/health_potion.tres" id="16_otxit"]
 
-[sub_resource type="Resource" id="Resource_wxxqm"]
-script = ExtResource("1_ypi2k")
+[sub_resource type="Resource" id="Resource_rdxgb"]
+script = ExtResource("1_4qwqn")
 max_hp = 26
 max_mp = 6
 attack = 3
@@ -26,24 +27,24 @@ move_speed = 108.0
 crit_chance = 0.2
 crit_multiplier = 2.0
 
-[sub_resource type="Resource" id="Resource_otxit"]
-script = ExtResource("1_ypi2k")
+[sub_resource type="Resource" id="Resource_b82gf"]
+script = ExtResource("1_4qwqn")
 max_hp = 4
 defense = 1
 move_speed = 0.0
 crit_chance = 0.0
 crit_multiplier = 0.0
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_rdxgb"]
-atlas = ExtResource("7_oe6dt")
+[sub_resource type="AtlasTexture" id="AtlasTexture_25oyl"]
+atlas = ExtResource("8_0emij")
 region = Rect2(0, 72, 24, 24)
 
 [resource]
-script = ExtResource("2_4qwqn")
+script = ExtResource("3_pehxp")
 id = &"rogue"
 display_name = "Rogue"
 description = "Quick stabs, deadly crits. Hold attack to shadowstep through foes."
-sprite = SubResource("AtlasTexture_rdxgb")
+sprite = SubResource("AtlasTexture_25oyl")
 sheet_row = 3
 default_appearance = {
 "eyes": 4,
@@ -52,10 +53,11 @@ default_appearance = {
 "hair_style": 0,
 "skin": 1
 }
-base_stats = SubResource("Resource_wxxqm")
-growth = SubResource("Resource_otxit")
+base_stats = SubResource("Resource_rdxgb")
+growth = SubResource("Resource_b82gf")
 allowed_weapon_types = Array[StringName]([&"dagger"])
 charged_action = &"shadowstep"
 attack_speed = 1.4
-skills = Array[ExtResource("3_5m8ep")]([ExtResource("4_pehxp"), ExtResource("5_g0b3c"), ExtResource("6_3pdey")])
-starting_items = Array[ExtResource("8_ikqum")]([ExtResource("9_0emij"), ExtResource("10_cd0hf"), ExtResource("11_0he5m"), ExtResource("12_pcq5u"), ExtResource("13_8a7xo"), ExtResource("14_uoua5"), ExtResource("15_sk7uj")])
+skills = Array[ExtResource("4_g0b3c")]([ExtResource("5_3pdey"), ExtResource("6_oe6dt"), ExtResource("7_ikqum")])
+interrupt = ExtResource("2_5m8ep")
+starting_items = Array[ExtResource("9_cd0hf")]([ExtResource("10_0he5m"), ExtResource("11_pcq5u"), ExtResource("12_8a7xo"), ExtResource("13_uoua5"), ExtResource("14_sk7uj"), ExtResource("15_wxxqm"), ExtResource("16_otxit")])

@@ -1,0 +1,35 @@
+class_name SpellData
+extends Resource
+## Something an enemy casts: it stands still while a bar fills under its
+## nameplate, and hits don't stop it. An `interruptible` cast is cut short by the
+## player's interrupt (ClassInterrupt), which also locks the caster's spells for a
+## while; the others (heavy blows, drawn with a shield) can only be dodged.
+
+## BOLTS: fires `pattern` at the player. GROUND: marks circles under the player
+## (GroundHazard). MEND: heals the most hurt ally in `reach`. SPECIAL: the enemy
+## does the rest itself (a nest hatching, a boss's attack).
+enum Kind { BOLTS, GROUND, MEND, SPECIAL }
+
+@export var id: StringName
+@export var display_name: String
+@export var kind: Kind = Kind.BOLTS
+@export var cast_time: float = 1.4
+## Seconds before the same spell can be cast again (the enemy's own
+## attack_cooldown always comes on top).
+@export var cooldown: float = 0.0
+@export var interruptible: bool = true
+## Cast when the player is this close (px). MEND: how far it can heal.
+@export var reach: float = 130.0
+@export var pattern: BulletPattern
+## MEND: share of the ally's max HP.
+@export var heal_share: float = 0.25
+
+@export_group("Ground")
+@export var count: int = 3
+@export var radius: float = 18.0
+@export var delay: float = 0.8
+@export var lasts: float = 0.0
+@export var slow: float = 0.0
+@export var damage: int = 5
+@export var spread: float = 40.0
+@export var tint: Color = Color(1.0, 0.45, 0.1)

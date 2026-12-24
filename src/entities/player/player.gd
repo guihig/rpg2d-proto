@@ -38,6 +38,8 @@ var mana: float = 0.0
 var abilities: ClassAbilities
 ## The class's active skills on keys 1–3.
 var skills: ClassSkills
+## The class's interrupt (F).
+var interrupt: ClassInterrupt
 ## Plays the hero sheet's animations and picks its front, back or side view.
 var animator: FrameAnimator
 var _look_key: String = ""
@@ -94,6 +96,10 @@ func _ready() -> void:
 	skills.name = "ClassSkills"
 	skills.player = self
 	add_child(skills)
+	interrupt = ClassInterrupt.new()
+	interrupt.name = "ClassInterrupt"
+	interrupt.player = self
+	add_child(interrupt)
 	var effects: TalentEffects = TalentEffects.new()
 	effects.name = "TalentEffects"
 	effects.player = self

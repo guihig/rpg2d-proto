@@ -10,7 +10,7 @@ const SIZE: Vector2i = Vector2i(256, 128)
 ## The boss plaque, across the top of the screen.
 const PLAQUE: Rect2i = Rect2i(0, 0, 222, 26)
 ## The skill plank between the lanterns.
-const PLANK: Rect2i = Rect2i(0, 27, 150, 28)
+const PLANK: Rect2i = Rect2i(72, 56, 172, 28)
 ## A brass lantern; its glass is LANTERN_GLASS inside it.
 const LANTERN: Rect2i = Rect2i(224, 0, 27, 53)
 const LANTERN_GLASS: Rect2i = Rect2i(5, 11, 17, 30)

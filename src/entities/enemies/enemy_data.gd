@@ -2,8 +2,17 @@ class_name EnemyData
 extends Resource
 ## Static definition of an enemy type. Instances live in data/enemies/*.tres.
 
+## How it fights. Most have one role; some mix two (a caster that also shoots).
+const MELEE: int = 1
+const RANGED: int = 2
+const CASTER: int = 4
+const ROLE_NAMES: Dictionary[int, String] = {MELEE: "Melee", RANGED: "Ranged", CASTER: "Caster"}
+
 @export var id: StringName
 @export var display_name: String
+## MELEE lunges, RANGED shoots `patterns`, CASTER casts `spells` that can be
+## interrupted. The nameplate shows it: its color says caster or not.
+@export_flags("Melee", "Ranged", "Caster") var roles: int = MELEE
 @export var stats: StatBlock
 @export var xp: int = 1
 ## Hits on it give this share of the usual skill XP. Below 1 for bosses with a
@@ -29,3 +38,22 @@ extends Resource
 @export var preferred_distance: float = 0.0
 ## Bullet patterns, used in order by ranged attacks.
 @export var patterns: Array[BulletPattern] = []
+## A melee fighter that also shoots does it from farther than `attack_range`, up
+## to this far, and at most every `shoot_cooldown` seconds.
+@export var shoot_range: float = 120.0
+@export var shoot_cooldown: float = 4.0
+## Spells, the most wanted first (EnemyCaster.choose).
+@export var spells: Array[SpellData] = []
+
+
+func has_role(role: int) -> bool:
+	return roles & role != 0
+
+
+## "Melee", "Caster / Ranged"…
+func role_text() -> String:
+	var names: PackedStringArray = []
+	for role: int in [CASTER, RANGED, MELEE]:
+		if has_role(role):
+			names.append(ROLE_NAMES[role])
+	return " / ".join(names)

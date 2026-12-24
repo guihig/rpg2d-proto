@@ -4,9 +4,10 @@
 
 [resource]
 script = ExtResource("1_e6dx8")
-count = 8
+count = 12
 spread_degrees = 360.0
 speed = 58.0
 damage = 4
+waves = 2
 wave_delay = 0.28
 windup = 0.45

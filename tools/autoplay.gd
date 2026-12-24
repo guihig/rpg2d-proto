@@ -121,6 +121,9 @@ var _points_kept: int = 0
 var _no_talents: bool = false
 ## "noskills": never press keys 1–3 (to compare against).
 var _no_skills: bool = false
+## "nointerrupt" (an argument like noskills): never press F (to compare against).
+var _no_interrupt: bool = false
+var _interrupts: int = 0
 ## Short gap between skill presses (a press can land during an attack and be
 ## ignored; the bot just tries again).
 var _skill_wait: float = 0.0
@@ -173,6 +176,7 @@ func _initialize() -> void:
 	var character: Object = root.get_node(^"GameState").call(&"new_character", _class_id)
 	_ranged = character.get(&"class_data").get(&"attack_style") == 1
 	_no_skills = "noskills" in args
+	_no_interrupt = "nointerrupt" in args
 	_no_talents = "notalents" in args
 	for arg: String in args:
 		if arg.begins_with("build="):
@@ -212,6 +216,9 @@ func _initialize() -> void:
 	root.get_node(^"EventBus").player_died.connect(func() -> void: _deaths += 1)
 	root.get_node(^"EventBus").echo_used.connect(func(_e: Resource) -> void: _echoes += 1)
 	root.get_node(^"EventBus").skill_used.connect(func(_s: Resource) -> void: _skills_used += 1)
+	root.get_node(^"EventBus").cast_interrupted.connect(
+		func(_e: Node, _s: Resource) -> void: _interrupts += 1
+	)
 	root.get_node(^"EventBus").item_crafted.connect(
 		func(id: StringName) -> void: _crafted.append(String(id))
 	)
@@ -292,6 +299,7 @@ func _drive(player: Node2D, delta: float) -> void:
 	if distance < 70.0 and _ready_echo(player):
 		_tap(&"echo")
 	_skill_wait -= delta
+	_use_interrupt(player)
 	if _charging < 0.0 and _skill_wait <= 0.0 and not _no_skills:
 		_use_skills(player, to_enemy)
 
@@ -317,6 +325,16 @@ func _drive(player: Node2D, delta: float) -> void:
 		elif _attack_timer <= 0.0:
 			_tap(&"attack")
 			_attack_timer = 0.32
+
+
+## Breaks a cast that is well under way (a person needs a moment to see it too).
+func _use_interrupt(player: Node2D) -> void:
+	var interrupt: Object = player.get(&"interrupt")
+	if _no_interrupt or float(interrupt.call(&"cooldown_left")) > 0.0:
+		return
+	var enemy: Object = interrupt.call(&"target")
+	if enemy != null and float(enemy.get(&"caster").get(&"elapsed")) > 0.5:
+		_tap(&"interrupt")
 
 
 ## Casts the first ready skill (keys 1–3) that suits the moment.
@@ -791,7 +809,7 @@ func _finish() -> void:
 		(
 			(
 				"AUTOPLAY %s %.1fs deaths=%d kills=%d hits=%d dodges=%d potions=%d echoes=%d"
-				+ " skills=%d"
+				+ " skills=%d interrupts=%d"
 				+ " minions=%d items=%d crafted=%s hp=%s at=%s %s"
 			)
 			% [
@@ -804,6 +822,7 @@ func _finish() -> void:
 				_potions,
 				_echoes,
 				_skills_used,
+				_interrupts,
 				_max_minions_seen,
 				root.get_node(^"GameState").inventory.used_slots(),
 				",".join(_crafted) if not _crafted.is_empty() else "-",

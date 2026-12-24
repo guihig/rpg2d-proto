@@ -8,6 +8,8 @@ extends Node
 signal enemy_killed(enemy: Node, position: Vector2)
 ## Any enemy took damage (info.source tells who dealt it; used for skill XP).
 signal enemy_damaged(info: DamageInfo)
+## The player broke an enemy's cast (spell: SpellData).
+signal cast_interrupted(enemy: Node, spell: Resource)
 signal player_damaged(info: DamageInfo)
 signal player_died
 

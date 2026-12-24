@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="SpellData" format=3]
+
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="1_rb2gl"]
+
+[resource]
+script = ExtResource("1_rb2gl")
+id = &"pale_regent_ring"
+display_name = "Lamps Out"
+kind = 3

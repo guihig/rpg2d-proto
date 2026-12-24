@@ -1,22 +1,23 @@
 class_name HeroBar
 extends Control
-## The wooden bar under the hero: skills 1–3, the Echo (R) and the healing
-## potion (Q) on a plank, between two brass lanterns. The hearth flame on the
+## The wooden bar under the hero: skills 1–3, the interrupt (F), the Echo (R) and
+## the healing potion (Q) on a plank, between two brass lanterns. The hearth flame on the
 ## left is life and the spirit flame on the right is mana: a flame's height is
 ## how much is left.
 
-const PLANK_AT: Vector2 = Vector2(165, 239)
-const LIFE_AT: Vector2 = Vector2(143, 214)
-const MANA_AT: Vector2 = Vector2(310, 214)
-## Icon corners of the five slots (skills 1–3, Echo, potion).
+const PLANK_AT: Vector2 = Vector2(154, 239)
+const LIFE_AT: Vector2 = Vector2(132, 214)
+const MANA_AT: Vector2 = Vector2(321, 214)
+## Icon corners of the six slots (skills 1–3, interrupt, Echo, potion).
 const SLOT_Y: float = 245.0
-const SLOT_X: Array[float] = [186.0, 208.0, 230.0, 255.0, 277.0]
-const ECHO_SLOT: int = 3
-const POTION_SLOT: int = 4
+const SLOT_X: Array[float] = [175.0, 197.0, 219.0, 241.0, 266.0, 288.0]
+const INTERRUPT_SLOT: int = 3
+const ECHO_SLOT: int = 4
+const POTION_SLOT: int = 5
 const XP_RECT: Rect2 = Rect2(175, 236, 130, 2)
 const LEVEL_AT: Vector2 = Vector2(230, 230)
 ## Screen area of the whole bar (it fades while the hero is behind it).
-const AREA: Rect2 = Rect2(143, 214, 194, 56)
+const AREA: Rect2 = Rect2(132, 214, 216, 56)
 const FLAME_ROWS: int = 28
 const FLAME_HALF_WIDTH: float = 7.5
 ## Dark to bright, from the rim of the flame to its heart.
@@ -93,6 +94,7 @@ func _draw() -> void:
 	HudArt.piece(self, HudSheet.PLANK, PLANK_AT)
 	for slot: int in ClassSkills.SLOTS:
 		_draw_skill(slot)
+	_draw_interrupt()
 	_draw_echo()
 	_draw_potion()
 	_draw_level(_player.character)
@@ -209,6 +211,22 @@ func _draw_skill(slot: int) -> void:
 		var share: float = clampf(skills.buff_left(skill.id) / skill.duration, 0.0, 1.0)
 		draw_rect(Rect2(SLOT_X[slot] - 1.0, SLOT_Y + 16.0, 18.0 * share, 1), skill.color)
 		draw_rect(Rect2(SLOT_X[slot] - 1.0, SLOT_Y - 1.0, 18.0 * share, 1), skill.color)
+
+
+## Its rim lights up while there is a cast in reach it would break.
+func _draw_interrupt() -> void:
+	var interrupt: ClassInterrupt = _player.interrupt
+	var left: float = interrupt.cooldown_left()
+	var usable: bool = left <= 0.0 and interrupt.target() != null
+	_draw_slot(
+		INTERRUPT_SLOT,
+		interrupt.data().icon,
+		ClassInterrupt.KEY,
+		Nameplate.CAST_READY if usable else BRASS,
+		Color.WHITE,
+		interrupt.cooldown_ratio(),
+		seconds_label(left)
+	)
 
 
 ## Whole seconds left on a cooldown ("" once ready).

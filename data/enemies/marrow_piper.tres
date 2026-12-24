@@ -1,14 +1,15 @@
 [gd_resource type="Resource" script_class="EnemyData" format=3]
 
-[ext_resource type="Resource" path="res://data/loot_tables/ashbound.tres" id="1_saghu"]
-[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_h1dud"]
-[ext_resource type="Resource" path="res://data/patterns/piper_scale.tres" id="3_45gre"]
-[ext_resource type="Resource" path="res://data/patterns/piper_round.tres" id="4_3hbwh"]
-[ext_resource type="Script" path="res://src/entities/enemies/enemy_data.gd" id="5_qjkhg"]
-[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="6_i72lm"]
+[ext_resource type="Resource" path="res://data/loot_tables/ashbound.tres" id="1_dlb2c"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_saghu"]
+[ext_resource type="Script" path="res://src/entities/enemies/enemy_data.gd" id="3_h1dud"]
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="4_45gre"]
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="5_3hbwh"]
+[ext_resource type="Resource" path="res://data/spells/marrow_round.tres" id="5_h1dud"]
+[ext_resource type="Resource" path="res://data/spells/bone_scale.tres" id="6_45gre"]
 
-[sub_resource type="Resource" id="Resource_h1swl"]
-script = ExtResource("6_i72lm")
+[sub_resource type="Resource" id="Resource_qjkhg"]
+script = ExtResource("5_3hbwh")
 max_hp = 54
 attack = 3
 defense = 2
@@ -16,13 +17,14 @@ move_speed = 38.0
 crit_chance = 0.0
 
 [resource]
-script = ExtResource("5_qjkhg")
+script = ExtResource("3_h1dud")
 id = &"marrow_piper"
 display_name = "Marrow Piper"
-stats = SubResource("Resource_h1swl")
+roles = 4
+stats = SubResource("Resource_qjkhg")
 xp = 26
 level = 8
-loot_table = ExtResource("1_saghu")
+loot_table = ExtResource("1_dlb2c")
 gold_min = 5
 gold_max = 11
 gold_chance = 0.4
@@ -31,4 +33,4 @@ leash_range = 240.0
 attack_range = 135.0
 attack_cooldown = 1.8
 preferred_distance = 95.0
-patterns = Array[ExtResource("2_h1dud")]([ExtResource("3_45gre"), ExtResource("4_3hbwh")])
+spells = Array[ExtResource("4_45gre")]([ExtResource("5_h1dud"), ExtResource("6_45gre")])

@@ -1,12 +1,13 @@
 [gd_resource type="Resource" script_class="EnemyData" format=3]
 
-[ext_resource type="Resource" path="res://data/loot_tables/bog_lurker.tres" id="1_6q88l"]
-[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_uvdvy"]
-[ext_resource type="Script" path="res://src/entities/enemies/enemy_data.gd" id="3_yh2vb"]
-[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="4_i8phs"]
+[ext_resource type="Resource" path="res://data/loot_tables/bog_lurker.tres" id="1_uvdvy"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_yh2vb"]
+[ext_resource type="Script" path="res://src/entities/enemies/enemy_data.gd" id="3_i8phs"]
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="4_bwvx4"]
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="5_4siag"]
 
-[sub_resource type="Resource" id="Resource_bwvx4"]
-script = ExtResource("4_i8phs")
+[sub_resource type="Resource" id="Resource_qw4bf"]
+script = ExtResource("5_4siag")
 max_hp = 26
 attack = 4
 defense = 1
@@ -14,13 +15,13 @@ move_speed = 46.0
 crit_chance = 0.0
 
 [resource]
-script = ExtResource("3_yh2vb")
+script = ExtResource("3_i8phs")
 id = &"bog_lurker"
 display_name = "Bog Lurker"
-stats = SubResource("Resource_bwvx4")
+stats = SubResource("Resource_qw4bf")
 xp = 12
 level = 6
-loot_table = ExtResource("1_6q88l")
+loot_table = ExtResource("1_uvdvy")
 gold_min = 3
 gold_max = 8
 gold_chance = 0.4

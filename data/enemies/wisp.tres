@@ -1,14 +1,16 @@
 [gd_resource type="Resource" script_class="EnemyData" format=3]
 
-[ext_resource type="Resource" path="res://data/loot_tables/wisp.tres" id="1_sdlcr"]
-[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_yah6w"]
+[ext_resource type="Resource" path="res://data/loot_tables/wisp.tres" id="1_waxbx"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_sdlcr"]
 [ext_resource type="Resource" path="res://data/patterns/wisp_spread.tres" id="3_1oxoo"]
-[ext_resource type="Resource" path="res://data/patterns/wisp_ring.tres" id="4_r3gg1"]
-[ext_resource type="Script" path="res://src/entities/enemies/enemy_data.gd" id="5_mgs4s"]
-[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="6_kp365"]
+[ext_resource type="Script" path="res://src/entities/enemies/enemy_data.gd" id="3_yah6w"]
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="4_1oxoo"]
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="5_r3gg1"]
+[ext_resource type="Resource" path="res://data/spells/kindle.tres" id="6_r3gg1"]
+[ext_resource type="Resource" path="res://data/spells/pale_ring.tres" id="7_mgs4s"]
 
-[sub_resource type="Resource" id="Resource_08rgv"]
-script = ExtResource("6_kp365")
+[sub_resource type="Resource" id="Resource_mgs4s"]
+script = ExtResource("5_r3gg1")
 max_hp = 14
 attack = 0
 defense = 2
@@ -16,13 +18,14 @@ move_speed = 40.0
 crit_chance = 0.0
 
 [resource]
-script = ExtResource("5_mgs4s")
+script = ExtResource("3_yah6w")
 id = &"wisp"
 display_name = "Wisp"
-stats = SubResource("Resource_08rgv")
+roles = 6
+stats = SubResource("Resource_mgs4s")
 xp = 6
 level = 4
-loot_table = ExtResource("1_sdlcr")
+loot_table = ExtResource("1_waxbx")
 gold_min = 3
 gold_max = 6
 gold_chance = 0.45
@@ -31,4 +34,5 @@ leash_range = 230.0
 attack_range = 130.0
 attack_cooldown = 1.4
 preferred_distance = 80.0
-patterns = Array[ExtResource("2_yah6w")]([ExtResource("3_1oxoo"), ExtResource("4_r3gg1")])
+patterns = Array[ExtResource("2_sdlcr")]([ExtResource("3_1oxoo")])
+spells = Array[ExtResource("4_1oxoo")]([ExtResource("6_r3gg1"), ExtResource("7_mgs4s")])

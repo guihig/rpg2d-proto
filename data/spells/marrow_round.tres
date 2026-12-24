@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="SpellData" format=3]
+
+[ext_resource type="Resource" path="res://data/patterns/piper_round.tres" id="1_b4omb"]
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="2_ylfm7"]
+
+[resource]
+script = ExtResource("2_ylfm7")
+id = &"marrow_round"
+display_name = "Marrow Round"
+cast_time = 1.7
+cooldown = 6.0
+pattern = ExtResource("1_b4omb")

@@ -63,20 +63,18 @@ func build_enemies() -> void:
 	piper.attack_range = 135.0
 	piper.attack_cooldown = 1.8
 	piper.preferred_distance = 95.0
-	piper.patterns = [
-		_pattern("piper_scale", {"count": 1, "waves": 6, "wave_delay": 0.13, "speed": 115.0}),
-		_pattern(
-			"piper_round",
-			{
-				"count": 6,
-				"spread_degrees": 360.0,
-				"waves": 3,
-				"wave_delay": 0.22,
-				"rotation_per_wave_degrees": 20.0,
-				"speed": 66.0
-			}
-		),
-	]
+	_pattern("piper_scale", {"count": 1, "waves": 6, "wave_delay": 0.13, "speed": 115.0})
+	_pattern(
+		"piper_round",
+		{
+			"count": 6,
+			"spread_degrees": 360.0,
+			"waves": 3,
+			"wave_delay": 0.22,
+			"rotation_per_wave_degrees": 20.0,
+			"speed": 66.0
+		}
+	)
 	_store(piper)
 
 	var embers: LootTable = LootTable.new()

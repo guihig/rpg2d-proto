@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="SpellData" format=3]
+
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="1_0mkmb"]
+
+[resource]
+script = ExtResource("1_0mkmb")
+id = &"ash_eruption"
+display_name = "Ash Eruption"
+kind = 1
+cooldown = 9.0
+reach = 140.0
+count = 4
+damage = 7
+spread = 44.0

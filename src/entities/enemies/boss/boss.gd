@@ -31,7 +31,7 @@ var charge_direction: Vector2 = Vector2.RIGHT
 
 
 func _ready() -> void:
-	add_to_group(BOSS_GROUP)  # first: bosses wear no level tag
+	add_to_group(BOSS_GROUP)
 	super._ready()
 	# Telegraphs (drawn here) stay readable in the dark; the body is lit normally.
 	CaveLighting.unshaded(self, false)
@@ -201,7 +201,13 @@ func _on_hurt(info: DamageInfo) -> void:
 		wake()
 
 
+func _on_interrupted() -> void:
+	Fx.shake(0.35)
+	state_machine.current.call(&"stagger")
+
+
 func _on_died() -> void:
+	caster.stop()
 	clear_telegraphs()
 	emitter.stop()
 	slam_hitbox.deactivate()
