@@ -3,6 +3,10 @@ extends CharacterBody2D
 ## Shared enemy actor. The type (stats, loot, ranges, patterns) comes from
 ## `data`; behavior comes from the states under StateMachine in each scene.
 
+## What it does now, for the animation: windup, strike, cast or hurt, and how
+## long it lasts; idle when an action is over or cut short.
+signal acted(action: StringName, seconds: float)
+
 const GROUP: StringName = &"enemies"
 
 @export var data: EnemyData
@@ -15,6 +19,8 @@ var target: Player
 ## Patrols: where to walk while idle (the Camp sets it; Idle walks there).
 var wander_target: Vector2 = Vector2.ZERO
 var wandering: bool = false
+## Where it looks (EnemyAnimator picks the view).
+var facing: Vector2 = Vector2.DOWN
 var pattern_index: int = 0
 var _attack_cooldown_left: float = 0.0
 
@@ -45,7 +51,7 @@ func _ready() -> void:
 	add_to_group(GROUP)
 	if not is_in_group(&"boss"):
 		var tag: EnemyLevelTag = EnemyLevelTag.new()
-		tag.position = Vector2(0, roundf(sprite.position.y - sprite.get_rect().size.y * 0.5) - 3)
+		tag.position = Vector2(0, roundf(EnemySheet.top_of(sprite)) - 3)
 		add_child(tag)
 	health.died.connect(_on_died)
 	hurtbox.hurt.connect(_on_hurt)
@@ -103,8 +109,8 @@ func next_pattern() -> BulletPattern:
 
 
 func face(direction: Vector2) -> void:
-	if absf(direction.x) > 0.01:
-		sprite.flip_h = direction.x < 0.0
+	if direction != Vector2.ZERO:
+		facing = direction
 
 
 func _on_hurt(info: DamageInfo) -> void:

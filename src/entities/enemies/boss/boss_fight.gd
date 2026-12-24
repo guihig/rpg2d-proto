@@ -72,6 +72,7 @@ func _check_phase() -> void:
 func _roar() -> void:
 	step = Step.ROAR
 	_timer = boss.boss_data().roar_time
+	boss.acted.emit(&"cast", _timer)
 	_attack_index = 0
 	boss.hurtbox.invulnerable = true
 	boss.sprite.modulate = Color(1.6, 0.7, 0.7)
@@ -89,6 +90,7 @@ func _roar() -> void:
 
 func _start_approach() -> void:
 	step = Step.APPROACH
+	boss.acted.emit(&"idle", 0.0)
 	_timer = boss.boss_data().cooldown_for(boss.phase)
 	_approach_time = 0.0
 	attack = _next_attack()
@@ -140,6 +142,8 @@ func _start_windup() -> void:
 		_:
 			_windup_total = 0.45
 	_timer = _windup_total
+	var swings: bool = attack == "slam" or attack == "charge"
+	boss.acted.emit(&"windup" if swings else &"cast", _windup_total)
 
 
 func _windup(delta: float) -> void:
@@ -187,6 +191,7 @@ func _perform() -> void:
 		"blink":
 			boss.blink()
 			_timer = 0.25
+	boss.acted.emit(&"strike", _timer + RECOVER_TIME)
 	boss.queue_redraw()
 
 
