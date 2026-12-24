@@ -23,6 +23,8 @@ signal hit(hurtbox: Hurtbox, info: DamageInfo)
 ## Who gets credit for hits (defaults to the scene owner). Projectiles set it
 ## to the shooter.
 var source_node: Node
+## What the attacker's talents change about the hit (null = nothing).
+var bonuses: HitBonuses
 
 var _already_hit: Array[Hurtbox] = []
 
@@ -57,6 +59,8 @@ func deactivate() -> void:
 func build_damage_info(target_position: Vector2, rng: RandomNumberGenerator) -> DamageInfo:
 	var attack: float = stats.get_stat(attack_stat) if stats else 0.0
 	var crit_chance: float = stats.get_stat(&"crit_chance") if stats else 0.0
+	if bonuses != null and bonuses.never_crits:
+		crit_chance = 0.0
 	var crit_mult: float = stats.get_stat(&"crit_multiplier") if stats else 1.0
 	var rolled: Dictionary = DamageCalc.roll_outgoing(
 		base_damage, attack, crit_chance, crit_mult, rng, power
@@ -79,8 +83,12 @@ func _on_area_entered(area: Area2D) -> void:
 	if hit_once_per_target and _already_hit.has(hurtbox):
 		return
 	var info: DamageInfo = build_damage_info(hurtbox.global_position, _get_rng())
+	if bonuses != null:
+		bonuses.apply(info, hurtbox)
 	if hurtbox.receive(info):
 		_already_hit.append(hurtbox)
+		if bonuses != null:
+			bonuses.landed.emit(info)
 		hit.emit(hurtbox, info)
 
 

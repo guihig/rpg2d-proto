@@ -47,6 +47,7 @@ func _init() -> void:
 	DungeonGear.build_weapons(self, affixes, _items)
 	_more_classes.build_bags(_items)
 	_items[&"wisp_echo"] = _extra.build_echoes()
+	_extra.build_thorns()
 	_crafting.build_materials(_items)
 	var alchemy: AlchemyContent = AlchemyContent.new(self)
 	alchemy.build_items(_items)

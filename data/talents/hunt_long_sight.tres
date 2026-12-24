@@ -10,4 +10,6 @@ display_name = "Long Sight"
 description = "Bullets fly 20% farther."
 kind = 1
 glyph = &"bolt"
-finished = false
+specials = Dictionary[StringName, float]({
+&"bullet_reach": 0.2
+})

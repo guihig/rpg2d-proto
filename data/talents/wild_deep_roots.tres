@@ -3,6 +3,11 @@
 [ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="1_chs4o"]
 [ext_resource type="Script" path="res://src/progression/talents/talent_data.gd" id="2_e070n"]
 
+[sub_resource type="Resource" id="Resource_x4vk7"]
+script = ExtResource("1_chs4o")
+stat = &"max_hp"
+flat = 12.0
+
 [resource]
 script = ExtResource("2_e070n")
 id = &"wild_deep_roots"
@@ -10,4 +15,4 @@ display_name = "Deep Roots"
 description = "+12 max HP."
 kind = 1
 glyph = &"heart"
-finished = false
+modifiers = Array[ExtResource("1_chs4o")]([SubResource("Resource_x4vk7")])

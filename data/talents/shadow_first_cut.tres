@@ -10,4 +10,6 @@ display_name = "First Cut"
 description = "+30% damage to foes at full HP."
 kind = 1
 glyph = &"sword"
-finished = false
+specials = Dictionary[StringName, float]({
+&"unhurt_foes": 0.3
+})

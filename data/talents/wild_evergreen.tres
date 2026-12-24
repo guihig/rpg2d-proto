@@ -10,4 +10,7 @@ display_name = "Evergreen"
 description = "Healing past full HP becomes a shield of up to 25% of max HP, but potions heal half as much."
 kind = 3
 glyph = &"leaf"
-finished = false
+specials = Dictionary[StringName, float]({
+&"overheal": 0.25,
+&"potion_heal": -0.5
+})

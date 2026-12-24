@@ -27,7 +27,7 @@ func _on_died() -> void:
 		return
 	var rng: RandomNumberGenerator = GameState.rng
 	if gold_range.y > 0 and rng.randf() < gold_chance:
-		var gold: int = rng.randi_range(gold_range.x, gold_range.y)
+		var gold: int = with_find(rng.randi_range(gold_range.x, gold_range.y), rng)
 		if gold > 0:
 			var coins: ItemPickup = PICKUP_SCENE.instantiate()
 			coins.gold = gold
@@ -42,6 +42,14 @@ func _on_died() -> void:
 		var pickup: ItemPickup = PICKUP_SCENE.instantiate()
 		pickup.stack = stack
 		_place(pickup, actor)
+
+
+## More gold with the talent for it; part of a coin is a chance of one.
+static func with_find(gold: int, rng: RandomNumberGenerator) -> int:
+	var extra: float = gold * GameState.ensure_character().talents.value(&"gold_find")
+	if extra <= 0.0:
+		return gold
+	return gold + floori(extra) + (1 if rng.randf() < fmod(extra, 1.0) else 0)
 
 
 func _place(pickup: ItemPickup, actor: Node2D) -> void:

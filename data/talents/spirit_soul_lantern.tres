@@ -10,4 +10,7 @@ display_name = "Soul Lantern"
 description = "Buff skills cost no mana."
 kind = 1
 glyph = &"drop"
-finished = false
+skill_kinds = Array[int]([3])
+skill_changes = Dictionary[StringName, Vector2]({
+&"mana_cost": Vector2(0, -1)
+})

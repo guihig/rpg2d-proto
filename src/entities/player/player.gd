@@ -10,6 +10,8 @@ const CHARGE_TIME: float = 0.55
 const DODGE_COOLDOWN: float = 0.35
 ## Talents never cut the dodge cooldown below this share.
 const MIN_DODGE_RATIO: float = 0.15
+## …nor the Echo's below this one.
+const MIN_ECHO_RATIO: float = 0.25
 const CHARGE_COLOR: Color = Color(1.0, 0.85, 0.35)
 ## Skill XP per point of damage dealt / taken.
 const SKILL_XP_PER_DAMAGE: int = 4
@@ -42,6 +44,11 @@ var skills: ClassSkills
 var interrupt: ClassInterrupt
 ## Plays the hero sheet's animations and picks its front, back or side view.
 var animator: FrameAnimator
+## What the talents change about the hero's hits, and about the spirits'.
+var blows: HitBonuses = HitBonuses.new()
+var spirit_blows: HitBonuses = HitBonuses.new()
+## Talent effects that depend on the moment; heals go through it.
+var effects: TalentEffects
 var _look_key: String = ""
 var _dodge_cooldown_left: float = 0.0
 var _echo_cooldown_left: float = 0.0
@@ -87,6 +94,7 @@ func _ready() -> void:
 	_echo_emitter.attack_stat = character.class_data.attack_stat
 	_echo_emitter.skill = character.class_data.main_skill
 	_echo_emitter.source = self
+	_echo_emitter.bonuses = blows
 	add_child(_echo_emitter)
 	abilities = ClassAbilities.new()
 	abilities.name = "ClassAbilities"
@@ -100,7 +108,7 @@ func _ready() -> void:
 	interrupt.name = "ClassInterrupt"
 	interrupt.player = self
 	add_child(interrupt)
-	var effects: TalentEffects = TalentEffects.new()
+	effects = TalentEffects.new()
 	effects.name = "TalentEffects"
 	effects.player = self
 	add_child(effects)
@@ -162,9 +170,11 @@ func _apply_class() -> void:
 	for hitbox: Hitbox in [slash_hitbox, spin_hitbox]:
 		hitbox.attack_stat = class_data.attack_stat
 		hitbox.skill = class_data.main_skill
+		hitbox.bonuses = blows
 	emitter.stats = stats
 	emitter.attack_stat = class_data.attack_stat
 	emitter.skill = class_data.main_skill
+	emitter.bonuses = blows
 	refresh_stats()
 
 
@@ -308,10 +318,10 @@ func use_item(index: int) -> bool:
 	var stack: ItemStack = character.inventory.slots[index]
 	if stack == null or not stack.item.is_usable() or health.is_dead():
 		return false
-	if stack.item.heal_amount > 0 and health.current >= health.max_health:
+	if stack.item.heal_amount > 0 and not health.can_heal():
 		Fx.float_text(get_parent(), global_position, "HP full", Color(0.8, 0.8, 0.8))
 		return false
-	var healed: int = health.heal(stack.item.heal_amount)
+	var healed: int = health.heal(effects.potion_heal(stack.item.heal_amount))
 	character.inventory.take(index, 1)
 	Fx.float_text(get_parent(), global_position, "+%d" % healed, Color("6ee06e"))
 	return true
@@ -338,7 +348,9 @@ func echo_cost(echo: EchoData) -> int:
 
 
 func echo_cooldown(echo: EchoData) -> float:
-	return echo.cooldown * (1.0 - character.talents.value(&"echo_efficiency"))
+	var cut: float = character.talents.value(&"echo_efficiency")
+	cut += character.talents.value(&"echo_haste")
+	return echo.cooldown * maxf(MIN_ECHO_RATIO, 1.0 - cut)
 
 
 ## Fires the equipped Echo's power. False (with a hint) if it can't.
@@ -394,7 +406,7 @@ func _on_enemy_killed(enemy: Node, _position: Vector2) -> void:
 	character.quests.record_kill(killed.data.id)
 	var heal_ratio: float = character.talents.value(&"heal_on_kill")
 	if heal_ratio > 0.0:
-		health.heal(maxi(1, roundi(health.max_health * heal_ratio)))
+		effects.mend(maxf(1.0, health.max_health * heal_ratio))
 	var amount: int = killed.xp_for(character.level)
 	EventBus.xp_gained.emit(amount)
 	character.add_xp(amount)

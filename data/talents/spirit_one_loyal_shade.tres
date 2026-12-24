@@ -10,4 +10,7 @@ display_name = "One Loyal Shade"
 description = "Any class: one spirit always fights beside you, but you deal 15% less damage."
 kind = 3
 glyph = &"ghost"
-finished = false
+specials = Dictionary[StringName, float]({
+&"damage_dealt": -0.15,
+&"loyal_shade": 1.0
+})

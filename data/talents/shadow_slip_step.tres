@@ -10,4 +10,6 @@ display_name = "Slip Step"
 description = "Dodge cooldown -25%."
 kind = 1
 glyph = &"boot"
-finished = false
+specials = Dictionary[StringName, float]({
+&"dodge_cooldown": -0.25
+})

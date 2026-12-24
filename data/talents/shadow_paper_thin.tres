@@ -3,6 +3,11 @@
 [ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="1_yw3ak"]
 [ext_resource type="Script" path="res://src/progression/talents/talent_data.gd" id="2_5lli6"]
 
+[sub_resource type="Resource" id="Resource_cbwil"]
+script = ExtResource("1_yw3ak")
+stat = &"max_hp"
+percent = -0.35
+
 [resource]
 script = ExtResource("2_5lli6")
 id = &"shadow_paper_thin"
@@ -10,4 +15,7 @@ display_name = "Paper Thin"
 description = "Dodge recharges 80% faster, but max HP is 35% lower."
 kind = 3
 glyph = &"ghost"
-finished = false
+modifiers = Array[ExtResource("1_yw3ak")]([SubResource("Resource_cbwil")])
+specials = Dictionary[StringName, float]({
+&"dodge_cooldown": -0.8
+})

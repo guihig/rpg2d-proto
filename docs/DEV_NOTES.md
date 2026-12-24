@@ -284,6 +284,11 @@ weak spots, and ideas not yet done. Update it when you finish a feature (alongsi
     dangerous"; and "2/hitting an enemy of your level isnt supposed to happen". Readings
     chosen: the Ranger is the hunter and always has the hound; the summoner's spirits can't
     be hurt, so a snare spends one; F raises the treant when none is up.
+37. **Talent wheel, second part** (2026-12-24, user: "yes start on that"): the other four wedges.
+    Readings chosen: "elites" don't exist, so Marked Prey is about bosses; Guardian Shade also
+    counts the hound and the treant; "far" is 5 tiles (80 px), written on the talents; the loyal
+    shade takes no summoner slot and comes back 10 s after an interrupt spends it. The bullet pool
+    ran dry at 200 with the bigger enemy casts, so it is 320 now.
 
 ## Design decisions and why
 - **Crafting** (`tools/content/craft_content.gd`):
@@ -395,6 +400,20 @@ the numbers to compare classes and catch regressions, not as absolute difficulty
   a Warrior with the skills but no talents got 25 kills. Warden at level 9: Warrior 33 → 29 s,
   Mage 32 → 27 s (one run each). Fights give about 12–20 melee XP per character XP, so expect
   ~25 points at level 9 and up to 78 at level 30 with both skills at 50.
+- **Talent wheel, balance pass** (2026-12-24, level 8 in rare gear, one raid fight from its door,
+  three seeds; seconds to win, Ashen Vow / Hollow Warden, "-" = no win):
+  | | no talents (2 seeds) | before | after |
+  |---|---|---|---|
+  | warrior | 138 / - | 66 / 132 | 68 / 129 |
+  | ranger | - / - | 59 / 105 (1 of 3) | 44 / 91 (1 of 3) |
+  | mage | 89 / - | 45 / 86 (1 of 3) | 42 / - |
+  | rogue | - / - | 59 / 108 (1 of 3) | 52 / 102 |
+  | summoner | 73 / - | 25 / 48 | 29 / 57 |
+  | druid | 66 / 126 | 47 / 86 | 44 / 79 |
+  The Warrior's old lead is gone since enemies got tougher: talents double its damage, about as
+  for the Mage, and it kills slowest but never died. So it was not nerfed. The Summoner's
+  damage went up 3.6x from talents: Empowered Spirits now costs 30% bolt damage and Full Pack no
+  longer adds a slot. Warding (mage) and Thick Smoke (rogue) got more survival.
 
 **The Hollow** (2026-12-24, level 5, uncommon weapon, no armor, talents spent, 5 potions; one
 or two full clears per class, `autoplay_dungeon.gd`): lieutenants (2900–3300 HP) fall in 17–48 s,
@@ -444,7 +463,7 @@ Chance of each rarity in a gear drop (common to legendary): early zones 56 / 28 
 legendary, 23% epic.
 
 ## Known issues / weak spots
-- All dungeons: the summoner kills bosses twice as fast as the others, the mage dies most. Balance
+- All dungeons: the summoner still kills bosses fastest (about 1.5x the mage and druid), the mage dies most. Balance
   comes from bots at one level per dungeon. A drop left on the floor is lost if you die or leave.
 - The raid is hard for the mage and the rogue (3 and 6 bot deaths in the last runs). Knobs:
   `SPELL_POWER`, `BOSS_POWER`, `TOUGHNESS` in `enemy_roles.gd`.
@@ -453,7 +472,8 @@ legendary, 23% epic.
   (`-- burrows`) to build just one.
 - The raid's ash floor and dark monsters are a little dim.
 - Legendary gear and its sets are a first draft: the raid has not been retuned for them.
-- The Warrior gains far more from the wheel than the Mage; numbers are first drafts.
+- The mage lost all three Warden fights from its door (level 8, no loot from the run); the ranger
+  won one of three. The bot can't aim or dodge well, so check with people first.
 - The bot can't judge builds: it buys the class talents, then its own wedge.
 - Tall trees hide whoever stands right behind them (the crowns are bigger than before). If
   that hurts fights, fade a crown when the player is under it.
@@ -470,7 +490,7 @@ legendary, 23% epic.
 ## Ideas not done yet
 - Audio pass; art follow-ups (attack frames; see `ART_PIPELINE.md`). Lighting ideas:
   glowing projectiles that light the floor; the Warden's glow could flare on its roars.
-- Talent wheel: the other four wedges, then a balance pass; saved builds.
+- Talent wheel: saved builds.
 - Class skills follow-ups: skill-specific sounds and hit effects
   (bursts reuse the plain projectile look), the bot never uses Blink to escape well (it only blinks when
   already facing away).

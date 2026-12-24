@@ -8,7 +8,12 @@ extends Resource
 ## extra_charged_shots, mana_regen, echo_efficiency, dash_guard, attack_speed,
 ## extra_minions, minion_duration, minion_shots, minion_power, bloom_heal,
 ## skill_cooldown, skill_3_cooldown, skill_1_sealed, cut_radius,
-## charged_power, charge_time, damage_taken, high_mana_power.
+## charged_power, charge_time, damage_taken, high_mana_power, still_power,
+## moving_power, low_hp_defense, rest_regen, thorns, heal_power, potion_heal,
+## overheal, echo_haste, mana_on_kill, kill_haste, step_guard, free_moving,
+## gold_find, minion_haste, minion_reach, company_guard, loyal_shade,
+## spirit_leech; about hits (HitBonuses): damage_dealt, crit_hits, other_hits,
+## far_foes, close_foes, unhurt_foes, boss_foes, bullet_reach, extra_pierce.
 ## `skill_*` and `extra_pattern` change active skills (see SkillTuner).
 
 enum Kind { SMALL, MAJOR, CLASS, CAPSTONE, START }

@@ -10,4 +10,6 @@ display_name = "Clean Through"
 description = "Bullets pierce one more foe."
 kind = 1
 glyph = &"bolt"
-finished = false
+specials = Dictionary[StringName, float]({
+&"extra_pierce": 1.0
+})

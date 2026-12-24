@@ -42,7 +42,7 @@ Follow-ups noticed during M2 (not blocking):
 - Item tooltips compare with the equipped item; sort/stack buttons in the bag
 - Balance pass: XP curve and drop rates are first guesses
 - M3 note: the Mage is fragile against packed rooms; Echo + Warding talent help, re-check in playtests
-- Next talent work: major talents and capstones for the Wild, Spirit, Hunt and Shadow wedges, then a balance pass (the Warrior gains most from the wheel)
+- Next talent work: saved builds; the Mage still loses to the Warden more often than not
 - Bot: ranged classes can't aim (they face their movement), so they lose locked rooms and the boss; teach `tools/autoplay.gd` to aim via fake mouse input
 - Fewer potion drops since the polish pass: the Warrior bot now sometimes dies in the Burrows; watch potion economy in playtests
 - Bot fixed: it "held" attack with `Input.action_press`, which sends no input event, so it never used charged attacks before the six-class update
@@ -147,7 +147,9 @@ Follow-ups noticed during M2 (not blocking):
   by type, and an interrupt for each class on F, each in its own way (stun, hound, spirit,
   treant)
 - [x] Enemy life counted in hits: nobody of your level falls in two
-- [ ] Talent wheel, second part: Wild, Spirit, Hunt and Shadow major talents and capstones
+- [x] Talent wheel, second part: the Wild, Spirit, Hunt and Shadow major talents and capstones
+  (36 talents: thorns, a healing shield, a spirit for any class, far and close damage, crits
+  or nothing…), so every spot can be taken; balance pass against the tougher enemies
 - [x] New UI (wooden bar and book):
   - [x] HUD: plank with skills between the life and mana lanterns, round minimap, quest list,
     boss plaque, pixel fonts

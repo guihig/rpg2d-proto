@@ -7,7 +7,9 @@
 script = ExtResource("2_kjc87")
 id = &"spirit_guardian_shade"
 display_name = "Guardian Shade"
-description = "While a spirit is out, take 8% less damage."
+description = "Take 8% less damage while a spirit, hound or treant is with you."
 kind = 1
 glyph = &"shield"
-finished = false
+specials = Dictionary[StringName, float]({
+&"company_guard": 0.08
+})

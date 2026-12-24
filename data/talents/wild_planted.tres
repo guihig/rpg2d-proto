@@ -3,6 +3,11 @@
 [ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="1_8phad"]
 [ext_resource type="Script" path="res://src/progression/talents/talent_data.gd" id="2_fvxhg"]
 
+[sub_resource type="Resource" id="Resource_mxaqa"]
+script = ExtResource("1_8phad")
+stat = &"move_speed"
+percent = -0.15
+
 [resource]
 script = ExtResource("2_fvxhg")
 id = &"wild_planted"
@@ -10,4 +15,7 @@ display_name = "Planted"
 description = "+35% power while standing still, but -15% move speed."
 kind = 3
 glyph = &"leaf"
-finished = false
+modifiers = Array[ExtResource("1_8phad")]([SubResource("Resource_mxaqa")])
+specials = Dictionary[StringName, float]({
+&"still_power": 0.35
+})

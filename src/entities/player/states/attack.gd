@@ -48,6 +48,8 @@ func enter(_previous: StringName, data: Dictionary) -> void:
 	_queued = false
 	_cut_arc = -1.0
 	_move_factor = HEAVY_MOVE_FACTOR if charged else MOVE_FACTOR
+	if player.character.talents.value(&"free_moving") > 0.0:
+		_move_factor = 1.0
 	player.weapon_sprite.visible = player.weapon_sprite.texture != null
 	var action: StringName = player.character.class_data.charged_action
 	if charged and not player.abilities.pay_charged_cost():
@@ -92,7 +94,8 @@ func _enter_ranged(charged: bool) -> void:
 	var pattern: BulletPattern = player.boosted_pattern(
 		class_data.charged_pattern if charged else class_data.basic_pattern, charged
 	)
-	_duration = CHARGED_SHOT_TIME if charged else SHOT_TIME
+	var speed: float = 1.0 + player.character.talents.value(&"attack_speed")
+	_duration = CHARGED_SHOT_TIME if charged else SHOT_TIME / speed
 	player.weapon_pivot.rotation = player.facing.angle()
 	if pattern != null:
 		player.emitter.fire(pattern, player.facing)
@@ -112,7 +115,9 @@ func _enter_shadowstep() -> void:
 	_hitbox.activate()
 	player.weapon_pivot.rotation = player.facing.angle()
 	player.movement.set_velocity(player.facing * SHADOWSTEP_SPEED)
-	player.guard(SHADOWSTEP_TIME + player.character.talents.value(&"dash_guard"), SHADOW_COLOR)
+	var talents: TalentBook = player.character.talents
+	var after: float = talents.value(&"dash_guard") + talents.value(&"step_guard")
+	player.guard(SHADOWSTEP_TIME + after, SHADOW_COLOR)
 	Fx.shake(0.12)
 
 

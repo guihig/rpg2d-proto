@@ -7,7 +7,7 @@ extends Node2D
 const GROUP: StringName = &"projectile_pool"
 const PROJECTILE_SCENE: PackedScene = preload("res://src/combat/projectiles/projectile.tscn")
 
-@export var size: int = 200
+@export var size: int = 320
 
 var _free: Array[Projectile] = []
 

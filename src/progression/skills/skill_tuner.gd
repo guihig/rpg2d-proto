@@ -57,4 +57,6 @@ static func _change(skill: SkillData, field: StringName, change: Vector2) -> voi
 		return
 	var before: Variant = target.get(property)
 	var after: float = (float(before) + change.x) * (1.0 + change.y)
+	if property == "spread_degrees" and before >= 360.0:
+		return  # a ring stays an even ring
 	target.set(property, roundi(after) if before is int else after)

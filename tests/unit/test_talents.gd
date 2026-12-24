@@ -77,6 +77,27 @@ func test_talents_change_real_stats_and_skill_fields() -> void:
 			assert_has(ids, talent.skill_id, talent.id)
 
 
+func test_nothing_is_left_unmade_and_every_special_is_read() -> void:
+	var code: String = _source_of("res://src")
+	for talent: TalentData in wheel.talents:
+		assert_true(talent.finished, talent.id)
+		for special: StringName in talent.specials:
+			if not code.contains('value(&"%s")' % special):
+				assert_true(
+					code.contains('values.get(&"%s"' % special), "%s: %s" % [talent.id, special]
+				)
+
+
+func _source_of(folder: String) -> String:
+	var text: String = ""
+	for file: String in DirAccess.get_files_at(folder):
+		if file.ends_with(".gd"):
+			text += FileAccess.get_file_as_string(folder.path_join(file))
+	for inner: String in DirAccess.get_directories_at(folder):
+		text += _source_of(folder.path_join(inner))
+	return text
+
+
 # --- Points and paths ---------------------------------------------------
 
 
@@ -105,11 +126,14 @@ func test_learning_takes_the_whole_path() -> void:
 	assert_false(book.learn(_spot(&"might_iron_vow")))
 
 
-func test_class_level_and_unfinished_locks() -> void:
+func test_class_level_and_price_locks() -> void:
 	var book: TalentBook = _leveled(WARRIOR, 2).talents
 	assert_eq(book.block_reason(_spot(&"mage_kindling")), "Not your class")
 	assert_eq(book.block_reason(_spot(&"warrior_stonebreaker")), "Needs level 3")
-	assert_eq(book.block_reason(_spot(&"shadow_cruel_edge")), "Not made yet")
+	assert_eq(
+		book.block_reason(_spot(&"shadow_paper_thin")),
+		"Needs %d points" % (book.path_to(_spot(&"shadow_paper_thin")).size())
+	)
 	assert_true(book.learn(_spot(&"warrior_momentum")))
 	book.level = 30
 	assert_true(book.learn(_spot(&"arcane_single_focus")), "across the wheel")
@@ -166,6 +190,34 @@ func test_skill_kind_talents_reach_every_class() -> void:
 		for skill: SkillData in class_data.skills:
 			var expected: float = 0.5 if skill.kind == SkillData.Kind.BURST else 0.0
 			assert_eq(book.tuned_skill(skill).after_power, expected, skill.id)
+
+
+func test_rings_stay_even_with_more_bullets() -> void:
+	var druid: ClassData = GameState.get_class_data(&"druid")
+	var book: TalentBook = _leveled(druid, 30).talents
+	assert_true(book.learn(_spot(&"wild_full_bloom")))
+	var ring: SkillData = book.tuned_skill(druid.skills[0])
+	assert_eq(ring.pattern.count, druid.skills[0].pattern.count + 2)
+	assert_eq(ring.pattern.spread_degrees, 360.0)
+
+
+func test_hit_bonuses() -> void:
+	var blows: HitBonuses = HitBonuses.new()
+	assert_eq(blows.factor(false, 0.0, true, true), 1.0)
+	blows.far_foes = 0.35
+	blows.close_foes = -0.35
+	blows.unhurt_foes = 0.3
+	blows.bosses = 0.2
+	assert_almost_eq(blows.factor(false, 80.0, false, false), 1.35, 0.001)
+	assert_almost_eq(blows.factor(false, 79.0, false, false), 0.65, 0.001)
+	assert_almost_eq(blows.factor(false, 100.0, true, true), 1.85, 0.001)
+	blows = HitBonuses.new()
+	blows.crits = 0.6
+	blows.other_hits = -0.25
+	assert_almost_eq(blows.factor(true, 0.0, false, false), 1.6, 0.001)
+	assert_almost_eq(blows.factor(false, 0.0, false, false), 0.75, 0.001)
+	blows.damage = -5.0
+	assert_eq(blows.factor(false, 0.0, false, false), HitBonuses.MIN_FACTOR)
 
 
 func test_cooldown_and_uptime_limits() -> void:

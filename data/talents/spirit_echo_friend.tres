@@ -9,4 +9,6 @@ id = &"spirit_echo_friend"
 display_name = "Echo Friend"
 description = "Your Echo recharges 25% faster."
 kind = 1
-finished = false
+specials = Dictionary[StringName, float]({
+&"echo_haste": 0.25
+})

@@ -10,4 +10,7 @@ display_name = "All or Nothing"
 description = "Crits deal 60% more damage, but other hits deal 25% less."
 kind = 3
 glyph = &"sword"
-finished = false
+specials = Dictionary[StringName, float]({
+&"crit_hits": 0.6,
+&"other_hits": -0.25
+})

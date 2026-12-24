@@ -10,4 +10,6 @@ display_name = "Slow Breath"
 description = "Regain 1% of max HP per second when unhurt for 4 s."
 kind = 1
 glyph = &"leaf"
-finished = false
+specials = Dictionary[StringName, float]({
+&"rest_regen": 0.01
+})

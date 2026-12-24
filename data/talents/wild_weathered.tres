@@ -10,4 +10,6 @@ display_name = "Weathered"
 description = "+6 defense while below half HP."
 kind = 1
 glyph = &"shield"
-finished = false
+specials = Dictionary[StringName, float]({
+&"low_hp_defense": 6.0
+})
