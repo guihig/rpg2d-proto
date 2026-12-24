@@ -154,6 +154,26 @@ const BAKED: Array[Array] = [
 		[&"kettle_helm", &"hunters_vest", &"patched_breeches", &"trail_boots"]
 	],
 	["scribe", [1, 2, 3, 4, 0], [&"adept_robe", &"dark_trousers", &"sandals"]],
+	# Midwater
+	[
+		"dockmaster",
+		[2, 1, 4, 1, 3],
+		[&"feathered_cap", &"grey_cloak", &"hunters_vest", &"dark_trousers", &"trail_boots"]
+	],
+	[
+		"chandler",
+		[3, 4, 1, 2, 0],
+		[&"violet_scarf", &"merchant_apron", &"travel_trousers", &"leather_boots"]
+	],
+	["shipwright", [1, 5, 5, 0, 3], [&"kettle_helm", &"smith_apron", &"dark_trousers"]],
+	["saltwife", [0, 3, 2, 3, 1], [&"elder_shawl", &"adept_robe", &"soft_shoes"]],
+	[
+		"lightkeeper",
+		[1, 2, 4, 1, 3],
+		[&"fur_collar", &"green_cloak", &"travel_trousers", &"trail_boots"]
+	],
+	["innkeeper", [2, 3, 3, 0, 3], [&"merchant_apron", &"patched_breeches", &"soft_shoes"]],
+	["sailor", [3, 0, 0, 0, 2], [&"shadow_hood", &"patched_breeches", &"sandals"]],
 ]
 
 ## Icons of plain trousers and boots (on the body they are just recolored legs):

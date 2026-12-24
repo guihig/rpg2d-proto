@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_3bqt6"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_6luug"]
+[ext_resource type="Resource" path="res://data/items/greater_potion.tres" id="3_6y6v3"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="4_ok6rf"]
+
+[sub_resource type="Resource" id="Resource_2pbac"]
+script = ExtResource("1_3bqt6")
+kind = 2
+target = &"midwater_light"
+label = "Climb to the lighthouse"
+
+[resource]
+script = ExtResource("4_ok6rf")
+id = &"midwater_1_light"
+title = "The Light in the Middle"
+giver = "Dockmaster Corvane"
+objectives = Array[ExtResource("1_3bqt6")]([SubResource("Resource_2pbac")])
+offer_lines = PackedStringArray("First time in Midwater? Then you owe the light a visit. Custom, that is.", "North road, then follow the shore east. The keeper likes company. She won\'t say so.")
+reminder_lines = PackedStringArray("North out of the city, then east. You can\'t miss it.")
+complete_lines = PackedStringArray("Seen it? Good. Now you\'ll always know which way is home. Sort of.")
+reward_gold = 30
+reward_xp = 60
+reward_items = Array[ExtResource("2_6luug")]([ExtResource("3_6y6v3")])

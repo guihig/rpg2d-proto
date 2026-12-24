@@ -251,10 +251,7 @@ const FERRIES: Array[Dictionary] = [
 	{
 		"name": "Ferry",
 		"cell": Vector2i(-15, 10),
-		"land": &"hearthlands",
-		"spawn": "FromAmberlands",
-		"outside": "FromHearthlands",
-		"title": "The Hearthlands",
+		"title": "The Sun Sail",
 	},
 ]
 const HOUSES: Array[Array] = [
@@ -605,7 +602,7 @@ const SPAWNS: Dictionary[String, Vector2] = {
 	"FromTombs": Vector2(101, -59),
 	"Default": Vector2(17, 13),
 	"Revive": Vector2(19, 15),
-	"FromHearthlands": Vector2(-13, 11),
+	"Harbor": Vector2(-13, 11),
 }
 const PLAYER_START: Vector2 = Vector2(280, 216)
 const NPCS: Array[Dictionary] = [

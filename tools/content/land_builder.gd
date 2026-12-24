@@ -120,6 +120,10 @@ func _plan() -> void:
 	var town_zone: Rect2i = _town.RECT.grow(1)
 	_plan_sea()
 	_plan_rock(town_zone)
+	# A harbor town may stand right on the shore: its own cells stay dry.
+	for cell: Vector2i in sea.keys():
+		if _town.RECT.has_point(cell):
+			sea.erase(cell)
 	water.merge(sea)
 	for pond: Array in _layout.PONDS:
 		_fill_ellipse(water, pond[0], pond[1], 0.18)

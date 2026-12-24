@@ -18,6 +18,7 @@ const GROUND: Dictionary[StringName, Color] = {
 	&"palmshade": Color("7f9a4c"),
 	&"gildsand": Color("dcb062"),
 	&"redstep_mesa": Color("b06a48"),
+	&"midwater_isle": Color("6a9c4c"),
 }
 ## Pools per atlas row (bog, lava); other water is WATER, the sea darkens
 ## away from the shore.
@@ -27,6 +28,10 @@ const DEEP: Color = Color("1f3f80")
 const SHORE: Color = Color("d8b67c")
 ## Cells from the shore to the deepest blue.
 const SHELF: int = 5
+## The sea chart: map cells per pixel, its paper and ink.
+const CHART_CELL: int = 4
+const CHART_PAPER: Color = Color("e8c98c")
+const CHART_INK: Color = Color("4a3228")
 const PIER: Color = Color("6b4a35")
 
 var _town: Rect2i
@@ -49,7 +54,8 @@ func save(b: Object, path: String) -> Error:
 		for x: int in range(world.position.x, world.end.x):
 			var cell: Vector2i = Vector2i(x, y)
 			image.set_pixelv(cell - world.position, _color(b, cell))
-	return image.save_png(path)
+	var err: Error = image.save_png(path)
+	return _save_chart(b, image) if err == OK else err
 
 
 func _color(b: Object, cell: Vector2i) -> Color:
@@ -122,3 +128,37 @@ func _sea_color(b: Object, cell: Vector2i) -> Color:
 			if world.has_point(at) and not sea.has(at):
 				return WATER.lerp(DEEP, float(reach - 1) / SHELF)
 	return DEEP
+
+
+## The land as the sea chart shows it (SeaChartScreen): CHART_CELL cells per pixel, clear
+## where most of them are sea, in fewer and warmer colors, with an inked shore.
+func _save_chart(b: Object, map: Image) -> Error:
+	var sea: Dictionary = b.get(&"sea")
+	var origin: Vector2i = (b.get(&"world") as Rect2i).position
+	var size: Vector2i = map.get_size() / CHART_CELL + Vector2i(2, 2)
+	var chart: Image = Image.create_empty(size.x, size.y, false, Image.FORMAT_RGBA8)
+	for y: int in range(1, size.y - 1):
+		for x: int in range(1, size.x - 1):
+			var mix: Color = Color(0, 0, 0, 0)
+			var dry: int = 0
+			for i: int in CHART_CELL * CHART_CELL:
+				var part: Vector2i = Vector2i(i % CHART_CELL, i / CHART_CELL)
+				var at: Vector2i = Vector2i(x - 1, y - 1) * CHART_CELL + part
+				if not sea.has(origin + at):
+					dry += 1
+					mix += map.get_pixelv(at)
+			if dry * 2 >= CHART_CELL * CHART_CELL:
+				var tone: Color = (mix / dry).lerp(CHART_PAPER, 0.35)
+				chart.set_pixel(x, y, Color(tone, 1.0))
+	var dry_land: Image = chart.duplicate()
+	for y: int in range(1, size.y - 1):
+		for x: int in range(1, size.x - 1):
+			if dry_land.get_pixel(x, y).a <= 0.0:
+				continue
+			for d: Vector2i in [Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN]:
+				var shore: Vector2i = Vector2i(x, y) + d
+				if dry_land.get_pixelv(shore).a <= 0.0:
+					chart.set_pixelv(shore, CHART_INK)
+	var path: String = Lands.CHART_PICTURE % b.get(&"land")
+	DirAccess.make_dir_recursive_absolute(path.get_base_dir())
+	return chart.save_png(path)

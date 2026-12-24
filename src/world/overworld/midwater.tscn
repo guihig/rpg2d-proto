@@ -1,0 +1,310 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/world/overworld/overworld.gd" id="overworld"]
+[ext_resource type="Script" path="res://src/world/overworld/zone_data.gd" id="zone_script"]
+[ext_resource type="Script" path="res://src/world/overworld/camp.gd" id="camp"]
+[ext_resource type="Script" path="res://src/world/overworld/waystone.gd" id="waystone"]
+[ext_resource type="Script" path="res://src/world/overworld/landmark.gd" id="landmark"]
+[ext_resource type="Script" path="res://src/world/overworld/gather_node.gd" id="gather"]
+[ext_resource type="Script" path="res://src/world/overworld/rest_spot.gd" id="rest"]
+[ext_resource type="Script" path="res://src/world/lighting/flicker_light.gd" id="light"]
+[ext_resource type="PackedScene" path="res://src/world/overworld/midwater_map.tscn" id="map"]
+[ext_resource type="PackedScene" path="res://src/entities/player/player.tscn" id="player"]
+[ext_resource type="PackedScene" path="res://src/entities/npcs/npc.tscn" id="npc"]
+[ext_resource type="PackedScene" path="res://src/world/travel_gate.tscn" id="gate"]
+[ext_resource type="Script" path="res://src/world/overworld/ferry.gd" id="ferry"]
+[ext_resource type="Script" path="res://src/ui/world_map/sea_chart_screen.gd" id="sea_chart"]
+[ext_resource type="Script" path="res://src/combat/projectiles/projectile_pool.gd" id="pool"]
+[ext_resource type="PackedScene" path="res://src/ui/hud/hud.tscn" id="hud"]
+[ext_resource type="PackedScene" path="res://src/ui/inventory/inventory_screen.tscn" id="inventory"]
+[ext_resource type="Script" path="res://src/ui/shop/shop_screen.gd" id="shop"]
+[ext_resource type="Script" path="res://src/ui/stash/stash_screen.gd" id="stash"]
+[ext_resource type="Script" path="res://src/ui/crafting/craft_screen.gd" id="craft"]
+[ext_resource type="Script" path="res://src/ui/world_map/world_map_screen.gd" id="world_map"]
+[ext_resource type="Resource" path="res://data/shops/midwater_chandlery.tres" id="shop_data"]
+[ext_resource type="Resource" path="res://data/crafting/midwater_forge.tres" id="forge_data"]
+[ext_resource type="Resource" path="res://data/crafting/midwater_cauldron.tres" id="cauldron_data"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="sheet"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/scenery.png" id="scenery"]
+[ext_resource type="Resource" path="res://data/zones/midwater.tres" id="zone_midwater"]
+[ext_resource type="Resource" path="res://data/zones/midwater_isle.tres" id="zone_midwater_isle"]
+
+[sub_resource type="AtlasTexture" id="tex_Forge"]
+atlas = ExtResource("sheet")
+region = Rect2(32, 96, 16, 16)
+
+[sub_resource type="AtlasTexture" id="tex_Cauldron"]
+atlas = ExtResource("sheet")
+region = Rect2(160, 480, 16, 16)
+
+[sub_resource type="AtlasTexture" id="tex_StashChest"]
+atlas = ExtResource("sheet")
+region = Rect2(80, 112, 16, 16)
+
+[node name="Overworld" type="Node2D"]
+script = ExtResource("overworld")
+land = &"midwater"
+merchant_shop = ExtResource("shop_data")
+forge_recipes = ExtResource("forge_data")
+cauldron_recipes = ExtResource("cauldron_data")
+zones = Array[ExtResource("zone_script")]([ExtResource("zone_midwater"), ExtResource("zone_midwater_isle")])
+
+[node name="World" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="Map" parent="World" instance=ExtResource("map")]
+
+[node name="Player" parent="World" instance=ExtResource("player")]
+position = Vector2(344.0, 296.0)
+
+[node name="Merchant" parent="World" instance=ExtResource("npc")]
+position = Vector2(296.0, 184.0)
+display_name = "Odalys"
+sheet_row = 38
+prompt = "Trade"
+
+[node name="Smith" parent="World" instance=ExtResource("npc")]
+position = Vector2(552.0, 168.0)
+display_name = "Shipwright Bram"
+sheet_row = 39
+lines = PackedStringArray("Nails, hinges, swords. It's all the same fire.", "I trained in Haven and in Port Amber. Ask me for either kind of steel.")
+
+[node name="Forge" parent="World" instance=ExtResource("npc")]
+position = Vector2(568.0, 168.0)
+display_name = "Forge"
+texture = SubResource("tex_Forge")
+prompt = "Craft"
+bob = false
+
+[node name="Alchemist" parent="World" instance=ExtResource("npc")]
+position = Vector2(104.0, 168.0)
+display_name = "Saltwife Nerys"
+sheet_row = 40
+lines = PackedStringArray("Every ship brings me a leaf I've never seen. Half of them bite.", "Meadow herbs or desert herbs, the pot takes both.")
+
+[node name="Cauldron" parent="World" instance=ExtResource("npc")]
+position = Vector2(88.0, 168.0)
+display_name = "Cauldron"
+texture = SubResource("tex_Cauldron")
+prompt = "Brew"
+bob = false
+
+[node name="StashChest" parent="World" instance=ExtResource("npc")]
+position = Vector2(264.0, 264.0)
+display_name = "Stash"
+texture = SubResource("tex_StashChest")
+prompt = "Open"
+bob = false
+
+[node name="Dockmaster" parent="World" instance=ExtResource("npc")]
+position = Vector2(312.0, 376.0)
+display_name = "Dockmaster Corvane"
+sheet_row = 37
+lines = PackedStringArray("Every ship in the world ties up here sooner or later. Pick one and step aboard.", "New shores get charted all the time. Keep an eye on the captains' maps.")
+
+[node name="Innkeeper" parent="World" instance=ExtResource("npc")]
+position = Vector2(232.0, 152.0)
+display_name = "Marrok of the Whale's Rest"
+sheet_row = 42
+lines = PackedStringArray("Soup's on. It's always on. I think it's the same soup.", "Sailors say the sea has no middle. Then what's this, I ask them.")
+
+[node name="Sailor" parent="World" instance=ExtResource("npc")]
+position = Vector2(520.0, 376.0)
+display_name = "Tamlin the Deckhand"
+sheet_row = 43
+lines = PackedStringArray("West for meadows, east for sand. That's all the charting anyone needs.", "If the captain frowns at you, take the hint and get a better hat first.")
+
+[node name="Lightkeeper" parent="World" instance=ExtResource("npc")]
+position = Vector2(824.0, -456.0)
+display_name = "Keeper Ysolde"
+sheet_row = 41
+lines = PackedStringArray("Forty years, and it has never once gone out. I'd like to keep it dull.", "On a clear night you can see it from both shores.")
+
+[node name="WaystoneMidwater" type="Node2D" parent="World"]
+position = Vector2(392.0, 312.0)
+script = ExtResource("waystone")
+id = &"midwater"
+title = "Midwater Waystone"
+known_from_start = true
+
+[node name="WaystoneLighthouse" type="Node2D" parent="World"]
+position = Vector2(792.0, -424.0)
+script = ExtResource("waystone")
+id = &"lighthouse"
+title = "Lighthouse Waystone"
+
+[node name="MidwaterSquare" type="Node2D" parent="World"]
+position = Vector2(344.0, 264.0)
+script = ExtResource("landmark")
+id = &"midwater_square"
+title = "Fountain Square"
+
+[node name="MidwaterLight" type="Node2D" parent="World"]
+position = Vector2(872.0, -440.0)
+script = ExtResource("landmark")
+id = &"midwater_light"
+title = "The Midwater Light"
+
+[node name="DriftCove" type="Node2D" parent="World"]
+position = Vector2(-232.0, 104.0)
+script = ExtResource("landmark")
+id = &"drift_cove"
+title = "Drift Cove"
+
+[node name="Light1" type="PointLight2D" parent="World"]
+position = Vector2(232.0, 200.0)
+script = ExtResource("light")
+radius = 72
+tint = Color(1.0, 0.74000000953674, 0.41999998688698, 1)
+
+[node name="Light2" type="PointLight2D" parent="World"]
+position = Vector2(472.0, 200.0)
+script = ExtResource("light")
+radius = 72
+tint = Color(1.0, 0.74000000953674, 0.41999998688698, 1)
+
+[node name="Light3" type="PointLight2D" parent="World"]
+position = Vector2(152.0, 136.0)
+script = ExtResource("light")
+radius = 64
+tint = Color(1.0, 0.74000000953674, 0.41999998688698, 1)
+
+[node name="Light4" type="PointLight2D" parent="World"]
+position = Vector2(504.0, 136.0)
+script = ExtResource("light")
+radius = 64
+tint = Color(1.0, 0.74000000953674, 0.41999998688698, 1)
+
+[node name="Light5" type="PointLight2D" parent="World"]
+position = Vector2(120.0, 328.0)
+script = ExtResource("light")
+radius = 72
+tint = Color(1.0, 0.74000000953674, 0.41999998688698, 1)
+
+[node name="Light6" type="PointLight2D" parent="World"]
+position = Vector2(280.0, 328.0)
+script = ExtResource("light")
+radius = 72
+tint = Color(1.0, 0.74000000953674, 0.41999998688698, 1)
+
+[node name="Light7" type="PointLight2D" parent="World"]
+position = Vector2(424.0, 328.0)
+script = ExtResource("light")
+radius = 72
+tint = Color(1.0, 0.74000000953674, 0.41999998688698, 1)
+
+[node name="Light8" type="PointLight2D" parent="World"]
+position = Vector2(584.0, 328.0)
+script = ExtResource("light")
+radius = 72
+tint = Color(1.0, 0.74000000953674, 0.41999998688698, 1)
+
+[node name="Light9" type="PointLight2D" parent="World"]
+position = Vector2(200.0, 120.0)
+script = ExtResource("light")
+radius = 72
+tint = Color(1.0, 0.74000000953674, 0.41999998688698, 1)
+
+[node name="Light10" type="PointLight2D" parent="World"]
+position = Vector2(168.0, 632.0)
+script = ExtResource("light")
+radius = 64
+tint = Color(1.0, 0.74000000953674, 0.41999998688698, 1)
+
+[node name="Light11" type="PointLight2D" parent="World"]
+position = Vector2(360.0, 664.0)
+script = ExtResource("light")
+radius = 64
+tint = Color(1.0, 0.74000000953674, 0.41999998688698, 1)
+
+[node name="Light12" type="PointLight2D" parent="World"]
+position = Vector2(552.0, 632.0)
+script = ExtResource("light")
+radius = 64
+tint = Color(1.0, 0.74000000953674, 0.41999998688698, 1)
+
+[node name="Light13" type="PointLight2D" parent="World"]
+position = Vector2(872.0, -616.0)
+script = ExtResource("light")
+radius = 130
+tint = Color(1.0, 0.9200000166893, 0.66000002622604, 1)
+
+[node name="Light14" type="PointLight2D" parent="World"]
+position = Vector2(-200.0, 152.0)
+script = ExtResource("light")
+radius = 80
+tint = Color(1.0, 0.69999998807907, 0.40000000596046, 1)
+
+[node name="Rest1" type="Node2D" parent="World"]
+position = Vector2(-200.0, 152.0)
+script = ExtResource("rest")
+
+[node name="WestShip" parent="World" instance=ExtResource("gate")]
+position = Vector2(152.0, 600.0)
+script = ExtResource("ferry")
+prompt = "Sail"
+title = "The Green Wake"
+behind = false
+
+[node name="MiddleShip" parent="World" instance=ExtResource("gate")]
+position = Vector2(344.0, 632.0)
+script = ExtResource("ferry")
+prompt = "Sail"
+title = "The Sleeping Moon"
+behind = false
+
+[node name="EastShip" parent="World" instance=ExtResource("gate")]
+position = Vector2(536.0, 600.0)
+script = ExtResource("ferry")
+prompt = "Sail"
+title = "The Sun Sail"
+behind = false
+
+[node name="FarShip" parent="World" instance=ExtResource("gate")]
+position = Vector2(568.0, 616.0)
+script = ExtResource("ferry")
+prompt = "Sail"
+title = "The Long Night"
+behind = false
+
+[node name="Spawns" type="Node2D" parent="."]
+
+[node name="Default" type="Marker2D" parent="Spawns"]
+position = Vector2(344.0, 296.0)
+
+[node name="Revive" type="Marker2D" parent="Spawns"]
+position = Vector2(376.0, 328.0)
+
+[node name="Harbor" type="Marker2D" parent="Spawns"]
+position = Vector2(360.0, 616.0)
+
+[node name="WaystoneMidwater" type="Marker2D" parent="Spawns"]
+position = Vector2(392.0, 328.0)
+
+[node name="WaystoneLighthouse" type="Marker2D" parent="Spawns"]
+position = Vector2(792.0, -408.0)
+
+[node name="Projectiles" type="Node2D" parent="."]
+script = ExtResource("pool")
+
+[node name="HUD" parent="." instance=ExtResource("hud")]
+
+[node name="InventoryScreen" parent="." instance=ExtResource("inventory")]
+
+[node name="ShopScreen" type="CanvasLayer" parent="."]
+script = ExtResource("shop")
+
+[node name="StashScreen" type="CanvasLayer" parent="."]
+script = ExtResource("stash")
+
+[node name="CraftScreen" type="CanvasLayer" parent="."]
+script = ExtResource("craft")
+
+[node name="SeaChartScreen" type="CanvasLayer" parent="."]
+script = ExtResource("sea_chart")
+
+[node name="WorldMapScreen" type="CanvasLayer" parent="."]
+script = ExtResource("world_map")
+land = &"midwater"
+map_origin = Vector2i(-46, -56)
+

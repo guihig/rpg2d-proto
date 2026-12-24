@@ -371,6 +371,15 @@ weak spots, and ideas not yet done. Update it when you finish a feature (alongsi
       taken the whole backpack.
     - Improving is small on purpose (4% a step, three steps): it keeps a liked piece useful for a
       level or two and never beats the next rarity. Plain pieces without numbers can't be improved.
+45. **Level 50 and Midwater** (2026-12-24), user: "the player has to have multiple choices of leveling
+    zones of same levels [...] and a harbor to connect these islands or continents", then "yes, go
+    ahead with this" to the plan in `OPEN_WORLD.md` ("Lands").
+    - The XP curve did not change, only its end: level 30 takes 38,000 XP in all, 50 takes 147,000.
+      Today's enemies stop at 15, so nobody gets near 50 before the later lands exist.
+    - `EnemyRoles.hero_hit` guesses 6% more damage a level past 15. Measure it with each land's gear.
+    - All ships meet in one city, plus a few direct ones between neighbors, so a dozen lands need
+      no web of routes and the next land only adds itself to `Lands.ALL`.
+    - The hero still starts in Haven; choosing a home comes with the Skerrows.
 
 ## Design decisions and why
 - **Crafting** (`tools/content/craft_content.gd`):
@@ -487,7 +496,7 @@ the numbers to compare classes and catch regressions, not as absolute difficulty
   ~454 XP/min. The bot's wheel hero also starts with combat skills at 15, the old one at 1;
   a Warrior with the skills but no talents got 25 kills. Warden at level 9: Warrior 33 → 29 s,
   Mage 32 → 27 s (one run each). Fights give about 12–20 melee XP per character XP, so expect
-  ~25 points at level 9 and up to 78 at level 30 with both skills at 50.
+  ~25 points at level 9 and up to 78 at level 30 with both skills at 50 (118 at level 50).
 - **Talent wheel, balance pass** (2026-12-24, level 8 in rare gear, one raid fight from its door,
   three seeds; seconds to win, Ashen Vow / Hollow Warden, "-" = no win):
   | | no talents (2 seeds) | before | after |
@@ -592,7 +601,8 @@ on is what the bots' heroes hit for in tier 2 gear.
   two or three levels, like the older dungeons.
   Druid and summoner ran only before the last balance pass. Coast and Palmshade share a tune, and
   so do Gildsand and the Mesa. None of it was heard by ear or played by a person.
-- The ferry takes heroes of any level.
+- Ships take heroes of any level; the captain only asks twice.
+- Midwater has no bot mode and no shop gear of its own; its music was not heard by ear.
 - All dungeons: the summoner still kills bosses fastest (about 1.5x the mage and druid), the mage dies most. Balance
   comes from bots at one level per dungeon. A drop left on the floor is lost if you die or leave.
 - For the warrior the bow is for foes they can't reach,

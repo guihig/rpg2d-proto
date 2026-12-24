@@ -2,24 +2,49 @@ class_name Lands
 extends RefCounted
 ## The lands of the world (docs/OPEN_WORLD.md, "Lands"): each is one seamless
 ## map with a scene and a map picture of its own, built by tools/build_world.gd
-## from its layout. Ships sail between their harbors; waystones only reach
-## inside one land. The hero's is Character.land.
+## from its layout. Ships sail between their harbors (Ferry, SeaChartScreen);
+## waystones only reach inside one land. The hero's is Character.land.
 
 const HOME: StringName = &"hearthlands"
-## id -> [name, scene, map picture].
-const ALL: Dictionary[StringName, Array] = {
+## The harbor city where all ships meet: every harbor has a ship to it, and it has
+## ships to every land.
+const HUB: StringName = &"midwater"
+## The spawn marker where a ship puts you ashore, in every land.
+const HARBOR: StringName = &"Harbor"
+const CHART_PICTURE: String = "res://assets/sprites/chart/%s.png"
+## id -> name, scene, map picture, `port` (where its ships land), `levels` (0, 0 = safe),
+## `chart` (its middle on the sea chart, in px) and `near`: lands it has a direct ship to.
+const ALL: Dictionary[StringName, Dictionary] = {
 	&"hearthlands":
-	[
-		"The Hearthlands",
-		"res://src/world/overworld/overworld.tscn",
-		"res://assets/sprites/world_map.png",
-	],
+	{
+		"name": "The Hearthlands",
+		"scene": "res://src/world/overworld/overworld.tscn",
+		"picture": "res://assets/sprites/world_map.png",
+		"port": "the old ferry, east of Haven",
+		"levels": Vector2i(1, 9),
+		"chart": Vector2(70, 92),
+		"near": [&"amberlands"],
+	},
 	&"amberlands":
-	[
-		"The Amberlands",
-		"res://src/world/overworld/amberlands.tscn",
-		"res://assets/sprites/world_map_amberlands.png",
-	],
+	{
+		"name": "The Amberlands",
+		"scene": "res://src/world/overworld/amberlands.tscn",
+		"picture": "res://assets/sprites/world_map_amberlands.png",
+		"port": "Port Amber",
+		"levels": Vector2i(9, 15),
+		"chart": Vector2(218, 132),
+		"near": [&"hearthlands"],
+	},
+	&"midwater":
+	{
+		"name": "Midwater",
+		"scene": "res://src/world/overworld/midwater.tscn",
+		"picture": "res://assets/sprites/world_map_midwater.png",
+		"port": "the harbor city",
+		"levels": Vector2i.ZERO,
+		"chart": Vector2(142, 74),
+		"near": [],
+	},
 }
 
 
@@ -29,12 +54,36 @@ static func known(id: StringName) -> StringName:
 
 
 static func title(id: StringName) -> String:
-	return ALL[known(id)][0]
+	return ALL[known(id)].name
 
 
 static func scene(id: StringName) -> String:
-	return ALL[known(id)][1]
+	return ALL[known(id)].scene
 
 
 static func picture(id: StringName) -> String:
-	return ALL[known(id)][2]
+	return ALL[known(id)].picture
+
+
+static func levels(id: StringName) -> Vector2i:
+	return ALL[known(id)].levels
+
+
+## Where the ships of land `from` sail: the hub first, then its neighbors; from the hub
+## to every land, lowest levels first.
+static func routes(from: StringName) -> Array[StringName]:
+	var out: Array[StringName] = []
+	if from != HUB:
+		out.append(HUB)
+		out.append_array(ALL[known(from)].near)
+		return out
+	for id: StringName in ALL:
+		if id != HUB:
+			out.append(id)
+	out.sort_custom(
+		func(a: StringName, b: StringName) -> bool:
+			var x: Vector2i = levels(a)
+			var y: Vector2i = levels(b)
+			return x.x < y.x or (x.x == y.x and x.y < y.y)
+	)
+	return out

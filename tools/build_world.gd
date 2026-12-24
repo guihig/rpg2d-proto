@@ -17,6 +17,7 @@ const LandBuilder = preload("res://tools/content/land_builder.gd")
 const LAYOUTS: Dictionary[StringName, GDScript] = {
 	&"hearthlands": preload("res://tools/content/world_layout.gd"),
 	&"amberlands": preload("res://tools/content/amber_layout.gd"),
+	&"midwater": preload("res://tools/content/midwater_layout.gd"),
 }
 
 

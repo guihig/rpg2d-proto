@@ -1,6 +1,6 @@
 extends GutTest
-## The second land (docs/OPEN_WORLD.md, "Lands"): the ships there and back, saves,
-## its regions, people, herbs and enemies.
+## The second land (docs/OPEN_WORLD.md, "Lands"): saves, its dungeons, its
+## regions, people, herbs and enemies.
 
 const LandChecks = preload("res://tests/integration/land_checks.gd")
 const AMBER: StringName = &"amberlands"
@@ -29,24 +29,8 @@ func _sail_to(land: StringName) -> void:
 	await wait_physics_frames(2)
 
 
-func test_a_ship_sails_between_the_lands_and_back() -> void:
-	for from: StringName in Lands.ALL:
-		await _sail_to(from)
-		var ships: int = 0
-		for node: Node in world.get_node(^"World").get_children():
-			var ship: TravelGate = node as TravelGate
-			if ship == null or ship.prompt != "Sail":
-				continue
-			ships += 1
-			var there: Node = (load(ship.target_scene) as PackedScene).instantiate()
-			assert_true(there is Overworld and (there as Overworld).land != from)
-			assert_not_null(there.get_node_or_null(NodePath("Spawns/" + ship.target_spawn)))
-			there.free()
-		assert_gt(ships, 0, "%s has a harbor" % from)
-
-
 func test_dungeon_doors_lead_in_and_back_out() -> void:
-	for from: StringName in Lands.ALL:
+	for from: StringName in [Lands.HOME, AMBER]:
 		await _sail_to(from)
 		var doors: int = 0
 		for node: Node in world.get_node(^"World").get_children():

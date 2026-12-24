@@ -14,6 +14,10 @@ const LANDS: Array[Array] = [
 		preload("res://tools/content/amber_layout.gd"),
 		preload("res://src/world/overworld/amberlands_map.tscn")
 	],
+	[
+		preload("res://tools/content/midwater_layout.gd"),
+		preload("res://src/world/overworld/midwater_map.tscn")
+	],
 ]
 const ROCK: Array[Vector2i] = [Vector2i(0, 0), Vector2i(0, 1)]
 const FACE_ROWS: int = 2
@@ -114,7 +118,8 @@ func test_trees_and_props_leave_cliffs_and_entrances_in_view(
 			for x: int in range(-1, 2):
 				doors[(gate.cell as Vector2i) + Vector2i(x, y)] = true
 	var standing: Array[Array] = _standing()
-	assert_gt(standing.size(), 500, "the world has scenery")
+	var area: int = (layout.WORLD as Rect2i).get_area()
+	assert_gt(standing.size(), area / 125, "the world has scenery")
 	var bad: Array[String] = []
 	for entry: Array in standing:
 		var cell: Vector2i = entry[0]

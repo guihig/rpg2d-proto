@@ -130,9 +130,9 @@ by `tools/build_test_room.gd`. After changing tiles, rebuild the maps that use t
   carry a small pale-blue light while open.
 
 ## Scenery sheet (outdoor trees, rocks, plants, caves, cliffs)
-`assets/tilesets/scenery.png` (512×656) is its own sheet, the tileset's source 1, so it can
+`assets/tilesets/scenery.png` (512×816) is its own sheet, the tileset's source 1, so it can
 change without touching the atlas. Drawn by `tools/content/art_scenery.gd` (trees) and
-`art_scenery_props.gd` (the rest), and `art_scenery_amber.gd` for the desert; slots, sizes and kinds are in `scenery_sheet.gd`; colors are
+`art_scenery_props.gd` (the rest), and `art_scenery_amber.gd` for the desert, `art_scenery_harbor.gd` for Midwater; slots, sizes and kinds are in `scenery_sheet.gd`; colors are
 named ramps (`leaf0`–`leaf5`…) in `assets/_source/scenery.gpl`, also used by the outdoor ground
 and water.
 - **Look:** pixel art with a cartoon shape. Crowns are piles of round lobes, shingled with leaf

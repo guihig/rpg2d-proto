@@ -29,11 +29,15 @@ const SPELL_DENSITY: float = 1.35
 const BOSS_EXTRA: int = 1
 
 ## An average basic attack of a hero of level 1 to 15 dressed for it (all classes, an
-## uncommon weapon from level 3, rare gear from 8, crits counted, no skills). From
+## uncommon weapon from level 3, rare gear from 8, crits counted, no skills); `hero_hit`
+## goes on from there. From
 ## level 10 on: gear of the Amberlands, uncommon at first, rare from 13.
 const HERO_HIT: Array[float] = [
 	7.0, 8.5, 12.0, 13.6, 15.4, 16.8, 18.5, 28.8, 30.3, 33.0, 36.0, 39.0, 43.0, 46.0, 49.0
 ]
+## Growth per level past the table: what the gear of later lands should add up to. A
+## plan, not a measurement: extend HERO_HIT with bot runs when a land gets its gear.
+const HERO_HIT_GROWTH: float = 1.06
 ## Enemy id -> how many such attacks it takes from a hero of its own level. Nobody
 ## falls in two or three: even the smallest should get to do something.
 const TOUGHNESS: Dictionary[StringName, int] = {
@@ -394,18 +398,24 @@ func apply() -> void:
 		_builder.call(&"_save", data, path)
 
 
-## Quick shots nobody had before.
+## A basic attack of a hero of `level`: HERO_HIT, and the plan past its end.
+static func hero_hit(level: int) -> float:
+	var known: int = mini(level, HERO_HIT.size())
+	return HERO_HIT[known - 1] * pow(HERO_HIT_GROWTH, level - known)
+
+
 ## Gives `data` the HP for `hits` attacks. The skill XP a whole kill gives stays
 ## what it was (it is counted per damage).
 func _toughen(data: EnemyData, hits: int) -> void:
 	var before: float = data.stats.max_hp
 	var hit: float = DamageCalc.mitigate(1000, data.stats.defense) / 1000.0
-	data.stats.max_hp = roundi(hits * HERO_HIT[data.level - 1] * hit)
+	data.stats.max_hp = roundi(hits * hero_hit(data.level) * hit)
 	var longer: float = data.stats.max_hp / before
 	data.skill_xp_scale = snappedf(1.0 / longer, 0.01)
 	data.xp = roundi(data.xp * (1.0 + TOUGH_XP * (longer - 1.0)))
 
 
+## Quick shots nobody had before.
 func _build_shots() -> void:
 	var shots: Dictionary[String, Dictionary] = {
 		"dewling_spit": {"speed": 70.0, "damage": 2, "windup": 0.5},

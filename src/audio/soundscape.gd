@@ -32,6 +32,8 @@ const PLACES: Dictionary[StringName, Array] = {
 	&"palmshade": [&"wood", &"night", &"grass"],
 	&"gildsand": [&"dunes", &"dunes", &"sand"],
 	&"redstep_mesa": [&"dunes", &"dunes", &"stone"],
+	&"midwater": [&"shore", &"shore", &"stone"],
+	&"midwater_isle": [&"shore", &"shore", &"grass"],
 	&"burrows": [&"cave", &"cave", &"stone"],
 	&"hollow": [&"cave", &"cave", &"stone"],
 	&"heart": [&"deep", &"deep", &"stone"],
@@ -42,6 +44,7 @@ const PLACES: Dictionary[StringName, Array] = {
 const SHARED: Dictionary[StringName, StringName] = {
 	&"saltwind_coast": &"palmshade",
 	&"redstep_mesa": &"gildsand",
+	&"midwater_isle": &"midwater",
 }
 ## Regions that keep their own music at night (they are dark enough by day).
 const OWN_NIGHTS: Array[StringName] = [&"mirefen", &"ashen_ridge", &"gildsand", &"redstep_mesa"]

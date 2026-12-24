@@ -98,7 +98,7 @@ Warrior and Rogue skills cost no mana (their pools are tiny); cooldowns gate the
 - Item = base type + random affixes (1–3 by rarity; armor 1–2).
 
 ## Progression
-- Character level 1–30 (MVP: 1–10).
+- Character level 1–50 (MVP: 1–10). Several zones for every level, in different lands.
 - Skill levels 1–50 by use (weapon skills, magic schools, gathering).
   Non-combat skills so far: Mining (veins outdoors and rich ones in dungeons), Blacksmithing
   (bars, metal gear, improving gear), Herbalism (each zone's herb needs a level) and Alchemy
