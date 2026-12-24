@@ -3,7 +3,7 @@ extends Level
 ## One land of the open world (docs/OPEN_WORLD.md): a seamless map with a town
 ## inside it, built by tools/build_world.gd. Its regions fade into each other
 ## (RegionField): light and fog follow the mix around you, and only the name
-## changes. Wires the town's merchant, stash, forge and cauldron, shows zone banners,
+## changes. Wires the town's merchant, stash, forge, cauldron and workbench, shows zone banners,
 ## tints the light by region and by the time of day (DayNight), remembers where
 ## the player stands (saved, for Continue) and picks the waystone to wake at
 ## after a death.
@@ -23,6 +23,7 @@ const DAWN_TEXT: String = "Day breaks"
 @export var merchant_shop: ShopData
 @export var forge_recipes: RecipeBook
 @export var cauldron_recipes: RecipeBook
+@export var workbench_recipes: RecipeBook
 ## The town first: zones listed first win where they overlap.
 @export var zones: Array[ZoneData] = []
 
@@ -40,6 +41,7 @@ var _day_night: DayNight
 @onready var _stash_chest: Npc = $World/StashChest
 @onready var _forge: Npc = $World/Forge
 @onready var _cauldron: Npc = $World/Cauldron
+@onready var _workbench: Npc = $World/Workbench
 @onready var _shop_screen: ShopScreen = $ShopScreen
 @onready var _stash_screen: StashScreen = $StashScreen
 @onready var _craft_screen: CraftScreen = $CraftScreen
@@ -80,6 +82,9 @@ func _ready() -> void:
 	_stash_chest.interacted.connect(func(_npc: Npc) -> void: _stash_screen.open())
 	_forge.interacted.connect(func(_npc: Npc) -> void: _craft_screen.open_book(forge_recipes))
 	_cauldron.interacted.connect(func(_npc: Npc) -> void: _craft_screen.open_book(cauldron_recipes))
+	_workbench.interacted.connect(
+		func(_npc: Npc) -> void: _craft_screen.open_book(workbench_recipes)
+	)
 	# Waking after a defeat: full health (the Player heals on _ready too).
 	if player.health.current < player.health.max_health:
 		player.health.heal(player.health.max_health)

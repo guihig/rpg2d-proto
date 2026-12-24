@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="GatherData" format=3]
+
+[ext_resource type="Resource" path="res://data/items/fine_hide.tres" id="1_xc3bj"]
+[ext_resource type="Resource" path="res://data/items/boar_hide.tres" id="2_fcxls"]
+[ext_resource type="Script" path="res://src/items/gathering/gather_data.gd" id="3_t4a2h"]
+
+[resource]
+script = ExtResource("3_t4a2h")
+id = &"body_thornback_boar"
+display_name = "Thornback Boar"
+verb = "Skin"
+item = ExtResource("2_fcxls")
+skill = &"skinning"
+xp = 8
+respawn_time = 60.0
+work_time = 1.0
+tool = &"knife"
+gem = ExtResource("1_xc3bj")
+gem_chance = 0.05

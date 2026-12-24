@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_vgtnb"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_rp4oo"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_7pebm"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_ugd2f"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k6g0h"]
+atlas = ExtResource("2_rp4oo")
+region = Rect2(32, 2016, 16, 16)
+
+[sub_resource type="Resource" id="Resource_y31eg"]
+script = ExtResource("3_7pebm")
+stat = &"attack"
+flat = 2.0
+
+[sub_resource type="Resource" id="Resource_ttxfx"]
+script = ExtResource("3_7pebm")
+stat = &"crit_chance"
+flat = 0.04
+
+[resource]
+script = ExtResource("4_ugd2f")
+slot = 3
+modifiers = Array[ExtResource("3_7pebm")]([SubResource("Resource_y31eg"), SubResource("Resource_ttxfx")])
+affix_pool = ExtResource("1_vgtnb")
+look = &"palmcat_hood"
+tier = 2
+id = &"palmcat_hood"
+display_name = "Palmcat Hood"
+icon = SubResource("AtlasTexture_k6g0h")
+rarity = 2
+value = 120
+description = "Round ears, sharp ideas."

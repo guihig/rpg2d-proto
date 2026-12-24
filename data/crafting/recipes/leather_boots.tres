@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_4p7u7"]
+[ext_resource type="Resource" path="res://data/items/boar_hide.tres" id="2_l8byt"]
+[ext_resource type="Resource" path="res://data/items/leather_boots.tres" id="3_bt6yk"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="4_dsfxg"]
+
+[sub_resource type="Resource" id="Resource_h8jj2"]
+script = ExtResource("1_4p7u7")
+item = ExtResource("2_l8byt")
+count = 2
+
+[resource]
+script = ExtResource("4_dsfxg")
+id = &"leather_boots"
+output = ExtResource("3_bt6yk")
+ingredients = Array[ExtResource("1_4p7u7")]([SubResource("Resource_h8jj2")])
+gold_cost = 5
+skill = &"leatherworking"
+xp = 30

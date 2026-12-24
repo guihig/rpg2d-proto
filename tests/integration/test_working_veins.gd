@@ -142,7 +142,7 @@ func test_the_forge_improves_gear() -> void:
 	hero.add_gold(10)
 	assert_true(screen.open_book(load("res://data/crafting/haven_forge.tres")))
 	var seen: int = 0
-	for tab: CraftScreen.Tab in CraftScreen.TABS:
+	for tab: CraftScreen.Tab in CraftScreen.STATIONS[GearWork.SKILL]:
 		screen.turn_to(tab)
 		seen += screen._recipes.size()
 	assert_eq(seen, screen.book.recipes.size(), "every recipe is on one tab")

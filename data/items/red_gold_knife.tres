@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="ToolData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="1_l7esi"]
+[ext_resource type="Script" path="res://src/items/tools/tool_data.gd" id="2_hwq7c"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_22hgv"]
+atlas = ExtResource("1_l7esi")
+region = Rect2(208, 1984, 16, 16)
+
+[resource]
+script = ExtResource("2_hwq7c")
+kind = &"knife"
+speed = 1.65
+bonus_yield = 0.3
+luck = 4.0
+id = &"red_gold_knife"
+display_name = "Red Gold Knife"
+icon = SubResource("AtlasTexture_22hgv")
+rarity = 3
+value = 380
+description = "Tanners leave these to their best apprentice."

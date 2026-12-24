@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_ggon1"]
+[ext_resource type="Resource" path="res://data/items/obsidian_bar.tres" id="2_dgbjg"]
+[ext_resource type="Resource" path="res://data/items/lurker_skin.tres" id="3_2jbiv"]
+[ext_resource type="Resource" path="res://data/items/garnet.tres" id="4_crk4h"]
+[ext_resource type="Resource" path="res://data/items/obsidian_knife.tres" id="5_k2oc7"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_sutr0"]
+
+[sub_resource type="Resource" id="Resource_4q22g"]
+script = ExtResource("1_ggon1")
+item = ExtResource("2_dgbjg")
+count = 2
+
+[sub_resource type="Resource" id="Resource_mm0m1"]
+script = ExtResource("1_ggon1")
+item = ExtResource("3_2jbiv")
+count = 2
+
+[sub_resource type="Resource" id="Resource_t178p"]
+script = ExtResource("1_ggon1")
+item = ExtResource("4_crk4h")
+
+[resource]
+script = ExtResource("6_sutr0")
+id = &"obsidian_knife"
+output = ExtResource("5_k2oc7")
+ingredients = Array[ExtResource("1_ggon1")]([SubResource("Resource_4q22g"), SubResource("Resource_mm0m1"), SubResource("Resource_t178p")])
+gold_cost = 130
+skill_level = 6
+xp = 200

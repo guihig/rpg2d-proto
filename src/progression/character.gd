@@ -15,8 +15,10 @@ const SKILLS: Array[StringName] = [
 	&"magic",
 	&"defense",
 	&"mining",
-	&"smithing",
+	&"skinning",
 	&"gathering",
+	&"smithing",
+	&"leatherworking",
 	&"alchemy",
 ]
 ## `gathering` and `smithing` keep their first ids, which saves and data use.
@@ -26,12 +28,14 @@ const SKILL_NAMES: Dictionary[StringName, String] = {
 	&"magic": "Magic",
 	&"defense": "Defense",
 	&"mining": "Mining",
-	&"smithing": "Blacksmithing",
+	&"skinning": "Skinning",
 	&"gathering": "Herbalism",
+	&"smithing": "Blacksmithing",
+	&"leatherworking": "Leatherworking",
 	&"alchemy": "Alchemy",
 }
-## Stat bonus per skill level above 1: [stat, flat per level]. Skills not listed (Mining,
-## Blacksmithing, Herbalism, Alchemy) give no stats; they unlock things (see RecipeData).
+## Stat bonus per skill level above 1: [stat, flat per level]. Skills not listed (the
+## gathering and crafting ones) give no stats; they unlock things (see RecipeData).
 const SKILL_BONUS: Dictionary[StringName, Array] = {
 	&"melee": [&"attack", 0.3],
 	&"ranged": [&"attack", 0.3],
@@ -60,7 +64,7 @@ var stash: Inventory = Inventory.new(STASH_SIZE)
 var nocked: StringName = &""
 ## Four bag slots that grow `inventory`.
 var bags: BagSlots = BagSlots.new(inventory)
-## Pickaxe and later tools, worn apart from the bag.
+## Pickaxe, knife and quiver, worn apart from the bag.
 var belt: ToolBelt = ToolBelt.new(inventory)
 var gold: int = 0
 var quests: QuestLog = QuestLog.new()

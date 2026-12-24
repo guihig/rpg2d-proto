@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_6godn"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_jr45n"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_34gqw"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_8ie8d"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x2xkp"]
+atlas = ExtResource("2_jr45n")
+region = Rect2(96, 2016, 16, 16)
+
+[sub_resource type="Resource" id="Resource_ts1ee"]
+script = ExtResource("3_34gqw")
+stat = &"attack"
+flat = 2.0
+
+[sub_resource type="Resource" id="Resource_bf15j"]
+script = ExtResource("3_34gqw")
+stat = &"defense"
+flat = 2.0
+
+[sub_resource type="Resource" id="Resource_hl6iy"]
+script = ExtResource("3_34gqw")
+stat = &"move_speed"
+percent = 0.02
+
+[resource]
+script = ExtResource("4_8ie8d")
+slot = 7
+modifiers = Array[ExtResource("3_34gqw")]([SubResource("Resource_ts1ee"), SubResource("Resource_bf15j"), SubResource("Resource_hl6iy")])
+affix_pool = ExtResource("1_6godn")
+look = &"palmcat_leggings"
+tier = 2
+id = &"palmcat_leggings"
+display_name = "Palmcat Leggings"
+icon = SubResource("AtlasTexture_x2xkp")
+rarity = 2
+value = 120
+description = "For crouching. And for what comes after."

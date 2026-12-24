@@ -1,5 +1,6 @@
 [gd_resource type="Resource" script_class="BossData" format=3]
 
+[ext_resource type="Resource" path="res://data/gathering/body_brassback.tres" id="1_e1ne4"]
 [ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="1_tqxpj"]
 [ext_resource type="Resource" path="res://data/spells/brassback_slam.tres" id="2_e1ne4"]
 [ext_resource type="Resource" path="res://data/patterns/brassback_spray.tres" id="2_phvf1"]
@@ -44,5 +45,6 @@ level = 11
 loot_table = ExtResource("3_e1ne4")
 gold_min = 60
 gold_max = 110
+carcass = ExtResource("1_e1ne4")
 aggro_range = 400.0
 leash_range = 9999.0

@@ -1,0 +1,163 @@
+# The beasts of the Hearthlands' far regions: the duskfang (a wolf of Whisperwood) and
+# the ashscale (a lizard of Ashen Ridge).
+# Read by tools/content/art_enemies.gd. Format and canvas as in beasts.txt.
+
+# --- Duskfang: slate fur, a violet mane over the shoulders, yellow eyes ---
+
+@ body.duskfang side 2 9
+.........P..P..
+..33...PPPPPPP.
+.33333pPPpPPPPP
+333333pppPppPPP
+3333333333pppPP
+23333333333ppp.
+2233333333344..
+.222222333444..
+..22....22.....
+
+@ head.duskfang side 13 5
+..3..3.....
+..33.33....
+..P3333....
+.PP33333...
+PPP333z33..
+PPp3333k333
+.pp33333333
+..p444444kk
+...44w4w4..
+....444....
+
+@ tail.duskfang side -1 7
+33....
+333...
+.333..
+.2333.
+..2333
+...233
+
+@ body.duskfang front 6 9
+...PPPPPP...
+..PPPPPPPP..
+.PPPpPPpPPP.
+.3PpPPPPpP3.
+.33pp44pp33.
+..33p44p33..
+..23444432..
+..22....22..
+
+@ head.duskfang front 6 3
+.3........3.
+.33......33.
+.3P3....3P3.
+.3333333333.
+.3333333333.
+.3333333333.
+.3zz3333zz3.
+.33zk33kz33.
+..33444433..
+...44kk44...
+...4w44w4...
+....4444....
+
+@ body.duskfang back 6 8
+...PPPPPP...
+..PPpPPpPP..
+.PPPPppPPPP.
+.3pPPPPPPp3.
+.33pppppp33.
+.3333333333.
+.2333333332.
+..22333322..
+..22....22..
+
+@ head.duskfang back 6 3
+.3........3.
+.33......33.
+.333....333.
+.3333333333.
+.3333333333.
+.3333333333.
+..PPPPPPPP..
+
+@ tail.duskfang back 10 11
+.33.
+.33.
+3333
+3333
+.333
+.23.
+..2.
+
+# --- Ashscale: a low lizard in plates of ash, embers between them ---
+
+@ body.ashscale side 3 12
+..4...4...4...4.
+.343.343.343.343
+33q33q33q33q3333
+3333333333333333
+3323332333233323
+.2q22q22q22q222.
+..RRRRRRRRRRR...
+
+@ head.ashscale side 15 11
+..343...
+.33333..
+3333z33.
+33q3zk33
+33333333
+2222222k
+.RRRRwR.
+..rrr...
+
+@ tail.ashscale side -1 12
+4.....
+33....
+.332..
+..3334
+...333
+....23
+
+@ body.ashscale front 5 11
+....3443....
+..33333333..
+.33q3333q33.
+333333333333
+332333333233
+.3233333323.
+..2RRRRRR2..
+
+@ head.ashscale front 6 11
+...43..34...
+..33333333..
+.3333333333.
+.3zz3333zz3.
+333kz33zk333
+333333333333
+.2333333332.
+..kRRRRRRk..
+...wRRRRw...
+
+@ body.ashscale back 5 10
+.....43.....
+...343343...
+..33q33q33..
+.3333443333.
+333q3333q333
+333334433333
+.3233333323.
+..22222222..
+
+@ head.ashscale back 7 8
+...43.....
+..333333..
+.33333333.
+.33333333.
+
+@ tail.ashscale back 10 14
+.44.
+.33.
+3443
+.33.
+.33.
+..3.
+..2.

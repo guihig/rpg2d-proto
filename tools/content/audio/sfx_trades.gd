@@ -1,0 +1,104 @@
+extends RefCounted
+## The sounds of the trades, for sfx_content.gd (its header says what the numbers mean):
+## picking, mining and skinning, and working at a forge, a cauldron or a workbench.
+
+const Maker = preload("res://tools/content/audio/sfx_maker.gd")
+
+var recipes: Array[Dictionary] = []
+
+
+func _init() -> void:
+	_gathering()
+	_crafting()
+
+
+func _add(id: String, volume: float, layers: Array, extras: Dictionary = {}) -> void:
+	var recipe: Dictionary = {"id": id, "volume": volume, "layers": layers}
+	recipe.merge(extras)
+	recipes.append(recipe)
+
+
+func _tone(
+	wave: String, from: float, to: float, seconds: float, gain: float = 1.0, more: Dictionary = {}
+) -> Dictionary:
+	return Maker.layer(wave, from, to, seconds, gain, more)
+
+
+## Noise with everything over a falling pitch cut away: thuds, earth, breath.
+func _dust(
+	from: float, to: float, seconds: float, gain: float = 1.0, more: Dictionary = {}
+) -> Dictionary:
+	var low: Dictionary = {"lp": [from, to]}
+	low.merge(more)
+	return Maker.layer("noise", 0.0, 0.0, seconds, gain, low)
+
+
+func _gathering() -> void:
+	_add(
+		"gather_herb",
+		-9.0,
+		[
+			_dust(3200, 1100, 0.14, 1.0, {"trem": [40.0, 0.8]}),
+			_dust(2600, 800, 0.12, 0.9, {"at": 0.12}),
+			_tone("tri", 330, 480, 0.07, 0.6, {"at": 0.2})
+		]
+	)
+	_add(
+		"mine_strike",
+		-10.0,
+		[
+			_tone("tri", 1480, 1390, 0.13, 0.8, {"fm": [2.41, 1.2], "p": 5}),
+			_dust(3000, 700, 0.05, 1.0),
+			_tone("sine", 190, 90, 0.08, 0.7)
+		],
+		{"takes": 3}
+	)
+	_add(
+		"skin_cut",
+		-13.0,
+		[
+			_dust(1500, 3600, 0.13, 1.0, {"trem": [55.0, 0.5]}),
+			_dust(700, 420, 0.08, 0.5, {"at": 0.03})
+		],
+		{"takes": 3}
+	)
+	_add(
+		"gather_hide",
+		-9.0,
+		[
+			_dust(900, 2600, 0.22, 1.0, {"trem": [42.0, 0.6]}),
+			_dust(500, 200, 0.12, 1.0, {"at": 0.2}),
+			_tone("sine", 150, 80, 0.1, 0.6, {"at": 0.2})
+		],
+		{"takes": 2}
+	)
+	_add(
+		"gather_ore",
+		-8.0,
+		[
+			_tone("tri", 1150, 1080, 0.22, 0.7, {"fm": [2.41, 0.9], "p": 4}),
+			_dust(2600, 500, 0.07, 1.0),
+			_dust(1500, 400, 0.16, 0.7, {"at": 0.1})
+		],
+		{"takes": 2}
+	)
+
+
+func _crafting() -> void:
+	var ui: Dictionary = {"ui": true, "jitter": 0.03}
+	var anvil: Array[Dictionary] = []
+	for i: int in 3:
+		var how: Dictionary = {"at": i * 0.19, "fm": [2.41, 1.0], "p": 4}
+		anvil.append(_tone("tri", 1240 - 60 * (i % 2), 1180, 0.3, 0.8, how))
+		anvil.append(_dust(2600, 400, 0.05, 1.0, {"at": i * 0.19}))
+	_add("craft_smith", -9.0, anvil, ui)
+	var bubbles: Array[Dictionary] = [_dust(500, 1500, 0.6, 0.5, {"a": 0.2, "p": 1.5})]
+	for i: int in 7:
+		var from: float = 260.0 + (i * 137) % 260
+		bubbles.append(_tone("sine", from, from * 2.1, 0.07, 0.9, {"at": i * 0.08, "bend": 1}))
+	var stitches: Array[Dictionary] = []
+	for i: int in 3:
+		stitches.append(_dust(1400, 3000, 0.09, 0.8, {"at": i * 0.2, "trem": [60.0, 0.4]}))
+		stitches.append(_dust(420, 180, 0.1, 1.0, {"at": 0.11 + i * 0.2}))
+	_add("craft_leather", -9.0, stitches, ui)
+	_add("craft_brew", -9.0, bubbles, ui)

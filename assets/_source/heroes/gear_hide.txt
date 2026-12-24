@@ -1,0 +1,150 @@
+# The leatherworker's armor (GearLooksHide): five sets, each cut from one beast.
+# Format: see body.txt; "all" and "from=" as in gear_loot.txt.
+
+# --- Duskfang: a wolf's hood with its ears on ---
+
+@ head_gear.duskfang_hood all from=head_gear.woodland_hood swap=h3,G2,g1
+
+@ circlet.duskfang_hood front 6 2
+3..........3
+33........33
+3P3......3P3
+333......333
+
+@ circlet.duskfang_hood back 6 2
+3..........3
+33........33
+333......333
+333......333
+
+@ circlet.duskfang_hood side 7 2
+..3...3
+..33..33
+.3P3.333
+.333333.
+
+@ mantle.duskfang_mantle all from=mantle.moss_mantle swap=hP,G3,g2
+
+@ torso.duskfang_jerkin all from=torso.leather_jerkin swap=j3,04,l2,np,Yz
+
+@ cloak.duskfang_cloak all from=cloak.green_cloak swap=G2,g1,h3
+
+@ mantle.duskfang_cloak all from=mantle.green_cloak swap=hP,qz,RY
+
+# --- Lurkerskin: slick and green, two old eyes on the cap ---
+
+@ head_gear.lurkerskin_hood all from=head_gear.shadow_hood swap=3G,2g,1t
+
+@ circlet.lurkerskin_hood front 7 2
+.hh....hh.
+.hz....zh.
+.GG....GG.
+
+@ circlet.lurkerskin_hood back 7 2
+.hh....hh.
+.hh....hh.
+.GG....GG.
+
+@ circlet.lurkerskin_hood side 10 2
+.hhh
+.hzh
+.GGG
+
+@ mantle.lurkerskin_mantle all from=mantle.moss_mantle swap=hG,Gg,gt
+
+@ torso.lurkerskin_jerkin all from=torso.shadow_leathers swap=1t,2g,3G,PT,vT,zu
+
+@ cloak.lurkerskin_cloak all from=cloak.green_cloak swap=Gg,gt,hG
+
+@ mantle.lurkerskin_cloak all from=mantle.green_cloak swap=hG,qu,RT
+
+# --- Ashscale: grey plates with embers under them and a crest ---
+
+@ head_gear.ashscale_hood all from=head_gear.woodland_hood swap=h4,G3,g1
+
+@ circlet.ashscale_hood front 9 2
+..qq..
+.qYYq.
+..RR..
+
+@ circlet.ashscale_hood back 9 2
+..qq..
+.qqqq.
+..RR..
+..RR..
+..RR..
+..RR..
+
+@ circlet.ashscale_hood side 5 2
+....q..q.
+.q..Yq.Yq
+.Yq.RRRR.
+..RRR....
+
+@ shoulders.ashscale_mantle all from=shoulders.iron_pauldrons swap=31,43,5q
+
+@ torso.ashscale_jerkin all from=torso.leather_jerkin swap=j3,0q,l2,nr,YY
+
+@ cloak.ashscale_cloak all from=cloak.green_cloak swap=G2,gR,h3
+
+@ mantle.ashscale_cloak all from=mantle.green_cloak swap=h3,qY,Rq
+
+# --- Palmcat: gold fur with dark spots, round ears ---
+
+@ head_gear.palmcat_hood all from=head_gear.woodland_hood swap=hj,Gl,gm
+
+@ circlet.palmcat_hood front 6 3
+.jj......jj.
+jnnj....jnnj
+.jj......jj.
+.n..n..n..n.
+
+@ circlet.palmcat_hood back 6 3
+.jj......jj.
+jjjj....jjjj
+.jj.n..n.jj.
+...n....n...
+
+@ circlet.palmcat_hood side 7 2
+.jj...jj
+jnnj.jjj
+.jj...j.
+n..n.n..
+
+@ mantle.palmcat_mantle all from=mantle.moss_mantle swap=hj,G0,gn
+
+@ torso.palmcat_jerkin all from=torso.leather_jerkin swap=0A,l0,nr,Yz
+
+@ cloak.palmcat_cloak all from=cloak.green_cloak swap=Gl,gn,hj
+
+@ mantle.palmcat_cloak all from=mantle.green_cloak swap=hj,qw,Rz
+
+# --- Skittershell: hard gold plates over dark leather, two claws on the helm ---
+
+@ head_gear.skittershell_helm all from=head_gear.kettle_helm swap=3y,4Y,5z
+
+@ circlet.skittershell_helm front 4 2
+..zz........zz..
+.zY..........Yz.
+.zY..........Yz.
+..YY........YY..
+
+@ circlet.skittershell_helm back 4 2
+..zz........zz..
+.zY..........Yz.
+.zY..........Yz.
+..YY........YY..
+
+@ circlet.skittershell_helm side 6 2
+......zzz
+.....zY..
+.....zY..
+......YY.
+
+@ shoulders.skittershell_pauldrons all from=shoulders.iron_pauldrons swap=3y,4Y,5z
+
+@ torso.skittershell_cuirass all from=torso.squire_mail swap=Rm,qY,4Y,5z,3y
+
+@ cloak.skittershell_cloak all from=cloak.green_cloak swap=Gm,gn,hY
+
+@ mantle.skittershell_cloak all from=mantle.green_cloak swap=hY,qw,Rz

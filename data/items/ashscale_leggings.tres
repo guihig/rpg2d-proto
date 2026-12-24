@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_jbbga"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_j80qh"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_urdby"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_0fmwv"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7povy"]
+atlas = ExtResource("2_j80qh")
+region = Rect2(0, 2016, 16, 16)
+
+[sub_resource type="Resource" id="Resource_gf661"]
+script = ExtResource("3_urdby")
+stat = &"attack"
+flat = 2.0
+
+[sub_resource type="Resource" id="Resource_mcyrq"]
+script = ExtResource("3_urdby")
+stat = &"defense"
+flat = 2.0
+
+[sub_resource type="Resource" id="Resource_3inix"]
+script = ExtResource("3_urdby")
+stat = &"move_speed"
+percent = 0.02
+
+[resource]
+script = ExtResource("4_0fmwv")
+slot = 7
+modifiers = Array[ExtResource("3_urdby")]([SubResource("Resource_gf661"), SubResource("Resource_mcyrq"), SubResource("Resource_3inix")])
+affix_pool = ExtResource("1_jbbga")
+look = &"ashscale_leggings"
+id = &"ashscale_leggings"
+display_name = "Ashscale Leggings"
+icon = SubResource("AtlasTexture_7povy")
+rarity = 3
+value = 150
+description = "Lava is only a floor with opinions."

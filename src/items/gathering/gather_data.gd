@@ -1,9 +1,9 @@
 class_name GatherData
 extends Resource
-## A kind of gathering node (a herb patch, an ore vein): what it gives, the
+## A kind of gathering node (a herb patch, an ore vein, a dead beast): what it gives, the
 ## skill and level it needs and the XP it pays. Herbs are picked at once
-## (Herbalism); veins take `work_time` with a tool in hand (Mining). Rules are
-## here (pure, testable); GatherNode is the thing in the world.
+## (Herbalism); veins and bodies take `work_time` with a tool in hand (Mining,
+## Skinning). Rules are here (pure, testable); GatherNode is the thing in the world.
 
 enum Result { OK, LOW_SKILL, BAG_FULL, CLOSED }
 
@@ -14,7 +14,7 @@ enum Result { OK, LOW_SKILL, BAG_FULL, CLOSED }
 @export var item: ItemData
 @export var min_yield: int = 1
 @export var max_yield: int = 2
-## The skill it needs and trains: &"gathering" (Herbalism) or &"mining".
+## The skill it needs and trains: &"gathering" (Herbalism), &"mining" or &"skinning".
 @export var skill: StringName = &"gathering"
 ## Level of `skill` needed.
 @export_range(1, 50) var skill_level: int = 1
@@ -27,7 +27,7 @@ enum Result { OK, LOW_SKILL, BAG_FULL, CLOSED }
 @export var work_time: float = 0.0
 ## The ToolBelt kind that does the work (&"" = bare hands).
 @export var tool: StringName = &""
-## Sometimes there is a gem inside.
+## Sometimes there is a gem inside (for a beast: a fine hide). Lucky tools find more.
 @export var gem: ItemData
 @export_range(0.0, 1.0) var gem_chance: float = 0.0
 @export_group("Looks")
@@ -77,9 +77,15 @@ func gather(character: Character, rng: RandomNumberGenerator, night: bool = fals
 	return count - left
 
 
+## Chance of the gem with the tool `character` has.
+func gem_odds(character: Character) -> float:
+	var used: ToolData = character.belt.tool(tool)
+	return gem_chance * (used.luck if used != null else 1.0)
+
+
 ## Rolls for the gem of one harvest and puts it in the bag. Null = none found.
 func find_gem(character: Character, rng: RandomNumberGenerator) -> ItemData:
-	if gem == null or rng.randf() >= gem_chance:
+	if gem == null or rng.randf() >= gem_odds(character):
 		return null
 	return gem if character.inventory.add(gem, 1) == 0 else null
 

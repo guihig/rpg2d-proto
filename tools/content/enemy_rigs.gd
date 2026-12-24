@@ -107,6 +107,30 @@ const RIGS: Dictionary = {
 			[[8, true, true], [16, false, true], [4, false, false], [13, true, false]],
 		],
 	},
+	&"duskfang":
+	{
+		"kind": "beast",
+		"legs": "223",
+		"hip": 15,
+		"feet":
+		[
+			[[8, true, false], [14, false, false]],
+			[[8, false, false], [14, true, false]],
+			[[7, true, true], [15, false, true], [4, false, false], [12, true, false]],
+		],
+	},
+	&"ashscale":
+	{
+		"kind": "beast",
+		"legs": "123",
+		"hip": 18,
+		"feet":
+		[
+			[[5, true, false], [16, false, false]],
+			[[5, false, false], [16, true, false]],
+			[[8, true, true], [17, false, true], [4, false, false], [14, true, false]],
+		],
+	},
 	# The heroes' companions.
 	&"hound":
 	{

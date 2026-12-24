@@ -93,10 +93,15 @@ JSON `{version, saved_at, hardcore, character: {class_id, level, xp, skills, equ
   `tools/content/craft_content.gd` and `alchemy_content.gd`. Mining, Blacksmithing
   (`smithing`), Herbalism (`gathering`) and Alchemy are `Character.SKILLS` entries with no stat bonus.
   `GearWork` holds the rules for improving a piece (`ItemStack.upgrade`) and rerolling a bonus;
-  `GearBench` is its page, the last of the forge's four tabs.
+  `GearBench` is its page, the last of the forge's four tabs. A `RecipeBook` on `leatherworking` is a
+  workbench: `CraftScreen.STATIONS` says which tabs a skill's station has. `GearPatch` holds the rules
+  for patches (`ItemStack.patched`), `PatchBench` (extends `GearBench`) is their page.
 - **Materials pouch** (`Inventory.pouch`): a second `Inventory` that takes every `is_material()` item
   and grows when full; `count_of` and `remove` look in both. Old saves are sorted into it on load.
-- **Tools** (`src/items/tools/`): `ToolData` (speed, extra yield) worn in `Character.belt`.
+- **Tools** (`src/items/tools/`): `ToolData` (speed, extra yield) worn in `Character.belt`, one per
+  kind: pickaxe, knife (its `luck` finds fine hides), quiver (`Inventory.quiver_worn` sends arrows to the pouch).
+- **Bodies:** `EnemyData.carcass` (a `GatherData` on `skinning`) makes the `Dead` state leave a `Carcass`, a
+  `GatherNode` that can be worked once and fades after its `respawn_time`.
 - **Gathering** (`src/items/gathering/GatherData`, `src/world/overworld/GatherNode`): the
   data says what a node gives (1–2 of an item), the skill and level it needs, its XP and
   regrow time and its sprite regions; `check()` / `gather(character, rng)` are pure. A

@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_l3ewl"]
+[ext_resource type="Resource" path="res://data/items/palmcat_pelt.tres" id="2_7pbmp"]
+[ext_resource type="Resource" path="res://data/items/raw_amber.tres" id="3_r6ndr"]
+[ext_resource type="Resource" path="res://data/items/palmcat_hood.tres" id="4_ua740"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="5_l5vqq"]
+
+[sub_resource type="Resource" id="Resource_46kku"]
+script = ExtResource("1_l3ewl")
+item = ExtResource("2_7pbmp")
+count = 4
+
+[sub_resource type="Resource" id="Resource_1k4wa"]
+script = ExtResource("1_l3ewl")
+item = ExtResource("3_r6ndr")
+count = 2
+
+[resource]
+script = ExtResource("5_l5vqq")
+id = &"amber_palmcat_hood"
+output = ExtResource("4_ua740")
+ingredients = Array[ExtResource("1_l3ewl")]([SubResource("Resource_46kku"), SubResource("Resource_1k4wa")])
+gold_cost = 140
+skill = &"leatherworking"
+skill_level = 10
+xp = 260

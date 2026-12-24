@@ -9,6 +9,8 @@ extends RefCounted
 ## run in the dungeons, hold what two or three outdoor ones do. A steel piece is
 ## about 4 bars: 8 ore and 8 coal, ten veins. Crafted armor stops at epic.
 
+const LeatherContent = preload("res://tools/content/leather_content.gd")
+
 const COAL: StringName = &"coal"
 ## [id, name, icon cell, rarity, value, text]
 const MATERIALS: Array[Array] = [
@@ -280,7 +282,7 @@ static func port_recipes() -> Array[Array]:
 	var out: Array[Array] = []
 	for bar: StringName in AMBER_SMELTING:
 		out.append(SMELTING[bar])
-	return out + PORT
+	return out + PORT + LeatherContent.PORT_KNIVES
 
 
 ## Tovin's, for craft_content.gd.
@@ -288,12 +290,13 @@ static func haven_recipes() -> Array[Array]:
 	var out: Array[Array] = []
 	for bar: StringName in [&"iron_bar", &"steel_bar", &"obsidian_bar"]:
 		out.append(SMELTING[bar])
-	return out + HAVEN
+	return out + HAVEN + LeatherContent.HAVEN_KNIVES
 
 
-func build_quests(items: Dictionary[StringName, ItemData]) -> void:
-	for id: StringName in QUESTS:
-		var def: Array = QUESTS[id]
+## `quests`: rows like QUESTS (the tanners' come from leather_content.gd).
+func build_quests(items: Dictionary[StringName, ItemData], quests: Dictionary) -> void:
+	for id: StringName in quests:
+		var def: Array = quests[id]
 		var quest: QuestData = QuestData.new()
 		quest.id = id
 		quest.title = def[0]

@@ -51,16 +51,13 @@ func build_recipes(items: Dictionary[StringName, ItemData]) -> void:
 		[&"apprentice_staff", 1, 10, 40, {&"iron_bar": 1, &"spider_silk": 3}],
 		[&"binders_rod", 1, 10, 40, {&"iron_bar": 1, &"spider_silk": 3}],
 		[&"mossbound_totem", 1, 10, 40, {&"iron_bar": 1, &"spider_silk": 3}],
-		[&"linen_pouch", 1, 5, 30, {&"spider_silk": 5}],
 		# Tier 2: rare weapons, Hollow materials.
-		[&"travelers_satchel", 2, 20, 60, {&"spider_silk": 10, &"shade_essence": 2}],
 		[&"battle_axe", 3, 40, 90, {&"steel_bar": 3, &"shade_essence": 3}],
 		[&"war_pike", 3, 40, 90, {&"steel_bar": 2, &"spider_silk": 2, &"shade_essence": 3}],
 		[&"nightglass_kris", 3, 40, 90, {&"steel_bar": 2, &"shade_essence": 4}],
 		[&"crystal_staff", 3, 40, 90, {&"steel_bar": 1, &"spider_silk": 3, &"shade_essence": 4}],
 		[&"rod_of_many", 3, 40, 90, {&"steel_bar": 1, &"spider_silk": 3, &"shade_essence": 4}],
 		[&"heartwood_totem", 3, 40, 90, {&"steel_bar": 1, &"spider_silk": 3, &"shade_essence": 4}],
-		[&"delvers_pack", 4, 60, 120, {&"spider_silk": 16, &"shade_essence": 4, &"iron_bar": 2}],
 	]
 	defs.append_array(preload("res://tools/content/weapon_content.gd").RECIPES)
 	defs.append_array(preload("res://tools/content/ranged_content.gd").RECIPES)

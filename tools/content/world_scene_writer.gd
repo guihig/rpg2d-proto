@@ -92,6 +92,7 @@ func _ext_resources(layout: Object) -> void:
 		["Resource", layout.SHOP, "shop_data"],
 		["Resource", layout.FORGE, "forge_data"],
 		["Resource", layout.CAULDRON, "cauldron_data"],
+		["Resource", layout.WORKBENCH, "workbench_data"],
 		["Texture2D", "res://assets/tilesets/world_atlas.png", "sheet"],
 		["Texture2D", Scenery.PATH, "scenery"],
 	]
@@ -119,6 +120,7 @@ func _root(layout: Object) -> void:
 	_nodes.append('merchant_shop = ExtResource("shop_data")')
 	_nodes.append('forge_recipes = ExtResource("forge_data")')
 	_nodes.append('cauldron_recipes = ExtResource("cauldron_data")')
+	_nodes.append('workbench_recipes = ExtResource("workbench_data")')
 	_nodes.append('zones = Array[ExtResource("zone_script")]([%s])\n' % ", ".join(zones))
 
 

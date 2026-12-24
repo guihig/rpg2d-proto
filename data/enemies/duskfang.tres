@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Resource" path="res://data/gathering/body_duskfang.tres" id="1_a7xgm"]
+[ext_resource type="Resource" path="res://data/loot_tables/duskfang.tres" id="1_v5xiy"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_a7xgm"]
+[ext_resource type="Script" path="res://src/entities/enemies/enemy_data.gd" id="3_sshuw"]
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="4_3n1o8"]
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="5_uvuw8"]
+
+[sub_resource type="Resource" id="Resource_rayn5"]
+script = ExtResource("5_uvuw8")
+max_hp = 68
+attack = 2
+move_speed = 74.0
+crit_chance = 0.0
+
+[resource]
+script = ExtResource("3_sshuw")
+id = &"duskfang"
+display_name = "Duskfang"
+stats = SubResource("Resource_rayn5")
+xp = 9
+skill_xp_scale = 0.22
+level = 4
+loot_table = ExtResource("1_v5xiy")
+gold_min = 1
+gold_max = 4
+gold_chance = 0.25
+carcass = ExtResource("1_a7xgm")
+aggro_range = 125.0
+leash_range = 250.0
+attack_range = 72.0
+attack_cooldown = 1.7

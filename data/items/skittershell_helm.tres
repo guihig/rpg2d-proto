@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_lvovr"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_io2w5"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_yefcq"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_kwhwm"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q56p4"]
+atlas = ExtResource("2_io2w5")
+region = Rect2(128, 2016, 16, 16)
+
+[sub_resource type="Resource" id="Resource_de5f4"]
+script = ExtResource("3_yefcq")
+stat = &"attack"
+flat = 3.0
+
+[sub_resource type="Resource" id="Resource_inomu"]
+script = ExtResource("3_yefcq")
+stat = &"defense"
+flat = 4.0
+
+[sub_resource type="Resource" id="Resource_ldj1e"]
+script = ExtResource("3_yefcq")
+stat = &"crit_chance"
+flat = 0.03
+
+[resource]
+script = ExtResource("4_kwhwm")
+slot = 3
+modifiers = Array[ExtResource("3_yefcq")]([SubResource("Resource_de5f4"), SubResource("Resource_inomu"), SubResource("Resource_ldj1e")])
+affix_pool = ExtResource("1_lvovr")
+look = &"skittershell_helm"
+tier = 2
+id = &"skittershell_helm"
+display_name = "Skittershell Helm"
+icon = SubResource("AtlasTexture_q56p4")
+rarity = 3
+value = 300
+description = "The claws don't move. Probably."

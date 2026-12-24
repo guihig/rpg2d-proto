@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_atnod"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_6kkql"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_20ao3"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_f4x6n"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8boou"]
+atlas = ExtResource("2_6kkql")
+region = Rect2(160, 2000, 16, 16)
+
+[sub_resource type="Resource" id="Resource_tm473"]
+script = ExtResource("3_20ao3")
+stat = &"max_hp"
+flat = 6.0
+
+[sub_resource type="Resource" id="Resource_52j0p"]
+script = ExtResource("3_20ao3")
+stat = &"defense"
+flat = 1.0
+
+[resource]
+script = ExtResource("4_f4x6n")
+slot = 7
+modifiers = Array[ExtResource("3_20ao3")]([SubResource("Resource_tm473"), SubResource("Resource_52j0p")])
+affix_pool = ExtResource("1_atnod")
+look = &"lurkerskin_leggings"
+id = &"lurkerskin_leggings"
+display_name = "Lurkerskin Leggings"
+icon = SubResource("AtlasTexture_8boou")
+rarity = 2
+value = 60
+description = "They squeak, but only when dry."

@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_mg4f7"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_1nlgj"]
+[ext_resource type="Resource" path="res://data/items/fine_hide.tres" id="3_6y018"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="4_136y3"]
+
+[sub_resource type="Resource" id="Resource_nqof4"]
+script = ExtResource("1_mg4f7")
+kind = 1
+target = &"duskfang_pelt"
+count = 5
+label = "Duskfang pelts"
+
+[sub_resource type="Resource" id="Resource_yl3jl"]
+script = ExtResource("1_mg4f7")
+kind = 3
+target = &"hide_quiver"
+label = "Quiver made"
+
+[resource]
+script = ExtResource("4_136y3")
+id = &"tanner_2_quiver"
+title = "Where Arrows Sleep"
+giver = "Ansel the Tanner"
+objectives = Array[ExtResource("1_mg4f7")]([SubResource("Resource_nqof4"), SubResource("Resource_yl3jl")])
+requires = Array[StringName]([&"tanner_1_hides"])
+offer_lines = PackedStringArray("There are duskfangs in Whisperwood. Grey, quick, and never alone.", "Bring me five pelts, and sew yourself a quiver from the next ones.", "Wear it, and your arrows stay out of your bag. You\'ll need Leatherworking 3.")
+reminder_lines = PackedStringArray("Five pelts and a quiver. Watch for the crouch, then get out of the way.")
+complete_lines = PackedStringArray("Not one stitch too many. You\'re better than my last apprentice.", "Take these. Fine hides. Don\'t practice on them.")
+reward_gold = 60
+reward_xp = 100
+reward_items = Array[ExtResource("2_1nlgj")]([ExtResource("3_6y018"), ExtResource("3_6y018")])
+reward_gear_rarity = 2
