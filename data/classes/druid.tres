@@ -1,26 +1,27 @@
 [gd_resource type="Resource" script_class="ClassData" format=3]
 
-[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="1_tslkq"]
-[ext_resource type="Resource" path="res://data/patterns/druid_thorns.tres" id="2_afn7e"]
-[ext_resource type="Resource" path="res://data/patterns/druid_bloom.tres" id="3_7lp64"]
-[ext_resource type="Resource" path="res://data/skills/rootbind.tres" id="4_5dshn"]
-[ext_resource type="Script" path="res://src/progression/class_data.gd" id="5_23gt4"]
-[ext_resource type="Script" path="res://src/progression/skills/skill_data.gd" id="6_g4g52"]
-[ext_resource type="Resource" path="res://data/skills/bramble_ring.tres" id="7_qlidk"]
-[ext_resource type="Resource" path="res://data/skills/rejuvenate.tres" id="8_bp66r"]
-[ext_resource type="Resource" path="res://data/skills/barkskin.tres" id="9_5tdbl"]
-[ext_resource type="Texture2D" path="res://assets/sprites/characters.png" id="10_7wgbf"]
-[ext_resource type="Script" path="res://src/items/item_data.gd" id="11_8dct0"]
-[ext_resource type="Resource" path="res://data/items/antler_crown.tres" id="12_sxxd6"]
-[ext_resource type="Resource" path="res://data/items/moss_mantle.tres" id="13_apfy1"]
-[ext_resource type="Resource" path="res://data/items/bark_robe.tres" id="14_qsv35"]
-[ext_resource type="Resource" path="res://data/items/travel_trousers.tres" id="15_sbaas"]
-[ext_resource type="Resource" path="res://data/items/leather_boots.tres" id="16_l3gyb"]
-[ext_resource type="Resource" path="res://data/items/sapling_totem.tres" id="17_bil1q"]
-[ext_resource type="Resource" path="res://data/items/health_potion.tres" id="18_ysg2t"]
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="1_afn7e"]
+[ext_resource type="Resource" path="res://data/patterns/druid_thorns.tres" id="2_7lp64"]
+[ext_resource type="Resource" path="res://data/patterns/druid_bloom.tres" id="3_5dshn"]
+[ext_resource type="Resource" path="res://data/skills/rootbind.tres" id="4_23gt4"]
+[ext_resource type="Script" path="res://src/progression/class_data.gd" id="5_g4g52"]
+[ext_resource type="Script" path="res://src/progression/skills/skill_data.gd" id="6_qlidk"]
+[ext_resource type="Resource" path="res://data/skills/bramble_ring.tres" id="7_bp66r"]
+[ext_resource type="Resource" path="res://data/skills/rejuvenate.tres" id="8_5tdbl"]
+[ext_resource type="Resource" path="res://data/skills/barkskin.tres" id="9_7wgbf"]
+[ext_resource type="Texture2D" path="res://assets/sprites/characters.png" id="10_8dct0"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="11_sxxd6"]
+[ext_resource type="Resource" path="res://data/items/antler_crown.tres" id="12_apfy1"]
+[ext_resource type="Resource" path="res://data/items/moss_mantle.tres" id="13_qsv35"]
+[ext_resource type="Resource" path="res://data/items/bark_robe.tres" id="14_sbaas"]
+[ext_resource type="Resource" path="res://data/items/travel_trousers.tres" id="15_l3gyb"]
+[ext_resource type="Resource" path="res://data/items/leather_boots.tres" id="16_bil1q"]
+[ext_resource type="Resource" path="res://data/items/sapling_totem.tres" id="17_ysg2t"]
+[ext_resource type="Resource" path="res://data/items/oak_wand.tres" id="18_m0pyd"]
+[ext_resource type="Resource" path="res://data/items/health_potion.tres" id="19_4eapi"]
 
-[sub_resource type="Resource" id="Resource_m0pyd"]
-script = ExtResource("1_tslkq")
+[sub_resource type="Resource" id="Resource_3sct8"]
+script = ExtResource("1_afn7e")
 max_hp = 30
 max_mp = 14
 defense = 3
@@ -29,8 +30,8 @@ move_speed = 92.0
 crit_chance = 0.06
 crit_multiplier = 1.75
 
-[sub_resource type="Resource" id="Resource_4eapi"]
-script = ExtResource("1_tslkq")
+[sub_resource type="Resource" id="Resource_r180f"]
+script = ExtResource("1_afn7e")
 max_hp = 3
 max_mp = 1
 attack = 0
@@ -39,16 +40,16 @@ move_speed = 0.0
 crit_chance = 0.0
 crit_multiplier = 0.0
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_3sct8"]
-atlas = ExtResource("10_7wgbf")
+[sub_resource type="AtlasTexture" id="AtlasTexture_dloyq"]
+atlas = ExtResource("10_8dct0")
 region = Rect2(0, 120, 24, 24)
 
 [resource]
-script = ExtResource("5_23gt4")
+script = ExtResource("5_g4g52")
 id = &"druid"
 display_name = "Druid"
 description = "Sturdy caster with thorn spreads. Hold attack to bloom: heal + thorns."
-sprite = SubResource("AtlasTexture_3sct8")
+sprite = SubResource("AtlasTexture_dloyq")
 sheet_row = 5
 default_appearance = {
 "eyes": 2,
@@ -57,17 +58,17 @@ default_appearance = {
 "hair_style": 1,
 "skin": 3
 }
-base_stats = SubResource("Resource_m0pyd")
-growth = SubResource("Resource_4eapi")
+base_stats = SubResource("Resource_3sct8")
+growth = SubResource("Resource_r180f")
 attack_style = 1
 attack_stat = &"magic"
 main_skill = &"magic"
-basic_pattern = ExtResource("2_afn7e")
-charged_pattern = ExtResource("3_7lp64")
-allowed_weapon_types = Array[StringName]([&"totem", &"staff"])
+basic_pattern = ExtResource("2_7lp64")
+charged_pattern = ExtResource("3_5dshn")
+allowed_weapon_types = Array[StringName]([&"totem", &"staff", &"wand"])
 charged_action = &"bloom"
 charged_mana_cost = 6
 bloom_heal = 5
-skills = Array[ExtResource("6_g4g52")]([ExtResource("7_qlidk"), ExtResource("8_bp66r"), ExtResource("9_5tdbl")])
-interrupt = ExtResource("4_5dshn")
-starting_items = Array[ExtResource("11_8dct0")]([ExtResource("12_sxxd6"), ExtResource("13_apfy1"), ExtResource("14_qsv35"), ExtResource("15_sbaas"), ExtResource("16_l3gyb"), ExtResource("17_bil1q"), ExtResource("18_ysg2t")])
+skills = Array[ExtResource("6_qlidk")]([ExtResource("7_bp66r"), ExtResource("8_5tdbl"), ExtResource("9_7wgbf")])
+interrupt = ExtResource("4_23gt4")
+starting_items = Array[ExtResource("11_sxxd6")]([ExtResource("12_apfy1"), ExtResource("13_qsv35"), ExtResource("14_sbaas"), ExtResource("15_l3gyb"), ExtResource("16_bil1q"), ExtResource("17_ysg2t"), ExtResource("18_m0pyd"), ExtResource("19_4eapi")])

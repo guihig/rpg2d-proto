@@ -7,4 +7,5 @@ script = ExtResource("1_xhg40")
 count = 5
 spread_degrees = 50.0
 speed = 100.0
+look = &"gloom"
 windup = 0.45

@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="AmmoData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="1_trt0y"]
+[ext_resource type="Script" path="res://src/items/ammo/ammo_data.gd" id="2_sq1wi"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2do6y"]
+atlas = ExtResource("1_trt0y")
+region = Rect2(208, 1360, 16, 16)
+
+[resource]
+script = ExtResource("2_sq1wi")
+id = &"plain_arrow"
+display_name = "Plain Arrow"
+icon = SubResource("AtlasTexture_2do6y")
+stack_size = 250
+bundle = 25
+description = "Straight enough. Bows and crossbows shoot it."

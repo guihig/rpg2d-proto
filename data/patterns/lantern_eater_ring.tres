@@ -9,4 +9,5 @@ spread_degrees = 360.0
 speed = 66.0
 damage = 4
 wave_delay = 0.28
+look = &"star"
 windup = 0.45

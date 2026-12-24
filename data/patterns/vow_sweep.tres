@@ -9,4 +9,5 @@ spread_degrees = 100.0
 speed = 105.0
 damage = 6
 wave_delay = 0.28
+look = &"knife"
 windup = 0.45

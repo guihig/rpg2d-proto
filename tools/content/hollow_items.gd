@@ -203,7 +203,7 @@ const WEAPONS: Dictionary[StringName, Array] = {
 		"Wickflame Wand",
 		&"wand",
 		"RARE",
-		[[&"magic", 5], [&"crit_chance", 0.04]],
+		[[&"shot", 3], [&"crit_chance", 0.04]],
 		"It ate a hundred lamps. This is what they left.",
 		&"lantern_eater"
 	],

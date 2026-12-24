@@ -29,6 +29,7 @@ const EQUIP_SLOTS: Array[EquipmentData.Slot] = [
 	EquipmentData.Slot.FEET,
 	EquipmentData.Slot.WEAPON,
 	EquipmentData.Slot.OFFHAND,
+	EquipmentData.Slot.RANGED,
 	EquipmentData.Slot.ECHO,
 ]
 ## Where each gear slot sits around the hero: armor down both sides, hands and
@@ -40,12 +41,13 @@ const EQUIP_AT: Array[Vector2] = [
 	Vector2(142, 20),
 	Vector2(142, 44),
 	Vector2(142, 68),
-	Vector2(61, 92),
-	Vector2(85, 92),
-	Vector2(109, 92),
+	Vector2(49, 92),
+	Vector2(73, 92),
+	Vector2(97, 92),
+	Vector2(121, 92),
 ]
 ## Faint letter in each empty gear slot.
-const EQUIP_HINTS: Array[String] = ["H", "S", "C", "K", "L", "F", "W", "O", "E"]
+const EQUIP_HINTS: Array[String] = ["H", "S", "C", "K", "L", "F", "W", "O", "R", "E"]
 const PORTRAIT: Rect2 = Rect2(60, 20, 70, 68)
 const STATS_Y: float = 126.0
 const SKILLS_Y: float = 162.0
@@ -223,6 +225,10 @@ func _activate_bag(index: int) -> void:
 		else:
 			say(problem, Paper.BAD)
 		_sync_buttons()
+	elif stack.item is AmmoData:
+		player.character.nocked = stack.item.id
+		Audio.play(&"equip")
+		say("You shoot %ss first now." % stack.item.display_name, Paper.GOOD)
 	elif stack.item.is_usable():
 		if player.use_item(index):
 			say("Used %s." % stack.item.display_name, Paper.GOOD)

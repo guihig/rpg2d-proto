@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_tqied"]
+[ext_resource type="Resource" path="res://data/items/iron_ore.tres" id="2_b61x0"]
+[ext_resource type="Resource" path="res://data/items/plain_arrow.tres" id="3_73l2r"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="4_0t34q"]
+
+[sub_resource type="Resource" id="Resource_k1s85"]
+script = ExtResource("1_tqied")
+item = ExtResource("2_b61x0")
+
+[resource]
+script = ExtResource("4_0t34q")
+id = &"plain_arrow"
+output = ExtResource("3_73l2r")
+output_count = 30
+ingredients = Array[ExtResource("1_tqied")]([SubResource("Resource_k1s85")])
+xp = 8

@@ -30,7 +30,7 @@ func _on_open() -> void:
 	for i: int in shop.stock.size():
 		var item: ItemData = shop.stock[i]
 		var button: Button = Button.new()
-		button.text = item.display_name
+		button.text = _amount(item)
 		button.icon = item.icon
 		button.alignment = HORIZONTAL_ALIGNMENT_LEFT
 		button.pressed.connect(_buy.bind(i))
@@ -50,6 +50,11 @@ func _on_open() -> void:
 		(_stock_list.get_child(-shop.stock.size()) as Button).grab_focus.call_deferred()
 
 
+## "Plain Arrow x25" for what is sold by the bundle.
+func _amount(item: ItemData) -> String:
+	return "%s x%d" % [item.display_name, item.bundle] if item.bundle > 1 else item.display_name
+
+
 func _refresh_gold() -> void:
 	set_heading(1, "Your bag", "%d gold" % character().gold)
 
@@ -58,7 +63,7 @@ func _buy(index: int) -> void:
 	var item: ItemData = shop.stock[index]
 	match shop.buy(character(), index):
 		ShopData.Result.OK:
-			say("Bought %s." % item.display_name, Paper.GOOD)
+			say("Bought %s." % _amount(item), Paper.GOOD)
 			Audio.play(&"trade")
 		ShopData.Result.NO_GOLD:
 			say("Not enough gold.", Paper.BAD)
@@ -72,6 +77,8 @@ func _sell(index: int) -> void:
 	if stack == null:
 		return
 	var name: String = stack.display_name()
+	if stack.item.bundle > 1:
+		name += " x%d" % mini(stack.count, stack.item.bundle)
 	var gold: int = ShopData.sell(character(), index)
 	say("Sold %s for %d gold." % [name, gold], Paper.GOOD)
 	Audio.play(&"trade")

@@ -18,6 +18,7 @@ waves = 4
 wave_delay = 0.15
 rotation_per_wave_degrees = 18.0
 lifetime = 0.7
+look = &"arcane"
 windup = 0.0
 
 [resource]

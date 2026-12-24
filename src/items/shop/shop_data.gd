@@ -19,9 +19,11 @@ func buy_price(item: ItemData) -> int:
 	return maxi(1, roundi(item.value * buy_multiplier))
 
 
-## Gold received for selling ONE item of the stack.
+## Gold received for selling ONE item of the stack (or one bundle, or what is left
+## of it).
 static func sell_price(stack: ItemStack) -> int:
 	var price: float = stack.item.value * (1.0 + AFFIX_VALUE_BONUS * stack.affixes.size())
+	price *= minf(1.0, float(stack.count) / stack.item.bundle)
 	return maxi(1, roundi(price))
 
 
@@ -32,7 +34,7 @@ func buy(character: Character, stock_index: int) -> Result:
 	var price: int = buy_price(item)
 	if character.gold < price:
 		return Result.NO_GOLD
-	var stack: ItemStack = ItemStack.new(item, 1)
+	var stack: ItemStack = ItemStack.new(item, item.bundle)
 	# Check space before paying (add_stack would partially fail otherwise).
 	if not _fits(character.inventory, stack):
 		return Result.BAG_FULL
@@ -41,13 +43,13 @@ func buy(character: Character, stock_index: int) -> Result:
 	return Result.OK
 
 
-## Sells one item from bag slot `index`. Returns the gold earned (0 if nothing).
+## Sells one item (or bundle) from bag slot `index`. Returns the gold earned (0 if nothing).
 static func sell(character: Character, index: int) -> int:
 	var stack: ItemStack = character.inventory.slots[index]
 	if stack == null:
 		return 0
 	var price: int = sell_price(stack)
-	character.inventory.take(index, 1)
+	character.inventory.take(index, stack.item.bundle)
 	character.add_gold(price)
 	return price
 
@@ -57,7 +59,8 @@ static func _fits(inventory: Inventory, stack: ItemStack) -> bool:
 		return true
 	if stack.is_unique():
 		return false
+	var room: int = 0
 	for existing: ItemStack in inventory.slots:
-		if existing.can_stack_with(stack) and existing.count < stack.item.stack_size:
-			return true
-	return false
+		if existing.can_stack_with(stack):
+			room += stack.item.stack_size - existing.count
+	return room >= stack.count

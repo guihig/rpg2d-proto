@@ -33,6 +33,8 @@ static func lines(stack: ItemStack, class_data: ClassData = null) -> Array[Array
 		var rolled: PackedStringArray = []
 		for affix: AffixRoll in stack.affixes:
 			rolled.append(affix.describe())
+		if equipment.slot == EquipmentData.Slot.RANGED:
+			result.append([_shot_line(equipment), Paper.INK])
 		if not stats.is_empty():
 			result.append([", ".join(stats), Paper.INK])
 		if not rolled.is_empty():
@@ -41,11 +43,29 @@ static func lines(stack: ItemStack, class_data: ClassData = null) -> Array[Array
 			result.append(["Dropped by %s" % equipment.dropped_by, Paper.DIM])
 		if class_data != null and not class_data.can_use(item):
 			result.append(["%s can't use this" % class_data.display_name, Paper.BAD])
+	var ammo: AmmoData = item as AmmoData
+	if ammo != null:
+		var hits: String = "+%d damage" % ammo.shot_damage if ammo.shot_damage > 0 else "No bonus"
+		if ammo.pierce > 0:
+			hits += ", goes through %d foe" % ammo.pierce
+		result.append([hits, Paper.INK])
 	if item.heal_amount > 0:
 		result.append(["Heals %d HP" % item.heal_amount, Paper.GOOD])
 	if item.description != "":
 		result.append([item.description, Paper.DIM])
 	return result
+
+
+## "+3 Shot damage. Slow, 50% harder, goes through 1 foe. Needs arrows."
+static func _shot_line(weapon: EquipmentData) -> String:
+	var parts: PackedStringArray = ["+%d Shot damage" % weapon.shot_damage]
+	if weapon.shot_power != 1.0:
+		parts.append("hits %d%% harder" % roundi((weapon.shot_power - 1.0) * 100.0))
+	if weapon.shot_time > 1.0:
+		parts.append("slow")
+	if weapon.shot_pierce > 0:
+		parts.append("goes through %d foe" % weapon.shot_pierce)
+	return ", ".join(parts)
 
 
 ## What changes if `character` wears `stack` instead of what is in its slot:
@@ -104,6 +124,11 @@ static func changes(stack: ItemStack, worn: ItemStack) -> Array[Array]:
 					var key: Array = [mod.stat, part[1]]
 					totals[key] = totals.get(key, 0.0) + part[0] * side[1]
 	var result: Array[Array] = []
+	var shot: int = (
+		(stack.item as EquipmentData).shot_damage - (worn.item as EquipmentData).shot_damage
+	)
+	if shot != 0:
+		result.append(["%+d Shot damage" % shot, float(shot)])
 	for key: Array in totals:
 		if absf(totals[key]) > 0.001:
 			result.append([StatModifier.describe_value(key[0], totals[key], key[1]), totals[key]])

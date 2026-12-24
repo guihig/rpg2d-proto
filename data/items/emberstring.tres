@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_rnh7e"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_qbu4d"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_0qjwg"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_ewesk"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vae60"]
+atlas = ExtResource("2_qbu4d")
+region = Rect2(48, 1360, 16, 16)
+
+[sub_resource type="Resource" id="Resource_nyi3n"]
+script = ExtResource("3_0qjwg")
+stat = &"crit_chance"
+flat = 0.05
+
+[resource]
+script = ExtResource("4_ewesk")
+slot = 9
+weapon_type = &"bow"
+modifiers = Array[ExtResource("3_0qjwg")]([SubResource("Resource_nyi3n")])
+shot_damage = 4
+affix_pool = ExtResource("1_rnh7e")
+id = &"emberstring"
+display_name = "Emberstring"
+icon = SubResource("AtlasTexture_vae60")
+rarity = 3
+value = 150
+description = "The string glows when it is drawn too long."

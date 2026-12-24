@@ -25,6 +25,7 @@ func enter(_previous: StringName, data: Dictionary) -> void:
 		_power_before = player.spin_hitbox.power
 		player.spin_hitbox.power = skill.power
 		player.spin_hitbox.activate()
+		player.abilities.hold(EquipmentData.Slot.WEAPON)
 		player.weapon_sprite.visible = player.weapon_sprite.texture != null
 		player.weapon_pivot.rotation = player.facing.angle()
 	player.movement.set_velocity(_velocity)

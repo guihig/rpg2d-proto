@@ -7,4 +7,7 @@ script = ExtResource("1_du1kj")
 speed = 160.0
 damage = 2
 lifetime = 0.8
+look = &"arcane"
+homing = 110.0
+knockback = 35.0
 windup = 0.0

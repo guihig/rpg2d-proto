@@ -11,4 +11,5 @@ damage = 2
 waves = 2
 wave_delay = 0.4
 rotation_per_wave_degrees = 30.0
+look = &"frost"
 windup = 0.5

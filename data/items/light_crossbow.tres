@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_hcgab"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_douan"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_jchm2"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_yyksc"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hbu2p"]
+atlas = ExtResource("2_douan")
+region = Rect2(80, 1360, 16, 16)
+
+[resource]
+script = ExtResource("4_yyksc")
+slot = 9
+weapon_type = &"crossbow"
+shot_damage = 1
+shot_power = 1.5
+shot_speed = 1.2
+shot_pierce = 1
+shot_time = 1.55
+affix_pool = ExtResource("1_hcgab")
+id = &"light_crossbow"
+display_name = "Light Crossbow"
+icon = SubResource("AtlasTexture_hbu2p")
+value = 5
+description = "Point the end with the string away."

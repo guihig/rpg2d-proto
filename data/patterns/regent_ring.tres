@@ -11,4 +11,5 @@ damage = 4
 waves = 2
 wave_delay = 0.45
 rotation_per_wave_degrees = 10.0
+look = &"moon"
 windup = 0.45

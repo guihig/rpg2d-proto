@@ -9,4 +9,5 @@ spread_degrees = 14.0
 damage = 4
 waves = 3
 wave_delay = 0.28
+look = &"gloom"
 windup = 0.45

@@ -9,4 +9,5 @@ spread_degrees = 20.0
 speed = 108.0
 damage = 4
 waves = 5
+look = &"gloom"
 windup = 0.45

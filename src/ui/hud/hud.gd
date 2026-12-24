@@ -18,7 +18,7 @@ const BAG_SIGN: Vector2 = Vector2(135, 254)
 ## The keys, above the bar, until the first level-up.
 const HINT_LEVEL: int = 1
 const HINTS: Array[String] = [
-	"WASD move   J attack   Space dodge   E use", "B bag   T talents   L quests   M map"
+	"WASD move   J attack   C shoot   Space dodge   E use", "B bag   T talents   L quests   M map"
 ]
 const HINT_AT: Vector2 = Vector2(240, 199)
 

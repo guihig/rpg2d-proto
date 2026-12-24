@@ -2,7 +2,7 @@ extends SceneTree
 ## Bot that plays the test room through the real input actions, for smoke tests
 ## and recordings (it presses the same actions a player would).
 ##   godot --path . -s tools/autoplay.gd -- [secs] [class] [mode] [noecho] [noskills] [notalents]
-##     [build=<talent key>,...] [lv<N>] [gear=<0-4>]
+##     [build=<talent key>,...] [lv<N>] [gear=<0-4>] [arrows=<N>] [noshoot]
 ## Modes: hub, meadow, wood, mire, ridge. (The dungeons and their bosses have a
 ## bot of their own: tools/autoplay_dungeon.gd.)
 ## With "hub" it starts in Haven: talks to the elder, buys at the merchant, uses
@@ -29,6 +29,8 @@ extends SceneTree
 ## nothing, to compare against. "lv<N>" also gives matching combat skill levels.
 ## "gear=3" wears a full set of that rarity (0 common to 4 legendary, the closest
 ## there is per slot, no affixes) in the hunt modes, for balance checks.
+## Hunters carry 500 arrows (the best kind their weapon rarity allows; "arrows=0" shows
+## what running out is like). Melee classes shoot while they close in ("noshoot": never).
 ## NOTE: no game class names (Player, Enemy…) in this file. In -s mode this script
 ## compiles before the autoloads exist, and referencing classes that use them
 ## (EventBus, GameState…) would fail to compile. Use groups + duck typing.
@@ -94,6 +96,13 @@ const NAV_REGION: Rect2i = Rect2i(-81, -132, 288, 216)
 const NAV_CELL: float = 16.0
 ## A person can't dodge every bullet: at most one dodge this often (seconds).
 const DODGE_EVERY: float = 0.8
+## Weapon rarity a hunter has -> its arrows.
+const ARROWS: Array[String] = [
+	"plain_arrow", "barbed_arrow", "barbed_arrow", "ember_arrow", "ember_arrow"
+]
+const ARROWS_CARRIED: int = 500
+## EquipmentData.Slot.OFFHAND: the weapon runs measure weapons only.
+const SHIELD_SLOT: int = 1
 const SPIN_EVERY: float = 3.5
 const CHARGE_TIME: float = 0.55
 ## A guess at how combat skills keep up with the level (9 -> 15).
@@ -124,6 +133,9 @@ var _no_skills: bool = false
 ## "nointerrupt" (an argument like noskills): never press F (to compare against).
 var _no_interrupt: bool = false
 var _interrupts: int = 0
+## "noshoot": melee classes leave the bow alone.
+var _no_shooting: bool = false
+var _arrows_start: int = 0
 ## A press arrives a frame later: don't send it twice.
 var _interrupt_wait: float = 0.0
 ## Short gap between skill presses (a press can land during an attack and be
@@ -180,6 +192,7 @@ func _initialize() -> void:
 	_no_skills = "noskills" in args
 	_no_interrupt = "nointerrupt" in args
 	_no_talents = "notalents" in args
+	_no_shooting = "noshoot" in args
 	for arg: String in args:
 		if arg.begins_with("build="):
 			_build = arg.trim_prefix("build=").split(",")
@@ -203,12 +216,14 @@ func _initialize() -> void:
 		var hunt: Array = HUNTS[args[2]]
 		_level_up(character, _level_arg(args, hunt[0]))
 		_gear_up(character, hunt[3], args)
+		_give_arrows(character, hunt[3], args)
 		_hunt_region = hunt[1]
 		root.get_node(^"GameState").set(&"spawn_point", hunt[2])
 		change_scene_to_file(HUB_SCENE)
 	else:
 		change_scene_to_file(SCENE)
 	_xp_start = _total_xp(character)
+	_arrows_start = _arrows(character)
 	await process_frame
 	await process_frame
 	root.get_node(^"EventBus").enemy_killed.connect(
@@ -315,11 +330,14 @@ func _drive(player: Node2D, delta: float) -> void:
 			_spin_timer = SPIN_EVERY
 		return
 
-	if _ranged:
+	if _ranged and player.get(&"abilities").call(&"can_shoot"):
 		_drive_ranged(player, enemy, distance)
 		return
 	if distance > 18.0:
 		_set_move(_steer(player, enemy.global_position))
+		if not _no_shooting and distance > 45.0 and distance < 120.0 and _attack_timer <= 0.0:
+			_tap(&"shoot")
+			_attack_timer = 0.5
 	else:
 		_set_move(to_enemy * 0.05)  # face it without walking through
 		if _spin_timer <= 0.0:
@@ -563,19 +581,43 @@ func _gear_up(character: Object, max_rarity: int, args: PackedStringArray) -> vo
 	var start_kinds: Array = class_data.get(&"starting_items").map(
 		func(item: Resource) -> Variant: return item.get(&"weapon_type")
 	)
-	var best: Resource = null
-	var best_score: int = -1
+	# The best main weapon and the best ranged one.
+	var best: Dictionary[int, Resource] = {}
+	var scores: Dictionary[int, int] = {}
 	for file: String in DirAccess.get_files_at("res://data/items/"):
 		var item: Resource = load("res://data/items/" + file.trim_suffix(".remap"))
 		var kind: Variant = item.get(&"weapon_type")
 		if kind == null or not kind in allowed or int(item.get(&"rarity")) > max_rarity:
 			continue
+		var slot: int = item.get(&"slot")
+		if slot == SHIELD_SLOT:
+			continue
 		var score: int = int(item.get(&"rarity")) * 2 + (1 if kind in start_kinds else 0)
-		if score > best_score:
-			best = item
-			best_score = score
-	if best != null:
-		character.get(&"equipment")[best.get(&"slot")] = ItemStack.new(best, 1)
+		if score > scores.get(slot, -1):
+			best[slot] = item
+			scores[slot] = score
+	for slot: int in best:
+		character.get(&"equipment")[slot] = ItemStack.new(best[slot], 1)
+
+
+## Fills the quiver with arrows that go with weapons of `rarity`.
+func _give_arrows(character: Object, rarity: int, args: PackedStringArray) -> void:
+	var amount: int = ARROWS_CARRIED
+	for arg: String in args:
+		if arg.begins_with("arrows="):
+			amount = int(arg.trim_prefix("arrows="))
+	var bag: Object = character.get(&"inventory")
+	for kind: String in ARROWS:
+		bag.call(&"remove", StringName(kind), 9999)
+	if amount > 0 and &"bow" in character.get(&"class_data").get(&"allowed_weapon_types"):
+		bag.call(&"add", load("res://data/items/%s.tres" % ARROWS[rarity]), amount)
+
+
+func _arrows(character: Object) -> int:
+	var total: int = 0
+	for kind: String in ["plain_arrow", "barbed_arrow", "ember_arrow"]:
+		total += int(character.get(&"inventory").call(&"count_of", StringName(kind)))
+	return total
 
 
 ## Equips, slot by slot, the usable item closest to `rarity` from below (its
@@ -591,7 +633,7 @@ func _wear_set(character: Object, rarity: int) -> void:
 		var own: bool = item.get(&"made_for") in [&"", class_data.get(&"id")]
 		if int(item.get(&"rarity")) > rarity or not own or not class_data.call(&"can_use", item):
 			continue
-		var score: float = int(item.get(&"rarity")) * 100.0
+		var score: float = int(item.get(&"rarity")) * 100.0 + float(item.get(&"shot_damage"))
 		for mod: Resource in item.get(&"modifiers"):
 			if mod.get(&"stat") == class_data.get(&"attack_stat"):
 				score += float(mod.get(&"flat"))
@@ -853,12 +895,13 @@ func _progress() -> String:
 	if _gather:
 		extra += " harvests=%d harvests_min=%.1f" % [_harvests, _harvests * 60.0 / maxf(_time, 1.0)]
 	return (
-		"level=%d xp=%d xp_min=%d weapon=%s talents=%d skills=%s%s"
+		"level=%d xp=%d xp_min=%d weapon=%s arrows=%d talents=%d skills=%s%s"
 		% [
 			character.get(&"level"),
 			character.get(&"xp"),
 			roundi((_total_xp(character) - _xp_start) * 60.0 / maxf(_time, 1.0)),
 			weapon.get(&"item").get(&"id") if weapon else "-",
+			_arrows_start - _arrows(character),
 			character.get(&"talents").call(&"points_spent"),
 			skills,
 			extra

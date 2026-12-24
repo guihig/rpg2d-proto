@@ -25,8 +25,10 @@ const RARITY_NAMES: Dictionary[Rarity, String] = {
 @export var icon: Texture2D
 @export var rarity: Rarity = Rarity.COMMON
 @export_range(1, 999) var stack_size: int = 1
-## Sell value in gold.
+## Sell value in gold, for a whole `bundle`.
 @export var value: int = 1
+## Shops trade this many at a time (arrows come by the sheaf).
+@export_range(1, 999) var bundle: int = 1
 @export_multiline var description: String
 ## Consumables: HP restored when used (0 = not usable).
 @export var heal_amount: int = 0

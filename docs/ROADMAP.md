@@ -157,6 +157,9 @@ Follow-ups noticed during M2 (not blocking):
     shop, stash, crafting; dialogue, title and character creator in the same look
 - [x] Pixel font everywhere at its own size on whole pixels, and since 2026-12-24 an original one:
   Lantern (small text) and Lantern Sign (names and headings)
+- [x] Ranged weapons and arrows: a ranged slot (bows and crossbows for ranger, warrior and rogue,
+  wands for the casters), arrows to buy or craft, C to shoot, 13 new weapons, and magic shots
+  that look, sound and act differently from thrown and shot things
 - [ ] Art follow-ups: attack frames, particles
 
 ## Milestone 4+

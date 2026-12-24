@@ -11,4 +11,5 @@ damage = 4
 waves = 2
 wave_delay = 0.5
 rotation_per_wave_degrees = 13.0
+look = &"stone"
 windup = 0.45

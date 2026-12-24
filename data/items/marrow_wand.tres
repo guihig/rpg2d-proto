@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="EquipmentData" format=3]
 
-[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_bbfu4"]
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_bbfu4"]
 [ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_ts438"]
 [ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_7otvh"]
 [ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_3to41"]
@@ -11,18 +11,16 @@ region = Rect2(208, 1104, 16, 16)
 
 [sub_resource type="Resource" id="Resource_a8ay7"]
 script = ExtResource("3_7otvh")
-stat = &"magic"
-flat = 7.0
-
-[sub_resource type="Resource" id="Resource_qy8nj"]
-script = ExtResource("3_7otvh")
 stat = &"crit_chance"
 flat = 0.06
 
 [resource]
 script = ExtResource("4_3to41")
+slot = 9
 weapon_type = &"wand"
-modifiers = Array[ExtResource("3_7otvh")]([SubResource("Resource_a8ay7"), SubResource("Resource_qy8nj")])
+modifiers = Array[ExtResource("3_7otvh")]([SubResource("Resource_a8ay7")])
+shot_damage = 4
+shot_look = &"gloom"
 affix_pool = ExtResource("1_bbfu4")
 dropped_by = "the Marrow Choir"
 id = &"marrow_wand"

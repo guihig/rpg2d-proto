@@ -34,6 +34,8 @@ const ACTIONS: Dictionary = {
 	],
 	# Hold to charge, release to fire the charged attack (handled in code).
 	"attack": [["key", KEY_J], ["mouse", MOUSE_BUTTON_LEFT], ["joy", JOY_BUTTON_X]],
+	# The bow, crossbow or wand (casters and the ranger also shoot with "attack").
+	"shoot": [["key", KEY_C], ["mouse", MOUSE_BUTTON_MIDDLE], ["joy", JOY_BUTTON_RIGHT_STICK]],
 	"dodge": [["key", KEY_SPACE], ["key", KEY_K], ["joy", JOY_BUTTON_B]],
 	"interact": [["key", KEY_E], ["joy", JOY_BUTTON_A]],
 	"quick_potion": [["key", KEY_Q], ["joy", JOY_BUTTON_Y]],
@@ -48,7 +50,8 @@ const ACTIONS: Dictionary = {
 	"talents": [["key", KEY_T]],
 	# Breaks an enemy's cast (ClassInterrupt).
 	"interrupt": [["key", KEY_F], ["mouse", MOUSE_BUTTON_RIGHT], ["joy", JOY_BUTTON_LEFT_STICK]],
-	"world_map": [["key", KEY_M], ["joy", JOY_BUTTON_RIGHT_STICK]],
+	# So is the map.
+	"world_map": [["key", KEY_M]],
 	"quests": [["key", KEY_L]],
 	"skill_page": [["key", KEY_P]],
 	# While the book is open: turn to the page before or after.

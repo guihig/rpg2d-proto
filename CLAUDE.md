@@ -35,7 +35,7 @@ Read these before working on a feature:
 - Resolution: 480×270 internal viewport, integer-scaled. Stretch mode `canvas_items`, aspect
   `keep`, nearest filtering.
 - Tile grid: **16×16**. All art is original: the atlas `assets/tilesets/world_atlas.png`
-  (16×85 slots) and the hero sheet `assets/sprites/characters.png` (24×24 native pixel
+  (16×86 slots) and the hero sheet `assets/sprites/characters.png` (24×24 native pixel
   frames), generated
   by `tools/build_art.gd` from `assets/_source/palette.gpl` and the pixel maps in
   `assets/_source/art/*.txt` and `assets/_source/heroes/*.txt`. Style rules and the slot map are in
@@ -148,7 +148,8 @@ folder. One-off tools: `nix shell nixpkgs#xvfb-run`, `nix shell --inputs-from . 
   (hunts path with A* and get a zone weapon; it prints `xp_min` for balance checks;
   `gather` also picks herb patches and veins and prints `harvests`; `night` starts at
   22:00, `dusk` at 19:00; it casts class skills when they fit and prints `skills=`,
-  `noskills` turns that off; `gear=4` wears a full legendary set in hunt modes)
+  `noskills` turns that off; hunters carry 500 arrows (`arrows=<N>`), melee
+  classes shoot on the way in (`noshoot`: never); `gear=4` wears a full legendary set in hunt modes)
 - Dungeon bot: `godot --headless --path . --fixed-fps 60 -s tools/autoplay_dungeon.gd -- <secs> <class> [burrows|hollow|heart] [route=<boss>,..] [at=<boss>] [lv<N>] [gear=<0-4>] [seed=<N>]`
   (walks from boss to boss; prints each fight's length, deaths and drops; `at` starts at one
   boss's door; level, gear and potions default to what fits the dungeon; a full clear takes
@@ -258,6 +259,15 @@ Key hooks:
   `SkillDash` state. Add or tune skills in `tools/content/skill_content.gd` (icons in
   `assets/_source/art/skills.txt`), then rebuild art + content. HUD slots in `HeroBar`;
   the book has a Skills page (`SkillScreen`; key 1 flips between it and the talents).
+- **Ranged weapons:** slot `RANGED`, action `shoot` (C). Everything in
+  `tools/content/ranged_content.gd`: weapons (`shot` = damage of shots only), arrows (`AmmoData`),
+  shops, recipes, which look each pattern has (`LOOKS`) and which spells home. `Quiver` (which
+  arrow, how many, why not), `Shots.build` (class pattern + weapon + arrow). Arrows never drop;
+  shops trade them by the sheaf (`ItemData.bundle`). Without arrows the ranger swings the spear:
+  a test that clears the inventory must give arrows back to see shots.
+- **Shots, things or magic:** `BulletPattern.look` → `ProjectileLooks` (physical: shadow, sticks;
+  magic: glow, `homing`, half of defense). A new pattern needs a look (tested); draw it in
+  `assets/_source/projectiles.txt`, then rebuild art.
 - **Enemy roles, casts, interrupts:** all in `tools/content/enemy_roles.gd` (runs last in
   build_content): `ROLES`, quick `SHOTS`, `SPELLS` (`SpellData`, `data/spells/`) and
   `BOSS_CASTS`. A new enemy needs a row there; a CASTER must have an interruptible spell and
@@ -298,7 +308,7 @@ Key hooks:
   sheet layout in `EnemySheet`; build_art writes `enemies.png`, `companions.png` and `bosses.png`. States emit
   `Enemy.acted` (windup, strike, cast, hurt, idle) and `Enemy.face()` sets `facing`;
   `EnemyAnimator` picks frames and view. `EnemySheet.top_of(sprite)` = top of the drawing.
-- **Gear pool:** 199 pieces, common to legendary (60 of them only from dungeon bosses). Weapons and drop chances per rarity:
+- **Gear pool:** 212 pieces, common to legendary (60 of them only from dungeon bosses). Weapons and drop chances per rarity:
   `tools/content/weapon_content.gd` (`gear` table for early zones, `gear_fine` from level 5).
   Legendaries have a power: `EquipmentData.specials` (the same names talents use; worn gear is
   added into `TalentBook.value`) + `power_text`, and `made_for` a class (drops lean to it,

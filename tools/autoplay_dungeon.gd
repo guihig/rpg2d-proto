@@ -4,7 +4,7 @@ extends "res://tools/autoplay.gd"
 ## when it dies.
 ##   godot --headless --path . --fixed-fps 60 -s tools/autoplay_dungeon.gd -- <secs> <class>
 ##     [burrows|hollow|heart] [route=<boss>,<boss>..] [at=<boss>] [lv<N>] [gear=<0-4>] [seed=<N>]
-##     [noskills] [nointerrupt] [notalents]
+##     [arrows=<N>] [noshoot] [noskills] [nointerrupt] [notalents]
 ## The dungeon is the Hollow unless you say otherwise. "route" is the order of the
 ## bosses (default: every lieutenant, then the last boss). "at" starts at the
 ## door of one boss, to test that fight. Level and weapon fit the dungeon unless
@@ -37,6 +37,7 @@ func _initialize() -> void:
 	_no_skills = "noskills" in args
 	_no_interrupt = "nointerrupt" in args
 	_no_talents = "notalents" in args
+	_no_shooting = "noshoot" in args
 	var dungeon: String = "hollow"
 	for arg: String in args:
 		if DUNGEONS.has(arg):
@@ -60,6 +61,8 @@ func _initialize() -> void:
 	_gear_up(character, plan[2], args)
 	if plan[4] >= 0 and not "gear=" in " ".join(args):
 		_wear_set(character, plan[4])
+	_give_arrows(character, plan[2], args)
+	_arrows_start = _arrows(character)
 	character.get(&"inventory").call(&"add", load("res://data/items/health_potion.tres"), plan[3])
 	_hunt = true
 	_xp_start = _total_xp(character)

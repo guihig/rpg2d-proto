@@ -233,7 +233,7 @@ const WEAPONS: Dictionary[StringName, Array] = {
 		"Marrow Wand",
 		&"wand",
 		"EPIC",
-		[[&"magic", 7], [&"crit_chance", 0.06]],
+		[[&"shot", 4], [&"crit_chance", 0.06]],
 		"The tune in it has no end, only rests.",
 		&"marrow_choir"
 	],
