@@ -2,8 +2,7 @@ class_name EnemyAnimator
 extends FrameAnimator
 ## Animates an Enemy or Boss from what it does: `Enemy.acted` starts a wind-up,
 ## strike, cast or flinch; between those it walks or stands by its velocity and
-## looks along `Enemy.facing`. Sheets: EnemySheet (bosses have one view, so they
-## only turn left and right).
+## looks along `Enemy.facing`. Sheet: EnemySheet. Bosses: BossAnimator.
 
 ## Slower than this (px/s) it stands.
 const MOVING: float = 6.0
@@ -57,9 +56,5 @@ func _process(delta: float) -> void:
 
 
 func _turn() -> void:
-	if sprite == null:
-		return
-	if sprite.hframes == HERO_FRAMES:
+	if sprite != null:
 		face(_enemy.facing)
-	elif absf(_enemy.facing.x) > 0.01:
-		sprite.flip_h = _enemy.facing.x < 0.0

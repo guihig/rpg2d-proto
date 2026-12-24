@@ -131,6 +131,8 @@ folder. One-off tools: `nix shell nixpkgs#xvfb-run`, `nix shell --inputs-from . 
 - Input map: `godot --headless -s tools/setup_input_map.gd` (edit ACTIONS there, not
   project.godot)
 - Art atlas: `godot --headless -s tools/build_art.gd`, then `godot --headless --import`
+- Bosses (models in `tools/content/boss_models_*.gd`): `godot --headless -s tools/build_bosses.gd`,
+  then `godot --headless --import`
 - Fonts (letters in `assets/_source/fonts/*.txt`): `godot --headless -s tools/build_fonts.gd`,
   then `godot --headless --import`
 - Sound and music: `godot --headless -s tools/build_audio.gd [-- sfx|ambience|music|<piece>..]`
@@ -295,9 +297,12 @@ Key hooks:
   Armor found as loot has its own files: `GearLooksLoot`, `heroes/gear_loot.txt`
   (pieces can copy and recolor others), `tools/content/armor_loot.gd`.
 - **Enemy art:** pieces in `assets/_source/enemies/*.txt`, rigs in `tools/content/enemy_rigs.gd`,
-  sheet layout in `EnemySheet`; build_art writes `enemies.png`, `companions.png` and `bosses.png`. States emit
+  sheet layout in `EnemySheet`; build_art writes `enemies.png` and `companions.png`. States emit
   `Enemy.acted` (windup, strike, cast, hurt, idle) and `Enemy.face()` sets `facing`;
   `EnemyAnimator` picks frames and view. `EnemySheet.top_of(sprite)` = top of the drawing.
+- **Boss art:** solid models (`tools/content/boss_models_*.gd`, `BossCanvas`, `BossPose`) drawn from
+  three views into `bosses.png` by build_bosses; layout in `BossSheet`, played by `BossAnimator`
+  (also `rear`, `charge`, `release`, `roar`). A new boss needs a model and a row in `BossSheet`.
 - **Gear pool:** 199 pieces, common to legendary (60 of them only from dungeon bosses). Weapons and drop chances per rarity:
   `tools/content/weapon_content.gd` (`gear` table for early zones, `gear_fine` from level 5).
   Legendaries have a power: `EquipmentData.specials` (the same names talents use; worn gear is

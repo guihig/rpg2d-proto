@@ -76,7 +76,7 @@ func _check_phase() -> void:
 func _roar() -> void:
 	step = Step.ROAR
 	_timer = boss.boss_data().roar_time
-	boss.acted.emit(&"cast", _timer)
+	boss.acted.emit(&"roar", _timer)
 	_attack_index = 0
 	boss.hurtbox.invulnerable = true
 	boss.sprite.modulate = Color(1.6, 0.7, 0.7)
@@ -162,8 +162,9 @@ func _start_windup() -> void:
 		_windup_total = spell.cast_time
 		boss.caster.begin(spell)
 	_timer = _windup_total
-	var swings: bool = attack == "slam" or attack == "charge"
-	boss.acted.emit(&"windup" if swings else &"cast", _windup_total)
+	boss.face(boss.direction_to_target())
+	var show: StringName = {"slam": &"windup", "charge": &"rear"}.get(attack, &"cast")
+	boss.acted.emit(show, _windup_total)
 
 
 func _windup(delta: float) -> void:
@@ -216,7 +217,11 @@ func _perform() -> void:
 		"blink":
 			boss.blink()
 			_timer = 0.25
-	boss.acted.emit(&"strike", _timer + RECOVER_TIME)
+	if attack == "charge":
+		boss.acted.emit(&"charge", _timer)
+	else:
+		boss.face(aim)
+		boss.acted.emit(&"strike" if attack == "slam" else &"release", _timer + RECOVER_TIME)
 	boss.queue_redraw()
 
 
@@ -235,6 +240,7 @@ func _end_attack() -> void:
 	boss.charge_hitbox.deactivate()
 	if attack == "charge":
 		boss.movement.set_velocity(Vector2.ZERO)
+		boss.acted.emit(&"idle", 0.0)
 	step = Step.RECOVER
 	_timer = RECOVER_TIME
 
