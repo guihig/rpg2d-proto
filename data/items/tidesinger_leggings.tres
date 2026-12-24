@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_qwfjg"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_dxw58"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_3k1mt"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_d18ga"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_v2pij"]
+atlas = ExtResource("2_dxw58")
+region = Rect2(32, 2240, 16, 16)
+
+[sub_resource type="Resource" id="Resource_pw6ts"]
+script = ExtResource("3_3k1mt")
+stat = &"magic"
+flat = 1.0
+
+[sub_resource type="Resource" id="Resource_ur7ov"]
+script = ExtResource("3_3k1mt")
+stat = &"max_hp"
+flat = 5.0
+
+[resource]
+script = ExtResource("4_d18ga")
+slot = 7
+modifiers = Array[ExtResource("3_3k1mt")]([SubResource("Resource_pw6ts"), SubResource("Resource_ur7ov")])
+affix_pool = ExtResource("1_qwfjg")
+look = &"tidesinger_leggings"
+id = &"tidesinger_leggings"
+display_name = "Tidesinger Leggings"
+icon = SubResource("AtlasTexture_v2pij")
+rarity = 2
+value = 60
+description = "Hemmed with the smallest shells."

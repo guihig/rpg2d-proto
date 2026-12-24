@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_3okwf"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_pqiqh"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_7w6gb"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_4mhyu"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lrseq"]
+atlas = ExtResource("2_pqiqh")
+region = Rect2(176, 2256, 16, 16)
+
+[sub_resource type="Resource" id="Resource_ouf3w"]
+script = ExtResource("3_7w6gb")
+stat = &"magic"
+flat = 5.0
+
+[sub_resource type="Resource" id="Resource_l4f58"]
+script = ExtResource("3_7w6gb")
+stat = &"max_hp"
+flat = 5.0
+
+[resource]
+script = ExtResource("4_4mhyu")
+weapon_type = &"staff"
+modifiers = Array[ExtResource("3_7w6gb")]([SubResource("Resource_ouf3w"), SubResource("Resource_l4f58")])
+affix_pool = ExtResource("1_3okwf")
+id = &"beaconwood_staff"
+display_name = "Beaconwood Staff"
+icon = SubResource("AtlasTexture_lrseq")
+rarity = 2
+value = 60
+description = "Sailors turn toward it without knowing why."

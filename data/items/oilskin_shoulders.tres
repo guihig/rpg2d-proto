@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_xxut6"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_l1ytp"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_ufn7n"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_tldjl"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q5l5w"]
+atlas = ExtResource("2_l1ytp")
+region = Rect2(16, 2224, 16, 16)
+
+[sub_resource type="Resource" id="Resource_7wmbp"]
+script = ExtResource("3_ufn7n")
+stat = &"max_hp"
+flat = 4.0
+
+[resource]
+script = ExtResource("4_tldjl")
+slot = 4
+modifiers = Array[ExtResource("3_ufn7n")]([SubResource("Resource_7wmbp")])
+affix_pool = ExtResource("1_xxut6")
+look = &"oilskin_shoulders"
+id = &"oilskin_shoulders"
+display_name = "Oilskin Shoulders"
+icon = SubResource("AtlasTexture_q5l5w")
+rarity = 1
+value = 20
+description = "Smells of tar and tea."

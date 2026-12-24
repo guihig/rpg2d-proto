@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="1_5i82x"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_7mws7"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1pwsl"]
+atlas = ExtResource("1_5i82x")
+region = Rect2(160, 2208, 16, 16)
+
+[resource]
+script = ExtResource("2_7mws7")
+id = &"burrhorn_fleece"
+display_name = "Burrhorn Fleece"
+icon = SubResource("AtlasTexture_1pwsl")
+stack_size = 99
+value = 6
+description = "Half wool, half burrs."

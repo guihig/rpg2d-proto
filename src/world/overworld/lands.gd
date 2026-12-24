@@ -6,6 +6,11 @@ extends RefCounted
 ## waystones only reach inside one land. The hero's is Character.land.
 
 const HOME: StringName = &"hearthlands"
+## Where a new hero can start (the creator's Home row): land -> [town, one line about it].
+const HOMES: Dictionary[StringName, Array] = {
+	&"hearthlands": ["Haven", "Haven, a walled town between meadow and wood"],
+	&"skerrows": ["Driftholm", "Driftholm, a harbor on the windy islands"],
+}
 ## The harbor city where all ships meet: every harbor has a ship to it, and it has
 ## ships to every land.
 const HUB: StringName = &"midwater"
@@ -23,7 +28,17 @@ const ALL: Dictionary[StringName, Dictionary] = {
 		"port": "the old ferry, east of Haven",
 		"levels": Vector2i(1, 9),
 		"chart": Vector2(70, 92),
-		"near": [&"amberlands"],
+		"near": [&"skerrows", &"amberlands"],
+	},
+	&"skerrows":
+	{
+		"name": "The Skerrows",
+		"scene": "res://src/world/overworld/skerrows.tscn",
+		"picture": "res://assets/sprites/world_map_skerrows.png",
+		"port": "Driftholm",
+		"levels": Vector2i(1, 12),
+		"chart": Vector2(66, 34),
+		"near": [&"hearthlands"],
 	},
 	&"amberlands":
 	{

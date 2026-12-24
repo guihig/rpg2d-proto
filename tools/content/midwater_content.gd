@@ -1,6 +1,6 @@
 extends RefCounted
 ## Midwater (tools/content/midwater_layout.gd) for tools/build_content.gd: the
-## chandlery's stock, a forge, a cauldron and a workbench that know the recipes of both older towns,
+## chandlery's stock, a forge, a cauldron and a workbench that know the recipes of every other town,
 ## and the lightkeeper's quests. Runs after the lands it collects from.
 
 const EXPLORE: QuestObjective.Kind = QuestObjective.Kind.EXPLORE
@@ -38,21 +38,21 @@ func build(items: Dictionary[StringName, ItemData]) -> void:
 		"Bram's Forge",
 		&"smithing",
 		"Two towns' worth of tricks and one hammer. What'll it be?",
-		["haven_forge", "amber_forge"]
+		["haven_forge", "skerry_forge", "amber_forge"]
 	)
 	_book(
 		&"midwater_cauldron",
 		"Nerys' Cauldron",
 		&"alchemy",
 		"Sweet water in the kettle, salt water in the sea. Don't mix them up.",
-		["haven_cauldron", "amber_cauldron"]
+		["haven_cauldron", "skerry_cauldron", "amber_cauldron"]
 	)
 	_book(
 		&"midwater_workbench",
 		"Runa's Workbench",
 		&"leatherworking",
 		"I sew sails for ships that come back. Mostly. Sit, there's room.",
-		["haven_workbench", "amber_workbench"]
+		["haven_workbench", "skerry_workbench", "amber_workbench"]
 	)
 	_quests(items)
 

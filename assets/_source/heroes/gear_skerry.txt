@@ -1,0 +1,51 @@
+# The armor of the Skerrows worn (GearLooksSkerry). Format: see body.txt; "all" and
+# "from=" as in gear_loot.txt.
+
+# --- Oilskin: tarred yellow cloth against the spray --------------------
+
+@ head_gear.oilskin_hat all 3 3
+......YzzzYy......
+.....YzzYYYYy.....
+....YzYYYYYYyy....
+....mmmmmmmmmm....
+.yYYYYYYYYYYYYyyy.
+.YYYYYYYYYYYYYyyy.
+.yyy..........yyy.
+
+@ shoulders.oilskin_shoulders all from=shoulders.iron_pauldrons swap=3y,4Y,5z
+
+@ torso.oilskin_coat all from=torso.leather_jerkin swap=jY,ny,lz,00,Ym,z0
+
+# --- Saltwool: thick knits, sea blue on cream --------------------------
+
+@ head_gear.saltwool_hood all from=head_gear.woodland_hood swap=GA,hw,ga
+
+@ mantle.saltwool_shawl all from=mantle.elder_shawl swap=PB,vc,pb,zw
+
+@ torso.saltwool_robe all from=torso.apprentice_robe swap=cA,Ba,w5,5a,YB,yb,zc
+
+# --- Bellwright: cast bronze gone green at the edges -------------------
+
+@ head_gear.bellwright_helm all from=head_gear.knights_greathelm swap=3m,4l,5j,w0,YT,yt,zu,By,bn,cY
+
+@ shoulders.bellwright_pauldrons all from=shoulders.iron_pauldrons swap=3m,4l,5j
+
+@ torso.bellwright_plate all from=torso.squire_mail swap=4l,5j,3m,RT,qu,Yt,yn,zu
+
+# --- Tidesinger: green water, white foam -------------------------------
+
+@ head_gear.tidesinger_hat all from=head_gear.pointed_hat swap=PT,vu,pt,y4,Y5,zw
+
+@ mantle.tidesinger_mantle all from=mantle.moss_mantle swap=hw,G5,gT
+
+@ torso.tidesinger_robe all from=torso.apprentice_robe swap=cT,Bt,wu,5u,Yw,y5,zw
+
+# --- Cloaks ------------------------------------------------------------
+
+@ cloak.gannet_cloak all from=cloak.green_cloak swap=G5,g4,hw
+
+@ mantle.gannet_cloak all from=mantle.green_cloak swap=hw,qz,RY
+
+@ cloak.fogbank_cloak all from=cloak.green_cloak swap=G3,g2,h4
+
+@ mantle.fogbank_cloak all from=mantle.green_cloak swap=h4,qu,RT

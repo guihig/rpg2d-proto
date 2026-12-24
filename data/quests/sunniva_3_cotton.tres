@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_nawch"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_0iwxq"]
+[ext_resource type="Resource" path="res://data/items/superior_potion.tres" id="3_qr5vo"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="4_k3kiq"]
+
+[sub_resource type="Resource" id="Resource_tunwx"]
+script = ExtResource("1_nawch")
+kind = 1
+target = &"moorcotton"
+count = 5
+label = "Moor cotton"
+
+[resource]
+script = ExtResource("4_k3kiq")
+id = &"sunniva_3_cotton"
+title = "Where the Ground Eats You"
+giver = "Old Sunniva"
+objectives = Array[ExtResource("1_nawch")]([SubResource("Resource_tunwx")])
+requires = Array[StringName]([&"sunniva_2_brew"])
+offer_lines = PackedStringArray("The strong brews need moor cotton. White tufts, over the bridge in Kelpmoor.", "You\'ll need Herbalism 3 and dry socks. Bring me five. Tufts, not socks.")
+reminder_lines = PackedStringArray("Five moor cotton from Kelpmoor. Step where it grows, never next to it.")
+complete_lines = PackedStringArray("Soft as a lie. With this you can brew the greater kind yourself.")
+reward_gold = 60
+reward_xp = 100
+reward_items = Array[ExtResource("2_0iwxq")]([ExtResource("3_qr5vo")])

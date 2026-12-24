@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_f7ukb"]
+[ext_resource type="Resource" path="res://data/items/iron_bar.tres" id="2_1bc4a"]
+[ext_resource type="Resource" path="res://data/items/spider_silk.tres" id="3_556ye"]
+[ext_resource type="Resource" path="res://data/items/wicker_shield.tres" id="4_jmghr"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="5_by7yv"]
+
+[sub_resource type="Resource" id="Resource_pm2n8"]
+script = ExtResource("1_f7ukb")
+item = ExtResource("2_1bc4a")
+
+[sub_resource type="Resource" id="Resource_taxfl"]
+script = ExtResource("1_f7ukb")
+item = ExtResource("3_556ye")
+count = 2
+
+[resource]
+script = ExtResource("5_by7yv")
+id = &"skerry_wicker_shield"
+output = ExtResource("4_jmghr")
+ingredients = Array[ExtResource("1_f7ukb")]([SubResource("Resource_pm2n8"), SubResource("Resource_taxfl")])
+gold_cost = 8
+xp = 35

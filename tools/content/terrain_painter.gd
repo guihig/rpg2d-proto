@@ -20,6 +20,11 @@ const RED_ROW: int = 87
 const OASIS_ROW: int = 88
 const SAND_PLATEAU_ROW: int = 89
 const RED_PLATEAU_ROW: int = 90
+const TURF_ROW: int = 132
+const HEATH_ROW: int = 133
+const SHINGLE_ROW: int = 134
+const TURF_PLATEAU_ROW: int = 135
+const SHINGLE_PLATEAU_ROW: int = 136
 const TILE: int = 16
 ## Rows between a terrain's variants (see art_terrain.gd).
 const VARIANT_OFFSET: int = 5

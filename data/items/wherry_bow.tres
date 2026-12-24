@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_gvs4a"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_so1br"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_6jxee"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_m5xjy"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fkc7i"]
+atlas = ExtResource("2_so1br")
+region = Rect2(32, 2272, 16, 16)
+
+[sub_resource type="Resource" id="Resource_re8wk"]
+script = ExtResource("3_6jxee")
+stat = &"max_hp"
+flat = 3.0
+
+[resource]
+script = ExtResource("4_m5xjy")
+slot = 9
+weapon_type = &"bow"
+modifiers = Array[ExtResource("3_6jxee")]([SubResource("Resource_re8wk")])
+shot_damage = 2
+affix_pool = ExtResource("1_gvs4a")
+id = &"wherry_bow"
+display_name = "Wherry Bow"
+icon = SubResource("AtlasTexture_fkc7i")
+rarity = 1
+value = 20
+description = "Bent from an oar that lost its boat."

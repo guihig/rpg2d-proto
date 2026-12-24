@@ -1,7 +1,7 @@
 # rpg2d (working title)
 
 Single-player top-down **2D action RPG** built with **Godot 4 (GDScript)**: an open world
-(two lands so far, joined by ships through the harbor city Midwater; the town Haven in the first), instanced dungeons and bosses. (A side-view platformer mode existed and was removed on
+(three lands so far, joined by ships through the harbor city Midwater; a hero starts in Haven or Driftholm), instanced dungeons and bosses. (A side-view platformer mode existed and was removed on
 2026-12-21; it is in git history.)
 
 Original game. The feel is inspired by Shining Soul II (GBA), Realm of the Mad God, World of
@@ -35,7 +35,7 @@ Read these before working on a feature:
 - Resolution: 480×270 internal viewport, integer-scaled. Stretch mode `canvas_items`, aspect
   `keep`, nearest filtering.
 - Tile grid: **16×16**. All art is original: the atlas `assets/tilesets/world_atlas.png`
-  (16×128 slots) and the hero sheet `assets/sprites/characters.png` (24×24 native pixel
+  (16×144 slots) and the hero sheet `assets/sprites/characters.png` (24×24 native pixel
   frames), generated
   by `tools/build_art.gd` from `assets/_source/palette.gpl` and the pixel maps in
   `assets/_source/art/*.txt` and `assets/_source/heroes/*.txt`. Style rules and the slot map are in
@@ -139,14 +139,14 @@ folder. One-off tools: `nix shell nixpkgs#xvfb-run`, `nix shell --inputs-from . 
   (needs ffmpeg; about a minute for all), then `godot --headless --import`
 - Tileset + test room: `godot --headless -s tools/build_test_room.gd` (also defines the tile
   collision: SOLID, PROPS)
-- Open world (layouts: `tools/content/world_layout.gd` with Haven, `amber_layout.gd`, `midwater_layout.gd`):
-  `godot --headless -s tools/build_world.gd [-- <hearthlands|amberlands|midwater>]` (writes the land's map,
+- Open world (layouts: `tools/content/world_layout.gd` with Haven, `amber_layout.gd`, `midwater_layout.gd`, `skerry_layout.gd`):
+  `godot --headless -s tools/build_world.gd [-- <hearthlands|amberlands|midwater|skerrows>]` (writes the land's map,
   scene, `data/zones/` and map picture; then `godot --headless --import`)
   · Dungeons:
   `godot --headless -s tools/build_dungeons.gd [-- <burrows|hollow|heart|cistern|tombs>]`
 - Content: `godot --headless -s tools/build_content.gd` (OVERWRITES `data/`; normally edit the
   .tres instead)
-- Top-down bot: `godot --headless --path . -s tools/autoplay.gd -- <secs> <class> [hub|meadow|wood|mire|ridge|coast|palms|dunes|mesa] [noecho] [noskills] [nointerrupt] [notalents] [build=<talent key>,..] [lv<N>] [gear=<0-4>] [gather] [night|dusk]`
+- Top-down bot: `godot --headless --path . -s tools/autoplay.gd -- <secs> <class> [hub|meadow|wood|mire|ridge|coast|palms|dunes|mesa|drift|kelp|bell|storm] [noecho] [noskills] [nointerrupt] [notalents] [build=<talent key>,..] [lv<N>] [gear=<0-4>] [gather] [night|dusk]`
   (hunts path with A* and get a zone weapon; it prints `xp_min` for balance checks;
   `gather` also picks herb patches, works veins and skins bodies and prints `harvests`, `veins` and `skins`; `night` starts at
   22:00, `dusk` at 19:00; it casts class skills when they fit and prints `skills=`,
@@ -203,12 +203,16 @@ Milestones 0–2 are done. Milestone 3 (vertical slice) is mostly done:
   Amber (shop, stash, forge, cauldron), Saltwind Coast, Palmshade, Gildsand and Redstep Mesa, nine
   enemies, 12 quests, four herbs, 117 pieces of tier 2 gear (50 only from its two dungeons).
   Its raid, the Kiln, is not built.
+- **The Skerrows** (levels 1–12): the second starting land, four islands joined by bridges. Driftholm
+  (shop, stash, forge, cauldron, workbench), Kelpmoor, Bellcliff and Stormshoal, ten enemies, 16 quests, four
+  herbs, 46 pieces of tier 1 gear. Its dungeons, the Drowned Belfry and the Gullet, are not built.
 - **Midwater:** the safe harbor island where all ships meet (shop, stash, forge, cauldron, inn,
-  lighthouse, two quests). Level cap 50; the plan for 11 more lands is in `docs/OPEN_WORLD.md`.
+  lighthouse, two quests). Level cap 50; the plan for ten more lands is in `docs/OPEN_WORLD.md`.
 
 Key hooks:
 - **Lands:** `Lands.ALL` (id → name, scene, picture); the hero's is `Character.land`. A land is a
-  layout file with the constants of `world_layout.gd`, built by `LandBuilder`. Ships are
+  layout file with the constants of `world_layout.gd`, built by `LandBuilder`; its content extends
+  `land_content.gd`. `Lands.HOMES`: where a new hero can start (the creator's Home row). Ships are
   `Ferry` gates that open the sea chart (`SeaChartScreen`; routes in `Lands`); waystones and fast travel stay inside a land. The Amberlands' enemies, herbs,
   shops and quests: `amber_content.gd`; gear: `amber_items.gd`, `GearLooksAmber`; town: `port_painter.gd`.
 - **Gear tiers:** `EquipmentData.tier` (1 Hearthlands, 2 Amberlands). Drops, class swaps and
@@ -349,7 +353,7 @@ Key hooks:
 - **Boss art:** solid models (`tools/content/boss_models_*.gd`, `BossCanvas`, `BossPose`) drawn from
   three views into `bosses.png` by build_bosses; layout in `BossSheet`, played by `BossAnimator`
   (also `rear`, `charge`, `release`, `roar`). A new boss needs a model and a row in `BossSheet`.
-- **Gear pool:** 369 pieces, common to legendary (116 of them only from dungeon bosses, 129 of tier 2, 30 leather ones only from workbenches). Weapons and drop chances per rarity:
+- **Gear pool:** 415 pieces, common to legendary (116 of them only from dungeon bosses, 129 of tier 2, 30 leather ones only from workbenches). Weapons and drop chances per rarity:
   `tools/content/weapon_content.gd` (`gear` table for early zones, `gear_fine` from level 5).
   Legendaries have a power: `EquipmentData.specials` (the same names talents use; worn gear is
   added into `TalentBook.value`) + `power_text`, and `made_for` a class (drops lean to it,
@@ -360,7 +364,7 @@ Key hooks:
   `legendary_sets.gd`); the build writes `EquipmentData.set_id`. Shown by `ItemTooltip.set_lines`.
 
 Next (from the roadmap):
-- The next lands: see "Lands" in `docs/OPEN_WORLD.md`. First the Skerrows (1–12), then
+- The next lands: see "Lands" in `docs/OPEN_WORLD.md`. First the Skerrows' two dungeons, then
   the Greenmaw and the Kiln.
 - Audio: tune by ear; art follow-ups.
 - Talent wheel follow-ups: saved builds; the mage in the raid.

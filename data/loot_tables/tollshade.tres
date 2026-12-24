@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="LootTable" format=3]
+
+[ext_resource type="Script" path="res://src/items/loot_entry.gd" id="1_ewpi7"]
+[ext_resource type="Resource" path="res://data/loot_tables/potions.tres" id="2_1j7kl"]
+[ext_resource type="Resource" path="res://data/loot_tables/gear_fine.tres" id="3_flirf"]
+[ext_resource type="Resource" path="res://data/items/shade_essence.tres" id="4_65jdj"]
+[ext_resource type="Resource" path="res://data/items/spirit_shard.tres" id="5_meosh"]
+[ext_resource type="Script" path="res://src/items/loot_table.gd" id="6_4tybh"]
+
+[sub_resource type="Resource" id="Resource_f62na"]
+script = ExtResource("1_ewpi7")
+sub_table = ExtResource("2_1j7kl")
+weight = 3
+
+[sub_resource type="Resource" id="Resource_16ecv"]
+script = ExtResource("1_ewpi7")
+sub_table = ExtResource("3_flirf")
+weight = 2
+
+[sub_resource type="Resource" id="Resource_sm3ct"]
+script = ExtResource("1_ewpi7")
+item = ExtResource("4_65jdj")
+weight = 3
+max_count = 2
+
+[sub_resource type="Resource" id="Resource_crbup"]
+script = ExtResource("1_ewpi7")
+item = ExtResource("5_meosh")
+weight = 2
+max_count = 2
+
+[resource]
+script = ExtResource("6_4tybh")
+nothing_weight = 14
+entries = Array[ExtResource("1_ewpi7")]([SubResource("Resource_f62na"), SubResource("Resource_16ecv"), SubResource("Resource_sm3ct"), SubResource("Resource_crbup")])

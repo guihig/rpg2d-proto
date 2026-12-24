@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_krnor"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_lcdfd"]
+[ext_resource type="Resource" path="res://data/items/greater_potion.tres" id="3_de0ac"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="4_0lfsv"]
+
+[sub_resource type="Resource" id="Resource_mqux2"]
+script = ExtResource("1_krnor")
+kind = 1
+target = &"seathrift"
+count = 6
+label = "Sea thrift"
+
+[resource]
+script = ExtResource("4_0lfsv")
+id = &"sunniva_1_thrift"
+title = "Pink and Stubborn"
+giver = "Old Sunniva"
+objectives = Array[ExtResource("1_krnor")]([SubResource("Resource_mqux2")])
+offer_lines = PackedStringArray("They call me old. I call me finished with bending down.", "Thrift grows all over the turf: a pink head on a thin neck. Six, please.")
+reminder_lines = PackedStringArray("Six heads of sea thrift. You can\'t miss it. It won\'t let you.")
+complete_lines = PackedStringArray("That\'s the good kind. Here, the last of what I brewed when my knees worked.")
+reward_gold = 15
+reward_xp = 25
+reward_items = Array[ExtResource("2_lcdfd")]([ExtResource("3_de0ac")])

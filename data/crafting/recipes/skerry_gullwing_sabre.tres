@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_v4m7g"]
+[ext_resource type="Resource" path="res://data/items/steel_bar.tres" id="2_oah5e"]
+[ext_resource type="Resource" path="res://data/items/shade_essence.tres" id="3_a4cug"]
+[ext_resource type="Resource" path="res://data/items/gullwing_sabre.tres" id="4_a3j6n"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="5_fnl6o"]
+
+[sub_resource type="Resource" id="Resource_qfr71"]
+script = ExtResource("1_v4m7g")
+item = ExtResource("2_oah5e")
+count = 3
+
+[sub_resource type="Resource" id="Resource_tu57p"]
+script = ExtResource("1_v4m7g")
+item = ExtResource("3_a4cug")
+count = 3
+
+[resource]
+script = ExtResource("5_fnl6o")
+id = &"skerry_gullwing_sabre"
+output = ExtResource("4_a3j6n")
+ingredients = Array[ExtResource("1_v4m7g")]([SubResource("Resource_qfr71"), SubResource("Resource_tu57p")])
+gold_cost = 40
+skill_level = 3
+xp = 90

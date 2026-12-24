@@ -12,6 +12,7 @@ extends RefCounted
 const ArmorLoot = preload("res://tools/content/armor_loot.gd")
 const AmberItems = preload("res://tools/content/amber_items.gd")
 const ArmorHide = preload("res://tools/content/armor_hide.gd")
+const SkerryItems = preload("res://tools/content/skerry_items.gd")
 const DungeonGear = preload("res://tools/content/dungeon_gear.gd")
 const ArtPuppets = preload("res://tools/content/art_puppets.gd")
 
@@ -107,6 +108,8 @@ func _def(id: StringName) -> Array:
 		return AmberItems.ARMOR[id]
 	if ArmorHide.DEFS.has(id):
 		return ArmorHide.DEFS[id]
+	if SkerryItems.ARMOR.has(id):
+		return SkerryItems.ARMOR[id]
 	return ArmorLoot.DEFS.get(id, ArmorLoot.LEGENDARIES.get(id, []))
 
 

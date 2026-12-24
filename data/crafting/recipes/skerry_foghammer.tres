@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_i3amp"]
+[ext_resource type="Resource" path="res://data/items/steel_bar.tres" id="2_8mgar"]
+[ext_resource type="Resource" path="res://data/items/shade_essence.tres" id="3_d584t"]
+[ext_resource type="Resource" path="res://data/items/foghammer.tres" id="4_3akgh"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="5_2eswp"]
+
+[sub_resource type="Resource" id="Resource_5ryjb"]
+script = ExtResource("1_i3amp")
+item = ExtResource("2_8mgar")
+count = 3
+
+[sub_resource type="Resource" id="Resource_3ahk8"]
+script = ExtResource("1_i3amp")
+item = ExtResource("3_d584t")
+count = 3
+
+[resource]
+script = ExtResource("5_2eswp")
+id = &"skerry_foghammer"
+output = ExtResource("4_3akgh")
+ingredients = Array[ExtResource("1_i3amp")]([SubResource("Resource_5ryjb"), SubResource("Resource_3ahk8")])
+gold_cost = 40
+skill_level = 3
+xp = 90

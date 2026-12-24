@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_ad6sk"]
+[ext_resource type="Resource" path="res://data/items/iron_bar.tres" id="2_b0ial"]
+[ext_resource type="Resource" path="res://data/items/spider_silk.tres" id="3_ye0my"]
+[ext_resource type="Resource" path="res://data/items/line_thrower.tres" id="4_mahss"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="5_32que"]
+
+[sub_resource type="Resource" id="Resource_7jkcv"]
+script = ExtResource("1_ad6sk")
+item = ExtResource("2_b0ial")
+count = 2
+
+[sub_resource type="Resource" id="Resource_hdt0c"]
+script = ExtResource("1_ad6sk")
+item = ExtResource("3_ye0my")
+count = 3
+
+[resource]
+script = ExtResource("5_32que")
+id = &"skerry_line_thrower"
+output = ExtResource("4_mahss")
+ingredients = Array[ExtResource("1_ad6sk")]([SubResource("Resource_7jkcv"), SubResource("Resource_hdt0c")])
+gold_cost = 20
+skill_level = 2
+xp = 60

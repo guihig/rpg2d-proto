@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="RecipeBook" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="1_fwor8"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/skerry_brew_health_potion.tres" id="2_7kx1d"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/skerry_brew_greater_potion.tres" id="3_dv108"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/skerry_brew_superior_potion.tres" id="4_7dqtc"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/skerry_brew_heather_mead.tres" id="5_t188l"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/skerry_brew_stormkelp_broth.tres" id="6_o0bxb"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_book.gd" id="7_mvnvf"]
+
+[resource]
+script = ExtResource("7_mvnvf")
+id = &"skerry_cauldron"
+display_name = "Old Sunniva's Cauldron"
+skill = &"alchemy"
+greeting = "Mind the steam. It bites the curious."
+recipes = Array[ExtResource("1_fwor8")]([ExtResource("2_7kx1d"), ExtResource("3_dv108"), ExtResource("4_7dqtc"), ExtResource("5_t188l"), ExtResource("6_o0bxb")])

@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="SpellData" format=3]
+
+[ext_resource type="Resource" path="res://data/patterns/squall_howl.tres" id="1_w2gho"]
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="2_lc5xx"]
+
+[resource]
+script = ExtResource("2_lc5xx")
+id = &"howling_gale"
+display_name = "Howling Gale"
+cast_time = 1.5
+cooldown = 6.0
+pattern = ExtResource("1_w2gho")
+power = 2.2
+density = 1.35

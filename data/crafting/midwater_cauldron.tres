@@ -1,20 +1,22 @@
 [gd_resource type="Resource" script_class="RecipeBook" format=3]
 
-[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="1_ld04m"]
-[ext_resource type="Resource" path="res://data/crafting/recipes/brew_health_potion.tres" id="2_stvd6"]
-[ext_resource type="Resource" path="res://data/crafting/recipes/brew_greater_potion.tres" id="3_ej83j"]
-[ext_resource type="Resource" path="res://data/crafting/recipes/brew_moonlit_draught.tres" id="4_wd1ot"]
-[ext_resource type="Resource" path="res://data/crafting/recipes/brew_superior_potion.tres" id="5_63q4v"]
-[ext_resource type="Resource" path="res://data/crafting/recipes/brew_ember_elixir.tres" id="6_i3sof"]
-[ext_resource type="Resource" path="res://data/crafting/recipes/amber_brew_brine_tonic.tres" id="7_dk4g1"]
-[ext_resource type="Resource" path="res://data/crafting/recipes/amber_brew_palmheart_cordial.tres" id="8_lyqad"]
-[ext_resource type="Resource" path="res://data/crafting/recipes/amber_brew_noonfire_elixir.tres" id="9_rgtfq"]
-[ext_resource type="Script" path="res://src/items/crafting/recipe_book.gd" id="10_e58g2"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="1_ej83j"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/brew_health_potion.tres" id="2_wd1ot"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/brew_greater_potion.tres" id="3_63q4v"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/brew_moonlit_draught.tres" id="4_i3sof"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/brew_superior_potion.tres" id="5_dk4g1"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/brew_ember_elixir.tres" id="6_lyqad"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/skerry_brew_heather_mead.tres" id="7_rgtfq"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/skerry_brew_stormkelp_broth.tres" id="8_e58g2"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/amber_brew_brine_tonic.tres" id="9_nmba7"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/amber_brew_palmheart_cordial.tres" id="10_moki1"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/amber_brew_noonfire_elixir.tres" id="11_wp3it"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_book.gd" id="12_bgj14"]
 
 [resource]
-script = ExtResource("10_e58g2")
+script = ExtResource("12_bgj14")
 id = &"midwater_cauldron"
 display_name = "Nerys' Cauldron"
 skill = &"alchemy"
 greeting = "Sweet water in the kettle, salt water in the sea. Don't mix them up."
-recipes = Array[ExtResource("1_ld04m")]([ExtResource("2_stvd6"), ExtResource("3_ej83j"), ExtResource("4_wd1ot"), ExtResource("5_63q4v"), ExtResource("6_i3sof"), ExtResource("7_dk4g1"), ExtResource("8_lyqad"), ExtResource("9_rgtfq")])
+recipes = Array[ExtResource("1_ej83j")]([ExtResource("2_wd1ot"), ExtResource("3_63q4v"), ExtResource("4_i3sof"), ExtResource("5_dk4g1"), ExtResource("6_lyqad"), ExtResource("7_rgtfq"), ExtResource("8_e58g2"), ExtResource("9_nmba7"), ExtResource("10_moki1"), ExtResource("11_wp3it")])

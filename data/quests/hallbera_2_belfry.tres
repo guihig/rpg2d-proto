@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_rjusp"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_4p46o"]
+[ext_resource type="Resource" path="res://data/items/heather_mead.tres" id="3_2iqlt"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="4_3pgh7"]
+
+[sub_resource type="Resource" id="Resource_o5lql"]
+script = ExtResource("1_rjusp")
+kind = 2
+target = &"drowned_belfry"
+label = "Find the Drowned Belfry"
+
+[sub_resource type="Resource" id="Resource_sl0hs"]
+script = ExtResource("1_rjusp")
+target = &"tollshade"
+count = 8
+label = "Tollshades quieted"
+
+[resource]
+script = ExtResource("4_3pgh7")
+id = &"hallbera_2_belfry"
+title = "Three Means"
+giver = "Bellkeeper Hallbera"
+objectives = Array[ExtResource("1_rjusp")]([SubResource("Resource_o5lql"), SubResource("Resource_sl0hs")])
+requires = Array[StringName]([&"hallbera_1_jacks"])
+offer_lines = PackedStringArray("One for fog. Two for ships. Last night something rang three.", "It came from the old belfry in the east, the one that slid into the sea.", "Go and listen at the door. And quiet eight of the shades that came out with it.")
+reminder_lines = PackedStringArray("The belfry is on the east shore. Break the shades\' tolling, or outwalk the rings.")
+complete_lines = PackedStringArray("It rang when you touched the door? Then it knows we\'re here. We\'ll need to go in.")
+reward_gold = 160
+reward_xp = 420
+reward_items = Array[ExtResource("2_4p46o")]([ExtResource("3_2iqlt")])
+reward_gear_rarity = 2

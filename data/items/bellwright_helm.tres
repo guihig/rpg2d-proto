@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_b01n8"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_5vnhf"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_gqrxv"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_xhkjn"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4oljs"]
+atlas = ExtResource("2_5vnhf")
+region = Rect2(160, 2224, 16, 16)
+
+[sub_resource type="Resource" id="Resource_3c37u"]
+script = ExtResource("3_gqrxv")
+stat = &"defense"
+flat = 3.0
+
+[sub_resource type="Resource" id="Resource_5ki3h"]
+script = ExtResource("3_gqrxv")
+stat = &"max_hp"
+flat = 5.0
+
+[resource]
+script = ExtResource("4_xhkjn")
+slot = 3
+modifiers = Array[ExtResource("3_gqrxv")]([SubResource("Resource_3c37u"), SubResource("Resource_5ki3h")])
+affix_pool = ExtResource("1_b01n8")
+look = &"bellwright_helm"
+id = &"bellwright_helm"
+display_name = "Bellwright Helm"
+icon = SubResource("AtlasTexture_4oljs")
+rarity = 2
+value = 60
+description = "Don't let anyone hit it. Really."

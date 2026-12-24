@@ -62,6 +62,8 @@ const BODIES: Array[Array] = [
 	[&"ashscale", &"ashscale_hide", 7, 32, FINE],
 	[&"palmcat", &"palmcat_pelt", 10, 45, SUNFAST],
 	[&"dune_skitter", &"skitter_shell", 12, 60, SUNFAST],
+	[&"burrhorn", &"burrhorn_fleece", 2, 11, FINE],
+	[&"galehound", &"galehound_pelt", 9, 38, FINE],
 ]
 ## Beasts that are bosses always give the fine hide.
 const BOSS_BODIES: Array[Array] = [

@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="ShopData" format=3]
+
+[ext_resource type="Script" path="res://src/items/shop/shop_data.gd" id="1_i8fkb"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_4mt7r"]
+[ext_resource type="Resource" path="res://data/items/health_potion.tres" id="3_jpmij"]
+[ext_resource type="Resource" path="res://data/items/greater_potion.tres" id="4_7px03"]
+[ext_resource type="Resource" path="res://data/items/superior_potion.tres" id="5_kllmb"]
+[ext_resource type="Resource" path="res://data/items/plain_arrow.tres" id="6_tgf2x"]
+[ext_resource type="Resource" path="res://data/items/barbed_arrow.tres" id="7_bbfwo"]
+[ext_resource type="Resource" path="res://data/items/iron_ore.tres" id="8_wdcan"]
+[ext_resource type="Resource" path="res://data/items/spider_silk.tres" id="9_50hun"]
+[ext_resource type="Resource" path="res://data/items/linen_pouch.tres" id="10_lvwy4"]
+[ext_resource type="Resource" path="res://data/items/short_bow.tres" id="11_5op6s"]
+[ext_resource type="Resource" path="res://data/items/light_crossbow.tres" id="12_0rkwo"]
+[ext_resource type="Resource" path="res://data/items/oak_wand.tres" id="13_nptlp"]
+[ext_resource type="Resource" path="res://data/items/wharfblade.tres" id="14_moa7n"]
+[ext_resource type="Resource" path="res://data/items/gutting_knife.tres" id="15_4v5sr"]
+[ext_resource type="Resource" path="res://data/items/eel_spear.tres" id="16_gecw7"]
+[ext_resource type="Resource" path="res://data/items/rowan_staff.tres" id="17_if33j"]
+[ext_resource type="Resource" path="res://data/items/floatglass_rod.tres" id="18_puj03"]
+[ext_resource type="Resource" path="res://data/items/whaletooth_totem.tres" id="19_rmugr"]
+[ext_resource type="Resource" path="res://data/items/wicker_shield.tres" id="20_sgspb"]
+[ext_resource type="Resource" path="res://data/items/wherry_bow.tres" id="21_g6e6a"]
+[ext_resource type="Resource" path="res://data/items/seaglass_wand.tres" id="22_f7c7f"]
+[ext_resource type="Resource" path="res://data/items/oilskin_hat.tres" id="23_pi2ju"]
+[ext_resource type="Resource" path="res://data/items/oilskin_coat.tres" id="24_fvikl"]
+[ext_resource type="Resource" path="res://data/items/saltwool_hood.tres" id="25_ited1"]
+[ext_resource type="Resource" path="res://data/items/saltwool_robe.tres" id="26_klphf"]
+
+[resource]
+script = ExtResource("1_i8fkb")
+id = &"skerry_merchant"
+display_name = "Marit's Net Loft"
+greeting = "If it floats, I mend it. If it sinks, I sell it."
+stock = Array[ExtResource("2_4mt7r")]([ExtResource("3_jpmij"), ExtResource("4_7px03"), ExtResource("5_kllmb"), ExtResource("6_tgf2x"), ExtResource("7_bbfwo"), ExtResource("8_wdcan"), ExtResource("9_50hun"), ExtResource("10_lvwy4"), ExtResource("11_5op6s"), ExtResource("12_0rkwo"), ExtResource("13_nptlp"), ExtResource("14_moa7n"), ExtResource("15_4v5sr"), ExtResource("16_gecw7"), ExtResource("17_if33j"), ExtResource("18_puj03"), ExtResource("19_rmugr"), ExtResource("20_sgspb"), ExtResource("21_g6e6a"), ExtResource("22_f7c7f"), ExtResource("23_pi2ju"), ExtResource("24_fvikl"), ExtResource("25_ited1"), ExtResource("26_klphf")])

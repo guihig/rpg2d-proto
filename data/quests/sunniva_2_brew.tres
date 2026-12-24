@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_sdapu"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_ce3dy"]
+[ext_resource type="Resource" path="res://data/items/superior_potion.tres" id="3_sw6ao"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="4_nd3cu"]
+
+[sub_resource type="Resource" id="Resource_60gj0"]
+script = ExtResource("1_sdapu")
+kind = 3
+target = &"health_potion"
+count = 2
+label = "Health potions brewed"
+
+[resource]
+script = ExtResource("4_nd3cu")
+id = &"sunniva_2_brew"
+title = "Stir Against the Tide"
+giver = "Old Sunniva"
+objectives = Array[ExtResource("1_sdapu")]([SubResource("Resource_60gj0")])
+requires = Array[StringName]([&"sunniva_1_thrift"])
+offer_lines = PackedStringArray("Now you. Three heads of thrift in the pot, a couple of coins for the bottles.", "Stir against the tide. If you don\'t know which way that is, the pot does.")
+reminder_lines = PackedStringArray("Brew health potions at my cauldron, twice. Three thrift each time.")
+complete_lines = PackedStringArray("Drinkable! I\'ve buried people who\'d have been glad of that.")
+reward_gold = 30
+reward_xp = 40
+reward_items = Array[ExtResource("2_ce3dy")]([ExtResource("3_sw6ao")])

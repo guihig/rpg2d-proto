@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_fa761"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_3dn16"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="3_eqciu"]
+
+[sub_resource type="Resource" id="Resource_2tbxw"]
+script = ExtResource("1_fa761")
+kind = 1
+target = &"iron_ore"
+count = 5
+label = "Iron ore"
+
+[resource]
+script = ExtResource("3_eqciu")
+id = &"dagny_1_iron"
+title = "Twice as Thick"
+giver = "Dagny Ironwake"
+objectives = Array[ExtResource("1_fa761")]([SubResource("Resource_2tbxw")])
+offer_lines = PackedStringArray("Everything I make, the salt takes back. So I make it again. I need ore.", "Iron sits in the bluffs, in rusty lumps. You have a pickaxe. Five pieces.")
+reminder_lines = PackedStringArray("Five iron ore. Hold on to the vein until it gives. Then hold on some more.")
+complete_lines = PackedStringArray("Look at that. Take this, and if the salt gets it, come back.")
+reward_gold = 35
+reward_xp = 40
+reward_gear_rarity = 1

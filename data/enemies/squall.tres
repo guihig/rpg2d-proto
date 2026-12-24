@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Resource" path="res://data/loot_tables/squall.tres" id="1_hcs4y"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_3fihp"]
+[ext_resource type="Script" path="res://src/entities/enemies/enemy_data.gd" id="3_dwgst"]
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="4_gn7l1"]
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="5_2wlhr"]
+[ext_resource type="Resource" path="res://data/spells/stormcall.tres" id="5_gn7l1"]
+[ext_resource type="Resource" path="res://data/spells/howling_gale.tres" id="6_2wlhr"]
+[ext_resource type="Resource" path="res://data/spells/sleet.tres" id="7_vbrae"]
+
+[sub_resource type="Resource" id="Resource_vbrae"]
+script = ExtResource("5_2wlhr")
+max_hp = 267
+attack = 4
+defense = 4
+move_speed = 38.0
+crit_chance = 0.0
+
+[resource]
+script = ExtResource("3_dwgst")
+id = &"squall"
+display_name = "Squall Singer"
+roles = 4
+voice = &"folk"
+stats = SubResource("Resource_vbrae")
+xp = 37
+skill_xp_scale = 0.18
+level = 11
+loot_table = ExtResource("1_hcs4y")
+gold_min = 8
+gold_max = 16
+gold_chance = 0.55
+aggro_range = 155.0
+leash_range = 260.0
+attack_range = 142.0
+attack_cooldown = 1.4
+preferred_distance = 100.0
+spells = Array[ExtResource("4_gn7l1")]([ExtResource("5_gn7l1"), ExtResource("6_2wlhr"), ExtResource("7_vbrae")])

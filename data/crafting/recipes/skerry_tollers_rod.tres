@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_8foeh"]
+[ext_resource type="Resource" path="res://data/items/steel_bar.tres" id="2_3vkuh"]
+[ext_resource type="Resource" path="res://data/items/bellheather.tres" id="3_lqnsa"]
+[ext_resource type="Resource" path="res://data/items/shade_essence.tres" id="4_oxr8e"]
+[ext_resource type="Resource" path="res://data/items/tollers_rod.tres" id="5_aomnb"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_c4k3x"]
+
+[sub_resource type="Resource" id="Resource_a0dhn"]
+script = ExtResource("1_8foeh")
+item = ExtResource("2_3vkuh")
+
+[sub_resource type="Resource" id="Resource_7tts7"]
+script = ExtResource("1_8foeh")
+item = ExtResource("3_lqnsa")
+count = 3
+
+[sub_resource type="Resource" id="Resource_157kk"]
+script = ExtResource("1_8foeh")
+item = ExtResource("4_oxr8e")
+count = 3
+
+[resource]
+script = ExtResource("6_c4k3x")
+id = &"skerry_tollers_rod"
+output = ExtResource("5_aomnb")
+ingredients = Array[ExtResource("1_8foeh")]([SubResource("Resource_a0dhn"), SubResource("Resource_7tts7"), SubResource("Resource_157kk")])
+gold_cost = 40
+skill_level = 3
+xp = 90

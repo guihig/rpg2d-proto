@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_ahgqb"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_p25jf"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_o6sfx"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_3gwt2"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_51w7e"]
+atlas = ExtResource("2_p25jf")
+region = Rect2(0, 2240, 16, 16)
+
+[sub_resource type="Resource" id="Resource_ryyep"]
+script = ExtResource("3_o6sfx")
+stat = &"magic"
+flat = 1.0
+
+[sub_resource type="Resource" id="Resource_kmpul"]
+script = ExtResource("3_o6sfx")
+stat = &"max_mp"
+flat = 6.0
+
+[resource]
+script = ExtResource("4_3gwt2")
+slot = 4
+modifiers = Array[ExtResource("3_o6sfx")]([SubResource("Resource_ryyep"), SubResource("Resource_kmpul")])
+affix_pool = ExtResource("1_ahgqb")
+look = &"tidesinger_mantle"
+id = &"tidesinger_mantle"
+display_name = "Tidesinger Mantle"
+icon = SubResource("AtlasTexture_51w7e")
+rarity = 2
+value = 60
+description = "Foam that forgot to go out."

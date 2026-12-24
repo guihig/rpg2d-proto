@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_o3le7"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_8ak7c"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_e7nwf"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_23ob0"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0miy1"]
+atlas = ExtResource("2_8ak7c")
+region = Rect2(224, 2256, 16, 16)
+
+[sub_resource type="Resource" id="Resource_ulryq"]
+script = ExtResource("3_e7nwf")
+stat = &"magic"
+flat = 3.0
+
+[sub_resource type="Resource" id="Resource_psmki"]
+script = ExtResource("3_e7nwf")
+stat = &"max_hp"
+flat = 4.0
+
+[resource]
+script = ExtResource("4_23ob0")
+weapon_type = &"totem"
+modifiers = Array[ExtResource("3_e7nwf")]([SubResource("Resource_ulryq"), SubResource("Resource_psmki")])
+affix_pool = ExtResource("1_o3le7")
+id = &"whaletooth_totem"
+display_name = "Whaletooth Totem"
+icon = SubResource("AtlasTexture_0miy1")
+rarity = 1
+value = 20
+description = "Carved on a long, dull watch."

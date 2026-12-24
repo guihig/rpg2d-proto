@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_8en75"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_e3i1d"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="3_m62hc"]
+
+[sub_resource type="Resource" id="Resource_c2cn1"]
+script = ExtResource("1_8en75")
+target = &"gull"
+count = 6
+label = "Gulls taught manners"
+
+[sub_resource type="Resource" id="Resource_p1u0p"]
+script = ExtResource("1_8en75")
+kind = 2
+target = &"gull_head"
+label = "Look in at Gull Head"
+
+[resource]
+script = ExtResource("3_m62hc")
+id = &"reeve_2_gulls"
+title = "Daylight Robbery"
+giver = "Reeve Osk"
+objectives = Array[ExtResource("1_8en75")]([SubResource("Resource_c2cn1"), SubResource("Resource_p1u0p")])
+requires = Array[StringName]([&"reeve_1_wrack"])
+offer_lines = PackedStringArray("They took my breakfast. Then my spoon. Now they want the key to the light.", "Teach six gulls some manners, and look in at the beacon on Gull Head, up north.")
+reminder_lines = PackedStringArray("Gull Head is the north point of the island. Six gulls. Hold on to your hat.")
+complete_lines = PackedStringArray("The light\'s burning and my spoon is back. That\'s a good day by our standards.")
+reward_gold = 35
+reward_xp = 50
+reward_gear_rarity = 1

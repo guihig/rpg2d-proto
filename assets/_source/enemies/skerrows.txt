@@ -1,0 +1,807 @@
+# The Skerrows' enemies: wrackling (kind "blob"), gull (kind "bat"), burrhorn, netter,
+# kelpwife, cliffjack, tollshade, galehound, squall singer, cairnwalker.
+# Read by tools/content/art_enemies.gd. Format and canvas as in beasts.txt.
+
+# --- Wrackling: a heap of bladderwrack that hops ---
+
+@ body.wrackling front 4 9
+.....l....l....
+....zYy..zYy...
+....yYy..yYy...
+.....m.mm.m....
+...mllllllmm...
+..mlljllllllmn.
+.mlljlzYllllmmn
+.mlKKlyylKKlmmn
+mllKwllllKwlmmn
+mlllllllllllmmn
+mlzYllKKKllzYmn
+mlyylllllllyymn
+.mmlmmllmmlmmn.
+..n.nmn.nmn.n..
+
+@ body.wrackling side 4 9
+....l....l.....
+...zYy..zYy....
+...yYy..yYy....
+....m.mm.m.....
+...mllllllmm...
+..mlljlllllllm.
+.mlljllzYllllln
+.mllllyyllKKlln
+mlllllllllKwlln
+mllzYlllllllllm
+mllyylllllllKKm
+mllllllllllllln
+.mmlmmllmmlmmn.
+..n.nmn.nmn.n..
+
+@ body.wrackling back 4 9
+.....l....l....
+....zYy..zYy...
+....yYy..yYy...
+.....m.mm.m....
+...mllllllmm...
+..mlljllllllmn.
+.mlljllllzYlmmn
+.mllllllyyllmmn
+mllzYllllllllmn
+mllyyllllllllmn
+mlllllllzYllmmn
+mlllllllyyllmmn
+.mmlmmllmmlmmn.
+..n.nmn.nmn.n..
+
+# --- Thieving Gull: white belly, slate wings, a fishhook of a beak ---
+
+@ body.gull front 8 7
+..wwww..
+.wwwwww.
+.wKwwKw.
+.wkwwkw5
+.wwYYww5
+5wwqYww5
+wwwyYwww
+wwwwwww5
+wwwwwww5
+.wwwww5.
+..5ww5..
+..Y..Y..
+
+@ body.gull back 8 7
+..wwww..
+.wwwwww.
+.wwwwww.
+.wwwww5.
+.4wwww5.
+344w4433
+34444443
+33444333
+.344433.
+.333333.
+..w55w..
+..Y..Y..
+
+@ body.gull side 7 6
+.....www...
+....wwwww..
+....wwKww..
+....wwkwYYY
+...5wwwwy.q
+.344wwwwy..
+34444wwww..
+444444www..
+w3444wwww..
+5w5wwwww5..
+..55555....
+...Y.Y.....
+
+@ wing_up.gull front 15 2
+.....44.
+...4444.
+..444443
+.4444433
+44443343
+44433K3K
+4433.K..
+33......
+
+@ wing_mid.gull front 15 8
+..444433..
+4444444433
+444443333K
+44433333KK
+.333K.KK..
+..KK......
+
+@ wing_down.gull front 15 10
+444.....
+44444...
+444443..
+4444433.
+.344433.
+.333333K
+..33.K3K
+......K.
+
+@ wing_up.gull side 4 0
+4......
+444....
+4444...
+.4444..
+.34443.
+..34443
+..33444
+...3344
+
+@ wing_mid.gull side 1 8
+44444....
+.4444443.
+..3444444
+.33344444
+.KK.33443
+.....KK..
+
+@ wing_down.gull side 3 10
+....4444
+...44444
+..344443
+.334443.
+33K433..
+3K33....
+KK......
+
+# --- Burrhorn: a wool-heavy ram with curled horns, burrs in its fleece ---
+
+@ body.burrhorn side 2 7
+....aAAAaAAa....
+..aAAwAAAAwAAa..
+.aAwwAAawAAAAAa.
+aAAwAAAAAAAamAA.
+aAAAAAanAAAAAAAa
+AAaAAAAAAAwAAAAa
+aAAAAwAAAAAAAaAi
+aAamAAAAaAAAAAAi
+iaAAAAAAAAAAaAii
+.iaaAaiaAAaiiai.
+..iiiiiiiiiiii..
+
+@ head.burrhorn side 12 6
+..ylll.....
+.yllnnll...
+.ylnyynl...
+.ylnlynl...
+.yllnylAA..
+..ylll33AA.
+....33k333.
+....3333332
+.....333322
+......2222.
+
+@ tail.burrhorn side 0 9
+.aA
+aAA
+.ai
+
+@ body.burrhorn front 5 7
+....aAAAAa....
+..aAAwAAwAAa..
+.aAwwAAAAAAAa.
+aAAwAAAaAAAAAa
+aAAAAAAAAAmAAa
+AAamAAAAAAAAAA
+AAAAAAAAAAAAAi
+aAAAAAAAAAAAai
+aAAAAAAAAAAAii
+.iaAAAAAAAAii.
+..iiiiiiiiii..
+
+@ head.burrhorn front 4 9
+...yll....lly...
+..ylnnlaallnly..
+..lnyllAAllynl..
+..lnly3AA3ynnl..
+..lln333333nll..
+...llk3333kll...
+.....333333.....
+.....322223.....
+......2kk2......
+.......22.......
+
+@ body.burrhorn back 5 7
+....aAAAAa....
+..aAAwAAwAAa..
+.aAwwAAAAAAAa.
+aAAwAAAaAAAAAa
+aAmAAAAAAAAAAa
+AAAAAaAAAAamAA
+AAAAAAAAAAAAAi
+aAAwAAAAAAAAai
+aAAAAAaAAAAAii
+.iaAAAAAAAAii.
+..iiiiiiiiii..
+
+@ head.burrhorn back 4 7
+...yll....lly...
+..ylnnl..llnly..
+..lnyll..llynl..
+..llnl....lnll..
+
+@ tail.burrhorn back 10 13
+.AA.
+aAAa
+.aa.
+
+# --- Netter: yellow oilskins, a sou'wester pulled low, a weighted net ---
+
+@ head.netter front 5 4
+....yYYYYy....
+...yYzzYYYy...
+...YzzYYYYy...
+..yYYYYYYYYy..
+yYYYYYYYYYYYYy
+.yyyyyyyyyyyy.
+..kSSSSSSSSs..
+..kSKSSSSKSs..
+..ksSSSSSSSs..
+...5w5555w5...
+....55555.....
+
+@ head.netter side 4 4
+.....yYYYYy...
+....yYzzYYYy..
+....YzzYYYYy..
+...yYYYYYYYYy.
+yYYYYYYYYYYYYY
+yyyyyyyyyyyyy.
+.yY.sSSSSSS...
+.y..sSSSSKSS..
+....sSSSSSSS..
+.....55w5555..
+......55555...
+
+@ head.netter back 5 4
+....yYYYYy....
+...yYzzYYYy...
+...YzzYYYYy...
+..yYYYYYYYYy..
+.yYYYYYYYYYYy.
+yYYYYYYYYYYYYy
+yyYYYYYYYYYYyy
+..yYYyYYyYYy..
+..yyy.yy.yyy..
+....sssssss...
+
+@ torso.netter front 7 15
+.YYYwYYYy
+YYYYyYYYy
+YYYYyYYyy
+nYYYyYYyn
+
+@ torso.netter side 8 15
+.YYYYYy
+YYYYYYy
+yYYYYyy
+nYYYYyn
+
+@ torso.netter back 7 15
+.YYYYYYYy
+YYYYYYYYy
+YYYYYYYyy
+nYYYYYyyn
+
+@ weapon.netter front 1 14
+.w.w.w.
+w.w.w.w
+.w.w.w.
+w.w.w.w
+.w.w.w.
+2.2.2.2
+
+@ weapon.netter back 16 14
+.w.w.w.
+w.w.w.w
+.w.w.w.
+w.w.w.w
+.w.w.w.
+2.2.2.2
+
+@ weapon.netter side 9 14
+.w.w.w.
+w.w.w.w
+.w.w.w.
+w.w.w.w
+.w.w.w.
+2.2.2.2
+
+# --- Kelpwife: a sea hag under a curtain of kelp ---
+
+@ head.kelpwife front 5 3
+.....gGGg.....
+...gGhGGGGg...
+..gGhGGgGGGg..
+.gGhGgGGGgGGg.
+.GhGuuuuuuGgG.
+.GGgucccccuGg.
+gGguKKccKKucGg
+gGgcKzccKzccgG
+.GgcccccccccG.
+gGGgccKKccBgGg
+gG.GgcccBBGgGg
+.g..GgBBBgG.g.
+.g..g.....g.g.
+
+@ head.kelpwife side 5 3
+....gGGGg.....
+..gGGhGGGGg...
+.gGhhGGGgGGg..
+gGhGGgGGGGuug.
+GhGGgGGGguccu.
+GGGgGGGGucccc.
+gGGGgGGgcKKcc.
+GGgGGGgGcKzccc
+gGGGgGGgcccccc
+gGgGGgGggcKKc.
+.GGgGGg.gBBB..
+.gG.gGg.......
+..g..g........
+
+@ head.kelpwife back 5 3
+.....gGGg.....
+...gGhGGGGg...
+..gGhGGgGGGg..
+.gGhGgGGGgGGg.
+.GhGGGgGGGGgG.
+.GGgGGGGgGGGg.
+gGGGgGGGGgGGGg
+gGgGGGgGGGGgGg
+.GGGgGGGGgGGG.
+gGgGGGgGGGGgGg
+gG.GgGGGgG.GGg
+.g.gG.Gg.Gg.g.
+.g..g.g...g.g.
+
+@ torso.kelpwife front 7 15
+.tTTuTTt.
+gtTTTTtTg
+gGtTTtTGg
+.gGgTgGg.
+..g.g..g.
+
+@ torso.kelpwife side 8 15
+.tTTTt
+gtTTTg
+gGtTGg
+.gGgGg
+..g.g.
+
+@ torso.kelpwife back 7 15
+.tTTTTTt.
+gtTTtTTTg
+gGtTTTtGg
+.gGgTgGg.
+..g.g..g.
+
+# --- Cliffjack: an egg thief with a coil of rope and a grapple ---
+
+@ head.cliffjack front 6 5
+...rRRRr....
+..RqRRRRr...
+.RqRRRRRRr..
+.rrrrrrrrr..
+.3DDDDDDd3..
+.3DKDDKDd3..
+.3DDDDDDd3..
+.RRRqRRRRr..
+..RRRRRRr...
+...rrrrr....
+
+@ head.cliffjack side 6 5
+....rRRRr...
+...RqRRRRr..
+..RqRRRRRRr.
+..rrrrrrrrr.
+..33dDDDDDD.
+..33dDDDKDD.
+.R.3dDDDDDDD
+RR.RRRRqRRR.
+.r..RRRRRR..
+.....rrrr...
+
+@ head.cliffjack back 6 5
+...rRRRr....
+..RqRRRRr...
+.RqRRRRRRr..
+.rrrrrrrrr..
+.333333333..
+.333233323..
+.333333333..
+.RRRRrRRRr..
+..RRRrRRr...
+...rRrRr....
+....r.r.....
+
+@ torso.cliffjack front 7 15
+.2jlj332.
+32jlj3332
+322jlj332
+nnnnYnnn.
+
+@ torso.cliffjack side 8 15
+.jlj32
+32jlj2
+332jl2
+nnnnYn
+
+@ torso.cliffjack back 7 15
+.233jlj2.
+2333jlj23
+233jlj332
+.nnnnnnn.
+
+@ weapon.cliffjack front 3 12
+4...4
+45.54
+.454.
+..5..
+..5..
+..4..
+..j..
+.j...
+
+@ weapon.cliffjack back 16 12
+4...4
+45.54
+.454.
+..5..
+..5..
+..4..
+..j..
+...j.
+
+@ weapon.cliffjack side 11 11
+4...4
+45.54
+.454.
+..5..
+..5..
+..4..
+..j..
+..j..
+
+@ strike.cliffjack side 6 16
+......44.
+jljljl455
+......44.
+.....5...
+
+@ strike.cliffjack front 5 14
+.l.
+.j.
+.l.
+.5.
+454
+4.4
+
+@ strike.cliffjack back 16 10
+4.4
+454
+.5.
+.l.
+.j.
+.l.
+
+# --- Tollshade: a cracked bronze bell and what still rings in it ---
+
+@ body.tollshade front 6 1
+....ynny....
+...yY..Yy...
+...yyYYyy...
+..yYzYYYyy..
+.yYzYYYYYyy.
+.yYzYYyYYYy.
+yYYzYYtYYYyy
+yYzYYYtyYYyy
+yYzYYyutYYyy
+YYYYYYYtYYYy
+yyyyyyyyyyyy
+nKKKKKKKKKKn
+.tKuuKKuuKt.
+.TKuwKKuwKt.
+.TTKKKKKKTt.
+..TTTuuTTt..
+..tTuTTuTt..
+...tT.tTt...
+...t...t....
+....t.......
+
+@ body.tollshade side 6 1
+....ynny....
+...yY..Yy...
+...yyYYyy...
+..yYzYYYyy..
+.yYzYYYYYyy.
+.yYzYYYYYYy.
+yYYzYYYYtYyy
+yYzYYYYYtyyy
+yYzYYYYyutyy
+YYYYYYYYYtYy
+yyyyyyyyyyyy
+nKKKKKKKKKKn
+.tKKKKKuuKK.
+.TTKKKKuwKK.
+.TTTKKKKKKt.
+.TTuTTuTTt..
+.tTTTuTTt...
+.tT.tTTt....
+.t...tt.....
+t....t......
+
+@ body.tollshade back 6 1
+....ynny....
+...yY..Yy...
+...yyYYyy...
+..yYzYYYyy..
+.yYzYYYYYyy.
+.yYzYYYYYYy.
+yYYzYYYYYYyy
+yYzYYYYyYYyy
+yYzYYYYYYYyy
+YYYYYYYYYYYy
+yyyyyyyyyyyy
+nKKKKKKKKKKn
+.tTKKKKKKTt.
+.TTTTTTTTTt.
+.TTuTTTTuTt.
+..TTTuuTTt..
+..tTuTTuTt..
+...tT.tTt...
+...t...t....
+....t.......
+
+# --- Galehound: lean and storm-grey, a mane that streams in a wind of its own ---
+
+@ body.galehound side 3 10
+.5..5..........
+55w55w555......
+.5344453445....
+..44444444443..
+..344444444443.
+..334443344443.
+...333.2.3333..
+
+@ head.galehound side 11 3
+..3.......
+.34.3.....
+5wu434....
+.5444444..
+55444u44..
+.5w4444444
+..5444444k
+.55w43wKw.
+...5w4333.
+..5.5.....
+
+@ tail.galehound side 0 6
+u...
+w5..
+5wu.
+.545
+..44
+...3
+
+@ body.galehound front 7 10
+..5w55w5..
+.5w5445w5.
+5544444455
+.54444445.
+.34444443.
+.33444433.
+..333333..
+
+@ head.galehound front 6 4
+..3......3..
+.343....343.
+.3445555443.
+5w44444444w5
+.54444444455
+5w4u4444u4w5
+.54444444445
+..544kk4445.
+..5w4kk4w5..
+..5.wKKw.5..
+.....33.....
+
+@ body.galehound back 7 10
+..5w55w5..
+.5w5w55w5.
+5w5445w55.
+.544444455
+.34444443.
+.34444443.
+.33433433.
+..333333..
+
+@ head.galehound back 6 4
+..3......3..
+.343....343.
+.3445ww5443.
+5w4uw5w54wu.
+.5w5w5w5w555
+5w5w5w5w5w5.
+.55w5w5w55..
+...5w5w5....
+
+@ tail.galehound back 10 9
+.5w
+5w.
+5w5
+.45
+.4.
+44.
+
+# --- Squall Singer: a rain-dark hood, a shell horn that calls the weather ---
+
+@ head.squall front 6 4
+....bbbb....
+...bBBBBb...
+..bBcBBBBb..
+.bBcBBBBBBb.
+.bBBbbbbBBb.
+bBBbKKKKbBBb
+bBbKuKKuKbBb
+bBbKKKKKKbBb
+bBBbKKKKbBBb
+.bBBwwwwBBb.
+..bBwwwwBb..
+....5ww5....
+
+@ head.squall side 5 4
+...bbbbb....
+..bBBBBBb...
+.bBcBBBBBb..
+bBcBBBBBBBb.
+bBBBBBBbbbb.
+bBBBBBbKKKK.
+bBBBBBbKKuK.
+bBBBBBbKKKK.
+.bBBBBBwKKw.
+.bBBBBBwwww.
+..bbBBb5www.
+........5w..
+
+@ head.squall back 6 4
+....bbbb....
+...bBBBBb...
+..bBcBBBBb..
+.bBcBBBBBBb.
+.bBcBBBBBBb.
+bBBBBBBBBBBb
+bBBBBbBBBBBb
+bBBBBBbBBBBb
+bBBBBBbBBBBb
+.bBBBBBBBBb.
+..bBBBBBBb..
+....bbbb....
+
+@ torso.squall front 6 15
+.bBccccBBb..
+.BBcuucBBb..
+bBBBccBBBBb.
+bBbBBBBBbBb.
+.bb.bBb.bb..
+
+@ torso.squall side 7 15
+.bBBBcBb.
+.BBBBcub.
+bBBbBBcBb
+bBBBbBBBb
+.bb.bb.b.
+
+@ torso.squall back 6 15
+.bBBBBBBBb..
+.BBBBbBBBb..
+bBBBBbBBBBb.
+bBbBBBbBbBb.
+.bb.bBb.bb..
+
+@ weapon.squall front 2 11
+.Eee.
+Ewwse
+Ew.wE
+.ewEe
+..Ee.
+..e..
+
+@ weapon.squall back 17 11
+.Eee.
+Ewwse
+Ew.wE
+.ewEe
+..Ee.
+..e..
+
+@ weapon.squall side 11 11
+.Eee.
+Ewwse
+Ew.wE
+.ewEe
+..Ee.
+..e..
+
+# --- Cairnwalker: a stack of standing stones, lichen on its shoulders ---
+
+@ head.cairn front 7 -1
+..34444...
+.3455544..
+.34555443.
+.34444443.
+.3KK44KK3.
+.3KuKKuK3.
+..344443..
+...2222...
+
+@ head.cairn side 8 -1
+..34444...
+.3455544..
+.34555443.
+.34444443.
+.344KKKK3.
+.344KKuK..
+..344443..
+...2222...
+
+@ head.cairn back 7 -1
+..34444...
+.3455544..
+.34555443.
+.34444443.
+.34433443.
+.34444433.
+..344443..
+...2222...
+
+@ torso.cairn front 3 6
+...GhGG333hhG.....
+..Gh45544443Gh3...
+.3445554444433332.
+.3444444444433332.
+.2333343333333322.
+...222kkkkk2222...
+..3444uKuKu44432..
+.34554444444433332
+.34444433444443322
+.23333333333333222
+...2222kkkk2222...
+....34444444332...
+....23333333322...
+
+@ torso.cairn side 6 6
+...GhG333h...
+..Gh455444G3.
+.34455444433.
+.344444444332
+.233343333322
+...22kkkk22..
+..34444uKuK3.
+.345544444433
+.344444444332
+.23333333322.
+...22kkk22...
+...34444433..
+...23333332..
+
+@ torso.cairn back 3 6
+...GhGG333hhG.....
+..Gh45544443Gh3...
+.3445554444433332.
+.3444G44444433332.
+.2333Gh3333333322.
+...222kkkkk2222...
+..34444444444432..
+.34554444h44433332
+.3444443GhG4443322
+.23333333333333222
+...2222kkkk2222...
+....34444444332...
+....23333333322...

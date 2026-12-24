@@ -130,9 +130,9 @@ by `tools/build_test_room.gd`. After changing tiles, rebuild the maps that use t
   carry a small pale-blue light while open.
 
 ## Scenery sheet (outdoor trees, rocks, plants, caves, cliffs)
-`assets/tilesets/scenery.png` (512×816) is its own sheet, the tileset's source 1, so it can
+`assets/tilesets/scenery.png` (512×1184) is its own sheet, the tileset's source 1, so it can
 change without touching the atlas. Drawn by `tools/content/art_scenery.gd` (trees) and
-`art_scenery_props.gd` (the rest), and `art_scenery_amber.gd` for the desert, `art_scenery_harbor.gd` for Midwater; slots, sizes and kinds are in `scenery_sheet.gd`; colors are
+`art_scenery_props.gd` (the rest), and `art_scenery_amber.gd` for the desert, `art_scenery_harbor.gd` for Midwater, `art_scenery_skerry.gd` for the Skerrows; slots, sizes and kinds are in `scenery_sheet.gd`; colors are
 named ramps (`leaf0`–`leaf5`…) in `assets/_source/scenery.gpl`, also used by the outdoor ground
 and water.
 - **Look:** pixel art with a cartoon shape. Crowns are piles of round lobes, shingled with leaf
@@ -203,6 +203,8 @@ Slots kept the roles of the old placeholder atlas, so maps and scenes didn't mov
 | rows 122–123 | icons of the forged armor (`GearLooksForge`); the rest is free |
 | row 124 | leather (`assets/_source/art/leather.txt`): nine hides, five knives, the quiver, the workbench |
 | rows 125–127 | icons of the leather armor (`GearLooksHide`, `heroes/gear_hide.txt`); the rest is free |
+| rows 132–137 | the Skerrows' ground: turf, heath and shingle |
+| rows 138–142 | the Skerrows' herbs and potions, armor icons (139–140) and weapons (`art/skerry.txt`) |
 
 **HUD** (`assets/ui/hud.png`, 256×128): carved wood and brass, painted by
 `tools/content/art_hud.gd` as part of build_art; `HudSheet` (`src/ui/hud/hud_sheet.gd`) holds

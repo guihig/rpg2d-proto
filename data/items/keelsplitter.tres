@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_qcmh6"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_n4rnw"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_7c8kc"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_4dmcw"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fble1"]
+atlas = ExtResource("2_n4rnw")
+region = Rect2(48, 2256, 16, 16)
+
+[sub_resource type="Resource" id="Resource_wpowj"]
+script = ExtResource("3_7c8kc")
+stat = &"attack"
+flat = 6.0
+
+[sub_resource type="Resource" id="Resource_h48i1"]
+script = ExtResource("3_7c8kc")
+stat = &"move_speed"
+percent = -0.04
+
+[resource]
+script = ExtResource("4_4dmcw")
+weapon_type = &"axe"
+modifiers = Array[ExtResource("3_7c8kc")]([SubResource("Resource_wpowj"), SubResource("Resource_h48i1")])
+affix_pool = ExtResource("1_qcmh6")
+id = &"keelsplitter"
+display_name = "Keelsplitter"
+icon = SubResource("AtlasTexture_fble1")
+rarity = 2
+value = 60
+description = "Shipwrights cross the lane when they see it."

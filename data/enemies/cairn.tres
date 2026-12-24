@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Resource" path="res://data/loot_tables/cairn.tres" id="1_cc4ci"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_jxkn1"]
+[ext_resource type="Script" path="res://src/entities/enemies/enemy_data.gd" id="3_vq5pi"]
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="4_koybn"]
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="5_rqsl8"]
+
+[sub_resource type="Resource" id="Resource_cmjua"]
+script = ExtResource("5_rqsl8")
+max_hp = 502
+attack = 16
+defense = 11
+move_speed = 32.0
+crit_chance = 0.0
+
+[resource]
+script = ExtResource("3_vq5pi")
+id = &"cairn"
+display_name = "Cairnwalker"
+voice = &"stone"
+stats = SubResource("Resource_cmjua")
+xp = 64
+skill_xp_scale = 0.18
+level = 11
+loot_table = ExtResource("1_cc4ci")
+gold_min = 18
+gold_max = 34
+gold_chance = 0.85
+leash_range = 225.0
+attack_range = 74.0
+attack_cooldown = 1.8
+steady = true

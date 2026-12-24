@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_fktqq"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_3dif8"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_4l3w1"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_ib073"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uwdcw"]
+atlas = ExtResource("2_3dif8")
+region = Rect2(96, 2272, 16, 16)
+
+[sub_resource type="Resource" id="Resource_u5uud"]
+script = ExtResource("3_4l3w1")
+stat = &"max_hp"
+flat = 3.0
+
+[resource]
+script = ExtResource("4_ib073")
+slot = 9
+weapon_type = &"wand"
+modifiers = Array[ExtResource("3_4l3w1")]([SubResource("Resource_u5uud")])
+shot_damage = 2
+shot_look = &"frost"
+affix_pool = ExtResource("1_fktqq")
+id = &"seaglass_wand"
+display_name = "Seaglass Wand"
+icon = SubResource("AtlasTexture_uwdcw")
+rarity = 1
+value = 20
+description = "A broken bottle, forgiven by the tide."

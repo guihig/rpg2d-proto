@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_4xwdl"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_b8lkw"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="3_phltu"]
+
+[sub_resource type="Resource" id="Resource_i3b5a"]
+script = ExtResource("1_4xwdl")
+kind = 2
+target = &"sunk_stones"
+label = "Find the Sunk Stones"
+
+[sub_resource type="Resource" id="Resource_6qxru"]
+script = ExtResource("1_4xwdl")
+target = &"kelpwife"
+count = 6
+label = "Kelpwives sent under"
+
+[resource]
+script = ExtResource("3_phltu")
+id = &"torvi_2_stones"
+title = "Shorter Every Year"
+giver = "Peatwarden Torvi"
+objectives = Array[ExtResource("1_4xwdl")]([SubResource("Resource_i3b5a"), SubResource("Resource_6qxru")])
+requires = Array[StringName]([&"torvi_1_nets"])
+offer_lines = PackedStringArray("There\'s a ring of stones to the east. It sinks. A hand\'s width every winter.", "The kelpwives sing there at dusk. I think they\'re singing it down.", "See if it still stands. And stop six of them, mid-verse if you can.")
+reminder_lines = PackedStringArray("The Sunk Stones are east of Peatholm. Interrupt the kelpwives when they mend.")
+complete_lines = PackedStringArray("Still five stones? There were seven when I was small. Well. Five is a good number.")
+reward_gold = 100
+reward_xp = 230
+reward_gear_rarity = 2

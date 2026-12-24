@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_yphn7"]
+[ext_resource type="Resource" path="res://data/items/steel_bar.tres" id="2_evon0"]
+[ext_resource type="Resource" path="res://data/items/bellheather.tres" id="3_jqf3w"]
+[ext_resource type="Resource" path="res://data/items/shade_essence.tres" id="4_l8185"]
+[ext_resource type="Resource" path="res://data/items/little_menhir.tres" id="5_et57g"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_js62u"]
+
+[sub_resource type="Resource" id="Resource_vbyg0"]
+script = ExtResource("1_yphn7")
+item = ExtResource("2_evon0")
+
+[sub_resource type="Resource" id="Resource_cbwo7"]
+script = ExtResource("1_yphn7")
+item = ExtResource("3_jqf3w")
+count = 3
+
+[sub_resource type="Resource" id="Resource_yw4eq"]
+script = ExtResource("1_yphn7")
+item = ExtResource("4_l8185")
+count = 3
+
+[resource]
+script = ExtResource("6_js62u")
+id = &"skerry_little_menhir"
+output = ExtResource("5_et57g")
+ingredients = Array[ExtResource("1_yphn7")]([SubResource("Resource_vbyg0"), SubResource("Resource_cbwo7"), SubResource("Resource_yw4eq")])
+gold_cost = 40
+skill_level = 3
+xp = 90

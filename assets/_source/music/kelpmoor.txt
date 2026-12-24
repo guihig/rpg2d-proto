@@ -1,0 +1,34 @@
+# Kelpmoor: low fog over black pools, a slow tide in the cello
+bpm 66
+beats 4
+room 0.75 0.4
+play A B A C
+voice drip marimba vol=-7 pan=-0.3 oct=3 echo=0.35
+voice low cello vol=-12 oct=2
+voice pad pad vol=-17 pan=0.2 fold=c3
+voice lead ocarina vol=-10 pan=0.15 echo=0.25
+voice bell bell vol=-12 pan=0.35 echo=0.4
+voice drums kit vol=-9
+
+part A
+chords Em | C | Em | D | Am | Em | C | D
+drip@.5 ~ 1 - 5, - 8 - 10, - | 1 - 8, 5, - 3, - -
+low@2 ~ 1 5,
+pad@4 ~ 1+3+5
+lead b4*2 e5*2 | f#5*.5 g5*1.5 e5*2 | b4*3 - | a4*1.5 b4*.5 d5*2 | c5*2 e5 a5 | g5*3 - | e5*1.5 d5*.5 c5*2 | d5*3 -
+
+part B
+chords C | G | Am | Em | C | G | Am | D
+drip@.5 ~ 1 5, 8, - 10, - 8, - | - 5, 8, - 5, - - -
+low@4 ~ 1
+pad@4 ~ 1+3+5
+drums T, - - - | - - t, -
+bell g5*2 e5*2 | d5*4 | c5*2 e5*2 | b4*4 | g5*2 c6*2 | b5*4 | a5*2 e5*2 | f#5*4
+
+part C
+chords Em | Em | C | C | Am | Am | D | D
+drip@.5 ~ 1 - - 5, - - 8, -
+low@4 ~ 1
+pad@4 ~ 1+3+5
+drums T, - - - | - - - -
+lead - - b4 e5 | f#5*2 g5*2 | e5*4 | - - g5 e5 | c5*2 e5*2 | a5*3 g5 | f#5*4 | d5*3 -

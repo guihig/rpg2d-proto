@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="1_tq6ah"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_qht5k"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qcw1a"]
+atlas = ExtResource("1_tq6ah")
+region = Rect2(176, 2208, 16, 16)
+
+[resource]
+script = ExtResource("2_qht5k")
+id = &"galehound_pelt"
+display_name = "Galehound Pelt"
+icon = SubResource("AtlasTexture_qcw1a")
+rarity = 1
+stack_size = 99
+value = 20
+description = "It leans into the wind."

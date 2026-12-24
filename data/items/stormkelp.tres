@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="1_s5icp"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_2vqvt"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_588lq"]
+atlas = ExtResource("1_s5icp")
+region = Rect2(112, 2208, 16, 16)
+
+[resource]
+script = ExtResource("2_2vqvt")
+id = &"stormkelp"
+display_name = "Stormkelp"
+icon = SubResource("AtlasTexture_588lq")
+rarity = 1
+stack_size = 99
+value = 15
+description = "Still trying to pull you in."

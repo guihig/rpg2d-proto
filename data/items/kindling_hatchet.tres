@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_6ymts"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_ponuc"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_ij2on"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_8po68"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4e43v"]
+atlas = ExtResource("2_ponuc")
+region = Rect2(32, 2256, 16, 16)
+
+[sub_resource type="Resource" id="Resource_b4goh"]
+script = ExtResource("3_ij2on")
+stat = &"attack"
+flat = 3.0
+
+[sub_resource type="Resource" id="Resource_cto7x"]
+script = ExtResource("3_ij2on")
+stat = &"max_hp"
+flat = 3.0
+
+[resource]
+script = ExtResource("4_8po68")
+weapon_type = &"axe"
+modifiers = Array[ExtResource("3_ij2on")]([SubResource("Resource_b4goh"), SubResource("Resource_cto7x")])
+affix_pool = ExtResource("1_6ymts")
+id = &"kindling_hatchet"
+display_name = "Kindling Hatchet"
+icon = SubResource("AtlasTexture_4e43v")
+rarity = 1
+value = 20
+description = "It has kept a whole street warm."

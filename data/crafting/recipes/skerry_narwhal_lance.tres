@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_hsajd"]
+[ext_resource type="Resource" path="res://data/items/steel_bar.tres" id="2_6qweo"]
+[ext_resource type="Resource" path="res://data/items/shade_essence.tres" id="3_iigjd"]
+[ext_resource type="Resource" path="res://data/items/narwhal_lance.tres" id="4_uj540"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="5_6wdpm"]
+
+[sub_resource type="Resource" id="Resource_2w06p"]
+script = ExtResource("1_hsajd")
+item = ExtResource("2_6qweo")
+count = 2
+
+[sub_resource type="Resource" id="Resource_14nmg"]
+script = ExtResource("1_hsajd")
+item = ExtResource("3_iigjd")
+count = 3
+
+[resource]
+script = ExtResource("5_6wdpm")
+id = &"skerry_narwhal_lance"
+output = ExtResource("4_uj540")
+ingredients = Array[ExtResource("1_hsajd")]([SubResource("Resource_2w06p"), SubResource("Resource_14nmg")])
+gold_cost = 40
+skill_level = 3
+xp = 90

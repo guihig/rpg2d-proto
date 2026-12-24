@@ -173,7 +173,9 @@ Plan: "Lands" in `docs/OPEN_WORLD.md`.
 - [ ] The Kiln (raid) and the Amberlands' legendary armor and ranged weapons
 - [x] Level 50, Midwater (the harbor city where all ships meet), the sea chart, and gear that follows
   the enemy's level
-- [ ] The Skerrows (1–12), a second place to start
+- [x] The Skerrows (1–12), a second place to start: Driftholm, four islands, ten enemies, 16 quests,
+  four herbs, two potions, 46 pieces of gear, music, and the choice of a home
+- [ ] The Skerrows' dungeons: the Drowned Belfry and the Gullet
 - [ ] The Greenmaw (4–16)
 - [ ] The Russet Marches and the Rimelands (to 25)
 - [ ] The Undertide and the Duskmere (to 33)

@@ -1,0 +1,40 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_2n8kd"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_88lts"]
+[ext_resource type="Resource" path="res://data/items/stormkelp_broth.tres" id="3_npf0c"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="4_l7aca"]
+
+[sub_resource type="Resource" id="Resource_imjoy"]
+script = ExtResource("1_2n8kd")
+kind = 2
+target = &"the_gullet"
+label = "Find the Gullet"
+
+[sub_resource type="Resource" id="Resource_4kbwb"]
+script = ExtResource("1_2n8kd")
+target = &"squall"
+count = 6
+label = "Squall singers silenced"
+
+[sub_resource type="Resource" id="Resource_sdkpl"]
+script = ExtResource("1_2n8kd")
+target = &"cairn"
+count = 3
+label = "Cairnwalkers laid to rest"
+
+[resource]
+script = ExtResource("4_l7aca")
+id = &"ragn_2_gullet"
+title = "The Gullet"
+giver = "Beaconkeeper Ragn"
+objectives = Array[ExtResource("1_2n8kd")]([SubResource("Resource_imjoy"), SubResource("Resource_4kbwb"), SubResource("Resource_sdkpl")])
+requires = Array[StringName]([&"ragn_1_hounds"])
+offer_lines = PackedStringArray("Every wreck out here was sung onto the rocks. I\'ve heard the song. It\'s lovely.", "It comes from the west, where the shore opens like a throat.", "Find it. Silence six singers. And lay three of the cairns down. They were my crew.")
+reminder_lines = PackedStringArray("West, past the wrecks, to the Gullet. Interrupt the singers when the sky darkens.")
+complete_lines = PackedStringArray("Rest, lads. ...It\'s breathing, isn\'t it? The Gullet. I\'ll build the fire higher.")
+reward_gold = 260
+reward_xp = 640
+reward_items = Array[ExtResource("2_88lts")]([ExtResource("3_npf0c")])
+reward_gear_rarity = 3
+reward_gear_tier = 2

@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_sqe00"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_fen6l"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_oghmk"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_tnk05"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xnwm0"]
+atlas = ExtResource("2_fen6l")
+region = Rect2(80, 2256, 16, 16)
+
+[sub_resource type="Resource" id="Resource_es24t"]
+script = ExtResource("3_oghmk")
+stat = &"attack"
+flat = 5.0
+
+[sub_resource type="Resource" id="Resource_aa8kh"]
+script = ExtResource("3_oghmk")
+stat = &"max_hp"
+flat = 6.0
+
+[resource]
+script = ExtResource("4_tnk05")
+weapon_type = &"hammer"
+modifiers = Array[ExtResource("3_oghmk")]([SubResource("Resource_es24t"), SubResource("Resource_aa8kh")])
+affix_pool = ExtResource("1_sqe00")
+id = &"foghammer"
+display_name = "Foghammer"
+icon = SubResource("AtlasTexture_xnwm0")
+rarity = 2
+value = 60
+description = "Strike once for fog. Strike twice for everything else."

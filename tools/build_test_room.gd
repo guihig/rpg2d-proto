@@ -13,7 +13,9 @@ const SCENE_PATH: String = "res://src/world/test_room_map.tscn"
 const TILE: int = 16
 const COLUMNS: int = 16
 ## The atlas rows with tiles (the rest are icons): first, last.
-const ROWS: Array[Vector2i] = [Vector2i(0, 44), Vector2i(86, 94), Vector2i(100, 108)]
+const ROWS: Array[Vector2i] = [
+	Vector2i(0, 44), Vector2i(86, 94), Vector2i(100, 108), Vector2i(132, 137)
+]
 ## Physics layer 1 = "world" (see [layer_names] in project.godot).
 const WORLD_LAYER: int = 1
 

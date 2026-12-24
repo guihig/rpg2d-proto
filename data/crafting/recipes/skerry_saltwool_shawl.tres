@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_6l7kr"]
+[ext_resource type="Resource" path="res://data/items/burrhorn_fleece.tres" id="2_foe18"]
+[ext_resource type="Resource" path="res://data/items/moorcotton.tres" id="3_2la6r"]
+[ext_resource type="Resource" path="res://data/items/saltwool_shawl.tres" id="4_d3vq8"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="5_amq63"]
+
+[sub_resource type="Resource" id="Resource_di4xf"]
+script = ExtResource("1_6l7kr")
+item = ExtResource("2_foe18")
+count = 4
+
+[sub_resource type="Resource" id="Resource_6ginq"]
+script = ExtResource("1_6l7kr")
+item = ExtResource("3_2la6r")
+
+[resource]
+script = ExtResource("5_amq63")
+id = &"skerry_saltwool_shawl"
+output = ExtResource("4_d3vq8")
+ingredients = Array[ExtResource("1_6l7kr")]([SubResource("Resource_di4xf"), SubResource("Resource_6ginq")])
+gold_cost = 25
+skill = &"leatherworking"
+skill_level = 3
+xp = 70
