@@ -32,6 +32,26 @@ func test_small_font_has_every_sign_in_the_content() -> void:
 	assert_eq(missing.size(), 0, "missing: %s" % missing)
 
 
+func test_both_fonts_can_write_names() -> void:
+	var signs: String = "áàâãäçéêíóôõöúüñÁÀÂÃÇÉÊÍÓÔÕÚÜÑ–·×…’"
+	for code: int in range(33, 127):
+		signs += String.chr(code)
+	for font: Font in [PixelText.SMALL, PixelText.TITLE]:
+		for sign: String in signs:
+			assert_true(font.has_char(sign.unicode_at(0)), "%s in %s" % [sign, font.resource_path])
+
+
+func test_digits_are_equally_wide() -> void:
+	for digit: String in "0123456789":
+		assert_eq(PixelText.width(digit), PixelText.width("0"), "numbers don't wobble")
+
+
+func test_text_is_a_whole_number_of_pixels_wide() -> void:
+	for text: String in ["Hearthmeadow", "The Hollow Warden", "06:07"]:
+		assert_eq(PixelText.width(text), roundf(PixelText.width(text)))
+		assert_eq(PixelText.title_width(text), roundf(PixelText.title_width(text)))
+
+
 func test_floating_text_moves_in_whole_pixels() -> void:
 	var world: Node2D = Node2D.new()
 	add_child_autofree(world)

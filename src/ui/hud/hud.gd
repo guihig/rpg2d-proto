@@ -13,8 +13,8 @@ const QUESTS_Y: float = 90.0
 const QUESTS_Y_NO_MAP: float = 30.0
 const CLOCK_AT: Vector2 = Vector2(453, 5)
 ## Signs beside the lanterns.
-const TALENT_SIGN: Vector2 = Vector2(341, 254)
-const BAG_SIGN: Vector2 = Vector2(139, 254)
+const TALENT_SIGN: Vector2 = Vector2(346, 254)
+const BAG_SIGN: Vector2 = Vector2(135, 254)
 ## The keys, above the bar, until the first level-up.
 const HINT_LEVEL: int = 1
 const HINTS: Array[String] = [

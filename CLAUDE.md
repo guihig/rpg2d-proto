@@ -131,6 +131,8 @@ folder. One-off tools: `nix shell nixpkgs#xvfb-run`, `nix shell --inputs-from . 
 - Input map: `godot --headless -s tools/setup_input_map.gd` (edit ACTIONS there, not
   project.godot)
 - Art atlas: `godot --headless -s tools/build_art.gd`, then `godot --headless --import`
+- Fonts (letters in `assets/_source/fonts/*.txt`): `godot --headless -s tools/build_fonts.gd`,
+  then `godot --headless --import`
 - Sound and music: `godot --headless -s tools/build_audio.gd [-- sfx|ambience|music|<piece>..]`
   (needs ffmpeg; about a minute for all), then `godot --headless --import`
 - Tileset + test room: `godot --headless -s tools/build_test_room.gd` (also defines the tile
@@ -249,7 +251,7 @@ Key hooks:
   regrows `gather_nodes`, calls `rested()` on `camps`).
 - **HUD:** `hud.gd` makes `HeroBar` (plank, slots, lanterns) and `BossPlaque`; art regions in
   `HudSheet` (painted by `tools/content/art_hud.gd`, part of build_art), drawn via `HudArt`;
-  text via `PixelText` (Tiny5, Jersey 10; crisp only at the sizes set there).
+  text via `PixelText` (our fonts Lantern and Lantern Sign; crisp only at the sizes set there).
 - **Class skills:** `SkillData` (`data/skills/*.tres`, kinds BURST/DASH/BLINK/BUFF/HEAL/
   SUMMON) listed in `ClassData.skills` (key order); `ClassSkills` on the Player casts
   them (cooldowns, mana, buffs as `buff_<id>` stat modifiers); DASH runs in the
