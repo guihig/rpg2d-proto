@@ -38,4 +38,4 @@ const BOSSES: Array[StringName] = [
 ## How far under the boss's origin it stands (where its shadow lies).
 const GROUND: Array[int] = [14, 14, 22, 22, 14, 22, 22, 20, 22, 22, 22]
 ## Highest painted pixel row of each boss standing still (a test checks it).
-const TOPS: Array[int] = [28, 17, 19, 17, 25, 25, 14, 16, 16, 15, 14]
+const TOPS: Array[int] = [28, 17, 19, 17, 25, 25, 13, 16, 16, 15, 16]
