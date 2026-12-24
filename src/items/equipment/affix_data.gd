@@ -17,5 +17,6 @@ extends Resource
 func roll(rng: RandomNumberGenerator) -> AffixRoll:
 	var value: float = rng.randf_range(min_value, max_value)
 	# Flat int-like stats roll whole numbers; percents keep two decimals.
-	value = snappedf(value, 0.01) if percent or stat == &"crit_chance" else roundf(value)
+	var fraction: bool = percent or stat in [&"crit_chance", &"crit_multiplier"]
+	value = snappedf(value, 0.01) if fraction else roundf(value)
 	return AffixRoll.create(label, is_prefix, stat, value, percent)

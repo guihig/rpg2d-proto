@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_dkin6"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_masy6"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_4pfrm"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_bsqpr"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kj612"]
+atlas = ExtResource("2_masy6")
+region = Rect2(32, 816, 16, 16)
+
+[sub_resource type="Resource" id="Resource_p5cja"]
+script = ExtResource("3_4pfrm")
+stat = &"attack"
+flat = 1.0
+
+[sub_resource type="Resource" id="Resource_uf7kx"]
+script = ExtResource("3_4pfrm")
+stat = &"max_hp"
+flat = 3.0
+
+[resource]
+script = ExtResource("4_bsqpr")
+weapon_type = &"spear"
+modifiers = Array[ExtResource("3_4pfrm")]([SubResource("Resource_p5cja"), SubResource("Resource_uf7kx")])
+affix_pool = ExtResource("1_dkin6")
+id = &"boar_spear"
+display_name = "Boar Spear"
+icon = SubResource("AtlasTexture_kj612")
+value = 5
+description = "The crossbar is there for a reason."

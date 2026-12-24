@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" path="res://src/items/loot_entry.gd" id="1_v0gi2"]
 [ext_resource type="Resource" path="res://data/loot_tables/potions.tres" id="2_k8fcv"]
-[ext_resource type="Resource" path="res://data/loot_tables/gear.tres" id="3_f54q3"]
+[ext_resource type="Resource" path="res://data/loot_tables/gear_fine.tres" id="3_f54q3"]
 [ext_resource type="Resource" path="res://data/items/spirit_shard.tres" id="4_w13p5"]
 [ext_resource type="Resource" path="res://data/items/shade_essence.tres" id="5_i8xov"]
 [ext_resource type="Resource" path="res://data/loot_tables/bags.tres" id="6_ahyhl"]

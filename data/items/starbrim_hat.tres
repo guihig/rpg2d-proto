@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_ms8co"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_0d77o"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_ex43p"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_3k61n"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_to636"]
+atlas = ExtResource("2_0d77o")
+region = Rect2(0, 752, 16, 16)
+
+[sub_resource type="Resource" id="Resource_2goq4"]
+script = ExtResource("3_ex43p")
+stat = &"magic"
+flat = 4.0
+
+[sub_resource type="Resource" id="Resource_idqw3"]
+script = ExtResource("3_ex43p")
+stat = &"max_mp"
+flat = 8.0
+
+[resource]
+script = ExtResource("4_3k61n")
+slot = 3
+modifiers = Array[ExtResource("3_ex43p")]([SubResource("Resource_2goq4"), SubResource("Resource_idqw3")])
+affix_pool = ExtResource("1_ms8co")
+look = &"starbrim_hat"
+made_for = &"mage"
+specials = Dictionary[StringName, float]({
+&"high_mana_power": 0.1
+})
+power_text = "Above 80% mana: +10% magic."
+id = &"starbrim_hat"
+display_name = "Starbrim Hat"
+icon = SubResource("AtlasTexture_to636")
+rarity = 4
+value = 400
+description = "The stars on it are in tonight's places."

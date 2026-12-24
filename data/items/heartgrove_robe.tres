@@ -1,0 +1,43 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_rf07f"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_o041f"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_dp7qr"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_ydx8k"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_smwft"]
+atlas = ExtResource("2_o041f")
+region = Rect2(160, 768, 16, 16)
+
+[sub_resource type="Resource" id="Resource_3loga"]
+script = ExtResource("3_dp7qr")
+stat = &"magic"
+flat = 5.0
+
+[sub_resource type="Resource" id="Resource_cdaqg"]
+script = ExtResource("3_dp7qr")
+stat = &"defense"
+flat = 4.0
+
+[sub_resource type="Resource" id="Resource_ciqk6"]
+script = ExtResource("3_dp7qr")
+stat = &"max_hp"
+flat = 10.0
+
+[resource]
+script = ExtResource("4_ydx8k")
+slot = 5
+modifiers = Array[ExtResource("3_dp7qr")]([SubResource("Resource_3loga"), SubResource("Resource_cdaqg"), SubResource("Resource_ciqk6")])
+affix_pool = ExtResource("1_rf07f")
+look = &"heartgrove_robe"
+made_for = &"druid"
+specials = Dictionary[StringName, float]({
+&"bloom_heal": 0.4
+})
+power_text = "Bloom heals 40% more."
+id = &"heartgrove_robe"
+display_name = "Heartgrove Robe"
+icon = SubResource("AtlasTexture_smwft")
+rarity = 4
+value = 400
+description = "Plant it and it would grow."

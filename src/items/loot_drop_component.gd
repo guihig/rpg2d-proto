@@ -34,8 +34,9 @@ func _on_died() -> void:
 			_place(coins, actor)
 	if loot_table == null:
 		return
+	var class_data: ClassData = GameState.ensure_character().class_data
 	for stack: ItemStack in loot_table.roll(rng):
-		stack = _bias_to_class(stack, rng)
+		stack = bias_to_class(stack, class_data, rng)
 		stack.roll_affixes(rng)
 		var pickup: ItemPickup = PICKUP_SCENE.instantiate()
 		pickup.stack = stack
@@ -49,22 +50,33 @@ func _place(pickup: ItemPickup, actor: Node2D) -> void:
 	actor.get_parent().add_child.call_deferred(pickup)
 
 
-## Swaps unusable equipment for usable equipment of the same rarity (or any
-## usable equipment if none matches), with probability CLASS_BIAS.
-func _bias_to_class(stack: ItemStack, rng: RandomNumberGenerator) -> ItemStack:
-	var class_data: ClassData = GameState.ensure_character().class_data
-	if not stack.item is EquipmentData or class_data.can_use(stack.item):
+## Swaps equipment that doesn't suit the class for some that does, with
+## probability CLASS_BIAS: a weapon for a weapon, armor for armor, of the same
+## rarity (or the closest one there is). Echoes are never swapped in.
+static func bias_to_class(
+	stack: ItemStack, class_data: ClassData, rng: RandomNumberGenerator
+) -> ItemStack:
+	var dropped: EquipmentData = stack.item as EquipmentData
+	if dropped == null or _suits(dropped, class_data) or rng.randf() >= CLASS_BIAS:
 		return stack
-	if rng.randf() >= CLASS_BIAS:
-		return stack
-	var same_rarity: Array[ItemData] = []
-	var any: Array[ItemData] = []
+	var pool: Array[EquipmentData] = []
+	var best_gap: int = 99
 	for item: ItemData in ItemDB.all_items():
-		if class_data.can_use(item):
-			any.append(item)
-			if item.rarity == stack.item.rarity:
-				same_rarity.append(item)
-	var pool: Array[ItemData] = same_rarity if not same_rarity.is_empty() else any
+		var gear: EquipmentData = item as EquipmentData
+		if gear == null or gear is EchoData or gear.is_armor() != dropped.is_armor():
+			continue
+		var gap: int = absi(gear.rarity - dropped.rarity)
+		if gap > best_gap or not _suits(gear, class_data):
+			continue
+		if gap < best_gap:
+			best_gap = gap
+			pool.clear()
+		pool.append(gear)
 	if pool.is_empty():
 		return stack
 	return ItemStack.new(pool[rng.randi_range(0, pool.size() - 1)], 1)
+
+
+## Usable, and not a legendary themed for another class.
+static func _suits(item: EquipmentData, class_data: ClassData) -> bool:
+	return class_data.can_use(item) and item.made_for in [&"", class_data.id]

@@ -61,6 +61,31 @@ const BAKED: Array[Array] = [
 	["herbalist", [1, 3, 5, 3, 0], [&"moss_mantle", &"bark_robe", &"travel_trousers", &"sandals"]],
 ]
 
+## Icons of plain trousers and boots (on the body they are just recolored legs):
+## tones 1 (dark) to 3 of the look's ramp.
+const TROUSERS: PackedStringArray = [
+	"...1222222221...",
+	"...2333322221...",
+	"...2333222221...",
+	"...2332122221...",
+	"...2332112221...",
+	"...2332..2221...",
+	"...2322..2221...",
+	"...2322..2211...",
+	"...2322..2211...",
+	"...1211..1111...",
+]
+const BOOTS: PackedStringArray = [
+	"..2332..2332....",
+	"..1111..1111....",
+	"..2321..2321....",
+	"..2321..2321....",
+	"..2321..2321....",
+	"..23221.23221...",
+	"..222332222332..",
+	"..111111111111..",
+]
+
 
 static func appearance_of(entry: Array) -> Appearance:
 	var v: Array = entry[1]
@@ -101,6 +126,26 @@ func paint_icons(atlas: Image) -> int:
 	for id: StringName in GearLooks.item_looks():
 		var cell: Vector2i = GearLooks.icon_slot(id)
 		atlas.fill_rect(Rect2i(cell * 16, Vector2i(16, 16)), Color(0, 0, 0, 0))
-		atlas.blend_rect(renderer.icon(id), Rect2i(0, 0, 16, 16), cell * 16)
+		var look: Dictionary = GearLooks.find(id)
+		var icon: Image
+		if look.has("legs"):
+			icon = _stencil(TROUSERS, look.legs)
+		elif look.has("boots"):
+			icon = _stencil(BOOTS, look.boots)
+		else:
+			icon = renderer.icon(id)
+		atlas.blend_rect(icon, Rect2i(0, 0, 16, 16), cell * 16)
 		count += 1
 	return count
+
+
+func _stencil(rows: PackedStringArray, ramp: String) -> Image:
+	var icon: Image = Image.create_empty(16, 16, false, Image.FORMAT_RGBA8)
+	for y: int in rows.size():
+		for x: int in 16:
+			if rows[y][x] != ".":
+				var tone: float = (int(rows[y][x]) - 1) / 2.0
+				var key: String = ramp[roundi(tone * (ramp.length() - 1))]
+				icon.set_pixel(x, y + (16 - rows.size()) / 2, PuppetRenderer.palette_color(key))
+	PuppetRenderer.outline(icon, Rect2i(0, 0, 16, 16))
+	return icon

@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_8vpdv"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_rvdge"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_ociua"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_fmu4m"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gk1nm"]
+atlas = ExtResource("2_rvdge")
+region = Rect2(208, 736, 16, 16)
+
+[sub_resource type="Resource" id="Resource_46kpx"]
+script = ExtResource("3_ociua")
+stat = &"defense"
+flat = 5.0
+
+[sub_resource type="Resource" id="Resource_lrxdx"]
+script = ExtResource("3_ociua")
+stat = &"max_hp"
+flat = 6.0
+
+[resource]
+script = ExtResource("4_fmu4m")
+slot = 3
+modifiers = Array[ExtResource("3_ociua")]([SubResource("Resource_46kpx"), SubResource("Resource_lrxdx")])
+affix_pool = ExtResource("1_8vpdv")
+look = &"ashen_warhelm"
+id = &"ashen_warhelm"
+display_name = "Ashen Warhelm"
+icon = SubResource("AtlasTexture_gk1nm")
+rarity = 3
+value = 150
+description = "Still warm from the last war on the Ridge."

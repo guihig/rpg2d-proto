@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_vf82s"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_o5ov5"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_cbdmb"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_koano"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8uqoa"]
+atlas = ExtResource("2_o5ov5")
+region = Rect2(64, 816, 16, 16)
+
+[sub_resource type="Resource" id="Resource_boaps"]
+script = ExtResource("3_cbdmb")
+stat = &"attack"
+flat = 5.0
+
+[sub_resource type="Resource" id="Resource_081os"]
+script = ExtResource("3_cbdmb")
+stat = &"crit_chance"
+flat = 0.03
+
+[resource]
+script = ExtResource("4_koano")
+weapon_type = &"spear"
+modifiers = Array[ExtResource("3_cbdmb")]([SubResource("Resource_boaps"), SubResource("Resource_081os")])
+affix_pool = ExtResource("1_vf82s")
+id = &"stormpoint"
+display_name = "Stormpoint"
+icon = SubResource("AtlasTexture_8uqoa")
+rarity = 2
+value = 60
+description = "Do not carry it on hilltops."

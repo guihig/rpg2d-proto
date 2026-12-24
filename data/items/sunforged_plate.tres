@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_qrtq1"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_ao2nj"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_cmme8"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_3hg0m"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vxp0m"]
+atlas = ExtResource("2_ao2nj")
+region = Rect2(80, 768, 16, 16)
+
+[sub_resource type="Resource" id="Resource_34wdb"]
+script = ExtResource("3_cmme8")
+stat = &"defense"
+flat = 9.0
+
+[sub_resource type="Resource" id="Resource_0ggpu"]
+script = ExtResource("3_cmme8")
+stat = &"max_hp"
+flat = 12.0
+
+[resource]
+script = ExtResource("4_3hg0m")
+slot = 5
+modifiers = Array[ExtResource("3_cmme8")]([SubResource("Resource_34wdb"), SubResource("Resource_0ggpu")])
+affix_pool = ExtResource("1_qrtq1")
+look = &"sunforged_plate"
+made_for = &"warrior"
+specials = Dictionary[StringName, float]({
+&"damage_taken": -0.08
+})
+power_text = "You take 8% less damage."
+id = &"sunforged_plate"
+display_name = "Sunforged Plate"
+icon = SubResource("AtlasTexture_vxp0m")
+rarity = 4
+value = 400
+description = "Hammered on the first bright morning."

@@ -9,13 +9,15 @@ extends RefCounted
 ##   legs         ramp for the legs (trousers)
 ##   boots        ramp for boots over the lower legs
 ##   hides_hair   true for helms and hoods
+##   flat_hair    true for hats: spiky hair lies down under them
 ##   icon_alone   draw the icon without the body (things worn behind it)
 ## EquipmentData.look picks one. Looks marked "npc" are townsfolk outfits with
 ## no item. Each item look gets an icon in the world atlas (rows ICON_ROW+),
 ## drawn by tools/build_art.gd in catalog order; see icon_slot().
+## Looks for the armor that only drops, sells or gets forged are in GearLooksLoot.
 ## Original designs; the style is chibi "toy" (see docs/ART_PIPELINE.md).
 
-const ICON_ROW: int = 20
+const ICON_ROW: int = 45
 const ICON_COLUMNS: int = 16
 
 static var _catalog: Dictionary[StringName, Dictionary] = {}
@@ -53,7 +55,7 @@ static func icon_slot(id: StringName) -> Vector2i:
 static func _ensure() -> void:
 	if not _catalog.is_empty():
 		return
-	for entry: Array in _all():
+	for entry: Array in _all() + GearLooksLoot.all():
 		_catalog[entry[0]] = entry[1]
 		_order.append(entry[0])
 
@@ -164,7 +166,7 @@ static func _pointed_hat() -> Dictionary:
 		PuppetParts.decal("head", gear + 1, Rect2(6, 7.5, 20, 2), "yYz", ["hat"], {"gloss": true})
 	)
 	p.append(PuppetParts.ball("head", gear + 2, Vector2(16, 10.5), Vector2(13.5, 2.4), "pPv"))
-	return {"parts": p}
+	return {"parts": p, "flat_hair": true}
 
 
 static func _shadow_hood() -> Dictionary:

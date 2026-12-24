@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_xmtvn"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_v4uyq"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_tx11w"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_vavd2"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t1p07"]
+atlas = ExtResource("2_v4uyq")
+region = Rect2(192, 800, 16, 16)
+
+[sub_resource type="Resource" id="Resource_2sd8s"]
+script = ExtResource("3_tx11w")
+stat = &"attack"
+flat = 1.0
+
+[sub_resource type="Resource" id="Resource_46dpj"]
+script = ExtResource("3_tx11w")
+stat = &"crit_multiplier"
+flat = 0.1
+
+[resource]
+script = ExtResource("4_vavd2")
+weapon_type = &"dagger"
+modifiers = Array[ExtResource("3_tx11w")]([SubResource("Resource_2sd8s"), SubResource("Resource_46dpj")])
+affix_pool = ExtResource("1_xmtvn")
+id = &"bone_shiv"
+display_name = "Bone Shiv"
+icon = SubResource("AtlasTexture_t1p07")
+value = 5
+description = "Someone's rib, someone's plan."

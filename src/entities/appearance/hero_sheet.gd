@@ -100,6 +100,7 @@ var _sleeve: String = PuppetParts.BASE_SHIRT
 var _legs: String = PuppetParts.BASE_PANTS
 var _boots: String = ""
 var _hides_hair: bool = false
+var _flat_hair: bool = false
 
 
 ## The sheet for `body` wearing `looks`, cached.
@@ -122,6 +123,7 @@ static func create(body: Appearance, looks: Array[StringName]) -> HeroSheet:
 		hero._legs = look.get("legs", hero._legs)
 		hero._boots = look.get("boots", hero._boots)
 		hero._hides_hair = hero._hides_hair or look.get("hides_hair", false)
+		hero._flat_hair = hero._flat_hair or look.get("flat_hair", false)
 	hero._sleeve = hero._ramp(hero._sleeve)
 	return hero
 
@@ -182,7 +184,10 @@ func _names(part: String) -> Array[String]:
 			out.append("head")
 		"hair", "hairback":
 			if not _hides_hair:
-				out.append("%s.%s" % [part, Appearance.HAIR_STYLES[_body.hair_style]])
+				var style: String = Appearance.HAIR_STYLES[_body.hair_style]
+				if _flat_hair and style == "Spiky":
+					style = "Short"
+				out.append("%s.%s" % [part, style])
 		"face":
 			out.append("face." + Appearance.FACES[_body.face])
 		_:

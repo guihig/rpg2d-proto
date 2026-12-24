@@ -235,6 +235,14 @@ weak spots, and ideas not yet done. Update it when you finish a feature (alongsi
   in a wooden frame: a page is too small for 528 spots. The bag says what changes against
   the gear you wear. The HUD hides while a menu or dialogue is open. Tiny5 is the project's
   default font, so world text (level tags, damage, names) uses it too.
+30. **Bigger loot pool** (2026-12-24): user: "we need to make this loot pool bigger… 1 or 2
+    legendary weapons and armors for each class". 42 pieces became 139: 38 weapons, 3
+    shields and 56 armor pieces added. "Armor for each class" was read as class-themed: any
+    class can still wear any armor, but a legendary drop leans to the class it is made for.
+    Legendary powers reuse the talents' specials, so a new one needs no code if a talent
+    already does it. A drop picks its rarity first, then weapon or armor half and half, so
+    adding items never changes how rare rarities are. Class bias now swaps weapon for weapon
+    and armor for armor. Fixed on the way: "of Ruin" affixes always rolled 0 crit damage.
 
 ## Design decisions and why
 - **Crafting** (`tools/content/craft_content.gd`):
@@ -347,7 +355,26 @@ the numbers to compare classes and catch regressions, not as absolute difficulty
   Mage 32 → 27 s (one run each). Fights give about 12–20 melee XP per character XP, so expect
   ~25 points at level 9 and up to 78 at level 30 with both skills at 50.
 
+**Gear tiers** (2026-12-24, level 9, best set of each rarity with random affixes, no
+talents; average hit counting crits, and HP counting defense). Calculated, not played:
+| Hit / HP | rare set | epic set | legendary set |
+|---|---|---|---|
+| warrior | 26 / 199 | 41 / 221 | 41 / 291 |
+| ranger | 27 / 105 | 40 / 110 | 43 / 113 |
+| mage | 32 / 58 | 39 / 75 | 46 / 69 |
+| rogue | 28 / 130 | 45 / 139 | 54 / 128 |
+| summoner | 30 / 54 | 38 / 78 | 41 / 71 |
+| druid | 31 / 79 | 37 / 116 | 39 / 150 |
+In 60 s bot hunts on Ashen Ridge (level 8) a warrior kills about 20 in any of the three:
+walking between camps is the limit there.
+
+Chance of each rarity in a gear drop (common to legendary): early zones 56 / 28 / 11.5 / 4 /
+0.5%, from level 5 on 40 / 32 / 19 / 7.5 / 1.5%. Each of the Warden's two rolls: 8%
+legendary, 23% epic.
+
 ## Known issues / weak spots
+- Legendary gear is a first draft: the raid has not been retuned for it, and a summoner or
+  mage in it is slightly less tough than in epics.
 - The Warrior gains far more from the wheel than the Mage; numbers are first drafts.
 - The bot can't judge builds: it buys the class talents, then its own wedge.
 - Tall trees hide whoever stands right behind them (the crowns are bigger than before). If
@@ -372,8 +399,8 @@ the numbers to compare classes and catch regressions, not as absolute difficulty
 - Crafting, next steps: upgrading an item's affixes at the forge; Alchemy beyond healing
   (buffs, mana once spells use it); gathering tools or a short channel time; nodes that
   remember being picked across a reload.
-- Armor with real stats/affixes as drops
-  (rare armor looks, recolors); a "transmog"-style look override; accessory slots.
+- A "transmog"-style look override; accessory slots; set bonuses; affixes that suit the
+  weapon (a wand can roll attack).
 - Druid and smith prebaked looks are a bit uniformly brown.
 - Open world: wandering enemies/patrols; enemy level shown on the enemy; a minimap; the
   plateau edge could read more clearly from the sides.

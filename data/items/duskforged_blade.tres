@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_qxxqm"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_yoo0n"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_ekk3w"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_n7tya"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gsdbf"]
+atlas = ExtResource("2_yoo0n")
+region = Rect2(32, 800, 16, 16)
+
+[sub_resource type="Resource" id="Resource_hnp1a"]
+script = ExtResource("3_ekk3w")
+stat = &"attack"
+flat = 5.0
+
+[sub_resource type="Resource" id="Resource_l80ja"]
+script = ExtResource("3_ekk3w")
+stat = &"crit_chance"
+flat = 0.03
+
+[resource]
+script = ExtResource("4_n7tya")
+weapon_type = &"sword"
+modifiers = Array[ExtResource("3_ekk3w")]([SubResource("Resource_hnp1a"), SubResource("Resource_l80ja")])
+affix_pool = ExtResource("1_qxxqm")
+id = &"duskforged_blade"
+display_name = "Duskforged Blade"
+icon = SubResource("AtlasTexture_gsdbf")
+rarity = 2
+value = 60
+description = "Quenched at nightfall, never quite cooled."

@@ -6,7 +6,9 @@ extends RefCounted
 ## puts them together. No autoloads here (the art builder uses it too).
 
 const FILES: Array[String] = [
-	"res://assets/_source/heroes/body.txt", "res://assets/_source/heroes/gear.txt"
+	"res://assets/_source/heroes/body.txt",
+	"res://assets/_source/heroes/gear.txt",
+	"res://assets/_source/heroes/gear_loot.txt",
 ]
 ## Which way the character looks: at the camera (walking down), away from it
 ## (walking up) or right (mirrored for left).
@@ -105,6 +107,13 @@ static func _parse(text: String) -> void:
 
 
 static func _add(header: PackedStringArray, rows: PackedStringArray) -> void:
+	var views: Array[String] = [header[2]]
+	if header[2] == "all":
+		views = VIEW_NAMES
+	if header[3].begins_with("from="):
+		for view: String in views:
+			_copy(header, view)
+		return
 	var width: int = 0
 	for row: String in rows:
 		width = maxi(width, row.length())
@@ -115,4 +124,29 @@ static func _add(header: PackedStringArray, rows: PackedStringArray) -> void:
 	}
 	for option: String in header.slice(5):
 		entry[option.get_slice("=", 0)] = option.get_slice("=", 1)
-	_pieces[header[1] + " " + header[2]] = entry
+	for view: String in views:
+		_pieces[header[1] + " " + view] = entry
+
+
+## "from=<piece>[:<view>] [swap=ab,cd]": an earlier piece with letters swapped.
+## Views the source doesn't have are skipped.
+static func _copy(header: PackedStringArray, view: String) -> void:
+	var from: PackedStringArray = header[3].trim_prefix("from=").split(":")
+	var source: String = from[0] + " " + (from[1] if from.size() > 1 else view)
+	if not _pieces.has(source):
+		if header[2] != "all":
+			push_error("HeroPieces: %s copies the unknown piece %s" % [header[1], source])
+		return
+	var swap: Dictionary[String, String] = {}
+	if header.size() > 4:
+		for pair: String in header[4].trim_prefix("swap=").split(","):
+			swap[pair[0]] = pair[1]
+	var entry: Dictionary = _pieces[source].duplicate()
+	var rows: PackedStringArray = []
+	for row: String in entry.rows:
+		var swapped: String = ""
+		for letter: String in row:
+			swapped += swap.get(letter, letter)
+		rows.append(swapped)
+	entry.rows = rows
+	_pieces[header[1] + " " + view] = entry

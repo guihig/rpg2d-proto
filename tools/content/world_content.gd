@@ -103,8 +103,9 @@ func build_enemies() -> void:
 	dewling.patterns = [rings]
 	_save(dewling, "res://data/enemies/dewling.tres")
 	_build_barkling(potions, gear)
-	_build_mire(potions, gear)
-	_build_ridge(potions, gear)
+	var gear_fine: LootTable = load("res://data/loot_tables/gear_fine.tres")
+	_build_mire(potions, gear_fine)
+	_build_ridge(potions, gear_fine)
 
 
 func _build_ridge(potions: LootTable, gear: LootTable) -> void:

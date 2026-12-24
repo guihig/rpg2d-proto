@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_s1uru"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_xfxw6"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_6enr1"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_whaog"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vrj08"]
+atlas = ExtResource("2_xfxw6")
+region = Rect2(224, 800, 16, 16)
+
+[sub_resource type="Resource" id="Resource_ldrnc"]
+script = ExtResource("3_6enr1")
+stat = &"attack"
+flat = 4.0
+
+[sub_resource type="Resource" id="Resource_d12e6"]
+script = ExtResource("3_6enr1")
+stat = &"crit_chance"
+flat = 0.05
+
+[resource]
+script = ExtResource("4_whaog")
+weapon_type = &"dagger"
+modifiers = Array[ExtResource("3_6enr1")]([SubResource("Resource_ldrnc"), SubResource("Resource_d12e6")])
+affix_pool = ExtResource("1_s1uru")
+id = &"fenviper"
+display_name = "Fenviper"
+icon = SubResource("AtlasTexture_vrj08")
+rarity = 2
+value = 60
+description = "The green comes back however you clean it."

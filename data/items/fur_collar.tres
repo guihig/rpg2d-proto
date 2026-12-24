@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="1_53asl"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="2_ocnwi"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="3_211vt"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xebu5"]
+atlas = ExtResource("1_53asl")
+region = Rect2(80, 752, 16, 16)
+
+[resource]
+script = ExtResource("3_211vt")
+slot = 4
+look = &"fur_collar"
+id = &"fur_collar"
+display_name = "Fur Collar"
+icon = SubResource("AtlasTexture_xebu5")
+value = 5
+description = "Shed, not hunted."

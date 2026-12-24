@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_erclm"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_pvqpd"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_o6spn"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_wcmqm"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jpn5l"]
+atlas = ExtResource("2_pvqpd")
+region = Rect2(224, 768, 16, 16)
+
+[sub_resource type="Resource" id="Resource_k128s"]
+script = ExtResource("3_o6spn")
+stat = &"attack"
+flat = 2.0
+
+[resource]
+script = ExtResource("4_wcmqm")
+slot = 6
+modifiers = Array[ExtResource("3_o6spn")]([SubResource("Resource_k128s")])
+affix_pool = ExtResource("1_erclm")
+look = &"emberlined_cloak"
+id = &"emberlined_cloak"
+display_name = "Emberlined Cloak"
+icon = SubResource("AtlasTexture_jpn5l")
+rarity = 2
+value = 60
+description = "Warm on the coldest night."

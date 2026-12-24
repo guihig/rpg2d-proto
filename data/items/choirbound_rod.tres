@@ -1,0 +1,37 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_s1pnj"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_klnbj"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_jp4yt"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_p6243"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_syuto"]
+atlas = ExtResource("2_klnbj")
+region = Rect2(16, 832, 16, 16)
+
+[sub_resource type="Resource" id="Resource_n52dn"]
+script = ExtResource("3_jp4yt")
+stat = &"magic"
+flat = 8.0
+
+[sub_resource type="Resource" id="Resource_sm5ei"]
+script = ExtResource("3_jp4yt")
+stat = &"max_mp"
+flat = 16.0
+
+[resource]
+script = ExtResource("4_p6243")
+weapon_type = &"rod"
+modifiers = Array[ExtResource("3_jp4yt")]([SubResource("Resource_n52dn"), SubResource("Resource_sm5ei")])
+affix_pool = ExtResource("1_s1pnj")
+made_for = &"summoner"
+specials = Dictionary[StringName, float]({
+&"extra_minions": 1.0
+})
+power_text = "You can hold one more spirit."
+id = &"choirbound_rod"
+display_name = "Choirbound Rod"
+icon = SubResource("AtlasTexture_syuto")
+rarity = 4
+value = 400
+description = "They sing better together."

@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_xwt3j"]
+[ext_resource type="Resource" path="res://data/items/iron_ore.tres" id="2_q6jjx"]
+[ext_resource type="Resource" path="res://data/items/shade_essence.tres" id="3_3tjhj"]
+[ext_resource type="Resource" path="res://data/items/tower_shield.tres" id="4_pi8im"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="5_ayvme"]
+
+[sub_resource type="Resource" id="Resource_6b67p"]
+script = ExtResource("1_xwt3j")
+item = ExtResource("2_q6jjx")
+count = 14
+
+[sub_resource type="Resource" id="Resource_i3pqr"]
+script = ExtResource("1_xwt3j")
+item = ExtResource("3_3tjhj")
+count = 3
+
+[resource]
+script = ExtResource("5_ayvme")
+id = &"tower_shield"
+output = ExtResource("4_pi8im")
+ingredients = Array[ExtResource("1_xwt3j")]([SubResource("Resource_6b67p"), SubResource("Resource_i3pqr")])
+gold_cost = 60
+skill_level = 4
+xp = 120

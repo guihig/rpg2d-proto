@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_4udjx"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_mle2j"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_xlsfs"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_ktp5n"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_g7exh"]
+atlas = ExtResource("2_mle2j")
+region = Rect2(160, 736, 16, 16)
+
+[sub_resource type="Resource" id="Resource_p73gy"]
+script = ExtResource("3_xlsfs")
+stat = &"defense"
+flat = 3.0
+
+[sub_resource type="Resource" id="Resource_wda1r"]
+script = ExtResource("3_xlsfs")
+stat = &"max_hp"
+flat = 4.0
+
+[resource]
+script = ExtResource("4_ktp5n")
+slot = 3
+modifiers = Array[ExtResource("3_xlsfs")]([SubResource("Resource_p73gy"), SubResource("Resource_wda1r")])
+affix_pool = ExtResource("1_4udjx")
+look = &"knights_greathelm"
+id = &"knights_greathelm"
+display_name = "Knight's Greathelm"
+icon = SubResource("AtlasTexture_g7exh")
+rarity = 2
+value = 60
+description = "Echoes when you talk."

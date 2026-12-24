@@ -1,0 +1,43 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_ythhp"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_dapn5"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_t2apn"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_oslnj"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a5u4d"]
+atlas = ExtResource("2_dapn5")
+region = Rect2(64, 800, 16, 16)
+
+[sub_resource type="Resource" id="Resource_kd8cr"]
+script = ExtResource("3_t2apn")
+stat = &"attack"
+flat = 9.0
+
+[sub_resource type="Resource" id="Resource_ej8hx"]
+script = ExtResource("3_t2apn")
+stat = &"crit_chance"
+flat = 0.06
+
+[sub_resource type="Resource" id="Resource_5sgmu"]
+script = ExtResource("3_t2apn")
+stat = &"defense"
+flat = 3.0
+
+[resource]
+script = ExtResource("4_oslnj")
+weapon_type = &"sword"
+modifiers = Array[ExtResource("3_t2apn")]([SubResource("Resource_kd8cr"), SubResource("Resource_ej8hx"), SubResource("Resource_5sgmu")])
+affix_pool = ExtResource("1_ythhp")
+made_for = &"warrior"
+specials = Dictionary[StringName, float]({
+&"charged_power": 0.25,
+&"cut_radius": 0.4
+})
+power_text = "Charged attacks hit 25% harder. Swings cut bullets from afar."
+id = &"dawnkeeper"
+display_name = "Dawnkeeper"
+icon = SubResource("AtlasTexture_a5u4d")
+rarity = 4
+value = 400
+description = "No night has outlasted it."

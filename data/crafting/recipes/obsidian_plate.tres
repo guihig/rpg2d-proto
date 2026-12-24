@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_fsma3"]
+[ext_resource type="Resource" path="res://data/items/iron_ore.tres" id="2_nhskw"]
+[ext_resource type="Resource" path="res://data/items/shade_essence.tres" id="3_sj3lq"]
+[ext_resource type="Resource" path="res://data/items/spirit_shard.tres" id="4_mafqh"]
+[ext_resource type="Resource" path="res://data/items/obsidian_plate.tres" id="5_nsmog"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_7b05d"]
+
+[sub_resource type="Resource" id="Resource_2j7ss"]
+script = ExtResource("1_fsma3")
+item = ExtResource("2_nhskw")
+count = 24
+
+[sub_resource type="Resource" id="Resource_elwpl"]
+script = ExtResource("1_fsma3")
+item = ExtResource("3_sj3lq")
+count = 8
+
+[sub_resource type="Resource" id="Resource_guww1"]
+script = ExtResource("1_fsma3")
+item = ExtResource("4_mafqh")
+count = 3
+
+[resource]
+script = ExtResource("6_7b05d")
+id = &"obsidian_plate"
+output = ExtResource("5_nsmog")
+ingredients = Array[ExtResource("1_fsma3")]([SubResource("Resource_2j7ss"), SubResource("Resource_elwpl"), SubResource("Resource_guww1")])
+gold_cost = 200
+skill_level = 6
+xp = 220

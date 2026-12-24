@@ -2,7 +2,7 @@ extends SceneTree
 ## Bot that plays the test room through the real input actions, for smoke tests
 ## and recordings (it presses the same actions a player would).
 ##   godot --path . -s tools/autoplay.gd -- [secs] [class] [mode] [noecho] [noskills] [notalents]
-##     [build=<talent key>,...] [lv<N>]
+##     [build=<talent key>,...] [lv<N>] [gear=<0-4>]
 ## Modes: hub, boss, burrows, hollow, meadow, wood, mire, ridge.
 ## With "boss" it starts in the Warden's raid arena (the Warden is level 9) with a
 ## level 8 character (or the level given as "lv<N>") with a rare weapon and
@@ -32,6 +32,8 @@ extends SceneTree
 ## Talents: the class's own first, then its wedge. "build=might_iron_vow,..."
 ## (keys from data/talents/wheel.tres) goes for those first; "notalents" spends
 ## nothing, to compare against. "lv<N>" also gives matching combat skill levels.
+## "gear=3" wears a full set of that rarity (0 common to 4 legendary, the closest
+## there is per slot, no affixes) in the boss and hunt modes, for balance checks.
 ## NOTE: no game class names (Player, Enemy…) in this file. In -s mode this script
 ## compiles before the autoloads exist, and referencing classes that use them
 ## (EventBus, GameState…) would fail to compile. Use groups + duck typing.
@@ -193,7 +195,7 @@ func _initialize() -> void:
 		character.get(&"clock").call(&"set_hour", 19.0)
 	if args.size() > 2 and args[2] == "boss":
 		_level_up(character, _level_arg(args, 8))
-		_gear_up(character, 2)
+		_gear_up(character, 2, args)
 		# A raid kit: what a player would buy at the shop first.
 		character.get(&"inventory").call(&"add", load("res://data/items/health_potion.tres"), 4)
 		if not "noecho" in args:
@@ -215,7 +217,7 @@ func _initialize() -> void:
 			character.call(&"add_skill_xp", &"gathering", GATHER_XP[args[2]])
 		var hunt: Array = HUNTS[args[2]]
 		_level_up(character, _level_arg(args, hunt[0]))
-		_gear_up(character, hunt[3])
+		_gear_up(character, hunt[3], args)
 		_hunt_region = hunt[1]
 		root.get_node(^"GameState").set(&"spawn_point", hunt[2])
 		change_scene_to_file(HUB_SCENE)
@@ -630,7 +632,11 @@ func _total_xp(character: Object) -> int:
 
 ## Equips the rarest weapon (up to `max_rarity`) the class can use; on a tie,
 ## one of the kind it starts with.
-func _gear_up(character: Object, max_rarity: int) -> void:
+func _gear_up(character: Object, max_rarity: int, args: PackedStringArray) -> void:
+	for arg: String in args:
+		if arg.begins_with("gear="):
+			_wear_set(character, int(arg.trim_prefix("gear=")))
+			return
 	var class_data: Object = character.get(&"class_data")
 	var allowed: Array = class_data.get(&"allowed_weapon_types")
 	var start_kinds: Array = class_data.get(&"starting_items").map(
@@ -649,6 +655,33 @@ func _gear_up(character: Object, max_rarity: int) -> void:
 			best_score = score
 	if best != null:
 		character.get(&"equipment")[best.get(&"slot")] = ItemStack.new(best, 1)
+
+
+## Equips, slot by slot, the usable item closest to `rarity` from below (its
+## class's own legendary first, then the most of the class's attack stat).
+func _wear_set(character: Object, rarity: int) -> void:
+	var class_data: Object = character.get(&"class_data")
+	var best: Dictionary[int, Resource] = {}
+	var scores: Dictionary[int, float] = {}
+	for file: String in DirAccess.get_files_at("res://data/items/"):
+		var item: Resource = load("res://data/items/" + file.trim_suffix(".remap"))
+		if item.get(&"weapon_type") == null or item.get(&"power_name") != null:
+			continue  # not gear, or an Echo
+		var own: bool = item.get(&"made_for") in [&"", class_data.get(&"id")]
+		if int(item.get(&"rarity")) > rarity or not own or not class_data.call(&"can_use", item):
+			continue
+		var score: float = int(item.get(&"rarity")) * 100.0
+		for mod: Resource in item.get(&"modifiers"):
+			if mod.get(&"stat") == class_data.get(&"attack_stat"):
+				score += float(mod.get(&"flat"))
+		var slot: int = item.get(&"slot")
+		if score > scores.get(slot, -1.0):
+			best[slot] = item
+			scores[slot] = score
+	var bag: Object = character.get(&"inventory")
+	for item: Resource in best.values():
+		bag.call(&"add", item, 1)
+		character.call(&"equip_from_inventory", bag.call(&"find", item.get(&"id")))
 
 
 func _level_up(character: Object, target: int) -> void:

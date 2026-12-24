@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_hn841"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_o2ywm"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_djfnj"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_d20a7"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_amhmd"]
+atlas = ExtResource("2_o2ywm")
+region = Rect2(0, 784, 16, 16)
+
+[sub_resource type="Resource" id="Resource_v7cg2"]
+script = ExtResource("3_djfnj")
+stat = &"attack"
+flat = 3.0
+
+[sub_resource type="Resource" id="Resource_ogjow"]
+script = ExtResource("3_djfnj")
+stat = &"crit_chance"
+flat = 0.03
+
+[resource]
+script = ExtResource("4_d20a7")
+slot = 6
+modifiers = Array[ExtResource("3_djfnj")]([SubResource("Resource_v7cg2"), SubResource("Resource_ogjow")])
+affix_pool = ExtResource("1_hn841")
+look = &"cinder_cloak"
+id = &"cinder_cloak"
+display_name = "Cinder Cloak"
+icon = SubResource("AtlasTexture_amhmd")
+rarity = 3
+value = 150
+description = "Its hem has been burning for years."

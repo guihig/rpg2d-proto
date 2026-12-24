@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_suwt3"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_6goog"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_ax0tl"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_4nsyg"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_52so4"]
+atlas = ExtResource("2_6goog")
+region = Rect2(0, 832, 16, 16)
+
+[sub_resource type="Resource" id="Resource_sbxyv"]
+script = ExtResource("3_ax0tl")
+stat = &"magic"
+flat = 6.0
+
+[sub_resource type="Resource" id="Resource_mrk8j"]
+script = ExtResource("3_ax0tl")
+stat = &"max_mp"
+flat = 14.0
+
+[resource]
+script = ExtResource("4_4nsyg")
+weapon_type = &"rod"
+modifiers = Array[ExtResource("3_ax0tl")]([SubResource("Resource_sbxyv"), SubResource("Resource_mrk8j")])
+affix_pool = ExtResource("1_suwt3")
+id = &"hollowsong_rod"
+display_name = "Hollowsong Rod"
+icon = SubResource("AtlasTexture_52so4")
+rarity = 3
+value = 150
+description = "Hums the tune the Hollow forgot."

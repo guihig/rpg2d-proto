@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_4tjk4"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_7qlxf"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_eryps"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_na4s3"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xme0f"]
+atlas = ExtResource("2_7qlxf")
+region = Rect2(144, 752, 16, 16)
+
+[sub_resource type="Resource" id="Resource_ix8i3"]
+script = ExtResource("3_eryps")
+stat = &"magic"
+flat = 2.0
+
+[resource]
+script = ExtResource("4_na4s3")
+slot = 4
+modifiers = Array[ExtResource("3_eryps")]([SubResource("Resource_ix8i3")])
+affix_pool = ExtResource("1_4tjk4")
+look = &"runed_mantle"
+id = &"runed_mantle"
+display_name = "Runed Mantle"
+icon = SubResource("AtlasTexture_xme0f")
+rarity = 2
+value = 60
+description = "The runes read you back."

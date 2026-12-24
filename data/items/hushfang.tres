@@ -1,0 +1,43 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_pl3pv"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_it6a3"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_w4xng"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_8jsrs"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4156u"]
+atlas = ExtResource("2_it6a3")
+region = Rect2(0, 816, 16, 16)
+
+[sub_resource type="Resource" id="Resource_3w4qa"]
+script = ExtResource("3_w4xng")
+stat = &"attack"
+flat = 6.0
+
+[sub_resource type="Resource" id="Resource_u6f5n"]
+script = ExtResource("3_w4xng")
+stat = &"crit_chance"
+flat = 0.1
+
+[sub_resource type="Resource" id="Resource_4nrol"]
+script = ExtResource("3_w4xng")
+stat = &"crit_multiplier"
+flat = 0.2
+
+[resource]
+script = ExtResource("4_8jsrs")
+weapon_type = &"dagger"
+modifiers = Array[ExtResource("3_w4xng")]([SubResource("Resource_3w4qa"), SubResource("Resource_u6f5n"), SubResource("Resource_4nrol")])
+affix_pool = ExtResource("1_pl3pv")
+made_for = &"rogue"
+specials = Dictionary[StringName, float]({
+&"attack_speed": 0.1,
+&"dash_guard": 0.3
+})
+power_text = "Melee attacks are 10% faster. Shadowstep shields you longer."
+id = &"hushfang"
+display_name = "Hushfang"
+icon = SubResource("AtlasTexture_4156u")
+rarity = 4
+value = 400
+description = "The scream arrives a moment later."

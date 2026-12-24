@@ -1,0 +1,62 @@
+[gd_resource type="Resource" script_class="AffixPool" format=3]
+
+[ext_resource type="Script" path="res://src/items/equipment/affix_data.gd" id="1_7xsre"]
+[ext_resource type="Script" path="res://src/items/equipment/affix_pool.gd" id="2_fkxtb"]
+
+[sub_resource type="Resource" id="Resource_nf3am"]
+script = ExtResource("1_7xsre")
+id = &"sturdy"
+label = "Sturdy"
+stat = &"defense"
+max_value = 2.0
+
+[sub_resource type="Resource" id="Resource_4fyhe"]
+script = ExtResource("1_7xsre")
+id = &"flowing"
+label = "Flowing"
+stat = &"max_mp"
+min_value = 2.0
+max_value = 5.0
+
+[sub_resource type="Resource" id="Resource_d58wi"]
+script = ExtResource("1_7xsre")
+id = &"keen"
+label = "Keen"
+stat = &"crit_chance"
+min_value = 0.01
+max_value = 0.03
+weight = 6
+
+[sub_resource type="Resource" id="Resource_coy3h"]
+script = ExtResource("1_7xsre")
+id = &"vigor"
+label = "of Vigor"
+is_prefix = false
+stat = &"max_hp"
+min_value = 2.0
+max_value = 5.0
+
+[sub_resource type="Resource" id="Resource_hgtgh"]
+script = ExtResource("1_7xsre")
+id = &"swiftness"
+label = "of Swiftness"
+is_prefix = false
+stat = &"move_speed"
+percent = true
+min_value = 0.01
+max_value = 0.03
+weight = 6
+
+[sub_resource type="Resource" id="Resource_0m8qm"]
+script = ExtResource("1_7xsre")
+id = &"ruin"
+label = "of Ruin"
+is_prefix = false
+stat = &"crit_multiplier"
+min_value = 0.04
+max_value = 0.1
+weight = 4
+
+[resource]
+script = ExtResource("2_fkxtb")
+affixes = Array[ExtResource("1_7xsre")]([SubResource("Resource_nf3am"), SubResource("Resource_4fyhe"), SubResource("Resource_d58wi"), SubResource("Resource_coy3h"), SubResource("Resource_hgtgh"), SubResource("Resource_0m8qm")])

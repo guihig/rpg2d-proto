@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_qvvkw"]
+[ext_resource type="Resource" path="res://data/items/iron_ore.tres" id="2_loc72"]
+[ext_resource type="Resource" path="res://data/items/emberroot.tres" id="3_k4lcv"]
+[ext_resource type="Resource" path="res://data/items/spirit_shard.tres" id="4_sjg3v"]
+[ext_resource type="Resource" path="res://data/items/obsidian_spire.tres" id="5_wo1t1"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_mn5fc"]
+
+[sub_resource type="Resource" id="Resource_8iswe"]
+script = ExtResource("1_qvvkw")
+item = ExtResource("2_loc72")
+count = 10
+
+[sub_resource type="Resource" id="Resource_n5a8y"]
+script = ExtResource("1_qvvkw")
+item = ExtResource("3_k4lcv")
+count = 6
+
+[sub_resource type="Resource" id="Resource_b8crf"]
+script = ExtResource("1_qvvkw")
+item = ExtResource("4_sjg3v")
+count = 3
+
+[resource]
+script = ExtResource("6_mn5fc")
+id = &"obsidian_spire"
+output = ExtResource("5_wo1t1")
+ingredients = Array[ExtResource("1_qvvkw")]([SubResource("Resource_8iswe"), SubResource("Resource_n5a8y"), SubResource("Resource_b8crf")])
+gold_cost = 200
+skill_level = 6
+xp = 220

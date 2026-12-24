@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_w27bc"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_87hla"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_otitt"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_f71hq"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ceiqh"]
+atlas = ExtResource("2_87hla")
+region = Rect2(144, 800, 16, 16)
+
+[sub_resource type="Resource" id="Resource_xr66g"]
+script = ExtResource("3_otitt")
+stat = &"attack"
+flat = 3.0
+
+[sub_resource type="Resource" id="Resource_usfvr"]
+script = ExtResource("3_otitt")
+stat = &"crit_multiplier"
+flat = 0.1
+
+[resource]
+script = ExtResource("4_f71hq")
+weapon_type = &"hammer"
+modifiers = Array[ExtResource("3_otitt")]([SubResource("Resource_xr66g"), SubResource("Resource_usfvr")])
+affix_pool = ExtResource("1_w27bc")
+id = &"iron_maul"
+display_name = "Iron Maul"
+icon = SubResource("AtlasTexture_ceiqh")
+rarity = 1
+value = 20
+description = "Subtle as a dropped anvil."

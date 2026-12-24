@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_qq0er"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_tkou7"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_88sk7"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_6urd3"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_34p4t"]
+atlas = ExtResource("2_tkou7")
+region = Rect2(32, 752, 16, 16)
+
+[sub_resource type="Resource" id="Resource_vkkj4"]
+script = ExtResource("3_88sk7")
+stat = &"magic"
+flat = 4.0
+
+[sub_resource type="Resource" id="Resource_ftcrc"]
+script = ExtResource("3_88sk7")
+stat = &"max_mp"
+flat = 8.0
+
+[resource]
+script = ExtResource("4_6urd3")
+slot = 3
+modifiers = Array[ExtResource("3_88sk7")]([SubResource("Resource_vkkj4"), SubResource("Resource_ftcrc")])
+affix_pool = ExtResource("1_qq0er")
+look = &"lanternhorn_circlet"
+made_for = &"summoner"
+specials = Dictionary[StringName, float]({
+&"minion_duration": 0.4
+})
+power_text = "Spirits stay 40% longer."
+id = &"lanternhorn_circlet"
+display_name = "Lanternhorn Circlet"
+icon = SubResource("AtlasTexture_34p4t")
+rarity = 4
+value = 400
+description = "So the lost can find you."

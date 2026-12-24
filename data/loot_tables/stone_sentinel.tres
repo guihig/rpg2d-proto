@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" path="res://src/items/loot_entry.gd" id="1_70vgu"]
 [ext_resource type="Resource" path="res://data/loot_tables/potions.tres" id="2_lr7t0"]
-[ext_resource type="Resource" path="res://data/loot_tables/gear.tres" id="3_1dnei"]
+[ext_resource type="Resource" path="res://data/loot_tables/gear_fine.tres" id="3_1dnei"]
 [ext_resource type="Resource" path="res://data/items/iron_ore.tres" id="4_jmnht"]
 [ext_resource type="Script" path="res://src/items/loot_table.gd" id="5_3xp7v"]
 

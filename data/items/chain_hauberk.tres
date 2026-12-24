@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_btesb"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_f6624"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_5anpf"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_jfycy"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ctmi7"]
+atlas = ExtResource("2_f6624")
+region = Rect2(192, 752, 16, 16)
+
+[sub_resource type="Resource" id="Resource_vcb77"]
+script = ExtResource("3_5anpf")
+stat = &"defense"
+flat = 3.0
+
+[resource]
+script = ExtResource("4_jfycy")
+slot = 5
+modifiers = Array[ExtResource("3_5anpf")]([SubResource("Resource_vcb77")])
+affix_pool = ExtResource("1_btesb")
+look = &"chain_hauberk"
+id = &"chain_hauberk"
+display_name = "Chain Hauberk"
+icon = SubResource("AtlasTexture_ctmi7")
+rarity = 1
+value = 20
+description = "Ten thousand small rings."

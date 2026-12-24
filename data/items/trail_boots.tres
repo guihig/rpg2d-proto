@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_uhpox"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_rcy7s"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_l75i8"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_83wd5"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_47u0f"]
+atlas = ExtResource("2_rcy7s")
+region = Rect2(160, 784, 16, 16)
+
+[sub_resource type="Resource" id="Resource_quo2r"]
+script = ExtResource("3_l75i8")
+stat = &"move_speed"
+percent = 0.03
+
+[resource]
+script = ExtResource("4_83wd5")
+slot = 8
+modifiers = Array[ExtResource("3_l75i8")]([SubResource("Resource_quo2r")])
+affix_pool = ExtResource("1_uhpox")
+look = &"trail_boots"
+id = &"trail_boots"
+display_name = "Trail Boots"
+icon = SubResource("AtlasTexture_47u0f")
+rarity = 1
+value = 20
+description = "They know the way."

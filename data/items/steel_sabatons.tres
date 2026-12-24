@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_5io3u"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_b04jg"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_4pg4b"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_plwpl"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t5fy2"]
+atlas = ExtResource("2_b04jg")
+region = Rect2(176, 784, 16, 16)
+
+[sub_resource type="Resource" id="Resource_w57wv"]
+script = ExtResource("3_4pg4b")
+stat = &"defense"
+flat = 3.0
+
+[sub_resource type="Resource" id="Resource_bte4c"]
+script = ExtResource("3_4pg4b")
+stat = &"max_hp"
+flat = 2.0
+
+[resource]
+script = ExtResource("4_plwpl")
+slot = 8
+modifiers = Array[ExtResource("3_4pg4b")]([SubResource("Resource_w57wv"), SubResource("Resource_bte4c")])
+affix_pool = ExtResource("1_5io3u")
+look = &"steel_sabatons"
+id = &"steel_sabatons"
+display_name = "Steel Sabatons"
+icon = SubResource("AtlasTexture_t5fy2")
+rarity = 2
+value = 60
+description = "Leave deep prints."

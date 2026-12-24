@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_sul40"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_uepvl"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_5h4bi"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_6e8bh"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kxsw1"]
+atlas = ExtResource("2_uepvl")
+region = Rect2(16, 752, 16, 16)
+
+[sub_resource type="Resource" id="Resource_bmir8"]
+script = ExtResource("3_5h4bi")
+stat = &"attack"
+flat = 2.0
+
+[sub_resource type="Resource" id="Resource_lgfwh"]
+script = ExtResource("3_5h4bi")
+stat = &"crit_multiplier"
+flat = 0.15
+
+[resource]
+script = ExtResource("4_6e8bh")
+slot = 3
+modifiers = Array[ExtResource("3_5h4bi")]([SubResource("Resource_bmir8"), SubResource("Resource_lgfwh")])
+affix_pool = ExtResource("1_sul40")
+look = &"nameless_cowl"
+made_for = &"rogue"
+specials = Dictionary[StringName, float]({
+&"dodge_cooldown": -0.15
+})
+power_text = "You can dodge 15% more often."
+id = &"nameless_cowl"
+display_name = "Nameless Cowl"
+icon = SubResource("AtlasTexture_kxsw1")
+rarity = 4
+value = 400
+description = "Whoever wore it last is still a secret."

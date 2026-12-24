@@ -1,7 +1,7 @@
 # Art & Asset Pipeline
 
 All art is original and built from text: `tools/build_art.gd` paints
-`assets/tilesets/world_atlas.png` (256×720, a 16×45 grid of 16 px tiles) and
+`assets/tilesets/world_atlas.png` (256×848, a 16×53 grid of 16 px tiles) and
 `assets/sprites/characters.png` (heroes and townsfolk, 24×24 frames) from the palette and
 pixel maps in `assets/_source/`. No third-party art is used. (The Kenney Tiny Dungeon
 placeholder pack was removed in the art pass, 2026-12-21.)
@@ -180,13 +180,17 @@ The world map picture `assets/sprites/world_map.png` (1 px per map cell) is gene
 `tools/build_world.gd` (`tools/content/world_minimap.gd`), not by build_art.
 
 Free for new art: the old hero slots in rows 7–9 and 11 (cols 0–4), (14..15, 8) and
-columns 12–15 of rows 9–11 (rows 20+ now hold armor icons).
+columns 12–15 of rows 9–11 (armor icons are in rows 45–49, loot weapons in 50–52; rows 20–23 are free).
 
-Armor icons: rows 20+ (16 per row, in `GearLooks` order), drawn from the look's icon shapes
+Armor icons: rows 45+ (16 per row, in `GearLooks` order), drawn from the look's icon shapes
 by `PuppetRenderer.icon` via `tools/content/art_puppets.gd`. New armor: a look in `GearLooks`
 (icon shapes, sleeve/legs/boots colors), its front, back and side pieces in
 `assets/_source/heroes/gear.txt`, and an item in `tools/content/armor_content.gd`; then
-rebuild art and content.
+rebuild art and content. Armor that only drops, sells or is forged lives in `GearLooksLoot`,
+`heroes/gear_loot.txt` and `tools/content/armor_loot.gd`. A piece header there may say `all`
+for a piece that is the same from every side, and `from=<piece>[:view] swap=ab,cd` to copy a
+piece and recolor it. Trousers and boots have no pieces, only color ramps; their icons are
+stencils in `art_puppets.gd`.
 Note: `palette.gpl` and `assets/_source/heroes/*.txt` are read at runtime; an export build
 must include them (add `*.gpl` and `assets/_source/heroes/*.txt` to the export filter).
 

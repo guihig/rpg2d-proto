@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_71nd0"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_kp0qr"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_edkk6"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_bk2jr"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_n4yck"]
+atlas = ExtResource("2_kp0qr")
+region = Rect2(96, 752, 16, 16)
+
+[sub_resource type="Resource" id="Resource_uxcsg"]
+script = ExtResource("3_edkk6")
+stat = &"defense"
+flat = 2.0
+
+[resource]
+script = ExtResource("4_bk2jr")
+slot = 4
+modifiers = Array[ExtResource("3_edkk6")]([SubResource("Resource_uxcsg")])
+affix_pool = ExtResource("1_71nd0")
+look = &"studded_spaulders"
+id = &"studded_spaulders"
+display_name = "Studded Spaulders"
+icon = SubResource("AtlasTexture_n4yck")
+rarity = 1
+value = 20
+description = "Every stud is a promise."

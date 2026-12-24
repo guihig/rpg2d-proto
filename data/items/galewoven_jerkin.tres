@@ -1,0 +1,43 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_hdmwg"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_gp4rl"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_j0ckt"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_r5cpe"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yqtqq"]
+atlas = ExtResource("2_gp4rl")
+region = Rect2(96, 768, 16, 16)
+
+[sub_resource type="Resource" id="Resource_8l7i4"]
+script = ExtResource("3_j0ckt")
+stat = &"defense"
+flat = 4.0
+
+[sub_resource type="Resource" id="Resource_hwfop"]
+script = ExtResource("3_j0ckt")
+stat = &"attack"
+flat = 3.0
+
+[sub_resource type="Resource" id="Resource_g3s6q"]
+script = ExtResource("3_j0ckt")
+stat = &"move_speed"
+percent = 0.05
+
+[resource]
+script = ExtResource("4_r5cpe")
+slot = 5
+modifiers = Array[ExtResource("3_j0ckt")]([SubResource("Resource_8l7i4"), SubResource("Resource_hwfop"), SubResource("Resource_g3s6q")])
+affix_pool = ExtResource("1_hdmwg")
+look = &"galewoven_jerkin"
+made_for = &"ranger"
+specials = Dictionary[StringName, float]({
+&"dodge_cooldown": -0.2
+})
+power_text = "You can dodge 20% more often."
+id = &"galewoven_jerkin"
+display_name = "Galewoven Jerkin"
+icon = SubResource("AtlasTexture_yqtqq")
+rarity = 4
+value = 400
+description = "Threaded with a wind that never settled."

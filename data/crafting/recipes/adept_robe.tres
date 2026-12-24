@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_yiqcy"]
+[ext_resource type="Resource" path="res://data/items/spider_silk.tres" id="2_b0dro"]
+[ext_resource type="Resource" path="res://data/items/shade_essence.tres" id="3_uymkm"]
+[ext_resource type="Resource" path="res://data/items/adept_robe.tres" id="4_0x8oj"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="5_30ye7"]
+
+[sub_resource type="Resource" id="Resource_yq5lp"]
+script = ExtResource("1_yiqcy")
+item = ExtResource("2_b0dro")
+count = 8
+
+[sub_resource type="Resource" id="Resource_avohk"]
+script = ExtResource("1_yiqcy")
+item = ExtResource("3_uymkm")
+
+[resource]
+script = ExtResource("5_30ye7")
+id = &"adept_robe"
+output = ExtResource("4_0x8oj")
+ingredients = Array[ExtResource("1_yiqcy")]([SubResource("Resource_yq5lp"), SubResource("Resource_avohk")])
+gold_cost = 20
+skill_level = 2
+xp = 60

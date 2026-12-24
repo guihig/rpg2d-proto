@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_hyo28"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_n2ous"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_ltrl4"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_3f7tb"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ysk54"]
+atlas = ExtResource("2_n2ous")
+region = Rect2(144, 784, 16, 16)
+
+[sub_resource type="Resource" id="Resource_nexkl"]
+script = ExtResource("3_ltrl4")
+stat = &"defense"
+flat = 2.0
+
+[resource]
+script = ExtResource("4_3f7tb")
+slot = 8
+modifiers = Array[ExtResource("3_ltrl4")]([SubResource("Resource_nexkl")])
+affix_pool = ExtResource("1_hyo28")
+look = &"iron_sabatons"
+id = &"iron_sabatons"
+display_name = "Iron Sabatons"
+icon = SubResource("AtlasTexture_ysk54")
+rarity = 1
+value = 20
+description = "Mind your toes."

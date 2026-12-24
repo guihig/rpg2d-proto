@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_xmmbe"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_hi0ni"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_5b8uw"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_oya7b"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sm5p0"]
+atlas = ExtResource("2_hi0ni")
+region = Rect2(176, 736, 16, 16)
+
+[sub_resource type="Resource" id="Resource_lekuj"]
+script = ExtResource("3_5b8uw")
+stat = &"crit_chance"
+flat = 0.03
+
+[sub_resource type="Resource" id="Resource_fgnet"]
+script = ExtResource("3_5b8uw")
+stat = &"crit_multiplier"
+flat = 0.1
+
+[resource]
+script = ExtResource("4_oya7b")
+slot = 3
+modifiers = Array[ExtResource("3_5b8uw")]([SubResource("Resource_lekuj"), SubResource("Resource_fgnet")])
+affix_pool = ExtResource("1_xmmbe")
+look = &"mirage_hood"
+id = &"mirage_hood"
+display_name = "Mirage Hood"
+icon = SubResource("AtlasTexture_sm5p0")
+rarity = 2
+value = 60
+description = "You were never quite there."

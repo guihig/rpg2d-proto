@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_eo18q"]
+[ext_resource type="Resource" path="res://data/items/spider_silk.tres" id="2_pvj22"]
+[ext_resource type="Resource" path="res://data/items/shade_essence.tres" id="3_k0kdq"]
+[ext_resource type="Resource" path="res://data/items/spirit_shard.tres" id="4_rcqxr"]
+[ext_resource type="Resource" path="res://data/items/voidsilk_robe.tres" id="5_lirei"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_tq6o6"]
+
+[sub_resource type="Resource" id="Resource_cvmn8"]
+script = ExtResource("1_eo18q")
+item = ExtResource("2_pvj22")
+count = 24
+
+[sub_resource type="Resource" id="Resource_ypbuk"]
+script = ExtResource("1_eo18q")
+item = ExtResource("3_k0kdq")
+count = 8
+
+[sub_resource type="Resource" id="Resource_00v50"]
+script = ExtResource("1_eo18q")
+item = ExtResource("4_rcqxr")
+count = 3
+
+[resource]
+script = ExtResource("6_tq6o6")
+id = &"voidsilk_robe"
+output = ExtResource("5_lirei")
+ingredients = Array[ExtResource("1_eo18q")]([SubResource("Resource_cvmn8"), SubResource("Resource_ypbuk"), SubResource("Resource_00v50")])
+gold_cost = 200
+skill_level = 6
+xp = 220
