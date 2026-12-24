@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_ws46g"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_bnm3m"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_plr68"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_10get"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wxfnx"]
+atlas = ExtResource("2_bnm3m")
+region = Rect2(192, 1104, 16, 16)
+
+[sub_resource type="Resource" id="Resource_cs1to"]
+script = ExtResource("3_plr68")
+stat = &"magic"
+flat = 8.0
+
+[sub_resource type="Resource" id="Resource_0o873"]
+script = ExtResource("3_plr68")
+stat = &"crit_chance"
+flat = 0.05
+
+[sub_resource type="Resource" id="Resource_t34ru"]
+script = ExtResource("3_plr68")
+stat = &"max_mp"
+flat = 8.0
+
+[resource]
+script = ExtResource("4_10get")
+weapon_type = &"staff"
+modifiers = Array[ExtResource("3_plr68")]([SubResource("Resource_cs1to"), SubResource("Resource_0o873"), SubResource("Resource_t34ru")])
+affix_pool = ExtResource("1_ws46g")
+dropped_by = "the Hollow Warden"
+id = &"heartspire"
+display_name = "Heartspire"
+icon = SubResource("AtlasTexture_wxfnx")
+rarity = 3
+value = 150
+description = "It beats once a day. Your hand learns to wait."

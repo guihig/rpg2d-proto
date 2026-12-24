@@ -7,8 +7,8 @@ extends Resource
 
 const MAX_DEPTH: int = 8
 
-## A boss's fixed list (dungeon bosses): exactly one of the entries the hero's
-## class can use drops, and nothing is swapped for something off the list.
+## A boss's fixed list (dungeon bosses): exactly one of the entries that
+## suit the hero's class (is_for) drops, and nothing is swapped for something off the list.
 @export var personal: bool = false
 @export_range(0, 20) var rolls: int = 1
 @export_range(0, 100000) var nothing_weight: int = 0
@@ -33,7 +33,16 @@ func roll_for(class_data: ClassData, rng: RandomNumberGenerator) -> Array[ItemSt
 
 ## The entries a hero of `class_data` can use.
 func entries_for(class_data: ClassData) -> Array[LootEntry]:
-	return entries.filter(func(e: LootEntry) -> bool: return class_data.can_use(e.item))
+	return entries.filter(func(e: LootEntry) -> bool: return is_for(e.item, class_data))
+
+
+## Whether `item` is worth dropping for the class: gear it can use and that wasn't
+## made for another one, or anything that isn't gear.
+static func is_for(item: ItemData, class_data: ClassData) -> bool:
+	var gear: EquipmentData = item as EquipmentData
+	if gear == null:
+		return true
+	return gear.made_for in [&"", class_data.id] and class_data.can_use(gear)
 
 
 func _roll_into(rng: RandomNumberGenerator, out: Array[ItemStack], depth: int) -> void:

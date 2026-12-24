@@ -3,19 +3,13 @@ extends SceneTree
 ## and recordings (it presses the same actions a player would).
 ##   godot --path . -s tools/autoplay.gd -- [secs] [class] [mode] [noecho] [noskills] [notalents]
 ##     [build=<talent key>,...] [lv<N>] [gear=<0-4>]
-## Modes: hub, boss, burrows, meadow, wood, mire, ridge.
-## With "boss" it starts in the Warden's raid arena (the Warden is level 9) with a
-## level 8 character (or the level given as "lv<N>") with a rare weapon and
-## 4 extra potions,
-## wearing the Wisp Echo (add "noecho" to fight without it). The bot spends
-## talent points as it levels and uses the Echo when enemies are close.
+## Modes: hub, meadow, wood, mire, ridge. (The dungeons and their bosses have a
+## bot of their own: tools/autoplay_dungeon.gd.)
 ## With "hub" it starts in Haven: talks to the elder, buys at the merchant, uses
 ## the stash, brews twice at Wren's cauldron, crafts twice at the forge, rests at
 ## the campfire (to nightfall, or to dawn at night), then
 ## walks out of the south gate along the road through Hearthmeadow to the
-## Burrows cave and fights inside.
-## With "burrows" it starts at that dungeon's entrance (the Hollow is an open
-## dungeon and has its own bot: tools/autoplay_dungeon.gd).
+## Burrows cave and fights what comes close inside.
 ## With "wood" it starts at Thornwatch in Whisperwood with a level 4
 ## character and hunts the camps around (walking to the next camp when none
 ## are awake near it). "mire" does the same in Mirefen from Mirestead with a
@@ -34,7 +28,7 @@ extends SceneTree
 ## (keys from data/talents/wheel.tres) goes for those first; "notalents" spends
 ## nothing, to compare against. "lv<N>" also gives matching combat skill levels.
 ## "gear=3" wears a full set of that rarity (0 common to 4 legendary, the closest
-## there is per slot, no affixes) in the boss and hunt modes, for balance checks.
+## there is per slot, no affixes) in the hunt modes, for balance checks.
 ## NOTE: no game class names (Player, Enemy…) in this file. In -s mode this script
 ## compiles before the autoloads exist, and referencing classes that use them
 ## (EventBus, GameState…) would fail to compile. Use groups + duck typing.
@@ -111,8 +105,6 @@ var _attack_timer: float = 0.0
 var _spin_timer: float = 2.0
 var _charging: float = -1.0
 var _kills: int = 0
-var _boss_awake_at: float = -1.0
-var _boss_dead_at: float = -1.0
 var _hits_taken: int = 0
 var _dodges: int = 0
 var _next_dodge: float = 0.0
@@ -140,11 +132,6 @@ var _ranged: bool = false
 var _bag_shown: bool = false
 var _tour: Array[Dictionary] = []
 var _tour_wait: float = 0.0
-## Dungeon navigation: waypoints along the L-shaped corridors.
-var _route: Array[Vector2] = []
-var _room_index: int = 0
-var _level: Node
-var _exiting: bool = false
 ## Open-world hunting ("wood"): camps already visited, and a stuck check.
 var _hunt: bool = false
 ## The region whose camps are hunted.
@@ -194,16 +181,7 @@ func _initialize() -> void:
 		character.get(&"clock").call(&"set_hour", 22.0)
 	elif "dusk" in args:
 		character.get(&"clock").call(&"set_hour", 19.0)
-	if args.size() > 2 and args[2] == "boss":
-		_level_up(character, _level_arg(args, 8))
-		_gear_up(character, 2, args)
-		# A raid kit: what a player would buy at the shop first.
-		character.get(&"inventory").call(&"add", load("res://data/items/health_potion.tres"), 4)
-		if not "noecho" in args:
-			var echo: Resource = load("res://data/items/wisp_echo.tres")
-			character.get(&"equipment")[echo.get(&"slot")] = ItemStack.new(echo, 1)
-		change_scene_to_file("res://src/world/dungeons/heart.tscn")
-	elif args.size() > 2 and args[2] == "hub":
+	if args.size() > 2 and args[2] == "hub":
 		_tour = HUB_TOUR.duplicate()
 		character.call(&"add_gold", 100)
 		var bag: Object = character.get(&"inventory")
@@ -222,18 +200,13 @@ func _initialize() -> void:
 		_hunt_region = hunt[1]
 		root.get_node(^"GameState").set(&"spawn_point", hunt[2])
 		change_scene_to_file(HUB_SCENE)
-	elif args.size() > 2 and args[2] == "burrows":
-		change_scene_to_file("res://src/world/dungeons/%s.tscn" % args[2])
 	else:
 		change_scene_to_file(SCENE)
 	_xp_start = _total_xp(character)
 	await process_frame
 	await process_frame
 	root.get_node(^"EventBus").enemy_killed.connect(
-		func(e: Node, _p: Vector2) -> void:
-			_kills += 1
-			if e.is_in_group(&"boss"):
-				_boss_dead_at = _time
+		func(_e: Node, _p: Vector2) -> void: _kills += 1
 	)
 	root.get_node(^"EventBus").player_damaged.connect(func(_i: Object) -> void: _hits_taken += 1)
 	root.get_node(^"EventBus").player_died.connect(func() -> void: _deaths += 1)
@@ -254,11 +227,7 @@ func _physics_process(delta: float) -> bool:
 		_release_all()
 		return false
 	_max_minions_seen = maxi(_max_minions_seen, get_nodes_in_group(&"minions").size())
-	if _boss_awake_at < 0.0:
-		var boss: Node = get_first_node_in_group(&"boss")
-		if boss != null and boss.get(&"awake"):
-			_boss_awake_at = _time
-	if not _tour.is_empty() and _route.is_empty():
+	if not _tour.is_empty():
 		_run_tour(player, delta)
 		return false
 	if _show_bag():
@@ -312,14 +281,7 @@ func _drive(player: Node2D, delta: float) -> void:
 	if _avoid_telegraph(player) or _dodge_bullet(player):
 		return
 
-	var area: Rect2 = Rect2()
-	var rooms: Array[Node] = _rooms()
-	if not rooms.is_empty():
-		var target: Node = _navigate_dungeon(player, rooms)
-		if target == null:
-			return
-		area = (target.get(&"room_rect") as Rect2).grow(48.0)
-	var enemy: Node2D = _closest_enemy(player, area)
+	var enemy: Node2D = _closest_enemy(player)
 	if _hunt and _hunt_elsewhere(player, enemy, delta):
 		return
 	if enemy == null:
@@ -543,77 +505,6 @@ func _release_all() -> void:
 	for action: StringName in [&"move_right", &"move_left", &"move_down", &"move_up", &"attack"]:
 		Input.action_release(action)
 	_charging = -1.0
-
-
-## Rooms of a generated dungeon (nodes with `room_rect`), in layout order.
-func _rooms() -> Array[Node]:
-	var world: Node = current_scene.get_node_or_null(^"World") if current_scene else null
-	if world == null:
-		return []
-	if current_scene != _level:
-		_level = current_scene
-		_route.clear()
-		_room_index = 0
-		_exiting = false
-	return world.get_children().filter(func(n: Node) -> bool: return n.get(&"room_rect") != null)
-
-
-## Walks to the first uncleared room; returns it once the player is inside
-## (so the caller fights), or null while walking. When all are cleared, takes
-## the waystone out.
-func _navigate_dungeon(player: Node2D, rooms: Array[Node]) -> Node:
-	if not _route.is_empty():
-		var to_point: Vector2 = _route[0] - player.global_position
-		if to_point.length() < 6.0:
-			_route.pop_front()
-			_set_move(Vector2.ZERO)
-		else:
-			_set_move(to_point)
-		return null
-	var target_index: int = -1
-	for i: int in rooms.size():
-		if not rooms[i].get(&"is_cleared"):
-			target_index = i
-			break
-	if target_index < 0:
-		_leave_dungeon()
-		return null
-	var target: Node = rooms[target_index]
-	if (target.get(&"room_rect") as Rect2).grow(-12.0).has_point(player.global_position):
-		_room_index = target_index
-		return target
-	# Corridors run from center to center: horizontal first, then vertical.
-	for j: int in range(_room_index, target_index):
-		var a: Vector2 = (rooms[j].get(&"room_rect") as Rect2).get_center()
-		var b: Vector2 = (rooms[j + 1].get(&"room_rect") as Rect2).get_center()
-		if j == _room_index:
-			_route.append(a)
-		_route.append(Vector2(b.x, a.y))
-		_route.append(b)
-	if _route.is_empty():
-		_route.append((target.get(&"room_rect") as Rect2).get_center())
-	_room_index = target_index
-	return null
-
-
-func _leave_dungeon() -> void:
-	if _exiting:
-		return
-	for node: Node in current_scene.get_node(^"World").get_children():
-		if (
-			node.get(&"target_scene") == null
-			or node.get(&"locked")
-			or node.get(&"target_scene") == ""
-		):
-			continue
-		if node.name.begins_with("WaystoneDeep"):
-			_exiting = true
-			_tour = [
-				{"to": node.global_position + Vector2(0, 12), "wait": 0.3},
-				{"tap": &"interact", "wait": 1.5},
-			]
-			return
-	_set_move(Vector2.ZERO)
 
 
 ## The level given as "lv<N>" among the arguments, else `fallback`.
@@ -928,28 +819,10 @@ func _finish() -> void:
 func _progress() -> String:
 	var character: Object = root.get_node(^"GameState").get(&"character")
 	var skills: Dictionary = character.get(&"skill_xp")
-	var boss: String = ""
-	if _boss_awake_at >= 0.0:
-		var end: float = _boss_dead_at if _boss_dead_at >= 0.0 else _time
-		boss = (
-			" boss_fight=%.1fs%s" % [end - _boss_awake_at, " (won)" if _boss_dead_at >= 0.0 else ""]
-		)
-		var warden: Node2D = get_first_node_in_group(&"boss") as Node2D
-		var player: Node2D = get_first_node_in_group(&"player") as Node2D
-		if warden != null and player != null and _boss_dead_at < 0.0:
-			boss += (
-				" boss_hp=%d boss_at=%s player_at=%s state=%s"
-				% [
-					warden.get(&"health").get(&"current"),
-					warden.global_position.round(),
-					player.global_position.round(),
-					player.get(&"state_machine").get(&"current").name,
-				]
-			)
 	var weapon: Object = character.call(&"equipped", 0)
-	boss += " clock=%s" % character.get(&"clock").call(&"hour_text")
+	var extra: String = " clock=%s" % character.get(&"clock").call(&"hour_text")
 	if _gather:
-		boss += " harvests=%d harvests_min=%.1f" % [_harvests, _harvests * 60.0 / maxf(_time, 1.0)]
+		extra += " harvests=%d harvests_min=%.1f" % [_harvests, _harvests * 60.0 / maxf(_time, 1.0)]
 	return (
 		"level=%d xp=%d xp_min=%d weapon=%s talents=%d skills=%s%s"
 		% [
@@ -959,6 +832,6 @@ func _progress() -> String:
 			weapon.get(&"item").get(&"id") if weapon else "-",
 			character.get(&"talents").call(&"points_spent"),
 			skills,
-			boss
+			extra
 		]
 	)

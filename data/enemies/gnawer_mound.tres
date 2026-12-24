@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Resource" path="res://data/loot_tables/gnawer_mound.tres" id="1_tj7di"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_2opqc"]
+[ext_resource type="Script" path="res://src/entities/enemies/enemy_data.gd" id="3_nhlor"]
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="4_st4jc"]
+
+[sub_resource type="Resource" id="Resource_4wvt0"]
+script = ExtResource("4_st4jc")
+max_hp = 30
+attack = 0
+defense = 1
+move_speed = 0.0
+crit_chance = 0.0
+
+[resource]
+script = ExtResource("3_nhlor")
+id = &"gnawer_mound"
+display_name = "Gnawer Mound"
+stats = SubResource("Resource_4wvt0")
+xp = 6
+level = 2
+loot_table = ExtResource("1_tj7di")
+gold_min = 2
+gold_max = 6
+gold_chance = 0.0
+aggro_range = 140.0

@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="LootTable" format=3]
+
+[ext_resource type="Script" path="res://src/items/loot_entry.gd" id="1_o1jve"]
+[ext_resource type="Resource" path="res://data/items/delver_boots.tres" id="2_oikxx"]
+[ext_resource type="Resource" path="res://data/items/rootwoven_sandals.tres" id="3_y71on"]
+[ext_resource type="Resource" path="res://data/items/gnawtooth.tres" id="4_3ttyu"]
+[ext_resource type="Resource" path="res://data/items/pit_pike.tres" id="5_6wsn8"]
+[ext_resource type="Script" path="res://src/items/loot_table.gd" id="6_r83sp"]
+
+[sub_resource type="Resource" id="Resource_o2ymu"]
+script = ExtResource("1_o1jve")
+item = ExtResource("2_oikxx")
+
+[sub_resource type="Resource" id="Resource_ceq0s"]
+script = ExtResource("1_o1jve")
+item = ExtResource("3_y71on")
+
+[sub_resource type="Resource" id="Resource_jeycr"]
+script = ExtResource("1_o1jve")
+item = ExtResource("4_3ttyu")
+
+[sub_resource type="Resource" id="Resource_cpq03"]
+script = ExtResource("1_o1jve")
+item = ExtResource("5_6wsn8")
+
+[resource]
+script = ExtResource("6_r83sp")
+personal = true
+entries = Array[ExtResource("1_o1jve")]([SubResource("Resource_o2ymu"), SubResource("Resource_ceq0s"), SubResource("Resource_jeycr"), SubResource("Resource_cpq03")])

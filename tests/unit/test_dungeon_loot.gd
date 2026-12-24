@@ -1,12 +1,32 @@
 extends GutTest
-## What the Hollow's bosses drop (fixed lists, one item per kill) and the log
+## What the dungeons' bosses drop (fixed lists, one item per kill) and the log
 ## of what is done in a run.
 
 const BOSSES: Array[StringName] = [
-	&"threadmother", &"lantern_eater", &"drowned_bellringer", &"pale_regent"
+	&"gnawjaw",
+	&"rootknot",
+	&"overburden",
+	&"threadmother",
+	&"lantern_eater",
+	&"drowned_bellringer",
+	&"pale_regent",
+	&"cinder_maw",
+	&"ashen_vow",
+	&"marrow_choir",
+	&"hollow_warden",
 ]
 const CLASSES: Array[StringName] = [&"warrior", &"ranger", &"mage", &"rogue", &"summoner", &"druid"]
-const SETS: Array[StringName] = [&"bellwarden", &"threadstalker", &"lampwright"]
+## Set -> [pieces, bosses they come from].
+const SETS: Dictionary[StringName, Array] = {
+	&"delver": [4, 3],
+	&"rootwoven": [4, 3],
+	&"bellwarden": [5, 4],
+	&"threadstalker": [5, 4],
+	&"lampwright": [5, 4],
+	&"vowkeeper": [5, 4],
+	&"slagscale": [5, 4],
+	&"marrowsong": [5, 4],
+}
 
 var _rng: RandomNumberGenerator
 
@@ -35,13 +55,13 @@ func test_a_boss_drops_one_usable_item_of_its_own_list() -> void:
 					fail_test("%s gave %d stacks to a %s" % [boss, drops.size(), id])
 					return
 				assert_has(listed, drops[0].item)
-				assert_true(_class(id).can_use(drops[0].item), "%s for a %s" % [boss, id])
+				assert_true(LootTable.is_for(drops[0].item, _class(id)), "%s for a %s" % [boss, id])
 
 
 func test_everything_usable_on_a_list_can_drop() -> void:
 	for boss: StringName in BOSSES:
 		var seen: Dictionary[StringName, bool] = {}
-		for i: int in 400:
+		for i: int in 900:
 			seen[_table(boss).roll_for(_class(&"warrior"), _rng)[0].item.id] = true
 		assert_eq(seen.size(), _table(boss).entries_for(_class(&"warrior")).size(), String(boss))
 
@@ -51,7 +71,11 @@ func test_boss_items_name_their_boss_and_drop_nowhere_else() -> void:
 	for boss: StringName in BOSSES:
 		for entry: LootEntry in _table(boss).entries:
 			assert_false(listed.has(entry.item.id), "%s is on one list" % entry.item.id)
-			listed[entry.item.id] = boss
+			# (the Warden also has things that drop elsewhere)
+			var gear: EquipmentData = entry.item as EquipmentData
+			if gear != null and gear.is_boss_only():
+				listed[entry.item.id] = boss
+	assert_eq(listed.size(), 14 + 22 + 24)
 	for item: ItemData in ItemDB.all_items():
 		var gear: EquipmentData = item as EquipmentData
 		if gear != null:
@@ -81,13 +105,37 @@ func test_class_bias_never_swaps_in_a_boss_item() -> void:
 func test_each_set_needs_several_bosses() -> void:
 	for id: StringName in SETS:
 		var gear_set: GearSetData = load("res://data/sets/%s.tres" % id) as GearSetData
-		assert_eq(gear_set.pieces.size(), 5)
+		assert_eq(gear_set.pieces.size(), SETS[id][0])
 		assert_eq(gear_set.bonuses.size(), 2)
 		var from: Dictionary[String, int] = {}
 		for piece: StringName in gear_set.pieces:
 			var boss: String = String((ItemDB.get_item(piece) as EquipmentData).dropped_by)
 			from[boss] = from.get(boss, 0) + 1
-		assert_eq(from.size(), 4, "%s comes from all four bosses" % id)
+		assert_eq(from.size(), SETS[id][1], "%s comes from every boss" % id)
+
+
+func test_the_warden_offers_only_your_own_legendaries() -> void:
+	for id: StringName in CLASSES:
+		var legendaries: int = 0
+		for entry: LootEntry in _table(&"hollow_warden").entries_for(_class(id)):
+			if entry.item.rarity == ItemData.Rarity.LEGENDARY and entry.item is EquipmentData:
+				if not entry.item is EchoData:
+					legendaries += 1
+					assert_eq((entry.item as EquipmentData).made_for, id)
+		assert_between(legendaries, 2, 4, "%s has legendaries to hope for" % id)
+
+
+func test_a_raid_run_lasts_a_day() -> void:
+	var runs: DungeonRuns = DungeonRuns.new()
+	runs.start_day(&"heart", 3)
+	runs.mark(&"heart", &"boss:cinder_maw")
+	var loaded: DungeonRuns = DungeonRuns.new()
+	loaded.load_dict(JSON.parse_string(JSON.stringify(runs.to_dict())))
+	loaded.start_day(&"heart", 3)
+	assert_true(loaded.is_done(&"heart", &"boss:cinder_maw"), "same day")
+	loaded.start_day(&"heart", 4)
+	assert_false(loaded.is_done(&"heart", &"boss:cinder_maw"))
+	assert_eq(loaded.number(&"heart"), 2)
 
 
 func test_run_log_remembers_and_starts_over() -> void:

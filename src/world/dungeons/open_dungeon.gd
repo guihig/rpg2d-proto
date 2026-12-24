@@ -7,10 +7,14 @@ extends Dungeon
 ## It is an instance: what you kill stays dead for the whole run
 ## (Character.dungeon_runs), whether you die, leave or quit. A new run starts at
 ## the run stone by the entrance, or by itself when you come back after the
-## last boss fell. Each boss pays out once per run (its LootTable is personal).
+## last boss fell. A raid (`daily`) starts over each in-game day instead. Each boss
+## pays out once per run (its LootTable is personal).
 ## Bosses named in `lieutenants` make the last boss stronger while they live.
 
-const RUN_STONE_TEXT: String = "The Hollow forgets you"
+const DAILY_STONE_LINES: PackedStringArray = [
+	"The stone is cold. The Heart beats once a day,\nand only then does it forget.",
+	"What you kill today stays dead until tomorrow.",
+]
 
 @export var dungeon_id: StringName
 @export var level_range: Vector2i = Vector2i(4, 6)
@@ -23,6 +27,8 @@ const RUN_STONE_TEXT: String = "The Hollow forgets you"
 @export var final_boss: StringName = &""
 ## Extra HP of the last boss per lieutenant still alive when the fight starts.
 @export var hp_per_lieutenant: float = 0.3
+## A raid: its run lasts for the in-game day, and a new one waits the next day.
+@export var daily: bool = false
 @export var shop: ShopData
 @export var map_picture: String = ""
 @export var map_origin: Vector2i = Vector2i.ZERO
@@ -38,7 +44,11 @@ func _enter_tree() -> void:
 	# Before the camps and lairs wake up: a finished run starts over when you
 	# come in from outside (but not when you wake at a waystone inside).
 	var from_outside: bool = not String(GameState.spawn_point).begins_with("Waystone")
-	if from_outside and runs().is_done(dungeon_id, DungeonRuns.boss_key(final_boss)):
+	if not from_outside:
+		return
+	if daily:
+		runs().start_day(dungeon_id, GameState.ensure_character().clock.day())
+	elif runs().is_done(dungeon_id, DungeonRuns.boss_key(final_boss)):
 		runs().start_new(dungeon_id)
 
 
@@ -186,29 +196,30 @@ func _wire_village() -> void:
 
 
 func _on_run_stone(_npc: Npc) -> void:
-	if not runs().is_started(dungeon_id):
-		DialogueBox.show_lines(
-			get_tree(),
-			"Forgetting stone",
-			["The Hollow is as it was. Nothing here has met you yet."]
+	if daily:
+		_stone_says(DAILY_STONE_LINES)
+	elif not runs().is_started(dungeon_id):
+		_stone_says(["%s is as it was. Nothing here has met you yet." % title])
+	elif _stone_armed:
+		Fx.float_text(
+			$World, player.global_position + Vector2(0, -30), "%s forgets you" % title, Color.WHITE
 		)
-		return
-	if _stone_armed:
-		Fx.float_text($World, player.global_position + Vector2(0, -30), RUN_STONE_TEXT, Color.WHITE)
 		start_new_run()
-		return
-	_stone_armed = true
-	(
-		DialogueBox
-		. show_lines(
-			get_tree(),
-			"Forgetting stone",
+	else:
+		_stone_armed = true
+		_stone_says(
 			[
-				"The stone hums. It can make the Hollow forget you:\neverything you killed comes back.",
+				(
+					"The stone hums. It can make this place forget you:\n"
+					+ "everything you killed comes back."
+				),
 				"Touch it once more to start a new run, or walk away.",
 			]
 		)
-	)
+
+
+func _stone_says(lines: PackedStringArray) -> void:
+	DialogueBox.show_lines(get_tree(), "Forgetting stone", lines)
 
 
 func _refresh_gates() -> void:

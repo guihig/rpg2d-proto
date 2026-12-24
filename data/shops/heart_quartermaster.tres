@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ShopData" format=3]
+
+[ext_resource type="Script" path="res://src/items/shop/shop_data.gd" id="1_gm74w"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_o3sfd"]
+[ext_resource type="Resource" path="res://data/items/health_potion.tres" id="3_d4a0v"]
+[ext_resource type="Resource" path="res://data/items/greater_potion.tres" id="4_drxmm"]
+[ext_resource type="Resource" path="res://data/items/iron_ore.tres" id="5_f0app"]
+[ext_resource type="Resource" path="res://data/items/delvers_pack.tres" id="6_yh7um"]
+
+[resource]
+script = ExtResource("1_gm74w")
+id = &"heart_quartermaster"
+display_name = "The Last Wagon"
+greeting = "Sign for it. If you don't come back, I need to know what to write off."
+stock = Array[ExtResource("2_o3sfd")]([ExtResource("3_d4a0v"), ExtResource("4_drxmm"), ExtResource("5_f0app"), ExtResource("6_yh7um")])

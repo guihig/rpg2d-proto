@@ -9,6 +9,8 @@ extends RefCounted
 var _done: Dictionary[StringName, Dictionary] = {}
 ## Dungeon id -> runs started after the first.
 var _resets: Dictionary[StringName, int] = {}
+## Raid id -> the in-game day (WorldClock.day) its run began.
+var _days: Dictionary[StringName, int] = {}
 
 
 static func boss_key(boss_id: StringName) -> StringName:
@@ -54,6 +56,16 @@ func start_new(dungeon: StringName) -> void:
 	_resets[dungeon] = _resets.get(dungeon, 0) + 1
 
 
+## A raid's run belongs to one in-game day: on a later `day` everything is alive
+## again.
+func start_day(dungeon: StringName, day: int) -> void:
+	if _days.get(dungeon, -1) == day:
+		return
+	if is_started(dungeon):
+		start_new(dungeon)
+	_days[dungeon] = day
+
+
 func to_dict() -> Dictionary:
 	var out: Dictionary = {}
 	for dungeon: StringName in _done:
@@ -64,13 +76,20 @@ func to_dict() -> Dictionary:
 	for dungeon: StringName in _resets:
 		if not out.has(String(dungeon)):
 			out[String(dungeon)] = {"done": [], "resets": _resets[dungeon]}
+	for dungeon: StringName in _days:
+		if not out.has(String(dungeon)):
+			out[String(dungeon)] = {"done": [], "resets": 0}
+		out[String(dungeon)]["day"] = _days[dungeon]
 	return out
 
 
 func load_dict(d: Dictionary) -> void:
 	_done.clear()
 	_resets.clear()
+	_days.clear()
 	for dungeon: String in d:
 		for key: Variant in d[dungeon].get("done", []):
 			mark(StringName(dungeon), StringName(str(key)))
 		_resets[StringName(dungeon)] = maxi(0, int(d[dungeon].get("resets", 0)))
+		if d[dungeon].has("day"):
+			_days[StringName(dungeon)] = int(d[dungeon]["day"])

@@ -256,6 +256,13 @@ weak spots, and ideas not yet done. Update it when you finish a feature (alongsi
     run lasts until you reset it or beat the last boss, with no daily lockout, so it can be
     farmed; boss HP gives a quarter of the usual skill XP (`EnemyData.skill_xp_scale`), or one
     clear would have given 53k (skill level 44).
+33. **The Burrows and the raid, reworked** (2026-12-24): user: "do the same rework for the rest".
+    Both use the Hollow's builder, which is now driven only by the layout file. Readings chosen:
+    the raid keeps its once-per-in-game-day rule, but for the whole run instead of the Warden's
+    loot; the Burrows have three bosses and lighter four-piece sets, since people outgrow them
+    in a few levels. The locked-room dungeons and their bot modes (`boss`, `burrows` in
+    `autoplay.gd`) were removed. Each boss's list shows on the map page (M); long lists hide
+    other classes' items.
 
 ## Design decisions and why
 - **Crafting** (`tools/content/craft_content.gd`):
@@ -375,6 +382,16 @@ people will explore and take several times that. Deaths per clear: 0 for warrior
 0–1 rogue, 1–2 ranger, 0–6 mage. Loot (3000 simulated heroes per class and set): 2 pieces of a
 chosen set after 2.2 runs on average, 4 after 6 (9 of 10 heroes by run 10).
 
+**The Burrows** (2026-12-24, level 3, common gear): every class clears it in 95–186 s; Gnawjaw
+(1700 HP) 11–40 s, the Rootknot (1700) 11–39 s, the Overburden (3200) 18–42 s; one death in
+all runs (rogue). Loot: 2 pieces of a set after ~2 runs, all 4 after ~7.
+
+**The raid** (2026-12-24, level 8, full rare gear): Cinder Maw 7000 HP, Ashen Vow and Marrow Choir
+8500, Hollow Warden 11000. Fights take 35–70 s (summoner 16–31), a clear 171–349 s. Warrior, rogue,
+druid and summoner clear without dying, ranger with 0–1 deaths. The mage lost to the Warden in
+every run at 13000 HP and defense 8; at 11000 and 6 it wins with a full run behind it, but still
+dies 0–4 times (three runs). Loot: 2 pieces after ~2.3 days, 4 after ~6.7; ~13% for a legendary per Warden kill.
+
 **Gear tiers** (2026-12-24, level 9, best set of each rarity with random affixes, no
 talents; average hit counting crits, and HP counting defense). Calculated, not played:
 | Hit / HP | all rare | all epic | all legendary, with its set |
@@ -393,10 +410,11 @@ Chance of each rarity in a gear drop (common to legendary): early zones 56 / 28 
 legendary, 23% epic.
 
 ## Known issues / weak spots
-- The Hollow: the summoner kills bosses twice as fast as the others, the mage dies most. Balance
-  comes from bots at level 5 only. A drop left on the floor is lost if you die or leave.
-- `build_dungeons.gd` rewrites the Burrows and raid scenes with new ids only; `git checkout` them
-  when their layout didn't change.
+- All dungeons: the summoner kills bosses twice as fast as the others, the mage dies most. Balance
+  comes from bots at one level per dungeon. A drop left on the floor is lost if you die or leave.
+- `build_dungeons.gd` rewrites every dungeon scene, partly with new ids only; pass an id
+  (`-- burrows`) to build just one.
+- The raid's ash floor and dark monsters are a little dim.
 - Legendary gear and its sets are a first draft: the raid has not been retuned for them.
 - The Warrior gains far more from the wheel than the Mage; numbers are first drafts.
 - The bot can't judge builds: it buys the class talents, then its own wedge.

@@ -76,16 +76,26 @@ Warrior and Rogue skills cost no mana (their pools are tiny); cooldowns gate the
 
 ## Scope
 ## Dungeons
-The Hollow is the model: an instance laid out like a small zone, not a row of rooms.
+All three are instances laid out like a small zone, not a row of rooms, and share these rules:
 - **Areas in loops.** A safe village in the middle; every other area can be reached two ways.
-- **Lieutenants in any order.** Three bosses in their own corners. Any two open the last gate; the
-  third is optional, but the Pale Regent has 30% more HP for each one left alive.
+- **Lieutenants in any order.** Bosses in their own corners. One of two (Burrows) or two of
+  three (Hollow, Heart) open the last gate; the rest are optional, but the last boss has 30% more
+  HP for each one left alive.
 - **A run is saved.** Kills last until a new run, through death, leaving and quitting. A new run
-  starts at the forgetting stone, or when you return after the Regent's death.
+  starts at the forgetting stone, or when you return after the last boss's death. The
+  raid is the exception: one run per in-game day.
 - **Loot.** Each boss has a fixed, visible list and drops exactly one item of it per run, always
   one your class can use. Those items drop nowhere else.
-- **Sets.** Three sets of five; bonuses at 2 and 4 pieces, so one slot stays free. The pieces of a
-  set are spread over all four bosses, so every boss matters to everyone.
+- **Sets.** Pieces of a set are spread over all of a dungeon's bosses, so every boss matters to
+  everyone. Five-piece sets give bonuses at 2 and 4, so one slot stays free.
+
+| Dungeon | Levels | Village | Lieutenants | Last boss | Sets |
+|---|---|---|---|---|---|
+| The Burrows | 2–4 | Propside, miners who stayed | Gnawjaw, the Rootknot | the Overburden | Delver, Rootwoven (4 pieces, bonuses at 2 and 3) |
+| The Hollow | 4–6 | the Lampless | the Threadmother, the Lantern Eater, the Drowned Bellringer | the Pale Regent | Bellwarden, Threadstalker, Lampwright |
+| The Warden's Heart (raid) | 8–9 | the Last Fire, a war camp | the Cinder Maw, the Ashen Vow, the Marrow Choir | the Hollow Warden | Vowkeeper, Slagscale, Marrowsong (epic) |
+
+The Warden's own list also holds each class's legendaries. The Hollow's sets:
   Bellwarden (tough), Threadstalker (crits and dodges), Lampwright (skills and mana).
 
 **MVP / vertical slice:** 1 hub, 2 dungeons + 1 boss, 3 classes, ~30 items, 6 enemy types, save/load.

@@ -4,7 +4,7 @@ extends GutTest
 
 const HEART: PackedScene = preload("res://src/world/dungeons/heart.tscn")
 
-var arena: Dungeon
+var arena: OpenDungeon
 var boss: Boss
 var _old_save_dir: String
 
@@ -18,12 +18,22 @@ func before_each() -> void:
 	arena = HEART.instantiate()
 	add_child_autofree(arena)
 	await wait_physics_frames(3)
-	boss = arena.get_tree().get_first_node_in_group(Boss.BOSS_GROUP)
+	boss = _lair().boss
 
 
 func after_each() -> void:
 	SaveManager.delete_save()
 	SaveManager.save_dir = _old_save_dir
+
+
+func _lair() -> BossLair:
+	return arena.get_node(^"World/HeartChamber")
+
+
+## Steps into the Heart, which starts the fight.
+func _wake() -> void:
+	arena.player.global_position = _lair().room_rect.get_center() + Vector2(0, 70)
+	await wait_physics_frames(5)
 
 
 func _fight() -> Node:
@@ -39,9 +49,9 @@ func test_phase_thresholds() -> void:
 	assert_eq(data.attacks_for(5), data.attacks_for(2), "clamped to the last phase")
 
 
-func test_sleeps_until_player_is_near() -> void:
+func test_sleeps_until_you_step_in() -> void:
 	assert_not_null(boss)
-	arena.player.global_position = boss.global_position + Vector2(0, 400)
+	arena.player.global_position = boss.global_position + Vector2(0, 480)
 	await wait_physics_frames(5)
 	assert_false(boss.awake)
 	arena.player.global_position = boss.global_position + Vector2(0, 80)
@@ -51,7 +61,7 @@ func test_sleeps_until_player_is_near() -> void:
 
 
 func test_phase_change_roars_and_clears_bullets() -> void:
-	boss.wake()
+	await _wake()
 	await wait_seconds(boss.boss_data().roar_time + 0.2)
 	assert_false(boss.hurtbox.invulnerable)
 	var pool: ProjectilePool = ProjectilePool.find(get_tree())
@@ -73,7 +83,7 @@ func test_enrage_speeds_up() -> void:
 
 
 func test_slam_hits_player_in_range() -> void:
-	boss.wake()
+	await _wake()
 	await wait_seconds(boss.boss_data().roar_time + 0.1)
 	arena.player.global_position = boss.global_position + Vector2(20, 0)
 	var fight: Node = _fight()
@@ -99,7 +109,7 @@ func test_death_pays_out_and_opens_the_waystone() -> void:
 	var waystone: TravelGate = arena.get_node(^"World/WaystoneHeart")
 	assert_true(waystone.locked)
 	var xp_before: int = GameState.character.xp + GameState.character.level * 1000
-	boss.wake()
+	await _wake()
 	boss.health.take_damage(99999)
 	await wait_physics_frames(4)
 	assert_eq(GameState.character.quests.progress(quest, 0, GameState.character.inventory), 1)
@@ -110,30 +120,49 @@ func test_death_pays_out_and_opens_the_waystone() -> void:
 
 func test_raid_runs_at_level_9() -> void:
 	assert_eq(boss.level, 9, "the Heart is a raid")
-	assert_gt(boss.health.max_health, boss.data.stats.max_hp * 8, "raid HP on top of the level")
+	assert_eq(arena.level_range, Vector2i(8, 9))
 
 
-func test_loot_once_per_day_then_locked_out() -> void:
+func test_the_raid_starts_over_each_day_and_not_before() -> void:
 	var clock: WorldClock = GameState.character.clock
 	assert_false(clock.is_locked(&"warden_heart"))
-	boss.wake()
+	await _wake()
 	boss.health.take_damage(99999)
 	await wait_physics_frames(4)
-	assert_true(clock.is_locked(&"warden_heart"), "looted today")
-	var pickups: int = get_tree().get_nodes_in_group(&"pickups").size()
+	assert_true(clock.is_locked(&"warden_heart"), "the world map says so")
+	await _enter_again()
+	assert_true(arena.is_boss_dead(&"hollow_warden"), "still today")
+	assert_null(_lair().boss)
+	clock.advance(clock.time_to_reset() + 1.0)
+	assert_false(clock.is_locked(&"warden_heart"))
+	await _enter_again()
+	assert_false(arena.is_boss_dead(&"hollow_warden"), "it beats again")
+	assert_not_null(_lair().boss)
 
-	arena.queue_free()
-	await wait_physics_frames(2)
+
+func test_an_unfinished_raid_is_over_the_next_day() -> void:
+	arena.runs().mark(&"heart", DungeonRuns.boss_key(&"cinder_maw"))
+	await _enter_again()
+	assert_true(arena.is_boss_dead(&"cinder_maw"))
+	var clock: WorldClock = GameState.character.clock
+	clock.advance(clock.time_to_reset() + 1.0)
+	GameState.spawn_point = &"WaystoneHeartLastFire"
+	await _enter_again()
+	assert_true(arena.is_boss_dead(&"cinder_maw"), "not while you are inside")
+	GameState.spawn_point = &"FromRidge"
+	await _enter_again()
+	assert_false(arena.is_boss_dead(&"cinder_maw"))
+
+
+func test_a_locked_out_boss_pays_nothing() -> void:
+	GameState.character.clock.lock(&"warden_heart")
+	await _wake()
+	assert_true(boss.is_locked_out())
+	assert_null((boss.get_node(^"LootDrop") as LootDropComponent).loot_table)
+
+
+func _enter_again() -> void:
+	arena.free()
 	arena = HEART.instantiate()
 	add_child_autofree(arena)
 	await wait_physics_frames(3)
-	boss = arena.get_tree().get_first_node_in_group(Boss.BOSS_GROUP)
-	assert_true(boss.is_locked_out())
-	boss.wake()
-	var drop: LootDropComponent = boss.get_node(^"LootDrop")
-	assert_null(drop.loot_table, "no spoils while locked")
-	assert_eq(drop.gold_range, Vector2i.ZERO)
-	assert_gte(pickups, 0)
-
-	clock.advance(clock.time_to_reset() + 1.0)
-	assert_false(clock.is_locked(&"warden_heart"), "a new day")

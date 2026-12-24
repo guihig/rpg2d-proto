@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Resource" path="res://data/loot_tables/ashbound.tres" id="1_rvec6"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_te5pu"]
+[ext_resource type="Script" path="res://src/entities/enemies/enemy_data.gd" id="3_1onsa"]
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="4_h4xmy"]
+
+[sub_resource type="Resource" id="Resource_yyq63"]
+script = ExtResource("4_h4xmy")
+max_hp = 72
+attack = 4
+defense = 4
+move_speed = 60.0
+crit_chance = 0.0
+
+[resource]
+script = ExtResource("3_1onsa")
+id = &"ashbound"
+display_name = "Ashbound"
+stats = SubResource("Resource_yyq63")
+xp = 24
+level = 8
+loot_table = ExtResource("1_rvec6")
+gold_min = 5
+gold_max = 11
+gold_chance = 0.4
+leash_range = 230.0
+attack_range = 54.0
+attack_cooldown = 1.4

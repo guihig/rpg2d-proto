@@ -165,11 +165,12 @@ func test_waystone_is_found_by_walking_up_and_used_on_death() -> void:
 	assert_not_null(world.get_node(^"Spawns/WaystoneBurrows"))
 
 
-func test_dying_in_an_instance_wakes_you_at_its_entrance() -> void:
+func test_dying_in_an_instance_wakes_you_inside_it() -> void:
 	var dungeon: Dungeon = BURROWS.instantiate()
 	add_child_autofree(dungeon)
 	await wait_physics_frames(2)
-	assert_eq(dungeon.respawn_point(Vector2.ZERO), &"FromBurrows")
+	assert_eq(dungeon.respawn_scene(), BURROWS.resource_path)
+	assert_eq(dungeon.respawn_point(Vector2.ZERO), &"WaystoneBurrowsMouth")
 
 
 func test_every_entrance_and_exit_links_up() -> void:

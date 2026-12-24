@@ -15,7 +15,7 @@ extends RefCounted
 ## no item. Each item look gets an icon in the world atlas (rows ICON_ROW+),
 ## drawn by tools/build_art.gd in catalog order; see icon_slot().
 ## Looks for the armor that only drops, sells or gets forged are in GearLooksLoot,
-## the Hollow's sets in GearLooksHollow.
+## the dungeon sets in GearLooksHollow and GearLooksDeep.
 ## Original designs; the style is chibi "toy" (see docs/ART_PIPELINE.md).
 
 const ICON_ROW: int = 45
@@ -35,7 +35,7 @@ static func has(id: StringName) -> bool:
 	return _catalog.has(id)
 
 
-## Item looks in icon order (the Hollow's come last) (townsfolk-only looks excluded).
+## Item looks in icon order (the dungeon sets come last) (townsfolk-only looks excluded).
 static func item_looks() -> Array[StringName]:
 	_ensure()
 	var out: Array[StringName] = []
@@ -50,16 +50,20 @@ static func icon_slot(id: StringName) -> Vector2i:
 	var index: int = item_looks().find(id)
 	if index < 0:
 		return Vector2i(-1, -1)
-	var own_row: int = index - (item_looks().size() - GearLooksHollow.all().size())
-	if own_row >= 0:
-		return Vector2i(own_row, GearLooksHollow.ICON_ROW)
+	# The dungeon sets have icon rows of their own.
+	var deep: int = index - (item_looks().size() - GearLooksDeep.all().size())
+	if deep >= 0:
+		return Vector2i(deep % ICON_COLUMNS, GearLooksDeep.ICON_ROW + deep / ICON_COLUMNS)
+	var hollow: int = deep + GearLooksHollow.all().size()
+	if hollow >= 0:
+		return Vector2i(hollow, GearLooksHollow.ICON_ROW)
 	return Vector2i(index % ICON_COLUMNS, ICON_ROW + index / ICON_COLUMNS)
 
 
 static func _ensure() -> void:
 	if not _catalog.is_empty():
 		return
-	for entry: Array in _all() + GearLooksLoot.all() + GearLooksHollow.all():
+	for entry: Array in _all() + GearLooksLoot.all() + GearLooksHollow.all() + GearLooksDeep.all():
 		_catalog[entry[0]] = entry[1]
 		_order.append(entry[0])
 

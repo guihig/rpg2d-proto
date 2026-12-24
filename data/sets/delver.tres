@@ -1,0 +1,40 @@
+[gd_resource type="Resource" script_class="GearSetData" format=3]
+
+[ext_resource type="Script" path="res://src/items/equipment/set_bonus.gd" id="1_1r4ov"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="2_jjdfd"]
+[ext_resource type="Script" path="res://src/items/equipment/gear_set_data.gd" id="3_l34hm"]
+
+[sub_resource type="Resource" id="Resource_443qu"]
+script = ExtResource("2_jjdfd")
+stat = &"max_hp"
+flat = 6.0
+
+[sub_resource type="Resource" id="Resource_jy5ok"]
+script = ExtResource("2_jjdfd")
+stat = &"defense"
+flat = 2.0
+
+[sub_resource type="Resource" id="Resource_3if3u"]
+script = ExtResource("1_1r4ov")
+modifiers = Array[ExtResource("2_jjdfd")]([SubResource("Resource_443qu"), SubResource("Resource_jy5ok")])
+
+[sub_resource type="Resource" id="Resource_mtqti"]
+script = ExtResource("2_jjdfd")
+stat = &"crit_chance"
+flat = 0.04
+
+[sub_resource type="Resource" id="Resource_55ata"]
+script = ExtResource("1_1r4ov")
+pieces = 3
+modifiers = Array[ExtResource("2_jjdfd")]([SubResource("Resource_mtqti")])
+specials = Dictionary[StringName, float]({
+&"charged_power": 0.12
+})
+text = "Charged attacks hit 12% harder."
+
+[resource]
+script = ExtResource("3_l34hm")
+id = &"delver"
+display_name = "Delver"
+pieces = Array[StringName]([&"delver_helm", &"delver_pauldrons", &"delver_jack", &"delver_boots"])
+bonuses = Array[ExtResource("1_1r4ov")]([SubResource("Resource_3if3u"), SubResource("Resource_55ata")])

@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_6mrok"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_v7pfy"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_5njlv"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_xmw87"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bs4mh"]
+atlas = ExtResource("2_v7pfy")
+region = Rect2(96, 1104, 16, 16)
+
+[sub_resource type="Resource" id="Resource_phr8j"]
+script = ExtResource("3_5njlv")
+stat = &"attack"
+flat = 8.0
+
+[sub_resource type="Resource" id="Resource_jw1hc"]
+script = ExtResource("3_5njlv")
+stat = &"defense"
+flat = 3.0
+
+[sub_resource type="Resource" id="Resource_w2f7i"]
+script = ExtResource("3_5njlv")
+stat = &"max_hp"
+flat = 6.0
+
+[resource]
+script = ExtResource("4_xmw87")
+weapon_type = &"sword"
+modifiers = Array[ExtResource("3_5njlv")]([SubResource("Resource_phr8j"), SubResource("Resource_jw1hc"), SubResource("Resource_w2f7i")])
+affix_pool = ExtResource("1_6mrok")
+dropped_by = "the Ashen Vow"
+id = &"last_oath"
+display_name = "Last Oath"
+icon = SubResource("AtlasTexture_bs4mh")
+rarity = 3
+value = 150
+description = "I will stand here. That was all of it."

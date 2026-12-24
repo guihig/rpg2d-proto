@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_v2f13"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_45ceh"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="3_my4vi"]
+
+[sub_resource type="Resource" id="Resource_w7ipl"]
+script = ExtResource("1_v2f13")
+target = &"gnawjaw"
+label = "Gnawjaw (north-east)"
+
+[sub_resource type="Resource" id="Resource_c703f"]
+script = ExtResource("1_v2f13")
+target = &"rootknot"
+label = "The Rootknot (north-west)"
+
+[resource]
+script = ExtResource("3_my4vi")
+id = &"burrows_1_ways"
+title = "What Got In"
+giver = "Foreman Dagna"
+objectives = Array[ExtResource("1_v2f13")]([SubResource("Resource_w7ipl"), SubResource("Resource_c703f")])
+offer_lines = PackedStringArray("We dug, and something dug back. My crew\'s been stuck in this camp for nine days.", "There\'s a beast up the ore road that eats props. And the old roots in the west woke up.", "Kill either one and we can work the winch gate. Kill both, and I\'ll sleep.")
+reminder_lines = PackedStringArray("Beast\'s north-east, past the Ore Cut. Roots are north-west, past the spiders.")
+complete_lines = PackedStringArray("Both? Nine days, and you did it before supper.")
+reward_gold = 45
+reward_xp = 90
+reward_gear_rarity = 1

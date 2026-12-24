@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_qdjot"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_rljkh"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_6ps43"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_lkqf3"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_eiyt6"]
+atlas = ExtResource("2_rljkh")
+region = Rect2(64, 1088, 16, 16)
+
+[sub_resource type="Resource" id="Resource_m35ry"]
+script = ExtResource("3_6ps43")
+stat = &"magic"
+flat = 6.0
+
+[sub_resource type="Resource" id="Resource_2bkuj"]
+script = ExtResource("3_6ps43")
+stat = &"max_mp"
+flat = 12.0
+
+[resource]
+script = ExtResource("4_lkqf3")
+slot = 5
+modifiers = Array[ExtResource("3_6ps43")]([SubResource("Resource_m35ry"), SubResource("Resource_2bkuj")])
+affix_pool = ExtResource("1_qdjot")
+look = &"marrowsong_robe"
+set_id = &"marrowsong"
+dropped_by = "the Hollow Warden"
+id = &"marrowsong_robe"
+display_name = "Marrowsong Robe"
+icon = SubResource("AtlasTexture_eiyt6")
+rarity = 3
+value = 150
+description = "The Choir made it for whoever comes last."

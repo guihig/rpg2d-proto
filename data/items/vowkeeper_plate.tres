@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_43jmr"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_t25yg"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_tb11u"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_2k7ka"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_oaneu"]
+atlas = ExtResource("2_t25yg")
+region = Rect2(160, 1072, 16, 16)
+
+[sub_resource type="Resource" id="Resource_i0i8c"]
+script = ExtResource("3_tb11u")
+stat = &"defense"
+flat = 9.0
+
+[sub_resource type="Resource" id="Resource_ie2fm"]
+script = ExtResource("3_tb11u")
+stat = &"max_hp"
+flat = 12.0
+
+[resource]
+script = ExtResource("4_2k7ka")
+slot = 5
+modifiers = Array[ExtResource("3_tb11u")]([SubResource("Resource_i0i8c"), SubResource("Resource_ie2fm")])
+affix_pool = ExtResource("1_43jmr")
+look = &"vowkeeper_plate"
+set_id = &"vowkeeper"
+dropped_by = "the Hollow Warden"
+id = &"vowkeeper_plate"
+display_name = "Vowkeeper Plate"
+icon = SubResource("AtlasTexture_oaneu")
+rarity = 3
+value = 150
+description = "Warm on the left side, always."

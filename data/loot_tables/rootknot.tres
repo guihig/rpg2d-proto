@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="LootTable" format=3]
+
+[ext_resource type="Script" path="res://src/items/loot_entry.gd" id="1_nsrfd"]
+[ext_resource type="Resource" path="res://data/items/delver_pauldrons.tres" id="2_32v08"]
+[ext_resource type="Resource" path="res://data/items/rootwoven_mantle.tres" id="3_3uopa"]
+[ext_resource type="Resource" path="res://data/items/dowsing_rod.tres" id="4_ws37f"]
+[ext_resource type="Resource" path="res://data/items/taproot_totem.tres" id="5_70i2w"]
+[ext_resource type="Script" path="res://src/items/loot_table.gd" id="6_8q4gu"]
+
+[sub_resource type="Resource" id="Resource_ivw4m"]
+script = ExtResource("1_nsrfd")
+item = ExtResource("2_32v08")
+
+[sub_resource type="Resource" id="Resource_jidy8"]
+script = ExtResource("1_nsrfd")
+item = ExtResource("3_3uopa")
+
+[sub_resource type="Resource" id="Resource_105pj"]
+script = ExtResource("1_nsrfd")
+item = ExtResource("4_ws37f")
+
+[sub_resource type="Resource" id="Resource_isidh"]
+script = ExtResource("1_nsrfd")
+item = ExtResource("5_70i2w")
+
+[resource]
+script = ExtResource("6_8q4gu")
+personal = true
+entries = Array[ExtResource("1_nsrfd")]([SubResource("Resource_ivw4m"), SubResource("Resource_jidy8"), SubResource("Resource_105pj"), SubResource("Resource_isidh")])

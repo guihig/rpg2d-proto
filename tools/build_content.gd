@@ -14,8 +14,10 @@ const AlchemyContent = preload("res://tools/content/alchemy_content.gd")
 const WeaponContent = preload("res://tools/content/weapon_content.gd")
 const ArmorContent = preload("res://tools/content/armor_content.gd")
 const SetContent = preload("res://tools/content/set_content.gd")
-const HollowItems = preload("res://tools/content/hollow_items.gd")
+const DungeonGear = preload("res://tools/content/dungeon_gear.gd")
+const BurrowsContent = preload("res://tools/content/burrows_content.gd")
 const HollowContent = preload("res://tools/content/hollow_content.gd")
+const HeartContent = preload("res://tools/content/heart_content.gd")
 const WorldContent = preload("res://tools/content/world_content.gd")
 const SHEET: String = "res://assets/tilesets/world_atlas.png"
 
@@ -41,7 +43,7 @@ func _init() -> void:
 	_build_items(affixes)
 	_more_classes.build_items(affixes, _items)
 	_weapons.build_items(affixes, _items)
-	HollowItems.build_weapons(self, affixes, _items)
+	DungeonGear.build_weapons(self, affixes, _items)
 	_more_classes.build_bags(_items)
 	_items[&"wisp_echo"] = _extra.build_echoes()
 	_crafting.build_materials(_items)
@@ -56,16 +58,20 @@ func _init() -> void:
 	var world: WorldContent = WorldContent.new(self)
 	world.build_enemies()
 	world.apply_levels()
-	var hollow: HollowContent = HollowContent.new(self)
-	hollow.build_enemies()
-	hollow.build_bosses()
+	var dungeons: Array[Object] = [
+		BurrowsContent.new(self), HollowContent.new(self), HeartContent.new(self)
+	]
 	_build_shops()
-	hollow.build_shop(_items)
+	for dungeon: Object in dungeons:
+		dungeon.call(&"build_enemies")
+		dungeon.call(&"build_bosses")
+		dungeon.call(&"build_shop", _items)
 	_crafting.build_recipes(_items)
 	alchemy.build_rest(_items)
 	_build_quests()
 	world.build_quests(_items)
-	hollow.build_quests()
+	for dungeon: Object in dungeons:
+		dungeon.call(&"build_quests")
 	print("Content built.")
 	quit(0)
 
@@ -712,113 +718,6 @@ func _build_enemies() -> void:
 	shade.preferred_distance = 90.0
 	shade.patterns = [spiral, burst]
 	_save(shade, "res://data/enemies/hollow_shade.tres")
-	_build_boss()
-
-
-# --- Boss -----------------------------------------------------------------
-
-
-func _build_boss() -> void:
-	var gear: LootTable = LootTable.new()
-	gear.entries = [
-		_sub(load("res://data/loot_tables/gear_uncommon.tres"), 20),
-		_sub(load("res://data/loot_tables/gear_rare.tres"), 40),
-		_sub(load("res://data/loot_tables/gear_epic.tres"), 23),
-		_sub(load("res://data/loot_tables/gear_legendary.tres"), 8),
-		# The Warden is the one random source of Echoes.
-		_entry(&"wisp_echo", 2),
-		_entry(&"delvers_pack", 4),
-		_entry(&"hollowsilk_bag", 3),
-	]
-	var loot: LootTable = LootTable.new()
-	loot.rolls = 2
-	loot.entries = [_sub(gear, 1)]
-	loot.guaranteed = [_entry(&"spirit_shard", 1), _entry(&"greater_potion", 1, 2, 2)]
-	loot = _save(loot, "res://data/loot_tables/hollow_warden.tres")
-
-	var boss: BossData = BossData.new()
-	boss.id = &"hollow_warden"
-	boss.display_name = "The Hollow Warden"
-	boss.title = "The Hollow Warden"
-	boss.lockout_id = &"warden_heart"
-	boss.stats = _stats(
-		{
-			&"max_hp": 450,
-			&"attack": 2,
-			&"defense": 5,
-			&"move_speed": 34.0,
-			&"crit_multiplier": 1.5,
-		}
-	)
-	boss.xp = 150
-	boss.gold_min = 40
-	boss.gold_max = 80
-	boss.loot_table = loot
-	boss.aggro_range = 120.0
-	boss.leash_range = 9999.0
-	boss.phase_thresholds = [0.66, 0.33]
-	boss.phase_attacks = [
-		PackedStringArray(["fan", "slam", "ring", "fan"]),
-		PackedStringArray(["summon", "spiral", "slam", "fan", "ring"]),
-		PackedStringArray(["charge", "spiral", "charge", "ring", "slam", "fan"]),
-	]
-	boss.phase_cooldowns = [1.4, 1.1, 0.8]
-	boss.phase_speed_bonus = [0.0, 0.0, 0.6]
-	boss.fan_pattern = _save(
-		_pattern(
-			{
-				"count": 7,
-				"spread_degrees": 70.0,
-				"speed": 95.0,
-				"damage": 4,
-				"waves": 2,
-				"wave_delay": 0.3,
-				"windup": 0.0,
-			}
-		),
-		"res://data/patterns/warden_fan.tres"
-	)
-	boss.ring_pattern = _save(
-		_pattern(
-			{
-				"count": 16,
-				"spread_degrees": 360.0,
-				"speed": 60.0,
-				"damage": 4,
-				"waves": 3,
-				"wave_delay": 0.4,
-				"rotation_per_wave_degrees": 11.25,
-				"windup": 0.0,
-			}
-		),
-		"res://data/patterns/warden_ring.tres"
-	)
-	boss.spiral_pattern = _save(
-		_pattern(
-			{
-				"count": 4,
-				"spread_degrees": 360.0,
-				"speed": 70.0,
-				"damage": 4,
-				"waves": 14,
-				"wave_delay": 0.1,
-				"rotation_per_wave_degrees": 14.0,
-				"windup": 0.0,
-			}
-		),
-		"res://data/patterns/warden_spiral.tres"
-	)
-	boss.slam_radius = 42.0
-	boss.slam_damage = 6
-	boss.slam_windup = 0.8
-	boss.charge_speed = 230.0
-	boss.charge_windup = 0.6
-	boss.charge_time = 0.45
-	boss.charge_damage = 5
-	boss.summon_scene = "res://src/entities/enemies/cave_bat.tscn"
-	boss.summon_count = 2
-	boss.max_adds = 3
-	_save(boss, "res://data/enemies/hollow_warden.tres")
 
 
 # --- Shops ----------------------------------------------------------------

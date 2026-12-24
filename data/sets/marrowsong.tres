@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="GearSetData" format=3]
+
+[ext_resource type="Script" path="res://src/items/equipment/set_bonus.gd" id="1_4fd51"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="2_600vv"]
+[ext_resource type="Script" path="res://src/items/equipment/gear_set_data.gd" id="3_6sxtd"]
+
+[sub_resource type="Resource" id="Resource_115n3"]
+script = ExtResource("2_600vv")
+stat = &"max_mp"
+flat = 14.0
+
+[sub_resource type="Resource" id="Resource_bkvea"]
+script = ExtResource("2_600vv")
+stat = &"power"
+percent = 0.06
+
+[sub_resource type="Resource" id="Resource_ksxgy"]
+script = ExtResource("1_4fd51")
+modifiers = Array[ExtResource("2_600vv")]([SubResource("Resource_115n3"), SubResource("Resource_bkvea")])
+
+[sub_resource type="Resource" id="Resource_uxdm7"]
+script = ExtResource("2_600vv")
+stat = &"max_hp"
+flat = 10.0
+
+[sub_resource type="Resource" id="Resource_vs5mx"]
+script = ExtResource("1_4fd51")
+pieces = 4
+modifiers = Array[ExtResource("2_600vv")]([SubResource("Resource_uxdm7")])
+specials = Dictionary[StringName, float]({
+&"charged_power": 0.12,
+&"skill_cooldown": -0.15
+})
+text = "Skills are ready 15% sooner and charged attacks hit 12% harder."
+
+[resource]
+script = ExtResource("3_6sxtd")
+id = &"marrowsong"
+display_name = "Marrowsong"
+pieces = Array[StringName]([&"marrowsong_cowl", &"marrowsong_mantle", &"marrowsong_robe", &"marrowsong_leggings", &"marrowsong_slippers"])
+bonuses = Array[ExtResource("1_4fd51")]([SubResource("Resource_ksxgy"), SubResource("Resource_vs5mx")])

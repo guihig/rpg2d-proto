@@ -1,0 +1,40 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_8rmn5"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_klbon"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_nc14g"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_7t8lr"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_osx7f"]
+atlas = ExtResource("2_klbon")
+region = Rect2(0, 1088, 16, 16)
+
+[sub_resource type="Resource" id="Resource_vkag1"]
+script = ExtResource("3_nc14g")
+stat = &"defense"
+flat = 3.0
+
+[sub_resource type="Resource" id="Resource_dbfox"]
+script = ExtResource("3_nc14g")
+stat = &"crit_chance"
+flat = 0.03
+
+[sub_resource type="Resource" id="Resource_5noae"]
+script = ExtResource("3_nc14g")
+stat = &"crit_multiplier"
+flat = 0.1
+
+[resource]
+script = ExtResource("4_7t8lr")
+slot = 7
+modifiers = Array[ExtResource("3_nc14g")]([SubResource("Resource_vkag1"), SubResource("Resource_dbfox"), SubResource("Resource_5noae")])
+affix_pool = ExtResource("1_8rmn5")
+look = &"slagscale_leggings"
+set_id = &"slagscale"
+dropped_by = "the Ashen Vow"
+id = &"slagscale_leggings"
+display_name = "Slagscale Leggings"
+icon = SubResource("AtlasTexture_osx7f")
+rarity = 3
+value = 150
+description = "Cut from the belly, where it bends."

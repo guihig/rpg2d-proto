@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_ijwlu"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_w20pt"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_g08u0"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_7ms45"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8kdtq"]
+atlas = ExtResource("2_w20pt")
+region = Rect2(80, 1104, 16, 16)
+
+[sub_resource type="Resource" id="Resource_1pvvr"]
+script = ExtResource("3_g08u0")
+stat = &"magic"
+flat = 3.0
+
+[sub_resource type="Resource" id="Resource_7qm4a"]
+script = ExtResource("3_g08u0")
+stat = &"defense"
+flat = 1.0
+
+[sub_resource type="Resource" id="Resource_6os0m"]
+script = ExtResource("3_g08u0")
+stat = &"max_hp"
+flat = 3.0
+
+[resource]
+script = ExtResource("4_7ms45")
+weapon_type = &"totem"
+modifiers = Array[ExtResource("3_g08u0")]([SubResource("Resource_1pvvr"), SubResource("Resource_7qm4a"), SubResource("Resource_6os0m")])
+affix_pool = ExtResource("1_ijwlu")
+dropped_by = "the Rootknot"
+id = &"taproot_totem"
+display_name = "Taproot Totem"
+icon = SubResource("AtlasTexture_8kdtq")
+rarity = 1
+value = 20
+description = "Still holding on to something down there."

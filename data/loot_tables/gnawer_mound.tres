@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="LootTable" format=3]
+
+[ext_resource type="Script" path="res://src/items/loot_entry.gd" id="1_3xeh3"]
+[ext_resource type="Resource" path="res://data/items/iron_ore.tres" id="2_iotqe"]
+[ext_resource type="Script" path="res://src/items/loot_table.gd" id="3_6drtc"]
+
+[sub_resource type="Resource" id="Resource_53xme"]
+script = ExtResource("1_3xeh3")
+item = ExtResource("2_iotqe")
+max_count = 3
+
+[resource]
+script = ExtResource("3_6drtc")
+entries = Array[ExtResource("1_3xeh3")]([SubResource("Resource_53xme")])

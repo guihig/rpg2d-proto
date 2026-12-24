@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_5pj5u"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_ye7eq"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_cm6ld"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_7n001"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jcn3r"]
+atlas = ExtResource("2_ye7eq")
+region = Rect2(0, 1104, 16, 16)
+
+[sub_resource type="Resource" id="Resource_jkug5"]
+script = ExtResource("3_cm6ld")
+stat = &"attack"
+flat = 4.0
+
+[sub_resource type="Resource" id="Resource_r8rfx"]
+script = ExtResource("3_cm6ld")
+stat = &"defense"
+flat = 2.0
+
+[sub_resource type="Resource" id="Resource_pf6cg"]
+script = ExtResource("3_cm6ld")
+stat = &"crit_multiplier"
+flat = 0.1
+
+[resource]
+script = ExtResource("4_7n001")
+weapon_type = &"hammer"
+modifiers = Array[ExtResource("3_cm6ld")]([SubResource("Resource_jkug5"), SubResource("Resource_r8rfx"), SubResource("Resource_pf6cg")])
+affix_pool = ExtResource("1_5pj5u")
+dropped_by = "the Overburden"
+id = &"spoilbreaker"
+display_name = "Spoilbreaker"
+icon = SubResource("AtlasTexture_jcn3r")
+rarity = 2
+value = 60
+description = "A piece of the thing that fell, on a stick."

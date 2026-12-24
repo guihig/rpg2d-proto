@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_l1hoh"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_0pvgu"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_0uv4h"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_03oqn"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lx3bf"]
+atlas = ExtResource("2_0pvgu")
+region = Rect2(112, 1088, 16, 16)
+
+[sub_resource type="Resource" id="Resource_h3tc3"]
+script = ExtResource("3_0uv4h")
+stat = &"max_hp"
+flat = 14.0
+
+[sub_resource type="Resource" id="Resource_2cxic"]
+script = ExtResource("3_0uv4h")
+stat = &"defense"
+flat = 4.0
+
+[resource]
+script = ExtResource("4_03oqn")
+slot = 6
+modifiers = Array[ExtResource("3_0uv4h")]([SubResource("Resource_h3tc3"), SubResource("Resource_2cxic")])
+affix_pool = ExtResource("1_l1hoh")
+look = &"wardens_shroud"
+dropped_by = "the Hollow Warden"
+id = &"wardens_shroud"
+display_name = "The Warden's Shroud"
+icon = SubResource("AtlasTexture_lx3bf")
+rarity = 3
+value = 150
+description = "It covered the Heart. Now it covers yours."

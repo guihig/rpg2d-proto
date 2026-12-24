@@ -1,0 +1,46 @@
+[gd_resource type="Resource" script_class="BossData" format=3]
+
+[ext_resource type="Resource" path="res://data/patterns/maw_spit.tres" id="1_0rnj1"]
+[ext_resource type="Resource" path="res://data/loot_tables/cinder_maw.tres" id="2_lf86i"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="3_j3or8"]
+[ext_resource type="Resource" path="res://data/patterns/maw_ring.tres" id="4_s5dss"]
+[ext_resource type="Script" path="res://src/entities/enemies/boss/boss_data.gd" id="5_nmnkp"]
+[ext_resource type="Resource" path="res://data/patterns/maw_spiral.tres" id="6_i4m6b"]
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="7_ftpyq"]
+
+[sub_resource type="Resource" id="Resource_oxgdm"]
+script = ExtResource("7_ftpyq")
+max_hp = 7000
+attack = 4
+defense = 4
+move_speed = 10.0
+crit_chance = 0.0
+
+[resource]
+script = ExtResource("5_nmnkp")
+title = "The Cinder Maw"
+phase_thresholds = PackedFloat32Array(0.5)
+phase_attacks = Array[PackedStringArray]([PackedStringArray("hazard", "fan", "blink", "ring", "fan"), PackedStringArray("blink", "hazard", "spiral", "blink", "fan", "hazard", "summon")])
+phase_cooldowns = PackedFloat32Array(1.2, 0.85)
+phase_speed_bonus = PackedFloat32Array(0, 0)
+fan_pattern = ExtResource("1_0rnj1")
+ring_pattern = ExtResource("4_s5dss")
+spiral_pattern = ExtResource("6_i4m6b")
+summon_scene = "res://src/entities/enemies/cinder_imp.tscn"
+summon_count = 1
+max_adds = 2
+hazard_count = 5
+hazard_lasts = 5.0
+hazard_spread = 74.0
+hazard_tint = Color(1, 0.45, 0.1, 1)
+id = &"cinder_maw"
+display_name = "The Cinder Maw"
+stats = SubResource("Resource_oxgdm")
+xp = 260
+skill_xp_scale = 0.25
+level = 8
+loot_table = ExtResource("2_lf86i")
+gold_min = 40
+gold_max = 70
+aggro_range = 400.0
+leash_range = 9999.0

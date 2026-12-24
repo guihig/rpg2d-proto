@@ -8,6 +8,8 @@ extends RefCounted
 ## Garden) or east (the Old Quarter, the Drowned Bells) in any order; the Fungal
 ## Deep and the Flooded Road go around the town. Two dead bosses open the gate.
 
+const DungeonProps = preload("res://tools/content/dungeon_props.gd")
+
 const ID: String = "hollow"
 const TITLE: String = "The Hollow"
 const FLAG: String = "reached_hollow"
@@ -19,10 +21,14 @@ const ATLAS: String = "res://assets/tilesets/world_atlas.png"
 const HUB: String = "res://src/world/overworld/overworld.tscn"
 const DARKNESS: Color = Color(0.4, 0.38, 0.55)
 
-const WARM: Color = Color(1.0, 0.75, 0.45)
-const TEAL: Color = Color(0.4, 1.0, 0.88)
-const VIOLET: Color = Color(0.75, 0.55, 1.0)
-const BLUE: Color = Color(0.45, 0.7, 1.0)
+## The village: torches hang on its walls.
+const TOWN: String = "Lanternrest"
+## What the pools are full of: "water" or "lava".
+const LIQUID: String = "water"
+const PROPS: Dictionary[String, Array] = DungeonProps.ALL
+const FLAT_PROPS: Array[String] = DungeonProps.FLAT
+const TENT: String = "camp_tent"
+const BANNER: String = "regent_banner"
 
 ## Open ground: [name, center, radii, floor]. Floors: "town" cobbles, "moss",
 ## "mud", "ruin" worn cobbles.
@@ -210,6 +216,8 @@ const GATES: Array[Array] = [
 	],
 ]
 ## The bars before the Regent's hall: [top-left cell, size, a post per lieutenant].
+const SEAL_TITLE: String = "The Regent's gate"
+const SEALS_NEEDED: int = 2
 const SEAL_CELL: Vector2i = Vector2i(63, 25)
 const SEAL_CELLS: Vector2i = Vector2i(4, 1)
 const SEAL_POSTS: Array[Vector2i] = [Vector2i(60, 30), Vector2i(62, 30), Vector2i(68, 30)]
@@ -249,34 +257,10 @@ const NPCS: Array[Array] = [
 	],
 ]
 const STASH: Vector2i = Vector2i(74, 58)
+## Once a day only (a raid)? Otherwise the run stone starts a new run at will.
+const DAILY: bool = false
 const RUN_STONE: Vector2i = Vector2i(71, 93)
 
-## Art of the bigger props, in atlas tiles, and how they stand:
-## name -> [art, solid box px, frames, glow radius, glow color, glow height]
-const PROPS: Dictionary[String, Array] = {
-	"camp_tent": [Rect2i(6, 60, 2, 2), Vector2(26, 9)],
-	"village_tent": [Rect2i(8, 60, 2, 2), Vector2(28, 9)],
-	"market_stall": [Rect2i(10, 60, 2, 2), Vector2(28, 9)],
-	"lamp_post": [Rect2i(12, 60, 1, 2), Vector2(6, 5), 1, 76, WARM, 24.0],
-	"dead_lamp": [Rect2i(13, 60, 1, 2), Vector2(6, 5)],
-	"cocoon": [Rect2i(14, 60, 1, 2), Vector2(10, 6)],
-	"mourner_statue": [Rect2i(15, 60, 1, 2), Vector2(12, 7)],
-	"glowcap_tall": [Rect2i(0, 62, 2, 2), Vector2(12, 7), 1, 56, TEAL, 22.0],
-	"glowcap_small": [Rect2i(2, 62, 1, 1), Vector2.ZERO, 1, 30, TEAL, 8.0],
-	"gravestone": [Rect2i(3, 62, 1, 1), Vector2(10, 5)],
-	"candles": [Rect2i(4, 62, 1, 1), Vector2.ZERO, 1, 34, WARM, 8.0],
-	"rubble": [Rect2i(5, 62, 1, 1), Vector2(12, 6)],
-	"brazier": [Rect2i(12, 59, 1, 1), Vector2(10, 6), 2, 60, TEAL, 10.0],
-	"throne": [Rect2i(14, 62, 2, 2), Vector2(24, 8)],
-	"sunken_bell": [Rect2i(0, 64, 2, 2), Vector2(26, 8)],
-	"village_well": [Rect2i(2, 64, 2, 2), Vector2(26, 9)],
-	"village_house": [Rect2i(4, 64, 3, 3), Vector2(40, 14), 1, 44, WARM, 16.0],
-	"ruined_house": [Rect2i(7, 64, 3, 3), Vector2(40, 14)],
-	"floor_web": [Rect2i(10, 64, 2, 2), Vector2.ZERO],
-	"regent_banner": [Rect2i(12, 64, 1, 2), Vector2.ZERO],
-	"lamp_crystal": [Rect2i(13, 64, 1, 2), Vector2(9, 6), 1, 48, BLUE, 12.0],
-}
-const FLAT_PROPS: Array[String] = ["floor_web"]
 ## Hand-placed props: [name, cell of the foot (its middle)].
 const PLACED: Array[Array] = [
 	# Lanternrest

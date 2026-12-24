@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="GearSetData" format=3]
+
+[ext_resource type="Script" path="res://src/items/equipment/set_bonus.gd" id="1_s5xdb"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="2_4cslb"]
+[ext_resource type="Script" path="res://src/items/equipment/gear_set_data.gd" id="3_xans5"]
+
+[sub_resource type="Resource" id="Resource_ypvr7"]
+script = ExtResource("2_4cslb")
+stat = &"max_hp"
+flat = 14.0
+
+[sub_resource type="Resource" id="Resource_omkxl"]
+script = ExtResource("2_4cslb")
+stat = &"defense"
+flat = 4.0
+
+[sub_resource type="Resource" id="Resource_fv1jp"]
+script = ExtResource("1_s5xdb")
+modifiers = Array[ExtResource("2_4cslb")]([SubResource("Resource_ypvr7"), SubResource("Resource_omkxl")])
+
+[sub_resource type="Resource" id="Resource_3npew"]
+script = ExtResource("2_4cslb")
+stat = &"attack"
+percent = 0.06
+
+[sub_resource type="Resource" id="Resource_f1vh3"]
+script = ExtResource("1_s5xdb")
+pieces = 4
+modifiers = Array[ExtResource("2_4cslb")]([SubResource("Resource_3npew")])
+specials = Dictionary[StringName, float]({
+&"damage_taken": -0.12,
+&"heal_on_kill": 0.02
+})
+text = "You take 12% less damage and kills heal 2% of your health."
+
+[resource]
+script = ExtResource("3_xans5")
+id = &"vowkeeper"
+display_name = "Vowkeeper"
+pieces = Array[StringName]([&"vowkeeper_helm", &"vowkeeper_pauldrons", &"vowkeeper_plate", &"vowkeeper_greaves", &"vowkeeper_sabatons"])
+bonuses = Array[ExtResource("1_s5xdb")]([SubResource("Resource_fv1jp"), SubResource("Resource_f1vh3")])

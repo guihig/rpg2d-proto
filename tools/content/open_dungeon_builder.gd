@@ -21,7 +21,10 @@ const BLOCK_FULL: Vector2i = Vector2i(15, 26)
 const CAMPFIRE: Vector2i = Vector2i(7, 29)
 const BONES: Vector2i = Vector2i(5, 4)
 const MOSS_ROW: int = 36
-const BOG_ROW: int = 37
+const ASH_ROW: int = 38
+## What pools can hold (layout.LIQUID) -> its terrain row.
+const LIQUID_ROWS: Dictionary[String, int] = {"water": 37, "lava": 39}
+const LAVA_LIGHT: Color = Color(1.0, 0.42, 0.18)
 ## Rock thinner than this (cells) between two floors is opened up, so every wall
 ## has room for its cliff face.
 const THIN: int = 3
@@ -32,13 +35,15 @@ const CLEARING: int = 3
 const PIC_ROCK: Color = Color("241f33")
 const PIC_WALL: Color = Color("4a4262")
 const PIC_ROAD: Color = Color("c9a57a")
-const PIC_WATER: Color = Color("2f7a86")
+const PIC_LIQUIDS: Dictionary[String, Color] = {"water": Color("2f7a86"), "lava": Color("e0702c")}
 const PIC_LAIR: Color = Color("9a5560")
 const PIC_FLOORS: Dictionary[String, Color] = {
 	"town": Color("94806c"),
 	"moss": Color("4c7d55"),
 	"mud": Color("7c6154"),
 	"ruin": Color("71688a"),
+	"ash": Color("5d5262"),
+	"bone": Color("9a8f86"),
 }
 ## Where a camp's tents may go, from its fire (best first).
 const TENT_SPOTS: Array[Vector2i] = [
@@ -241,8 +246,8 @@ func _reserve() -> void:
 func _pitch(fire: Vector2i) -> void:
 	var left: int = 2
 	for side: Vector2i in TENT_SPOTS:
-		if left > 0 and _clash("camp_tent", fire + side, true) == "":
-			_put("camp_tent", fire + side)
+		if left > 0 and _clash(layout.TENT, fire + side, true) == "":
+			_put(layout.TENT, fire + side)
 			left -= 1
 	if left == 2:
 		_clashes += 1
@@ -332,18 +337,25 @@ func _save_map() -> Error:
 	for cell: Vector2i in water:
 		blockers.set_cell(cell, 0, BLOCK_FULL)
 	var moss: Dictionary = {}
+	var ash: Dictionary = {}
 	var cobbles: Dictionary = {}
-	_cover(moss, cobbles)
+	_cover(moss, ash, cobbles)
 	for entry: Array in [
 		["Moss", moss, MOSS_ROW, 1],
+		["Ash", ash, ASH_ROW, 1],
 		["Cobbles", cobbles, Terrain.COBBLE_ROW, Terrain.VARIANTS],
-		["Water", water, BOG_ROW, 1],
+		["Water", water, LIQUID_ROWS[layout.LIQUID], 1],
 		["Rock", rock, Terrain.ROCK_ROW, Terrain.VARIANTS],
 	]:
 		var layer: TileMapLayer = Terrain.make_layer(entry[0], _tile_set)
 		root.add_child(layer)
 		layer.owner = root
 		Terrain.paint(layer, entry[1], entry[2], bounds, entry[3])
+		if entry[0] == "Water" and layout.LIQUID == "lava":
+			# Lava gives its own light.
+			var glow: CanvasItemMaterial = CanvasItemMaterial.new()
+			glow.light_mode = CanvasItemMaterial.LIGHT_MODE_UNSHADED
+			layer.material = glow
 	_light(root)
 	var scene: PackedScene = PackedScene.new()
 	var err: Error = scene.pack(root)
@@ -363,7 +375,7 @@ func _layer(root: Node2D, layer_name: String) -> TileMapLayer:
 
 
 ## Moss, paving and roads by the kind of floor each area has.
-func _cover(moss: Dictionary, cobbles: Dictionary) -> void:
+func _cover(moss: Dictionary, ash: Dictionary, cobbles: Dictionary) -> void:
 	for region: Array in layout.REGIONS:
 		for cell: Vector2i in areas[region[0]]:
 			var wave: float = _wave(cell)
@@ -375,6 +387,13 @@ func _cover(moss: Dictionary, cobbles: Dictionary) -> void:
 						cobbles[cell] = true
 				"ruin":
 					if wave > 0.05:
+						cobbles[cell] = true
+				"ash":
+					if wave > -0.7:
+						ash[cell] = true
+				"bone":
+					ash[cell] = true
+					if wave > 0.35:
 						cobbles[cell] = true
 				"moss":
 					if wave > -0.45:
@@ -401,7 +420,7 @@ func _wave(cell: Vector2i) -> float:
 	)
 
 
-## The dark, and torches on the walls of the lairs and Lanternrest.
+## The dark, torches on the walls of the lairs and the village, and lava light.
 func _light(root: Node2D) -> void:
 	var darkness: CanvasModulate = CanvasModulate.new()
 	darkness.name = "Darkness"
@@ -417,7 +436,7 @@ func _light(root: Node2D) -> void:
 		for x: int in [rect.position.x + 3, rect.end.x - 4]:
 			torches.set_cell(Vector2i(x, rect.position.y - 1), 0, TORCH)
 	var last: int = -TORCH_GAP
-	var town: Dictionary = areas[layout.REGIONS[1][0]]
+	var town: Dictionary = areas[layout.TOWN]
 	for x: int in layout.SIZE.x:
 		for y: int in range(1, layout.SIZE.y):
 			var cell: Vector2i = Vector2i(x, y)
@@ -436,12 +455,24 @@ func _light(root: Node2D) -> void:
 		if camp[3] is String and camp[3] == "tents":
 			at.append(center(camp[0]))
 	for i: int in at.size():
-		var light: PointLight2D = PointLight2D.new()
-		light.name = "Torch%d" % (i + 1)
-		light.set_script(load(TORCH_LIGHT))
-		light.position = at[i]
-		lights.add_child(light)
-		light.owner = root
+		_add_light(lights, "Torch%d" % (i + 1), at[i])
+	if layout.LIQUID == "lava":
+		for i: int in layout.POOLS.size():
+			var pool: Array = layout.POOLS[i]
+			var light: Node = _add_light(lights, "Lava%d" % (i + 1), center(pool[0]))
+			light.set(&"tint", LAVA_LIGHT)
+			light.set(&"radius", roundi((pool[1] as Vector2).x * TILE + 44.0))
+			light.set(&"flicker", 0.05)
+
+
+func _add_light(lights: Node2D, light_name: String, at: Vector2) -> Node:
+	var light: PointLight2D = PointLight2D.new()
+	light.name = light_name
+	light.set_script(load(TORCH_LIGHT))
+	light.position = at
+	lights.add_child(light)
+	light.owner = lights.owner
+	return light
 
 
 # --- Picture --------------------------------------------------------------------------
@@ -463,9 +494,9 @@ func _save_picture() -> Error:
 	for cell: Vector2i in road:
 		image.set_pixelv(cell, PIC_ROAD)
 	for cell: Vector2i in water:
-		image.set_pixelv(cell, PIC_WATER)
+		image.set_pixelv(cell, PIC_LIQUIDS[layout.LIQUID])
 	for prop: Array in props:
-		if (layout.PROPS[prop[0]][0] as Rect2i).size.x == 3:
+		if (layout.PROPS[prop[0]][0] as Rect2i).size.y == 3:
 			for cell: Vector2i in _rect_cells(Rect2i(prop[1] - Vector2i(1, 1), Vector2i(3, 2))):
 				image.set_pixelv(cell, PIC_WALL)
 	return image.save_png(picture_path())
