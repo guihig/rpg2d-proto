@@ -23,7 +23,7 @@ static func _heads() -> Array[Array]:
 		[&"feathered_cap", _feathered_cap()],
 		[&"scholars_cap", _scholars_cap()],
 		[&"knights_greathelm", _greathelm("345w", "yYz", "bBc")],
-		[&"mirage_hood", _hood("890", "tTu")],
+		[&"mirage_hood", hood("890", "tTu")],
 		[&"moonsilk_hat", _hat("45w", "pPv")],
 		[&"ashen_warhelm", _ashen_warhelm()],
 		[&"briar_crown", _briar_crown()],
@@ -79,7 +79,7 @@ static func _greathelm(ramp: String, band: String, crest: String) -> Dictionary:
 
 
 ## Hood with a colored hem over the brow.
-static func _hood(ramp: String, hem: String) -> Dictionary:
+static func hood(ramp: String, hem: String) -> Dictionary:
 	var p: Array[Dictionary] = [
 		PuppetParts.ball(HEAD, GEAR, Vector2(16, 14), Vector2(11.5, 10.5), ramp, {"name": "hood"}),
 		PuppetParts.face_window(Vector2(18.5, 17.8), Vector2(7.4, 6), ["hood"]),
@@ -154,7 +154,7 @@ static func _starbrim_hat() -> Dictionary:
 
 ## No face under this hood, just two lights.
 static func _nameless_cowl() -> Dictionary:
-	var look: Dictionary = _hood("K12", "pPv")
+	var look: Dictionary = hood("K12", "pPv")
 	var parts: Array[Dictionary] = look.parts
 	parts.append(PuppetParts.decal(HEAD, PuppetParts.L_MASK, Rect2(8, 9, 20, 18), "K", ["face"]))
 	for x: float in [16.0, 22.0]:
@@ -200,29 +200,29 @@ static func _eldertide_crown() -> Dictionary:
 
 static func _shoulders() -> Array[Array]:
 	var mantle: int = PuppetParts.L_MANTLE
-	var horned: Array[Dictionary] = _pauldrons("K12")
+	var horned: Array[Dictionary] = pauldrons("K12")
 	horned.append(_stroke("arm_b", 43, Vector2(9.5, 25), Vector2(5, 20), Vector2(1.9, 0.9), "RqY"))
 	horned.append(
 		_stroke("arm_f", 13, Vector2(22.5, 25), Vector2(27, 20), Vector2(1.9, 0.9), "RqY")
 	)
-	var feathers: Array[Dictionary] = [_mantle("5ww")]
+	var feathers: Array[Dictionary] = [mantle("5ww")]
 	for x: float in [9.0, 13.5, 18.5, 23.0]:
 		feathers.append(
 			_stroke("body", mantle + 1, Vector2(x, 27), Vector2(x, 31.5), Vector2(1.7, 1.0), "Tu")
 		)
-	var bear: Array[Dictionary] = [_mantle("677", 5.0)]
+	var bear: Array[Dictionary] = [mantle("677", 5.0)]
 	for x: float in [10.0, 22.0]:
 		bear.append(PuppetParts.ball("body", mantle + 1, Vector2(x, 24.5), Vector2(3.2, 3), "789"))
-	var runes: Array[Dictionary] = [_mantle("K12", 4.5)]
+	var runes: Array[Dictionary] = [mantle("K12", 4.5)]
 	for x: float in [10.0, 15.5, 21.0]:
 		runes.append(
 			PuppetParts.ball("body", mantle + 1, Vector2(x, 26.5), Vector2(1.4, 1.6), "Tu")
 		)
 	return [
-		[&"canvas_spaulders", {"parts": _pauldrons("890")}],
-		[&"fur_collar", {"parts": [_mantle("nml")]}],
-		[&"studded_spaulders", {"parts": _pauldrons("nmY")}],
-		[&"scribes_mantle", {"parts": [_mantle("bBc")]}],
+		[&"canvas_spaulders", {"parts": pauldrons("890")}],
+		[&"fur_collar", {"parts": [mantle("nml")]}],
+		[&"studded_spaulders", {"parts": pauldrons("nmY")}],
+		[&"scribes_mantle", {"parts": [mantle("bBc")]}],
 		[&"bear_mantle", {"parts": bear}],
 		[&"runed_mantle", {"parts": runes}],
 		[&"emberhorn_pauldrons", {"parts": horned}],
@@ -230,7 +230,7 @@ static func _shoulders() -> Array[Array]:
 	]
 
 
-static func _pauldrons(ramp: String) -> Array[Dictionary]:
+static func pauldrons(ramp: String) -> Array[Dictionary]:
 	return [
 		PuppetParts.ball(
 			"arm_b", PuppetParts.L_ARM_B_GEAR, Vector2(10.5, 26), Vector2(3.8, 3.4), ramp
@@ -241,7 +241,7 @@ static func _pauldrons(ramp: String) -> Array[Dictionary]:
 	]
 
 
-static func _mantle(ramp: String, tall: float = 4.0) -> Dictionary:
+static func mantle(ramp: String, tall: float = 4.0) -> Dictionary:
 	return PuppetParts.ball(
 		"body", PuppetParts.L_MANTLE, Vector2(16, 25.8), Vector2(9.5, tall), ramp
 	)
@@ -252,21 +252,21 @@ static func _mantle(ramp: String, tall: float = 4.0) -> Dictionary:
 
 static func _chests() -> Array[Array]:
 	return [
-		[&"chain_hauberk", _tunic("234", [[_belt(), "nm"], [_collar(), "45"]])],
-		[&"hunters_vest", _tunic("gGh", [[_belt(), "nm"], [_middle(), "mlj"]])],
-		[&"adept_robe", _robe("pPv", [[_hem(), "yYz"], [_middle(), "yYz"]])],
-		[&"steel_cuirass", _tunic("45w", [[_belt(), "bBc"], [_middle(), "34"]])],
-		[&"shadestitched_leathers", _tunic("K12", [[_belt(), "tTu"], [_middle(), "tT"]])],
-		[&"moonsilk_robe", _robe("45w", [[_hem(), "pPv"], [_middle(), "Pv"]])],
-		[&"obsidian_plate", _tunic("K12", [[_belt(), "RqY"], [_middle(), "Rq"]])],
-		[&"voidsilk_robe", _robe("KpP", [[_hem(), "Pvw"], [_middle(), "vw"]])],
-		[&"wyrmhide_jerkin", _tunic("rRq", [[_belt(), "K1"], [_middle(), "yYz"]])],
-		[&"sunforged_plate", _tunic("yYz", [[_belt(), "bBc"], [_middle(), "5w"]])],
-		[&"galewoven_jerkin", _tunic("tTu", [[_belt(), "yYz"], [_middle(), "5w"]])],
+		[&"chain_hauberk", tunic("234", [[_belt(), "nm"], [_collar(), "45"]])],
+		[&"hunters_vest", tunic("gGh", [[_belt(), "nm"], [_middle(), "mlj"]])],
+		[&"adept_robe", robe("pPv", [[_hem(), "yYz"], [_middle(), "yYz"]])],
+		[&"steel_cuirass", tunic("45w", [[_belt(), "bBc"], [_middle(), "34"]])],
+		[&"shadestitched_leathers", tunic("K12", [[_belt(), "tTu"], [_middle(), "tT"]])],
+		[&"moonsilk_robe", robe("45w", [[_hem(), "pPv"], [_middle(), "Pv"]])],
+		[&"obsidian_plate", tunic("K12", [[_belt(), "RqY"], [_middle(), "Rq"]])],
+		[&"voidsilk_robe", robe("KpP", [[_hem(), "Pvw"], [_middle(), "vw"]])],
+		[&"wyrmhide_jerkin", tunic("rRq", [[_belt(), "K1"], [_middle(), "yYz"]])],
+		[&"sunforged_plate", tunic("yYz", [[_belt(), "bBc"], [_middle(), "5w"]])],
+		[&"galewoven_jerkin", tunic("tTu", [[_belt(), "yYz"], [_middle(), "5w"]])],
 		[&"quiet_stars_robe", _starry_robe()],
-		[&"nightweave_leathers", _tunic("Kpp", [[_belt(), "Tu"], [_middle(), "Pv"]])],
-		[&"many_voices_vestment", _robe("5ww", [[_hem(), "Tu"], [_middle(), "yYz"]])],
-		[&"heartgrove_robe", _robe("gGh", [[_hem(), "yYz"], [_middle(), "hH"]])],
+		[&"nightweave_leathers", tunic("Kpp", [[_belt(), "Tu"], [_middle(), "Pv"]])],
+		[&"many_voices_vestment", robe("5ww", [[_hem(), "Tu"], [_middle(), "yYz"]])],
+		[&"heartgrove_robe", robe("gGh", [[_hem(), "yYz"], [_middle(), "hH"]])],
 	]
 
 
@@ -286,11 +286,11 @@ static func _collar() -> Rect2:
 	return Rect2(6, 24, 20, 3)
 
 
-static func _tunic(ramp: String, bands: Array[Array]) -> Dictionary:
+static func tunic(ramp: String, bands: Array[Array]) -> Dictionary:
 	return {"sleeve": ramp, "parts": _banded(PuppetParts.tunic(ramp), bands)}
 
 
-static func _robe(ramp: String, bands: Array[Array]) -> Dictionary:
+static func robe(ramp: String, bands: Array[Array]) -> Dictionary:
 	return {"sleeve": ramp, "sleeve_width": 2.6, "parts": _banded(PuppetParts.robe(ramp), bands)}
 
 
@@ -305,7 +305,7 @@ static func _banded(garment: Dictionary, bands: Array[Array]) -> Array[Dictionar
 
 
 static func _starry_robe() -> Dictionary:
-	var look: Dictionary = _robe("KbB", [[_hem(), "yYz"]])
+	var look: Dictionary = robe("KbB", [[_hem(), "yYz"]])
 	for at: Vector2 in [Vector2(12.5, 29), Vector2(19, 27), Vector2(17, 33), Vector2(11.5, 36)]:
 		(look.parts as Array).append(
 			PuppetParts.ball(
@@ -319,7 +319,7 @@ static func _starry_robe() -> Dictionary:
 
 
 static func _cloaks() -> Array[Array]:
-	var wings: Dictionary = _cloak("tTu", "Yz")
+	var wings: Dictionary = cloak("tTu", "Yz")
 	for i: int in 3:
 		for side: float in [-1.0, 1.0]:
 			var base: Vector2 = Vector2(14 + 4 * side, 26 + i * 4)
@@ -334,17 +334,17 @@ static func _cloaks() -> Array[Array]:
 				)
 			)
 	return [
-		[&"grey_cloak", _cloak("234", "nm")],
-		[&"rust_cloak", _cloak("678", "Yz")],
-		[&"tidecloth_cloak", _cloak("bBc", "5w")],
-		[&"emberlined_cloak", _cloak("rRq", "yY")],
-		[&"mist_cloak", _cloak("45w", "Tu")],
+		[&"grey_cloak", cloak("234", "nm")],
+		[&"rust_cloak", cloak("678", "Yz")],
+		[&"tidecloth_cloak", cloak("bBc", "5w")],
+		[&"emberlined_cloak", cloak("rRq", "yY")],
+		[&"mist_cloak", cloak("45w", "Tu")],
 		[&"cinder_cloak", _cinder_cloak()],
 		[&"galewing_cloak", wings],
 	]
 
 
-static func _cloak(ramp: String, clasp: String) -> Dictionary:
+static func cloak(ramp: String, clasp: String) -> Dictionary:
 	return {
 		"icon_alone": true,
 		"parts":
@@ -366,7 +366,7 @@ static func _cloak(ramp: String, clasp: String) -> Dictionary:
 
 
 static func _cinder_cloak() -> Dictionary:
-	var look: Dictionary = _cloak("K12", "Yz")
+	var look: Dictionary = cloak("K12", "Yz")
 	for band: Array in [[Rect2(2, 35, 24, 3), "Rq"], [Rect2(2, 38, 24, 5), "qYz"]]:
 		(look.parts as Array).append(
 			PuppetParts.decal("body", PuppetParts.L_CLOAK + 1, band[0], band[1], ["cloak"])
