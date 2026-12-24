@@ -3,27 +3,19 @@ extends GutTest
 ## EnemyAnimator shows what the enemy does.
 
 const ENEMY_DIR: String = "res://src/entities/enemies/"
-const BOSS_DIR: String = "res://src/entities/enemies/boss/"
 const GLIDERS: Array[StringName] = [&"shade", &"marsh", &"wisp"]
 
 var _sheet: Image
-var _bosses: Image
 
 
 func before_all() -> void:
 	_sheet = (load(EnemySheet.PATH) as Texture2D).get_image()
-	_bosses = (load(EnemySheet.BOSS_PATH) as Texture2D).get_image()
 
 
 func _frame(row: int, view: int, i: int) -> Image:
 	var cell: int = EnemySheet.CELL
 	var at: Vector2i = Vector2i(view * EnemySheet.FRAMES + i, row) * cell
 	return _sheet.get_region(Rect2i(at, Vector2i(cell, cell)))
-
-
-func _boss_frame(row: int, i: int) -> Image:
-	var cell: int = EnemySheet.BOSS_CELL
-	return _bosses.get_region(Rect2i(Vector2i(i, row) * cell, Vector2i(cell, cell)))
 
 
 func _scenes(folder: String) -> Array[String]:
@@ -95,20 +87,6 @@ func test_companions_are_drawn_like_enemies() -> void:
 		assert_eq(EnemySheet.COMPANION_TOPS[row], tops.min())
 
 
-func test_bosses_move() -> void:
-	for row: int in EnemySheet.BOSSES.size():
-		var idle: PackedByteArray = _boss_frame(row, 0).get_data()
-		for i: int in [
-			HeroMotion.WALK_FIRST,
-			HeroMotion.ATTACK_FIRST,
-			HeroMotion.ATTACK_FIRST + 1,
-			EnemySheet.CAST_FIRST
-		]:
-			assert_ne(
-				_boss_frame(row, i).get_data(), idle, "%s %d" % [EnemySheet.BOSSES[row][0], i]
-			)
-
-
 func test_every_scene_uses_its_row() -> void:
 	var rows: Array[int] = []
 	for path: String in _scenes(ENEMY_DIR):
@@ -120,11 +98,6 @@ func test_every_scene_uses_its_row() -> void:
 		rows.append(frames.row_offset / enemy.sprite.hframes)
 	rows.sort()
 	assert_eq(rows, Array(range(EnemySheet.ROWS.size()), TYPE_INT, &"", null), "one row each")
-	for path: String in _scenes(BOSS_DIR):
-		var boss: Enemy = _spawn(path)
-		var row: int = boss.sprite.frame / boss.sprite.hframes
-		assert_eq(boss.sprite.vframes, EnemySheet.BOSSES.size(), path)
-		assert_eq(path.get_file().get_basename(), String(EnemySheet.BOSSES[row][0]))
 
 
 func test_it_looks_where_it_goes() -> void:

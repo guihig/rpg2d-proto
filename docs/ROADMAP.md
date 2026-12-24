@@ -71,7 +71,8 @@ Follow-ups noticed during M2 (not blocking):
 - [x] Character art v4: hand-drawn pieces with front, back and side views; smoother idle,
   walk, attack, hurt and roll
 - [x] Enemy art v2: every regular enemy with three views and walk, wind-up, strike, cast and
-  hurt frames; animated bosses
+  hurt frames
+- [x] Boss art v2: all 11 with three views and drawn attacks (slam, charge, shot, cast, roar)
 - [x] Paperdoll looks: the player's look = body (chosen in a character creator after the class
   card: skin, hairstyle, hair color, eyes, face; saved) + the armor worn. Six armor slots
   (head, shoulders, chest, cloak, legs, feet), 22 armor items with generated icons; each
