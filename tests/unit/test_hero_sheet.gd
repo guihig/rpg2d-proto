@@ -122,3 +122,20 @@ func test_animator_turns_to_the_direction() -> void:
 	animator.face(Vector2.UP)
 	assert_eq(sprite.frame / HeroMotion.FRAMES, HeroPieces.BACK)
 	assert_false(sprite.flip_h, "front and back are never mirrored")
+
+
+func test_spiky_hair_lies_flat_under_a_hat() -> void:
+	var spiky: int = Appearance.HAIR_STYLES.find("Spiky")
+	var short: int = Appearance.HAIR_STYLES.find("Short")
+	var hats: Array[StringName] = [&"scholars_cap"]
+	var under: Image = HeroSheet.create(Appearance.create(0, spiky, 1, 0, 0), hats).sheet()
+	var plain: Image = HeroSheet.create(Appearance.create(0, short, 1, 0, 0), hats).sheet()
+	assert_eq(under.get_data(), plain.get_data())
+
+
+func test_copied_pieces_swap_colors_and_keep_their_shape() -> void:
+	for view: int in 3:
+		var source: Image = HeroPieces.image_of("torso.squire_mail", view)
+		var copy: Image = HeroPieces.image_of("torso.sunforged_plate", view)
+		assert_eq(copy.get_used_rect(), source.get_used_rect())
+		assert_ne(copy.get_data(), source.get_data())

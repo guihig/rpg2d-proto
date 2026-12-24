@@ -27,6 +27,15 @@ func test_affix_values_in_range_and_distinct() -> void:
 		assert_true(named_prefixes <= 1, "at most one prefix in the name")
 
 
+func test_no_affix_rolls_to_nothing() -> void:
+	var pools: Array[AffixPool] = [POOL, load("res://data/affixes/armor_pool.tres")]
+	for pool: AffixPool in pools:
+		for affix: AffixData in pool.affixes:
+			for seed_value: int in 20:
+				var value: float = affix.roll(_rng(seed_value)).value
+				assert_between(value, affix.min_value - 0.01, affix.max_value + 0.01, affix.label)
+
+
 func test_affix_count_follows_rarity() -> void:
 	var common: ItemStack = ItemStack.new(preload("res://data/items/training_sword.tres"))
 	common.roll_affixes(_rng(1))

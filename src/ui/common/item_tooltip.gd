@@ -24,12 +24,19 @@ static func lines(stack: ItemStack, class_data: ClassData = null) -> Array[Array
 		)
 	var equipment: EquipmentData = item as EquipmentData
 	if equipment != null:
-		for mod: StatModifier in equipment.modifiers:
-			result.append([mod.describe(), Paper.INK])
-		for affix: AffixRoll in stack.affixes:
-			result.append([affix.describe(), Paper.BLUE])
 		if equipment.power_text != "":
 			result.append([equipment.power_text, Paper.GOLD])
+		# One line each, so gear with a lot on it still fits the page.
+		var stats: PackedStringArray = []
+		for mod: StatModifier in equipment.modifiers:
+			stats.append(mod.describe())
+		var rolled: PackedStringArray = []
+		for affix: AffixRoll in stack.affixes:
+			rolled.append(affix.describe())
+		if not stats.is_empty():
+			result.append([", ".join(stats), Paper.INK])
+		if not rolled.is_empty():
+			result.append([", ".join(rolled), Paper.BLUE])
 		if class_data != null and not class_data.can_use(item):
 			result.append(["%s can't use this" % class_data.display_name, Paper.BAD])
 	if item.heal_amount > 0:
@@ -52,9 +59,8 @@ static func compare(stack: ItemStack, character: Character) -> Array[Array]:
 	result.append(["Instead of %s:" % worn.display_name(), Paper.DIM])
 	for change: Array in changes(stack, worn):
 		result.append([change[0], Paper.GOOD if change[1] > 0.0 else Paper.BAD])
-	var lost: String = (worn.item as EquipmentData).power_text
-	if lost != "":
-		result.append(["No more: %s" % lost, Paper.BAD])
+	if (worn.item as EquipmentData).power_text != "":
+		result.append(["Loses its power", Paper.BAD])
 	if result.size() == 1:
 		result.append(["The same stats", Paper.DIM])
 	return result

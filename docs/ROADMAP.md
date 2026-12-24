@@ -128,6 +128,9 @@ Follow-ups noticed during M2 (not blocking):
   replaces the branches above): all small talents, ten talents per class that change its
   skills, and the Might and Arcane major talents and capstones; full-screen wheel with find,
   zoom and refunds by mouse, keyboard and gamepad; skills 1 and 3 on the triggers
+- [x] Bigger loot pool: 139 pieces of gear (was 42), every weapon kind and armor slot from
+  common to epic, 9 legendary weapons and 12 legendary armor pieces with powers, drop
+  tables by rarity and zone, more shop stock and forge recipes
 - [ ] Talent wheel, second part: Wild, Spirit, Hunt and Shadow major talents and capstones
 - [x] New UI (wooden bar and book):
   - [x] HUD: plank with skills between the life and mana lanterns, round minimap, quest list,

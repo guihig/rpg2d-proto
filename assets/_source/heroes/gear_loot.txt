@@ -119,12 +119,12 @@ GgmGgmmGgmGgG.
 ..5ww..........ww5..
 ...55..........55...
 
-@ circlet.sunforged_helm side 1 3
-5w.....
-55ww...
-.55www.
-..555ww
-....555
+@ circlet.sunforged_helm side 3 3
+5w...
+55ww.
+.55ww
+..555
+...55
 
 @ circlet.sunforged_helm back from=circlet.sunforged_helm:front
 

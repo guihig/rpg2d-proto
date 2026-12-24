@@ -260,7 +260,7 @@ const LEGENDARIES: Dictionary[StringName, Array] = {
 		"Nameless Cowl",
 		"HEAD",
 		"LEGENDARY",
-		[[&"attack", 3], [&"crit_multiplier", 0.3]],
+		[[&"attack", 2], [&"crit_multiplier", 0.15]],
 		"Whoever wore it last is still a secret.",
 		&"rogue",
 		{&"dodge_cooldown": -0.15},
@@ -274,8 +274,8 @@ const LEGENDARIES: Dictionary[StringName, Array] = {
 		[[&"defense", 4], [&"attack", 2], [&"crit_chance", 0.06]],
 		"Cut from the hour nobody saw.",
 		&"rogue",
-		{&"attack_speed": 0.1},
-		"Melee attacks are 10% faster."
+		{&"attack_speed": 0.08},
+		"Melee attacks are 8% faster."
 	],
 	&"lanternhorn_circlet":
 	[

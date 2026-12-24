@@ -17,7 +17,7 @@ flat = 4.0
 [sub_resource type="Resource" id="Resource_3x3fa"]
 script = ExtResource("3_um8w8")
 stat = &"attack"
-flat = 3.0
+flat = 2.0
 
 [sub_resource type="Resource" id="Resource_h7y2b"]
 script = ExtResource("3_um8w8")
@@ -32,9 +32,9 @@ affix_pool = ExtResource("1_iynh4")
 look = &"nightweave_leathers"
 made_for = &"rogue"
 specials = Dictionary[StringName, float]({
-&"attack_speed": 0.1
+&"attack_speed": 0.08
 })
-power_text = "Melee attacks are 10% faster."
+power_text = "Melee attacks are 8% faster."
 id = &"nightweave_leathers"
 display_name = "Nightweave Leathers"
 icon = SubResource("AtlasTexture_20ex3")

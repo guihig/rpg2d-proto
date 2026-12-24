@@ -53,7 +53,7 @@ const DEFS: Dictionary[StringName, Array] = {
 		"No night has outlasted it.",
 		&"warrior",
 		{&"charged_power": 0.25, &"cut_radius": 0.4},
-		"Charged attacks hit 25% harder and swings cut bullets from 40% further."
+		"Charged attacks hit 25% harder. Swings cut bullets from afar."
 	],
 	&"woodcutters_axe":
 	[
@@ -151,11 +151,11 @@ const DEFS: Dictionary[StringName, Array] = {
 		"Hushfang",
 		&"dagger",
 		"LEGENDARY",
-		[[&"attack", 7], [&"crit_chance", 0.12], [&"crit_multiplier", 0.4]],
+		[[&"attack", 6], [&"crit_chance", 0.1], [&"crit_multiplier", 0.2]],
 		"The scream arrives a moment later.",
 		&"rogue",
-		{&"attack_speed": 0.15, &"dash_guard": 0.3},
-		"Melee attacks are 15% faster and shadowstep shields you 0.3 s longer."
+		{&"attack_speed": 0.1, &"dash_guard": 0.3},
+		"Melee attacks are 10% faster. Shadowstep shields you longer."
 	],
 	&"thornkiss":
 	[

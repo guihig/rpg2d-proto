@@ -12,17 +12,17 @@ region = Rect2(0, 816, 16, 16)
 [sub_resource type="Resource" id="Resource_3w4qa"]
 script = ExtResource("3_w4xng")
 stat = &"attack"
-flat = 7.0
+flat = 6.0
 
 [sub_resource type="Resource" id="Resource_u6f5n"]
 script = ExtResource("3_w4xng")
 stat = &"crit_chance"
-flat = 0.12
+flat = 0.1
 
 [sub_resource type="Resource" id="Resource_4nrol"]
 script = ExtResource("3_w4xng")
 stat = &"crit_multiplier"
-flat = 0.4
+flat = 0.2
 
 [resource]
 script = ExtResource("4_8jsrs")
@@ -31,10 +31,10 @@ modifiers = Array[ExtResource("3_w4xng")]([SubResource("Resource_3w4qa"), SubRes
 affix_pool = ExtResource("1_pl3pv")
 made_for = &"rogue"
 specials = Dictionary[StringName, float]({
-&"attack_speed": 0.15,
+&"attack_speed": 0.1,
 &"dash_guard": 0.3
 })
-power_text = "Melee attacks are 15% faster and shadowstep shields you 0.3 s longer."
+power_text = "Melee attacks are 10% faster. Shadowstep shields you longer."
 id = &"hushfang"
 display_name = "Hushfang"
 icon = SubResource("AtlasTexture_4156u")

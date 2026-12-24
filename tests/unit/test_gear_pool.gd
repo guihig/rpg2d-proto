@@ -114,7 +114,7 @@ func test_tooltip_tells_the_power_and_what_a_swap_loses() -> void:
 	_wear(hero, &"mountainfall")
 	assert_string_contains(ItemTooltip.bbcode(hero.equipped(EquipmentData.Slot.WEAPON)), power)
 	var other: ItemStack = ItemStack.new(ItemDB.get_item(&"iron_sword"))
-	assert_string_contains(ItemTooltip.bbcode(other, hero), "No more: " + power)
+	assert_string_contains(ItemTooltip.bbcode(other, hero), "Loses its power")
 
 
 func test_drops_lean_toward_the_class_and_keep_kind_and_rarity() -> void:

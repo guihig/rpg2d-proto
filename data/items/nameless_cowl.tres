@@ -12,12 +12,12 @@ region = Rect2(16, 752, 16, 16)
 [sub_resource type="Resource" id="Resource_bmir8"]
 script = ExtResource("3_5h4bi")
 stat = &"attack"
-flat = 3.0
+flat = 2.0
 
 [sub_resource type="Resource" id="Resource_lgfwh"]
 script = ExtResource("3_5h4bi")
 stat = &"crit_multiplier"
-flat = 0.3
+flat = 0.15
 
 [resource]
 script = ExtResource("4_6e8bh")

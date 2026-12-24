@@ -18,7 +18,7 @@ static func all() -> Array[Array]:
 
 static func _heads() -> Array[Array]:
 	return [
-		[&"padded_cap", {"parts": _cap("890", "78")}],
+		[&"padded_cap", {"parts": _cap("890", "78"), "flat_hair": true}],
 		[&"kettle_helm", _kettle_helm()],
 		[&"feathered_cap", _feathered_cap()],
 		[&"scholars_cap", _scholars_cap()],
@@ -48,20 +48,20 @@ static func _kettle_helm() -> Dictionary:
 		PuppetParts.ball(HEAD, GEAR, Vector2(16, 9), Vector2(9.5, 6.5), "2345", {"gloss": true})
 	)
 	p.append(PuppetParts.ball(HEAD, GEAR + 1, Vector2(16, 12.5), Vector2(14, 2.4), "234"))
-	return {"parts": p}
+	return {"parts": p, "flat_hair": true}
 
 
 static func _feathered_cap() -> Dictionary:
 	var p: Array[Dictionary] = _cap("gGh", "nm")
 	p.append(_stroke(HEAD, GEAR + 2, Vector2(9, 11), Vector2(3.5, 1), Vector2(2.2, 1), "rRq"))
-	return {"parts": p}
+	return {"parts": p, "flat_hair": true}
 
 
 static func _scholars_cap() -> Dictionary:
 	var p: Array[Dictionary] = _cap("bBB", "yYz")
 	p.append(PuppetParts.decal(HEAD, GEAR + 2, Rect2(3, 4, 26, 3), "bB", ["cap"]))
 	p.append(_stroke(HEAD, GEAR + 3, Vector2(24, 7), Vector2(27.5, 13), Vector2(1.2, 1.6), "yYz"))
-	return {"parts": p}
+	return {"parts": p, "flat_hair": true}
 
 
 ## Closed helm with a brow band and a crest on top.
@@ -104,7 +104,7 @@ static func _hat(ramp: String, band: String, brim: float = 13.5) -> Dictionary:
 		PuppetParts.decal(HEAD, GEAR + 1, Rect2(5, 7, 22, 2.4), band, ["hat"]),
 		PuppetParts.ball(HEAD, GEAR + 2, Vector2(16, 10.5), Vector2(brim, 2.6), ramp),
 	]
-	return {"parts": p}
+	return {"parts": p, "flat_hair": true}
 
 
 static func _ashen_warhelm() -> Dictionary:
@@ -127,7 +127,7 @@ static func _briar_crown() -> Dictionary:
 		p.append(_stroke(HEAD, GEAR, Vector2(x, 9.5), Vector2(x - 1, 4), Vector2(1.5, 0.8), "nm"))
 	for at: Vector2 in [Vector2(9, 9.5), Vector2(16.5, 8), Vector2(23.5, 9.5)]:
 		p.append(PuppetParts.ball(HEAD, GEAR + 1, at, Vector2(2.7, 2.5), "rRq"))
-	return {"parts": p}
+	return {"parts": p, "flat_hair": true}
 
 
 static func _sunforged_helm() -> Dictionary:

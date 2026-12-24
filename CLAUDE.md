@@ -34,7 +34,7 @@ Read these before working on a feature:
 - Resolution: 480×270 internal viewport, integer-scaled. Stretch mode `canvas_items`, aspect
   `keep`, nearest filtering.
 - Tile grid: **16×16**. All art is original: the atlas `assets/tilesets/world_atlas.png`
-  (16×45 slots) and the hero sheet `assets/sprites/characters.png` (24×24 native pixel
+  (16×53 slots) and the hero sheet `assets/sprites/characters.png` (24×24 native pixel
   frames), generated
   by `tools/build_art.gd` from `assets/_source/palette.gpl` and the pixel maps in
   `assets/_source/art/*.txt` and `assets/_source/heroes/*.txt`. Style rules and the slot map are in
@@ -138,11 +138,11 @@ folder. One-off tools: `nix shell nixpkgs#xvfb-run`, `nix shell --inputs-from . 
   `godot --headless -s tools/build_dungeons.gd`
 - Content: `godot --headless -s tools/build_content.gd` (OVERWRITES `data/`; normally edit the
   .tres instead)
-- Top-down bot: `godot --headless --path . -s tools/autoplay.gd -- <secs> <class> [hub|boss|burrows|hollow|meadow|wood|mire|ridge] [noecho] [noskills] [notalents] [build=<talent key>,..] [lv<N>] [gather] [night|dusk]`
+- Top-down bot: `godot --headless --path . -s tools/autoplay.gd -- <secs> <class> [hub|boss|burrows|hollow|meadow|wood|mire|ridge] [noecho] [noskills] [notalents] [build=<talent key>,..] [lv<N>] [gear=<0-4>] [gather] [night|dusk]`
   (hunts path with A* and get a zone weapon; it prints `xp_min` for balance checks;
   `gather` also picks herb patches and veins and prints `harvests`; `night` starts at
   22:00, `dusk` at 19:00; it casts class skills when they fit and prints `skills=`,
-  `noskills` turns that off)
+  `noskills` turns that off; `gear=4` wears a full legendary set in boss and hunt modes)
 - Record a bot run:
   `xvfb-run -a -s "-screen 0 1600x900x24" godot --path . --rendering-driver opengl3 -s tools/autoplay.gd --write-movie .tmp/rec/frame.png --fixed-fps 30 -- 40 warrior hub`
   then `ffmpeg -framerate 30 -i .tmp/rec/frame%08d.png -vf "scale=960:540:flags=neighbor" -c:v libx264 -pix_fmt yuv420p out.mp4`.
@@ -253,6 +253,13 @@ Key hooks:
   (`assets/_source/heroes/*.txt`) in `HeroMotion` poses. Every piece needs front, back and
   side views; `FrameAnimator.face()` picks the view. New armor: a look in
   `GearLooks` + its pieces in `heroes/gear.txt` + an entry in `tools/content/armor_content.gd`, then rebuild art + content.
+  Armor found as loot has its own files: `GearLooksLoot`, `heroes/gear_loot.txt`
+  (pieces can copy and recolor others), `tools/content/armor_loot.gd`.
+- **Gear pool:** 139 pieces, common to legendary. Weapons and drop chances per rarity:
+  `tools/content/weapon_content.gd` (`gear` table for early zones, `gear_fine` from level 5).
+  Legendaries have a power: `EquipmentData.specials` (the same names talents use; worn gear is
+  added into `TalentBook.value`) + `power_text`, and `made_for` a class (drops lean to it,
+  anyone who can use it may). They only drop. Drops: `LootDropComponent.bias_to_class`.
 
 Next (from the roadmap):
 - Open world: see `docs/OPEN_WORLD.md` (decided plan and phases).

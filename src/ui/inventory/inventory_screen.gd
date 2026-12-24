@@ -11,12 +11,12 @@ const SLOT_SIZE: Vector2 = BookArt.SLOT_SIZE
 ## The backpack (panel coordinates) shows this many rows and scrolls.
 const GRID_ORIGIN: Vector2 = Vector2(RIGHT_X, 20)
 const GRID_COLUMNS: int = 8
-const GRID_ROWS: int = 4
+const GRID_ROWS: int = 3
 const GRID_PITCH: int = 22
-const BAGS_ORIGIN: Vector2 = Vector2(RIGHT_X, 111)
-const SORT_RECT: Rect2 = Rect2(RIGHT_X + 148, 114, 32, 14)
-const DETAILS_AT: Vector2 = Vector2(RIGHT_X, 143)
-const DETAILS_LINES: int = 7
+const BAGS_ORIGIN: Vector2 = Vector2(RIGHT_X, 89)
+const SORT_RECT: Rect2 = Rect2(RIGHT_X + 148, 92, 32, 14)
+const DETAILS_AT: Vector2 = Vector2(RIGHT_X, 120)
+const DETAILS_LINES: int = 10
 const LINE: float = 9.0
 const PICKUP_SCENE: PackedScene = preload("res://src/items/pickup/item_pickup.tscn")
 const EQUIP_SLOTS: Array[EquipmentData.Slot] = [
@@ -403,12 +403,12 @@ func _draw_bag(hero: Character) -> void:
 		)
 	BookArt.ink(
 		_ink,
-		Vector2(RIGHT_X + 142, 124),
+		Vector2(RIGHT_X + 142, 102),
 		"%d / %d" % [inventory.used_slots(), inventory.size()],
 		Paper.DIM,
 		PixelText.Align.RIGHT
 	)
-	BookArt.rule(_ink, Vector2(RIGHT_X, 133), PAGE_WIDTH)
+	BookArt.rule(_ink, Vector2(RIGHT_X, 111), PAGE_WIDTH)
 
 
 func _draw_details(hero: Character) -> void:
