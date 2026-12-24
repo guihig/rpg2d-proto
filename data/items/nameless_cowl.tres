@@ -30,6 +30,7 @@ specials = Dictionary[StringName, float]({
 &"dodge_cooldown": -0.15
 })
 power_text = "You can dodge 15% more often."
+set_id = &"the_nameless_hour"
 id = &"nameless_cowl"
 display_name = "Nameless Cowl"
 icon = SubResource("AtlasTexture_kxsw1")

@@ -30,6 +30,7 @@ specials = Dictionary[StringName, float]({
 &"minion_duration": 0.4
 })
 power_text = "Spirits stay 40% longer."
+set_id = &"choir_of_many"
 id = &"lanternhorn_circlet"
 display_name = "Lanternhorn Circlet"
 icon = SubResource("AtlasTexture_34p4t")

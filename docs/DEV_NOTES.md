@@ -243,6 +243,12 @@ weak spots, and ideas not yet done. Update it when you finish a feature (alongsi
     already does it. A drop picks its rarity first, then weapon or armor half and half, so
     adding items never changes how rare rarities are. Class bias now swaps weapon for weapon
     and armor for armor. Fixed on the way: "of Ruin" affixes always rolled 0 crit damage.
+31. **Gear sets** (2026-12-24): user: "Same thing with the legendaries items, they should have
+    tier set bonuses." Each class's legendaries are one set of three slots (either legendary
+    weapon counts), so bonuses come at 2 and 3 pieces. The first is survival, because
+    legendaries hit harder than epics but weren't tougher (speed for the warrior, who was).
+    The bag shows the chosen piece's set in place of the skill levels, the stash under its
+    grid: the item text was already as long as the page.
 
 ## Design decisions and why
 - **Crafting** (`tools/content/craft_content.gd`):
@@ -357,14 +363,14 @@ the numbers to compare classes and catch regressions, not as absolute difficulty
 
 **Gear tiers** (2026-12-24, level 9, best set of each rarity with random affixes, no
 talents; average hit counting crits, and HP counting defense). Calculated, not played:
-| Hit / HP | rare set | epic set | legendary set |
+| Hit / HP | all rare | all epic | all legendary, with its set |
 |---|---|---|---|
-| warrior | 26 / 199 | 41 / 221 | 41 / 291 |
-| ranger | 27 / 105 | 40 / 110 | 43 / 113 |
-| mage | 32 / 58 | 39 / 75 | 46 / 69 |
-| rogue | 28 / 130 | 45 / 139 | 54 / 128 |
-| summoner | 30 / 54 | 38 / 78 | 41 / 71 |
-| druid | 31 / 79 | 37 / 116 | 39 / 150 |
+| warrior | 26 / 199 | 41 / 221 | 41 / 304 |
+| ranger | 27 / 105 | 40 / 110 | 43 / 135 |
+| mage | 32 / 58 | 39 / 75 | 46 / 88 |
+| rogue | 28 / 130 | 45 / 139 | 54 / 144 |
+| summoner | 30 / 54 | 38 / 78 | 41 / 90 |
+| druid | 31 / 79 | 37 / 116 | 43 / 166 |
 In 60 s bot hunts on Ashen Ridge (level 8) a warrior kills about 20 in any of the three:
 walking between camps is the limit there.
 
@@ -373,8 +379,7 @@ Chance of each rarity in a gear drop (common to legendary): early zones 56 / 28 
 legendary, 23% epic.
 
 ## Known issues / weak spots
-- Legendary gear is a first draft: the raid has not been retuned for it, and a summoner or
-  mage in it is slightly less tough than in epics.
+- Legendary gear and its sets are a first draft: the raid has not been retuned for them.
 - The Warrior gains far more from the wheel than the Mage; numbers are first drafts.
 - The bot can't judge builds: it buys the class talents, then its own wedge.
 - Tall trees hide whoever stands right behind them (the crowns are bigger than before). If

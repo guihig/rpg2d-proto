@@ -35,6 +35,7 @@ specials = Dictionary[StringName, float]({
 &"cut_radius": 0.4
 })
 power_text = "Charged attacks hit 25% harder. Swings cut bullets from afar."
+set_id = &"oath_of_the_sun"
 id = &"dawnkeeper"
 display_name = "Dawnkeeper"
 icon = SubResource("AtlasTexture_a5u4d")

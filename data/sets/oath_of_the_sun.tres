@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="GearSetData" format=3]
+
+[ext_resource type="Script" path="res://src/items/equipment/set_bonus.gd" id="1_ij1kx"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="2_evc8h"]
+[ext_resource type="Script" path="res://src/items/equipment/gear_set_data.gd" id="3_gdsp2"]
+
+[sub_resource type="Resource" id="Resource_o2qqq"]
+script = ExtResource("2_evc8h")
+stat = &"max_hp"
+flat = 5.0
+
+[sub_resource type="Resource" id="Resource_vvml7"]
+script = ExtResource("2_evc8h")
+stat = &"move_speed"
+percent = 0.05
+
+[sub_resource type="Resource" id="Resource_5w4q6"]
+script = ExtResource("1_ij1kx")
+modifiers = Array[ExtResource("2_evc8h")]([SubResource("Resource_o2qqq"), SubResource("Resource_vvml7")])
+
+[sub_resource type="Resource" id="Resource_pb6t6"]
+script = ExtResource("1_ij1kx")
+pieces = 3
+specials = Dictionary[StringName, float]({
+&"charge_time": -0.2,
+&"charged_power": 0.1
+})
+text = "Charged attacks are ready 20% sooner and hit 10% harder."
+
+[resource]
+script = ExtResource("3_gdsp2")
+id = &"oath_of_the_sun"
+display_name = "Oath of the Sun"
+made_for = &"warrior"
+pieces = Array[StringName]([&"dawnkeeper", &"mountainfall", &"sunforged_helm", &"sunforged_plate"])
+bonuses = Array[ExtResource("1_ij1kx")]([SubResource("Resource_5w4q6"), SubResource("Resource_pb6t6")])

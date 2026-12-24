@@ -35,6 +35,7 @@ specials = Dictionary[StringName, float]({
 &"charged_power": 0.15
 })
 power_text = "Charged attacks hit 15% harder."
+set_id = &"oath_of_the_sun"
 id = &"sunforged_helm"
 display_name = "Sunforged Helm"
 icon = SubResource("AtlasTexture_efbbo")

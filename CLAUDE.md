@@ -260,6 +260,10 @@ Key hooks:
   Legendaries have a power: `EquipmentData.specials` (the same names talents use; worn gear is
   added into `TalentBook.value`) + `power_text`, and `made_for` a class (drops lean to it,
   anyone who can use it may). They only drop. Drops: `LootDropComponent.bias_to_class`.
+- **Gear sets:** `GearSetData` (`data/sets/*.tres`: pieces + `SetBonus` steps: stats, specials,
+  text), counted by `GearSets` and applied by `Character`. Define them in
+  `tools/content/set_content.gd` (its header has the format; the class sets are in
+  `legendary_sets.gd`); the build writes `EquipmentData.set_id`. Shown by `ItemTooltip.set_lines`.
 
 Next (from the roadmap):
 - Open world: see `docs/OPEN_WORLD.md` (decided plan and phases).

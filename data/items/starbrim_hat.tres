@@ -30,6 +30,7 @@ specials = Dictionary[StringName, float]({
 &"high_mana_power": 0.1
 })
 power_text = "Above 80% mana: +10% magic."
+set_id = &"the_quiet_stars"
 id = &"starbrim_hat"
 display_name = "Starbrim Hat"
 icon = SubResource("AtlasTexture_to636")

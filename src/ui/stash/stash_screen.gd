@@ -7,6 +7,8 @@ extends MenuScreen
 var _bag: ItemGrid
 var _stash: ItemGrid
 var _details: RichTextLabel
+## The chosen piece's set, under the stash.
+var _set: RichTextLabel
 
 
 func _build(parent: Control) -> void:
@@ -21,6 +23,7 @@ func _build(parent: Control) -> void:
 		var sort: Button = UiTheme.small_button(parent, "Sort", Rect2(x, 3, 32, 13))
 		sort.pressed.connect(_sort.bind(side == 0))
 	_details = details_box(parent, Rect2(RIGHT_X, 96, PAGE_WIDTH, 108))
+	_set = details_box(parent, Rect2(LEFT_X, 156, PAGE_WIDTH, 50))
 
 
 func _on_open() -> void:
@@ -69,4 +72,5 @@ func _move(index: int, from_stash: bool) -> void:
 
 func _show(index: int, from_stash: bool) -> void:
 	var source: Inventory = character().stash if from_stash else character().inventory
-	_details.text = ItemTooltip.bbcode(source.slots[index], character())
+	_details.text = ItemTooltip.bbcode(source.slots[index], character(), false)
+	_set.text = ItemTooltip.set_bbcode(source.slots[index], character())

@@ -30,6 +30,7 @@ specials = Dictionary[StringName, float]({
 &"minion_power": 0.15
 })
 power_text = "Spirits deal 15% more damage."
+set_id = &"choir_of_many"
 id = &"many_voices_vestment"
 display_name = "Vestment of Many Voices"
 icon = SubResource("AtlasTexture_gue4n")

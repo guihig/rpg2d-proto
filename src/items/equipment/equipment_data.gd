@@ -41,6 +41,8 @@ const ARMOR_AFFIXES_PER_RARITY: Array[int] = [0, 1, 1, 2, 2]
 @export var made_for: StringName = &""
 @export var specials: Dictionary[StringName, float] = {}
 @export var power_text: String = ""
+## The GearSetData this is a piece of (&"" = none).
+@export var set_id: StringName = &""
 
 
 func is_armor() -> bool:

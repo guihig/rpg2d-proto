@@ -29,6 +29,7 @@ specials = Dictionary[StringName, float]({
 &"extra_minions": 1.0
 })
 power_text = "You can hold one more spirit."
+set_id = &"choir_of_many"
 id = &"choirbound_rod"
 display_name = "Choirbound Rod"
 icon = SubResource("AtlasTexture_syuto")

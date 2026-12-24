@@ -29,6 +29,7 @@ specials = Dictionary[StringName, float]({
 &"extra_shots": 1.0
 })
 power_text = "Basic attacks fire one more bolt."
+set_id = &"the_quiet_stars"
 id = &"first_light_quill"
 display_name = "Quill of First Light"
 icon = SubResource("AtlasTexture_qdtsr")

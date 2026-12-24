@@ -30,6 +30,7 @@ specials = Dictionary[StringName, float]({
 &"damage_taken": -0.08
 })
 power_text = "You take 8% less damage."
+set_id = &"oath_of_the_sun"
 id = &"sunforged_plate"
 display_name = "Sunforged Plate"
 icon = SubResource("AtlasTexture_vxp0m")

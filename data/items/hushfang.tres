@@ -35,6 +35,7 @@ specials = Dictionary[StringName, float]({
 &"dash_guard": 0.3
 })
 power_text = "Melee attacks are 10% faster. Shadowstep shields you longer."
+set_id = &"the_nameless_hour"
 id = &"hushfang"
 display_name = "Hushfang"
 icon = SubResource("AtlasTexture_4156u")

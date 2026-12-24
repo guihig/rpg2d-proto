@@ -13,6 +13,7 @@ const CraftContent = preload("res://tools/content/craft_content.gd")
 const AlchemyContent = preload("res://tools/content/alchemy_content.gd")
 const WeaponContent = preload("res://tools/content/weapon_content.gd")
 const ArmorContent = preload("res://tools/content/armor_content.gd")
+const SetContent = preload("res://tools/content/set_content.gd")
 const WorldContent = preload("res://tools/content/world_content.gd")
 const SHEET: String = "res://assets/tilesets/world_atlas.png"
 
@@ -44,6 +45,7 @@ func _init() -> void:
 	var alchemy: AlchemyContent = AlchemyContent.new(self)
 	alchemy.build_items(_items)
 	_armor.build_items(_build_armor_affixes(), _items)
+	SetContent.new(self).build_sets(_items)
 	_build_classes()
 	_save(WheelLayout.new().build(_extra), TalentWheel.PATH)
 	_build_loot_tables()
