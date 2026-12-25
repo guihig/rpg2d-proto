@@ -30,7 +30,7 @@ func _sail_to(land: StringName) -> void:
 
 
 func test_dungeon_doors_lead_in_and_back_out() -> void:
-	for from: StringName in [Lands.HOME, AMBER, &"skerrows"]:
+	for from: StringName in [Lands.HOME, AMBER, &"skerrows", &"greenmaw"]:
 		await _sail_to(from)
 		var doors: int = 0
 		for node: Node in world.get_node(^"World").get_children():

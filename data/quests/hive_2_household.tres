@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_bitsv"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_6tnem"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="3_me82d"]
+
+[sub_resource type="Resource" id="Resource_jfutl"]
+script = ExtResource("1_bitsv")
+target = &"waxwright"
+label = "The Waxwright (north-west)"
+
+[sub_resource type="Resource" id="Resource_oxbps"]
+script = ExtResource("1_bitsv")
+target = &"sugarpaw"
+label = "Sugarpaw (north-east)"
+
+[resource]
+script = ExtResource("3_me82d")
+id = &"hive_2_household"
+title = "The Household"
+giver = "Chandler Odile"
+objectives = Array[ExtResource("1_bitsv")]([SubResource("Resource_jfutl"), SubResource("Resource_oxbps")])
+requires = Array[StringName]([&"hive_1_brood"])
+offer_lines = PackedStringArray("There\'s a staff up there still. The palace never let them go.", "The candle maker fell in his own vat, and got up, and went on dipping. Guests, now.", "And something big got into the cellars for the honey. A hundred years ago. It\'s happy.")
+reminder_lines = PackedStringArray("The candle man is north-west, the bear north-east. Either one opens her gate.")
+complete_lines = PackedStringArray("Both? Well. I feel bad about the bear. I\'ll light him a good one.")
+reward_gold = 120
+reward_xp = 660
+reward_gear_rarity = 3

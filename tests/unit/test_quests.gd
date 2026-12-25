@@ -64,15 +64,19 @@ func _homestead_places() -> Array[StringName]:
 
 
 func test_every_quest_giver_lives_somewhere() -> void:
-	var folk: String = ""
-	for path: String in DirAccess.get_files_at("res://src/world/overworld/"):
-		if path.ends_with(".tscn"):
-			folk += FileAccess.get_file_as_string("res://src/world/overworld/" + path)
-	for path: String in DirAccess.get_files_at("res://src/world/dungeons/"):
-		if path.ends_with(".tscn"):
-			folk += FileAccess.get_file_as_string("res://src/world/dungeons/" + path)
+	var name_line: RegEx = RegEx.create_from_string('display_name = "([^"]*)"')
+	var folk: Dictionary[String, bool] = {}
+	for folder: String in ["res://src/world/overworld/", "res://src/world/dungeons/"]:
+		for file: String in DirAccess.get_files_at(folder):
+			# (the _map scenes hold only tiles, and are huge)
+			if not file.ends_with(".tscn") or file.ends_with("_map.tscn"):
+				continue
+			for found: RegExMatch in name_line.search_all(
+				FileAccess.get_file_as_string(folder + file)
+			):
+				folk[found.get_string(1)] = true
 	for quest: QuestData in QuestDB.all_quests():
-		assert_string_contains(folk, 'display_name = "%s"' % quest.giver)
+		assert_true(folk.has(quest.giver), "%s, giver of %s" % [quest.giver, quest.id])
 
 
 func test_quest_gear_is_from_the_quests_land() -> void:

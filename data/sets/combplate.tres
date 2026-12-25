@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="GearSetData" format=3]
+
+[ext_resource type="Script" path="res://src/items/equipment/set_bonus.gd" id="1_l4ek6"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="2_pp3nv"]
+[ext_resource type="Script" path="res://src/items/equipment/gear_set_data.gd" id="3_dkav8"]
+
+[sub_resource type="Resource" id="Resource_r1k2e"]
+script = ExtResource("2_pp3nv")
+stat = &"max_hp"
+flat = 12.0
+
+[sub_resource type="Resource" id="Resource_0t328"]
+script = ExtResource("2_pp3nv")
+stat = &"defense"
+flat = 4.0
+
+[sub_resource type="Resource" id="Resource_535a3"]
+script = ExtResource("1_l4ek6")
+modifiers = Array[ExtResource("2_pp3nv")]([SubResource("Resource_r1k2e"), SubResource("Resource_0t328")])
+
+[sub_resource type="Resource" id="Resource_fmqw6"]
+script = ExtResource("2_pp3nv")
+stat = &"attack"
+percent = 0.05
+
+[sub_resource type="Resource" id="Resource_ygrv0"]
+script = ExtResource("1_l4ek6")
+pieces = 3
+modifiers = Array[ExtResource("2_pp3nv")]([SubResource("Resource_fmqw6")])
+specials = Dictionary[StringName, float]({
+&"damage_taken": -0.06,
+&"heal_on_kill": 0.02
+})
+text = "You take 6% less damage and kills heal 2% of your health."
+
+[resource]
+script = ExtResource("3_dkav8")
+id = &"combplate"
+display_name = "Combplate"
+pieces = Array[StringName]([&"combplate_helm", &"combplate_pauldrons", &"combplate_plate", &"combplate_boots"])
+bonuses = Array[ExtResource("1_l4ek6")]([SubResource("Resource_535a3"), SubResource("Resource_ygrv0")])

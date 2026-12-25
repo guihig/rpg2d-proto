@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_faggt"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_j1xum"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_x0f8k"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_g4aqm"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hf2hy"]
+atlas = ExtResource("2_j1xum")
+region = Rect2(48, 3792, 16, 16)
+
+[sub_resource type="Resource" id="Resource_87qis"]
+script = ExtResource("3_x0f8k")
+stat = &"max_mp"
+flat = 13.0
+
+[sub_resource type="Resource" id="Resource_8xwn8"]
+script = ExtResource("3_x0f8k")
+stat = &"move_speed"
+percent = 0.05
+
+[resource]
+script = ExtResource("4_g4aqm")
+slot = 8
+modifiers = Array[ExtResource("3_x0f8k")]([SubResource("Resource_87qis"), SubResource("Resource_8xwn8")])
+affix_pool = ExtResource("1_faggt")
+look = &"deepsap_slippers"
+set_id = &"deepsap"
+tier = 2
+dropped_by = "Ashlar the Twice-Struck"
+id = &"deepsap_slippers"
+display_name = "Deepsap Slippers"
+icon = SubResource("AtlasTexture_hf2hy")
+rarity = 3
+value = 300
+description = "Rooted whenever you wish, and never when you don't."

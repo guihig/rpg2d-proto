@@ -72,11 +72,34 @@ const THEMES: Dictionary[String, Array] = {
 		154,
 		155,
 	],
+	"hive":
+	[
+		Vector2i(3, 220),
+		Vector2i(4, 220),
+		[Vector2i(0, 220), Vector2i(2, 220)],
+		Vector2i(1, 220),
+		216,
+		217,
+	],
+	"vault":
+	[
+		Vector2i(11, 220),
+		Vector2i(12, 220),
+		[Vector2i(8, 220), Vector2i(10, 220)],
+		Vector2i(9, 220),
+		218,
+		219,
+	],
 }
-const LIQUID_ROWS: Dictionary[String, int] = {"water": 37, "lava": 39, "bile": 171}
+const LIQUID_ROWS: Dictionary[String, int] = {
+	"water": 37, "lava": 39, "bile": 171, "honey": 225, "sap": 226
+}
 ## Liquids that glow.
 const POOL_LIGHTS: Dictionary[String, Color] = {
-	"lava": Color(1.0, 0.42, 0.18), "bile": Color(0.5, 0.8, 0.3)
+	"lava": Color(1.0, 0.42, 0.18),
+	"bile": Color(0.5, 0.8, 0.3),
+	"honey": Color(0.72, 0.45, 0.14),
+	"sap": Color(0.4, 0.72, 1.0)
 }
 ## Rock thinner than this (cells) between two floors is opened up, so every wall
 ## has room for its cliff face.
@@ -89,7 +112,11 @@ const PIC_ROCK: Color = Color("241f33")
 const PIC_WALL: Color = Color("4a4262")
 const PIC_ROAD: Color = Color("c9a57a")
 const PIC_LIQUIDS: Dictionary[String, Color] = {
-	"water": Color("2f7a86"), "lava": Color("e0702c"), "bile": Color("8fbf3f")
+	"water": Color("2f7a86"),
+	"lava": Color("e0702c"),
+	"bile": Color("8fbf3f"),
+	"honey": Color("f0a838"),
+	"sap": Color("5fb0ec")
 }
 const PIC_LAIR: Color = Color("9a5560")
 const PIC_FLOORS: Dictionary[String, Color] = {

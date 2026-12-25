@@ -1,0 +1,40 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_bxy4c"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_kcjbk"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_4g1ht"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_t588o"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x8r0o"]
+atlas = ExtResource("2_kcjbk")
+region = Rect2(160, 3760, 16, 16)
+
+[sub_resource type="Resource" id="Resource_t7k5h"]
+script = ExtResource("3_4g1ht")
+stat = &"crit_multiplier"
+flat = 0.2
+
+[sub_resource type="Resource" id="Resource_fh8xp"]
+script = ExtResource("3_4g1ht")
+stat = &"max_hp"
+flat = 10.0
+
+[resource]
+script = ExtResource("4_t588o")
+slot = 9
+weapon_type = &"crossbow"
+modifiers = Array[ExtResource("3_4g1ht")]([SubResource("Resource_t7k5h"), SubResource("Resource_fh8xp")])
+shot_damage = 7
+shot_power = 1.5
+shot_speed = 1.2
+shot_pierce = 1
+shot_time = 1.55
+affix_pool = ExtResource("1_bxy4c")
+tier = 2
+dropped_by = "the Lockkeeper"
+id = &"gatebreaker"
+display_name = "Gatebreaker"
+icon = SubResource("AtlasTexture_x8r0o")
+rarity = 3
+value = 300
+description = "He kept it for people who forgot their key."

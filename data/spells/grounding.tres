@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="SpellData" format=3]
+
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="1_ke2f4"]
+
+[resource]
+script = ExtResource("1_ke2f4")
+id = &"grounding"
+display_name = "Grounding"
+kind = 1
+cooldown = 8.0
+power = 2.2
+density = 1.35
+count = 5
+lasts = 2.6
+slow = 0.35
+damage = 14
+tint = Color(0.5, 0.82, 1, 1)

@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_hfmwd"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_3k1ki"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="3_x1det"]
+
+[sub_resource type="Resource" id="Resource_8ct2i"]
+script = ExtResource("1_hfmwd")
+target = &"taproot"
+label = "The Taproot put out"
+
+[resource]
+script = ExtResource("3_x1det")
+id = &"vault_3_taproot"
+title = "Off at the Root"
+giver = "Grounder Maeve"
+objectives = Array[ExtResource("1_hfmwd")]([SubResource("Resource_8ct2i")])
+requires = Array[StringName]([&"vault_2_charge"])
+offer_lines = PackedStringArray("The city kept every storm it ever caught, in jars, in the middle, under the best lock.", "One root got in. It had one drink. You\'ll have noticed the weather since.", "Go in from the Tumbler Halls and cut it off. Not at the top. At the eye.")
+reminder_lines = PackedStringArray("In by the Tumbler Halls, through the vault door. Aim for the eye.")
+complete_lines = PackedStringArray("Do you hear that? Rain. Just rain! No drums in it at all.", "Up in Rodwatch they\'ll be standing outside with their hats off. Go and stand with them.")
+reward_gold = 400
+reward_xp = 2400
+reward_gear_rarity = 3
+reward_gear_tier = 2

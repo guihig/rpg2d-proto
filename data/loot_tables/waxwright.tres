@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="LootTable" format=3]
+
+[ext_resource type="Script" path="res://src/items/loot_entry.gd" id="1_fcd8h"]
+[ext_resource type="Resource" path="res://data/items/combplate_boots.tres" id="2_lcuan"]
+[ext_resource type="Resource" path="res://data/items/vigil_mantle.tres" id="3_g3oq5"]
+[ext_resource type="Resource" path="res://data/items/long_taper.tres" id="4_2f5fc"]
+[ext_resource type="Resource" path="res://data/items/wick_rod.tres" id="5_tjchj"]
+[ext_resource type="Resource" path="res://data/items/dronestring.tres" id="6_kho1l"]
+[ext_resource type="Script" path="res://src/items/loot_table.gd" id="7_pfkae"]
+
+[sub_resource type="Resource" id="Resource_1diyg"]
+script = ExtResource("1_fcd8h")
+item = ExtResource("2_lcuan")
+
+[sub_resource type="Resource" id="Resource_mttth"]
+script = ExtResource("1_fcd8h")
+item = ExtResource("3_g3oq5")
+
+[sub_resource type="Resource" id="Resource_6asdx"]
+script = ExtResource("1_fcd8h")
+item = ExtResource("4_2f5fc")
+
+[sub_resource type="Resource" id="Resource_eyxol"]
+script = ExtResource("1_fcd8h")
+item = ExtResource("5_tjchj")
+
+[sub_resource type="Resource" id="Resource_6ogpk"]
+script = ExtResource("1_fcd8h")
+item = ExtResource("6_kho1l")
+
+[resource]
+script = ExtResource("7_pfkae")
+personal = true
+entries = Array[ExtResource("1_fcd8h")]([SubResource("Resource_1diyg"), SubResource("Resource_mttth"), SubResource("Resource_6asdx"), SubResource("Resource_eyxol"), SubResource("Resource_6ogpk")])

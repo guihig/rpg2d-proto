@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="SpellData" format=3]
+
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="1_vqf5g"]
+
+[resource]
+script = ExtResource("1_vqf5g")
+id = &"mother_static_slam"
+display_name = "Belly Flop"
+kind = 3
+cast_time = 0.85
+interruptible = false

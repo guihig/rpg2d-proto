@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_0m8g4"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_y2d3i"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_6h85u"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_dyjbh"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x4h3d"]
+atlas = ExtResource("2_y2d3i")
+region = Rect2(240, 3776, 16, 16)
+
+[sub_resource type="Resource" id="Resource_0dy5v"]
+script = ExtResource("3_6h85u")
+stat = &"defense"
+flat = 4.0
+
+[sub_resource type="Resource" id="Resource_o8r4s"]
+script = ExtResource("3_6h85u")
+stat = &"move_speed"
+percent = 0.07
+
+[resource]
+script = ExtResource("4_dyjbh")
+slot = 8
+modifiers = Array[ExtResource("3_6h85u")]([SubResource("Resource_0dy5v"), SubResource("Resource_o8r4s")])
+affix_pool = ExtResource("1_0m8g4")
+look = &"livewire_boots"
+set_id = &"livewire"
+tier = 2
+dropped_by = "Mother Static"
+id = &"livewire_boots"
+display_name = "Livewire Boots"
+icon = SubResource("AtlasTexture_x4h3d")
+rarity = 3
+value = 300
+description = "You arrive, and then comes the noise."

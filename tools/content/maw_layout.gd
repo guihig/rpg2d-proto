@@ -434,7 +434,26 @@ const OUTCROPS: Array[Array] = [
 const SIGNS: Array[Vector2i] = [
 	Vector2i(37, 8), Vector2i(20, -3), Vector2i(20, 25), Vector2i(164, 22), Vector2i(165, -82)
 ]
-const ENTRANCES: Array[Dictionary] = []
+const ENTRANCES: Array[Dictionary] = [
+	{
+		"name": "HiveEntrance",
+		"cell": Vector2i(210, 24),
+		"scene": "res://src/world/dungeons/hive.tscn",
+		"spawn": "FromHub",
+		"outside": "FromHive",
+		"title": "The Honeyed Door",
+		"cave": &"cave_hive",
+	},
+	{
+		"name": "VaultEntrance",
+		"cell": Vector2i(0, -86),
+		"scene": "res://src/world/dungeons/vault.tscn",
+		"spawn": "FromHub",
+		"outside": "FromVault",
+		"title": "The Rootvault",
+		"cave": &"cave_vault",
+	},
+]
 
 const WAYSTONES: Array[Dictionary] = [
 	{"id": &"vinewharf", "cell": Vector2i(21, 14), "title": "Vinewharf Waystone", "known": true},
@@ -488,12 +507,12 @@ const PROPS: Array[Array] = [
 	[Vector2i(207, -3), BIGBLOOM],
 	[Vector2i(210, -8), BLOOMTREE],
 	[Vector2i(193, -11), BLOOMTREE],
-	# The Honeyed Door: a ring of flowers around a warm hole in the ground.
-	[Vector2i(205, 23), BLOOMTREE],
+	# The Honeyed Door: flowers on both sides of a warm hole in the hill.
+	[Vector2i(202, 26), BLOOMTREE],
 	[Vector2i(221, 27), BLOOMTREE],
-	[Vector2i(204, 28), BIGBLOOM],
+	[Vector2i(204, 30), BIGBLOOM],
 	[Vector2i(216, 28), BIGBLOOM],
-	[Vector2i(210, 30), BIGBLOOM],
+	[Vector2i(211, 33), BIGBLOOM],
 	# Softstep.
 	[Vector2i(159, -82), CAMPFIRE],
 	[Vector2i(157, -82), LOG],
@@ -510,10 +529,9 @@ const PROPS: Array[Array] = [
 	[Vector2i(41, -101), SPARKSTONE],
 	[Vector2i(27, -92), PUFFCAP],
 	# The Rootvault: roots over a hole that breathes sparks.
-	[Vector2i(-6, -86), MOSSPILLAR],
-	[Vector2i(6, -87), MOSSPILLAR],
-	[Vector2i(-5, -80), ROOT],
-	[Vector2i(0, -88), ROOT],
+	[Vector2i(-8, -83), MOSSPILLAR],
+	[Vector2i(8, -83), MOSSPILLAR],
+	[Vector2i(-7, -78), ROOT],
 	[Vector2i(3, -78), SPARKSTONE],
 ]
 const FIRE: Color = Color(1.0, 0.7, 0.4)
@@ -741,6 +759,8 @@ const SPAWNS: Dictionary[String, Vector2] = {
 	"Default": Vector2(14, 11),
 	"Revive": Vector2(21, 15),
 	"Harbor": Vector2(-13, 10),
+	"FromHive": Vector2(210, 27),
+	"FromVault": Vector2(0, -83),
 }
 const PLAYER_START: Vector2 = Vector2(232, 184)
 const NPCS: Array[Dictionary] = [

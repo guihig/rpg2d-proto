@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_3186e"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_xu75v"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_mjafu"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_neh6f"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o8rgd"]
+atlas = ExtResource("2_xu75v")
+region = Rect2(144, 3776, 16, 16)
+
+[sub_resource type="Resource" id="Resource_8whyw"]
+script = ExtResource("3_mjafu")
+stat = &"defense"
+flat = 7.0
+
+[sub_resource type="Resource" id="Resource_qn36k"]
+script = ExtResource("3_mjafu")
+stat = &"max_hp"
+flat = 8.0
+
+[resource]
+script = ExtResource("4_neh6f")
+slot = 4
+modifiers = Array[ExtResource("3_mjafu")]([SubResource("Resource_8whyw"), SubResource("Resource_qn36k")])
+affix_pool = ExtResource("1_3186e")
+look = &"copperbound_pauldrons"
+set_id = &"copperbound"
+tier = 2
+dropped_by = "Mother Static"
+id = &"copperbound_pauldrons"
+display_name = "Copperbound Pauldrons"
+icon = SubResource("AtlasTexture_o8rgd")
+rarity = 3
+value = 300
+description = "They ring if you shrug."

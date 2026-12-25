@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_705lu"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_gy4vd"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_h7v2x"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_s87qg"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xklrg"]
+atlas = ExtResource("2_gy4vd")
+region = Rect2(0, 3744, 16, 16)
+
+[sub_resource type="Resource" id="Resource_i6ddh"]
+script = ExtResource("3_h7v2x")
+stat = &"attack"
+flat = 8.0
+
+[sub_resource type="Resource" id="Resource_gcfem"]
+script = ExtResource("3_h7v2x")
+stat = &"max_hp"
+flat = 8.0
+
+[resource]
+script = ExtResource("4_s87qg")
+weapon_type = &"axe"
+modifiers = Array[ExtResource("3_h7v2x")]([SubResource("Resource_i6ddh"), SubResource("Resource_gcfem")])
+affix_pool = ExtResource("1_705lu")
+tier = 2
+dropped_by = "Sugarpaw"
+id = &"combcleaver"
+display_name = "Combcleaver"
+icon = SubResource("AtlasTexture_xklrg")
+rarity = 2
+value = 120
+description = "It was a paddle until he bit the end off."

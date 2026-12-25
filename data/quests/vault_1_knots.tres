@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_xyfl3"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_i6vtl"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="3_nvhwa"]
+
+[sub_resource type="Resource" id="Resource_bblpr"]
+script = ExtResource("1_xyfl3")
+target = &"spark_knot"
+count = 4
+label = "Spark knots cut out"
+
+[sub_resource type="Resource" id="Resource_cb2sc"]
+script = ExtResource("1_xyfl3")
+target = &"copper_sentry"
+count = 6
+label = "Copper sentries stopped"
+
+[resource]
+script = ExtResource("3_nvhwa")
+id = &"vault_1_knots"
+title = "Loose Wiring"
+giver = "Grounder Maeve"
+objectives = Array[ExtResource("1_xyfl3")]([SubResource("Resource_bblpr"), SubResource("Resource_cb2sc")])
+offer_lines = PackedStringArray("First rule: if a root hums, leave it. Second rule: if it stops humming, run.", "There are knots in the galleries, up north, where the roots cross. They spit things.", "Cut out four, and quiet the sentries. They still ask for a ticket. Nobody has a ticket.")
+reminder_lines = PackedStringArray("Knots in the Root Galleries and the Rod Garden. Sentries wherever there\'s a door.")
+complete_lines = PackedStringArray("I felt that in my fillings. In a good way. Take this, it\'s been tested. Mostly on Fuse.")
+reward_gold = 200
+reward_xp = 1150
+reward_gear_rarity = 2
+reward_gear_tier = 2

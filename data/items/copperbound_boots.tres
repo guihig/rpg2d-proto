@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_qw6ug"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_53c4k"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_0h6r0"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_tmj4i"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5sx4r"]
+atlas = ExtResource("2_53c4k")
+region = Rect2(176, 3776, 16, 16)
+
+[sub_resource type="Resource" id="Resource_mcwyy"]
+script = ExtResource("3_0h6r0")
+stat = &"defense"
+flat = 7.0
+
+[sub_resource type="Resource" id="Resource_imulm"]
+script = ExtResource("3_0h6r0")
+stat = &"max_hp"
+flat = 9.0
+
+[resource]
+script = ExtResource("4_tmj4i")
+slot = 8
+modifiers = Array[ExtResource("3_0h6r0")]([SubResource("Resource_mcwyy"), SubResource("Resource_imulm")])
+affix_pool = ExtResource("1_qw6ug")
+look = &"copperbound_boots"
+set_id = &"copperbound"
+tier = 2
+dropped_by = "the Lockkeeper"
+id = &"copperbound_boots"
+display_name = "Copperbound Boots"
+icon = SubResource("AtlasTexture_5sx4r")
+rarity = 3
+value = 300
+description = "Eighty years on guard, and only three steps worn into the floor."

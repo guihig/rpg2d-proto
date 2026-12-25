@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="SpellData" format=3]
+
+[ext_resource type="Resource" path="res://data/patterns/wick_surge.tres" id="1_unbgs"]
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="2_dddnd"]
+
+[resource]
+script = ExtResource("2_dddnd")
+id = &"surge"
+display_name = "Surge"
+cast_time = 1.5
+cooldown = 6.0
+pattern = ExtResource("1_unbgs")
+power = 2.2
+density = 1.35

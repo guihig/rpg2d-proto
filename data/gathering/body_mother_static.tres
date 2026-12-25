@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="GatherData" format=3]
+
+[ext_resource type="Resource" path="res://data/items/sunfast_hide.tres" id="1_5tuu7"]
+[ext_resource type="Script" path="res://src/items/gathering/gather_data.gd" id="2_deocp"]
+
+[resource]
+script = ExtResource("2_deocp")
+id = &"body_mother_static"
+display_name = "Mother Static"
+verb = "Skin"
+item = ExtResource("1_5tuu7")
+max_yield = 1
+skill = &"skinning"
+skill_level = 14
+xp = 300
+respawn_time = 600.0
+work_time = 2.0
+tool = &"knife"

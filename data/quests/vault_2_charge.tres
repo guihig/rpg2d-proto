@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_bg6w6"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_i6eqj"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="3_lpag5"]
+
+[sub_resource type="Resource" id="Resource_0aa6d"]
+script = ExtResource("1_bg6w6")
+target = &"lockkeeper"
+label = "The Lockkeeper (north)"
+
+[sub_resource type="Resource" id="Resource_umrq2"]
+script = ExtResource("1_bg6w6")
+target = &"mother_static"
+label = "Mother Static (east)"
+
+[sub_resource type="Resource" id="Resource_tys1l"]
+script = ExtResource("1_bg6w6")
+target = &"twice_struck"
+label = "Ashlar the Twice-Struck (north-east)"
+
+[resource]
+script = ExtResource("3_lpag5")
+id = &"vault_2_charge"
+title = "Three Bad Connections"
+giver = "Grounder Maeve"
+objectives = Array[ExtResource("1_bg6w6")]([SubResource("Resource_0aa6d"), SubResource("Resource_umrq2"), SubResource("Resource_tys1l")])
+requires = Array[StringName]([&"vault_1_knots"])
+offer_lines = PackedStringArray("The big root drinks through three things, and each of them thinks it\'s in charge.", "The Lockkeeper guards a room that\'s been empty since the flood. Don\'t tell it.", "The toad sat in the engine till she was the engine. And Ashlar. Ashlar was a friend.")
+reminder_lines = PackedStringArray("Lockkeeper north, Ashlar north-east, the toad east. Any two will open the middle.")
+complete_lines = PackedStringArray("He\'s down? He\'s really down? ... Good. He\'d have hated what he was doing to the roof.")
+reward_gold = 300
+reward_xp = 1700
+reward_gear_rarity = 3
+reward_gear_tier = 2

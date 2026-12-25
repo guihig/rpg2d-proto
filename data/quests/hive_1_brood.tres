@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_e54t2"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_4kus6"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="3_vxl0h"]
+
+[sub_resource type="Resource" id="Resource_yek2p"]
+script = ExtResource("1_e54t2")
+target = &"brood_comb"
+count = 3
+label = "Brood combs broken"
+
+[sub_resource type="Resource" id="Resource_bj2hu"]
+script = ExtResource("1_e54t2")
+target = &"grubling"
+count = 8
+label = "Grublings stopped"
+
+[resource]
+script = ExtResource("3_vxl0h")
+id = &"hive_1_brood"
+title = "Spare the Candles"
+giver = "Chandler Odile"
+objectives = Array[ExtResource("1_e54t2")]([SubResource("Resource_yek2p"), SubResource("Resource_bj2hu")])
+offer_lines = PackedStringArray("Bees I can work with. Bees are neighbors. It\'s the grubs.", "They eat wax. Do you know how many candles that is? I do. I count them in the dark.", "The brood combs are east, with one or two in the press room. Break those first.")
+reminder_lines = PackedStringArray("The combs first, or they hatch faster than you can swing.")
+complete_lines = PackedStringArray("Not a tooth mark all night! Here. I\'d have given you candles, but you look sensible.")
+reward_gold = 80
+reward_xp = 460
+reward_gear_rarity = 2

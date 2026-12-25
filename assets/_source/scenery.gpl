@@ -351,3 +351,31 @@ Columns: 6
 212 160 110	drumhide3
 236 200 148	drumhide4
 250 230 190	drumhide5
+ 38  18  22	hive0
+ 74  38  30	hive1
+112  62  34	hive2
+152  92  40	hive3
+198 134  56	hive4
+240 190 100	hive5
+ 92  54  38	hive6
+116  72  46	hive7
+140  92  58	hive8
+178 124  76	hive9
+ 12  20  36	vault0
+ 24  40  60	vault1
+ 38  62  84	vault2
+ 58  88 108	vault3
+ 90 124 140	vault4
+146 184 190	vault5
+ 40  54  70	vault6
+ 54  72  86	vault7
+ 72  92 102	vault8
+106 126 128	vault9
+ 94  48  20	honey0
+224 150  40	honey1
+250 196  76	honey2
+255 232 150	honey3
+ 20  40  84	sap0
+ 52 120 204	sap1
+110 206 246	sap2
+222 250 255	sap3

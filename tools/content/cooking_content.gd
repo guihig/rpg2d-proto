@@ -99,6 +99,8 @@ const SHOPS: Array[StringName] = [
 	&"tombs_trader",
 	&"belfry_trader",
 	&"gullet_trader",
+	&"hive_trader",
+	&"vault_trader",
 	&"heart_quartermaster",
 ]
 ## Enemy -> [what it leaves, how often].
@@ -117,6 +119,8 @@ const DROPS: Dictionary[StringName, Array] = {
 	&"dune_skitter": [&"skitter_leg", 0.45],
 	&"mudsnout": [&"boar_meat", 0.55],
 	&"honeyguard": [&"honeycomb", 0.4],
+	&"nectar_sot": [&"honeycomb", 0.4],
+	&"grubling": [&"honeycomb", 0.15],
 }
 const HP: StringName = &"max_hp"
 const MP: StringName = &"max_mp"
