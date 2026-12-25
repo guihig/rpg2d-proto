@@ -13,6 +13,7 @@ const LIST_WIDTH: float = 102.0
 const ROW_H: float = 12.0
 ## How close to a waystone you must stand to travel from it.
 const TRAVEL_RADIUS: float = 40.0
+const TENT_COLOR: Color = Color("ffb347")
 const STONE_COLOR: Color = Color(0.45, 1.0, 0.9)
 ## Raids listed under the clock: [lockout id, name].
 const RAIDS: Array[Array] = [[&"warden_heart", "Warden's Heart"]]
@@ -160,6 +161,9 @@ func _draw_view() -> void:
 			_view.draw_rect(
 				Rect2(_to_map(place.global_position) - Vector2.ONE, Vector2(2, 2)), PixelText.CREAM
 			)
+	var camp: HomeCamp = character().camp
+	if camp.is_up() and camp.land == land:
+		_draw_tent(_to_map(camp.at))
 	var stones: Array[Waystone] = discovered()
 	for i: int in stones.size():
 		var at: Vector2 = _to_map(stones[i].global_position)
@@ -172,6 +176,14 @@ func _draw_view() -> void:
 		var at: Vector2 = _to_map(player.global_position)
 		_view.draw_rect(Rect2(at - Vector2(1, 1), Vector2(3, 3)), Color("ff5a4a"))
 	_draw_list(stones)
+
+
+## The hero's own camp: a little tent.
+func _draw_tent(at: Vector2) -> void:
+	for row: int in 5:
+		_view.draw_rect(Rect2(at.x - row - 1, at.y - 4 + row, row * 2 + 3, 1), Color.BLACK)
+	for row: int in range(1, 4):
+		_view.draw_rect(Rect2(at.x - row + 1, at.y - 4 + row, row * 2 - 1, 1), TENT_COLOR)
 
 
 func _draw_zones() -> void:

@@ -268,6 +268,14 @@ const KNIVES: Array[Array] = [
 const BENCH: Array[Array] = [
 	[&"linen_pouch", 1, 5, 35, {&"burrhorn_fleece": 3}],
 	[&"travelers_satchel", 2, 20, 60, {&"burrhorn_fleece": 5, &"moorcotton": 3}],
+	[&"tent_kit", 2, 15, 60, {&"burrhorn_fleece": 3, &"moorcotton": 3, &"firewood": 2}],
+	[
+		&"camp_kit",
+		5,
+		80,
+		160,
+		{&"tent_kit": 1, &"burrhorn_fleece": 10, &"moorcotton": 5, &"coal": 3}
+	],
 	[&"hide_quiver", 3, 40, 90, {&"burrhorn_fleece": 6, &"moorcotton": 3}],
 	[&"saltwool_hood", 3, 25, 70, {&"burrhorn_fleece": 4, &"moorcotton": 1}],
 	[&"saltwool_shawl", 3, 25, 70, {&"burrhorn_fleece": 4, &"moorcotton": 1}],

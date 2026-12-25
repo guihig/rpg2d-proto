@@ -430,6 +430,16 @@ weak spots, and ideas not yet done. Update it when you finish a feature (alongsi
       crossing to the Hearthlands. Its bosses pay a bit less and there is no daily lockout.
     - A dungeon can have a liquid of its own (`LIQUID`: water, lava, bile); the ones in `POOL_LIGHTS`
       glow. `dungeon_content.gd` rows take a gear tier now, so a dungeon of any land can use them.
+51. **Camps** (2026-12-25), user: "merge it and start on camps". Last of the five planned updates.
+    - The first ground rules allowed a tent on 1 in 1000 spots of Whisperwood. Smaller ground, shorter
+      distances, crowns that may lean over the edge and bushes that get cleared away (they are back when
+      the camp is gone) brought that to 3–6 tiles from most places for a tent, 4–11 for a full camp.
+    - Firewood lies beside stumps, logs and a third of the dead trees that are there already, found when
+      a land loads (0.2 s), so no map changed. A pile must have 400 open tiles around it: the walking
+      tests found two in closed-off gaps.
+    - The rest limit holds at every fire, not only your own: resting twice in a row used to regrow all
+      veins and renew the raid at once.
+    - Quests: Ansel (tent), Bogwarden Hale (full camp), Shepherd Ylva (tent, in the Skerrows).
 
 ## Design decisions and why
 - **Crafting** (`tools/content/craft_content.gd`):
@@ -471,6 +481,14 @@ weak spots, and ideas not yet done. Update it when you finish a feature (alongsi
     +10 life, +4 attack and magic and 3% crit for the best one (Cooking 15).
   - Beasts leave food 30–60% of the time, apart from the loot table and the hide. A dish sells for a fifth more than
     what is in it, so cooking bought things for gold loses money.
+- **Camps** (`tools/content/camp_content.gd`):
+  - Tent: 3 hides, 4 silk, 2 firewood, Leatherworking 2. Full camp: the tent, 6 lurker skins, 8 silk, 3 coal,
+    Leatherworking 5. The Skerrows make both from fleece and moorcotton. Lighting the fire and each rest take
+    one firewood; a pile gives 1–2 and is back after two minutes, so wood is a small chore, not the limit.
+  - The limit is time: six in-game hours awake (5 minutes) between rests. Awake time is what veins, herbs and
+    raid days are measured in.
+  - Well rested is +10% XP from kills for ten minutes; the rack makes a meal last 15 minutes instead of 10.
+  - No fast travel to a camp (waystones keep their job) and none in dungeons.
 - **Talent wheel:**
   - Points come from levels and from the skills you fight with, so using your weapon also
     grows the wheel. Smithing, Gathering and Alchemy give none.
@@ -504,7 +522,7 @@ weak spots, and ideas not yet done. Update it when you finish a feature (alongsi
     XP), extra night camps, and a herb you can only get then. Nothing is locked behind
     night except moonpetals (one potion tier that has a day-time neighbor anyway).
   - `set_hour()` moves inside the current day (06:00 to 06:00), so bots and tests can
-    jump to night without touching raid lockouts. There's no sleeping or waiting yet.
+    jump to night without touching raid lockouts. Resting came later (history 27, 51).
   - Night camps are listed after all day camps so `Camp1..N` names in tests stay put.
 - **Living world:**
   - Level tag colors follow the XP rules, not raw danger: yellow means full XP, green
@@ -513,8 +531,8 @@ weak spots, and ideas not yet done. Update it when you finish a feature (alongsi
     members at half speed) so you can see them coming. They stop while fighting; after a
     leash the members walk back to their spots.
   - Resting crosses 06:00 when you rest at night, which starts a new day and resets raid
-    lockouts. Accepted: you can rest to dawn only from 20:00, so a lockout lasts at
-    least ~12 minutes of play instead of 20. Revisit if raids get farmed that way.
+    lockouts. Accepted: with six hours awake between rests a day takes at least about
+    10 minutes of play instead of 20. Revisit if raids get farmed that way.
 
 ## Balance measured with the bots
 The bots aren't players: they don't dodge bullets well, and they don't aim the mouse. Use
@@ -697,8 +715,9 @@ on is what the bots' heroes hit for in tier 2 gear.
 - The bag's Skills list has twelve lines now and is full: a thirteenth skill needs a second column.
 - Whisperwood and Ashen Ridge give few hides an hour (see the skinning numbers); more duskfang and ashscale
   camps in `world_layout.gd` would fix it. Leather costs are guesses.
-- Resting twice at a campfire regrows every vein and starts a new raid day at once. To fix with the
-  camps update.
+- Camps: the bots don't camp, so costs, the rest limit and the 10% XP are guesses no person has tried, and
+  the three new sounds were not heard by ear. In the thickest woods a full camp takes some looking.
+  Branches are picked again after a reload, like the other nodes.
 - Smithing costs and vein XP are guesses too; no bot crafts its way up yet.
 - Amberlands: no raid yet, so legendary armor and ranged weapons of tier 1 stay good for a while.
 - The two Amberlands dungeons are hard for the ranger and the mage (King of Hours, Cupbearer). Knobs:

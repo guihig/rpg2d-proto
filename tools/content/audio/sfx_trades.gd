@@ -164,3 +164,26 @@ func _crafting() -> void:
 		bites.append(_dust(2400 - 300 * i, 600, 0.09, 1.0, {"at": i * 0.17, "trem": [70.0, 0.6]}))
 	bites.append(_tone("tri", 262, 330, 0.24, 0.45, {"at": 0.52, "a": 0.05}))
 	_add("eat", -9.0, bites, ui)
+	_camping()
+
+
+## Dry branches; canvas shaken out, pegs knocked in; canvas folded and strapped.
+func _camping() -> void:
+	var snaps: Array[Dictionary] = []
+	for i: int in 3:
+		snaps.append(_dust(3800 - 500 * i, 900, 0.04, 1.0, {"at": 0.02 + i * 0.07, "p": 5}))
+		snaps.append(_tone("tri", 520 - 90 * i, 210, 0.05, 0.6, {"at": 0.02 + i * 0.07}))
+	_add("gather_wood", -9.0, snaps, {"takes": 2})
+	var pitch: Array[Dictionary] = [
+		_air(500, 1900, 0.34, 1.0, {"a": 0.1, "trem": [13.0, 0.6]}),
+		_dust(1500, 300, 0.22, 0.7, {"at": 0.2})
+	]
+	for i: int in 3:
+		pitch.append(_tone("tri", 760 + 60 * i, 420, 0.06, 1.0, {"at": 0.5 + i * 0.17, "p": 5}))
+		pitch.append(_dust(1200, 260, 0.07, 0.8, {"at": 0.5 + i * 0.17}))
+	_add("camp_pitch", -8.0, pitch)
+	var fold: Array[Dictionary] = []
+	for i: int in 3:
+		fold.append(_air(2000 - 350 * i, 600, 0.2, 1.0, {"at": i * 0.2, "trem": [16.0, 0.5]}))
+	fold.append(_dust(700, 180, 0.14, 1.0, {"at": 0.62}))
+	_add("camp_pack", -9.0, fold)

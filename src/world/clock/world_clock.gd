@@ -18,7 +18,12 @@ const NIGHT_FROM: float = 21.0
 const DAWN_FROM: float = 4.0
 const NIGHT_BELOW: float = 0.35
 
+## In-game hours awake before you can rest again.
+const AWAKE_HOURS: float = 6.0
+
 var time: float = 0.0
+## When the last rest ended (below 0 = never rested).
+var last_rest: float = -1.0
 var lockouts: Dictionary[StringName, int] = {}
 
 
@@ -67,6 +72,18 @@ func skip_to(at: float) -> void:
 	time += fposmod(at - hour(), 24.0) / 24.0 * DAY_LENGTH
 
 
+## Marks the end of a rest.
+func slept() -> void:
+	last_rest = time
+
+
+## In-game hours until you are tired enough to rest again (0 = you are).
+func hours_awake_left() -> float:
+	if last_rest < 0.0 or last_rest > time:
+		return 0.0
+	return maxf(0.0, AWAKE_HOURS - (time - last_rest) / DAY_LENGTH * 24.0)
+
+
 ## Moves the clock to `at` o'clock within the current day (the day still
 ## starts at START_HOUR, so raid lockouts don't change). For bots and tests.
 func set_hour(at: float) -> void:
@@ -97,11 +114,12 @@ func to_dict() -> Dictionary:
 	var locks: Dictionary = {}
 	for id: StringName in lockouts:
 		locks[String(id)] = lockouts[id]
-	return {"time": time, "lockouts": locks}
+	return {"time": time, "lockouts": locks, "last_rest": last_rest}
 
 
 func load_dict(d: Dictionary) -> void:
 	time = float(d.get("time", 0.0))
+	last_rest = float(d.get("last_rest", -1.0))
 	lockouts.clear()
 	var locks: Dictionary = d.get("lockouts", {})
 	for id: String in locks:

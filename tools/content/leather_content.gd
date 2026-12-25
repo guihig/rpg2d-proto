@@ -88,6 +88,8 @@ const HAVEN: Array[Array] = [
 	[&"linen_pouch", 1, 5, 35, {&"boar_hide": 2, &"spider_silk": 3}],
 	[&"adept_robe", 2, 20, 60, {&"spider_silk": 8, &"shade_essence": 1}],
 	[&"travelers_satchel", 2, 20, 60, {&"gnawer_pelt": 3, &"spider_silk": 8}],
+	[&"tent_kit", 2, 15, 60, {&"boar_hide": 3, &"spider_silk": 4, &"firewood": 2}],
+	[&"camp_kit", 5, 80, 160, {&"tent_kit": 1, &"lurker_skin": 6, &"spider_silk": 8, &"coal": 3}],
 	[&"hide_quiver", 3, 40, 90, {&"gnawer_pelt": 2, &"duskfang_pelt": 3, &"spider_silk": 3}],
 	[&"delvers_pack", 4, 60, 120, {&"duskfang_pelt": 5, &"spider_silk": 12, &"shade_essence": 2}],
 	[&"shadestitched_leathers", 4, 60, 120, {&"duskfang_pelt": 4, &"shade_essence": 6}],
@@ -134,6 +136,10 @@ const PORT: Array[Array] = [
 	[&"skittershell_cloak", 12, 420, 540, {SUNFAST: 1, &"skitter_shell": 5, &"red_gold_bar": 1}],
 	[&"skittershell_leggings", 13, 480, 580, {SUNFAST: 1, &"skitter_shell": 5, &"red_gold_bar": 1}],
 	[&"skittershell_boots", 12, 450, 560, {SUNFAST: 1, &"skitter_shell": 3, &"red_gold_bar": 1}],
+]
+## What Port Amber's bench makes too.
+const SHARED: Array[StringName] = [
+	&"linen_pouch", &"travelers_satchel", &"delvers_pack", &"hide_quiver", &"tent_kit", &"camp_kit"
 ]
 const COLLECT: int = QuestObjective.Kind.COLLECT
 const CRAFT: int = QuestObjective.Kind.CRAFT
@@ -275,7 +281,7 @@ func build_workbenches(items: Dictionary[StringName, ItemData]) -> void:
 	var port: RecipeBook = _book(&"amber_workbench", "Zarifa's Workbench")
 	port.greeting = "Wash your hands. Sand ruins everything it loves."
 	for def: Array in HAVEN:
-		if def[0] in [&"linen_pouch", &"travelers_satchel", &"delvers_pack", &"hide_quiver"]:
+		if def[0] in SHARED:
 			port.recipes.append(load("res://data/crafting/recipes/%s.tres" % def[0]))
 	for def: Array in PORT:
 		port.recipes.append(_recipe(items, def, "amber_"))

@@ -4,6 +4,9 @@ extends MenuScreen
 ## Enter/click: move the stack to the other side · O/Y or Sort buttons: sort
 ## both sides · G or the button: bag or materials pouch · Esc: close.
 
+## Another box than the stash in town (the camp's chest), and its name.
+var shelf: Inventory
+var shelf_name: String = "Stash"
 var _bag: ItemGrid
 var _stash: ItemGrid
 var _details: RichTextLabel
@@ -31,8 +34,8 @@ func _build(parent: Control) -> void:
 
 
 func _on_open() -> void:
-	set_heading(0, "Stash")
-	_stash.bind(character().stash, 8)
+	set_heading(0, shelf_name)
+	_stash.bind(_stored(), 8)
 	_show_pouch(false)
 	_bag.focus_slot.call_deferred(0)
 	hint("Enter: move   O: sort   G: materials")
@@ -47,23 +50,28 @@ func _show_pouch(pouch: bool) -> void:
 	_bag.bind(_carried(), 8)
 
 
+## What the left page shows.
+func _stored() -> Inventory:
+	return shelf if shelf != null else character().stash
+
+
 ## What the right page shows.
 func _carried() -> Inventory:
 	return character().inventory.pouch if _in_pouch else character().inventory
 
 
 func _sort(stash: bool) -> void:
-	var target: Inventory = character().stash if stash else character().inventory
+	var target: Inventory = _stored() if stash else character().inventory
 	target.sort(character().class_data)
 	Audio.play(&"sort")
-	say("%s sorted." % ("Stash" if stash else "Bag"), Paper.DIM)
+	say("%s sorted." % (shelf_name if stash else "Bag"), Paper.DIM)
 
 
 func _unhandled_input(event: InputEvent) -> void:
 	if visible and event.is_action_pressed(&"sort_items"):
 		_sort(true)
 		_sort(false)
-		say("Stash and bag sorted.", Paper.DIM)
+		say("%s and bag sorted." % shelf_name, Paper.DIM)
 		get_viewport().set_input_as_handled()
 		return
 	if visible and event.is_action_pressed(&"pouch"):
@@ -75,8 +83,8 @@ func _unhandled_input(event: InputEvent) -> void:
 
 ## Moves the whole stack from one side to the other.
 func _move(index: int, from_stash: bool) -> void:
-	var source: Inventory = character().stash if from_stash else _carried()
-	var target: Inventory = character().inventory if from_stash else character().stash
+	var source: Inventory = _stored() if from_stash else _carried()
+	var target: Inventory = character().inventory if from_stash else _stored()
 	var stack: ItemStack = source.slots[index]
 	if stack == null:
 		return
@@ -93,6 +101,6 @@ func _move(index: int, from_stash: bool) -> void:
 
 
 func _show(index: int, from_stash: bool) -> void:
-	var source: Inventory = character().stash if from_stash else _carried()
+	var source: Inventory = _stored() if from_stash else _carried()
 	_details.text = ItemTooltip.bbcode(source.slots[index], character(), false)
 	_set.text = ItemTooltip.set_bbcode(source.slots[index], character())

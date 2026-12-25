@@ -110,6 +110,10 @@ JSON `{version, saved_at, hardcore, character: {class_id, level, xp, skills, equ
   (pure, saved in `Character.meal`) holds the one being digested; `PlayerMeals` on the Player checks for calm, heals
   and puts its modifiers on the stats under `Meal.SOURCE`. `CookPot` (made by `RestSpot`) opens a `CraftScreen` on
   `campfire.tres`. `LootDropComponent` drops `EnemyData.food` apart from the loot table.
+- **Camping** (`src/items/camping/`, `src/world/camping/`): `HomeCamp` (pure, saved in `Character.camp`) holds which
+  `CampKitData` stands where, its chest and the well-rested time; `pitch()` and `pack_up()` move the items.
+  `CampGround.problem(ground, at)` says why a spot won't do. `SitePlacer` shows any outline and asks a `judge`
+  callable, `CampSite` builds the camp, `Deadwood` (a `GatherNode`) finds its own spots on a land's Props layer.
 - **Gathering** (`src/items/gathering/GatherData`, `src/world/overworld/GatherNode`): the
   data says what a node gives (1–2 of an item), the skill and level it needs, its XP and
   regrow time and its sprite regions; `check()` / `gather(character, rng)` are pure. A

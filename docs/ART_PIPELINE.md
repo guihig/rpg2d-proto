@@ -213,6 +213,7 @@ Slots kept the roles of the old placeholder atlas, so maps and scenes didn't mov
 | rows 167–168 | the weapons of the Belfry and of the Gullet |
 | rows 169–170 | icons of their armor (`GearLooksDeeps`, `heroes/gear_deeps.txt`) |
 | row 171 | the Gullet's bile (ramp `bile0–3`) |
+| rows 172–176 | camps (`assets/_source/art/camping.txt`): kit icons, branches, chest, drying rack, both tents, the bare fire |
 
 **HUD** (`assets/ui/hud.png`, 256×128): carved wood and brass, painted by
 `tools/content/art_hud.gd` as part of build_art; `HudSheet` (`src/ui/hud/hud_sheet.gd`) holds

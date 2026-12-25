@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_qomol"]
+[ext_resource type="Resource" path="res://data/items/tent_kit.tres" id="2_s7ior"]
+[ext_resource type="Resource" path="res://data/items/lurker_skin.tres" id="3_m2kw5"]
+[ext_resource type="Resource" path="res://data/items/spider_silk.tres" id="4_7r8gj"]
+[ext_resource type="Resource" path="res://data/items/coal.tres" id="5_2ykxa"]
+[ext_resource type="Resource" path="res://data/items/camp_kit.tres" id="6_gsyb3"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="7_a6dld"]
+
+[sub_resource type="Resource" id="Resource_li2sj"]
+script = ExtResource("1_qomol")
+item = ExtResource("2_s7ior")
+
+[sub_resource type="Resource" id="Resource_wfprp"]
+script = ExtResource("1_qomol")
+item = ExtResource("3_m2kw5")
+count = 6
+
+[sub_resource type="Resource" id="Resource_alss6"]
+script = ExtResource("1_qomol")
+item = ExtResource("4_7r8gj")
+count = 8
+
+[sub_resource type="Resource" id="Resource_tvupv"]
+script = ExtResource("1_qomol")
+item = ExtResource("5_2ykxa")
+count = 3
+
+[resource]
+script = ExtResource("7_a6dld")
+id = &"camp_kit"
+output = ExtResource("6_gsyb3")
+ingredients = Array[ExtResource("1_qomol")]([SubResource("Resource_li2sj"), SubResource("Resource_wfprp"), SubResource("Resource_alss6"), SubResource("Resource_tvupv")])
+gold_cost = 80
+skill = &"leatherworking"
+skill_level = 5
+xp = 160

@@ -18,9 +18,10 @@ func is_active() -> bool:
 	return item != null and left > 0.0
 
 
-func eat(meal: MealData) -> void:
+## `stretch`: how much longer than usual it lasts.
+func eat(meal: MealData, stretch: float = 1.0) -> void:
 	item = meal
-	left = meal.duration
+	left = meal.duration * stretch
 	changed.emit()
 
 
@@ -54,6 +55,6 @@ func to_dict() -> Dictionary:
 
 func load_dict(d: Dictionary) -> void:
 	item = ItemDB.get_item(StringName(str(d.get("id", "")))) as MealData
-	left = clampf(float(d.get("left", 0.0)), 0.0, item.duration) if item != null else 0.0
+	left = clampf(float(d.get("left", 0.0)), 0.0, item.duration * 2.0) if item != null else 0.0
 	if left <= 0.0:
 		item = null

@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_eeq8x"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_l2bqd"]
+[ext_resource type="Resource" path="res://data/items/firewood.tres" id="3_hgyei"]
+[ext_resource type="Resource" path="res://data/items/egg.tres" id="4_t5vni"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="5_hhv87"]
+
+[sub_resource type="Resource" id="Resource_c4m2e"]
+script = ExtResource("1_eeq8x")
+kind = 2
+target = &"own_tent_kit"
+label = "Tent put up outdoors"
+
+[resource]
+script = ExtResource("5_hhv87")
+id = &"ylva_camp"
+title = "Out With the Flock"
+giver = "Shepherd Ylva"
+objectives = Array[ExtResource("1_eeq8x")]([SubResource("Resource_c4m2e")])
+requires = Array[StringName]([&"ylva_cook_hotpot"])
+offer_lines = PackedStringArray("The sheep sleep outside. The shepherd sleeps outside. And you? In a bed?", "Inga sews tents. Fleece, moor cotton, a bit of wood. Put one up under the sky.")
+reminder_lines = PackedStringArray("A tent, out on open ground. Inga\'s bench, Leatherworking 2.")
+complete_lines = PackedStringArray("And? Did you hear them breathing? No? You will.")
+reward_gold = 45
+reward_xp = 90
+reward_items = Array[ExtResource("2_l2bqd")]([ExtResource("3_hgyei"), ExtResource("3_hgyei"), ExtResource("3_hgyei"), ExtResource("3_hgyei"), ExtResource("4_t5vni"), ExtResource("4_t5vni"), ExtResource("4_t5vni")])

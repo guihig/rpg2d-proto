@@ -105,11 +105,13 @@ Warrior and Rogue skills cost no mana (their pools are tiny); cooldowns gate the
   bags, patches, the quiver), Herbalism (each zone's herb needs a level) and Alchemy
   (potions at Wren's cauldron). Fishing (ripples, a float to watch,
   big fish that fight back) and Cooking (a pot at every campfire; one meal at a time, a bonus for ten
-  minutes). Next: camps.
+  minutes). Next: a plot of land with a house and garden beds.
+- Your own camp: a campfire, a tent or a full camp almost anywhere outdoors, one at a time. It is a safe
+  place to rest, cook and wake up after dying; the better kits add bonus experience, a chest and longer meals.
 - Day and night (20-minute days on the world clock): night outdoors is darker (a lantern
   lights the way), camps fight a level higher for more XP, wisps and shades come out, and
   moonpetals open. Risk for reward; nothing forces you out at night. Campfires (Haven and
-  the outposts) let you rest until dawn or nightfall.
+  the outposts, or your own) let you rest until dawn or nightfall, after six hours awake.
 - Nameplates over every enemy: name, level (colored by how it compares to yours), life and
   casts. The life bar is violet for casters, amber for ranged, red for melee, with a small sign
   per role. The cast bar is gold when your interrupt is ready (it shows F on the one it would

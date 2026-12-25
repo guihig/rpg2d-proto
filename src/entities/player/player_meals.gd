@@ -7,6 +7,8 @@ extends Node
 const CALM: float = 5.0
 const EAT_TIME: float = 8.0
 const HEALS: int = 8
+## A meal eaten by the drying rack of a full camp lasts this much longer.
+const RACK_STRETCH: float = 1.5
 const FOOD_COLOR: Color = Color("ffcd75")
 
 var player: Player
@@ -42,11 +44,15 @@ func is_eating() -> bool:
 	return _heals_left > 0
 
 
+func is_calm() -> bool:
+	return _since_fight >= CALM
+
+
 ## Why the hero can't eat now ("" = they can).
 func problem() -> String:
 	if player.health.is_dead():
 		return "Too late for that"
-	return "Not during a fight" if _since_fight < CALM else ""
+	return "Not during a fight" if not is_calm() else ""
 
 
 ## Eats the meal in inventory slot `index`. True if it is gone from there.
@@ -61,7 +67,11 @@ func eat(index: int) -> bool:
 		_say(why)
 		return false
 	player.character.inventory.take(index, 1)
-	player.character.meal.eat(dish)
+	var rack: bool = (
+		player.character.camp.is_full()
+		and CampSite.around(get_tree(), player.global_position) != null
+	)
+	player.character.meal.eat(dish, RACK_STRETCH if rack else 1.0)
 	_heals_left = HEALS
 	_heal_each = maxf(1.0, dish.heal_share * player.health.max_health / HEALS)
 	_next_heal = 0.0

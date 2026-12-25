@@ -28,7 +28,8 @@ const HARVESTS: Dictionary[StringName, StringName] = {
 	&"gathering": &"gather_herb",
 	&"mining": &"gather_ore",
 	&"skinning": &"gather_hide",
-	&"fishing": &"fish_land"
+	&"fishing": &"fish_land",
+	&"": &"gather_wood"
 }
 
 @export var data: GatherData
@@ -84,7 +85,8 @@ func harvest(character: Character) -> int:
 		return 0
 	var count: int = data.gather(character, GameState.rng, is_night())
 	_say("+%d %s" % [count, data.item.display_name], GOOD_COLOR)
-	EventBus.skill_xp_gained.emit(data.skill, data.xp)
+	if data.xp > 0:
+		EventBus.skill_xp_gained.emit(data.skill, data.xp)
 	EventBus.item_picked_up.emit(data.item)
 	var gem: ItemData = data.find_gem(character, GameState.rng)
 	if gem != null:
