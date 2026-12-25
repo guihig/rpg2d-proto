@@ -175,7 +175,8 @@ Plan: "Lands" in `docs/OPEN_WORLD.md`.
   the enemy's level
 - [x] The Skerrows (1–12), a second place to start: Driftholm, four islands, ten enemies, 16 quests,
   four herbs, two potions, 46 pieces of gear, music, and the choice of a home
-- [ ] The Skerrows' dungeons: the Drowned Belfry and the Gullet
+- [x] The Skerrows' dungeons: the Drowned Belfry (8–9) and the Gullet (11–12): two villages, seven
+  bosses, eight enemies, six quests, 46 pieces of gear, five sets
 - [ ] The Greenmaw (4–16)
 - [ ] The Russet Marches and the Rimelands (to 25)
 - [ ] The Undertide and the Duskmere (to 33)
