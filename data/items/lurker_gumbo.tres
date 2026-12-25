@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="MealData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="1_btp1c"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="2_pu3ue"]
+[ext_resource type="Script" path="res://src/items/cooking/meal_data.gd" id="3_4m1yd"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i1edq"]
+atlas = ExtResource("1_btp1c")
+region = Rect2(176, 2368, 16, 16)
+
+[sub_resource type="Resource" id="Resource_2wn5u"]
+script = ExtResource("2_pu3ue")
+stat = &"max_hp"
+flat = 8.0
+
+[resource]
+script = ExtResource("3_4m1yd")
+modifiers = Array[ExtResource("2_pu3ue")]([SubResource("Resource_2wn5u")])
+id = &"lurker_gumbo"
+display_name = "Lurker Gumbo"
+icon = SubResource("AtlasTexture_i1edq")
+rarity = 1
+stack_size = 10
+value = 22
+description = "It tried to eat you first."

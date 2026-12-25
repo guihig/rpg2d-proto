@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="1_uohh3"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_ob3tx"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dpoi1"]
+atlas = ExtResource("1_uohh3")
+region = Rect2(128, 2336, 16, 16)
+
+[resource]
+script = ExtResource("2_ob3tx")
+id = &"ember_ray"
+display_name = "Ember Ray"
+icon = SubResource("AtlasTexture_dpoi1")
+rarity = 3
+stack_size = 99
+value = 60
+description = "It flies through the lava like a kite."

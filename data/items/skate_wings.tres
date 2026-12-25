@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="MealData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="1_swl8i"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="2_jju1s"]
+[ext_resource type="Script" path="res://src/items/cooking/meal_data.gd" id="3_da1a0"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_41ucp"]
+atlas = ExtResource("1_swl8i")
+region = Rect2(64, 2384, 16, 16)
+
+[sub_resource type="Resource" id="Resource_vlcws"]
+script = ExtResource("2_jju1s")
+stat = &"move_speed"
+percent = 0.05
+
+[sub_resource type="Resource" id="Resource_hbf8s"]
+script = ExtResource("2_jju1s")
+stat = &"attack"
+flat = 2.5
+
+[resource]
+script = ExtResource("3_da1a0")
+modifiers = Array[ExtResource("2_jju1s")]([SubResource("Resource_vlcws"), SubResource("Resource_hbf8s")])
+id = &"skate_wings"
+display_name = "Thunder Skate Wings"
+icon = SubResource("AtlasTexture_41ucp")
+rarity = 2
+stack_size = 10
+value = 48
+description = "Your hair stands up. So do you."

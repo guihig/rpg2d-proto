@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_00cwf"]
+[ext_resource type="Resource" path="res://data/items/sand_flounder.tres" id="2_bkrl3"]
+[ext_resource type="Resource" path="res://data/items/onion.tres" id="3_o38n8"]
+[ext_resource type="Resource" path="res://data/items/salt.tres" id="4_nl043"]
+[ext_resource type="Resource" path="res://data/items/flounder_onions.tres" id="5_nhjfk"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_ivecv"]
+
+[sub_resource type="Resource" id="Resource_66tmi"]
+script = ExtResource("1_00cwf")
+item = ExtResource("2_bkrl3")
+
+[sub_resource type="Resource" id="Resource_fkiaw"]
+script = ExtResource("1_00cwf")
+item = ExtResource("3_o38n8")
+count = 2
+
+[sub_resource type="Resource" id="Resource_5r6l1"]
+script = ExtResource("1_00cwf")
+item = ExtResource("4_nl043")
+
+[resource]
+script = ExtResource("6_ivecv")
+id = &"cook_flounder_onions"
+output = ExtResource("5_nhjfk")
+ingredients = Array[ExtResource("1_00cwf")]([SubResource("Resource_66tmi"), SubResource("Resource_fkiaw"), SubResource("Resource_5r6l1")])
+skill = &"cooking"
+skill_level = 5
+xp = 42

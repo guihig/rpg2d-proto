@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_kcbev"]
+[ext_resource type="Resource" path="res://data/items/lurker_tail.tres" id="2_1mu3q"]
+[ext_resource type="Resource" path="res://data/items/marsh_crayfish.tres" id="3_060a7"]
+[ext_resource type="Resource" path="res://data/items/onion.tres" id="4_3fhex"]
+[ext_resource type="Resource" path="res://data/items/lurker_gumbo.tres" id="5_eyl4g"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_82cpo"]
+
+[sub_resource type="Resource" id="Resource_aqj1c"]
+script = ExtResource("1_kcbev")
+item = ExtResource("2_1mu3q")
+
+[sub_resource type="Resource" id="Resource_oct0m"]
+script = ExtResource("1_kcbev")
+item = ExtResource("3_060a7")
+
+[sub_resource type="Resource" id="Resource_l6yei"]
+script = ExtResource("1_kcbev")
+item = ExtResource("4_3fhex")
+
+[resource]
+script = ExtResource("6_82cpo")
+id = &"cook_lurker_gumbo"
+output = ExtResource("5_eyl4g")
+ingredients = Array[ExtResource("1_kcbev")]([SubResource("Resource_aqj1c"), SubResource("Resource_oct0m"), SubResource("Resource_l6yei")])
+skill = &"cooking"
+skill_level = 6
+xp = 48

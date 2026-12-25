@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="MealData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="1_wvxot"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="2_fqesp"]
+[ext_resource type="Script" path="res://src/items/cooking/meal_data.gd" id="3_p441c"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r18xx"]
+atlas = ExtResource("1_wvxot")
+region = Rect2(48, 2384, 16, 16)
+
+[sub_resource type="Resource" id="Resource_eduga"]
+script = ExtResource("2_fqesp")
+stat = &"magic"
+flat = 2.5
+
+[sub_resource type="Resource" id="Resource_hsygx"]
+script = ExtResource("2_fqesp")
+stat = &"crit_chance"
+flat = 0.04
+
+[resource]
+script = ExtResource("3_p441c")
+modifiers = Array[ExtResource("2_fqesp")]([SubResource("Resource_eduga"), SubResource("Resource_hsygx")])
+id = &"ray_curry"
+display_name = "Ember Ray Curry"
+icon = SubResource("AtlasTexture_r18xx")
+rarity = 3
+stack_size = 10
+value = 87
+description = "Hot in both ways."

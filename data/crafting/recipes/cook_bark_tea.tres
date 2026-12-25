@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_bhn0a"]
+[ext_resource type="Resource" path="res://data/items/barkling_sap.tres" id="2_0tkc6"]
+[ext_resource type="Resource" path="res://data/items/flour.tres" id="3_edlpk"]
+[ext_resource type="Resource" path="res://data/items/bark_tea.tres" id="4_v3br6"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="5_ygpvp"]
+
+[sub_resource type="Resource" id="Resource_53l1i"]
+script = ExtResource("1_bhn0a")
+item = ExtResource("2_0tkc6")
+
+[sub_resource type="Resource" id="Resource_q55oy"]
+script = ExtResource("1_bhn0a")
+item = ExtResource("3_edlpk")
+
+[resource]
+script = ExtResource("5_ygpvp")
+id = &"cook_bark_tea"
+output = ExtResource("4_v3br6")
+ingredients = Array[ExtResource("1_bhn0a")]([SubResource("Resource_53l1i"), SubResource("Resource_q55oy")])
+skill = &"cooking"
+skill_level = 3
+xp = 30

@@ -1,6 +1,7 @@
 [gd_resource type="Resource" script_class="EnemyData" format=3]
 
 [ext_resource type="Resource" path="res://data/loot_tables/kelpwife.tres" id="1_ltvwl"]
+[ext_resource type="Resource" path="res://data/items/kelp_ribbon.tres" id="1_x384s"]
 [ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_oiyti"]
 [ext_resource type="Script" path="res://src/entities/enemies/enemy_data.gd" id="3_2yg1s"]
 [ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="4_nry0p"]
@@ -30,6 +31,8 @@ loot_table = ExtResource("1_ltvwl")
 gold_min = 3
 gold_max = 7
 gold_chance = 0.45
+food = ExtResource("1_x384s")
+food_chance = 0.5
 aggro_range = 140.0
 leash_range = 235.0
 attack_range = 130.0

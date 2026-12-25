@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_jsaxx"]
+[ext_resource type="Resource" path="res://data/items/reed_gar.tres" id="2_xiwjx"]
+[ext_resource type="Resource" path="res://data/items/bogbloom.tres" id="3_2gs0p"]
+[ext_resource type="Resource" path="res://data/items/salt.tres" id="4_vucqm"]
+[ext_resource type="Resource" path="res://data/items/gar_steaks.tres" id="5_f8kd6"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_glnk0"]
+
+[sub_resource type="Resource" id="Resource_ndpgy"]
+script = ExtResource("1_jsaxx")
+item = ExtResource("2_xiwjx")
+
+[sub_resource type="Resource" id="Resource_xu8lt"]
+script = ExtResource("1_jsaxx")
+item = ExtResource("3_2gs0p")
+
+[sub_resource type="Resource" id="Resource_ks6x3"]
+script = ExtResource("1_jsaxx")
+item = ExtResource("4_vucqm")
+
+[resource]
+script = ExtResource("6_glnk0")
+id = &"cook_gar_steaks"
+output = ExtResource("5_f8kd6")
+ingredients = Array[ExtResource("1_jsaxx")]([SubResource("Resource_ndpgy"), SubResource("Resource_xu8lt"), SubResource("Resource_ks6x3")])
+skill = &"cooking"
+skill_level = 9
+xp = 66

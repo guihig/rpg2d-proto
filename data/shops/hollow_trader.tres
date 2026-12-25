@@ -9,10 +9,15 @@
 [ext_resource type="Resource" path="res://data/items/iron_ore.tres" id="7_rl6yn"]
 [ext_resource type="Resource" path="res://data/items/spider_silk.tres" id="8_pp572"]
 [ext_resource type="Resource" path="res://data/items/travelers_satchel.tres" id="9_dy5hc"]
+[ext_resource type="Resource" path="res://data/items/salt.tres" id="10_gi4ek"]
+[ext_resource type="Resource" path="res://data/items/flour.tres" id="11_rl6yn"]
+[ext_resource type="Resource" path="res://data/items/egg.tres" id="12_pp572"]
+[ext_resource type="Resource" path="res://data/items/onion.tres" id="13_dy5hc"]
+[ext_resource type="Resource" path="res://data/items/spices.tres" id="14_6xvl6"]
 
 [resource]
 script = ExtResource("1_jvgd1")
 id = &"hollow_trader"
 display_name = "Moss's Barrow"
 greeting = "Potions, mostly. Nobody down here buys hats."
-stock = Array[ExtResource("2_vwo8u")]([ExtResource("3_wf7wl"), ExtResource("4_o8urh"), ExtResource("5_t4oup"), ExtResource("6_gi4ek"), ExtResource("7_rl6yn"), ExtResource("8_pp572"), ExtResource("9_dy5hc")])
+stock = Array[ExtResource("2_vwo8u")]([ExtResource("3_wf7wl"), ExtResource("4_o8urh"), ExtResource("5_t4oup"), ExtResource("6_gi4ek"), ExtResource("7_rl6yn"), ExtResource("8_pp572"), ExtResource("9_dy5hc"), ExtResource("10_gi4ek"), ExtResource("11_rl6yn"), ExtResource("12_pp572"), ExtResource("13_dy5hc"), ExtResource("14_6xvl6")])

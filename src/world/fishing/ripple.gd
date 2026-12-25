@@ -43,9 +43,9 @@ func _ready() -> void:
 
 
 ## Lands a catch for `character`. Null if nothing came of it.
-func land(character: Character, big: bool) -> FishingData.Haul:
+func land(character: Character, on: FishingData.Bite) -> FishingData.Haul:
 	var water: FishingData = data
-	var haul: FishingData.Haul = water.land(character, GameState.rng, big, _night())
+	var haul: FishingData.Haul = water.land(character, GameState.rng, on, is_night())
 	if haul == null:
 		return null
 	var text: String = "+%d gold" % haul.gold
@@ -55,7 +55,7 @@ func land(character: Character, big: bool) -> FishingData.Haul:
 			text = "%s!" % haul.item.display_name
 		EventBus.item_picked_up.emit(haul.item)
 	_say(text, FIND_COLOR if haul.find else GOOD_COLOR)
-	EventBus.skill_xp_gained.emit(data.skill, water.catch_xp(big))
+	EventBus.skill_xp_gained.emit(data.skill, haul.xp)
 	Audio.play(&"drop_rare" if haul.find else HARVESTS[data.skill])
 	catches_left -= 1
 	harvested.emit()
@@ -92,7 +92,7 @@ func _process(delta: float) -> void:
 		if regrow_left <= 0.0:
 			spent.emit()
 		return
-	if data.night_only and data.is_open(_night()) != _open:
+	if data.night_only and data.is_open(is_night()) != _open:
 		_open = not _open
 		_show_state()
 	_time += delta
@@ -110,7 +110,7 @@ func _on_interacted(user: Node2D) -> void:
 
 
 func _allows(character: Character) -> bool:
-	match data.check(character, _night()):
+	match data.check(character, is_night()):
 		GatherData.Result.CLOSED:
 			_say("They only bite at night", BAD_COLOR)
 		GatherData.Result.WEAK_TOOL:

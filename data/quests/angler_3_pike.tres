@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_fsujh"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_7jm1m"]
+[ext_resource type="Resource" path="res://data/items/flour.tres" id="3_q4r1e"]
+[ext_resource type="Resource" path="res://data/items/egg.tres" id="4_jwoxf"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="5_5q4fg"]
+
+[sub_resource type="Resource" id="Resource_0tpdh"]
+script = ExtResource("1_fsujh")
+kind = 1
+target = &"old_pike"
+label = "Old pike"
+
+[resource]
+script = ExtResource("5_5q4fg")
+id = &"angler_3_pike"
+title = "The Old One"
+giver = "Old Tarn"
+objectives = Array[ExtResource("1_fsujh")]([SubResource("Resource_0tpdh")])
+requires = Array[StringName]([&"angler_2_eel"])
+offer_lines = PackedStringArray("There\'s a pike in these ponds older than the wall. It has three of my hooks.", "It\'s no fool: it won\'t bite for a beginner. Fishing 5, and patience.")
+reminder_lines = PackedStringArray("The old pike. Any pond in the Hearthlands, when your Fishing is 5. It fights.")
+complete_lines = PackedStringArray("That\'s him. That\'s him! Look, my hook. Put him in dumplings before I change my mind.")
+reward_gold = 80
+reward_xp = 160
+reward_items = Array[ExtResource("2_7jm1m")]([ExtResource("3_q4r1e"), ExtResource("4_jwoxf")])
+reward_gear_rarity = 2

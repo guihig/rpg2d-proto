@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_ox5nx"]
+[ext_resource type="Resource" path="res://data/items/meadow_dace.tres" id="2_2or10"]
+[ext_resource type="Resource" path="res://data/items/salt.tres" id="3_bnfnm"]
+[ext_resource type="Resource" path="res://data/items/grilled_dace.tres" id="4_pm7i2"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="5_40tbe"]
+
+[sub_resource type="Resource" id="Resource_3jwua"]
+script = ExtResource("1_ox5nx")
+item = ExtResource("2_2or10")
+
+[sub_resource type="Resource" id="Resource_37c5f"]
+script = ExtResource("1_ox5nx")
+item = ExtResource("3_bnfnm")
+
+[resource]
+script = ExtResource("5_40tbe")
+id = &"cook_grilled_dace"
+output = ExtResource("4_pm7i2")
+ingredients = Array[ExtResource("1_ox5nx")]([SubResource("Resource_3jwua"), SubResource("Resource_37c5f")])
+skill = &"cooking"
+xp = 18

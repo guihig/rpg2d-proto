@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="1_hy2s1"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_ojlue"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7nwuc"]
+atlas = ExtResource("1_hy2s1")
+region = Rect2(96, 2336, 16, 16)
+
+[resource]
+script = ExtResource("2_ojlue")
+id = &"marsh_crayfish"
+display_name = "Marsh Crayfish"
+icon = SubResource("AtlasTexture_7nwuc")
+stack_size = 99
+value = 7
+description = "It walked onto the hook by itself."

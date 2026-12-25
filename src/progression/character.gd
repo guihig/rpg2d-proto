@@ -21,6 +21,7 @@ const SKILLS: Array[StringName] = [
 	&"smithing",
 	&"leatherworking",
 	&"alchemy",
+	&"cooking",
 ]
 ## `gathering` and `smithing` keep their first ids, which saves and data use.
 const SKILL_NAMES: Dictionary[StringName, String] = {
@@ -35,6 +36,7 @@ const SKILL_NAMES: Dictionary[StringName, String] = {
 	&"smithing": "Blacksmithing",
 	&"leatherworking": "Leatherworking",
 	&"alchemy": "Alchemy",
+	&"cooking": "Cooking",
 }
 ## Stat bonus per skill level above 1: [stat, flat per level]. Skills not listed (the
 ## gathering and crafting ones) give no stats; they unlock things (see RecipeData).
@@ -68,6 +70,8 @@ var nocked: StringName = &""
 var bags: BagSlots = BagSlots.new(inventory)
 ## Pickaxe, knife and quiver, worn apart from the bag.
 var belt: ToolBelt = ToolBelt.new(inventory)
+## The meal whose bonus still lasts. Saved.
+var meal: Meal = Meal.new()
 var gold: int = 0
 var quests: QuestLog = QuestLog.new()
 var talents: TalentBook
@@ -93,6 +97,7 @@ func _init(p_class: ClassData = null) -> void:
 	talents = TalentBook.new(p_class)
 	talents.level = level
 	talents.changed.connect(stats_changed.emit)
+	meal.changed.connect(stats_changed.emit)
 	for skill: StringName in SKILLS:
 		skill_xp[skill] = 0
 	_sync_talent_points()
@@ -276,6 +281,7 @@ func modifiers() -> Array[StatModifier]:
 	for bonus: SetBonus in GearSets.active(equipment):
 		result.append_array(bonus.modifiers_for(class_data, SOURCE_EQUIPMENT))
 	result.append_array(talents.modifiers(SOURCE_TALENTS))
+	result.append_array(meal.modifiers())
 	for skill: StringName in SKILLS:
 		var bonus_levels: int = skill_level(skill) - 1
 		if bonus_levels > 0 and SKILL_BONUS.has(skill):
@@ -372,6 +378,7 @@ func to_dict() -> Dictionary:
 		"pouch": inventory.pouch.to_array(),
 		"tools": belt.to_dict(),
 		"nocked": String(nocked),
+		"meal": meal.to_dict(),
 		"bags": bags.to_array(),
 		"stash": stash.to_array(),
 		"gold": gold,
@@ -425,6 +432,7 @@ static func from_dict(d: Dictionary, class_lookup: Callable) -> Character:
 	character.nocked = StringName(str(d.get("nocked", "")))
 	if not d.has("nocked"):
 		character._hand_out_ranged_gear()
+	character.meal.load_dict(d.get("meal", {}))
 	character.gold = maxi(0, int(d.get("gold", 0)))
 	character.quests.load_dict(d.get("quests", {}))
 	character._sync_talent_points()

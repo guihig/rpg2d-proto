@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="1_8h67f"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_ctd54"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_svp7i"]
+atlas = ExtResource("1_8h67f")
+region = Rect2(128, 2352, 16, 16)
+
+[resource]
+script = ExtResource("2_ctd54")
+id = &"salt"
+display_name = "Salt"
+icon = SubResource("AtlasTexture_svp7i")
+stack_size = 99
+description = "The first thing in every pot."

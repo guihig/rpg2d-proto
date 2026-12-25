@@ -24,15 +24,14 @@ extends SceneTree
 ## Add "night" to start at 22:00 (night: camps a level higher, night-only
 ## camps out, moonpetals open), "dusk" to start at 19:00 (night falls in ~50 s).
 ##   godot --path . -s tools/autoplay.gd --write-movie out.avi --fixed-fps 30 -- 15 mage
-## Saves go to user://autoplay_saves/ so a real save is never touched.
-## Prints a summary at the end.
+## Saves go to user://autoplay_saves/, never a real save. A summary comes at the end.
 ## Talents: the class's own first, then its wedge. "build=might_iron_vow,..."
 ## (keys from data/talents/wheel.tres) goes for those first; "notalents" spends
 ## nothing, to compare against. "lv<N>" also gives matching combat skill levels.
 ## "gear=3" wears a full set of that rarity (0 common to 4 legendary, the closest
 ## there is per slot, no affixes) in the hunt modes, for balance checks.
 ## Hunters carry 500 arrows (the best kind their weapon rarity allows; "arrows=0" shows
-## what running out is like). Melee classes shoot while they close in ("noshoot": never).
+## what running out is like). Melee classes shoot too ("noshoot": never). "meal=<dish>" eats first.
 ## NOTE: no game class names (Player, Enemy…) in this file. In -s mode this script
 ## compiles before the autoloads exist, and referencing classes that use them
 ## (EventBus, GameState…) would fail to compile. Use groups + duck typing.
@@ -72,7 +71,7 @@ const HUB_TOUR: Array[Dictionary] = [
 	# Rest at Haven's fire by the south benches (skips to nightfall or dawn).
 	{"to": Vector2(240, 150)},
 	{"to": Vector2(200, 282)},
-	{"to": Vector2(156, 282)},
+	{"to": Vector2(130, 264)},
 	{"tap": &"interact", "wait": 2.4},
 	# Out of the south gate and along the road to the Burrows (cells ×16 + 8).
 	{"to": Vector2(240, 150)},
@@ -262,8 +261,8 @@ func _initialize() -> void:
 			_fisher.outfit(character, hunt[0])
 		_hunt_region = hunt[1]
 		root.get_node(^"GameState").set(&"spawn_point", hunt[2])
-		var scene: String = AMBER_SCENE if _tier == 2 else HUB_SCENE
-		change_scene_to_file(SKERRY_SCENE if args[2] in SKERRY_HUNTS else scene)
+		var home: String = SKERRY_SCENE if args[2] in SKERRY_HUNTS else HUB_SCENE
+		change_scene_to_file(AMBER_SCENE if _tier == 2 else home)
 	else:
 		change_scene_to_file(SCENE)
 	_xp_start = _total_xp(character)
@@ -655,6 +654,8 @@ func _give_arrows(character: Object, rarity: int, args: PackedStringArray) -> vo
 	for arg: String in args:
 		if arg.begins_with("arrows="):
 			amount = int(arg.trim_prefix("arrows="))
+		elif arg.begins_with("meal="):
+			character.get(&"meal").call(&"eat", load("res://data/items/%s.tres" % arg.substr(5)))
 	var bag: Object = character.get(&"inventory")
 	for kind: String in ARROWS:
 		bag.call(&"remove", StringName(kind), 9999)

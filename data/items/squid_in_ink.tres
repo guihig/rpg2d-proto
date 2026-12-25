@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="MealData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="1_gdbt8"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="2_v87jc"]
+[ext_resource type="Script" path="res://src/items/cooking/meal_data.gd" id="3_0cw4o"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dfk0f"]
+atlas = ExtResource("1_gdbt8")
+region = Rect2(192, 2368, 16, 16)
+
+[sub_resource type="Resource" id="Resource_i3tkp"]
+script = ExtResource("2_v87jc")
+stat = &"magic"
+flat = 1.5
+
+[sub_resource type="Resource" id="Resource_lr7as"]
+script = ExtResource("2_v87jc")
+stat = &"crit_chance"
+flat = 0.03
+
+[resource]
+script = ExtResource("3_0cw4o")
+modifiers = Array[ExtResource("2_v87jc")]([SubResource("Resource_i3tkp"), SubResource("Resource_lr7as")])
+id = &"squid_in_ink"
+display_name = "Squid in Its Ink"
+icon = SubResource("AtlasTexture_dfk0f")
+rarity = 2
+stack_size = 10
+value = 38
+description = "Black teeth for a day."

@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="1_bxtlm"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_ulofv"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r8no0"]
+atlas = ExtResource("1_bxtlm")
+region = Rect2(32, 2352, 16, 16)
+
+[resource]
+script = ExtResource("2_ulofv")
+id = &"barkling_sap"
+display_name = "Barkling Sap"
+icon = SubResource("AtlasTexture_r8no0")
+stack_size = 99
+value = 3
+description = "Sweet as syrup. It smells of rain."

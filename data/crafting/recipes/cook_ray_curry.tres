@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_u7h5j"]
+[ext_resource type="Resource" path="res://data/items/ember_ray.tres" id="2_223ge"]
+[ext_resource type="Resource" path="res://data/items/onion.tres" id="3_ykry1"]
+[ext_resource type="Resource" path="res://data/items/spices.tres" id="4_t6bi3"]
+[ext_resource type="Resource" path="res://data/items/ray_curry.tres" id="5_tl0q4"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_cy8qw"]
+
+[sub_resource type="Resource" id="Resource_2f7r4"]
+script = ExtResource("1_u7h5j")
+item = ExtResource("2_223ge")
+
+[sub_resource type="Resource" id="Resource_2ni76"]
+script = ExtResource("1_u7h5j")
+item = ExtResource("3_ykry1")
+
+[sub_resource type="Resource" id="Resource_s48if"]
+script = ExtResource("1_u7h5j")
+item = ExtResource("4_t6bi3")
+count = 2
+
+[resource]
+script = ExtResource("6_cy8qw")
+id = &"cook_ray_curry"
+output = ExtResource("5_tl0q4")
+ingredients = Array[ExtResource("1_u7h5j")]([SubResource("Resource_2f7r4"), SubResource("Resource_2ni76"), SubResource("Resource_s48if")])
+skill = &"cooking"
+skill_level = 10
+xp = 72

@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_lchcg"]
+[ext_resource type="Resource" path="res://data/items/salt_snapper.tres" id="2_cj67a"]
+[ext_resource type="Resource" path="res://data/items/crab_claw.tres" id="3_pp31f"]
+[ext_resource type="Resource" path="res://data/items/rustroot.tres" id="4_l7edv"]
+[ext_resource type="Resource" path="res://data/items/flour.tres" id="5_17mcb"]
+[ext_resource type="Resource" path="res://data/items/mesa_feast.tres" id="6_a1umh"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="7_nppfp"]
+
+[sub_resource type="Resource" id="Resource_s57os"]
+script = ExtResource("1_lchcg")
+item = ExtResource("2_cj67a")
+
+[sub_resource type="Resource" id="Resource_occ2w"]
+script = ExtResource("1_lchcg")
+item = ExtResource("3_pp31f")
+
+[sub_resource type="Resource" id="Resource_20q33"]
+script = ExtResource("1_lchcg")
+item = ExtResource("4_l7edv")
+
+[sub_resource type="Resource" id="Resource_b1dww"]
+script = ExtResource("1_lchcg")
+item = ExtResource("5_17mcb")
+
+[resource]
+script = ExtResource("7_nppfp")
+id = &"cook_mesa_feast"
+output = ExtResource("6_a1umh")
+ingredients = Array[ExtResource("1_lchcg")]([SubResource("Resource_s57os"), SubResource("Resource_occ2w"), SubResource("Resource_20q33"), SubResource("Resource_b1dww")])
+skill = &"cooking"
+skill_level = 14
+xp = 96

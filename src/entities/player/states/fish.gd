@@ -29,7 +29,7 @@ var _line: FishingLine
 var _left: float = 0.0
 var _nibble_at: float = -1.0
 var _age: float = 0.0
-var _big: bool = false
+var _bite: FishingData.Bite
 var _fight: FishFight
 var _reel_left: float = 0.0
 var _fish: Sprite2D
@@ -39,7 +39,7 @@ func enter(_previous: StringName, data: Dictionary) -> void:
 	_ripple = data.get("ripple")
 	_water = _ripple.data
 	_age = 0.0
-	_big = false
+	_bite = null
 	_fight = null
 	player.movement.set_velocity(Vector2.ZERO)
 	player.update_facing(_ripple.global_position - player.global_position)
@@ -133,7 +133,7 @@ func _wait() -> void:
 		_line.bob.y += 1.0 + roundf(sin(_age * 40.0))
 	if _left > 0.0:
 		return
-	_big = _water.fights(GameState.rng)
+	_bite = _water.bite(player.character, GameState.rng, _ripple.is_night())
 	_line.dipped = true
 	_line.alert = true
 	Audio.play_at(&"fish_bite", _ripple.global_position)
@@ -147,12 +147,12 @@ func _float_under() -> void:
 
 func _hook() -> void:
 	_line.alert = false
-	if not _big:
+	if not _bite.big:
 		_land()
 		return
-	_fight = _water.new_fight(player.character, GameState.rng)
+	_fight = _water.new_fight(player.character, GameState.rng, _bite)
 	_line.fight = _fight
-	var cry: String = "It fights!" if _water.fight_chance >= 1.0 else "A big one!"
+	var cry: String = "It fights!" if _bite.always else "A big one!"
 	Fx.float_text(player.get_parent(), player.global_position + HEAD, cry, BIG_COLOR)
 	_go(Phase.FIGHT, 0.0)
 
@@ -181,7 +181,7 @@ func _land() -> void:
 	_line.fight = null
 	_line.dipped = false
 	var from: Vector2 = _line.bob
-	var haul: FishingData.Haul = _ripple.land(player.character, _big)
+	var haul: FishingData.Haul = _ripple.land(player.character, _bite)
 	if haul == null:
 		transition_to(&"Idle")
 		return

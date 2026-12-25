@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_n7ya8"]
+[ext_resource type="Resource" path="res://data/items/burrhorn_shank.tres" id="2_f1xsg"]
+[ext_resource type="Resource" path="res://data/items/kelp_ribbon.tres" id="3_pnaym"]
+[ext_resource type="Resource" path="res://data/items/onion.tres" id="4_8o3va"]
+[ext_resource type="Resource" path="res://data/items/burrhorn_hotpot.tres" id="5_jb2am"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_65be0"]
+
+[sub_resource type="Resource" id="Resource_h70xv"]
+script = ExtResource("1_n7ya8")
+item = ExtResource("2_f1xsg")
+count = 2
+
+[sub_resource type="Resource" id="Resource_vkvsq"]
+script = ExtResource("1_n7ya8")
+item = ExtResource("3_pnaym")
+
+[sub_resource type="Resource" id="Resource_3kp1j"]
+script = ExtResource("1_n7ya8")
+item = ExtResource("4_8o3va")
+
+[resource]
+script = ExtResource("6_65be0")
+id = &"cook_burrhorn_hotpot"
+output = ExtResource("5_jb2am")
+ingredients = Array[ExtResource("1_n7ya8")]([SubResource("Resource_h70xv"), SubResource("Resource_vkvsq"), SubResource("Resource_3kp1j")])
+skill = &"cooking"
+skill_level = 4
+xp = 36

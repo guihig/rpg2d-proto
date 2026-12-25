@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_l71om"]
+[ext_resource type="Resource" path="res://data/items/peat_trout.tres" id="2_imufo"]
+[ext_resource type="Resource" path="res://data/items/salt.tres" id="3_fi307"]
+[ext_resource type="Resource" path="res://data/items/smoked_trout.tres" id="4_3rndt"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="5_gtrkm"]
+
+[sub_resource type="Resource" id="Resource_xaw6y"]
+script = ExtResource("1_l71om")
+item = ExtResource("2_imufo")
+count = 2
+
+[sub_resource type="Resource" id="Resource_mvwgg"]
+script = ExtResource("1_l71om")
+item = ExtResource("3_fi307")
+
+[resource]
+script = ExtResource("5_gtrkm")
+id = &"cook_smoked_trout"
+output = ExtResource("4_3rndt")
+ingredients = Array[ExtResource("1_l71om")]([SubResource("Resource_xaw6y"), SubResource("Resource_mvwgg")])
+skill = &"cooking"
+skill_level = 4
+xp = 36

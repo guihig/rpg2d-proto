@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_p7j72"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_smrbl"]
+[ext_resource type="Resource" path="res://data/items/spices.tres" id="3_ywa0t"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="4_aqubu"]
+
+[sub_resource type="Resource" id="Resource_4b5ad"]
+script = ExtResource("1_p7j72")
+kind = 3
+target = &"burrhorn_hotpot"
+label = "Burrhorn hotpot cooked"
+
+[resource]
+script = ExtResource("4_aqubu")
+id = &"ylva_cook_hotpot"
+title = "The Only Right Recipe"
+giver = "Shepherd Ylva"
+objectives = Array[ExtResource("1_p7j72")]([SubResource("Resource_4b5ad")])
+offer_lines = PackedStringArray("Osk puts turnip in his hotpot. Turnip!", "Two shanks, a ribbon of kelp, an onion. That\'s all there is, and all there ever was.", "Cook one at any fire. You\'ll want Cooking 4, so start with something small.")
+reminder_lines = PackedStringArray("A burrhorn hotpot. Two shanks, kelp, one onion. No turnip.")
+complete_lines = PackedStringArray("That is it exactly. Go and breathe on Osk.")
+reward_gold = 45
+reward_xp = 90
+reward_items = Array[ExtResource("2_smrbl")]([ExtResource("3_ywa0t"), ExtResource("3_ywa0t"), ExtResource("3_ywa0t")])
+reward_gear_rarity = 1

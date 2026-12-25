@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_awu6x"]
+[ext_resource type="Resource" path="res://data/items/skitter_leg.tres" id="2_a6b1d"]
+[ext_resource type="Resource" path="res://data/items/spices.tres" id="3_7jidp"]
+[ext_resource type="Resource" path="res://data/items/skitter_crunch.tres" id="4_1oosj"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="5_ojex3"]
+
+[sub_resource type="Resource" id="Resource_x2k6n"]
+script = ExtResource("1_awu6x")
+item = ExtResource("2_a6b1d")
+count = 2
+
+[sub_resource type="Resource" id="Resource_jqeva"]
+script = ExtResource("1_awu6x")
+item = ExtResource("3_7jidp")
+
+[resource]
+script = ExtResource("5_ojex3")
+id = &"cook_skitter_crunch"
+output = ExtResource("4_1oosj")
+ingredients = Array[ExtResource("1_awu6x")]([SubResource("Resource_x2k6n"), SubResource("Resource_jqeva")])
+skill = &"cooking"
+skill_level = 11
+xp = 78

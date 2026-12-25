@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_hlsxg"]
+[ext_resource type="Resource" path="res://data/items/crab_claw.tres" id="2_jovna"]
+[ext_resource type="Resource" path="res://data/items/salt.tres" id="3_mlv67"]
+[ext_resource type="Resource" path="res://data/items/spices.tres" id="4_m3h20"]
+[ext_resource type="Resource" path="res://data/items/crab_boil.tres" id="5_2st85"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_ixbde"]
+
+[sub_resource type="Resource" id="Resource_s7avh"]
+script = ExtResource("1_hlsxg")
+item = ExtResource("2_jovna")
+count = 2
+
+[sub_resource type="Resource" id="Resource_ymlaw"]
+script = ExtResource("1_hlsxg")
+item = ExtResource("3_mlv67")
+
+[sub_resource type="Resource" id="Resource_aup6s"]
+script = ExtResource("1_hlsxg")
+item = ExtResource("4_m3h20")
+
+[resource]
+script = ExtResource("6_ixbde")
+id = &"cook_crab_boil"
+output = ExtResource("5_2st85")
+ingredients = Array[ExtResource("1_hlsxg")]([SubResource("Resource_s7avh"), SubResource("Resource_ymlaw"), SubResource("Resource_aup6s")])
+skill = &"cooking"
+skill_level = 9
+xp = 66

@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="MealData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="1_ly0ae"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="2_qr6sd"]
+[ext_resource type="Script" path="res://src/items/cooking/meal_data.gd" id="3_sogts"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_waukk"]
+atlas = ExtResource("1_ly0ae")
+region = Rect2(128, 2384, 16, 16)
+
+[sub_resource type="Resource" id="Resource_pjife"]
+script = ExtResource("2_qr6sd")
+stat = &"attack"
+flat = 4.0
+
+[resource]
+script = ExtResource("3_sogts")
+modifiers = Array[ExtResource("2_qr6sd")]([SubResource("Resource_pjife")])
+id = &"sail_fillet"
+display_name = "Sailback Fillet"
+icon = SubResource("AtlasTexture_waukk")
+rarity = 2
+stack_size = 10
+value = 78
+description = "One fish, one fillet, one very full hero."
