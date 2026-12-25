@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="1_21vpd"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_7y4m5"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tf466"]
+atlas = ExtResource("1_21vpd")
+region = Rect2(64, 2336, 16, 16)
+
+[resource]
+script = ExtResource("2_7y4m5")
+id = &"ink_squid"
+display_name = "Ink Squid"
+icon = SubResource("AtlasTexture_tf466")
+rarity = 2
+stack_size = 99
+value = 24
+description = "It writes one word, over and over."

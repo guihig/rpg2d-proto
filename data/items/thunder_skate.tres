@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="1_6uyvj"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_axxiw"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8u1ia"]
+atlas = ExtResource("1_6uyvj")
+region = Rect2(160, 2336, 16, 16)
+
+[resource]
+script = ExtResource("2_axxiw")
+id = &"thunder_skate"
+display_name = "Thunder Skate"
+icon = SubResource("AtlasTexture_8u1ia")
+rarity = 2
+stack_size = 99
+value = 38
+description = "Don't hold it with wet hands."

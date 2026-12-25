@@ -17,7 +17,7 @@ const CHARGE_COLOR: Color = Color(1.0, 0.85, 0.35)
 const SKILL_XP_PER_DAMAGE: int = 4
 const DEFENSE_XP_PER_DAMAGE: int = 3
 const MOD_SOURCES: Array[StringName] = [
-	Character.SOURCE_EQUIPMENT, Character.SOURCE_SKILLS, Character.SOURCE_TALENTS
+	Character.SOURCE_EQUIPMENT, Character.SOURCE_SKILLS, Character.SOURCE_TALENTS, Meal.SOURCE
 ]
 ## Mana regen per second: flat + this fraction of max MP.
 const MANA_REGEN_FLAT: float = 1.0
@@ -49,6 +49,8 @@ var blows: HitBonuses = HitBonuses.new()
 var spirit_blows: HitBonuses = HitBonuses.new()
 ## Talent effects that depend on the moment; heals go through it.
 var effects: TalentEffects
+## Eating, and what the last meal still does.
+var meals: PlayerMeals
 var _look_key: String = ""
 var _dodge_cooldown_left: float = 0.0
 var _echo_cooldown_left: float = 0.0
@@ -112,6 +114,10 @@ func _ready() -> void:
 	effects.name = "TalentEffects"
 	effects.player = self
 	add_child(effects)
+	meals = PlayerMeals.new()
+	meals.name = "Meals"
+	meals.player = self
+	add_child(meals)
 	var steps: Footsteps = Footsteps.new()
 	steps.name = "Footsteps"
 	steps.player = self
@@ -328,6 +334,8 @@ func use_item(index: int) -> bool:
 	var stack: ItemStack = character.inventory.slots[index]
 	if stack == null or not stack.item.is_usable() or health.is_dead():
 		return false
+	if stack.item is MealData:
+		return meals.eat(index)
 	if stack.item.heal_amount > 0 and not health.can_heal():
 		Fx.float_text(get_parent(), global_position, "HP full", Color(0.8, 0.8, 0.8))
 		Audio.play(&"denied")

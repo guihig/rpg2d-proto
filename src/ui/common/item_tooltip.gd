@@ -55,6 +55,18 @@ static func lines(stack: ItemStack, class_data: ClassData = null) -> Array[Array
 		result.append([hits, Paper.INK])
 	if item is ToolData:
 		result.append([(item as ToolData).describe(), Paper.INK])
+	var dish: MealData = item as MealData
+	if dish != null:
+		result.append([dish.describe(), Paper.GOOD])
+		result.append(
+			[
+				(
+					"For %d minutes, one meal at a time. Heals %d%% while you eat, out of a fight."
+					% [roundi(dish.duration / 60.0), roundi(dish.heal_share * 100.0)]
+				),
+				Paper.INK
+			]
+		)
 	if item.heal_amount > 0:
 		result.append(["Heals %d HP" % item.heal_amount, Paper.GOOD])
 	if item.description != "":

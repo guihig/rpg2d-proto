@@ -21,6 +21,8 @@ const XP_RECT: Rect2 = Rect2(175, 236, 130, 2)
 const LEVEL_AT: Vector2 = Vector2(230, 230)
 ## Screen area of the whole bar (it fades while the hero is behind it).
 const AREA: Rect2 = Rect2(132, 214, 216, 56)
+## The meal whose bonus lasts, left of the life lantern.
+const MEAL_AT: Vector2 = Vector2(111, 247)
 const FLAME_ROWS: int = 28
 const FLAME_HALF_WIDTH: float = 7.5
 ## Dark to bright, from the rim of the flame to its heart.
@@ -102,6 +104,7 @@ func _draw() -> void:
 	_draw_ranged()
 	_draw_echo()
 	_draw_potion()
+	_draw_meal(_player.character.meal)
 	_draw_level(_player.character)
 	var pulse: float = 0.0
 	if _life > 0.0 and _life <= LOW_LIFE:
@@ -321,6 +324,27 @@ func _draw_potion() -> void:
 		PixelText.CREAM,
 		PixelText.Align.RIGHT
 	)
+
+
+## Its picture, the minutes left (seconds in the last one) and a bar that burns down.
+func _draw_meal(meal: Meal) -> void:
+	if not meal.is_active():
+		return
+	draw_texture(meal.item.icon, MEAL_AT)
+	var share: float = clampf(meal.left / meal.item.duration, 0.0, 1.0)
+	draw_rect(Rect2(MEAL_AT + Vector2(0, 16), Vector2(16, 2)), PixelText.INK)
+	draw_rect(Rect2(MEAL_AT + Vector2(0, 16), Vector2(ceilf(16.0 * share), 2)), GOLD)
+	PixelText.draw(
+		self,
+		MEAL_AT + Vector2(8, -3),
+		time_label(meal.left),
+		PixelText.CREAM,
+		PixelText.Align.CENTER
+	)
+
+
+static func time_label(left: float) -> String:
+	return "%dm" % ceili(left / 60.0) if left > 60.0 else "%ds" % ceili(left)
 
 
 func _draw_level(character: Character) -> void:

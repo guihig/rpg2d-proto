@@ -105,6 +105,11 @@ JSON `{version, saved_at, hardcore, character: {class_id, level, xp, skills, equ
 - **Fishing** (`src/items/fishing/`, `src/world/fishing/`): `FishingData` extends `GatherData` (fights, big
   ones, finds, `land()`); `FishFight` is the pull as pure logic (`step(delta, held)`). A `FishingWater` keeps
   `Ripple`s (`GatherNode`s) on its spots; the player's `Fish` state runs the cast and `FishingLine` draws it.
+  `others` (`FishKind`) also bite there; `bite()` picks who, `land()` gives it.
+- **Cooking** (`src/items/cooking/`, `src/world/cooking/`): `MealData` is an item with `StatModifier`s; `Meal`
+  (pure, saved in `Character.meal`) holds the one being digested; `PlayerMeals` on the Player checks for calm, heals
+  and puts its modifiers on the stats under `Meal.SOURCE`. `CookPot` (made by `RestSpot`) opens a `CraftScreen` on
+  `campfire.tres`. `LootDropComponent` drops `EnemyData.food` apart from the loot table.
 - **Gathering** (`src/items/gathering/GatherData`, `src/world/overworld/GatherNode`): the
   data says what a node gives (1–2 of an item), the skill and level it needs, its XP and
   regrow time and its sprite regions; `check()` / `gather(character, rng)` are pure. A

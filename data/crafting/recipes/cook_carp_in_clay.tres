@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_23hfx"]
+[ext_resource type="Resource" path="res://data/items/blind_carp.tres" id="2_7hmse"]
+[ext_resource type="Resource" path="res://data/items/rustroot.tres" id="3_3qqhh"]
+[ext_resource type="Resource" path="res://data/items/salt.tres" id="4_w06rg"]
+[ext_resource type="Resource" path="res://data/items/carp_in_clay.tres" id="5_7h6wd"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_g7kjb"]
+
+[sub_resource type="Resource" id="Resource_r0k5y"]
+script = ExtResource("1_23hfx")
+item = ExtResource("2_7hmse")
+
+[sub_resource type="Resource" id="Resource_haqor"]
+script = ExtResource("1_23hfx")
+item = ExtResource("3_3qqhh")
+
+[sub_resource type="Resource" id="Resource_fgbkb"]
+script = ExtResource("1_23hfx")
+item = ExtResource("4_w06rg")
+
+[resource]
+script = ExtResource("6_g7kjb")
+id = &"cook_carp_in_clay"
+output = ExtResource("5_7h6wd")
+ingredients = Array[ExtResource("1_23hfx")]([SubResource("Resource_r0k5y"), SubResource("Resource_haqor"), SubResource("Resource_fgbkb")])
+skill = &"cooking"
+skill_level = 13
+xp = 90

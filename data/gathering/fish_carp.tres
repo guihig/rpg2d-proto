@@ -1,25 +1,37 @@
 [gd_resource type="Resource" script_class="FishingData" format=3]
 
-[ext_resource type="Resource" path="res://data/items/delvers_pack.tres" id="1_o5ftp"]
-[ext_resource type="Resource" path="res://data/items/opal.tres" id="2_ia7vp"]
-[ext_resource type="Resource" path="res://data/items/blind_carp.tres" id="3_ke58r"]
-[ext_resource type="Script" path="res://src/items/fishing/fishing_data.gd" id="4_ohr8p"]
+[ext_resource type="Resource" path="res://data/items/delvers_pack.tres" id="1_ke58r"]
+[ext_resource type="Resource" path="res://data/items/opal.tres" id="2_ohr8p"]
+[ext_resource type="Resource" path="res://data/items/blind_carp.tres" id="3_j57e4"]
+[ext_resource type="Script" path="res://src/items/fishing/fish_kind.gd" id="4_vvmfb"]
+[ext_resource type="Resource" path="res://data/items/crown_carp.tres" id="5_0bvmo"]
+[ext_resource type="Script" path="res://src/items/fishing/fishing_data.gd" id="6_sfn1c"]
+
+[sub_resource type="Resource" id="Resource_anbee"]
+script = ExtResource("4_vvmfb")
+item = ExtResource("5_0bvmo")
+skill_level = 13
+xp = 240
+weight = 8.0
+fight_chance = 1.0
+strength = 2.1
 
 [resource]
-script = ExtResource("4_ohr8p")
+script = ExtResource("6_sfn1c")
 fight_chance = 1.0
 strength = 1.9
 big_yield = 1
+others = Array[ExtResource("4_vvmfb")]([SubResource("Resource_anbee")])
 gold = Vector2i(25, 70)
-bag = ExtResource("1_o5ftp")
+bag = ExtResource("1_ke58r")
 id = &"fish_carp"
 display_name = "Blind Carp"
 verb = "Fish"
-item = ExtResource("3_ke58r")
+item = ExtResource("3_j57e4")
 max_yield = 1
 skill = &"fishing"
 skill_level = 11
 xp = 120
 tool = &"rod"
-gem = ExtResource("2_ia7vp")
+gem = ExtResource("2_ohr8p")
 glint = Color(0.6, 0.9, 1, 0.5)

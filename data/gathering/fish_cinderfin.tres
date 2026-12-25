@@ -1,25 +1,37 @@
 [gd_resource type="Resource" script_class="FishingData" format=3]
 
-[ext_resource type="Resource" path="res://data/items/travelers_satchel.tres" id="1_f5iwh"]
-[ext_resource type="Resource" path="res://data/items/garnet.tres" id="2_y1df8"]
-[ext_resource type="Resource" path="res://data/items/cinderfin.tres" id="3_e8tmp"]
-[ext_resource type="Script" path="res://src/items/fishing/fishing_data.gd" id="4_t1s7x"]
+[ext_resource type="Resource" path="res://data/items/travelers_satchel.tres" id="1_e8tmp"]
+[ext_resource type="Resource" path="res://data/items/garnet.tres" id="2_t1s7x"]
+[ext_resource type="Resource" path="res://data/items/cinderfin.tres" id="3_7y8r1"]
+[ext_resource type="Script" path="res://src/items/fishing/fish_kind.gd" id="4_uj0e4"]
+[ext_resource type="Resource" path="res://data/items/ember_ray.tres" id="5_nrppm"]
+[ext_resource type="Script" path="res://src/items/fishing/fishing_data.gd" id="6_425sn"]
+
+[sub_resource type="Resource" id="Resource_vf2yn"]
+script = ExtResource("4_uj0e4")
+item = ExtResource("5_nrppm")
+skill_level = 9
+xp = 130
+weight = 8.0
+fight_chance = 1.0
+strength = 1.9
 
 [resource]
-script = ExtResource("4_t1s7x")
+script = ExtResource("6_425sn")
 fight_chance = 1.0
 strength = 1.6
 big_yield = 1
+others = Array[ExtResource("4_uj0e4")]([SubResource("Resource_vf2yn")])
 hot = true
 gold = Vector2i(4, 14)
-bag = ExtResource("1_f5iwh")
+bag = ExtResource("1_e8tmp")
 id = &"fish_cinderfin"
 display_name = "Cinderfin"
 verb = "Fish"
-item = ExtResource("3_e8tmp")
+item = ExtResource("3_7y8r1")
 max_yield = 1
 skill = &"fishing"
 skill_level = 7
 xp = 66
 tool = &"rod"
-gem = ExtResource("2_y1df8")
+gem = ExtResource("2_t1s7x")

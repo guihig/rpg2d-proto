@@ -1,6 +1,7 @@
 [gd_resource type="Resource" script_class="EnemyData" format=3]
 
 [ext_resource type="Resource" path="res://data/loot_tables/frondling.tres" id="1_gckdl"]
+[ext_resource type="Resource" path="res://data/items/barkling_sap.tres" id="1_kvydk"]
 [ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_c8tfk"]
 [ext_resource type="Script" path="res://src/entities/enemies/enemy_data.gd" id="3_ttpon"]
 [ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="4_kvydk"]
@@ -30,6 +31,8 @@ loot_table = ExtResource("1_gckdl")
 gold_min = 5
 gold_max = 10
 gold_chance = 0.4
+food = ExtResource("1_kvydk")
+food_chance = 0.3
 aggro_range = 140.0
 leash_range = 240.0
 attack_range = 135.0

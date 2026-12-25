@@ -70,7 +70,7 @@ func _ready() -> void:
 	_bar.draw.connect(_draw_bar)
 	CaveLighting.unshaded(_bar)
 	add_child(_bar)
-	_open = data.is_open(_night())
+	_open = data.is_open(is_night())
 	_show_state()
 
 
@@ -82,7 +82,7 @@ func is_ready() -> bool:
 func harvest(character: Character) -> int:
 	if not is_ready() or not _allows(character):
 		return 0
-	var count: int = data.gather(character, GameState.rng, _night())
+	var count: int = data.gather(character, GameState.rng, is_night())
 	_say("+%d %s" % [count, data.item.display_name], GOOD_COLOR)
 	EventBus.skill_xp_gained.emit(data.skill, data.xp)
 	EventBus.item_picked_up.emit(data.item)
@@ -141,7 +141,7 @@ func _process(delta: float) -> void:
 		regrow_left -= delta
 		if regrow_left <= 0.0:
 			_show_state()
-	if data.night_only and data.is_open(_night()) != _open:
+	if data.night_only and data.is_open(is_night()) != _open:
 		_open = not _open
 		_show_state()
 
@@ -156,7 +156,7 @@ func _on_interacted(user: Node2D) -> void:
 
 ## Whether `character` can take it; says why not.
 func _allows(character: Character) -> bool:
-	match data.check(character, _night()):
+	match data.check(character, is_night()):
 		GatherData.Result.CLOSED:
 			_say("It only opens at night", BAD_COLOR)
 		GatherData.Result.LOW_SKILL:
@@ -193,7 +193,7 @@ func _draw_bar() -> void:
 	_bar.draw_rect(Rect2(BAR.position, Vector2(width, BAR.size.y)), BAR_COLOR)
 
 
-func _night() -> bool:
+func is_night() -> bool:
 	return GameState.ensure_character().clock.is_night()
 
 

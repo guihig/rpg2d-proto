@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_k7p65"]
+[ext_resource type="Resource" path="res://data/items/ashscale_steak.tres" id="2_42ff1"]
+[ext_resource type="Resource" path="res://data/items/salt.tres" id="3_3pcy7"]
+[ext_resource type="Resource" path="res://data/items/ash_steak.tres" id="4_ic5ab"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="5_64txy"]
+
+[sub_resource type="Resource" id="Resource_qa8i6"]
+script = ExtResource("1_k7p65")
+item = ExtResource("2_42ff1")
+count = 2
+
+[sub_resource type="Resource" id="Resource_w3x1g"]
+script = ExtResource("1_k7p65")
+item = ExtResource("3_3pcy7")
+
+[resource]
+script = ExtResource("5_64txy")
+id = &"cook_ash_steak"
+output = ExtResource("4_ic5ab")
+ingredients = Array[ExtResource("1_k7p65")]([SubResource("Resource_qa8i6"), SubResource("Resource_w3x1g")])
+skill = &"cooking"
+skill_level = 8
+xp = 60

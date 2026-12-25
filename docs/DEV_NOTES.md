@@ -410,6 +410,15 @@ weak spots, and ideas not yet done. Update it when you finish a feature (alongsi
     - The builders find the spots: a layout only says which fish, which water and in which box.
     - While you fish no prompt shows. The first clip had a second ripple's prompt over the line's bars.
     - Ripples of different fish in one pond keep apart too, or you'd cast at the wrong one.
+49. **More fish and Cooking** (2026-12-25), user: "yes, merge it, add more fish and start cooking".
+    Fourth of the five planned updates.
+    - 15 more fish share the ripples that are there (`ALSO`), so no map changed: rare ones that always
+      fight, some that only bite at night or once your Fishing is high enough.
+    - The plan said 14 dishes; there are 30, so that every fish and every food has a use.
+    - Quests come from Old Tarn, Shepherd Ylva and Harbormaster Ilse, not Bram the Cook as planned: he is a
+      trader, and a trader's talk opens the shop, so he can't hand out quests.
+    - Dish bonuses were shares at first; +5% of a new hero's 4 attack is nothing, so they are flat now.
+    - The pot stands right of the fire at every `RestSpot`, so camps will get it for free.
 
 ## Design decisions and why
 - **Crafting** (`tools/content/craft_content.gd`):
@@ -443,6 +452,14 @@ weak spots, and ideas not yet done. Update it when you finish a feature (alongsi
   - The float stays under for 0.7 s. One in eight is a big one: three fish, twice the XP. Eels,
     cinderfins and carp always fight. Cinderfins live in lava and need an obsidian or red gold rod.
   - One catch in 20 is something else (gold, a gem, an old bag); better rods find up to four times that.
+  - The others that bite: common ones 25–60 to the main fish's 100, rare fighters 7–10 (18 for the squid).
+- **Cooking** (`tools/content/cooking_content.gd`):
+  - One meal at a time, for ten minutes, so a dish is a choice and not a stack. Eating is for after a
+    fight (35% of life over 8 s); potions stay the thing to drink during one.
+  - Bonuses are about a tenth of a hit or of life at the dish's level: +4 life or +1 attack at the start,
+    +10 life, +4 attack and magic and 3% crit for the best one (Cooking 15).
+  - Beasts leave food 30–60% of the time, apart from the loot table and the hide. A dish sells for a fifth more than
+    what is in it, so cooking bought things for gold loses money.
 - **Talent wheel:**
   - Points come from levels and from the skills you fight with, so using your weapon also
     grows the wheel. Smithing, Gathering and Alchemy give none.
@@ -641,6 +658,10 @@ on is what the bots' heroes hit for in tier 2 gear.
   ridge 189 against 423). The mage died once in Stormshoal. Redstep Mesa has no water. The bot
   always knows when to press, so a person will catch less.
 
+- **Meals (120 s hunts, one run each, with and without):** XP a minute 462 → 506 on the ridge (warrior, Cinderfin
+  Skewer), 293 → 331 in the mire (mage, Squid in Ink), 219 → 221 in the wood (ranger, Hunter's Stew), 647 both
+  times in the dunes (warrior, Sail Fillet). No deaths. One run each, so read it as "a little", not more.
+
 **The Skerrows** (2026-12-24, 60 s hunts, one run each, next to an older region of about that level):
 | Region | XP per minute | compare |
 |---|---|---|
@@ -652,8 +673,9 @@ on is what the bots' heroes hit for in tier 2 gear.
 ## Known issues / weak spots
 - The Skerrows: no dungeons yet, so from level 4 on the other lands give better loot; Driftholm and its
   town share a tune, and so do Kelpmoor and Stormshoal. Not heard by ear or played by a person.
-- Fish are only for selling and for five quests until Cooking comes. The bite window, the fight and the
-  fish prices are guesses no person has tried, and the fishing sounds were not heard by ear.
+- The bite window, the fight, the fish prices and the size of the dishes' bonuses are guesses no person has
+  tried; the fishing and cooking sounds were not heard by ear.
+- The bag's Skills list has twelve lines now and is full: a thirteenth skill needs a second column.
 - Whisperwood and Ashen Ridge give few hides an hour (see the skinning numbers); more duskfang and ashscale
   camps in `world_layout.gd` would fix it. Leather costs are guesses.
 - Resting twice at a campfire regrows every vein and starts a new raid day at once. To fix with the

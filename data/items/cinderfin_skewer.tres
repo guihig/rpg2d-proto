@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="MealData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="1_mlanr"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="2_n4k3p"]
+[ext_resource type="Script" path="res://src/items/cooking/meal_data.gd" id="3_a1a4m"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mli68"]
+atlas = ExtResource("1_mlanr")
+region = Rect2(208, 2368, 16, 16)
+
+[sub_resource type="Resource" id="Resource_5qkpk"]
+script = ExtResource("2_n4k3p")
+stat = &"attack"
+flat = 2.5
+
+[resource]
+script = ExtResource("3_a1a4m")
+modifiers = Array[ExtResource("2_n4k3p")]([SubResource("Resource_5qkpk")])
+id = &"cinderfin_skewer"
+display_name = "Cinderfin Skewer"
+icon = SubResource("AtlasTexture_mli68")
+rarity = 2
+stack_size = 10
+value = 48
+description = "It cooks itself. You only hold it."

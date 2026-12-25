@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="MealData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="1_dnno0"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="2_15n0k"]
+[ext_resource type="Script" path="res://src/items/cooking/meal_data.gd" id="3_kl5qi"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6x3q0"]
+atlas = ExtResource("1_dnno0")
+region = Rect2(160, 2384, 16, 16)
+
+[sub_resource type="Resource" id="Resource_83yhu"]
+script = ExtResource("2_15n0k")
+stat = &"max_hp"
+flat = 7.0
+
+[sub_resource type="Resource" id="Resource_d8s2b"]
+script = ExtResource("2_15n0k")
+stat = &"attack"
+flat = 3.0
+
+[sub_resource type="Resource" id="Resource_y0n2q"]
+script = ExtResource("2_15n0k")
+stat = &"magic"
+flat = 3.0
+
+[resource]
+script = ExtResource("3_kl5qi")
+modifiers = Array[ExtResource("2_15n0k")]([SubResource("Resource_83yhu"), SubResource("Resource_d8s2b"), SubResource("Resource_y0n2q")])
+id = &"mesa_feast"
+display_name = "Mesa Feast"
+icon = SubResource("AtlasTexture_6x3q0")
+rarity = 2
+stack_size = 10
+value = 71
+description = "The whole coast on one plate."

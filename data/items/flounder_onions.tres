@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="MealData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="1_w3ius"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="2_vqi3g"]
+[ext_resource type="Script" path="res://src/items/cooking/meal_data.gd" id="3_obnok"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qerwn"]
+atlas = ExtResource("1_w3ius")
+region = Rect2(128, 2368, 16, 16)
+
+[sub_resource type="Resource" id="Resource_o5jtw"]
+script = ExtResource("2_vqi3g")
+stat = &"magic"
+flat = 1.5
+
+[sub_resource type="Resource" id="Resource_2nkqr"]
+script = ExtResource("2_vqi3g")
+stat = &"max_hp"
+flat = 3.0
+
+[resource]
+script = ExtResource("3_obnok")
+modifiers = Array[ExtResource("2_vqi3g")]([SubResource("Resource_o5jtw"), SubResource("Resource_2nkqr")])
+id = &"flounder_onions"
+display_name = "Flounder and Onions"
+icon = SubResource("AtlasTexture_qerwn")
+rarity = 1
+stack_size = 10
+value = 18
+description = "Flat fish, flat pan."

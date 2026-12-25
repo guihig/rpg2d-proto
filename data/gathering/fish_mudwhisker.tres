@@ -1,22 +1,42 @@
 [gd_resource type="Resource" script_class="FishingData" format=3]
 
-[ext_resource type="Resource" path="res://data/items/linen_pouch.tres" id="1_gnyug"]
-[ext_resource type="Resource" path="res://data/items/garnet.tres" id="2_ywg8v"]
-[ext_resource type="Resource" path="res://data/items/mudwhisker.tres" id="3_0iqpc"]
-[ext_resource type="Script" path="res://src/items/fishing/fishing_data.gd" id="4_yfgm3"]
+[ext_resource type="Resource" path="res://data/items/linen_pouch.tres" id="1_yfgm3"]
+[ext_resource type="Resource" path="res://data/items/garnet.tres" id="2_q6kuy"]
+[ext_resource type="Resource" path="res://data/items/mudwhisker.tres" id="3_j7yr2"]
+[ext_resource type="Script" path="res://src/items/fishing/fish_kind.gd" id="4_ekrxp"]
+[ext_resource type="Resource" path="res://data/items/marsh_crayfish.tres" id="5_xxlxx"]
+[ext_resource type="Resource" path="res://data/items/reed_gar.tres" id="6_4hlhu"]
+[ext_resource type="Script" path="res://src/items/fishing/fishing_data.gd" id="7_oonq4"]
+
+[sub_resource type="Resource" id="Resource_olvma"]
+script = ExtResource("4_ekrxp")
+item = ExtResource("5_xxlxx")
+skill_level = 5
+xp = 28
+weight = 45.0
+
+[sub_resource type="Resource" id="Resource_pi73x"]
+script = ExtResource("4_ekrxp")
+item = ExtResource("6_4hlhu")
+skill_level = 8
+xp = 80
+weight = 10.0
+fight_chance = 1.0
+strength = 1.7
 
 [resource]
-script = ExtResource("4_yfgm3")
+script = ExtResource("7_oonq4")
 strength = 1.2
+others = Array[ExtResource("4_ekrxp")]([SubResource("Resource_olvma"), SubResource("Resource_pi73x")])
 gold = Vector2i(4, 14)
-bag = ExtResource("1_gnyug")
+bag = ExtResource("1_yfgm3")
 id = &"fish_mudwhisker"
 display_name = "Mudwhisker"
 verb = "Fish"
-item = ExtResource("3_0iqpc")
+item = ExtResource("3_j7yr2")
 max_yield = 1
 skill = &"fishing"
 skill_level = 5
 xp = 32
 tool = &"rod"
-gem = ExtResource("2_ywg8v")
+gem = ExtResource("2_q6kuy")

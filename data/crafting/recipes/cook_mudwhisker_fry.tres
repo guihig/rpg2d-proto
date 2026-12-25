@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_cuhvt"]
+[ext_resource type="Resource" path="res://data/items/mudwhisker.tres" id="2_xy41m"]
+[ext_resource type="Resource" path="res://data/items/flour.tres" id="3_71nny"]
+[ext_resource type="Resource" path="res://data/items/spices.tres" id="4_txwrx"]
+[ext_resource type="Resource" path="res://data/items/mudwhisker_fry.tres" id="5_3rgj8"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_eyd4p"]
+
+[sub_resource type="Resource" id="Resource_yct5r"]
+script = ExtResource("1_cuhvt")
+item = ExtResource("2_xy41m")
+
+[sub_resource type="Resource" id="Resource_jjcg0"]
+script = ExtResource("1_cuhvt")
+item = ExtResource("3_71nny")
+
+[sub_resource type="Resource" id="Resource_0onwc"]
+script = ExtResource("1_cuhvt")
+item = ExtResource("4_txwrx")
+
+[resource]
+script = ExtResource("6_eyd4p")
+id = &"cook_mudwhisker_fry"
+output = ExtResource("5_3rgj8")
+ingredients = Array[ExtResource("1_cuhvt")]([SubResource("Resource_yct5r"), SubResource("Resource_jjcg0"), SubResource("Resource_0onwc")])
+skill = &"cooking"
+skill_level = 6
+xp = 48

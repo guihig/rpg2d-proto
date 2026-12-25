@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_cemsp"]
+[ext_resource type="Resource" path="res://data/items/strand_herring.tres" id="2_dj0ua"]
+[ext_resource type="Resource" path="res://data/items/flour.tres" id="3_juqyh"]
+[ext_resource type="Resource" path="res://data/items/egg.tres" id="4_4n460"]
+[ext_resource type="Resource" path="res://data/items/herring_pie.tres" id="5_30xsl"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_71bgg"]
+
+[sub_resource type="Resource" id="Resource_5r83r"]
+script = ExtResource("1_cemsp")
+item = ExtResource("2_dj0ua")
+count = 2
+
+[sub_resource type="Resource" id="Resource_t4xlb"]
+script = ExtResource("1_cemsp")
+item = ExtResource("3_juqyh")
+
+[sub_resource type="Resource" id="Resource_cyuuf"]
+script = ExtResource("1_cemsp")
+item = ExtResource("4_4n460")
+
+[resource]
+script = ExtResource("6_71bgg")
+id = &"cook_herring_pie"
+output = ExtResource("5_30xsl")
+ingredients = Array[ExtResource("1_cemsp")]([SubResource("Resource_5r83r"), SubResource("Resource_t4xlb"), SubResource("Resource_cyuuf")])
+skill = &"cooking"
+skill_level = 2
+xp = 24

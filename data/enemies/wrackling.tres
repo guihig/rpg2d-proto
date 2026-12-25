@@ -1,6 +1,7 @@
 [gd_resource type="Resource" script_class="EnemyData" format=3]
 
 [ext_resource type="Resource" path="res://data/loot_tables/wrackling.tres" id="1_6ad1u"]
+[ext_resource type="Resource" path="res://data/items/kelp_ribbon.tres" id="1_uaop7"]
 [ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_uaop7"]
 [ext_resource type="Script" path="res://src/entities/enemies/enemy_data.gd" id="3_qv3ur"]
 [ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="4_bq2ac"]
@@ -24,6 +25,8 @@ loot_table = ExtResource("1_6ad1u")
 gold_min = 1
 gold_max = 2
 gold_chance = 0.3
+food = ExtResource("1_uaop7")
+food_chance = 0.45
 aggro_range = 90.0
 leash_range = 190.0
 attack_range = 42.0

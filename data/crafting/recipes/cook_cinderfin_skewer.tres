@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_bxomp"]
+[ext_resource type="Resource" path="res://data/items/cinderfin.tres" id="2_ck5mh"]
+[ext_resource type="Resource" path="res://data/items/emberroot.tres" id="3_cg5nm"]
+[ext_resource type="Resource" path="res://data/items/cinderfin_skewer.tres" id="4_xiwtp"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="5_8248r"]
+
+[sub_resource type="Resource" id="Resource_shrer"]
+script = ExtResource("1_bxomp")
+item = ExtResource("2_ck5mh")
+
+[sub_resource type="Resource" id="Resource_c1ejp"]
+script = ExtResource("1_bxomp")
+item = ExtResource("3_cg5nm")
+
+[resource]
+script = ExtResource("5_8248r")
+id = &"cook_cinderfin_skewer"
+output = ExtResource("4_xiwtp")
+ingredients = Array[ExtResource("1_bxomp")]([SubResource("Resource_shrer"), SubResource("Resource_c1ejp")])
+skill = &"cooking"
+skill_level = 8
+xp = 60

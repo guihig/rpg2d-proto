@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_1uf6f"]
+[ext_resource type="Resource" path="res://data/items/crown_carp.tres" id="2_kn1j8"]
+[ext_resource type="Resource" path="res://data/items/sunscale.tres" id="3_qg8qx"]
+[ext_resource type="Resource" path="res://data/items/spices.tres" id="4_662iv"]
+[ext_resource type="Resource" path="res://data/items/crown_platter.tres" id="5_fa7ch"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_fpeun"]
+
+[sub_resource type="Resource" id="Resource_vlu8s"]
+script = ExtResource("1_1uf6f")
+item = ExtResource("2_kn1j8")
+
+[sub_resource type="Resource" id="Resource_2w7yt"]
+script = ExtResource("1_1uf6f")
+item = ExtResource("3_qg8qx")
+
+[sub_resource type="Resource" id="Resource_d3cl2"]
+script = ExtResource("1_1uf6f")
+item = ExtResource("4_662iv")
+count = 2
+
+[resource]
+script = ExtResource("6_fpeun")
+id = &"cook_crown_platter"
+output = ExtResource("5_fa7ch")
+ingredients = Array[ExtResource("1_1uf6f")]([SubResource("Resource_vlu8s"), SubResource("Resource_2w7yt"), SubResource("Resource_d3cl2")])
+skill = &"cooking"
+skill_level = 15
+xp = 102

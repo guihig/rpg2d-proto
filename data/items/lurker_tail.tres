@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="1_xuxt7"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_uu0dg"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cnr8m"]
+atlas = ExtResource("1_xuxt7")
+region = Rect2(64, 2352, 16, 16)
+
+[resource]
+script = ExtResource("2_uu0dg")
+id = &"lurker_tail"
+display_name = "Lurker Tail"
+icon = SubResource("AtlasTexture_cnr8m")
+rarity = 1
+stack_size = 99
+value = 9
+description = "The part that isn't teeth."

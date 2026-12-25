@@ -1,21 +1,51 @@
 [gd_resource type="Resource" script_class="FishingData" format=3]
 
-[ext_resource type="Resource" path="res://data/items/linen_pouch.tres" id="1_r5asf"]
-[ext_resource type="Resource" path="res://data/items/garnet.tres" id="2_f4lmt"]
-[ext_resource type="Resource" path="res://data/items/strand_herring.tres" id="3_qm53m"]
-[ext_resource type="Script" path="res://src/items/fishing/fishing_data.gd" id="4_4r0tq"]
+[ext_resource type="Resource" path="res://data/items/linen_pouch.tres" id="1_qtft4"]
+[ext_resource type="Resource" path="res://data/items/garnet.tres" id="2_2ppah"]
+[ext_resource type="Resource" path="res://data/items/strand_herring.tres" id="3_vonnk"]
+[ext_resource type="Script" path="res://src/items/fishing/fish_kind.gd" id="4_m8rlo"]
+[ext_resource type="Resource" path="res://data/items/silver_sprat.tres" id="5_1ywla"]
+[ext_resource type="Resource" path="res://data/items/sand_flounder.tres" id="6_qteo4"]
+[ext_resource type="Resource" path="res://data/items/ink_squid.tres" id="7_hvnva"]
+[ext_resource type="Script" path="res://src/items/fishing/fishing_data.gd" id="8_i7008"]
+
+[sub_resource type="Resource" id="Resource_jd2xj"]
+script = ExtResource("4_m8rlo")
+item = ExtResource("5_1ywla")
+skill_level = 2
+xp = 12
+weight = 45.0
+
+[sub_resource type="Resource" id="Resource_6eair"]
+script = ExtResource("4_m8rlo")
+item = ExtResource("6_qteo4")
+skill_level = 4
+xp = 26
+weight = 28.0
+strength = 1.1
+
+[sub_resource type="Resource" id="Resource_w87de"]
+script = ExtResource("4_m8rlo")
+item = ExtResource("7_hvnva")
+skill_level = 6
+xp = 55
+weight = 18.0
+night_only = true
+fight_chance = 1.0
+strength = 1.4
 
 [resource]
-script = ExtResource("4_4r0tq")
+script = ExtResource("8_i7008")
+others = Array[ExtResource("4_m8rlo")]([SubResource("Resource_jd2xj"), SubResource("Resource_6eair"), SubResource("Resource_w87de")])
 gold = Vector2i(4, 14)
-bag = ExtResource("1_r5asf")
+bag = ExtResource("1_qtft4")
 id = &"fish_herring"
 display_name = "Strand Herring"
 verb = "Fish"
-item = ExtResource("3_qm53m")
+item = ExtResource("3_vonnk")
 max_yield = 1
 skill = &"fishing"
 skill_level = 2
 xp = 13
 tool = &"rod"
-gem = ExtResource("2_f4lmt")
+gem = ExtResource("2_2ppah")

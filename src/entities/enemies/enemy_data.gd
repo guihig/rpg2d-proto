@@ -31,6 +31,9 @@ const ROLE_NAMES: Dictionary[int, String] = {MELEE: "Melee", RANGED: "Ranged", C
 @export_range(0.0, 1.0) var gold_chance: float = 1.0
 ## The body it leaves, to be skinned (null = none).
 @export var carcass: GatherData
+## What it leaves for the pot (Cooking), and how often.
+@export var food: ItemData
+@export_range(0.0, 1.0) var food_chance: float = 0.0
 ## Starts chasing when the player is this close (px).
 @export var aggro_range: float = 110.0
 ## Gives up when the player is farther than this (px).

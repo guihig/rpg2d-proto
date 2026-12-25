@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_1mejf"]
+[ext_resource type="Resource" path="res://data/items/old_pike.tres" id="2_3pw35"]
+[ext_resource type="Resource" path="res://data/items/flour.tres" id="3_imhkc"]
+[ext_resource type="Resource" path="res://data/items/egg.tres" id="4_iwofy"]
+[ext_resource type="Resource" path="res://data/items/pike_dumplings.tres" id="5_bbydn"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_7wol5"]
+
+[sub_resource type="Resource" id="Resource_iih74"]
+script = ExtResource("1_1mejf")
+item = ExtResource("2_3pw35")
+
+[sub_resource type="Resource" id="Resource_jlp1e"]
+script = ExtResource("1_1mejf")
+item = ExtResource("3_imhkc")
+
+[sub_resource type="Resource" id="Resource_5051r"]
+script = ExtResource("1_1mejf")
+item = ExtResource("4_iwofy")
+
+[resource]
+script = ExtResource("6_7wol5")
+id = &"cook_pike_dumplings"
+output = ExtResource("5_bbydn")
+ingredients = Array[ExtResource("1_1mejf")]([SubResource("Resource_iih74"), SubResource("Resource_jlp1e"), SubResource("Resource_5051r")])
+skill = &"cooking"
+skill_level = 6
+xp = 48

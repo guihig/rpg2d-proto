@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_jgxq3"]
+[ext_resource type="Resource" path="res://data/items/amber_shrimp.tres" id="2_1wcup"]
+[ext_resource type="Resource" path="res://data/items/egg.tres" id="3_0f61e"]
+[ext_resource type="Resource" path="res://data/items/spices.tres" id="4_uw1es"]
+[ext_resource type="Resource" path="res://data/items/shrimp_bowl.tres" id="5_euwf5"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_vfder"]
+
+[sub_resource type="Resource" id="Resource_p84pv"]
+script = ExtResource("1_jgxq3")
+item = ExtResource("2_1wcup")
+count = 3
+
+[sub_resource type="Resource" id="Resource_7eex7"]
+script = ExtResource("1_jgxq3")
+item = ExtResource("3_0f61e")
+
+[sub_resource type="Resource" id="Resource_acbfq"]
+script = ExtResource("1_jgxq3")
+item = ExtResource("4_uw1es")
+
+[resource]
+script = ExtResource("6_vfder")
+id = &"cook_shrimp_bowl"
+output = ExtResource("5_euwf5")
+ingredients = Array[ExtResource("1_jgxq3")]([SubResource("Resource_p84pv"), SubResource("Resource_7eex7"), SubResource("Resource_acbfq")])
+skill = &"cooking"
+skill_level = 11
+xp = 78

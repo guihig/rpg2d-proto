@@ -1,6 +1,7 @@
 [gd_resource type="Resource" script_class="EnemyData" format=3]
 
 [ext_resource type="Resource" path="res://data/loot_tables/gull.tres" id="1_7vxmm"]
+[ext_resource type="Resource" path="res://data/items/egg.tres" id="1_smit2"]
 [ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_smit2"]
 [ext_resource type="Script" path="res://src/entities/enemies/enemy_data.gd" id="3_l2dht"]
 [ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="4_mr0u5"]
@@ -25,6 +26,8 @@ loot_table = ExtResource("1_7vxmm")
 gold_min = 2
 gold_max = 5
 gold_chance = 0.5
+food = ExtResource("1_smit2")
+food_chance = 0.4
 leash_range = 210.0
 attack_range = 62.0
 attack_cooldown = 1.7

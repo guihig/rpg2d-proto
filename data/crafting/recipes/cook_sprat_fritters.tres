@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_67tcp"]
+[ext_resource type="Resource" path="res://data/items/silver_sprat.tres" id="2_vm4r4"]
+[ext_resource type="Resource" path="res://data/items/flour.tres" id="3_uusb2"]
+[ext_resource type="Resource" path="res://data/items/sprat_fritters.tres" id="4_ev411"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="5_amedl"]
+
+[sub_resource type="Resource" id="Resource_xcnxf"]
+script = ExtResource("1_67tcp")
+item = ExtResource("2_vm4r4")
+count = 2
+
+[sub_resource type="Resource" id="Resource_edmub"]
+script = ExtResource("1_67tcp")
+item = ExtResource("3_uusb2")
+
+[resource]
+script = ExtResource("5_amedl")
+id = &"cook_sprat_fritters"
+output = ExtResource("4_ev411")
+ingredients = Array[ExtResource("1_67tcp")]([SubResource("Resource_xcnxf"), SubResource("Resource_edmub")])
+skill = &"cooking"
+skill_level = 2
+xp = 24

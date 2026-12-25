@@ -3,12 +3,15 @@ extends Node2D
 ## A campfire to rest at (open world phase 8): in Haven and at the outposts.
 ## Resting skips the world clock to dawn (at night) or to nightfall (by day),
 ## heals you, regrows picked herbs and veins and lets emptied camps come back.
+## The pot beside it (CookPot) is for cooking.
 ## The screen fades to black meanwhile (the game is paused).
 
 ## The hours a rest wakes you at.
 const DAWN: float = 6.0
 const NIGHTFALL: float = 20.0
 const FADE: float = 0.5
+## Where the pot stands.
+const POT_AT: Vector2 = Vector2(15, 9)
 
 var _interactable: Interactable
 var _resting: bool = false
@@ -28,6 +31,10 @@ func _ready() -> void:
 	_interactable.interacted.connect(func(_player: Node2D) -> void: rest())
 	add_child(_interactable)
 	add_child(FireSound.new())
+	var pot: CookPot = CookPot.new()
+	pot.name = "CookPot"
+	pot.position = POT_AT
+	add_child(pot)
 	_update_prompt()
 
 

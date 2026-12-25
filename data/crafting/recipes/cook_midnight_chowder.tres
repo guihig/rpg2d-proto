@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_bik67"]
+[ext_resource type="Resource" path="res://data/items/dusk_loach.tres" id="2_fm4o5"]
+[ext_resource type="Resource" path="res://data/items/lantern_guppy.tres" id="3_r44bf"]
+[ext_resource type="Resource" path="res://data/items/flour.tres" id="4_deim2"]
+[ext_resource type="Resource" path="res://data/items/midnight_chowder.tres" id="5_hjyix"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_i7nln"]
+
+[sub_resource type="Resource" id="Resource_m0mtx"]
+script = ExtResource("1_bik67")
+item = ExtResource("2_fm4o5")
+
+[sub_resource type="Resource" id="Resource_kg7j6"]
+script = ExtResource("1_bik67")
+item = ExtResource("3_r44bf")
+
+[sub_resource type="Resource" id="Resource_thquu"]
+script = ExtResource("1_bik67")
+item = ExtResource("4_deim2")
+
+[resource]
+script = ExtResource("6_i7nln")
+id = &"cook_midnight_chowder"
+output = ExtResource("5_hjyix")
+ingredients = Array[ExtResource("1_bik67")]([SubResource("Resource_m0mtx"), SubResource("Resource_kg7j6"), SubResource("Resource_thquu")])
+skill = &"cooking"
+skill_level = 5
+xp = 42

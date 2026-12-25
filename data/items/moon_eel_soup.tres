@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="MealData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="1_f2sw7"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="2_r3smb"]
+[ext_resource type="Script" path="res://src/items/cooking/meal_data.gd" id="3_mob65"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8epta"]
+atlas = ExtResource("1_f2sw7")
+region = Rect2(96, 2368, 16, 16)
+
+[sub_resource type="Resource" id="Resource_8t38h"]
+script = ExtResource("2_r3smb")
+stat = &"crit_chance"
+flat = 0.04
+
+[resource]
+script = ExtResource("3_mob65")
+modifiers = Array[ExtResource("2_r3smb")]([SubResource("Resource_8t38h")])
+id = &"moon_eel_soup"
+display_name = "Moon Eel Soup"
+icon = SubResource("AtlasTexture_8epta")
+rarity = 2
+stack_size = 10
+value = 36
+description = "You see better in the dark afterwards. Or think you do."

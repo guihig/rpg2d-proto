@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="1_c44aq"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_wtbg5"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_otoov"]
+atlas = ExtResource("1_c44aq")
+region = Rect2(48, 2336, 16, 16)
+
+[resource]
+script = ExtResource("2_wtbg5")
+id = &"sand_flounder"
+display_name = "Sand Flounder"
+icon = SubResource("AtlasTexture_otoov")
+rarity = 1
+stack_size = 99
+value = 10
+description = "Both eyes on you."
