@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_8f0bd"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_d3y2d"]
+[ext_resource type="Resource" path="res://data/items/palmheart_cordial.tres" id="3_41x7s"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="4_vsrfh"]
+
+[sub_resource type="Resource" id="Resource_8gjtl"]
+script = ExtResource("1_8f0bd")
+kind = 1
+target = &"hushcap"
+count = 5
+label = "Hushcaps"
+
+[resource]
+script = ExtResource("4_vsrfh")
+id = &"mirelle_3_hush"
+title = "The Quiet Kind"
+giver = "Mirelle Sapwell"
+objectives = Array[ExtResource("1_8f0bd")]([SubResource("Resource_8gjtl")])
+requires = Array[StringName]([&"mirelle_2_nectar"])
+offer_lines = PackedStringArray("Over the Long Swallow grows a mushroom that eats noise. Hushcap.", "Five of them. Herbalism 10. You\'ll know the place, you\'ll hear nothing at all.")
+reminder_lines = PackedStringArray("Five hushcaps from Drumhollow, on the leaf mould under the old trees.")
+complete_lines = PackedStringArray("...Sorry, I had the jar open. I said thank you. Twice.")
+reward_gold = 170
+reward_xp = 430
+reward_items = Array[ExtResource("2_d3y2d")]([ExtResource("3_41x7s"), ExtResource("3_41x7s")])
+reward_gear_tier = 2

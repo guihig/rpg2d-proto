@@ -251,7 +251,7 @@ func test_wren_and_her_cauldron_are_in_haven() -> void:
 	await _load_world()
 	var wren: Npc = world.get_node(^"World/Herbalist")
 	assert_eq(world.zone_at(wren.global_position).id, &"haven")
-	assert_eq(QuestDB.quests_for(wren.display_name).size(), 4, "Wren has four quests")
+	assert_eq(QuestDB.quests_for(wren.display_name).size(), 5, "Wren has five quests")
 	var cauldron: Npc = world.get_node(^"World/Cauldron")
 	cauldron.interacted.emit(cauldron)
 	var screen: CraftScreen = world.get_node(^"CraftScreen")

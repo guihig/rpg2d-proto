@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Resource" path="res://data/loot_tables/drumhand.tres" id="1_flt5a"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_roxxv"]
+[ext_resource type="Script" path="res://src/entities/enemies/enemy_data.gd" id="3_lf1m8"]
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="4_37mj0"]
+[ext_resource type="Resource" path="res://data/spells/heartbeat.tres" id="5_37mj0"]
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="5_48348"]
+[ext_resource type="Resource" path="res://data/spells/deep_drum.tres" id="6_48348"]
+[ext_resource type="Resource" path="res://data/spells/drumroll.tres" id="7_m238o"]
+
+[sub_resource type="Resource" id="Resource_m238o"]
+script = ExtResource("5_48348")
+max_hp = 267
+attack = 4
+defense = 4
+move_speed = 38.0
+crit_chance = 0.0
+
+[resource]
+script = ExtResource("3_lf1m8")
+id = &"drumhand"
+display_name = "Drumhand"
+roles = 4
+voice = &"folk"
+stats = SubResource("Resource_m238o")
+xp = 37
+skill_xp_scale = 0.18
+level = 11
+loot_table = ExtResource("1_flt5a")
+gold_min = 8
+gold_max = 16
+gold_chance = 0.55
+aggro_range = 155.0
+leash_range = 260.0
+attack_range = 138.0
+attack_cooldown = 1.5
+preferred_distance = 100.0
+spells = Array[ExtResource("4_37mj0")]([ExtResource("5_37mj0"), ExtResource("6_48348"), ExtResource("7_m238o")])

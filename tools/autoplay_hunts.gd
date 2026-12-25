@@ -1,0 +1,59 @@
+extends RefCounted
+## Where tools/autoplay.gd hunts: every region, and what a hero brings there.
+
+## Open-world hunts: mode -> [character level, region id, start marker,
+## best weapon rarity the bot gets for its class (what a player would have found)].
+const HUNTS: Dictionary = {
+	"meadow": [2, &"hearthmeadow", &"WaystoneBurrows", 0],
+	"wood": [4, &"whisperwood", &"WaystoneThornwatch", 1],
+	"mire": [6, &"mirefen", &"WaystoneMirestead", 2],
+	"ridge": [8, &"ashen_ridge", &"WaystoneEmberwatch", 2],
+	"coast": [9, &"saltwind_coast", &"WaystoneBrokenMasts", 1],
+	"palms": [11, &"palmshade", &"WaystoneGreenwell", 1],
+	"dunes": [12, &"gildsand", &"WaystoneHalfmoonDig", 2],
+	"mesa": [14, &"redstep_mesa", &"WaystoneHighstep", 2],
+	"drift": [2, &"driftholm", &"WaystoneSaltcroft", 0],
+	"kelp": [5, &"kelpmoor", &"WaystonePeatholm", 1],
+	"bell": [7, &"bellcliff", &"WaystoneBellwatch", 2],
+	"storm": [10, &"stormshoal", &"WaystoneLastlight", 2],
+	"fern": [5, &"fernreach", &"WaystoneFiddlehead", 1],
+	"bloom": [8, &"blossomdeep", &"WaystonePetalfold", 2],
+	"drum": [11, &"drumhollow", &"WaystoneSoftstep", 1],
+	"thunder": [14, &"thunderroot", &"WaystoneRodwatch", 2],
+}
+## Hunts past level 9: the hero wears gear of the second tier.
+const SECOND_TIER: Array[String] = ["coast", "palms", "dunes", "mesa", "drum", "thunder"]
+## "gather": Herbalism and Mining XP for the level a player would have by each zone
+## (levels 1, 3, 5, 7, 9, 11, 13, 15, then the Skerrows; XpCurve.skill_xp_for_level).
+const GATHER_XP: Dictionary = {
+	"meadow": 0,
+	"wood": 174,
+	"mire": 388,
+	"ridge": 650,
+	"coast": 969,
+	"palms": 1358,
+	"dunes": 1833,
+	"mesa": 2411,
+	"drift": 0,
+	"kelp": 174,
+	"bell": 388,
+	"storm": 650,
+	"fern": 174,
+	"bloom": 650,
+	"drum": 1358,
+	"thunder": 2411,
+}
+## Mode -> the scene of its land, unless that is the Hearthlands.
+const SCENES: Dictionary[String, Array] = {
+	"res://src/world/overworld/amberlands.tscn": ["coast", "palms", "dunes", "mesa"],
+	"res://src/world/overworld/skerrows.tscn": ["drift", "kelp", "bell", "storm"],
+	"res://src/world/overworld/greenmaw.tscn": ["fern", "bloom", "drum", "thunder"],
+}
+const HOME: String = "res://src/world/overworld/overworld.tscn"
+
+
+static func scene(mode: String) -> String:
+	for path: String in SCENES:
+		if mode in SCENES[path]:
+			return path
+	return HOME

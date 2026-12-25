@@ -10,6 +10,7 @@ region = Rect2(144, 2896, 16, 16)
 
 [resource]
 script = ExtResource("3_m3ua2")
+plant_name = "Corn"
 crop = ExtResource("1_srq77")
 min_yield = 3
 level = 10

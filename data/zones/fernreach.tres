@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ZoneData" format=3]
+
+[ext_resource type="Script" path="res://src/world/overworld/zone_data.gd" id="1_bv3c5"]
+
+[resource]
+script = ExtResource("1_bv3c5")
+id = &"fernreach"
+display_name = "Fernreach"
+hearts = PackedVector3Array(28, 18, 42, 76, 14, 40, 96, 44, 26)
+label = Vector2i(60, 30)
+level_min = 4
+level_max = 7
+tint = Color(0.92, 0.98, 0.9, 1)

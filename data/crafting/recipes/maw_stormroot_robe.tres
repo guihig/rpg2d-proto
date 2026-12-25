@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_wbv4x"]
+[ext_resource type="Resource" path="res://data/items/red_gold_bar.tres" id="2_dv451"]
+[ext_resource type="Resource" path="res://data/items/stormroot.tres" id="3_lnwpf"]
+[ext_resource type="Resource" path="res://data/items/spider_silk.tres" id="4_vd4dv"]
+[ext_resource type="Resource" path="res://data/items/stormroot_robe.tres" id="5_lw7pi"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_ilurx"]
+
+[sub_resource type="Resource" id="Resource_gwela"]
+script = ExtResource("1_wbv4x")
+item = ExtResource("2_dv451")
+count = 5
+
+[sub_resource type="Resource" id="Resource_47tgb"]
+script = ExtResource("1_wbv4x")
+item = ExtResource("3_lnwpf")
+count = 8
+
+[sub_resource type="Resource" id="Resource_4i1iu"]
+script = ExtResource("1_wbv4x")
+item = ExtResource("4_vd4dv")
+count = 16
+
+[resource]
+script = ExtResource("6_ilurx")
+id = &"maw_stormroot_robe"
+output = ExtResource("5_lw7pi")
+ingredients = Array[ExtResource("1_wbv4x")]([SubResource("Resource_gwela"), SubResource("Resource_47tgb"), SubResource("Resource_4i1iu")])
+gold_cost = 750
+skill_level = 12
+xp = 720

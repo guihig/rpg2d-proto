@@ -10,13 +10,14 @@ region = Rect2(96, 2896, 16, 16)
 
 [resource]
 script = ExtResource("3_q6f7a")
+plant_name = "Strawberry"
 crop = ExtResource("1_dhx4v")
 min_yield = 3
 max_yield = 5
 level = 6
 xp = 58
 hours = 18.0
-lands = Array[StringName]([&"hearthlands"])
+lands = Array[StringName]([&"hearthlands", &"greenmaw"])
 young = Rect2(32, 2864, 16, 16)
 ripe = Rect2(160, 2864, 16, 16)
 id = &"seed_strawberry"

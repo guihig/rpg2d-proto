@@ -10,6 +10,7 @@ region = Rect2(64, 2896, 16, 16)
 
 [resource]
 script = ExtResource("3_wv3ic")
+plant_name = "Turnip"
 crop = ExtResource("1_eh38k")
 min_yield = 3
 max_yield = 5

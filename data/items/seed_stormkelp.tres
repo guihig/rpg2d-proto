@@ -10,6 +10,7 @@ region = Rect2(96, 2912, 16, 16)
 
 [resource]
 script = ExtResource("3_vcbib")
+plant_name = "Stormkelp"
 crop = ExtResource("1_nnup3")
 level = 9
 xp = 98

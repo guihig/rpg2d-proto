@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="RecipeBook" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="1_eiv5i"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/maw_linen_pouch.tres" id="2_7ld2o"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/maw_travelers_satchel.tres" id="3_jo7hk"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/maw_tent_kit.tres" id="4_adcdo"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/maw_camp_kit.tres" id="5_kbbeg"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/maw_hide_quiver.tres" id="6_ob8d8"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/maw_delvers_pack.tres" id="7_on03s"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/maw_fernweave_hood.tres" id="8_pgudj"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/maw_fernweave_mantle.tres" id="9_0543l"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/maw_fernweave_robe.tres" id="10_18uif"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/maw_fernweave_leggings.tres" id="11_oxtg1"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/maw_fernweave_sandals.tres" id="12_nxnvm"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/maw_petalfall_cloak.tres" id="13_w5r3l"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/maw_drumhide_mask.tres" id="14_txlk1"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/maw_drumhide_spaulders.tres" id="15_w44v0"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/maw_drumhide_vest.tres" id="16_fwdqs"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/maw_drumhide_kilt.tres" id="17_0cme2"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/maw_drumhide_boots.tres" id="18_fovtk"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/maw_thunderhide_cape.tres" id="19_1xvav"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_book.gd" id="20_wnrej"]
+
+[resource]
+script = ExtResource("20_wnrej")
+id = &"maw_workbench"
+display_name = "Papo's Workbench"
+skill = &"leatherworking"
+greeting = "Sit, sit. The damp is good for the leather. Bad for the chair."
+recipes = Array[ExtResource("1_eiv5i")]([ExtResource("2_7ld2o"), ExtResource("3_jo7hk"), ExtResource("4_adcdo"), ExtResource("5_kbbeg"), ExtResource("6_ob8d8"), ExtResource("7_on03s"), ExtResource("8_pgudj"), ExtResource("9_0543l"), ExtResource("10_18uif"), ExtResource("11_oxtg1"), ExtResource("12_nxnvm"), ExtResource("13_w5r3l"), ExtResource("14_txlk1"), ExtResource("15_w44v0"), ExtResource("16_fwdqs"), ExtResource("17_0cme2"), ExtResource("18_fovtk"), ExtResource("19_1xvav")])

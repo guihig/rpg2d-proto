@@ -4,8 +4,8 @@ extends RefCounted
 ## them) and the quests. A new land's herb needs a row in HERBS; its merchant one in SHOPS.
 ##
 ## Balance: a bed is busy for 10 to 30 minutes of play, half that if watered, and six potato
-## beds pay one level at the start. A harvest sells for three to five times its seeds, about
-## 20 to 40 gold a bed: a side income, less than a few minutes of mining. Herbs come
+## beds pay almost two levels at the start. A harvest sells for two to four times what its
+## seeds cost, 8 to 30 gold a bed: a side income next to hunting or mining. Herbs come
 ## 2-4 a bed, two or three wild patches' worth without the walk, but their seeds only
 ## drop from the wild ones.
 
@@ -25,6 +25,7 @@ const YOUNG_HERB: int = 15
 const HEARTH: StringName = &"hearthlands"
 const SKERRY: StringName = &"skerrows"
 const AMBER: StringName = &"amberlands"
+const MAW: StringName = &"greenmaw"
 ## [id, name, rarity, value, text], in the order of the icons.
 const CROPS: Array[Array] = [
 	[&"potato", "Potato", 0, 2, "Plain, round and always there for you."],
@@ -36,20 +37,20 @@ const CROPS: Array[Array] = [
 	[&"corn", "Corn", 1, 8, "Every row has an even number. Go on, count."],
 	[&"melon", "Melon", 1, 20, "Mostly water, and all of it good."],
 ]
-## [crop, name, farming level, xp, hours, min, max, the land it likes, value of the seeds,
+## [crop, name, farming level, xp, hours, min, max, the lands it likes, value of the seeds,
 ## young, ripe (columns of GROWING)], in the order of the bags.
 const VEGETABLES: Array[Array] = [
-	[&"flour", "Wheat Seeds", 2, 30, 10.0, 3, 5, HEARTH, 1, GRAIN, 6],
-	[&"potato", "Seed Potatoes", 1, 25, 12.0, 3, 5, HEARTH, 1, LEAFY, 4],
-	[&"onion", "Onion Sets", 2, 30, 12.0, 3, 5, SKERRY, 1, LEAFY, 5],
-	[&"carrot", "Carrot Seeds", 3, 36, 14.0, 3, 5, HEARTH, 1, LEAFY, 7],
-	[&"turnip", "Turnip Seeds", 4, 42, 16.0, 3, 5, SKERRY, 1, LEAFY, 8],
-	[&"beans", "Bean Seeds", 5, 50, 18.0, 3, 5, SKERRY, 2, VINE, 9],
-	[&"strawberry", "Strawberry Seeds", 6, 58, 18.0, 3, 5, HEARTH, 2, VINE, 10],
-	[&"spices", "Pepper Seeds", 7, 68, 20.0, 3, 5, AMBER, 2, LEAFY, 11],
-	[&"pumpkin", "Pumpkin Seeds", 8, 90, 30.0, 1, 2, HEARTH, 3, VINE, 12],
-	[&"corn", "Corn Seeds", 10, 110, 24.0, 3, 4, AMBER, 3, GRAIN, 13],
-	[&"melon", "Melon Seeds", 12, 145, 32.0, 1, 2, AMBER, 4, VINE, 14],
+	[&"flour", "Wheat Seeds", 2, 30, 10.0, 3, 5, [HEARTH], 1, GRAIN, 6],
+	[&"potato", "Seed Potatoes", 1, 25, 12.0, 3, 5, [HEARTH], 1, LEAFY, 4],
+	[&"onion", "Onion Sets", 2, 30, 12.0, 3, 5, [SKERRY], 1, LEAFY, 5],
+	[&"carrot", "Carrot Seeds", 3, 36, 14.0, 3, 5, [HEARTH], 1, LEAFY, 7],
+	[&"turnip", "Turnip Seeds", 4, 42, 16.0, 3, 5, [SKERRY], 1, LEAFY, 8],
+	[&"beans", "Bean Seeds", 5, 50, 18.0, 3, 5, [SKERRY, MAW], 2, VINE, 9],
+	[&"strawberry", "Strawberry Seeds", 6, 58, 18.0, 3, 5, [HEARTH, MAW], 2, VINE, 10],
+	[&"spices", "Pepper Seeds", 7, 68, 20.0, 3, 5, [AMBER, MAW], 2, LEAFY, 11],
+	[&"pumpkin", "Pumpkin Seeds", 8, 90, 30.0, 1, 2, [HEARTH], 3, VINE, 12],
+	[&"corn", "Corn Seeds", 10, 110, 24.0, 3, 4, [AMBER], 3, GRAIN, 13],
+	[&"melon", "Melon Seeds", 12, 145, 32.0, 1, 2, [AMBER], 4, VINE, 14],
 ]
 ## [herb, name, farming level, xp, the lands it grows in], bags after the vegetables'.
 const HERBS: Array[Array] = [
@@ -66,7 +67,13 @@ const HERBS: Array[Array] = [
 	[&"bellheather", "Bell Heather Seeds", 7, 72, [SKERRY]],
 	[&"stormkelp", "Stormkelp Spores", 9, 98, [SKERRY]],
 	[&"moorcotton", "Moor Cotton Seeds", 4, 45, [SKERRY]],
+	[&"fiddlehead", "Fiddlehead Spores", 4, 45, [MAW]],
+	[&"nectarcup", "Nectarcup Seeds", 7, 72, [MAW]],
+	[&"hushcap", "Hushcap Spores", 10, 110, [MAW]],
+	[&"stormroot", "Stormroot Cuttings", 14, 180, [MAW]],
 ]
+## Plants with another name than what they give.
+const PLANTS: Dictionary[StringName, String] = {&"flour": "Wheat", &"spices": "Peppers"}
 const HERB_HOURS: float = 24.0
 const HERB_YIELD: Array[int] = [2, 4]
 ## How often a wild herb drops its seeds.
@@ -94,6 +101,7 @@ const SHOPS: Dictionary[StringName, Array] = {
 		&"corn",
 		&"melon"
 	],
+	&"maw_merchant": [&"potato", &"flour", &"onion", &"beans", &"strawberry", &"spices"],
 	&"amber_merchant": [&"onion", &"flour", &"spices", &"pumpkin", &"corn", &"melon"],
 }
 const HP: StringName = &"max_hp"
@@ -297,7 +305,7 @@ func build_seeds(items: Dictionary[StringName, ItemData]) -> void:
 		seeds.hours = def[4]
 		seeds.min_yield = def[5]
 		seeds.max_yield = def[6]
-		seeds.lands = [def[7]]
+		seeds.lands.assign(def[7])
 		seeds.young = _cell(Vector2i(def[9], GROWING))
 		seeds.ripe = _cell(Vector2i(def[10], GROWING))
 		items[_seed_id(def[0])] = _bag(seeds, def, i, def[8])
@@ -359,6 +367,7 @@ func _seed_id(crop: StringName) -> StringName:
 func _seeds(def: Array, items: Dictionary[StringName, ItemData]) -> SeedData:
 	var seeds: SeedData = SeedData.new()
 	seeds.crop = items[def[0]]
+	seeds.plant_name = PLANTS.get(def[0], seeds.crop.display_name)
 	seeds.level = def[2]
 	seeds.xp = def[3]
 	return seeds

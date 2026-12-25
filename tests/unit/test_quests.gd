@@ -60,7 +60,8 @@ func _homestead_places() -> Array[StringName]:
 	home.plots.append(Lands.HOME)
 	for room: HomeRoomData in HomeCatalog.open().rooms:
 		home.rooms.append(room.id)
-	return home.places()
+	# A dug bed, and what comes out of it.
+	return home.places() + ([&"own_bed", &"grown_herb"] as Array[StringName])
 
 
 func test_every_quest_giver_lives_somewhere() -> void:

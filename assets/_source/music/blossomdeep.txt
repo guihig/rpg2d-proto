@@ -1,0 +1,39 @@
+# Blossomdeep: a slow waltz for flowers that turn to look at you
+bpm 108
+beats 3
+room 0.75 0.38
+play I A B A C A
+voice harp harp vol=-8 pan=-0.3 oct=3 echo=0.2
+voice low cello vol=-13 oct=2
+voice pad strings vol=-17 pan=0.2 fold=g3
+voice lead flute vol=-9 pan=0.1 echo=0.25
+voice bell bell vol=-14 pan=0.4 echo=0.4
+voice deep horn vol=-14 pan=-0.1
+
+part I
+chords D | G | D | A
+harp@.5 ~ 1 5 8 10 8 5
+bell - - a5 | d6*3 | - - f#5 | e5*3
+
+part A
+chords D | D | G | G | Bm | G | A | A | D | D | G | G | Bm | A | D | D
+harp@.5 ~ 1 5 8 10 8 5
+low@3 ~ 1
+pad@3 ~ 1+3+5
+lead a4*2 d5 | e5*2 f#5 | g5*2 d5 | b4*3 | d5*2 f#5 | g5*1.5 f#5*.5 e5 | e5*3 | - - a4 | a4*2 d5 | e5*2 f#5 | b5*2 a5 | g5*3 | f#5*1.5 e5*.5 d5 | c#5*2 e5 | d5*3 | - - -
+bell -*3 | -*3 | -*3 | - d6 b5 | -*3 | -*3 | - e6 c#6 | -*3 | -*3 | -*3 | -*3 | - d6 g6 | -*3 | -*3 | - a5 d6 | f#6*3
+
+part B
+chords Bm | G | D | A | Bm | G | Em | A
+harp@.5 ~ 1 5 8 5 10 8
+low@3 ~ 1
+pad@3 ~ 1+3+5
+deep f#4*2 b4 | d5*3 | a4*2 f#4 | e4*3 | f#4*2 b4 | d5*2 e5 | g4*2 b4 | a4*3
+bell - b5 d6 | -*3 | - a5 f#5 | -*3 | - b5 d6 | -*3 | - g5 b5 | - e6 a5
+
+part C
+chords G | D | Em | Bm | G | D | A | A
+harp@.5 ~ 5 8 10 12 10 8
+low@3 ~ 1
+pad@3 ~ 1+3+5
+lead b5*2 g5 | a5*2 f#5 | g5*2 e5 | f#5*3 | b5*2 d6 | a5*2 d5 | e5*1.5 f#5*.5 g5 | a5*3

@@ -3,6 +3,8 @@ extends ItemData
 ## A bag of seeds for one garden bed (tools/content/farm_content.gd): what grows from it,
 ## how long that takes and what it pays. GardenBed grows it.
 
+## What grows in the bed ("Wheat", which gives flour).
+@export var plant_name: String = ""
 ## What you harvest, and how much of it.
 @export var crop: ItemData
 @export var min_yield: int = 2

@@ -10,6 +10,7 @@ region = Rect2(32, 2912, 16, 16)
 
 [resource]
 script = ExtResource("3_ydomk")
+plant_name = "Sunspine"
 crop = ExtResource("1_tvsge")
 level = 13
 xp = 160

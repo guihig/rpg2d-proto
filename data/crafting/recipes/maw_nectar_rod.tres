@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_odc1y"]
+[ext_resource type="Resource" path="res://data/items/steel_bar.tres" id="2_24gdu"]
+[ext_resource type="Resource" path="res://data/items/nectarcup.tres" id="3_nhvey"]
+[ext_resource type="Resource" path="res://data/items/shade_essence.tres" id="4_op84l"]
+[ext_resource type="Resource" path="res://data/items/nectar_rod.tres" id="5_nky66"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_ahu7v"]
+
+[sub_resource type="Resource" id="Resource_474ri"]
+script = ExtResource("1_odc1y")
+item = ExtResource("2_24gdu")
+
+[sub_resource type="Resource" id="Resource_j5s0c"]
+script = ExtResource("1_odc1y")
+item = ExtResource("3_nhvey")
+count = 4
+
+[sub_resource type="Resource" id="Resource_m2l03"]
+script = ExtResource("1_odc1y")
+item = ExtResource("4_op84l")
+count = 2
+
+[resource]
+script = ExtResource("6_ahu7v")
+id = &"maw_nectar_rod"
+output = ExtResource("5_nky66")
+ingredients = Array[ExtResource("1_odc1y")]([SubResource("Resource_474ri"), SubResource("Resource_j5s0c"), SubResource("Resource_m2l03")])
+gold_cost = 50
+skill_level = 4
+xp = 100

@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_01oth"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_b57bd"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_jtw73"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_gkt5n"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7xhq3"]
+atlas = ExtResource("2_b57bd")
+region = Rect2(16, 3376, 16, 16)
+
+[sub_resource type="Resource" id="Resource_3wyue"]
+script = ExtResource("3_jtw73")
+stat = &"magic"
+flat = 6.0
+
+[sub_resource type="Resource" id="Resource_k5vgi"]
+script = ExtResource("3_jtw73")
+stat = &"defense"
+flat = 5.0
+
+[sub_resource type="Resource" id="Resource_q15gw"]
+script = ExtResource("3_jtw73")
+stat = &"max_hp"
+flat = 12.0
+
+[resource]
+script = ExtResource("4_gkt5n")
+slot = 5
+modifiers = Array[ExtResource("3_jtw73")]([SubResource("Resource_3wyue"), SubResource("Resource_k5vgi"), SubResource("Resource_q15gw")])
+affix_pool = ExtResource("1_01oth")
+look = &"stormroot_robe"
+tier = 2
+id = &"stormroot_robe"
+display_name = "Stormroot Robe"
+icon = SubResource("AtlasTexture_7xhq3")
+rarity = 3
+value = 300
+description = "The sky, the moment after."

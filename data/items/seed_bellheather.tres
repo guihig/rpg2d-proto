@@ -10,6 +10,7 @@ region = Rect2(80, 2912, 16, 16)
 
 [resource]
 script = ExtResource("3_gtc80")
+plant_name = "Bell Heather"
 crop = ExtResource("1_pwyvo")
 level = 7
 xp = 72

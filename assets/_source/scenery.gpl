@@ -264,3 +264,90 @@ Columns: 6
 196 226 104	bile1
 108 148  54	bile2
 142 182  74	bile3
+# The Greenmaw.
+ 22  58  48	jungle0
+ 42  98  56	jungle1
+ 52 114  58	jungle2
+ 68 134  62	jungle3
+106 170  74	jungle4
+ 42  54  76	bloom0
+ 70 112  90	bloom1
+ 82 128  96	bloom2
+102 148 106	bloom3
+152 186 128	bloom4
+ 32  36  44	mould0
+ 66  78  58	mould1
+ 76  88  64	mould2
+ 92 104  70	mould3
+128 132  84	mould4
+ 26  36  62	thunder0
+ 50  78  96	thunder1
+ 60  90 106	thunder2
+ 76 106 118	thunder3
+116 150 150	thunder4
+ 24  34  40	mossrock0
+ 44  64  62	mossrock1
+ 72  96  78	mossrock2
+106 130  96	mossrock3
+150 166 118	mossrock4
+198 204 152	mossrock5
+ 24  26  50	ruinstone0
+ 46  52  84	ruinstone1
+ 72  82 112	ruinstone2
+104 116 142	ruinstone3
+144 156 172	ruinstone4
+194 204 206	ruinstone5
+ 16  42  44	kapok0
+ 24  74  60	kapok1
+ 36 110  64	kapok2
+ 74 150  66	kapok3
+130 192  78	kapok4
+204 230 120	kapok5
+ 14  48  50	fernleaf0
+ 24  86  72	fernleaf1
+ 40 126  82	fernleaf2
+ 82 166  88	fernleaf3
+144 206 104	fernleaf4
+214 236 146	fernleaf5
+ 74  24  72	pinkpetal0
+134  46 108	pinkpetal1
+192  72 132	pinkpetal2
+234 114 154	pinkpetal3
+250 166 182	pinkpetal4
+255 220 216	pinkpetal5
+ 96  40  42	sunpetal0
+162  70  46	sunpetal1
+216 112  50	sunpetal2
+244 158  66	sunpetal3
+255 204 106	sunpetal4
+255 240 180	sunpetal5
+ 44  26  34	teak0
+ 82  48  44	teak1
+122  76  56	teak2
+164 112  72	teak3
+204 154 100	teak4
+234 202 146	teak5
+ 42  44  76	ghostwood0
+ 86  94 126	ghostwood1
+130 144 170	ghostwood2
+174 190 204	ghostwood3
+214 226 228	ghostwood4
+246 250 246	ghostwood5
+ 22  52 112	spark0
+ 36  98 174	spark1
+ 60 152 222	spark2
+112 206 246	spark3
+178 240 252	spark4
+238 255 255	spark5
+ 64  42  36	thatch0
+114  78  46	thatch1
+160 114  58	thatch2
+198 152  80	thatch3
+228 192 118	thatch4
+246 224 166	thatch5
+ 70  40  40	drumhide0
+124  74  58	drumhide1
+174 116  80	drumhide2
+212 160 110	drumhide3
+236 200 148	drumhide4
+250 230 190	drumhide5

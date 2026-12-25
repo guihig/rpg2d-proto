@@ -1,0 +1,52 @@
+[gd_resource type="Resource" script_class="FishingData" format=3]
+
+[ext_resource type="Resource" path="res://data/items/linen_pouch.tres" id="1_s0sbc"]
+[ext_resource type="Resource" path="res://data/items/garnet.tres" id="2_x1rj1"]
+[ext_resource type="Resource" path="res://data/items/snapleaf.tres" id="3_c4hpy"]
+[ext_resource type="Script" path="res://src/items/fishing/fish_kind.gd" id="4_4k1ma"]
+[ext_resource type="Resource" path="res://data/items/petal_betta.tres" id="5_xbecr"]
+[ext_resource type="Resource" path="res://data/items/lantern_guppy.tres" id="6_yryqe"]
+[ext_resource type="Resource" path="res://data/items/reed_gar.tres" id="7_arc4b"]
+[ext_resource type="Script" path="res://src/items/fishing/fishing_data.gd" id="8_trnqn"]
+
+[sub_resource type="Resource" id="Resource_yfdid"]
+script = ExtResource("4_4k1ma")
+item = ExtResource("5_xbecr")
+skill_level = 7
+xp = 42
+weight = 30.0
+strength = 1.1
+
+[sub_resource type="Resource" id="Resource_xenv8"]
+script = ExtResource("4_4k1ma")
+item = ExtResource("6_yryqe")
+skill_level = 5
+xp = 28
+weight = 30.0
+night_only = true
+
+[sub_resource type="Resource" id="Resource_62yau"]
+script = ExtResource("4_4k1ma")
+item = ExtResource("7_arc4b")
+skill_level = 9
+xp = 85
+weight = 6.0
+fight_chance = 1.0
+strength = 1.7
+
+[resource]
+script = ExtResource("8_trnqn")
+strength = 1.1
+others = Array[ExtResource("4_4k1ma")]([SubResource("Resource_yfdid"), SubResource("Resource_xenv8"), SubResource("Resource_62yau")])
+gold = Vector2i(4, 14)
+bag = ExtResource("1_s0sbc")
+id = &"fish_snapleaf"
+display_name = "Snapleaf"
+verb = "Fish"
+item = ExtResource("3_c4hpy")
+max_yield = 1
+skill = &"fishing"
+skill_level = 5
+xp = 28
+tool = &"rod"
+gem = ExtResource("2_x1rj1")

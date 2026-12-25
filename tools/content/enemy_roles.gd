@@ -100,6 +100,18 @@ const TOUGHNESS: Dictionary[StringName, int] = {
 	&"gorge_leech": 7,
 	&"brine_witch": 9,
 	&"polyp_clutch": 11,
+	&"mudsnout": 6,
+	&"dartling": 5,
+	&"snapfern": 7,
+	&"honeyguard": 6,
+	&"petalmoth": 6,
+	&"rosemantis": 8,
+	&"maskling": 8,
+	&"drumhand": 8,
+	&"idolcat": 12,
+	&"stormquill": 8,
+	&"sparktoad": 9,
+	&"rootwarden": 18,
 }
 ## A tougher enemy is worth more XP, by this share of how much longer it lives.
 const TOUGH_XP: float = 0.09
@@ -183,6 +195,18 @@ const ROLES: Dictionary[StringName, int] = {
 	&"gorge_leech": MELEE,
 	&"brine_witch": CASTER,
 	&"polyp_clutch": CASTER,
+	&"mudsnout": MELEE,
+	&"dartling": RANGED,
+	&"snapfern": MELEE,
+	&"honeyguard": RANGED,
+	&"petalmoth": CASTER,
+	&"rosemantis": MELEE,
+	&"maskling": MELEE,
+	&"drumhand": CASTER,
+	&"idolcat": MELEE,
+	&"stormquill": RANGED,
+	&"sparktoad": CASTER,
+	&"rootwarden": MELEE,
 	&"clapperclaw": MELEE,
 	&"drowned_organist": CASTER,
 	&"thirteenth_bell": MELEE | CASTER,
@@ -277,6 +301,18 @@ const VOICES: Dictionary[StringName, StringName] = {
 	&"maiden_prow": &"spirit",
 	&"ninth_mate": &"folk",
 	&"old_hunger": &"beast",
+	&"mudsnout": &"beast",
+	&"dartling": &"critter",
+	&"snapfern": &"plant",
+	&"honeyguard": &"bat",
+	&"petalmoth": &"bat",
+	&"rosemantis": &"critter",
+	&"maskling": &"folk",
+	&"drumhand": &"folk",
+	&"idolcat": &"stone",
+	&"stormquill": &"bat",
+	&"sparktoad": &"beast",
+	&"rootwarden": &"plant",
 }
 ## Enemy id -> the patterns (data/patterns/) of its quick shots.
 const SHOTS: Dictionary[StringName, Array] = {
@@ -293,6 +329,9 @@ const SHOTS: Dictionary[StringName, Array] = {
 	&"dust_archer": ["archer_volley"],
 	&"glimmerjaw": ["glimmer_spit"],
 	&"powder_keeper": ["powder_scatter"],
+	&"dartling": ["dartling_darts"],
+	&"honeyguard": ["honeyguard_sting"],
+	&"stormquill": ["quill_fan"],
 }
 ## Enemy id -> its spells, the most wanted first:
 ## [id, name, kind, cast seconds, own cooldown, {field: value}].
@@ -416,6 +455,44 @@ const SPELLS: Dictionary[StringName, Array] = {
 		],
 		["howling_gale", "Howling Gale", BOLTS, 1.5, 6.0, {"pattern": "squall_howl"}],
 		["sleet", "Sleet", BOLTS, 1.0, 0.0, {"pattern": "squall_sleet"}],
+	],
+	&"petalmoth":
+	[
+		[
+			"drowsy_pollen",
+			"Drowsy Pollen",
+			GROUND,
+			1.5,
+			8.0,
+			{"count": 4, "lasts": 4.0, "slow": 0.5, "damage": 5, "tint": Color(1.0, 0.7, 0.8)}
+		],
+		["petal_storm", "Petal Storm", BOLTS, 1.6, 6.0, {"pattern": "moth_storm"}],
+		["flutter", "Flutter", BOLTS, 1.0, 0.0, {"pattern": "moth_flutter"}],
+	],
+	&"drumhand":
+	[
+		["heartbeat", "Heartbeat", MEND, 1.9, 9.0, {"heal_share": 0.6, "reach": 135.0}],
+		["deep_drum", "The Deep Drum", BOLTS, 1.6, 6.0, {"pattern": "drum_ring"}],
+		["drumroll", "Drumroll", BOLTS, 1.0, 0.0, {"pattern": "drum_roll"}],
+	],
+	&"sparktoad":
+	[
+		[
+			"call_the_sky",
+			"Call the Sky",
+			GROUND,
+			1.6,
+			9.0,
+			{
+				"count": 6,
+				"damage": 17,
+				"spread": 46.0,
+				"reach": 145.0,
+				"tint": Color(0.55, 0.8, 1.0)
+			}
+		],
+		["arc", "Round the Pond", BOLTS, 1.5, 6.0, {"pattern": "toad_arc"}],
+		["static", "Static", BOLTS, 1.0, 0.0, {"pattern": "toad_static"}],
 	],
 	&"drowned_keeper":
 	[

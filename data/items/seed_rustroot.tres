@@ -10,6 +10,7 @@ region = Rect2(48, 2912, 16, 16)
 
 [resource]
 script = ExtResource("3_immfm")
+plant_name = "Rustroot"
 crop = ExtResource("1_isfdl")
 level = 15
 xp = 200

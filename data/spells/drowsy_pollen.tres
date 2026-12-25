@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="SpellData" format=3]
+
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="1_5cak0"]
+
+[resource]
+script = ExtResource("1_5cak0")
+id = &"drowsy_pollen"
+display_name = "Drowsy Pollen"
+kind = 1
+cast_time = 1.5
+cooldown = 8.0
+power = 2.2
+density = 1.35
+count = 4
+lasts = 4.0
+slow = 0.5
+tint = Color(1, 0.7, 0.8, 1)

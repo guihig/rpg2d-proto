@@ -10,6 +10,7 @@ region = Rect2(240, 2896, 16, 16)
 
 [resource]
 script = ExtResource("3_6wdjt")
+plant_name = "Moonpetal"
 crop = ExtResource("1_rqqov")
 level = 5
 xp = 55

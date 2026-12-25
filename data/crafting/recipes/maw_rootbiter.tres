@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_2qrbq"]
+[ext_resource type="Resource" path="res://data/items/steel_bar.tres" id="2_trac7"]
+[ext_resource type="Resource" path="res://data/items/fiddlehead.tres" id="3_ktrpo"]
+[ext_resource type="Resource" path="res://data/items/rootbiter.tres" id="4_00sal"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="5_meqat"]
+
+[sub_resource type="Resource" id="Resource_gf7nu"]
+script = ExtResource("1_2qrbq")
+item = ExtResource("2_trac7")
+count = 3
+
+[sub_resource type="Resource" id="Resource_lcail"]
+script = ExtResource("1_2qrbq")
+item = ExtResource("3_ktrpo")
+count = 3
+
+[resource]
+script = ExtResource("5_meqat")
+id = &"maw_rootbiter"
+output = ExtResource("4_00sal")
+ingredients = Array[ExtResource("1_2qrbq")]([SubResource("Resource_gf7nu"), SubResource("Resource_lcail")])
+gold_cost = 40
+skill_level = 3
+xp = 90

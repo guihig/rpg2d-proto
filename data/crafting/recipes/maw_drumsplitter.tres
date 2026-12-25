@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_de8i3"]
+[ext_resource type="Resource" path="res://data/items/raw_amber.tres" id="2_nx4yt"]
+[ext_resource type="Resource" path="res://data/items/hushcap.tres" id="3_eda5c"]
+[ext_resource type="Resource" path="res://data/items/steel_bar.tres" id="4_eqjtc"]
+[ext_resource type="Resource" path="res://data/items/drumsplitter.tres" id="5_2a5ue"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_vknsc"]
+
+[sub_resource type="Resource" id="Resource_ynj2e"]
+script = ExtResource("1_de8i3")
+item = ExtResource("2_nx4yt")
+count = 5
+
+[sub_resource type="Resource" id="Resource_o184j"]
+script = ExtResource("1_de8i3")
+item = ExtResource("3_eda5c")
+count = 3
+
+[sub_resource type="Resource" id="Resource_7rd7d"]
+script = ExtResource("1_de8i3")
+item = ExtResource("4_eqjtc")
+count = 2
+
+[resource]
+script = ExtResource("6_vknsc")
+id = &"maw_drumsplitter"
+output = ExtResource("5_2a5ue")
+ingredients = Array[ExtResource("1_de8i3")]([SubResource("Resource_ynj2e"), SubResource("Resource_o184j"), SubResource("Resource_7rd7d")])
+gold_cost = 150
+skill_level = 7
+xp = 260

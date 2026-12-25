@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_rcu3a"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_2x7l2"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_7seja"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_6y13l"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_km4k0"]
+atlas = ExtResource("2_2x7l2")
+region = Rect2(112, 3408, 16, 16)
+
+[sub_resource type="Resource" id="Resource_pwn3e"]
+script = ExtResource("3_7seja")
+stat = &"max_mp"
+flat = 8.0
+
+[resource]
+script = ExtResource("4_6y13l")
+slot = 9
+weapon_type = &"wand"
+modifiers = Array[ExtResource("3_7seja")]([SubResource("Resource_pwn3e")])
+shot_damage = 6
+affix_pool = ExtResource("1_rcu3a")
+tier = 2
+id = &"toadstone_wand"
+display_name = "Toadstone Wand"
+icon = SubResource("AtlasTexture_km4k0")
+rarity = 2
+value = 120
+description = "Croaks when it rains. Sings when it storms."

@@ -4,6 +4,8 @@ extends RefCounted
 ## also while the hero sleeps or is in another land; wet soil doubles the speed. Nothing
 ## ever withers. Pure data, saved. All times are WorldClock.time (seconds).
 
+enum Stage { EMPTY, SPROUT, YOUNG, RIPE }
+
 ## In-game hours the soil stays wet.
 const WET_HOURS: float = 12.0
 const WET_SPEED: float = 2.0
@@ -12,8 +14,6 @@ const COMPOST_YIELD: int = 2
 const HOUR: float = WorldClock.DAY_LENGTH / 24.0
 ## Share of the growing time after which it isn't a sprout anymore.
 const YOUNG_FROM: float = 0.4
-
-enum Stage { EMPTY, SPROUT, YOUNG, RIPE }
 
 var seeds: SeedData
 var composted: bool = false

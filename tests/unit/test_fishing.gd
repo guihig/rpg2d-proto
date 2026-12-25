@@ -190,7 +190,9 @@ func test_patience_lands_every_fish() -> void:
 
 
 func test_the_forges_make_rods() -> void:
-	for station: Array in [["haven_forge", 3], ["amber_forge", 1], ["skerry_forge", 3]]:
+	for station: Array in [
+		["haven_forge", 3], ["amber_forge", 1], ["skerry_forge", 3], ["maw_forge", 3]
+	]:
 		var book: RecipeBook = load("res://data/crafting/%s.tres" % station[0])
 		var rods: Array[RecipeData] = book.recipes.filter(
 			func(r: RecipeData) -> bool:

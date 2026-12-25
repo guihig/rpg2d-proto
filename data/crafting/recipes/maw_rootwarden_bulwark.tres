@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_3h5c3"]
+[ext_resource type="Resource" path="res://data/items/red_gold_bar.tres" id="2_u7624"]
+[ext_resource type="Resource" path="res://data/items/stormroot.tres" id="3_xawvw"]
+[ext_resource type="Resource" path="res://data/items/spirit_shard.tres" id="4_qavif"]
+[ext_resource type="Resource" path="res://data/items/rootwarden_bulwark.tres" id="5_4dxhe"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_203lm"]
+
+[sub_resource type="Resource" id="Resource_o511p"]
+script = ExtResource("1_3h5c3")
+item = ExtResource("2_u7624")
+count = 3
+
+[sub_resource type="Resource" id="Resource_7eysy"]
+script = ExtResource("1_3h5c3")
+item = ExtResource("3_xawvw")
+count = 5
+
+[sub_resource type="Resource" id="Resource_a3s4f"]
+script = ExtResource("1_3h5c3")
+item = ExtResource("4_qavif")
+count = 4
+
+[resource]
+script = ExtResource("6_203lm")
+id = &"maw_rootwarden_bulwark"
+output = ExtResource("5_4dxhe")
+ingredients = Array[ExtResource("1_3h5c3")]([SubResource("Resource_o511p"), SubResource("Resource_7eysy"), SubResource("Resource_a3s4f")])
+gold_cost = 520
+skill_level = 11
+xp = 620

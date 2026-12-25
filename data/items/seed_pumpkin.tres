@@ -10,6 +10,7 @@ region = Rect2(128, 2896, 16, 16)
 
 [resource]
 script = ExtResource("3_nn5j2")
+plant_name = "Pumpkin"
 crop = ExtResource("1_d8trb")
 min_yield = 1
 max_yield = 2

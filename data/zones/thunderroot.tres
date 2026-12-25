@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ZoneData" format=3]
+
+[ext_resource type="Script" path="res://src/world/overworld/zone_data.gd" id="1_mtyxm"]
+
+[resource]
+script = ExtResource("1_mtyxm")
+id = &"thunderroot"
+display_name = "Thunderroot"
+hearts = PackedVector3Array(34, -96, 44, 4, -92, 34, 82, -98, 36)
+label = Vector2i(50, -118)
+level_min = 13
+level_max = 16
+tint = Color(0.76, 0.82, 0.98, 1)
+fog = 0.35

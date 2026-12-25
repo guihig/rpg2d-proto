@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_vvpyi"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_g8rau"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="3_xs2mv"]
+
+[sub_resource type="Resource" id="Resource_f1ffk"]
+script = ExtResource("1_vvpyi")
+target = &"mudsnout"
+count = 6
+label = "Mudsnouts driven off"
+
+[resource]
+script = ExtResource("3_xs2mv")
+id = &"oyelle_1_mud"
+title = "Something in the Garden"
+giver = "Harbormother Oyelle"
+objectives = Array[ExtResource("1_vvpyi")]([SubResource("Resource_f1ffk")])
+offer_lines = PackedStringArray("You\'re dry. So you came by ship, and nobody has warned you yet. Good.", "Mudsnouts root up everything we plant. Six fewer would be six gardens more.", "They lower the head, they scrape, they come. Be somewhere else by then.")
+reminder_lines = PackedStringArray("Six mudsnouts, east of the wharf. Step aside when they scrape.")
+complete_lines = PackedStringArray("Quiet as Sunday out there. We\'ll eat greens this week. We always eat greens.")
+reward_gold = 45
+reward_xp = 90
+reward_gear_rarity = 1

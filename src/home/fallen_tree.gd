@@ -7,14 +7,16 @@ const DATA: String = "res://data/gathering/fallen_tree.tres"
 ## One in this many trees has one lying by it.
 const SHARE: int = 24
 const TREE_SIZE: Vector2i = Vector2i(3, 4)
-## Slots of that size with no timber in them: cacti, rock spires, menhirs.
+## Slots of that size with no timber in them: cacti, rock spires, menhirs, giant flowers.
 const NO_WOOD: Array[Vector2i] = [
 	Vector2i(15, 22),
 	Vector2i(18, 22),
 	Vector2i(24, 22),
 	Vector2i(27, 22),
 	Vector2i(15, 55),
-	Vector2i(18, 55)
+	Vector2i(18, 55),
+	Vector2i(12, 80),
+	Vector2i(15, 80)
 ]
 const TILE: int = 16
 ## The left one of the two cells the trunk lies on, from the tree's foot.

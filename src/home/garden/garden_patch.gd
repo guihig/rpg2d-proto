@@ -7,6 +7,7 @@ extends GatherNode
 const WATERING: String = "res://data/gathering/watering.tres"
 const SOIL: Dictionary[bool, Rect2] = {false: Rect2(0, 2880, 32, 16), true: Rect2(32, 2880, 32, 16)}
 const SPROUT: Rect2 = Rect2(0, 2864, 16, 16)
+const SOIL_EDGE: Vector2 = Vector2(0, -8)
 ## Where the two plants stand, from the bed's middle.
 const PLANTS: Array[Vector2] = [Vector2(-7, 4), Vector2(7, 4)]
 const DROP: Color = Color("5fb0ec")
@@ -30,7 +31,9 @@ func _ready() -> void:
 	_soil.atlas = TEXTURE
 	_sprite = Sprite2D.new()
 	_sprite.texture = _soil
-	_sprite.z_index = -1
+	# Sorted by its far edge, so everybody stands on it and nobody under it.
+	_sprite.position = SOIL_EDGE
+	_sprite.offset = -SOIL_EDGE
 	add_child(_sprite)
 	_crop = AtlasTexture.new()
 	_crop.atlas = TEXTURE
@@ -143,7 +146,7 @@ func _show_state() -> void:
 	var prompt: String = "Plant"
 	var title: String = "Garden bed"
 	if at != GardenBed.Stage.EMPTY:
-		title = bed.seeds.crop.display_name
+		title = bed.seeds.plant_name
 		_crop.region = SPROUT
 		prompt = "%s (hold)" % data.verb
 	match at:

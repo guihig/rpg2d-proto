@@ -10,6 +10,7 @@ region = Rect2(208, 2896, 16, 16)
 
 [resource]
 script = ExtResource("3_xe6xl")
+plant_name = "Bogbloom"
 crop = ExtResource("1_rvknt")
 level = 6
 xp = 62

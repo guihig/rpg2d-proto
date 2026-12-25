@@ -440,7 +440,19 @@ weak spots, and ideas not yet done. Update it when you finish a feature (alongsi
     - The rest limit holds at every fire, not only your own: resting twice in a row used to regrow all
       veins and renew the raid at once.
     - Quests: Ansel (tent), Bogwarden Hale (full camp), Shepherd Ylva (tent, in the Skerrows).
-52. **House plots** (2026-12-25), user: "merge it and start on house plota". Farming spots come after it.
+52. **The Greenmaw** (2026-12-25), user: "yes, merge it too" and "stay with green mae for naow". The
+    third road through the middle levels (4–16): a jungle that grew over a drowned city.
+    - It crosses from tier 1 to tier 2 gear, so a hero can go from level 4 to 16 without leaving. The
+      river marks the border: everything north of it is level 10 or more.
+    - Each region is one idea for the eyes and the hands: ferns with things that charge out of them,
+      flowers taller than the hero with slow traps and moths that cast, fog with drums that call, and
+      storm ground where the fights are about not standing still.
+    - Two new bullet looks, `dart` and `spark` (`ProjectileLooks`).
+    - The bot's hunts, levels and scenes moved to `tools/autoplay_hunts.gd`; a new region is a row there.
+    - A new ground layer must be listed in `CampGround.COVERS`, or no tent fits on it.
+    - A taller atlas needs `--import` between build_art and build_test_room; without it the tileset
+      stops at "tile is outside the texture".
+53. **House plots** (2026-12-25), user: "merge it and start on house plota". Farming spots come after it.
     - One house, not one per land: it moves for 100 gold with everything in it, so a hero never leaves rooms behind
       when they outgrow a land. Plots stay yours.
     - The inside is one scene built from the rooms you own. New rooms may put a door where furniture
@@ -450,6 +462,15 @@ weak spots, and ideas not yet done. Update it when you finish a feature (alongsi
     - Each plot needed a clear 12×9 and a path, so two night camps and a signpost moved, and trees of all lands
       shifted a little with the rebuild.
     - Quests: Elder Maribel (plot and cabin, then a room), Reeve Osk (the same in the Skerrows).
+54. **Farming** (2026-12-25), user: "yes, merge both and start on farming".
+    - Beds belong to a plot, not to the house, so land in several places is worth owning: herbs grow only in the
+      land they come from, vegetables give one more in lands they like. Midwater takes everything, its niche.
+    - Nothing withers and nothing must be watered: a break of a week in play costs nothing.
+    - Growth is worked out from the world clock when you look, so it runs while you are in a dungeon, at sea or asleep.
+    - Wheat gives flour and peppers give spices, the items the shops already sold.
+    - The soil is sorted by its far edge: at z -1 the grass layers covered beds north of y 0.
+    - Quests: Elder Maribel (a bed and potatoes), Wren (a herb of your own), Reeve Osk (turnips, against Ylva's hotpot),
+      Mother Quill (melons).
 
 ## Design decisions and why
 - **Crafting** (`tools/content/craft_content.gd`):
@@ -500,7 +521,7 @@ weak spots, and ideas not yet done. Update it when you finish a feature (alongsi
   - Well rested is +10% XP from kills for ten minutes; the rack makes a meal last 15 minutes instead of 10.
   - No fast travel to a camp (waystones keep their job) and none in dungeons.
 - **Houses** (`tools/content/home_content.gd`):
-  - Plots 150 g (Hearthlands, Skerrows), 350 (Midwater), 500 (Amberlands). Cabin 80 g, kitchen 150, storeroom 200,
+  - Plots 150 g (Hearthlands, Skerrows), 300 (Greenmaw, the cleared acre by Vinewharf), 350 (Midwater), 500 (Amberlands). Cabin 80 g, kitchen 150, storeroom 200,
     workshop 320, trophy hall 450: 1200 g in all, with 74 timber, 66 stone, 7 iron bars, 5 steel bars and 2 garnets.
   - Bots take in 80–360 g in 150 s, counting everything they could sell, and they don't rest or read.
     How long a person needs for the whole house is not known.
@@ -508,6 +529,15 @@ weak spots, and ideas not yet done. Update it when you finish a feature (alongsi
     slots everywhere, all stations in one room.
   - A fallen tree: 2–3 timber, 2.4 s, back after 4 minutes. A vein: 1–2 stone on top. Four merchants sell
     timber (9 g) and stone (3 g) for whoever is short.
+- **Farming** (`tools/content/farm_content.gd`):
+  - Vegetables at Farming 1–12: 10–32 in-game hours (8 to 27 minutes) dry, half that watered, 25–145 XP. Herbs at
+    2–15: 24 hours, 2–4 of them, 30–200 XP. The soil stays wet for 12 hours.
+  - A bed: 3 timber, 2 stone and 15, 25, 40, 60, 90, 130 gold for the first to the sixth on a plot.
+  - A harvest sells for 8–30 gold a bed, two to four times its seeds: less than hunting pays in the same time.
+  - One harvest in 16 is a prize (twice the crop and XP); three in ten leave a sack of compost (two more next time).
+  - A wild herb drops its seeds one time in eight.
+  - Dishes keep the rule of Cooking: about a tenth of a hit or of life. The Harvest Supper (Cooking 15) has the
+    most life and defense together.
 - **Talent wheel:**
   - Points come from levels and from the skills you fight with, so using your weapon also
     grows the wheel. Smithing, Gathering and Alchemy give none.
@@ -724,14 +754,26 @@ on is what the bots' heroes hit for in tier 2 gear.
 | Bellcliff, 7 | ranger 416, mage 366 | ridge (8) 639, 549 |
 | Stormshoal, 10 | rogue 519, warrior 342 | coast (9) 508, 377 |
 
+**The Greenmaw** (2026-12-25, 150 s hunts, one run each, rare gear of the region's tier): 16 hunts, 3 deaths
+(ranger, warrior and mage once each: two in 50 minutes would be more typical than none).
+| Region, level | XP per minute | compare |
+|---|---|---|
+| Fernreach, 5 | warrior 197, mage 214, rogue 223 | Kelpmoor (5) 255–276 |
+| Blossomdeep, 8 | warrior 327, summoner 336, ranger 404, druid 404, mage 422 | ridge (8) 549–639 |
+| Drumhollow, 11 | mage 542, rogue 560, druid 575, ranger 608 | Palmshade 460–470, dunes 540–556 |
+| Thunderroot, 14 | ranger 656, mage 782, warrior 802, summoner 946 | Mesa (14) 555–818 |
+
 ## Known issues / weak spots
+- The Greenmaw: its first half pays a fifth to a third less XP than regions of the same level elsewhere;
+  Fernreach shares the town's tune and Thunderroot shares Drumhollow's. The music was not heard by ear, no person has
+  played it, and its two dungeons are only landmarks yet.
 - The Skerrows: no dungeon before level 8, so from level 4 to 8 the other lands give better loot; Driftholm and its
   town share a tune, and so do Kelpmoor and Stormshoal. Not heard by ear or played by a person.
 - The Belfry and the Gullet: bots fight at full gear, so the bosses are shorter than the minute they were
   meant to take, like in the older dungeons. Their two pieces of music were not heard by ear.
 - The bite window, the fight, the fish prices and the size of the dishes' bonuses are guesses no person has
   tried; the fishing and cooking sounds were not heard by ear.
-- The bag's Skills list has twelve lines now and is full: a thirteenth skill needs a second column.
+- The bag's Skills list has two columns of seven, all taken (XP and 13 skills): the next skill needs another layout.
 - Whisperwood and Ashen Ridge give few hides an hour (see the skinning numbers); more duskfang and ashscale
   camps in `world_layout.gd` would fix it. Leather costs are guesses.
 - Camps: the bots don't camp, so costs, the rest limit and the 10% XP are guesses no person has tried, and
@@ -739,6 +781,7 @@ on is what the bots' heroes hit for in tier 2 gear.
   Branches are picked again after a reload, like the other nodes.
 - Houses: no bot buys or builds, so prices are guesses, and the home music and the new sounds were not heard by
   ear. Midwater has only three fallen trees. Nobody lives in the house but you.
+- Farming: no bot farms, so growing times, prices and XP are guesses, and the four garden sounds were not heard by ear.
 - Smithing costs and vein XP are guesses too; no bot crafts its way up yet.
 - Amberlands: no raid yet, so legendary armor and ranged weapons of tier 1 stay good for a while.
 - The two Amberlands dungeons are hard for the ranger and the mage (King of Hours, Cupbearer). Knobs:

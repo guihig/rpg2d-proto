@@ -51,6 +51,7 @@ const SHOPS: Array[StringName] = [
 	&"skerry_merchant",
 	&"midwater_chandlery",
 	&"amber_merchant",
+	&"maw_merchant",
 ]
 const BRANCHES: Vector2i = Vector2i(7, ROW)
 const TWIGS: Vector2i = Vector2i(8, ROW)

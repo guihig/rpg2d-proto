@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_3xqjx"]
+[ext_resource type="Resource" path="res://data/items/raw_amber.tres" id="2_ayda8"]
+[ext_resource type="Resource" path="res://data/items/hushcap.tres" id="3_uy0g5"]
+[ext_resource type="Resource" path="res://data/items/steel_bar.tres" id="4_hwwr0"]
+[ext_resource type="Resource" path="res://data/items/hushwood_rod.tres" id="5_tfkv2"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_iul36"]
+
+[sub_resource type="Resource" id="Resource_oavdb"]
+script = ExtResource("1_3xqjx")
+item = ExtResource("2_ayda8")
+count = 5
+
+[sub_resource type="Resource" id="Resource_twuyp"]
+script = ExtResource("1_3xqjx")
+item = ExtResource("3_uy0g5")
+count = 3
+
+[sub_resource type="Resource" id="Resource_y38ye"]
+script = ExtResource("1_3xqjx")
+item = ExtResource("4_hwwr0")
+count = 2
+
+[resource]
+script = ExtResource("6_iul36")
+id = &"maw_hushwood_rod"
+output = ExtResource("5_tfkv2")
+ingredients = Array[ExtResource("1_3xqjx")]([SubResource("Resource_oavdb"), SubResource("Resource_twuyp"), SubResource("Resource_y38ye")])
+gold_cost = 150
+skill_level = 7
+xp = 260

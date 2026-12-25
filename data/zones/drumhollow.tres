@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ZoneData" format=3]
+
+[ext_resource type="Script" path="res://src/world/overworld/zone_data.gd" id="1_4tk1s"]
+
+[resource]
+script = ExtResource("1_4tk1s")
+id = &"drumhollow"
+display_name = "Drumhollow"
+hearts = PackedVector3Array(180, -100, 44, 206, -86, 32, 148, -104, 28)
+label = Vector2i(184, -122)
+level_min = 10
+level_max = 13
+tint = Color(0.84, 0.86, 0.84, 1)
+fog = 0.3

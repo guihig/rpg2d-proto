@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_mnhn1"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_5cdcv"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_f5clx"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_1otyj"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_n1fg6"]
+atlas = ExtResource("2_5cdcv")
+region = Rect2(48, 3360, 16, 16)
+
+[sub_resource type="Resource" id="Resource_ux8pr"]
+script = ExtResource("3_f5clx")
+stat = &"max_hp"
+flat = 5.0
+
+[resource]
+script = ExtResource("4_1otyj")
+slot = 7
+modifiers = Array[ExtResource("3_f5clx")]([SubResource("Resource_ux8pr")])
+affix_pool = ExtResource("1_mnhn1")
+look = &"fernweave_leggings"
+id = &"fernweave_leggings"
+display_name = "Fernweave Leggings"
+icon = SubResource("AtlasTexture_n1fg6")
+rarity = 1
+value = 20
+description = "They whisper when you run."

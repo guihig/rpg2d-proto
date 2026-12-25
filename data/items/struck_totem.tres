@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_vpilu"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_kes5n"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_mxorp"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_otsgx"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0hacr"]
+atlas = ExtResource("2_kes5n")
+region = Rect2(48, 3408, 16, 16)
+
+[sub_resource type="Resource" id="Resource_d3ais"]
+script = ExtResource("3_mxorp")
+stat = &"magic"
+flat = 10.0
+
+[sub_resource type="Resource" id="Resource_pcq1w"]
+script = ExtResource("3_mxorp")
+stat = &"defense"
+flat = 4.0
+
+[sub_resource type="Resource" id="Resource_ykmwo"]
+script = ExtResource("3_mxorp")
+stat = &"max_mp"
+flat = 10.0
+
+[resource]
+script = ExtResource("4_otsgx")
+weapon_type = &"totem"
+modifiers = Array[ExtResource("3_mxorp")]([SubResource("Resource_d3ais"), SubResource("Resource_pcq1w"), SubResource("Resource_ykmwo")])
+affix_pool = ExtResource("1_vpilu")
+tier = 2
+id = &"struck_totem"
+display_name = "Splinter of the Giant"
+icon = SubResource("AtlasTexture_0hacr")
+rarity = 3
+value = 300
+description = "Struck a thousand times. It has opinions about it."

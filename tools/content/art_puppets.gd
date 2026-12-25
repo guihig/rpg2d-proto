@@ -240,6 +240,36 @@ const BAKED: Array[Array] = [
 		[0, 2, 4, 4, 1],
 		[&"violet_scarf", &"hunters_vest", &"oilskin_trousers", &"sandals"]
 	],
+	# The Greenmaw
+	[
+		"fruitseller",
+		[3, 3, 1, 0, 2],
+		[&"palmweave_hat", &"merchant_apron", &"fernweave_leggings", &"sandals"]
+	],
+	["harbormother", [3, 2, 4, 3, 1], [&"fernweave_mantle", &"elder_dress", &"fernweave_sandals"]],
+	["dewhammer", [2, 5, 3, 1, 3], [&"smith_apron", &"barkmail_greaves", &"barkmail_boots"]],
+	[
+		"softhide",
+		[1, 4, 5, 0, 0],
+		[&"drumhide_spaulders", &"leather_jerkin", &"drumhide_kilt", &"drumhide_boots"]
+	],
+	["sapwell", [0, 1, 3, 2, 1], [&"petalfall_cloak", &"fernweave_robe", &"soft_shoes"]],
+	[
+		"fernkeeper",
+		[2, 0, 1, 2, 2],
+		[&"fernweave_hood", &"fernweave_robe", &"fernweave_leggings", &"sandals"]
+	],
+	[
+		"beekeeper",
+		[3, 5, 0, 3, 3],
+		[&"oilskin_hat", &"violet_scarf", &"oilskin_coat", &"travel_trousers", &"trail_boots"]
+	],
+	["listener", [1, 3, 4, 4, 0], [&"shadow_hood", &"moss_mantle", &"adept_robe", &"soft_shoes"]],
+	[
+		"rodkeeper",
+		[2, 1, 5, 1, 1],
+		[&"kettle_helm", &"thunderhide_cape", &"hunters_vest", &"barkmail_greaves", &"trail_boots"]
+	],
 ]
 
 ## Icons of plain trousers and boots (on the body they are just recolored legs):

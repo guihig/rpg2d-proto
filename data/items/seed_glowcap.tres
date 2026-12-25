@@ -10,6 +10,7 @@ region = Rect2(192, 2896, 16, 16)
 
 [resource]
 script = ExtResource("3_wtiv0")
+plant_name = "Glowcap"
 crop = ExtResource("1_urfj3")
 level = 4
 xp = 45

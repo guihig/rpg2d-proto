@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Resource" path="res://data/gathering/body_mudsnout.tres" id="1_6xs60"]
+[ext_resource type="Resource" path="res://data/loot_tables/mudsnout.tres" id="1_re7ff"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_6xs60"]
+[ext_resource type="Resource" path="res://data/items/boar_meat.tres" id="2_dvkab"]
+[ext_resource type="Script" path="res://src/entities/enemies/enemy_data.gd" id="3_dvkab"]
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="4_udm3a"]
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="5_ug51h"]
+
+[sub_resource type="Resource" id="Resource_rejks"]
+script = ExtResource("5_ug51h")
+max_hp = 80
+attack = 2
+defense = 1
+move_speed = 50.0
+crit_chance = 0.0
+
+[resource]
+script = ExtResource("3_dvkab")
+id = &"mudsnout"
+display_name = "Mudsnout"
+stats = SubResource("Resource_rejks")
+xp = 10
+skill_xp_scale = 0.25
+level = 4
+loot_table = ExtResource("1_re7ff")
+gold_min = 2
+gold_max = 5
+gold_chance = 0.35
+carcass = ExtResource("1_6xs60")
+food = ExtResource("2_dvkab")
+food_chance = 0.55
+aggro_range = 105.0
+leash_range = 220.0
+attack_range = 84.0
+attack_cooldown = 1.7
+steady = true

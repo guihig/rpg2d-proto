@@ -10,6 +10,7 @@ region = Rect2(224, 2896, 16, 16)
 
 [resource]
 script = ExtResource("3_v8kcl")
+plant_name = "Emberroot"
 crop = ExtResource("1_nny3p")
 level = 8
 xp = 85

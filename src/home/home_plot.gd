@@ -32,7 +32,7 @@ const BEDS: Array[Vector2] = [
 	Vector2(160, 50)
 ]
 const SCARECROW_AT: Vector2 = Vector2(144, 36)
-const SCARECROW: Rect2 = Rect2(128, 2912, 16, 32)
+const SCARECROW: Rect2 = Rect2(240, 2912, 16, 32)
 const LAMP: Color = Color(1.0, 0.78, 0.45)
 
 ## The land it is in (Lands).

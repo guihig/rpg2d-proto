@@ -10,6 +10,7 @@ region = Rect2(32, 2896, 16, 16)
 
 [resource]
 script = ExtResource("3_2lpbe")
+plant_name = "Onion"
 crop = ExtResource("1_qk7hx")
 min_yield = 3
 max_yield = 5

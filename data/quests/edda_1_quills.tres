@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_a8ru8"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_j5vep"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="3_5bofy"]
+
+[sub_resource type="Resource" id="Resource_mn2o6"]
+script = ExtResource("1_a8ru8")
+target = &"stormquill"
+count = 8
+label = "Stormquills plucked"
+
+[resource]
+script = ExtResource("3_5bofy")
+id = &"edda_1_quills"
+title = "Rule One"
+giver = "Rodkeeper Edda"
+objectives = Array[ExtResource("1_a8ru8")]([SubResource("Resource_mn2o6")])
+offer_lines = PackedStringArray("Rods up, heads down. The lightning wants something tall, so we give it iron.", "Stormquills steal the rods for their nests. Shiny. Tall. You see the problem.", "Pluck eight. They shoot from far off, three quills in a fan.")
+reminder_lines = PackedStringArray("Eight stormquills. Close in between two volleys.")
+complete_lines = PackedStringArray("Eleven rods back, and one with an egg on it. I\'m keeping the egg.")
+reward_gold = 310
+reward_xp = 800
+reward_gear_rarity = 2
+reward_gear_tier = 2

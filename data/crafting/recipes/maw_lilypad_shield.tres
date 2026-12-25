@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_d6uda"]
+[ext_resource type="Resource" path="res://data/items/steel_bar.tres" id="2_v4aqv"]
+[ext_resource type="Resource" path="res://data/items/fiddlehead.tres" id="3_ry5s0"]
+[ext_resource type="Resource" path="res://data/items/lilypad_shield.tres" id="4_hbrxn"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="5_tnykd"]
+
+[sub_resource type="Resource" id="Resource_oa620"]
+script = ExtResource("1_d6uda")
+item = ExtResource("2_v4aqv")
+count = 2
+
+[sub_resource type="Resource" id="Resource_w4ve0"]
+script = ExtResource("1_d6uda")
+item = ExtResource("3_ry5s0")
+count = 4
+
+[resource]
+script = ExtResource("5_tnykd")
+id = &"maw_lilypad_shield"
+output = ExtResource("4_hbrxn")
+ingredients = Array[ExtResource("1_d6uda")]([SubResource("Resource_oa620"), SubResource("Resource_w4ve0")])
+gold_cost = 40
+skill_level = 3
+xp = 90

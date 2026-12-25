@@ -10,6 +10,7 @@ region = Rect2(64, 2912, 16, 16)
 
 [resource]
 script = ExtResource("3_k8eh5")
+plant_name = "Sea Thrift"
 crop = ExtResource("1_rrb7k")
 level = 2
 xp = 30

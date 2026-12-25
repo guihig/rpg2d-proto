@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_hkyrf"]
+[ext_resource type="Resource" path="res://data/items/fiddlehead.tres" id="2_yfg2h"]
+[ext_resource type="Resource" path="res://data/items/nectarcup.tres" id="3_1rdfr"]
+[ext_resource type="Resource" path="res://data/items/superior_potion.tres" id="4_btiyu"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="5_56bdr"]
+
+[sub_resource type="Resource" id="Resource_16ory"]
+script = ExtResource("1_hkyrf")
+item = ExtResource("2_yfg2h")
+count = 2
+
+[sub_resource type="Resource" id="Resource_mkwxb"]
+script = ExtResource("1_hkyrf")
+item = ExtResource("3_1rdfr")
+
+[resource]
+script = ExtResource("5_56bdr")
+id = &"maw_brew_superior_potion"
+output = ExtResource("4_btiyu")
+output_count = 2
+ingredients = Array[ExtResource("1_hkyrf")]([SubResource("Resource_16ory"), SubResource("Resource_mkwxb")])
+gold_cost = 10
+skill = &"alchemy"
+skill_level = 5
+xp = 60

@@ -1,0 +1,100 @@
+# The armor of the Greenmaw worn (GearLooksMaw). Format: see body.txt; "all" and
+# "from=" as in gear_loot.txt.
+
+# --- Fernweave: young green fronds, curled where they end --------------
+
+@ head_gear.fernweave_hood all from=head_gear.woodland_hood swap=hH,Gh,gG
+
+@ circlet.fernweave_hood front 4 2
+.HH..........HH.
+H..H........H..H
+H.HG........GH.H
+.G............G.
+..GH........HG..
+
+@ circlet.fernweave_hood back from=circlet.fernweave_hood:front
+
+@ circlet.fernweave_hood side 5 2
+.HH...
+H..H..
+H.HG..
+.G....
+..GH..
+
+@ mantle.fernweave_mantle all from=mantle.moss_mantle swap=hH,Gh,gG
+
+@ torso.fernweave_robe all from=torso.apprentice_robe swap=ch,BG,wH,5Y,Yy,yn,zY
+
+# --- Barkmail: plates of bark over moss --------------------------------
+
+@ head_gear.barkmail_helm all from=head_gear.squire_helm swap=3n,4m,5l,Rh,qH,yg,YG,zh
+
+@ shoulders.barkmail_pauldrons all from=shoulders.iron_pauldrons swap=3n,4m,5h
+
+@ torso.barkmail_cuirass all from=torso.squire_mail swap=3n,4m,5l,RG,qh,yg,Yg,zG
+
+# --- Drumhide: pale skin on red wood, and a face to wear ---------------
+
+@ head_gear.drumhide_mask front 5 3
+....jjjjjj....
+..jjj0000jjj..
+.ljj000000jjl.
+.lj00000000jl.
+.ljRR0000RRjl.
+.lj0kk00kk0jl.
+.lj0kk00kk0jl.
+.lj00RllR00jl.
+.lj0RkkkkR0jl.
+..lj0RwwR0jl..
+..llj0000jll..
+...llllllll...
+
+@ head_gear.drumhide_mask side 3 3
+.......jjj.....
+.....ljjj0jj...
+....lljjj000j..
+...nlljjj00000.
+..nnlljjj0RR00.
+..nnlljjj0kk00.
+..nnlljjj0kk000
+...nlljjj00R00.
+...nlljjj0Rkk..
+....nlljjj0Rw..
+.....nlljjj0...
+......nnlll....
+
+@ head_gear.drumhide_mask back from=head_gear.woodland_hood:back swap=hj,Gl,gn
+
+@ circlet.drumhide_mask front 7 2
+R...hh...R
+qR..GG..Rq
+.q..GG..q.
+
+@ circlet.drumhide_mask back from=circlet.drumhide_mask:front
+
+@ circlet.drumhide_mask side 7 2
+R..hh.
+qR.GG.
+.qRGG.
+
+@ shoulders.drumhide_spaulders all from=shoulders.iron_pauldrons swap=3R,4j,5A
+
+@ torso.drumhide_vest all from=torso.leather_jerkin swap=0A,nR,YA
+
+# --- Stormroot: night blue with the lightning still in it --------------
+
+@ head_gear.stormroot_crown all from=head_gear.antler_crown swap=jw,lc,mB,h3,G2,g1
+
+@ mantle.stormroot_mantle all from=mantle.moss_mantle swap=hw,Gc,gB
+
+@ torso.stormroot_robe all from=torso.apprentice_robe swap=cB,Bb,wc,5w,Yc,yB,zw
+
+# --- Cloaks ------------------------------------------------------------
+
+@ cloak.petalfall_cloak all from=cloak.green_cloak swap=Ge,gq,hE
+
+@ mantle.petalfall_cloak all from=mantle.green_cloak swap=hE,qh,RG
+
+@ cloak.thunderhide_cape all from=cloak.green_cloak swap=Gb,gp,hB
+
+@ mantle.thunderhide_cape all from=mantle.green_cloak swap=hB,qw,Rc

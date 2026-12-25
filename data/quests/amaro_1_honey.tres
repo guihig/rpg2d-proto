@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_qte1l"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_vq23p"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="3_clmvs"]
+
+[sub_resource type="Resource" id="Resource_satbe"]
+script = ExtResource("1_qte1l")
+target = &"honeyguard"
+count = 8
+label = "Honeyguards sent home"
+
+[resource]
+script = ExtResource("3_clmvs")
+id = &"amaro_1_honey"
+title = "The Tax on Honey"
+giver = "Beekeeper Amaro"
+objectives = Array[ExtResource("1_qte1l")]([SubResource("Resource_satbe")])
+offer_lines = PackedStringArray("A bee this long. A sting this long. I left them a note. They stung the note.", "Honeyguards used to guard honey. Now they guard the road, the sky and my hat.", "Eight, please. The stings come three at once, so slip between them.")
+reminder_lines = PackedStringArray("Eight honeyguards, around Petalfold. Between the stings, not away from them.")
+complete_lines = PackedStringArray("Peace! And look, they left a comb on the doorstep. That\'s an apology, or rent.")
+reward_gold = 140
+reward_xp = 340
+reward_gear_rarity = 2

@@ -731,7 +731,15 @@ vzv.hGGGGGGvzv..
 
 = seed_moorcotton 7 182 outline from=seed_wheat swap=zw,Y5
 
-= scarecrow 8 182 1x2 outline
+= seed_fiddlehead 8 182 outline from=seed_wheat swap=zH,YG
+
+= seed_nectarcup 9 182 outline from=seed_wheat swap=zq,Yv
+
+= seed_hushcap 10 182 outline from=seed_wheat swap=z5,YP
+
+= seed_stormroot 11 182 outline from=seed_wheat swap=zc,YY
+
+= scarecrow 15 182 1x2 outline
 ................
 ................
 ................

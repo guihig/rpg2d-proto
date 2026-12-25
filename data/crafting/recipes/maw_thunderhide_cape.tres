@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_0x83u"]
+[ext_resource type="Resource" path="res://data/items/sparktoad_skin.tres" id="2_fk327"]
+[ext_resource type="Resource" path="res://data/items/stormroot.tres" id="3_5jv8d"]
+[ext_resource type="Resource" path="res://data/items/opal.tres" id="4_53ra7"]
+[ext_resource type="Resource" path="res://data/items/thunderhide_cape.tres" id="5_8ke5s"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_pg2p6"]
+
+[sub_resource type="Resource" id="Resource_fdt4e"]
+script = ExtResource("1_0x83u")
+item = ExtResource("2_fk327")
+count = 6
+
+[sub_resource type="Resource" id="Resource_6nxgx"]
+script = ExtResource("1_0x83u")
+item = ExtResource("3_5jv8d")
+count = 4
+
+[sub_resource type="Resource" id="Resource_7ydqi"]
+script = ExtResource("1_0x83u")
+item = ExtResource("4_53ra7")
+
+[resource]
+script = ExtResource("6_pg2p6")
+id = &"maw_thunderhide_cape"
+output = ExtResource("5_8ke5s")
+ingredients = Array[ExtResource("1_0x83u")]([SubResource("Resource_fdt4e"), SubResource("Resource_6nxgx"), SubResource("Resource_7ydqi")])
+gold_cost = 420
+skill = &"leatherworking"
+skill_level = 13
+xp = 540

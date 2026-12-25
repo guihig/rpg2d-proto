@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_l26k6"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_gihhw"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_uxoqs"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_nfrb1"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vn4uw"]
+atlas = ExtResource("2_gihhw")
+region = Rect2(64, 3408, 16, 16)
+
+[sub_resource type="Resource" id="Resource_vl876"]
+script = ExtResource("3_uxoqs")
+stat = &"defense"
+flat = 12.0
+
+[sub_resource type="Resource" id="Resource_jvpxg"]
+script = ExtResource("3_uxoqs")
+stat = &"max_hp"
+flat = 14.0
+
+[resource]
+script = ExtResource("4_nfrb1")
+slot = 1
+weapon_type = &"shield"
+modifiers = Array[ExtResource("3_uxoqs")]([SubResource("Resource_vl876"), SubResource("Resource_jvpxg")])
+affix_pool = ExtResource("1_l26k6")
+tier = 2
+id = &"rootwarden_bulwark"
+display_name = "Rootwarden Bulwark"
+icon = SubResource("AtlasTexture_vn4uw")
+rarity = 3
+value = 300
+description = "Plant your feet. It will plant the rest."

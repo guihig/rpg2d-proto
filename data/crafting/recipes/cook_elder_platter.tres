@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_vbchf"]
+[ext_resource type="Resource" path="res://data/items/river_elder.tres" id="2_rlpjh"]
+[ext_resource type="Resource" path="res://data/items/honeycomb.tres" id="3_egwam"]
+[ext_resource type="Resource" path="res://data/items/spices.tres" id="4_42xda"]
+[ext_resource type="Resource" path="res://data/items/elder_platter.tres" id="5_kcuy4"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_wcsci"]
+
+[sub_resource type="Resource" id="Resource_h1fho"]
+script = ExtResource("1_vbchf")
+item = ExtResource("2_rlpjh")
+
+[sub_resource type="Resource" id="Resource_psodk"]
+script = ExtResource("1_vbchf")
+item = ExtResource("3_egwam")
+
+[sub_resource type="Resource" id="Resource_8yts5"]
+script = ExtResource("1_vbchf")
+item = ExtResource("4_42xda")
+count = 2
+
+[resource]
+script = ExtResource("6_wcsci")
+id = &"cook_elder_platter"
+output = ExtResource("5_kcuy4")
+ingredients = Array[ExtResource("1_vbchf")]([SubResource("Resource_h1fho"), SubResource("Resource_psodk"), SubResource("Resource_8yts5")])
+skill = &"cooking"
+skill_level = 13
+xp = 90

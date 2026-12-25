@@ -10,6 +10,7 @@ region = Rect2(112, 2912, 16, 16)
 
 [resource]
 script = ExtResource("3_8fldx")
+plant_name = "Moor Cotton"
 crop = ExtResource("1_wl0wk")
 level = 4
 xp = 45

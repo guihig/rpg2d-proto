@@ -10,13 +10,14 @@ region = Rect2(112, 2896, 16, 16)
 
 [resource]
 script = ExtResource("3_pt0ya")
+plant_name = "Peppers"
 crop = ExtResource("1_s3hbv")
 min_yield = 3
 max_yield = 5
 level = 7
 xp = 68
 hours = 20.0
-lands = Array[StringName]([&"amberlands"])
+lands = Array[StringName]([&"amberlands", &"greenmaw"])
 young = Rect2(16, 2864, 16, 16)
 ripe = Rect2(176, 2864, 16, 16)
 id = &"seed_pepper"

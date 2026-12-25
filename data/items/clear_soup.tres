@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="MealData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="1_c5ob7"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="2_d7nhc"]
+[ext_resource type="Script" path="res://src/items/cooking/meal_data.gd" id="3_d0yf1"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gyfn3"]
+atlas = ExtResource("1_c5ob7")
+region = Rect2(192, 3408, 16, 16)
+
+[sub_resource type="Resource" id="Resource_oactr"]
+script = ExtResource("2_d7nhc")
+stat = &"magic"
+flat = 2.5
+
+[sub_resource type="Resource" id="Resource_vrt2o"]
+script = ExtResource("2_d7nhc")
+stat = &"max_hp"
+flat = 5.0
+
+[resource]
+script = ExtResource("3_d0yf1")
+modifiers = Array[ExtResource("2_d7nhc")]([SubResource("Resource_oactr"), SubResource("Resource_vrt2o")])
+id = &"clear_soup"
+display_name = "Very Clear Soup"
+icon = SubResource("AtlasTexture_gyfn3")
+rarity = 1
+stack_size = 10
+value = 52
+description = "There is a fish in it. Trust us."

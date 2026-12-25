@@ -45,7 +45,7 @@ func _on_open() -> void:
 		button.alignment = HORIZONTAL_ALIGNMENT_LEFT
 		button.icon = _seeds[i].icon
 		button.text = (
-			"%s  · %d" % [_seeds[i].crop.display_name, character().inventory.count_of(_seeds[i].id)]
+			"%s  · %d" % [_seeds[i].display_name, character().inventory.count_of(_seeds[i].id)]
 		)
 		button.pressed.connect(_plant.bind(i))
 		button.focus_entered.connect(_show.bind(i))
@@ -82,14 +82,17 @@ func _show(index: int) -> void:
 	var seeds: SeedData = _seeds[index]
 	var more: int = int(seeds.likes(land)) + (GardenBed.COMPOST_YIELD if _compost else 0)
 	var lines: PackedStringArray = [
-		_line(seeds.crop.display_name, Paper.ACCENT),
+		_line(seeds.plant_name, Paper.ACCENT),
 		_line(seeds.crop.description, Paper.DIM),
 		"",
 		_line(
 			"Farming %d" % seeds.level,
 			Paper.GOOD if character().skill_level(Garden.SKILL) >= seeds.level else Paper.BAD
 		),
-		"Gives %d-%d" % [seeds.min_yield + more, seeds.max_yield + more],
+		(
+			"Gives: %s %d-%d"
+			% [seeds.crop.display_name, seeds.min_yield + more, seeds.max_yield + more]
+		),
 		"Ripe in %d hours, %d if watered" % [seeds.hours, ceili(seeds.hours / 2.0)],
 	]
 	if not seeds.grows_in(land):

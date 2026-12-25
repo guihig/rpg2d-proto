@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_7xv0n"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_63nyg"]
+[ext_resource type="Resource" path="res://data/items/greater_potion.tres" id="3_qqddd"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="4_of2li"]
+
+[sub_resource type="Resource" id="Resource_jd1s1"]
+script = ExtResource("1_7xv0n")
+kind = 2
+target = &"fiddlehead"
+label = "Follow the road to Fiddlehead"
+
+[resource]
+script = ExtResource("4_of2li")
+id = &"oyelle_2_road"
+title = "The Road Moved"
+giver = "Harbormother Oyelle"
+objectives = Array[ExtResource("1_7xv0n")]([SubResource("Resource_jd1s1")])
+requires = Array[StringName]([&"oyelle_1_mud"])
+offer_lines = PackedStringArray("We lay the Root Road every spring. By autumn the jungle has had other ideas.", "Walk it to Fiddlehead and tell me where it goes this year.")
+reminder_lines = PackedStringArray("East along the Root Road. Fiddlehead is under the tallest ferns.")
+complete_lines = PackedStringArray("Still there? Both of them? Then somebody down there is listening to me.")
+reward_gold = 35
+reward_xp = 70
+reward_items = Array[ExtResource("2_63nyg")]([ExtResource("3_qqddd"), ExtResource("3_qqddd")])
