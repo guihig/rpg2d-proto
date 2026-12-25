@@ -208,6 +208,11 @@ Slots kept the roles of the old placeholder atlas, so maps and scenes didn't mov
 | rows 144–145 | fishing (`assets/_source/art/fishing.txt`): fish, rods, floats and the rings on water and lava |
 | row 146 | the fish that bite beside a water's main one (also in `art/fishing.txt`) |
 | rows 147–150 | cooking (`assets/_source/art/cooking.txt`): food and dishes (147–149), the pot (150) |
+| rows 152–160 | the stone, floors, water and sand of the Belfry and the Gullet (ramps `belfry0–9`, `gullet0–9`) |
+| rows 161–166 | their props, nests and floor hazards (`art/belfry.txt`, `art/gullet.txt`) |
+| rows 167–168 | the weapons of the Belfry and of the Gullet |
+| rows 169–170 | icons of their armor (`GearLooksDeeps`, `heroes/gear_deeps.txt`) |
+| row 171 | the Gullet's bile (ramp `bile0–3`) |
 
 **HUD** (`assets/ui/hud.png`, 256×128): carved wood and brass, painted by
 `tools/content/art_hud.gd` as part of build_art; `HudSheet` (`src/ui/hud/hud_sheet.gd`) holds

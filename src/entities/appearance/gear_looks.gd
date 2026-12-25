@@ -16,8 +16,8 @@ extends RefCounted
 ## drawn by tools/build_art.gd in catalog order; see icon_slot().
 ## Looks for the armor that only drops, sells or gets forged are in GearLooksLoot,
 ## the dungeon sets in GearLooksHollow and GearLooksDeep, the Amberlands' in
-## GearLooksAmber those of its dungeons in GearLooksTombs, and the
-## smith's own in GearLooksForge.
+## GearLooksAmber, those of its dungeons in GearLooksTombs, of the Skerrows' in
+## GearLooksDeeps, and the smith's own in GearLooksForge.
 ## Original designs; the style is chibi "toy" (see docs/ART_PIPELINE.md).
 
 const ICON_ROW: int = 45
@@ -55,6 +55,7 @@ static func icon_slot(id: StringName) -> Vector2i:
 	# The later catalogs, at the end of the list, have icon rows of their own.
 	var first: int = item_looks().size()
 	for block: Array in [
+		[GearLooksDeeps.all().size(), GearLooksDeeps.ICON_ROW],
 		[GearLooksSkerry.all().size(), GearLooksSkerry.ICON_ROW],
 		[GearLooksHide.all().size(), GearLooksHide.ICON_ROW],
 		[GearLooksForge.all().size(), GearLooksForge.ICON_ROW],
@@ -83,6 +84,7 @@ static func _ensure() -> void:
 		GearLooksForge.all(),
 		GearLooksHide.all(),
 		GearLooksSkerry.all(),
+		GearLooksDeeps.all(),
 	]
 	for entry: Array in catalogs.reduce(func(sum: Array, more: Array) -> Array: return sum + more):
 		_catalog[entry[0]] = entry[1]

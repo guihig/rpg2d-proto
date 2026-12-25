@@ -1,6 +1,6 @@
 extends SceneTree
 ## Builds the game's art from text sources:
-##   assets/tilesets/world_atlas.png   tiles, props, items, enemies (16×144 grid of 16 px)
+##   assets/tilesets/world_atlas.png   tiles, props, items, enemies (16×172 grid of 16 px)
 ##   assets/tilesets/scenery.png       trees, bushes, rocks, cave mouths, cliffs
 ##   assets/sprites/projectiles.png  the bullets (tools/content/art_projectiles.gd)
 ##   assets/ui/hud.png                 the HUD's wood and brass (tools/content/art_hud.gd)

@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_0l21u"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_lnnxb"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_g57k0"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_se4w0"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mwoot"]
+atlas = ExtResource("2_lnnxb")
+region = Rect2(112, 2688, 16, 16)
+
+[sub_resource type="Resource" id="Resource_ij02r"]
+script = ExtResource("3_g57k0")
+stat = &"attack"
+flat = 11.0
+
+[sub_resource type="Resource" id="Resource_mth1y"]
+script = ExtResource("3_g57k0")
+stat = &"crit_chance"
+flat = 0.04
+
+[sub_resource type="Resource" id="Resource_gja80"]
+script = ExtResource("3_g57k0")
+stat = &"max_hp"
+flat = 12.0
+
+[resource]
+script = ExtResource("4_se4w0")
+weapon_type = &"sword"
+modifiers = Array[ExtResource("3_g57k0")]([SubResource("Resource_ij02r"), SubResource("Resource_mth1y"), SubResource("Resource_gja80")])
+affix_pool = ExtResource("1_0l21u")
+tier = 2
+dropped_by = "Old Hunger"
+id = &"long_swallow"
+display_name = "The Long Swallow"
+icon = SubResource("AtlasTexture_mwoot")
+rarity = 3
+value = 300
+description = "It goes in easily. That is the trick of it."

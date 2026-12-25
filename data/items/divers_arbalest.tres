@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_gx6vm"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_gop55"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_fgoe2"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_3si8q"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mnl6a"]
+atlas = ExtResource("2_gop55")
+region = Rect2(144, 2672, 16, 16)
+
+[sub_resource type="Resource" id="Resource_vtlxw"]
+script = ExtResource("3_fgoe2")
+stat = &"crit_multiplier"
+flat = 0.15
+
+[sub_resource type="Resource" id="Resource_71bx8"]
+script = ExtResource("3_fgoe2")
+stat = &"defense"
+flat = 2.0
+
+[resource]
+script = ExtResource("4_3si8q")
+slot = 9
+weapon_type = &"crossbow"
+modifiers = Array[ExtResource("3_fgoe2")]([SubResource("Resource_vtlxw"), SubResource("Resource_71bx8")])
+shot_damage = 4
+shot_power = 1.5
+shot_speed = 1.2
+shot_pierce = 1
+shot_time = 1.55
+affix_pool = ExtResource("1_gx6vm")
+dropped_by = "the Thirteenth Bell"
+id = &"divers_arbalest"
+display_name = "Diver's Arbalest"
+icon = SubResource("AtlasTexture_mnl6a")
+rarity = 3
+value = 150
+description = "Works as well wet. Works only wet."

@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_uxp3o"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_np8g5"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="3_8i22u"]
+
+[sub_resource type="Resource" id="Resource_dca8a"]
+script = ExtResource("1_uxp3o")
+target = &"polyp_clutch"
+count = 4
+label = "Polyp clutches burst"
+
+[sub_resource type="Resource" id="Resource_y4s10"]
+script = ExtResource("1_uxp3o")
+target = &"gorge_leech"
+count = 8
+label = "Gorge leeches cut down"
+
+[resource]
+script = ExtResource("3_8i22u")
+id = &"gullet_1_leeches"
+title = "Hull Rot"
+giver = "Bosun Harl"
+objectives = Array[ExtResource("1_uxp3o")]([SubResource("Resource_dca8a"), SubResource("Resource_y4s10")])
+offer_lines = PackedStringArray("Watch the third plank. The third plank is not a plank.", "The leeches come up from the polyps and eat pitch. No pitch, no village.", "Burst the beds to the west and the north-east. It won\'t feel it. We think.")
+reminder_lines = PackedStringArray("Polyps, then leeches. If the floor shudders, stand still a while.")
+complete_lines = PackedStringArray("Dry feet! Well. Drier.", "The crews had a whip-round. Some of it is even money.")
+reward_gold = 120
+reward_xp = 620
+reward_gear_rarity = 2
+reward_gear_tier = 2

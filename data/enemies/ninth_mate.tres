@@ -1,0 +1,58 @@
+[gd_resource type="Resource" script_class="BossData" format=3]
+
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="1_6tflc"]
+[ext_resource type="Resource" path="res://data/spells/ninth_mate_slam.tres" id="2_1dw67"]
+[ext_resource type="Resource" path="res://data/patterns/mate_grapeshot.tres" id="2_557av"]
+[ext_resource type="Resource" path="res://data/loot_tables/ninth_mate.tres" id="3_1dw67"]
+[ext_resource type="Resource" path="res://data/spells/ninth_mate_hazard.tres" id="3_1eguf"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="4_1eguf"]
+[ext_resource type="Script" path="res://src/entities/enemies/boss/boss_data.gd" id="5_tpgm2"]
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="6_bre2b"]
+
+[sub_resource type="Resource" id="Resource_jik4y"]
+script = ExtResource("6_bre2b")
+max_hp = 7600
+attack = 6
+defense = 9
+move_speed = 46.0
+crit_chance = 0.0
+
+[resource]
+script = ExtResource("5_tpgm2")
+title = "The Ninth Mate"
+phase_thresholds = PackedFloat32Array(0.6, 0.3)
+phase_attacks = Array[PackedStringArray]([PackedStringArray("slam", "fan", "charge"), PackedStringArray("summon", "slam", "hazard", "charge", "fan"), PackedStringArray("slam", "hazard", "charge", "slam", "summon", "fan")])
+phase_cooldowns = PackedFloat32Array(1.3, 1.05, 0.85)
+phase_speed_bonus = PackedFloat32Array(0, 0.15, 0.3)
+casts = Dictionary[StringName, ExtResource("1_6tflc")]({
+&"hazard": ExtResource("3_1eguf"),
+&"slam": ExtResource("2_1dw67")
+})
+fan_pattern = ExtResource("2_557av")
+slam_radius = 48.0
+slam_damage = 18
+slam_windup = 0.75
+charge_speed = 255.0
+charge_time = 0.5
+charge_damage = 15
+summon_scene = "res://src/entities/enemies/bilge_hand.tscn"
+summon_count = 1
+max_adds = 2
+hazard_count = 4
+hazard_radius = 21.0
+hazard_lasts = 0.8
+hazard_damage = 12
+hazard_spread = 64.0
+hazard_tint = Color(1, 0.6, 0.25, 1)
+id = &"ninth_mate"
+display_name = "The Ninth Mate"
+voice = &"folk"
+stats = SubResource("Resource_jik4y")
+xp = 420
+skill_xp_scale = 0.25
+level = 11
+loot_table = ExtResource("3_1dw67")
+gold_min = 60
+gold_max = 110
+aggro_range = 400.0
+leash_range = 9999.0

@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="LootTable" format=3]
+
+[ext_resource type="Script" path="res://src/items/loot_entry.gd" id="1_80xm0"]
+[ext_resource type="Resource" path="res://data/items/deepdiver_pauldrons.tres" id="2_asr6g"]
+[ext_resource type="Resource" path="res://data/items/evensong_slippers.tres" id="3_c77r8"]
+[ext_resource type="Resource" path="res://data/items/coral_baton.tres" id="4_hqg8m"]
+[ext_resource type="Resource" path="res://data/items/low_pipe.tres" id="5_86m6g"]
+[ext_resource type="Resource" path="res://data/items/tuning_fork.tres" id="6_j45ex"]
+[ext_resource type="Resource" path="res://data/items/vox_humana.tres" id="7_h6jsk"]
+[ext_resource type="Script" path="res://src/items/loot_table.gd" id="8_xybb8"]
+
+[sub_resource type="Resource" id="Resource_guvxn"]
+script = ExtResource("1_80xm0")
+item = ExtResource("2_asr6g")
+
+[sub_resource type="Resource" id="Resource_qodp5"]
+script = ExtResource("1_80xm0")
+item = ExtResource("3_c77r8")
+
+[sub_resource type="Resource" id="Resource_fo2gj"]
+script = ExtResource("1_80xm0")
+item = ExtResource("4_hqg8m")
+
+[sub_resource type="Resource" id="Resource_3dqgq"]
+script = ExtResource("1_80xm0")
+item = ExtResource("5_86m6g")
+
+[sub_resource type="Resource" id="Resource_aax3c"]
+script = ExtResource("1_80xm0")
+item = ExtResource("6_j45ex")
+
+[sub_resource type="Resource" id="Resource_ym6d6"]
+script = ExtResource("1_80xm0")
+item = ExtResource("7_h6jsk")
+
+[resource]
+script = ExtResource("8_xybb8")
+personal = true
+entries = Array[ExtResource("1_80xm0")]([SubResource("Resource_guvxn"), SubResource("Resource_qodp5"), SubResource("Resource_fo2gj"), SubResource("Resource_3dqgq"), SubResource("Resource_aax3c"), SubResource("Resource_ym6d6")])

@@ -1,0 +1,42 @@
+# The Gullet: a work song sung quietly, over a heart that isn't yours
+bpm 76
+beats 4
+room 0.85 0.4
+play I A A B A C B
+voice low bass vol=-8 oct=1
+voice pluck pizz vol=-14 pan=-0.3 oct=3
+voice pad strings vol=-17 pan=0.2 fold=a2
+voice crew choir vol=-14 fold=a2
+voice lead reed vol=-10 pan=0.1 echo=0.25
+voice horn horn vol=-14 pan=-0.2
+voice drip harp vol=-14 pan=0.4 oct=4 echo=0.45
+voice drums kit vol=-9
+
+part I
+chords Em | F | Em | B
+low@4 ~ 1
+drums@.5 T! t - - - - - - | T! t - - - - - -
+drip@.5 ~ - - - 8 - - 5 - | - - 10 - - - - -
+
+part A
+chords Em | C | Am | B | Em | G | F | B
+low ~ 1*2 1 5,
+pad@4 ~ 1+3+5
+drums@.5 T! t - - r, - - - | T! t - - r, - t, -
+lead b4 e5 f#5 g5 | g5*2 e5*2 | a5 c6 b5*1.5 a5*.5 | b5*3 - | e5 g5 b5*1.5 c6*.5 | d6*2 b5*2 | a5 c6 a5 f5 | f#5*3 -
+
+part B
+chords Am | Em | F | Em | Am | Em | F | B
+low ~ 1*2 5, 1
+crew@4 ~ 1+3+5
+pluck@.5 ~ 1 5 8 5 1 5 8 5
+drums@.5 T! t - - r - - - | T! t - r - - r, -
+horn a4*2 c5*2 | b4*3 g4 | a4*2 c5 a4 | g4*4 | c5*2 e5*2 | b4*3 g4 | f4*2 a4*2 | d#5*4
+
+part C
+chords Em | F | Em | F
+low@4 ~ 1
+crew@4 ~ 1+3+5
+drums@.5 T! t - - - - - - | T! t - - - - - -
+drip@.5 ~ - - - 8 - - 5 - | - - 10 - - - - -
+lead -*2 b4 c5 | c5*4 | -*2 e5 d5 | c5*2 b4*2

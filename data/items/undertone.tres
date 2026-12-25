@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_26w2x"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_cno4s"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_lmh4o"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_5sm4u"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t0234"]
+atlas = ExtResource("2_cno4s")
+region = Rect2(112, 2672, 16, 16)
+
+[sub_resource type="Resource" id="Resource_e158r"]
+script = ExtResource("3_lmh4o")
+stat = &"magic"
+flat = 8.0
+
+[sub_resource type="Resource" id="Resource_5g3d1"]
+script = ExtResource("3_lmh4o")
+stat = &"max_mp"
+flat = 10.0
+
+[resource]
+script = ExtResource("4_5sm4u")
+weapon_type = &"staff"
+modifiers = Array[ExtResource("3_lmh4o")]([SubResource("Resource_e158r"), SubResource("Resource_5g3d1")])
+affix_pool = ExtResource("1_26w2x")
+dropped_by = "the Thirteenth Bell"
+id = &"undertone"
+display_name = "Undertone"
+icon = SubResource("AtlasTexture_t0234")
+rarity = 3
+value = 150
+description = "The note under the note."

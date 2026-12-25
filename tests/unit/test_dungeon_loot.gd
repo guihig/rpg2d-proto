@@ -21,6 +21,13 @@ const BOSSES: Array[StringName] = [
 	&"glasswright",
 	&"wrapped_captain",
 	&"king_of_hours",
+	&"clapperclaw",
+	&"drowned_organist",
+	&"thirteenth_bell",
+	&"long_moray",
+	&"maiden_prow",
+	&"ninth_mate",
+	&"old_hunger",
 ]
 const CLASSES: Array[StringName] = [&"warrior", &"ranger", &"mage", &"rogue", &"summoner", &"druid"]
 ## Set -> [pieces, bosses they come from].
@@ -38,9 +45,16 @@ const SETS: Dictionary[StringName, Array] = {
 	&"tombguard": [5, 4],
 	&"scarabhide": [5, 4],
 	&"hourkeeper": [5, 4],
+	&"deepdiver": [4, 3],
+	&"evensong": [4, 3],
+	&"jawbound": [4, 3],
+	&"blackwake": [4, 4],
+	&"brinewoven": [4, 3],
 }
 
 var _rng: RandomNumberGenerator
+## Path -> resource: thousands of rolls would read the files again each time.
+var _kept: Dictionary[String, Resource] = {}
 
 
 func before_each() -> void:
@@ -49,11 +63,17 @@ func before_each() -> void:
 
 
 func _table(boss: StringName) -> LootTable:
-	return (load("res://data/enemies/%s.tres" % boss) as BossData).loot_table
+	return (_keep("res://data/enemies/%s.tres" % boss) as BossData).loot_table
 
 
 func _class(id: StringName) -> ClassData:
-	return load("res://data/classes/%s.tres" % id) as ClassData
+	return _keep("res://data/classes/%s.tres" % id) as ClassData
+
+
+func _keep(path: String) -> Resource:
+	if not _kept.has(path):
+		_kept[path] = load(path)
+	return _kept[path]
 
 
 func test_a_boss_drops_one_usable_item_of_its_own_list() -> void:
@@ -87,7 +107,7 @@ func test_boss_items_name_their_boss_and_drop_nowhere_else() -> void:
 			var gear: EquipmentData = entry.item as EquipmentData
 			if gear != null and gear.is_boss_only():
 				listed[entry.item.id] = boss
-	assert_eq(listed.size(), 16 + 24 + 26 + 20 + 30)
+	assert_eq(listed.size(), 16 + 24 + 26 + 20 + 30 + 19 + 27)
 	for item: ItemData in ItemDB.all_items():
 		var gear: EquipmentData = item as EquipmentData
 		if gear != null:
@@ -117,7 +137,7 @@ func test_class_bias_never_swaps_in_a_boss_item() -> void:
 func test_every_dungeon_arms_every_class_from_afar() -> void:
 	for bosses: Array in (
 		[BOSSES.slice(0, 3), BOSSES.slice(3, 7), BOSSES.slice(7, 11)]
-		+ [BOSSES.slice(11, 14), BOSSES.slice(14)]
+		+ [BOSSES.slice(11, 14), BOSSES.slice(14, 18), BOSSES.slice(18, 21), BOSSES.slice(21)]
 	):
 		for id: StringName in CLASSES:
 			var found: int = 0

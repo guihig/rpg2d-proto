@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_xt2b7"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_vrfjg"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_escge"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_uehgv"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q2u7j"]
+atlas = ExtResource("2_vrfjg")
+region = Rect2(224, 2704, 16, 16)
+
+[sub_resource type="Resource" id="Resource_ji8qq"]
+script = ExtResource("3_escge")
+stat = &"defense"
+flat = 7.0
+
+[sub_resource type="Resource" id="Resource_bovkd"]
+script = ExtResource("3_escge")
+stat = &"attack"
+flat = 4.0
+
+[sub_resource type="Resource" id="Resource_3r65g"]
+script = ExtResource("3_escge")
+stat = &"crit_chance"
+flat = 0.05
+
+[resource]
+script = ExtResource("4_uehgv")
+slot = 5
+modifiers = Array[ExtResource("3_escge")]([SubResource("Resource_ji8qq"), SubResource("Resource_bovkd"), SubResource("Resource_3r65g")])
+affix_pool = ExtResource("1_xt2b7")
+look = &"blackwake_coat"
+set_id = &"blackwake"
+tier = 2
+dropped_by = "Old Hunger"
+id = &"blackwake_coat"
+display_name = "Blackwake Coat"
+icon = SubResource("AtlasTexture_q2u7j")
+rarity = 3
+value = 300
+description = "The pockets are deeper than the coat."

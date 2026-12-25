@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="GearSetData" format=3]
+
+[ext_resource type="Script" path="res://src/items/equipment/set_bonus.gd" id="1_uaunn"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="2_u5a3b"]
+[ext_resource type="Script" path="res://src/items/equipment/gear_set_data.gd" id="3_nmdrw"]
+
+[sub_resource type="Resource" id="Resource_0thto"]
+script = ExtResource("2_u5a3b")
+stat = &"max_mp"
+flat = 12.0
+
+[sub_resource type="Resource" id="Resource_cv71d"]
+script = ExtResource("2_u5a3b")
+stat = &"max_hp"
+flat = 6.0
+
+[sub_resource type="Resource" id="Resource_4opah"]
+script = ExtResource("1_uaunn")
+modifiers = Array[ExtResource("2_u5a3b")]([SubResource("Resource_0thto"), SubResource("Resource_cv71d")])
+
+[sub_resource type="Resource" id="Resource_2u18v"]
+script = ExtResource("2_u5a3b")
+stat = &"power"
+percent = 0.05
+
+[sub_resource type="Resource" id="Resource_w78ww"]
+script = ExtResource("1_uaunn")
+pieces = 3
+modifiers = Array[ExtResource("2_u5a3b")]([SubResource("Resource_2u18v")])
+specials = Dictionary[StringName, float]({
+&"mana_regen": 0.25,
+&"skill_cooldown": -0.06
+})
+text = "Mana comes back 25% faster and skills are ready 6% sooner."
+
+[resource]
+script = ExtResource("3_nmdrw")
+id = &"evensong"
+display_name = "Evensong"
+pieces = Array[StringName]([&"evensong_veil", &"evensong_mantle", &"evensong_robe", &"evensong_slippers"])
+bonuses = Array[ExtResource("1_uaunn")]([SubResource("Resource_4opah"), SubResource("Resource_w78ww")])

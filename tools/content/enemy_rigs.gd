@@ -271,6 +271,17 @@ const RIGS: Dictionary = {
 		"hip_r": [Vector2i(6, 16), Vector2i(13, 16), Vector2i(8, 16)],
 		"hip_l": [Vector2i(13, 16), Vector2i(6, 16), Vector2i(12, 16)],
 	},
+	# The Skerrows' dungeons (deeps.txt).
+	&"diver": {"kind": "folk", "sleeve": "789", "hand": "yY", "legs": "78", "boots": "123"},
+	&"louse": {"kind": "crab", "legs": "123", "wide": 9},
+	&"glimmer": {"kind": "spirit", "motes": "uw", "claws": "", "tail": 1.0},
+	&"chorister":
+	{"kind": "folk", "motes": "uc", "sleeve": "5ww", "hand": "tT", "legs": "Kb", "boots": "Kb"},
+	&"bilge": {"kind": "folk", "sleeve": "bBB", "hand": "Aw", "legs": "78", "boots": "Kn"},
+	&"powder": {"kind": "folk", "sleeve": "nml", "hand": "dD", "legs": "12", "boots": "Kn"},
+	&"leech": {"kind": "blob"},
+	&"brinewitch":
+	{"kind": "folk", "motes": "uw", "sleeve": "pPv", "hand": "hH", "legs": "pP", "boots": "bB"},
 }
 
 ## Wing piece for each idle and walk frame of the bat.

@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Resource" path="res://data/loot_tables/bilge_hand.tres" id="1_oguu8"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_f8s5a"]
+[ext_resource type="Script" path="res://src/entities/enemies/enemy_data.gd" id="3_fs0k2"]
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="4_0ragi"]
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="5_islh2"]
+
+[sub_resource type="Resource" id="Resource_l5078"]
+script = ExtResource("5_islh2")
+max_hp = 327
+attack = 10
+defense = 5
+move_speed = 56.0
+crit_chance = 0.0
+
+[resource]
+script = ExtResource("3_fs0k2")
+id = &"bilge_hand"
+display_name = "Bilge Hand"
+voice = &"folk"
+stats = SubResource("Resource_l5078")
+xp = 38
+skill_xp_scale = 0.13
+level = 11
+loot_table = ExtResource("1_oguu8")
+gold_min = 5
+gold_max = 12
+gold_chance = 0.45
+aggro_range = 120.0
+leash_range = 230.0
+attack_range = 70.0
+attack_cooldown = 1.4
+steady = true

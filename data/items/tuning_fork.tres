@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_yjmf3"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_ccfix"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_2apij"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_udedf"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3qv3p"]
+atlas = ExtResource("2_ccfix")
+region = Rect2(80, 2672, 16, 16)
+
+[sub_resource type="Resource" id="Resource_ebg2w"]
+script = ExtResource("3_2apij")
+stat = &"magic"
+flat = 6.0
+
+[sub_resource type="Resource" id="Resource_vv8w2"]
+script = ExtResource("3_2apij")
+stat = &"crit_chance"
+flat = 0.02
+
+[resource]
+script = ExtResource("4_udedf")
+weapon_type = &"staff"
+modifiers = Array[ExtResource("3_2apij")]([SubResource("Resource_ebg2w"), SubResource("Resource_vv8w2")])
+affix_pool = ExtResource("1_yjmf3")
+dropped_by = "the Drowned Organist"
+id = &"tuning_fork"
+display_name = "Tuning Fork"
+icon = SubResource("AtlasTexture_3qv3p")
+rarity = 2
+value = 60
+description = "Struck once, a hundred years ago. Listen."

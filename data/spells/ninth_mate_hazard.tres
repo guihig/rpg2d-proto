@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="SpellData" format=3]
+
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="1_dpa4i"]
+
+[resource]
+script = ExtResource("1_dpa4i")
+id = &"ninth_mate_hazard"
+display_name = "Clear the Deck"
+kind = 3
+cast_time = 1.2
+interruptible = false

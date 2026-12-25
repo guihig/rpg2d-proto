@@ -1,0 +1,40 @@
+[gd_resource type="Resource" script_class="GearSetData" format=3]
+
+[ext_resource type="Script" path="res://src/items/equipment/set_bonus.gd" id="1_bishu"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="2_vr4ie"]
+[ext_resource type="Script" path="res://src/items/equipment/gear_set_data.gd" id="3_f2f0f"]
+
+[sub_resource type="Resource" id="Resource_fi4he"]
+script = ExtResource("2_vr4ie")
+stat = &"max_mp"
+flat = 16.0
+
+[sub_resource type="Resource" id="Resource_7la0u"]
+script = ExtResource("2_vr4ie")
+stat = &"max_hp"
+flat = 10.0
+
+[sub_resource type="Resource" id="Resource_uqhum"]
+script = ExtResource("1_bishu")
+modifiers = Array[ExtResource("2_vr4ie")]([SubResource("Resource_fi4he"), SubResource("Resource_7la0u")])
+
+[sub_resource type="Resource" id="Resource_oudgt"]
+script = ExtResource("2_vr4ie")
+stat = &"power"
+percent = 0.06
+
+[sub_resource type="Resource" id="Resource_xt8xm"]
+script = ExtResource("1_bishu")
+pieces = 3
+modifiers = Array[ExtResource("2_vr4ie")]([SubResource("Resource_oudgt")])
+specials = Dictionary[StringName, float]({
+&"far_foes": 0.12
+})
+text = "You deal 12% more damage to foes 5 tiles away or more."
+
+[resource]
+script = ExtResource("3_f2f0f")
+id = &"brinewoven"
+display_name = "Brinewoven"
+pieces = Array[StringName]([&"brinewoven_crown", &"brinewoven_mantle", &"brinewoven_robe", &"brinewoven_slippers"])
+bonuses = Array[ExtResource("1_bishu")]([SubResource("Resource_uqhum"), SubResource("Resource_xt8xm")])

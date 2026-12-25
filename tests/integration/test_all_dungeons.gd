@@ -8,6 +8,8 @@ const LAYOUTS: Array[GDScript] = [
 	preload("res://tools/content/heart_layout.gd"),
 	preload("res://tools/content/cistern_layout.gd"),
 	preload("res://tools/content/tombs_layout.gd"),
+	preload("res://tools/content/belfry_layout.gd"),
+	preload("res://tools/content/gullet_layout.gd"),
 ]
 
 var dungeon: OpenDungeon

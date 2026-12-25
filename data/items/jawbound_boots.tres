@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_7eedv"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_axqd2"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_jppe1"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_4yin7"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kfvrb"]
+atlas = ExtResource("2_axqd2")
+region = Rect2(176, 2704, 16, 16)
+
+[sub_resource type="Resource" id="Resource_esn2e"]
+script = ExtResource("3_jppe1")
+stat = &"defense"
+flat = 5.0
+
+[sub_resource type="Resource" id="Resource_uc1ix"]
+script = ExtResource("3_jppe1")
+stat = &"max_hp"
+flat = 6.0
+
+[resource]
+script = ExtResource("4_4yin7")
+slot = 8
+modifiers = Array[ExtResource("3_jppe1")]([SubResource("Resource_esn2e"), SubResource("Resource_uc1ix")])
+affix_pool = ExtResource("1_7eedv")
+look = &"jawbound_boots"
+set_id = &"jawbound"
+tier = 2
+dropped_by = "the Long Moray"
+id = &"jawbound_boots"
+display_name = "Jawbound Boots"
+icon = SubResource("AtlasTexture_kfvrb")
+rarity = 2
+value = 120
+description = "They grip. Sometimes before you step."

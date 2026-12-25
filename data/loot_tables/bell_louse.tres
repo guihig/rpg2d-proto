@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="LootTable" format=3]
+
+[ext_resource type="Script" path="res://src/items/loot_entry.gd" id="1_ocywy"]
+[ext_resource type="Resource" path="res://data/loot_tables/potions.tres" id="2_4m7cn"]
+[ext_resource type="Resource" path="res://data/loot_tables/gear_fine.tres" id="3_25qgf"]
+[ext_resource type="Script" path="res://src/items/loot_table.gd" id="4_uhjpm"]
+
+[sub_resource type="Resource" id="Resource_u4ar8"]
+script = ExtResource("1_ocywy")
+sub_table = ExtResource("2_4m7cn")
+weight = 3
+
+[sub_resource type="Resource" id="Resource_edntj"]
+script = ExtResource("1_ocywy")
+sub_table = ExtResource("3_25qgf")
+weight = 3
+
+[resource]
+script = ExtResource("4_uhjpm")
+nothing_weight = 18
+entries = Array[ExtResource("1_ocywy")]([SubResource("Resource_u4ar8"), SubResource("Resource_edntj")])

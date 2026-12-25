@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="BulletPattern" format=3]
+
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="1_h5fry"]
+
+[resource]
+script = ExtResource("1_h5fry")
+count = 4
+spread_degrees = 26.0
+speed = 146.0
+damage = 7
+wave_delay = 0.28
+look = &"stone"
+windup = 0.55

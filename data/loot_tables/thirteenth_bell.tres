@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="LootTable" format=3]
+
+[ext_resource type="Script" path="res://src/items/loot_entry.gd" id="1_5c1pm"]
+[ext_resource type="Resource" path="res://data/items/deepdiver_helm.tres" id="2_5kobm"]
+[ext_resource type="Resource" path="res://data/items/deepdiver_suit.tres" id="3_jhnll"]
+[ext_resource type="Resource" path="res://data/items/evensong_veil.tres" id="4_uruee"]
+[ext_resource type="Resource" path="res://data/items/evensong_robe.tres" id="5_3hvo7"]
+[ext_resource type="Resource" path="res://data/items/last_peal.tres" id="6_h3wc1"]
+[ext_resource type="Resource" path="res://data/items/undertone.tres" id="7_80hhc"]
+[ext_resource type="Resource" path="res://data/items/divers_arbalest.tres" id="8_03ngh"]
+[ext_resource type="Script" path="res://src/items/loot_table.gd" id="9_nv3id"]
+
+[sub_resource type="Resource" id="Resource_646r6"]
+script = ExtResource("1_5c1pm")
+item = ExtResource("2_5kobm")
+
+[sub_resource type="Resource" id="Resource_ufk8j"]
+script = ExtResource("1_5c1pm")
+item = ExtResource("3_jhnll")
+
+[sub_resource type="Resource" id="Resource_h8fpw"]
+script = ExtResource("1_5c1pm")
+item = ExtResource("4_uruee")
+
+[sub_resource type="Resource" id="Resource_ufovx"]
+script = ExtResource("1_5c1pm")
+item = ExtResource("5_3hvo7")
+
+[sub_resource type="Resource" id="Resource_deyda"]
+script = ExtResource("1_5c1pm")
+item = ExtResource("6_h3wc1")
+
+[sub_resource type="Resource" id="Resource_heim8"]
+script = ExtResource("1_5c1pm")
+item = ExtResource("7_80hhc")
+
+[sub_resource type="Resource" id="Resource_qwkvo"]
+script = ExtResource("1_5c1pm")
+item = ExtResource("8_03ngh")
+
+[resource]
+script = ExtResource("9_nv3id")
+personal = true
+entries = Array[ExtResource("1_5c1pm")]([SubResource("Resource_646r6"), SubResource("Resource_ufk8j"), SubResource("Resource_h8fpw"), SubResource("Resource_ufovx"), SubResource("Resource_deyda"), SubResource("Resource_heim8"), SubResource("Resource_qwkvo")])

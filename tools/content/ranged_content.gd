@@ -32,6 +32,8 @@ const WAND_LOOKS: Dictionary[StringName, StringName] = {
 	&"foglight_wand": &"star",
 	&"sandglass_wand": &"moon",
 	&"amberlight_wand": &"star",
+	&"vox_humana": &"spirit",
+	&"glowgut_wand": &"venom",
 }
 ## id -> as in weapon_content.gd.
 const DEFS: Dictionary[StringName, Array] = {
@@ -182,17 +184,48 @@ const RECIPES: Array[Array] = [
 const LOOKS: Dictionary[StringName, Array] = {
 	&"arrow": ["ranger_shot", "ranger_volley", "warrior_shot", "rogue_shot", "archer_volley"],
 	&"arcane": ["mage_bolt", "mage_nova"],
-	&"spirit": ["summoner_bolt", "spirit_bolt", "wisp_echo_burst", "wisp_ring", "wisp_spread"],
+	&"spirit":
+	[
+		"summoner_bolt",
+		"spirit_bolt",
+		"wisp_echo_burst",
+		"wisp_ring",
+		"wisp_spread",
+		"chorister_verse",
+		"organist_arpeggio",
+		"organist_fugue",
+		"bell_changes",
+		"maiden_verse",
+		"maiden_song"
+	],
 	&"leaf": ["druid_thorns", "druid_bloom"],
 	&"thorn": ["bristle", "rootknot_ring", "skitter_spines"],
 	&"seed": ["barkling_seeds", "rootknot_seeds", "frondling_seeds"],
 	&"knife": ["cutter_knife", "vow_sweep", "captain_crescent", "jack_hook"],
 	&"net": ["netter_net"],
-	&"stone": ["gnawjaw_dirt", "overburden_fan", "overburden_ring", "vow_ring"],
-	&"bone": ["piper_scale", "choir_chord"],
-	&"frost": ["dewling_ring", "dewling_spit", "bellringer_fan", "bellringer_toll", "squall_sleet"],
+	&"stone":
+	[
+		"gnawjaw_dirt",
+		"overburden_fan",
+		"overburden_ring",
+		"vow_ring",
+		"powder_scatter",
+		"mate_grapeshot",
+		"clapperclaw_peal",
+		"bell_shards"
+	],
+	&"bone": ["piper_scale", "choir_chord", "hunger_teeth"],
+	&"frost":
+	[
+		"dewling_ring",
+		"dewling_spit",
+		"bellringer_fan",
+		"bellringer_toll",
+		"squall_sleet",
+		"witch_bolt"
+	],
 	&"ember": ["cinder_burst", "cinder_spiral", "maw_ring", "maw_spiral", "maw_spit"],
-	&"venom": ["marsh_spiral", "rootknot_spiral"],
+	&"venom": ["marsh_spiral", "rootknot_spiral", "hunger_belch", "moray_coil"],
 	&"moon":
 	["regent_fan", "regent_ring", "regent_spiral", "threadmother_fan", "threadmother_ring"],
 	&"star":
@@ -205,6 +238,10 @@ const LOOKS: Dictionary[StringName, Array] = {
 		"lantern_eater_fan",
 		"lantern_eater_ring",
 		"lantern_eater_spiral",
+		"glimmer_lure",
+		"glimmer_spit",
+		"bell_toll",
+		"hunger_lantern"
 	],
 	&"harpoon": ["wrecker_harpoon"],
 	&"glass": ["glass_shards", "glass_burst", "glass_spiral"],
@@ -220,6 +257,11 @@ const LOOKS: Dictionary[StringName, Array] = {
 		"spoutling_jet",
 		"kelpwife_brack",
 		"squall_howl",
+		"clapperclaw_spray",
+		"organist_chord",
+		"maiden_wake",
+		"witch_ring",
+		"moray_spit"
 	],
 	&"petal": ["matron_bloom", "matron_petals", "matron_spiral"],
 	&"sand": ["wraith_gust", "wraith_storm", "captain_ring", "king_dial", "king_hands"],

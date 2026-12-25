@@ -221,6 +221,25 @@ const BAKED: Array[Array] = [
 		[1, 4, 5, 1, 0],
 		[&"feathered_cap", &"green_cloak", &"patched_breeches", &"sandals"]
 	],
+	# The Drowned Belfry and the Gullet
+	[
+		"ropemaster",
+		[2, 3, 5, 1, 1],
+		[&"deepdiver_pauldrons", &"oilskin_coat", &"travel_trousers", &"leather_boots"]
+	],
+	["bell_polisher", [0, 5, 3, 2, 0], [&"padded_cap", &"smith_apron", &"dark_trousers"]],
+	["choir_child", [3, 1, 2, 3, 2], [&"evensong_mantle", &"adept_robe", &"soft_shoes"]],
+	[
+		"bosun",
+		[1, 4, 0, 5, 3],
+		[&"blackwake_tricorn", &"blackwake_coat", &"mail_chausses", &"leather_boots"]
+	],
+	["ship_cook", [2, 0, 1, 1, 2], [&"kettle_helm", &"merchant_apron", &"patched_breeches"]],
+	[
+		"lookout",
+		[0, 2, 4, 4, 1],
+		[&"violet_scarf", &"hunters_vest", &"oilskin_trousers", &"sandals"]
+	],
 ]
 
 ## Icons of plain trousers and boots (on the body they are just recolored legs):
