@@ -187,3 +187,39 @@ func _camping() -> void:
 		fold.append(_air(2000 - 350 * i, 600, 0.2, 1.0, {"at": i * 0.2, "trem": [16.0, 0.5]}))
 	fold.append(_dust(700, 180, 0.14, 1.0, {"at": 0.62}))
 	_add("camp_pack", -9.0, fold)
+	_homes()
+
+
+## An axe in a trunk; coins on wood; hammer and saw; something heavy set down.
+func _homes() -> void:
+	_add(
+		"wood_chop",
+		-8.0,
+		[
+			_dust(1900, 320, 0.08, 1.0, {"p": 4}),
+			_tone("tri", 320, 150, 0.09, 0.9, {"p": 4}),
+			_dust(4200, 1500, 0.05, 0.4, {"at": 0.03})
+		],
+		{"takes": 3}
+	)
+	var ui: Dictionary = {"ui": true, "jitter": 0.03}
+	var coins: Array[Dictionary] = [_dust(700, 200, 0.12, 0.9, {"at": 0.3})]
+	for i: int in 4:
+		var pitch: float = 2100.0 + 230.0 * ((i * 3) % 4)
+		coins.append(_tone("sine", pitch, pitch, 0.14, 0.8, {"at": i * 0.07, "p": 3.5}))
+	_add("home_buy", -10.0, coins, ui)
+	var work: Array[Dictionary] = []
+	for i: int in 2:
+		var saw: Dictionary = {"at": i * 0.24, "a": 0.04, "trem": [48.0, 0.8]}
+		work.append(_air(1800 + 500 * i, 3600, 0.2, 0.7, saw))
+	for i: int in 4:
+		var at: float = 0.55 + i * 0.16
+		work.append(_tone("tri", 540 + 40 * (i % 2), 300, 0.08, 1.0, {"at": at, "p": 5}))
+		work.append(_dust(1300, 260, 0.07, 0.8, {"at": at}))
+	_add("home_build", -8.0, work, ui)
+	_add(
+		"home_place",
+		-10.0,
+		[_dust(620, 170, 0.12, 1.0), _tone("sine", 150, 80, 0.1, 0.9), _dust(1500, 500, 0.05, 0.3)],
+		ui
+	)

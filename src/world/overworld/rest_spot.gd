@@ -6,7 +6,7 @@ extends Node2D
 ## You must have been awake for WorldClock.AWAKE_HOURS since the last rest: otherwise
 ## resting twice would regrow every vein and start a new raid day at once.
 ## The pot beside it (CookPot) is for cooking. The hero's own camp (CampSite) has one that
-## `burns_wood`: a firewood for every rest.
+## `burns_wood`: a firewood for every rest. A bed at home (HomeInterior) has no fire.
 ## The screen fades to black meanwhile (the game is paused).
 
 ## Time has passed and the hero is healed.
@@ -20,6 +20,9 @@ const FADE: float = 0.5
 const POT_AT: Vector2 = Vector2(15, 9)
 
 var burns_wood: bool = false
+var title: String = "Campfire"
+## A bed is no fire: nothing crackles and nobody cooks there.
+var has_fire: bool = true
 var _interactable: Interactable
 var _resting: bool = false
 
@@ -32,16 +35,17 @@ static func wake_hour(night: bool) -> float:
 func _ready() -> void:
 	add_to_group(&"rest_spots")
 	_interactable = Interactable.new()
-	_interactable.title = "Campfire"
+	_interactable.title = title
 	_interactable.radius = 28.0
 	_interactable.prompt_offset = Vector2(0, -20)
 	_interactable.interacted.connect(func(_player: Node2D) -> void: rest())
 	add_child(_interactable)
-	add_child(FireSound.new())
-	var pot: CookPot = CookPot.new()
-	pot.name = "CookPot"
-	pot.position = POT_AT
-	add_child(pot)
+	if has_fire:
+		add_child(FireSound.new())
+		var pot: CookPot = CookPot.new()
+		pot.name = "CookPot"
+		pot.position = POT_AT
+		add_child(pot)
 	_update_prompt()
 
 

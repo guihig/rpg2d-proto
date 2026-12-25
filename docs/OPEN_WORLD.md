@@ -108,7 +108,7 @@ Duskmere; Brass Reach and Giantsfall; Skyfold, Everburn, Unwritten.
 - **Gear follows levels:** `GearTiers.LAST_LEVEL` says which levels a tier covers (9, 15, 24, 32,
   41, 50). An enemy above its table's tier drops the next tier's gear of the same rarity; nothing
   gets weaker. Zones of the same level in two lands share a tier.
-- **A new land** needs: a layout, a painter, an entry in `Lands.ALL` (levels, chart spot, `near`), a
+- **A new land** needs: a layout (with a `PLOT` for the house and its row in `home_content.gd`), a painter, an entry in `Lands.ALL` (levels, chart spot, `near`), a
   `GROUND` color in `world_minimap.gd`, sounds in `Soundscape.PLACES`, and `build_world.gd` LAYOUTS.
   The builder also draws its sea chart picture (`assets/sprites/chart/`).
 - **Waystones** only reach inside one land. A saved position from another land is ignored.

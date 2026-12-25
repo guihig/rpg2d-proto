@@ -86,6 +86,8 @@ const PATHS: Array[Dictionary] = [
 	{"points": [Vector2(-1, 12), Vector2(-8, 10), Vector2(-15, 6)], "width": 1.8},
 	{"points": [Vector2(44, 12), Vector2(50, 8), Vector2(52, 2)], "width": 1.8},
 	{"points": [Vector2(52, 2), Vector2(48, -10), Vector2(48, -24)], "width": 1.6},
+	# To the plot of land for sale.
+	{"points": [Vector2(39, -7.8), Vector2(23, -8.4)], "width": 2.4, "straight": true},
 ]
 ## The boardwalk along the quay, and three piers.
 const PIERS: Array[Rect2i] = [
@@ -140,6 +142,8 @@ const HOUSES: Array[Array] = [
 ]
 const PONDS: Array[Array] = [[Vector2(57, 1), Vector2(4, 3)]]
 const CREEKS: Array[Dictionary] = []
+## The plot of land for sale (HomePlot): its top left cell. Nothing else grows there.
+const PLOT: Vector2i = Vector2i(35, -17)
 const FIELDS: Array[Dictionary] = [
 	{"rect": Rect2i(5, -17, 11, 7), "gap": [Vector2i(10, -11)]},
 ]

@@ -44,6 +44,16 @@ func count(dungeon: StringName, keys: Array[StringName]) -> int:
 	return total
 
 
+## Every boss that is dead in a run that still goes on.
+func bosses_done() -> Array[StringName]:
+	var out: Array[StringName] = []
+	for dungeon: StringName in _done:
+		for key: StringName in _done[dungeon]:
+			if String(key).begins_with("boss:"):
+				out.append(StringName(String(key).trim_prefix("boss:")))
+	return out
+
+
 ## True once anything was done in this run.
 func is_started(dungeon: StringName) -> bool:
 	return _done.has(dungeon) and not _done[dungeon].is_empty()

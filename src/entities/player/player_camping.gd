@@ -45,20 +45,26 @@ func begin(kit: CampKitData) -> bool:
 	if problem(kit) != "":
 		Audio.play(&"denied")
 		return false
+	var ground: CampGround = CampGround.new(_land())
+	var placer: SitePlacer = SitePlacer.new()
+	placer.name = "SitePlacer"
+	placer.picture = kit.picture
+	placer.picture_at = kit.picture_at
+	placer.ground = kit.ground
+	placer.verb = "Camp here"
+	placer.judge = func(at: Vector2) -> String: return ground.problem(kit.ground, at)
+	placer.placed.connect(func(at: Vector2) -> void: pitch(kit, at))
+	hold(placer)
+	return true
+
+
+## Shows the outline of a camp or of furniture (HomeInterior), instead of any other.
+func hold(placer: SitePlacer) -> void:
 	if is_placing():
 		_placer.queue_free()
-	var ground: CampGround = CampGround.new(_land())
-	_placer = SitePlacer.new()
-	_placer.name = "SitePlacer"
-	_placer.player = player
-	_placer.picture = kit.picture
-	_placer.picture_at = kit.picture_at
-	_placer.ground = kit.ground
-	_placer.verb = "Camp here"
-	_placer.judge = func(at: Vector2) -> String: return ground.problem(kit.ground, at)
-	_placer.placed.connect(func(at: Vector2) -> void: pitch(kit, at))
-	player.get_parent().add_child(_placer)
-	return true
+	_placer = placer
+	placer.player = player
+	player.get_parent().add_child(placer)
 
 
 ## Puts the camp up at `at`.

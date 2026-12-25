@@ -7,8 +7,6 @@ extends Node2D
 signal placed(at: Vector2)
 signal cancelled
 
-const AHEAD: float = 40.0
-const STEP: float = 8.0
 const LOOK_EVERY: float = 0.1
 const GOOD: Color = Color("9be36a")
 const BAD: Color = Color("ff6a5a")
@@ -21,6 +19,9 @@ var ground: Rect2 = Rect2(-16, -16, 32, 32)
 ## Vector2 -> String: why it can't stand there ("" = it can).
 var judge: Callable
 var verb: String = "Put it here"
+## How far ahead of the hero its near edge goes, and the grid it snaps to.
+var ahead: float = 40.0
+var step: float = 8.0
 var _why: String = "…"
 var _look: float = 0.0
 
@@ -62,9 +63,9 @@ func why() -> String:
 func _follow() -> void:
 	var middle: Vector2 = ground.get_center()
 	# The near edge of the outline, not its middle, is what stays ahead of you.
-	var reach: float = AHEAD + absf(player.facing.y) * maxf(0.0, ground.size.y / 2.0 - 24.0)
+	var reach: float = ahead + absf(player.facing.y) * maxf(0.0, ground.size.y / 2.0 - 24.0)
 	var at: Vector2 = player.global_position + player.facing * reach - middle
-	at = (at / STEP).round() * STEP
+	at = (at / step).round() * step
 	if at != global_position:
 		global_position = at
 		_look = minf(_look, 0.03)

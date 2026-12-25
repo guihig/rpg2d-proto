@@ -41,6 +41,7 @@ func test_all_quests_are_valid() -> void:
 						ResourceLoader.exists("res://data/zones/%s.tres" % objective.target)
 						or world_text.contains('id = &"%s"' % objective.target)
 						or ItemDB.get_item(objective.target.trim_prefix("own_")) is CampKitData
+						or objective.target in _homestead_places()
 					),
 					"place %s is a zone or landmark" % objective.target
 				)
@@ -51,6 +52,15 @@ func test_all_quests_are_valid() -> void:
 					ResourceLoader.exists("res://data/enemies/%s.tres" % objective.target),
 					"kill target %s exists" % objective.target
 				)
+
+
+## Every place a finished house counts as.
+func _homestead_places() -> Array[StringName]:
+	var home: Homestead = Homestead.new()
+	home.plots.append(Lands.HOME)
+	for room: HomeRoomData in HomeCatalog.open().rooms:
+		home.rooms.append(room.id)
+	return home.places()
 
 
 func test_every_quest_giver_lives_somewhere() -> void:

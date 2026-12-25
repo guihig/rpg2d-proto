@@ -105,9 +105,12 @@ Warrior and Rogue skills cost no mana (their pools are tiny); cooldowns gate the
   bags, patches, the quiver), Herbalism (each zone's herb needs a level) and Alchemy
   (potions at Wren's cauldron). Fishing (ripples, a float to watch,
   big fish that fight back) and Cooking (a pot at every campfire; one meal at a time, a bonus for ten
-  minutes). Next: a plot of land with a house and garden beds.
+  minutes).
 - Your own camp: a campfire, a tent or a full camp almost anywhere outdoors, one at a time. It is a safe
   place to rest, cook and wake up after dying; the better kits add bonus experience, a chest and longer meals.
+- Your own house: a plot for sale in each land, one house that carters move between them. It grows room by room
+  (kitchen, storeroom, workshop, trophy hall) and is a gold and materials sink that saves walking, not a source of
+  power. You wake there when it is nearest. Next: garden beds.
 - Day and night (20-minute days on the world clock): night outdoors is darker (a lantern
   lights the way), camps fight a level higher for more XP, wisps and shades come out, and
   moonpetals open. Risk for reward; nothing forces you out at night. Campfires (Haven and

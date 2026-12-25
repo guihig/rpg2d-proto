@@ -34,7 +34,7 @@ static func spots(props: TileMapLayer, open: Callable) -> PackedVector2Array:
 		for side: Vector2i in BESIDE:
 			var at: Vector2 = Vector2(cell + side) * TILE + Vector2(8, 8)
 			var free: bool = props.get_cell_source_id(cell + side) < 0 and open.call(at)
-			if free and _leads_out(at, open, outside):
+			if free and leads_out(at, open, outside):
 				out.append(at)
 				break
 	return out
@@ -42,7 +42,7 @@ static func spots(props: TileMapLayer, open: Callable) -> PackedVector2Array:
 
 ## Whether you can walk away from `at`: some gaps between trees and water are closed off.
 ## `outside` remembers the ground already known to lead out.
-static func _leads_out(at: Vector2, open: Callable, outside: Dictionary[Vector2, bool]) -> bool:
+static func leads_out(at: Vector2, open: Callable, outside: Dictionary[Vector2, bool]) -> bool:
 	var seen: Dictionary[Vector2, bool] = {at: true}
 	var edge: Array[Vector2] = [at]
 	while not edge.is_empty() and seen.size() < WAY_OUT:

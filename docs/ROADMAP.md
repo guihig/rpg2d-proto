@@ -198,7 +198,10 @@ Plan: https://claude.ai/artifact/9ix7coUXuYZKDUQtVZ4WjW (in the user's Claude Do
 - [x] Camps: a campfire, a tent or a full camp almost anywhere outdoors, one at a time, on the map until you
   pack it up; well rested (+10% XP), waking there after dying, a drying rack and a chest; firewood from
   fallen branches; six hours awake between rests at every fire; three quests
-- [ ] Later: a plot of land with a house and farming spots
+- [x] House plots: land for sale in all four lands, one house that can move between them, five rooms (cabin,
+  kitchen, storeroom, workshop, trophy hall), twelve pieces of furniture you place yourself, timber from
+  fallen trees and stone from veins, three quests
+- [ ] Farming spots: garden beds on the plot (the space right of the house is kept for them)
 
 ## Milestone 5+
 More classes, gathering/crafting skills, more content, balancing, export builds.

@@ -331,6 +331,8 @@ const PATHS: Array[Dictionary] = [
 		],
 		"width": 1.6,
 	},
+	# To the plot of land for sale.
+	{"points": [Vector2(21, 32.4), Vector2(13, 33)], "width": 1.8, "straight": true},
 ]
 ## Quays, the town's boardwalk and the long bridges between the islands.
 const PIERS: Array[Rect2i] = [
@@ -399,6 +401,8 @@ const CREEKS: Array[Dictionary] = [
 		"width": 2.6
 	},
 ]
+## The plot of land for sale (HomePlot): its top left cell. Nothing else grows there.
+const PLOT: Vector2i = Vector2i(17, 23)
 const FIELDS: Array[Dictionary] = [
 	{"rect": Rect2i(61, 15, 10, 6), "gap": [Vector2i(65, 15), Vector2i(66, 15)]},
 ]
@@ -417,7 +421,7 @@ const OUTCROPS: Array[Array] = [
 	[Vector2(-14, -88), Vector2(4, 4)],
 ]
 const SIGNS: Array[Vector2i] = [
-	Vector2i(37, 7), Vector2i(19, -4), Vector2i(19, 25), Vector2i(109, 10), Vector2i(163, -54)
+	Vector2i(37, 7), Vector2i(19, -4), Vector2i(11, 30), Vector2i(109, 10), Vector2i(163, -54)
 ]
 const ENTRANCES: Array[Dictionary] = [
 	{
@@ -550,7 +554,7 @@ const GATHER: Array[Array] = [
 	[Vector2i(38, 4), &"seathrift"],
 	[Vector2i(24, -8), &"seathrift"],
 	[Vector2i(6, -10), &"seathrift"],
-	[Vector2i(24, 30), &"seathrift"],
+	[Vector2i(34, 32), &"seathrift"],
 	[Vector2i(8, 44), &"seathrift"],
 	[Vector2i(44, 22), &"seathrift"],
 	[Vector2i(52, -20), &"seathrift"],

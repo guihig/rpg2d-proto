@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="1_cgiim"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_kl48t"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t8hfr"]
+atlas = ExtResource("1_cgiim")
+region = Rect2(0, 2832, 16, 16)
+
+[resource]
+script = ExtResource("2_kl48t")
+id = &"timber"
+display_name = "Timber"
+icon = SubResource("AtlasTexture_t8hfr")
+stack_size = 99
+value = 3
+description = "A tree that has decided to be useful."

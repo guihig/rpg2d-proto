@@ -26,7 +26,7 @@ func enter(_previous: StringName, data: Dictionary) -> void:
 	player.movement.set_velocity(Vector2.ZERO)
 	player.update_facing(_node.global_position - player.global_position)
 	var used: ToolData = player.character.belt.tool(_node.data.tool)
-	player.weapon_sprite.texture = used.icon if used != null else null
+	player.weapon_sprite.texture = used.icon if used != null else _node.data.hand
 	player.weapon_sprite.rotation = ClassAbilities.WEAPON_TURN
 	player.weapon_sprite.visible = true
 
