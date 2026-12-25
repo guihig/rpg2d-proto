@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="CampKitData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="1_40273"]
+[ext_resource type="Script" path="res://src/items/camping/camp_kit_data.gd" id="2_uonvk"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x4554"]
+atlas = ExtResource("1_40273")
+region = Rect2(16, 2752, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6tk5m"]
+atlas = ExtResource("1_40273")
+region = Rect2(0, 2784, 48, 48)
+
+[resource]
+script = ExtResource("2_uonvk")
+picture = SubResource("AtlasTexture_6tk5m")
+picture_at = Vector2(0, -14)
+ground = Rect2(-26, -28, 52, 44)
+id = &"tent_kit"
+display_name = "Tent Kit"
+icon = SubResource("AtlasTexture_x4554")
+rarity = 1
+value = 40
+description = "Home, folded eleven times."

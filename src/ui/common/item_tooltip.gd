@@ -67,6 +67,8 @@ static func lines(stack: ItemStack, class_data: ClassData = null) -> Array[Array
 				Paper.INK
 			]
 		)
+	if item is CampKitData:
+		result.append([(item as CampKitData).describe(), Paper.INK])
 	if item.heal_amount > 0:
 		result.append(["Heals %d HP" % item.heal_amount, Paper.GOOD])
 	if item.description != "":

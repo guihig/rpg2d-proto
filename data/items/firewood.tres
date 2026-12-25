@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="CampKitData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="1_e2214"]
+[ext_resource type="Script" path="res://src/items/camping/camp_kit_data.gd" id="2_1u050"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nrgse"]
+atlas = ExtResource("1_e2214")
+region = Rect2(0, 2752, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vwnbj"]
+atlas = ExtResource("1_e2214")
+region = Rect2(112, 464, 16, 16)
+
+[resource]
+script = ExtResource("2_1u050")
+size = 0
+picture = SubResource("AtlasTexture_vwnbj")
+picture_at = Vector2(0, 2)
+ground = Rect2(-18, -10, 44, 24)
+id = &"firewood"
+display_name = "Firewood"
+icon = SubResource("AtlasTexture_nrgse")
+stack_size = 99
+value = 3
+description = "Dry on the inside. Mostly."

@@ -40,6 +40,7 @@ func test_all_quests_are_valid() -> void:
 					(
 						ResourceLoader.exists("res://data/zones/%s.tres" % objective.target)
 						or world_text.contains('id = &"%s"' % objective.target)
+						or ItemDB.get_item(objective.target.trim_prefix("own_")) is CampKitData
 					),
 					"place %s is a zone or landmark" % objective.target
 				)

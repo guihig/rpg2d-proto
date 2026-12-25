@@ -72,6 +72,8 @@ var bags: BagSlots = BagSlots.new(inventory)
 var belt: ToolBelt = ToolBelt.new(inventory)
 ## The meal whose bonus still lasts. Saved.
 var meal: Meal = Meal.new()
+## Their own camp, and how well rested they are. Saved.
+var camp: HomeCamp = HomeCamp.new()
 var gold: int = 0
 var quests: QuestLog = QuestLog.new()
 var talents: TalentBook
@@ -379,6 +381,7 @@ func to_dict() -> Dictionary:
 		"tools": belt.to_dict(),
 		"nocked": String(nocked),
 		"meal": meal.to_dict(),
+		"camp": camp.to_dict(),
 		"bags": bags.to_array(),
 		"stash": stash.to_array(),
 		"gold": gold,
@@ -433,6 +436,7 @@ static func from_dict(d: Dictionary, class_lookup: Callable) -> Character:
 	if not d.has("nocked"):
 		character._hand_out_ranged_gear()
 	character.meal.load_dict(d.get("meal", {}))
+	character.camp.load_dict(d.get("camp", {}))
 	character.gold = maxi(0, int(d.get("gold", 0)))
 	character.quests.load_dict(d.get("quests", {}))
 	character._sync_talent_points()

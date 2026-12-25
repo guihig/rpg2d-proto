@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="CampKitData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="1_wee33"]
+[ext_resource type="Script" path="res://src/items/camping/camp_kit_data.gd" id="2_6dpph"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_21muv"]
+atlas = ExtResource("1_wee33")
+region = Rect2(32, 2752, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4q1tl"]
+atlas = ExtResource("1_wee33")
+region = Rect2(48, 2784, 64, 48)
+
+[resource]
+script = ExtResource("2_6dpph")
+size = 2
+picture = SubResource("AtlasTexture_4q1tl")
+picture_at = Vector2(0, -14)
+ground = Rect2(-44, -30, 88, 46)
+id = &"camp_kit"
+display_name = "Camp Kit"
+icon = SubResource("AtlasTexture_21muv")
+rarity = 2
+value = 190
+description = "There is a chest in here somewhere. And a rack. And possibly a cousin."

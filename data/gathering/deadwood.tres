@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="GatherData" format=3]
+
+[ext_resource type="Resource" path="res://data/items/firewood.tres" id="1_tp7cq"]
+[ext_resource type="Script" path="res://src/items/gathering/gather_data.gd" id="2_38acr"]
+
+[resource]
+script = ExtResource("2_38acr")
+id = &"deadwood"
+display_name = "Fallen Branches"
+verb = "Gather"
+item = ExtResource("1_tp7cq")
+skill = &""
+xp = 0
+region = Rect2(112, 2752, 16, 16)
+spent_region = Rect2(128, 2752, 16, 16)

@@ -249,6 +249,15 @@ func _activate_bag(index: int) -> void:
 		player.character.nocked = stack.item.id
 		Audio.play(&"equip")
 		say("You shoot %ss first now." % stack.item.display_name, Paper.GOOD)
+	elif stack.item is CampKitData:
+		var why: String = player.camping.problem(stack.item)
+		if why != "":
+			say(why + ".", Paper.BAD)
+			Audio.play(&"denied")
+		else:
+			close()
+			player.camping.begin(stack.item)
+			return
 	elif _in_pouch:
 		say("Forges, workbenches, cauldrons and quests take it from here.")
 	elif stack.item is ToolData:

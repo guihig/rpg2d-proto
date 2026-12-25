@@ -3,8 +3,14 @@ extends Node2D
 ## A campfire to rest at (open world phase 8): in Haven and at the outposts.
 ## Resting skips the world clock to dawn (at night) or to nightfall (by day),
 ## heals you, regrows picked herbs and veins and lets emptied camps come back.
-## The pot beside it (CookPot) is for cooking.
+## You must have been awake for WorldClock.AWAKE_HOURS since the last rest: otherwise
+## resting twice would regrow every vein and start a new raid day at once.
+## The pot beside it (CookPot) is for cooking. The hero's own camp (CampSite) has one that
+## `burns_wood`: a firewood for every rest.
 ## The screen fades to black meanwhile (the game is paused).
+
+## Time has passed and the hero is healed.
+signal rested
 
 ## The hours a rest wakes you at.
 const DAWN: float = 6.0
@@ -13,6 +19,7 @@ const FADE: float = 0.5
 ## Where the pot stands.
 const POT_AT: Vector2 = Vector2(15, 9)
 
+var burns_wood: bool = false
 var _interactable: Interactable
 var _resting: bool = false
 
@@ -46,9 +53,28 @@ func is_resting() -> bool:
 	return _resting
 
 
+## Why nobody can rest here now ("" = they can).
+func problem() -> String:
+	var character: Character = GameState.ensure_character()
+	var hours: float = character.clock.hours_awake_left()
+	if hours > 0.0:
+		return "Not tired yet · %dh" % ceili(hours)
+	var player: Player = get_tree().get_first_node_in_group(Player.GROUP) as Player
+	if player != null and not player.meals.is_calm():
+		return "Not during a fight"
+	if burns_wood and character.inventory.count_of(HomeCamp.FIREWOOD) == 0:
+		return "The fire needs firewood"
+	return ""
+
+
 ## Rests here: fades out, moves the clock on, heals, fades back in.
 func rest() -> void:
 	if _resting:
+		return
+	var why: String = problem()
+	if why != "":
+		Audio.play(&"denied")
+		Fx.float_text(get_parent(), global_position + Vector2(0, -28), why, Color(0.8, 0.8, 0.8))
 		return
 	_resting = true
 	Audio.play(&"rest")
@@ -80,6 +106,9 @@ func pass_time() -> void:
 	var clock: WorldClock = GameState.ensure_character().clock
 	var night: bool = clock.is_night()
 	clock.skip_to(wake_hour(night))
+	clock.slept()
+	if burns_wood:
+		GameState.character.inventory.remove(HomeCamp.FIREWOOD, 1)
 	var player: Player = get_tree().get_first_node_in_group(Player.GROUP) as Player
 	if player != null:
 		player.health.heal(player.health.max_health)
@@ -87,11 +116,14 @@ func pass_time() -> void:
 	get_tree().call_group(&"camps", &"rested")
 	var text: String = "You rest until dawn" if night else "You rest until nightfall"
 	Fx.float_text(get_parent(), global_position + Vector2(0, -28), text, Color("ffcd75"))
+	rested.emit()
 
 
 func _update_prompt() -> void:
-	var night: bool = GameState.ensure_character().clock.is_night()
-	var prompt: String = "Rest until dawn" if night else "Rest until night"
+	var clock: WorldClock = GameState.ensure_character().clock
+	var prompt: String = "Rest until dawn" if clock.is_night() else "Rest until night"
+	if clock.hours_awake_left() > 0.0:
+		prompt = "Not tired yet"
 	if _interactable.prompt != prompt:
 		_interactable.prompt = prompt
 		_interactable.queue_redraw()

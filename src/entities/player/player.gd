@@ -51,6 +51,8 @@ var spirit_blows: HitBonuses = HitBonuses.new()
 var effects: TalentEffects
 ## Eating, and what the last meal still does.
 var meals: PlayerMeals
+## Putting up a camp, and being well rested after a night in it.
+var camping: PlayerCamping
 var _look_key: String = ""
 var _dodge_cooldown_left: float = 0.0
 var _echo_cooldown_left: float = 0.0
@@ -118,6 +120,10 @@ func _ready() -> void:
 	meals.name = "Meals"
 	meals.player = self
 	add_child(meals)
+	camping = PlayerCamping.new()
+	camping.name = "Camping"
+	camping.player = self
+	add_child(camping)
 	var steps: Footsteps = Footsteps.new()
 	steps.name = "Footsteps"
 	steps.player = self
@@ -157,8 +163,9 @@ func _physics_process(delta: float) -> void:
 
 func _update_interaction_focus() -> void:
 	var best: Interactable = null
-	# A prompt would cover the float and the line's bars.
-	if not health.is_dead() and state_machine.get_current_name() != &"Fish":
+	# A prompt would cover the float and the line's bars, or the outline of a camp.
+	var busy: bool = state_machine.get_current_name() == &"Fish" or camping.is_placing()
+	if not health.is_dead() and not busy:
 		best = Interactable.closest(get_tree(), global_position)
 	if best == focused_interactable:
 		return
@@ -336,6 +343,8 @@ func use_item(index: int) -> bool:
 		return false
 	if stack.item is MealData:
 		return meals.eat(index)
+	if stack.item is CampKitData:
+		return camping.begin(stack.item)
 	if stack.item.heal_amount > 0 and not health.can_heal():
 		Fx.float_text(get_parent(), global_position, "HP full", Color(0.8, 0.8, 0.8))
 		Audio.play(&"denied")
@@ -429,7 +438,7 @@ func _on_enemy_killed(enemy: Node, _position: Vector2) -> void:
 	var heal_ratio: float = character.talents.value(&"heal_on_kill")
 	if heal_ratio > 0.0:
 		effects.mend(maxf(1.0, health.max_health * heal_ratio))
-	var amount: int = killed.xp_for(character.level)
+	var amount: int = character.camp.xp(killed.xp_for(character.level))
 	EventBus.xp_gained.emit(amount)
 	character.add_xp(amount)
 

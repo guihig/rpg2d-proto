@@ -53,6 +53,7 @@ func _ready() -> void:
 	var resume: bool = GameState.spawn_point == SAVED_SPAWN and character.has_world_position
 	resume = resume and character.land == land
 	character.land = land
+	_mark_camp(character.camp)
 	super._ready()
 	if resume:
 		var saved: Vector2 = character.world_position
@@ -88,6 +89,8 @@ func _ready() -> void:
 	# Waking after a defeat: full health (the Player heals on _ready too).
 	if player.health.current < player.health.max_health:
 		player.health.heal(player.health.max_health)
+	_scatter_wood()
+	_open_camp(character)
 	_update_zone()
 	if zone != null:
 		_tint.color = light_color()
@@ -150,7 +153,57 @@ func is_open(at: Vector2) -> bool:
 
 ## After a death here: the discovered waystone nearest to `at`.
 func respawn_point(at: Vector2) -> StringName:
-	return Waystone.nearest_marker(get_tree(), at, super.respawn_point(at))
+	var stone: StringName = Waystone.nearest_marker(get_tree(), at, super.respawn_point(at))
+	var camp: HomeCamp = GameState.ensure_character().camp
+	var marker: Node2D = $Spawns.get_node_or_null(NodePath(stone))
+	if not camp.has_tent() or camp.land != land or marker == null:
+		return stone
+	var nearer: bool = camp.at.distance_to(at) < marker.global_position.distance_to(at)
+	return CampSite.MARKER if nearer else stone
+
+
+# --- The hero's camp ------------------------------------------------------
+
+
+## Shows the camp in Character.camp (just put up, or still there from before).
+func show_camp() -> void:
+	var site: CampSite = CampSite.new()
+	site.name = "HomeCamp"
+	site.layers.assign([map.get_node(^"Props"), map.get_node(^"Shadows")])
+	$World.add_child(site, true)
+
+
+## Where a hero wakes up in their own tent.
+func _mark_camp(camp: HomeCamp) -> void:
+	if not camp.has_tent() or camp.land != land:
+		return
+	var marker: Marker2D = Marker2D.new()
+	marker.name = CampSite.MARKER
+	marker.position = camp.at + CampSite.WAKE_AT
+	$Spawns.add_child(marker)
+
+
+## The camp from last time. If the map was rebuilt and something stands there now, it is
+## packed up.
+func _open_camp(character: Character) -> void:
+	var camp: HomeCamp = character.camp
+	if not camp.is_up() or camp.land != land:
+		return
+	var ground: Rect2 = Rect2(camp.kit.ground.position + camp.at, camp.kit.ground.size)
+	if CampGround.new(self).room(ground) == "":
+		show_camp()
+	else:
+		camp.pack_up(character)
+
+
+## Branches to pick up beside the stumps and logs of this land.
+func _scatter_wood() -> void:
+	for at: Vector2 in Deadwood.spots(map.get_node(^"Props") as TileMapLayer, is_open):
+		if _town_at(at) != null:
+			continue
+		var wood: Deadwood = Deadwood.new()
+		wood.position = at
+		$World.add_child(wood)
 
 
 func _on_night_changed(night: bool) -> void:

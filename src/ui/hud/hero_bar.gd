@@ -23,6 +23,9 @@ const LEVEL_AT: Vector2 = Vector2(230, 230)
 const AREA: Rect2 = Rect2(132, 214, 216, 56)
 ## The meal whose bonus lasts, left of the life lantern.
 const MEAL_AT: Vector2 = Vector2(111, 247)
+## Well rested, on the other side.
+const RESTED_AT: Vector2 = Vector2(353, 247)
+const RESTED_ICON: Rect2 = Rect2(48, 2752, 16, 16)
 const FLAME_ROWS: int = 28
 const FLAME_HALF_WIDTH: float = 7.5
 ## Dark to bright, from the rim of the flame to its heart.
@@ -105,6 +108,7 @@ func _draw() -> void:
 	_draw_echo()
 	_draw_potion()
 	_draw_meal(_player.character.meal)
+	_draw_rested(_player.character.camp)
 	_draw_level(_player.character)
 	var pulse: float = 0.0
 	if _life > 0.0 and _life <= LOW_LIFE:
@@ -331,15 +335,23 @@ func _draw_meal(meal: Meal) -> void:
 	if not meal.is_active():
 		return
 	draw_texture(meal.item.icon, MEAL_AT)
-	var share: float = clampf(meal.left / meal.item.duration, 0.0, 1.0)
-	draw_rect(Rect2(MEAL_AT + Vector2(0, 16), Vector2(16, 2)), PixelText.INK)
-	draw_rect(Rect2(MEAL_AT + Vector2(0, 16), Vector2(ceilf(16.0 * share), 2)), GOLD)
+	_draw_time(MEAL_AT, meal.left, meal.item.duration)
+
+
+func _draw_rested(camp: HomeCamp) -> void:
+	if camp.rested_left <= 0.0:
+		return
+	draw_texture_rect_region(CampSite.SHEET, Rect2(RESTED_AT, Vector2(16, 16)), RESTED_ICON)
+	_draw_time(RESTED_AT, camp.rested_left, HomeCamp.RESTED_TIME)
+
+
+## How long something still lasts, over and under its icon.
+func _draw_time(at: Vector2, left: float, full: float) -> void:
+	var share: float = clampf(left / full, 0.0, 1.0)
+	draw_rect(Rect2(at + Vector2(0, 16), Vector2(16, 2)), PixelText.INK)
+	draw_rect(Rect2(at + Vector2(0, 16), Vector2(ceilf(16.0 * share), 2)), GOLD)
 	PixelText.draw(
-		self,
-		MEAL_AT + Vector2(8, -3),
-		time_label(meal.left),
-		PixelText.CREAM,
-		PixelText.Align.CENTER
+		self, at + Vector2(8, -3), time_label(left), PixelText.CREAM, PixelText.Align.CENTER
 	)
 
 

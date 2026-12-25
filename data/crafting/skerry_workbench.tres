@@ -1,22 +1,24 @@
 [gd_resource type="Resource" script_class="RecipeBook" format=3]
 
-[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="1_cf5v3"]
-[ext_resource type="Resource" path="res://data/crafting/recipes/skerry_linen_pouch.tres" id="2_kpgjy"]
-[ext_resource type="Resource" path="res://data/crafting/recipes/skerry_travelers_satchel.tres" id="3_jrq84"]
-[ext_resource type="Resource" path="res://data/crafting/recipes/skerry_hide_quiver.tres" id="4_a8n8q"]
-[ext_resource type="Resource" path="res://data/crafting/recipes/skerry_saltwool_hood.tres" id="5_t5n2x"]
-[ext_resource type="Resource" path="res://data/crafting/recipes/skerry_saltwool_shawl.tres" id="6_a0b8q"]
-[ext_resource type="Resource" path="res://data/crafting/recipes/skerry_saltwool_robe.tres" id="7_n175f"]
-[ext_resource type="Resource" path="res://data/crafting/recipes/skerry_saltwool_leggings.tres" id="8_rkgpg"]
-[ext_resource type="Resource" path="res://data/crafting/recipes/skerry_saltwool_socks.tres" id="9_2638y"]
-[ext_resource type="Resource" path="res://data/crafting/recipes/skerry_delvers_pack.tres" id="10_5h1by"]
-[ext_resource type="Resource" path="res://data/crafting/recipes/skerry_fogbank_cloak.tres" id="11_sdfc1"]
-[ext_resource type="Script" path="res://src/items/crafting/recipe_book.gd" id="12_vfl48"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="1_jrq84"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/skerry_linen_pouch.tres" id="2_a8n8q"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/skerry_travelers_satchel.tres" id="3_t5n2x"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/skerry_tent_kit.tres" id="4_a0b8q"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/skerry_camp_kit.tres" id="5_n175f"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/skerry_hide_quiver.tres" id="6_rkgpg"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/skerry_saltwool_hood.tres" id="7_2638y"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/skerry_saltwool_shawl.tres" id="8_5h1by"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/skerry_saltwool_robe.tres" id="9_sdfc1"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/skerry_saltwool_leggings.tres" id="10_vfl48"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/skerry_saltwool_socks.tres" id="11_ew47j"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/skerry_delvers_pack.tres" id="12_5xjth"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/skerry_fogbank_cloak.tres" id="13_e8bgr"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_book.gd" id="14_gjc8p"]
 
 [resource]
-script = ExtResource("12_vfl48")
+script = ExtResource("14_gjc8p")
 id = &"skerry_workbench"
 display_name = "Inga's Workbench"
 skill = &"leatherworking"
 greeting = "Wet wool, dry wool, no difference. Sit."
-recipes = Array[ExtResource("1_cf5v3")]([ExtResource("2_kpgjy"), ExtResource("3_jrq84"), ExtResource("4_a8n8q"), ExtResource("5_t5n2x"), ExtResource("6_a0b8q"), ExtResource("7_n175f"), ExtResource("8_rkgpg"), ExtResource("9_2638y"), ExtResource("10_5h1by"), ExtResource("11_sdfc1")])
+recipes = Array[ExtResource("1_jrq84")]([ExtResource("2_a8n8q"), ExtResource("3_t5n2x"), ExtResource("4_a0b8q"), ExtResource("5_n175f"), ExtResource("6_rkgpg"), ExtResource("7_2638y"), ExtResource("8_5h1by"), ExtResource("9_sdfc1"), ExtResource("10_vfl48"), ExtResource("11_ew47j"), ExtResource("12_5xjth"), ExtResource("13_e8bgr")])

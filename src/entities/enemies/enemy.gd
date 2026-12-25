@@ -103,6 +103,8 @@ func find_target() -> Player:
 		target = get_tree().get_first_node_in_group(Player.GROUP) as Player
 		if target != null and target.health.is_dead():
 			target = null
+	if target != null and target.camping.is_sheltered():
+		target = null
 	return target
 
 

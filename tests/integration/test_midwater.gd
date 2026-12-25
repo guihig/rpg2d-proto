@@ -137,6 +137,7 @@ func test_quest_places_exist_in_the_lands_they_name() -> void:
 		for region: ZoneData in world.zones:
 			found.append(region.id)
 		world.free()
+	found.append_array([&"own_tent_kit", &"own_camp_kit"])
 	for file: String in DirAccess.get_files_at("res://data/quests"):
 		var quest: QuestData = load("res://data/quests/" + file.trim_suffix(".remap"))
 		for goal: QuestObjective in quest.objectives:
