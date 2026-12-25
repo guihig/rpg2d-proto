@@ -31,6 +31,8 @@
 [ext_resource type="PackedScene" path="res://src/entities/enemies/boss/lotus_matron.tscn" id="enemy_lotus_matron"]
 [ext_resource type="PackedScene" path="res://src/entities/enemies/boss/cupbearer.tscn" id="enemy_cupbearer"]
 [ext_resource type="Resource" path="res://data/gathering/rich_amber_vein.tres" id="gather_rich_amber_vein"]
+[ext_resource type="Resource" path="res://data/gathering/fish_carp.tres" id="gather_fish_carp"]
+[ext_resource type="Script" path="res://src/world/fishing/fishing_water.gd" id="fishing"]
 
 [sub_resource type="AtlasTexture" id="tex_banner0"]
 atlas = ExtResource("sheet")
@@ -1423,6 +1425,27 @@ position = Vector2(1624, 1016)
 script = ExtResource("gather")
 data = ExtResource("gather_rich_amber_vein")
 once = true
+
+[node name="Fishing1" type="Node2D" parent="World"]
+script = ExtResource("fishing")
+data = ExtResource("gather_fish_carp")
+count = 2
+spots = PackedVector2Array(1048, 904, 936, 792, 840, 824, 952, 952, 776, 888, 1032, 824)
+stands = PackedVector2Array(1048, 936, 904, 792, 808, 824, 920, 952, 776, 856, 1032, 792)
+
+[node name="Fishing2" type="Node2D" parent="World"]
+script = ExtResource("fishing")
+data = ExtResource("gather_fish_carp")
+count = 2
+spots = PackedVector2Array(1640, 1240, 1336, 1224, 1688, 1080)
+stands = PackedVector2Array(1672, 1240, 1336, 1192, 1688, 1112)
+
+[node name="Fishing3" type="Node2D" parent="World"]
+script = ExtResource("fishing")
+data = ExtResource("gather_fish_carp")
+count = 1
+spots = PackedVector2Array(440, 600, 216, 776)
+stands = PackedVector2Array(440, 632, 248, 776)
 
 [node name="SluiceHall" type="Node2D" parent="World"]
 y_sort_enabled = true

@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="FishingData" format=3]
+
+[ext_resource type="Resource" path="res://data/items/travelers_satchel.tres" id="1_ubqtg"]
+[ext_resource type="Resource" path="res://data/items/opal.tres" id="2_pr385"]
+[ext_resource type="Resource" path="res://data/items/sweetwater_perch.tres" id="3_p72oh"]
+[ext_resource type="Script" path="res://src/items/fishing/fishing_data.gd" id="4_efhh2"]
+
+[resource]
+script = ExtResource("4_efhh2")
+strength = 1.4
+gold = Vector2i(25, 70)
+bag = ExtResource("1_ubqtg")
+id = &"fish_perch"
+display_name = "Sweetwater Perch"
+verb = "Fish"
+item = ExtResource("3_p72oh")
+max_yield = 1
+skill = &"fishing"
+skill_level = 10
+xp = 70
+tool = &"rod"
+gem = ExtResource("2_pr385")

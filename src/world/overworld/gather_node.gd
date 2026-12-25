@@ -25,7 +25,10 @@ const BLOWS: Dictionary[StringName, StringName] = {
 	&"mining": &"mine_strike", &"skinning": &"skin_cut"
 }
 const HARVESTS: Dictionary[StringName, StringName] = {
-	&"gathering": &"gather_herb", &"mining": &"gather_ore", &"skinning": &"gather_hide"
+	&"gathering": &"gather_herb",
+	&"mining": &"gather_ore",
+	&"skinning": &"gather_hide",
+	&"fishing": &"fish_land"
 }
 
 @export var data: GatherData

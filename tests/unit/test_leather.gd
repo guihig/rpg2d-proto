@@ -101,7 +101,7 @@ func test_a_quiver_takes_the_arrows_out_of_the_bag() -> void:
 	bag.add(_item(&"plain_arrow"), 60)
 	assert_gt(bag.used_slots(), 0)
 	assert_null(hero.belt.tool(ToolBelt.QUIVER))
-	assert_eq(hero.belt.stacks().size(), 3)
+	assert_eq(hero.belt.stacks().size(), 4, "pickaxe, knife, rod and the empty quiver")
 	bag.add(_item(&"hide_quiver"), 1)
 	assert_true(hero.belt.equip_from(bag.find(&"hide_quiver")))
 	assert_eq(bag.used_slots(), 0)

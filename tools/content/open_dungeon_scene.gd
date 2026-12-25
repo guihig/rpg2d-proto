@@ -5,6 +5,7 @@ extends RefCounted
 ## gates, spawn markers and the screens.
 
 const ArtPuppets = preload("res://tools/content/art_puppets.gd")
+const FishingSpots = preload("res://tools/content/fishing_spots.gd")
 const TILE: int = 16
 const GATHER_DIR: String = "res://data/gathering/"
 const CHEST: Rect2i = Rect2i(5, 7, 1, 1)
@@ -39,6 +40,7 @@ func write() -> Error:
 		_camp(i, _layout.CAMPS[i])
 	for i: int in _layout.VEINS.size():
 		_vein(i, _layout.VEINS[i])
+	_fishing()
 	for lair: Array in _layout.LAIRS:
 		_lair(lair)
 	_seal_gate()
@@ -112,6 +114,11 @@ func _ext_resources() -> void:
 		if vein[1] not in kinds:
 			kinds.append(vein[1])
 			paths.append(["Resource", GATHER_DIR + "%s.tres" % vein[1], "gather_%s" % vein[1]])
+	for row: Array in _fishing_rows():
+		if row[0] not in kinds:
+			kinds.append(row[0])
+			paths.append(["Resource", GATHER_DIR + "%s.tres" % row[0], "gather_%s" % row[0]])
+			paths.append(["Script", "res://src/world/fishing/fishing_water.gd", "fishing"])
 	for entry: Array in paths:
 		_ext.append('[ext_resource type="%s" path="%s" id="%s"]' % entry)
 
@@ -240,6 +247,31 @@ func _vein(index: int, vein: Array) -> void:
 	var lines: Array[String] = [_at(vein[0]), 'script = ExtResource("gather")']
 	lines.append('data = ExtResource("gather_%s")\nonce = true' % vein[1])
 	_node("Vein%d" % (index + 1), "Node2D", "World", lines)
+
+
+## The FISHING of a layout that has any (see fishing_spots.gd).
+func _fishing() -> void:
+	var ground: Dictionary = {}
+	for cell: Vector2i in _b.floors:
+		if not _b.water.has(cell) and not _b.is_covered(cell):
+			ground[cell] = true
+	var camps: Array[Vector2i] = []
+	for camp: Array in _layout.CAMPS:
+		camps.append(camp[0])
+	var waters: Array = _fishing_rows()
+	for i: int in waters.size():
+		var row: Array = waters[i]
+		var spots: Array[Array] = FishingSpots.find(_b.water, ground, row[3], row[2], camps)
+		if spots.size() < row[2]:
+			push_warning("%s: too few places for %s in %s" % [_layout.ID, row[0], row[3]])
+		var lines: Array[String] = ['script = ExtResource("fishing")']
+		lines.append('data = ExtResource("gather_%s")' % row[0])
+		lines.append_array(FishingSpots.lines(row[2], spots))
+		_node("Fishing%d" % (i + 1), "Node2D", "World", lines)
+
+
+func _fishing_rows() -> Array:
+	return _layout.get_script().get_script_constant_map().get("FISHING", [])
 
 
 func _lair(lair: Array) -> void:

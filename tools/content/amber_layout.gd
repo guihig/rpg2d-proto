@@ -484,6 +484,16 @@ const GATHER: Array[Array] = [
 	[Vector2i(137, -54), &"red_gold_vein"],
 ]
 
+## See world_layout.gd.
+const FISHING: Array[Array] = [
+	[&"fish_snapper", "sea", 2, Rect2i(-24, 0, 30, 26)],
+	[&"fish_snapper", "sea", 3, Rect2i(-24, -80, 50, 70)],
+	[&"fish_snapper", "sea", 3, Rect2i(-20, 28, 44, 60)],
+	[&"fish_perch", "fresh", 2, Rect2i(46, 40, 50, 50)],
+	[&"fish_perch", "fresh", 3, Rect2i(98, 40, 62, 56)],
+	[&"fish_perch", "fresh", 2, Rect2i(140, -10, 40, 48)],
+]
+
 const CAMPS: Array[Dictionary] = [
 	# Saltwind Coast (9–11).
 	{"cell": Vector2i(44, 20), "members": [&"tide_crab", &"tide_crab"], "level": 9},

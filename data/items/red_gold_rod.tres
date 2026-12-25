@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="ToolData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="1_ymc43"]
+[ext_resource type="Script" path="res://src/items/tools/tool_data.gd" id="2_fxj68"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_g0cvy"]
+atlas = ExtResource("1_ymc43")
+region = Rect2(192, 2304, 16, 16)
+
+[resource]
+script = ExtResource("2_fxj68")
+kind = &"rod"
+speed = 1.65
+bonus_yield = 0.3
+luck = 4.0
+heatproof = true
+id = &"red_gold_rod"
+display_name = "Red Gold Rod"
+icon = SubResource("AtlasTexture_g0cvy")
+rarity = 3
+value = 400
+description = "Fish come up just to look at it."

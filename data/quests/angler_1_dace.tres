@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_xs848"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_lovmm"]
+[ext_resource type="Resource" path="res://data/items/ringed_rod.tres" id="3_t3lro"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="4_6wi10"]
+
+[sub_resource type="Resource" id="Resource_w128u"]
+script = ExtResource("1_xs848")
+kind = 1
+target = &"meadow_dace"
+count = 4
+label = "Meadow dace"
+
+[resource]
+script = ExtResource("4_6wi10")
+id = &"angler_1_dace"
+title = "Something for the Pan"
+giver = "Old Tarn"
+objectives = Array[ExtResource("1_xs848")]([SubResource("Resource_w128u")])
+offer_lines = PackedStringArray("Forty years I fished that pond. Now my knees say no.", "You have a rod, don\'t you? Cast where the water makes rings. West of town.", "When the float goes under, pull. Not before. Four dace, if you\'d be so kind.")
+reminder_lines = PackedStringArray("Four dace. The pond is west, past the gate. Wait for the float to go under.")
+complete_lines = PackedStringArray("Oh, look at them. Still angry. Here, my good rod. It should be out there, not here.")
+reward_gold = 15
+reward_xp = 40
+reward_items = Array[ExtResource("2_lovmm")]([ExtResource("3_t3lro")])

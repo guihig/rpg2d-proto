@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="ToolData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="1_wyh6a"]
+[ext_resource type="Script" path="res://src/items/tools/tool_data.gd" id="2_aemih"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8fhpc"]
+atlas = ExtResource("1_wyh6a")
+region = Rect2(144, 2304, 16, 16)
+
+[resource]
+script = ExtResource("2_aemih")
+kind = &"rod"
+speed = 1.2
+luck = 1.5
+id = &"ringed_rod"
+display_name = "Ringed Rod"
+icon = SubResource("AtlasTexture_8fhpc")
+rarity = 1
+value = 22
+description = "Iron rings. The line runs free."

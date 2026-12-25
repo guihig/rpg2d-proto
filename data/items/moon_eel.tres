@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="1_5u5ol"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_2n11k"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b618s"]
+atlas = ExtResource("1_5u5ol")
+region = Rect2(32, 2304, 16, 16)
+
+[resource]
+script = ExtResource("2_2n11k")
+id = &"moon_eel"
+display_name = "Moon Eel"
+icon = SubResource("AtlasTexture_b618s")
+rarity = 2
+stack_size = 99
+value = 20
+description = "It holds a little of last night's light."

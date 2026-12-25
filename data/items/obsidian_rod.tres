@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="ToolData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="1_cqp1k"]
+[ext_resource type="Script" path="res://src/items/tools/tool_data.gd" id="2_2157c"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mr1dh"]
+atlas = ExtResource("1_cqp1k")
+region = Rect2(176, 2304, 16, 16)
+
+[resource]
+script = ExtResource("2_2157c")
+kind = &"rod"
+speed = 1.5
+bonus_yield = 0.2
+luck = 3.0
+heatproof = true
+id = &"obsidian_rod"
+display_name = "Obsidian Rod"
+icon = SubResource("AtlasTexture_mr1dh")
+rarity = 3
+value = 150
+description = "Made to be held over a fire."

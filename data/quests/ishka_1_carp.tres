@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_d4nhw"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_mi2g1"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="3_vcg0y"]
+
+[sub_resource type="Resource" id="Resource_apr5j"]
+script = ExtResource("1_d4nhw")
+kind = 1
+target = &"blind_carp"
+count = 2
+label = "Blind carp"
+
+[resource]
+script = ExtResource("3_vcg0y")
+id = &"ishka_1_carp"
+title = "What Lives Below"
+giver = "Wellwarden Ishka"
+objectives = Array[ExtResource("1_d4nhw")]([SubResource("Resource_apr5j")])
+offer_lines = PackedStringArray("If the carp are well, the water is well. That is the whole of my trade.", "Bring me two, alive if you can. They pull like a bucket full of stones.")
+reminder_lines = PackedStringArray("Two blind carp, from any pool down here. Fishing 11.")
+complete_lines = PackedStringArray("Fat and rude. The water is good, then. Drink something, you look dreadful.")
+reward_gold = 220
+reward_xp = 900
+reward_gear_rarity = 2
+reward_gear_tier = 2

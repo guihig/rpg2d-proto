@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="1_vrfuy"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_pulsl"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_on020"]
+atlas = ExtResource("1_vrfuy")
+region = Rect2(64, 2304, 16, 16)
+
+[resource]
+script = ExtResource("2_pulsl")
+id = &"cinderfin"
+display_name = "Cinderfin"
+icon = SubResource("AtlasTexture_on020")
+rarity = 2
+stack_size = 99
+value = 30
+description = "Hot to the touch. Hold it by the tail."

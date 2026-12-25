@@ -186,6 +186,11 @@ const LIGHTS: Array[Array] = [
 ]
 const RESTS: Array[Vector2i] = [Vector2i(-13, 9)]
 const GATHER: Array[Array] = []
+## See world_layout.gd. Herring off the piers, snapper on the far shores.
+const FISHING: Array[Array] = [
+	[&"fish_herring", "sea", 3, Rect2i(-4, 22, 52, 24)],
+	[&"fish_snapper", "sea", 3, Rect2i(-40, -50, 124, 44)],
+]
 const CAMPS: Array[Dictionary] = []
 const ENEMY_SCENES: Dictionary[StringName, String] = {}
 
