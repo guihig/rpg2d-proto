@@ -246,6 +246,8 @@ const PATHS: Array[Dictionary] = [
 		"width": 1.8,
 	},
 	{"points": [Vector2(158, -40), Vector2(146, -58), Vector2(146, -78)], "width": 1.6},
+	# To the plot of land for sale.
+	{"points": [Vector2(5, -4), Vector2(17, -3)], "width": 1.8, "straight": true},
 ]
 const PIERS: Array[Rect2i] = [Rect2i(-22, 10, 22, 3)]
 const FERRIES: Array[Dictionary] = [
@@ -319,6 +321,8 @@ const CREEKS: Array[Dictionary] = [
 		"width": 3.0
 	},
 ]
+## The plot of land for sale (HomePlot): its top left cell. Nothing else grows there.
+const PLOT: Vector2i = Vector2i(1, -13)
 const FIELDS: Array[Dictionary] = []
 const OUTCROPS: Array[Array] = [
 	[Vector2(66, 28), Vector2(3.5, 3)],

@@ -440,6 +440,16 @@ weak spots, and ideas not yet done. Update it when you finish a feature (alongsi
     - The rest limit holds at every fire, not only your own: resting twice in a row used to regrow all
       veins and renew the raid at once.
     - Quests: Ansel (tent), Bogwarden Hale (full camp), Shepherd Ylva (tent, in the Skerrows).
+52. **House plots** (2026-12-25), user: "merge it and start on house plota". Farming spots come after it.
+    - One house, not one per land: it moves for 100 gold with everything in it, so a hero never leaves rooms behind
+      when they outgrow a land. Plots stay yours.
+    - The inside is one scene built from the rooms you own. New rooms may put a door where furniture
+      stood; that goes back into storage.
+    - Things built before a quest asks for them count (`HomePlot._tell_quests`).
+    - Boss kills hang in the trophy hall; old saves get theirs from the dungeon runs they still remember.
+    - Each plot needed a clear 12×9 and a path, so two night camps and a signpost moved, and trees of all lands
+      shifted a little with the rebuild.
+    - Quests: Elder Maribel (plot and cabin, then a room), Reeve Osk (the same in the Skerrows).
 
 ## Design decisions and why
 - **Crafting** (`tools/content/craft_content.gd`):
@@ -489,6 +499,15 @@ weak spots, and ideas not yet done. Update it when you finish a feature (alongsi
     raid days are measured in.
   - Well rested is +10% XP from kills for ten minutes; the rack makes a meal last 15 minutes instead of 10.
   - No fast travel to a camp (waystones keep their job) and none in dungeons.
+- **Houses** (`tools/content/home_content.gd`):
+  - Plots 150 g (Hearthlands, Skerrows), 350 (Midwater), 500 (Amberlands). Cabin 80 g, kitchen 150, storeroom 200,
+    workshop 320, trophy hall 450: 1200 g in all, with 74 timber, 66 stone, 7 iron bars, 5 steel bars and 2 garnets.
+  - Bots take in 80–360 g in 150 s, counting everything they could sell, and they don't rest or read.
+    How long a person needs for the whole house is not known.
+  - It saves time and gives no power: bed without firewood and well rested, meals of 15 minutes, 24 more stash
+    slots everywhere, all stations in one room.
+  - A fallen tree: 2–3 timber, 2.4 s, back after 4 minutes. A vein: 1–2 stone on top. Four merchants sell
+    timber (9 g) and stone (3 g) for whoever is short.
 - **Talent wheel:**
   - Points come from levels and from the skills you fight with, so using your weapon also
     grows the wheel. Smithing, Gathering and Alchemy give none.
@@ -718,6 +737,8 @@ on is what the bots' heroes hit for in tier 2 gear.
 - Camps: the bots don't camp, so costs, the rest limit and the 10% XP are guesses no person has tried, and
   the three new sounds were not heard by ear. In the thickest woods a full camp takes some looking.
   Branches are picked again after a reload, like the other nodes.
+- Houses: no bot buys or builds, so prices are guesses, and the home music and the new sounds were not heard by
+  ear. Midwater has only three fallen trees. Nobody lives in the house but you.
 - Smithing costs and vein XP are guesses too; no bot crafts its way up yet.
 - Amberlands: no raid yet, so legendary armor and ranged weapons of tier 1 stay good for a while.
 - The two Amberlands dungeons are hard for the ranger and the mage (King of Hours, Cupbearer). Knobs:

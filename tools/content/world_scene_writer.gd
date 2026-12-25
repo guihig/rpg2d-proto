@@ -62,6 +62,15 @@ func write(land: StringName, layout: Object, map_origin: Vector2i, fishing: Arra
 		_entrance(gate)
 	for ferry: Dictionary in layout.FERRIES:
 		_ferry(ferry)
+	_nodes.append(
+		(
+			(
+				'[node name="HomePlot" type="Node2D" parent="World"]\nposition = %s\n'
+				+ 'script = ExtResource("plot")\nland = &"%s"\n'
+			)
+			% [_v(Vector2(layout.PLOT * TILE)), _land]
+		)
+	)
 	_spawns(layout)
 	_ui(map_origin)
 	var text: String = (
@@ -87,6 +96,7 @@ func _ext_resources(layout: Object) -> void:
 		["Script", "res://src/world/fishing/fishing_water.gd", "fishing"],
 		["Script", "res://src/world/overworld/rest_spot.gd", "rest"],
 		["Script", "res://src/world/lighting/flicker_light.gd", "light"],
+		["Script", "res://src/home/home_plot.gd", "plot"],
 		["PackedScene", layout.MAP_PATH, "map"],
 		["PackedScene", "res://src/entities/player/player.tscn", "player"],
 		["PackedScene", "res://src/entities/npcs/npc.tscn", "npc"],

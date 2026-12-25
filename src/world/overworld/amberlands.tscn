@@ -9,6 +9,7 @@
 [ext_resource type="Script" path="res://src/world/fishing/fishing_water.gd" id="fishing"]
 [ext_resource type="Script" path="res://src/world/overworld/rest_spot.gd" id="rest"]
 [ext_resource type="Script" path="res://src/world/lighting/flicker_light.gd" id="light"]
+[ext_resource type="Script" path="res://src/home/home_plot.gd" id="plot"]
 [ext_resource type="PackedScene" path="res://src/world/overworld/amberlands_map.tscn" id="map"]
 [ext_resource type="PackedScene" path="res://src/entities/player/player.tscn" id="player"]
 [ext_resource type="PackedScene" path="res://src/entities/npcs/npc.tscn" id="npc"]
@@ -1033,6 +1034,11 @@ script = ExtResource("ferry")
 prompt = "Sail"
 title = "The Sun Sail"
 behind = false
+
+[node name="HomePlot" type="Node2D" parent="World"]
+position = Vector2(16.0, -208.0)
+script = ExtResource("plot")
+land = &"amberlands"
 
 [node name="Spawns" type="Node2D" parent="."]
 

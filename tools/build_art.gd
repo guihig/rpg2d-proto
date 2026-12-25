@@ -4,6 +4,7 @@ extends SceneTree
 ##   assets/tilesets/scenery.png       trees, bushes, rocks, cave mouths, cliffs
 ##   assets/sprites/projectiles.png  the bullets (tools/content/art_projectiles.gd)
 ##   assets/ui/hud.png                 the HUD's wood and brass (tools/content/art_hud.gd)
+##   assets/sprites/home.png           the hero's house (tools/content/art_home.gd)
 ##   assets/ui/book.png                the menus' book (tools/content/art_book.gd)
 ##   assets/sprites/characters.png     heroes and townsfolk, one HeroSheet row each
 ## Sources:
@@ -32,6 +33,8 @@ const ArtScenery = preload("res://tools/content/art_scenery.gd")
 const ArtProjectiles = preload("res://tools/content/art_projectiles.gd")
 const ArtHud = preload("res://tools/content/art_hud.gd")
 const ArtBook = preload("res://tools/content/art_book.gd")
+const ArtHome = preload("res://tools/content/art_home.gd")
+const HomeArtSheet = preload("res://src/home/home_sheet.gd")
 const BookArtSheet = preload("res://src/ui/book/book_sheet.gd")
 const HudArtSheet = preload("res://src/ui/hud/hud_sheet.gd")
 const ScenerySheet = preload("res://tools/content/scenery_sheet.gd")
@@ -40,7 +43,7 @@ const ART_DIR: String = "res://assets/_source/art/"
 const OUT_PATH: String = "res://assets/tilesets/world_atlas.png"
 const HEROES_PATH: String = "res://assets/sprites/characters.png"
 const TILE: int = 16
-const SHEET: Vector2i = Vector2i(16, 177)
+const SHEET: Vector2i = Vector2i(16, 178)
 const BAYER: Array[int] = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5]
 const SHADOW: Color = Color(0.08, 0.04, 0.12)
 
@@ -82,6 +85,9 @@ func _init() -> void:
 	if err == OK:
 		var book: Image = ArtBook.new(self).build_sheet()
 		err = book.save_png(ProjectSettings.globalize_path(BookArtSheet.PATH))
+	if err == OK:
+		var home: Image = ArtHome.new().build_sheet()
+		err = home.save_png(ProjectSettings.globalize_path(HomeArtSheet.PATH))
 	if err == OK:
 		var enemies: RefCounted = ArtEnemies.new()
 		err = enemies.build_enemies().save_png(ProjectSettings.globalize_path(EnemySheet.PATH))

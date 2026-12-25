@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_qfd1e"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_trvyl"]
+[ext_resource type="Resource" path="res://data/items/timber.tres" id="3_gs65k"]
+[ext_resource type="Resource" path="res://data/items/stone.tres" id="4_ipcju"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="5_5w2j4"]
+
+[sub_resource type="Resource" id="Resource_cn88y"]
+script = ExtResource("1_qfd1e")
+kind = 2
+target = &"own_plot"
+label = "Plot of land bought"
+
+[sub_resource type="Resource" id="Resource_hnnpt"]
+script = ExtResource("1_qfd1e")
+kind = 2
+target = &"own_cabin"
+label = "Cabin built"
+
+[resource]
+script = ExtResource("5_5w2j4")
+id = &"reeve_home"
+title = "Off the Net Loft Floor"
+giver = "Reeve Osk"
+objectives = Array[ExtResource("1_qfd1e")]([SubResource("Resource_cn88y"), SubResource("Resource_hnnpt")])
+requires = Array[StringName]([&"reeve_1_wrack"])
+offer_lines = PackedStringArray("The net loft isn\'t an inn. The net-makers have asked me to mention it.", "There\'s turf for sale under the south wall. Build something. Chop what the wind", "knocks over, keep the stone when you mine, and get two iron bars from Dagny.")
+reminder_lines = PackedStringArray("South of the town wall, by the road. Mind the sheep.")
+complete_lines = PackedStringArray("That\'ll stand in a gale. We\'ll know by Thursday.")
+reward_gold = 60
+reward_xp = 160
+reward_items = Array[ExtResource("2_trvyl")]([ExtResource("3_gs65k"), ExtResource("3_gs65k"), ExtResource("3_gs65k"), ExtResource("3_gs65k"), ExtResource("3_gs65k"), ExtResource("3_gs65k"), ExtResource("4_ipcju"), ExtResource("4_ipcju"), ExtResource("4_ipcju"), ExtResource("4_ipcju"), ExtResource("4_ipcju"), ExtResource("4_ipcju")])

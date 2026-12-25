@@ -1,5 +1,6 @@
 [gd_resource type="Resource" script_class="GatherData" format=3]
 
+[ext_resource type="Resource" path="res://data/items/stone.tres" id="1_iptb1"]
 [ext_resource type="Resource" path="res://data/items/opal.tres" id="1_n3dhr"]
 [ext_resource type="Resource" path="res://data/items/red_gold_ore.tres" id="2_iptb1"]
 [ext_resource type="Script" path="res://src/items/gathering/gather_data.gd" id="3_1fws3"]
@@ -19,7 +20,9 @@ respawn_time = 180.0
 work_time = 2.4
 tool = &"pickaxe"
 gem = ExtResource("1_n3dhr")
-gem_chance = 0.21000000000000002
+gem_chance = 0.21
+extra = ExtResource("1_iptb1")
+extra_max = 2
 region = Rect2(176, 1920, 16, 16)
 spent_region = Rect2(192, 1920, 16, 16)
 glint = Color(1, 0.6, 0.35, 0.5)

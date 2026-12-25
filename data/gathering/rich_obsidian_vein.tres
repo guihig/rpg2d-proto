@@ -1,6 +1,7 @@
 [gd_resource type="Resource" script_class="GatherData" format=3]
 
 [ext_resource type="Resource" path="res://data/items/garnet.tres" id="1_ufiiy"]
+[ext_resource type="Resource" path="res://data/items/stone.tres" id="1_wqlpn"]
 [ext_resource type="Resource" path="res://data/items/obsidian.tres" id="2_wqlpn"]
 [ext_resource type="Script" path="res://src/items/gathering/gather_data.gd" id="3_2ylxl"]
 
@@ -20,6 +21,8 @@ work_time = 2.4
 tool = &"pickaxe"
 gem = ExtResource("1_ufiiy")
 gem_chance = 0.24
+extra = ExtResource("1_wqlpn")
+extra_max = 2
 region = Rect2(144, 1920, 16, 16)
 spent_region = Rect2(112, 1920, 16, 16)
 glint = Color(0.8, 0.5, 1, 0.55)

@@ -30,6 +30,11 @@ enum Result { OK, LOW_SKILL, BAG_FULL, CLOSED, WEAK_TOOL }
 ## Sometimes there is a gem inside (for a beast: a fine hide). Lucky tools find more.
 @export var gem: ItemData
 @export_range(0.0, 1.0) var gem_chance: float = 0.0
+## What comes with it for free: 1 to `extra_max` (stone around an ore).
+@export var extra: ItemData
+@export var extra_max: int = 0
+## What the hero swings where no tool of their own is needed (an axe for a trunk).
+@export var hand: Texture2D
 @export_group("Looks")
 ## World atlas regions: the node, and what it leaves behind while it regrows.
 @export var region: Rect2 = Rect2()
@@ -88,6 +93,14 @@ func find_gem(character: Character, rng: RandomNumberGenerator) -> ItemData:
 	if gem == null or rng.randf() >= gem_odds(character):
 		return null
 	return gem if character.inventory.add(gem, 1) == 0 else null
+
+
+## Puts the `extra` of one harvest in the bag. Returns how many there were.
+func find_extra(character: Character, rng: RandomNumberGenerator) -> int:
+	if extra == null or extra_max <= 0:
+		return 0
+	var count: int = rng.randi_range(1, extra_max)
+	return count - character.inventory.add(extra, count)
 
 
 func _fits(inventory: Inventory) -> bool:

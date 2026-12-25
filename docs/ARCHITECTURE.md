@@ -114,6 +114,10 @@ JSON `{version, saved_at, hardcore, character: {class_id, level, xp, skills, equ
   `CampKitData` stands where, its chest and the well-rested time; `pitch()` and `pack_up()` move the items.
   `CampGround.problem(ground, at)` says why a spot won't do. `SitePlacer` shows any outline and asks a `judge`
   callable, `CampSite` builds the camp, `Deadwood` (a `GatherNode`) finds its own spots on a land's Props layer.
+- **Houses** (`src/home/`, `src/ui/home/`): `Homestead` (pure, saved in `Character.home`) has a `check_…` and a
+  doing method for each purchase and emits `changed`; `HomePlan` (pure) turns the rooms into floors, walls and
+  doorways and says where furniture may stand (`problem()`). `HomePlot` and `HomeInterior` only show what the
+  Homestead says. `HomeInterior` places furniture with the same `SitePlacer` as camps.
 - **Gathering** (`src/items/gathering/GatherData`, `src/world/overworld/GatherNode`): the
   data says what a node gives (1–2 of an item), the skill and level it needs, its XP and
   regrow time and its sprite regions; `check()` / `gather(character, rng)` are pure. A

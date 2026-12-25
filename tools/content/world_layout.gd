@@ -352,6 +352,12 @@ const PATHS: Array[Dictionary] = [
 		],
 		"width": 1.6,
 	},
+	# To the plot of land for sale.
+	{
+		"points": [Vector2(37, 2), Vector2(31.6, 2), Vector2(31.6, 14), Vector2(38, 17)],
+		"width": 1.6,
+		"straight": true
+	},
 ]
 ## Piers (cells of boards, over land and sea).
 const PIERS: Array[Rect2i] = [Rect2i(115, 41, 3, 12)]
@@ -393,6 +399,8 @@ const CREEKS: Array[Dictionary] = [
 		"width": 3.0
 	},
 ]
+## The plot of land for sale (HomePlot): its top left cell. Nothing else grows there.
+const PLOT: Vector2i = Vector2i(33, -7)
 ## Fenced fields: rect, crop per half (west, east), gap cells in the fence.
 const FIELDS: Array[Dictionary] = [
 	{"rect": Rect2i(33, 3, 12, 10), "gap": [Vector2i(38, 12), Vector2i(39, 12)]},
@@ -525,7 +533,7 @@ const GATHER: Array[Array] = [
 	[Vector2i(22, 27), &"sunleaf"],
 	[Vector2i(40, 30), &"sunleaf"],
 	[Vector2i(-21, 6), &"sunleaf"],
-	[Vector2i(34, -8), &"sunleaf"],
+	[Vector2i(50, -12), &"sunleaf"],
 	[Vector2i(40, 45), &"sunleaf"],
 	[Vector2i(-28, -12), &"iron_vein"],
 	[Vector2i(-18, -12), &"iron_vein"],
@@ -728,7 +736,7 @@ const CAMPS: Array[Dictionary] = [
 	# Night-only camps ("night": out from dusk to dawn): wisps and shades.
 	# Listed last so the day camps keep their node names (Camp1..).
 	{"cell": Vector2i(-10, 28), "members": [&"wisp", &"wisp"], "level": 2, "night": true},
-	{"cell": Vector2i(46, -4), "members": [&"wisp", &"wisp"], "level": 3, "night": true},
+	{"cell": Vector2i(55, -8), "members": [&"wisp", &"wisp"], "level": 3, "night": true},
 	{"cell": Vector2i(12, -50), "members": [&"hollow_shade", &"wisp"], "level": 4, "night": true},
 	{
 		"cell": Vector2i(36, -84),

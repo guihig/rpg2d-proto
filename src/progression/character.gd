@@ -74,6 +74,8 @@ var belt: ToolBelt = ToolBelt.new(inventory)
 var meal: Meal = Meal.new()
 ## Their own camp, and how well rested they are. Saved.
 var camp: HomeCamp = HomeCamp.new()
+## Their land and house, and the bosses they have beaten. Saved.
+var home: Homestead = Homestead.new()
 var gold: int = 0
 var quests: QuestLog = QuestLog.new()
 var talents: TalentBook
@@ -382,6 +384,7 @@ func to_dict() -> Dictionary:
 		"nocked": String(nocked),
 		"meal": meal.to_dict(),
 		"camp": camp.to_dict(),
+		"home": home.to_dict(),
 		"bags": bags.to_array(),
 		"stash": stash.to_array(),
 		"gold": gold,
@@ -423,6 +426,9 @@ static func from_dict(d: Dictionary, class_lookup: Callable) -> Character:
 			# By the item, not the name: wands used to be main weapons.
 			character.equipment[(stack.item as EquipmentData).slot] = stack
 	character.bags.load_array(d.get("bags", []))
+	if d.has("home"):
+		character.home.load_dict(d.home)
+	character.stash.resize(STASH_SIZE + character.home.extra_stash())
 	var overflow: Array[ItemStack] = character.inventory.load_array(d.get("inventory", []))
 	var stash_overflow: Array[ItemStack] = character.stash.load_array(d.get("stash", []))
 	character.inventory.pouch.load_array(d.get("pouch", []))
@@ -446,4 +452,7 @@ static func from_dict(d: Dictionary, class_lookup: Callable) -> Character:
 		character.flags[StringName(str(flag))] = true
 	character.clock.load_dict(d.get("clock", {}))
 	character.dungeon_runs.load_dict(d.get("dungeon_runs", {}))
+	if not d.has("home"):  # from before there were trophies
+		for boss: StringName in character.dungeon_runs.bosses_done():
+			character.home.trophies.beat(boss)
 	return character
