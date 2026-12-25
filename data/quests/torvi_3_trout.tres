@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_etrl5"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_5fwwk"]
+[ext_resource type="Resource" path="res://data/items/garnet.tres" id="3_coerh"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="4_uaxvr"]
+
+[sub_resource type="Resource" id="Resource_k7ct1"]
+script = ExtResource("1_etrl5")
+kind = 1
+target = &"peat_trout"
+count = 4
+label = "Peat trout"
+
+[resource]
+script = ExtResource("4_uaxvr")
+id = &"torvi_3_trout"
+title = "One for the Netters"
+giver = "Peatwarden Torvi"
+objectives = Array[ExtResource("1_etrl5")]([SubResource("Resource_k7ct1")])
+requires = Array[StringName]([&"torvi_1_nets"])
+offer_lines = PackedStringArray("The netters left their nets and forgot what they were for. Fish, that was it.", "Catch me four peat trout from the moor pools. With a rod, like decent people.")
+reminder_lines = PackedStringArray("Four peat trout. Look for rings on the brown pools. Fishing 4.")
+complete_lines = PackedStringArray("That\'s what the moor should smell of. Smoke and trout. Sit down, eat something.")
+reward_gold = 45
+reward_xp = 90
+reward_items = Array[ExtResource("2_5fwwk")]([ExtResource("3_coerh")])
+reward_gear_rarity = 1

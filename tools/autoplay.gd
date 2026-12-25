@@ -20,7 +20,7 @@ extends SceneTree
 ## around walls, water and lava (A*) and dodge at most once per 0.8 s.
 ## Add "gather" to a hunt to pick every herb patch and vein it can on the way
 ## (it fights what comes within 90 px) and skins what it kills; it prints
-## harvests, veins, skins and skill XP.
+## harvests, veins, skins, fish and skill XP. "fish" instead: only casts at the ripples.
 ## Add "night" to start at 22:00 (night: camps a level higher, night-only
 ## camps out, moonpetals open), "dusk" to start at 19:00 (night falls in ~50 s).
 ##   godot --path . -s tools/autoplay.gd --write-movie out.avi --fixed-fps 30 -- 15 mage
@@ -37,6 +37,7 @@ extends SceneTree
 ## compiles before the autoloads exist, and referencing classes that use them
 ## (EventBus, GameState…) would fail to compile. Use groups + duck typing.
 
+const BotFisher = preload("res://tools/autoplay_fisher.gd")
 const SCENE: String = "res://src/world/test_room.tscn"
 const HUB_SCENE: String = "res://src/world/overworld/overworld.tscn"
 ## Scripted town visit: walk to a point, tap an action, or wait.
@@ -206,6 +207,8 @@ var _gather: bool = false
 var _harvests: int = 0
 var _veins: int = 0
 var _skins: int = 0
+## "fish": casts, hooks and pulls; `fish` counts the catches.
+var _fisher: BotFisher
 ## Holding interact at a vein.
 var _working: bool = false
 var _gather_target: Node2D = null
@@ -244,15 +247,19 @@ func _initialize() -> void:
 		change_scene_to_file(HUB_SCENE)
 	elif args.size() > 2 and HUNTS.has(args[2]):
 		_hunt = true
-		_gather = "gather" in args
+		_gather = "gather" in args or "fish" in args
+		if "fish" in args:
+			_fisher = BotFisher.new(self)
 		if _gather:
-			for skill: StringName in [&"gathering", &"mining", &"skinning"]:
+			for skill: StringName in [&"gathering", &"mining", &"skinning", &"fishing"]:
 				character.call(&"add_skill_xp", skill, GATHER_XP[args[2]])
 		var hunt: Array = HUNTS[args[2]]
 		_tier = 2 if args[2] in AMBER_HUNTS else 1
 		_level_up(character, _level_arg(args, hunt[0]))
 		_gear_up(character, hunt[3], args)
 		_give_arrows(character, hunt[3], args)
+		if _fisher != null:
+			_fisher.outfit(character, hunt[0])
 		_hunt_region = hunt[1]
 		root.get_node(^"GameState").set(&"spawn_point", hunt[2])
 		var scene: String = AMBER_SCENE if _tier == 2 else HUB_SCENE
@@ -757,6 +764,8 @@ func _go_gather(player: Node2D, enemy: Node2D, delta: float) -> bool:
 		_work(false)
 	if enemy != null and enemy.global_position.distance_to(player.global_position) < 90.0:
 		_work(false)
+		if _fisher != null:
+			_fisher.hold_line(false)
 		return false
 	var node: Node2D = _closest_gather_node(player)
 	if node == null:
@@ -764,13 +773,17 @@ func _go_gather(player: Node2D, enemy: Node2D, delta: float) -> bool:
 	if node != _gather_target:
 		_gather_target = node
 		_gather_timer = 0.0
+		if _fisher != null:
+			_fisher.watch(node)
 		_work(false)
 	_gather_timer += delta
 	if _gather_timer > 25.0:
 		_ignored[node] = _time + 60.0
 		_work(false)
 		return false
-	if node.global_position.distance_to(player.global_position) > 12.0:
+	if _fisher != null:
+		_fisher.go(player, node)
+	elif node.global_position.distance_to(player.global_position) > 12.0:
 		_set_move(_steer(player, node.global_position + Vector2(0, 6)))
 	else:
 		_set_move(Vector2.ZERO)
@@ -799,6 +812,7 @@ func _closest_gather_node(player: Node2D) -> Node2D:
 		if (
 			not spot.call(&"can_pick")
 			or _ignored.get(spot, 0.0) > _time
+			or (spot.get(&"data").get(&"skill") == &"fishing") != (_fisher != null)
 			or not _in_hunt_region(spot.global_position)
 			or spot.get(&"data").call(&"check", character, true) != 0
 		):
@@ -967,6 +981,8 @@ func _progress() -> String:
 	var extra: String = " clock=%s" % character.get(&"clock").call(&"hour_text")
 	if _gather:
 		extra += " harvests=%d veins=%d skins=%d" % [_harvests, _veins, _skins]
+		if _fisher != null:
+			extra += " fish=%d" % _fisher.caught
 		extra += " harvests_min=%.1f" % (_harvests * 60.0 / maxf(_time, 1.0))
 	return (
 		"level=%d xp=%d xp_min=%d weapon=%s arrows=%d talents=%d skills=%s%s"

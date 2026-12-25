@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="FishingData" format=3]
+
+[ext_resource type="Resource" path="res://data/items/travelers_satchel.tres" id="1_f5iwh"]
+[ext_resource type="Resource" path="res://data/items/garnet.tres" id="2_y1df8"]
+[ext_resource type="Resource" path="res://data/items/cinderfin.tres" id="3_e8tmp"]
+[ext_resource type="Script" path="res://src/items/fishing/fishing_data.gd" id="4_t1s7x"]
+
+[resource]
+script = ExtResource("4_t1s7x")
+fight_chance = 1.0
+strength = 1.6
+big_yield = 1
+hot = true
+gold = Vector2i(4, 14)
+bag = ExtResource("1_f5iwh")
+id = &"fish_cinderfin"
+display_name = "Cinderfin"
+verb = "Fish"
+item = ExtResource("3_e8tmp")
+max_yield = 1
+skill = &"fishing"
+skill_level = 7
+xp = 66
+tool = &"rod"
+gem = ExtResource("2_y1df8")

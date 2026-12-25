@@ -402,6 +402,14 @@ weak spots, and ideas not yet done. Update it when you finish a feature (alongsi
       makes more islands; an island cut by region hearts needs extra hearts at its far corners, or
       patches of a neighbor's ground show up.
     - The Drowned Belfry and the Gullet are landmarks until their dungeons are built.
+48. **Fishing** (2026-12-24), user: "yes, merge it and continue with the work". Third of the five
+    planned updates.
+    - E at a ripple casts, E when the float dips hooks. A big one fights: hold E to pull, let go when
+      the line strains. It is a player state (`Fish`), so walking off or a hit ends it like any other.
+    - A ripple is a `GatherNode` that moves after 3–5 catches: you follow the water, not a timer.
+    - The builders find the spots: a layout only says which fish, which water and in which box.
+    - While you fish no prompt shows. The first clip had a second ripple's prompt over the line's bars.
+    - Ripples of different fish in one pond keep apart too, or you'd cast at the wrong one.
 
 ## Design decisions and why
 - **Crafting** (`tools/content/craft_content.gd`):
@@ -430,6 +438,11 @@ weak spots, and ideas not yet done. Update it when you finish a feature (alongsi
   - Epic leather needs fine hides: 5% a skin, times the knife's luck (1/1.5/2/3/4), and always one from a
     beast that is a dungeon boss (Gnawjaw, Brassback, the Lotus Matron).
   - Patch: 2 hides, +2 defense (Leatherworking 3) on tier 1 gear, +4 (9) on tier 2.
+- **Fishing** (`tools/content/fishing_content.gd`):
+  - Fishing 1 to 11 for 10–120 XP, two thirds of a vein's. About 6 seconds a catch with the old rod.
+  - The float stays under for 0.7 s. One in eight is a big one: three fish, twice the XP. Eels,
+    cinderfins and carp always fight. Cinderfins live in lava and need an obsidian or red gold rod.
+  - One catch in 20 is something else (gold, a gem, an old bag); better rods find up to four times that.
 - **Talent wheel:**
   - Points come from levels and from the skills you fight with, so using your weapon also
     grows the wheel. Smithing, Gathering and Alchemy give none.
@@ -623,6 +636,11 @@ on is what the bots' heroes hit for in tier 2 gear.
   in Palmshade, 7 of 10 in the dunes, but only 0–2 in the wood and on the ridge, where beasts are one
   camp among others. The bot's harvests a minute stay at 9–12 with herbs and veins.
 
+- **Fishing ("fish" hunts, 90–120 s, one run each):** 3–12 catches a minute where there is water, and
+  a sixth to a half of the hunting XP while at it (meadow 15 against 81 a minute, coast 61 against 465,
+  ridge 189 against 423). The mage died once in Stormshoal. Redstep Mesa has no water. The bot
+  always knows when to press, so a person will catch less.
+
 **The Skerrows** (2026-12-24, 60 s hunts, one run each, next to an older region of about that level):
 | Region | XP per minute | compare |
 |---|---|---|
@@ -634,6 +652,8 @@ on is what the bots' heroes hit for in tier 2 gear.
 ## Known issues / weak spots
 - The Skerrows: no dungeons yet, so from level 4 on the other lands give better loot; Driftholm and its
   town share a tune, and so do Kelpmoor and Stormshoal. Not heard by ear or played by a person.
+- Fish are only for selling and for five quests until Cooking comes. The bite window, the fight and the
+  fish prices are guesses no person has tried, and the fishing sounds were not heard by ear.
 - Whisperwood and Ashen Ridge give few hides an hour (see the skinning numbers); more duskfang and ashscale
   camps in `world_layout.gd` would fix it. Leather costs are guesses.
 - Resting twice at a campfire regrows every vein and starts a new raid day at once. To fix with the

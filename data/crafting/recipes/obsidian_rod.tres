@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_j3raa"]
+[ext_resource type="Resource" path="res://data/items/obsidian_bar.tres" id="2_txso2"]
+[ext_resource type="Resource" path="res://data/items/spider_silk.tres" id="3_q5qm8"]
+[ext_resource type="Resource" path="res://data/items/garnet.tres" id="4_xpa6q"]
+[ext_resource type="Resource" path="res://data/items/obsidian_rod.tres" id="5_kd4jh"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_m2v1y"]
+
+[sub_resource type="Resource" id="Resource_1uyr4"]
+script = ExtResource("1_j3raa")
+item = ExtResource("2_txso2")
+count = 2
+
+[sub_resource type="Resource" id="Resource_mk4cr"]
+script = ExtResource("1_j3raa")
+item = ExtResource("3_q5qm8")
+count = 8
+
+[sub_resource type="Resource" id="Resource_p2s5f"]
+script = ExtResource("1_j3raa")
+item = ExtResource("4_xpa6q")
+
+[resource]
+script = ExtResource("6_m2v1y")
+id = &"obsidian_rod"
+output = ExtResource("5_kd4jh")
+ingredients = Array[ExtResource("1_j3raa")]([SubResource("Resource_1uyr4"), SubResource("Resource_mk4cr"), SubResource("Resource_p2s5f")])
+gold_cost = 130
+skill_level = 6
+xp = 200

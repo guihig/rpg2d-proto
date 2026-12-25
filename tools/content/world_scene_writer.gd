@@ -6,6 +6,7 @@ extends RefCounted
 ## by path, never loaded here (tool scripts run before autoloads exist).
 
 const Scenery = preload("res://tools/content/scenery_sheet.gd")
+const FishingSpots = preload("res://tools/content/fishing_spots.gd")
 const ZONE_DIR: String = "res://data/zones/"
 const GATHER_DIR: String = "res://data/gathering/"
 const TILE: int = 16
@@ -17,7 +18,8 @@ var _nodes: PackedStringArray = []
 
 
 ## `map_origin`: the world's top-left cell (the world map picture starts there).
-func write(land: StringName, layout: Object, map_origin: Vector2i) -> Error:
+## `fishing`: [kind, ripples, spots] of every stretch of water with fish.
+func write(land: StringName, layout: Object, map_origin: Vector2i, fishing: Array[Array]) -> Error:
 	_land = land
 	_ext_resources(layout)
 	_root(layout)
@@ -41,6 +43,14 @@ func write(land: StringName, layout: Object, map_origin: Vector2i) -> Error:
 		_light(i, layout.LIGHTS[i])
 	for i: int in layout.GATHER.size():
 		_gather(i, layout.GATHER[i])
+	for i: int in fishing.size():
+		var lines: Array[String] = [
+			'[node name="Fishing%d" type="Node2D" parent="World"]' % (i + 1),
+			'script = ExtResource("fishing")',
+			'data = ExtResource("gather_%s")' % fishing[i][0],
+		]
+		lines.append_array(FishingSpots.lines(fishing[i][1], fishing[i][2]))
+		_nodes.append("\n".join(lines) + "\n")
 	for i: int in layout.RESTS.size():
 		var lines: PackedStringArray = [
 			'[node name="Rest%d" type="Node2D" parent="World"]' % (i + 1),
@@ -74,6 +84,7 @@ func _ext_resources(layout: Object) -> void:
 		["Script", "res://src/world/overworld/waystone.gd", "waystone"],
 		["Script", "res://src/world/overworld/landmark.gd", "landmark"],
 		["Script", "res://src/world/overworld/gather_node.gd", "gather"],
+		["Script", "res://src/world/fishing/fishing_water.gd", "fishing"],
 		["Script", "res://src/world/overworld/rest_spot.gd", "rest"],
 		["Script", "res://src/world/lighting/flicker_light.gd", "light"],
 		["PackedScene", layout.MAP_PATH, "map"],
@@ -102,6 +113,9 @@ func _ext_resources(layout: Object) -> void:
 	for spot: Array in layout.GATHER:
 		if spot[1] not in kinds:
 			kinds.append(spot[1])
+	for entry: Array in layout.FISHING:
+		if entry[0] not in kinds:
+			kinds.append(entry[0])
 	for kind: StringName in kinds:
 		paths.append(["Resource", GATHER_DIR + "%s.tres" % kind, "gather_%s" % kind])
 	for id: StringName in layout.ENEMY_SCENES:

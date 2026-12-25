@@ -617,6 +617,30 @@ const GATHER: Array[Array] = [
 	[Vector2i(155, -35), &"iron_vein"],
 ]
 
+## Water with fish (FishingWater): [kind, water, ripples, cells to look in] where kind
+## is a data/gathering/<kind>.tres and water is sea, fresh, bog or lava. The builder
+## finds the banks (fishing_spots.gd).
+const FISHING: Array[Array] = [
+	[&"fish_dace", "fresh", 2, Rect2i(-28, 10, 24, 16)],
+	[&"fish_dace", "fresh", 2, Rect2i(-24, 26, 18, 42)],
+	[&"fish_dace", "fresh", 2, Rect2i(54, -36, 20, 36)],
+	[&"fish_dace", "fresh", 2, Rect2i(54, 0, 20, 34)],
+	[&"fish_herring", "sea", 3, Rect2i(-74, -10, 34, 64)],
+	[&"fish_herring", "sea", 3, Rect2i(-10, 50, 64, 32)],
+	[&"fish_herring", "sea", 2, Rect2i(100, 34, 40, 34)],
+	[&"fish_herring", "sea", 2, Rect2i(-76, -110, 34, 80)],
+	# The Moonpool: eels at night, dace by day.
+	[&"fish_moon_eel", "fresh", 2, Rect2i(30, -68, 18, 16)],
+	[&"fish_dace", "fresh", 1, Rect2i(30, -68, 18, 16)],
+	[&"fish_mudwhisker", "bog", 2, Rect2i(66, -20, 34, 32)],
+	[&"fish_mudwhisker", "bog", 2, Rect2i(66, 12, 34, 34)],
+	[&"fish_mudwhisker", "bog", 2, Rect2i(100, -20, 34, 60)],
+	[&"fish_mudwhisker", "bog", 2, Rect2i(134, -24, 44, 66)],
+	[&"fish_cinderfin", "lava", 2, Rect2i(74, -100, 34, 66)],
+	[&"fish_cinderfin", "lava", 2, Rect2i(108, -72, 34, 40)],
+	[&"fish_cinderfin", "lava", 2, Rect2i(142, -100, 40, 64)],
+]
+
 ## Enemy camps: cell, members (enemy ids), level.
 const CAMPS: Array[Dictionary] = [
 	{"cell": Vector2i(-7, 12), "members": [&"dewling", &"dewling", &"dewling"], "level": 1},
@@ -904,6 +928,17 @@ const NPCS: Array[Dictionary] = [
 		"texture": Rect2(240, 1984, 16, 16),
 		"prompt": "Craft",
 		"still": true,
+	},
+	{
+		"name": "Angler",
+		"pos": Vector2(56, 216),
+		"display": "Old Tarn",
+		"row": 55,
+		"lines":
+		[
+			"Rings on the water mean fish under it. The rest is patience.",
+			"There's fish in every water. Even the kind you shouldn't put a hand in.",
+		],
 	},
 	{
 		"name": "StashChest",

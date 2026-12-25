@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="FishingData" format=3]
+
+[ext_resource type="Resource" path="res://data/items/travelers_satchel.tres" id="1_0jo1b"]
+[ext_resource type="Resource" path="res://data/items/garnet.tres" id="2_3xros"]
+[ext_resource type="Resource" path="res://data/items/storm_cod.tres" id="3_xsd3f"]
+[ext_resource type="Script" path="res://src/items/fishing/fishing_data.gd" id="4_6y70g"]
+
+[resource]
+script = ExtResource("4_6y70g")
+fight_chance = 0.2
+strength = 1.5
+gold = Vector2i(4, 14)
+bag = ExtResource("1_0jo1b")
+id = &"fish_cod"
+display_name = "Storm Cod"
+verb = "Fish"
+item = ExtResource("3_xsd3f")
+max_yield = 1
+skill = &"fishing"
+skill_level = 7
+xp = 55
+tool = &"rod"
+gem = ExtResource("2_3xros")

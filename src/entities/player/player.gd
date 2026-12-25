@@ -151,7 +151,8 @@ func _physics_process(delta: float) -> void:
 
 func _update_interaction_focus() -> void:
 	var best: Interactable = null
-	if not health.is_dead():
+	# A prompt would cover the float and the line's bars.
+	if not health.is_dead() and state_machine.get_current_name() != &"Fish":
 		best = Interactable.closest(get_tree(), global_position)
 	if best == focused_interactable:
 		return

@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_msio7"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_66saj"]
+[ext_resource type="Resource" path="res://data/items/opal.tres" id="3_26kw3"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="4_dk5j0"]
+
+[sub_resource type="Resource" id="Resource_800lh"]
+script = ExtResource("1_msio7")
+kind = 1
+target = &"salt_snapper"
+count = 5
+label = "Salt snappers"
+
+[resource]
+script = ExtResource("4_dk5j0")
+id = &"ilse_1_snapper"
+title = "The Harbor's Supper"
+giver = "Harbormaster Ilse"
+objectives = Array[ExtResource("1_msio7")]([SubResource("Resource_800lh")])
+requires = Array[StringName]([&"elder_across"])
+offer_lines = PackedStringArray("The boats stay in while the wreckers are out, and Port Amber eats fish or nothing.", "Five salt snappers. The whole coast has them, if your Fishing is 8.")
+reminder_lines = PackedStringArray("Five salt snappers. Cast from the quay, if you like the company.")
+complete_lines = PackedStringArray("Supper for the night watch. Take this. The boats won\'t miss it.")
+reward_gold = 160
+reward_xp = 700
+reward_items = Array[ExtResource("2_66saj")]([ExtResource("3_26kw3")])
+reward_gear_tier = 2

@@ -10,6 +10,7 @@ extends RefCounted
 ## about 4 bars: 8 ore and 8 coal, ten veins. Crafted armor stops at epic.
 
 const LeatherContent = preload("res://tools/content/leather_content.gd")
+const FishingContent = preload("res://tools/content/fishing_content.gd")
 
 const COAL: StringName = &"coal"
 ## [id, name, icon cell, rarity, value, text]
@@ -282,7 +283,7 @@ static func port_recipes() -> Array[Array]:
 	var out: Array[Array] = []
 	for bar: StringName in AMBER_SMELTING:
 		out.append(SMELTING[bar])
-	return out + PORT + LeatherContent.PORT_KNIVES
+	return out + PORT + LeatherContent.PORT_KNIVES + FishingContent.PORT_RODS
 
 
 ## Tovin's, for craft_content.gd.
@@ -290,7 +291,7 @@ static func haven_recipes() -> Array[Array]:
 	var out: Array[Array] = []
 	for bar: StringName in [&"iron_bar", &"steel_bar", &"obsidian_bar"]:
 		out.append(SMELTING[bar])
-	return out + HAVEN + LeatherContent.HAVEN_KNIVES
+	return out + HAVEN + LeatherContent.HAVEN_KNIVES + FishingContent.HAVEN_RODS
 
 
 ## `quests`: rows like QUESTS (the tanners' come from leather_content.gd).

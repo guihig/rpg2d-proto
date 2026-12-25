@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="FishingData" format=3]
+
+[ext_resource type="Resource" path="res://data/items/linen_pouch.tres" id="1_c2l0w"]
+[ext_resource type="Resource" path="res://data/items/garnet.tres" id="2_errj8"]
+[ext_resource type="Resource" path="res://data/items/meadow_dace.tres" id="3_xgbeq"]
+[ext_resource type="Script" path="res://src/items/fishing/fishing_data.gd" id="4_63lfd"]
+
+[resource]
+script = ExtResource("4_63lfd")
+gold = Vector2i(4, 14)
+bag = ExtResource("1_c2l0w")
+id = &"fish_dace"
+display_name = "Meadow Dace"
+verb = "Fish"
+item = ExtResource("3_xgbeq")
+max_yield = 1
+skill = &"fishing"
+xp = 10
+tool = &"rod"
+gem = ExtResource("2_errj8")

@@ -99,9 +99,12 @@ JSON `{version, saved_at, hardcore, character: {class_id, level, xp, skills, equ
 - **Materials pouch** (`Inventory.pouch`): a second `Inventory` that takes every `is_material()` item
   and grows when full; `count_of` and `remove` look in both. Old saves are sorted into it on load.
 - **Tools** (`src/items/tools/`): `ToolData` (speed, extra yield) worn in `Character.belt`, one per
-  kind: pickaxe, knife (its `luck` finds fine hides), quiver (`Inventory.quiver_worn` sends arrows to the pouch).
+  kind: pickaxe, knife (its `luck` finds fine hides), rod (`heatproof` for lava), quiver (`Inventory.quiver_worn` sends arrows to the pouch).
 - **Bodies:** `EnemyData.carcass` (a `GatherData` on `skinning`) makes the `Dead` state leave a `Carcass`, a
   `GatherNode` that can be worked once and fades after its `respawn_time`.
+- **Fishing** (`src/items/fishing/`, `src/world/fishing/`): `FishingData` extends `GatherData` (fights, big
+  ones, finds, `land()`); `FishFight` is the pull as pure logic (`step(delta, held)`). A `FishingWater` keeps
+  `Ripple`s (`GatherNode`s) on its spots; the player's `Fish` state runs the cast and `FishingLine` draws it.
 - **Gathering** (`src/items/gathering/GatherData`, `src/world/overworld/GatherNode`): the
   data says what a node gives (1–2 of an item), the skill and level it needs, its XP and
   regrow time and its sprite regions; `check()` / `gather(character, rng)` are pure. A

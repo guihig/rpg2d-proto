@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="FishingData" format=3]
+
+[ext_resource type="Resource" path="res://data/items/delvers_pack.tres" id="1_o5ftp"]
+[ext_resource type="Resource" path="res://data/items/opal.tres" id="2_ia7vp"]
+[ext_resource type="Resource" path="res://data/items/blind_carp.tres" id="3_ke58r"]
+[ext_resource type="Script" path="res://src/items/fishing/fishing_data.gd" id="4_ohr8p"]
+
+[resource]
+script = ExtResource("4_ohr8p")
+fight_chance = 1.0
+strength = 1.9
+big_yield = 1
+gold = Vector2i(25, 70)
+bag = ExtResource("1_o5ftp")
+id = &"fish_carp"
+display_name = "Blind Carp"
+verb = "Fish"
+item = ExtResource("3_ke58r")
+max_yield = 1
+skill = &"fishing"
+skill_level = 11
+xp = 120
+tool = &"rod"
+gem = ExtResource("2_ia7vp")
+glint = Color(0.6, 0.9, 1, 0.5)

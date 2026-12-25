@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="1_85vuw"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_2b6fk"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s28nw"]
+atlas = ExtResource("1_85vuw")
+region = Rect2(48, 2304, 16, 16)
+
+[resource]
+script = ExtResource("2_2b6fk")
+id = &"mudwhisker"
+display_name = "Mudwhisker"
+icon = SubResource("AtlasTexture_s28nw")
+rarity = 1
+stack_size = 99
+value = 10
+description = "Tastes the whole marsh before it bites."

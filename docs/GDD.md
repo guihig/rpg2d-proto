@@ -17,7 +17,7 @@ by using them and grow a character that feels distinctly yours.
 | Shining Soul II | Hub town ↔ dungeons, class choice, **charged attacks**, equippable "souls" every class can use, weapon-type skills | "Echoes": rare equippable spirits with an active ultimate and a passive bonus |
 | Realm of the Mad God | Bullet-pattern enemies, fast move-shoot-loot loop, tiered loot bags, permadeath | Permadeath is an **optional Hardcore mode** only |
 | World of Warcraft | Distinct class identity, quest givers, elites and bosses with mechanics and telegraphs, talents | A talent wheel shared by the classes |
-| RuneScape | Skills levelled by use, gathering and crafting | Non-combat skills (Mining, Skinning, Herbalism, Blacksmithing, Leatherworking, Alchemy) that feed gear and consumables |
+| RuneScape | Skills levelled by use, gathering and crafting | Non-combat skills (Mining, Skinning, Fishing, Herbalism, Blacksmithing, Leatherworking, Alchemy) that feed gear and consumables |
 
 ## Core loop
 Hub (shop, craft, quests, stash) → choose a dungeon → fight, loot and level skills → boss → return (or die: lose the run's unbanked loot, or the character in Hardcore) → craft and upgrade → repeat.
@@ -103,7 +103,8 @@ Warrior and Rogue skills cost no mana (their pools are tiny); cooldowns gate the
   Non-combat skills so far: Mining (veins outdoors and rich ones in dungeons), Blacksmithing
   (bars, metal gear, improving gear), Skinning (bodies of beasts), Leatherworking (light armor, robes,
   bags, patches, the quiver), Herbalism (each zone's herb needs a level) and Alchemy
-  (potions at Wren's cauldron). Next: Fishing, Cooking, camps.
+  (potions at Wren's cauldron). Fishing (ripples, a float to watch,
+  big fish that fight back). Next: Cooking, camps.
 - Day and night (20-minute days on the world clock): night outdoors is darker (a lantern
   lights the way), camps fight a level higher for more XP, wisps and shades come out, and
   moonpetals open. Risk for reward; nothing forces you out at night. Campfires (Haven and

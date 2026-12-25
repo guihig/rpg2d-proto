@@ -6,6 +6,7 @@
 [ext_resource type="Script" path="res://src/world/overworld/waystone.gd" id="waystone"]
 [ext_resource type="Script" path="res://src/world/overworld/landmark.gd" id="landmark"]
 [ext_resource type="Script" path="res://src/world/overworld/gather_node.gd" id="gather"]
+[ext_resource type="Script" path="res://src/world/fishing/fishing_water.gd" id="fishing"]
 [ext_resource type="Script" path="res://src/world/overworld/rest_spot.gd" id="rest"]
 [ext_resource type="Script" path="res://src/world/lighting/flicker_light.gd" id="light"]
 [ext_resource type="PackedScene" path="res://src/world/overworld/amberlands_map.tscn" id="map"]
@@ -38,6 +39,8 @@
 [ext_resource type="Resource" path="res://data/gathering/rustroot.tres" id="gather_rustroot"]
 [ext_resource type="Resource" path="res://data/gathering/amber_vein.tres" id="gather_amber_vein"]
 [ext_resource type="Resource" path="res://data/gathering/red_gold_vein.tres" id="gather_red_gold_vein"]
+[ext_resource type="Resource" path="res://data/gathering/fish_snapper.tres" id="gather_fish_snapper"]
+[ext_resource type="Resource" path="res://data/gathering/fish_perch.tres" id="gather_fish_perch"]
 [ext_resource type="PackedScene" path="res://src/entities/enemies/tide_crab.tscn" id="enemy_tide_crab"]
 [ext_resource type="PackedScene" path="res://src/entities/enemies/wrecker.tscn" id="enemy_wrecker"]
 [ext_resource type="PackedScene" path="res://src/entities/enemies/palmcat.tscn" id="enemy_palmcat"]
@@ -947,6 +950,48 @@ data = ExtResource("gather_red_gold_vein")
 position = Vector2(2200.0, -856.0)
 script = ExtResource("gather")
 data = ExtResource("gather_red_gold_vein")
+
+[node name="Fishing1" type="Node2D" parent="World"]
+script = ExtResource("fishing")
+data = ExtResource("gather_fish_snapper")
+count = 2
+spots = PackedVector2Array(-88, 136, -296, 136, -72, 40, -88, 344, -376, 168, -72, 232, -184, 136, -152, 408)
+stands = PackedVector2Array(-88, 168, -296, 168, -72, 8, -88, 376, -344, 168, -72, 264, -184, 168, -120, 408)
+
+[node name="Fishing2" type="Node2D" parent="World"]
+script = ExtResource("fishing")
+data = ExtResource("gather_fish_snapper")
+count = 3
+spots = PackedVector2Array(-328, -600, 136, -1208, -296, -280, -216, -728, -120, -840, 24, -1016, -24, -920, -280, -504, -296, -424, 104, -1128, -88, -968, 344, -1256)
+stands = PackedVector2Array(-296, -600, 168, -1208, -296, -312, -184, -728, -120, -808, 56, -1016, 8, -920, -280, -536, -264, -424, 104, -1096, -56, -968, 312, -1256)
+
+[node name="Fishing3" type="Node2D" parent="World"]
+script = ExtResource("fishing")
+data = ExtResource("gather_fish_snapper")
+count = 3
+spots = PackedVector2Array(-168, 712, -152, 968, 136, 1192, 312, 1304, 200, 1240, -200, 632, -72, 1016, -24, 1080, -120, 472, 56, 1192, -120, 584, -200, 904)
+stands = PackedVector2Array(-168, 744, -152, 936, 104, 1192, 312, 1272, 200, 1208, -168, 632, -72, 984, -24, 1048, -88, 472, 56, 1160, -120, 616, -168, 904)
+
+[node name="Fishing4" type="Node2D" parent="World"]
+script = ExtResource("fishing")
+data = ExtResource("gather_fish_perch")
+count = 2
+spots = PackedVector2Array(888, 1048, 1432, 1064, 856, 648, 1304, 1096, 1208, 1336, 872, 728, 952, 1112, 1304, 984)
+stands = PackedVector2Array(856, 1048, 1432, 1096, 824, 648, 1272, 1096, 1208, 1304, 840, 728, 952, 1144, 1304, 952)
+
+[node name="Fishing5" type="Node2D" parent="World"]
+script = ExtResource("fishing")
+data = ExtResource("gather_fish_perch")
+count = 3
+spots = PackedVector2Array(2504, 728, 1880, 1192, 2328, 936, 2264, 1064, 2408, 840, 2552, 648, 2072, 1192, 2168, 1144, 1624, 696, 1704, 1336, 1864, 1320, 1784, 1208)
+stands = PackedVector2Array(2504, 760, 1880, 1160, 2328, 904, 2264, 1096, 2440, 840, 2520, 648, 2072, 1160, 2168, 1112, 1624, 664, 1672, 1336, 1832, 1320, 1784, 1176)
+
+[node name="Fishing6" type="Node2D" parent="World"]
+script = ExtResource("fishing")
+data = ExtResource("gather_fish_perch")
+count = 2
+spots = PackedVector2Array(2712, 312, 2760, 56, 2744, -152, 2760, 136, 2456, 88, 2632, 552, 2680, 408, 2360, 88)
+stands = PackedVector2Array(2680, 312, 2728, 56, 2712, -152, 2760, 168, 2456, 120, 2632, 584, 2648, 408, 2360, 120)
 
 [node name="Rest1" type="Node2D" parent="World"]
 position = Vector2(232.0, 280.0)

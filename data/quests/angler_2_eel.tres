@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_s6vsg"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_vnvkh"]
+[ext_resource type="Resource" path="res://data/items/garnet.tres" id="3_knbcq"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="4_5uwab"]
+
+[sub_resource type="Resource" id="Resource_on72s"]
+script = ExtResource("1_s6vsg")
+kind = 1
+target = &"moon_eel"
+count = 2
+label = "Moon eels"
+
+[resource]
+script = ExtResource("4_5uwab")
+id = &"angler_2_eel"
+title = "The Moonpool at Night"
+giver = "Old Tarn"
+objectives = Array[ExtResource("1_s6vsg")]([SubResource("Resource_on72s")])
+requires = Array[StringName]([&"angler_1_dace"])
+offer_lines = PackedStringArray("There\'s a pool in Whisperwood that keeps the moon. I hooked an eel there, once.", "It fought me till dawn and won. They only come up at night.", "Pull when it\'s quiet. When it bolts, let go, or it takes your line. Two of them!")
+reminder_lines = PackedStringArray("Two moon eels, from the Moonpool, at night. Fishing 4, or they\'ll laugh at you.")
+complete_lines = PackedStringArray("Two. Two! I\'ll tell everyone I taught you. I did, didn\'t I?")
+reward_gold = 60
+reward_xp = 100
+reward_items = Array[ExtResource("2_vnvkh")]([ExtResource("3_knbcq")])
+reward_gear_rarity = 2

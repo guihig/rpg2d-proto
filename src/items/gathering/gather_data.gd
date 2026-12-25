@@ -5,7 +5,7 @@ extends Resource
 ## (Herbalism); veins and bodies take `work_time` with a tool in hand (Mining,
 ## Skinning). Rules are here (pure, testable); GatherNode is the thing in the world.
 
-enum Result { OK, LOW_SKILL, BAG_FULL, CLOSED }
+enum Result { OK, LOW_SKILL, BAG_FULL, CLOSED, WEAK_TOOL }
 
 @export var id: StringName
 @export var display_name: String = "Herb"

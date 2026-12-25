@@ -215,6 +215,12 @@ const BAKED: Array[Array] = [
 		[1, 5, 1, 4, 3],
 		[&"fogbank_cloak", &"oilskin_coat", &"mail_chausses", &"leather_boots"]
 	],
+	# Haven's angler.
+	[
+		"angler",
+		[1, 4, 5, 1, 0],
+		[&"feathered_cap", &"green_cloak", &"patched_breeches", &"sandals"]
+	],
 ]
 
 ## Icons of plain trousers and boots (on the body they are just recolored legs):

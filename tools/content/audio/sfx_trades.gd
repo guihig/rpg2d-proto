@@ -9,6 +9,7 @@ var recipes: Array[Dictionary] = []
 
 func _init() -> void:
 	_gathering()
+	_fishing()
 	_crafting()
 
 
@@ -22,6 +23,15 @@ func _tone(
 	wave: String, from: float, to: float, seconds: float, gain: float = 1.0, more: Dictionary = {}
 ) -> Dictionary:
 	return Maker.layer(wave, from, to, seconds, gain, more)
+
+
+## Filtered noise: a band that moves from one pitch to another.
+func _air(
+	from: float, to: float, seconds: float, gain: float = 1.0, more: Dictionary = {}
+) -> Dictionary:
+	var band: Dictionary = {"bp": [from, to]}
+	band.merge(more)
+	return Maker.layer("noise", 0.0, 0.0, seconds, gain, band)
 
 
 ## Noise with everything over a falling pitch cut away: thuds, earth, breath.
@@ -82,6 +92,45 @@ func _gathering() -> void:
 		],
 		{"takes": 2}
 	)
+
+
+func _fishing() -> void:
+	_add("fish_cast", -12.0, [_air(900, 3400, 0.24, 1.0, {"a": 0.08, "p": 2})], {"takes": 2})
+	_add(
+		"fish_plop",
+		-13.0,
+		[_tone("sine", 300, 760, 0.07, 1.0, {"bend": 1}), _dust(1800, 500, 0.12, 0.5)],
+		{"takes": 2}
+	)
+	_add(
+		"fish_bite",
+		-5.0,
+		[
+			_dust(3200, 500, 0.3, 1.0, {"p": 2}),
+			_tone("sine", 520, 170, 0.12, 0.9),
+			_tone("sine", 260, 820, 0.08, 0.7, {"at": 0.13, "bend": 1}),
+			_tone("sine", 340, 960, 0.07, 0.5, {"at": 0.22, "bend": 1})
+		],
+		{"takes": 2}
+	)
+	_add(
+		"fish_reel",
+		-17.0,
+		[_tone("square", 1500, 1100, 0.02, 0.6, {"lp": [3600, 1400]}), _dust(4200, 1600, 0.03)],
+		{"takes": 2}
+	)
+	_add(
+		"fish_land",
+		-7.0,
+		[
+			_dust(2600, 500, 0.24, 0.9, {"p": 2}),
+			_dust(900, 260, 0.07, 1.0, {"at": 0.2}),
+			_dust(900, 260, 0.06, 0.8, {"at": 0.31}),
+			_tone("tri", 392, 587, 0.12, 0.5, {"at": 0.08})
+		],
+		{"takes": 2}
+	)
+	_add("fish_lost", -9.0, [_tone("tri", 420, 190, 0.2, 0.8), _dust(1600, 400, 0.16, 0.6)])
 
 
 func _crafting() -> void:
