@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="1_8nc4e"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_0mbd0"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2qvg1"]
+atlas = ExtResource("1_8nc4e")
+region = Rect2(0, 2848, 16, 16)
+
+[resource]
+script = ExtResource("2_0mbd0")
+id = &"potato"
+display_name = "Potato"
+icon = SubResource("AtlasTexture_2qvg1")
+stack_size = 99
+value = 2
+description = "Plain, round and always there for you."

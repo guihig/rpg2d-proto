@@ -43,6 +43,8 @@ func test_every_ingredient_can_be_found() -> void:
 	for shop: ShopData in _files("res://data/shops/"):
 		for item: ItemData in shop.stock:
 			found[item.id] = true
+			if item is SeedData:
+				found[(item as SeedData).crop.id] = true
 	for node: GatherData in _files("res://data/gathering/"):
 		found[node.item.id] = true
 		if node is FishingData:

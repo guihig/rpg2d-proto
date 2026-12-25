@@ -1,5 +1,6 @@
 [gd_resource type="Resource" script_class="GatherData" format=3]
 
+[ext_resource type="Resource" path="res://data/items/seed_sunleaf.tres" id="1_3iqiw"]
 [ext_resource type="Resource" path="res://data/items/sunleaf.tres" id="1_x0u3p"]
 [ext_resource type="Script" path="res://src/items/gathering/gather_data.gd" id="2_3iqiw"]
 
@@ -9,5 +10,7 @@ id = &"sunleaf"
 display_name = "Sunleaf"
 item = ExtResource("1_x0u3p")
 xp = 12
+gem = ExtResource("1_3iqiw")
+gem_chance = 0.12
 region = Rect2(64, 480, 16, 16)
 spent_region = Rect2(176, 480, 16, 16)

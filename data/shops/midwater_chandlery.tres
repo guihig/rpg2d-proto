@@ -20,10 +20,22 @@
 [ext_resource type="Resource" path="res://data/items/firewood.tres" id="18_py63m"]
 [ext_resource type="Resource" path="res://data/items/timber.tres" id="19_xf3ks"]
 [ext_resource type="Resource" path="res://data/items/stone.tres" id="20_mkhgm"]
+[ext_resource type="Resource" path="res://data/items/seed_potato.tres" id="21_mtj7j"]
+[ext_resource type="Resource" path="res://data/items/seed_wheat.tres" id="22_sdvmd"]
+[ext_resource type="Resource" path="res://data/items/seed_onion.tres" id="23_xveqb"]
+[ext_resource type="Resource" path="res://data/items/seed_carrot.tres" id="24_q5nll"]
+[ext_resource type="Resource" path="res://data/items/seed_turnip.tres" id="25_ptaoc"]
+[ext_resource type="Resource" path="res://data/items/seed_beans.tres" id="26_n5jnh"]
+[ext_resource type="Resource" path="res://data/items/seed_strawberry.tres" id="27_r0ycx"]
+[ext_resource type="Resource" path="res://data/items/seed_pepper.tres" id="28_3dupy"]
+[ext_resource type="Resource" path="res://data/items/seed_pumpkin.tres" id="29_irvo7"]
+[ext_resource type="Resource" path="res://data/items/seed_corn.tres" id="30_sgdtj"]
+[ext_resource type="Resource" path="res://data/items/seed_melon.tres" id="31_aq05j"]
+[ext_resource type="Resource" path="res://data/items/compost.tres" id="32_hwh7u"]
 
 [resource]
 script = ExtResource("1_1gail")
 id = &"midwater_chandlery"
 display_name = "Odalys' Chandlery"
 greeting = "Rope, tar, potions. You look like potions."
-stock = Array[ExtResource("2_ypo1i")]([ExtResource("3_vpd7x"), ExtResource("4_4cck6"), ExtResource("5_lmwct"), ExtResource("6_feow0"), ExtResource("7_py63m"), ExtResource("8_urcdg"), ExtResource("9_xf3ks"), ExtResource("10_mkhgm"), ExtResource("11_hrkdv"), ExtResource("12_ewox3"), ExtResource("13_feow0"), ExtResource("14_py63m"), ExtResource("15_urcdg"), ExtResource("16_xf3ks"), ExtResource("17_mkhgm"), ExtResource("18_py63m"), ExtResource("19_xf3ks"), ExtResource("20_mkhgm")])
+stock = Array[ExtResource("2_ypo1i")]([ExtResource("3_vpd7x"), ExtResource("4_4cck6"), ExtResource("5_lmwct"), ExtResource("6_feow0"), ExtResource("7_py63m"), ExtResource("8_urcdg"), ExtResource("9_xf3ks"), ExtResource("10_mkhgm"), ExtResource("11_hrkdv"), ExtResource("12_ewox3"), ExtResource("13_feow0"), ExtResource("14_py63m"), ExtResource("15_urcdg"), ExtResource("16_xf3ks"), ExtResource("17_mkhgm"), ExtResource("18_py63m"), ExtResource("19_xf3ks"), ExtResource("20_mkhgm"), ExtResource("21_mtj7j"), ExtResource("22_sdvmd"), ExtResource("23_xveqb"), ExtResource("24_q5nll"), ExtResource("25_ptaoc"), ExtResource("26_n5jnh"), ExtResource("27_r0ycx"), ExtResource("28_3dupy"), ExtResource("29_irvo7"), ExtResource("30_sgdtj"), ExtResource("31_aq05j"), ExtResource("32_hwh7u")])

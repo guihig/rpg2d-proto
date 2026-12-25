@@ -65,12 +65,7 @@ func _ready() -> void:
 		_add_glow(36, GLOW_COLOR, 0.9)
 	elif data.glint.a > 0.0:
 		_add_glow(22, Color(data.glint, 1.0), data.glint.a)
-	_bar = Node2D.new()
-	_bar.z_index = 6
-	_bar.visible = false
-	_bar.draw.connect(_draw_bar)
-	CaveLighting.unshaded(_bar)
-	add_child(_bar)
+	_add_bar()
 	_open = data.is_open(is_night())
 	_show_state()
 
@@ -171,6 +166,15 @@ func _allows(character: Character) -> bool:
 		_:
 			return true
 	return false
+
+
+func _add_bar() -> void:
+	_bar = Node2D.new()
+	_bar.z_index = 6
+	_bar.visible = false
+	_bar.draw.connect(_draw_bar)
+	CaveLighting.unshaded(_bar)
+	add_child(_bar)
 
 
 func _add_glow(radius: int, tint: Color, strength: float) -> void:

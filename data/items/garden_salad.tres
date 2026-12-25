@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="MealData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="1_1ia3s"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="2_yjhy5"]
+[ext_resource type="Script" path="res://src/items/cooking/meal_data.gd" id="3_l35q0"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_telgo"]
+atlas = ExtResource("1_1ia3s")
+region = Rect2(96, 2880, 16, 16)
+
+[sub_resource type="Resource" id="Resource_hvbsx"]
+script = ExtResource("2_yjhy5")
+stat = &"defense"
+flat = 3.0
+
+[sub_resource type="Resource" id="Resource_moo45"]
+script = ExtResource("2_yjhy5")
+stat = &"max_hp"
+flat = 3.0
+
+[resource]
+script = ExtResource("3_l35q0")
+modifiers = Array[ExtResource("2_yjhy5")]([SubResource("Resource_hvbsx"), SubResource("Resource_moo45")])
+id = &"garden_salad"
+display_name = "Garden Salad"
+icon = SubResource("AtlasTexture_telgo")
+stack_size = 10
+value = 12
+description = "The only dish that has never burned."

@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="SeedData" format=3]
+
+[ext_resource type="Resource" path="res://data/items/onion.tres" id="1_qk7hx"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_pktgv"]
+[ext_resource type="Script" path="res://src/home/garden/seed_data.gd" id="3_2lpbe"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dww2r"]
+atlas = ExtResource("2_pktgv")
+region = Rect2(32, 2896, 16, 16)
+
+[resource]
+script = ExtResource("3_2lpbe")
+plant_name = "Onion"
+crop = ExtResource("1_qk7hx")
+min_yield = 3
+max_yield = 5
+level = 2
+xp = 30
+lands = Array[StringName]([&"skerrows"])
+young = Rect2(16, 2864, 16, 16)
+ripe = Rect2(80, 2864, 16, 16)
+id = &"seed_onion"
+display_name = "Onion Sets"
+icon = SubResource("AtlasTexture_dww2r")
+stack_size = 99

@@ -1,5 +1,6 @@
 [gd_resource type="Resource" script_class="GatherData" format=3]
 
+[ext_resource type="Resource" path="res://data/items/seed_fiddlehead.tres" id="1_mwa2m"]
 [ext_resource type="Resource" path="res://data/items/fiddlehead.tres" id="1_r41oj"]
 [ext_resource type="Script" path="res://src/items/gathering/gather_data.gd" id="2_mwa2m"]
 
@@ -10,5 +11,7 @@ display_name = "Fiddlehead"
 item = ExtResource("1_r41oj")
 skill_level = 3
 xp = 25
+gem = ExtResource("1_mwa2m")
+gem_chance = 0.12
 region = Rect2(0, 3344, 16, 16)
 spent_region = Rect2(176, 480, 16, 16)

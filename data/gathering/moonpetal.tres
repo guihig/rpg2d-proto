@@ -1,5 +1,6 @@
 [gd_resource type="Resource" script_class="GatherData" format=3]
 
+[ext_resource type="Resource" path="res://data/items/seed_moonpetal.tres" id="1_h1h1f"]
 [ext_resource type="Resource" path="res://data/items/moonpetal.tres" id="1_wdqxq"]
 [ext_resource type="Script" path="res://src/items/gathering/gather_data.gd" id="2_h1h1f"]
 
@@ -10,6 +11,8 @@ display_name = "Moonpetal"
 item = ExtResource("1_wdqxq")
 skill_level = 2
 xp = 24
+gem = ExtResource("1_h1h1f")
+gem_chance = 0.12
 region = Rect2(192, 480, 16, 16)
 spent_region = Rect2(176, 480, 16, 16)
 night_only = true

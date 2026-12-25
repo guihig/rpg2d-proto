@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_5et8r"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_ge3oc"]
+[ext_resource type="Resource" path="res://data/items/seed_sunspine.tres" id="3_3ibko"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="4_t84hm"]
+
+[sub_resource type="Resource" id="Resource_vkemy"]
+script = ExtResource("1_5et8r")
+kind = 1
+target = &"melon"
+count = 2
+label = "Melons"
+
+[resource]
+script = ExtResource("4_t84hm")
+id = &"farm_quill"
+title = "Doctor's Orders"
+giver = "Mother Quill"
+objectives = Array[ExtResource("1_5et8r")]([SubResource("Resource_vkemy")])
+requires = Array[StringName]([&"quill_1_bells"])
+offer_lines = PackedStringArray("Three sailors, too much sun, one empty barrel. They need water they\'ll eat.", "Two melons. They like this ground, if you have a piece of it and Farming 12.")
+reminder_lines = PackedStringArray("Two melons, cool ones. They grow well above the port.")
+complete_lines = PackedStringArray("Good and heavy. The sailors will live, and complain, in that order.")
+reward_gold = 160
+reward_xp = 700
+reward_items = Array[ExtResource("2_ge3oc")]([ExtResource("3_3ibko"), ExtResource("3_3ibko")])
+reward_gear_rarity = 1
+reward_gear_tier = 2

@@ -22,6 +22,17 @@ const STAKES: Array[Vector2] = [
 const GATE: Array[Vector2i] = [Vector2i(3, 8), Vector2i(4, 8)]
 const FENCE: Vector2i = Vector2i(10, 26)
 const POST: Vector2i = Vector2i(11, 26)
+## Middles of the garden beds, in the order they are dug, and who watches over them.
+const BEDS: Array[Vector2] = [
+	Vector2(128, 78),
+	Vector2(160, 78),
+	Vector2(128, 106),
+	Vector2(160, 106),
+	Vector2(128, 50),
+	Vector2(160, 50)
+]
+const SCARECROW_AT: Vector2 = Vector2(144, 36)
+const SCARECROW: Rect2 = Rect2(240, 2912, 16, 32)
 const LAMP: Color = Color(1.0, 0.78, 0.45)
 
 ## The land it is in (Lands).
@@ -47,6 +58,7 @@ func _ready() -> void:
 	y_sort_enabled = true
 	_home = GameState.ensure_character().home
 	_home.changed.connect(_show)
+	_home.garden.changed.connect(_show)
 	EventBus.quest_updated.connect(func(_quest: StringName) -> void: _tell_quests())
 	_show()
 	_tell_quests()
@@ -86,6 +98,7 @@ func _show() -> void:
 	sign.interacted.connect(_open_plans)
 	if has_house():
 		_add_house()
+	_add_garden()
 
 
 func _add_house() -> void:
@@ -101,6 +114,22 @@ func _add_house() -> void:
 	var door: Interactable = _spot(DOOR_AT, "Home", "Enter")
 	door.prompt_offset = Vector2(0, -28)
 	door.interacted.connect(_enter)
+
+
+func _add_garden() -> void:
+	var beds: Array[GardenBed] = _home.garden.beds(land)
+	for i: int in beds.size():
+		var patch: GardenPatch = GardenPatch.new()
+		patch.bed = beds[i]
+		patch.land = land
+		patch.position = BEDS[i]
+		_parts.add_child(patch)
+	if not beds.is_empty():
+		var straw: AtlasTexture = AtlasTexture.new()
+		straw.atlas = GatherNode.TEXTURE
+		straw.region = SCARECROW
+		_parts.add_child(HomeInterior.standing(straw, SCARECROW_AT))
+		HomeInterior.block(_parts, SCARECROW_AT + Vector2(0, -2), Vector2(4, 4))
 
 
 func _stand(piece: StringName, at: Vector2) -> void:

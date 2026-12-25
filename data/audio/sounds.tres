@@ -805,46 +805,72 @@ bus = &"Interface"
 
 [sub_resource type="Resource" id="Resource_pamo2"]
 script = ExtResource("2_walkb")
+id = &"garden_water"
+files = PackedStringArray("res://assets/audio/sfx/garden_water.wav")
+volume_db = -13.0
+
+[sub_resource type="Resource" id="Resource_4w6h5"]
+script = ExtResource("2_walkb")
+id = &"garden_plant"
+files = PackedStringArray("res://assets/audio/sfx/garden_plant.wav")
+volume_db = -10.0
+
+[sub_resource type="Resource" id="Resource_w7hmi"]
+script = ExtResource("2_walkb")
+id = &"garden_harvest"
+files = PackedStringArray("res://assets/audio/sfx/garden_harvest.wav")
+volume_db = -9.0
+
+[sub_resource type="Resource" id="Resource_t3k2d"]
+script = ExtResource("2_walkb")
+id = &"garden_dig"
+files = PackedStringArray("res://assets/audio/sfx/garden_dig.wav")
+volume_db = -9.0
+jitter = 0.03
+bus = &"Interface"
+
+[sub_resource type="Resource" id="Resource_kvy1e"]
+script = ExtResource("2_walkb")
 id = &"travel"
 files = PackedStringArray("res://assets/audio/sfx/travel.wav")
 volume_db = -7.0
 jitter = 0.0
 
-[sub_resource type="Resource" id="Resource_4w6h5"]
+[sub_resource type="Resource" id="Resource_p81k1"]
 script = ExtResource("2_walkb")
 id = &"door"
 files = PackedStringArray("res://assets/audio/sfx/door.wav")
 volume_db = -11.0
 gap = 0.5
 
-[sub_resource type="Resource" id="Resource_w7hmi"]
+[sub_resource type="Resource" id="Resource_jhppi"]
 script = ExtResource("2_walkb")
 id = &"gate_shut"
 files = PackedStringArray("res://assets/audio/sfx/gate_shut.wav")
 volume_db = -3.0
 jitter = 0.02
 
-[sub_resource type="Resource" id="Resource_t3k2d"]
+[sub_resource type="Resource" id="Resource_bj486"]
 script = ExtResource("2_walkb")
 id = &"gate_open"
 files = PackedStringArray("res://assets/audio/sfx/gate_open.wav")
 volume_db = -6.0
 jitter = 0.02
 
-[sub_resource type="Resource" id="Resource_kvy1e"]
+[sub_resource type="Resource" id="Resource_b7s8h"]
 script = ExtResource("2_walkb")
 id = &"locked"
 files = PackedStringArray("res://assets/audio/sfx/locked.wav")
 volume_db = -10.0
 
-[sub_resource type="Resource" id="Resource_p81k1"]
+[sub_resource type="Resource" id="Resource_4w84n"]
 script = ExtResource("2_walkb")
 id = &"rest"
 files = PackedStringArray("res://assets/audio/sfx/rest.wav")
 volume_db = -8.0
 jitter = 0.0
 
-[sub_resource type="Resource" id="Resource_jhppi"]
+[sub_resource type="Resource" id="Resource_pirvt"]
 script = ExtResource("2_walkb")
 id = &"level_up"
 files = PackedStringArray("res://assets/audio/sfx/level_up.wav")
@@ -852,7 +878,7 @@ volume_db = -3.0
 jitter = 0.0
 gap = 0.3
 
-[sub_resource type="Resource" id="Resource_bj486"]
+[sub_resource type="Resource" id="Resource_oo5ue"]
 script = ExtResource("2_walkb")
 id = &"skill_up"
 files = PackedStringArray("res://assets/audio/sfx/skill_up.wav")
@@ -860,7 +886,7 @@ volume_db = -9.0
 jitter = 0.0
 gap = 0.3
 
-[sub_resource type="Resource" id="Resource_b7s8h"]
+[sub_resource type="Resource" id="Resource_2n0g8"]
 script = ExtResource("2_walkb")
 id = &"skill_unlocked"
 files = PackedStringArray("res://assets/audio/sfx/skill_unlocked.wav")
@@ -868,7 +894,7 @@ volume_db = -7.0
 jitter = 0.0
 gap = 0.3
 
-[sub_resource type="Resource" id="Resource_4w84n"]
+[sub_resource type="Resource" id="Resource_hqfmq"]
 script = ExtResource("2_walkb")
 id = &"quest_new"
 files = PackedStringArray("res://assets/audio/sfx/quest_new.wav")
@@ -876,7 +902,7 @@ volume_db = -7.0
 jitter = 0.0
 gap = 0.3
 
-[sub_resource type="Resource" id="Resource_pirvt"]
+[sub_resource type="Resource" id="Resource_eenmb"]
 script = ExtResource("2_walkb")
 id = &"quest_done"
 files = PackedStringArray("res://assets/audio/sfx/quest_done.wav")
@@ -884,7 +910,7 @@ volume_db = -4.0
 jitter = 0.0
 gap = 0.3
 
-[sub_resource type="Resource" id="Resource_oo5ue"]
+[sub_resource type="Resource" id="Resource_22jbg"]
 script = ExtResource("2_walkb")
 id = &"boss_won"
 files = PackedStringArray("res://assets/audio/sfx/boss_won.wav")
@@ -892,7 +918,7 @@ volume_db = -2.0
 jitter = 0.0
 gap = 0.3
 
-[sub_resource type="Resource" id="Resource_2n0g8"]
+[sub_resource type="Resource" id="Resource_umjyu"]
 script = ExtResource("2_walkb")
 id = &"discover"
 files = PackedStringArray("res://assets/audio/sfx/discover.wav")
@@ -900,7 +926,7 @@ volume_db = -8.0
 jitter = 0.0
 gap = 0.3
 
-[sub_resource type="Resource" id="Resource_hqfmq"]
+[sub_resource type="Resource" id="Resource_o4l24"]
 script = ExtResource("2_walkb")
 id = &"waystone"
 files = PackedStringArray("res://assets/audio/sfx/waystone.wav")
@@ -908,7 +934,7 @@ volume_db = -6.0
 jitter = 0.0
 gap = 0.3
 
-[sub_resource type="Resource" id="Resource_eenmb"]
+[sub_resource type="Resource" id="Resource_ib4pd"]
 script = ExtResource("2_walkb")
 id = &"ui_move"
 files = PackedStringArray("res://assets/audio/sfx/ui_move.wav")
@@ -917,7 +943,7 @@ jitter = 0.03
 gap = 0.04
 bus = &"Interface"
 
-[sub_resource type="Resource" id="Resource_22jbg"]
+[sub_resource type="Resource" id="Resource_l4vh2"]
 script = ExtResource("2_walkb")
 id = &"ui_press"
 files = PackedStringArray("res://assets/audio/sfx/ui_press.wav")
@@ -925,7 +951,7 @@ volume_db = -15.0
 jitter = 0.03
 bus = &"Interface"
 
-[sub_resource type="Resource" id="Resource_umjyu"]
+[sub_resource type="Resource" id="Resource_2epk0"]
 script = ExtResource("2_walkb")
 id = &"denied"
 files = PackedStringArray("res://assets/audio/sfx/denied.wav")
@@ -934,7 +960,7 @@ jitter = 0.03
 gap = 0.15
 bus = &"Interface"
 
-[sub_resource type="Resource" id="Resource_o4l24"]
+[sub_resource type="Resource" id="Resource_rtyx2"]
 script = ExtResource("2_walkb")
 id = &"book_open"
 files = PackedStringArray("res://assets/audio/sfx/book_open.wav")
@@ -942,7 +968,7 @@ volume_db = -11.0
 jitter = 0.03
 bus = &"Interface"
 
-[sub_resource type="Resource" id="Resource_ib4pd"]
+[sub_resource type="Resource" id="Resource_wuw5s"]
 script = ExtResource("2_walkb")
 id = &"book_close"
 files = PackedStringArray("res://assets/audio/sfx/book_close.wav")
@@ -950,7 +976,7 @@ volume_db = -11.0
 jitter = 0.03
 bus = &"Interface"
 
-[sub_resource type="Resource" id="Resource_l4vh2"]
+[sub_resource type="Resource" id="Resource_cvsjk"]
 script = ExtResource("2_walkb")
 id = &"page_turn"
 files = PackedStringArray("res://assets/audio/sfx/page_turn_1.wav", "res://assets/audio/sfx/page_turn_2.wav", "res://assets/audio/sfx/page_turn_3.wav")
@@ -958,7 +984,7 @@ volume_db = -13.0
 jitter = 0.03
 bus = &"Interface"
 
-[sub_resource type="Resource" id="Resource_2epk0"]
+[sub_resource type="Resource" id="Resource_u08vh"]
 script = ExtResource("2_walkb")
 id = &"talk"
 files = PackedStringArray("res://assets/audio/sfx/talk.wav")
@@ -966,7 +992,7 @@ volume_db = -17.0
 jitter = 0.03
 bus = &"Interface"
 
-[sub_resource type="Resource" id="Resource_rtyx2"]
+[sub_resource type="Resource" id="Resource_hfgr6"]
 script = ExtResource("2_walkb")
 id = &"trade"
 files = PackedStringArray("res://assets/audio/sfx/trade.wav")
@@ -974,7 +1000,7 @@ volume_db = -11.0
 jitter = 0.03
 bus = &"Interface"
 
-[sub_resource type="Resource" id="Resource_wuw5s"]
+[sub_resource type="Resource" id="Resource_m5tbv"]
 script = ExtResource("2_walkb")
 id = &"equip"
 files = PackedStringArray("res://assets/audio/sfx/equip.wav")
@@ -982,7 +1008,7 @@ volume_db = -11.0
 jitter = 0.03
 bus = &"Interface"
 
-[sub_resource type="Resource" id="Resource_cvsjk"]
+[sub_resource type="Resource" id="Resource_qtn76"]
 script = ExtResource("2_walkb")
 id = &"unequip"
 files = PackedStringArray("res://assets/audio/sfx/unequip.wav")
@@ -990,7 +1016,7 @@ volume_db = -13.0
 jitter = 0.03
 bus = &"Interface"
 
-[sub_resource type="Resource" id="Resource_u08vh"]
+[sub_resource type="Resource" id="Resource_lsu3b"]
 script = ExtResource("2_walkb")
 id = &"sort"
 files = PackedStringArray("res://assets/audio/sfx/sort.wav")
@@ -998,7 +1024,7 @@ volume_db = -13.0
 jitter = 0.03
 bus = &"Interface"
 
-[sub_resource type="Resource" id="Resource_hfgr6"]
+[sub_resource type="Resource" id="Resource_gc4gj"]
 script = ExtResource("2_walkb")
 id = &"talent"
 files = PackedStringArray("res://assets/audio/sfx/talent.wav")
@@ -1006,7 +1032,7 @@ volume_db = -8.0
 jitter = 0.03
 bus = &"Interface"
 
-[sub_resource type="Resource" id="Resource_m5tbv"]
+[sub_resource type="Resource" id="Resource_vbt4u"]
 script = ExtResource("2_walkb")
 id = &"talent_back"
 files = PackedStringArray("res://assets/audio/sfx/talent_back.wav")
@@ -1016,4 +1042,4 @@ bus = &"Interface"
 
 [resource]
 script = ExtResource("1_orwyi")
-sounds = Array[ExtResource("2_walkb")]([SubResource("Resource_i5yph"), SubResource("Resource_6ydtj"), SubResource("Resource_3t8h7"), SubResource("Resource_cnguu"), SubResource("Resource_1xo7h"), SubResource("Resource_llfv5"), SubResource("Resource_6v5w5"), SubResource("Resource_lfrpb"), SubResource("Resource_br2s3"), SubResource("Resource_4uc12"), SubResource("Resource_qkida"), SubResource("Resource_uicew"), SubResource("Resource_1ckro"), SubResource("Resource_4u4sy"), SubResource("Resource_ntubp"), SubResource("Resource_yqqfo"), SubResource("Resource_l80bn"), SubResource("Resource_5sxpp"), SubResource("Resource_3vu85"), SubResource("Resource_2s8o4"), SubResource("Resource_5b82s"), SubResource("Resource_y2l4d"), SubResource("Resource_21hmc"), SubResource("Resource_wcc6y"), SubResource("Resource_n44c0"), SubResource("Resource_gaqic"), SubResource("Resource_0l14l"), SubResource("Resource_xumvw"), SubResource("Resource_anejl"), SubResource("Resource_rf5u1"), SubResource("Resource_i0lwn"), SubResource("Resource_y0scp"), SubResource("Resource_vm2ee"), SubResource("Resource_yn7e0"), SubResource("Resource_mkegq"), SubResource("Resource_hv6l6"), SubResource("Resource_fiboa"), SubResource("Resource_cb1ph"), SubResource("Resource_vkrhf"), SubResource("Resource_tb31f"), SubResource("Resource_4fsxx"), SubResource("Resource_vbx1j"), SubResource("Resource_ikass"), SubResource("Resource_axf1q"), SubResource("Resource_ryata"), SubResource("Resource_f7dl1"), SubResource("Resource_ixip2"), SubResource("Resource_sw73w"), SubResource("Resource_7rmag"), SubResource("Resource_jt2w2"), SubResource("Resource_sc2x1"), SubResource("Resource_0jjpj"), SubResource("Resource_00r28"), SubResource("Resource_8c7tw"), SubResource("Resource_8puar"), SubResource("Resource_7egrw"), SubResource("Resource_6pbg7"), SubResource("Resource_gaas8"), SubResource("Resource_xnstb"), SubResource("Resource_5oysd"), SubResource("Resource_phe4h"), SubResource("Resource_c3f54"), SubResource("Resource_65546"), SubResource("Resource_rr7cy"), SubResource("Resource_iusr3"), SubResource("Resource_vbvnn"), SubResource("Resource_iejk7"), SubResource("Resource_4yka0"), SubResource("Resource_xfes5"), SubResource("Resource_qhgik"), SubResource("Resource_w585n"), SubResource("Resource_tu48c"), SubResource("Resource_82ou8"), SubResource("Resource_0gwvr"), SubResource("Resource_j6vwj"), SubResource("Resource_cvcl6"), SubResource("Resource_3f5iy"), SubResource("Resource_2hdth"), SubResource("Resource_w3h21"), SubResource("Resource_snygq"), SubResource("Resource_2vuc1"), SubResource("Resource_xennt"), SubResource("Resource_7ucc7"), SubResource("Resource_eagy8"), SubResource("Resource_n6jhx"), SubResource("Resource_xeu7l"), SubResource("Resource_05lwy"), SubResource("Resource_jy8sw"), SubResource("Resource_2auu7"), SubResource("Resource_wq0vf"), SubResource("Resource_408ai"), SubResource("Resource_r2cfk"), SubResource("Resource_nlfuk"), SubResource("Resource_drijy"), SubResource("Resource_0xkbr"), SubResource("Resource_et8ug"), SubResource("Resource_o37qv"), SubResource("Resource_7awm0"), SubResource("Resource_ny35k"), SubResource("Resource_4l8q4"), SubResource("Resource_32cqd"), SubResource("Resource_8nqaw"), SubResource("Resource_w8gna"), SubResource("Resource_s38u0"), SubResource("Resource_otf14"), SubResource("Resource_e31dr"), SubResource("Resource_fbyfb"), SubResource("Resource_x8h6a"), SubResource("Resource_c6lhc"), SubResource("Resource_o0qya"), SubResource("Resource_lb1j4"), SubResource("Resource_auk8q"), SubResource("Resource_ubp7j"), SubResource("Resource_16pgl"), SubResource("Resource_hn3mn"), SubResource("Resource_s7rkn"), SubResource("Resource_jbd0r"), SubResource("Resource_1woij"), SubResource("Resource_pamo2"), SubResource("Resource_4w6h5"), SubResource("Resource_w7hmi"), SubResource("Resource_t3k2d"), SubResource("Resource_kvy1e"), SubResource("Resource_p81k1"), SubResource("Resource_jhppi"), SubResource("Resource_bj486"), SubResource("Resource_b7s8h"), SubResource("Resource_4w84n"), SubResource("Resource_pirvt"), SubResource("Resource_oo5ue"), SubResource("Resource_2n0g8"), SubResource("Resource_hqfmq"), SubResource("Resource_eenmb"), SubResource("Resource_22jbg"), SubResource("Resource_umjyu"), SubResource("Resource_o4l24"), SubResource("Resource_ib4pd"), SubResource("Resource_l4vh2"), SubResource("Resource_2epk0"), SubResource("Resource_rtyx2"), SubResource("Resource_wuw5s"), SubResource("Resource_cvsjk"), SubResource("Resource_u08vh"), SubResource("Resource_hfgr6"), SubResource("Resource_m5tbv")])
+sounds = Array[ExtResource("2_walkb")]([SubResource("Resource_i5yph"), SubResource("Resource_6ydtj"), SubResource("Resource_3t8h7"), SubResource("Resource_cnguu"), SubResource("Resource_1xo7h"), SubResource("Resource_llfv5"), SubResource("Resource_6v5w5"), SubResource("Resource_lfrpb"), SubResource("Resource_br2s3"), SubResource("Resource_4uc12"), SubResource("Resource_qkida"), SubResource("Resource_uicew"), SubResource("Resource_1ckro"), SubResource("Resource_4u4sy"), SubResource("Resource_ntubp"), SubResource("Resource_yqqfo"), SubResource("Resource_l80bn"), SubResource("Resource_5sxpp"), SubResource("Resource_3vu85"), SubResource("Resource_2s8o4"), SubResource("Resource_5b82s"), SubResource("Resource_y2l4d"), SubResource("Resource_21hmc"), SubResource("Resource_wcc6y"), SubResource("Resource_n44c0"), SubResource("Resource_gaqic"), SubResource("Resource_0l14l"), SubResource("Resource_xumvw"), SubResource("Resource_anejl"), SubResource("Resource_rf5u1"), SubResource("Resource_i0lwn"), SubResource("Resource_y0scp"), SubResource("Resource_vm2ee"), SubResource("Resource_yn7e0"), SubResource("Resource_mkegq"), SubResource("Resource_hv6l6"), SubResource("Resource_fiboa"), SubResource("Resource_cb1ph"), SubResource("Resource_vkrhf"), SubResource("Resource_tb31f"), SubResource("Resource_4fsxx"), SubResource("Resource_vbx1j"), SubResource("Resource_ikass"), SubResource("Resource_axf1q"), SubResource("Resource_ryata"), SubResource("Resource_f7dl1"), SubResource("Resource_ixip2"), SubResource("Resource_sw73w"), SubResource("Resource_7rmag"), SubResource("Resource_jt2w2"), SubResource("Resource_sc2x1"), SubResource("Resource_0jjpj"), SubResource("Resource_00r28"), SubResource("Resource_8c7tw"), SubResource("Resource_8puar"), SubResource("Resource_7egrw"), SubResource("Resource_6pbg7"), SubResource("Resource_gaas8"), SubResource("Resource_xnstb"), SubResource("Resource_5oysd"), SubResource("Resource_phe4h"), SubResource("Resource_c3f54"), SubResource("Resource_65546"), SubResource("Resource_rr7cy"), SubResource("Resource_iusr3"), SubResource("Resource_vbvnn"), SubResource("Resource_iejk7"), SubResource("Resource_4yka0"), SubResource("Resource_xfes5"), SubResource("Resource_qhgik"), SubResource("Resource_w585n"), SubResource("Resource_tu48c"), SubResource("Resource_82ou8"), SubResource("Resource_0gwvr"), SubResource("Resource_j6vwj"), SubResource("Resource_cvcl6"), SubResource("Resource_3f5iy"), SubResource("Resource_2hdth"), SubResource("Resource_w3h21"), SubResource("Resource_snygq"), SubResource("Resource_2vuc1"), SubResource("Resource_xennt"), SubResource("Resource_7ucc7"), SubResource("Resource_eagy8"), SubResource("Resource_n6jhx"), SubResource("Resource_xeu7l"), SubResource("Resource_05lwy"), SubResource("Resource_jy8sw"), SubResource("Resource_2auu7"), SubResource("Resource_wq0vf"), SubResource("Resource_408ai"), SubResource("Resource_r2cfk"), SubResource("Resource_nlfuk"), SubResource("Resource_drijy"), SubResource("Resource_0xkbr"), SubResource("Resource_et8ug"), SubResource("Resource_o37qv"), SubResource("Resource_7awm0"), SubResource("Resource_ny35k"), SubResource("Resource_4l8q4"), SubResource("Resource_32cqd"), SubResource("Resource_8nqaw"), SubResource("Resource_w8gna"), SubResource("Resource_s38u0"), SubResource("Resource_otf14"), SubResource("Resource_e31dr"), SubResource("Resource_fbyfb"), SubResource("Resource_x8h6a"), SubResource("Resource_c6lhc"), SubResource("Resource_o0qya"), SubResource("Resource_lb1j4"), SubResource("Resource_auk8q"), SubResource("Resource_ubp7j"), SubResource("Resource_16pgl"), SubResource("Resource_hn3mn"), SubResource("Resource_s7rkn"), SubResource("Resource_jbd0r"), SubResource("Resource_1woij"), SubResource("Resource_pamo2"), SubResource("Resource_4w6h5"), SubResource("Resource_w7hmi"), SubResource("Resource_t3k2d"), SubResource("Resource_kvy1e"), SubResource("Resource_p81k1"), SubResource("Resource_jhppi"), SubResource("Resource_bj486"), SubResource("Resource_b7s8h"), SubResource("Resource_4w84n"), SubResource("Resource_pirvt"), SubResource("Resource_oo5ue"), SubResource("Resource_2n0g8"), SubResource("Resource_hqfmq"), SubResource("Resource_eenmb"), SubResource("Resource_22jbg"), SubResource("Resource_umjyu"), SubResource("Resource_o4l24"), SubResource("Resource_ib4pd"), SubResource("Resource_l4vh2"), SubResource("Resource_2epk0"), SubResource("Resource_rtyx2"), SubResource("Resource_wuw5s"), SubResource("Resource_cvsjk"), SubResource("Resource_u08vh"), SubResource("Resource_hfgr6"), SubResource("Resource_m5tbv"), SubResource("Resource_qtn76"), SubResource("Resource_lsu3b"), SubResource("Resource_gc4gj"), SubResource("Resource_vbt4u")])
