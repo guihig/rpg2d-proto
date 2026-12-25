@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="SpellData" format=3]
+
+[ext_resource type="Resource" path="res://data/patterns/wife_halo.tres" id="1_yynsd"]
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="2_1qg6e"]
+
+[resource]
+script = ExtResource("2_1qg6e")
+id = &"halo"
+display_name = "Halo"
+cast_time = 1.5
+cooldown = 6.0
+pattern = ExtResource("1_yynsd")
+power = 2.2
+density = 1.35

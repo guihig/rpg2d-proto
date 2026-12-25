@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_aqrd0"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_75q8c"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_3y6ed"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_ekeh8"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4o6ua"]
+atlas = ExtResource("2_75q8c")
+region = Rect2(144, 3760, 16, 16)
+
+[sub_resource type="Resource" id="Resource_xrht5"]
+script = ExtResource("3_3y6ed")
+stat = &"crit_chance"
+flat = 0.08
+
+[resource]
+script = ExtResource("4_ekeh8")
+slot = 9
+weapon_type = &"bow"
+modifiers = Array[ExtResource("3_3y6ed")]([SubResource("Resource_xrht5")])
+shot_damage = 7
+affix_pool = ExtResource("1_aqrd0")
+tier = 2
+dropped_by = "Ashlar the Twice-Struck"
+id = &"coilbow"
+display_name = "Coilbow"
+icon = SubResource("AtlasTexture_4o6ua")
+rarity = 3
+value = 300
+description = "Wound four hundred times by a man with time."

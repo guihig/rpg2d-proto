@@ -263,6 +263,8 @@ const CAVES: Dictionary[StringName, Vector2i] = {
 	&"cave_tombs": Vector2i(12, 11),
 	&"cave_belfry": Vector2i(15, 11),
 	&"cave_gullet": Vector2i(18, 11),
+	&"cave_hive": Vector2i(21, 11),
+	&"cave_vault": Vector2i(24, 11),
 }
 const CAVE_SIZE: Vector2i = Vector2i(3, 3)
 

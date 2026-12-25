@@ -1,0 +1,67 @@
+[gd_resource type="Resource" script_class="BossData" format=3]
+
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="1_pj8hg"]
+[ext_resource type="Resource" path="res://data/patterns/queen_heralds.tres" id="2_kcsi6"]
+[ext_resource type="Resource" path="res://data/spells/humming_queen_spiral.tres" id="2_lacpe"]
+[ext_resource type="Resource" path="res://data/spells/humming_queen_ring.tres" id="3_cn304"]
+[ext_resource type="Resource" path="res://data/loot_tables/humming_queen.tres" id="3_pt4vm"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="4_h5kg5"]
+[ext_resource type="Resource" path="res://data/spells/humming_queen_hazard.tres" id="4_jopvu"]
+[ext_resource type="Resource" path="res://data/spells/humming_queen_slam.tres" id="5_gwqyk"]
+[ext_resource type="Resource" path="res://data/patterns/queen_court.tres" id="5_lacpe"]
+[ext_resource type="Script" path="res://src/entities/enemies/boss/boss_data.gd" id="6_cn304"]
+[ext_resource type="Resource" path="res://data/patterns/queen_hum.tres" id="7_jopvu"]
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="8_gwqyk"]
+
+[sub_resource type="Resource" id="Resource_2ryxh"]
+script = ExtResource("8_gwqyk")
+max_hp = 10500
+attack = 4
+defense = 4
+move_speed = 34.0
+crit_chance = 0.0
+
+[resource]
+script = ExtResource("6_cn304")
+title = "The Humming Queen"
+phase_thresholds = PackedFloat32Array(0.66, 0.33)
+phase_attacks = Array[PackedStringArray]([PackedStringArray("fan", "hazard", "slam", "ring"), PackedStringArray("summon", "spiral", "fan", "hazard", "slam"), PackedStringArray("spiral", "hazard", "charge", "summon", "ring", "fan")])
+phase_cooldowns = PackedFloat32Array(1.35, 1.1, 0.9)
+phase_speed_bonus = PackedFloat32Array(0, 0.15, 0.35)
+casts = Dictionary[StringName, ExtResource("1_pj8hg")]({
+&"hazard": ExtResource("4_jopvu"),
+&"ring": ExtResource("3_cn304"),
+&"slam": ExtResource("5_gwqyk"),
+&"spiral": ExtResource("2_lacpe")
+})
+fan_pattern = ExtResource("2_kcsi6")
+ring_pattern = ExtResource("5_lacpe")
+spiral_pattern = ExtResource("7_jopvu")
+slam_damage = 13
+charge_speed = 250.0
+charge_windup = 0.7
+charge_time = 0.5
+charge_damage = 11
+summon_scene = "res://src/entities/enemies/grubling.tscn"
+max_adds = 2
+hazard_count = 5
+hazard_radius = 22.0
+hazard_lasts = 2.4
+hazard_slow = 0.35
+hazard_damage = 7
+hazard_spread = 74.0
+hazard_tint = Color(1, 0.76, 0.3, 1)
+hazard_region = Rect2(64, 3712, 32, 32)
+id = &"humming_queen"
+display_name = "The Humming Queen"
+roles = 5
+voice = &"bat"
+stats = SubResource("Resource_2ryxh")
+xp = 520
+skill_xp_scale = 0.25
+level = 10
+loot_table = ExtResource("3_pt4vm")
+gold_min = 85
+gold_max = 145
+aggro_range = 400.0
+leash_range = 9999.0

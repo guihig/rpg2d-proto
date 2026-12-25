@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_o1t56"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_neft4"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_lwyn8"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_wbrqy"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3j76j"]
+atlas = ExtResource("2_neft4")
+region = Rect2(112, 3760, 16, 16)
+
+[sub_resource type="Resource" id="Resource_cie4x"]
+script = ExtResource("3_lwyn8")
+stat = &"magic"
+flat = 12.0
+
+[sub_resource type="Resource" id="Resource_xj8mm"]
+script = ExtResource("3_lwyn8")
+stat = &"max_mp"
+flat = 14.0
+
+[sub_resource type="Resource" id="Resource_hbe75"]
+script = ExtResource("3_lwyn8")
+stat = &"crit_chance"
+flat = 0.03
+
+[resource]
+script = ExtResource("4_wbrqy")
+weapon_type = &"staff"
+modifiers = Array[ExtResource("3_lwyn8")]([SubResource("Resource_cie4x"), SubResource("Resource_xj8mm"), SubResource("Resource_hbe75")])
+affix_pool = ExtResource("1_o1t56")
+tier = 2
+dropped_by = "the Taproot"
+id = &"thousandth_strike"
+display_name = "The Thousandth Strike"
+icon = SubResource("AtlasTexture_3j76j")
+rarity = 3
+value = 300
+description = "It counted. It was looking forward to this one."

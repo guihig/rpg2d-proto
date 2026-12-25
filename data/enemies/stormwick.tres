@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Resource" path="res://data/loot_tables/stormwick.tres" id="1_a2aef"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_6iiqs"]
+[ext_resource type="Script" path="res://src/entities/enemies/enemy_data.gd" id="3_cch7v"]
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="4_y42go"]
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="5_nqmwv"]
+[ext_resource type="Resource" path="res://data/spells/grounding.tres" id="5_y42go"]
+[ext_resource type="Resource" path="res://data/spells/surge.tres" id="6_nqmwv"]
+[ext_resource type="Resource" path="res://data/spells/flicker.tres" id="7_1g4dj"]
+
+[sub_resource type="Resource" id="Resource_1g4dj"]
+script = ExtResource("5_nqmwv")
+max_hp = 445
+attack = 7
+defense = 5
+move_speed = 44.0
+crit_chance = 0.0
+
+[resource]
+script = ExtResource("3_cch7v")
+id = &"stormwick"
+display_name = "Stormwick"
+roles = 4
+voice = &"spirit"
+stats = SubResource("Resource_1g4dj")
+xp = 62
+skill_xp_scale = 0.13
+level = 15
+loot_table = ExtResource("1_a2aef")
+gold_min = 15
+gold_max = 30
+gold_chance = 0.6
+aggro_range = 155.0
+leash_range = 250.0
+attack_range = 145.0
+attack_cooldown = 1.4
+preferred_distance = 100.0
+spells = Array[ExtResource("4_y42go")]([ExtResource("5_y42go"), ExtResource("6_nqmwv"), ExtResource("7_1g4dj")])

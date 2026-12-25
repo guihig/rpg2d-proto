@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="GearSetData" format=3]
+
+[ext_resource type="Script" path="res://src/items/equipment/set_bonus.gd" id="1_h82b5"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="2_aurpy"]
+[ext_resource type="Script" path="res://src/items/equipment/gear_set_data.gd" id="3_fpobt"]
+
+[sub_resource type="Resource" id="Resource_e84j6"]
+script = ExtResource("2_aurpy")
+stat = &"max_mp"
+flat = 18.0
+
+[sub_resource type="Resource" id="Resource_isof1"]
+script = ExtResource("2_aurpy")
+stat = &"max_hp"
+flat = 14.0
+
+[sub_resource type="Resource" id="Resource_qfq8e"]
+script = ExtResource("1_h82b5")
+modifiers = Array[ExtResource("2_aurpy")]([SubResource("Resource_e84j6"), SubResource("Resource_isof1")])
+
+[sub_resource type="Resource" id="Resource_j4gat"]
+script = ExtResource("2_aurpy")
+stat = &"power"
+percent = 0.08
+
+[sub_resource type="Resource" id="Resource_y6rca"]
+script = ExtResource("1_h82b5")
+pieces = 3
+modifiers = Array[ExtResource("2_aurpy")]([SubResource("Resource_j4gat")])
+specials = Dictionary[StringName, float]({
+&"mana_regen": 0.2,
+&"skill_cooldown": -0.12
+})
+text = "Skills are ready 12% sooner and mana comes back 20% faster."
+
+[resource]
+script = ExtResource("3_fpobt")
+id = &"deepsap"
+display_name = "Deepsap"
+pieces = Array[StringName]([&"deepsap_crown", &"deepsap_mantle", &"deepsap_robe", &"deepsap_slippers"])
+bonuses = Array[ExtResource("1_h82b5")]([SubResource("Resource_qfq8e"), SubResource("Resource_y6rca")])

@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="LootTable" format=3]
+
+[ext_resource type="Script" path="res://src/items/loot_entry.gd" id="1_kygp3"]
+[ext_resource type="Resource" path="res://data/items/livewire_mask.tres" id="2_lahbh"]
+[ext_resource type="Resource" path="res://data/items/deepsap_slippers.tres" id="3_lu6oo"]
+[ext_resource type="Resource" path="res://data/items/fork_of_heaven.tres" id="4_viriq"]
+[ext_resource type="Resource" path="res://data/items/second_strike.tres" id="5_2wjqe"]
+[ext_resource type="Resource" path="res://data/items/coilbow.tres" id="6_2engm"]
+[ext_resource type="Script" path="res://src/items/loot_table.gd" id="7_a7lyl"]
+
+[sub_resource type="Resource" id="Resource_o1ud3"]
+script = ExtResource("1_kygp3")
+item = ExtResource("2_lahbh")
+
+[sub_resource type="Resource" id="Resource_donnt"]
+script = ExtResource("1_kygp3")
+item = ExtResource("3_lu6oo")
+
+[sub_resource type="Resource" id="Resource_40aep"]
+script = ExtResource("1_kygp3")
+item = ExtResource("4_viriq")
+
+[sub_resource type="Resource" id="Resource_d6dsv"]
+script = ExtResource("1_kygp3")
+item = ExtResource("5_2wjqe")
+
+[sub_resource type="Resource" id="Resource_xpwcm"]
+script = ExtResource("1_kygp3")
+item = ExtResource("6_2engm")
+
+[resource]
+script = ExtResource("7_a7lyl")
+personal = true
+entries = Array[ExtResource("1_kygp3")]([SubResource("Resource_o1ud3"), SubResource("Resource_donnt"), SubResource("Resource_40aep"), SubResource("Resource_d6dsv"), SubResource("Resource_xpwcm")])

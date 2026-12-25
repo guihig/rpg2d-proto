@@ -463,6 +463,19 @@ weak spots, and ideas not yet done. Update it when you finish a feature (alongsi
       shifted a little with the rebuild.
     - Quests: Elder Maribel (plot and cabin, then a room), Reeve Osk (the same in the Skerrows).
 
+54. **The Honeyed Door and the Rootvault** (2026-12-25), the Greenmaw's two dungeons, levels 9–10 and
+    15–16, both tier 2.
+    - The Honeyed Door is a buried palace whose household turned to wax and bees: the village of Waxwick,
+      the Waxwright and Sugarpaw (either opens the gate), then the Humming Queen. It hands out the first
+      tier 2 sets, a little weaker than the Sunken Cistern's.
+    - The Rootvault is where the drowned city kept its storms: the village of Earthing, the Lockkeeper,
+      Mother Static and Ashlar the Twice-Struck (any two open the vault door), then the Taproot.
+    - Two glowing liquids, honey and sap, and one new bullet look, `honey`.
+    - `build_content.gd` sits at the 1000 line limit: dungeon contents are its `DUNGEONS` list, the
+      lands' weapons `LAND_ITEMS`. Move something out before adding more.
+    - `test_every_quest_giver_lives_somewhere` kept all scenes' text in every assert and ran out of
+      memory with the new maps; it collects the names first now.
+
 ## Design decisions and why
 - **Crafting** (`tools/content/craft_content.gd`):
   - Recipes make items that also drop, so crafting is a reliable path to gear, not the only
@@ -745,10 +758,24 @@ on is what the bots' heroes hit for in tier 2 gear.
 | Drumhollow, 11 | mage 542, rogue 560, druid 575, ranger 608 | Palmshade 460–470, dunes 540–556 |
 | Thunderroot, 14 | ranger 656, mage 782, warrior 802, summoner 946 | Mesa (14) 555–818 |
 
+**The Honeyed Door and the Rootvault** (2026-12-25, full runs from boss to boss in the gear their levels
+suggest, `autoplay_dungeon.gd`):
+| Dungeon | lieutenants | last boss | tries lost |
+|---|---|---|---|
+| Honeyed Door, all six classes | 15–50 s | 20–49 s | ranger 0–5, mage 1–3, the others 0–1 |
+| Rootvault, all but the ranger | 13–37 s | 17–38 s | 0 at bosses, the mage once to a camp |
+| Rootvault, ranger, 7 runs with these or nearly these numbers | 13–31 s | 26–35 s | 4 cleared, 3 stuck at the Taproot |
+
+The Taproot started at 17500 HP and is at 13200, with weaker shots, fewer spikes and one helper at a time.
+The ranger's runs differ even with the same seed: it loses once its potions are gone, as it does at the
+King of Hours and Old Hunger.
+
 ## Known issues / weak spots
+- The ranger bot often runs dry at the last boss of a dungeon (Tombs, Gullet, Rootvault): camps on the
+  way eat its potions. A person dodges better, but look here first if rangers complain.
 - The Greenmaw: its first half pays a fifth to a third less XP than regions of the same level elsewhere;
   Fernreach shares the town's tune and Thunderroot shares Drumhollow's. The music was not heard by ear, no person has
-  played it, and its two dungeons are only landmarks yet.
+  played it. The same goes for the music of its two dungeons.
 - The Skerrows: no dungeon before level 8, so from level 4 to 8 the other lands give better loot; Driftholm and its
   town share a tune, and so do Kelpmoor and Stormshoal. Not heard by ear or played by a person.
 - The Belfry and the Gullet: bots fight at full gear, so the bosses are shorter than the minute they were

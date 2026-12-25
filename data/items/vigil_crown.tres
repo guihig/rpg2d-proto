@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_tesae"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_r3se4"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_lxav7"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_j2jsa"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rnapm"]
+atlas = ExtResource("2_r3se4")
+region = Rect2(64, 3776, 16, 16)
+
+[sub_resource type="Resource" id="Resource_qjcsl"]
+script = ExtResource("3_lxav7")
+stat = &"magic"
+flat = 4.0
+
+[sub_resource type="Resource" id="Resource_ilog4"]
+script = ExtResource("3_lxav7")
+stat = &"max_mp"
+flat = 10.0
+
+[resource]
+script = ExtResource("4_j2jsa")
+slot = 3
+modifiers = Array[ExtResource("3_lxav7")]([SubResource("Resource_qjcsl"), SubResource("Resource_ilog4")])
+affix_pool = ExtResource("1_tesae")
+look = &"vigil_crown"
+set_id = &"vigil"
+tier = 2
+dropped_by = "the Humming Queen"
+id = &"vigil_crown"
+display_name = "Vigil Crown"
+icon = SubResource("AtlasTexture_rnapm")
+rarity = 3
+value = 300
+description = "Five candles. It is polite to keep your head up."

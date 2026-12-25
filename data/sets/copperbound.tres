@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="GearSetData" format=3]
+
+[ext_resource type="Script" path="res://src/items/equipment/set_bonus.gd" id="1_8eud0"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="2_82gxn"]
+[ext_resource type="Script" path="res://src/items/equipment/gear_set_data.gd" id="3_gtqt6"]
+
+[sub_resource type="Resource" id="Resource_3nlvb"]
+script = ExtResource("2_82gxn")
+stat = &"max_hp"
+flat = 20.0
+
+[sub_resource type="Resource" id="Resource_n61yn"]
+script = ExtResource("2_82gxn")
+stat = &"defense"
+flat = 6.0
+
+[sub_resource type="Resource" id="Resource_7k25b"]
+script = ExtResource("1_8eud0")
+modifiers = Array[ExtResource("2_82gxn")]([SubResource("Resource_3nlvb"), SubResource("Resource_n61yn")])
+
+[sub_resource type="Resource" id="Resource_bja2f"]
+script = ExtResource("2_82gxn")
+stat = &"attack"
+percent = 0.08
+
+[sub_resource type="Resource" id="Resource_e7yq4"]
+script = ExtResource("1_8eud0")
+pieces = 3
+modifiers = Array[ExtResource("2_82gxn")]([SubResource("Resource_bja2f")])
+specials = Dictionary[StringName, float]({
+&"boss_foes": 0.08,
+&"damage_taken": -0.1
+})
+text = "You take 10% less damage and deal 8% more to bosses."
+
+[resource]
+script = ExtResource("3_gtqt6")
+id = &"copperbound"
+display_name = "Copperbound"
+pieces = Array[StringName]([&"copperbound_helm", &"copperbound_pauldrons", &"copperbound_plate", &"copperbound_boots"])
+bonuses = Array[ExtResource("1_8eud0")]([SubResource("Resource_7k25b"), SubResource("Resource_e7yq4")])

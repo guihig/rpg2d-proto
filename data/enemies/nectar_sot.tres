@@ -1,0 +1,40 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Resource" path="res://data/loot_tables/nectar_sot.tres" id="1_1fesn"]
+[ext_resource type="Resource" path="res://data/items/honeycomb.tres" id="1_cguak"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_u2rxl"]
+[ext_resource type="Script" path="res://src/entities/enemies/enemy_data.gd" id="3_cguak"]
+[ext_resource type="Resource" path="res://data/patterns/sot_spit.tres" id="3_u2rxl"]
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="4_o4pxk"]
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="5_eo43n"]
+
+[sub_resource type="Resource" id="Resource_yv785"]
+script = ExtResource("5_eo43n")
+max_hp = 204
+attack = 3
+defense = 2
+move_speed = 44.0
+crit_chance = 0.0
+
+[resource]
+script = ExtResource("3_cguak")
+id = &"nectar_sot"
+display_name = "Nectar Sot"
+roles = 2
+voice = &"bat"
+stats = SubResource("Resource_yv785")
+xp = 28
+skill_xp_scale = 0.18
+level = 9
+loot_table = ExtResource("1_1fesn")
+gold_min = 4
+gold_max = 10
+gold_chance = 0.4
+food = ExtResource("1_cguak")
+food_chance = 0.4
+aggro_range = 150.0
+leash_range = 240.0
+attack_range = 138.0
+attack_cooldown = 1.7
+preferred_distance = 96.0
+patterns = Array[ExtResource("2_u2rxl")]([ExtResource("3_u2rxl")])

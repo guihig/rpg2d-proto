@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_23jxi"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_ngla1"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_1lpw1"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_dhkyn"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5nlmu"]
+atlas = ExtResource("2_ngla1")
+region = Rect2(32, 3744, 16, 16)
+
+[sub_resource type="Resource" id="Resource_rxe3p"]
+script = ExtResource("3_1lpw1")
+stat = &"magic"
+flat = 7.0
+
+[sub_resource type="Resource" id="Resource_k1x0o"]
+script = ExtResource("3_1lpw1")
+stat = &"max_hp"
+flat = 12.0
+
+[resource]
+script = ExtResource("4_dhkyn")
+weapon_type = &"totem"
+modifiers = Array[ExtResource("3_1lpw1")]([SubResource("Resource_rxe3p"), SubResource("Resource_k1x0o")])
+affix_pool = ExtResource("1_23jxi")
+tier = 2
+dropped_by = "Sugarpaw"
+id = &"honeyed_idol"
+display_name = "Honeyed Idol"
+icon = SubResource("AtlasTexture_5nlmu")
+rarity = 2
+value = 120
+description = "He prayed to the pot, and the pot was always full."

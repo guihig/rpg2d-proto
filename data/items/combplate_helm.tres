@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_3yivw"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_6ggaf"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_mutog"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_4ptod"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wjnta"]
+atlas = ExtResource("2_6ggaf")
+region = Rect2(0, 3776, 16, 16)
+
+[sub_resource type="Resource" id="Resource_60oa5"]
+script = ExtResource("3_mutog")
+stat = &"defense"
+flat = 7.0
+
+[sub_resource type="Resource" id="Resource_4kful"]
+script = ExtResource("3_mutog")
+stat = &"max_hp"
+flat = 8.0
+
+[resource]
+script = ExtResource("4_4ptod")
+slot = 3
+modifiers = Array[ExtResource("3_mutog")]([SubResource("Resource_60oa5"), SubResource("Resource_4kful")])
+affix_pool = ExtResource("1_3yivw")
+look = &"combplate_helm"
+set_id = &"combplate"
+tier = 2
+dropped_by = "the Humming Queen"
+id = &"combplate_helm"
+display_name = "Combplate Helm"
+icon = SubResource("AtlasTexture_wjnta")
+rarity = 3
+value = 300
+description = "Six sides, and every one of them faces you."

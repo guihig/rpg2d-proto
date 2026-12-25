@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="LootTable" format=3]
+
+[ext_resource type="Script" path="res://src/items/loot_entry.gd" id="1_gy6ft"]
+[ext_resource type="Resource" path="res://data/items/combplate_pauldrons.tres" id="2_1nh0e"]
+[ext_resource type="Resource" path="res://data/items/vigil_slippers.tres" id="3_rug3t"]
+[ext_resource type="Resource" path="res://data/items/combcleaver.tres" id="4_3uh0e"]
+[ext_resource type="Resource" path="res://data/items/sweet_tooth.tres" id="5_d1p3b"]
+[ext_resource type="Resource" path="res://data/items/honeyed_idol.tres" id="6_7yuec"]
+[ext_resource type="Resource" path="res://data/items/swarmcaster.tres" id="7_knu6l"]
+[ext_resource type="Script" path="res://src/items/loot_table.gd" id="8_l5bjc"]
+
+[sub_resource type="Resource" id="Resource_2wg52"]
+script = ExtResource("1_gy6ft")
+item = ExtResource("2_1nh0e")
+
+[sub_resource type="Resource" id="Resource_tfk4c"]
+script = ExtResource("1_gy6ft")
+item = ExtResource("3_rug3t")
+
+[sub_resource type="Resource" id="Resource_18sx0"]
+script = ExtResource("1_gy6ft")
+item = ExtResource("4_3uh0e")
+
+[sub_resource type="Resource" id="Resource_8bet4"]
+script = ExtResource("1_gy6ft")
+item = ExtResource("5_d1p3b")
+
+[sub_resource type="Resource" id="Resource_7s4gy"]
+script = ExtResource("1_gy6ft")
+item = ExtResource("6_7yuec")
+
+[sub_resource type="Resource" id="Resource_5jgj2"]
+script = ExtResource("1_gy6ft")
+item = ExtResource("7_knu6l")
+
+[resource]
+script = ExtResource("8_l5bjc")
+personal = true
+entries = Array[ExtResource("1_gy6ft")]([SubResource("Resource_2wg52"), SubResource("Resource_tfk4c"), SubResource("Resource_18sx0"), SubResource("Resource_8bet4"), SubResource("Resource_7s4gy"), SubResource("Resource_5jgj2")])

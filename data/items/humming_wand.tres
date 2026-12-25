@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_0lrvb"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_se0vv"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_086g5"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_m4bmr"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6p4fc"]
+atlas = ExtResource("2_se0vv")
+region = Rect2(160, 3744, 16, 16)
+
+[sub_resource type="Resource" id="Resource_4xl75"]
+script = ExtResource("3_086g5")
+stat = &"max_mp"
+flat = 10.0
+
+[resource]
+script = ExtResource("4_m4bmr")
+slot = 9
+weapon_type = &"wand"
+modifiers = Array[ExtResource("3_086g5")]([SubResource("Resource_4xl75")])
+shot_damage = 6
+shot_look = &"star"
+affix_pool = ExtResource("1_0lrvb")
+tier = 2
+dropped_by = "the Humming Queen"
+id = &"humming_wand"
+display_name = "Humming Wand"
+icon = SubResource("AtlasTexture_6p4fc")
+rarity = 3
+value = 300
+description = "It knows one song, and so, soon, will you."

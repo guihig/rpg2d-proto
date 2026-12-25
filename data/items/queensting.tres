@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_505wd"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_c6o6m"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_i0djt"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_5neps"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4w2bo"]
+atlas = ExtResource("2_c6o6m")
+region = Rect2(80, 3744, 16, 16)
+
+[sub_resource type="Resource" id="Resource_wsmnx"]
+script = ExtResource("3_i0djt")
+stat = &"attack"
+flat = 9.0
+
+[sub_resource type="Resource" id="Resource_gbb3p"]
+script = ExtResource("3_i0djt")
+stat = &"crit_chance"
+flat = 0.05
+
+[sub_resource type="Resource" id="Resource_l5x58"]
+script = ExtResource("3_i0djt")
+stat = &"max_hp"
+flat = 6.0
+
+[resource]
+script = ExtResource("4_5neps")
+weapon_type = &"spear"
+modifiers = Array[ExtResource("3_i0djt")]([SubResource("Resource_wsmnx"), SubResource("Resource_gbb3p"), SubResource("Resource_l5x58")])
+affix_pool = ExtResource("1_505wd")
+tier = 2
+dropped_by = "the Humming Queen"
+id = &"queensting"
+display_name = "Queensting"
+icon = SubResource("AtlasTexture_4w2bo")
+rarity = 3
+value = 300
+description = "She only gets to use it once. You may use it as often as you like."

@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Resource" path="res://data/loot_tables/copper_sentry.tres" id="1_woblo"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_rnecc"]
+[ext_resource type="Script" path="res://src/entities/enemies/enemy_data.gd" id="3_xuy07"]
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="4_loyke"]
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="5_flxuy"]
+
+[sub_resource type="Resource" id="Resource_wip1e"]
+script = ExtResource("5_flxuy")
+max_hp = 563
+attack = 18
+defense = 11
+move_speed = 46.0
+crit_chance = 0.0
+
+[resource]
+script = ExtResource("3_xuy07")
+id = &"copper_sentry"
+display_name = "Copper Sentry"
+voice = &"stone"
+stats = SubResource("Resource_wip1e")
+xp = 63
+skill_xp_scale = 0.11
+level = 15
+loot_table = ExtResource("1_woblo")
+gold_min = 12
+gold_max = 24
+gold_chance = 0.5
+aggro_range = 125.0
+leash_range = 240.0
+attack_range = 66.0
+attack_cooldown = 1.4
+steady = true

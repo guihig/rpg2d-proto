@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Resource" path="res://data/loot_tables/spark_knot.tres" id="1_yawyi"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_gfoy6"]
+[ext_resource type="Script" path="res://src/entities/enemies/enemy_data.gd" id="3_sh5ti"]
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="4_4jp5x"]
+[ext_resource type="Resource" path="res://data/spells/knot_hatching.tres" id="5_gfoy6"]
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="5_wrjb2"]
+
+[sub_resource type="Resource" id="Resource_b3gv8"]
+script = ExtResource("5_wrjb2")
+max_hp = 516
+attack = 0
+defense = 7
+move_speed = 0.0
+crit_chance = 0.0
+
+[resource]
+script = ExtResource("3_sh5ti")
+id = &"spark_knot"
+display_name = "Spark Knot"
+roles = 4
+voice = &"plant"
+stats = SubResource("Resource_b3gv8")
+xp = 61
+skill_xp_scale = 0.12
+level = 15
+loot_table = ExtResource("1_yawyi")
+gold_chance = 0.0
+aggro_range = 150.0
+spells = Array[ExtResource("4_4jp5x")]([ExtResource("5_gfoy6")])

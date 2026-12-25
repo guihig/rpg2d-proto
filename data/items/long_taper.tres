@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_aww5g"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_3yt3q"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_qe552"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_yadvm"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_e8cb1"]
+atlas = ExtResource("2_3yt3q")
+region = Rect2(48, 3744, 16, 16)
+
+[sub_resource type="Resource" id="Resource_0w512"]
+script = ExtResource("3_qe552")
+stat = &"magic"
+flat = 8.0
+
+[sub_resource type="Resource" id="Resource_ec5hs"]
+script = ExtResource("3_qe552")
+stat = &"max_mp"
+flat = 8.0
+
+[resource]
+script = ExtResource("4_yadvm")
+weapon_type = &"staff"
+modifiers = Array[ExtResource("3_qe552")]([SubResource("Resource_0w512"), SubResource("Resource_ec5hs")])
+affix_pool = ExtResource("1_aww5g")
+tier = 2
+dropped_by = "the Waxwright"
+id = &"long_taper"
+display_name = "Long Taper"
+icon = SubResource("AtlasTexture_e8cb1")
+rarity = 2
+value = 120
+description = "Burns at both ends if you hold it wrong."

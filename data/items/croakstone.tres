@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_mcti1"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_7xg0y"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_3t5qa"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_71ewq"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p0ae6"]
+atlas = ExtResource("2_7xg0y")
+region = Rect2(48, 3760, 16, 16)
+
+[sub_resource type="Resource" id="Resource_khu3b"]
+script = ExtResource("3_3t5qa")
+stat = &"magic"
+flat = 11.0
+
+[sub_resource type="Resource" id="Resource_7y0cc"]
+script = ExtResource("3_3t5qa")
+stat = &"defense"
+flat = 4.0
+
+[sub_resource type="Resource" id="Resource_c1y3n"]
+script = ExtResource("3_3t5qa")
+stat = &"max_hp"
+flat = 16.0
+
+[resource]
+script = ExtResource("4_71ewq")
+weapon_type = &"totem"
+modifiers = Array[ExtResource("3_3t5qa")]([SubResource("Resource_khu3b"), SubResource("Resource_7y0cc"), SubResource("Resource_c1y3n")])
+affix_pool = ExtResource("1_mcti1")
+tier = 2
+dropped_by = "Mother Static"
+id = &"croakstone"
+display_name = "Croakstone"
+icon = SubResource("AtlasTexture_p0ae6")
+rarity = 3
+value = 300
+description = "It says one word, and the word is weather."

@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_vhl0b"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_fj6i4"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_e06fd"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_lw2t0"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5i8wi"]
+atlas = ExtResource("2_fj6i4")
+region = Rect2(128, 3760, 16, 16)
+
+[sub_resource type="Resource" id="Resource_on0se"]
+script = ExtResource("3_e06fd")
+stat = &"attack"
+flat = 11.0
+
+[sub_resource type="Resource" id="Resource_vdgpw"]
+script = ExtResource("3_e06fd")
+stat = &"crit_chance"
+flat = 0.1
+
+[resource]
+script = ExtResource("4_lw2t0")
+weapon_type = &"dagger"
+modifiers = Array[ExtResource("3_e06fd")]([SubResource("Resource_on0se"), SubResource("Resource_vdgpw")])
+affix_pool = ExtResource("1_vhl0b")
+tier = 2
+dropped_by = "the Taproot"
+id = &"quickspark"
+display_name = "Quickspark"
+icon = SubResource("AtlasTexture_5i8wi")
+rarity = 3
+value = 300
+description = "Gone before you see it. Then so are they."

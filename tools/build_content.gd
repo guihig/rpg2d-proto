@@ -21,10 +21,14 @@ const DUNGEONS: Array[GDScript] = [
 	preload("res://tools/content/tombs_content.gd"),
 	preload("res://tools/content/belfry_content.gd"),
 	preload("res://tools/content/gullet_content.gd"),
+	preload("res://tools/content/hive_content.gd"),
+	preload("res://tools/content/vault_content.gd"),
 ]
-const AmberItems = preload("res://tools/content/amber_items.gd")
-const SkerryItems = preload("res://tools/content/skerry_items.gd")
-const MawItems = preload("res://tools/content/maw_items.gd")
+const LAND_ITEMS: Array[GDScript] = [
+	preload("res://tools/content/amber_items.gd"),
+	preload("res://tools/content/skerry_items.gd"),
+	preload("res://tools/content/maw_items.gd"),
+]
 const SkerryContent = preload("res://tools/content/skerry_content.gd")
 const MawContent = preload("res://tools/content/maw_content.gd")
 const AmberContent = preload("res://tools/content/amber_content.gd")
@@ -66,9 +70,8 @@ func _init() -> void:
 	_more_classes.build_items(affixes, _items)
 	_weapons.build_items(affixes, _items)
 	DungeonGear.build_weapons(self, affixes, _items)
-	AmberItems.build_weapons(self, affixes, _items)
-	SkerryItems.build_weapons(self, affixes, _items)
-	MawItems.build_weapons(self, affixes, _items)
+	for land: GDScript in LAND_ITEMS:
+		land.build_weapons(self, affixes, _items)
 	_ranged.build_items(_armor_affixes, _items)
 	_more_classes.build_bags(_items)
 	_items[&"wisp_echo"] = _extra.build_echoes()
@@ -110,9 +113,8 @@ func _init() -> void:
 	for script: GDScript in DUNGEONS:
 		dungeons.append(script.new(self))
 	_build_shops()
-	amber.build_shop(_items)
-	skerry.build_shop(_items)
-	maw.build_shop(_items)
+	for land: Object in [amber, skerry, maw]:
+		land.call(&"build_shop", _items)
 	for dungeon: Object in dungeons:
 		dungeon.call(&"build_enemies")
 		dungeon.call(&"build_bosses")
@@ -125,17 +127,15 @@ func _init() -> void:
 	alchemy.build_rest(_items)
 	amber.build_crafting(_items)
 	leather.build_workbenches(_items)
-	skerry.build_crafting(_items)
-	maw.build_crafting(_items)
+	for land: Object in [skerry, maw]:
+		land.call(&"build_crafting", _items)
 	_build_quests()
 	world.build_quests(_items)
-	amber.build_quests(_items)
-	skerry.build_quests(_items)
-	maw.build_quests(_items)
+	for land: Object in [amber, skerry, maw]:
+		land.call(&"build_quests", _items)
 	mining.build_veins(_items)
-	mining.build_quests(_items, MiningContent.QUESTS)
-	mining.build_quests(_items, LeatherContent.QUESTS)
-	mining.build_quests(_items, FishingContent.QUESTS)
+	for trade: GDScript in [MiningContent, LeatherContent, FishingContent]:
+		mining.build_quests(_items, trade.QUESTS)
 	MidwaterContent.new(self).build(_items)
 	cooking.build_rest(_items)
 	mining.build_quests(_items, CookingContent.QUESTS)
