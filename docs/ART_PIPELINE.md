@@ -214,12 +214,15 @@ Slots kept the roles of the old placeholder atlas, so maps and scenes didn't mov
 | rows 169–170 | icons of their armor (`GearLooksDeeps`, `heroes/gear_deeps.txt`) |
 | row 171 | the Gullet's bile (ramp `bile0–3`) |
 | rows 172–176 | camps (`assets/_source/art/camping.txt`): kit icons, branches, chest, drying rack, both tents, the bare fire |
-| rows 178–199 | kept for house plots and farming |
+| row 177 | timber and stone, the axe, the fallen tree and what is left of it (`assets/_source/art/homes.txt`) |
+| rows 178–199 | kept for farming |
 | rows 200–208 | the Greenmaw's ground: jungle, petal meadow, hollow moss and storm soil |
 | row 209 | its herbs, potions, hides and fish (`assets/_source/art/maw.txt`) |
 | rows 210–211 | icons of its armor (`GearLooksMaw`, `heroes/gear_maw.txt`) |
 | rows 212–213 | its weapons, then its kitchen; rows 214–215 are free |
 
+**Homes** (`assets/sprites/home.png`): the three houses, room tiles, furniture and trophy frames, painted by
+`tools/content/art_home.gd` in build_art; regions in `HomeSheet` (`src/home/home_sheet.gd`).
 **HUD** (`assets/ui/hud.png`, 256×128): carved wood and brass, painted by
 `tools/content/art_hud.gd` as part of build_art; `HudSheet` (`src/ui/hud/hud_sheet.gd`) holds
 the regions for both the painter and the game. The lantern flames are drawn at runtime.

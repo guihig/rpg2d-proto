@@ -1,7 +1,7 @@
 # rpg2d (working title)
 
 Single-player top-down **2D action RPG** built with **Godot 4 (GDScript)**: an open world
-(four lands so far, joined by ships through the harbor city Midwater; a hero starts in Haven or Driftholm), instanced dungeons and bosses. (A side-view platformer mode existed and was removed on
+(five lands so far, joined by ships through the harbor city Midwater; a hero starts in Haven or Driftholm), instanced dungeons and bosses. (A side-view platformer mode existed and was removed on
 2026-12-21; it is in git history.)
 
 Original game. The feel is inspired by Shining Soul II (GBA), Realm of the Mad God, World of
@@ -61,6 +61,7 @@ src/items/         ItemData/EquipmentData/LootTable classes, Inventory, ItemDB, 
                    pickups, shop, crafting/ (RecipeData, RecipeBook)
 src/progression/   ClassData, Character (saved data), XpCurve, talents/ (TalentData, TalentWheel, TalentBook)
 src/quests/        QuestData, QuestLog
+src/home/          the hero's house: Homestead (saved), HomePlot outdoors, HomeInterior, furniture, fallen trees
 src/world/         Level base, overworld/ (Overworld, Camp, Waystone, ZoneData), generated
                    dungeons, TravelGate, lighting, test room
 src/ui/            HUD, title, book/ (the paper look and its pages), inventory, talents, skills, quests,
@@ -190,7 +191,8 @@ Milestones 0–2 are done. Milestone 3 (vertical slice) is mostly done:
   (equippable powers), talents, WoW-style bags, inventory sort, rarer drops, Mining and
   Blacksmithing (bars, a metal armor set per ore, better pickaxes, improving and rerolling gear),
   Skinning and Leatherworking (light armor, robes, bags, patches, a quiver, at workbenches),
-  Fishing (ripples, a float to watch, big fish that fight), Cooking (35 dishes at the campfire pots, one bonus for ten minutes), your own camp (a campfire, tent or full camp almost anywhere outdoors), Herbalism and Alchemy (potions brewed from the zones' herbs). Materials have their own pouch.
+  Fishing (ripples, a float to watch, big fish that fight), Cooking (35 dishes at the campfire pots, one bonus for ten minutes), your own camp (a campfire, tent or full camp almost anywhere outdoors), your own house (a plot in each
+  land, five rooms, furniture, boss trophies), Herbalism and Alchemy (potions brewed from the zones' herbs). Materials have their own pouch.
 - **Art:** an original style (dark caves, warm earth, chibi heroes, soft tinted outlines);
   blended dual-grid terrain, small hand-drawn heroes (~18 px, front/back/side
   views, idle/walk/attack/hurt/roll), animated doors, torches,
@@ -297,6 +299,14 @@ Key hooks:
   Enemies ignore a hero in camp until they fight (`is_sheltered`). `Deadwood` finds its spots beside stumps, logs
   and dead trees when a land loads; nothing places it. Resting anywhere needs six in-game hours awake
   (`WorldClock.AWAKE_HOURS`). Putting up a kit reaches the place `own_<kit id>` for EXPLORE goals.
+- **Houses:** everything is in `tools/content/home_content.gd` (timber, stone, `PLOTS`, `ROOMS`, `FURNITURE`, prices, shops,
+  quests → `HomeCatalog`, `data/homes/homes.tres`); the art in `art_home.gd` and `HomeSheet` (`home.png`). A layout's `PLOT`
+  is the corner of its plot (12×9 cells, kept clear by `LandBuilder`; its gate is at the bottom, so lead a path there); a new land
+  needs that and a row in `PLOTS`. `Homestead` (`Character.home`: plots, one house that can move, rooms, furniture,
+  `TrophyWall`; saved) → `HomePlot` (sign, fence, house outdoors) and `HomeInterior` (`home.tscn`, one scene for
+  every land; `HomePlan` works out floors, walls and doors from the rooms' `floor_area`). `HomeScreen` sells land, rooms and
+  furniture. `FallenTree`s find their own spots when a land loads. Quest places: `own_plot`, `own_<room>`, `own_room`.
+  The right side of a plot is kept free for garden beds (farming, not built).
 - **Tools and pouch:** `ToolData` items sit in `Character.belt` (`ToolBelt`: pickaxe, knife, rod, quiver; shown on
   the bag's Materials page). With the quiver on, arrows go to the pouch. Anything with `is_material()` goes to `Inventory.pouch` (24 slots, grows
   when full, counts in `count_of`/`remove`); action `pouch` (G, gamepad X) flips bag, shop and

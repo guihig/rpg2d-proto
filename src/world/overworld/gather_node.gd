@@ -22,7 +22,7 @@ const ART_AT: Vector2 = Vector2(0, -6)
 
 ## What each kind of work sounds like: every blow, and the end of it.
 const BLOWS: Dictionary[StringName, StringName] = {
-	&"mining": &"mine_strike", &"skinning": &"skin_cut"
+	&"mining": &"mine_strike", &"skinning": &"skin_cut", &"": &"wood_chop"
 }
 const HARVESTS: Dictionary[StringName, StringName] = {
 	&"gathering": &"gather_herb",
@@ -88,6 +88,9 @@ func harvest(character: Character) -> int:
 	if data.xp > 0:
 		EventBus.skill_xp_gained.emit(data.skill, data.xp)
 	EventBus.item_picked_up.emit(data.item)
+	var extra: int = data.find_extra(character, GameState.rng)
+	if extra > 0:
+		EventBus.item_picked_up.emit(data.extra)
 	var gem: ItemData = data.find_gem(character, GameState.rng)
 	if gem != null:
 		_say("%s!" % gem.display_name, GEM_COLOR)

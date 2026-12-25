@@ -67,17 +67,24 @@ func eat(index: int) -> bool:
 		_say(why)
 		return false
 	player.character.inventory.take(index, 1)
-	var rack: bool = (
-		player.character.camp.is_full()
-		and CampSite.around(get_tree(), player.global_position) != null
-	)
-	player.character.meal.eat(dish, RACK_STRETCH if rack else 1.0)
+	player.character.meal.eat(dish, _stretch())
 	_heals_left = HEALS
 	_heal_each = maxf(1.0, dish.heal_share * player.health.max_health / HEALS)
 	_next_heal = 0.0
 	Audio.play(&"eat")
 	_say(dish.display_name)
 	return true
+
+
+## Longer in a full camp, or at home once there is a kitchen.
+func _stretch() -> float:
+	var character: Character = player.character
+	if player.owner is HomeInterior and character.home.has_room(Homestead.KITCHEN):
+		return Homestead.TABLE_STRETCH
+	var rack: bool = character.camp.is_full()
+	if rack and CampSite.around(get_tree(), player.global_position) != null:
+		return RACK_STRETCH
+	return 1.0
 
 
 func _on_hurt() -> void:

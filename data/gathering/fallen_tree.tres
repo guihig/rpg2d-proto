@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="GatherData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="1_06hyp"]
+[ext_resource type="Resource" path="res://data/items/timber.tres" id="2_m3qo0"]
+[ext_resource type="Script" path="res://src/items/gathering/gather_data.gd" id="3_mmfje"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_n0iit"]
+atlas = ExtResource("1_06hyp")
+region = Rect2(32, 2832, 16, 16)
+
+[resource]
+script = ExtResource("3_mmfje")
+id = &"fallen_tree"
+display_name = "Fallen Tree"
+verb = "Chop"
+item = ExtResource("2_m3qo0")
+min_yield = 2
+max_yield = 3
+skill = &""
+xp = 0
+respawn_time = 240.0
+work_time = 2.4
+hand = SubResource("AtlasTexture_n0iit")
+region = Rect2(48, 2832, 32, 16)
+spent_region = Rect2(80, 2832, 32, 16)

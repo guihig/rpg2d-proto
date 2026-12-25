@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="1_ofji2"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_am6s0"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1hbpy"]
+atlas = ExtResource("1_ofji2")
+region = Rect2(16, 2832, 16, 16)
+
+[resource]
+script = ExtResource("2_am6s0")
+id = &"stone"
+display_name = "Stone"
+icon = SubResource("AtlasTexture_1hbpy")
+stack_size = 99
+description = "Heavy, grey, patient. Every vein comes wrapped in it."

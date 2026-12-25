@@ -50,6 +50,8 @@ func problem(ground: Rect2, at: Vector2) -> String:
 		var walls: Rect2 = Rect2(town.rect.position * TILE, town.rect.size * TILE)
 		if town.rect.has_area() and walls.grow(FROM_TOWN).has_point(at):
 			return "Too close to town"
+	if HomePlot.covers(_world.get_tree(), at):
+		return "This land is spoken for"
 	var near: String = _neighbors(at)
 	if near != "":
 		return near

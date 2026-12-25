@@ -13,13 +13,15 @@ const RangedContent = preload("res://tools/content/ranged_content.gd")
 const ArmorContent = preload("res://tools/content/armor_content.gd")
 const SetContent = preload("res://tools/content/set_content.gd")
 const DungeonGear = preload("res://tools/content/dungeon_gear.gd")
-const BurrowsContent = preload("res://tools/content/burrows_content.gd")
-const HollowContent = preload("res://tools/content/hollow_content.gd")
-const HeartContent = preload("res://tools/content/heart_content.gd")
-const CisternContent = preload("res://tools/content/cistern_content.gd")
-const TombsContent = preload("res://tools/content/tombs_content.gd")
-const BelfryContent = preload("res://tools/content/belfry_content.gd")
-const GulletContent = preload("res://tools/content/gullet_content.gd")
+const DUNGEONS: Array[GDScript] = [
+	preload("res://tools/content/burrows_content.gd"),
+	preload("res://tools/content/hollow_content.gd"),
+	preload("res://tools/content/heart_content.gd"),
+	preload("res://tools/content/cistern_content.gd"),
+	preload("res://tools/content/tombs_content.gd"),
+	preload("res://tools/content/belfry_content.gd"),
+	preload("res://tools/content/gullet_content.gd"),
+]
 const AmberItems = preload("res://tools/content/amber_items.gd")
 const SkerryItems = preload("res://tools/content/skerry_items.gd")
 const MawItems = preload("res://tools/content/maw_items.gd")
@@ -33,6 +35,7 @@ const LeatherContent = preload("res://tools/content/leather_content.gd")
 const FishingContent = preload("res://tools/content/fishing_content.gd")
 const CookingContent = preload("res://tools/content/cooking_content.gd")
 const CampContent = preload("res://tools/content/camp_content.gd")
+const HomeContent = preload("res://tools/content/home_content.gd")
 const WorldContent = preload("res://tools/content/world_content.gd")
 const SHEET: String = "res://assets/tilesets/world_atlas.png"
 
@@ -89,6 +92,8 @@ func _init() -> void:
 	cooking.build_items(_items)
 	var camping: CampContent = CampContent.new(self)
 	camping.build_items(_items)
+	var homes: HomeContent = HomeContent.new(self)
+	homes.build_items(_items)
 	_armor.build_items(_armor_affixes, _items)
 	SetContent.new(self).build_sets(_items)
 	_build_classes()
@@ -101,15 +106,9 @@ func _init() -> void:
 	amber.build_enemies(_items)
 	skerry.build_enemies()
 	maw.build_enemies()
-	var dungeons: Array[Object] = [
-		BurrowsContent.new(self),
-		HollowContent.new(self),
-		HeartContent.new(self),
-		CisternContent.new(self),
-		TombsContent.new(self),
-		BelfryContent.new(self),
-		GulletContent.new(self),
-	]
+	var dungeons: Array[Object] = []
+	for script: GDScript in DUNGEONS:
+		dungeons.append(script.new(self))
 	_build_shops()
 	amber.build_shop(_items)
 	skerry.build_shop(_items)
@@ -142,6 +141,8 @@ func _init() -> void:
 	mining.build_quests(_items, CookingContent.QUESTS)
 	camping.build_shops(_items)
 	mining.build_quests(_items, CampContent.QUESTS)
+	homes.build_rest(_items)
+	mining.build_quests(_items, HomeContent.QUESTS)
 	for dungeon: Object in dungeons:
 		dungeon.call(&"build_quests")
 	print("Content built.")

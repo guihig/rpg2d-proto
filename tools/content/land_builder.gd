@@ -22,6 +22,8 @@ const POST: Vector2i = Vector2i(11, 26)
 const SIGNPOST: Vector2i = Vector2i(9, 27)
 const WHEAT: Vector2i = Vector2i(6, 28)
 const CABBAGES: Vector2i = Vector2i(7, 28)
+## Cells of the plot for sale (HomePlot.SIZE, which can't be loaded here).
+const PLOT_SIZE: Vector2i = Vector2i(12, 9)
 const BLOCK_FULL: Vector2i = Vector2i(15, 26)
 ## What a layout's FISHING calls each kind of pool.
 const WATER_NAMES: Dictionary[int, String] = {Terrain.WATER_ROW: "fresh", 37: "bog", 39: "lava"}
@@ -166,6 +168,7 @@ func _plan() -> void:
 			for x: int in range(rect.position.x, rect.end.x):
 				field[Vector2i(x, y)] = true
 	_clear_houses()
+	_clear_plot()
 	scenery.shape_cliffs()
 	for spot: Vector2i in _hand_placed():
 		if path.has(spot):
@@ -240,6 +243,17 @@ func _clear_houses() -> void:
 			for x: int in range(around.position.x, around.end.x):
 				for cells: Dictionary in [rock, water, pools]:
 					cells.erase(Vector2i(x, y))
+
+
+## Flat, empty ground where the hero can build a house.
+func _clear_plot() -> void:
+	var plot: Rect2i = Rect2i(_layout.PLOT, PLOT_SIZE).grow(1)
+	for y: int in range(plot.position.y, plot.end.y):
+		for x: int in range(plot.position.x, plot.end.x):
+			for cells: Dictionary in [rock, water, pools]:
+				cells.erase(Vector2i(x, y))
+			reserved[Vector2i(x, y)] = true
+			scenery.keep[Vector2i(x, y)] = true
 
 
 ## The outdoor region `cell` belongs to most, or {} at sea.

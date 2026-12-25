@@ -1,0 +1,40 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_cynow"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_lnykt"]
+[ext_resource type="Resource" path="res://data/items/stone.tres" id="3_5j7s6"]
+[ext_resource type="Resource" path="res://data/items/iron_bar.tres" id="4_rkjls"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="5_ctqpn"]
+
+[sub_resource type="Resource" id="Resource_e85mk"]
+script = ExtResource("1_cynow")
+kind = 1
+target = &"timber"
+count = 6
+label = "Timber"
+
+[sub_resource type="Resource" id="Resource_4fsdo"]
+script = ExtResource("1_cynow")
+kind = 2
+target = &"own_plot"
+label = "Plot of land bought"
+
+[sub_resource type="Resource" id="Resource_wl8ua"]
+script = ExtResource("1_cynow")
+kind = 2
+target = &"own_cabin"
+label = "Cabin built"
+
+[resource]
+script = ExtResource("5_ctqpn")
+id = &"home_1_plot"
+title = "A Door of Your Own"
+giver = "Elder Maribel"
+objectives = Array[ExtResource("1_cynow")]([SubResource("Resource_e85mk"), SubResource("Resource_4fsdo"), SubResource("Resource_wl8ua")])
+requires = Array[StringName]([&"elder_1_brood"])
+offer_lines = PackedStringArray("You come, you go, you sleep by the wall. A town should have a door for you.", "There is land for sale behind the farm. Fallen trees give timber, and the rock", "around any ore gives stone. Bring me six timber too: my roof has opinions.")
+reminder_lines = PackedStringArray("The sign stands north of the farm. A cabin takes timber, stone and two iron bars.")
+complete_lines = PackedStringArray("Smoke from your own chimney. There. Now you\'re from here.")
+reward_gold = 60
+reward_xp = 160
+reward_items = Array[ExtResource("2_lnykt")]([ExtResource("3_5j7s6"), ExtResource("3_5j7s6"), ExtResource("3_5j7s6"), ExtResource("3_5j7s6"), ExtResource("3_5j7s6"), ExtResource("3_5j7s6"), ExtResource("3_5j7s6"), ExtResource("3_5j7s6"), ExtResource("4_rkjls"), ExtResource("4_rkjls")])

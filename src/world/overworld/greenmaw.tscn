@@ -9,6 +9,7 @@
 [ext_resource type="Script" path="res://src/world/fishing/fishing_water.gd" id="fishing"]
 [ext_resource type="Script" path="res://src/world/overworld/rest_spot.gd" id="rest"]
 [ext_resource type="Script" path="res://src/world/lighting/flicker_light.gd" id="light"]
+[ext_resource type="Script" path="res://src/home/home_plot.gd" id="plot"]
 [ext_resource type="PackedScene" path="res://src/world/overworld/greenmaw_map.tscn" id="map"]
 [ext_resource type="PackedScene" path="res://src/entities/player/player.tscn" id="player"]
 [ext_resource type="PackedScene" path="res://src/entities/npcs/npc.tscn" id="npc"]
@@ -795,7 +796,7 @@ radius = 84
 tint = Color(0.5, 0.81999999284744, 1.0, 1)
 
 [node name="Gather1" type="Node2D" parent="World"]
-position = Vector2(648.0, 200.0)
+position = Vector2(696.0, 264.0)
 script = ExtResource("gather")
 data = ExtResource("gather_fiddlehead")
 
@@ -1161,6 +1162,11 @@ script = ExtResource("ferry")
 prompt = "Sail"
 title = "The Second Helping"
 behind = false
+
+[node name="HomePlot" type="Node2D" parent="World"]
+position = Vector2(592.0, -32.0)
+script = ExtResource("plot")
+land = &"greenmaw"
 
 [node name="Spawns" type="Node2D" parent="."]
 

@@ -29,10 +29,12 @@
 [ext_resource type="Resource" path="res://data/items/onion.tres" id="27_oqdr7"]
 [ext_resource type="Resource" path="res://data/items/spices.tres" id="28_0mjqo"]
 [ext_resource type="Resource" path="res://data/items/firewood.tres" id="29_yh8kf"]
+[ext_resource type="Resource" path="res://data/items/timber.tres" id="30_oqdr7"]
+[ext_resource type="Resource" path="res://data/items/stone.tres" id="31_0mjqo"]
 
 [resource]
 script = ExtResource("1_f4rlx")
 id = &"maw_merchant"
 display_name = "Tansy's Round Stall"
 greeting = "Fresh today. If it moves, it's extra."
-stock = Array[ExtResource("2_485dn")]([ExtResource("3_sen3l"), ExtResource("4_uwe8x"), ExtResource("5_ix4nn"), ExtResource("6_mp3ls"), ExtResource("7_yh8kf"), ExtResource("8_c4ax3"), ExtResource("9_oqdr7"), ExtResource("10_0mjqo"), ExtResource("11_hqymt"), ExtResource("12_w76al"), ExtResource("13_jdvw1"), ExtResource("14_1jo6k"), ExtResource("15_22u2t"), ExtResource("16_bwc64"), ExtResource("17_ytiwq"), ExtResource("18_ao0q5"), ExtResource("19_lv3qd"), ExtResource("20_volua"), ExtResource("21_4rwhi"), ExtResource("22_sh2dx"), ExtResource("23_rid5f"), ExtResource("24_mp3ls"), ExtResource("25_yh8kf"), ExtResource("26_c4ax3"), ExtResource("27_oqdr7"), ExtResource("28_0mjqo"), ExtResource("29_yh8kf")])
+stock = Array[ExtResource("2_485dn")]([ExtResource("3_sen3l"), ExtResource("4_uwe8x"), ExtResource("5_ix4nn"), ExtResource("6_mp3ls"), ExtResource("7_yh8kf"), ExtResource("8_c4ax3"), ExtResource("9_oqdr7"), ExtResource("10_0mjqo"), ExtResource("11_hqymt"), ExtResource("12_w76al"), ExtResource("13_jdvw1"), ExtResource("14_1jo6k"), ExtResource("15_22u2t"), ExtResource("16_bwc64"), ExtResource("17_ytiwq"), ExtResource("18_ao0q5"), ExtResource("19_lv3qd"), ExtResource("20_volua"), ExtResource("21_4rwhi"), ExtResource("22_sh2dx"), ExtResource("23_rid5f"), ExtResource("24_mp3ls"), ExtResource("25_yh8kf"), ExtResource("26_c4ax3"), ExtResource("27_oqdr7"), ExtResource("28_0mjqo"), ExtResource("29_yh8kf"), ExtResource("30_oqdr7"), ExtResource("31_0mjqo")])

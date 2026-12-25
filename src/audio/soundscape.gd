@@ -44,6 +44,7 @@ const PLACES: Dictionary[StringName, Array] = {
 	&"blossomdeep": [&"meadow", &"night", &"grass"],
 	&"drumhollow": [&"wood", &"marsh", &"mud"],
 	&"thunderroot": [&"ridge", &"ridge", &"grass"],
+	&"home": [&"meadow", &"night", &"wood"],
 	&"burrows": [&"cave", &"cave", &"stone"],
 	&"hollow": [&"cave", &"cave", &"stone"],
 	&"heart": [&"deep", &"deep", &"stone"],
@@ -128,12 +129,15 @@ func look(passed: float = 0.0) -> void:
 		var world: Overworld = scene
 		place = world.zone.id if world.zone != null else &""
 		night = world.is_night()
+	elif scene is HomeInterior:
+		place = &"home"
+		night = GameState.ensure_character().clock.is_night()
 	mix.set_cave(dungeon)
 	var piece: StringName = &""
 	if scene.scene_file_path == GameState.TITLE_SCENE:
 		piece = TITLE
 	elif PLACES.has(place):
-		piece = piece_for(place, night, dungeon)
+		piece = piece_for(place, night, not scene is Overworld)
 	var boss: Boss = _boss_awake()
 	if boss != null:
 		var last: bool = dungeon and (scene as OpenDungeon).final_boss == boss.data.id

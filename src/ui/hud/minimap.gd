@@ -114,7 +114,7 @@ func _is_vein(node: Node2D) -> bool:
 
 
 func _is_wood(node: Node2D) -> bool:
-	return _can_pick(node) and node is Deadwood
+	return _can_pick(node) and (node is Deadwood or node is FallenTree)
 
 
 func _is_ripple(node: Node2D) -> bool:

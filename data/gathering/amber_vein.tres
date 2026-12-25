@@ -1,5 +1,6 @@
 [gd_resource type="Resource" script_class="GatherData" format=3]
 
+[ext_resource type="Resource" path="res://data/items/stone.tres" id="1_cw4k5"]
 [ext_resource type="Resource" path="res://data/items/opal.tres" id="1_rgvxw"]
 [ext_resource type="Resource" path="res://data/items/raw_amber.tres" id="2_cw4k5"]
 [ext_resource type="Script" path="res://src/items/gathering/gather_data.gd" id="3_hcqb4"]
@@ -18,5 +19,7 @@ work_time = 1.5
 tool = &"pickaxe"
 gem = ExtResource("1_rgvxw")
 gem_chance = 0.05
+extra = ExtResource("1_cw4k5")
+extra_max = 2
 region = Rect2(128, 1552, 16, 16)
 spent_region = Rect2(144, 1552, 16, 16)

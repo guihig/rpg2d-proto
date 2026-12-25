@@ -435,6 +435,8 @@ func _on_enemy_killed(enemy: Node, _position: Vector2) -> void:
 	if killed == null or killed.data == null or health.is_dead():
 		return
 	character.quests.record_kill(killed.data.id)
+	if killed is Boss:
+		character.home.trophies.beat(killed.data.id)
 	var heal_ratio: float = character.talents.value(&"heal_on_kill")
 	if heal_ratio > 0.0:
 		effects.mend(maxf(1.0, health.max_health * heal_ratio))

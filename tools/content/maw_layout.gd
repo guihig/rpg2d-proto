@@ -227,6 +227,8 @@ const RANGES: Array[Dictionary] = [
 	{"points": [Vector2(98, -122), Vector2(108, -120)], "width": 8.0},
 ]
 const PATHS: Array[Dictionary] = [
+	# From the plot for sale to the road.
+	{"points": [Vector2(40.5, 7), Vector2(41, 12)], "width": 1.4},
 	# The Root Road: the town -> Fiddlehead -> Petalfold.
 	{
 		"points":
@@ -409,9 +411,11 @@ const CREEKS: Array[Dictionary] = [
 const FIELDS: Array[Dictionary] = [
 	{"rect": Rect2i(54, 12, 9, 5), "gap": [Vector2i(58, 12), Vector2i(59, 12)]},
 ]
+## The plot of land for sale (HomePlot): its top left cell. Nothing else grows there.
+const PLOT: Vector2i = Vector2i(37, -2)
 const OUTCROPS: Array[Array] = [
 	[Vector2(4, 40), Vector2(4, 3)],
-	[Vector2(44, 4), Vector2(3.5, 3)],
+	[Vector2(55, 2), Vector2(3.5, 3)],
 	[Vector2(98, 54), Vector2(4, 3)],
 	[Vector2(126, 32), Vector2(4, 3.5)],
 	[Vector2(142, 2), Vector2(3.5, 3)],
@@ -554,7 +558,7 @@ const FISHING: Array[Array] = [
 ]
 const GATHER: Array[Array] = [
 	# Fernreach: fiddleheads, and iron where the old steps broke.
-	[Vector2i(40, 12), &"fiddlehead"],
+	[Vector2i(43, 16), &"fiddlehead"],
 	[Vector2i(26, -7), &"fiddlehead"],
 	[Vector2i(6, 32), &"fiddlehead"],
 	[Vector2i(24, 34), &"fiddlehead"],

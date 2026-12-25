@@ -54,6 +54,7 @@ func _ready() -> void:
 	resume = resume and character.land == land
 	character.land = land
 	_mark_camp(character.camp)
+	_mark_home(character.home)
 	super._ready()
 	if resume:
 		var saved: Vector2 = character.world_position
@@ -154,12 +155,35 @@ func is_open(at: Vector2) -> bool:
 ## After a death here: the discovered waystone nearest to `at`.
 func respawn_point(at: Vector2) -> StringName:
 	var stone: StringName = Waystone.nearest_marker(get_tree(), at, super.respawn_point(at))
-	var camp: HomeCamp = GameState.ensure_character().camp
 	var marker: Node2D = $Spawns.get_node_or_null(NodePath(stone))
-	if not camp.has_tent() or camp.land != land or marker == null:
+	if marker == null:
 		return stone
-	var nearer: bool = camp.at.distance_to(at) < marker.global_position.distance_to(at)
-	return CampSite.MARKER if nearer else stone
+	var best: StringName = stone
+	var near: float = marker.global_position.distance_to(at)
+	# Asked now, not by their markers: they may have been put up a moment ago.
+	var character: Character = GameState.ensure_character()
+	var beds: Dictionary[StringName, Vector2] = {}
+	if character.camp.has_tent() and character.camp.land == land:
+		beds[CampSite.MARKER] = character.camp.at
+	var plot: HomePlot = $World.get_node_or_null(^"HomePlot") as HomePlot
+	if plot != null and plot.has_house():
+		beds[HomePlot.MARKER] = plot.position + HomePlot.WAKE_AT
+	for bed: StringName in beds:
+		if beds[bed].distance_to(at) < near:
+			near = beds[bed].distance_to(at)
+			best = bed
+	return best
+
+
+## The front of the hero's house, if it stands in this land.
+func _mark_home(home: Homestead) -> void:
+	var plot: HomePlot = $World.get_node_or_null(^"HomePlot") as HomePlot
+	if plot == null or not home.has_house() or home.land != land:
+		return
+	var marker: Marker2D = Marker2D.new()
+	marker.name = HomePlot.MARKER
+	marker.position = plot.position + HomePlot.WAKE_AT
+	$Spawns.add_child(marker)
 
 
 # --- The hero's camp ------------------------------------------------------
@@ -190,20 +214,28 @@ func _open_camp(character: Character) -> void:
 	if not camp.is_up() or camp.land != land:
 		return
 	var ground: Rect2 = Rect2(camp.kit.ground.position + camp.at, camp.kit.ground.size)
-	if CampGround.new(self).room(ground) == "":
+	var free: bool = not HomePlot.covers(get_tree(), camp.at)
+	if free and CampGround.new(self).room(ground) == "":
 		show_camp()
 	else:
 		camp.pack_up(character)
 
 
-## Branches to pick up beside the stumps and logs of this land.
+## Branches to pick up beside the stumps and logs of this land, and trunks to chop.
 func _scatter_wood() -> void:
-	for at: Vector2 in Deadwood.spots(map.get_node(^"Props") as TileMapLayer, is_open):
-		if _town_at(at) != null:
-			continue
-		var wood: Deadwood = Deadwood.new()
-		wood.position = at
-		$World.add_child(wood)
+	var props: TileMapLayer = map.get_node(^"Props")
+	for at: Vector2 in Deadwood.spots(props, is_open):
+		_lay(Deadwood.new(), at)
+	for at: Vector2 in FallenTree.spots(props, is_open):
+		_lay(FallenTree.new(), at)
+
+
+func _lay(wood: GatherNode, at: Vector2) -> void:
+	if _town_at(at) != null or HomePlot.covers(get_tree(), at):
+		wood.free()
+		return
+	wood.position = at
+	$World.add_child(wood)
 
 
 func _on_night_changed(night: bool) -> void:

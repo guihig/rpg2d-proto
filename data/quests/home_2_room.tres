@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_1rie7"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_rq3fm"]
+[ext_resource type="Resource" path="res://data/items/timber.tres" id="3_6mlrf"]
+[ext_resource type="Resource" path="res://data/items/spices.tres" id="4_ovne4"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="5_ypv7k"]
+
+[sub_resource type="Resource" id="Resource_1u55g"]
+script = ExtResource("1_1rie7")
+kind = 2
+target = &"own_room"
+label = "Another room built"
+
+[resource]
+script = ExtResource("5_ypv7k")
+id = &"home_2_room"
+title = "Room to Swing a Ladle"
+giver = "Elder Maribel"
+objectives = Array[ExtResource("1_1rie7")]([SubResource("Resource_1u55g")])
+requires = Array[StringName]([&"home_1_plot"])
+offer_lines = PackedStringArray("One room is a cabin. Two rooms is a house. Three rooms is showing off.", "Go on, show off. The plans are on your desk.")
+reminder_lines = PackedStringArray("The desk in your cabin has the plans. A kitchen is a good start.")
+complete_lines = PackedStringArray("I looked in. I approve. The curtains, less so. You have no curtains.")
+reward_gold = 100
+reward_xp = 320
+reward_items = Array[ExtResource("2_rq3fm")]([ExtResource("3_6mlrf"), ExtResource("3_6mlrf"), ExtResource("3_6mlrf"), ExtResource("3_6mlrf"), ExtResource("3_6mlrf"), ExtResource("3_6mlrf"), ExtResource("3_6mlrf"), ExtResource("3_6mlrf"), ExtResource("3_6mlrf"), ExtResource("3_6mlrf"), ExtResource("4_ovne4"), ExtResource("4_ovne4"), ExtResource("4_ovne4")])
