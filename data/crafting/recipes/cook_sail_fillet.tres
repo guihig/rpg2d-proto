@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_vmqpq"]
+[ext_resource type="Resource" path="res://data/items/sailback.tres" id="2_hwm17"]
+[ext_resource type="Resource" path="res://data/items/brinebell.tres" id="3_40h0y"]
+[ext_resource type="Resource" path="res://data/items/salt.tres" id="4_346pd"]
+[ext_resource type="Resource" path="res://data/items/sail_fillet.tres" id="5_8ekri"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_b0gw2"]
+
+[sub_resource type="Resource" id="Resource_2h41c"]
+script = ExtResource("1_vmqpq")
+item = ExtResource("2_hwm17")
+
+[sub_resource type="Resource" id="Resource_hevii"]
+script = ExtResource("1_vmqpq")
+item = ExtResource("3_40h0y")
+
+[sub_resource type="Resource" id="Resource_8begj"]
+script = ExtResource("1_vmqpq")
+item = ExtResource("4_346pd")
+
+[resource]
+script = ExtResource("6_b0gw2")
+id = &"cook_sail_fillet"
+output = ExtResource("5_8ekri")
+ingredients = Array[ExtResource("1_vmqpq")]([SubResource("Resource_2h41c"), SubResource("Resource_hevii"), SubResource("Resource_8begj")])
+skill = &"cooking"
+skill_level = 12
+xp = 84

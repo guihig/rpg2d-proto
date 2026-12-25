@@ -151,3 +151,16 @@ func _crafting() -> void:
 		stitches.append(_dust(420, 180, 0.1, 1.0, {"at": 0.11 + i * 0.2}))
 	_add("craft_leather", -9.0, stitches, ui)
 	_add("craft_brew", -9.0, bubbles, ui)
+	# Fat in a hot pan, a stir and a lid.
+	var pan: Array[Dictionary] = [_air(5200, 3400, 0.85, 0.7, {"a": 0.05, "trem": [31.0, 0.7]})]
+	for i: int in 5:
+		pan.append(_air(6400, 2600, 0.03, 0.9, {"at": 0.07 + i * 0.13}))
+	pan.append(_tone("tri", 620, 600, 0.16, 0.5, {"at": 0.62, "fm": [1.7, 0.8]}))
+	pan.append(_tone("tri", 480, 470, 0.22, 0.6, {"at": 0.74, "fm": [1.7, 0.8]}))
+	_add("craft_cook", -10.0, pan, ui)
+	# Three bites and a contented hum.
+	var bites: Array[Dictionary] = []
+	for i: int in 3:
+		bites.append(_dust(2400 - 300 * i, 600, 0.09, 1.0, {"at": i * 0.17, "trem": [70.0, 0.6]}))
+	bites.append(_tone("tri", 262, 330, 0.24, 0.45, {"at": 0.52, "a": 0.05}))
+	_add("eat", -9.0, bites, ui)

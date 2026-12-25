@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_qt86l"]
+[ext_resource type="Resource" path="res://data/items/skerry_lobster.tres" id="2_030cl"]
+[ext_resource type="Resource" path="res://data/items/storm_cod.tres" id="3_yppwo"]
+[ext_resource type="Resource" path="res://data/items/kelp_ribbon.tres" id="4_l0yp4"]
+[ext_resource type="Resource" path="res://data/items/storm_broth.tres" id="5_8gr5o"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_344fd"]
+
+[sub_resource type="Resource" id="Resource_m3s44"]
+script = ExtResource("1_qt86l")
+item = ExtResource("2_030cl")
+
+[sub_resource type="Resource" id="Resource_tx8wb"]
+script = ExtResource("1_qt86l")
+item = ExtResource("3_yppwo")
+
+[sub_resource type="Resource" id="Resource_aano0"]
+script = ExtResource("1_qt86l")
+item = ExtResource("4_l0yp4")
+
+[resource]
+script = ExtResource("6_344fd")
+id = &"cook_storm_broth"
+output = ExtResource("5_8gr5o")
+ingredients = Array[ExtResource("1_qt86l")]([SubResource("Resource_m3s44"), SubResource("Resource_tx8wb"), SubResource("Resource_aano0")])
+skill = &"cooking"
+skill_level = 9
+xp = 66

@@ -32,6 +32,7 @@ const EnemyRoles = preload("res://tools/content/enemy_roles.gd")
 const MiningContent = preload("res://tools/content/mining_content.gd")
 const LeatherContent = preload("res://tools/content/leather_content.gd")
 const FishingContent = preload("res://tools/content/fishing_content.gd")
+const CookingContent = preload("res://tools/content/cooking_content.gd")
 const WorldContent = preload("res://tools/content/world_content.gd")
 const SHEET: String = "res://assets/tilesets/world_atlas.png"
 
@@ -81,6 +82,8 @@ func _init() -> void:
 	leather.build_items(_items)
 	var fishing: FishingContent = FishingContent.new(self)
 	fishing.build_items(_items)
+	var cooking: CookingContent = CookingContent.new(self)
+	cooking.build_items(_items)
 	_armor.build_items(_armor_affixes, _items)
 	SetContent.new(self).build_sets(_items)
 	_build_classes()
@@ -111,6 +114,7 @@ func _init() -> void:
 	EnemyRoles.new(self).apply()
 	leather.build_bodies(_items)
 	fishing.build_waters(_items)
+	cooking.build_drops(_items)
 	_crafting.build_recipes(_items)
 	alchemy.build_rest(_items)
 	amber.build_crafting(_items)
@@ -125,6 +129,8 @@ func _init() -> void:
 	mining.build_quests(_items, LeatherContent.QUESTS)
 	mining.build_quests(_items, FishingContent.QUESTS)
 	MidwaterContent.new(self).build(_items)
+	cooking.build_rest(_items)
+	mining.build_quests(_items, CookingContent.QUESTS)
 	for dungeon: Object in dungeons:
 		dungeon.call(&"build_quests")
 	print("Content built.")

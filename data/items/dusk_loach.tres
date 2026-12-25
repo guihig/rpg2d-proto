@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="1_sn0gv"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_qtowh"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kve5o"]
+atlas = ExtResource("1_sn0gv")
+region = Rect2(16, 2336, 16, 16)
+
+[resource]
+script = ExtResource("2_qtowh")
+id = &"dusk_loach"
+display_name = "Dusk Loach"
+icon = SubResource("AtlasTexture_kve5o")
+rarity = 1
+stack_size = 99
+value = 8
+description = "It comes out when the ducks go in."

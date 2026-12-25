@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_b2t2c"]
+[ext_resource type="Resource" path="res://data/items/ink_squid.tres" id="2_g2uog"]
+[ext_resource type="Resource" path="res://data/items/onion.tres" id="3_70pvx"]
+[ext_resource type="Resource" path="res://data/items/spices.tres" id="4_ktc7f"]
+[ext_resource type="Resource" path="res://data/items/squid_in_ink.tres" id="5_p1m47"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_370d4"]
+
+[sub_resource type="Resource" id="Resource_w0fq5"]
+script = ExtResource("1_b2t2c")
+item = ExtResource("2_g2uog")
+
+[sub_resource type="Resource" id="Resource_qkvyo"]
+script = ExtResource("1_b2t2c")
+item = ExtResource("3_70pvx")
+
+[sub_resource type="Resource" id="Resource_4swrv"]
+script = ExtResource("1_b2t2c")
+item = ExtResource("4_ktc7f")
+
+[resource]
+script = ExtResource("6_370d4")
+id = &"cook_squid_in_ink"
+output = ExtResource("5_p1m47")
+ingredients = Array[ExtResource("1_b2t2c")]([SubResource("Resource_w0fq5"), SubResource("Resource_qkvyo"), SubResource("Resource_4swrv")])
+skill = &"cooking"
+skill_level = 7
+xp = 54

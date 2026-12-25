@@ -193,7 +193,8 @@ Plan: https://claude.ai/artifact/9ix7coUXuYZKDUQtVZ4WjW (in the user's Claude Do
   six-piece leather sets, armor patches, a quiver, three quests
 - [x] Fishing: ripples in the water of every land and the Cistern, ten fish (one at night, one in lava),
   a float to watch, big ones that fight back, five rods, an angler in Haven, five quests
-- [ ] Cooking
+- [x] More fish and Cooking: 15 more kinds of fish, 30 dishes with one bonus for ten minutes, a pot at every
+  campfire, food from eleven beasts and plants and from nine traders, four quests
 - [ ] Camps (tent, campfire, rest place)
 - [ ] Later: a plot of land with a house and farming spots
 

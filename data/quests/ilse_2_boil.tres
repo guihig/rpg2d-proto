@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_l5t3u"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_0r284"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="3_msabc"]
+
+[sub_resource type="Resource" id="Resource_ux1pg"]
+script = ExtResource("1_l5t3u")
+kind = 3
+target = &"crab_boil"
+count = 2
+label = "Crab boils cooked"
+
+[resource]
+script = ExtResource("3_msabc")
+id = &"ilse_2_boil"
+title = "Crab Night"
+giver = "Harbormaster Ilse"
+objectives = Array[ExtResource("1_l5t3u")]([SubResource("Resource_ux1pg")])
+requires = Array[StringName]([&"ilse_1_snapper"])
+offer_lines = PackedStringArray("Once a month the harbor eats crab and nobody works. That\'s tonight.", "The cook ran off with a deckhand. Two pots, if your Cooking is 9?")
+reminder_lines = PackedStringArray("Two crab boils. The claws walk the beach on both sides of town.")
+complete_lines = PackedStringArray("Listen to that. Nobody\'s talking. That\'s how you know.")
+reward_gold = 180
+reward_xp = 800
+reward_gear_rarity = 1
+reward_gear_tier = 2

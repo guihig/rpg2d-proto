@@ -2,6 +2,7 @@
 
 [ext_resource type="Resource" path="res://data/loot_tables/bog_lurker.tres" id="1_uvdvy"]
 [ext_resource type="Resource" path="res://data/gathering/body_bog_lurker.tres" id="1_yh2vb"]
+[ext_resource type="Resource" path="res://data/items/lurker_tail.tres" id="2_i8phs"]
 [ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_yh2vb"]
 [ext_resource type="Script" path="res://src/entities/enemies/enemy_data.gd" id="3_i8phs"]
 [ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="4_bwvx4"]
@@ -28,6 +29,8 @@ gold_min = 3
 gold_max = 8
 gold_chance = 0.4
 carcass = ExtResource("1_yh2vb")
+food = ExtResource("2_i8phs")
+food_chance = 0.45
 aggro_range = 70.0
 attack_range = 60.0
 attack_cooldown = 1.6

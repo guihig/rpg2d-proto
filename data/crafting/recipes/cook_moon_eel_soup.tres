@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_3lbjd"]
+[ext_resource type="Resource" path="res://data/items/moon_eel.tres" id="2_g8os4"]
+[ext_resource type="Resource" path="res://data/items/moonpetal.tres" id="3_t0g1p"]
+[ext_resource type="Resource" path="res://data/items/onion.tres" id="4_nowv0"]
+[ext_resource type="Resource" path="res://data/items/moon_eel_soup.tres" id="5_6nqvm"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_d3jw2"]
+
+[sub_resource type="Resource" id="Resource_t7uka"]
+script = ExtResource("1_3lbjd")
+item = ExtResource("2_g8os4")
+
+[sub_resource type="Resource" id="Resource_idle5"]
+script = ExtResource("1_3lbjd")
+item = ExtResource("3_t0g1p")
+
+[sub_resource type="Resource" id="Resource_uq6q5"]
+script = ExtResource("1_3lbjd")
+item = ExtResource("4_nowv0")
+
+[resource]
+script = ExtResource("6_d3jw2")
+id = &"cook_moon_eel_soup"
+output = ExtResource("5_6nqvm")
+ingredients = Array[ExtResource("1_3lbjd")]([SubResource("Resource_t7uka"), SubResource("Resource_idle5"), SubResource("Resource_uq6q5")])
+skill = &"cooking"
+skill_level = 4
+xp = 36

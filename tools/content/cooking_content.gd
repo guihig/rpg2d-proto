@@ -1,0 +1,497 @@
+extends RefCounted
+## Cooking for tools/build_content.gd: what beasts leave for the pot, what the shops
+## sell for it, the dishes (MealData), the campfire's recipe book and the quests. Fish:
+## fishing_content.gd; herbs: the lands' content.
+##
+## Balance: flat bonuses, since shares of a new hero's 3 attack or a mage's 1 defense are
+## nothing. About a tenth of a hit from a hero of the dish's level (HERO_HIT in
+## enemy_roles.gd) or of their life; two smaller ones together are worth one. A dish sells
+## for a fifth more than what is in it, so cooking bought things for money loses it.
+
+const ROW: int = 147
+## [id, name, rarity, value, text], in the order of the icons.
+const FOOD: Array[Array] = [
+	[&"boar_meat", "Boar Meat", 0, 3, "Dark, and full of flavor. Mind the bristles."],
+	[&"burrhorn_shank", "Burrhorn Shank", 0, 3, "Takes an hour to cook. Worth it."],
+	[&"barkling_sap", "Barkling Sap", 0, 3, "Sweet as syrup. It smells of rain."],
+	[&"kelp_ribbon", "Kelp Ribbon", 0, 3, "Salty before anyone salts it."],
+	[&"lurker_tail", "Lurker Tail", 1, 9, "The part that isn't teeth."],
+	[&"ashscale_steak", "Ashscale Steak", 1, 12, "It was half cooked already."],
+	[&"crab_claw", "Crab Claw", 1, 14, "Bring a hammer."],
+	[&"skitter_leg", "Skitter Leg", 1, 18, "Six per customer."],
+	[&"salt", "Salt", 0, 1, "The first thing in every pot."],
+	[&"flour", "Flour", 0, 1, "Milled in the valley."],
+	[&"egg", "Egg", 0, 2, "Handle with care."],
+	[&"onion", "Onion", 0, 2, "Nobody is crying. It's the onion."],
+	[&"spices", "Spices", 0, 5, "Red, yellow and a black one nobody names."],
+]
+const BOUGHT: Array[StringName] = [&"salt", &"flour", &"egg", &"onion", &"spices"]
+## Who sells them.
+const SHOPS: Array[StringName] = [
+	&"haven_merchant",
+	&"skerry_merchant",
+	&"midwater_chandlery",
+	&"amber_merchant",
+	&"burrows_trader",
+	&"hollow_trader",
+	&"cistern_trader",
+	&"tombs_trader",
+	&"belfry_trader",
+	&"gullet_trader",
+	&"heart_quartermaster",
+]
+## Enemy -> [what it leaves, how often].
+const DROPS: Dictionary[StringName, Array] = {
+	&"thornback_boar": [&"boar_meat", 0.6],
+	&"burrhorn": [&"burrhorn_shank", 0.6],
+	&"barkling": [&"barkling_sap", 0.4],
+	&"frondling": [&"barkling_sap", 0.3],
+	&"wrackling": [&"kelp_ribbon", 0.45],
+	&"kelpwife": [&"kelp_ribbon", 0.5],
+	&"gull": [&"egg", 0.4],
+	&"bog_lurker": [&"lurker_tail", 0.45],
+	&"ashscale": [&"ashscale_steak", 0.5],
+	&"tide_crab": [&"crab_claw", 0.45],
+	&"bell_louse": [&"crab_claw", 0.25],
+	&"dune_skitter": [&"skitter_leg", 0.45],
+}
+const HP: StringName = &"max_hp"
+const MP: StringName = &"max_mp"
+const ATK: StringName = &"attack"
+const MAG: StringName = &"magic"
+const DEF: StringName = &"defense"
+const RUN: StringName = &"move_speed"
+const CRIT: StringName = &"crit_chance"
+## [id, name, rarity, cooking level, {bonus: how much; a share for speed},
+## {ingredient: count}, text], in the order of the icons.
+const DISHES: Array[Array] = [
+	[
+		&"grilled_dace",
+		"Grilled Dace",
+		0,
+		1,
+		{HP: 4},
+		{&"meadow_dace": 1, &"salt": 1},
+		"On a stick, over a fire. Nothing to it."
+	],
+	[
+		&"boar_roast",
+		"Boar Roast",
+		0,
+		1,
+		{ATK: 1},
+		{&"boar_meat": 2, &"salt": 1},
+		"The outside is black. The inside is perfect."
+	],
+	[
+		&"sprat_fritters",
+		"Sprat Fritters",
+		0,
+		2,
+		{DEF: 3},
+		{&"silver_sprat": 2, &"flour": 1},
+		"Heads and all."
+	],
+	[
+		&"herring_pie",
+		"Herring Pie",
+		0,
+		2,
+		{MAG: 1},
+		{&"strand_herring": 2, &"flour": 1, &"egg": 1},
+		"They look up at you through the crust."
+	],
+	[
+		&"hunters_stew",
+		"Hunter's Stew",
+		1,
+		3,
+		{HP: 4, ATK: 1},
+		{&"boar_meat": 1, &"glowcap": 1, &"onion": 1},
+		"It glows a little. That's how you know it's done."
+	],
+	[
+		&"bark_tea",
+		"Bark Tea and Biscuits",
+		0,
+		3,
+		{MP: 4},
+		{&"barkling_sap": 1, &"flour": 1},
+		"For long evenings and longer spells."
+	],
+	[
+		&"burrhorn_hotpot",
+		"Burrhorn Hotpot",
+		1,
+		4,
+		{HP: 5, DEF: 2},
+		{&"burrhorn_shank": 2, &"kelp_ribbon": 1, &"onion": 1},
+		"Every house on the Skerrows has the only right recipe."
+	],
+	[
+		&"smoked_trout",
+		"Smoked Trout",
+		0,
+		4,
+		{ATK: 1.5},
+		{&"peat_trout": 2, &"salt": 1},
+		"Hung in peat smoke until it gives in."
+	],
+	[
+		&"moon_eel_soup",
+		"Moon Eel Soup",
+		2,
+		4,
+		{CRIT: 0.04},
+		{&"moon_eel": 1, &"moonpetal": 1, &"onion": 1},
+		"You see better in the dark afterwards. Or think you do."
+	],
+	[
+		&"midnight_chowder",
+		"Midnight Chowder",
+		1,
+		5,
+		{MAG: 1, MP: 4},
+		{&"dusk_loach": 1, &"lantern_guppy": 1, &"flour": 1},
+		"Caught at night, eaten before anyone wakes."
+	],
+	[
+		&"flounder_onions",
+		"Flounder and Onions",
+		1,
+		5,
+		{MAG: 1.5, HP: 3},
+		{&"sand_flounder": 1, &"onion": 2, &"salt": 1},
+		"Flat fish, flat pan."
+	],
+	[
+		&"pike_dumplings",
+		"Pike Dumplings",
+		2,
+		6,
+		{HP: 6, ATK: 1.5},
+		{&"old_pike": 1, &"flour": 1, &"egg": 1},
+		"Count the bones. Then count them again."
+	],
+	[
+		&"mudwhisker_fry",
+		"Mudwhisker Fry",
+		1,
+		6,
+		{DEF: 5},
+		{&"mudwhisker": 1, &"flour": 1, &"spices": 1},
+		"Tastes of everything the marsh ever ate."
+	],
+	[
+		&"lurker_gumbo",
+		"Lurker Gumbo",
+		1,
+		6,
+		{HP: 8},
+		{&"lurker_tail": 1, &"marsh_crayfish": 1, &"onion": 1},
+		"It tried to eat you first."
+	],
+	[
+		&"squid_in_ink",
+		"Squid in Its Ink",
+		2,
+		7,
+		{MAG: 1.5, CRIT: 0.03},
+		{&"ink_squid": 1, &"onion": 1, &"spices": 1},
+		"Black teeth for a day."
+	],
+	[
+		&"cinderfin_skewer",
+		"Cinderfin Skewer",
+		2,
+		8,
+		{ATK: 2.5},
+		{&"cinderfin": 1, &"emberroot": 1},
+		"It cooks itself. You only hold it."
+	],
+	[
+		&"ash_steak",
+		"Steak under Ash",
+		1,
+		8,
+		{ATK: 1.5, DEF: 4},
+		{&"ashscale_steak": 2, &"salt": 1},
+		"Buried at dusk, dug up at dawn."
+	],
+	[
+		&"gar_steaks",
+		"Reed Gar Steaks",
+		2,
+		9,
+		{HP: 8, ATK: 1.5},
+		{&"reed_gar": 1, &"bogbloom": 1, &"salt": 1},
+		"Cut it with a saw."
+	],
+	[
+		&"crab_boil",
+		"Crab Boil",
+		1,
+		9,
+		{DEF: 6, HP: 4},
+		{&"crab_claw": 2, &"salt": 1, &"spices": 1},
+		"Best with friends and no tablecloth."
+	],
+	[
+		&"storm_broth",
+		"Storm Broth",
+		1,
+		9,
+		{HP: 7, MAG: 1.5},
+		{&"skerry_lobster": 1, &"storm_cod": 1, &"kelp_ribbon": 1},
+		"The beaconkeepers live on it, and they live long."
+	],
+	[
+		&"palm_snapper",
+		"Snapper in Palm Leaf",
+		1,
+		10,
+		{MAG: 2.5, MP: 5},
+		{&"salt_snapper": 1, &"palmheart": 1},
+		"Open it at the table. Half the meal is the steam."
+	],
+	[
+		&"ray_curry",
+		"Ember Ray Curry",
+		3,
+		10,
+		{MAG: 2.5, CRIT: 0.04},
+		{&"ember_ray": 1, &"onion": 1, &"spices": 2},
+		"Hot in both ways."
+	],
+	[
+		&"skate_wings",
+		"Thunder Skate Wings",
+		2,
+		11,
+		{RUN: 0.05, ATK: 2.5},
+		{&"thunder_skate": 1, &"flour": 1, &"salt": 1},
+		"Your hair stands up. So do you."
+	],
+	[
+		&"skitter_crunch",
+		"Skitter Crunch",
+		1,
+		11,
+		{RUN: 0.06, DEF: 4},
+		{&"skitter_leg": 2, &"spices": 1},
+		"Louder than you'd like."
+	],
+	[
+		&"shrimp_bowl",
+		"Amber Shrimp Bowl",
+		1,
+		11,
+		{ATK: 2.5, HP: 6},
+		{&"amber_shrimp": 3, &"egg": 1, &"spices": 1},
+		"The harbor's breakfast, lunch and supper."
+	],
+	[
+		&"perch_sunspine",
+		"Perch and Sunspine",
+		1,
+		12,
+		{CRIT: 0.07},
+		{&"sweetwater_perch": 1, &"sunspine": 1},
+		"Take the spines out. Most of them."
+	],
+	[
+		&"sail_fillet",
+		"Sailback Fillet",
+		2,
+		12,
+		{ATK: 4},
+		{&"sailback": 1, &"brinebell": 1, &"salt": 1},
+		"One fish, one fillet, one very full hero."
+	],
+	[
+		&"carp_in_clay",
+		"Carp in Clay",
+		2,
+		13,
+		{DEF: 8, HP: 8},
+		{&"blind_carp": 1, &"rustroot": 1, &"salt": 1},
+		"Break the shell. Mind the smell of old water."
+	],
+	[
+		&"mesa_feast",
+		"Mesa Feast",
+		2,
+		14,
+		{HP: 7, ATK: 3, MAG: 3},
+		{&"salt_snapper": 1, &"crab_claw": 1, &"rustroot": 1, &"flour": 1},
+		"The whole coast on one plate."
+	],
+	[
+		&"crown_platter",
+		"Crowned Platter",
+		3,
+		15,
+		{HP: 10, ATK: 4, MAG: 4, CRIT: 0.03},
+		{&"crown_carp": 1, &"sunscale": 1, &"spices": 2},
+		"Songs have been written about less."
+	],
+]
+const COLLECT: int = QuestObjective.Kind.COLLECT
+const CRAFT: int = QuestObjective.Kind.CRAFT
+## Same form as MiningContent.QUESTS.
+const QUESTS: Dictionary[StringName, Array] = {
+	&"cook_1_grill":
+	[
+		"Fire and Salt",
+		"Old Tarn",
+		[&"angler_1_dace"],
+		[[CRAFT, &"grilled_dace", 2, "Grilled dace cooked"]],
+		[
+			"You can catch them. Can you cook them? There's a pot by the fire, right there.",
+			"One dace, one pinch of salt. Brannoc sells the salt.",
+			"Eat before you walk out of the gate, not when something is biting you."
+		],
+		["Two grilled dace, at the pot by the fire. Salt is at Brannoc's."],
+		["Smells like my boat. Good. Here: more than fish goes in a pot."],
+		15,
+		35,
+		-1,
+		1,
+		{&"spices": 2, &"onion": 2}
+	],
+	&"angler_3_pike":
+	[
+		"The Old One",
+		"Old Tarn",
+		[&"angler_2_eel"],
+		[[COLLECT, &"old_pike", 1, "Old pike"]],
+		[
+			"There's a pike in these ponds older than the wall. It has three of my hooks.",
+			"It's no fool: it won't bite for a beginner. Fishing 5, and patience."
+		],
+		["The old pike. Any pond in the Hearthlands, when your Fishing is 5. It fights."],
+		["That's him. That's him! Look, my hook. Put him in dumplings before I change my mind."],
+		80,
+		160,
+		ItemData.Rarity.RARE,
+		1,
+		{&"flour": 1, &"egg": 1}
+	],
+	&"ylva_cook_hotpot":
+	[
+		"The Only Right Recipe",
+		"Shepherd Ylva",
+		[],
+		[[CRAFT, &"burrhorn_hotpot", 1, "Burrhorn hotpot cooked"]],
+		[
+			"Osk puts turnip in his hotpot. Turnip!",
+			"Two shanks, a ribbon of kelp, an onion. That's all there is, and all there ever was.",
+			"Cook one at any fire. You'll want Cooking 4, so start with something small."
+		],
+		["A burrhorn hotpot. Two shanks, kelp, one onion. No turnip."],
+		["That is it exactly. Go and breathe on Osk."],
+		45,
+		90,
+		ItemData.Rarity.UNCOMMON,
+		1,
+		{&"spices": 3}
+	],
+	&"ilse_2_boil":
+	[
+		"Crab Night",
+		"Harbormaster Ilse",
+		[&"ilse_1_snapper"],
+		[[CRAFT, &"crab_boil", 2, "Crab boils cooked"]],
+		[
+			"Once a month the harbor eats crab and nobody works. That's tonight.",
+			"The cook ran off with a deckhand. Two pots, if your Cooking is 9?"
+		],
+		["Two crab boils. The claws walk the beach on both sides of town."],
+		["Listen to that. Nobody's talking. That's how you know."],
+		180,
+		800,
+		ItemData.Rarity.UNCOMMON,
+		2,
+		{}
+	],
+}
+
+var _builder: Object
+
+
+func _init(builder: Object) -> void:
+	_builder = builder
+
+
+## Adds the ingredients and the dishes to `items`. Needs the fish and the herbs.
+func build_items(items: Dictionary[StringName, ItemData]) -> void:
+	for i: int in FOOD.size():
+		var food: ItemData = _fill(ItemData.new(), FOOD[i], i)
+		food.value = FOOD[i][3]
+		food.stack_size = 99
+		food.description = FOOD[i][4]
+		items[food.id] = _save(food, "res://data/items/%s.tres" % food.id)
+	for i: int in DISHES.size():
+		var def: Array = DISHES[i]
+		var dish: MealData = _fill(MealData.new(), def, FOOD.size() + 1 + i)
+		dish.stack_size = 10
+		dish.description = def[6]
+		for stat: StringName in def[4]:
+			var more: float = def[4][stat]
+			var share: bool = stat == RUN
+			dish.modifiers.append(
+				StatModifier.create(stat, 0.0 if share else more, more if share else 0.0)
+			)
+		var worth: int = 0
+		for part: StringName in def[5]:
+			worth += items[part].value * def[5][part]
+		dish.value = ceili(worth * 1.2)
+		items[dish.id] = _save(dish, "res://data/items/%s.tres" % dish.id)
+
+
+## What the beasts leave. Runs after everything that writes enemies.
+func build_drops(items: Dictionary[StringName, ItemData]) -> void:
+	for id: StringName in DROPS:
+		var path: String = "res://data/enemies/%s.tres" % id
+		var enemy: EnemyData = load(path)
+		enemy.food = items[DROPS[id][0]]
+		enemy.food_chance = DROPS[id][1]
+		_save(enemy, path)
+
+
+## The campfire's recipes, and the kitchen shelf of every shop (after they are built).
+func build_rest(items: Dictionary[StringName, ItemData]) -> void:
+	var book: RecipeBook = RecipeBook.new()
+	book.id = &"campfire"
+	book.display_name = "Campfire"
+	book.skill = &"cooking"
+	book.greeting = "The pot is hot. Meals are for before the fight."
+	for def: Array in DISHES:
+		var recipe: RecipeData = RecipeData.new()
+		recipe.id = StringName("cook_%s" % def[0])
+		recipe.output = items[def[0]]
+		recipe.skill = &"cooking"
+		recipe.skill_level = def[3]
+		recipe.xp = 12 + 6 * int(def[3])
+		for part: StringName in def[5]:
+			recipe.ingredients.append(RecipeIngredient.create(items[part], def[5][part]))
+		book.recipes.append(_save(recipe, "res://data/crafting/recipes/%s.tres" % recipe.id))
+	_save(book, "res://data/crafting/campfire.tres")
+	for id: StringName in SHOPS:
+		var path: String = "res://data/shops/%s.tres" % id
+		var shop: ShopData = load(path)
+		for food: StringName in BOUGHT:
+			shop.stock.append(items[food])
+		_save(shop, path)
+
+
+func _fill(item: ItemData, def: Array, cell: int) -> ItemData:
+	item.id = def[0]
+	item.display_name = def[1]
+	item.rarity = def[2]
+	item.icon = _builder.call(&"_icon", cell % 16, ROW + floori(cell / 16.0))
+	return item
+
+
+func _save(resource: Resource, path: String) -> Resource:
+	return _builder.call(&"_save", resource, path)

@@ -205,7 +205,9 @@ Slots kept the roles of the old placeholder atlas, so maps and scenes didn't mov
 | rows 125–127 | icons of the leather armor (`GearLooksHide`, `heroes/gear_hide.txt`); the rest is free |
 | rows 132–137 | the Skerrows' ground: turf, heath and shingle |
 | rows 138–142 | the Skerrows' herbs and potions, armor icons (139–140) and weapons (`art/skerry.txt`) |
-| rows 144–145 | fishing (`assets/_source/art/fishing.txt`): fish, rods, floats and the rings on water and lava; 146–151 are free |
+| rows 144–145 | fishing (`assets/_source/art/fishing.txt`): fish, rods, floats and the rings on water and lava |
+| row 146 | the fish that bite beside a water's main one (also in `art/fishing.txt`) |
+| rows 147–150 | cooking (`assets/_source/art/cooking.txt`): food and dishes (147–149), the pot (150) |
 | rows 152–160 | the stone, floors, water and sand of the Belfry and the Gullet (ramps `belfry0–9`, `gullet0–9`) |
 | rows 161–166 | their props, nests and floor hazards (`art/belfry.txt`, `art/gullet.txt`) |
 | rows 167–168 | the weapons of the Belfry and of the Gullet |

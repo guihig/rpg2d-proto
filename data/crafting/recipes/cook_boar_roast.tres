@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_lahrq"]
+[ext_resource type="Resource" path="res://data/items/boar_meat.tres" id="2_5v8wt"]
+[ext_resource type="Resource" path="res://data/items/salt.tres" id="3_78ieu"]
+[ext_resource type="Resource" path="res://data/items/boar_roast.tres" id="4_us6p5"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="5_x5kfa"]
+
+[sub_resource type="Resource" id="Resource_7hfqh"]
+script = ExtResource("1_lahrq")
+item = ExtResource("2_5v8wt")
+count = 2
+
+[sub_resource type="Resource" id="Resource_cfsmy"]
+script = ExtResource("1_lahrq")
+item = ExtResource("3_78ieu")
+
+[resource]
+script = ExtResource("5_x5kfa")
+id = &"cook_boar_roast"
+output = ExtResource("4_us6p5")
+ingredients = Array[ExtResource("1_lahrq")]([SubResource("Resource_7hfqh"), SubResource("Resource_cfsmy")])
+skill = &"cooking"
+xp = 18

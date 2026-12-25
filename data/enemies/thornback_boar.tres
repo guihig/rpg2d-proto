@@ -3,6 +3,7 @@
 [ext_resource type="Resource" path="res://data/gathering/body_thornback_boar.tres" id="1_ltoao"]
 [ext_resource type="Resource" path="res://data/loot_tables/thornback_boar.tres" id="1_sep5u"]
 [ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_ltoao"]
+[ext_resource type="Resource" path="res://data/items/boar_meat.tres" id="2_q7a4v"]
 [ext_resource type="Script" path="res://src/entities/enemies/enemy_data.gd" id="3_q7a4v"]
 [ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="4_wk6cs"]
 [ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="5_siq3n"]
@@ -27,6 +28,8 @@ gold_min = 1
 gold_max = 4
 gold_chance = 0.3
 carcass = ExtResource("1_ltoao")
+food = ExtResource("2_q7a4v")
+food_chance = 0.6
 aggro_range = 100.0
 leash_range = 220.0
 attack_range = 60.0

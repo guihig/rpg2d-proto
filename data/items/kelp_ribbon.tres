@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="1_hhc0b"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_16rbo"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_aqcxj"]
+atlas = ExtResource("1_hhc0b")
+region = Rect2(48, 2352, 16, 16)
+
+[resource]
+script = ExtResource("2_16rbo")
+id = &"kelp_ribbon"
+display_name = "Kelp Ribbon"
+icon = SubResource("AtlasTexture_aqcxj")
+stack_size = 99
+value = 3
+description = "Salty before anyone salts it."

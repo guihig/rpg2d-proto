@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="1_h1sih"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_6ld2i"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wxhoj"]
+atlas = ExtResource("1_h1sih")
+region = Rect2(208, 2336, 16, 16)
+
+[resource]
+script = ExtResource("2_6ld2i")
+id = &"sunscale"
+display_name = "Sunscale"
+icon = SubResource("AtlasTexture_wxhoj")
+rarity = 2
+stack_size = 99
+value = 55
+description = "The palm pools' only coin."

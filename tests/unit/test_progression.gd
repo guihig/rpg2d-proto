@@ -63,7 +63,7 @@ func test_skill_xp_levels_and_gives_bonus() -> void:
 		if mod.source == Character.SOURCE_SKILLS and mod.stat == &"attack":
 			bonus += mod.flat
 	assert_almost_eq(bonus, 0.3, 0.001)
-	assert_eq(character.add_skill_xp(&"cooking", 100), 0, "unknown skills are ignored")
+	assert_eq(character.add_skill_xp(&"juggling", 100), 0, "unknown skills are ignored")
 
 
 func test_equip_swaps_and_class_restrictions() -> void:

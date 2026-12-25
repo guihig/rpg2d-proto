@@ -3,6 +3,7 @@
 [ext_resource type="Resource" path="res://data/gathering/body_ashscale.tres" id="1_87n4o"]
 [ext_resource type="Resource" path="res://data/loot_tables/ashscale.tres" id="1_nfsax"]
 [ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_87n4o"]
+[ext_resource type="Resource" path="res://data/items/ashscale_steak.tres" id="2_sgf61"]
 [ext_resource type="Script" path="res://src/entities/enemies/enemy_data.gd" id="3_sgf61"]
 [ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="4_srdps"]
 [ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="5_ok7yt"]
@@ -28,6 +29,8 @@ gold_min = 4
 gold_max = 9
 gold_chance = 0.4
 carcass = ExtResource("1_87n4o")
+food = ExtResource("2_sgf61")
+food_chance = 0.5
 aggro_range = 95.0
 leash_range = 220.0
 attack_range = 68.0

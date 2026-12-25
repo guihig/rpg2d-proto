@@ -26,10 +26,15 @@
 [ext_resource type="Resource" path="res://data/items/oilskin_coat.tres" id="24_fvikl"]
 [ext_resource type="Resource" path="res://data/items/saltwool_hood.tres" id="25_ited1"]
 [ext_resource type="Resource" path="res://data/items/saltwool_robe.tres" id="26_klphf"]
+[ext_resource type="Resource" path="res://data/items/salt.tres" id="27_tgf2x"]
+[ext_resource type="Resource" path="res://data/items/flour.tres" id="28_bbfwo"]
+[ext_resource type="Resource" path="res://data/items/egg.tres" id="29_wdcan"]
+[ext_resource type="Resource" path="res://data/items/onion.tres" id="30_50hun"]
+[ext_resource type="Resource" path="res://data/items/spices.tres" id="31_lvwy4"]
 
 [resource]
 script = ExtResource("1_i8fkb")
 id = &"skerry_merchant"
 display_name = "Marit's Net Loft"
 greeting = "If it floats, I mend it. If it sinks, I sell it."
-stock = Array[ExtResource("2_4mt7r")]([ExtResource("3_jpmij"), ExtResource("4_7px03"), ExtResource("5_kllmb"), ExtResource("6_tgf2x"), ExtResource("7_bbfwo"), ExtResource("8_wdcan"), ExtResource("9_50hun"), ExtResource("10_lvwy4"), ExtResource("11_5op6s"), ExtResource("12_0rkwo"), ExtResource("13_nptlp"), ExtResource("14_moa7n"), ExtResource("15_4v5sr"), ExtResource("16_gecw7"), ExtResource("17_if33j"), ExtResource("18_puj03"), ExtResource("19_rmugr"), ExtResource("20_sgspb"), ExtResource("21_g6e6a"), ExtResource("22_f7c7f"), ExtResource("23_pi2ju"), ExtResource("24_fvikl"), ExtResource("25_ited1"), ExtResource("26_klphf")])
+stock = Array[ExtResource("2_4mt7r")]([ExtResource("3_jpmij"), ExtResource("4_7px03"), ExtResource("5_kllmb"), ExtResource("6_tgf2x"), ExtResource("7_bbfwo"), ExtResource("8_wdcan"), ExtResource("9_50hun"), ExtResource("10_lvwy4"), ExtResource("11_5op6s"), ExtResource("12_0rkwo"), ExtResource("13_nptlp"), ExtResource("14_moa7n"), ExtResource("15_4v5sr"), ExtResource("16_gecw7"), ExtResource("17_if33j"), ExtResource("18_puj03"), ExtResource("19_rmugr"), ExtResource("20_sgspb"), ExtResource("21_g6e6a"), ExtResource("22_f7c7f"), ExtResource("23_pi2ju"), ExtResource("24_fvikl"), ExtResource("25_ited1"), ExtResource("26_klphf"), ExtResource("27_tgf2x"), ExtResource("28_bbfwo"), ExtResource("29_wdcan"), ExtResource("30_50hun"), ExtResource("31_lvwy4")])

@@ -476,7 +476,7 @@ const PROPS: Array[Array] = [
 	[Vector2i(11, 14), LOG],
 	# Saltcroft.
 	[Vector2i(66, 4), CAMPFIRE],
-	[Vector2i(68, 4), LOG],
+	[Vector2i(64, 4), LOG],
 	# The Long Bones: a whale nobody remembers.
 	[Vector2i(16, 50), WHALEBONE],
 	[Vector2i(21, 51), WHALEBONE],

@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="1_s2c1m"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_t2eex"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fd5gu"]
+atlas = ExtResource("1_s2c1m")
+region = Rect2(96, 2352, 16, 16)
+
+[resource]
+script = ExtResource("2_t2eex")
+id = &"crab_claw"
+display_name = "Crab Claw"
+icon = SubResource("AtlasTexture_fd5gu")
+rarity = 1
+stack_size = 99
+value = 14
+description = "Bring a hammer."

@@ -1,22 +1,42 @@
 [gd_resource type="Resource" script_class="FishingData" format=3]
 
-[ext_resource type="Resource" path="res://data/items/travelers_satchel.tres" id="1_glhip"]
-[ext_resource type="Resource" path="res://data/items/opal.tres" id="2_yqkvl"]
-[ext_resource type="Resource" path="res://data/items/salt_snapper.tres" id="3_hkyw5"]
-[ext_resource type="Script" path="res://src/items/fishing/fishing_data.gd" id="4_cjjv2"]
+[ext_resource type="Resource" path="res://data/items/travelers_satchel.tres" id="1_cjjv2"]
+[ext_resource type="Resource" path="res://data/items/opal.tres" id="2_vtbnv"]
+[ext_resource type="Resource" path="res://data/items/salt_snapper.tres" id="3_1ko6b"]
+[ext_resource type="Script" path="res://src/items/fishing/fish_kind.gd" id="4_hmcle"]
+[ext_resource type="Resource" path="res://data/items/amber_shrimp.tres" id="5_f3us6"]
+[ext_resource type="Resource" path="res://data/items/sailback.tres" id="6_l6bt3"]
+[ext_resource type="Script" path="res://src/items/fishing/fishing_data.gd" id="7_vhhh8"]
+
+[sub_resource type="Resource" id="Resource_ipn14"]
+script = ExtResource("4_hmcle")
+item = ExtResource("5_f3us6")
+skill_level = 8
+xp = 45
+weight = 50.0
+
+[sub_resource type="Resource" id="Resource_ij113"]
+script = ExtResource("4_hmcle")
+item = ExtResource("6_l6bt3")
+skill_level = 11
+xp = 140
+weight = 8.0
+fight_chance = 1.0
+strength = 1.9
 
 [resource]
-script = ExtResource("4_cjjv2")
+script = ExtResource("7_vhhh8")
 strength = 1.4
+others = Array[ExtResource("4_hmcle")]([SubResource("Resource_ipn14"), SubResource("Resource_ij113")])
 gold = Vector2i(25, 70)
-bag = ExtResource("1_glhip")
+bag = ExtResource("1_cjjv2")
 id = &"fish_snapper"
 display_name = "Salt Snapper"
 verb = "Fish"
-item = ExtResource("3_hkyw5")
+item = ExtResource("3_1ko6b")
 max_yield = 1
 skill = &"fishing"
 skill_level = 8
 xp = 55
 tool = &"rod"
-gem = ExtResource("2_yqkvl")
+gem = ExtResource("2_vtbnv")

@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_s8dbh"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_fbbqn"]
+[ext_resource type="Resource" path="res://data/items/spices.tres" id="3_s63uw"]
+[ext_resource type="Resource" path="res://data/items/onion.tres" id="4_63m2j"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="5_4f2u5"]
+
+[sub_resource type="Resource" id="Resource_wd6mg"]
+script = ExtResource("1_s8dbh")
+kind = 3
+target = &"grilled_dace"
+count = 2
+label = "Grilled dace cooked"
+
+[resource]
+script = ExtResource("5_4f2u5")
+id = &"cook_1_grill"
+title = "Fire and Salt"
+giver = "Old Tarn"
+objectives = Array[ExtResource("1_s8dbh")]([SubResource("Resource_wd6mg")])
+requires = Array[StringName]([&"angler_1_dace"])
+offer_lines = PackedStringArray("You can catch them. Can you cook them? There\'s a pot by the fire, right there.", "One dace, one pinch of salt. Brannoc sells the salt.", "Eat before you walk out of the gate, not when something is biting you.")
+reminder_lines = PackedStringArray("Two grilled dace, at the pot by the fire. Salt is at Brannoc\'s.")
+complete_lines = PackedStringArray("Smells like my boat. Good. Here: more than fish goes in a pot.")
+reward_gold = 15
+reward_xp = 35
+reward_items = Array[ExtResource("2_fbbqn")]([ExtResource("3_s63uw"), ExtResource("3_s63uw"), ExtResource("4_63m2j"), ExtResource("4_63m2j")])

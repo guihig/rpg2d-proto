@@ -29,6 +29,7 @@ func before_each() -> void:
 	water.data = load("res://data/gathering/fish_dace.tres").duplicate()
 	(water.data as FishingData).fight_chance = 0.0
 	(water.data as FishingData).find_chance = 0.0
+	(water.data as FishingData).others = []
 	water.count = 1
 	water.spots = PackedVector2Array([Vector2(32, 0), Vector2(200, 0), Vector2(400, 0)])
 	water.stands = PackedVector2Array([Vector2.ZERO, Vector2(168, 0), Vector2(368, 0)])
@@ -119,7 +120,7 @@ func test_other_fish_in_the_same_water_keep_apart() -> void:
 
 
 func test_a_big_one_is_pulled_in() -> void:
-	(water.data as FishingData).fight_chance = 1.0
+	(water.data as FishingData).fight_chance = 0.9999
 	var state: Node = await _cast_until(2)
 	assert_not_null(state)
 	_press(true)
@@ -138,7 +139,7 @@ func test_a_ripple_moves_when_it_is_fished_out() -> void:
 	var first: Vector2 = ripple.global_position
 	assert_between(ripple.catches_left, 3, 5)
 	while ripple.catches_left > 0:
-		ripple.land(hero, false)
+		ripple.land(hero, (water.data as FishingData).bite(hero, GameState.rng))
 	assert_false(ripple.is_ready())
 	ripple._process(Ripple.AWAY_TIME + 0.1)
 	assert_true(ripple.is_ready())

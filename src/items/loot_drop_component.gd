@@ -14,6 +14,9 @@ const CLASS_BIAS: float = 0.7
 ## Gold dropped, rolled in [x, y] (0, 0 = none).
 @export var gold_range: Vector2i = Vector2i.ZERO
 @export_range(0.0, 1.0) var gold_chance: float = 1.0
+## Something to cook with, rolled apart from the table.
+@export var food: ItemData
+@export_range(0.0, 1.0) var food_chance: float = 0.0
 
 
 func _ready() -> void:
@@ -32,13 +35,15 @@ func _on_died() -> void:
 			var coins: ItemPickup = PICKUP_SCENE.instantiate()
 			coins.gold = gold
 			_place(coins, actor)
+	if food != null and rng.randf() < food_chance:
+		var meat: ItemPickup = PICKUP_SCENE.instantiate()
+		meat.stack = ItemStack.new(food, 1)
+		_place(meat, actor)
 	if loot_table == null:
 		return
 	var class_data: ClassData = GameState.ensure_character().class_data
 	for stack: ItemStack in loot_table.roll_for(class_data, rng):
 		if not loot_table.personal:
-			if actor is Enemy:
-				stack = GearTiers.raise(stack, (actor as Enemy).level, rng)
 			if actor is Enemy:
 				stack = GearTiers.raise(stack, (actor as Enemy).level, rng)
 			stack = bias_to_class(stack, class_data, rng)

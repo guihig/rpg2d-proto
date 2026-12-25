@@ -60,6 +60,8 @@ func _enter_tree() -> void:
 		if drop != null:
 			drop.gold_range = Vector2i(data.gold_min, data.gold_max)
 			drop.gold_chance = data.gold_chance
+			drop.food = data.food
+			drop.food_chance = data.food_chance
 		_equip_for_roles()
 
 

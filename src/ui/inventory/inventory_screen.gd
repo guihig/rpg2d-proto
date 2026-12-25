@@ -270,8 +270,11 @@ func _activate_bag(index: int) -> void:
 			say(problem, Paper.BAD)
 		_sync_buttons()
 	elif stack.item.is_usable():
+		var dish: bool = stack.item is MealData
 		if player.use_item(index):
-			say("Used %s." % stack.item.display_name, Paper.GOOD)
+			say("%s %s." % ["You eat the" if dish else "Used", stack.item.display_name], Paper.GOOD)
+		elif dish:
+			say(player.meals.problem() + ".", Paper.BAD)
 	elif stack.item is EquipmentData:
 		if player.character.equip_from_inventory(index):
 			say("Equipped %s." % stack.display_name(), Paper.GOOD)

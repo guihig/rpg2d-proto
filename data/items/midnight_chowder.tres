@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="MealData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="1_x3njv"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="2_dkx27"]
+[ext_resource type="Script" path="res://src/items/cooking/meal_data.gd" id="3_gcvly"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0hfk0"]
+atlas = ExtResource("1_x3njv")
+region = Rect2(112, 2368, 16, 16)
+
+[sub_resource type="Resource" id="Resource_l6s0j"]
+script = ExtResource("2_dkx27")
+stat = &"magic"
+flat = 1.0
+
+[sub_resource type="Resource" id="Resource_pv3bq"]
+script = ExtResource("2_dkx27")
+stat = &"max_mp"
+flat = 4.0
+
+[resource]
+script = ExtResource("3_gcvly")
+modifiers = Array[ExtResource("2_dkx27")]([SubResource("Resource_l6s0j"), SubResource("Resource_pv3bq")])
+id = &"midnight_chowder"
+display_name = "Midnight Chowder"
+icon = SubResource("AtlasTexture_0hfk0")
+rarity = 1
+stack_size = 10
+value = 22
+description = "Caught at night, eaten before anyone wakes."

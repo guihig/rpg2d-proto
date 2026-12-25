@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="MealData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="1_5o3k7"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="2_h5rvq"]
+[ext_resource type="Script" path="res://src/items/cooking/meal_data.gd" id="3_gt8ln"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rxbr0"]
+atlas = ExtResource("1_5o3k7")
+region = Rect2(224, 2368, 16, 16)
+
+[sub_resource type="Resource" id="Resource_r5d27"]
+script = ExtResource("2_h5rvq")
+stat = &"attack"
+flat = 1.5
+
+[sub_resource type="Resource" id="Resource_1vwk1"]
+script = ExtResource("2_h5rvq")
+stat = &"defense"
+flat = 4.0
+
+[resource]
+script = ExtResource("3_gt8ln")
+modifiers = Array[ExtResource("2_h5rvq")]([SubResource("Resource_r5d27"), SubResource("Resource_1vwk1")])
+id = &"ash_steak"
+display_name = "Steak under Ash"
+icon = SubResource("AtlasTexture_rxbr0")
+rarity = 1
+stack_size = 10
+value = 30
+description = "Buried at dusk, dug up at dawn."

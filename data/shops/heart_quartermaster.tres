@@ -8,10 +8,15 @@
 [ext_resource type="Resource" path="res://data/items/greater_potion.tres" id="6_sacm7"]
 [ext_resource type="Resource" path="res://data/items/iron_ore.tres" id="7_oud3s"]
 [ext_resource type="Resource" path="res://data/items/delvers_pack.tres" id="8_ejeeo"]
+[ext_resource type="Resource" path="res://data/items/salt.tres" id="9_sacm7"]
+[ext_resource type="Resource" path="res://data/items/flour.tres" id="10_oud3s"]
+[ext_resource type="Resource" path="res://data/items/egg.tres" id="11_ejeeo"]
+[ext_resource type="Resource" path="res://data/items/onion.tres" id="12_qqi1j"]
+[ext_resource type="Resource" path="res://data/items/spices.tres" id="13_wwlck"]
 
 [resource]
 script = ExtResource("1_d4a0v")
 id = &"heart_quartermaster"
 display_name = "The Last Wagon"
 greeting = "Sign for it. If you don't come back, I need to know what to write off."
-stock = Array[ExtResource("2_drxmm")]([ExtResource("3_f0app"), ExtResource("4_yh7um"), ExtResource("5_mlxv4"), ExtResource("6_sacm7"), ExtResource("7_oud3s"), ExtResource("8_ejeeo")])
+stock = Array[ExtResource("2_drxmm")]([ExtResource("3_f0app"), ExtResource("4_yh7um"), ExtResource("5_mlxv4"), ExtResource("6_sacm7"), ExtResource("7_oud3s"), ExtResource("8_ejeeo"), ExtResource("9_sacm7"), ExtResource("10_oud3s"), ExtResource("11_ejeeo"), ExtResource("12_qqi1j"), ExtResource("13_wwlck")])

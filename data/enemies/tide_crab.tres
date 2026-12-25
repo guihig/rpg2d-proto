@@ -1,5 +1,6 @@
 [gd_resource type="Resource" script_class="EnemyData" format=3]
 
+[ext_resource type="Resource" path="res://data/items/crab_claw.tres" id="1_x51io"]
 [ext_resource type="Resource" path="res://data/loot_tables/tide_crab.tres" id="1_yuydn"]
 [ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_x51io"]
 [ext_resource type="Script" path="res://src/entities/enemies/enemy_data.gd" id="3_uqjhg"]
@@ -27,6 +28,8 @@ loot_table = ExtResource("1_yuydn")
 gold_min = 6
 gold_max = 12
 gold_chance = 0.4
+food = ExtResource("1_x51io")
+food_chance = 0.45
 aggro_range = 75.0
 leash_range = 210.0
 attack_range = 58.0

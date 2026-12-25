@@ -2,6 +2,7 @@
 
 [ext_resource type="Resource" path="res://data/gathering/body_dune_skitter.tres" id="1_icaau"]
 [ext_resource type="Resource" path="res://data/loot_tables/dune_skitter.tres" id="1_qh2vx"]
+[ext_resource type="Resource" path="res://data/items/skitter_leg.tres" id="2_diprt"]
 [ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_ruevy"]
 [ext_resource type="Script" path="res://src/entities/enemies/enemy_data.gd" id="3_icaau"]
 [ext_resource type="Resource" path="res://data/patterns/skitter_spines.tres" id="3_ruevy"]
@@ -31,6 +32,8 @@ gold_min = 6
 gold_max = 12
 gold_chance = 0.35
 carcass = ExtResource("1_icaau")
+food = ExtResource("2_diprt")
+food_chance = 0.45
 aggro_range = 140.0
 leash_range = 260.0
 attack_range = 62.0

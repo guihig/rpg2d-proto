@@ -25,6 +25,70 @@ const SKERRY_FISH: Array[Array] = [
 	[&"peat_trout", "Peat Trout", 0, 7, "Brown water, brown fish, bright mood."],
 	[&"storm_cod", "Storm Cod", 1, 18, "It bites best when you should be at home."],
 ]
+## Those that bite beside a water's main fish; their icons have the next row.
+const MORE_FISH: Array[Array] = [
+	[&"old_pike", "Old Pike", 2, 22, "Older than the wall, and twice as stubborn."],
+	[&"dusk_loach", "Dusk Loach", 1, 8, "It comes out when the ducks go in."],
+	[&"silver_sprat", "Silver Sprat", 0, 3, "One is a snack. A hundred is a sunrise."],
+	[&"sand_flounder", "Sand Flounder", 1, 10, "Both eyes on you."],
+	[&"ink_squid", "Ink Squid", 2, 24, "It writes one word, over and over."],
+	[&"lantern_guppy", "Lantern Guppy", 1, 9, "Small light, big opinion."],
+	[&"marsh_crayfish", "Marsh Crayfish", 0, 7, "It walked onto the hook by itself."],
+	[&"reed_gar", "Reed Gar", 2, 32, "A log with teeth."],
+	[&"ember_ray", "Ember Ray", 3, 60, "It flies through the lava like a kite."],
+	[&"skerry_lobster", "Skerry Lobster", 1, 20, "Blue until the pot, furious until the end."],
+	[&"thunder_skate", "Thunder Skate", 2, 38, "Don't hold it with wet hands."],
+	[&"amber_shrimp", "Amber Shrimp", 0, 9, "The coast is made of these."],
+	[&"sailback", "Sailback", 2, 50, "It jumps to look at who is pulling."],
+	[&"sunscale", "Sunscale", 2, 55, "The palm pools' only coin."],
+	[&"crown_carp", "Crowned Carp", 3, 110, "The others make way for it."],
+]
+## Water -> [fish, fishing level, xp, weight next to the main fish's 100, always fights,
+## strength, only at night].
+const ALSO: Dictionary[StringName, Array] = {
+	&"fish_dace":
+	[
+		[&"silver_sprat", 1, 10, 25.0, false, 1.0, false],
+		[&"dusk_loach", 3, 22, 45.0, false, 1.1, true],
+		[&"old_pike", 5, 60, 7.0, true, 1.5, false],
+	],
+	&"fish_herring":
+	[
+		[&"silver_sprat", 2, 12, 45.0, false, 1.0, false],
+		[&"sand_flounder", 4, 26, 28.0, false, 1.1, false],
+		[&"ink_squid", 6, 55, 18.0, true, 1.4, true],
+	],
+	&"fish_moon_eel": [[&"lantern_guppy", 4, 26, 60.0, false, 1.0, true]],
+	&"fish_trout":
+	[
+		[&"marsh_crayfish", 5, 24, 35.0, false, 1.0, false],
+		[&"lantern_guppy", 4, 26, 40.0, false, 1.0, true],
+		[&"reed_gar", 8, 80, 7.0, true, 1.7, false],
+	],
+	&"fish_mudwhisker":
+	[
+		[&"marsh_crayfish", 5, 28, 45.0, false, 1.0, false],
+		[&"reed_gar", 8, 80, 10.0, true, 1.7, false],
+	],
+	&"fish_cinderfin": [[&"ember_ray", 9, 130, 8.0, true, 1.9, false]],
+	&"fish_cod":
+	[
+		[&"skerry_lobster", 8, 60, 30.0, false, 1.5, false],
+		[&"ink_squid", 7, 58, 18.0, true, 1.4, true],
+		[&"thunder_skate", 10, 110, 9.0, true, 1.8, false],
+	],
+	&"fish_snapper":
+	[
+		[&"amber_shrimp", 8, 45, 50.0, false, 1.0, false],
+		[&"sailback", 11, 140, 8.0, true, 1.9, false],
+	],
+	&"fish_perch":
+	[
+		[&"amber_shrimp", 10, 50, 25.0, false, 1.0, false],
+		[&"sunscale", 12, 150, 8.0, true, 1.9, false],
+	],
+	&"fish_carp": [[&"crown_carp", 13, 240, 8.0, true, 2.1, false]],
+}
 ## [id, name, rarity, value, speed, chance of one more, other finds, stands lava, text]
 const RODS: Array[Array] = [
 	[&"old_rod", "Old Rod", 0, 1, 1.0, 0.0, 1.0, false, "A stick, a string and some hope."],
@@ -229,6 +293,8 @@ func build_items(items: Dictionary[StringName, ItemData]) -> void:
 	for def: Array in SKERRY_FISH:
 		_build_fish(items, def, cell)
 		cell += 1
+	for i: int in MORE_FISH.size():
+		_build_fish(items, MORE_FISH[i], i, ROW + 2)
 
 
 func build_waters(items: Dictionary[StringName, ItemData]) -> void:
@@ -251,21 +317,33 @@ func build_waters(items: Dictionary[StringName, ItemData]) -> void:
 		water.bag = items[def[8]]
 		water.night_only = water.id in NIGHT_ONLY
 		water.hot = water.id in HOT
+		for row: Array in ALSO.get(water.id, []):
+			var kind: FishKind = FishKind.new()
+			kind.item = items[row[0]]
+			kind.skill_level = row[1]
+			kind.xp = row[2]
+			kind.weight = row[3]
+			kind.fight_chance = 1.0 if row[4] else BIG_CHANCE
+			kind.strength = row[5]
+			kind.night_only = row[6]
+			water.others.append(kind)
 		water.glint = GLOW.get(water.id, Color(0, 0, 0, 0))
 		_save(water, "res://data/gathering/%s.tres" % water.id)
 
 
-func _build_fish(items: Dictionary[StringName, ItemData], def: Array, cell: int) -> void:
-	var fish: ItemData = _fill(ItemData.new(), def, cell)
+func _build_fish(
+	items: Dictionary[StringName, ItemData], def: Array, cell: int, row: int = ROW
+) -> void:
+	var fish: ItemData = _fill(ItemData.new(), def, cell, row)
 	fish.stack_size = 99
 	fish.description = def[4]
 	items[fish.id] = _save(fish, "res://data/items/%s.tres" % fish.id)
 
 
-func _fill(item: ItemData, def: Array, cell: int) -> ItemData:
+func _fill(item: ItemData, def: Array, cell: int, row: int = ROW) -> ItemData:
 	item.id = def[0]
 	item.display_name = def[1]
-	item.icon = _builder.call(&"_icon", cell, ROW)
+	item.icon = _builder.call(&"_icon", cell, row)
 	item.rarity = def[2]
 	item.value = def[3]
 	return item

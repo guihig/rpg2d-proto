@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_rld1j"]
+[ext_resource type="Resource" path="res://data/items/salt_snapper.tres" id="2_v6snc"]
+[ext_resource type="Resource" path="res://data/items/palmheart.tres" id="3_kxxyk"]
+[ext_resource type="Resource" path="res://data/items/palm_snapper.tres" id="4_qekm8"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="5_ynf5p"]
+
+[sub_resource type="Resource" id="Resource_gkj44"]
+script = ExtResource("1_rld1j")
+item = ExtResource("2_v6snc")
+
+[sub_resource type="Resource" id="Resource_ot8g2"]
+script = ExtResource("1_rld1j")
+item = ExtResource("3_kxxyk")
+
+[resource]
+script = ExtResource("5_ynf5p")
+id = &"cook_palm_snapper"
+output = ExtResource("4_qekm8")
+ingredients = Array[ExtResource("1_rld1j")]([SubResource("Resource_gkj44"), SubResource("Resource_ot8g2")])
+skill = &"cooking"
+skill_level = 10
+xp = 72

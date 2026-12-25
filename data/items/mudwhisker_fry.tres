@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="MealData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="1_200pd"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="2_womrr"]
+[ext_resource type="Script" path="res://src/items/cooking/meal_data.gd" id="3_wc8jn"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ea4ih"]
+atlas = ExtResource("1_200pd")
+region = Rect2(160, 2368, 16, 16)
+
+[sub_resource type="Resource" id="Resource_kbpav"]
+script = ExtResource("2_womrr")
+stat = &"defense"
+flat = 5.0
+
+[resource]
+script = ExtResource("3_wc8jn")
+modifiers = Array[ExtResource("2_womrr")]([SubResource("Resource_kbpav")])
+id = &"mudwhisker_fry"
+display_name = "Mudwhisker Fry"
+icon = SubResource("AtlasTexture_ea4ih")
+rarity = 1
+stack_size = 10
+value = 20
+description = "Tastes of everything the marsh ever ate."

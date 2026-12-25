@@ -1,5 +1,6 @@
 [gd_resource type="Resource" script_class="EnemyData" format=3]
 
+[ext_resource type="Resource" path="res://data/items/crab_claw.tres" id="1_asvva"]
 [ext_resource type="Resource" path="res://data/loot_tables/bell_louse.tres" id="1_ndryg"]
 [ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_asvva"]
 [ext_resource type="Script" path="res://src/entities/enemies/enemy_data.gd" id="3_tsg2s"]
@@ -27,6 +28,8 @@ loot_table = ExtResource("1_ndryg")
 gold_min = 2
 gold_max = 6
 gold_chance = 0.25
+food = ExtResource("1_asvva")
+food_chance = 0.25
 aggro_range = 120.0
 leash_range = 230.0
 attack_range = 62.0

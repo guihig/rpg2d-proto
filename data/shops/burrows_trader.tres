@@ -9,10 +9,15 @@
 [ext_resource type="Resource" path="res://data/items/linen_pouch.tres" id="7_w8lvv"]
 [ext_resource type="Resource" path="res://data/items/leather_boots.tres" id="8_rsmt0"]
 [ext_resource type="Resource" path="res://data/items/kettle_helm.tres" id="9_tgw3g"]
+[ext_resource type="Resource" path="res://data/items/salt.tres" id="10_i2rfy"]
+[ext_resource type="Resource" path="res://data/items/flour.tres" id="11_w8lvv"]
+[ext_resource type="Resource" path="res://data/items/egg.tres" id="12_rsmt0"]
+[ext_resource type="Resource" path="res://data/items/onion.tres" id="13_tgw3g"]
+[ext_resource type="Resource" path="res://data/items/spices.tres" id="14_ceak0"]
 
 [resource]
 script = ExtResource("1_cbt71")
 id = &"burrows_trader"
 display_name = "The Company Store"
 greeting = "Lamp oil's gone. Soup's gone. Everything else has a price."
-stock = Array[ExtResource("2_hoom4")]([ExtResource("3_wlfiy"), ExtResource("4_smpa5"), ExtResource("5_6kh55"), ExtResource("6_i2rfy"), ExtResource("7_w8lvv"), ExtResource("8_rsmt0"), ExtResource("9_tgw3g")])
+stock = Array[ExtResource("2_hoom4")]([ExtResource("3_wlfiy"), ExtResource("4_smpa5"), ExtResource("5_6kh55"), ExtResource("6_i2rfy"), ExtResource("7_w8lvv"), ExtResource("8_rsmt0"), ExtResource("9_tgw3g"), ExtResource("10_i2rfy"), ExtResource("11_w8lvv"), ExtResource("12_rsmt0"), ExtResource("13_tgw3g"), ExtResource("14_ceak0")])

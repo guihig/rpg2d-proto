@@ -7,10 +7,15 @@
 [ext_resource type="Resource" path="res://data/items/superior_potion.tres" id="5_jspu5"]
 [ext_resource type="Resource" path="res://data/items/ember_elixir.tres" id="6_881yt"]
 [ext_resource type="Resource" path="res://data/items/brine_tonic.tres" id="7_vo3js"]
+[ext_resource type="Resource" path="res://data/items/salt.tres" id="8_881yt"]
+[ext_resource type="Resource" path="res://data/items/flour.tres" id="9_vo3js"]
+[ext_resource type="Resource" path="res://data/items/egg.tres" id="10_ewewl"]
+[ext_resource type="Resource" path="res://data/items/onion.tres" id="11_rdbwl"]
+[ext_resource type="Resource" path="res://data/items/spices.tres" id="12_ahj15"]
 
 [resource]
 script = ExtResource("1_iliac")
 id = &"cistern_trader"
 display_name = "Pell's Buckets"
 greeting = "Buckets are sold out. Everything else is only a little damp."
-stock = Array[ExtResource("2_21200")]([ExtResource("3_buiar"), ExtResource("4_xwogr"), ExtResource("5_jspu5"), ExtResource("6_881yt"), ExtResource("7_vo3js")])
+stock = Array[ExtResource("2_21200")]([ExtResource("3_buiar"), ExtResource("4_xwogr"), ExtResource("5_jspu5"), ExtResource("6_881yt"), ExtResource("7_vo3js"), ExtResource("8_881yt"), ExtResource("9_vo3js"), ExtResource("10_ewewl"), ExtResource("11_rdbwl"), ExtResource("12_ahj15")])

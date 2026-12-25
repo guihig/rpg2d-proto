@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="1_b528f"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_wlpxc"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0qyvt"]
+atlas = ExtResource("1_b528f")
+region = Rect2(176, 2336, 16, 16)
+
+[resource]
+script = ExtResource("2_wlpxc")
+id = &"amber_shrimp"
+display_name = "Amber Shrimp"
+icon = SubResource("AtlasTexture_0qyvt")
+stack_size = 99
+value = 9
+description = "The coast is made of these."

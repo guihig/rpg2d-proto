@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="1_i82k8"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_3qhai"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jgx0a"]
+atlas = ExtResource("1_i82k8")
+region = Rect2(32, 2336, 16, 16)
+
+[resource]
+script = ExtResource("2_3qhai")
+id = &"silver_sprat"
+display_name = "Silver Sprat"
+icon = SubResource("AtlasTexture_jgx0a")
+stack_size = 99
+value = 3
+description = "One is a snack. A hundred is a sunrise."

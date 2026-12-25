@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_wad6c"]
+[ext_resource type="Resource" path="res://data/items/sweetwater_perch.tres" id="2_475xn"]
+[ext_resource type="Resource" path="res://data/items/sunspine.tres" id="3_gj5m1"]
+[ext_resource type="Resource" path="res://data/items/perch_sunspine.tres" id="4_mrr0y"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="5_5fvua"]
+
+[sub_resource type="Resource" id="Resource_572wd"]
+script = ExtResource("1_wad6c")
+item = ExtResource("2_475xn")
+
+[sub_resource type="Resource" id="Resource_xr1iw"]
+script = ExtResource("1_wad6c")
+item = ExtResource("3_gj5m1")
+
+[resource]
+script = ExtResource("5_5fvua")
+id = &"cook_perch_sunspine"
+output = ExtResource("4_mrr0y")
+ingredients = Array[ExtResource("1_wad6c")]([SubResource("Resource_572wd"), SubResource("Resource_xr1iw")])
+skill = &"cooking"
+skill_level = 12
+xp = 84

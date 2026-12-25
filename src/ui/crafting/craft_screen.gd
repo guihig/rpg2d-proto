@@ -22,7 +22,7 @@ const STATIONS: Dictionary[StringName, Array] = {
 	GearPatch.SKILL: [Tab.ARMOR, Tab.BAGS, Tab.PATCH],
 }
 const SOUNDS: Dictionary[StringName, StringName] = {
-	&"alchemy": &"craft_brew", GearPatch.SKILL: &"craft_leather"
+	&"alchemy": &"craft_brew", &"cooking": &"craft_cook", GearPatch.SKILL: &"craft_leather"
 }
 const TABS_Y: float = 28.0
 const LIST: Rect2 = Rect2(LEFT_X, 32, PAGE_WIDTH, 160)
@@ -103,7 +103,7 @@ func turn_to(to: Tab) -> void:
 	_recipes = book.sorted_for(character().class_data)
 	if tabbed:
 		_recipes = _recipes.filter(func(r: RecipeData) -> bool: return tab_of(r) == tab)
-	var verb: String = "make one"
+	var verb: String = "cook one" if book.skill == &"cooking" else "make one"
 	if bench != null:
 		verb = "patch" if tab == Tab.PATCH else "improve"
 	hint("Enter: %s   Esc: leave%s" % [verb, "   G: next list" if tabbed else ""])
@@ -241,7 +241,9 @@ func _craft(index: int) -> void:
 				base_affixes = (recipe.output as EquipmentData).affix_count()
 			var stack: ItemStack = recipe.craft(character(), GameState.rng)
 			var masterwork: bool = stack.affixes.size() > base_affixes
-			var text: String = "Crafted %s." % stack.display_name()
+			var text: String = (
+				"%s %s." % ["Cooked" if stack.item is MealData else "Crafted", stack.display_name()]
+			)
 			if masterwork:
 				text = "Masterwork! " + text
 			say(text, Paper.ACCENT if masterwork else Paper.GOOD)

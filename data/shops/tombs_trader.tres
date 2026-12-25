@@ -7,10 +7,15 @@
 [ext_resource type="Resource" path="res://data/items/superior_potion.tres" id="5_o8gdt"]
 [ext_resource type="Resource" path="res://data/items/noonfire_elixir.tres" id="6_luib1"]
 [ext_resource type="Resource" path="res://data/items/palmheart_cordial.tres" id="7_fhxb5"]
+[ext_resource type="Resource" path="res://data/items/salt.tres" id="8_luib1"]
+[ext_resource type="Resource" path="res://data/items/flour.tres" id="9_fhxb5"]
+[ext_resource type="Resource" path="res://data/items/egg.tres" id="10_x8bsq"]
+[ext_resource type="Resource" path="res://data/items/onion.tres" id="11_rl40b"]
+[ext_resource type="Resource" path="res://data/items/spices.tres" id="12_r32nh"]
 
 [resource]
 script = ExtResource("1_0hdav")
 id = &"tombs_trader"
 display_name = "Halfprice Relics"
 greeting = "Half price! Because it's half of a thing. Usually the top half."
-stock = Array[ExtResource("2_xqswp")]([ExtResource("3_h37ro"), ExtResource("4_0fqvd"), ExtResource("5_o8gdt"), ExtResource("6_luib1"), ExtResource("7_fhxb5")])
+stock = Array[ExtResource("2_xqswp")]([ExtResource("3_h37ro"), ExtResource("4_0fqvd"), ExtResource("5_o8gdt"), ExtResource("6_luib1"), ExtResource("7_fhxb5"), ExtResource("8_luib1"), ExtResource("9_fhxb5"), ExtResource("10_x8bsq"), ExtResource("11_rl40b"), ExtResource("12_r32nh")])

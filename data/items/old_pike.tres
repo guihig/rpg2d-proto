@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="1_he0x1"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_oig1v"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t5s0n"]
+atlas = ExtResource("1_he0x1")
+region = Rect2(0, 2336, 16, 16)
+
+[resource]
+script = ExtResource("2_oig1v")
+id = &"old_pike"
+display_name = "Old Pike"
+icon = SubResource("AtlasTexture_t5s0n")
+rarity = 2
+stack_size = 99
+value = 22
+description = "Older than the wall, and twice as stubborn."

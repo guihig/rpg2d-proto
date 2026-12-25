@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="MealData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="1_vekfl"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="2_8hy6k"]
+[ext_resource type="Script" path="res://src/items/cooking/meal_data.gd" id="3_mr7pk"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mvqmc"]
+atlas = ExtResource("1_vekfl")
+region = Rect2(144, 2368, 16, 16)
+
+[sub_resource type="Resource" id="Resource_l8hko"]
+script = ExtResource("2_8hy6k")
+stat = &"max_hp"
+flat = 6.0
+
+[sub_resource type="Resource" id="Resource_3mwtk"]
+script = ExtResource("2_8hy6k")
+stat = &"attack"
+flat = 1.5
+
+[resource]
+script = ExtResource("3_mr7pk")
+modifiers = Array[ExtResource("2_8hy6k")]([SubResource("Resource_l8hko"), SubResource("Resource_3mwtk")])
+id = &"pike_dumplings"
+display_name = "Pike Dumplings"
+icon = SubResource("AtlasTexture_mvqmc")
+rarity = 2
+stack_size = 10
+value = 30
+description = "Count the bones. Then count them again."

@@ -1,22 +1,42 @@
 [gd_resource type="Resource" script_class="FishingData" format=3]
 
-[ext_resource type="Resource" path="res://data/items/travelers_satchel.tres" id="1_ubqtg"]
-[ext_resource type="Resource" path="res://data/items/opal.tres" id="2_pr385"]
-[ext_resource type="Resource" path="res://data/items/sweetwater_perch.tres" id="3_p72oh"]
-[ext_resource type="Script" path="res://src/items/fishing/fishing_data.gd" id="4_efhh2"]
+[ext_resource type="Resource" path="res://data/items/travelers_satchel.tres" id="1_efhh2"]
+[ext_resource type="Resource" path="res://data/items/opal.tres" id="2_7f3d8"]
+[ext_resource type="Resource" path="res://data/items/sweetwater_perch.tres" id="3_qsmcs"]
+[ext_resource type="Script" path="res://src/items/fishing/fish_kind.gd" id="4_ywl7w"]
+[ext_resource type="Resource" path="res://data/items/amber_shrimp.tres" id="5_xen25"]
+[ext_resource type="Resource" path="res://data/items/sunscale.tres" id="6_hbyj4"]
+[ext_resource type="Script" path="res://src/items/fishing/fishing_data.gd" id="7_m1nui"]
+
+[sub_resource type="Resource" id="Resource_gpcab"]
+script = ExtResource("4_ywl7w")
+item = ExtResource("5_xen25")
+skill_level = 10
+xp = 50
+weight = 25.0
+
+[sub_resource type="Resource" id="Resource_1l2ch"]
+script = ExtResource("4_ywl7w")
+item = ExtResource("6_hbyj4")
+skill_level = 12
+xp = 150
+weight = 8.0
+fight_chance = 1.0
+strength = 1.9
 
 [resource]
-script = ExtResource("4_efhh2")
+script = ExtResource("7_m1nui")
 strength = 1.4
+others = Array[ExtResource("4_ywl7w")]([SubResource("Resource_gpcab"), SubResource("Resource_1l2ch")])
 gold = Vector2i(25, 70)
-bag = ExtResource("1_ubqtg")
+bag = ExtResource("1_efhh2")
 id = &"fish_perch"
 display_name = "Sweetwater Perch"
 verb = "Fish"
-item = ExtResource("3_p72oh")
+item = ExtResource("3_qsmcs")
 max_yield = 1
 skill = &"fishing"
 skill_level = 10
 xp = 70
 tool = &"rod"
-gem = ExtResource("2_pr385")
+gem = ExtResource("2_7f3d8")
