@@ -195,7 +195,9 @@ Plan: https://claude.ai/artifact/9ix7coUXuYZKDUQtVZ4WjW (in the user's Claude Do
   a float to watch, big ones that fight back, five rods, an angler in Haven, five quests
 - [x] More fish and Cooking: 15 more kinds of fish, 30 dishes with one bonus for ten minutes, a pot at every
   campfire, food from eleven beasts and plants and from nine traders, four quests
-- [ ] Camps (tent, campfire, rest place)
+- [x] Camps: a campfire, a tent or a full camp almost anywhere outdoors, one at a time, on the map until you
+  pack it up; well rested (+10% XP), waking there after dying, a drying rack and a chest; firewood from
+  fallen branches; six hours awake between rests at every fire; three quests
 - [ ] Later: a plot of land with a house and farming spots
 
 ## Milestone 5+

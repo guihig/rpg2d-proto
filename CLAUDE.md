@@ -35,7 +35,7 @@ Read these before working on a feature:
 - Resolution: 480×270 internal viewport, integer-scaled. Stretch mode `canvas_items`, aspect
   `keep`, nearest filtering.
 - Tile grid: **16×16**. All art is original: the atlas `assets/tilesets/world_atlas.png`
-  (16×172 slots) and the hero sheet `assets/sprites/characters.png` (24×24 native pixel
+  (16×177 slots) and the hero sheet `assets/sprites/characters.png` (24×24 native pixel
   frames), generated
   by `tools/build_art.gd` from `assets/_source/palette.gpl` and the pixel maps in
   `assets/_source/art/*.txt` and `assets/_source/heroes/*.txt`. Style rules and the slot map are in
@@ -190,7 +190,7 @@ Milestones 0–2 are done. Milestone 3 (vertical slice) is mostly done:
   (equippable powers), talents, WoW-style bags, inventory sort, rarer drops, Mining and
   Blacksmithing (bars, a metal armor set per ore, better pickaxes, improving and rerolling gear),
   Skinning and Leatherworking (light armor, robes, bags, patches, a quiver, at workbenches),
-  Fishing (ripples, a float to watch, big fish that fight), Cooking (30 dishes at the campfire pots, one bonus for ten minutes), Herbalism and Alchemy (potions brewed from the zones' herbs). Materials have their own pouch.
+  Fishing (ripples, a float to watch, big fish that fight), Cooking (30 dishes at the campfire pots, one bonus for ten minutes), your own camp (a campfire, tent or full camp almost anywhere outdoors), Herbalism and Alchemy (potions brewed from the zones' herbs). Materials have their own pouch.
 - **Art:** an original style (dark caves, warm earth, chibi heroes, soft tinted outlines);
   blended dual-grid terrain, small hand-drawn heroes (~18 px, front/back/side
   views, idle/walk/attack/hurt/roll), animated doors, torches,
@@ -286,6 +286,14 @@ Key hooks:
   `DROPS` = `EnemyData.food`, `DISHES`, quests). `MealData` (item) → the player's `PlayerMeals` (only 5 s out of a
   fight; heals over 8 s) → `Meal` (`Character.meal`: one at a time, ten minutes, saved, gone at death). Every
   `RestSpot` puts up a `CookPot` with the book `campfire.tres`. A new land's or dungeon's trader goes in `SHOPS`.
+- **Camping:** kits, firewood, the fallen branches, shops and quests are in `tools/content/camp_content.gd`, the kits'
+  recipes with the other needlework (`leather_content.gd`, `skerry_content.gd`). `CampKitData` (item) → the player's
+  `PlayerCamping` → `SitePlacer` (the green or red outline; knows nothing about camps, so use it for furniture and
+  garden beds too) asks `CampGround` (where it may stand) → `HomeCamp` (`Character.camp`: one at a time, land and
+  spot, chest, well rested; saved) → `CampSite` in the world (a `RestSpot` that burns firewood, tent, chest, rack).
+  Enemies ignore a hero in camp until they fight (`is_sheltered`). `Deadwood` finds its spots beside stumps, logs
+  and dead trees when a land loads; nothing places it. Resting anywhere needs six in-game hours awake
+  (`WorldClock.AWAKE_HOURS`). Putting up a kit reaches the place `own_<kit id>` for EXPLORE goals.
 - **Tools and pouch:** `ToolData` items sit in `Character.belt` (`ToolBelt`: pickaxe, knife, rod, quiver; shown on
   the bag's Materials page). With the quiver on, arrows go to the pouch. Anything with `is_material()` goes to `Inventory.pouch` (24 slots, grows
   when full, counts in `count_of`/`remove`); action `pouch` (G, gamepad X) flips bag, shop and
