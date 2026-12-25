@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_31dva"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_nku24"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="3_sertf"]
+
+[sub_resource type="Resource" id="Resource_0a0lp"]
+script = ExtResource("1_31dva")
+target = &"dartling"
+count = 8
+label = "Dartlings chased up a tree"
+
+[resource]
+script = ExtResource("3_sertf")
+id = &"idris_1_darts"
+title = "Pins and Needles"
+giver = "Fernkeeper Idris"
+objectives = Array[ExtResource("1_31dva")]([SubResource("Resource_0a0lp")])
+offer_lines = PackedStringArray("Ow. There. That\'s the ninth today. Would you pull it out? Thank you.", "Dartlings. They aren\'t angry. They\'re practicing. On me.", "Chase off eight. Two darts at a time, so step twice.")
+reminder_lines = PackedStringArray("Eight dartlings, all through the ferns. Get close, they hate close.")
+complete_lines = PackedStringArray("I sat down today without looking first. What a luxury.")
+reward_gold = 75
+reward_xp = 150
+reward_gear_rarity = 1

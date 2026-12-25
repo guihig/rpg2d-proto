@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_m8oxj"]
+[ext_resource type="Resource" path="res://data/items/snapleaf.tres" id="2_sbndo"]
+[ext_resource type="Resource" path="res://data/items/fiddlehead.tres" id="3_soh3g"]
+[ext_resource type="Resource" path="res://data/items/snapleaf_wrap.tres" id="4_3riab"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="5_oa0s4"]
+
+[sub_resource type="Resource" id="Resource_sdg27"]
+script = ExtResource("1_m8oxj")
+item = ExtResource("2_sbndo")
+
+[sub_resource type="Resource" id="Resource_jjngu"]
+script = ExtResource("1_m8oxj")
+item = ExtResource("3_soh3g")
+
+[resource]
+script = ExtResource("5_oa0s4")
+id = &"cook_snapleaf_wrap"
+output = ExtResource("4_3riab")
+ingredients = Array[ExtResource("1_m8oxj")]([SubResource("Resource_sdg27"), SubResource("Resource_jjngu")])
+skill = &"cooking"
+skill_level = 5
+xp = 42

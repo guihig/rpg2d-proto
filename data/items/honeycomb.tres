@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="1_mr27k"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_0ydk6"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l1xl6"]
+atlas = ExtResource("1_mr27k")
+region = Rect2(128, 3408, 16, 16)
+
+[resource]
+script = ExtResource("2_0ydk6")
+id = &"honeycomb"
+display_name = "Honeycomb"
+icon = SubResource("AtlasTexture_l1xl6")
+rarity = 1
+stack_size = 99
+value = 12
+description = "The honeyguards want it back."

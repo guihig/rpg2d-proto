@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="GatherData" format=3]
+
+[ext_resource type="Resource" path="res://data/items/hushcap.tres" id="1_f6e2c"]
+[ext_resource type="Script" path="res://src/items/gathering/gather_data.gd" id="2_swmfc"]
+
+[resource]
+script = ExtResource("2_swmfc")
+id = &"hushcap"
+display_name = "Hushcap"
+item = ExtResource("1_f6e2c")
+skill_level = 10
+xp = 80
+region = Rect2(32, 3344, 16, 16)
+spent_region = Rect2(176, 480, 16, 16)

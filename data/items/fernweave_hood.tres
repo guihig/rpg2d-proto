@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_v8r8h"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_u1x7i"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_q1iid"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_1lrfq"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4e3f5"]
+atlas = ExtResource("2_u1x7i")
+region = Rect2(0, 3360, 16, 16)
+
+[sub_resource type="Resource" id="Resource_hxuxu"]
+script = ExtResource("3_q1iid")
+stat = &"max_mp"
+flat = 5.0
+
+[resource]
+script = ExtResource("4_1lrfq")
+slot = 3
+modifiers = Array[ExtResource("3_q1iid")]([SubResource("Resource_hxuxu")])
+affix_pool = ExtResource("1_v8r8h")
+look = &"fernweave_hood"
+id = &"fernweave_hood"
+display_name = "Fernweave Hood"
+icon = SubResource("AtlasTexture_4e3f5")
+rarity = 1
+value = 20
+description = "The curl on top is still growing."

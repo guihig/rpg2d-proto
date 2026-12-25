@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_c7u67"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_8hqp2"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_6ugkg"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_rqdwi"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fw1eq"]
+atlas = ExtResource("2_8hqp2")
+region = Rect2(240, 3392, 16, 16)
+
+[sub_resource type="Resource" id="Resource_j7u0n"]
+script = ExtResource("3_6ugkg")
+stat = &"attack"
+flat = 10.0
+
+[sub_resource type="Resource" id="Resource_ocii2"]
+script = ExtResource("3_6ugkg")
+stat = &"move_speed"
+percent = 0.03
+
+[sub_resource type="Resource" id="Resource_yr7gr"]
+script = ExtResource("3_6ugkg")
+stat = &"crit_chance"
+flat = 0.04
+
+[resource]
+script = ExtResource("4_rqdwi")
+weapon_type = &"dagger"
+modifiers = Array[ExtResource("3_6ugkg")]([SubResource("Resource_j7u0n"), SubResource("Resource_ocii2"), SubResource("Resource_yr7gr")])
+affix_pool = ExtResource("1_c7u67")
+tier = 2
+id = &"quillfang"
+display_name = "Quillfang"
+icon = SubResource("AtlasTexture_fw1eq")
+rarity = 3
+value = 300
+description = "Lighter than air, by a feather."

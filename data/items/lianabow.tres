@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_vde15"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_0v3xi"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_22l24"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_75yu5"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ignng"]
+atlas = ExtResource("2_0v3xi")
+region = Rect2(144, 3392, 16, 16)
+
+[sub_resource type="Resource" id="Resource_3cjqj"]
+script = ExtResource("3_22l24")
+stat = &"crit_multiplier"
+flat = 0.1
+
+[resource]
+script = ExtResource("4_75yu5")
+slot = 9
+weapon_type = &"bow"
+modifiers = Array[ExtResource("3_22l24")]([SubResource("Resource_3cjqj")])
+shot_damage = 2
+affix_pool = ExtResource("1_vde15")
+id = &"lianabow"
+display_name = "Lianabow"
+icon = SubResource("AtlasTexture_ignng")
+rarity = 1
+value = 20
+description = "Water it on Sundays."

@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_7ppa7"]
+[ext_resource type="Resource" path="res://data/items/glass_catfish.tres" id="2_oe1dc"]
+[ext_resource type="Resource" path="res://data/items/hushcap.tres" id="3_lc8ku"]
+[ext_resource type="Resource" path="res://data/items/onion.tres" id="4_nbwtn"]
+[ext_resource type="Resource" path="res://data/items/clear_soup.tres" id="5_lbsee"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_jv10g"]
+
+[sub_resource type="Resource" id="Resource_dym0a"]
+script = ExtResource("1_7ppa7")
+item = ExtResource("2_oe1dc")
+
+[sub_resource type="Resource" id="Resource_gykol"]
+script = ExtResource("1_7ppa7")
+item = ExtResource("3_lc8ku")
+
+[sub_resource type="Resource" id="Resource_dxe2r"]
+script = ExtResource("1_7ppa7")
+item = ExtResource("4_nbwtn")
+
+[resource]
+script = ExtResource("6_jv10g")
+id = &"cook_clear_soup"
+output = ExtResource("5_lbsee")
+ingredients = Array[ExtResource("1_7ppa7")]([SubResource("Resource_dym0a"), SubResource("Resource_gykol"), SubResource("Resource_dxe2r")])
+skill = &"cooking"
+skill_level = 10
+xp = 72

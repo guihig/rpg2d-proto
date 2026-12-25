@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_42qoh"]
+[ext_resource type="Resource" path="res://data/items/raw_amber.tres" id="2_ir80n"]
+[ext_resource type="Resource" path="res://data/items/hushcap.tres" id="3_pqv6k"]
+[ext_resource type="Resource" path="res://data/items/steel_bar.tres" id="4_1r4tp"]
+[ext_resource type="Resource" path="res://data/items/masked_spear.tres" id="5_80m8g"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_sr6c5"]
+
+[sub_resource type="Resource" id="Resource_glkbi"]
+script = ExtResource("1_42qoh")
+item = ExtResource("2_ir80n")
+count = 5
+
+[sub_resource type="Resource" id="Resource_ls3pc"]
+script = ExtResource("1_42qoh")
+item = ExtResource("3_pqv6k")
+count = 3
+
+[sub_resource type="Resource" id="Resource_bsvyy"]
+script = ExtResource("1_42qoh")
+item = ExtResource("4_1r4tp")
+count = 2
+
+[resource]
+script = ExtResource("6_sr6c5")
+id = &"maw_masked_spear"
+output = ExtResource("5_80m8g")
+ingredients = Array[ExtResource("1_42qoh")]([SubResource("Resource_glkbi"), SubResource("Resource_ls3pc"), SubResource("Resource_bsvyy")])
+gold_cost = 150
+skill_level = 7
+xp = 260

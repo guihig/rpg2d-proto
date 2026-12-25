@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_ml1tw"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_3os6i"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_uh86e"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_jmgbi"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nhy2f"]
+atlas = ExtResource("2_3os6i")
+region = Rect2(192, 3360, 16, 16)
+
+[sub_resource type="Resource" id="Resource_wnfm3"]
+script = ExtResource("3_uh86e")
+stat = &"defense"
+flat = 8.0
+
+[sub_resource type="Resource" id="Resource_wh6lu"]
+script = ExtResource("3_uh86e")
+stat = &"attack"
+flat = 2.0
+
+[sub_resource type="Resource" id="Resource_tjnsw"]
+script = ExtResource("3_uh86e")
+stat = &"max_hp"
+flat = 6.0
+
+[resource]
+script = ExtResource("4_jmgbi")
+slot = 5
+modifiers = Array[ExtResource("3_uh86e")]([SubResource("Resource_wnfm3"), SubResource("Resource_wh6lu"), SubResource("Resource_tjnsw")])
+affix_pool = ExtResource("1_ml1tw")
+look = &"drumhide_vest"
+tier = 2
+id = &"drumhide_vest"
+display_name = "Drumhide Vest"
+icon = SubResource("AtlasTexture_nhy2f")
+rarity = 2
+value = 120
+description = "Tuned to a heartbeat. Now it's yours."

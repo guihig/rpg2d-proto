@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_t22qg"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_oes3r"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_wi7up"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_s3852"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_c4npd"]
+atlas = ExtResource("2_oes3r")
+region = Rect2(16, 3392, 16, 16)
+
+[sub_resource type="Resource" id="Resource_1dir3"]
+script = ExtResource("3_wi7up")
+stat = &"attack"
+flat = 5.0
+
+[sub_resource type="Resource" id="Resource_44o4s"]
+script = ExtResource("3_wi7up")
+stat = &"crit_multiplier"
+flat = 0.15
+
+[resource]
+script = ExtResource("4_s3852")
+weapon_type = &"axe"
+modifiers = Array[ExtResource("3_wi7up")]([SubResource("Resource_1dir3"), SubResource("Resource_44o4s")])
+affix_pool = ExtResource("1_t22qg")
+id = &"rootbiter"
+display_name = "Rootbiter"
+icon = SubResource("AtlasTexture_c4npd")
+rarity = 2
+value = 60
+description = "The jungle grows back. So does the edge."

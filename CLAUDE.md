@@ -1,7 +1,7 @@
 # rpg2d (working title)
 
 Single-player top-down **2D action RPG** built with **Godot 4 (GDScript)**: an open world
-(three lands so far, joined by ships through the harbor city Midwater; a hero starts in Haven or Driftholm), instanced dungeons and bosses. (A side-view platformer mode existed and was removed on
+(four lands so far, joined by ships through the harbor city Midwater; a hero starts in Haven or Driftholm), instanced dungeons and bosses. (A side-view platformer mode existed and was removed on
 2026-12-21; it is in git history.)
 
 Original game. The feel is inspired by Shining Soul II (GBA), Realm of the Mad God, World of
@@ -35,7 +35,7 @@ Read these before working on a feature:
 - Resolution: 480×270 internal viewport, integer-scaled. Stretch mode `canvas_items`, aspect
   `keep`, nearest filtering.
 - Tile grid: **16×16**. All art is original: the atlas `assets/tilesets/world_atlas.png`
-  (16×177 slots) and the hero sheet `assets/sprites/characters.png` (24×24 native pixel
+  (16×216 slots) and the hero sheet `assets/sprites/characters.png` (24×24 native pixel
   frames), generated
   by `tools/build_art.gd` from `assets/_source/palette.gpl` and the pixel maps in
   `assets/_source/art/*.txt` and `assets/_source/heroes/*.txt`. Style rules and the slot map are in
@@ -139,14 +139,14 @@ folder. One-off tools: `nix shell nixpkgs#xvfb-run`, `nix shell --inputs-from . 
   (needs ffmpeg; about a minute for all), then `godot --headless --import`
 - Tileset + test room: `godot --headless -s tools/build_test_room.gd` (also defines the tile
   collision: SOLID, PROPS)
-- Open world (layouts: `tools/content/world_layout.gd` with Haven, `amber_layout.gd`, `midwater_layout.gd`, `skerry_layout.gd`):
-  `godot --headless -s tools/build_world.gd [-- <hearthlands|amberlands|midwater|skerrows>]` (writes the land's map,
+- Open world (layouts: `tools/content/world_layout.gd` with Haven, `amber_layout.gd`, `midwater_layout.gd`, `skerry_layout.gd`, `maw_layout.gd`):
+  `godot --headless -s tools/build_world.gd [-- <hearthlands|amberlands|midwater|skerrows|greenmaw>]` (writes the land's map,
   scene, `data/zones/` and map picture; then `godot --headless --import`)
   · Dungeons:
   `godot --headless -s tools/build_dungeons.gd [-- <burrows|hollow|heart|cistern|tombs|belfry|gullet>]`
 - Content: `godot --headless -s tools/build_content.gd` (OVERWRITES `data/`; normally edit the
   .tres instead)
-- Top-down bot: `godot --headless --path . -s tools/autoplay.gd -- <secs> <class> [hub|meadow|wood|mire|ridge|coast|palms|dunes|mesa|drift|kelp|bell|storm] [noecho] [noskills] [nointerrupt] [notalents] [build=<talent key>,..] [lv<N>] [gear=<0-4>] [gather] [fish] [night|dusk]`
+- Top-down bot: `godot --headless --path . -s tools/autoplay.gd -- <secs> <class> [hub|meadow|wood|mire|ridge|coast|palms|dunes|mesa|drift|kelp|bell|storm|fern|bloom|drum|thunder] [noecho] [noskills] [nointerrupt] [notalents] [build=<talent key>,..] [lv<N>] [gear=<0-4>] [gather] [fish] [night|dusk]`
   (hunts path with A* and get a zone weapon; it prints `xp_min` for balance checks;
   `gather` also picks herb patches, works veins and skins bodies and prints `harvests`, `veins` and `skins`; `fish` casts at ripples and prints `fish=`; `meal=<dish>` eats that dish first; `night` starts at
   22:00, `dusk` at 19:00; it casts class skills when they fit and prints `skills=`,
@@ -190,7 +190,7 @@ Milestones 0–2 are done. Milestone 3 (vertical slice) is mostly done:
   (equippable powers), talents, WoW-style bags, inventory sort, rarer drops, Mining and
   Blacksmithing (bars, a metal armor set per ore, better pickaxes, improving and rerolling gear),
   Skinning and Leatherworking (light armor, robes, bags, patches, a quiver, at workbenches),
-  Fishing (ripples, a float to watch, big fish that fight), Cooking (30 dishes at the campfire pots, one bonus for ten minutes), your own camp (a campfire, tent or full camp almost anywhere outdoors), Herbalism and Alchemy (potions brewed from the zones' herbs). Materials have their own pouch.
+  Fishing (ripples, a float to watch, big fish that fight), Cooking (35 dishes at the campfire pots, one bonus for ten minutes), your own camp (a campfire, tent or full camp almost anywhere outdoors), Herbalism and Alchemy (potions brewed from the zones' herbs). Materials have their own pouch.
 - **Art:** an original style (dark caves, warm earth, chibi heroes, soft tinted outlines);
   blended dual-grid terrain, small hand-drawn heroes (~18 px, front/back/side
   views, idle/walk/attack/hurt/roll), animated doors, torches,
@@ -206,8 +206,11 @@ Milestones 0–2 are done. Milestone 3 (vertical slice) is mostly done:
 - **The Skerrows** (levels 1–12): the second starting land, four islands joined by bridges. Driftholm
   (shop, stash, forge, cauldron, workbench), Kelpmoor, Bellcliff and Stormshoal, ten enemies, 16 quests, four
   herbs, 46 pieces of tier 1 gear. Its dungeons, the Drowned Belfry and the Gullet, have 46 more (27 of tier 2).
+- **The Greenmaw** (levels 4–16): a jungle over ruins, reached by ship. Vinewharf (shop, stash, forge, cauldron,
+  workbench), Fernreach, Blossomdeep, Drumhollow and Thunderroot, twelve enemies, 17 quests, four herbs,
+  46 pieces of gear (tier 1 south of the river, tier 2 north). Its dungeons, the Honeyed Door and the Rootvault, are not built.
 - **Midwater:** the safe harbor island where all ships meet (shop, stash, forge, cauldron, inn,
-  lighthouse, two quests). Level cap 50; the plan for ten more lands is in `docs/OPEN_WORLD.md`.
+  lighthouse, two quests). Level cap 50; the plan for nine more lands is in `docs/OPEN_WORLD.md`.
 
 Key hooks:
 - **Lands:** `Lands.ALL` (id → name, scene, picture); the hero's is `Character.land`. A land is a
@@ -371,7 +374,7 @@ Key hooks:
 - **Boss art:** solid models (`tools/content/boss_models_*.gd`, `BossCanvas`, `BossPose`) drawn from
   three views into `bosses.png` by build_bosses; layout in `BossSheet`, played by `BossAnimator`
   (also `rear`, `charge`, `release`, `roar`). A new boss needs a model and a row in `BossSheet`.
-- **Gear pool:** 461 pieces, common to legendary (162 of them only from dungeon bosses, 156 of tier 2, 30 leather ones only from workbenches). Weapons and drop chances per rarity:
+- **Gear pool:** 507 pieces, common to legendary (162 of them only from dungeon bosses, 179 of tier 2, 30 leather ones only from workbenches). Weapons and drop chances per rarity:
   `tools/content/weapon_content.gd` (`gear` table for early zones, `gear_fine` from level 5).
   Legendaries have a power: `EquipmentData.specials` (the same names talents use; worn gear is
   added into `TalentBook.value`) + `power_text`, and `made_for` a class (drops lean to it,
@@ -382,7 +385,7 @@ Key hooks:
   `legendary_sets.gd`); the build writes `EquipmentData.set_id`. Shown by `ItemTooltip.set_lines`.
 
 Next (from the roadmap):
-- The next lands: see "Lands" in `docs/OPEN_WORLD.md`. First the Greenmaw and
-  the Kiln.
+- The next lands: see "Lands" in `docs/OPEN_WORLD.md`. First the Greenmaw's
+  dungeons and the Kiln.
 - Audio: tune by ear; art follow-ups.
 - Talent wheel follow-ups: saved builds; the mage in the raid.

@@ -111,7 +111,7 @@ func test_midwater_has_what_a_city_needs() -> void:
 	await _sail_to(MID)
 	assert_eq(world.merchant_shop.id, &"midwater_chandlery")
 	var screen: CraftScreen = world.get_node(^"CraftScreen")
-	for bench_name: String in ["Forge", "Cauldron"]:
+	for bench_name: String in ["Forge", "Cauldron", "Workbench"]:
 		var bench: Npc = world.get_node(NodePath("World/" + bench_name))
 		bench.interacted.emit(bench)
 		assert_true(screen.is_open(), bench_name)
@@ -119,7 +119,7 @@ func test_midwater_has_what_a_city_needs() -> void:
 		for recipe: RecipeData in screen.book.recipes:
 			assert_false(made.has(recipe.output.id), "%s is listed once" % recipe.output.id)
 			made[recipe.output.id] = true
-		for town: String in ["haven", "amber", "skerry"]:
+		for town: String in ["haven", "amber", "skerry", "maw"]:
 			var book: RecipeBook = load(
 				"res://data/crafting/%s_%s.tres" % [town, bench_name.to_lower()]
 			)

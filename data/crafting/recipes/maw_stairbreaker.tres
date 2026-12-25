@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_k3ypv"]
+[ext_resource type="Resource" path="res://data/items/steel_bar.tres" id="2_qmoh7"]
+[ext_resource type="Resource" path="res://data/items/coal.tres" id="3_ysgmg"]
+[ext_resource type="Resource" path="res://data/items/stairbreaker.tres" id="4_gybwg"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="5_tgpxf"]
+
+[sub_resource type="Resource" id="Resource_iutn4"]
+script = ExtResource("1_k3ypv")
+item = ExtResource("2_qmoh7")
+count = 4
+
+[sub_resource type="Resource" id="Resource_nwpl4"]
+script = ExtResource("1_k3ypv")
+item = ExtResource("3_ysgmg")
+count = 2
+
+[resource]
+script = ExtResource("5_tgpxf")
+id = &"maw_stairbreaker"
+output = ExtResource("4_gybwg")
+ingredients = Array[ExtResource("1_k3ypv")]([SubResource("Resource_iutn4"), SubResource("Resource_nwpl4")])
+gold_cost = 40
+skill_level = 3
+xp = 90

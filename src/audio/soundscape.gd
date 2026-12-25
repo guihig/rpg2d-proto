@@ -39,6 +39,11 @@ const PLACES: Dictionary[StringName, Array] = {
 	&"kelpmoor": [&"marsh", &"marsh", &"mud"],
 	&"bellcliff": [&"shore", &"shore", &"grass"],
 	&"stormshoal": [&"ridge", &"ridge", &"stone"],
+	&"vinewharf": [&"wood", &"night", &"stone"],
+	&"fernreach": [&"wood", &"night", &"grass"],
+	&"blossomdeep": [&"meadow", &"night", &"grass"],
+	&"drumhollow": [&"wood", &"marsh", &"mud"],
+	&"thunderroot": [&"ridge", &"ridge", &"grass"],
 	&"burrows": [&"cave", &"cave", &"stone"],
 	&"hollow": [&"cave", &"cave", &"stone"],
 	&"heart": [&"deep", &"deep", &"stone"],
@@ -54,10 +59,19 @@ const SHARED: Dictionary[StringName, StringName] = {
 	&"midwater_isle": &"midwater",
 	&"driftholm": &"driftholm_town",
 	&"stormshoal": &"kelpmoor",
+	&"fernreach": &"vinewharf",
+	&"thunderroot": &"drumhollow",
 }
 ## Regions that keep their own music at night (they are dark enough by day).
 const OWN_NIGHTS: Array[StringName] = [
-	&"mirefen", &"ashen_ridge", &"gildsand", &"redstep_mesa", &"kelpmoor", &"stormshoal"
+	&"mirefen",
+	&"ashen_ridge",
+	&"gildsand",
+	&"redstep_mesa",
+	&"kelpmoor",
+	&"stormshoal",
+	&"drumhollow",
+	&"thunderroot"
 ]
 
 var mix: SoundMix

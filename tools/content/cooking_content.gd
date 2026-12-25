@@ -25,6 +25,66 @@ const FOOD: Array[Array] = [
 	[&"onion", "Onion", 0, 2, "Nobody is crying. It's the onion."],
 	[&"spices", "Spices", 0, 5, "Red, yellow and a black one nobody names."],
 ]
+## The Greenmaw's food and dishes, whose icons are in a row of their own (ICONS).
+const MAW_FOOD: Array[Array] = [
+	[&"honeycomb", "Honeycomb", 1, 12, "The honeyguards want it back."],
+]
+const MAW_DISHES: Array[Array] = [
+	[
+		&"snapleaf_wrap",
+		"Snapleaf in Fern",
+		0,
+		5,
+		{HP: 5, MP: 4},
+		{&"snapleaf": 1, &"fiddlehead": 1},
+		"You eat the wrapping too."
+	],
+	[
+		&"betta_tartlet",
+		"Betta Tartlet",
+		1,
+		7,
+		{CRIT: 0.04, MP: 5},
+		{&"petal_betta": 1, &"flour": 1, &"nectarcup": 1},
+		"Too pretty to eat. Eat it anyway."
+	],
+	[
+		&"honeyed_ham",
+		"Honeyed Ham",
+		1,
+		8,
+		{HP: 7, ATK: 1.5},
+		{&"boar_meat": 2, &"honeycomb": 1, &"salt": 1},
+		"Sticky up to the elbows."
+	],
+	[
+		&"clear_soup",
+		"Very Clear Soup",
+		1,
+		10,
+		{MAG: 2.5, HP: 5},
+		{&"glass_catfish": 1, &"hushcap": 1, &"onion": 1},
+		"There is a fish in it. Trust us."
+	],
+	[
+		&"elder_platter",
+		"The Elder's Platter",
+		3,
+		13,
+		{HP: 9, DEF: 8},
+		{&"river_elder": 1, &"honeycomb": 1, &"spices": 2},
+		"Everyone stands up when it's carried in."
+	],
+]
+## Food and dish -> atlas cell.
+const ICONS: Dictionary[StringName, Vector2i] = {
+	&"honeycomb": Vector2i(8, 213),
+	&"snapleaf_wrap": Vector2i(9, 213),
+	&"betta_tartlet": Vector2i(10, 213),
+	&"honeyed_ham": Vector2i(11, 213),
+	&"clear_soup": Vector2i(12, 213),
+	&"elder_platter": Vector2i(13, 213),
+}
 const BOUGHT: Array[StringName] = [&"salt", &"flour", &"egg", &"onion", &"spices"]
 ## Who sells them.
 const SHOPS: Array[StringName] = [
@@ -32,6 +92,7 @@ const SHOPS: Array[StringName] = [
 	&"skerry_merchant",
 	&"midwater_chandlery",
 	&"amber_merchant",
+	&"maw_merchant",
 	&"burrows_trader",
 	&"hollow_trader",
 	&"cistern_trader",
@@ -54,6 +115,8 @@ const DROPS: Dictionary[StringName, Array] = {
 	&"tide_crab": [&"crab_claw", 0.45],
 	&"bell_louse": [&"crab_claw", 0.25],
 	&"dune_skitter": [&"skitter_leg", 0.45],
+	&"mudsnout": [&"boar_meat", 0.55],
+	&"honeyguard": [&"honeycomb", 0.4],
 }
 const HP: StringName = &"max_hp"
 const MP: StringName = &"max_mp"
@@ -425,14 +488,16 @@ func _init(builder: Object) -> void:
 
 ## Adds the ingredients and the dishes to `items`. Needs the fish and the herbs.
 func build_items(items: Dictionary[StringName, ItemData]) -> void:
-	for i: int in FOOD.size():
-		var food: ItemData = _fill(ItemData.new(), FOOD[i], i)
-		food.value = FOOD[i][3]
+	var foods: Array[Array] = FOOD + MAW_FOOD
+	for i: int in foods.size():
+		var food: ItemData = _fill(ItemData.new(), foods[i], i)
+		food.value = foods[i][3]
 		food.stack_size = 99
-		food.description = FOOD[i][4]
+		food.description = foods[i][4]
 		items[food.id] = _save(food, "res://data/items/%s.tres" % food.id)
-	for i: int in DISHES.size():
-		var def: Array = DISHES[i]
+	var dishes: Array[Array] = DISHES + MAW_DISHES
+	for i: int in dishes.size():
+		var def: Array = dishes[i]
 		var dish: MealData = _fill(MealData.new(), def, FOOD.size() + 1 + i)
 		dish.stack_size = 10
 		dish.description = def[6]
@@ -466,7 +531,7 @@ func build_rest(items: Dictionary[StringName, ItemData]) -> void:
 	book.display_name = "Campfire"
 	book.skill = &"cooking"
 	book.greeting = "The pot is hot. Meals are for before the fight."
-	for def: Array in DISHES:
+	for def: Array in DISHES + MAW_DISHES:
 		var recipe: RecipeData = RecipeData.new()
 		recipe.id = StringName("cook_%s" % def[0])
 		recipe.output = items[def[0]]
@@ -489,7 +554,8 @@ func _fill(item: ItemData, def: Array, cell: int) -> ItemData:
 	item.id = def[0]
 	item.display_name = def[1]
 	item.rarity = def[2]
-	item.icon = _builder.call(&"_icon", cell % 16, ROW + floori(cell / 16.0))
+	var at: Vector2i = ICONS.get(item.id, Vector2i(cell % 16, ROW + floori(cell / 16.0)))
+	item.icon = _builder.call(&"_icon", at.x, at.y)
 	return item
 
 

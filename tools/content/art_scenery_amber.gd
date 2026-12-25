@@ -691,6 +691,11 @@ func _sail_sign(sign: StringName, at: Vector2, cloth: Color) -> Color:
 			var arc: float = -7.0 * sin(clampf(wing / 13.0, 0.0, 1.0) * PI * 0.8)
 			if wing < 14.0 and absf(at.y - arc) < 2.6 - wing * 0.12:
 				return Color("33415e")
+		&"leaf":
+			var along: float = (at.x + at.y) * 0.7
+			var across: float = absf(at.x - at.y) * 0.7
+			if absf(along) < 13.0 and across < 6.5 * cos(along / 13.0 * PI * 0.5):
+				cloth = Color("2c6448") if across < 0.9 else Color("d6ee92")
 		&"wave":
 			if d < 13.0 and posmod(int(at.y + 2.5 * sin(at.x * 0.55)), 8) < 3:
 				return Color("f4ecd8")

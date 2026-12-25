@@ -74,7 +74,7 @@ two lands. Each land is one seamless map with its own towns, enemies, music and 
 | Midwater, the harbor island | safe | where all ships meet | built |
 | Hearthlands | 1–9 | Hearthmeadow 1–3, Whisperwood 3–5, Mirefen 5–7, Ashen Ridge 7–9 | built |
 | Skerrows, windy fishing islands (second start) | 1–12 | Driftholm 1–4, Kelpmoor 3–6, Bellcliff 6–9, Stormshoal 9–12 | built |
-| Greenmaw, a jungle over ruins | 4–16 | Fernreach 4–7, Blossomdeep 7–10, Drumhollow 10–13, Thunderroot 13–16 | – |
+| Greenmaw, a jungle over ruins | 4–16 | Fernreach 4–7, Blossomdeep 7–10, Drumhollow 10–13, Thunderroot 13–16 | built (dungeons to come) |
 | Amberlands | 9–15 | Saltwind Coast 9–11, Palmshade 10–12, Gildsand 11–13, Redstep Mesa 13–15 | built except its raid, the Kiln |
 | Russet Marches, endless autumn | 13–25 | Applemere 13–16, Bannerfield 16–19, Crowgate 19–22, the Broken Crown 22–25 | – |
 | Rimelands, frozen north | 14–25 | Pinefall 14–17, Glasswater 17–20, the White Stair 20–23, Stormcrown 22–25 | – |
@@ -90,7 +90,7 @@ Dungeons: two per land. Raids: the Warden's Heart 9 (built), the Kiln 15, the Lo
 (Rimelands), the Last Lantern 33 (Duskmere), the Beating Dark 40 (Giantsfall), and three at 50:
 the Eye of the Storm (Skyfold), the Glass Throne (Everburn), the Final Word (Unwritten).
 
-Order: the Greenmaw and the Kiln; Russet Marches and Rimelands; Undertide and
+Order: the Greenmaw's dungeons and the Kiln; Russet Marches and Rimelands; Undertide and
 Duskmere; Brass Reach and Giantsfall; Skyfold, Everburn, Unwritten.
 
 - **Code:** `Lands` lists them (name, scene, map picture); `Character.land` is where the hero is.
@@ -105,6 +105,10 @@ Duskmere; Brass Reach and Giantsfall; Skyfold, Everburn, Unwritten.
 - **The Skerrows** (`skerry_layout.gd`, `driftholm_painter.gd`, `skerry_content.gd`,
   `skerry_items.gd`): four islands (`COAST` and `MORE_COASTS`) joined by bridges (`PIERS`). A new hero
   picks a home, Haven or Driftholm (`Lands.HOMES`, the last row of the character creator).
+- **The Greenmaw** (`maw_layout.gd`, `vinewharf_painter.gd`, `maw_content.gd`, `maw_items.gd`): one
+  island bent around a bay, a river between Blossomdeep and Drumhollow with one bridge. Reached by
+  ship. It crosses the border between gear tiers: Fernreach and Blossomdeep drop tier 1, Drumhollow
+  and Thunderroot tier 2.
 - **Gear follows levels:** `GearTiers.LAST_LEVEL` says which levels a tier covers (9, 15, 24, 32,
   41, 50). An enemy above its table's tier drops the next tier's gear of the same rarity; nothing
   gets weaker. Zones of the same level in two lands share a tier.
@@ -116,7 +120,8 @@ Duskmere; Brass Reach and Giantsfall; Skyfold, Everburn, Unwritten.
   marsh stays as it was); `"pool_grain"` in a zone style sets their size.
 - **Dungeon mouths:** in the Amberlands the Cistern Steps (Palmshade) and the Hourglass Tombs
   (Gildsand); the Kiln is still only a landmark. In the Skerrows the Drowned Belfry (Bellcliff) and
-  the Gullet (Stormshoal).
+  the Gullet (Stormshoal). In the Greenmaw the Honeyed Door (Blossomdeep) and the Rootvault
+  (Thunderroot) are landmarks until they are built.
 - Tests: `tests/integration/test_amberlands.gd`, and `land_checks.gd` runs the seamless-world
   checks on every land.
 

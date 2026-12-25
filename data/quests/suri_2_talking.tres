@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_7epcf"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_lkywp"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="3_wiruu"]
+
+[sub_resource type="Resource" id="Resource_27t50"]
+script = ExtResource("1_7epcf")
+kind = 2
+target = &"talking_ground"
+label = "Find the Talking Ground"
+
+[sub_resource type="Resource" id="Resource_b0oga"]
+script = ExtResource("1_7epcf")
+target = &"drumhand"
+count = 6
+label = "Drumhands silenced"
+
+[sub_resource type="Resource" id="Resource_rux8b"]
+script = ExtResource("1_7epcf")
+target = &"idolcat"
+count = 4
+label = "Idolcats broken"
+
+[resource]
+script = ExtResource("3_wiruu")
+id = &"suri_2_talking"
+title = "The Talking Ground"
+giver = "Listener Suri"
+objectives = Array[ExtResource("1_7epcf")]([SubResource("Resource_27t50"), SubResource("Resource_b0oga"), SubResource("Resource_rux8b")])
+requires = Array[StringName]([&"suri_1_masks"])
+offer_lines = PackedStringArray("North-east, three great drums. The masked ones ask, and the ground answers.", "Last night it answered twice. Silence six of the drummers. Mid-beat, if you can.", "And the stone cats that sleep there don\'t sleep. Break four.")
+reminder_lines = PackedStringArray("North-east to the Talking Ground. Interrupt the beat that heals them.")
+complete_lines = PackedStringArray("It stopped. ...No. It moved. It\'s coming from the west now. From the storm.")
+reward_gold = 290
+reward_xp = 760
+reward_gear_rarity = 3
+reward_gear_tier = 2

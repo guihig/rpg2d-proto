@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_2srqw"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_vudoj"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_wr47o"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_vjmpe"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sb5og"]
+atlas = ExtResource("2_vudoj")
+region = Rect2(224, 3360, 16, 16)
+
+[sub_resource type="Resource" id="Resource_xgty2"]
+script = ExtResource("3_wr47o")
+stat = &"defense"
+flat = 4.0
+
+[sub_resource type="Resource" id="Resource_3ldf2"]
+script = ExtResource("3_wr47o")
+stat = &"move_speed"
+percent = 0.03
+
+[resource]
+script = ExtResource("4_vjmpe")
+slot = 8
+modifiers = Array[ExtResource("3_wr47o")]([SubResource("Resource_xgty2"), SubResource("Resource_3ldf2")])
+affix_pool = ExtResource("1_2srqw")
+look = &"drumhide_boots"
+tier = 2
+id = &"drumhide_boots"
+display_name = "Drumhide Boots"
+icon = SubResource("AtlasTexture_sb5og")
+rarity = 2
+value = 120
+description = "Boom, boom, softly."

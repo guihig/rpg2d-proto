@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_1ei0c"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_aviiq"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_0b1wl"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_tmdvt"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wjsq4"]
+atlas = ExtResource("2_aviiq")
+region = Rect2(208, 3360, 16, 16)
+
+[sub_resource type="Resource" id="Resource_la1ay"]
+script = ExtResource("3_0b1wl")
+stat = &"defense"
+flat = 5.0
+
+[sub_resource type="Resource" id="Resource_eobl6"]
+script = ExtResource("3_0b1wl")
+stat = &"max_hp"
+flat = 5.0
+
+[resource]
+script = ExtResource("4_tmdvt")
+slot = 7
+modifiers = Array[ExtResource("3_0b1wl")]([SubResource("Resource_la1ay"), SubResource("Resource_eobl6")])
+affix_pool = ExtResource("1_1ei0c")
+look = &"drumhide_kilt"
+tier = 2
+id = &"drumhide_kilt"
+display_name = "Drumhide Kilt"
+icon = SubResource("AtlasTexture_wjsq4")
+rarity = 2
+value = 120
+description = "Stripes for every dance survived."

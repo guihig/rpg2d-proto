@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_bomnu"]
+[ext_resource type="Resource" path="res://data/items/mudsnout_hide.tres" id="2_0m0wy"]
+[ext_resource type="Resource" path="res://data/items/fiddlehead.tres" id="3_2bx4h"]
+[ext_resource type="Resource" path="res://data/items/travelers_satchel.tres" id="4_j5esx"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="5_awkxl"]
+
+[sub_resource type="Resource" id="Resource_uxuev"]
+script = ExtResource("1_bomnu")
+item = ExtResource("2_0m0wy")
+count = 4
+
+[sub_resource type="Resource" id="Resource_kghk4"]
+script = ExtResource("1_bomnu")
+item = ExtResource("3_2bx4h")
+count = 3
+
+[resource]
+script = ExtResource("5_awkxl")
+id = &"maw_travelers_satchel"
+output = ExtResource("4_j5esx")
+ingredients = Array[ExtResource("1_bomnu")]([SubResource("Resource_uxuev"), SubResource("Resource_kghk4")])
+gold_cost = 20
+skill = &"leatherworking"
+skill_level = 2
+xp = 60

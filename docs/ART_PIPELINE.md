@@ -132,7 +132,7 @@ by `tools/build_test_room.gd`. After changing tiles, rebuild the maps that use t
 ## Scenery sheet (outdoor trees, rocks, plants, caves, cliffs)
 `assets/tilesets/scenery.png` (512×1184) is its own sheet, the tileset's source 1, so it can
 change without touching the atlas. Drawn by `tools/content/art_scenery.gd` (trees) and
-`art_scenery_props.gd` (the rest), and `art_scenery_amber.gd` for the desert, `art_scenery_harbor.gd` for Midwater, `art_scenery_skerry.gd` for the Skerrows; slots, sizes and kinds are in `scenery_sheet.gd`; colors are
+`art_scenery_props.gd` (the rest), and `art_scenery_amber.gd` for the desert, `art_scenery_harbor.gd` for Midwater, `art_scenery_skerry.gd` for the Skerrows, `art_scenery_maw.gd` for the Greenmaw (from row 80 of the sheet); slots, sizes and kinds are in `scenery_sheet.gd`; colors are
 named ramps (`leaf0`–`leaf5`…) in `assets/_source/scenery.gpl`, also used by the outdoor ground
 and water.
 - **Look:** pixel art with a cartoon shape. Crowns are piles of round lobes, shingled with leaf
@@ -214,6 +214,11 @@ Slots kept the roles of the old placeholder atlas, so maps and scenes didn't mov
 | rows 169–170 | icons of their armor (`GearLooksDeeps`, `heroes/gear_deeps.txt`) |
 | row 171 | the Gullet's bile (ramp `bile0–3`) |
 | rows 172–176 | camps (`assets/_source/art/camping.txt`): kit icons, branches, chest, drying rack, both tents, the bare fire |
+| rows 178–199 | kept for house plots and farming |
+| rows 200–208 | the Greenmaw's ground: jungle, petal meadow, hollow moss and storm soil |
+| row 209 | its herbs, potions, hides and fish (`assets/_source/art/maw.txt`) |
+| rows 210–211 | icons of its armor (`GearLooksMaw`, `heroes/gear_maw.txt`) |
+| rows 212–213 | its weapons, then its kitchen; rows 214–215 are free |
 
 **HUD** (`assets/ui/hud.png`, 256×128): carved wood and brass, painted by
 `tools/content/art_hud.gd` as part of build_art; `HudSheet` (`src/ui/hud/hud_sheet.gd`) holds

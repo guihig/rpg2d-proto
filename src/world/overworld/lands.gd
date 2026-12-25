@@ -38,7 +38,17 @@ const ALL: Dictionary[StringName, Dictionary] = {
 		"port": "Driftholm",
 		"levels": Vector2i(1, 12),
 		"chart": Vector2(66, 34),
-		"near": [&"hearthlands"],
+		"near": [&"hearthlands", &"greenmaw"],
+	},
+	&"greenmaw":
+	{
+		"name": "The Greenmaw",
+		"scene": "res://src/world/overworld/greenmaw.tscn",
+		"picture": "res://assets/sprites/world_map_greenmaw.png",
+		"port": "Vinewharf",
+		"levels": Vector2i(4, 16),
+		"chart": Vector2(216, 44),
+		"near": [&"skerrows"],
 	},
 	&"amberlands":
 	{

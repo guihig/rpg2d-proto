@@ -203,6 +203,8 @@ const LOOKS: Dictionary[StringName, Array] = {
 	&"seed": ["barkling_seeds", "rootknot_seeds", "frondling_seeds"],
 	&"knife": ["cutter_knife", "vow_sweep", "captain_crescent", "jack_hook"],
 	&"net": ["netter_net"],
+	&"dart": ["dartling_darts", "honeyguard_sting", "quill_fan"],
+	&"spark": ["toad_arc", "toad_static"],
 	&"stone":
 	[
 		"gnawjaw_dirt",
@@ -241,7 +243,9 @@ const LOOKS: Dictionary[StringName, Array] = {
 		"glimmer_lure",
 		"glimmer_spit",
 		"bell_toll",
-		"hunger_lantern"
+		"hunger_lantern",
+		"drum_ring",
+		"drum_roll"
 	],
 	&"harpoon": ["wrecker_harpoon"],
 	&"glass": ["glass_shards", "glass_burst", "glass_spiral"],
@@ -263,7 +267,7 @@ const LOOKS: Dictionary[StringName, Array] = {
 		"witch_ring",
 		"moray_spit"
 	],
-	&"petal": ["matron_bloom", "matron_petals", "matron_spiral"],
+	&"petal": ["matron_bloom", "matron_petals", "matron_spiral", "moth_storm", "moth_flutter"],
 	&"sand": ["wraith_gust", "wraith_storm", "captain_ring", "king_dial", "king_hands"],
 	&"gloom":
 	[

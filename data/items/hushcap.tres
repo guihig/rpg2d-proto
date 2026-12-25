@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="1_ctk8y"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_nttpd"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kmr1u"]
+atlas = ExtResource("1_ctk8y")
+region = Rect2(96, 3344, 16, 16)
+
+[resource]
+script = ExtResource("2_nttpd")
+id = &"hushcap"
+display_name = "Hushcap"
+icon = SubResource("AtlasTexture_kmr1u")
+rarity = 1
+stack_size = 99
+value = 15
+description = "It swallows every sound around it."

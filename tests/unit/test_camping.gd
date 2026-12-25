@@ -132,7 +132,7 @@ func test_a_save_from_before_camps_loads() -> void:
 
 
 func test_every_home_has_a_bench_for_both_kits() -> void:
-	for bench: String in ["haven", "skerry", "amber", "midwater"]:
+	for bench: String in ["haven", "skerry", "amber", "maw", "midwater"]:
 		var book: RecipeBook = load("res://data/crafting/%s_workbench.tres" % bench)
 		for id: StringName in [&"tent_kit", &"camp_kit"]:
 			var made: bool = book.recipes.any(func(r: RecipeData) -> bool: return r.output.id == id)

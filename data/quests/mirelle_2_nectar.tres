@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_84nse"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_prtv7"]
+[ext_resource type="Resource" path="res://data/items/nectar_draught.tres" id="3_qi3jy"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="4_rvq56"]
+
+[sub_resource type="Resource" id="Resource_3je6l"]
+script = ExtResource("1_84nse")
+kind = 1
+target = &"nectarcup"
+count = 5
+label = "Nectarcups"
+
+[sub_resource type="Resource" id="Resource_7yvkg"]
+script = ExtResource("1_84nse")
+kind = 3
+target = &"nectar_draught"
+count = 2
+label = "Draughts brewed"
+
+[resource]
+script = ExtResource("4_rvq56")
+id = &"mirelle_2_nectar"
+title = "Carry It Level"
+giver = "Mirelle Sapwell"
+objectives = Array[ExtResource("1_84nse")]([SubResource("Resource_3je6l"), SubResource("Resource_7yvkg")])
+requires = Array[StringName]([&"mirelle_1_ferns"])
+offer_lines = PackedStringArray("In Blossomdeep there\'s a flower that fills itself like a cup. Bring five.", "Then brew two draughts at my cauldron. Three cups each. Don\'t lick the spoon.")
+reminder_lines = PackedStringArray("Five nectarcups from Blossomdeep, and two draughts from my cauldron.")
+complete_lines = PackedStringArray("You licked the spoon. No, no. Everyone does. That\'s how I know it\'s right.")
+reward_gold = 110
+reward_xp = 260
+reward_items = Array[ExtResource("2_prtv7")]([ExtResource("3_qi3jy"), ExtResource("3_qi3jy")])

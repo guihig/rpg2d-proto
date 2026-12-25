@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_sdmsj"]
+[ext_resource type="Resource" path="res://data/items/mudsnout_hide.tres" id="2_urcle"]
+[ext_resource type="Resource" path="res://data/items/hushcap.tres" id="3_riqrc"]
+[ext_resource type="Resource" path="res://data/items/raw_amber.tres" id="4_ba4wh"]
+[ext_resource type="Resource" path="res://data/items/drumhide_vest.tres" id="5_k2yb8"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_85uwu"]
+
+[sub_resource type="Resource" id="Resource_i35ip"]
+script = ExtResource("1_sdmsj")
+item = ExtResource("2_urcle")
+count = 12
+
+[sub_resource type="Resource" id="Resource_jo2ob"]
+script = ExtResource("1_sdmsj")
+item = ExtResource("3_riqrc")
+count = 5
+
+[sub_resource type="Resource" id="Resource_w54u0"]
+script = ExtResource("1_sdmsj")
+item = ExtResource("4_ba4wh")
+count = 4
+
+[resource]
+script = ExtResource("6_85uwu")
+id = &"maw_drumhide_vest"
+output = ExtResource("5_k2yb8")
+ingredients = Array[ExtResource("1_sdmsj")]([SubResource("Resource_i35ip"), SubResource("Resource_jo2ob"), SubResource("Resource_w54u0")])
+gold_cost = 220
+skill = &"leatherworking"
+skill_level = 10
+xp = 330

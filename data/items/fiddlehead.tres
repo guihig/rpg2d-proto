@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="1_118ap"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_jmmek"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_11ui2"]
+atlas = ExtResource("1_118ap")
+region = Rect2(64, 3344, 16, 16)
+
+[resource]
+script = ExtResource("2_jmmek")
+id = &"fiddlehead"
+display_name = "Fiddlehead"
+icon = SubResource("AtlasTexture_11ui2")
+stack_size = 99
+value = 5
+description = "Rolled up tight. It will open when it's ready, not before."

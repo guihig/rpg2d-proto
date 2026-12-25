@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_mg06w"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_ddhde"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="3_kkwmy"]
+
+[sub_resource type="Resource" id="Resource_jikef"]
+script = ExtResource("1_mg06w")
+kind = 2
+target = &"green_stair"
+label = "Find the Green Stair"
+
+[sub_resource type="Resource" id="Resource_sx4nu"]
+script = ExtResource("1_mg06w")
+target = &"snapfern"
+count = 6
+label = "Snapferns cut back"
+
+[resource]
+script = ExtResource("3_kkwmy")
+id = &"idris_2_stair"
+title = "The Green Stair"
+giver = "Fernkeeper Idris"
+objectives = Array[ExtResource("1_mg06w")]([SubResource("Resource_jikef"), SubResource("Resource_sx4nu")])
+requires = Array[StringName]([&"idris_1_darts"])
+offer_lines = PackedStringArray("South-east of here is a stair as tall as the trees. Somebody built it.", "The jungle ate the somebody. It still can\'t quite swallow the stair.", "Go and see if it\'s winning. And cut back six snapferns, they sit on the steps.")
+reminder_lines = PackedStringArray("The Green Stair, south-east. A fern that doesn\'t sway in the wind isn\'t a fern.")
+complete_lines = PackedStringArray("Forty steps? There were forty-one. ...It\'s chewing.")
+reward_gold = 110
+reward_xp = 240
+reward_gear_rarity = 2

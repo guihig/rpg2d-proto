@@ -25,6 +25,10 @@ const HEATH_ROW: int = 133
 const SHINGLE_ROW: int = 134
 const TURF_PLATEAU_ROW: int = 135
 const SHINGLE_PLATEAU_ROW: int = 136
+const JUNGLE_PLATEAU_ROW: int = 204
+const THUNDER_PLATEAU_ROW: int = 206
+const BLOOM_PLATEAU_ROW: int = 207
+const MOULD_PLATEAU_ROW: int = 208
 const TILE: int = 16
 ## Rows between a terrain's variants (see art_terrain.gd).
 const VARIANT_OFFSET: int = 5

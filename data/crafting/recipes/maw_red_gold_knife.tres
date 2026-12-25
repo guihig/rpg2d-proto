@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_dyut6"]
+[ext_resource type="Resource" path="res://data/items/red_gold_bar.tres" id="2_24btc"]
+[ext_resource type="Resource" path="res://data/items/sparktoad_skin.tres" id="3_iharp"]
+[ext_resource type="Resource" path="res://data/items/opal.tres" id="4_a1obu"]
+[ext_resource type="Resource" path="res://data/items/red_gold_knife.tres" id="5_ovray"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_0d3r3"]
+
+[sub_resource type="Resource" id="Resource_ak2kp"]
+script = ExtResource("1_dyut6")
+item = ExtResource("2_24btc")
+count = 2
+
+[sub_resource type="Resource" id="Resource_rl2y3"]
+script = ExtResource("1_dyut6")
+item = ExtResource("3_iharp")
+
+[sub_resource type="Resource" id="Resource_eucw1"]
+script = ExtResource("1_dyut6")
+item = ExtResource("4_a1obu")
+
+[resource]
+script = ExtResource("6_0d3r3")
+id = &"maw_red_gold_knife"
+output = ExtResource("5_ovray")
+ingredients = Array[ExtResource("1_dyut6")]([SubResource("Resource_ak2kp"), SubResource("Resource_rl2y3"), SubResource("Resource_eucw1")])
+gold_cost = 360
+skill_level = 11
+xp = 500

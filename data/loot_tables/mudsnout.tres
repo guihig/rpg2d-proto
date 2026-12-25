@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="LootTable" format=3]
+
+[ext_resource type="Script" path="res://src/items/loot_entry.gd" id="1_e4qw7"]
+[ext_resource type="Resource" path="res://data/loot_tables/potions.tres" id="2_uwuca"]
+[ext_resource type="Resource" path="res://data/loot_tables/gear.tres" id="3_7myfm"]
+[ext_resource type="Resource" path="res://data/items/iron_ore.tres" id="4_0xg6e"]
+[ext_resource type="Script" path="res://src/items/loot_table.gd" id="5_kci4p"]
+
+[sub_resource type="Resource" id="Resource_j3qxw"]
+script = ExtResource("1_e4qw7")
+sub_table = ExtResource("2_uwuca")
+weight = 3
+
+[sub_resource type="Resource" id="Resource_8l5f1"]
+script = ExtResource("1_e4qw7")
+sub_table = ExtResource("3_7myfm")
+
+[sub_resource type="Resource" id="Resource_6wf27"]
+script = ExtResource("1_e4qw7")
+item = ExtResource("4_0xg6e")
+max_count = 2
+
+[resource]
+script = ExtResource("5_kci4p")
+nothing_weight = 20
+entries = Array[ExtResource("1_e4qw7")]([SubResource("Resource_j3qxw"), SubResource("Resource_8l5f1"), SubResource("Resource_6wf27")])

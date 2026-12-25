@@ -177,7 +177,9 @@ Plan: "Lands" in `docs/OPEN_WORLD.md`.
   four herbs, two potions, 46 pieces of gear, music, and the choice of a home
 - [x] The Skerrows' dungeons: the Drowned Belfry (8–9) and the Gullet (11–12): two villages, seven
   bosses, eight enemies, six quests, 46 pieces of gear, five sets
-- [ ] The Greenmaw (4–16)
+- [x] The Greenmaw (4–16), a jungle over ruins: Vinewharf, four regions, twelve enemies, 17 quests,
+  four herbs, four fish, five dishes, 46 pieces of gear, music
+- [ ] The Greenmaw's dungeons: the Honeyed Door (9–10) and the Rootvault (15–16)
 - [ ] The Russet Marches and the Rimelands (to 25)
 - [ ] The Undertide and the Duskmere (to 33)
 - [ ] The Brass Reach and Giantsfall (to 40)

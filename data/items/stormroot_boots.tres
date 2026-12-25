@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_cbn75"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_7so5e"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_oqscl"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_vwjqi"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6ipr2"]
+atlas = ExtResource("2_7so5e")
+region = Rect2(48, 3376, 16, 16)
+
+[sub_resource type="Resource" id="Resource_cw6g7"]
+script = ExtResource("3_oqscl")
+stat = &"magic"
+flat = 2.0
+
+[sub_resource type="Resource" id="Resource_vbmqn"]
+script = ExtResource("3_oqscl")
+stat = &"defense"
+flat = 3.0
+
+[sub_resource type="Resource" id="Resource_vp0lg"]
+script = ExtResource("3_oqscl")
+stat = &"move_speed"
+percent = 0.04
+
+[resource]
+script = ExtResource("4_vwjqi")
+slot = 8
+modifiers = Array[ExtResource("3_oqscl")]([SubResource("Resource_cw6g7"), SubResource("Resource_vbmqn"), SubResource("Resource_vp0lg")])
+affix_pool = ExtResource("1_cbn75")
+look = &"stormroot_boots"
+tier = 2
+id = &"stormroot_boots"
+display_name = "Stormroot Boots"
+icon = SubResource("AtlasTexture_6ipr2")
+rarity = 3
+value = 300
+description = "Every step gives you a little push."

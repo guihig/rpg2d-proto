@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="1_qps7m"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_wsypy"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5odiu"]
+atlas = ExtResource("1_qps7m")
+region = Rect2(208, 3344, 16, 16)
+
+[resource]
+script = ExtResource("2_wsypy")
+id = &"petal_betta"
+display_name = "Petal Betta"
+icon = SubResource("AtlasTexture_5odiu")
+rarity = 1
+stack_size = 99
+value = 16
+description = "It dresses for the occasion."

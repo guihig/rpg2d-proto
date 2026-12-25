@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_otx0s"]
+[ext_resource type="Resource" path="res://data/items/mudsnout_hide.tres" id="2_qqgbn"]
+[ext_resource type="Resource" path="res://data/items/hushcap.tres" id="3_hclkj"]
+[ext_resource type="Resource" path="res://data/items/raw_amber.tres" id="4_gcsui"]
+[ext_resource type="Resource" path="res://data/items/drumhide_mask.tres" id="5_s4gnv"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_xrj6x"]
+
+[sub_resource type="Resource" id="Resource_7m1wp"]
+script = ExtResource("1_otx0s")
+item = ExtResource("2_qqgbn")
+count = 8
+
+[sub_resource type="Resource" id="Resource_m04e6"]
+script = ExtResource("1_otx0s")
+item = ExtResource("3_hclkj")
+count = 3
+
+[sub_resource type="Resource" id="Resource_jgy0t"]
+script = ExtResource("1_otx0s")
+item = ExtResource("4_gcsui")
+count = 2
+
+[resource]
+script = ExtResource("6_xrj6x")
+id = &"maw_drumhide_mask"
+output = ExtResource("5_s4gnv")
+ingredients = Array[ExtResource("1_otx0s")]([SubResource("Resource_7m1wp"), SubResource("Resource_m04e6"), SubResource("Resource_jgy0t")])
+gold_cost = 130
+skill = &"leatherworking"
+skill_level = 9
+xp = 240

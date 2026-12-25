@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Resource" path="res://data/loot_tables/snapfern.tres" id="1_gqvqa"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_a53uv"]
+[ext_resource type="Script" path="res://src/entities/enemies/enemy_data.gd" id="3_qpxcm"]
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="4_2hn7d"]
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="5_8rwyy"]
+
+[sub_resource type="Resource" id="Resource_warrd"]
+script = ExtResource("5_8rwyy")
+max_hp = 113
+attack = 3
+defense = 2
+move_speed = 40.0
+crit_chance = 0.0
+
+[resource]
+script = ExtResource("3_qpxcm")
+id = &"snapfern"
+display_name = "Snapfern"
+voice = &"plant"
+stats = SubResource("Resource_warrd")
+xp = 17
+skill_xp_scale = 0.25
+level = 6
+loot_table = ExtResource("1_gqvqa")
+gold_min = 3
+gold_max = 8
+gold_chance = 0.4
+aggro_range = 78.0
+attack_range = 64.0
+attack_cooldown = 1.3

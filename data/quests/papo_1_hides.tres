@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_q7dnc"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_jsnkd"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="3_td4um"]
+
+[sub_resource type="Resource" id="Resource_0agy2"]
+script = ExtResource("1_q7dnc")
+kind = 1
+target = &"mudsnout_hide"
+count = 5
+label = "Mudsnout hides"
+
+[resource]
+script = ExtResource("3_td4um")
+id = &"papo_1_hides"
+title = "Skin and Manners"
+giver = "Papo Softhide"
+objectives = Array[ExtResource("1_q7dnc")]([SubResource("Resource_0agy2")])
+offer_lines = PackedStringArray("A mudsnout is a very good coat being worn by somebody very rude.", "Bring me five hides and I\'ll introduce you to the coat.")
+reminder_lines = PackedStringArray("Five mudsnout hides. Skin them where they fall. A knife helps.")
+complete_lines = PackedStringArray("Hm. Hm! You wash a hide like my mother did. Here, this one\'s for you.")
+reward_gold = 55
+reward_xp = 110
+reward_gear_rarity = 2

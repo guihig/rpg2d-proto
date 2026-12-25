@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_viq6p"]
+[ext_resource type="Resource" path="res://data/items/stormroot.tres" id="2_yqm5i"]
+[ext_resource type="Resource" path="res://data/items/hushcap.tres" id="3_j310l"]
+[ext_resource type="Resource" path="res://data/items/stormroot_tonic.tres" id="4_a1uxo"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="5_ydlti"]
+
+[sub_resource type="Resource" id="Resource_vbtxj"]
+script = ExtResource("1_viq6p")
+item = ExtResource("2_yqm5i")
+count = 3
+
+[sub_resource type="Resource" id="Resource_43e14"]
+script = ExtResource("1_viq6p")
+item = ExtResource("3_j310l")
+
+[resource]
+script = ExtResource("5_ydlti")
+id = &"maw_brew_stormroot_tonic"
+output = ExtResource("4_a1uxo")
+ingredients = Array[ExtResource("1_viq6p")]([SubResource("Resource_vbtxj"), SubResource("Resource_43e14")])
+gold_cost = 65
+skill = &"alchemy"
+skill_level = 13
+xp = 210

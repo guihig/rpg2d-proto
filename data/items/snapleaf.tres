@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="1_hpw2v"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_5y1yr"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l2k3h"]
+atlas = ExtResource("1_hpw2v")
+region = Rect2(192, 3344, 16, 16)
+
+[resource]
+script = ExtResource("2_5y1yr")
+id = &"snapleaf"
+display_name = "Snapleaf"
+icon = SubResource("AtlasTexture_l2k3h")
+stack_size = 99
+value = 9
+description = "A leaf that bites. A bite that swims."

@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_ib56l"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_1cane"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_m5p4q"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_6cmgt"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cjbc5"]
+atlas = ExtResource("2_1cane")
+region = Rect2(160, 3360, 16, 16)
+
+[sub_resource type="Resource" id="Resource_6mb1e"]
+script = ExtResource("3_m5p4q")
+stat = &"defense"
+flat = 4.0
+
+[sub_resource type="Resource" id="Resource_klo4j"]
+script = ExtResource("3_m5p4q")
+stat = &"attack"
+flat = 1.0
+
+[sub_resource type="Resource" id="Resource_bbvqq"]
+script = ExtResource("3_m5p4q")
+stat = &"max_hp"
+flat = 4.0
+
+[resource]
+script = ExtResource("4_6cmgt")
+slot = 3
+modifiers = Array[ExtResource("3_m5p4q")]([SubResource("Resource_6mb1e"), SubResource("Resource_klo4j"), SubResource("Resource_bbvqq")])
+affix_pool = ExtResource("1_ib56l")
+look = &"drumhide_mask"
+tier = 2
+id = &"drumhide_mask"
+display_name = "Drumhide Mask"
+icon = SubResource("AtlasTexture_cjbc5")
+rarity = 2
+value = 120
+description = "It smiles so you don't have to."

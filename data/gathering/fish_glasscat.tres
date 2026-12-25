@@ -1,0 +1,42 @@
+[gd_resource type="Resource" script_class="FishingData" format=3]
+
+[ext_resource type="Resource" path="res://data/items/travelers_satchel.tres" id="1_3f0i7"]
+[ext_resource type="Resource" path="res://data/items/opal.tres" id="2_iuhly"]
+[ext_resource type="Resource" path="res://data/items/glass_catfish.tres" id="3_n5n6i"]
+[ext_resource type="Script" path="res://src/items/fishing/fish_kind.gd" id="4_d071x"]
+[ext_resource type="Resource" path="res://data/items/marsh_crayfish.tres" id="5_gxeq4"]
+[ext_resource type="Resource" path="res://data/items/river_elder.tres" id="6_8srhn"]
+[ext_resource type="Script" path="res://src/items/fishing/fishing_data.gd" id="7_u4m7o"]
+
+[sub_resource type="Resource" id="Resource_lm64o"]
+script = ExtResource("4_d071x")
+item = ExtResource("5_gxeq4")
+skill_level = 8
+xp = 34
+weight = 30.0
+
+[sub_resource type="Resource" id="Resource_82t1v"]
+script = ExtResource("4_d071x")
+item = ExtResource("6_8srhn")
+skill_level = 12
+xp = 200
+weight = 8.0
+fight_chance = 1.0
+strength = 2.0
+
+[resource]
+script = ExtResource("7_u4m7o")
+strength = 1.4
+others = Array[ExtResource("4_d071x")]([SubResource("Resource_lm64o"), SubResource("Resource_82t1v")])
+gold = Vector2i(25, 70)
+bag = ExtResource("1_3f0i7")
+id = &"fish_glasscat"
+display_name = "Glass Catfish"
+verb = "Fish"
+item = ExtResource("3_n5n6i")
+max_yield = 1
+skill = &"fishing"
+skill_level = 9
+xp = 66
+tool = &"rod"
+gem = ExtResource("2_iuhly")

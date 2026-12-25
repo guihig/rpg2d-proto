@@ -1,0 +1,1058 @@
+# The Greenmaw's enemies: mudsnout, idolcat (kind "beast"), dartling, rosemantis,
+# maskling, drumhand, rootwarden (folk), petalmoth, honeyguard, stormquill ("bat"),
+# snapfern and sparktoad ("blob"). Read by tools/content/art_enemies.gd. Format and
+# canvas as in beasts.txt.
+
+# --- Mudsnout: a mossy digger, all nose ---
+
+@ body.mudsnout side 2 8
+...gGhGGgG.....
+..ghGGGhGGg....
+.nmmGmmgmmmmn..
+nmllmmmllmmmmn.
+nmlmmmmmlmmmmmn
+mmmmmmmmmmmmmmm
+nmmmmmmmmmmmmmn
+nnmmmmnmmmmmmnn
+.nnmmmmmmmmmnn.
+..nnnnnnnnnnn..
+
+@ head.mudsnout side 12 8
+.mn.......
+mlmmn.....
+mmllmmn...
+mlmkwmmn..
+mmmkkmmmn.
+nmmmmmmmmn
+.nmmmnnmee
+...nn.nmSS
+.......nen
+
+@ tail.mudsnout side 1 10
+.m
+mn
+n.
+
+@ body.mudsnout front 6 8
+...gGhGg...
+..gGGhGGg..
+.nmGmmgmmn.
+nmlmmmmlmmn
+nlmmmmmmmmn
+mmmmmmmmmmm
+nmmmmmmmmmn
+nnmmmmmmmnn
+.nnnnnnnnn.
+
+@ head.mudsnout front 7 9
+mn......nm
+mlmmmmmmln
+.mlllmmmm.
+.mkwmmwkm.
+.mkkmmkkm.
+.nmmmmmmn.
+..nmllmn..
+...mllm...
+...meem...
+...eSSe...
+...nkkn...
+
+@ body.mudsnout back 6 8
+...gGhGg...
+..gGGhGGg..
+.nmGhGgmmn.
+nmlmGmmlmmn
+nlmmmmmmmmn
+mmmmmmmmmmm
+nmmmmmmmmmn
+nnmmmmmmmnn
+.nnnnnnnnn.
+
+@ head.mudsnout back 7 7
+mn......nm
+mlm.gG.mln
+
+@ tail.mudsnout back 11 13
+.m
+mm
+n.
+
+# --- Dartling: a frog in a leaf cape with a reed to blow through ---
+
+@ head.dartling front 5 5
+..zYY....YYz..
+.zkkY....YkkY.
+.YkkYBBBBYkkY.
+..YYBBcBBBYY..
+.bBBcBBBBBBBb.
+bBBBBBBBkBBBBb
+bBkBBBBBBBBkBb
+bkkkkkkkkkkkkb
+.bYYYYYYYYYYb.
+..bbYYYYYYbb..
+
+@ head.dartling side 5 5
+......zYYY..
+.....zYkkY..
+..bBBBYkkYb.
+.bBcBBBYYBBb
+bBcBBBBBBBBB
+bBBBkBBBBBBk
+bBBBBBkkkkkk
+.bBBYYYYYYYb
+..bbYYYYYb..
+
+@ head.dartling back 5 5
+..YYY....YYY..
+.YYYY....YYYY.
+.yYYYBBBBYYYy.
+..yyBBcBBByy..
+.bBBcBBBBBBBb.
+bBBBBBkBBBBBBb
+bBkBBBBBBkBBBb
+bBBBBBBBBBBBBb
+.bbBBBkBBBBbb.
+..bbbbbbbbbb..
+
+@ torso.dartling front 7 15
+hGYYYYYGh
+GGzYYYYGG
+gGYzYYYGg
+.gYYYYYg.
+
+@ torso.dartling side 8 15
+hGGGYY
+GhGGGY
+gGhGGY
+.gGgYy
+
+@ torso.dartling back 7 15
+hGGGhGGGh
+GGhGhGhGG
+gGGhhhGGg
+.gGghgGg.
+
+@ weapon.dartling front 5 11
+l.
+jl
+l.
+jl
+l.
+jl
+l.
+nn
+
+@ weapon.dartling back 17 11
+.l
+lj
+.l
+lj
+.l
+lj
+.l
+nn
+
+@ weapon.dartling side 11 13
+jljljn
+.....n
+
+# --- Snapfern: a flytrap that got tired of waiting for flies ---
+
+@ body.snapfern front 4 8
+..hG.......Gh..
+.hGqRr...rRqGh.
+.Gwqrr...rrqwG.
+hGqRrKK.KKrRqGh
+hGwRKKKKKKKRwGh
+hGqRrKKKKKrRqGh
+gGwqRrrrrrRqwGg
+.gGqqRRRRRqqGg.
+..gGGwqwqwGGg..
+...gzkGGGzkg...
+.hG..gGhGg..Gh.
+hGGGhGGhGGhGGGh
+.gGGGGGhGGGGGg.
+..gg.gGGGg.gg..
+
+@ body.snapfern side 4 8
+.......hhG.....
+.....hGGqqr....
+....hGqqRrrw...
+....GGqRrKw....
+...hGqRrKK.....
+...hGqRKKK...w.
+...hGqRrKKKwrRh
+...gGGqRrrrRqGh
+....gGGqRRRqGg.
+.....ggGGzkGg..
+.hG...gGhGg.Gh.
+hGGGhGGhGGhGGGh
+.gGGGGGhGGGGGg.
+..gg.gGGGg.gg..
+
+@ body.snapfern back 4 8
+..hG.......Gh..
+.hGGh.....hGGh.
+.GhGG.....GGhG.
+hGhGGh...hGGhGh
+hGhGGGh.hGGGhGh
+hGhGGGGhGGGGhGh
+gGhGGGGhGGGGhGg
+.gGhGGGhGGGhGg.
+..gGGGGhGGGGg..
+...ggGGGGGgg...
+.hG..gGhGg..Gh.
+hGGGhGGhGGhGGGh
+.gGGGGGhGGGGGg.
+..gg.gGGGg.gg..
+
+# --- Petalmoth: a powder puff between four petals ---
+
+@ body.petalmoth front 8 5
+.A....A.
+..A..A..
+..AwwA..
+.AwwwwA.
+.KKwwKK.
+.KzwwzK.
+.AwwwwA.
+.aAwwAa.
+.iaAAai.
+.aAwwAa.
+.iaAAai.
+..aAAa..
+...ii...
+
+@ body.petalmoth back 8 5
+.A....A.
+..A..A..
+..AwwA..
+.AwwwwA.
+.AwwwwA.
+.aAwwAa.
+.iaAAai.
+.aAwwAa.
+.iaAAai.
+.aAwwAa.
+.iaAAai.
+..aAAa..
+...ii...
+
+@ body.petalmoth side 7 5
+.....A..A.
+....A..A..
+...AwwA...
+..AwwwwA..
+..AwwKKw..
+..AwwKzwA.
+.aAwwwwa..
+aAwwwA....
+iaAAAa....
+aAwwA.....
+iaAa......
+.ii.......
+
+@ wing_up.petalmoth front 15 0
+...vvv..
+..vEEvv.
+.vEzzEvv
+.vEzzEvP
+vvvEEvPP
+vvvvvPP.
+PvvvPP..
+.PPvvv..
+..vEvP..
+..PvP...
+
+@ wing_mid.petalmoth front 15 5
+.vvvvv..
+vvEEEvvv
+vvEzzEvP
+PvvEEvPP
+.PvvvPP.
+..vvvP..
+..vEvP..
+...PP...
+
+@ wing_down.petalmoth front 15 8
+vv......
+vvvv....
+vvEEvv..
+PvEzEvv.
+.PvEEvvP
+..PvvvPP
+...PvvP.
+....PP..
+
+@ wing_up.petalmoth side 2 -1
+..vvv....
+.vEEvv...
+vEzzEvv..
+vEzzEvvP.
+vvEEvvvP.
+.vvvvvPP.
+..PvvvvPP
+....PPvvP
+
+@ wing_mid.petalmoth side 0 6
+.vvvvv...
+vEEEvvvv.
+vEzzEvvvP
+vvEEvvvPP
+.PvvvPPP.
+..vEvP...
+..PvP....
+
+@ wing_down.petalmoth side 2 9
+....PvvvP
+...vvvvvP
+..vEEvvP.
+.vEzzEvP.
+.vEzzvP..
+..vvvP...
+...PP....
+
+# --- Honeyguard: striped, armored and very sure whose honey it is ---
+
+@ body.honeyguard front 8 5
+n......n
+.n....n.
+..YYYY..
+.YzYYYy.
+.kkYYkk.
+.kwYYwk.
+.yYYYYy.
+..nyyn..
+.AAzzAa.
+.KzYYyK.
+.KKKKKK.
+.yzYYyy.
+.KKKKKK.
+..yYYy..
+..KKKK..
+...yy...
+...55...
+....5...
+
+@ body.honeyguard back 8 5
+n......n
+.n....n.
+..YYYY..
+.YzYYYy.
+.YYYYYy.
+.yYYYYy.
+..nyyn..
+.AAAAAa.
+.AzYYya.
+.KKKKKK.
+.yzYYyy.
+.KKKKKK.
+..yYYy..
+..KKKK..
+...yy...
+...55...
+....5...
+
+@ body.honeyguard side 5 5
+........n..n
+.......n..n.
+......YYYY..
+.....YzYYYy.
+.....YYYkkY.
+.....yYYkwY.
+...AAAyYYYy.
+..AzYYAnnn..
+.KKzYYA.....
+yYKKyy......
+yzYKK.......
+KyYYK.......
+KKyy........
+.yKK........
+.5..........
+5...........
+
+@ wing_up.honeyguard front 15 0
+....www.
+..wwu5w.
+.wwuw5ww
+.wuw5ww.
+wwu5ww..
+w5www...
+5ww.....
+.5......
+
+@ wing_mid.honeyguard front 15 7
+.wwwwww.
+w5uuw5ww
+ww5w5www
+.55www5.
+..555...
+
+@ wing_down.honeyguard front 15 9
+w......
+www....
+5uww...
+.5uwww.
+..5w5ww
+...55ww
+.....5.
+
+@ wing_up.honeyguard side 3 -1
+wwww....
+w5uww...
+.wu5ww..
+.ww5uww.
+..5wu5w.
+...5ww5w
+....55ww
+
+@ wing_mid.honeyguard side 1 6
+wwwwww..
+w5uu5www
+.wwu5uww
+..555w5w
+.....55.
+
+@ wing_down.honeyguard side 2 9
+.....www
+...wwu5w
+..wuu5w.
+.w5u5w..
+w55ww...
+.5......
+
+# --- Rosemantis: thorns below, a rose above, and manners like a guillotine ---
+
+@ head.rosemantis front 5 2
+...G......G...
+....G.vv.G....
+...vvvEEvvv...
+..vEEvvvvEEv..
+..vvPvPPvPvv..
+..PvvvvvvvvP..
+...hhhhhhhh...
+..hzzhhhhzzh..
+..hzkhhhhkzh..
+..GhhhhhhhhG..
+...GhhhhhhG...
+....GhhhhG....
+.....GrrG.....
+
+@ head.rosemantis side 5 2
+.......G..G...
+......G..G....
+...vvvvvv.....
+..vEEvvEEv....
+.vvPvvvPvvh...
+.PvvPvvvvhhh..
+..PPvvPhhzzh..
+....Ghhhhzkh..
+....GhhhhhhhG.
+.....GhhhhhhG.
+......GGhhGr..
+........GG....
+
+@ head.rosemantis back 5 2
+...G......G...
+....G.vv.G....
+...vvvEEvvv...
+..vEEvvvvEEv..
+.vvvPvvvvPvvv.
+.vEvvPPPPvvEv.
+.vvPvvEEvvPvv.
+.PvvPvvvvPvvP.
+..PvvPPPPvvP..
+...PPvvvvPP...
+....GPPPPG....
+.....GhhG.....
+
+@ torso.rosemantis front 7 14
+..GhhG...
+.vGhhGv..
+vEvhhvEv.
+PvPGGPvP.
+.P.GG.P..
+
+@ torso.rosemantis side 6 14
+...GhG..
+.vvGhhG.
+vEEvvhG.
+vvEvPPG.
+.PvP.P..
+
+@ torso.rosemantis back 7 14
+..GhhG...
+.vGhhGv..
+vEvvvvEv.
+vvEvvEvv.
+PvPPPPvP.
+
+@ weapon.rosemantis front 2 8
+....h
+...Gh
+..Gh.
+.Hh..
+Hh...
+H....
+.h...
+..h..
+
+@ weapon.rosemantis back 17 8
+h....
+hG...
+.hG..
+..hH.
+...hH
+....H
+...h.
+..h..
+
+@ weapon.rosemantis side 12 8
+hG....
+.hGG..
+..hhG.
+...HhG
+....Hh
+.....H
+....h.
+...h..
+
+@ strike.rosemantis side 9 14
+hhGG....
+.GhhhG..
+...GhhG.
+.....GHh
+.......H
+
+@ strike.rosemantis front 5 14
+Gh..
+Gh..
+.Gh.
+.GHh
+..HH
+...H
+
+# --- Maskling: small, quick, and never seen without its face ---
+
+@ head.maskling front 4 2
+..z..R.zz.R..z..
+..Yz.Rz..zR.zY..
+...YzRjjjjRzY...
+...jjjllljjjj...
+..jwwlllllwwlm..
+..jwwwlllwwwlm..
+..lKKwlllwKKlm..
+..lKzKlnlKzKlm..
+..lKKKlnlKKKlm..
+..TTlllnllllTT..
+...TTllllllTT...
+...lKKKKKKKKm...
+...lwKwKKwKwm...
+....lllllllm....
+.....mmmmmm.....
+
+@ head.maskling side 5 2
+.z.zR.R......
+..zYzRRz.....
+...YzzYjjj...
+..KKKnjjlljj.
+.KKKKnlwwlll.
+.KKKKnlwwwll.
+.KKKKnlKKwlll
+.KKKKnlKzKlln
+.KKKKnlKKKlnn
+.1KKKnTTllll.
+..1KKnlTTTll.
+..11KnllKKKK.
+...11nllwKwK.
+.....nlllll..
+......mmm....
+
+@ head.maskling back 4 2
+..z..R.zz.R..z..
+..Yz.Rz..zR.zY..
+...YzRmmmmRzY...
+...mnnnnnnnnm...
+..mnKKKKKKKKnm..
+..mKKKKKKKKKKm..
+..nKKKnnnnKKKn..
+..nKKKKKKKKKKn..
+..nKKKKKKKKKKn..
+..nKKKKKKKKKKn..
+...nKKKKKKKKn...
+...n1KKKKKK1n...
+....1111111.....
+
+@ torso.maskling front 8 16
+KTRzRTK
+1KTzTK1
+hG1K1Gh
+GhGhGhG
+
+@ torso.maskling side 9 16
+KKTR.
+1KKTz
+hG1KK
+GhGhG
+
+@ torso.maskling back 8 16
+KKKKKKK
+1KKKKK1
+hG1K1Gh
+GhGhGhG
+
+@ weapon.maskling front 4 9
+.5.
+545
+545
+.4.
+.R.
+.l.
+.l.
+.l.
+.l.
+.m.
+
+@ weapon.maskling back 17 9
+.5.
+545
+545
+.4.
+.R.
+.l.
+.l.
+.l.
+.l.
+.m.
+
+@ weapon.maskling side 12 9
+.5.
+545
+545
+.4.
+.R.
+.l.
+.l.
+.l.
+.l.
+.m.
+
+@ strike.maskling side 5 17
+.......R.55.
+mllllll44445
+.......R.55.
+
+@ strike.maskling front 5 12
+.l.
+.l.
+.l.
+.R.
+.4.
+545
+545
+.5.
+
+# --- Drumhand: it wears the drum, or the drum wears it ---
+
+@ head.drumhand front 4 1
+.AA..........AA.
+.aA..........Aa.
+.iaA..RRRR..Aai.
+..iaAjjjjjjAai..
+...jjTTjjTTjj...
+...jTwwjjwwTm...
+..lTwKKjjKKwTm..
+..lTwKujjuKwTm..
+..ljTTTnnTTTjm..
+..lljjjnnjjjlm..
+..lRRjjjjjjRRm..
+...lKKKKKKKKm...
+...lKuuKKuuKm...
+....lKKKKKKm....
+.....mmmmmm.....
+
+@ head.drumhand side 5 1
+.AA...........
+.aA...........
+.iaA.RR.......
+..iaAjjjjj....
+..KnjjTTTjj...
+.KKnjTwwwTj...
+.KKnjTwKKwTl..
+.KKnjTwKuwTll.
+.KKnljTTTTlnn.
+.KKnlljjjjlln.
+.KKnlRRjjjjl..
+..KnllKKKKKK..
+..KnllKuuKKu..
+....nlKKKKK...
+......mmmm....
+
+@ head.drumhand back 4 1
+.AA..........AA.
+.aA..........Aa.
+.iaA..RRRR..Aai.
+..iaAmmmmmmAai..
+...mnnnnnnnnm...
+...nKKKKKKKKn...
+..mKKKKKKKKKKm..
+..nKKnnnnnnKKn..
+..nKKKKKKKKKKn..
+..nKKKKKKKKKKn..
+..nKKKKKKKKKKn..
+...nKKKKKKKKn...
+...n1KKKKKK1n...
+....1111111.....
+
+@ torso.drumhand front 6 15
+.AAwwwwAA..
+aAwwwwwwAa.
+RjwAAAAwjR.
+mRjwwwwjRm.
+.mlRllRlm..
+
+@ torso.drumhand side 8 15
+1KRAAAa
+KKjAwwA
+1KRjwwA
+KKmRjwA
+.1.mRja
+
+@ torso.drumhand back 7 15
+1KRRRRK1.
+KKKnnKKK.
+1KKnnKK1.
+hGKKKKGh.
+.GhGhGh..
+
+@ weapon.drumhand front 3 15
+RR..
+RRl.
+..ll
+...l
+
+@ weapon.drumhand back 17 15
+..RR
+.lRR
+ll..
+l...
+
+@ weapon.drumhand side 13 14
+..RR
+.lRR
+ll..
+l...
+
+# --- Idolcat: a temple guard, still at work ---
+
+@ body.idolcat side 3 9
+..hG...gh.......
+.4555444544443..
+455444445444443.
+4544343444434443
+4443444344344443
+3444443444443443
+.33443333344333.
+..333...33333...
+
+@ head.idolcat side 11 4
+..44...4..
+.4g54.45..
+.454455553
+4555455453
+445455kzz3
+4454553333
+3444544455
+.344444k33
+..34433w3.
+...333333.
+
+@ tail.idolcat side 0 3
+.54.
+44..
+43..
+.44.
+..44
+...4
+
+@ body.idolcat front 6 9
+..Gh..hG...
+.45554443..
+4554454443.
+4544444443.
+4443444343.
+3444444433.
+.334444333.
+..333333...
+
+@ head.idolcat front 5 4
+.44......44.
+454455544543
+454545445453
+455455554453
+45zz4554zz53
+453z4554z353
+344544445443
+.3445kk5443.
+..34w33w43..
+...333333...
+
+@ body.idolcat back 6 9
+..Gh..hG...
+.45554443..
+4554454443.
+4543444343.
+4444343444.
+3444444433.
+.334444333.
+..333333...
+
+@ head.idolcat back 5 4
+.44......44.
+454455544543
+45444h444453
+444444444443
+444hG4444443
+344444444443
+344434434443
+.3444444443.
+
+@ tail.idolcat back 10 7
+..4
+.54
+44.
+43.
+.4.
+.44
+
+# --- Stormquill: feathers like knives, and it has plenty ---
+
+@ body.stormquill front 8 4
+.z....z.
+.cz..zc.
+..cBBc..
+.cBccBc.
+.BKccKB.
+.BKYYKB.
+.bByyBb.
+..bBBb..
+.cwcwcc.
+.wcwcwc.
+.cwcwcc.
+.bcwcwb.
+..bccb..
+..bBBb..
+..Y..Y..
+
+@ body.stormquill back 8 4
+.z....z.
+.cz..zc.
+..cBBc..
+.cBccBc.
+.BBccBB.
+.bBBBBb.
+..bBBb..
+.bBcBBb.
+.BcBcBb.
+.BBcBBb.
+.bcBcBb.
+.bBBBBb.
+..bBBb..
+.b.bb.b.
+...bb...
+
+@ body.stormquill side 4 4
+......z.z.....
+.....czcz.....
+......cBBc....
+.....cBcBKc...
+.....BccBKBYY.
+.....bBBBByyy.
+....bBBBBb....
+..bBBcwcwc....
+bBcBBwcwcc....
+cbBcBcwcb.....
+.bbBBBBb......
+b..bbbb.......
+....Y.Y.......
+
+@ wing_up.stormquill front 15 0
+.....z..
+...zcc..
+..cccBz.
+.ccBBcc.
+cBBcBBz.
+BBcBBb..
+BBBbb...
+bb......
+
+@ wing_mid.stormquill front 15 6
+.ccccc..
+cBBBcccz
+BBcBBBcc
+bBBcBbbz
+.bbBbz..
+...z....
+
+@ wing_down.stormquill front 15 8
+cc.....
+BBcc...
+BBBcc..
+bBcBBcz
+.bBBBcc
+..bbBBz
+...zb..
+....z..
+
+@ wing_up.stormquill side 2 -2
+z.......
+cz......
+.ccz....
+zBcc....
+.cBBcc..
+.zBcBBc.
+..bBBcBc
+...bbBBB
+
+@ wing_mid.stormquill side 0 6
+zcccc....
+.cBBBccc.
+zccBcBBBc
+..zbBBcBB
+....zbbB.
+
+@ wing_down.stormquill side 1 9
+.....ccB
+...ccBBB
+..cBBcBb
+zcBcBBb.
+.cBBbb..
+zcbz....
+.z......
+
+# --- Sparktoad: it swallowed a storm once and has been hiccuping since ---
+
+@ body.sparktoad front 3 9
+...tTT....TTt....
+..tTzKT..TKzTt...
+..TTzKTTTTKzTT...
+.tTTTTTTuTTTTTTt.
+tTuTTTuTTTTuTTuTt
+tTTTTTTTTTTTTTTTt
+TkkkkkkkkkkkkkkkT
+TTkKKcuccucKKkTT.
+tTTkkkkkkkkkkTTTt
+tTcccwccccwcccTTt
+.tTccccccccccTTt.
+ttTtcccccccctTTtt
+TTTTt.tttt.tTTTTt
+
+@ body.sparktoad side 3 9
+........tTTt.....
+.......tTTzKT....
+...tTTuTTTzKTt...
+.tTTTTTTTTTTTTt..
+tTuTTTTuTTTTTTTT.
+tTTTTTTTTTuTTTTTT
+TTTuTTTTTTkkkkkkk
+TTTTTTuTTTTkKcuck
+tTTTTTTTTTTTkkkk.
+tTTTuTTTTTccwccc.
+.tTTTTTTTccccccT.
+ttTTTtttcccccTTt.
+TTTTTTt.tttTTTTt.
+
+@ body.sparktoad back 3 9
+...tTT....TTt....
+..tTTTT..TTTTt...
+..TTTTTTTTTTTT...
+.tTTTuTTTTTuTTTt.
+tTuTTTTuTTTTTTuTt
+tTTTTTTTTuTTTTTTt
+TTTuTTTTTTTTuTTTT
+TTTTTTuTTTTTTTTT.
+tTuTTTTTTuTTTuTTt
+tTTTTuTTTTTTTTTTt
+.tTTTTTTTTTTTTTt.
+ttTTttTTTTTttTTtt
+TTTTt.tttt.tTTTTt
+
+# --- Rootwarden: what the Giant's roots do when nobody is looking ---
+
+@ head.rootwarden front 7 -1
+u..n..n..u
+.n.m..m.n.
+.nmlmmlmn.
+..mllllm..
+.mKKllKKm.
+.mKcllcKm.
+.mlllllmm.
+..mKKKKm..
+...mmmm...
+
+@ head.rootwarden side 8 -1
+u.n..n....
+.nm.m..u..
+..mlmmmn..
+..mlllllm.
+.mllllKKm.
+.mllllKcm.
+.mlllllll.
+..mmllKKm.
+...mmmmm..
+
+@ head.rootwarden back 7 -1
+u..n..n..u
+.n.m..m.n.
+.nmlmmlmn.
+..mlmmlm..
+.mllmmllm.
+.mlmmmmlm.
+.mmlmmlmm.
+..mmmmmm..
+...nnnn...
+
+@ torso.rootwarden front 3 6
+..hGh.mmmm.hGh....
+.GhGGmllllmGGhG...
+.mlGmlcllclmGllm..
+mllmmlllllllmmllm.
+mlmnmllccllmnmllm.
+mmn.nmlcclmn.nmmm.
+.n..nmluulmn..nm..
+...nmmlcclmmn.....
+...nmlmccmlmn.....
+..nmmllcllmmmn....
+..nmlnmllmnlmn....
+..nmn.nmmn.nmn....
+..nn...nn...nn....
+
+@ torso.rootwarden side 6 6
+..hGGhmm...
+.GhGGmllm..
+.mGGmllllm.
+mllmlllclm.
+mlmmllllcm.
+mmnmllllcm.
+.nnmmlllu..
+..nmmlllcm.
+..nmlmllcm.
+.nmmllmlm..
+.nmlnmllmn.
+.nmn.nmmn..
+.nn...nn...
+
+@ torso.rootwarden back 3 6
+..hGh.mmmm.hGh....
+.GhGGmllllmGGhG...
+.mlGhmllllmhGllm..
+mllmGhmllmhGmllm..
+mlmnmGhllhGmnmllm.
+mmn.nmGhhGmn.nmmm.
+.n..nmlGGlmn..nm..
+...nmmlhGlmmn.....
+...nmlmGhmlmn.....
+..nmmllGllmmmn....
+..nmlnmllmnlmn....
+..nmn.nmmn.nmn....
+..nn...nn...nn....

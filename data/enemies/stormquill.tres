@@ -1,0 +1,37 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Resource" path="res://data/loot_tables/stormquill.tres" id="1_x3lhy"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_yt0p6"]
+[ext_resource type="Script" path="res://src/entities/enemies/enemy_data.gd" id="3_ixi4j"]
+[ext_resource type="Resource" path="res://data/patterns/quill_fan.tres" id="3_yt0p6"]
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="4_npx27"]
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="5_fx62q"]
+
+[sub_resource type="Resource" id="Resource_uvvdk"]
+script = ExtResource("5_fx62q")
+max_hp = 313
+attack = 6
+defense = 5
+move_speed = 56.0
+crit_chance = 0.0
+
+[resource]
+script = ExtResource("3_ixi4j")
+id = &"stormquill"
+display_name = "Stormquill"
+roles = 2
+voice = &"bat"
+stats = SubResource("Resource_uvvdk")
+xp = 41
+skill_xp_scale = 0.18
+level = 13
+loot_table = ExtResource("1_x3lhy")
+gold_min = 10
+gold_max = 20
+gold_chance = 0.45
+aggro_range = 160.0
+leash_range = 270.0
+attack_range = 146.0
+attack_cooldown = 1.5
+preferred_distance = 105.0
+patterns = Array[ExtResource("2_yt0p6")]([ExtResource("3_yt0p6")])

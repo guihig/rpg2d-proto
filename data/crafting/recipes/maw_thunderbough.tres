@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_f31j2"]
+[ext_resource type="Resource" path="res://data/items/red_gold_bar.tres" id="2_rkrjp"]
+[ext_resource type="Resource" path="res://data/items/stormroot.tres" id="3_vhkaw"]
+[ext_resource type="Resource" path="res://data/items/spirit_shard.tres" id="4_rcpnc"]
+[ext_resource type="Resource" path="res://data/items/thunderbough.tres" id="5_hqyhl"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_opc3n"]
+
+[sub_resource type="Resource" id="Resource_jv6g3"]
+script = ExtResource("1_f31j2")
+item = ExtResource("2_rkrjp")
+count = 3
+
+[sub_resource type="Resource" id="Resource_eae7k"]
+script = ExtResource("1_f31j2")
+item = ExtResource("3_vhkaw")
+count = 5
+
+[sub_resource type="Resource" id="Resource_mk2ms"]
+script = ExtResource("1_f31j2")
+item = ExtResource("4_rcpnc")
+count = 4
+
+[resource]
+script = ExtResource("6_opc3n")
+id = &"maw_thunderbough"
+output = ExtResource("5_hqyhl")
+ingredients = Array[ExtResource("1_f31j2")]([SubResource("Resource_jv6g3"), SubResource("Resource_eae7k"), SubResource("Resource_mk2ms")])
+gold_cost = 520
+skill_level = 11
+xp = 620

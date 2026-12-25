@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="LootTable" format=3]
+
+[ext_resource type="Script" path="res://src/items/loot_entry.gd" id="1_bkd6n"]
+[ext_resource type="Resource" path="res://data/loot_tables/potions_amber.tres" id="2_vc2hh"]
+[ext_resource type="Resource" path="res://data/loot_tables/gear_amber.tres" id="3_6u432"]
+[ext_resource type="Resource" path="res://data/items/raw_amber.tres" id="4_ncdf4"]
+[ext_resource type="Resource" path="res://data/items/opal.tres" id="5_tbwyw"]
+[ext_resource type="Script" path="res://src/items/loot_table.gd" id="6_jmvx1"]
+
+[sub_resource type="Resource" id="Resource_cqcj4"]
+script = ExtResource("1_bkd6n")
+sub_table = ExtResource("2_vc2hh")
+weight = 3
+
+[sub_resource type="Resource" id="Resource_sgfpi"]
+script = ExtResource("1_bkd6n")
+sub_table = ExtResource("3_6u432")
+weight = 6
+
+[sub_resource type="Resource" id="Resource_k05wp"]
+script = ExtResource("1_bkd6n")
+item = ExtResource("4_ncdf4")
+weight = 3
+max_count = 2
+
+[sub_resource type="Resource" id="Resource_3tvvw"]
+script = ExtResource("1_bkd6n")
+item = ExtResource("5_tbwyw")
+max_count = 2
+
+[resource]
+script = ExtResource("6_jmvx1")
+nothing_weight = 5
+entries = Array[ExtResource("1_bkd6n")]([SubResource("Resource_cqcj4"), SubResource("Resource_sgfpi"), SubResource("Resource_k05wp"), SubResource("Resource_3tvvw")])

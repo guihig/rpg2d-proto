@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="MealData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="1_6ha5r"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="2_4bg3f"]
+[ext_resource type="Script" path="res://src/items/cooking/meal_data.gd" id="3_o0xog"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_luilq"]
+atlas = ExtResource("1_6ha5r")
+region = Rect2(160, 3408, 16, 16)
+
+[sub_resource type="Resource" id="Resource_13opa"]
+script = ExtResource("2_4bg3f")
+stat = &"crit_chance"
+flat = 0.04
+
+[sub_resource type="Resource" id="Resource_tc0d0"]
+script = ExtResource("2_4bg3f")
+stat = &"max_mp"
+flat = 5.0
+
+[resource]
+script = ExtResource("3_o0xog")
+modifiers = Array[ExtResource("2_4bg3f")]([SubResource("Resource_13opa"), SubResource("Resource_tc0d0")])
+id = &"betta_tartlet"
+display_name = "Betta Tartlet"
+icon = SubResource("AtlasTexture_luilq")
+rarity = 1
+stack_size = 10
+value = 32
+description = "Too pretty to eat. Eat it anyway."

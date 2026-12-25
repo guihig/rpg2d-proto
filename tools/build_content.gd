@@ -1,9 +1,6 @@
 extends SceneTree
-## Generates the placeholder content in data/: classes, items, equipment, affixes,
-## loot tables, bullet patterns, enemies, shops, quests and crafting recipes.
-##   godot --headless -s tools/build_content.gd
-## Run once to bootstrap. After that the .tres files are the source of truth:
-## tune them in the Inspector. Re-running OVERWRITES them.
+## Generates the content in data/: classes, items, loot tables, enemies, quests...
+##   godot --headless -s tools/build_content.gd    (OVERWRITES the .tres files)
 
 const TalentContent = preload("res://tools/content/talent_content.gd")
 const WheelLayout = preload("res://tools/content/talent_wheel_layout.gd")
@@ -25,7 +22,9 @@ const BelfryContent = preload("res://tools/content/belfry_content.gd")
 const GulletContent = preload("res://tools/content/gullet_content.gd")
 const AmberItems = preload("res://tools/content/amber_items.gd")
 const SkerryItems = preload("res://tools/content/skerry_items.gd")
+const MawItems = preload("res://tools/content/maw_items.gd")
 const SkerryContent = preload("res://tools/content/skerry_content.gd")
+const MawContent = preload("res://tools/content/maw_content.gd")
 const AmberContent = preload("res://tools/content/amber_content.gd")
 const MidwaterContent = preload("res://tools/content/midwater_content.gd")
 const EnemyRoles = preload("res://tools/content/enemy_roles.gd")
@@ -66,6 +65,7 @@ func _init() -> void:
 	DungeonGear.build_weapons(self, affixes, _items)
 	AmberItems.build_weapons(self, affixes, _items)
 	SkerryItems.build_weapons(self, affixes, _items)
+	MawItems.build_weapons(self, affixes, _items)
 	_ranged.build_items(_armor_affixes, _items)
 	_more_classes.build_bags(_items)
 	_items[&"wisp_echo"] = _extra.build_echoes()
@@ -77,6 +77,8 @@ func _init() -> void:
 	amber.build_items(_items)
 	var skerry: SkerryContent = SkerryContent.new(self)
 	skerry.build_items(_items)
+	var maw: MawContent = MawContent.new(self)
+	maw.build_items(_items)
 	var mining: MiningContent = MiningContent.new(self)
 	mining.build_items(_items)
 	var leather: LeatherContent = LeatherContent.new(self)
@@ -98,6 +100,7 @@ func _init() -> void:
 	world.apply_levels()
 	amber.build_enemies(_items)
 	skerry.build_enemies()
+	maw.build_enemies()
 	var dungeons: Array[Object] = [
 		BurrowsContent.new(self),
 		HollowContent.new(self),
@@ -110,6 +113,7 @@ func _init() -> void:
 	_build_shops()
 	amber.build_shop(_items)
 	skerry.build_shop(_items)
+	maw.build_shop(_items)
 	for dungeon: Object in dungeons:
 		dungeon.call(&"build_enemies")
 		dungeon.call(&"build_bosses")
@@ -123,10 +127,12 @@ func _init() -> void:
 	amber.build_crafting(_items)
 	leather.build_workbenches(_items)
 	skerry.build_crafting(_items)
+	maw.build_crafting(_items)
 	_build_quests()
 	world.build_quests(_items)
 	amber.build_quests(_items)
 	skerry.build_quests(_items)
+	maw.build_quests(_items)
 	mining.build_veins(_items)
 	mining.build_quests(_items, MiningContent.QUESTS)
 	mining.build_quests(_items, LeatherContent.QUESTS)

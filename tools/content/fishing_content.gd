@@ -43,6 +43,15 @@ const MORE_FISH: Array[Array] = [
 	[&"sunscale", "Sunscale", 2, 55, "The palm pools' only coin."],
 	[&"crown_carp", "Crowned Carp", 3, 110, "The others make way for it."],
 ]
+## The Greenmaw's; their icons are in MAW_ROW, from MAW_CELL on.
+const MAW_FISH: Array[Array] = [
+	[&"snapleaf", "Snapleaf", 0, 9, "A leaf that bites. A bite that swims."],
+	[&"petal_betta", "Petal Betta", 1, 16, "It dresses for the occasion."],
+	[&"glass_catfish", "Glass Catfish", 1, 26, "You can read the bill through it."],
+	[&"river_elder", "River Elder", 3, 95, "It was here before the stairs."],
+]
+const MAW_ROW: int = 209
+const MAW_CELL: int = 12
 ## Water -> [fish, fishing level, xp, weight next to the main fish's 100, always fights,
 ## strength, only at night].
 const ALSO: Dictionary[StringName, Array] = {
@@ -86,6 +95,17 @@ const ALSO: Dictionary[StringName, Array] = {
 	[
 		[&"amber_shrimp", 10, 50, 25.0, false, 1.0, false],
 		[&"sunscale", 12, 150, 8.0, true, 1.9, false],
+	],
+	&"fish_snapleaf":
+	[
+		[&"petal_betta", 7, 42, 30.0, false, 1.1, false],
+		[&"lantern_guppy", 5, 28, 30.0, false, 1.0, true],
+		[&"reed_gar", 9, 85, 6.0, true, 1.7, false],
+	],
+	&"fish_glasscat":
+	[
+		[&"marsh_crayfish", 8, 34, 30.0, false, 1.0, false],
+		[&"river_elder", 12, 200, 8.0, true, 2.0, false],
 	],
 	&"fish_carp": [[&"crown_carp", 13, 240, 8.0, true, 2.1, false]],
 }
@@ -137,6 +157,18 @@ const WATERS: Array[Array] = [
 	[&"fish_trout", &"peat_trout", 4, 22, BIG_CHANCE, 1.1, &"garnet", HOME, &"linen_pouch"],
 	[&"fish_mudwhisker", &"mudwhisker", 5, 32, BIG_CHANCE, 1.2, &"garnet", HOME, &"linen_pouch"],
 	[&"fish_cinderfin", &"cinderfin", 7, 66, 1.0, 1.6, &"garnet", HOME, &"travelers_satchel"],
+	[&"fish_snapleaf", &"snapleaf", 5, 28, BIG_CHANCE, 1.1, &"garnet", HOME, &"linen_pouch"],
+	[
+		&"fish_glasscat",
+		&"glass_catfish",
+		9,
+		66,
+		BIG_CHANCE,
+		1.4,
+		&"opal",
+		AMBER,
+		&"travelers_satchel"
+	],
 	[&"fish_cod", &"storm_cod", 7, 55, 0.2, 1.5, &"garnet", HOME, &"travelers_satchel"],
 	[
 		&"fish_snapper",
@@ -295,6 +327,8 @@ func build_items(items: Dictionary[StringName, ItemData]) -> void:
 		cell += 1
 	for i: int in MORE_FISH.size():
 		_build_fish(items, MORE_FISH[i], i, ROW + 2)
+	for i: int in MAW_FISH.size():
+		_build_fish(items, MAW_FISH[i], MAW_CELL + i, MAW_ROW)
 
 
 func build_waters(items: Dictionary[StringName, ItemData]) -> void:

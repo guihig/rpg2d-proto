@@ -440,6 +440,18 @@ weak spots, and ideas not yet done. Update it when you finish a feature (alongsi
     - The rest limit holds at every fire, not only your own: resting twice in a row used to regrow all
       veins and renew the raid at once.
     - Quests: Ansel (tent), Bogwarden Hale (full camp), Shepherd Ylva (tent, in the Skerrows).
+52. **The Greenmaw** (2026-12-25), user: "yes, merge it too" and "stay with green mae for naow". The
+    third road through the middle levels (4–16): a jungle that grew over a drowned city.
+    - It crosses from tier 1 to tier 2 gear, so a hero can go from level 4 to 16 without leaving. The
+      river marks the border: everything north of it is level 10 or more.
+    - Each region is one idea for the eyes and the hands: ferns with things that charge out of them,
+      flowers taller than the hero with slow traps and moths that cast, fog with drums that call, and
+      storm ground where the fights are about not standing still.
+    - Two new bullet looks, `dart` and `spark` (`ProjectileLooks`).
+    - The bot's hunts, levels and scenes moved to `tools/autoplay_hunts.gd`; a new region is a row there.
+    - A new ground layer must be listed in `CampGround.COVERS`, or no tent fits on it.
+    - A taller atlas needs `--import` between build_art and build_test_room; without it the tileset
+      stops at "tile is outside the texture".
 
 ## Design decisions and why
 - **Crafting** (`tools/content/craft_content.gd`):
@@ -705,7 +717,19 @@ on is what the bots' heroes hit for in tier 2 gear.
 | Bellcliff, 7 | ranger 416, mage 366 | ridge (8) 639, 549 |
 | Stormshoal, 10 | rogue 519, warrior 342 | coast (9) 508, 377 |
 
+**The Greenmaw** (2026-12-25, 150 s hunts, one run each, rare gear of the region's tier): 16 hunts, 3 deaths
+(ranger, warrior and mage once each: two in 50 minutes would be more typical than none).
+| Region, level | XP per minute | compare |
+|---|---|---|
+| Fernreach, 5 | warrior 197, mage 214, rogue 223 | Kelpmoor (5) 255–276 |
+| Blossomdeep, 8 | warrior 327, summoner 336, ranger 404, druid 404, mage 422 | ridge (8) 549–639 |
+| Drumhollow, 11 | mage 542, rogue 560, druid 575, ranger 608 | Palmshade 460–470, dunes 540–556 |
+| Thunderroot, 14 | ranger 656, mage 782, warrior 802, summoner 946 | Mesa (14) 555–818 |
+
 ## Known issues / weak spots
+- The Greenmaw: its first half pays a fifth to a third less XP than regions of the same level elsewhere;
+  Fernreach shares the town's tune and Thunderroot shares Drumhollow's. The music was not heard by ear, no person has
+  played it, and its two dungeons are only landmarks yet.
 - The Skerrows: no dungeon before level 8, so from level 4 to 8 the other lands give better loot; Driftholm and its
   town share a tune, and so do Kelpmoor and Stormshoal. Not heard by ear or played by a person.
 - The Belfry and the Gullet: bots fight at full gear, so the bosses are shorter than the minute they were

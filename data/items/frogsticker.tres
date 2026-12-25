@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_jnrtk"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_1c7a4"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_wt2mn"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_hxd71"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gg813"]
+atlas = ExtResource("2_1c7a4")
+region = Rect2(64, 3392, 16, 16)
+
+[sub_resource type="Resource" id="Resource_5n4nn"]
+script = ExtResource("3_wt2mn")
+stat = &"attack"
+flat = 3.0
+
+[sub_resource type="Resource" id="Resource_e2on5"]
+script = ExtResource("3_wt2mn")
+stat = &"crit_multiplier"
+flat = 0.1
+
+[resource]
+script = ExtResource("4_hxd71")
+weapon_type = &"spear"
+modifiers = Array[ExtResource("3_wt2mn")]([SubResource("Resource_5n4nn"), SubResource("Resource_e2on5")])
+affix_pool = ExtResource("1_jnrtk")
+id = &"frogsticker"
+display_name = "Frogsticker"
+icon = SubResource("AtlasTexture_gg813")
+rarity = 1
+value = 20
+description = "The dartlings find the name tasteless."

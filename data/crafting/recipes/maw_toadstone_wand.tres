@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_vshaj"]
+[ext_resource type="Resource" path="res://data/items/raw_amber.tres" id="2_24yjy"]
+[ext_resource type="Resource" path="res://data/items/hushcap.tres" id="3_l1oqx"]
+[ext_resource type="Resource" path="res://data/items/steel_bar.tres" id="4_066sr"]
+[ext_resource type="Resource" path="res://data/items/toadstone_wand.tres" id="5_q14jd"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_p8jun"]
+
+[sub_resource type="Resource" id="Resource_e62ok"]
+script = ExtResource("1_vshaj")
+item = ExtResource("2_24yjy")
+count = 5
+
+[sub_resource type="Resource" id="Resource_eew3k"]
+script = ExtResource("1_vshaj")
+item = ExtResource("3_l1oqx")
+count = 3
+
+[sub_resource type="Resource" id="Resource_lsr3b"]
+script = ExtResource("1_vshaj")
+item = ExtResource("4_066sr")
+count = 2
+
+[resource]
+script = ExtResource("6_p8jun")
+id = &"maw_toadstone_wand"
+output = ExtResource("5_q14jd")
+ingredients = Array[ExtResource("1_vshaj")]([SubResource("Resource_e62ok"), SubResource("Resource_eew3k"), SubResource("Resource_lsr3b")])
+gold_cost = 150
+skill_level = 7
+xp = 260

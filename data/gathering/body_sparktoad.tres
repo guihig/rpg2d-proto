@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="GatherData" format=3]
+
+[ext_resource type="Resource" path="res://data/items/sunfast_hide.tres" id="1_ogapa"]
+[ext_resource type="Resource" path="res://data/items/sparktoad_skin.tres" id="2_xokk6"]
+[ext_resource type="Script" path="res://src/items/gathering/gather_data.gd" id="3_bo02e"]
+
+[resource]
+script = ExtResource("3_bo02e")
+id = &"body_sparktoad"
+display_name = "Sparktoad"
+verb = "Skin"
+item = ExtResource("2_xokk6")
+skill = &"skinning"
+skill_level = 13
+xp = 66
+respawn_time = 60.0
+work_time = 1.0
+tool = &"knife"
+gem = ExtResource("1_ogapa")
+gem_chance = 0.05

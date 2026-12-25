@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_pv2h4"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_mnbba"]
+[ext_resource type="Resource" path="res://data/items/stormroot_tonic.tres" id="3_o5gd7"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="4_ddayd"]
+
+[sub_resource type="Resource" id="Resource_jwp3s"]
+script = ExtResource("1_pv2h4")
+kind = 1
+target = &"stormroot"
+count = 5
+label = "Stormroot"
+
+[resource]
+script = ExtResource("4_ddayd")
+id = &"mirelle_4_storm"
+title = "With a Wooden Spoon"
+giver = "Mirelle Sapwell"
+objectives = Array[ExtResource("1_pv2h4")]([SubResource("Resource_jwp3s")])
+requires = Array[StringName]([&"mirelle_3_hush"])
+offer_lines = PackedStringArray("There\'s one root I\'ve only read about. It grows where the lightning lands.", "Stormroot, on the upper jaw. Herbalism 14. Five. Take my spoon. It\'s wooden.")
+reminder_lines = PackedStringArray("Five stormroots from Thunderroot. Count to ten after the thunder, then dig.")
+complete_lines = PackedStringArray("Your hair! No, leave it, it suits you. Here. One of these woke my grandmother.")
+reward_gold = 280
+reward_xp = 760
+reward_items = Array[ExtResource("2_mnbba")]([ExtResource("3_o5gd7"), ExtResource("3_o5gd7")])
+reward_gear_tier = 2
