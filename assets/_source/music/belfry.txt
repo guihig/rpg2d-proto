@@ -1,0 +1,41 @@
+# The Drowned Belfry: a slow waltz for an organ under water, and one bell too many
+bpm 92
+beats 3
+room 0.95 0.5
+play I A B A C B
+voice low cello vol=-10 oct=2
+voice organ choir vol=-14 pan=-0.15 fold=d3
+voice pad strings vol=-18 pan=0.25 fold=a2
+voice round bell vol=-14 pan=0.35 echo=0.4
+voice lead reed vol=-10 pan=-0.1 echo=0.3
+voice harp harp vol=-13 pan=-0.35 oct=3 echo=0.3
+voice toll toll vol=-13 pan=0.15
+voice drums kit vol=-16
+
+part I
+chords Dm | Dm | Gm | A
+low@3 ~ 1
+round@.5 d6 c6 bb5 a5 g5 f5 | d6 bb5 c6 g5 a5 f5 | bb5 d6 g5 c6 f5 a5 | g5 e5 c#5 e5 a4 -
+toll d3*3, | -*3 | -*3 | -*3
+
+part A
+chords Dm | Gm | C | F | Bb | Gm | Edim | A
+low ~ 1 5, 5,
+organ@3 ~ 1+3+5
+harp@.5 ~ - - 8 10 12 10
+lead a5*2 f5 | g5*2 d5 | e5 g5 c6 | a5*3 | bb5*2 d5 | g5*1.5 a5*.5 bb5 | e5*2 g5 | c#5*3
+
+part B
+chords Bb | F | Gm | Dm | Bb | F | Gm | A
+low@3 ~ 1
+pad@3 ~ 1+3+5
+harp@.5 ~ 1 5 8 10 8 5
+drums T, - - | t, - r,
+round d6*2 bb5 | c6*2 a5 | bb5*2 g5 | a5*3 | d6 f6 d6 | c6*2 a5 | bb5 a5 g5 | a5*3
+
+part C
+chords Dm | Dm | A | A | Dm | Bb | Gm | A
+low@3 ~ 1
+organ@3 ~ 1+3+5
+round@.5 d6 c6 bb5 a5 g5 f5 | c6 d6 a5 bb5 f5 g5 | c#6 a5 b5 g5 a5 e5 | a5 c#6 g5 b5 e5 a5 | d6 c6 bb5 a5 g5 f5 | d6 bb5 c6 g5 a5 f5 | bb5 d6 g5 c6 f5 a5 | g5 e5 c#5 e5 a4 -
+toll d3*3, | -*3 | -*3 | -*3 | d3*3, | -*3 | -*3 | -*3

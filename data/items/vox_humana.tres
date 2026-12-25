@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_juqha"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_b3twj"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_t4frh"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_pt51e"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1na4t"]
+atlas = ExtResource("2_b3twj")
+region = Rect2(160, 2672, 16, 16)
+
+[sub_resource type="Resource" id="Resource_taguc"]
+script = ExtResource("3_t4frh")
+stat = &"max_mp"
+flat = 6.0
+
+[resource]
+script = ExtResource("4_pt51e")
+slot = 9
+weapon_type = &"wand"
+modifiers = Array[ExtResource("3_t4frh")]([SubResource("Resource_taguc")])
+shot_damage = 3
+shot_look = &"spirit"
+affix_pool = ExtResource("1_juqha")
+dropped_by = "the Drowned Organist"
+id = &"vox_humana"
+display_name = "Vox Humana"
+icon = SubResource("AtlasTexture_1na4t")
+rarity = 2
+value = 60
+description = "One small pipe, with somebody's voice in it."

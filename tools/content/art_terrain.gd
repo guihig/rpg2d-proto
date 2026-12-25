@@ -20,7 +20,9 @@ extends RefCounted
 ##   rows 132 / 137: turf (the Skerrows' ground), rows 133 and 134: heath and shingle,
 ##           rows 135 and 136: their plateaus
 ##   rows 100-101 / 105-106: rock and cobbles of the Sunken Cistern, 102-103 /
-##           107-108: of the Hourglass Tombs, row 104: their plain tiles (THEMES)
+##           107-108: of the Hourglass Tombs, row 104: their plain tiles (THEMES);
+##   rows 152-153 / 157-158: of the Drowned Belfry, 154-155 / 159-160: of the
+##           Gullet, row 156: their plain tiles
 ## Each terrain has two variants (VARIANT_OFFSET rows apart) with different
 ## noise. The noise fades out near tile borders, so any variant meets any other
 ## without a seam and the painter can mix them freely.
@@ -60,10 +62,14 @@ const OASIS: Array[String] = ["oasis0", "oasis1", "oasis2", "oasis3", "oasis4"]
 const BARE: Array[Array] = [SAND, RED, SHINGLE]
 const CLIFF: int = 8
 ## Dungeons with stone of their own: the cave's rock, cobbles and floor in the ramp
-## <name>0..9 of scenery.gpl. Name -> [rock row (cobbles below it), column of its
-## plain tiles in THEME_ROW], the tiles being THEME_TILES in that order.
-const THEMES: Dictionary[String, Array] = {"cistern": [100, 0], "tomb": [102, 8]}
-const THEME_ROW: int = 104
+## <name>0..9 of scenery.gpl. Name -> [rock row (cobbles below it), cell of the first
+## of its plain tiles], those being THEME_TILES in that order.
+const THEMES: Dictionary[String, Array] = {
+	"cistern": [100, Vector2i(0, 104)],
+	"tomb": [102, Vector2i(8, 104)],
+	"belfry": [152, Vector2i(0, 156)],
+	"gullet": [154, Vector2i(8, 156)],
+}
 const THEME_TILES: Array[Vector2i] = [
 	Vector2i(0, 0), Vector2i(0, 1), Vector2i(0, 2), Vector2i(0, 4), Vector2i(1, 4)
 ]
@@ -119,7 +125,7 @@ func _paint_theme(theme: String) -> void:
 			_copy(Vector2i(mask, ROCK_ROW + shift), Vector2i(mask, rows + shift), swap)
 			_copy(Vector2i(mask, COBBLE_ROW + shift), Vector2i(mask, rows + 1 + shift), swap)
 	for i: int in THEME_TILES.size():
-		_copy(THEME_TILES[i], Vector2i(THEMES[theme][1] + i, THEME_ROW), swap)
+		_copy(THEME_TILES[i], THEMES[theme][1] + Vector2i(i, 0), swap)
 
 
 func _copy(from: Vector2i, to: Vector2i, swap: Dictionary[int, Color]) -> void:

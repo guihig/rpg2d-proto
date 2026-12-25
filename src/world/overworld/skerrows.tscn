@@ -66,6 +66,14 @@ region = Rect2(160, 480, 16, 16)
 atlas = ExtResource("sheet")
 region = Rect2(80, 112, 16, 16)
 
+[sub_resource type="AtlasTexture" id="tex_BelfryEntrance"]
+atlas = ExtResource("scenery")
+region = Rect2(240, 176, 48, 48)
+
+[sub_resource type="AtlasTexture" id="tex_GulletEntrance"]
+atlas = ExtResource("scenery")
+region = Rect2(288, 176, 48, 48)
+
 [node name="Overworld" type="Node2D"]
 script = ExtResource("overworld")
 land = &"skerrows"
@@ -713,9 +721,9 @@ radius = 80
 tint = Color(1.0, 0.69999998807907, 0.40000000596046, 1)
 
 [node name="Light13" type="PointLight2D" parent="World"]
-position = Vector2(3400.0, -1496.0)
+position = Vector2(3352.0, -1464.0)
 script = ExtResource("light")
-radius = 80
+radius = 64
 tint = Color(0.55000001192093, 0.85000002384186, 1.0, 1)
 
 [node name="Light14" type="PointLight2D" parent="World"]
@@ -731,9 +739,9 @@ radius = 120
 tint = Color(1.0, 0.69999998807907, 0.40000000596046, 1)
 
 [node name="Light16" type="PointLight2D" parent="World"]
-position = Vector2(152.0, -1496.0)
+position = Vector2(88.0, -1464.0)
 script = ExtResource("light")
-radius = 80
+radius = 64
 tint = Color(0.44999998807907, 0.94999998807907, 0.80000001192093, 1)
 
 [node name="Gather1" type="Node2D" parent="World"]
@@ -1031,6 +1039,24 @@ script = ExtResource("rest")
 position = Vector2(1288.0, -1448.0)
 script = ExtResource("rest")
 
+[node name="BelfryEntrance" parent="World" instance=ExtResource("gate")]
+position = Vector2(3400.0, -1496.0)
+target_scene = "res://src/world/dungeons/belfry.tscn"
+target_spawn = &"FromHub"
+prompt = "Enter"
+title = "The Drowned Belfry"
+behind = false
+texture = SubResource("tex_BelfryEntrance")
+
+[node name="GulletEntrance" parent="World" instance=ExtResource("gate")]
+position = Vector2(136.0, -1496.0)
+target_scene = "res://src/world/dungeons/gullet.tscn"
+target_spawn = &"FromHub"
+prompt = "Enter"
+title = "The Gullet"
+behind = false
+texture = SubResource("tex_GulletEntrance")
+
 [node name="Ferry" parent="World" instance=ExtResource("gate")]
 position = Vector2(-232.0, 152.0)
 script = ExtResource("ferry")
@@ -1048,6 +1074,12 @@ position = Vector2(312.0, 232.0)
 
 [node name="Harbor" type="Marker2D" parent="Spawns"]
 position = Vector2(-200.0, 168.0)
+
+[node name="FromBelfry" type="Marker2D" parent="Spawns"]
+position = Vector2(3400.0, -1464.0)
+
+[node name="FromGullet" type="Marker2D" parent="Spawns"]
+position = Vector2(136.0, -1464.0)
 
 [node name="WaystoneDriftholm" type="Marker2D" parent="Spawns"]
 position = Vector2(312.0, 232.0)

@@ -70,6 +70,7 @@ const BOSS_BODIES: Array[Array] = [
 	[&"gnawjaw", FINE, 2, 60],
 	[&"brassback", SUNFAST, 10, 220],
 	[&"lotus_matron", SUNFAST, 10, 220],
+	[&"long_moray", SUNFAST, 10, 220],
 ]
 ## Knives, for the forges: [output, blacksmithing level, gold, xp, {material: count}].
 const HAVEN_KNIVES: Array[Array] = [

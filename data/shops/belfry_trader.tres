@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="ShopData" format=3]
+
+[ext_resource type="Script" path="res://src/items/shop/shop_data.gd" id="1_ybbha"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_p6acq"]
+[ext_resource type="Resource" path="res://data/items/plain_arrow.tres" id="3_hcuql"]
+[ext_resource type="Resource" path="res://data/items/barbed_arrow.tres" id="4_0iw1u"]
+[ext_resource type="Resource" path="res://data/items/health_potion.tres" id="5_wdob3"]
+[ext_resource type="Resource" path="res://data/items/greater_potion.tres" id="6_3opof"]
+[ext_resource type="Resource" path="res://data/items/mana_potion.tres" id="7_b08d1"]
+
+[resource]
+script = ExtResource("1_ybbha")
+id = &"belfry_trader"
+display_name = "Bertil's Brass"
+greeting = "Polished this morning. Under water, that's an achievement."
+stock = Array[ExtResource("2_p6acq")]([ExtResource("3_hcuql"), ExtResource("4_0iw1u"), ExtResource("5_wdob3"), ExtResource("6_3opof"), ExtResource("7_b08d1")])

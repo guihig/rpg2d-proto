@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_g2s4w"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_yeipt"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="3_12ibh"]
+
+[sub_resource type="Resource" id="Resource_84avp"]
+script = ExtResource("1_g2s4w")
+target = &"clapperclaw"
+label = "Old Clapperclaw (south-west)"
+
+[sub_resource type="Resource" id="Resource_ipatq"]
+script = ExtResource("1_g2s4w")
+target = &"drowned_organist"
+label = "The Drowned Organist (north-east)"
+
+[resource]
+script = ExtResource("3_12ibh")
+id = &"belfry_2_voices"
+title = "Two Wrong Notes"
+giver = "Ropemaster Signy"
+objectives = Array[ExtResource("1_g2s4w")]([SubResource("Resource_84avp"), SubResource("Resource_ipatq")])
+requires = Array[StringName]([&"belfry_1_lice"])
+offer_lines = PackedStringArray("Something down here is still keeping time. Hear it? Under the water?", "There\'s a crab in the foundry who wears the tenor bell and thinks he\'s the parish.", "And the organist never left. We held a funeral. She played at it.")
+reminder_lines = PackedStringArray("The crab is south-west, the organist up in the loft. Either order.")
+complete_lines = PackedStringArray("Two quiet. Now it\'s only the one. I\'d hoped it was only two.")
+reward_gold = 110
+reward_xp = 600
+reward_gear_rarity = 3

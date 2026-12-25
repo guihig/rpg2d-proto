@@ -90,6 +90,16 @@ const TOUGHNESS: Dictionary[StringName, int] = {
 	&"dust_archer": 9,
 	&"hour_priest": 10,
 	&"scarab_urn": 12,
+	&"bell_diver": 9,
+	&"bell_louse": 6,
+	&"glimmerjaw": 7,
+	&"sunken_chorister": 7,
+	&"barnacle_clutch": 10,
+	&"bilge_hand": 10,
+	&"powder_keeper": 8,
+	&"gorge_leech": 7,
+	&"brine_witch": 9,
+	&"polyp_clutch": 11,
 }
 ## A tougher enemy is worth more XP, by this share of how much longer it lives.
 const TOUGH_XP: float = 0.09
@@ -163,6 +173,23 @@ const ROLES: Dictionary[StringName, int] = {
 	&"glasswright": CASTER | RANGED,
 	&"wrapped_captain": MELEE,
 	&"king_of_hours": MELEE | CASTER,
+	&"bell_diver": MELEE,
+	&"bell_louse": MELEE,
+	&"glimmerjaw": CASTER | RANGED,
+	&"sunken_chorister": CASTER,
+	&"barnacle_clutch": CASTER,
+	&"bilge_hand": MELEE,
+	&"powder_keeper": RANGED,
+	&"gorge_leech": MELEE,
+	&"brine_witch": CASTER,
+	&"polyp_clutch": CASTER,
+	&"clapperclaw": MELEE,
+	&"drowned_organist": CASTER,
+	&"thirteenth_bell": MELEE | CASTER,
+	&"long_moray": MELEE,
+	&"maiden_prow": MELEE | CASTER,
+	&"ninth_mate": MELEE,
+	&"old_hunger": MELEE | CASTER,
 }
 ## Enemy id -> what it sounds like (EnemyVoice.MATERIALS).
 const VOICES: Dictionary[StringName, StringName] = {
@@ -233,6 +260,23 @@ const VOICES: Dictionary[StringName, StringName] = {
 	&"glasswright": &"spirit",
 	&"wrapped_captain": &"folk",
 	&"king_of_hours": &"spirit",
+	&"bell_diver": &"folk",
+	&"bell_louse": &"critter",
+	&"glimmerjaw": &"beast",
+	&"sunken_chorister": &"folk",
+	&"barnacle_clutch": &"stone",
+	&"bilge_hand": &"folk",
+	&"powder_keeper": &"folk",
+	&"gorge_leech": &"critter",
+	&"brine_witch": &"folk",
+	&"polyp_clutch": &"plant",
+	&"clapperclaw": &"critter",
+	&"drowned_organist": &"folk",
+	&"thirteenth_bell": &"stone",
+	&"long_moray": &"beast",
+	&"maiden_prow": &"spirit",
+	&"ninth_mate": &"folk",
+	&"old_hunger": &"beast",
 }
 ## Enemy id -> the patterns (data/patterns/) of its quick shots.
 const SHOTS: Dictionary[StringName, Array] = {
@@ -247,6 +291,8 @@ const SHOTS: Dictionary[StringName, Array] = {
 	&"cliffjack": ["jack_hook"],
 	&"spoutling": ["spoutling_jet"],
 	&"dust_archer": ["archer_volley"],
+	&"glimmerjaw": ["glimmer_spit"],
+	&"powder_keeper": ["powder_scatter"],
 }
 ## Enemy id -> its spells, the most wanted first:
 ## [id, name, kind, cast seconds, own cooldown, {field: value}].
@@ -395,6 +441,35 @@ const SPELLS: Dictionary[StringName, Array] = {
 	&"gnawer_mound": [["dig_out", "Digging Out", SPECIAL, 1.8, 0.0, {}]],
 	&"silk_clutch": [["silk_hatching", "Hatching", SPECIAL, 1.8, 0.0, {}]],
 	&"ember_clutch": [["ember_hatching", "Hatching", SPECIAL, 1.8, 0.0, {}]],
+	&"glimmerjaw": [["false_light", "False Light", BOLTS, 1.5, 6.0, {"pattern": "glimmer_lure"}]],
+	&"sunken_chorister":
+	[
+		["evensong", "Evensong", MEND, 2.0, 9.0, {"heal_share": 0.6, "reach": 135.0}],
+		[
+			"rising_damp",
+			"Rising Damp",
+			GROUND,
+			1.5,
+			8.0,
+			{"count": 4, "lasts": 3.0, "slow": 0.35, "damage": 6, "tint": Color(0.4, 0.8, 0.95)}
+		],
+		["low_verse", "Low Verse", BOLTS, 1.0, 0.0, {"pattern": "chorister_verse"}],
+	],
+	&"brine_witch":
+	[
+		[
+			"undertow",
+			"Undertow",
+			GROUND,
+			1.5,
+			9.0,
+			{"count": 5, "lasts": 3.5, "slow": 0.5, "damage": 11, "tint": Color(0.4, 0.9, 0.85)}
+		],
+		["salt_ring", "Salt Ring", BOLTS, 1.6, 6.0, {"pattern": "witch_ring"}],
+		["brine_bolt", "Brine Bolt", BOLTS, 1.0, 0.0, {"pattern": "witch_bolt"}],
+	],
+	&"barnacle_clutch": [["barnacle_hatching", "Hatching", SPECIAL, 1.8, 0.0, {}]],
+	&"polyp_clutch": [["polyp_hatching", "Budding", SPECIAL, 1.8, 0.0, {}]],
 }
 ## Boss id -> its attacks with a cast bar: [attack, name, cast seconds, breakable].
 const BOSS_CASTS: Dictionary[StringName, Array] = {
@@ -443,6 +518,33 @@ const BOSS_CASTS: Dictionary[StringName, Array] = {
 		["spiral", "The Hands Turn", 1.6, true],
 		["hazard", "Running Out", 1.5, true],
 		["slam", "Midnight", 0.85, false]
+	],
+	&"clapperclaw": [["slam", "Tenor Drop", 0.85, false]],
+	&"drowned_organist":
+	[
+		["ring", "Full Organ", 1.3, true],
+		["spiral", "Drowned Fugue", 1.5, true],
+		["hazard", "Pedal Point", 1.4, true]
+	],
+	&"thirteenth_bell":
+	[
+		["ring", "The Thirteenth Stroke", 1.4, true],
+		["hazard", "Ring Them Down", 1.5, true],
+		["slam", "Dead Weight", 0.85, false]
+	],
+	&"long_moray": [["slam", "Death Roll", 0.75, false]],
+	&"maiden_prow":
+	[
+		["spiral", "Song of Landfall", 1.6, true],
+		["hazard", "Come Closer", 1.4, true],
+		["slam", "Bow Wave", 0.85, false]
+	],
+	&"ninth_mate": [["slam", "Anchor Away", 0.75, false], ["hazard", "Clear the Deck", 1.2, false]],
+	&"old_hunger":
+	[
+		["spiral", "The Lantern Turns", 1.6, true],
+		["hazard", "It Comes Back Up", 1.5, true],
+		["slam", "Swallow", 0.85, false]
 	],
 }
 

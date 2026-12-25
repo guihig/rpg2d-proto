@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="SpellData" format=3]
+
+[ext_resource type="Resource" path="res://data/patterns/witch_bolt.tres" id="1_03mt3"]
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="2_f5ba0"]
+
+[resource]
+script = ExtResource("2_f5ba0")
+id = &"brine_bolt"
+display_name = "Brine Bolt"
+cast_time = 1.0
+pattern = ExtResource("1_03mt3")
+power = 2.2
+density = 1.35

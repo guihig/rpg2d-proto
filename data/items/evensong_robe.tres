@@ -1,0 +1,40 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_dn3w1"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_ox4lf"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_owi6g"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_fknk4"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hyvph"]
+atlas = ExtResource("2_ox4lf")
+region = Rect2(96, 2704, 16, 16)
+
+[sub_resource type="Resource" id="Resource_fdb15"]
+script = ExtResource("3_owi6g")
+stat = &"magic"
+flat = 5.0
+
+[sub_resource type="Resource" id="Resource_gqo1j"]
+script = ExtResource("3_owi6g")
+stat = &"defense"
+flat = 3.0
+
+[sub_resource type="Resource" id="Resource_4wjmc"]
+script = ExtResource("3_owi6g")
+stat = &"max_mp"
+flat = 8.0
+
+[resource]
+script = ExtResource("4_fknk4")
+slot = 5
+modifiers = Array[ExtResource("3_owi6g")]([SubResource("Resource_fdb15"), SubResource("Resource_gqo1j"), SubResource("Resource_4wjmc")])
+affix_pool = ExtResource("1_dn3w1")
+look = &"evensong_robe"
+set_id = &"evensong"
+dropped_by = "the Thirteenth Bell"
+id = &"evensong_robe"
+display_name = "Evensong Robe"
+icon = SubResource("AtlasTexture_hyvph")
+rarity = 3
+value = 150
+description = "Still pressed. Nobody knows by whom."

@@ -3,8 +3,8 @@ extends "res://tools/autoplay.gd"
 ## boss to boss around the walls, fighting what it meets, and wakes at a waystone
 ## when it dies.
 ##   godot --headless --path . --fixed-fps 60 -s tools/autoplay_dungeon.gd -- <secs> <class>
-##     [burrows|hollow|heart|cistern|tombs] [route=<boss>,<boss>..] [at=<boss>] [lv<N>]
-##     [gear=<0-4>] [seed=<N>] [arrows=<N>] [noshoot] [noskills] [nointerrupt] [notalents]
+##     [burrows|hollow|heart|cistern|tombs|belfry|gullet] [route=<boss>,<boss>..]
+##     [at=<boss>] [lv<N>] [gear=<0-4>] [seed=<N>] [arrows=<N>] [noshoot] [noskills] [nointerrupt] [notalents]
 ## The dungeon is the Hollow unless you say otherwise. "route" is the order of the
 ## bosses (default: every lieutenant, then the last boss). "at" starts at the
 ## door of one boss, to test that fight. Level and weapon fit the dungeon unless
@@ -20,6 +20,8 @@ const DUNGEONS: Dictionary[String, Array] = {
 	"heart": ["cinder_maw,ashen_vow,marrow_choir,hollow_warden", 8, 2, 6, 2],
 	"cistern": ["brassback,lotus_matron,cupbearer", 12, 2, 6, 2],
 	"tombs": ["sunroller,wrapped_captain,glasswright,king_of_hours", 14, 2, 7, 2],
+	"belfry": ["clapperclaw,drowned_organist,thirteenth_bell", 9, 2, 6, 2],
+	"gullet": ["long_moray,maiden_prow,ninth_mate,old_hunger", 12, 2, 7, 2],
 }
 ## Enemies farther than this are left alone on the way.
 const FIGHT_RANGE: float = 120.0
@@ -45,7 +47,7 @@ func _initialize() -> void:
 		if DUNGEONS.has(arg):
 			dungeon = arg
 	var plan: Array = DUNGEONS[dungeon]
-	_tier = 2 if dungeon in ["cistern", "tombs"] else 1
+	_tier = 2 if dungeon in ["cistern", "tombs", "gullet"] else 1
 	_bosses = plan[0].split(",")
 	for arg: String in args:
 		if arg.begins_with("route="):

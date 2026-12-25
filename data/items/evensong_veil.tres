@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_7truj"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_r3hsl"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_e5t22"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_cr6t4"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dw4xa"]
+atlas = ExtResource("2_r3hsl")
+region = Rect2(64, 2704, 16, 16)
+
+[sub_resource type="Resource" id="Resource_w1cys"]
+script = ExtResource("3_e5t22")
+stat = &"magic"
+flat = 3.0
+
+[sub_resource type="Resource" id="Resource_vj8xb"]
+script = ExtResource("3_e5t22")
+stat = &"max_mp"
+flat = 8.0
+
+[resource]
+script = ExtResource("4_cr6t4")
+slot = 3
+modifiers = Array[ExtResource("3_e5t22")]([SubResource("Resource_w1cys"), SubResource("Resource_vj8xb")])
+affix_pool = ExtResource("1_7truj")
+look = &"evensong_veil"
+set_id = &"evensong"
+dropped_by = "the Thirteenth Bell"
+id = &"evensong_veil"
+display_name = "Evensong Veil"
+icon = SubResource("AtlasTexture_dw4xa")
+rarity = 3
+value = 150
+description = "The hymn is stitched inside, for the last verse."

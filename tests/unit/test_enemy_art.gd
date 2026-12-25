@@ -4,7 +4,7 @@ extends GutTest
 
 const ENEMY_DIR: String = "res://src/entities/enemies/"
 const GLIDERS: Array[StringName] = [
-	&"shade", &"marsh", &"wisp", &"sandwraith", &"gull", &"tollshade"
+	&"shade", &"marsh", &"wisp", &"sandwraith", &"gull", &"tollshade", &"glimmer"
 ]
 
 var _sheet: Image

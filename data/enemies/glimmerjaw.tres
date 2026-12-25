@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Resource" path="res://data/loot_tables/glimmerjaw.tres" id="1_v7sv3"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_b5rfu"]
+[ext_resource type="Resource" path="res://data/patterns/glimmer_spit.tres" id="3_221d8"]
+[ext_resource type="Script" path="res://src/entities/enemies/enemy_data.gd" id="3_heos7"]
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="4_221d8"]
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="5_dhx23"]
+[ext_resource type="Resource" path="res://data/spells/false_light.tres" id="6_dhx23"]
+
+[sub_resource type="Resource" id="Resource_6o5t6"]
+script = ExtResource("5_dhx23")
+max_hp = 194
+attack = 2
+defense = 2
+move_speed = 44.0
+crit_chance = 0.0
+
+[resource]
+script = ExtResource("3_heos7")
+id = &"glimmerjaw"
+display_name = "Glimmerjaw"
+roles = 6
+stats = SubResource("Resource_6o5t6")
+xp = 26
+skill_xp_scale = 0.16
+level = 8
+loot_table = ExtResource("1_v7sv3")
+gold_min = 3
+gold_max = 8
+gold_chance = 0.35
+aggro_range = 145.0
+leash_range = 240.0
+attack_range = 132.0
+attack_cooldown = 1.6
+preferred_distance = 90.0
+patterns = Array[ExtResource("2_b5rfu")]([ExtResource("3_221d8")])
+spells = Array[ExtResource("4_221d8")]([ExtResource("6_dhx23")])

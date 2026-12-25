@@ -54,9 +54,30 @@ const THEMES: Dictionary[String, Array] = {
 		102,
 		103,
 	],
+	"belfry":
+	[
+		Vector2i(3, 156),
+		Vector2i(4, 156),
+		[Vector2i(0, 156), Vector2i(2, 156)],
+		Vector2i(1, 156),
+		152,
+		153,
+	],
+	"gullet":
+	[
+		Vector2i(11, 156),
+		Vector2i(12, 156),
+		[Vector2i(8, 156), Vector2i(10, 156)],
+		Vector2i(9, 156),
+		154,
+		155,
+	],
 }
-const LIQUID_ROWS: Dictionary[String, int] = {"water": 37, "lava": 39}
-const LAVA_LIGHT: Color = Color(1.0, 0.42, 0.18)
+const LIQUID_ROWS: Dictionary[String, int] = {"water": 37, "lava": 39, "bile": 171}
+## Liquids that glow.
+const POOL_LIGHTS: Dictionary[String, Color] = {
+	"lava": Color(1.0, 0.42, 0.18), "bile": Color(0.5, 0.8, 0.3)
+}
 ## Rock thinner than this (cells) between two floors is opened up, so every wall
 ## has room for its cliff face.
 const THIN: int = 3
@@ -67,7 +88,9 @@ const CLEARING: int = 3
 const PIC_ROCK: Color = Color("241f33")
 const PIC_WALL: Color = Color("4a4262")
 const PIC_ROAD: Color = Color("c9a57a")
-const PIC_LIQUIDS: Dictionary[String, Color] = {"water": Color("2f7a86"), "lava": Color("e0702c")}
+const PIC_LIQUIDS: Dictionary[String, Color] = {
+	"water": Color("2f7a86"), "lava": Color("e0702c"), "bile": Color("8fbf3f")
+}
 const PIC_LAIR: Color = Color("9a5560")
 const PIC_FLOORS: Dictionary[String, Color] = {
 	"town": Color("94806c"),
@@ -533,11 +556,13 @@ func _light(root: Node2D) -> void:
 			at.append(center(camp[0]))
 	for i: int in at.size():
 		_add_light(lights, "Torch%d" % (i + 1), at[i])
-	if layout.LIQUID == "lava":
+	if POOL_LIGHTS.has(layout.LIQUID):
 		for i: int in layout.POOLS.size():
 			var pool: Array = layout.POOLS[i]
-			var light: Node = _add_light(lights, "Lava%d" % (i + 1), center(pool[0]))
-			light.set(&"tint", LAVA_LIGHT)
+			var light: Node = _add_light(
+				lights, "%s%d" % [layout.LIQUID.capitalize(), i + 1], center(pool[0])
+			)
+			light.set(&"tint", POOL_LIGHTS[layout.LIQUID])
 			light.set(&"radius", roundi((pool[1] as Vector2).x * TILE + 44.0))
 			light.set(&"flicker", 0.05)
 

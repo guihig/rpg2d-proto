@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_ncifd"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_bq6nq"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_w3vpx"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_pdqpy"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x1kg3"]
+atlas = ExtResource("2_bq6nq")
+region = Rect2(0, 2704, 16, 16)
+
+[sub_resource type="Resource" id="Resource_661j6"]
+script = ExtResource("3_w3vpx")
+stat = &"defense"
+flat = 5.0
+
+[sub_resource type="Resource" id="Resource_l67ta"]
+script = ExtResource("3_w3vpx")
+stat = &"max_hp"
+flat = 8.0
+
+[resource]
+script = ExtResource("4_pdqpy")
+slot = 3
+modifiers = Array[ExtResource("3_w3vpx")]([SubResource("Resource_661j6"), SubResource("Resource_l67ta")])
+affix_pool = ExtResource("1_ncifd")
+look = &"deepdiver_helm"
+set_id = &"deepdiver"
+dropped_by = "the Thirteenth Bell"
+id = &"deepdiver_helm"
+display_name = "Deepdiver Helm"
+icon = SubResource("AtlasTexture_x1kg3")
+rarity = 3
+value = 150
+description = "One window. You see less, and mind less."

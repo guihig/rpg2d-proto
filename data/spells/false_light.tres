@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="SpellData" format=3]
+
+[ext_resource type="Resource" path="res://data/patterns/glimmer_lure.tres" id="1_v45f3"]
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="2_thdjq"]
+
+[resource]
+script = ExtResource("2_thdjq")
+id = &"false_light"
+display_name = "False Light"
+cast_time = 1.5
+cooldown = 6.0
+pattern = ExtResource("1_v45f3")
+power = 2.2
+density = 1.35

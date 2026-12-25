@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="LootTable" format=3]
+
+[ext_resource type="Script" path="res://src/items/loot_entry.gd" id="1_3b1sd"]
+[ext_resource type="Resource" path="res://data/items/blackwake_spaulders.tres" id="2_xb6px"]
+[ext_resource type="Resource" path="res://data/items/brinewoven_slippers.tres" id="3_h88mb"]
+[ext_resource type="Resource" path="res://data/items/prowsplinter.tres" id="4_lx37e"]
+[ext_resource type="Resource" path="res://data/items/lullaby_rod.tres" id="5_wbt1i"]
+[ext_resource type="Resource" path="res://data/items/driftwood_saint.tres" id="6_oe5ge"]
+[ext_resource type="Resource" path="res://data/items/riggingsong.tres" id="7_67v7v"]
+[ext_resource type="Script" path="res://src/items/loot_table.gd" id="8_u8sx3"]
+
+[sub_resource type="Resource" id="Resource_nip7j"]
+script = ExtResource("1_3b1sd")
+item = ExtResource("2_xb6px")
+
+[sub_resource type="Resource" id="Resource_j6ogy"]
+script = ExtResource("1_3b1sd")
+item = ExtResource("3_h88mb")
+
+[sub_resource type="Resource" id="Resource_extku"]
+script = ExtResource("1_3b1sd")
+item = ExtResource("4_lx37e")
+
+[sub_resource type="Resource" id="Resource_m4dfg"]
+script = ExtResource("1_3b1sd")
+item = ExtResource("5_wbt1i")
+
+[sub_resource type="Resource" id="Resource_205qe"]
+script = ExtResource("1_3b1sd")
+item = ExtResource("6_oe5ge")
+
+[sub_resource type="Resource" id="Resource_eigh7"]
+script = ExtResource("1_3b1sd")
+item = ExtResource("7_67v7v")
+
+[resource]
+script = ExtResource("8_u8sx3")
+personal = true
+entries = Array[ExtResource("1_3b1sd")]([SubResource("Resource_nip7j"), SubResource("Resource_j6ogy"), SubResource("Resource_extku"), SubResource("Resource_m4dfg"), SubResource("Resource_205qe"), SubResource("Resource_eigh7")])

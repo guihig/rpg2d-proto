@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_s18s6"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_jeo7m"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_00xcf"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_oygrg"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lqr5x"]
+atlas = ExtResource("2_jeo7m")
+region = Rect2(160, 2704, 16, 16)
+
+[sub_resource type="Resource" id="Resource_bwwly"]
+script = ExtResource("3_00xcf")
+stat = &"defense"
+flat = 13.0
+
+[sub_resource type="Resource" id="Resource_hfay5"]
+script = ExtResource("3_00xcf")
+stat = &"attack"
+flat = 2.0
+
+[sub_resource type="Resource" id="Resource_gle6v"]
+script = ExtResource("3_00xcf")
+stat = &"max_hp"
+flat = 14.0
+
+[resource]
+script = ExtResource("4_oygrg")
+slot = 5
+modifiers = Array[ExtResource("3_00xcf")]([SubResource("Resource_bwwly"), SubResource("Resource_hfay5"), SubResource("Resource_gle6v")])
+affix_pool = ExtResource("1_s18s6")
+look = &"jawbound_plate"
+set_id = &"jawbound"
+tier = 2
+dropped_by = "Old Hunger"
+id = &"jawbound_plate"
+display_name = "Jawbound Plate"
+icon = SubResource("AtlasTexture_lqr5x")
+rarity = 3
+value = 300
+description = "Already eaten once. Found too tough."

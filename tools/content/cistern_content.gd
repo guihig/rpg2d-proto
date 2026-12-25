@@ -172,7 +172,7 @@ func build_enemies() -> void:
 		}
 	)
 	for id: StringName in ENEMIES:
-		_amber_enemy(id, ENEMIES[id])
+		_enemy_row(id, ENEMIES[id])
 
 
 func build_bosses() -> void:
@@ -183,7 +183,7 @@ func build_bosses() -> void:
 
 ## Runs at you until it meets a wall, then turns around and does it again.
 func _turtle() -> void:
-	var boss: BossData = _amber_boss(&"brassback", "Old Brassback", 7600, 10, 34.0)
+	var boss: BossData = _tier_2_boss(&"brassback", "Old Brassback", 7600, 10, 34.0)
 	boss.phase_thresholds = [0.6, 0.3]
 	boss.phase_attacks = [
 		PackedStringArray(["charge", "slam", "fan", "charge"]),
@@ -220,7 +220,7 @@ func _turtle() -> void:
 
 ## Sings the spawn awake and floods the ground under you.
 func _lily() -> void:
-	var boss: BossData = _amber_boss(&"lotus_matron", "The Lotus Matron", 7000, 6, 16.0)
+	var boss: BossData = _tier_2_boss(&"lotus_matron", "The Lotus Matron", 7000, 6, 16.0)
 	boss.phase_thresholds = [0.66, 0.33]
 	boss.phase_attacks = [
 		PackedStringArray(["fan", "hazard", "ring", "fan"]),
@@ -279,7 +279,7 @@ func _lily() -> void:
 
 ## Pours for a king who isn't there: columns of water, then the whole jar.
 func _statue() -> void:
-	var boss: BossData = _amber_boss(&"cupbearer", "The Cupbearer", 12500, 9, 30.0)
+	var boss: BossData = _tier_2_boss(&"cupbearer", "The Cupbearer", 12500, 9, 30.0)
 	boss.xp = 760
 	boss.gold_min = 120
 	boss.gold_max = 200
@@ -354,4 +354,4 @@ func build_shop(items: Dictionary[StringName, ItemData]) -> void:
 
 func build_quests() -> void:
 	for id: StringName in QUESTS:
-		_amber_quest(id, QUESTS[id])
+		_quest_row(id, QUESTS[id])

@@ -1,0 +1,61 @@
+[gd_resource type="Resource" script_class="BossData" format=3]
+
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="1_oe6bu"]
+[ext_resource type="Resource" path="res://data/spells/old_hunger_spiral.tres" id="2_bx1cq"]
+[ext_resource type="Resource" path="res://data/patterns/hunger_teeth.tres" id="2_k24d1"]
+[ext_resource type="Resource" path="res://data/loot_tables/old_hunger.tres" id="3_ahrjo"]
+[ext_resource type="Resource" path="res://data/spells/old_hunger_hazard.tres" id="3_u5g0g"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="4_bx1cq"]
+[ext_resource type="Resource" path="res://data/spells/old_hunger_slam.tres" id="4_mn877"]
+[ext_resource type="Resource" path="res://data/patterns/hunger_belch.tres" id="5_u5g0g"]
+[ext_resource type="Script" path="res://src/entities/enemies/boss/boss_data.gd" id="6_mn877"]
+[ext_resource type="Resource" path="res://data/patterns/hunger_lantern.tres" id="7_xp5cn"]
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="8_dxhjt"]
+
+[sub_resource type="Resource" id="Resource_gyx4a"]
+script = ExtResource("8_dxhjt")
+max_hp = 12500
+attack = 6
+defense = 8
+move_speed = 26.0
+crit_chance = 0.0
+
+[resource]
+script = ExtResource("6_mn877")
+title = "Old Hunger"
+phase_thresholds = PackedFloat32Array(0.66, 0.33)
+phase_attacks = Array[PackedStringArray]([PackedStringArray("fan", "slam", "hazard", "ring"), PackedStringArray("hazard", "spiral", "slam", "summon", "fan"), PackedStringArray("hazard", "ring", "slam", "spiral", "hazard", "fan", "slam")])
+phase_cooldowns = PackedFloat32Array(1.35, 1.1, 0.9)
+phase_speed_bonus = PackedFloat32Array(0, 0.15, 0.45)
+casts = Dictionary[StringName, ExtResource("1_oe6bu")]({
+&"hazard": ExtResource("3_u5g0g"),
+&"slam": ExtResource("4_mn877"),
+&"spiral": ExtResource("2_bx1cq")
+})
+fan_pattern = ExtResource("2_k24d1")
+ring_pattern = ExtResource("5_u5g0g")
+spiral_pattern = ExtResource("7_xp5cn")
+slam_radius = 54.0
+slam_damage = 20
+slam_windup = 0.85
+summon_scene = "res://src/entities/enemies/gorge_leech.tscn"
+max_adds = 2
+hazard_count = 5
+hazard_radius = 22.0
+hazard_lasts = 2.2
+hazard_damage = 9
+hazard_spread = 74.0
+hazard_tint = Color(0.6, 1, 0.35, 1)
+hazard_region = Rect2(224, 2656, 32, 32)
+id = &"old_hunger"
+display_name = "Old Hunger"
+roles = 5
+stats = SubResource("Resource_gyx4a")
+xp = 760
+skill_xp_scale = 0.25
+level = 12
+loot_table = ExtResource("3_ahrjo")
+gold_min = 120
+gold_max = 200
+aggro_range = 400.0
+leash_range = 9999.0

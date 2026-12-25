@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_smuv8"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_rxwns"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="3_xfp5o"]
+
+[sub_resource type="Resource" id="Resource_jnfua"]
+script = ExtResource("1_smuv8")
+target = &"long_moray"
+label = "The Long Moray (north-west)"
+
+[sub_resource type="Resource" id="Resource_03cqe"]
+script = ExtResource("1_smuv8")
+target = &"maiden_prow"
+label = "The Maiden Prow (north-east)"
+
+[sub_resource type="Resource" id="Resource_kyf4s"]
+script = ExtResource("1_smuv8")
+target = &"ninth_mate"
+label = "The Ninth Mate (south-east)"
+
+[resource]
+script = ExtResource("3_xfp5o")
+id = &"gullet_2_crew"
+title = "Bad Company"
+giver = "Bosun Harl"
+objectives = Array[ExtResource("1_smuv8")]([SubResource("Resource_jnfua"), SubResource("Resource_03cqe"), SubResource("Resource_kyf4s")])
+requires = Array[StringName]([&"gullet_1_leeches"])
+offer_lines = PackedStringArray("Three things down here work for it. An eel, a figurehead and a man.", "The eel I understand. The lady was carved by my uncle, and she was never like that.", "The mate signed on. Eight mates it swallowed, and the ninth asked what it paid.")
+reminder_lines = PackedStringArray("Eel north-west, lady north-east, mate south-east. Two of them hold the way down shut.")
+complete_lines = PackedStringArray("It\'s gone quiet. It has noticed. Good. Let it.")
+reward_gold = 200
+reward_xp = 950
+reward_gear_rarity = 3
+reward_gear_tier = 2

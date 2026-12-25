@@ -48,6 +48,8 @@ func paint(sheet: Image) -> void:
 	_cave(sheet, &"cave_obsidian")
 	_cave(sheet, &"cave_cistern")
 	_cave(sheet, &"cave_tombs")
+	_cave(sheet, &"cave_belfry")
+	_cave(sheet, &"cave_gullet")
 	var amber: Amber = Amber.new(_art, self)
 	amber.paint(sheet)
 	var harbor: Harbor = Harbor.new(_art, self, amber)
@@ -394,6 +396,13 @@ func _cave(sheet: Image, name: StringName) -> void:
 			_opening(image, 9.0, 15, false)
 			_arch(image, "sandstone", 9.0, 15)
 			_tomb_front(image)
+		&"cave_belfry":
+			_opening(image, 9.0, 18, false)
+			_arch(image, "belfry", 9.0, 18)
+			_belfry_front(image)
+		&"cave_gullet":
+			_opening(image, 14.0, 13, false)
+			_gullet_front(image)
 	_doorstep(image)
 	sheet.blit_rect(image, Rect2i(Vector2i.ZERO, CAVE), Sheet.CAVES[name] * TILE)
 
@@ -558,6 +567,60 @@ func _tomb_front(image: Image) -> void:
 	image.blend_rect(glass, Rect2i(Vector2i.ZERO, CAVE), Vector2i.ZERO)
 	for x: int in [16, 31]:
 		_block(image, Rect2i(x, 6, 2, 3), Color("c98a2e"))
+
+
+## The Drowned Belfry: the tower's own top, sunk to its bell, and light from the water.
+func _belfry_front(image: Image) -> void:
+	for y: int in range(30, FACE_FOOT):
+		for x: int in range(18, 30):
+			if (x * 3 + y * 5) % 6 == 0:
+				_dot(image, x, y, Color("4fb6c8"))
+	for x: int in [7, 37]:
+		_pillar(image, x, 4, 9, "belfry")
+	var roof: Image = _canvas(CAVE)
+	for y: int in range(1, 11):
+		var half: int = 9 + y
+		for x: int in range(24 - half, 24 + half):
+			var step: int = 6 if y % 3 == 1 else (5 if x < 24 else 3)
+			_dot(roof, x, y, _color("belfry", step - (2 if y >= 9 else 0)))
+	_outline(roof, _color("belfry", 0))
+	image.blend_rect(roof, Rect2i(Vector2i.ZERO, CAVE), Vector2i.ZERO)
+	var bell: Image = _canvas(CAVE)
+	for y: int in range(8, 19):
+		var half: int = [1, 2, 3, 3, 4, 4, 4, 5, 6, 6, 1][y - 8]
+		for x: int in range(24 - half, 24 + half):
+			var key: Color = Color("c98a2e") if x < 25 else Color("8a5a22")
+			key = Color("ffd878") if x == 24 - half + 1 and y < 17 else key
+			_dot(bell, x, y, Color("5a3514") if y in [15, 18] else key)
+	_outline(bell, Color("3a2412"))
+	image.blend_rect(bell, Rect2i(Vector2i.ZERO, CAVE), Vector2i.ZERO)
+
+
+## The Gullet: gums around the hole and teeth in them, above and below.
+func _gullet_front(image: Image) -> void:
+	var gums: Image = _canvas(CAVE)
+	for y: int in range(0, FACE_FOOT):
+		for x: int in CAVE.x:
+			if _in_arch(x, y, 14.0, 13) or not _in_arch(x, y, 19.0, 8):
+				continue
+			var inner: bool = _in_arch(x, y, 15.5, 11)
+			var step: int = 3 if inner else (6 if y < 14 and x < 30 else 5)
+			_dot(gums, x, y, _color("gullet", step - (1 if (x * 3 + y) % 11 == 0 else 0)))
+	_outline(gums, _color("gullet", 0))
+	image.blend_rect(gums, Rect2i(Vector2i.ZERO, CAVE), Vector2i.ZERO)
+	var teeth: Image = _canvas(CAVE)
+	# Middle, root row, length (up from the root when negative).
+	for tooth: Array in [
+		[14, 18, 8], [19, 15, 6], [24, 14, 9], [29, 15, 6], [34, 18, 8], [13, 39, -7], [35, 39, -7]
+	]:
+		var long: int = absi(tooth[2])
+		for i: int in long:
+			var half: int = roundi(2.0 * (1.0 - i / float(long)))
+			for x: int in range(tooth[0] - half, tooth[0] + half + 1):
+				var key: Color = Color("fff3d6") if x <= tooth[0] else Color("d9bf94")
+				_dot(teeth, x, tooth[1] + i * signi(tooth[2]), key)
+	_outline(teeth, Color("5a3a34"))
+	image.blend_rect(teeth, Rect2i(Vector2i.ZERO, CAVE), Vector2i.ZERO)
 
 
 func _pillar(image: Image, at: int, wide: int, top: int, ramp: String) -> void:

@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_m737d"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_lj6h3"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="3_key26"]
+
+[sub_resource type="Resource" id="Resource_5pnpq"]
+script = ExtResource("1_m737d")
+target = &"barnacle_clutch"
+count = 3
+label = "Barnacle clutches broken"
+
+[sub_resource type="Resource" id="Resource_kw0ga"]
+script = ExtResource("1_m737d")
+target = &"bell_louse"
+count = 8
+label = "Bell lice squashed"
+
+[resource]
+script = ExtResource("3_key26")
+id = &"belfry_1_lice"
+title = "Bats in the Belfry"
+giver = "Ropemaster Signy"
+objectives = Array[ExtResource("1_m737d")]([SubResource("Resource_5pnpq"), SubResource("Resource_kw0ga")])
+offer_lines = PackedStringArray("We had bats, when the tower was up there. I miss the bats.", "Down here it\'s lice. Big as a boot, and they chew rope. This village IS rope.", "Break the barnacles in the cloister and the crypt, or you\'ll be at it all week.")
+reminder_lines = PackedStringArray("Barnacles first. The cloister is west, the crypt is down east.")
+complete_lines = PackedStringArray("Not a nibble all morning. You can hear the knots relax.", "Here. It was my mother\'s.")
+reward_gold = 70
+reward_xp = 420
+reward_gear_rarity = 2

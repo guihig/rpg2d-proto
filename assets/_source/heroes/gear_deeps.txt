@@ -1,0 +1,207 @@
+# The sets of the Drowned Belfry and the Gullet worn (GearLooksDeeps). Format:
+# see body.txt; "all" and "from=" as in gear_loot.txt.
+
+@ head_gear.deepdiver_helm front 5 1
+..............
+....zTTtgz....
+..zzzzggzzYY..
+.zzzzzzzzzYYY.
+.zzzzzzzzzYYY.
+zzzzyyyyyyYYYy
+zzzyy....ynYyy
+zzyyu.....nnyy
+zzyu.......nyn
+YYy........nyn
+.Yy........nn.
+..Yn......cn..
+...yn....nn...
+..nnnnnnnnnn..
+
+@ head_gear.deepdiver_helm side 5 1
+..............
+....zTTtgz....
+..zzzzggzzYY..
+.zzzzzzzzzYYY.
+.zzzzzzzzzYYY.
+zzzzzzzzzYyyyy
+zzzzyyzzzyy...
+zzzyuunYyyu...
+zzzyuTnYy.....
+YYYnTtnYy.....
+.YYYnnYYn.....
+..YYYYyyyn....
+...yyyyyynn...
+..nnnnnnnnnn..
+
+@ head_gear.deepdiver_helm back 5 1
+..............
+....zTTtgz....
+..zzzzggzzYY..
+.zzzzzyyzzYYY.
+.zzzzzyyzzYYY.
+zzzzzzyyzYYYYy
+zzzzzzyyzYYYyy
+zzzzzzTTYYYyyy
+zzzzzzTtYYYyyn
+YYYYYYTtYYyyyn
+.YYYYYTtyyyyn.
+..YYYYTtyynn..
+...yyyyyynn...
+..nnnnnnnnnn..
+
+@ head_gear.jawbound_helm front 5 1
+..............
+...wwwqRwAA...
+..wwwwqRwwAA..
+.wwwwwwwwwAAA.
+.wwwwwwwwAAAA.
+wwwkwwwwAAkAAi
+wwwwwwwAAAAAAi
+rrrrrrrrrrrrrr
+iwrwrwrwrwrwri
+iw.w.w.w.w.w.i
+i............i
+i............i
+
+@ head_gear.jawbound_helm side 5 1
+................
+...RqqwwwAA.....
+..wwqRwwwwAA....
+.wwwwwwwwwAAA...
+.wwwwwwwwAAAA...
+wwwwwwwwAAkAAi..
+wwwwwwwAAAAAAi..
+wwwwwwArrrrrrr..
+AAAAAAAAwrwrwrw.
+.AAAAAAA........
+.AAAAAAA........
+..AAAAAi........
+...iiiii........
+
+@ head_gear.jawbound_helm back 5 1
+..............
+...wwwqRwAA...
+..wwwwqRwwAA..
+.wwwwwi9wwAAA.
+.wwwwwi9wAAAA.
+wwwwwwi9AAAAAi
+wwwwwwi9AAAAAi
+rrrrrri9rrrrrr
+AAAAAAi9AAAAi9
+.AAAAAi9AAAii.
+.AAAAAi9Aiii9.
+..AAAAi9ii99..
+...iiiiii99...
+
+@ head_gear.blackwake_tricorn front 3 1
+..................
+........33.....qq.
+.....33333332.qqr.
+3...3333ww322qqr.1
+.Y2K333w11w22qR3Y.
+.2Y33333ww2111KYK.
+..223333222111KK..
+...YYYYYYYYYYYY...
+........KK........
+
+@ head_gear.blackwake_tricorn side 3 1
+..................
+.qqq....33........
+..Rqqq3333332.....
+...Rqqq33211KK....
+...22RR322211KK...
+..223333222111KK..
+.22333332221111KK.
+YYYYYYYYYYYYYYYYY.
+........KK........
+
+@ head_gear.blackwake_tricorn back 3 1
+..................
+.qR.....33........
+.Rqq.33333332.....
+3.Rqq333333221...1
+.Y2qR33333222123Y.
+.2Y33333222111KYK.
+..223333222111KK..
+...YYYYYYYYYYYY...
+........KK........
+
+@ head_gear.brinewoven_crown front 4 1
+................
+.....wEucww.....
+...ucwEucwEuu...
+wwwuuwwuwwuucwwE
+EEwwuuwuwuuwwwEv
+..EwcuwuuwwwEv..
+....EcwwwwEE....
+.YYYYYYYwYYYYYY.
+.yyyyyyyyyyyyyy.
+
+@ head_gear.brinewoven_crown side 3 1
+................
+.....wEucww.....
+...ucwEucwEuu...
+wwwuuwwuwwuucwwE
+EEwwuuwuwuuwwwEv
+..EwcuwuuwwwEv..
+....EcwwwwEE....
+..YYYYYYwYYYYYYY
+..yyyyyyyyyyyyyy
+
+@ head_gear.brinewoven_crown back 4 1
+................
+.....wEucww.....
+...ucwEucwEuu...
+wwwuuwwuwwuucwwE
+EEwwuuwuwuuwwwEv
+..EwcuwuuwwwEv..
+....EcwwwwEE....
+.YYYYYYYwYYYYYY.
+.yyyyyyyyyyyyyy.
+
+@ circlet.evensong_veil front 6 2
+..ER.ER.ER..
+...q.ER.E...
+...q.ER.E...
+Eq.E.Eq.q.EE
+qE.ERuuEq.Er
+
+@ circlet.evensong_veil side 6 2
+..ER.ER.ER..
+...q.ER.E...
+...q.ER.E...
+Eq.E.Eq.q.EE
+qE.EREqEq.Er
+
+@ circlet.evensong_veil back 6 2
+..ER.ER.ER..
+...q.ER.E...
+...q.ER.E...
+Eq.E.Eq.q.EE
+qE.EREqEq.Er
+
+@ shoulders.deepdiver_pauldrons all from=shoulders.iron_pauldrons swap=3y,4Y,5z
+
+@ torso.deepdiver_suit all from=torso.leather_jerkin swap=jA,00,l0,n7,YY
+
+@ head_gear.evensong_veil all from=head_gear.shadow_hood swap=14,25,3w
+
+@ mantle.evensong_mantle all from=mantle.moss_mantle swap=hE,Gq,gR
+
+@ torso.evensong_robe all from=torso.apprentice_robe swap=c5,B4,w5,5w,YT,yt,zu
+
+@ shoulders.jawbound_pauldrons all from=shoulders.iron_pauldrons swap=3i,4A,5w,29
+
+@ torso.jawbound_plate all from=torso.squire_mail swap=Rr,qR,3i,4A,5w,Yn,zY
+
+@ mantle.blackwake_spaulders all from=mantle.moss_mantle swap=hY,G2,g1
+
+@ torso.blackwake_coat all from=torso.leather_jerkin swap=j3,0w,l2,n1,Yz
+
+@ mantle.brinewoven_mantle all from=mantle.moss_mantle swap=hw,Gu,gT
+
+@ torso.brinewoven_robe all from=torso.apprentice_robe swap=cv,BP,wE,5E,Yc,yB,zu
+
+@ cloak.topsail_cape all from=cloak.green_cloak swap=GA,g0,hw
+
+@ mantle.topsail_cape all from=mantle.green_cloak swap=hA,qw,RR

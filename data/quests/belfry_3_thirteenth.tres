@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_yal3p"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_rjjli"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="3_dbqup"]
+
+[sub_resource type="Resource" id="Resource_m0np8"]
+script = ExtResource("1_yal3p")
+target = &"thirteenth_bell"
+label = "The Thirteenth Bell silenced"
+
+[resource]
+script = ExtResource("3_dbqup")
+id = &"belfry_3_thirteenth"
+title = "The Thirteenth Rope"
+giver = "Ropemaster Signy"
+objectives = Array[ExtResource("1_yal3p")]([SubResource("Resource_m0np8")])
+requires = Array[StringName]([&"belfry_2_voices"])
+offer_lines = PackedStringArray("Twelve bells were hung in this tower. My family has rung them for two hundred years.", "There was always a thirteenth rope. You were told not to ask, and not to pull.", "The night it went down, somebody rang it. Go and stop it ringing back.")
+reminder_lines = PackedStringArray("Under the nave, behind the ringers\' grate. Mind what\'s hanging over you.")
+complete_lines = PackedStringArray("I cut the rope myself. It was warm.", "We might stay, you know. It\'s a good tower. It only wanted to be let alone.")
+reward_gold = 160
+reward_xp = 850
+reward_gear_rarity = 3

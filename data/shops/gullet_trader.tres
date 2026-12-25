@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="ShopData" format=3]
+
+[ext_resource type="Script" path="res://src/items/shop/shop_data.gd" id="1_vbnml"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_s035t"]
+[ext_resource type="Resource" path="res://data/items/plain_arrow.tres" id="3_uka2w"]
+[ext_resource type="Resource" path="res://data/items/barbed_arrow.tres" id="4_x3386"]
+[ext_resource type="Resource" path="res://data/items/superior_potion.tres" id="5_t0osg"]
+[ext_resource type="Resource" path="res://data/items/ember_elixir.tres" id="6_iunac"]
+[ext_resource type="Resource" path="res://data/items/stormkelp_broth.tres" id="7_wwg2l"]
+
+[resource]
+script = ExtResource("1_vbnml")
+id = &"gullet_trader"
+display_name = "Ottilie's Galley"
+greeting = "Soup's off. Don't ask what it was on. I've bottles, though."
+stock = Array[ExtResource("2_s035t")]([ExtResource("3_uka2w"), ExtResource("4_x3386"), ExtResource("5_t0osg"), ExtResource("6_iunac"), ExtResource("7_wwg2l")])

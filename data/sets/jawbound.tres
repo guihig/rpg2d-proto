@@ -1,0 +1,40 @@
+[gd_resource type="Resource" script_class="GearSetData" format=3]
+
+[ext_resource type="Script" path="res://src/items/equipment/set_bonus.gd" id="1_02ebw"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="2_m60x8"]
+[ext_resource type="Script" path="res://src/items/equipment/gear_set_data.gd" id="3_e8hb1"]
+
+[sub_resource type="Resource" id="Resource_5jc0v"]
+script = ExtResource("2_m60x8")
+stat = &"max_hp"
+flat = 16.0
+
+[sub_resource type="Resource" id="Resource_fc8fh"]
+script = ExtResource("2_m60x8")
+stat = &"defense"
+flat = 4.0
+
+[sub_resource type="Resource" id="Resource_q5wyo"]
+script = ExtResource("1_02ebw")
+modifiers = Array[ExtResource("2_m60x8")]([SubResource("Resource_5jc0v"), SubResource("Resource_fc8fh")])
+
+[sub_resource type="Resource" id="Resource_j7k78"]
+script = ExtResource("2_m60x8")
+stat = &"attack"
+percent = 0.05
+
+[sub_resource type="Resource" id="Resource_btp2m"]
+script = ExtResource("1_02ebw")
+pieces = 3
+modifiers = Array[ExtResource("2_m60x8")]([SubResource("Resource_j7k78")])
+specials = Dictionary[StringName, float]({
+&"heal_on_kill": 0.04
+})
+text = "Kills heal 4% of your health."
+
+[resource]
+script = ExtResource("3_e8hb1")
+id = &"jawbound"
+display_name = "Jawbound"
+pieces = Array[StringName]([&"jawbound_helm", &"jawbound_pauldrons", &"jawbound_plate", &"jawbound_boots"])
+bonuses = Array[ExtResource("1_02ebw")]([SubResource("Resource_q5wyo"), SubResource("Resource_btp2m")])

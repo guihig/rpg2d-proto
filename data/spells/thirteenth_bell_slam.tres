@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="SpellData" format=3]
+
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="1_dc8br"]
+
+[resource]
+script = ExtResource("1_dc8br")
+id = &"thirteenth_bell_slam"
+display_name = "Dead Weight"
+kind = 3
+cast_time = 0.85
+interruptible = false
