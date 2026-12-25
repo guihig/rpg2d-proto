@@ -21,6 +21,7 @@
 [ext_resource type="Script" path="res://src/combat/patterns/pattern_emitter.gd" id="20_emitter"]
 [ext_resource type="Script" path="res://src/entities/player/states/skill_dash.gd" id="21_skill_dash"]
 [ext_resource type="Script" path="res://src/entities/player/states/work.gd" id="22_work"]
+[ext_resource type="Script" path="res://src/entities/player/states/fish.gd" id="23_fish"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_body"]
 atlas = ExtResource("2_sheet")
@@ -162,6 +163,9 @@ script = ExtResource("21_skill_dash")
 
 [node name="Work" type="Node" parent="StateMachine"]
 script = ExtResource("22_work")
+
+[node name="Fish" type="Node" parent="StateMachine"]
+script = ExtResource("23_fish")
 
 [node name="Hurt" type="Node" parent="StateMachine"]
 script = ExtResource("17_hurt")

@@ -4,7 +4,8 @@ extends "res://tools/autoplay.gd"
 ## when it dies.
 ##   godot --headless --path . --fixed-fps 60 -s tools/autoplay_dungeon.gd -- <secs> <class>
 ##     [burrows|hollow|heart|cistern|tombs|belfry|gullet] [route=<boss>,<boss>..]
-##     [at=<boss>] [lv<N>] [gear=<0-4>] [seed=<N>] [arrows=<N>] [noshoot] [noskills] [nointerrupt] [notalents]
+##     [at=<boss>] [lv<N>] [gear=<0-4>] [seed=<N>] [arrows=<N>]
+##     [noshoot] [noskills] [nointerrupt] [notalents]
 ## The dungeon is the Hollow unless you say otherwise. "route" is the order of the
 ## bosses (default: every lieutenant, then the last boss). "at" starts at the
 ## door of one boss, to test that fight. Level and weapon fit the dungeon unless

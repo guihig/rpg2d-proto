@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="FishingData" format=3]
+
+[ext_resource type="Resource" path="res://data/items/linen_pouch.tres" id="1_r5asf"]
+[ext_resource type="Resource" path="res://data/items/garnet.tres" id="2_f4lmt"]
+[ext_resource type="Resource" path="res://data/items/strand_herring.tres" id="3_qm53m"]
+[ext_resource type="Script" path="res://src/items/fishing/fishing_data.gd" id="4_4r0tq"]
+
+[resource]
+script = ExtResource("4_4r0tq")
+gold = Vector2i(4, 14)
+bag = ExtResource("1_r5asf")
+id = &"fish_herring"
+display_name = "Strand Herring"
+verb = "Fish"
+item = ExtResource("3_qm53m")
+max_yield = 1
+skill = &"fishing"
+skill_level = 2
+xp = 13
+tool = &"rod"
+gem = ExtResource("2_f4lmt")

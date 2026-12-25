@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="FishingData" format=3]
+
+[ext_resource type="Resource" path="res://data/items/travelers_satchel.tres" id="1_glhip"]
+[ext_resource type="Resource" path="res://data/items/opal.tres" id="2_yqkvl"]
+[ext_resource type="Resource" path="res://data/items/salt_snapper.tres" id="3_hkyw5"]
+[ext_resource type="Script" path="res://src/items/fishing/fishing_data.gd" id="4_cjjv2"]
+
+[resource]
+script = ExtResource("4_cjjv2")
+strength = 1.4
+gold = Vector2i(25, 70)
+bag = ExtResource("1_glhip")
+id = &"fish_snapper"
+display_name = "Salt Snapper"
+verb = "Fish"
+item = ExtResource("3_hkyw5")
+max_yield = 1
+skill = &"fishing"
+skill_level = 8
+xp = 55
+tool = &"rod"
+gem = ExtResource("2_yqkvl")

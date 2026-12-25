@@ -6,6 +6,7 @@
 [ext_resource type="Script" path="res://src/world/overworld/waystone.gd" id="waystone"]
 [ext_resource type="Script" path="res://src/world/overworld/landmark.gd" id="landmark"]
 [ext_resource type="Script" path="res://src/world/overworld/gather_node.gd" id="gather"]
+[ext_resource type="Script" path="res://src/world/fishing/fishing_water.gd" id="fishing"]
 [ext_resource type="Script" path="res://src/world/overworld/rest_spot.gd" id="rest"]
 [ext_resource type="Script" path="res://src/world/lighting/flicker_light.gd" id="light"]
 [ext_resource type="PackedScene" path="res://src/world/overworld/skerrows_map.tscn" id="map"]
@@ -39,6 +40,10 @@
 [ext_resource type="Resource" path="res://data/gathering/bellheather.tres" id="gather_bellheather"]
 [ext_resource type="Resource" path="res://data/gathering/stormkelp.tres" id="gather_stormkelp"]
 [ext_resource type="Resource" path="res://data/gathering/obsidian_vein.tres" id="gather_obsidian_vein"]
+[ext_resource type="Resource" path="res://data/gathering/fish_dace.tres" id="gather_fish_dace"]
+[ext_resource type="Resource" path="res://data/gathering/fish_herring.tres" id="gather_fish_herring"]
+[ext_resource type="Resource" path="res://data/gathering/fish_trout.tres" id="gather_fish_trout"]
+[ext_resource type="Resource" path="res://data/gathering/fish_cod.tres" id="gather_fish_cod"]
 [ext_resource type="PackedScene" path="res://src/entities/enemies/wrackling.tscn" id="enemy_wrackling"]
 [ext_resource type="PackedScene" path="res://src/entities/enemies/gull.tscn" id="enemy_gull"]
 [ext_resource type="PackedScene" path="res://src/entities/enemies/burrhorn.tscn" id="enemy_burrhorn"]
@@ -1018,6 +1023,76 @@ data = ExtResource("gather_obsidian_vein")
 position = Vector2(-136.0, -1368.0)
 script = ExtResource("gather")
 data = ExtResource("gather_obsidian_vein")
+
+[node name="Fishing1" type="Node2D" parent="World"]
+script = ExtResource("fishing")
+data = ExtResource("gather_fish_dace")
+count = 1
+spots = PackedVector2Array(632, 296, 712, 280, 648, 216)
+stands = PackedVector2Array(632, 328, 712, 312, 616, 216)
+
+[node name="Fishing2" type="Node2D" parent="World"]
+script = ExtResource("fishing")
+data = ExtResource("gather_fish_dace")
+count = 2
+spots = PackedVector2Array(8, -392, 56, -472, 56, -552, -40, -312, -184, -248)
+stands = PackedVector2Array(40, -392, 56, -440, 88, -552, -40, -280, -184, -216)
+
+[node name="Fishing3" type="Node2D" parent="World"]
+script = ExtResource("fishing")
+data = ExtResource("gather_fish_dace")
+count = 1
+spots = PackedVector2Array(1144, 392, 1112, 472)
+stands = PackedVector2Array(1144, 376, 1112, 488)
+
+[node name="Fishing4" type="Node2D" parent="World"]
+script = ExtResource("fishing")
+data = ExtResource("gather_fish_herring")
+count = 3
+spots = PackedVector2Array(-216, 696, -184, 568, -104, 440, -104, 232, -232, 120, -104, 760, 40, 872, 600, 968, 456, 1016, 152, 936, -312, 120, 616, 856)
+stands = PackedVector2Array(-216, 664, -152, 568, -104, 472, -72, 232, -232, 152, -104, 728, 72, 872, 600, 936, 456, 984, 120, 936, -312, 152, 616, 824)
+
+[node name="Fishing5" type="Node2D" parent="World"]
+script = ExtResource("fishing")
+data = ExtResource("gather_fish_herring")
+count = 2
+spots = PackedVector2Array(1656, 392, 1800, -296, 1368, 456, 1368, 568, 1672, 168, 1320, 728, 1416, 168, 1736, 664)
+stands = PackedVector2Array(1656, 424, 1800, -264, 1336, 456, 1336, 568, 1672, 136, 1320, 696, 1416, 200, 1736, 632)
+
+[node name="Fishing6" type="Node2D" parent="World"]
+script = ExtResource("fishing")
+data = ExtResource("gather_fish_trout")
+count = 2
+spots = PackedVector2Array(2280, 600, 2248, 264, 2152, 216, 1944, -152, 1976, 632, 2216, 168)
+stands = PackedVector2Array(2280, 632, 2248, 296, 2152, 248, 1912, -152, 1976, 600, 2248, 168)
+
+[node name="Fishing7" type="Node2D" parent="World"]
+script = ExtResource("fishing")
+data = ExtResource("gather_fish_trout")
+count = 2
+spots = PackedVector2Array(2632, 552, 2584, -120, 2792, 56)
+stands = PackedVector2Array(2664, 552, 2584, -152, 2792, 24)
+
+[node name="Fishing8" type="Node2D" parent="World"]
+script = ExtResource("fishing")
+data = ExtResource("gather_fish_herring")
+count = 2
+spots = PackedVector2Array(2136, -1800, 2600, -1928, 3704, -1656, 3400, -1928, 3688, -1496, 3720, -1576, 2808, -1880, 2248, -1896)
+stands = PackedVector2Array(2136, -1768, 2600, -1896, 3704, -1624, 3400, -1896, 3656, -1496, 3720, -1608, 2808, -1848, 2280, -1896)
+
+[node name="Fishing9" type="Node2D" parent="World"]
+script = ExtResource("fishing")
+data = ExtResource("gather_fish_cod")
+count = 3
+spots = PackedVector2Array(584, -1944, -280, -1352, 424, -1992, 104, -1096, -296, -1272, 72, -1880, -88, -1144, 136, -2008, -312, -1688, 312, -1960, 248, -984, -200, -1736)
+stands = PackedVector2Array(584, -1912, -248, -1352, 424, -1960, 104, -1128, -264, -1272, 40, -1880, -56, -1144, 136, -1976, -280, -1688, 312, -1928, 248, -1016, -168, -1736)
+
+[node name="Fishing10" type="Node2D" parent="World"]
+script = ExtResource("fishing")
+data = ExtResource("gather_fish_cod")
+count = 2
+spots = PackedVector2Array(1304, -984, 1448, -1048, 1192, -1000, 1320, -1976, 968, -1976, 1080, -1992, 872, -1976, 824, -1032)
+stands = PackedVector2Array(1272, -984, 1416, -1048, 1224, -1000, 1320, -1944, 968, -1944, 1080, -1960, 904, -1976, 792, -1032)
 
 [node name="Rest1" type="Node2D" parent="World"]
 position = Vector2(216.0, 216.0)

@@ -14,6 +14,8 @@ static func unreached(
 		places[marker.name] = (marker as Node2D).global_position
 	for group: StringName in [&"camps", &"landmarks", &"gather_nodes", &"rest_spots"]:
 		for node: Node in world.get_tree().get_nodes_in_group(group):
+			if node is Ripple:
+				continue
 			places[node.name] = (node as Node2D).global_position
 			if node is Camp:
 				for i: int in (node as Camp).route.size():
@@ -21,6 +23,11 @@ static func unreached(
 	for node: Node in world.get_node(^"World").get_children():
 		if node is Npc or node is TravelGate:
 			places[node.name] = (node as Node2D).global_position
+	# A ripple moves about: every place to stand by the water has to be reached.
+	for node: Node in world.find_children("*", "FishingWater", true, false):
+		var water: FishingWater = node as FishingWater
+		for i: int in water.stands.size():
+			places["%s stand %d" % [water.name, i]] = water.stands[i]
 	var out: Array[String] = []
 	for place: String in places:
 		seen_places.append(place)

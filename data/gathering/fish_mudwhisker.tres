@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="FishingData" format=3]
+
+[ext_resource type="Resource" path="res://data/items/linen_pouch.tres" id="1_gnyug"]
+[ext_resource type="Resource" path="res://data/items/garnet.tres" id="2_ywg8v"]
+[ext_resource type="Resource" path="res://data/items/mudwhisker.tres" id="3_0iqpc"]
+[ext_resource type="Script" path="res://src/items/fishing/fishing_data.gd" id="4_yfgm3"]
+
+[resource]
+script = ExtResource("4_yfgm3")
+strength = 1.2
+gold = Vector2i(4, 14)
+bag = ExtResource("1_gnyug")
+id = &"fish_mudwhisker"
+display_name = "Mudwhisker"
+verb = "Fish"
+item = ExtResource("3_0iqpc")
+max_yield = 1
+skill = &"fishing"
+skill_level = 5
+xp = 32
+tool = &"rod"
+gem = ExtResource("2_ywg8v")

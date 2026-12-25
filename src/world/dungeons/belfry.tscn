@@ -34,6 +34,8 @@
 [ext_resource type="Resource" path="res://data/gathering/rich_iron_vein.tres" id="gather_rich_iron_vein"]
 [ext_resource type="Resource" path="res://data/gathering/rich_obsidian_vein.tres" id="gather_rich_obsidian_vein"]
 [ext_resource type="Resource" path="res://data/gathering/rich_coal_vein.tres" id="gather_rich_coal_vein"]
+[ext_resource type="Resource" path="res://data/gathering/fish_cod.tres" id="gather_fish_cod"]
+[ext_resource type="Script" path="res://src/world/fishing/fishing_water.gd" id="fishing"]
 
 [sub_resource type="AtlasTexture" id="tex_banner0"]
 atlas = ExtResource("sheet")
@@ -1305,18 +1307,18 @@ texture = SubResource("tex_banner4")
 [node name="Ropemaster" parent="World" instance=ExtResource("npc")]
 position = Vector2(808, 392)
 display_name = "Ropemaster Signy"
-sheet_row = 55
+sheet_row = 56
 lines = PackedStringArray("My grandmother rang the ninth. She said you hold the rope, you don't pull it.", "The tower went down in one night with everyone's best shoes in it. We came after the shoes.")
 
 [node name="Trader" parent="World" instance=ExtResource("npc")]
 position = Vector2(968, 408)
 display_name = "Brass Bertil"
-sheet_row = 56
+sheet_row = 57
 
 [node name="ChoirChild" parent="World" instance=ExtResource("npc")]
 position = Vector2(696, 424)
 display_name = "Little Runa"
-sheet_row = 57
+sheet_row = 58
 lines = PackedStringArray("The crab can't turn when he's running. He just hits things. It's quite musical.", "If the organ lady starts the long one, make her stop. Everybody falls over at the end.", "There were twelve bells. I counted the ropes. There are thirteen ropes.")
 
 [node name="StashChest" parent="World" instance=ExtResource("npc")]
@@ -1501,6 +1503,20 @@ position = Vector2(216, 664)
 script = ExtResource("gather")
 data = ExtResource("gather_rich_iron_vein")
 once = true
+
+[node name="Fishing1" type="Node2D" parent="World"]
+script = ExtResource("fishing")
+data = ExtResource("gather_fish_cod")
+count = 2
+spots = PackedVector2Array(952, 968, 888, 888, 872, 1000, 744, 920)
+stands = PackedVector2Array(952, 1000, 888, 856, 872, 1032, 744, 952)
+
+[node name="Fishing2" type="Node2D" parent="World"]
+script = ExtResource("fishing")
+data = ExtResource("gather_fish_cod")
+count = 1
+spots = PackedVector2Array(1640, 1048, 1400, 1176, 1592, 1208)
+stands = PackedVector2Array(1672, 1048, 1400, 1208, 1560, 1208)
 
 [node name="Foundry" type="Node2D" parent="World"]
 y_sort_enabled = true

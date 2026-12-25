@@ -10,6 +10,7 @@ const SceneWriter = preload("res://tools/content/world_scene_writer.gd")
 const SceneryPlanner = preload("res://tools/content/scenery_planner.gd")
 const Scenery = preload("res://tools/content/scenery_sheet.gd")
 const Minimap = preload("res://tools/content/world_minimap.gd")
+const FishingSpots = preload("res://tools/content/fishing_spots.gd")
 
 const TILESET_PATH: String = "res://assets/tilesets/world_tiles.tres"
 const ZONE_DIR: String = "res://data/zones/"
@@ -22,6 +23,8 @@ const SIGNPOST: Vector2i = Vector2i(9, 27)
 const WHEAT: Vector2i = Vector2i(6, 28)
 const CABBAGES: Vector2i = Vector2i(7, 28)
 const BLOCK_FULL: Vector2i = Vector2i(15, 26)
+## What a layout's FISHING calls each kind of pool.
+const WATER_NAMES: Dictionary[int, String] = {Terrain.WATER_ROW: "fresh", 37: "bog", 39: "lava"}
 ## How far (cells) a hilltop looks when it picks its look.
 const HILL_REACH: int = 6
 const LAVA_ROW: int = 39
@@ -111,7 +114,7 @@ func build() -> Error:
 	if err == OK:
 		err = Minimap.new().save(self, Lands.picture(land))
 	if err == OK:
-		err = SceneWriter.new().write(land, _layout, world.position)
+		err = SceneWriter.new().write(land, _layout, world.position, _find_fishing())
 	return err
 
 
@@ -174,6 +177,43 @@ func _plan() -> void:
 		for cell: Vector2i in [camp.cell] + camp.get("route", []):
 			if rock.has(cell) or water.has(cell) or _zone_of(cell).is_empty():
 				push_warning("Camp at %s is not on open ground" % cell)
+
+
+## The layout's FISHING as [kind, ripples, spots (fishing_spots.gd)]. Call it when the
+## map is painted: trees and props are in the way too.
+func _find_fishing() -> Array[Array]:
+	var closed: Dictionary = {}
+	for house: Array in _layout.HOUSES:
+		for cell: Vector2i in Scenery.footprint(house[1], house[0]):
+			closed[cell] = true
+	var open: Callable = func(cell: Vector2i) -> bool:
+		if not world.has_point(cell) or rock.has(cell) or closed.has(cell):
+			return false
+		return pier.has(cell) or not (water.has(cell) or scenery.used.has(cell))
+	var start: Vector2i = Vector2i((_layout.PLAYER_START as Vector2) / 16.0)
+	var ground: Dictionary = FishingSpots.reachable(start, open)
+	var camps: Array[Vector2i] = []
+	for camp: Dictionary in _layout.CAMPS:
+		camps.append(camp.cell)
+	var kinds: Dictionary[String, Dictionary] = {}
+	for cell: Vector2i in water:
+		if pier.has(cell) or pier.has(cell + Vector2i.UP):
+			continue
+		var kind: String = "sea" if sea.has(cell) else "fresh"
+		if pools.has(cell):
+			kind = WATER_NAMES[pools[cell]]
+		if not kinds.has(kind):
+			kinds[kind] = {}
+		kinds[kind][cell] = true
+	var out: Array[Array] = []
+	for entry: Array in _layout.FISHING:
+		var spots: Array[Array] = FishingSpots.find(
+			kinds.get(entry[1], {}), ground, entry[3], entry[2], camps
+		)
+		if spots.size() <= entry[2]:
+			push_warning("%s: too few places for %s in %s" % [land, entry[0], entry[3]])
+		out.append([entry[0], entry[2], spots])
+	return out
 
 
 ## Cells under the layout's props and the pictures of its houses.

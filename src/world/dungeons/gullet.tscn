@@ -1384,18 +1384,18 @@ texture = SubResource("tex_banner3")
 [node name="Bosun" parent="World" instance=ExtResource("npc")]
 position = Vector2(440, 1304)
 display_name = "Bosun Harl"
-sheet_row = 58
+sheet_row = 59
 lines = PackedStringArray("Eleven crews, one village. We vote on everything. Nobody voted for this.", "You feel that? Every four minutes. You get used to it. Then you worry when it's late.")
 
 [node name="Trader" parent="World" instance=ExtResource("npc")]
 position = Vector2(584, 1336)
 display_name = "Cook Ottilie"
-sheet_row = 59
+sheet_row = 60
 
 [node name="Lookout" parent="World" instance=ExtResource("npc")]
 position = Vector2(312, 1320)
 display_name = "Pip the Lookout"
-sheet_row = 60
+sheet_row = 61
 lines = PackedStringArray("The eel hits what it looks at. So be looked at from somewhere else.", "The lady on the bow sings, and your boots start walking. Stop the song.", "It has a lantern on its tongue. Don't follow the lantern. That's the whole trick.")
 
 [node name="StashChest" parent="World" instance=ExtResource("npc")]

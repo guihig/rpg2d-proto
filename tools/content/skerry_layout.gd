@@ -532,6 +532,19 @@ const RESTS: Array[Vector2i] = [
 	Vector2i(13, 13), Vector2i(66, 4), Vector2i(147, 28), Vector2i(164, -75), Vector2i(80, -91)
 ]
 
+## See world_layout.gd.
+const FISHING: Array[Array] = [
+	[&"fish_dace", "fresh", 1, Rect2i(32, 10, 18, 14)],
+	[&"fish_dace", "fresh", 2, Rect2i(-20, -46, 30, 38)],
+	[&"fish_dace", "fresh", 1, Rect2i(62, 20, 18, 14)],
+	[&"fish_herring", "sea", 3, Rect2i(-20, 6, 60, 60)],
+	[&"fish_herring", "sea", 2, Rect2i(74, -20, 40, 80)],
+	[&"fish_trout", "bog", 2, Rect2i(108, -20, 44, 76)],
+	[&"fish_trout", "bog", 2, Rect2i(152, -30, 54, 90)],
+	[&"fish_herring", "sea", 2, Rect2i(130, -124, 104, 66)],
+	[&"fish_cod", "sea", 3, Rect2i(-20, -130, 60, 80)],
+	[&"fish_cod", "sea", 2, Rect2i(40, -130, 60, 80)],
+]
 const GATHER: Array[Array] = [
 	# Driftholm: sea thrift, iron in the bluffs.
 	[Vector2i(38, 4), &"seathrift"],

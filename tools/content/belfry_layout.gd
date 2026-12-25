@@ -109,6 +109,11 @@ const VEINS: Array[Array] = [
 	[Vector2i(84, 66), &"rich_coal_vein"],
 	[Vector2i(13, 41), &"rich_iron_vein"],
 ]
+## The sea came in with the tower, and the cod with the sea: see fishing_spots.gd.
+const FISHING: Array[Array] = [
+	[&"fish_cod", "water", 2, Rect2i(43, 51, 26, 14)],
+	[&"fish_cod", "water", 1, Rect2i(82, 60, 24, 18)],
+]
 const CAMPS: Array[Array] = [
 	# The Kelp Cloister: break the barnacles or the lice keep coming
 	[Vector2i(13, 45), 8, [CLUTCH, LOUSE, LOUSE], ""],

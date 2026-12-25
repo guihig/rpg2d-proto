@@ -271,6 +271,11 @@ func _rect_cells(rect: Rect2i) -> Array[Vector2i]:
 
 ## Marks what must stay clear, and places the props set by hand (moved off the
 ## ways only by whoever writes the layout: a clash is an error).
+## Whether a prop or vein stands on `cell`.
+func is_covered(cell: Vector2i) -> bool:
+	return _prop_cells.has(cell)
+
+
 func _reserve() -> void:
 	for cell: Vector2i in road:
 		taken[cell] = true

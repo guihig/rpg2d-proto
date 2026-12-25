@@ -1,14 +1,14 @@
 class_name ToolBelt
 extends RefCounted
 ## The tools a hero carries, one of each kind, apart from the bag. Everybody
-## starts with the plainest pickaxe and knife (STARTERS), so a tool can only be
+## starts with the plainest pickaxe, knife and rod (STARTERS), so a tool can only be
 ## swapped for another, never taken off. The quiver has to be made first; from
 ## then on arrows go in the pouch and take no bag space.
 
 const QUIVER: StringName = &"quiver"
-const KINDS: Array[StringName] = [&"pickaxe", &"knife", QUIVER]
+const KINDS: Array[StringName] = [&"pickaxe", &"knife", &"rod", QUIVER]
 const STARTERS: Dictionary[StringName, StringName] = {
-	&"pickaxe": &"worn_pickaxe", &"knife": &"worn_knife"
+	&"pickaxe": &"worn_pickaxe", &"knife": &"worn_knife", &"rod": &"old_rod"
 }
 
 var inventory: Inventory

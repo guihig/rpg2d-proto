@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="1_56qog"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_853cs"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jq5t4"]
+atlas = ExtResource("1_56qog")
+region = Rect2(96, 2304, 16, 16)
+
+[resource]
+script = ExtResource("2_853cs")
+id = &"sweetwater_perch"
+display_name = "Sweetwater Perch"
+icon = SubResource("AtlasTexture_jq5t4")
+rarity = 1
+stack_size = 99
+value = 24
+description = "Striped like the shade it lives in."

@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="FishingData" format=3]
+
+[ext_resource type="Resource" path="res://data/items/linen_pouch.tres" id="1_rhfvr"]
+[ext_resource type="Resource" path="res://data/items/garnet.tres" id="2_kmrxc"]
+[ext_resource type="Resource" path="res://data/items/moon_eel.tres" id="3_k2g7g"]
+[ext_resource type="Script" path="res://src/items/fishing/fishing_data.gd" id="4_bxm1f"]
+
+[resource]
+script = ExtResource("4_bxm1f")
+fight_chance = 1.0
+strength = 1.3
+big_yield = 1
+gold = Vector2i(4, 14)
+bag = ExtResource("1_rhfvr")
+id = &"fish_moon_eel"
+display_name = "Moon Eel"
+verb = "Fish"
+item = ExtResource("3_k2g7g")
+max_yield = 1
+skill = &"fishing"
+skill_level = 4
+xp = 34
+tool = &"rod"
+gem = ExtResource("2_kmrxc")
+glint = Color(0.6, 0.8, 1, 0.7)
+night_only = true

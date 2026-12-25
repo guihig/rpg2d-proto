@@ -190,7 +190,8 @@ Plan: https://claude.ai/artifact/9ix7coUXuYZKDUQtVZ4WjW (in the user's Claude Do
 - [x] Skinning and Leatherworking: beasts leave a body you skin by holding E, duskfangs and ashscales,
   seven hides and two fine ones, four better knives, workbenches in Haven, Port Amber and Midwater, five
   six-piece leather sets, armor patches, a quiver, three quests
-- [ ] Fishing
+- [x] Fishing: ripples in the water of every land and the Cistern, ten fish (one at night, one in lava),
+  a float to watch, big ones that fight back, five rods, an angler in Haven, five quests
 - [ ] Cooking
 - [ ] Camps (tent, campfire, rest place)
 - [ ] Later: a plot of land with a house and farming spots

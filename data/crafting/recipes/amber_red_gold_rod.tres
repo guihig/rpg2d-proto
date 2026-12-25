@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_jc1xl"]
+[ext_resource type="Resource" path="res://data/items/red_gold_bar.tres" id="2_77qc1"]
+[ext_resource type="Resource" path="res://data/items/spider_silk.tres" id="3_1rcwx"]
+[ext_resource type="Resource" path="res://data/items/opal.tres" id="4_rc62j"]
+[ext_resource type="Resource" path="res://data/items/red_gold_rod.tres" id="5_fcsuv"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_etv5d"]
+
+[sub_resource type="Resource" id="Resource_lgypt"]
+script = ExtResource("1_jc1xl")
+item = ExtResource("2_77qc1")
+count = 2
+
+[sub_resource type="Resource" id="Resource_s58l5"]
+script = ExtResource("1_jc1xl")
+item = ExtResource("3_1rcwx")
+count = 12
+
+[sub_resource type="Resource" id="Resource_v2u0m"]
+script = ExtResource("1_jc1xl")
+item = ExtResource("4_rc62j")
+
+[resource]
+script = ExtResource("6_etv5d")
+id = &"amber_red_gold_rod"
+output = ExtResource("5_fcsuv")
+ingredients = Array[ExtResource("1_jc1xl")]([SubResource("Resource_lgypt"), SubResource("Resource_s58l5"), SubResource("Resource_v2u0m")])
+gold_cost = 360
+skill_level = 11
+xp = 500

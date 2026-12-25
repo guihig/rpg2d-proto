@@ -1,9 +1,9 @@
 class_name ToolData
 extends ItemData
 ## Something worn on the hero's ToolBelt, one of each kind, where it takes no bag
-## space: a pickaxe or knife for gathering, or a quiver for the arrows.
+## space: a pickaxe, knife or rod for gathering, or a quiver for the arrows.
 
-## &"pickaxe", &"knife" or &"quiver"; the GatherData that needs a tool names its kind.
+## &"pickaxe", &"knife", &"rod" or &"quiver"; the GatherData that needs a tool names its kind.
 @export var kind: StringName = &"pickaxe"
 ## Work goes this many times as fast.
 @export_range(1.0, 5.0) var speed: float = 1.0
@@ -11,6 +11,8 @@ extends ItemData
 @export_range(0.0, 1.0) var bonus_yield: float = 0.0
 ## Rare finds (GatherData.gem) come this many times as often.
 @export_range(1.0, 10.0) var luck: float = 1.0
+## Can fish in lava.
+@export var heatproof: bool = false
 
 
 func is_material() -> bool:
@@ -31,5 +33,8 @@ func describe() -> String:
 	if bonus_yield > 0.0:
 		parts.append("%d%% chance of one more" % roundi(bonus_yield * 100.0))
 	if luck > 1.0:
-		parts.append("%s times the fine hides" % str(snappedf(luck, 0.1)).trim_suffix(".0"))
+		var finds: String = "other finds" if kind == &"rod" else "fine hides"
+		parts.append("%s times the %s" % [str(snappedf(luck, 0.1)).trim_suffix(".0"), finds])
+	if heatproof:
+		parts.append("stands lava")
 	return ", ".join(parts) if not parts.is_empty() else "Slow, but it does the job"

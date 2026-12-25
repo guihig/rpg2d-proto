@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="1_1cenr"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_mcmhr"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_eab17"]
+atlas = ExtResource("1_1cenr")
+region = Rect2(208, 2304, 16, 16)
+
+[resource]
+script = ExtResource("2_mcmhr")
+id = &"peat_trout"
+display_name = "Peat Trout"
+icon = SubResource("AtlasTexture_eab17")
+stack_size = 99
+value = 7
+description = "Brown water, brown fish, bright mood."

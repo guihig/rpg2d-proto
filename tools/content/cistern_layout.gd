@@ -109,6 +109,12 @@ const VEINS: Array[Array] = [
 	[Vector2i(105, 35), &"rich_amber_vein"],
 	[Vector2i(101, 63), &"rich_amber_vein"],
 ]
+## Blind carp, in water nobody has seen the bottom of: see fishing_spots.gd.
+const FISHING: Array[Array] = [
+	[&"fish_carp", "water", 2, Rect2i(46, 47, 26, 15)],
+	[&"fish_carp", "water", 2, Rect2i(78, 62, 32, 20)],
+	[&"fish_carp", "water", 1, Rect2i(6, 34, 26, 18)],
+]
 const CAMPS: Array[Array] = [
 	# The Reed Halls: break the spawn or the gulpers keep coming
 	[Vector2i(88, 71), 11, [GULPER, GULPER, SPOUTLING], ""],

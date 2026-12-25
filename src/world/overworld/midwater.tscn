@@ -6,6 +6,7 @@
 [ext_resource type="Script" path="res://src/world/overworld/waystone.gd" id="waystone"]
 [ext_resource type="Script" path="res://src/world/overworld/landmark.gd" id="landmark"]
 [ext_resource type="Script" path="res://src/world/overworld/gather_node.gd" id="gather"]
+[ext_resource type="Script" path="res://src/world/fishing/fishing_water.gd" id="fishing"]
 [ext_resource type="Script" path="res://src/world/overworld/rest_spot.gd" id="rest"]
 [ext_resource type="Script" path="res://src/world/lighting/flicker_light.gd" id="light"]
 [ext_resource type="PackedScene" path="res://src/world/overworld/midwater_map.tscn" id="map"]
@@ -29,6 +30,8 @@
 [ext_resource type="Texture2D" path="res://assets/tilesets/scenery.png" id="scenery"]
 [ext_resource type="Resource" path="res://data/zones/midwater.tres" id="zone_midwater"]
 [ext_resource type="Resource" path="res://data/zones/midwater_isle.tres" id="zone_midwater_isle"]
+[ext_resource type="Resource" path="res://data/gathering/fish_herring.tres" id="gather_fish_herring"]
+[ext_resource type="Resource" path="res://data/gathering/fish_snapper.tres" id="gather_fish_snapper"]
 
 [sub_resource type="AtlasTexture" id="tex_Forge"]
 atlas = ExtResource("sheet")
@@ -253,6 +256,20 @@ position = Vector2(-200.0, 152.0)
 script = ExtResource("light")
 radius = 80
 tint = Color(1.0, 0.69999998807907, 0.40000000596046, 1)
+
+[node name="Fishing1" type="Node2D" parent="World"]
+script = ExtResource("fishing")
+data = ExtResource("gather_fish_herring")
+count = 3
+spots = PackedVector2Array(312, 584, -40, 392, 504, 568, 120, 552, 216, 632, 744, 424, 408, 680, 504, 648, 408, 584, 312, 504, 600, 584, 600, 488)
+stands = PackedVector2Array(344, 584, -40, 360, 536, 568, 152, 552, 184, 632, 712, 424, 376, 680, 536, 648, 376, 584, 344, 504, 568, 584, 568, 488)
+
+[node name="Fishing2" type="Node2D" parent="World"]
+script = ExtResource("fishing")
+data = ExtResource("gather_fish_snapper")
+count = 3
+spots = PackedVector2Array(616, -568, -72, -536, 120, -600, 1016, -504, -168, -456, 1000, -632, -216, -296, 456, -616, 712, -568, 776, -616, 1000, -280, 296, -552)
+stands = PackedVector2Array(616, -536, -72, -504, 120, -568, 984, -504, -168, -424, 968, -632, -216, -264, 456, -584, 744, -568, 776, -584, 968, -280, 296, -520)
 
 [node name="Rest1" type="Node2D" parent="World"]
 position = Vector2(-200.0, 152.0)
