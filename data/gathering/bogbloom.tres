@@ -1,5 +1,6 @@
 [gd_resource type="Resource" script_class="GatherData" format=3]
 
+[ext_resource type="Resource" path="res://data/items/seed_bogbloom.tres" id="1_jnkxf"]
 [ext_resource type="Resource" path="res://data/items/bogbloom.tres" id="1_wu5r3"]
 [ext_resource type="Script" path="res://src/items/gathering/gather_data.gd" id="2_jnkxf"]
 
@@ -10,5 +11,7 @@ display_name = "Bogbloom"
 item = ExtResource("1_wu5r3")
 skill_level = 5
 xp = 35
+gem = ExtResource("1_jnkxf")
+gem_chance = 0.12
 region = Rect2(96, 480, 16, 16)
 spent_region = Rect2(176, 480, 16, 16)

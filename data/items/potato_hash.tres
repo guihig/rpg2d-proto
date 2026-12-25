@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="MealData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="1_uyygm"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="2_5pl7q"]
+[ext_resource type="Script" path="res://src/items/cooking/meal_data.gd" id="3_a732f"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l84yw"]
+atlas = ExtResource("1_uyygm")
+region = Rect2(64, 2880, 16, 16)
+
+[sub_resource type="Resource" id="Resource_3gwr2"]
+script = ExtResource("2_5pl7q")
+stat = &"max_hp"
+flat = 4.0
+
+[resource]
+script = ExtResource("3_a732f")
+modifiers = Array[ExtResource("2_5pl7q")]([SubResource("Resource_3gwr2")])
+id = &"potato_hash"
+display_name = "Potato Hash"
+icon = SubResource("AtlasTexture_l84yw")
+stack_size = 10
+value = 8
+description = "The brown bits are the best bits."

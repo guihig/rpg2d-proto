@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="1_cmqf5"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_ba1um"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_c85js"]
+atlas = ExtResource("1_cmqf5")
+region = Rect2(16, 2848, 16, 16)
+
+[resource]
+script = ExtResource("2_ba1um")
+id = &"carrot"
+display_name = "Carrot"
+icon = SubResource("AtlasTexture_c85js")
+stack_size = 99
+value = 3
+description = "Good for the eyes, says everyone who grows carrots."

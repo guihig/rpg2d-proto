@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="MealData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="1_5hwt7"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="2_3pps5"]
+[ext_resource type="Script" path="res://src/items/cooking/meal_data.gd" id="3_wq0sx"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t5imt"]
+atlas = ExtResource("1_5hwt7")
+region = Rect2(144, 2880, 16, 16)
+
+[sub_resource type="Resource" id="Resource_58m6v"]
+script = ExtResource("2_3pps5")
+stat = &"max_hp"
+flat = 8.0
+
+[sub_resource type="Resource" id="Resource_euqaj"]
+script = ExtResource("2_3pps5")
+stat = &"defense"
+flat = 2.0
+
+[resource]
+script = ExtResource("3_wq0sx")
+modifiers = Array[ExtResource("2_3pps5")]([SubResource("Resource_58m6v"), SubResource("Resource_euqaj")])
+id = &"pumpkin_pie"
+display_name = "Pumpkin Pie"
+icon = SubResource("AtlasTexture_t5imt")
+rarity = 1
+stack_size = 10
+value = 21
+description = "Leave it on the sill and count your neighbors."

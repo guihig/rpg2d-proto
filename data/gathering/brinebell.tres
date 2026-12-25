@@ -1,6 +1,7 @@
 [gd_resource type="Resource" script_class="GatherData" format=3]
 
 [ext_resource type="Resource" path="res://data/items/brinebell.tres" id="1_d3map"]
+[ext_resource type="Resource" path="res://data/items/seed_brinebell.tres" id="1_hla7r"]
 [ext_resource type="Script" path="res://src/items/gathering/gather_data.gd" id="2_hla7r"]
 
 [resource]
@@ -10,5 +11,7 @@ display_name = "Brinebell"
 item = ExtResource("1_d3map")
 skill_level = 9
 xp = 70
+gem = ExtResource("1_hla7r")
+gem_chance = 0.12
 region = Rect2(64, 1552, 16, 16)
 spent_region = Rect2(176, 480, 16, 16)

@@ -1,12 +1,14 @@
 extends RefCounted
 ## Cooking for tools/build_content.gd: what beasts leave for the pot, what the shops
 ## sell for it, the dishes (MealData), the campfire's recipe book and the quests. Fish:
-## fishing_content.gd; herbs: the lands' content.
+## fishing_content.gd; herbs: the lands' content; the garden's dishes: farm_content.gd.
 ##
 ## Balance: flat bonuses, since shares of a new hero's 3 attack or a mage's 1 defense are
 ## nothing. About a tenth of a hit from a hero of the dish's level (HERO_HIT in
 ## enemy_roles.gd) or of their life; two smaller ones together are worth one. A dish sells
 ## for a fifth more than what is in it, so cooking bought things for money loses it.
+
+const FarmContent = preload("res://tools/content/farm_content.gd")
 
 const ROW: int = 147
 ## [id, name, rarity, value, text], in the order of the icons.
@@ -431,9 +433,12 @@ func build_items(items: Dictionary[StringName, ItemData]) -> void:
 		food.stack_size = 99
 		food.description = FOOD[i][4]
 		items[food.id] = _save(food, "res://data/items/%s.tres" % food.id)
-	for i: int in DISHES.size():
-		var def: Array = DISHES[i]
-		var dish: MealData = _fill(MealData.new(), def, FOOD.size() + 1 + i)
+	for def: Array in _dishes():
+		var cell: int = FOOD.size() + 1 + DISHES.find(def)
+		if def in FarmContent.DISHES:
+			cell = (FarmContent.DISH_ROW - ROW) * 16 + FarmContent.DISH_COLUMN
+			cell += FarmContent.DISHES.find(def)
+		var dish: MealData = _fill(MealData.new(), def, cell)
 		dish.stack_size = 10
 		dish.description = def[6]
 		for stat: StringName in def[4]:
@@ -466,7 +471,7 @@ func build_rest(items: Dictionary[StringName, ItemData]) -> void:
 	book.display_name = "Campfire"
 	book.skill = &"cooking"
 	book.greeting = "The pot is hot. Meals are for before the fight."
-	for def: Array in DISHES:
+	for def: Array in _dishes():
 		var recipe: RecipeData = RecipeData.new()
 		recipe.id = StringName("cook_%s" % def[0])
 		recipe.output = items[def[0]]
@@ -483,6 +488,16 @@ func build_rest(items: Dictionary[StringName, ItemData]) -> void:
 		for food: StringName in BOUGHT:
 			shop.stock.append(items[food])
 		_save(shop, path)
+
+
+## All dishes, the garden's too, by the Cooking they need.
+func _dishes() -> Array[Array]:
+	var out: Array[Array] = []
+	for level: int in range(1, XpCurve.MAX_SKILL_LEVEL + 1):
+		for def: Array in DISHES + FarmContent.DISHES:
+			if def[3] == level:
+				out.append(def)
+	return out
 
 
 func _fill(item: ItemData, def: Array, cell: int) -> ItemData:

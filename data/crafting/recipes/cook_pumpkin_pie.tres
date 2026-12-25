@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_kaiks"]
+[ext_resource type="Resource" path="res://data/items/pumpkin.tres" id="2_s6qy6"]
+[ext_resource type="Resource" path="res://data/items/flour.tres" id="3_kg364"]
+[ext_resource type="Resource" path="res://data/items/egg.tres" id="4_cu3n5"]
+[ext_resource type="Resource" path="res://data/items/pumpkin_pie.tres" id="5_2owcn"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_7is2w"]
+
+[sub_resource type="Resource" id="Resource_ikbrq"]
+script = ExtResource("1_kaiks")
+item = ExtResource("2_s6qy6")
+
+[sub_resource type="Resource" id="Resource_sk8ww"]
+script = ExtResource("1_kaiks")
+item = ExtResource("3_kg364")
+
+[sub_resource type="Resource" id="Resource_xmsos"]
+script = ExtResource("1_kaiks")
+item = ExtResource("4_cu3n5")
+
+[resource]
+script = ExtResource("6_7is2w")
+id = &"cook_pumpkin_pie"
+output = ExtResource("5_2owcn")
+ingredients = Array[ExtResource("1_kaiks")]([SubResource("Resource_ikbrq"), SubResource("Resource_sk8ww"), SubResource("Resource_xmsos")])
+skill = &"cooking"
+skill_level = 8
+xp = 60

@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="GatherData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="1_dbq31"]
+[ext_resource type="Resource" path="res://data/items/compost.tres" id="2_f4rn5"]
+[ext_resource type="Script" path="res://src/items/gathering/gather_data.gd" id="3_tmx1l"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kjpwp"]
+atlas = ExtResource("1_dbq31")
+region = Rect2(128, 2848, 16, 16)
+
+[resource]
+script = ExtResource("3_tmx1l")
+id = &"watering"
+display_name = "Garden bed"
+verb = "Water"
+item = ExtResource("2_f4rn5")
+skill = &"farming"
+xp = 0
+work_time = 0.9
+hand = SubResource("AtlasTexture_kjpwp")

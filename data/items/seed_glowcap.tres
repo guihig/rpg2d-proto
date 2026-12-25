@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="SeedData" format=3]
+
+[ext_resource type="Resource" path="res://data/items/glowcap.tres" id="1_urfj3"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_omk7j"]
+[ext_resource type="Script" path="res://src/home/garden/seed_data.gd" id="3_wtiv0"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nd7ic"]
+atlas = ExtResource("2_omk7j")
+region = Rect2(192, 2896, 16, 16)
+
+[resource]
+script = ExtResource("3_wtiv0")
+crop = ExtResource("1_urfj3")
+level = 4
+xp = 45
+hours = 24.0
+lands = Array[StringName]([&"hearthlands"])
+only_there = true
+young = Rect2(240, 2864, 16, 16)
+ripe = Rect2(80, 480, 16, 16)
+id = &"seed_glowcap"
+display_name = "Glowcap Spores"
+icon = SubResource("AtlasTexture_nd7ic")
+stack_size = 99
+value = 4

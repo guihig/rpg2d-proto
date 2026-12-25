@@ -1,16 +1,31 @@
 class_name HomeScreen
 extends MenuScreen
 ## The plans of the hero's home: buying the plot at its sign, then building rooms, and at
-## the desk inside also buying furniture and taking it out of storage. The rules are in
-## Homestead. Enter/click: buy, build or put down · G: rooms or furniture · Esc: leave.
+## the desk inside also buying furniture and taking it out of storage, and at the sign
+## digging garden beds. The rules are in Homestead and Garden. Enter/click: buy, build or
+## put down · G: the other tab · Esc: leave.
 
 ## A piece to put down in the house; the book has closed for it.
 signal furniture_taken(id: StringName)
 
-enum Kind { PLOT, MOVE, ROOM, PIECE }
+enum Kind { PLOT, MOVE, ROOM, PIECE, BED }
 
 const LIST: Rect2 = Rect2(LEFT_X, 34, PAGE_WIDTH, 158)
 const TABS: Array[String] = ["Rooms", "Furniture"]
+## The second one at the sign outside.
+const GARDEN_TAB: String = "Garden"
+const GARDEN_RESULTS: Dictionary[Garden.Result, Homestead.Result] = {
+	Garden.Result.OK: Homestead.Result.OK,
+	Garden.Result.FULL: Homestead.Result.OWNED,
+	Garden.Result.MISSING: Homestead.Result.MISSING,
+	Garden.Result.NO_GOLD: Homestead.Result.NO_GOLD,
+	Garden.Result.NO_PLOT: Homestead.Result.NO_PLOT,
+}
+const BED_TEXT: String = (
+	"Good soil in a wooden frame, beside the house. Plant seeds and come back when they are"
+	+ " ripe: they grow while you are away. Watered soil grows twice as fast for half a day."
+	+ " The garden stays with its land."
+)
 const REASONS: Dictionary[Homestead.Result, String] = {
 	Homestead.Result.MISSING: "You're missing materials.",
 	Homestead.Result.NO_GOLD: "Not enough gold.",
@@ -22,11 +37,12 @@ const REASONS: Dictionary[Homestead.Result, String] = {
 var land: StringName
 ## At the desk: furniture can be put down from here.
 var inside: bool = false
-var _furniture_tab: bool = false
+## The second tab: furniture inside, the garden outside.
+var _other_tab: bool = false
 var _tabs: Array[Button] = []
 var _list: VBoxContainer
 var _details: RichTextLabel
-## [Kind, data (HomePlotData, HomeRoomData, FurnitureData)]
+## [Kind, data (HomePlotData, HomeRoomData, FurnitureData; null for a garden bed)]
 var _rows: Array[Array] = []
 var _focused: int = 0
 
@@ -34,7 +50,8 @@ var _focused: int = 0
 func open_at(p_land: StringName, p_inside: bool) -> bool:
 	land = p_land
 	inside = p_inside
-	_furniture_tab = _furniture_tab and inside
+	_other_tab = _other_tab and inside
+	_tabs[1].text = TABS[1] if inside else GARDEN_TAB
 	return open()
 
 
@@ -50,20 +67,24 @@ func _build(parent: Control) -> void:
 
 
 func _on_open() -> void:
-	_turn(_furniture_tab)
+	_turn(_other_tab)
 	if not _home().owns(land):
 		say("The sign says: for sale. Ask nobody, pay here.")
 
 
-func _turn(furniture: bool) -> void:
-	_furniture_tab = furniture
+func _turn(other: bool) -> void:
+	_other_tab = other
 	for i: int in TABS.size():
-		_tabs[i].visible = inside
-		var color: Color = Paper.INK if (i == 1) == furniture else Paper.DIM
+		_tabs[i].visible = _has_tabs()
+		var color: Color = Paper.INK if (i == 1) == other else Paper.DIM
 		for state: StringName in [&"font_color", &"font_hover_color"]:
 			_tabs[i].add_theme_color_override(state, color)
 	_focused = 0
 	_fill()
+
+
+func _has_tabs() -> bool:
+	return inside or _home().owns(land)
 
 
 func _home() -> Homestead:
@@ -76,9 +97,11 @@ func _find_rows() -> Array[Array]:
 	var out: Array[Array] = []
 	if not _home().owns(land):
 		out.append([Kind.PLOT, catalog.plot(land)])
+	elif _other_tab and not inside:
+		out.append([Kind.BED, null])
 	elif _home().has_house() and _home().land != land:
 		out.append([Kind.MOVE, catalog.plot(land)])
-	elif _furniture_tab:
+	elif _other_tab:
 		for piece: FurnitureData in catalog.furniture:
 			out.append([Kind.PIECE, piece])
 	else:
@@ -120,7 +143,7 @@ func _refresh() -> void:
 			color = Paper.DIM.lightened(0.1)
 		for state: StringName in [&"font_color", &"font_focus_color", &"font_hover_color"]:
 			button.add_theme_color_override(state, color)
-	hint("Enter: %s   Esc: leave%s" % [_verb(), "   G: turn over" if inside else ""])
+	hint("Enter: %s   Esc: leave%s" % [_verb(), "   G: turn over" if _has_tabs() else ""])
 	if not _rows.is_empty():
 		_show(mini(_focused, _rows.size() - 1))
 
@@ -130,7 +153,9 @@ func _verb() -> String:
 		return "buy"
 	if _rows[0][0] == Kind.MOVE:
 		return "move"
-	return "take" if _furniture_tab else "build"
+	if _rows[0][0] == Kind.BED:
+		return "dig"
+	return "take" if _other_tab else "build"
 
 
 func _row_text(index: int) -> String:
@@ -140,6 +165,8 @@ func _row_text(index: int) -> String:
 			return "Buy this land"
 		Kind.MOVE:
 			return "Move your house here"
+		Kind.BED:
+			return "Garden bed  · %d/%d" % [_home().garden.beds(land).size(), Garden.MAX_BEDS]
 		Kind.ROOM:
 			var room: HomeRoomData = row[1]
 			return room.display_name + ("  · built" if _home().has_room(room.id) else "")
@@ -157,6 +184,8 @@ func _check(index: int) -> Homestead.Result:
 			return _home().check_move(character(), land, HomeCatalog.open().moving_gold)
 		Kind.ROOM:
 			return _home().check_room(character(), row[1], land)
+		Kind.BED:
+			return GARDEN_RESULTS[_home().garden.check_dig(character(), land)]
 	if _home().stored.get(row[1].id, 0) > 0:
 		return Homestead.Result.OK
 	return _home().check_piece(character(), row[1])
@@ -175,6 +204,10 @@ func _show(index: int) -> void:
 		Kind.MOVE:
 			title = "A house on wheels"
 			gold = HomeCatalog.open().moving_gold
+		Kind.BED:
+			title = "Garden bed"
+			gold = _home().garden.next_gold(land)
+			cost = HomeCatalog.open().bed_cost
 		_:
 			title = data.get(&"display_name")
 			gold = data.get(&"gold")
@@ -182,6 +215,8 @@ func _show(index: int) -> void:
 	var text: String = "[color=%s]%s[/color]\n" % [Paper.ACCENT.to_html(), title]
 	if _rows[index][0] == Kind.MOVE:
 		text += "Carters bring it here from %s, with everything in it." % Lands.title(_home().land)
+	elif _rows[index][0] == Kind.BED:
+		text += BED_TEXT
 	else:
 		text += data.get(&"description")
 	text += _cost_text(index, cost, gold)
@@ -191,7 +226,8 @@ func _show(index: int) -> void:
 func _cost_text(index: int, cost: Array[RecipeIngredient], gold: int) -> String:
 	var result: Homestead.Result = _check(index)
 	if result == Homestead.Result.OWNED:
-		return "\n\n[color=%s]Built[/color]" % Paper.GOOD.to_html()
+		var word: String = "No room for more" if _rows[index][0] == Kind.BED else "Built"
+		return "\n\n[color=%s]%s[/color]" % [Paper.GOOD.to_html(), word]
 	if _rows[index][0] == Kind.PIECE and _home().stored.get(_rows[index][1].id, 0) > 0:
 		return "\n\n[color=%s]In storage: take it out for free[/color]" % Paper.GOOD.to_html()
 	var text: String = "\n\n[color=%s]Needs[/color]" % Paper.DIM.to_html()
@@ -234,6 +270,9 @@ func _use(index: int) -> void:
 				_walk_in_again()
 		Kind.PIECE:
 			_take_piece(row[1])
+		Kind.BED:
+			_home().garden.dig(character(), land)
+			_done(&"garden_dig", "A new bed. Walk up to it to plant something.")
 
 
 ## Good news: with a sound, and quests that asked for it hear of it.
@@ -261,8 +300,8 @@ func _walk_in_again() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if visible and inside and event.is_action_pressed(&"pouch"):
-		_turn(not _furniture_tab)
+	if visible and _has_tabs() and event.is_action_pressed(&"pouch"):
+		_turn(not _other_tab)
 		Audio.play(&"page_turn")
 		get_viewport().set_input_as_handled()
 		return

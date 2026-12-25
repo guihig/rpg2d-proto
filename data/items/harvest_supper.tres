@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="MealData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="1_av11m"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="2_d06hk"]
+[ext_resource type="Script" path="res://src/items/cooking/meal_data.gd" id="3_0ykn4"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_efic5"]
+atlas = ExtResource("1_av11m")
+region = Rect2(192, 2880, 16, 16)
+
+[sub_resource type="Resource" id="Resource_83i56"]
+script = ExtResource("2_d06hk")
+stat = &"max_hp"
+flat = 12.0
+
+[sub_resource type="Resource" id="Resource_8uyon"]
+script = ExtResource("2_d06hk")
+stat = &"defense"
+flat = 8.0
+
+[resource]
+script = ExtResource("3_0ykn4")
+modifiers = Array[ExtResource("2_d06hk")]([SubResource("Resource_83i56"), SubResource("Resource_8uyon")])
+id = &"harvest_supper"
+display_name = "Harvest Supper"
+icon = SubResource("AtlasTexture_efic5")
+rarity = 2
+stack_size = 10
+value = 34
+description = "Everything you grew, on one plate, with somebody who tried to eat it first."

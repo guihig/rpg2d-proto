@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="SeedData" format=3]
+
+[ext_resource type="Resource" path="res://data/items/strawberry.tres" id="1_dhx4v"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_apbyn"]
+[ext_resource type="Script" path="res://src/home/garden/seed_data.gd" id="3_q6f7a"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s3jcm"]
+atlas = ExtResource("2_apbyn")
+region = Rect2(96, 2896, 16, 16)
+
+[resource]
+script = ExtResource("3_q6f7a")
+crop = ExtResource("1_dhx4v")
+min_yield = 3
+max_yield = 5
+level = 6
+xp = 58
+hours = 18.0
+lands = Array[StringName]([&"hearthlands"])
+young = Rect2(32, 2864, 16, 16)
+ripe = Rect2(160, 2864, 16, 16)
+id = &"seed_strawberry"
+display_name = "Strawberry Seeds"
+icon = SubResource("AtlasTexture_s3jcm")
+stack_size = 99
+value = 2

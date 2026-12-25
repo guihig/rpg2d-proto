@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="SeedData" format=3]
+
+[ext_resource type="Resource" path="res://data/items/moonpetal.tres" id="1_rqqov"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_7gkh1"]
+[ext_resource type="Script" path="res://src/home/garden/seed_data.gd" id="3_6wdjt"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1koeo"]
+atlas = ExtResource("2_7gkh1")
+region = Rect2(240, 2896, 16, 16)
+
+[resource]
+script = ExtResource("3_6wdjt")
+crop = ExtResource("1_rqqov")
+level = 5
+xp = 55
+hours = 24.0
+lands = Array[StringName]([&"hearthlands"])
+only_there = true
+young = Rect2(240, 2864, 16, 16)
+ripe = Rect2(192, 480, 16, 16)
+id = &"seed_moonpetal"
+display_name = "Moonpetal Seeds"
+icon = SubResource("AtlasTexture_1koeo")
+stack_size = 99
+value = 4

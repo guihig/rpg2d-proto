@@ -35,6 +35,7 @@ const FishingContent = preload("res://tools/content/fishing_content.gd")
 const CookingContent = preload("res://tools/content/cooking_content.gd")
 const CampContent = preload("res://tools/content/camp_content.gd")
 const HomeContent = preload("res://tools/content/home_content.gd")
+const FarmContent = preload("res://tools/content/farm_content.gd")
 const WorldContent = preload("res://tools/content/world_content.gd")
 const SHEET: String = "res://assets/tilesets/world_atlas.png"
 
@@ -84,8 +85,11 @@ func _init() -> void:
 	leather.build_items(_items)
 	var fishing: FishingContent = FishingContent.new(self)
 	fishing.build_items(_items)
+	var farming: FarmContent = FarmContent.new(self)
+	farming.build_crops(_items)
 	var cooking: CookingContent = CookingContent.new(self)
 	cooking.build_items(_items)
+	farming.build_seeds(_items)
 	var camping: CampContent = CampContent.new(self)
 	camping.build_items(_items)
 	var homes: HomeContent = HomeContent.new(self)
@@ -141,6 +145,8 @@ func _init() -> void:
 	mining.build_quests(_items, CampContent.QUESTS)
 	homes.build_rest(_items)
 	mining.build_quests(_items, HomeContent.QUESTS)
+	farming.build_rest(_items)
+	mining.build_quests(_items, FarmContent.QUESTS)
 	for dungeon: Object in dungeons:
 		dungeon.call(&"build_quests")
 	print("Content built.")

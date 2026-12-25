@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="SeedData" format=3]
+
+[ext_resource type="Resource" path="res://data/items/pumpkin.tres" id="1_d8trb"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_8trga"]
+[ext_resource type="Script" path="res://src/home/garden/seed_data.gd" id="3_nn5j2"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nemky"]
+atlas = ExtResource("2_8trga")
+region = Rect2(128, 2896, 16, 16)
+
+[resource]
+script = ExtResource("3_nn5j2")
+crop = ExtResource("1_d8trb")
+min_yield = 1
+max_yield = 2
+level = 8
+xp = 90
+hours = 30.0
+lands = Array[StringName]([&"hearthlands"])
+young = Rect2(32, 2864, 16, 16)
+ripe = Rect2(192, 2864, 16, 16)
+id = &"seed_pumpkin"
+display_name = "Pumpkin Seeds"
+icon = SubResource("AtlasTexture_nemky")
+stack_size = 99
+value = 3

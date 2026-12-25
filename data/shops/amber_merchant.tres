@@ -37,10 +37,17 @@
 [ext_resource type="Resource" path="res://data/items/firewood.tres" id="35_r5php"]
 [ext_resource type="Resource" path="res://data/items/timber.tres" id="36_ooyuy"]
 [ext_resource type="Resource" path="res://data/items/stone.tres" id="37_8mxp1"]
+[ext_resource type="Resource" path="res://data/items/seed_onion.tres" id="38_8qerj"]
+[ext_resource type="Resource" path="res://data/items/seed_wheat.tres" id="39_auure"]
+[ext_resource type="Resource" path="res://data/items/seed_pepper.tres" id="40_nj3xk"]
+[ext_resource type="Resource" path="res://data/items/seed_pumpkin.tres" id="41_ytn6b"]
+[ext_resource type="Resource" path="res://data/items/seed_corn.tres" id="42_pwjbm"]
+[ext_resource type="Resource" path="res://data/items/seed_melon.tres" id="43_e3eon"]
+[ext_resource type="Resource" path="res://data/items/compost.tres" id="44_2ei7g"]
 
 [resource]
 script = ExtResource("1_u1pl6")
 id = &"amber_merchant"
 display_name = "Sabeth's Awning"
 greeting = "Shade is free. Everything under it has a price."
-stock = Array[ExtResource("2_rp7v2")]([ExtResource("3_llrqc"), ExtResource("4_0fqos"), ExtResource("5_b5t4g"), ExtResource("6_avf2k"), ExtResource("7_r5php"), ExtResource("8_bqwj6"), ExtResource("9_ooyuy"), ExtResource("10_8mxp1"), ExtResource("11_541jl"), ExtResource("12_yrsox"), ExtResource("13_70p5g"), ExtResource("14_yedsp"), ExtResource("15_wlc86"), ExtResource("16_8qerj"), ExtResource("17_auure"), ExtResource("18_nj3xk"), ExtResource("19_ytn6b"), ExtResource("20_pwjbm"), ExtResource("21_e3eon"), ExtResource("22_2ei7g"), ExtResource("23_7ypyr"), ExtResource("24_qdgx0"), ExtResource("25_nwrvp"), ExtResource("26_3jcxh"), ExtResource("27_h5vcg"), ExtResource("28_qmi2s"), ExtResource("29_nh8se"), ExtResource("30_avf2k"), ExtResource("31_r5php"), ExtResource("32_bqwj6"), ExtResource("33_ooyuy"), ExtResource("34_8mxp1"), ExtResource("35_r5php"), ExtResource("36_ooyuy"), ExtResource("37_8mxp1")])
+stock = Array[ExtResource("2_rp7v2")]([ExtResource("3_llrqc"), ExtResource("4_0fqos"), ExtResource("5_b5t4g"), ExtResource("6_avf2k"), ExtResource("7_r5php"), ExtResource("8_bqwj6"), ExtResource("9_ooyuy"), ExtResource("10_8mxp1"), ExtResource("11_541jl"), ExtResource("12_yrsox"), ExtResource("13_70p5g"), ExtResource("14_yedsp"), ExtResource("15_wlc86"), ExtResource("16_8qerj"), ExtResource("17_auure"), ExtResource("18_nj3xk"), ExtResource("19_ytn6b"), ExtResource("20_pwjbm"), ExtResource("21_e3eon"), ExtResource("22_2ei7g"), ExtResource("23_7ypyr"), ExtResource("24_qdgx0"), ExtResource("25_nwrvp"), ExtResource("26_3jcxh"), ExtResource("27_h5vcg"), ExtResource("28_qmi2s"), ExtResource("29_nh8se"), ExtResource("30_avf2k"), ExtResource("31_r5php"), ExtResource("32_bqwj6"), ExtResource("33_ooyuy"), ExtResource("34_8mxp1"), ExtResource("35_r5php"), ExtResource("36_ooyuy"), ExtResource("37_8mxp1"), ExtResource("38_8qerj"), ExtResource("39_auure"), ExtResource("40_nj3xk"), ExtResource("41_ytn6b"), ExtResource("42_pwjbm"), ExtResource("43_e3eon"), ExtResource("44_2ei7g")])

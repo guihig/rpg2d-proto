@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="SeedData" format=3]
+
+[ext_resource type="Resource" path="res://data/items/beans.tres" id="1_v0ooa"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_6w3nw"]
+[ext_resource type="Script" path="res://src/home/garden/seed_data.gd" id="3_x27ut"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ihe6n"]
+atlas = ExtResource("2_6w3nw")
+region = Rect2(80, 2896, 16, 16)
+
+[resource]
+script = ExtResource("3_x27ut")
+crop = ExtResource("1_v0ooa")
+min_yield = 3
+max_yield = 5
+level = 5
+xp = 50
+hours = 18.0
+lands = Array[StringName]([&"skerrows"])
+young = Rect2(32, 2864, 16, 16)
+ripe = Rect2(144, 2864, 16, 16)
+id = &"seed_beans"
+display_name = "Bean Seeds"
+icon = SubResource("AtlasTexture_ihe6n")
+stack_size = 99
+value = 2

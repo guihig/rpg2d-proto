@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="SeedData" format=3]
+
+[ext_resource type="Resource" path="res://data/items/melon.tres" id="1_sjguh"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_8j78a"]
+[ext_resource type="Script" path="res://src/home/garden/seed_data.gd" id="3_ymc5k"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5jjy4"]
+atlas = ExtResource("2_8j78a")
+region = Rect2(160, 2896, 16, 16)
+
+[resource]
+script = ExtResource("3_ymc5k")
+crop = ExtResource("1_sjguh")
+min_yield = 1
+max_yield = 2
+level = 12
+xp = 145
+hours = 32.0
+lands = Array[StringName]([&"amberlands"])
+young = Rect2(32, 2864, 16, 16)
+ripe = Rect2(224, 2864, 16, 16)
+id = &"seed_melon"
+display_name = "Melon Seeds"
+icon = SubResource("AtlasTexture_5jjy4")
+stack_size = 99
+value = 4

@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="SeedData" format=3]
+
+[ext_resource type="Resource" path="res://data/items/stormkelp.tres" id="1_nnup3"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_p1s7b"]
+[ext_resource type="Script" path="res://src/home/garden/seed_data.gd" id="3_vcbib"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_048ns"]
+atlas = ExtResource("2_p1s7b")
+region = Rect2(96, 2912, 16, 16)
+
+[resource]
+script = ExtResource("3_vcbib")
+crop = ExtResource("1_nnup3")
+level = 9
+xp = 98
+hours = 24.0
+lands = Array[StringName]([&"skerrows"])
+only_there = true
+young = Rect2(240, 2864, 16, 16)
+ripe = Rect2(48, 2208, 16, 16)
+id = &"seed_stormkelp"
+display_name = "Stormkelp Spores"
+icon = SubResource("AtlasTexture_048ns")
+stack_size = 99
+value = 4
