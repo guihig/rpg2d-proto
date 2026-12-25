@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="LootTable" format=3]
+
+[ext_resource type="Script" path="res://src/items/loot_entry.gd" id="1_luoyl"]
+[ext_resource type="Resource" path="res://data/items/jawbound_pauldrons.tres" id="2_0877x"]
+[ext_resource type="Resource" path="res://data/items/blackwake_tricorn.tres" id="3_po35s"]
+[ext_resource type="Resource" path="res://data/items/brinewoven_mantle.tres" id="4_2hlno"]
+[ext_resource type="Resource" path="res://data/items/anchorfall.tres" id="5_vv873"]
+[ext_resource type="Resource" path="res://data/items/mates_share.tres" id="6_mkjfm"]
+[ext_resource type="Resource" path="res://data/items/deck_gun.tres" id="7_5wkp0"]
+[ext_resource type="Script" path="res://src/items/loot_table.gd" id="8_gih1t"]
+
+[sub_resource type="Resource" id="Resource_u4c7o"]
+script = ExtResource("1_luoyl")
+item = ExtResource("2_0877x")
+
+[sub_resource type="Resource" id="Resource_c5qnx"]
+script = ExtResource("1_luoyl")
+item = ExtResource("3_po35s")
+
+[sub_resource type="Resource" id="Resource_opt0q"]
+script = ExtResource("1_luoyl")
+item = ExtResource("4_2hlno")
+
+[sub_resource type="Resource" id="Resource_455rj"]
+script = ExtResource("1_luoyl")
+item = ExtResource("5_vv873")
+
+[sub_resource type="Resource" id="Resource_d33g1"]
+script = ExtResource("1_luoyl")
+item = ExtResource("6_mkjfm")
+
+[sub_resource type="Resource" id="Resource_kpmhs"]
+script = ExtResource("1_luoyl")
+item = ExtResource("7_5wkp0")
+
+[resource]
+script = ExtResource("8_gih1t")
+personal = true
+entries = Array[ExtResource("1_luoyl")]([SubResource("Resource_u4c7o"), SubResource("Resource_c5qnx"), SubResource("Resource_opt0q"), SubResource("Resource_455rj"), SubResource("Resource_d33g1"), SubResource("Resource_kpmhs")])

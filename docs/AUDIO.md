@@ -54,7 +54,8 @@ world sounds like one place. New pieces should use it somewhere.
 
 Two regions can share a piece: `Soundscape.SHARED` (Saltwind Coast plays Palmshade's, Redstep Mesa
 plays Gildsand's, Driftholm's fields the town's, Stormshoal Kelpmoor's). The Amberlands have their own background sound, `shore` and `dunes`;
-their dungeons have a piece each (`cistern`, `tombs`) over the older cave sounds.
+their dungeons have a piece each (`cistern`, `tombs`) over the older cave sounds, and so have the
+Drowned Belfry (`belfry`, a waltz) and the Gullet (`gullet`, a work song over a heartbeat).
 
 ## Volumes
 `SoundMix` makes the buses in code: Music, Effects, Ambience, and Interface (follows Effects).

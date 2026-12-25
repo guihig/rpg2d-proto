@@ -240,3 +240,27 @@ Columns: 6
 136 168 100	sod3
 178 200 128	sod4
 219 226 168	sod5
+ 14  16  38	belfry0
+ 30  34  68	belfry1
+ 50  58  98	belfry2
+ 78  88 128	belfry3
+118 128 162	belfry4
+178 186 206	belfry5
+ 52  54  84	belfry6
+ 70  72 104	belfry7
+ 92  94 126	belfry8
+128 130 158	belfry9
+ 30  10  26	gullet0
+ 62  20  38	gullet1
+ 98  34  48	gullet2
+140  54  58	gullet3
+184  88  78	gullet4
+226 142 112	gullet5
+ 86  42  48	gullet6
+112  58  58	gullet7
+138  78  70	gullet8
+172 108  88	gullet9
+ 42  58  30	bile0
+196 226 104	bile1
+108 148  54	bile2
+142 182  74	bile3

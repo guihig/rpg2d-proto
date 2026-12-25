@@ -1,0 +1,62 @@
+[gd_resource type="Resource" script_class="BossData" format=3]
+
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="1_pdy02"]
+[ext_resource type="Resource" path="res://data/spells/maiden_prow_spiral.tres" id="2_2gayi"]
+[ext_resource type="Resource" path="res://data/patterns/maiden_verse.tres" id="2_e1av5"]
+[ext_resource type="Resource" path="res://data/loot_tables/maiden_prow.tres" id="3_66vb3"]
+[ext_resource type="Resource" path="res://data/spells/maiden_prow_hazard.tres" id="3_h3827"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="4_2gayi"]
+[ext_resource type="Resource" path="res://data/spells/maiden_prow_slam.tres" id="4_mi870"]
+[ext_resource type="Resource" path="res://data/patterns/maiden_wake.tres" id="5_h3827"]
+[ext_resource type="Script" path="res://src/entities/enemies/boss/boss_data.gd" id="6_mi870"]
+[ext_resource type="Resource" path="res://data/patterns/maiden_song.tres" id="7_scy56"]
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="8_c5l6u"]
+
+[sub_resource type="Resource" id="Resource_j8301"]
+script = ExtResource("8_c5l6u")
+max_hp = 7200
+attack = 6
+defense = 7
+move_speed = 22.0
+crit_chance = 0.0
+
+[resource]
+script = ExtResource("6_mi870")
+title = "The Maiden Prow"
+phase_thresholds = PackedFloat32Array(0.66, 0.33)
+phase_attacks = Array[PackedStringArray]([PackedStringArray("fan", "hazard", "slam", "fan"), PackedStringArray("spiral", "hazard", "fan", "ring", "slam"), PackedStringArray("spiral", "hazard", "ring", "charge", "hazard", "fan")])
+phase_cooldowns = PackedFloat32Array(1.3, 1.05, 0.9)
+phase_speed_bonus = PackedFloat32Array(0, 0.1, 0.4)
+casts = Dictionary[StringName, ExtResource("1_pdy02")]({
+&"hazard": ExtResource("3_h3827"),
+&"slam": ExtResource("4_mi870"),
+&"spiral": ExtResource("2_2gayi")
+})
+fan_pattern = ExtResource("2_e1av5")
+ring_pattern = ExtResource("5_h3827")
+spiral_pattern = ExtResource("7_scy56")
+slam_radius = 44.0
+slam_damage = 16
+slam_windup = 0.85
+charge_windup = 0.75
+charge_time = 0.55
+charge_damage = 14
+hazard_count = 4
+hazard_lasts = 4.0
+hazard_slow = 0.45
+hazard_damage = 8
+hazard_spread = 70.0
+hazard_tint = Color(0.5, 0.75, 1, 1)
+id = &"maiden_prow"
+display_name = "The Maiden Prow"
+roles = 5
+voice = &"spirit"
+stats = SubResource("Resource_j8301")
+xp = 420
+skill_xp_scale = 0.25
+level = 11
+loot_table = ExtResource("3_66vb3")
+gold_min = 60
+gold_max = 110
+aggro_range = 400.0
+leash_range = 9999.0

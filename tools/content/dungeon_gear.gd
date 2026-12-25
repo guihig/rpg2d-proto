@@ -9,10 +9,14 @@ const BurrowsItems = preload("res://tools/content/burrows_items.gd")
 const HeartItems = preload("res://tools/content/heart_items.gd")
 const CisternItems = preload("res://tools/content/cistern_items.gd")
 const TombsItems = preload("res://tools/content/tombs_items.gd")
+const BelfryItems = preload("res://tools/content/belfry_items.gd")
+const GulletItems = preload("res://tools/content/gullet_items.gd")
 
 
 static func sources() -> Array[GDScript]:
-	return [BurrowsItems, HollowItems, HeartItems, CisternItems, TombsItems]
+	return [
+		BurrowsItems, HollowItems, HeartItems, CisternItems, TombsItems, BelfryItems, GulletItems
+	]
 
 
 ## The definition of armor `id`, in ArmorLoot.DEFS format plus its boss ([] if none).

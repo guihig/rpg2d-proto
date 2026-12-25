@@ -14,7 +14,12 @@ const TILE: int = 16
 const COLUMNS: int = 16
 ## The atlas rows with tiles (the rest are icons): first, last.
 const ROWS: Array[Vector2i] = [
-	Vector2i(0, 44), Vector2i(86, 94), Vector2i(100, 108), Vector2i(132, 137)
+	Vector2i(0, 44),
+	Vector2i(86, 94),
+	Vector2i(100, 108),
+	Vector2i(132, 137),
+	Vector2i(152, 160),
+	Vector2i(171, 171)
 ]
 ## Physics layer 1 = "world" (see [layer_names] in project.godot).
 const WORLD_LAYER: int = 1
@@ -54,13 +59,19 @@ const SOLID: Array[Vector2i] = [
 	Vector2i(0, 0),
 	Vector2i(0, 1),
 	Vector2i(0, 2),
-	# The same in the Sunken Cistern and the Hourglass Tombs.
+	# The same in the dungeons with stone of their own.
 	Vector2i(0, 104),
 	Vector2i(1, 104),
 	Vector2i(2, 104),
 	Vector2i(8, 104),
 	Vector2i(9, 104),
 	Vector2i(10, 104),
+	Vector2i(0, 156),
+	Vector2i(1, 156),
+	Vector2i(2, 156),
+	Vector2i(8, 156),
+	Vector2i(9, 156),
+	Vector2i(10, 156),
 ]
 ## Rock that blocks light (cave lights cast shadows, see CaveLighting): the
 ## whole tile, except the cliff rock that build_dungeons.gd places above a
@@ -72,8 +83,14 @@ const OCCLUDE_FULL: Array[Vector2i] = [
 	Vector2i(2, 104),
 	Vector2i(8, 104),
 	Vector2i(10, 104),
+	Vector2i(0, 156),
+	Vector2i(2, 156),
+	Vector2i(8, 156),
+	Vector2i(10, 156),
 ]
-const OCCLUDE_TOP_HALF: Array[Vector2i] = [Vector2i(0, 1), Vector2i(1, 104), Vector2i(9, 104)]
+const OCCLUDE_TOP_HALF: Array[Vector2i] = [
+	Vector2i(0, 1), Vector2i(1, 104), Vector2i(9, 104), Vector2i(1, 156), Vector2i(9, 156)
+]
 ## Props: collider on the bottom part only, so characters can overlap their tops.
 ## Outdoors: signpost (9,27), campfire (7,29). Trees, bushes and rocks are in
 ## the scenery sheet (_add_scenery).

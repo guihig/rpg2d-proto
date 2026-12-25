@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="SpellData" format=3]
+
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="1_j2e38"]
+
+[resource]
+script = ExtResource("1_j2e38")
+id = &"maiden_prow_spiral"
+display_name = "Song of Landfall"
+kind = 3
+cast_time = 1.6
+power = 1.8
+density = 1.35
+extra = 1

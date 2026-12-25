@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_l2up8"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_ywvo5"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_kp27e"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_8eupl"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nw4hb"]
+atlas = ExtResource("2_ywvo5")
+region = Rect2(128, 2672, 16, 16)
+
+[sub_resource type="Resource" id="Resource_w8hp2"]
+script = ExtResource("3_kp27e")
+stat = &"crit_chance"
+flat = 0.03
+
+[resource]
+script = ExtResource("4_8eupl")
+slot = 9
+weapon_type = &"bow"
+modifiers = Array[ExtResource("3_kp27e")]([SubResource("Resource_w8hp2")])
+shot_damage = 3
+affix_pool = ExtResource("1_l2up8")
+dropped_by = "Old Clapperclaw"
+id = &"ropewalk_bow"
+display_name = "Ropewalk Bow"
+icon = SubResource("AtlasTexture_nw4hb")
+rarity = 2
+value = 60
+description = "Strung with bell rope. It rings when it misses."

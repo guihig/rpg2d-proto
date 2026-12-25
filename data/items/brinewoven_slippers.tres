@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_dsmxy"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_nuwfo"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_srbni"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_06gt6"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_82psw"]
+atlas = ExtResource("2_nuwfo")
+region = Rect2(48, 2720, 16, 16)
+
+[sub_resource type="Resource" id="Resource_3v10u"]
+script = ExtResource("3_srbni")
+stat = &"max_mp"
+flat = 8.0
+
+[sub_resource type="Resource" id="Resource_yy3ia"]
+script = ExtResource("3_srbni")
+stat = &"move_speed"
+percent = 0.04
+
+[resource]
+script = ExtResource("4_06gt6")
+slot = 8
+modifiers = Array[ExtResource("3_srbni")]([SubResource("Resource_3v10u"), SubResource("Resource_yy3ia")])
+affix_pool = ExtResource("1_dsmxy")
+look = &"brinewoven_slippers"
+set_id = &"brinewoven"
+tier = 2
+dropped_by = "the Maiden Prow"
+id = &"brinewoven_slippers"
+display_name = "Brinewoven Slippers"
+icon = SubResource("AtlasTexture_82psw")
+rarity = 2
+value = 120
+description = "They leave the tide's footprints, not yours."

@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_gg8o6"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_aaj7r"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_4b24j"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_0scwf"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ii8tb"]
+atlas = ExtResource("2_aaj7r")
+region = Rect2(0, 2688, 16, 16)
+
+[sub_resource type="Resource" id="Resource_6cyv2"]
+script = ExtResource("3_4b24j")
+stat = &"attack"
+flat = 8.0
+
+[sub_resource type="Resource" id="Resource_sdn6h"]
+script = ExtResource("3_4b24j")
+stat = &"crit_chance"
+flat = 0.06
+
+[resource]
+script = ExtResource("4_0scwf")
+weapon_type = &"dagger"
+modifiers = Array[ExtResource("3_4b24j")]([SubResource("Resource_6cyv2"), SubResource("Resource_sdn6h")])
+affix_pool = ExtResource("1_gg8o6")
+tier = 2
+dropped_by = "the Long Moray"
+id = &"moraytooth"
+display_name = "Moraytooth"
+icon = SubResource("AtlasTexture_ii8tb")
+rarity = 2
+value = 120
+description = "The second row was worse."

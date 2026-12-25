@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_0t3lr"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_lm1gf"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_1rkdo"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_7e73o"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cs6g1"]
+atlas = ExtResource("2_lm1gf")
+region = Rect2(0, 2720, 16, 16)
+
+[sub_resource type="Resource" id="Resource_0spat"]
+script = ExtResource("3_1rkdo")
+stat = &"magic"
+flat = 4.0
+
+[sub_resource type="Resource" id="Resource_j6hd7"]
+script = ExtResource("3_1rkdo")
+stat = &"max_mp"
+flat = 12.0
+
+[resource]
+script = ExtResource("4_7e73o")
+slot = 3
+modifiers = Array[ExtResource("3_1rkdo")]([SubResource("Resource_0spat"), SubResource("Resource_j6hd7")])
+affix_pool = ExtResource("1_0t3lr")
+look = &"brinewoven_crown"
+set_id = &"brinewoven"
+tier = 2
+dropped_by = "Old Hunger"
+id = &"brinewoven_crown"
+display_name = "Brinewoven Crown"
+icon = SubResource("AtlasTexture_cs6g1")
+rarity = 3
+value = 300
+description = "Salt, grown to size."

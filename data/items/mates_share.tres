@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_c0eug"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_d8a6s"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_xxf0f"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_avald"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2yqev"]
+atlas = ExtResource("2_d8a6s")
+region = Rect2(48, 2688, 16, 16)
+
+[sub_resource type="Resource" id="Resource_kgtnd"]
+script = ExtResource("3_xxf0f")
+stat = &"attack"
+flat = 9.0
+
+[sub_resource type="Resource" id="Resource_dbpu7"]
+script = ExtResource("3_xxf0f")
+stat = &"max_hp"
+flat = 6.0
+
+[resource]
+script = ExtResource("4_avald")
+weapon_type = &"sword"
+modifiers = Array[ExtResource("3_xxf0f")]([SubResource("Resource_kgtnd"), SubResource("Resource_dbpu7")])
+affix_pool = ExtResource("1_c0eug")
+tier = 2
+dropped_by = "the Ninth Mate"
+id = &"mates_share"
+display_name = "The Mate's Share"
+icon = SubResource("AtlasTexture_2yqev")
+rarity = 2
+value = 120
+description = "He always cut it evenly. Everything else, less so."

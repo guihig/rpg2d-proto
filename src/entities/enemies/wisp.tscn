@@ -41,7 +41,7 @@ material = SubResource("Material_glow")
 texture = ExtResource("2_sheet")
 offset = Vector2(0, -5)
 hframes = 75
-vframes = 44
+vframes = 52
 frame = 1050
 
 [node name="Glow" type="PointLight2D" parent="."]

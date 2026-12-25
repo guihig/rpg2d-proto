@@ -1,0 +1,64 @@
+[gd_resource type="Resource" script_class="LootTable" format=3]
+
+[ext_resource type="Script" path="res://src/items/loot_entry.gd" id="1_7jt8m"]
+[ext_resource type="Resource" path="res://data/items/jawbound_helm.tres" id="2_d3vm3"]
+[ext_resource type="Resource" path="res://data/items/jawbound_plate.tres" id="3_f0v5i"]
+[ext_resource type="Resource" path="res://data/items/blackwake_coat.tres" id="4_ml65n"]
+[ext_resource type="Resource" path="res://data/items/brinewoven_crown.tres" id="5_86wyh"]
+[ext_resource type="Resource" path="res://data/items/brinewoven_robe.tres" id="6_cqn7n"]
+[ext_resource type="Resource" path="res://data/items/topsail_cape.tres" id="7_107m3"]
+[ext_resource type="Resource" path="res://data/items/long_swallow.tres" id="8_mdbj5"]
+[ext_resource type="Resource" path="res://data/items/swallowed_moon.tres" id="9_thqao"]
+[ext_resource type="Resource" path="res://data/items/aftertaste.tres" id="10_kpw1e"]
+[ext_resource type="Resource" path="res://data/items/swallowtail.tres" id="11_y004d"]
+[ext_resource type="Resource" path="res://data/items/glowgut_wand.tres" id="12_wq6lo"]
+[ext_resource type="Script" path="res://src/items/loot_table.gd" id="13_mrkj1"]
+
+[sub_resource type="Resource" id="Resource_k763y"]
+script = ExtResource("1_7jt8m")
+item = ExtResource("2_d3vm3")
+
+[sub_resource type="Resource" id="Resource_5u2o8"]
+script = ExtResource("1_7jt8m")
+item = ExtResource("3_f0v5i")
+
+[sub_resource type="Resource" id="Resource_t2fst"]
+script = ExtResource("1_7jt8m")
+item = ExtResource("4_ml65n")
+
+[sub_resource type="Resource" id="Resource_60jsk"]
+script = ExtResource("1_7jt8m")
+item = ExtResource("5_86wyh")
+
+[sub_resource type="Resource" id="Resource_mk4nc"]
+script = ExtResource("1_7jt8m")
+item = ExtResource("6_cqn7n")
+
+[sub_resource type="Resource" id="Resource_rb7ar"]
+script = ExtResource("1_7jt8m")
+item = ExtResource("7_107m3")
+
+[sub_resource type="Resource" id="Resource_3xgls"]
+script = ExtResource("1_7jt8m")
+item = ExtResource("8_mdbj5")
+
+[sub_resource type="Resource" id="Resource_pvjrx"]
+script = ExtResource("1_7jt8m")
+item = ExtResource("9_thqao")
+
+[sub_resource type="Resource" id="Resource_i4f8b"]
+script = ExtResource("1_7jt8m")
+item = ExtResource("10_kpw1e")
+
+[sub_resource type="Resource" id="Resource_fflr1"]
+script = ExtResource("1_7jt8m")
+item = ExtResource("11_y004d")
+
+[sub_resource type="Resource" id="Resource_ytrr0"]
+script = ExtResource("1_7jt8m")
+item = ExtResource("12_wq6lo")
+
+[resource]
+script = ExtResource("13_mrkj1")
+personal = true
+entries = Array[ExtResource("1_7jt8m")]([SubResource("Resource_k763y"), SubResource("Resource_5u2o8"), SubResource("Resource_t2fst"), SubResource("Resource_60jsk"), SubResource("Resource_mk4nc"), SubResource("Resource_rb7ar"), SubResource("Resource_3xgls"), SubResource("Resource_pvjrx"), SubResource("Resource_i4f8b"), SubResource("Resource_fflr1"), SubResource("Resource_ytrr0")])

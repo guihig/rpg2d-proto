@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Resource" path="res://data/loot_tables/polyp_clutch.tres" id="1_iyru2"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_k7hnh"]
+[ext_resource type="Script" path="res://src/entities/enemies/enemy_data.gd" id="3_6bewf"]
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="4_qg6rg"]
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="5_6y81s"]
+[ext_resource type="Resource" path="res://data/spells/polyp_hatching.tres" id="5_k7hnh"]
+
+[sub_resource type="Resource" id="Resource_rmppl"]
+script = ExtResource("5_6y81s")
+max_hp = 367
+attack = 0
+defense = 4
+move_speed = 0.0
+crit_chance = 0.0
+
+[resource]
+script = ExtResource("3_6bewf")
+id = &"polyp_clutch"
+display_name = "Polyp Clutch"
+roles = 4
+voice = &"plant"
+stats = SubResource("Resource_rmppl")
+xp = 46
+skill_xp_scale = 0.12
+level = 11
+loot_table = ExtResource("1_iyru2")
+gold_chance = 0.0
+aggro_range = 150.0
+spells = Array[ExtResource("4_qg6rg")]([ExtResource("5_k7hnh")])

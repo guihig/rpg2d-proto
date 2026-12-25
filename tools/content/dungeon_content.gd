@@ -7,6 +7,12 @@ extends RefCounted
 const DungeonGear = preload("res://tools/content/dungeon_gear.gd")
 const RangedContent = preload("res://tools/content/ranged_content.gd")
 
+## Gear tier -> the tables ordinary enemies drop from: potions, gear.
+const TIER_LOOT: Dictionary[int, Array] = {
+	1: ["potions", "gear_fine"],
+	2: ["potions_amber", "gear_amber"],
+}
+
 var _builder: Object
 ## Enemy and boss id -> level.
 var _levels: Dictionary[StringName, int]
@@ -57,15 +63,16 @@ func _enemy(id: StringName, label: String, xp: int, loot: LootTable) -> EnemyDat
 	return data
 
 
-## An enemy of the Amberlands' dungeons from a row like those of amber_content.gd:
+## An enemy from a row like those of amber_content.gd, whose loot fits gear `tier`:
 ## [name, XP, stats, {field: value}, [least gold, most gold, chance],
 ## [weight of nothing, {item: weight}]]. Its HP comes from EnemyRoles.TOUGHNESS.
-func _amber_enemy(id: StringName, def: Array) -> void:
+func _enemy_row(id: StringName, def: Array, tier: int = 2) -> void:
+	var finds: Array = TIER_LOOT[tier]
 	var loot: LootTable = LootTable.new()
 	loot.nothing_weight = def[5][0]
 	loot.entries = [
-		_builder.call(&"_sub", load("res://data/loot_tables/potions_amber.tres"), 3),
-		_builder.call(&"_sub", load("res://data/loot_tables/gear_amber.tres"), 3),
+		_builder.call(&"_sub", load("res://data/loot_tables/%s.tres" % finds[0]), 3),
+		_builder.call(&"_sub", load("res://data/loot_tables/%s.tres" % finds[1]), 3),
 	]
 	for item: StringName in def[5][1]:
 		loot.entries.append(_builder.call(&"_entry", item, def[5][1][item], 1, 2))
@@ -82,8 +89,8 @@ func _amber_enemy(id: StringName, def: Array) -> void:
 	_store(data)
 
 
-## A boss of the Amberlands: it hits as hard as its land does.
-func _amber_boss(id: StringName, title: String, hp: int, defense: int, speed: float) -> BossData:
+## A boss of tier 2: it hits as hard as the enemies of its level do.
+func _tier_2_boss(id: StringName, title: String, hp: int, defense: int, speed: float) -> BossData:
 	var boss: BossData = _boss(id, title, hp, defense, speed)
 	boss.stats.attack = 6
 	boss.xp = 420 + 70 * (boss.level - 11)
@@ -92,8 +99,8 @@ func _amber_boss(id: StringName, title: String, hp: int, defense: int, speed: fl
 	return boss
 
 
-## A quest that pays in this land's gear.
-func _amber_quest(id: StringName, def: Array) -> void:
+## A quest from a row, that pays in gear of `tier`.
+func _quest_row(id: StringName, def: Array, tier: int = 2) -> void:
 	var quest: QuestData = _quest(id, def[0])
 	quest.requires.assign(def[1])
 	for goal: Array in def[2]:
@@ -104,7 +111,7 @@ func _amber_quest(id: StringName, def: Array) -> void:
 	quest.reward_gold = def[6]
 	quest.reward_xp = def[7]
 	quest.reward_gear_rarity = def[8]
-	quest.reward_gear_tier = 2
+	quest.reward_gear_tier = tier
 	_save(quest, "res://data/quests/%s.tres" % id)
 
 

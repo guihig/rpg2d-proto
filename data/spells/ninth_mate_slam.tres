@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="SpellData" format=3]
+
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="1_lhhgh"]
+
+[resource]
+script = ExtResource("1_lhhgh")
+id = &"ninth_mate_slam"
+display_name = "Anchor Away"
+kind = 3
+cast_time = 0.75
+interruptible = false

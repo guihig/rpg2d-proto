@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_euua2"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_7617k"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="3_2uonq"]
+
+[sub_resource type="Resource" id="Resource_uvp0w"]
+script = ExtResource("1_euua2")
+target = &"old_hunger"
+label = "Old Hunger put to sleep"
+
+[resource]
+script = ExtResource("3_2uonq")
+id = &"gullet_3_hunger"
+title = "What the Lantern Is For"
+giver = "Bosun Harl"
+objectives = Array[ExtResource("1_euua2")]([SubResource("Resource_uvp0w")])
+requires = Array[StringName]([&"gullet_2_crew"])
+offer_lines = PackedStringArray("You\'ve seen the light, at the back? Every ship follows it. We did.", "It isn\'t a light. It\'s the end of its tongue.", "Go down the Narrowing and make it wish it had only eaten fish.")
+reminder_lines = PackedStringArray("Past the Narrowing, into the Stomach. Don\'t look at the lantern.")
+complete_lines = PackedStringArray("It coughed. The whole village moved four yards nearer the door!", "One more like that and we can smell the sea. Come back any time. Please do.")
+reward_gold = 280
+reward_xp = 1350
+reward_gear_rarity = 3
+reward_gear_tier = 2

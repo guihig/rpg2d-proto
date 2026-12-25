@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_csso5"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_6wc2d"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_hltss"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_twbj5"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d320h"]
+atlas = ExtResource("2_6wc2d")
+region = Rect2(16, 2672, 16, 16)
+
+[sub_resource type="Resource" id="Resource_2guoa"]
+script = ExtResource("3_hltss")
+stat = &"attack"
+flat = 5.0
+
+[sub_resource type="Resource" id="Resource_pximh"]
+script = ExtResource("3_hltss")
+stat = &"crit_chance"
+flat = 0.05
+
+[resource]
+script = ExtResource("4_twbj5")
+weapon_type = &"dagger"
+modifiers = Array[ExtResource("3_hltss")]([SubResource("Resource_2guoa"), SubResource("Resource_pximh")])
+affix_pool = ExtResource("1_csso5")
+dropped_by = "Old Clapperclaw"
+id = &"urchin_spike"
+display_name = "Urchin Spike"
+icon = SubResource("AtlasTexture_d320h")
+rarity = 2
+value = 60
+description = "Hold it by the end that isn't."

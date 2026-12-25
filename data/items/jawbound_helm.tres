@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_m47m1"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_tm0qt"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_ywbn3"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_hqjbi"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0sd2m"]
+atlas = ExtResource("2_tm0qt")
+region = Rect2(128, 2704, 16, 16)
+
+[sub_resource type="Resource" id="Resource_sjnd5"]
+script = ExtResource("3_ywbn3")
+stat = &"defense"
+flat = 8.0
+
+[sub_resource type="Resource" id="Resource_tnhcn"]
+script = ExtResource("3_ywbn3")
+stat = &"max_hp"
+flat = 9.0
+
+[resource]
+script = ExtResource("4_hqjbi")
+slot = 3
+modifiers = Array[ExtResource("3_ywbn3")]([SubResource("Resource_sjnd5"), SubResource("Resource_tnhcn")])
+affix_pool = ExtResource("1_m47m1")
+look = &"jawbound_helm"
+set_id = &"jawbound"
+tier = 2
+dropped_by = "Old Hunger"
+id = &"jawbound_helm"
+display_name = "Jawbound Helm"
+icon = SubResource("AtlasTexture_0sd2m")
+rarity = 3
+value = 300
+description = "You look out between the teeth. It is a strange comfort."

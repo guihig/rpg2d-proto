@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_c162b"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_b3e0c"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_o6ow2"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_y1sp8"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_e7rv8"]
+atlas = ExtResource("2_b3e0c")
+region = Rect2(80, 2704, 16, 16)
+
+[sub_resource type="Resource" id="Resource_ql7j7"]
+script = ExtResource("3_o6ow2")
+stat = &"magic"
+flat = 2.0
+
+[sub_resource type="Resource" id="Resource_tuody"]
+script = ExtResource("3_o6ow2")
+stat = &"max_hp"
+flat = 3.0
+
+[resource]
+script = ExtResource("4_y1sp8")
+slot = 4
+modifiers = Array[ExtResource("3_o6ow2")]([SubResource("Resource_ql7j7"), SubResource("Resource_tuody")])
+affix_pool = ExtResource("1_c162b")
+look = &"evensong_mantle"
+set_id = &"evensong"
+dropped_by = "Old Clapperclaw"
+id = &"evensong_mantle"
+display_name = "Evensong Mantle"
+icon = SubResource("AtlasTexture_e7rv8")
+rarity = 2
+value = 60
+description = "It moves a little when somebody sings."

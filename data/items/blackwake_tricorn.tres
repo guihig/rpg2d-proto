@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_ab71i"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_7nhnk"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_2s8t4"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_skdtr"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3smlc"]
+atlas = ExtResource("2_7nhnk")
+region = Rect2(192, 2704, 16, 16)
+
+[sub_resource type="Resource" id="Resource_qn7cx"]
+script = ExtResource("3_2s8t4")
+stat = &"defense"
+flat = 3.0
+
+[sub_resource type="Resource" id="Resource_xiw7e"]
+script = ExtResource("3_2s8t4")
+stat = &"crit_chance"
+flat = 0.04
+
+[resource]
+script = ExtResource("4_skdtr")
+slot = 3
+modifiers = Array[ExtResource("3_2s8t4")]([SubResource("Resource_qn7cx"), SubResource("Resource_xiw7e")])
+affix_pool = ExtResource("1_ab71i")
+look = &"blackwake_tricorn"
+set_id = &"blackwake"
+tier = 2
+dropped_by = "the Ninth Mate"
+id = &"blackwake_tricorn"
+display_name = "Blackwake Tricorn"
+icon = SubResource("AtlasTexture_3smlc")
+rarity = 2
+value = 120
+description = "Every hole in it has a story and a debt."

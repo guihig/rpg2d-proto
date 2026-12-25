@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="SpellData" format=3]
+
+[ext_resource type="Resource" path="res://data/patterns/witch_ring.tres" id="1_0e3ms"]
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="2_ohrx8"]
+
+[resource]
+script = ExtResource("2_ohrx8")
+id = &"salt_ring"
+display_name = "Salt Ring"
+cast_time = 1.6
+cooldown = 6.0
+pattern = ExtResource("1_0e3ms")
+power = 2.2
+density = 1.35

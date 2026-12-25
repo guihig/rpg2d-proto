@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_v3m3w"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_xyifp"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_dnn62"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_5ha3x"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_habuu"]
+atlas = ExtResource("2_xyifp")
+region = Rect2(208, 2688, 16, 16)
+
+[sub_resource type="Resource" id="Resource_4hacb"]
+script = ExtResource("3_dnn62")
+stat = &"max_mp"
+flat = 12.0
+
+[resource]
+script = ExtResource("4_5ha3x")
+slot = 9
+weapon_type = &"wand"
+modifiers = Array[ExtResource("3_dnn62")]([SubResource("Resource_4hacb")])
+shot_damage = 7
+shot_look = &"venom"
+affix_pool = ExtResource("1_v3m3w")
+tier = 2
+dropped_by = "Old Hunger"
+id = &"glowgut_wand"
+display_name = "Glowgut Wand"
+icon = SubResource("AtlasTexture_habuu")
+rarity = 3
+value = 300
+description = "The light it used to show you the way down."

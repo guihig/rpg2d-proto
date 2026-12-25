@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="SpellData" format=3]
+
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="1_umasd"]
+
+[resource]
+script = ExtResource("1_umasd")
+id = &"maiden_prow_hazard"
+display_name = "Come Closer"
+kind = 3
+power = 1.8
+density = 1.35
+extra = 1

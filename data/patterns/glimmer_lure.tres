@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="BulletPattern" format=3]
+
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="1_17c6w"]
+
+[resource]
+script = ExtResource("1_17c6w")
+count = 5
+spread_degrees = 360.0
+speed = 62.0
+damage = 4
+waves = 4
+rotation_per_wave_degrees = 18.0
+look = &"star"
+windup = 0.45

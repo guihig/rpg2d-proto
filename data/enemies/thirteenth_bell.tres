@@ -1,0 +1,60 @@
+[gd_resource type="Resource" script_class="BossData" format=3]
+
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="1_ktwiw"]
+[ext_resource type="Resource" path="res://data/spells/thirteenth_bell_ring.tres" id="2_gqhhv"]
+[ext_resource type="Resource" path="res://data/patterns/bell_shards.tres" id="2_h0ypx"]
+[ext_resource type="Resource" path="res://data/spells/thirteenth_bell_hazard.tres" id="3_gyitd"]
+[ext_resource type="Resource" path="res://data/loot_tables/thirteenth_bell.tres" id="3_nnei3"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="4_gqhhv"]
+[ext_resource type="Resource" path="res://data/spells/thirteenth_bell_slam.tres" id="4_qyh3w"]
+[ext_resource type="Resource" path="res://data/patterns/bell_toll.tres" id="5_gyitd"]
+[ext_resource type="Script" path="res://src/entities/enemies/boss/boss_data.gd" id="6_qyh3w"]
+[ext_resource type="Resource" path="res://data/patterns/bell_changes.tres" id="7_sragk"]
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="8_i1olb"]
+
+[sub_resource type="Resource" id="Resource_eg4dc"]
+script = ExtResource("8_i1olb")
+max_hp = 9500
+attack = 4
+defense = 6
+move_speed = 32.0
+crit_chance = 0.0
+
+[resource]
+script = ExtResource("6_qyh3w")
+title = "The Thirteenth Bell"
+phase_thresholds = PackedFloat32Array(0.66, 0.33)
+phase_attacks = Array[PackedStringArray]([PackedStringArray("fan", "slam", "hazard", "ring"), PackedStringArray("hazard", "slam", "spiral", "fan", "slam", "ring"), PackedStringArray("hazard", "ring", "slam", "spiral", "hazard", "slam", "fan")])
+phase_cooldowns = PackedFloat32Array(1.35, 1.1, 0.9)
+phase_speed_bonus = PackedFloat32Array(0, 0.15, 0.4)
+casts = Dictionary[StringName, ExtResource("1_ktwiw")]({
+&"hazard": ExtResource("3_gyitd"),
+&"ring": ExtResource("2_gqhhv"),
+&"slam": ExtResource("4_qyh3w")
+})
+fan_pattern = ExtResource("2_h0ypx")
+ring_pattern = ExtResource("5_gyitd")
+spiral_pattern = ExtResource("7_sragk")
+slam_radius = 50.0
+slam_damage = 11
+slam_windup = 0.85
+hazard_count = 5
+hazard_radius = 20.0
+hazard_lasts = 0.8
+hazard_damage = 7
+hazard_spread = 72.0
+hazard_tint = Color(1, 0.78, 0.4, 1)
+hazard_region = Rect2(224, 2624, 32, 32)
+id = &"thirteenth_bell"
+display_name = "The Thirteenth Bell"
+roles = 5
+voice = &"stone"
+stats = SubResource("Resource_eg4dc")
+xp = 420
+skill_xp_scale = 0.25
+level = 9
+loot_table = ExtResource("3_nnei3")
+gold_min = 70
+gold_max = 120
+aggro_range = 400.0
+leash_range = 9999.0

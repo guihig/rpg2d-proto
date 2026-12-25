@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_ve6es"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_k3ds6"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_3i0oa"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_m5ehq"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1c3p4"]
+atlas = ExtResource("2_k3ds6")
+region = Rect2(144, 2688, 16, 16)
+
+[sub_resource type="Resource" id="Resource_vq6fj"]
+script = ExtResource("3_3i0oa")
+stat = &"attack"
+flat = 10.0
+
+[sub_resource type="Resource" id="Resource_dafly"]
+script = ExtResource("3_3i0oa")
+stat = &"crit_chance"
+flat = 0.07
+
+[resource]
+script = ExtResource("4_m5ehq")
+weapon_type = &"dagger"
+modifiers = Array[ExtResource("3_3i0oa")]([SubResource("Resource_vq6fj"), SubResource("Resource_dafly")])
+affix_pool = ExtResource("1_ve6es")
+tier = 2
+dropped_by = "Old Hunger"
+id = &"aftertaste"
+display_name = "Aftertaste"
+icon = SubResource("AtlasTexture_1c3p4")
+rarity = 3
+value = 300
+description = "Lingers."

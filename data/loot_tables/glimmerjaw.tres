@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="LootTable" format=3]
+
+[ext_resource type="Script" path="res://src/items/loot_entry.gd" id="1_ptcos"]
+[ext_resource type="Resource" path="res://data/loot_tables/potions.tres" id="2_qy8jt"]
+[ext_resource type="Resource" path="res://data/loot_tables/gear_fine.tres" id="3_xoaoc"]
+[ext_resource type="Resource" path="res://data/items/shade_essence.tres" id="4_8ofda"]
+[ext_resource type="Script" path="res://src/items/loot_table.gd" id="5_8iu5p"]
+
+[sub_resource type="Resource" id="Resource_gnqmr"]
+script = ExtResource("1_ptcos")
+sub_table = ExtResource("2_qy8jt")
+weight = 3
+
+[sub_resource type="Resource" id="Resource_v46lg"]
+script = ExtResource("1_ptcos")
+sub_table = ExtResource("3_xoaoc")
+weight = 3
+
+[sub_resource type="Resource" id="Resource_42vim"]
+script = ExtResource("1_ptcos")
+item = ExtResource("4_8ofda")
+weight = 2
+max_count = 2
+
+[resource]
+script = ExtResource("5_8iu5p")
+nothing_weight = 13
+entries = Array[ExtResource("1_ptcos")]([SubResource("Resource_gnqmr"), SubResource("Resource_v46lg"), SubResource("Resource_42vim")])

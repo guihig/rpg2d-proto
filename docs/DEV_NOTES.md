@@ -401,7 +401,6 @@ weak spots, and ideas not yet done. Update it when you finish a feature (alongsi
     - `land_content.gd` holds the helpers every later land's content needs. `MORE_COASTS` in a layout
       makes more islands; an island cut by region hearts needs extra hearts at its far corners, or
       patches of a neighbor's ground show up.
-    - The Drowned Belfry and the Gullet are landmarks until their dungeons are built.
 48. **Fishing** (2026-12-24), user: "yes, merge it and continue with the work". Third of the five
     planned updates.
     - E at a ripple casts, E when the float dips hooks. A big one fights: hold E to pull, let go when
@@ -419,6 +418,18 @@ weak spots, and ideas not yet done. Update it when you finish a feature (alongsi
       trader, and a trader's talk opens the shop, so he can't hand out quests.
     - Dish bonuses were shares at first; +5% of a new hero's 4 attack is nothing, so they are flat now.
     - The pot stands right of the fire at every `RestSpot`, so camps will get it for free.
+50. **The Drowned Belfry and the Gullet** (2026-12-25), user: "yes, merge it and continue with the
+    work". The Skerrows' two dungeons, levels 8–9 (tier 1) and 11–12 (tier 2).
+    - The Belfry is a bell tower that slid into the sea, so you go down through it: Old Clapperclaw and
+      the Drowned Organist, then the Thirteenth Bell. The Gullet is the sea cave that eats ships, from
+      the inside: the Long Moray, the Maiden Prow and the Ninth Mate, two of them for Old Hunger.
+    - Each boss asks one thing of you: bait the crab into a wall, stop the organist's casts, watch for
+      falling bells; the eel comes again from where it stopped, the maiden's song slows, the mate
+      brings hands and powder, and Old Hunger does all of it with bile on the floor.
+    - The Belfry overlaps the raid's levels on purpose: a Skerrows hero needs epic tier 1 gear without
+      crossing to the Hearthlands. Its bosses pay a bit less and there is no daily lockout.
+    - A dungeon can have a liquid of its own (`LIQUID`: water, lava, bile); the ones in `POOL_LIGHTS`
+      glow. `dungeon_content.gd` rows take a gear tier now, so a dungeon of any land can use them.
 
 ## Design decisions and why
 - **Crafting** (`tools/content/craft_content.gd`):
@@ -632,6 +643,12 @@ numbers): lieutenants (7000–9600 HP) fall in 14–50 s, the Cupbearer (12500) 
 summoner; ranger 1–2 in the Cistern and 1–5 in the Tombs; mage 0–15 and 5–10. Like the older dungeons,
 the mage's result depends mostly on luck.
 
+**Belfry and Gullet** (2026-12-25, levels 9 and 12, full rare armor of their tier; one clear per class):
+every class cleared both. Belfry: lieutenants (7000 HP) fall in 15–45 s, the Thirteenth Bell (9500) in
+22–35 s, a clear takes 130–220 s; one death (mage). Gullet: lieutenants (7200–7600) in 12–33 s, Old Hunger
+(12500) in 24–35 s, a clear takes 165–240 s; two deaths (ranger). Next to them the same day: raid bosses
+19–55 s, Cistern 16–38 s, and the ranger got stuck dying to the Cupbearer.
+
 **Amberlands** (2026-12-24, 200 s hunts at each region's level, tier 2 gear). Baseline: Ashen
 Ridge, 300 s: warrior 71 hits taken / 1 death / 342 XP per minute, ranger 26 / 1 / 496, mage
 47 / 4 / 456.
@@ -671,8 +688,10 @@ on is what the bots' heroes hit for in tier 2 gear.
 | Stormshoal, 10 | rogue 519, warrior 342 | coast (9) 508, 377 |
 
 ## Known issues / weak spots
-- The Skerrows: no dungeons yet, so from level 4 on the other lands give better loot; Driftholm and its
+- The Skerrows: no dungeon before level 8, so from level 4 to 8 the other lands give better loot; Driftholm and its
   town share a tune, and so do Kelpmoor and Stormshoal. Not heard by ear or played by a person.
+- The Belfry and the Gullet: bots fight at full gear, so the bosses are shorter than the minute they were
+  meant to take, like in the older dungeons. Their two pieces of music were not heard by ear.
 - The bite window, the fight, the fish prices and the size of the dishes' bonuses are guesses no person has
   tried; the fishing and cooking sounds were not heard by ear.
 - The bag's Skills list has twelve lines now and is full: a thirteenth skill needs a second column.

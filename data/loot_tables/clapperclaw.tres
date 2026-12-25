@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="LootTable" format=3]
+
+[ext_resource type="Script" path="res://src/items/loot_entry.gd" id="1_estpf"]
+[ext_resource type="Resource" path="res://data/items/deepdiver_boots.tres" id="2_o38y7"]
+[ext_resource type="Resource" path="res://data/items/evensong_mantle.tres" id="3_i4h5n"]
+[ext_resource type="Resource" path="res://data/items/clapper_maul.tres" id="4_omv2m"]
+[ext_resource type="Resource" path="res://data/items/urchin_spike.tres" id="5_ldq5o"]
+[ext_resource type="Resource" path="res://data/items/bellhook_pike.tres" id="6_anktj"]
+[ext_resource type="Resource" path="res://data/items/ropewalk_bow.tres" id="7_4tsqc"]
+[ext_resource type="Script" path="res://src/items/loot_table.gd" id="8_31k4r"]
+
+[sub_resource type="Resource" id="Resource_kyfpv"]
+script = ExtResource("1_estpf")
+item = ExtResource("2_o38y7")
+
+[sub_resource type="Resource" id="Resource_lo03j"]
+script = ExtResource("1_estpf")
+item = ExtResource("3_i4h5n")
+
+[sub_resource type="Resource" id="Resource_w0svk"]
+script = ExtResource("1_estpf")
+item = ExtResource("4_omv2m")
+
+[sub_resource type="Resource" id="Resource_okpro"]
+script = ExtResource("1_estpf")
+item = ExtResource("5_ldq5o")
+
+[sub_resource type="Resource" id="Resource_1v2oi"]
+script = ExtResource("1_estpf")
+item = ExtResource("6_anktj")
+
+[sub_resource type="Resource" id="Resource_yscjt"]
+script = ExtResource("1_estpf")
+item = ExtResource("7_4tsqc")
+
+[resource]
+script = ExtResource("8_31k4r")
+personal = true
+entries = Array[ExtResource("1_estpf")]([SubResource("Resource_kyfpv"), SubResource("Resource_lo03j"), SubResource("Resource_w0svk"), SubResource("Resource_okpro"), SubResource("Resource_1v2oi"), SubResource("Resource_yscjt")])

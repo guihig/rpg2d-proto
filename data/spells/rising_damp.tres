@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="SpellData" format=3]
+
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="1_sr0nr"]
+
+[resource]
+script = ExtResource("1_sr0nr")
+id = &"rising_damp"
+display_name = "Rising Damp"
+kind = 1
+cast_time = 1.5
+cooldown = 8.0
+power = 2.2
+density = 1.35
+count = 4
+lasts = 3.0
+slow = 0.35
+damage = 6
+tint = Color(0.4, 0.8, 0.95, 1)

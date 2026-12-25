@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_frrkr"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_u4p08"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_2laqp"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_gnpch"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bpplm"]
+atlas = ExtResource("2_u4p08")
+region = Rect2(96, 2672, 16, 16)
+
+[sub_resource type="Resource" id="Resource_5pden"]
+script = ExtResource("3_2laqp")
+stat = &"attack"
+flat = 8.0
+
+[sub_resource type="Resource" id="Resource_qbl0c"]
+script = ExtResource("3_2laqp")
+stat = &"crit_chance"
+flat = 0.03
+
+[sub_resource type="Resource" id="Resource_7yjlf"]
+script = ExtResource("3_2laqp")
+stat = &"max_hp"
+flat = 6.0
+
+[resource]
+script = ExtResource("4_gnpch")
+weapon_type = &"sword"
+modifiers = Array[ExtResource("3_2laqp")]([SubResource("Resource_5pden"), SubResource("Resource_qbl0c"), SubResource("Resource_7yjlf")])
+affix_pool = ExtResource("1_frrkr")
+dropped_by = "the Thirteenth Bell"
+id = &"last_peal"
+display_name = "Last Peal"
+icon = SubResource("AtlasTexture_bpplm")
+rarity = 3
+value = 150
+description = "Cast from the piece that never came down."

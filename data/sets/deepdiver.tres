@@ -1,0 +1,40 @@
+[gd_resource type="Resource" script_class="GearSetData" format=3]
+
+[ext_resource type="Script" path="res://src/items/equipment/set_bonus.gd" id="1_743sw"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="2_qe6y1"]
+[ext_resource type="Script" path="res://src/items/equipment/gear_set_data.gd" id="3_drec4"]
+
+[sub_resource type="Resource" id="Resource_eqat7"]
+script = ExtResource("2_qe6y1")
+stat = &"max_hp"
+flat = 10.0
+
+[sub_resource type="Resource" id="Resource_ruj63"]
+script = ExtResource("2_qe6y1")
+stat = &"defense"
+flat = 2.0
+
+[sub_resource type="Resource" id="Resource_6mq1l"]
+script = ExtResource("1_743sw")
+modifiers = Array[ExtResource("2_qe6y1")]([SubResource("Resource_eqat7"), SubResource("Resource_ruj63")])
+
+[sub_resource type="Resource" id="Resource_2v3hw"]
+script = ExtResource("2_qe6y1")
+stat = &"attack"
+percent = 0.05
+
+[sub_resource type="Resource" id="Resource_wgab8"]
+script = ExtResource("1_743sw")
+pieces = 3
+modifiers = Array[ExtResource("2_qe6y1")]([SubResource("Resource_2v3hw")])
+specials = Dictionary[StringName, float]({
+&"damage_taken": -0.08
+})
+text = "You take 8% less damage."
+
+[resource]
+script = ExtResource("3_drec4")
+id = &"deepdiver"
+display_name = "Deepdiver"
+pieces = Array[StringName]([&"deepdiver_helm", &"deepdiver_pauldrons", &"deepdiver_suit", &"deepdiver_boots"])
+bonuses = Array[ExtResource("1_743sw")]([SubResource("Resource_6mq1l"), SubResource("Resource_wgab8")])

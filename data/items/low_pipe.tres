@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_e6khg"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_hq7u3"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_ud76u"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_cts36"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pi4vn"]
+atlas = ExtResource("2_hq7u3")
+region = Rect2(64, 2672, 16, 16)
+
+[sub_resource type="Resource" id="Resource_oabqx"]
+script = ExtResource("3_ud76u")
+stat = &"magic"
+flat = 5.0
+
+[sub_resource type="Resource" id="Resource_rmmff"]
+script = ExtResource("3_ud76u")
+stat = &"max_hp"
+flat = 7.0
+
+[resource]
+script = ExtResource("4_cts36")
+weapon_type = &"totem"
+modifiers = Array[ExtResource("3_ud76u")]([SubResource("Resource_oabqx"), SubResource("Resource_rmmff")])
+affix_pool = ExtResource("1_e6khg")
+dropped_by = "the Drowned Organist"
+id = &"low_pipe"
+display_name = "The Low Pipe"
+icon = SubResource("AtlasTexture_pi4vn")
+rarity = 2
+value = 60
+description = "You don't hear it. Your teeth do."

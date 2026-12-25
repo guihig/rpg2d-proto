@@ -377,8 +377,8 @@ const HOUSES: Array[Array] = [
 	[Vector2i(174, -84), &"bell_frame"],
 	[Vector2i(178, -74), &"house_turf"],
 	# The Drowned Belfry.
-	[Vector2i(208, -95), &"bell_frame"],
-	[Vector2i(217, -95), &"bell_frame"],
+	[Vector2i(204, -93), &"bell_frame"],
+	[Vector2i(221, -92), &"bell_frame"],
 	# Lastlight.
 	[Vector2i(84, -98), &"beacon"],
 	[Vector2i(91, -98), &"house_boat"],
@@ -419,7 +419,26 @@ const OUTCROPS: Array[Array] = [
 const SIGNS: Array[Vector2i] = [
 	Vector2i(37, 7), Vector2i(19, -4), Vector2i(19, 25), Vector2i(109, 10), Vector2i(163, -54)
 ]
-const ENTRANCES: Array[Dictionary] = []
+const ENTRANCES: Array[Dictionary] = [
+	{
+		"name": "BelfryEntrance",
+		"cell": Vector2i(212, -94),
+		"scene": "res://src/world/dungeons/belfry.tscn",
+		"spawn": "FromHub",
+		"outside": "FromBelfry",
+		"title": "The Drowned Belfry",
+		"cave": &"cave_belfry",
+	},
+	{
+		"name": "GulletEntrance",
+		"cell": Vector2i(8, -94),
+		"scene": "res://src/world/dungeons/gullet.tscn",
+		"spawn": "FromHub",
+		"outside": "FromGullet",
+		"title": "The Gullet",
+		"cave": &"cave_gullet",
+	},
+]
 
 const WAYSTONES: Array[Dictionary] = [
 	{"id": &"driftholm", "cell": Vector2i(19, 13), "title": "Driftholm Waystone", "known": true},
@@ -476,16 +495,16 @@ const PROPS: Array[Array] = [
 	[Vector2i(164, -75), CAMPFIRE],
 	[Vector2i(162, -75), LOG],
 	# The Drowned Belfry.
-	[Vector2i(204, -95), MENHIR],
-	[Vector2i(221, -94), MENHIR],
+	[Vector2i(199, -94), MENHIR],
+	[Vector2i(224, -90), MENHIR],
 	[Vector2i(217, -88), MENHIR],
 	# Lastlight.
 	[Vector2i(80, -91), CAMPFIRE],
 	[Vector2i(78, -91), LOG],
 	[Vector2i(94, -95), LOBSTER_POT],
 	# The Gullet: ribs around a hole in the shore.
-	[Vector2i(4, -96), WHALEBONE],
-	[Vector2i(9, -97), WHALEBONE],
+	[Vector2i(1, -93), WHALEBONE],
+	[Vector2i(15, -93), WHALEBONE],
 	[Vector2i(17, -91), WHALEBONE],
 	[Vector2i(3, -88), WHALEBONE],
 ]
@@ -504,10 +523,10 @@ const LIGHTS: Array[Array] = [
 	[Vector2i(46, -33), 110, FIRE],
 	[Vector2i(147, 28), 80, FIRE],
 	[Vector2i(164, -75), 80, FIRE],
-	[Vector2i(212, -94), 80, Color(0.55, 0.85, 1.0)],
+	[Vector2i(209, -92), 64, Color(0.55, 0.85, 1.0)],
 	[Vector2i(80, -91), 80, FIRE],
 	[Vector2i(84, -101), 120, FIRE],
-	[Vector2i(9, -94), 80, Color(0.45, 0.95, 0.8)],
+	[Vector2i(5, -92), 64, Color(0.45, 0.95, 0.8)],
 ]
 const RESTS: Array[Vector2i] = [
 	Vector2i(13, 13), Vector2i(66, 4), Vector2i(147, 28), Vector2i(164, -75), Vector2i(80, -91)
@@ -703,6 +722,8 @@ const SPAWNS: Dictionary[String, Vector2] = {
 	"Default": Vector2(16, 11),
 	"Revive": Vector2(19, 14),
 	"Harbor": Vector2(-13, 10),
+	"FromBelfry": Vector2(212, -92),
+	"FromGullet": Vector2(8, -92),
 }
 const PLAYER_START: Vector2 = Vector2(264, 184)
 const NPCS: Array[Dictionary] = [

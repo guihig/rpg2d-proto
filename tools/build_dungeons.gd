@@ -1,6 +1,6 @@
 extends SceneTree
 ## Builds the open dungeons from their layouts (tools/content/burrows_layout.gd,
-## hollow_layout.gd, heart_layout.gd, cistern_layout.gd, tombs_layout.gd) with
+## and the other <id>_layout.gd files in LAYOUTS) with
 ## open_dungeon_builder.gd: for each one a tile map scene (<id>_map.tscn), the
 ## playable scene (<id>.tscn) and its map picture (assets/sprites/<id>_map.png).
 ##   godot --headless -s tools/build_dungeons.gd [-- <id> ...]
@@ -13,6 +13,8 @@ const LAYOUTS: Array[GDScript] = [
 	preload("res://tools/content/heart_layout.gd"),
 	preload("res://tools/content/cistern_layout.gd"),
 	preload("res://tools/content/tombs_layout.gd"),
+	preload("res://tools/content/belfry_layout.gd"),
+	preload("res://tools/content/gullet_layout.gd"),
 ]
 
 

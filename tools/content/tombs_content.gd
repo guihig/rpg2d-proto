@@ -183,7 +183,7 @@ func build_enemies() -> void:
 		"priest_minutes", {"count": 1, "waves": 6, "wave_delay": 0.13, "speed": 128.0, "damage": 8}
 	)
 	for id: StringName in ENEMIES:
-		_amber_enemy(id, ENEMIES[id])
+		_enemy_row(id, ENEMIES[id])
 
 
 func build_bosses() -> void:
@@ -195,7 +195,7 @@ func build_bosses() -> void:
 
 ## Lowers its horn and comes; what it can't reach, the little sun burns.
 func _beetle() -> void:
-	var boss: BossData = _amber_boss(&"sunroller", "The Sunroller", 9400, 13, 46.0)
+	var boss: BossData = _tier_2_boss(&"sunroller", "The Sunroller", 9400, 13, 46.0)
 	boss.phase_thresholds = [0.6, 0.3]
 	boss.phase_attacks = [
 		PackedStringArray(["charge", "fan", "slam", "charge"]),
@@ -235,7 +235,7 @@ func _beetle() -> void:
 
 ## Never where you aimed: throws shards, melts the floor and steps through the air.
 func _glass() -> void:
-	var boss: BossData = _amber_boss(&"glasswright", "The Glasswright", 9600, 7, 30.0)
+	var boss: BossData = _tier_2_boss(&"glasswright", "The Glasswright", 9600, 7, 30.0)
 	boss.phase_thresholds = [0.66, 0.33]
 	boss.phase_attacks = [
 		PackedStringArray(["fan", "ring", "blink", "fan"]),
@@ -291,7 +291,7 @@ func _glass() -> void:
 
 ## A swordsman: every blow is announced, and the linen gets there first.
 func _captain() -> void:
-	var boss: BossData = _amber_boss(&"wrapped_captain", "The Wrapped Captain", 9400, 11, 56.0)
+	var boss: BossData = _tier_2_boss(&"wrapped_captain", "The Wrapped Captain", 9400, 11, 56.0)
 	boss.phase_thresholds = [0.6, 0.3]
 	boss.phase_attacks = [
 		PackedStringArray(["slam", "charge", "fan", "slam"]),
@@ -331,7 +331,7 @@ func _captain() -> void:
 
 ## Twelve rays, a floor that runs like sand, and no hurry at all until the end.
 func _king() -> void:
-	var boss: BossData = _amber_boss(&"king_of_hours", "The King of Hours", 15000, 7, 32.0)
+	var boss: BossData = _tier_2_boss(&"king_of_hours", "The King of Hours", 15000, 7, 32.0)
 	boss.xp = 1050
 	boss.gold_min = 180
 	boss.gold_max = 300
@@ -413,4 +413,4 @@ func build_shop(items: Dictionary[StringName, ItemData]) -> void:
 
 func build_quests() -> void:
 	for id: StringName in QUESTS:
-		_amber_quest(id, QUESTS[id])
+		_quest_row(id, QUESTS[id])

@@ -21,6 +21,8 @@ const HollowContent = preload("res://tools/content/hollow_content.gd")
 const HeartContent = preload("res://tools/content/heart_content.gd")
 const CisternContent = preload("res://tools/content/cistern_content.gd")
 const TombsContent = preload("res://tools/content/tombs_content.gd")
+const BelfryContent = preload("res://tools/content/belfry_content.gd")
+const GulletContent = preload("res://tools/content/gullet_content.gd")
 const AmberItems = preload("res://tools/content/amber_items.gd")
 const SkerryItems = preload("res://tools/content/skerry_items.gd")
 const SkerryContent = preload("res://tools/content/skerry_content.gd")
@@ -99,6 +101,8 @@ func _init() -> void:
 		HeartContent.new(self),
 		CisternContent.new(self),
 		TombsContent.new(self),
+		BelfryContent.new(self),
+		GulletContent.new(self),
 	]
 	_build_shops()
 	amber.build_shop(_items)
