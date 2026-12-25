@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Resource" path="res://data/loot_tables/rosemantis.tres" id="1_8nx18"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_lpdv5"]
+[ext_resource type="Script" path="res://src/entities/enemies/enemy_data.gd" id="3_kdtuy"]
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="4_0n4us"]
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="5_aesua"]
+
+[sub_resource type="Resource" id="Resource_nevyh"]
+script = ExtResource("5_aesua")
+max_hp = 229
+attack = 5
+defense = 3
+move_speed = 66.0
+crit_chance = 0.0
+
+[resource]
+script = ExtResource("3_kdtuy")
+id = &"rosemantis"
+display_name = "Rosemantis"
+voice = &"critter"
+stats = SubResource("Resource_nevyh")
+xp = 29
+skill_xp_scale = 0.17
+level = 9
+loot_table = ExtResource("1_8nx18")
+gold_min = 5
+gold_max = 11
+gold_chance = 0.45
+aggro_range = 95.0
+leash_range = 250.0
+attack_range = 72.0
+steady = true

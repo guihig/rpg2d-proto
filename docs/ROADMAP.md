@@ -177,7 +177,9 @@ Plan: "Lands" in `docs/OPEN_WORLD.md`.
   four herbs, two potions, 46 pieces of gear, music, and the choice of a home
 - [x] The Skerrows' dungeons: the Drowned Belfry (8–9) and the Gullet (11–12): two villages, seven
   bosses, eight enemies, six quests, 46 pieces of gear, five sets
-- [ ] The Greenmaw (4–16)
+- [x] The Greenmaw (4–16), a jungle over ruins: Vinewharf, four regions, twelve enemies, 17 quests,
+  four herbs, four fish, five dishes, 46 pieces of gear, music
+- [ ] The Greenmaw's dungeons: the Honeyed Door (9–10) and the Rootvault (15–16)
 - [ ] The Russet Marches and the Rimelands (to 25)
 - [ ] The Undertide and the Duskmere (to 33)
 - [ ] The Brass Reach and Giantsfall (to 40)
@@ -198,7 +200,7 @@ Plan: https://claude.ai/artifact/9ix7coUXuYZKDUQtVZ4WjW (in the user's Claude Do
 - [x] Camps: a campfire, a tent or a full camp almost anywhere outdoors, one at a time, on the map until you
   pack it up; well rested (+10% XP), waking there after dying, a drying rack and a chest; firewood from
   fallen branches; six hours awake between rests at every fire; three quests
-- [x] House plots: land for sale in all four lands, one house that can move between them, five rooms (cabin,
+- [x] House plots: land for sale in all five lands, one house that can move between them, five rooms (cabin,
   kitchen, storeroom, workshop, trophy hall), twelve pieces of furniture you place yourself, timber from
   fallen trees and stone from veins, three quests
 - [ ] Farming spots: garden beds on the plot (the space right of the house is kept for them)

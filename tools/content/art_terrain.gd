@@ -19,6 +19,8 @@ extends RefCounted
 ##           grass, rows 89 and 90: sandy and red plateaus
 ##   rows 132 / 137: turf (the Skerrows' ground), rows 133 and 134: heath and shingle,
 ##           rows 135 and 136: their plateaus
+##   rows 200 / 205: jungle (the Greenmaw's ground), rows 201-203: bloom moss, leaf mould
+##           and thunder moss, rows 204 and 206-208: their plateaus
 ##   rows 100-101 / 105-106: rock and cobbles of the Sunken Cistern, 102-103 /
 ##           107-108: of the Hourglass Tombs, row 104: their plain tiles (THEMES);
 ##   rows 152-153 / 157-158: of the Drowned Belfry, 154-155 / 159-160: of the
@@ -56,6 +58,18 @@ const SHINGLE_PLATEAU_ROW: int = 136
 const TURF: Array[String] = ["turf0", "turf1", "turf2", "turf3", "turf4"]
 const HEATH: Array[String] = ["heath0", "heath1", "heath2", "heath3", "heath4"]
 const SHINGLE: Array[String] = ["shingle0", "shingle1", "shingle2", "shingle3", "shingle4"]
+const JUNGLE_ROW: int = 200
+const BLOOM_ROW: int = 201
+const MOULD_ROW: int = 202
+const THUNDER_ROW: int = 203
+const JUNGLE_PLATEAU_ROW: int = 204
+const THUNDER_PLATEAU_ROW: int = 206
+const BLOOM_PLATEAU_ROW: int = 207
+const MOULD_PLATEAU_ROW: int = 208
+const JUNGLE: Array[String] = ["jungle0", "jungle1", "jungle2", "jungle3", "jungle4"]
+const BLOOM: Array[String] = ["bloom0", "bloom1", "bloom2", "bloom3", "bloom4"]
+const MOULD: Array[String] = ["mould0", "mould1", "mould2", "mould3", "mould4"]
+const THUNDER: Array[String] = ["thunder0", "thunder1", "thunder2", "thunder3", "thunder4"]
 const RED: Array[String] = ["redearth0", "redearth1", "redearth2", "redearth3", "redearth4"]
 const OASIS: Array[String] = ["oasis0", "oasis1", "oasis2", "oasis3", "oasis4"]
 ## Grounds without blades: the wind draws ripples in them.
@@ -94,6 +108,7 @@ func paint() -> void:
 			_grass(mask, GRASS_ROW + shift, GRASS)
 			_grass(mask, SAND_ROW + shift, SAND)
 			_grass(mask, TURF_ROW + shift, TURF)
+			_grass(mask, JUNGLE_ROW + shift, JUNGLE)
 	_salt = 0
 	for mask: int in 16:
 		_plateau(Vector2i(mask, PLATEAU_ROW), mask, GRASS)
@@ -108,6 +123,13 @@ func paint() -> void:
 		_grass(mask, SHINGLE_ROW, SHINGLE)
 		_plateau(Vector2i(mask, TURF_PLATEAU_ROW), mask, TURF)
 		_plateau(Vector2i(mask, SHINGLE_PLATEAU_ROW), mask, SHINGLE)
+		_grass(mask, BLOOM_ROW, BLOOM)
+		_grass(mask, MOULD_ROW, MOULD)
+		_grass(mask, THUNDER_ROW, THUNDER)
+		_plateau(Vector2i(mask, JUNGLE_PLATEAU_ROW), mask, JUNGLE)
+		_plateau(Vector2i(mask, THUNDER_PLATEAU_ROW), mask, THUNDER)
+		_plateau(Vector2i(mask, BLOOM_PLATEAU_ROW), mask, BLOOM)
+		_plateau(Vector2i(mask, MOULD_PLATEAU_ROW), mask, MOULD)
 	for theme: String in THEMES:
 		_paint_theme(theme)
 

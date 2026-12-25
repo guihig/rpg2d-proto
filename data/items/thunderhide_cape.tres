@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_yvwss"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_en8gt"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_jbv68"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_vhxaw"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_klswm"]
+atlas = ExtResource("2_en8gt")
+region = Rect2(80, 3376, 16, 16)
+
+[sub_resource type="Resource" id="Resource_lis2r"]
+script = ExtResource("3_jbv68")
+stat = &"defense"
+flat = 4.0
+
+[sub_resource type="Resource" id="Resource_dv0tt"]
+script = ExtResource("3_jbv68")
+stat = &"max_hp"
+flat = 9.0
+
+[sub_resource type="Resource" id="Resource_m3byy"]
+script = ExtResource("3_jbv68")
+stat = &"crit_multiplier"
+flat = 0.15
+
+[resource]
+script = ExtResource("4_vhxaw")
+slot = 6
+modifiers = Array[ExtResource("3_jbv68")]([SubResource("Resource_lis2r"), SubResource("Resource_dv0tt"), SubResource("Resource_m3byy")])
+affix_pool = ExtResource("1_yvwss")
+look = &"thunderhide_cape"
+tier = 2
+id = &"thunderhide_cape"
+display_name = "Thunderhide Cape"
+icon = SubResource("AtlasTexture_klswm")
+rarity = 3
+value = 300
+description = "Still jumps when somebody claps."

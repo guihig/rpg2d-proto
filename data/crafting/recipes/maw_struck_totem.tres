@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_ok3o6"]
+[ext_resource type="Resource" path="res://data/items/red_gold_bar.tres" id="2_2uxmo"]
+[ext_resource type="Resource" path="res://data/items/stormroot.tres" id="3_lp313"]
+[ext_resource type="Resource" path="res://data/items/spirit_shard.tres" id="4_rpf4b"]
+[ext_resource type="Resource" path="res://data/items/struck_totem.tres" id="5_562ow"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_o5iby"]
+
+[sub_resource type="Resource" id="Resource_ygbox"]
+script = ExtResource("1_ok3o6")
+item = ExtResource("2_2uxmo")
+count = 3
+
+[sub_resource type="Resource" id="Resource_bacqa"]
+script = ExtResource("1_ok3o6")
+item = ExtResource("3_lp313")
+count = 5
+
+[sub_resource type="Resource" id="Resource_xjclv"]
+script = ExtResource("1_ok3o6")
+item = ExtResource("4_rpf4b")
+count = 4
+
+[resource]
+script = ExtResource("6_o5iby")
+id = &"maw_struck_totem"
+output = ExtResource("5_562ow")
+ingredients = Array[ExtResource("1_ok3o6")]([SubResource("Resource_ygbox"), SubResource("Resource_bacqa"), SubResource("Resource_xjclv")])
+gold_cost = 520
+skill_level = 11
+xp = 620

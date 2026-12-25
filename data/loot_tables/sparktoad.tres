@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="LootTable" format=3]
+
+[ext_resource type="Script" path="res://src/items/loot_entry.gd" id="1_heoxr"]
+[ext_resource type="Resource" path="res://data/loot_tables/potions_amber.tres" id="2_hh2j7"]
+[ext_resource type="Resource" path="res://data/loot_tables/gear_amber.tres" id="3_t6fg4"]
+[ext_resource type="Resource" path="res://data/items/spirit_shard.tres" id="4_duy5x"]
+[ext_resource type="Resource" path="res://data/items/stormroot.tres" id="5_ext7p"]
+[ext_resource type="Script" path="res://src/items/loot_table.gd" id="6_dtrio"]
+
+[sub_resource type="Resource" id="Resource_emcxh"]
+script = ExtResource("1_heoxr")
+sub_table = ExtResource("2_hh2j7")
+weight = 3
+
+[sub_resource type="Resource" id="Resource_r2wtd"]
+script = ExtResource("1_heoxr")
+sub_table = ExtResource("3_t6fg4")
+weight = 3
+
+[sub_resource type="Resource" id="Resource_wid1u"]
+script = ExtResource("1_heoxr")
+item = ExtResource("4_duy5x")
+weight = 2
+max_count = 2
+
+[sub_resource type="Resource" id="Resource_vcjjs"]
+script = ExtResource("1_heoxr")
+item = ExtResource("5_ext7p")
+max_count = 2
+
+[resource]
+script = ExtResource("6_dtrio")
+nothing_weight = 12
+entries = Array[ExtResource("1_heoxr")]([SubResource("Resource_emcxh"), SubResource("Resource_r2wtd"), SubResource("Resource_wid1u"), SubResource("Resource_vcjjs")])

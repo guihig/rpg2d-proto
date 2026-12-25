@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_uworg"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_bk258"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_sentp"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_q34jc"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bf38m"]
+atlas = ExtResource("2_bk258")
+region = Rect2(96, 3392, 16, 16)
+
+[sub_resource type="Resource" id="Resource_8v21a"]
+script = ExtResource("3_sentp")
+stat = &"magic"
+flat = 5.0
+
+[sub_resource type="Resource" id="Resource_kpq7g"]
+script = ExtResource("3_sentp")
+stat = &"max_mp"
+flat = 7.0
+
+[resource]
+script = ExtResource("4_q34jc")
+weapon_type = &"rod"
+modifiers = Array[ExtResource("3_sentp")]([SubResource("Resource_8v21a"), SubResource("Resource_kpq7g")])
+affix_pool = ExtResource("1_uworg")
+id = &"nectar_rod"
+display_name = "Nectar Rod"
+icon = SubResource("AtlasTexture_bf38m")
+rarity = 2
+value = 60
+description = "Spirits come for the smell and stay for the work."

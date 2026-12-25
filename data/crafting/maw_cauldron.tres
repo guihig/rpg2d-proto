@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="RecipeBook" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="1_4ed4n"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/maw_brew_health_potion.tres" id="2_oy1aj"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/maw_brew_greater_potion.tres" id="3_owkcg"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/maw_brew_superior_potion.tres" id="4_llwoj"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/maw_brew_nectar_draught.tres" id="5_uugf7"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/maw_brew_palmheart_cordial.tres" id="6_8g6xg"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/maw_brew_stormroot_tonic.tres" id="7_74jmk"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_book.gd" id="8_4sx6y"]
+
+[resource]
+script = ExtResource("8_4sx6y")
+id = &"maw_cauldron"
+display_name = "Mirelle's Cauldron"
+skill = &"alchemy"
+greeting = "Stir until it stops arguing."
+recipes = Array[ExtResource("1_4ed4n")]([ExtResource("2_oy1aj"), ExtResource("3_owkcg"), ExtResource("4_llwoj"), ExtResource("5_uugf7"), ExtResource("6_8g6xg"), ExtResource("7_74jmk")])

@@ -282,6 +282,56 @@ const RIGS: Dictionary = {
 	&"leech": {"kind": "blob"},
 	&"brinewitch":
 	{"kind": "folk", "motes": "uw", "sleeve": "pPv", "hand": "hH", "legs": "pP", "boots": "bB"},
+	# The Greenmaw (greenmaw.txt).
+	&"mudsnout":
+	{
+		"kind": "beast",
+		"legs": "Knm",
+		"hip": 16,
+		"feet":
+		[
+			[[7, true, false], [15, false, false]],
+			[[7, false, false], [15, true, false]],
+			[[6, true, true], [15, false, true], [4, false, false], [13, true, false]],
+		],
+	},
+	&"dartling": {"kind": "folk", "sleeve": "bBc", "hand": "yY", "legs": "bB", "boots": "yY"},
+	&"snapfern": {"kind": "blob"},
+	&"petalmoth": {"kind": "bat", "motes": "Ez"},
+	&"honeyguard": {"kind": "bat"},
+	&"rosemantis": {"kind": "folk", "sleeve": "gGh", "hand": "hH", "legs": "gG", "boots": "gh"},
+	&"maskling": {"kind": "folk", "sleeve": "K12", "hand": "12", "legs": "K1", "boots": "yY"},
+	&"drumhand":
+	{"kind": "folk", "motes": "uz", "sleeve": "K12", "hand": "TT", "legs": "K1", "boots": "yY"},
+	&"idolcat":
+	{
+		"kind": "beast",
+		"legs": "334",
+		"hip": 15,
+		"feet":
+		[
+			[[7, true, false], [14, false, false]],
+			[[7, false, false], [14, true, false]],
+			[[7, true, true], [16, false, true], [4, false, false], [14, true, false]],
+		],
+	},
+	&"stormquill": {"kind": "bat"},
+	&"sparktoad": {"kind": "blob", "motes": "uc"},
+	&"rootwarden":
+	{
+		"kind": "folk",
+		"sleeve": "nml",
+		"hand": "cu",
+		"legs": "nm",
+		"boots": "nml",
+		"leg": 4,
+		"arm": 3,
+		"arm_length": 7,
+		"shoulder_r": [Vector2i(2, 9), Vector2i(19, 9), Vector2i(9, 9)],
+		"shoulder_l": [Vector2i(19, 9), Vector2i(2, 9), Vector2i(12, 9)],
+		"hip_r": [Vector2i(6, 16), Vector2i(13, 16), Vector2i(8, 16)],
+		"hip_l": [Vector2i(13, 16), Vector2i(6, 16), Vector2i(12, 16)],
+	},
 }
 
 ## Wing piece for each idle and walk frame of the bat.
@@ -584,6 +634,8 @@ func _bat(view: int, i: int, pose: HeroMotion.Pose) -> void:
 	elif i > HeroMotion.ATTACK_FIRST:
 		wing = "mid"
 	rise = {"up": 1, "mid": 0, "down": -1}[wing]
+	if i == HeroMotion.ATTACK_FIRST:
+		rise += 1  # sinks a little before it comes at you
 	var at: Vector2i = Vector2i(pose.body.x, rise + (2 if _is_strike(i) and view == FRONT else 0))
 	var piece: String = "wing_%s.%s" % [wing, _name]
 	if view == SIDE:

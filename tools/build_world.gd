@@ -18,6 +18,7 @@ const LAYOUTS: Dictionary[StringName, GDScript] = {
 	&"hearthlands": preload("res://tools/content/world_layout.gd"),
 	&"amberlands": preload("res://tools/content/amber_layout.gd"),
 	&"skerrows": preload("res://tools/content/skerry_layout.gd"),
+	&"greenmaw": preload("res://tools/content/maw_layout.gd"),
 	&"midwater": preload("res://tools/content/midwater_layout.gd"),
 }
 

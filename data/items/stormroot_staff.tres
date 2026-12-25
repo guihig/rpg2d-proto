@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_337mk"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_p3dmj"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_pfosc"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_ebsqr"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vcwmy"]
+atlas = ExtResource("2_p3dmj")
+region = Rect2(16, 3408, 16, 16)
+
+[sub_resource type="Resource" id="Resource_m3swk"]
+script = ExtResource("3_pfosc")
+stat = &"magic"
+flat = 11.0
+
+[sub_resource type="Resource" id="Resource_aj7we"]
+script = ExtResource("3_pfosc")
+stat = &"crit_multiplier"
+flat = 0.25
+
+[resource]
+script = ExtResource("4_ebsqr")
+weapon_type = &"staff"
+modifiers = Array[ExtResource("3_pfosc")]([SubResource("Resource_m3swk"), SubResource("Resource_aj7we")])
+affix_pool = ExtResource("1_337mk")
+tier = 2
+id = &"stormroot_staff"
+display_name = "Stormroot Staff"
+icon = SubResource("AtlasTexture_vcwmy")
+rarity = 3
+value = 300
+description = "Hold it below the shiny part."

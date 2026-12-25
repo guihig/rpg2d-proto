@@ -25,6 +25,7 @@ const SHOPS: Array[StringName] = [
 	&"skerry_merchant",
 	&"midwater_chandlery",
 	&"amber_merchant",
+	&"maw_merchant",
 ]
 ## Land -> [title, text, price, whose books the workshop has]
 const PLOTS: Dictionary[StringName, Array] = {
@@ -55,6 +56,13 @@ const PLOTS: Dictionary[StringName, Array] = {
 		"Warm ground north of Port Amber, with palms for neighbors and the sea in the window.",
 		500,
 		"amber"
+	],
+	&"greenmaw":
+	[
+		"The cleared acre",
+		"East of Vinewharf, by the Root Road. The jungle has been asked nicely to stay off it.",
+		300,
+		"maw"
 	],
 }
 const MOVING_GOLD: int = 100

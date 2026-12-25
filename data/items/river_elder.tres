@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="1_t82kk"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_hdnnv"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s2svr"]
+atlas = ExtResource("1_t82kk")
+region = Rect2(240, 3344, 16, 16)
+
+[resource]
+script = ExtResource("2_hdnnv")
+id = &"river_elder"
+display_name = "River Elder"
+icon = SubResource("AtlasTexture_s2svr")
+rarity = 3
+stack_size = 99
+value = 95
+description = "It was here before the stairs."

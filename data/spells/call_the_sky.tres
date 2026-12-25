@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="SpellData" format=3]
+
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="1_6pxv2"]
+
+[resource]
+script = ExtResource("1_6pxv2")
+id = &"call_the_sky"
+display_name = "Call the Sky"
+kind = 1
+cast_time = 1.6
+cooldown = 9.0
+reach = 145.0
+power = 2.2
+density = 1.35
+count = 6
+damage = 17
+spread = 46.0
+tint = Color(0.55, 0.8, 1, 1)

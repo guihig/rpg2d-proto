@@ -6,7 +6,7 @@ extends RefCounted
 ## (furniture, garden beds) can ask that too.
 
 ## Ground cover you can stand a tent on; roads, floors and shores have none.
-const COVERS: Array[String] = ["Grass", "Sand", "Turf"]
+const COVERS: Array[String] = ["Grass", "Sand", "Turf", "Jungle"]
 ## Layers with nothing in them where a camp stands.
 const SOLID: Array[String] = ["Cliff", "Plateau", "Pier", "Blockers", "Torches", "Cobbles", "Water"]
 ## How much of a tree's crown may cover a camp.

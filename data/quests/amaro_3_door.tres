@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_6jpep"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_8xmrv"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="3_i5lld"]
+
+[sub_resource type="Resource" id="Resource_we6qu"]
+script = ExtResource("1_6jpep")
+kind = 2
+target = &"honeyed_door"
+label = "Find the Honeyed Door"
+
+[sub_resource type="Resource" id="Resource_ocya5"]
+script = ExtResource("1_6jpep")
+target = &"rosemantis"
+count = 6
+label = "Rosemantises pruned"
+
+[resource]
+script = ExtResource("3_i5lld")
+id = &"amaro_3_door"
+title = "The Honeyed Door"
+giver = "Beekeeper Amaro"
+objectives = Array[ExtResource("1_6jpep")]([SubResource("Resource_we6qu"), SubResource("Resource_ocya5")])
+requires = Array[StringName]([&"amaro_2_corolla"])
+offer_lines = PackedStringArray("There\'s a hole in the ground, warm as bread, that smells of honey.", "No bee of mine made it. And flowers around it that weren\'t there last week.", "Prune six of them. The ones with elbows. Then tell me what hums down there.")
+reminder_lines = PackedStringArray("South-east of Petalfold, by the shore. A flower with elbows is a rosemantis.")
+complete_lines = PackedStringArray("Humming in time? Bees never hum in time. ...We\'ll need more than a hat.")
+reward_gold = 210
+reward_xp = 560
+reward_gear_rarity = 3

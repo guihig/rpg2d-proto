@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_p4eie"]
+[ext_resource type="Resource" path="res://data/items/red_gold_bar.tres" id="2_6fi52"]
+[ext_resource type="Resource" path="res://data/items/stormroot.tres" id="3_b3b1q"]
+[ext_resource type="Resource" path="res://data/items/spirit_shard.tres" id="4_77ar8"]
+[ext_resource type="Resource" path="res://data/items/idolfist.tres" id="5_n6vbg"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_8nc6d"]
+
+[sub_resource type="Resource" id="Resource_1kssg"]
+script = ExtResource("1_p4eie")
+item = ExtResource("2_6fi52")
+count = 3
+
+[sub_resource type="Resource" id="Resource_w0oj7"]
+script = ExtResource("1_p4eie")
+item = ExtResource("3_b3b1q")
+count = 5
+
+[sub_resource type="Resource" id="Resource_4xd36"]
+script = ExtResource("1_p4eie")
+item = ExtResource("4_77ar8")
+count = 4
+
+[resource]
+script = ExtResource("6_8nc6d")
+id = &"maw_idolfist"
+output = ExtResource("5_n6vbg")
+ingredients = Array[ExtResource("1_p4eie")]([SubResource("Resource_1kssg"), SubResource("Resource_w0oj7"), SubResource("Resource_4xd36")])
+gold_cost = 520
+skill_level = 11
+xp = 620

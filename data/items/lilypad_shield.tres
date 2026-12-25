@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_ufyxy"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_xb5wi"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_nli1i"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_37d1n"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jm4lb"]
+atlas = ExtResource("2_xb5wi")
+region = Rect2(128, 3392, 16, 16)
+
+[sub_resource type="Resource" id="Resource_nsato"]
+script = ExtResource("3_nli1i")
+stat = &"defense"
+flat = 5.0
+
+[sub_resource type="Resource" id="Resource_kupeu"]
+script = ExtResource("3_nli1i")
+stat = &"move_speed"
+percent = 0.02
+
+[resource]
+script = ExtResource("4_37d1n")
+slot = 1
+weapon_type = &"shield"
+modifiers = Array[ExtResource("3_nli1i")]([SubResource("Resource_nsato"), SubResource("Resource_kupeu")])
+affix_pool = ExtResource("1_ufyxy")
+id = &"lilypad_shield"
+display_name = "Lilypad Shield"
+icon = SubResource("AtlasTexture_jm4lb")
+rarity = 2
+value = 60
+description = "It floats. You don't."

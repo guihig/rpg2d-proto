@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="MealData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="1_8ol23"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="2_rt4vc"]
+[ext_resource type="Script" path="res://src/items/cooking/meal_data.gd" id="3_eq2lc"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kbh2t"]
+atlas = ExtResource("1_8ol23")
+region = Rect2(176, 3408, 16, 16)
+
+[sub_resource type="Resource" id="Resource_l62tq"]
+script = ExtResource("2_rt4vc")
+stat = &"max_hp"
+flat = 7.0
+
+[sub_resource type="Resource" id="Resource_gjuee"]
+script = ExtResource("2_rt4vc")
+stat = &"attack"
+flat = 1.5
+
+[resource]
+script = ExtResource("3_eq2lc")
+modifiers = Array[ExtResource("2_rt4vc")]([SubResource("Resource_l62tq"), SubResource("Resource_gjuee")])
+id = &"honeyed_ham"
+display_name = "Honeyed Ham"
+icon = SubResource("AtlasTexture_kbh2t")
+rarity = 1
+stack_size = 10
+value = 23
+description = "Sticky up to the elbows."

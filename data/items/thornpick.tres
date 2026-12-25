@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_3wruu"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_e4luw"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_hsptr"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_cnr2y"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u2fp4"]
+atlas = ExtResource("2_e4luw")
+region = Rect2(48, 3392, 16, 16)
+
+[sub_resource type="Resource" id="Resource_khklu"]
+script = ExtResource("3_hsptr")
+stat = &"attack"
+flat = 3.0
+
+[sub_resource type="Resource" id="Resource_7hd78"]
+script = ExtResource("3_hsptr")
+stat = &"move_speed"
+percent = 0.02
+
+[resource]
+script = ExtResource("4_cnr2y")
+weapon_type = &"dagger"
+modifiers = Array[ExtResource("3_hsptr")]([SubResource("Resource_khklu"), SubResource("Resource_7hd78")])
+affix_pool = ExtResource("1_3wruu")
+id = &"thornpick"
+display_name = "Thornpick"
+icon = SubResource("AtlasTexture_u2fp4")
+rarity = 1
+value = 20
+description = "Grown, not made."

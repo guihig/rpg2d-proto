@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_1mbtn"]
+[ext_resource type="Resource" path="res://data/items/steel_bar.tres" id="2_7iso4"]
+[ext_resource type="Resource" path="res://data/items/nectarcup.tres" id="3_v3npc"]
+[ext_resource type="Resource" path="res://data/items/spider_silk.tres" id="4_3nhsr"]
+[ext_resource type="Resource" path="res://data/items/stinger_crossbow.tres" id="5_p47ng"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_tva3v"]
+
+[sub_resource type="Resource" id="Resource_bm6c1"]
+script = ExtResource("1_1mbtn")
+item = ExtResource("2_7iso4")
+count = 2
+
+[sub_resource type="Resource" id="Resource_74ln5"]
+script = ExtResource("1_1mbtn")
+item = ExtResource("3_v3npc")
+count = 2
+
+[sub_resource type="Resource" id="Resource_k6ys3"]
+script = ExtResource("1_1mbtn")
+item = ExtResource("4_3nhsr")
+count = 4
+
+[resource]
+script = ExtResource("6_tva3v")
+id = &"maw_stinger_crossbow"
+output = ExtResource("5_p47ng")
+ingredients = Array[ExtResource("1_1mbtn")]([SubResource("Resource_bm6c1"), SubResource("Resource_74ln5"), SubResource("Resource_k6ys3")])
+gold_cost = 50
+skill_level = 4
+xp = 100

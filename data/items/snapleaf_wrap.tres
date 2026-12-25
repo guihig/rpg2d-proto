@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="MealData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="1_km7oq"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="2_3esis"]
+[ext_resource type="Script" path="res://src/items/cooking/meal_data.gd" id="3_auyw0"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4kprr"]
+atlas = ExtResource("1_km7oq")
+region = Rect2(144, 3408, 16, 16)
+
+[sub_resource type="Resource" id="Resource_mqmj4"]
+script = ExtResource("2_3esis")
+stat = &"max_hp"
+flat = 5.0
+
+[sub_resource type="Resource" id="Resource_im51u"]
+script = ExtResource("2_3esis")
+stat = &"max_mp"
+flat = 4.0
+
+[resource]
+script = ExtResource("3_auyw0")
+modifiers = Array[ExtResource("2_3esis")]([SubResource("Resource_mqmj4"), SubResource("Resource_im51u")])
+id = &"snapleaf_wrap"
+display_name = "Snapleaf in Fern"
+icon = SubResource("AtlasTexture_4kprr")
+stack_size = 10
+value = 17
+description = "You eat the wrapping too."

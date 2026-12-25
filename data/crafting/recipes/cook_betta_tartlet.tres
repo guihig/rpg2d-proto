@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_lxuws"]
+[ext_resource type="Resource" path="res://data/items/petal_betta.tres" id="2_38ksp"]
+[ext_resource type="Resource" path="res://data/items/flour.tres" id="3_b45af"]
+[ext_resource type="Resource" path="res://data/items/nectarcup.tres" id="4_bu4i7"]
+[ext_resource type="Resource" path="res://data/items/betta_tartlet.tres" id="5_6bjqo"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_ii2ku"]
+
+[sub_resource type="Resource" id="Resource_njirb"]
+script = ExtResource("1_lxuws")
+item = ExtResource("2_38ksp")
+
+[sub_resource type="Resource" id="Resource_ifrxi"]
+script = ExtResource("1_lxuws")
+item = ExtResource("3_b45af")
+
+[sub_resource type="Resource" id="Resource_2yijq"]
+script = ExtResource("1_lxuws")
+item = ExtResource("4_bu4i7")
+
+[resource]
+script = ExtResource("6_ii2ku")
+id = &"cook_betta_tartlet"
+output = ExtResource("5_6bjqo")
+ingredients = Array[ExtResource("1_lxuws")]([SubResource("Resource_njirb"), SubResource("Resource_ifrxi"), SubResource("Resource_2yijq")])
+skill = &"cooking"
+skill_level = 7
+xp = 54

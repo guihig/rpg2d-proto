@@ -1,0 +1,46 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_yjc2r"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_vi6h6"]
+[ext_resource type="Resource" path="res://data/items/stormroot_tonic.tres" id="3_jmy2b"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="4_421dq"]
+
+[sub_resource type="Resource" id="Resource_nne42"]
+script = ExtResource("1_yjc2r")
+kind = 2
+target = &"struck_giant"
+label = "Reach the Struck Giant"
+
+[sub_resource type="Resource" id="Resource_fhcju"]
+script = ExtResource("1_yjc2r")
+kind = 2
+target = &"the_rootvault"
+label = "Find the Rootvault"
+
+[sub_resource type="Resource" id="Resource_3yluo"]
+script = ExtResource("1_yjc2r")
+target = &"sparktoad"
+count = 6
+label = "Sparktoads grounded"
+
+[sub_resource type="Resource" id="Resource_j5bn7"]
+script = ExtResource("1_yjc2r")
+target = &"rootwarden"
+count = 3
+label = "Rootwardens felled"
+
+[resource]
+script = ExtResource("4_421dq")
+id = &"edda_2_vault"
+title = "Under the Giant"
+giver = "Rodkeeper Edda"
+objectives = Array[ExtResource("1_yjc2r")]([SubResource("Resource_nne42"), SubResource("Resource_fhcju"), SubResource("Resource_3yluo"), SubResource("Resource_j5bn7")])
+requires = Array[StringName]([&"edda_1_quills"])
+offer_lines = PackedStringArray("A thousand strikes and the Giant still stands. Ask yourself where it all goes.", "Down. Something under those roots has been drinking lightning for an age.", "Go past the Giant, to the Rootvault. The toads call the sky down: don\'t let them.", "And the wardens at the door used to be trees. Three of them. Be kind, be quick.")
+reminder_lines = PackedStringArray("West to the Struck Giant, then on to the Rootvault. Interrupt the toads.")
+complete_lines = PackedStringArray("It\'s awake? Then the rods won\'t do. ...I\'ll need a taller hat, and you\'ll need friends.")
+reward_gold = 450
+reward_xp = 1050
+reward_items = Array[ExtResource("2_vi6h6")]([ExtResource("3_jmy2b")])
+reward_gear_rarity = 3
+reward_gear_tier = 2

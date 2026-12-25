@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_3xc5b"]
+[ext_resource type="Resource" path="res://data/items/steel_bar.tres" id="2_qx7wp"]
+[ext_resource type="Resource" path="res://data/items/mudsnout_hide.tres" id="3_bheyn"]
+[ext_resource type="Resource" path="res://data/items/steel_knife.tres" id="4_a24qi"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="5_edvh2"]
+
+[sub_resource type="Resource" id="Resource_3omd7"]
+script = ExtResource("1_3xc5b")
+item = ExtResource("2_qx7wp")
+count = 2
+
+[sub_resource type="Resource" id="Resource_dydsi"]
+script = ExtResource("1_3xc5b")
+item = ExtResource("3_bheyn")
+count = 3
+
+[resource]
+script = ExtResource("5_edvh2")
+id = &"maw_steel_knife"
+output = ExtResource("4_a24qi")
+ingredients = Array[ExtResource("1_3xc5b")]([SubResource("Resource_3omd7"), SubResource("Resource_dydsi")])
+gold_cost = 40
+skill_level = 4
+xp = 100

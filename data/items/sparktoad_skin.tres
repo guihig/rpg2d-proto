@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="1_fpak5"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_60nvn"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qbblx"]
+atlas = ExtResource("1_fpak5")
+region = Rect2(176, 3344, 16, 16)
+
+[resource]
+script = ExtResource("2_60nvn")
+id = &"sparktoad_skin"
+display_name = "Sparktoad Skin"
+icon = SubResource("AtlasTexture_qbblx")
+rarity = 1
+stack_size = 99
+value = 34
+description = "Touch it with one hand only."

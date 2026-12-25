@@ -1,0 +1,40 @@
+# Vinewharf and Fernreach: wooden bars and a reed flute, a market that grows overnight
+bpm 104
+beats 4
+room 0.45 0.2
+play I A A B A C B
+voice bars marimba vol=-10 pan=-0.3 oct=4 echo=0.12
+voice low cello vol=-11 oct=2
+voice pad strings vol=-20 pan=0.2 fold=g3
+voice lead reed vol=-10 pan=0.15 echo=0.2
+voice pluck lute vol=-13 pan=0.35 oct=3
+voice drums kit vol=-13
+
+part I
+chords F | Bb | F | C
+bars@.5 ~ 1 5 8 5 10 8 5 8
+low@1 ~ 1 - 5, 1
+drums t, x, t x*.5 x*.5 | t, x, t x | t, x, t x*.5 x*.5 | t, x, t x
+
+part A
+chords F | Bb | F | C | F | Dm | Bb | C
+bars@.5 ~ 1 5 8 5 10 8 5 8
+low@1 ~ 1 - 5, 1
+pluck@1 ~ - 5 8 5
+lead c5 f5 g5 a5 | a5*1.5 g5*.5 f5*2 | a5 c6 a5 g5*.5 f5*.5 | g5*3 - | c5 f5 g5 a5 | d6*1.5 c6*.5 a5*2 | bb5 a5 g5 f5 | g5*3 -
+drums t, x, t x*.5 x*.5 | t, x, t x | t, x, t x*.5 x*.5 | t, x, t x | t, x, t x*.5 x*.5 | t, x, t x | t, x, t x*.5 x*.5 | t, x, t x
+
+part B
+chords Dm | Bb | F | C | Dm | Bb | Gm | C
+bars@.5 ~ 1 8 5 8 10 8 5 8
+low@2 ~ 1 5,
+pad@4 ~ 1+3+5
+lead d5*1.5 f5*.5 a5*2 | bb5 a5 f5*2 | c6*1.5 a5*.5 f5*2 | e5 g5 c5*2 | d5*1.5 f5*.5 a5 d6 | c6 bb5 a5*2 | g5 bb5 a5 g5 | c5*3 -
+drums T, - x, - | T, - x, x, | T, - x, - | T, - x, x, | T, - x, - | T, - x, x, | T, - x, - | T, x, x, x
+
+part C
+chords Bb | F | Gm | Dm | Bb | F | C | C
+bars@.5 ~ 5 8 10 8 12 10 8 5
+low@2 ~ 1 5,
+pad@4 ~ 1+3+5
+pluck d5 f5 bb5*2 | c5 f5 a5*2 | d5 g5 bb5*2 | a5 f5 d5*2 | d5 f5 bb5*2 | c5 f5 a5*2 | e5 g5 c6*2 | bb5 g5 e5*2

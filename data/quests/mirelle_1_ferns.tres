@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_n1j47"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_0vqdt"]
+[ext_resource type="Resource" path="res://data/items/superior_potion.tres" id="3_7j5jw"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="4_5s6ib"]
+
+[sub_resource type="Resource" id="Resource_ahk8j"]
+script = ExtResource("1_n1j47")
+kind = 1
+target = &"fiddlehead"
+count = 6
+label = "Fiddleheads"
+
+[resource]
+script = ExtResource("4_5s6ib")
+id = &"mirelle_1_ferns"
+title = "Unrolled"
+giver = "Mirelle Sapwell"
+objectives = Array[ExtResource("1_n1j47")]([SubResource("Resource_ahk8j")])
+offer_lines = PackedStringArray("Ferns. Picked while they\'re still rolled up, or they\'re only salad.", "Six fiddleheads, please. Herbalism 3 will do. They grow by every road here.")
+reminder_lines = PackedStringArray("Six fiddleheads, tightly rolled. If it waves at you, you\'re too late.")
+complete_lines = PackedStringArray("Perfect. You can hear them creak if you hold them to your ear. Go on, try.")
+reward_gold = 45
+reward_xp = 90
+reward_items = Array[ExtResource("2_0vqdt")]([ExtResource("3_7j5jw")])

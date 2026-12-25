@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_tcwbw"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_ajev1"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_ftyh0"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_wiuw3"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jet1o"]
+atlas = ExtResource("2_ajev1")
+region = Rect2(32, 3408, 16, 16)
+
+[sub_resource type="Resource" id="Resource_l0cf3"]
+script = ExtResource("3_ftyh0")
+stat = &"magic"
+flat = 8.0
+
+[sub_resource type="Resource" id="Resource_on7c0"]
+script = ExtResource("3_ftyh0")
+stat = &"max_hp"
+flat = 9.0
+
+[resource]
+script = ExtResource("4_wiuw3")
+weapon_type = &"rod"
+modifiers = Array[ExtResource("3_ftyh0")]([SubResource("Resource_l0cf3"), SubResource("Resource_on7c0")])
+affix_pool = ExtResource("1_tcwbw")
+tier = 2
+id = &"hushwood_rod"
+display_name = "Hushwood Rod"
+icon = SubResource("AtlasTexture_jet1o")
+rarity = 2
+value = 120
+description = "What it calls comes without a sound."

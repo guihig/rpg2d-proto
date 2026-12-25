@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_744ms"]
+[ext_resource type="Resource" path="res://data/items/mudsnout_hide.tres" id="2_7pyo2"]
+[ext_resource type="Resource" path="res://data/items/fiddlehead.tres" id="3_1l78n"]
+[ext_resource type="Resource" path="res://data/items/fernweave_leggings.tres" id="4_ugayo"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="5_o5b2p"]
+
+[sub_resource type="Resource" id="Resource_d365i"]
+script = ExtResource("1_744ms")
+item = ExtResource("2_7pyo2")
+count = 2
+
+[sub_resource type="Resource" id="Resource_m4fuq"]
+script = ExtResource("1_744ms")
+item = ExtResource("3_1l78n")
+count = 5
+
+[resource]
+script = ExtResource("5_o5b2p")
+id = &"maw_fernweave_leggings"
+output = ExtResource("4_ugayo")
+ingredients = Array[ExtResource("1_744ms")]([SubResource("Resource_d365i"), SubResource("Resource_m4fuq")])
+gold_cost = 30
+skill = &"leatherworking"
+skill_level = 4
+xp = 80

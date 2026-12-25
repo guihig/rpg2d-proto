@@ -19,7 +19,8 @@ const ROWS: Array[Vector2i] = [
 	Vector2i(100, 108),
 	Vector2i(132, 137),
 	Vector2i(152, 160),
-	Vector2i(171, 171)
+	Vector2i(171, 171),
+	Vector2i(200, 208)
 ]
 ## Physics layer 1 = "world" (see [layer_names] in project.godot).
 const WORLD_LAYER: int = 1

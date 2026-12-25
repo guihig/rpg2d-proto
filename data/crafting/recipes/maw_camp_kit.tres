@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_xunog"]
+[ext_resource type="Resource" path="res://data/items/tent_kit.tres" id="2_80vdx"]
+[ext_resource type="Resource" path="res://data/items/mudsnout_hide.tres" id="3_x1m8v"]
+[ext_resource type="Resource" path="res://data/items/nectarcup.tres" id="4_n0jes"]
+[ext_resource type="Resource" path="res://data/items/coal.tres" id="5_a2e3e"]
+[ext_resource type="Resource" path="res://data/items/camp_kit.tres" id="6_am28x"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="7_s8naf"]
+
+[sub_resource type="Resource" id="Resource_lgaf0"]
+script = ExtResource("1_xunog")
+item = ExtResource("2_80vdx")
+
+[sub_resource type="Resource" id="Resource_vt5mm"]
+script = ExtResource("1_xunog")
+item = ExtResource("3_x1m8v")
+count = 8
+
+[sub_resource type="Resource" id="Resource_vp5vd"]
+script = ExtResource("1_xunog")
+item = ExtResource("4_n0jes")
+count = 3
+
+[sub_resource type="Resource" id="Resource_ju0ue"]
+script = ExtResource("1_xunog")
+item = ExtResource("5_a2e3e")
+count = 3
+
+[resource]
+script = ExtResource("7_s8naf")
+id = &"maw_camp_kit"
+output = ExtResource("6_am28x")
+ingredients = Array[ExtResource("1_xunog")]([SubResource("Resource_lgaf0"), SubResource("Resource_vt5mm"), SubResource("Resource_vp5vd"), SubResource("Resource_ju0ue")])
+gold_cost = 80
+skill = &"leatherworking"
+skill_level = 5
+xp = 160

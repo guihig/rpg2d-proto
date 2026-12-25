@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_rpn8u"]
+[ext_resource type="Resource" path="res://data/items/steel_bar.tres" id="2_suwbw"]
+[ext_resource type="Resource" path="res://data/items/fiddlehead.tres" id="3_ldys2"]
+[ext_resource type="Resource" path="res://data/items/nectarcup.tres" id="4_unpyg"]
+[ext_resource type="Resource" path="res://data/items/barkmail_cuirass.tres" id="5_4l6h7"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_w5y5n"]
+
+[sub_resource type="Resource" id="Resource_6kp85"]
+script = ExtResource("1_rpn8u")
+item = ExtResource("2_suwbw")
+count = 5
+
+[sub_resource type="Resource" id="Resource_t6itq"]
+script = ExtResource("1_rpn8u")
+item = ExtResource("3_ldys2")
+count = 6
+
+[sub_resource type="Resource" id="Resource_fec1q"]
+script = ExtResource("1_rpn8u")
+item = ExtResource("4_unpyg")
+count = 3
+
+[resource]
+script = ExtResource("6_w5y5n")
+id = &"maw_barkmail_cuirass"
+output = ExtResource("5_4l6h7")
+ingredients = Array[ExtResource("1_rpn8u")]([SubResource("Resource_6kp85"), SubResource("Resource_t6itq"), SubResource("Resource_fec1q")])
+gold_cost = 80
+skill_level = 5
+xp = 130

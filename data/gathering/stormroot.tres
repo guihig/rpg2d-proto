@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="GatherData" format=3]
+
+[ext_resource type="Resource" path="res://data/items/stormroot.tres" id="1_wbqiq"]
+[ext_resource type="Script" path="res://src/items/gathering/gather_data.gd" id="2_jpvrv"]
+
+[resource]
+script = ExtResource("2_jpvrv")
+id = &"stormroot"
+display_name = "Stormroot"
+verb = "Dig up"
+item = ExtResource("1_wbqiq")
+skill_level = 14
+xp = 130
+region = Rect2(48, 3344, 16, 16)
+spent_region = Rect2(176, 480, 16, 16)
