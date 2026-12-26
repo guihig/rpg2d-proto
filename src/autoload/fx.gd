@@ -45,14 +45,14 @@ func shake(trauma: float) -> void:
 
 
 ## A tiny flash at a world position (a bullet cut by a swing).
-func spark(parent: Node, world_pos: Vector2) -> void:
+func spark(parent: Node, world_pos: Vector2, color: Color = SPARK_COLOR) -> void:
 	if parent == null or not parent.is_inside_tree():
 		return
 	var flash: Polygon2D = Polygon2D.new()
 	flash.polygon = PackedVector2Array(
 		[Vector2(0, -3), Vector2(3, 0), Vector2(0, 3), Vector2(-3, 0)]
 	)
-	flash.color = SPARK_COLOR
+	flash.color = color
 	flash.z_index = 40
 	flash.rotation = randf() * TAU
 	CaveLighting.unshaded(flash)

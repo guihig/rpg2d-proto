@@ -188,6 +188,7 @@ func _camping() -> void:
 	fold.append(_dust(700, 180, 0.14, 1.0, {"at": 0.62}))
 	_add("camp_pack", -9.0, fold)
 	_homes()
+	_garden()
 
 
 ## An axe in a trunk; coins on wood; hammer and saw; something heavy set down.
@@ -223,3 +224,40 @@ func _homes() -> void:
 		[_dust(620, 170, 0.12, 1.0), _tone("sine", 150, 80, 0.1, 0.9), _dust(1500, 500, 0.05, 0.3)],
 		ui
 	)
+
+
+func _garden() -> void:
+	_add(
+		"garden_water",
+		-13.0,
+		[
+			_air(2600, 1700, 0.24, 0.7, {"p": 1.6}),
+			_air(4800, 3600, 0.16, 0.35, {"at": 0.05}),
+			_tone("sine", 900, 1500, 0.04, 0.3, {"at": 0.09}),
+			_tone("sine", 1200, 1900, 0.04, 0.25, {"at": 0.17})
+		]
+	)
+	_add(
+		"garden_plant",
+		-10.0,
+		[
+			_dust(900, 260, 0.13, 1.0),
+			_dust(2200, 800, 0.05, 0.4),
+			_dust(700, 200, 0.12, 0.8, {"at": 0.16})
+		]
+	)
+	_add(
+		"garden_harvest",
+		-9.0,
+		[
+			_dust(1600, 400, 0.12, 0.9),
+			_air(3000, 1800, 0.14, 0.4, {"at": 0.03}),
+			_tone("tri", 420, 640, 0.09, 0.8, {"at": 0.12}),
+			_tone("tri", 630, 840, 0.12, 0.7, {"at": 0.2})
+		]
+	)
+	var dig: Array[Dictionary] = []
+	for i: int in 3:
+		dig.append(_dust(1300, 300, 0.13, 1.0, {"at": i * 0.22}))
+		dig.append(_tone("sine", 170, 80, 0.09, 0.6, {"at": i * 0.22 + 0.03}))
+	_add("garden_dig", -9.0, dig, {"ui": true, "jitter": 0.03})

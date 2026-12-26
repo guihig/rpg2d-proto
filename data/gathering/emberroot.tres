@@ -1,6 +1,7 @@
 [gd_resource type="Resource" script_class="GatherData" format=3]
 
 [ext_resource type="Resource" path="res://data/items/emberroot.tres" id="1_ast68"]
+[ext_resource type="Resource" path="res://data/items/seed_emberroot.tres" id="1_g7blu"]
 [ext_resource type="Script" path="res://src/items/gathering/gather_data.gd" id="2_g7blu"]
 
 [resource]
@@ -11,5 +12,7 @@ verb = "Dig up"
 item = ExtResource("1_ast68")
 skill_level = 7
 xp = 50
+gem = ExtResource("1_g7blu")
+gem_chance = 0.12
 region = Rect2(112, 480, 16, 16)
 spent_region = Rect2(176, 480, 16, 16)

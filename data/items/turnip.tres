@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="1_mc8h8"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_tuv8g"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lkxkc"]
+atlas = ExtResource("1_mc8h8")
+region = Rect2(32, 2848, 16, 16)
+
+[resource]
+script = ExtResource("2_tuv8g")
+id = &"turnip"
+display_name = "Turnip"
+icon = SubResource("AtlasTexture_lkxkc")
+stack_size = 99
+value = 3
+description = "People have opinions about turnips."

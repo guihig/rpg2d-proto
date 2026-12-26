@@ -1,6 +1,7 @@
 [gd_resource type="Resource" script_class="GatherData" format=3]
 
 [ext_resource type="Resource" path="res://data/items/moorcotton.tres" id="1_q78v0"]
+[ext_resource type="Resource" path="res://data/items/seed_moorcotton.tres" id="1_xbtte"]
 [ext_resource type="Script" path="res://src/items/gathering/gather_data.gd" id="2_xbtte"]
 
 [resource]
@@ -10,5 +11,7 @@ display_name = "Moor Cotton"
 item = ExtResource("1_q78v0")
 skill_level = 3
 xp = 25
+gem = ExtResource("1_xbtte")
+gem_chance = 0.12
 region = Rect2(16, 2208, 16, 16)
 spent_region = Rect2(176, 480, 16, 16)

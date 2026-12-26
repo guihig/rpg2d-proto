@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_nln0i"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_ln7vt"]
+[ext_resource type="Resource" path="res://data/items/seed_beans.tres" id="3_mriyq"]
+[ext_resource type="Resource" path="res://data/items/boar_meat.tres" id="4_bn7p0"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="5_mgxpl"]
+
+[sub_resource type="Resource" id="Resource_pph5g"]
+script = ExtResource("1_nln0i")
+kind = 1
+target = &"turnip"
+count = 5
+label = "Turnips"
+
+[resource]
+script = ExtResource("5_mgxpl")
+id = &"farm_osk"
+title = "In Defense of the Turnip"
+giver = "Reeve Osk"
+objectives = Array[ExtResource("1_nln0i")]([SubResource("Resource_pph5g")])
+requires = Array[StringName]([&"reeve_home"])
+offer_lines = PackedStringArray("Ylva says turnip has no place in a hotpot. I say Ylva has no place in a kitchen.", "Nobody will sell me any. She got to them. But you have land, and Farming 4 or near it?", "Five turnips. Tell nobody.")
+reminder_lines = PackedStringArray("Five turnips from your own garden. The merchant has the seeds. Hush.")
+complete_lines = PackedStringArray("Beautiful. Look at the shoulders on this one. She\'ll never know. She\'ll know.")
+reward_gold = 55
+reward_xp = 140
+reward_items = Array[ExtResource("2_ln7vt")]([ExtResource("3_mriyq"), ExtResource("3_mriyq"), ExtResource("3_mriyq"), ExtResource("4_bn7p0"), ExtResource("4_bn7p0")])

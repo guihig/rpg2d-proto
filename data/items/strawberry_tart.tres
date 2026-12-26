@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="MealData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="1_gjagu"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="2_xpnn2"]
+[ext_resource type="Script" path="res://src/items/cooking/meal_data.gd" id="3_c5u6r"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cyjes"]
+atlas = ExtResource("1_gjagu")
+region = Rect2(112, 2880, 16, 16)
+
+[sub_resource type="Resource" id="Resource_cmhy0"]
+script = ExtResource("2_xpnn2")
+stat = &"crit_chance"
+flat = 0.03
+
+[sub_resource type="Resource" id="Resource_2qpt4"]
+script = ExtResource("2_xpnn2")
+stat = &"max_mp"
+flat = 4.0
+
+[resource]
+script = ExtResource("3_c5u6r")
+modifiers = Array[ExtResource("2_xpnn2")]([SubResource("Resource_cmhy0"), SubResource("Resource_2qpt4")])
+id = &"strawberry_tart"
+display_name = "Strawberry Tart"
+icon = SubResource("AtlasTexture_cyjes")
+rarity = 1
+stack_size = 10
+value = 18
+description = "Cut it in eight. Count again: seven."

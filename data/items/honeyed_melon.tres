@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="MealData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="1_da6qh"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="2_gis4q"]
+[ext_resource type="Script" path="res://src/items/cooking/meal_data.gd" id="3_ksumg"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_up8ys"]
+atlas = ExtResource("1_da6qh")
+region = Rect2(176, 2880, 16, 16)
+
+[sub_resource type="Resource" id="Resource_h2g01"]
+script = ExtResource("2_gis4q")
+stat = &"move_speed"
+percent = 0.06
+
+[sub_resource type="Resource" id="Resource_jxjjv"]
+script = ExtResource("2_gis4q")
+stat = &"max_mp"
+flat = 8.0
+
+[resource]
+script = ExtResource("3_ksumg")
+modifiers = Array[ExtResource("2_gis4q")]([SubResource("Resource_h2g01"), SubResource("Resource_jxjjv")])
+id = &"honeyed_melon"
+display_name = "Honeyed Melon"
+icon = SubResource("AtlasTexture_up8ys")
+rarity = 1
+stack_size = 10
+value = 28
+description = "Spit the seeds as far as you can. It's tradition."

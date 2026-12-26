@@ -13,17 +13,7 @@ const RangedContent = preload("res://tools/content/ranged_content.gd")
 const ArmorContent = preload("res://tools/content/armor_content.gd")
 const SetContent = preload("res://tools/content/set_content.gd")
 const DungeonGear = preload("res://tools/content/dungeon_gear.gd")
-const DUNGEONS: Array[GDScript] = [
-	preload("res://tools/content/burrows_content.gd"),
-	preload("res://tools/content/hollow_content.gd"),
-	preload("res://tools/content/heart_content.gd"),
-	preload("res://tools/content/cistern_content.gd"),
-	preload("res://tools/content/tombs_content.gd"),
-	preload("res://tools/content/belfry_content.gd"),
-	preload("res://tools/content/gullet_content.gd"),
-	preload("res://tools/content/hive_content.gd"),
-	preload("res://tools/content/vault_content.gd"),
-]
+const DungeonList = preload("res://tools/content/dungeon_list.gd")
 const LAND_ITEMS: Array[GDScript] = [
 	preload("res://tools/content/amber_items.gd"),
 	preload("res://tools/content/skerry_items.gd"),
@@ -40,6 +30,7 @@ const FishingContent = preload("res://tools/content/fishing_content.gd")
 const CookingContent = preload("res://tools/content/cooking_content.gd")
 const CampContent = preload("res://tools/content/camp_content.gd")
 const HomeContent = preload("res://tools/content/home_content.gd")
+const FarmContent = preload("res://tools/content/farm_content.gd")
 const WorldContent = preload("res://tools/content/world_content.gd")
 const SHEET: String = "res://assets/tilesets/world_atlas.png"
 
@@ -91,8 +82,11 @@ func _init() -> void:
 	leather.build_items(_items)
 	var fishing: FishingContent = FishingContent.new(self)
 	fishing.build_items(_items)
+	var farming: FarmContent = FarmContent.new(self)
+	farming.build_crops(_items)
 	var cooking: CookingContent = CookingContent.new(self)
 	cooking.build_items(_items)
+	farming.build_seeds(_items)
 	var camping: CampContent = CampContent.new(self)
 	camping.build_items(_items)
 	var homes: HomeContent = HomeContent.new(self)
@@ -110,7 +104,7 @@ func _init() -> void:
 	skerry.build_enemies()
 	maw.build_enemies()
 	var dungeons: Array[Object] = []
-	for script: GDScript in DUNGEONS:
+	for script: GDScript in DungeonList.CONTENT:
 		dungeons.append(script.new(self))
 	_build_shops()
 	for land: Object in [amber, skerry, maw]:
@@ -134,15 +128,12 @@ func _init() -> void:
 	for land: Object in [amber, skerry, maw]:
 		land.call(&"build_quests", _items)
 	mining.build_veins(_items)
-	for trade: GDScript in [MiningContent, LeatherContent, FishingContent]:
-		mining.build_quests(_items, trade.QUESTS)
 	MidwaterContent.new(self).build(_items)
 	cooking.build_rest(_items)
-	mining.build_quests(_items, CookingContent.QUESTS)
 	camping.build_shops(_items)
-	mining.build_quests(_items, CampContent.QUESTS)
 	homes.build_rest(_items)
-	mining.build_quests(_items, HomeContent.QUESTS)
+	farming.build_rest(_items)
+	mining.build_trade_quests(_items)
 	for dungeon: Object in dungeons:
 		dungeon.call(&"build_quests")
 	print("Content built.")

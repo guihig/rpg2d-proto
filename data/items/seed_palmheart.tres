@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="SeedData" format=3]
+
+[ext_resource type="Resource" path="res://data/items/palmheart.tres" id="1_po42i"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_s7rqo"]
+[ext_resource type="Script" path="res://src/home/garden/seed_data.gd" id="3_xkkge"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ctmnq"]
+atlas = ExtResource("2_s7rqo")
+region = Rect2(0, 2912, 16, 16)
+
+[resource]
+script = ExtResource("3_xkkge")
+plant_name = "Palmheart"
+crop = ExtResource("1_po42i")
+level = 11
+xp = 125
+hours = 24.0
+lands = Array[StringName]([&"amberlands"])
+only_there = true
+young = Rect2(240, 2864, 16, 16)
+ripe = Rect2(80, 1552, 16, 16)
+id = &"seed_palmheart"
+display_name = "Palmheart Seeds"
+icon = SubResource("AtlasTexture_ctmnq")
+stack_size = 99
+value = 4

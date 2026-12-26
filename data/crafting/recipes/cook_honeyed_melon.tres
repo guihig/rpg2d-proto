@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_13ihh"]
+[ext_resource type="Resource" path="res://data/items/melon.tres" id="2_j6jck"]
+[ext_resource type="Resource" path="res://data/items/barkling_sap.tres" id="3_cy62x"]
+[ext_resource type="Resource" path="res://data/items/honeyed_melon.tres" id="4_cw0ls"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="5_wbaxf"]
+
+[sub_resource type="Resource" id="Resource_qvsla"]
+script = ExtResource("1_13ihh")
+item = ExtResource("2_j6jck")
+
+[sub_resource type="Resource" id="Resource_8vu6s"]
+script = ExtResource("1_13ihh")
+item = ExtResource("3_cy62x")
+
+[resource]
+script = ExtResource("5_wbaxf")
+id = &"cook_honeyed_melon"
+output = ExtResource("4_cw0ls")
+ingredients = Array[ExtResource("1_13ihh")]([SubResource("Resource_qvsla"), SubResource("Resource_8vu6s")])
+skill = &"cooking"
+skill_level = 13
+xp = 90

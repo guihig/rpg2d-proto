@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_qmeqn"]
+[ext_resource type="Resource" path="res://data/items/beans.tres" id="2_1xwb0"]
+[ext_resource type="Resource" path="res://data/items/onion.tres" id="3_p2oud"]
+[ext_resource type="Resource" path="res://data/items/spices.tres" id="4_n7c33"]
+[ext_resource type="Resource" path="res://data/items/bean_chili.tres" id="5_4ad42"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_lhvhk"]
+
+[sub_resource type="Resource" id="Resource_c2xpb"]
+script = ExtResource("1_qmeqn")
+item = ExtResource("2_1xwb0")
+count = 2
+
+[sub_resource type="Resource" id="Resource_yrs73"]
+script = ExtResource("1_qmeqn")
+item = ExtResource("3_p2oud")
+
+[sub_resource type="Resource" id="Resource_j3kwx"]
+script = ExtResource("1_qmeqn")
+item = ExtResource("4_n7c33")
+
+[resource]
+script = ExtResource("6_lhvhk")
+id = &"cook_bean_chili"
+output = ExtResource("5_4ad42")
+ingredients = Array[ExtResource("1_qmeqn")]([SubResource("Resource_c2xpb"), SubResource("Resource_yrs73"), SubResource("Resource_j3kwx")])
+skill = &"cooking"
+skill_level = 7
+xp = 54

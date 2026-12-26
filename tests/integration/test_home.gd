@@ -184,3 +184,59 @@ func test_a_new_door_clears_what_stood_there() -> void:
 	await _load(HOME)
 	assert_eq(home.placed.size(), 1, "the one before the kitchen's door is put away")
 	assert_eq(home.stored[&"chair"], 1)
+
+
+func test_digging_planting_watering_and_harvesting() -> void:
+	home.plots.append(Lands.HOME)
+	var world: Overworld = await _load(Lands.scene(Lands.HOME))
+	var plot: HomePlot = world.get_node(^"World/HomePlot")
+	plot._open_plans(null)
+	var plans: HomeScreen = plot.get_node(^"HomeScreen")
+	plans._turn(true)
+	plans._use(0)
+	assert_eq(home.garden.beds(Lands.HOME).size(), 1)
+	plans.close()
+	await wait_physics_frames(2)
+	var patches: Array[Node] = plot._parts.get_children().filter(
+		func(node: Node) -> bool: return node is GardenPatch
+	)
+	assert_eq(patches.size(), 1)
+	var patch: GardenPatch = patches[0]
+	hero.inventory.add(ItemDB.get_item(&"seed_potato"), 1)
+	patch._on_interacted(world.player)
+	var seeds: GardenScreen = patch.get_node(^"GardenScreen")
+	assert_true(seeds.visible)
+	seeds._plant(0)
+	assert_false(seeds.visible)
+	assert_eq(patch.stage(), GardenBed.Stage.SPROUT)
+	# Watering is work: the key is held for a moment.
+	world.player.global_position = patch.global_position + Vector2(0, 12)
+	await wait_physics_frames(2)
+	var press: InputEventAction = InputEventAction.new()
+	press.action = &"interact"
+	press.pressed = true
+	Input.parse_input_event(press)
+	await wait_seconds(1.4)
+	press = press.duplicate()
+	press.pressed = false
+	Input.parse_input_event(press)
+	assert_true(patch.bed.is_wet(hero.clock.time))
+	assert_almost_eq(patch.bed.hours_left(hero.clock.time), 6.0, 0.1)
+	hero.clock.advance(7.0 * GardenBed.HOUR)
+	watch_signals(EventBus)
+	patch._on_interacted(world.player)
+	assert_gt(hero.inventory.count_of(&"potato"), 3)
+	assert_signal_emitted_with_parameters(EventBus, "place_reached", [&"grown_potato"])
+	assert_eq(patch.stage(), GardenBed.Stage.EMPTY)
+
+
+func test_every_bed_lies_on_open_ground_inside_the_fence() -> void:
+	assert_eq(HomePlot.BEDS.size(), Garden.MAX_BEDS)
+	var inside: Rect2 = Rect2(16, 16, 160, 112)
+	var house: Rect2 = Rect2(16, 66, 96, 30)
+	for i: int in HomePlot.BEDS.size():
+		var bed: Rect2 = Rect2(HomePlot.BEDS[i] - Vector2(16, 8), Vector2(32, 16))
+		assert_true(inside.encloses(bed), "%d" % i)
+		assert_false(house.intersects(bed), "%d" % i)
+		for other: int in i:
+			assert_gte(HomePlot.BEDS[i].distance_to(HomePlot.BEDS[other]), 28.0)

@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="SeedData" format=3]
+
+[ext_resource type="Resource" path="res://data/items/sunspine.tres" id="1_tvsge"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_oopdm"]
+[ext_resource type="Script" path="res://src/home/garden/seed_data.gd" id="3_ydomk"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gafeo"]
+atlas = ExtResource("2_oopdm")
+region = Rect2(32, 2912, 16, 16)
+
+[resource]
+script = ExtResource("3_ydomk")
+plant_name = "Sunspine"
+crop = ExtResource("1_tvsge")
+level = 13
+xp = 160
+hours = 24.0
+lands = Array[StringName]([&"amberlands"])
+only_there = true
+young = Rect2(240, 2864, 16, 16)
+ripe = Rect2(96, 1552, 16, 16)
+id = &"seed_sunspine"
+display_name = "Sunspine Cuttings"
+icon = SubResource("AtlasTexture_gafeo")
+stack_size = 99
+value = 4
