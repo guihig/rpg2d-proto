@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="ShopData" format=3]
+
+[ext_resource type="Script" path="res://src/items/shop/shop_data.gd" id="1_w67c0"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_wuoe3"]
+[ext_resource type="Resource" path="res://data/items/plain_arrow.tres" id="3_tr68b"]
+[ext_resource type="Resource" path="res://data/items/barbed_arrow.tres" id="4_p37a3"]
+[ext_resource type="Resource" path="res://data/items/superior_potion.tres" id="5_lf7y3"]
+[ext_resource type="Resource" path="res://data/items/noonfire_elixir.tres" id="6_ew4vt"]
+[ext_resource type="Resource" path="res://data/items/palmheart_cordial.tres" id="7_0a2yj"]
+[ext_resource type="Resource" path="res://data/items/salt.tres" id="8_ew4vt"]
+[ext_resource type="Resource" path="res://data/items/flour.tres" id="9_0a2yj"]
+[ext_resource type="Resource" path="res://data/items/egg.tres" id="10_ploq4"]
+[ext_resource type="Resource" path="res://data/items/onion.tres" id="11_s0ts8"]
+[ext_resource type="Resource" path="res://data/items/spices.tres" id="12_xcepi"]
+
+[resource]
+script = ExtResource("1_w67c0")
+id = &"kiln_trader"
+display_name = "Seconds and Thirds"
+greeting = "All of it has a crack somewhere. So have we. Half of it still holds water."
+stock = Array[ExtResource("2_wuoe3")]([ExtResource("3_tr68b"), ExtResource("4_p37a3"), ExtResource("5_lf7y3"), ExtResource("6_ew4vt"), ExtResource("7_0a2yj"), ExtResource("8_ew4vt"), ExtResource("9_0a2yj"), ExtResource("10_ploq4"), ExtResource("11_s0ts8"), ExtResource("12_xcepi")])

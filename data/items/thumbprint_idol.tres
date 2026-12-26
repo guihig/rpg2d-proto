@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_ohm8m"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_nm4lv"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_j8gcv"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_e3rit"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_n7x8k"]
+atlas = ExtResource("2_nm4lv")
+region = Rect2(80, 4064, 16, 16)
+
+[sub_resource type="Resource" id="Resource_1m41d"]
+script = ExtResource("3_j8gcv")
+stat = &"magic"
+flat = 12.0
+
+[sub_resource type="Resource" id="Resource_yjrjo"]
+script = ExtResource("3_j8gcv")
+stat = &"defense"
+flat = 5.0
+
+[sub_resource type="Resource" id="Resource_ocn60"]
+script = ExtResource("3_j8gcv")
+stat = &"max_hp"
+flat = 16.0
+
+[resource]
+script = ExtResource("4_e3rit")
+weapon_type = &"totem"
+modifiers = Array[ExtResource("3_j8gcv")]([SubResource("Resource_1m41d"), SubResource("Resource_yjrjo"), SubResource("Resource_ocn60")])
+affix_pool = ExtResource("1_ohm8m")
+tier = 2
+dropped_by = "the Twelfth Attempt"
+id = &"thumbprint_idol"
+display_name = "Thumbprint Idol"
+icon = SubResource("AtlasTexture_n7x8k")
+rarity = 3
+value = 300
+description = "The first one they made. It was only this big, and it was kind."

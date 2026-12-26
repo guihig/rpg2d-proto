@@ -3,7 +3,7 @@ extends RefCounted
 ## format). A class has a main weapon, a ranged one and two armor pieces in its set:
 ## the first bonus comes with any two of them and the last with any three.
 ##
-## The Amberlands' main weapons (tombs_items.gd LEGENDS) count too.
+## The Amberlands' legendaries (tombs_items.gd and kiln_items.gd) count too.
 ##
 ## The two-piece bonus keeps you alive (legendaries hit harder than epics but
 ## are not tougher), except the warrior's, who is tough enough: it adds speed.
@@ -19,8 +19,11 @@ const DEFS: Dictionary[StringName, Array] = {
 			&"mountainfall",
 			&"noonbreaker",
 			&"final_word",
+			&"sundown_verdict",
 			&"sunforged_helm",
-			&"sunforged_plate"
+			&"sunforged_plate",
+			&"zenith_helm",
+			&"zenith_plate"
 		],
 		[
 			[2, [[&"max_hp", 5], [&"move_speed", 0, 0.05]]],
@@ -36,7 +39,16 @@ const DEFS: Dictionary[StringName, Array] = {
 	[
 		"Flight of the Gale",
 		&"ranger",
-		[&"skysplinter", &"horizons_edge", &"windwhistle", &"galewoven_jerkin", &"galewing_cloak"],
+		[
+			&"skysplinter",
+			&"horizons_edge",
+			&"windwhistle",
+			&"long_afternoon",
+			&"galewoven_jerkin",
+			&"galewing_cloak",
+			&"highwind_jerkin",
+			&"kitewing_cloak"
+		],
 		[
 			[2, [[&"max_hp", 10], [&"defense", 4]]],
 			[
@@ -55,8 +67,11 @@ const DEFS: Dictionary[StringName, Array] = {
 			&"skyglass_staff",
 			&"glass_meridian",
 			&"first_light_quill",
+			&"thirteenth_ray",
 			&"starbrim_hat",
-			&"quiet_stars_robe"
+			&"quiet_stars_robe",
+			&"perihelion_hat",
+			&"perihelion_robe"
 		],
 		[
 			[2, [[&"max_hp", 10], [&"defense", 5]]],
@@ -77,8 +92,11 @@ const DEFS: Dictionary[StringName, Array] = {
 			&"thornkiss",
 			&"minutes_mercy",
 			&"whisperlatch",
+			&"no_shadow",
 			&"nameless_cowl",
-			&"nightweave_leathers"
+			&"nightweave_leathers",
+			&"shadowless_cowl",
+			&"shadowless_leathers"
 		],
 		[
 			[2, [[&"max_hp", 10], [&"move_speed", 0, 0.04]]],
@@ -98,8 +116,11 @@ const DEFS: Dictionary[StringName, Array] = {
 			&"choirbound_rod",
 			&"procession",
 			&"soulthread_wand",
+			&"roll_call",
 			&"lanternhorn_circlet",
-			&"many_voices_vestment"
+			&"many_voices_vestment",
+			&"thousandface_circlet",
+			&"thousandface_vestment"
 		],
 		[
 			[2, [[&"max_hp", 10], [&"defense", 5]]],
@@ -115,7 +136,16 @@ const DEFS: Dictionary[StringName, Array] = {
 	[
 		"The Eldertide",
 		&"druid",
-		[&"eldest_root", &"oldest_rain", &"springwake", &"eldertide_crown", &"heartgrove_robe"],
+		[
+			&"eldest_root",
+			&"oldest_rain",
+			&"springwake",
+			&"first_shade",
+			&"eldertide_crown",
+			&"heartgrove_robe",
+			&"rainroot_crown",
+			&"rainroot_robe"
+		],
 		[
 			[2, [[&"max_hp", 10], [&"max_mp", 10]]],
 			[3, [[&"power", 0, 0.12]], {&"bloom_heal": 0.25}, "Bloom heals 25% more."],

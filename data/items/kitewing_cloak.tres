@@ -1,0 +1,46 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_seu24"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_oeqri"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_0mv6b"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_ixl72"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_222p1"]
+atlas = ExtResource("2_oeqri")
+region = Rect2(48, 3888, 16, 16)
+
+[sub_resource type="Resource" id="Resource_plee0"]
+script = ExtResource("3_0mv6b")
+stat = &"defense"
+flat = 5.0
+
+[sub_resource type="Resource" id="Resource_jufo0"]
+script = ExtResource("3_0mv6b")
+stat = &"attack"
+flat = 4.0
+
+[sub_resource type="Resource" id="Resource_0m3q2"]
+script = ExtResource("3_0mv6b")
+stat = &"crit_chance"
+flat = 0.05
+
+[resource]
+script = ExtResource("4_ixl72")
+slot = 6
+modifiers = Array[ExtResource("3_0mv6b")]([SubResource("Resource_plee0"), SubResource("Resource_jufo0"), SubResource("Resource_0m3q2")])
+affix_pool = ExtResource("1_seu24")
+look = &"kitewing_cloak"
+made_for = &"ranger"
+specials = Dictionary[StringName, float]({
+&"far_foes": 0.12
+})
+power_text = "You deal 12% more damage to far foes."
+set_id = &"flight_of_the_gale"
+tier = 2
+dropped_by = "the Caught Noon"
+id = &"kitewing_cloak"
+display_name = "Kitewing Cloak"
+icon = SubResource("AtlasTexture_222p1")
+rarity = 4
+value = 800
+description = "Hold two corners and jump. Or do not, it is a good cloak either way."

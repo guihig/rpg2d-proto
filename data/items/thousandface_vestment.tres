@@ -1,0 +1,46 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_l1m6h"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_6dcv3"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_avxqy"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_g8u26"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_plyjk"]
+atlas = ExtResource("2_6dcv3")
+region = Rect2(144, 3888, 16, 16)
+
+[sub_resource type="Resource" id="Resource_mgelo"]
+script = ExtResource("3_avxqy")
+stat = &"magic"
+flat = 9.0
+
+[sub_resource type="Resource" id="Resource_b2ros"]
+script = ExtResource("3_avxqy")
+stat = &"defense"
+flat = 5.0
+
+[sub_resource type="Resource" id="Resource_hqsh8"]
+script = ExtResource("3_avxqy")
+stat = &"max_mp"
+flat = 15.0
+
+[resource]
+script = ExtResource("4_g8u26")
+slot = 5
+modifiers = Array[ExtResource("3_avxqy")]([SubResource("Resource_mgelo"), SubResource("Resource_b2ros"), SubResource("Resource_hqsh8")])
+affix_pool = ExtResource("1_l1m6h")
+look = &"thousandface_vestment"
+made_for = &"summoner"
+specials = Dictionary[StringName, float]({
+&"minion_haste": 0.15
+})
+power_text = "Spirits attack 15% faster."
+set_id = &"choir_of_many"
+tier = 2
+dropped_by = "the Caught Noon"
+id = &"thousandface_vestment"
+display_name = "Thousandface Vestment"
+icon = SubResource("AtlasTexture_plyjk")
+rarity = 4
+value = 800
+description = "Every one of them thinks that it is wearing you."

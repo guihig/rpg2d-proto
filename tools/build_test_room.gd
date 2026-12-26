@@ -21,7 +21,9 @@ const ROWS: Array[Vector2i] = [
 	Vector2i(152, 160),
 	Vector2i(171, 171),
 	Vector2i(200, 208),
-	Vector2i(216, 226)
+	Vector2i(216, 226),
+	Vector2i(240, 241),
+	Vector2i(244, 246)
 ]
 ## Physics layer 1 = "world" (see [layer_names] in project.godot).
 const WORLD_LAYER: int = 1
@@ -80,6 +82,9 @@ const SOLID: Array[Vector2i] = [
 	Vector2i(8, 220),
 	Vector2i(9, 220),
 	Vector2i(10, 220),
+	Vector2i(0, 244),
+	Vector2i(1, 244),
+	Vector2i(2, 244),
 ]
 ## Rock that blocks light (cave lights cast shadows, see CaveLighting): the
 ## whole tile, except the cliff rock that build_dungeons.gd places above a
@@ -99,6 +104,8 @@ const OCCLUDE_FULL: Array[Vector2i] = [
 	Vector2i(2, 220),
 	Vector2i(8, 220),
 	Vector2i(10, 220),
+	Vector2i(0, 244),
+	Vector2i(2, 244),
 ]
 const OCCLUDE_TOP_HALF: Array[Vector2i] = [
 	Vector2i(0, 1),
@@ -107,7 +114,8 @@ const OCCLUDE_TOP_HALF: Array[Vector2i] = [
 	Vector2i(1, 156),
 	Vector2i(9, 156),
 	Vector2i(1, 220),
-	Vector2i(9, 220)
+	Vector2i(9, 220),
+	Vector2i(1, 244)
 ]
 ## Props: collider on the bottom part only, so characters can overlap their tops.
 ## Outdoors: signpost (9,27), campfire (7,29). Trees, bushes and rocks are in

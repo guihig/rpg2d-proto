@@ -1,0 +1,46 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_p23ke"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_c2svl"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_kqrl3"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_c4ctc"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_g6fih"]
+atlas = ExtResource("2_c2svl")
+region = Rect2(176, 3888, 16, 16)
+
+[sub_resource type="Resource" id="Resource_yotco"]
+script = ExtResource("3_kqrl3")
+stat = &"magic"
+flat = 8.0
+
+[sub_resource type="Resource" id="Resource_bpkab"]
+script = ExtResource("3_kqrl3")
+stat = &"defense"
+flat = 8.0
+
+[sub_resource type="Resource" id="Resource_to4pn"]
+script = ExtResource("3_kqrl3")
+stat = &"max_hp"
+flat = 16.0
+
+[resource]
+script = ExtResource("4_c4ctc")
+slot = 5
+modifiers = Array[ExtResource("3_kqrl3")]([SubResource("Resource_yotco"), SubResource("Resource_bpkab"), SubResource("Resource_to4pn")])
+affix_pool = ExtResource("1_p23ke")
+look = &"rainroot_robe"
+made_for = &"druid"
+specials = Dictionary[StringName, float]({
+&"mana_regen": 0.3
+})
+power_text = "Mana comes back 30% faster."
+set_id = &"the_eldertide"
+tier = 2
+dropped_by = "the Caught Noon"
+id = &"rainroot_robe"
+display_name = "Rainroot Robe"
+icon = SubResource("AtlasTexture_g6fih")
+rarity = 4
+value = 800
+description = "The desert looks at it and remembers something."

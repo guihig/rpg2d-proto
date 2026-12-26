@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_b0upc"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_d78ad"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_iypks"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_4oe8s"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gbynw"]
+atlas = ExtResource("2_d78ad")
+region = Rect2(32, 4064, 16, 16)
+
+[sub_resource type="Resource" id="Resource_2ekbf"]
+script = ExtResource("3_iypks")
+stat = &"attack"
+flat = 11.0
+
+[sub_resource type="Resource" id="Resource_psjvq"]
+script = ExtResource("3_iypks")
+stat = &"crit_chance"
+flat = 0.1
+
+[resource]
+script = ExtResource("4_4oe8s")
+weapon_type = &"dagger"
+modifiers = Array[ExtResource("3_iypks")]([SubResource("Resource_2ekbf"), SubResource("Resource_psjvq")])
+affix_pool = ExtResource("1_b0upc")
+tier = 2
+dropped_by = "Sister Vitrine"
+id = &"shardfang"
+display_name = "Shardfang"
+icon = SubResource("AtlasTexture_gbynw")
+rarity = 3
+value = 300
+description = "She broke it off the same day she stopped smiling."

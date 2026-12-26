@@ -1,0 +1,40 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_44n76"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_fk2qc"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_jc8cl"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_wci6r"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s43vr"]
+atlas = ExtResource("2_fk2qc")
+region = Rect2(240, 3872, 16, 16)
+
+[sub_resource type="Resource" id="Resource_jcsy2"]
+script = ExtResource("3_jc8cl")
+stat = &"defense"
+flat = 7.0
+
+[sub_resource type="Resource" id="Resource_kwpkx"]
+script = ExtResource("3_jc8cl")
+stat = &"max_hp"
+flat = 16.0
+
+[sub_resource type="Resource" id="Resource_8pxcc"]
+script = ExtResource("3_jc8cl")
+stat = &"attack"
+flat = 1.0
+
+[resource]
+script = ExtResource("4_wci6r")
+slot = 6
+modifiers = Array[ExtResource("3_jc8cl")]([SubResource("Resource_jcsy2"), SubResource("Resource_kwpkx"), SubResource("Resource_8pxcc")])
+affix_pool = ExtResource("1_44n76")
+look = &"ashfall_cloak"
+tier = 2
+dropped_by = "the Caught Noon"
+id = &"ashfall_cloak"
+display_name = "Ashfall Cloak"
+icon = SubResource("AtlasTexture_s43vr")
+rarity = 3
+value = 300
+description = "A hundred years of it came down softly on this."

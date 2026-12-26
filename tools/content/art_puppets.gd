@@ -294,6 +294,18 @@ const BAKED: Array[Array] = [
 		[2, 2, 3, 4, 0],
 		[&"livewire_spaulders", &"leather_jerkin", &"oilskin_trousers", &"trail_boots"]
 	],
+	# Shardrest, in the Kiln
+	["mender", [2, 4, 4, 2, 1], [&"scholars_cap", &"smith_apron", &"travel_trousers", &"sandals"]],
+	[
+		"mask_seller",
+		[3, 1, 0, 4, 2],
+		[&"noonglaze_mantle", &"merchant_apron", &"patched_breeches", &"sandals"]
+	],
+	[
+		"runaway",
+		[1, 3, 5, 0, 0],
+		[&"ashfall_cloak", &"hunters_vest", &"dark_trousers", &"soft_shoes"]
+	],
 ]
 
 ## Icons of plain trousers and boots (on the body they are just recolored legs):

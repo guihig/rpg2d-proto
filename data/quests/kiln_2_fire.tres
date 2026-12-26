@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_12kga"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_eoo8l"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="3_gc66f"]
+
+[sub_resource type="Resource" id="Resource_m4c76"]
+script = ExtResource("1_12kga")
+target = &"old_bellows"
+label = "Old Bellows (north-west)"
+
+[sub_resource type="Resource" id="Resource_my2h4"]
+script = ExtResource("1_12kga")
+target = &"sister_vitrine"
+label = "Sister Vitrine (south-east)"
+
+[sub_resource type="Resource" id="Resource_gtfhh"]
+script = ExtResource("1_12kga")
+target = &"twelfth_attempt"
+label = "The Twelfth Attempt (north-east)"
+
+[resource]
+script = ExtResource("3_gc66f")
+id = &"kiln_2_fire"
+title = "What Keeps It Burning"
+giver = "Mender Sabine"
+objectives = Array[ExtResource("1_12kga")]([SubResource("Resource_m4c76"), SubResource("Resource_my2h4"), SubResource("Resource_gtfhh")])
+requires = Array[StringName]([&"kiln_1_greenware"])
+offer_lines = PackedStringArray("Three things keep that fire in. Breath, and glass, and somebody to stand at the door.", "The bellows were a tool once. Vitrine was my teacher. The Twelfth is made of the others.", "Any two of them down and the last door opens. All three, and it never shuts again.")
+reminder_lines = PackedStringArray("Bellows north-west, Vitrine south-east, the Twelfth north-east. Mind the draft.")
+complete_lines = PackedStringArray("She\'d have hated being kept like that. She always said a pot is for using.")
+reward_gold = 320
+reward_xp = 1800
+reward_gear_rarity = 3
+reward_gear_tier = 2

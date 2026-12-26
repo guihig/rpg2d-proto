@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_u0h2f"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_wrh1k"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_pl2te"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_h7n88"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_30nue"]
+atlas = ExtResource("2_wrh1k")
+region = Rect2(224, 3872, 16, 16)
+
+[sub_resource type="Resource" id="Resource_23ght"]
+script = ExtResource("3_pl2te")
+stat = &"max_mp"
+flat = 14.0
+
+[sub_resource type="Resource" id="Resource_67igl"]
+script = ExtResource("3_pl2te")
+stat = &"move_speed"
+percent = 0.05
+
+[resource]
+script = ExtResource("4_h7n88")
+slot = 8
+modifiers = Array[ExtResource("3_pl2te")]([SubResource("Resource_23ght"), SubResource("Resource_67igl")])
+affix_pool = ExtResource("1_u0h2f")
+look = &"noonglaze_slippers"
+set_id = &"noonglaze"
+tier = 2
+dropped_by = "Old Bellows"
+id = &"noonglaze_slippers"
+display_name = "Noonglaze Slippers"
+icon = SubResource("AtlasTexture_30nue")
+rarity = 3
+value = 300
+description = "For a floor you would rather not touch for long."

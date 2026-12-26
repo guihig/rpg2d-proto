@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="SpellData" format=3]
+
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="1_xu35t"]
+
+[resource]
+script = ExtResource("1_xu35t")
+id = &"caught_noon_slam"
+display_name = "Zenith"
+kind = 3
+cast_time = 0.9
+interruptible = false

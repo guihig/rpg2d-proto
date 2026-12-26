@@ -356,6 +356,12 @@ const RIGS: Dictionary = {
 	&"coilback": {"kind": "crab", "legs": "K12", "wide": 9},
 	&"stormwick": {"kind": "spirit", "motes": "uc", "claws": "", "tail": 1.0},
 	&"knotling": {"kind": "blob"},
+	# The Kiln (kiln.txt).
+	&"kilnhand": {"kind": "folk", "sleeve": "rrR", "hand": "nm", "legs": "K12", "boots": "Kn"},
+	&"crackpot": {"kind": "blob"},
+	&"shardslinger": {"kind": "folk", "sleeve": "678", "hand": "dD", "legs": "rR", "boots": "nm"},
+	&"glazewright":
+	{"kind": "folk", "motes": "uw", "sleeve": "gtT", "hand": "K1", "legs": "gt", "boots": "Kt"},
 }
 
 ## Wing piece for each idle and walk frame of the bat.

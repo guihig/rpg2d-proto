@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_itiem"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_q73nw"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_nwdc5"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_ngo4u"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7n00n"]
+atlas = ExtResource("2_q73nw")
+region = Rect2(192, 3904, 16, 16)
+
+[sub_resource type="Resource" id="Resource_g1yna"]
+script = ExtResource("3_nwdc5")
+stat = &"max_mp"
+flat = 18.0
+
+[resource]
+script = ExtResource("4_ngo4u")
+slot = 9
+weapon_type = &"wand"
+modifiers = Array[ExtResource("3_nwdc5")]([SubResource("Resource_g1yna")])
+shot_damage = 9
+shot_look = &"spirit"
+affix_pool = ExtResource("1_itiem")
+made_for = &"summoner"
+specials = Dictionary[StringName, float]({
+&"minion_power": 0.12
+})
+power_text = "Spirits deal 12% more damage."
+set_id = &"choir_of_many"
+tier = 2
+dropped_by = "the Caught Noon"
+id = &"roll_call"
+display_name = "Roll Call"
+icon = SubResource("AtlasTexture_7n00n")
+rarity = 4
+value = 800
+description = "It says a name, and something answers."

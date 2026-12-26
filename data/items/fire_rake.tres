@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_lquev"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_plqso"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_u1brb"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_kbp34"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5ufen"]
+atlas = ExtResource("2_plqso")
+region = Rect2(0, 4064, 16, 16)
+
+[sub_resource type="Resource" id="Resource_ido7y"]
+script = ExtResource("3_u1brb")
+stat = &"attack"
+flat = 12.0
+
+[sub_resource type="Resource" id="Resource_xbtei"]
+script = ExtResource("3_u1brb")
+stat = &"crit_chance"
+flat = 0.05
+
+[sub_resource type="Resource" id="Resource_o5qmb"]
+script = ExtResource("3_u1brb")
+stat = &"max_hp"
+flat = 8.0
+
+[resource]
+script = ExtResource("4_kbp34")
+weapon_type = &"spear"
+modifiers = Array[ExtResource("3_u1brb")]([SubResource("Resource_ido7y"), SubResource("Resource_xbtei"), SubResource("Resource_o5qmb")])
+affix_pool = ExtResource("1_lquev")
+tier = 2
+dropped_by = "Old Bellows"
+id = &"fire_rake"
+display_name = "Fire Rake"
+icon = SubResource("AtlasTexture_5ufen")
+rarity = 3
+value = 300
+description = "For turning the coals. And the tables."

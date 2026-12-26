@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_8km8w"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_8nx8v"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="3_do0el"]
+
+[sub_resource type="Resource" id="Resource_njufj"]
+script = ExtResource("1_8km8w")
+target = &"greenware"
+count = 4
+label = "Trays of greenware broken"
+
+[sub_resource type="Resource" id="Resource_68ceb"]
+script = ExtResource("1_8km8w")
+target = &"glazewright"
+count = 5
+label = "Glazewrights stopped"
+
+[resource]
+script = ExtResource("3_do0el")
+id = &"kiln_1_greenware"
+title = "Before They Dry"
+giver = "Mender Sabine"
+objectives = Array[ExtResource("1_8km8w")]([SubResource("Resource_njufj"), SubResource("Resource_68ceb")])
+offer_lines = PackedStringArray("I threw pots here for nine years. Good pots. Then they asked for pots with legs.", "What\'s on the trays is still soft. You can stop it with a boot. Later you can\'t.", "Break four trays. And stop five of the glazewrights. The glaze is what wakes them.")
+reminder_lines = PackedStringArray("Trays in the Slip Pits and the Drying Racks. The glazewrights are the shiny ones.")
+complete_lines = PackedStringArray("Four trays. That\'s a company that won\'t stand up. Thank you. I\'ll sweep.")
+reward_gold = 220
+reward_xp = 1200
+reward_gear_rarity = 3
+reward_gear_tier = 2

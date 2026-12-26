@@ -36,6 +36,10 @@ const WAND_LOOKS: Dictionary[StringName, StringName] = {
 	&"glowgut_wand": &"venom",
 	&"humming_wand": &"star",
 	&"skyroot_wand": &"spark",
+	&"meniscus": &"star",
+	&"thirteenth_ray": &"star",
+	&"roll_call": &"spirit",
+	&"first_shade": &"leaf",
 }
 ## id -> as in weapon_content.gd.
 const DEFS: Dictionary[StringName, Array] = {
@@ -232,7 +236,9 @@ const LOOKS: Dictionary[StringName, Array] = {
 		"clapperclaw_peal",
 		"bell_shards",
 		"lock_rivets",
-		"lock_tumblers"
+		"lock_tumblers",
+		"attempt_clods",
+		"attempt_crumble"
 	],
 	&"bone": ["piper_scale", "choir_chord", "hunger_teeth"],
 	&"frost":
@@ -255,7 +261,9 @@ const LOOKS: Dictionary[StringName, Array] = {
 		"wife_halo",
 		"wright_tapers",
 		"wright_candelabra",
-		"wright_gutter"
+		"wright_gutter",
+		"bellows_draft",
+		"bellows_cinders"
 	],
 	&"venom": ["marsh_spiral", "rootknot_spiral", "hunger_belch", "moray_coil"],
 	&"moon":
@@ -278,10 +286,24 @@ const LOOKS: Dictionary[StringName, Array] = {
 		"drum_roll",
 		"taproot_gaze",
 		"queen_court",
-		"mother_tongue"
+		"mother_tongue",
+		"noon_rays",
+		"noon_corona",
+		"noon_unwinding"
 	],
 	&"harpoon": ["wrecker_harpoon"],
-	&"glass": ["glass_shards", "glass_burst", "glass_spiral"],
+	&"glass":
+	[
+		"glass_shards",
+		"glass_burst",
+		"glass_spiral",
+		"slinger_shards",
+		"wright_drip",
+		"wright_crackle",
+		"vitrine_panes",
+		"vitrine_rosette",
+		"vitrine_thread"
+	],
 	&"water":
 	[
 		"brassback_ring",

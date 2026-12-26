@@ -26,7 +26,8 @@ extends RefCounted
 ##   rows 152-153 / 157-158: of the Drowned Belfry, 154-155 / 159-160: of the
 ##           Gullet, row 156: their plain tiles;
 ##   rows 216-217 / 221-222: of the Honeyed Door, 218-219 / 223-224: of the
-##           Rootvault, row 220: their plain tiles
+##           Rootvault, row 220: their plain tiles;
+##   rows 240 / 245: of the Kiln (cobbles 241 / 246), row 244: its plain tiles
 ## Each terrain has two variants (VARIANT_OFFSET rows apart) with different
 ## noise. The noise fades out near tile borders, so any variant meets any other
 ## without a seam and the painter can mix them freely.
@@ -87,6 +88,7 @@ const THEMES: Dictionary[String, Array] = {
 	"gullet": [154, Vector2i(8, 156)],
 	"hive": [216, Vector2i(0, 220)],
 	"vault": [218, Vector2i(8, 220)],
+	"kiln": [240, Vector2i(0, 244)],
 }
 const THEME_TILES: Array[Vector2i] = [
 	Vector2i(0, 0), Vector2i(0, 1), Vector2i(0, 2), Vector2i(0, 4), Vector2i(1, 4)

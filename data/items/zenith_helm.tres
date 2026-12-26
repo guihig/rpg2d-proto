@@ -1,0 +1,46 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_58eef"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_wy5hh"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_4rcgm"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_7ioit"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_eoqkf"]
+atlas = ExtResource("2_wy5hh")
+region = Rect2(0, 3888, 16, 16)
+
+[sub_resource type="Resource" id="Resource_q3k1u"]
+script = ExtResource("3_4rcgm")
+stat = &"defense"
+flat = 9.0
+
+[sub_resource type="Resource" id="Resource_4m1n0"]
+script = ExtResource("3_4rcgm")
+stat = &"attack"
+flat = 3.0
+
+[sub_resource type="Resource" id="Resource_6g2ae"]
+script = ExtResource("3_4rcgm")
+stat = &"max_hp"
+flat = 10.0
+
+[resource]
+script = ExtResource("4_7ioit")
+slot = 3
+modifiers = Array[ExtResource("3_4rcgm")]([SubResource("Resource_q3k1u"), SubResource("Resource_4m1n0"), SubResource("Resource_6g2ae")])
+affix_pool = ExtResource("1_58eef")
+look = &"zenith_helm"
+made_for = &"warrior"
+specials = Dictionary[StringName, float]({
+&"unhurt_foes": 0.12
+})
+power_text = "You deal 12% more damage to foes at full health."
+set_id = &"oath_of_the_sun"
+tier = 2
+dropped_by = "the Caught Noon"
+id = &"zenith_helm"
+display_name = "Zenith Helm"
+icon = SubResource("AtlasTexture_eoqkf")
+rarity = 4
+value = 800
+description = "There is a moment when it casts no shadow. Hit something then."

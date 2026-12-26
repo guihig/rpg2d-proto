@@ -1,0 +1,255 @@
+# The Kiln's sets and the Amberlands' legendary armor worn (GearLooksKiln). Format:
+# see body.txt; "all" and "from=" as in gear_loot.txt.
+
+@ head_gear.kilnforged_helm front 5 2
+...33qqqq32...
+..333FFmn322..
+.33533mm33221.
+.33333mm32221.
+333333mm222111
+333333mm222111
+RYYYYYYYYYYYYR
+2222......111K
+.22........11.
+.1..........K.
+..1........K..
+2221......K222
+222...KK...222
+
+@ head_gear.kilnforged_helm side 5 2
+...33qqqq32...
+..333FFmn322..
+.333333333221.
+.333333332221.
+33333333222111
+33333332222111
+YYYYYYYYYYYYYY
+2222s22221....
+.22ssF211.....
+.12sFF11......
+..11m1111.....
+...111111K....
+......KK......
+
+@ head_gear.kilnforged_helm back 5 2
+...33qqqq32...
+..333Fmmn322..
+.33333mm33221.
+.33333mm32221.
+333333mm222111
+333333mm222111
+YYYYYYmmYYYYYY
+222222mm21111K
+.22222mm11111.
+.12221mm1111K.
+..KKKKKKKKKK..
+...111111KK...
+......KK......
+
+@ circlet.cinderglass_hood front 7 2
+u........u
+Tu..uu..uT
+.Tu.TT.uT.
+..z....z..
+
+@ circlet.cinderglass_hood side 7 2
+u...u..
+Tu..Tu.
+.Tu..Tu
+..z...z
+
+@ circlet.cinderglass_hood back 7 2
+u........u
+Tu..uu..uT
+.Tu.TT.uT.
+....uT....
+....Tu....
+.....T....
+
+@ circlet.noonglaze_cowl front 8 2
+...zz...
+.zYwwYz.
+Y......Y
+
+@ circlet.noonglaze_cowl side 8 2
+...zz..
+.zYwwYz
+Y......
+
+@ circlet.noonglaze_cowl back 10 2
+.YY.
+Y..Y
+.YY.
+
+@ head_gear.zenith_helm front 5 2
+....zwwwzqz...
+..zqwwwwzzRRz.
+.qqqwwwwzzRRR.
+.zqqwwzzzzRRRz
+qqqqzzzzzYRRRR
+qqqqqqYYqRRRRR
+YYYYYYYYYYYYYY
+yyyyy....yyyyy
+RRR........RRr
+.R..........r.
+YY..........YY
+YY..........YY
+YY..........YY
+
+@ head_gear.zenith_helm side 5 2
+....qqqqqww.z.
+..qqqqqqqwwz..
+.qqqqqqqqwwzRz
+.qqqqqqqqwzzR.
+qqqqqqqqqzzzRR
+qqqqqqqqqzzRRR
+YYYYYYYYYYYYYY
+yyyyzyyyyyy...
+RRRzzYRRR.....
+.RRzYYRR......
+..RRyRRR......
+...RRRRRR.....
+.....rrrr.....
+
+@ head_gear.zenith_helm back 5 2
+....qYYYYq....
+..qqYYYYYyRR..
+.qqqYYYYyyRRR.
+.qqqYYYyyyRRR.
+qqqqyyyyyyRRRR
+qqqqqqyyqRRRRR
+YYYYYYYYYYYYYY
+yyyyyyYYyyyyyy
+RRRRRRYYRRRRRr
+.RRRRRYYRRRRr.
+..RRRRYYRRrr..
+...RRRYYRrr...
+.....rrrr.....
+
+@ head_gear.perihelion_hat front 2 2
+........BBBbb.......
+.......wBBcbww......
+......bBBBbwwzY.....
+.....bBccccczzb.....
+..ccYYYYYYYYYYYYBB..
+ccccccccccccccBBBBBb
+BcccwccccBBBBBBBwbbb
+...BBBBBBBBBbbbbb...
+
+@ head_gear.perihelion_hat side 3 2
+.......BBBbb.....
+......wBBcbbbww..
+.....bBBBbbbwwzY.
+....bBcccccbbzz..
+.ccYYYYYYYYYYYYB.
+ccccccccccccBBBBB
+cccwccccBBBBBBBwb
+..BBBBBBBBbbbbb..
+
+@ head_gear.perihelion_hat back 2 2
+........BBBbb.......
+.......wBBcbbb......
+......bBBBbbbb......
+.....bBccccccbb.....
+..ccYYYYYYYYYYYYBB..
+ccccccccccccccBBBBBb
+BcccwccccBBBBBBBwbbb
+...BBBBBBBBBbbbbb...
+
+@ head_gear.thousandface_circlet front 4 2
+....u..ww...u...
+...vP.wwwa.vP...
+AAAvP.wPPa.vPAAa
+AAAvP.wwai.vPAAa
+APPvP.aki9.vPPPa
+akaiPpPi9pPpakai
+aii9pPpPpPpPaii9
+.pppppppppppppp.
+
+@ head_gear.thousandface_circlet side 5 2
+........u.....
+.......vP.wwwa
+..AAAa.vP.wPPa
+..AAAa.vP.wwaa
+..APPa.vP.akai
+pPakaipPpPiii9
+Ppaii9PpPpPpPp
+pppppppppppppp
+
+@ head_gear.thousandface_circlet back 5 2
+...u.......u..
+..vP......vP..
+.AvPa....AvPa.
+.AvPa....AvPa.
+.AvPa....AvPa.
+pakaiPpPpakaiP
+Paii9pPpPaii9p
+pppppppppppppp
+
+@ head_gear.rainroot_crown front 4 2
+....HH....HH....
+.HH.Hh....Hh..H.
+.Hh.GG.ww.GG.HHh
+.GG..mwwwcl...G.
+..l.clwwucl.cln.
+.jlmjljucjljllj.
+jjmmjmjjjjmjmmjl
+.mmmmmmmmmmmmmmn
+
+@ head_gear.rainroot_crown side 4 2
+....HH....HH....
+.HH.Hh....Hh..H.
+.Hh.GG....GGwwHh
+.GG..m....lwwwc.
+..l.cl....lwcuc.
+.jlmjljjjjljucj.
+jjmmjmjjjjmjmmjl
+.mmmmmmmmmmmmmmn
+
+@ head_gear.rainroot_crown back 4 2
+....HH....HH....
+.HH.Hh....Hh..H.
+.Hh.GG....GG.HHh
+.GG..m....l...G.
+..l.cl....l.cln.
+.jlmjljjjjljllj.
+jjmmjmjjjjmjmmjl
+.mmmmmmmmmmmmmmn
+
+@ shoulders.kilnforged_pauldrons all from=shoulders.iron_pauldrons swap=2K,31,4m,5Y
+
+@ torso.kilnforged_plate all from=torso.squire_mail swap=RY,qz,rr,31,42,53,YR,zq
+
+@ head_gear.cinderglass_hood all from=head_gear.shadow_hood swap=1K,26,3r
+
+@ shoulders.cinderglass_spaulders all from=shoulders.iron_pauldrons swap=2g,3t,4T,5u
+
+@ torso.cinderglass_jerkin all from=torso.leather_jerkin swap=j1,0r,lK,nK,Yu
+
+@ head_gear.noonglaze_cowl all from=head_gear.shadow_hood swap=1y,2Y,3z
+
+@ mantle.noonglaze_mantle all from=mantle.moss_mantle swap=hq,GR,gr
+
+@ torso.noonglaze_robe all from=torso.apprentice_robe swap=cz,BY,by,wq,5R,Yr,yr,zq
+
+@ cloak.ashfall_cloak all from=cloak.green_cloak swap=G2,g1,hm
+
+@ mantle.ashfall_cloak all from=mantle.green_cloak swap=hm,qY,Ry
+
+@ torso.zenith_plate all from=torso.squire_mail swap=RY,qz,ry,3r,4R,5q,Yw,zw
+
+@ torso.highwind_jerkin all from=torso.leather_jerkin swap=jw,0c,l5,nB,Yz
+
+@ cloak.kitewing_cloak all from=cloak.green_cloak swap=Gq,gR,hz
+
+@ mantle.kitewing_cloak all from=mantle.green_cloak swap=hw,qz,RY
+
+@ torso.perihelion_robe all from=torso.apprentice_robe swap=cB,Bb,bK,wz,5Y,Yz,yY,zw
+
+@ head_gear.shadowless_cowl all from=head_gear.nameless_cowl swap=1i,2a,3A,pi,Pa,vA,Ki
+
+@ torso.shadowless_leathers all from=torso.shadow_leathers swap=1i,2a,3A,PY,vz,zw
+
+@ torso.thousandface_vestment all from=torso.spirit_robe swap=TP,uv,wA,5a
+
+@ torso.rainroot_robe all from=torso.spirit_robe swap=wh,5G,TB,uc

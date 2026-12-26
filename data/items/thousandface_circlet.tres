@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_kune5"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_wtm6y"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_644fe"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_gt27x"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cullq"]
+atlas = ExtResource("2_wtm6y")
+region = Rect2(128, 3888, 16, 16)
+
+[sub_resource type="Resource" id="Resource_h80ng"]
+script = ExtResource("3_644fe")
+stat = &"magic"
+flat = 6.0
+
+[sub_resource type="Resource" id="Resource_x583v"]
+script = ExtResource("3_644fe")
+stat = &"max_mp"
+flat = 14.0
+
+[resource]
+script = ExtResource("4_gt27x")
+slot = 3
+modifiers = Array[ExtResource("3_644fe")]([SubResource("Resource_h80ng"), SubResource("Resource_x583v")])
+affix_pool = ExtResource("1_kune5")
+look = &"thousandface_circlet"
+made_for = &"summoner"
+specials = Dictionary[StringName, float]({
+&"extra_minions": 1.0
+})
+power_text = "You can keep one more spirit."
+set_id = &"choir_of_many"
+tier = 2
+dropped_by = "the Caught Noon"
+id = &"thousandface_circlet"
+display_name = "Thousandface Circlet"
+icon = SubResource("AtlasTexture_cullq")
+rarity = 4
+value = 800
+description = "They take turns."

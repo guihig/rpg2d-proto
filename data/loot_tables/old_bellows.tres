@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="LootTable" format=3]
+
+[ext_resource type="Script" path="res://src/items/loot_entry.gd" id="1_5fwk5"]
+[ext_resource type="Resource" path="res://data/items/kilnforged_sabatons.tres" id="2_gpymr"]
+[ext_resource type="Resource" path="res://data/items/cinderglass_boots.tres" id="3_gt0jb"]
+[ext_resource type="Resource" path="res://data/items/noonglaze_slippers.tres" id="4_kfpi1"]
+[ext_resource type="Resource" path="res://data/items/fire_rake.tres" id="5_5utlo"]
+[ext_resource type="Resource" path="res://data/items/bellowsmaw.tres" id="6_br3ml"]
+[ext_resource type="Resource" path="res://data/items/flueshot.tres" id="7_hpj5q"]
+[ext_resource type="Script" path="res://src/items/loot_table.gd" id="8_myaac"]
+
+[sub_resource type="Resource" id="Resource_jjlls"]
+script = ExtResource("1_5fwk5")
+item = ExtResource("2_gpymr")
+
+[sub_resource type="Resource" id="Resource_nv6cs"]
+script = ExtResource("1_5fwk5")
+item = ExtResource("3_gt0jb")
+
+[sub_resource type="Resource" id="Resource_m2uov"]
+script = ExtResource("1_5fwk5")
+item = ExtResource("4_kfpi1")
+
+[sub_resource type="Resource" id="Resource_sjiux"]
+script = ExtResource("1_5fwk5")
+item = ExtResource("5_5utlo")
+
+[sub_resource type="Resource" id="Resource_r05bl"]
+script = ExtResource("1_5fwk5")
+item = ExtResource("6_br3ml")
+
+[sub_resource type="Resource" id="Resource_uuhtf"]
+script = ExtResource("1_5fwk5")
+item = ExtResource("7_hpj5q")
+
+[resource]
+script = ExtResource("8_myaac")
+personal = true
+entries = Array[ExtResource("1_5fwk5")]([SubResource("Resource_jjlls"), SubResource("Resource_nv6cs"), SubResource("Resource_m2uov"), SubResource("Resource_sjiux"), SubResource("Resource_r05bl"), SubResource("Resource_uuhtf")])

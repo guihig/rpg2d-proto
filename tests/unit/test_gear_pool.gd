@@ -44,29 +44,26 @@ func test_every_armor_slot_has_common_to_epic() -> void:
 			assert_true(found, "slot %d has rarity %d" % [slot, rarity])
 
 
-## Each tier has its own; tier 2 has weapons only until its raid.
-func test_every_class_has_one_or_two_legendary_weapons_and_armors() -> void:
+func test_every_class_has_legendaries_of_each_tier() -> void:
 	for class_data: ClassData in GameState.all_classes():
-		var weapons: int = 0
-		var amber_weapons: int = 0
-		var ranged: int = 0
-		var armor: int = 0
+		var weapons: Dictionary[int, int] = {}
+		var ranged: Dictionary[int, int] = {}
+		var armor: Dictionary[int, int] = {}
 		for gear: EquipmentData in _gear():
-			if gear.rarity == LEGENDARY and gear.made_for == class_data.id:
-				assert_true(class_data.can_use(gear), "%s for %s" % [gear.id, class_data.id])
-				if gear.tier == 2:
-					assert_false(gear.is_armor(), String(gear.id))
-					amber_weapons += 1
-				elif gear.is_armor():
-					armor += 1
-				elif gear.slot == EquipmentData.Slot.RANGED:
-					ranged += 1
-				else:
-					weapons += 1
-		assert_between(weapons, 1, 2, "%s legendary weapons" % class_data.id)
-		assert_between(amber_weapons, 1, 2, "%s legendary weapons of tier 2" % class_data.id)
-		assert_eq(ranged, 1, "%s legendary bow, crossbow or wand" % class_data.id)
-		assert_between(armor, 1, 2, "%s legendary armor" % class_data.id)
+			if gear.rarity != LEGENDARY or gear.made_for != class_data.id:
+				continue
+			assert_true(class_data.can_use(gear), "%s for %s" % [gear.id, class_data.id])
+			var counts: Dictionary[int, int] = weapons
+			if gear.is_armor():
+				counts = armor
+			elif gear.slot == EquipmentData.Slot.RANGED:
+				counts = ranged
+			counts[gear.tier] = counts.get(gear.tier, 0) + 1
+		for tier: int in [1, 2]:
+			var whose: String = "of tier %d for the %s" % [tier, class_data.id]
+			assert_between(weapons.get(tier, 0), 1, 2, "weapons " + whose)
+			assert_eq(ranged.get(tier, 0), 1, "a bow, crossbow or wand " + whose)
+			assert_between(armor.get(tier, 0), 1, 2, "armor " + whose)
 
 
 func test_only_legendaries_have_a_power_and_all_do() -> void:

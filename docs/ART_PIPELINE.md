@@ -225,7 +225,10 @@ Slots kept the roles of the old placeholder atlas, so maps and scenes didn't mov
 | rows 225–226 | their pools: honey and storm sap (glowing) |
 | rows 227–233 | their props, nests and floor hazards (`art/hive.txt`, `art/vault.txt`) |
 | rows 234–235 | the weapons of the Honeyed Door, then of the Rootvault |
-| rows 236–239 | icons of their armor (`GearLooksUndermaw`, `heroes/gear_undermaw.txt`); the rest is free |
+| rows 236–239 | icons of their armor (`GearLooksUndermaw`, `heroes/gear_undermaw.txt`) |
+| rows 240–241, 244 | the Kiln's stone, floors and plain tiles (ramp `kiln0–9`) |
+| rows 242–243 | icons of its armor (`GearLooksKiln`, `heroes/gear_kiln.txt`) |
+| rows 245–255 | its props, nest and weapons (`art/kiln.txt`); what is left is free |
 
 **Homes** (`assets/sprites/home.png`): the three houses, room tiles, furniture and trophy frames, painted by
 `tools/content/art_home.gd` in build_art; regions in `HomeSheet` (`src/home/home_sheet.gd`).

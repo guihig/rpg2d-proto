@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_nho11"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_hq7ga"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_f8kip"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_rvl2x"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fkhpp"]
+atlas = ExtResource("2_hq7ga")
+region = Rect2(32, 3872, 16, 16)
+
+[sub_resource type="Resource" id="Resource_ytcl8"]
+script = ExtResource("3_f8kip")
+stat = &"defense"
+flat = 16.0
+
+[sub_resource type="Resource" id="Resource_42uis"]
+script = ExtResource("3_f8kip")
+stat = &"attack"
+flat = 3.0
+
+[sub_resource type="Resource" id="Resource_c2nqr"]
+script = ExtResource("3_f8kip")
+stat = &"max_hp"
+flat = 18.0
+
+[resource]
+script = ExtResource("4_rvl2x")
+slot = 5
+modifiers = Array[ExtResource("3_f8kip")]([SubResource("Resource_ytcl8"), SubResource("Resource_42uis"), SubResource("Resource_c2nqr")])
+affix_pool = ExtResource("1_nho11")
+look = &"kilnforged_plate"
+set_id = &"kilnforged"
+tier = 2
+dropped_by = "the Caught Noon"
+id = &"kilnforged_plate"
+display_name = "Kilnforged Plate"
+icon = SubResource("AtlasTexture_fkhpp")
+rarity = 3
+value = 300
+description = "Bricked up at the front, and still warm."

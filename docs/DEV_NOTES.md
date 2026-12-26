@@ -472,7 +472,7 @@ weak spots, and ideas not yet done. Update it when you finish a feature (alongsi
     - Quests: Elder Maribel (a bed and potatoes), Wren (a herb of your own), Reeve Osk (turnips, against Ylva's hotpot),
       Mother Quill (melons).
 
-54. **The Honeyed Door and the Rootvault** (2026-12-25), the Greenmaw's two dungeons, levels 9–10 and
+55. **The Honeyed Door and the Rootvault** (2026-12-25), the Greenmaw's two dungeons, levels 9–10 and
     15–16, both tier 2.
     - The Honeyed Door is a buried palace whose household turned to wax and bees: the village of Waxwick,
       the Waxwright and Sugarpaw (either opens the gate), then the Humming Queen. It hands out the first
@@ -484,6 +484,15 @@ weak spots, and ideas not yet done. Update it when you finish a feature (alongsi
       lands' weapons `LAND_ITEMS`. Move something out before adding more.
     - `test_every_quest_giver_lives_somewhere` kept all scenes' text in every assert and ran out of
       memory with the new maps; it collects the names first now.
+
+56. **The Kiln** (2026-12-26), the Amberlands' raid, levels 15–16, tier 2, one run per in-game day.
+    - Someone is firing a second sun under Redstep Mesa. The village of Shardrest hides those who ran from
+      the ovens; Old Bellows, Sister Vitrine and the Twelfth Attempt come in any order, any two open the
+      firing chamber, and there waits the Caught Noon, with four phases.
+    - Loot: three epic sets (Kilnforged, Cinderglass, Noonglaze), eleven epic weapons, and the legendaries
+      the Amberlands lacked: a ranged weapon and two armor pieces per class. The armor joins the class's
+      legendary set. In a boss's list a legendary armor piece weighs less than an epic one.
+    - Contents of dungeons are listed in `tools/content/dungeon_list.gd` now; `build_content.gd` was full.
 
 ## Design decisions and why
 - **Crafting** (`tools/content/craft_content.gd`):
@@ -788,12 +797,23 @@ The Taproot started at 17500 HP and is at 13200, with weaker shots, fewer spikes
 The ranger's runs differ even with the same seed: it loses once its potions are gone, as it does at the
 King of Hours and Old Hunger.
 
+**The Kiln** (2026-12-26, `autoplay_dungeon.gd`, level 15 in fitting gear):
+| Who | the Caught Noon | notes |
+|---|---|---|
+| warrior, rogue, summoner, druid, mage | 18–63 s | every class cleared full runs |
+| ranger, two full runs after easing | 28–30 s | one try lost |
+| ranger, straight to the last boss, 4 runs | about 57 s | 3 won, 1 lost with the boss at 26% |
+
+Life: Old Bellows 11400, Sister Vitrine 10200, the Twelfth Attempt 11600, the Caught Noon 15400. The last
+two were eased because ranger bots got stuck at them.
+
 ## Known issues / weak spots
 - The ranger bot often runs dry at the last boss of a dungeon (Tombs, Gullet, Rootvault): camps on the
   way eat its potions. A person dodges better, but look here first if rangers complain.
 - The Greenmaw: its first half pays a fifth to a third less XP than regions of the same level elsewhere;
   Fernreach shares the town's tune and Thunderroot shares Drumhollow's. The music was not heard by ear, no person has
-  played it. The same goes for the music of its two dungeons.
+  played it. The same goes for the music of its two dungeons
+  and of the Kiln, which only bots have played.
 - The Skerrows: no dungeon before level 8, so from level 4 to 8 the other lands give better loot; Driftholm and its
   town share a tune, and so do Kelpmoor and Stormshoal. Not heard by ear or played by a person.
 - The Belfry and the Gullet: bots fight at full gear, so the bosses are shorter than the minute they were

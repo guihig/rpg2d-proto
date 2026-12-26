@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_rwwrb"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_q5y77"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_tayxo"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_nkelx"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7q6vo"]
+atlas = ExtResource("2_q5y77")
+region = Rect2(96, 3872, 16, 16)
+
+[sub_resource type="Resource" id="Resource_f7gd8"]
+script = ExtResource("3_tayxo")
+stat = &"defense"
+flat = 6.0
+
+[sub_resource type="Resource" id="Resource_0canh"]
+script = ExtResource("3_tayxo")
+stat = &"crit_chance"
+flat = 0.05
+
+[sub_resource type="Resource" id="Resource_c0f5p"]
+script = ExtResource("3_tayxo")
+stat = &"attack"
+flat = 1.0
+
+[resource]
+script = ExtResource("4_nkelx")
+slot = 4
+modifiers = Array[ExtResource("3_tayxo")]([SubResource("Resource_f7gd8"), SubResource("Resource_0canh"), SubResource("Resource_c0f5p")])
+affix_pool = ExtResource("1_rwwrb")
+look = &"cinderglass_spaulders"
+set_id = &"cinderglass"
+tier = 2
+dropped_by = "the Caught Noon"
+id = &"cinderglass_spaulders"
+display_name = "Cinderglass Spaulders"
+icon = SubResource("AtlasTexture_7q6vo")
+rarity = 3
+value = 300
+description = "What the fire left, and then the wind."
