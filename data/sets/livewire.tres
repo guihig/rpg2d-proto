@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="GearSetData" format=3]
+
+[ext_resource type="Script" path="res://src/items/equipment/set_bonus.gd" id="1_5tpw7"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="2_c7per"]
+[ext_resource type="Script" path="res://src/items/equipment/gear_set_data.gd" id="3_brqwq"]
+
+[sub_resource type="Resource" id="Resource_b0767"]
+script = ExtResource("2_c7per")
+stat = &"crit_chance"
+flat = 0.06
+
+[sub_resource type="Resource" id="Resource_vildt"]
+script = ExtResource("2_c7per")
+stat = &"move_speed"
+percent = 0.03
+
+[sub_resource type="Resource" id="Resource_jtx61"]
+script = ExtResource("1_5tpw7")
+modifiers = Array[ExtResource("2_c7per")]([SubResource("Resource_b0767"), SubResource("Resource_vildt")])
+
+[sub_resource type="Resource" id="Resource_lt4g6"]
+script = ExtResource("2_c7per")
+stat = &"crit_multiplier"
+flat = 0.25
+
+[sub_resource type="Resource" id="Resource_yuqqj"]
+script = ExtResource("1_5tpw7")
+pieces = 3
+modifiers = Array[ExtResource("2_c7per")]([SubResource("Resource_lt4g6")])
+specials = Dictionary[StringName, float]({
+&"attack_speed": 0.08,
+&"dodge_cooldown": -0.15
+})
+text = "Melee attacks are 8% faster and dodges are ready 15% sooner."
+
+[resource]
+script = ExtResource("3_brqwq")
+id = &"livewire"
+display_name = "Livewire"
+pieces = Array[StringName]([&"livewire_mask", &"livewire_spaulders", &"livewire_jerkin", &"livewire_boots"])
+bonuses = Array[ExtResource("1_5tpw7")]([SubResource("Resource_jtx61"), SubResource("Resource_yuqqj")])

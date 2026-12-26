@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="SpellData" format=3]
+
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="1_773oa"]
+
+[resource]
+script = ExtResource("1_773oa")
+id = &"humming_queen_hazard"
+display_name = "Let It Run"
+kind = 3
+power = 1.8
+density = 1.35
+extra = 1

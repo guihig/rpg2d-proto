@@ -1,6 +1,6 @@
 extends SceneTree
 ## Builds the game's art from text sources:
-##   assets/tilesets/world_atlas.png   tiles, props, items, enemies (16×216 grid of 16 px)
+##   assets/tilesets/world_atlas.png   tiles, props, items, enemies (16×240 grid of 16 px)
 ##   assets/tilesets/scenery.png       trees, bushes, rocks, cave mouths, cliffs
 ##   assets/sprites/projectiles.png  the bullets (tools/content/art_projectiles.gd)
 ##   assets/ui/hud.png                 the HUD's wood and brass (tools/content/art_hud.gd)
@@ -43,7 +43,7 @@ const ART_DIR: String = "res://assets/_source/art/"
 const OUT_PATH: String = "res://assets/tilesets/world_atlas.png"
 const HEROES_PATH: String = "res://assets/sprites/characters.png"
 const TILE: int = 16
-const SHEET: Vector2i = Vector2i(16, 216)
+const SHEET: Vector2i = Vector2i(16, 240)
 const BAYER: Array[int] = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5]
 const SHADOW: Color = Color(0.08, 0.04, 0.12)
 

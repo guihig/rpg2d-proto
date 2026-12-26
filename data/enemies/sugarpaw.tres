@@ -1,0 +1,50 @@
+[gd_resource type="Resource" script_class="BossData" format=3]
+
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="1_ohr5h"]
+[ext_resource type="Resource" path="res://data/gathering/body_sugarpaw.tres" id="1_vyean"]
+[ext_resource type="Resource" path="res://data/patterns/bear_shake.tres" id="2_jxfhn"]
+[ext_resource type="Resource" path="res://data/spells/sugarpaw_slam.tres" id="2_vyean"]
+[ext_resource type="Resource" path="res://data/loot_tables/sugarpaw.tres" id="3_vyean"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="4_0ku3a"]
+[ext_resource type="Resource" path="res://data/patterns/bear_roar.tres" id="5_aqby5"]
+[ext_resource type="Script" path="res://src/entities/enemies/boss/boss_data.gd" id="6_uvx4x"]
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="7_vhv7o"]
+
+[sub_resource type="Resource" id="Resource_hch0v"]
+script = ExtResource("7_vhv7o")
+max_hp = 7400
+attack = 4
+defense = 5
+move_speed = 42.0
+crit_chance = 0.0
+
+[resource]
+script = ExtResource("6_uvx4x")
+title = "Sugarpaw"
+phase_thresholds = PackedFloat32Array(0.6, 0.3)
+phase_attacks = Array[PackedStringArray]([PackedStringArray("slam", "charge", "fan"), PackedStringArray("charge", "slam", "charge", "fan", "ring"), PackedStringArray("charge", "charge", "slam", "ring", "charge", "slam")])
+phase_cooldowns = PackedFloat32Array(1.35, 1.1, 0.85)
+phase_speed_bonus = PackedFloat32Array(0, 0.2, 0.4)
+casts = Dictionary[StringName, ExtResource("1_ohr5h")]({
+&"slam": ExtResource("2_vyean")
+})
+fan_pattern = ExtResource("2_jxfhn")
+ring_pattern = ExtResource("5_aqby5")
+slam_radius = 48.0
+slam_damage = 12
+charge_speed = 270.0
+charge_windup = 0.65
+charge_time = 0.55
+charge_damage = 10
+id = &"sugarpaw"
+display_name = "Sugarpaw"
+stats = SubResource("Resource_hch0v")
+xp = 300
+skill_xp_scale = 0.25
+level = 9
+loot_table = ExtResource("3_vyean")
+gold_min = 45
+gold_max = 80
+carcass = ExtResource("1_vyean")
+aggro_range = 400.0
+leash_range = 9999.0

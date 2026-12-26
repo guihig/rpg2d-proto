@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_oywm7"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_0wu34"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_vqc1k"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_c7580"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lchfj"]
+atlas = ExtResource("2_0wu34")
+region = Rect2(16, 3760, 16, 16)
+
+[sub_resource type="Resource" id="Resource_vcfgr"]
+script = ExtResource("3_vqc1k")
+stat = &"attack"
+flat = 12.0
+
+[sub_resource type="Resource" id="Resource_cpa73"]
+script = ExtResource("3_vqc1k")
+stat = &"crit_chance"
+flat = 0.04
+
+[sub_resource type="Resource" id="Resource_5xtvy"]
+script = ExtResource("3_vqc1k")
+stat = &"defense"
+flat = 3.0
+
+[resource]
+script = ExtResource("4_c7580")
+weapon_type = &"sword"
+modifiers = Array[ExtResource("3_vqc1k")]([SubResource("Resource_vcfgr"), SubResource("Resource_cpa73"), SubResource("Resource_5xtvy")])
+affix_pool = ExtResource("1_oywm7")
+tier = 2
+dropped_by = "the Lockkeeper"
+id = &"tumbler"
+display_name = "Tumbler"
+icon = SubResource("AtlasTexture_lchfj")
+rarity = 3
+value = 300
+description = "You hear a click just before it goes in."

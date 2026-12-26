@@ -197,3 +197,11 @@ cw....wwwwww
 .wc...cwwwc.
 ..cw.wwc....
 ....wc......
+
+= honey
+......YYY..
+.y..YYzzzY.
+...yYzzwwzY
+.y.yYYzzwzY
+...yyYYzzY.
+......yyY..

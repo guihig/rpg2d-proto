@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_iqgp7"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_7t4js"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_uwdli"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_c4mbn"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3xu7i"]
+atlas = ExtResource("2_7t4js")
+region = Rect2(48, 3776, 16, 16)
+
+[sub_resource type="Resource" id="Resource_u40c7"]
+script = ExtResource("3_uwdli")
+stat = &"defense"
+flat = 4.0
+
+[sub_resource type="Resource" id="Resource_gs2pc"]
+script = ExtResource("3_uwdli")
+stat = &"max_hp"
+flat = 6.0
+
+[resource]
+script = ExtResource("4_c4mbn")
+slot = 8
+modifiers = Array[ExtResource("3_uwdli")]([SubResource("Resource_u40c7"), SubResource("Resource_gs2pc")])
+affix_pool = ExtResource("1_iqgp7")
+look = &"combplate_boots"
+set_id = &"combplate"
+tier = 2
+dropped_by = "the Waxwright"
+id = &"combplate_boots"
+display_name = "Combplate Boots"
+icon = SubResource("AtlasTexture_3xu7i")
+rarity = 2
+value = 120
+description = "They leave little hexagons."

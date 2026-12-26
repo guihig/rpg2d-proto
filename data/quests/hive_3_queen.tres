@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_v80c7"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_2jsie"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="3_3c2m2"]
+
+[sub_resource type="Resource" id="Resource_piqxy"]
+script = ExtResource("1_v80c7")
+target = &"humming_queen"
+label = "The Humming Queen unseated"
+
+[resource]
+script = ExtResource("3_3c2m2")
+id = &"hive_3_queen"
+title = "An Audience"
+giver = "Chandler Odile"
+objectives = Array[ExtResource("1_v80c7")]([SubResource("Resource_piqxy")])
+requires = Array[StringName]([&"hive_2_household"])
+offer_lines = PackedStringArray("Our wax is hers. We used to say so as a joke.", "Last week a bee came down with a letter. Sealed, polite. She\'d like us to move in.", "Up past the Long Table, through the comb. Tell her we have plans.")
+reminder_lines = PackedStringArray("Past the Long Table. When she hums, stop her, or be somewhere else.")
+complete_lines = PackedStringArray("Listen to that. No hum! I\'ve had that note in my teeth since I was a girl.", "There\'ll be another queen by spring. There always is. Perhaps a smaller one.")
+reward_gold = 180
+reward_xp = 960
+reward_gear_rarity = 3

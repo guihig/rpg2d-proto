@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_wssys"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_v2awh"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_r0pmu"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_f4dyv"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xkni2"]
+atlas = ExtResource("2_v2awh")
+region = Rect2(96, 3760, 16, 16)
+
+[sub_resource type="Resource" id="Resource_xu5sv"]
+script = ExtResource("3_r0pmu")
+stat = &"attack"
+flat = 13.0
+
+[sub_resource type="Resource" id="Resource_8wcdl"]
+script = ExtResource("3_r0pmu")
+stat = &"crit_multiplier"
+flat = 0.15
+
+[sub_resource type="Resource" id="Resource_1cwfm"]
+script = ExtResource("3_r0pmu")
+stat = &"max_hp"
+flat = 10.0
+
+[resource]
+script = ExtResource("4_f4dyv")
+weapon_type = &"sword"
+modifiers = Array[ExtResource("3_r0pmu")]([SubResource("Resource_xu5sv"), SubResource("Resource_8wcdl"), SubResource("Resource_1cwfm")])
+affix_pool = ExtResource("1_wssys")
+tier = 2
+dropped_by = "the Taproot"
+id = &"groundfall"
+display_name = "Groundfall"
+icon = SubResource("AtlasTexture_xkni2")
+rarity = 3
+value = 300
+description = "All lightning wants is to lie down."

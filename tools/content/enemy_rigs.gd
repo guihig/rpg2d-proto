@@ -332,6 +332,30 @@ const RIGS: Dictionary = {
 		"hip_r": [Vector2i(6, 16), Vector2i(13, 16), Vector2i(8, 16)],
 		"hip_l": [Vector2i(13, 16), Vector2i(6, 16), Vector2i(12, 16)],
 	},
+	# The Greenmaw's dungeons (undermaw.txt).
+	&"combguard": {"kind": "folk", "sleeve": "nyY", "hand": "nm", "legs": "nm", "boots": "Kn"},
+	&"nectarsot": {"kind": "blob"},
+	&"candlewife":
+	{"kind": "folk", "motes": "zw", "sleeve": "rRq", "hand": "aA", "legs": "rR", "boots": "9i"},
+	&"grubling": {"kind": "blob"},
+	&"sentry":
+	{
+		"kind": "folk",
+		"sleeve": "fdD",
+		"hand": "tT",
+		"legs": "fd",
+		"boots": "gtT",
+		"leg": 5,
+		"arm": 4,
+		"arm_length": 6,
+		"shoulder_r": [Vector2i(1, 10), Vector2i(19, 10), Vector2i(9, 10)],
+		"shoulder_l": [Vector2i(19, 10), Vector2i(1, 10), Vector2i(12, 10)],
+		"hip_r": [Vector2i(6, 15), Vector2i(13, 15), Vector2i(8, 15)],
+		"hip_l": [Vector2i(13, 15), Vector2i(6, 15), Vector2i(12, 15)],
+	},
+	&"coilback": {"kind": "crab", "legs": "K12", "wide": 9},
+	&"stormwick": {"kind": "spirit", "motes": "uc", "claws": "", "tail": 1.0},
+	&"knotling": {"kind": "blob"},
 }
 
 ## Wing piece for each idle and walk frame of the bat.

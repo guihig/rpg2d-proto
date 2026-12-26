@@ -1,0 +1,197 @@
+# The sets of the Honeyed Door and the Rootvault worn (GearLooksUndermaw). Format:
+# see body.txt; "all" and "from=" as in gear_loot.txt.
+
+@ head_gear.combplate_helm front 5 2
+...nwzwzywn...
+..wwzwwzYyzz..
+.wwzwwzzYYyzY.
+.wzwwwzzzYYyY.
+wzwwwwzzzYYYyy
+wwwwwwzzzzzYYy
+nnnnnnzznnnnnn
+zzz...zz...Yyn
+.zz...zz...yy.
+.Yz........yn.
+..Y........n..
+
+@ head_gear.combplate_helm side 5 2
+...wwzwnnwz...
+..wwzwwzYyzz..
+.wwzwwwzYYyzY.
+.wzwwwzzzYYyY.
+wzwwwwzzzYYYyy
+wwwwwwwzzzzY..
+nnnnnnnnnnnnnn
+zzzzzzzzz.....
+.zzYYzzY......
+.YYYyYYY......
+..YyYYYY......
+.YYnyyyyy.....
+.yn...nn......
+
+@ head_gear.combplate_helm back 5 2
+...nwzwzywn...
+..wwzwyyYyzz..
+.wwzwwyyYYyzY.
+.wzwwwyyzYYyY.
+wzwwwwyyzYYYyy
+wwwwwwyyzzzYYy
+nnnnnnyynnnnnn
+zzzzzzyyzYYYyn
+.zzzzzyyYYYyy.
+.YzzzYyyYyyyn.
+..nnnnnnnnnn..
+...yyyyyynn...
+......nn......
+
+@ head_gear.vigil_crown front 5 2
+.......w......
+....z..z..z...
+.w..z..w..z..w
+.z..w..w..w..z
+.w..w..w..w..w
+.w..w..w..w..w
+YAYYAYYAYYAYYA
+yyyyyyyyyyyyyy
+
+@ head_gear.vigil_crown side 5 2
+......w.......
+...z..z..z....
+w..z..w..z..w.
+z..w..w..w..z.
+w..w..w..w..w.
+w..w..w..w..w.
+AYYAYYAYYAYYAY
+yyyyyyyyyyyyyy
+
+@ head_gear.vigil_crown back 5 2
+.......w......
+....z..z..z...
+.w..z..w..z..w
+.z..w..w..w..z
+.w..w..w..w..w
+.w..w..w..w..w
+YAYYAYYAYYAYYA
+yyyyyyyyyyyyyy
+
+@ head_gear.copperbound_helm front 5 2
+...llluTllm...
+..ljjlTtllmm..
+.lljljjlllmmm.
+.ljjllllllmmm.
+ljjllllllmmmnn
+TTTTTTTTTTTTTT
+ljjl..mm..mnnn
+mll...mm...nnn
+.m....mm....n.
+.m....mm....n.
+..n...mm...n..
+nnnn......nnnn
+nnn...nn...nnn
+
+@ head_gear.copperbound_helm side 5 2
+...llluTllm...
+..ljjlTtllmm..
+.ljjllllllmmm.
+.ljjllllllmmm.
+ljjllllllmmmnn
+TTTTTTTTTTTTTT
+ljjlullmmm....
+mlluuTmmm.....
+.mmuTTmm......
+.mmmtmmm......
+..nmmnnnn.....
+...nnnnnnn....
+......nn......
+
+@ head_gear.copperbound_helm back 5 2
+...llluTllm...
+..ljjlttllmm..
+.ljjllttllmmm.
+.ljjllttllmmm.
+ljjlllttlmmmnn
+TTTTTTttTTTTTT
+ljjlllttmmmnnn
+mljjlmttmmnnnn
+.mmmmmttmnnnn.
+.mmmmmttnnnnn.
+tttttttttttttt
+...nnnnnnnn...
+......nn......
+
+@ circlet.livewire_mask front 6 2
+..u......u..
+.uc.u..u.cu.
+uc..cuuc..cu
+c....cc....c
+
+@ circlet.livewire_mask side 6 2
+..u..u...
+.uc.u.cu.
+uc.uc..cu
+c..c....c
+
+@ circlet.livewire_mask back 6 2
+..u......u..
+.uc.u..u.cu.
+uc..cuuc..cu
+c....cc....c
+.....cu.....
+....uc......
+.....c......
+
+@ head_gear.deepsap_crown front 4 2
+..H..n....l...H.
+..m..m....l..l..
+..m..m....l..l..
+..l..m....l..m..
+..ln.mwwwHl.lm..
+.lllllwwHhlllll.
+llllllHHhGlllllm
+.KKKKKKhGKKKKKK.
+
+@ head_gear.deepsap_crown side 3 2
+..H..n....l...H.
+..m..m....l..l..
+..m..m....l..l..
+..l..m....l..m..
+..ln.m....l.wwwH
+.lllllllllllwwHh
+llllllllllllHHhG
+.KKKKKKKKKKKKhG.
+
+@ head_gear.deepsap_crown back 4 2
+..H..n....l...H.
+..m..m....l..l..
+..m..m....l..l..
+..l..m....l..m..
+..ln.m....l.lm..
+.llllllllllllll.
+lllllllllllllllm
+.KKKKKKKKKKKKKK.
+
+@ shoulders.combplate_pauldrons all from=shoulders.iron_pauldrons swap=2y,3Y,4z,5w
+
+@ torso.combplate_plate all from=torso.squire_mail swap=Rn,qm,rK,3y,4Y,5z,Yn,zw
+
+@ mantle.vigil_mantle all from=mantle.moss_mantle swap=hw,GA,gi
+
+@ torso.vigil_robe all from=torso.apprentice_robe swap=cq,BR,br,wA,5a,YY,yy,zz
+
+@ shoulders.copperbound_pauldrons all from=shoulders.iron_pauldrons swap=2f,3d,4D,5S
+
+@ torso.copperbound_plate all from=torso.squire_mail swap=Rt,qT,rt,3d,4D,5S,Yf,zu
+
+@ head_gear.livewire_mask all from=head_gear.shadow_hood swap=4B,5c
+
+@ shoulders.livewire_spaulders all from=shoulders.iron_pauldrons swap=2K,31,4B,5u
+
+@ torso.livewire_jerkin all from=torso.leather_jerkin swap=j2,03,l1,nK,Yu
+
+@ mantle.deepsap_mantle all from=mantle.moss_mantle swap=hl,Gm,gn
+
+@ torso.deepsap_robe all from=torso.apprentice_robe swap=cG,Bg,bK,wH,5h,Yl,ym,zH
+
+@ cloak.canopy_cape all from=cloak.green_cloak swap=Gm,gn,hh
+
+@ mantle.canopy_cape all from=mantle.green_cloak swap=hG,qH,Rh

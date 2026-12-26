@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_ppsds"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_as187"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_i8nev"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_sd04d"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mu0n0"]
+atlas = ExtResource("2_as187")
+region = Rect2(176, 3760, 16, 16)
+
+[sub_resource type="Resource" id="Resource_x2vml"]
+script = ExtResource("3_i8nev")
+stat = &"crit_chance"
+flat = 0.06
+
+[sub_resource type="Resource" id="Resource_1ioqc"]
+script = ExtResource("3_i8nev")
+stat = &"move_speed"
+percent = 0.02
+
+[resource]
+script = ExtResource("4_sd04d")
+slot = 9
+weapon_type = &"bow"
+modifiers = Array[ExtResource("3_i8nev")]([SubResource("Resource_x2vml"), SubResource("Resource_1ioqc")])
+shot_damage = 8
+affix_pool = ExtResource("1_ppsds")
+tier = 2
+dropped_by = "the Taproot"
+id = &"branchlight"
+display_name = "Branchlight"
+icon = SubResource("AtlasTexture_mu0n0")
+rarity = 3
+value = 300
+description = "Every arrow forks a little on the way."

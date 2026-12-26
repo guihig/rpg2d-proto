@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_ge2j4"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_mhepx"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_xpxfj"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_3vsra"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2wqfg"]
+atlas = ExtResource("2_mhepx")
+region = Rect2(16, 3792, 16, 16)
+
+[sub_resource type="Resource" id="Resource_prgg0"]
+script = ExtResource("3_xpxfj")
+stat = &"magic"
+flat = 4.0
+
+[sub_resource type="Resource" id="Resource_d4sa6"]
+script = ExtResource("3_xpxfj")
+stat = &"max_hp"
+flat = 8.0
+
+[resource]
+script = ExtResource("4_3vsra")
+slot = 4
+modifiers = Array[ExtResource("3_xpxfj")]([SubResource("Resource_prgg0"), SubResource("Resource_d4sa6")])
+affix_pool = ExtResource("1_ge2j4")
+look = &"deepsap_mantle"
+set_id = &"deepsap"
+tier = 2
+dropped_by = "Mother Static"
+id = &"deepsap_mantle"
+display_name = "Deepsap Mantle"
+icon = SubResource("AtlasTexture_2wqfg")
+rarity = 3
+value = 300
+description = "The bark remembers which way is down."

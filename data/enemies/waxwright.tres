@@ -1,0 +1,60 @@
+[gd_resource type="Resource" script_class="BossData" format=3]
+
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="1_8br3v"]
+[ext_resource type="Resource" path="res://data/spells/waxwright_hazard.tres" id="2_egq0j"]
+[ext_resource type="Resource" path="res://data/patterns/wright_tapers.tres" id="2_ksnu8"]
+[ext_resource type="Resource" path="res://data/spells/waxwright_ring.tres" id="3_8icj4"]
+[ext_resource type="Resource" path="res://data/loot_tables/waxwright.tres" id="3_mo0g8"]
+[ext_resource type="Resource" path="res://data/spells/waxwright_spiral.tres" id="4_tta71"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="4_uukwj"]
+[ext_resource type="Resource" path="res://data/patterns/wright_candelabra.tres" id="5_egq0j"]
+[ext_resource type="Resource" path="res://data/spells/waxwright_slam.tres" id="5_tnyql"]
+[ext_resource type="Script" path="res://src/entities/enemies/boss/boss_data.gd" id="6_8icj4"]
+[ext_resource type="Resource" path="res://data/patterns/wright_gutter.tres" id="7_tta71"]
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="8_tnyql"]
+
+[sub_resource type="Resource" id="Resource_hgmu5"]
+script = ExtResource("8_tnyql")
+max_hp = 7200
+attack = 4
+defense = 4
+move_speed = 20.0
+crit_chance = 0.0
+
+[resource]
+script = ExtResource("6_8icj4")
+title = "The Waxwright"
+phase_thresholds = PackedFloat32Array(0.66, 0.33)
+phase_attacks = Array[PackedStringArray]([PackedStringArray("fan", "hazard", "slam"), PackedStringArray("hazard", "ring", "fan", "slam", "hazard"), PackedStringArray("hazard", "spiral", "slam", "hazard", "ring", "fan")])
+phase_cooldowns = PackedFloat32Array(1.35, 1.1, 0.9)
+phase_speed_bonus = PackedFloat32Array(0, 0.15, 0.3)
+casts = Dictionary[StringName, ExtResource("1_8br3v")]({
+&"hazard": ExtResource("2_egq0j"),
+&"ring": ExtResource("3_8icj4"),
+&"slam": ExtResource("5_tnyql"),
+&"spiral": ExtResource("4_tta71")
+})
+fan_pattern = ExtResource("2_ksnu8")
+ring_pattern = ExtResource("5_egq0j")
+spiral_pattern = ExtResource("7_tta71")
+slam_radius = 44.0
+slam_damage = 12
+slam_windup = 0.85
+hazard_count = 4
+hazard_lasts = 3.6
+hazard_slow = 0.4
+hazard_spread = 70.0
+hazard_tint = Color(1, 0.88, 0.66, 1)
+id = &"waxwright"
+display_name = "The Waxwright"
+roles = 5
+voice = &"folk"
+stats = SubResource("Resource_hgmu5")
+xp = 300
+skill_xp_scale = 0.25
+level = 9
+loot_table = ExtResource("3_mo0g8")
+gold_min = 45
+gold_max = 80
+aggro_range = 400.0
+leash_range = 9999.0

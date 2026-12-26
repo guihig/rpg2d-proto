@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="BulletPattern" format=3]
+
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="1_eldfi"]
+
+[resource]
+script = ExtResource("1_eldfi")
+count = 20
+spread_degrees = 360.0
+speed = 66.0
+damage = 5
+waves = 3
+wave_delay = 0.44
+rotation_per_wave_degrees = 9.0
+look = &"spark"
+windup = 0.45

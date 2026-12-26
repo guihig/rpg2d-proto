@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_w2csp"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_hgimh"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_xtd72"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_xsurm"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5avnq"]
+atlas = ExtResource("2_hgimh")
+region = Rect2(32, 3792, 16, 16)
+
+[sub_resource type="Resource" id="Resource_lqgr4"]
+script = ExtResource("3_xtd72")
+stat = &"magic"
+flat = 7.0
+
+[sub_resource type="Resource" id="Resource_tlnju"]
+script = ExtResource("3_xtd72")
+stat = &"defense"
+flat = 6.0
+
+[sub_resource type="Resource" id="Resource_eco4b"]
+script = ExtResource("3_xtd72")
+stat = &"max_hp"
+flat = 13.0
+
+[resource]
+script = ExtResource("4_xsurm")
+slot = 5
+modifiers = Array[ExtResource("3_xtd72")]([SubResource("Resource_lqgr4"), SubResource("Resource_tlnju"), SubResource("Resource_eco4b")])
+affix_pool = ExtResource("1_w2csp")
+look = &"deepsap_robe"
+set_id = &"deepsap"
+tier = 2
+dropped_by = "the Taproot"
+id = &"deepsap_robe"
+display_name = "Deepsap Robe"
+icon = SubResource("AtlasTexture_5avnq")
+rarity = 3
+value = 300
+description = "Stand still in the sun for an hour and you will not need lunch."

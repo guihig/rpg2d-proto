@@ -7,6 +7,7 @@ const GLIDERS: Array[StringName] = [
 	&"shade",
 	&"marsh",
 	&"wisp",
+	&"stormwick",
 	&"sandwraith",
 	&"gull",
 	&"tollshade",

@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="GearSetData" format=3]
+
+[ext_resource type="Script" path="res://src/items/equipment/set_bonus.gd" id="1_jpdp1"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="2_qaec0"]
+[ext_resource type="Script" path="res://src/items/equipment/gear_set_data.gd" id="3_p8rt2"]
+
+[sub_resource type="Resource" id="Resource_8xe6n"]
+script = ExtResource("2_qaec0")
+stat = &"max_mp"
+flat = 14.0
+
+[sub_resource type="Resource" id="Resource_r181h"]
+script = ExtResource("2_qaec0")
+stat = &"max_hp"
+flat = 8.0
+
+[sub_resource type="Resource" id="Resource_iwweb"]
+script = ExtResource("1_jpdp1")
+modifiers = Array[ExtResource("2_qaec0")]([SubResource("Resource_8xe6n"), SubResource("Resource_r181h")])
+
+[sub_resource type="Resource" id="Resource_mqj8g"]
+script = ExtResource("2_qaec0")
+stat = &"power"
+percent = 0.05
+
+[sub_resource type="Resource" id="Resource_087vx"]
+script = ExtResource("1_jpdp1")
+pieces = 3
+modifiers = Array[ExtResource("2_qaec0")]([SubResource("Resource_mqj8g")])
+specials = Dictionary[StringName, float]({
+&"charge_time": -0.1,
+&"mana_regen": 0.15
+})
+text = "Charged attacks are ready 10% sooner and mana comes back 15% faster."
+
+[resource]
+script = ExtResource("3_p8rt2")
+id = &"vigil"
+display_name = "Vigil"
+pieces = Array[StringName]([&"vigil_crown", &"vigil_mantle", &"vigil_robe", &"vigil_slippers"])
+bonuses = Array[ExtResource("1_jpdp1")]([SubResource("Resource_iwweb"), SubResource("Resource_087vx")])

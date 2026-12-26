@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_joqo3"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_ern4v"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_ejqwp"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_t05um"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s82sv"]
+atlas = ExtResource("2_ern4v")
+region = Rect2(80, 3776, 16, 16)
+
+[sub_resource type="Resource" id="Resource_ol78y"]
+script = ExtResource("3_ejqwp")
+stat = &"magic"
+flat = 3.0
+
+[sub_resource type="Resource" id="Resource_urgxh"]
+script = ExtResource("3_ejqwp")
+stat = &"max_hp"
+flat = 4.0
+
+[resource]
+script = ExtResource("4_t05um")
+slot = 4
+modifiers = Array[ExtResource("3_ejqwp")]([SubResource("Resource_ol78y"), SubResource("Resource_urgxh")])
+affix_pool = ExtResource("1_joqo3")
+look = &"vigil_mantle"
+set_id = &"vigil"
+tier = 2
+dropped_by = "the Waxwright"
+id = &"vigil_mantle"
+display_name = "Vigil Mantle"
+icon = SubResource("AtlasTexture_s82sv")
+rarity = 2
+value = 120
+description = "Dripped, not sewn."

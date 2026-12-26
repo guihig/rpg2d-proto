@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Resource" path="res://data/items/honeycomb.tres" id="1_4h1sd"]
+[ext_resource type="Resource" path="res://data/loot_tables/grubling.tres" id="1_nfmpm"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_4h1sd"]
+[ext_resource type="Script" path="res://src/entities/enemies/enemy_data.gd" id="3_h4304"]
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="4_i22dv"]
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="5_spqu1"]
+
+[sub_resource type="Resource" id="Resource_2lim3"]
+script = ExtResource("5_spqu1")
+max_hp = 171
+attack = 7
+defense = 3
+move_speed = 60.0
+crit_chance = 0.0
+
+[resource]
+script = ExtResource("3_h4304")
+id = &"grubling"
+display_name = "Grubling"
+voice = &"critter"
+stats = SubResource("Resource_2lim3")
+xp = 17
+skill_xp_scale = 0.21
+level = 9
+loot_table = ExtResource("1_nfmpm")
+gold_min = 2
+gold_max = 6
+gold_chance = 0.25
+food = ExtResource("1_4h1sd")
+food_chance = 0.15
+aggro_range = 120.0
+leash_range = 230.0
+attack_range = 64.0
+attack_cooldown = 1.4

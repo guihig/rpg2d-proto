@@ -48,6 +48,13 @@ const BOSSES: Array[StringName] = [
 	&"maiden_prow",
 	&"ninth_mate",
 	&"old_hunger",
+	&"waxwright",
+	&"sugarpaw",
+	&"humming_queen",
+	&"lockkeeper",
+	&"mother_static",
+	&"twice_struck",
+	&"taproot",
 ]
 ## How far under the boss's origin it stands (where its shadow lies).
 const GROUND: Array[int] = [
@@ -75,9 +82,47 @@ const GROUND: Array[int] = [
 	18,
 	24,
 	26,
-	26
+	26,
+	28,
+	22,
+	34,
+	28,
+	20,
+	31,
+	28
 ]
 ## Highest painted pixel row of each boss standing still (a test checks it).
 const TOPS: Array[int] = [
-	28, 17, 19, 17, 25, 25, 13, 16, 16, 15, 16, 25, 21, 15, 21, 8, 15, 9, 16, 8, 15, 15, 8, 16, 13
+	28,
+	17,
+	19,
+	17,
+	25,
+	25,
+	13,
+	16,
+	16,
+	15,
+	16,
+	25,
+	21,
+	15,
+	21,
+	8,
+	15,
+	9,
+	16,
+	8,
+	15,
+	15,
+	8,
+	16,
+	13,
+	7,
+	14,
+	10,
+	15,
+	17,
+	9,
+	13,
 ]

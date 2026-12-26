@@ -11,11 +11,21 @@ const CisternItems = preload("res://tools/content/cistern_items.gd")
 const TombsItems = preload("res://tools/content/tombs_items.gd")
 const BelfryItems = preload("res://tools/content/belfry_items.gd")
 const GulletItems = preload("res://tools/content/gullet_items.gd")
+const HiveItems = preload("res://tools/content/hive_items.gd")
+const VaultItems = preload("res://tools/content/vault_items.gd")
 
 
 static func sources() -> Array[GDScript]:
 	return [
-		BurrowsItems, HollowItems, HeartItems, CisternItems, TombsItems, BelfryItems, GulletItems
+		BurrowsItems,
+		HollowItems,
+		HeartItems,
+		CisternItems,
+		TombsItems,
+		BelfryItems,
+		GulletItems,
+		HiveItems,
+		VaultItems
 	]
 
 

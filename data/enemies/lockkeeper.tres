@@ -1,0 +1,57 @@
+[gd_resource type="Resource" script_class="BossData" format=3]
+
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="1_xpgcm"]
+[ext_resource type="Resource" path="res://data/spells/lockkeeper_slam.tres" id="2_22ba7"]
+[ext_resource type="Resource" path="res://data/patterns/lock_rivets.tres" id="2_jlpea"]
+[ext_resource type="Resource" path="res://data/spells/lockkeeper_hazard.tres" id="3_6ft0e"]
+[ext_resource type="Resource" path="res://data/loot_tables/lockkeeper.tres" id="3_22ba7"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="4_6ft0e"]
+[ext_resource type="Resource" path="res://data/patterns/lock_tumblers.tres" id="5_0p4l8"]
+[ext_resource type="Script" path="res://src/entities/enemies/boss/boss_data.gd" id="6_ilc1l"]
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="7_datuk"]
+
+[sub_resource type="Resource" id="Resource_a4f4w"]
+script = ExtResource("7_datuk")
+max_hp = 11200
+attack = 6
+defense = 14
+move_speed = 38.0
+crit_chance = 0.0
+
+[resource]
+script = ExtResource("6_ilc1l")
+title = "The Lockkeeper"
+phase_thresholds = PackedFloat32Array(0.6, 0.3)
+phase_attacks = Array[PackedStringArray]([PackedStringArray("slam", "fan", "charge"), PackedStringArray("slam", "charge", "ring", "slam", "fan"), PackedStringArray("charge", "slam", "hazard", "charge", "ring", "slam")])
+phase_cooldowns = PackedFloat32Array(1.35, 1.1, 0.85)
+phase_speed_bonus = PackedFloat32Array(0, 0.2, 0.45)
+casts = Dictionary[StringName, ExtResource("1_xpgcm")]({
+&"hazard": ExtResource("3_6ft0e"),
+&"slam": ExtResource("2_22ba7")
+})
+fan_pattern = ExtResource("2_jlpea")
+ring_pattern = ExtResource("5_0p4l8")
+slam_radius = 50.0
+slam_damage = 23
+charge_speed = 240.0
+charge_windup = 0.65
+charge_time = 0.55
+charge_damage = 20
+hazard_count = 4
+hazard_radius = 22.0
+hazard_lasts = 0.8
+hazard_damage = 15
+hazard_spread = 64.0
+hazard_tint = Color(0.5, 0.82, 1, 1)
+id = &"lockkeeper"
+display_name = "The Lockkeeper"
+voice = &"stone"
+stats = SubResource("Resource_a4f4w")
+xp = 700
+skill_xp_scale = 0.25
+level = 15
+loot_table = ExtResource("3_22ba7")
+gold_min = 60
+gold_max = 110
+aggro_range = 400.0
+leash_range = 9999.0

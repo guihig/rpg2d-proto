@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="ShopData" format=3]
+
+[ext_resource type="Script" path="res://src/items/shop/shop_data.gd" id="1_r6cdb"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_k0vea"]
+[ext_resource type="Resource" path="res://data/items/plain_arrow.tres" id="3_d12dx"]
+[ext_resource type="Resource" path="res://data/items/barbed_arrow.tres" id="4_uycxr"]
+[ext_resource type="Resource" path="res://data/items/superior_potion.tres" id="5_h757q"]
+[ext_resource type="Resource" path="res://data/items/noonfire_elixir.tres" id="6_bkj12"]
+[ext_resource type="Resource" path="res://data/items/palmheart_cordial.tres" id="7_yqxoy"]
+[ext_resource type="Resource" path="res://data/items/salt.tres" id="8_bkj12"]
+[ext_resource type="Resource" path="res://data/items/flour.tres" id="9_yqxoy"]
+[ext_resource type="Resource" path="res://data/items/egg.tres" id="10_hmpfm"]
+[ext_resource type="Resource" path="res://data/items/onion.tres" id="11_vy8h8"]
+[ext_resource type="Resource" path="res://data/items/spices.tres" id="12_rwyjw"]
+
+[resource]
+script = ExtResource("1_r6cdb")
+id = &"vault_trader"
+display_name = "Ansel's Odds and Ohms"
+greeting = "Everything's earthed. Put your money on the wooden plate, please, not in my hand."
+stock = Array[ExtResource("2_k0vea")]([ExtResource("3_d12dx"), ExtResource("4_uycxr"), ExtResource("5_h757q"), ExtResource("6_bkj12"), ExtResource("7_yqxoy"), ExtResource("8_bkj12"), ExtResource("9_yqxoy"), ExtResource("10_hmpfm"), ExtResource("11_vy8h8"), ExtResource("12_rwyjw")])

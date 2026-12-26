@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_fymlc"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_0sg1d"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_bmuov"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_mrjkw"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xev7b"]
+atlas = ExtResource("2_0sg1d")
+region = Rect2(32, 3760, 16, 16)
+
+[sub_resource type="Resource" id="Resource_dax3h"]
+script = ExtResource("3_bmuov")
+stat = &"attack"
+flat = 10.0
+
+[sub_resource type="Resource" id="Resource_n4bpm"]
+script = ExtResource("3_bmuov")
+stat = &"crit_chance"
+flat = 0.09
+
+[sub_resource type="Resource" id="Resource_slisf"]
+script = ExtResource("3_bmuov")
+stat = &"crit_multiplier"
+flat = 0.1
+
+[resource]
+script = ExtResource("4_mrjkw")
+weapon_type = &"dagger"
+modifiers = Array[ExtResource("3_bmuov")]([SubResource("Resource_dax3h"), SubResource("Resource_n4bpm"), SubResource("Resource_slisf")])
+affix_pool = ExtResource("1_fymlc")
+tier = 2
+dropped_by = "Mother Static"
+id = &"toadtongue"
+display_name = "Toadtongue"
+icon = SubResource("AtlasTexture_xev7b")
+rarity = 3
+value = 300
+description = "Longer than it looks. Quicker, too."

@@ -1,0 +1,66 @@
+[gd_resource type="Resource" script_class="BossData" format=3]
+
+[ext_resource type="Resource" path="res://data/gathering/body_mother_static.tres" id="1_5vkiv"]
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="1_7cuwb"]
+[ext_resource type="Resource" path="res://data/spells/mother_static_ring.tres" id="2_b3g01"]
+[ext_resource type="Resource" path="res://data/patterns/mother_tongue.tres" id="2_ens4g"]
+[ext_resource type="Resource" path="res://data/loot_tables/mother_static.tres" id="3_2nkaj"]
+[ext_resource type="Resource" path="res://data/spells/mother_static_spiral.tres" id="3_5vkiv"]
+[ext_resource type="Resource" path="res://data/spells/mother_static_hazard.tres" id="4_2or6a"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="4_g1i7s"]
+[ext_resource type="Resource" path="res://data/patterns/mother_discharge.tres" id="5_b3g01"]
+[ext_resource type="Resource" path="res://data/spells/mother_static_slam.tres" id="5_janll"]
+[ext_resource type="Script" path="res://src/entities/enemies/boss/boss_data.gd" id="6_5vkiv"]
+[ext_resource type="Resource" path="res://data/patterns/mother_dynamo.tres" id="7_2or6a"]
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="8_janll"]
+
+[sub_resource type="Resource" id="Resource_xmcki"]
+script = ExtResource("8_janll")
+max_hp = 9200
+attack = 6
+defense = 8
+move_speed = 34.0
+crit_chance = 0.0
+
+[resource]
+script = ExtResource("6_5vkiv")
+title = "Mother Static"
+phase_thresholds = PackedFloat32Array(0.66, 0.33)
+phase_attacks = Array[PackedStringArray]([PackedStringArray("slam", "ring", "fan"), PackedStringArray("spiral", "slam", "hazard", "ring", "fan"), PackedStringArray("charge", "ring", "spiral", "slam", "hazard", "fan")])
+phase_cooldowns = PackedFloat32Array(1.35, 1.15, 0.95)
+phase_speed_bonus = PackedFloat32Array(0, 0.12, 0.3)
+casts = Dictionary[StringName, ExtResource("1_7cuwb")]({
+&"hazard": ExtResource("4_2or6a"),
+&"ring": ExtResource("2_b3g01"),
+&"slam": ExtResource("5_janll"),
+&"spiral": ExtResource("3_5vkiv")
+})
+fan_pattern = ExtResource("2_ens4g")
+ring_pattern = ExtResource("5_b3g01")
+spiral_pattern = ExtResource("7_2or6a")
+slam_radius = 50.0
+slam_damage = 18
+slam_windup = 0.85
+charge_speed = 250.0
+charge_windup = 0.7
+charge_time = 0.5
+charge_damage = 19
+hazard_count = 4
+hazard_radius = 23.0
+hazard_lasts = 1.8
+hazard_damage = 9
+hazard_spread = 72.0
+hazard_tint = Color(0.5, 0.82, 1, 1)
+id = &"mother_static"
+display_name = "Mother Static"
+roles = 5
+stats = SubResource("Resource_xmcki")
+xp = 700
+skill_xp_scale = 0.25
+level = 15
+loot_table = ExtResource("3_2nkaj")
+gold_min = 60
+gold_max = 110
+carcass = ExtResource("1_5vkiv")
+aggro_range = 400.0
+leash_range = 9999.0

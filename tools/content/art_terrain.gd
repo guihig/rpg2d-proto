@@ -24,7 +24,9 @@ extends RefCounted
 ##   rows 100-101 / 105-106: rock and cobbles of the Sunken Cistern, 102-103 /
 ##           107-108: of the Hourglass Tombs, row 104: their plain tiles (THEMES);
 ##   rows 152-153 / 157-158: of the Drowned Belfry, 154-155 / 159-160: of the
-##           Gullet, row 156: their plain tiles
+##           Gullet, row 156: their plain tiles;
+##   rows 216-217 / 221-222: of the Honeyed Door, 218-219 / 223-224: of the
+##           Rootvault, row 220: their plain tiles
 ## Each terrain has two variants (VARIANT_OFFSET rows apart) with different
 ## noise. The noise fades out near tile borders, so any variant meets any other
 ## without a seam and the painter can mix them freely.
@@ -83,6 +85,8 @@ const THEMES: Dictionary[String, Array] = {
 	"tomb": [102, Vector2i(8, 104)],
 	"belfry": [152, Vector2i(0, 156)],
 	"gullet": [154, Vector2i(8, 156)],
+	"hive": [216, Vector2i(0, 220)],
+	"vault": [218, Vector2i(8, 220)],
 }
 const THEME_TILES: Array[Vector2i] = [
 	Vector2i(0, 0), Vector2i(0, 1), Vector2i(0, 2), Vector2i(0, 4), Vector2i(1, 4)

@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Resource" path="res://data/loot_tables/knotling.tres" id="1_dyill"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_5j5r1"]
+[ext_resource type="Script" path="res://src/entities/enemies/enemy_data.gd" id="3_fm5ud"]
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="4_gaa47"]
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="5_30gnl"]
+
+[sub_resource type="Resource" id="Resource_8echl"]
+script = ExtResource("5_30gnl")
+max_hp = 306
+attack = 14
+defense = 6
+move_speed = 72.0
+crit_chance = 0.0
+
+[resource]
+script = ExtResource("3_fm5ud")
+id = &"knotling"
+display_name = "Knotling"
+voice = &"plant"
+stats = SubResource("Resource_8echl")
+xp = 34
+skill_xp_scale = 0.2
+level = 15
+loot_table = ExtResource("1_dyill")
+gold_min = 4
+gold_max = 9
+gold_chance = 0.3
+aggro_range = 130.0
+leash_range = 250.0
+attack_range = 66.0

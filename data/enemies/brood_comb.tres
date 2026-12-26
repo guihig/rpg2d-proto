@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Resource" path="res://data/loot_tables/brood_comb.tres" id="1_b2e10"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_fn4dy"]
+[ext_resource type="Script" path="res://src/entities/enemies/enemy_data.gd" id="3_e0yke"]
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="4_mkc28"]
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="5_06w0r"]
+[ext_resource type="Resource" path="res://data/spells/comb_hatching.tres" id="5_fn4dy"]
+
+[sub_resource type="Resource" id="Resource_2xhuq"]
+script = ExtResource("5_06w0r")
+max_hp = 309
+attack = 0
+defense = 4
+move_speed = 0.0
+crit_chance = 0.0
+
+[resource]
+script = ExtResource("3_e0yke")
+id = &"brood_comb"
+display_name = "Brood Comb"
+roles = 4
+voice = &"critter"
+stats = SubResource("Resource_2xhuq")
+xp = 37
+skill_xp_scale = 0.12
+level = 9
+loot_table = ExtResource("1_b2e10")
+gold_chance = 0.0
+aggro_range = 150.0
+spells = Array[ExtResource("4_mkc28")]([ExtResource("5_fn4dy")])

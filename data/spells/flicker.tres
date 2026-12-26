@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="SpellData" format=3]
+
+[ext_resource type="Resource" path="res://data/patterns/wick_flicker.tres" id="1_n2mas"]
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="2_b5l7v"]
+
+[resource]
+script = ExtResource("2_b5l7v")
+id = &"flicker"
+display_name = "Flicker"
+cast_time = 1.0
+pattern = ExtResource("1_n2mas")
+power = 2.2
+density = 1.35

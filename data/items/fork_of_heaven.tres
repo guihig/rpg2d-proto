@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_te1o7"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_fdbpe"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_geb30"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_ldsqq"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_n3un0"]
+atlas = ExtResource("2_fdbpe")
+region = Rect2(64, 3760, 16, 16)
+
+[sub_resource type="Resource" id="Resource_3k025"]
+script = ExtResource("3_geb30")
+stat = &"attack"
+flat = 11.0
+
+[sub_resource type="Resource" id="Resource_j886s"]
+script = ExtResource("3_geb30")
+stat = &"crit_chance"
+flat = 0.06
+
+[sub_resource type="Resource" id="Resource_afd7l"]
+script = ExtResource("3_geb30")
+stat = &"max_hp"
+flat = 6.0
+
+[resource]
+script = ExtResource("4_ldsqq")
+weapon_type = &"spear"
+modifiers = Array[ExtResource("3_geb30")]([SubResource("Resource_3k025"), SubResource("Resource_j886s"), SubResource("Resource_afd7l")])
+affix_pool = ExtResource("1_te1o7")
+tier = 2
+dropped_by = "Ashlar the Twice-Struck"
+id = &"fork_of_heaven"
+display_name = "Fork of Heaven"
+icon = SubResource("AtlasTexture_n3un0")
+rarity = 3
+value = 300
+description = "He was only going to hold it up for a moment."

@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="ShopData" format=3]
+
+[ext_resource type="Script" path="res://src/items/shop/shop_data.gd" id="1_i3kh0"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_4ymjr"]
+[ext_resource type="Resource" path="res://data/items/plain_arrow.tres" id="3_gmalr"]
+[ext_resource type="Resource" path="res://data/items/barbed_arrow.tres" id="4_xi3nl"]
+[ext_resource type="Resource" path="res://data/items/greater_potion.tres" id="5_4guij"]
+[ext_resource type="Resource" path="res://data/items/superior_potion.tres" id="6_lun8e"]
+[ext_resource type="Resource" path="res://data/items/mana_potion.tres" id="7_hqqmi"]
+[ext_resource type="Resource" path="res://data/items/salt.tres" id="8_lun8e"]
+[ext_resource type="Resource" path="res://data/items/flour.tres" id="9_hqqmi"]
+[ext_resource type="Resource" path="res://data/items/egg.tres" id="10_y5nt4"]
+[ext_resource type="Resource" path="res://data/items/onion.tres" id="11_8yvyl"]
+[ext_resource type="Resource" path="res://data/items/spices.tres" id="12_cc1fl"]
+
+[resource]
+script = ExtResource("1_i3kh0")
+id = &"hive_trader"
+display_name = "Barnaby's Comfits"
+greeting = "Sugared, salted or restorative? Please don't touch the walls, they're stock."
+stock = Array[ExtResource("2_4ymjr")]([ExtResource("3_gmalr"), ExtResource("4_xi3nl"), ExtResource("5_4guij"), ExtResource("6_lun8e"), ExtResource("7_hqqmi"), ExtResource("8_lun8e"), ExtResource("9_hqqmi"), ExtResource("10_y5nt4"), ExtResource("11_8yvyl"), ExtResource("12_cc1fl")])

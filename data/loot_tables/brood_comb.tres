@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="LootTable" format=3]
+
+[ext_resource type="Script" path="res://src/items/loot_entry.gd" id="1_gwjh1"]
+[ext_resource type="Resource" path="res://data/loot_tables/potions.tres" id="2_5ckkb"]
+[ext_resource type="Resource" path="res://data/loot_tables/gear_fine.tres" id="3_y1nnp"]
+[ext_resource type="Resource" path="res://data/items/nectarcup.tres" id="4_sdsa7"]
+[ext_resource type="Script" path="res://src/items/loot_table.gd" id="5_1eoad"]
+
+[sub_resource type="Resource" id="Resource_q3pfh"]
+script = ExtResource("1_gwjh1")
+sub_table = ExtResource("2_5ckkb")
+weight = 3
+
+[sub_resource type="Resource" id="Resource_pfui4"]
+script = ExtResource("1_gwjh1")
+sub_table = ExtResource("3_y1nnp")
+weight = 3
+
+[sub_resource type="Resource" id="Resource_uk0mh"]
+script = ExtResource("1_gwjh1")
+item = ExtResource("4_sdsa7")
+weight = 2
+max_count = 2
+
+[resource]
+script = ExtResource("5_1eoad")
+nothing_weight = 10
+entries = Array[ExtResource("1_gwjh1")]([SubResource("Resource_q3pfh"), SubResource("Resource_pfui4"), SubResource("Resource_uk0mh")])

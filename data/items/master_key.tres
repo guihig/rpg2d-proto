@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_imjsb"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_csgav"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_q00yo"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_hr172"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uxodh"]
+atlas = ExtResource("2_csgav")
+region = Rect2(0, 3760, 16, 16)
+
+[sub_resource type="Resource" id="Resource_vl2ye"]
+script = ExtResource("3_q00yo")
+stat = &"attack"
+flat = 12.0
+
+[sub_resource type="Resource" id="Resource_hytft"]
+script = ExtResource("3_q00yo")
+stat = &"max_hp"
+flat = 14.0
+
+[resource]
+script = ExtResource("4_hr172")
+weapon_type = &"axe"
+modifiers = Array[ExtResource("3_q00yo")]([SubResource("Resource_vl2ye"), SubResource("Resource_hytft")])
+affix_pool = ExtResource("1_imjsb")
+tier = 2
+dropped_by = "the Lockkeeper"
+id = &"master_key"
+display_name = "The Master Key"
+icon = SubResource("AtlasTexture_uxodh")
+rarity = 3
+value = 300
+description = "Opens anything, though not always at the hinge."

@@ -1,0 +1,37 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Resource" path="res://data/loot_tables/coilback.tres" id="1_kcbgb"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_4jlis"]
+[ext_resource type="Resource" path="res://data/patterns/coil_arcs.tres" id="3_4jlis"]
+[ext_resource type="Script" path="res://src/entities/enemies/enemy_data.gd" id="3_hpuwi"]
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="4_lhmae"]
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="5_kju5u"]
+
+[sub_resource type="Resource" id="Resource_ve03b"]
+script = ExtResource("5_kju5u")
+max_hp = 387
+attack = 6
+defense = 7
+move_speed = 44.0
+crit_chance = 0.0
+
+[resource]
+script = ExtResource("3_hpuwi")
+id = &"coilback"
+display_name = "Coilback"
+roles = 2
+voice = &"critter"
+stats = SubResource("Resource_ve03b")
+xp = 52
+skill_xp_scale = 0.16
+level = 15
+loot_table = ExtResource("1_kcbgb")
+gold_min = 11
+gold_max = 22
+gold_chance = 0.5
+aggro_range = 165.0
+leash_range = 260.0
+attack_range = 150.0
+attack_cooldown = 1.5
+preferred_distance = 106.0
+patterns = Array[ExtResource("2_4jlis")]([ExtResource("3_4jlis")])

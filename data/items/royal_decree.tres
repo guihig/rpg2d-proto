@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_67hcc"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_bj5ha"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_bn0b6"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_i0b4l"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_deu6f"]
+atlas = ExtResource("2_bj5ha")
+region = Rect2(96, 3744, 16, 16)
+
+[sub_resource type="Resource" id="Resource_ph33g"]
+script = ExtResource("3_bn0b6")
+stat = &"attack"
+flat = 10.0
+
+[sub_resource type="Resource" id="Resource_qynl6"]
+script = ExtResource("3_bn0b6")
+stat = &"crit_chance"
+flat = 0.03
+
+[sub_resource type="Resource" id="Resource_5kvyu"]
+script = ExtResource("3_bn0b6")
+stat = &"max_hp"
+flat = 10.0
+
+[resource]
+script = ExtResource("4_i0b4l")
+weapon_type = &"sword"
+modifiers = Array[ExtResource("3_bn0b6")]([SubResource("Resource_ph33g"), SubResource("Resource_qynl6"), SubResource("Resource_5kvyu")])
+affix_pool = ExtResource("1_67hcc")
+tier = 2
+dropped_by = "the Humming Queen"
+id = &"royal_decree"
+display_name = "Royal Decree"
+icon = SubResource("AtlasTexture_deu6f")
+rarity = 3
+value = 300
+description = "Signed in wax, delivered by hand."

@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="SpellData" format=3]
+
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="1_o52dm"]
+
+[resource]
+script = ExtResource("1_o52dm")
+id = &"humming_queen_slam"
+display_name = "Curtsy"
+kind = 3
+cast_time = 0.8
+interruptible = false

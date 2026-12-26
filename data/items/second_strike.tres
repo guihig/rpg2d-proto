@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_q57hb"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_xymjc"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_354pn"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_gs1o5"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0ha7b"]
+atlas = ExtResource("2_xymjc")
+region = Rect2(80, 3760, 16, 16)
+
+[sub_resource type="Resource" id="Resource_w3fk7"]
+script = ExtResource("3_354pn")
+stat = &"magic"
+flat = 11.0
+
+[sub_resource type="Resource" id="Resource_boo0y"]
+script = ExtResource("3_354pn")
+stat = &"max_mp"
+flat = 20.0
+
+[resource]
+script = ExtResource("4_gs1o5")
+weapon_type = &"rod"
+modifiers = Array[ExtResource("3_354pn")]([SubResource("Resource_w3fk7"), SubResource("Resource_boo0y")])
+affix_pool = ExtResource("1_q57hb")
+tier = 2
+dropped_by = "Ashlar the Twice-Struck"
+id = &"second_strike"
+display_name = "Second Strike"
+icon = SubResource("AtlasTexture_0ha7b")
+rarity = 3
+value = 300
+description = "They say it never happens."

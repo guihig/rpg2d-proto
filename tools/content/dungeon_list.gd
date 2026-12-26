@@ -1,0 +1,14 @@
+extends RefCounted
+## The content builder of every open dungeon, in build order (tools/build_content.gd).
+
+const CONTENT: Array[GDScript] = [
+	preload("res://tools/content/burrows_content.gd"),
+	preload("res://tools/content/hollow_content.gd"),
+	preload("res://tools/content/heart_content.gd"),
+	preload("res://tools/content/cistern_content.gd"),
+	preload("res://tools/content/tombs_content.gd"),
+	preload("res://tools/content/belfry_content.gd"),
+	preload("res://tools/content/gullet_content.gd"),
+	preload("res://tools/content/hive_content.gd"),
+	preload("res://tools/content/vault_content.gd"),
+]

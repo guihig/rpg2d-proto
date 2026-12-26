@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_1vjl2"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_0r0rs"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_v6jpf"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_m5vqk"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_laojx"]
+atlas = ExtResource("2_0r0rs")
+region = Rect2(192, 3760, 16, 16)
+
+[sub_resource type="Resource" id="Resource_y2858"]
+script = ExtResource("3_v6jpf")
+stat = &"max_mp"
+flat = 14.0
+
+[resource]
+script = ExtResource("4_m5vqk")
+slot = 9
+weapon_type = &"wand"
+modifiers = Array[ExtResource("3_v6jpf")]([SubResource("Resource_y2858")])
+shot_damage = 8
+shot_look = &"spark"
+affix_pool = ExtResource("1_1vjl2")
+tier = 2
+dropped_by = "the Taproot"
+id = &"skyroot_wand"
+display_name = "Skyroot Wand"
+icon = SubResource("AtlasTexture_laojx")
+rarity = 3
+value = 300
+description = "One end in the ground, one end in the storm, you in the middle."

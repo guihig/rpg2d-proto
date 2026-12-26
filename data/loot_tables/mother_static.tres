@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="LootTable" format=3]
+
+[ext_resource type="Script" path="res://src/items/loot_entry.gd" id="1_x7wjl"]
+[ext_resource type="Resource" path="res://data/items/copperbound_pauldrons.tres" id="2_uwtua"]
+[ext_resource type="Resource" path="res://data/items/livewire_boots.tres" id="3_84lig"]
+[ext_resource type="Resource" path="res://data/items/deepsap_mantle.tres" id="4_qgu7l"]
+[ext_resource type="Resource" path="res://data/items/toadtongue.tres" id="5_h4bmw"]
+[ext_resource type="Resource" path="res://data/items/croakstone.tres" id="6_x7ma8"]
+[ext_resource type="Script" path="res://src/items/loot_table.gd" id="7_ahx8y"]
+
+[sub_resource type="Resource" id="Resource_omgac"]
+script = ExtResource("1_x7wjl")
+item = ExtResource("2_uwtua")
+
+[sub_resource type="Resource" id="Resource_gp6xx"]
+script = ExtResource("1_x7wjl")
+item = ExtResource("3_84lig")
+
+[sub_resource type="Resource" id="Resource_kjxw1"]
+script = ExtResource("1_x7wjl")
+item = ExtResource("4_qgu7l")
+
+[sub_resource type="Resource" id="Resource_5x2ce"]
+script = ExtResource("1_x7wjl")
+item = ExtResource("5_h4bmw")
+
+[sub_resource type="Resource" id="Resource_qvlxx"]
+script = ExtResource("1_x7wjl")
+item = ExtResource("6_x7ma8")
+
+[resource]
+script = ExtResource("7_ahx8y")
+personal = true
+entries = Array[ExtResource("1_x7wjl")]([SubResource("Resource_omgac"), SubResource("Resource_gp6xx"), SubResource("Resource_kjxw1"), SubResource("Resource_5x2ce"), SubResource("Resource_qvlxx")])

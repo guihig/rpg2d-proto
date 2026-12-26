@@ -270,6 +270,30 @@ const BAKED: Array[Array] = [
 		[2, 1, 5, 1, 1],
 		[&"kettle_helm", &"thunderhide_cape", &"hunters_vest", &"barkmail_greaves", &"trail_boots"]
 	],
+	# Waxwick, in the Honeyed Door
+	["chandler", [1, 1, 3, 0, 1], [&"vigil_mantle", &"smith_apron", &"elder_dress", &"soft_shoes"]],
+	[
+		"comfit_seller",
+		[2, 0, 5, 3, 3],
+		[&"feathered_cap", &"merchant_apron", &"patched_breeches", &"soft_shoes"]
+	],
+	["wick_child", [0, 3, 2, 2, 0], [&"hunters_vest", &"patched_breeches", &"sandals"]],
+	# Earthing, in the Rootvault
+	[
+		"grounder",
+		[3, 4, 4, 1, 1],
+		[&"copperbound_pauldrons", &"oilskin_coat", &"travel_trousers", &"trail_boots"]
+	],
+	[
+		"coppermonger",
+		[1, 5, 1, 0, 3],
+		[&"kettle_helm", &"merchant_apron", &"dark_trousers", &"trail_boots"]
+	],
+	[
+		"apprentice",
+		[2, 2, 3, 4, 0],
+		[&"livewire_spaulders", &"leather_jerkin", &"oilskin_trousers", &"trail_boots"]
+	],
 ]
 
 ## Icons of plain trousers and boots (on the body they are just recolored legs):

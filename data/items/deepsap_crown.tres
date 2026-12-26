@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_bwb3e"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_4gc87"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_jgx87"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_8323p"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fs2lm"]
+atlas = ExtResource("2_4gc87")
+region = Rect2(0, 3792, 16, 16)
+
+[sub_resource type="Resource" id="Resource_y2x25"]
+script = ExtResource("3_jgx87")
+stat = &"magic"
+flat = 5.0
+
+[sub_resource type="Resource" id="Resource_swhae"]
+script = ExtResource("3_jgx87")
+stat = &"max_mp"
+flat = 14.0
+
+[resource]
+script = ExtResource("4_8323p")
+slot = 3
+modifiers = Array[ExtResource("3_jgx87")]([SubResource("Resource_y2x25"), SubResource("Resource_swhae")])
+affix_pool = ExtResource("1_bwb3e")
+look = &"deepsap_crown"
+set_id = &"deepsap"
+tier = 2
+dropped_by = "the Taproot"
+id = &"deepsap_crown"
+display_name = "Deepsap Crown"
+icon = SubResource("AtlasTexture_fs2lm")
+rarity = 3
+value = 300
+description = "It is still growing. Mind the doorways."

@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_nb32x"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_c88fn"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_iv5eb"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_fg5mv"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o406k"]
+atlas = ExtResource("2_c88fn")
+region = Rect2(16, 3744, 16, 16)
+
+[sub_resource type="Resource" id="Resource_s5vgo"]
+script = ExtResource("3_iv5eb")
+stat = &"attack"
+flat = 7.0
+
+[sub_resource type="Resource" id="Resource_bwfip"]
+script = ExtResource("3_iv5eb")
+stat = &"crit_chance"
+flat = 0.06
+
+[resource]
+script = ExtResource("4_fg5mv")
+weapon_type = &"dagger"
+modifiers = Array[ExtResource("3_iv5eb")]([SubResource("Resource_s5vgo"), SubResource("Resource_bwfip")])
+affix_pool = ExtResource("1_nb32x")
+tier = 2
+dropped_by = "Sugarpaw"
+id = &"sweet_tooth"
+display_name = "Sweet Tooth"
+icon = SubResource("AtlasTexture_o406k")
+rarity = 2
+value = 120
+description = "His last one. Do not lick it."

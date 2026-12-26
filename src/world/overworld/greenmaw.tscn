@@ -76,6 +76,14 @@ region = Rect2(160, 480, 16, 16)
 atlas = ExtResource("sheet")
 region = Rect2(80, 112, 16, 16)
 
+[sub_resource type="AtlasTexture" id="tex_HiveEntrance"]
+atlas = ExtResource("scenery")
+region = Rect2(336, 176, 48, 48)
+
+[sub_resource type="AtlasTexture" id="tex_VaultEntrance"]
+atlas = ExtResource("scenery")
+region = Rect2(384, 176, 48, 48)
+
 [node name="Overworld" type="Node2D"]
 script = ExtResource("overworld")
 land = &"greenmaw"
@@ -1112,8 +1120,8 @@ stands = PackedVector2Array(1064, -152, 1144, -136)
 script = ExtResource("fishing")
 data = ExtResource("gather_fish_snapleaf")
 count = 2
-spots = PackedVector2Array(3464, -312, 3432, 520, 2856, -440, 2408, -616, 2504, -216, 2984, -504, 3464, -120, 2088, -472)
-stands = PackedVector2Array(3464, -280, 3432, 488, 2824, -440, 2408, -584, 2504, -184, 2984, -536, 3432, -120, 2088, -504)
+spots = PackedVector2Array(3464, -312, 2856, -440, 2408, -616, 2504, -216, 2984, -504, 3464, -120, 2088, -472, 2696, 568)
+stands = PackedVector2Array(3464, -280, 2824, -440, 2408, -584, 2504, -184, 2984, -536, 3432, -120, 2088, -504, 2696, 536)
 
 [node name="Fishing6" type="Node2D" parent="World"]
 script = ExtResource("fishing")
@@ -1156,6 +1164,24 @@ script = ExtResource("rest")
 position = Vector2(1400.0, -1432.0)
 script = ExtResource("rest")
 
+[node name="HiveEntrance" parent="World" instance=ExtResource("gate")]
+position = Vector2(3368.0, 392.0)
+target_scene = "res://src/world/dungeons/hive.tscn"
+target_spawn = &"FromHub"
+prompt = "Enter"
+title = "The Honeyed Door"
+behind = false
+texture = SubResource("tex_HiveEntrance")
+
+[node name="VaultEntrance" parent="World" instance=ExtResource("gate")]
+position = Vector2(8.0, -1368.0)
+target_scene = "res://src/world/dungeons/vault.tscn"
+target_spawn = &"FromHub"
+prompt = "Enter"
+title = "The Rootvault"
+behind = false
+texture = SubResource("tex_VaultEntrance")
+
 [node name="Ferry" parent="World" instance=ExtResource("gate")]
 position = Vector2(-232.0, 152.0)
 script = ExtResource("ferry")
@@ -1178,6 +1204,12 @@ position = Vector2(344.0, 248.0)
 
 [node name="Harbor" type="Marker2D" parent="Spawns"]
 position = Vector2(-200.0, 168.0)
+
+[node name="FromHive" type="Marker2D" parent="Spawns"]
+position = Vector2(3368.0, 440.0)
+
+[node name="FromVault" type="Marker2D" parent="Spawns"]
+position = Vector2(8.0, -1320.0)
 
 [node name="WaystoneVinewharf" type="Marker2D" parent="Spawns"]
 position = Vector2(344.0, 248.0)

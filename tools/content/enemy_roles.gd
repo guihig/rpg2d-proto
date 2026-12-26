@@ -112,6 +112,16 @@ const TOUGHNESS: Dictionary[StringName, int] = {
 	&"stormquill": 8,
 	&"sparktoad": 9,
 	&"rootwarden": 18,
+	&"combguard": 10,
+	&"nectar_sot": 7,
+	&"candlewife": 8,
+	&"grubling": 6,
+	&"brood_comb": 11,
+	&"copper_sentry": 14,
+	&"coilback": 9,
+	&"stormwick": 10,
+	&"knotling": 7,
+	&"spark_knot": 12,
 }
 ## A tougher enemy is worth more XP, by this share of how much longer it lives.
 const TOUGH_XP: float = 0.09
@@ -207,6 +217,23 @@ const ROLES: Dictionary[StringName, int] = {
 	&"stormquill": RANGED,
 	&"sparktoad": CASTER,
 	&"rootwarden": MELEE,
+	&"combguard": MELEE,
+	&"nectar_sot": RANGED,
+	&"candlewife": CASTER,
+	&"grubling": MELEE,
+	&"brood_comb": CASTER,
+	&"copper_sentry": MELEE,
+	&"coilback": RANGED,
+	&"stormwick": CASTER,
+	&"knotling": MELEE,
+	&"spark_knot": CASTER,
+	&"waxwright": MELEE | CASTER,
+	&"sugarpaw": MELEE,
+	&"humming_queen": MELEE | CASTER,
+	&"lockkeeper": MELEE,
+	&"mother_static": MELEE | CASTER,
+	&"twice_struck": MELEE | CASTER,
+	&"taproot": MELEE | CASTER,
 	&"clapperclaw": MELEE,
 	&"drowned_organist": CASTER,
 	&"thirteenth_bell": MELEE | CASTER,
@@ -313,6 +340,23 @@ const VOICES: Dictionary[StringName, StringName] = {
 	&"stormquill": &"bat",
 	&"sparktoad": &"beast",
 	&"rootwarden": &"plant",
+	&"combguard": &"folk",
+	&"nectar_sot": &"bat",
+	&"candlewife": &"folk",
+	&"grubling": &"critter",
+	&"brood_comb": &"critter",
+	&"copper_sentry": &"stone",
+	&"coilback": &"critter",
+	&"stormwick": &"spirit",
+	&"knotling": &"plant",
+	&"spark_knot": &"plant",
+	&"waxwright": &"folk",
+	&"sugarpaw": &"beast",
+	&"humming_queen": &"bat",
+	&"lockkeeper": &"stone",
+	&"mother_static": &"beast",
+	&"twice_struck": &"spirit",
+	&"taproot": &"plant",
 }
 ## Enemy id -> the patterns (data/patterns/) of its quick shots.
 const SHOTS: Dictionary[StringName, Array] = {
@@ -332,6 +376,8 @@ const SHOTS: Dictionary[StringName, Array] = {
 	&"dartling": ["dartling_darts"],
 	&"honeyguard": ["honeyguard_sting"],
 	&"stormquill": ["quill_fan"],
+	&"nectar_sot": ["sot_spit"],
+	&"coilback": ["coil_arcs"],
 }
 ## Enemy id -> its spells, the most wanted first:
 ## [id, name, kind, cast seconds, own cooldown, {field: value}].
@@ -547,6 +593,27 @@ const SPELLS: Dictionary[StringName, Array] = {
 	],
 	&"barnacle_clutch": [["barnacle_hatching", "Hatching", SPECIAL, 1.8, 0.0, {}]],
 	&"polyp_clutch": [["polyp_hatching", "Budding", SPECIAL, 1.8, 0.0, {}]],
+	&"candlewife":
+	[
+		["relight", "Relight", MEND, 1.9, 9.0, {"heal_share": 0.6, "reach": 130.0}],
+		["halo", "Halo", BOLTS, 1.5, 6.0, {"pattern": "wife_halo"}],
+		["tallow_dart", "Tallow Dart", BOLTS, 1.0, 0.0, {"pattern": "wife_flames"}],
+	],
+	&"stormwick":
+	[
+		[
+			"grounding",
+			"Grounding",
+			GROUND,
+			1.4,
+			8.0,
+			{"count": 5, "lasts": 2.6, "slow": 0.35, "damage": 14, "tint": Color(0.5, 0.82, 1.0)}
+		],
+		["surge", "Surge", BOLTS, 1.5, 6.0, {"pattern": "wick_surge"}],
+		["flicker", "Flicker", BOLTS, 1.0, 0.0, {"pattern": "wick_flicker"}],
+	],
+	&"brood_comb": [["comb_hatching", "Hatching", SPECIAL, 1.8, 0.0, {}]],
+	&"spark_knot": [["knot_hatching", "Shedding", SPECIAL, 1.8, 0.0, {}]],
 }
 ## Boss id -> its attacks with a cast bar: [attack, name, cast seconds, breakable].
 const BOSS_CASTS: Dictionary[StringName, Array] = {
@@ -622,6 +689,42 @@ const BOSS_CASTS: Dictionary[StringName, Array] = {
 		["spiral", "The Lantern Turns", 1.6, true],
 		["hazard", "It Comes Back Up", 1.5, true],
 		["slam", "Swallow", 0.85, false]
+	],
+	&"waxwright":
+	[
+		["hazard", "The Long Pour", 1.4, true],
+		["ring", "All Candles Lit", 1.3, true],
+		["spiral", "Guttering", 1.5, true],
+		["slam", "Seal of the House", 0.85, false]
+	],
+	&"sugarpaw": [["slam", "Pot Lid", 0.8, false]],
+	&"humming_queen":
+	[
+		["spiral", "The Hum", 1.6, true],
+		["ring", "Court Is Called", 1.4, true],
+		["hazard", "Let It Run", 1.4, true],
+		["slam", "Curtsy", 0.8, false]
+	],
+	&"lockkeeper": [["slam", "Lockdown", 0.8, false], ["hazard", "Trip the Wards", 1.2, false]],
+	&"mother_static":
+	[
+		["ring", "Discharge", 1.3, true],
+		["spiral", "Dynamo", 1.5, true],
+		["hazard", "Wet Floor", 1.4, true],
+		["slam", "Belly Flop", 0.85, false]
+	],
+	&"twice_struck":
+	[
+		["spiral", "Third Strike", 1.5, true],
+		["hazard", "Call It Down", 1.2, true],
+		["slam", "Ground Wire", 0.75, false]
+	],
+	&"taproot":
+	[
+		["spiral", "The Eye Opens", 1.6, true],
+		["ring", "A Thousand Storms", 1.4, true],
+		["hazard", "Upheaval", 1.5, true],
+		["slam", "Take Root", 0.9, false]
 	],
 }
 

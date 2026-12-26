@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_iwgol"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_8w4lh"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_kqgab"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_pbalr"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_m3wh7"]
+atlas = ExtResource("2_8w4lh")
+region = Rect2(128, 3744, 16, 16)
+
+[sub_resource type="Resource" id="Resource_x2dtu"]
+script = ExtResource("3_kqgab")
+stat = &"crit_chance"
+flat = 0.05
+
+[resource]
+script = ExtResource("4_pbalr")
+slot = 9
+weapon_type = &"bow"
+modifiers = Array[ExtResource("3_kqgab")]([SubResource("Resource_x2dtu")])
+shot_damage = 5
+affix_pool = ExtResource("1_iwgol")
+tier = 2
+dropped_by = "the Waxwright"
+id = &"dronestring"
+display_name = "Dronestring"
+icon = SubResource("AtlasTexture_m3wh7")
+rarity = 2
+value = 120
+description = "One low note. The arrow is almost an afterthought."

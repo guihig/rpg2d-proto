@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="SpellData" format=3]
+
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="1_xh4m7"]
+
+[resource]
+script = ExtResource("1_xh4m7")
+id = &"twice_struck_hazard"
+display_name = "Call It Down"
+kind = 3
+cast_time = 1.2
+power = 1.8
+density = 1.35
+extra = 1

@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="SpellData" format=3]
+
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="1_7ju85"]
+
+[resource]
+script = ExtResource("1_7ju85")
+id = &"lockkeeper_slam"
+display_name = "Lockdown"
+kind = 3
+cast_time = 0.8
+interruptible = false

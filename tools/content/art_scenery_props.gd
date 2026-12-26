@@ -51,6 +51,8 @@ func paint(sheet: Image) -> void:
 	_cave(sheet, &"cave_tombs")
 	_cave(sheet, &"cave_belfry")
 	_cave(sheet, &"cave_gullet")
+	_cave(sheet, &"cave_hive")
+	_cave(sheet, &"cave_vault")
 	var amber: Amber = Amber.new(_art, self)
 	amber.paint(sheet)
 	var harbor: Harbor = Harbor.new(_art, self, amber)
@@ -405,6 +407,14 @@ func _cave(sheet: Image, name: StringName) -> void:
 		&"cave_gullet":
 			_opening(image, 14.0, 13, false)
 			_gullet_front(image)
+		&"cave_hive":
+			_opening(image, 9.0, 16, false)
+			_arch(image, "hive", 9.0, 16)
+			_hive_front(image)
+		&"cave_vault":
+			_opening(image, 10.0, 15, false)
+			_arch(image, "vault", 10.0, 15)
+			_vault_front(image)
 	_doorstep(image)
 	sheet.blit_rect(image, Rect2i(Vector2i.ZERO, CAVE), Sheet.CAVES[name] * TILE)
 
@@ -623,6 +633,60 @@ func _gullet_front(image: Image) -> void:
 				_dot(teeth, x, tooth[1] + i * signi(tooth[2]), key)
 	_outline(teeth, Color("5a3a34"))
 	image.blend_rect(teeth, Rect2i(Vector2i.ZERO, CAVE), Vector2i.ZERO)
+
+
+## The Honeyed Door: the palace's front, comb all over it, and honey in the doorway.
+func _hive_front(image: Image) -> void:
+	for y: int in range(28, FACE_FOOT):
+		for x: int in range(17, 31):
+			if (x * 5 + y * 3) % 7 == 0:
+				_dot(image, x, y, Color("e0962c"))
+	for x: int in [6, 37]:
+		_pillar(image, x, 5, 8, "hive")
+	var comb: Image = _canvas(CAVE)
+	for y: int in range(1, 18):
+		for x: int in range(5, 43):
+			var off: Vector2 = Vector2((x - 23.5) / 19.0, (y - 10.0) / 9.0)
+			if off.length() > 1.0 or _in_arch(x, y, 9.0, 16):
+				continue
+			var row: int = y / 4
+			var wall: bool = y % 4 == 0 or (x + row % 2 * 2) % 5 == 0
+			var step: int = 2 if wall else (5 if off.x + off.y < 0.1 else 4)
+			_dot(comb, x, y, _color("hive", step))
+	for drip: Array in [[10, 16, 7], [16, 17, 4], [31, 17, 5], [37, 15, 9]]:
+		for i: int in drip[2]:
+			_dot(comb, drip[0], drip[1] + i, Color("ffd860"))
+			_dot(comb, drip[0] + 1, drip[1] + i, Color("d9952b"))
+	_outline(comb, _color("hive", 0))
+	image.blend_rect(comb, Rect2i(Vector2i.ZERO, CAVE), Vector2i.ZERO)
+
+
+## The Rootvault: a copper door frame gone green, with roots through it.
+func _vault_front(image: Image) -> void:
+	for y: int in range(28, FACE_FOOT):
+		for x: int in range(16, 32):
+			if (x * 7 + y * 3) % 11 == 0:
+				_dot(image, x, y, Color("5fb0ec"))
+	var frame: Image = _canvas(CAVE)
+	for y: int in range(2, FACE_FOOT):
+		for x: int in range(4, 44):
+			if _in_arch(x, y, 11.0, 13) or not _in_arch(x, y, 16.0, 6):
+				continue
+			var green: bool = (x * 3 + y * 5) % 9 < 2
+			var copper: Color = Color("c08058") if x < 24 and y < 26 else Color("8a5238")
+			_dot(frame, x, y, Color("3bb8b0") if green else copper)
+	_outline(frame, Color("56281e"))
+	image.blend_rect(frame, Rect2i(Vector2i.ZERO, CAVE), Vector2i.ZERO)
+	var roots: Image = _canvas(CAVE)
+	for root: Array in [[7, 2, 1.0], [15, 0, -0.8], [33, 0, 0.7], [41, 2, -0.9]]:
+		for y: int in range(root[1], FACE_FOOT - 4):
+			var bend: float = root[2] * sin(y * 0.24) * 2.6
+			for i: int in 3:
+				var lit: bool = i == 1 and y % 13 > 7
+				var bark: Color = Color(["a0663a", "74432a", "4a2a1e"][i])
+				_dot(roots, roundi(root[0] + bend) + i, y, Color("9ff5e6") if lit else bark)
+	_outline(roots, Color("241824"))
+	image.blend_rect(roots, Rect2i(Vector2i.ZERO, CAVE), Vector2i.ZERO)
 
 
 func _pillar(image: Image, at: int, wide: int, top: int, ramp: String) -> void:

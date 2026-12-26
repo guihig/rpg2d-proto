@@ -56,7 +56,8 @@ Two regions can share a piece: `Soundscape.SHARED` (Saltwind Coast plays Palmsha
 plays Gildsand's, Driftholm's fields the town's, Stormshoal Kelpmoor's, Fernreach the piece of
 Vinewharf, Thunderroot Drumhollow's). The Amberlands have their own background sound, `shore` and `dunes`;
 their dungeons have a piece each (`cistern`, `tombs`) over the older cave sounds, and so have the
-Drowned Belfry (`belfry`, a waltz) and the Gullet (`gullet`, a work song over a heartbeat).
+Drowned Belfry (`belfry`, a waltz) and the Gullet (`gullet`, a work song over a heartbeat), the Honeyed Door (`hive`) and the
+Rootvault (`vault`).
 
 ## Volumes
 `SoundMix` makes the buses in code: Music, Effects, Ambience, and Interface (follows Effects).

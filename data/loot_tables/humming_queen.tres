@@ -1,0 +1,49 @@
+[gd_resource type="Resource" script_class="LootTable" format=3]
+
+[ext_resource type="Script" path="res://src/items/loot_entry.gd" id="1_e7i2b"]
+[ext_resource type="Resource" path="res://data/items/combplate_helm.tres" id="2_ovvl0"]
+[ext_resource type="Resource" path="res://data/items/combplate_plate.tres" id="3_t7bo5"]
+[ext_resource type="Resource" path="res://data/items/vigil_crown.tres" id="4_wxocs"]
+[ext_resource type="Resource" path="res://data/items/vigil_robe.tres" id="5_tvrbr"]
+[ext_resource type="Resource" path="res://data/items/queensting.tres" id="6_woj0n"]
+[ext_resource type="Resource" path="res://data/items/royal_decree.tres" id="7_23dr0"]
+[ext_resource type="Resource" path="res://data/items/amber_hour.tres" id="8_52clq"]
+[ext_resource type="Resource" path="res://data/items/humming_wand.tres" id="9_onowe"]
+[ext_resource type="Script" path="res://src/items/loot_table.gd" id="10_j2bkr"]
+
+[sub_resource type="Resource" id="Resource_8mt6o"]
+script = ExtResource("1_e7i2b")
+item = ExtResource("2_ovvl0")
+
+[sub_resource type="Resource" id="Resource_bo8sg"]
+script = ExtResource("1_e7i2b")
+item = ExtResource("3_t7bo5")
+
+[sub_resource type="Resource" id="Resource_fcmxd"]
+script = ExtResource("1_e7i2b")
+item = ExtResource("4_wxocs")
+
+[sub_resource type="Resource" id="Resource_ac4ju"]
+script = ExtResource("1_e7i2b")
+item = ExtResource("5_tvrbr")
+
+[sub_resource type="Resource" id="Resource_3k0ob"]
+script = ExtResource("1_e7i2b")
+item = ExtResource("6_woj0n")
+
+[sub_resource type="Resource" id="Resource_vl5x4"]
+script = ExtResource("1_e7i2b")
+item = ExtResource("7_23dr0")
+
+[sub_resource type="Resource" id="Resource_2y0iv"]
+script = ExtResource("1_e7i2b")
+item = ExtResource("8_52clq")
+
+[sub_resource type="Resource" id="Resource_1t2c7"]
+script = ExtResource("1_e7i2b")
+item = ExtResource("9_onowe")
+
+[resource]
+script = ExtResource("10_j2bkr")
+personal = true
+entries = Array[ExtResource("1_e7i2b")]([SubResource("Resource_8mt6o"), SubResource("Resource_bo8sg"), SubResource("Resource_fcmxd"), SubResource("Resource_ac4ju"), SubResource("Resource_3k0ob"), SubResource("Resource_vl5x4"), SubResource("Resource_2y0iv"), SubResource("Resource_1t2c7")])
