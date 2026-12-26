@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_yqm7p"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_45nrk"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_vjjwa"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_6yi0t"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_swwus"]
+atlas = ExtResource("2_45nrk")
+region = Rect2(192, 3872, 16, 16)
+
+[sub_resource type="Resource" id="Resource_2omei"]
+script = ExtResource("3_vjjwa")
+stat = &"magic"
+flat = 8.0
+
+[sub_resource type="Resource" id="Resource_bbnmy"]
+script = ExtResource("3_vjjwa")
+stat = &"defense"
+flat = 6.0
+
+[sub_resource type="Resource" id="Resource_nway6"]
+script = ExtResource("3_vjjwa")
+stat = &"max_hp"
+flat = 14.0
+
+[resource]
+script = ExtResource("4_6yi0t")
+slot = 5
+modifiers = Array[ExtResource("3_vjjwa")]([SubResource("Resource_2omei"), SubResource("Resource_bbnmy"), SubResource("Resource_nway6")])
+affix_pool = ExtResource("1_yqm7p")
+look = &"noonglaze_robe"
+set_id = &"noonglaze"
+tier = 2
+dropped_by = "the Caught Noon"
+id = &"noonglaze_robe"
+display_name = "Noonglaze Robe"
+icon = SubResource("AtlasTexture_swwus")
+rarity = 3
+value = 300
+description = "There is no shadow in any of its folds."

@@ -53,6 +53,7 @@ func paint(sheet: Image) -> void:
 	_cave(sheet, &"cave_gullet")
 	_cave(sheet, &"cave_hive")
 	_cave(sheet, &"cave_vault")
+	_cave(sheet, &"cave_kiln")
 	var amber: Amber = Amber.new(_art, self)
 	amber.paint(sheet)
 	var harbor: Harbor = Harbor.new(_art, self, amber)
@@ -415,6 +416,9 @@ func _cave(sheet: Image, name: StringName) -> void:
 			_opening(image, 10.0, 15, false)
 			_arch(image, "vault", 10.0, 15)
 			_vault_front(image)
+		&"cave_kiln":
+			_opening(image, 9.0, 16, false)
+			_kiln_front(image)
 	_doorstep(image)
 	sheet.blit_rect(image, Rect2i(Vector2i.ZERO, CAVE), Sheet.CAVES[name] * TILE)
 
@@ -687,6 +691,32 @@ func _vault_front(image: Image) -> void:
 				_dot(roots, roundi(root[0] + bend) + i, y, Color("9ff5e6") if lit else bark)
 	_outline(roots, Color("241824"))
 	image.blend_rect(roots, Rect2i(Vector2i.ZERO, CAVE), Vector2i.ZERO)
+
+
+## The Kiln: a beehive oven of brick as big as a hall, its fire showing in the door.
+func _kiln_front(image: Image) -> void:
+	for y: int in range(26, FACE_FOOT):
+		for x: int in range(17, 31):
+			if (x * 5 + y * 3) % 9 < 2:
+				_dot(image, x, y, Color("e0702c") if y < 34 else Color("ffc04c"))
+	var oven: Image = _canvas(CAVE)
+	for y: int in range(1, FACE_FOOT):
+		for x: int in range(3, 45):
+			var off: Vector2 = Vector2((x - 23.5) / 20.0, (y - 24.0) / 21.0)
+			if (off.length() > 1.0 and y < 24) or absf(off.x) > 1.0 or _in_arch(x, y, 9.0, 16):
+				continue
+			var row: int = y / 4
+			var joint: bool = y % 4 == 0 or (x + row % 2 * 3) % 7 == 0
+			var step: int = 1 if joint else (4 if off.x + off.y * 0.6 < -0.5 else 3)
+			if _in_arch(x, y, 12.0, 13):
+				step = 1 if x % 4 == 0 else 5
+			_dot(oven, x, y, _color("kiln", step))
+	for vent: Array in [[9, 20], [37, 20], [23, 6]]:
+		for i: int in 3:
+			_dot(oven, vent[0] + i, vent[1], Color("ffc04c"))
+			_dot(oven, vent[0] + i, vent[1] + 1, Color("a33a3a"))
+	_outline(oven, _color("kiln", 0))
+	image.blend_rect(oven, Rect2i(Vector2i.ZERO, CAVE), Vector2i.ZERO)
 
 
 func _pillar(image: Image, at: int, wide: int, top: int, ramp: String) -> void:

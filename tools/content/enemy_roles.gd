@@ -122,6 +122,11 @@ const TOUGHNESS: Dictionary[StringName, int] = {
 	&"stormwick": 10,
 	&"knotling": 7,
 	&"spark_knot": 12,
+	&"kilnhand": 14,
+	&"crackpot": 7,
+	&"shard_slinger": 9,
+	&"glazewright": 10,
+	&"greenware": 12,
 }
 ## A tougher enemy is worth more XP, by this share of how much longer it lives.
 const TOUGH_XP: float = 0.09
@@ -227,6 +232,15 @@ const ROLES: Dictionary[StringName, int] = {
 	&"stormwick": CASTER,
 	&"knotling": MELEE,
 	&"spark_knot": CASTER,
+	&"kilnhand": MELEE,
+	&"crackpot": MELEE,
+	&"shard_slinger": RANGED,
+	&"glazewright": CASTER,
+	&"greenware": CASTER,
+	&"old_bellows": MELEE,
+	&"sister_vitrine": CASTER | RANGED,
+	&"twelfth_attempt": MELEE,
+	&"caught_noon": MELEE | CASTER,
 	&"waxwright": MELEE | CASTER,
 	&"sugarpaw": MELEE,
 	&"humming_queen": MELEE | CASTER,
@@ -350,6 +364,15 @@ const VOICES: Dictionary[StringName, StringName] = {
 	&"stormwick": &"spirit",
 	&"knotling": &"plant",
 	&"spark_knot": &"plant",
+	&"kilnhand": &"folk",
+	&"crackpot": &"stone",
+	&"shard_slinger": &"folk",
+	&"glazewright": &"folk",
+	&"greenware": &"stone",
+	&"old_bellows": &"beast",
+	&"sister_vitrine": &"spirit",
+	&"twelfth_attempt": &"stone",
+	&"caught_noon": &"fire",
 	&"waxwright": &"folk",
 	&"sugarpaw": &"beast",
 	&"humming_queen": &"bat",
@@ -378,6 +401,7 @@ const SHOTS: Dictionary[StringName, Array] = {
 	&"stormquill": ["quill_fan"],
 	&"nectar_sot": ["sot_spit"],
 	&"coilback": ["coil_arcs"],
+	&"shard_slinger": ["slinger_shards"],
 }
 ## Enemy id -> its spells, the most wanted first:
 ## [id, name, kind, cast seconds, own cooldown, {field: value}].
@@ -614,6 +638,21 @@ const SPELLS: Dictionary[StringName, Array] = {
 	],
 	&"brood_comb": [["comb_hatching", "Hatching", SPECIAL, 1.8, 0.0, {}]],
 	&"spark_knot": [["knot_hatching", "Shedding", SPECIAL, 1.8, 0.0, {}]],
+	&"glazewright":
+	[
+		["second_firing", "Second Firing", MEND, 2.0, 9.0, {"heal_share": 0.6, "reach": 135.0}],
+		[
+			"hot_glaze",
+			"Hot Glaze",
+			GROUND,
+			1.5,
+			8.0,
+			{"count": 5, "lasts": 2.8, "slow": 0.4, "damage": 13, "tint": Color(0.55, 1.0, 0.92)}
+		],
+		["crackle", "Crackle", BOLTS, 1.5, 6.0, {"pattern": "wright_crackle"}],
+		["drip", "Drip", BOLTS, 1.0, 0.0, {"pattern": "wright_drip"}],
+	],
+	&"greenware": [["green_hatching", "Standing Up", SPECIAL, 1.8, 0.0, {}]],
 }
 ## Boss id -> its attacks with a cast bar: [attack, name, cast seconds, breakable].
 const BOSS_CASTS: Dictionary[StringName, Array] = {
@@ -718,6 +757,22 @@ const BOSS_CASTS: Dictionary[StringName, Array] = {
 		["spiral", "Third Strike", 1.5, true],
 		["hazard", "Call It Down", 1.2, true],
 		["slam", "Ground Wire", 0.75, false]
+	],
+	&"old_bellows": [["slam", "Stamp", 0.8, false], ["hazard", "Banked Coals", 1.2, false]],
+	&"sister_vitrine":
+	[
+		["ring", "Rose Window", 1.4, true],
+		["spiral", "Drawn Thread", 1.5, true],
+		["hazard", "Wet Glaze", 1.4, true],
+		["slam", "Mind the Glass", 0.8, false]
+	],
+	&"twelfth_attempt": [["slam", "Press Mold", 0.85, false]],
+	&"caught_noon":
+	[
+		["spiral", "The Longest Day", 1.6, true],
+		["ring", "High Noon", 1.4, true],
+		["hazard", "Boil the Sand", 1.5, true],
+		["slam", "Zenith", 0.9, false]
 	],
 	&"taproot":
 	[

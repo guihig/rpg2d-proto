@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="BulletPattern" format=3]
+
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="1_mhp5u"]
+
+[resource]
+script = ExtResource("1_mhp5u")
+count = 4
+spread_degrees = 360.0
+speed = 76.0
+damage = 7
+waves = 16
+wave_delay = 0.11
+rotation_per_wave_degrees = -13.0
+look = &"glass"
+windup = 0.45

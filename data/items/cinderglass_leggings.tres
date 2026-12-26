@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_1bhsu"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_pguw2"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_i1sy7"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_mfyby"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_20iqe"]
+atlas = ExtResource("2_pguw2")
+region = Rect2(128, 3872, 16, 16)
+
+[sub_resource type="Resource" id="Resource_cl88k"]
+script = ExtResource("3_i1sy7")
+stat = &"defense"
+flat = 6.0
+
+[sub_resource type="Resource" id="Resource_rgkhk"]
+script = ExtResource("3_i1sy7")
+stat = &"crit_chance"
+flat = 0.04
+
+[sub_resource type="Resource" id="Resource_1boil"]
+script = ExtResource("3_i1sy7")
+stat = &"max_hp"
+flat = 8.0
+
+[resource]
+script = ExtResource("4_mfyby")
+slot = 7
+modifiers = Array[ExtResource("3_i1sy7")]([SubResource("Resource_cl88k"), SubResource("Resource_rgkhk"), SubResource("Resource_1boil")])
+affix_pool = ExtResource("1_1bhsu")
+look = &"cinderglass_leggings"
+set_id = &"cinderglass"
+tier = 2
+dropped_by = "the Twelfth Attempt"
+id = &"cinderglass_leggings"
+display_name = "Cinderglass Leggings"
+icon = SubResource("AtlasTexture_20iqe")
+rarity = 3
+value = 300
+description = "Lined twice, for good reason."

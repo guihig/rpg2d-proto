@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_rru5u"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_aj4ti"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_dsk54"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_s7jh3"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l7n21"]
+atlas = ExtResource("2_aj4ti")
+region = Rect2(16, 3872, 16, 16)
+
+[sub_resource type="Resource" id="Resource_22th7"]
+script = ExtResource("3_dsk54")
+stat = &"defense"
+flat = 8.0
+
+[sub_resource type="Resource" id="Resource_3hfuq"]
+script = ExtResource("3_dsk54")
+stat = &"attack"
+flat = 2.0
+
+[sub_resource type="Resource" id="Resource_77fo7"]
+script = ExtResource("3_dsk54")
+stat = &"max_hp"
+flat = 8.0
+
+[resource]
+script = ExtResource("4_s7jh3")
+slot = 4
+modifiers = Array[ExtResource("3_dsk54")]([SubResource("Resource_22th7"), SubResource("Resource_3hfuq"), SubResource("Resource_77fo7")])
+affix_pool = ExtResource("1_rru5u")
+look = &"kilnforged_pauldrons"
+set_id = &"kilnforged"
+tier = 2
+dropped_by = "the Caught Noon"
+id = &"kilnforged_pauldrons"
+display_name = "Kilnforged Pauldrons"
+icon = SubResource("AtlasTexture_l7n21")
+rarity = 3
+value = 300
+description = "Lean on them and you smell bread."

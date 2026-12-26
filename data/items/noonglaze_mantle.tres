@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_4x1x4"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_s61uj"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_am8yk"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_qrtpo"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kas1u"]
+atlas = ExtResource("2_s61uj")
+region = Rect2(176, 3872, 16, 16)
+
+[sub_resource type="Resource" id="Resource_banoi"]
+script = ExtResource("3_am8yk")
+stat = &"magic"
+flat = 5.0
+
+[sub_resource type="Resource" id="Resource_avd8r"]
+script = ExtResource("3_am8yk")
+stat = &"max_hp"
+flat = 8.0
+
+[resource]
+script = ExtResource("4_qrtpo")
+slot = 4
+modifiers = Array[ExtResource("3_am8yk")]([SubResource("Resource_banoi"), SubResource("Resource_avd8r")])
+affix_pool = ExtResource("1_4x1x4")
+look = &"noonglaze_mantle"
+set_id = &"noonglaze"
+tier = 2
+dropped_by = "the Caught Noon"
+id = &"noonglaze_mantle"
+display_name = "Noonglaze Mantle"
+icon = SubResource("AtlasTexture_kas1u")
+rarity = 3
+value = 300
+description = "The red came out by accident. They never got it again."

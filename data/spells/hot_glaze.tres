@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="SpellData" format=3]
+
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="1_jv4qc"]
+
+[resource]
+script = ExtResource("1_jv4qc")
+id = &"hot_glaze"
+display_name = "Hot Glaze"
+kind = 1
+cast_time = 1.5
+cooldown = 8.0
+power = 2.2
+density = 1.35
+count = 5
+lasts = 2.8
+slow = 0.4
+damage = 13
+tint = Color(0.55, 1, 0.92, 1)

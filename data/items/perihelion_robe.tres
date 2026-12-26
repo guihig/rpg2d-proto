@@ -1,0 +1,47 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_n6lvy"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_206sr"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_xyuvn"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_8bdmn"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a4vak"]
+atlas = ExtResource("2_206sr")
+region = Rect2(80, 3888, 16, 16)
+
+[sub_resource type="Resource" id="Resource_0l5nn"]
+script = ExtResource("3_xyuvn")
+stat = &"magic"
+flat = 9.0
+
+[sub_resource type="Resource" id="Resource_pwv2u"]
+script = ExtResource("3_xyuvn")
+stat = &"defense"
+flat = 5.0
+
+[sub_resource type="Resource" id="Resource_x066w"]
+script = ExtResource("3_xyuvn")
+stat = &"max_mp"
+flat = 16.0
+
+[resource]
+script = ExtResource("4_8bdmn")
+slot = 5
+modifiers = Array[ExtResource("3_xyuvn")]([SubResource("Resource_0l5nn"), SubResource("Resource_pwv2u"), SubResource("Resource_x066w")])
+affix_pool = ExtResource("1_n6lvy")
+look = &"perihelion_robe"
+made_for = &"mage"
+specials = Dictionary[StringName, float]({
+&"charge_time": -0.15,
+&"charged_power": 0.1
+})
+power_text = "Charged attacks are ready 15% sooner and hit 10% harder."
+set_id = &"the_quiet_stars"
+tier = 2
+dropped_by = "the Caught Noon"
+id = &"perihelion_robe"
+display_name = "Perihelion Robe"
+icon = SubResource("AtlasTexture_a4vak")
+rarity = 4
+value = 800
+description = "As close as you can stand, and one step closer."

@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_5kpef"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_juipd"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_grf8t"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_6kcwi"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_oxuyc"]
+atlas = ExtResource("2_juipd")
+region = Rect2(64, 4064, 16, 16)
+
+[sub_resource type="Resource" id="Resource_t4frb"]
+script = ExtResource("3_grf8t")
+stat = &"magic"
+flat = 12.0
+
+[sub_resource type="Resource" id="Resource_twtaq"]
+script = ExtResource("3_grf8t")
+stat = &"max_mp"
+flat = 20.0
+
+[resource]
+script = ExtResource("4_6kcwi")
+weapon_type = &"rod"
+modifiers = Array[ExtResource("3_grf8t")]([SubResource("Resource_t4frb"), SubResource("Resource_twtaq")])
+affix_pool = ExtResource("1_5kpef")
+tier = 2
+dropped_by = "Sister Vitrine"
+id = &"pontil"
+display_name = "The Pontil"
+icon = SubResource("AtlasTexture_oxuyc")
+rarity = 3
+value = 300
+description = "You breathe in at this end. Never at the other."

@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="GearSetData" format=3]
+
+[ext_resource type="Script" path="res://src/items/equipment/set_bonus.gd" id="1_0w2a8"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="2_5oiov"]
+[ext_resource type="Script" path="res://src/items/equipment/gear_set_data.gd" id="3_5p07j"]
+
+[sub_resource type="Resource" id="Resource_lm3oo"]
+script = ExtResource("2_5oiov")
+stat = &"crit_chance"
+flat = 0.06
+
+[sub_resource type="Resource" id="Resource_rhgjs"]
+script = ExtResource("2_5oiov")
+stat = &"max_hp"
+flat = 14.0
+
+[sub_resource type="Resource" id="Resource_rx0el"]
+script = ExtResource("1_0w2a8")
+modifiers = Array[ExtResource("2_5oiov")]([SubResource("Resource_lm3oo"), SubResource("Resource_rhgjs")])
+
+[sub_resource type="Resource" id="Resource_lhl07"]
+script = ExtResource("2_5oiov")
+stat = &"crit_multiplier"
+flat = 0.35
+
+[sub_resource type="Resource" id="Resource_vjsn5"]
+script = ExtResource("1_0w2a8")
+pieces = 4
+modifiers = Array[ExtResource("2_5oiov")]([SubResource("Resource_lhl07")])
+specials = Dictionary[StringName, float]({
+&"attack_speed": 0.1,
+&"dodge_cooldown": -0.15
+})
+text = "Melee attacks are 10% faster and dodges are ready 15% sooner."
+
+[resource]
+script = ExtResource("3_5p07j")
+id = &"cinderglass"
+display_name = "Cinderglass"
+pieces = Array[StringName]([&"cinderglass_hood", &"cinderglass_spaulders", &"cinderglass_jerkin", &"cinderglass_leggings", &"cinderglass_boots"])
+bonuses = Array[ExtResource("1_0w2a8")]([SubResource("Resource_rx0el"), SubResource("Resource_vjsn5")])

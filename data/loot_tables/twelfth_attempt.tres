@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="LootTable" format=3]
+
+[ext_resource type="Script" path="res://src/items/loot_entry.gd" id="1_76bbk"]
+[ext_resource type="Resource" path="res://data/items/kilnforged_greaves.tres" id="2_xc3ra"]
+[ext_resource type="Resource" path="res://data/items/cinderglass_leggings.tres" id="3_woeha"]
+[ext_resource type="Resource" path="res://data/items/noonglaze_leggings.tres" id="4_7xvo0"]
+[ext_resource type="Resource" path="res://data/items/thumbprint_idol.tres" id="5_wu73o"]
+[ext_resource type="Resource" path="res://data/items/unfinished_sword.tres" id="6_0hp8s"]
+[ext_resource type="Script" path="res://src/items/loot_table.gd" id="7_mxq2s"]
+
+[sub_resource type="Resource" id="Resource_mxekl"]
+script = ExtResource("1_76bbk")
+item = ExtResource("2_xc3ra")
+
+[sub_resource type="Resource" id="Resource_q6igh"]
+script = ExtResource("1_76bbk")
+item = ExtResource("3_woeha")
+
+[sub_resource type="Resource" id="Resource_8eqph"]
+script = ExtResource("1_76bbk")
+item = ExtResource("4_7xvo0")
+
+[sub_resource type="Resource" id="Resource_0p65o"]
+script = ExtResource("1_76bbk")
+item = ExtResource("5_wu73o")
+
+[sub_resource type="Resource" id="Resource_jhw8y"]
+script = ExtResource("1_76bbk")
+item = ExtResource("6_0hp8s")
+
+[resource]
+script = ExtResource("7_mxq2s")
+personal = true
+entries = Array[ExtResource("1_76bbk")]([SubResource("Resource_mxekl"), SubResource("Resource_q6igh"), SubResource("Resource_8eqph"), SubResource("Resource_0p65o"), SubResource("Resource_jhw8y")])

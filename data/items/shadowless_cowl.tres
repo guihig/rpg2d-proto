@@ -1,0 +1,46 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_gr150"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_pckne"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_4pg0d"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_1v0qr"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ahnc0"]
+atlas = ExtResource("2_pckne")
+region = Rect2(96, 3888, 16, 16)
+
+[sub_resource type="Resource" id="Resource_fqaw0"]
+script = ExtResource("3_4pg0d")
+stat = &"attack"
+flat = 4.0
+
+[sub_resource type="Resource" id="Resource_7r1fc"]
+script = ExtResource("3_4pg0d")
+stat = &"crit_multiplier"
+flat = 0.2
+
+[sub_resource type="Resource" id="Resource_nmeba"]
+script = ExtResource("3_4pg0d")
+stat = &"defense"
+flat = 3.0
+
+[resource]
+script = ExtResource("4_1v0qr")
+slot = 3
+modifiers = Array[ExtResource("3_4pg0d")]([SubResource("Resource_fqaw0"), SubResource("Resource_7r1fc"), SubResource("Resource_nmeba")])
+affix_pool = ExtResource("1_gr150")
+look = &"shadowless_cowl"
+made_for = &"rogue"
+specials = Dictionary[StringName, float]({
+&"unhurt_foes": 0.15
+})
+power_text = "You deal 15% more damage to foes at full health."
+set_id = &"the_nameless_hour"
+tier = 2
+dropped_by = "the Caught Noon"
+id = &"shadowless_cowl"
+display_name = "Shadowless Cowl"
+icon = SubResource("AtlasTexture_ahnc0")
+rarity = 4
+value = 800
+description = "Nobody looks for a thief at noon."

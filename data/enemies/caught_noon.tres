@@ -1,0 +1,68 @@
+[gd_resource type="Resource" script_class="BossData" format=3]
+
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="1_3tqi7"]
+[ext_resource type="Resource" path="res://data/patterns/noon_rays.tres" id="2_j2af3"]
+[ext_resource type="Resource" path="res://data/spells/caught_noon_spiral.tres" id="2_nfoeo"]
+[ext_resource type="Resource" path="res://data/loot_tables/caught_noon.tres" id="3_1nx3v"]
+[ext_resource type="Resource" path="res://data/spells/caught_noon_ring.tres" id="3_rjgxy"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="4_gb4sb"]
+[ext_resource type="Resource" path="res://data/spells/caught_noon_hazard.tres" id="4_l0c8m"]
+[ext_resource type="Resource" path="res://data/patterns/noon_corona.tres" id="5_nfoeo"]
+[ext_resource type="Resource" path="res://data/spells/caught_noon_slam.tres" id="5_thqr2"]
+[ext_resource type="Script" path="res://src/entities/enemies/boss/boss_data.gd" id="6_rjgxy"]
+[ext_resource type="Resource" path="res://data/patterns/noon_unwinding.tres" id="7_l0c8m"]
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="8_thqr2"]
+
+[sub_resource type="Resource" id="Resource_gmt61"]
+script = ExtResource("8_thqr2")
+max_hp = 15400
+attack = 6
+defense = 9
+move_speed = 30.0
+crit_chance = 0.0
+
+[resource]
+script = ExtResource("6_rjgxy")
+title = "The Caught Noon"
+lockout_id = &"kiln_noon"
+phase_thresholds = PackedFloat32Array(0.7, 0.4, 0.15)
+phase_attacks = Array[PackedStringArray]([PackedStringArray("fan", "slam", "ring"), PackedStringArray("hazard", "spiral", "slam", "fan", "ring"), PackedStringArray("summon", "hazard", "spiral", "charge", "ring", "slam"), PackedStringArray("spiral", "hazard", "ring", "charge", "slam", "fan")])
+phase_cooldowns = PackedFloat32Array(1.5, 1.4, 1.2, 1)
+phase_speed_bonus = PackedFloat32Array(0, 0.1, 0.25, 0.5)
+casts = Dictionary[StringName, ExtResource("1_3tqi7")]({
+&"hazard": ExtResource("4_l0c8m"),
+&"ring": ExtResource("3_rjgxy"),
+&"slam": ExtResource("5_thqr2"),
+&"spiral": ExtResource("2_nfoeo")
+})
+fan_pattern = ExtResource("2_j2af3")
+ring_pattern = ExtResource("5_nfoeo")
+spiral_pattern = ExtResource("7_l0c8m")
+slam_radius = 54.0
+slam_damage = 17
+slam_windup = 0.9
+charge_windup = 0.7
+charge_damage = 14
+summon_scene = "res://src/entities/enemies/sun_acolyte.tscn"
+summon_count = 1
+max_adds = 1
+hazard_count = 5
+hazard_radius = 22.0
+hazard_lasts = 1.6
+hazard_damage = 7
+hazard_spread = 78.0
+hazard_tint = Color(1, 0.6, 0.3, 1)
+hazard_region = Rect2(96, 4032, 32, 32)
+id = &"caught_noon"
+display_name = "The Caught Noon"
+roles = 5
+voice = &"fire"
+stats = SubResource("Resource_gmt61")
+xp = 1450
+skill_xp_scale = 0.25
+level = 16
+loot_table = ExtResource("3_1nx3v")
+gold_min = 240
+gold_max = 400
+aggro_range = 400.0
+leash_range = 9999.0

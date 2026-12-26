@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="SpellData" format=3]
+
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="1_m1vx6"]
+
+[resource]
+script = ExtResource("1_m1vx6")
+id = &"old_bellows_hazard"
+display_name = "Banked Coals"
+kind = 3
+cast_time = 1.2
+interruptible = false

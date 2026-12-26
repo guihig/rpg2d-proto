@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="LootTable" format=3]
+
+[ext_resource type="Script" path="res://src/items/loot_entry.gd" id="1_e7cmn"]
+[ext_resource type="Resource" path="res://data/items/kilnforged_helm.tres" id="2_wfe65"]
+[ext_resource type="Resource" path="res://data/items/cinderglass_hood.tres" id="3_4okt0"]
+[ext_resource type="Resource" path="res://data/items/noonglaze_cowl.tres" id="4_oqlrx"]
+[ext_resource type="Resource" path="res://data/items/shardfang.tres" id="5_148e6"]
+[ext_resource type="Resource" path="res://data/items/annealed_edge.tres" id="6_ydj83"]
+[ext_resource type="Resource" path="res://data/items/pontil.tres" id="7_pi7yg"]
+[ext_resource type="Resource" path="res://data/items/drawn_glass.tres" id="8_c21c2"]
+[ext_resource type="Script" path="res://src/items/loot_table.gd" id="9_nbkpb"]
+
+[sub_resource type="Resource" id="Resource_cotmt"]
+script = ExtResource("1_e7cmn")
+item = ExtResource("2_wfe65")
+
+[sub_resource type="Resource" id="Resource_1ym0h"]
+script = ExtResource("1_e7cmn")
+item = ExtResource("3_4okt0")
+
+[sub_resource type="Resource" id="Resource_0h7df"]
+script = ExtResource("1_e7cmn")
+item = ExtResource("4_oqlrx")
+
+[sub_resource type="Resource" id="Resource_lomyq"]
+script = ExtResource("1_e7cmn")
+item = ExtResource("5_148e6")
+
+[sub_resource type="Resource" id="Resource_n7tuv"]
+script = ExtResource("1_e7cmn")
+item = ExtResource("6_ydj83")
+
+[sub_resource type="Resource" id="Resource_ai5j3"]
+script = ExtResource("1_e7cmn")
+item = ExtResource("7_pi7yg")
+
+[sub_resource type="Resource" id="Resource_puxpj"]
+script = ExtResource("1_e7cmn")
+item = ExtResource("8_c21c2")
+
+[resource]
+script = ExtResource("9_nbkpb")
+personal = true
+entries = Array[ExtResource("1_e7cmn")]([SubResource("Resource_cotmt"), SubResource("Resource_1ym0h"), SubResource("Resource_0h7df"), SubResource("Resource_lomyq"), SubResource("Resource_n7tuv"), SubResource("Resource_ai5j3"), SubResource("Resource_puxpj")])

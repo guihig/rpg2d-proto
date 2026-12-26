@@ -170,7 +170,8 @@ Plan: "Lands" in `docs/OPEN_WORLD.md`.
   enemies, 12 quests, four herbs, three potions, 67 pieces of gear, music
 - [x] The Sunken Cistern (11–12) and the Hourglass Tombs (13–14): two villages, seven bosses, seven
   enemies, six quests, 50 pieces of gear, five sets, six legendary weapons
-- [ ] The Kiln (raid) and the Amberlands' legendary armor and ranged weapons
+- [x] The Kiln (raid, 15–16) and the Amberlands' legendary armor and ranged weapons: a village, four
+  bosses, five enemies, three quests, 45 pieces of gear, three sets, music
 - [x] Level 50, Midwater (the harbor city where all ships meet), the sea chart, and gear that follows
   the enemy's level
 - [x] The Skerrows (1–12), a second place to start: Driftholm, four islands, ten enemies, 16 quests,

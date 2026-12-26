@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_v46ai"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_xh36f"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_6jjob"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_21f15"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d4s3t"]
+atlas = ExtResource("2_xh36f")
+region = Rect2(80, 3872, 16, 16)
+
+[sub_resource type="Resource" id="Resource_vx6af"]
+script = ExtResource("3_6jjob")
+stat = &"crit_chance"
+flat = 0.06
+
+[sub_resource type="Resource" id="Resource_migcp"]
+script = ExtResource("3_6jjob")
+stat = &"crit_multiplier"
+flat = 0.2
+
+[sub_resource type="Resource" id="Resource_d21o5"]
+script = ExtResource("3_6jjob")
+stat = &"defense"
+flat = 3.0
+
+[resource]
+script = ExtResource("4_21f15")
+slot = 3
+modifiers = Array[ExtResource("3_6jjob")]([SubResource("Resource_vx6af"), SubResource("Resource_migcp"), SubResource("Resource_d21o5")])
+affix_pool = ExtResource("1_v46ai")
+look = &"cinderglass_hood"
+set_id = &"cinderglass"
+tier = 2
+dropped_by = "Sister Vitrine"
+id = &"cinderglass_hood"
+display_name = "Cinderglass Hood"
+icon = SubResource("AtlasTexture_d4s3t")
+rarity = 3
+value = 300
+description = "Mind your fingers. Everybody else already does."

@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_qoofc"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_ern8q"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_ks4oa"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_7udgf"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q4ccr"]
+atlas = ExtResource("2_ern8q")
+region = Rect2(0, 3872, 16, 16)
+
+[sub_resource type="Resource" id="Resource_hueht"]
+script = ExtResource("3_ks4oa")
+stat = &"defense"
+flat = 9.0
+
+[sub_resource type="Resource" id="Resource_qlbtx"]
+script = ExtResource("3_ks4oa")
+stat = &"max_hp"
+flat = 13.0
+
+[resource]
+script = ExtResource("4_7udgf")
+slot = 3
+modifiers = Array[ExtResource("3_ks4oa")]([SubResource("Resource_hueht"), SubResource("Resource_qlbtx")])
+affix_pool = ExtResource("1_qoofc")
+look = &"kilnforged_helm"
+set_id = &"kilnforged"
+tier = 2
+dropped_by = "Sister Vitrine"
+id = &"kilnforged_helm"
+display_name = "Kilnforged Helm"
+icon = SubResource("AtlasTexture_q4ccr")
+rarity = 3
+value = 300
+description = "The door shuts from the inside. That was the hard part."

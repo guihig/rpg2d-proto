@@ -1,0 +1,42 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_bm1sv"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_evt8b"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_p7aid"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_irvqq"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_n3g6h"]
+atlas = ExtResource("2_evt8b")
+region = Rect2(144, 3904, 16, 16)
+
+[sub_resource type="Resource" id="Resource_tnhfo"]
+script = ExtResource("3_p7aid")
+stat = &"crit_chance"
+flat = 0.08
+
+[sub_resource type="Resource" id="Resource_45s78"]
+script = ExtResource("3_p7aid")
+stat = &"move_speed"
+percent = 0.03
+
+[resource]
+script = ExtResource("4_irvqq")
+slot = 9
+weapon_type = &"bow"
+modifiers = Array[ExtResource("3_p7aid")]([SubResource("Resource_tnhfo"), SubResource("Resource_45s78")])
+shot_damage = 9
+affix_pool = ExtResource("1_bm1sv")
+made_for = &"ranger"
+specials = Dictionary[StringName, float]({
+&"extra_pierce": 1.0
+})
+power_text = "Your arrows pass through one more foe."
+set_id = &"flight_of_the_gale"
+tier = 2
+dropped_by = "the Caught Noon"
+id = &"long_afternoon"
+display_name = "The Long Afternoon"
+icon = SubResource("AtlasTexture_n3g6h")
+rarity = 4
+value = 800
+description = "There is always time for one more."

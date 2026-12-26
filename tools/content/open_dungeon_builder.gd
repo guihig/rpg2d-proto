@@ -90,6 +90,15 @@ const THEMES: Dictionary[String, Array] = {
 		218,
 		219,
 	],
+	"kiln":
+	[
+		Vector2i(3, 244),
+		Vector2i(4, 244),
+		[Vector2i(0, 244), Vector2i(2, 244)],
+		Vector2i(1, 244),
+		240,
+		241,
+	],
 }
 const LIQUID_ROWS: Dictionary[String, int] = {
 	"water": 37, "lava": 39, "bile": 171, "honey": 225, "sap": 226

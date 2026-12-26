@@ -3,7 +3,7 @@ extends "res://tools/autoplay.gd"
 ## boss to boss around the walls, fighting what it meets, and wakes at a waystone
 ## when it dies.
 ##   godot --headless --path . --fixed-fps 60 -s tools/autoplay_dungeon.gd -- <secs> <class>
-##     [burrows|hollow|heart|cistern|tombs|belfry|gullet|hive|vault] [route=<boss>,<boss>..]
+##     [burrows|hollow|heart|cistern|tombs|belfry|gullet|hive|vault|kiln] [route=<boss>,<boss>..]
 ##     [at=<boss>] [lv<N>] [gear=<0-4>] [seed=<N>] [arrows=<N>]
 ##     [noshoot] [noskills] [nointerrupt] [notalents]
 ## The dungeon is the Hollow unless you say otherwise. "route" is the order of the
@@ -24,6 +24,7 @@ const DUNGEONS: Dictionary[String, Array] = {
 	"belfry": ["clapperclaw,drowned_organist,thirteenth_bell", 9, 2, 6, 2],
 	"gullet": ["long_moray,maiden_prow,ninth_mate,old_hunger", 12, 2, 7, 2],
 	"hive": ["waxwright,sugarpaw,humming_queen", 10, 2, 6, 2],
+	"kiln": ["old_bellows,sister_vitrine,twelfth_attempt,caught_noon", 15, 3, 7, 2],
 	"vault": ["lockkeeper,twice_struck,mother_static,taproot", 16, 3, 7, 2],
 }
 ## Enemies farther than this are left alone on the way.
@@ -50,7 +51,7 @@ func _initialize() -> void:
 		if DUNGEONS.has(arg):
 			dungeon = arg
 	var plan: Array = DUNGEONS[dungeon]
-	_tier = 2 if dungeon in ["cistern", "tombs", "gullet", "vault"] else 1
+	_tier = 2 if dungeon in ["cistern", "tombs", "gullet", "vault", "kiln"] else 1
 	_bosses = plan[0].split(",")
 	for arg: String in args:
 		if arg.begins_with("route="):

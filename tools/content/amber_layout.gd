@@ -233,7 +233,7 @@ const PATHS: Array[Dictionary] = [
 		"points": [Vector2(110, -14), Vector2(136, -28), Vector2(158, -40), Vector2(178, -42)],
 		"width": 2.0,
 	},
-	{"points": [Vector2(178, -42), Vector2(196, -56), Vector2(210, -74)], "width": 2.0},
+	{"points": [Vector2(178, -42), Vector2(196, -56), Vector2(208, -72), Vector2(210, -77)], "width": 2.0},
 	{
 		"points":
 		[
@@ -289,7 +289,6 @@ const HOUSES: Array[Array] = [
 	[Vector2i(166, -46), &"house_amber"],
 	[Vector2i(170, -36), &"tent_red"],
 	# The Kiln.
-	[Vector2i(210, -78), &"arch_ruin"],
 	[Vector2i(203, -73), &"obelisk"],
 	[Vector2i(217, -73), &"obelisk"],
 	# Reaver camps.
@@ -359,6 +358,15 @@ const ENTRANCES: Array[Dictionary] = [
 		"title": "The Hourglass Tombs",
 		"cave": &"cave_tombs",
 	},
+	{
+		"name": "KilnEntrance",
+		"cell": Vector2i(210, -78),
+		"scene": "res://src/world/dungeons/kiln.tscn",
+		"spawn": "FromHub",
+		"outside": "FromKiln",
+		"title": "The Kiln",
+		"cave": &"cave_kiln",
+	},
 ]
 
 const WAYSTONES: Array[Dictionary] = [
@@ -409,8 +417,8 @@ const PROPS: Array[Array] = [
 	[Vector2i(176, -38), CAMPFIRE],
 	[Vector2i(174, -38), LOG],
 	# The Kiln.
-	[Vector2i(204, -78), URN],
-	[Vector2i(216, -78), URN],
+	[Vector2i(205, -75), URN],
+	[Vector2i(215, -75), URN],
 ]
 const LIGHTS: Array[Array] = [
 	[Vector2i(14, 17), 80, Color(1.0, 0.7, 0.4)],
@@ -427,7 +435,7 @@ const LIGHTS: Array[Array] = [
 	[Vector2i(176, -38), 80, Color(1.0, 0.7, 0.4)],
 	[Vector2i(122, 58), 64, Color(0.5, 0.95, 0.9)],
 	[Vector2i(101, -60), 64, Color(1.0, 0.85, 0.5)],
-	[Vector2i(210, -77), 80, Color(1.0, 0.5, 0.3)],
+	[Vector2i(210, -76), 80, Color(1.0, 0.5, 0.3)],
 ]
 const RESTS: Array[Vector2i] = [
 	Vector2i(14, 17), Vector2i(76, 54), Vector2i(101, -17), Vector2i(176, -38)
@@ -615,6 +623,7 @@ const ENEMY_SCENES: Dictionary[StringName, String] = {
 const SPAWNS: Dictionary[String, Vector2] = {
 	"FromCistern": Vector2(122, 59),
 	"FromTombs": Vector2(101, -59),
+	"FromKiln": Vector2(210, -76),
 	"Default": Vector2(17, 13),
 	"Revive": Vector2(19, 15),
 	"Harbor": Vector2(-13, 11),

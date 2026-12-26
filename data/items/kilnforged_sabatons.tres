@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_hgeb5"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_io3bo"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_3tyee"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_qgjk4"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7r0gn"]
+atlas = ExtResource("2_io3bo")
+region = Rect2(64, 3872, 16, 16)
+
+[sub_resource type="Resource" id="Resource_pfoe1"]
+script = ExtResource("3_3tyee")
+stat = &"defense"
+flat = 7.0
+
+[sub_resource type="Resource" id="Resource_acqfm"]
+script = ExtResource("3_3tyee")
+stat = &"max_hp"
+flat = 11.0
+
+[resource]
+script = ExtResource("4_qgjk4")
+slot = 8
+modifiers = Array[ExtResource("3_3tyee")]([SubResource("Resource_pfoe1"), SubResource("Resource_acqfm")])
+affix_pool = ExtResource("1_hgeb5")
+look = &"kilnforged_sabatons"
+set_id = &"kilnforged"
+tier = 2
+dropped_by = "Old Bellows"
+id = &"kilnforged_sabatons"
+display_name = "Kilnforged Sabatons"
+icon = SubResource("AtlasTexture_7r0gn")
+rarity = 3
+value = 300
+description = "Grates in the soles, to let the ash out."

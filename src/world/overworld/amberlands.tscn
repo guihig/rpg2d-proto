@@ -76,6 +76,10 @@ region = Rect2(144, 176, 48, 48)
 atlas = ExtResource("scenery")
 region = Rect2(192, 176, 48, 48)
 
+[sub_resource type="AtlasTexture" id="tex_KilnEntrance"]
+atlas = ExtResource("scenery")
+region = Rect2(432, 176, 48, 48)
+
 [node name="Overworld" type="Node2D"]
 script = ExtResource("overworld")
 land = &"amberlands"
@@ -692,7 +696,7 @@ radius = 64
 tint = Color(1.0, 0.85000002384186, 0.5, 1)
 
 [node name="Light15" type="PointLight2D" parent="World"]
-position = Vector2(3368.0, -1224.0)
+position = Vector2(3368.0, -1208.0)
 script = ExtResource("light")
 radius = 80
 tint = Color(1.0, 0.5, 0.30000001192093, 1)
@@ -1028,6 +1032,15 @@ title = "The Hourglass Tombs"
 behind = false
 texture = SubResource("tex_TombsEntrance")
 
+[node name="KilnEntrance" parent="World" instance=ExtResource("gate")]
+position = Vector2(3368.0, -1240.0)
+target_scene = "res://src/world/dungeons/kiln.tscn"
+target_spawn = &"FromHub"
+prompt = "Enter"
+title = "The Kiln"
+behind = false
+texture = SubResource("tex_KilnEntrance")
+
 [node name="Ferry" parent="World" instance=ExtResource("gate")]
 position = Vector2(-232.0, 168.0)
 script = ExtResource("ferry")
@@ -1047,6 +1060,9 @@ position = Vector2(1960.0, 952.0)
 
 [node name="FromTombs" type="Marker2D" parent="Spawns"]
 position = Vector2(1624.0, -936.0)
+
+[node name="FromKiln" type="Marker2D" parent="Spawns"]
+position = Vector2(3368.0, -1208.0)
 
 [node name="Default" type="Marker2D" parent="Spawns"]
 position = Vector2(280.0, 216.0)

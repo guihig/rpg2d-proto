@@ -1,0 +1,56 @@
+[gd_resource type="Resource" script_class="BossData" format=3]
+
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="1_cd1g0"]
+[ext_resource type="Resource" path="res://data/spells/old_bellows_slam.tres" id="2_6ewkf"]
+[ext_resource type="Resource" path="res://data/patterns/bellows_draft.tres" id="2_vt6js"]
+[ext_resource type="Resource" path="res://data/spells/old_bellows_hazard.tres" id="3_1njde"]
+[ext_resource type="Resource" path="res://data/loot_tables/old_bellows.tres" id="3_6ewkf"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="4_1njde"]
+[ext_resource type="Resource" path="res://data/patterns/bellows_cinders.tres" id="5_j3ivs"]
+[ext_resource type="Script" path="res://src/entities/enemies/boss/boss_data.gd" id="6_517o0"]
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="7_bg28h"]
+
+[sub_resource type="Resource" id="Resource_cvva3"]
+script = ExtResource("7_bg28h")
+max_hp = 11400
+attack = 6
+defense = 12
+move_speed = 40.0
+crit_chance = 0.0
+
+[resource]
+script = ExtResource("6_517o0")
+title = "Old Bellows"
+phase_thresholds = PackedFloat32Array(0.6, 0.3)
+phase_attacks = Array[PackedStringArray]([PackedStringArray("fan", "slam", "charge"), PackedStringArray("fan", "charge", "hazard", "slam", "ring"), PackedStringArray("charge", "fan", "charge", "hazard", "ring", "slam")])
+phase_cooldowns = PackedFloat32Array(1.35, 1.1, 0.9)
+phase_speed_bonus = PackedFloat32Array(0, 0.2, 0.4)
+casts = Dictionary[StringName, ExtResource("1_cd1g0")]({
+&"hazard": ExtResource("3_1njde"),
+&"slam": ExtResource("2_6ewkf")
+})
+fan_pattern = ExtResource("2_vt6js")
+ring_pattern = ExtResource("5_j3ivs")
+slam_radius = 50.0
+slam_damage = 22
+charge_speed = 260.0
+charge_windup = 0.65
+charge_time = 0.55
+charge_damage = 20
+hazard_count = 5
+hazard_radius = 22.0
+hazard_lasts = 1.6
+hazard_damage = 12
+hazard_spread = 68.0
+hazard_tint = Color(1, 0.6, 0.3, 1)
+id = &"old_bellows"
+display_name = "Old Bellows"
+stats = SubResource("Resource_cvva3")
+xp = 700
+skill_xp_scale = 0.25
+level = 15
+loot_table = ExtResource("3_6ewkf")
+gold_min = 60
+gold_max = 110
+aggro_range = 400.0
+leash_range = 9999.0

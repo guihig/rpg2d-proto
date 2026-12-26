@@ -75,7 +75,7 @@ two lands. Each land is one seamless map with its own towns, enemies, music and 
 | Hearthlands | 1–9 | Hearthmeadow 1–3, Whisperwood 3–5, Mirefen 5–7, Ashen Ridge 7–9 | built |
 | Skerrows, windy fishing islands (second start) | 1–12 | Driftholm 1–4, Kelpmoor 3–6, Bellcliff 6–9, Stormshoal 9–12 | built |
 | Greenmaw, a jungle over ruins | 4–16 | Fernreach 4–7, Blossomdeep 7–10, Drumhollow 10–13, Thunderroot 13–16 | built |
-| Amberlands | 9–15 | Saltwind Coast 9–11, Palmshade 10–12, Gildsand 11–13, Redstep Mesa 13–15 | built except its raid, the Kiln |
+| Amberlands | 9–15 | Saltwind Coast 9–11, Palmshade 10–12, Gildsand 11–13, Redstep Mesa 13–15 | built |
 | Russet Marches, endless autumn | 13–25 | Applemere 13–16, Bannerfield 16–19, Crowgate 19–22, the Broken Crown 22–25 | – |
 | Rimelands, frozen north | 14–25 | Pinefall 14–17, Glasswater 17–20, the White Stair 20–23, Stormcrown 22–25 | – |
 | Undertide, a walkable sea floor | 16–29 | Coral Steps 16–19, Pearlfields 19–22, Wreckwall 23–26, the Long Trench 26–29 | – |
@@ -86,11 +86,11 @@ two lands. Each land is one seamless map with its own towns, enemies, music and 
 | Everburn, glass and fire | 36–50 | Emberwood 36–39, Cinderfall 40–43, Lanternglass 43–46, Crownfire 47–50 | – |
 | Unwritten, the pale edge, the ending | 40–50 | Inkshore 40–43, the Blank Fields 43–46, the Margins 46–49, the Last Page 48–50 | – |
 
-Dungeons: two per land. Raids: the Warden's Heart 9 (built), the Kiln 15, the Long Winter 25
+Dungeons: two per land. Raids: the Warden's Heart 9 (built), the Kiln 15 (built), the Long Winter 25
 (Rimelands), the Last Lantern 33 (Duskmere), the Beating Dark 40 (Giantsfall), and three at 50:
 the Eye of the Storm (Skyfold), the Glass Throne (Everburn), the Final Word (Unwritten).
 
-Order: the Kiln; Russet Marches and Rimelands; Undertide and
+Order: Russet Marches and Rimelands; Undertide and
 Duskmere; Brass Reach and Giantsfall; Skyfold, Everburn, Unwritten.
 
 - **Code:** `Lands` lists them (name, scene, map picture); `Character.land` is where the hero is.
@@ -119,7 +119,7 @@ Duskmere; Brass Reach and Giantsfall; Skyfold, Everburn, Unwritten.
 - **Pools:** `TIDY_POOLS` rounds a layout's pools and drops puddles (off for the Hearthlands, so the
   marsh stays as it was); `"pool_grain"` in a zone style sets their size.
 - **Dungeon mouths:** in the Amberlands the Cistern Steps (Palmshade) and the Hourglass Tombs
-  (Gildsand); the Kiln is still only a landmark. In the Skerrows the Drowned Belfry (Bellcliff) and
+  (Gildsand), and the Kiln, a raid, at the top of Redstep Mesa. In the Skerrows the Drowned Belfry (Bellcliff) and
   the Gullet (Stormshoal). In the Greenmaw the Honeyed Door (Blossomdeep) and the Rootvault
   (Thunderroot).
 - Tests: `tests/integration/test_amberlands.gd`, and `land_checks.gd` runs the seamless-world

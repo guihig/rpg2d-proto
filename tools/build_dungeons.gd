@@ -17,6 +17,7 @@ const LAYOUTS: Array[GDScript] = [
 	preload("res://tools/content/gullet_layout.gd"),
 	preload("res://tools/content/hive_layout.gd"),
 	preload("res://tools/content/vault_layout.gd"),
+	preload("res://tools/content/kiln_layout.gd"),
 ]
 
 

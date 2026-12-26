@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_mbekb"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_n6sf7"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="3_8sx0f"]
+
+[sub_resource type="Resource" id="Resource_bml56"]
+script = ExtResource("1_mbekb")
+target = &"caught_noon"
+label = "The Caught Noon let go"
+
+[resource]
+script = ExtResource("3_8sx0f")
+id = &"kiln_3_noon"
+title = "Let It Be Evening"
+giver = "Mender Sabine"
+objectives = Array[ExtResource("1_mbekb")]([SubResource("Resource_bml56")])
+requires = Array[StringName]([&"kiln_2_fire"])
+offer_lines = PackedStringArray("They caught an hour, you know. An actual noon. They shut it in the big kiln.", "That\'s why it\'s always so hot on the mesa, and why nobody here can sleep.", "Break the mask. Don\'t look at it for long. Then let the poor thing set.")
+reminder_lines = PackedStringArray("North, past the Throat. Break the mask and let it go.")
+complete_lines = PackedStringArray("Look! Look at the wall. The light\'s moving. It\'s gone orange. It\'s going down!", "Somebody light a lamp. A small one. I want to see what that\'s like.")
+reward_gold = 450
+reward_xp = 2600
+reward_gear_rarity = 3
+reward_gear_tier = 2

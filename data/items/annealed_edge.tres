@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_gf2d8"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_qfajp"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_pdjut"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_aufn8"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_204hn"]
+atlas = ExtResource("2_qfajp")
+region = Rect2(48, 4064, 16, 16)
+
+[sub_resource type="Resource" id="Resource_0sad6"]
+script = ExtResource("3_pdjut")
+stat = &"attack"
+flat = 12.0
+
+[sub_resource type="Resource" id="Resource_fmf61"]
+script = ExtResource("3_pdjut")
+stat = &"crit_chance"
+flat = 0.06
+
+[sub_resource type="Resource" id="Resource_hqdns"]
+script = ExtResource("3_pdjut")
+stat = &"defense"
+flat = 3.0
+
+[resource]
+script = ExtResource("4_aufn8")
+weapon_type = &"sword"
+modifiers = Array[ExtResource("3_pdjut")]([SubResource("Resource_0sad6"), SubResource("Resource_fmf61"), SubResource("Resource_hqdns")])
+affix_pool = ExtResource("1_gf2d8")
+tier = 2
+dropped_by = "Sister Vitrine"
+id = &"annealed_edge"
+display_name = "Annealed Edge"
+icon = SubResource("AtlasTexture_204hn")
+rarity = 3
+value = 300
+description = "Cooled for a year, very slowly, by somebody very patient."

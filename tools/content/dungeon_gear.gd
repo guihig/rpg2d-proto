@@ -13,6 +13,7 @@ const BelfryItems = preload("res://tools/content/belfry_items.gd")
 const GulletItems = preload("res://tools/content/gullet_items.gd")
 const HiveItems = preload("res://tools/content/hive_items.gd")
 const VaultItems = preload("res://tools/content/vault_items.gd")
+const KilnItems = preload("res://tools/content/kiln_items.gd")
 
 
 static func sources() -> Array[GDScript]:
@@ -25,7 +26,8 @@ static func sources() -> Array[GDScript]:
 		BelfryItems,
 		GulletItems,
 		HiveItems,
-		VaultItems
+		VaultItems,
+		KilnItems
 	]
 
 
@@ -68,7 +70,8 @@ static func sets() -> Array[Dictionary]:
 	return out
 
 
-## A boss's list as [item id, weight], armor first.
+## A boss's list as [item id, weight], armor first and what is rare last: legendaries
+## (LEGENDS, and those in ARMOR) and the Warden's extras.
 static func drops_of(boss: StringName) -> Array[Array]:
 	var out: Array[Array] = []
 	var extras: Array = HeartItems.EXTRAS.get(boss, [])
@@ -77,10 +80,13 @@ static func drops_of(boss: StringName) -> Array[Array]:
 		for id: StringName in legends:
 			if legends[id][5] == boss:
 				extras = extras + [[id, 1]]
+		for id: StringName in source.ARMOR:
+			if source.ARMOR[id][5] == boss and source.ARMOR[id][2] == "LEGENDARY":
+				extras = extras + [[id, 1]]
 	for source: GDScript in sources():
 		for defs: Dictionary in [source.ARMOR, source.WEAPONS, source.RANGED]:
 			for id: StringName in defs:
-				if defs[id][5] == boss:
+				if defs[id][5] == boss and defs[id][2] != "LEGENDARY":
 					out.append([id, 1 if extras.is_empty() else HeartItems.OWN_WEIGHT])
 	out.append_array(extras)
 	return out

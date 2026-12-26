@@ -1,0 +1,46 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_8u26c"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_3uxu2"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_jkqop"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_wdno7"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4s5wj"]
+atlas = ExtResource("2_3uxu2")
+region = Rect2(16, 3888, 16, 16)
+
+[sub_resource type="Resource" id="Resource_858c6"]
+script = ExtResource("3_jkqop")
+stat = &"defense"
+flat = 16.0
+
+[sub_resource type="Resource" id="Resource_01hxw"]
+script = ExtResource("3_jkqop")
+stat = &"attack"
+flat = 3.0
+
+[sub_resource type="Resource" id="Resource_vwv8x"]
+script = ExtResource("3_jkqop")
+stat = &"max_hp"
+flat = 18.0
+
+[resource]
+script = ExtResource("4_wdno7")
+slot = 5
+modifiers = Array[ExtResource("3_jkqop")]([SubResource("Resource_858c6"), SubResource("Resource_01hxw"), SubResource("Resource_vwv8x")])
+affix_pool = ExtResource("1_8u26c")
+look = &"zenith_plate"
+made_for = &"warrior"
+specials = Dictionary[StringName, float]({
+&"low_hp_defense": 14.0
+})
+power_text = "Below half health: +14 defense."
+set_id = &"oath_of_the_sun"
+tier = 2
+dropped_by = "the Caught Noon"
+id = &"zenith_plate"
+display_name = "Zenith Plate"
+icon = SubResource("AtlasTexture_4s5wj")
+rarity = 4
+value = 800
+description = "The sun has to stop somewhere."

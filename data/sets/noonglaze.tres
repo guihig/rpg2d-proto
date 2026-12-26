@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="GearSetData" format=3]
+
+[ext_resource type="Script" path="res://src/items/equipment/set_bonus.gd" id="1_w7uiu"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="2_dlj7t"]
+[ext_resource type="Script" path="res://src/items/equipment/gear_set_data.gd" id="3_e74if"]
+
+[sub_resource type="Resource" id="Resource_6pabm"]
+script = ExtResource("2_dlj7t")
+stat = &"max_mp"
+flat = 20.0
+
+[sub_resource type="Resource" id="Resource_lwnj2"]
+script = ExtResource("2_dlj7t")
+stat = &"power"
+percent = 0.06
+
+[sub_resource type="Resource" id="Resource_j0lth"]
+script = ExtResource("1_w7uiu")
+modifiers = Array[ExtResource("2_dlj7t")]([SubResource("Resource_6pabm"), SubResource("Resource_lwnj2")])
+
+[sub_resource type="Resource" id="Resource_cda7b"]
+script = ExtResource("2_dlj7t")
+stat = &"max_hp"
+flat = 18.0
+
+[sub_resource type="Resource" id="Resource_3mtbd"]
+script = ExtResource("1_w7uiu")
+pieces = 4
+modifiers = Array[ExtResource("2_dlj7t")]([SubResource("Resource_cda7b")])
+specials = Dictionary[StringName, float]({
+&"charged_power": 0.15,
+&"skill_cooldown": -0.15
+})
+text = "Skills are ready 15% sooner and charged attacks hit 15% harder."
+
+[resource]
+script = ExtResource("3_e74if")
+id = &"noonglaze"
+display_name = "Noonglaze"
+pieces = Array[StringName]([&"noonglaze_cowl", &"noonglaze_mantle", &"noonglaze_robe", &"noonglaze_leggings", &"noonglaze_slippers"])
+bonuses = Array[ExtResource("1_w7uiu")]([SubResource("Resource_j0lth"), SubResource("Resource_3mtbd")])

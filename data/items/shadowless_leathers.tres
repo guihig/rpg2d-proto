@@ -1,0 +1,46 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_y3753"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_3kshm"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_q2mvm"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_7dt66"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bx33q"]
+atlas = ExtResource("2_3kshm")
+region = Rect2(112, 3888, 16, 16)
+
+[sub_resource type="Resource" id="Resource_a5icm"]
+script = ExtResource("3_q2mvm")
+stat = &"defense"
+flat = 8.0
+
+[sub_resource type="Resource" id="Resource_0sha7"]
+script = ExtResource("3_q2mvm")
+stat = &"attack"
+flat = 4.0
+
+[sub_resource type="Resource" id="Resource_jttol"]
+script = ExtResource("3_q2mvm")
+stat = &"crit_chance"
+flat = 0.07
+
+[resource]
+script = ExtResource("4_7dt66")
+slot = 5
+modifiers = Array[ExtResource("3_q2mvm")]([SubResource("Resource_a5icm"), SubResource("Resource_0sha7"), SubResource("Resource_jttol")])
+affix_pool = ExtResource("1_y3753")
+look = &"shadowless_leathers"
+made_for = &"rogue"
+specials = Dictionary[StringName, float]({
+&"close_foes": 0.1
+})
+power_text = "You deal 10% more damage to foes beside you."
+set_id = &"the_nameless_hour"
+tier = 2
+dropped_by = "the Caught Noon"
+id = &"shadowless_leathers"
+display_name = "Shadowless Leathers"
+icon = SubResource("AtlasTexture_bx33q")
+rarity = 4
+value = 800
+description = "You left it somewhere. It will find its own way home."
