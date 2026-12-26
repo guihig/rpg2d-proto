@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="LootTable" format=3]
+
+[ext_resource type="Script" path="res://src/items/loot_entry.gd" id="1_6i1s1"]
+[ext_resource type="Resource" path="res://data/items/muster_helm.tres" id="2_r8vy8"]
+[ext_resource type="Resource" path="res://data/items/mourning_slippers.tres" id="3_q2yym"]
+[ext_resource type="Resource" path="res://data/items/tally_blade.tres" id="4_hw3vr"]
+[ext_resource type="Resource" path="res://data/items/drill_halberd.tres" id="5_jrjus"]
+[ext_resource type="Resource" path="res://data/items/ribcage_bow.tres" id="6_w4spi"]
+[ext_resource type="Resource" path="res://data/items/widows_light.tres" id="7_ovgiy"]
+[ext_resource type="Script" path="res://src/items/loot_table.gd" id="8_73iah"]
+
+[sub_resource type="Resource" id="Resource_i5eoj"]
+script = ExtResource("1_6i1s1")
+item = ExtResource("2_r8vy8")
+
+[sub_resource type="Resource" id="Resource_6kqob"]
+script = ExtResource("1_6i1s1")
+item = ExtResource("3_q2yym")
+
+[sub_resource type="Resource" id="Resource_nqto5"]
+script = ExtResource("1_6i1s1")
+item = ExtResource("4_hw3vr")
+
+[sub_resource type="Resource" id="Resource_ijma0"]
+script = ExtResource("1_6i1s1")
+item = ExtResource("5_jrjus")
+
+[sub_resource type="Resource" id="Resource_rdjn3"]
+script = ExtResource("1_6i1s1")
+item = ExtResource("6_w4spi")
+
+[sub_resource type="Resource" id="Resource_pdeu3"]
+script = ExtResource("1_6i1s1")
+item = ExtResource("7_ovgiy")
+
+[resource]
+script = ExtResource("8_73iah")
+personal = true
+entries = Array[ExtResource("1_6i1s1")]([SubResource("Resource_i5eoj"), SubResource("Resource_6kqob"), SubResource("Resource_nqto5"), SubResource("Resource_ijma0"), SubResource("Resource_rdjn3"), SubResource("Resource_pdeu3")])

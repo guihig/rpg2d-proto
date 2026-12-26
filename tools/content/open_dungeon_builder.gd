@@ -99,9 +99,27 @@ const THEMES: Dictionary[String, Array] = {
 		240,
 		241,
 	],
+	"barrow":
+	[
+		Vector2i(3, 284),
+		Vector2i(4, 284),
+		[Vector2i(0, 284), Vector2i(2, 284)],
+		Vector2i(1, 284),
+		280,
+		281,
+	],
+	"hall":
+	[
+		Vector2i(11, 284),
+		Vector2i(12, 284),
+		[Vector2i(8, 284), Vector2i(10, 284)],
+		Vector2i(9, 284),
+		282,
+		283,
+	],
 }
 const LIQUID_ROWS: Dictionary[String, int] = {
-	"water": 37, "lava": 39, "bile": 171, "honey": 225, "sap": 226
+	"water": 37, "lava": 39, "bile": 171, "honey": 225, "sap": 226, "wine": 289
 }
 ## Liquids that glow.
 const POOL_LIGHTS: Dictionary[String, Color] = {
@@ -113,6 +131,8 @@ const POOL_LIGHTS: Dictionary[String, Color] = {
 ## Rock thinner than this (cells) between two floors is opened up, so every wall
 ## has room for its cliff face.
 const THIN: int = 3
+## Bare floor around a carpet ("rug" floors and the Hall's lairs), in cells.
+const RUG_EDGE: int = 3
 ## Torches hang on the walls over town floors this far apart.
 const TORCH_GAP: int = 9
 ## Floor cells kept free of strewn props around camps, gates and people.
@@ -125,7 +145,8 @@ const PIC_LIQUIDS: Dictionary[String, Color] = {
 	"lava": Color("e0702c"),
 	"bile": Color("8fbf3f"),
 	"honey": Color("f0a838"),
-	"sap": Color("5fb0ec")
+	"sap": Color("5fb0ec"),
+	"wine": Color("b8365a")
 }
 const PIC_LAIR: Color = Color("9a5560")
 const PIC_FLOORS: Dictionary[String, Color] = {
@@ -137,6 +158,8 @@ const PIC_FLOORS: Dictionary[String, Color] = {
 	"bone": Color("9a8f86"),
 	"sand": Color("c79a5c"),
 	"flood": Color("4d6f70"),
+	"rug": Color("8f3a44"),
+	"plain": Color("8f8494"),
 }
 ## Where a camp's tents may go, from its fire (best first).
 const TENT_SPOTS: Array[Vector2i] = [
@@ -210,7 +233,7 @@ func _carve() -> void:
 		for cell: Vector2i in _rect_cells((lair[2] as Rect2i).grow(THIN)):
 			walls[cell] = true
 	for region: Array in layout.REGIONS:
-		var cells: Dictionary = _blob(region[1], region[2])
+		var cells: Dictionary = _room(region) if region.size() > 4 else _blob(region[1], region[2])
 		for cell: Vector2i in cells.keys():
 			if walls.has(cell):
 				cells.erase(cell)
@@ -233,6 +256,15 @@ func _carve() -> void:
 		for cell: Vector2i in _blob(pool[0], pool[1]):
 			if floors.has(cell) and not taken.has(cell) and not road.has(cell):
 				water[cell] = true
+
+
+## A region with "room" after its floor is a built one: straight walls, square corners.
+func _room(region: Array) -> Dictionary:
+	var cells: Dictionary = {}
+	var half: Vector2i = Vector2i(region[2])
+	for cell: Vector2i in _rect_cells(Rect2i(region[1] - half, half * 2 + Vector2i.ONE)):
+		cells[cell] = true
+	return cells
 
 
 ## An ellipse with a soft, uneven edge.
@@ -522,6 +554,12 @@ func _cover(moss: Dictionary, ash: Dictionary, cobbles: Dictionary) -> void:
 				"sand":
 					if wave < -0.25:
 						cobbles[cell] = true
+				"rug":
+					# A carpet laid out straight, with bare floor around it.
+					var off: Vector2i = (cell - region[1]).abs()
+					var half: Vector2i = Vector2i(region[2]) - Vector2i.ONE * RUG_EDGE
+					if off.x <= half.x and off.y <= half.y:
+						cobbles[cell] = true
 				"moss":
 					if wave > -0.45:
 						moss[cell] = true
@@ -530,6 +568,10 @@ func _cover(moss: Dictionary, ash: Dictionary, cobbles: Dictionary) -> void:
 						moss[cell] = true
 	for lair: Array in layout.LAIRS:
 		var rect: Rect2i = lair[2]
+		if theme == THEMES["hall"]:
+			for cell: Vector2i in _rect_cells(rect.grow(-RUG_EDGE)):
+				cobbles[cell] = true
+			continue
 		for cell: Vector2i in _rect_cells(rect.grow(-3)):
 			var d: Vector2 = Vector2(cell - rect.get_center()) / (Vector2(rect.size) * 0.36)
 			if d.length() < 1.0 + 0.15 * _wave(cell):

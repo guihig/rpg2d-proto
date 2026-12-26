@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_dybne"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_l1ipm"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_21p01"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_3u3ad"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h3vhl"]
+atlas = ExtResource("2_l1ipm")
+region = Rect2(32, 4768, 16, 16)
+
+[sub_resource type="Resource" id="Resource_kq1pu"]
+script = ExtResource("3_21p01")
+stat = &"magic"
+flat = 25.0
+
+[sub_resource type="Resource" id="Resource_x1mo0"]
+script = ExtResource("3_21p01")
+stat = &"max_mp"
+flat = 20.0
+
+[sub_resource type="Resource" id="Resource_ne0xi"]
+script = ExtResource("3_21p01")
+stat = &"crit_multiplier"
+flat = 0.15
+
+[resource]
+script = ExtResource("4_3u3ad")
+weapon_type = &"staff"
+modifiers = Array[ExtResource("3_21p01")]([SubResource("Resource_kq1pu"), SubResource("Resource_x1mo0"), SubResource("Resource_ne0xi")])
+affix_pool = ExtResource("1_dybne")
+tier = 3
+dropped_by = "the Herald of Nobody"
+id = &"loud_hailer"
+display_name = "Loud Hailer"
+icon = SubResource("AtlasTexture_h3vhl")
+rarity = 3
+value = 450
+description = "Whisper into the small end."

@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="ShopData" format=3]
+
+[ext_resource type="Script" path="res://src/items/shop/shop_data.gd" id="1_x33n4"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_axcd4"]
+[ext_resource type="Resource" path="res://data/items/plain_arrow.tres" id="3_oakw6"]
+[ext_resource type="Resource" path="res://data/items/barbed_arrow.tres" id="4_tbb5w"]
+[ext_resource type="Resource" path="res://data/items/superior_potion.tres" id="5_lqm8f"]
+[ext_resource type="Resource" path="res://data/items/autumn_draught.tres" id="6_v7qlo"]
+[ext_resource type="Resource" path="res://data/items/stormroot_tonic.tres" id="7_aq83k"]
+[ext_resource type="Resource" path="res://data/items/salt.tres" id="8_v7qlo"]
+[ext_resource type="Resource" path="res://data/items/flour.tres" id="9_aq83k"]
+[ext_resource type="Resource" path="res://data/items/egg.tres" id="10_53m4r"]
+[ext_resource type="Resource" path="res://data/items/onion.tres" id="11_25crf"]
+[ext_resource type="Resource" path="res://data/items/spices.tres" id="12_a7luq"]
+
+[resource]
+script = ExtResource("1_x33n4")
+id = &"barrow_trader"
+display_name = "Hettie's Buttons"
+greeting = "Both colors, same price. Mostly I sell potions. People down here need more potions."
+stock = Array[ExtResource("2_axcd4")]([ExtResource("3_oakw6"), ExtResource("4_tbb5w"), ExtResource("5_lqm8f"), ExtResource("6_v7qlo"), ExtResource("7_aq83k"), ExtResource("8_v7qlo"), ExtResource("9_aq83k"), ExtResource("10_53m4r"), ExtResource("11_25crf"), ExtResource("12_a7luq")])

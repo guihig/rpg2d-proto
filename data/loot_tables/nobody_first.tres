@@ -1,0 +1,54 @@
+[gd_resource type="Resource" script_class="LootTable" format=3]
+
+[ext_resource type="Script" path="res://src/items/loot_entry.gd" id="1_v65fm"]
+[ext_resource type="Resource" path="res://data/items/standing_helm.tres" id="2_l4pth"]
+[ext_resource type="Resource" path="res://data/items/standing_plate.tres" id="3_oqut0"]
+[ext_resource type="Resource" path="res://data/items/livery_coat.tres" id="4_w0noq"]
+[ext_resource type="Resource" path="res://data/items/masque_gown.tres" id="5_d0v04"]
+[ext_resource type="Resource" path="res://data/items/throne_drape.tres" id="6_eegf6"]
+[ext_resource type="Resource" path="res://data/items/nobodys_sword.tres" id="7_1b5dk"]
+[ext_resource type="Resource" path="res://data/items/vacant_scepter.tres" id="8_upcbc"]
+[ext_resource type="Resource" path="res://data/items/kingmaker.tres" id="9_78ay6"]
+[ext_resource type="Resource" path="res://data/items/royal_refusal.tres" id="10_xj30e"]
+[ext_resource type="Script" path="res://src/items/loot_table.gd" id="11_y0x7u"]
+
+[sub_resource type="Resource" id="Resource_gyanc"]
+script = ExtResource("1_v65fm")
+item = ExtResource("2_l4pth")
+
+[sub_resource type="Resource" id="Resource_d0sa0"]
+script = ExtResource("1_v65fm")
+item = ExtResource("3_oqut0")
+
+[sub_resource type="Resource" id="Resource_avdl5"]
+script = ExtResource("1_v65fm")
+item = ExtResource("4_w0noq")
+
+[sub_resource type="Resource" id="Resource_01gvy"]
+script = ExtResource("1_v65fm")
+item = ExtResource("5_d0v04")
+
+[sub_resource type="Resource" id="Resource_clpdd"]
+script = ExtResource("1_v65fm")
+item = ExtResource("6_eegf6")
+
+[sub_resource type="Resource" id="Resource_jbrtf"]
+script = ExtResource("1_v65fm")
+item = ExtResource("7_1b5dk")
+
+[sub_resource type="Resource" id="Resource_a22y8"]
+script = ExtResource("1_v65fm")
+item = ExtResource("8_upcbc")
+
+[sub_resource type="Resource" id="Resource_t770n"]
+script = ExtResource("1_v65fm")
+item = ExtResource("9_78ay6")
+
+[sub_resource type="Resource" id="Resource_p1244"]
+script = ExtResource("1_v65fm")
+item = ExtResource("10_xj30e")
+
+[resource]
+script = ExtResource("11_y0x7u")
+personal = true
+entries = Array[ExtResource("1_v65fm")]([SubResource("Resource_gyanc"), SubResource("Resource_d0sa0"), SubResource("Resource_avdl5"), SubResource("Resource_01gvy"), SubResource("Resource_clpdd"), SubResource("Resource_jbrtf"), SubResource("Resource_a22y8"), SubResource("Resource_t770n"), SubResource("Resource_p1244")])

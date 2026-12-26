@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Resource" path="res://data/loot_tables/rattlebone.tres" id="1_hqkc2"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_rgrug"]
+[ext_resource type="Script" path="res://src/entities/enemies/enemy_data.gd" id="3_f7uq7"]
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="4_8ldip"]
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="5_88yjp"]
+
+[sub_resource type="Resource" id="Resource_8x75y"]
+script = ExtResource("5_88yjp")
+max_hp = 362
+attack = 19
+defense = 8
+move_speed = 74.0
+crit_chance = 0.0
+
+[resource]
+script = ExtResource("3_f7uq7")
+id = &"rattlebone"
+display_name = "Rattlebone"
+voice = &"stone"
+stats = SubResource("Resource_8x75y")
+xp = 42
+skill_xp_scale = 0.2
+level = 18
+loot_table = ExtResource("1_hqkc2")
+gold_min = 5
+gold_max = 12
+gold_chance = 0.3
+aggro_range = 130.0
+leash_range = 250.0
+attack_range = 66.0

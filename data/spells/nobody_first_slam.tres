@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="SpellData" format=3]
+
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="1_0qpdl"]
+
+[resource]
+script = ExtResource("1_0qpdl")
+id = &"nobody_first_slam"
+display_name = "The Weight of It"
+kind = 3
+cast_time = 0.85
+interruptible = false

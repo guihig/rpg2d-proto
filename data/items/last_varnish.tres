@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_cplm0"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_ii2mr"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_0rulp"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_yi16o"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_840xq"]
+atlas = ExtResource("2_ii2mr")
+region = Rect2(80, 4768, 16, 16)
+
+[sub_resource type="Resource" id="Resource_jgecu"]
+script = ExtResource("3_0rulp")
+stat = &"magic"
+flat = 25.0
+
+[sub_resource type="Resource" id="Resource_dokue"]
+script = ExtResource("3_0rulp")
+stat = &"max_hp"
+flat = 18.0
+
+[sub_resource type="Resource" id="Resource_r4qr7"]
+script = ExtResource("3_0rulp")
+stat = &"max_mp"
+flat = 16.0
+
+[resource]
+script = ExtResource("4_yi16o")
+weapon_type = &"rod"
+modifiers = Array[ExtResource("3_0rulp")]([SubResource("Resource_jgecu"), SubResource("Resource_dokue"), SubResource("Resource_r4qr7")])
+affix_pool = ExtResource("1_cplm0")
+tier = 3
+dropped_by = "the Family Portrait"
+id = &"last_varnish"
+display_name = "Last Varnish"
+icon = SubResource("AtlasTexture_840xq")
+rarity = 3
+value = 450
+description = "One more coat and he'd have been perfect. He said so himself."

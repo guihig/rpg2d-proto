@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_86gdp"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_d38bk"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_cohya"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_u0lmx"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_etl13"]
+atlas = ExtResource("2_d38bk")
+region = Rect2(48, 4768, 16, 16)
+
+[sub_resource type="Resource" id="Resource_v4ktw"]
+script = ExtResource("3_cohya")
+stat = &"attack"
+flat = 26.0
+
+[sub_resource type="Resource" id="Resource_b8ax7"]
+script = ExtResource("3_cohya")
+stat = &"crit_multiplier"
+flat = 0.25
+
+[resource]
+script = ExtResource("4_u0lmx")
+weapon_type = &"axe"
+modifiers = Array[ExtResource("3_cohya")]([SubResource("Resource_v4ktw"), SubResource("Resource_b8ax7")])
+affix_pool = ExtResource("1_86gdp")
+tier = 3
+dropped_by = "the Herald of Nobody"
+id = &"announcement"
+display_name = "Announcement"
+icon = SubResource("AtlasTexture_etl13")
+rarity = 3
+value = 450
+description = "Hear ye. That was all of it."

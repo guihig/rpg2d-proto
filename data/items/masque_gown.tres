@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_ry3hc"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_1mgax"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_86is1"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_jvubo"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_frhgl"]
+atlas = ExtResource("2_1mgax")
+region = Rect2(32, 4800, 16, 16)
+
+[sub_resource type="Resource" id="Resource_gpxw7"]
+script = ExtResource("3_86is1")
+stat = &"magic"
+flat = 11.0
+
+[sub_resource type="Resource" id="Resource_6r33y"]
+script = ExtResource("3_86is1")
+stat = &"defense"
+flat = 16.0
+
+[sub_resource type="Resource" id="Resource_rx5ys"]
+script = ExtResource("3_86is1")
+stat = &"max_hp"
+flat = 23.0
+
+[resource]
+script = ExtResource("4_jvubo")
+slot = 5
+modifiers = Array[ExtResource("3_86is1")]([SubResource("Resource_gpxw7"), SubResource("Resource_6r33y"), SubResource("Resource_rx5ys")])
+affix_pool = ExtResource("1_ry3hc")
+look = &"masque_gown"
+set_id = &"masque"
+tier = 3
+dropped_by = "Nobody the First"
+id = &"masque_gown"
+display_name = "Masque Gown"
+icon = SubResource("AtlasTexture_frhgl")
+rarity = 3
+value = 450
+description = "Still warm from the last dance."

@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="GearSetData" format=3]
+
+[ext_resource type="Script" path="res://src/items/equipment/set_bonus.gd" id="1_857ie"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="2_akafb"]
+[ext_resource type="Script" path="res://src/items/equipment/gear_set_data.gd" id="3_dcgln"]
+
+[sub_resource type="Resource" id="Resource_j5jfm"]
+script = ExtResource("2_akafb")
+stat = &"max_hp"
+flat = 34.0
+
+[sub_resource type="Resource" id="Resource_av8on"]
+script = ExtResource("2_akafb")
+stat = &"defense"
+flat = 8.0
+
+[sub_resource type="Resource" id="Resource_ohica"]
+script = ExtResource("1_857ie")
+modifiers = Array[ExtResource("2_akafb")]([SubResource("Resource_j5jfm"), SubResource("Resource_av8on")])
+
+[sub_resource type="Resource" id="Resource_pwftn"]
+script = ExtResource("2_akafb")
+stat = &"attack"
+percent = 0.08
+
+[sub_resource type="Resource" id="Resource_n2yom"]
+script = ExtResource("1_857ie")
+pieces = 3
+modifiers = Array[ExtResource("2_akafb")]([SubResource("Resource_pwftn")])
+specials = Dictionary[StringName, float]({
+&"attack_speed": 0.06,
+&"damage_taken": -0.08
+})
+text = "You take 8% less damage and melee attacks are 6% faster."
+
+[resource]
+script = ExtResource("3_dcgln")
+id = &"muster"
+display_name = "Muster"
+pieces = Array[StringName]([&"muster_helm", &"muster_pauldrons", &"muster_plate", &"muster_boots"])
+bonuses = Array[ExtResource("1_857ie")]([SubResource("Resource_ohica"), SubResource("Resource_n2yom")])

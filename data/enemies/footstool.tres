@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Resource" path="res://data/loot_tables/footstool.tres" id="1_2q7df"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_jkn6c"]
+[ext_resource type="Script" path="res://src/entities/enemies/enemy_data.gd" id="3_4ieoh"]
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="4_2wom3"]
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="5_gv4el"]
+
+[sub_resource type="Resource" id="Resource_84xcm"]
+script = ExtResource("5_gv4el")
+max_hp = 545
+attack = 30
+defense = 11
+move_speed = 78.0
+crit_chance = 0.0
+
+[resource]
+script = ExtResource("3_4ieoh")
+id = &"footstool"
+display_name = "Footstool"
+voice = &"critter"
+stats = SubResource("Resource_84xcm")
+xp = 63
+skill_xp_scale = 0.18
+level = 24
+loot_table = ExtResource("1_2q7df")
+gold_min = 8
+gold_max = 18
+gold_chance = 0.3
+aggro_range = 135.0
+leash_range = 255.0
+attack_range = 68.0

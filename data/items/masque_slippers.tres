@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_uj3t8"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_kqus0"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_5k5mc"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_t6qpa"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cmt41"]
+atlas = ExtResource("2_kqus0")
+region = Rect2(48, 4800, 16, 16)
+
+[sub_resource type="Resource" id="Resource_ya0xm"]
+script = ExtResource("3_5k5mc")
+stat = &"magic"
+flat = 4.0
+
+[sub_resource type="Resource" id="Resource_i2cem"]
+script = ExtResource("3_5k5mc")
+stat = &"defense"
+flat = 7.0
+
+[sub_resource type="Resource" id="Resource_gu7y7"]
+script = ExtResource("3_5k5mc")
+stat = &"move_speed"
+percent = 0.05
+
+[resource]
+script = ExtResource("4_t6qpa")
+slot = 8
+modifiers = Array[ExtResource("3_5k5mc")]([SubResource("Resource_ya0xm"), SubResource("Resource_i2cem"), SubResource("Resource_gu7y7")])
+affix_pool = ExtResource("1_uj3t8")
+look = &"masque_slippers"
+set_id = &"masque"
+tier = 3
+dropped_by = "the Herald of Nobody"
+id = &"masque_slippers"
+display_name = "Masque Slippers"
+icon = SubResource("AtlasTexture_cmt41")
+rarity = 3
+value = 450
+description = "They know the steps. Let them."

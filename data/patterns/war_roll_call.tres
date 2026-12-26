@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="BulletPattern" format=3]
+
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="1_osfy6"]
+
+[resource]
+script = ExtResource("1_osfy6")
+count = 5
+spread_degrees = 360.0
+speed = 74.0
+damage = 9
+waves = 15
+wave_delay = 0.12
+rotation_per_wave_degrees = 12.0
+look = &"spirit"
+windup = 0.45

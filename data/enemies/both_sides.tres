@@ -1,0 +1,64 @@
+[gd_resource type="Resource" script_class="BossData" format=3]
+
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="1_ca8hf"]
+[ext_resource type="Resource" path="res://data/patterns/sides_argument.tres" id="2_4xysj"]
+[ext_resource type="Resource" path="res://data/spells/both_sides_ring.tres" id="2_gqho2"]
+[ext_resource type="Resource" path="res://data/spells/both_sides_spiral.tres" id="3_c2tp4"]
+[ext_resource type="Resource" path="res://data/loot_tables/both_sides.tres" id="3_pslrl"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="4_4d5vs"]
+[ext_resource type="Resource" path="res://data/spells/both_sides_hazard.tres" id="4_cskv4"]
+[ext_resource type="Resource" path="res://data/spells/both_sides_slam.tres" id="5_121ul"]
+[ext_resource type="Resource" path="res://data/patterns/sides_rally.tres" id="5_gqho2"]
+[ext_resource type="Script" path="res://src/entities/enemies/boss/boss_data.gd" id="6_c2tp4"]
+[ext_resource type="Resource" path="res://data/patterns/sides_unravel.tres" id="7_cskv4"]
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="8_121ul"]
+
+[sub_resource type="Resource" id="Resource_8o8d3"]
+script = ExtResource("8_121ul")
+max_hp = 21000
+attack = 9
+defense = 11
+move_speed = 36.0
+crit_chance = 0.0
+
+[resource]
+script = ExtResource("6_c2tp4")
+title = "Both Sides"
+phase_thresholds = PackedFloat32Array(0.66, 0.33)
+phase_attacks = Array[PackedStringArray]([PackedStringArray("fan", "slam", "ring"), PackedStringArray("spiral", "slam", "fan", "hazard", "ring"), PackedStringArray("hazard", "spiral", "charge", "ring", "slam", "fan")])
+phase_cooldowns = PackedFloat32Array(1.35, 1.15, 0.95)
+phase_speed_bonus = PackedFloat32Array(0, 0.15, 0.35)
+casts = Dictionary[StringName, ExtResource("1_ca8hf")]({
+&"hazard": ExtResource("4_cskv4"),
+&"ring": ExtResource("2_gqho2"),
+&"slam": ExtResource("5_121ul"),
+&"spiral": ExtResource("3_c2tp4")
+})
+fan_pattern = ExtResource("2_4xysj")
+ring_pattern = ExtResource("5_gqho2")
+spiral_pattern = ExtResource("7_cskv4")
+slam_radius = 50.0
+slam_damage = 29
+charge_speed = 250.0
+charge_windup = 0.7
+charge_time = 0.5
+charge_damage = 26
+hazard_count = 4
+hazard_radius = 23.0
+hazard_lasts = 1.8
+hazard_damage = 16
+hazard_spread = 70.0
+hazard_tint = Color(1, 0.5, 0.42, 1)
+id = &"both_sides"
+display_name = "Both Sides"
+roles = 5
+voice = &"folk"
+stats = SubResource("Resource_8o8d3")
+xp = 910
+skill_xp_scale = 0.25
+level = 18
+loot_table = ExtResource("3_pslrl")
+gold_min = 110
+gold_max = 190
+aggro_range = 400.0
+leash_range = 9999.0

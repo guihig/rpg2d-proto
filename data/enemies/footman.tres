@@ -1,0 +1,37 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Resource" path="res://data/loot_tables/footman.tres" id="1_og5gg"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_wbx1x"]
+[ext_resource type="Script" path="res://src/entities/enemies/enemy_data.gd" id="3_h5rhp"]
+[ext_resource type="Resource" path="res://data/patterns/footman_plates.tres" id="3_wbx1x"]
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="4_bmqco"]
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="5_iiqk7"]
+
+[sub_resource type="Resource" id="Resource_0awhi"]
+script = ExtResource("5_iiqk7")
+max_hp = 701
+attack = 14
+defense = 11
+move_speed = 52.0
+crit_chance = 0.0
+
+[resource]
+script = ExtResource("3_h5rhp")
+id = &"footman"
+display_name = "Footman"
+roles = 2
+voice = &"folk"
+stats = SubResource("Resource_0awhi")
+xp = 97
+skill_xp_scale = 0.14
+level = 24
+loot_table = ExtResource("1_og5gg")
+gold_min = 24
+gold_max = 46
+gold_chance = 0.55
+aggro_range = 165.0
+leash_range = 265.0
+attack_range = 150.0
+attack_cooldown = 1.4
+preferred_distance = 104.0
+patterns = Array[ExtResource("2_wbx1x")]([ExtResource("3_wbx1x")])

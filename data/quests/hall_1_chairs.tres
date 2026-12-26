@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_j50if"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_0yr1g"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="3_fhnlq"]
+
+[sub_resource type="Resource" id="Resource_lyao1"]
+script = ExtResource("1_j50if")
+target = &"stacked_chairs"
+count = 4
+label = "Stacks of chairs unstacked"
+
+[sub_resource type="Resource" id="Resource_xt1ho"]
+script = ExtResource("1_j50if")
+target = &"courtier"
+count = 6
+label = "Courtiers shown out"
+
+[resource]
+script = ExtResource("3_fhnlq")
+id = &"hall_1_chairs"
+title = "Seating Arrangements"
+giver = "Housekeeper Winifred"
+objectives = Array[ExtResource("1_j50if")]([SubResource("Resource_lyao1"), SubResource("Resource_xt1ho")])
+offer_lines = PackedStringArray("We\'re Belowstairs, dear. We dust, we lay the table, and we don\'t look at the big chair.", "But since that one was taken, the others have ideas. The footstools bite.", "Unstack four of the stacks, and show some courtiers the door. They\'ve been here since May.")
+reminder_lines = PackedStringArray("The stacks are in the Long Gallery and the Ballroom. Unstack them first, they breed.")
+complete_lines = PackedStringArray("I sat down this morning. For a whole minute! I\'d forgotten what it was like.")
+reward_gold = 900
+reward_xp = 3000
+reward_gear_rarity = 2
+reward_gear_tier = 3

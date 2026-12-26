@@ -54,6 +54,7 @@ func paint(sheet: Image) -> void:
 	_cave(sheet, &"cave_gullet")
 	_cave(sheet, &"cave_hive")
 	_cave(sheet, &"cave_vault")
+	_cave(sheet, &"cave_barrow")
 	_cave(sheet, &"cave_kiln")
 	var amber: Amber = Amber.new(_art, self)
 	amber.paint(sheet)
@@ -421,6 +422,9 @@ func _cave(sheet: Image, name: StringName) -> void:
 		&"cave_kiln":
 			_opening(image, 9.0, 16, false)
 			_kiln_front(image)
+		&"cave_barrow":
+			_opening(image, 8.0, 17, false)
+			_barrow_front(image)
 	_doorstep(image)
 	sheet.blit_rect(image, Rect2i(Vector2i.ZERO, CAVE), Sheet.CAVES[name] * TILE)
 
@@ -719,6 +723,48 @@ func _kiln_front(image: Image) -> void:
 			_dot(oven, vent[0] + i, vent[1] + 1, Color("a33a3a"))
 	_outline(oven, _color("kiln", 0))
 	image.blend_rect(oven, Rect2i(Vector2i.ZERO, CAVE), Vector2i.ZERO)
+
+
+## The Muster Barrow: three great stones under a turf roof, a ribbon of each side on them.
+func _barrow_front(image: Image) -> void:
+	var stones: Image = _canvas(CAVE)
+	for y: int in range(4, FACE_FOOT):
+		for x: int in range(5, 43):
+			if _in_arch(x, y, 8.0, 17):
+				continue
+			var lintel: bool = y >= 9 and y < 17
+			var post: bool = y >= 17 and absf(x - 23.5) < 17.0
+			if not lintel and not post:
+				continue
+			var lit: float = (0.5 if x < 24 else -0.4) - (y - 9) * 0.03
+			var chip: int = (x * 7 + y * 11) % 13
+			var step: int = 4 if lit > 0.2 else 3
+			step += 1 if chip == 0 else (-1 if chip < 3 else 0)
+			if y == 9:
+				step = 5
+			elif y == 16 or (post and absi(x - 24) > 15):
+				step = 2
+			_dot(stones, x, y, _color("barrow", step))
+	for side: int in 2:
+		var cloth: Array = [["a3303a", "e0584a"], ["2f62b0", "5fb0ec"]][side]
+		for i: int in 14:
+			var at: int = 9 + i if side == 0 else 38 - i
+			_dot(stones, at, 12 + i / 5, Color(cloth[1]))
+			_dot(stones, at, 13 + i / 5, Color(cloth[0]))
+		for i: int in 12:
+			var end: int = 10 if side == 0 else 36
+			_dot(stones, end + (i / 4) % 2, 14 + i, Color(cloth[1]))
+			_dot(stones, end + 1 + (i / 4) % 2, 14 + i, Color(cloth[0]))
+	_outline(stones, _color("barrow", 0))
+	image.blend_rect(stones, Rect2i(Vector2i.ZERO, CAVE), Vector2i.ZERO)
+	var turf: Image = _canvas(CAVE)
+	for x: int in range(2, 46):
+		var hump: int = 1 + absi(x - 24) / 6 + (x * 5) % 3 / 2
+		for y: int in range(hump, 9 + (x * 7) % 4):
+			var tone: Color = Color("c0772c") if y < hump + 2 else Color("8a4a2a")
+			_dot(turf, x, y, tone if (x * 3 + y * 5) % 7 else Color("d9a04a"))
+	_outline(turf, Color("3c1f26"))
+	image.blend_rect(turf, Rect2i(Vector2i.ZERO, CAVE), Vector2i.ZERO)
 
 
 func _pillar(image: Image, at: int, wide: int, top: int, ramp: String) -> void:

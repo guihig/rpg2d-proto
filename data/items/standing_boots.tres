@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_k0hlv"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_xd2ur"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_wnpya"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_xvcu0"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r80c8"]
+atlas = ExtResource("2_xd2ur")
+region = Rect2(176, 4784, 16, 16)
+
+[sub_resource type="Resource" id="Resource_bivlb"]
+script = ExtResource("3_wnpya")
+stat = &"defense"
+flat = 15.0
+
+[sub_resource type="Resource" id="Resource_l151t"]
+script = ExtResource("3_wnpya")
+stat = &"max_hp"
+flat = 18.0
+
+[resource]
+script = ExtResource("4_xvcu0")
+slot = 8
+modifiers = Array[ExtResource("3_wnpya")]([SubResource("Resource_bivlb"), SubResource("Resource_l151t")])
+affix_pool = ExtResource("1_k0hlv")
+look = &"standing_boots"
+set_id = &"standing"
+tier = 3
+dropped_by = "the Family Portrait"
+id = &"standing_boots"
+display_name = "Standing Boots"
+icon = SubResource("AtlasTexture_r80c8")
+rarity = 3
+value = 450
+description = "They came with the pedestal. You had to pull."

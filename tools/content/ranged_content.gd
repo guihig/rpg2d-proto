@@ -40,6 +40,8 @@ const WAND_LOOKS: Dictionary[StringName, StringName] = {
 	&"thirteenth_ray": &"star",
 	&"roll_call": &"spirit",
 	&"first_shade": &"leaf",
+	&"widows_light": &"ember",
+	&"raised_glass": &"wine",
 }
 ## id -> as in weapon_content.gd.
 const DEFS: Dictionary[StringName, Array] = {
@@ -190,6 +192,8 @@ const RECIPES: Array[Array] = [
 const LOOKS: Dictionary[StringName, Array] = {
 	&"arrow":
 	[
+		"mound_volley",
+		"tally_volley",
 		"ranger_shot",
 		"ranger_volley",
 		"warrior_shot",
@@ -200,6 +204,9 @@ const LOOKS: Dictionary[StringName, Array] = {
 	&"arcane": ["mage_bolt", "mage_nova"],
 	&"spirit":
 	[
+		"mourner_sob",
+		"mourner_wail",
+		"war_roll_call",
 		"summoner_bolt",
 		"spirit_bolt",
 		"wisp_echo_burst",
@@ -217,7 +224,19 @@ const LOOKS: Dictionary[StringName, Array] = {
 	&"apple": ["pipkin_toss"],
 	&"feather": ["crow_feathers"],
 	&"crow": ["caller_caw", "caller_murder"],
-	&"regalia": ["banner_bark", "banner_ring", "magister_shard", "magister_regalia"],
+	&"regalia":
+	[
+		"sides_argument",
+		"sides_rally",
+		"nobody_decree",
+		"nobody_coronation",
+		"nobody_court",
+		"portrait_frame",
+		"banner_bark",
+		"banner_ring",
+		"magister_shard",
+		"magister_regalia"
+	],
 	&"thorn": ["bristle", "rootknot_ring", "skitter_spines"],
 	&"seed": ["barkling_seeds", "rootknot_seeds", "frondling_seeds"],
 	&"knife": ["cutter_knife", "vow_sweep", "captain_crescent", "jack_hook"],
@@ -239,6 +258,7 @@ const LOOKS: Dictionary[StringName, Array] = {
 	],
 	&"stone":
 	[
+		"war_drumbeat",
 		"gnawjaw_dirt",
 		"overburden_fan",
 		"overburden_ring",
@@ -252,7 +272,7 @@ const LOOKS: Dictionary[StringName, Array] = {
 		"attempt_clods",
 		"attempt_crumble"
 	],
-	&"bone": ["piper_scale", "choir_chord", "hunger_teeth"],
+	&"bone": ["tally_salute", "war_spears", "piper_scale", "choir_chord", "hunger_teeth"],
 	&"frost":
 	[
 		"dewling_ring",
@@ -264,6 +284,7 @@ const LOOKS: Dictionary[StringName, Array] = {
 	],
 	&"ember":
 	[
+		"sides_unravel",
 		"cinder_burst",
 		"cinder_spiral",
 		"maw_ring",
@@ -279,9 +300,19 @@ const LOOKS: Dictionary[StringName, Array] = {
 	],
 	&"venom": ["hedge_pinch", "marsh_spiral", "rootknot_spiral", "hunger_belch", "moray_coil"],
 	&"moon":
-	["regent_fan", "regent_ring", "regent_spiral", "threadmother_fan", "threadmother_ring"],
+	[
+		"portrait_glare",
+		"regent_fan",
+		"regent_ring",
+		"regent_spiral",
+		"threadmother_fan",
+		"threadmother_ring"
+	],
 	&"star":
 	[
+		"herald_fanfare",
+		"herald_hear_ye",
+		"herald_titles",
 		"acolyte_glare",
 		"acolyte_ring",
 		"king_minutes",
@@ -338,6 +369,7 @@ const LOOKS: Dictionary[StringName, Array] = {
 	&"sand": ["wraith_gust", "wraith_storm", "captain_ring", "king_dial", "king_hands"],
 	&"gloom":
 	[
+		"courtier_gossip",
 		"chanter_hymn",
 		"chanter_ring",
 		"priest_minutes",
@@ -353,6 +385,8 @@ const LOOKS: Dictionary[StringName, Array] = {
 		"toll_ring",
 		"toll_echo",
 	],
+	&"plate": ["footman_plates"],
+	&"wine": ["courtier_toast", "sippet_spit", "sippet_refill"],
 	&"honey": ["sot_spit", "bear_shake", "bear_roar"],
 }
 ## The hero's wand bolts and the spirits' bend toward foes (degrees per second); what

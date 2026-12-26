@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_imwmd"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_m1puh"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_7eby3"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_43gwt"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ykohd"]
+atlas = ExtResource("2_m1puh")
+region = Rect2(144, 4784, 16, 16)
+
+[sub_resource type="Resource" id="Resource_ub5rh"]
+script = ExtResource("3_7eby3")
+stat = &"defense"
+flat = 14.0
+
+[sub_resource type="Resource" id="Resource_n0w8g"]
+script = ExtResource("3_7eby3")
+stat = &"attack"
+flat = 4.0
+
+[sub_resource type="Resource" id="Resource_kx6d1"]
+script = ExtResource("3_7eby3")
+stat = &"max_hp"
+flat = 14.0
+
+[resource]
+script = ExtResource("4_43gwt")
+slot = 4
+modifiers = Array[ExtResource("3_7eby3")]([SubResource("Resource_ub5rh"), SubResource("Resource_n0w8g"), SubResource("Resource_kx6d1")])
+affix_pool = ExtResource("1_imwmd")
+look = &"standing_pauldrons"
+set_id = &"standing"
+tier = 3
+dropped_by = "the Herald of Nobody"
+id = &"standing_pauldrons"
+display_name = "Standing Pauldrons"
+icon = SubResource("AtlasTexture_ykohd")
+rarity = 3
+value = 450
+description = "Polished on Thursdays, for a hundred and forty years."

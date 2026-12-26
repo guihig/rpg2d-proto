@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_y1x5p"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_j6ere"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_getwc"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_m4l8p"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_krs66"]
+atlas = ExtResource("2_j6ere")
+region = Rect2(64, 4752, 16, 16)
+
+[sub_resource type="Resource" id="Resource_bw0ar"]
+script = ExtResource("3_getwc")
+stat = &"magic"
+flat = 23.0
+
+[sub_resource type="Resource" id="Resource_8pb6x"]
+script = ExtResource("3_getwc")
+stat = &"max_mp"
+flat = 18.0
+
+[sub_resource type="Resource" id="Resource_eh8ug"]
+script = ExtResource("3_getwc")
+stat = &"max_hp"
+flat = 12.0
+
+[resource]
+script = ExtResource("4_m4l8p")
+weapon_type = &"staff"
+modifiers = Array[ExtResource("3_getwc")]([SubResource("Resource_bw0ar"), SubResource("Resource_8pb6x"), SubResource("Resource_eh8ug")])
+affix_pool = ExtResource("1_y1x5p")
+tier = 3
+dropped_by = "Both Sides"
+id = &"sewn_standard"
+display_name = "The Sewn Standard"
+icon = SubResource("AtlasTexture_krs66")
+rarity = 3
+value = 450
+description = "Somebody's mother did this, at night, with the wrong color thread."

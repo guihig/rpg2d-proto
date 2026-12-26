@@ -344,6 +344,30 @@ const BAKED: Array[Array] = [
 		[3, 0, 4, 2, 0],
 		[&"magister_mantle", &"magister_robe", &"magister_hose", &"magister_slippers"]
 	],
+	# Evenstead, in the Muster Barrow
+	[
+		"head_sexton",
+		[2, 0, 4, 1, 1],
+		[&"muster_helm", &"oilskin_coat", &"dark_trousers", &"trail_boots"]
+	],
+	[
+		"button_seller",
+		[1, 5, 0, 3, 2],
+		[&"mourning_mantle", &"merchant_apron", &"patched_breeches", &"soft_shoes"]
+	],
+	["bone_sorter", [3, 3, 2, 0, 0], [&"levy_gambeson", &"patched_breeches", &"sandals"]],
+	# Belowstairs, in the Crownless Hall
+	[
+		"housekeeper",
+		[1, 1, 4, 2, 1],
+		[&"standing_pauldrons", &"smith_apron", &"elder_dress", &"soft_shoes"]
+	],
+	[
+		"pantryman",
+		[3, 5, 0, 0, 2],
+		[&"livery_wig", &"merchant_apron", &"dark_trousers", &"soft_shoes"]
+	],
+	["page_boy", [2, 2, 3, 4, 0], [&"livery_coat", &"levy_hose", &"livery_pumps"]],
 ]
 
 ## Icons of plain trousers and boots (on the body they are just recolored legs):

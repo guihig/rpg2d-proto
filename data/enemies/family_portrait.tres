@@ -1,0 +1,62 @@
+[gd_resource type="Resource" script_class="BossData" format=3]
+
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="1_xggp2"]
+[ext_resource type="Resource" path="res://data/spells/family_portrait_ring.tres" id="2_njkol"]
+[ext_resource type="Resource" path="res://data/patterns/portrait_glare.tres" id="2_u6wxv"]
+[ext_resource type="Resource" path="res://data/loot_tables/family_portrait.tres" id="3_5lxj4"]
+[ext_resource type="Resource" path="res://data/spells/family_portrait_hazard.tres" id="3_vxcvy"]
+[ext_resource type="Resource" path="res://data/spells/family_portrait_slam.tres" id="4_emi3c"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="4_njkol"]
+[ext_resource type="Resource" path="res://data/patterns/portrait_frame.tres" id="5_vxcvy"]
+[ext_resource type="Script" path="res://src/entities/enemies/boss/boss_data.gd" id="6_emi3c"]
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="7_xk17a"]
+
+[sub_resource type="Resource" id="Resource_de4h1"]
+script = ExtResource("7_xk17a")
+max_hp = 38000
+attack = 9
+defense = 14
+move_speed = 30.0
+crit_chance = 0.0
+
+[resource]
+script = ExtResource("6_emi3c")
+title = "The Family Portrait"
+phase_thresholds = PackedFloat32Array(0.66, 0.33)
+phase_attacks = Array[PackedStringArray]([PackedStringArray("ring", "fan", "slam"), PackedStringArray("hazard", "fan", "ring", "slam", "charge"), PackedStringArray("hazard", "ring", "charge", "fan", "hazard", "slam")])
+phase_cooldowns = PackedFloat32Array(1.35, 1.1, 0.9)
+phase_speed_bonus = PackedFloat32Array(0, 0.2, 0.4)
+casts = Dictionary[StringName, ExtResource("1_xggp2")]({
+&"hazard": ExtResource("3_vxcvy"),
+&"ring": ExtResource("2_njkol"),
+&"slam": ExtResource("4_emi3c")
+})
+fan_pattern = ExtResource("2_u6wxv")
+ring_pattern = ExtResource("5_vxcvy")
+slam_radius = 54.0
+slam_damage = 40
+slam_windup = 0.9
+charge_speed = 260.0
+charge_windup = 0.7
+charge_time = 0.5
+charge_damage = 34
+hazard_count = 5
+hazard_radius = 23.0
+hazard_lasts = 2.0
+hazard_slow = 0.35
+hazard_damage = 15
+hazard_spread = 74.0
+hazard_tint = Color(1, 0.78, 0.42, 1)
+id = &"family_portrait"
+display_name = "The Family Portrait"
+roles = 5
+voice = &"spirit"
+stats = SubResource("Resource_de4h1")
+xp = 1330
+skill_xp_scale = 0.25
+level = 24
+loot_table = ExtResource("3_5lxj4")
+gold_min = 110
+gold_max = 190
+aggro_range = 400.0
+leash_range = 9999.0

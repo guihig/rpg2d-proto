@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="ShopData" format=3]
+
+[ext_resource type="Script" path="res://src/items/shop/shop_data.gd" id="1_8x68s"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_sifpx"]
+[ext_resource type="Resource" path="res://data/items/plain_arrow.tres" id="3_yxmpm"]
+[ext_resource type="Resource" path="res://data/items/barbed_arrow.tres" id="4_j64b2"]
+[ext_resource type="Resource" path="res://data/items/autumn_draught.tres" id="5_aa7xs"]
+[ext_resource type="Resource" path="res://data/items/crownleaf_elixir.tres" id="6_tptek"]
+[ext_resource type="Resource" path="res://data/items/stormroot_tonic.tres" id="7_ghauk"]
+[ext_resource type="Resource" path="res://data/items/salt.tres" id="8_tptek"]
+[ext_resource type="Resource" path="res://data/items/flour.tres" id="9_ghauk"]
+[ext_resource type="Resource" path="res://data/items/egg.tres" id="10_esk0m"]
+[ext_resource type="Resource" path="res://data/items/onion.tres" id="11_wyuvy"]
+[ext_resource type="Resource" path="res://data/items/spices.tres" id="12_mw6md"]
+
+[resource]
+script = ExtResource("1_8x68s")
+id = &"hall_trader"
+display_name = "Mr. Crumb's Pantry"
+greeting = "It's all been tasted. By me, I mean. Not by him."
+stock = Array[ExtResource("2_sifpx")]([ExtResource("3_yxmpm"), ExtResource("4_j64b2"), ExtResource("5_aa7xs"), ExtResource("6_tptek"), ExtResource("7_ghauk"), ExtResource("8_tptek"), ExtResource("9_ghauk"), ExtResource("10_esk0m"), ExtResource("11_wyuvy"), ExtResource("12_mw6md")])

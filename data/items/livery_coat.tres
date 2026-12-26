@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_miilu"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_h2nu7"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_j5dkn"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_v2nta"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2y15e"]
+atlas = ExtResource("2_h2nu7")
+region = Rect2(224, 4784, 16, 16)
+
+[sub_resource type="Resource" id="Resource_fh3ht"]
+script = ExtResource("3_j5dkn")
+stat = &"defense"
+flat = 20.0
+
+[sub_resource type="Resource" id="Resource_leeex"]
+script = ExtResource("3_j5dkn")
+stat = &"attack"
+flat = 8.0
+
+[sub_resource type="Resource" id="Resource_bvq2q"]
+script = ExtResource("3_j5dkn")
+stat = &"max_hp"
+flat = 20.0
+
+[resource]
+script = ExtResource("4_v2nta")
+slot = 5
+modifiers = Array[ExtResource("3_j5dkn")]([SubResource("Resource_fh3ht"), SubResource("Resource_leeex"), SubResource("Resource_bvq2q")])
+affix_pool = ExtResource("1_miilu")
+look = &"livery_coat"
+set_id = &"livery"
+tier = 3
+dropped_by = "Nobody the First"
+id = &"livery_coat"
+display_name = "Livery Coat"
+icon = SubResource("AtlasTexture_2y15e")
+rarity = 3
+value = 450
+description = "Eleven pockets, and a spoon in every one."

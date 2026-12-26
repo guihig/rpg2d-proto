@@ -462,3 +462,32 @@ Columns: 6
 188  64  66	banner3
 216 106  82	banner4
 238 160 112	banner5
+ 18  16  26	barrow0
+ 44  40  44	barrow1
+ 68  62  58	barrow2
+ 94  88  76	barrow3
+126 118  98	barrow4
+168 158 132	barrow5
+ 58  42  40	barrow6
+ 78  56  48	barrow7
+100  74  58	barrow8
+134 104  78	barrow9
+ 24  14  32	hall0
+ 58  36  66	hall1
+ 88  58  92	hall2
+122  86 118	hall3
+164 128 146	hall4
+218 194 184	hall5
+ 92  78  92	hall6
+118 102 112	hall7
+146 130 134	hall8
+180 164 160	hall9
+ 78  16  34	carpet0
+122  30  46	carpet1
+150  42  54	carpet2
+176  62  62	carpet3
+222 164  70	carpet4
+ 44   8  30	wine0
+110  20  50	wine1
+158  38  70	wine2
+232 128 140	wine3

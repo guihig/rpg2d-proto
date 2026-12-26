@@ -235,6 +235,11 @@ Slots kept the roles of the old placeholder atlas, so maps and scenes didn't mov
 | rows 269–271 | its weapons, then its kitchen and seed bags |
 | row 272 | wolfram and kingsilver: veins, ore, bars, the jacinth and the kingsilver tools |
 | rows 273–279 | free |
+| rows 280–288 | the stone, floors and plain tiles (row 284) of the Muster Barrow and the Crownless Hall (ramps `barrow0–9`, `hall0–9`, `carpet0–4`): the Hall's paving is a red carpet with a gold hem |
+| row 289 | wine, for its pools |
+| rows 290–295 | their props, nests and floor hazards (`art/barrow.txt`, `art/hall.txt`) |
+| rows 297–298 | the weapons of the Barrow, then of the Hall |
+| rows 299–300 | icons of their armor (`GearLooksOldWar`, `heroes/gear_oldwar.txt`); rows 296 and 301–303 are free |
 
 **Homes** (`assets/sprites/home.png`): the three houses, room tiles, furniture and trophy frames, painted by
 `tools/content/art_home.gd` in build_art; regions in `HomeSheet` (`src/home/home_sheet.gd`).

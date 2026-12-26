@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_koaem"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_gm5if"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_qwj4x"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_py1ar"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2i6pq"]
+atlas = ExtResource("2_gm5if")
+region = Rect2(144, 4752, 16, 16)
+
+[sub_resource type="Resource" id="Resource_6dv22"]
+script = ExtResource("3_qwj4x")
+stat = &"crit_multiplier"
+flat = 0.3
+
+[resource]
+script = ExtResource("4_py1ar")
+slot = 9
+weapon_type = &"crossbow"
+modifiers = Array[ExtResource("3_qwj4x")]([SubResource("Resource_6dv22")])
+shot_damage = 13
+shot_power = 1.5
+shot_speed = 1.2
+shot_pierce = 1
+shot_time = 1.55
+affix_pool = ExtResource("1_koaem")
+tier = 3
+dropped_by = "Both Sides"
+id = &"return_fire"
+display_name = "Return Fire"
+icon = SubResource("AtlasTexture_2i6pq")
+rarity = 3
+value = 450
+description = "They started it. Everybody down here agrees that they started it."

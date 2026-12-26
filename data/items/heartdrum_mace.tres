@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_g5ey6"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_nc7to"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_l2so1"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_gtk3a"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ltu7l"]
+atlas = ExtResource("2_nc7to")
+region = Rect2(112, 4752, 16, 16)
+
+[sub_resource type="Resource" id="Resource_tu04c"]
+script = ExtResource("3_l2so1")
+stat = &"attack"
+flat = 24.0
+
+[sub_resource type="Resource" id="Resource_8y8bg"]
+script = ExtResource("3_l2so1")
+stat = &"max_hp"
+flat = 26.0
+
+[sub_resource type="Resource" id="Resource_xyifw"]
+script = ExtResource("3_l2so1")
+stat = &"defense"
+flat = 5.0
+
+[resource]
+script = ExtResource("4_gtk3a")
+weapon_type = &"hammer"
+modifiers = Array[ExtResource("3_l2so1")]([SubResource("Resource_tu04c"), SubResource("Resource_8y8bg"), SubResource("Resource_xyifw")])
+affix_pool = ExtResource("1_g5ey6")
+tier = 3
+dropped_by = "the Unburied War"
+id = &"heartdrum_mace"
+display_name = "Heartdrum Mace"
+icon = SubResource("AtlasTexture_ltu7l")
+rarity = 3
+value = 450
+description = "It was still beating when you pulled it out. It is still beating."

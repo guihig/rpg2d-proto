@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_a00ps"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_borqh"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_xt3jr"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_rmk32"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_be2p7"]
+atlas = ExtResource("2_borqh")
+region = Rect2(96, 4784, 16, 16)
+
+[sub_resource type="Resource" id="Resource_lbax0"]
+script = ExtResource("3_xt3jr")
+stat = &"magic"
+flat = 10.0
+
+[sub_resource type="Resource" id="Resource_sy73r"]
+script = ExtResource("3_xt3jr")
+stat = &"defense"
+flat = 14.0
+
+[sub_resource type="Resource" id="Resource_gxi1v"]
+script = ExtResource("3_xt3jr")
+stat = &"max_hp"
+flat = 20.0
+
+[resource]
+script = ExtResource("4_rmk32")
+slot = 5
+modifiers = Array[ExtResource("3_xt3jr")]([SubResource("Resource_lbax0"), SubResource("Resource_sy73r"), SubResource("Resource_gxi1v")])
+affix_pool = ExtResource("1_a00ps")
+look = &"mourning_robe"
+set_id = &"mourning"
+tier = 3
+dropped_by = "the Unburied War"
+id = &"mourning_robe"
+display_name = "Mourning Robe"
+icon = SubResource("AtlasTexture_be2p7")
+rarity = 3
+value = 450
+description = "Four hundred small buttons. It gave her something to do."

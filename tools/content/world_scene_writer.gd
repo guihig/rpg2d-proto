@@ -263,6 +263,7 @@ func _light(index: int, light: Array) -> void:
 	)
 
 
+## (or the door of one of the layout's HOUSES, which has its own picture.)
 func _entrance(gate: Dictionary) -> void:
 	var lines: PackedStringArray = [
 		'[node name="%s" parent="World" instance=ExtResource("gate")]' % gate.name,
@@ -273,14 +274,16 @@ func _entrance(gate: Dictionary) -> void:
 		'title = "%s"' % gate.title,
 		"behind = false",
 	]
-	var sub_id: String = "tex_%s" % gate.name
-	_subs.append(
-		(
-			'[sub_resource type="AtlasTexture" id="%s"]\natlas = ExtResource("scenery")\n' % sub_id
-			+ "region = %s\n" % _rect(Scenery.cave_region(gate.cave))
+	if not gate.has("house"):
+		var sub_id: String = "tex_%s" % gate.name
+		_subs.append(
+			(
+				'[sub_resource type="AtlasTexture" id="%s"]\n' % sub_id
+				+ 'atlas = ExtResource("scenery")\n'
+				+ "region = %s\n" % _rect(Scenery.cave_region(gate.cave))
+			)
 		)
-	)
-	lines.append('texture = SubResource("%s")' % sub_id)
+		lines.append('texture = SubResource("%s")' % sub_id)
 	if gate.has("flag"):
 		lines.append('required_flag = &"%s"' % gate.flag)
 		lines.append('locked_message = "%s"' % gate.locked)

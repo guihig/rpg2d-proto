@@ -414,6 +414,31 @@ const RIGS: Dictionary = {
 	},
 	&"magister":
 	{"kind": "folk", "motes": "zv", "sleeve": "pPv", "hand": "DS", "legs": "pP", "boots": "Kp"},
+	# The Russet Marches' dungeons (oldwar.txt).
+	&"barrowpike": {"kind": "folk", "sleeve": "rRq", "hand": "aA", "legs": "9ia", "boots": "9ia"},
+	&"moundarcher": {"kind": "folk", "sleeve": "bBc", "hand": "aA", "legs": "9ia", "boots": "9ia"},
+	&"mourner":
+	{"kind": "folk", "motes": "Tu", "sleeve": "K12", "hand": "34", "legs": "K1", "boots": "K1"},
+	&"rattlebone": {"kind": "blob"},
+	&"standingarmor":
+	{
+		"kind": "folk",
+		"sleeve": "234",
+		"hand": "45",
+		"legs": "234",
+		"boots": "345",
+		"leg": 5,
+		"arm": 4,
+		"arm_length": 6,
+		"shoulder_r": [Vector2i(1, 10), Vector2i(19, 10), Vector2i(9, 10)],
+		"shoulder_l": [Vector2i(19, 10), Vector2i(1, 10), Vector2i(12, 10)],
+		"hip_r": [Vector2i(6, 15), Vector2i(13, 15), Vector2i(8, 15)],
+		"hip_l": [Vector2i(13, 15), Vector2i(6, 15), Vector2i(12, 15)],
+	},
+	&"footman": {"kind": "folk", "sleeve": "pPv", "hand": "5w", "legs": "5w", "boots": "K1"},
+	&"courtier":
+	{"kind": "folk", "motes": "zq", "sleeve": "rRq", "hand": "5w", "legs": "rR", "boots": "yY"},
+	&"footstool": {"kind": "blob"},
 }
 
 ## Wing piece for each idle and walk frame of the bat.

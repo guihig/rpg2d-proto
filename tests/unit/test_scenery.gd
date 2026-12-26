@@ -111,6 +111,9 @@ func test_entrances_sit_in_a_flat_cliff_face(
 	_use(land)
 	for gate: Dictionary in layout.ENTRANCES:
 		var door: Vector2i = gate.cell
+		if gate.has("house"):
+			assert_has(layout.HOUSES, [door, gate.house], "%s is that house's door" % gate.name)
+			continue
 		for x: int in range(-2, 3):
 			var foot: Vector2i = door + Vector2i(x, 0)
 			assert_true(_is_face(foot), "%s: cliff at %s" % [gate.name, foot])
@@ -126,7 +129,7 @@ func test_trees_and_props_leave_cliffs_and_entrances_in_view(
 	_use(land)
 	var doors: Dictionary[Vector2i, bool] = {}
 	for gate: Dictionary in layout.ENTRANCES:
-		for y: int in range(-1, 3):
+		for y: int in range(1 if gate.has("house") else -1, 3):
 			for x: int in range(-1, 2):
 				doors[(gate.cell as Vector2i) + Vector2i(x, y)] = true
 	var standing: Array[Array] = _standing()

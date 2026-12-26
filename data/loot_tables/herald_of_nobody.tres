@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="LootTable" format=3]
+
+[ext_resource type="Script" path="res://src/items/loot_entry.gd" id="1_88upc"]
+[ext_resource type="Resource" path="res://data/items/standing_pauldrons.tres" id="2_qfrtw"]
+[ext_resource type="Resource" path="res://data/items/livery_epaulettes.tres" id="3_x4lqt"]
+[ext_resource type="Resource" path="res://data/items/masque_slippers.tres" id="4_nw4rt"]
+[ext_resource type="Resource" path="res://data/items/loud_hailer.tres" id="5_g8fuh"]
+[ext_resource type="Resource" path="res://data/items/announcement.tres" id="6_ohuge"]
+[ext_resource type="Resource" path="res://data/items/courtly_bow.tres" id="7_t4var"]
+[ext_resource type="Script" path="res://src/items/loot_table.gd" id="8_2dtwk"]
+
+[sub_resource type="Resource" id="Resource_7ipc1"]
+script = ExtResource("1_88upc")
+item = ExtResource("2_qfrtw")
+
+[sub_resource type="Resource" id="Resource_p04pk"]
+script = ExtResource("1_88upc")
+item = ExtResource("3_x4lqt")
+
+[sub_resource type="Resource" id="Resource_kruff"]
+script = ExtResource("1_88upc")
+item = ExtResource("4_nw4rt")
+
+[sub_resource type="Resource" id="Resource_wh8ev"]
+script = ExtResource("1_88upc")
+item = ExtResource("5_g8fuh")
+
+[sub_resource type="Resource" id="Resource_7asel"]
+script = ExtResource("1_88upc")
+item = ExtResource("6_ohuge")
+
+[sub_resource type="Resource" id="Resource_qfyk0"]
+script = ExtResource("1_88upc")
+item = ExtResource("7_t4var")
+
+[resource]
+script = ExtResource("8_2dtwk")
+personal = true
+entries = Array[ExtResource("1_88upc")]([SubResource("Resource_7ipc1"), SubResource("Resource_p04pk"), SubResource("Resource_kruff"), SubResource("Resource_wh8ev"), SubResource("Resource_7asel"), SubResource("Resource_qfyk0")])

@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Resource" path="res://data/loot_tables/standing_armor.tres" id="1_kkiwn"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_7dqto"]
+[ext_resource type="Script" path="res://src/entities/enemies/enemy_data.gd" id="3_36sa8"]
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="4_i0q74"]
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="5_ij0e8"]
+
+[sub_resource type="Resource" id="Resource_33i5y"]
+script = ExtResource("5_ij0e8")
+max_hp = 1070
+attack = 40
+defense = 21
+move_speed = 44.0
+crit_chance = 0.0
+
+[resource]
+script = ExtResource("3_36sa8")
+id = &"standing_armor"
+display_name = "Standing Armor"
+voice = &"stone"
+stats = SubResource("Resource_33i5y")
+xp = 134
+skill_xp_scale = 0.09
+level = 24
+loot_table = ExtResource("1_kkiwn")
+gold_min = 28
+gold_max = 52
+gold_chance = 0.55
+aggro_range = 115.0
+leash_range = 240.0
+attack_range = 74.0
+attack_cooldown = 1.5
+steady = true

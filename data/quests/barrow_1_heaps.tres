@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_xgtdt"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_y0r23"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="3_2nxxm"]
+
+[sub_resource type="Resource" id="Resource_s8wjv"]
+script = ExtResource("1_xgtdt")
+target = &"unsorted_heap"
+count = 4
+label = "Unsorted heaps laid to rest"
+
+[sub_resource type="Resource" id="Resource_22kyr"]
+script = ExtResource("1_xgtdt")
+target = &"rattlebone"
+count = 10
+label = "Rattlebones put back"
+
+[resource]
+script = ExtResource("3_2nxxm")
+id = &"barrow_1_heaps"
+title = "Unsorted"
+giver = "Head Sexton Ambrose"
+objectives = Array[ExtResource("1_xgtdt")]([SubResource("Resource_s8wjv"), SubResource("Resource_22kyr")])
+offer_lines = PackedStringArray("Red here, blue there, that was the arrangement. Then it was a wet week, and a long one.", "So some of them went in as they came. In heaps. They\'ve been trying to sort themselves.", "They get it wrong. There\'s one with three left arms, and it\'s furious. Lay four to rest.")
+reminder_lines = PackedStringArray("The heaps are east, in the Unsorted Rooms. Break them, or they go on climbing out.")
+complete_lines = PackedStringArray("Quiet as... well. Thank you. We\'ll sort them properly now. My granddaughter\'s good at it.")
+reward_gold = 560
+reward_xp = 1700
+reward_gear_rarity = 2
+reward_gear_tier = 3

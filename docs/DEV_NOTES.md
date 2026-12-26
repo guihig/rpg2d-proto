@@ -506,6 +506,20 @@ weak spots, and ideas not yet done. Update it when you finish a feature (alongsi
       to go up more than planned (14/18/23): with 12/15/19 a level 19 hero in new rare gear hit no harder
       than a level 15 one in crafted palmcat leather.
     - Four new bullet looks: `apple`, `feather`, `crow`, `regalia`.
+58. **The Muster Barrow and the Crownless Hall** (2026-12-26), the Russet Marches' two dungeons, levels 18–19
+    and 24–25, tier 3.
+    - The Barrow holds the dead of both armies, who muster again every night: the village of Evenstead,
+      Sergeant Tally and Both Sides (either one opens the big door), then the Unburied War.
+    - The Hall answers the Marches' riddle, "nobody may sit in the chair": Nobody did. The village of
+      Belowstairs is the staff; Master Sippet, the Herald and the Family Portrait (any two open the great
+      doors), then Nobody the First.
+    - The first dungeon that was built, not dug: regions can be straight rooms (`"room"`), with a carpet
+      (`rug`). The Hall's lairs get a carpet by themselves.
+    - Its entrance is the castle's own door: an `ENTRANCES` row with `"house"` raises no hill.
+    - `enemy_roles.gd` was full: spells and boss casts are in `enemy_spells.gd` now.
+    - A new boss or enemy row makes the sheets taller: `vframes` in every enemy and boss scene must follow
+      (`test_every_scene_uses_its_rows`), or bosses show another one's picture.
+    - Two new bullet looks: `plate`, `wine`.
 
 ## Design decisions and why
 - **Crafting** (`tools/content/craft_content.gd`):
@@ -829,12 +843,25 @@ two were eased because ranger bots got stuck at them.
 | Crowgate, 21, rare tier 3 | warrior 1072, druid 1468, mage 1543, rogue 1572, ranger 1718, summoner 1861 |
 | Broken Crown, 23, epic tier 3 | warrior 2079, druid 2376, mage 2560, ranger and rogue 3012, summoner 3178 |
 
+**The Muster Barrow and the Crownless Hall** (2026-12-26, full runs, `autoplay_dungeon.gd`, level 19 and 25):
+| Dungeon | lieutenants | last boss | tries lost |
+|---|---|---|---|
+| Muster Barrow, all six classes | 19–38 s | 25–46 s | the mage up to 5 at the last boss, the others 0 |
+| Crownless Hall, all but the ranger | 13–65 s | 27–73 s | 0 |
+| Crownless Hall, ranger, 4 runs | 20–40 s | 31–41 s | all cleared, two runs without a loss, one with 3 and one with 5 |
+
+Life: Tally and Both Sides 21000, the Unburied War 28000; Sippet 42000, the Herald 40000, the Portrait 38000,
+Nobody 52000. The first numbers (13000–28500) were half to two thirds of that and fell in 8–20 s: heroes of tier 3 grow
+faster than `HERO_HIT` says, because crits, talents and sets multiply. The ranger died to the puddles of
+the Portrait and Nobody, which it stands in, so those were weakened rather than the shots.
+
 ## Known issues / weak spots
+- The Muster Barrow and the Crownless Hall: only bots have played them, and their music was not heard by ear.
 - The Russet Marches: only bots have played it and the music was not heard by ear. The Broken Crown pays about
-  half again as much XP as Crowgate, partly because the bot wears epic gear there. No dungeon yet, and no
+  half again as much XP as Crowgate, partly because the bot wears epic gear there. No
   legendary pieces of tier 3: drops still give the first tier's for their powers. Applemere shares
   Windfall's tune, the Broken Crown Bannerfield's.
-- The ranger bot often runs dry at the last boss of a dungeon (Tombs, Gullet, Rootvault): camps on the
+- The ranger bot often runs dry at the last boss of a dungeon (Tombs, Gullet, Rootvault, Crownless Hall): camps on the
   way eat its potions. A person dodges better, but look here first if rangers complain.
 - The Greenmaw: its first half pays a fifth to a third less XP than regions of the same level elsewhere;
   Fernreach shares the town's tune and Thunderroot shares Drumhollow's. The music was not heard by ear, no person has

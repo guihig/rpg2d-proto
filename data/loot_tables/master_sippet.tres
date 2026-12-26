@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="LootTable" format=3]
+
+[ext_resource type="Script" path="res://src/items/loot_entry.gd" id="1_xlypv"]
+[ext_resource type="Resource" path="res://data/items/livery_wig.tres" id="2_07g75"]
+[ext_resource type="Resource" path="res://data/items/masque_ruff.tres" id="3_mbf7b"]
+[ext_resource type="Resource" path="res://data/items/tasting_fork.tres" id="4_jly8x"]
+[ext_resource type="Resource" path="res://data/items/second_helping.tres" id="5_atcgr"]
+[ext_resource type="Resource" path="res://data/items/stage_whisper.tres" id="6_2b24a"]
+[ext_resource type="Resource" path="res://data/items/raised_glass.tres" id="7_xi4r6"]
+[ext_resource type="Script" path="res://src/items/loot_table.gd" id="8_wyuhx"]
+
+[sub_resource type="Resource" id="Resource_c8vff"]
+script = ExtResource("1_xlypv")
+item = ExtResource("2_07g75")
+
+[sub_resource type="Resource" id="Resource_wfxuv"]
+script = ExtResource("1_xlypv")
+item = ExtResource("3_mbf7b")
+
+[sub_resource type="Resource" id="Resource_jw3be"]
+script = ExtResource("1_xlypv")
+item = ExtResource("4_jly8x")
+
+[sub_resource type="Resource" id="Resource_cs14f"]
+script = ExtResource("1_xlypv")
+item = ExtResource("5_atcgr")
+
+[sub_resource type="Resource" id="Resource_wbcyc"]
+script = ExtResource("1_xlypv")
+item = ExtResource("6_2b24a")
+
+[sub_resource type="Resource" id="Resource_bqd70"]
+script = ExtResource("1_xlypv")
+item = ExtResource("7_xi4r6")
+
+[resource]
+script = ExtResource("8_wyuhx")
+personal = true
+entries = Array[ExtResource("1_xlypv")]([SubResource("Resource_c8vff"), SubResource("Resource_wfxuv"), SubResource("Resource_jw3be"), SubResource("Resource_cs14f"), SubResource("Resource_wbcyc"), SubResource("Resource_bqd70")])

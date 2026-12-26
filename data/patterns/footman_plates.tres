@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="BulletPattern" format=3]
+
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="1_ub745"]
+
+[resource]
+script = ExtResource("1_ub745")
+speed = 162.0
+damage = 15
+waves = 3
+wave_delay = 0.16
+rotation_per_wave_degrees = 9.0
+look = &"plate"
+windup = 0.45

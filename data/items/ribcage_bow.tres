@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_ona0t"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_023ck"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_wmoo4"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_ej0v0"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_is67l"]
+atlas = ExtResource("2_023ck")
+region = Rect2(128, 4752, 16, 16)
+
+[sub_resource type="Resource" id="Resource_0b6p7"]
+script = ExtResource("3_wmoo4")
+stat = &"crit_chance"
+flat = 0.07
+
+[sub_resource type="Resource" id="Resource_m8rer"]
+script = ExtResource("3_wmoo4")
+stat = &"crit_multiplier"
+flat = 0.15
+
+[resource]
+script = ExtResource("4_ej0v0")
+slot = 9
+weapon_type = &"bow"
+modifiers = Array[ExtResource("3_wmoo4")]([SubResource("Resource_0b6p7"), SubResource("Resource_m8rer")])
+shot_damage = 12
+affix_pool = ExtResource("1_ona0t")
+tier = 3
+dropped_by = "Sergeant Tally"
+id = &"ribcage_bow"
+display_name = "Ribcage Bow"
+icon = SubResource("AtlasTexture_is67l")
+rarity = 3
+value = 450
+description = "Whoever he was, he was springy."

@@ -39,6 +39,13 @@ const BOSSES: Array[StringName] = [
 	&"sister_vitrine",
 	&"twelfth_attempt",
 	&"caught_noon",
+	&"sergeant_tally",
+	&"both_sides",
+	&"unburied_war",
+	&"master_sippet",
+	&"herald_of_nobody",
+	&"family_portrait",
+	&"nobody_first",
 ]
 const CLASSES: Array[StringName] = [&"warrior", &"ranger", &"mage", &"rogue", &"summoner", &"druid"]
 ## Set -> [pieces, bosses they come from].
@@ -69,6 +76,11 @@ const SETS: Dictionary[StringName, Array] = {
 	&"kilnforged": [5, 4],
 	&"cinderglass": [5, 4],
 	&"noonglaze": [5, 4],
+	&"muster": [4, 3],
+	&"mourning": [4, 3],
+	&"standing": [4, 3],
+	&"livery": [4, 4],
+	&"masque": [4, 4],
 }
 
 var _rng: RandomNumberGenerator
@@ -126,7 +138,7 @@ func test_boss_items_name_their_boss_and_drop_nowhere_else() -> void:
 			var gear: EquipmentData = entry.item as EquipmentData
 			if gear != null and gear.is_boss_only():
 				listed[entry.item.id] = boss
-	assert_eq(listed.size(), 16 + 24 + 26 + 20 + 30 + 19 + 27 + 19 + 26 + 45)
+	assert_eq(listed.size(), 16 + 24 + 26 + 20 + 30 + 19 + 27 + 19 + 26 + 45 + 19 + 26)
 	for item: ItemData in ItemDB.all_items():
 		var gear: EquipmentData = item as EquipmentData
 		if gear != null:
@@ -157,7 +169,8 @@ func test_every_dungeon_arms_every_class_from_afar() -> void:
 	for bosses: Array in (
 		[BOSSES.slice(0, 3), BOSSES.slice(3, 7), BOSSES.slice(7, 11)]
 		+ [BOSSES.slice(11, 14), BOSSES.slice(14, 18), BOSSES.slice(18, 21), BOSSES.slice(21, 25)]
-		+ [BOSSES.slice(25, 28), BOSSES.slice(28, 32), BOSSES.slice(32)]
+		+ [BOSSES.slice(25, 28), BOSSES.slice(28, 32), BOSSES.slice(32, 36)]
+		+ [BOSSES.slice(36, 39), BOSSES.slice(39)]
 	):
 		for id: StringName in CLASSES:
 			var found: int = 0

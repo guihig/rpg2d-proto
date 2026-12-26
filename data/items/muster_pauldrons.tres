@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_unqcq"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_2tp1a"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_gcgsf"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_1lhjc"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a1vrj"]
+atlas = ExtResource("2_2tp1a")
+region = Rect2(16, 4784, 16, 16)
+
+[sub_resource type="Resource" id="Resource_d1nlh"]
+script = ExtResource("3_gcgsf")
+stat = &"defense"
+flat = 12.0
+
+[sub_resource type="Resource" id="Resource_4c1gk"]
+script = ExtResource("3_gcgsf")
+stat = &"attack"
+flat = 4.0
+
+[sub_resource type="Resource" id="Resource_cr61v"]
+script = ExtResource("3_gcgsf")
+stat = &"max_hp"
+flat = 12.0
+
+[resource]
+script = ExtResource("4_1lhjc")
+slot = 4
+modifiers = Array[ExtResource("3_gcgsf")]([SubResource("Resource_d1nlh"), SubResource("Resource_4c1gk"), SubResource("Resource_cr61v")])
+affix_pool = ExtResource("1_unqcq")
+look = &"muster_pauldrons"
+set_id = &"muster"
+tier = 3
+dropped_by = "Both Sides"
+id = &"muster_pauldrons"
+display_name = "Muster Pauldrons"
+icon = SubResource("AtlasTexture_a1vrj")
+rarity = 3
+value = 450
+description = "One red, one blue. Whoever you meet, turn the right shoulder."
