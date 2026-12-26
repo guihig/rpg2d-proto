@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="LootTable" format=3]
+
+[ext_resource type="Script" path="res://src/items/loot_entry.gd" id="1_tbp2w"]
+[ext_resource type="Resource" path="res://data/loot_tables/potions_marches.tres" id="2_f6cin"]
+[ext_resource type="Resource" path="res://data/loot_tables/gear_marches.tres" id="3_w0f1j"]
+[ext_resource type="Resource" path="res://data/items/spirit_shard.tres" id="4_a3f6w"]
+[ext_resource type="Resource" path="res://data/items/crownleaf.tres" id="5_kwvpj"]
+[ext_resource type="Script" path="res://src/items/loot_table.gd" id="6_amto6"]
+
+[sub_resource type="Resource" id="Resource_m24ge"]
+script = ExtResource("1_tbp2w")
+sub_table = ExtResource("2_f6cin")
+weight = 3
+
+[sub_resource type="Resource" id="Resource_lih7l"]
+script = ExtResource("1_tbp2w")
+sub_table = ExtResource("3_w0f1j")
+weight = 3
+
+[sub_resource type="Resource" id="Resource_ggye1"]
+script = ExtResource("1_tbp2w")
+item = ExtResource("4_a3f6w")
+weight = 2
+max_count = 2
+
+[sub_resource type="Resource" id="Resource_imy3i"]
+script = ExtResource("1_tbp2w")
+item = ExtResource("5_kwvpj")
+weight = 2
+max_count = 2
+
+[resource]
+script = ExtResource("6_amto6")
+nothing_weight = 10
+entries = Array[ExtResource("1_tbp2w")]([SubResource("Resource_m24ge"), SubResource("Resource_lih7l"), SubResource("Resource_ggye1"), SubResource("Resource_imy3i")])

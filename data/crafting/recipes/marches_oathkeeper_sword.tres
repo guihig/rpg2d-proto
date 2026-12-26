@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_y3sty"]
+[ext_resource type="Resource" path="res://data/items/wolfram_bar.tres" id="2_ndsty"]
+[ext_resource type="Resource" path="res://data/items/sentry_poppy.tres" id="3_c6d3l"]
+[ext_resource type="Resource" path="res://data/items/red_gold_bar.tres" id="4_8k4pd"]
+[ext_resource type="Resource" path="res://data/items/oathkeeper_sword.tres" id="5_5pcjf"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_unmhd"]
+
+[sub_resource type="Resource" id="Resource_bo0a2"]
+script = ExtResource("1_y3sty")
+item = ExtResource("2_ndsty")
+count = 4
+
+[sub_resource type="Resource" id="Resource_bkf05"]
+script = ExtResource("1_y3sty")
+item = ExtResource("3_c6d3l")
+count = 4
+
+[sub_resource type="Resource" id="Resource_g6g7b"]
+script = ExtResource("1_y3sty")
+item = ExtResource("4_8k4pd")
+
+[resource]
+script = ExtResource("6_unmhd")
+id = &"marches_oathkeeper_sword"
+output = ExtResource("5_5pcjf")
+ingredients = Array[ExtResource("1_y3sty")]([SubResource("Resource_bo0a2"), SubResource("Resource_bkf05"), SubResource("Resource_g6g7b")])
+gold_cost = 560
+skill_level = 15
+xp = 680

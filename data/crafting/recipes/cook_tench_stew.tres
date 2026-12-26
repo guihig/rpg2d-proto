@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_6pjio"]
+[ext_resource type="Resource" path="res://data/items/moat_tench.tres" id="2_ubb7f"]
+[ext_resource type="Resource" path="res://data/items/turnip.tres" id="3_ya7vc"]
+[ext_resource type="Resource" path="res://data/items/spices.tres" id="4_00cqj"]
+[ext_resource type="Resource" path="res://data/items/tench_stew.tres" id="5_e1vbv"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_1u0gs"]
+
+[sub_resource type="Resource" id="Resource_rkj4f"]
+script = ExtResource("1_6pjio")
+item = ExtResource("2_ubb7f")
+
+[sub_resource type="Resource" id="Resource_vax26"]
+script = ExtResource("1_6pjio")
+item = ExtResource("3_ya7vc")
+
+[sub_resource type="Resource" id="Resource_tmpx3"]
+script = ExtResource("1_6pjio")
+item = ExtResource("4_00cqj")
+
+[resource]
+script = ExtResource("6_1u0gs")
+id = &"cook_tench_stew"
+output = ExtResource("5_e1vbv")
+ingredients = Array[ExtResource("1_6pjio")]([SubResource("Resource_rkj4f"), SubResource("Resource_vax26"), SubResource("Resource_tmpx3")])
+skill = &"cooking"
+skill_level = 19
+xp = 126

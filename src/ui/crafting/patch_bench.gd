@@ -3,6 +3,9 @@ extends GearBench
 ## The workbench's "Patch" page: the armor you wear and carry on the left, what a
 ## hide patch adds and needs on the right. Rules: GearPatch.
 
+## Where the hides for each tier come from.
+const LANDS: Array[String] = ["Hearthlands", "Amberlands", "Russet Marches"]
+
 
 func _nothing() -> String:
 	return "You carry no armor to patch."
@@ -22,7 +25,7 @@ func _offer(stack: ItemStack) -> String:
 	var hero: Character = _screen.character()
 	var armor: EquipmentData = stack.item as EquipmentData
 	var have: int = GearPatch.hides(hero, armor)
-	var land: String = "Amberlands" if armor.tier > 1 else "Hearthlands"
+	var land: String = LANDS[clampi(armor.tier, 1, LANDS.size()) - 1]
 	var parts: PackedStringArray = [
 		_need("%d/%d hides of the %s" % [have, GearPatch.COUNT, land], have >= GearPatch.COUNT)
 	]

@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_1g85r"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_tm0yy"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_5ee2u"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_vuvd5"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mih2f"]
+atlas = ExtResource("2_tm0yy")
+region = Rect2(0, 4288, 16, 16)
+
+[sub_resource type="Resource" id="Resource_tepbt"]
+script = ExtResource("3_5ee2u")
+stat = &"defense"
+flat = 8.0
+
+[sub_resource type="Resource" id="Resource_buily"]
+script = ExtResource("3_5ee2u")
+stat = &"attack"
+flat = 4.0
+
+[sub_resource type="Resource" id="Resource_r4jdf"]
+script = ExtResource("3_5ee2u")
+stat = &"crit_chance"
+flat = 0.05
+
+[resource]
+script = ExtResource("4_vuvd5")
+slot = 3
+modifiers = Array[ExtResource("3_5ee2u")]([SubResource("Resource_tepbt"), SubResource("Resource_buily"), SubResource("Resource_r4jdf")])
+affix_pool = ExtResource("1_1g85r")
+look = &"harthide_hood"
+tier = 3
+id = &"harthide_hood"
+display_name = "Harthide Hood"
+icon = SubResource("AtlasTexture_mih2f")
+rarity = 3
+value = 450
+description = "The antlers catch on doors. Go around."

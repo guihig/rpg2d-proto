@@ -21,6 +21,8 @@ extends RefCounted
 ##           rows 135 and 136: their plateaus
 ##   rows 200 / 205: jungle (the Greenmaw's ground), rows 201-203: bloom moss, leaf mould
 ##           and thunder moss, rows 204 and 206-208: their plateaus
+##   rows 256 / 261: auburn meadow (the Russet Marches' ground), rows 257-259: stubble,
+##           crow soil and crimson turf, rows 260 and 262-264: their plateaus
 ##   rows 100-101 / 105-106: rock and cobbles of the Sunken Cistern, 102-103 /
 ##           107-108: of the Hourglass Tombs, row 104: their plain tiles (THEMES);
 ##   rows 152-153 / 157-158: of the Drowned Belfry, 154-155 / 159-160: of the
@@ -73,6 +75,20 @@ const JUNGLE: Array[String] = ["jungle0", "jungle1", "jungle2", "jungle3", "jung
 const BLOOM: Array[String] = ["bloom0", "bloom1", "bloom2", "bloom3", "bloom4"]
 const MOULD: Array[String] = ["mould0", "mould1", "mould2", "mould3", "mould4"]
 const THUNDER: Array[String] = ["thunder0", "thunder1", "thunder2", "thunder3", "thunder4"]
+const AUBURN_ROW: int = 256
+const STUBBLE_ROW: int = 257
+const CROWSOIL_ROW: int = 258
+const CRIMSON_ROW: int = 259
+const AUBURN_PLATEAU_ROW: int = 260
+const STUBBLE_PLATEAU_ROW: int = 262
+const CROWSOIL_PLATEAU_ROW: int = 263
+const CRIMSON_PLATEAU_ROW: int = 264
+const AUBURN: Array[String] = ["auburn0", "auburn1", "auburn2", "auburn3", "auburn4"]
+const STUBBLE: Array[String] = ["stubble0", "stubble1", "stubble2", "stubble3", "stubble4"]
+const CROWSOIL: Array[String] = ["crowsoil0", "crowsoil1", "crowsoil2", "crowsoil3", "crowsoil4"]
+const CRIMSON: Array[String] = [
+	"crimsonturf0", "crimsonturf1", "crimsonturf2", "crimsonturf3", "crimsonturf4"
+]
 const RED: Array[String] = ["redearth0", "redearth1", "redearth2", "redearth3", "redearth4"]
 const OASIS: Array[String] = ["oasis0", "oasis1", "oasis2", "oasis3", "oasis4"]
 ## Grounds without blades: the wind draws ripples in them.
@@ -115,6 +131,7 @@ func paint() -> void:
 			_grass(mask, SAND_ROW + shift, SAND)
 			_grass(mask, TURF_ROW + shift, TURF)
 			_grass(mask, JUNGLE_ROW + shift, JUNGLE)
+			_grass(mask, AUBURN_ROW + shift, AUBURN)
 	_salt = 0
 	for mask: int in 16:
 		_plateau(Vector2i(mask, PLATEAU_ROW), mask, GRASS)
@@ -136,6 +153,13 @@ func paint() -> void:
 		_plateau(Vector2i(mask, THUNDER_PLATEAU_ROW), mask, THUNDER)
 		_plateau(Vector2i(mask, BLOOM_PLATEAU_ROW), mask, BLOOM)
 		_plateau(Vector2i(mask, MOULD_PLATEAU_ROW), mask, MOULD)
+		_grass(mask, STUBBLE_ROW, STUBBLE)
+		_grass(mask, CROWSOIL_ROW, CROWSOIL)
+		_grass(mask, CRIMSON_ROW, CRIMSON)
+		_plateau(Vector2i(mask, AUBURN_PLATEAU_ROW), mask, AUBURN)
+		_plateau(Vector2i(mask, STUBBLE_PLATEAU_ROW), mask, STUBBLE)
+		_plateau(Vector2i(mask, CROWSOIL_PLATEAU_ROW), mask, CROWSOIL)
+		_plateau(Vector2i(mask, CRIMSON_PLATEAU_ROW), mask, CRIMSON)
 	for theme: String in THEMES:
 		_paint_theme(theme)
 

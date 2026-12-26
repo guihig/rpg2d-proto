@@ -362,6 +362,58 @@ const RIGS: Dictionary = {
 	&"shardslinger": {"kind": "folk", "sleeve": "678", "hand": "dD", "legs": "rR", "boots": "nm"},
 	&"glazewright":
 	{"kind": "folk", "motes": "uw", "sleeve": "gtT", "hand": "K1", "legs": "gt", "boots": "Kt"},
+	# The Russet Marches (marches.txt).
+	&"bramblehog":
+	{
+		"kind": "beast",
+		"legs": "dDS",
+		"hip": 18,
+		"feet":
+		[
+			[[8, true, false], [15, false, false]],
+			[[8, false, false], [15, true, false]],
+			[[8, true, true], [14, false, true], [5, false, false], [12, true, false]],
+		],
+	},
+	&"pipkin": {"kind": "folk", "sleeve": "gGh", "hand": "rR", "legs": "gG", "boots": "nm"},
+	&"hedgewitch":
+	{"kind": "folk", "motes": "Yh", "sleeve": "gGG", "hand": "DS", "legs": "67", "boots": "Kn"},
+	&"levyman": {"kind": "folk", "sleeve": "8i9", "hand": "DS", "legs": "bB", "boots": "nm"},
+	&"volleyer": {"kind": "folk", "sleeve": "678", "hand": "DS", "legs": "bB", "boots": "67"},
+	&"bannerman":
+	{"kind": "folk", "motes": "zq", "sleeve": "234", "hand": "45", "legs": "rR", "boots": "23"},
+	&"gallowcrow": {"kind": "bat"},
+	&"strawman": {"kind": "folk", "sleeve": "rrR", "hand": "Yz", "legs": "78", "boots": "Yz"},
+	&"crowcaller":
+	{"kind": "folk", "motes": "vq", "sleeve": "Kb1", "hand": "yY", "legs": "K1", "boots": "yY"},
+	&"crownhart":
+	{
+		"kind": "beast",
+		"legs": "nFl",
+		"hip": 14,
+		"feet":
+		[
+			[[9, true, false], [14, false, false]],
+			[[9, false, false], [14, true, false]],
+			[[7, true, true], [15, false, true], [4, false, false], [13, true, false]],
+		],
+	},
+	&"kingless":
+	{
+		"kind": "folk",
+		"sleeve": "234",
+		"hand": "45",
+		"legs": "23",
+		"boots": "234",
+		"leg": 3,
+		"arm": 3,
+		"shoulder_r": [Vector2i(4, 15), Vector2i(18, 15), Vector2i(10, 15)],
+		"shoulder_l": [Vector2i(18, 15), Vector2i(4, 15), Vector2i(13, 15)],
+		"hip_r": [Vector2i(8, 18), Vector2i(14, 18), Vector2i(9, 18)],
+		"hip_l": [Vector2i(14, 18), Vector2i(8, 18), Vector2i(13, 18)],
+	},
+	&"magister":
+	{"kind": "folk", "motes": "zv", "sleeve": "pPv", "hand": "DS", "legs": "pP", "boots": "Kp"},
 }
 
 ## Wing piece for each idle and walk frame of the bat.

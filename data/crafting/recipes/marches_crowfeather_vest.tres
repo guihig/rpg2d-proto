@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_h8ode"]
+[ext_resource type="Resource" path="res://data/items/bramblehog_hide.tres" id="2_73643"]
+[ext_resource type="Resource" path="res://data/items/crowfoot.tres" id="3_liifl"]
+[ext_resource type="Resource" path="res://data/items/crowfeather_vest.tres" id="4_sel35"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="5_2pdmg"]
+
+[sub_resource type="Resource" id="Resource_dil3y"]
+script = ExtResource("1_h8ode")
+item = ExtResource("2_73643")
+count = 10
+
+[sub_resource type="Resource" id="Resource_4uq15"]
+script = ExtResource("1_h8ode")
+item = ExtResource("3_liifl")
+count = 5
+
+[resource]
+script = ExtResource("5_2pdmg")
+id = &"marches_crowfeather_vest"
+output = ExtResource("4_sel35")
+ingredients = Array[ExtResource("1_h8ode")]([SubResource("Resource_dil3y"), SubResource("Resource_4uq15")])
+gold_cost = 756
+skill = &"leatherworking"
+skill_level = 17
+xp = 858

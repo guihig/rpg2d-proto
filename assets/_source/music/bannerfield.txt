@@ -1,0 +1,41 @@
+# Bannerfield and the Broken Crown: a march for two armies that forgot which side it is on
+bpm 76
+beats 4
+room 0.75 0.34
+play I A B A C B
+voice drums kit vol=-10
+voice low cello vol=-9 oct=2
+voice pad strings vol=-15 pan=-0.2 fold=c3
+voice horn horn vol=-9 pan=0.15 echo=0.25
+voice lead reed vol=-12 pan=-0.15 echo=0.3
+voice bell toll vol=-16 pan=0.3 echo=0.4
+
+part I
+chords Dm | Dm | Bb | A
+drums T - t, t, | T - t*.5 t*.5 t,
+low@4 ~ 1
+pad@4 ~ 1+3+5
+bell d4*4 | -*4 | d4*4 | -*4
+
+part A
+chords Dm | C | Bb | F | Gm | Dm | Bb | A
+drums T - t, t, | T - t*.5 t*.5 t,
+low@2 ~ 1 5,
+pad@4 ~ 1+3+5
+horn a3 d4 e4 f4 | g4*1.5 f4*.5 e4*2 | f4*1.5 d4*.5 bb3*2 | c4*3 - | bb3 d4 g4*2 | f4*1.5 e4*.5 d4*2 | bb3 d4 f4 e4 | c#4*3 -
+
+part B
+chords F | C | Dm | Am | Bb | F | Gm | A
+drums T - x, - | T - x, x,
+low@2 ~ 1 5,
+pad@4 ~ 1+3+5
+lead c5*1.5 a4*.5 f4*2 | g4*1.5 e4*.5 c4*2 | f4 a4 d5*2 | c5*3 - | d5*1.5 c5*.5 bb4*2 | a4*2 c5*2 | bb4 a4 g4 bb4 | a4*3 -
+
+part C
+chords Dm | Gm | Dm | A | Bb | C | Dm | Dm
+low@4 ~ 1
+pad@4 ~ 1+3+5
+drums T, - - - | - - t, t,
+bell d4*4 | -*4 | -*4 | a3*4 | -*4 | -*4 | d4*4 | -*4
+lead a4*3 d5 | bb4*2 g4*2 | a4*3 f4 | e4*4 | d4*2 f4*2 | g4*2 c5*2 | a4*4 | -*4
+horn -*4 | -*4 | -*4 | -*2 a3 c#4 | d4*4 | e4*4 | a3 d4 e4 f4 | d4*3 -

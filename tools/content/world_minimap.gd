@@ -27,6 +27,10 @@ const GROUND: Dictionary[StringName, Color] = {
 	&"blossomdeep": Color("b58a9c"),
 	&"drumhollow": Color("4f5c3e"),
 	&"thunderroot": Color("4f7186"),
+	&"applemere": Color("b0823c"),
+	&"bannerfield": Color("cbb06a"),
+	&"crowgate": Color("5e5260"),
+	&"broken_crown": Color("a84a3c"),
 }
 ## Pools per atlas row (bog, lava); other water is WATER, the sea darkens
 ## away from the shore.

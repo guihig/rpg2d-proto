@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_vw8uf"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_r6nhu"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="3_qdrin"]
+
+[sub_resource type="Resource" id="Resource_8rgg2"]
+script = ExtResource("1_vw8uf")
+target = &"gallowcrow"
+count = 8
+label = "Gallowcrows scattered"
+
+[resource]
+script = ExtResource("3_qdrin")
+id = &"wystan_1_crows"
+title = "Counting Past Nine"
+giver = "Crow-Reader Wystan"
+objectives = Array[ExtResource("1_vw8uf")]([SubResource("Resource_8rgg2")])
+offer_lines = PackedStringArray("One for sorrow, two for joy. There\'s a verse for every number up to ten.", "This morning there were nine hundred. I don\'t know that verse. I don\'t want to.", "Scatter eight. They keep their distance and shed feathers like knives.")
+reminder_lines = PackedStringArray("Eight gallowcrows, over the fields of Crowgate.")
+complete_lines = PackedStringArray("Eight fewer. \"Eight for a wish.\" Quick, wish! ...Too late. It\'s nine again.")
+reward_gold = 600
+reward_xp = 1750
+reward_gear_rarity = 2
+reward_gear_tier = 3

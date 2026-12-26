@@ -8,6 +8,7 @@ extends RefCounted
 ## defense. Legendaries only drop; they are never sold or forged.
 
 const AmberItems = preload("res://tools/content/amber_items.gd")
+const MarchesItems = preload("res://tools/content/marches_items.gd")
 
 const ICON_ROW: int = 50
 const ICON_COLUMNS: int = 16
@@ -406,13 +407,25 @@ func build_gear_tables(items: Dictionary[StringName, ItemData]) -> void:
 				_builder.call(&"_sub", by_rarity[rarity], GEAR_TABLES[name][rarity])
 			)
 		_builder.call(&"_save", table, "res://data/loot_tables/%s.tres" % name)
-	var amber: LootTable = LootTable.new()
-	for rarity: int in [ItemData.Rarity.UNCOMMON, ItemData.Rarity.RARE, ItemData.Rarity.EPIC]:
-		var part: LootTable = _rarity_table(items, rarity, AmberItems.TIER)
-		amber.entries.append(_builder.call(&"_sub", part, AmberItems.TABLE[rarity - 1]))
 	var legendary: LootTable = by_rarity[ItemData.Rarity.LEGENDARY]
-	amber.entries.append(_builder.call(&"_sub", legendary, AmberItems.TABLE[3]))
-	_builder.call(&"_save", amber, "res://data/loot_tables/gear_amber.tres")
+	_build_tier(items, "gear_amber", AmberItems.TIER, AmberItems.TABLE, legendary)
+	_build_tier(items, "gear_marches", MarchesItems.TIER, MarchesItems.TABLE, legendary)
+
+
+## The drops of a later tier: uncommon to epic of its own, and the first tier's legendaries.
+func _build_tier(
+	items: Dictionary[StringName, ItemData],
+	id: String,
+	tier: int,
+	weights: Array[int],
+	legendary: LootTable
+) -> void:
+	var table: LootTable = LootTable.new()
+	for rarity: int in [ItemData.Rarity.UNCOMMON, ItemData.Rarity.RARE, ItemData.Rarity.EPIC]:
+		var part: LootTable = _rarity_table(items, rarity, tier)
+		table.entries.append(_builder.call(&"_sub", part, weights[rarity - 1]))
+	table.entries.append(_builder.call(&"_sub", legendary, weights[3]))
+	_builder.call(&"_save", table, "res://data/loot_tables/%s.tres" % id)
 
 
 func _rarity_table(

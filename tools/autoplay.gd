@@ -218,7 +218,7 @@ func _initialize() -> void:
 			for skill: StringName in [&"gathering", &"mining", &"skinning", &"fishing"]:
 				character.call(&"add_skill_xp", skill, Hunts.GATHER_XP[args[2]])
 		var hunt: Array = Hunts.HUNTS[args[2]]
-		_tier = 2 if args[2] in Hunts.SECOND_TIER else 1
+		_tier = Hunts.tier(args[2])
 		_level_up(character, _level_arg(args, hunt[0]))
 		_gear_up(character, hunt[3], args)
 		_give_arrows(character, hunt[3], args)

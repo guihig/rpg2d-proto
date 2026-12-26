@@ -1,0 +1,40 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_eokum"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_huu16"]
+[ext_resource type="Resource" path="res://data/items/crownleaf_elixir.tres" id="3_a7k68"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="4_gfm2s"]
+
+[sub_resource type="Resource" id="Resource_odgk4"]
+script = ExtResource("1_eokum")
+kind = 2
+target = &"crownless_gate"
+label = "Reach the Crownless Gate"
+
+[sub_resource type="Resource" id="Resource_e1gq6"]
+script = ExtResource("1_eokum")
+target = &"kingless"
+count = 4
+label = "Kingless Knights relieved"
+
+[sub_resource type="Resource" id="Resource_yfafc"]
+script = ExtResource("1_eokum")
+target = &"magister"
+count = 5
+label = "Magisters adjourned"
+
+[resource]
+script = ExtResource("4_gfm2s")
+id = &"philippa_2_crown"
+title = "The Crownless Gate"
+giver = "Steward Philippa"
+objectives = Array[ExtResource("1_eokum")]([SubResource("Resource_odgk4"), SubResource("Resource_e1gq6"), SubResource("Resource_yfafc")])
+requires = Array[StringName]([&"philippa_1_harts"])
+offer_lines = PackedStringArray("I\'m the seventh steward to say \"shortly\". I would like very much to be the last.", "Behind the Broken Crown is the hall. The door has begun to open. From the inside.", "Relieve four of the knights and adjourn five of the magisters, and look at that door.", "Take the magisters\' words from them. When they finish a sentence, it becomes law.")
+reminder_lines = PackedStringArray("North, to the Crownless Gate. Interrupt the magisters. Give the knights room.")
+complete_lines = PackedStringArray("Somebody is sitting in the chair? Nobody may sit in the chair. ...Who is it?")
+reward_gold = 1000
+reward_xp = 2900
+reward_items = Array[ExtResource("2_huu16")]([ExtResource("3_a7k68")])
+reward_gear_rarity = 3
+reward_gear_tier = 3

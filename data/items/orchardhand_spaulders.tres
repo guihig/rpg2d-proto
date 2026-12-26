@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_thors"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_gnq0r"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_akhdo"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_uk6er"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0gt0b"]
+atlas = ExtResource("2_gnq0r")
+region = Rect2(16, 4256, 16, 16)
+
+[sub_resource type="Resource" id="Resource_n4tvf"]
+script = ExtResource("3_akhdo")
+stat = &"defense"
+flat = 4.0
+
+[sub_resource type="Resource" id="Resource_krwu4"]
+script = ExtResource("3_akhdo")
+stat = &"attack"
+flat = 2.0
+
+[sub_resource type="Resource" id="Resource_vynps"]
+script = ExtResource("3_akhdo")
+stat = &"max_hp"
+flat = 5.0
+
+[resource]
+script = ExtResource("4_uk6er")
+slot = 4
+modifiers = Array[ExtResource("3_akhdo")]([SubResource("Resource_n4tvf"), SubResource("Resource_krwu4"), SubResource("Resource_vynps")])
+affix_pool = ExtResource("1_thors")
+look = &"orchardhand_spaulders"
+tier = 3
+id = &"orchardhand_spaulders"
+display_name = "Orchardhand Spaulders"
+icon = SubResource("AtlasTexture_0gt0b")
+rarity = 1
+value = 60
+description = "For carrying ladders."

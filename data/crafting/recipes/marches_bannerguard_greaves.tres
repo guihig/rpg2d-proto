@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_hwf63"]
+[ext_resource type="Resource" path="res://data/items/wolfram_bar.tres" id="2_80dqf"]
+[ext_resource type="Resource" path="res://data/items/sentry_poppy.tres" id="3_xut8q"]
+[ext_resource type="Resource" path="res://data/items/red_gold_bar.tres" id="4_7shm1"]
+[ext_resource type="Resource" path="res://data/items/bannerguard_greaves.tres" id="5_ss5dd"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_ykfer"]
+
+[sub_resource type="Resource" id="Resource_sxlhk"]
+script = ExtResource("1_hwf63")
+item = ExtResource("2_80dqf")
+count = 4
+
+[sub_resource type="Resource" id="Resource_u7ogd"]
+script = ExtResource("1_hwf63")
+item = ExtResource("3_xut8q")
+count = 4
+
+[sub_resource type="Resource" id="Resource_1lvyk"]
+script = ExtResource("1_hwf63")
+item = ExtResource("4_7shm1")
+
+[resource]
+script = ExtResource("6_ykfer")
+id = &"marches_bannerguard_greaves"
+output = ExtResource("5_ss5dd")
+ingredients = Array[ExtResource("1_hwf63")]([SubResource("Resource_sxlhk"), SubResource("Resource_u7ogd"), SubResource("Resource_1lvyk")])
+gold_cost = 560
+skill_level = 15
+xp = 680

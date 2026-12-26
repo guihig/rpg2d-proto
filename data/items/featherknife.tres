@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_rms61"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_qfsgj"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_mpsvf"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_nac6q"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_iuol5"]
+atlas = ExtResource("2_qfsgj")
+region = Rect2(240, 4304, 16, 16)
+
+[sub_resource type="Resource" id="Resource_yc2p1"]
+script = ExtResource("3_mpsvf")
+stat = &"attack"
+flat = 17.0
+
+[sub_resource type="Resource" id="Resource_jccl4"]
+script = ExtResource("3_mpsvf")
+stat = &"crit_chance"
+flat = 0.06
+
+[resource]
+script = ExtResource("4_nac6q")
+weapon_type = &"dagger"
+modifiers = Array[ExtResource("3_mpsvf")]([SubResource("Resource_yc2p1"), SubResource("Resource_jccl4")])
+affix_pool = ExtResource("1_rms61")
+tier = 3
+id = &"featherknife"
+display_name = "Featherknife"
+icon = SubResource("AtlasTexture_iuol5")
+rarity = 2
+value = 180
+description = "A crow's whole opinion, on a handle."

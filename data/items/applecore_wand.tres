@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_714am"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_w44es"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_af6p0"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_sk8f3"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_awhtm"]
+atlas = ExtResource("2_w44es")
+region = Rect2(176, 4304, 16, 16)
+
+[sub_resource type="Resource" id="Resource_3x0y3"]
+script = ExtResource("3_af6p0")
+stat = &"max_mp"
+flat = 8.0
+
+[resource]
+script = ExtResource("4_sk8f3")
+slot = 9
+weapon_type = &"wand"
+modifiers = Array[ExtResource("3_af6p0")]([SubResource("Resource_3x0y3")])
+shot_damage = 8
+affix_pool = ExtResource("1_714am")
+tier = 3
+id = &"applecore_wand"
+display_name = "Applecore Wand"
+icon = SubResource("AtlasTexture_awhtm")
+rarity = 1
+value = 60
+description = "Somebody ate the good part."

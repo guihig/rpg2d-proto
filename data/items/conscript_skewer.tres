@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="MealData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="1_3td6n"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="2_blpx8"]
+[ext_resource type="Script" path="res://src/items/cooking/meal_data.gd" id="3_ld2iu"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xl216"]
+atlas = ExtResource("1_3td6n")
+region = Rect2(112, 4336, 16, 16)
+
+[sub_resource type="Resource" id="Resource_b88pv"]
+script = ExtResource("2_blpx8")
+stat = &"attack"
+flat = 4.0
+
+[sub_resource type="Resource" id="Resource_oam02"]
+script = ExtResource("2_blpx8")
+stat = &"crit_chance"
+flat = 0.04
+
+[resource]
+script = ExtResource("3_ld2iu")
+modifiers = Array[ExtResource("2_blpx8")]([SubResource("Resource_b88pv"), SubResource("Resource_oam02")])
+id = &"conscript_skewer"
+display_name = "Conscript's Skewer"
+icon = SubResource("AtlasTexture_xl216")
+rarity = 2
+stack_size = 10
+value = 11
+description = "On a stick, so you can march with it."

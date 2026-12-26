@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_7wtuh"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_0he06"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="3_lrpy8"]
+
+[sub_resource type="Resource" id="Resource_5yk0k"]
+script = ExtResource("1_7wtuh")
+kind = 2
+target = &"crow_gate"
+label = "Reach the Crow Gate"
+
+[sub_resource type="Resource" id="Resource_ua2q7"]
+script = ExtResource("1_7wtuh")
+target = &"strawman"
+count = 6
+label = "Strawmen unstuffed"
+
+[sub_resource type="Resource" id="Resource_35v33"]
+script = ExtResource("1_7wtuh")
+target = &"crowcaller"
+count = 5
+label = "Crowcallers hushed"
+
+[resource]
+script = ExtResource("3_lrpy8")
+id = &"wystan_2_gate"
+title = "The Gate and the Guest"
+giver = "Crow-Reader Wystan"
+objectives = Array[ExtResource("1_7wtuh")]([SubResource("Resource_5yk0k"), SubResource("Resource_ua2q7"), SubResource("Resource_35v33")])
+requires = Array[StringName]([&"wystan_1_crows"])
+offer_lines = PackedStringArray("There\'s a gate up here with no wall. The crows go over. Everything else goes around.", "Except the callers. They stand in front and knock, and call somebody by name.", "Hush five of them, unstuff six of the straw ones, and see if the gate\'s still shut.")
+reminder_lines = PackedStringArray("North to the Crow Gate. A strawman stands still until you\'re close. Interrupt callers.")
+complete_lines = PackedStringArray("Shut? Good. And the name? ...That was the old king\'s. He\'d be a hundred and forty.")
+reward_gold = 740
+reward_xp = 2150
+reward_gear_rarity = 3
+reward_gear_tier = 3

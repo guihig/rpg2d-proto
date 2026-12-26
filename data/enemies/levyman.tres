@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Resource" path="res://data/loot_tables/levyman.tres" id="1_h3h3y"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_qc2vn"]
+[ext_resource type="Script" path="res://src/entities/enemies/enemy_data.gd" id="3_cdc17"]
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="4_gi36g"]
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="5_35prh"]
+
+[sub_resource type="Resource" id="Resource_n2uwj"]
+script = ExtResource("5_35prh")
+max_hp = 411
+attack = 20
+defense = 12
+move_speed = 62.0
+crit_chance = 0.0
+
+[resource]
+script = ExtResource("3_cdc17")
+id = &"levyman"
+display_name = "Levyman"
+voice = &"folk"
+stats = SubResource("Resource_n2uwj")
+xp = 52
+skill_xp_scale = 0.17
+level = 16
+loot_table = ExtResource("1_h3h3y")
+gold_min = 14
+gold_max = 28
+gold_chance = 0.55
+aggro_range = 140.0
+leash_range = 255.0
+attack_range = 76.0
+attack_cooldown = 1.3
+steady = true

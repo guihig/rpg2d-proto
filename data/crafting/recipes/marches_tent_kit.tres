@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_g1hxc"]
+[ext_resource type="Resource" path="res://data/items/bramblehog_hide.tres" id="2_s1v6u"]
+[ext_resource type="Resource" path="res://data/items/spider_silk.tres" id="3_bxlqt"]
+[ext_resource type="Resource" path="res://data/items/firewood.tres" id="4_m3cih"]
+[ext_resource type="Resource" path="res://data/items/tent_kit.tres" id="5_3ulxl"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_gyat2"]
+
+[sub_resource type="Resource" id="Resource_nq1qe"]
+script = ExtResource("1_g1hxc")
+item = ExtResource("2_s1v6u")
+
+[sub_resource type="Resource" id="Resource_vwqfh"]
+script = ExtResource("1_g1hxc")
+item = ExtResource("3_bxlqt")
+count = 3
+
+[sub_resource type="Resource" id="Resource_3qnng"]
+script = ExtResource("1_g1hxc")
+item = ExtResource("4_m3cih")
+count = 2
+
+[resource]
+script = ExtResource("6_gyat2")
+id = &"marches_tent_kit"
+output = ExtResource("5_3ulxl")
+ingredients = Array[ExtResource("1_g1hxc")]([SubResource("Resource_nq1qe"), SubResource("Resource_vwqfh"), SubResource("Resource_3qnng")])
+gold_cost = 15
+skill = &"leatherworking"
+skill_level = 2
+xp = 60

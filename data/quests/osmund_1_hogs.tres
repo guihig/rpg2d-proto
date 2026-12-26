@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_astf4"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_vdhr1"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="3_x76ls"]
+
+[sub_resource type="Resource" id="Resource_3ifor"]
+script = ExtResource("1_astf4")
+target = &"bramblehog"
+count = 8
+label = "Bramblehogs turned back"
+
+[resource]
+script = ExtResource("3_x76ls")
+id = &"osmund_1_hogs"
+title = "Pins and Needles"
+giver = "Harbor Reeve Osmund"
+objectives = Array[ExtResource("1_astf4")]([SubResource("Resource_3ifor")])
+offer_lines = PackedStringArray("Welcome to Windfall. Mind the hedge. No, the other hedge. That one is walking.", "Bramblehogs roll into the carts for the apples and roll out with a wheel on.", "Eight of them, please. They charge in a straight line. Do not be in the line.")
+reminder_lines = PackedStringArray("Eight bramblehogs, in the orchards outside the wall. Step aside, then swing.")
+complete_lines = PackedStringArray("A whole cart arrived this morning. With all four wheels! I nearly cried.")
+reward_gold = 280
+reward_xp = 780
+reward_gear_rarity = 1
+reward_gear_tier = 3

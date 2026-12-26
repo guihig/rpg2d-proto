@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_uqh06"]
+[ext_resource type="Resource" path="res://data/items/wolfram_bar.tres" id="2_v0w15"]
+[ext_resource type="Resource" path="res://data/items/goldenrod.tres" id="3_5fi5h"]
+[ext_resource type="Resource" path="res://data/items/pruning_axe.tres" id="4_gd4si"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="5_66n7b"]
+
+[sub_resource type="Resource" id="Resource_m6m0f"]
+script = ExtResource("1_uqh06")
+item = ExtResource("2_v0w15")
+count = 2
+
+[sub_resource type="Resource" id="Resource_xt044"]
+script = ExtResource("1_uqh06")
+item = ExtResource("3_5fi5h")
+count = 3
+
+[resource]
+script = ExtResource("5_66n7b")
+id = &"marches_pruning_axe"
+output = ExtResource("4_gd4si")
+ingredients = Array[ExtResource("1_uqh06")]([SubResource("Resource_m6m0f"), SubResource("Resource_xt044")])
+gold_cost = 320
+skill_level = 13
+xp = 420

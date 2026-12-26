@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="RecipeBook" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="1_5qt4k"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/marches_tent_kit.tres" id="2_ue1or"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/marches_camp_kit.tres" id="3_nka1d"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/marches_hide_quiver.tres" id="4_fgi40"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/marches_delvers_pack.tres" id="5_srsgd"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/marches_orchardhand_hat.tres" id="6_14gf0"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/marches_orchardhand_spaulders.tres" id="7_d04j3"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/marches_orchardhand_jerkin.tres" id="8_5er83"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/marches_orchardhand_trousers.tres" id="9_j7k7j"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/marches_orchardhand_boots.tres" id="10_k3wv1"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/marches_leaffall_cloak.tres" id="11_x8coc"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/marches_crowfeather_hood.tres" id="12_w88c8"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/marches_crowfeather_mantle.tres" id="13_acakt"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/marches_crowfeather_vest.tres" id="14_kcaf0"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/marches_crowfeather_leggings.tres" id="15_0sfmv"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/marches_crowfeather_boots.tres" id="16_jx6db"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/marches_magister_cap.tres" id="17_hb7if"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/marches_magister_mantle.tres" id="18_fsdb0"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/marches_magister_robe.tres" id="19_2t5ps"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/marches_magister_hose.tres" id="20_mil6p"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/marches_magister_slippers.tres" id="21_bsgeq"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/marches_truce_cape.tres" id="22_ww5v8"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/marches_harthide_hood.tres" id="23_pi6hv"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/marches_harthide_spaulders.tres" id="24_xuwww"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/marches_harthide_jerkin.tres" id="25_ykh5l"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/marches_harthide_leggings.tres" id="26_e804e"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/marches_harthide_boots.tres" id="27_wbc0p"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/marches_leafcourt_crown.tres" id="28_k26ld"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/marches_leafcourt_mantle.tres" id="29_altun"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/marches_leafcourt_robe.tres" id="30_jds0g"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/marches_leafcourt_leggings.tres" id="31_h417n"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/marches_leafcourt_slippers.tres" id="32_gfsko"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/marches_regent_cape.tres" id="33_qp8ev"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_book.gd" id="34_4l180"]
+
+[resource]
+script = ExtResource("34_4l180")
+id = &"marches_workbench"
+display_name = "Fenwick's Workbench"
+skill = &"leatherworking"
+greeting = "Mind the pins. All of it is pins."
+recipes = Array[ExtResource("1_5qt4k")]([ExtResource("2_ue1or"), ExtResource("3_nka1d"), ExtResource("4_fgi40"), ExtResource("5_srsgd"), ExtResource("6_14gf0"), ExtResource("7_d04j3"), ExtResource("8_5er83"), ExtResource("9_j7k7j"), ExtResource("10_k3wv1"), ExtResource("11_x8coc"), ExtResource("12_w88c8"), ExtResource("13_acakt"), ExtResource("14_kcaf0"), ExtResource("15_0sfmv"), ExtResource("16_jx6db"), ExtResource("17_hb7if"), ExtResource("18_fsdb0"), ExtResource("19_2t5ps"), ExtResource("20_mil6p"), ExtResource("21_bsgeq"), ExtResource("22_ww5v8"), ExtResource("23_pi6hv"), ExtResource("24_xuwww"), ExtResource("25_ykh5l"), ExtResource("26_e804e"), ExtResource("27_wbc0p"), ExtResource("28_k26ld"), ExtResource("29_altun"), ExtResource("30_jds0g"), ExtResource("31_h417n"), ExtResource("32_gfsko"), ExtResource("33_qp8ev")])

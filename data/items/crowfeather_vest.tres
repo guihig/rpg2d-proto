@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_dtyrk"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_ebpak"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_sfdmu"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_2nury"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xtmvj"]
+atlas = ExtResource("2_ebpak")
+region = Rect2(32, 4272, 16, 16)
+
+[sub_resource type="Resource" id="Resource_ul7ec"]
+script = ExtResource("3_sfdmu")
+stat = &"defense"
+flat = 13.0
+
+[sub_resource type="Resource" id="Resource_q8xxr"]
+script = ExtResource("3_sfdmu")
+stat = &"attack"
+flat = 5.0
+
+[sub_resource type="Resource" id="Resource_iqn8h"]
+script = ExtResource("3_sfdmu")
+stat = &"max_hp"
+flat = 10.0
+
+[resource]
+script = ExtResource("4_2nury")
+slot = 5
+modifiers = Array[ExtResource("3_sfdmu")]([SubResource("Resource_ul7ec"), SubResource("Resource_q8xxr"), SubResource("Resource_iqn8h")])
+affix_pool = ExtResource("1_dtyrk")
+look = &"crowfeather_vest"
+tier = 3
+id = &"crowfeather_vest"
+display_name = "Crowfeather Vest"
+icon = SubResource("AtlasTexture_xtmvj")
+rarity = 2
+value = 180
+description = "Black by day. By night, not there."

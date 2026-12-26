@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_mt6jl"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_qwfjj"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_ovpnp"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_7wgym"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ct6nh"]
+atlas = ExtResource("2_qwfjj")
+region = Rect2(0, 4304, 16, 16)
+
+[sub_resource type="Resource" id="Resource_xcv3p"]
+script = ExtResource("3_ovpnp")
+stat = &"attack"
+flat = 14.0
+
+[resource]
+script = ExtResource("4_7wgym")
+weapon_type = &"sword"
+modifiers = Array[ExtResource("3_ovpnp")]([SubResource("Resource_xcv3p")])
+affix_pool = ExtResource("1_mt6jl")
+tier = 3
+id = &"ciderblade"
+display_name = "Ciderblade"
+icon = SubResource("AtlasTexture_ct6nh")
+rarity = 1
+value = 60
+description = "Cuts apples in half and arguments short."

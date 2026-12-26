@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_cpupf"]
+[ext_resource type="Resource" path="res://data/items/kingsilver_bar.tres" id="2_qc37c"]
+[ext_resource type="Resource" path="res://data/items/crownleaf.tres" id="3_mwlv2"]
+[ext_resource type="Resource" path="res://data/items/jacinth.tres" id="4_u3m1d"]
+[ext_resource type="Resource" path="res://data/items/last_king_totem.tres" id="5_svafk"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_04pfx"]
+
+[sub_resource type="Resource" id="Resource_bduc4"]
+script = ExtResource("1_cpupf")
+item = ExtResource("2_qc37c")
+count = 4
+
+[sub_resource type="Resource" id="Resource_vfbyc"]
+script = ExtResource("1_cpupf")
+item = ExtResource("3_mwlv2")
+count = 5
+
+[sub_resource type="Resource" id="Resource_5s3h2"]
+script = ExtResource("1_cpupf")
+item = ExtResource("4_u3m1d")
+
+[resource]
+script = ExtResource("6_04pfx")
+id = &"marches_last_king_totem"
+output = ExtResource("5_svafk")
+ingredients = Array[ExtResource("1_cpupf")]([SubResource("Resource_bduc4"), SubResource("Resource_vfbyc"), SubResource("Resource_5s3h2")])
+gold_cost = 1300
+skill_level = 19
+xp = 1200

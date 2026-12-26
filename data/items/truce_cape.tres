@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_4qd8g"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_sbpb1"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_51ymk"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_3vg6v"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bxm2e"]
+atlas = ExtResource("2_sbpb1")
+region = Rect2(160, 4272, 16, 16)
+
+[sub_resource type="Resource" id="Resource_jdvfv"]
+script = ExtResource("3_51ymk")
+stat = &"defense"
+flat = 6.0
+
+[sub_resource type="Resource" id="Resource_q3cyy"]
+script = ExtResource("3_51ymk")
+stat = &"max_hp"
+flat = 12.0
+
+[resource]
+script = ExtResource("4_3vg6v")
+slot = 6
+modifiers = Array[ExtResource("3_51ymk")]([SubResource("Resource_jdvfv"), SubResource("Resource_q3cyy")])
+affix_pool = ExtResource("1_4qd8g")
+look = &"truce_cape"
+tier = 3
+id = &"truce_cape"
+display_name = "Truce Cape"
+icon = SubResource("AtlasTexture_bxm2e")
+rarity = 2
+value = 180
+description = "Red outside, blue inside. Turn as needed."

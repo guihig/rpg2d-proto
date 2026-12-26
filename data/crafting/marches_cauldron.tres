@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="RecipeBook" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="1_5i2xy"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/marches_brew_superior_potion.tres" id="2_ryg4o"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/marches_brew_stormroot_tonic.tres" id="3_yx1lq"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/marches_brew_autumn_draught.tres" id="4_tlhc3"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/marches_brew_crownleaf_elixir.tres" id="5_atvwy"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_book.gd" id="6_th4oe"]
+
+[resource]
+script = ExtResource("6_th4oe")
+id = &"marches_cauldron"
+display_name = "Sister Quince's Cauldron"
+skill = &"alchemy"
+greeting = "Pick it one moment before it falls. Then stir."
+recipes = Array[ExtResource("1_5i2xy")]([ExtResource("2_ryg4o"), ExtResource("3_yx1lq"), ExtResource("4_tlhc3"), ExtResource("5_atvwy")])

@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_0qjmm"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_liybn"]
+[ext_resource type="Resource" path="res://data/items/stormroot_tonic.tres" id="3_s6fvk"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="4_c82ln"]
+
+[sub_resource type="Resource" id="Resource_4h7uu"]
+script = ExtResource("1_0qjmm")
+kind = 1
+target = &"goldenrod"
+count = 5
+label = "Goldenrod"
+
+[resource]
+script = ExtResource("4_c82ln")
+id = &"quince_1_goldenrod"
+title = "A Sneeze in the Right Place"
+giver = "Sister Quince"
+objectives = Array[ExtResource("1_0qjmm")]([SubResource("Resource_4h7uu")])
+offer_lines = PackedStringArray("Bless you. No, not yet. In a moment. It\'s the goldenrod, it gets everybody.", "Five stems from the roadsides. Herbalism 14. Breathe out while you pick.")
+reminder_lines = PackedStringArray("Five goldenrods, along the roads of Applemere.")
+complete_lines = PackedStringArray("Now we boil it, and it goes from the cause to the cure. Most things do.")
+reward_gold = 280
+reward_xp = 740
+reward_items = Array[ExtResource("2_liybn")]([ExtResource("3_s6fvk"), ExtResource("3_s6fvk")])
+reward_gear_tier = 3

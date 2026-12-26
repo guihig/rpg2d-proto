@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_1dj3e"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_p8mes"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_a5m3d"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_86ini"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_egmnw"]
+atlas = ExtResource("2_p8mes")
+region = Rect2(32, 4288, 16, 16)
+
+[sub_resource type="Resource" id="Resource_3nqfm"]
+script = ExtResource("3_a5m3d")
+stat = &"defense"
+flat = 17.0
+
+[sub_resource type="Resource" id="Resource_dsgnm"]
+script = ExtResource("3_a5m3d")
+stat = &"attack"
+flat = 7.0
+
+[sub_resource type="Resource" id="Resource_wci6f"]
+script = ExtResource("3_a5m3d")
+stat = &"max_hp"
+flat = 18.0
+
+[resource]
+script = ExtResource("4_86ini")
+slot = 5
+modifiers = Array[ExtResource("3_a5m3d")]([SubResource("Resource_3nqfm"), SubResource("Resource_dsgnm"), SubResource("Resource_wci6f")])
+affix_pool = ExtResource("1_1dj3e")
+look = &"harthide_jerkin"
+tier = 3
+id = &"harthide_jerkin"
+display_name = "Harthide Jerkin"
+icon = SubResource("AtlasTexture_egmnw")
+rarity = 3
+value = 450
+description = "No arrow found it the first time."

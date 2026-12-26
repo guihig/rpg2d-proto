@@ -26,6 +26,7 @@ const HEARTH: StringName = &"hearthlands"
 const SKERRY: StringName = &"skerrows"
 const AMBER: StringName = &"amberlands"
 const MAW: StringName = &"greenmaw"
+const MARCHES: StringName = &"russet_marches"
 ## [id, name, rarity, value, text], in the order of the icons.
 const CROPS: Array[Array] = [
 	[&"potato", "Potato", 0, 2, "Plain, round and always there for you."],
@@ -71,7 +72,18 @@ const HERBS: Array[Array] = [
 	[&"nectarcup", "Nectarcup Seeds", 7, 72, [MAW]],
 	[&"hushcap", "Hushcap Spores", 10, 110, [MAW]],
 	[&"stormroot", "Stormroot Cuttings", 14, 180, [MAW]],
+	[&"goldenrod", "Goldenrod Seeds", 14, 180, [MARCHES]],
+	[&"sentry_poppy", "Sentry Poppy Seeds", 17, 240, [MARCHES]],
+	[&"crowfoot", "Crowfoot Cuttings", 20, 310, [MARCHES]],
+	[&"crownleaf", "Crownleaf Seeds", 23, 390, [MARCHES]],
 ]
+## Seed bags drawn away from the others.
+const SEED_ICONS: Dictionary[StringName, Vector2i] = {
+	&"goldenrod": Vector2i(10, 271),
+	&"sentry_poppy": Vector2i(11, 271),
+	&"crowfoot": Vector2i(12, 271),
+	&"crownleaf": Vector2i(13, 271),
+}
 ## Plants with another name than what they give.
 const PLANTS: Dictionary[StringName, String] = {&"flour": "Wheat", &"spices": "Peppers"}
 const HERB_HOURS: float = 24.0
@@ -102,6 +114,7 @@ const SHOPS: Dictionary[StringName, Array] = {
 		&"melon"
 	],
 	&"maw_merchant": [&"potato", &"flour", &"onion", &"beans", &"strawberry", &"spices"],
+	&"marches_merchant": [&"onion", &"carrot", &"turnip", &"flour", &"pumpkin", &"corn"],
 	&"amber_merchant": [&"onion", &"flour", &"spices", &"pumpkin", &"corn", &"melon"],
 }
 const HP: StringName = &"max_hp"
@@ -374,7 +387,7 @@ func _seeds(def: Array, items: Dictionary[StringName, ItemData]) -> SeedData:
 
 
 func _bag(seeds: SeedData, def: Array, index: int, value: int) -> ItemData:
-	var cell: Vector2i = Vector2i(index % 16, SEED_ROW + index / 16)
+	var cell: Vector2i = SEED_ICONS.get(def[0], Vector2i(index % 16, SEED_ROW + index / 16))
 	return _item(seeds, _seed_id(def[0]), def[1], cell, 0, value, "")
 
 

@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_lfaj8"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_ohvdu"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_wrocl"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_o888n"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pnn7e"]
+atlas = ExtResource("2_ohvdu")
+region = Rect2(0, 4320, 16, 16)
+
+[sub_resource type="Resource" id="Resource_kjd2b"]
+script = ExtResource("3_wrocl")
+stat = &"attack"
+flat = 18.0
+
+[sub_resource type="Resource" id="Resource_cgi66"]
+script = ExtResource("3_wrocl")
+stat = &"crit_multiplier"
+flat = 0.2
+
+[resource]
+script = ExtResource("4_o888n")
+weapon_type = &"spear"
+modifiers = Array[ExtResource("3_wrocl")]([SubResource("Resource_kjd2b"), SubResource("Resource_cgi66")])
+affix_pool = ExtResource("1_lfaj8")
+tier = 3
+id = &"last_line_pike"
+display_name = "Pike of the Last Line"
+icon = SubResource("AtlasTexture_pnn7e")
+rarity = 2
+value = 180
+description = "The ribbon counts the years. It's a long ribbon."

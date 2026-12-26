@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_limc1"]
+[ext_resource type="Resource" path="res://data/items/wolfram_ore.tres" id="2_k11mm"]
+[ext_resource type="Resource" path="res://data/items/coal.tres" id="3_bsjl8"]
+[ext_resource type="Resource" path="res://data/items/wolfram_bar.tres" id="4_nuesf"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="5_efpp8"]
+
+[sub_resource type="Resource" id="Resource_cyl7l"]
+script = ExtResource("1_limc1")
+item = ExtResource("2_k11mm")
+count = 2
+
+[sub_resource type="Resource" id="Resource_gqfg4"]
+script = ExtResource("1_limc1")
+item = ExtResource("3_bsjl8")
+count = 2
+
+[resource]
+script = ExtResource("5_efpp8")
+id = &"marches_wolfram_bar"
+output = ExtResource("4_nuesf")
+ingredients = Array[ExtResource("1_limc1")]([SubResource("Resource_cyl7l"), SubResource("Resource_gqfg4")])
+gold_cost = 20
+skill_level = 14
+xp = 190

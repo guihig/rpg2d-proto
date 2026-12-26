@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="SpellData" format=3]
+
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="1_55gvs"]
+
+[resource]
+script = ExtResource("1_55gvs")
+id = &"pecking_order"
+display_name = "Pecking Order"
+kind = 1
+cast_time = 1.5
+cooldown = 9.0
+reach = 150.0
+power = 2.2
+density = 1.35
+count = 6
+damage = 24
+spread = 48.0
+tint = Color(0.75, 0.5, 1, 1)

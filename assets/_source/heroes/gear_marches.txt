@@ -1,0 +1,285 @@
+# The armor of the Russet Marches worn (GearLooksMarches). Format: see body.txt;
+# "all" and "from=" as in gear_loot.txt.
+
+@ head_gear.orchardhand_hat front 3 2
+......zAAzYy......
+......AAAzYqqGh...
+.....zAAAzYqqR....
+.....zAAAzYqRR....
+.AAARRRRRRRRRRzzY.
+AAAAAAAAAAzzzzzYYY
+.zzzzzzzzzzYYYYyy.
+......yyyyyy......
+
+@ head_gear.orchardhand_hat side 4 2
+.....zAAzYy.....
+.....AAAqqGh....
+....zAAAqqRy....
+....zAAAqRRy....
+..ARRRRRRRRRRzz.
+AAAAAAAAAAzzzzYY
+.zzzzzzzzzYYYYyy
+......yyyyy.....
+
+@ head_gear.orchardhand_hat back 3 2
+......zAAzYy......
+......AAAzYy......
+.....zAAAzYYy.....
+.....zAAAzYYy.....
+.AAARRRRRRRRRRzzY.
+AAAAAAAAAAzzzzzYYY
+.zzzzzzzzzzYYYYyy.
+......yyyyyy......
+
+@ head_gear.bannerguard_helm front 5 2
+....wqqRr4....
+...wwqqRrw4...
+..wwwqqRrw44..
+.wwwwwrrww444.
+.wwwwwwww4443.
+wwwwwwwww44433
+wYYYYYYYYYYYY3
+4www..44..4332
+.44...44...32.
+33....44....33
+33..........33
+33..........33
+33..........33
+
+@ head_gear.bannerguard_helm side 4 2
+...qRqqqqqqq...
+..qqRRRRRRRR...
+..qRwwwwwww44..
+.qRwwwwwwww444.
+.qrwwwwwww4443.
+qRwwwwwwww44433
+RwYYYYYYYYYYYY3
+.4wwwww4444....
+..44444444.....
+..4444444......
+...4444333.....
+....333333.....
+......2222.....
+
+@ head_gear.bannerguard_helm back 5 2
+....wqqqR4....
+...wwqqRrw4...
+..wwwqqRrw44..
+.wwwwwqRww444.
+.wwwwwqRw4443.
+wwwwwwqRw44433
+wYYYYYqRYYYYY3
+4wwwwwqR444332
+.44444qR43332.
+.44444qR33332.
+..4444Rr3322..
+...33333322...
+.....2222.....
+
+@ circlet.crowfeather_hood front 7 2
+..b....2..
+2.2....2.2
+2b2....22b
+222b..2b2K
+.bbKzYbKb.
+.q.zzYy.q.
+...YzYy...
+....zY....
+
+@ circlet.crowfeather_hood side 5 2
+...2..2b........
+....2..2b.......
+b22..2b.2b......
+.K222b22b2b.....
+...bK.bK.bK.....
+.........qzzYy..
+..........zzzYy.
+..........zzYy..
+
+@ circlet.crowfeather_hood back 7 2
+..b.2b.2..
+b.2.2b.2.2
+2.2.2b.2.2
+2b2.2b.22b
+222b2b2b2K
+.bbKbKbKb.
+
+@ head_gear.magister_cap front 4 2
+....vvvzzvvv....
+..vvvvvvvvvvvP..
+.vvvvvvvvvvvPPP.
+vvvvvvvvvvPPPvPp
+.vvvvvvPPPPPPvP.
+..wwwwkwwwwwkwv.
+..wkwwwwwkwwwwvP
+..............vP
+..............vv
+...............P
+...............z
+
+@ head_gear.magister_cap side 3 2
+.....vvvzzvvv....
+...vvvvvvvvvvvP..
+..vvvvvvvvvvvPPP.
+.vvPvvvvvvvPPPPPp
+..vpvvvvPPPPPPpp.
+..vwwwwkwwwwwkw..
+.vPwkwwwwwkwwww..
+.v...............
+vP...............
+Pp...............
+
+@ head_gear.magister_cap back 4 2
+....vvvzzvvv....
+..vvvvvvvvvvvP..
+.vvvvvvvvvvvPPP.
+vvPvvvvvvvPPPPPp
+.vPvvvvPPPPPPpp.
+.vwwwwkwwwwwkw..
+vPwkwwwwwkwwww..
+vP..............
+vp..............
+P...............
+z...............
+
+@ head_gear.crownsteel_helm front 5 2
+.....wwww.....
+...wwYwwww5...
+..YwwYwwYw55..
+.YYwzYwYYw555.
+wzYwzYwzYwzY5c
+wYzYzYqYzYzYzc
+wzYzYzYRYzYzYc
+wwwwww55555ccB
+55w...55...ccB
+.5....55....B.
+.c....55....B.
+..c........B..
+....Bc..BB....
+
+@ head_gear.crownsteel_helm side 5 2
+.....wwww.....
+...wwYwwww5...
+..YwwYwwYw55..
+.YYwzYwYYw555.
+wzYwzYwzYw555c
+wYzYzYzYzYzqzc
+wzYzYzYzYzYRYc
+wwwwzw55555c..
+55wzzY555.....
+.55zYY55......
+.c55y5cc......
+..ccccccc.....
+....BcBBBB....
+
+@ head_gear.crownsteel_helm back 5 2
+.....wwww.....
+...wwYwwww5...
+..YwwYwwYw55..
+.YYwzYwYYw555.
+wzYwzYwzYwzY5c
+wYzYzYzYzYzYzc
+wzYzYzYzYzYzYc
+wwwwww55555ccB
+55ww555555cccB
+.5555555ccccB.
+.c5555cccccBB.
+..cccccccBBB..
+....BcBBBB....
+
+@ circlet.harthide_hood front 2 2
+..zYz..........YzY..
+yYYYz..........zzYYy
+...mll........lln...
+....mll......lmn....
+......m......m......
+....................
+......S......S......
+
+@ circlet.harthide_hood side 3 2
+..z.z....Y
+YYzyY....z
+...mlm..ll
+....mll.lm
+.....mn.mn
+
+@ circlet.harthide_hood back 2 2
+..zYz..........YzY..
+yYYYz..........zzYYy
+...mll........lln...
+....mll......lmn....
+......m......m......
+
+@ head_gear.leafcourt_crown front 5 3
+...zq.zq.zR...
+z..zY.zq.zq..q
+.Y.zY.qq.zq.z.
+.zqqY.ww.zqqY.
+.zqRzqwwzYqRY.
+.YYYYqzzYYRYq.
+
+@ head_gear.leafcourt_crown side 5 3
+...zq.zq.zR...
+z..zY.zq.zq..q
+.Y.zY.qq.zq.z.
+.zqqY.qR.zqww.
+.zqRzqzYzYqww.
+.YYYYqYqYYRzz.
+
+@ head_gear.leafcourt_crown back 5 3
+...zq.zq.zR...
+z..zY.zq.zq..q
+.Y.zY.qq.zq.z.
+.zqqY.qR.zqqY.
+.zqRzqzYzYqRY.
+.YYYYqYqYYRYq.
+
+@ shoulders.orchardhand_spaulders all from=shoulders.iron_pauldrons swap=2n,3m,4l,5j
+
+@ torso.orchardhand_jerkin all from=torso.leather_jerkin swap=jG,0h,lg,ng,YR
+
+@ head_gear.levy_kettle all from=head_gear.kettle_helm swap=RR
+
+@ shoulders.levy_pauldrons all from=shoulders.iron_pauldrons swap=28,39,4i,5a
+
+@ torso.levy_gambeson all from=torso.squire_mail swap=3i,49,5a,28,RB,qc,rb
+
+@ shoulders.bannerguard_pauldrons all from=shoulders.iron_pauldrons swap=5z,4R,3r
+
+@ torso.bannerguard_surcoat all from=torso.squire_mail swap=YY,zz,Rq,rR
+
+@ head_gear.crowfeather_hood all from=head_gear.shadow_hood swap=1K,2b,3b
+
+@ mantle.crowfeather_mantle all from=mantle.moss_mantle swap=h2,Gb,gK
+
+@ torso.crowfeather_vest all from=torso.leather_jerkin swap=j2,03,lb,nK,Yv
+
+@ mantle.magister_mantle all from=mantle.moss_mantle swap=hw,GA,gP
+
+@ torso.magister_robe all from=torso.apprentice_robe swap=cv,BP,bp,ww,5A,YY
+
+@ shoulders.crownsteel_pauldrons all from=shoulders.iron_pauldrons swap=2B,3c,4u,5z
+
+@ torso.crownsteel_plate all from=torso.squire_mail swap=3B,4c,5w,RP,qv,rp,YY,zz
+
+@ head_gear.harthide_hood all from=head_gear.woodland_hood swap=hs,GF,gn
+
+@ shoulders.harthide_spaulders all from=shoulders.iron_pauldrons swap=2n,3F,4s,5z
+
+@ torso.harthide_jerkin all from=torso.leather_jerkin swap=js,0S,lF,nn,Yz
+
+@ mantle.leafcourt_mantle all from=mantle.moss_mantle swap=hz,Gq,gR
+
+@ torso.leafcourt_robe all from=torso.apprentice_robe swap=cq,BR,br,wz,5Y,Yz,yY
+
+@ cloak.leaffall_cloak all from=cloak.green_cloak swap=GY,gy,hq
+
+@ mantle.leaffall_cloak all from=mantle.green_cloak swap=hq,qG,Rg
+
+@ cloak.truce_cape all from=cloak.green_cloak swap=GR,gb,hw
+
+@ mantle.truce_cape all from=mantle.green_cloak swap=hw,qB,Rb
+
+@ cloak.regent_cape all from=cloak.green_cloak swap=GP,gp,hz
+
+@ mantle.regent_cape all from=mantle.green_cloak swap=hw,qA,RA

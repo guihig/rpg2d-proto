@@ -47,7 +47,19 @@ const KNIVES: Array[Array] = [
 		4.0,
 		"Tanners leave these to their best apprentice."
 	],
+	[
+		&"kingsilver_knife",
+		"Kingsilver Knife",
+		3,
+		760,
+		1.8,
+		0.4,
+		5.0,
+		"It bows, a little, before the first cut."
+	],
 ]
+## Knives drawn away from the others (the quiver's cell comes after those).
+const KNIFE_ICONS: Dictionary[StringName, Vector2i] = {&"kingsilver_knife": Vector2i(12, 272)}
 const WORK_TIME: float = 1.0
 ## Seconds a body lies there, and a boss's.
 const LASTS: float = 60.0
@@ -66,6 +78,8 @@ const BODIES: Array[Array] = [
 	[&"galehound", &"galehound_pelt", 9, 38, FINE],
 	[&"mudsnout", &"mudsnout_hide", 3, 14, FINE],
 	[&"sparktoad", &"sparktoad_skin", 13, 66, SUNFAST],
+	[&"bramblehog", &"bramblehog_hide", 14, 74, SUNFAST],
+	[&"crownhart", &"crownhart_hide", 20, 150, SUNFAST],
 ]
 ## Beasts that are bosses always give the fine hide.
 const BOSS_BODIES: Array[Array] = [
@@ -242,8 +256,12 @@ func build_items(items: Dictionary[StringName, ItemData]) -> void:
 		knife.bonus_yield = def[5]
 		knife.luck = def[6]
 		knife.description = def[7]
+		if KNIFE_ICONS.has(knife.id):
+			var at: Vector2i = KNIFE_ICONS[knife.id]
+			knife.icon = _builder.call(&"_icon", at.x, at.y)
+		else:
+			cell += 1
 		items[knife.id] = _save(knife, "res://data/items/%s.tres" % knife.id)
-		cell += 1
 	var quiver: ToolData = _fill(
 		ToolData.new(), [&"hide_quiver", "Hide Quiver", ItemData.Rarity.UNCOMMON, 45], cell
 	)

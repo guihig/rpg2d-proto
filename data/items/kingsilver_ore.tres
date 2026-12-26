@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="1_p1bvu"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_fte8s"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mkokl"]
+atlas = ExtResource("1_p1bvu")
+region = Rect2(112, 4352, 16, 16)
+
+[resource]
+script = ExtResource("2_fte8s")
+id = &"kingsilver_ore"
+display_name = "Kingsilver Ore"
+icon = SubResource("AtlasTexture_mkokl")
+rarity = 2
+stack_size = 99
+value = 52
+description = "It shines brighter when you bow. Nobody likes to mention it."

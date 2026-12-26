@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_2b4nm"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_23858"]
+[ext_resource type="Resource" path="res://data/items/wolfram_bar.tres" id="3_l75j1"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="4_rv3ln"]
+
+[sub_resource type="Resource" id="Resource_g62lc"]
+script = ExtResource("1_2b4nm")
+kind = 1
+target = &"wolfram_ore"
+count = 6
+label = "Wolfram ore"
+
+[resource]
+script = ExtResource("4_rv3ln")
+id = &"hessa_1_wolfram"
+title = "What They Fought For"
+giver = "Hessa Nailwright"
+objectives = Array[ExtResource("1_2b4nm")]([SubResource("Resource_g62lc")])
+offer_lines = PackedStringArray("You\'d think it was the crown. It was this. Wolfram. Heavy, dull, never bends.", "Six chunks from the hills. Mining 15, and a pick that isn\'t sorry for itself.", "There\'s more of it east, under the battlefield. Funny, that.")
+reminder_lines = PackedStringArray("Six wolfram ore. The first veins are in the hills past the Mere.")
+complete_lines = PackedStringArray("Feel that. A war\'s worth, near enough. I\'ll make you something kinder out of it.")
+reward_gold = 420
+reward_xp = 1000
+reward_items = Array[ExtResource("2_23858")]([ExtResource("3_l75j1"), ExtResource("3_l75j1")])
+reward_gear_rarity = 2
+reward_gear_tier = 3

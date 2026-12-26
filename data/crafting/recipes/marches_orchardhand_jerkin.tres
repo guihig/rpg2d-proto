@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_iyib7"]
+[ext_resource type="Resource" path="res://data/items/bramblehog_hide.tres" id="2_qf4t4"]
+[ext_resource type="Resource" path="res://data/items/goldenrod.tres" id="3_8t3fs"]
+[ext_resource type="Resource" path="res://data/items/orchardhand_jerkin.tres" id="4_ynupr"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="5_44kaq"]
+
+[sub_resource type="Resource" id="Resource_hsaem"]
+script = ExtResource("1_iyib7")
+item = ExtResource("2_qf4t4")
+count = 7
+
+[sub_resource type="Resource" id="Resource_fs7e3"]
+script = ExtResource("1_iyib7")
+item = ExtResource("3_8t3fs")
+count = 3
+
+[resource]
+script = ExtResource("5_44kaq")
+id = &"marches_orchardhand_jerkin"
+output = ExtResource("4_ynupr")
+ingredients = Array[ExtResource("1_iyib7")]([SubResource("Resource_hsaem"), SubResource("Resource_fs7e3")])
+gold_cost = 420
+skill = &"leatherworking"
+skill_level = 14
+xp = 520

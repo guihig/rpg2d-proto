@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_nbad2"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_1gxw5"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_1cvlt"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_8fksu"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_eqsas"]
+atlas = ExtResource("2_1gxw5")
+region = Rect2(192, 4304, 16, 16)
+
+[sub_resource type="Resource" id="Resource_hguso"]
+script = ExtResource("3_1cvlt")
+stat = &"attack"
+flat = 18.0
+
+[sub_resource type="Resource" id="Resource_gheei"]
+script = ExtResource("3_1cvlt")
+stat = &"crit_chance"
+flat = 0.04
+
+[resource]
+script = ExtResource("4_8fksu")
+weapon_type = &"sword"
+modifiers = Array[ExtResource("3_1cvlt")]([SubResource("Resource_hguso"), SubResource("Resource_gheei")])
+affix_pool = ExtResource("1_nbad2")
+tier = 3
+id = &"oathkeeper_sword"
+display_name = "Oathkeeper"
+icon = SubResource("AtlasTexture_eqsas")
+rarity = 2
+value = 180
+description = "The oath is worn off. The edge is not."

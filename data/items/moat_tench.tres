@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="1_p5oup"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_i0v0q"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i3a60"]
+atlas = ExtResource("1_p5oup")
+region = Rect2(224, 4240, 16, 16)
+
+[resource]
+script = ExtResource("2_i0v0q")
+id = &"moat_tench"
+display_name = "Moat Tench"
+icon = SubResource("AtlasTexture_i3a60")
+rarity = 1
+stack_size = 99
+value = 50
+description = "Loyal to whoever holds the bridge."

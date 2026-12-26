@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_bp6dm"]
+[ext_resource type="Resource" path="res://data/items/wolfram_bar.tres" id="2_3ju1l"]
+[ext_resource type="Resource" path="res://data/items/goldenrod.tres" id="3_h56ow"]
+[ext_resource type="Resource" path="res://data/items/levy_boots.tres" id="4_ksabu"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="5_cjnia"]
+
+[sub_resource type="Resource" id="Resource_bapj4"]
+script = ExtResource("1_bp6dm")
+item = ExtResource("2_3ju1l")
+count = 2
+
+[sub_resource type="Resource" id="Resource_34t55"]
+script = ExtResource("1_bp6dm")
+item = ExtResource("3_h56ow")
+count = 3
+
+[resource]
+script = ExtResource("5_cjnia")
+id = &"marches_levy_boots"
+output = ExtResource("4_ksabu")
+ingredients = Array[ExtResource("1_bp6dm")]([SubResource("Resource_bapj4"), SubResource("Resource_34t55")])
+gold_cost = 320
+skill_level = 13
+xp = 420

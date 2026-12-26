@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ZoneData" format=3]
+
+[ext_resource type="Script" path="res://src/world/overworld/zone_data.gd" id="1_1l4ql"]
+
+[resource]
+script = ExtResource("1_1l4ql")
+id = &"bannerfield"
+display_name = "Bannerfield"
+hearts = PackedVector3Array(158, 18, 46, 200, 6, 40, 134, 24, 28)
+label = Vector2i(172, 34)
+level_min = 16
+level_max = 19
+tint = Color(1, 0.95, 0.86, 1)
+fog = 0.15

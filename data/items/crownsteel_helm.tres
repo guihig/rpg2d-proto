@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_j5c3s"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_shp61"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_i2uhb"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_6q2l6"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2joa6"]
+atlas = ExtResource("2_shp61")
+region = Rect2(176, 4272, 16, 16)
+
+[sub_resource type="Resource" id="Resource_ffmu8"]
+script = ExtResource("3_i2uhb")
+stat = &"defense"
+flat = 13.0
+
+[sub_resource type="Resource" id="Resource_5gfuo"]
+script = ExtResource("3_i2uhb")
+stat = &"max_hp"
+flat = 18.0
+
+[resource]
+script = ExtResource("4_6q2l6")
+slot = 3
+modifiers = Array[ExtResource("3_i2uhb")]([SubResource("Resource_ffmu8"), SubResource("Resource_5gfuo")])
+affix_pool = ExtResource("1_j5c3s")
+look = &"crownsteel_helm"
+tier = 3
+id = &"crownsteel_helm"
+display_name = "Crownsteel Helm"
+icon = SubResource("AtlasTexture_2joa6")
+rarity = 3
+value = 450
+description = "Half a crown is still quite a hat."

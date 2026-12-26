@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="MealData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="1_piyen"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="2_pligd"]
+[ext_resource type="Script" path="res://src/items/cooking/meal_data.gd" id="3_rkp4f"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uvnb6"]
+atlas = ExtResource("1_piyen")
+region = Rect2(128, 4336, 16, 16)
+
+[sub_resource type="Resource" id="Resource_32kll"]
+script = ExtResource("2_pligd")
+stat = &"defense"
+flat = 9.0
+
+[sub_resource type="Resource" id="Resource_usr0i"]
+script = ExtResource("2_pligd")
+stat = &"max_hp"
+flat = 10.0
+
+[resource]
+script = ExtResource("3_rkp4f")
+modifiers = Array[ExtResource("2_pligd")]([SubResource("Resource_32kll"), SubResource("Resource_usr0i")])
+id = &"tench_stew"
+display_name = "Moat Stew"
+icon = SubResource("AtlasTexture_uvnb6")
+rarity = 2
+stack_size = 10
+value = 70
+description = "Thick enough to hold a castle."

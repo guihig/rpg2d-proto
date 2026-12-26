@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_oto53"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_k45fq"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_px1am"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_4kffm"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hsvah"]
+atlas = ExtResource("2_k45fq")
+region = Rect2(144, 4256, 16, 16)
+
+[sub_resource type="Resource" id="Resource_8jo0p"]
+script = ExtResource("3_px1am")
+stat = &"defense"
+flat = 7.0
+
+[resource]
+script = ExtResource("4_4kffm")
+slot = 8
+modifiers = Array[ExtResource("3_px1am")]([SubResource("Resource_8jo0p")])
+affix_pool = ExtResource("1_oto53")
+look = &"levy_boots"
+tier = 3
+id = &"levy_boots"
+display_name = "Levy Boots"
+icon = SubResource("AtlasTexture_hsvah")
+rarity = 1
+value = 60
+description = "They only know how to march."

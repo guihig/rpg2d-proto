@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_710y0"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_lqrk3"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_u705a"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_t8bjm"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dqt03"]
+atlas = ExtResource("2_lqrk3")
+region = Rect2(16, 4320, 16, 16)
+
+[sub_resource type="Resource" id="Resource_u7y6s"]
+script = ExtResource("3_u705a")
+stat = &"magic"
+flat = 18.0
+
+[sub_resource type="Resource" id="Resource_4ng61"]
+script = ExtResource("3_u705a")
+stat = &"crit_multiplier"
+flat = 0.2
+
+[resource]
+script = ExtResource("4_t8bjm")
+weapon_type = &"staff"
+modifiers = Array[ExtResource("3_u705a")]([SubResource("Resource_u7y6s"), SubResource("Resource_4ng61")])
+affix_pool = ExtResource("1_710y0")
+tier = 3
+id = &"gallows_staff"
+display_name = "Gallows Staff"
+icon = SubResource("AtlasTexture_dqt03")
+rarity = 2
+value = 180
+description = "Cut from the tree everybody walks around."

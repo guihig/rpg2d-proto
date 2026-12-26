@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_l8rg2"]
+[ext_resource type="Resource" path="res://data/items/wolfram_bar.tres" id="2_lhbkp"]
+[ext_resource type="Resource" path="res://data/items/goldenrod.tres" id="3_t6k4f"]
+[ext_resource type="Resource" path="res://data/items/levy_pauldrons.tres" id="4_ct252"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="5_hpxcl"]
+
+[sub_resource type="Resource" id="Resource_kcj57"]
+script = ExtResource("1_l8rg2")
+item = ExtResource("2_lhbkp")
+count = 2
+
+[sub_resource type="Resource" id="Resource_gkshd"]
+script = ExtResource("1_l8rg2")
+item = ExtResource("3_t6k4f")
+count = 3
+
+[resource]
+script = ExtResource("5_hpxcl")
+id = &"marches_levy_pauldrons"
+output = ExtResource("4_ct252")
+ingredients = Array[ExtResource("1_l8rg2")]([SubResource("Resource_kcj57"), SubResource("Resource_gkshd")])
+gold_cost = 320
+skill_level = 13
+xp = 420

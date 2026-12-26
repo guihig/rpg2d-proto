@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_s0ypr"]
+[ext_resource type="Resource" path="res://data/items/kingsilver_bar.tres" id="2_rffks"]
+[ext_resource type="Resource" path="res://data/items/crownleaf.tres" id="3_m5gbu"]
+[ext_resource type="Resource" path="res://data/items/jacinth.tres" id="4_6ycmp"]
+[ext_resource type="Resource" path="res://data/items/crownshard_wand.tres" id="5_4cik6"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_y0gir"]
+
+[sub_resource type="Resource" id="Resource_xbf17"]
+script = ExtResource("1_s0ypr")
+item = ExtResource("2_rffks")
+count = 4
+
+[sub_resource type="Resource" id="Resource_4figy"]
+script = ExtResource("1_s0ypr")
+item = ExtResource("3_m5gbu")
+count = 5
+
+[sub_resource type="Resource" id="Resource_s2wnk"]
+script = ExtResource("1_s0ypr")
+item = ExtResource("4_6ycmp")
+
+[resource]
+script = ExtResource("6_y0gir")
+id = &"marches_crownshard_wand"
+output = ExtResource("5_4cik6")
+ingredients = Array[ExtResource("1_s0ypr")]([SubResource("Resource_xbf17"), SubResource("Resource_4figy"), SubResource("Resource_s2wnk")])
+gold_cost = 1300
+skill_level = 19
+xp = 1200

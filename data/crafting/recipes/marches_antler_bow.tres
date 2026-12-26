@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_c8mqq"]
+[ext_resource type="Resource" path="res://data/items/kingsilver_bar.tres" id="2_wd8p0"]
+[ext_resource type="Resource" path="res://data/items/crownleaf.tres" id="3_agsjl"]
+[ext_resource type="Resource" path="res://data/items/jacinth.tres" id="4_wpfln"]
+[ext_resource type="Resource" path="res://data/items/antler_bow.tres" id="5_u4o51"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_5rurf"]
+
+[sub_resource type="Resource" id="Resource_ye4x7"]
+script = ExtResource("1_c8mqq")
+item = ExtResource("2_wd8p0")
+count = 4
+
+[sub_resource type="Resource" id="Resource_d7qel"]
+script = ExtResource("1_c8mqq")
+item = ExtResource("3_agsjl")
+count = 5
+
+[sub_resource type="Resource" id="Resource_24ei2"]
+script = ExtResource("1_c8mqq")
+item = ExtResource("4_wpfln")
+
+[resource]
+script = ExtResource("6_5rurf")
+id = &"marches_antler_bow"
+output = ExtResource("5_u4o51")
+ingredients = Array[ExtResource("1_c8mqq")]([SubResource("Resource_ye4x7"), SubResource("Resource_d7qel"), SubResource("Resource_24ei2")])
+gold_cost = 1300
+skill_level = 19
+xp = 1200

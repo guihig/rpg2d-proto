@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_wo0h6"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_qqn4h"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_3i43f"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_q1bak"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_47vtk"]
+atlas = ExtResource("2_qqn4h")
+region = Rect2(32, 4336, 16, 16)
+
+[sub_resource type="Resource" id="Resource_rh0bh"]
+script = ExtResource("3_3i43f")
+stat = &"crit_multiplier"
+flat = 0.35
+
+[resource]
+script = ExtResource("4_q1bak")
+slot = 9
+weapon_type = &"crossbow"
+modifiers = Array[ExtResource("3_3i43f")]([SubResource("Resource_rh0bh")])
+shot_damage = 12
+shot_power = 1.5
+shot_speed = 1.2
+shot_pierce = 1
+shot_time = 1.55
+affix_pool = ExtResource("1_wo0h6")
+tier = 3
+id = &"interregnum"
+display_name = "Interregnum"
+icon = SubResource("AtlasTexture_47vtk")
+rarity = 3
+value = 450
+description = "The long quiet between one bolt and the next."

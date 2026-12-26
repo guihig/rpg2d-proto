@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_uhy02"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_rcglw"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_r5l4r"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_nex7s"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dsmso"]
+atlas = ExtResource("2_rcglw")
+region = Rect2(128, 4288, 16, 16)
+
+[sub_resource type="Resource" id="Resource_yj7wt"]
+script = ExtResource("3_r5l4r")
+stat = &"magic"
+flat = 5.0
+
+[sub_resource type="Resource" id="Resource_cjomh"]
+script = ExtResource("3_r5l4r")
+stat = &"defense"
+flat = 8.0
+
+[sub_resource type="Resource" id="Resource_tn3pg"]
+script = ExtResource("3_r5l4r")
+stat = &"max_hp"
+flat = 10.0
+
+[resource]
+script = ExtResource("4_nex7s")
+slot = 7
+modifiers = Array[ExtResource("3_r5l4r")]([SubResource("Resource_yj7wt"), SubResource("Resource_cjomh"), SubResource("Resource_tn3pg")])
+affix_pool = ExtResource("1_uhy02")
+look = &"leafcourt_leggings"
+tier = 3
+id = &"leafcourt_leggings"
+display_name = "Leafcourt Leggings"
+icon = SubResource("AtlasTexture_dsmso")
+rarity = 3
+value = 450
+description = "They crunch, a little, when you sit."

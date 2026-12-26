@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="GatherData" format=3]
+
+[ext_resource type="Resource" path="res://data/items/sentry_poppy.tres" id="1_qnav4"]
+[ext_resource type="Resource" path="res://data/items/seed_sentry_poppy.tres" id="1_wpxct"]
+[ext_resource type="Script" path="res://src/items/gathering/gather_data.gd" id="2_wpxct"]
+
+[resource]
+script = ExtResource("2_wpxct")
+id = &"sentry_poppy"
+display_name = "Sentry Poppy"
+item = ExtResource("1_qnav4")
+skill_level = 17
+xp = 175
+gem = ExtResource("1_wpxct")
+gem_chance = 0.12
+region = Rect2(16, 4240, 16, 16)
+spent_region = Rect2(176, 480, 16, 16)

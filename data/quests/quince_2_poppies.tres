@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_64od6"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_kr2j1"]
+[ext_resource type="Resource" path="res://data/items/autumn_draught.tres" id="3_cg862"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="4_gouty"]
+
+[sub_resource type="Resource" id="Resource_rmx43"]
+script = ExtResource("1_64od6")
+kind = 1
+target = &"sentry_poppy"
+count = 5
+label = "Sentry poppies"
+
+[sub_resource type="Resource" id="Resource_w4e40"]
+script = ExtResource("1_64od6")
+kind = 3
+target = &"autumn_draught"
+count = 2
+label = "Autumn Draughts brewed"
+
+[resource]
+script = ExtResource("4_gouty")
+id = &"quince_2_poppies"
+title = "Where Somebody Stood"
+giver = "Sister Quince"
+objectives = Array[ExtResource("1_64od6")]([SubResource("Resource_rmx43"), SubResource("Resource_w4e40")])
+requires = Array[StringName]([&"quince_1_goldenrod"])
+offer_lines = PackedStringArray("On Bannerfield the poppies grow in rows. Nobody planted them in rows.", "Five of them, and be polite about it. Herbalism 17.", "Then brew two Autumn Draughts at my cauldron. The levies need them more than we do.")
+reminder_lines = PackedStringArray("Five sentry poppies from Bannerfield, then two Autumn Draughts in the cauldron.")
+complete_lines = PackedStringArray("I sent one to each side. They\'ll never know they had the same medicine.")
+reward_gold = 420
+reward_xp = 1050
+reward_items = Array[ExtResource("2_kr2j1")]([ExtResource("3_cg862"), ExtResource("3_cg862")])
+reward_gear_tier = 3

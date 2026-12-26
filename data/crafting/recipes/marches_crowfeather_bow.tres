@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_tvn82"]
+[ext_resource type="Resource" path="res://data/items/wolfram_bar.tres" id="2_r3j06"]
+[ext_resource type="Resource" path="res://data/items/sentry_poppy.tres" id="3_mbx7h"]
+[ext_resource type="Resource" path="res://data/items/red_gold_bar.tres" id="4_3gfxe"]
+[ext_resource type="Resource" path="res://data/items/crowfeather_bow.tres" id="5_o1jvk"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_qji2a"]
+
+[sub_resource type="Resource" id="Resource_vv2tq"]
+script = ExtResource("1_tvn82")
+item = ExtResource("2_r3j06")
+count = 4
+
+[sub_resource type="Resource" id="Resource_icnnv"]
+script = ExtResource("1_tvn82")
+item = ExtResource("3_mbx7h")
+count = 4
+
+[sub_resource type="Resource" id="Resource_hp718"]
+script = ExtResource("1_tvn82")
+item = ExtResource("4_3gfxe")
+
+[resource]
+script = ExtResource("6_qji2a")
+id = &"marches_crowfeather_bow"
+output = ExtResource("5_o1jvk")
+ingredients = Array[ExtResource("1_tvn82")]([SubResource("Resource_vv2tq"), SubResource("Resource_icnnv"), SubResource("Resource_hp718")])
+gold_cost = 560
+skill_level = 15
+xp = 680

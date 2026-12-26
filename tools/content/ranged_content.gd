@@ -188,7 +188,15 @@ const RECIPES: Array[Array] = [
 ## Pattern file (data/patterns/) -> its look, which also says whether armor stops it.
 ## Every pattern must be here; the ones inside skills set theirs in skill_content.gd.
 const LOOKS: Dictionary[StringName, Array] = {
-	&"arrow": ["ranger_shot", "ranger_volley", "warrior_shot", "rogue_shot", "archer_volley"],
+	&"arrow":
+	[
+		"ranger_shot",
+		"ranger_volley",
+		"warrior_shot",
+		"rogue_shot",
+		"archer_volley",
+		"volley_flight"
+	],
 	&"arcane": ["mage_bolt", "mage_nova"],
 	&"spirit":
 	[
@@ -205,7 +213,11 @@ const LOOKS: Dictionary[StringName, Array] = {
 		"maiden_song",
 		"queen_hum"
 	],
-	&"leaf": ["druid_thorns", "druid_bloom"],
+	&"leaf": ["druid_thorns", "druid_bloom", "hedge_leaves"],
+	&"apple": ["pipkin_toss"],
+	&"feather": ["crow_feathers"],
+	&"crow": ["caller_caw", "caller_murder"],
+	&"regalia": ["banner_bark", "banner_ring", "magister_shard", "magister_regalia"],
 	&"thorn": ["bristle", "rootknot_ring", "skitter_spines"],
 	&"seed": ["barkling_seeds", "rootknot_seeds", "frondling_seeds"],
 	&"knife": ["cutter_knife", "vow_sweep", "captain_crescent", "jack_hook"],
@@ -265,7 +277,7 @@ const LOOKS: Dictionary[StringName, Array] = {
 		"bellows_draft",
 		"bellows_cinders"
 	],
-	&"venom": ["marsh_spiral", "rootknot_spiral", "hunger_belch", "moray_coil"],
+	&"venom": ["hedge_pinch", "marsh_spiral", "rootknot_spiral", "hunger_belch", "moray_coil"],
 	&"moon":
 	["regent_fan", "regent_ring", "regent_spiral", "threadmother_fan", "threadmother_ring"],
 	&"star":

@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="1_ec3lo"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_juir0"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rsou1"]
+atlas = ExtResource("1_ec3lo")
+region = Rect2(176, 4240, 16, 16)
+
+[resource]
+script = ExtResource("2_juir0")
+id = &"crownhart_hide"
+display_name = "Crownhart Hide"
+icon = SubResource("AtlasTexture_rsou1")
+rarity = 2
+stack_size = 99
+value = 70
+description = "There's gold in the grain, if you turn it."

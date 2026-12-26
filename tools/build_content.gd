@@ -18,9 +18,11 @@ const LAND_ITEMS: Array[GDScript] = [
 	preload("res://tools/content/amber_items.gd"),
 	preload("res://tools/content/skerry_items.gd"),
 	preload("res://tools/content/maw_items.gd"),
+	preload("res://tools/content/marches_items.gd"),
 ]
 const SkerryContent = preload("res://tools/content/skerry_content.gd")
 const MawContent = preload("res://tools/content/maw_content.gd")
+const MarchesContent = preload("res://tools/content/marches_content.gd")
 const AmberContent = preload("res://tools/content/amber_content.gd")
 const MidwaterContent = preload("res://tools/content/midwater_content.gd")
 const EnemyRoles = preload("res://tools/content/enemy_roles.gd")
@@ -76,6 +78,8 @@ func _init() -> void:
 	skerry.build_items(_items)
 	var maw: MawContent = MawContent.new(self)
 	maw.build_items(_items)
+	var marches: MarchesContent = MarchesContent.new(self)
+	marches.build_items(_items)
 	var mining: MiningContent = MiningContent.new(self)
 	mining.build_items(_items)
 	var leather: LeatherContent = LeatherContent.new(self)
@@ -103,11 +107,12 @@ func _init() -> void:
 	amber.build_enemies(_items)
 	skerry.build_enemies()
 	maw.build_enemies()
+	marches.build_enemies()
 	var dungeons: Array[Object] = []
 	for script: GDScript in DungeonList.CONTENT:
 		dungeons.append(script.new(self))
 	_build_shops()
-	for land: Object in [amber, skerry, maw]:
+	for land: Object in [amber, skerry, maw, marches]:
 		land.call(&"build_shop", _items)
 	for dungeon: Object in dungeons:
 		dungeon.call(&"build_enemies")
@@ -121,11 +126,11 @@ func _init() -> void:
 	alchemy.build_rest(_items)
 	amber.build_crafting(_items)
 	leather.build_workbenches(_items)
-	for land: Object in [skerry, maw]:
+	for land: Object in [skerry, maw, marches]:
 		land.call(&"build_crafting", _items)
 	_build_quests()
 	world.build_quests(_items)
-	for land: Object in [amber, skerry, maw]:
+	for land: Object in [amber, skerry, maw, marches]:
 		land.call(&"build_quests", _items)
 	mining.build_veins(_items)
 	MidwaterContent.new(self).build(_items)

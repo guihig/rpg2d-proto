@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_hi0og"]
+[ext_resource type="Resource" path="res://data/items/kingsilver_bar.tres" id="2_kvn7a"]
+[ext_resource type="Resource" path="res://data/items/crownleaf.tres" id="3_74pr7"]
+[ext_resource type="Resource" path="res://data/items/jacinth.tres" id="4_0ilay"]
+[ext_resource type="Resource" path="res://data/items/empty_court_rod.tres" id="5_2yffg"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_8rrhf"]
+
+[sub_resource type="Resource" id="Resource_obq8b"]
+script = ExtResource("1_hi0og")
+item = ExtResource("2_kvn7a")
+count = 4
+
+[sub_resource type="Resource" id="Resource_u5qcv"]
+script = ExtResource("1_hi0og")
+item = ExtResource("3_74pr7")
+count = 5
+
+[sub_resource type="Resource" id="Resource_f1s4p"]
+script = ExtResource("1_hi0og")
+item = ExtResource("4_0ilay")
+
+[resource]
+script = ExtResource("6_8rrhf")
+id = &"marches_empty_court_rod"
+output = ExtResource("5_2yffg")
+ingredients = Array[ExtResource("1_hi0og")]([SubResource("Resource_obq8b"), SubResource("Resource_u5qcv"), SubResource("Resource_f1s4p")])
+gold_cost = 1300
+skill_level = 19
+xp = 1200

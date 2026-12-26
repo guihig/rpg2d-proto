@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_d1gkc"]
+[ext_resource type="Resource" path="res://data/items/kingsilver_bar.tres" id="2_lvp5e"]
+[ext_resource type="Resource" path="res://data/items/crownleaf.tres" id="3_vlu45"]
+[ext_resource type="Resource" path="res://data/items/jacinth.tres" id="4_27nol"]
+[ext_resource type="Resource" path="res://data/items/crownsteel_sabatons.tres" id="5_cwnnm"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_7j85t"]
+
+[sub_resource type="Resource" id="Resource_2auy4"]
+script = ExtResource("1_d1gkc")
+item = ExtResource("2_lvp5e")
+count = 4
+
+[sub_resource type="Resource" id="Resource_hrubx"]
+script = ExtResource("1_d1gkc")
+item = ExtResource("3_vlu45")
+count = 5
+
+[sub_resource type="Resource" id="Resource_i11pg"]
+script = ExtResource("1_d1gkc")
+item = ExtResource("4_27nol")
+
+[resource]
+script = ExtResource("6_7j85t")
+id = &"marches_crownsteel_sabatons"
+output = ExtResource("5_cwnnm")
+ingredients = Array[ExtResource("1_d1gkc")]([SubResource("Resource_2auy4"), SubResource("Resource_hrubx"), SubResource("Resource_i11pg")])
+gold_cost = 1300
+skill_level = 19
+xp = 1200

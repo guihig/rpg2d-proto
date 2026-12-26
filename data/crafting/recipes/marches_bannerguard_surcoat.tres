@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_6urjc"]
+[ext_resource type="Resource" path="res://data/items/wolfram_bar.tres" id="2_6m828"]
+[ext_resource type="Resource" path="res://data/items/sentry_poppy.tres" id="3_vvn1m"]
+[ext_resource type="Resource" path="res://data/items/red_gold_bar.tres" id="4_1y61b"]
+[ext_resource type="Resource" path="res://data/items/bannerguard_surcoat.tres" id="5_kacn8"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_uoqrf"]
+
+[sub_resource type="Resource" id="Resource_fjoh2"]
+script = ExtResource("1_6urjc")
+item = ExtResource("2_6m828")
+count = 4
+
+[sub_resource type="Resource" id="Resource_fokne"]
+script = ExtResource("1_6urjc")
+item = ExtResource("3_vvn1m")
+count = 4
+
+[sub_resource type="Resource" id="Resource_3u6pe"]
+script = ExtResource("1_6urjc")
+item = ExtResource("4_1y61b")
+
+[resource]
+script = ExtResource("6_uoqrf")
+id = &"marches_bannerguard_surcoat"
+output = ExtResource("5_kacn8")
+ingredients = Array[ExtResource("1_6urjc")]([SubResource("Resource_fjoh2"), SubResource("Resource_fokne"), SubResource("Resource_3u6pe")])
+gold_cost = 560
+skill_level = 15
+xp = 680

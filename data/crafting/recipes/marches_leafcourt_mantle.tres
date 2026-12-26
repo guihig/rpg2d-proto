@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_jrojr"]
+[ext_resource type="Resource" path="res://data/items/spider_silk.tres" id="2_tva60"]
+[ext_resource type="Resource" path="res://data/items/crownleaf.tres" id="3_gaa0k"]
+[ext_resource type="Resource" path="res://data/items/jacinth.tres" id="4_52qlp"]
+[ext_resource type="Resource" path="res://data/items/leafcourt_mantle.tres" id="5_l7g4h"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_tuldl"]
+
+[sub_resource type="Resource" id="Resource_givab"]
+script = ExtResource("1_jrojr")
+item = ExtResource("2_tva60")
+count = 20
+
+[sub_resource type="Resource" id="Resource_hhmnq"]
+script = ExtResource("1_jrojr")
+item = ExtResource("3_gaa0k")
+count = 5
+
+[sub_resource type="Resource" id="Resource_4xlbv"]
+script = ExtResource("1_jrojr")
+item = ExtResource("4_52qlp")
+
+[resource]
+script = ExtResource("6_tuldl")
+id = &"marches_leafcourt_mantle"
+output = ExtResource("5_l7g4h")
+ingredients = Array[ExtResource("1_jrojr")]([SubResource("Resource_givab"), SubResource("Resource_hhmnq"), SubResource("Resource_4xlbv")])
+gold_cost = 1200
+skill = &"leatherworking"
+skill_level = 20
+xp = 1150

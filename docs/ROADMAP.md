@@ -182,7 +182,10 @@ Plan: "Lands" in `docs/OPEN_WORLD.md`.
   four herbs, four fish, five dishes, 46 pieces of gear, music
 - [x] The Greenmaw's dungeons: the Honeyed Door (9–10) and the Rootvault (15–16): two villages, seven
   bosses, eight enemies, six quests, 45 pieces of gear, five sets, music
-- [ ] The Russet Marches and the Rimelands (to 25)
+- [x] The Russet Marches (13–25), endless autumn and an old war: Windfall, four regions, twelve enemies,
+  17 quests, four herbs, four fish, five dishes, two metals, 79 pieces of the first tier 3 gear, music
+- [ ] The Russet Marches' dungeons: the Muster Barrow (18–19) and the Crownless Hall (24–25)
+- [ ] The Rimelands (to 25) and their raid
 - [ ] The Undertide and the Duskmere (to 33)
 - [ ] The Brass Reach and Giantsfall (to 40)
 - [ ] The Skyfold, the Everburn and the Unwritten (to 50), and an ending

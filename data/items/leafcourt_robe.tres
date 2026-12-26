@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_1pgu2"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_sslui"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_usnu7"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_j6b3q"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ctjq1"]
+atlas = ExtResource("2_sslui")
+region = Rect2(112, 4288, 16, 16)
+
+[sub_resource type="Resource" id="Resource_nqr7a"]
+script = ExtResource("3_usnu7")
+stat = &"magic"
+flat = 9.0
+
+[sub_resource type="Resource" id="Resource_dwxrm"]
+script = ExtResource("3_usnu7")
+stat = &"defense"
+flat = 14.0
+
+[sub_resource type="Resource" id="Resource_im8lm"]
+script = ExtResource("3_usnu7")
+stat = &"max_hp"
+flat = 20.0
+
+[resource]
+script = ExtResource("4_j6b3q")
+slot = 5
+modifiers = Array[ExtResource("3_usnu7")]([SubResource("Resource_nqr7a"), SubResource("Resource_dwxrm"), SubResource("Resource_im8lm")])
+affix_pool = ExtResource("1_1pgu2")
+look = &"leafcourt_robe"
+tier = 3
+id = &"leafcourt_robe"
+display_name = "Leafcourt Robe"
+icon = SubResource("AtlasTexture_ctjq1")
+rarity = 3
+value = 450
+description = "Ninety autumns, one on top of the other."

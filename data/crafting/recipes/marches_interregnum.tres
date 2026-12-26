@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_esbr4"]
+[ext_resource type="Resource" path="res://data/items/kingsilver_bar.tres" id="2_pxri5"]
+[ext_resource type="Resource" path="res://data/items/crownleaf.tres" id="3_d80kn"]
+[ext_resource type="Resource" path="res://data/items/jacinth.tres" id="4_2hnpl"]
+[ext_resource type="Resource" path="res://data/items/interregnum.tres" id="5_g84kg"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_r8e1n"]
+
+[sub_resource type="Resource" id="Resource_2cj13"]
+script = ExtResource("1_esbr4")
+item = ExtResource("2_pxri5")
+count = 4
+
+[sub_resource type="Resource" id="Resource_j844w"]
+script = ExtResource("1_esbr4")
+item = ExtResource("3_d80kn")
+count = 5
+
+[sub_resource type="Resource" id="Resource_w0p5u"]
+script = ExtResource("1_esbr4")
+item = ExtResource("4_2hnpl")
+
+[resource]
+script = ExtResource("6_r8e1n")
+id = &"marches_interregnum"
+output = ExtResource("5_g84kg")
+ingredients = Array[ExtResource("1_esbr4")]([SubResource("Resource_2cj13"), SubResource("Resource_j844w"), SubResource("Resource_w0p5u")])
+gold_cost = 1300
+skill_level = 19
+xp = 1200

@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_s54ia"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_1wkbu"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_xexlg"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_ufwtt"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yr26f"]
+atlas = ExtResource("2_1wkbu")
+region = Rect2(32, 4256, 16, 16)
+
+[sub_resource type="Resource" id="Resource_64q6o"]
+script = ExtResource("3_xexlg")
+stat = &"defense"
+flat = 8.0
+
+[sub_resource type="Resource" id="Resource_52710"]
+script = ExtResource("3_xexlg")
+stat = &"attack"
+flat = 3.0
+
+[sub_resource type="Resource" id="Resource_jdh2j"]
+script = ExtResource("3_xexlg")
+stat = &"max_hp"
+flat = 8.0
+
+[resource]
+script = ExtResource("4_ufwtt")
+slot = 5
+modifiers = Array[ExtResource("3_xexlg")]([SubResource("Resource_64q6o"), SubResource("Resource_52710"), SubResource("Resource_jdh2j")])
+affix_pool = ExtResource("1_s54ia")
+look = &"orchardhand_jerkin"
+tier = 3
+id = &"orchardhand_jerkin"
+display_name = "Orchardhand Jerkin"
+icon = SubResource("AtlasTexture_yr26f")
+rarity = 1
+value = 60
+description = "Green, so the wasps leave you be."

@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_fu14d"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_r70ay"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_fn18f"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_7q5jr"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_n1pdq"]
+atlas = ExtResource("2_r70ay")
+region = Rect2(16, 4272, 16, 16)
+
+[sub_resource type="Resource" id="Resource_vkxdr"]
+script = ExtResource("3_fn18f")
+stat = &"defense"
+flat = 6.0
+
+[sub_resource type="Resource" id="Resource_b5xrl"]
+script = ExtResource("3_fn18f")
+stat = &"attack"
+flat = 4.0
+
+[sub_resource type="Resource" id="Resource_r8dif"]
+script = ExtResource("3_fn18f")
+stat = &"crit_chance"
+flat = 0.02
+
+[resource]
+script = ExtResource("4_7q5jr")
+slot = 4
+modifiers = Array[ExtResource("3_fn18f")]([SubResource("Resource_vkxdr"), SubResource("Resource_b5xrl"), SubResource("Resource_r8dif")])
+affix_pool = ExtResource("1_fu14d")
+look = &"crowfeather_mantle"
+tier = 3
+id = &"crowfeather_mantle"
+display_name = "Crowfeather Mantle"
+icon = SubResource("AtlasTexture_n1pdq")
+rarity = 2
+value = 180
+description = "Ruffles itself when lied to."

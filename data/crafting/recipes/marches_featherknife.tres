@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_4fued"]
+[ext_resource type="Resource" path="res://data/items/wolfram_bar.tres" id="2_i730b"]
+[ext_resource type="Resource" path="res://data/items/sentry_poppy.tres" id="3_n0srf"]
+[ext_resource type="Resource" path="res://data/items/red_gold_bar.tres" id="4_n7h0r"]
+[ext_resource type="Resource" path="res://data/items/featherknife.tres" id="5_7pm63"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_6m7el"]
+
+[sub_resource type="Resource" id="Resource_wxaq8"]
+script = ExtResource("1_4fued")
+item = ExtResource("2_i730b")
+count = 4
+
+[sub_resource type="Resource" id="Resource_flxh0"]
+script = ExtResource("1_4fued")
+item = ExtResource("3_n0srf")
+count = 4
+
+[sub_resource type="Resource" id="Resource_sjnm1"]
+script = ExtResource("1_4fued")
+item = ExtResource("4_n7h0r")
+
+[resource]
+script = ExtResource("6_6m7el")
+id = &"marches_featherknife"
+output = ExtResource("5_7pm63")
+ingredients = Array[ExtResource("1_4fued")]([SubResource("Resource_wxaq8"), SubResource("Resource_flxh0"), SubResource("Resource_sjnm1")])
+gold_cost = 560
+skill_level = 15
+xp = 680

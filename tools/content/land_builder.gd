@@ -42,6 +42,10 @@ const CLIFF_LOOKS: Dictionary[int, StringName] = {
 	Terrain.BLOOM_PLATEAU_ROW: &"mossrock",
 	Terrain.MOULD_PLATEAU_ROW: &"mossrock",
 	Terrain.THUNDER_PLATEAU_ROW: &"ruinstone",
+	Terrain.AUBURN_PLATEAU_ROW: &"marchrock",
+	Terrain.STUBBLE_PLATEAU_ROW: &"marchrock",
+	Terrain.CROWSOIL_PLATEAU_ROW: &"marchrock",
+	Terrain.CRIMSON_PLATEAU_ROW: &"crownrock",
 }
 ## Boards of a pier, and the posts under its south edge.
 const PLANKS: Array[Vector2i] = [Vector2i(0, 94), Vector2i(1, 94)]

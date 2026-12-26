@@ -205,3 +205,54 @@ cw....wwwwww
 .y.yYYzzwzY
 ...yyYYzzY.
 ......yyY..
+
+= apple
+....Gh...
+..RRGRR..
+.RqqRRRR.
+RqwqRRRRr
+RqqRRRRRr
+RRRRRRRrr
+.RRRRRrr.
+..rr.rr..
+
+= feather
+.1......22...
+P1KK222223344
+1KKKKKKKKKK45
+P1KK222223344
+.1......22...
+
+= crow
+..P.....P...
+.PKPP.PPKP..
+PKKKKPKKKKPv
+.PKKKKKKKvvw
+PKKKKPKKKKPv
+.PKPP.PPKP..
+..P.....P...
+-
+............
+.P..PPP..P..
+PKPPKKKPPKPv
+.PKKKKKKKvvw
+PKPPKKKPPKPv
+.P..PPP..P..
+............
+
+= regalia
+...yY.....
+..yYYYz...
+yYYzzzwwz.
+.yYzwwwwwz
+yYYzzzwwz.
+..yYYYz...
+...yY.....
+-
+....y.....
+..yYYz....
+.yYYzzwz..
+yYzzwwwwwz
+.yYYzzwz..
+..yYYz....
+....y.....

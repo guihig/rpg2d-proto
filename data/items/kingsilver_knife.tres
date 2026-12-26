@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="ToolData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="1_3ae3x"]
+[ext_resource type="Script" path="res://src/items/tools/tool_data.gd" id="2_72pk6"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_enrwx"]
+atlas = ExtResource("1_3ae3x")
+region = Rect2(192, 4352, 16, 16)
+
+[resource]
+script = ExtResource("2_72pk6")
+kind = &"knife"
+speed = 1.8
+bonus_yield = 0.4
+luck = 5.0
+id = &"kingsilver_knife"
+display_name = "Kingsilver Knife"
+icon = SubResource("AtlasTexture_enrwx")
+rarity = 3
+value = 760
+description = "It bows, a little, before the first cut."

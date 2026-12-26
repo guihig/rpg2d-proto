@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="GatherData" format=3]
+
+[ext_resource type="Resource" path="res://data/items/stone.tres" id="1_g53e6"]
+[ext_resource type="Resource" path="res://data/items/jacinth.tres" id="1_imr8d"]
+[ext_resource type="Resource" path="res://data/items/wolfram_ore.tres" id="2_g53e6"]
+[ext_resource type="Script" path="res://src/items/gathering/gather_data.gd" id="3_vjjsl"]
+
+[resource]
+script = ExtResource("3_vjjsl")
+id = &"rich_wolfram_vein"
+display_name = "Rich Wolfram Vein"
+verb = "Mine"
+item = ExtResource("2_g53e6")
+min_yield = 3
+max_yield = 5
+skill = &"mining"
+skill_level = 15
+xp = 400
+respawn_time = 180.0
+work_time = 2.4
+tool = &"pickaxe"
+gem = ExtResource("1_imr8d")
+gem_chance = 0.15000000000000002
+extra = ExtResource("1_g53e6")
+extra_max = 2
+region = Rect2(64, 4352, 16, 16)
+spent_region = Rect2(112, 1920, 16, 16)
+glint = Color(0.6, 0.75, 0.8, 0.5)

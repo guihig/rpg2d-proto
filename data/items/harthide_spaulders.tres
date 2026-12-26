@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_wrlov"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_il8v2"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_ap5j8"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_2gij7"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7008k"]
+atlas = ExtResource("2_il8v2")
+region = Rect2(16, 4288, 16, 16)
+
+[sub_resource type="Resource" id="Resource_lkk66"]
+script = ExtResource("3_ap5j8")
+stat = &"defense"
+flat = 8.0
+
+[sub_resource type="Resource" id="Resource_b50y3"]
+script = ExtResource("3_ap5j8")
+stat = &"attack"
+flat = 5.0
+
+[sub_resource type="Resource" id="Resource_pwebr"]
+script = ExtResource("3_ap5j8")
+stat = &"crit_chance"
+flat = 0.02
+
+[resource]
+script = ExtResource("4_2gij7")
+slot = 4
+modifiers = Array[ExtResource("3_ap5j8")]([SubResource("Resource_lkk66"), SubResource("Resource_b50y3"), SubResource("Resource_pwebr")])
+affix_pool = ExtResource("1_wrlov")
+look = &"harthide_spaulders"
+tier = 3
+id = &"harthide_spaulders"
+display_name = "Harthide Spaulders"
+icon = SubResource("AtlasTexture_7008k")
+rarity = 3
+value = 450
+description = "Warm, as if it were still running."

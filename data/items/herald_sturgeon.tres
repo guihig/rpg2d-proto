@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="1_gm4yc"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_heg2q"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_oehq3"]
+atlas = ExtResource("1_gm4yc")
+region = Rect2(240, 4240, 16, 16)
+
+[resource]
+script = ExtResource("2_heg2q")
+id = &"herald_sturgeon"
+display_name = "Herald Sturgeon"
+icon = SubResource("AtlasTexture_oehq3")
+rarity = 3
+stack_size = 99
+value = 180
+description = "It announces itself. Hold on to the rod."

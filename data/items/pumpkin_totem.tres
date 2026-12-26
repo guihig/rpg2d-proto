@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_ltujc"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_fry5u"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_6tkf1"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_3657f"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vauc5"]
+atlas = ExtResource("2_fry5u")
+region = Rect2(112, 4304, 16, 16)
+
+[sub_resource type="Resource" id="Resource_vcoxf"]
+script = ExtResource("3_6tkf1")
+stat = &"magic"
+flat = 14.0
+
+[sub_resource type="Resource" id="Resource_kym02"]
+script = ExtResource("3_6tkf1")
+stat = &"defense"
+flat = 3.0
+
+[resource]
+script = ExtResource("4_3657f")
+weapon_type = &"totem"
+modifiers = Array[ExtResource("3_6tkf1")]([SubResource("Resource_vcoxf"), SubResource("Resource_kym02")])
+affix_pool = ExtResource("1_ltujc")
+tier = 3
+id = &"pumpkin_totem"
+display_name = "Lantern Pumpkin"
+icon = SubResource("AtlasTexture_vauc5")
+rarity = 1
+value = 60
+description = "The grin was already there."

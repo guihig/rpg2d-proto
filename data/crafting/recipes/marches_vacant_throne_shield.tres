@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_omuw4"]
+[ext_resource type="Resource" path="res://data/items/kingsilver_bar.tres" id="2_he7h4"]
+[ext_resource type="Resource" path="res://data/items/crownleaf.tres" id="3_7b14g"]
+[ext_resource type="Resource" path="res://data/items/jacinth.tres" id="4_c20to"]
+[ext_resource type="Resource" path="res://data/items/vacant_throne_shield.tres" id="5_36gaj"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_akkb6"]
+
+[sub_resource type="Resource" id="Resource_1urnq"]
+script = ExtResource("1_omuw4")
+item = ExtResource("2_he7h4")
+count = 4
+
+[sub_resource type="Resource" id="Resource_6p0pw"]
+script = ExtResource("1_omuw4")
+item = ExtResource("3_7b14g")
+count = 5
+
+[sub_resource type="Resource" id="Resource_cosia"]
+script = ExtResource("1_omuw4")
+item = ExtResource("4_c20to")
+
+[resource]
+script = ExtResource("6_akkb6")
+id = &"marches_vacant_throne_shield"
+output = ExtResource("5_36gaj")
+ingredients = Array[ExtResource("1_omuw4")]([SubResource("Resource_1urnq"), SubResource("Resource_6p0pw"), SubResource("Resource_cosia")])
+gold_cost = 1300
+skill_level = 19
+xp = 1200

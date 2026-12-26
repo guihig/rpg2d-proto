@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_kpkof"]
+[ext_resource type="Resource" path="res://data/items/wolfram_bar.tres" id="2_4wow5"]
+[ext_resource type="Resource" path="res://data/items/goldenrod.tres" id="3_dvtya"]
+[ext_resource type="Resource" path="res://data/items/presser_maul.tres" id="4_syuia"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="5_pxls3"]
+
+[sub_resource type="Resource" id="Resource_2et86"]
+script = ExtResource("1_kpkof")
+item = ExtResource("2_4wow5")
+count = 2
+
+[sub_resource type="Resource" id="Resource_fhyr0"]
+script = ExtResource("1_kpkof")
+item = ExtResource("3_dvtya")
+count = 3
+
+[resource]
+script = ExtResource("5_pxls3")
+id = &"marches_presser_maul"
+output = ExtResource("4_syuia")
+ingredients = Array[ExtResource("1_kpkof")]([SubResource("Resource_2et86"), SubResource("Resource_fhyr0")])
+gold_cost = 320
+skill_level = 13
+xp = 420

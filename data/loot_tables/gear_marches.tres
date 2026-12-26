@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="LootTable" format=3]
+
+[ext_resource type="Script" path="res://src/items/loot_entry.gd" id="1_8wc6u"]
+[ext_resource type="Resource" path="res://data/loot_tables/gear_uncommon_3.tres" id="2_dpy2d"]
+[ext_resource type="Resource" path="res://data/loot_tables/gear_rare_3.tres" id="3_qrylk"]
+[ext_resource type="Resource" path="res://data/loot_tables/gear_epic_3.tres" id="4_qfwa7"]
+[ext_resource type="Resource" path="res://data/loot_tables/gear_legendary.tres" id="5_js16a"]
+[ext_resource type="Script" path="res://src/items/loot_table.gd" id="6_2opby"]
+
+[sub_resource type="Resource" id="Resource_txn15"]
+script = ExtResource("1_8wc6u")
+sub_table = ExtResource("2_dpy2d")
+weight = 520
+
+[sub_resource type="Resource" id="Resource_v4xjg"]
+script = ExtResource("1_8wc6u")
+sub_table = ExtResource("3_qrylk")
+weight = 340
+
+[sub_resource type="Resource" id="Resource_28hhe"]
+script = ExtResource("1_8wc6u")
+sub_table = ExtResource("4_qfwa7")
+weight = 130
+
+[sub_resource type="Resource" id="Resource_8ci4t"]
+script = ExtResource("1_8wc6u")
+sub_table = ExtResource("5_js16a")
+weight = 10
+
+[resource]
+script = ExtResource("6_2opby")
+entries = Array[ExtResource("1_8wc6u")]([SubResource("Resource_txn15"), SubResource("Resource_v4xjg"), SubResource("Resource_28hhe"), SubResource("Resource_8ci4t")])

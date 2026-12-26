@@ -52,6 +52,14 @@ const MAW_FISH: Array[Array] = [
 ]
 const MAW_ROW: int = 209
 const MAW_CELL: int = 12
+## The Russet Marches', from the same column of MARCHES_ROW.
+const MARCHES_FISH: Array[Array] = [
+	[&"weir_salmon", "Weir Salmon", 1, 38, "It goes up. That's all it wants."],
+	[&"leafback", "Leafback", 2, 70, "Half the leaves on that pond are watching you."],
+	[&"moat_tench", "Moat Tench", 1, 50, "Loyal to whoever holds the bridge."],
+	[&"herald_sturgeon", "Herald Sturgeon", 3, 180, "It announces itself. Hold on to the rod."],
+]
+const MARCHES_ROW: int = 265
 ## Water -> [fish, fishing level, xp, weight next to the main fish's 100, always fights,
 ## strength, only at night].
 const ALSO: Dictionary[StringName, Array] = {
@@ -108,6 +116,12 @@ const ALSO: Dictionary[StringName, Array] = {
 		[&"river_elder", 12, 200, 8.0, true, 2.0, false],
 	],
 	&"fish_carp": [[&"crown_carp", 13, 240, 8.0, true, 2.1, false]],
+	&"fish_salmon": [[&"leafback", 16, 170, 25.0, false, 1.5, false]],
+	&"fish_tench":
+	[
+		[&"leafback", 16, 170, 15.0, false, 1.5, false],
+		[&"herald_sturgeon", 21, 480, 8.0, true, 2.4, false],
+	],
 }
 ## [id, name, rarity, value, speed, chance of one more, other finds, stands lava, text]
 const RODS: Array[Array] = [
@@ -136,7 +150,20 @@ const RODS: Array[Array] = [
 		true,
 		"Fish come up just to look at it."
 	],
+	[
+		&"kingsilver_rod",
+		"Kingsilver Rod",
+		3,
+		780,
+		1.8,
+		0.4,
+		5.0,
+		true,
+		"The line lands without a ripple. So does the fish."
+	],
 ]
+## Drawn away from the others.
+const KINGSILVER_ROD: Vector2i = Vector2i(13, 272)
 ## For the forges: [output, blacksmithing level, gold, xp, {material: count}].
 const HAVEN_RODS: Array[Array] = [
 	[&"ringed_rod", 1, 10, 40, {&"iron_bar": 1, &"spider_silk": 4}],
@@ -149,6 +176,7 @@ const PORT_RODS: Array[Array] = [
 const BIG_CHANCE: float = 0.12
 const HOME: Vector2i = Vector2i(4, 14)
 const AMBER: Vector2i = Vector2i(25, 70)
+const MARCHES: Vector2i = Vector2i(50, 120)
 ## [id, fish, fishing level, xp, chance of a fight, strength, gem, gold, bag, light]
 const WATERS: Array[Array] = [
 	[&"fish_dace", &"meadow_dace", 1, 10, BIG_CHANCE, 1.0, &"garnet", HOME, &"linen_pouch"],
@@ -193,6 +221,8 @@ const WATERS: Array[Array] = [
 		&"travelers_satchel"
 	],
 	[&"fish_carp", &"blind_carp", 11, 120, 1.0, 1.9, &"opal", AMBER, &"delvers_pack"],
+	[&"fish_salmon", &"weir_salmon", 14, 120, 0.2, 1.6, &"jacinth", MARCHES, &"delvers_pack"],
+	[&"fish_tench", &"moat_tench", 18, 180, BIG_CHANCE, 1.7, &"jacinth", MARCHES, &"delvers_pack"],
 ]
 ## A soft light where it is dark: water -> color.
 const GLOW: Dictionary[StringName, Color] = {
@@ -320,8 +350,11 @@ func build_items(items: Dictionary[StringName, ItemData]) -> void:
 		rod.luck = def[6]
 		rod.heatproof = def[7]
 		rod.description = def[8]
+		if rod.id == &"kingsilver_rod":
+			rod.icon = _builder.call(&"_icon", KINGSILVER_ROD.x, KINGSILVER_ROD.y)
+		else:
+			cell += 1
 		items[rod.id] = _save(rod, "res://data/items/%s.tres" % rod.id)
-		cell += 1
 	for def: Array in SKERRY_FISH:
 		_build_fish(items, def, cell)
 		cell += 1
@@ -329,6 +362,8 @@ func build_items(items: Dictionary[StringName, ItemData]) -> void:
 		_build_fish(items, MORE_FISH[i], i, ROW + 2)
 	for i: int in MAW_FISH.size():
 		_build_fish(items, MAW_FISH[i], MAW_CELL + i, MAW_ROW)
+	for i: int in MARCHES_FISH.size():
+		_build_fish(items, MARCHES_FISH[i], MAW_CELL + i, MARCHES_ROW)
 
 
 func build_waters(items: Dictionary[StringName, ItemData]) -> void:

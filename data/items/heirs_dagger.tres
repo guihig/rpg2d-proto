@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_e0g5r"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_mk8td"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_q33bl"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_rxcyq"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3jbst"]
+atlas = ExtResource("2_mk8td")
+region = Rect2(176, 4320, 16, 16)
+
+[sub_resource type="Resource" id="Resource_y6oro"]
+script = ExtResource("3_q33bl")
+stat = &"attack"
+flat = 22.0
+
+[sub_resource type="Resource" id="Resource_b5spv"]
+script = ExtResource("3_q33bl")
+stat = &"crit_chance"
+flat = 0.08
+
+[sub_resource type="Resource" id="Resource_6q3jc"]
+script = ExtResource("3_q33bl")
+stat = &"crit_multiplier"
+flat = 0.2
+
+[resource]
+script = ExtResource("4_rxcyq")
+weapon_type = &"dagger"
+modifiers = Array[ExtResource("3_q33bl")]([SubResource("Resource_y6oro"), SubResource("Resource_b5spv"), SubResource("Resource_6q3jc")])
+affix_pool = ExtResource("1_e0g5r")
+tier = 3
+id = &"heirs_dagger"
+display_name = "The Heir's Dagger"
+icon = SubResource("AtlasTexture_3jbst")
+rarity = 3
+value = 450
+description = "Every heir had one. That was the problem."

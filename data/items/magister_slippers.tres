@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_1cwfg"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_rl600"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_derj4"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_qqdha"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uwkxf"]
+atlas = ExtResource("2_rl600")
+region = Rect2(144, 4272, 16, 16)
+
+[sub_resource type="Resource" id="Resource_lpqi7"]
+script = ExtResource("3_derj4")
+stat = &"magic"
+flat = 2.0
+
+[sub_resource type="Resource" id="Resource_t5car"]
+script = ExtResource("3_derj4")
+stat = &"defense"
+flat = 3.0
+
+[sub_resource type="Resource" id="Resource_f3k58"]
+script = ExtResource("3_derj4")
+stat = &"move_speed"
+percent = 0.03
+
+[resource]
+script = ExtResource("4_qqdha")
+slot = 8
+modifiers = Array[ExtResource("3_derj4")]([SubResource("Resource_lpqi7"), SubResource("Resource_t5car"), SubResource("Resource_f3k58")])
+affix_pool = ExtResource("1_1cwfg")
+look = &"magister_slippers"
+tier = 3
+id = &"magister_slippers"
+display_name = "Magister Slippers"
+icon = SubResource("AtlasTexture_uwkxf")
+rarity = 2
+value = 180
+description = "You can hear the marble."

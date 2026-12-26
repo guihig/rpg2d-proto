@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_cmo3m"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_g0p1e"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_81exe"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_pinik"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u2slj"]
+atlas = ExtResource("2_g0p1e")
+region = Rect2(128, 4320, 16, 16)
+
+[sub_resource type="Resource" id="Resource_noqd2"]
+script = ExtResource("3_81exe")
+stat = &"attack"
+flat = 23.0
+
+[sub_resource type="Resource" id="Resource_r26c0"]
+script = ExtResource("3_81exe")
+stat = &"crit_chance"
+flat = 0.06
+
+[sub_resource type="Resource" id="Resource_jmgrl"]
+script = ExtResource("3_81exe")
+stat = &"max_hp"
+flat = 14.0
+
+[resource]
+script = ExtResource("4_pinik")
+weapon_type = &"sword"
+modifiers = Array[ExtResource("3_81exe")]([SubResource("Resource_noqd2"), SubResource("Resource_r26c0"), SubResource("Resource_jmgrl")])
+affix_pool = ExtResource("1_cmo3m")
+tier = 3
+id = &"kingless_blade"
+display_name = "Kingless Blade"
+icon = SubResource("AtlasTexture_u2slj")
+rarity = 3
+value = 450
+description = "It was drawn for the king. It is still waiting to be put away."

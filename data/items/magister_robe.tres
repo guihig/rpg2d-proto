@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_kg261"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_o8vm1"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_esdl5"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_ulf37"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ux3gq"]
+atlas = ExtResource("2_o8vm1")
+region = Rect2(112, 4272, 16, 16)
+
+[sub_resource type="Resource" id="Resource_w007y"]
+script = ExtResource("3_esdl5")
+stat = &"magic"
+flat = 6.0
+
+[sub_resource type="Resource" id="Resource_k614u"]
+script = ExtResource("3_esdl5")
+stat = &"defense"
+flat = 10.0
+
+[sub_resource type="Resource" id="Resource_bohh8"]
+script = ExtResource("3_esdl5")
+stat = &"max_hp"
+flat = 12.0
+
+[resource]
+script = ExtResource("4_ulf37")
+slot = 5
+modifiers = Array[ExtResource("3_esdl5")]([SubResource("Resource_w007y"), SubResource("Resource_k614u"), SubResource("Resource_bohh8")])
+affix_pool = ExtResource("1_kg261")
+look = &"magister_robe"
+tier = 3
+id = &"magister_robe"
+display_name = "Magister Robe"
+icon = SubResource("AtlasTexture_ux3gq")
+rarity = 2
+value = 180
+description = "Long sleeves, for long meetings."

@@ -233,7 +233,10 @@ const PATHS: Array[Dictionary] = [
 		"points": [Vector2(110, -14), Vector2(136, -28), Vector2(158, -40), Vector2(178, -42)],
 		"width": 2.0,
 	},
-	{"points": [Vector2(178, -42), Vector2(196, -56), Vector2(208, -72), Vector2(210, -77)], "width": 2.0},
+	{
+		"points": [Vector2(178, -42), Vector2(196, -56), Vector2(208, -72), Vector2(210, -77)],
+		"width": 2.0
+	},
 	{
 		"points":
 		[

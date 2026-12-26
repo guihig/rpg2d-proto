@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_ksivy"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_2jbey"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_dj0lr"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_v4r7x"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wi2i3"]
+atlas = ExtResource("2_2jbey")
+region = Rect2(144, 4304, 16, 16)
+
+[sub_resource type="Resource" id="Resource_2utjy"]
+script = ExtResource("3_dj0lr")
+stat = &"crit_chance"
+flat = 0.02
+
+[resource]
+script = ExtResource("4_v4r7x")
+slot = 9
+weapon_type = &"bow"
+modifiers = Array[ExtResource("3_dj0lr")]([SubResource("Resource_2utjy")])
+shot_damage = 8
+affix_pool = ExtResource("1_ksivy")
+tier = 3
+id = &"orchard_bow"
+display_name = "Orchard Bow"
+icon = SubResource("AtlasTexture_wi2i3")
+rarity = 1
+value = 60
+description = "Shoots straight, drops like fruit."

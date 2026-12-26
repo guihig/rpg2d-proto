@@ -48,7 +48,7 @@ func make_enemies(defs: Dictionary[StringName, Array]) -> void:
 		var loot: LootTable = LootTable.new()
 		loot.nothing_weight = def[6][0]
 		loot.entries = [
-			_builder.call(&"_sub", _table("potions" if level < 9 else "potions_amber"), 3),
+			_builder.call(&"_sub", _table(_potion_table(level)), 3),
 			_builder.call(&"_sub", _table(_gear_table(level)), def[6][1]),
 		]
 		for item: StringName in def[6][2]:
@@ -153,7 +153,13 @@ func save(resource: Resource, path: String) -> Resource:
 static func _gear_table(level: int) -> String:
 	if level < 5:
 		return "gear"
-	return "gear_fine" if GearTiers.for_level(level) == 1 else "gear_amber"
+	return ["gear_fine", "gear_amber", "gear_marches"][mini(GearTiers.for_level(level), 3) - 1]
+
+
+static func _potion_table(level: int) -> String:
+	if level < 9:
+		return "potions"
+	return "potions_amber" if level < 16 else "potions_marches"
 
 
 func _table(id: String) -> LootTable:

@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_cekt5"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_imsn2"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_u01ac"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_du280"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8c5oc"]
+atlas = ExtResource("2_imsn2")
+region = Rect2(48, 4320, 16, 16)
+
+[sub_resource type="Resource" id="Resource_tonji"]
+script = ExtResource("3_u01ac")
+stat = &"magic"
+flat = 17.0
+
+[sub_resource type="Resource" id="Resource_3k8ac"]
+script = ExtResource("3_u01ac")
+stat = &"defense"
+flat = 6.0
+
+[sub_resource type="Resource" id="Resource_lkfw2"]
+script = ExtResource("3_u01ac")
+stat = &"max_hp"
+flat = 10.0
+
+[resource]
+script = ExtResource("4_du280")
+weapon_type = &"totem"
+modifiers = Array[ExtResource("3_u01ac")]([SubResource("Resource_tonji"), SubResource("Resource_3k8ac"), SubResource("Resource_lkfw2")])
+affix_pool = ExtResource("1_cekt5")
+tier = 3
+id = &"strawhead_totem"
+display_name = "Strawhead"
+icon = SubResource("AtlasTexture_8c5oc")
+rarity = 2
+value = 180
+description = "It nods when nobody is looking."

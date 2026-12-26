@@ -29,6 +29,10 @@ const JUNGLE_PLATEAU_ROW: int = 204
 const THUNDER_PLATEAU_ROW: int = 206
 const BLOOM_PLATEAU_ROW: int = 207
 const MOULD_PLATEAU_ROW: int = 208
+const AUBURN_PLATEAU_ROW: int = 260
+const STUBBLE_PLATEAU_ROW: int = 262
+const CROWSOIL_PLATEAU_ROW: int = 263
+const CRIMSON_PLATEAU_ROW: int = 264
 const TILE: int = 16
 ## Rows between a terrain's variants (see art_terrain.gd).
 const VARIANT_OFFSET: int = 5

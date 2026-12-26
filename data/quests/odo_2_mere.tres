@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_aw8f2"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_3ed6v"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="3_nsjtl"]
+
+[sub_resource type="Resource" id="Resource_yki2p"]
+script = ExtResource("1_aw8f2")
+kind = 2
+target = &"the_mere"
+label = "Reach the Mere"
+
+[sub_resource type="Resource" id="Resource_khmc8"]
+script = ExtResource("1_aw8f2")
+target = &"hedgewitch"
+count = 5
+label = "Hedgewitches quieted"
+
+[resource]
+script = ExtResource("3_nsjtl")
+id = &"odo_2_mere"
+title = "Something in the Mere"
+giver = "Pressmaster Odo"
+objectives = Array[ExtResource("1_aw8f2")]([SubResource("Resource_yki2p"), SubResource("Resource_khmc8")])
+requires = Array[StringName]([&"odo_1_pipkins"])
+offer_lines = PackedStringArray("Apples don\'t grow feet. Somebody gives them feet. Somebody with a hat.", "The hedgewitches sit around the Mere, north of here, muttering at the fruit.", "Go and quiet five. When the ground starts to rot, break the spell or get off it.")
+reminder_lines = PackedStringArray("North, to the Mere. Interrupt the witches when they reach for the ground.")
+complete_lines = PackedStringArray("They said what? \"Practice for the king\"? What does a king want with my apples?")
+reward_gold = 440
+reward_xp = 1150
+reward_gear_rarity = 2
+reward_gear_tier = 3

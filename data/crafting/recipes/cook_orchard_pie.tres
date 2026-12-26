@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_pteuk"]
+[ext_resource type="Resource" path="res://data/items/march_apple.tres" id="2_0cdnx"]
+[ext_resource type="Resource" path="res://data/items/flour.tres" id="3_5pvm6"]
+[ext_resource type="Resource" path="res://data/items/egg.tres" id="4_fsfik"]
+[ext_resource type="Resource" path="res://data/items/orchard_pie.tres" id="5_ya15e"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_mlc3e"]
+
+[sub_resource type="Resource" id="Resource_8q6il"]
+script = ExtResource("1_pteuk")
+item = ExtResource("2_0cdnx")
+count = 2
+
+[sub_resource type="Resource" id="Resource_vuw0j"]
+script = ExtResource("1_pteuk")
+item = ExtResource("3_5pvm6")
+
+[sub_resource type="Resource" id="Resource_me2q4"]
+script = ExtResource("1_pteuk")
+item = ExtResource("4_fsfik")
+
+[resource]
+script = ExtResource("6_mlc3e")
+id = &"cook_orchard_pie"
+output = ExtResource("5_ya15e")
+ingredients = Array[ExtResource("1_pteuk")]([SubResource("Resource_8q6il"), SubResource("Resource_vuw0j"), SubResource("Resource_me2q4")])
+skill = &"cooking"
+skill_level = 14
+xp = 96

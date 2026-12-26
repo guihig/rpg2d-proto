@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="MealData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="1_snq5p"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="2_j78tc"]
+[ext_resource type="Script" path="res://src/items/cooking/meal_data.gd" id="3_sv1q5"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s2umg"]
+atlas = ExtResource("1_snq5p")
+region = Rect2(80, 4336, 16, 16)
+
+[sub_resource type="Resource" id="Resource_hq1en"]
+script = ExtResource("2_j78tc")
+stat = &"max_hp"
+flat = 12.0
+
+[sub_resource type="Resource" id="Resource_b7rdv"]
+script = ExtResource("2_j78tc")
+stat = &"max_mp"
+flat = 6.0
+
+[resource]
+script = ExtResource("3_sv1q5")
+modifiers = Array[ExtResource("2_j78tc")]([SubResource("Resource_hq1en"), SubResource("Resource_b7rdv")])
+id = &"orchard_pie"
+display_name = "Orchard Pie"
+icon = SubResource("AtlasTexture_s2umg")
+rarity = 1
+stack_size = 10
+value = 42
+description = "It cools on every windowsill in Windfall."
