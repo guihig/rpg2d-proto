@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_ofdod"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_mmyt6"]
+[ext_resource type="Resource" path="res://data/items/seed_moonpetal.tres" id="3_16qug"]
+[ext_resource type="Resource" path="res://data/items/compost.tres" id="4_wxvpl"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="5_gece6"]
+
+[sub_resource type="Resource" id="Resource_fxo6e"]
+script = ExtResource("1_ofdod")
+kind = 2
+target = &"grown_herb"
+label = "Herb grown in your garden"
+
+[resource]
+script = ExtResource("5_gece6")
+id = &"farm_wren"
+title = "The Tame and the Wild"
+giver = "Wren the Herbalist"
+objectives = Array[ExtResource("1_ofdod")]([SubResource("Resource_fxo6e")])
+requires = Array[StringName]([&"herb_2_brew"])
+offer_lines = PackedStringArray("Now and then a wild herb drops its seeds in your hand when you pick it.", "Most people shake them off. Don\'t! Put them in a bed of your own.", "They\'re homesick plants, mind. Each only grows in the land it comes from.")
+reminder_lines = PackedStringArray("Pick wild herbs until one gives you seeds, then grow it on your own land.")
+complete_lines = PackedStringArray("You grew that? It\'s smug. Garden herbs always are. These open at night.")
+reward_gold = 50
+reward_xp = 130
+reward_items = Array[ExtResource("2_mmyt6")]([ExtResource("3_16qug"), ExtResource("3_16qug"), ExtResource("4_wxvpl"), ExtResource("4_wxvpl"), ExtResource("4_wxvpl")])

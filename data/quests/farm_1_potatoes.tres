@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_2i4hf"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_umjte"]
+[ext_resource type="Resource" path="res://data/items/seed_carrot.tres" id="3_btcc8"]
+[ext_resource type="Resource" path="res://data/items/compost.tres" id="4_1o5ng"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="5_3u5y6"]
+
+[sub_resource type="Resource" id="Resource_rfove"]
+script = ExtResource("1_2i4hf")
+kind = 2
+target = &"own_bed"
+label = "Garden bed dug"
+
+[sub_resource type="Resource" id="Resource_0l12s"]
+script = ExtResource("1_2i4hf")
+kind = 1
+target = &"potato"
+count = 6
+label = "Potatoes"
+
+[resource]
+script = ExtResource("5_3u5y6")
+id = &"farm_1_potatoes"
+title = "Something in the Ground"
+giver = "Elder Maribel"
+objectives = Array[ExtResource("1_2i4hf")]([SubResource("Resource_rfove"), SubResource("Resource_0l12s")])
+requires = Array[StringName]([&"home_1_plot"])
+offer_lines = PackedStringArray("You have land, and nothing grows on it but grass. My mother would weep.", "The sign on your plot has a page for the garden. Dig a bed, plant potatoes, and", "water them: they come up twice as fast. Then bring me six.")
+reminder_lines = PackedStringArray("Dig a bed at your sign. Brannoc sells seed potatoes. Water helps.")
+complete_lines = PackedStringArray("Look at the dirt on you. That suits you. Here, carrots next.")
+reward_gold = 35
+reward_xp = 90
+reward_items = Array[ExtResource("2_umjte")]([ExtResource("3_btcc8"), ExtResource("3_btcc8"), ExtResource("3_btcc8"), ExtResource("4_1o5ng"), ExtResource("4_1o5ng")])

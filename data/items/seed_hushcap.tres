@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="SeedData" format=3]
+
+[ext_resource type="Resource" path="res://data/items/hushcap.tres" id="1_f86dk"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_564i4"]
+[ext_resource type="Script" path="res://src/home/garden/seed_data.gd" id="3_32ig6"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_aykdy"]
+atlas = ExtResource("2_564i4")
+region = Rect2(160, 2912, 16, 16)
+
+[resource]
+script = ExtResource("3_32ig6")
+plant_name = "Hushcap"
+crop = ExtResource("1_f86dk")
+level = 10
+xp = 110
+hours = 24.0
+lands = Array[StringName]([&"greenmaw"])
+only_there = true
+young = Rect2(240, 2864, 16, 16)
+ripe = Rect2(32, 3344, 16, 16)
+id = &"seed_hushcap"
+display_name = "Hushcap Spores"
+icon = SubResource("AtlasTexture_aykdy")
+stack_size = 99
+value = 4

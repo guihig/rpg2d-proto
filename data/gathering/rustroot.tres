@@ -1,5 +1,6 @@
 [gd_resource type="Resource" script_class="GatherData" format=3]
 
+[ext_resource type="Resource" path="res://data/items/seed_rustroot.tres" id="1_pqtbg"]
 [ext_resource type="Resource" path="res://data/items/rustroot.tres" id="1_wki2g"]
 [ext_resource type="Script" path="res://src/items/gathering/gather_data.gd" id="2_pqtbg"]
 
@@ -11,5 +12,7 @@ verb = "Dig up"
 item = ExtResource("1_wki2g")
 skill_level = 15
 xp = 145
+gem = ExtResource("1_pqtbg")
+gem_chance = 0.12
 region = Rect2(112, 1552, 16, 16)
 spent_region = Rect2(176, 480, 16, 16)

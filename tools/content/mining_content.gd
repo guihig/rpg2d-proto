@@ -9,6 +9,8 @@ extends RefCounted
 ## run in the dungeons, hold what two or three outdoor ones do. A steel piece is
 ## about 4 bars: 8 ore and 8 coal, ten veins. Crafted armor stops at epic.
 
+## Those with a QUESTS table of the form below.
+const TRADES: Array[String] = ["leather", "fishing", "cooking", "camp", "home", "farm"]
 const LeatherContent = preload("res://tools/content/leather_content.gd")
 const FishingContent = preload("res://tools/content/fishing_content.gd")
 
@@ -294,7 +296,15 @@ static func haven_recipes() -> Array[Array]:
 	return out + HAVEN + LeatherContent.HAVEN_KNIVES + FishingContent.HAVEN_RODS
 
 
-## `quests`: rows like QUESTS (the tanners' come from leather_content.gd).
+## The quests of every trade, the miners' first.
+func build_trade_quests(items: Dictionary[StringName, ItemData]) -> void:
+	build_quests(items, QUESTS)
+	for trade: String in TRADES:
+		var script: GDScript = load("res://tools/content/%s_content.gd" % trade)
+		build_quests(items, script.get_script_constant_map()["QUESTS"])
+
+
+## `quests`: rows like QUESTS.
 func build_quests(items: Dictionary[StringName, ItemData], quests: Dictionary) -> void:
 	for id: StringName in quests:
 		var def: Array = quests[id]

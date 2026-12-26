@@ -215,6 +215,7 @@ Slots kept the roles of the old placeholder atlas, so maps and scenes didn't mov
 | row 171 | the Gullet's bile (ramp `bile0–3`) |
 | rows 172–176 | camps (`assets/_source/art/camping.txt`): kit icons, branches, chest, drying rack, both tents, the bare fire |
 | row 177 | timber and stone, the axe, the fallen tree and what is left of it (`assets/_source/art/homes.txt`) |
+| rows 178–183 | farming (`assets/_source/art/farming.txt`): vegetables, watering can, compost (178); how crops grow (179: sprout, leafy, vine, grain, ripe ones, young herb); beds dry and wet, dishes (180); seed bags, recolors of one (181–182); the scarecrow |
 | rows 178–199 | kept for farming |
 | rows 200–208 | the Greenmaw's ground: jungle, petal meadow, hollow moss and storm soil |
 | row 209 | its herbs, potions, hides and fish (`assets/_source/art/maw.txt`) |

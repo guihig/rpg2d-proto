@@ -31,6 +31,8 @@ var stored: Dictionary[StringName, int] = {}
 var placed: Array[Array] = []
 ## The bosses they have beaten, for the trophy hall.
 var trophies: TrophyWall = TrophyWall.new()
+## The beds on their plots.
+var garden: Garden = Garden.new()
 
 
 func owns(p_land: StringName) -> bool:
@@ -52,8 +54,8 @@ func look() -> StringName:
 	return &"house" if rooms.size() >= 2 else &"cabin"
 
 
-## The places it counts as for quests (EXPLORE): own_plot, own_<room>, and own_room for any
-## room after the cabin.
+## The places it counts as for quests (EXPLORE): own_plot, own_<room>, own_room for any
+## room after the cabin, and own_bed in the garden.
 func places() -> Array[StringName]:
 	var out: Array[StringName] = []
 	if not plots.is_empty():
@@ -62,6 +64,8 @@ func places() -> Array[StringName]:
 		out.append(StringName("own_%s" % room))
 	if rooms.size() > 1:
 		out.append(&"own_room")
+	if garden.has_any():
+		out.append(&"own_bed")
 	return out
 
 
@@ -187,6 +191,7 @@ func to_dict() -> Dictionary:
 		"stored": stock,
 		"placed": placed.map(func(e: Array) -> Array: return [String(e[0]), e[1].x, e[1].y]),
 		"trophies": trophies.to_dict(),
+		"garden": garden.to_dict(),
 	}
 
 
@@ -208,6 +213,7 @@ func load_dict(d: Dictionary) -> void:
 		if entry.size() == 3 and catalog.piece(StringName(str(entry[0]))) != null:
 			placed.append([StringName(str(entry[0])), Vector2(entry[1], entry[2])])
 	trophies.load_dict(d.get("trophies", {}))
+	garden.load_dict(d.get("garden", {}))
 	if catalog.plot(land) == null:
 		land = &""
 		rooms.clear()

@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="1_3x2uh"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_3wwqv"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i2mpk"]
+atlas = ExtResource("1_3x2uh")
+region = Rect2(64, 2848, 16, 16)
+
+[resource]
+script = ExtResource("2_3wwqv")
+id = &"strawberry"
+display_name = "Strawberry"
+icon = SubResource("AtlasTexture_i2mpk")
+stack_size = 99
+value = 6
+description = "Half of them never reach the basket."

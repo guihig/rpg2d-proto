@@ -203,7 +203,8 @@ Plan: https://claude.ai/artifact/9ix7coUXuYZKDUQtVZ4WjW (in the user's Claude Do
 - [x] House plots: land for sale in all five lands, one house that can move between them, five rooms (cabin,
   kitchen, storeroom, workshop, trophy hall), twelve pieces of furniture you place yourself, timber from
   fallen trees and stone from veins, three quests
-- [ ] Farming spots: garden beds on the plot (the space right of the house is kept for them)
+- [x] Farming: up to six garden beds on every plot, a Farming skill, eleven vegetables and seventeen herbs that grow
+  on the world clock (twice as fast if watered), compost, prize harvests, nine dishes, four quests
 
 ## Milestone 5+
 More classes, gathering/crafting skills, more content, balancing, export builds.

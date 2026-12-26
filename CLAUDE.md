@@ -61,7 +61,8 @@ src/items/         ItemData/EquipmentData/LootTable classes, Inventory, ItemDB, 
                    pickups, shop, crafting/ (RecipeData, RecipeBook)
 src/progression/   ClassData, Character (saved data), XpCurve, talents/ (TalentData, TalentWheel, TalentBook)
 src/quests/        QuestData, QuestLog
-src/home/          the hero's house: Homestead (saved), HomePlot outdoors, HomeInterior, furniture, fallen trees
+src/home/          the hero's house: Homestead (saved), HomePlot outdoors, HomeInterior, furniture, fallen trees,
+                   garden/ (beds, seeds)
 src/world/         Level base, overworld/ (Overworld, Camp, Waystone, ZoneData), generated
                    dungeons, TravelGate, lighting, test room
 src/ui/            HUD, title, book/ (the paper look and its pages), inventory, talents, skills, quests,
@@ -192,7 +193,7 @@ Milestones 0–2 are done. Milestone 3 (vertical slice) is mostly done:
   Blacksmithing (bars, a metal armor set per ore, better pickaxes, improving and rerolling gear),
   Skinning and Leatherworking (light armor, robes, bags, patches, a quiver, at workbenches),
   Fishing (ripples, a float to watch, big fish that fight), Cooking (35 dishes at the campfire pots, one bonus for ten minutes), your own camp (a campfire, tent or full camp almost anywhere outdoors), your own house (a plot in each
-  land, five rooms, furniture, boss trophies), Herbalism and Alchemy (potions brewed from the zones' herbs). Materials have their own pouch.
+  land, five rooms, furniture, boss trophies), Farming (garden beds on your plots: vegetables, herbs, nine dishes), Herbalism and Alchemy (potions brewed from the zones' herbs). Materials have their own pouch.
 - **Art:** an original style (dark caves, warm earth, chibi heroes, soft tinted outlines);
   blended dual-grid terrain, small hand-drawn heroes (~18 px, front/back/side
   views, idle/walk/attack/hurt/roll), animated doors, torches,
@@ -306,7 +307,12 @@ Key hooks:
   `TrophyWall`; saved) → `HomePlot` (sign, fence, house outdoors) and `HomeInterior` (`home.tscn`, one scene for
   every land; `HomePlan` works out floors, walls and doors from the rooms' `floor_area`). `HomeScreen` sells land, rooms and
   furniture. `FallenTree`s find their own spots when a land loads. Quest places: `own_plot`, `own_<room>`, `own_room`.
-  The right side of a plot is kept free for garden beds (farming, not built).
+- **Farming:** everything is in `tools/content/farm_content.gd` (`CROPS`, `VEGETABLES`, `HERBS` = seeds that wild herbs drop and that
+  grow only in their own land or Midwater, `DISHES`, `SHOPS`, bed prices, quests). `Garden` (`Homestead.garden`: up to six beds a plot,
+  dug at the sign's Garden tab; saved) holds `GardenBed`s (pure: growth on the `WorldClock`, twice as fast in wet soil) →
+  `GardenPatch` in the world (a `GatherNode`, so watering uses the `Work` state; not in group `gather_nodes`) and `GardenScreen`
+  (which seeds, compost). A new land needs its herbs in `HERBS` and its merchant in `SHOPS`. Quest places: `own_bed`,
+  `grown_<crop>`, `grown_herb`.
 - **Tools and pouch:** `ToolData` items sit in `Character.belt` (`ToolBelt`: pickaxe, knife, rod, quiver; shown on
   the bag's Materials page). With the quiver on, arrows go to the pouch. Anything with `is_material()` goes to `Inventory.pouch` (24 slots, grows
   when full, counts in `count_of`/`remove`); action `pouch` (G, gamepad X) flips bag, shop and

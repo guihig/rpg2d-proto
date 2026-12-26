@@ -1,6 +1,7 @@
 [gd_resource type="Resource" script_class="GatherData" format=3]
 
 [ext_resource type="Resource" path="res://data/items/glowcap.tres" id="1_jj6dl"]
+[ext_resource type="Resource" path="res://data/items/seed_glowcap.tres" id="1_og5yt"]
 [ext_resource type="Script" path="res://src/items/gathering/gather_data.gd" id="2_og5yt"]
 
 [resource]
@@ -10,5 +11,7 @@ display_name = "Glowcap"
 item = ExtResource("1_jj6dl")
 skill_level = 3
 xp = 22
+gem = ExtResource("1_og5yt")
+gem_chance = 0.12
 region = Rect2(80, 480, 16, 16)
 spent_region = Rect2(176, 480, 16, 16)

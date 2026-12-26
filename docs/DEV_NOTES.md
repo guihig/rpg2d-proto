@@ -462,6 +462,15 @@ weak spots, and ideas not yet done. Update it when you finish a feature (alongsi
     - Each plot needed a clear 12×9 and a path, so two night camps and a signpost moved, and trees of all lands
       shifted a little with the rebuild.
     - Quests: Elder Maribel (plot and cabin, then a room), Reeve Osk (the same in the Skerrows).
+54. **Farming** (2026-12-25), user: "yes, merge both and start on farming".
+    - Beds belong to a plot, not to the house, so land in several places is worth owning: herbs grow only in the
+      land they come from, vegetables give one more in lands they like. Midwater takes everything, its niche.
+    - Nothing withers and nothing must be watered: a break of a week in play costs nothing.
+    - Growth is worked out from the world clock when you look, so it runs while you are in a dungeon, at sea or asleep.
+    - Wheat gives flour and peppers give spices, the items the shops already sold.
+    - The soil is sorted by its far edge: at z -1 the grass layers covered beds north of y 0.
+    - Quests: Elder Maribel (a bed and potatoes), Wren (a herb of your own), Reeve Osk (turnips, against Ylva's hotpot),
+      Mother Quill (melons).
 
 ## Design decisions and why
 - **Crafting** (`tools/content/craft_content.gd`):
@@ -520,6 +529,15 @@ weak spots, and ideas not yet done. Update it when you finish a feature (alongsi
     slots everywhere, all stations in one room.
   - A fallen tree: 2–3 timber, 2.4 s, back after 4 minutes. A vein: 1–2 stone on top. Four merchants sell
     timber (9 g) and stone (3 g) for whoever is short.
+- **Farming** (`tools/content/farm_content.gd`):
+  - Vegetables at Farming 1–12: 10–32 in-game hours (8 to 27 minutes) dry, half that watered, 25–145 XP. Herbs at
+    2–15: 24 hours, 2–4 of them, 30–200 XP. The soil stays wet for 12 hours.
+  - A bed: 3 timber, 2 stone and 15, 25, 40, 60, 90, 130 gold for the first to the sixth on a plot.
+  - A harvest sells for 8–30 gold a bed, two to four times its seeds: less than hunting pays in the same time.
+  - One harvest in 16 is a prize (twice the crop and XP); three in ten leave a sack of compost (two more next time).
+  - A wild herb drops its seeds one time in eight.
+  - Dishes keep the rule of Cooking: about a tenth of a hit or of life. The Harvest Supper (Cooking 15) has the
+    most life and defense together.
 - **Talent wheel:**
   - Points come from levels and from the skills you fight with, so using your weapon also
     grows the wheel. Smithing, Gathering and Alchemy give none.
@@ -755,7 +773,7 @@ on is what the bots' heroes hit for in tier 2 gear.
   meant to take, like in the older dungeons. Their two pieces of music were not heard by ear.
 - The bite window, the fight, the fish prices and the size of the dishes' bonuses are guesses no person has
   tried; the fishing and cooking sounds were not heard by ear.
-- The bag's Skills list has twelve lines now and is full: a thirteenth skill needs a second column.
+- The bag's Skills list has two columns of seven, all taken (XP and 13 skills): the next skill needs another layout.
 - Whisperwood and Ashen Ridge give few hides an hour (see the skinning numbers); more duskfang and ashscale
   camps in `world_layout.gd` would fix it. Leather costs are guesses.
 - Camps: the bots don't camp, so costs, the rest limit and the 10% XP are guesses no person has tried, and
@@ -763,6 +781,7 @@ on is what the bots' heroes hit for in tier 2 gear.
   Branches are picked again after a reload, like the other nodes.
 - Houses: no bot buys or builds, so prices are guesses, and the home music and the new sounds were not heard by
   ear. Midwater has only three fallen trees. Nobody lives in the house but you.
+- Farming: no bot farms, so growing times, prices and XP are guesses, and the four garden sounds were not heard by ear.
 - Smithing costs and vein XP are guesses too; no bot crafts its way up yet.
 - Amberlands: no raid yet, so legendary armor and ranged weapons of tier 1 stay good for a while.
 - The two Amberlands dungeons are hard for the ranger and the mage (King of Hours, Cupbearer). Knobs:

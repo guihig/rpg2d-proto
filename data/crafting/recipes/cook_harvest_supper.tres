@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_h7hfe"]
+[ext_resource type="Resource" path="res://data/items/pumpkin.tres" id="2_xxpge"]
+[ext_resource type="Resource" path="res://data/items/corn.tres" id="3_0ag46"]
+[ext_resource type="Resource" path="res://data/items/turnip.tres" id="4_uo63q"]
+[ext_resource type="Resource" path="res://data/items/boar_meat.tres" id="5_a1qee"]
+[ext_resource type="Resource" path="res://data/items/harvest_supper.tres" id="6_uqgld"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="7_d51kf"]
+
+[sub_resource type="Resource" id="Resource_2an2j"]
+script = ExtResource("1_h7hfe")
+item = ExtResource("2_xxpge")
+
+[sub_resource type="Resource" id="Resource_k6sux"]
+script = ExtResource("1_h7hfe")
+item = ExtResource("3_0ag46")
+
+[sub_resource type="Resource" id="Resource_ck5ya"]
+script = ExtResource("1_h7hfe")
+item = ExtResource("4_uo63q")
+
+[sub_resource type="Resource" id="Resource_vh5op"]
+script = ExtResource("1_h7hfe")
+item = ExtResource("5_a1qee")
+
+[resource]
+script = ExtResource("7_d51kf")
+id = &"cook_harvest_supper"
+output = ExtResource("6_uqgld")
+ingredients = Array[ExtResource("1_h7hfe")]([SubResource("Resource_2an2j"), SubResource("Resource_k6sux"), SubResource("Resource_ck5ya"), SubResource("Resource_vh5op")])
+skill = &"cooking"
+skill_level = 15
+xp = 102

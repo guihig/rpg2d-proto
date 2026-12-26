@@ -118,6 +118,9 @@ JSON `{version, saved_at, hardcore, character: {class_id, level, xp, skills, equ
   doing method for each purchase and emits `changed`; `HomePlan` (pure) turns the rooms into floors, walls and
   doorways and says where furniture may stand (`problem()`). `HomePlot` and `HomeInterior` only show what the
   Homestead says. `HomeInterior` places furniture with the same `SitePlacer` as camps.
+- **Garden** (`src/home/garden/`): `SeedData` (an item) says what grows, how long and where. `GardenBed` (pure) stores
+  hours grown at a moment and until when it is wet, and works out the rest from `WorldClock.time`, so nothing ticks
+  while you are away and sleeping counts. `Garden` has the rules and rolls the harvest. `GardenPatch` shows one bed.
 - **Gathering** (`src/items/gathering/GatherData`, `src/world/overworld/GatherNode`): the
   data says what a node gives (1–2 of an item), the skill and level it needs, its XP and
   regrow time and its sprite regions; `check()` / `gather(character, rng)` are pure. A

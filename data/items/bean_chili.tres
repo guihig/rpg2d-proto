@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="MealData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="1_28ybm"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="2_vmy1q"]
+[ext_resource type="Script" path="res://src/items/cooking/meal_data.gd" id="3_n3w0q"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_v5l1y"]
+atlas = ExtResource("1_28ybm")
+region = Rect2(128, 2880, 16, 16)
+
+[sub_resource type="Resource" id="Resource_qp5xx"]
+script = ExtResource("2_vmy1q")
+stat = &"attack"
+flat = 1.5
+
+[sub_resource type="Resource" id="Resource_yonq6"]
+script = ExtResource("2_vmy1q")
+stat = &"max_hp"
+flat = 4.0
+
+[resource]
+script = ExtResource("3_n3w0q")
+modifiers = Array[ExtResource("2_vmy1q")]([SubResource("Resource_qp5xx"), SubResource("Resource_yonq6")])
+id = &"bean_chili"
+display_name = "Bean Chili"
+icon = SubResource("AtlasTexture_v5l1y")
+rarity = 1
+stack_size = 10
+value = 18
+description = "It bites back."

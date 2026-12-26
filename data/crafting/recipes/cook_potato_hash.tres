@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_qx7jp"]
+[ext_resource type="Resource" path="res://data/items/potato.tres" id="2_djkxy"]
+[ext_resource type="Resource" path="res://data/items/onion.tres" id="3_eng0c"]
+[ext_resource type="Resource" path="res://data/items/potato_hash.tres" id="4_yrfhy"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="5_ncqtr"]
+
+[sub_resource type="Resource" id="Resource_fnfd5"]
+script = ExtResource("1_qx7jp")
+item = ExtResource("2_djkxy")
+count = 2
+
+[sub_resource type="Resource" id="Resource_s1yey"]
+script = ExtResource("1_qx7jp")
+item = ExtResource("3_eng0c")
+
+[resource]
+script = ExtResource("5_ncqtr")
+id = &"cook_potato_hash"
+output = ExtResource("4_yrfhy")
+ingredients = Array[ExtResource("1_qx7jp")]([SubResource("Resource_fnfd5"), SubResource("Resource_s1yey")])
+skill = &"cooking"
+xp = 18
