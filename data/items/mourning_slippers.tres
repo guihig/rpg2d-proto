@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_87spi"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_4cjwi"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_xvyr8"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_1uqnf"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_18cgd"]
+atlas = ExtResource("2_4cjwi")
+region = Rect2(112, 4784, 16, 16)
+
+[sub_resource type="Resource" id="Resource_805y1"]
+script = ExtResource("3_xvyr8")
+stat = &"magic"
+flat = 3.0
+
+[sub_resource type="Resource" id="Resource_wk7t6"]
+script = ExtResource("3_xvyr8")
+stat = &"defense"
+flat = 6.0
+
+[sub_resource type="Resource" id="Resource_8cj4f"]
+script = ExtResource("3_xvyr8")
+stat = &"move_speed"
+percent = 0.05
+
+[resource]
+script = ExtResource("4_1uqnf")
+slot = 8
+modifiers = Array[ExtResource("3_xvyr8")]([SubResource("Resource_805y1"), SubResource("Resource_wk7t6"), SubResource("Resource_8cj4f")])
+affix_pool = ExtResource("1_87spi")
+look = &"mourning_slippers"
+set_id = &"mourning"
+tier = 3
+dropped_by = "Sergeant Tally"
+id = &"mourning_slippers"
+display_name = "Mourning Slippers"
+icon = SubResource("AtlasTexture_18cgd")
+rarity = 3
+value = 450
+description = "Soft, for leaving a room without waking anyone."

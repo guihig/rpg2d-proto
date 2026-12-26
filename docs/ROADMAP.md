@@ -184,7 +184,8 @@ Plan: "Lands" in `docs/OPEN_WORLD.md`.
   bosses, eight enemies, six quests, 45 pieces of gear, five sets, music
 - [x] The Russet Marches (13–25), endless autumn and an old war: Windfall, four regions, twelve enemies,
   17 quests, four herbs, four fish, five dishes, two metals, 79 pieces of the first tier 3 gear, music
-- [ ] The Russet Marches' dungeons: the Muster Barrow (18–19) and the Crownless Hall (24–25)
+- [x] The Russet Marches' dungeons: the Muster Barrow (18–19) and the Crownless Hall (24–25): two villages, seven
+  bosses, eight enemies, six quests, 45 pieces of tier 3 gear, five sets, music
 - [ ] The Rimelands (to 25) and their raid
 - [ ] The Undertide and the Duskmere (to 33)
 - [ ] The Brass Reach and Giantsfall (to 40)

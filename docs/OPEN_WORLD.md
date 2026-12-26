@@ -90,7 +90,7 @@ Dungeons: two per land. Raids: the Warden's Heart 9 (built), the Kiln 15 (built)
 (Rimelands), the Last Lantern 33 (Duskmere), the Beating Dark 40 (Giantsfall), and three at 50:
 the Eye of the Storm (Skyfold), the Glass Throne (Everburn), the Final Word (Unwritten).
 
-Order: the Russet Marches' two dungeons and the Rimelands; Undertide and
+Order: the Rimelands; Undertide and
 Duskmere; Brass Reach and Giantsfall; Skyfold, Everburn, Unwritten.
 
 - **Code:** `Lands` lists them (name, scene, map picture); `Character.land` is where the hero is.
@@ -112,8 +112,8 @@ Duskmere; Brass Reach and Giantsfall; Skyfold, Everburn, Unwritten.
 - **The Russet Marches** (`marches_layout.gd`, `windfall_painter.gd`, `marches_content.gd`,
   `marches_items.gd`): one landmass with four lobes. From Applemere two roads lead on, east over the Tally to
   Bannerfield or north to Crowgate, and both end in the Broken Crown. The first land of tier 3 (from
-  level 16; Applemere drops tier 2). Its two dungeon mouths, the Muster Barrow and the Crownless Gate, are
-  landmarks until the dungeons are built.
+  level 16; Applemere drops tier 2). Its two dungeons are the Muster Barrow (Bannerfield) and the
+  Crownless Hall, behind the castle's own door in the Broken Crown.
 - **Gear follows levels:** `GearTiers.LAST_LEVEL` says which levels a tier covers (9, 15, 24, 32,
   41, 50). An enemy above its table's tier drops the next tier's gear of the same rarity; nothing
   gets weaker. Zones of the same level in two lands share a tier.
@@ -126,7 +126,7 @@ Duskmere; Brass Reach and Giantsfall; Skyfold, Everburn, Unwritten.
 - **Dungeon mouths:** in the Amberlands the Cistern Steps (Palmshade) and the Hourglass Tombs
   (Gildsand), and the Kiln, a raid, at the top of Redstep Mesa. In the Skerrows the Drowned Belfry (Bellcliff) and
   the Gullet (Stormshoal). In the Greenmaw the Honeyed Door (Blossomdeep) and the Rootvault
-  (Thunderroot).
+  (Thunderroot). In the Russet Marches the Muster Barrow (Bannerfield) and the Crownless Hall (Broken Crown).
 - Tests: `tests/integration/test_amberlands.gd`, and `land_checks.gd` runs the seamless-world
   checks on every land.
 

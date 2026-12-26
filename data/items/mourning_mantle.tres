@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_j43jq"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_ynghd"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_41bud"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_i5er8"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f1eui"]
+atlas = ExtResource("2_ynghd")
+region = Rect2(80, 4784, 16, 16)
+
+[sub_resource type="Resource" id="Resource_baf5s"]
+script = ExtResource("3_41bud")
+stat = &"magic"
+flat = 5.0
+
+[sub_resource type="Resource" id="Resource_dayqx"]
+script = ExtResource("3_41bud")
+stat = &"defense"
+flat = 5.0
+
+[sub_resource type="Resource" id="Resource_6gvp7"]
+script = ExtResource("3_41bud")
+stat = &"max_hp"
+flat = 12.0
+
+[resource]
+script = ExtResource("4_i5er8")
+slot = 4
+modifiers = Array[ExtResource("3_41bud")]([SubResource("Resource_baf5s"), SubResource("Resource_dayqx"), SubResource("Resource_6gvp7")])
+affix_pool = ExtResource("1_j43jq")
+look = &"mourning_mantle"
+set_id = &"mourning"
+tier = 3
+dropped_by = "Both Sides"
+id = &"mourning_mantle"
+display_name = "Mourning Mantle"
+icon = SubResource("AtlasTexture_f1eui")
+rarity = 3
+value = 450
+description = "Heavier on some days than on others."

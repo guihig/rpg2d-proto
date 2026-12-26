@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Resource" path="res://data/loot_tables/stacked_chairs.tres" id="1_xp6fu"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_bgiri"]
+[ext_resource type="Script" path="res://src/entities/enemies/enemy_data.gd" id="3_je1vo"]
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="4_pvsvp"]
+[ext_resource type="Resource" path="res://data/spells/chairs_hatching.tres" id="5_bgiri"]
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="5_qk5pu"]
+
+[sub_resource type="Resource" id="Resource_3xray"]
+script = ExtResource("5_qk5pu")
+max_hp = 995
+attack = 0
+defense = 12
+move_speed = 0.0
+crit_chance = 0.0
+
+[resource]
+script = ExtResource("3_je1vo")
+id = &"stacked_chairs"
+display_name = "Stacked Chairs"
+roles = 4
+voice = &"critter"
+stats = SubResource("Resource_3xray")
+xp = 114
+skill_xp_scale = 0.1
+level = 24
+loot_table = ExtResource("1_xp6fu")
+gold_chance = 0.0
+aggro_range = 150.0
+spells = Array[ExtResource("4_pvsvp")]([ExtResource("5_bgiri")])

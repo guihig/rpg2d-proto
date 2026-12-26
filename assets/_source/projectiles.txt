@@ -256,3 +256,30 @@ yYzzwwwwwz
 .yYYzzwz..
 ..yYYz....
 ....y.....
+
+= plate
+...44444...
+..5wwwww4..
+.5www55ww4.
+.5ww5ww5ww5
+.5ww5ww5ww5
+.5www55ww4.
+..5wwwww4..
+...44444...
+
+= wine
+....RR....
+.r.RqqqR..
+..RqqqqEqR
+rRRqqqqEEq
+..RqqqqEqR
+.r.RqqqR..
+....RR....
+-
+...RRR....
+..RqqqqR..
+r.RqqqEEqR
+.RRqqqqEEq
+r.RqqqEEqR
+..RqqqqR..
+...RRR....

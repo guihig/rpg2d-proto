@@ -112,6 +112,8 @@ func _clear_spots() -> void:
 func _seat_entrances() -> void:
 	var rock: Dictionary = _cells(&"rock")
 	for gate: Dictionary in _layout.ENTRANCES:
+		if gate.has("house"):
+			continue
 		var door: Vector2i = gate.cell
 		for x: int in range(-HILL_SIDE, HILL_SIDE + 1):
 			# Rounded shoulders: the outer columns are shorter.
@@ -196,6 +198,8 @@ func _plan_keep() -> void:
 			for x: int in range(-1, 2):
 				keep[spot + Vector2i(x, y)] = true
 	for gate: Dictionary in _layout.ENTRANCES:
+		if gate.has("house"):
+			continue
 		for y: int in range(-FACE_ROWS, APRON.y + 1):
 			for x: int in range(-APRON.x, APRON.x + 1):
 				keep[(gate.cell as Vector2i) + Vector2i(x, y)] = true

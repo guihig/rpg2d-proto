@@ -1,0 +1,40 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_bjr33"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_rqf5v"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_oocqo"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_8q4is"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ersxp"]
+atlas = ExtResource("2_rqf5v")
+region = Rect2(64, 4800, 16, 16)
+
+[sub_resource type="Resource" id="Resource_s4xlg"]
+script = ExtResource("3_oocqo")
+stat = &"defense"
+flat = 11.0
+
+[sub_resource type="Resource" id="Resource_svcjx"]
+script = ExtResource("3_oocqo")
+stat = &"max_hp"
+flat = 22.0
+
+[sub_resource type="Resource" id="Resource_dhsa7"]
+script = ExtResource("3_oocqo")
+stat = &"crit_chance"
+flat = 0.03
+
+[resource]
+script = ExtResource("4_8q4is")
+slot = 6
+modifiers = Array[ExtResource("3_oocqo")]([SubResource("Resource_s4xlg"), SubResource("Resource_svcjx"), SubResource("Resource_dhsa7")])
+affix_pool = ExtResource("1_bjr33")
+look = &"throne_drape"
+tier = 3
+dropped_by = "Nobody the First"
+id = &"throne_drape"
+display_name = "Throne Drape"
+icon = SubResource("AtlasTexture_ersxp")
+rarity = 3
+value = 450
+description = "It kept the dust off the chair. You are now the furniture."

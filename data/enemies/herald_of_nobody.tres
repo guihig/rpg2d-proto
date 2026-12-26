@@ -1,0 +1,59 @@
+[gd_resource type="Resource" script_class="BossData" format=3]
+
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="1_isaby"]
+[ext_resource type="Resource" path="res://data/patterns/herald_fanfare.tres" id="2_4assx"]
+[ext_resource type="Resource" path="res://data/spells/herald_of_nobody_ring.tres" id="2_lpknh"]
+[ext_resource type="Resource" path="res://data/spells/herald_of_nobody_spiral.tres" id="3_jia1b"]
+[ext_resource type="Resource" path="res://data/loot_tables/herald_of_nobody.tres" id="3_yy0io"]
+[ext_resource type="Resource" path="res://data/spells/herald_of_nobody_summon.tres" id="4_7ogls"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="4_lpknh"]
+[ext_resource type="Resource" path="res://data/patterns/herald_hear_ye.tres" id="5_jia1b"]
+[ext_resource type="Script" path="res://src/entities/enemies/boss/boss_data.gd" id="6_7ogls"]
+[ext_resource type="Resource" path="res://data/patterns/herald_titles.tres" id="7_3ni1r"]
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="8_hmvuc"]
+
+[sub_resource type="Resource" id="Resource_sn7mq"]
+script = ExtResource("8_hmvuc")
+max_hp = 40000
+attack = 12
+defense = 13
+move_speed = 46.0
+crit_chance = 0.0
+
+[resource]
+script = ExtResource("6_7ogls")
+title = "The Herald of Nobody"
+phase_thresholds = PackedFloat32Array(0.6, 0.3)
+phase_attacks = Array[PackedStringArray]([PackedStringArray("fan", "ring", "charge"), PackedStringArray("summon", "fan", "spiral", "charge", "ring"), PackedStringArray("spiral", "charge", "fan", "summon", "ring", "slam")])
+phase_cooldowns = PackedFloat32Array(1.3, 1.05, 0.85)
+phase_speed_bonus = PackedFloat32Array(0, 0.2, 0.4)
+casts = Dictionary[StringName, ExtResource("1_isaby")]({
+&"ring": ExtResource("2_lpknh"),
+&"spiral": ExtResource("3_jia1b"),
+&"summon": ExtResource("4_7ogls")
+})
+fan_pattern = ExtResource("2_4assx")
+ring_pattern = ExtResource("5_jia1b")
+spiral_pattern = ExtResource("7_3ni1r")
+slam_radius = 44.0
+slam_damage = 43
+slam_windup = 0.75
+charge_speed = 300.0
+charge_time = 0.42
+charge_damage = 39
+summon_scene = "res://src/entities/enemies/footstool.tscn"
+summon_count = 1
+max_adds = 1
+id = &"herald_of_nobody"
+display_name = "The Herald of Nobody"
+roles = 4
+voice = &"folk"
+stats = SubResource("Resource_sn7mq")
+xp = 1330
+skill_xp_scale = 0.25
+level = 24
+loot_table = ExtResource("3_yy0io")
+gold_min = 110
+gold_max = 190
+aggro_range = 400.0
+leash_range = 9999.0

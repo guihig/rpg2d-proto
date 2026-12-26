@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_o1p2m"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_xrw67"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="3_lr3h6"]
+
+[sub_resource type="Resource" id="Resource_4omum"]
+script = ExtResource("1_o1p2m")
+target = &"unburied_war"
+label = "The Unburied War buried"
+
+[resource]
+script = ExtResource("3_lr3h6")
+id = &"barrow_3_war"
+title = "Peace and Quiet"
+giver = "Head Sexton Ambrose"
+objectives = Array[ExtResource("1_o1p2m")]([SubResource("Resource_4omum")])
+requires = Array[StringName]([&"barrow_2_roll"])
+offer_lines = PackedStringArray("We dug for the men, both sides, fair and even. That\'s the name of the place.", "But nobody ever dug one for the war. So it\'s sitting in there, in the good room.", "It\'s all their hands and all their spears, and it\'s drumming. Go and put it under.")
+reminder_lines = PackedStringArray("North, through the Field Below. When it lifts the drum, stop it or get clear.")
+complete_lines = PackedStringArray("I\'ll cut the stone myself. No names on it. Just the dates, and then a full stop.", "Tell Maud, up at Parley. Tell her that was the last of them. She\'ll want to sit down.")
+reward_gold = 1000
+reward_xp = 3500
+reward_gear_rarity = 3
+reward_gear_tier = 3

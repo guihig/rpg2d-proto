@@ -59,6 +59,13 @@ const BOSSES: Array[StringName] = [
 	&"sister_vitrine",
 	&"twelfth_attempt",
 	&"caught_noon",
+	&"sergeant_tally",
+	&"both_sides",
+	&"unburied_war",
+	&"master_sippet",
+	&"herald_of_nobody",
+	&"family_portrait",
+	&"nobody_first",
 ]
 ## How far under the boss's origin it stands (where its shadow lies).
 const GROUND: Array[int] = [
@@ -97,7 +104,14 @@ const GROUND: Array[int] = [
 	22,
 	32,
 	28,
-	32
+	32,
+	34,
+	34,
+	30,
+	31,
+	35,
+	28,
+	33,
 ]
 ## Highest painted pixel row of each boss standing still (a test checks it).
 const TOPS: Array[int] = [
@@ -137,4 +151,11 @@ const TOPS: Array[int] = [
 	17,
 	12,
 	12,
+	24,
+	18,
+	9,
+	10,
+	12,
+	11,
+	8,
 ]

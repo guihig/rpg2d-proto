@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_e2267"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_vin0m"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_eot2d"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_qqdxj"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xgldh"]
+atlas = ExtResource("2_vin0m")
+region = Rect2(16, 4752, 16, 16)
+
+[sub_resource type="Resource" id="Resource_e4cdh"]
+script = ExtResource("3_eot2d")
+stat = &"attack"
+flat = 23.0
+
+[sub_resource type="Resource" id="Resource_hk4lv"]
+script = ExtResource("3_eot2d")
+stat = &"defense"
+flat = 6.0
+
+[sub_resource type="Resource" id="Resource_dyrrh"]
+script = ExtResource("3_eot2d")
+stat = &"crit_multiplier"
+flat = 0.15
+
+[resource]
+script = ExtResource("4_qqdxj")
+weapon_type = &"spear"
+modifiers = Array[ExtResource("3_eot2d")]([SubResource("Resource_e4cdh"), SubResource("Resource_hk4lv"), SubResource("Resource_dyrrh")])
+affix_pool = ExtResource("1_e2267")
+tier = 3
+dropped_by = "Sergeant Tally"
+id = &"drill_halberd"
+display_name = "Drill Halberd"
+icon = SubResource("AtlasTexture_xgldh")
+rarity = 3
+value = 450
+description = "Left, left, left. It only knows the one side."

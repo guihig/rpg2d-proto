@@ -7,9 +7,9 @@ extends RefCounted
 ## Regions: Applemere (13–16), orchards around a lake; then two ways on. East over the
 ## Tally, a river: Bannerfield (16–19), stubble full of what two armies dropped. North
 ## past the lake: Crowgate (19–22), black soil, bare trees, crows. Both roads end in the
-## Broken Crown (22–25), maple highlands around a castle nobody sits in. The mouths of its
-## two dungeons, the Muster Barrow and the Broken Crown's gate, are landmarks until those
-## are built.
+## Broken Crown (22–25), maple highlands around a castle nobody sits in. Its
+## two dungeons: the Muster Barrow (18-19) under a mound south of Bannerfield, and the
+## Crownless Hall (24-25) behind the castle's own door.
 
 const SEED: int = 61
 const MAP_PATH: String = "res://src/world/overworld/russet_marches_map.tscn"
@@ -280,7 +280,11 @@ const PATHS: Array[Dictionary] = [
 		"width": 1.9,
 	},
 	# Parley -> the Muster Barrow.
-	{"points": [Vector2(150, 14), Vector2(143, 26), Vector2(145, 36)], "width": 1.7},
+	{
+		"points":
+		[Vector2(150, 14), Vector2(139, 22), Vector2(135, 31), Vector2(139, 37), Vector2(145, 36)],
+		"width": 1.7
+	},
 	# Up out of the fields, to Regent's Rest.
 	{
 		"points":
@@ -304,7 +308,7 @@ const PATHS: Array[Dictionary] = [
 			Vector2(190, -70),
 			Vector2(173, -72),
 			Vector2(172, -80),
-			Vector2(172, -92),
+			Vector2(172, -94),
 		],
 		"width": 2.0,
 	},
@@ -474,7 +478,27 @@ const OUTCROPS: Array[Array] = [
 const SIGNS: Array[Vector2i] = [
 	Vector2i(37, 8), Vector2i(20, -3), Vector2i(20, 25), Vector2i(153, 18), Vector2i(33, -69)
 ]
-const ENTRANCES: Array[Dictionary] = []
+## The Crownless Hall is behind the castle's own door: "house" instead of a "cave".
+const ENTRANCES: Array[Dictionary] = [
+	{
+		"name": "BarrowEntrance",
+		"cell": Vector2i(145, 33),
+		"scene": "res://src/world/dungeons/barrow.tscn",
+		"spawn": "FromHub",
+		"outside": "FromBarrow",
+		"title": "The Muster Barrow",
+		"cave": &"cave_barrow",
+	},
+	{
+		"name": "HallEntrance",
+		"cell": Vector2i(172, -95),
+		"scene": "res://src/world/dungeons/hall.tscn",
+		"spawn": "FromHub",
+		"outside": "FromHall",
+		"title": "The Crownless Hall",
+		"house": &"broken_crown",
+	},
+]
 
 const WAYSTONES: Array[Dictionary] = [
 	{"id": &"windfall", "cell": Vector2i(21, 14), "title": "Windfall Waystone", "known": true},
@@ -532,13 +556,13 @@ const PROPS: Array[Array] = [
 	[Vector2i(195, -2), DEADBANNER],
 	[Vector2i(217, -2), DEADBANNER],
 	# The Muster Barrow: a long mound, a stone at each end.
-	[Vector2i(138, 34), GRAVE],
-	[Vector2i(152, 34), GRAVE],
-	[Vector2i(141, 32), SPEARS],
-	[Vector2i(149, 32), SPEARS],
+	[Vector2i(138, 41), GRAVE],
+	[Vector2i(153, 35), GRAVE],
+	[Vector2i(141, 40), SPEARS],
+	[Vector2i(152, 37), SPEARS],
 	[Vector2i(136, 38), DEADBANNER],
 	[Vector2i(154, 39), DEADBANNER],
-	[Vector2i(145, 32), OLDSHIELDS],
+	[Vector2i(148, 41), OLDSHIELDS],
 	# Rookrest.
 	[Vector2i(24, -65), CAMPFIRE],
 	[Vector2i(25, -65), LOG],
@@ -796,6 +820,8 @@ const SPAWNS: Dictionary[String, Vector2] = {
 	"Default": Vector2(12, 11),
 	"Revive": Vector2(21, 15),
 	"Harbor": Vector2(-13, 10),
+	"FromBarrow": Vector2(145, 36),
+	"FromHall": Vector2(172, -93),
 }
 ## The first of the Marches' folk in art_puppets.gd BAKED.
 const NPC_ROW: int = 80

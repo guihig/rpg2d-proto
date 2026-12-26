@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_5p1qp"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_y8ujt"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="3_p8sxk"]
+
+[sub_resource type="Resource" id="Resource_irren"]
+script = ExtResource("1_5p1qp")
+target = &"nobody_first"
+label = "Nobody the First deposed"
+
+[resource]
+script = ExtResource("3_p8sxk")
+id = &"hall_3_nobody"
+title = "Nobody May Sit in the Chair"
+giver = "Housekeeper Winifred"
+objectives = Array[ExtResource("1_5p1qp")]([SubResource("Resource_irren")])
+requires = Array[StringName]([&"hall_2_household"])
+offer_lines = PackedStringArray("It was carved over the door when the old king died. Nobody may sit in the chair.", "A hundred and forty years it said that. And then, dear, one evening, Nobody did.", "He\'s in there now, with the crown on, and there\'s nothing under it. Do tell him to get up.")
+reminder_lines = PackedStringArray("Up the red carpet, through the great doors. Interrupt him. Nobody else would dare.")
+complete_lines = PackedStringArray("It\'s empty? Really empty this time? Oh, thank goodness. I\'ll put a sheet over it.", "Do tell Philippa. She\'s been saying \"shortly\" for so long. She can stop.")
+reward_gold = 1600
+reward_xp = 6000
+reward_gear_rarity = 3
+reward_gear_tier = 3

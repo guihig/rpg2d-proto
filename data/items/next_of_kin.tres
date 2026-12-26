@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_m5l7k"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_8dd0p"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_idrmc"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_jf2y8"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6n0r7"]
+atlas = ExtResource("2_8dd0p")
+region = Rect2(96, 4752, 16, 16)
+
+[sub_resource type="Resource" id="Resource_b55td"]
+script = ExtResource("3_idrmc")
+stat = &"magic"
+flat = 23.0
+
+[sub_resource type="Resource" id="Resource_twqr5"]
+script = ExtResource("3_idrmc")
+stat = &"defense"
+flat = 8.0
+
+[sub_resource type="Resource" id="Resource_y70gh"]
+script = ExtResource("3_idrmc")
+stat = &"max_hp"
+flat = 20.0
+
+[resource]
+script = ExtResource("4_jf2y8")
+weapon_type = &"totem"
+modifiers = Array[ExtResource("3_idrmc")]([SubResource("Resource_b55td"), SubResource("Resource_twqr5"), SubResource("Resource_y70gh")])
+affix_pool = ExtResource("1_m5l7k")
+tier = 3
+dropped_by = "the Unburied War"
+id = &"next_of_kin"
+display_name = "Next of Kin"
+icon = SubResource("AtlasTexture_6n0r7")
+rarity = 3
+value = 450
+description = "It has your nose. It says so to everybody."

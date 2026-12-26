@@ -57,7 +57,7 @@ plays Gildsand's, Driftholm's fields the town's, Stormshoal Kelpmoor's, Fernreac
 Vinewharf, Thunderroot Drumhollow's, Applemere Windfall's waltz, the Broken Crown Bannerfield's march). The Amberlands have their own background sound, `shore` and `dunes`;
 their dungeons have a piece each (`cistern`, `tombs`) over the older cave sounds, and so have the
 Drowned Belfry (`belfry`, a waltz) and the Gullet (`gullet`, a work song over a heartbeat), the Honeyed Door (`hive`) and the
-Rootvault (`vault`), and the Kiln (`kiln`).
+Rootvault (`vault`), the Kiln (`kiln`), the Muster Barrow (`barrow`, two marches that never met) and the Crownless Hall (`hall`, a minuet).
 
 ## Volumes
 `SoundMix` makes the buses in code: Music, Effects, Ambience, and Interface (follows Effects).

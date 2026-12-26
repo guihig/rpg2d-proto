@@ -2,7 +2,8 @@ extends RefCounted
 ## Open water for tools/build_art.gd (the open world, docs/OPEN_WORLD.md),
 ## blended "dual grid" terrain (see art_terrain.gd), one variant each:
 ##   row 24: water, row 37: bog water (Mirefen), row 39: lava (Ashen Ridge),
-##   row 171: the Gullet's bile, 225: the Honeyed Door's honey, 226: the Rootvault's sap.
+##   row 171: the Gullet's bile, 225: the Honeyed Door's honey, 226: the Rootvault's sap,
+##   289: the Crownless Hall's wine.
 ## Row 94: the boards of a pier (2), the posts under it, packed desert earth (2).
 ## A wet earth bank, a dark lip below the north shore, a light line along the
 ## others. Trees, rocks and plants are in art_scenery.gd; small props (fences,
@@ -16,6 +17,7 @@ const LAVA_ROW: int = 39
 const BILE_ROW: int = 171
 const HONEY_ROW: int = 225
 const SAP_ROW: int = 226
+const WINE_ROW: int = 289
 const BOARDS_ROW: int = 94
 ## Bank shadow, shallow rim, open water, ripple (scenery.gpl).
 const WATER_KEYS: Array[String] = ["water0", "water3", "water2", "water4"]
@@ -24,6 +26,7 @@ const LAVA_KEYS: Array[String] = ["lava0", "lava4", "lava2", "lava3"]
 const BILE_KEYS: Array[String] = ["bile0", "bile1", "bile2", "bile3"]
 const HONEY_KEYS: Array[String] = ["honey0", "honey1", "honey2", "honey3"]
 const SAP_KEYS: Array[String] = ["sap0", "sap1", "sap2", "sap3"]
+const WINE_KEYS: Array[String] = ["wine0", "wine1", "wine2", "wine3"]
 ## Ripples: x, y, length.
 const RIPPLES: Array[Vector3i] = [Vector3i(3, 5, 4), Vector3i(10, 12, 3)]
 
@@ -42,6 +45,7 @@ func paint() -> void:
 		_water(mask, BILE_ROW, BILE_KEYS)
 		_water(mask, HONEY_ROW, HONEY_KEYS)
 		_water(mask, SAP_ROW, SAP_KEYS)
+		_water(mask, WINE_ROW, WINE_KEYS)
 	for variant: int in 2:
 		_boards(variant)
 		_packed_earth(variant)

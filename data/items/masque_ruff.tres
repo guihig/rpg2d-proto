@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_5xr51"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_cckc0"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_12mpt"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_qn0a3"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ebh4s"]
+atlas = ExtResource("2_cckc0")
+region = Rect2(16, 4800, 16, 16)
+
+[sub_resource type="Resource" id="Resource_jrd7r"]
+script = ExtResource("3_12mpt")
+stat = &"magic"
+flat = 6.0
+
+[sub_resource type="Resource" id="Resource_loybc"]
+script = ExtResource("3_12mpt")
+stat = &"defense"
+flat = 6.0
+
+[sub_resource type="Resource" id="Resource_upiau"]
+script = ExtResource("3_12mpt")
+stat = &"max_mp"
+flat = 18.0
+
+[resource]
+script = ExtResource("4_qn0a3")
+slot = 4
+modifiers = Array[ExtResource("3_12mpt")]([SubResource("Resource_jrd7r"), SubResource("Resource_loybc"), SubResource("Resource_upiau")])
+affix_pool = ExtResource("1_5xr51")
+look = &"masque_ruff"
+set_id = &"masque"
+tier = 3
+dropped_by = "Master Sippet"
+id = &"masque_ruff"
+display_name = "Masque Ruff"
+icon = SubResource("AtlasTexture_ebh4s")
+rarity = 3
+value = 450
+description = "Your head, served on a very good plate."

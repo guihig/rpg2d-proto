@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="LootTable" format=3]
+
+[ext_resource type="Script" path="res://src/items/loot_entry.gd" id="1_ktxwb"]
+[ext_resource type="Resource" path="res://data/loot_tables/potions_marches.tres" id="2_41x1e"]
+[ext_resource type="Resource" path="res://data/loot_tables/gear_marches.tres" id="3_jth80"]
+[ext_resource type="Script" path="res://src/items/loot_table.gd" id="4_ldl7d"]
+
+[sub_resource type="Resource" id="Resource_tot3m"]
+script = ExtResource("1_ktxwb")
+sub_table = ExtResource("2_41x1e")
+weight = 3
+
+[sub_resource type="Resource" id="Resource_0ujk2"]
+script = ExtResource("1_ktxwb")
+sub_table = ExtResource("3_jth80")
+weight = 3
+
+[resource]
+script = ExtResource("4_ldl7d")
+nothing_weight = 18
+entries = Array[ExtResource("1_ktxwb")]([SubResource("Resource_tot3m"), SubResource("Resource_0ujk2")])

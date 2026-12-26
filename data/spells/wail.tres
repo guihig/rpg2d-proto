@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="SpellData" format=3]
+
+[ext_resource type="Resource" path="res://data/patterns/mourner_wail.tres" id="1_skqbc"]
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="2_roysl"]
+
+[resource]
+script = ExtResource("2_roysl")
+id = &"wail"
+display_name = "Wail"
+cast_time = 1.5
+cooldown = 6.0
+pattern = ExtResource("1_skqbc")
+power = 2.2
+density = 1.35

@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_4h6wf"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_e2iwb"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_p84wg"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_8xji2"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_doqtk"]
+atlas = ExtResource("2_e2iwb")
+region = Rect2(32, 4752, 16, 16)
+
+[sub_resource type="Resource" id="Resource_uyt1w"]
+script = ExtResource("3_p84wg")
+stat = &"attack"
+flat = 24.0
+
+[sub_resource type="Resource" id="Resource_ehu57"]
+script = ExtResource("3_p84wg")
+stat = &"crit_multiplier"
+flat = 0.22
+
+[resource]
+script = ExtResource("4_8xji2")
+weapon_type = &"axe"
+modifiers = Array[ExtResource("3_p84wg")]([SubResource("Resource_uyt1w"), SubResource("Resource_ehu57")])
+affix_pool = ExtResource("1_4h6wf")
+tier = 3
+dropped_by = "Both Sides"
+id = &"heads_or_heads"
+display_name = "Heads or Heads"
+icon = SubResource("AtlasTexture_doqtk")
+rarity = 3
+value = 450
+description = "Two edges, two armies, one outcome."

@@ -12,4 +12,6 @@ const CONTENT: Array[GDScript] = [
 	preload("res://tools/content/hive_content.gd"),
 	preload("res://tools/content/vault_content.gd"),
 	preload("res://tools/content/kiln_content.gd"),
+	preload("res://tools/content/barrow_content.gd"),
+	preload("res://tools/content/hall_content.gd"),
 ]

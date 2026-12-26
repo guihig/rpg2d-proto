@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="GearSetData" format=3]
+
+[ext_resource type="Script" path="res://src/items/equipment/set_bonus.gd" id="1_h7vlh"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="2_wvhn7"]
+[ext_resource type="Script" path="res://src/items/equipment/gear_set_data.gd" id="3_rrk1s"]
+
+[sub_resource type="Resource" id="Resource_fwug4"]
+script = ExtResource("2_wvhn7")
+stat = &"max_mp"
+flat = 26.0
+
+[sub_resource type="Resource" id="Resource_0sm77"]
+script = ExtResource("2_wvhn7")
+stat = &"max_hp"
+flat = 20.0
+
+[sub_resource type="Resource" id="Resource_616ls"]
+script = ExtResource("1_h7vlh")
+modifiers = Array[ExtResource("2_wvhn7")]([SubResource("Resource_fwug4"), SubResource("Resource_0sm77")])
+
+[sub_resource type="Resource" id="Resource_u0c32"]
+script = ExtResource("2_wvhn7")
+stat = &"power"
+percent = 0.08
+
+[sub_resource type="Resource" id="Resource_m50ue"]
+script = ExtResource("1_h7vlh")
+pieces = 3
+modifiers = Array[ExtResource("2_wvhn7")]([SubResource("Resource_u0c32")])
+specials = Dictionary[StringName, float]({
+&"heal_on_kill": 0.03,
+&"skill_cooldown": -0.1
+})
+text = "Skills are ready 10% sooner and every kill heals 3% of your life."
+
+[resource]
+script = ExtResource("3_rrk1s")
+id = &"mourning"
+display_name = "Mourning"
+pieces = Array[StringName]([&"mourning_veil", &"mourning_mantle", &"mourning_robe", &"mourning_slippers"])
+bonuses = Array[ExtResource("1_h7vlh")]([SubResource("Resource_616ls"), SubResource("Resource_m50ue")])

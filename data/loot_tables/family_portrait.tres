@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="LootTable" format=3]
+
+[ext_resource type="Script" path="res://src/items/loot_entry.gd" id="1_cq88x"]
+[ext_resource type="Resource" path="res://data/items/standing_boots.tres" id="2_fn4ag"]
+[ext_resource type="Resource" path="res://data/items/livery_pumps.tres" id="3_ntsye"]
+[ext_resource type="Resource" path="res://data/items/masque_mask.tres" id="4_arh3h"]
+[ext_resource type="Resource" path="res://data/items/family_likeness.tres" id="5_71h0j"]
+[ext_resource type="Resource" path="res://data/items/last_varnish.tres" id="6_wdnif"]
+[ext_resource type="Script" path="res://src/items/loot_table.gd" id="7_m821e"]
+
+[sub_resource type="Resource" id="Resource_fqjm4"]
+script = ExtResource("1_cq88x")
+item = ExtResource("2_fn4ag")
+
+[sub_resource type="Resource" id="Resource_0qhms"]
+script = ExtResource("1_cq88x")
+item = ExtResource("3_ntsye")
+
+[sub_resource type="Resource" id="Resource_wk253"]
+script = ExtResource("1_cq88x")
+item = ExtResource("4_arh3h")
+
+[sub_resource type="Resource" id="Resource_mxcne"]
+script = ExtResource("1_cq88x")
+item = ExtResource("5_71h0j")
+
+[sub_resource type="Resource" id="Resource_oc12e"]
+script = ExtResource("1_cq88x")
+item = ExtResource("6_wdnif")
+
+[resource]
+script = ExtResource("7_m821e")
+personal = true
+entries = Array[ExtResource("1_cq88x")]([SubResource("Resource_fqjm4"), SubResource("Resource_0qhms"), SubResource("Resource_wk253"), SubResource("Resource_mxcne"), SubResource("Resource_oc12e")])

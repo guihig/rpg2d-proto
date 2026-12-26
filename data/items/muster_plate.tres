@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_tcfs7"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_jqabm"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_aq6sn"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_pwrcn"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cxjxp"]
+atlas = ExtResource("2_jqabm")
+region = Rect2(32, 4784, 16, 16)
+
+[sub_resource type="Resource" id="Resource_kkkwj"]
+script = ExtResource("3_aq6sn")
+stat = &"defense"
+flat = 26.0
+
+[sub_resource type="Resource" id="Resource_75rgb"]
+script = ExtResource("3_aq6sn")
+stat = &"attack"
+flat = 5.0
+
+[sub_resource type="Resource" id="Resource_5mrqv"]
+script = ExtResource("3_aq6sn")
+stat = &"max_hp"
+flat = 24.0
+
+[resource]
+script = ExtResource("4_pwrcn")
+slot = 5
+modifiers = Array[ExtResource("3_aq6sn")]([SubResource("Resource_kkkwj"), SubResource("Resource_75rgb"), SubResource("Resource_5mrqv")])
+affix_pool = ExtResource("1_tcfs7")
+look = &"muster_plate"
+set_id = &"muster"
+tier = 3
+dropped_by = "the Unburied War"
+id = &"muster_plate"
+display_name = "Muster Plate"
+icon = SubResource("AtlasTexture_cxjxp")
+rarity = 3
+value = 450
+description = "It has been buried twice and is not finished."

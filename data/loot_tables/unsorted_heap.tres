@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="LootTable" format=3]
+
+[ext_resource type="Script" path="res://src/items/loot_entry.gd" id="1_vngjd"]
+[ext_resource type="Resource" path="res://data/loot_tables/potions_marches.tres" id="2_bu7ad"]
+[ext_resource type="Resource" path="res://data/loot_tables/gear_marches.tres" id="3_yhf8b"]
+[ext_resource type="Resource" path="res://data/items/wolfram_ore.tres" id="4_1gfu6"]
+[ext_resource type="Script" path="res://src/items/loot_table.gd" id="5_nef3l"]
+
+[sub_resource type="Resource" id="Resource_2v37c"]
+script = ExtResource("1_vngjd")
+sub_table = ExtResource("2_bu7ad")
+weight = 3
+
+[sub_resource type="Resource" id="Resource_stn3j"]
+script = ExtResource("1_vngjd")
+sub_table = ExtResource("3_yhf8b")
+weight = 3
+
+[sub_resource type="Resource" id="Resource_rcajn"]
+script = ExtResource("1_vngjd")
+item = ExtResource("4_1gfu6")
+weight = 2
+max_count = 2
+
+[resource]
+script = ExtResource("5_nef3l")
+nothing_weight = 10
+entries = Array[ExtResource("1_vngjd")]([SubResource("Resource_2v37c"), SubResource("Resource_stn3j"), SubResource("Resource_rcajn")])

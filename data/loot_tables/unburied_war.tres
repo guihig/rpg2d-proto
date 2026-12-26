@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="LootTable" format=3]
+
+[ext_resource type="Script" path="res://src/items/loot_entry.gd" id="1_1msme"]
+[ext_resource type="Resource" path="res://data/items/muster_plate.tres" id="2_trck7"]
+[ext_resource type="Resource" path="res://data/items/muster_boots.tres" id="3_oev5s"]
+[ext_resource type="Resource" path="res://data/items/mourning_veil.tres" id="4_6t8ab"]
+[ext_resource type="Resource" path="res://data/items/mourning_robe.tres" id="5_euw40"]
+[ext_resource type="Resource" path="res://data/items/vigil_taper.tres" id="6_ak27y"]
+[ext_resource type="Resource" path="res://data/items/next_of_kin.tres" id="7_ok6ve"]
+[ext_resource type="Resource" path="res://data/items/heartdrum_mace.tres" id="8_t75ht"]
+[ext_resource type="Script" path="res://src/items/loot_table.gd" id="9_wf5f6"]
+
+[sub_resource type="Resource" id="Resource_8u66u"]
+script = ExtResource("1_1msme")
+item = ExtResource("2_trck7")
+
+[sub_resource type="Resource" id="Resource_n5qqq"]
+script = ExtResource("1_1msme")
+item = ExtResource("3_oev5s")
+
+[sub_resource type="Resource" id="Resource_i6ifk"]
+script = ExtResource("1_1msme")
+item = ExtResource("4_6t8ab")
+
+[sub_resource type="Resource" id="Resource_w7kbe"]
+script = ExtResource("1_1msme")
+item = ExtResource("5_euw40")
+
+[sub_resource type="Resource" id="Resource_q0a5l"]
+script = ExtResource("1_1msme")
+item = ExtResource("6_ak27y")
+
+[sub_resource type="Resource" id="Resource_8ghmw"]
+script = ExtResource("1_1msme")
+item = ExtResource("7_ok6ve")
+
+[sub_resource type="Resource" id="Resource_2npju"]
+script = ExtResource("1_1msme")
+item = ExtResource("8_t75ht")
+
+[resource]
+script = ExtResource("9_wf5f6")
+personal = true
+entries = Array[ExtResource("1_1msme")]([SubResource("Resource_8u66u"), SubResource("Resource_n5qqq"), SubResource("Resource_i6ifk"), SubResource("Resource_w7kbe"), SubResource("Resource_q0a5l"), SubResource("Resource_8ghmw"), SubResource("Resource_2npju")])

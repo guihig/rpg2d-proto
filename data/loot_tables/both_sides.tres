@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="LootTable" format=3]
+
+[ext_resource type="Script" path="res://src/items/loot_entry.gd" id="1_6rxbu"]
+[ext_resource type="Resource" path="res://data/items/muster_pauldrons.tres" id="2_ilbmu"]
+[ext_resource type="Resource" path="res://data/items/mourning_mantle.tres" id="3_cekyu"]
+[ext_resource type="Resource" path="res://data/items/heads_or_heads.tres" id="4_uaelc"]
+[ext_resource type="Resource" path="res://data/items/last_leave.tres" id="5_jioew"]
+[ext_resource type="Resource" path="res://data/items/sewn_standard.tres" id="6_oevop"]
+[ext_resource type="Resource" path="res://data/items/return_fire.tres" id="7_ia83f"]
+[ext_resource type="Script" path="res://src/items/loot_table.gd" id="8_bsalx"]
+
+[sub_resource type="Resource" id="Resource_u403g"]
+script = ExtResource("1_6rxbu")
+item = ExtResource("2_ilbmu")
+
+[sub_resource type="Resource" id="Resource_xl0t1"]
+script = ExtResource("1_6rxbu")
+item = ExtResource("3_cekyu")
+
+[sub_resource type="Resource" id="Resource_bqqig"]
+script = ExtResource("1_6rxbu")
+item = ExtResource("4_uaelc")
+
+[sub_resource type="Resource" id="Resource_q6jxf"]
+script = ExtResource("1_6rxbu")
+item = ExtResource("5_jioew")
+
+[sub_resource type="Resource" id="Resource_0lcuu"]
+script = ExtResource("1_6rxbu")
+item = ExtResource("6_oevop")
+
+[sub_resource type="Resource" id="Resource_6ta22"]
+script = ExtResource("1_6rxbu")
+item = ExtResource("7_ia83f")
+
+[resource]
+script = ExtResource("8_bsalx")
+personal = true
+entries = Array[ExtResource("1_6rxbu")]([SubResource("Resource_u403g"), SubResource("Resource_xl0t1"), SubResource("Resource_bqqig"), SubResource("Resource_q6jxf"), SubResource("Resource_0lcuu"), SubResource("Resource_6ta22")])

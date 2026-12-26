@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_gn7yw"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_jbrsf"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_dyut0"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_sbdy1"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d5wcu"]
+atlas = ExtResource("2_jbrsf")
+region = Rect2(208, 4784, 16, 16)
+
+[sub_resource type="Resource" id="Resource_h3tl7"]
+script = ExtResource("3_dyut0")
+stat = &"defense"
+flat = 9.0
+
+[sub_resource type="Resource" id="Resource_luq1f"]
+script = ExtResource("3_dyut0")
+stat = &"attack"
+flat = 5.0
+
+[sub_resource type="Resource" id="Resource_rtdu5"]
+script = ExtResource("3_dyut0")
+stat = &"crit_multiplier"
+flat = 0.12
+
+[resource]
+script = ExtResource("4_sbdy1")
+slot = 4
+modifiers = Array[ExtResource("3_dyut0")]([SubResource("Resource_h3tl7"), SubResource("Resource_luq1f"), SubResource("Resource_rtdu5")])
+affix_pool = ExtResource("1_gn7yw")
+look = &"livery_epaulettes"
+set_id = &"livery"
+tier = 3
+dropped_by = "the Herald of Nobody"
+id = &"livery_epaulettes"
+display_name = "Livery Epaulettes"
+icon = SubResource("AtlasTexture_d5wcu")
+rarity = 3
+value = 450
+description = "Somebody of no rank at all, magnificently."

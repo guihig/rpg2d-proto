@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Resource" path="res://data/loot_tables/mourner.tres" id="1_albbg"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_xuhnc"]
+[ext_resource type="Script" path="res://src/entities/enemies/enemy_data.gd" id="3_2elx3"]
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="4_uyvj7"]
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="5_bwkf1"]
+[ext_resource type="Resource" path="res://data/spells/get_up.tres" id="5_uyvj7"]
+[ext_resource type="Resource" path="res://data/spells/wail.tres" id="6_bwkf1"]
+[ext_resource type="Resource" path="res://data/spells/sob.tres" id="7_4eew3"]
+
+[sub_resource type="Resource" id="Resource_4eew3"]
+script = ExtResource("5_bwkf1")
+max_hp = 526
+attack = 9
+defense = 7
+move_speed = 42.0
+crit_chance = 0.0
+
+[resource]
+script = ExtResource("3_2elx3")
+id = &"mourner"
+display_name = "Mourner"
+roles = 4
+voice = &"spirit"
+stats = SubResource("Resource_4eew3")
+xp = 74
+skill_xp_scale = 0.14
+level = 18
+loot_table = ExtResource("1_albbg")
+gold_min = 19
+gold_max = 36
+gold_chance = 0.6
+aggro_range = 155.0
+leash_range = 250.0
+attack_range = 145.0
+attack_cooldown = 1.4
+preferred_distance = 100.0
+spells = Array[ExtResource("4_uyvj7")]([ExtResource("5_uyvj7"), ExtResource("6_bwkf1"), ExtResource("7_4eew3")])

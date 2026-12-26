@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="SpellData" format=3]
+
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="1_7ur0k"]
+
+[resource]
+script = ExtResource("1_7ur0k")
+id = &"red_or_red"
+display_name = "Red or Red?"
+kind = 1
+cast_time = 1.5
+cooldown = 8.0
+power = 2.2
+density = 1.35
+count = 6
+lasts = 3.0
+slow = 0.4
+damage = 22
+tint = Color(1, 0.42, 0.55, 1)

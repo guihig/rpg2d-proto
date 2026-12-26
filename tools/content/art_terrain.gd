@@ -29,6 +29,8 @@ extends RefCounted
 ##           Gullet, row 156: their plain tiles;
 ##   rows 216-217 / 221-222: of the Honeyed Door, 218-219 / 223-224: of the
 ##           Rootvault, row 220: their plain tiles;
+##   rows 280-281 / 285-286: of the Muster Barrow, 282-283 / 287-288: of the
+##           Crownless Hall, row 284: their plain tiles;
 ##   rows 240 / 245: of the Kiln (cobbles 241 / 246), row 244: its plain tiles
 ## Each terrain has two variants (VARIANT_OFFSET rows apart) with different
 ## noise. The noise fades out near tile borders, so any variant meets any other
@@ -105,6 +107,8 @@ const THEMES: Dictionary[String, Array] = {
 	"hive": [216, Vector2i(0, 220)],
 	"vault": [218, Vector2i(8, 220)],
 	"kiln": [240, Vector2i(0, 244)],
+	"barrow": [280, Vector2i(0, 284)],
+	"hall": [282, Vector2i(8, 284)],
 }
 const THEME_TILES: Array[Vector2i] = [
 	Vector2i(0, 0), Vector2i(0, 1), Vector2i(0, 2), Vector2i(0, 4), Vector2i(1, 4)
@@ -178,6 +182,41 @@ func _paint_theme(theme: String) -> void:
 			_copy(Vector2i(mask, COBBLE_ROW + shift), Vector2i(mask, rows + 1 + shift), swap)
 	for i: int in THEME_TILES.size():
 		_copy(THEME_TILES[i], THEMES[theme][1] + Vector2i(i, 0), swap)
+	if theme == "hall":
+		_paint_palace(rows + 1, THEMES[theme][1].y)
+
+
+## The Crownless Hall is still a palace: squares of marble, and a carpet for a road.
+func _paint_palace(carpet_row: int, tile_row: int) -> void:
+	for variant: int in VARIANTS:
+		for mask: int in 16:
+			_carpet(Vector2i(mask, carpet_row + variant * VARIANT_OFFSET), mask)
+	for worn: int in 2:
+		var slot: Vector2i = Vector2i(11 + worn, tile_row)
+		for y: int in TILE:
+			for x: int in TILE:
+				var tone: int = 8 if (x / 8 + y / 8) % 2 == 0 else 7
+				if x % 8 == 7 or y % 8 == 7:
+					tone = 6
+				elif (x + y) % 16 == 3 and x % 8 < 4:
+					tone += 1
+				if worn == 1 and absi(x - y / 2 - 4) < 1 and y > 2 and y < 12:
+					tone = 6
+				_b.call(&"put", slot, x, y, "hall%d" % tone)
+
+
+## Red, with a gold line a step in from its edge.
+func _carpet(slot: Vector2i, mask: int) -> void:
+	for y: int in TILE:
+		for x: int in TILE:
+			var f: float = _field(mask, x, y, 3, 0.0)
+			var key: String = "."
+			if f > 0.5:
+				key = "carpet0" if f < 0.58 else ("carpet4" if f < 0.7 else "carpet2")
+				if f >= 0.7:
+					var weave: int = absi(x % 8 - 4) + absi(y % 8 - 4)
+					key = "carpet3" if weave == 3 else ("carpet1" if weave == 0 else key)
+			_b.call(&"put", slot, x, y, key)
 
 
 func _copy(from: Vector2i, to: Vector2i, swap: Dictionary[int, Color]) -> void:

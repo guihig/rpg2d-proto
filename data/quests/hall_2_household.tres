@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_m2rcb"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_gpbvq"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="3_hkw8x"]
+
+[sub_resource type="Resource" id="Resource_e7yu5"]
+script = ExtResource("1_m2rcb")
+target = &"master_sippet"
+label = "Master Sippet (west)"
+
+[sub_resource type="Resource" id="Resource_4i6xt"]
+script = ExtResource("1_m2rcb")
+target = &"herald_of_nobody"
+label = "The Herald of Nobody (north-east)"
+
+[sub_resource type="Resource" id="Resource_tarft"]
+script = ExtResource("1_m2rcb")
+target = &"family_portrait"
+label = "The Family Portrait (east)"
+
+[resource]
+script = ExtResource("3_hkw8x")
+id = &"hall_2_household"
+title = "Notice to the Household"
+giver = "Housekeeper Winifred"
+objectives = Array[ExtResource("1_m2rcb")]([SubResource("Resource_e7yu5"), SubResource("Resource_4i6xt"), SubResource("Resource_tarft")])
+requires = Array[StringName]([&"hall_1_chairs"])
+offer_lines = PackedStringArray("Three of them are for it, whoever it is up there. The rest of us only work here.", "Sippet tasted the king\'s wine for him. All of it. The Herald announces him, hourly.", "And the family had itself painted, waiting. It\'s still waiting. Mind the frame.")
+reminder_lines = PackedStringArray("Sippet west, the portrait east, the Herald north-east. Two will get you the doors.")
+complete_lines = PackedStringArray("All three? I\'ll have to do the wages again. Don\'t you dare apologize.")
+reward_gold = 1200
+reward_xp = 4200
+reward_gear_rarity = 3
+reward_gear_tier = 3

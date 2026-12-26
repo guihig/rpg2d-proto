@@ -1,7 +1,7 @@
 extends RefCounted
 ## How every enemy fights, for tools/build_content.gd: its roles (EnemyData.roles:
 ## melee, ranged, caster, or two of them), the quick shots it fires and the spells
-## it casts (data/spells/). Runs last, over the enemies the other builders saved.
+## it casts (enemy_spells.gd; data/spells/). Runs last, over the enemies the other builders saved.
 ##
 ## The rule: whoever is a caster has at least one spell the player can interrupt,
 ## and nobody else does, because the nameplate's color promises exactly that. A
@@ -12,12 +12,13 @@ extends RefCounted
 ## underfoot). Pure casters do nothing while their spells are locked. Interrupts
 ## are ready every 8-16 s (skill_content.gd), so not every cast can be broken.
 
+const EnemySpells = preload("res://tools/content/enemy_spells.gd")
+
 const MELEE: int = EnemyData.MELEE
 const RANGED: int = EnemyData.RANGED
 const CASTER: int = EnemyData.CASTER
 const BOLTS: SpellData.Kind = SpellData.Kind.BOLTS
 const GROUND: SpellData.Kind = SpellData.Kind.GROUND
-const MEND: SpellData.Kind = SpellData.Kind.MEND
 const SPECIAL: SpellData.Kind = SpellData.Kind.SPECIAL
 
 ## Damage of a cast that gets through, against the same shots as a quick attack.
@@ -163,6 +164,16 @@ const TOUGHNESS: Dictionary[StringName, int] = {
 	&"crownhart": 10,
 	&"kingless": 18,
 	&"magister": 10,
+	&"barrow_pikeman": 14,
+	&"mound_archer": 9,
+	&"mourner": 10,
+	&"rattlebone": 7,
+	&"unsorted_heap": 12,
+	&"standing_armor": 16,
+	&"footman": 9,
+	&"courtier": 10,
+	&"footstool": 7,
+	&"stacked_chairs": 13,
 }
 ## A tougher enemy is worth more XP, by this share of how much longer it lives.
 const TOUGH_XP: float = 0.09
@@ -285,6 +296,16 @@ const ROLES: Dictionary[StringName, int] = {
 	&"crownhart": MELEE,
 	&"kingless": MELEE,
 	&"magister": CASTER,
+	&"barrow_pikeman": MELEE,
+	&"mound_archer": RANGED,
+	&"mourner": CASTER,
+	&"rattlebone": MELEE,
+	&"unsorted_heap": CASTER,
+	&"standing_armor": MELEE,
+	&"footman": RANGED,
+	&"courtier": CASTER,
+	&"footstool": MELEE,
+	&"stacked_chairs": CASTER,
 	&"old_bellows": MELEE,
 	&"sister_vitrine": CASTER | RANGED,
 	&"twelfth_attempt": MELEE,
@@ -296,6 +317,13 @@ const ROLES: Dictionary[StringName, int] = {
 	&"mother_static": MELEE | CASTER,
 	&"twice_struck": MELEE | CASTER,
 	&"taproot": MELEE | CASTER,
+	&"sergeant_tally": MELEE | CASTER,
+	&"both_sides": MELEE | CASTER,
+	&"unburied_war": MELEE | CASTER,
+	&"master_sippet": MELEE | CASTER,
+	&"herald_of_nobody": CASTER,
+	&"family_portrait": MELEE | CASTER,
+	&"nobody_first": MELEE | CASTER,
 	&"clapperclaw": MELEE,
 	&"drowned_organist": CASTER,
 	&"thirteenth_bell": MELEE | CASTER,
@@ -429,6 +457,16 @@ const VOICES: Dictionary[StringName, StringName] = {
 	&"crownhart": &"beast",
 	&"kingless": &"stone",
 	&"magister": &"folk",
+	&"barrow_pikeman": &"folk",
+	&"mound_archer": &"folk",
+	&"mourner": &"spirit",
+	&"rattlebone": &"stone",
+	&"unsorted_heap": &"stone",
+	&"standing_armor": &"stone",
+	&"footman": &"folk",
+	&"courtier": &"folk",
+	&"footstool": &"critter",
+	&"stacked_chairs": &"critter",
 	&"old_bellows": &"beast",
 	&"sister_vitrine": &"spirit",
 	&"twelfth_attempt": &"stone",
@@ -440,6 +478,13 @@ const VOICES: Dictionary[StringName, StringName] = {
 	&"mother_static": &"beast",
 	&"twice_struck": &"spirit",
 	&"taproot": &"plant",
+	&"sergeant_tally": &"folk",
+	&"both_sides": &"folk",
+	&"unburied_war": &"stone",
+	&"master_sippet": &"folk",
+	&"herald_of_nobody": &"folk",
+	&"family_portrait": &"spirit",
+	&"nobody_first": &"spirit",
 }
 ## Enemy id -> the patterns (data/patterns/) of its quick shots.
 const SHOTS: Dictionary[StringName, Array] = {
@@ -465,442 +510,8 @@ const SHOTS: Dictionary[StringName, Array] = {
 	&"pipkin": ["pipkin_toss"],
 	&"volleyer": ["volley_flight"],
 	&"gallowcrow": ["crow_feathers"],
-}
-## Enemy id -> its spells, the most wanted first:
-## [id, name, kind, cast seconds, own cooldown, {field: value}].
-const SPELLS: Dictionary[StringName, Array] = {
-	&"dewling": [["dew_burst", "Dew Burst", BOLTS, 1.6, 5.0, {"pattern": "dewling_ring"}]],
-	&"wisp":
-	[
-		["kindle", "Kindle", MEND, 1.8, 9.0, {"heal_share": 0.6, "reach": 110.0}],
-		["pale_ring", "Pale Ring", BOLTS, 1.4, 5.0, {"pattern": "wisp_ring"}],
-	],
-	&"cinder_imp": [["fire_coil", "Fire Coil", BOLTS, 1.2, 4.5, {"pattern": "cinder_spiral"}]],
-	&"lampless_chanter":
-	[
-		["mending_verse", "Mending Verse", MEND, 2.0, 9.0, {"heal_share": 0.7, "reach": 140.0}],
-		["dirge", "Dirge", BOLTS, 1.6, 6.0, {"pattern": "chanter_ring"}],
-		["low_hymn", "Low Hymn", BOLTS, 1.0, 0.0, {"pattern": "chanter_hymn"}],
-	],
-	&"hollow_shade":
-	[
-		["hollow_spiral", "Hollow Spiral", BOLTS, 1.6, 6.0, {"pattern": "shade_spiral"}],
-		["umbral_burst", "Umbral Burst", BOLTS, 1.0, 0.0, {"pattern": "shade_burst"}],
-	],
-	&"marsh_shade":
-	[
-		[
-			"grasping_mire",
-			"Grasping Mire",
-			GROUND,
-			1.5,
-			9.0,
-			{"count": 4, "lasts": 4.0, "slow": 0.45, "damage": 3, "tint": Color(0.45, 0.9, 0.55)}
-		],
-		["fen_spiral", "Fen Spiral", BOLTS, 1.4, 0.0, {"pattern": "marsh_spiral"}],
-	],
-	&"marrow_piper":
-	[
-		["marrow_round", "Marrow Round", BOLTS, 1.7, 6.0, {"pattern": "piper_round"}],
-		["bone_scale", "Bone Scale", BOLTS, 1.0, 0.0, {"pattern": "piper_scale"}],
-	],
-	&"ashbound":
-	[
-		[
-			"ash_eruption",
-			"Ash Eruption",
-			GROUND,
-			1.4,
-			9.0,
-			{"count": 6, "damage": 7, "spread": 44.0, "reach": 140.0}
-		]
-	],
-	&"frondling":
-	[
-		["green_mending", "Green Mending", MEND, 2.0, 9.0, {"heal_share": 0.6, "reach": 130.0}],
-		["seed_rain", "Seed Rain", BOLTS, 1.4, 0.0, {"pattern": "frondling_seeds"}],
-	],
-	&"sand_wraith":
-	[
-		[
-			"quicksand",
-			"Quicksand",
-			GROUND,
-			1.4,
-			9.0,
-			{"count": 4, "lasts": 4.0, "slow": 0.5, "damage": 8, "tint": Color(0.95, 0.75, 0.35)}
-		],
-		["sandstorm", "Sandstorm", BOLTS, 1.6, 6.0, {"pattern": "wraith_storm"}],
-		["dry_gust", "Dry Gust", BOLTS, 1.0, 0.0, {"pattern": "wraith_gust"}],
-	],
-	&"sun_acolyte":
-	[
-		[
-			"high_noon",
-			"High Noon",
-			GROUND,
-			1.6,
-			9.0,
-			{
-				"count": 6,
-				"damage": 17,
-				"spread": 46.0,
-				"reach": 145.0,
-				"tint": Color(1.0, 0.85, 0.3)
-			}
-		],
-		["blinding_ring", "Blinding Ring", BOLTS, 1.5, 6.0, {"pattern": "acolyte_ring"}],
-		["glare", "Glare", BOLTS, 1.0, 0.0, {"pattern": "acolyte_glare"}],
-	],
-	&"kelpwife":
-	[
-		["low_lullaby", "Low Tide Lullaby", MEND, 1.9, 9.0, {"heal_share": 0.6, "reach": 130.0}],
-		[
-			"kelp_snare",
-			"Kelp Snare",
-			GROUND,
-			1.4,
-			7.0,
-			{"count": 4, "lasts": 4.0, "slow": 0.45, "damage": 3, "tint": Color(0.35, 0.8, 0.6)}
-		],
-		["brack_spit", "Brack Spit", BOLTS, 1.0, 0.0, {"pattern": "kelpwife_brack"}],
-	],
-	&"tollshade":
-	[
-		["third_bell", "The Third Bell", BOLTS, 1.7, 6.5, {"pattern": "toll_ring"}],
-		["undertoll", "Undertoll", BOLTS, 1.0, 0.0, {"pattern": "toll_echo"}],
-	],
-	&"squall":
-	[
-		[
-			"stormcall",
-			"Stormcall",
-			GROUND,
-			1.6,
-			9.0,
-			{
-				"count": 6,
-				"damage": 13,
-				"spread": 46.0,
-				"reach": 145.0,
-				"tint": Color(0.6, 0.85, 1.0)
-			}
-		],
-		["howling_gale", "Howling Gale", BOLTS, 1.5, 6.0, {"pattern": "squall_howl"}],
-		["sleet", "Sleet", BOLTS, 1.0, 0.0, {"pattern": "squall_sleet"}],
-	],
-	&"petalmoth":
-	[
-		[
-			"drowsy_pollen",
-			"Drowsy Pollen",
-			GROUND,
-			1.5,
-			8.0,
-			{"count": 4, "lasts": 4.0, "slow": 0.5, "damage": 5, "tint": Color(1.0, 0.7, 0.8)}
-		],
-		["petal_storm", "Petal Storm", BOLTS, 1.6, 6.0, {"pattern": "moth_storm"}],
-		["flutter", "Flutter", BOLTS, 1.0, 0.0, {"pattern": "moth_flutter"}],
-	],
-	&"drumhand":
-	[
-		["heartbeat", "Heartbeat", MEND, 1.9, 9.0, {"heal_share": 0.6, "reach": 135.0}],
-		["deep_drum", "The Deep Drum", BOLTS, 1.6, 6.0, {"pattern": "drum_ring"}],
-		["drumroll", "Drumroll", BOLTS, 1.0, 0.0, {"pattern": "drum_roll"}],
-	],
-	&"sparktoad":
-	[
-		[
-			"call_the_sky",
-			"Call the Sky",
-			GROUND,
-			1.6,
-			9.0,
-			{
-				"count": 6,
-				"damage": 17,
-				"spread": 46.0,
-				"reach": 145.0,
-				"tint": Color(0.55, 0.8, 1.0)
-			}
-		],
-		["arc", "Round the Pond", BOLTS, 1.5, 6.0, {"pattern": "toad_arc"}],
-		["static", "Static", BOLTS, 1.0, 0.0, {"pattern": "toad_static"}],
-	],
-	&"drowned_keeper":
-	[
-		["still_water", "Still Water", MEND, 2.0, 9.0, {"heal_share": 0.6, "reach": 135.0}],
-		["rising_ring", "Rising Ring", BOLTS, 1.6, 6.0, {"pattern": "keeper_ring"}],
-		["cold_bolt", "Cold Bolt", BOLTS, 1.0, 0.0, {"pattern": "keeper_bolt"}],
-	],
-	&"hour_priest":
-	[
-		[
-			"stolen_minute",
-			"Stolen Minute",
-			GROUND,
-			1.5,
-			9.0,
-			{"count": 5, "lasts": 3.5, "slow": 0.5, "damage": 11, "tint": Color(0.8, 0.55, 1.0)}
-		],
-		["last_bell", "Last Bell", BOLTS, 1.6, 6.0, {"pattern": "priest_ring"}],
-		["counting", "Counting Down", BOLTS, 1.0, 0.0, {"pattern": "priest_minutes"}],
-	],
-	&"spawn_clutch": [["spawn_hatching", "Hatching", SPECIAL, 1.8, 0.0, {}]],
-	&"scarab_urn": [["urn_hatching", "Hatching", SPECIAL, 1.8, 0.0, {}]],
-	&"gnawer_mound": [["dig_out", "Digging Out", SPECIAL, 1.8, 0.0, {}]],
-	&"silk_clutch": [["silk_hatching", "Hatching", SPECIAL, 1.8, 0.0, {}]],
-	&"ember_clutch": [["ember_hatching", "Hatching", SPECIAL, 1.8, 0.0, {}]],
-	&"glimmerjaw": [["false_light", "False Light", BOLTS, 1.5, 6.0, {"pattern": "glimmer_lure"}]],
-	&"sunken_chorister":
-	[
-		["evensong", "Evensong", MEND, 2.0, 9.0, {"heal_share": 0.6, "reach": 135.0}],
-		[
-			"rising_damp",
-			"Rising Damp",
-			GROUND,
-			1.5,
-			8.0,
-			{"count": 4, "lasts": 3.0, "slow": 0.35, "damage": 6, "tint": Color(0.4, 0.8, 0.95)}
-		],
-		["low_verse", "Low Verse", BOLTS, 1.0, 0.0, {"pattern": "chorister_verse"}],
-	],
-	&"brine_witch":
-	[
-		[
-			"undertow",
-			"Undertow",
-			GROUND,
-			1.5,
-			9.0,
-			{"count": 5, "lasts": 3.5, "slow": 0.5, "damage": 11, "tint": Color(0.4, 0.9, 0.85)}
-		],
-		["salt_ring", "Salt Ring", BOLTS, 1.6, 6.0, {"pattern": "witch_ring"}],
-		["brine_bolt", "Brine Bolt", BOLTS, 1.0, 0.0, {"pattern": "witch_bolt"}],
-	],
-	&"barnacle_clutch": [["barnacle_hatching", "Hatching", SPECIAL, 1.8, 0.0, {}]],
-	&"polyp_clutch": [["polyp_hatching", "Budding", SPECIAL, 1.8, 0.0, {}]],
-	&"candlewife":
-	[
-		["relight", "Relight", MEND, 1.9, 9.0, {"heal_share": 0.6, "reach": 130.0}],
-		["halo", "Halo", BOLTS, 1.5, 6.0, {"pattern": "wife_halo"}],
-		["tallow_dart", "Tallow Dart", BOLTS, 1.0, 0.0, {"pattern": "wife_flames"}],
-	],
-	&"stormwick":
-	[
-		[
-			"grounding",
-			"Grounding",
-			GROUND,
-			1.4,
-			8.0,
-			{"count": 5, "lasts": 2.6, "slow": 0.35, "damage": 14, "tint": Color(0.5, 0.82, 1.0)}
-		],
-		["surge", "Surge", BOLTS, 1.5, 6.0, {"pattern": "wick_surge"}],
-		["flicker", "Flicker", BOLTS, 1.0, 0.0, {"pattern": "wick_flicker"}],
-	],
-	&"brood_comb": [["comb_hatching", "Hatching", SPECIAL, 1.8, 0.0, {}]],
-	&"spark_knot": [["knot_hatching", "Shedding", SPECIAL, 1.8, 0.0, {}]],
-	&"glazewright":
-	[
-		["second_firing", "Second Firing", MEND, 2.0, 9.0, {"heal_share": 0.6, "reach": 135.0}],
-		[
-			"hot_glaze",
-			"Hot Glaze",
-			GROUND,
-			1.5,
-			8.0,
-			{"count": 5, "lasts": 2.8, "slow": 0.4, "damage": 13, "tint": Color(0.55, 1.0, 0.92)}
-		],
-		["crackle", "Crackle", BOLTS, 1.5, 6.0, {"pattern": "wright_crackle"}],
-		["drip", "Drip", BOLTS, 1.0, 0.0, {"pattern": "wright_drip"}],
-	],
-	&"greenware": [["green_hatching", "Standing Up", SPECIAL, 1.8, 0.0, {}]],
-	&"hedgewitch":
-	[
-		[
-			"fruit_rot",
-			"Fruit Rot",
-			GROUND,
-			1.5,
-			8.0,
-			{"count": 5, "lasts": 3.5, "slow": 0.5, "damage": 13, "tint": Color(0.85, 0.75, 0.3)}
-		],
-		["leaf_dance", "Leaf Dance", BOLTS, 1.5, 6.0, {"pattern": "hedge_leaves"}],
-		["pinch", "Pinch", BOLTS, 1.0, 0.0, {"pattern": "hedge_pinch"}],
-	],
-	&"bannerman":
-	[
-		["hold_the_line", "Hold the Line", MEND, 1.9, 9.0, {"heal_share": 0.6, "reach": 140.0}],
-		["rally", "Rally", BOLTS, 1.6, 6.0, {"pattern": "banner_ring"}],
-		["bark", "Marching Order", BOLTS, 1.0, 0.0, {"pattern": "banner_bark"}],
-	],
-	&"crowcaller":
-	[
-		["murder", "Murder", BOLTS, 1.6, 6.0, {"pattern": "caller_murder"}],
-		[
-			"pecking_order",
-			"Pecking Order",
-			GROUND,
-			1.5,
-			9.0,
-			{
-				"count": 6,
-				"damage": 24,
-				"spread": 48.0,
-				"reach": 150.0,
-				"tint": Color(0.75, 0.5, 1.0)
-			}
-		],
-		["caw", "Caw", BOLTS, 1.0, 0.0, {"pattern": "caller_caw"}],
-	],
-	&"magister":
-	[
-		[
-			"new_law",
-			"New Law",
-			GROUND,
-			1.6,
-			9.0,
-			{
-				"count": 7,
-				"damage": 28,
-				"spread": 50.0,
-				"reach": 155.0,
-				"tint": Color(1.0, 0.85, 0.35)
-			}
-		],
-		["regalia", "Regalia", BOLTS, 1.6, 6.0, {"pattern": "magister_regalia"}],
-		["objection", "Objection", BOLTS, 1.0, 0.0, {"pattern": "magister_shard"}],
-	],
-}
-## Boss id -> its attacks with a cast bar: [attack, name, cast seconds, breakable].
-const BOSS_CASTS: Dictionary[StringName, Array] = {
-	&"gnawjaw": [["slam", "Ground Crush", 0.9, false]],
-	&"rootknot": [["ring", "Thorn Chorus", 1.3, true], ["spiral", "Strangling Bloom", 1.5, true]],
-	&"overburden": [["hazard", "Cave-In", 1.4, true], ["slam", "Timber Fall", 0.95, false]],
-	&"threadmother": [["hazard", "Web Weaving", 1.3, true], ["summon", "Brood Call", 1.5, true]],
-	&"lantern_eater":
-	[["ring", "Swallowed Light", 1.3, true], ["spiral", "Dark Between", 1.5, true]],
-	&"drowned_bellringer":
-	[["ring", "Drowned Toll", 1.4, true], ["slam", "Anvil Swing", 0.9, false]],
-	&"pale_regent":
-	[
-		["ring", "Lamps Out", 1.4, true],
-		["spiral", "Pale Decree", 1.6, true],
-		["slam", "Scepter Fall", 0.8, false]
-	],
-	&"cinder_maw": [["ring", "Molten Breath", 1.3, true], ["spiral", "Cinder Coil", 1.5, true]],
-	&"ashen_vow": [["slam", "Oathbreaker", 0.7, false]],
-	&"marrow_choir": [["ring", "Bone Chord", 1.3, true], ["spiral", "Marrow Canon", 1.6, true]],
-	&"hollow_warden":
-	[
-		["spiral", "Hollow Litany", 1.5, true],
-		["summon", "Wake the Ashbound", 1.6, true],
-		["slam", "Warden's Weight", 0.8, false]
-	],
-	&"brassback": [["slam", "Shell Drop", 0.85, false]],
-	&"lotus_matron":
-	[
-		["ring", "Lotus Hymn", 1.3, true],
-		["spiral", "Pollen Whirl", 1.5, true],
-		["summon", "Spawning Song", 1.5, true]
-	],
-	&"cupbearer":
-	[
-		["ring", "Overflow", 1.4, true],
-		["hazard", "The Long Pour", 1.5, true],
-		["slam", "Full Jar", 0.85, false]
-	],
-	&"sunroller": [["slam", "Sunfall", 0.8, false]],
-	&"glasswright": [["ring", "Shatterlight", 1.3, true], ["spiral", "Molten Thread", 1.5, true]],
-	&"wrapped_captain": [["slam", "Last Watch", 0.7, false]],
-	&"king_of_hours":
-	[
-		["ring", "Twelve Strokes", 1.4, true],
-		["spiral", "The Hands Turn", 1.6, true],
-		["hazard", "Running Out", 1.5, true],
-		["slam", "Midnight", 0.85, false]
-	],
-	&"clapperclaw": [["slam", "Tenor Drop", 0.85, false]],
-	&"drowned_organist":
-	[
-		["ring", "Full Organ", 1.3, true],
-		["spiral", "Drowned Fugue", 1.5, true],
-		["hazard", "Pedal Point", 1.4, true]
-	],
-	&"thirteenth_bell":
-	[
-		["ring", "The Thirteenth Stroke", 1.4, true],
-		["hazard", "Ring Them Down", 1.5, true],
-		["slam", "Dead Weight", 0.85, false]
-	],
-	&"long_moray": [["slam", "Death Roll", 0.75, false]],
-	&"maiden_prow":
-	[
-		["spiral", "Song of Landfall", 1.6, true],
-		["hazard", "Come Closer", 1.4, true],
-		["slam", "Bow Wave", 0.85, false]
-	],
-	&"ninth_mate": [["slam", "Anchor Away", 0.75, false], ["hazard", "Clear the Deck", 1.2, false]],
-	&"old_hunger":
-	[
-		["spiral", "The Lantern Turns", 1.6, true],
-		["hazard", "It Comes Back Up", 1.5, true],
-		["slam", "Swallow", 0.85, false]
-	],
-	&"waxwright":
-	[
-		["hazard", "The Long Pour", 1.4, true],
-		["ring", "All Candles Lit", 1.3, true],
-		["spiral", "Guttering", 1.5, true],
-		["slam", "Seal of the House", 0.85, false]
-	],
-	&"sugarpaw": [["slam", "Pot Lid", 0.8, false]],
-	&"humming_queen":
-	[
-		["spiral", "The Hum", 1.6, true],
-		["ring", "Court Is Called", 1.4, true],
-		["hazard", "Let It Run", 1.4, true],
-		["slam", "Curtsy", 0.8, false]
-	],
-	&"lockkeeper": [["slam", "Lockdown", 0.8, false], ["hazard", "Trip the Wards", 1.2, false]],
-	&"mother_static":
-	[
-		["ring", "Discharge", 1.3, true],
-		["spiral", "Dynamo", 1.5, true],
-		["hazard", "Wet Floor", 1.4, true],
-		["slam", "Belly Flop", 0.85, false]
-	],
-	&"twice_struck":
-	[
-		["spiral", "Third Strike", 1.5, true],
-		["hazard", "Call It Down", 1.2, true],
-		["slam", "Ground Wire", 0.75, false]
-	],
-	&"old_bellows": [["slam", "Stamp", 0.8, false], ["hazard", "Banked Coals", 1.2, false]],
-	&"sister_vitrine":
-	[
-		["ring", "Rose Window", 1.4, true],
-		["spiral", "Drawn Thread", 1.5, true],
-		["hazard", "Wet Glaze", 1.4, true],
-		["slam", "Mind the Glass", 0.8, false]
-	],
-	&"twelfth_attempt": [["slam", "Press Mold", 0.85, false]],
-	&"caught_noon":
-	[
-		["spiral", "The Longest Day", 1.6, true],
-		["ring", "High Noon", 1.4, true],
-		["hazard", "Boil the Sand", 1.5, true],
-		["slam", "Zenith", 0.9, false]
-	],
-	&"taproot":
-	[
-		["spiral", "The Eye Opens", 1.6, true],
-		["ring", "A Thousand Storms", 1.4, true],
-		["hazard", "Upheaval", 1.5, true],
-		["slam", "Take Root", 0.9, false]
-	],
+	&"mound_archer": ["mound_volley"],
+	&"footman": ["footman_plates"],
 }
 
 var _builder: Object
@@ -921,7 +532,7 @@ func apply() -> void:
 		for shot: String in SHOTS.get(id, []):
 			data.patterns.append(_pattern(shot))
 		data.spells.clear()
-		for row: Array in SPELLS.get(id, []):
+		for row: Array in EnemySpells.SPELLS.get(id, []):
 			data.spells.append(_spell(row[0], row[1], row[2], row[3], row[4], row[5]))
 		if TOUGHNESS.has(id):
 			_toughen(data, TOUGHNESS[id])
@@ -960,7 +571,7 @@ func _build_shots() -> void:
 
 func _boss_casts(boss: StringName) -> Dictionary[StringName, SpellData]:
 	var casts: Dictionary[StringName, SpellData] = {}
-	for row: Array in BOSS_CASTS[boss]:
+	for row: Array in EnemySpells.BOSS_CASTS[boss]:
 		casts[StringName(row[0])] = _spell(
 			"%s_%s" % [boss, row[0]], row[1], SPECIAL, row[2], 0.0, {"interruptible": row[3]}
 		)

@@ -75,6 +75,10 @@ region = Rect2(160, 480, 16, 16)
 atlas = ExtResource("sheet")
 region = Rect2(80, 112, 16, 16)
 
+[sub_resource type="AtlasTexture" id="tex_BarrowEntrance"]
+atlas = ExtResource("scenery")
+region = Rect2(352, 976, 48, 48)
+
 [node name="Overworld" type="Node2D"]
 script = ExtResource("overworld")
 land = &"russet_marches"
@@ -1194,6 +1198,23 @@ script = ExtResource("rest")
 position = Vector2(3320.0, -968.0)
 script = ExtResource("rest")
 
+[node name="BarrowEntrance" parent="World" instance=ExtResource("gate")]
+position = Vector2(2328.0, 536.0)
+target_scene = "res://src/world/dungeons/barrow.tscn"
+target_spawn = &"FromHub"
+prompt = "Enter"
+title = "The Muster Barrow"
+behind = false
+texture = SubResource("tex_BarrowEntrance")
+
+[node name="HallEntrance" parent="World" instance=ExtResource("gate")]
+position = Vector2(2760.0, -1512.0)
+target_scene = "res://src/world/dungeons/hall.tscn"
+target_spawn = &"FromHub"
+prompt = "Enter"
+title = "The Crownless Hall"
+behind = false
+
 [node name="Ferry" parent="World" instance=ExtResource("gate")]
 position = Vector2(-232.0, 152.0)
 script = ExtResource("ferry")
@@ -1216,6 +1237,12 @@ position = Vector2(344.0, 248.0)
 
 [node name="Harbor" type="Marker2D" parent="Spawns"]
 position = Vector2(-200.0, 168.0)
+
+[node name="FromBarrow" type="Marker2D" parent="Spawns"]
+position = Vector2(2328.0, 584.0)
+
+[node name="FromHall" type="Marker2D" parent="Spawns"]
+position = Vector2(2760.0, -1480.0)
 
 [node name="WaystoneWindfall" type="Marker2D" parent="Spawns"]
 position = Vector2(344.0, 248.0)
