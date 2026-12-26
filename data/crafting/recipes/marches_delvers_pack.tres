@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_gsahn"]
+[ext_resource type="Resource" path="res://data/items/bramblehog_hide.tres" id="2_abtcx"]
+[ext_resource type="Resource" path="res://data/items/spider_silk.tres" id="3_wo6i2"]
+[ext_resource type="Resource" path="res://data/items/delvers_pack.tres" id="4_4grno"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="5_2aug7"]
+
+[sub_resource type="Resource" id="Resource_hdqb8"]
+script = ExtResource("1_gsahn")
+item = ExtResource("2_abtcx")
+count = 3
+
+[sub_resource type="Resource" id="Resource_tqt2m"]
+script = ExtResource("1_gsahn")
+item = ExtResource("3_wo6i2")
+count = 6
+
+[resource]
+script = ExtResource("5_2aug7")
+id = &"marches_delvers_pack"
+output = ExtResource("4_4grno")
+ingredients = Array[ExtResource("1_gsahn")]([SubResource("Resource_hdqb8"), SubResource("Resource_tqt2m")])
+gold_cost = 60
+skill = &"leatherworking"
+skill_level = 4
+xp = 120

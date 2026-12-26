@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="GatherData" format=3]
+
+[ext_resource type="Resource" path="res://data/items/seed_crowfoot.tres" id="1_fc4cr"]
+[ext_resource type="Resource" path="res://data/items/crowfoot.tres" id="1_l23qg"]
+[ext_resource type="Script" path="res://src/items/gathering/gather_data.gd" id="2_fc4cr"]
+
+[resource]
+script = ExtResource("2_fc4cr")
+id = &"crowfoot"
+display_name = "Crowfoot"
+verb = "Dig up"
+item = ExtResource("1_l23qg")
+skill_level = 20
+xp = 230
+gem = ExtResource("1_fc4cr")
+gem_chance = 0.12
+region = Rect2(32, 4240, 16, 16)
+spent_region = Rect2(176, 480, 16, 16)

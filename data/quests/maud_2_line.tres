@@ -1,0 +1,40 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_5y7cr"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_yjr1r"]
+[ext_resource type="Resource" path="res://data/items/autumn_draught.tres" id="3_uxdi0"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="4_018v2"]
+
+[sub_resource type="Resource" id="Resource_m5oo5"]
+script = ExtResource("1_5y7cr")
+kind = 2
+target = &"last_line"
+label = "Reach the Last Line"
+
+[sub_resource type="Resource" id="Resource_f8sem"]
+script = ExtResource("1_5y7cr")
+target = &"bannerman"
+count = 5
+label = "Bannermen lowered"
+
+[sub_resource type="Resource" id="Resource_qa4fa"]
+script = ExtResource("1_5y7cr")
+target = &"volleyer"
+count = 5
+label = "Volleyers unstrung"
+
+[resource]
+script = ExtResource("4_018v2")
+id = &"maud_2_line"
+title = "The Last Line"
+giver = "Sergeant Maud"
+objectives = Array[ExtResource("1_5y7cr")]([SubResource("Resource_m5oo5"), SubResource("Resource_f8sem"), SubResource("Resource_qa4fa")])
+requires = Array[StringName]([&"maud_1_levy"])
+offer_lines = PackedStringArray("East of here is the Last Line. The one nobody crossed, so both of them won.", "As long as a banner\'s up, they get up again. So take down the banners. Five.", "And five archers, or you\'ll never reach the banners. Shout when they shout.")
+reminder_lines = PackedStringArray("East to the Last Line. Interrupt the bannermen, or they mend the others.")
+complete_lines = PackedStringArray("You crossed it? Just walked over? ...Ninety years. It took ninety years.")
+reward_gold = 560
+reward_xp = 1600
+reward_items = Array[ExtResource("2_yjr1r")]([ExtResource("3_uxdi0")])
+reward_gear_rarity = 2
+reward_gear_tier = 3

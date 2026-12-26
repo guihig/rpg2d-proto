@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="ToolData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="1_wojfq"]
+[ext_resource type="Script" path="res://src/items/tools/tool_data.gd" id="2_sf3vu"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4u247"]
+atlas = ExtResource("1_wojfq")
+region = Rect2(176, 4352, 16, 16)
+
+[resource]
+script = ExtResource("2_sf3vu")
+speed = 1.8
+bonus_yield = 0.4
+id = &"kingsilver_pickaxe"
+display_name = "Kingsilver Pickaxe"
+icon = SubResource("AtlasTexture_4u247")
+rarity = 3
+value = 820
+description = "Stone gets out of its way, and says sorry."

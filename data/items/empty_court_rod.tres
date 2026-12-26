@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_s11si"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_c5f27"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_hq43s"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_pe6ai"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ycfws"]
+atlas = ExtResource("2_c5f27")
+region = Rect2(224, 4320, 16, 16)
+
+[sub_resource type="Resource" id="Resource_ptynw"]
+script = ExtResource("3_hq43s")
+stat = &"magic"
+flat = 23.0
+
+[sub_resource type="Resource" id="Resource_6g4ta"]
+script = ExtResource("3_hq43s")
+stat = &"max_hp"
+flat = 18.0
+
+[sub_resource type="Resource" id="Resource_lsgtq"]
+script = ExtResource("3_hq43s")
+stat = &"max_mp"
+flat = 14.0
+
+[resource]
+script = ExtResource("4_pe6ai")
+weapon_type = &"rod"
+modifiers = Array[ExtResource("3_hq43s")]([SubResource("Resource_ptynw"), SubResource("Resource_6g4ta"), SubResource("Resource_lsgtq")])
+affix_pool = ExtResource("1_s11si")
+tier = 3
+id = &"empty_court_rod"
+display_name = "Rod of the Empty Court"
+icon = SubResource("AtlasTexture_ycfws")
+rarity = 3
+value = 450
+description = "Announce someone. They will be there."

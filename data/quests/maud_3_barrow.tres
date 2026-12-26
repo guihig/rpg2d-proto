@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_n8qhf"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_7f5jq"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="3_5um37"]
+
+[sub_resource type="Resource" id="Resource_dqtbt"]
+script = ExtResource("1_n8qhf")
+kind = 2
+target = &"muster_barrow"
+label = "Find the Muster Barrow"
+
+[sub_resource type="Resource" id="Resource_4do8l"]
+script = ExtResource("1_n8qhf")
+target = &"volleyer"
+count = 6
+label = "Volleyers unstrung"
+
+[resource]
+script = ExtResource("3_5um37")
+id = &"maud_3_barrow"
+title = "The Muster Barrow"
+giver = "Sergeant Maud"
+objectives = Array[ExtResource("1_n8qhf")]([SubResource("Resource_dqtbt"), SubResource("Resource_4do8l")])
+requires = Array[StringName]([&"maud_2_line"])
+offer_lines = PackedStringArray("Every spring there are more of them. We don\'t have spring. So where do they come from?", "There\'s a barrow in the south, where both armies put their dead. One barrow. Shared.", "Go and look at the door. Only look. And clear the archers around it.")
+reminder_lines = PackedStringArray("The Muster Barrow, south of the Last Line. Six volleyers on the way.")
+complete_lines = PackedStringArray("Drums? From inside? ...They\'re calling the roll. Somebody\'s still calling the roll.")
+reward_gold = 640
+reward_xp = 1800
+reward_gear_rarity = 3
+reward_gear_tier = 3

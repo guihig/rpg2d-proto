@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="1_fec7g"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_0l6yg"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ymm0j"]
+atlas = ExtResource("1_fec7g")
+region = Rect2(144, 4352, 16, 16)
+
+[resource]
+script = ExtResource("2_0l6yg")
+id = &"kingsilver_bar"
+display_name = "Kingsilver Bar"
+icon = SubResource("AtlasTexture_ymm0j")
+rarity = 3
+stack_size = 99
+value = 140
+description = "It has never once tarnished in front of company."

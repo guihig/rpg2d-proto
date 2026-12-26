@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_byr61"]
+[ext_resource type="Resource" path="res://data/items/crownhart_hide.tres" id="2_8cne3"]
+[ext_resource type="Resource" path="res://data/items/crowfoot.tres" id="3_stb5h"]
+[ext_resource type="Resource" path="res://data/items/jacinth.tres" id="4_m8qcd"]
+[ext_resource type="Resource" path="res://data/items/harthide_boots.tres" id="5_yi56r"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_5byad"]
+
+[sub_resource type="Resource" id="Resource_h6y00"]
+script = ExtResource("1_byr61")
+item = ExtResource("2_8cne3")
+count = 4
+
+[sub_resource type="Resource" id="Resource_qva0j"]
+script = ExtResource("1_byr61")
+item = ExtResource("3_stb5h")
+count = 3
+
+[sub_resource type="Resource" id="Resource_7kpck"]
+script = ExtResource("1_byr61")
+item = ExtResource("4_m8qcd")
+
+[resource]
+script = ExtResource("6_5byad")
+id = &"marches_harthide_boots"
+output = ExtResource("5_yi56r")
+ingredients = Array[ExtResource("1_byr61")]([SubResource("Resource_h6y00"), SubResource("Resource_qva0j"), SubResource("Resource_7kpck")])
+gold_cost = 1200
+skill = &"leatherworking"
+skill_level = 20
+xp = 1150

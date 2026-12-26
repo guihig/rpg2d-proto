@@ -16,16 +16,20 @@ const METALS: Dictionary[StringName, Array] = {
 	&"obsidian_bar": [6, 60, 70, 1],
 	&"raw_amber": [8, 80, 90, 2],
 	&"red_gold_bar": [11, 150, 130, 1],
+	&"wolfram_bar": [14, 240, 220, 1],
+	&"kingsilver_bar": [19, 420, 380, 1],
 }
 ## The metal gear is improved with, by its tier and rarity (common to legendary).
 const METAL_FOR: Dictionary[int, Array] = {
 	1: [&"iron_bar", &"iron_bar", &"steel_bar", &"obsidian_bar", &"obsidian_bar"],
 	2: [&"raw_amber", &"raw_amber", &"raw_amber", &"red_gold_bar", &"red_gold_bar"],
+	3: [&"wolfram_bar", &"wolfram_bar", &"wolfram_bar", &"kingsilver_bar", &"kingsilver_bar"],
 }
 ## Tier -> [gem, Blacksmithing level, gold, XP] of a reroll.
 const GEMS: Dictionary[int, Array] = {
 	1: [&"garnet", 3, 40, 40],
 	2: [&"opal", 8, 120, 100],
+	3: [&"jacinth", 15, 320, 260],
 }
 
 

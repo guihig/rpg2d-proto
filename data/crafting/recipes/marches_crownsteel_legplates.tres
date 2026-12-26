@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_se1w8"]
+[ext_resource type="Resource" path="res://data/items/kingsilver_bar.tres" id="2_t1t1h"]
+[ext_resource type="Resource" path="res://data/items/crownleaf.tres" id="3_26vq4"]
+[ext_resource type="Resource" path="res://data/items/jacinth.tres" id="4_gf8b4"]
+[ext_resource type="Resource" path="res://data/items/crownsteel_legplates.tres" id="5_5jsq3"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_ho846"]
+
+[sub_resource type="Resource" id="Resource_s2aun"]
+script = ExtResource("1_se1w8")
+item = ExtResource("2_t1t1h")
+count = 4
+
+[sub_resource type="Resource" id="Resource_rxuy4"]
+script = ExtResource("1_se1w8")
+item = ExtResource("3_26vq4")
+count = 5
+
+[sub_resource type="Resource" id="Resource_pkb4n"]
+script = ExtResource("1_se1w8")
+item = ExtResource("4_gf8b4")
+
+[resource]
+script = ExtResource("6_ho846")
+id = &"marches_crownsteel_legplates"
+output = ExtResource("5_5jsq3")
+ingredients = Array[ExtResource("1_se1w8")]([SubResource("Resource_s2aun"), SubResource("Resource_rxuy4"), SubResource("Resource_pkb4n")])
+gold_cost = 1300
+skill_level = 19
+xp = 1200

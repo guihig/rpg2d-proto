@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_p2lg6"]
+[ext_resource type="Resource" path="res://data/items/kingsilver_bar.tres" id="2_7kq0r"]
+[ext_resource type="Resource" path="res://data/items/crownleaf.tres" id="3_arul3"]
+[ext_resource type="Resource" path="res://data/items/jacinth.tres" id="4_v87qq"]
+[ext_resource type="Resource" path="res://data/items/heirs_dagger.tres" id="5_cxu4e"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_jin7y"]
+
+[sub_resource type="Resource" id="Resource_0dpu8"]
+script = ExtResource("1_p2lg6")
+item = ExtResource("2_7kq0r")
+count = 4
+
+[sub_resource type="Resource" id="Resource_k3dlk"]
+script = ExtResource("1_p2lg6")
+item = ExtResource("3_arul3")
+count = 5
+
+[sub_resource type="Resource" id="Resource_qxm5s"]
+script = ExtResource("1_p2lg6")
+item = ExtResource("4_v87qq")
+
+[resource]
+script = ExtResource("6_jin7y")
+id = &"marches_heirs_dagger"
+output = ExtResource("5_cxu4e")
+ingredients = Array[ExtResource("1_p2lg6")]([SubResource("Resource_0dpu8"), SubResource("Resource_k3dlk"), SubResource("Resource_qxm5s")])
+gold_cost = 1300
+skill_level = 19
+xp = 1200

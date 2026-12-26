@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_3mhm4"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_le7cg"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_go1en"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_cegdd"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_m8djp"]
+atlas = ExtResource("2_le7cg")
+region = Rect2(176, 4256, 16, 16)
+
+[sub_resource type="Resource" id="Resource_riwko"]
+script = ExtResource("3_go1en")
+stat = &"defense"
+flat = 10.0
+
+[sub_resource type="Resource" id="Resource_dtr4m"]
+script = ExtResource("3_go1en")
+stat = &"max_hp"
+flat = 10.0
+
+[resource]
+script = ExtResource("4_cegdd")
+slot = 3
+modifiers = Array[ExtResource("3_go1en")]([SubResource("Resource_riwko"), SubResource("Resource_dtr4m")])
+affix_pool = ExtResource("1_3mhm4")
+look = &"bannerguard_helm"
+tier = 3
+id = &"bannerguard_helm"
+display_name = "Bannerguard Helm"
+icon = SubResource("AtlasTexture_m8djp")
+rarity = 2
+value = 180
+description = "The crest shows them where to aim. That was the job."

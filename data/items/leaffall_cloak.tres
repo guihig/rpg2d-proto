@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_k10q8"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_mxtu5"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_lb10e"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_62gem"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7vb2h"]
+atlas = ExtResource("2_mxtu5")
+region = Rect2(160, 4256, 16, 16)
+
+[sub_resource type="Resource" id="Resource_8n03s"]
+script = ExtResource("3_lb10e")
+stat = &"defense"
+flat = 3.0
+
+[sub_resource type="Resource" id="Resource_dud3a"]
+script = ExtResource("3_lb10e")
+stat = &"max_hp"
+flat = 8.0
+
+[resource]
+script = ExtResource("4_62gem")
+slot = 6
+modifiers = Array[ExtResource("3_lb10e")]([SubResource("Resource_8n03s"), SubResource("Resource_dud3a")])
+affix_pool = ExtResource("1_k10q8")
+look = &"leaffall_cloak"
+tier = 3
+id = &"leaffall_cloak"
+display_name = "Leaffall Cloak"
+icon = SubResource("AtlasTexture_7vb2h")
+rarity = 1
+value = 60
+description = "Every step, one leaf. Never fewer."

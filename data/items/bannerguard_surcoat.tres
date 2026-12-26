@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_0esw1"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_ka312"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_5yi5u"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_nmnyj"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xql33"]
+atlas = ExtResource("2_ka312")
+region = Rect2(208, 4256, 16, 16)
+
+[sub_resource type="Resource" id="Resource_6e88h"]
+script = ExtResource("3_5yi5u")
+stat = &"defense"
+flat = 18.0
+
+[sub_resource type="Resource" id="Resource_mya5k"]
+script = ExtResource("3_5yi5u")
+stat = &"attack"
+flat = 3.0
+
+[sub_resource type="Resource" id="Resource_3684y"]
+script = ExtResource("3_5yi5u")
+stat = &"max_hp"
+flat = 14.0
+
+[resource]
+script = ExtResource("4_nmnyj")
+slot = 5
+modifiers = Array[ExtResource("3_5yi5u")]([SubResource("Resource_6e88h"), SubResource("Resource_mya5k"), SubResource("Resource_3684y")])
+affix_pool = ExtResource("1_0esw1")
+look = &"bannerguard_surcoat"
+tier = 3
+id = &"bannerguard_surcoat"
+display_name = "Bannerguard Surcoat"
+icon = SubResource("AtlasTexture_xql33")
+rarity = 2
+value = 180
+description = "Mended with the thread of the other flag."

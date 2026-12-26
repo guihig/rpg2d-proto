@@ -20,9 +20,15 @@ const HUNTS: Dictionary = {
 	"bloom": [8, &"blossomdeep", &"WaystonePetalfold", 2],
 	"drum": [11, &"drumhollow", &"WaystoneSoftstep", 1],
 	"thunder": [14, &"thunderroot", &"WaystoneRodwatch", 2],
+	"apple": [15, &"applemere", &"WaystoneTheMere", 2],
+	"banner": [18, &"bannerfield", &"WaystoneParley", 2],
+	"crow": [21, &"crowgate", &"WaystoneRookrest", 2],
+	"crown": [23, &"broken_crown", &"WaystoneRegentsRest", 3],
 }
 ## Hunts past level 9: the hero wears gear of the second tier.
-const SECOND_TIER: Array[String] = ["coast", "palms", "dunes", "mesa", "drum", "thunder"]
+const SECOND_TIER: Array[String] = ["coast", "palms", "dunes", "mesa", "drum", "thunder", "apple"]
+## And past 15, of the third.
+const THIRD_TIER: Array[String] = ["banner", "crow", "crown"]
 ## "gather": Herbalism and Mining XP for the level a player would have by each zone
 ## (levels 1, 3, 5, 7, 9, 11, 13, 15, then the Skerrows; XpCurve.skill_xp_for_level).
 const GATHER_XP: Dictionary = {
@@ -42,14 +48,25 @@ const GATHER_XP: Dictionary = {
 	"bloom": 650,
 	"drum": 1358,
 	"thunder": 2411,
+	"apple": 3000,
+	"banner": 4400,
+	"crow": 6800,
+	"crown": 9400,
 }
 ## Mode -> the scene of its land, unless that is the Hearthlands.
 const SCENES: Dictionary[String, Array] = {
 	"res://src/world/overworld/amberlands.tscn": ["coast", "palms", "dunes", "mesa"],
 	"res://src/world/overworld/skerrows.tscn": ["drift", "kelp", "bell", "storm"],
 	"res://src/world/overworld/greenmaw.tscn": ["fern", "bloom", "drum", "thunder"],
+	"res://src/world/overworld/russet_marches.tscn": ["apple", "banner", "crow", "crown"],
 }
 const HOME: String = "res://src/world/overworld/overworld.tscn"
+
+
+static func tier(mode: String) -> int:
+	if mode in THIRD_TIER:
+		return 3
+	return 2 if mode in SECOND_TIER else 1
 
 
 static func scene(mode: String) -> String:

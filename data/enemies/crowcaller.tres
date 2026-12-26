@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Resource" path="res://data/loot_tables/crowcaller.tres" id="1_qijvj"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_b0xgu"]
+[ext_resource type="Script" path="res://src/entities/enemies/enemy_data.gd" id="3_wvceg"]
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="4_uyu2y"]
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="5_qj5r2"]
+[ext_resource type="Resource" path="res://data/spells/murder.tres" id="5_uyu2y"]
+[ext_resource type="Resource" path="res://data/spells/pecking_order.tres" id="6_qj5r2"]
+[ext_resource type="Resource" path="res://data/spells/caw.tres" id="7_71ujw"]
+
+[sub_resource type="Resource" id="Resource_71ujw"]
+script = ExtResource("5_qj5r2")
+max_hp = 644
+attack = 13
+defense = 9
+move_speed = 40.0
+crit_chance = 0.0
+
+[resource]
+script = ExtResource("3_wvceg")
+id = &"crowcaller"
+display_name = "Crowcaller"
+roles = 4
+voice = &"folk"
+stats = SubResource("Resource_71ujw")
+xp = 85
+skill_xp_scale = 0.14
+level = 21
+loot_table = ExtResource("1_qijvj")
+gold_min = 20
+gold_max = 38
+gold_chance = 0.55
+aggro_range = 160.0
+leash_range = 265.0
+attack_range = 146.0
+attack_cooldown = 1.5
+preferred_distance = 102.0
+spells = Array[ExtResource("4_uyu2y")]([ExtResource("5_uyu2y"), ExtResource("6_qj5r2"), ExtResource("7_71ujw")])

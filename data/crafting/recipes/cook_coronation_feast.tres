@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_vptvq"]
+[ext_resource type="Resource" path="res://data/items/herald_sturgeon.tres" id="2_xxb0m"]
+[ext_resource type="Resource" path="res://data/items/leafback.tres" id="3_cgasy"]
+[ext_resource type="Resource" path="res://data/items/march_apple.tres" id="4_8uufw"]
+[ext_resource type="Resource" path="res://data/items/coronation_feast.tres" id="5_rqal7"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_xyj5o"]
+
+[sub_resource type="Resource" id="Resource_amwca"]
+script = ExtResource("1_vptvq")
+item = ExtResource("2_xxb0m")
+
+[sub_resource type="Resource" id="Resource_t68v1"]
+script = ExtResource("1_vptvq")
+item = ExtResource("3_cgasy")
+
+[sub_resource type="Resource" id="Resource_p56iv"]
+script = ExtResource("1_vptvq")
+item = ExtResource("4_8uufw")
+count = 2
+
+[resource]
+script = ExtResource("6_xyj5o")
+id = &"cook_coronation_feast"
+output = ExtResource("5_rqal7")
+ingredients = Array[ExtResource("1_vptvq")]([SubResource("Resource_amwca"), SubResource("Resource_t68v1"), SubResource("Resource_p56iv")])
+skill = &"cooking"
+skill_level = 23
+xp = 150

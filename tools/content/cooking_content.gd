@@ -31,6 +31,57 @@ const FOOD: Array[Array] = [
 const MAW_FOOD: Array[Array] = [
 	[&"honeycomb", "Honeycomb", 1, 12, "The honeyguards want it back."],
 ]
+## And the Russet Marches'.
+const MARCHES_FOOD: Array[Array] = [
+	[&"march_apple", "Marcher Apple", 1, 16, "It has stopped struggling."],
+]
+const MARCHES_DISHES: Array[Array] = [
+	[
+		&"orchard_pie",
+		"Orchard Pie",
+		1,
+		14,
+		{HP: 12, MP: 6},
+		{&"march_apple": 2, &"flour": 1, &"egg": 1},
+		"It cools on every windowsill in Windfall."
+	],
+	[
+		&"salmon_cider",
+		"Salmon in Cider",
+		1,
+		15,
+		{HP: 10, ATK: 3},
+		{&"weir_salmon": 1, &"march_apple": 1, &"onion": 1},
+		"The salmon had the better day before this."
+	],
+	[
+		&"conscript_skewer",
+		"Conscript's Skewer",
+		2,
+		17,
+		{ATK: 4, CRIT: 0.04},
+		{&"boar_meat": 2, &"onion": 1, &"salt": 1},
+		"On a stick, so you can march with it."
+	],
+	[
+		&"tench_stew",
+		"Moat Stew",
+		2,
+		19,
+		{DEF: 9, HP: 10},
+		{&"moat_tench": 1, &"turnip": 1, &"spices": 1},
+		"Thick enough to hold a castle."
+	],
+	[
+		&"coronation_feast",
+		"Coronation Feast",
+		3,
+		23,
+		{HP: 18, MAG: 4, ATK: 4},
+		{&"herald_sturgeon": 1, &"leafback": 1, &"march_apple": 2},
+		"Cooked every year, just in case."
+	],
+]
 const MAW_DISHES: Array[Array] = [
 	[
 		&"snapleaf_wrap",
@@ -86,6 +137,12 @@ const ICONS: Dictionary[StringName, Vector2i] = {
 	&"honeyed_ham": Vector2i(11, 213),
 	&"clear_soup": Vector2i(12, 213),
 	&"elder_platter": Vector2i(13, 213),
+	&"march_apple": Vector2i(4, 271),
+	&"orchard_pie": Vector2i(5, 271),
+	&"salmon_cider": Vector2i(6, 271),
+	&"conscript_skewer": Vector2i(7, 271),
+	&"tench_stew": Vector2i(8, 271),
+	&"coronation_feast": Vector2i(9, 271),
 }
 const BOUGHT: Array[StringName] = [&"salt", &"flour", &"egg", &"onion", &"spices"]
 ## Who sells them.
@@ -95,6 +152,7 @@ const SHOPS: Array[StringName] = [
 	&"midwater_chandlery",
 	&"amber_merchant",
 	&"maw_merchant",
+	&"marches_merchant",
 	&"burrows_trader",
 	&"hollow_trader",
 	&"cistern_trader",
@@ -124,6 +182,10 @@ const DROPS: Dictionary[StringName, Array] = {
 	&"honeyguard": [&"honeycomb", 0.4],
 	&"nectar_sot": [&"honeycomb", 0.4],
 	&"grubling": [&"honeycomb", 0.15],
+	&"pipkin": [&"march_apple", 0.55],
+	&"hedgewitch": [&"march_apple", 0.3],
+	&"bramblehog": [&"boar_meat", 0.5],
+	&"crownhart": [&"boar_meat", 0.6],
 }
 const HP: StringName = &"max_hp"
 const MP: StringName = &"max_mp"
@@ -495,7 +557,7 @@ func _init(builder: Object) -> void:
 
 ## Adds the ingredients and the dishes to `items`. Needs the fish and the herbs.
 func build_items(items: Dictionary[StringName, ItemData]) -> void:
-	var foods: Array[Array] = FOOD + MAW_FOOD
+	var foods: Array[Array] = FOOD + MAW_FOOD + MARCHES_FOOD
 	for i: int in foods.size():
 		var food: ItemData = _fill(ItemData.new(), foods[i], i)
 		food.value = foods[i][3]
@@ -503,7 +565,7 @@ func build_items(items: Dictionary[StringName, ItemData]) -> void:
 		food.description = foods[i][4]
 		items[food.id] = _save(food, "res://data/items/%s.tres" % food.id)
 	for def: Array in _dishes():
-		var cell: int = FOOD.size() + 1 + (DISHES + MAW_DISHES).find(def)
+		var cell: int = FOOD.size() + 1 + (DISHES + MAW_DISHES + MARCHES_DISHES).find(def)
 		if def in FarmContent.DISHES:
 			cell = (FarmContent.DISH_ROW - ROW) * 16 + FarmContent.DISH_COLUMN
 			cell += FarmContent.DISHES.find(def)
@@ -563,7 +625,7 @@ func build_rest(items: Dictionary[StringName, ItemData]) -> void:
 func _dishes() -> Array[Array]:
 	var out: Array[Array] = []
 	for level: int in range(1, XpCurve.MAX_SKILL_LEVEL + 1):
-		for def: Array in DISHES + MAW_DISHES + FarmContent.DISHES:
+		for def: Array in DISHES + MAW_DISHES + MARCHES_DISHES + FarmContent.DISHES:
 			if def[3] == level:
 				out.append(def)
 	return out

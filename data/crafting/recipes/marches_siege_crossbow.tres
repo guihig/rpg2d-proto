@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_c0efg"]
+[ext_resource type="Resource" path="res://data/items/wolfram_bar.tres" id="2_7xnm8"]
+[ext_resource type="Resource" path="res://data/items/sentry_poppy.tres" id="3_5ot7u"]
+[ext_resource type="Resource" path="res://data/items/red_gold_bar.tres" id="4_aroll"]
+[ext_resource type="Resource" path="res://data/items/siege_crossbow.tres" id="5_kjkyf"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_u6q2m"]
+
+[sub_resource type="Resource" id="Resource_lo0wj"]
+script = ExtResource("1_c0efg")
+item = ExtResource("2_7xnm8")
+count = 4
+
+[sub_resource type="Resource" id="Resource_erbrc"]
+script = ExtResource("1_c0efg")
+item = ExtResource("3_5ot7u")
+count = 4
+
+[sub_resource type="Resource" id="Resource_eq5xd"]
+script = ExtResource("1_c0efg")
+item = ExtResource("4_aroll")
+
+[resource]
+script = ExtResource("6_u6q2m")
+id = &"marches_siege_crossbow"
+output = ExtResource("5_kjkyf")
+ingredients = Array[ExtResource("1_c0efg")]([SubResource("Resource_lo0wj"), SubResource("Resource_erbrc"), SubResource("Resource_eq5xd")])
+gold_cost = 560
+skill_level = 15
+xp = 680

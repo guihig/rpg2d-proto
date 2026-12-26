@@ -14,6 +14,7 @@ const AmberItems = preload("res://tools/content/amber_items.gd")
 const ArmorHide = preload("res://tools/content/armor_hide.gd")
 const SkerryItems = preload("res://tools/content/skerry_items.gd")
 const MawItems = preload("res://tools/content/maw_items.gd")
+const MarchesItems = preload("res://tools/content/marches_items.gd")
 const DungeonGear = preload("res://tools/content/dungeon_gear.gd")
 const ArtPuppets = preload("res://tools/content/art_puppets.gd")
 
@@ -94,6 +95,8 @@ func build_items(affixes: AffixPool, items: Dictionary[StringName, ItemData]) ->
 			values["tier"] = AmberItems.TIER
 		if MawItems.ARMOR.has(id):
 			values["tier"] = MawItems.armor_tier(id)
+		if MarchesItems.ARMOR.has(id):
+			values["tier"] = MarchesItems.TIER
 		if ArmorHide.tier(id) > 0:
 			values["tier"] = ArmorHide.tier(id)
 		var item: EquipmentData = _builder.call(&"_item", values)
@@ -113,7 +116,7 @@ func _def(id: StringName) -> Array:
 		return AmberItems.ARMOR[id]
 	if ArmorHide.DEFS.has(id):
 		return ArmorHide.DEFS[id]
-	for more: Dictionary in [SkerryItems.ARMOR, MawItems.ARMOR, ArmorLoot.DEFS]:
+	for more: Dictionary in [SkerryItems.ARMOR, MawItems.ARMOR, MarchesItems.ARMOR, ArmorLoot.DEFS]:
 		if more.has(id):
 			return more[id]
 	return ArmorLoot.LEGENDARIES.get(id, [])

@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="SeedData" format=3]
+
+[ext_resource type="Resource" path="res://data/items/sentry_poppy.tres" id="1_0sdoq"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_1j3tt"]
+[ext_resource type="Script" path="res://src/home/garden/seed_data.gd" id="3_4ri1f"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hp33g"]
+atlas = ExtResource("2_1j3tt")
+region = Rect2(176, 4336, 16, 16)
+
+[resource]
+script = ExtResource("3_4ri1f")
+plant_name = "Sentry Poppy"
+crop = ExtResource("1_0sdoq")
+level = 17
+xp = 240
+hours = 24.0
+lands = Array[StringName]([&"russet_marches"])
+only_there = true
+young = Rect2(240, 2864, 16, 16)
+ripe = Rect2(16, 4240, 16, 16)
+id = &"seed_sentry_poppy"
+display_name = "Sentry Poppy Seeds"
+icon = SubResource("AtlasTexture_hp33g")
+stack_size = 99
+value = 4

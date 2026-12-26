@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_wrvx1"]
+[ext_resource type="Resource" path="res://data/items/wolfram_bar.tres" id="2_crbed"]
+[ext_resource type="Resource" path="res://data/items/goldenrod.tres" id="3_88e7y"]
+[ext_resource type="Resource" path="res://data/items/barrelhead_shield.tres" id="4_4pcfr"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="5_nxx52"]
+
+[sub_resource type="Resource" id="Resource_gd08x"]
+script = ExtResource("1_wrvx1")
+item = ExtResource("2_crbed")
+count = 2
+
+[sub_resource type="Resource" id="Resource_er1b2"]
+script = ExtResource("1_wrvx1")
+item = ExtResource("3_88e7y")
+count = 3
+
+[resource]
+script = ExtResource("5_nxx52")
+id = &"marches_barrelhead_shield"
+output = ExtResource("4_4pcfr")
+ingredients = Array[ExtResource("1_wrvx1")]([SubResource("Resource_gd08x"), SubResource("Resource_er1b2")])
+gold_cost = 320
+skill_level = 13
+xp = 420

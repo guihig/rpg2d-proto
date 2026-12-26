@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_3ehob"]
+[ext_resource type="Resource" path="res://data/items/wolfram_bar.tres" id="2_uhg76"]
+[ext_resource type="Resource" path="res://data/items/goldenrod.tres" id="3_jjbms"]
+[ext_resource type="Resource" path="res://data/items/levy_crossbow.tres" id="4_ei330"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="5_35iwg"]
+
+[sub_resource type="Resource" id="Resource_txdxt"]
+script = ExtResource("1_3ehob")
+item = ExtResource("2_uhg76")
+count = 2
+
+[sub_resource type="Resource" id="Resource_bb3ox"]
+script = ExtResource("1_3ehob")
+item = ExtResource("3_jjbms")
+count = 3
+
+[resource]
+script = ExtResource("5_35iwg")
+id = &"marches_levy_crossbow"
+output = ExtResource("4_ei330")
+ingredients = Array[ExtResource("1_3ehob")]([SubResource("Resource_txdxt"), SubResource("Resource_bb3ox")])
+gold_cost = 320
+skill_level = 13
+xp = 420

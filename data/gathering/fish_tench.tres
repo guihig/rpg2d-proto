@@ -1,0 +1,43 @@
+[gd_resource type="Resource" script_class="FishingData" format=3]
+
+[ext_resource type="Resource" path="res://data/items/delvers_pack.tres" id="1_xippt"]
+[ext_resource type="Resource" path="res://data/items/jacinth.tres" id="2_3l8fe"]
+[ext_resource type="Resource" path="res://data/items/moat_tench.tres" id="3_uoe8m"]
+[ext_resource type="Script" path="res://src/items/fishing/fish_kind.gd" id="4_3g7u8"]
+[ext_resource type="Resource" path="res://data/items/leafback.tres" id="5_i2d5e"]
+[ext_resource type="Resource" path="res://data/items/herald_sturgeon.tres" id="6_2gjps"]
+[ext_resource type="Script" path="res://src/items/fishing/fishing_data.gd" id="7_up31j"]
+
+[sub_resource type="Resource" id="Resource_rui2l"]
+script = ExtResource("4_3g7u8")
+item = ExtResource("5_i2d5e")
+skill_level = 16
+xp = 170
+weight = 15.0
+strength = 1.5
+
+[sub_resource type="Resource" id="Resource_k8tcq"]
+script = ExtResource("4_3g7u8")
+item = ExtResource("6_2gjps")
+skill_level = 21
+xp = 480
+weight = 8.0
+fight_chance = 1.0
+strength = 2.4
+
+[resource]
+script = ExtResource("7_up31j")
+strength = 1.7
+others = Array[ExtResource("4_3g7u8")]([SubResource("Resource_rui2l"), SubResource("Resource_k8tcq")])
+gold = Vector2i(50, 120)
+bag = ExtResource("1_xippt")
+id = &"fish_tench"
+display_name = "Moat Tench"
+verb = "Fish"
+item = ExtResource("3_uoe8m")
+max_yield = 1
+skill = &"fishing"
+skill_level = 18
+xp = 180
+tool = &"rod"
+gem = ExtResource("2_3l8fe")

@@ -306,6 +306,44 @@ const BAKED: Array[Array] = [
 		[1, 3, 5, 0, 0],
 		[&"ashfall_cloak", &"hunters_vest", &"dark_trousers", &"soft_shoes"]
 	],
+	# Windfall and the villages of the Russet Marches
+	[
+		"applewife",
+		[2, 3, 2, 0, 1],
+		[&"orchardhand_hat", &"merchant_apron", &"travel_trousers", &"trail_boots"]
+	],
+	[
+		"harbor_reeve",
+		[1, 1, 4, 2, 2],
+		[&"leaffall_cloak", &"levy_gambeson", &"dark_trousers", &"leather_boots"]
+	],
+	["nailwright", [3, 2, 0, 3, 0], [&"smith_apron", &"levy_hose", &"levy_boots"]],
+	[
+		"old_tanner",
+		[1, 0, 4, 1, 3],
+		[&"orchardhand_spaulders", &"hunters_vest", &"patched_breeches", &"trail_boots"]
+	],
+	["orchard_sister", [4, 2, 1, 2, 1], [&"woodland_hood", &"apprentice_robe", &"sandals"]],
+	[
+		"pressmaster",
+		[2, 5, 3, 3, 2],
+		[&"orchardhand_jerkin", &"orchardhand_trousers", &"orchardhand_boots"]
+	],
+	[
+		"old_sergeant",
+		[1, 4, 4, 0, 1],
+		[&"levy_kettle", &"levy_pauldrons", &"levy_gambeson", &"levy_hose", &"levy_boots"]
+	],
+	[
+		"crow_reader",
+		[0, 1, 0, 4, 3],
+		[&"crowfeather_mantle", &"apprentice_robe", &"dark_trousers", &"soft_shoes"]
+	],
+	[
+		"steward",
+		[3, 0, 4, 2, 0],
+		[&"magister_mantle", &"magister_robe", &"magister_hose", &"magister_slippers"]
+	],
 ]
 
 ## Icons of plain trousers and boots (on the body they are just recolored legs):

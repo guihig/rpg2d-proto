@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="LootTable" format=3]
+
+[ext_resource type="Script" path="res://src/items/loot_entry.gd" id="1_fmwrt"]
+[ext_resource type="Resource" path="res://data/loot_tables/potions_marches.tres" id="2_8j4cl"]
+[ext_resource type="Resource" path="res://data/loot_tables/gear_marches.tres" id="3_gs2or"]
+[ext_resource type="Resource" path="res://data/items/kingsilver_ore.tres" id="4_bwxes"]
+[ext_resource type="Script" path="res://src/items/loot_table.gd" id="5_26nvm"]
+
+[sub_resource type="Resource" id="Resource_ctl3y"]
+script = ExtResource("1_fmwrt")
+sub_table = ExtResource("2_8j4cl")
+weight = 3
+
+[sub_resource type="Resource" id="Resource_6t3lw"]
+script = ExtResource("1_fmwrt")
+sub_table = ExtResource("3_gs2or")
+weight = 3
+
+[sub_resource type="Resource" id="Resource_grd1g"]
+script = ExtResource("1_fmwrt")
+item = ExtResource("4_bwxes")
+max_count = 2
+
+[resource]
+script = ExtResource("5_26nvm")
+nothing_weight = 12
+entries = Array[ExtResource("1_fmwrt")]([SubResource("Resource_ctl3y"), SubResource("Resource_6t3lw"), SubResource("Resource_grd1g")])

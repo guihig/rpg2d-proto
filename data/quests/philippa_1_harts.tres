@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_x8q1w"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_kjcd8"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="3_ya0mw"]
+
+[sub_resource type="Resource" id="Resource_s8ldu"]
+script = ExtResource("1_x8q1w")
+target = &"crownhart"
+count = 6
+label = "Crownharts felled"
+
+[resource]
+script = ExtResource("3_ya0mw")
+id = &"philippa_1_harts"
+title = "The Royal Hunt"
+giver = "Steward Philippa"
+objectives = Array[ExtResource("1_x8q1w")]([SubResource("Resource_s8ldu")])
+offer_lines = PackedStringArray("The harts used to bow to the crown. Then it fell on them. In pieces, and gilded.", "They have opinions now. They act on them at a gallop. The gardeners have resigned.", "Six, if you would. His Majesty will thank you himself. Shortly.")
+reminder_lines = PackedStringArray("Six crownharts, in the red woods. Step out of the charge at the last moment.")
+complete_lines = PackedStringArray("His Majesty is delighted. I\'m sure he is. I\'ll ask him, when he comes.")
+reward_gold = 760
+reward_xp = 2200
+reward_gear_rarity = 2
+reward_gear_tier = 3

@@ -696,6 +696,11 @@ func _sail_sign(sign: StringName, at: Vector2, cloth: Color) -> Color:
 			var across: float = absf(at.x - at.y) * 0.7
 			if absf(along) < 13.0 and across < 6.5 * cos(along / 13.0 * PI * 0.5):
 				cloth = Color("2c6448") if across < 0.9 else Color("d6ee92")
+		&"apple":
+			if at.distance_to(Vector2(0, 2)) < 9.5 or at.distance_to(Vector2(0, -2)) < 8.0:
+				cloth = Color("c83a40") if at.x < 4.0 else Color("8c1e34")
+			if absf(at.x - 2.0) < 4.0 and absf(at.y + 13.0) < 2.5:
+				cloth = Color("5f9a5c")
 		&"wave":
 			if d < 13.0 and posmod(int(at.y + 2.5 * sin(at.x * 0.55)), 8) < 3:
 				return Color("f4ecd8")

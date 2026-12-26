@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_0sn5y"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_f0yof"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="3_ue23p"]
+
+[sub_resource type="Resource" id="Resource_v2jjr"]
+script = ExtResource("1_0sn5y")
+target = &"pipkin"
+count = 8
+label = "Pipkins picked"
+
+[resource]
+script = ExtResource("3_ue23p")
+id = &"odo_1_pipkins"
+title = "The Harvest Walks"
+giver = "Pressmaster Odo"
+objectives = Array[ExtResource("1_0sn5y")]([SubResource("Resource_v2jjr")])
+offer_lines = PackedStringArray("An apple a day! Do you know what I get? A thousand a day! And now they\'ve got feet!", "Pipkins. They throw their own cousins at me. It\'s a very low thing to do.", "Eight. Pick them. Keep moving, they lead their throws badly.")
+reminder_lines = PackedStringArray("Eight pipkins, all around Pressfold. Sidestep, sidestep, stomp.")
+complete_lines = PackedStringArray("Into the press with them. ...Don\'t look like that. It\'s what they\'d have wanted.")
+reward_gold = 330
+reward_xp = 860
+reward_gear_rarity = 1
+reward_gear_tier = 3

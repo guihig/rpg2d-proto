@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_bx0jx"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_frfx1"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_3lqnx"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_tadi5"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_260q7"]
+atlas = ExtResource("2_frfx1")
+region = Rect2(192, 4272, 16, 16)
+
+[sub_resource type="Resource" id="Resource_43kle"]
+script = ExtResource("3_3lqnx")
+stat = &"defense"
+flat = 12.0
+
+[sub_resource type="Resource" id="Resource_hrwk6"]
+script = ExtResource("3_3lqnx")
+stat = &"attack"
+flat = 4.0
+
+[sub_resource type="Resource" id="Resource_0ji76"]
+script = ExtResource("3_3lqnx")
+stat = &"max_hp"
+flat = 10.0
+
+[resource]
+script = ExtResource("4_tadi5")
+slot = 4
+modifiers = Array[ExtResource("3_3lqnx")]([SubResource("Resource_43kle"), SubResource("Resource_hrwk6"), SubResource("Resource_0ji76")])
+affix_pool = ExtResource("1_bx0jx")
+look = &"crownsteel_pauldrons"
+tier = 3
+id = &"crownsteel_pauldrons"
+display_name = "Crownsteel Pauldrons"
+icon = SubResource("AtlasTexture_260q7")
+rarity = 3
+value = 450
+description = "Two gold studs for two kings. One was early."

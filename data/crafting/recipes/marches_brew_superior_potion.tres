@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_su7jb"]
+[ext_resource type="Resource" path="res://data/items/goldenrod.tres" id="2_scevo"]
+[ext_resource type="Resource" path="res://data/items/superior_potion.tres" id="3_qjgyc"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="4_m6frh"]
+
+[sub_resource type="Resource" id="Resource_tmf7m"]
+script = ExtResource("1_su7jb")
+item = ExtResource("2_scevo")
+
+[resource]
+script = ExtResource("4_m6frh")
+id = &"marches_brew_superior_potion"
+output = ExtResource("3_qjgyc")
+output_count = 3
+ingredients = Array[ExtResource("1_su7jb")]([SubResource("Resource_tmf7m")])
+gold_cost = 10
+skill = &"alchemy"
+skill_level = 8
+xp = 90

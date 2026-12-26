@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="GatherData" format=3]
+
+[ext_resource type="Resource" path="res://data/items/stone.tres" id="1_d02f2"]
+[ext_resource type="Resource" path="res://data/items/jacinth.tres" id="1_mxcya"]
+[ext_resource type="Resource" path="res://data/items/kingsilver_ore.tres" id="2_d02f2"]
+[ext_resource type="Script" path="res://src/items/gathering/gather_data.gd" id="3_rl4k1"]
+
+[resource]
+script = ExtResource("3_rl4k1")
+id = &"kingsilver_vein"
+display_name = "Kingsilver Vein"
+verb = "Mine"
+item = ExtResource("2_d02f2")
+skill = &"mining"
+skill_level = 19
+xp = 230
+respawn_time = 180.0
+work_time = 1.5
+tool = &"pickaxe"
+gem = ExtResource("1_mxcya")
+gem_chance = 0.07
+extra = ExtResource("1_d02f2")
+extra_max = 2
+region = Rect2(32, 4352, 16, 16)
+spent_region = Rect2(48, 4352, 16, 16)

@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="GatherData" format=3]
+
+[ext_resource type="Resource" path="res://data/items/sunfast_hide.tres" id="1_doom2"]
+[ext_resource type="Resource" path="res://data/items/crownhart_hide.tres" id="2_6qb2d"]
+[ext_resource type="Script" path="res://src/items/gathering/gather_data.gd" id="3_r6k6v"]
+
+[resource]
+script = ExtResource("3_r6k6v")
+id = &"body_crownhart"
+display_name = "Crownhart"
+verb = "Skin"
+item = ExtResource("2_6qb2d")
+skill = &"skinning"
+skill_level = 20
+xp = 150
+respawn_time = 60.0
+work_time = 1.0
+tool = &"knife"
+gem = ExtResource("1_doom2")
+gem_chance = 0.05

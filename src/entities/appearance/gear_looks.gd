@@ -18,7 +18,8 @@ extends RefCounted
 ## the dungeon sets in GearLooksHollow and GearLooksDeep, the Amberlands' in
 ## GearLooksAmber, those of its dungeons in GearLooksTombs, of the Skerrows' in
 ## GearLooksDeeps, of the Greenmaw in GearLooksMaw and
-## GearLooksUndermaw, of the Kiln in GearLooksKiln, and the smith's own in GearLooksForge.
+## GearLooksUndermaw, of the Kiln in GearLooksKiln, of the Russet Marches in
+## GearLooksMarches, and the smith's own in GearLooksForge.
 ## Original designs; the style is chibi "toy" (see docs/ART_PIPELINE.md).
 
 const ICON_ROW: int = 45
@@ -56,6 +57,7 @@ static func icon_slot(id: StringName) -> Vector2i:
 	# The later catalogs, at the end of the list, have icon rows of their own.
 	var first: int = item_looks().size()
 	for block: Array in [
+		[GearLooksMarches.all().size(), GearLooksMarches.ICON_ROW],
 		[GearLooksKiln.all().size(), GearLooksKiln.ICON_ROW],
 		[GearLooksUndermaw.all().size(), GearLooksUndermaw.ICON_ROW],
 		[GearLooksMaw.all().size(), GearLooksMaw.ICON_ROW],
@@ -92,6 +94,7 @@ static func _ensure() -> void:
 		GearLooksMaw.all(),
 		GearLooksUndermaw.all(),
 		GearLooksKiln.all(),
+		GearLooksMarches.all(),
 	]
 	for entry: Array in catalogs.reduce(func(sum: Array, more: Array) -> Array: return sum + more):
 		_catalog[entry[0]] = entry[1]

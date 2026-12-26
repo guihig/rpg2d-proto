@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_7q6am"]
+[ext_resource type="Resource" path="res://data/items/sentry_poppy.tres" id="2_1fsqk"]
+[ext_resource type="Resource" path="res://data/items/goldenrod.tres" id="3_cm3o1"]
+[ext_resource type="Resource" path="res://data/items/autumn_draught.tres" id="4_umvhx"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="5_hbo0v"]
+
+[sub_resource type="Resource" id="Resource_3qngt"]
+script = ExtResource("1_7q6am")
+item = ExtResource("2_1fsqk")
+count = 3
+
+[sub_resource type="Resource" id="Resource_f0aj5"]
+script = ExtResource("1_7q6am")
+item = ExtResource("3_cm3o1")
+count = 2
+
+[resource]
+script = ExtResource("5_hbo0v")
+id = &"marches_brew_autumn_draught"
+output = ExtResource("4_umvhx")
+output_count = 2
+ingredients = Array[ExtResource("1_7q6am")]([SubResource("Resource_3qngt"), SubResource("Resource_f0aj5")])
+gold_cost = 90
+skill = &"alchemy"
+skill_level = 16
+xp = 300

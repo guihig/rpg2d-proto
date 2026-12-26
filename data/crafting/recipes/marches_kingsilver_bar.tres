@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_lwdnn"]
+[ext_resource type="Resource" path="res://data/items/kingsilver_ore.tres" id="2_ji003"]
+[ext_resource type="Resource" path="res://data/items/wolfram_ore.tres" id="3_4ng8f"]
+[ext_resource type="Resource" path="res://data/items/kingsilver_bar.tres" id="4_wh2lc"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="5_nypfh"]
+
+[sub_resource type="Resource" id="Resource_4h0dn"]
+script = ExtResource("1_lwdnn")
+item = ExtResource("2_ji003")
+count = 2
+
+[sub_resource type="Resource" id="Resource_dnlul"]
+script = ExtResource("1_lwdnn")
+item = ExtResource("3_4ng8f")
+
+[resource]
+script = ExtResource("5_nypfh")
+id = &"marches_kingsilver_bar"
+output = ExtResource("4_wh2lc")
+ingredients = Array[ExtResource("1_lwdnn")]([SubResource("Resource_4h0dn"), SubResource("Resource_dnlul")])
+gold_cost = 35
+skill_level = 18
+xp = 290

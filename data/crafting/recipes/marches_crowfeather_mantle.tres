@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_4s5td"]
+[ext_resource type="Resource" path="res://data/items/bramblehog_hide.tres" id="2_bi0jc"]
+[ext_resource type="Resource" path="res://data/items/crowfoot.tres" id="3_g81f7"]
+[ext_resource type="Resource" path="res://data/items/crowfeather_mantle.tres" id="4_8i2ov"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="5_y7jav"]
+
+[sub_resource type="Resource" id="Resource_fr0ge"]
+script = ExtResource("1_4s5td")
+item = ExtResource("2_bi0jc")
+count = 6
+
+[sub_resource type="Resource" id="Resource_3erbw"]
+script = ExtResource("1_4s5td")
+item = ExtResource("3_g81f7")
+count = 3
+
+[resource]
+script = ExtResource("5_y7jav")
+id = &"marches_crowfeather_mantle"
+output = ExtResource("4_8i2ov")
+ingredients = Array[ExtResource("1_4s5td")]([SubResource("Resource_fr0ge"), SubResource("Resource_3erbw")])
+gold_cost = 540
+skill = &"leatherworking"
+skill_level = 16
+xp = 660

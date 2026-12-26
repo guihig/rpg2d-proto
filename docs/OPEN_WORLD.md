@@ -76,7 +76,7 @@ two lands. Each land is one seamless map with its own towns, enemies, music and 
 | Skerrows, windy fishing islands (second start) | 1–12 | Driftholm 1–4, Kelpmoor 3–6, Bellcliff 6–9, Stormshoal 9–12 | built |
 | Greenmaw, a jungle over ruins | 4–16 | Fernreach 4–7, Blossomdeep 7–10, Drumhollow 10–13, Thunderroot 13–16 | built |
 | Amberlands | 9–15 | Saltwind Coast 9–11, Palmshade 10–12, Gildsand 11–13, Redstep Mesa 13–15 | built |
-| Russet Marches, endless autumn | 13–25 | Applemere 13–16, Bannerfield 16–19, Crowgate 19–22, the Broken Crown 22–25 | – |
+| Russet Marches, endless autumn | 13–25 | Applemere 13–16, Bannerfield 16–19, Crowgate 19–22, the Broken Crown 22–25 | built |
 | Rimelands, frozen north | 14–25 | Pinefall 14–17, Glasswater 17–20, the White Stair 20–23, Stormcrown 22–25 | – |
 | Undertide, a walkable sea floor | 16–29 | Coral Steps 16–19, Pearlfields 19–22, Wreckwall 23–26, the Long Trench 26–29 | – |
 | Duskmere, no sun | 22–33 | Lanternless Shore 22–25, Mothwood 25–28, the Shatterfields 28–31, the Quiet 30–33 | – |
@@ -90,7 +90,7 @@ Dungeons: two per land. Raids: the Warden's Heart 9 (built), the Kiln 15 (built)
 (Rimelands), the Last Lantern 33 (Duskmere), the Beating Dark 40 (Giantsfall), and three at 50:
 the Eye of the Storm (Skyfold), the Glass Throne (Everburn), the Final Word (Unwritten).
 
-Order: Russet Marches and Rimelands; Undertide and
+Order: the Russet Marches' two dungeons and the Rimelands; Undertide and
 Duskmere; Brass Reach and Giantsfall; Skyfold, Everburn, Unwritten.
 
 - **Code:** `Lands` lists them (name, scene, map picture); `Character.land` is where the hero is.
@@ -109,6 +109,11 @@ Duskmere; Brass Reach and Giantsfall; Skyfold, Everburn, Unwritten.
   island bent around a bay, a river between Blossomdeep and Drumhollow with one bridge. Reached by
   ship. It crosses the border between gear tiers: Fernreach and Blossomdeep drop tier 1, Drumhollow
   and Thunderroot tier 2.
+- **The Russet Marches** (`marches_layout.gd`, `windfall_painter.gd`, `marches_content.gd`,
+  `marches_items.gd`): one landmass with four lobes. From Applemere two roads lead on, east over the Tally to
+  Bannerfield or north to Crowgate, and both end in the Broken Crown. The first land of tier 3 (from
+  level 16; Applemere drops tier 2). Its two dungeon mouths, the Muster Barrow and the Crownless Gate, are
+  landmarks until the dungeons are built.
 - **Gear follows levels:** `GearTiers.LAST_LEVEL` says which levels a tier covers (9, 15, 24, 32,
   41, 50). An enemy above its table's tier drops the next tier's gear of the same rarity; nothing
   gets weaker. Zones of the same level in two lands share a tier.

@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_72lvo"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_tqlpy"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="3_21dml"]
+
+[sub_resource type="Resource" id="Resource_s7p6s"]
+script = ExtResource("1_72lvo")
+target = &"levyman"
+count = 8
+label = "Levymen dismissed"
+
+[resource]
+script = ExtResource("3_21dml")
+id = &"maud_1_levy"
+title = "Nobody Told Them"
+giver = "Sergeant Maud"
+objectives = Array[ExtResource("1_72lvo")]([SubResource("Resource_s7p6s")])
+offer_lines = PackedStringArray("The war ended. I was there, there was a bit of paper. Nobody told the levy.", "So they march, and they hold the line, and there\'s no line, and there\'s no levy.", "Dismiss eight of them. Politely if you can. Watch the spear, it reaches.")
+reminder_lines = PackedStringArray("Eight levymen on Bannerfield. They step before they stab.")
+complete_lines = PackedStringArray("Funny. I read out their names, and not one of them had been born yet.")
+reward_gold = 460
+reward_xp = 1300
+reward_gear_rarity = 2
+reward_gear_tier = 3

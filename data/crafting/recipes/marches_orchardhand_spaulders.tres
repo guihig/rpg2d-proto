@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_xakxi"]
+[ext_resource type="Resource" path="res://data/items/bramblehog_hide.tres" id="2_mnkwn"]
+[ext_resource type="Resource" path="res://data/items/goldenrod.tres" id="3_0vllu"]
+[ext_resource type="Resource" path="res://data/items/orchardhand_spaulders.tres" id="4_oa7ch"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="5_ockf0"]
+
+[sub_resource type="Resource" id="Resource_51jtf"]
+script = ExtResource("1_xakxi")
+item = ExtResource("2_mnkwn")
+count = 4
+
+[sub_resource type="Resource" id="Resource_d8mt8"]
+script = ExtResource("1_xakxi")
+item = ExtResource("3_0vllu")
+count = 2
+
+[resource]
+script = ExtResource("5_ockf0")
+id = &"marches_orchardhand_spaulders"
+output = ExtResource("4_oa7ch")
+ingredients = Array[ExtResource("1_xakxi")]([SubResource("Resource_51jtf"), SubResource("Resource_d8mt8")])
+gold_cost = 300
+skill = &"leatherworking"
+skill_level = 13
+xp = 400

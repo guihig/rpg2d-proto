@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ZoneData" format=3]
+
+[ext_resource type="Script" path="res://src/world/overworld/zone_data.gd" id="1_17yh2"]
+
+[resource]
+script = ExtResource("1_17yh2")
+id = &"crowgate"
+display_name = "Crowgate"
+hearts = PackedVector3Array(38, -78, 44, 4, -74, 34, 76, -88, 32)
+label = Vector2i(40, -104)
+level_min = 19
+level_max = 22
+tint = Color(0.78, 0.78, 0.88, 1)
+fog = 0.4

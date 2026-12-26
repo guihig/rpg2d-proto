@@ -1,0 +1,37 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Resource" path="res://data/gathering/body_bramblehog.tres" id="1_8eeji"]
+[ext_resource type="Resource" path="res://data/loot_tables/bramblehog.tres" id="1_46bnh"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_8eeji"]
+[ext_resource type="Resource" path="res://data/items/boar_meat.tres" id="2_12oyq"]
+[ext_resource type="Script" path="res://src/entities/enemies/enemy_data.gd" id="3_12oyq"]
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="4_4ob57"]
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="5_3jvny"]
+
+[sub_resource type="Resource" id="Resource_8ycdx"]
+script = ExtResource("5_3jvny")
+max_hp = 328
+attack = 16
+defense = 9
+move_speed = 56.0
+crit_chance = 0.0
+
+[resource]
+script = ExtResource("3_12oyq")
+id = &"bramblehog"
+display_name = "Bramblehog"
+stats = SubResource("Resource_8ycdx")
+xp = 42
+skill_xp_scale = 0.17
+level = 13
+loot_table = ExtResource("1_46bnh")
+gold_min = 10
+gold_max = 20
+gold_chance = 0.4
+carcass = ExtResource("1_8eeji")
+food = ExtResource("2_12oyq")
+food_chance = 0.5
+leash_range = 235.0
+attack_range = 88.0
+attack_cooldown = 1.6
+steady = true

@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="GatherData" format=3]
+
+[ext_resource type="Resource" path="res://data/items/jacinth.tres" id="1_h5uyr"]
+[ext_resource type="Resource" path="res://data/items/stone.tres" id="1_l74ir"]
+[ext_resource type="Resource" path="res://data/items/wolfram_ore.tres" id="2_l74ir"]
+[ext_resource type="Script" path="res://src/items/gathering/gather_data.gd" id="3_v07bu"]
+
+[resource]
+script = ExtResource("3_v07bu")
+id = &"wolfram_vein"
+display_name = "Wolfram Vein"
+verb = "Mine"
+item = ExtResource("2_l74ir")
+skill = &"mining"
+skill_level = 15
+xp = 160
+respawn_time = 180.0
+work_time = 1.5
+tool = &"pickaxe"
+gem = ExtResource("1_h5uyr")
+gem_chance = 0.05
+extra = ExtResource("1_l74ir")
+extra_max = 2
+region = Rect2(0, 4352, 16, 16)
+spent_region = Rect2(16, 4352, 16, 16)

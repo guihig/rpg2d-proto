@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="FishingData" format=3]
+
+[ext_resource type="Resource" path="res://data/items/delvers_pack.tres" id="1_bpvmh"]
+[ext_resource type="Resource" path="res://data/items/jacinth.tres" id="2_gtdnu"]
+[ext_resource type="Resource" path="res://data/items/weir_salmon.tres" id="3_dqui6"]
+[ext_resource type="Script" path="res://src/items/fishing/fish_kind.gd" id="4_mewu4"]
+[ext_resource type="Resource" path="res://data/items/leafback.tres" id="5_a1l6b"]
+[ext_resource type="Script" path="res://src/items/fishing/fishing_data.gd" id="6_ofgkl"]
+
+[sub_resource type="Resource" id="Resource_1my6r"]
+script = ExtResource("4_mewu4")
+item = ExtResource("5_a1l6b")
+skill_level = 16
+xp = 170
+weight = 25.0
+strength = 1.5
+
+[resource]
+script = ExtResource("6_ofgkl")
+fight_chance = 0.2
+strength = 1.6
+others = Array[ExtResource("4_mewu4")]([SubResource("Resource_1my6r")])
+gold = Vector2i(50, 120)
+bag = ExtResource("1_bpvmh")
+id = &"fish_salmon"
+display_name = "Weir Salmon"
+verb = "Fish"
+item = ExtResource("3_dqui6")
+max_yield = 1
+skill = &"fishing"
+skill_level = 14
+xp = 120
+tool = &"rod"
+gem = ExtResource("2_gtdnu")

@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_2meuu"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_j65yh"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_chvvg"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_1ur37"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yc5fi"]
+atlas = ExtResource("2_j65yh")
+region = Rect2(32, 4304, 16, 16)
+
+[sub_resource type="Resource" id="Resource_eitxh"]
+script = ExtResource("3_chvvg")
+stat = &"attack"
+flat = 14.0
+
+[sub_resource type="Resource" id="Resource_wvwbf"]
+script = ExtResource("3_chvvg")
+stat = &"max_hp"
+flat = 10.0
+
+[resource]
+script = ExtResource("4_1ur37")
+weapon_type = &"hammer"
+modifiers = Array[ExtResource("3_chvvg")]([SubResource("Resource_eitxh"), SubResource("Resource_wvwbf")])
+affix_pool = ExtResource("1_2meuu")
+tier = 3
+id = &"presser_maul"
+display_name = "Presser's Maul"
+icon = SubResource("AtlasTexture_yc5fi")
+rarity = 1
+value = 60
+description = "It has only ever done one thing."

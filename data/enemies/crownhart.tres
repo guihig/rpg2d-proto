@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Resource" path="res://data/gathering/body_crownhart.tres" id="1_ar47l"]
+[ext_resource type="Resource" path="res://data/loot_tables/crownhart.tres" id="1_drn0u"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_ar47l"]
+[ext_resource type="Resource" path="res://data/items/boar_meat.tres" id="2_cekdb"]
+[ext_resource type="Script" path="res://src/entities/enemies/enemy_data.gd" id="3_cekdb"]
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="4_4s35j"]
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="5_r22hs"]
+
+[sub_resource type="Resource" id="Resource_0ayyl"]
+script = ExtResource("5_r22hs")
+max_hp = 643
+attack = 33
+defense = 13
+move_speed = 70.0
+crit_chance = 0.0
+
+[resource]
+script = ExtResource("3_cekdb")
+id = &"crownhart"
+display_name = "Crownhart"
+stats = SubResource("Resource_0ayyl")
+xp = 83
+skill_xp_scale = 0.14
+level = 22
+loot_table = ExtResource("1_drn0u")
+gold_min = 18
+gold_max = 36
+gold_chance = 0.45
+carcass = ExtResource("1_ar47l")
+food = ExtResource("2_cekdb")
+food_chance = 0.6
+aggro_range = 125.0
+leash_range = 260.0
+attack_range = 96.0
+attack_cooldown = 1.6
+steady = true

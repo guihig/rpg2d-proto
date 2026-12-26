@@ -48,7 +48,7 @@ const ALL: Dictionary[StringName, Dictionary] = {
 		"port": "Vinewharf",
 		"levels": Vector2i(4, 16),
 		"chart": Vector2(216, 44),
-		"near": [&"skerrows"],
+		"near": [&"skerrows", &"russet_marches"],
 	},
 	&"amberlands":
 	{
@@ -58,7 +58,17 @@ const ALL: Dictionary[StringName, Dictionary] = {
 		"port": "Port Amber",
 		"levels": Vector2i(9, 15),
 		"chart": Vector2(218, 132),
-		"near": [&"hearthlands"],
+		"near": [&"hearthlands", &"russet_marches"],
+	},
+	&"russet_marches":
+	{
+		"name": "The Russet Marches",
+		"scene": "res://src/world/overworld/russet_marches.tscn",
+		"picture": "res://assets/sprites/world_map_russet_marches.png",
+		"port": "Windfall",
+		"levels": Vector2i(13, 25),
+		"chart": Vector2(142, 158),
+		"near": [&"amberlands", &"greenmaw"],
 	},
 	&"midwater":
 	{

@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_awfiv"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_wac74"]
+[ext_resource type="Resource" path="res://data/items/autumn_draught.tres" id="3_n35i1"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="4_6uhto"]
+
+[sub_resource type="Resource" id="Resource_5n3hc"]
+script = ExtResource("1_awfiv")
+kind = 1
+target = &"crowfoot"
+count = 5
+label = "Crowfoot"
+
+[resource]
+script = ExtResource("4_6uhto")
+id = &"quince_3_crowfoot"
+title = "Three Wrong Directions"
+giver = "Sister Quince"
+objectives = Array[ExtResource("1_awfiv")]([SubResource("Resource_5n3hc")])
+requires = Array[StringName]([&"quince_2_poppies"])
+offer_lines = PackedStringArray("There\'s a root in Crowgate shaped like a bird\'s foot. Follow where it points.", "Then go the other way. Crowfoot, five of them. Herbalism 20.")
+reminder_lines = PackedStringArray("Five crowfoots from Crowgate. If a scarecrow waves, it isn\'t one.")
+complete_lines = PackedStringArray("Did it point at you? Well. It points at everyone sooner or later.")
+reward_gold = 560
+reward_xp = 1450
+reward_items = Array[ExtResource("2_wac74")]([ExtResource("3_n35i1"), ExtResource("3_n35i1")])
+reward_gear_tier = 3

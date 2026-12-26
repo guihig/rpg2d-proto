@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_gwume"]
+[ext_resource type="Resource" path="res://data/items/kingsilver_bar.tres" id="2_mwpsl"]
+[ext_resource type="Resource" path="res://data/items/crownleaf.tres" id="3_5qtlt"]
+[ext_resource type="Resource" path="res://data/items/jacinth.tres" id="4_5gk83"]
+[ext_resource type="Resource" path="res://data/items/crownfall_maul.tres" id="5_nr6xq"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_81uij"]
+
+[sub_resource type="Resource" id="Resource_3wvnx"]
+script = ExtResource("1_gwume")
+item = ExtResource("2_mwpsl")
+count = 4
+
+[sub_resource type="Resource" id="Resource_3rd42"]
+script = ExtResource("1_gwume")
+item = ExtResource("3_5qtlt")
+count = 5
+
+[sub_resource type="Resource" id="Resource_24654"]
+script = ExtResource("1_gwume")
+item = ExtResource("4_5gk83")
+
+[resource]
+script = ExtResource("6_81uij")
+id = &"marches_crownfall_maul"
+output = ExtResource("5_nr6xq")
+ingredients = Array[ExtResource("1_gwume")]([SubResource("Resource_3wvnx"), SubResource("Resource_3rd42"), SubResource("Resource_24654")])
+gold_cost = 1300
+skill_level = 19
+xp = 1200

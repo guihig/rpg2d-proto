@@ -28,12 +28,36 @@ const SPELL_DENSITY: float = 1.35
 ## Circles or adds a boss's cast brings on top of its usual number.
 const BOSS_EXTRA: int = 1
 
-## An average basic attack of a hero of level 1 to 15 dressed for it (all classes, an
+## An average basic attack of a hero of level 1 to 24 dressed for it (all classes, an
 ## uncommon weapon from level 3, rare gear from 8, crits counted, no skills); `hero_hit`
 ## goes on from there. From
-## level 10 on: gear of the Amberlands, uncommon at first, rare from 13.
+## level 10 on: gear of the Amberlands, uncommon at first, rare from 13; from 16 on
+## gear of the Russet Marches: uncommon, rare from 19, epic from 23.
 const HERO_HIT: Array[float] = [
-	7.0, 8.5, 12.0, 13.6, 15.4, 16.8, 18.5, 28.8, 30.3, 33.0, 36.0, 39.0, 43.0, 46.0, 49.0
+	7.0,
+	8.5,
+	12.0,
+	13.6,
+	15.4,
+	16.8,
+	18.5,
+	28.8,
+	30.3,
+	33.0,
+	36.0,
+	39.0,
+	43.0,
+	46.0,
+	49.0,
+	51.0,
+	55.0,
+	60.0,
+	67.0,
+	72.0,
+	76.0,
+	81.0,
+	88.0,
+	95.0
 ]
 ## Growth per level past the table: what the gear of later lands should add up to. A
 ## plan, not a measurement: extend HERO_HIT with bot runs when a land gets its gear.
@@ -127,6 +151,18 @@ const TOUGHNESS: Dictionary[StringName, int] = {
 	&"shard_slinger": 9,
 	&"glazewright": 10,
 	&"greenware": 12,
+	&"bramblehog": 9,
+	&"pipkin": 8,
+	&"hedgewitch": 9,
+	&"levyman": 10,
+	&"volleyer": 9,
+	&"bannerman": 10,
+	&"gallowcrow": 8,
+	&"strawman": 10,
+	&"crowcaller": 10,
+	&"crownhart": 10,
+	&"kingless": 18,
+	&"magister": 10,
 }
 ## A tougher enemy is worth more XP, by this share of how much longer it lives.
 const TOUGH_XP: float = 0.09
@@ -237,6 +273,18 @@ const ROLES: Dictionary[StringName, int] = {
 	&"shard_slinger": RANGED,
 	&"glazewright": CASTER,
 	&"greenware": CASTER,
+	&"bramblehog": MELEE,
+	&"pipkin": RANGED,
+	&"hedgewitch": CASTER,
+	&"levyman": MELEE,
+	&"volleyer": RANGED,
+	&"bannerman": CASTER,
+	&"gallowcrow": RANGED,
+	&"strawman": MELEE,
+	&"crowcaller": CASTER,
+	&"crownhart": MELEE,
+	&"kingless": MELEE,
+	&"magister": CASTER,
 	&"old_bellows": MELEE,
 	&"sister_vitrine": CASTER | RANGED,
 	&"twelfth_attempt": MELEE,
@@ -369,6 +417,18 @@ const VOICES: Dictionary[StringName, StringName] = {
 	&"shard_slinger": &"folk",
 	&"glazewright": &"folk",
 	&"greenware": &"stone",
+	&"bramblehog": &"beast",
+	&"pipkin": &"plant",
+	&"hedgewitch": &"folk",
+	&"levyman": &"folk",
+	&"volleyer": &"folk",
+	&"bannerman": &"folk",
+	&"gallowcrow": &"bat",
+	&"strawman": &"plant",
+	&"crowcaller": &"folk",
+	&"crownhart": &"beast",
+	&"kingless": &"stone",
+	&"magister": &"folk",
 	&"old_bellows": &"beast",
 	&"sister_vitrine": &"spirit",
 	&"twelfth_attempt": &"stone",
@@ -402,6 +462,9 @@ const SHOTS: Dictionary[StringName, Array] = {
 	&"nectar_sot": ["sot_spit"],
 	&"coilback": ["coil_arcs"],
 	&"shard_slinger": ["slinger_shards"],
+	&"pipkin": ["pipkin_toss"],
+	&"volleyer": ["volley_flight"],
+	&"gallowcrow": ["crow_feathers"],
 }
 ## Enemy id -> its spells, the most wanted first:
 ## [id, name, kind, cast seconds, own cooldown, {field: value}].
@@ -653,6 +716,63 @@ const SPELLS: Dictionary[StringName, Array] = {
 		["drip", "Drip", BOLTS, 1.0, 0.0, {"pattern": "wright_drip"}],
 	],
 	&"greenware": [["green_hatching", "Standing Up", SPECIAL, 1.8, 0.0, {}]],
+	&"hedgewitch":
+	[
+		[
+			"fruit_rot",
+			"Fruit Rot",
+			GROUND,
+			1.5,
+			8.0,
+			{"count": 5, "lasts": 3.5, "slow": 0.5, "damage": 13, "tint": Color(0.85, 0.75, 0.3)}
+		],
+		["leaf_dance", "Leaf Dance", BOLTS, 1.5, 6.0, {"pattern": "hedge_leaves"}],
+		["pinch", "Pinch", BOLTS, 1.0, 0.0, {"pattern": "hedge_pinch"}],
+	],
+	&"bannerman":
+	[
+		["hold_the_line", "Hold the Line", MEND, 1.9, 9.0, {"heal_share": 0.6, "reach": 140.0}],
+		["rally", "Rally", BOLTS, 1.6, 6.0, {"pattern": "banner_ring"}],
+		["bark", "Marching Order", BOLTS, 1.0, 0.0, {"pattern": "banner_bark"}],
+	],
+	&"crowcaller":
+	[
+		["murder", "Murder", BOLTS, 1.6, 6.0, {"pattern": "caller_murder"}],
+		[
+			"pecking_order",
+			"Pecking Order",
+			GROUND,
+			1.5,
+			9.0,
+			{
+				"count": 6,
+				"damage": 24,
+				"spread": 48.0,
+				"reach": 150.0,
+				"tint": Color(0.75, 0.5, 1.0)
+			}
+		],
+		["caw", "Caw", BOLTS, 1.0, 0.0, {"pattern": "caller_caw"}],
+	],
+	&"magister":
+	[
+		[
+			"new_law",
+			"New Law",
+			GROUND,
+			1.6,
+			9.0,
+			{
+				"count": 7,
+				"damage": 28,
+				"spread": 50.0,
+				"reach": 155.0,
+				"tint": Color(1.0, 0.85, 0.35)
+			}
+		],
+		["regalia", "Regalia", BOLTS, 1.6, 6.0, {"pattern": "magister_regalia"}],
+		["objection", "Objection", BOLTS, 1.0, 0.0, {"pattern": "magister_shard"}],
+	],
 }
 ## Boss id -> its attacks with a cast bar: [attack, name, cast seconds, breakable].
 const BOSS_CASTS: Dictionary[StringName, Array] = {

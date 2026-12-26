@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_w77pc"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_fwrxc"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_k5l62"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_5h8ig"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ojltk"]
+atlas = ExtResource("2_fwrxc")
+region = Rect2(48, 4336, 16, 16)
+
+[sub_resource type="Resource" id="Resource_g8h24"]
+script = ExtResource("3_k5l62")
+stat = &"max_mp"
+flat = 20.0
+
+[sub_resource type="Resource" id="Resource_h6i2v"]
+script = ExtResource("3_k5l62")
+stat = &"crit_chance"
+flat = 0.05
+
+[resource]
+script = ExtResource("4_5h8ig")
+slot = 9
+weapon_type = &"wand"
+modifiers = Array[ExtResource("3_k5l62")]([SubResource("Resource_g8h24"), SubResource("Resource_h6i2v")])
+shot_damage = 12
+affix_pool = ExtResource("1_w77pc")
+tier = 3
+id = &"crownshard_wand"
+display_name = "Crownshard Wand"
+icon = SubResource("AtlasTexture_ojltk")
+rarity = 3
+value = 450
+description = "The pieces still circle, looking for a head."

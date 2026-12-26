@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_8mv2p"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_0joac"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_jnhsl"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_ee0lf"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6u3bc"]
+atlas = ExtResource("2_0joac")
+region = Rect2(64, 4304, 16, 16)
+
+[sub_resource type="Resource" id="Resource_yuw6y"]
+script = ExtResource("3_jnhsl")
+stat = &"attack"
+flat = 14.0
+
+[resource]
+script = ExtResource("4_ee0lf")
+weapon_type = &"spear"
+modifiers = Array[ExtResource("3_jnhsl")]([SubResource("Resource_yuw6y")])
+affix_pool = ExtResource("1_8mv2p")
+tier = 3
+id = &"levy_spear"
+display_name = "Levy Spear"
+icon = SubResource("AtlasTexture_6u3bc")
+rarity = 1
+value = 60
+description = "Issued by the hundred, lost by the dozen."

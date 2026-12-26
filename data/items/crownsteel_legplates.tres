@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_8l082"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_2emg1"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_525bi"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_4hw4c"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b31ra"]
+atlas = ExtResource("2_2emg1")
+region = Rect2(224, 4272, 16, 16)
+
+[sub_resource type="Resource" id="Resource_ptcha"]
+script = ExtResource("3_525bi")
+stat = &"defense"
+flat = 15.0
+
+[sub_resource type="Resource" id="Resource_71m7c"]
+script = ExtResource("3_525bi")
+stat = &"max_hp"
+flat = 18.0
+
+[resource]
+script = ExtResource("4_4hw4c")
+slot = 7
+modifiers = Array[ExtResource("3_525bi")]([SubResource("Resource_ptcha"), SubResource("Resource_71m7c")])
+affix_pool = ExtResource("1_8l082")
+look = &"crownsteel_legplates"
+tier = 3
+id = &"crownsteel_legplates"
+display_name = "Crownsteel Legplates"
+icon = SubResource("AtlasTexture_b31ra")
+rarity = 3
+value = 450
+description = "Ceremonial. The ceremony was a siege."

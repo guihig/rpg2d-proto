@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_opnf4"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_88wag"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_4mubn"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_rcwb2"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4pwfl"]
+atlas = ExtResource("2_88wag")
+region = Rect2(144, 4288, 16, 16)
+
+[sub_resource type="Resource" id="Resource_ry1rb"]
+script = ExtResource("3_4mubn")
+stat = &"magic"
+flat = 3.0
+
+[sub_resource type="Resource" id="Resource_f6n7i"]
+script = ExtResource("3_4mubn")
+stat = &"defense"
+flat = 6.0
+
+[sub_resource type="Resource" id="Resource_lushm"]
+script = ExtResource("3_4mubn")
+stat = &"move_speed"
+percent = 0.04
+
+[resource]
+script = ExtResource("4_rcwb2")
+slot = 8
+modifiers = Array[ExtResource("3_4mubn")]([SubResource("Resource_ry1rb"), SubResource("Resource_f6n7i"), SubResource("Resource_lushm")])
+affix_pool = ExtResource("1_opnf4")
+look = &"leafcourt_slippers"
+tier = 3
+id = &"leafcourt_slippers"
+display_name = "Leafcourt Slippers"
+icon = SubResource("AtlasTexture_4pwfl")
+rarity = 3
+value = 450
+description = "The path clears itself."

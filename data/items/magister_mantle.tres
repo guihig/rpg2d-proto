@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_tqj7y"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_0ueif"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_jp1lt"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_q3pax"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3e320"]
+atlas = ExtResource("2_0ueif")
+region = Rect2(96, 4272, 16, 16)
+
+[sub_resource type="Resource" id="Resource_wamuw"]
+script = ExtResource("3_jp1lt")
+stat = &"magic"
+flat = 3.0
+
+[sub_resource type="Resource" id="Resource_2y0gv"]
+script = ExtResource("3_jp1lt")
+stat = &"defense"
+flat = 5.0
+
+[resource]
+script = ExtResource("4_q3pax")
+slot = 4
+modifiers = Array[ExtResource("3_jp1lt")]([SubResource("Resource_wamuw"), SubResource("Resource_2y0gv")])
+affix_pool = ExtResource("1_tqj7y")
+look = &"magister_mantle"
+tier = 3
+id = &"magister_mantle"
+display_name = "Magister Mantle"
+icon = SubResource("AtlasTexture_3e320")
+rarity = 2
+value = 180
+description = "White fur, black spots, somebody's whole career."

@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="LootTable" format=3]
+
+[ext_resource type="Script" path="res://src/items/loot_entry.gd" id="1_2jfjh"]
+[ext_resource type="Resource" path="res://data/loot_tables/potions_marches.tres" id="2_pffqe"]
+[ext_resource type="Resource" path="res://data/loot_tables/gear_marches.tres" id="3_7ukel"]
+[ext_resource type="Resource" path="res://data/items/crowfoot.tres" id="4_67kgg"]
+[ext_resource type="Script" path="res://src/items/loot_table.gd" id="5_h8elg"]
+
+[sub_resource type="Resource" id="Resource_c2cam"]
+script = ExtResource("1_2jfjh")
+sub_table = ExtResource("2_pffqe")
+weight = 3
+
+[sub_resource type="Resource" id="Resource_5mmjr"]
+script = ExtResource("1_2jfjh")
+sub_table = ExtResource("3_7ukel")
+weight = 3
+
+[sub_resource type="Resource" id="Resource_awx41"]
+script = ExtResource("1_2jfjh")
+item = ExtResource("4_67kgg")
+max_count = 2
+
+[resource]
+script = ExtResource("5_h8elg")
+nothing_weight = 13
+entries = Array[ExtResource("1_2jfjh")]([SubResource("Resource_c2cam"), SubResource("Resource_5mmjr"), SubResource("Resource_awx41")])

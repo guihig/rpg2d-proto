@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_fnrpv"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_em80v"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_k8xae"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_yxfnq"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fmb32"]
+atlas = ExtResource("2_em80v")
+region = Rect2(224, 4256, 16, 16)
+
+[sub_resource type="Resource" id="Resource_ufllq"]
+script = ExtResource("3_k8xae")
+stat = &"defense"
+flat = 11.0
+
+[sub_resource type="Resource" id="Resource_3oxir"]
+script = ExtResource("3_k8xae")
+stat = &"max_hp"
+flat = 10.0
+
+[resource]
+script = ExtResource("4_yxfnq")
+slot = 7
+modifiers = Array[ExtResource("3_k8xae")]([SubResource("Resource_ufllq"), SubResource("Resource_3oxir")])
+affix_pool = ExtResource("1_fnrpv")
+look = &"bannerguard_greaves"
+tier = 3
+id = &"bannerguard_greaves"
+display_name = "Bannerguard Greaves"
+icon = SubResource("AtlasTexture_fmb32")
+rarity = 2
+value = 180
+description = "Kneeling was not on the drill."

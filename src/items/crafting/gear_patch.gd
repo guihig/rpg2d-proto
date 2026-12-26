@@ -18,6 +18,7 @@ const TIERS: Dictionary[int, Array] = {
 		[&"boar_hide", &"gnawer_pelt", &"duskfang_pelt", &"lurker_skin", &"ashscale_hide"]
 	],
 	2: [4.0, 9, 150, [&"palmcat_pelt", &"skitter_shell"]],
+	3: [7.0, 15, 320, [&"bramblehog_hide", &"crownhart_hide"]],
 }
 
 

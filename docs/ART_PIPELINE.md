@@ -130,9 +130,9 @@ by `tools/build_test_room.gd`. After changing tiles, rebuild the maps that use t
   carry a small pale-blue light while open.
 
 ## Scenery sheet (outdoor trees, rocks, plants, caves, cliffs)
-`assets/tilesets/scenery.png` (512×1184) is its own sheet, the tileset's source 1, so it can
+`assets/tilesets/scenery.png` (512×2016) is its own sheet, the tileset's source 1, so it can
 change without touching the atlas. Drawn by `tools/content/art_scenery.gd` (trees) and
-`art_scenery_props.gd` (the rest), and `art_scenery_amber.gd` for the desert, `art_scenery_harbor.gd` for Midwater, `art_scenery_skerry.gd` for the Skerrows, `art_scenery_maw.gd` for the Greenmaw (from row 80 of the sheet); slots, sizes and kinds are in `scenery_sheet.gd`; colors are
+`art_scenery_props.gd` (the rest), and `art_scenery_amber.gd` for the desert, `art_scenery_harbor.gd` for Midwater, `art_scenery_skerry.gd` for the Skerrows, `art_scenery_marches.gd` for the Russet Marches, `art_scenery_maw.gd` for the Greenmaw (from row 80 of the sheet); slots, sizes and kinds are in `scenery_sheet.gd`; colors are
 named ramps (`leaf0`–`leaf5`…) in `assets/_source/scenery.gpl`, also used by the outdoor ground
 and water.
 - **Look:** pixel art with a cartoon shape. Crowns are piles of round lobes, shingled with leaf
@@ -229,6 +229,12 @@ Slots kept the roles of the old placeholder atlas, so maps and scenes didn't mov
 | rows 240–241, 244 | the Kiln's stone, floors and plain tiles (ramp `kiln0–9`) |
 | rows 242–243 | icons of its armor (`GearLooksKiln`, `heroes/gear_kiln.txt`) |
 | rows 245–255 | its props, nest and weapons (`art/kiln.txt`); what is left is free |
+| rows 256–264 | the Russet Marches' ground: autumn turf, stubble, crow soil, crimson turf and their plateaus |
+| row 265 | its herbs, potions, hides and fish (`assets/_source/art/marches.txt`) |
+| rows 266–268 | icons of its armor (`GearLooksMarches`, `heroes/gear_marches.txt`) |
+| rows 269–271 | its weapons, then its kitchen and seed bags |
+| row 272 | wolfram and kingsilver: veins, ore, bars, the jacinth and the kingsilver tools |
+| rows 273–279 | free |
 
 **Homes** (`assets/sprites/home.png`): the three houses, room tiles, furniture and trophy frames, painted by
 `tools/content/art_home.gd` in build_art; regions in `HomeSheet` (`src/home/home_sheet.gd`).

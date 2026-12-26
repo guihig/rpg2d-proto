@@ -52,6 +52,16 @@ const PICKAXES: Array[Array] = [
 		0.3,
 		"Miners of the Mesa are buried with theirs."
 	],
+	[
+		&"kingsilver_pickaxe",
+		"Kingsilver Pickaxe",
+		Vector2i(11, 272),
+		3,
+		820,
+		1.8,
+		0.4,
+		"Stone gets out of its way, and says sorry."
+	],
 ]
 ## Seconds of work on a vein and on a rich one, with the worn pickaxe.
 const WORK_TIME: float = 1.5
@@ -107,6 +117,28 @@ const VEINS: Array[Array] = [
 		&"opal",
 		0.07
 	],
+	[
+		&"wolfram_vein",
+		"Wolfram Vein",
+		&"wolfram_ore",
+		15,
+		160,
+		Vector2i(0, 272),
+		Vector2i(1, 272),
+		&"jacinth",
+		0.05
+	],
+	[
+		&"kingsilver_vein",
+		"Kingsilver Vein",
+		&"kingsilver_ore",
+		19,
+		230,
+		Vector2i(2, 272),
+		Vector2i(3, 272),
+		&"jacinth",
+		0.07
+	],
 ]
 ## Vein -> [name, cell, spent cell, light] of its rich kind (dungeons).
 const RICH: Dictionary[StringName, Array] = {
@@ -120,6 +152,10 @@ const RICH: Dictionary[StringName, Array] = {
 	["Rich Amber Vein", Vector2i(10, 120), Vector2i(12, 120), Color(1.0, 0.75, 0.35, 0.5)],
 	&"red_gold_vein":
 	["Rich Red Gold Vein", Vector2i(11, 120), Vector2i(12, 120), Color(1.0, 0.6, 0.35, 0.5)],
+	&"wolfram_vein":
+	["Rich Wolfram Vein", Vector2i(4, 272), Vector2i(7, 120), Color(0.6, 0.75, 0.8, 0.5)],
+	&"kingsilver_vein":
+	["Rich Kingsilver Vein", Vector2i(5, 272), Vector2i(7, 120), Color(0.85, 0.9, 1.0, 0.55)],
 }
 ## [output, blacksmithing level, gold, xp, {material: count}], also at Orrin's.
 const SMELTING: Dictionary[StringName, Array] = {

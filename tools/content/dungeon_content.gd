@@ -11,6 +11,7 @@ const RangedContent = preload("res://tools/content/ranged_content.gd")
 const TIER_LOOT: Dictionary[int, Array] = {
 	1: ["potions", "gear_fine"],
 	2: ["potions_amber", "gear_amber"],
+	3: ["potions_marches", "gear_marches"],
 }
 
 var _builder: Object

@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_q64ky"]
+[ext_resource type="Resource" path="res://data/items/boar_meat.tres" id="2_o15uk"]
+[ext_resource type="Resource" path="res://data/items/onion.tres" id="3_3lcuo"]
+[ext_resource type="Resource" path="res://data/items/salt.tres" id="4_jmycl"]
+[ext_resource type="Resource" path="res://data/items/conscript_skewer.tres" id="5_axijf"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_qjh6w"]
+
+[sub_resource type="Resource" id="Resource_x003a"]
+script = ExtResource("1_q64ky")
+item = ExtResource("2_o15uk")
+count = 2
+
+[sub_resource type="Resource" id="Resource_hv13c"]
+script = ExtResource("1_q64ky")
+item = ExtResource("3_3lcuo")
+
+[sub_resource type="Resource" id="Resource_lp3ve"]
+script = ExtResource("1_q64ky")
+item = ExtResource("4_jmycl")
+
+[resource]
+script = ExtResource("6_qjh6w")
+id = &"cook_conscript_skewer"
+output = ExtResource("5_axijf")
+ingredients = Array[ExtResource("1_q64ky")]([SubResource("Resource_x003a"), SubResource("Resource_hv13c"), SubResource("Resource_lp3ve")])
+skill = &"cooking"
+skill_level = 17
+xp = 114

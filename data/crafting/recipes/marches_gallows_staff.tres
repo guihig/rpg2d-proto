@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_fcm3e"]
+[ext_resource type="Resource" path="res://data/items/wolfram_bar.tres" id="2_2o1rm"]
+[ext_resource type="Resource" path="res://data/items/sentry_poppy.tres" id="3_7n7fl"]
+[ext_resource type="Resource" path="res://data/items/red_gold_bar.tres" id="4_qo8bo"]
+[ext_resource type="Resource" path="res://data/items/gallows_staff.tres" id="5_lfa1w"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_rjmaw"]
+
+[sub_resource type="Resource" id="Resource_7ya4a"]
+script = ExtResource("1_fcm3e")
+item = ExtResource("2_2o1rm")
+count = 4
+
+[sub_resource type="Resource" id="Resource_06ghg"]
+script = ExtResource("1_fcm3e")
+item = ExtResource("3_7n7fl")
+count = 4
+
+[sub_resource type="Resource" id="Resource_b4gxe"]
+script = ExtResource("1_fcm3e")
+item = ExtResource("4_qo8bo")
+
+[resource]
+script = ExtResource("6_rjmaw")
+id = &"marches_gallows_staff"
+output = ExtResource("5_lfa1w")
+ingredients = Array[ExtResource("1_fcm3e")]([SubResource("Resource_7ya4a"), SubResource("Resource_06ghg"), SubResource("Resource_b4gxe")])
+gold_cost = 560
+skill_level = 15
+xp = 680

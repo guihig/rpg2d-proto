@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_n1kg5"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_beq8q"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="3_qcwlk"]
+
+[sub_resource type="Resource" id="Resource_d5grj"]
+script = ExtResource("1_n1kg5")
+kind = 1
+target = &"bramblehog_hide"
+count = 5
+label = "Bramblehog hides"
+
+[resource]
+script = ExtResource("3_qcwlk")
+id = &"fenwick_1_spines"
+title = "Mostly Pins"
+giver = "Old Fenwick"
+objectives = Array[ExtResource("1_n1kg5")]([SubResource("Resource_d5grj")])
+offer_lines = PackedStringArray("Forty years I\'ve made coats. You know what a coat needs? Pins. Know what has pins?", "Five bramblehog hides. Skin them from the tail, and skin them slowly.")
+reminder_lines = PackedStringArray("Five bramblehog hides. Skinning 14 will do it.")
+complete_lines = PackedStringArray("Count the pins. ...Two hundred and six. You kept one, didn\'t you? In the thumb.")
+reward_gold = 320
+reward_xp = 820
+reward_gear_rarity = 1
+reward_gear_tier = 3

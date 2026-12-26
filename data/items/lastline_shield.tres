@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_cms57"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_ax0nm"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_hh07k"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_v81e4"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fio1v"]
+atlas = ExtResource("2_ax0nm")
+region = Rect2(64, 4320, 16, 16)
+
+[sub_resource type="Resource" id="Resource_oq6mi"]
+script = ExtResource("3_hh07k")
+stat = &"defense"
+flat = 16.0
+
+[sub_resource type="Resource" id="Resource_k8ons"]
+script = ExtResource("3_hh07k")
+stat = &"max_hp"
+flat = 14.0
+
+[resource]
+script = ExtResource("4_v81e4")
+slot = 1
+weapon_type = &"shield"
+modifiers = Array[ExtResource("3_hh07k")]([SubResource("Resource_oq6mi"), SubResource("Resource_k8ons")])
+affix_pool = ExtResource("1_cms57")
+tier = 3
+id = &"lastline_shield"
+display_name = "Two-Banner Shield"
+icon = SubResource("AtlasTexture_fio1v")
+rarity = 2
+value = 180
+description = "Red on the left, blue on the right, dents all over."

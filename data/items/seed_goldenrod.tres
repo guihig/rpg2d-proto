@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="SeedData" format=3]
+
+[ext_resource type="Resource" path="res://data/items/goldenrod.tres" id="1_2el7t"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_deubv"]
+[ext_resource type="Script" path="res://src/home/garden/seed_data.gd" id="3_uidc7"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8nnpu"]
+atlas = ExtResource("2_deubv")
+region = Rect2(160, 4336, 16, 16)
+
+[resource]
+script = ExtResource("3_uidc7")
+plant_name = "Goldenrod"
+crop = ExtResource("1_2el7t")
+level = 14
+xp = 180
+hours = 24.0
+lands = Array[StringName]([&"russet_marches"])
+only_there = true
+young = Rect2(240, 2864, 16, 16)
+ripe = Rect2(0, 4240, 16, 16)
+id = &"seed_goldenrod"
+display_name = "Goldenrod Seeds"
+icon = SubResource("AtlasTexture_8nnpu")
+stack_size = 99
+value = 4

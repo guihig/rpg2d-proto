@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="GatherData" format=3]
+
+[ext_resource type="Resource" path="res://data/items/crownleaf.tres" id="1_orso1"]
+[ext_resource type="Resource" path="res://data/items/seed_crownleaf.tres" id="1_ruusl"]
+[ext_resource type="Script" path="res://src/items/gathering/gather_data.gd" id="2_ruusl"]
+
+[resource]
+script = ExtResource("2_ruusl")
+id = &"crownleaf"
+display_name = "Crownleaf"
+item = ExtResource("1_orso1")
+skill_level = 23
+xp = 290
+gem = ExtResource("1_ruusl")
+gem_chance = 0.12
+region = Rect2(48, 4240, 16, 16)
+spent_region = Rect2(176, 480, 16, 16)

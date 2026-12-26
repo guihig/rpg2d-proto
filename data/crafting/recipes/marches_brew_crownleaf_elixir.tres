@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_o1kcf"]
+[ext_resource type="Resource" path="res://data/items/crownleaf.tres" id="2_go5bk"]
+[ext_resource type="Resource" path="res://data/items/crowfoot.tres" id="3_2mssf"]
+[ext_resource type="Resource" path="res://data/items/crownleaf_elixir.tres" id="4_vcvg8"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="5_xghng"]
+
+[sub_resource type="Resource" id="Resource_pt3sv"]
+script = ExtResource("1_o1kcf")
+item = ExtResource("2_go5bk")
+count = 3
+
+[sub_resource type="Resource" id="Resource_puaeb"]
+script = ExtResource("1_o1kcf")
+item = ExtResource("3_2mssf")
+count = 2
+
+[resource]
+script = ExtResource("5_xghng")
+id = &"marches_brew_crownleaf_elixir"
+output = ExtResource("4_vcvg8")
+output_count = 2
+ingredients = Array[ExtResource("1_o1kcf")]([SubResource("Resource_pt3sv"), SubResource("Resource_puaeb")])
+gold_cost = 140
+skill = &"alchemy"
+skill_level = 22
+xp = 460

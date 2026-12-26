@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_83q6l"]
+[ext_resource type="Resource" path="res://data/items/spider_silk.tres" id="2_fk6ce"]
+[ext_resource type="Resource" path="res://data/items/sentry_poppy.tres" id="3_f0lof"]
+[ext_resource type="Resource" path="res://data/items/spirit_shard.tres" id="4_urgv4"]
+[ext_resource type="Resource" path="res://data/items/magister_cap.tres" id="5_vwgph"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_ddxm1"]
+
+[sub_resource type="Resource" id="Resource_7rkx3"]
+script = ExtResource("1_83q6l")
+item = ExtResource("2_fk6ce")
+count = 14
+
+[sub_resource type="Resource" id="Resource_6ac77"]
+script = ExtResource("1_83q6l")
+item = ExtResource("3_f0lof")
+count = 4
+
+[sub_resource type="Resource" id="Resource_0n5bj"]
+script = ExtResource("1_83q6l")
+item = ExtResource("4_urgv4")
+count = 2
+
+[resource]
+script = ExtResource("6_ddxm1")
+id = &"marches_magister_cap"
+output = ExtResource("5_vwgph")
+ingredients = Array[ExtResource("1_83q6l")]([SubResource("Resource_7rkx3"), SubResource("Resource_6ac77"), SubResource("Resource_0n5bj")])
+gold_cost = 540
+skill = &"leatherworking"
+skill_level = 16
+xp = 660

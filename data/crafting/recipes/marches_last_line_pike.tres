@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_jpbrq"]
+[ext_resource type="Resource" path="res://data/items/wolfram_bar.tres" id="2_l4scr"]
+[ext_resource type="Resource" path="res://data/items/sentry_poppy.tres" id="3_sta1c"]
+[ext_resource type="Resource" path="res://data/items/red_gold_bar.tres" id="4_32uq8"]
+[ext_resource type="Resource" path="res://data/items/last_line_pike.tres" id="5_j4y12"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_11x5r"]
+
+[sub_resource type="Resource" id="Resource_u5dsj"]
+script = ExtResource("1_jpbrq")
+item = ExtResource("2_l4scr")
+count = 4
+
+[sub_resource type="Resource" id="Resource_w3bx3"]
+script = ExtResource("1_jpbrq")
+item = ExtResource("3_sta1c")
+count = 4
+
+[sub_resource type="Resource" id="Resource_u6030"]
+script = ExtResource("1_jpbrq")
+item = ExtResource("4_32uq8")
+
+[resource]
+script = ExtResource("6_11x5r")
+id = &"marches_last_line_pike"
+output = ExtResource("5_j4y12")
+ingredients = Array[ExtResource("1_jpbrq")]([SubResource("Resource_u5dsj"), SubResource("Resource_w3bx3"), SubResource("Resource_u6030")])
+gold_cost = 560
+skill_level = 15
+xp = 680

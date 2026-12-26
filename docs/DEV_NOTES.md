@@ -494,6 +494,19 @@ weak spots, and ideas not yet done. Update it when you finish a feature (alongsi
       legendary set. In a boss's list a legendary armor piece weighs less than an epic one.
     - Contents of dungeons are listed in `tools/content/dungeon_list.gd` now; `build_content.gd` was full.
 
+57. **The Russet Marches** (2026-12-26), user: "yes, merge it, and start next land after". Levels 13–25:
+    it is always autumn, and two armies hold a line for a king nobody has seen in ninety years.
+    - A choice of roads: Bannerfield (packs of soldiers whose bannermen mend them) or Crowgate (things that
+      stand still or fly), then the Broken Crown for both.
+    - The first land past tier 2, so everything that knew two tiers learned a third: drops (`gear_marches`,
+      `potions_marches`), improving (wolfram and kingsilver bars), rerolling (jacinth), patches, mining,
+      tools, rods. A fourth tier needs a row in the same places: `weapon_content.gd` `_build_tier`,
+      `land_content.gd`, `GearWork`, `GearPatch`, `PatchBench.LANDS`, `dungeon_content.gd` `TIER_LOOT`.
+    - `HERO_HIT` (`enemy_roles.gd`) is filled in to level 24 from the gear itself. A weapon's main stat had
+      to go up more than planned (14/18/23): with 12/15/19 a level 19 hero in new rare gear hit no harder
+      than a level 15 one in crafted palmcat leather.
+    - Four new bullet looks: `apple`, `feather`, `crow`, `regalia`.
+
 ## Design decisions and why
 - **Crafting** (`tools/content/craft_content.gd`):
   - Recipes make items that also drop, so crafting is a reliable path to gear, not the only
@@ -807,7 +820,20 @@ King of Hours and Old Hunger.
 Life: Old Bellows 11400, Sister Vitrine 10200, the Twelfth Attempt 11600, the Caught Noon 15400. The last
 two were eased because ranger bots got stuck at them.
 
+**The Russet Marches** (2026-12-26, 60 s hunts, one run each, six classes per region): 24 hunts, 3 deaths
+(the mage twice and the ranger once, all in Applemere). To the next level: 1143 XP at 15, 1810 at 20, 2424 at 24.
+| Region, level, gear | XP per minute |
+|---|---|
+| Applemere, 15, rare tier 2 | warrior 868, druid 978, mage 991, rogue 1161, summoner 1299, ranger 1456 |
+| Bannerfield, 18, rare tier 3 | druid and mage 1234, warrior 1315, rogue and summoner 1641, ranger 1928 |
+| Crowgate, 21, rare tier 3 | warrior 1072, druid 1468, mage 1543, rogue 1572, ranger 1718, summoner 1861 |
+| Broken Crown, 23, epic tier 3 | warrior 2079, druid 2376, mage 2560, ranger and rogue 3012, summoner 3178 |
+
 ## Known issues / weak spots
+- The Russet Marches: only bots have played it and the music was not heard by ear. The Broken Crown pays about
+  half again as much XP as Crowgate, partly because the bot wears epic gear there. No dungeon yet, and no
+  legendary pieces of tier 3: drops still give the first tier's for their powers. Applemere shares
+  Windfall's tune, the Broken Crown Bannerfield's.
 - The ranger bot often runs dry at the last boss of a dungeon (Tombs, Gullet, Rootvault): camps on the
   way eat its potions. A person dodges better, but look here first if rangers complain.
 - The Greenmaw: its first half pays a fifth to a third less XP than regions of the same level elsewhere;

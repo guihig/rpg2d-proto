@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ZoneData" format=3]
+
+[ext_resource type="Script" path="res://src/world/overworld/zone_data.gd" id="1_ivf7g"]
+
+[resource]
+script = ExtResource("1_ivf7g")
+id = &"applemere"
+display_name = "Applemere"
+hearts = PackedVector3Array(26, 16, 44, 72, 18, 42, 54, -18, 30)
+label = Vector2i(58, 26)
+level_min = 13
+level_max = 16
+tint = Color(1, 0.97, 0.9, 1)

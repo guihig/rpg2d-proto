@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_65vsa"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_vyqfs"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_qbohh"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_chout"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_herky"]
+atlas = ExtResource("2_vyqfs")
+region = Rect2(240, 4272, 16, 16)
+
+[sub_resource type="Resource" id="Resource_rbs8h"]
+script = ExtResource("3_qbohh")
+stat = &"defense"
+flat = 12.0
+
+[sub_resource type="Resource" id="Resource_drkfd"]
+script = ExtResource("3_qbohh")
+stat = &"max_hp"
+flat = 16.0
+
+[resource]
+script = ExtResource("4_chout")
+slot = 8
+modifiers = Array[ExtResource("3_qbohh")]([SubResource("Resource_rbs8h"), SubResource("Resource_drkfd")])
+affix_pool = ExtResource("1_65vsa")
+look = &"crownsteel_sabatons"
+tier = 3
+id = &"crownsteel_sabatons"
+display_name = "Crownsteel Sabatons"
+icon = SubResource("AtlasTexture_herky")
+rarity = 3
+value = 450
+description = "They ring on stone like a small bell."

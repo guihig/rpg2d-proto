@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_bldpi"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_5ruyr"]
+[ext_resource type="Resource" path="res://data/items/autumn_draught.tres" id="3_ndkhk"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="4_b78mr"]
+
+[sub_resource type="Resource" id="Resource_emyce"]
+script = ExtResource("1_bldpi")
+kind = 2
+target = &"old_press"
+label = "Reach the Old Press"
+
+[resource]
+script = ExtResource("4_b78mr")
+id = &"osmund_2_press"
+title = "The Mill That Won't Stop"
+giver = "Harbor Reeve Osmund"
+objectives = Array[ExtResource("1_bldpi")]([SubResource("Resource_emyce")])
+requires = Array[StringName]([&"osmund_1_hogs"])
+offer_lines = PackedStringArray("East along the King\'s Road is Pressfold, and the Old Press, where cider is born.", "Odo runs it. He sends me a letter a day. Yesterday\'s was only the word \"apples\".", "Go and see if he\'s well. The windmill is hard to miss.")
+reminder_lines = PackedStringArray("East by the King\'s Road, to the windmill.")
+complete_lines = PackedStringArray("Walking apples. He wrote that too, and I thought he was being poetic.")
+reward_gold = 240
+reward_xp = 600
+reward_items = Array[ExtResource("2_5ruyr")]([ExtResource("3_ndkhk")])
+reward_gear_tier = 3

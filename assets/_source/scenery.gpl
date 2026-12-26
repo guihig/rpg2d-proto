@@ -389,3 +389,76 @@ Columns: 6
  98  62  60	kiln7
 124  80  70	kiln8
 158 108  88	kiln9
+# The Russet Marches.
+ 58  48  32	auburn0
+ 90  76  38	auburn1
+122 106  46	auburn2
+156 134  56	auburn3
+191 164  72	auburn4
+220 200 108	auburn5
+ 74  52  34	stubble0
+110  78  44	stubble1
+146 105  58	stubble2
+176 132  74	stubble3
+205 162  98	stubble4
+230 196 136	stubble5
+ 36  30  44	crowsoil0
+ 58  51  64	crowsoil1
+ 80  71  79	crowsoil2
+103  90  92	crowsoil3
+128 112 106	crowsoil4
+157 140 126	crowsoil5
+ 60  26  40	crimsonturf0
+ 92  42  48	crimsonturf1
+126  60  56	crimsonturf2
+160  82  68	crimsonturf3
+192 110  82	crimsonturf4
+220 148 104	crimsonturf5
+ 44  36  50	marchrock0
+ 74  60  72	marchrock1
+108  88  96	marchrock2
+140 118 116	marchrock3
+172 150 138	marchrock4
+208 188 164	marchrock5
+ 42  32  48	crownrock0
+ 74  56  70	crownrock1
+112  82  88	crownrock2
+150 112 104	crownrock3
+186 147 124	crownrock4
+220 188 152	crownrock5
+ 90  48  24	goldleaf0
+138  76  28	goldleaf1
+188 122  34	goldleaf2
+224 166  54	goldleaf3
+244 204  90	goldleaf4
+253 235 154	goldleaf5
+ 74  28  32	russetleaf0
+122  48  32	russetleaf1
+172  76  36	russetleaf2
+214 115  46	russetleaf3
+239 156  70	russetleaf4
+252 203 124	russetleaf5
+ 60  18  40	crimsonleaf0
+108  28  52	crimsonleaf1
+160  44  58	crimsonleaf2
+204  74  64	crimsonleaf3
+232 118  90	crimsonleaf4
+248 172 132	crimsonleaf5
+ 58  48  68	birchbark0
+106  96 112	birchbark1
+156 148 160	birchbark2
+198 192 196	birchbark3
+230 226 222	birchbark4
+250 248 240	birchbark5
+ 28  22  38	crowbark0
+ 48  40  58	crowbark1
+ 72  60  76	crowbark2
+ 98  82  94	crowbark3
+128 112 110	crowbark4
+160 144 126	crowbark5
+ 58  16  38	banner0
+102  26  48	banner1
+150  40  58	banner2
+188  64  66	banner3
+216 106  82	banner4
+238 160 112	banner5

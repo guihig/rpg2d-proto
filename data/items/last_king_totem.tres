@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_kvv2y"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_vylo2"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_0ur3q"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_rb6ni"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jfdi6"]
+atlas = ExtResource("2_vylo2")
+region = Rect2(240, 4320, 16, 16)
+
+[sub_resource type="Resource" id="Resource_iv5t3"]
+script = ExtResource("3_0ur3q")
+stat = &"magic"
+flat = 22.0
+
+[sub_resource type="Resource" id="Resource_5a3kx"]
+script = ExtResource("3_0ur3q")
+stat = &"defense"
+flat = 9.0
+
+[sub_resource type="Resource" id="Resource_ne61u"]
+script = ExtResource("3_0ur3q")
+stat = &"max_hp"
+flat = 18.0
+
+[resource]
+script = ExtResource("4_rb6ni")
+weapon_type = &"totem"
+modifiers = Array[ExtResource("3_0ur3q")]([SubResource("Resource_iv5t3"), SubResource("Resource_5a3kx"), SubResource("Resource_ne61u")])
+affix_pool = ExtResource("1_kvv2y")
+tier = 3
+id = &"last_king_totem"
+display_name = "The Last Likeness"
+icon = SubResource("AtlasTexture_jfdi6")
+rarity = 3
+value = 450
+description = "Nobody remembers his face. It's nearly like this."
