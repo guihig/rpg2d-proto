@@ -188,7 +188,8 @@ Plan: "Lands" in `docs/OPEN_WORLD.md`.
   bosses, eight enemies, six quests, 45 pieces of tier 3 gear, five sets, music
 - [x] The Rimelands (14–25), the frozen north: Thawmouth, four regions, twelve enemies, 17 quests, four herbs,
   four fish, five dishes, 79 pieces of tier 3 gear, falling snow, music
-- [ ] The Rimelands' raid, the Long Winter (25), and their other dungeon
+- [x] The Rimelands' dungeon, the Breathing Hole (20–21), and raid, the Long Winter (25–26): two villages, seven
+  bosses, eight enemies, six quests, 70 pieces of tier 3 gear with the first tier 3 legendaries, five sets, music
 - [ ] The Undertide and the Duskmere (to 33)
 - [ ] The Brass Reach and Giantsfall (to 40)
 - [ ] The Skyfold, the Everburn and the Unwritten (to 50), and an ending

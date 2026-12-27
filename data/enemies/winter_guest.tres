@@ -1,0 +1,70 @@
+[gd_resource type="Resource" script_class="BossData" format=3]
+
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="1_ue2ts"]
+[ext_resource type="Resource" path="res://data/patterns/guest_snowfall.tres" id="2_1lbmw"]
+[ext_resource type="Resource" path="res://data/spells/winter_guest_spiral.tres" id="2_5ebww"]
+[ext_resource type="Resource" path="res://data/loot_tables/winter_guest.tres" id="3_bekji"]
+[ext_resource type="Resource" path="res://data/spells/winter_guest_ring.tres" id="3_qvila"]
+[ext_resource type="Resource" path="res://data/spells/winter_guest_hazard.tres" id="4_cj4fw"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="4_d5q54"]
+[ext_resource type="Resource" path="res://data/spells/winter_guest_summon.tres" id="5_ctafs"]
+[ext_resource type="Resource" path="res://data/patterns/guest_long_night.tres" id="5_hk2ls"]
+[ext_resource type="Script" path="res://src/entities/enemies/boss/boss_data.gd" id="6_5ebww"]
+[ext_resource type="Resource" path="res://data/spells/winter_guest_slam.tres" id="6_kbvxt"]
+[ext_resource type="Resource" path="res://data/patterns/guest_whiteout.tres" id="7_qvila"]
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="8_cj4fw"]
+
+[sub_resource type="Resource" id="Resource_ctafs"]
+script = ExtResource("8_cj4fw")
+max_hp = 54000
+attack = 9
+defense = 16
+move_speed = 34.0
+crit_chance = 0.0
+
+[resource]
+script = ExtResource("6_5ebww")
+title = "Winter, the Guest"
+lockout_id = &"winter_guest"
+phase_thresholds = PackedFloat32Array(0.7, 0.4, 0.15)
+phase_attacks = Array[PackedStringArray]([PackedStringArray("fan", "slam", "ring"), PackedStringArray("hazard", "spiral", "slam", "fan", "ring"), PackedStringArray("summon", "hazard", "spiral", "charge", "ring", "slam"), PackedStringArray("spiral", "hazard", "ring", "charge", "slam", "fan")])
+phase_cooldowns = PackedFloat32Array(1.5, 1.35, 1.2, 1.05)
+phase_speed_bonus = PackedFloat32Array(0, 0.1, 0.25, 0.45)
+casts = Dictionary[StringName, ExtResource("1_ue2ts")]({
+&"hazard": ExtResource("4_cj4fw"),
+&"ring": ExtResource("3_qvila"),
+&"slam": ExtResource("6_kbvxt"),
+&"spiral": ExtResource("2_5ebww"),
+&"summon": ExtResource("5_ctafs")
+})
+fan_pattern = ExtResource("2_1lbmw")
+ring_pattern = ExtResource("5_hk2ls")
+spiral_pattern = ExtResource("7_qvila")
+slam_radius = 58.0
+slam_damage = 42
+slam_windup = 0.9
+charge_speed = 270.0
+charge_windup = 0.7
+charge_damage = 35
+summon_scene = "res://src/entities/enemies/mitten.tscn"
+max_adds = 2
+hazard_count = 6
+hazard_radius = 22.0
+hazard_lasts = 1.4
+hazard_damage = 15
+hazard_spread = 78.0
+hazard_tint = Color(0.95, 0.98, 1, 1)
+hazard_region = Rect2(96, 5360, 32, 32)
+id = &"winter_guest"
+display_name = "Winter, the Guest"
+roles = 5
+voice = &"spirit"
+stats = SubResource("Resource_ctafs")
+xp = 3300
+skill_xp_scale = 0.25
+level = 26
+loot_table = ExtResource("3_bekji")
+gold_min = 560
+gold_max = 880
+aggro_range = 400.0
+leash_range = 9999.0

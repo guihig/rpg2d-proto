@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_ikft7"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_htkun"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_nsar1"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_uj8af"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gleo7"]
+atlas = ExtResource("2_htkun")
+region = Rect2(224, 5440, 16, 16)
+
+[sub_resource type="Resource" id="Resource_3gvrp"]
+script = ExtResource("3_nsar1")
+stat = &"defense"
+flat = 10.0
+
+[sub_resource type="Resource" id="Resource_6reb5"]
+script = ExtResource("3_nsar1")
+stat = &"attack"
+flat = 6.0
+
+[sub_resource type="Resource" id="Resource_uagk1"]
+script = ExtResource("3_nsar1")
+stat = &"crit_multiplier"
+flat = 0.14
+
+[resource]
+script = ExtResource("4_uj8af")
+slot = 4
+modifiers = Array[ExtResource("3_nsar1")]([SubResource("Resource_3gvrp"), SubResource("Resource_6reb5"), SubResource("Resource_uagk1")])
+affix_pool = ExtResource("1_ikft7")
+look = &"frostfern_spaulders"
+set_id = &"frostfern"
+tier = 3
+dropped_by = "Winter, the Guest"
+id = &"frostfern_spaulders"
+display_name = "Frostfern Spaulders"
+icon = SubResource("AtlasTexture_gleo7")
+rarity = 3
+value = 450
+description = "Breathe on them and they change their pattern."

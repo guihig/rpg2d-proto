@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Resource" path="res://data/loot_tables/breathkeeper.tres" id="1_c8287"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_fiosg"]
+[ext_resource type="Script" path="res://src/entities/enemies/enemy_data.gd" id="3_pypcm"]
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="4_45ohq"]
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="5_5hu8s"]
+[ext_resource type="Resource" path="res://data/spells/lend_breath.tres" id="5_45ohq"]
+[ext_resource type="Resource" path="res://data/spells/exhale.tres" id="6_5hu8s"]
+[ext_resource type="Resource" path="res://data/spells/hiccup.tres" id="7_lvar1"]
+
+[sub_resource type="Resource" id="Resource_lvar1"]
+script = ExtResource("5_5hu8s")
+max_hp = 610
+attack = 11
+defense = 9
+move_speed = 41.0
+crit_chance = 0.0
+
+[resource]
+script = ExtResource("3_pypcm")
+id = &"breathkeeper"
+display_name = "Breathkeeper"
+roles = 4
+voice = &"folk"
+stats = SubResource("Resource_lvar1")
+xp = 86
+skill_xp_scale = 0.13
+level = 20
+loot_table = ExtResource("1_c8287")
+gold_min = 22
+gold_max = 42
+gold_chance = 0.6
+aggro_range = 158.0
+leash_range = 253.0
+attack_range = 145.0
+attack_cooldown = 1.4
+preferred_distance = 102.0
+spells = Array[ExtResource("4_45ohq")]([ExtResource("5_45ohq"), ExtResource("6_5hu8s"), ExtResource("7_lvar1")])

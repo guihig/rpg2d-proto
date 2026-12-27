@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="LootTable" format=3]
+
+[ext_resource type="Script" path="res://src/items/loot_entry.gd" id="1_j3w87"]
+[ext_resource type="Resource" path="res://data/loot_tables/potions_marches.tres" id="2_dlua0"]
+[ext_resource type="Resource" path="res://data/loot_tables/gear_marches.tres" id="3_pf8sx"]
+[ext_resource type="Resource" path="res://data/items/wolfram_ore.tres" id="4_wya47"]
+[ext_resource type="Resource" path="res://data/items/glasswort.tres" id="5_quoxj"]
+[ext_resource type="Script" path="res://src/items/loot_table.gd" id="6_4vdmc"]
+
+[sub_resource type="Resource" id="Resource_wyowb"]
+script = ExtResource("1_j3w87")
+sub_table = ExtResource("2_dlua0")
+weight = 3
+
+[sub_resource type="Resource" id="Resource_bw65h"]
+script = ExtResource("1_j3w87")
+sub_table = ExtResource("3_pf8sx")
+weight = 3
+
+[sub_resource type="Resource" id="Resource_ehptg"]
+script = ExtResource("1_j3w87")
+item = ExtResource("4_wya47")
+weight = 2
+max_count = 2
+
+[sub_resource type="Resource" id="Resource_ts6ni"]
+script = ExtResource("1_j3w87")
+item = ExtResource("5_quoxj")
+max_count = 2
+
+[resource]
+script = ExtResource("6_4vdmc")
+nothing_weight = 13
+entries = Array[ExtResource("1_j3w87")]([SubResource("Resource_wyowb"), SubResource("Resource_bw65h"), SubResource("Resource_ehptg"), SubResource("Resource_ts6ni")])

@@ -1,0 +1,45 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_fmke1"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_mgp2j"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_yrrd6"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_fpcnh"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uyxiy"]
+atlas = ExtResource("2_mgp2j")
+region = Rect2(32, 5424, 16, 16)
+
+[sub_resource type="Resource" id="Resource_n7mvn"]
+script = ExtResource("3_yrrd6")
+stat = &"magic"
+flat = 28.0
+
+[sub_resource type="Resource" id="Resource_3tn8s"]
+script = ExtResource("3_yrrd6")
+stat = &"max_mp"
+flat = 26.0
+
+[sub_resource type="Resource" id="Resource_sbruh"]
+script = ExtResource("3_yrrd6")
+stat = &"crit_chance"
+flat = 0.05
+
+[resource]
+script = ExtResource("4_fpcnh")
+weapon_type = &"staff"
+modifiers = Array[ExtResource("3_yrrd6")]([SubResource("Resource_n7mvn"), SubResource("Resource_3tn8s"), SubResource("Resource_sbruh")])
+affix_pool = ExtResource("1_fmke1")
+made_for = &"mage"
+specials = Dictionary[StringName, float]({
+&"extra_shots": 1.0
+})
+power_text = "Your bolts come with one more."
+set_id = &"the_quiet_stars"
+tier = 3
+dropped_by = "Winter, the Guest"
+id = &"six_sided_silence"
+display_name = "Six-Sided Silence"
+icon = SubResource("AtlasTexture_uyxiy")
+rarity = 4
+value = 1200
+description = "No two have ever been the same. This is the one they all copied."

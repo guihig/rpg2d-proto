@@ -1,0 +1,51 @@
+[gd_resource type="Resource" script_class="BossData" format=3]
+
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="1_nnt7f"]
+[ext_resource type="Resource" path="res://data/patterns/hound_icicles.tres" id="2_d2oh6"]
+[ext_resource type="Resource" path="res://data/spells/white_hound_ring.tres" id="2_xwesw"]
+[ext_resource type="Resource" path="res://data/spells/white_hound_slam.tres" id="3_0xvwm"]
+[ext_resource type="Resource" path="res://data/loot_tables/white_hound.tres" id="3_xwesw"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="4_0xvwm"]
+[ext_resource type="Resource" path="res://data/patterns/hound_howl.tres" id="5_fqjka"]
+[ext_resource type="Script" path="res://src/entities/enemies/boss/boss_data.gd" id="6_0avki"]
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="7_jqtqd"]
+
+[sub_resource type="Resource" id="Resource_jlvv2"]
+script = ExtResource("7_jqtqd")
+max_hp = 44000
+attack = 12
+defense = 14
+move_speed = 60.0
+crit_chance = 0.0
+
+[resource]
+script = ExtResource("6_0avki")
+title = "Heel, the White Hound"
+phase_thresholds = PackedFloat32Array(0.66, 0.33)
+phase_attacks = Array[PackedStringArray]([PackedStringArray("charge", "slam", "charge"), PackedStringArray("ring", "charge", "fan", "charge", "slam"), PackedStringArray("charge", "charge", "ring", "slam", "fan", "charge")])
+phase_cooldowns = PackedFloat32Array(1.25, 1, 0.8)
+phase_speed_bonus = PackedFloat32Array(0, 0.2, 0.4)
+casts = Dictionary[StringName, ExtResource("1_nnt7f")]({
+&"ring": ExtResource("2_xwesw"),
+&"slam": ExtResource("3_0xvwm")
+})
+fan_pattern = ExtResource("2_d2oh6")
+ring_pattern = ExtResource("5_fqjka")
+slam_radius = 48.0
+slam_damage = 44
+slam_windup = 0.75
+charge_speed = 340.0
+charge_time = 0.46
+charge_damage = 42
+id = &"white_hound"
+display_name = "Heel, the White Hound"
+roles = 5
+stats = SubResource("Resource_jlvv2")
+xp = 1400
+skill_xp_scale = 0.25
+level = 25
+loot_table = ExtResource("3_xwesw")
+gold_min = 110
+gold_max = 190
+aggro_range = 400.0
+leash_range = 9999.0

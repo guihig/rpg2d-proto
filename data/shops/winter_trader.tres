@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="ShopData" format=3]
+
+[ext_resource type="Script" path="res://src/items/shop/shop_data.gd" id="1_r4tjq"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_svagi"]
+[ext_resource type="Resource" path="res://data/items/plain_arrow.tres" id="3_fwrul"]
+[ext_resource type="Resource" path="res://data/items/barbed_arrow.tres" id="4_3sdxv"]
+[ext_resource type="Resource" path="res://data/items/rimewine.tres" id="5_wla8t"]
+[ext_resource type="Resource" path="res://data/items/aurora_elixir.tres" id="6_b0d5w"]
+[ext_resource type="Resource" path="res://data/items/brine_tonic.tres" id="7_1dfeh"]
+[ext_resource type="Resource" path="res://data/items/salt.tres" id="8_b0d5w"]
+[ext_resource type="Resource" path="res://data/items/flour.tres" id="9_1dfeh"]
+[ext_resource type="Resource" path="res://data/items/egg.tres" id="10_1j378"]
+[ext_resource type="Resource" path="res://data/items/onion.tres" id="11_5fptc"]
+[ext_resource type="Resource" path="res://data/items/spices.tres" id="12_23ygy"]
+
+[resource]
+script = ExtResource("1_r4tjq")
+id = &"winter_trader"
+display_name = "Uncle Stig's Shelf"
+greeting = "I'm not hiding things from him. I'm just keeping them where he won't look."
+stock = Array[ExtResource("2_svagi")]([ExtResource("3_fwrul"), ExtResource("4_3sdxv"), ExtResource("5_wla8t"), ExtResource("6_b0d5w"), ExtResource("7_1dfeh"), ExtResource("8_b0d5w"), ExtResource("9_1dfeh"), ExtResource("10_1j378"), ExtResource("11_5fptc"), ExtResource("12_23ygy")])

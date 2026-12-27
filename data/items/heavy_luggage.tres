@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_vpfm4"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_ah8nh"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_k60ky"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_7n4s2"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_g0rmk"]
+atlas = ExtResource("2_ah8nh")
+region = Rect2(16, 5408, 16, 16)
+
+[sub_resource type="Resource" id="Resource_naxai"]
+script = ExtResource("3_k60ky")
+stat = &"attack"
+flat = 28.0
+
+[sub_resource type="Resource" id="Resource_f5vld"]
+script = ExtResource("3_k60ky")
+stat = &"max_hp"
+flat = 31.0
+
+[sub_resource type="Resource" id="Resource_f2wan"]
+script = ExtResource("3_k60ky")
+stat = &"defense"
+flat = 7.0
+
+[resource]
+script = ExtResource("4_7n4s2")
+weapon_type = &"hammer"
+modifiers = Array[ExtResource("3_k60ky")]([SubResource("Resource_naxai"), SubResource("Resource_f5vld"), SubResource("Resource_f2wan")])
+affix_pool = ExtResource("1_vpfm4")
+tier = 3
+dropped_by = "Heel, the White Hound"
+id = &"heavy_luggage"
+display_name = "Heavy Luggage"
+icon = SubResource("AtlasTexture_g0rmk")
+rarity = 3
+value = 450
+description = "He said he was only staying the night. Lift this."

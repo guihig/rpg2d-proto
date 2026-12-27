@@ -15,6 +15,8 @@ const LAYOUTS: Array[GDScript] = [
 	preload("res://tools/content/kiln_layout.gd"),
 	preload("res://tools/content/barrow_layout.gd"),
 	preload("res://tools/content/hall_layout.gd"),
+	preload("res://tools/content/breath_layout.gd"),
+	preload("res://tools/content/winter_layout.gd"),
 ]
 
 var dungeon: OpenDungeon

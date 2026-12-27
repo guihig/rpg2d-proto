@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_nopo0"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_hvjhd"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_7mvg6"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_v5g33"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7c0bj"]
+atlas = ExtResource("2_hvjhd")
+region = Rect2(0, 5472, 16, 16)
+
+[sub_resource type="Resource" id="Resource_fgrjj"]
+script = ExtResource("3_7mvg6")
+stat = &"magic"
+flat = 10.0
+
+[sub_resource type="Resource" id="Resource_o2l0s"]
+script = ExtResource("3_7mvg6")
+stat = &"max_mp"
+flat = 24.0
+
+[resource]
+script = ExtResource("4_v5g33")
+slot = 3
+modifiers = Array[ExtResource("3_7mvg6")]([SubResource("Resource_fgrjj"), SubResource("Resource_o2l0s")])
+affix_pool = ExtResource("1_nopo0")
+look = &"namesake_circlet"
+made_for = &"summoner"
+specials = Dictionary[StringName, float]({
+&"minion_haste": 0.18
+})
+power_text = "Spirits attack 18% faster."
+set_id = &"choir_of_many"
+tier = 3
+dropped_by = "Winter, the Guest"
+id = &"namesake_circlet"
+display_name = "Namesake Circlet"
+icon = SubResource("AtlasTexture_7c0bj")
+rarity = 4
+value = 1200
+description = "A little card at every place. They will all come."

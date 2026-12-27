@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Resource" path="res://data/loot_tables/icefry.tres" id="1_c6o63"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_78wmw"]
+[ext_resource type="Script" path="res://src/entities/enemies/enemy_data.gd" id="3_ummgk"]
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="4_frkky"]
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="5_jptrg"]
+
+[sub_resource type="Resource" id="Resource_nkufv"]
+script = ExtResource("5_jptrg")
+max_hp = 427
+attack = 23
+defense = 9
+move_speed = 76.0
+crit_chance = 0.0
+
+[resource]
+script = ExtResource("3_ummgk")
+id = &"icefry"
+display_name = "Icefry"
+voice = &"critter"
+stats = SubResource("Resource_nkufv")
+xp = 49
+skill_xp_scale = 0.19
+level = 20
+loot_table = ExtResource("1_c6o63")
+gold_min = 6
+gold_max = 14
+gold_chance = 0.3
+aggro_range = 132.0
+leash_range = 250.0
+attack_range = 66.0

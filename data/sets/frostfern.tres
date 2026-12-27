@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="GearSetData" format=3]
+
+[ext_resource type="Script" path="res://src/items/equipment/set_bonus.gd" id="1_xcnap"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="2_ierbn"]
+[ext_resource type="Script" path="res://src/items/equipment/gear_set_data.gd" id="3_y1x0n"]
+
+[sub_resource type="Resource" id="Resource_6gf2f"]
+script = ExtResource("2_ierbn")
+stat = &"crit_chance"
+flat = 0.07
+
+[sub_resource type="Resource" id="Resource_skmdk"]
+script = ExtResource("2_ierbn")
+stat = &"max_hp"
+flat = 26.0
+
+[sub_resource type="Resource" id="Resource_m88qw"]
+script = ExtResource("1_xcnap")
+modifiers = Array[ExtResource("2_ierbn")]([SubResource("Resource_6gf2f"), SubResource("Resource_skmdk")])
+
+[sub_resource type="Resource" id="Resource_1fkx8"]
+script = ExtResource("2_ierbn")
+stat = &"crit_multiplier"
+flat = 0.38
+
+[sub_resource type="Resource" id="Resource_w65rp"]
+script = ExtResource("1_xcnap")
+pieces = 4
+modifiers = Array[ExtResource("2_ierbn")]([SubResource("Resource_1fkx8")])
+specials = Dictionary[StringName, float]({
+&"attack_speed": 0.1,
+&"dodge_cooldown": -0.15
+})
+text = "Melee attacks are 10% faster and dodges are ready 15% sooner."
+
+[resource]
+script = ExtResource("3_y1x0n")
+id = &"frostfern"
+display_name = "Frostfern"
+pieces = Array[StringName]([&"frostfern_hood", &"frostfern_spaulders", &"frostfern_jerkin", &"frostfern_leggings", &"frostfern_boots"])
+bonuses = Array[ExtResource("1_xcnap")]([SubResource("Resource_m88qw"), SubResource("Resource_w65rp")])

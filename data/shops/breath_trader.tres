@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="ShopData" format=3]
+
+[ext_resource type="Script" path="res://src/items/shop/shop_data.gd" id="1_v8heh"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_p0wqa"]
+[ext_resource type="Resource" path="res://data/items/plain_arrow.tres" id="3_2h4pu"]
+[ext_resource type="Resource" path="res://data/items/barbed_arrow.tres" id="4_n0wkp"]
+[ext_resource type="Resource" path="res://data/items/superior_potion.tres" id="5_si07y"]
+[ext_resource type="Resource" path="res://data/items/rimewine.tres" id="6_ljn1o"]
+[ext_resource type="Resource" path="res://data/items/stormroot_tonic.tres" id="7_bxxsq"]
+[ext_resource type="Resource" path="res://data/items/salt.tres" id="8_ljn1o"]
+[ext_resource type="Resource" path="res://data/items/flour.tres" id="9_bxxsq"]
+[ext_resource type="Resource" path="res://data/items/egg.tres" id="10_as20j"]
+[ext_resource type="Resource" path="res://data/items/onion.tres" id="11_q8ohx"]
+[ext_resource type="Resource" path="res://data/items/spices.tres" id="12_awot1"]
+
+[resource]
+script = ExtResource("1_v8heh")
+id = &"breath_trader"
+display_name = "Cork's Flotsam"
+greeting = "Everything floats down in the end. Dry, it's extra. It's all extra."
+stock = Array[ExtResource("2_p0wqa")]([ExtResource("3_2h4pu"), ExtResource("4_n0wkp"), ExtResource("5_si07y"), ExtResource("6_ljn1o"), ExtResource("7_bxxsq"), ExtResource("8_ljn1o"), ExtResource("9_bxxsq"), ExtResource("10_as20j"), ExtResource("11_q8ohx"), ExtResource("12_awot1")])

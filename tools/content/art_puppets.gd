@@ -406,6 +406,30 @@ const BAKED: Array[Array] = [
 		[3, 3, 4, 4, 2],
 		[&"whitemaw_spaulders", &"stovewood_coat", &"whitemaw_leggings", &"whitemaw_boots"]
 	],
+	# Airpocket, in the Breathing Hole
+	["diver_gerda", [2, 3, 4, 1, 1], [&"fathom_pauldrons", &"fathom_plate", &"fathom_boots"]],
+	[
+		"cork",
+		[1, 5, 0, 3, 2],
+		[&"sealskin_cape", &"merchant_apron", &"patched_breeches", &"soft_shoes"]
+	],
+	["lill", [0, 2, 3, 4, 0], [&"heldbreath_mantle", &"patched_breeches", &"sandals"]],
+	# The Warm Kitchen, in the Long Winter
+	[
+		"daughter_agnes",
+		[2, 1, 1, 2, 1],
+		[&"stovewood_mantle", &"smith_apron", &"elder_dress", &"soft_shoes"]
+	],
+	[
+		"uncle_stig",
+		[1, 4, 4, 0, 2],
+		[&"stovewood_cap", &"merchant_apron", &"stovewood_trousers", &"stovewood_boots"]
+	],
+	[
+		"gran_solveig",
+		[3, 3, 4, 1, 0],
+		[&"hearthlight_mantle", &"elder_dress", &"hearthlight_slippers"]
+	],
 ]
 
 ## Icons of plain trousers and boots (on the body they are just recolored legs):

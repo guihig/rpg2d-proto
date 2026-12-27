@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_2jy0v"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_yebkp"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_ud2e5"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_3ej11"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1awa5"]
+atlas = ExtResource("2_yebkp")
+region = Rect2(96, 5408, 16, 16)
+
+[sub_resource type="Resource" id="Resource_gejhl"]
+script = ExtResource("3_ud2e5")
+stat = &"magic"
+flat = 27.0
+
+[sub_resource type="Resource" id="Resource_wnu65"]
+script = ExtResource("3_ud2e5")
+stat = &"max_mp"
+flat = 22.0
+
+[sub_resource type="Resource" id="Resource_d5ls8"]
+script = ExtResource("3_ud2e5")
+stat = &"max_hp"
+flat = 18.0
+
+[resource]
+script = ExtResource("4_3ej11")
+weapon_type = &"rod"
+modifiers = Array[ExtResource("3_ud2e5")]([SubResource("Resource_gejhl"), SubResource("Resource_wnu65"), SubResource("Resource_d5ls8")])
+affix_pool = ExtResource("1_2jy0v")
+tier = 3
+dropped_by = "the Kind Host"
+id = &"silver_teapot"
+display_name = "The Silver Teapot"
+icon = SubResource("AtlasTexture_1awa5")
+rarity = 3
+value = 450
+description = "One more cup. It's always one more cup."

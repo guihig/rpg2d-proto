@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_8bu1w"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_m705e"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_ir506"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_rqmf0"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vym0q"]
+atlas = ExtResource("2_m705e")
+region = Rect2(128, 5408, 16, 16)
+
+[sub_resource type="Resource" id="Resource_mgh6x"]
+script = ExtResource("3_ir506")
+stat = &"crit_chance"
+flat = 0.08
+
+[sub_resource type="Resource" id="Resource_wiumx"]
+script = ExtResource("3_ir506")
+stat = &"crit_multiplier"
+flat = 0.2
+
+[resource]
+script = ExtResource("4_rqmf0")
+slot = 9
+weapon_type = &"bow"
+modifiers = Array[ExtResource("3_ir506")]([SubResource("Resource_mgh6x"), SubResource("Resource_wiumx")])
+shot_damage = 15
+affix_pool = ExtResource("1_8bu1w")
+tier = 3
+dropped_by = "Quarter to Spring"
+id = &"frosted_bow"
+display_name = "Frosted Bow"
+icon = SubResource("AtlasTexture_vym0q")
+rarity = 3
+value = 450
+description = "The string sings one note, and icicles answer it."

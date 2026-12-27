@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_smf38"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_in633"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_5r0kk"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_iqwdc"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y048h"]
+atlas = ExtResource("2_in633")
+region = Rect2(112, 5408, 16, 16)
+
+[sub_resource type="Resource" id="Resource_p6mgv"]
+script = ExtResource("3_5r0kk")
+stat = &"magic"
+flat = 26.0
+
+[sub_resource type="Resource" id="Resource_8csld"]
+script = ExtResource("3_5r0kk")
+stat = &"defense"
+flat = 11.0
+
+[sub_resource type="Resource" id="Resource_7a3ug"]
+script = ExtResource("3_5r0kk")
+stat = &"max_hp"
+flat = 23.0
+
+[resource]
+script = ExtResource("4_iqwdc")
+weapon_type = &"totem"
+modifiers = Array[ExtResource("3_5r0kk")]([SubResource("Resource_p6mgv"), SubResource("Resource_8csld"), SubResource("Resource_7a3ug")])
+affix_pool = ExtResource("1_smf38")
+tier = 3
+dropped_by = "Winter, the Guest"
+id = &"good_chair"
+display_name = "The Good Chair"
+icon = SubResource("AtlasTexture_y048h")
+rarity = 3
+value = 450
+description = "A small one. It walks behind you, in case you're tired."

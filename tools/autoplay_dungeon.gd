@@ -3,7 +3,7 @@ extends "res://tools/autoplay.gd"
 ## boss to boss around the walls, fighting what it meets, and wakes at a waystone
 ## when it dies.
 ##   godot --headless --path . --fixed-fps 60 -s tools/autoplay_dungeon.gd -- <secs> <class>
-##     [burrows|hollow|heart|cistern|tombs|belfry|gullet|hive|vault|kiln|barrow|hall]
+##     [burrows|hollow|heart|cistern|tombs|belfry|gullet|hive|vault|kiln|barrow|hall|breath|winter]
 ##     [route=<boss>,<boss>..] [at=<boss>] [lv<N>] [gear=<0-4>] [seed=<N>] [arrows=<N>]
 ##     [noshoot] [noskills] [nointerrupt] [notalents]
 ## The dungeon is the Hollow unless you say otherwise. "route" is the order of the
@@ -27,6 +27,8 @@ const DUNGEONS: Dictionary[String, Array] = {
 	"kiln": ["old_bellows,sister_vitrine,twelfth_attempt,caught_noon", 15, 3, 7, 2],
 	"barrow": ["sergeant_tally,both_sides,unburied_war", 19, 3, 7, 2],
 	"hall": ["master_sippet,herald_of_nobody,family_portrait,nobody_first", 25, 3, 8, 3],
+	"breath": ["skipper_below,got_away,slow_breather", 21, 3, 7, 2],
+	"winter": ["white_hound,kind_host,quarter_to_spring,winter_guest", 26, 3, 8, 3],
 	"vault": ["lockkeeper,twice_struck,mother_static,taproot", 16, 3, 7, 2],
 }
 ## Enemies farther than this are left alone on the way.
@@ -54,9 +56,10 @@ func _initialize() -> void:
 			dungeon = arg
 	var plan: Array = DUNGEONS[dungeon]
 	_tier = 2 if dungeon in ["cistern", "tombs", "gullet", "vault", "kiln"] else 1
-	if dungeon in ["barrow", "hall"]:
+	if dungeon in ["barrow", "hall", "breath", "winter"]:
 		_tier = 3
 	_bosses = plan[0].split(",")
+	_barred = _later_bosses(plan[1])
 	for arg: String in args:
 		if arg.begins_with("route="):
 			_bosses = arg.trim_prefix("route=").split(",")
@@ -95,6 +98,17 @@ func _physics_process(delta: float) -> bool:
 		_at_door = false
 		_go_to_door()
 	return super._physics_process(delta)
+
+
+## The bosses nobody has beaten yet when a hero of `level` walks in: this dungeon's own
+## and those of the ones after it.
+func _later_bosses(level: int) -> PackedStringArray:
+	var names: PackedStringArray = []
+	for plan: Array in DUNGEONS.values():
+		if plan[1] >= level:
+			for id: String in plan[0].split(","):
+				names.append(load("res://data/enemies/%s.tres" % id).get(&"display_name"))
+	return names
 
 
 ## Stands the hero just outside the first boss's room.

@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_8itsd"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_b1fmm"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_0tsj4"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_fwfa7"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k4rj1"]
+atlas = ExtResource("2_b1fmm")
+region = Rect2(112, 5440, 16, 16)
+
+[sub_resource type="Resource" id="Resource_wlmjb"]
+script = ExtResource("3_0tsj4")
+stat = &"magic"
+flat = 3.0
+
+[sub_resource type="Resource" id="Resource_ekbpv"]
+script = ExtResource("3_0tsj4")
+stat = &"defense"
+flat = 6.0
+
+[sub_resource type="Resource" id="Resource_xgefc"]
+script = ExtResource("3_0tsj4")
+stat = &"move_speed"
+percent = 0.05
+
+[resource]
+script = ExtResource("4_fwfa7")
+slot = 8
+modifiers = Array[ExtResource("3_0tsj4")]([SubResource("Resource_wlmjb"), SubResource("Resource_ekbpv"), SubResource("Resource_xgefc")])
+affix_pool = ExtResource("1_8itsd")
+look = &"heldbreath_slippers"
+set_id = &"heldbreath"
+tier = 3
+dropped_by = "the One That Got Away"
+id = &"heldbreath_slippers"
+display_name = "Held Breath Slippers"
+icon = SubResource("AtlasTexture_k4rj1")
+rarity = 3
+value = 450
+description = "You touch the floor when you feel like it."

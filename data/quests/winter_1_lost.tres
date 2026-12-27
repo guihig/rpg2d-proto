@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_euhnn"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_ssex4"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="3_chv18"]
+
+[sub_resource type="Resource" id="Resource_w04yr"]
+script = ExtResource("1_euhnn")
+target = &"lost_property"
+count = 4
+label = "Heaps of lost property sorted"
+
+[sub_resource type="Resource" id="Resource_dv5sb"]
+script = ExtResource("1_euhnn")
+target = &"porter"
+count = 6
+label = "Porters let go"
+
+[resource]
+script = ExtResource("3_chv18")
+id = &"winter_1_lost"
+title = "Lost Property"
+giver = "Agnes, the daughter of the house"
+objectives = Array[ExtResource("1_euhnn")]([SubResource("Resource_w04yr"), SubResource("Resource_dv5sb")])
+offer_lines = PackedStringArray("Shh. He\'s only through the wall. Forty years he\'s been here, and still his luggage comes.", "The porters bring it in. And anything anybody ever lost in the snow turns up after it, cross.", "My mitten came back. It bit me. Sort out four of the heaps, and let some porters go.")
+reminder_lines = PackedStringArray("The heaps are in the parlor, the pantry, the garden and the guest wing. Sort them first.")
+complete_lines = PackedStringArray("Is that my other mitten? ...Put it on the stove. The lid, quickly. Thank you.")
+reward_gold = 950
+reward_xp = 3300
+reward_gear_rarity = 2
+reward_gear_tier = 3

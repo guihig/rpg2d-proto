@@ -1,0 +1,46 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_8t535"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_mc86l"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_4s371"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_blo8o"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3nw7q"]
+atlas = ExtResource("2_mc86l")
+region = Rect2(160, 5456, 16, 16)
+
+[sub_resource type="Resource" id="Resource_s6gk6"]
+script = ExtResource("3_4s371")
+stat = &"defense"
+flat = 20.0
+
+[sub_resource type="Resource" id="Resource_ln883"]
+script = ExtResource("3_4s371")
+stat = &"attack"
+flat = 10.0
+
+[sub_resource type="Resource" id="Resource_0psfu"]
+script = ExtResource("3_4s371")
+stat = &"move_speed"
+percent = 0.05
+
+[resource]
+script = ExtResource("4_blo8o")
+slot = 5
+modifiers = Array[ExtResource("3_4s371")]([SubResource("Resource_s6gk6"), SubResource("Resource_ln883"), SubResource("Resource_0psfu")])
+affix_pool = ExtResource("1_8t535")
+look = &"snowline_jerkin"
+made_for = &"ranger"
+specials = Dictionary[StringName, float]({
+&"far_foes": 0.14
+})
+power_text = "You deal 14% more damage to far foes."
+set_id = &"flight_of_the_gale"
+tier = 3
+dropped_by = "Winter, the Guest"
+id = &"snowline_jerkin"
+display_name = "Snowline Jerkin"
+icon = SubResource("AtlasTexture_3nw7q")
+rarity = 4
+value = 1200
+description = "Above it nothing grows. Below it nothing sees you coming."

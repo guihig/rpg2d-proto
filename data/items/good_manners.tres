@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_jgs3e"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_25g1x"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_qdvjm"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_t2v8r"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kh83g"]
+atlas = ExtResource("2_25g1x")
+region = Rect2(0, 5408, 16, 16)
+
+[sub_resource type="Resource" id="Resource_whtk7"]
+script = ExtResource("3_qdvjm")
+stat = &"attack"
+flat = 28.0
+
+[sub_resource type="Resource" id="Resource_xdch4"]
+script = ExtResource("3_qdvjm")
+stat = &"crit_chance"
+flat = 0.06
+
+[sub_resource type="Resource" id="Resource_wjmao"]
+script = ExtResource("3_qdvjm")
+stat = &"max_hp"
+flat = 20.0
+
+[resource]
+script = ExtResource("4_t2v8r")
+weapon_type = &"sword"
+modifiers = Array[ExtResource("3_qdvjm")]([SubResource("Resource_whtk7"), SubResource("Resource_xdch4"), SubResource("Resource_wjmao")])
+affix_pool = ExtResource("1_jgs3e")
+tier = 3
+dropped_by = "the Kind Host"
+id = &"good_manners"
+display_name = "Good Manners"
+icon = SubResource("AtlasTexture_kh83g")
+rarity = 3
+value = 450
+description = "It bows first. That's the whole trick."

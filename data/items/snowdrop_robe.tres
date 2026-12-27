@@ -1,0 +1,47 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_hxxxt"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_oiiks"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_hbysn"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_wxxwm"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_44nsa"]
+atlas = ExtResource("2_oiiks")
+region = Rect2(48, 5472, 16, 16)
+
+[sub_resource type="Resource" id="Resource_frwjt"]
+script = ExtResource("3_hbysn")
+stat = &"magic"
+flat = 14.0
+
+[sub_resource type="Resource" id="Resource_1pips"]
+script = ExtResource("3_hbysn")
+stat = &"defense"
+flat = 18.0
+
+[sub_resource type="Resource" id="Resource_5d0v5"]
+script = ExtResource("3_hbysn")
+stat = &"max_hp"
+flat = 26.0
+
+[resource]
+script = ExtResource("4_wxxwm")
+slot = 5
+modifiers = Array[ExtResource("3_hbysn")]([SubResource("Resource_frwjt"), SubResource("Resource_1pips"), SubResource("Resource_5d0v5")])
+affix_pool = ExtResource("1_hxxxt")
+look = &"snowdrop_robe"
+made_for = &"druid"
+specials = Dictionary[StringName, float]({
+&"heal_power": 0.18,
+&"mana_regen": 0.15
+})
+power_text = "Your heals are 18% stronger and mana comes back 15% faster."
+set_id = &"the_eldertide"
+tier = 3
+dropped_by = "Winter, the Guest"
+id = &"snowdrop_robe"
+display_name = "Snowdrop Robe"
+icon = SubResource("AtlasTexture_44nsa")
+rarity = 4
+value = 1200
+description = "Under the snow it was green the whole time."

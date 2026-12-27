@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="SpellData" format=3]
+
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="1_vpymj"]
+
+[resource]
+script = ExtResource("1_vpymj")
+id = &"winter_guest_hazard"
+display_name = "Frost on the Glass"
+kind = 3
+power = 1.8
+density = 1.35
+extra = 1

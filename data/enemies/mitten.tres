@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Resource" path="res://data/loot_tables/mitten.tres" id="1_bhkfo"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_mkw55"]
+[ext_resource type="Script" path="res://src/entities/enemies/enemy_data.gd" id="3_7af52"]
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="4_c7brn"]
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="5_duw0r"]
+
+[sub_resource type="Resource" id="Resource_pqfp2"]
+script = ExtResource("5_duw0r")
+max_hp = 568
+attack = 32
+defense = 12
+crit_chance = 0.0
+
+[resource]
+script = ExtResource("3_7af52")
+id = &"mitten"
+display_name = "Lost Mitten"
+voice = &"critter"
+stats = SubResource("Resource_pqfp2")
+xp = 68
+skill_xp_scale = 0.18
+level = 25
+loot_table = ExtResource("1_bhkfo")
+gold_min = 8
+gold_max = 20
+gold_chance = 0.3
+aggro_range = 136.0
+leash_range = 255.0
+attack_range = 68.0

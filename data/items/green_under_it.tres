@@ -1,0 +1,46 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_jgcj7"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_bola0"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_xvrql"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_u2rde"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fye3e"]
+atlas = ExtResource("2_bola0")
+region = Rect2(80, 5424, 16, 16)
+
+[sub_resource type="Resource" id="Resource_kaeb3"]
+script = ExtResource("3_xvrql")
+stat = &"magic"
+flat = 27.0
+
+[sub_resource type="Resource" id="Resource_8n6vf"]
+script = ExtResource("3_xvrql")
+stat = &"defense"
+flat = 11.0
+
+[sub_resource type="Resource" id="Resource_7ri5r"]
+script = ExtResource("3_xvrql")
+stat = &"max_hp"
+flat = 25.0
+
+[resource]
+script = ExtResource("4_u2rde")
+weapon_type = &"totem"
+modifiers = Array[ExtResource("3_xvrql")]([SubResource("Resource_kaeb3"), SubResource("Resource_8n6vf"), SubResource("Resource_7ri5r")])
+affix_pool = ExtResource("1_jgcj7")
+made_for = &"druid"
+specials = Dictionary[StringName, float]({
+&"bloom_heal": 0.4,
+&"heal_power": 0.1
+})
+power_text = "Bloom heals 40% more and all your heals 10%."
+set_id = &"the_eldertide"
+tier = 3
+dropped_by = "Winter, the Guest"
+id = &"green_under_it"
+display_name = "Green Under It"
+icon = SubResource("AtlasTexture_fye3e")
+rarity = 4
+value = 1200
+description = "Brush the snow off anything, and look."

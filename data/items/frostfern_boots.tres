@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_hve5i"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_hbg7q"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_81xv6"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_i6ed8"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_md1qh"]
+atlas = ExtResource("2_hbg7q")
+region = Rect2(16, 5456, 16, 16)
+
+[sub_resource type="Resource" id="Resource_we51d"]
+script = ExtResource("3_81xv6")
+stat = &"defense"
+flat = 10.0
+
+[sub_resource type="Resource" id="Resource_4dota"]
+script = ExtResource("3_81xv6")
+stat = &"attack"
+flat = 5.0
+
+[sub_resource type="Resource" id="Resource_4tgqr"]
+script = ExtResource("3_81xv6")
+stat = &"move_speed"
+percent = 0.06
+
+[resource]
+script = ExtResource("4_i6ed8")
+slot = 8
+modifiers = Array[ExtResource("3_81xv6")]([SubResource("Resource_we51d"), SubResource("Resource_4dota"), SubResource("Resource_4tgqr")])
+affix_pool = ExtResource("1_hve5i")
+look = &"frostfern_boots"
+set_id = &"frostfern"
+tier = 3
+dropped_by = "Heel, the White Hound"
+id = &"frostfern_boots"
+display_name = "Frostfern Boots"
+icon = SubResource("AtlasTexture_md1qh")
+rarity = 3
+value = 450
+description = "They leave small white flowers, and no tracks."

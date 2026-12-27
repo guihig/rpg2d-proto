@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_dpq80"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_fyehw"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_j4pxq"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_63dlh"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pyfw8"]
+atlas = ExtResource("2_fyehw")
+region = Rect2(96, 5392, 16, 16)
+
+[sub_resource type="Resource" id="Resource_bl2bv"]
+script = ExtResource("3_j4pxq")
+stat = &"magic"
+flat = 24.0
+
+[sub_resource type="Resource" id="Resource_dvkt1"]
+script = ExtResource("3_j4pxq")
+stat = &"defense"
+flat = 9.0
+
+[sub_resource type="Resource" id="Resource_4t715"]
+script = ExtResource("3_j4pxq")
+stat = &"max_hp"
+flat = 20.0
+
+[resource]
+script = ExtResource("4_63dlh")
+weapon_type = &"totem"
+modifiers = Array[ExtResource("3_j4pxq")]([SubResource("Resource_bl2bv"), SubResource("Resource_dvkt1"), SubResource("Resource_4t715")])
+affix_pool = ExtResource("1_dpq80")
+tier = 3
+dropped_by = "the Slow Breather"
+id = &"little_breather"
+display_name = "Little Breather"
+icon = SubResource("AtlasTexture_pyfw8")
+rarity = 3
+value = 450
+description = "It snores. Put it beside the bed and you'll never sleep alone."

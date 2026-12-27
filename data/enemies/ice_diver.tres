@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Resource" path="res://data/loot_tables/ice_diver.tres" id="1_heonc"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_iths2"]
+[ext_resource type="Script" path="res://src/entities/enemies/enemy_data.gd" id="3_7rb6r"]
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="4_ueeis"]
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="5_a82y6"]
+
+[sub_resource type="Resource" id="Resource_h0mry"]
+script = ExtResource("5_a82y6")
+max_hp = 698
+attack = 30
+defense = 17
+move_speed = 46.0
+crit_chance = 0.0
+
+[resource]
+script = ExtResource("3_7rb6r")
+id = &"ice_diver"
+display_name = "Ice Diver"
+voice = &"folk"
+stats = SubResource("Resource_h0mry")
+xp = 92
+skill_xp_scale = 0.11
+level = 20
+loot_table = ExtResource("1_heonc")
+gold_min = 20
+gold_max = 38
+gold_chance = 0.5
+aggro_range = 122.0
+leash_range = 240.0
+attack_range = 72.0
+attack_cooldown = 1.45
+steady = true

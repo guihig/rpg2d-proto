@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="GearSetData" format=3]
+
+[ext_resource type="Script" path="res://src/items/equipment/set_bonus.gd" id="1_vy63r"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="2_xdhtm"]
+[ext_resource type="Script" path="res://src/items/equipment/gear_set_data.gd" id="3_uhys7"]
+
+[sub_resource type="Resource" id="Resource_8i2tv"]
+script = ExtResource("2_xdhtm")
+stat = &"max_mp"
+flat = 28.0
+
+[sub_resource type="Resource" id="Resource_6ybf7"]
+script = ExtResource("2_xdhtm")
+stat = &"max_hp"
+flat = 16.0
+
+[sub_resource type="Resource" id="Resource_oi6k8"]
+script = ExtResource("1_vy63r")
+modifiers = Array[ExtResource("2_xdhtm")]([SubResource("Resource_8i2tv"), SubResource("Resource_6ybf7")])
+
+[sub_resource type="Resource" id="Resource_h5nr4"]
+script = ExtResource("2_xdhtm")
+stat = &"power"
+percent = 0.09
+
+[sub_resource type="Resource" id="Resource_uog8q"]
+script = ExtResource("1_vy63r")
+pieces = 3
+modifiers = Array[ExtResource("2_xdhtm")]([SubResource("Resource_h5nr4")])
+specials = Dictionary[StringName, float]({
+&"charge_time": -0.15,
+&"charged_power": 0.12
+})
+text = "Charged attacks are ready 15% sooner and hit 12% harder."
+
+[resource]
+script = ExtResource("3_uhys7")
+id = &"heldbreath"
+display_name = "Held Breath"
+pieces = Array[StringName]([&"heldbreath_hood", &"heldbreath_mantle", &"heldbreath_robe", &"heldbreath_slippers"])
+bonuses = Array[ExtResource("1_vy63r")]([SubResource("Resource_oi6k8"), SubResource("Resource_uog8q")])

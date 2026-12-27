@@ -244,7 +244,11 @@ Slots kept the roles of the old placeholder atlas, so maps and scenes didn't mov
 | row 313 | its herbs, potions, hides and fish (`assets/_source/art/rimelands.txt`) |
 | rows 314–316 | icons of its armor (`GearLooksRime`, `heroes/gear_rime.txt`) |
 | rows 317–319 | its weapons, then its kitchen and seed bags |
-| rows 320–335 | free |
+| rows 320–329 | the ground of the Breathing Hole and the Long Winter: walls, floors, the Winter's blue runner |
+| rows 330–336 | their props, nests and floor hazards (`art/breath.txt`, `art/winter.txt`) |
+| rows 337–339 | the weapons of both, the legendary ones last |
+| rows 340–342 | icons of their armor (`GearLooksWinter`, `heroes/gear_winter.txt`) |
+| rows 343–351 | free |
 
 **Homes** (`assets/sprites/home.png`): the three houses, room tiles, furniture and trophy frames, painted by
 `tools/content/art_home.gd` in build_art; regions in `HomeSheet` (`src/home/home_sheet.gd`).

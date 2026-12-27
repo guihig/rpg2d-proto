@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="LootTable" format=3]
+
+[ext_resource type="Script" path="res://src/items/loot_entry.gd" id="1_63i7y"]
+[ext_resource type="Resource" path="res://data/items/fathom_helm.tres" id="2_lgg5f"]
+[ext_resource type="Resource" path="res://data/items/heldbreath_mantle.tres" id="3_qg5cg"]
+[ext_resource type="Resource" path="res://data/items/long_saw.tres" id="4_vt8ow"]
+[ext_resource type="Resource" path="res://data/items/kedge.tres" id="5_ojiiu"]
+[ext_resource type="Resource" path="res://data/items/heaving_line.tres" id="6_g3sm1"]
+[ext_resource type="Script" path="res://src/items/loot_table.gd" id="7_quufk"]
+
+[sub_resource type="Resource" id="Resource_2cqwm"]
+script = ExtResource("1_63i7y")
+item = ExtResource("2_lgg5f")
+
+[sub_resource type="Resource" id="Resource_5u2hk"]
+script = ExtResource("1_63i7y")
+item = ExtResource("3_qg5cg")
+
+[sub_resource type="Resource" id="Resource_8f5xm"]
+script = ExtResource("1_63i7y")
+item = ExtResource("4_vt8ow")
+
+[sub_resource type="Resource" id="Resource_rjln1"]
+script = ExtResource("1_63i7y")
+item = ExtResource("5_ojiiu")
+
+[sub_resource type="Resource" id="Resource_xecha"]
+script = ExtResource("1_63i7y")
+item = ExtResource("6_g3sm1")
+
+[resource]
+script = ExtResource("7_quufk")
+personal = true
+entries = Array[ExtResource("1_63i7y")]([SubResource("Resource_2cqwm"), SubResource("Resource_5u2hk"), SubResource("Resource_8f5xm"), SubResource("Resource_rjln1"), SubResource("Resource_xecha")])

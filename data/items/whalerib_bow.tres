@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_gthf1"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_7ec74"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_0gmwh"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_24owx"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8rrec"]
+atlas = ExtResource("2_7ec74")
+region = Rect2(144, 5392, 16, 16)
+
+[sub_resource type="Resource" id="Resource_04q41"]
+script = ExtResource("3_0gmwh")
+stat = &"crit_chance"
+flat = 0.07
+
+[sub_resource type="Resource" id="Resource_tkhnp"]
+script = ExtResource("3_0gmwh")
+stat = &"crit_multiplier"
+flat = 0.15
+
+[resource]
+script = ExtResource("4_24owx")
+slot = 9
+weapon_type = &"bow"
+modifiers = Array[ExtResource("3_0gmwh")]([SubResource("Resource_04q41"), SubResource("Resource_tkhnp")])
+shot_damage = 13
+affix_pool = ExtResource("1_gthf1")
+tier = 3
+dropped_by = "the One That Got Away"
+id = &"whalerib_bow"
+display_name = "Whalerib Bow"
+icon = SubResource("AtlasTexture_8rrec")
+rarity = 3
+value = 450
+description = "It still bends toward the sea."

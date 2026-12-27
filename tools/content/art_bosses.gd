@@ -19,6 +19,8 @@ const MODELS: Array[GDScript] = [
 	preload("res://tools/content/boss_models_kiln.gd"),
 	preload("res://tools/content/boss_models_barrow.gd"),
 	preload("res://tools/content/boss_models_hall.gd"),
+	preload("res://tools/content/boss_models_breath.gd"),
+	preload("res://tools/content/boss_models_winter.gd"),
 ]
 
 var errors: int = 0

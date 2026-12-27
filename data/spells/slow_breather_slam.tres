@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="SpellData" format=3]
+
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="1_cwq20"]
+
+[resource]
+script = ExtResource("1_cwq20")
+id = &"slow_breather_slam"
+display_name = "Turn Over"
+kind = 3
+cast_time = 0.9
+interruptible = false

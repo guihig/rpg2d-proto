@@ -1,0 +1,37 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_1f7n3"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_y7qfx"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_d48e6"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_j87h1"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6w6bm"]
+atlas = ExtResource("2_y7qfx")
+region = Rect2(160, 5408, 16, 16)
+
+[sub_resource type="Resource" id="Resource_rwkdj"]
+script = ExtResource("3_d48e6")
+stat = &"max_mp"
+flat = 26.0
+
+[sub_resource type="Resource" id="Resource_vru51"]
+script = ExtResource("3_d48e6")
+stat = &"crit_chance"
+flat = 0.05
+
+[resource]
+script = ExtResource("4_j87h1")
+slot = 9
+weapon_type = &"wand"
+modifiers = Array[ExtResource("3_d48e6")]([SubResource("Resource_rwkdj"), SubResource("Resource_vru51")])
+shot_damage = 15
+shot_look = &"frost"
+affix_pool = ExtResource("1_1f7n3")
+tier = 3
+dropped_by = "Winter, the Guest"
+id = &"blue_candle"
+display_name = "The Blue Candle"
+icon = SubResource("AtlasTexture_6w6bm")
+rarity = 3
+value = 450
+description = "It burns cold, and it's the only thing in the house that minds."

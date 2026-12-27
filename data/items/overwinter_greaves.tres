@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_g8hwp"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_6caxf"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_5jwje"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_ig7bd"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d255i"]
+atlas = ExtResource("2_6caxf")
+region = Rect2(176, 5440, 16, 16)
+
+[sub_resource type="Resource" id="Resource_6c64h"]
+script = ExtResource("3_5jwje")
+stat = &"defense"
+flat = 18.0
+
+[sub_resource type="Resource" id="Resource_fm0gf"]
+script = ExtResource("3_5jwje")
+stat = &"max_hp"
+flat = 21.0
+
+[resource]
+script = ExtResource("4_ig7bd")
+slot = 7
+modifiers = Array[ExtResource("3_5jwje")]([SubResource("Resource_6c64h"), SubResource("Resource_fm0gf")])
+affix_pool = ExtResource("1_g8hwp")
+look = &"overwinter_greaves"
+set_id = &"overwinter"
+tier = 3
+dropped_by = "the Kind Host"
+id = &"overwinter_greaves"
+display_name = "Overwinter Greaves"
+icon = SubResource("AtlasTexture_d255i")
+rarity = 3
+value = 450
+description = "They have stood in a doorway longer than most doors."

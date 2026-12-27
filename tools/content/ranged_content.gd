@@ -42,6 +42,11 @@ const WAND_LOOKS: Dictionary[StringName, StringName] = {
 	&"first_shade": &"leaf",
 	&"widows_light": &"ember",
 	&"raised_glass": &"wine",
+	&"last_bubble": &"bubble",
+	&"blue_candle": &"frost",
+	&"crystal_clear": &"icicle",
+	&"guest_list": &"spirit",
+	&"april": &"leaf",
 }
 ## id -> as in weapon_content.gd.
 const DEFS: Dictionary[StringName, Array] = {
@@ -222,11 +227,30 @@ const LOOKS: Dictionary[StringName, Array] = {
 	],
 	&"leaf": ["druid_thorns", "druid_bloom", "hedge_leaves"],
 	&"apple": ["pipkin_toss"],
-	&"snowball": ["snowkin_toss"],
-	&"icicle": ["hoar_hymn", "hoar_pinch", "owl_quills"],
+	&"bubble":
+	[
+		"keeper_hiccup",
+		"keeper_exhale",
+		"pike_splash",
+		"skipper_wake",
+		"breather_tide",
+		"breather_whirl"
+	],
+	&"hook": ["angler_cast"],
+	&"teacup": ["host_cups", "host_pouring"],
+	&"snowball": ["snowkin_toss", "guest_snowfall"],
+	&"icicle":
+	[
+		"hoar_hymn",
+		"hoar_pinch",
+		"owl_quills",
+		"painter_strokes",
+		"hound_icicles",
+		"guest_long_night"
+	],
 	&"lamplight": ["widow_ring", "widow_spark"],
-	&"bellwave": ["monk_peal", "monk_chime"],
-	&"aurora": ["weaver_curtain", "weaver_bolt"],
+	&"bellwave": ["monk_peal", "monk_chime", "clock_chimes"],
+	&"aurora": ["weaver_curtain", "weaver_bolt", "clock_hands"],
 	&"feather": ["crow_feathers"],
 	&"crow": ["caller_caw", "caller_murder"],
 	&"regalia":
@@ -277,9 +301,15 @@ const LOOKS: Dictionary[StringName, Array] = {
 		"attempt_clods",
 		"attempt_crumble"
 	],
-	&"bone": ["tally_salute", "war_spears", "piper_scale", "choir_chord", "hunger_teeth"],
+	&"bone":
+	["tally_salute", "war_spears", "piper_scale", "choir_chord", "hunger_teeth", "pike_teeth"],
 	&"frost":
 	[
+		"breather_sigh",
+		"draught_nip",
+		"draught_whistle",
+		"hound_howl",
+		"guest_whiteout",
 		"dewling_ring",
 		"dewling_spit",
 		"bellringer_fan",
@@ -315,6 +345,7 @@ const LOOKS: Dictionary[StringName, Array] = {
 	],
 	&"star":
 	[
+		"clock_seconds",
 		"herald_fanfare",
 		"herald_hear_ye",
 		"herald_titles",
@@ -339,7 +370,7 @@ const LOOKS: Dictionary[StringName, Array] = {
 		"noon_corona",
 		"noon_unwinding"
 	],
-	&"harpoon": ["wrecker_harpoon", "harpooner_cast"],
+	&"harpoon": ["wrecker_harpoon", "harpooner_cast", "skipper_orders", "skipper_wheel"],
 	&"glass":
 	[
 		"glass_shards",

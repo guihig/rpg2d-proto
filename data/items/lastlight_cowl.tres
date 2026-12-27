@@ -1,0 +1,46 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_no2uw"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_8c5nw"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_jc5pw"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_3v1qc"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pifar"]
+atlas = ExtResource("2_8c5nw")
+region = Rect2(224, 5456, 16, 16)
+
+[sub_resource type="Resource" id="Resource_1nti4"]
+script = ExtResource("3_jc5pw")
+stat = &"attack"
+flat = 8.0
+
+[sub_resource type="Resource" id="Resource_0j6l8"]
+script = ExtResource("3_jc5pw")
+stat = &"crit_multiplier"
+flat = 0.22
+
+[sub_resource type="Resource" id="Resource_vwbqm"]
+script = ExtResource("3_jc5pw")
+stat = &"defense"
+flat = 8.0
+
+[resource]
+script = ExtResource("4_3v1qc")
+slot = 3
+modifiers = Array[ExtResource("3_jc5pw")]([SubResource("Resource_1nti4"), SubResource("Resource_0j6l8"), SubResource("Resource_vwbqm")])
+affix_pool = ExtResource("1_no2uw")
+look = &"lastlight_cowl"
+made_for = &"rogue"
+specials = Dictionary[StringName, float]({
+&"crit_hits": 0.12
+})
+power_text = "Critical hits deal 12% more damage."
+set_id = &"the_nameless_hour"
+tier = 3
+dropped_by = "Winter, the Guest"
+id = &"lastlight_cowl"
+display_name = "Lastlight Cowl"
+icon = SubResource("AtlasTexture_pifar")
+rarity = 4
+value = 1200
+description = "Four in the afternoon, in the north, in December. Your hour."

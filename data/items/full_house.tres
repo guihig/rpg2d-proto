@@ -1,0 +1,46 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_rigs0"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_f367w"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_d2chr"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_gp752"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y0uat"]
+atlas = ExtResource("2_f367w")
+region = Rect2(64, 5424, 16, 16)
+
+[sub_resource type="Resource" id="Resource_gbx1f"]
+script = ExtResource("3_d2chr")
+stat = &"magic"
+flat = 27.0
+
+[sub_resource type="Resource" id="Resource_ev346"]
+script = ExtResource("3_d2chr")
+stat = &"max_mp"
+flat = 24.0
+
+[sub_resource type="Resource" id="Resource_q0bd1"]
+script = ExtResource("3_d2chr")
+stat = &"max_hp"
+flat = 20.0
+
+[resource]
+script = ExtResource("4_gp752")
+weapon_type = &"rod"
+modifiers = Array[ExtResource("3_d2chr")]([SubResource("Resource_gbx1f"), SubResource("Resource_ev346"), SubResource("Resource_q0bd1")])
+affix_pool = ExtResource("1_rigs0")
+made_for = &"summoner"
+specials = Dictionary[StringName, float]({
+&"minion_duration": 0.3,
+&"minion_power": 0.15
+})
+power_text = "Spirits deal 15% more damage and stay 30% longer."
+set_id = &"choir_of_many"
+tier = 3
+dropped_by = "Winter, the Guest"
+id = &"full_house"
+display_name = "Full House"
+icon = SubResource("AtlasTexture_y0uat")
+rarity = 4
+value = 1200
+description = "There's always room for one more. There is always one more."

@@ -402,13 +402,15 @@ const HOUSES: Array[Array] = [
 	[Vector2i(-68, -98), &"house_sod"],
 	[Vector2i(-82, -85), &"house_sod"],
 	[Vector2i(-66, -88), &"lamppole"],
+	# The porch over the ladder, by the Breathing Hole.
+	[Vector2i(-44, -31), &"diving_hut"],
 	# The door somebody left open.
 	[Vector2i(-20, -116), &"winter_door"],
 ]
 const PONDS: Array[Array] = [
 	# A hot spring in the woods, the Breathing Hole, and a tarn on the summit.
 	[Vector2(-22, 40), Vector2(5, 3)],
-	[Vector2(-44, -37), Vector2(6, 4)],
+	[Vector2(-44, -40), Vector2(6, 4)],
 	[Vector2(-112, -32), Vector2(5, 3)],
 	[Vector2(-8, -101), Vector2(6, 4)],
 ]
@@ -453,7 +455,26 @@ const SIGNS: Array[Vector2i] = [
 	Vector2i(-149, -9),
 	Vector2i(-77, -89)
 ]
-const ENTRANCES: Array[Dictionary] = []
+const ENTRANCES: Array[Dictionary] = [
+	{
+		"name": "BreathEntrance",
+		"cell": Vector2i(-44, -31),
+		"scene": "res://src/world/dungeons/breath.tscn",
+		"spawn": "FromHub",
+		"outside": "FromBreath",
+		"title": "The Breathing Hole",
+		"house": &"diving_hut",
+	},
+	{
+		"name": "WinterEntrance",
+		"cell": Vector2i(-20, -116),
+		"scene": "res://src/world/dungeons/winter.tscn",
+		"spawn": "FromHub",
+		"outside": "FromWinter",
+		"title": "The Long Winter",
+		"house": &"winter_door",
+	},
+]
 
 const WAYSTONES: Array[Dictionary] = [
 	{"id": &"thawmouth", "cell": Vector2i(22, 14), "title": "Thawmouth Waystone", "known": true},
@@ -471,7 +492,7 @@ const LANDMARKS: Array[Dictionary] = [
 	{"id": &"thawmouth_quay", "cell": Vector2i(31, 10), "title": "Thawmouth"},
 	{"id": &"stovewood", "cell": Vector2i(-48, 22), "title": "Stovewood"},
 	{"id": &"tenhole", "cell": Vector2i(-66, -18), "title": "Tenhole"},
-	{"id": &"the_breathing_hole", "cell": Vector2i(-44, -31), "title": "The Breathing Hole"},
+	{"id": &"the_breathing_hole", "cell": Vector2i(-44, -28), "title": "The Breathing Hole"},
 	{"id": &"frozen_ship", "cell": Vector2i(-94, -31), "title": "The One Night"},
 	{"id": &"stair_foot", "cell": Vector2i(-152, -13), "title": "The White Stair"},
 	{"id": &"halfway", "cell": Vector2i(-172, -46), "title": "Halfway"},
@@ -504,7 +525,7 @@ const PROPS: Array[Array] = [
 	# The Breathing Hole: somebody sat down beside it.
 	[Vector2i(-37, -32), ICESHARD],
 	[Vector2i(-52, -37), ICESHARD],
-	[Vector2i(-40, -31), SLED],
+	[Vector2i(-39, -30), SLED],
 	# Around the ship.
 	[Vector2i(-100, -31), ICESHARD],
 	[Vector2i(-88, -31), ICESHARD],
@@ -570,6 +591,7 @@ const LIGHTS: Array[Array] = [
 	[Vector2i(17, 10), 72, FROST],
 	[Vector2i(-153, -19), 72, FROST],
 	[Vector2i(-20, -118), 130, AURORA],
+	[Vector2i(-44, -32), 64, WINDOW],
 ]
 const RESTS: Array[Vector2i] = [
 	Vector2i(12, 15), Vector2i(-50, 27), Vector2i(-62, -23), Vector2i(-177, -44), Vector2i(-78, -89)
@@ -823,6 +845,8 @@ const SPAWNS: Dictionary[String, Vector2] = {
 	"Default": Vector2(20, 11),
 	"Revive": Vector2(21, 15),
 	"Harbor": Vector2(46, 10),
+	"FromBreath": Vector2(-44, -29),
+	"FromWinter": Vector2(-20, -114),
 }
 ## The first of the Rimelands' folk in art_puppets.gd BAKED.
 const NPC_ROW: int = 95

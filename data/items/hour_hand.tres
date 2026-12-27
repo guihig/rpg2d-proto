@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_jj10t"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_yku2u"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_7pkau"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_08kcs"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s8oj4"]
+atlas = ExtResource("2_yku2u")
+region = Rect2(64, 5408, 16, 16)
+
+[sub_resource type="Resource" id="Resource_x6ral"]
+script = ExtResource("3_7pkau")
+stat = &"attack"
+flat = 27.0
+
+[sub_resource type="Resource" id="Resource_71mrk"]
+script = ExtResource("3_7pkau")
+stat = &"crit_chance"
+flat = 0.05
+
+[sub_resource type="Resource" id="Resource_fwkic"]
+script = ExtResource("3_7pkau")
+stat = &"max_hp"
+flat = 16.0
+
+[resource]
+script = ExtResource("4_08kcs")
+weapon_type = &"spear"
+modifiers = Array[ExtResource("3_7pkau")]([SubResource("Resource_x6ral"), SubResource("Resource_71mrk"), SubResource("Resource_fwkic")])
+affix_pool = ExtResource("1_jj10t")
+tier = 3
+dropped_by = "Quarter to Spring"
+id = &"hour_hand"
+display_name = "The Hour Hand"
+icon = SubResource("AtlasTexture_s8oj4")
+rarity = 3
+value = 450
+description = "It points at you. It has been about to for forty years."

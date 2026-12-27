@@ -80,7 +80,8 @@ func test_elder_offers_then_completes_quest() -> void:
 
 func test_dungeon_maps_are_dark_with_torch_lights() -> void:
 	# A cave's rock face, the Cistern, the Tombs, the Belfry, the Gullet,
-	# the Honeyed Door, the Rootvault, the Kiln, the Muster Barrow and the Hall.
+	# the Honeyed Door, the Rootvault, the Kiln, the Muster Barrow, the Hall,
+	# the Breathing Hole and the Long Winter.
 	var faces: Array = [
 		Vector2i(0, 1),
 		Vector2i(1, 104),
@@ -91,10 +92,12 @@ func test_dungeon_maps_are_dark_with_torch_lights() -> void:
 		Vector2i(9, 220),
 		Vector2i(1, 244),
 		Vector2i(1, 284),
-		Vector2i(9, 284)
+		Vector2i(9, 284),
+		Vector2i(1, 324),
+		Vector2i(9, 324)
 	]
 	var ids: Array[String] = ["burrows", "hollow", "heart", "cistern", "tombs", "belfry", "gullet"]
-	ids.append_array(["hive", "vault", "kiln", "barrow", "hall"])
+	ids.append_array(["hive", "vault", "kiln", "barrow", "hall", "breath", "winter"])
 	for id: String in ids:
 		var map: Node = (
 			(load("res://src/world/dungeons/%s_map.tscn" % id) as PackedScene).instantiate()

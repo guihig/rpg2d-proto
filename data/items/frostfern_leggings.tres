@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_j1yoo"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_jn42i"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_ks0dx"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_m8717"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pldgc"]
+atlas = ExtResource("2_jn42i")
+region = Rect2(0, 5456, 16, 16)
+
+[sub_resource type="Resource" id="Resource_evpkm"]
+script = ExtResource("3_ks0dx")
+stat = &"defense"
+flat = 12.0
+
+[sub_resource type="Resource" id="Resource_314xm"]
+script = ExtResource("3_ks0dx")
+stat = &"attack"
+flat = 5.0
+
+[sub_resource type="Resource" id="Resource_ja7k5"]
+script = ExtResource("3_ks0dx")
+stat = &"crit_chance"
+flat = 0.04
+
+[resource]
+script = ExtResource("4_m8717")
+slot = 7
+modifiers = Array[ExtResource("3_ks0dx")]([SubResource("Resource_evpkm"), SubResource("Resource_314xm"), SubResource("Resource_ja7k5")])
+affix_pool = ExtResource("1_j1yoo")
+look = &"frostfern_leggings"
+set_id = &"frostfern"
+tier = 3
+dropped_by = "the Kind Host"
+id = &"frostfern_leggings"
+display_name = "Frostfern Leggings"
+icon = SubResource("AtlasTexture_pldgc")
+rarity = 3
+value = 450
+description = "Quiet as a pane of glass, right up until."

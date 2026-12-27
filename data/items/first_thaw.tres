@@ -1,0 +1,45 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_sp6k4"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_w6rw2"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_2w2to"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_33atc"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8740r"]
+atlas = ExtResource("2_w6rw2")
+region = Rect2(0, 5424, 16, 16)
+
+[sub_resource type="Resource" id="Resource_p0xuw"]
+script = ExtResource("3_2w2to")
+stat = &"attack"
+flat = 28.0
+
+[sub_resource type="Resource" id="Resource_q25j6"]
+script = ExtResource("3_2w2to")
+stat = &"max_hp"
+flat = 24.0
+
+[sub_resource type="Resource" id="Resource_l56wt"]
+script = ExtResource("3_2w2to")
+stat = &"crit_multiplier"
+flat = 0.2
+
+[resource]
+script = ExtResource("4_33atc")
+weapon_type = &"sword"
+modifiers = Array[ExtResource("3_2w2to")]([SubResource("Resource_p0xuw"), SubResource("Resource_q25j6"), SubResource("Resource_l56wt")])
+affix_pool = ExtResource("1_sp6k4")
+made_for = &"warrior"
+specials = Dictionary[StringName, float]({
+&"charged_power": 0.25
+})
+power_text = "Charged attacks hit 25% harder."
+set_id = &"oath_of_the_sun"
+tier = 3
+dropped_by = "Winter, the Guest"
+id = &"first_thaw"
+display_name = "First Thaw"
+icon = SubResource("AtlasTexture_8740r")
+rarity = 4
+value = 1200
+description = "One drop falls off the end of it, and somewhere a road opens."

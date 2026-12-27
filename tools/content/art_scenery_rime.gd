@@ -62,6 +62,7 @@ func paint(sheet: Image) -> void:
 	_put(sheet, "stair_gate", _stair_gate())
 	_put(sheet, "ice_light", _ice_light())
 	_put(sheet, "winter_door", _winter_door())
+	_put(sheet, "diving_hut", _diving_hut())
 
 
 # --- Shorthands ----------------------------------------------------------------------
@@ -943,4 +944,39 @@ func _winter_door() -> Image:
 		_over(image, part)
 	for i: int in 14:  # the snow that blows out
 		_mound(image, Vector2(52 + i * 3, 107 + posmod(i, 2)), Vector2(5, 2.4))
+	return image
+
+
+## Somebody built a porch over a ladder, so the ladder would not get cold. A diving helmet
+## hangs over the way in, with a lamp where the diver was.
+func _diving_hut() -> Image:
+	var image: Image = _canvas(HOUSE)
+	for y: int in range(34, 78):
+		for x: int in range(12, 69):
+			var step: int = 4 if x < 30 else (3 if x < 56 else 2)
+			_dot(image, x, y, _color("bark", step - (2 if posmod(y - 34, 6) == 5 else 0)))
+	for y: int in range(42, 78):  # the way down: dark, wet, and a ladder in it
+		var half: int = 13 if y > 50 else 13 - (50 - y) / 2
+		for x: int in range(40 - half - 2, 41 + half + 2):
+			var frame: bool = absi(x - 40) >= half
+			_dot(image, x, y, _color("bark", 5) if frame else _color("breath", 0 if y < 66 else 1))
+	for x: int in [34, 46]:
+		_block(image, Rect2i(x, 52, 2, 26), _color("bark", 4))
+	for y: int in range(56, 78, 5):
+		_block(image, Rect2i(35, y, 12, 1), _color("bark", 5))
+	for x: int in range(28, 53):  # the lake's own light comes up the hole
+		if posmod(x * 5, 7) < 4:
+			_dot(image, x, 76 + posmod(x, 2), _color("breath", 5))
+	for y: int in range(30, 44):
+		for x: int in range(33, 48):
+			var off: Vector2 = Vector2((x - 40) / 7.0, (y - 36.5) / 7.0)
+			if off.length() < 1.0:
+				_dot(
+					image, x, y, GOLD[2] if off.x < -0.3 else (GOLD[1] if off.x < 0.5 else GOLD[0])
+				)
+			if off.length() < 0.5:
+				_dot(image, x, y, Color.WHITE if off.x < -0.1 and off.y < -0.1 else GLOW)
+	_block(image, Rect2i(9, 76, 63, 2), _color("bark", 2))
+	_snow_roof(image, 8, 32, 14.0, 34.0)
+	_outline(image, _color("bark", 0))
 	return image

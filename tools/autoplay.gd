@@ -148,6 +148,8 @@ var _hunt: bool = false
 var _hunt_region: StringName = &""
 ## The land whose gear the hero may have (EquipmentData.tier).
 var _tier: int = 1
+## Bosses whose drops the hero may not start with (the end of EquipmentData.dropped_by).
+var _barred: PackedStringArray = []
 var _visited: Array[Node] = []
 var _last_spot: Vector2 = Vector2.ZERO
 var _stuck_timer: float = 0.0
@@ -634,6 +636,13 @@ func _arrows(character: Object) -> int:
 	return total
 
 
+func _is_barred(dropped_by: String) -> bool:
+	for boss: String in _barred:
+		if dropped_by.to_lower().ends_with(boss.to_lower()):
+			return true
+	return false
+
+
 ## Equips, slot by slot, the usable item closest to `rarity` from below (its
 ## class's own legendary first, then the most of the class's attack stat).
 func _wear_set(character: Object, rarity: int) -> void:
@@ -651,6 +660,8 @@ func _wear_set(character: Object, rarity: int) -> void:
 			continue
 		if _tier > 1 and rarity < 3 and item.get(&"dropped_by"):
 			continue  # dungeon loot comes from the run itself
+		if _is_barred(String(item.get(&"dropped_by"))):
+			continue
 		var score: float = int(item.get(&"tier")) * 1000.0 + int(item.get(&"rarity")) * 100.0
 		score += float(item.get(&"shot_damage"))
 		for mod: Resource in item.get(&"modifiers"):

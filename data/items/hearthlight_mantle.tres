@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_4fniq"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_audc4"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_qn6gh"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_dqj87"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xakk0"]
+atlas = ExtResource("2_audc4")
+region = Rect2(48, 5456, 16, 16)
+
+[sub_resource type="Resource" id="Resource_7yysc"]
+script = ExtResource("3_qn6gh")
+stat = &"magic"
+flat = 7.0
+
+[sub_resource type="Resource" id="Resource_epl0t"]
+script = ExtResource("3_qn6gh")
+stat = &"defense"
+flat = 7.0
+
+[sub_resource type="Resource" id="Resource_f6kq4"]
+script = ExtResource("3_qn6gh")
+stat = &"max_hp"
+flat = 16.0
+
+[resource]
+script = ExtResource("4_dqj87")
+slot = 4
+modifiers = Array[ExtResource("3_qn6gh")]([SubResource("Resource_7yysc"), SubResource("Resource_epl0t"), SubResource("Resource_f6kq4")])
+affix_pool = ExtResource("1_4fniq")
+look = &"hearthlight_mantle"
+set_id = &"hearthlight"
+tier = 3
+dropped_by = "Winter, the Guest"
+id = &"hearthlight_mantle"
+display_name = "Hearthlight Mantle"
+icon = SubResource("AtlasTexture_xakk0")
+rarity = 3
+value = 450
+description = "Warm where a hand would be."

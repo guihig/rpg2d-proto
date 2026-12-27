@@ -55,6 +55,9 @@ const LOOKS: Dictionary[StringName, Array] = {
 	&"lamplight": [true, Color("d9952b"), Color("fff0b0")],
 	&"bellwave": [true, Color("8c5518"), Color("ffd860")],
 	&"aurora": [true, Color("3bb8b0"), Color("c07ae8")],
+	&"bubble": [true, Color("2f62b0"), Color("d8f4ff")],
+	&"hook": [false, Color("45455c"), Color("d4dae2")],
+	&"teacup": [false, Color("2f62b0"), Color("f2eee6")],
 }
 
 

@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="LootTable" format=3]
+
+[ext_resource type="Script" path="res://src/items/loot_entry.gd" id="1_yh7qo"]
+[ext_resource type="Resource" path="res://data/items/overwinter_helm.tres" id="2_b1uh6"]
+[ext_resource type="Resource" path="res://data/items/frostfern_hood.tres" id="3_f7y8j"]
+[ext_resource type="Resource" path="res://data/items/hearthlight_cowl.tres" id="4_0vtwr"]
+[ext_resource type="Resource" path="res://data/items/window_breaker.tres" id="5_gfmjn"]
+[ext_resource type="Resource" path="res://data/items/hour_hand.tres" id="6_m2naw"]
+[ext_resource type="Resource" path="res://data/items/whiteout.tres" id="7_4wu87"]
+[ext_resource type="Resource" path="res://data/items/frosted_bow.tres" id="8_5yofn"]
+[ext_resource type="Script" path="res://src/items/loot_table.gd" id="9_14vph"]
+
+[sub_resource type="Resource" id="Resource_alxs4"]
+script = ExtResource("1_yh7qo")
+item = ExtResource("2_b1uh6")
+
+[sub_resource type="Resource" id="Resource_i3h52"]
+script = ExtResource("1_yh7qo")
+item = ExtResource("3_f7y8j")
+
+[sub_resource type="Resource" id="Resource_8h5uc"]
+script = ExtResource("1_yh7qo")
+item = ExtResource("4_0vtwr")
+
+[sub_resource type="Resource" id="Resource_ux7md"]
+script = ExtResource("1_yh7qo")
+item = ExtResource("5_gfmjn")
+
+[sub_resource type="Resource" id="Resource_qfeeu"]
+script = ExtResource("1_yh7qo")
+item = ExtResource("6_m2naw")
+
+[sub_resource type="Resource" id="Resource_r7tfq"]
+script = ExtResource("1_yh7qo")
+item = ExtResource("7_4wu87")
+
+[sub_resource type="Resource" id="Resource_1lv81"]
+script = ExtResource("1_yh7qo")
+item = ExtResource("8_5yofn")
+
+[resource]
+script = ExtResource("9_14vph")
+personal = true
+entries = Array[ExtResource("1_yh7qo")]([SubResource("Resource_alxs4"), SubResource("Resource_i3h52"), SubResource("Resource_8h5uc"), SubResource("Resource_ux7md"), SubResource("Resource_qfeeu"), SubResource("Resource_r7tfq"), SubResource("Resource_1lv81")])
