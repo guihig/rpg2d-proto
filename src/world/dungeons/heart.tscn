@@ -71,7 +71,7 @@ region = Rect2(128, 240, 64, 16)
 
 [node name="Heart" type="Node2D"]
 script = ExtResource("dungeon")
-title = "The Warden's Heart"
+title = "Warden's Heart"
 enter_flag = &"reached_heart"
 exit_spawn = &"FromHeart"
 dungeon_id = &"heart"

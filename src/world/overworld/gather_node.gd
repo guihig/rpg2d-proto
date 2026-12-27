@@ -60,6 +60,7 @@ func _ready() -> void:
 	_interactable.title = data.display_name
 	_interactable.prompt_offset = Vector2(0, -20)
 	_interactable.interacted.connect(_on_interacted)
+	_interactable.focus_changed.connect(_on_focus_changed)
 	add_child(_interactable)
 	if data.night_only:
 		_add_glow(36, GLOW_COLOR, 0.9)
@@ -156,16 +157,35 @@ func _on_interacted(user: Node2D) -> void:
 
 ## Whether `character` can take it; says why not.
 func _allows(character: Character) -> bool:
+	var why: String = why_not(character)
+	_interactable.warning = why
+	if why == "":
+		return true
+	_say(why, BAD_COLOR)
+	return false
+
+
+## Why `character` can't take it now ("" if it can).
+func why_not(character: Character) -> String:
 	match data.check(character, is_night()):
 		GatherData.Result.CLOSED:
-			_say("It only opens at night", BAD_COLOR)
+			return "It only opens at night"
 		GatherData.Result.LOW_SKILL:
-			_say("Needs %s %d" % [Character.SKILL_NAMES[data.skill], data.skill_level], BAD_COLOR)
+			return (
+				"Needs %s %d (you: %d)"
+				% [
+					Character.SKILL_NAMES[data.skill],
+					data.skill_level,
+					character.skill_level(data.skill)
+				]
+			)
 		GatherData.Result.BAG_FULL:
-			_say("Your bag is full", BAD_COLOR)
-		_:
-			return true
-	return false
+			return "Your bag is full"
+	return ""
+
+
+func _on_focus_changed(focused: bool) -> void:
+	_interactable.warning = why_not(GameState.ensure_character()) if focused else ""
 
 
 func _add_bar() -> void:

@@ -64,7 +64,7 @@ region = Rect2(128, 240, 64, 16)
 
 [node name="Tombs" type="Node2D"]
 script = ExtResource("dungeon")
-title = "The Hourglass Tombs"
+title = "Hourglass Tombs"
 enter_flag = &"reached_tombs"
 exit_spawn = &"FromTombs"
 dungeon_id = &"tombs"

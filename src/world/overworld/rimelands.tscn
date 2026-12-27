@@ -778,7 +778,7 @@ title = "Tenhole"
 position = Vector2(-696.0, -440.0)
 script = ExtResource("landmark")
 id = &"the_breathing_hole"
-title = "The Breathing Hole"
+title = "Breathing Hole"
 
 [node name="FrozenShip" type="Node2D" parent="World"]
 position = Vector2(-1496.0, -488.0)
@@ -1376,7 +1376,7 @@ position = Vector2(-696.0, -488.0)
 target_scene = "res://src/world/dungeons/breath.tscn"
 target_spawn = &"FromHub"
 prompt = "Enter"
-title = "The Breathing Hole"
+title = "Breathing Hole"
 behind = false
 
 [node name="WinterEntrance" parent="World" instance=ExtResource("gate")]
@@ -1384,7 +1384,7 @@ position = Vector2(-312.0, -1848.0)
 target_scene = "res://src/world/dungeons/winter.tscn"
 target_spawn = &"FromHub"
 prompt = "Enter"
-title = "The Long Winter"
+title = "Long Winter"
 behind = false
 
 [node name="Ferry" parent="World" instance=ExtResource("gate")]

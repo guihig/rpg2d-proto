@@ -11,7 +11,7 @@ extends RefCounted
 const DungeonProps = preload("res://tools/content/dungeon_props.gd")
 
 const ID: String = "vault"
-const TITLE: String = "The Rootvault"
+const TITLE: String = "Rootvault"
 const FLAG: String = "reached_vault"
 const EXIT: String = "FromVault"
 const LEVELS: Vector2i = Vector2i(15, 16)

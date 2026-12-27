@@ -680,7 +680,7 @@ title = "The Last Line"
 position = Vector2(2328.0, 600.0)
 script = ExtResource("landmark")
 id = &"muster_barrow"
-title = "The Muster Barrow"
+title = "Muster Barrow"
 
 [node name="Rookrest" type="Node2D" parent="World"]
 position = Vector2(488.0, -1048.0)
@@ -1203,7 +1203,7 @@ position = Vector2(2328.0, 536.0)
 target_scene = "res://src/world/dungeons/barrow.tscn"
 target_spawn = &"FromHub"
 prompt = "Enter"
-title = "The Muster Barrow"
+title = "Muster Barrow"
 behind = false
 texture = SubResource("tex_BarrowEntrance")
 
@@ -1212,7 +1212,7 @@ position = Vector2(2760.0, -1512.0)
 target_scene = "res://src/world/dungeons/hall.tscn"
 target_spawn = &"FromHub"
 prompt = "Enter"
-title = "The Crownless Hall"
+title = "Crownless Hall"
 behind = false
 
 [node name="Ferry" parent="World" instance=ExtResource("gate")]

@@ -607,6 +607,17 @@ weak spots, and ideas not yet done. Update it when you finish a feature (alongsi
     - Bots, 180 s, warrior, mage and ranger: no deaths in 12 runs (maybe too easy; the Undertide had 3 in 24).
       XP per minute: Shore 1910–2810, Mothwood 1980–2990, Shatterfields 2300–3830, the Quiet 2510–4130 (the
       Long Trench, same run: 1310–2260). The bot hung at level 31: it raised skills past their cap of 50.
+67. **Skinning says why, dungeons lose "The"** (2026-12-27), user: "take another look in skinning that is not
+    showing why i cant skin certain mobs. And Remove the "The" prefix from all dungeons and raids".
+    - The reason a body, herb, vein or ripple can't be taken ("Needs Skinning 26 (you: 12)", bag full, only at
+      night) now shows in red under the prompt as soon as you stand by it (`Interactable.warning`, filled by
+      `GatherNode.why_not` on `focus_changed`). Before, it was a grey float for 0.6 s after pressing.
+    - Only beasts leave bodies: birds, bugs, spirits, stone things and people never did. The floetusk (snowmaw
+      pelts, Skinning 17) and the White Hound (a boss, Skinning 20) were beasts without one; idolcats are stone.
+    - Dungeon and raid titles (gates, plaques, map, lockouts, quest goals) drop "The": Burrows, Kiln, Long Winter.
+      Prose still says "the Kiln".
+    - The dungeon builder read `layout.THEME` directly; the Burrows, Hollow and Heart have none, so their rebuild
+      stopped halfway (lair floors). It uses `theme_id` now.
 
 ## Design decisions and why
 - **Crafting** (`tools/content/craft_content.gd`):

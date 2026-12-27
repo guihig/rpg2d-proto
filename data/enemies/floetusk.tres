@@ -1,6 +1,7 @@
 [gd_resource type="Resource" script_class="EnemyData" format=3]
 
 [ext_resource type="Resource" path="res://data/loot_tables/floetusk.tres" id="1_hinbu"]
+[ext_resource type="Resource" path="res://data/gathering/body_floetusk.tres" id="1_wyrb1"]
 [ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_wyrb1"]
 [ext_resource type="Script" path="res://src/entities/enemies/enemy_data.gd" id="3_nbb8o"]
 [ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="4_r1s1f"]
@@ -26,6 +27,7 @@ loot_table = ExtResource("1_hinbu")
 gold_min = 14
 gold_max = 28
 gold_chance = 0.55
+carcass = ExtResource("1_wyrb1")
 aggro_range = 140.0
 leash_range = 255.0
 attack_range = 92.0

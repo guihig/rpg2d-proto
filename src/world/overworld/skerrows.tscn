@@ -634,7 +634,7 @@ title = "Bellwatch"
 position = Vector2(3400.0, -1464.0)
 script = ExtResource("landmark")
 id = &"drowned_belfry"
-title = "The Drowned Belfry"
+title = "Drowned Belfry"
 
 [node name="HalfwayRock" type="Node2D" parent="World"]
 position = Vector2(1928.0, -1464.0)
@@ -652,7 +652,7 @@ title = "Lastlight"
 position = Vector2(136.0, -1464.0)
 script = ExtResource("landmark")
 id = &"the_gullet"
-title = "The Gullet"
+title = "Gullet"
 
 [node name="Light1" type="PointLight2D" parent="World"]
 position = Vector2(216.0, 216.0)
@@ -1120,7 +1120,7 @@ position = Vector2(3400.0, -1496.0)
 target_scene = "res://src/world/dungeons/belfry.tscn"
 target_spawn = &"FromHub"
 prompt = "Enter"
-title = "The Drowned Belfry"
+title = "Drowned Belfry"
 behind = false
 texture = SubResource("tex_BelfryEntrance")
 
@@ -1129,7 +1129,7 @@ position = Vector2(136.0, -1496.0)
 target_scene = "res://src/world/dungeons/gullet.tscn"
 target_spawn = &"FromHub"
 prompt = "Enter"
-title = "The Gullet"
+title = "Gullet"
 behind = false
 texture = SubResource("tex_GulletEntrance")
 

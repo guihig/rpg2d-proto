@@ -89,7 +89,7 @@ region = Rect2(128, 240, 64, 16)
 
 [node name="Hall" type="Node2D"]
 script = ExtResource("dungeon")
-title = "The Crownless Hall"
+title = "Crownless Hall"
 enter_flag = &"reached_hall"
 exit_spawn = &"FromHall"
 dungeon_id = &"hall"

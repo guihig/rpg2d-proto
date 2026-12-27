@@ -567,7 +567,7 @@ const QUESTS: Dictionary[StringName, Array] = {
 	],
 	&"amaro_3_door":
 	[
-		"The Honeyed Door",
+		"Honeyed Door",
 		"Beekeeper Amaro",
 		[&"amaro_2_corolla"],
 		[

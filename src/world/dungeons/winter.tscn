@@ -89,7 +89,7 @@ region = Rect2(128, 240, 64, 16)
 
 [node name="Winter" type="Node2D"]
 script = ExtResource("dungeon")
-title = "The Long Winter"
+title = "Long Winter"
 enter_flag = &"reached_winter"
 exit_spawn = &"FromWinter"
 dungeon_id = &"winter"

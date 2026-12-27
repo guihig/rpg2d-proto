@@ -93,7 +93,7 @@ region = Rect2(128, 240, 64, 16)
 
 [node name="Drain" type="Node2D"]
 script = ExtResource("dungeon")
-title = "The Drain"
+title = "Drain"
 enter_flag = &"reached_drain"
 exit_spawn = &"FromDrain"
 dungeon_id = &"drain"

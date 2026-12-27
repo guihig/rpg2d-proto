@@ -12,7 +12,7 @@ extends RefCounted
 const DungeonProps = preload("res://tools/content/dungeon_props.gd")
 
 const ID: String = "heart"
-const TITLE: String = "The Warden's Heart"
+const TITLE: String = "Warden's Heart"
 const FLAG: String = "reached_heart"
 const EXIT: String = "FromHeart"
 const LEVELS: Vector2i = Vector2i(8, 9)

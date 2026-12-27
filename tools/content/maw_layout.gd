@@ -441,7 +441,7 @@ const ENTRANCES: Array[Dictionary] = [
 		"scene": "res://src/world/dungeons/hive.tscn",
 		"spawn": "FromHub",
 		"outside": "FromHive",
-		"title": "The Honeyed Door",
+		"title": "Honeyed Door",
 		"cave": &"cave_hive",
 	},
 	{
@@ -450,7 +450,7 @@ const ENTRANCES: Array[Dictionary] = [
 		"scene": "res://src/world/dungeons/vault.tscn",
 		"spawn": "FromHub",
 		"outside": "FromVault",
-		"title": "The Rootvault",
+		"title": "Rootvault",
 		"cave": &"cave_vault",
 	},
 ]
@@ -473,12 +473,12 @@ const LANDMARKS: Array[Dictionary] = [
 	{"id": &"green_stair", "cell": Vector2i(86, 43), "title": "The Green Stair"},
 	{"id": &"petalfold", "cell": Vector2i(160, 20), "title": "Petalfold"},
 	{"id": &"great_corolla", "cell": Vector2i(202, -7), "title": "The Great Corolla"},
-	{"id": &"honeyed_door", "cell": Vector2i(210, 26), "title": "The Honeyed Door"},
+	{"id": &"honeyed_door", "cell": Vector2i(210, 26), "title": "Honeyed Door"},
 	{"id": &"softstep", "cell": Vector2i(162, -86), "title": "Softstep"},
 	{"id": &"talking_ground", "cell": Vector2i(202, -104), "title": "The Talking Ground"},
 	{"id": &"rodwatch", "cell": Vector2i(90, -94), "title": "Rodwatch"},
 	{"id": &"struck_giant", "cell": Vector2i(32, -99), "title": "The Struck Giant"},
-	{"id": &"the_rootvault", "cell": Vector2i(0, -84), "title": "The Rootvault"},
+	{"id": &"the_rootvault", "cell": Vector2i(0, -84), "title": "Rootvault"},
 ]
 const PROPS: Array[Array] = [
 	# Vinewharf: ferns by the market place, an idol nobody dares to move.

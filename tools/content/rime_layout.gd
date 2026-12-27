@@ -462,7 +462,7 @@ const ENTRANCES: Array[Dictionary] = [
 		"scene": "res://src/world/dungeons/breath.tscn",
 		"spawn": "FromHub",
 		"outside": "FromBreath",
-		"title": "The Breathing Hole",
+		"title": "Breathing Hole",
 		"house": &"diving_hut",
 	},
 	{
@@ -471,7 +471,7 @@ const ENTRANCES: Array[Dictionary] = [
 		"scene": "res://src/world/dungeons/winter.tscn",
 		"spawn": "FromHub",
 		"outside": "FromWinter",
-		"title": "The Long Winter",
+		"title": "Long Winter",
 		"house": &"winter_door",
 	},
 ]
@@ -492,7 +492,7 @@ const LANDMARKS: Array[Dictionary] = [
 	{"id": &"thawmouth_quay", "cell": Vector2i(31, 10), "title": "Thawmouth"},
 	{"id": &"stovewood", "cell": Vector2i(-48, 22), "title": "Stovewood"},
 	{"id": &"tenhole", "cell": Vector2i(-66, -18), "title": "Tenhole"},
-	{"id": &"the_breathing_hole", "cell": Vector2i(-44, -28), "title": "The Breathing Hole"},
+	{"id": &"the_breathing_hole", "cell": Vector2i(-44, -28), "title": "Breathing Hole"},
 	{"id": &"frozen_ship", "cell": Vector2i(-94, -31), "title": "The One Night"},
 	{"id": &"stair_foot", "cell": Vector2i(-152, -13), "title": "The White Stair"},
 	{"id": &"halfway", "cell": Vector2i(-172, -46), "title": "Halfway"},

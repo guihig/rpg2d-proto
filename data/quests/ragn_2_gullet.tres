@@ -26,7 +26,7 @@ label = "Cairnwalkers laid to rest"
 [resource]
 script = ExtResource("4_l7aca")
 id = &"ragn_2_gullet"
-title = "The Gullet"
+title = "Gullet"
 giver = "Beaconkeeper Ragn"
 objectives = Array[ExtResource("1_2n8kd")]([SubResource("Resource_imjoy"), SubResource("Resource_4kbwb"), SubResource("Resource_sdkpl")])
 requires = Array[StringName]([&"ragn_1_hounds"])

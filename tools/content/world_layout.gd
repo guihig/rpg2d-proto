@@ -430,7 +430,7 @@ const ENTRANCES: Array[Dictionary] = [
 		"scene": "res://src/world/dungeons/burrows.tscn",
 		"spawn": "FromHub",
 		"outside": "FromBurrows",
-		"title": "The Burrows",
+		"title": "Burrows",
 		"cave": &"cave_timber",
 	},
 	{
@@ -439,7 +439,7 @@ const ENTRANCES: Array[Dictionary] = [
 		"scene": "res://src/world/dungeons/hollow.tscn",
 		"spawn": "FromHub",
 		"outside": "FromHollow",
-		"title": "The Hollow",
+		"title": "Hollow",
 		"cave": &"cave_roots",
 	},
 	{

@@ -882,7 +882,7 @@ const QUESTS: Dictionary[StringName, Array] = {
 	],
 	&"eluned_3_grate":
 	[
-		"The Drain",
+		"Drain",
 		"Sounder Eluned",
 		[&"eluned_2_jellies"],
 		[

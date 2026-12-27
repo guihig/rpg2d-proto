@@ -64,7 +64,7 @@ region = Rect2(128, 240, 64, 16)
 
 [node name="Gullet" type="Node2D"]
 script = ExtResource("dungeon")
-title = "The Gullet"
+title = "Gullet"
 enter_flag = &"reached_gullet"
 exit_spawn = &"FromGullet"
 dungeon_id = &"gullet"

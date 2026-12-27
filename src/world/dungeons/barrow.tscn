@@ -76,7 +76,7 @@ region = Rect2(128, 240, 64, 16)
 
 [node name="Barrow" type="Node2D"]
 script = ExtResource("dungeon")
-title = "The Muster Barrow"
+title = "Muster Barrow"
 enter_flag = &"reached_barrow"
 exit_spawn = &"FromBarrow"
 dungeon_id = &"barrow"

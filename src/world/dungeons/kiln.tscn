@@ -89,7 +89,7 @@ region = Rect2(128, 240, 64, 16)
 
 [node name="Kiln" type="Node2D"]
 script = ExtResource("dungeon")
-title = "The Kiln"
+title = "Kiln"
 enter_flag = &"reached_kiln"
 exit_spawn = &"FromKiln"
 dungeon_id = &"kiln"

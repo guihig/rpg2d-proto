@@ -715,7 +715,7 @@ const QUESTS: Dictionary[StringName, Array] = {
 	],
 	&"maud_3_barrow":
 	[
-		"The Muster Barrow",
+		"Muster Barrow",
 		"Sergeant Maud",
 		[&"maud_2_line"],
 		[

@@ -1,5 +1,6 @@
 [gd_resource type="Resource" script_class="BossData" format=3]
 
+[ext_resource type="Resource" path="res://data/gathering/body_white_hound.tres" id="1_0xvwm"]
 [ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="1_nnt7f"]
 [ext_resource type="Resource" path="res://data/patterns/hound_icicles.tres" id="2_d2oh6"]
 [ext_resource type="Resource" path="res://data/spells/white_hound_ring.tres" id="2_xwesw"]
@@ -47,5 +48,6 @@ level = 25
 loot_table = ExtResource("3_xwesw")
 gold_min = 110
 gold_max = 190
+carcass = ExtResource("1_0xvwm")
 aggro_range = 400.0
 leash_range = 9999.0

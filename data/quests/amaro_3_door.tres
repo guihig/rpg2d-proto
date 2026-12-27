@@ -19,7 +19,7 @@ label = "Rosemantises pruned"
 [resource]
 script = ExtResource("3_i5lld")
 id = &"amaro_3_door"
-title = "The Honeyed Door"
+title = "Honeyed Door"
 giver = "Beekeeper Amaro"
 objectives = Array[ExtResource("1_6jpep")]([SubResource("Resource_we6qu"), SubResource("Resource_ocya5")])
 requires = Array[StringName]([&"amaro_2_corolla"])

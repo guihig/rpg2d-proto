@@ -12,7 +12,7 @@ extends RefCounted
 const DungeonProps = preload("res://tools/content/dungeon_props.gd")
 
 const ID: String = "barrow"
-const TITLE: String = "The Muster Barrow"
+const TITLE: String = "Muster Barrow"
 const FLAG: String = "reached_barrow"
 const EXIT: String = "FromBarrow"
 const LEVELS: Vector2i = Vector2i(18, 19)

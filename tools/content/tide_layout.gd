@@ -504,7 +504,7 @@ const ENTRANCES: Array[Dictionary] = [
 		"scene": "res://src/world/dungeons/liner.tscn",
 		"spawn": "FromHub",
 		"outside": "FromLiner",
-		"title": "The Unsinkable",
+		"title": "Unsinkable",
 		"house": &"unsinkable",
 	},
 	{
@@ -513,7 +513,7 @@ const ENTRANCES: Array[Dictionary] = [
 		"scene": "res://src/world/dungeons/drain.tscn",
 		"spawn": "FromHub",
 		"outside": "FromDrain",
-		"title": "The Drain",
+		"title": "Drain",
 		"house": &"the_grate",
 	},
 ]
@@ -537,7 +537,7 @@ const LANDMARKS: Array[Dictionary] = [
 	{"id": &"old_mother", "cell": Vector2i(166, -43), "title": "Old Mother"},
 	{"id": &"keelover", "cell": Vector2i(46, 86), "title": "Keelover"},
 	{"id": &"standing_bow", "cell": Vector2i(22, 110), "title": "The Standing Bow"},
-	{"id": &"unsinkable", "cell": Vector2i(78, 107), "title": "The Unsinkable"},
+	{"id": &"unsinkable", "cell": Vector2i(78, 107), "title": "Unsinkable"},
 	{"id": &"plumb", "cell": Vector2i(148, 58), "title": "The Plumbline"},
 	{"id": &"the_grate", "cell": Vector2i(180, 100), "title": "The Grate"},
 ]

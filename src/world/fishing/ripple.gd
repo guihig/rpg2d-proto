@@ -109,15 +109,13 @@ func _on_interacted(user: Node2D) -> void:
 		player.state_machine.transition_to(&"Fish", {"ripple": self})
 
 
-func _allows(character: Character) -> bool:
+func why_not(character: Character) -> String:
 	match data.check(character, is_night()):
 		GatherData.Result.CLOSED:
-			_say("They only bite at night", BAD_COLOR)
+			return "They only bite at night"
 		GatherData.Result.WEAK_TOOL:
-			_say("Your rod would burn. It takes obsidian", BAD_COLOR)
-		_:
-			return super._allows(character)
-	return false
+			return "Your rod would burn. It takes obsidian"
+	return super.why_not(character)
 
 
 func _show_state() -> void:

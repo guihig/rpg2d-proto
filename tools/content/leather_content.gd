@@ -94,6 +94,7 @@ const BODIES: Array[Array] = [
 	[&"crownhart", &"crownhart_hide", 20, 150, SUNFAST],
 	[&"woolram", &"woolram_fleece", 14, 76, SUNFAST],
 	[&"snowmaw", &"snowmaw_pelt", 20, 152, SUNFAST],
+	[&"floetusk", &"snowmaw_pelt", 17, 110, SUNFAST],
 	[&"seahorse", &"seahorse_hide", 19, 140, SUNFAST],
 	[&"gulpjaw", &"gulpjaw_hide", 26, 260, SUNFAST],
 	[&"pale_stag", &"pale_stag_hide", 25, 290, SUNFAST],
@@ -106,6 +107,7 @@ const BOSS_BODIES: Array[Array] = [
 	[&"long_moray", SUNFAST, 10, 220],
 	[&"sugarpaw", SUNFAST, 10, 220],
 	[&"mother_static", SUNFAST, 14, 300],
+	[&"white_hound", SUNFAST, 20, 320],
 ]
 ## Knives, for the forges: [output, blacksmithing level, gold, xp, {material: count}].
 const HAVEN_KNIVES: Array[Array] = [

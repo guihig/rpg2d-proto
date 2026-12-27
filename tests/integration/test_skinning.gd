@@ -86,6 +86,14 @@ func test_a_low_skill_cannot_skin_a_lurker() -> void:
 	assert_true(body.can_pick(), "still there")
 
 
+func test_the_prompt_says_why_before_you_try() -> void:
+	var body: Carcass = await _slay(LURKER)
+	body._interactable.focused = true
+	assert_eq(body._interactable.warning, "Needs Skinning 5 (you: 1)")
+	body._interactable.focused = false
+	assert_eq(body._interactable.warning, "")
+
+
 func test_spirits_leave_nothing_and_a_boss_waits_longer() -> void:
 	assert_null(await _slay(WISP))
 	var body: Carcass = await _slay(GNAWJAW)

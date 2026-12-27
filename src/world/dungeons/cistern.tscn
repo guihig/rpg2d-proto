@@ -64,7 +64,7 @@ region = Rect2(128, 240, 64, 16)
 
 [node name="Cistern" type="Node2D"]
 script = ExtResource("dungeon")
-title = "The Sunken Cistern"
+title = "Sunken Cistern"
 enter_flag = &"reached_cistern"
 exit_spawn = &"FromCistern"
 dungeon_id = &"cistern"

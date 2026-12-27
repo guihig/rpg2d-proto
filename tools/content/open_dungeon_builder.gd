@@ -216,6 +216,8 @@ const TENT_SPOTS: Array[Vector2i] = [
 var layout: Object
 ## Its row of THEMES.
 var theme: Array
+## Its key in THEMES (layout.THEME, "cave" if it has none).
+var theme_id: String = "cave"
 var floors: Dictionary[Vector2i, bool] = {}
 ## Cells no strewn prop may stand on (ways, roads, camps, placed props…).
 var taken: Dictionary[Vector2i, bool] = {}
@@ -234,7 +236,8 @@ var _rng: RandomNumberGenerator = RandomNumberGenerator.new()
 
 func _init(p_layout: Object) -> void:
 	layout = p_layout
-	theme = THEMES[layout.get_script().get_script_constant_map().get("THEME", "cave")]
+	theme_id = layout.get_script().get_script_constant_map().get("THEME", "cave")
+	theme = THEMES[theme_id]
 
 
 func build() -> Error:
@@ -607,7 +610,7 @@ func _cover(moss: Dictionary, ash: Dictionary, cobbles: Dictionary) -> void:
 						moss[cell] = true
 	for lair: Array in layout.LAIRS:
 		var rect: Rect2i = lair[2]
-		if layout.THEME in CARPETED:
+		if theme_id in CARPETED:
 			for cell: Vector2i in _rect_cells(rect.grow(-RUG_EDGE)):
 				cobbles[cell] = true
 			continue

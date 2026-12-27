@@ -828,7 +828,7 @@ title = "The Standing Bow"
 position = Vector2(1256.0, 1720.0)
 script = ExtResource("landmark")
 id = &"unsinkable"
-title = "The Unsinkable"
+title = "Unsinkable"
 
 [node name="Plumb" type="Node2D" parent="World"]
 position = Vector2(2376.0, 936.0)
@@ -1507,7 +1507,7 @@ position = Vector2(1192.0, 1624.0)
 target_scene = "res://src/world/dungeons/liner.tscn"
 target_spawn = &"FromHub"
 prompt = "Enter"
-title = "The Unsinkable"
+title = "Unsinkable"
 behind = false
 
 [node name="DrainEntrance" parent="World" instance=ExtResource("gate")]
@@ -1515,7 +1515,7 @@ position = Vector2(2888.0, 1560.0)
 target_scene = "res://src/world/dungeons/drain.tscn"
 target_spawn = &"FromHub"
 prompt = "Enter"
-title = "The Drain"
+title = "Drain"
 behind = false
 
 [node name="Ferry" parent="World" instance=ExtResource("gate")]

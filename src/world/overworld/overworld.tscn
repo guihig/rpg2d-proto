@@ -1428,7 +1428,7 @@ position = Vector2(792.0, 600.0)
 target_scene = "res://src/world/dungeons/burrows.tscn"
 target_spawn = &"FromHub"
 prompt = "Enter"
-title = "The Burrows"
+title = "Burrows"
 behind = false
 texture = SubResource("tex_BurrowsEntrance")
 
@@ -1437,7 +1437,7 @@ position = Vector2(-248.0, -1096.0)
 target_scene = "res://src/world/dungeons/hollow.tscn"
 target_spawn = &"FromHub"
 prompt = "Enter"
-title = "The Hollow"
+title = "Hollow"
 behind = false
 texture = SubResource("tex_HollowEntrance")
 

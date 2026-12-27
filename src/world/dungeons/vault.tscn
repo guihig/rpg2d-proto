@@ -69,7 +69,7 @@ region = Rect2(128, 240, 64, 16)
 
 [node name="Vault" type="Node2D"]
 script = ExtResource("dungeon")
-title = "The Rootvault"
+title = "Rootvault"
 enter_flag = &"reached_vault"
 exit_spawn = &"FromVault"
 dungeon_id = &"vault"

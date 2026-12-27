@@ -82,7 +82,7 @@ region = Rect2(128, 240, 64, 16)
 
 [node name="Liner" type="Node2D"]
 script = ExtResource("dungeon")
-title = "The Unsinkable"
+title = "Unsinkable"
 enter_flag = &"reached_liner"
 exit_spawn = &"FromLiner"
 dungeon_id = &"liner"

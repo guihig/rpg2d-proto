@@ -609,7 +609,7 @@ const QUESTS: Dictionary[StringName, Array] = {
 	],
 	&"ragn_2_gullet":
 	[
-		"The Gullet",
+		"Gullet",
 		"Beaconkeeper Ragn",
 		[&"ragn_1_hounds"],
 		[

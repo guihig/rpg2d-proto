@@ -73,7 +73,7 @@ region = Rect2(128, 240, 64, 16)
 
 [node name="Hollow" type="Node2D"]
 script = ExtResource("dungeon")
-title = "The Hollow"
+title = "Hollow"
 enter_flag = &"reached_hollow"
 exit_spawn = &"FromHollow"
 dungeon_id = &"hollow"

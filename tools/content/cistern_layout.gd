@@ -11,7 +11,7 @@ extends RefCounted
 const DungeonProps = preload("res://tools/content/dungeon_props.gd")
 
 const ID: String = "cistern"
-const TITLE: String = "The Sunken Cistern"
+const TITLE: String = "Sunken Cistern"
 const FLAG: String = "reached_cistern"
 const EXIT: String = "FromCistern"
 const LEVELS: Vector2i = Vector2i(11, 12)

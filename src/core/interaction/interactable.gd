@@ -6,9 +6,12 @@ extends Node2D
 ## No physics: a distance check over a group is cheap for a few dozen objects.
 
 signal interacted(player: Node2D)
+## The player came near (true) or left (false): a chance to set `warning`.
+signal focus_changed(focused: bool)
 
 const GROUP: StringName = &"interactables"
 const PROMPT_COLOR: Color = Color("ffcd75")
+const WARNING_COLOR: Color = Color("ff8a7a")
 
 ## Verb shown in the prompt, e.g. "Talk", "Open", "Enter".
 @export var prompt: String = "Talk"
@@ -18,11 +21,18 @@ const PROMPT_COLOR: Color = Color("ffcd75")
 @export var enabled: bool = true
 ## Prompt position relative to this node.
 @export var prompt_offset: Vector2 = Vector2(0, -18)
+## Why it can't be used now ("Needs Skinning 12"), shown under the prompt.
+@export var warning: String = "":
+	set(value):
+		if warning != value:
+			warning = value
+			queue_redraw()
 
 var focused: bool = false:
 	set(value):
 		if focused != value:
 			focused = value
+			focus_changed.emit(value)
 			queue_redraw()
 
 
@@ -70,3 +80,5 @@ func _draw() -> void:
 	PixelText.draw(
 		self, Vector2(box.position.x + 3, at.y), text, PROMPT_COLOR, PixelText.Align.LEFT, false
 	)
+	if warning != "":
+		PixelText.draw(self, at + Vector2(0, 12), warning, WARNING_COLOR, PixelText.Align.CENTER)

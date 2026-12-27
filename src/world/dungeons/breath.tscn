@@ -84,7 +84,7 @@ region = Rect2(128, 240, 64, 16)
 
 [node name="Breath" type="Node2D"]
 script = ExtResource("dungeon")
-title = "The Breathing Hole"
+title = "Breathing Hole"
 enter_flag = &"reached_breath"
 exit_spawn = &"FromBreath"
 dungeon_id = &"breath"

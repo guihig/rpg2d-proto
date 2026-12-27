@@ -69,7 +69,7 @@ region = Rect2(128, 240, 64, 16)
 
 [node name="Hive" type="Node2D"]
 script = ExtResource("dungeon")
-title = "The Honeyed Door"
+title = "Honeyed Door"
 enter_flag = &"reached_hive"
 exit_spawn = &"FromHive"
 dungeon_id = &"hive"
