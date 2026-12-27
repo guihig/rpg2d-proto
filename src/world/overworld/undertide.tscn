@@ -1509,6 +1509,7 @@ target_spawn = &"FromHub"
 prompt = "Enter"
 title = "Unsinkable"
 behind = false
+instance_levels = Vector2i(25, 26)
 
 [node name="DrainEntrance" parent="World" instance=ExtResource("gate")]
 position = Vector2(2888.0, 1560.0)
@@ -1517,6 +1518,7 @@ target_spawn = &"FromHub"
 prompt = "Enter"
 title = "Drain"
 behind = false
+instance_levels = Vector2i(28, 29)
 
 [node name="Ferry" parent="World" instance=ExtResource("gate")]
 position = Vector2(-232.0, 152.0)

@@ -287,7 +287,22 @@ func _entrance(gate: Dictionary) -> void:
 	if gate.has("flag"):
 		lines.append('required_flag = &"%s"' % gate.flag)
 		lines.append('locked_message = "%s"' % gate.locked)
+	lines.append_array(_instance_lines(gate.scene))
 	_nodes.append("\n".join(lines) + "\n")
+
+
+## The levels and kind of the dungeon behind an entrance, from its layout
+## (tools/content/<id>_layout.gd), for the map's marks. Nothing for other doors.
+func _instance_lines(scene: String) -> PackedStringArray:
+	var path: String = "res://tools/content/%s_layout.gd" % scene.get_file().get_basename()
+	if not scene.begins_with("res://src/world/dungeons/") or not ResourceLoader.exists(path):
+		return PackedStringArray()
+	var constants: Dictionary = (load(path) as GDScript).get_script_constant_map()
+	var levels: Vector2i = constants.get("LEVELS", Vector2i.ZERO)
+	var lines: PackedStringArray = ["instance_levels = Vector2i(%d, %d)" % [levels.x, levels.y]]
+	if constants.get("DAILY", false):
+		lines.append("raid = true")
+	return lines
 
 
 ## A ship at the end of a pier: the picture is one of the layout's HOUSES.

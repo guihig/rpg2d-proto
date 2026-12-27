@@ -202,6 +202,10 @@ func _draw_view() -> void:
 			_view.draw_rect(
 				Rect2(_to_map(place.global_position) - Vector2.ONE, Vector2(2, 2)), PixelText.CREAM
 			)
+	var entrances: Array[Node] = get_tree().get_nodes_in_group(InstanceMark.GROUP)
+	for node: Node in entrances:
+		var gate: TravelGate = node as TravelGate
+		InstanceMark.draw(_view, _to_map(gate.global_position), gate.raid, _time)
 	var camp: HomeCamp = character().camp
 	if camp.is_up() and camp.land == land:
 		_draw_tent(_to_map(camp.at))
@@ -219,6 +223,11 @@ func _draw_view() -> void:
 	if player != null and int(_time * 3.0) % 3 != 0:
 		var at: Vector2 = _to_map(player.global_position)
 		_view.draw_rect(Rect2(at - Vector2(1, 1), Vector2(3, 3)), Color("ff5a4a"))
+	var pointer: Vector2 = _view.get_local_mouse_position()
+	var hover: TravelGate = InstanceMark.hovered(entrances, pointer, _to_map)
+	if hover != null:
+		var at: Vector2 = _to_map(hover.global_position)
+		InstanceMark.tooltip(_view, at, hover, character().level, MAP_RECT)
 	_draw_list(stones)
 
 

@@ -252,6 +252,8 @@ Key hooks:
   swap terrains and add pools/fog; the build also writes the world map picture
   (`assets/sprites/world_map.png`) for `WorldMapScreen`. Its zoomed-out view and the
   ship's `SeaChartScreen` both draw through `ChartArt` (lands placed by `Lands.ALL` "chart").
+  Dungeon and raid doors are marked on the map and the minimap (`InstanceMark`, hover for name, kind and levels):
+  the land builder writes `TravelGate.instance_levels` and `raid` from the dungeon's layout (`LEVELS`, `DAILY`).
 - **Open dungeons** (Burrows, Hollow, Heart, Cistern, Tombs, Belfry, Gullet, Hive, Vault, Kiln, Barrow, Hall, Breath, Winter, Liner, Drain, Chrysalis, Noonfall): `OpenDungeon` + `BossLair`, `SealGate`, `DungeonProp`, `Nest`,
   `GroundHazard`. Everything placed is in `tools/content/<id>_layout.gd` (areas, ways, lairs,
   camps, folk, props; a prop that overlaps another or a wall fails the build), built by

@@ -1468,6 +1468,7 @@ prompt = "Enter"
 title = "Chrysalis"
 behind = false
 texture = SubResource("tex_ChrysalisEntrance")
+instance_levels = Vector2i(26, 27)
 
 [node name="NoonfallEntrance" parent="World" instance=ExtResource("gate")]
 position = Vector2(2376.0, 696.0)
@@ -1477,6 +1478,7 @@ prompt = "Enter"
 title = "Noonfall"
 behind = false
 texture = SubResource("tex_NoonfallEntrance")
+instance_levels = Vector2i(29, 30)
 
 [node name="Ferry" parent="World" instance=ExtResource("gate")]
 position = Vector2(-232.0, 152.0)

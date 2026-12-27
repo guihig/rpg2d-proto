@@ -1378,6 +1378,7 @@ target_spawn = &"FromHub"
 prompt = "Enter"
 title = "Breathing Hole"
 behind = false
+instance_levels = Vector2i(20, 21)
 
 [node name="WinterEntrance" parent="World" instance=ExtResource("gate")]
 position = Vector2(-312.0, -1848.0)
@@ -1386,6 +1387,8 @@ target_spawn = &"FromHub"
 prompt = "Enter"
 title = "Long Winter"
 behind = false
+instance_levels = Vector2i(25, 26)
+raid = true
 
 [node name="Ferry" parent="World" instance=ExtResource("gate")]
 position = Vector2(776.0, 152.0)

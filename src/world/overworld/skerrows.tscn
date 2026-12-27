@@ -1123,6 +1123,7 @@ prompt = "Enter"
 title = "Drowned Belfry"
 behind = false
 texture = SubResource("tex_BelfryEntrance")
+instance_levels = Vector2i(8, 9)
 
 [node name="GulletEntrance" parent="World" instance=ExtResource("gate")]
 position = Vector2(136.0, -1496.0)
@@ -1132,6 +1133,7 @@ prompt = "Enter"
 title = "Gullet"
 behind = false
 texture = SubResource("tex_GulletEntrance")
+instance_levels = Vector2i(11, 12)
 
 [node name="Ferry" parent="World" instance=ExtResource("gate")]
 position = Vector2(-232.0, 152.0)

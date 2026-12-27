@@ -700,6 +700,15 @@ weak spots, and ideas not yet done. Update it when you finish a feature (alongsi
     - Bot, lv30, seed 7: warrior cleared in 377 s, no deaths (55–71 s a boss; Lady Facet left it at 18% life);
       mage in 250 s, no deaths (33–46 s a boss).
     - Fixed on the way: the loot test grouped the Drain's and the Chrysalis's bosses as one dungeon.
+73. **Entrances on the map** (2026-12-27), user: "i need visual indication on map where is the dungeon/raid
+    entrance, see World of Warcraft for examples". As there: a mark per instance door on the world map (a
+    stone doorway with a turning portal; raids bigger, framed in gold, red inside) and a tooltip on hover with
+    the name, Dungeon or Raid, and the levels in the nameplate colors for your level. The minimap shows the
+    same mark when a door is in its ring. Shown whether or not you have been there (as in WoW).
+    - Data: `TravelGate.instance_levels` / `raid`, written by the land builder from the dungeon layout's
+      `LEVELS` and `DAILY`; such a gate joins `InstanceMark.GROUP`. A test checks all 18 doors carry it.
+    - Weak: the tooltip needs the mouse (the map has no cursor for a gamepad yet); a mark can sit under a
+      zone's name (the Chrysalis under "The Mothwood 25–28"); the zoomed-out sea chart has no marks.
 
 ## Design decisions and why
 - **Crafting** (`tools/content/craft_content.gd`):

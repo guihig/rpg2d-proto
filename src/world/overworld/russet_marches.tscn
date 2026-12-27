@@ -1206,6 +1206,7 @@ prompt = "Enter"
 title = "Muster Barrow"
 behind = false
 texture = SubResource("tex_BarrowEntrance")
+instance_levels = Vector2i(18, 19)
 
 [node name="HallEntrance" parent="World" instance=ExtResource("gate")]
 position = Vector2(2760.0, -1512.0)
@@ -1214,6 +1215,7 @@ target_spawn = &"FromHub"
 prompt = "Enter"
 title = "Crownless Hall"
 behind = false
+instance_levels = Vector2i(24, 25)
 
 [node name="Ferry" parent="World" instance=ExtResource("gate")]
 position = Vector2(-232.0, 152.0)

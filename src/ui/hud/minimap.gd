@@ -68,6 +68,11 @@ func _draw_map() -> void:
 	_dots(&"rest_spots", center, REST_COLOR, 1.5, Callable())
 	_dots(&"waystones", center, STONE_COLOR, 1.5, _discovered)
 	_dots(Enemy.GROUP, center, ENEMY_COLOR, 1.0, _alive)
+	for node: Node in get_tree().get_nodes_in_group(InstanceMark.GROUP):
+		var gate: TravelGate = node as TravelGate
+		var at: Vector2 = to_screen(gate.global_position, center)
+		if at.distance_to(CENTER) <= RADIUS - 6.0:
+			InstanceMark.draw(_canvas, at, gate.raid, _time)
 	var blink: float = 0.85 + 0.15 * sin(_time * 6.0)
 	_canvas.draw_rect(Rect2(CENTER - Vector2(2.5, 2.5), Vector2(5, 5)), PixelText.INK)
 	_canvas.draw_rect(
