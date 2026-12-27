@@ -103,8 +103,10 @@ func pick() -> void:
 	_say("Prize harvest! " + text if got.prize else text, GEM_COLOR if got.prize else GOOD_COLOR)
 	EventBus.skill_xp_gained.emit(Garden.SKILL, got.xp)
 	EventBus.item_picked_up.emit(seeds.crop)
+	EventBus.loot_gained.emit(ItemStack.new(seeds.crop, got.count))
 	if got.compost:
 		EventBus.item_picked_up.emit(ItemDB.get_item(Garden.COMPOST))
+		EventBus.loot_gained.emit(ItemStack.new(ItemDB.get_item(Garden.COMPOST), 1))
 	EventBus.place_reached.emit(StringName("grown_%s" % seeds.crop.id))
 	if seeds.only_there:
 		EventBus.place_reached.emit(&"grown_herb")

@@ -32,6 +32,9 @@ const ECHO_COLOR: Color = Color("8ff7d8")
 var facing: Vector2 = Vector2.DOWN
 ## True when the last attack was started with the mouse (then aim follows it).
 var aim_with_mouse: bool = false
+## True while the hero plays with the mouse (it moved or clicked last, not a gamepad):
+## then every shot goes toward the pointer, whatever key fired it.
+var mouse_aims: bool = false
 var character: Character
 ## Closest Interactable in range (updated every physics frame).
 var focused_interactable: Interactable
@@ -296,6 +299,18 @@ func start_dodge_cooldown() -> void:
 	_dodge_cooldown_left = (
 		DODGE_COOLDOWN * maxf(MIN_DODGE_RATIO, 1.0 + character.talents.value(&"dodge_cooldown"))
 	)
+
+
+## Notices which hand is on the controls: the mouse, or a gamepad.
+func _input(event: InputEvent) -> void:
+	if event is InputEventMouseMotion or event is InputEventMouseButton:
+		mouse_aims = true
+	elif event is InputEventJoypadButton:
+		mouse_aims = false
+	elif (
+		event is InputEventJoypadMotion and absf((event as InputEventJoypadMotion).axis_value) > 0.4
+	):
+		mouse_aims = false
 
 
 ## Shared by Idle and Move: attacks, dodges, potions. True if handled.

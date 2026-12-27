@@ -638,6 +638,15 @@ weak spots, and ideas not yet done. Update it when you finish a feature (alongsi
       class balance issue, not a boss one). The bot reports both now (`took N hits, X% of life`).
     - Still to judge by hand: the Gullet for a mage (Ninth Mate, Old Hunger: 25 lost runs), and the Warden's
       Heart, whose mage runs swing from 0 to 35 lost fights with the same seed.
+69. **Loot feed, mouse aim** (2026-12-27), user: "i need a loot feed when a loot something, take a peak in world
+    of warcraft loot feed addons, and the bow shoot needs to be the mouse direction". From the addons
+    (ScrollingLoot, XLoot Monitor, Loot Toasts): icon, name in its rarity's color, a count, the same item adds
+    up on its row and starts its time over, gold on one row, fade out. `LootFeed` in the lower left above the
+    bar, at most six rows for five seconds (`LootLog`). Sources: pickups, herbs, veins, skinning, fish, garden,
+    quest rewards (`EventBus.loot_gained`, `gold_gained`). Not shop buys or the stash.
+    - Shots: `Player.mouse_aims` is on once the mouse moves or clicks, off on a gamepad; then every shot
+      (C, the ranger's and casters' attack, charged shots) goes to the pointer. Bots never move the mouse.
+    - The bag's "Equipped ..." news sat on the skills list: it now takes the key line for three seconds.
 
 ## Design decisions and why
 - **Crafting** (`tools/content/craft_content.gd`):

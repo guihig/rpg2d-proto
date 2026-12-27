@@ -53,6 +53,8 @@ const PORTRAIT: Rect2 = Rect2(60, 20, 70, 68)
 const STATS_Y: float = 126.0
 const SKILLS_Y: float = 161.0
 const SKILL_PITCH: float = 9.0
+## Seconds news stays on the key line.
+const NEWS_TIME: float = 3.0
 
 var _bag_buttons: Array[Button] = []
 var _equip_buttons: Dictionary[EquipmentData.Slot, Button] = {}
@@ -65,6 +67,8 @@ var _in_pouch: bool = false
 var _flip: Button
 ## First backpack row on show.
 var _top_row: int = 0
+## Counts news, so only the latest one clears the key line.
+var _said: int = 0
 
 
 func page() -> Page:
@@ -84,9 +88,24 @@ func open() -> bool:
 
 func _build(_parent: Control) -> void:
 	_ink.draw.connect(_draw_pages)
-	_message.position.y = 208
-	_message.size.y = 10
+	# The left page is full (stats and skills): news goes on the key line, for a while.
+	_message.position = HINT_AT
+	_message.size = Vector2(PAGE_WIDTH, 10)
+	_message.vertical_alignment = VERTICAL_ALIGNMENT_TOP
 	_build_buttons()
+
+
+func say(text: String, color: Color = Paper.DIM) -> void:
+	super.say(text, color)
+	_said += 1
+	_hint.visible = text == ""
+	var said: int = _said
+	get_tree().create_timer(NEWS_TIME, true).timeout.connect(
+		func() -> void:
+			if said == _said:
+				_message.text = ""
+				_hint.visible = true
+	)
 
 
 func _on_open() -> void:

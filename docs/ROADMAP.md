@@ -198,6 +198,7 @@ Plan: "Lands" in `docs/OPEN_WORLD.md`.
   herbs, four fish, four dishes, darkness at noon (`ZoneData.dusk`), lamps and sun-glass to see by, music
 - [x] Harder bosses: every dungeon and raid boss fought like a bullet hell (walls with doors, volleys,
   sweeps, blooms, mines, lines, leaps), three signatures each, chains, strafing, a last stand, hits by level
+- [x] A loot feed (lower left), shots that follow the mouse, bag news on the key line
 - [ ] The Duskmere's gear (tier 4), its dungeons and its raid, the Last Lantern, with the tier 4 legendaries
 - [ ] The Brass Reach and Giantsfall (to 40)
 - [ ] The Skyfold, the Everburn and the Unwritten (to 50), and an ending

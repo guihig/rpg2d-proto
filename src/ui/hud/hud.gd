@@ -24,6 +24,7 @@ const HINT_AT: Vector2 = Vector2(240, 199)
 
 var bar: HeroBar
 var plaque: BossPlaque
+var feed: LootFeed
 
 
 func _ready() -> void:
@@ -36,6 +37,9 @@ func _ready() -> void:
 	plaque = BossPlaque.new()
 	plaque.name = "BossPlaque"
 	add_child(plaque)
+	feed = LootFeed.new()
+	feed.name = "LootFeed"
+	add_child(feed)
 
 
 func _process(_delta: float) -> void:

@@ -21,6 +21,10 @@ signal xp_gained(amount: int)
 
 # Items & quests
 signal item_picked_up(item: Resource)
+## Something went into the hero's bags: an ItemStack of what and how many (the loot feed).
+signal loot_gained(stack: RefCounted)
+## Gold the hero found or was paid (not sales: the loot feed).
+signal gold_gained(amount: int)
 ## A crafting station made something (audio, future "craft X" quests).
 signal item_crafted(item_id: StringName)
 signal quest_updated(quest_id: StringName)

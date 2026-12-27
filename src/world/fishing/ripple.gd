@@ -54,6 +54,9 @@ func land(character: Character, on: FishingData.Bite) -> FishingData.Haul:
 		if haul.find:
 			text = "%s!" % haul.item.display_name
 		EventBus.item_picked_up.emit(haul.item)
+		EventBus.loot_gained.emit(ItemStack.new(haul.item, haul.count))
+	else:
+		EventBus.gold_gained.emit(haul.gold)
 	_say(text, FIND_COLOR if haul.find else GOOD_COLOR)
 	EventBus.skill_xp_gained.emit(data.skill, haul.xp)
 	Audio.play(&"drop_rare" if haul.find else HARVESTS[data.skill])

@@ -131,7 +131,9 @@ func _turn_in(quest: QuestData) -> void:
 		return
 	var text: String = "Quest complete! +%dg" % quest.reward_gold
 	Fx.float_text(get_parent(), global_position + Vector2(0, -20), text, Color("ffd23f"))
+	EventBus.gold_gained.emit(quest.reward_gold)
 	for stack: ItemStack in rewards:
+		EventBus.loot_gained.emit(stack)
 		Fx.float_text(
 			get_parent(),
 			global_position + Vector2(0, -8),

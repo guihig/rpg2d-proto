@@ -84,13 +84,16 @@ func harvest(character: Character) -> int:
 	if data.xp > 0:
 		EventBus.skill_xp_gained.emit(data.skill, data.xp)
 	EventBus.item_picked_up.emit(data.item)
+	EventBus.loot_gained.emit(ItemStack.new(data.item, count))
 	var extra: int = data.find_extra(character, GameState.rng)
 	if extra > 0:
 		EventBus.item_picked_up.emit(data.extra)
+		EventBus.loot_gained.emit(ItemStack.new(data.extra, extra))
 	var gem: ItemData = data.find_gem(character, GameState.rng)
 	if gem != null:
 		_say("%s!" % gem.display_name, GEM_COLOR)
 		EventBus.item_picked_up.emit(gem)
+		EventBus.loot_gained.emit(ItemStack.new(gem, 1))
 		Audio.play(&"drop_rare")
 	Audio.play(HARVESTS[data.skill])
 	exhaust()

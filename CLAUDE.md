@@ -345,7 +345,8 @@ Key hooks:
   the level on nameplates (`EnemyScaling.tag_color`); `Minimap`
   (`src/ui/hud/`, added by the Overworld); `RestSpot` (layout RESTS; `WorldClock.skip_to`,
   regrows `gather_nodes`, calls `rested()` on `camps`).
-- **HUD:** `hud.gd` makes `HeroBar` (plank, slots, lanterns) and `BossPlaque`; art regions in
+- **HUD:** `hud.gd` makes `HeroBar` (plank, slots, lanterns), `BossPlaque` and `LootFeed` (rows in `LootLog`,
+  fed by `EventBus.loot_gained(ItemStack)` / `gold_gained`: emit them wherever loot enters the bags); art regions in
   `HudSheet` (painted by `tools/content/art_hud.gd`, part of build_art), drawn via `HudArt`;
   text via `PixelText` (our fonts Lantern and Lantern Sign; crisp only at the sizes set there).
 - **Class skills:** `SkillData` (`data/skills/*.tres`, kinds BURST/DASH/BLINK/BUFF/HEAL/

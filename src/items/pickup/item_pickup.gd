@@ -70,6 +70,7 @@ func _on_body_entered(body: Node2D) -> void:
 		return
 	if gold > 0:
 		GameState.ensure_character().add_gold(gold)
+		EventBus.gold_gained.emit(gold)
 		Fx.float_text(get_parent(), global_position, "+%d gold" % gold, GOLD_COLOR)
 		gold = 0
 		Audio.play(&"coins")
@@ -85,6 +86,7 @@ func _on_body_entered(body: Node2D) -> void:
 		Fx.float_text(get_parent(), global_position, "Bag full", Color(0.8, 0.8, 0.8))
 		return
 	EventBus.item_picked_up.emit(stack.item)
+	EventBus.loot_gained.emit(stack.copy(taken))
 	Audio.play(&"pickup")
 	var label: String = stack.display_name()
 	if taken > 1:
