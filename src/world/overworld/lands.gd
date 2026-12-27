@@ -68,7 +68,7 @@ const ALL: Dictionary[StringName, Dictionary] = {
 		"port": "Windfall",
 		"levels": Vector2i(13, 25),
 		"chart": Vector2(142, 158),
-		"near": [&"amberlands", &"greenmaw", &"rimelands"],
+		"near": [&"amberlands", &"greenmaw", &"rimelands", &"duskmere"],
 	},
 	&"rimelands":
 	{
@@ -78,7 +78,7 @@ const ALL: Dictionary[StringName, Dictionary] = {
 		"port": "Thawmouth",
 		"levels": Vector2i(14, 25),
 		"chart": Vector2(142, 32),
-		"near": [&"russet_marches", &"greenmaw"],
+		"near": [&"russet_marches", &"greenmaw", &"duskmere"],
 	},
 	&"undertide":
 	{
@@ -89,6 +89,16 @@ const ALL: Dictionary[StringName, Dictionary] = {
 		"levels": Vector2i(16, 29),
 		"chart": Vector2(250, 94),
 		"near": [&"greenmaw", &"amberlands"],
+	},
+	&"duskmere":
+	{
+		"name": "The Duskmere",
+		"scene": "res://src/world/overworld/duskmere.tscn",
+		"picture": "res://assets/sprites/world_map_duskmere.png",
+		"port": "Wickwater",
+		"levels": Vector2i(22, 33),
+		"chart": Vector2(66, 152),
+		"near": [&"rimelands", &"russet_marches"],
 	},
 	&"midwater":
 	{

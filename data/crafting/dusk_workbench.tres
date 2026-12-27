@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="RecipeBook" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="1_ub5lw"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/dusk_tent_kit.tres" id="2_u8xtx"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/dusk_camp_kit.tres" id="3_vu25w"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/dusk_hide_quiver.tres" id="4_riq32"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/dusk_delvers_pack.tres" id="5_gwpg2"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/dusk_lamplighter_cap.tres" id="6_cti4o"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/dusk_lamplighter_mantle.tres" id="7_s3e7m"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/dusk_lamplighter_vest.tres" id="8_jc7nh"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/dusk_lamplighter_trousers.tres" id="9_0dmaw"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/dusk_lamplighter_boots.tres" id="10_snvve"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/dusk_blackout_cloak.tres" id="11_n8dwi"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/dusk_mothwing_hood.tres" id="12_fx5l0"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/dusk_mothwing_mantle.tres" id="13_nk63m"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/dusk_mothwing_leathers.tres" id="14_sukaq"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/dusk_mothwing_leggings.tres" id="15_gbr5u"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/dusk_mothwing_boots.tres" id="16_gub47"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/dusk_stargazer_hat.tres" id="17_hrvv1"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/dusk_stargazer_mantle.tres" id="18_brpmv"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/dusk_stargazer_robe.tres" id="19_vfxto"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/dusk_stargazer_hose.tres" id="20_5wa2y"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/dusk_stargazer_shoes.tres" id="21_em166"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/dusk_evening_cape.tres" id="22_ko6o5"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/dusk_longshadow_hood.tres" id="23_ffxb8"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/dusk_longshadow_spaulders.tres" id="24_ng6qg"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/dusk_longshadow_jerkin.tres" id="25_5nt8u"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/dusk_longshadow_leggings.tres" id="26_08fqc"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/dusk_longshadow_boots.tres" id="27_lfagg"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/dusk_daybreak_halo.tres" id="28_ri1go"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/dusk_daybreak_mantle.tres" id="29_vhr8q"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/dusk_daybreak_robe.tres" id="30_f67pf"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/dusk_daybreak_leggings.tres" id="31_oqvvh"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/dusk_daybreak_slippers.tres" id="32_6apqr"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/dusk_duskfall_cape.tres" id="33_v6lyy"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_book.gd" id="34_tik3u"]
+
+[resource]
+script = ExtResource("34_tik3u")
+id = &"dusk_workbench"
+display_name = "Posy's Workbench"
+skill = &"leatherworking"
+greeting = "Hold the candle. Closer. Not that close. That was the pattern."
+recipes = Array[ExtResource("1_ub5lw")]([ExtResource("2_u8xtx"), ExtResource("3_vu25w"), ExtResource("4_riq32"), ExtResource("5_gwpg2"), ExtResource("6_cti4o"), ExtResource("7_s3e7m"), ExtResource("8_jc7nh"), ExtResource("9_0dmaw"), ExtResource("10_snvve"), ExtResource("11_n8dwi"), ExtResource("12_fx5l0"), ExtResource("13_nk63m"), ExtResource("14_sukaq"), ExtResource("15_gbr5u"), ExtResource("16_gub47"), ExtResource("17_hrvv1"), ExtResource("18_brpmv"), ExtResource("19_vfxto"), ExtResource("20_5wa2y"), ExtResource("21_em166"), ExtResource("22_ko6o5"), ExtResource("23_ffxb8"), ExtResource("24_ng6qg"), ExtResource("25_5nt8u"), ExtResource("26_08fqc"), ExtResource("27_lfagg"), ExtResource("28_ri1go"), ExtResource("29_vhr8q"), ExtResource("30_f67pf"), ExtResource("31_oqvvh"), ExtResource("32_6apqr"), ExtResource("33_v6lyy")])

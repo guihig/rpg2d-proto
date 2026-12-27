@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="LootTable" format=3]
+
+[ext_resource type="Script" path="res://src/items/loot_entry.gd" id="1_i1xl2"]
+[ext_resource type="Resource" path="res://data/loot_tables/potions_marches.tres" id="2_qnc65"]
+[ext_resource type="Resource" path="res://data/loot_tables/gear_marches.tres" id="3_7akdk"]
+[ext_resource type="Resource" path="res://data/items/wicklily.tres" id="4_r8wpb"]
+[ext_resource type="Script" path="res://src/items/loot_table.gd" id="5_77paa"]
+
+[sub_resource type="Resource" id="Resource_gpkf3"]
+script = ExtResource("1_i1xl2")
+sub_table = ExtResource("2_qnc65")
+weight = 3
+
+[sub_resource type="Resource" id="Resource_jj4jy"]
+script = ExtResource("1_i1xl2")
+sub_table = ExtResource("3_7akdk")
+weight = 3
+
+[sub_resource type="Resource" id="Resource_hkao4"]
+script = ExtResource("1_i1xl2")
+item = ExtResource("4_r8wpb")
+max_count = 2
+
+[resource]
+script = ExtResource("5_77paa")
+nothing_weight = 12
+entries = Array[ExtResource("1_i1xl2")]([SubResource("Resource_gpkf3"), SubResource("Resource_jj4jy"), SubResource("Resource_hkao4")])

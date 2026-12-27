@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_7ndjc"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_7a0j6"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_ktayo"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_ns12e"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mxo25"]
+atlas = ExtResource("2_7a0j6")
+region = Rect2(96, 6544, 16, 16)
+
+[sub_resource type="Resource" id="Resource_wto8i"]
+script = ExtResource("3_ktayo")
+stat = &"magic"
+flat = 8.0
+
+[sub_resource type="Resource" id="Resource_bmagw"]
+script = ExtResource("3_ktayo")
+stat = &"defense"
+flat = 8.0
+
+[sub_resource type="Resource" id="Resource_kuchu"]
+script = ExtResource("3_ktayo")
+stat = &"max_mp"
+flat = 25.0
+
+[resource]
+script = ExtResource("4_ns12e")
+slot = 4
+modifiers = Array[ExtResource("3_ktayo")]([SubResource("Resource_wto8i"), SubResource("Resource_bmagw"), SubResource("Resource_kuchu")])
+affix_pool = ExtResource("1_7ndjc")
+look = &"daybreak_mantle"
+tier = 4
+id = &"daybreak_mantle"
+display_name = "Daybreak Mantle"
+icon = SubResource("AtlasTexture_mxo25")
+rarity = 3
+value = 600
+description = "Warm on one side. It is the east side."

@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="GatherData" format=3]
+
+[ext_resource type="Resource" path="res://data/items/seed_noonmint.tres" id="1_niy0f"]
+[ext_resource type="Resource" path="res://data/items/noonmint.tres" id="1_x1u36"]
+[ext_resource type="Script" path="res://src/items/gathering/gather_data.gd" id="2_niy0f"]
+
+[resource]
+script = ExtResource("2_niy0f")
+id = &"noonmint"
+display_name = "Noonmint"
+item = ExtResource("1_x1u36")
+skill_level = 28
+xp = 410
+gem = ExtResource("1_niy0f")
+gem_chance = 0.12
+region = Rect2(32, 6416, 16, 16)
+spent_region = Rect2(176, 480, 16, 16)

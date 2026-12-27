@@ -504,6 +504,48 @@ const BAKED: Array[Array] = [
 		[0, 3, 1, 3, 0],
 		[&"pipecrawler_hood", &"pipecrawler_jerkin", &"patched_breeches", &"pipecrawler_boots"]
 	],
+	# Wickwater and the villages of the Duskmere
+	[
+		"night_merchant",
+		[1, 3, 2, 1, 1],
+		[&"blackout_cloak", &"merchant_apron", &"travel_trousers", &"trail_boots"]
+	],
+	[
+		"first_lamplighter",
+		[2, 4, 4, 2, 1],
+		[
+			&"lamplighter_cap",
+			&"lamplighter_mantle",
+			&"lamplighter_vest",
+			&"lamplighter_trousers",
+			&"lamplighter_boots"
+		]
+	],
+	["dial_smith", [3, 0, 0, 1, 2], [&"smith_apron", &"waxplate_greaves", &"waxplate_boots"]],
+	[
+		"mender",
+		[0, 5, 1, 3, 1],
+		[&"mothwing_mantle", &"lamplighter_vest", &"patched_breeches", &"soft_shoes"]
+	],
+	["night_nurse", [1, 2, 0, 0, 1], [&"stargazer_mantle", &"apprentice_robe", &"stargazer_shoes"]],
+	[
+		"lamp_keeper",
+		[0, 1, 4, 2, 3],
+		[&"lamplighter_cap", &"evening_cape", &"leather_jerkin", &"dark_trousers", &"trail_boots"]
+	],
+	["silk_aunt", [2, 4, 4, 0, 1], [&"mothwing_mantle", &"elder_dress", &"sandals"]],
+	[
+		"skywatcher",
+		[3, 1, 3, 4, 2],
+		[
+			&"stargazer_hat",
+			&"stargazer_mantle",
+			&"lamplighter_vest",
+			&"stargazer_hose",
+			&"trail_boots"
+		]
+	],
+	["card_librarian", [1, 2, 4, 2, 0], [&"duskfall_cape", &"stargazer_robe", &"soft_shoes"]],
 ]
 
 ## Icons of plain trousers and boots (on the body they are just recolored legs):

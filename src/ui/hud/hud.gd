@@ -89,7 +89,7 @@ static func quest_rows(character: Character) -> Array[Array]:
 			var done: int = character.quests.progress(quest, i, character.inventory)
 			var color: Color = UiTheme.GOOD if done >= objective.count else PixelText.CREAM
 			var text: String = "%s  %d/%d" % [objective.label, done, objective.count]
-			if objective.kind == QuestObjective.Kind.EXPLORE:
+			if objective.kind == QuestObjective.Kind.EXPLORE and objective.count == 1:
 				text = objective.label
 			rows.append([text, color])
 	return rows

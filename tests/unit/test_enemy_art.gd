@@ -20,6 +20,8 @@ const GLIDERS: Array[StringName] = [
 	&"pufferling",
 	&"seahorse",
 	&"lanternjelly",
+	&"blindgull",
+	&"lampmoth",
 ]
 
 var _sheet: Image

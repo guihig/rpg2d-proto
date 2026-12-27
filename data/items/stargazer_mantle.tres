@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_xwhpt"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_t37wf"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_1vcj5"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_oh00j"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5n8pu"]
+atlas = ExtResource("2_t37wf")
+region = Rect2(96, 6528, 16, 16)
+
+[sub_resource type="Resource" id="Resource_km65j"]
+script = ExtResource("3_1vcj5")
+stat = &"magic"
+flat = 5.0
+
+[sub_resource type="Resource" id="Resource_e0818"]
+script = ExtResource("3_1vcj5")
+stat = &"defense"
+flat = 8.0
+
+[resource]
+script = ExtResource("4_oh00j")
+slot = 4
+modifiers = Array[ExtResource("3_1vcj5")]([SubResource("Resource_km65j"), SubResource("Resource_e0818")])
+affix_pool = ExtResource("1_xwhpt")
+look = &"stargazer_mantle"
+tier = 4
+id = &"stargazer_mantle"
+display_name = "Stargazer's Mantle"
+icon = SubResource("AtlasTexture_5n8pu")
+rarity = 2
+value = 240
+description = "Every star on it is where a star used to be."

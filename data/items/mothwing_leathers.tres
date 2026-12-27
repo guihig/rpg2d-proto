@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_xa2h7"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_gj5gj"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_g6uda"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_of28x"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6ul3k"]
+atlas = ExtResource("2_gj5gj")
+region = Rect2(32, 6528, 16, 16)
+
+[sub_resource type="Resource" id="Resource_i00r6"]
+script = ExtResource("3_g6uda")
+stat = &"defense"
+flat = 21.0
+
+[sub_resource type="Resource" id="Resource_ma68l"]
+script = ExtResource("3_g6uda")
+stat = &"attack"
+flat = 8.0
+
+[sub_resource type="Resource" id="Resource_nip4i"]
+script = ExtResource("3_g6uda")
+stat = &"max_hp"
+flat = 16.0
+
+[resource]
+script = ExtResource("4_of28x")
+slot = 5
+modifiers = Array[ExtResource("3_g6uda")]([SubResource("Resource_i00r6"), SubResource("Resource_ma68l"), SubResource("Resource_nip4i")])
+affix_pool = ExtResource("1_xa2h7")
+look = &"mothwing_leathers"
+tier = 4
+id = &"mothwing_leathers"
+display_name = "Mothwing Leathers"
+icon = SubResource("AtlasTexture_6ul3k")
+rarity = 2
+value = 240
+description = "The dust gets on everything. It is meant to."

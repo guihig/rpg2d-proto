@@ -72,6 +72,14 @@ const LOOKS: Dictionary[StringName, Array] = {
 	&"inkdrop": [true, Color("2a1848"), Color("a87cd4")],
 	&"jellyspark": [true, Color("1c6c84"), Color("b8fff0")],
 	&"sounding": [true, Color("2a3a90"), Color("7ad0ff")],
+	&"gullquill": [false, Color("5a5a78"), Color("f0ead8")],
+	&"snuffsmoke": [true, Color("34303f"), Color("c8bcae")],
+	&"mothdust": [true, Color("a8743c"), Color("ffe6a8")],
+	&"silkthread": [true, Color("8878a4"), Color("fbf4ff")],
+	&"skysplinter": [false, Color("3c7cc0"), Color("e6fbff")],
+	&"hotglass": [true, Color("d8622c"), Color("fff0b8")],
+	&"stillarrow": [false, Color("5c5a62"), Color("dcd8d0")],
+	&"hushnote": [true, Color("4a4a72"), Color("d4d8f4")],
 }
 
 

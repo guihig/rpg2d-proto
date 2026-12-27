@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_tw1t4"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_ymi5r"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_nmity"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_64akk"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sctfo"]
+atlas = ExtResource("2_ymi5r")
+region = Rect2(0, 6528, 16, 16)
+
+[sub_resource type="Resource" id="Resource_sgkhh"]
+script = ExtResource("3_nmity")
+stat = &"defense"
+flat = 10.0
+
+[sub_resource type="Resource" id="Resource_rixcn"]
+script = ExtResource("3_nmity")
+stat = &"attack"
+flat = 5.0
+
+[sub_resource type="Resource" id="Resource_qfgkm"]
+script = ExtResource("3_nmity")
+stat = &"crit_chance"
+flat = 0.04
+
+[resource]
+script = ExtResource("4_64akk")
+slot = 3
+modifiers = Array[ExtResource("3_nmity")]([SubResource("Resource_sgkhh"), SubResource("Resource_rixcn"), SubResource("Resource_qfgkm")])
+affix_pool = ExtResource("1_tw1t4")
+look = &"mothwing_hood"
+tier = 4
+id = &"mothwing_hood"
+display_name = "Mothwing Hood"
+icon = SubResource("AtlasTexture_sctfo")
+rarity = 2
+value = 240
+description = "You will find yourself drawn to lamps. Resist, or at least knock."

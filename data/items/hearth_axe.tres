@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_nw0ui"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_35tiq"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_c0cb0"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_08gwe"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x5lkn"]
+atlas = ExtResource("2_35tiq")
+region = Rect2(16, 6464, 16, 16)
+
+[sub_resource type="Resource" id="Resource_8di7m"]
+script = ExtResource("3_c0cb0")
+stat = &"attack"
+flat = 26.0
+
+[sub_resource type="Resource" id="Resource_wcwpb"]
+script = ExtResource("3_c0cb0")
+stat = &"move_speed"
+percent = -0.02
+
+[resource]
+script = ExtResource("4_08gwe")
+weapon_type = &"axe"
+modifiers = Array[ExtResource("3_c0cb0")]([SubResource("Resource_8di7m"), SubResource("Resource_wcwpb")])
+affix_pool = ExtResource("1_nw0ui")
+tier = 4
+id = &"hearth_axe"
+display_name = "Hearth Axe"
+icon = SubResource("AtlasTexture_x5lkn")
+rarity = 1
+value = 80
+description = "Chops exactly what the next hour needs."

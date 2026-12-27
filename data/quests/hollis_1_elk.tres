@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_f7pkw"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_vyv5e"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="3_eaqeq"]
+
+[sub_resource type="Resource" id="Resource_a53uu"]
+script = ExtResource("1_f7pkw")
+target = &"motheaten"
+count = 8
+label = "Motheaten elk put out"
+
+[resource]
+script = ExtResource("3_eaqeq")
+id = &"hollis_1_elk"
+title = "Eaten Out of House"
+giver = "Aunt Hollis"
+objectives = Array[ExtResource("1_f7pkw")]([SubResource("Resource_a53uu")])
+offer_lines = PackedStringArray("Come in, dear, mind the curtain. That IS the door.", "The door was eaten. We hung a curtain. Then, well.", "They come out of the woods, the elk. There\'s nothing in them but moths, moths and habit.", "Eight. They put the head down and then they run. Don\'t be where the head was pointing.")
+reminder_lines = PackedStringArray("Eight motheaten elk, around Mothering. Step out of the way of the antlers.")
+complete_lines = PackedStringArray("They all came out at once? In a cloud?", "...And they went east. Everything goes east. To the wardrobe.")
+reward_gold = 1020
+reward_xp = 3050
+reward_gear_rarity = 1
+reward_gear_tier = 4

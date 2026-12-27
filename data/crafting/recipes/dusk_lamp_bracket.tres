@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_o1q66"]
+[ext_resource type="Resource" path="res://data/items/gloamiron_bar.tres" id="2_b8u7e"]
+[ext_resource type="Resource" path="res://data/items/wicklily.tres" id="3_u7gr0"]
+[ext_resource type="Resource" path="res://data/items/lamp_bracket.tres" id="4_e3jlg"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="5_8ow64"]
+
+[sub_resource type="Resource" id="Resource_33ols"]
+script = ExtResource("1_o1q66")
+item = ExtResource("2_b8u7e")
+count = 2
+
+[sub_resource type="Resource" id="Resource_g0kve"]
+script = ExtResource("1_o1q66")
+item = ExtResource("3_u7gr0")
+count = 3
+
+[resource]
+script = ExtResource("5_8ow64")
+id = &"dusk_lamp_bracket"
+output = ExtResource("4_e3jlg")
+ingredients = Array[ExtResource("1_o1q66")]([SubResource("Resource_33ols"), SubResource("Resource_g0kve")])
+gold_cost = 1000
+skill_level = 23
+xp = 1500

@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_ktn1n"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_wtjui"]
+[ext_resource type="Resource" path="res://data/items/gloamiron_bar.tres" id="3_e85bv"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="4_4y755"]
+
+[sub_resource type="Resource" id="Resource_022nu"]
+script = ExtResource("1_ktn1n")
+kind = 1
+target = &"gloamiron_ore"
+count = 6
+label = "Gloamiron ore"
+
+[resource]
+script = ExtResource("4_4y755")
+id = &"garrick_1_gloam"
+title = "Iron After Dark"
+giver = "Garrick Cole"
+objectives = Array[ExtResource("1_ktn1n")]([SubResource("Resource_022nu")])
+offer_lines = PackedStringArray("You can\'t harden steel by the color any more. Everything\'s the same color. It\'s dark.", "Gloamiron never knew any better. It grew up like this.", "Six chunks, from the hills on the shore.", "Mining 24. If you can\'t find it, turn your lantern off. It\'s the part that\'s even darker.")
+reminder_lines = PackedStringArray("Six gloamiron ore, from the hills around the shore and the Mothwood.")
+complete_lines = PackedStringArray("Ah. Now, look at that. No, you can\'t, can you? Take my word for it. Lovely.")
+reward_gold = 950
+reward_xp = 2650
+reward_items = Array[ExtResource("2_wtjui")]([ExtResource("3_e85bv"), ExtResource("3_e85bv")])
+reward_gear_rarity = 2
+reward_gear_tier = 4

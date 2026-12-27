@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_rgj3h"]
+[ext_resource type="Resource" path="res://data/items/daysilver_bar.tres" id="2_86ses"]
+[ext_resource type="Resource" path="res://data/items/noonmint.tres" id="3_134li"]
+[ext_resource type="Resource" path="res://data/items/dusk_opal.tres" id="4_2o6ta"]
+[ext_resource type="Resource" path="res://data/items/its_own_shadow.tres" id="5_321m0"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_jt0m7"]
+
+[sub_resource type="Resource" id="Resource_4dt70"]
+script = ExtResource("1_rgj3h")
+item = ExtResource("2_86ses")
+count = 4
+
+[sub_resource type="Resource" id="Resource_idrgh"]
+script = ExtResource("1_rgj3h")
+item = ExtResource("3_134li")
+count = 5
+
+[sub_resource type="Resource" id="Resource_pu3rh"]
+script = ExtResource("1_rgj3h")
+item = ExtResource("4_2o6ta")
+
+[resource]
+script = ExtResource("6_jt0m7")
+id = &"dusk_its_own_shadow"
+output = ExtResource("5_321m0")
+ingredients = Array[ExtResource("1_rgj3h")]([SubResource("Resource_4dt70"), SubResource("Resource_idrgh"), SubResource("Resource_pu3rh")])
+gold_cost = 3600
+skill_level = 29
+xp = 3800

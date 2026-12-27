@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_7ddyn"]
+[ext_resource type="Resource" path="res://data/items/daysilver_bar.tres" id="2_p1wln"]
+[ext_resource type="Resource" path="res://data/items/noonmint.tres" id="3_i1x01"]
+[ext_resource type="Resource" path="res://data/items/dusk_opal.tres" id="4_eeesi"]
+[ext_resource type="Resource" path="res://data/items/eclipsed_helm.tres" id="5_i8744"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_bfwlu"]
+
+[sub_resource type="Resource" id="Resource_yxan3"]
+script = ExtResource("1_7ddyn")
+item = ExtResource("2_p1wln")
+count = 4
+
+[sub_resource type="Resource" id="Resource_wgo4k"]
+script = ExtResource("1_7ddyn")
+item = ExtResource("3_i1x01")
+count = 5
+
+[sub_resource type="Resource" id="Resource_j5ppa"]
+script = ExtResource("1_7ddyn")
+item = ExtResource("4_eeesi")
+
+[resource]
+script = ExtResource("6_bfwlu")
+id = &"dusk_eclipsed_helm"
+output = ExtResource("5_i8744")
+ingredients = Array[ExtResource("1_7ddyn")]([SubResource("Resource_yxan3"), SubResource("Resource_wgo4k"), SubResource("Resource_j5ppa")])
+gold_cost = 3600
+skill_level = 29
+xp = 3800

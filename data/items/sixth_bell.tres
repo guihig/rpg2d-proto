@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_851gu"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_lrrj2"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_pe18b"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_ygue2"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sqcy8"]
+atlas = ExtResource("2_lrrj2")
+region = Rect2(160, 6480, 16, 16)
+
+[sub_resource type="Resource" id="Resource_27w3i"]
+script = ExtResource("3_pe18b")
+stat = &"attack"
+flat = 37.0
+
+[sub_resource type="Resource" id="Resource_pkacr"]
+script = ExtResource("3_pe18b")
+stat = &"max_hp"
+flat = 37.0
+
+[sub_resource type="Resource" id="Resource_a3xxw"]
+script = ExtResource("3_pe18b")
+stat = &"defense"
+flat = 8.0
+
+[resource]
+script = ExtResource("4_ygue2")
+weapon_type = &"hammer"
+modifiers = Array[ExtResource("3_pe18b")]([SubResource("Resource_27w3i"), SubResource("Resource_pkacr"), SubResource("Resource_a3xxw")])
+affix_pool = ExtResource("1_851gu")
+tier = 4
+id = &"sixth_bell"
+display_name = "The Sixth Bell"
+icon = SubResource("AtlasTexture_sqcy8")
+rarity = 3
+value = 600
+description = "Nobody has ever heard the seventh."

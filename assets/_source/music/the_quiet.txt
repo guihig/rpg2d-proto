@@ -1,0 +1,29 @@
+# The Quiet: as few notes as it can get away with
+bpm 54
+beats 4
+room 0.95 0.55
+play I A B A
+voice low cello vol=-13 oct=2
+voice pad strings vol=-20 pan=0.1 fold=c3
+voice bell bell vol=-17 pan=-0.25 echo=0.5
+voice lead cello vol=-15 pan=0.15 echo=0.3
+voice hum choir vol=-21 pan=-0.1 fold=c4
+
+part I
+chords Bm | Bm | G | G
+low@4 ~ 1
+bell -*2 f#5 - | -*4 | -*2 d5 - | -*4
+
+part A
+chords Bm | Bm | Em | Em | G | G | F# | F#
+low@4 ~ 1
+pad@4 ~ 1+5
+bell f#5 -*3 | -*4 | -*2 g5 - | -*4 | b4 -*3 | -*4 | -*2 a#4 - | -*4
+lead -*4 | f#3 b3 c#4 d4 | e4*4 | -*4 | -*4 | d4*2 b3*2 | a#3*4 | -*4
+
+part B
+chords G | A | F#m | Bm | Em | G | F# | F#
+low@4 ~ 1
+hum@4 ~ 1+3+5
+lead d4*4 | c#4*4 | a3*2 c#4*2 | b3*4 | g3*2 b3*2 | d4*4 | c#4*4 | a#3*4
+bell -*4 | e5 -*3 | -*4 | -*2 f#5 - | -*4 | b5 -*3 | -*4 | -*4

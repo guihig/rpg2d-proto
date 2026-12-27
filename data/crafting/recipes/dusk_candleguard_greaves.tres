@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_uexla"]
+[ext_resource type="Resource" path="res://data/items/gloamiron_bar.tres" id="2_8ibnk"]
+[ext_resource type="Resource" path="res://data/items/mothmallow.tres" id="3_uslyb"]
+[ext_resource type="Resource" path="res://data/items/tideiron_bar.tres" id="4_trmba"]
+[ext_resource type="Resource" path="res://data/items/candleguard_greaves.tres" id="5_fd1hh"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_v343f"]
+
+[sub_resource type="Resource" id="Resource_vagwy"]
+script = ExtResource("1_uexla")
+item = ExtResource("2_8ibnk")
+count = 4
+
+[sub_resource type="Resource" id="Resource_frr3i"]
+script = ExtResource("1_uexla")
+item = ExtResource("3_uslyb")
+count = 4
+
+[sub_resource type="Resource" id="Resource_moyfm"]
+script = ExtResource("1_uexla")
+item = ExtResource("4_trmba")
+
+[resource]
+script = ExtResource("6_v343f")
+id = &"dusk_candleguard_greaves"
+output = ExtResource("5_fd1hh")
+ingredients = Array[ExtResource("1_uexla")]([SubResource("Resource_vagwy"), SubResource("Resource_frr3i"), SubResource("Resource_moyfm")])
+gold_cost = 1700
+skill_level = 25
+xp = 2300

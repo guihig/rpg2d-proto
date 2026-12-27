@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_suymy"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_ktvoy"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_slywb"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_1bft6"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_psc8v"]
+atlas = ExtResource("2_ktvoy")
+region = Rect2(112, 6528, 16, 16)
+
+[sub_resource type="Resource" id="Resource_0gdm4"]
+script = ExtResource("3_slywb")
+stat = &"magic"
+flat = 10.0
+
+[sub_resource type="Resource" id="Resource_356w3"]
+script = ExtResource("3_slywb")
+stat = &"defense"
+flat = 16.0
+
+[sub_resource type="Resource" id="Resource_28f31"]
+script = ExtResource("3_slywb")
+stat = &"max_hp"
+flat = 19.0
+
+[resource]
+script = ExtResource("4_1bft6")
+slot = 5
+modifiers = Array[ExtResource("3_slywb")]([SubResource("Resource_0gdm4"), SubResource("Resource_356w3"), SubResource("Resource_28f31")])
+affix_pool = ExtResource("1_suymy")
+look = &"stargazer_robe"
+tier = 4
+id = &"stargazer_robe"
+display_name = "Stargazer's Robe"
+icon = SubResource("AtlasTexture_psc8v")
+rarity = 2
+value = 240
+description = "The lining is a map of the sky, as last seen."

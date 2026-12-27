@@ -194,7 +194,9 @@ Plan: "Lands" in `docs/OPEN_WORLD.md`.
   herbs, four fish, five dishes, two metals, 106 pieces of gear (79 of them the first of tier 4), light from above, music
 - [x] The Undertide's dungeons: the Unsinkable (25–26) and the Drain (28–29): two villages, seven bosses, eight
   enemies, six quests, 45 pieces of tier 4 gear, five sets, music
-- [ ] The Duskmere (to 33), with its raid and the tier 4 legendaries
+- [x] The Duskmere (22–33), a land without a sun: Wickwater, four regions, thirteen enemies, 17 quests, four herbs,
+  four fish, five dishes, two metals, 79 pieces of tier 4 gear, street lamps to light, music
+- [ ] The Duskmere's dungeon, and its raid, the Last Lantern (33), with the tier 4 legendaries
 - [ ] The Brass Reach and Giantsfall (to 40)
 - [ ] The Skyfold, the Everburn and the Unwritten (to 50), and an ending
 

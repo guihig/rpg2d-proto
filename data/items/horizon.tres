@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_ad4e2"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_hdar3"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_t7rbs"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_nfw3t"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_e31jp"]
+atlas = ExtResource("2_hdar3")
+region = Rect2(16, 6496, 16, 16)
+
+[sub_resource type="Resource" id="Resource_bgndp"]
+script = ExtResource("3_t7rbs")
+stat = &"crit_chance"
+flat = 0.06
+
+[sub_resource type="Resource" id="Resource_yt1kb"]
+script = ExtResource("3_t7rbs")
+stat = &"crit_multiplier"
+flat = 0.2
+
+[resource]
+script = ExtResource("4_nfw3t")
+slot = 9
+weapon_type = &"bow"
+modifiers = Array[ExtResource("3_t7rbs")]([SubResource("Resource_bgndp"), SubResource("Resource_yt1kb")])
+shot_damage = 19
+affix_pool = ExtResource("1_ad4e2")
+tier = 4
+id = &"horizon"
+display_name = "Horizon"
+icon = SubResource("AtlasTexture_e31jp")
+rarity = 3
+value = 600
+description = "You can aim at it all your life."

@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_voyb7"]
+[ext_resource type="Resource" path="res://data/items/spider_silk.tres" id="2_0gwqx"]
+[ext_resource type="Resource" path="res://data/items/noonmint.tres" id="3_4f4a1"]
+[ext_resource type="Resource" path="res://data/items/dusk_opal.tres" id="4_e6jmx"]
+[ext_resource type="Resource" path="res://data/items/daybreak_robe.tres" id="5_5s8hs"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_cfrny"]
+
+[sub_resource type="Resource" id="Resource_yquss"]
+script = ExtResource("1_voyb7")
+item = ExtResource("2_0gwqx")
+count = 48
+
+[sub_resource type="Resource" id="Resource_w4uwq"]
+script = ExtResource("1_voyb7")
+item = ExtResource("3_4f4a1")
+count = 10
+
+[sub_resource type="Resource" id="Resource_5i5kx"]
+script = ExtResource("1_voyb7")
+item = ExtResource("4_e6jmx")
+count = 2
+
+[resource]
+script = ExtResource("6_cfrny")
+id = &"dusk_daybreak_robe"
+output = ExtResource("5_5s8hs")
+ingredients = Array[ExtResource("1_voyb7")]([SubResource("Resource_yquss"), SubResource("Resource_w4uwq"), SubResource("Resource_5i5kx")])
+gold_cost = 4900
+skill = &"leatherworking"
+skill_level = 30
+xp = 4940

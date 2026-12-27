@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_bp5j2"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_10gk1"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_em27t"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_etdge"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_omkbc"]
+atlas = ExtResource("2_10gk1")
+region = Rect2(80, 6512, 16, 16)
+
+[sub_resource type="Resource" id="Resource_dkko0"]
+script = ExtResource("3_em27t")
+stat = &"defense"
+flat = 6.0
+
+[sub_resource type="Resource" id="Resource_t02oj"]
+script = ExtResource("3_em27t")
+stat = &"attack"
+flat = 3.0
+
+[sub_resource type="Resource" id="Resource_jg558"]
+script = ExtResource("3_em27t")
+stat = &"crit_chance"
+flat = 0.02
+
+[resource]
+script = ExtResource("4_etdge")
+slot = 3
+modifiers = Array[ExtResource("3_em27t")]([SubResource("Resource_dkko0"), SubResource("Resource_t02oj"), SubResource("Resource_jg558")])
+affix_pool = ExtResource("1_bp5j2")
+look = &"lamplighter_cap"
+tier = 4
+id = &"lamplighter_cap"
+display_name = "Lamplighter's Cap"
+icon = SubResource("AtlasTexture_omkbc")
+rarity = 1
+value = 80
+description = "The badge says you may be out after dark. It is always after dark."

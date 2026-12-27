@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_5v8jh"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_mu3lx"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="3_x3yva"]
+
+[sub_resource type="Resource" id="Resource_qd75n"]
+script = ExtResource("1_5v8jh")
+target = &"wickthief"
+count = 8
+label = "Wickthieves lightened"
+
+[resource]
+script = ExtResource("3_x3yva")
+id = &"verity_1_thieves"
+title = "Light Fingers"
+giver = "First Lamplighter Verity"
+objectives = Array[ExtResource("1_5v8jh")]([SubResource("Resource_qd75n")])
+offer_lines = PackedStringArray("Mind the step. No, there. Welcome to Wickwater! We\'re the ones with the lights on.", "And there are eleven fewer than yesterday. Somebody comes out of the dark with a sack.", "They don\'t want the lamps. Only the light. Eight of them, on the shore. Look for the glow.")
+reminder_lines = PackedStringArray("Eight wickthieves, west of town. The sack shines. They forget that.")
+complete_lines = PackedStringArray("That\'s Mill Lane back! And the bakery. And, oh, that one\'s not ours. That\'s from before.")
+reward_gold = 820
+reward_xp = 2300
+reward_gear_rarity = 1
+reward_gear_tier = 4

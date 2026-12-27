@@ -17,6 +17,8 @@ const TINT_SPEED: float = 1.2
 const NAME_MARGIN: float = 0.15
 const NIGHT_TEXT: String = "Night falls · enemies grow bolder"
 const DAWN_TEXT: String = "Day breaks"
+## Where the day never comes (ZoneData.dark).
+const SUNLESS_TEXT: String = "Somewhere else, it is morning"
 
 ## Which land this is (Lands).
 @export var land: StringName = Lands.HOME
@@ -33,6 +35,7 @@ var region_tint: Color = Color.WHITE
 var region_fog: float = 0.0
 var region_snow: float = 0.0
 var region_sea: float = 0.0
+var region_dark: float = 0.0
 var _regions: RegionField
 var _banner: ZoneBanner
 var _tint: CanvasModulate
@@ -104,6 +107,8 @@ func _ready() -> void:
 	_open_camp(character)
 	_update_zone()
 	if zone != null:
+		_day_night.gloom = region_dark
+		_day_night.update()
 		_tint.color = light_color()
 		_fog.target = region_fog
 		_fog.settle()
@@ -115,6 +120,7 @@ func _ready() -> void:
 
 func _physics_process(delta: float) -> void:
 	if zone != null:
+		_day_night.gloom = region_dark
 		_tint.color = _tint.color.lerp(light_color(), minf(1.0, delta * TINT_SPEED))
 		_fog.target = region_fog
 		_snow.target = region_snow
@@ -258,7 +264,8 @@ func _lay(wood: GatherNode, at: Vector2) -> void:
 
 
 func _on_night_changed(night: bool) -> void:
-	_banner.show_text(NIGHT_TEXT if night else DAWN_TEXT)
+	var dawn: String = SUNLESS_TEXT if region_dark > 0.5 else DAWN_TEXT
+	_banner.show_text(NIGHT_TEXT if night else dawn)
 
 
 func _update_zone() -> void:
@@ -268,6 +275,7 @@ func _update_zone() -> void:
 	region_fog = 0.0
 	region_snow = 0.0
 	region_sea = 0.0
+	region_dark = 0.0
 	var best: int = 0
 	var here: float = 0.0
 	for i: int in shares.size():
@@ -276,6 +284,7 @@ func _update_zone() -> void:
 		region_fog += region.fog * shares[i]
 		region_snow += region.snow * shares[i]
 		region_sea += region.sea * shares[i]
+		region_dark += region.dark * shares[i]
 		if shares[i] > shares[best]:
 			best = i
 		if region == zone:

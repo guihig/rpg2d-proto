@@ -679,3 +679,87 @@ Columns: 6
  32  92  88	stairrug2
  58 130 118	stairrug3
 226 186  96	stairrug4
+ 26  24  56	duskgrass0
+ 38  42  80	duskgrass1
+ 50  64 106	duskgrass2
+ 66  90 124	duskgrass3
+ 90 122 144	duskgrass4
+138 168 176	duskgrass5
+ 22  40  36	mossdim0
+ 34  64  58	mossdim1
+ 48  88  74	mossdim2
+ 70 116  90	mossdim3
+102 148 108	mossdim4
+156 192 140	mossdim5
+ 58  54  96	glassdust0
+ 86  84 138	glassdust1
+116 118 172	glassdust2
+146 152 200	glassdust3
+180 188 224	glassdust4
+224 232 250	glassdust5
+ 52  48  62	hushash0
+ 76  72  86	hushash1
+100  96 110	hushash2
+126 122 134	hushash3
+154 150 158	hushash4
+194 190 190	hushash5
+ 14  14  34	blackrock0
+ 28  30  56	blackrock1
+ 44  48  80	blackrock2
+ 64  70 108	blackrock3
+ 92 100 140	blackrock4
+140 150 184	blackrock5
+ 60  56  72	palerock0
+ 92  88 104	palerock1
+128 124 136	palerock2
+164 160 168	palerock3
+198 194 196	palerock4
+234 230 224	palerock5
+ 28  18  32	duskbark0
+ 54  36  58	duskbark1
+ 84  58  80	duskbark2
+116  84 106	duskbark3
+152 120 136	duskbark4
+196 168 172	duskbark5
+ 16  28  52	duskleaf0
+ 28  52  80	duskleaf1
+ 44  82 108	duskleaf2
+ 68 118 132	duskleaf3
+108 160 156	duskleaf4
+168 208 188	duskleaf5
+ 92  52  80	mothleaf0
+140  78 100	mothleaf1
+184 116 120	mothleaf2
+216 156 140	mothleaf3
+240 196 168	mothleaf4
+255 240 212	mothleaf5
+ 88  76 112	silk0
+138 126 156	silk1
+180 168 188	silk2
+214 204 212	silk3
+239 232 230	silk4
+255 252 244	silk5
+ 36  36  46	hushleaf0
+ 58  58  72	hushleaf1
+ 84  84 100	hushleaf2
+112 112 128	hushleaf3
+140 140 154	hushleaf4
+180 180 188	hushleaf5
+ 60  28  84	glowcap0
+108  52 136	glowcap1
+160  84 180	glowcap2
+208 132 204	glowcap3
+240 180 216	glowcap4
+255 228 236	glowcap5
+ 20  18  44	duskslate0
+ 38  36  72	duskslate1
+ 58  56 104	duskslate2
+ 84  84 136	duskslate3
+118 120 168	duskslate4
+168 172 208	duskslate5
+ 60  44  72	plasterdusk0
+102  80 112	plasterdusk1
+148 120 152	plasterdusk2
+188 160 180	plasterdusk3
+220 198 204	plasterdusk4
+248 236 228	plasterdusk5

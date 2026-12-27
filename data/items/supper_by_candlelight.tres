@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="MealData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="1_vuj2b"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="2_g8lg1"]
+[ext_resource type="Script" path="res://src/items/cooking/meal_data.gd" id="3_7btmn"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_33ci2"]
+atlas = ExtResource("1_vuj2b")
+region = Rect2(96, 6448, 16, 16)
+
+[sub_resource type="Resource" id="Resource_hdjv4"]
+script = ExtResource("2_g8lg1")
+stat = &"max_hp"
+flat = 34.0
+
+[sub_resource type="Resource" id="Resource_p4pfk"]
+script = ExtResource("2_g8lg1")
+stat = &"attack"
+flat = 7.0
+
+[sub_resource type="Resource" id="Resource_f3xj6"]
+script = ExtResource("2_g8lg1")
+stat = &"magic"
+flat = 7.0
+
+[resource]
+script = ExtResource("3_7btmn")
+modifiers = Array[ExtResource("2_g8lg1")]([SubResource("Resource_hdjv4"), SubResource("Resource_p4pfk"), SubResource("Resource_f3xj6")])
+id = &"supper_by_candlelight"
+display_name = "Supper by Candlelight"
+icon = SubResource("AtlasTexture_33ci2")
+rarity = 3
+stack_size = 10
+value = 749
+description = "Table for two. The other chair is for whoever comes in out of the dark."

@@ -31,7 +31,7 @@ const TIERS: Dictionary[int, Array] = {
 			&"seahorse_hide"
 		]
 	],
-	4: [12.0, 22, 700, [&"gulpjaw_hide"]],
+	4: [12.0, 22, 700, [&"gulpjaw_hide", &"motheaten_hide", &"hushhound_hide"]],
 }
 
 

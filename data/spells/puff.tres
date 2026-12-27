@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="SpellData" format=3]
+
+[ext_resource type="Resource" path="res://data/patterns/snuffer_puff.tres" id="1_ecofk"]
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="2_ty4yg"]
+
+[resource]
+script = ExtResource("2_ty4yg")
+id = &"puff"
+display_name = "Puff"
+cast_time = 1.0
+pattern = ExtResource("1_ecofk")
+power = 2.2
+density = 1.35

@@ -74,7 +74,7 @@ static func describe(quest: QuestData, hero: Character) -> Array[Array]:
 		var goal: QuestObjective = quest.objectives[i]
 		var done: int = hero.quests.progress(quest, i, hero.inventory)
 		var text: String = goal.label
-		if goal.kind != QuestObjective.Kind.EXPLORE:
+		if goal.kind != QuestObjective.Kind.EXPLORE or goal.count > 1:
 			text += "   %d / %d" % [done, goal.count]
 		lines.append([text, Paper.GOOD if done >= goal.count else Paper.INK])
 	if hero.quests.is_complete(quest, hero.inventory):

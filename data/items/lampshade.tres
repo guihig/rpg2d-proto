@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_uxugq"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_nea6f"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_qro1s"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_xccs0"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_in01n"]
+atlas = ExtResource("2_nea6f")
+region = Rect2(48, 6480, 16, 16)
+
+[sub_resource type="Resource" id="Resource_fx5ui"]
+script = ExtResource("3_qro1s")
+stat = &"magic"
+flat = 28.0
+
+[sub_resource type="Resource" id="Resource_a0dgw"]
+script = ExtResource("3_qro1s")
+stat = &"defense"
+flat = 10.0
+
+[sub_resource type="Resource" id="Resource_0gjiq"]
+script = ExtResource("3_qro1s")
+stat = &"max_hp"
+flat = 16.0
+
+[resource]
+script = ExtResource("4_xccs0")
+weapon_type = &"totem"
+modifiers = Array[ExtResource("3_qro1s")]([SubResource("Resource_fx5ui"), SubResource("Resource_a0dgw"), SubResource("Resource_0gjiq")])
+affix_pool = ExtResource("1_uxugq")
+tier = 4
+id = &"lampshade"
+display_name = "Lampshade"
+icon = SubResource("AtlasTexture_in01n")
+rarity = 2
+value = 240
+description = "There is a face on it. It wasn't put there."

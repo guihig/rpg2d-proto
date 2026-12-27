@@ -16,6 +16,8 @@ const LANTERN_RADIUS: int = 112
 const DAY_DIM: float = 0.45
 
 var night: bool = false
+## How much of the day stays away from here (ZoneData.dark, mixed by the Overworld).
+var gloom: float = 0.0
 var _lantern: PointLight2D
 var _daylight: float = 1.0
 
@@ -46,7 +48,7 @@ func _physics_process(_delta: float) -> void:
 ## Reads the clock and sets the lantern and lights (every physics frame).
 func update() -> void:
 	var clock: WorldClock = GameState.ensure_character().clock
-	_daylight = clock.daylight()
+	_daylight = clock.daylight() * (1.0 - gloom)
 	var dark: float = 1.0 - _daylight
 	_update_lantern(dark)
 	var dim: float = lerpf(DAY_DIM, 1.0, dark)

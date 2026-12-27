@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_tcin4"]
+[ext_resource type="Resource" path="res://data/items/hushhound_hide.tres" id="2_ceoja"]
+[ext_resource type="Resource" path="res://data/items/stillwort.tres" id="3_gi8jx"]
+[ext_resource type="Resource" path="res://data/items/dusk_opal.tres" id="4_5qijx"]
+[ext_resource type="Resource" path="res://data/items/longshadow_spaulders.tres" id="5_efxmn"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_tya7e"]
+
+[sub_resource type="Resource" id="Resource_k5sr8"]
+script = ExtResource("1_tcin4")
+item = ExtResource("2_ceoja")
+count = 7
+
+[sub_resource type="Resource" id="Resource_jlhjp"]
+script = ExtResource("1_tcin4")
+item = ExtResource("3_gi8jx")
+count = 4
+
+[sub_resource type="Resource" id="Resource_nqbho"]
+script = ExtResource("1_tcin4")
+item = ExtResource("4_5qijx")
+
+[resource]
+script = ExtResource("6_tya7e")
+id = &"dusk_longshadow_spaulders"
+output = ExtResource("5_efxmn")
+ingredients = Array[ExtResource("1_tcin4")]([SubResource("Resource_k5sr8"), SubResource("Resource_jlhjp"), SubResource("Resource_nqbho")])
+gold_cost = 3500
+skill = &"leatherworking"
+skill_level = 29
+xp = 3800

@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Resource" path="res://data/gathering/body_motheaten.tres" id="1_gy1qc"]
+[ext_resource type="Resource" path="res://data/loot_tables/motheaten.tres" id="1_wtlrm"]
+[ext_resource type="Resource" path="res://data/items/moth_flour.tres" id="2_4d1d1"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_gy1qc"]
+[ext_resource type="Script" path="res://src/entities/enemies/enemy_data.gd" id="3_4d1d1"]
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="4_pu5fm"]
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="5_p887c"]
+
+[sub_resource type="Resource" id="Resource_t0rys"]
+script = ExtResource("5_p887c")
+max_hp = 834
+attack = 38
+defense = 16
+move_speed = 66.0
+crit_chance = 0.0
+
+[resource]
+script = ExtResource("3_4d1d1")
+id = &"motheaten"
+display_name = "Motheaten Elk"
+stats = SubResource("Resource_t0rys")
+xp = 106
+skill_xp_scale = 0.12
+level = 25
+loot_table = ExtResource("1_wtlrm")
+gold_min = 22
+gold_max = 42
+gold_chance = 0.45
+carcass = ExtResource("1_gy1qc")
+food = ExtResource("2_4d1d1")
+food_chance = 0.35
+aggro_range = 120.0
+leash_range = 260.0
+attack_range = 92.0
+attack_cooldown = 1.6
+steady = true

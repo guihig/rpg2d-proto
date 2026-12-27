@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="FishingData" format=3]
+
+[ext_resource type="Resource" path="res://data/items/delvers_pack.tres" id="1_8o2j4"]
+[ext_resource type="Resource" path="res://data/items/dusk_opal.tres" id="2_opeb3"]
+[ext_resource type="Resource" path="res://data/items/starcarp.tres" id="3_t6yw5"]
+[ext_resource type="Script" path="res://src/items/fishing/fish_kind.gd" id="4_5wenl"]
+[ext_resource type="Resource" path="res://data/items/lampfish.tres" id="5_o33py"]
+[ext_resource type="Script" path="res://src/items/fishing/fishing_data.gd" id="6_ugx5q"]
+
+[sub_resource type="Resource" id="Resource_4gpxr"]
+script = ExtResource("4_5wenl")
+item = ExtResource("5_o33py")
+skill_level = 23
+xp = 280
+weight = 30.0
+strength = 1.8
+
+[resource]
+script = ExtResource("6_ugx5q")
+fight_chance = 0.2
+strength = 2.0
+others = Array[ExtResource("4_5wenl")]([SubResource("Resource_4gpxr")])
+gold = Vector2i(120, 250)
+bag = ExtResource("1_8o2j4")
+id = &"fish_starcarp"
+display_name = "Starcarp"
+verb = "Fish"
+item = ExtResource("3_t6yw5")
+max_yield = 1
+skill = &"fishing"
+skill_level = 25
+xp = 340
+tool = &"rod"
+gem = ExtResource("2_opeb3")

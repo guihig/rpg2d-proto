@@ -50,6 +50,10 @@ const CLIFF_LOOKS: Dictionary[int, StringName] = {
 	Terrain.PEARLSAND_PLATEAU_ROW: &"reefrock",
 	Terrain.WRECKSILT_PLATEAU_ROW: &"trenchrock",
 	Terrain.OOZE_PLATEAU_ROW: &"trenchrock",
+	Terrain.DUSKGRASS_PLATEAU_ROW: &"blackrock",
+	Terrain.MOSSDIM_PLATEAU_ROW: &"blackrock",
+	Terrain.GLASSDUST_PLATEAU_ROW: &"palerock",
+	Terrain.HUSHASH_PLATEAU_ROW: &"palerock",
 	Terrain.AUBURN_PLATEAU_ROW: &"marchrock",
 	Terrain.STUBBLE_PLATEAU_ROW: &"marchrock",
 	Terrain.CROWSOIL_PLATEAU_ROW: &"marchrock",
@@ -783,4 +787,5 @@ func _zone_data(entry: Dictionary) -> ZoneData:
 	zone.fog = entry.get("fog", 0.0)
 	zone.snow = entry.get("snow", 0.0)
 	zone.sea = entry.get("sea", 0.0)
+	zone.dark = entry.get("dark", 0.0)
 	return zone

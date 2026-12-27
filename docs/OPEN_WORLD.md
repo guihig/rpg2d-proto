@@ -79,7 +79,7 @@ two lands. Each land is one seamless map with its own towns, enemies, music and 
 | Russet Marches, endless autumn | 13–25 | Applemere 13–16, Bannerfield 16–19, Crowgate 19–22, the Broken Crown 22–25 | built |
 | Rimelands, frozen north | 14–25 | Pinefall 14–17, Glasswater 17–20, the White Stair 20–23, Stormcrown 22–25 | built |
 | Undertide, a walkable sea floor | 16–29 | Coral Steps 16–19, Pearlfields 19–22, Wreckwall 23–26, the Long Trench 26–29 | built |
-| Duskmere, no sun | 22–33 | Lanternless Shore 22–25, Mothwood 25–28, the Shatterfields 28–31, the Quiet 30–33 | – |
+| Duskmere, no sun | 22–33 | Lanternless Shore 22–25, Mothwood 25–28, the Shatterfields 28–31, the Quiet 30–33 | built |
 | Brass Reach, a machine city | 25–37 | Cogwater 25–28, Smokeflats 28–31, the Idle Works 31–34, Boilerheart 34–37 | – |
 | Giantsfall, a giant's bones | 28–40 | Ribgate 28–31, Marrowmoor 31–34, the Skullcap 34–37, Heartpit 37–40 | – |
 | Skyfold, floating islands | 32–50 | Kite Isles 32–35, the Cloud Gardens 35–38, Tempest Stair 39–42, Zenith 43–46, the Open Blue 47–50 | – |
@@ -90,7 +90,7 @@ Dungeons: two per land. Raids: the Warden's Heart 9 (built), the Kiln 15 (built)
 (Rimelands, built), the Last Lantern 33 (Duskmere), the Beating Dark 40 (Giantsfall), and three at 50:
 the Eye of the Storm (Skyfold), the Glass Throne (Everburn), the Final Word (Unwritten).
 
-Order: Duskmere; Brass Reach and Giantsfall; Skyfold, Everburn, Unwritten.
+Order: the Duskmere's dungeon and raid; Brass Reach and Giantsfall; Skyfold, Everburn, Unwritten.
 
 - **Code:** `Lands` lists them (name, scene, map picture); `Character.land` is where the hero is.
   `tools/build_world.gd` builds each from its layout with `LandBuilder`. The two layouts have
@@ -126,7 +126,13 @@ Order: Duskmere; Brass Reach and Giantsfall; Skyfold, Everburn, Unwritten.
   Pearlfields, or south to Wreckwall, and both lead down into the Long Trench. The first two regions drop tier 3,
   enemies from level 25 on tier 4. A region's `"sea"` is how much light reaches it (`ZoneData.sea`, `ZoneSea`). Its dungeons are
   the Unsinkable (`liner`), the ship in Wreckwall, and the Drain (`drain`), under the Grate in the Long Trench.
-- **Gear follows levels:** `GearTiers.LAST_LEVEL` says which levels a tier covers (9, 15, 24, 32,
+- **The Duskmere** (`dusk_layout.gd` with its people and shops in `dusk_folk.gd`, `wickwater_painter.gd`, `dusk_content.gd`,
+  `dusk_items.gd`): one landmass, a ring around the Mere. From Wickwater in the east the road goes west to Lampend, north
+  through the Mothwood (Mothering), west to the Shatterfields (Paneside) and south to the Quiet (Hush); the way round by the south
+  touches the Quiet straight from the shore and is unwise. A causeway leads from Hush to the last lighthouse in the Mere.
+  A region's `"dark"` keeps the day away (`ZoneData.dark`, `DayNight.gloom`); `LAMPS` are street lamps the hero lights
+  (`LampPost`). Room is kept for the dungeon behind the Wardrobe and the raid in the lighthouse.
+- **Gear follows levels:** `GearTiers.LAST_LEVEL` says which levels a tier covers (9, 15, 24, 33,
   41, 50). An enemy above its table's tier drops the next tier's gear of the same rarity; nothing
   gets weaker. Zones of the same level in two lands share a tier.
 - **A new land** needs: a layout (with a `PLOT` for the house and its row in `home_content.gd`; its herbs and merchant in `farm_content.gd`), a painter, an entry in `Lands.ALL` (levels, chart spot, `near`), a

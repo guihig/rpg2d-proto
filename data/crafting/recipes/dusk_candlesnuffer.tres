@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_l2fpw"]
+[ext_resource type="Resource" path="res://data/items/gloamiron_bar.tres" id="2_8iarx"]
+[ext_resource type="Resource" path="res://data/items/mothmallow.tres" id="3_mfwlw"]
+[ext_resource type="Resource" path="res://data/items/tideiron_bar.tres" id="4_vrfs5"]
+[ext_resource type="Resource" path="res://data/items/candlesnuffer.tres" id="5_meu3c"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_ixsi2"]
+
+[sub_resource type="Resource" id="Resource_do5cw"]
+script = ExtResource("1_l2fpw")
+item = ExtResource("2_8iarx")
+count = 4
+
+[sub_resource type="Resource" id="Resource_1aa5c"]
+script = ExtResource("1_l2fpw")
+item = ExtResource("3_mfwlw")
+count = 4
+
+[sub_resource type="Resource" id="Resource_gl7wk"]
+script = ExtResource("1_l2fpw")
+item = ExtResource("4_vrfs5")
+
+[resource]
+script = ExtResource("6_ixsi2")
+id = &"dusk_candlesnuffer"
+output = ExtResource("5_meu3c")
+ingredients = Array[ExtResource("1_l2fpw")]([SubResource("Resource_do5cw"), SubResource("Resource_1aa5c"), SubResource("Resource_gl7wk")])
+gold_cost = 1700
+skill_level = 25
+xp = 2300

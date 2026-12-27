@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_1nd6v"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_w37ba"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_tmi3x"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_ch2i5"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o4dbo"]
+atlas = ExtResource("2_w37ba")
+region = Rect2(16, 6544, 16, 16)
+
+[sub_resource type="Resource" id="Resource_gapvl"]
+script = ExtResource("3_tmi3x")
+stat = &"defense"
+flat = 13.0
+
+[sub_resource type="Resource" id="Resource_ds2wv"]
+script = ExtResource("3_tmi3x")
+stat = &"attack"
+flat = 8.0
+
+[sub_resource type="Resource" id="Resource_b1mrn"]
+script = ExtResource("3_tmi3x")
+stat = &"crit_chance"
+flat = 0.02
+
+[resource]
+script = ExtResource("4_ch2i5")
+slot = 4
+modifiers = Array[ExtResource("3_tmi3x")]([SubResource("Resource_gapvl"), SubResource("Resource_ds2wv"), SubResource("Resource_b1mrn")])
+affix_pool = ExtResource("1_1nd6v")
+look = &"longshadow_spaulders"
+tier = 4
+id = &"longshadow_spaulders"
+display_name = "Longshadow Spaulders"
+icon = SubResource("AtlasTexture_o4dbo")
+rarity = 3
+value = 600
+description = "They arrive in the room before you do. It helps."

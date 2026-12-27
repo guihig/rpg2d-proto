@@ -581,6 +581,17 @@ weak spots, and ideas not yet done. Update it when you finish a feature (alongsi
       every fixed key line. The shop says "Enter: trade one".
     - Chart names drop "The" and are drawn after every land picture.
     Not checked by eye yet: the character creator, long talent tooltips, the dungeon map, home screens.
+65. **The Duskmere** (2026-12-27), the next land of the plan the user approved. Levels 22–33: the sun set forty years ago, and nobody
+    came to light it again.
+    - The first land that is dark by day. It needed its own light: zone tints above 1, sky splinters that no dark reaches (unshaded
+      tiles), lit windows, and 23 street lamps. A lit lamp burns until the in-game day ends and mends 1.5% of life a second.
+    - EXPLORE goals count now, for "light five lamps". Before, reaching a place filled the goal whatever its count.
+    - Tier 4 reaches to level 33 (it ended at 32), so that the land's last enemies and its raid drop what the land drops.
+    - The bot hung at level 31 and up: it trained skills towards level 1.6 × the hero's, past the cap of 50. Not a game bug.
+    - Bots, 90 s, one run per class and region: no deaths in 24 runs. XP per minute 2220–3360 (Shore), 1270–2970 (Mothwood), 2210–4900
+      (Shatterfields), 2700–4940 (Quiet). Short runs count higher than the 240 s ones above, since the camps are all still full: the
+      Trench gives 1900–3320 this way.
+    - The enemy rigs from here on are in `enemy_rigs_dusk.gd` (the first file was full).
 
 ## Design decisions and why
 - **Crafting** (`tools/content/craft_content.gd`):

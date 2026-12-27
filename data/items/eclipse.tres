@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_4kvp8"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_vs782"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_58i6i"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_jsd5s"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yfveb"]
+atlas = ExtResource("2_vs782")
+region = Rect2(0, 6496, 16, 16)
+
+[sub_resource type="Resource" id="Resource_sjebe"]
+script = ExtResource("3_58i6i")
+stat = &"defense"
+flat = 34.0
+
+[sub_resource type="Resource" id="Resource_qrvt7"]
+script = ExtResource("3_58i6i")
+stat = &"max_hp"
+flat = 43.0
+
+[resource]
+script = ExtResource("4_jsd5s")
+slot = 1
+weapon_type = &"shield"
+modifiers = Array[ExtResource("3_58i6i")]([SubResource("Resource_sjebe"), SubResource("Resource_qrvt7")])
+affix_pool = ExtResource("1_4kvp8")
+tier = 4
+id = &"eclipse"
+display_name = "Eclipse"
+icon = SubResource("AtlasTexture_yfveb")
+rarity = 3
+value = 600
+description = "Something stands in front of you. It has done it before, to bigger things."

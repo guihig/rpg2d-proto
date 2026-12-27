@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_87fit"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_u3xti"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_e3dyf"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_cfrpw"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lp5vs"]
+atlas = ExtResource("2_u3xti")
+region = Rect2(16, 6528, 16, 16)
+
+[sub_resource type="Resource" id="Resource_7aypo"]
+script = ExtResource("3_e3dyf")
+stat = &"defense"
+flat = 10.0
+
+[sub_resource type="Resource" id="Resource_i5uar"]
+script = ExtResource("3_e3dyf")
+stat = &"attack"
+flat = 6.0
+
+[sub_resource type="Resource" id="Resource_tv6jk"]
+script = ExtResource("3_e3dyf")
+stat = &"crit_chance"
+flat = 0.02
+
+[resource]
+script = ExtResource("4_cfrpw")
+slot = 4
+modifiers = Array[ExtResource("3_e3dyf")]([SubResource("Resource_7aypo"), SubResource("Resource_i5uar"), SubResource("Resource_tv6jk")])
+affix_pool = ExtResource("1_87fit")
+look = &"mothwing_mantle"
+tier = 4
+id = &"mothwing_mantle"
+display_name = "Mothwing Mantle"
+icon = SubResource("AtlasTexture_lp5vs")
+rarity = 2
+value = 240
+description = "The eyes on it blink when you do."

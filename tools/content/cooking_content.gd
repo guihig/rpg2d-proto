@@ -192,6 +192,58 @@ const TIDE_DISHES: Array[Array] = [
 		"Set for nine hundred. Sit anywhere. He'll be along."
 	],
 ]
+## The Duskmere's.
+const DUSK_FOOD: Array[Array] = [
+	[&"moth_flour", "Moth Flour", 1, 30, "Fine, gray, and a little bit fluttery. Sift twice."],
+	[&"midnight_plum", "Midnight Plum", 1, 32, "You find them by the smell. The color is a rumor."],
+]
+const DUSK_DISHES: Array[Array] = [
+	[
+		&"lampfish_flambe",
+		"Lampfish Flambé",
+		2,
+		23,
+		{ATK: 8, HP: 10},
+		{&"lampfish": 1, &"wicklily": 1, &"onion": 1},
+		"No matches needed. It lights itself. Stand back."
+	],
+	[
+		&"starcarp_soup",
+		"Starcarp Soup",
+		2,
+		26,
+		{MP: 24, MAG: 7},
+		{&"starcarp": 1, &"mothmallow": 1, &"potato": 1},
+		"Stir it and the stars go round. Do not count them. They notice."
+	],
+	[
+		&"moth_pancakes",
+		"Moth Pancakes",
+		2,
+		26,
+		{HP: 26, DEF: 5},
+		{&"moth_flour": 3, &"mothmallow": 1},
+		"Very light. Weigh them down with something."
+	],
+	[
+		&"midnight_pie",
+		"Midnight Pie",
+		2,
+		29,
+		{DEF: 9, MAG: 7},
+		{&"midnight_plum": 3, &"moth_flour": 2, &"noonmint": 1},
+		"Traditionally eaten standing up, in the kitchen, with the light off."
+	],
+	[
+		&"supper_by_candlelight",
+		"Supper by Candlelight",
+		3,
+		31,
+		{HP: 34, ATK: 7, MAG: 7},
+		{&"the_quiet_one": 1, &"panefish": 1, &"midnight_plum": 2},
+		"Table for two. The other chair is for whoever comes in out of the dark."
+	],
+]
 const MAW_DISHES: Array[Array] = [
 	[
 		&"snapleaf_wrap",
@@ -267,6 +319,13 @@ const ICONS: Dictionary[StringName, Vector2i] = {
 	&"biscuit_pudding": Vector2i(4, 354),
 	&"grouper_in_rust": Vector2i(5, 354),
 	&"captains_table": Vector2i(6, 354),
+	&"moth_flour": Vector2i(0, 403),
+	&"midnight_plum": Vector2i(1, 403),
+	&"lampfish_flambe": Vector2i(2, 403),
+	&"starcarp_soup": Vector2i(3, 403),
+	&"moth_pancakes": Vector2i(4, 403),
+	&"midnight_pie": Vector2i(5, 403),
+	&"supper_by_candlelight": Vector2i(6, 403),
 }
 const BOUGHT: Array[StringName] = [&"salt", &"flour", &"egg", &"onion", &"spices"]
 ## Who sells them.
@@ -279,6 +338,7 @@ const SHOPS: Array[StringName] = [
 	&"marches_merchant",
 	&"rime_merchant",
 	&"tide_merchant",
+	&"dusk_merchant",
 	&"burrows_trader",
 	&"hollow_trader",
 	&"cistern_trader",
@@ -325,6 +385,10 @@ const DROPS: Dictionary[StringName, Array] = {
 	&"reefsinger": [&"sea_grapes", 0.4],
 	&"cannoneer": [&"ships_biscuit", 0.5],
 	&"figurehead": [&"ships_biscuit", 0.3],
+	&"lampmoth": [&"moth_flour", 0.5],
+	&"motheaten": [&"moth_flour", 0.35],
+	&"reflection": [&"midnight_plum", 0.35],
+	&"hushhound": [&"midnight_plum", 0.35],
 }
 const HP: StringName = &"max_hp"
 const MP: StringName = &"max_mp"
@@ -696,7 +760,7 @@ func _init(builder: Object) -> void:
 
 ## Adds the ingredients and the dishes to `items`. Needs the fish and the herbs.
 func build_items(items: Dictionary[StringName, ItemData]) -> void:
-	var foods: Array[Array] = FOOD + MAW_FOOD + MARCHES_FOOD + RIME_FOOD + TIDE_FOOD
+	var foods: Array[Array] = FOOD + MAW_FOOD + MARCHES_FOOD + RIME_FOOD + TIDE_FOOD + DUSK_FOOD
 	for i: int in foods.size():
 		var food: ItemData = _fill(ItemData.new(), foods[i], i)
 		food.value = foods[i][3]
@@ -707,7 +771,9 @@ func build_items(items: Dictionary[StringName, ItemData]) -> void:
 		var cell: int = (
 			FOOD.size()
 			+ 1
-			+ (DISHES + MAW_DISHES + MARCHES_DISHES + RIME_DISHES + TIDE_DISHES).find(def)
+			+ (DISHES + MAW_DISHES + MARCHES_DISHES + RIME_DISHES + TIDE_DISHES + DUSK_DISHES).find(
+				def
+			)
 		)
 		if def in FarmContent.DISHES:
 			cell = (FarmContent.DISH_ROW - ROW) * 16 + FarmContent.DISH_COLUMN
@@ -769,7 +835,13 @@ func _dishes() -> Array[Array]:
 	var out: Array[Array] = []
 	for level: int in range(1, XpCurve.MAX_SKILL_LEVEL + 1):
 		for def: Array in (
-			DISHES + MAW_DISHES + MARCHES_DISHES + RIME_DISHES + TIDE_DISHES + FarmContent.DISHES
+			DISHES
+			+ MAW_DISHES
+			+ MARCHES_DISHES
+			+ RIME_DISHES
+			+ TIDE_DISHES
+			+ DUSK_DISHES
+			+ FarmContent.DISHES
 		):
 			if def[3] == level:
 				out.append(def)

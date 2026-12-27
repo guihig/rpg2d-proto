@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Resource" path="res://data/loot_tables/snuffer.tres" id="1_7fwmh"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_y4qi1"]
+[ext_resource type="Script" path="res://src/entities/enemies/enemy_data.gd" id="3_tdxo5"]
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="4_lluoe"]
+[ext_resource type="Resource" path="res://data/spells/lights_out.tres" id="5_lluoe"]
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="5_rgerq"]
+[ext_resource type="Resource" path="res://data/spells/smoke_rings.tres" id="6_rgerq"]
+[ext_resource type="Resource" path="res://data/spells/puff.tres" id="7_hbh5t"]
+
+[sub_resource type="Resource" id="Resource_hbh5t"]
+script = ExtResource("5_rgerq")
+max_hp = 689
+attack = 15
+defense = 12
+move_speed = 40.0
+crit_chance = 0.0
+
+[resource]
+script = ExtResource("3_tdxo5")
+id = &"snuffer"
+display_name = "Snuffer"
+roles = 4
+voice = &"folk"
+stats = SubResource("Resource_hbh5t")
+xp = 98
+skill_xp_scale = 0.15
+level = 24
+loot_table = ExtResource("1_7fwmh")
+gold_min = 24
+gold_max = 44
+gold_chance = 0.6
+aggro_range = 160.0
+leash_range = 265.0
+attack_range = 144.0
+attack_cooldown = 1.5
+preferred_distance = 100.0
+spells = Array[ExtResource("4_lluoe")]([ExtResource("5_lluoe"), ExtResource("6_rgerq"), ExtResource("7_hbh5t")])

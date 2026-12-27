@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_m1nv7"]
+[ext_resource type="Resource" path="res://data/items/spider_silk.tres" id="2_yugco"]
+[ext_resource type="Resource" path="res://data/items/mothmallow.tres" id="3_s1esx"]
+[ext_resource type="Resource" path="res://data/items/spirit_shard.tres" id="4_lph7d"]
+[ext_resource type="Resource" path="res://data/items/stargazer_mantle.tres" id="5_3itkr"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_ufnb5"]
+
+[sub_resource type="Resource" id="Resource_p0l4o"]
+script = ExtResource("1_m1nv7")
+item = ExtResource("2_yugco")
+count = 22
+
+[sub_resource type="Resource" id="Resource_h5mpe"]
+script = ExtResource("1_m1nv7")
+item = ExtResource("3_s1esx")
+count = 5
+
+[sub_resource type="Resource" id="Resource_47g1d"]
+script = ExtResource("1_m1nv7")
+item = ExtResource("4_lph7d")
+count = 3
+
+[resource]
+script = ExtResource("6_ufnb5")
+id = &"dusk_stargazer_mantle"
+output = ExtResource("5_3itkr")
+ingredients = Array[ExtResource("1_m1nv7")]([SubResource("Resource_p0l4o"), SubResource("Resource_h5mpe"), SubResource("Resource_47g1d")])
+gold_cost = 1700
+skill = &"leatherworking"
+skill_level = 25
+xp = 2300

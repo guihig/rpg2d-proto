@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="GatherData" format=3]
+
+[ext_resource type="Resource" path="res://data/items/mothmallow.tres" id="1_c5pap"]
+[ext_resource type="Resource" path="res://data/items/seed_mothmallow.tres" id="1_t14hj"]
+[ext_resource type="Script" path="res://src/items/gathering/gather_data.gd" id="2_t14hj"]
+
+[resource]
+script = ExtResource("2_t14hj")
+id = &"mothmallow"
+display_name = "Mothmallow"
+item = ExtResource("1_c5pap")
+skill_level = 25
+xp = 335
+gem = ExtResource("1_t14hj")
+gem_chance = 0.12
+region = Rect2(16, 6416, 16, 16)
+spent_region = Rect2(176, 480, 16, 16)

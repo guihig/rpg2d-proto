@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Resource" path="res://data/loot_tables/glazier.tres" id="1_cxm6r"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_8xfhx"]
+[ext_resource type="Script" path="res://src/entities/enemies/enemy_data.gd" id="3_uyxmd"]
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="4_s8w7h"]
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="5_ixlhw"]
+[ext_resource type="Resource" path="res://data/spells/mind_the_glass.tres" id="5_s8w7h"]
+[ext_resource type="Resource" path="res://data/spells/pane.tres" id="6_ixlhw"]
+[ext_resource type="Resource" path="res://data/spells/hot_drop.tres" id="7_cn8h8"]
+
+[sub_resource type="Resource" id="Resource_cn8h8"]
+script = ExtResource("5_ixlhw")
+max_hp = 1060
+attack = 20
+defense = 14
+move_speed = 40.0
+crit_chance = 0.0
+
+[resource]
+script = ExtResource("3_uyxmd")
+id = &"glazier"
+display_name = "Glazier"
+roles = 4
+voice = &"folk"
+stats = SubResource("Resource_cn8h8")
+xp = 155
+skill_xp_scale = 0.12
+level = 30
+loot_table = ExtResource("1_cxm6r")
+gold_min = 34
+gold_max = 62
+gold_chance = 0.6
+aggro_range = 165.0
+leash_range = 270.0
+attack_range = 152.0
+attack_cooldown = 1.5
+preferred_distance = 105.0
+spells = Array[ExtResource("4_s8w7h")]([ExtResource("5_s8w7h"), ExtResource("6_ixlhw"), ExtResource("7_cn8h8")])

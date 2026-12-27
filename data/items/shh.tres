@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_0ch7x"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_m5mah"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_pjpd8"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_6rcxh"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qykv1"]
+atlas = ExtResource("2_m5mah")
+region = Rect2(224, 6480, 16, 16)
+
+[sub_resource type="Resource" id="Resource_wvvmv"]
+script = ExtResource("3_pjpd8")
+stat = &"magic"
+flat = 37.0
+
+[sub_resource type="Resource" id="Resource_l21sn"]
+script = ExtResource("3_pjpd8")
+stat = &"max_hp"
+flat = 28.0
+
+[sub_resource type="Resource" id="Resource_pyjr1"]
+script = ExtResource("3_pjpd8")
+stat = &"max_mp"
+flat = 22.0
+
+[resource]
+script = ExtResource("4_6rcxh")
+weapon_type = &"rod"
+modifiers = Array[ExtResource("3_pjpd8")]([SubResource("Resource_wvvmv"), SubResource("Resource_l21sn"), SubResource("Resource_pyjr1")])
+affix_pool = ExtResource("1_0ch7x")
+tier = 4
+id = &"shh"
+display_name = "Shh"
+icon = SubResource("AtlasTexture_qykv1")
+rarity = 3
+value = 600
+description = "Say it softly. It isn't."

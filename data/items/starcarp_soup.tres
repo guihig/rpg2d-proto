@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="MealData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="1_do3yg"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="2_wv5p4"]
+[ext_resource type="Script" path="res://src/items/cooking/meal_data.gd" id="3_na73c"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vy075"]
+atlas = ExtResource("1_do3yg")
+region = Rect2(48, 6448, 16, 16)
+
+[sub_resource type="Resource" id="Resource_5sowa"]
+script = ExtResource("2_wv5p4")
+stat = &"max_mp"
+flat = 24.0
+
+[sub_resource type="Resource" id="Resource_8mago"]
+script = ExtResource("2_wv5p4")
+stat = &"magic"
+flat = 7.0
+
+[resource]
+script = ExtResource("3_na73c")
+modifiers = Array[ExtResource("2_wv5p4")]([SubResource("Resource_5sowa"), SubResource("Resource_8mago")])
+id = &"starcarp_soup"
+display_name = "Starcarp Soup"
+icon = SubResource("AtlasTexture_vy075")
+rarity = 2
+stack_size = 10
+value = 248
+description = "Stir it and the stars go round. Do not count them. They notice."

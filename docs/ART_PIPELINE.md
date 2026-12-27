@@ -130,9 +130,9 @@ by `tools/build_test_room.gd`. After changing tiles, rebuild the maps that use t
   carry a small pale-blue light while open.
 
 ## Scenery sheet (outdoor trees, rocks, plants, caves, cliffs)
-`assets/tilesets/scenery.png` (512×2496) is its own sheet, the tileset's source 1, so it can
+`assets/tilesets/scenery.png` (512×3552) is its own sheet, the tileset's source 1, so it can
 change without touching the atlas. Drawn by `tools/content/art_scenery.gd` (trees) and
-`art_scenery_props.gd` (the rest), and `art_scenery_amber.gd` for the desert, `art_scenery_harbor.gd` for Midwater, `art_scenery_skerry.gd` for the Skerrows, `art_scenery_marches.gd` for the Russet Marches, `art_scenery_rime.gd` for the Rimelands, `art_scenery_tide.gd` for the Undertide, `art_scenery_maw.gd` for the Greenmaw (from row 80 of the sheet); slots, sizes and kinds are in `scenery_sheet.gd`; colors are
+`art_scenery_props.gd` (the rest), and `art_scenery_amber.gd` for the desert, `art_scenery_harbor.gd` for Midwater, `art_scenery_skerry.gd` for the Skerrows, `art_scenery_marches.gd` for the Russet Marches, `art_scenery_rime.gd` for the Rimelands, `art_scenery_tide.gd` for the Undertide, `art_scenery_dusk.gd` for the Duskmere, `art_scenery_maw.gd` for the Greenmaw (from row 80 of the sheet); slots, sizes and kinds are in `scenery_sheet.gd`; colors are
 named ramps (`leaf0`–`leaf5`…) in `assets/_source/scenery.gpl`, also used by the outdoor ground
 and water.
 - **Look:** pixel art with a cartoon shape. Crowns are piles of round lobes, shingled with leaf
@@ -257,6 +257,9 @@ Slots kept the roles of the old placeholder atlas, so maps and scenes didn't mov
 | rows 378–384 | their props, nests and floor hazards (`art/liner.txt`, `art/drain.txt`) |
 | rows 385–386 | their weapons |
 | rows 387–388 | icons of their armor (`GearLooksUnderneath`, `heroes/gear_underneath.txt`) |
+| rows 392–400 | the Duskmere's ground: dusk grass, dim moss, glass dust, hush ash and their plateaus |
+| rows 401–406 | its herbs, potions, hides, fish, metals, tools and food, then its weapons (`art/duskmere.txt`) |
+| rows 407–409 | icons of its armor (`GearLooksDusk`, `heroes/gear_dusk.txt`) |
 
 **Homes** (`assets/sprites/home.png`): the three houses, room tiles, furniture and trophy frames, painted by
 `tools/content/art_home.gd` in build_art; regions in `HomeSheet` (`src/home/home_sheet.gd`).

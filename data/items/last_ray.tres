@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_uu44g"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_cwd4m"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_kf267"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_jbmd1"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nwpyd"]
+atlas = ExtResource("2_cwd4m")
+region = Rect2(192, 6480, 16, 16)
+
+[sub_resource type="Resource" id="Resource_ck8gg"]
+script = ExtResource("3_kf267")
+stat = &"attack"
+flat = 37.0
+
+[sub_resource type="Resource" id="Resource_q6x4n"]
+script = ExtResource("3_kf267")
+stat = &"move_speed"
+percent = 0.03
+
+[sub_resource type="Resource" id="Resource_8h73w"]
+script = ExtResource("3_kf267")
+stat = &"crit_chance"
+flat = 0.04
+
+[resource]
+script = ExtResource("4_jbmd1")
+weapon_type = &"spear"
+modifiers = Array[ExtResource("3_kf267")]([SubResource("Resource_ck8gg"), SubResource("Resource_q6x4n"), SubResource("Resource_8h73w")])
+affix_pool = ExtResource("1_uu44g")
+tier = 4
+id = &"last_ray"
+display_name = "Last Ray"
+icon = SubResource("AtlasTexture_nwpyd")
+rarity = 3
+value = 600
+description = "The sun let go of everything else."

@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_uhi3c"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_0c6o6"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_52l7r"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_8q8ij"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gfdiq"]
+atlas = ExtResource("2_0c6o6")
+region = Rect2(160, 6528, 16, 16)
+
+[sub_resource type="Resource" id="Resource_higp5"]
+script = ExtResource("3_52l7r")
+stat = &"defense"
+flat = 10.0
+
+[sub_resource type="Resource" id="Resource_751g3"]
+script = ExtResource("3_52l7r")
+stat = &"max_hp"
+flat = 19.0
+
+[resource]
+script = ExtResource("4_8q8ij")
+slot = 6
+modifiers = Array[ExtResource("3_52l7r")]([SubResource("Resource_higp5"), SubResource("Resource_751g3")])
+affix_pool = ExtResource("1_uhi3c")
+look = &"evening_cape"
+tier = 4
+id = &"evening_cape"
+display_name = "Evening Cape"
+icon = SubResource("AtlasTexture_gfdiq")
+rarity = 2
+value = 240
+description = "The color of the last thing anyone saw properly."

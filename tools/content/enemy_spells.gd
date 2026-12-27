@@ -409,6 +409,70 @@ const SPELLS: Dictionary[StringName, Array] = {
 		["dead_reckoning", "Dead Reckoning", BOLTS, 1.6, 6.0, {"pattern": "log_reckoning"}],
 		["ditto", "Ditto", BOLTS, 1.0, 0.0, {"pattern": "log_ditto"}],
 	],
+	&"snuffer":
+	[
+		[
+			"lights_out",
+			"Lights Out",
+			GROUND,
+			1.5,
+			8.0,
+			{"count": 6, "lasts": 3.5, "slow": 0.45, "damage": 28, "tint": Color(0.75, 0.7, 0.7)}
+		],
+		["smoke_rings", "Smoke Rings", BOLTS, 1.5, 6.0, {"pattern": "snuffer_rings"}],
+		["puff", "Puff", BOLTS, 1.0, 0.0, {"pattern": "snuffer_puff"}],
+	],
+	&"veilspinner":
+	[
+		[
+			"mend_and_make_do",
+			"Mend and Make Do",
+			MEND,
+			1.9,
+			9.0,
+			{"heal_share": 0.6, "reach": 140.0}
+		],
+		["weave", "Weave", BOLTS, 1.6, 6.0, {"pattern": "spinner_weave"}],
+		["stitch", "Stitch", BOLTS, 1.0, 0.0, {"pattern": "spinner_stitch"}],
+	],
+	&"glazier":
+	[
+		[
+			"mind_the_glass",
+			"Mind the Glass",
+			GROUND,
+			1.6,
+			9.0,
+			{
+				"count": 8,
+				"damage": 41,
+				"spread": 54.0,
+				"reach": 155.0,
+				"tint": Color(1.0, 0.75, 0.4)
+			}
+		],
+		["pane", "Pane", BOLTS, 1.6, 6.0, {"pattern": "glazier_pane"}],
+		["hot_drop", "Hot Drop", BOLTS, 1.0, 0.0, {"pattern": "glazier_drop"}],
+	],
+	&"shusher":
+	[
+		[
+			"not_another_word",
+			"Not Another Word",
+			GROUND,
+			1.6,
+			9.0,
+			{
+				"count": 9,
+				"damage": 45,
+				"spread": 56.0,
+				"reach": 160.0,
+				"tint": Color(0.7, 0.72, 0.95)
+			}
+		],
+		["hush", "Hush", BOLTS, 1.6, 6.0, {"pattern": "shusher_hush"}],
+		["tut", "Tut", BOLTS, 1.0, 0.0, {"pattern": "shusher_tut"}],
+	],
 	&"depthspeaker":
 	[
 		[

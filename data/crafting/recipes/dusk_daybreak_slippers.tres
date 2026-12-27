@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_hqvrj"]
+[ext_resource type="Resource" path="res://data/items/spider_silk.tres" id="2_wij8x"]
+[ext_resource type="Resource" path="res://data/items/noonmint.tres" id="3_ogdgl"]
+[ext_resource type="Resource" path="res://data/items/dusk_opal.tres" id="4_nsd4c"]
+[ext_resource type="Resource" path="res://data/items/daybreak_slippers.tres" id="5_0imis"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_2hjl6"]
+
+[sub_resource type="Resource" id="Resource_ko2ya"]
+script = ExtResource("1_hqvrj")
+item = ExtResource("2_wij8x")
+count = 24
+
+[sub_resource type="Resource" id="Resource_4dmnh"]
+script = ExtResource("1_hqvrj")
+item = ExtResource("3_ogdgl")
+count = 5
+
+[sub_resource type="Resource" id="Resource_lutou"]
+script = ExtResource("1_hqvrj")
+item = ExtResource("4_nsd4c")
+
+[resource]
+script = ExtResource("6_2hjl6")
+id = &"dusk_daybreak_slippers"
+output = ExtResource("5_0imis")
+ingredients = Array[ExtResource("1_hqvrj")]([SubResource("Resource_ko2ya"), SubResource("Resource_4dmnh"), SubResource("Resource_lutou")])
+gold_cost = 3500
+skill = &"leatherworking"
+skill_level = 29
+xp = 3800

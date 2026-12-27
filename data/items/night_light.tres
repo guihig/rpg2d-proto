@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_g46vx"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_aruyp"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_j34gp"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_vqs8u"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_n636x"]
+atlas = ExtResource("2_aruyp")
+region = Rect2(112, 6464, 16, 16)
+
+[sub_resource type="Resource" id="Resource_3eh4y"]
+script = ExtResource("3_j34gp")
+stat = &"magic"
+flat = 24.0
+
+[sub_resource type="Resource" id="Resource_l5x1y"]
+script = ExtResource("3_j34gp")
+stat = &"defense"
+flat = 5.0
+
+[resource]
+script = ExtResource("4_vqs8u")
+weapon_type = &"totem"
+modifiers = Array[ExtResource("3_j34gp")]([SubResource("Resource_3eh4y"), SubResource("Resource_l5x1y")])
+affix_pool = ExtResource("1_g46vx")
+tier = 4
+id = &"night_light"
+display_name = "Night Light"
+icon = SubResource("AtlasTexture_n636x")
+rarity = 1
+value = 80
+description = "For people who are not afraid of the dark, only of what is in it."

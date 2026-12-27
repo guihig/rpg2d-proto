@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_ndg3b"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_m28i5"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_20gli"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_c0p6o"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0aa8u"]
+atlas = ExtResource("2_m28i5")
+region = Rect2(64, 6528, 16, 16)
+
+[sub_resource type="Resource" id="Resource_7ppbh"]
+script = ExtResource("3_20gli")
+stat = &"defense"
+flat = 10.0
+
+[sub_resource type="Resource" id="Resource_aka7w"]
+script = ExtResource("3_20gli")
+stat = &"attack"
+flat = 3.0
+
+[sub_resource type="Resource" id="Resource_irurk"]
+script = ExtResource("3_20gli")
+stat = &"move_speed"
+percent = 0.04
+
+[resource]
+script = ExtResource("4_c0p6o")
+slot = 8
+modifiers = Array[ExtResource("3_20gli")]([SubResource("Resource_7ppbh"), SubResource("Resource_aka7w"), SubResource("Resource_irurk")])
+affix_pool = ExtResource("1_ndg3b")
+look = &"mothwing_boots"
+tier = 4
+id = &"mothwing_boots"
+display_name = "Mothwing Boots"
+icon = SubResource("AtlasTexture_0aa8u")
+rarity = 2
+value = 240
+description = "You land on things, now."

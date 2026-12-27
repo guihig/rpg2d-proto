@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="ToolData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="1_dkyg8"]
+[ext_resource type="Script" path="res://src/items/tools/tool_data.gd" id="2_0c3xd"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1elo2"]
+atlas = ExtResource("1_dkyg8")
+region = Rect2(176, 6432, 16, 16)
+
+[resource]
+script = ExtResource("2_0c3xd")
+speed = 2.2
+bonus_yield = 0.6
+id = &"daysilver_pickaxe"
+display_name = "Daysilver Pickaxe"
+icon = SubResource("AtlasTexture_1elo2")
+rarity = 3
+value = 3200
+description = "Lights up what it is about to hit. Fair warning."

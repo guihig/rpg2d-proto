@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_4wjmn"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_s7qyi"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_gmbp5"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_eq07t"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qm6py"]
+atlas = ExtResource("2_s7qyi")
+region = Rect2(48, 6544, 16, 16)
+
+[sub_resource type="Resource" id="Resource_4auiu"]
+script = ExtResource("3_gmbp5")
+stat = &"defense"
+flat = 18.0
+
+[sub_resource type="Resource" id="Resource_rm7ny"]
+script = ExtResource("3_gmbp5")
+stat = &"attack"
+flat = 6.0
+
+[sub_resource type="Resource" id="Resource_bmm5l"]
+script = ExtResource("3_gmbp5")
+stat = &"crit_chance"
+flat = 0.03
+
+[resource]
+script = ExtResource("4_eq07t")
+slot = 7
+modifiers = Array[ExtResource("3_gmbp5")]([SubResource("Resource_4auiu"), SubResource("Resource_rm7ny"), SubResource("Resource_bmm5l")])
+affix_pool = ExtResource("1_4wjmn")
+look = &"longshadow_leggings"
+tier = 4
+id = &"longshadow_leggings"
+display_name = "Longshadow Leggings"
+icon = SubResource("AtlasTexture_qm6py")
+rarity = 3
+value = 600
+description = "Eleven feet at sunset, they say. Imagine now."

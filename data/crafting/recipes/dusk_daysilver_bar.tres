@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_s56sq"]
+[ext_resource type="Resource" path="res://data/items/daysilver_ore.tres" id="2_uqjuy"]
+[ext_resource type="Resource" path="res://data/items/gloamiron_ore.tres" id="3_e4si1"]
+[ext_resource type="Resource" path="res://data/items/daysilver_bar.tres" id="4_f3jn0"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="5_scx04"]
+
+[sub_resource type="Resource" id="Resource_g60g4"]
+script = ExtResource("1_s56sq")
+item = ExtResource("2_uqjuy")
+count = 2
+
+[sub_resource type="Resource" id="Resource_rj75k"]
+script = ExtResource("1_s56sq")
+item = ExtResource("3_e4si1")
+
+[resource]
+script = ExtResource("5_scx04")
+id = &"dusk_daysilver_bar"
+output = ExtResource("4_f3jn0")
+ingredients = Array[ExtResource("1_s56sq")]([SubResource("Resource_g60g4"), SubResource("Resource_rj75k")])
+gold_cost = 95
+skill_level = 28
+xp = 640

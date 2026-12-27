@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_qe4i6"]
+[ext_resource type="Resource" path="res://data/items/gloamiron_bar.tres" id="2_puegb"]
+[ext_resource type="Resource" path="res://data/items/wicklily.tres" id="3_1ma08"]
+[ext_resource type="Resource" path="res://data/items/door_knocker.tres" id="4_fjnit"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="5_a4u6v"]
+
+[sub_resource type="Resource" id="Resource_fcecu"]
+script = ExtResource("1_qe4i6")
+item = ExtResource("2_puegb")
+count = 2
+
+[sub_resource type="Resource" id="Resource_sbn8f"]
+script = ExtResource("1_qe4i6")
+item = ExtResource("3_1ma08")
+count = 3
+
+[resource]
+script = ExtResource("5_a4u6v")
+id = &"dusk_door_knocker"
+output = ExtResource("4_fjnit")
+ingredients = Array[ExtResource("1_qe4i6")]([SubResource("Resource_fcecu"), SubResource("Resource_sbn8f")])
+gold_cost = 1000
+skill_level = 23
+xp = 1500

@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_ls4h1"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_bdg3w"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_0ubdo"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_0alkw"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yjqwh"]
+atlas = ExtResource("2_bdg3w")
+region = Rect2(208, 6480, 16, 16)
+
+[sub_resource type="Resource" id="Resource_xd2om"]
+script = ExtResource("3_0ubdo")
+stat = &"magic"
+flat = 37.0
+
+[sub_resource type="Resource" id="Resource_ash2m"]
+script = ExtResource("3_0ubdo")
+stat = &"max_mp"
+flat = 31.0
+
+[sub_resource type="Resource" id="Resource_gj5iq"]
+script = ExtResource("3_0ubdo")
+stat = &"crit_chance"
+flat = 0.04
+
+[resource]
+script = ExtResource("4_0alkw")
+weapon_type = &"staff"
+modifiers = Array[ExtResource("3_0ubdo")]([SubResource("Resource_xd2om"), SubResource("Resource_ash2m"), SubResource("Resource_gj5iq")])
+affix_pool = ExtResource("1_ls4h1")
+tier = 4
+id = &"dawn_postponed"
+display_name = "Dawn, Postponed"
+icon = SubResource("AtlasTexture_yjqwh")
+rarity = 3
+value = 600
+description = "It has been in there for forty years, and it is very cross."

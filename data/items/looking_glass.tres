@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_vp8he"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_4eq57"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_kodeo"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_3dmsj"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_g6g45"]
+atlas = ExtResource("2_4eq57")
+region = Rect2(64, 6480, 16, 16)
+
+[sub_resource type="Resource" id="Resource_bsrj1"]
+script = ExtResource("3_kodeo")
+stat = &"defense"
+flat = 26.0
+
+[sub_resource type="Resource" id="Resource_1ugie"]
+script = ExtResource("3_kodeo")
+stat = &"max_hp"
+flat = 22.0
+
+[resource]
+script = ExtResource("4_3dmsj")
+slot = 1
+weapon_type = &"shield"
+modifiers = Array[ExtResource("3_kodeo")]([SubResource("Resource_bsrj1"), SubResource("Resource_1ugie")])
+affix_pool = ExtResource("1_vp8he")
+tier = 4
+id = &"looking_glass"
+display_name = "Looking Glass"
+icon = SubResource("AtlasTexture_g6g45")
+rarity = 2
+value = 240
+description = "It hits back exactly as hard. It is only being polite."

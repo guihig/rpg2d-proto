@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_60rok"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_yiyhf"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_e5vj5"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_wstj5"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0vhps"]
+atlas = ExtResource("2_yiyhf")
+region = Rect2(48, 6496, 16, 16)
+
+[sub_resource type="Resource" id="Resource_ox3tf"]
+script = ExtResource("3_e5vj5")
+stat = &"max_mp"
+flat = 31.0
+
+[sub_resource type="Resource" id="Resource_dc0pi"]
+script = ExtResource("3_e5vj5")
+stat = &"crit_chance"
+flat = 0.05
+
+[resource]
+script = ExtResource("4_wstj5")
+slot = 9
+weapon_type = &"wand"
+modifiers = Array[ExtResource("3_e5vj5")]([SubResource("Resource_ox3tf"), SubResource("Resource_dc0pi")])
+shot_damage = 19
+affix_pool = ExtResource("1_60rok")
+tier = 4
+id = &"afterglow"
+display_name = "Afterglow"
+icon = SubResource("AtlasTexture_0vhps")
+rarity = 3
+value = 600
+description = "It is still there when you shut your eyes. When they shut theirs, too."

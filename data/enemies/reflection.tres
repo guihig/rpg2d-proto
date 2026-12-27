@@ -1,0 +1,37 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Resource" path="res://data/items/midnight_plum.tres" id="1_6lp5a"]
+[ext_resource type="Resource" path="res://data/loot_tables/reflection.tres" id="1_auv1d"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_6lp5a"]
+[ext_resource type="Script" path="res://src/entities/enemies/enemy_data.gd" id="3_dux00"]
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="4_qgmvh"]
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="5_54yvc"]
+
+[sub_resource type="Resource" id="Resource_mmy8v"]
+script = ExtResource("5_54yvc")
+max_hp = 880
+attack = 45
+defense = 17
+move_speed = 68.0
+crit_chance = 0.0
+
+[resource]
+script = ExtResource("3_dux00")
+id = &"reflection"
+display_name = "Reflection"
+voice = &"spirit"
+stats = SubResource("Resource_mmy8v")
+xp = 121
+skill_xp_scale = 0.13
+level = 28
+loot_table = ExtResource("1_auv1d")
+gold_min = 26
+gold_max = 50
+gold_chance = 0.5
+food = ExtResource("1_6lp5a")
+food_chance = 0.35
+aggro_range = 125.0
+leash_range = 265.0
+attack_range = 84.0
+attack_cooldown = 1.3
+steady = true

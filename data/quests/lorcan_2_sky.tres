@@ -1,0 +1,40 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_pbs5w"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_uq0vy"]
+[ext_resource type="Resource" path="res://data/items/evening_cordial.tres" id="3_klfoa"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="4_gsoxl"]
+
+[sub_resource type="Resource" id="Resource_5nfrg"]
+script = ExtResource("1_pbs5w")
+kind = 2
+target = &"fallen_sky"
+label = "Stand before the Fallen Sky"
+
+[sub_resource type="Resource" id="Resource_c6xsu"]
+script = ExtResource("1_pbs5w")
+target = &"shardling"
+count = 5
+label = "Shardlings settled"
+
+[sub_resource type="Resource" id="Resource_46cyp"]
+script = ExtResource("1_pbs5w")
+target = &"glazier"
+count = 5
+label = "Glaziers dismissed"
+
+[resource]
+script = ExtResource("4_gsoxl")
+id = &"lorcan_2_sky"
+title = "A Piece of the Sky"
+giver = "Skywatcher Lorcan"
+objectives = Array[ExtResource("1_pbs5w")]([SubResource("Resource_5nfrg"), SubResource("Resource_c6xsu"), SubResource("Resource_46cyp")])
+requires = Array[StringName]([&"lorcan_1_reflections"])
+offer_lines = PackedStringArray("I\'ve counted the pieces.", "I drew them all, and cut them out, and put them back together. Like a jigsaw.", "It\'s all there. There\'s a hole in it, though. In the middle. Round. About as big as the sun.", "The glaziers are putting it back wrong, on purpose. Dismiss five, before the pane goes up.", "And look at the big piece, in the west. Tell me what time it is in there.")
+reminder_lines = PackedStringArray("Interrupt the glaziers. Five of them, five shardlings, and visit the Fallen Sky.")
+complete_lines = PackedStringArray("Ten to four. And no shadow under the birds? ...It didn\'t set. Somebody took it DOWN.")
+reward_gold = 1500
+reward_xp = 4700
+reward_items = Array[ExtResource("2_uq0vy")]([ExtResource("3_klfoa")])
+reward_gear_rarity = 3
+reward_gear_tier = 4

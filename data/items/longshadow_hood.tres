@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_5g0jx"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_6oq43"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_uxfns"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_fh5ur"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4wnss"]
+atlas = ExtResource("2_6oq43")
+region = Rect2(0, 6544, 16, 16)
+
+[sub_resource type="Resource" id="Resource_7vh0q"]
+script = ExtResource("3_uxfns")
+stat = &"defense"
+flat = 13.0
+
+[sub_resource type="Resource" id="Resource_jf1hi"]
+script = ExtResource("3_uxfns")
+stat = &"attack"
+flat = 6.0
+
+[sub_resource type="Resource" id="Resource_dle4q"]
+script = ExtResource("3_uxfns")
+stat = &"crit_chance"
+flat = 0.05
+
+[resource]
+script = ExtResource("4_fh5ur")
+slot = 3
+modifiers = Array[ExtResource("3_uxfns")]([SubResource("Resource_7vh0q"), SubResource("Resource_jf1hi"), SubResource("Resource_dle4q")])
+affix_pool = ExtResource("1_5g0jx")
+look = &"longshadow_hood"
+tier = 4
+id = &"longshadow_hood"
+display_name = "Longshadow Hood"
+icon = SubResource("AtlasTexture_4wnss")
+rarity = 3
+value = 600
+description = "It goes on for a good while behind you."

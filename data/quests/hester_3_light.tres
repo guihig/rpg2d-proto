@@ -1,0 +1,40 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_kxilg"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_soepj"]
+[ext_resource type="Resource" path="res://data/items/quiet_elixir.tres" id="3_qfsfi"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="4_218cj"]
+
+[sub_resource type="Resource" id="Resource_3xw58"]
+script = ExtResource("1_kxilg")
+kind = 2
+target = &"last_lighthouse"
+label = "Reach the Last Lighthouse"
+
+[sub_resource type="Resource" id="Resource_gpkgs"]
+script = ExtResource("1_kxilg")
+target = &"longshadow"
+count = 4
+label = "Longshadows shortened"
+
+[sub_resource type="Resource" id="Resource_g67ib"]
+script = ExtResource("1_kxilg")
+target = &"shusher"
+count = 5
+label = "Shushers answered"
+
+[resource]
+script = ExtResource("4_218cj")
+id = &"hester_3_light"
+title = "The Last Light"
+giver = "Librarian Hester"
+objectives = Array[ExtResource("1_kxilg")]([SubResource("Resource_3xw58"), SubResource("Resource_gpkgs"), SubResource("Resource_g67ib")])
+requires = Array[StringName]([&"hester_2_still"])
+offer_lines = PackedStringArray("[A whole letter, this time.] The night it happened there was one light left.", "The lighthouse, in the Mere.", "A keeper lived there who couldn\'t bear to watch it flicker.", "So they put it somewhere safe. All of it.", "The long shadows stand around it now.", "A shadow only gets that long when there\'s a light behind it.", "Do you see? It\'s still burning. Go and look at the door.", "Cut the shushers off, or you won\'t get a word in.")
+reminder_lines = PackedStringArray("[A card.] NORTH, ACROSS THE CAUSEWAY. FOUR LONGSHADOWS, FIVE SHUSHERS. INTERRUPT THEM.")
+complete_lines = PackedStringArray("[She opens her mouth. It takes her a moment.] ...Warm?", "The door was warm? ...Then we\'d better knock.")
+reward_gold = 1950
+reward_xp = 6200
+reward_items = Array[ExtResource("2_soepj")]([ExtResource("3_qfsfi")])
+reward_gear_rarity = 3
+reward_gear_tier = 4

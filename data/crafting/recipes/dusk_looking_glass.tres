@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_vd6x3"]
+[ext_resource type="Resource" path="res://data/items/gloamiron_bar.tres" id="2_peccu"]
+[ext_resource type="Resource" path="res://data/items/mothmallow.tres" id="3_updag"]
+[ext_resource type="Resource" path="res://data/items/tideiron_bar.tres" id="4_wwjbk"]
+[ext_resource type="Resource" path="res://data/items/looking_glass.tres" id="5_h62gt"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_8pess"]
+
+[sub_resource type="Resource" id="Resource_83khm"]
+script = ExtResource("1_vd6x3")
+item = ExtResource("2_peccu")
+count = 4
+
+[sub_resource type="Resource" id="Resource_txbaw"]
+script = ExtResource("1_vd6x3")
+item = ExtResource("3_updag")
+count = 4
+
+[sub_resource type="Resource" id="Resource_8y428"]
+script = ExtResource("1_vd6x3")
+item = ExtResource("4_wwjbk")
+
+[resource]
+script = ExtResource("6_8pess")
+id = &"dusk_looking_glass"
+output = ExtResource("5_h62gt")
+ingredients = Array[ExtResource("1_vd6x3")]([SubResource("Resource_83khm"), SubResource("Resource_txbaw"), SubResource("Resource_8y428")])
+gold_cost = 1700
+skill_level = 25
+xp = 2300

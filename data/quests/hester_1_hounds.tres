@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_hr2vl"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_25hbr"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="3_41ay5"]
+
+[sub_resource type="Resource" id="Resource_pvi55"]
+script = ExtResource("1_hr2vl")
+target = &"hushhound"
+count = 8
+label = "Hushhounds sent home"
+
+[resource]
+script = ExtResource("3_41ay5")
+id = &"hester_1_hounds"
+title = "Please Be Quiet"
+giver = "Librarian Hester"
+objectives = Array[ExtResource("1_hr2vl")]([SubResource("Resource_pvi55")])
+offer_lines = PackedStringArray("[The librarian holds up a card.] WELCOME TO THE READING ROOM.", "PLEASE DO NOT SPEAK. IT ISN\'T US WHO MIND.", "[Another card.] THE HOUNDS COME TO ANY SOUND.", "YOUR BOOTS ARE A SOUND. YOU HAVE PERHAPS A MINUTE.", "[A third, already worn at the corners.] EIGHT WOULD HELP.", "THEY CROUCH BEFORE THEY JUMP. THANK YOU.")
+reminder_lines = PackedStringArray("[A card.] EIGHT HUSHHOUNDS. ANYWHERE BUT IN HERE.")
+complete_lines = PackedStringArray("[She writes this one while you wait.] I HEARD THE CLOCK TICK.", "JUST ONCE. THANK YOU. I HAD MISSED IT.")
+reward_gold = 1550
+reward_xp = 4900
+reward_gear_rarity = 2
+reward_gear_tier = 4

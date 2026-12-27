@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_bmkio"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_auj2x"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_4ruyu"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_0dqum"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vepwe"]
+atlas = ExtResource("2_auj2x")
+region = Rect2(112, 6512, 16, 16)
+
+[sub_resource type="Resource" id="Resource_bdiex"]
+script = ExtResource("3_4ruyu")
+stat = &"defense"
+flat = 13.0
+
+[sub_resource type="Resource" id="Resource_fga8a"]
+script = ExtResource("3_4ruyu")
+stat = &"attack"
+flat = 5.0
+
+[sub_resource type="Resource" id="Resource_1fvac"]
+script = ExtResource("3_4ruyu")
+stat = &"max_hp"
+flat = 12.0
+
+[resource]
+script = ExtResource("4_0dqum")
+slot = 5
+modifiers = Array[ExtResource("3_4ruyu")]([SubResource("Resource_bdiex"), SubResource("Resource_fga8a"), SubResource("Resource_1fvac")])
+affix_pool = ExtResource("1_bmkio")
+look = &"lamplighter_vest"
+tier = 4
+id = &"lamplighter_vest"
+display_name = "Lamplighter's Vest"
+icon = SubResource("AtlasTexture_vepwe")
+rarity = 1
+value = 80
+description = "Wicks left, matches right, sandwich inside."

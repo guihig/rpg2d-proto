@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_2pk7k"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_28ypx"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_ev6wr"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_5j3sw"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gcuha"]
+atlas = ExtResource("2_28ypx")
+region = Rect2(144, 6528, 16, 16)
+
+[sub_resource type="Resource" id="Resource_38wk0"]
+script = ExtResource("3_ev6wr")
+stat = &"magic"
+flat = 3.0
+
+[sub_resource type="Resource" id="Resource_lmvwj"]
+script = ExtResource("3_ev6wr")
+stat = &"defense"
+flat = 5.0
+
+[sub_resource type="Resource" id="Resource_ovj4f"]
+script = ExtResource("3_ev6wr")
+stat = &"move_speed"
+percent = 0.03
+
+[resource]
+script = ExtResource("4_5j3sw")
+slot = 8
+modifiers = Array[ExtResource("3_ev6wr")]([SubResource("Resource_38wk0"), SubResource("Resource_lmvwj"), SubResource("Resource_ovj4f")])
+affix_pool = ExtResource("1_2pk7k")
+look = &"stargazer_shoes"
+tier = 4
+id = &"stargazer_shoes"
+display_name = "Stargazer's Shoes"
+icon = SubResource("AtlasTexture_gcuha")
+rarity = 2
+value = 240
+description = "Worn at the heel, from looking up while walking."

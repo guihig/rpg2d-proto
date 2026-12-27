@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="SpellData" format=3]
+
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="1_trgsc"]
+
+[resource]
+script = ExtResource("1_trgsc")
+id = &"lights_out"
+display_name = "Lights Out"
+kind = 1
+cast_time = 1.5
+cooldown = 8.0
+power = 2.2
+density = 1.35
+count = 6
+lasts = 3.5
+slow = 0.45
+damage = 28
+tint = Color(0.75, 0.7, 0.7, 1)

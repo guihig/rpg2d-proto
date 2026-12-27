@@ -21,13 +21,17 @@ const LAND_ITEMS: Array[GDScript] = [
 	preload("res://tools/content/marches_items.gd"),
 	preload("res://tools/content/rime_items.gd"),
 	preload("res://tools/content/tide_items.gd"),
+	preload("res://tools/content/dusk_items.gd"),
 ]
-const SkerryContent = preload("res://tools/content/skerry_content.gd")
-const MawContent = preload("res://tools/content/maw_content.gd")
-const MarchesContent = preload("res://tools/content/marches_content.gd")
-const RimeContent = preload("res://tools/content/rime_content.gd")
-const TideContent = preload("res://tools/content/tide_content.gd")
 const AmberContent = preload("res://tools/content/amber_content.gd")
+const LANDS: Array[GDScript] = [
+	preload("res://tools/content/skerry_content.gd"),
+	preload("res://tools/content/maw_content.gd"),
+	preload("res://tools/content/marches_content.gd"),
+	preload("res://tools/content/rime_content.gd"),
+	preload("res://tools/content/tide_content.gd"),
+	preload("res://tools/content/dusk_content.gd"),
+]
 const MidwaterContent = preload("res://tools/content/midwater_content.gd")
 const EnemyRoles = preload("res://tools/content/enemy_roles.gd")
 const MiningContent = preload("res://tools/content/mining_content.gd")
@@ -78,12 +82,8 @@ func _init() -> void:
 	alchemy.build_items(_items)
 	var amber: AmberContent = AmberContent.new(self)
 	amber.build_items(_items)
-	var skerry: SkerryContent = SkerryContent.new(self)
-	var maw: MawContent = MawContent.new(self)
-	var marches: MarchesContent = MarchesContent.new(self)
-	var rime: RimeContent = RimeContent.new(self)
-	var tide: TideContent = TideContent.new(self)
-	for land: Object in [skerry, maw, marches, rime, tide]:
+	var lands: Array = LANDS.map(func(land: GDScript) -> Object: return land.new(self))
+	for land: Object in lands:
 		land.call(&"build_items", _items)
 	var mining: MiningContent = MiningContent.new(self)
 	mining.build_items(_items)
@@ -110,13 +110,13 @@ func _init() -> void:
 	world.build_enemies()
 	world.apply_levels()
 	amber.build_enemies(_items)
-	for land: Object in [skerry, maw, marches, rime, tide]:
+	for land: Object in lands:
 		land.call(&"build_enemies")
 	var dungeons: Array[Object] = []
 	for script: GDScript in DungeonList.CONTENT:
 		dungeons.append(script.new(self))
 	_build_shops()
-	for land: Object in [amber, skerry, maw, marches, rime, tide]:
+	for land: Object in [amber] + lands:
 		land.call(&"build_shop", _items)
 	for dungeon: Object in dungeons:
 		dungeon.call(&"build_enemies")
@@ -130,11 +130,11 @@ func _init() -> void:
 	alchemy.build_rest(_items)
 	amber.build_crafting(_items)
 	leather.build_workbenches(_items)
-	for land: Object in [skerry, maw, marches, rime, tide]:
+	for land: Object in lands:
 		land.call(&"build_crafting", _items)
 	_build_quests()
 	world.build_quests(_items)
-	for land: Object in [amber, skerry, maw, marches, rime, tide]:
+	for land: Object in [amber] + lands:
 		land.call(&"build_quests", _items)
 	mining.build_veins(_items)
 	MidwaterContent.new(self).build(_items)

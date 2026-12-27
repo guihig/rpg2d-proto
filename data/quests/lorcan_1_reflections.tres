@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_edtb1"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_np2uq"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="3_d0k0d"]
+
+[sub_resource type="Resource" id="Resource_gpokq"]
+script = ExtResource("1_edtb1")
+target = &"reflection"
+count = 8
+label = "Reflections broken"
+
+[resource]
+script = ExtResource("3_d0k0d")
+id = &"lorcan_1_reflections"
+title = "Not Quite You"
+giver = "Skywatcher Lorcan"
+objectives = Array[ExtResource("1_edtb1")]([SubResource("Resource_gpokq")])
+offer_lines = PackedStringArray("Hello again! ...Oh. You weren\'t here a minute ago?", "With a slightly nicer coat? I see. That\'s them.", "You walk past a piece of the sky, and it keeps you. Then it gets out, and it wants the rest.", "Eight. They fence very well. Exactly as well as you, I\'m afraid.", "But they start on the wrong foot.")
+reminder_lines = PackedStringArray("Eight reflections, in the Shatterfields. They raise the blade before they come.")
+complete_lines = PackedStringArray("Which one are you? No, wait. Raise your right hand. ...Good. Good! Welcome back.")
+reward_gold = 1300
+reward_xp = 3950
+reward_gear_rarity = 2
+reward_gear_tier = 4

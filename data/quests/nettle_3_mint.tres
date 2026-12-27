@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_xe2lu"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_edqea"]
+[ext_resource type="Resource" path="res://data/items/evening_cordial.tres" id="3_hn7oc"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="4_q7yci"]
+
+[sub_resource type="Resource" id="Resource_p8d1r"]
+script = ExtResource("1_xe2lu")
+kind = 1
+target = &"noonmint"
+count = 5
+label = "Noonmint"
+
+[resource]
+script = ExtResource("4_q7yci")
+id = &"nettle_3_mint"
+title = "It Must Have Fallen Somewhere"
+giver = "Nurse Nettle"
+objectives = Array[ExtResource("1_xe2lu")]([SubResource("Resource_p8d1r")])
+requires = Array[StringName]([&"nettle_2_mallow"])
+offer_lines = PackedStringArray("When it went dark, the sky cracked first.", "I heard it. Everybody says thunder. It wasn\'t thunder.", "The pieces came down in the west, and it\'s still that afternoon in them. Things grow there.", "Five noonmint. Herbalism 28. If you see a picnic in the glass, don\'t wave. It upsets them.")
+reminder_lines = PackedStringArray("Five noonmint, from the Shatterfields, in the west.")
+complete_lines = PackedStringArray("Oh, smell that. Cut grass. ...I\'d forgotten that there was cut grass.")
+reward_gold = 1350
+reward_xp = 4150
+reward_items = Array[ExtResource("2_edqea")]([ExtResource("3_hn7oc"), ExtResource("3_hn7oc")])
+reward_gear_tier = 4

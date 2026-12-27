@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_kks2n"]
+[ext_resource type="Resource" path="res://data/items/lampfish.tres" id="2_imc4q"]
+[ext_resource type="Resource" path="res://data/items/wicklily.tres" id="3_3lmtj"]
+[ext_resource type="Resource" path="res://data/items/onion.tres" id="4_kwcxu"]
+[ext_resource type="Resource" path="res://data/items/lampfish_flambe.tres" id="5_wdl4d"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_a8qgh"]
+
+[sub_resource type="Resource" id="Resource_deb0l"]
+script = ExtResource("1_kks2n")
+item = ExtResource("2_imc4q")
+
+[sub_resource type="Resource" id="Resource_dqans"]
+script = ExtResource("1_kks2n")
+item = ExtResource("3_3lmtj")
+
+[sub_resource type="Resource" id="Resource_cqerq"]
+script = ExtResource("1_kks2n")
+item = ExtResource("4_kwcxu")
+
+[resource]
+script = ExtResource("6_a8qgh")
+id = &"cook_lampfish_flambe"
+output = ExtResource("5_wdl4d")
+ingredients = Array[ExtResource("1_kks2n")]([SubResource("Resource_deb0l"), SubResource("Resource_dqans"), SubResource("Resource_cqerq")])
+skill = &"cooking"
+skill_level = 23
+xp = 150

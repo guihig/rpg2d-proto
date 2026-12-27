@@ -29,7 +29,8 @@ const ROWS: Array[Vector2i] = [
 	Vector2i(304, 312),
 	Vector2i(320, 328),
 	Vector2i(368, 376),
-	Vector2i(344, 352)
+	Vector2i(344, 352),
+	Vector2i(392, 400)
 ]
 ## Physics layer 1 = "world" (see [layer_names] in project.godot).
 const WORLD_LAYER: int = 1
@@ -293,6 +294,12 @@ func _add_scenery(tile_set: TileSet) -> void:
 			source.create_alternative_tile(slot, i + 1)
 			var data: TileData = source.get_tile_data(slot, i + 1)
 			_stand(data, kind, origin, reach, Scenery.JITTER[i])
+	var shine: CanvasItemMaterial = CanvasItemMaterial.new()
+	shine.light_mode = CanvasItemMaterial.LIGHT_MODE_UNSHADED
+	for name: StringName in Scenery.SHINING:
+		var slot: Vector2i = Scenery.slot(name)
+		for i: int in source.get_alternative_tiles_count(slot):
+			source.get_tile_data(slot, source.get_alternative_tile_id(slot, i)).material = shine
 	for ramp: StringName in Scenery.CLIFFS:
 		for y: int in Scenery.CLIFF_PHASE * Scenery.CLIFF_PHASE:
 			for x: int in 16:

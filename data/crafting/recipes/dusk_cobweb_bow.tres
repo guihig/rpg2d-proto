@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_mr5w3"]
+[ext_resource type="Resource" path="res://data/items/gloamiron_bar.tres" id="2_3vhb5"]
+[ext_resource type="Resource" path="res://data/items/mothmallow.tres" id="3_2jkil"]
+[ext_resource type="Resource" path="res://data/items/tideiron_bar.tres" id="4_eo85h"]
+[ext_resource type="Resource" path="res://data/items/cobweb_bow.tres" id="5_2gexp"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_d0r74"]
+
+[sub_resource type="Resource" id="Resource_3ooxt"]
+script = ExtResource("1_mr5w3")
+item = ExtResource("2_3vhb5")
+count = 4
+
+[sub_resource type="Resource" id="Resource_p7sob"]
+script = ExtResource("1_mr5w3")
+item = ExtResource("3_2jkil")
+count = 4
+
+[sub_resource type="Resource" id="Resource_mj1jv"]
+script = ExtResource("1_mr5w3")
+item = ExtResource("4_eo85h")
+
+[resource]
+script = ExtResource("6_d0r74")
+id = &"dusk_cobweb_bow"
+output = ExtResource("5_2gexp")
+ingredients = Array[ExtResource("1_mr5w3")]([SubResource("Resource_3ooxt"), SubResource("Resource_p7sob"), SubResource("Resource_mj1jv")])
+gold_cost = 1700
+skill_level = 25
+xp = 2300

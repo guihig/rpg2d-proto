@@ -101,6 +101,26 @@ const TIDE_FISH: Array[Array] = [
 ]
 const TIDE_ROW: int = 343
 const TIDE_CELL: int = 12
+## The Duskmere's, from the same column of DUSK_ROW.
+const DUSK_FISH: Array[Array] = [
+	[&"lampfish", "Lampfish", 2, 104, "It came up to the lantern to ask if it was its mother."],
+	[&"starcarp", "Starcarp", 2, 136, "Swims where the stars are. There is one fewer now."],
+	[
+		&"panefish",
+		"Panefish",
+		2,
+		170,
+		"You can see right through it, and out the other side it is June."
+	],
+	[
+		&"the_quiet_one",
+		"The Quiet One",
+		3,
+		390,
+		"It did not splash. It did not pull. It is looking at you."
+	],
+]
+const DUSK_ROW: int = 401
 ## Water -> [fish, fishing level, xp, weight next to the main fish's 100, always fights,
 ## strength, only at night].
 const ALSO: Dictionary[StringName, Array] = {
@@ -172,6 +192,9 @@ const ALSO: Dictionary[StringName, Array] = {
 	&"fish_ray": [[&"reef_wrasse", 17, 165, 30.0, false, 1.6, false]],
 	&"fish_grouper": [[&"nobodys_supper", 26, 540, 8.0, true, 2.6, false]],
 	&"fish_supper": [[&"rust_grouper", 24, 300, 90.0, false, 1.8, false]],
+	&"fish_starcarp": [[&"lampfish", 23, 280, 30.0, false, 1.8, false]],
+	&"fish_panefish": [[&"the_quiet_one", 30, 740, 8.0, true, 2.8, false]],
+	&"fish_quiet": [[&"starcarp", 26, 350, 90.0, false, 1.9, false]],
 }
 ## [id, name, rarity, value, speed, chance of one more, other finds, stands lava, text]
 const RODS: Array[Array] = [
@@ -222,10 +245,23 @@ const RODS: Array[Array] = [
 		true,
 		"The hook finds the bottom by itself, and asks around."
 	],
+	[
+		&"daysilver_rod",
+		"Daysilver Rod",
+		3,
+		3000,
+		2.2,
+		0.6,
+		7.0,
+		true,
+		"Good for night fishing. Good for nothing else, down here."
+	],
 ]
 ## Drawn away from the others.
 const ROD_ICONS: Dictionary[StringName, Vector2i] = {
-	&"kingsilver_rod": Vector2i(13, 272), &"nadir_rod": Vector2i(13, 353)
+	&"kingsilver_rod": Vector2i(13, 272),
+	&"nadir_rod": Vector2i(13, 353),
+	&"daysilver_rod": Vector2i(13, 402)
 }
 ## For the forges: [output, blacksmithing level, gold, xp, {material: count}].
 const HAVEN_RODS: Array[Array] = [
@@ -242,6 +278,7 @@ const AMBER: Vector2i = Vector2i(25, 70)
 const MARCHES: Vector2i = Vector2i(50, 120)
 const RIME: Vector2i = Vector2i(55, 125)
 const TIDE: Vector2i = Vector2i(80, 170)
+const DUSK: Vector2i = Vector2i(120, 250)
 ## [id, fish, fishing level, xp, chance of a fight, strength, gem, gold, bag, light]
 const WATERS: Array[Array] = [
 	[&"fish_dace", &"meadow_dace", 1, 10, BIG_CHANCE, 1.0, &"garnet", HOME, &"linen_pouch"],
@@ -295,6 +332,10 @@ const WATERS: Array[Array] = [
 	[&"fish_ray", &"pearl_ray", 19, 210, 0.2, 1.8, &"jacinth", TIDE, &"delvers_pack"],
 	[&"fish_grouper", &"rust_grouper", 23, 290, 0.25, 1.9, &"aquamarine", TIDE, &"delvers_pack"],
 	[&"fish_supper", &"nobodys_supper", 26, 560, 1.0, 2.6, &"aquamarine", TIDE, &"delvers_pack"],
+	[&"fish_lampfish", &"lampfish", 22, 270, 0.2, 1.9, &"aquamarine", DUSK, &"delvers_pack"],
+	[&"fish_starcarp", &"starcarp", 25, 340, 0.2, 2.0, &"dusk_opal", DUSK, &"delvers_pack"],
+	[&"fish_panefish", &"panefish", 28, 430, 0.25, 2.1, &"dusk_opal", DUSK, &"delvers_pack"],
+	[&"fish_quiet", &"the_quiet_one", 30, 760, 1.0, 2.8, &"dusk_opal", DUSK, &"delvers_pack"],
 ]
 ## A soft light where it is dark: water -> color.
 const GLOW: Dictionary[StringName, Color] = {
@@ -441,6 +482,8 @@ func build_items(items: Dictionary[StringName, ItemData]) -> void:
 		_build_fish(items, RIME_FISH[i], MAW_CELL + i, RIME_ROW)
 	for i: int in TIDE_FISH.size():
 		_build_fish(items, TIDE_FISH[i], TIDE_CELL + i, TIDE_ROW)
+	for i: int in DUSK_FISH.size():
+		_build_fish(items, DUSK_FISH[i], TIDE_CELL + i, DUSK_ROW)
 
 
 func build_waters(items: Dictionary[StringName, ItemData]) -> void:

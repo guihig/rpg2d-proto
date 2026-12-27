@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_hfl8t"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_cm8sh"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_mklre"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_cgmds"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mo1tn"]
+atlas = ExtResource("2_cm8sh")
+region = Rect2(16, 6480, 16, 16)
+
+[sub_resource type="Resource" id="Resource_1lr0a"]
+script = ExtResource("3_mklre")
+stat = &"magic"
+flat = 30.0
+
+[sub_resource type="Resource" id="Resource_pknh2"]
+script = ExtResource("3_mklre")
+stat = &"crit_multiplier"
+flat = 0.2
+
+[resource]
+script = ExtResource("4_cgmds")
+weapon_type = &"staff"
+modifiers = Array[ExtResource("3_mklre")]([SubResource("Resource_1lr0a"), SubResource("Resource_pknh2")])
+affix_pool = ExtResource("1_hfl8t")
+tier = 4
+id = &"silk_distaff"
+display_name = "Silk Distaff"
+icon = SubResource("AtlasTexture_mo1tn")
+rarity = 2
+value = 240
+description = "It winds in whatever stands too near."

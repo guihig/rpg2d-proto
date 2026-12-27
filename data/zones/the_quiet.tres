@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ZoneData" format=3]
+
+[ext_resource type="Script" path="res://src/world/overworld/zone_data.gd" id="1_fcygr"]
+
+[resource]
+script = ExtResource("1_fcygr")
+id = &"the_quiet"
+display_name = "The Quiet"
+hearts = PackedVector3Array(-150, 62, 36, -106, 56, 40, -60, 58, 34, -85, 8, 22)
+label = Vector2i(-120, 80)
+level_min = 30
+level_max = 33
+tint = Color(1.15, 1.12, 1.05, 1)
+fog = 0.35
+dark = 0.95

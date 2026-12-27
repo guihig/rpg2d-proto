@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_qdttd"]
+[ext_resource type="Resource" path="res://data/items/motheaten_hide.tres" id="2_hx370"]
+[ext_resource type="Resource" path="res://data/items/wicklily.tres" id="3_crcpd"]
+[ext_resource type="Resource" path="res://data/items/lamplighter_mantle.tres" id="4_2mvh3"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="5_jm6bs"]
+
+[sub_resource type="Resource" id="Resource_5e1kt"]
+script = ExtResource("1_qdttd")
+item = ExtResource("2_hx370")
+count = 3
+
+[sub_resource type="Resource" id="Resource_t878m"]
+script = ExtResource("1_qdttd")
+item = ExtResource("3_crcpd")
+count = 3
+
+[resource]
+script = ExtResource("5_jm6bs")
+id = &"dusk_lamplighter_mantle"
+output = ExtResource("4_2mvh3")
+ingredients = Array[ExtResource("1_qdttd")]([SubResource("Resource_5e1kt"), SubResource("Resource_t878m")])
+gold_cost = 1000
+skill = &"leatherworking"
+skill_level = 23
+xp = 1500

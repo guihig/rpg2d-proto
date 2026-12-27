@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_4qosn"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_i4pxf"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_qfhp8"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_tac3p"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cxm3i"]
+atlas = ExtResource("2_i4pxf")
+region = Rect2(80, 6464, 16, 16)
+
+[sub_resource type="Resource" id="Resource_opmm3"]
+script = ExtResource("3_qfhp8")
+stat = &"magic"
+flat = 24.0
+
+[resource]
+script = ExtResource("4_tac3p")
+weapon_type = &"staff"
+modifiers = Array[ExtResource("3_qfhp8")]([SubResource("Resource_opmm3")])
+affix_pool = ExtResource("1_4qosn")
+tier = 4
+id = &"tall_candle"
+display_name = "Tall Candle"
+icon = SubResource("AtlasTexture_cxm3i")
+rarity = 1
+value = 80
+description = "It has burned for six years and is not noticeably shorter."

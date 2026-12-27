@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Resource" path="res://data/loot_tables/veilspinner.tres" id="1_6b826"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_uqjaq"]
+[ext_resource type="Script" path="res://src/entities/enemies/enemy_data.gd" id="3_io7od"]
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="4_kem2n"]
+[ext_resource type="Resource" path="res://data/spells/mend_and_make_do.tres" id="5_kem2n"]
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="5_xpnfk"]
+[ext_resource type="Resource" path="res://data/spells/weave.tres" id="6_xpnfk"]
+[ext_resource type="Resource" path="res://data/spells/stitch.tres" id="7_pva5s"]
+
+[sub_resource type="Resource" id="Resource_pva5s"]
+script = ExtResource("5_xpnfk")
+max_hp = 895
+attack = 18
+defense = 12
+move_speed = 40.0
+crit_chance = 0.0
+
+[resource]
+script = ExtResource("3_io7od")
+id = &"veilspinner"
+display_name = "Veilspinner"
+roles = 4
+voice = &"critter"
+stats = SubResource("Resource_pva5s")
+xp = 125
+skill_xp_scale = 0.13
+level = 27
+loot_table = ExtResource("1_6b826")
+gold_min = 28
+gold_max = 52
+gold_chance = 0.6
+aggro_range = 160.0
+leash_range = 265.0
+attack_range = 148.0
+attack_cooldown = 1.5
+preferred_distance = 103.0
+spells = Array[ExtResource("4_kem2n")]([ExtResource("5_kem2n"), ExtResource("6_xpnfk"), ExtResource("7_pva5s")])

@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_27q24"]
+[ext_resource type="Resource" path="res://data/items/motheaten_hide.tres" id="2_ewfxs"]
+[ext_resource type="Resource" path="res://data/items/mothmallow.tres" id="3_ywgxl"]
+[ext_resource type="Resource" path="res://data/items/mothwing_boots.tres" id="4_1tdxh"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="5_721qk"]
+
+[sub_resource type="Resource" id="Resource_47ls6"]
+script = ExtResource("1_27q24")
+item = ExtResource("2_ewfxs")
+count = 4
+
+[sub_resource type="Resource" id="Resource_cnd85"]
+script = ExtResource("1_27q24")
+item = ExtResource("3_ywgxl")
+count = 3
+
+[resource]
+script = ExtResource("5_721qk")
+id = &"dusk_mothwing_boots"
+output = ExtResource("4_1tdxh")
+ingredients = Array[ExtResource("1_27q24")]([SubResource("Resource_47ls6"), SubResource("Resource_cnd85")])
+gold_cost = 1700
+skill = &"leatherworking"
+skill_level = 25
+xp = 2300

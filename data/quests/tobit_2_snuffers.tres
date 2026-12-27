@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_forjf"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_esqr7"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="3_0nuy1"]
+
+[sub_resource type="Resource" id="Resource_7je31"]
+script = ExtResource("1_forjf")
+target = &"snuffer"
+count = 6
+label = "Snuffers put out"
+
+[sub_resource type="Resource" id="Resource_1tea5"]
+script = ExtResource("1_forjf")
+kind = 2
+target = &"lit_lamp"
+count = 3
+label = "Cold lamps lit"
+
+[resource]
+script = ExtResource("3_0nuy1")
+id = &"tobit_2_snuffers"
+title = "Good Night, Good Night"
+giver = "Old Tobit"
+objectives = Array[ExtResource("1_forjf")]([SubResource("Resource_7je31"), SubResource("Resource_1tea5")])
+requires = Array[StringName]([&"tobit_1_gulls"])
+offer_lines = PackedStringArray("I\'ve lit this lamp fourteen thousand times. You\'d think it\'d be enough to have done it once.", "But they come behind me with the brass hats on. The snuffers. They think they\'re helping.", "Six of them. Break off the smoke before it\'s all around you.", "And light three more, for spite.")
+reminder_lines = PackedStringArray("Six snuffers. Interrupt the smoke. And light three cold lamps.")
+complete_lines = PackedStringArray("You know what one said to me?", "\'You must be tired.\' And do you know, I was. That\'s how it starts.")
+reward_gold = 900
+reward_xp = 2600
+reward_gear_rarity = 2
+reward_gear_tier = 4

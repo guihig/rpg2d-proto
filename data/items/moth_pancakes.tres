@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="MealData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="1_qpqrg"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="2_yhnqw"]
+[ext_resource type="Script" path="res://src/items/cooking/meal_data.gd" id="3_q3na1"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sqsn6"]
+atlas = ExtResource("1_qpqrg")
+region = Rect2(64, 6448, 16, 16)
+
+[sub_resource type="Resource" id="Resource_yvufd"]
+script = ExtResource("2_yhnqw")
+stat = &"max_hp"
+flat = 26.0
+
+[sub_resource type="Resource" id="Resource_38n5y"]
+script = ExtResource("2_yhnqw")
+stat = &"defense"
+flat = 5.0
+
+[resource]
+script = ExtResource("3_q3na1")
+modifiers = Array[ExtResource("2_yhnqw")]([SubResource("Resource_yvufd"), SubResource("Resource_38n5y")])
+id = &"moth_pancakes"
+display_name = "Moth Pancakes"
+icon = SubResource("AtlasTexture_sqsn6")
+rarity = 2
+stack_size = 10
+value = 190
+description = "Very light. Weigh them down with something."

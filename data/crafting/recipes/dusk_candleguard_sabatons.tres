@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_dpdk6"]
+[ext_resource type="Resource" path="res://data/items/gloamiron_bar.tres" id="2_r3f7y"]
+[ext_resource type="Resource" path="res://data/items/mothmallow.tres" id="3_mqvae"]
+[ext_resource type="Resource" path="res://data/items/tideiron_bar.tres" id="4_0gpk1"]
+[ext_resource type="Resource" path="res://data/items/candleguard_sabatons.tres" id="5_uv88i"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_gy5pd"]
+
+[sub_resource type="Resource" id="Resource_3lo6m"]
+script = ExtResource("1_dpdk6")
+item = ExtResource("2_r3f7y")
+count = 4
+
+[sub_resource type="Resource" id="Resource_7xxvb"]
+script = ExtResource("1_dpdk6")
+item = ExtResource("3_mqvae")
+count = 4
+
+[sub_resource type="Resource" id="Resource_sdsc5"]
+script = ExtResource("1_dpdk6")
+item = ExtResource("4_0gpk1")
+
+[resource]
+script = ExtResource("6_gy5pd")
+id = &"dusk_candleguard_sabatons"
+output = ExtResource("5_uv88i")
+ingredients = Array[ExtResource("1_dpdk6")]([SubResource("Resource_3lo6m"), SubResource("Resource_7xxvb"), SubResource("Resource_sdsc5")])
+gold_cost = 1700
+skill_level = 25
+xp = 2300

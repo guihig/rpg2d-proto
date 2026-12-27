@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="RecipeBook" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="1_ldjpx"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/dusk_brew_pearl_cordial.tres" id="2_hmqli"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/dusk_brew_deepwater_elixir.tres" id="3_r7ux3"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/dusk_brew_evening_cordial.tres" id="4_fb2cc"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/dusk_brew_quiet_elixir.tres" id="5_vtrni"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_book.gd" id="6_rai0d"]
+
+[resource]
+script = ExtResource("6_rai0d")
+id = &"dusk_cauldron"
+display_name = "Nurse Nettle's Cauldron"
+skill = &"alchemy"
+greeting = "Stir until it glows. If it doesn't glow, stir until you don't mind."
+recipes = Array[ExtResource("1_ldjpx")]([ExtResource("2_hmqli"), ExtResource("3_r7ux3"), ExtResource("4_fb2cc"), ExtResource("5_vtrni")])

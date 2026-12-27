@@ -27,6 +27,8 @@ extends RefCounted
 ##           packed snow and storm frost, rows 308 and 310-312: their plateaus
 ##   rows 344 / 349: coral sand (the Undertide's ground), rows 345-347: pearl sand, wreck
 ##           silt and ooze, rows 348 and 350-352: their plateaus
+##   rows 392 / 397: dusk grass (the Duskmere's ground), rows 393-395: dim moss, glass
+##           dust and hush ash, rows 396 and 398-400: their plateaus
 ##   rows 100-101 / 105-106: rock and cobbles of the Sunken Cistern, 102-103 /
 ##           107-108: of the Hourglass Tombs, row 104: their plain tiles (THEMES);
 ##   rows 152-153 / 157-158: of the Drowned Belfry, 154-155 / 159-160: of the
@@ -109,6 +111,14 @@ const CORALSAND_PLATEAU_ROW: int = 348
 const PEARLSAND_PLATEAU_ROW: int = 350
 const WRECKSILT_PLATEAU_ROW: int = 351
 const OOZE_PLATEAU_ROW: int = 352
+const DUSKGRASS_ROW: int = 392
+const MOSSDIM_ROW: int = 393
+const GLASSDUST_ROW: int = 394
+const HUSHASH_ROW: int = 395
+const DUSKGRASS_PLATEAU_ROW: int = 396
+const MOSSDIM_PLATEAU_ROW: int = 398
+const GLASSDUST_PLATEAU_ROW: int = 399
+const HUSHASH_PLATEAU_ROW: int = 400
 const CORALSAND: Array[String] = [
 	"coralsand0", "coralsand1", "coralsand2", "coralsand3", "coralsand4"
 ]
@@ -119,6 +129,14 @@ const WRECKSILT: Array[String] = [
 	"wrecksilt0", "wrecksilt1", "wrecksilt2", "wrecksilt3", "wrecksilt4"
 ]
 const OOZE: Array[String] = ["ooze0", "ooze1", "ooze2", "ooze3", "ooze4"]
+const DUSKGRASS: Array[String] = [
+	"duskgrass0", "duskgrass1", "duskgrass2", "duskgrass3", "duskgrass4"
+]
+const MOSSDIM: Array[String] = ["mossdim0", "mossdim1", "mossdim2", "mossdim3", "mossdim4"]
+const GLASSDUST: Array[String] = [
+	"glassdust0", "glassdust1", "glassdust2", "glassdust3", "glassdust4"
+]
+const HUSHASH: Array[String] = ["hushash0", "hushash1", "hushash2", "hushash3", "hushash4"]
 const AUBURN_ROW: int = 256
 const STUBBLE_ROW: int = 257
 const CROWSOIL_ROW: int = 258
@@ -137,7 +155,19 @@ const RED: Array[String] = ["redearth0", "redearth1", "redearth2", "redearth3", 
 const OASIS: Array[String] = ["oasis0", "oasis1", "oasis2", "oasis3", "oasis4"]
 ## Grounds without blades: the wind draws ripples in them.
 const BARE: Array[Array] = [
-	SAND, RED, SHINGLE, SNOW, LAKEICE, STAIRSNOW, STORMFROST, CORALSAND, PEARLSAND, WRECKSILT, OOZE
+	SAND,
+	RED,
+	SHINGLE,
+	SNOW,
+	LAKEICE,
+	STAIRSNOW,
+	STORMFROST,
+	CORALSAND,
+	PEARLSAND,
+	WRECKSILT,
+	OOZE,
+	GLASSDUST,
+	HUSHASH
 ]
 const CLIFF: int = 8
 ## Dungeons with stone of their own: the cave's rock, cobbles and floor in the ramp
@@ -188,6 +218,7 @@ func paint() -> void:
 			_grass(mask, AUBURN_ROW + shift, AUBURN)
 			_grass(mask, SNOW_ROW + shift, SNOW)
 			_grass(mask, CORALSAND_ROW + shift, CORALSAND)
+			_grass(mask, DUSKGRASS_ROW + shift, DUSKGRASS)
 	_salt = 0
 	for mask: int in 16:
 		_plateau(Vector2i(mask, PLATEAU_ROW), mask, GRASS)
@@ -223,6 +254,13 @@ func paint() -> void:
 		_plateau(Vector2i(mask, PEARLSAND_PLATEAU_ROW), mask, PEARLSAND)
 		_plateau(Vector2i(mask, WRECKSILT_PLATEAU_ROW), mask, WRECKSILT)
 		_plateau(Vector2i(mask, OOZE_PLATEAU_ROW), mask, OOZE)
+		_grass(mask, MOSSDIM_ROW, MOSSDIM)
+		_grass(mask, GLASSDUST_ROW, GLASSDUST)
+		_grass(mask, HUSHASH_ROW, HUSHASH)
+		_plateau(Vector2i(mask, DUSKGRASS_PLATEAU_ROW), mask, DUSKGRASS)
+		_plateau(Vector2i(mask, MOSSDIM_PLATEAU_ROW), mask, MOSSDIM)
+		_plateau(Vector2i(mask, GLASSDUST_PLATEAU_ROW), mask, GLASSDUST)
+		_plateau(Vector2i(mask, HUSHASH_PLATEAU_ROW), mask, HUSHASH)
 		_grass(mask, STUBBLE_ROW, STUBBLE)
 		_grass(mask, CROWSOIL_ROW, CROWSOIL)
 		_grass(mask, CRIMSON_ROW, CRIMSON)
