@@ -101,6 +101,14 @@ const TIDE_FISH: Array[Array] = [
 ]
 const TIDE_ROW: int = 343
 const TIDE_CELL: int = 12
+## The Duskmere's, from the first column of DUSK_ROW.
+const DUSK_FISH: Array[Array] = [
+	[&"lampfish", "Lampfish", 1, 140, "It carries its own light. It will not share it."],
+	[&"mothcarp", "Mothcarp", 2, 170, "It rises to anything bright, and it is always sorry."],
+	[&"glass_eel", "Glass Eel", 2, 220, "You can see right through it. It prefers you didn't."],
+	[&"stillfin", "Stillfin", 3, 300, "It has never once made a splash. It isn't going to start."],
+]
+const DUSK_ROW: int = 402
 ## Water -> [fish, fishing level, xp, weight next to the main fish's 100, always fights,
 ## strength, only at night].
 const ALSO: Dictionary[StringName, Array] = {
@@ -172,6 +180,8 @@ const ALSO: Dictionary[StringName, Array] = {
 	&"fish_ray": [[&"reef_wrasse", 17, 165, 30.0, false, 1.6, false]],
 	&"fish_grouper": [[&"nobodys_supper", 26, 540, 8.0, true, 2.6, false]],
 	&"fish_supper": [[&"rust_grouper", 24, 300, 90.0, false, 1.8, false]],
+	&"fish_mothcarp": [[&"lampfish", 22, 300, 30.0, false, 2.0, false]],
+	&"fish_stillfin": [[&"glass_eel", 28, 430, 20.0, true, 2.4, true]],
 }
 ## [id, name, rarity, value, speed, chance of one more, other finds, stands lava, text]
 const RODS: Array[Array] = [
@@ -242,6 +252,7 @@ const AMBER: Vector2i = Vector2i(25, 70)
 const MARCHES: Vector2i = Vector2i(50, 120)
 const RIME: Vector2i = Vector2i(55, 125)
 const TIDE: Vector2i = Vector2i(80, 170)
+const DUSK: Vector2i = Vector2i(100, 210)
 ## [id, fish, fishing level, xp, chance of a fight, strength, gem, gold, bag, light]
 const WATERS: Array[Array] = [
 	[&"fish_dace", &"meadow_dace", 1, 10, BIG_CHANCE, 1.0, &"garnet", HOME, &"linen_pouch"],
@@ -295,10 +306,16 @@ const WATERS: Array[Array] = [
 	[&"fish_ray", &"pearl_ray", 19, 210, 0.2, 1.8, &"jacinth", TIDE, &"delvers_pack"],
 	[&"fish_grouper", &"rust_grouper", 23, 290, 0.25, 1.9, &"aquamarine", TIDE, &"delvers_pack"],
 	[&"fish_supper", &"nobodys_supper", 26, 560, 1.0, 2.6, &"aquamarine", TIDE, &"delvers_pack"],
+	[&"fish_lampfish", &"lampfish", 22, 300, 0.2, 2.0, &"sunstone", DUSK, &"delvers_pack"],
+	[&"fish_mothcarp", &"mothcarp", 25, 360, 0.25, 2.1, &"sunstone", DUSK, &"delvers_pack"],
+	[&"fish_glasseel", &"glass_eel", 28, 430, 1.0, 2.4, &"sunstone", DUSK, &"delvers_pack"],
+	[&"fish_stillfin", &"stillfin", 30, 520, 0.25, 2.6, &"sunstone", DUSK, &"delvers_pack"],
 ]
 ## A soft light where it is dark: water -> color.
 const GLOW: Dictionary[StringName, Color] = {
-	&"fish_moon_eel": Color(0.6, 0.8, 1.0, 0.7), &"fish_carp": Color(0.6, 0.9, 1.0, 0.5)
+	&"fish_moon_eel": Color(0.6, 0.8, 1.0, 0.7),
+	&"fish_carp": Color(0.6, 0.9, 1.0, 0.5),
+	&"fish_lampfish": Color(1.0, 0.8, 0.45, 0.6),
 }
 const NIGHT_ONLY: Array[StringName] = [&"fish_moon_eel"]
 const HOT: Array[StringName] = [&"fish_cinderfin"]
@@ -441,6 +458,8 @@ func build_items(items: Dictionary[StringName, ItemData]) -> void:
 		_build_fish(items, RIME_FISH[i], MAW_CELL + i, RIME_ROW)
 	for i: int in TIDE_FISH.size():
 		_build_fish(items, TIDE_FISH[i], TIDE_CELL + i, TIDE_ROW)
+	for i: int in DUSK_FISH.size():
+		_build_fish(items, DUSK_FISH[i], i, DUSK_ROW)
 
 
 func build_waters(items: Dictionary[StringName, ItemData]) -> void:

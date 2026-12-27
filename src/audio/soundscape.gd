@@ -59,6 +59,11 @@ const PLACES: Dictionary[StringName, Array] = {
 	&"pearlfields": [&"undersea", &"undersea", &"sand"],
 	&"wreckwall": [&"undersea", &"undersea", &"sand"],
 	&"long_trench": [&"undersea", &"undersea", &"sand"],
+	&"lampwick": [&"night", &"night", &"stone"],
+	&"lanternless_shore": [&"shore", &"shore", &"sand"],
+	&"mothwood": [&"night", &"night", &"grass"],
+	&"shatterfields": [&"ridge", &"ridge", &"stone"],
+	&"the_quiet": [&"deep", &"deep", &"grass"],
 	&"home": [&"meadow", &"night", &"wood"],
 	&"burrows": [&"cave", &"cave", &"stone"],
 	&"hollow": [&"cave", &"cave", &"stone"],
@@ -92,6 +97,8 @@ const SHARED: Dictionary[StringName, StringName] = {
 	&"stormcrown": &"white_stair",
 	&"coral_steps": &"hangwater",
 	&"wreckwall": &"long_trench",
+	&"lanternless_shore": &"lampwick",
+	&"shatterfields": &"the_quiet",
 }
 ## Regions that keep their own music at night (they are dark enough by day).
 const OWN_NIGHTS: Array[StringName] = [
@@ -108,7 +115,12 @@ const OWN_NIGHTS: Array[StringName] = [
 	&"white_stair",
 	&"stormcrown",
 	&"wreckwall",
-	&"long_trench"
+	&"long_trench",
+	&"lampwick",
+	&"lanternless_shore",
+	&"mothwood",
+	&"shatterfields",
+	&"the_quiet"
 ]
 
 var mix: SoundMix

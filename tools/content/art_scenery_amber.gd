@@ -714,6 +714,13 @@ func _sail_sign(sign: StringName, at: Vector2, cloth: Color) -> Color:
 				cloth = Color("c83a40") if at.x < 4.0 else Color("8c1e34")
 			if absf(at.x - 2.0) < 4.0 and absf(at.y + 13.0) < 2.5:
 				cloth = Color("5f9a5c")
+		&"lantern":
+			if absf(at.x) < 6.0 and at.y > -8.0 and at.y < 8.0:
+				cloth = (
+					Color("ffcf6a") if absf(at.x) < 4.0 and absf(at.y) < 6.0 else Color("1c1a28")
+				)
+			if absf(at.x) < 4.0 and absf(at.y + 10.0) < 2.0:
+				cloth = Color("1c1a28")
 		&"wave":
 			if d < 13.0 and posmod(int(at.y + 2.5 * sin(at.x * 0.55)), 8) < 3:
 				return Color("f4ecd8")

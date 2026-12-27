@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_i5p3h"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_s5w5e"]
+[ext_resource type="Resource" path="res://data/items/nadir_bar.tres" id="3_6ak6f"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="4_61slg"]
+
+[sub_resource type="Resource" id="Resource_5ny54"]
+script = ExtResource("1_i5p3h")
+kind = 1
+target = &"nadir_ore"
+count = 6
+label = "Nadir ore"
+
+[resource]
+script = ExtResource("4_61slg")
+id = &"brannoc_1_nadir"
+title = "Heavy Enough"
+giver = "Brannoc Soot"
+objectives = Array[ExtResource("1_i5p3h")]([SubResource("Resource_5ny54")])
+offer_lines = PackedStringArray("Iron\'s the same in the dark. You know what isn\'t? The things you hit with it.", "I want something with weight. Nadir. It turns up in the Shatterfields and the Quiet,", "where the sun went in deep. Six chunks. Mining 25.")
+reminder_lines = PackedStringArray("Six nadir ore, from the veins of the Shatterfields and the Quiet.")
+complete_lines = PackedStringArray("Feel that. It\'s heavier than it looks. That\'s how I like my customers, too.")
+reward_gold = 1300
+reward_xp = 3800
+reward_items = Array[ExtResource("2_s5w5e")]([ExtResource("3_6ak6f"), ExtResource("3_6ak6f")])
+reward_gear_rarity = 2
+reward_gear_tier = 4

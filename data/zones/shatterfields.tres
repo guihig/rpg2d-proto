@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ZoneData" format=3]
+
+[ext_resource type="Script" path="res://src/world/overworld/zone_data.gd" id="1_p4j4x"]
+
+[resource]
+script = ExtResource("1_p4j4x")
+id = &"shatterfields"
+display_name = "The Shatterfields"
+hearts = PackedVector3Array(106, 26, 36, 148, 52, 32, 120, -14, 24)
+label = Vector2i(150, 62)
+level_min = 28
+level_max = 31
+tint = Color(0.8, 0.72, 0.96, 1)
+fog = 0.05
+dusk = 0.85

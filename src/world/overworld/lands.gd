@@ -28,7 +28,7 @@ const ALL: Dictionary[StringName, Dictionary] = {
 		"port": "the old ferry, east of Haven",
 		"levels": Vector2i(1, 9),
 		"chart": Vector2(70, 92),
-		"near": [&"skerrows", &"amberlands"],
+		"near": [&"skerrows", &"amberlands", &"duskmere"],
 	},
 	&"skerrows":
 	{
@@ -68,7 +68,7 @@ const ALL: Dictionary[StringName, Dictionary] = {
 		"port": "Windfall",
 		"levels": Vector2i(13, 25),
 		"chart": Vector2(142, 158),
-		"near": [&"amberlands", &"greenmaw", &"rimelands"],
+		"near": [&"amberlands", &"greenmaw", &"rimelands", &"duskmere"],
 	},
 	&"rimelands":
 	{
@@ -89,6 +89,16 @@ const ALL: Dictionary[StringName, Dictionary] = {
 		"levels": Vector2i(16, 29),
 		"chart": Vector2(250, 94),
 		"near": [&"greenmaw", &"amberlands"],
+	},
+	&"duskmere":
+	{
+		"name": "The Duskmere",
+		"scene": "res://src/world/overworld/duskmere.tscn",
+		"picture": "res://assets/sprites/world_map_duskmere.png",
+		"port": "Lampwick",
+		"levels": Vector2i(22, 32),
+		"chart": Vector2(70, 160),
+		"near": [&"russet_marches", &"hearthlands"],
 	},
 	&"midwater":
 	{

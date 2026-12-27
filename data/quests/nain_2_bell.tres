@@ -1,0 +1,40 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_s2y65"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_kx1f7"]
+[ext_resource type="Resource" path="res://data/items/bottled_morning.tres" id="3_yb3l5"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="4_0js7o"]
+
+[sub_resource type="Resource" id="Resource_yuwfp"]
+script = ExtResource("1_s2y65")
+kind = 2
+target = &"unrung_bell"
+label = "Reach the Unrung Bell"
+
+[sub_resource type="Resource" id="Resource_sjvrw"]
+script = ExtResource("1_s2y65")
+target = &"unbell"
+count = 5
+label = "Unbells broken"
+
+[sub_resource type="Resource" id="Resource_uxlx2"]
+script = ExtResource("1_s2y65")
+target = &"mute_choir"
+count = 5
+label = "Mute choirs stopped"
+
+[resource]
+script = ExtResource("4_0js7o")
+id = &"nain_2_bell"
+title = "The Unrung Bell"
+giver = "Whisperer Nain"
+objectives = Array[ExtResource("1_s2y65")]([SubResource("Resource_yuwfp"), SubResource("Resource_sjvrw"), SubResource("Resource_uxlx2")])
+requires = Array[StringName]([&"nain_1_hush"])
+offer_lines = PackedStringArray("(She writes:) There\'s a bell in the east. Nobody has ever rung it. Sound ends there.", "(She writes:) The choir sings to it. Nothing comes out. But the nothing hurts.", "(She writes:) Stop them mid-song. Break the little bells. Then look at the big one.")
+reminder_lines = PackedStringArray("East to the Unrung Bell. Five unbells, five mute choirs: stop every song.")
+complete_lines = PackedStringArray("(She writes:) The tongue was tied up? With rope? From the inside.", "(She writes:) Then someone wanted it quiet. And the Last Lantern is just north of it.")
+reward_gold = 1700
+reward_xp = 5400
+reward_items = Array[ExtResource("2_kx1f7")]([ExtResource("3_yb3l5")])
+reward_gear_rarity = 3
+reward_gear_tier = 4

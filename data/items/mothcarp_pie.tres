@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="MealData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="1_87a1k"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="2_f1hq0"]
+[ext_resource type="Script" path="res://src/items/cooking/meal_data.gd" id="3_dsrrl"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_103g1"]
+atlas = ExtResource("1_87a1k")
+region = Rect2(144, 6432, 16, 16)
+
+[sub_resource type="Resource" id="Resource_ubuad"]
+script = ExtResource("2_f1hq0")
+stat = &"attack"
+flat = 8.0
+
+[sub_resource type="Resource" id="Resource_1624k"]
+script = ExtResource("2_f1hq0")
+stat = &"max_hp"
+flat = 14.0
+
+[resource]
+script = ExtResource("3_dsrrl")
+modifiers = Array[ExtResource("2_f1hq0")]([SubResource("Resource_ubuad"), SubResource("Resource_1624k")])
+id = &"mothcarp_pie"
+display_name = "Mothcarp Pie"
+icon = SubResource("AtlasTexture_103g1")
+rarity = 2
+stack_size = 10
+value = 297
+description = "Leave the window shut while it cools, or the moths will have it."

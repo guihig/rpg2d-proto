@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_27kgd"]
+[ext_resource type="Resource" path="res://data/items/stillfin.tres" id="2_x6rqt"]
+[ext_resource type="Resource" path="res://data/items/glass_eel.tres" id="3_ju234"]
+[ext_resource type="Resource" path="res://data/items/mutecap.tres" id="4_1gw50"]
+[ext_resource type="Resource" path="res://data/items/quiet_supper.tres" id="5_1vni1"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_mxqgh"]
+
+[sub_resource type="Resource" id="Resource_w5dya"]
+script = ExtResource("1_27kgd")
+item = ExtResource("2_x6rqt")
+
+[sub_resource type="Resource" id="Resource_dtyvr"]
+script = ExtResource("1_27kgd")
+item = ExtResource("3_ju234")
+
+[sub_resource type="Resource" id="Resource_l6fhg"]
+script = ExtResource("1_27kgd")
+item = ExtResource("4_1gw50")
+
+[resource]
+script = ExtResource("6_mxqgh")
+id = &"cook_quiet_supper"
+output = ExtResource("5_1vni1")
+ingredients = Array[ExtResource("1_27kgd")]([SubResource("Resource_w5dya"), SubResource("Resource_dtyvr"), SubResource("Resource_l6fhg")])
+skill = &"cooking"
+skill_level = 32
+xp = 204

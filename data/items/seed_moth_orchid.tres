@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="SeedData" format=3]
+
+[ext_resource type="Resource" path="res://data/items/moth_orchid.tres" id="1_rjsfo"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_5d1tc"]
+[ext_resource type="Script" path="res://src/home/garden/seed_data.gd" id="3_5x1f3"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nughy"]
+atlas = ExtResource("2_5d1tc")
+region = Rect2(80, 6432, 16, 16)
+
+[resource]
+script = ExtResource("3_5x1f3")
+plant_name = "Moth Orchid"
+crop = ExtResource("1_rjsfo")
+level = 25
+xp = 500
+hours = 24.0
+lands = Array[StringName]([&"duskmere"])
+only_there = true
+young = Rect2(240, 2864, 16, 16)
+ripe = Rect2(16, 6416, 16, 16)
+id = &"seed_moth_orchid"
+display_name = "Moth Orchid Bulbs"
+icon = SubResource("AtlasTexture_nughy")
+stack_size = 99
+value = 4

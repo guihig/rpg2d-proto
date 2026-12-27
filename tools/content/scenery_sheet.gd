@@ -13,7 +13,7 @@ const PATH: String = "res://assets/tilesets/scenery.png"
 ## The sheet's source id in world_tiles.tres (0 is world_atlas.png).
 const SOURCE: int = 1
 const TILE: int = 16
-const SHEET: Vector2i = Vector2i(32, 189)
+const SHEET: Vector2i = Vector2i(32, 224)
 
 const TREE_SIZE: Vector2i = Vector2i(3, 4)
 const PROP_SIZE: Vector2i = Vector2i(2, 2)
@@ -377,6 +377,55 @@ const SPRITES: Dictionary[StringName, Array] = {
 	&"plumb_weight": [Vector2i(27, 175), Vector2i(5, 7), Kind.HOUSE],
 	&"unsinkable": [Vector2i(0, 182), Vector2i(9, 7), Kind.HOUSE],
 	&"the_grate": [Vector2i(9, 182), Vector2i(9, 7), Kind.HOUSE],
+	# The Duskmere (art_scenery_dusk.gd).
+	&"wicktree_a": [Vector2i(0, 189), TREE_SIZE, Kind.TREE],
+	&"wicktree_b": [Vector2i(3, 189), TREE_SIZE, Kind.TREE],
+	&"lampstalk_a": [Vector2i(6, 189), TREE_SIZE, Kind.TREE],
+	&"lampstalk_b": [Vector2i(9, 189), TREE_SIZE, Kind.TREE],
+	&"mothtree_a": [Vector2i(12, 189), TREE_SIZE, Kind.TREE],
+	&"mothtree_b": [Vector2i(15, 189), TREE_SIZE, Kind.TREE],
+	&"shardspire_a": [Vector2i(18, 189), TREE_SIZE, Kind.TREE],
+	&"shardspire_b": [Vector2i(21, 189), TREE_SIZE, Kind.TREE],
+	&"hushwillow_a": [Vector2i(24, 189), TREE_SIZE, Kind.TREE],
+	&"hushwillow_b": [Vector2i(27, 189), TREE_SIZE, Kind.TREE],
+	&"cocoon_a": [Vector2i(0, 193), PROP_SIZE, Kind.SOLID],
+	&"cocoon_b": [Vector2i(2, 193), PROP_SIZE, Kind.SOLID],
+	&"sunshard_a": [Vector2i(4, 193), PROP_SIZE, Kind.SOLID],
+	&"sunshard_b": [Vector2i(6, 193), PROP_SIZE, Kind.SOLID],
+	&"deadlamp_a": [Vector2i(8, 193), PROP_SIZE, Kind.SOLID],
+	&"deadlamp_b": [Vector2i(10, 193), PROP_SIZE, Kind.SOLID],
+	&"duskstone_a": [Vector2i(12, 193), PROP_SIZE, Kind.SOLID],
+	&"duskstone_b": [Vector2i(14, 193), PROP_SIZE, Kind.SOLID],
+	&"glassstone_a": [Vector2i(16, 193), PROP_SIZE, Kind.SOLID],
+	&"glassstone_b": [Vector2i(18, 193), PROP_SIZE, Kind.SOLID],
+	&"stillbell_a": [Vector2i(20, 193), PROP_SIZE, Kind.SOLID],
+	&"candlecairn_a": [Vector2i(22, 193), PROP_SIZE, Kind.SOLID],
+	&"wickgrass_a": [Vector2i(0, 195), ONE, Kind.DECOR],
+	&"wickgrass_b": [Vector2i(1, 195), ONE, Kind.DECOR],
+	&"palefern_a": [Vector2i(2, 195), ONE, Kind.DECOR],
+	&"palefern_b": [Vector2i(3, 195), ONE, Kind.DECOR],
+	&"restingmoth_a": [Vector2i(4, 195), ONE, Kind.DECOR],
+	&"restingmoth_b": [Vector2i(5, 195), ONE, Kind.DECOR],
+	&"glassbits_a": [Vector2i(6, 195), ONE, Kind.DECOR],
+	&"glassbits_b": [Vector2i(7, 195), ONE, Kind.DECOR],
+	&"hushtuft_a": [Vector2i(8, 195), ONE, Kind.DECOR],
+	&"hushtuft_b": [Vector2i(9, 195), ONE, Kind.DECOR],
+	&"candlestub_a": [Vector2i(10, 195), ONE, Kind.DECOR],
+	&"candlestub_b": [Vector2i(11, 195), ONE, Kind.DECOR],
+	&"wickfloat_a": [Vector2i(12, 195), ONE, Kind.DECOR],
+	&"wickfloat_b": [Vector2i(13, 195), ONE, Kind.DECOR],
+	&"house_lamp": [Vector2i(0, 196), HOUSE_SIZE, Kind.HOUSE],
+	&"house_wickstone": [Vector2i(5, 196), HOUSE_SIZE, Kind.HOUSE],
+	&"house_cocoon": [Vector2i(10, 196), HOUSE_SIZE, Kind.HOUSE],
+	&"stall_lamp": [Vector2i(15, 196), STALL_SIZE, Kind.HOUSE],
+	&"lamppost": [Vector2i(18, 196), Vector2i(3, 5), Kind.HOUSE],
+	&"great_lantern": [Vector2i(21, 196), Vector2i(5, 7), Kind.HOUSE],
+	&"dead_lighthouse": [Vector2i(26, 196), Vector2i(5, 7), Kind.HOUSE],
+	&"ship_dusk": [Vector2i(0, 203), Vector2i(9, 7), Kind.HOUSE],
+	&"pale_mother": [Vector2i(9, 203), Vector2i(9, 7), Kind.HOUSE],
+	&"sun_crater": [Vector2i(18, 203), Vector2i(9, 7), Kind.HOUSE],
+	&"unrung_bell": [Vector2i(27, 203), Vector2i(5, 7), Kind.HOUSE],
+	&"last_lantern": [Vector2i(0, 210), Vector2i(9, 7), Kind.HOUSE],
 }
 ## The cells a house blocks: [columns, rows] up from its own cell.
 const FOOTPRINTS: Dictionary[StringName, Vector2i] = {
@@ -450,6 +499,18 @@ const FOOTPRINTS: Dictionary[StringName, Vector2i] = {
 	&"plumb_weight": Vector2i(3, 2),
 	&"unsinkable": Vector2i(9, 2),
 	&"the_grate": Vector2i(9, 5),
+	&"house_lamp": Vector2i(5, 2),
+	&"house_wickstone": Vector2i(5, 2),
+	&"house_cocoon": Vector2i(5, 2),
+	&"stall_lamp": Vector2i(3, 1),
+	&"lamppost": Vector2i(1, 1),
+	&"great_lantern": Vector2i(3, 2),
+	&"dead_lighthouse": Vector2i(3, 2),
+	&"ship_dusk": Vector2i(9, 2),
+	&"pale_mother": Vector2i(9, 2),
+	&"sun_crater": Vector2i(9, 2),
+	&"unrung_bell": Vector2i(5, 2),
+	&"last_lantern": Vector2i(9, 2),
 }
 
 ## Entrances (TravelGate textures), 48×48 each. Rows 8–39 of the picture fill
@@ -487,6 +548,8 @@ const CLIFFS: Dictionary[StringName, Vector2i] = {
 	&"stormrock": Vector2i(16, 133),
 	&"reefrock": Vector2i(0, 164),
 	&"trenchrock": Vector2i(16, 164),
+	&"duskrock": Vector2i(0, 217),
+	&"glassrock": Vector2i(16, 217),
 }
 const CLIFF_PHASE: int = 2
 

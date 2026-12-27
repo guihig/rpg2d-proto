@@ -29,6 +29,7 @@ const MAW: StringName = &"greenmaw"
 const MARCHES: StringName = &"russet_marches"
 const RIME: StringName = &"rimelands"
 const TIDE: StringName = &"undertide"
+const DUSK: StringName = &"duskmere"
 ## [id, name, rarity, value, text], in the order of the icons.
 const CROPS: Array[Array] = [
 	[&"potato", "Potato", 0, 2, "Plain, round and always there for you."],
@@ -86,6 +87,10 @@ const HERBS: Array[Array] = [
 	[&"nacre_lily", "Nacre Lily Bulbs", 19, 290, [TIDE]],
 	[&"rustweed", "Rustweed Cuttings", 23, 390, [TIDE]],
 	[&"glowkelp", "Glowkelp Spores", 26, 480, [TIDE]],
+	[&"lampwort", "Lampwort Seeds", 22, 420, [DUSK]],
+	[&"moth_orchid", "Moth Orchid Bulbs", 25, 500, [DUSK]],
+	[&"sunsplinter", "Sunsplinter Cuttings", 28, 580, [DUSK]],
+	[&"mutecap", "Mutecap Spores", 30, 660, [DUSK]],
 ]
 ## Seed bags drawn away from the others.
 const SEED_ICONS: Dictionary[StringName, Vector2i] = {
@@ -101,6 +106,10 @@ const SEED_ICONS: Dictionary[StringName, Vector2i] = {
 	&"nacre_lily": Vector2i(8, 354),
 	&"rustweed": Vector2i(9, 354),
 	&"glowkelp": Vector2i(10, 354),
+	&"lampwort": Vector2i(4, 402),
+	&"moth_orchid": Vector2i(5, 402),
+	&"sunsplinter": Vector2i(6, 402),
+	&"mutecap": Vector2i(7, 402),
 }
 ## Plants with another name than what they give.
 const PLANTS: Dictionary[StringName, String] = {&"flour": "Wheat", &"spices": "Peppers"}
@@ -135,6 +144,7 @@ const SHOPS: Dictionary[StringName, Array] = {
 	&"marches_merchant": [&"onion", &"carrot", &"turnip", &"flour", &"pumpkin", &"corn"],
 	&"rime_merchant": [&"onion", &"carrot", &"turnip", &"flour", &"potato", &"beans"],
 	&"tide_merchant": [&"onion", &"carrot", &"flour", &"potato", &"beans", &"melon"],
+	&"dusk_merchant": [&"onion", &"carrot", &"flour", &"potato", &"beans", &"melon"],
 	&"amber_merchant": [&"onion", &"flour", &"spices", &"pumpkin", &"corn", &"melon"],
 }
 const HP: StringName = &"max_hp"

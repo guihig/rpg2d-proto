@@ -225,7 +225,10 @@ const LOOKS: Dictionary[StringName, Array] = {
 		"bell_changes",
 		"maiden_verse",
 		"maiden_song",
-		"queen_hum"
+		"queen_hum",
+		"ghast_salt",
+		"choir_silence",
+		"choir_breath"
 	],
 	&"leaf": ["druid_thorns", "druid_bloom", "hedge_leaves"],
 	&"apple": ["pipkin_toss"],
@@ -250,8 +253,8 @@ const LOOKS: Dictionary[StringName, Array] = {
 		"hound_icicles",
 		"guest_long_night"
 	],
-	&"lamplight": ["widow_ring", "widow_spark"],
-	&"bellwave": ["monk_peal", "monk_chime", "clock_chimes"],
+	&"lamplight": ["widow_ring", "widow_spark", "blower_rings", "blower_bead"],
+	&"bellwave": ["monk_peal", "monk_chime", "clock_chimes", "unbell_toll"],
 	&"puffspine": ["puffer_burst"],
 	&"loose_pearl": ["seahorse_spit"],
 	&"cannonball": ["gunner_shot"],
@@ -351,7 +354,9 @@ const LOOKS: Dictionary[StringName, Array] = {
 		"regent_ring",
 		"regent_spiral",
 		"threadmother_fan",
-		"threadmother_ring"
+		"threadmother_ring",
+		"widow_spinning",
+		"widow_thread"
 	],
 	&"star":
 	[
@@ -378,7 +383,8 @@ const LOOKS: Dictionary[StringName, Array] = {
 		"mother_tongue",
 		"noon_rays",
 		"noon_corona",
-		"noon_unwinding"
+		"noon_unwinding",
+		"prism_split"
 	],
 	&"harpoon":
 	[
@@ -426,7 +432,8 @@ const LOOKS: Dictionary[StringName, Array] = {
 		"moray_spit"
 	],
 	&"petal": ["matron_bloom", "matron_petals", "matron_spiral", "moth_storm", "moth_flutter"],
-	&"sand": ["wraith_gust", "wraith_storm", "captain_ring", "king_dial", "king_hands"],
+	&"sand":
+	["wraith_gust", "wraith_storm", "captain_ring", "king_dial", "king_hands", "moth_dust"],
 	&"gloom":
 	[
 		"courtier_gossip",
@@ -444,6 +451,8 @@ const LOOKS: Dictionary[StringName, Array] = {
 		"warden_spiral",
 		"toll_ring",
 		"toll_echo",
+		"dimmer_gutter",
+		"dimmer_snuff"
 	],
 	&"plate": ["footman_plates", "steward_plates"],
 	&"hotcoal": ["clinker_shovelful", "clinker_blowback"],

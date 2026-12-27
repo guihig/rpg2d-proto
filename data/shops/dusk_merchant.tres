@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="ShopData" format=3]
+
+[ext_resource type="Script" path="res://src/items/shop/shop_data.gd" id="1_wxur3"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_8k31y"]
+[ext_resource type="Resource" path="res://data/items/stormroot_tonic.tres" id="3_6c26h"]
+[ext_resource type="Resource" path="res://data/items/pearl_cordial.tres" id="4_wi2jh"]
+[ext_resource type="Resource" path="res://data/items/plain_arrow.tres" id="5_xxfbx"]
+[ext_resource type="Resource" path="res://data/items/barbed_arrow.tres" id="6_a0vxy"]
+[ext_resource type="Resource" path="res://data/items/ember_arrow.tres" id="7_pnd5i"]
+[ext_resource type="Resource" path="res://data/items/coal.tres" id="8_wason"]
+[ext_resource type="Resource" path="res://data/items/spider_silk.tres" id="9_n3r7e"]
+[ext_resource type="Resource" path="res://data/items/delvers_pack.tres" id="10_f1sbi"]
+[ext_resource type="Resource" path="res://data/items/salt.tres" id="11_a0vxy"]
+[ext_resource type="Resource" path="res://data/items/flour.tres" id="12_pnd5i"]
+[ext_resource type="Resource" path="res://data/items/egg.tres" id="13_wason"]
+[ext_resource type="Resource" path="res://data/items/onion.tres" id="14_n3r7e"]
+[ext_resource type="Resource" path="res://data/items/spices.tres" id="15_f1sbi"]
+[ext_resource type="Resource" path="res://data/items/firewood.tres" id="16_pnd5i"]
+[ext_resource type="Resource" path="res://data/items/timber.tres" id="17_n3r7e"]
+[ext_resource type="Resource" path="res://data/items/stone.tres" id="18_f1sbi"]
+[ext_resource type="Resource" path="res://data/items/seed_onion.tres" id="19_nei6d"]
+[ext_resource type="Resource" path="res://data/items/seed_carrot.tres" id="20_yxc8w"]
+[ext_resource type="Resource" path="res://data/items/seed_wheat.tres" id="21_tarlx"]
+[ext_resource type="Resource" path="res://data/items/seed_potato.tres" id="22_h1jk6"]
+[ext_resource type="Resource" path="res://data/items/seed_beans.tres" id="23_7ibiv"]
+[ext_resource type="Resource" path="res://data/items/seed_melon.tres" id="24_g1g2t"]
+[ext_resource type="Resource" path="res://data/items/compost.tres" id="25_v6o7q"]
+
+[resource]
+script = ExtResource("1_wxur3")
+id = &"dusk_merchant"
+display_name = "Tallow and Wick"
+greeting = "Come in, close the door. The light gets out otherwise."
+stock = Array[ExtResource("2_8k31y")]([ExtResource("3_6c26h"), ExtResource("4_wi2jh"), ExtResource("5_xxfbx"), ExtResource("6_a0vxy"), ExtResource("7_pnd5i"), ExtResource("8_wason"), ExtResource("9_n3r7e"), ExtResource("10_f1sbi"), ExtResource("11_a0vxy"), ExtResource("12_pnd5i"), ExtResource("13_wason"), ExtResource("14_n3r7e"), ExtResource("15_f1sbi"), ExtResource("16_pnd5i"), ExtResource("17_n3r7e"), ExtResource("18_f1sbi"), ExtResource("19_nei6d"), ExtResource("20_yxc8w"), ExtResource("21_tarlx"), ExtResource("22_h1jk6"), ExtResource("23_7ibiv"), ExtResource("24_g1g2t"), ExtResource("25_v6o7q")])

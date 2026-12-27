@@ -586,6 +586,27 @@ weak spots, and ideas not yet done. Update it when you finish a feature (alongsi
     about 5%). The gear tables now give epic and legendary together about 2.5% of gear drops (`GEAR_TABLES`,
     `TIER_TABLE` in weapon_content.gd, one table for every later tier): a regular kill 0.3–0.45%, an elite at
     most 0.83%, a legendary about 1 kill in 2,000. Bosses keep their fixed lists.
+66. **The Duskmere** (2026-12-27), user: "push it and continue with the Duskmere". Levels 22–32: the sun went
+    down one evening and did not come back, and the people who stayed live by lamplight. Lampwick (shop, stash,
+    forge, cauldron, workbench), the Lanternless Shore, the Mothwood, the Shatterfields, the Quiet.
+    - Darkness by region: `ZoneData.dusk` is mixed like the fog and takes that share of the daylight away in
+      `DayNight` (noon in the Quiet is midnight; the Shore is a little lighter). `WorldClock.is_night()` still
+      follows the hour, so night camps and moonpetals keep their times. Lamps, sun-glass, wickgrass and the
+      great lantern carry the light.
+    - Thirteen enemies (the sunfall golem the elite), eight with spells or shots; four herbs, a hide, silk, sun
+      glass and sunstone; two potions (`potions_dusk` from 28); four fish and four dishes; 16 quests.
+    - The layout is written by a script that reads the game's own `RegionField` (exported per cell). Guessing
+      regions put camps and herbs on the wrong side of borders again, as in the Undertide.
+    - It stops at 32, not 33: level 33 is tier 5.
+    - No Duskmere gear yet: drops come from tier 4's table. Its gear, two dungeons and the raid (the Last
+      Lantern, with the tier 4 legendaries) are next.
+    - Its last herb is the Mutecap: it was first called Hushcap, which overwrote the Greenmaw's herb of that
+      name (no test caught it; two lands must not share an id).
+    - Weak: the shardling and sunfall golem are recolors (of the chimney crab and the deepwarden); the hush is
+      a plain dark shape with eyes. The fog over this dark land is thin on purpose: thicker, it looked blotchy.
+    - Bots, 180 s, warrior, mage and ranger: no deaths in 12 runs (maybe too easy; the Undertide had 3 in 24).
+      XP per minute: Shore 1910–2810, Mothwood 1980–2990, Shatterfields 2300–3830, the Quiet 2510–4130 (the
+      Long Trench, same run: 1310–2260). The bot hung at level 31: it raised skills past their cap of 50.
 
 ## Design decisions and why
 - **Crafting** (`tools/content/craft_content.gd`):

@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="FishingData" format=3]
+
+[ext_resource type="Resource" path="res://data/items/delvers_pack.tres" id="1_m7i58"]
+[ext_resource type="Resource" path="res://data/items/sunstone.tres" id="2_358qb"]
+[ext_resource type="Resource" path="res://data/items/mothcarp.tres" id="3_ydvtd"]
+[ext_resource type="Script" path="res://src/items/fishing/fish_kind.gd" id="4_kw1xb"]
+[ext_resource type="Resource" path="res://data/items/lampfish.tres" id="5_jal46"]
+[ext_resource type="Script" path="res://src/items/fishing/fishing_data.gd" id="6_nvt4h"]
+
+[sub_resource type="Resource" id="Resource_i3w0l"]
+script = ExtResource("4_kw1xb")
+item = ExtResource("5_jal46")
+skill_level = 22
+xp = 300
+weight = 30.0
+strength = 2.0
+
+[resource]
+script = ExtResource("6_nvt4h")
+fight_chance = 0.25
+strength = 2.1
+others = Array[ExtResource("4_kw1xb")]([SubResource("Resource_i3w0l")])
+gold = Vector2i(100, 210)
+bag = ExtResource("1_m7i58")
+id = &"fish_mothcarp"
+display_name = "Mothcarp"
+verb = "Fish"
+item = ExtResource("3_ydvtd")
+max_yield = 1
+skill = &"fishing"
+skill_level = 25
+xp = 360
+tool = &"rod"
+gem = ExtResource("2_358qb")

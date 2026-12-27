@@ -1,0 +1,37 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Resource" path="res://data/loot_tables/saltghast.tres" id="1_0tjsa"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_rwc18"]
+[ext_resource type="Script" path="res://src/entities/enemies/enemy_data.gd" id="3_orygj"]
+[ext_resource type="Resource" path="res://data/patterns/ghast_salt.tres" id="3_rwc18"]
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="4_cabg0"]
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="5_lw6sd"]
+
+[sub_resource type="Resource" id="Resource_3v3jm"]
+script = ExtResource("5_lw6sd")
+max_hp = 671
+attack = 15
+defense = 9
+move_speed = 50.0
+crit_chance = 0.0
+
+[resource]
+script = ExtResource("3_orygj")
+id = &"saltghast"
+display_name = "Saltghast"
+roles = 2
+voice = &"spirit"
+stats = SubResource("Resource_3v3jm")
+xp = 86
+skill_xp_scale = 0.14
+level = 23
+loot_table = ExtResource("1_0tjsa")
+gold_min = 20
+gold_max = 38
+gold_chance = 0.5
+aggro_range = 160.0
+leash_range = 270.0
+attack_range = 146.0
+attack_cooldown = 1.6
+preferred_distance = 100.0
+patterns = Array[ExtResource("2_rwc18")]([ExtResource("3_rwc18")])

@@ -504,6 +504,17 @@ const BAKED: Array[Array] = [
 		[0, 3, 1, 3, 0],
 		[&"pipecrawler_hood", &"pipecrawler_jerkin", &"patched_breeches", &"pipecrawler_boots"]
 	],
+	# Lampwick and the villages of the Duskmere
+	["wax_merchant", [2, 3, 1, 4, 1], [&"purser_mantle", &"merchant_apron", &"travel_trousers"]],
+	["lamp_harbormaster", [1, 1, 0, 1, 2], [&"purser_hat", &"signal_cape", &"shipwright_vest"]],
+	["soot_smith", [3, 0, 2, 2, 1], [&"hullplate_pauldrons", &"smith_apron", &"hullplate_boots"]],
+	["silk_tanner", [0, 4, 3, 0, 3], [&"shipwright_bandana", &"leather_jerkin", &"soft_shoes"]],
+	["dim_apothecary", [1, 2, 4, 1, 0], [&"nacre_mantle", &"apprentice_robe", &"nacre_slippers"]],
+	["lamplighter", [2, 5, 0, 3, 1], [&"stovewood_cap", &"nightwater_cape", &"trail_boots"]],
+	["light_keeper", [3, 1, 4, 0, 2], [&"purser_hat", &"purser_mantle", &"purser_shoes"]],
+	["silk_spinner", [1, 3, 2, 2, 0], [&"moss_mantle", &"elder_dress", &"soft_shoes"]],
+	["glazier", [2, 0, 1, 4, 3], [&"stopcock_pauldrons", &"smith_apron", &"stopcock_boots"]],
+	["whisperer", [0, 4, 4, 1, 1], [&"nightwater_cape", &"glimmerveil_robe", &"encore_slippers"]],
 ]
 
 ## Icons of plain trousers and boots (on the body they are just recolored legs):

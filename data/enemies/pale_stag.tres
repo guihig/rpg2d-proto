@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Resource" path="res://data/gathering/body_pale_stag.tres" id="1_ts8h5"]
+[ext_resource type="Resource" path="res://data/loot_tables/pale_stag.tres" id="1_vovpl"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_ts8h5"]
+[ext_resource type="Script" path="res://src/entities/enemies/enemy_data.gd" id="3_bc247"]
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="4_1pq7q"]
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="5_0jdj3"]
+
+[sub_resource type="Resource" id="Resource_p8lg0"]
+script = ExtResource("5_0jdj3")
+max_hp = 769
+attack = 39
+defense = 15
+move_speed = 76.0
+crit_chance = 0.0
+
+[resource]
+script = ExtResource("3_bc247")
+id = &"pale_stag"
+display_name = "Pale Stag"
+stats = SubResource("Resource_p8lg0")
+xp = 104
+skill_xp_scale = 0.14
+level = 25
+loot_table = ExtResource("1_vovpl")
+gold_min = 22
+gold_max = 42
+gold_chance = 0.45
+carcass = ExtResource("1_ts8h5")
+aggro_range = 130.0
+leash_range = 270.0
+attack_range = 100.0
+attack_cooldown = 1.6
+steady = true

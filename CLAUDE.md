@@ -1,7 +1,7 @@
 # rpg2d (working title)
 
 Single-player top-down **2D action RPG** built with **Godot 4 (GDScript)**: an open world
-(eight lands so far, joined by ships through the harbor city Midwater; a hero starts in Haven or Driftholm), instanced dungeons and bosses. (A side-view platformer mode existed and was removed on
+(nine lands so far, joined by ships through the harbor city Midwater; a hero starts in Haven or Driftholm), instanced dungeons and bosses. (A side-view platformer mode existed and was removed on
 2026-12-21; it is in git history.)
 
 Original game. The feel is inspired by Shining Soul II (GBA), Realm of the Mad God, World of
@@ -35,7 +35,7 @@ Read these before working on a feature:
 - Resolution: 480×270 internal viewport, integer-scaled. Stretch mode `canvas_items`, aspect
   `keep`, nearest filtering.
 - Tile grid: **16×16**. All art is original: the atlas `assets/tilesets/world_atlas.png`
-  (16×392 slots) and the hero sheet `assets/sprites/characters.png` (24×24 native pixel
+  (16×408 slots) and the hero sheet `assets/sprites/characters.png` (24×24 native pixel
   frames), generated
   by `tools/build_art.gd` from `assets/_source/palette.gpl` and the pixel maps in
   `assets/_source/art/*.txt` and `assets/_source/heroes/*.txt`. Style rules and the slot map are in
@@ -141,14 +141,14 @@ folder. One-off tools: `nix shell nixpkgs#xvfb-run`, `nix shell --inputs-from . 
   (needs ffmpeg; about a minute for all), then `godot --headless --import`
 - Tileset + test room: `godot --headless -s tools/build_test_room.gd` (also defines the tile
   collision: SOLID, PROPS)
-- Open world (layouts: `tools/content/world_layout.gd` with Haven, `amber_layout.gd`, `midwater_layout.gd`, `skerry_layout.gd`, `maw_layout.gd`, `marches_layout.gd`, `rime_layout.gd`, `tide_layout.gd`):
-  `godot --headless -s tools/build_world.gd [-- <hearthlands|amberlands|midwater|skerrows|greenmaw|russet_marches|rimelands|undertide>]` (writes the land's map,
+- Open world (layouts: `tools/content/world_layout.gd` with Haven, `amber_layout.gd`, `midwater_layout.gd`, `skerry_layout.gd`, `maw_layout.gd`, `marches_layout.gd`, `rime_layout.gd`, `tide_layout.gd`, `dusk_layout.gd`):
+  `godot --headless -s tools/build_world.gd [-- <hearthlands|amberlands|midwater|skerrows|greenmaw|russet_marches|rimelands|undertide|duskmere>]` (writes the land's map,
   scene, `data/zones/` and map picture; then `godot --headless --import`)
   · Dungeons:
   `godot --headless -s tools/build_dungeons.gd [-- <burrows|hollow|heart|cistern|tombs|belfry|gullet|hive|vault|kiln|barrow|hall|breath|winter|liner|drain>]`
 - Content: `godot --headless -s tools/build_content.gd` (OVERWRITES `data/`; normally edit the
   .tres instead)
-- Top-down bot: `godot --headless --path . -s tools/autoplay.gd -- <secs> <class> [hub|meadow|wood|mire|ridge|coast|palms|dunes|mesa|drift|kelp|bell|storm|fern|bloom|drum|thunder|apple|banner|crow|crown|pine|glass|stair|summit|coral|pearl|wreck|trench] [noecho] [noskills] [nointerrupt] [notalents] [build=<talent key>,..] [lv<N>] [gear=<0-4>] [gather] [fish] [night|dusk]`
+- Top-down bot: `godot --headless --path . -s tools/autoplay.gd -- <secs> <class> [hub|meadow|wood|mire|ridge|coast|palms|dunes|mesa|drift|kelp|bell|storm|fern|bloom|drum|thunder|apple|banner|crow|crown|pine|glass|stair|summit|coral|pearl|wreck|trench|lamp|moth|shard|hush] [noecho] [noskills] [nointerrupt] [notalents] [build=<talent key>,..] [lv<N>] [gear=<0-4>] [gather] [fish] [night|dusk]`
   (hunts path with A* and get a zone weapon; it prints `xp_min` for balance checks;
   `gather` also picks herb patches, works veins and skins bodies and prints `harvests`, `veins` and `skins`; `fish` casts at ripples and prints `fish=`; `meal=<dish>` eats that dish first; `night` starts at
   22:00, `dusk` at 19:00; it casts class skills when they fit and prints `skills=`,
@@ -221,6 +221,9 @@ Milestones 0–2 are done. Milestone 3 (vertical slice) is mostly done:
 - **The Undertide** (levels 16–29): a sea floor you walk on, since the sea went up and stayed there; reached by ship. Hangwater (shop,
   stash, forge, cauldron, workbench), the Coral Steps, the Pearlfields, Wreckwall and the Long Trench, thirteen enemies, 17 quests,
   four herbs, tideiron and nadir, 27 pieces of tier 3 gear and the first 124 of tier 4, light nets and bubbles (`ZoneData.sea`, `ZoneSea`). Its dungeons, the Unsinkable (`liner`) and the Drain, have 45 more (tier 4).
+- **The Duskmere** (levels 22–32): the land the sun left, reached by ship. Lampwick (shop, stash, forge, cauldron,
+  workbench), the Lanternless Shore, the Mothwood, the Shatterfields and the Quiet, thirteen enemies, 16 quests, four
+  herbs, four fish; dark even at noon (`ZoneData.dusk` → `DayNight.dusk`). No gear or dungeons of its own yet (drops are tier 4's).
 - **Midwater:** the safe harbor island where all ships meet (shop, stash, forge, cauldron, inn,
   lighthouse, two quests). Level cap 50; the plan for the rest is in `docs/OPEN_WORLD.md`.
 
@@ -393,7 +396,7 @@ Key hooks:
   `GearLooks` + its pieces in `heroes/gear.txt` + an entry in `tools/content/armor_content.gd`, then rebuild art + content.
   Armor found as loot has its own files: `GearLooksLoot`, `heroes/gear_loot.txt`
   (pieces can copy and recolor others), `tools/content/armor_loot.gd`.
-- **Enemy art:** pieces in `assets/_source/enemies/*.txt`, rigs in `tools/content/enemy_rigs.gd`,
+- **Enemy art:** pieces in `assets/_source/enemies/*.txt`, rigs in `tools/content/enemy_rigs.gd` (the Duskmere's in `enemy_rigs_dusk.gd`),
   sheet layout in `EnemySheet`; build_art writes `enemies.png` and `companions.png`. States emit
   `Enemy.acted` (windup, strike, cast, hurt, idle) and `Enemy.face()` sets `facing`;
   `EnemyAnimator` picks frames and view. `EnemySheet.top_of(sprite)` = top of the drawing.
@@ -411,7 +414,7 @@ Key hooks:
   `legendary_sets.gd`); the build writes `EquipmentData.set_id`. Shown by `ItemTooltip.set_lines`.
 
 Next (from the roadmap):
-- The next lands: see "Lands" in `docs/OPEN_WORLD.md`. First the
-  Duskmere (22–33) with its raid and the tier 4 legendaries.
+- The Duskmere's gear, its two dungeons and its raid, the Last Lantern, with the tier 4 legendaries.
+  Then the next lands: see "Lands" in `docs/OPEN_WORLD.md`.
 - Audio: tune by ear; art follow-ups.
 - Talent wheel follow-ups: saved builds; the mage in the raid.

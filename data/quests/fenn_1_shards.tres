@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_7ecke"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_8cm8f"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="3_2paru"]
+
+[sub_resource type="Resource" id="Resource_i2dt4"]
+script = ExtResource("1_7ecke")
+target = &"shardling"
+count = 8
+label = "Shardlings broken"
+
+[resource]
+script = ExtResource("3_2paru")
+id = &"fenn_1_shards"
+title = "Sweeping Up"
+giver = "Glazier Fenn"
+objectives = Array[ExtResource("1_7ecke")]([SubResource("Resource_i2dt4")])
+offer_lines = PackedStringArray("When the sun fell it broke. When glass breaks, you sweep it up. We didn\'t. Now look.", "The bits have got legs. Little crabs of it. They\'ll cut through your boots.", "Eight. Hit them hard. Glass doesn\'t like that.")
+reminder_lines = PackedStringArray("Eight shardlings in the Shatterfields. Hard shells, short charges.")
+complete_lines = PackedStringArray("You\'ve cut yourself. Everyone does. Wear it like a badge. A small badge.")
+reward_gold = 1300
+reward_xp = 4200
+reward_gear_rarity = 2
+reward_gear_tier = 4

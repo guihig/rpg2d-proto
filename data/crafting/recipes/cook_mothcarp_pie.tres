@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_uio8c"]
+[ext_resource type="Resource" path="res://data/items/mothcarp.tres" id="2_te00b"]
+[ext_resource type="Resource" path="res://data/items/flour.tres" id="3_wofqi"]
+[ext_resource type="Resource" path="res://data/items/moth_orchid.tres" id="4_soqbg"]
+[ext_resource type="Resource" path="res://data/items/mothcarp_pie.tres" id="5_3u1fn"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_j4mbl"]
+
+[sub_resource type="Resource" id="Resource_tfhdo"]
+script = ExtResource("1_uio8c")
+item = ExtResource("2_te00b")
+
+[sub_resource type="Resource" id="Resource_aue4x"]
+script = ExtResource("1_uio8c")
+item = ExtResource("3_wofqi")
+
+[sub_resource type="Resource" id="Resource_qwrcd"]
+script = ExtResource("1_uio8c")
+item = ExtResource("4_soqbg")
+
+[resource]
+script = ExtResource("6_j4mbl")
+id = &"cook_mothcarp_pie"
+output = ExtResource("5_3u1fn")
+ingredients = Array[ExtResource("1_uio8c")]([SubResource("Resource_tfhdo"), SubResource("Resource_aue4x"), SubResource("Resource_qwrcd")])
+skill = &"cooking"
+skill_level = 27
+xp = 174

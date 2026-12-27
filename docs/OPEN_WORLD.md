@@ -79,7 +79,7 @@ two lands. Each land is one seamless map with its own towns, enemies, music and 
 | Russet Marches, endless autumn | 13–25 | Applemere 13–16, Bannerfield 16–19, Crowgate 19–22, the Broken Crown 22–25 | built |
 | Rimelands, frozen north | 14–25 | Pinefall 14–17, Glasswater 17–20, the White Stair 20–23, Stormcrown 22–25 | built |
 | Undertide, a walkable sea floor | 16–29 | Coral Steps 16–19, Pearlfields 19–22, Wreckwall 23–26, the Long Trench 26–29 | built |
-| Duskmere, no sun | 22–33 | Lanternless Shore 22–25, Mothwood 25–28, the Shatterfields 28–31, the Quiet 30–33 | – |
+| Duskmere, no sun | 22–32 | Lanternless Shore 22–25, Mothwood 25–28, the Shatterfields 28–31, the Quiet 30–32 | built (no gear or dungeons yet) |
 | Brass Reach, a machine city | 25–37 | Cogwater 25–28, Smokeflats 28–31, the Idle Works 31–34, Boilerheart 34–37 | – |
 | Giantsfall, a giant's bones | 28–40 | Ribgate 28–31, Marrowmoor 31–34, the Skullcap 34–37, Heartpit 37–40 | – |
 | Skyfold, floating islands | 32–50 | Kite Isles 32–35, the Cloud Gardens 35–38, Tempest Stair 39–42, Zenith 43–46, the Open Blue 47–50 | – |
@@ -126,6 +126,12 @@ Order: Duskmere; Brass Reach and Giantsfall; Skyfold, Everburn, Unwritten.
   Pearlfields, or south to Wreckwall, and both lead down into the Long Trench. The first two regions drop tier 3,
   enemies from level 25 on tier 4. A region's `"sea"` is how much light reaches it (`ZoneData.sea`, `ZoneSea`). Its dungeons are
   the Unsinkable (`liner`), the ship in Wreckwall, and the Drain (`drain`), under the Grate in the Long Trench.
+- **The Duskmere** (`dusk_layout.gd`, written by a script from the real `RegionField`; people in `dusk_folk.gd`,
+  `lampwick_painter.gd`, `dusk_content.gd`): the land the sun left. Lampwick is at the west shore and walks its
+  great lantern out every evening; from Wickford the roads go north into the Mothwood, east across the Shatterfields
+  (where the sun broke; its pieces still glow) and north-east into the Quiet, where sound gave up. A region's
+  `"dusk"` takes that share of daylight away (`ZoneData.dusk` → `DayNight.dusk`), so noon there is night with a
+  lantern; the clock, camps and moonpetals still follow the real hour. It stops at 32, the last level of tier 4.
 - **Gear follows levels:** `GearTiers.LAST_LEVEL` says which levels a tier covers (9, 15, 24, 32,
   41, 50). An enemy above its table's tier drops the next tier's gear of the same rarity; nothing
   gets weaker. Zones of the same level in two lands share a tier.

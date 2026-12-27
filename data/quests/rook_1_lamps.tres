@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_8beah"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_kpqb5"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="3_g1v06"]
+
+[sub_resource type="Resource" id="Resource_t5gg5"]
+script = ExtResource("1_8beah")
+target = &"saltghast"
+count = 6
+label = "Saltghasts laid down"
+
+[sub_resource type="Resource" id="Resource_g5egv"]
+script = ExtResource("1_8beah")
+target = &"dimmer"
+count = 4
+label = "Dimmers stopped"
+
+[resource]
+script = ExtResource("3_g1v06")
+id = &"rook_1_lamps"
+title = "Who Puts Them Out"
+giver = "Lamplighter Rook"
+objectives = Array[ExtResource("1_8beah")]([SubResource("Resource_t5gg5"), SubResource("Resource_g5egv")])
+requires = Array[StringName]([&"ember_2_wickford"])
+offer_lines = PackedStringArray("I light them, they go out. Not the wind. There is no wind. It\'s the dimmers.", "They come up with the saltghasts, from the sea, and the dimmers put the lights out.", "Stop a dimmer before it finishes. When it puts a light out, the ghasts get bold.")
+reminder_lines = PackedStringArray("Six saltghasts and four dimmers, on the shore. Interrupt the dimmers\' casts.")
+complete_lines = PackedStringArray("The road\'s lit. All of it. I\'d forgotten what it looked like. It looks long.")
+reward_gold = 950
+reward_xp = 3100
+reward_gear_rarity = 2
+reward_gear_tier = 3

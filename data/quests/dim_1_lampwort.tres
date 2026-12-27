@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_p3ht8"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_en1ur"]
+[ext_resource type="Resource" path="res://data/items/pearl_cordial.tres" id="3_xb528"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="4_kiwgp"]
+
+[sub_resource type="Resource" id="Resource_wgvq0"]
+script = ExtResource("1_p3ht8")
+kind = 1
+target = &"lampwort"
+count = 5
+label = "Lampwort"
+
+[resource]
+script = ExtResource("4_kiwgp")
+id = &"dim_1_lampwort"
+title = "Eyes Front"
+giver = "Apothecary Dim"
+objectives = Array[ExtResource("1_p3ht8")]([SubResource("Resource_wgvq0")])
+offer_lines = PackedStringArray("Everyone squints. All day. All night. Same thing. Then the headaches.", "Lampwort tea helps. It grows by the roads on the shore. It glows. You can\'t miss it.", "Five. Herbalism 22. ...You\'re squinting at me. That\'s two cups for you.")
+reminder_lines = PackedStringArray("Five lampwort, by the roads of the Lanternless Shore.")
+complete_lines = PackedStringArray("Lovely. Sit down, I\'ll put the pot on. Mind, the pot\'s the glowing one.")
+reward_gold = 560
+reward_xp = 2000
+reward_items = Array[ExtResource("2_en1ur")]([ExtResource("3_xb528"), ExtResource("3_xb528")])
+reward_gear_tier = 3

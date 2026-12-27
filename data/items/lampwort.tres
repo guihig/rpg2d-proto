@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="1_t22yp"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_kjcb0"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bn3rw"]
+atlas = ExtResource("1_t22yp")
+region = Rect2(64, 6416, 16, 16)
+
+[resource]
+script = ExtResource("2_kjcb0")
+id = &"lampwort"
+display_name = "Lampwort"
+icon = SubResource("AtlasTexture_bn3rw")
+rarity = 1
+stack_size = 99
+value = 62
+description = "It learned to glow when the sun stopped. Nobody taught it to stop."

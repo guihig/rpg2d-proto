@@ -682,7 +682,8 @@ func _level_up(character: Object, target: int) -> void:
 		character.call(&"add_xp", character.call(&"xp_to_next"))
 	# Combat skills a hero this far would have (they give talent points too).
 	for skill: StringName in [character.get(&"class_data").get(&"main_skill"), &"defense"]:
-		var skill_target: int = roundi(target * SKILL_LEVELS_PER_LEVEL)
+		# Skills stop at 50 (XpCurve.MAX_SKILL_LEVEL); past it the loop never ends.
+		var skill_target: int = mini(roundi(target * SKILL_LEVELS_PER_LEVEL), 50)
 		while int(character.call(&"skill_level", skill)) < skill_target:
 			character.call(&"add_skill_xp", skill, 50)
 

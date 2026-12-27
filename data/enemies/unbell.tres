@@ -1,0 +1,37 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Resource" path="res://data/loot_tables/unbell.tres" id="1_swww4"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_4oqmk"]
+[ext_resource type="Resource" path="res://data/patterns/unbell_toll.tres" id="3_4oqmk"]
+[ext_resource type="Script" path="res://src/entities/enemies/enemy_data.gd" id="3_ppdeu"]
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="4_i8s04"]
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="5_0klb7"]
+
+[sub_resource type="Resource" id="Resource_11jfh"]
+script = ExtResource("5_0klb7")
+max_hp = 1159
+attack = 21
+defense = 12
+move_speed = 44.0
+crit_chance = 0.0
+
+[resource]
+script = ExtResource("3_ppdeu")
+id = &"unbell"
+display_name = "Unbell"
+roles = 2
+voice = &"stone"
+stats = SubResource("Resource_11jfh")
+xp = 148
+skill_xp_scale = 0.11
+level = 31
+loot_table = ExtResource("1_swww4")
+gold_min = 30
+gold_max = 54
+gold_chance = 0.5
+aggro_range = 165.0
+leash_range = 275.0
+attack_range = 140.0
+attack_cooldown = 1.8
+preferred_distance = 92.0
+patterns = Array[ExtResource("2_4oqmk")]([ExtResource("3_4oqmk")])

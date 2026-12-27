@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_bl6dg"]
+[ext_resource type="Resource" path="res://data/items/pale_stag_hide.tres" id="2_np417"]
+[ext_resource type="Resource" path="res://data/items/moth_silk.tres" id="3_81o6l"]
+[ext_resource type="Resource" path="res://data/items/firewood.tres" id="4_7bscc"]
+[ext_resource type="Resource" path="res://data/items/tent_kit.tres" id="5_7u6gi"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_tnfpa"]
+
+[sub_resource type="Resource" id="Resource_utqkd"]
+script = ExtResource("1_bl6dg")
+item = ExtResource("2_np417")
+
+[sub_resource type="Resource" id="Resource_vnt2l"]
+script = ExtResource("1_bl6dg")
+item = ExtResource("3_81o6l")
+count = 2
+
+[sub_resource type="Resource" id="Resource_klar2"]
+script = ExtResource("1_bl6dg")
+item = ExtResource("4_7bscc")
+count = 2
+
+[resource]
+script = ExtResource("6_tnfpa")
+id = &"dusk_tent_kit"
+output = ExtResource("5_7u6gi")
+ingredients = Array[ExtResource("1_bl6dg")]([SubResource("Resource_utqkd"), SubResource("Resource_vnt2l"), SubResource("Resource_klar2")])
+gold_cost = 15
+skill = &"leatherworking"
+skill_level = 2
+xp = 60

@@ -96,6 +96,7 @@ const BODIES: Array[Array] = [
 	[&"snowmaw", &"snowmaw_pelt", 20, 152, SUNFAST],
 	[&"seahorse", &"seahorse_hide", 19, 140, SUNFAST],
 	[&"gulpjaw", &"gulpjaw_hide", 26, 260, SUNFAST],
+	[&"pale_stag", &"pale_stag_hide", 25, 290, SUNFAST],
 ]
 ## Beasts that are bosses always give the fine hide.
 const BOSS_BODIES: Array[Array] = [

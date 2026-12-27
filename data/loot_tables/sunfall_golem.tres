@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="LootTable" format=3]
+
+[ext_resource type="Script" path="res://src/items/loot_entry.gd" id="1_kagqk"]
+[ext_resource type="Resource" path="res://data/loot_tables/potions_dusk.tres" id="2_j21bj"]
+[ext_resource type="Resource" path="res://data/loot_tables/gear_tide.tres" id="3_cy0u8"]
+[ext_resource type="Resource" path="res://data/items/sunglass_shard.tres" id="4_7xfdi"]
+[ext_resource type="Resource" path="res://data/items/nadir_ore.tres" id="5_yl0d0"]
+[ext_resource type="Resource" path="res://data/items/sunstone.tres" id="6_xcibd"]
+[ext_resource type="Script" path="res://src/items/loot_table.gd" id="7_j6drd"]
+
+[sub_resource type="Resource" id="Resource_jyjpi"]
+script = ExtResource("1_kagqk")
+sub_table = ExtResource("2_j21bj")
+weight = 3
+
+[sub_resource type="Resource" id="Resource_keejk"]
+script = ExtResource("1_kagqk")
+sub_table = ExtResource("3_cy0u8")
+weight = 6
+
+[sub_resource type="Resource" id="Resource_401my"]
+script = ExtResource("1_kagqk")
+item = ExtResource("4_7xfdi")
+weight = 3
+max_count = 2
+
+[sub_resource type="Resource" id="Resource_ejil4"]
+script = ExtResource("1_kagqk")
+item = ExtResource("5_yl0d0")
+weight = 2
+max_count = 2
+
+[sub_resource type="Resource" id="Resource_p1sgf"]
+script = ExtResource("1_kagqk")
+item = ExtResource("6_xcibd")
+max_count = 2
+
+[resource]
+script = ExtResource("7_j6drd")
+nothing_weight = 5
+entries = Array[ExtResource("1_kagqk")]([SubResource("Resource_jyjpi"), SubResource("Resource_keejk"), SubResource("Resource_401my"), SubResource("Resource_ejil4"), SubResource("Resource_p1sgf")])

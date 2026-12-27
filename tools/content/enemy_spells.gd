@@ -428,6 +428,44 @@ const SPELLS: Dictionary[StringName, Array] = {
 		["soundings", "Soundings", BOLTS, 1.6, 6.0, {"pattern": "speaker_sounding"}],
 		["ping", "Ping", BOLTS, 1.0, 0.0, {"pattern": "speaker_ping"}],
 	],
+	&"dimmer":
+	[
+		["banked_embers", "Banked Embers", MEND, 1.9, 9.0, {"heal_share": 0.6, "reach": 140.0}],
+		["lights_out", "Lights Out", BOLTS, 1.6, 6.0, {"pattern": "dimmer_gutter"}],
+		["snuff", "Snuff", BOLTS, 1.0, 0.0, {"pattern": "dimmer_snuff"}],
+	],
+	&"cocoon_widow":
+	[
+		[
+			"spun_ground",
+			"Spun Ground",
+			GROUND,
+			1.5,
+			8.0,
+			{"count": 5, "lasts": 3.5, "slow": 0.45, "damage": 22, "tint": Color(0.9, 0.88, 0.8)}
+		],
+		["spinning", "Spinning", BOLTS, 1.5, 6.0, {"pattern": "widow_spinning"}],
+		["thread", "Thread", BOLTS, 1.0, 0.0, {"pattern": "widow_thread"}],
+	],
+	&"glassblower":
+	[
+		[
+			"sunfall",
+			"Sunfall",
+			GROUND,
+			1.6,
+			9.0,
+			{"count": 8, "damage": 40, "spread": 54.0, "reach": 155.0, "tint": Color(1.0, 0.7, 0.3)}
+		],
+		["blown_rings", "Blown Rings", BOLTS, 1.6, 6.0, {"pattern": "blower_rings"}],
+		["bead", "Bead", BOLTS, 1.0, 0.0, {"pattern": "blower_bead"}],
+	],
+	&"mute_choir":
+	[
+		["amen", "Amen", MEND, 1.9, 9.0, {"heal_share": 0.6, "reach": 150.0}],
+		["silence", "Silence", BOLTS, 1.6, 6.0, {"pattern": "choir_silence"}],
+		["breath", "Breath", BOLTS, 1.0, 0.0, {"pattern": "choir_breath"}],
+	],
 	&"mourner":
 	[
 		["get_up", "Get Up, Love", MEND, 1.9, 9.0, {"heal_share": 0.6, "reach": 140.0}],

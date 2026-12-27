@@ -1,0 +1,40 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_xamho"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_bxsn2"]
+[ext_resource type="Resource" path="res://data/items/bottled_morning.tres" id="3_cfmv4"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="4_cwydo"]
+
+[sub_resource type="Resource" id="Resource_7vx14"]
+script = ExtResource("1_xamho")
+kind = 2
+target = &"sun_crater"
+label = "Reach Where the Sun Fell"
+
+[sub_resource type="Resource" id="Resource_udokd"]
+script = ExtResource("1_xamho")
+target = &"prism_eye"
+count = 6
+label = "Prism eyes closed"
+
+[sub_resource type="Resource" id="Resource_stdk7"]
+script = ExtResource("1_xamho")
+target = &"sunfall_golem"
+count = 3
+label = "Sunfall golems put down"
+
+[resource]
+script = ExtResource("4_cwydo")
+id = &"fenn_2_sunfall"
+title = "Where the Sun Fell"
+giver = "Glazier Fenn"
+objectives = Array[ExtResource("1_xamho")]([SubResource("Resource_7vx14"), SubResource("Resource_udokd"), SubResource("Resource_stdk7")])
+requires = Array[StringName]([&"fenn_1_shards"])
+offer_lines = PackedStringArray("I was a boy. It rang like a bell. Then there was a hole, east of here, still warm.", "Something\'s getting up out of it. Big pieces. And eyes in the glass that watch.", "Go and look. Close the eyes. If the big ones are walking, put them back down.")
+reminder_lines = PackedStringArray("East to Where the Sun Fell. Six prism eyes and three sunfall golems.")
+complete_lines = PackedStringArray("Getting up. The sun\'s getting up. In pieces. ...Is that good? I can\'t tell if that\'s good.")
+reward_gold = 1500
+reward_xp = 4800
+reward_items = Array[ExtResource("2_bxsn2")]([ExtResource("3_cfmv4")])
+reward_gear_rarity = 3
+reward_gear_tier = 4

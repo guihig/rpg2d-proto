@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="1_c7vi0"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_j1lkt"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0pcvk"]
+atlas = ExtResource("1_c7vi0")
+region = Rect2(112, 6416, 16, 16)
+
+[resource]
+script = ExtResource("2_j1lkt")
+id = &"mutecap"
+display_name = "Mutecap"
+icon = SubResource("AtlasTexture_0pcvk")
+rarity = 2
+stack_size = 99
+value = 104
+description = "Squeeze it. Nothing. Squeeze it harder."

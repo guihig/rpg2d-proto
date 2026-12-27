@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="1_d8heq"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_sud52"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dnm8y"]
+atlas = ExtResource("1_d8heq")
+region = Rect2(176, 6416, 16, 16)
+
+[resource]
+script = ExtResource("2_sud52")
+id = &"moth_silk"
+display_name = "Moth Silk"
+icon = SubResource("AtlasTexture_dnm8y")
+rarity = 2
+stack_size = 99
+value = 96
+description = "Spun for a cocoon that was never left. Soft, and a little hopeful."

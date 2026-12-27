@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="SpellData" format=3]
+
+[ext_resource type="Resource" path="res://data/patterns/dimmer_gutter.tres" id="1_7t01l"]
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="2_gqyky"]
+
+[resource]
+script = ExtResource("2_gqyky")
+id = &"lights_out"
+display_name = "Lights Out"
+cast_time = 1.6
+cooldown = 6.0
+pattern = ExtResource("1_7t01l")
+power = 2.2
+density = 1.35

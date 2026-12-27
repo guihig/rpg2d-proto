@@ -192,6 +192,45 @@ const TIDE_DISHES: Array[Array] = [
 		"Set for nine hundred. Sit anywhere. He'll be along."
 	],
 ]
+## The Duskmere's: its four fish.
+const DUSK_DISHES: Array[Array] = [
+	[
+		&"lampfish_skewer",
+		"Lampfish on a Stick",
+		1,
+		24,
+		{HP: 22, MAG: 6},
+		{&"lampfish": 1, &"lampwort": 1, &"onion": 1},
+		"Eat it by its own light. It is the only polite way."
+	],
+	[
+		&"mothcarp_pie",
+		"Mothcarp Pie",
+		2,
+		27,
+		{ATK: 8, HP: 14},
+		{&"mothcarp": 1, &"flour": 1, &"moth_orchid": 1},
+		"Leave the window shut while it cools, or the moths will have it."
+	],
+	[
+		&"eel_in_aspic",
+		"Glass Eel in Aspic",
+		2,
+		30,
+		{DEF: 9, MP: 20},
+		{&"glass_eel": 1, &"sunsplinter": 1, &"carrot": 1},
+		"You can see it in there. It can see you, too."
+	],
+	[
+		&"quiet_supper",
+		"A Quiet Supper",
+		3,
+		32,
+		{HP: 32, ATK: 7, MAG: 7},
+		{&"stillfin": 1, &"glass_eel": 1, &"mutecap": 1},
+		"Nobody says a word. Nobody needs to."
+	],
+]
 const MAW_DISHES: Array[Array] = [
 	[
 		&"snapleaf_wrap",
@@ -242,6 +281,10 @@ const MAW_DISHES: Array[Array] = [
 ## Food and dish -> atlas cell.
 const ICONS: Dictionary[StringName, Vector2i] = {
 	&"honeycomb": Vector2i(8, 213),
+	&"lampfish_skewer": Vector2i(8, 402),
+	&"mothcarp_pie": Vector2i(9, 402),
+	&"eel_in_aspic": Vector2i(10, 402),
+	&"quiet_supper": Vector2i(11, 402),
 	&"snapleaf_wrap": Vector2i(9, 213),
 	&"betta_tartlet": Vector2i(10, 213),
 	&"honeyed_ham": Vector2i(11, 213),
@@ -279,6 +322,7 @@ const SHOPS: Array[StringName] = [
 	&"marches_merchant",
 	&"rime_merchant",
 	&"tide_merchant",
+	&"dusk_merchant",
 	&"burrows_trader",
 	&"hollow_trader",
 	&"cistern_trader",
@@ -769,7 +813,13 @@ func _dishes() -> Array[Array]:
 	var out: Array[Array] = []
 	for level: int in range(1, XpCurve.MAX_SKILL_LEVEL + 1):
 		for def: Array in (
-			DISHES + MAW_DISHES + MARCHES_DISHES + RIME_DISHES + TIDE_DISHES + FarmContent.DISHES
+			DISHES
+			+ MAW_DISHES
+			+ MARCHES_DISHES
+			+ RIME_DISHES
+			+ TIDE_DISHES
+			+ DUSK_DISHES
+			+ FarmContent.DISHES
 		):
 			if def[3] == level:
 				out.append(def)

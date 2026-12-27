@@ -1,0 +1,36 @@
+# The Shatterfields and the Quiet: where the sun broke, and further on, where sound gave up
+bpm 52
+beats 4
+room 0.98 0.6
+play I A B A C
+voice bell toll vol=-16 pan=-0.2 echo=0.6
+voice low bass vol=-12 oct=2
+voice pad choir vol=-15 pan=0.1 fold=a2
+voice lead flute vol=-14 pan=0.2 echo=0.55
+voice glint bell vol=-22 pan=0.45 echo=0.7
+
+part I
+chords Am | Am | F | E
+low@4 ~ 1
+bell a3*4 | -*4 | a3*4 | -*4
+
+part A
+chords Am | F | C | G | Am | F | Dm | E
+low@4 ~ 1
+pad@4 ~ 1+3+5
+bell a3*4 | -*4 | -*4 | -*4 | a3*4 | -*4 | -*4 | -*4
+lead e5*4 | c5*2 -*2 | e5 g5 -*2 | d5*4 | -*4 | a5*2 g5 f5 | e5*2 d5*2 | e5*4
+
+part B
+chords F | G | Em | Am | F | G | E | E
+low@4 ~ 1
+pad@4 ~ 1+3+5
+lead -*2 a5 c6 | b5*4 | -*2 g5 e5 | a5*4 | -*2 c6 a5 | b5*2 d6*2 | g#5*4 | -*4
+glint -*4 | -*3 d6 | -*4 | -*3 e6 | -*4 | -*3 g6 | -*4 | b5*4
+
+part C
+chords Dm | Am | Dm | E | Dm | Am | F | E
+low@4 ~ 1
+pad@4 ~ 1+3+5
+bell d3*4 | -*4 | d3*4 | -*4 | d3*4 | -*4 | -*4 | e3*4
+lead -*4 | e5*2 c5*2 | f5*4 | e5*4 | -*4 | a5*2 g5*2 | f5 e5 d5 c5 | b4*4

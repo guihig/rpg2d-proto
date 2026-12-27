@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="RecipeBook" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="1_cm30o"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/iron_bar.tres" id="2_bxx70"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/steel_bar.tres" id="3_5w8xe"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/barbed_arrow.tres" id="4_ugjm3"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/ember_arrow.tres" id="5_0i5nd"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/tide_tideiron_bar.tres" id="6_hhqah"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/tide_nadir_bar.tres" id="7_u03k4"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/tide_nadir_pickaxe.tres" id="8_1ik7b"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/tide_nadir_knife.tres" id="9_17111"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/tide_nadir_rod.tres" id="10_bx8yt"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_book.gd" id="11_1s1qn"]
+
+[resource]
+script = ExtResource("11_1s1qn")
+id = &"dusk_forge"
+display_name = "Brannoc's Forge"
+greeting = "Hit it where it rings. You'll hear where."
+recipes = Array[ExtResource("1_cm30o")]([ExtResource("2_bxx70"), ExtResource("3_5w8xe"), ExtResource("4_ugjm3"), ExtResource("5_0i5nd"), ExtResource("6_hhqah"), ExtResource("7_u03k4"), ExtResource("8_1ik7b"), ExtResource("9_17111"), ExtResource("10_bx8yt")])

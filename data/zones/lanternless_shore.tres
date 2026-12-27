@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ZoneData" format=3]
+
+[ext_resource type="Script" path="res://src/world/overworld/zone_data.gd" id="1_fkk70"]
+
+[resource]
+script = ExtResource("1_fkk70")
+id = &"lanternless_shore"
+display_name = "The Lanternless Shore"
+hearts = PackedVector3Array(18, 44, 36, 56, 48, 34, 4, -30, 24)
+label = Vector2i(16, 62)
+level_min = 22
+level_max = 25
+tint = Color(0.66, 0.7, 0.9, 1)
+fog = 0.15
+dusk = 0.8

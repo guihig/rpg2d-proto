@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Resource" path="res://data/loot_tables/cocoon_widow.tres" id="1_07jf3"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_fdpiy"]
+[ext_resource type="Script" path="res://src/entities/enemies/enemy_data.gd" id="3_w4ukw"]
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="4_7k8gs"]
+[ext_resource type="Resource" path="res://data/spells/spun_ground.tres" id="5_7k8gs"]
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="5_84o1s"]
+[ext_resource type="Resource" path="res://data/spells/spinning.tres" id="6_84o1s"]
+[ext_resource type="Resource" path="res://data/spells/thread.tres" id="7_h8bjm"]
+
+[sub_resource type="Resource" id="Resource_h8bjm"]
+script = ExtResource("5_84o1s")
+max_hp = 895
+attack = 18
+defense = 12
+move_speed = 42.0
+crit_chance = 0.0
+
+[resource]
+script = ExtResource("3_w4ukw")
+id = &"cocoon_widow"
+display_name = "Cocoon Widow"
+roles = 4
+voice = &"folk"
+stats = SubResource("Resource_h8bjm")
+xp = 124
+skill_xp_scale = 0.13
+level = 27
+loot_table = ExtResource("1_07jf3")
+gold_min = 27
+gold_max = 50
+gold_chance = 0.6
+aggro_range = 160.0
+leash_range = 265.0
+attack_range = 148.0
+attack_cooldown = 1.5
+preferred_distance = 102.0
+spells = Array[ExtResource("4_7k8gs")]([ExtResource("5_7k8gs"), ExtResource("6_84o1s"), ExtResource("7_h8bjm")])

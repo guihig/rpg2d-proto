@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="1_a1bsj"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_k3w8j"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y34v1"]
+atlas = ExtResource("1_a1bsj")
+region = Rect2(208, 6416, 16, 16)
+
+[resource]
+script = ExtResource("2_k3w8j")
+id = &"sunstone"
+display_name = "Sunstone"
+icon = SubResource("AtlasTexture_y34v1")
+rarity = 3
+stack_size = 99
+value = 300
+description = "The middle of a shard, where the light went when it had nowhere else."

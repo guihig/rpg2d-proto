@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="RecipeBook" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="1_ffu1j"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/dusk_tent_kit.tres" id="2_uooy4"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/dusk_camp_kit.tres" id="3_fmev2"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/dusk_hide_quiver.tres" id="4_ecoh4"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/dusk_delvers_pack.tres" id="5_8kddm"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_book.gd" id="6_5hqwv"]
+
+[resource]
+script = ExtResource("6_5hqwv")
+id = &"dusk_workbench"
+display_name = "Mabli's Workbench"
+skill = &"leatherworking"
+greeting = "White leather. Don't touch it with those hands."
+recipes = Array[ExtResource("1_ffu1j")]([ExtResource("2_uooy4"), ExtResource("3_fmev2"), ExtResource("4_ecoh4"), ExtResource("5_8kddm")])

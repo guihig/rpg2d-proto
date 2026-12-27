@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="SpellData" format=3]
+
+[ext_resource type="Resource" path="res://data/patterns/widow_spinning.tres" id="1_s5uhx"]
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="2_58mun"]
+
+[resource]
+script = ExtResource("2_58mun")
+id = &"spinning"
+display_name = "Spinning"
+cast_time = 1.5
+cooldown = 6.0
+pattern = ExtResource("1_s5uhx")
+power = 2.2
+density = 1.35

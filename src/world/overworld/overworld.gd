@@ -33,6 +33,7 @@ var region_tint: Color = Color.WHITE
 var region_fog: float = 0.0
 var region_snow: float = 0.0
 var region_sea: float = 0.0
+var region_dusk: float = 0.0
 var _regions: RegionField
 var _banner: ZoneBanner
 var _tint: CanvasModulate
@@ -103,6 +104,7 @@ func _ready() -> void:
 	_scatter_wood()
 	_open_camp(character)
 	_update_zone()
+	_day_night.update()
 	if zone != null:
 		_tint.color = light_color()
 		_fog.target = region_fog
@@ -268,6 +270,7 @@ func _update_zone() -> void:
 	region_fog = 0.0
 	region_snow = 0.0
 	region_sea = 0.0
+	region_dusk = 0.0
 	var best: int = 0
 	var here: float = 0.0
 	for i: int in shares.size():
@@ -276,11 +279,14 @@ func _update_zone() -> void:
 		region_fog += region.fog * shares[i]
 		region_snow += region.snow * shares[i]
 		region_sea += region.sea * shares[i]
+		region_dusk += region.dusk * shares[i]
 		if shares[i] > shares[best]:
 			best = i
 		if region == zone:
 			here = shares[i]
 	region_tint.a = 1.0
+	if _day_night != null:
+		_day_night.dusk = region_dusk
 	var now: ZoneData = _town_at(at)
 	if now == null:
 		if here > 0.0 and shares[best] < here + NAME_MARGIN:
