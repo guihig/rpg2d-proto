@@ -1,0 +1,60 @@
+[gd_resource type="Resource" script_class="BossData" format=3]
+
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="1_4u7wg"]
+[ext_resource type="Resource" path="res://data/spells/madame_encore_spiral.tres" id="2_ipbnt"]
+[ext_resource type="Resource" path="res://data/patterns/encore_verse.tres" id="2_v8hbn"]
+[ext_resource type="Resource" path="res://data/loot_tables/madame_encore.tres" id="3_nws8n"]
+[ext_resource type="Resource" path="res://data/spells/madame_encore_ring.tres" id="3_qvamd"]
+[ext_resource type="Resource" path="res://data/spells/madame_encore_hazard.tres" id="4_43fct"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="4_fda5k"]
+[ext_resource type="Resource" path="res://data/spells/madame_encore_slam.tres" id="5_2g2o0"]
+[ext_resource type="Resource" path="res://data/patterns/encore_chorus.tres" id="5_ipbnt"]
+[ext_resource type="Script" path="res://src/entities/enemies/boss/boss_data.gd" id="6_qvamd"]
+[ext_resource type="Resource" path="res://data/patterns/encore_trill.tres" id="7_43fct"]
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="8_2g2o0"]
+
+[sub_resource type="Resource" id="Resource_pjumu"]
+script = ExtResource("8_2g2o0")
+max_hp = 50000
+attack = 10
+defense = 14
+move_speed = 38.0
+crit_chance = 0.0
+
+[resource]
+script = ExtResource("6_qvamd")
+title = "Madame Encore"
+phase_thresholds = PackedFloat32Array(0.66, 0.33)
+phase_attacks = Array[PackedStringArray]([PackedStringArray("fan", "ring", "slam"), PackedStringArray("spiral", "hazard", "fan", "ring"), PackedStringArray("spiral", "ring", "hazard", "slam", "spiral", "fan")])
+phase_cooldowns = PackedFloat32Array(1.35, 1.1, 0.9)
+phase_speed_bonus = PackedFloat32Array(0, 0.2, 0.4)
+casts = Dictionary[StringName, ExtResource("1_4u7wg")]({
+&"hazard": ExtResource("4_43fct"),
+&"ring": ExtResource("3_qvamd"),
+&"slam": ExtResource("5_2g2o0"),
+&"spiral": ExtResource("2_ipbnt")
+})
+fan_pattern = ExtResource("2_v8hbn")
+ring_pattern = ExtResource("5_ipbnt")
+spiral_pattern = ExtResource("7_43fct")
+slam_radius = 48.0
+slam_damage = 41
+hazard_count = 5
+hazard_lasts = 3.0
+hazard_slow = 0.4
+hazard_damage = 16
+hazard_spread = 74.0
+hazard_tint = Color(0.7, 0.85, 1, 1)
+id = &"madame_encore"
+display_name = "Madame Encore"
+roles = 5
+voice = &"spirit"
+stats = SubResource("Resource_pjumu")
+xp = 1450
+skill_xp_scale = 0.25
+level = 25
+loot_table = ExtResource("3_nws8n")
+gold_min = 170
+gold_max = 280
+aggro_range = 400.0
+leash_range = 9999.0

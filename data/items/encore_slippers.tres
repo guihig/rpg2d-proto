@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_hhgv8"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_lrlii"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_1yrk7"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_soide"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fcoqn"]
+atlas = ExtResource("2_lrlii")
+region = Rect2(112, 6192, 16, 16)
+
+[sub_resource type="Resource" id="Resource_s5pmq"]
+script = ExtResource("3_1yrk7")
+stat = &"magic"
+flat = 6.0
+
+[sub_resource type="Resource" id="Resource_av7b5"]
+script = ExtResource("3_1yrk7")
+stat = &"defense"
+flat = 11.0
+
+[sub_resource type="Resource" id="Resource_0708w"]
+script = ExtResource("3_1yrk7")
+stat = &"move_speed"
+percent = 0.05
+
+[resource]
+script = ExtResource("4_soide")
+slot = 8
+modifiers = Array[ExtResource("3_1yrk7")]([SubResource("Resource_s5pmq"), SubResource("Resource_av7b5"), SubResource("Resource_0708w")])
+affix_pool = ExtResource("1_hhgv8")
+look = &"encore_slippers"
+set_id = &"encore"
+tier = 4
+dropped_by = "Madame Encore"
+id = &"encore_slippers"
+display_name = "Encore Slippers"
+icon = SubResource("AtlasTexture_fcoqn")
+rarity = 3
+value = 600
+description = "One more turn around the floor. It's only slightly under water."

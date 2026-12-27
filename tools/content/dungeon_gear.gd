@@ -18,6 +18,8 @@ const BarrowItems = preload("res://tools/content/barrow_items.gd")
 const HallItems = preload("res://tools/content/hall_items.gd")
 const BreathItems = preload("res://tools/content/breath_items.gd")
 const WinterItems = preload("res://tools/content/winter_items.gd")
+const LinerItems = preload("res://tools/content/liner_items.gd")
+const DrainItems = preload("res://tools/content/drain_items.gd")
 
 
 static func sources() -> Array[GDScript]:
@@ -35,7 +37,9 @@ static func sources() -> Array[GDScript]:
 		BarrowItems,
 		HallItems,
 		BreathItems,
-		WinterItems
+		WinterItems,
+		LinerItems,
+		DrainItems
 	]
 
 

@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_n6d0b"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_ygmi2"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_607u4"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_ncd2x"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0ljld"]
+atlas = ExtResource("2_ygmi2")
+region = Rect2(96, 6192, 16, 16)
+
+[sub_resource type="Resource" id="Resource_amxh0"]
+script = ExtResource("3_607u4")
+stat = &"magic"
+flat = 16.0
+
+[sub_resource type="Resource" id="Resource_n2rvo"]
+script = ExtResource("3_607u4")
+stat = &"defense"
+flat = 25.0
+
+[sub_resource type="Resource" id="Resource_li0ga"]
+script = ExtResource("3_607u4")
+stat = &"max_hp"
+flat = 34.0
+
+[resource]
+script = ExtResource("4_ncd2x")
+slot = 5
+modifiers = Array[ExtResource("3_607u4")]([SubResource("Resource_amxh0"), SubResource("Resource_n2rvo"), SubResource("Resource_li0ga")])
+affix_pool = ExtResource("1_n6d0b")
+look = &"encore_gown"
+set_id = &"encore"
+tier = 4
+dropped_by = "the Captain Who Stayed"
+id = &"encore_gown"
+display_name = "Encore Gown"
+icon = SubResource("AtlasTexture_0ljld")
+rarity = 3
+value = 600
+description = "It takes four people to get into it, and one good line to get out."

@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_30k2y"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_xcrqc"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_0v02s"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_7wugj"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_oliqf"]
+atlas = ExtResource("2_xcrqc")
+region = Rect2(112, 6176, 16, 16)
+
+[sub_resource type="Resource" id="Resource_sk114"]
+script = ExtResource("3_0v02s")
+stat = &"magic"
+flat = 42.0
+
+[sub_resource type="Resource" id="Resource_ti3jn"]
+script = ExtResource("3_0v02s")
+stat = &"max_mp"
+flat = 33.0
+
+[sub_resource type="Resource" id="Resource_jqopj"]
+script = ExtResource("3_0v02s")
+stat = &"max_hp"
+flat = 27.0
+
+[resource]
+script = ExtResource("4_7wugj")
+weapon_type = &"staff"
+modifiers = Array[ExtResource("3_0v02s")]([SubResource("Resource_sk114"), SubResource("Resource_ti3jn"), SubResource("Resource_jqopj")])
+affix_pool = ExtResource("1_30k2y")
+tier = 4
+dropped_by = "Mother Limescale"
+id = &"shower_rose"
+display_name = "Shower Rose"
+icon = SubResource("AtlasTexture_oliqf")
+rarity = 3
+value = 600
+description = "Lukewarm for you. Scalding for whoever flushes."

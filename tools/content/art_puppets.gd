@@ -480,6 +480,30 @@ const BAKED: Array[Array] = [
 		[&"purser_hat", &"purser_mantle", &"broadside_plate", &"purser_hose", &"purser_shoes"]
 	],
 	["line_sounder", [0, 5, 4, 4, 0], [&"nightwater_cape", &"glimmerveil_robe", &"soft_shoes"]],
+	# Steerage, in the Unsinkable
+	["bridey_moss", [2, 4, 3, 1, 1], [&"stovewood_mantle", &"elder_dress", &"soft_shoes"]],
+	[
+		"dermot_bar",
+		[1, 3, 3, 2, 1],
+		[&"stovewood_cap", &"merchant_apron", &"travel_trousers", &"trail_boots"]
+	],
+	["gran_moss", [3, 4, 4, 0, 0], [&"encore_mantle", &"elder_dress", &"encore_slippers"]],
+	# Overflow, in the Drain
+	[
+		"hob_ferrule",
+		[1, 5, 4, 1, 3],
+		[&"stopcock_pauldrons", &"smith_apron", &"travel_trousers", &"stopcock_boots"]
+	],
+	[
+		"nan_washer",
+		[2, 1, 4, 2, 0],
+		[&"clearwater_mantle", &"merchant_apron", &"patched_breeches", &"soft_shoes"]
+	],
+	[
+		"dot_apprentice",
+		[0, 3, 1, 3, 0],
+		[&"pipecrawler_hood", &"pipecrawler_jerkin", &"patched_breeches", &"pipecrawler_boots"]
+	],
 ]
 
 ## Icons of plain trousers and boots (on the body they are just recolored legs):

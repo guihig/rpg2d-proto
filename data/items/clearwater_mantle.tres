@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_xj6vu"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_q238t"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_pkfq7"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_2mcoh"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ucajy"]
+atlas = ExtResource("2_q238t")
+region = Rect2(16, 6208, 16, 16)
+
+[sub_resource type="Resource" id="Resource_ki7db"]
+script = ExtResource("3_pkfq7")
+stat = &"magic"
+flat = 10.0
+
+[sub_resource type="Resource" id="Resource_ja1e7"]
+script = ExtResource("3_pkfq7")
+stat = &"defense"
+flat = 10.0
+
+[sub_resource type="Resource" id="Resource_454ne"]
+script = ExtResource("3_pkfq7")
+stat = &"max_mp"
+flat = 30.0
+
+[resource]
+script = ExtResource("4_2mcoh")
+slot = 4
+modifiers = Array[ExtResource("3_pkfq7")]([SubResource("Resource_ki7db"), SubResource("Resource_ja1e7"), SubResource("Resource_454ne")])
+affix_pool = ExtResource("1_xj6vu")
+look = &"clearwater_mantle"
+set_id = &"clearwater"
+tier = 4
+dropped_by = "the Tangle"
+id = &"clearwater_mantle"
+display_name = "Clearwater Mantle"
+icon = SubResource("AtlasTexture_ucajy")
+rarity = 3
+value = 600
+description = "Let it run a minute first. There. Now it's cold."

@@ -1,0 +1,45 @@
+# The Drain: something very large, breathing in; drips that nearly keep time
+bpm 66
+beats 4
+room 0.95 0.5
+play I A B A C B
+voice low bass vol=-9 oct=1
+voice pull cello vol=-14 fold=c2
+voice choir choir vol=-17 fold=b2
+voice drip marimba vol=-16 pan=-0.35 oct=2 echo=0.5
+voice drop bell vol=-20 pan=0.45 echo=0.5
+voice lead ocarina vol=-14 pan=0.15 echo=0.45
+voice horn horn vol=-14 pan=-0.2
+voice drums kit vol=-15
+
+part I
+chords Em | Em | F | F
+low@4 ~ 1
+pull@4 ~ 1+5
+drip e5 - - b4 | - - g5 - | f5 - - - | - c5 - a4
+
+part A
+chords Em | Em | F | F | Em | Em | Am | B
+low@2 ~ 1 5,
+pull@4 ~ 1+5
+drip@.5 ~ 1 - - 5 - 8 - - | - 3 - - 5 - - 1
+lead b4*3 g4 | e4*4 | c5*2 a4*2 | f4*4 | g4*2 b4*2 | e5*3 d5 | c5*2 a4*2 | b4*4
+drums@.5 T - - - - - t, - | - - - - t, - - -
+
+part B
+chords C | C | Am | Am | F | F | B | B
+low@2 ~ 1 5,
+choir@4 ~ 1+3+5
+pull@2 ~ 1 5
+drip@.5 ~ 1 5 - 8 - 5 3 -
+horn e4*2 g4*2 | c4*4 | a3*2 c4*2 | e4*4 | f4*2 a4*2 | c5*3 a4 | b4*2 f#4*2 | d#4*4
+drop - - g5 - | - - - c6 | - e5 - - | - - a5 - | - - - f5 | - c6 - - | - - f#5 - | d#5 - - -
+drums@.5 T - - t, - - T - | - - t, - - t, - -
+
+part C
+chords Em | Em | Em | Em | F | F | B | B
+low@4 ~ 1
+choir@4 ~ 1+3+5
+drop b5 - - - | - - g5 - | - e5 - - | - - - b5 | c6 - - - | - - a5 - | - f#5 - - | - - d#5 -
+lead - - - - | e4*4 | - - - - | g4*3 b4 | a4*4 | f4*4 | f#4*4 | - - - -
+drip e5 - - - | - - - b4 | - - g5 - | - e5 - - | f5 - - - | - - c5 - | b4 - - - | - d#5 - -

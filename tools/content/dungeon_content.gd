@@ -111,6 +111,16 @@ func _tier_3_boss(id: StringName, title: String, hp: int, defense: int, speed: f
 	return boss
 
 
+## The same for tier 4.
+func _tier_4_boss(id: StringName, title: String, hp: int, defense: int, speed: float) -> BossData:
+	var boss: BossData = _boss(id, title, hp, defense, speed)
+	boss.stats.attack = 10
+	boss.xp = 1450 + 90 * (boss.level - 25)
+	boss.gold_min = 170
+	boss.gold_max = 280
+	return boss
+
+
 ## A quest from a row, that pays in gear of `tier`.
 func _quest_row(id: StringName, def: Array, tier: int = 2) -> void:
 	var quest: QuestData = _quest(id, def[0])

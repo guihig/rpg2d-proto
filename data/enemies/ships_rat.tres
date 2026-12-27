@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Resource" path="res://data/loot_tables/ships_rat.tres" id="1_1g5y7"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_6xgpr"]
+[ext_resource type="Script" path="res://src/entities/enemies/enemy_data.gd" id="3_gegmd"]
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="4_206qp"]
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="5_h8vif"]
+
+[sub_resource type="Resource" id="Resource_vpisw"]
+script = ExtResource("5_h8vif")
+max_hp = 556
+attack = 32
+defense = 13
+move_speed = 82.0
+crit_chance = 0.0
+
+[resource]
+script = ExtResource("3_gegmd")
+id = &"ships_rat"
+display_name = "Ship's Rat"
+voice = &"critter"
+stats = SubResource("Resource_vpisw")
+xp = 69
+skill_xp_scale = 0.18
+level = 25
+loot_table = ExtResource("1_1g5y7")
+gold_min = 8
+gold_max = 20
+gold_chance = 0.3
+aggro_range = 136.0
+leash_range = 255.0
+attack_range = 68.0

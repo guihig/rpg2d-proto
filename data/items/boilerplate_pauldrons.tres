@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_ff0cg"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_h5j8k"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_mlp7k"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_yi5dq"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dxf4u"]
+atlas = ExtResource("2_h5j8k")
+region = Rect2(16, 6192, 16, 16)
+
+[sub_resource type="Resource" id="Resource_hv7jk"]
+script = ExtResource("3_mlp7k")
+stat = &"defense"
+flat = 21.0
+
+[sub_resource type="Resource" id="Resource_gg805"]
+script = ExtResource("3_mlp7k")
+stat = &"attack"
+flat = 6.0
+
+[sub_resource type="Resource" id="Resource_usfs4"]
+script = ExtResource("3_mlp7k")
+stat = &"max_hp"
+flat = 21.0
+
+[resource]
+script = ExtResource("4_yi5dq")
+slot = 4
+modifiers = Array[ExtResource("3_mlp7k")]([SubResource("Resource_hv7jk"), SubResource("Resource_gg805"), SubResource("Resource_usfs4")])
+affix_pool = ExtResource("1_ff0cg")
+look = &"boilerplate_pauldrons"
+set_id = &"boilerplate"
+tier = 4
+dropped_by = "the Captain Who Stayed"
+id = &"boilerplate_pauldrons"
+display_name = "Boilerplate Pauldrons"
+icon = SubResource("AtlasTexture_dxf4u")
+rarity = 3
+value = 600
+description = "Guaranteed not to buckle. The guarantee is signed by a ghost."

@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_fy36a"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_sodt5"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_fb020"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_q1qhj"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ogg6p"]
+atlas = ExtResource("2_sodt5")
+region = Rect2(80, 6160, 16, 16)
+
+[sub_resource type="Resource" id="Resource_4vnmd"]
+script = ExtResource("3_fb020")
+stat = &"magic"
+flat = 40.0
+
+[sub_resource type="Resource" id="Resource_pknu2"]
+script = ExtResource("3_fb020")
+stat = &"max_mp"
+flat = 30.0
+
+[sub_resource type="Resource" id="Resource_ws6mc"]
+script = ExtResource("3_fb020")
+stat = &"crit_chance"
+flat = 0.04
+
+[resource]
+script = ExtResource("4_q1qhj")
+weapon_type = &"staff"
+modifiers = Array[ExtResource("3_fb020")]([SubResource("Resource_4vnmd"), SubResource("Resource_pknu2"), SubResource("Resource_ws6mc")])
+affix_pool = ExtResource("1_fy36a")
+tier = 4
+dropped_by = "Madame Encore"
+id = &"high_note"
+display_name = "The High Note"
+icon = SubResource("AtlasTexture_ogg6p")
+rarity = 3
+value = 600
+description = "Every glass in the room would like you to stop."

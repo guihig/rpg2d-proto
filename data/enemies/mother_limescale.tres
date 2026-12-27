@@ -1,0 +1,61 @@
+[gd_resource type="Resource" script_class="BossData" format=3]
+
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="1_3ncsl"]
+[ext_resource type="Resource" path="res://data/patterns/limescale_flakes.tres" id="2_mmdee"]
+[ext_resource type="Resource" path="res://data/spells/mother_limescale_spiral.tres" id="2_sig5f"]
+[ext_resource type="Resource" path="res://data/spells/mother_limescale_ring.tres" id="3_eouas"]
+[ext_resource type="Resource" path="res://data/loot_tables/mother_limescale.tres" id="3_wragb"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="4_awn64"]
+[ext_resource type="Resource" path="res://data/spells/mother_limescale_hazard.tres" id="4_hd6px"]
+[ext_resource type="Resource" path="res://data/spells/mother_limescale_slam.tres" id="5_cuqag"]
+[ext_resource type="Resource" path="res://data/patterns/limescale_boil.tres" id="5_sig5f"]
+[ext_resource type="Script" path="res://src/entities/enemies/boss/boss_data.gd" id="6_eouas"]
+[ext_resource type="Resource" path="res://data/patterns/limescale_kettle.tres" id="7_hd6px"]
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="8_cuqag"]
+
+[sub_resource type="Resource" id="Resource_fjb2m"]
+script = ExtResource("8_cuqag")
+max_hp = 56000
+attack = 11
+defense = 20
+move_speed = 28.0
+crit_chance = 0.0
+
+[resource]
+script = ExtResource("6_eouas")
+title = "Mother Limescale"
+phase_thresholds = PackedFloat32Array(0.66, 0.33)
+phase_attacks = Array[PackedStringArray]([PackedStringArray("fan", "hazard", "slam"), PackedStringArray("spiral", "fan", "hazard", "slam", "ring"), PackedStringArray("hazard", "spiral", "ring", "slam", "fan", "hazard")])
+phase_cooldowns = PackedFloat32Array(1.35, 1.1, 0.9)
+phase_speed_bonus = PackedFloat32Array(0, 0.15, 0.3)
+casts = Dictionary[StringName, ExtResource("1_3ncsl")]({
+&"hazard": ExtResource("4_hd6px"),
+&"ring": ExtResource("3_eouas"),
+&"slam": ExtResource("5_cuqag"),
+&"spiral": ExtResource("2_sig5f")
+})
+fan_pattern = ExtResource("2_mmdee")
+ring_pattern = ExtResource("5_sig5f")
+spiral_pattern = ExtResource("7_hd6px")
+slam_radius = 52.0
+slam_damage = 48
+slam_windup = 0.85
+hazard_count = 6
+hazard_lasts = 2.6
+hazard_slow = 0.4
+hazard_damage = 19
+hazard_spread = 78.0
+hazard_tint = Color(1, 0.95, 0.88, 1)
+id = &"mother_limescale"
+display_name = "Mother Limescale"
+roles = 5
+voice = &"stone"
+stats = SubResource("Resource_fjb2m")
+xp = 1720
+skill_xp_scale = 0.25
+level = 28
+loot_table = ExtResource("3_wragb")
+gold_min = 170
+gold_max = 280
+aggro_range = 400.0
+leash_range = 9999.0

@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_7babj"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_t6fwx"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_yxojv"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_6yr71"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dxwva"]
+atlas = ExtResource("2_t6fwx")
+region = Rect2(96, 6176, 16, 16)
+
+[sub_resource type="Resource" id="Resource_278ea"]
+script = ExtResource("3_yxojv")
+stat = &"magic"
+flat = 43.0
+
+[sub_resource type="Resource" id="Resource_n3d6i"]
+script = ExtResource("3_yxojv")
+stat = &"max_mp"
+flat = 33.0
+
+[sub_resource type="Resource" id="Resource_tgrj8"]
+script = ExtResource("3_yxojv")
+stat = &"crit_chance"
+flat = 0.05
+
+[resource]
+script = ExtResource("4_6yr71")
+weapon_type = &"staff"
+modifiers = Array[ExtResource("3_yxojv")]([SubResource("Resource_278ea"), SubResource("Resource_n3d6i"), SubResource("Resource_tgrj8")])
+affix_pool = ExtResource("1_7babj")
+tier = 4
+dropped_by = "the Long Thirst"
+id = &"cold_tap"
+display_name = "The Cold Tap"
+icon = SubResource("AtlasTexture_dxwva")
+rarity = 3
+value = 600
+description = "It drips at night. You'll never find out where."

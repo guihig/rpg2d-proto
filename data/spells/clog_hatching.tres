@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="SpellData" format=3]
+
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="1_cd4wq"]
+
+[resource]
+script = ExtResource("1_cd4wq")
+id = &"clog_hatching"
+display_name = "Backing Up"
+kind = 3
+cast_time = 1.8

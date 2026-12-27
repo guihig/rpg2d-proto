@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="LootTable" format=3]
+
+[ext_resource type="Script" path="res://src/items/loot_entry.gd" id="1_jtue4"]
+[ext_resource type="Resource" path="res://data/items/boilerplate_boots.tres" id="2_m17yx"]
+[ext_resource type="Resource" path="res://data/items/encore_circlet.tres" id="3_ap3ed"]
+[ext_resource type="Resource" path="res://data/items/encore_slippers.tres" id="4_l6kqf"]
+[ext_resource type="Resource" path="res://data/items/fish_knife.tres" id="5_uobyb"]
+[ext_resource type="Resource" path="res://data/items/high_note.tres" id="6_6xdlq"]
+[ext_resource type="Resource" path="res://data/items/conductors_baton.tres" id="7_7jpml"]
+[ext_resource type="Resource" path="res://data/items/cello_bow.tres" id="8_l3j28"]
+[ext_resource type="Script" path="res://src/items/loot_table.gd" id="9_4ttna"]
+
+[sub_resource type="Resource" id="Resource_phaan"]
+script = ExtResource("1_jtue4")
+item = ExtResource("2_m17yx")
+
+[sub_resource type="Resource" id="Resource_mdg7r"]
+script = ExtResource("1_jtue4")
+item = ExtResource("3_ap3ed")
+
+[sub_resource type="Resource" id="Resource_3yj3m"]
+script = ExtResource("1_jtue4")
+item = ExtResource("4_l6kqf")
+
+[sub_resource type="Resource" id="Resource_xyddf"]
+script = ExtResource("1_jtue4")
+item = ExtResource("5_uobyb")
+
+[sub_resource type="Resource" id="Resource_maeah"]
+script = ExtResource("1_jtue4")
+item = ExtResource("6_6xdlq")
+
+[sub_resource type="Resource" id="Resource_wgfkf"]
+script = ExtResource("1_jtue4")
+item = ExtResource("7_7jpml")
+
+[sub_resource type="Resource" id="Resource_gyeap"]
+script = ExtResource("1_jtue4")
+item = ExtResource("8_l3j28")
+
+[resource]
+script = ExtResource("9_4ttna")
+personal = true
+entries = Array[ExtResource("1_jtue4")]([SubResource("Resource_phaan"), SubResource("Resource_mdg7r"), SubResource("Resource_3yj3m"), SubResource("Resource_xyddf"), SubResource("Resource_maeah"), SubResource("Resource_wgfkf"), SubResource("Resource_gyeap")])

@@ -1,0 +1,189 @@
+# The armor of the Undertide's dungeons worn (GearLooksUnderneath): the Unsinkable's two
+# sets, the Drain's three and its cloak. Format: see body.txt; "all" and "from=" as in
+# gear_loot.txt.
+
+@ head_gear.boilerplate_helm front 5 2
+....44444qqr..
+..4444444qqr..
+.44zzz4444332.
+.4zwRY4443332.
+44zwwY44433321
+444YYy44333221
+YzYYYYYzYYYYzY
+3444......2211
+333........11K
+.3..........K.
+22..........22
+22..........22
+22..........22
+
+@ head_gear.boilerplate_helm side 5 2
+....qqr443....
+..44qqr44432..
+.444444444332.
+.444444443332.
+44444444433321
+44444444333221
+YYzYYYzYYYzYYY
+3444333332....
+333zzY332.....
+.33zYy22......
+..222222......
+...221111.....
+.....1KKK.....
+
+@ head_gear.boilerplate_helm back 5 2
+....44444qqr..
+..4444444qqr..
+.444441144332.
+.444441143332.
+44444411433321
+44444411333221
+YzYYYz11YzYYzY
+34443311322211
+3333331122211K
+.33333112211K.
+..222211111K..
+...221111KK...
+.....1KKK.....
+
+@ head_gear.encore_circlet front 5 2
+...........wwuu
+...........wuT.
+..........wwT..
+..........EET..
+.w..w..w..wq...
+zzzzzzzzzzqRzz.
+YYYYYYYYYYYYYY.
+
+@ head_gear.encore_circlet side 5 2
+.uwww.........
+..uuu.........
+...wuT........
+...wEE........
+.w..wq.w..w...
+zzzzqRzzzzzzzz
+YYYYYYYYYYYYYY
+
+@ head_gear.encore_circlet back 4 2
+uwww...........
+.uuu...........
+..wuT..........
+..wEE..........
+..wEqw..w..w...
+.zzqRzzzzzzzzzz
+.YYYYYYYYYYYYYY
+
+@ head_gear.stopcock_helm front 5 2
+.qqRRRRRRRqqR.
+...zzzzYzzY...
+..zzzzYyzzYY..
+.zzwzzzzzYYYY.
+zzzzzzzzzYYYYy
+zzzzzzzzYYYYYy
+TTTTTTTTTTTTTT
+ttttt....ttttt
+YYY........yyn
+.Y..........n.
+yy..........yy
+yy..........yy
+yy..........yy
+
+@ head_gear.stopcock_helm side 5 2
+.....RRRr.....
+...zzzzYzzY...
+..zzzzYyzzYY..
+.zzzzzzzzYYYY.
+zzzzzzzzzYYYYy
+zzzzzzzzYYYYYy
+TTTTTTTTTTTTTT
+ttttttttttt...
+YYYTTtYYY.....
+.YYTTtYY......
+..YttgYY......
+...YYyyyy.....
+.....ynnn.....
+
+@ head_gear.stopcock_helm back 5 2
+.qqRRRRRRRqqR.
+...zzzzYzzY...
+..zzzzYyzzYY..
+.zzzzzyyzYYYY.
+zzzzzzyyzYYYYy
+zzzzzzyyYYYYYy
+TTTTTTyyTTTTTT
+ttttttyytttttt
+YYYYYYyyYYYyyn
+.YYYYYyyYYyyn.
+..YYYYyyyyyn..
+...YYyyyynn...
+.....ynnn.....
+
+@ circlet.pipecrawler_hood front 5 3
+...zz....zz...
+..zwwz..zwwz..
+..zwwY..zwwY..
+nnzuTYnnzuTYnn
+...Yy....Yy...
+
+@ circlet.pipecrawler_hood side 5 3
+...........z.
+..........zww
+..........zwu
+nnnnnnnnnnzuT
+..........Yy.
+
+@ circlet.pipecrawler_hood back 5 5
+......YY......
+nnnnnnYYnnnnnn
+......YY......
+
+@ circlet.clearwater_cowl front 5 2
+c.....wu....c.
+ww....uc....ww
+wu..........wu
+cc....ww....cc
+......wu......
+......uc......
+
+@ circlet.clearwater_cowl side 6 2
+cu...wwc..c.
+ww...uuB..ww
+uu........wu
+BB........wc
+.........wwu
+.........uu.
+
+@ circlet.clearwater_cowl back 5 2
+c.....wu....c.
+ww....uc....ww
+wu..........wu
+cc..........cc
+
+@ shoulders.boilerplate_pauldrons all from=shoulders.iron_pauldrons swap=21,32,4r,5R
+
+@ torso.boilerplate_plate all from=torso.squire_mail swap=31,42,53,2K,RY,qz,ry,Yq,zY
+
+@ mantle.encore_mantle all from=mantle.moss_mantle swap=hE,Gq,gR
+
+@ torso.encore_gown all from=torso.apprentice_robe swap=cv,BP,bp,wE,5E,Yz,yY
+
+@ shoulders.stopcock_pauldrons all from=shoulders.iron_pauldrons swap=2g,3t,4T,5u
+
+@ torso.stopcock_plate all from=torso.squire_mail swap=3y,4Y,5z,2n,Rt,qT,rg,YT,zu
+
+@ head_gear.pipecrawler_hood all from=head_gear.shadow_hood swap=1g,2G,3h
+
+@ shoulders.pipecrawler_spaulders all from=shoulders.iron_pauldrons swap=2f,3d,4D,5S
+
+@ torso.pipecrawler_jerkin all from=torso.leather_jerkin swap=jG,0h,lg,nK,YD
+
+@ head_gear.clearwater_cowl all from=head_gear.shadow_hood swap=1B,2c,3u
+
+@ mantle.clearwater_mantle all from=mantle.moss_mantle swap=hw,G5,g4
+
+@ torso.clearwater_robe all from=torso.apprentice_robe swap=cu,Bc,bB,wz,5Y,Yw,y5
+
+@ cloak.shower_curtain all from=cloak.green_cloak swap=G5,g4,hc
+
+@ mantle.shower_curtain all from=mantle.green_cloak swap=hw,qc,RB

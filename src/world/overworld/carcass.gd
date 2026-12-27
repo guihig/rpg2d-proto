@@ -82,9 +82,8 @@ func _look_like(enemy: Enemy) -> void:
 	var cell: int = EnemySheet.CELL
 	var top: int = 0
 	if enemy is Boss:
-		var boss: int = row / BossSheet.VIEWS
-		row = boss * BossSheet.VIEWS + HeroPieces.SIDE
-		_frame = row * from.hframes + BossSheet.ANIMS[&"hurt"].x
+		var boss: int = BossSheet.boss_at(_texture.resource_path)
+		_frame = HeroPieces.SIDE * from.hframes + BossSheet.ANIMS[&"hurt"].x
 		ground = BossSheet.GROUND[boss]
 		cell = BossSheet.CELL
 		top = BossSheet.TOPS[boss]

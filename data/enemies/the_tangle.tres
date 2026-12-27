@@ -1,0 +1,64 @@
+[gd_resource type="Resource" script_class="BossData" format=3]
+
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="1_e6bjl"]
+[ext_resource type="Resource" path="res://data/patterns/tangle_lost_things.tres" id="2_htyua"]
+[ext_resource type="Resource" path="res://data/spells/the_tangle_ring.tres" id="2_y66iu"]
+[ext_resource type="Resource" path="res://data/loot_tables/the_tangle.tres" id="3_4khaj"]
+[ext_resource type="Resource" path="res://data/spells/the_tangle_hazard.tres" id="3_fhl80"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="4_gwu55"]
+[ext_resource type="Resource" path="res://data/spells/the_tangle_summon.tres" id="4_w8oh6"]
+[ext_resource type="Resource" path="res://data/spells/the_tangle_slam.tres" id="5_2cpqo"]
+[ext_resource type="Resource" path="res://data/patterns/tangle_shake.tres" id="5_y66iu"]
+[ext_resource type="Script" path="res://src/entities/enemies/boss/boss_data.gd" id="6_fhl80"]
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="7_w8oh6"]
+
+[sub_resource type="Resource" id="Resource_2cpqo"]
+script = ExtResource("7_w8oh6")
+max_hp = 55000
+attack = 11
+defense = 17
+move_speed = 50.0
+crit_chance = 0.0
+
+[resource]
+script = ExtResource("6_fhl80")
+title = "The Tangle"
+phase_thresholds = PackedFloat32Array(0.66, 0.33)
+phase_attacks = Array[PackedStringArray]([PackedStringArray("charge", "fan", "slam"), PackedStringArray("summon", "charge", "hazard", "fan", "slam"), PackedStringArray("charge", "hazard", "ring", "charge", "summon", "fan", "slam")])
+phase_cooldowns = PackedFloat32Array(1.3, 1.05, 0.85)
+phase_speed_bonus = PackedFloat32Array(0, 0.2, 0.4)
+casts = Dictionary[StringName, ExtResource("1_e6bjl")]({
+&"hazard": ExtResource("3_fhl80"),
+&"ring": ExtResource("2_y66iu"),
+&"slam": ExtResource("5_2cpqo"),
+&"summon": ExtResource("4_w8oh6")
+})
+fan_pattern = ExtResource("2_htyua")
+ring_pattern = ExtResource("5_y66iu")
+slam_radius = 54.0
+slam_damage = 49
+charge_speed = 320.0
+charge_windup = 0.62
+charge_time = 0.48
+charge_damage = 46
+summon_scene = "res://src/entities/enemies/sudling.tscn"
+max_adds = 2
+hazard_count = 5
+hazard_radius = 26.0
+hazard_lasts = 3.2
+hazard_slow = 0.55
+hazard_damage = 16
+hazard_spread = 76.0
+hazard_tint = Color(0.75, 0.6, 0.5, 1)
+id = &"the_tangle"
+display_name = "The Tangle"
+roles = 5
+stats = SubResource("Resource_2cpqo")
+xp = 1720
+skill_xp_scale = 0.25
+level = 28
+loot_table = ExtResource("3_4khaj")
+gold_min = 170
+gold_max = 280
+aggro_range = 400.0
+leash_range = 9999.0

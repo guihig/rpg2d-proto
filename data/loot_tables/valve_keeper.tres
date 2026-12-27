@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="LootTable" format=3]
+
+[ext_resource type="Script" path="res://src/items/loot_entry.gd" id="1_bdf5m"]
+[ext_resource type="Resource" path="res://data/loot_tables/potions_tide.tres" id="2_50buc"]
+[ext_resource type="Resource" path="res://data/loot_tables/gear_tide.tres" id="3_ut0js"]
+[ext_resource type="Resource" path="res://data/items/spirit_shard.tres" id="4_jpa0d"]
+[ext_resource type="Resource" path="res://data/items/glowkelp.tres" id="5_x407n"]
+[ext_resource type="Script" path="res://src/items/loot_table.gd" id="6_safxm"]
+
+[sub_resource type="Resource" id="Resource_7fcnd"]
+script = ExtResource("1_bdf5m")
+sub_table = ExtResource("2_50buc")
+weight = 3
+
+[sub_resource type="Resource" id="Resource_46f1w"]
+script = ExtResource("1_bdf5m")
+sub_table = ExtResource("3_ut0js")
+weight = 3
+
+[sub_resource type="Resource" id="Resource_3sjxe"]
+script = ExtResource("1_bdf5m")
+item = ExtResource("4_jpa0d")
+weight = 2
+max_count = 2
+
+[sub_resource type="Resource" id="Resource_we7d6"]
+script = ExtResource("1_bdf5m")
+item = ExtResource("5_x407n")
+max_count = 2
+
+[resource]
+script = ExtResource("6_safxm")
+nothing_weight = 11
+entries = Array[ExtResource("1_bdf5m")]([SubResource("Resource_7fcnd"), SubResource("Resource_46f1w"), SubResource("Resource_3sjxe"), SubResource("Resource_we7d6")])

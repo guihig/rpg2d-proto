@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://y6vy0frkmuos"
-path="res://.godot/imported/bosses.png-f8e23e4ab593f16ba80793ba956961da.ctex"
+uid="uid://brv4jfna03c5p"
+path="res://.godot/imported/the_stopper.png-26e1ccb5f1abaefc6e5eb135f53bfc21.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/bosses.png"
-dest_files=["res://.godot/imported/bosses.png-f8e23e4ab593f16ba80793ba956961da.ctex"]
+source_file="res://assets/sprites/bosses/the_stopper.png"
+dest_files=["res://.godot/imported/the_stopper.png-26e1ccb5f1abaefc6e5eb135f53bfc21.ctex"]
 
 [params]
 

@@ -1,0 +1,62 @@
+[gd_resource type="Resource" script_class="BossData" format=3]
+
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="1_dpmh1"]
+[ext_resource type="Resource" path="res://data/spells/old_clinker_ring.tres" id="2_nf26w"]
+[ext_resource type="Resource" path="res://data/patterns/clinker_shovelful.tres" id="2_ukbyi"]
+[ext_resource type="Resource" path="res://data/spells/old_clinker_hazard.tres" id="3_8s17f"]
+[ext_resource type="Resource" path="res://data/loot_tables/old_clinker.tres" id="3_451aq"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="4_nf26w"]
+[ext_resource type="Resource" path="res://data/spells/old_clinker_slam.tres" id="4_yaq3r"]
+[ext_resource type="Resource" path="res://data/patterns/clinker_blowback.tres" id="5_8s17f"]
+[ext_resource type="Script" path="res://src/entities/enemies/boss/boss_data.gd" id="6_yaq3r"]
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="7_38opo"]
+
+[sub_resource type="Resource" id="Resource_6atxn"]
+script = ExtResource("7_38opo")
+max_hp = 54000
+attack = 10
+defense = 17
+move_speed = 34.0
+crit_chance = 0.0
+
+[resource]
+script = ExtResource("6_yaq3r")
+title = "Old Clinker"
+phase_thresholds = PackedFloat32Array(0.66, 0.33)
+phase_attacks = Array[PackedStringArray]([PackedStringArray("slam", "fan", "slam"), PackedStringArray("hazard", "slam", "charge", "fan", "slam"), PackedStringArray("charge", "hazard", "ring", "slam", "charge", "fan")])
+phase_cooldowns = PackedFloat32Array(1.35, 1.1, 0.9)
+phase_speed_bonus = PackedFloat32Array(0, 0.2, 0.4)
+casts = Dictionary[StringName, ExtResource("1_dpmh1")]({
+&"hazard": ExtResource("3_8s17f"),
+&"ring": ExtResource("2_nf26w"),
+&"slam": ExtResource("4_yaq3r")
+})
+fan_pattern = ExtResource("2_ukbyi")
+ring_pattern = ExtResource("5_8s17f")
+slam_radius = 56.0
+slam_damage = 45
+slam_windup = 0.85
+charge_speed = 265.0
+charge_windup = 0.65
+charge_time = 0.5
+charge_damage = 41
+hazard_count = 6
+hazard_radius = 23.0
+hazard_lasts = 1.6
+hazard_damage = 18
+hazard_spread = 76.0
+hazard_tint = Color(1, 0.72, 0.45, 1)
+hazard_region = Rect2(64, 6128, 32, 32)
+id = &"old_clinker"
+display_name = "Old Clinker"
+roles = 5
+voice = &"folk"
+stats = SubResource("Resource_6atxn")
+xp = 1450
+skill_xp_scale = 0.25
+level = 25
+loot_table = ExtResource("3_451aq")
+gold_min = 170
+gold_max = 280
+aggro_range = 400.0
+leash_range = 9999.0

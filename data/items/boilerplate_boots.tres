@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_6smy8"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_t5ndj"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_uhrj4"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_nhysb"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6ggow"]
+atlas = ExtResource("2_t5ndj")
+region = Rect2(48, 6192, 16, 16)
+
+[sub_resource type="Resource" id="Resource_12hkd"]
+script = ExtResource("3_uhrj4")
+stat = &"defense"
+flat = 22.0
+
+[sub_resource type="Resource" id="Resource_8kt3d"]
+script = ExtResource("3_uhrj4")
+stat = &"max_hp"
+flat = 28.0
+
+[resource]
+script = ExtResource("4_nhysb")
+slot = 8
+modifiers = Array[ExtResource("3_uhrj4")]([SubResource("Resource_12hkd"), SubResource("Resource_8kt3d")])
+affix_pool = ExtResource("1_6smy8")
+look = &"boilerplate_boots"
+set_id = &"boilerplate"
+tier = 4
+dropped_by = "Madame Encore"
+id = &"boilerplate_boots"
+display_name = "Boilerplate Boots"
+icon = SubResource("AtlasTexture_6ggow")
+rarity = 3
+value = 600
+description = "They clang down the stairs a moment before you do."

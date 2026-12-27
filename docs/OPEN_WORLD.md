@@ -124,7 +124,8 @@ Order: Duskmere; Brass Reach and Giantsfall; Skyfold, Everburn, Unwritten.
   `tide_content.gd`, `tide_items.gd`): one landmass you walk on under the sea. Hangwater is at the west shore;
   from Branchwick in the Coral Steps the road goes north-east over the Leftover (a river under the sea) to the
   Pearlfields, or south to Wreckwall, and both lead down into the Long Trench. The first two regions drop tier 3,
-  enemies from level 25 on tier 4. A region's `"sea"` is how much light reaches it (`ZoneData.sea`, `ZoneSea`).
+  enemies from level 25 on tier 4. A region's `"sea"` is how much light reaches it (`ZoneData.sea`, `ZoneSea`). Its dungeons are
+  the Unsinkable (`liner`), the ship in Wreckwall, and the Drain (`drain`), under the Grate in the Long Trench.
 - **Gear follows levels:** `GearTiers.LAST_LEVEL` says which levels a tier covers (9, 15, 24, 32,
   41, 50). An enemy above its table's tier drops the next tier's gear of the same rarity; nothing
   gets weaker. Zones of the same level in two lands share a tier.

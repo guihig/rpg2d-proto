@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_sffph"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_2rpqm"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="3_jmv67"]
+
+[sub_resource type="Resource" id="Resource_dwehn"]
+script = ExtResource("1_sffph")
+target = &"old_clinker"
+label = "Old Clinker (north-west)"
+
+[sub_resource type="Resource" id="Resource_jxgu2"]
+script = ExtResource("1_sffph")
+target = &"madame_encore"
+label = "Madame Encore (north-east)"
+
+[resource]
+script = ExtResource("3_jmv67")
+id = &"liner_2_shift"
+title = "Below and Above"
+giver = "Bridey Moss, third class"
+objectives = Array[ExtResource("1_sffph")]([SubResource("Resource_dwehn"), SubResource("Resource_jxgu2")])
+requires = Array[StringName]([&"liner_1_trunks"])
+offer_lines = PackedStringArray("The ship thinks it\'s still going. That\'s the chief stoker\'s fault, he won\'t let the fires out.", "And Madame up in the ballroom has been on the last verse since Tuesday. Some Tuesday.", "Stop the one or the other and the bridge door ought to give. Stop both and I might sleep.")
+reminder_lines = PackedStringArray("The boiler room is north-west, past the hold. The ballroom\'s north-east, up the promenade.")
+complete_lines = PackedStringArray("Listen. No, listen! Nothing! I\'d forgotten what the water sounds like.")
+reward_gold = 1400
+reward_xp = 4900
+reward_gear_rarity = 3
+reward_gear_tier = 4

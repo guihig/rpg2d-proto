@@ -192,7 +192,8 @@ Plan: "Lands" in `docs/OPEN_WORLD.md`.
   bosses, eight enemies, six quests, 70 pieces of tier 3 gear with the first tier 3 legendaries, five sets, music
 - [x] The Undertide (16–29), a walkable sea floor: Hangwater, four regions, thirteen enemies, 17 quests, four
   herbs, four fish, five dishes, two metals, 106 pieces of gear (79 of them the first of tier 4), light from above, music
-- [ ] The Undertide's two dungeons
+- [x] The Undertide's dungeons: the Unsinkable (25–26) and the Drain (28–29): two villages, seven bosses, eight
+  enemies, six quests, 45 pieces of tier 4 gear, five sets, music
 - [ ] The Duskmere (to 33), with its raid and the tier 4 legendaries
 - [ ] The Brass Reach and Giantsfall (to 40)
 - [ ] The Skyfold, the Everburn and the Unwritten (to 50), and an ending

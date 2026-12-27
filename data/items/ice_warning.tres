@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_ayfa1"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_t5wne"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_lv10s"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_v58vu"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_00sd3"]
+atlas = ExtResource("2_t5wne")
+region = Rect2(16, 6160, 16, 16)
+
+[sub_resource type="Resource" id="Resource_5ec12"]
+script = ExtResource("3_lv10s")
+stat = &"attack"
+flat = 40.0
+
+[sub_resource type="Resource" id="Resource_soaqt"]
+script = ExtResource("3_lv10s")
+stat = &"crit_multiplier"
+flat = 0.24
+
+[resource]
+script = ExtResource("4_v58vu")
+weapon_type = &"axe"
+modifiers = Array[ExtResource("3_lv10s")]([SubResource("Resource_5ec12"), SubResource("Resource_soaqt")])
+affix_pool = ExtResource("1_ayfa1")
+tier = 4
+dropped_by = "Old Clinker"
+id = &"ice_warning"
+display_name = "Ice Warning"
+icon = SubResource("AtlasTexture_00sd3")
+rarity = 3
+value = 600
+description = "It was read, initialed, and put in a drawer."

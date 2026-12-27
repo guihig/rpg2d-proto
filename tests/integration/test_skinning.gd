@@ -92,7 +92,7 @@ func test_spirits_leave_nothing_and_a_boss_waits_longer() -> void:
 	assert_not_null(body)
 	assert_eq(body.data.item.id, &"fine_hide")
 	assert_gt(body.time_left, 300.0)
-	assert_eq(body._sprite.texture.resource_path, BossSheet.PATH)
+	assert_eq(body._sprite.texture.resource_path, BossSheet.path(&"gnawjaw"))
 
 
 func test_the_workbench_patches_armor() -> void:

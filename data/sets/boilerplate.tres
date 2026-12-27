@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="GearSetData" format=3]
+
+[ext_resource type="Script" path="res://src/items/equipment/set_bonus.gd" id="1_gx3xd"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="2_x4u2t"]
+[ext_resource type="Script" path="res://src/items/equipment/gear_set_data.gd" id="3_fi701"]
+
+[sub_resource type="Resource" id="Resource_qycmm"]
+script = ExtResource("2_x4u2t")
+stat = &"max_hp"
+flat = 55.0
+
+[sub_resource type="Resource" id="Resource_nhlye"]
+script = ExtResource("2_x4u2t")
+stat = &"defense"
+flat = 14.0
+
+[sub_resource type="Resource" id="Resource_x7fdl"]
+script = ExtResource("1_gx3xd")
+modifiers = Array[ExtResource("2_x4u2t")]([SubResource("Resource_qycmm"), SubResource("Resource_nhlye")])
+
+[sub_resource type="Resource" id="Resource_oql33"]
+script = ExtResource("2_x4u2t")
+stat = &"attack"
+percent = 0.08
+
+[sub_resource type="Resource" id="Resource_an8i7"]
+script = ExtResource("1_gx3xd")
+pieces = 3
+modifiers = Array[ExtResource("2_x4u2t")]([SubResource("Resource_oql33")])
+specials = Dictionary[StringName, float]({
+&"charged_power": 0.12,
+&"damage_taken": -0.08
+})
+text = "You take 8% less damage and charged attacks hit 12% harder."
+
+[resource]
+script = ExtResource("3_fi701")
+id = &"boilerplate"
+display_name = "Boilerplate"
+pieces = Array[StringName]([&"boilerplate_helm", &"boilerplate_pauldrons", &"boilerplate_plate", &"boilerplate_boots"])
+bonuses = Array[ExtResource("1_gx3xd")]([SubResource("Resource_x7fdl"), SubResource("Resource_an8i7")])

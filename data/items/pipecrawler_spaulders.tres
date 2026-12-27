@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_sj11b"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_brdif"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_tody3"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_hbjk8"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h8rry"]
+atlas = ExtResource("2_brdif")
+region = Rect2(208, 6192, 16, 16)
+
+[sub_resource type="Resource" id="Resource_s4yoc"]
+script = ExtResource("3_tody3")
+stat = &"defense"
+flat = 16.0
+
+[sub_resource type="Resource" id="Resource_hkd62"]
+script = ExtResource("3_tody3")
+stat = &"attack"
+flat = 8.0
+
+[sub_resource type="Resource" id="Resource_5kc3j"]
+script = ExtResource("3_tody3")
+stat = &"crit_multiplier"
+flat = 0.14
+
+[resource]
+script = ExtResource("4_hbjk8")
+slot = 4
+modifiers = Array[ExtResource("3_tody3")]([SubResource("Resource_s4yoc"), SubResource("Resource_hkd62"), SubResource("Resource_5kc3j")])
+affix_pool = ExtResource("1_sj11b")
+look = &"pipecrawler_spaulders"
+set_id = &"pipecrawler"
+tier = 4
+dropped_by = "the Stopper"
+id = &"pipecrawler_spaulders"
+display_name = "Pipecrawler Spaulders"
+icon = SubResource("AtlasTexture_h8rry")
+rarity = 3
+value = 600
+description = "Greased. You would have come out otherwise. Probably."

@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_hvpal"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_e64pb"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_6uf38"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_x274j"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tjrt1"]
+atlas = ExtResource("2_e64pb")
+region = Rect2(32, 6192, 16, 16)
+
+[sub_resource type="Resource" id="Resource_43t33"]
+script = ExtResource("3_6uf38")
+stat = &"defense"
+flat = 44.0
+
+[sub_resource type="Resource" id="Resource_706ar"]
+script = ExtResource("3_6uf38")
+stat = &"attack"
+flat = 8.0
+
+[sub_resource type="Resource" id="Resource_1mqd0"]
+script = ExtResource("3_6uf38")
+stat = &"max_hp"
+flat = 42.0
+
+[resource]
+script = ExtResource("4_x274j")
+slot = 5
+modifiers = Array[ExtResource("3_6uf38")]([SubResource("Resource_43t33"), SubResource("Resource_706ar"), SubResource("Resource_1mqd0")])
+affix_pool = ExtResource("1_hvpal")
+look = &"boilerplate_plate"
+set_id = &"boilerplate"
+tier = 4
+dropped_by = "the Captain Who Stayed"
+id = &"boilerplate_plate"
+display_name = "Boilerplate Plate"
+icon = SubResource("AtlasTexture_tjrt1")
+rarity = 3
+value = 600
+description = "Riveted by somebody who was paid by the rivet."

@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="BulletPattern" format=3]
+
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="1_er3vf"]
+
+[resource]
+script = ExtResource("1_er3vf")
+count = 5
+spread_degrees = 44.0
+speed = 130.0
+damage = 13
+waves = 3
+wave_delay = 0.26
+look = &"harpoon"
+windup = 0.45

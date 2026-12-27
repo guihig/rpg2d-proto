@@ -53,6 +53,13 @@ const BOSSES: Array[StringName] = [
 	&"kind_host",
 	&"quarter_to_spring",
 	&"winter_guest",
+	&"old_clinker",
+	&"madame_encore",
+	&"captain_who_stayed",
+	&"the_stopper",
+	&"mother_limescale",
+	&"the_tangle",
+	&"long_thirst",
 ]
 const CLASSES: Array[StringName] = [&"warrior", &"ranger", &"mage", &"rogue", &"summoner", &"druid"]
 ## Set -> [pieces, bosses they come from].
@@ -93,6 +100,11 @@ const SETS: Dictionary[StringName, Array] = {
 	&"overwinter": [5, 4],
 	&"frostfern": [5, 4],
 	&"hearthlight": [5, 4],
+	&"boilerplate": [4, 3],
+	&"encore": [4, 3],
+	&"stopcock": [4, 3],
+	&"pipecrawler": [4, 4],
+	&"clearwater": [4, 4],
 }
 
 var _rng: RandomNumberGenerator
@@ -150,7 +162,9 @@ func test_boss_items_name_their_boss_and_drop_nowhere_else() -> void:
 			var gear: EquipmentData = entry.item as EquipmentData
 			if gear != null and gear.is_boss_only():
 				listed[entry.item.id] = boss
-	assert_eq(listed.size(), 16 + 24 + 26 + 20 + 30 + 19 + 27 + 19 + 26 + 45 + 19 + 26 + 19 + 51)
+	assert_eq(
+		listed.size(), 16 + 24 + 26 + 20 + 30 + 19 + 27 + 19 + 26 + 45 + 19 + 26 + 19 + 51 + 19 + 26
+	)
 	for item: ItemData in ItemDB.all_items():
 		var gear: EquipmentData = item as EquipmentData
 		if gear != null:

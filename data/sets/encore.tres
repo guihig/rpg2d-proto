@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="GearSetData" format=3]
+
+[ext_resource type="Script" path="res://src/items/equipment/set_bonus.gd" id="1_hfx3h"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="2_13wvf"]
+[ext_resource type="Script" path="res://src/items/equipment/gear_set_data.gd" id="3_4qwfm"]
+
+[sub_resource type="Resource" id="Resource_j2ttx"]
+script = ExtResource("2_13wvf")
+stat = &"max_mp"
+flat = 42.0
+
+[sub_resource type="Resource" id="Resource_wuvx0"]
+script = ExtResource("2_13wvf")
+stat = &"max_hp"
+flat = 26.0
+
+[sub_resource type="Resource" id="Resource_16m8b"]
+script = ExtResource("1_hfx3h")
+modifiers = Array[ExtResource("2_13wvf")]([SubResource("Resource_j2ttx"), SubResource("Resource_wuvx0")])
+
+[sub_resource type="Resource" id="Resource_by76e"]
+script = ExtResource("2_13wvf")
+stat = &"power"
+percent = 0.09
+
+[sub_resource type="Resource" id="Resource_5qgnm"]
+script = ExtResource("1_hfx3h")
+pieces = 3
+modifiers = Array[ExtResource("2_13wvf")]([SubResource("Resource_by76e")])
+specials = Dictionary[StringName, float]({
+&"mana_regen": 0.12,
+&"skill_cooldown": -0.12
+})
+text = "Skills are ready 12% sooner and mana comes back 12% faster."
+
+[resource]
+script = ExtResource("3_4qwfm")
+id = &"encore"
+display_name = "Encore"
+pieces = Array[StringName]([&"encore_circlet", &"encore_mantle", &"encore_gown", &"encore_slippers"])
+bonuses = Array[ExtResource("1_hfx3h")]([SubResource("Resource_16m8b"), SubResource("Resource_5qgnm")])

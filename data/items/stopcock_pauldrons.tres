@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_wiarg"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_bt21f"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_0edbd"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_6x3y4"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uiqoe"]
+atlas = ExtResource("2_bt21f")
+region = Rect2(144, 6192, 16, 16)
+
+[sub_resource type="Resource" id="Resource_o5xag"]
+script = ExtResource("3_0edbd")
+stat = &"defense"
+flat = 24.0
+
+[sub_resource type="Resource" id="Resource_xgjay"]
+script = ExtResource("3_0edbd")
+stat = &"attack"
+flat = 7.0
+
+[sub_resource type="Resource" id="Resource_k2rpi"]
+script = ExtResource("3_0edbd")
+stat = &"max_hp"
+flat = 24.0
+
+[resource]
+script = ExtResource("4_6x3y4")
+slot = 4
+modifiers = Array[ExtResource("3_0edbd")]([SubResource("Resource_o5xag"), SubResource("Resource_xgjay"), SubResource("Resource_k2rpi")])
+affix_pool = ExtResource("1_wiarg")
+look = &"stopcock_pauldrons"
+set_id = &"stopcock"
+tier = 4
+dropped_by = "the Stopper"
+id = &"stopcock_pauldrons"
+display_name = "Stopcock Pauldrons"
+icon = SubResource("AtlasTexture_uiqoe")
+rarity = 3
+value = 600
+description = "Solid brass, and only green where it's proud."

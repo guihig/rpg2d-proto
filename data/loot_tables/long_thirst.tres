@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="LootTable" format=3]
+
+[ext_resource type="Script" path="res://src/items/loot_entry.gd" id="1_nbepk"]
+[ext_resource type="Resource" path="res://data/items/stopcock_helm.tres" id="2_5wh6v"]
+[ext_resource type="Resource" path="res://data/items/stopcock_plate.tres" id="3_qa5ij"]
+[ext_resource type="Resource" path="res://data/items/pipecrawler_jerkin.tres" id="4_hh5jp"]
+[ext_resource type="Resource" path="res://data/items/clearwater_robe.tres" id="5_5bt17"]
+[ext_resource type="Resource" path="res://data/items/shower_curtain.tres" id="6_37dcb"]
+[ext_resource type="Resource" path="res://data/items/cold_tap.tres" id="7_yaiyl"]
+[ext_resource type="Resource" path="res://data/items/toothbrush.tres" id="8_uwpix"]
+[ext_resource type="Script" path="res://src/items/loot_table.gd" id="9_ah1xr"]
+
+[sub_resource type="Resource" id="Resource_msqdw"]
+script = ExtResource("1_nbepk")
+item = ExtResource("2_5wh6v")
+
+[sub_resource type="Resource" id="Resource_foex1"]
+script = ExtResource("1_nbepk")
+item = ExtResource("3_qa5ij")
+
+[sub_resource type="Resource" id="Resource_pjdfv"]
+script = ExtResource("1_nbepk")
+item = ExtResource("4_hh5jp")
+
+[sub_resource type="Resource" id="Resource_ilqtw"]
+script = ExtResource("1_nbepk")
+item = ExtResource("5_5bt17")
+
+[sub_resource type="Resource" id="Resource_gduxk"]
+script = ExtResource("1_nbepk")
+item = ExtResource("6_37dcb")
+
+[sub_resource type="Resource" id="Resource_ewfpu"]
+script = ExtResource("1_nbepk")
+item = ExtResource("7_yaiyl")
+
+[sub_resource type="Resource" id="Resource_jp46p"]
+script = ExtResource("1_nbepk")
+item = ExtResource("8_uwpix")
+
+[resource]
+script = ExtResource("9_ah1xr")
+personal = true
+entries = Array[ExtResource("1_nbepk")]([SubResource("Resource_msqdw"), SubResource("Resource_foex1"), SubResource("Resource_pjdfv"), SubResource("Resource_ilqtw"), SubResource("Resource_gduxk"), SubResource("Resource_ewfpu"), SubResource("Resource_jp46p")])

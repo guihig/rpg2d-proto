@@ -1,0 +1,53 @@
+[gd_resource type="Resource" script_class="BossData" format=3]
+
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="1_0kilu"]
+[ext_resource type="Resource" path="res://data/spells/the_stopper_ring.tres" id="2_oeh4g"]
+[ext_resource type="Resource" path="res://data/patterns/stopper_splash.tres" id="2_x8gg0"]
+[ext_resource type="Resource" path="res://data/spells/the_stopper_slam.tres" id="3_jy4mb"]
+[ext_resource type="Resource" path="res://data/loot_tables/the_stopper.tres" id="3_oeh4g"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="4_jy4mb"]
+[ext_resource type="Resource" path="res://data/patterns/stopper_plop.tres" id="5_xfhvy"]
+[ext_resource type="Script" path="res://src/entities/enemies/boss/boss_data.gd" id="6_thwa6"]
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="7_fvauh"]
+
+[sub_resource type="Resource" id="Resource_8aw3a"]
+script = ExtResource("7_fvauh")
+max_hp = 60000
+attack = 12
+defense = 22
+move_speed = 30.0
+crit_chance = 0.0
+
+[resource]
+script = ExtResource("6_thwa6")
+title = "The Stopper"
+phase_thresholds = PackedFloat32Array(0.66, 0.33)
+phase_attacks = Array[PackedStringArray]([PackedStringArray("slam", "charge", "slam"), PackedStringArray("ring", "slam", "charge", "fan", "slam"), PackedStringArray("charge", "ring", "slam", "slam", "charge", "ring")])
+phase_cooldowns = PackedFloat32Array(1.35, 1.1, 0.9)
+phase_speed_bonus = PackedFloat32Array(0, 0.2, 0.45)
+casts = Dictionary[StringName, ExtResource("1_0kilu")]({
+&"ring": ExtResource("2_oeh4g"),
+&"slam": ExtResource("3_jy4mb")
+})
+fan_pattern = ExtResource("2_x8gg0")
+ring_pattern = ExtResource("5_xfhvy")
+slam_radius = 62.0
+slam_damage = 52
+slam_windup = 0.9
+charge_speed = 285.0
+charge_windup = 0.7
+charge_time = 0.55
+charge_damage = 48
+id = &"the_stopper"
+display_name = "The Stopper"
+roles = 5
+voice = &"stone"
+stats = SubResource("Resource_8aw3a")
+xp = 1720
+skill_xp_scale = 0.25
+level = 28
+loot_table = ExtResource("3_oeh4g")
+gold_min = 170
+gold_max = 280
+aggro_range = 400.0
+leash_range = 9999.0

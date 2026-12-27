@@ -1,10 +1,11 @@
 class_name BossSheet
 extends RefCounted
-## Layout of assets/sprites/bosses.png, painted by tools/content/art_bosses.gd:
-## three rows per boss (front, back, side; mirrored for left), one column per
-## frame. No autoloads here (the art builder uses it).
+## Layout of the boss sheets (assets/sprites/bosses/<id>.png), painted by
+## tools/content/art_bosses.gd: a file per boss, so a dungeon loads only its own; three
+## rows (front, back, side; mirrored for left), one column per frame. No autoloads here
+## (the art builder uses it).
 
-const PATH: String = "res://assets/sprites/bosses.png"
+const FOLDER: String = "res://assets/sprites/bosses/"
 const CELL: int = 96
 const VIEWS: int = 3
 const COLUMNS: int = 37
@@ -21,7 +22,7 @@ const ANIMS: Dictionary[StringName, Vector2i] = {
 	&"roar": Vector2i(34, 2),
 	&"hurt": Vector2i(36, 1),
 }
-## Bosses in the order of their rows. Scenes store the row: add at the end.
+## Every boss; GROUND and TOPS go in the same order.
 const BOSSES: Array[StringName] = [
 	&"threadmother",
 	&"lantern_eater",
@@ -73,6 +74,13 @@ const BOSSES: Array[StringName] = [
 	&"kind_host",
 	&"quarter_to_spring",
 	&"winter_guest",
+	&"old_clinker",
+	&"madame_encore",
+	&"captain_who_stayed",
+	&"the_stopper",
+	&"mother_limescale",
+	&"the_tangle",
+	&"long_thirst",
 ]
 ## How far under the boss's origin it stands (where its shadow lies).
 const GROUND: Array[int] = [
@@ -126,6 +134,13 @@ const GROUND: Array[int] = [
 	32,
 	35,
 	35,
+	34,
+	35,
+	32,
+	34,
+	34,
+	34,
+	34,
 ]
 ## Highest painted pixel row of each boss standing still (a test checks it).
 const TOPS: Array[int] = [
@@ -179,4 +194,22 @@ const TOPS: Array[int] = [
 	20,
 	6,
 	7,
+	10,
+	9,
+	11,
+	19,
+	9,
+	25,
+	6,
 ]
+
+
+static func path(id: StringName) -> String:
+	return "%s%s.png" % [FOLDER, id]
+
+
+## Which of BOSSES the sheet at `file` shows, or -1.
+static func boss_at(file: String) -> int:
+	return (
+		BOSSES.find(StringName(file.get_file().get_basename())) if file.begins_with(FOLDER) else -1
+	)

@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="GearSetData" format=3]
+
+[ext_resource type="Script" path="res://src/items/equipment/set_bonus.gd" id="1_ge4px"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="2_av27n"]
+[ext_resource type="Script" path="res://src/items/equipment/gear_set_data.gd" id="3_k71xu"]
+
+[sub_resource type="Resource" id="Resource_unveb"]
+script = ExtResource("2_av27n")
+stat = &"max_mp"
+flat = 48.0
+
+[sub_resource type="Resource" id="Resource_8y831"]
+script = ExtResource("2_av27n")
+stat = &"max_hp"
+flat = 30.0
+
+[sub_resource type="Resource" id="Resource_h6xgp"]
+script = ExtResource("1_ge4px")
+modifiers = Array[ExtResource("2_av27n")]([SubResource("Resource_unveb"), SubResource("Resource_8y831")])
+
+[sub_resource type="Resource" id="Resource_q3auk"]
+script = ExtResource("2_av27n")
+stat = &"power"
+percent = 0.1
+
+[sub_resource type="Resource" id="Resource_mi1kv"]
+script = ExtResource("1_ge4px")
+pieces = 3
+modifiers = Array[ExtResource("2_av27n")]([SubResource("Resource_q3auk")])
+specials = Dictionary[StringName, float]({
+&"charge_time": -0.15,
+&"mana_on_kill": 4.0
+})
+text = "Charged attacks are ready 15% sooner and kills restore 4 MP."
+
+[resource]
+script = ExtResource("3_k71xu")
+id = &"clearwater"
+display_name = "Clearwater"
+pieces = Array[StringName]([&"clearwater_cowl", &"clearwater_mantle", &"clearwater_robe", &"clearwater_slippers"])
+bonuses = Array[ExtResource("1_ge4px")]([SubResource("Resource_h6xgp"), SubResource("Resource_mi1kv")])

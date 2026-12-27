@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_csapj"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_1n2kl"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_k3hhq"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_h544m"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2v3qi"]
+atlas = ExtResource("2_1n2kl")
+region = Rect2(224, 6192, 16, 16)
+
+[sub_resource type="Resource" id="Resource_xxdsd"]
+script = ExtResource("3_k3hhq")
+stat = &"defense"
+flat = 34.0
+
+[sub_resource type="Resource" id="Resource_si7en"]
+script = ExtResource("3_k3hhq")
+stat = &"attack"
+flat = 13.0
+
+[sub_resource type="Resource" id="Resource_ggg6u"]
+script = ExtResource("3_k3hhq")
+stat = &"max_hp"
+flat = 35.0
+
+[resource]
+script = ExtResource("4_h544m")
+slot = 5
+modifiers = Array[ExtResource("3_k3hhq")]([SubResource("Resource_xxdsd"), SubResource("Resource_si7en"), SubResource("Resource_ggg6u")])
+affix_pool = ExtResource("1_csapj")
+look = &"pipecrawler_jerkin"
+set_id = &"pipecrawler"
+tier = 4
+dropped_by = "the Long Thirst"
+id = &"pipecrawler_jerkin"
+display_name = "Pipecrawler Jerkin"
+icon = SubResource("AtlasTexture_2v3qi")
+rarity = 3
+value = 600
+description = "It has been round every bend there is, and it sends its regards."

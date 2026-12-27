@@ -455,7 +455,7 @@ members = Array[PackedScene]([ExtResource("enemy_figurehead"), ExtResource("enem
 level = 23
 
 [node name="Camp47" type="Node2D" parent="World"]
-position = Vector2(1160.0, 1544.0)
+position = Vector2(920.0, 1608.0)
 script = ExtResource("camp")
 members = Array[PackedScene]([ExtResource("enemy_cannoneer"), ExtResource("enemy_figurehead")])
 level = 24
@@ -611,7 +611,7 @@ members = Array[PackedScene]([ExtResource("enemy_deepwarden"), ExtResource("enem
 level = 28
 
 [node name="Camp73" type="Node2D" parent="World"]
-position = Vector2(2920.0, 1432.0)
+position = Vector2(2664.0, 1416.0)
 script = ExtResource("camp")
 members = Array[PackedScene]([ExtResource("enemy_depthspeaker"), ExtResource("enemy_gulpjaw")])
 level = 28
@@ -641,7 +641,7 @@ members = Array[PackedScene]([ExtResource("enemy_deepwarden"), ExtResource("enem
 level = 29
 
 [node name="Camp78" type="Node2D" parent="World"]
-position = Vector2(3128.0, 1560.0)
+position = Vector2(3208.0, 1576.0)
 script = ExtResource("camp")
 members = Array[PackedScene]([ExtResource("enemy_deepwarden"), ExtResource("enemy_depthspeaker")])
 level = 29
@@ -686,7 +686,7 @@ level = 25
 night_only = true
 
 [node name="Camp85" type="Node2D" parent="World"]
-position = Vector2(3016.0, 1448.0)
+position = Vector2(3080.0, 1368.0)
 script = ExtResource("camp")
 members = Array[PackedScene]([ExtResource("enemy_deepwarden"), ExtResource("enemy_depthspeaker"), ExtResource("enemy_depthspeaker")])
 level = 28
@@ -1502,6 +1502,22 @@ script = ExtResource("rest")
 position = Vector2(2312.0, 1016.0)
 script = ExtResource("rest")
 
+[node name="LinerEntrance" parent="World" instance=ExtResource("gate")]
+position = Vector2(1192.0, 1624.0)
+target_scene = "res://src/world/dungeons/liner.tscn"
+target_spawn = &"FromHub"
+prompt = "Enter"
+title = "The Unsinkable"
+behind = false
+
+[node name="DrainEntrance" parent="World" instance=ExtResource("gate")]
+position = Vector2(2888.0, 1560.0)
+target_scene = "res://src/world/dungeons/drain.tscn"
+target_spawn = &"FromHub"
+prompt = "Enter"
+title = "The Drain"
+behind = false
+
 [node name="Ferry" parent="World" instance=ExtResource("gate")]
 position = Vector2(-232.0, 152.0)
 script = ExtResource("ferry")
@@ -1524,6 +1540,12 @@ position = Vector2(344.0, 248.0)
 
 [node name="Harbor" type="Marker2D" parent="Spawns"]
 position = Vector2(-200.0, 168.0)
+
+[node name="FromLiner" type="Marker2D" parent="Spawns"]
+position = Vector2(1192.0, 1656.0)
+
+[node name="FromDrain" type="Marker2D" parent="Spawns"]
+position = Vector2(2888.0, 1592.0)
 
 [node name="WaystoneHangwater" type="Marker2D" parent="Spawns"]
 position = Vector2(360.0, 248.0)

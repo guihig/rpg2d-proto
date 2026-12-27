@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_0qrg2"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_m2v8o"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_064hx"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_62eo5"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_smf5f"]
+atlas = ExtResource("2_m2v8o")
+region = Rect2(160, 6176, 16, 16)
+
+[sub_resource type="Resource" id="Resource_l4ral"]
+script = ExtResource("3_064hx")
+stat = &"crit_chance"
+flat = 0.08
+
+[sub_resource type="Resource" id="Resource_taowd"]
+script = ExtResource("3_064hx")
+stat = &"crit_multiplier"
+flat = 0.2
+
+[resource]
+script = ExtResource("4_62eo5")
+slot = 9
+weapon_type = &"bow"
+modifiers = Array[ExtResource("3_064hx")]([SubResource("Resource_l4ral"), SubResource("Resource_taowd")])
+shot_damage = 22
+affix_pool = ExtResource("1_0qrg2")
+tier = 4
+dropped_by = "the Tangle"
+id = &"hair_bow"
+display_name = "Hair Bow"
+icon = SubResource("AtlasTexture_smf5f")
+rarity = 3
+value = 600
+description = "Strung with it, too. It sings a little when it's damp."

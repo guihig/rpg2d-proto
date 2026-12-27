@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_p0fff"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_mneww"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_ouv4m"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_xc705"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6epdt"]
+atlas = ExtResource("2_mneww")
+region = Rect2(192, 6192, 16, 16)
+
+[sub_resource type="Resource" id="Resource_qntgn"]
+script = ExtResource("3_ouv4m")
+stat = &"defense"
+flat = 16.0
+
+[sub_resource type="Resource" id="Resource_28chp"]
+script = ExtResource("3_ouv4m")
+stat = &"attack"
+flat = 8.0
+
+[sub_resource type="Resource" id="Resource_2gnlm"]
+script = ExtResource("3_ouv4m")
+stat = &"crit_chance"
+flat = 0.05
+
+[resource]
+script = ExtResource("4_xc705")
+slot = 3
+modifiers = Array[ExtResource("3_ouv4m")]([SubResource("Resource_qntgn"), SubResource("Resource_28chp"), SubResource("Resource_2gnlm")])
+affix_pool = ExtResource("1_p0fff")
+look = &"pipecrawler_hood"
+set_id = &"pipecrawler"
+tier = 4
+dropped_by = "the Tangle"
+id = &"pipecrawler_hood"
+display_name = "Pipecrawler Hood"
+icon = SubResource("AtlasTexture_6epdt")
+rarity = 3
+value = 600
+description = "Goggles down, elbows in, and think of somewhere else."

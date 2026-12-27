@@ -37,6 +37,8 @@ extends RefCounted
 ##           Crownless Hall, row 284: their plain tiles;
 ##   rows 320-321 / 325-326: of the Breathing Hole, 322-323 / 327-328: of the Long
 ##           Winter, row 324: their plain tiles;
+##   rows 368-369 / 373-374: of the Unsinkable, 370-371 / 375-376: of the Drain,
+##           row 372: their plain tiles;
 ##   rows 240 / 245: of the Kiln (cobbles 241 / 246), row 244: its plain tiles
 ## Each terrain has two variants (VARIANT_OFFSET rows apart) with different
 ## noise. The noise fades out near tile borders, so any variant meets any other
@@ -153,9 +155,11 @@ const THEMES: Dictionary[String, Array] = {
 	"hall": [282, Vector2i(8, 284)],
 	"breath": [320, Vector2i(0, 324)],
 	"winter": [322, Vector2i(8, 324)],
+	"liner": [368, Vector2i(0, 372)],
+	"drain": [370, Vector2i(8, 372)],
 }
 ## The built places: their carpets' ramp (they have carpets for cobbles).
-const RUGS: Dictionary[String, String] = {"hall": "carpet", "winter": "runner"}
+const RUGS: Dictionary[String, String] = {"hall": "carpet", "winter": "runner", "liner": "stairrug"}
 const THEME_TILES: Array[Vector2i] = [
 	Vector2i(0, 0), Vector2i(0, 1), Vector2i(0, 2), Vector2i(0, 4), Vector2i(1, 4)
 ]
@@ -245,20 +249,31 @@ func _paint_theme(theme: String) -> void:
 	for i: int in THEME_TILES.size():
 		_copy(THEME_TILES[i], THEMES[theme][1] + Vector2i(i, 0), swap)
 	if RUGS.has(theme):
-		_paint_rooms(theme, rows + 1)
+		_paint_carpets(theme, rows + 1)
+	_paint_floor(theme)
 
 
-## Somebody lives here: squares of marble (the Crownless Hall) or boards white with frost
-## (the Long Winter), and a carpet for a road.
-func _paint_rooms(theme: String, carpet_row: int) -> void:
+## Somebody lives here: a carpet for a road.
+func _paint_carpets(theme: String, carpet_row: int) -> void:
 	for variant: int in VARIANTS:
 		for mask: int in 16:
 			_carpet(Vector2i(mask, carpet_row + variant * VARIANT_OFFSET), mask, RUGS[theme])
+
+
+## Built floors: squares of marble (the Crownless Hall), boards white with frost (the Long
+## Winter), a dance floor (the Unsinkable) or bathroom tiles (the Drain). `worn`: the
+## second of the two tiles.
+func _paint_floor(theme: String) -> void:
+	var tones: Dictionary[String, Callable] = {
+		"hall": _marble, "winter": _board, "liner": _parquet, "drain": _tiled
+	}
+	if not tones.has(theme):
+		return
 	for worn: int in 2:
 		var slot: Vector2i = (THEMES[theme][1] as Vector2i) + Vector2i(3 + worn, 0)
 		for y: int in TILE:
 			for x: int in TILE:
-				var tone: int = _board(x, y, worn) if theme == "winter" else _marble(x, y, worn)
+				var tone: int = tones[theme].call(x, y, worn)
 				_b.call(&"put", slot, x, y, "%s%d" % [theme, tone])
 
 
@@ -279,6 +294,30 @@ func _board(x: int, y: int, worn: int) -> int:
 	if (x * 5 + row * 7 + worn * 3) % 13 == 0:
 		return 9
 	return 8 if (x + row * 5) % 16 < 9 else 7
+
+
+## Four short boards one way, four the other, polished by a great many shoes.
+func _parquet(x: int, y: int, worn: int) -> int:
+	var across: bool = (x / 8 + y / 8) % 2 == 0
+	var along: int = (x if across else y) % 8
+	var row: int = (y if across else x) % 8
+	if along == 7 or row % 4 == 3:
+		return 6
+	if (x * 3 + y * 5 + worn * 4) % 17 == 0:
+		return 9
+	return 8 if (row / 4 + int(across)) % 2 == 0 else 7
+
+
+## Small square tiles, a few of them cracked, one missing here and there.
+func _tiled(x: int, y: int, worn: int) -> int:
+	if x % 4 == 3 or y % 4 == 3:
+		return 6
+	var tile: int = x / 4 + y / 4 * 4
+	if worn == 1 and tile in [6, 9]:
+		return 6 if tile == 6 or (x + y) % 3 == 0 else 7
+	if x % 4 == 0 and y % 4 == 0:
+		return 9
+	return 7 if (tile * 7 + worn * 3) % 5 == 0 else 8
 
 
 ## With a line of the ramp's fifth color a step in from its edge.

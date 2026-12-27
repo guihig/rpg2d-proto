@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_1uaus"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_egg1w"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="3_uao6x"]
+
+[sub_resource type="Resource" id="Resource_j1frd"]
+script = ExtResource("1_1uaus")
+target = &"rat_trunk"
+count = 4
+label = "Gnawed trunks thrown out"
+
+[sub_resource type="Resource" id="Resource_euq6c"]
+script = ExtResource("1_1uaus")
+target = &"drowned_stoker"
+count = 6
+label = "Stokers relieved of their shift"
+
+[resource]
+script = ExtResource("3_uao6x")
+id = &"liner_1_trunks"
+title = "Unaccompanied Luggage"
+giver = "Bridey Moss, third class"
+objectives = Array[ExtResource("1_1uaus")]([SubResource("Resource_j1frd"), SubResource("Resource_euq6c")])
+offer_lines = PackedStringArray("Mind the step, it\'s new. Are you off the relief boat? Is there a relief boat?", "They told us to stay below till we were called. Well, we stayed. Nobody called.", "And there\'s rats in the first-class luggage. Throw out four trunks. Send some stokers to bed.")
+reminder_lines = PackedStringArray("The trunks are in the hold, on the promenade, by the grand stair. You\'ll hear the gnawing.")
+complete_lines = PackedStringArray("Wearing what? Little sweaters? Who\'s *knitting* for them? ...Oh. Oh, it\'s Gran, isn\'t it.")
+reward_gold = 1050
+reward_xp = 3500
+reward_gear_rarity = 2
+reward_gear_tier = 4

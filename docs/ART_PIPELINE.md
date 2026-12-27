@@ -59,7 +59,7 @@ Soul** (colorful chibi heroes with bold class silhouettes).
   `BossCanvas` draws that model as palette pixels from the front, back and side, so the views
   always agree. `BossPose` turns a frame into pose numbers (arms, feet, lean, jaw). In a model
   (0,0,0) is the ground under it, x+ its own left, y+ up, z+ forward. Sheet layout: `BossSheet`
-  (96×96 cells, 37 frames, three rows per boss); check that a pose stays inside its cell.
+  (one file per boss, 96×96 cells, 37 frames, three rows: front, side, back); check that a pose stays inside its cell.
 - The hound and treant are drawn like enemies (`enemies/companions.txt`) into `companions.png`.
   Never scale sprites by fractions; prefer drawing bigger over scaling.
 - **Items:** weapons stand upright, point up (the player's swing rotates the icon). Recolors
@@ -68,7 +68,7 @@ Soul** (colorful chibi heroes with bold class silhouettes).
 ## Building the atlas
 ```
 godot --headless -s tools/build_art.gd      # writes the atlas, characters, enemies…
-godot --headless -s tools/build_bosses.gd   # writes bosses.png (about 10 s)
+godot --headless -s tools/build_bosses.gd   # writes bosses/<id>.png, one per boss (add `-- <id>..` for some)
 godot --headless --import                   # then re-import
 ```
 Re-running overwrites both PNGs. Edit the sources, not the PNGs:
@@ -253,6 +253,10 @@ Slots kept the roles of the old placeholder atlas, so maps and scenes didn't mov
 | rows 353–357 | its herbs, potions, hides, fish and food, then its weapons (`art/undertide.txt`) |
 | rows 358–361 | icons of its armor (`GearLooksTide`, `heroes/gear_tide.txt`) |
 | rows 362–367 | free |
+| rows 368–376 | the ground of the Unsinkable and the Drain: planks, parquet, tiles, walls and the stair carpet |
+| rows 378–384 | their props, nests and floor hazards (`art/liner.txt`, `art/drain.txt`) |
+| rows 385–386 | their weapons |
+| rows 387–388 | icons of their armor (`GearLooksUnderneath`, `heroes/gear_underneath.txt`) |
 
 **Homes** (`assets/sprites/home.png`): the three houses, room tiles, furniture and trophy frames, painted by
 `tools/content/art_home.gd` in build_art; regions in `HomeSheet` (`src/home/home_sheet.gd`).

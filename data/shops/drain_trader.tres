@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="ShopData" format=3]
+
+[ext_resource type="Script" path="res://src/items/shop/shop_data.gd" id="1_5abf0"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_7fthp"]
+[ext_resource type="Resource" path="res://data/items/plain_arrow.tres" id="3_6umnk"]
+[ext_resource type="Resource" path="res://data/items/barbed_arrow.tres" id="4_4dc0b"]
+[ext_resource type="Resource" path="res://data/items/pearl_cordial.tres" id="5_fkaet"]
+[ext_resource type="Resource" path="res://data/items/deepwater_elixir.tres" id="6_04wsk"]
+[ext_resource type="Resource" path="res://data/items/brine_tonic.tres" id="7_hi78v"]
+[ext_resource type="Resource" path="res://data/items/salt.tres" id="8_04wsk"]
+[ext_resource type="Resource" path="res://data/items/flour.tres" id="9_hi78v"]
+[ext_resource type="Resource" path="res://data/items/egg.tres" id="10_suh3p"]
+[ext_resource type="Resource" path="res://data/items/onion.tres" id="11_2tro5"]
+[ext_resource type="Resource" path="res://data/items/spices.tres" id="12_lirb4"]
+
+[resource]
+script = ExtResource("1_5abf0")
+id = &"drain_trader"
+display_name = "Nan Washer's Van"
+greeting = "Call-out's free. It's everything after the call-out."
+stock = Array[ExtResource("2_7fthp")]([ExtResource("3_6umnk"), ExtResource("4_4dc0b"), ExtResource("5_fkaet"), ExtResource("6_04wsk"), ExtResource("7_hi78v"), ExtResource("8_04wsk"), ExtResource("9_hi78v"), ExtResource("10_suh3p"), ExtResource("11_2tro5"), ExtResource("12_lirb4")])

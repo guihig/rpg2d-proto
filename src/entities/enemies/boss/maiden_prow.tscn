@@ -1,7 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://src/entities/enemies/boss/boss.gd" id="1_enemy"]
-[ext_resource type="Texture2D" path="res://assets/sprites/bosses.png" id="2_sheet"]
+[ext_resource type="Texture2D" path="res://assets/sprites/bosses/maiden_prow.png" id="2_sheet"]
 [ext_resource type="Resource" path="res://data/enemies/maiden_prow.tres" id="3_data"]
 [ext_resource type="Script" path="res://src/core/components/stats_component.gd" id="4_stats"]
 [ext_resource type="Script" path="res://src/core/components/health_component.gd" id="5_health"]
@@ -45,15 +45,13 @@ polygon = PackedVector2Array(-20, -2, 0, -4, 20, -2, 20, 2, 0, 4, -20, 2)
 [node name="Sprite" type="Sprite2D" parent="."]
 texture = ExtResource("2_sheet")
 hframes = 37
-vframes = 150
-frame = 2442
+vframes = 3
 
 [node name="Frames" type="Node" parent="." node_paths=PackedStringArray("sprite")]
 script = ExtResource("41_frames")
 sprite = NodePath("../Sprite")
 count = 6
 fps = 5.0
-row_offset = 2442
 
 [node name="Glow" type="PointLight2D" parent="."]
 position = Vector2(0, -6)

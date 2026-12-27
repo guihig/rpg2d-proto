@@ -470,6 +470,33 @@ const SPELLS: Dictionary[StringName, Array] = {
 		["cold_nip", "Cold Nip", BOLTS, 1.0, 0.0, {"pattern": "draught_nip"}],
 	],
 	&"lost_property": [["property_hatching", "Turning Up", SPECIAL, 1.8, 0.0, {}]],
+	&"bandsman":
+	[
+		["play_on", "Play On", MEND, 1.9, 9.0, {"heal_share": 0.6, "reach": 140.0}],
+		["last_waltz", "The Last Waltz", BOLTS, 1.6, 6.0, {"pattern": "bandsman_waltz"}],
+		["toot", "Toot", BOLTS, 1.0, 0.0, {"pattern": "bandsman_toot"}],
+	],
+	&"rat_trunk": [["trunk_hatching", "Unpacking", SPECIAL, 1.8, 0.0, {}]],
+	&"valve_keeper":
+	[
+		[
+			"let_off_steam",
+			"Let Off Steam",
+			GROUND,
+			1.5,
+			8.0,
+			{
+				"count": 8,
+				"damage": 37,
+				"spread": 52.0,
+				"reach": 155.0,
+				"tint": Color(1.0, 0.95, 0.88)
+			}
+		],
+		["scald", "Scald", BOLTS, 1.6, 6.0, {"pattern": "valve_scald"}],
+		["hiss", "Hiss", BOLTS, 1.0, 0.0, {"pattern": "valve_hiss"}],
+	],
+	&"old_clog": [["clog_hatching", "Backing Up", SPECIAL, 1.8, 0.0, {}]],
 }
 ## Boss id -> its attacks with a cast bar: [attack, name, cast seconds, breakable].
 const BOSS_CASTS: Dictionary[StringName, Array] = {
@@ -684,5 +711,49 @@ const BOSS_CASTS: Dictionary[StringName, Array] = {
 		["hazard", "Frost on the Glass", 1.4, true],
 		["summon", "Ring for the Staff", 1.5, true],
 		["slam", "I'll Stay", 0.9, false]
+	],
+	&"old_clinker":
+	[
+		["ring", "Blowback", 1.4, true],
+		["hazard", "Rake the Fires", 1.4, true],
+		["slam", "Shut the Door", 0.85, false]
+	],
+	&"madame_encore":
+	[
+		["spiral", "The Long Note", 1.6, true],
+		["ring", "Everybody, Now", 1.4, true],
+		["hazard", "Not a Dry Eye", 1.4, true],
+		["slam", "Take a Bow", 0.8, false]
+	],
+	&"captain_who_stayed":
+	[
+		["spiral", "Hard Over", 1.6, true],
+		["ring", "Women and Children", 1.4, true],
+		["hazard", "A Little Water", 1.4, true],
+		["summon", "All Hands", 1.5, true],
+		["slam", "She Cannot Sink", 0.9, false]
+	],
+	&"the_stopper": [["ring", "Plop", 1.4, true], ["slam", "Plug the Hole", 0.9, false]],
+	&"mother_limescale":
+	[
+		["spiral", "On the Boil", 1.6, true],
+		["ring", "Boil Over", 1.4, true],
+		["hazard", "Furring Up", 1.4, true],
+		["slam", "Drop by Drop", 0.85, false]
+	],
+	&"the_tangle":
+	[
+		["ring", "Shake It Out", 1.3, true],
+		["hazard", "Slow to Drain", 1.4, true],
+		["summon", "Something Surfaces", 1.5, true],
+		["slam", "Hold On", 0.8, false]
+	],
+	&"long_thirst":
+	[
+		["spiral", "Down the Hole", 1.7, true],
+		["ring", "Undertow", 1.4, true],
+		["hazard", "The Floor Drinks", 1.4, true],
+		["summon", "Turn the Taps", 1.5, true],
+		["slam", "Cupped Hands", 0.9, false]
 	],
 }

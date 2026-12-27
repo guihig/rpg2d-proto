@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_5kisq"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_wghxf"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_wk7dw"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_ptjve"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bb74f"]
+atlas = ExtResource("2_wghxf")
+region = Rect2(80, 6192, 16, 16)
+
+[sub_resource type="Resource" id="Resource_mvf08"]
+script = ExtResource("3_wk7dw")
+stat = &"magic"
+flat = 9.0
+
+[sub_resource type="Resource" id="Resource_htmie"]
+script = ExtResource("3_wk7dw")
+stat = &"defense"
+flat = 9.0
+
+[sub_resource type="Resource" id="Resource_742wu"]
+script = ExtResource("3_wk7dw")
+stat = &"max_hp"
+flat = 20.0
+
+[resource]
+script = ExtResource("4_ptjve")
+slot = 4
+modifiers = Array[ExtResource("3_wk7dw")]([SubResource("Resource_mvf08"), SubResource("Resource_htmie"), SubResource("Resource_742wu")])
+affix_pool = ExtResource("1_5kisq")
+look = &"encore_mantle"
+set_id = &"encore"
+tier = 4
+dropped_by = "Old Clinker"
+id = &"encore_mantle"
+display_name = "Encore Mantle"
+icon = SubResource("AtlasTexture_bb74f")
+rarity = 3
+value = 600
+description = "Somebody threw roses. It kept the thorns, for the next review."

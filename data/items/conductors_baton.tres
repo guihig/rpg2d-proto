@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_t1r4a"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_rwtuc"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_upvqv"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_uhp7o"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bwhq3"]
+atlas = ExtResource("2_rwtuc")
+region = Rect2(96, 6160, 16, 16)
+
+[sub_resource type="Resource" id="Resource_wdsis"]
+script = ExtResource("3_upvqv")
+stat = &"magic"
+flat = 39.0
+
+[sub_resource type="Resource" id="Resource_s033y"]
+script = ExtResource("3_upvqv")
+stat = &"max_mp"
+flat = 30.0
+
+[sub_resource type="Resource" id="Resource_fgjsh"]
+script = ExtResource("3_upvqv")
+stat = &"max_hp"
+flat = 24.0
+
+[resource]
+script = ExtResource("4_uhp7o")
+weapon_type = &"rod"
+modifiers = Array[ExtResource("3_upvqv")]([SubResource("Resource_wdsis"), SubResource("Resource_s033y"), SubResource("Resource_fgjsh")])
+affix_pool = ExtResource("1_t1r4a")
+tier = 4
+dropped_by = "Madame Encore"
+id = &"conductors_baton"
+display_name = "Conductor's Baton"
+icon = SubResource("AtlasTexture_bwhq3")
+rarity = 3
+value = 600
+description = "They'll come in when you point. They always come in when you point."

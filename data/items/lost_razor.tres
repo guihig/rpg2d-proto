@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_mu3e5"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_krgy4"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_r3yo4"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_sfiku"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8hs0u"]
+atlas = ExtResource("2_krgy4")
+region = Rect2(64, 6176, 16, 16)
+
+[sub_resource type="Resource" id="Resource_ytnxu"]
+script = ExtResource("3_r3yo4")
+stat = &"attack"
+flat = 40.0
+
+[sub_resource type="Resource" id="Resource_tvsu8"]
+script = ExtResource("3_r3yo4")
+stat = &"crit_chance"
+flat = 0.11
+
+[sub_resource type="Resource" id="Resource_ds8la"]
+script = ExtResource("3_r3yo4")
+stat = &"crit_multiplier"
+flat = 0.2
+
+[resource]
+script = ExtResource("4_sfiku")
+weapon_type = &"dagger"
+modifiers = Array[ExtResource("3_r3yo4")]([SubResource("Resource_ytnxu"), SubResource("Resource_tvsu8"), SubResource("Resource_ds8la")])
+affix_pool = ExtResource("1_mu3e5")
+tier = 4
+dropped_by = "the Tangle"
+id = &"lost_razor"
+display_name = "Lost Razor"
+icon = SubResource("AtlasTexture_8hs0u")
+rarity = 3
+value = 600
+description = "It went down in a bad year for beards, and has been thinking."

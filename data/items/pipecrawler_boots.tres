@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_n2edl"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_u8qhy"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_4aqhd"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_2vvtv"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hw3yc"]
+atlas = ExtResource("2_u8qhy")
+region = Rect2(240, 6192, 16, 16)
+
+[sub_resource type="Resource" id="Resource_cb0qy"]
+script = ExtResource("3_4aqhd")
+stat = &"defense"
+flat = 16.0
+
+[sub_resource type="Resource" id="Resource_yv73a"]
+script = ExtResource("3_4aqhd")
+stat = &"attack"
+flat = 7.0
+
+[sub_resource type="Resource" id="Resource_4y6vq"]
+script = ExtResource("3_4aqhd")
+stat = &"move_speed"
+percent = 0.06
+
+[resource]
+script = ExtResource("4_2vvtv")
+slot = 8
+modifiers = Array[ExtResource("3_4aqhd")]([SubResource("Resource_cb0qy"), SubResource("Resource_yv73a"), SubResource("Resource_4y6vq")])
+affix_pool = ExtResource("1_n2edl")
+look = &"pipecrawler_boots"
+set_id = &"pipecrawler"
+tier = 4
+dropped_by = "Mother Limescale"
+id = &"pipecrawler_boots"
+display_name = "Pipecrawler Boots"
+icon = SubResource("AtlasTexture_hw3yc")
+rarity = 3
+value = 600
+description = "Nobody hears you coming. They only hear the pipes."

@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_80y6y"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_q23f1"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_580iy"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_5sg7j"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wxe5f"]
+atlas = ExtResource("2_q23f1")
+region = Rect2(32, 6176, 16, 16)
+
+[sub_resource type="Resource" id="Resource_ppksv"]
+script = ExtResource("3_580iy")
+stat = &"attack"
+flat = 43.0
+
+[sub_resource type="Resource" id="Resource_gawno"]
+script = ExtResource("3_580iy")
+stat = &"crit_multiplier"
+flat = 0.26
+
+[resource]
+script = ExtResource("4_5sg7j")
+weapon_type = &"axe"
+modifiers = Array[ExtResource("3_580iy")]([SubResource("Resource_ppksv"), SubResource("Resource_gawno")])
+affix_pool = ExtResource("1_80y6y")
+tier = 4
+dropped_by = "Mother Limescale"
+id = &"pipe_cutter"
+display_name = "Pipe Cutter"
+icon = SubResource("AtlasTexture_wxe5f")
+rarity = 3
+value = 600
+description = "Turn off the water first. Go on. We'll wait."

@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Resource" path="res://data/loot_tables/lost_pipewright.tres" id="1_lcfpq"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_0vc25"]
+[ext_resource type="Script" path="res://src/entities/enemies/enemy_data.gd" id="3_2j8v5"]
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="4_sehr5"]
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="5_5olyc"]
+
+[sub_resource type="Resource" id="Resource_oko22"]
+script = ExtResource("5_5olyc")
+max_hp = 1378
+attack = 48
+defense = 27
+move_speed = 45.0
+crit_chance = 0.0
+
+[resource]
+script = ExtResource("3_2j8v5")
+id = &"lost_pipewright"
+display_name = "Lost Pipewright"
+voice = &"folk"
+stats = SubResource("Resource_oko22")
+xp = 194
+skill_xp_scale = 0.08
+level = 28
+loot_table = ExtResource("1_lcfpq")
+gold_min = 38
+gold_max = 72
+gold_chance = 0.55
+aggro_range = 118.0
+leash_range = 240.0
+attack_range = 74.0
+attack_cooldown = 1.45
+steady = true

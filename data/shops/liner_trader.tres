@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="ShopData" format=3]
+
+[ext_resource type="Script" path="res://src/items/shop/shop_data.gd" id="1_bmq2a"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_ixd80"]
+[ext_resource type="Resource" path="res://data/items/plain_arrow.tres" id="3_4m0kf"]
+[ext_resource type="Resource" path="res://data/items/barbed_arrow.tres" id="4_ilxui"]
+[ext_resource type="Resource" path="res://data/items/pearl_cordial.tres" id="5_d7ntw"]
+[ext_resource type="Resource" path="res://data/items/deepwater_elixir.tres" id="6_sssgm"]
+[ext_resource type="Resource" path="res://data/items/brine_tonic.tres" id="7_23ebr"]
+[ext_resource type="Resource" path="res://data/items/salt.tres" id="8_sssgm"]
+[ext_resource type="Resource" path="res://data/items/flour.tres" id="9_23ebr"]
+[ext_resource type="Resource" path="res://data/items/egg.tres" id="10_vvqn7"]
+[ext_resource type="Resource" path="res://data/items/onion.tres" id="11_pt7un"]
+[ext_resource type="Resource" path="res://data/items/spices.tres" id="12_7jpqj"]
+
+[resource]
+script = ExtResource("1_bmq2a")
+id = &"liner_trader"
+display_name = "The Third-Class Bar"
+greeting = "It's on the house. The house is on the sea bed. So, cash."
+stock = Array[ExtResource("2_ixd80")]([ExtResource("3_4m0kf"), ExtResource("4_ilxui"), ExtResource("5_d7ntw"), ExtResource("6_sssgm"), ExtResource("7_23ebr"), ExtResource("8_sssgm"), ExtResource("9_23ebr"), ExtResource("10_vvqn7"), ExtResource("11_pt7un"), ExtResource("12_7jpqj")])

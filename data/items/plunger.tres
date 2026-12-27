@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_174wv"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_u6duj"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_oa2j1"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_q4ip8"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2vh0s"]
+atlas = ExtResource("2_u6duj")
+region = Rect2(16, 6176, 16, 16)
+
+[sub_resource type="Resource" id="Resource_emjkx"]
+script = ExtResource("3_oa2j1")
+stat = &"attack"
+flat = 43.0
+
+[sub_resource type="Resource" id="Resource_2ckkc"]
+script = ExtResource("3_oa2j1")
+stat = &"max_hp"
+flat = 46.0
+
+[sub_resource type="Resource" id="Resource_q4kya"]
+script = ExtResource("3_oa2j1")
+stat = &"defense"
+flat = 10.0
+
+[resource]
+script = ExtResource("4_q4ip8")
+weapon_type = &"hammer"
+modifiers = Array[ExtResource("3_oa2j1")]([SubResource("Resource_emjkx"), SubResource("Resource_2ckkc"), SubResource("Resource_q4kya")])
+affix_pool = ExtResource("1_174wv")
+tier = 4
+dropped_by = "the Stopper"
+id = &"plunger"
+display_name = "The Plunger"
+icon = SubResource("AtlasTexture_2vh0s")
+rarity = 3
+value = 600
+description = "Nobody is glad to see it until they are very glad to see it."

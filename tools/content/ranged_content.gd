@@ -43,6 +43,8 @@ const WAND_LOOKS: Dictionary[StringName, StringName] = {
 	&"widows_light": &"ember",
 	&"raised_glass": &"wine",
 	&"last_bubble": &"bubble",
+	&"champagne_flute": &"bubble",
+	&"toothbrush": &"bubble",
 	&"blue_candle": &"frost",
 	&"crystal_clear": &"icicle",
 	&"guest_list": &"spirit",
@@ -378,7 +380,15 @@ const LOOKS: Dictionary[StringName, Array] = {
 		"noon_corona",
 		"noon_unwinding"
 	],
-	&"harpoon": ["wrecker_harpoon", "harpooner_cast", "skipper_orders", "skipper_wheel"],
+	&"harpoon":
+	[
+		"wrecker_harpoon",
+		"harpooner_cast",
+		"skipper_orders",
+		"skipper_wheel",
+		"captain_orders",
+		"captain_hard_over"
+	],
 	&"glass":
 	[
 		"glass_shards",
@@ -393,6 +403,12 @@ const LOOKS: Dictionary[StringName, Array] = {
 	],
 	&"water":
 	[
+		"spout_jet",
+		"stopper_splash",
+		"stopper_plop",
+		"thirst_mouthful",
+		"thirst_undertow",
+		"thirst_down_the_hole",
 		"brassback_ring",
 		"brassback_spray",
 		"cup_overflow",
@@ -429,7 +445,14 @@ const LOOKS: Dictionary[StringName, Array] = {
 		"toll_ring",
 		"toll_echo",
 	],
-	&"plate": ["footman_plates"],
+	&"plate": ["footman_plates", "steward_plates"],
+	&"hotcoal": ["clinker_shovelful", "clinker_blowback"],
+	&"musicnote":
+	["bandsman_toot", "bandsman_waltz", "encore_verse", "encore_chorus", "encore_trill"],
+	&"lifebuoy": ["captain_buoys"],
+	&"steam": ["valve_hiss", "valve_scald", "limescale_boil"],
+	&"limeflake": ["limescale_flakes", "limescale_kettle"],
+	&"oddment": ["tangle_lost_things", "tangle_shake"],
 	&"wine": ["courtier_toast", "sippet_spit", "sippet_refill"],
 	&"honey": ["sot_spit", "bear_shake", "bear_roar"],
 }

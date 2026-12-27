@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_tgf0t"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_xgmtw"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_g8gfg"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_oqlrl"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sqxqk"]
+atlas = ExtResource("2_xgmtw")
+region = Rect2(32, 6208, 16, 16)
+
+[sub_resource type="Resource" id="Resource_yf8am"]
+script = ExtResource("3_g8gfg")
+stat = &"magic"
+flat = 18.0
+
+[sub_resource type="Resource" id="Resource_rsl3w"]
+script = ExtResource("3_g8gfg")
+stat = &"defense"
+flat = 28.0
+
+[sub_resource type="Resource" id="Resource_7bd8v"]
+script = ExtResource("3_g8gfg")
+stat = &"max_hp"
+flat = 39.0
+
+[resource]
+script = ExtResource("4_oqlrl")
+slot = 5
+modifiers = Array[ExtResource("3_g8gfg")]([SubResource("Resource_yf8am"), SubResource("Resource_rsl3w"), SubResource("Resource_7bd8v")])
+affix_pool = ExtResource("1_tgf0t")
+look = &"clearwater_robe"
+set_id = &"clearwater"
+tier = 4
+dropped_by = "the Long Thirst"
+id = &"clearwater_robe"
+display_name = "Clearwater Robe"
+icon = SubResource("AtlasTexture_sqxqk")
+rarity = 3
+value = 600
+description = "You can see right to the bottom of it."

@@ -135,9 +135,27 @@ const THEMES: Dictionary[String, Array] = {
 		322,
 		323,
 	],
+	"liner":
+	[
+		Vector2i(3, 372),
+		Vector2i(4, 372),
+		[Vector2i(0, 372), Vector2i(2, 372)],
+		Vector2i(1, 372),
+		368,
+		369,
+	],
+	"drain":
+	[
+		Vector2i(11, 372),
+		Vector2i(12, 372),
+		[Vector2i(8, 372), Vector2i(10, 372)],
+		Vector2i(9, 372),
+		370,
+		371,
+	],
 }
 ## Themes that are houses: a carpet in every lair.
-const CARPETED: Array[String] = ["hall", "winter"]
+const CARPETED: Array[String] = ["hall", "winter", "liner"]
 const LIQUID_ROWS: Dictionary[String, int] = {
 	"water": 37, "lake": 24, "lava": 39, "bile": 171, "honey": 225, "sap": 226, "wine": 289
 }

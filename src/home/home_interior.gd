@@ -357,9 +357,8 @@ static func trophy(boss: StringName) -> Texture2D:
 	if row < 0:
 		return null
 	var atlas: AtlasTexture = AtlasTexture.new()
-	atlas.atlas = load(BossSheet.PATH)
+	atlas.atlas = load(BossSheet.path(boss))
 	var corner: Vector2i = Vector2i((BossSheet.CELL - HEAD.x) / 2, BossSheet.TOPS[row] + 2)
-	corner.y += row * BossSheet.VIEWS * BossSheet.CELL
 	atlas.region = Rect2(Vector2(corner), Vector2(HEAD))
 	return atlas
 

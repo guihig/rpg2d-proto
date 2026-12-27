@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="LootTable" format=3]
+
+[ext_resource type="Script" path="res://src/items/loot_entry.gd" id="1_rqlvm"]
+[ext_resource type="Resource" path="res://data/items/boilerplate_helm.tres" id="2_k3dmk"]
+[ext_resource type="Resource" path="res://data/items/encore_mantle.tres" id="3_t4ehj"]
+[ext_resource type="Resource" path="res://data/items/ice_warning.tres" id="4_ke7oy"]
+[ext_resource type="Resource" path="res://data/items/full_ahead.tres" id="5_fmkpk"]
+[ext_resource type="Resource" path="res://data/items/engine_cat.tres" id="6_gx4da"]
+[ext_resource type="Resource" path="res://data/items/unanswered_flare.tres" id="7_a6kwa"]
+[ext_resource type="Script" path="res://src/items/loot_table.gd" id="8_oi6y5"]
+
+[sub_resource type="Resource" id="Resource_c6y4y"]
+script = ExtResource("1_rqlvm")
+item = ExtResource("2_k3dmk")
+
+[sub_resource type="Resource" id="Resource_qiecr"]
+script = ExtResource("1_rqlvm")
+item = ExtResource("3_t4ehj")
+
+[sub_resource type="Resource" id="Resource_u0fac"]
+script = ExtResource("1_rqlvm")
+item = ExtResource("4_ke7oy")
+
+[sub_resource type="Resource" id="Resource_rdpki"]
+script = ExtResource("1_rqlvm")
+item = ExtResource("5_fmkpk")
+
+[sub_resource type="Resource" id="Resource_a2gju"]
+script = ExtResource("1_rqlvm")
+item = ExtResource("6_gx4da")
+
+[sub_resource type="Resource" id="Resource_h1y2l"]
+script = ExtResource("1_rqlvm")
+item = ExtResource("7_a6kwa")
+
+[resource]
+script = ExtResource("8_oi6y5")
+personal = true
+entries = Array[ExtResource("1_rqlvm")]([SubResource("Resource_c6y4y"), SubResource("Resource_qiecr"), SubResource("Resource_u0fac"), SubResource("Resource_rdpki"), SubResource("Resource_a2gju"), SubResource("Resource_h1y2l")])

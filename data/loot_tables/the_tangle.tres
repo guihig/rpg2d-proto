@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="LootTable" format=3]
+
+[ext_resource type="Script" path="res://src/items/loot_entry.gd" id="1_hsf5c"]
+[ext_resource type="Resource" path="res://data/items/pipecrawler_hood.tres" id="2_35m6n"]
+[ext_resource type="Resource" path="res://data/items/clearwater_mantle.tres" id="3_35htf"]
+[ext_resource type="Resource" path="res://data/items/drain_snake.tres" id="4_7y7g0"]
+[ext_resource type="Resource" path="res://data/items/lost_razor.tres" id="5_miuw8"]
+[ext_resource type="Resource" path="res://data/items/long_pin.tres" id="6_woj46"]
+[ext_resource type="Resource" path="res://data/items/rubber_duck.tres" id="7_b78ip"]
+[ext_resource type="Resource" path="res://data/items/hair_bow.tres" id="8_dp1ue"]
+[ext_resource type="Script" path="res://src/items/loot_table.gd" id="9_1coin"]
+
+[sub_resource type="Resource" id="Resource_d5hum"]
+script = ExtResource("1_hsf5c")
+item = ExtResource("2_35m6n")
+
+[sub_resource type="Resource" id="Resource_g18c6"]
+script = ExtResource("1_hsf5c")
+item = ExtResource("3_35htf")
+
+[sub_resource type="Resource" id="Resource_6jh0x"]
+script = ExtResource("1_hsf5c")
+item = ExtResource("4_7y7g0")
+
+[sub_resource type="Resource" id="Resource_2e1i3"]
+script = ExtResource("1_hsf5c")
+item = ExtResource("5_miuw8")
+
+[sub_resource type="Resource" id="Resource_3qspn"]
+script = ExtResource("1_hsf5c")
+item = ExtResource("6_woj46")
+
+[sub_resource type="Resource" id="Resource_iah6h"]
+script = ExtResource("1_hsf5c")
+item = ExtResource("7_b78ip")
+
+[sub_resource type="Resource" id="Resource_x7x3o"]
+script = ExtResource("1_hsf5c")
+item = ExtResource("8_dp1ue")
+
+[resource]
+script = ExtResource("9_1coin")
+personal = true
+entries = Array[ExtResource("1_hsf5c")]([SubResource("Resource_d5hum"), SubResource("Resource_g18c6"), SubResource("Resource_6jh0x"), SubResource("Resource_2e1i3"), SubResource("Resource_3qspn"), SubResource("Resource_iah6h"), SubResource("Resource_x7x3o")])

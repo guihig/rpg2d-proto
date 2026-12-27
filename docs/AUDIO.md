@@ -58,7 +58,8 @@ Vinewharf, Thunderroot Drumhollow's, Applemere Windfall's waltz, the Broken Crow
 their dungeons have a piece each (`cistern`, `tombs`) over the older cave sounds, and so have the
 Drowned Belfry (`belfry`, a waltz) and the Gullet (`gullet`, a work song over a heartbeat), the Honeyed Door (`hive`) and the
 Rootvault (`vault`), the Kiln (`kiln`), the Muster Barrow (`barrow`, two marches that never met) and the Crownless Hall (`hall`, a minuet),
-the Breathing Hole (`breath`) and the Long Winter (`winter`).
+the Breathing Hole (`breath`) and the Long Winter (`winter`), the Unsinkable (`liner`, the waltz the band is still
+playing) and the Drain (`drain`).
 
 ## Volumes
 `SoundMix` makes the buses in code: Music, Effects, Ambience, and Interface (follows Effects).

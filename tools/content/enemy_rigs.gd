@@ -555,6 +555,17 @@ const RIGS: Dictionary = {
 	},
 	&"depthspeaker":
 	{"kind": "folk", "motes": "uT", "sleeve": "Kb1", "hand": "tT", "legs": "Kb", "boots": "Kb"},
+	# The Undertide's dungeons (underneath.txt).
+	&"stoker": {"kind": "folk", "sleeve": "234", "hand": "tT", "legs": "12", "boots": "K1"},
+	&"steward": {"kind": "folk", "sleeve": "45w", "hand": "Tu", "legs": "12", "boots": "K1"},
+	&"bandsman":
+	{"kind": "folk", "motes": "zu", "sleeve": "rRq", "hand": "tT", "legs": "Kb", "boots": "K1"},
+	&"shiprat": {"kind": "blob"},
+	&"plumber": {"kind": "folk", "sleeve": "rRq", "hand": "Tu", "legs": "bB", "boots": "nm"},
+	&"valvekeeper":
+	{"kind": "folk", "motes": "5w", "sleeve": "gtT", "hand": "yY", "legs": "gt", "boots": "fd"},
+	&"gutterspout": {"kind": "folk", "sleeve": "345", "hand": "yY", "legs": "345", "boots": "yY"},
+	&"sudling": {"kind": "blob"},
 }
 
 ## Wing piece for each idle and walk frame of the bat.

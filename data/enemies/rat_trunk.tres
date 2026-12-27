@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Resource" path="res://data/loot_tables/rat_trunk.tres" id="1_r0114"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_3rf8p"]
+[ext_resource type="Script" path="res://src/entities/enemies/enemy_data.gd" id="3_l3b4f"]
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="4_yqiv0"]
+[ext_resource type="Resource" path="res://data/spells/trunk_hatching.tres" id="5_3rf8p"]
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="5_b5464"]
+
+[sub_resource type="Resource" id="Resource_jacuo"]
+script = ExtResource("5_b5464")
+max_hp = 1112
+attack = 0
+defense = 13
+move_speed = 0.0
+crit_chance = 0.0
+
+[resource]
+script = ExtResource("3_l3b4f")
+id = &"rat_trunk"
+display_name = "Gnawed Trunk"
+roles = 4
+voice = &"critter"
+stats = SubResource("Resource_jacuo")
+xp = 134
+skill_xp_scale = 0.09
+level = 25
+loot_table = ExtResource("1_r0114")
+gold_chance = 0.0
+aggro_range = 150.0
+spells = Array[ExtResource("4_yqiv0")]([ExtResource("5_3rf8p")])

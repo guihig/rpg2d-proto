@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Resource" path="res://data/loot_tables/drowned_stoker.tres" id="1_e5wex"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_dlwvo"]
+[ext_resource type="Script" path="res://src/entities/enemies/enemy_data.gd" id="3_rfcxo"]
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="4_luewl"]
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="5_f8kvt"]
+
+[sub_resource type="Resource" id="Resource_adhfk"]
+script = ExtResource("5_f8kvt")
+max_hp = 1149
+attack = 43
+defense = 24
+move_speed = 43.0
+crit_chance = 0.0
+
+[resource]
+script = ExtResource("3_rfcxo")
+id = &"drowned_stoker"
+display_name = "Drowned Stoker"
+voice = &"folk"
+stats = SubResource("Resource_adhfk")
+xp = 156
+skill_xp_scale = 0.09
+level = 25
+loot_table = ExtResource("1_e5wex")
+gold_min = 32
+gold_max = 60
+gold_chance = 0.55
+aggro_range = 118.0
+leash_range = 240.0
+attack_range = 74.0
+attack_cooldown = 1.5
+steady = true

@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_50mue"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_ak8ol"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_e8f8n"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_13q2r"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d1wdv"]
+atlas = ExtResource("2_ak8ol")
+region = Rect2(48, 6208, 16, 16)
+
+[sub_resource type="Resource" id="Resource_vh0st"]
+script = ExtResource("3_e8f8n")
+stat = &"magic"
+flat = 7.0
+
+[sub_resource type="Resource" id="Resource_gsxjx"]
+script = ExtResource("3_e8f8n")
+stat = &"defense"
+flat = 13.0
+
+[sub_resource type="Resource" id="Resource_cec3e"]
+script = ExtResource("3_e8f8n")
+stat = &"move_speed"
+percent = 0.05
+
+[resource]
+script = ExtResource("4_13q2r")
+slot = 8
+modifiers = Array[ExtResource("3_e8f8n")]([SubResource("Resource_vh0st"), SubResource("Resource_gsxjx"), SubResource("Resource_cec3e")])
+affix_pool = ExtResource("1_50mue")
+look = &"clearwater_slippers"
+set_id = &"clearwater"
+tier = 4
+dropped_by = "the Stopper"
+id = &"clearwater_slippers"
+display_name = "Clearwater Slippers"
+icon = SubResource("AtlasTexture_d1wdv")
+rarity = 3
+value = 600
+description = "Wet footprints, going the other way."

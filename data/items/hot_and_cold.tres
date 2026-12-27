@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_ev1i8"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_80r2o"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_1ms68"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_f70pe"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_10fy1"]
+atlas = ExtResource("2_80r2o")
+region = Rect2(128, 6176, 16, 16)
+
+[sub_resource type="Resource" id="Resource_6squn"]
+script = ExtResource("3_1ms68")
+stat = &"magic"
+flat = 42.0
+
+[sub_resource type="Resource" id="Resource_h04kn"]
+script = ExtResource("3_1ms68")
+stat = &"max_mp"
+flat = 33.0
+
+[sub_resource type="Resource" id="Resource_584jq"]
+script = ExtResource("3_1ms68")
+stat = &"max_hp"
+flat = 27.0
+
+[resource]
+script = ExtResource("4_f70pe")
+weapon_type = &"rod"
+modifiers = Array[ExtResource("3_1ms68")]([SubResource("Resource_6squn"), SubResource("Resource_h04kn"), SubResource("Resource_584jq")])
+affix_pool = ExtResource("1_ev1i8")
+tier = 4
+dropped_by = "Mother Limescale"
+id = &"hot_and_cold"
+display_name = "Hot and Cold"
+icon = SubResource("AtlasTexture_10fy1")
+rarity = 3
+value = 600
+description = "There is one perfect place between them, a hair wide."

@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="SpellData" format=3]
+
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="1_7extv"]
+
+[resource]
+script = ExtResource("1_7extv")
+id = &"let_off_steam"
+display_name = "Let Off Steam"
+kind = 1
+cast_time = 1.5
+cooldown = 8.0
+reach = 155.0
+power = 2.2
+density = 1.35
+count = 8
+damage = 37
+spread = 52.0
+tint = Color(1, 0.95, 0.88, 1)

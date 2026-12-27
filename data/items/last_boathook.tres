@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_caqfg"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_lhkob"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_mwuju"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_fej27"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3l47b"]
+atlas = ExtResource("2_lhkob")
+region = Rect2(48, 6160, 16, 16)
+
+[sub_resource type="Resource" id="Resource_up3lg"]
+script = ExtResource("3_mwuju")
+stat = &"attack"
+flat = 39.0
+
+[sub_resource type="Resource" id="Resource_qf48i"]
+script = ExtResource("3_mwuju")
+stat = &"crit_chance"
+flat = 0.05
+
+[sub_resource type="Resource" id="Resource_moc3g"]
+script = ExtResource("3_mwuju")
+stat = &"crit_multiplier"
+flat = 0.15
+
+[resource]
+script = ExtResource("4_fej27")
+weapon_type = &"spear"
+modifiers = Array[ExtResource("3_mwuju")]([SubResource("Resource_up3lg"), SubResource("Resource_qf48i"), SubResource("Resource_moc3g")])
+affix_pool = ExtResource("1_caqfg")
+tier = 4
+dropped_by = "the Captain Who Stayed"
+id = &"last_boathook"
+display_name = "The Last Boathook"
+icon = SubResource("AtlasTexture_3l47b")
+rarity = 3
+value = 600
+description = "There was room for one more. It has never forgiven itself."

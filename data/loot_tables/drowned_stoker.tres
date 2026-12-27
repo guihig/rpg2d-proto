@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="LootTable" format=3]
+
+[ext_resource type="Script" path="res://src/items/loot_entry.gd" id="1_2d7kp"]
+[ext_resource type="Resource" path="res://data/loot_tables/potions_tide.tres" id="2_vl1m5"]
+[ext_resource type="Resource" path="res://data/loot_tables/gear_tide.tres" id="3_vkc7a"]
+[ext_resource type="Resource" path="res://data/items/tideiron_ore.tres" id="4_qam2v"]
+[ext_resource type="Resource" path="res://data/items/coal.tres" id="5_y6v1d"]
+[ext_resource type="Script" path="res://src/items/loot_table.gd" id="6_hlwoi"]
+
+[sub_resource type="Resource" id="Resource_ikj3n"]
+script = ExtResource("1_2d7kp")
+sub_table = ExtResource("2_vl1m5")
+weight = 3
+
+[sub_resource type="Resource" id="Resource_gpnfr"]
+script = ExtResource("1_2d7kp")
+sub_table = ExtResource("3_vkc7a")
+weight = 3
+
+[sub_resource type="Resource" id="Resource_cyr67"]
+script = ExtResource("1_2d7kp")
+item = ExtResource("4_qam2v")
+weight = 2
+max_count = 2
+
+[sub_resource type="Resource" id="Resource_6sllw"]
+script = ExtResource("1_2d7kp")
+item = ExtResource("5_y6v1d")
+weight = 2
+max_count = 2
+
+[resource]
+script = ExtResource("6_hlwoi")
+nothing_weight = 12
+entries = Array[ExtResource("1_2d7kp")]([SubResource("Resource_ikj3n"), SubResource("Resource_gpnfr"), SubResource("Resource_cyr67"), SubResource("Resource_6sllw")])

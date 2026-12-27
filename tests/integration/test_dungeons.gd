@@ -94,10 +94,14 @@ func test_dungeon_maps_are_dark_with_torch_lights() -> void:
 		Vector2i(1, 284),
 		Vector2i(9, 284),
 		Vector2i(1, 324),
-		Vector2i(9, 324)
+		Vector2i(9, 324),
+		Vector2i(1, 372),
+		Vector2i(9, 372)
 	]
 	var ids: Array[String] = ["burrows", "hollow", "heart", "cistern", "tombs", "belfry", "gullet"]
-	ids.append_array(["hive", "vault", "kiln", "barrow", "hall", "breath", "winter"])
+	ids.append_array(
+		["hive", "vault", "kiln", "barrow", "hall", "breath", "winter", "liner", "drain"]
+	)
 	for id: String in ids:
 		var map: Node = (
 			(load("res://src/world/dungeons/%s_map.tscn" % id) as PackedScene).instantiate()

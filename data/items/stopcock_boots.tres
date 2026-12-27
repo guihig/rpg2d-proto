@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_ti84q"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_qbo3u"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_4rytc"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_pgtdw"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_eotb0"]
+atlas = ExtResource("2_qbo3u")
+region = Rect2(176, 6192, 16, 16)
+
+[sub_resource type="Resource" id="Resource_gg3eb"]
+script = ExtResource("3_4rytc")
+stat = &"defense"
+flat = 25.0
+
+[sub_resource type="Resource" id="Resource_8t5s1"]
+script = ExtResource("3_4rytc")
+stat = &"max_hp"
+flat = 31.0
+
+[resource]
+script = ExtResource("4_pgtdw")
+slot = 8
+modifiers = Array[ExtResource("3_4rytc")]([SubResource("Resource_gg3eb"), SubResource("Resource_8t5s1")])
+affix_pool = ExtResource("1_ti84q")
+look = &"stopcock_boots"
+set_id = &"stopcock"
+tier = 4
+dropped_by = "Mother Limescale"
+id = &"stopcock_boots"
+display_name = "Stopcock Boots"
+icon = SubResource("AtlasTexture_eotb0")
+rarity = 3
+value = 600
+description = "They leak. That's how you know there's still water in the world."

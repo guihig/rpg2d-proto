@@ -1,0 +1,40 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_q3kuv"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_g2uoi"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_1ts6c"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_1ev0x"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yiyn0"]
+atlas = ExtResource("2_g2uoi")
+region = Rect2(176, 6176, 16, 16)
+
+[sub_resource type="Resource" id="Resource_y7142"]
+script = ExtResource("3_1ts6c")
+stat = &"crit_multiplier"
+flat = 0.36
+
+[sub_resource type="Resource" id="Resource_0a63y"]
+script = ExtResource("3_1ts6c")
+stat = &"crit_chance"
+flat = 0.04
+
+[resource]
+script = ExtResource("4_1ev0x")
+slot = 9
+weapon_type = &"crossbow"
+modifiers = Array[ExtResource("3_1ts6c")]([SubResource("Resource_y7142"), SubResource("Resource_0a63y")])
+shot_damage = 22
+shot_power = 1.5
+shot_speed = 1.2
+shot_pierce = 1
+shot_time = 1.55
+affix_pool = ExtResource("1_q3kuv")
+tier = 4
+dropped_by = "the Stopper"
+id = &"pressure_valve"
+display_name = "Pressure Valve"
+icon = SubResource("AtlasTexture_yiyn0")
+rarity = 3
+value = 600
+description = "Do not stand in front of. Do not stand behind either."

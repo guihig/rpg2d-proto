@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_pfq01"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_03m3c"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_k6lln"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_w6sr3"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3nacm"]
+atlas = ExtResource("2_03m3c")
+region = Rect2(80, 6176, 16, 16)
+
+[sub_resource type="Resource" id="Resource_a8sau"]
+script = ExtResource("3_k6lln")
+stat = &"attack"
+flat = 40.0
+
+[sub_resource type="Resource" id="Resource_sxkmw"]
+script = ExtResource("3_k6lln")
+stat = &"crit_chance"
+flat = 0.09
+
+[sub_resource type="Resource" id="Resource_2ou08"]
+script = ExtResource("3_k6lln")
+stat = &"move_speed"
+percent = 0.03
+
+[resource]
+script = ExtResource("4_w6sr3")
+weapon_type = &"dagger"
+modifiers = Array[ExtResource("3_k6lln")]([SubResource("Resource_a8sau"), SubResource("Resource_sxkmw"), SubResource("Resource_2ou08")])
+affix_pool = ExtResource("1_pfq01")
+tier = 4
+dropped_by = "the Tangle"
+id = &"long_pin"
+display_name = "The Long Pin"
+icon = SubResource("AtlasTexture_3nacm")
+rarity = 3
+value = 600
+description = "It held up a very tall hairdo, and one or two suitors."

@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Resource" path="res://data/loot_tables/old_clog.tres" id="1_8vhxc"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_4otm2"]
+[ext_resource type="Script" path="res://src/entities/enemies/enemy_data.gd" id="3_nui3l"]
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="4_5kvs5"]
+[ext_resource type="Resource" path="res://data/spells/clog_hatching.tres" id="5_4otm2"]
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="5_ugqfo"]
+
+[sub_resource type="Resource" id="Resource_c1lu7"]
+script = ExtResource("5_ugqfo")
+max_hp = 1270
+attack = 0
+defense = 15
+move_speed = 0.0
+crit_chance = 0.0
+
+[resource]
+script = ExtResource("3_nui3l")
+id = &"old_clog"
+display_name = "Old Clog"
+roles = 4
+voice = &"critter"
+stats = SubResource("Resource_c1lu7")
+xp = 162
+skill_xp_scale = 0.09
+level = 28
+loot_table = ExtResource("1_8vhxc")
+gold_chance = 0.0
+aggro_range = 150.0
+spells = Array[ExtResource("4_5kvs5")]([ExtResource("5_4otm2")])

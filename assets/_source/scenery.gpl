@@ -654,3 +654,28 @@ Columns: 6
 192 142  60	bellbrass3
 224 180  88	bellbrass4
 252 224 140	bellbrass5
+ 24  12  20	liner0
+ 58  26  32	liner1
+ 92  42  40	liner2
+134  66  48	liner3
+184 108  66	liner4
+240 196 120	liner5
+ 58  48  56	liner6
+ 84  70  70	liner7
+102  86  80	liner8
+140 120 104	liner9
+  8  24  28	drain0
+ 18  48  52	drain1
+ 32  78  76	drain2
+ 54 116 106	drain3
+104 166 142	drain4
+200 230 196	drain5
+ 46  70  78	drain6
+ 76 104 110	drain7
+ 92 122 126	drain8
+134 164 164	drain9
+ 14  40  44	stairrug0
+ 22  66  66	stairrug1
+ 32  92  88	stairrug2
+ 58 130 118	stairrug3
+226 186  96	stairrug4

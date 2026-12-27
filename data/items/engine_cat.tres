@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_l65wd"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_i2pem"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_r0r7w"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_qoyhh"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bka7i"]
+atlas = ExtResource("2_i2pem")
+region = Rect2(112, 6160, 16, 16)
+
+[sub_resource type="Resource" id="Resource_l8uuh"]
+script = ExtResource("3_r0r7w")
+stat = &"magic"
+flat = 38.0
+
+[sub_resource type="Resource" id="Resource_kscsn"]
+script = ExtResource("3_r0r7w")
+stat = &"defense"
+flat = 14.0
+
+[sub_resource type="Resource" id="Resource_8dd8b"]
+script = ExtResource("3_r0r7w")
+stat = &"max_hp"
+flat = 32.0
+
+[resource]
+script = ExtResource("4_qoyhh")
+weapon_type = &"totem"
+modifiers = Array[ExtResource("3_r0r7w")]([SubResource("Resource_l8uuh"), SubResource("Resource_kscsn"), SubResource("Resource_8dd8b")])
+affix_pool = ExtResource("1_l65wd")
+tier = 4
+dropped_by = "Old Clinker"
+id = &"engine_cat"
+display_name = "Engine-Room Cat"
+icon = SubResource("AtlasTexture_bka7i")
+rarity = 3
+value = 600
+description = "It knew. It had moved its kittens to the lifeboat by Thursday."

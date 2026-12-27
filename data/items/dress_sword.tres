@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_tiaom"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_o60cu"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_h5s54"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_ymyyr"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ly7ug"]
+atlas = ExtResource("2_o60cu")
+region = Rect2(0, 6160, 16, 16)
+
+[sub_resource type="Resource" id="Resource_xq0cs"]
+script = ExtResource("3_h5s54")
+stat = &"attack"
+flat = 39.0
+
+[sub_resource type="Resource" id="Resource_ftv6n"]
+script = ExtResource("3_h5s54")
+stat = &"crit_chance"
+flat = 0.05
+
+[sub_resource type="Resource" id="Resource_cg40p"]
+script = ExtResource("3_h5s54")
+stat = &"max_hp"
+flat = 26.0
+
+[resource]
+script = ExtResource("4_ymyyr")
+weapon_type = &"sword"
+modifiers = Array[ExtResource("3_h5s54")]([SubResource("Resource_xq0cs"), SubResource("Resource_ftv6n"), SubResource("Resource_cg40p")])
+affix_pool = ExtResource("1_tiaom")
+tier = 4
+dropped_by = "the Captain Who Stayed"
+id = &"dress_sword"
+display_name = "Dress Sword"
+icon = SubResource("AtlasTexture_ly7ug")
+rarity = 3
+value = 600
+description = "For weddings, parades, and pointing at icebergs."

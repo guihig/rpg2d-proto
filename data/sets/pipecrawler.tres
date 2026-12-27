@@ -1,0 +1,46 @@
+[gd_resource type="Resource" script_class="GearSetData" format=3]
+
+[ext_resource type="Script" path="res://src/items/equipment/set_bonus.gd" id="1_eqmow"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="2_gfqwr"]
+[ext_resource type="Script" path="res://src/items/equipment/gear_set_data.gd" id="3_b87tp"]
+
+[sub_resource type="Resource" id="Resource_rdn4q"]
+script = ExtResource("2_gfqwr")
+stat = &"attack"
+flat = 8.0
+
+[sub_resource type="Resource" id="Resource_1cbfg"]
+script = ExtResource("2_gfqwr")
+stat = &"crit_chance"
+flat = 0.04
+
+[sub_resource type="Resource" id="Resource_urd8v"]
+script = ExtResource("1_eqmow")
+modifiers = Array[ExtResource("2_gfqwr")]([SubResource("Resource_rdn4q"), SubResource("Resource_1cbfg")])
+
+[sub_resource type="Resource" id="Resource_exd6j"]
+script = ExtResource("2_gfqwr")
+stat = &"attack"
+percent = 0.08
+
+[sub_resource type="Resource" id="Resource_84h6j"]
+script = ExtResource("2_gfqwr")
+stat = &"move_speed"
+percent = 0.05
+
+[sub_resource type="Resource" id="Resource_wfani"]
+script = ExtResource("1_eqmow")
+pieces = 3
+modifiers = Array[ExtResource("2_gfqwr")]([SubResource("Resource_exd6j"), SubResource("Resource_84h6j")])
+specials = Dictionary[StringName, float]({
+&"crit_hits": 0.12,
+&"dodge_cooldown": -0.15
+})
+text = "Critical hits deal 12% more damage and dodges are ready 15% sooner."
+
+[resource]
+script = ExtResource("3_b87tp")
+id = &"pipecrawler"
+display_name = "Pipecrawler"
+pieces = Array[StringName]([&"pipecrawler_hood", &"pipecrawler_spaulders", &"pipecrawler_jerkin", &"pipecrawler_boots"])
+bonuses = Array[ExtResource("1_eqmow")]([SubResource("Resource_urd8v"), SubResource("Resource_wfani")])

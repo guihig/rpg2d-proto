@@ -1,0 +1,37 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Resource" path="res://data/loot_tables/gutterspout.tres" id="1_4aomi"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_uedww"]
+[ext_resource type="Script" path="res://src/entities/enemies/enemy_data.gd" id="3_dxfuk"]
+[ext_resource type="Resource" path="res://data/patterns/spout_jet.tres" id="3_uedww"]
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="4_gmv50"]
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="5_txr4e"]
+
+[sub_resource type="Resource" id="Resource_wf5cy"]
+script = ExtResource("5_txr4e")
+max_hp = 922
+attack = 18
+defense = 14
+move_speed = 48.0
+crit_chance = 0.0
+
+[resource]
+script = ExtResource("3_dxfuk")
+id = &"gutterspout"
+display_name = "Gutterspout"
+roles = 2
+voice = &"stone"
+stats = SubResource("Resource_wf5cy")
+xp = 145
+skill_xp_scale = 0.12
+level = 28
+loot_table = ExtResource("1_4aomi")
+gold_min = 34
+gold_max = 66
+gold_chance = 0.55
+aggro_range = 168.0
+leash_range = 263.0
+attack_range = 155.0
+attack_cooldown = 1.4
+preferred_distance = 108.0
+patterns = Array[ExtResource("2_uedww")]([ExtResource("3_uedww")])

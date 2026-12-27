@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="LootTable" format=3]
+
+[ext_resource type="Script" path="res://src/items/loot_entry.gd" id="1_dibi8"]
+[ext_resource type="Resource" path="res://data/items/boilerplate_pauldrons.tres" id="2_0x0bb"]
+[ext_resource type="Resource" path="res://data/items/boilerplate_plate.tres" id="3_nhfo6"]
+[ext_resource type="Resource" path="res://data/items/encore_gown.tres" id="4_5npfh"]
+[ext_resource type="Resource" path="res://data/items/dress_sword.tres" id="5_f1iis"]
+[ext_resource type="Resource" path="res://data/items/last_boathook.tres" id="6_2gr3e"]
+[ext_resource type="Resource" path="res://data/items/champagne_flute.tres" id="7_8sax3"]
+[ext_resource type="Script" path="res://src/items/loot_table.gd" id="8_65dd7"]
+
+[sub_resource type="Resource" id="Resource_innik"]
+script = ExtResource("1_dibi8")
+item = ExtResource("2_0x0bb")
+
+[sub_resource type="Resource" id="Resource_umxo5"]
+script = ExtResource("1_dibi8")
+item = ExtResource("3_nhfo6")
+
+[sub_resource type="Resource" id="Resource_b6uig"]
+script = ExtResource("1_dibi8")
+item = ExtResource("4_5npfh")
+
+[sub_resource type="Resource" id="Resource_lcc4l"]
+script = ExtResource("1_dibi8")
+item = ExtResource("5_f1iis")
+
+[sub_resource type="Resource" id="Resource_eilqf"]
+script = ExtResource("1_dibi8")
+item = ExtResource("6_2gr3e")
+
+[sub_resource type="Resource" id="Resource_c3mwh"]
+script = ExtResource("1_dibi8")
+item = ExtResource("7_8sax3")
+
+[resource]
+script = ExtResource("8_65dd7")
+personal = true
+entries = Array[ExtResource("1_dibi8")]([SubResource("Resource_innik"), SubResource("Resource_umxo5"), SubResource("Resource_b6uig"), SubResource("Resource_lcc4l"), SubResource("Resource_eilqf"), SubResource("Resource_c3mwh")])

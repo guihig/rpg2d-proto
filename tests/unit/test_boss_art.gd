@@ -1,20 +1,21 @@
 extends GutTest
-## The boss sheet (BossSheet): every boss has three sides and every animation,
+## The boss sheets (BossSheet): every boss has three sides and every animation,
 ## and BossAnimator shows what the fight does.
 
 const DIR: String = "res://src/entities/enemies/boss/"
 
-var _sheet: Image
+var _sheets: Array[Image] = []
 
 
 func before_all() -> void:
-	_sheet = (load(BossSheet.PATH) as Texture2D).get_image()
+	for id: StringName in BossSheet.BOSSES:
+		_sheets.append((load(BossSheet.path(id)) as Texture2D).get_image())
 
 
 func _frame(boss: int, view: int, i: int) -> Image:
 	var cell: int = BossSheet.CELL
-	var at: Vector2i = Vector2i(i, boss * BossSheet.VIEWS + view) * cell
-	return _sheet.get_region(Rect2i(at, Vector2i(cell, cell)))
+	var at: Vector2i = Vector2i(i, view) * cell
+	return _sheets[boss].get_region(Rect2i(at, Vector2i(cell, cell)))
 
 
 func _spawn(id: StringName) -> Boss:
@@ -64,14 +65,14 @@ func test_frames_keep_inside_their_cell() -> void:
 		assert_eq(BossSheet.TOPS[boss], top, "TOPS of %s" % BossSheet.BOSSES[boss])
 
 
-func test_every_scene_uses_its_rows() -> void:
+func test_every_scene_uses_its_sheet() -> void:
 	for row: int in BossSheet.BOSSES.size():
 		var boss: Boss = _spawn(BossSheet.BOSSES[row])
 		var frames: BossAnimator = boss.get_node(^"Frames")
-		assert_eq(boss.sprite.texture.resource_path, BossSheet.PATH)
+		assert_eq(boss.sprite.texture.resource_path, BossSheet.path(BossSheet.BOSSES[row]))
 		assert_eq(boss.sprite.hframes, BossSheet.COLUMNS)
-		assert_eq(boss.sprite.vframes, BossSheet.BOSSES.size() * BossSheet.VIEWS)
-		assert_eq(frames.row_offset, row * BossSheet.VIEWS * BossSheet.COLUMNS)
+		assert_eq(boss.sprite.vframes, BossSheet.VIEWS)
+		assert_eq(frames.row_offset, 0)
 		assert_eq(boss.head_y(), BossSheet.TOPS[row] - BossSheet.CELL / 2.0)
 
 
@@ -87,7 +88,7 @@ func test_it_shows_the_side_it_turns() -> void:
 		boss.face(turn[0])
 		frames._process(0.01)
 		var row: int = boss.sprite.frame / BossSheet.COLUMNS
-		assert_eq(row % BossSheet.VIEWS, turn[1])
+		assert_eq(row, turn[1])
 		assert_eq(boss.sprite.flip_h, turn[2])
 
 

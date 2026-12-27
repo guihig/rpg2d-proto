@@ -497,7 +497,26 @@ const SIGNS: Array[Vector2i] = [
 	Vector2i(43, 89),
 	Vector2i(151, 55)
 ]
-const ENTRANCES: Array[Dictionary] = []
+const ENTRANCES: Array[Dictionary] = [
+	{
+		"name": "LinerEntrance",
+		"cell": Vector2i(74, 101),
+		"scene": "res://src/world/dungeons/liner.tscn",
+		"spawn": "FromHub",
+		"outside": "FromLiner",
+		"title": "The Unsinkable",
+		"house": &"unsinkable",
+	},
+	{
+		"name": "DrainEntrance",
+		"cell": Vector2i(180, 97),
+		"scene": "res://src/world/dungeons/drain.tscn",
+		"spawn": "FromHub",
+		"outside": "FromDrain",
+		"title": "The Drain",
+		"house": &"the_grate",
+	},
+]
 
 const WAYSTONES: Array[Dictionary] = [
 	{"id": &"hangwater", "cell": Vector2i(22, 14), "title": "Hangwater Waystone", "known": true},
@@ -796,7 +815,7 @@ const CAMPS: Array[Dictionary] = [
 	{"cell": Vector2i(77, 82), "members": [&"figurehead", &"cannoneer"], "level": 23},
 	{"cell": Vector2i(18, 90), "members": [&"figurehead", &"figurehead"], "level": 23},
 	{"cell": Vector2i(87, 54), "members": [&"figurehead", &"figurehead"], "level": 23},
-	{"cell": Vector2i(72, 96), "members": [&"cannoneer", &"figurehead"], "level": 24},
+	{"cell": Vector2i(57, 100), "members": [&"cannoneer", &"figurehead"], "level": 24},
 	{"cell": Vector2i(93, 68), "members": [&"cannoneer", &"figurehead"], "level": 24},
 	{"cell": Vector2i(40, 109), "members": [&"cannoneer", &"cannoneer"], "level": 24},
 	{"cell": Vector2i(-5, 81), "members": [&"cannoneer", &"cannoneer"], "level": 24},
@@ -847,12 +866,12 @@ const CAMPS: Array[Dictionary] = [
 	{"cell": Vector2i(186, 31), "members": [&"deepwarden"], "level": 27},
 	{"cell": Vector2i(192, 62), "members": [&"deepwarden", &"lanternjelly"], "level": 28},
 	{"cell": Vector2i(137, 105), "members": [&"deepwarden", &"lanternjelly"], "level": 28},
-	{"cell": Vector2i(182, 89), "members": [&"depthspeaker", &"gulpjaw"], "level": 28},
+	{"cell": Vector2i(166, 88), "members": [&"depthspeaker", &"gulpjaw"], "level": 28},
 	{"cell": Vector2i(200, 39), "members": [&"depthspeaker", &"gulpjaw"], "level": 28},
 	{"cell": Vector2i(194, 18), "members": [&"depthspeaker", &"lanternjelly"], "level": 28},
 	{"cell": Vector2i(160, 112), "members": [&"depthspeaker", &"lanternjelly"], "level": 28},
 	{"cell": Vector2i(205, 75), "members": [&"deepwarden", &"depthspeaker"], "level": 29},
-	{"cell": Vector2i(195, 97), "members": [&"deepwarden", &"depthspeaker"], "level": 29},
+	{"cell": Vector2i(200, 98), "members": [&"deepwarden", &"depthspeaker"], "level": 29},
 	{
 		"cell": Vector2i(133, 124),
 		"members": [&"depthspeaker", &"gulpjaw", &"lanternjelly"],
@@ -888,7 +907,7 @@ const CAMPS: Array[Dictionary] = [
 		"night": true
 	},
 	{
-		"cell": Vector2i(188, 90),
+		"cell": Vector2i(192, 85),
 		"members": [&"deepwarden", &"depthspeaker", &"depthspeaker"],
 		"level": 28,
 		"night": true
@@ -945,6 +964,8 @@ const SPAWNS: Dictionary[String, Vector2] = {
 	"Default": Vector2(13, 11),
 	"Revive": Vector2(21, 15),
 	"Harbor": Vector2(-13, 10),
+	"FromLiner": Vector2(74, 103),
+	"FromDrain": Vector2(180, 99),
 }
 const NPCS: Array[Dictionary] = Folk.NPCS
 const PLAYER_START: Vector2 = Vector2(216, 184)

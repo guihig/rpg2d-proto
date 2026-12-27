@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="SpellData" format=3]
+
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="1_gn1vp"]
+
+[resource]
+script = ExtResource("1_gn1vp")
+id = &"captain_who_stayed_slam"
+display_name = "She Cannot Sink"
+kind = 3
+cast_time = 0.9
+interruptible = false

@@ -146,6 +146,14 @@ const ROWS: Array[StringName] = [
 	&"lanternjelly",
 	&"deepwarden",
 	&"depthspeaker",
+	&"stoker",
+	&"steward",
+	&"bandsman",
+	&"shiprat",
+	&"plumber",
+	&"valvekeeper",
+	&"gutterspout",
+	&"sudling",
 ]
 ## Highest painted pixel row of each row's idle frame (a test checks it).
 const TOPS: Array[int] = [
@@ -278,6 +286,14 @@ const TOPS: Array[int] = [
 	7,
 	6,
 	6,
+	7,
+	7,
+	6,
+	11,
+	7,
+	6,
+	6,
+	12,
 ]
 
 ## The heroes' companions (Companion), drawn the same way: rows, highest rows.
@@ -293,7 +309,7 @@ static func top_of(sprite: Sprite2D) -> float:
 	var path: String = sprite.texture.resource_path if sprite.texture != null else ""
 	if path == PATH:
 		return middle + TOPS[sprite.frame / sprite.hframes] - CELL / 2.0
-	if path == BossSheet.PATH:
-		var row: int = sprite.frame / sprite.hframes / BossSheet.VIEWS
-		return middle + BossSheet.TOPS[row] - BossSheet.CELL / 2.0
+	var boss: int = BossSheet.boss_at(path)
+	if boss >= 0:
+		return middle + BossSheet.TOPS[boss] - BossSheet.CELL / 2.0
 	return middle - sprite.get_rect().size.y / 2.0

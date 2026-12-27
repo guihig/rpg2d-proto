@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="LootTable" format=3]
+
+[ext_resource type="Script" path="res://src/items/loot_entry.gd" id="1_50p3c"]
+[ext_resource type="Resource" path="res://data/loot_tables/potions_tide.tres" id="2_ikma8"]
+[ext_resource type="Resource" path="res://data/loot_tables/gear_tide.tres" id="3_mngcl"]
+[ext_resource type="Resource" path="res://data/items/nadir_ore.tres" id="4_so62v"]
+[ext_resource type="Script" path="res://src/items/loot_table.gd" id="5_ud6op"]
+
+[sub_resource type="Resource" id="Resource_eqkvg"]
+script = ExtResource("1_50p3c")
+sub_table = ExtResource("2_ikma8")
+weight = 3
+
+[sub_resource type="Resource" id="Resource_03vat"]
+script = ExtResource("1_50p3c")
+sub_table = ExtResource("3_mngcl")
+weight = 3
+
+[sub_resource type="Resource" id="Resource_wnvge"]
+script = ExtResource("1_50p3c")
+item = ExtResource("4_so62v")
+weight = 2
+max_count = 2
+
+[resource]
+script = ExtResource("5_ud6op")
+nothing_weight = 10
+entries = Array[ExtResource("1_50p3c")]([SubResource("Resource_eqkvg"), SubResource("Resource_03vat"), SubResource("Resource_wnvge")])

@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_02ns3"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_oefwc"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="3_yagxr"]
+
+[sub_resource type="Resource" id="Resource_1btjm"]
+script = ExtResource("1_02ns3")
+target = &"captain_who_stayed"
+label = "The Captain Who Stayed relieved"
+
+[resource]
+script = ExtResource("3_yagxr")
+id = &"liner_3_captain"
+title = "Abandon Ship"
+giver = "Bridey Moss, third class"
+objectives = Array[ExtResource("1_02ns3")]([SubResource("Resource_1btjm")])
+requires = Array[StringName]([&"liner_2_shift"])
+offer_lines = PackedStringArray("Captain Wick\'s alive, you say? In a boat, at Keelover? Then who have we been saluting?", "Because somebody\'s on that bridge. White gloves, good posture. He salutes back.", "He\'ll say she can\'t sink. Don\'t argue, it gives him strength. Just get him off the wheel.")
+reminder_lines = PackedStringArray("East, past the officers\' deck, to the bridge. When he calls all hands, don\'t let him finish.")
+complete_lines = PackedStringArray("An empty coat. Forty years of yes sir, no sir, to a coat. ...It *was* a very good coat.", "Right. Everybody up! We\'re forty years late, but we\'re going to be late *outside*.")
+reward_gold = 1850
+reward_xp = 6400
+reward_gear_rarity = 3
+reward_gear_tier = 4

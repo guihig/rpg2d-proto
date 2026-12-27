@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_21m0h"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_phcjn"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="3_7je3h"]
+
+[sub_resource type="Resource" id="Resource_oysdf"]
+script = ExtResource("1_21m0h")
+target = &"the_stopper"
+label = "The Stopper (north-west)"
+
+[sub_resource type="Resource" id="Resource_wtj71"]
+script = ExtResource("1_21m0h")
+target = &"mother_limescale"
+label = "Mother Limescale (north-east)"
+
+[sub_resource type="Resource" id="Resource_lxqx0"]
+script = ExtResource("1_21m0h")
+target = &"the_tangle"
+label = "The Tangle (south-east)"
+
+[resource]
+script = ExtResource("3_7je3h")
+id = &"drain_2_three"
+title = "Three Things Wrong"
+giver = "Foreman Hob Ferrule"
+objectives = Array[ExtResource("1_21m0h")]([SubResource("Resource_oysdf"), SubResource("Resource_wtj71"), SubResource("Resource_lxqx0")])
+requires = Array[StringName]([&"drain_1_clogs"])
+offer_lines = PackedStringArray("Always three things wrong with a drain. One, the plug. Two, scale. Three, hair.", "The plug\'s gone for a walk and it\'s furious. The scale\'s got a kettle and opinions.", "And the hair. Listen, I\'ve been forty years in the trade. I don\'t go near the hair.")
+reminder_lines = PackedStringArray("Plug north-west, scale north-east, hair south-east. Any two, and the last trap opens.")
+complete_lines = PackedStringArray("All three? By hand? ...What was in the hair? No. No, keep it. Whatever it is, it\'s yours now.")
+reward_gold = 1750
+reward_xp = 6100
+reward_gear_rarity = 3
+reward_gear_tier = 4

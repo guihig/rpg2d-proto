@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="LootTable" format=3]
+
+[ext_resource type="Script" path="res://src/items/loot_entry.gd" id="1_brjrd"]
+[ext_resource type="Resource" path="res://data/items/stopcock_pauldrons.tres" id="2_e004x"]
+[ext_resource type="Resource" path="res://data/items/pipecrawler_spaulders.tres" id="3_7ssic"]
+[ext_resource type="Resource" path="res://data/items/clearwater_slippers.tres" id="4_nhe22"]
+[ext_resource type="Resource" path="res://data/items/straight_pipe.tres" id="5_hjhnc"]
+[ext_resource type="Resource" path="res://data/items/plunger.tres" id="6_006gt"]
+[ext_resource type="Resource" path="res://data/items/pressure_valve.tres" id="7_8ns3j"]
+[ext_resource type="Script" path="res://src/items/loot_table.gd" id="8_pqlm7"]
+
+[sub_resource type="Resource" id="Resource_8j6uq"]
+script = ExtResource("1_brjrd")
+item = ExtResource("2_e004x")
+
+[sub_resource type="Resource" id="Resource_0t1an"]
+script = ExtResource("1_brjrd")
+item = ExtResource("3_7ssic")
+
+[sub_resource type="Resource" id="Resource_6xp6i"]
+script = ExtResource("1_brjrd")
+item = ExtResource("4_nhe22")
+
+[sub_resource type="Resource" id="Resource_gqnvv"]
+script = ExtResource("1_brjrd")
+item = ExtResource("5_hjhnc")
+
+[sub_resource type="Resource" id="Resource_f552u"]
+script = ExtResource("1_brjrd")
+item = ExtResource("6_006gt")
+
+[sub_resource type="Resource" id="Resource_7hkdw"]
+script = ExtResource("1_brjrd")
+item = ExtResource("7_8ns3j")
+
+[resource]
+script = ExtResource("8_pqlm7")
+personal = true
+entries = Array[ExtResource("1_brjrd")]([SubResource("Resource_8j6uq"), SubResource("Resource_0t1an"), SubResource("Resource_6xp6i"), SubResource("Resource_gqnvv"), SubResource("Resource_f552u"), SubResource("Resource_7hkdw")])

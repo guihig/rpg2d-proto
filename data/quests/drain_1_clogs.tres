@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_yf1l7"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_yv5bc"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="3_7243r"]
+
+[sub_resource type="Resource" id="Resource_fowlx"]
+script = ExtResource("1_yf1l7")
+target = &"old_clog"
+count = 4
+label = "Clogs cleared"
+
+[sub_resource type="Resource" id="Resource_1lap6"]
+script = ExtResource("1_yf1l7")
+target = &"gutterspout"
+count = 6
+label = "Gutterspouts turned off"
+
+[resource]
+script = ExtResource("3_7243r")
+id = &"drain_1_clogs"
+title = "A Bit Slow"
+giver = "Foreman Hob Ferrule"
+objectives = Array[ExtResource("1_yf1l7")]([SubResource("Resource_fowlx"), SubResource("Resource_1lap6")])
+offer_lines = PackedStringArray("You\'re not from the office, are you? No. They never send anyone. We came down about a noise.", "That was a while back. You take a bend out, and there\'s another bend behind it.", "Start small. Clear four clogs. And turn the spouts off, the ones that walk about.")
+reminder_lines = PackedStringArray("Clogs are in the settling tanks, the hot side and the trap. Mind what comes out of them.")
+complete_lines = PackedStringArray("Lovely. Hear that? That\'s a gurgle. That\'s the best sound in the world, that is.")
+reward_gold = 1300
+reward_xp = 4500
+reward_gear_rarity = 2
+reward_gear_tier = 4

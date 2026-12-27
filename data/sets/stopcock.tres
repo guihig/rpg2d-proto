@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="GearSetData" format=3]
+
+[ext_resource type="Script" path="res://src/items/equipment/set_bonus.gd" id="1_t0l2q"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="2_4p1cq"]
+[ext_resource type="Script" path="res://src/items/equipment/gear_set_data.gd" id="3_x683r"]
+
+[sub_resource type="Resource" id="Resource_2p13g"]
+script = ExtResource("2_4p1cq")
+stat = &"max_hp"
+flat = 62.0
+
+[sub_resource type="Resource" id="Resource_pnslj"]
+script = ExtResource("2_4p1cq")
+stat = &"defense"
+flat = 16.0
+
+[sub_resource type="Resource" id="Resource_xag37"]
+script = ExtResource("1_t0l2q")
+modifiers = Array[ExtResource("2_4p1cq")]([SubResource("Resource_2p13g"), SubResource("Resource_pnslj")])
+
+[sub_resource type="Resource" id="Resource_2wmu8"]
+script = ExtResource("2_4p1cq")
+stat = &"attack"
+percent = 0.09
+
+[sub_resource type="Resource" id="Resource_4bfyp"]
+script = ExtResource("1_t0l2q")
+pieces = 3
+modifiers = Array[ExtResource("2_4p1cq")]([SubResource("Resource_2wmu8")])
+specials = Dictionary[StringName, float]({
+&"damage_taken": -0.1,
+&"heal_on_kill": 0.02
+})
+text = "You take 10% less damage and kills heal 2% of your health."
+
+[resource]
+script = ExtResource("3_x683r")
+id = &"stopcock"
+display_name = "Stopcock"
+pieces = Array[StringName]([&"stopcock_helm", &"stopcock_pauldrons", &"stopcock_plate", &"stopcock_boots"])
+bonuses = Array[ExtResource("1_t0l2q")]([SubResource("Resource_xag37"), SubResource("Resource_4bfyp")])

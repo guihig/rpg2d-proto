@@ -1,0 +1,40 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_wp3jx"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_ls2cb"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_lk4v2"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_iqndv"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bqeqh"]
+atlas = ExtResource("2_ls2cb")
+region = Rect2(64, 6208, 16, 16)
+
+[sub_resource type="Resource" id="Resource_qoixj"]
+script = ExtResource("3_lk4v2")
+stat = &"defense"
+flat = 18.0
+
+[sub_resource type="Resource" id="Resource_lnpd2"]
+script = ExtResource("3_lk4v2")
+stat = &"max_hp"
+flat = 38.0
+
+[sub_resource type="Resource" id="Resource_q78c1"]
+script = ExtResource("3_lk4v2")
+stat = &"crit_chance"
+flat = 0.03
+
+[resource]
+script = ExtResource("4_iqndv")
+slot = 6
+modifiers = Array[ExtResource("3_lk4v2")]([SubResource("Resource_qoixj"), SubResource("Resource_lnpd2"), SubResource("Resource_q78c1")])
+affix_pool = ExtResource("1_wp3jx")
+look = &"shower_curtain"
+tier = 4
+dropped_by = "the Long Thirst"
+id = &"shower_curtain"
+display_name = "The Shower Curtain"
+icon = SubResource("AtlasTexture_bqeqh")
+rarity = 3
+value = 600
+description = "Little blue waves on white. You are perfectly safe behind it. Everyone thinks so."

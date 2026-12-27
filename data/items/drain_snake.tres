@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_fobyb"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_d73bc"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_xpkot"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_i8wd8"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q4tjg"]
+atlas = ExtResource("2_d73bc")
+region = Rect2(48, 6176, 16, 16)
+
+[sub_resource type="Resource" id="Resource_y3a7l"]
+script = ExtResource("3_xpkot")
+stat = &"attack"
+flat = 42.0
+
+[sub_resource type="Resource" id="Resource_1ftou"]
+script = ExtResource("3_xpkot")
+stat = &"crit_chance"
+flat = 0.05
+
+[sub_resource type="Resource" id="Resource_caxyw"]
+script = ExtResource("3_xpkot")
+stat = &"crit_multiplier"
+flat = 0.16
+
+[resource]
+script = ExtResource("4_i8wd8")
+weapon_type = &"spear"
+modifiers = Array[ExtResource("3_xpkot")]([SubResource("Resource_y3a7l"), SubResource("Resource_1ftou"), SubResource("Resource_caxyw")])
+affix_pool = ExtResource("1_fobyb")
+tier = 4
+dropped_by = "the Tangle"
+id = &"drain_snake"
+display_name = "Drain Snake"
+icon = SubResource("AtlasTexture_q4tjg")
+rarity = 3
+value = 600
+description = "It goes round corners. You only have to be sure which."

@@ -555,6 +555,18 @@ weak spots, and ideas not yet done. Update it when you finish a feature (alongsi
     - Bots, 240 s, one run per class and region: 3 deaths in 24 runs (all the mage, in the first two
       regions), XP per minute 990–1950 (Coral), 1100–1710 (Pearl), 1320–2390 (Wreck), 990–1920 (Trench).
     - The Undertide sits close to the edge of the sea chart. Five more lands need smaller pictures or pages.
+62. **The Unsinkable and the Drain** (2026-12-27), the Undertide's two dungeons, levels 25–26 and 28–29, tier 4.
+    User: "merge it", to "shall I merge it and start on its two dungeons?".
+    - The Unsinkable is the liner in Wreckwall, and nobody aboard admits she sank. The village is Steerage. Old
+      Clinker and Madame Encore (either one opens the bridge), then the Captain Who Stayed.
+    - The Drain is what the sea ran away from, under the Grate in the Trench. The village of Overflow is a plumbers'
+      camp. The Stopper, Mother Limescale and the Tangle (any two open the last door), then the Long Thirst.
+    - 45 pieces: sets Boilerplate and Encore; Stopcock, Pipecrawler and Clearwater. No legendaries: those belong to
+      the Duskmere's raid.
+    - Boss pictures are one file per boss now. The shared sheet was about to pass the largest texture a graphics card
+      takes (16384 px), and one boss can be redrawn without touching the others.
+    - Pools stay off carpets here too; the first map had them in the ballrooms.
+    - Three camps moved: they stood on the doorsteps of the two entrances, which had been empty hillside before.
 
 ## Design decisions and why
 - **Crafting** (`tools/content/craft_content.gd`):
@@ -914,7 +926,22 @@ Life: the Skipper 27000, the One That Got Away 25500, the Breather 33000; Heel 4
 so a lost first try often means several. The final numbers of Winter were run again with the ranger, mage, druid,
 warrior and summoner; the rogue's are from one step earlier, against a harder Winter.
 
+**The Unsinkable and the Drain** (2026-12-27, full runs, `autoplay_dungeon.gd`, level 26 and 29, without
+loot of these or later bosses):
+| Dungeon, class | lieutenants | last boss | tries lost |
+|---|---|---|---|
+| Unsinkable, all six | 21–80 s | 25–84 s | 0 |
+| Drain, all but the ranger | 23–95 s | 31–97 s | 0 |
+| Drain, ranger, 3 runs | 28–52 s | 49–64 s | none, three (lieutenants), and one run that never beat the last boss |
+
+Life: Clinker 54000, Encore 50000, the Captain 66000; the Stopper 60000, Limescale 56000, the Tangle 55000, the
+Thirst 64000. The ship's bosses began a quarter lower and fell in 15–25 s. The Thirst began at 72000 with harder
+slams, and the ranger never beat it on what potions were left. The Drain's rows for the classes other than the ranger
+are from before that easing (the mage was run again: 37 s).
+
 ## Known issues / weak spots
+- The Unsinkable and the Drain: only bots have played them, and their music was not heard by ear. The ranger at the
+  Long Thirst still loses often once its potions are gone.
 - The Breathing Hole and the Long Winter: only bots have played them, and their music was not heard by ear. The
   mage at the Breather and the ranger at Winter need a few tries. The warrior's fights are the longest (a minute or more).
 - The Crownless Hall is harder for the ranger than history 58 says: without the Hall's own loot, two bot runs
@@ -926,7 +953,7 @@ warrior and summoner; the rogue's are from one step earlier, against a harder Wi
 - The Russet Marches: only bots have played it and the music was not heard by ear. The Broken Crown pays about
   half again as much XP as Crowgate, partly because the bot wears epic gear there. Applemere shares
   Windfall's tune, the Broken Crown Bannerfield's.
-- The ranger bot often runs dry at the last boss of a dungeon (Tombs, Gullet, Rootvault, Crownless Hall): camps on the
+- The ranger bot often runs dry at the last boss of a dungeon (Tombs, Gullet, Rootvault, Crownless Hall, Drain): camps on the
   way eat its potions. A person dodges better, but look here first if rangers complain.
 - The Greenmaw: its first half pays a fifth to a third less XP than regions of the same level elsewhere;
   Fernreach shares the town's tune and Thunderroot shares Drumhollow's. The music was not heard by ear, no person has

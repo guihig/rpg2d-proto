@@ -1,0 +1,37 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_dfl66"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_g0rd0"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_axec3"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_xlk0s"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3h57w"]
+atlas = ExtResource("2_g0rd0")
+region = Rect2(160, 6160, 16, 16)
+
+[sub_resource type="Resource" id="Resource_feiu0"]
+script = ExtResource("3_axec3")
+stat = &"max_mp"
+flat = 32.0
+
+[sub_resource type="Resource" id="Resource_eclbj"]
+script = ExtResource("3_axec3")
+stat = &"crit_chance"
+flat = 0.05
+
+[resource]
+script = ExtResource("4_xlk0s")
+slot = 9
+weapon_type = &"wand"
+modifiers = Array[ExtResource("3_axec3")]([SubResource("Resource_feiu0"), SubResource("Resource_eclbj")])
+shot_damage = 20
+shot_look = &"bubble"
+affix_pool = ExtResource("1_dfl66")
+tier = 4
+dropped_by = "the Captain Who Stayed"
+id = &"champagne_flute"
+display_name = "Champagne Flute"
+icon = SubResource("AtlasTexture_3h57w")
+rarity = 3
+value = 600
+description = "The bubbles are still going up. They've a long way to go."

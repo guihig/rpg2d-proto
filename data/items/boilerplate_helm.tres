@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_pgkdr"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_83eip"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_hoqi4"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_06byb"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_n3lpx"]
+atlas = ExtResource("2_83eip")
+region = Rect2(0, 6192, 16, 16)
+
+[sub_resource type="Resource" id="Resource_8t6u6"]
+script = ExtResource("3_hoqi4")
+stat = &"defense"
+flat = 24.0
+
+[sub_resource type="Resource" id="Resource_v3e1i"]
+script = ExtResource("3_hoqi4")
+stat = &"max_hp"
+flat = 30.0
+
+[resource]
+script = ExtResource("4_06byb")
+slot = 3
+modifiers = Array[ExtResource("3_hoqi4")]([SubResource("Resource_8t6u6"), SubResource("Resource_v3e1i")])
+affix_pool = ExtResource("1_pgkdr")
+look = &"boilerplate_helm"
+set_id = &"boilerplate"
+tier = 4
+dropped_by = "Old Clinker"
+id = &"boilerplate_helm"
+display_name = "Boilerplate Helm"
+icon = SubResource("AtlasTexture_n3lpx")
+rarity = 3
+value = 600
+description = "The needle on it has been in the red since you put it on."

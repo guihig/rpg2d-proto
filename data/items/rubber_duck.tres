@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_xyfq3"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_juwyw"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_o3f4j"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_s7yqs"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yp4ju"]
+atlas = ExtResource("2_juwyw")
+region = Rect2(144, 6176, 16, 16)
+
+[sub_resource type="Resource" id="Resource_8hnvt"]
+script = ExtResource("3_o3f4j")
+stat = &"magic"
+flat = 41.0
+
+[sub_resource type="Resource" id="Resource_2xtw5"]
+script = ExtResource("3_o3f4j")
+stat = &"defense"
+flat = 16.0
+
+[sub_resource type="Resource" id="Resource_0tj5a"]
+script = ExtResource("3_o3f4j")
+stat = &"max_hp"
+flat = 35.0
+
+[resource]
+script = ExtResource("4_s7yqs")
+weapon_type = &"totem"
+modifiers = Array[ExtResource("3_o3f4j")]([SubResource("Resource_8hnvt"), SubResource("Resource_2xtw5"), SubResource("Resource_0tj5a")])
+affix_pool = ExtResource("1_xyfq3")
+tier = 4
+dropped_by = "the Tangle"
+id = &"rubber_duck"
+display_name = "The Rubber Duck"
+icon = SubResource("AtlasTexture_yp4ju")
+rarity = 3
+value = 600
+description = "Down there with all that, all those years, and still smiling."
