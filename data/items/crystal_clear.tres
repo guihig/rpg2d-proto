@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_jwhk7"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_ymod4"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_gwm1g"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_ne4ck"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5nb3r"]
+atlas = ExtResource("2_ymod4")
+region = Rect2(128, 5424, 16, 16)
+
+[sub_resource type="Resource" id="Resource_q2kry"]
+script = ExtResource("3_gwm1g")
+stat = &"max_mp"
+flat = 26.0
+
+[sub_resource type="Resource" id="Resource_ljyho"]
+script = ExtResource("3_gwm1g")
+stat = &"crit_chance"
+flat = 0.05
+
+[resource]
+script = ExtResource("4_ne4ck")
+slot = 9
+weapon_type = &"wand"
+modifiers = Array[ExtResource("3_gwm1g")]([SubResource("Resource_q2kry"), SubResource("Resource_ljyho")])
+shot_damage = 16
+shot_look = &"icicle"
+affix_pool = ExtResource("1_jwhk7")
+made_for = &"mage"
+specials = Dictionary[StringName, float]({
+&"bullet_reach": 0.25,
+&"crit_hits": 0.1
+})
+power_text = "Your bolts fly 25% farther and critical hits deal 10% more damage."
+set_id = &"the_quiet_stars"
+tier = 3
+dropped_by = "Winter, the Guest"
+id = &"crystal_clear"
+display_name = "Crystal Clear"
+icon = SubResource("AtlasTexture_5nb3r")
+rarity = 4
+value = 1200
+description = "Is that understood?"

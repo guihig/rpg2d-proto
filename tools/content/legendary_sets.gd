@@ -3,7 +3,7 @@ extends RefCounted
 ## format). A class has a main weapon, a ranged one and two armor pieces in its set:
 ## the first bonus comes with any two of them and the last with any three.
 ##
-## The Amberlands' legendaries (tombs_items.gd and kiln_items.gd) count too.
+## The later raids' legendaries (tombs_items.gd, kiln_items.gd, winter_items.gd) count too.
 ##
 ## The two-piece bonus keeps you alive (legendaries hit harder than epics but
 ## are not tougher), except the warrior's, who is tough enough: it adds speed.
@@ -23,7 +23,11 @@ const DEFS: Dictionary[StringName, Array] = {
 			&"sunforged_helm",
 			&"sunforged_plate",
 			&"zenith_helm",
-			&"zenith_plate"
+			&"zenith_plate",
+			&"first_thaw",
+			&"door_slam",
+			&"thawbreaker_helm",
+			&"thawbreaker_plate"
 		],
 		[
 			[2, [[&"max_hp", 5], [&"move_speed", 0, 0.05]]],
@@ -47,7 +51,11 @@ const DEFS: Dictionary[StringName, Array] = {
 			&"galewoven_jerkin",
 			&"galewing_cloak",
 			&"highwind_jerkin",
-			&"kitewing_cloak"
+			&"kitewing_cloak",
+			&"north_of_north",
+			&"wild_geese",
+			&"snowline_jerkin",
+			&"goosewing_cloak"
 		],
 		[
 			[2, [[&"max_hp", 10], [&"defense", 4]]],
@@ -71,7 +79,11 @@ const DEFS: Dictionary[StringName, Array] = {
 			&"starbrim_hat",
 			&"quiet_stars_robe",
 			&"perihelion_hat",
-			&"perihelion_robe"
+			&"perihelion_robe",
+			&"six_sided_silence",
+			&"crystal_clear",
+			&"stillpoint_hat",
+			&"stillpoint_robe"
 		],
 		[
 			[2, [[&"max_hp", 10], [&"defense", 5]]],
@@ -96,7 +108,11 @@ const DEFS: Dictionary[StringName, Array] = {
 			&"nameless_cowl",
 			&"nightweave_leathers",
 			&"shadowless_cowl",
-			&"shadowless_leathers"
+			&"shadowless_leathers",
+			&"cold_shoulder",
+			&"black_ice",
+			&"lastlight_cowl",
+			&"lastlight_leathers"
 		],
 		[
 			[2, [[&"max_hp", 10], [&"move_speed", 0, 0.04]]],
@@ -120,7 +136,11 @@ const DEFS: Dictionary[StringName, Array] = {
 			&"lanternhorn_circlet",
 			&"many_voices_vestment",
 			&"thousandface_circlet",
-			&"thousandface_vestment"
+			&"thousandface_vestment",
+			&"full_house",
+			&"guest_list",
+			&"namesake_circlet",
+			&"namesake_vestment"
 		],
 		[
 			[2, [[&"max_hp", 10], [&"defense", 5]]],
@@ -144,7 +164,11 @@ const DEFS: Dictionary[StringName, Array] = {
 			&"eldertide_crown",
 			&"heartgrove_robe",
 			&"rainroot_crown",
-			&"rainroot_robe"
+			&"rainroot_robe",
+			&"green_under_it",
+			&"april",
+			&"snowdrop_crown",
+			&"snowdrop_robe"
 		],
 		[
 			[2, [[&"max_hp", 10], [&"max_mp", 10]]],

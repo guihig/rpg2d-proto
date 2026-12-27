@@ -1,0 +1,46 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_ska1g"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_ymcig"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_umk2s"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_80vi2"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_aiso4"]
+atlas = ExtResource("2_ymcig")
+region = Rect2(176, 5456, 16, 16)
+
+[sub_resource type="Resource" id="Resource_3bbp7"]
+script = ExtResource("3_umk2s")
+stat = &"defense"
+flat = 11.0
+
+[sub_resource type="Resource" id="Resource_x3yjd"]
+script = ExtResource("3_umk2s")
+stat = &"attack"
+flat = 7.0
+
+[sub_resource type="Resource" id="Resource_myy6s"]
+script = ExtResource("3_umk2s")
+stat = &"crit_chance"
+flat = 0.05
+
+[resource]
+script = ExtResource("4_80vi2")
+slot = 6
+modifiers = Array[ExtResource("3_umk2s")]([SubResource("Resource_3bbp7"), SubResource("Resource_x3yjd"), SubResource("Resource_myy6s")])
+affix_pool = ExtResource("1_ska1g")
+look = &"goosewing_cloak"
+made_for = &"ranger"
+specials = Dictionary[StringName, float]({
+&"moving_power": 0.12
+})
+power_text = "You deal 12% more damage while you move."
+set_id = &"flight_of_the_gale"
+tier = 3
+dropped_by = "Winter, the Guest"
+id = &"goosewing_cloak"
+display_name = "Goosewing Cloak"
+icon = SubResource("AtlasTexture_aiso4")
+rarity = 4
+value = 1200
+description = "They always know the way back. Nobody has asked how."

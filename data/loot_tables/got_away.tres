@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="LootTable" format=3]
+
+[ext_resource type="Script" path="res://src/items/loot_entry.gd" id="1_uhofx"]
+[ext_resource type="Resource" path="res://data/items/fathom_pauldrons.tres" id="2_58ms5"]
+[ext_resource type="Resource" path="res://data/items/heldbreath_slippers.tres" id="3_kt8oe"]
+[ext_resource type="Resource" path="res://data/items/leister.tres" id="4_405ui"]
+[ext_resource type="Resource" path="res://data/items/filleting_knife.tres" id="5_lk4ex"]
+[ext_resource type="Resource" path="res://data/items/glass_float.tres" id="6_60gbn"]
+[ext_resource type="Resource" path="res://data/items/whalerib_bow.tres" id="7_dke2p"]
+[ext_resource type="Script" path="res://src/items/loot_table.gd" id="8_xu6bp"]
+
+[sub_resource type="Resource" id="Resource_3ussj"]
+script = ExtResource("1_uhofx")
+item = ExtResource("2_58ms5")
+
+[sub_resource type="Resource" id="Resource_iylbf"]
+script = ExtResource("1_uhofx")
+item = ExtResource("3_kt8oe")
+
+[sub_resource type="Resource" id="Resource_8vj0q"]
+script = ExtResource("1_uhofx")
+item = ExtResource("4_405ui")
+
+[sub_resource type="Resource" id="Resource_qlqfe"]
+script = ExtResource("1_uhofx")
+item = ExtResource("5_lk4ex")
+
+[sub_resource type="Resource" id="Resource_dj72e"]
+script = ExtResource("1_uhofx")
+item = ExtResource("6_60gbn")
+
+[sub_resource type="Resource" id="Resource_5xolh"]
+script = ExtResource("1_uhofx")
+item = ExtResource("7_dke2p")
+
+[resource]
+script = ExtResource("8_xu6bp")
+personal = true
+entries = Array[ExtResource("1_uhofx")]([SubResource("Resource_3ussj"), SubResource("Resource_iylbf"), SubResource("Resource_8vj0q"), SubResource("Resource_qlqfe"), SubResource("Resource_dj72e"), SubResource("Resource_5xolh")])

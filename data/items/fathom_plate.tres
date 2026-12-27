@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_bharp"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_6cphf"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_oird5"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_7k2ey"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_odug5"]
+atlas = ExtResource("2_6cphf")
+region = Rect2(32, 5440, 16, 16)
+
+[sub_resource type="Resource" id="Resource_6jytm"]
+script = ExtResource("3_oird5")
+stat = &"defense"
+flat = 27.0
+
+[sub_resource type="Resource" id="Resource_fkjex"]
+script = ExtResource("3_oird5")
+stat = &"attack"
+flat = 5.0
+
+[sub_resource type="Resource" id="Resource_niicp"]
+script = ExtResource("3_oird5")
+stat = &"max_hp"
+flat = 26.0
+
+[resource]
+script = ExtResource("4_7k2ey")
+slot = 5
+modifiers = Array[ExtResource("3_oird5")]([SubResource("Resource_6jytm"), SubResource("Resource_fkjex"), SubResource("Resource_niicp")])
+affix_pool = ExtResource("1_bharp")
+look = &"fathom_plate"
+set_id = &"fathom"
+tier = 3
+dropped_by = "the Slow Breather"
+id = &"fathom_plate"
+display_name = "Fathom Plate"
+icon = SubResource("AtlasTexture_odug5")
+rarity = 3
+value = 450
+description = "Tested to forty fathoms. Nobody came up to say how it went."

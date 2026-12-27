@@ -502,6 +502,17 @@ const RIGS: Dictionary = {
 	},
 	&"skyweaver":
 	{"kind": "folk", "motes": "hv", "sleeve": "KpP", "hand": "12", "legs": "Kp", "boots": "Kp"},
+	# The Rimelands' dungeons (longwinter.txt).
+	&"icediver": {"kind": "folk", "sleeve": "9aa", "hand": "nm", "legs": "78", "boots": "12"},
+	&"lineangler": {"kind": "folk", "sleeve": "gGh", "hand": "sS", "legs": "nm", "boots": "12"},
+	&"breathkeeper":
+	{"kind": "folk", "motes": "cw", "sleeve": "btT", "hand": "Bc", "legs": "bt", "boots": "bt"},
+	&"icefry": {"kind": "blob"},
+	&"porter": {"kind": "folk", "sleeve": "45w", "hand": "nm", "legs": "45w", "boots": "5w"},
+	&"draught":
+	{"kind": "folk", "motes": "cw", "sleeve": "Bcu", "hand": "cu", "legs": "Bc", "boots": "Bc"},
+	&"frostpainter": {"kind": "folk", "sleeve": "bBc", "hand": "cu", "legs": "Kb", "boots": "Kb"},
+	&"mitten": {"kind": "blob"},
 }
 
 ## Wing piece for each idle and walk frame of the bat.

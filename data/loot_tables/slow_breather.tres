@@ -1,0 +1,49 @@
+[gd_resource type="Resource" script_class="LootTable" format=3]
+
+[ext_resource type="Script" path="res://src/items/loot_entry.gd" id="1_0qao0"]
+[ext_resource type="Resource" path="res://data/items/fathom_plate.tres" id="2_jij8b"]
+[ext_resource type="Resource" path="res://data/items/fathom_boots.tres" id="3_2jo6w"]
+[ext_resource type="Resource" path="res://data/items/heldbreath_hood.tres" id="4_3ho80"]
+[ext_resource type="Resource" path="res://data/items/heldbreath_robe.tres" id="5_wd1e6"]
+[ext_resource type="Resource" path="res://data/items/held_breath.tres" id="6_jmnr8"]
+[ext_resource type="Resource" path="res://data/items/little_breather.tres" id="7_agqbw"]
+[ext_resource type="Resource" path="res://data/items/ballast.tres" id="8_w1sd2"]
+[ext_resource type="Resource" path="res://data/items/last_bubble.tres" id="9_242ss"]
+[ext_resource type="Script" path="res://src/items/loot_table.gd" id="10_wnvcj"]
+
+[sub_resource type="Resource" id="Resource_vp8ll"]
+script = ExtResource("1_0qao0")
+item = ExtResource("2_jij8b")
+
+[sub_resource type="Resource" id="Resource_nveq6"]
+script = ExtResource("1_0qao0")
+item = ExtResource("3_2jo6w")
+
+[sub_resource type="Resource" id="Resource_ndulm"]
+script = ExtResource("1_0qao0")
+item = ExtResource("4_3ho80")
+
+[sub_resource type="Resource" id="Resource_htvn4"]
+script = ExtResource("1_0qao0")
+item = ExtResource("5_wd1e6")
+
+[sub_resource type="Resource" id="Resource_mckvq"]
+script = ExtResource("1_0qao0")
+item = ExtResource("6_jmnr8")
+
+[sub_resource type="Resource" id="Resource_f08nr"]
+script = ExtResource("1_0qao0")
+item = ExtResource("7_agqbw")
+
+[sub_resource type="Resource" id="Resource_3k5ev"]
+script = ExtResource("1_0qao0")
+item = ExtResource("8_w1sd2")
+
+[sub_resource type="Resource" id="Resource_menml"]
+script = ExtResource("1_0qao0")
+item = ExtResource("9_242ss")
+
+[resource]
+script = ExtResource("10_wnvcj")
+personal = true
+entries = Array[ExtResource("1_0qao0")]([SubResource("Resource_vp8ll"), SubResource("Resource_nveq6"), SubResource("Resource_ndulm"), SubResource("Resource_htvn4"), SubResource("Resource_mckvq"), SubResource("Resource_f08nr"), SubResource("Resource_3k5ev"), SubResource("Resource_menml")])

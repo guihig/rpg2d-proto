@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_u4v6o"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_qxtn2"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="3_3hmaw"]
+
+[sub_resource type="Resource" id="Resource_s74yl"]
+script = ExtResource("1_u4v6o")
+target = &"slow_breather"
+label = "The Slow Breather put back to sleep"
+
+[resource]
+script = ExtResource("3_3hmaw")
+id = &"breath_3_breather"
+title = "In, and Out"
+giver = "Diver Gerda Undertow"
+objectives = Array[ExtResource("1_u4v6o")]([SubResource("Resource_s74yl")])
+requires = Array[StringName]([&"breath_2_old"])
+offer_lines = PackedStringArray("In. And out. That\'s how the lake moves. That\'s who\'s doing it. It lay down before the ice did.", "Every one of us down here lives on its breath. And people threw things in its back for luck.", "Now it\'s waking up, all of it, and it\'s sore. We can\'t have that. Nor can they, upstairs.")
+reminder_lines = PackedStringArray("Down through the Undertow. When it breathes in, stop it. It means to say something.")
+complete_lines = PackedStringArray("There. Slower than that. Slower. ...You could set a clock by it again.", "Go up and tell Aslaug who. She\'s been wanting to know. Tell her it\'s somebody kind.")
+reward_gold = 1240
+reward_xp = 4400
+reward_gear_rarity = 3
+reward_gear_tier = 3

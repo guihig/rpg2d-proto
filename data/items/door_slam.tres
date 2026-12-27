@@ -1,0 +1,46 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_q4fj8"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_r1yol"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_og6ox"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_8xr7a"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sl440"]
+atlas = ExtResource("2_r1yol")
+region = Rect2(96, 5424, 16, 16)
+
+[sub_resource type="Resource" id="Resource_xj531"]
+script = ExtResource("3_og6ox")
+stat = &"crit_multiplier"
+flat = 0.35
+
+[sub_resource type="Resource" id="Resource_7e5bg"]
+script = ExtResource("3_og6ox")
+stat = &"max_hp"
+flat = 20.0
+
+[resource]
+script = ExtResource("4_8xr7a")
+slot = 9
+weapon_type = &"crossbow"
+modifiers = Array[ExtResource("3_og6ox")]([SubResource("Resource_xj531"), SubResource("Resource_7e5bg")])
+shot_damage = 16
+shot_power = 1.5
+shot_speed = 1.2
+shot_pierce = 1
+shot_time = 1.55
+affix_pool = ExtResource("1_q4fj8")
+made_for = &"warrior"
+specials = Dictionary[StringName, float]({
+&"boss_foes": 0.14
+})
+power_text = "You deal 14% more damage to bosses."
+set_id = &"oath_of_the_sun"
+tier = 3
+dropped_by = "Winter, the Guest"
+id = &"door_slam"
+display_name = "Door Slam"
+icon = SubResource("AtlasTexture_sl440")
+rarity = 4
+value = 1200
+description = "The end of a very long conversation."

@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_dq236"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_le422"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="3_1q2t6"]
+
+[sub_resource type="Resource" id="Resource_yqgvs"]
+script = ExtResource("1_dq236")
+target = &"frozen_roe"
+count = 4
+label = "Frozen roe broken up"
+
+[sub_resource type="Resource" id="Resource_f7x7q"]
+script = ExtResource("1_dq236")
+target = &"icefry"
+count = 10
+label = "Icefry thrown back"
+
+[resource]
+script = ExtResource("3_1q2t6")
+id = &"breath_1_roe"
+title = "Small Fry"
+giver = "Diver Gerda Undertow"
+objectives = Array[ExtResource("1_dq236")]([SubResource("Resource_yqgvs"), SubResource("Resource_f7x7q")])
+offer_lines = PackedStringArray("You came down the ladder? On purpose? Sit. Breathe when it breathes, it\'s easier.", "It\'s been waking up. When it stirs, the cold gets in, and then the roe freezes where it lies.", "And it hatches anyway, that\'s what I don\'t like. Break up four. Throw the little ones back.")
+reminder_lines = PackedStringArray("The roe is west, in the Nets, and in the middle, and east. Break it before it hatches again.")
+complete_lines = PackedStringArray("Good. That\'s one tide I\'ll sleep through. Aslaug still upstairs? Tell her I\'m not cold.")
+reward_gold = 700
+reward_xp = 2150
+reward_gear_rarity = 2
+reward_gear_tier = 3

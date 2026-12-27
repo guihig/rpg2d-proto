@@ -1,0 +1,43 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_2ra8i"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_2bcyw"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_axwo5"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_h28q8"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hmr02"]
+atlas = ExtResource("2_2bcyw")
+region = Rect2(160, 5424, 16, 16)
+
+[sub_resource type="Resource" id="Resource_ynw0o"]
+script = ExtResource("3_axwo5")
+stat = &"max_mp"
+flat = 26.0
+
+[sub_resource type="Resource" id="Resource_u3n81"]
+script = ExtResource("3_axwo5")
+stat = &"max_hp"
+flat = 14.0
+
+[resource]
+script = ExtResource("4_h28q8")
+slot = 9
+weapon_type = &"wand"
+modifiers = Array[ExtResource("3_axwo5")]([SubResource("Resource_ynw0o"), SubResource("Resource_u3n81")])
+shot_damage = 16
+shot_look = &"spirit"
+affix_pool = ExtResource("1_2ra8i")
+made_for = &"summoner"
+specials = Dictionary[StringName, float]({
+&"minion_power": 0.14
+})
+power_text = "Spirits deal 14% more damage."
+set_id = &"choir_of_many"
+tier = 3
+dropped_by = "Winter, the Guest"
+id = &"guest_list"
+display_name = "The Guest List"
+icon = SubResource("AtlasTexture_hmr02")
+rarity = 4
+value = 1200
+description = "Every name on it turns up. Some of them have been late for years."

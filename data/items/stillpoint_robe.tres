@@ -1,0 +1,47 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_peaad"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_41ch7"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_8s32d"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_nykfo"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gdaqu"]
+atlas = ExtResource("2_41ch7")
+region = Rect2(208, 5456, 16, 16)
+
+[sub_resource type="Resource" id="Resource_e2uv8"]
+script = ExtResource("3_8s32d")
+stat = &"magic"
+flat = 15.0
+
+[sub_resource type="Resource" id="Resource_lhb5g"]
+script = ExtResource("3_8s32d")
+stat = &"defense"
+flat = 15.0
+
+[sub_resource type="Resource" id="Resource_0mdd4"]
+script = ExtResource("3_8s32d")
+stat = &"max_mp"
+flat = 26.0
+
+[resource]
+script = ExtResource("4_nykfo")
+slot = 5
+modifiers = Array[ExtResource("3_8s32d")]([SubResource("Resource_e2uv8"), SubResource("Resource_lhb5g"), SubResource("Resource_0mdd4")])
+affix_pool = ExtResource("1_peaad")
+look = &"stillpoint_robe"
+made_for = &"mage"
+specials = Dictionary[StringName, float]({
+&"mana_regen": 0.15,
+&"skill_cooldown": -0.12
+})
+power_text = "Skills are ready 12% sooner and mana comes back 15% faster."
+set_id = &"the_quiet_stars"
+tier = 3
+dropped_by = "Winter, the Guest"
+id = &"stillpoint_robe"
+display_name = "Stillpoint Robe"
+icon = SubResource("AtlasTexture_gdaqu")
+rarity = 4
+value = 1200
+description = "In the middle of the storm there is a small, tidy silence."

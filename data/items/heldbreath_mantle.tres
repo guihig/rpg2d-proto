@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_fo6yn"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_38o6i"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_lcfer"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_bx2hp"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a1blc"]
+atlas = ExtResource("2_38o6i")
+region = Rect2(80, 5440, 16, 16)
+
+[sub_resource type="Resource" id="Resource_5c1b6"]
+script = ExtResource("3_lcfer")
+stat = &"magic"
+flat = 6.0
+
+[sub_resource type="Resource" id="Resource_li1yb"]
+script = ExtResource("3_lcfer")
+stat = &"defense"
+flat = 5.0
+
+[sub_resource type="Resource" id="Resource_lauwx"]
+script = ExtResource("3_lcfer")
+stat = &"max_hp"
+flat = 13.0
+
+[resource]
+script = ExtResource("4_bx2hp")
+slot = 4
+modifiers = Array[ExtResource("3_lcfer")]([SubResource("Resource_5c1b6"), SubResource("Resource_li1yb"), SubResource("Resource_lauwx")])
+affix_pool = ExtResource("1_fo6yn")
+look = &"heldbreath_mantle"
+set_id = &"heldbreath"
+tier = 3
+dropped_by = "the Skipper Below"
+id = &"heldbreath_mantle"
+display_name = "Held Breath Mantle"
+icon = SubResource("AtlasTexture_a1blc")
+rarity = 3
+value = 450
+description = "In. Then you wait. Then you wait a bit longer."

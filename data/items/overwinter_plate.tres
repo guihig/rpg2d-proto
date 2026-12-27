@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_wq28d"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_0kom6"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_23xxj"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_7pwlc"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ovbxl"]
+atlas = ExtResource("2_0kom6")
+region = Rect2(160, 5440, 16, 16)
+
+[sub_resource type="Resource" id="Resource_t57v1"]
+script = ExtResource("3_23xxj")
+stat = &"defense"
+flat = 32.0
+
+[sub_resource type="Resource" id="Resource_ddnpj"]
+script = ExtResource("3_23xxj")
+stat = &"attack"
+flat = 7.0
+
+[sub_resource type="Resource" id="Resource_7vmi3"]
+script = ExtResource("3_23xxj")
+stat = &"max_hp"
+flat = 31.0
+
+[resource]
+script = ExtResource("4_7pwlc")
+slot = 5
+modifiers = Array[ExtResource("3_23xxj")]([SubResource("Resource_t57v1"), SubResource("Resource_ddnpj"), SubResource("Resource_7vmi3")])
+affix_pool = ExtResource("1_wq28d")
+look = &"overwinter_plate"
+set_id = &"overwinter"
+tier = 3
+dropped_by = "Winter, the Guest"
+id = &"overwinter_plate"
+display_name = "Overwinter Plate"
+icon = SubResource("AtlasTexture_ovbxl")
+rarity = 3
+value = 450
+description = "Bolted at the front, for forty years, from habit."

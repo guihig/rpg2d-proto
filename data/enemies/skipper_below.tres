@@ -1,0 +1,62 @@
+[gd_resource type="Resource" script_class="BossData" format=3]
+
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="1_iu0vy"]
+[ext_resource type="Resource" path="res://data/patterns/skipper_orders.tres" id="2_8udml"]
+[ext_resource type="Resource" path="res://data/spells/skipper_below_ring.tres" id="2_u02pp"]
+[ext_resource type="Resource" path="res://data/loot_tables/skipper_below.tres" id="3_33dbm"]
+[ext_resource type="Resource" path="res://data/spells/skipper_below_spiral.tres" id="3_wa34r"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="4_3mmbj"]
+[ext_resource type="Resource" path="res://data/spells/skipper_below_summon.tres" id="4_ogbdw"]
+[ext_resource type="Resource" path="res://data/spells/skipper_below_slam.tres" id="5_m4eh1"]
+[ext_resource type="Resource" path="res://data/patterns/skipper_wake.tres" id="5_u02pp"]
+[ext_resource type="Script" path="res://src/entities/enemies/boss/boss_data.gd" id="6_wa34r"]
+[ext_resource type="Resource" path="res://data/patterns/skipper_wheel.tres" id="7_ogbdw"]
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="8_m4eh1"]
+
+[sub_resource type="Resource" id="Resource_dltd7"]
+script = ExtResource("8_m4eh1")
+max_hp = 27000
+attack = 10
+defense = 15
+move_speed = 38.0
+crit_chance = 0.0
+
+[resource]
+script = ExtResource("6_wa34r")
+title = "The Skipper Below"
+phase_thresholds = PackedFloat32Array(0.6, 0.3)
+phase_attacks = Array[PackedStringArray]([PackedStringArray("fan", "slam", "ring"), PackedStringArray("summon", "slam", "fan", "charge", "ring"), PackedStringArray("charge", "slam", "spiral", "summon", "ring", "slam")])
+phase_cooldowns = PackedFloat32Array(1.35, 1.1, 0.9)
+phase_speed_bonus = PackedFloat32Array(0, 0.2, 0.4)
+casts = Dictionary[StringName, ExtResource("1_iu0vy")]({
+&"ring": ExtResource("2_u02pp"),
+&"slam": ExtResource("5_m4eh1"),
+&"spiral": ExtResource("3_wa34r"),
+&"summon": ExtResource("4_ogbdw")
+})
+fan_pattern = ExtResource("2_8udml")
+ring_pattern = ExtResource("5_u02pp")
+spiral_pattern = ExtResource("7_ogbdw")
+slam_radius = 52.0
+slam_damage = 37
+slam_windup = 0.85
+charge_speed = 255.0
+charge_windup = 0.65
+charge_time = 0.5
+charge_damage = 33
+summon_scene = "res://src/entities/enemies/icefry.tscn"
+summon_count = 1
+max_adds = 2
+id = &"skipper_below"
+display_name = "The Skipper Below"
+roles = 5
+voice = &"folk"
+stats = SubResource("Resource_dltd7")
+xp = 1050
+skill_xp_scale = 0.25
+level = 20
+loot_table = ExtResource("3_33dbm")
+gold_min = 110
+gold_max = 190
+aggro_range = 400.0
+leash_range = 9999.0

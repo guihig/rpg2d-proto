@@ -1,0 +1,40 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_vd8wo"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_qicw6"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_bbujt"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_pkawq"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hf8mb"]
+atlas = ExtResource("2_qicw6")
+region = Rect2(112, 5456, 16, 16)
+
+[sub_resource type="Resource" id="Resource_gc7xl"]
+script = ExtResource("3_bbujt")
+stat = &"defense"
+flat = 13.0
+
+[sub_resource type="Resource" id="Resource_yofs3"]
+script = ExtResource("3_bbujt")
+stat = &"max_hp"
+flat = 25.0
+
+[sub_resource type="Resource" id="Resource_4bfpc"]
+script = ExtResource("3_bbujt")
+stat = &"crit_chance"
+flat = 0.03
+
+[resource]
+script = ExtResource("4_pkawq")
+slot = 6
+modifiers = Array[ExtResource("3_bbujt")]([SubResource("Resource_gc7xl"), SubResource("Resource_yofs3"), SubResource("Resource_4bfpc")])
+affix_pool = ExtResource("1_vd8wo")
+look = &"good_blanket"
+tier = 3
+dropped_by = "Winter, the Guest"
+id = &"good_blanket"
+display_name = "The Good Blanket"
+icon = SubResource("AtlasTexture_hf8mb")
+rarity = 3
+value = 450
+description = "For guests only. They'll make an exception."

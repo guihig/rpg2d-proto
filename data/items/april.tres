@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_3er8y"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_32pry"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_xt8bd"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_6ebrt"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_oowdm"]
+atlas = ExtResource("2_32pry")
+region = Rect2(176, 5424, 16, 16)
+
+[sub_resource type="Resource" id="Resource_hxg0g"]
+script = ExtResource("3_xt8bd")
+stat = &"max_mp"
+flat = 20.0
+
+[sub_resource type="Resource" id="Resource_hn7l7"]
+script = ExtResource("3_xt8bd")
+stat = &"max_hp"
+flat = 18.0
+
+[resource]
+script = ExtResource("4_6ebrt")
+slot = 9
+weapon_type = &"wand"
+modifiers = Array[ExtResource("3_xt8bd")]([SubResource("Resource_hxg0g"), SubResource("Resource_hn7l7")])
+shot_damage = 16
+shot_look = &"leaf"
+affix_pool = ExtResource("1_3er8y")
+made_for = &"druid"
+specials = Dictionary[StringName, float]({
+&"bloom_heal": 0.2,
+&"mana_regen": 0.3
+})
+power_text = "Mana comes back 30% faster and Bloom heals 20% more."
+set_id = &"the_eldertide"
+tier = 3
+dropped_by = "Winter, the Guest"
+id = &"april"
+display_name = "April"
+icon = SubResource("AtlasTexture_oowdm")
+rarity = 4
+value = 1200
+description = "Say it quietly. Say it again."

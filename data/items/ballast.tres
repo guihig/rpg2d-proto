@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_iiu8a"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_rpav3"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_qa86o"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_xf04g"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6kqkb"]
+atlas = ExtResource("2_rpav3")
+region = Rect2(112, 5392, 16, 16)
+
+[sub_resource type="Resource" id="Resource_4cfvt"]
+script = ExtResource("3_qa86o")
+stat = &"attack"
+flat = 25.0
+
+[sub_resource type="Resource" id="Resource_umqqe"]
+script = ExtResource("3_qa86o")
+stat = &"max_hp"
+flat = 27.0
+
+[sub_resource type="Resource" id="Resource_xl0yr"]
+script = ExtResource("3_qa86o")
+stat = &"defense"
+flat = 5.0
+
+[resource]
+script = ExtResource("4_xf04g")
+weapon_type = &"hammer"
+modifiers = Array[ExtResource("3_qa86o")]([SubResource("Resource_4cfvt"), SubResource("Resource_umqqe"), SubResource("Resource_xl0yr")])
+affix_pool = ExtResource("1_iiu8a")
+tier = 3
+dropped_by = "the Slow Breather"
+id = &"ballast"
+display_name = "Ballast"
+icon = SubResource("AtlasTexture_6kqkb")
+rarity = 3
+value = 450
+description = "What keeps a ship upright, until somebody swings it."

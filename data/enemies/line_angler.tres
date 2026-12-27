@@ -1,0 +1,37 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Resource" path="res://data/loot_tables/line_angler.tres" id="1_3p8rl"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_cx8n2"]
+[ext_resource type="Resource" path="res://data/patterns/angler_cast.tres" id="3_cx8n2"]
+[ext_resource type="Script" path="res://src/entities/enemies/enemy_data.gd" id="3_qwn4w"]
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="4_y3xjv"]
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="5_1oa8t"]
+
+[sub_resource type="Resource" id="Resource_ig1ww"]
+script = ExtResource("5_1oa8t")
+max_hp = 540
+attack = 11
+defense = 10
+move_speed = 47.0
+crit_chance = 0.0
+
+[resource]
+script = ExtResource("3_qwn4w")
+id = &"line_angler"
+display_name = "Line Angler"
+roles = 2
+voice = &"folk"
+stats = SubResource("Resource_ig1ww")
+xp = 74
+skill_xp_scale = 0.15
+level = 20
+loot_table = ExtResource("1_3p8rl")
+gold_min = 18
+gold_max = 34
+gold_chance = 0.5
+aggro_range = 168.0
+leash_range = 263.0
+attack_range = 155.0
+attack_cooldown = 1.5
+preferred_distance = 108.0
+patterns = Array[ExtResource("2_cx8n2")]([ExtResource("3_cx8n2")])

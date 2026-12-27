@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_sj085"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_nso8y"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="3_45bjb"]
+
+[sub_resource type="Resource" id="Resource_d6bfv"]
+script = ExtResource("1_sj085")
+target = &"white_hound"
+label = "Heel, the White Hound (north-west)"
+
+[sub_resource type="Resource" id="Resource_6hrx5"]
+script = ExtResource("1_sj085")
+target = &"kind_host"
+label = "The Kind Host (north-east)"
+
+[sub_resource type="Resource" id="Resource_0wrlo"]
+script = ExtResource("1_sj085")
+target = &"quarter_to_spring"
+label = "Quarter to Spring (south-east)"
+
+[resource]
+script = ExtResource("3_45bjb")
+id = &"winter_2_house"
+title = "The Household Staff"
+giver = "Agnes, the daughter of the house"
+objectives = Array[ExtResource("1_sj085")]([SubResource("Resource_d6bfv"), SubResource("Resource_6hrx5"), SubResource("Resource_0wrlo")])
+requires = Array[StringName]([&"winter_1_lost"])
+offer_lines = PackedStringArray("Three of them keep him comfortable. The dog came with him. It was told to stay, so it does.", "The clock\'s ours. It stopped at a quarter to spring and it\'s been trying to strike ever since.", "And the host. He\'s still smiling, still pouring. That\'s my father. Put the pot down for him.")
+reminder_lines = PackedStringArray("Heel north-west, Father north-east, the clock south-east. Two of them, and the door gives.")
+complete_lines = PackedStringArray("Did he sit down? In the end? ...Good. He never once sat down, that whole evening.")
+reward_gold = 1300
+reward_xp = 4600
+reward_gear_rarity = 3
+reward_gear_tier = 3

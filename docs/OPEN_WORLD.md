@@ -87,10 +87,10 @@ two lands. Each land is one seamless map with its own towns, enemies, music and 
 | Unwritten, the pale edge, the ending | 40–50 | Inkshore 40–43, the Blank Fields 43–46, the Margins 46–49, the Last Page 48–50 | – |
 
 Dungeons: two per land. Raids: the Warden's Heart 9 (built), the Kiln 15 (built), the Long Winter 25
-(Rimelands), the Last Lantern 33 (Duskmere), the Beating Dark 40 (Giantsfall), and three at 50:
+(Rimelands, built), the Last Lantern 33 (Duskmere), the Beating Dark 40 (Giantsfall), and three at 50:
 the Eye of the Storm (Skyfold), the Glass Throne (Everburn), the Final Word (Unwritten).
 
-Order: the Rimelands' raid and dungeon; Undertide and
+Order: Undertide and
 Duskmere; Brass Reach and Giantsfall; Skyfold, Everburn, Unwritten.
 
 - **Code:** `Lands` lists them (name, scene, map picture); `Character.land` is where the hero is.
@@ -118,8 +118,9 @@ Duskmere; Brass Reach and Giantsfall; Skyfold, Everburn, Unwritten.
   landmass that climbs from a hot harbor in the east. From Pinefall the road goes up to Glasswater, a frozen
   lake whose dark holes are pools; from Tenhole on the lake, west up the White Stair or straight north to
   Stormcrown. The same levels, tier, metals and drop table as the Marches (Pinefall drops tier 2 up to level 15). A region's
-  `"snow"` in the layout makes it snow (`ZoneData.snow`, mixed like the fog). The Breathing Hole, the Shrine
-  of Sitting Down and Winter's Door are landmarks until the dungeons are built.
+  `"snow"` in the layout makes it snow (`ZoneData.snow`, mixed like the fog). Its dungeon is
+  the Breathing Hole, down the ladder of the diving hut on Glasswater; its raid, the Long Winter, is behind
+  Winter's Door in Stormcrown.
 - **Gear follows levels:** `GearTiers.LAST_LEVEL` says which levels a tier covers (9, 15, 24, 32,
   41, 50). An enemy above its table's tier drops the next tier's gear of the same rarity; nothing
   gets weaker. Zones of the same level in two lands share a tier.
@@ -133,6 +134,7 @@ Duskmere; Brass Reach and Giantsfall; Skyfold, Everburn, Unwritten.
   (Gildsand), and the Kiln, a raid, at the top of Redstep Mesa. In the Skerrows the Drowned Belfry (Bellcliff) and
   the Gullet (Stormshoal). In the Greenmaw the Honeyed Door (Blossomdeep) and the Rootvault
   (Thunderroot). In the Russet Marches the Muster Barrow (Bannerfield) and the Crownless Hall (Broken Crown).
+  In the Rimelands the Breathing Hole (Glasswater) and the Long Winter, a raid (Stormcrown).
 - Tests: `tests/integration/test_amberlands.gd`, and `land_checks.gd` runs the seamless-world
   checks on every land.
 

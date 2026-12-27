@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_jj7os"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_r3pvu"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_w076y"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_638b0"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1dyoa"]
+atlas = ExtResource("2_r3pvu")
+region = Rect2(64, 5456, 16, 16)
+
+[sub_resource type="Resource" id="Resource_ubgqv"]
+script = ExtResource("3_w076y")
+stat = &"magic"
+flat = 13.0
+
+[sub_resource type="Resource" id="Resource_n2dxp"]
+script = ExtResource("3_w076y")
+stat = &"defense"
+flat = 18.0
+
+[sub_resource type="Resource" id="Resource_infwi"]
+script = ExtResource("3_w076y")
+stat = &"max_hp"
+flat = 25.0
+
+[resource]
+script = ExtResource("4_638b0")
+slot = 5
+modifiers = Array[ExtResource("3_w076y")]([SubResource("Resource_ubgqv"), SubResource("Resource_n2dxp"), SubResource("Resource_infwi")])
+affix_pool = ExtResource("1_jj7os")
+look = &"hearthlight_robe"
+set_id = &"hearthlight"
+tier = 3
+dropped_by = "Winter, the Guest"
+id = &"hearthlight_robe"
+display_name = "Hearthlight Robe"
+icon = SubResource("AtlasTexture_1dyoa")
+rarity = 3
+value = 450
+description = "The whole kitchen had a hand in it. You can smell the onions."

@@ -539,3 +539,28 @@ Columns: 6
 150 214 240	ice3
 206 240 250	ice4
 250 255 255	ice5
+  8  16  36	breath0
+ 26  46  76	breath1
+ 40  74 106	breath2
+ 60 106 134	breath3
+ 94 150 168	breath4
+170 220 224	breath5
+ 38  50  66	breath6
+ 52  68  82	breath7
+ 68  88 100	breath8
+ 98 124 130	breath9
+ 22  20  46	winter0
+ 46  46  86	winter1
+ 70  74 122	winter2
+102 110 158	winter3
+152 168 204	winter4
+222 238 250	winter5
+ 88  92 116	winter6
+118 126 150	winter7
+138 148 170	winter8
+186 200 216	winter9
+ 26  32  74	runner0
+ 36  58 116	runner1
+ 52  84 146	runner2
+ 82 122 178	runner3
+214 226 238	runner4

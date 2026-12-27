@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_jtagt"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_0hw4i"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_iubvo"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_6vqfj"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f7eq6"]
+atlas = ExtResource("2_0hw4i")
+region = Rect2(96, 5440, 16, 16)
+
+[sub_resource type="Resource" id="Resource_g83c1"]
+script = ExtResource("3_iubvo")
+stat = &"magic"
+flat = 10.0
+
+[sub_resource type="Resource" id="Resource_217wh"]
+script = ExtResource("3_iubvo")
+stat = &"defense"
+flat = 15.0
+
+[sub_resource type="Resource" id="Resource_kghjf"]
+script = ExtResource("3_iubvo")
+stat = &"max_hp"
+flat = 21.0
+
+[resource]
+script = ExtResource("4_6vqfj")
+slot = 5
+modifiers = Array[ExtResource("3_iubvo")]([SubResource("Resource_g83c1"), SubResource("Resource_217wh"), SubResource("Resource_kghjf")])
+affix_pool = ExtResource("1_jtagt")
+look = &"heldbreath_robe"
+set_id = &"heldbreath"
+tier = 3
+dropped_by = "the Slow Breather"
+id = &"heldbreath_robe"
+display_name = "Held Breath Robe"
+icon = SubResource("AtlasTexture_f7eq6")
+rarity = 3
+value = 450
+description = "It moves as if there were a current, and there is always a current."

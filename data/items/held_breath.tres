@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_t8ugf"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_rpt5c"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_0nhep"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_0gg3q"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ndppx"]
+atlas = ExtResource("2_rpt5c")
+region = Rect2(80, 5392, 16, 16)
+
+[sub_resource type="Resource" id="Resource_j08ap"]
+script = ExtResource("3_0nhep")
+stat = &"magic"
+flat = 25.0
+
+[sub_resource type="Resource" id="Resource_dgf2w"]
+script = ExtResource("3_0nhep")
+stat = &"max_mp"
+flat = 19.0
+
+[sub_resource type="Resource" id="Resource_q3rn7"]
+script = ExtResource("3_0nhep")
+stat = &"max_hp"
+flat = 14.0
+
+[resource]
+script = ExtResource("4_0gg3q")
+weapon_type = &"staff"
+modifiers = Array[ExtResource("3_0nhep")]([SubResource("Resource_j08ap"), SubResource("Resource_dgf2w"), SubResource("Resource_q3rn7")])
+affix_pool = ExtResource("1_t8ugf")
+tier = 3
+dropped_by = "the Slow Breather"
+id = &"held_breath"
+display_name = "The Held Breath"
+icon = SubResource("AtlasTexture_ndppx")
+rarity = 3
+value = 450
+description = "One bubble. Nobody has asked who it belonged to."

@@ -1,0 +1,46 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_ry111"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_gs5n1"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_pau8f"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_xbukg"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1txsk"]
+atlas = ExtResource("2_gs5n1")
+region = Rect2(16, 5472, 16, 16)
+
+[sub_resource type="Resource" id="Resource_qiaev"]
+script = ExtResource("3_pau8f")
+stat = &"magic"
+flat = 14.0
+
+[sub_resource type="Resource" id="Resource_any6i"]
+script = ExtResource("3_pau8f")
+stat = &"defense"
+flat = 15.0
+
+[sub_resource type="Resource" id="Resource_oum0f"]
+script = ExtResource("3_pau8f")
+stat = &"max_mp"
+flat = 25.0
+
+[resource]
+script = ExtResource("4_xbukg")
+slot = 5
+modifiers = Array[ExtResource("3_pau8f")]([SubResource("Resource_qiaev"), SubResource("Resource_any6i"), SubResource("Resource_oum0f")])
+affix_pool = ExtResource("1_ry111")
+look = &"namesake_vestment"
+made_for = &"summoner"
+specials = Dictionary[StringName, float]({
+&"extra_minions": 1.0
+})
+power_text = "You can keep one more spirit."
+set_id = &"choir_of_many"
+tier = 3
+dropped_by = "Winter, the Guest"
+id = &"namesake_vestment"
+display_name = "Namesake Vestment"
+icon = SubResource("AtlasTexture_1txsk")
+rarity = 4
+value = 1200
+description = "Everybody in it is called the same as you. It saves time."

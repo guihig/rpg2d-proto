@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_0rb8b"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_2lbnn"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_xmwvr"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_cqf02"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ssgq6"]
+atlas = ExtResource("2_2lbnn")
+region = Rect2(192, 5440, 16, 16)
+
+[sub_resource type="Resource" id="Resource_elf7u"]
+script = ExtResource("3_xmwvr")
+stat = &"defense"
+flat = 16.0
+
+[sub_resource type="Resource" id="Resource_orj6l"]
+script = ExtResource("3_xmwvr")
+stat = &"attack"
+flat = 2.0
+
+[sub_resource type="Resource" id="Resource_q4r8p"]
+script = ExtResource("3_xmwvr")
+stat = &"max_hp"
+flat = 18.0
+
+[resource]
+script = ExtResource("4_cqf02")
+slot = 8
+modifiers = Array[ExtResource("3_xmwvr")]([SubResource("Resource_elf7u"), SubResource("Resource_orj6l"), SubResource("Resource_q4r8p")])
+affix_pool = ExtResource("1_0rb8b")
+look = &"overwinter_sabatons"
+set_id = &"overwinter"
+tier = 3
+dropped_by = "Heel, the White Hound"
+id = &"overwinter_sabatons"
+display_name = "Overwinter Sabatons"
+icon = SubResource("AtlasTexture_ssgq6")
+rarity = 3
+value = 450
+description = "Wipe them. Honestly, wipe them."

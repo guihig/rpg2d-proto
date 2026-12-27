@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_iws5t"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_0neut"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_e53l2"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_bey1y"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lt1f6"]
+atlas = ExtResource("2_0neut")
+region = Rect2(16, 5392, 16, 16)
+
+[sub_resource type="Resource" id="Resource_aa4ta"]
+script = ExtResource("3_e53l2")
+stat = &"attack"
+flat = 25.0
+
+[sub_resource type="Resource" id="Resource_0cphi"]
+script = ExtResource("3_e53l2")
+stat = &"crit_multiplier"
+flat = 0.23
+
+[resource]
+script = ExtResource("4_bey1y")
+weapon_type = &"axe"
+modifiers = Array[ExtResource("3_e53l2")]([SubResource("Resource_aa4ta"), SubResource("Resource_0cphi")])
+affix_pool = ExtResource("1_iws5t")
+tier = 3
+dropped_by = "the Skipper Below"
+id = &"kedge"
+display_name = "The Kedge"
+icon = SubResource("AtlasTexture_lt1f6")
+rarity = 3
+value = 450
+description = "Throw it ahead and pull yourself after. It works on people as well."

@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="SpellData" format=3]
+
+[ext_resource type="Resource" path="res://data/patterns/draught_whistle.tres" id="1_y0cdd"]
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="2_0b66o"]
+
+[resource]
+script = ExtResource("2_0b66o")
+id = &"whistle"
+display_name = "Under the Door"
+cast_time = 1.5
+cooldown = 6.0
+pattern = ExtResource("1_y0cdd")
+power = 2.2
+density = 1.35

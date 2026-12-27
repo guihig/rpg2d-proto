@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_vvvuc"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_c3xf7"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_8m6u8"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_8s6xs"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2ps6f"]
+atlas = ExtResource("2_c3xf7")
+region = Rect2(16, 5440, 16, 16)
+
+[sub_resource type="Resource" id="Resource_yvrr1"]
+script = ExtResource("3_8m6u8")
+stat = &"defense"
+flat = 13.0
+
+[sub_resource type="Resource" id="Resource_ap1du"]
+script = ExtResource("3_8m6u8")
+stat = &"attack"
+flat = 4.0
+
+[sub_resource type="Resource" id="Resource_3l48d"]
+script = ExtResource("3_8m6u8")
+stat = &"max_hp"
+flat = 13.0
+
+[resource]
+script = ExtResource("4_8s6xs")
+slot = 4
+modifiers = Array[ExtResource("3_8m6u8")]([SubResource("Resource_yvrr1"), SubResource("Resource_ap1du"), SubResource("Resource_3l48d")])
+affix_pool = ExtResource("1_vvvuc")
+look = &"fathom_pauldrons"
+set_id = &"fathom"
+tier = 3
+dropped_by = "the One That Got Away"
+id = &"fathom_pauldrons"
+display_name = "Fathom Pauldrons"
+icon = SubResource("AtlasTexture_2ps6f")
+rarity = 3
+value = 450
+description = "Lead, under the brass. You walk along the bottom like a citizen."

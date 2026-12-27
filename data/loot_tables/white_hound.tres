@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="LootTable" format=3]
+
+[ext_resource type="Script" path="res://src/items/loot_entry.gd" id="1_uqc3q"]
+[ext_resource type="Resource" path="res://data/items/overwinter_sabatons.tres" id="2_6bu2b"]
+[ext_resource type="Resource" path="res://data/items/frostfern_boots.tres" id="3_chrcm"]
+[ext_resource type="Resource" path="res://data/items/hearthlight_slippers.tres" id="4_4tat8"]
+[ext_resource type="Resource" path="res://data/items/heavy_luggage.tres" id="5_klmw5"]
+[ext_resource type="Resource" path="res://data/items/hounds_tooth.tres" id="6_0r7ns"]
+[ext_resource type="Script" path="res://src/items/loot_table.gd" id="7_iuc3f"]
+
+[sub_resource type="Resource" id="Resource_js3i7"]
+script = ExtResource("1_uqc3q")
+item = ExtResource("2_6bu2b")
+
+[sub_resource type="Resource" id="Resource_1w14r"]
+script = ExtResource("1_uqc3q")
+item = ExtResource("3_chrcm")
+
+[sub_resource type="Resource" id="Resource_f5qx7"]
+script = ExtResource("1_uqc3q")
+item = ExtResource("4_4tat8")
+
+[sub_resource type="Resource" id="Resource_mxjbg"]
+script = ExtResource("1_uqc3q")
+item = ExtResource("5_klmw5")
+
+[sub_resource type="Resource" id="Resource_mbi1u"]
+script = ExtResource("1_uqc3q")
+item = ExtResource("6_0r7ns")
+
+[resource]
+script = ExtResource("7_iuc3f")
+personal = true
+entries = Array[ExtResource("1_uqc3q")]([SubResource("Resource_js3i7"), SubResource("Resource_1w14r"), SubResource("Resource_f5qx7"), SubResource("Resource_mxjbg"), SubResource("Resource_mbi1u")])

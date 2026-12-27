@@ -1,0 +1,47 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_ghmgp"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_atbw5"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_ftbwv"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_2nlbk"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4tuog"]
+atlas = ExtResource("2_atbw5")
+region = Rect2(240, 5456, 16, 16)
+
+[sub_resource type="Resource" id="Resource_3h46b"]
+script = ExtResource("3_ftbwv")
+stat = &"defense"
+flat = 19.0
+
+[sub_resource type="Resource" id="Resource_t0xel"]
+script = ExtResource("3_ftbwv")
+stat = &"attack"
+flat = 9.0
+
+[sub_resource type="Resource" id="Resource_6j3r7"]
+script = ExtResource("3_ftbwv")
+stat = &"crit_chance"
+flat = 0.07
+
+[resource]
+script = ExtResource("4_2nlbk")
+slot = 5
+modifiers = Array[ExtResource("3_ftbwv")]([SubResource("Resource_3h46b"), SubResource("Resource_t0xel"), SubResource("Resource_6j3r7")])
+affix_pool = ExtResource("1_ghmgp")
+look = &"lastlight_leathers"
+made_for = &"rogue"
+specials = Dictionary[StringName, float]({
+&"close_foes": 0.08,
+&"dodge_cooldown": -0.2
+})
+power_text = "Dodges are ready 20% sooner and you deal 8% more damage to foes beside you."
+set_id = &"the_nameless_hour"
+tier = 3
+dropped_by = "Winter, the Guest"
+id = &"lastlight_leathers"
+display_name = "Lastlight Leathers"
+icon = SubResource("AtlasTexture_4tuog")
+rarity = 4
+value = 1200
+description = "The sun goes down behind you, whichever way you face."

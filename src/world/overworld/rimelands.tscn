@@ -775,7 +775,7 @@ id = &"tenhole"
 title = "Tenhole"
 
 [node name="TheBreathingHole" type="Node2D" parent="World"]
-position = Vector2(-696.0, -488.0)
+position = Vector2(-696.0, -440.0)
 script = ExtResource("landmark")
 id = &"the_breathing_hole"
 title = "The Breathing Hole"
@@ -1007,6 +1007,12 @@ position = Vector2(-312.0, -1880.0)
 script = ExtResource("light")
 radius = 130
 tint = Color(0.44999998807907, 1.0, 0.75, 1)
+
+[node name="Light33" type="PointLight2D" parent="World"]
+position = Vector2(-696.0, -504.0)
+script = ExtResource("light")
+radius = 64
+tint = Color(1.0, 0.75, 0.41999998688698, 1)
 
 [node name="Gather1" type="Node2D" parent="World"]
 position = Vector2(-120.0, 248.0)
@@ -1328,8 +1334,8 @@ stands = PackedVector2Array(-392, 600, -280, 616, -344, 696)
 script = ExtResource("fishing")
 data = ExtResource("gather_fish_pike")
 count = 6
-spots = PackedVector2Array(-1256, -776, -1576, -88, -872, -280, -520, -584, -1800, -488, -744, -616, -1336, -216, -1096, -504, -1128, -920, -632, -616, -568, -712, -456, -936, -648, -376, -568, -344, -1848, -632, -1352, -296, -1528, -408, -728, -536, -1208, -712, -1256, -856, -760, -760, -1304, -72, -1896, -712, -1720, -504)
-stands = PackedVector2Array(-1256, -744, -1544, -88, -872, -248, -520, -552, -1800, -456, -744, -648, -1336, -184, -1096, -472, -1096, -920, -600, -616, -600, -712, -456, -968, -648, -408, -568, -376, -1848, -600, -1352, -328, -1496, -408, -760, -536, -1240, -712, -1288, -856, -760, -792, -1336, -72, -1896, -744, -1720, -536)
+spots = PackedVector2Array(-1256, -776, -1576, -88, -872, -280, -520, -584, -1800, -488, -648, -600, -1336, -216, -536, -696, -1096, -504, -1128, -920, -456, -936, -696, -664, -648, -376, -792, -744, -776, -632, -568, -344, -1848, -632, -1352, -296, -1528, -408, -1208, -712, -856, -696, -1256, -856, -1304, -72, -1896, -712)
+stands = PackedVector2Array(-1256, -744, -1544, -88, -872, -248, -520, -552, -1800, -456, -648, -568, -1336, -184, -568, -696, -1096, -472, -1096, -920, -456, -968, -696, -696, -648, -408, -760, -744, -776, -664, -568, -376, -1848, -600, -1352, -328, -1496, -408, -1240, -712, -824, -696, -1288, -856, -1336, -72, -1896, -744)
 
 [node name="Fishing5" type="Node2D" parent="World"]
 script = ExtResource("fishing")
@@ -1365,6 +1371,22 @@ script = ExtResource("rest")
 position = Vector2(-1240.0, -1416.0)
 script = ExtResource("rest")
 
+[node name="BreathEntrance" parent="World" instance=ExtResource("gate")]
+position = Vector2(-696.0, -488.0)
+target_scene = "res://src/world/dungeons/breath.tscn"
+target_spawn = &"FromHub"
+prompt = "Enter"
+title = "The Breathing Hole"
+behind = false
+
+[node name="WinterEntrance" parent="World" instance=ExtResource("gate")]
+position = Vector2(-312.0, -1848.0)
+target_scene = "res://src/world/dungeons/winter.tscn"
+target_spawn = &"FromHub"
+prompt = "Enter"
+title = "The Long Winter"
+behind = false
+
 [node name="Ferry" parent="World" instance=ExtResource("gate")]
 position = Vector2(776.0, 152.0)
 script = ExtResource("ferry")
@@ -1387,6 +1409,12 @@ position = Vector2(344.0, 248.0)
 
 [node name="Harbor" type="Marker2D" parent="Spawns"]
 position = Vector2(744.0, 168.0)
+
+[node name="FromBreath" type="Marker2D" parent="Spawns"]
+position = Vector2(-696.0, -456.0)
+
+[node name="FromWinter" type="Marker2D" parent="Spawns"]
+position = Vector2(-312.0, -1816.0)
 
 [node name="WaystoneThawmouth" type="Marker2D" parent="Spawns"]
 position = Vector2(360.0, 248.0)

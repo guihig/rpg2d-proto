@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_7jsoh"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_ex0gn"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_2owdj"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_v4xfm"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_m7fh7"]
+atlas = ExtResource("2_ex0gn")
+region = Rect2(80, 5408, 16, 16)
+
+[sub_resource type="Resource" id="Resource_1abo5"]
+script = ExtResource("3_2owdj")
+stat = &"magic"
+flat = 28.0
+
+[sub_resource type="Resource" id="Resource_cr5lt"]
+script = ExtResource("3_2owdj")
+stat = &"max_mp"
+flat = 22.0
+
+[sub_resource type="Resource" id="Resource_f4doj"]
+script = ExtResource("3_2owdj")
+stat = &"crit_chance"
+flat = 0.05
+
+[resource]
+script = ExtResource("4_v4xfm")
+weapon_type = &"staff"
+modifiers = Array[ExtResource("3_2owdj")]([SubResource("Resource_1abo5"), SubResource("Resource_cr5lt"), SubResource("Resource_f4doj")])
+affix_pool = ExtResource("1_7jsoh")
+tier = 3
+dropped_by = "Quarter to Spring"
+id = &"whiteout"
+display_name = "Whiteout"
+icon = SubResource("AtlasTexture_m7fh7")
+rarity = 3
+value = 450
+description = "Shake it, and wait for everybody to stop talking."

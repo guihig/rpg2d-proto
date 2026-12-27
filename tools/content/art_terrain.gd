@@ -33,6 +33,8 @@ extends RefCounted
 ##           Rootvault, row 220: their plain tiles;
 ##   rows 280-281 / 285-286: of the Muster Barrow, 282-283 / 287-288: of the
 ##           Crownless Hall, row 284: their plain tiles;
+##   rows 320-321 / 325-326: of the Breathing Hole, 322-323 / 327-328: of the Long
+##           Winter, row 324: their plain tiles;
 ##   rows 240 / 245: of the Kiln (cobbles 241 / 246), row 244: its plain tiles
 ## Each terrain has two variants (VARIANT_OFFSET rows apart) with different
 ## noise. The noise fades out near tile borders, so any variant meets any other
@@ -127,7 +129,11 @@ const THEMES: Dictionary[String, Array] = {
 	"kiln": [240, Vector2i(0, 244)],
 	"barrow": [280, Vector2i(0, 284)],
 	"hall": [282, Vector2i(8, 284)],
+	"breath": [320, Vector2i(0, 324)],
+	"winter": [322, Vector2i(8, 324)],
 }
+## The built places: their carpets' ramp (they have carpets for cobbles).
+const RUGS: Dictionary[String, String] = {"hall": "carpet", "winter": "runner"}
 const THEME_TILES: Array[Vector2i] = [
 	Vector2i(0, 0), Vector2i(0, 1), Vector2i(0, 2), Vector2i(0, 4), Vector2i(1, 4)
 ]
@@ -208,41 +214,55 @@ func _paint_theme(theme: String) -> void:
 			_copy(Vector2i(mask, COBBLE_ROW + shift), Vector2i(mask, rows + 1 + shift), swap)
 	for i: int in THEME_TILES.size():
 		_copy(THEME_TILES[i], THEMES[theme][1] + Vector2i(i, 0), swap)
-	if theme == "hall":
-		_paint_palace(rows + 1, THEMES[theme][1].y)
+	if RUGS.has(theme):
+		_paint_rooms(theme, rows + 1)
 
 
-## The Crownless Hall is still a palace: squares of marble, and a carpet for a road.
-func _paint_palace(carpet_row: int, tile_row: int) -> void:
+## Somebody lives here: squares of marble (the Crownless Hall) or boards white with frost
+## (the Long Winter), and a carpet for a road.
+func _paint_rooms(theme: String, carpet_row: int) -> void:
 	for variant: int in VARIANTS:
 		for mask: int in 16:
-			_carpet(Vector2i(mask, carpet_row + variant * VARIANT_OFFSET), mask)
+			_carpet(Vector2i(mask, carpet_row + variant * VARIANT_OFFSET), mask, RUGS[theme])
 	for worn: int in 2:
-		var slot: Vector2i = Vector2i(11 + worn, tile_row)
+		var slot: Vector2i = (THEMES[theme][1] as Vector2i) + Vector2i(3 + worn, 0)
 		for y: int in TILE:
 			for x: int in TILE:
-				var tone: int = 8 if (x / 8 + y / 8) % 2 == 0 else 7
-				if x % 8 == 7 or y % 8 == 7:
-					tone = 6
-				elif (x + y) % 16 == 3 and x % 8 < 4:
-					tone += 1
-				if worn == 1 and absi(x - y / 2 - 4) < 1 and y > 2 and y < 12:
-					tone = 6
-				_b.call(&"put", slot, x, y, "hall%d" % tone)
+				var tone: int = _board(x, y, worn) if theme == "winter" else _marble(x, y, worn)
+				_b.call(&"put", slot, x, y, "%s%d" % [theme, tone])
 
 
-## Red, with a gold line a step in from its edge.
-func _carpet(slot: Vector2i, mask: int) -> void:
+func _marble(x: int, y: int, worn: int) -> int:
+	if worn == 1 and absi(x - y / 2 - 4) < 1 and y > 2 and y < 12:
+		return 6
+	if x % 8 == 7 or y % 8 == 7:
+		return 6
+	var tone: int = 8 if (x / 8 + y / 8) % 2 == 0 else 7
+	return tone + 1 if (x + y) % 16 == 3 and x % 8 < 4 else tone
+
+
+## Boards four pixels wide, laid in a stagger, with rime in the grain.
+func _board(x: int, y: int, worn: int) -> int:
+	var row: int = y / 4
+	if y % 4 == 3 or x == [3, 11, 7, 14][row]:
+		return 6
+	if (x * 5 + row * 7 + worn * 3) % 13 == 0:
+		return 9
+	return 8 if (x + row * 5) % 16 < 9 else 7
+
+
+## With a line of the ramp's fifth color a step in from its edge.
+func _carpet(slot: Vector2i, mask: int, ramp: String) -> void:
 	for y: int in TILE:
 		for x: int in TILE:
 			var f: float = _field(mask, x, y, 3, 0.0)
 			var key: String = "."
 			if f > 0.5:
-				key = "carpet0" if f < 0.58 else ("carpet4" if f < 0.7 else "carpet2")
+				key = "0" if f < 0.58 else ("4" if f < 0.7 else "2")
 				if f >= 0.7:
 					var weave: int = absi(x % 8 - 4) + absi(y % 8 - 4)
-					key = "carpet3" if weave == 3 else ("carpet1" if weave == 0 else key)
-			_b.call(&"put", slot, x, y, key)
+					key = "3" if weave == 3 else ("1" if weave == 0 else key)
+			_b.call(&"put", slot, x, y, key if key == "." else ramp + key)
 
 
 func _copy(from: Vector2i, to: Vector2i, swap: Dictionary[int, Color]) -> void:

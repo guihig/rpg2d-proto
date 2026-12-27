@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_pgeut"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_f7fi5"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_6l81l"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_3mjec"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ani4h"]
+atlas = ExtResource("2_f7fi5")
+region = Rect2(32, 5456, 16, 16)
+
+[sub_resource type="Resource" id="Resource_h3ynr"]
+script = ExtResource("3_6l81l")
+stat = &"magic"
+flat = 8.0
+
+[sub_resource type="Resource" id="Resource_6e4pa"]
+script = ExtResource("3_6l81l")
+stat = &"defense"
+flat = 5.0
+
+[sub_resource type="Resource" id="Resource_aatjs"]
+script = ExtResource("3_6l81l")
+stat = &"max_mp"
+flat = 20.0
+
+[resource]
+script = ExtResource("4_3mjec")
+slot = 3
+modifiers = Array[ExtResource("3_6l81l")]([SubResource("Resource_h3ynr"), SubResource("Resource_6e4pa"), SubResource("Resource_aatjs")])
+affix_pool = ExtResource("1_pgeut")
+look = &"hearthlight_cowl"
+set_id = &"hearthlight"
+tier = 3
+dropped_by = "Quarter to Spring"
+id = &"hearthlight_cowl"
+display_name = "Hearthlight Cowl"
+icon = SubResource("AtlasTexture_ani4h")
+rarity = 3
+value = 450
+description = "Somebody left a candle on for you."

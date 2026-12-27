@@ -392,6 +392,27 @@ const SPELLS: Dictionary[StringName, Array] = {
 		["toast", "A Toast", BOLTS, 1.0, 0.0, {"pattern": "courtier_toast"}],
 	],
 	&"stacked_chairs": [["chairs_hatching", "Unstacking", SPECIAL, 1.8, 0.0, {}]],
+	&"breathkeeper":
+	[
+		["lend_breath", "Lend a Breath", MEND, 1.9, 9.0, {"heal_share": 0.6, "reach": 140.0}],
+		["exhale", "Exhale", BOLTS, 1.5, 6.0, {"pattern": "keeper_exhale"}],
+		["hiccup", "Hiccup", BOLTS, 1.0, 0.0, {"pattern": "keeper_hiccup"}],
+	],
+	&"frozen_roe": [["roe_hatching", "Hatching", SPECIAL, 1.8, 0.0, {}]],
+	&"draught":
+	[
+		[
+			"left_ajar",
+			"Left Ajar",
+			GROUND,
+			1.5,
+			8.0,
+			{"count": 6, "lasts": 3.0, "slow": 0.5, "damage": 23, "tint": Color(0.7, 0.92, 1.0)}
+		],
+		["whistle", "Under the Door", BOLTS, 1.5, 6.0, {"pattern": "draught_whistle"}],
+		["cold_nip", "Cold Nip", BOLTS, 1.0, 0.0, {"pattern": "draught_nip"}],
+	],
+	&"lost_property": [["property_hatching", "Turning Up", SPECIAL, 1.8, 0.0, {}]],
 }
 ## Boss id -> its attacks with a cast bar: [attack, name, cast seconds, breakable].
 const BOSS_CASTS: Dictionary[StringName, Array] = {
@@ -564,5 +585,47 @@ const BOSS_CASTS: Dictionary[StringName, Array] = {
 		["spiral", "All Rise", 1.6, true],
 		["hazard", "Kneel", 1.4, true],
 		["slam", "The Weight of It", 0.85, false]
+	],
+	&"skipper_below":
+	[
+		["ring", "Hard About", 1.4, true],
+		["spiral", "Carry On", 1.6, true],
+		["summon", "All Hands", 1.5, true],
+		["slam", "Drop Anchor", 0.85, false]
+	],
+	&"got_away":
+	[
+		["ring", "This Big", 1.3, true],
+		["hazard", "Old Hooks", 1.4, true],
+		["slam", "Belly Flop", 0.8, false]
+	],
+	&"slow_breather":
+	[
+		["ring", "And Out", 1.5, true],
+		["spiral", "In", 1.6, true],
+		["hazard", "Ice Teeth", 1.4, true],
+		["slam", "Turn Over", 0.9, false]
+	],
+	&"white_hound": [["ring", "Howl", 1.3, true], ["slam", "Pounce", 0.75, false]],
+	&"kind_host":
+	[
+		["spiral", "One More Cup", 1.6, true],
+		["hazard", "Mind, It's Hot", 1.4, true],
+		["slam", "See to the Fire", 0.85, false]
+	],
+	&"quarter_to_spring":
+	[
+		["ring", "Strike Twelve", 1.4, true],
+		["spiral", "Lost Time", 1.6, true],
+		["hazard", "Loose Seconds", 1.4, true],
+		["slam", "The Weights Drop", 0.85, false]
+	],
+	&"winter_guest":
+	[
+		["spiral", "Whiteout", 1.6, true],
+		["ring", "The Long Night", 1.4, true],
+		["hazard", "Frost on the Glass", 1.4, true],
+		["summon", "Ring for the Staff", 1.5, true],
+		["slam", "I'll Stay", 0.9, false]
 	],
 }

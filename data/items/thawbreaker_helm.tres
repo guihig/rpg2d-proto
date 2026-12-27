@@ -1,0 +1,46 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_mvoi5"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_yx8ih"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_fp0us"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_72a64"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ryv2l"]
+atlas = ExtResource("2_yx8ih")
+region = Rect2(128, 5456, 16, 16)
+
+[sub_resource type="Resource" id="Resource_mqb3b"]
+script = ExtResource("3_fp0us")
+stat = &"defense"
+flat = 18.0
+
+[sub_resource type="Resource" id="Resource_w18vx"]
+script = ExtResource("3_fp0us")
+stat = &"attack"
+flat = 6.0
+
+[sub_resource type="Resource" id="Resource_04jry"]
+script = ExtResource("3_fp0us")
+stat = &"max_hp"
+flat = 18.0
+
+[resource]
+script = ExtResource("4_72a64")
+slot = 3
+modifiers = Array[ExtResource("3_fp0us")]([SubResource("Resource_mqb3b"), SubResource("Resource_w18vx"), SubResource("Resource_04jry")])
+affix_pool = ExtResource("1_mvoi5")
+look = &"thawbreaker_helm"
+made_for = &"warrior"
+specials = Dictionary[StringName, float]({
+&"charge_time": -0.15
+})
+power_text = "Charged attacks are ready 15% sooner."
+set_id = &"oath_of_the_sun"
+tier = 3
+dropped_by = "Winter, the Guest"
+id = &"thawbreaker_helm"
+display_name = "Thawbreaker Helm"
+icon = SubResource("AtlasTexture_ryv2l")
+rarity = 4
+value = 1200
+description = "First the drip. Then the crack. Then the whole river, at once."

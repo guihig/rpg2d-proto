@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="LootTable" format=3]
+
+[ext_resource type="Script" path="res://src/items/loot_entry.gd" id="1_f5lrs"]
+[ext_resource type="Resource" path="res://data/items/overwinter_greaves.tres" id="2_mqbdg"]
+[ext_resource type="Resource" path="res://data/items/frostfern_leggings.tres" id="3_jgohv"]
+[ext_resource type="Resource" path="res://data/items/hearthlight_leggings.tres" id="4_rblpb"]
+[ext_resource type="Resource" path="res://data/items/good_manners.tres" id="5_3ybt3"]
+[ext_resource type="Resource" path="res://data/items/silver_teapot.tres" id="6_p34dv"]
+[ext_resource type="Resource" path="res://data/items/door_chain.tres" id="7_i8fhg"]
+[ext_resource type="Script" path="res://src/items/loot_table.gd" id="8_flojx"]
+
+[sub_resource type="Resource" id="Resource_hui7l"]
+script = ExtResource("1_f5lrs")
+item = ExtResource("2_mqbdg")
+
+[sub_resource type="Resource" id="Resource_3s2ek"]
+script = ExtResource("1_f5lrs")
+item = ExtResource("3_jgohv")
+
+[sub_resource type="Resource" id="Resource_0entw"]
+script = ExtResource("1_f5lrs")
+item = ExtResource("4_rblpb")
+
+[sub_resource type="Resource" id="Resource_7fi30"]
+script = ExtResource("1_f5lrs")
+item = ExtResource("5_3ybt3")
+
+[sub_resource type="Resource" id="Resource_y3v3h"]
+script = ExtResource("1_f5lrs")
+item = ExtResource("6_p34dv")
+
+[sub_resource type="Resource" id="Resource_kveqo"]
+script = ExtResource("1_f5lrs")
+item = ExtResource("7_i8fhg")
+
+[resource]
+script = ExtResource("8_flojx")
+personal = true
+entries = Array[ExtResource("1_f5lrs")]([SubResource("Resource_hui7l"), SubResource("Resource_3s2ek"), SubResource("Resource_0entw"), SubResource("Resource_7fi30"), SubResource("Resource_y3v3h"), SubResource("Resource_kveqo")])

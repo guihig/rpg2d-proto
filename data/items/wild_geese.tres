@@ -1,0 +1,42 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_ab7a1"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_x714e"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_j2kgi"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_i53o1"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_otsn4"]
+atlas = ExtResource("2_x714e")
+region = Rect2(112, 5424, 16, 16)
+
+[sub_resource type="Resource" id="Resource_l0mrp"]
+script = ExtResource("3_j2kgi")
+stat = &"crit_chance"
+flat = 0.09
+
+[sub_resource type="Resource" id="Resource_n8oqe"]
+script = ExtResource("3_j2kgi")
+stat = &"move_speed"
+percent = 0.03
+
+[resource]
+script = ExtResource("4_i53o1")
+slot = 9
+weapon_type = &"bow"
+modifiers = Array[ExtResource("3_j2kgi")]([SubResource("Resource_l0mrp"), SubResource("Resource_n8oqe")])
+shot_damage = 16
+affix_pool = ExtResource("1_ab7a1")
+made_for = &"ranger"
+specials = Dictionary[StringName, float]({
+&"extra_shots": 1.0
+})
+power_text = "You loose one more arrow."
+set_id = &"flight_of_the_gale"
+tier = 3
+dropped_by = "Winter, the Guest"
+id = &"wild_geese"
+display_name = "Wild Geese"
+icon = SubResource("AtlasTexture_otsn4")
+rarity = 4
+value = 1200
+description = "They go over at night. You hear them, and you think of somebody."

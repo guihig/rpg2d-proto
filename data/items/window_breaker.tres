@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_mag7y"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_r6jxq"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_ub50j"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_48rjd"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2fnti"]
+atlas = ExtResource("2_r6jxq")
+region = Rect2(32, 5408, 16, 16)
+
+[sub_resource type="Resource" id="Resource_jpq4u"]
+script = ExtResource("3_ub50j")
+stat = &"attack"
+flat = 28.0
+
+[sub_resource type="Resource" id="Resource_3ecqi"]
+script = ExtResource("3_ub50j")
+stat = &"crit_multiplier"
+flat = 0.27
+
+[resource]
+script = ExtResource("4_48rjd")
+weapon_type = &"axe"
+modifiers = Array[ExtResource("3_ub50j")]([SubResource("Resource_jpq4u"), SubResource("Resource_3ecqi")])
+affix_pool = ExtResource("1_mag7y")
+tier = 3
+dropped_by = "Quarter to Spring"
+id = &"window_breaker"
+display_name = "Window Breaker"
+icon = SubResource("AtlasTexture_2fnti")
+rarity = 3
+value = 450
+description = "Somebody has to let some air in."

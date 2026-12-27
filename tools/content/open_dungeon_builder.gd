@@ -117,9 +117,29 @@ const THEMES: Dictionary[String, Array] = {
 		282,
 		283,
 	],
+	"breath":
+	[
+		Vector2i(3, 324),
+		Vector2i(4, 324),
+		[Vector2i(0, 324), Vector2i(2, 324)],
+		Vector2i(1, 324),
+		320,
+		321,
+	],
+	"winter":
+	[
+		Vector2i(11, 324),
+		Vector2i(12, 324),
+		[Vector2i(8, 324), Vector2i(10, 324)],
+		Vector2i(9, 324),
+		322,
+		323,
+	],
 }
+## Themes that are houses: a carpet in every lair.
+const CARPETED: Array[String] = ["hall", "winter"]
 const LIQUID_ROWS: Dictionary[String, int] = {
-	"water": 37, "lava": 39, "bile": 171, "honey": 225, "sap": 226, "wine": 289
+	"water": 37, "lake": 24, "lava": 39, "bile": 171, "honey": 225, "sap": 226, "wine": 289
 }
 ## Liquids that glow.
 const POOL_LIGHTS: Dictionary[String, Color] = {
@@ -131,7 +151,7 @@ const POOL_LIGHTS: Dictionary[String, Color] = {
 ## Rock thinner than this (cells) between two floors is opened up, so every wall
 ## has room for its cliff face.
 const THIN: int = 3
-## Bare floor around a carpet ("rug" floors and the Hall's lairs), in cells.
+## Bare floor around a carpet ("rug" floors and the lairs of CARPETED themes), in cells.
 const RUG_EDGE: int = 3
 ## Torches hang on the walls over town floors this far apart.
 const TORCH_GAP: int = 9
@@ -142,6 +162,7 @@ const PIC_WALL: Color = Color("4a4262")
 const PIC_ROAD: Color = Color("c9a57a")
 const PIC_LIQUIDS: Dictionary[String, Color] = {
 	"water": Color("2f7a86"),
+	"lake": Color("3f7fc0"),
 	"lava": Color("e0702c"),
 	"bile": Color("8fbf3f"),
 	"honey": Color("f0a838"),
@@ -568,7 +589,7 @@ func _cover(moss: Dictionary, ash: Dictionary, cobbles: Dictionary) -> void:
 						moss[cell] = true
 	for lair: Array in layout.LAIRS:
 		var rect: Rect2i = lair[2]
-		if theme == THEMES["hall"]:
+		if layout.THEME in CARPETED:
 			for cell: Vector2i in _rect_cells(rect.grow(-RUG_EDGE)):
 				cobbles[cell] = true
 			continue

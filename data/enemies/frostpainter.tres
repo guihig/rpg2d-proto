@@ -1,0 +1,37 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Resource" path="res://data/loot_tables/frostpainter.tres" id="1_fhwru"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_bgc15"]
+[ext_resource type="Resource" path="res://data/patterns/painter_strokes.tres" id="3_bgc15"]
+[ext_resource type="Script" path="res://src/entities/enemies/enemy_data.gd" id="3_eepsn"]
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="4_7ibl5"]
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="5_yjxf2"]
+
+[sub_resource type="Resource" id="Resource_bojmo"]
+script = ExtResource("5_yjxf2")
+max_hp = 743
+attack = 15
+defense = 11
+move_speed = 50.0
+crit_chance = 0.0
+
+[resource]
+script = ExtResource("3_eepsn")
+id = &"frostpainter"
+display_name = "Frost Painter"
+roles = 2
+voice = &"folk"
+stats = SubResource("Resource_bojmo")
+xp = 109
+skill_xp_scale = 0.13
+level = 25
+loot_table = ExtResource("1_fhwru")
+gold_min = 26
+gold_max = 50
+gold_chance = 0.55
+aggro_range = 166.0
+leash_range = 261.0
+attack_range = 153.0
+attack_cooldown = 1.4
+preferred_distance = 106.0
+patterns = Array[ExtResource("2_bgc15")]([ExtResource("3_bgc15")])

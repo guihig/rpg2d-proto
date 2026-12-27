@@ -530,6 +530,18 @@ weak spots, and ideas not yet done. Update it when you finish a feature (alongsi
       you climb.
     - The sea chart was rearranged: Midwater moved down to make room for a land in the north.
     - Five new bullet looks: `snowball`, `icicle`, `lamplight`, `bellwave`, `aurora`; harpooners throw `harpoon`.
+60. **The Breathing Hole and the Long Winter** (2026-12-27), the Rimelands' dungeon and raid, levels 20–21 and
+    25–26, tier 3. User: "merge it", to "shall I start on the dungeon and the Long Winter raid?".
+    - The Breathing Hole goes down under the frozen lake: the village of Airpocket lives on the air that comes and
+      goes. The Skipper Below and the One That Got Away (either one breaks the ice plug), then the Slow Breather.
+    - The Long Winter is the house where Winter was given the good chair. The family still lives in the warm kitchen;
+      Heel, the Kind Host (their father) and Quarter to Spring (any two open the parlor), then Winter, the Guest.
+      One run per in-game day, like the other raids.
+    - The first tier 3 legendaries: 24 pieces, two weapons and two armor pieces per class, added to the class sets.
+    - The dungeon bot no longer starts in loot of bosses that come later (`_barred`). It did before, so the
+      older balance numbers of the Barrow and the Hall are too kind.
+    - Pools stay off carpets: a lake hole in a rug looked like a mistake. New liquid: `lake`.
+    - Three new bullet looks: `bubble`, `hook`, `teacup`.
 
 ## Design decisions and why
 - **Crafting** (`tools/content/craft_content.gd`):
@@ -874,14 +886,32 @@ Nobody 52000. The first numbers (13000–28500) were half to two thirds of that 
 faster than `HERO_HIT` says, because crits, talents and sets multiply. The ranger died to the puddles of
 the Portrait and Nobody, which it stands in, so those were weakened rather than the shots.
 
+**The Breathing Hole and the Long Winter** (2026-12-27, full runs, `autoplay_dungeon.gd`, level 21 and 26, without
+loot of these or later bosses):
+| Dungeon, class | lieutenants | last boss | tries lost |
+|---|---|---|---|
+| Breathing Hole, all but the mage | 21–53 s | 26–62 s | 0 |
+| Breathing Hole, mage, 4 runs | 25–43 s | 37–43 s | 0 to 6, most at the last boss |
+| Long Winter, warrior, rogue, summoner, druid | 16–72 s | 24–85 s | 0 |
+| Long Winter, mage, 4 runs | 27–41 s | 32–49 s | 0 to 1 at the last boss |
+| Long Winter, ranger, 4 runs | 24–33 s | 46–53 s | 2 to 6, nearly all at the last boss |
+
+Life: the Skipper 27000, the One That Got Away 25500, the Breather 33000; Heel 44000, the Host 45000, the clock
+42000, Winter 54000. Winter began at 62000 and the ranger never beat him. The bot has its potions for one try only,
+so a lost first try often means several. The final numbers of Winter were run again with the ranger, mage, druid,
+warrior and summoner; the rogue's are from one step earlier, against a harder Winter.
+
 ## Known issues / weak spots
+- The Breathing Hole and the Long Winter: only bots have played them, and their music was not heard by ear. The
+  mage at the Breather and the ranger at Winter need a few tries. The warrior's fights are the longest (a minute or more).
+- The Crownless Hall is harder for the ranger than history 58 says: without the Hall's own loot, two bot runs
+  lost 11 and 14 tries and never beat Nobody. Life or cooldowns in `hall_content.gd` are the knobs.
 - The Rimelands: only bots have played it and the music was not heard by ear. Pinefall, Glasswater and Stormcrown still
   pay some 15 to 35% less XP than the Marches' regions of the same level (longer walks between camps).
-  Pinefall shares Thawmouth's tune, Stormcrown the White Stair's. No dungeon and no legendary pieces yet.
+  Pinefall shares Thawmouth's tune, Stormcrown the White Stair's.
 - The Muster Barrow and the Crownless Hall: only bots have played them, and their music was not heard by ear.
 - The Russet Marches: only bots have played it and the music was not heard by ear. The Broken Crown pays about
-  half again as much XP as Crowgate, partly because the bot wears epic gear there. No
-  legendary pieces of tier 3: drops still give the first tier's for their powers. Applemere shares
+  half again as much XP as Crowgate, partly because the bot wears epic gear there. Applemere shares
   Windfall's tune, the Broken Crown Bannerfield's.
 - The ranger bot often runs dry at the last boss of a dungeon (Tombs, Gullet, Rootvault, Crownless Hall): camps on the
   way eat its potions. A person dodges better, but look here first if rangers complain.

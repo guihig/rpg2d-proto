@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Resource" path="res://data/loot_tables/draught.tres" id="1_76ube"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_drpt0"]
+[ext_resource type="Script" path="res://src/entities/enemies/enemy_data.gd" id="3_4fahs"]
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="4_yv7ok"]
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="5_bqdyu"]
+[ext_resource type="Resource" path="res://data/spells/left_ajar.tres" id="5_yv7ok"]
+[ext_resource type="Resource" path="res://data/spells/whistle.tres" id="6_bqdyu"]
+[ext_resource type="Resource" path="res://data/spells/cold_nip.tres" id="7_xknsp"]
+
+[sub_resource type="Resource" id="Resource_xknsp"]
+script = ExtResource("5_bqdyu")
+max_hp = 839
+attack = 16
+defense = 10
+move_speed = 45.0
+crit_chance = 0.0
+
+[resource]
+script = ExtResource("3_4fahs")
+id = &"draught"
+display_name = "Cold Draught"
+roles = 4
+voice = &"spirit"
+stats = SubResource("Resource_xknsp")
+xp = 122
+skill_xp_scale = 0.12
+level = 25
+loot_table = ExtResource("1_76ube")
+gold_min = 32
+gold_max = 60
+gold_chance = 0.65
+aggro_range = 162.0
+leash_range = 257.0
+attack_range = 149.0
+attack_cooldown = 1.4
+preferred_distance = 104.0
+spells = Array[ExtResource("4_yv7ok")]([ExtResource("5_yv7ok"), ExtResource("6_bqdyu"), ExtResource("7_xknsp")])

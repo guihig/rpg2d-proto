@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_bc8ox"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_rgvwq"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_ujj5s"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_hrcn7"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_n50fa"]
+atlas = ExtResource("2_rgvwq")
+region = Rect2(80, 5456, 16, 16)
+
+[sub_resource type="Resource" id="Resource_xtxjp"]
+script = ExtResource("3_ujj5s")
+stat = &"magic"
+flat = 7.0
+
+[sub_resource type="Resource" id="Resource_0t3uo"]
+script = ExtResource("3_ujj5s")
+stat = &"defense"
+flat = 9.0
+
+[sub_resource type="Resource" id="Resource_7pwjj"]
+script = ExtResource("3_ujj5s")
+stat = &"max_mp"
+flat = 18.0
+
+[resource]
+script = ExtResource("4_hrcn7")
+slot = 7
+modifiers = Array[ExtResource("3_ujj5s")]([SubResource("Resource_xtxjp"), SubResource("Resource_0t3uo"), SubResource("Resource_7pwjj")])
+affix_pool = ExtResource("1_bc8ox")
+look = &"hearthlight_leggings"
+set_id = &"hearthlight"
+tier = 3
+dropped_by = "the Kind Host"
+id = &"hearthlight_leggings"
+display_name = "Hearthlight Leggings"
+icon = SubResource("AtlasTexture_n50fa")
+rarity = 3
+value = 450
+description = "Dried on the stove rail, every night since."

@@ -59,7 +59,7 @@ func test_every_class_has_legendaries_of_each_tier() -> void:
 			elif gear.slot == EquipmentData.Slot.RANGED:
 				counts = ranged
 			counts[gear.tier] = counts.get(gear.tier, 0) + 1
-		for tier: int in [1, 2]:
+		for tier: int in [1, 2, 3]:
 			var whose: String = "of tier %d for the %s" % [tier, class_data.id]
 			assert_between(weapons.get(tier, 0), 1, 2, "weapons " + whose)
 			assert_eq(ranged.get(tier, 0), 1, "a bow, crossbow or wand " + whose)

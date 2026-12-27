@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_n8vwd"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_dhvj0"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="3_dvtgt"]
+
+[sub_resource type="Resource" id="Resource_3jua8"]
+script = ExtResource("1_n8vwd")
+target = &"skipper_below"
+label = "The Skipper Below (north-east)"
+
+[sub_resource type="Resource" id="Resource_7e7dh"]
+script = ExtResource("1_n8vwd")
+target = &"got_away"
+label = "The One That Got Away (south-west)"
+
+[resource]
+script = ExtResource("3_dvtgt")
+id = &"breath_2_old"
+title = "The Ones That Got Down"
+giver = "Diver Gerda Undertow"
+objectives = Array[ExtResource("1_n8vwd")]([SubResource("Resource_3jua8"), SubResource("Resource_7e7dh")])
+requires = Array[StringName]([&"breath_1_roe"])
+offer_lines = PackedStringArray("There\'s two won\'t have it that they\'re under a lake. The Skipper\'s one. He\'s still sailing.", "He gives orders all night. You can hear the anchor go. My brother\'s in his crew.", "And the fish. Everybody upstairs has lost it once. It\'s every size they said it was.")
+reminder_lines = PackedStringArray("The Skipper is north-east, the fish south-west. Either way opens the plug to the bottom.")
+complete_lines = PackedStringArray("Both? How big was it, then? No, don\'t tell me. Hold your hands apart. ...Goodness.")
+reward_gold = 930
+reward_xp = 3150
+reward_gear_rarity = 3
+reward_gear_tier = 3

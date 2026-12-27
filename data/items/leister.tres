@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_f66yi"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_md07a"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_emj3h"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_3hofj"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_g5gkr"]
+atlas = ExtResource("2_md07a")
+region = Rect2(32, 5392, 16, 16)
+
+[sub_resource type="Resource" id="Resource_dmnvd"]
+script = ExtResource("3_emj3h")
+stat = &"attack"
+flat = 24.0
+
+[sub_resource type="Resource" id="Resource_ljxcj"]
+script = ExtResource("3_emj3h")
+stat = &"crit_chance"
+flat = 0.05
+
+[sub_resource type="Resource" id="Resource_j4dlg"]
+script = ExtResource("3_emj3h")
+stat = &"crit_multiplier"
+flat = 0.15
+
+[resource]
+script = ExtResource("4_3hofj")
+weapon_type = &"spear"
+modifiers = Array[ExtResource("3_emj3h")]([SubResource("Resource_dmnvd"), SubResource("Resource_ljxcj"), SubResource("Resource_j4dlg")])
+affix_pool = ExtResource("1_f66yi")
+tier = 3
+dropped_by = "the One That Got Away"
+id = &"leister"
+display_name = "Leister"
+icon = SubResource("AtlasTexture_g5gkr")
+rarity = 3
+value = 450
+description = "Three points, in case the first two are only wounding remarks."

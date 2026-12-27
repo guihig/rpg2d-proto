@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_bseus"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_t0inv"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_7qi7v"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_gnfrr"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cx8pq"]
+atlas = ExtResource("2_t0inv")
+region = Rect2(48, 5392, 16, 16)
+
+[sub_resource type="Resource" id="Resource_yfgwh"]
+script = ExtResource("3_7qi7v")
+stat = &"attack"
+flat = 23.0
+
+[sub_resource type="Resource" id="Resource_bcq88"]
+script = ExtResource("3_7qi7v")
+stat = &"crit_chance"
+flat = 0.1
+
+[sub_resource type="Resource" id="Resource_pfd65"]
+script = ExtResource("3_7qi7v")
+stat = &"move_speed"
+percent = 0.02
+
+[resource]
+script = ExtResource("4_gnfrr")
+weapon_type = &"dagger"
+modifiers = Array[ExtResource("3_7qi7v")]([SubResource("Resource_yfgwh"), SubResource("Resource_bcq88"), SubResource("Resource_pfd65")])
+affix_pool = ExtResource("1_bseus")
+tier = 3
+dropped_by = "the One That Got Away"
+id = &"filleting_knife"
+display_name = "Filleting Knife"
+icon = SubResource("AtlasTexture_cx8pq")
+rarity = 3
+value = 450
+description = "It has always known where the bones are."

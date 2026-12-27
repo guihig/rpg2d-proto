@@ -1,0 +1,326 @@
+# The sets of the Breathing Hole and the Long Winter and the Rimelands' legendary armor
+# worn (GearLooksWinter). Format: see body.txt; "all" and "from=" as in gear_loot.txt.
+
+@ head_gear.fathom_helm front 5 2
+....zyyyyY....
+..zzzzzzzzYY..
+.zzwzzzzzzYYY.
+.zzzzzzzzYYYY.
+zzzzzzzzzYYYYy
+zzzzznnnnYYYYy
+zzznnn..nnnYYy
+Yznn......nnyy
+YYn........nyn
+.n..........n.
+.Yn........nn.
+yyn........nyy
+yy.nn....nn.yy
+......nn......
+
+@ head_gear.fathom_helm side 5 2
+....zyyyyY....
+..zzzzzzzzYY..
+.zzwzzzzzzYYY.
+.zzzzzzzzYYYY.
+zzzzzzzzzYYYYy
+zzzzzzzzYYYnnn
+zzzcccYYYYnnn.
+YzzccBnYYn....
+YYYcBBYYY.....
+.YYYnYYYn.....
+.YYYYYYYy.....
+..yYYYyyyn....
+....yyynnnnn..
+
+@ head_gear.fathom_helm back 5 2
+....zyyyyY....
+..zzzzzzzzYY..
+.zzwzzzzzzYYY.
+.zzzzzzzzYYYY.
+zzzzzzYYzYYYYy
+zzzzzYYYyYYYYy
+zzzzzY21nYYYYy
+YzzzYY21YYYYyy
+YYYYYY21YYYyyn
+.YYYYY21YYyyn.
+.YYYYY21yyynn.
+..yYYY21yynn..
+....yy1Knn....
+
+@ circlet.heldbreath_hood front 4 2
+.cc....uu...wuc
+cwuc........uuc
+cuuc........ccc
+.cc............
+
+@ circlet.heldbreath_hood side 5 2
+.wc...uu.wuc
+cuuc.....cuc
+cccc........
+
+@ circlet.heldbreath_hood back 5 2
+wuc...uu....c.
+cuu........wuc
+ccc........cuc
+............c.
+
+@ head_gear.overwinter_helm front 5 2
+....wwucww....
+..wwwwucwwww..
+.wwwwwzzwwwww.
+.wwwwzzzYwwww.
+wwwwwzzkYwww55
+wwwwwwYywwww55
+aAwaAwaAwaAwaA
+AwaAwaAwaAwaAw
+.ww........54.
+.w..........4.
+AA..........AA
+AA..........AA
+AA..........AA
+
+@ head_gear.overwinter_helm side 5 2
+....wwucww....
+..wwwwucwwww..
+.wwwwwwwwwwzw.
+.wwwwwwwwwzzY.
+wwwwwwwwwwzYy5
+wwwwwwwwwwwy55
+aAwaAwaAwaAwaA
+AwaAuaAwaAwaAw
+.wwuucwww.....
+.wwuccw5......
+..55B555......
+....55544.....
+
+@ head_gear.overwinter_helm back 5 2
+....wwucww....
+..wwww55wwww..
+.wwwww55wwwww.
+.wwwww55wwwww.
+wwwwww55wwww55
+wwwwww55wwww55
+aAwaAwaAwaAwaA
+AwaAwaAwaAwaAw
+.wwwwwwww5554.
+.wwwwww555544.
+..5555555544..
+....555444....
+
+@ circlet.frostfern_hood front 6 2
+..u.c..c.u..
+.c.uuccuu.c.
+u.c.cuuc.c.u
+.u.c....c.u.
+
+@ circlet.frostfern_hood side 6 2
+..u.c.u..
+.c.uuc.u.
+u.c.cuu.c
+.u.c..u..
+
+@ circlet.frostfern_hood back 6 2
+..u.c..c.u..
+.c.uuccuu.c.
+u.c.cuuc.c.u
+.u.cuuc.c.u.
+...c.uu.c...
+....cuuc....
+.....cu.....
+
+@ circlet.hearthlight_cowl front 8 2
+...zY....
+...ww....
+...ww....
+..YwAY...
+z.......z
+
+@ circlet.hearthlight_cowl side 8 2
+......zY.
+......ww.
+......ww.
+.....YwAY
+z.......z
+
+@ circlet.hearthlight_cowl back 10 2
+.zY.
+.ww.
+.ww.
+YwAY
+
+@ head_gear.thawbreaker_helm front 5 2
+..uwuchhhh....
+..wwuchhhwwz..
+.hwwucBhHwwzG.
+.uwwucBhHzzGG.
+huwucBhHhhhGGG
+hwBhhhhhhhGGGG
+YYYYYYYYYYYYYY
+hhhhh....GGGGg
+Ghh........Ggg
+.G..........g.
+GG..........cc
+GG..........cc
+GG..........cc
+
+@ head_gear.thawbreaker_helm side 5 2
+...uwucBhh....
+..hwwucBhhhG..
+.huwwuchhhwwz.
+.huwucchhhwzY.
+hhwwucBhhhhGGG
+hwuchhhhhhGGGG
+YYYYYYYYYYYYYY
+hhhhhhhhGGG...
+GhhhhhGGG.....
+.GGGGGGG......
+..GGGGGG......
+...GGGGgg.....
+.....gggg.....
+
+@ head_gear.thawbreaker_helm back 5 2
+....hhhhwc....
+..hhhhhhwwuc..
+.hhhhhhhwwucG.
+.hhhhhhuwwucB.
+hhhhhhhuwwucBG
+hhhhhhhuwwucBG
+YYYYYYYYYYYYYY
+hhhhhhYYGGGGGg
+GhhhhhYYGGGGgg
+.GGGGGYYGGGgg.
+..GGGGYYGggg..
+...GGGYYggg...
+.....gggg.....
+
+@ head_gear.stillpoint_hat front 3 2
+.......1B1Kww.....
+.......BBwwwwww...
+......1BB1bww.....
+.....1wBB1wbKu....
+..BBccccccccccB1..
+BBBB1BBB111bbK1111
+BBBwBBBBB111111wbb
+..111111111bbbbb..
+
+@ head_gear.stillpoint_hat side 4 2
+......1B1K.ww...
+......BB1wwwwww.
+.....1BB1bKww...
+....1wBB1bwK.w..
+..Bcccccccccc1..
+BBB1BBB111bbK111
+BBwBBBBB111111wb
+..11111111bbbb..
+
+@ head_gear.stillpoint_hat back 3 2
+.......1B1Kww.....
+.......BBwwwwww...
+......1BB1bww.....
+.....1wBB1wbKu....
+..BBccccccccccB1..
+BBBB1BBB111bbK1111
+BBBwBBBBB111111wbb
+..111111111bbbbb..
+
+@ head_gear.namesake_circlet front 5 2
+.....wwAa.....
+AwAa.wwAa.AwAa
+wwAa.wPPP.wwAa
+wPPP.wwAa.wPPP
+wwAa.wwAa.wwAa
+wwAayYyYyYwwAa
+YyYyYyYyYyYyYy
+
+@ head_gear.namesake_circlet side 5 2
+..........wAa.
+..AwAa....wAa.
+..wwAa...APPP.
+..wPPP...wwAAa
+..wwAa...wwAAa
+yYwwAayYyYyYyY
+YyYyYyYyYyYyYy
+
+@ head_gear.namesake_circlet back 5 2
+.....wwAa.....
+AwAa.wwAa.AwAa
+wwAa.wPPP.wwAa
+wPPP.wwAa.wPPP
+wwAa.wwAa.wwAa
+wwAayYyYyYwwAa
+YyYyYyYyYyYyYy
+
+@ head_gear.snowdrop_crown front 4 2
+....ww....ww....
+.hg.ww....ww.Gh.
+wwG.w5....ww.Gww
+wwG..G.ww.G..Gww
+.5G..G.wz.G..gw.
+.hhghGhzYhghGhh.
+.GGGGGGGGGGGGGG.
+
+@ head_gear.snowdrop_crown side 4 2
+....ww....ww....
+.hg.ww....ww.Gh.
+wwG.w5....ww.Gww
+wwG..G....Gwwwww
+.5G..G....Gwwzw.
+.hhghGhhhhghzYh.
+.GGGGGGGGGGGGGG.
+
+@ head_gear.snowdrop_crown back 4 2
+....ww....ww....
+.hg.ww....ww.Gh.
+wwG.w5....ww.Gww
+wwG..G....G..Gww
+.5G..G....G..gw.
+.hhghGhhhhghGhh.
+.GGGGGGGGGGGGGG.
+
+@ shoulders.fathom_pauldrons all from=shoulders.iron_pauldrons swap=2n,3y,4Y,5z
+
+@ torso.fathom_plate all from=torso.squire_mail swap=37,48,59,26,RY,qz,ry
+
+@ head_gear.heldbreath_hood all from=head_gear.shadow_hood swap=1b,2t,3T
+
+@ mantle.heldbreath_mantle all from=mantle.moss_mantle swap=hu,GT,gt
+
+@ torso.heldbreath_robe all from=torso.apprentice_robe swap=cT,Bt,bb,wu,5T,Yc,yB
+
+@ shoulders.overwinter_pauldrons all from=shoulders.iron_pauldrons swap=24,35,4w,5w
+
+@ torso.overwinter_plate all from=torso.squire_mail swap=34,45,5w,23,RB,qc,rb
+
+@ head_gear.frostfern_hood all from=head_gear.shadow_hood swap=1b,2b,3B
+
+@ shoulders.frostfern_spaulders all from=shoulders.iron_pauldrons swap=2b,3B,4c,5u
+
+@ torso.frostfern_jerkin all from=torso.leather_jerkin swap=jB,0c,lb,nK,Yu
+
+@ head_gear.hearthlight_cowl all from=head_gear.shadow_hood swap=1r,2r,3R
+
+@ mantle.hearthlight_mantle all from=mantle.moss_mantle swap=hw,GA,ga
+
+@ torso.hearthlight_robe all from=torso.apprentice_robe swap=cR,Br,bn,wz,5Y,Yz,yY
+
+@ cloak.good_blanket all from=cloak.green_cloak swap=GR,gr,hz
+
+@ mantle.good_blanket all from=mantle.green_cloak swap=hz,qY,Ry
+
+@ torso.thawbreaker_plate all from=torso.squire_mail swap=RY,qz,ry,3g,4G,5h,Yu,zw
+
+@ torso.snowline_jerkin all from=torso.leather_jerkin swap=j5,0w,lG,ng,Yc
+
+@ cloak.goosewing_cloak all from=cloak.green_cloak swap=G4,g3,hw
+
+@ mantle.goosewing_cloak all from=mantle.green_cloak swap=h1,q5,R4
+
+@ torso.stillpoint_robe all from=torso.apprentice_robe swap=c1,Bb,bK,wu,5c,Yw,y5,zw
+
+@ head_gear.lastlight_cowl all from=head_gear.nameless_cowl swap=1K,2b,3B,pK,Pb,vq,KK
+
+@ torso.lastlight_leathers all from=torso.shadow_leathers swap=1K,2b,3B,PR,vq,zz
+
+@ torso.namesake_vestment all from=torso.spirit_robe swap=TA,uP,wY,5a
+
+@ torso.snowdrop_robe all from=torso.spirit_robe swap=wH,5h,TG,uw

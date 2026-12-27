@@ -18,7 +18,11 @@ const WALL_COLOR: Color = Color("e0b070")
 const ROOF_COLOR: Color = Color("7aa0d8")
 const STONE_COLOR: Color = Color(0.45, 1.0, 0.9)
 ## Raids listed under the clock: [lockout id, name].
-const RAIDS: Array[Array] = [[&"warden_heart", "Warden's Heart"], [&"kiln_noon", "The Kiln"]]
+const RAIDS: Array[Array] = [
+	[&"warden_heart", "Warden's Heart"],
+	[&"kiln_noon", "The Kiln"],
+	[&"winter_guest", "The Long Winter"],
+]
 
 ## The world's top-left cell (where the picture starts). Set by the builder.
 @export var map_origin: Vector2i = Vector2i.ZERO
