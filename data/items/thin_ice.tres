@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_flkdl"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_fehx3"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_afm0y"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_yegon"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hto7p"]
+atlas = ExtResource("2_fehx3")
+region = Rect2(192, 5072, 16, 16)
+
+[sub_resource type="Resource" id="Resource_h7lso"]
+script = ExtResource("3_afm0y")
+stat = &"attack"
+flat = 18.0
+
+[sub_resource type="Resource" id="Resource_2dhpq"]
+script = ExtResource("3_afm0y")
+stat = &"crit_chance"
+flat = 0.04
+
+[resource]
+script = ExtResource("4_yegon")
+weapon_type = &"sword"
+modifiers = Array[ExtResource("3_afm0y")]([SubResource("Resource_h7lso"), SubResource("Resource_2dhpq")])
+affix_pool = ExtResource("1_flkdl")
+tier = 3
+id = &"thin_ice"
+display_name = "Thin Ice"
+icon = SubResource("AtlasTexture_hto7p")
+rarity = 2
+value = 180
+description = "You can see through it. They can too, for a moment."

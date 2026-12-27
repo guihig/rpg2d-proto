@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="RecipeBook" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="1_o7sgl"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/rime_tent_kit.tres" id="2_yx804"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/rime_camp_kit.tres" id="3_kobh5"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/rime_hide_quiver.tres" id="4_d784f"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/rime_delvers_pack.tres" id="5_mwiqw"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/rime_stovewood_cap.tres" id="6_kv84w"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/rime_stovewood_mantle.tres" id="7_u1act"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/rime_stovewood_coat.tres" id="8_hte1d"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/rime_stovewood_trousers.tres" id="9_awiow"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/rime_stovewood_boots.tres" id="10_vhx5p"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/rime_snowdrift_cloak.tres" id="11_aw2h2"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/rime_hushfeather_hood.tres" id="12_1tnyf"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/rime_hushfeather_mantle.tres" id="13_w6pun"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/rime_hushfeather_vest.tres" id="14_e20h1"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/rime_hushfeather_leggings.tres" id="15_5enmi"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/rime_hushfeather_boots.tres" id="16_b1qq6"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/rime_pilgrim_hat.tres" id="17_80bpy"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/rime_pilgrim_mantle.tres" id="18_nxg4h"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/rime_pilgrim_robe.tres" id="19_fbnq5"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/rime_pilgrim_hose.tres" id="20_hsleq"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/rime_pilgrim_sandals.tres" id="21_c2e30"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/rime_sealskin_cape.tres" id="22_pjudx"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/rime_whitemaw_hood.tres" id="23_56h3l"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/rime_whitemaw_spaulders.tres" id="24_56ubk"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/rime_whitemaw_jerkin.tres" id="25_wh4fn"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/rime_whitemaw_leggings.tres" id="26_2orpx"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/rime_whitemaw_boots.tres" id="27_q8u6c"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/rime_skyweave_circlet.tres" id="28_5mfcy"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/rime_skyweave_mantle.tres" id="29_dka6e"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/rime_skyweave_robe.tres" id="30_x1ab2"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/rime_skyweave_leggings.tres" id="31_vjjv3"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/rime_skyweave_slippers.tres" id="32_tjxws"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/rime_aurora_cape.tres" id="33_i1pl1"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_book.gd" id="34_hkjiw"]
+
+[resource]
+script = ExtResource("34_hkjiw")
+id = &"rime_workbench"
+display_name = "Uff's Workbench"
+skill = &"leatherworking"
+greeting = "Sit by the stove. Try it on. Now you can't take it off, can you?"
+recipes = Array[ExtResource("1_o7sgl")]([ExtResource("2_yx804"), ExtResource("3_kobh5"), ExtResource("4_d784f"), ExtResource("5_mwiqw"), ExtResource("6_kv84w"), ExtResource("7_u1act"), ExtResource("8_hte1d"), ExtResource("9_awiow"), ExtResource("10_vhx5p"), ExtResource("11_aw2h2"), ExtResource("12_1tnyf"), ExtResource("13_w6pun"), ExtResource("14_e20h1"), ExtResource("15_5enmi"), ExtResource("16_b1qq6"), ExtResource("17_80bpy"), ExtResource("18_nxg4h"), ExtResource("19_fbnq5"), ExtResource("20_hsleq"), ExtResource("21_c2e30"), ExtResource("22_pjudx"), ExtResource("23_56h3l"), ExtResource("24_56ubk"), ExtResource("25_wh4fn"), ExtResource("26_2orpx"), ExtResource("27_q8u6c"), ExtResource("28_5mfcy"), ExtResource("29_dka6e"), ExtResource("30_x1ab2"), ExtResource("31_vjjv3"), ExtResource("32_tjxws"), ExtResource("33_i1pl1")])

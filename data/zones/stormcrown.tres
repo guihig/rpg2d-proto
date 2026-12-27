@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ZoneData" format=3]
+
+[ext_resource type="Script" path="res://src/world/overworld/zone_data.gd" id="1_b1y1c"]
+
+[resource]
+script = ExtResource("1_b1y1c")
+id = &"stormcrown"
+display_name = "Stormcrown"
+hearts = PackedVector3Array(-60, -100, 46, -16, -92, 40, -100, -112, 30)
+label = Vector2i(-52, -112)
+level_min = 22
+level_max = 25
+tint = Color(0.78, 0.82, 1.02, 1)
+fog = 0.2
+snow = 1.0

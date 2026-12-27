@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="MealData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="1_g8vo6"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="2_0fllm"]
+[ext_resource type="Script" path="res://src/items/cooking/meal_data.gd" id="3_nutkj"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gcs2h"]
+atlas = ExtResource("1_g8vo6")
+region = Rect2(128, 5104, 16, 16)
+
+[sub_resource type="Resource" id="Resource_6bk45"]
+script = ExtResource("2_0fllm")
+stat = &"defense"
+flat = 9.0
+
+[sub_resource type="Resource" id="Resource_5f6ce"]
+script = ExtResource("2_0fllm")
+stat = &"max_mp"
+flat = 12.0
+
+[resource]
+script = ExtResource("3_nutkj")
+modifiers = Array[ExtResource("2_0fllm")]([SubResource("Resource_6bk45"), SubResource("Resource_5f6ce")])
+id = &"widows_chowder"
+display_name = "Widow's Chowder"
+icon = SubResource("AtlasTexture_gcs2h")
+rarity = 2
+stack_size = 10
+value = 88
+description = "There is always one bowl too many. Leave it by the window."

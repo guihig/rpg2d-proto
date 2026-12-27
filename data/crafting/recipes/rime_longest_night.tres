@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_kfggp"]
+[ext_resource type="Resource" path="res://data/items/kingsilver_bar.tres" id="2_i6j7d"]
+[ext_resource type="Resource" path="res://data/items/skybloom.tres" id="3_i1ksa"]
+[ext_resource type="Resource" path="res://data/items/jacinth.tres" id="4_w7flf"]
+[ext_resource type="Resource" path="res://data/items/longest_night.tres" id="5_ho6t7"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_ullmg"]
+
+[sub_resource type="Resource" id="Resource_h3y2l"]
+script = ExtResource("1_kfggp")
+item = ExtResource("2_i6j7d")
+count = 4
+
+[sub_resource type="Resource" id="Resource_vnon3"]
+script = ExtResource("1_kfggp")
+item = ExtResource("3_i1ksa")
+count = 5
+
+[sub_resource type="Resource" id="Resource_m624s"]
+script = ExtResource("1_kfggp")
+item = ExtResource("4_w7flf")
+
+[resource]
+script = ExtResource("6_ullmg")
+id = &"rime_longest_night"
+output = ExtResource("5_ho6t7")
+ingredients = Array[ExtResource("1_kfggp")]([SubResource("Resource_h3y2l"), SubResource("Resource_vnon3"), SubResource("Resource_m624s")])
+gold_cost = 1300
+skill_level = 19
+xp = 1200

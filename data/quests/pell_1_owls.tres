@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_jhebw"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_5a88h"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="3_3yoec"]
+
+[sub_resource type="Resource" id="Resource_nqc4m"]
+script = ExtResource("1_jhebw")
+target = &"hushowl"
+count = 8
+label = "Hushowls grounded"
+
+[resource]
+script = ExtResource("3_3yoec")
+id = &"pell_1_owls"
+title = "Not a Sound"
+giver = "Brother Pell"
+objectives = Array[ExtResource("1_jhebw")]([SubResource("Resource_nqc4m")])
+offer_lines = PackedStringArray("Shh. ...Did you hear that? No. Exactly. That\'s an owl.", "They take the hats first. Then the pilgrims. I had a very good hat.", "Eight of them. If it suddenly gets very quiet, that isn\'t peace. Duck.")
+reminder_lines = PackedStringArray("Eight hushowls, over the Stair. They keep their distance and shed quills.")
+complete_lines = PackedStringArray("You found a hat! It isn\'t mine. Mine had a bell. ...Whose is this, then?")
+reward_gold = 620
+reward_xp = 1800
+reward_gear_rarity = 2
+reward_gear_tier = 3

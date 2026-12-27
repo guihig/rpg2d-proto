@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_cioau"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_8rhr3"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_ad8hf"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_7s02g"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_afegw"]
+atlas = ExtResource("2_8rhr3")
+region = Rect2(32, 5072, 16, 16)
+
+[sub_resource type="Resource" id="Resource_bdb1u"]
+script = ExtResource("3_ad8hf")
+stat = &"attack"
+flat = 14.0
+
+[sub_resource type="Resource" id="Resource_b5xdc"]
+script = ExtResource("3_ad8hf")
+stat = &"max_hp"
+flat = 10.0
+
+[resource]
+script = ExtResource("4_7s02g")
+weapon_type = &"hammer"
+modifiers = Array[ExtResource("3_ad8hf")]([SubResource("Resource_bdb1u"), SubResource("Resource_b5xdc")])
+affix_pool = ExtResource("1_cioau")
+tier = 3
+id = &"post_mallet"
+display_name = "Post Mallet"
+icon = SubResource("AtlasTexture_afegw")
+rarity = 1
+value = 60
+description = "For driving posts into ground that said no."

@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_53mbj"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_x422f"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_7akuk"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_fpnnp"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i61rk"]
+atlas = ExtResource("2_x422f")
+region = Rect2(160, 5088, 16, 16)
+
+[sub_resource type="Resource" id="Resource_odamd"]
+script = ExtResource("3_7akuk")
+stat = &"attack"
+flat = 23.0
+
+[sub_resource type="Resource" id="Resource_5rajo"]
+script = ExtResource("3_7akuk")
+stat = &"max_hp"
+flat = 24.0
+
+[sub_resource type="Resource" id="Resource_eskc6"]
+script = ExtResource("3_7akuk")
+stat = &"defense"
+flat = 5.0
+
+[resource]
+script = ExtResource("4_fpnnp")
+weapon_type = &"hammer"
+modifiers = Array[ExtResource("3_7akuk")]([SubResource("Resource_odamd"), SubResource("Resource_5rajo"), SubResource("Resource_eskc6")])
+affix_pool = ExtResource("1_53mbj")
+tier = 3
+id = &"avalanche_maul"
+display_name = "Avalanche"
+icon = SubResource("AtlasTexture_i61rk")
+rarity = 3
+value = 450
+description = "Somebody up there coughed."

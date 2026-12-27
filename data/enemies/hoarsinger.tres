@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Resource" path="res://data/loot_tables/hoarsinger.tres" id="1_drqb8"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_3yuo8"]
+[ext_resource type="Script" path="res://src/entities/enemies/enemy_data.gd" id="3_85cwc"]
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="4_4uet4"]
+[ext_resource type="Resource" path="res://data/spells/black_ice.tres" id="5_4uet4"]
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="5_bq1m4"]
+[ext_resource type="Resource" path="res://data/spells/hoar_hymn.tres" id="6_bq1m4"]
+[ext_resource type="Resource" path="res://data/spells/nip.tres" id="7_ted7k"]
+
+[sub_resource type="Resource" id="Resource_ted7k"]
+script = ExtResource("5_bq1m4")
+max_hp = 410
+attack = 7
+defense = 6
+move_speed = 38.0
+crit_chance = 0.0
+
+[resource]
+script = ExtResource("3_85cwc")
+id = &"hoarsinger"
+display_name = "Hoarsinger"
+roles = 4
+voice = &"folk"
+stats = SubResource("Resource_ted7k")
+xp = 54
+skill_xp_scale = 0.17
+level = 16
+loot_table = ExtResource("1_drqb8")
+gold_min = 13
+gold_max = 25
+gold_chance = 0.55
+aggro_range = 155.0
+leash_range = 260.0
+attack_range = 142.0
+attack_cooldown = 1.5
+preferred_distance = 100.0
+spells = Array[ExtResource("4_4uet4")]([ExtResource("5_4uet4"), ExtResource("6_bq1m4"), ExtResource("7_ted7k")])

@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_vvbxt"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_rhdv6"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_pjbdo"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_d1qhv"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a4njg"]
+atlas = ExtResource("2_rhdv6")
+region = Rect2(48, 5056, 16, 16)
+
+[sub_resource type="Resource" id="Resource_12ttq"]
+script = ExtResource("3_pjbdo")
+stat = &"defense"
+flat = 11.0
+
+[sub_resource type="Resource" id="Resource_nwfw0"]
+script = ExtResource("3_pjbdo")
+stat = &"attack"
+flat = 4.0
+
+[sub_resource type="Resource" id="Resource_cbb3q"]
+script = ExtResource("3_pjbdo")
+stat = &"crit_chance"
+flat = 0.03
+
+[resource]
+script = ExtResource("4_d1qhv")
+slot = 7
+modifiers = Array[ExtResource("3_pjbdo")]([SubResource("Resource_12ttq"), SubResource("Resource_nwfw0"), SubResource("Resource_cbb3q")])
+affix_pool = ExtResource("1_vvbxt")
+look = &"whitemaw_leggings"
+tier = 3
+id = &"whitemaw_leggings"
+display_name = "Whitemaw Leggings"
+icon = SubResource("AtlasTexture_a4njg")
+rarity = 3
+value = 450
+description = "For standing up slowly, to great effect."

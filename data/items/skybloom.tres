@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="1_8qqpg"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_y23by"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q8380"]
+atlas = ExtResource("1_8qqpg")
+region = Rect2(112, 5008, 16, 16)
+
+[resource]
+script = ExtResource("2_y23by")
+id = &"skybloom"
+display_name = "Skybloom"
+icon = SubResource("AtlasTexture_q8380")
+rarity = 2
+stack_size = 99
+value = 60
+description = "Opens at night, for whoever is looking up."

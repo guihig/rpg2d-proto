@@ -1,0 +1,1444 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/world/overworld/overworld.gd" id="overworld"]
+[ext_resource type="Script" path="res://src/world/overworld/zone_data.gd" id="zone_script"]
+[ext_resource type="Script" path="res://src/world/overworld/camp.gd" id="camp"]
+[ext_resource type="Script" path="res://src/world/overworld/waystone.gd" id="waystone"]
+[ext_resource type="Script" path="res://src/world/overworld/landmark.gd" id="landmark"]
+[ext_resource type="Script" path="res://src/world/overworld/gather_node.gd" id="gather"]
+[ext_resource type="Script" path="res://src/world/fishing/fishing_water.gd" id="fishing"]
+[ext_resource type="Script" path="res://src/world/overworld/rest_spot.gd" id="rest"]
+[ext_resource type="Script" path="res://src/world/lighting/flicker_light.gd" id="light"]
+[ext_resource type="Script" path="res://src/home/home_plot.gd" id="plot"]
+[ext_resource type="PackedScene" path="res://src/world/overworld/rimelands_map.tscn" id="map"]
+[ext_resource type="PackedScene" path="res://src/entities/player/player.tscn" id="player"]
+[ext_resource type="PackedScene" path="res://src/entities/npcs/npc.tscn" id="npc"]
+[ext_resource type="PackedScene" path="res://src/world/travel_gate.tscn" id="gate"]
+[ext_resource type="Script" path="res://src/world/overworld/ferry.gd" id="ferry"]
+[ext_resource type="Script" path="res://src/ui/world_map/sea_chart_screen.gd" id="sea_chart"]
+[ext_resource type="Script" path="res://src/combat/projectiles/projectile_pool.gd" id="pool"]
+[ext_resource type="PackedScene" path="res://src/ui/hud/hud.tscn" id="hud"]
+[ext_resource type="PackedScene" path="res://src/ui/inventory/inventory_screen.tscn" id="inventory"]
+[ext_resource type="Script" path="res://src/ui/shop/shop_screen.gd" id="shop"]
+[ext_resource type="Script" path="res://src/ui/stash/stash_screen.gd" id="stash"]
+[ext_resource type="Script" path="res://src/ui/crafting/craft_screen.gd" id="craft"]
+[ext_resource type="Script" path="res://src/ui/world_map/world_map_screen.gd" id="world_map"]
+[ext_resource type="Resource" path="res://data/shops/rime_merchant.tres" id="shop_data"]
+[ext_resource type="Resource" path="res://data/crafting/rime_forge.tres" id="forge_data"]
+[ext_resource type="Resource" path="res://data/crafting/rime_cauldron.tres" id="cauldron_data"]
+[ext_resource type="Resource" path="res://data/crafting/rime_workbench.tres" id="workbench_data"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="sheet"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/scenery.png" id="scenery"]
+[ext_resource type="Resource" path="res://data/zones/thawmouth.tres" id="zone_thawmouth"]
+[ext_resource type="Resource" path="res://data/zones/pinefall.tres" id="zone_pinefall"]
+[ext_resource type="Resource" path="res://data/zones/glasswater.tres" id="zone_glasswater"]
+[ext_resource type="Resource" path="res://data/zones/white_stair.tres" id="zone_white_stair"]
+[ext_resource type="Resource" path="res://data/zones/stormcrown.tres" id="zone_stormcrown"]
+[ext_resource type="Resource" path="res://data/gathering/frostberry.tres" id="gather_frostberry"]
+[ext_resource type="Resource" path="res://data/gathering/red_gold_vein.tres" id="gather_red_gold_vein"]
+[ext_resource type="Resource" path="res://data/gathering/wolfram_vein.tres" id="gather_wolfram_vein"]
+[ext_resource type="Resource" path="res://data/gathering/amber_vein.tres" id="gather_amber_vein"]
+[ext_resource type="Resource" path="res://data/gathering/glasswort.tres" id="gather_glasswort"]
+[ext_resource type="Resource" path="res://data/gathering/kingsilver_vein.tres" id="gather_kingsilver_vein"]
+[ext_resource type="Resource" path="res://data/gathering/hushmoss.tres" id="gather_hushmoss"]
+[ext_resource type="Resource" path="res://data/gathering/skybloom.tres" id="gather_skybloom"]
+[ext_resource type="Resource" path="res://data/gathering/fish_cod.tres" id="gather_fish_cod"]
+[ext_resource type="Resource" path="res://data/gathering/fish_char.tres" id="gather_fish_char"]
+[ext_resource type="Resource" path="res://data/gathering/fish_pike.tres" id="gather_fish_pike"]
+[ext_resource type="Resource" path="res://data/gathering/fish_burbot.tres" id="gather_fish_burbot"]
+[ext_resource type="PackedScene" path="res://src/entities/enemies/woolram.tscn" id="enemy_woolram"]
+[ext_resource type="PackedScene" path="res://src/entities/enemies/snowkin.tscn" id="enemy_snowkin"]
+[ext_resource type="PackedScene" path="res://src/entities/enemies/hoarsinger.tscn" id="enemy_hoarsinger"]
+[ext_resource type="PackedScene" path="res://src/entities/enemies/floetusk.tscn" id="enemy_floetusk"]
+[ext_resource type="PackedScene" path="res://src/entities/enemies/harpooner.tscn" id="enemy_harpooner"]
+[ext_resource type="PackedScene" path="res://src/entities/enemies/lampwidow.tscn" id="enemy_lampwidow"]
+[ext_resource type="PackedScene" path="res://src/entities/enemies/hushowl.tscn" id="enemy_hushowl"]
+[ext_resource type="PackedScene" path="res://src/entities/enemies/stair_pilgrim.tscn" id="enemy_stair_pilgrim"]
+[ext_resource type="PackedScene" path="res://src/entities/enemies/bellmonk.tscn" id="enemy_bellmonk"]
+[ext_resource type="PackedScene" path="res://src/entities/enemies/snowmaw.tscn" id="enemy_snowmaw"]
+[ext_resource type="PackedScene" path="res://src/entities/enemies/winterguard.tscn" id="enemy_winterguard"]
+[ext_resource type="PackedScene" path="res://src/entities/enemies/skyweaver.tscn" id="enemy_skyweaver"]
+
+[sub_resource type="AtlasTexture" id="tex_Forge"]
+atlas = ExtResource("sheet")
+region = Rect2(32, 96, 16, 16)
+
+[sub_resource type="AtlasTexture" id="tex_Workbench"]
+atlas = ExtResource("sheet")
+region = Rect2(240, 1984, 16, 16)
+
+[sub_resource type="AtlasTexture" id="tex_Cauldron"]
+atlas = ExtResource("sheet")
+region = Rect2(160, 480, 16, 16)
+
+[sub_resource type="AtlasTexture" id="tex_StashChest"]
+atlas = ExtResource("sheet")
+region = Rect2(80, 112, 16, 16)
+
+[node name="Overworld" type="Node2D"]
+script = ExtResource("overworld")
+land = &"rimelands"
+merchant_shop = ExtResource("shop_data")
+forge_recipes = ExtResource("forge_data")
+cauldron_recipes = ExtResource("cauldron_data")
+workbench_recipes = ExtResource("workbench_data")
+zones = Array[ExtResource("zone_script")]([ExtResource("zone_thawmouth"), ExtResource("zone_pinefall"), ExtResource("zone_glasswater"), ExtResource("zone_white_stair"), ExtResource("zone_stormcrown")])
+
+[node name="World" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="Map" parent="World" instance=ExtResource("map")]
+
+[node name="Player" parent="World" instance=ExtResource("player")]
+position = Vector2(328.0, 184.0)
+
+[node name="Merchant" parent="World" instance=ExtResource("npc")]
+position = Vector2(168.0, 136.0)
+display_name = "Bodil Kettleworth"
+sheet_row = 95
+prompt = "Trade"
+
+[node name="Harbormaster" parent="World" instance=ExtResource("npc")]
+position = Vector2(456.0, 190.0)
+display_name = "Harbormaster Eskil"
+sheet_row = 96
+flip = true
+lines = PackedStringArray("Thawmouth. The water's hot, the rest isn't. Come in, and shut the... well. Come in.", "Winter came for a visit, forty years ago. We gave it the good chair. Nobody dares ask.")
+
+[node name="Smith" parent="World" instance=ExtResource("npc")]
+position = Vector2(424.0, 152.0)
+display_name = "Runa Coldhammer"
+sheet_row = 97
+flip = true
+lines = PackedStringArray("I heat it, I hit it, I hold it out of the window. Best temper in the world.", "Kingsilver rings when it's cold. Up on the Stair it never stops ringing.")
+
+[node name="Forge" parent="World" instance=ExtResource("npc")]
+position = Vector2(408.0, 152.0)
+display_name = "Forge"
+texture = SubResource("tex_Forge")
+prompt = "Craft"
+bob = false
+
+[node name="Tanner" parent="World" instance=ExtResource("npc")]
+position = Vector2(360.0, 88.0)
+display_name = "Grandfather Uff"
+sheet_row = 98
+lines = PackedStringArray("A woolram gives you its fleece if you ask. After you've knocked it over, mostly.", "My grandmother had a coat of snowmaw. It bit people. Lovely coat.")
+
+[node name="Workbench" parent="World" instance=ExtResource("npc")]
+position = Vector2(376.0, 88.0)
+display_name = "Workbench"
+texture = SubResource("tex_Workbench")
+prompt = "Craft"
+bob = false
+
+[node name="Alchemist" parent="World" instance=ExtResource("npc")]
+position = Vector2(120.0, 248.0)
+display_name = "Sister Fennika"
+sheet_row = 99
+lines = PackedStringArray("Doctor's orders: in the pool until your fingers wrinkle, then something hot.", "Frostberries taste of nothing until you swallow. Then they taste of July.")
+
+[node name="Cauldron" parent="World" instance=ExtResource("npc")]
+position = Vector2(136.0, 248.0)
+display_name = "Cauldron"
+texture = SubResource("tex_Cauldron")
+prompt = "Brew"
+bob = false
+
+[node name="StashChest" parent="World" instance=ExtResource("npc")]
+position = Vector2(312.0, 232.0)
+display_name = "Stash"
+texture = SubResource("tex_StashChest")
+prompt = "Open"
+bob = false
+
+[node name="Foreman" parent="World" instance=ExtResource("npc")]
+position = Vector2(-760.0, 384.0)
+display_name = "Foreman Halla"
+sheet_row = 100
+lines = PackedStringArray("We cut it, we stack it, we burn it. Then we go and cut some more. It's a living.", "If the snow throws something at you, throw something back. It respects that.")
+
+[node name="Fisher" parent="World" instance=ExtResource("npc")]
+position = Vector2(-1088.0, -320.0)
+display_name = "Fisher Aslaug"
+sheet_row = 101
+lines = PackedStringArray("Ten holes, ten huts, ten families. One lamp for each boat that isn't back.", "Walk where it's white. Where it's dark, that isn't ice, that's an opinion.")
+
+[node name="Pilgrim" parent="World" instance=ExtResource("npc")]
+position = Vector2(-2776.0, -768.0)
+display_name = "Brother Pell"
+sheet_row = 102
+lines = PackedStringArray("Four thousand steps. I'm on two thousand and six. I sat down for a moment. In spring.", "Don't clap up here. Don't sneeze. If you must sing, sing down.")
+
+[node name="StoveKeeper" parent="World" instance=ExtResource("npc")]
+position = Vector2(-1208.0, -1504.0)
+display_name = "Stove-Keeper Yrsa"
+sheet_row = 103
+lines = PackedStringArray("This stove has burned for forty years. It's a lot of wood. It's a lot of forty years.", "The lights? That's what's on the other side. You're not supposed to see it from here.")
+
+[node name="Camp1" type="Node2D" parent="World"]
+position = Vector2(-344.0, 328.0)
+script = ExtResource("camp")
+members = Array[PackedScene]([ExtResource("enemy_woolram"), ExtResource("enemy_woolram")])
+level = 14
+
+[node name="Camp2" type="Node2D" parent="World"]
+position = Vector2(-88.0, 456.0)
+script = ExtResource("camp")
+members = Array[PackedScene]([ExtResource("enemy_woolram"), ExtResource("enemy_woolram")])
+level = 14
+
+[node name="Camp3" type="Node2D" parent="World"]
+position = Vector2(328.0, 520.0)
+script = ExtResource("camp")
+members = Array[PackedScene]([ExtResource("enemy_woolram"), ExtResource("enemy_woolram")])
+level = 14
+
+[node name="Camp4" type="Node2D" parent="World"]
+position = Vector2(-472.0, 648.0)
+script = ExtResource("camp")
+members = Array[PackedScene]([ExtResource("enemy_snowkin"), ExtResource("enemy_woolram")])
+level = 14
+
+[node name="Camp5" type="Node2D" parent="World"]
+position = Vector2(72.0, -408.0)
+script = ExtResource("camp")
+members = Array[PackedScene]([ExtResource("enemy_woolram")])
+level = 14
+
+[node name="Camp6" type="Node2D" parent="World"]
+position = Vector2(-424.0, -152.0)
+script = ExtResource("camp")
+members = Array[PackedScene]([ExtResource("enemy_woolram"), ExtResource("enemy_snowkin")])
+level = 14
+
+[node name="Camp7" type="Node2D" parent="World"]
+position = Vector2(-536.0, 968.0)
+script = ExtResource("camp")
+members = Array[PackedScene]([ExtResource("enemy_snowkin"), ExtResource("enemy_snowkin")])
+level = 15
+
+[node name="Camp8" type="Node2D" parent="World"]
+position = Vector2(-1048.0, 360.0)
+script = ExtResource("camp")
+members = Array[PackedScene]([ExtResource("enemy_woolram"), ExtResource("enemy_snowkin"), ExtResource("enemy_snowkin")])
+level = 15
+
+[node name="Camp9" type="Node2D" parent="World"]
+position = Vector2(-1240.0, 712.0)
+script = ExtResource("camp")
+members = Array[PackedScene]([ExtResource("enemy_snowkin"), ExtResource("enemy_snowkin"), ExtResource("enemy_snowkin")])
+level = 15
+
+[node name="Camp10" type="Node2D" parent="World"]
+position = Vector2(-824.0, 680.0)
+script = ExtResource("camp")
+members = Array[PackedScene]([ExtResource("enemy_snowkin"), ExtResource("enemy_woolram"), ExtResource("enemy_snowkin")])
+level = 15
+
+[node name="Camp11" type="Node2D" parent="World"]
+position = Vector2(-408.0, 120.0)
+script = ExtResource("camp")
+members = Array[PackedScene]([ExtResource("enemy_snowkin"), ExtResource("enemy_woolram")])
+level = 15
+
+[node name="Camp12" type="Node2D" parent="World"]
+position = Vector2(-1528.0, 744.0)
+script = ExtResource("camp")
+members = Array[PackedScene]([ExtResource("enemy_hoarsinger"), ExtResource("enemy_snowkin"), ExtResource("enemy_snowkin")])
+level = 16
+
+[node name="Camp13" type="Node2D" parent="World"]
+position = Vector2(-1912.0, 648.0)
+script = ExtResource("camp")
+members = Array[PackedScene]([ExtResource("enemy_hoarsinger"), ExtResource("enemy_woolram")])
+level = 16
+
+[node name="Camp14" type="Node2D" parent="World"]
+position = Vector2(-1656.0, 424.0)
+script = ExtResource("camp")
+members = Array[PackedScene]([ExtResource("enemy_hoarsinger"), ExtResource("enemy_snowkin"), ExtResource("enemy_woolram")])
+level = 16
+
+[node name="Camp15" type="Node2D" parent="World"]
+position = Vector2(-2328.0, 584.0)
+script = ExtResource("camp")
+members = Array[PackedScene]([ExtResource("enemy_hoarsinger"), ExtResource("enemy_snowkin"), ExtResource("enemy_snowkin")])
+level = 16
+
+[node name="Camp16" type="Node2D" parent="World"]
+position = Vector2(-2040.0, 264.0)
+script = ExtResource("camp")
+members = Array[PackedScene]([ExtResource("enemy_hoarsinger"), ExtResource("enemy_woolram")])
+level = 17
+
+[node name="Camp17" type="Node2D" parent="World"]
+position = Vector2(-1656.0, 136.0)
+script = ExtResource("camp")
+members = Array[PackedScene]([ExtResource("enemy_hoarsinger"), ExtResource("enemy_woolram"), ExtResource("enemy_snowkin")])
+level = 17
+
+[node name="Camp18" type="Node2D" parent="World"]
+position = Vector2(-664.0, 600.0)
+script = ExtResource("camp")
+members = Array[PackedScene]([ExtResource("enemy_woolram"), ExtResource("enemy_snowkin"), ExtResource("enemy_snowkin")])
+level = 15
+
+[node name="Camp19" type="Node2D" parent="World"]
+position = Vector2(-280.0, 488.0)
+script = ExtResource("camp")
+members = Array[PackedScene]([ExtResource("enemy_woolram"), ExtResource("enemy_woolram")])
+level = 14
+
+[node name="Camp20" type="Node2D" parent="World"]
+position = Vector2(-1048.0, 744.0)
+script = ExtResource("camp")
+members = Array[PackedScene]([ExtResource("enemy_snowkin"), ExtResource("enemy_snowkin")])
+level = 15
+
+[node name="Camp21" type="Node2D" parent="World"]
+position = Vector2(-1464.0, 424.0)
+script = ExtResource("camp")
+members = Array[PackedScene]([ExtResource("enemy_hoarsinger"), ExtResource("enemy_woolram")])
+level = 16
+
+[node name="Camp22" type="Node2D" parent="World"]
+position = Vector2(-376.0, -568.0)
+script = ExtResource("camp")
+members = Array[PackedScene]([ExtResource("enemy_floetusk")])
+level = 17
+
+[node name="Camp23" type="Node2D" parent="World"]
+position = Vector2(-632.0, -312.0)
+script = ExtResource("camp")
+members = Array[PackedScene]([ExtResource("enemy_floetusk")])
+level = 17
+
+[node name="Camp24" type="Node2D" parent="World"]
+position = Vector2(-1272.0, -120.0)
+script = ExtResource("camp")
+members = Array[PackedScene]([ExtResource("enemy_floetusk"), ExtResource("enemy_harpooner")])
+level = 17
+
+[node name="Camp25" type="Node2D" parent="World"]
+position = Vector2(-888.0, -760.0)
+script = ExtResource("camp")
+members = Array[PackedScene]([ExtResource("enemy_floetusk"), ExtResource("enemy_harpooner")])
+level = 18
+
+[node name="Camp26" type="Node2D" parent="World"]
+position = Vector2(-1208.0, -600.0)
+script = ExtResource("camp")
+members = Array[PackedScene]([ExtResource("enemy_harpooner"), ExtResource("enemy_harpooner")])
+level = 18
+
+[node name="Camp27" type="Node2D" parent="World"]
+position = Vector2(-1560.0, -728.0)
+script = ExtResource("camp")
+members = Array[PackedScene]([ExtResource("enemy_floetusk"), ExtResource("enemy_floetusk")])
+level = 18
+
+[node name="Camp28" type="Node2D" parent="World"]
+position = Vector2(-1656.0, -472.0)
+script = ExtResource("camp")
+members = Array[PackedScene]([ExtResource("enemy_floetusk"), ExtResource("enemy_harpooner")])
+level = 18
+
+[node name="Camp29" type="Node2D" parent="World"]
+position = Vector2(-1816.0, -88.0)
+script = ExtResource("camp")
+members = Array[PackedScene]([ExtResource("enemy_floetusk"), ExtResource("enemy_harpooner"), ExtResource("enemy_harpooner")])
+level = 18
+
+[node name="Camp30" type="Node2D" parent="World"]
+position = Vector2(-1144.0, -984.0)
+script = ExtResource("camp")
+members = Array[PackedScene]([ExtResource("enemy_lampwidow"), ExtResource("enemy_floetusk")])
+level = 19
+
+[node name="Camp31" type="Node2D" parent="World"]
+position = Vector2(-312.0, -760.0)
+script = ExtResource("camp")
+members = Array[PackedScene]([ExtResource("enemy_lampwidow"), ExtResource("enemy_harpooner")])
+level = 19
+
+[node name="Camp32" type="Node2D" parent="World"]
+position = Vector2(-1784.0, -760.0)
+script = ExtResource("camp")
+members = Array[PackedScene]([ExtResource("enemy_lampwidow"), ExtResource("enemy_floetusk")])
+level = 19
+
+[node name="Camp33" type="Node2D" parent="World"]
+position = Vector2(-2136.0, -376.0)
+script = ExtResource("camp")
+members = Array[PackedScene]([ExtResource("enemy_lampwidow"), ExtResource("enemy_harpooner"), ExtResource("enemy_floetusk")])
+level = 20
+
+[node name="Camp34" type="Node2D" parent="World"]
+position = Vector2(-56.0, -824.0)
+script = ExtResource("camp")
+members = Array[PackedScene]([ExtResource("enemy_lampwidow"), ExtResource("enemy_harpooner"), ExtResource("enemy_harpooner")])
+level = 20
+
+[node name="Camp35" type="Node2D" parent="World"]
+position = Vector2(-1272.0, -520.0)
+script = ExtResource("camp")
+members = Array[PackedScene]([ExtResource("enemy_floetusk"), ExtResource("enemy_harpooner")])
+level = 18
+
+[node name="Camp36" type="Node2D" parent="World"]
+position = Vector2(-856.0, -56.0)
+script = ExtResource("camp")
+members = Array[PackedScene]([ExtResource("enemy_floetusk"), ExtResource("enemy_floetusk")])
+level = 17
+
+[node name="Camp37" type="Node2D" parent="World"]
+position = Vector2(-1880.0, -440.0)
+script = ExtResource("camp")
+members = Array[PackedScene]([ExtResource("enemy_floetusk"), ExtResource("enemy_harpooner")])
+level = 18
+
+[node name="Camp38" type="Node2D" parent="World"]
+position = Vector2(-872.0, -600.0)
+script = ExtResource("camp")
+members = Array[PackedScene]([ExtResource("enemy_lampwidow"), ExtResource("enemy_floetusk")])
+level = 19
+
+[node name="Camp39" type="Node2D" parent="World"]
+position = Vector2(-2552.0, -24.0)
+script = ExtResource("camp")
+members = Array[PackedScene]([ExtResource("enemy_hushowl")])
+level = 20
+
+[node name="Camp40" type="Node2D" parent="World"]
+position = Vector2(-2808.0, -248.0)
+script = ExtResource("camp")
+members = Array[PackedScene]([ExtResource("enemy_hushowl"), ExtResource("enemy_hushowl")])
+level = 20
+
+[node name="Camp41" type="Node2D" parent="World"]
+position = Vector2(-3128.0, 72.0)
+script = ExtResource("camp")
+members = Array[PackedScene]([ExtResource("enemy_stair_pilgrim")])
+level = 21
+
+[node name="Camp42" type="Node2D" parent="World"]
+position = Vector2(-2872.0, 328.0)
+script = ExtResource("camp")
+members = Array[PackedScene]([ExtResource("enemy_stair_pilgrim"), ExtResource("enemy_hushowl")])
+level = 21
+
+[node name="Camp43" type="Node2D" parent="World"]
+position = Vector2(-2392.0, -440.0)
+script = ExtResource("camp")
+members = Array[PackedScene]([ExtResource("enemy_stair_pilgrim"), ExtResource("enemy_stair_pilgrim")])
+level = 21
+
+[node name="Camp44" type="Node2D" parent="World"]
+position = Vector2(-2968.0, -568.0)
+script = ExtResource("camp")
+members = Array[PackedScene]([ExtResource("enemy_hushowl"), ExtResource("enemy_hushowl")])
+level = 21
+
+[node name="Camp45" type="Node2D" parent="World"]
+position = Vector2(-2456.0, -824.0)
+script = ExtResource("camp")
+members = Array[PackedScene]([ExtResource("enemy_stair_pilgrim"), ExtResource("enemy_hushowl")])
+level = 21
+
+[node name="Camp46" type="Node2D" parent="World"]
+position = Vector2(-3032.0, -920.0)
+script = ExtResource("camp")
+members = Array[PackedScene]([ExtResource("enemy_bellmonk"), ExtResource("enemy_hushowl")])
+level = 22
+
+[node name="Camp47" type="Node2D" parent="World"]
+position = Vector2(-2808.0, -1048.0)
+script = ExtResource("camp")
+members = Array[PackedScene]([ExtResource("enemy_bellmonk"), ExtResource("enemy_stair_pilgrim")])
+level = 22
+
+[node name="Camp48" type="Node2D" parent="World"]
+position = Vector2(-3128.0, -1144.0)
+script = ExtResource("camp")
+members = Array[PackedScene]([ExtResource("enemy_bellmonk"), ExtResource("enemy_stair_pilgrim"), ExtResource("enemy_hushowl")])
+level = 22
+
+[node name="Camp49" type="Node2D" parent="World"]
+position = Vector2(-2360.0, -1144.0)
+script = ExtResource("camp")
+members = Array[PackedScene]([ExtResource("enemy_stair_pilgrim"), ExtResource("enemy_stair_pilgrim")])
+level = 22
+
+[node name="Camp50" type="Node2D" parent="World"]
+position = Vector2(-2616.0, -1464.0)
+script = ExtResource("camp")
+members = Array[PackedScene]([ExtResource("enemy_bellmonk"), ExtResource("enemy_stair_pilgrim")])
+level = 22
+
+[node name="Camp51" type="Node2D" parent="World"]
+position = Vector2(-2232.0, -1656.0)
+script = ExtResource("camp")
+members = Array[PackedScene]([ExtResource("enemy_bellmonk"), ExtResource("enemy_stair_pilgrim"), ExtResource("enemy_hushowl")])
+level = 23
+
+[node name="Camp52" type="Node2D" parent="World"]
+position = Vector2(-2040.0, -952.0)
+script = ExtResource("camp")
+members = Array[PackedScene]([ExtResource("enemy_hushowl"), ExtResource("enemy_hushowl")])
+level = 21
+
+[node name="Camp53" type="Node2D" parent="World"]
+position = Vector2(-2840.0, -920.0)
+script = ExtResource("camp")
+members = Array[PackedScene]([ExtResource("enemy_stair_pilgrim"), ExtResource("enemy_hushowl")])
+level = 21
+
+[node name="Camp54" type="Node2D" parent="World"]
+position = Vector2(-2552.0, -584.0)
+script = ExtResource("camp")
+members = Array[PackedScene]([ExtResource("enemy_stair_pilgrim"), ExtResource("enemy_stair_pilgrim")])
+level = 21
+
+[node name="Camp55" type="Node2D" parent="World"]
+position = Vector2(-2296.0, -952.0)
+script = ExtResource("camp")
+members = Array[PackedScene]([ExtResource("enemy_bellmonk"), ExtResource("enemy_stair_pilgrim")])
+level = 22
+
+[node name="Camp56" type="Node2D" parent="World"]
+position = Vector2(-2712.0, -1336.0)
+script = ExtResource("camp")
+members = Array[PackedScene]([ExtResource("enemy_bellmonk"), ExtResource("enemy_hushowl")])
+level = 22
+
+[node name="Camp57" type="Node2D" parent="World"]
+position = Vector2(-2840.0, 168.0)
+script = ExtResource("camp")
+members = Array[PackedScene]([ExtResource("enemy_stair_pilgrim")])
+level = 21
+
+[node name="Camp58" type="Node2D" parent="World"]
+position = Vector2(-824.0, -1208.0)
+script = ExtResource("camp")
+members = Array[PackedScene]([ExtResource("enemy_snowmaw")])
+level = 22
+
+[node name="Camp59" type="Node2D" parent="World"]
+position = Vector2(-1272.0, -1864.0)
+script = ExtResource("camp")
+members = Array[PackedScene]([ExtResource("enemy_snowmaw")])
+level = 22
+
+[node name="Camp60" type="Node2D" parent="World"]
+position = Vector2(-1752.0, -1368.0)
+script = ExtResource("camp")
+members = Array[PackedScene]([ExtResource("enemy_snowmaw"), ExtResource("enemy_snowmaw")])
+level = 22
+
+[node name="Camp61" type="Node2D" parent="World"]
+position = Vector2(-1592.0, -1560.0)
+script = ExtResource("camp")
+members = Array[PackedScene]([ExtResource("enemy_snowmaw")])
+level = 22
+
+[node name="Camp62" type="Node2D" parent="World"]
+position = Vector2(-856.0, -1432.0)
+script = ExtResource("camp")
+members = Array[PackedScene]([ExtResource("enemy_snowmaw"), ExtResource("enemy_snowmaw")])
+level = 23
+
+[node name="Camp63" type="Node2D" parent="World"]
+position = Vector2(-568.0, -1368.0)
+script = ExtResource("camp")
+members = Array[PackedScene]([ExtResource("enemy_winterguard")])
+level = 23
+
+[node name="Camp64" type="Node2D" parent="World"]
+position = Vector2(-1400.0, -2040.0)
+script = ExtResource("camp")
+members = Array[PackedScene]([ExtResource("enemy_skyweaver"), ExtResource("enemy_snowmaw")])
+level = 23
+
+[node name="Camp65" type="Node2D" parent="World"]
+position = Vector2(-952.0, -1784.0)
+script = ExtResource("camp")
+members = Array[PackedScene]([ExtResource("enemy_winterguard"), ExtResource("enemy_skyweaver")])
+level = 23
+
+[node name="Camp66" type="Node2D" parent="World"]
+position = Vector2(-216.0, -1304.0)
+script = ExtResource("camp")
+members = Array[PackedScene]([ExtResource("enemy_skyweaver"), ExtResource("enemy_snowmaw")])
+level = 23
+
+[node name="Camp67" type="Node2D" parent="World"]
+position = Vector2(72.0, -1272.0)
+script = ExtResource("camp")
+members = Array[PackedScene]([ExtResource("enemy_snowmaw"), ExtResource("enemy_snowmaw")])
+level = 23
+
+[node name="Camp68" type="Node2D" parent="World"]
+position = Vector2(-2008.0, -1784.0)
+script = ExtResource("camp")
+members = Array[PackedScene]([ExtResource("enemy_winterguard"), ExtResource("enemy_snowmaw")])
+level = 24
+
+[node name="Camp69" type="Node2D" parent="World"]
+position = Vector2(-1048.0, -2040.0)
+script = ExtResource("camp")
+members = Array[PackedScene]([ExtResource("enemy_skyweaver"), ExtResource("enemy_skyweaver")])
+level = 24
+
+[node name="Camp70" type="Node2D" parent="World"]
+position = Vector2(392.0, -1304.0)
+script = ExtResource("camp")
+members = Array[PackedScene]([ExtResource("enemy_winterguard"), ExtResource("enemy_skyweaver")])
+level = 24
+
+[node name="Camp71" type="Node2D" parent="World"]
+position = Vector2(-88.0, -1880.0)
+script = ExtResource("camp")
+members = Array[PackedScene]([ExtResource("enemy_winterguard"), ExtResource("enemy_skyweaver"), ExtResource("enemy_snowmaw")])
+level = 24
+
+[node name="Camp72" type="Node2D" parent="World"]
+position = Vector2(328.0, -1656.0)
+script = ExtResource("camp")
+members = Array[PackedScene]([ExtResource("enemy_winterguard"), ExtResource("enemy_skyweaver")])
+level = 25
+
+[node name="Camp73" type="Node2D" parent="World"]
+position = Vector2(-664.0, -1496.0)
+script = ExtResource("camp")
+members = Array[PackedScene]([ExtResource("enemy_snowmaw"), ExtResource("enemy_snowmaw")])
+level = 23
+
+[node name="Camp74" type="Node2D" parent="World"]
+position = Vector2(-504.0, -1560.0)
+script = ExtResource("camp")
+members = Array[PackedScene]([ExtResource("enemy_skyweaver"), ExtResource("enemy_snowmaw")])
+level = 23
+
+[node name="Camp75" type="Node2D" parent="World"]
+position = Vector2(-56.0, -1528.0)
+script = ExtResource("camp")
+members = Array[PackedScene]([ExtResource("enemy_snowmaw"), ExtResource("enemy_snowmaw")])
+level = 23
+
+[node name="Camp76" type="Node2D" parent="World"]
+position = Vector2(-1112.0, -1816.0)
+script = ExtResource("camp")
+members = Array[PackedScene]([ExtResource("enemy_winterguard"), ExtResource("enemy_snowmaw")])
+level = 23
+
+[node name="Camp77" type="Node2D" parent="World"]
+position = Vector2(-632.0, 200.0)
+script = ExtResource("camp")
+members = Array[PackedScene]([ExtResource("enemy_hoarsinger"), ExtResource("enemy_hoarsinger")])
+level = 16
+night_only = true
+
+[node name="Camp78" type="Node2D" parent="World"]
+position = Vector2(-1464.0, -280.0)
+script = ExtResource("camp")
+members = Array[PackedScene]([ExtResource("enemy_lampwidow"), ExtResource("enemy_lampwidow"), ExtResource("enemy_harpooner")])
+level = 19
+night_only = true
+
+[node name="Camp79" type="Node2D" parent="World"]
+position = Vector2(-2328.0, 72.0)
+script = ExtResource("camp")
+members = Array[PackedScene]([ExtResource("enemy_bellmonk"), ExtResource("enemy_hushowl"), ExtResource("enemy_hushowl")])
+level = 22
+night_only = true
+
+[node name="Camp80" type="Node2D" parent="World"]
+position = Vector2(-504.0, -1624.0)
+script = ExtResource("camp")
+members = Array[PackedScene]([ExtResource("enemy_winterguard"), ExtResource("enemy_skyweaver"), ExtResource("enemy_skyweaver")])
+level = 24
+night_only = true
+
+[node name="Camp81" type="Node2D" parent="World"]
+position = Vector2(-1624.0, 568.0)
+script = ExtResource("camp")
+members = Array[PackedScene]([ExtResource("enemy_woolram"), ExtResource("enemy_snowkin")])
+level = 16
+route = PackedVector2Array(-1496.0, 584.0, -1624.0, 568.0, -1768.0, 552.0)
+
+[node name="Camp82" type="Node2D" parent="World"]
+position = Vector2(-1784.0, -344.0)
+script = ExtResource("camp")
+members = Array[PackedScene]([ExtResource("enemy_floetusk"), ExtResource("enemy_harpooner")])
+level = 19
+route = PackedVector2Array(-1624.0, -312.0, -1784.0, -344.0, -2040.0, -248.0)
+
+[node name="Camp83" type="Node2D" parent="World"]
+position = Vector2(-984.0, -920.0)
+script = ExtResource("camp")
+members = Array[PackedScene]([ExtResource("enemy_harpooner"), ExtResource("enemy_lampwidow")])
+level = 20
+route = PackedVector2Array(-1016.0, -696.0, -984.0, -920.0, -952.0, -1112.0)
+
+[node name="Camp84" type="Node2D" parent="World"]
+position = Vector2(-2712.0, -408.0)
+script = ExtResource("camp")
+members = Array[PackedScene]([ExtResource("enemy_hushowl"), ExtResource("enemy_stair_pilgrim")])
+level = 21
+route = PackedVector2Array(-2616.0, -312.0, -2712.0, -408.0, -2808.0, -504.0)
+
+[node name="Camp85" type="Node2D" parent="World"]
+position = Vector2(-1784.0, -1528.0)
+script = ExtResource("camp")
+members = Array[PackedScene]([ExtResource("enemy_winterguard"), ExtResource("enemy_snowmaw")])
+level = 24
+route = PackedVector2Array(-1624.0, -1496.0, -1784.0, -1528.0, -2008.0, -1448.0)
+
+[node name="WaystoneThawmouth" type="Node2D" parent="World"]
+position = Vector2(360.0, 232.0)
+script = ExtResource("waystone")
+id = &"thawmouth"
+title = "Thawmouth Waystone"
+known_from_start = true
+
+[node name="WaystoneStovewood" type="Node2D" parent="World"]
+position = Vector2(-808.0, 312.0)
+script = ExtResource("waystone")
+id = &"stovewood"
+title = "Stovewood Waystone"
+
+[node name="WaystoneKettleBridge" type="Node2D" parent="World"]
+position = Vector2(-1528.0, 536.0)
+script = ExtResource("waystone")
+id = &"kettle_bridge"
+title = "Kettle Bridge Waystone"
+
+[node name="WaystoneTenhole" type="Node2D" parent="World"]
+position = Vector2(-1000.0, -328.0)
+script = ExtResource("waystone")
+id = &"tenhole"
+title = "Tenhole Waystone"
+
+[node name="WaystoneBreathingHole" type="Node2D" parent="World"]
+position = Vector2(-792.0, -488.0)
+script = ExtResource("waystone")
+id = &"breathing_hole"
+title = "Breathing Hole Waystone"
+
+[node name="WaystoneStairFoot" type="Node2D" parent="World"]
+position = Vector2(-2344.0, -216.0)
+script = ExtResource("waystone")
+id = &"stair_foot"
+title = "Stairfoot Waystone"
+
+[node name="WaystoneHalfway" type="Node2D" parent="World"]
+position = Vector2(-2792.0, -680.0)
+script = ExtResource("waystone")
+id = &"halfway"
+title = "Halfway Waystone"
+
+[node name="WaystoneStairShrine" type="Node2D" parent="World"]
+position = Vector2(-2600.0, -1160.0)
+script = ExtResource("waystone")
+id = &"stair_shrine"
+title = "Shrine Waystone"
+
+[node name="WaystoneLastfire" type="Node2D" parent="World"]
+position = Vector2(-1144.0, -1512.0)
+script = ExtResource("waystone")
+id = &"lastfire"
+title = "Lastfire Waystone"
+
+[node name="WaystoneWinterDoor" type="Node2D" parent="World"]
+position = Vector2(-392.0, -1720.0)
+script = ExtResource("waystone")
+id = &"winter_door"
+title = "Winter Door Waystone"
+
+[node name="ThawmouthQuay" type="Node2D" parent="World"]
+position = Vector2(504.0, 168.0)
+script = ExtResource("landmark")
+id = &"thawmouth_quay"
+title = "Thawmouth"
+
+[node name="Stovewood" type="Node2D" parent="World"]
+position = Vector2(-760.0, 360.0)
+script = ExtResource("landmark")
+id = &"stovewood"
+title = "Stovewood"
+
+[node name="Tenhole" type="Node2D" parent="World"]
+position = Vector2(-1048.0, -280.0)
+script = ExtResource("landmark")
+id = &"tenhole"
+title = "Tenhole"
+
+[node name="TheBreathingHole" type="Node2D" parent="World"]
+position = Vector2(-696.0, -488.0)
+script = ExtResource("landmark")
+id = &"the_breathing_hole"
+title = "The Breathing Hole"
+
+[node name="FrozenShip" type="Node2D" parent="World"]
+position = Vector2(-1496.0, -488.0)
+script = ExtResource("landmark")
+id = &"frozen_ship"
+title = "The One Night"
+
+[node name="StairFoot" type="Node2D" parent="World"]
+position = Vector2(-2424.0, -200.0)
+script = ExtResource("landmark")
+id = &"stair_foot"
+title = "The White Stair"
+
+[node name="Halfway" type="Node2D" parent="World"]
+position = Vector2(-2744.0, -728.0)
+script = ExtResource("landmark")
+id = &"halfway"
+title = "Halfway"
+
+[node name="StairShrine" type="Node2D" parent="World"]
+position = Vector2(-2648.0, -1144.0)
+script = ExtResource("landmark")
+id = &"stair_shrine"
+title = "The Shrine of Sitting Down"
+
+[node name="Lastfire" type="Node2D" parent="World"]
+position = Vector2(-1176.0, -1464.0)
+script = ExtResource("landmark")
+id = &"lastfire"
+title = "Lastfire"
+
+[node name="WinterDoor" type="Node2D" parent="World"]
+position = Vector2(-312.0, -1800.0)
+script = ExtResource("landmark")
+id = &"winter_door"
+title = "Winter's Door"
+
+[node name="Light1" type="PointLight2D" parent="World"]
+position = Vector2(200.0, 248.0)
+script = ExtResource("light")
+radius = 80
+tint = Color(1.0, 0.69999998807907, 0.40000000596046, 1)
+
+[node name="Light2" type="PointLight2D" parent="World"]
+position = Vector2(-792.0, 440.0)
+script = ExtResource("light")
+radius = 80
+tint = Color(1.0, 0.69999998807907, 0.40000000596046, 1)
+
+[node name="Light3" type="PointLight2D" parent="World"]
+position = Vector2(-984.0, -360.0)
+script = ExtResource("light")
+radius = 80
+tint = Color(1.0, 0.69999998807907, 0.40000000596046, 1)
+
+[node name="Light4" type="PointLight2D" parent="World"]
+position = Vector2(-2824.0, -696.0)
+script = ExtResource("light")
+radius = 80
+tint = Color(1.0, 0.69999998807907, 0.40000000596046, 1)
+
+[node name="Light5" type="PointLight2D" parent="World"]
+position = Vector2(-1240.0, -1416.0)
+script = ExtResource("light")
+radius = 80
+tint = Color(1.0, 0.69999998807907, 0.40000000596046, 1)
+
+[node name="Light6" type="PointLight2D" parent="World"]
+position = Vector2(104.0, 88.0)
+script = ExtResource("light")
+radius = 56
+tint = Color(1.0, 0.75, 0.41999998688698, 1)
+
+[node name="Light7" type="PointLight2D" parent="World"]
+position = Vector2(200.0, 56.0)
+script = ExtResource("light")
+radius = 56
+tint = Color(1.0, 0.75, 0.41999998688698, 1)
+
+[node name="Light8" type="PointLight2D" parent="World"]
+position = Vector2(376.0, 56.0)
+script = ExtResource("light")
+radius = 56
+tint = Color(1.0, 0.75, 0.41999998688698, 1)
+
+[node name="Light9" type="PointLight2D" parent="World"]
+position = Vector2(488.0, 88.0)
+script = ExtResource("light")
+radius = 56
+tint = Color(1.0, 0.75, 0.41999998688698, 1)
+
+[node name="Light10" type="PointLight2D" parent="World"]
+position = Vector2(72.0, 296.0)
+script = ExtResource("light")
+radius = 56
+tint = Color(1.0, 0.75, 0.41999998688698, 1)
+
+[node name="Light11" type="PointLight2D" parent="World"]
+position = Vector2(184.0, 312.0)
+script = ExtResource("light")
+radius = 56
+tint = Color(1.0, 0.75, 0.41999998688698, 1)
+
+[node name="Light12" type="PointLight2D" parent="World"]
+position = Vector2(376.0, 312.0)
+script = ExtResource("light")
+radius = 56
+tint = Color(1.0, 0.75, 0.41999998688698, 1)
+
+[node name="Light13" type="PointLight2D" parent="World"]
+position = Vector2(488.0, 280.0)
+script = ExtResource("light")
+radius = 56
+tint = Color(1.0, 0.75, 0.41999998688698, 1)
+
+[node name="Light14" type="PointLight2D" parent="World"]
+position = Vector2(-888.0, 264.0)
+script = ExtResource("light")
+radius = 56
+tint = Color(1.0, 0.75, 0.41999998688698, 1)
+
+[node name="Light15" type="PointLight2D" parent="World"]
+position = Vector2(-664.0, 248.0)
+script = ExtResource("light")
+radius = 56
+tint = Color(1.0, 0.75, 0.41999998688698, 1)
+
+[node name="Light16" type="PointLight2D" parent="World"]
+position = Vector2(-984.0, 408.0)
+script = ExtResource("light")
+radius = 56
+tint = Color(1.0, 0.75, 0.41999998688698, 1)
+
+[node name="Light17" type="PointLight2D" parent="World"]
+position = Vector2(-632.0, 440.0)
+script = ExtResource("light")
+radius = 56
+tint = Color(1.0, 0.75, 0.41999998688698, 1)
+
+[node name="Light18" type="PointLight2D" parent="World"]
+position = Vector2(-1176.0, -424.0)
+script = ExtResource("light")
+radius = 56
+tint = Color(1.0, 0.75, 0.41999998688698, 1)
+
+[node name="Light19" type="PointLight2D" parent="World"]
+position = Vector2(-824.0, -328.0)
+script = ExtResource("light")
+radius = 56
+tint = Color(1.0, 0.75, 0.41999998688698, 1)
+
+[node name="Light20" type="PointLight2D" parent="World"]
+position = Vector2(-888.0, -184.0)
+script = ExtResource("light")
+radius = 56
+tint = Color(1.0, 0.75, 0.41999998688698, 1)
+
+[node name="Light21" type="PointLight2D" parent="World"]
+position = Vector2(-2872.0, -776.0)
+script = ExtResource("light")
+radius = 56
+tint = Color(1.0, 0.75, 0.41999998688698, 1)
+
+[node name="Light22" type="PointLight2D" parent="World"]
+position = Vector2(-2600.0, -680.0)
+script = ExtResource("light")
+radius = 56
+tint = Color(1.0, 0.75, 0.41999998688698, 1)
+
+[node name="Light23" type="PointLight2D" parent="World"]
+position = Vector2(-1288.0, -1544.0)
+script = ExtResource("light")
+radius = 56
+tint = Color(1.0, 0.75, 0.41999998688698, 1)
+
+[node name="Light24" type="PointLight2D" parent="World"]
+position = Vector2(-1080.0, -1576.0)
+script = ExtResource("light")
+radius = 56
+tint = Color(1.0, 0.75, 0.41999998688698, 1)
+
+[node name="Light25" type="PointLight2D" parent="World"]
+position = Vector2(-1304.0, -1368.0)
+script = ExtResource("light")
+radius = 56
+tint = Color(1.0, 0.75, 0.41999998688698, 1)
+
+[node name="Light26" type="PointLight2D" parent="World"]
+position = Vector2(328.0, 24.0)
+script = ExtResource("light")
+radius = 72
+tint = Color(1.0, 0.75, 0.41999998688698, 1)
+
+[node name="Light27" type="PointLight2D" parent="World"]
+position = Vector2(-1096.0, -408.0)
+script = ExtResource("light")
+radius = 72
+tint = Color(1.0, 0.75, 0.41999998688698, 1)
+
+[node name="Light28" type="PointLight2D" parent="World"]
+position = Vector2(-1032.0, -1448.0)
+script = ExtResource("light")
+radius = 72
+tint = Color(1.0, 0.75, 0.41999998688698, 1)
+
+[node name="Light29" type="PointLight2D" parent="World"]
+position = Vector2(-1208.0, -248.0)
+script = ExtResource("light")
+radius = 110
+tint = Color(1.0, 0.75, 0.41999998688698, 1)
+
+[node name="Light30" type="PointLight2D" parent="World"]
+position = Vector2(280.0, 168.0)
+script = ExtResource("light")
+radius = 72
+tint = Color(0.5, 0.85000002384186, 1.0, 1)
+
+[node name="Light31" type="PointLight2D" parent="World"]
+position = Vector2(-2440.0, -296.0)
+script = ExtResource("light")
+radius = 72
+tint = Color(0.5, 0.85000002384186, 1.0, 1)
+
+[node name="Light32" type="PointLight2D" parent="World"]
+position = Vector2(-312.0, -1880.0)
+script = ExtResource("light")
+radius = 130
+tint = Color(0.44999998807907, 1.0, 0.75, 1)
+
+[node name="Gather1" type="Node2D" parent="World"]
+position = Vector2(-120.0, 248.0)
+script = ExtResource("gather")
+data = ExtResource("gather_frostberry")
+
+[node name="Gather2" type="Node2D" parent="World"]
+position = Vector2(-376.0, 168.0)
+script = ExtResource("gather")
+data = ExtResource("gather_frostberry")
+
+[node name="Gather3" type="Node2D" parent="World"]
+position = Vector2(104.0, 488.0)
+script = ExtResource("gather")
+data = ExtResource("gather_frostberry")
+
+[node name="Gather4" type="Node2D" parent="World"]
+position = Vector2(-600.0, 584.0)
+script = ExtResource("gather")
+data = ExtResource("gather_frostberry")
+
+[node name="Gather5" type="Node2D" parent="World"]
+position = Vector2(-920.0, 616.0)
+script = ExtResource("gather")
+data = ExtResource("gather_frostberry")
+
+[node name="Gather6" type="Node2D" parent="World"]
+position = Vector2(-1208.0, 360.0)
+script = ExtResource("gather")
+data = ExtResource("gather_frostberry")
+
+[node name="Gather7" type="Node2D" parent="World"]
+position = Vector2(-1656.0, 648.0)
+script = ExtResource("gather")
+data = ExtResource("gather_frostberry")
+
+[node name="Gather8" type="Node2D" parent="World"]
+position = Vector2(-1944.0, 328.0)
+script = ExtResource("gather")
+data = ExtResource("gather_frostberry")
+
+[node name="Gather9" type="Node2D" parent="World"]
+position = Vector2(-312.0, -216.0)
+script = ExtResource("gather")
+data = ExtResource("gather_frostberry")
+
+[node name="Gather10" type="Node2D" parent="World"]
+position = Vector2(40.0, 760.0)
+script = ExtResource("gather")
+data = ExtResource("gather_red_gold_vein")
+
+[node name="Gather11" type="Node2D" parent="World"]
+position = Vector2(-648.0, 920.0)
+script = ExtResource("gather")
+data = ExtResource("gather_red_gold_vein")
+
+[node name="Gather12" type="Node2D" parent="World"]
+position = Vector2(-1688.0, 920.0)
+script = ExtResource("gather")
+data = ExtResource("gather_wolfram_vein")
+
+[node name="Gather13" type="Node2D" parent="World"]
+position = Vector2(-2200.0, 568.0)
+script = ExtResource("gather")
+data = ExtResource("gather_wolfram_vein")
+
+[node name="Gather14" type="Node2D" parent="World"]
+position = Vector2(-600.0, 72.0)
+script = ExtResource("gather")
+data = ExtResource("gather_wolfram_vein")
+
+[node name="Gather15" type="Node2D" parent="World"]
+position = Vector2(-1320.0, 152.0)
+script = ExtResource("gather")
+data = ExtResource("gather_wolfram_vein")
+
+[node name="Gather16" type="Node2D" parent="World"]
+position = Vector2(152.0, -504.0)
+script = ExtResource("gather")
+data = ExtResource("gather_amber_vein")
+
+[node name="Gather17" type="Node2D" parent="World"]
+position = Vector2(-792.0, -344.0)
+script = ExtResource("gather")
+data = ExtResource("gather_glasswort")
+
+[node name="Gather18" type="Node2D" parent="World"]
+position = Vector2(-536.0, -408.0)
+script = ExtResource("gather")
+data = ExtResource("gather_glasswort")
+
+[node name="Gather19" type="Node2D" parent="World"]
+position = Vector2(-1240.0, -248.0)
+script = ExtResource("gather")
+data = ExtResource("gather_glasswort")
+
+[node name="Gather20" type="Node2D" parent="World"]
+position = Vector2(-1464.0, -440.0)
+script = ExtResource("gather")
+data = ExtResource("gather_glasswort")
+
+[node name="Gather21" type="Node2D" parent="World"]
+position = Vector2(-1656.0, -216.0)
+script = ExtResource("gather")
+data = ExtResource("gather_glasswort")
+
+[node name="Gather22" type="Node2D" parent="World"]
+position = Vector2(-1880.0, -376.0)
+script = ExtResource("gather")
+data = ExtResource("gather_glasswort")
+
+[node name="Gather23" type="Node2D" parent="World"]
+position = Vector2(-1112.0, -760.0)
+script = ExtResource("gather")
+data = ExtResource("gather_glasswort")
+
+[node name="Gather24" type="Node2D" parent="World"]
+position = Vector2(-888.0, -632.0)
+script = ExtResource("gather")
+data = ExtResource("gather_glasswort")
+
+[node name="Gather25" type="Node2D" parent="World"]
+position = Vector2(-1432.0, -792.0)
+script = ExtResource("gather")
+data = ExtResource("gather_wolfram_vein")
+
+[node name="Gather26" type="Node2D" parent="World"]
+position = Vector2(-632.0, -744.0)
+script = ExtResource("gather")
+data = ExtResource("gather_wolfram_vein")
+
+[node name="Gather27" type="Node2D" parent="World"]
+position = Vector2(-1976.0, -536.0)
+script = ExtResource("gather")
+data = ExtResource("gather_wolfram_vein")
+
+[node name="Gather28" type="Node2D" parent="World"]
+position = Vector2(-2056.0, 72.0)
+script = ExtResource("gather")
+data = ExtResource("gather_wolfram_vein")
+
+[node name="Gather29" type="Node2D" parent="World"]
+position = Vector2(-2104.0, -584.0)
+script = ExtResource("gather")
+data = ExtResource("gather_kingsilver_vein")
+
+[node name="Gather30" type="Node2D" parent="World"]
+position = Vector2(-2552.0, -408.0)
+script = ExtResource("gather")
+data = ExtResource("gather_hushmoss")
+
+[node name="Gather31" type="Node2D" parent="World"]
+position = Vector2(-2872.0, -376.0)
+script = ExtResource("gather")
+data = ExtResource("gather_hushmoss")
+
+[node name="Gather32" type="Node2D" parent="World"]
+position = Vector2(-2968.0, -56.0)
+script = ExtResource("gather")
+data = ExtResource("gather_hushmoss")
+
+[node name="Gather33" type="Node2D" parent="World"]
+position = Vector2(-2808.0, 232.0)
+script = ExtResource("gather")
+data = ExtResource("gather_hushmoss")
+
+[node name="Gather34" type="Node2D" parent="World"]
+position = Vector2(-2520.0, 296.0)
+script = ExtResource("gather")
+data = ExtResource("gather_hushmoss")
+
+[node name="Gather35" type="Node2D" parent="World"]
+position = Vector2(-2648.0, -984.0)
+script = ExtResource("gather")
+data = ExtResource("gather_hushmoss")
+
+[node name="Gather36" type="Node2D" parent="World"]
+position = Vector2(-2456.0, -1240.0)
+script = ExtResource("gather")
+data = ExtResource("gather_hushmoss")
+
+[node name="Gather37" type="Node2D" parent="World"]
+position = Vector2(-2264.0, -1464.0)
+script = ExtResource("gather")
+data = ExtResource("gather_hushmoss")
+
+[node name="Gather38" type="Node2D" parent="World"]
+position = Vector2(-3000.0, -200.0)
+script = ExtResource("gather")
+data = ExtResource("gather_kingsilver_vein")
+
+[node name="Gather39" type="Node2D" parent="World"]
+position = Vector2(-2280.0, -600.0)
+script = ExtResource("gather")
+data = ExtResource("gather_kingsilver_vein")
+
+[node name="Gather40" type="Node2D" parent="World"]
+position = Vector2(-2808.0, -984.0)
+script = ExtResource("gather")
+data = ExtResource("gather_kingsilver_vein")
+
+[node name="Gather41" type="Node2D" parent="World"]
+position = Vector2(-2376.0, -1480.0)
+script = ExtResource("gather")
+data = ExtResource("gather_kingsilver_vein")
+
+[node name="Gather42" type="Node2D" parent="World"]
+position = Vector2(-2600.0, 168.0)
+script = ExtResource("gather")
+data = ExtResource("gather_wolfram_vein")
+
+[node name="Gather43" type="Node2D" parent="World"]
+position = Vector2(-1880.0, -1048.0)
+script = ExtResource("gather")
+data = ExtResource("gather_wolfram_vein")
+
+[node name="Gather44" type="Node2D" parent="World"]
+position = Vector2(-3032.0, -728.0)
+script = ExtResource("gather")
+data = ExtResource("gather_wolfram_vein")
+
+[node name="Gather45" type="Node2D" parent="World"]
+position = Vector2(-1432.0, -1560.0)
+script = ExtResource("gather")
+data = ExtResource("gather_skybloom")
+
+[node name="Gather46" type="Node2D" parent="World"]
+position = Vector2(-1528.0, -1656.0)
+script = ExtResource("gather")
+data = ExtResource("gather_skybloom")
+
+[node name="Gather47" type="Node2D" parent="World"]
+position = Vector2(-1048.0, -1848.0)
+script = ExtResource("gather")
+data = ExtResource("gather_skybloom")
+
+[node name="Gather48" type="Node2D" parent="World"]
+position = Vector2(-888.0, -1656.0)
+script = ExtResource("gather")
+data = ExtResource("gather_skybloom")
+
+[node name="Gather49" type="Node2D" parent="World"]
+position = Vector2(-568.0, -1560.0)
+script = ExtResource("gather")
+data = ExtResource("gather_skybloom")
+
+[node name="Gather50" type="Node2D" parent="World"]
+position = Vector2(-216.0, -1432.0)
+script = ExtResource("gather")
+data = ExtResource("gather_skybloom")
+
+[node name="Gather51" type="Node2D" parent="World"]
+position = Vector2(72.0, -1496.0)
+script = ExtResource("gather")
+data = ExtResource("gather_skybloom")
+
+[node name="Gather52" type="Node2D" parent="World"]
+position = Vector2(-728.0, -1784.0)
+script = ExtResource("gather")
+data = ExtResource("gather_skybloom")
+
+[node name="Gather53" type="Node2D" parent="World"]
+position = Vector2(-1720.0, -1784.0)
+script = ExtResource("gather")
+data = ExtResource("gather_kingsilver_vein")
+
+[node name="Gather54" type="Node2D" parent="World"]
+position = Vector2(-1160.0, -1624.0)
+script = ExtResource("gather")
+data = ExtResource("gather_kingsilver_vein")
+
+[node name="Gather55" type="Node2D" parent="World"]
+position = Vector2(-376.0, -1096.0)
+script = ExtResource("gather")
+data = ExtResource("gather_kingsilver_vein")
+
+[node name="Gather56" type="Node2D" parent="World"]
+position = Vector2(-728.0, -1928.0)
+script = ExtResource("gather")
+data = ExtResource("gather_kingsilver_vein")
+
+[node name="Gather57" type="Node2D" parent="World"]
+position = Vector2(136.0, -1608.0)
+script = ExtResource("gather")
+data = ExtResource("gather_kingsilver_vein")
+
+[node name="Gather58" type="Node2D" parent="World"]
+position = Vector2(-1464.0, -1048.0)
+script = ExtResource("gather")
+data = ExtResource("gather_kingsilver_vein")
+
+[node name="Gather59" type="Node2D" parent="World"]
+position = Vector2(200.0, -1064.0)
+script = ExtResource("gather")
+data = ExtResource("gather_kingsilver_vein")
+
+[node name="Fishing1" type="Node2D" parent="World"]
+script = ExtResource("fishing")
+data = ExtResource("gather_fish_cod")
+count = 2
+spots = PackedVector2Array(680, 104, 520, -120, 712, 424, 408, -264, 920, 152, 488, -200, 808, 120, 632, -40)
+stands = PackedVector2Array(648, 104, 520, -88, 712, 456, 408, -232, 888, 152, 488, -168, 808, 152, 600, -40)
+
+[node name="Fishing2" type="Node2D" parent="World"]
+script = ExtResource("fishing")
+data = ExtResource("gather_fish_char")
+count = 4
+spots = PackedVector2Array(-1272, 792, -1288, 488, -1208, 952, -1352, 344, -1352, 648, -1320, 728, -1368, 264, -1336, 552, -1256, 872, -1208, 1032, -1304, 408)
+stands = PackedVector2Array(-1304, 792, -1320, 488, -1176, 952, -1384, 344, -1384, 648, -1320, 760, -1400, 264, -1336, 520, -1288, 872, -1176, 1032, -1336, 408)
+
+[node name="Fishing3" type="Node2D" parent="World"]
+script = ExtResource("fishing")
+data = ExtResource("gather_fish_char")
+count = 2
+spots = PackedVector2Array(-392, 616, -280, 632, -344, 680)
+stands = PackedVector2Array(-392, 600, -280, 616, -344, 696)
+
+[node name="Fishing4" type="Node2D" parent="World"]
+script = ExtResource("fishing")
+data = ExtResource("gather_fish_pike")
+count = 6
+spots = PackedVector2Array(-1256, -776, -1576, -88, -872, -280, -520, -584, -1800, -488, -744, -616, -1336, -216, -1096, -504, -1128, -920, -632, -616, -568, -712, -456, -936, -648, -376, -568, -344, -1848, -632, -1352, -296, -1528, -408, -728, -536, -1208, -712, -1256, -856, -760, -760, -1304, -72, -1896, -712, -1720, -504)
+stands = PackedVector2Array(-1256, -744, -1544, -88, -872, -248, -520, -552, -1800, -456, -744, -648, -1336, -184, -1096, -472, -1096, -920, -600, -616, -600, -712, -456, -968, -648, -408, -568, -376, -1848, -600, -1352, -328, -1496, -408, -760, -536, -1240, -712, -1288, -856, -760, -792, -1336, -72, -1896, -744, -1720, -536)
+
+[node name="Fishing5" type="Node2D" parent="World"]
+script = ExtResource("fishing")
+data = ExtResource("gather_fish_burbot")
+count = 2
+spots = PackedVector2Array(-168, -1640, -168, -1560, -40, -1624)
+stands = PackedVector2Array(-168, -1672, -200, -1560, -40, -1656)
+
+[node name="Fishing6" type="Node2D" parent="World"]
+script = ExtResource("fishing")
+data = ExtResource("gather_fish_cod")
+count = 3
+spots = PackedVector2Array(-3288, -808, -3304, -664, -3096, -1256, -2712, -1688, -2520, -1736, -3288, -888, -2936, -1512, -2840, -1512, -3304, -1000, -3032, -1368, -2792, -1656, -3000, -1448)
+stands = PackedVector2Array(-3256, -808, -3272, -664, -3064, -1256, -2712, -1656, -2488, -1736, -3256, -888, -2936, -1480, -2840, -1544, -3272, -1000, -3032, -1336, -2792, -1624, -2968, -1448)
+
+[node name="Rest1" type="Node2D" parent="World"]
+position = Vector2(200.0, 248.0)
+script = ExtResource("rest")
+
+[node name="Rest2" type="Node2D" parent="World"]
+position = Vector2(-792.0, 440.0)
+script = ExtResource("rest")
+
+[node name="Rest3" type="Node2D" parent="World"]
+position = Vector2(-984.0, -360.0)
+script = ExtResource("rest")
+
+[node name="Rest4" type="Node2D" parent="World"]
+position = Vector2(-2824.0, -696.0)
+script = ExtResource("rest")
+
+[node name="Rest5" type="Node2D" parent="World"]
+position = Vector2(-1240.0, -1416.0)
+script = ExtResource("rest")
+
+[node name="Ferry" parent="World" instance=ExtResource("gate")]
+position = Vector2(776.0, 152.0)
+script = ExtResource("ferry")
+prompt = "Sail"
+title = "The Second Kettle"
+behind = false
+
+[node name="HomePlot" type="Node2D" parent="World"]
+position = Vector2(-256.0, -96.0)
+script = ExtResource("plot")
+land = &"rimelands"
+
+[node name="Spawns" type="Node2D" parent="."]
+
+[node name="Default" type="Marker2D" parent="Spawns"]
+position = Vector2(328.0, 184.0)
+
+[node name="Revive" type="Marker2D" parent="Spawns"]
+position = Vector2(344.0, 248.0)
+
+[node name="Harbor" type="Marker2D" parent="Spawns"]
+position = Vector2(744.0, 168.0)
+
+[node name="WaystoneThawmouth" type="Marker2D" parent="Spawns"]
+position = Vector2(360.0, 248.0)
+
+[node name="WaystoneStovewood" type="Marker2D" parent="Spawns"]
+position = Vector2(-808.0, 328.0)
+
+[node name="WaystoneKettleBridge" type="Marker2D" parent="Spawns"]
+position = Vector2(-1528.0, 552.0)
+
+[node name="WaystoneTenhole" type="Marker2D" parent="Spawns"]
+position = Vector2(-1000.0, -312.0)
+
+[node name="WaystoneBreathingHole" type="Marker2D" parent="Spawns"]
+position = Vector2(-792.0, -472.0)
+
+[node name="WaystoneStairFoot" type="Marker2D" parent="Spawns"]
+position = Vector2(-2344.0, -200.0)
+
+[node name="WaystoneHalfway" type="Marker2D" parent="Spawns"]
+position = Vector2(-2792.0, -664.0)
+
+[node name="WaystoneStairShrine" type="Marker2D" parent="Spawns"]
+position = Vector2(-2600.0, -1144.0)
+
+[node name="WaystoneLastfire" type="Marker2D" parent="Spawns"]
+position = Vector2(-1144.0, -1496.0)
+
+[node name="WaystoneWinterDoor" type="Marker2D" parent="Spawns"]
+position = Vector2(-392.0, -1704.0)
+
+[node name="Projectiles" type="Node2D" parent="."]
+script = ExtResource("pool")
+
+[node name="HUD" parent="." instance=ExtResource("hud")]
+
+[node name="InventoryScreen" parent="." instance=ExtResource("inventory")]
+
+[node name="ShopScreen" type="CanvasLayer" parent="."]
+script = ExtResource("shop")
+
+[node name="StashScreen" type="CanvasLayer" parent="."]
+script = ExtResource("stash")
+
+[node name="CraftScreen" type="CanvasLayer" parent="."]
+script = ExtResource("craft")
+
+[node name="SeaChartScreen" type="CanvasLayer" parent="."]
+script = ExtResource("sea_chart")
+
+[node name="WorldMapScreen" type="CanvasLayer" parent="."]
+script = ExtResource("world_map")
+land = &"rimelands"
+map_origin = Vector2i(-220, -152)
+

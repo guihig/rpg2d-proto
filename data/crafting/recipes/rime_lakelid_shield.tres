@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_726km"]
+[ext_resource type="Resource" path="res://data/items/wolfram_bar.tres" id="2_6b8as"]
+[ext_resource type="Resource" path="res://data/items/glasswort.tres" id="3_vu0ui"]
+[ext_resource type="Resource" path="res://data/items/red_gold_bar.tres" id="4_opfbi"]
+[ext_resource type="Resource" path="res://data/items/lakelid_shield.tres" id="5_y6nut"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_d0w3u"]
+
+[sub_resource type="Resource" id="Resource_0hx5t"]
+script = ExtResource("1_726km")
+item = ExtResource("2_6b8as")
+count = 4
+
+[sub_resource type="Resource" id="Resource_7eon1"]
+script = ExtResource("1_726km")
+item = ExtResource("3_vu0ui")
+count = 4
+
+[sub_resource type="Resource" id="Resource_amgvw"]
+script = ExtResource("1_726km")
+item = ExtResource("4_opfbi")
+
+[resource]
+script = ExtResource("6_d0w3u")
+id = &"rime_lakelid_shield"
+output = ExtResource("5_y6nut")
+ingredients = Array[ExtResource("1_726km")]([SubResource("Resource_0hx5t"), SubResource("Resource_7eon1"), SubResource("Resource_amgvw")])
+gold_cost = 560
+skill_level = 15
+xp = 680

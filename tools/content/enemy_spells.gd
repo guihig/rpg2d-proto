@@ -314,6 +314,63 @@ const SPELLS: Dictionary[StringName, Array] = {
 		["regalia", "Regalia", BOLTS, 1.6, 6.0, {"pattern": "magister_regalia"}],
 		["objection", "Objection", BOLTS, 1.0, 0.0, {"pattern": "magister_shard"}],
 	],
+	&"hoarsinger":
+	[
+		[
+			"black_ice",
+			"Black Ice",
+			GROUND,
+			1.5,
+			8.0,
+			{"count": 5, "lasts": 3.5, "slow": 0.45, "damage": 14, "tint": Color(0.6, 0.9, 1.0)}
+		],
+		["hoar_hymn", "Hoar Hymn", BOLTS, 1.5, 6.0, {"pattern": "hoar_hymn"}],
+		["nip", "Nip", BOLTS, 1.0, 0.0, {"pattern": "hoar_pinch"}],
+	],
+	&"lampwidow":
+	[
+		["come_home", "Come Home", MEND, 1.9, 9.0, {"heal_share": 0.6, "reach": 140.0}],
+		["wick_ring", "Trimmed Wick", BOLTS, 1.6, 6.0, {"pattern": "widow_ring"}],
+		["lamp_spark", "Lamplight", BOLTS, 1.0, 0.0, {"pattern": "widow_spark"}],
+	],
+	&"bellmonk":
+	[
+		[
+			"avalanche",
+			"Avalanche",
+			GROUND,
+			1.6,
+			9.0,
+			{
+				"count": 7,
+				"damage": 26,
+				"spread": 50.0,
+				"reach": 150.0,
+				"tint": Color(0.95, 0.97, 1.0)
+			}
+		],
+		["peal", "Peal", BOLTS, 1.6, 6.0, {"pattern": "monk_peal"}],
+		["chime", "Chime", BOLTS, 1.0, 0.0, {"pattern": "monk_chime"}],
+	],
+	&"skyweaver":
+	[
+		[
+			"falling_sky",
+			"Falling Sky",
+			GROUND,
+			1.6,
+			9.0,
+			{
+				"count": 7,
+				"damage": 29,
+				"spread": 50.0,
+				"reach": 155.0,
+				"tint": Color(0.5, 1.0, 0.75)
+			}
+		],
+		["curtain", "Curtain", BOLTS, 1.6, 6.0, {"pattern": "weaver_curtain"}],
+		["loose_thread", "Loose Thread", BOLTS, 1.0, 0.0, {"pattern": "weaver_bolt"}],
+	],
 	&"mourner":
 	[
 		["get_up", "Get Up, Love", MEND, 1.9, 9.0, {"heal_share": 0.6, "reach": 140.0}],

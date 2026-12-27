@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_6nii5"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_gbs5b"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_6noqs"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_omgub"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6lx1n"]
+atlas = ExtResource("2_gbs5b")
+region = Rect2(0, 5024, 16, 16)
+
+[sub_resource type="Resource" id="Resource_6fuwe"]
+script = ExtResource("3_6noqs")
+stat = &"defense"
+flat = 4.0
+
+[sub_resource type="Resource" id="Resource_40hef"]
+script = ExtResource("3_6noqs")
+stat = &"attack"
+flat = 2.0
+
+[sub_resource type="Resource" id="Resource_8loxl"]
+script = ExtResource("3_6noqs")
+stat = &"crit_chance"
+flat = 0.02
+
+[resource]
+script = ExtResource("4_omgub")
+slot = 3
+modifiers = Array[ExtResource("3_6noqs")]([SubResource("Resource_6fuwe"), SubResource("Resource_40hef"), SubResource("Resource_8loxl")])
+affix_pool = ExtResource("1_6nii5")
+look = &"stovewood_cap"
+tier = 3
+id = &"stovewood_cap"
+display_name = "Stovewood Cap"
+icon = SubResource("AtlasTexture_6lx1n")
+rarity = 1
+value = 60
+description = "Flaps down means do not talk to me."

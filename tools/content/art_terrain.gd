@@ -23,6 +23,8 @@ extends RefCounted
 ##           and thunder moss, rows 204 and 206-208: their plateaus
 ##   rows 256 / 261: auburn meadow (the Russet Marches' ground), rows 257-259: stubble,
 ##           crow soil and crimson turf, rows 260 and 262-264: their plateaus
+##   rows 304 / 309: snow (the Rimelands' ground), rows 305-307: lake ice, the Stair's
+##           packed snow and storm frost, rows 308 and 310-312: their plateaus
 ##   rows 100-101 / 105-106: rock and cobbles of the Sunken Cistern, 102-103 /
 ##           107-108: of the Hourglass Tombs, row 104: their plain tiles (THEMES);
 ##   rows 152-153 / 157-158: of the Drowned Belfry, 154-155 / 159-160: of the
@@ -77,6 +79,22 @@ const JUNGLE: Array[String] = ["jungle0", "jungle1", "jungle2", "jungle3", "jung
 const BLOOM: Array[String] = ["bloom0", "bloom1", "bloom2", "bloom3", "bloom4"]
 const MOULD: Array[String] = ["mould0", "mould1", "mould2", "mould3", "mould4"]
 const THUNDER: Array[String] = ["thunder0", "thunder1", "thunder2", "thunder3", "thunder4"]
+const SNOW_ROW: int = 304
+const LAKEICE_ROW: int = 305
+const STAIRSNOW_ROW: int = 306
+const STORMFROST_ROW: int = 307
+const SNOW_PLATEAU_ROW: int = 308
+const LAKEICE_PLATEAU_ROW: int = 310
+const STAIRSNOW_PLATEAU_ROW: int = 311
+const STORMFROST_PLATEAU_ROW: int = 312
+const SNOW: Array[String] = ["snow0", "snow1", "snow2", "snow3", "snow4"]
+const LAKEICE: Array[String] = ["lakeice0", "lakeice1", "lakeice2", "lakeice3", "lakeice4"]
+const STAIRSNOW: Array[String] = [
+	"stairsnow0", "stairsnow1", "stairsnow2", "stairsnow3", "stairsnow4"
+]
+const STORMFROST: Array[String] = [
+	"stormfrost0", "stormfrost1", "stormfrost2", "stormfrost3", "stormfrost4"
+]
 const AUBURN_ROW: int = 256
 const STUBBLE_ROW: int = 257
 const CROWSOIL_ROW: int = 258
@@ -94,7 +112,7 @@ const CRIMSON: Array[String] = [
 const RED: Array[String] = ["redearth0", "redearth1", "redearth2", "redearth3", "redearth4"]
 const OASIS: Array[String] = ["oasis0", "oasis1", "oasis2", "oasis3", "oasis4"]
 ## Grounds without blades: the wind draws ripples in them.
-const BARE: Array[Array] = [SAND, RED, SHINGLE]
+const BARE: Array[Array] = [SAND, RED, SHINGLE, SNOW, LAKEICE, STAIRSNOW, STORMFROST]
 const CLIFF: int = 8
 ## Dungeons with stone of their own: the cave's rock, cobbles and floor in the ramp
 ## <name>0..9 of scenery.gpl. Name -> [rock row (cobbles below it), cell of the first
@@ -136,6 +154,7 @@ func paint() -> void:
 			_grass(mask, TURF_ROW + shift, TURF)
 			_grass(mask, JUNGLE_ROW + shift, JUNGLE)
 			_grass(mask, AUBURN_ROW + shift, AUBURN)
+			_grass(mask, SNOW_ROW + shift, SNOW)
 	_salt = 0
 	for mask: int in 16:
 		_plateau(Vector2i(mask, PLATEAU_ROW), mask, GRASS)
@@ -157,6 +176,13 @@ func paint() -> void:
 		_plateau(Vector2i(mask, THUNDER_PLATEAU_ROW), mask, THUNDER)
 		_plateau(Vector2i(mask, BLOOM_PLATEAU_ROW), mask, BLOOM)
 		_plateau(Vector2i(mask, MOULD_PLATEAU_ROW), mask, MOULD)
+		_grass(mask, LAKEICE_ROW, LAKEICE)
+		_grass(mask, STAIRSNOW_ROW, STAIRSNOW)
+		_grass(mask, STORMFROST_ROW, STORMFROST)
+		_plateau(Vector2i(mask, SNOW_PLATEAU_ROW), mask, SNOW)
+		_plateau(Vector2i(mask, LAKEICE_PLATEAU_ROW), mask, LAKEICE)
+		_plateau(Vector2i(mask, STAIRSNOW_PLATEAU_ROW), mask, STAIRSNOW)
+		_plateau(Vector2i(mask, STORMFROST_PLATEAU_ROW), mask, STORMFROST)
 		_grass(mask, STUBBLE_ROW, STUBBLE)
 		_grass(mask, CROWSOIL_ROW, CROWSOIL)
 		_grass(mask, CRIMSON_ROW, CRIMSON)

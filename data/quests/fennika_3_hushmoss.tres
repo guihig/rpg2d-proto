@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_bxsx7"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_5p1as"]
+[ext_resource type="Resource" path="res://data/items/rimewine.tres" id="3_x76pt"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="4_n7d4t"]
+
+[sub_resource type="Resource" id="Resource_kapjn"]
+script = ExtResource("1_bxsx7")
+kind = 1
+target = &"hushmoss"
+count = 5
+label = "Hushmoss"
+
+[resource]
+script = ExtResource("4_n7d4t")
+id = &"fennika_3_hushmoss"
+title = "A Little Quiet"
+giver = "Sister Fennika"
+objectives = Array[ExtResource("1_bxsx7")]([SubResource("Resource_kapjn")])
+requires = Array[StringName]([&"fennika_2_glasswort"])
+offer_lines = PackedStringArray("My patients can\'t sleep. It\'s the wind. It says things, if you lie there long enough.", "On the White Stair grows a moss that eats noise. Five cushions. Herbalism 20.", "Talk to it while you pick. It likes that. You won\'t hear yourself, but it does.")
+reminder_lines = PackedStringArray("Five cushions of hushmoss, along the White Stair.")
+complete_lines = PackedStringArray("...", "Sorry. I had it in my ears. It\'s wonderful. What did you say?")
+reward_gold = 580
+reward_xp = 1500
+reward_items = Array[ExtResource("2_5p1as")]([ExtResource("3_x76pt"), ExtResource("3_x76pt")])
+reward_gear_tier = 3

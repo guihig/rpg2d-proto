@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_w76yb"]
+[ext_resource type="Resource" path="res://data/items/woolram_fleece.tres" id="2_buxnt"]
+[ext_resource type="Resource" path="res://data/items/spider_silk.tres" id="3_5ntyo"]
+[ext_resource type="Resource" path="res://data/items/delvers_pack.tres" id="4_pvfci"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="5_ygfbl"]
+
+[sub_resource type="Resource" id="Resource_qfmoq"]
+script = ExtResource("1_w76yb")
+item = ExtResource("2_buxnt")
+count = 3
+
+[sub_resource type="Resource" id="Resource_obuyo"]
+script = ExtResource("1_w76yb")
+item = ExtResource("3_5ntyo")
+count = 6
+
+[resource]
+script = ExtResource("5_ygfbl")
+id = &"rime_delvers_pack"
+output = ExtResource("4_pvfci")
+ingredients = Array[ExtResource("1_w76yb")]([SubResource("Resource_qfmoq"), SubResource("Resource_obuyo")])
+gold_cost = 60
+skill = &"leatherworking"
+skill_level = 4
+xp = 120

@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="GatherData" format=3]
+
+[ext_resource type="Resource" path="res://data/items/hushmoss.tres" id="1_dh87k"]
+[ext_resource type="Resource" path="res://data/items/seed_hushmoss.tres" id="1_m18ot"]
+[ext_resource type="Script" path="res://src/items/gathering/gather_data.gd" id="2_m18ot"]
+
+[resource]
+script = ExtResource("2_m18ot")
+id = &"hushmoss"
+display_name = "Hushmoss"
+item = ExtResource("1_dh87k")
+skill_level = 20
+xp = 230
+gem = ExtResource("1_m18ot")
+gem_chance = 0.12
+region = Rect2(32, 5008, 16, 16)
+spent_region = Rect2(176, 480, 16, 16)

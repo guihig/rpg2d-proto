@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_h11l8"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_a4auq"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_vh1co"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_kwk2f"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_egiba"]
+atlas = ExtResource("2_a4auq")
+region = Rect2(16, 5104, 16, 16)
+
+[sub_resource type="Resource" id="Resource_b28r6"]
+script = ExtResource("3_vh1co")
+stat = &"crit_chance"
+flat = 0.06
+
+[sub_resource type="Resource" id="Resource_qft2g"]
+script = ExtResource("3_vh1co")
+stat = &"crit_multiplier"
+flat = 0.2
+
+[resource]
+script = ExtResource("4_kwk2f")
+slot = 9
+weapon_type = &"bow"
+modifiers = Array[ExtResource("3_vh1co")]([SubResource("Resource_b28r6"), SubResource("Resource_qft2g")])
+shot_damage = 12
+affix_pool = ExtResource("1_h11l8")
+tier = 3
+id = &"skybow"
+display_name = "Bow of Many Colors"
+icon = SubResource("AtlasTexture_egiba")
+rarity = 3
+value = 450
+description = "Aim at the green part."

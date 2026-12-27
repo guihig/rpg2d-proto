@@ -48,7 +48,7 @@ const ALL: Dictionary[StringName, Dictionary] = {
 		"port": "Vinewharf",
 		"levels": Vector2i(4, 16),
 		"chart": Vector2(216, 44),
-		"near": [&"skerrows", &"russet_marches"],
+		"near": [&"skerrows", &"russet_marches", &"rimelands"],
 	},
 	&"amberlands":
 	{
@@ -68,7 +68,17 @@ const ALL: Dictionary[StringName, Dictionary] = {
 		"port": "Windfall",
 		"levels": Vector2i(13, 25),
 		"chart": Vector2(142, 158),
-		"near": [&"amberlands", &"greenmaw"],
+		"near": [&"amberlands", &"greenmaw", &"rimelands"],
+	},
+	&"rimelands":
+	{
+		"name": "The Rimelands",
+		"scene": "res://src/world/overworld/rimelands.tscn",
+		"picture": "res://assets/sprites/world_map_rimelands.png",
+		"port": "Thawmouth",
+		"levels": Vector2i(14, 25),
+		"chart": Vector2(142, 32),
+		"near": [&"russet_marches", &"greenmaw"],
 	},
 	&"midwater":
 	{
@@ -77,7 +87,7 @@ const ALL: Dictionary[StringName, Dictionary] = {
 		"picture": "res://assets/sprites/world_map_midwater.png",
 		"port": "the harbor city",
 		"levels": Vector2i.ZERO,
-		"chart": Vector2(142, 74),
+		"chart": Vector2(142, 97),
 		"near": [],
 	},
 }

@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_bsfia"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_ukian"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_uvla5"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_s1jyf"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ellpp"]
+atlas = ExtResource("2_ukian")
+region = Rect2(240, 5088, 16, 16)
+
+[sub_resource type="Resource" id="Resource_b5bvj"]
+script = ExtResource("3_uvla5")
+stat = &"magic"
+flat = 22.0
+
+[sub_resource type="Resource" id="Resource_uxgtf"]
+script = ExtResource("3_uvla5")
+stat = &"defense"
+flat = 9.0
+
+[sub_resource type="Resource" id="Resource_vl3df"]
+script = ExtResource("3_uvla5")
+stat = &"max_hp"
+flat = 18.0
+
+[resource]
+script = ExtResource("4_s1jyf")
+weapon_type = &"totem"
+modifiers = Array[ExtResource("3_uvla5")]([SubResource("Resource_b5bvj"), SubResource("Resource_uxgtf"), SubResource("Resource_vl3df")])
+affix_pool = ExtResource("1_bsfia")
+tier = 3
+id = &"guest_of_honor"
+display_name = "The Guest of Honor"
+icon = SubResource("AtlasTexture_ellpp")
+rarity = 3
+value = 450
+description = "Always gets the good chair. Never says for how long."

@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_jloa1"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_qdqyk"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_73hvr"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_p0jsx"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_78r14"]
+atlas = ExtResource("2_qdqyk")
+region = Rect2(144, 5024, 16, 16)
+
+[sub_resource type="Resource" id="Resource_qc42q"]
+script = ExtResource("3_73hvr")
+stat = &"defense"
+flat = 7.0
+
+[resource]
+script = ExtResource("4_p0jsx")
+slot = 8
+modifiers = Array[ExtResource("3_73hvr")]([SubResource("Resource_qc42q")])
+affix_pool = ExtResource("1_jloa1")
+look = &"icebreaker_boots"
+tier = 3
+id = &"icebreaker_boots"
+display_name = "Icebreaker Boots"
+icon = SubResource("AtlasTexture_78r14")
+rarity = 1
+value = 60
+description = "Nails on the soles. Mind the captain's floor."

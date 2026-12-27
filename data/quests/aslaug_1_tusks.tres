@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_8327e"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_6ihmx"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="3_ubvuf"]
+
+[sub_resource type="Resource" id="Resource_1uyc5"]
+script = ExtResource("1_8327e")
+target = &"floetusk"
+count = 8
+label = "Floetusks driven off"
+
+[resource]
+script = ExtResource("3_ubvuf")
+id = &"aslaug_1_tusks"
+title = "The Lake Has Teeth"
+giver = "Fisher Aslaug"
+objectives = Array[ExtResource("1_8327e")]([SubResource("Resource_1uyc5")])
+offer_lines = PackedStringArray("Good fishing, bad neighbors. The floetusks come up through the holes. My holes.", "They slide. Four hundred stone of blubber on its belly, faster than you run.", "Eight. Stand by an ice block and let it find the block.")
+reminder_lines = PackedStringArray("Eight floetusks, all over the lake. Put something hard between you.")
+complete_lines = PackedStringArray("Quiet out there tonight. Listen. ...No, that\'s my stomach. Still. Quiet.")
+reward_gold = 480
+reward_xp = 1350
+reward_gear_rarity = 2
+reward_gear_tier = 3

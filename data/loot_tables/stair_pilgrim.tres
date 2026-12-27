@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="LootTable" format=3]
+
+[ext_resource type="Script" path="res://src/items/loot_entry.gd" id="1_atkfa"]
+[ext_resource type="Resource" path="res://data/loot_tables/potions_marches.tres" id="2_yawq6"]
+[ext_resource type="Resource" path="res://data/loot_tables/gear_marches.tres" id="3_gbrlk"]
+[ext_resource type="Resource" path="res://data/items/hushmoss.tres" id="4_fg6cc"]
+[ext_resource type="Resource" path="res://data/items/spider_silk.tres" id="5_sffvb"]
+[ext_resource type="Script" path="res://src/items/loot_table.gd" id="6_n4hq1"]
+
+[sub_resource type="Resource" id="Resource_t0gdj"]
+script = ExtResource("1_atkfa")
+sub_table = ExtResource("2_yawq6")
+weight = 3
+
+[sub_resource type="Resource" id="Resource_fac6q"]
+script = ExtResource("1_atkfa")
+sub_table = ExtResource("3_gbrlk")
+weight = 3
+
+[sub_resource type="Resource" id="Resource_w263s"]
+script = ExtResource("1_atkfa")
+item = ExtResource("4_fg6cc")
+weight = 2
+max_count = 2
+
+[sub_resource type="Resource" id="Resource_kg7un"]
+script = ExtResource("1_atkfa")
+item = ExtResource("5_sffvb")
+max_count = 2
+
+[resource]
+script = ExtResource("6_n4hq1")
+nothing_weight = 13
+entries = Array[ExtResource("1_atkfa")]([SubResource("Resource_t0gdj"), SubResource("Resource_fac6q"), SubResource("Resource_w263s"), SubResource("Resource_kg7un")])

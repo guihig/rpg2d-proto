@@ -1,0 +1,42 @@
+[gd_resource type="Resource" script_class="FishingData" format=3]
+
+[ext_resource type="Resource" path="res://data/items/delvers_pack.tres" id="1_fq5g3"]
+[ext_resource type="Resource" path="res://data/items/jacinth.tres" id="2_badic"]
+[ext_resource type="Resource" path="res://data/items/glass_pike.tres" id="3_c00ax"]
+[ext_resource type="Script" path="res://src/items/fishing/fish_kind.gd" id="4_pg45x"]
+[ext_resource type="Resource" path="res://data/items/lamp_burbot.tres" id="5_yd685"]
+[ext_resource type="Resource" path="res://data/items/old_frostbeard.tres" id="6_nn10y"]
+[ext_resource type="Script" path="res://src/items/fishing/fishing_data.gd" id="7_uuv7f"]
+
+[sub_resource type="Resource" id="Resource_w5rjd"]
+script = ExtResource("4_pg45x")
+item = ExtResource("5_yd685")
+skill_level = 19
+xp = 210
+fight_chance = 1.0
+strength = 1.7
+
+[sub_resource type="Resource" id="Resource_xs4w7"]
+script = ExtResource("4_pg45x")
+item = ExtResource("6_nn10y")
+skill_level = 22
+xp = 500
+weight = 7.0
+strength = 2.5
+
+[resource]
+script = ExtResource("7_uuv7f")
+strength = 1.8
+others = Array[ExtResource("4_pg45x")]([SubResource("Resource_w5rjd"), SubResource("Resource_xs4w7")])
+gold = Vector2i(55, 125)
+bag = ExtResource("1_fq5g3")
+id = &"fish_pike"
+display_name = "Glass Pike"
+verb = "Fish"
+item = ExtResource("3_c00ax")
+max_yield = 1
+skill = &"fishing"
+skill_level = 17
+xp = 175
+tool = &"rod"
+gem = ExtResource("2_badic")

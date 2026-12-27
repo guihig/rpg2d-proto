@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_lqsa5"]
+[ext_resource type="Resource" path="res://data/items/kingsilver_bar.tres" id="2_3a55o"]
+[ext_resource type="Resource" path="res://data/items/skybloom.tres" id="3_g3pre"]
+[ext_resource type="Resource" path="res://data/items/jacinth.tres" id="4_wsedp"]
+[ext_resource type="Resource" path="res://data/items/cleaving_cold.tres" id="5_3mxlw"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_jw7ct"]
+
+[sub_resource type="Resource" id="Resource_0e766"]
+script = ExtResource("1_lqsa5")
+item = ExtResource("2_3a55o")
+count = 4
+
+[sub_resource type="Resource" id="Resource_ys8p4"]
+script = ExtResource("1_lqsa5")
+item = ExtResource("3_g3pre")
+count = 5
+
+[sub_resource type="Resource" id="Resource_p25v5"]
+script = ExtResource("1_lqsa5")
+item = ExtResource("4_wsedp")
+
+[resource]
+script = ExtResource("6_jw7ct")
+id = &"rime_cleaving_cold"
+output = ExtResource("5_3mxlw")
+ingredients = Array[ExtResource("1_lqsa5")]([SubResource("Resource_0e766"), SubResource("Resource_ys8p4"), SubResource("Resource_p25v5")])
+gold_cost = 1300
+skill_level = 19
+xp = 1200

@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="RecipeBook" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="1_jny1w"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/rime_brew_superior_potion.tres" id="2_5ceo8"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/rime_brew_stormroot_tonic.tres" id="3_vefk2"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/rime_brew_rimewine.tres" id="4_evy35"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/rime_brew_aurora_elixir.tres" id="5_h4f7x"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_book.gd" id="6_8c4ld"]
+
+[resource]
+script = ExtResource("6_8c4ld")
+id = &"rime_cauldron"
+display_name = "Sister Fennika's Cauldron"
+skill = &"alchemy"
+greeting = "Something hot. Doctor's orders."
+recipes = Array[ExtResource("1_jny1w")]([ExtResource("2_5ceo8"), ExtResource("3_vefk2"), ExtResource("4_evy35"), ExtResource("5_h4f7x")])

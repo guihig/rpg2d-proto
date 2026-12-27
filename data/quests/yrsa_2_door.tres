@@ -1,0 +1,40 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_h883w"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_58qxs"]
+[ext_resource type="Resource" path="res://data/items/aurora_elixir.tres" id="3_814qr"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="4_ru3dh"]
+
+[sub_resource type="Resource" id="Resource_yhbdq"]
+script = ExtResource("1_h883w")
+kind = 2
+target = &"winter_door"
+label = "Reach Winter's Door"
+
+[sub_resource type="Resource" id="Resource_l2rm0"]
+script = ExtResource("1_h883w")
+target = &"winterguard"
+count = 4
+label = "Winterguards relieved"
+
+[sub_resource type="Resource" id="Resource_dv2ek"]
+script = ExtResource("1_h883w")
+target = &"skyweaver"
+count = 5
+label = "Skyweavers unpicked"
+
+[resource]
+script = ExtResource("4_ru3dh")
+id = &"yrsa_2_door"
+title = "Who Left It Open"
+giver = "Stove-Keeper Yrsa"
+objectives = Array[ExtResource("1_h883w")]([SubResource("Resource_yhbdq"), SubResource("Resource_l2rm0"), SubResource("Resource_dv2ek")])
+requires = Array[StringName]([&"yrsa_1_maws"])
+offer_lines = PackedStringArray("He came for one night, and we were polite. That\'s all that happened. We were polite.", "But a guest comes in by a door. And somebody never shut it. It\'s been forty years.", "It\'s up east, past the last cairn. His guard stands there, and the weavers dress the sky.", "Relieve four, unpick five, and look at that door. When the sky gets close, stop them.")
+reminder_lines = PackedStringArray("East along the summit, to the Door. Interrupt the weavers. Give the guards room.")
+complete_lines = PackedStringArray("It wasn\'t left open. It\'s being held. From the other side? ...What\'s holding it?")
+reward_gold = 1040
+reward_xp = 2980
+reward_items = Array[ExtResource("2_58qxs")]([ExtResource("3_814qr")])
+reward_gear_rarity = 3
+reward_gear_tier = 3

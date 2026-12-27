@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_83hjk"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_5dump"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_ctj3t"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_kolr1"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2wsmc"]
+atlas = ExtResource("2_5dump")
+region = Rect2(96, 5056, 16, 16)
+
+[sub_resource type="Resource" id="Resource_4ci7q"]
+script = ExtResource("3_ctj3t")
+stat = &"magic"
+flat = 5.0
+
+[sub_resource type="Resource" id="Resource_xsq03"]
+script = ExtResource("3_ctj3t")
+stat = &"defense"
+flat = 5.0
+
+[sub_resource type="Resource" id="Resource_c7ak0"]
+script = ExtResource("3_ctj3t")
+stat = &"max_mp"
+flat = 16.0
+
+[resource]
+script = ExtResource("4_kolr1")
+slot = 4
+modifiers = Array[ExtResource("3_ctj3t")]([SubResource("Resource_4ci7q"), SubResource("Resource_xsq03"), SubResource("Resource_c7ak0")])
+affix_pool = ExtResource("1_83hjk")
+look = &"skyweave_mantle"
+tier = 3
+id = &"skyweave_mantle"
+display_name = "Skyweave Mantle"
+icon = SubResource("AtlasTexture_2wsmc")
+rarity = 3
+value = 450
+description = "One evening, folded twice."

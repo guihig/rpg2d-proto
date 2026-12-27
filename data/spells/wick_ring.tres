@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="SpellData" format=3]
+
+[ext_resource type="Resource" path="res://data/patterns/widow_ring.tres" id="1_30pmx"]
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="2_j3tqa"]
+
+[resource]
+script = ExtResource("2_j3tqa")
+id = &"wick_ring"
+display_name = "Trimmed Wick"
+cast_time = 1.6
+cooldown = 6.0
+pattern = ExtResource("1_30pmx")
+power = 2.2
+density = 1.35

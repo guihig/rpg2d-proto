@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="MealData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="1_6idog"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="2_hcq2y"]
+[ext_resource type="Script" path="res://src/items/cooking/meal_data.gd" id="3_8xnl0"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gxd4h"]
+atlas = ExtResource("1_6idog")
+region = Rect2(80, 5104, 16, 16)
+
+[sub_resource type="Resource" id="Resource_ydnhg"]
+script = ExtResource("2_hcq2y")
+stat = &"max_hp"
+flat = 10.0
+
+[sub_resource type="Resource" id="Resource_slust"]
+script = ExtResource("2_hcq2y")
+stat = &"max_mp"
+flat = 10.0
+
+[resource]
+script = ExtResource("3_8xnl0")
+modifiers = Array[ExtResource("2_hcq2y")]([SubResource("Resource_ydnhg"), SubResource("Resource_slust")])
+id = &"frostberry_waffle"
+display_name = "Frostberry Waffles"
+icon = SubResource("AtlasTexture_gxd4h")
+rarity = 1
+stack_size = 10
+value = 89
+description = "Heart-shaped. Nobody in Thawmouth will discuss it."

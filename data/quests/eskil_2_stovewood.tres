@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_32s1g"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_onhah"]
+[ext_resource type="Resource" path="res://data/items/rimewine.tres" id="3_l1w0o"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="4_4pi71"]
+
+[sub_resource type="Resource" id="Resource_uf8rq"]
+script = ExtResource("1_32s1g")
+kind = 2
+target = &"stovewood"
+label = "Reach Stovewood"
+
+[resource]
+script = ExtResource("4_4pi71")
+id = &"eskil_2_stovewood"
+title = "Where the Wood Went"
+giver = "Harbormaster Eskil"
+objectives = Array[ExtResource("1_32s1g")]([SubResource("Resource_uf8rq")])
+requires = Array[StringName]([&"eskil_1_rams"])
+offer_lines = PackedStringArray("The wood comes from Stovewood, west along the road. It came every morning.", "Four mornings now, no wood. The pool\'s warm, but you can\'t cook an egg on a pool.", "You can, actually. It takes a day. Go and ask Halla what\'s wrong.")
+reminder_lines = PackedStringArray("West along the Wool Road, to the smoke.")
+complete_lines = PackedStringArray("The snow is throwing things? Well, it never did that when I was a boy.")
+reward_gold = 260
+reward_xp = 640
+reward_items = Array[ExtResource("2_onhah")]([ExtResource("3_l1w0o")])
+reward_gear_tier = 3

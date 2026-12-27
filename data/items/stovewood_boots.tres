@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_jvfbf"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_c0i3e"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_kajm6"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_mvomj"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wpdjr"]
+atlas = ExtResource("2_c0i3e")
+region = Rect2(64, 5024, 16, 16)
+
+[sub_resource type="Resource" id="Resource_vrv5a"]
+script = ExtResource("3_kajm6")
+stat = &"defense"
+flat = 4.0
+
+[sub_resource type="Resource" id="Resource_i82nv"]
+script = ExtResource("3_kajm6")
+stat = &"attack"
+flat = 1.0
+
+[sub_resource type="Resource" id="Resource_crrcq"]
+script = ExtResource("3_kajm6")
+stat = &"move_speed"
+percent = 0.02
+
+[resource]
+script = ExtResource("4_mvomj")
+slot = 8
+modifiers = Array[ExtResource("3_kajm6")]([SubResource("Resource_vrv5a"), SubResource("Resource_i82nv"), SubResource("Resource_crrcq")])
+affix_pool = ExtResource("1_jvfbf")
+look = &"stovewood_boots"
+tier = 3
+id = &"stovewood_boots"
+display_name = "Stovewood Boots"
+icon = SubResource("AtlasTexture_wpdjr")
+rarity = 1
+value = 60
+description = "Stuffed with last summer's hay. Very old hay."

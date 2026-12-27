@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="GatherData" format=3]
+
+[ext_resource type="Resource" path="res://data/items/seed_skybloom.tres" id="1_38sy3"]
+[ext_resource type="Resource" path="res://data/items/skybloom.tres" id="1_pwk0x"]
+[ext_resource type="Script" path="res://src/items/gathering/gather_data.gd" id="2_38sy3"]
+
+[resource]
+script = ExtResource("2_38sy3")
+id = &"skybloom"
+display_name = "Skybloom"
+item = ExtResource("1_pwk0x")
+skill_level = 23
+xp = 290
+gem = ExtResource("1_38sy3")
+gem_chance = 0.12
+region = Rect2(48, 5008, 16, 16)
+spent_region = Rect2(176, 480, 16, 16)

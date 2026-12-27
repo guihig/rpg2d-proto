@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_wem4u"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_hsnmy"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="3_5djqm"]
+
+[sub_resource type="Resource" id="Resource_j62aq"]
+script = ExtResource("1_wem4u")
+target = &"snowkin"
+count = 8
+label = "Snowkin knocked down"
+
+[resource]
+script = ExtResource("3_5djqm")
+id = &"halla_1_snowkin"
+title = "It Started It"
+giver = "Foreman Halla"
+objectives = Array[ExtResource("1_wem4u")]([SubResource("Resource_j62aq")])
+offer_lines = PackedStringArray("Built a snowman, the children did. Nice one. Carrot and everything.", "Next morning there\'s nine of them, and they\'ve got my axe, and they\'ve got aim.", "Knock down eight. They throw two at a time. Walk sideways, like you mean it.")
+reminder_lines = PackedStringArray("Eight snowkin, in the woods around Stovewood. Keep moving sideways.")
+complete_lines = PackedStringArray("And the axe? ...No? It\'s wearing it as a nose. Of course it is.")
+reward_gold = 350
+reward_xp = 900
+reward_gear_rarity = 1
+reward_gear_tier = 3

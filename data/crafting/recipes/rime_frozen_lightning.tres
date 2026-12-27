@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_dwhj2"]
+[ext_resource type="Resource" path="res://data/items/kingsilver_bar.tres" id="2_j70nl"]
+[ext_resource type="Resource" path="res://data/items/skybloom.tres" id="3_jqr0p"]
+[ext_resource type="Resource" path="res://data/items/jacinth.tres" id="4_346km"]
+[ext_resource type="Resource" path="res://data/items/frozen_lightning.tres" id="5_o5xqk"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_nnci7"]
+
+[sub_resource type="Resource" id="Resource_rnnyd"]
+script = ExtResource("1_dwhj2")
+item = ExtResource("2_j70nl")
+count = 4
+
+[sub_resource type="Resource" id="Resource_xag63"]
+script = ExtResource("1_dwhj2")
+item = ExtResource("3_jqr0p")
+count = 5
+
+[sub_resource type="Resource" id="Resource_nk28w"]
+script = ExtResource("1_dwhj2")
+item = ExtResource("4_346km")
+
+[resource]
+script = ExtResource("6_nnci7")
+id = &"rime_frozen_lightning"
+output = ExtResource("5_o5xqk")
+ingredients = Array[ExtResource("1_dwhj2")]([SubResource("Resource_rnnyd"), SubResource("Resource_xag63"), SubResource("Resource_nk28w")])
+gold_cost = 1300
+skill_level = 19
+xp = 1200

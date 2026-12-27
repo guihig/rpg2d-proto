@@ -130,9 +130,9 @@ by `tools/build_test_room.gd`. After changing tiles, rebuild the maps that use t
   carry a small pale-blue light while open.
 
 ## Scenery sheet (outdoor trees, rocks, plants, caves, cliffs)
-`assets/tilesets/scenery.png` (512×2016) is its own sheet, the tileset's source 1, so it can
+`assets/tilesets/scenery.png` (512×2496) is its own sheet, the tileset's source 1, so it can
 change without touching the atlas. Drawn by `tools/content/art_scenery.gd` (trees) and
-`art_scenery_props.gd` (the rest), and `art_scenery_amber.gd` for the desert, `art_scenery_harbor.gd` for Midwater, `art_scenery_skerry.gd` for the Skerrows, `art_scenery_marches.gd` for the Russet Marches, `art_scenery_maw.gd` for the Greenmaw (from row 80 of the sheet); slots, sizes and kinds are in `scenery_sheet.gd`; colors are
+`art_scenery_props.gd` (the rest), and `art_scenery_amber.gd` for the desert, `art_scenery_harbor.gd` for Midwater, `art_scenery_skerry.gd` for the Skerrows, `art_scenery_marches.gd` for the Russet Marches, `art_scenery_rime.gd` for the Rimelands, `art_scenery_maw.gd` for the Greenmaw (from row 80 of the sheet); slots, sizes and kinds are in `scenery_sheet.gd`; colors are
 named ramps (`leaf0`–`leaf5`…) in `assets/_source/scenery.gpl`, also used by the outdoor ground
 and water.
 - **Look:** pixel art with a cartoon shape. Crowns are piles of round lobes, shingled with leaf
@@ -240,6 +240,11 @@ Slots kept the roles of the old placeholder atlas, so maps and scenes didn't mov
 | rows 290–295 | their props, nests and floor hazards (`art/barrow.txt`, `art/hall.txt`) |
 | rows 297–298 | the weapons of the Barrow, then of the Hall |
 | rows 299–300 | icons of their armor (`GearLooksOldWar`, `heroes/gear_oldwar.txt`); rows 296 and 301–303 are free |
+| rows 304–312 | the Rimelands' ground: snow, lake ice, the Stair's packed snow, storm frost and their plateaus |
+| row 313 | its herbs, potions, hides and fish (`assets/_source/art/rimelands.txt`) |
+| rows 314–316 | icons of its armor (`GearLooksRime`, `heroes/gear_rime.txt`) |
+| rows 317–319 | its weapons, then its kitchen and seed bags |
+| rows 320–335 | free |
 
 **Homes** (`assets/sprites/home.png`): the three houses, room tiles, furniture and trophy frames, painted by
 `tools/content/art_home.gd` in build_art; regions in `HomeSheet` (`src/home/home_sheet.gd`).

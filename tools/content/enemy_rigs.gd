@@ -439,6 +439,69 @@ const RIGS: Dictionary = {
 	&"courtier":
 	{"kind": "folk", "motes": "zq", "sleeve": "rRq", "hand": "5w", "legs": "rR", "boots": "yY"},
 	&"footstool": {"kind": "blob"},
+	# The Rimelands (rimelands.txt).
+	&"woolram":
+	{
+		"kind": "beast",
+		"legs": "678",
+		"hip": 17,
+		"feet":
+		[
+			[[8, true, false], [15, false, false]],
+			[[8, false, false], [15, true, false]],
+			[[7, true, true], [14, false, true], [5, false, false], [12, true, false]]
+		]
+	},
+	&"snowkin": {"kind": "folk", "sleeve": "nm", "hand": "mm", "legs": "45", "boots": "45"},
+	&"hoarsinger":
+	{"kind": "folk", "motes": "cw", "sleeve": "bBc", "hand": "45", "legs": "bB", "boots": "5w"},
+	&"floetusk":
+	{
+		"kind": "beast",
+		"legs": "678",
+		"hip": 19,
+		"feet":
+		[
+			[[6, true, false], [17, false, false]],
+			[[6, false, false], [17, true, false]],
+			[[8, true, true], [16, false, true], [5, false, false], [13, true, false]]
+		]
+	},
+	&"harpooner": {"kind": "folk", "sleeve": "234", "hand": "aA", "legs": "23", "boots": "nm"},
+	&"lampwidow":
+	{"kind": "folk", "motes": "zY", "sleeve": "K12", "hand": "45", "legs": "K1", "boots": "K1"},
+	&"hushowl": {"kind": "bat"},
+	&"stairpilgrim": {"kind": "folk", "sleeve": "678", "hand": "cu", "legs": "67", "boots": "nm"},
+	&"bellmonk":
+	{"kind": "folk", "motes": "zY", "sleeve": "rRq", "hand": "DS", "legs": "rR", "boots": "nm"},
+	&"snowmaw":
+	{
+		"kind": "beast",
+		"legs": "345",
+		"hip": 16,
+		"feet":
+		[
+			[[7, true, false], [16, false, false]],
+			[[7, false, false], [16, true, false]],
+			[[7, true, true], [15, false, true], [4, false, false], [13, true, false]]
+		]
+	},
+	&"winterguard":
+	{
+		"kind": "folk",
+		"sleeve": "1Bc",
+		"hand": "cu",
+		"legs": "b1",
+		"boots": "1Bc",
+		"leg": 3,
+		"arm": 3,
+		"shoulder_r": [Vector2i(4, 15), Vector2i(18, 15), Vector2i(10, 15)],
+		"shoulder_l": [Vector2i(18, 15), Vector2i(4, 15), Vector2i(13, 15)],
+		"hip_r": [Vector2i(8, 18), Vector2i(14, 18), Vector2i(9, 18)],
+		"hip_l": [Vector2i(14, 18), Vector2i(8, 18), Vector2i(13, 18)],
+	},
+	&"skyweaver":
+	{"kind": "folk", "motes": "hv", "sleeve": "KpP", "hand": "12", "legs": "Kp", "boots": "Kp"},
 }
 
 ## Wing piece for each idle and walk frame of the bat.

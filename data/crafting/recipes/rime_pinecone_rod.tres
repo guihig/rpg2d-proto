@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_vjdv7"]
+[ext_resource type="Resource" path="res://data/items/wolfram_bar.tres" id="2_otrf1"]
+[ext_resource type="Resource" path="res://data/items/frostberry.tres" id="3_620tk"]
+[ext_resource type="Resource" path="res://data/items/pinecone_rod.tres" id="4_v5dm6"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="5_imcgt"]
+
+[sub_resource type="Resource" id="Resource_itng8"]
+script = ExtResource("1_vjdv7")
+item = ExtResource("2_otrf1")
+count = 2
+
+[sub_resource type="Resource" id="Resource_e5ksd"]
+script = ExtResource("1_vjdv7")
+item = ExtResource("3_620tk")
+count = 3
+
+[resource]
+script = ExtResource("5_imcgt")
+id = &"rime_pinecone_rod"
+output = ExtResource("4_v5dm6")
+ingredients = Array[ExtResource("1_vjdv7")]([SubResource("Resource_itng8"), SubResource("Resource_e5ksd")])
+gold_cost = 320
+skill_level = 13
+xp = 420

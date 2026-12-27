@@ -222,6 +222,11 @@ const LOOKS: Dictionary[StringName, Array] = {
 	],
 	&"leaf": ["druid_thorns", "druid_bloom", "hedge_leaves"],
 	&"apple": ["pipkin_toss"],
+	&"snowball": ["snowkin_toss"],
+	&"icicle": ["hoar_hymn", "hoar_pinch", "owl_quills"],
+	&"lamplight": ["widow_ring", "widow_spark"],
+	&"bellwave": ["monk_peal", "monk_chime"],
+	&"aurora": ["weaver_curtain", "weaver_bolt"],
 	&"feather": ["crow_feathers"],
 	&"crow": ["caller_caw", "caller_murder"],
 	&"regalia":
@@ -334,7 +339,7 @@ const LOOKS: Dictionary[StringName, Array] = {
 		"noon_corona",
 		"noon_unwinding"
 	],
-	&"harpoon": ["wrecker_harpoon"],
+	&"harpoon": ["wrecker_harpoon", "harpooner_cast"],
 	&"glass":
 	[
 		"glass_shards",

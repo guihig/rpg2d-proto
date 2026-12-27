@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_3uv3l"]
+[ext_resource type="Resource" path="res://data/items/woolram_fleece.tres" id="2_vo6ps"]
+[ext_resource type="Resource" path="res://data/items/hushmoss.tres" id="3_7gavo"]
+[ext_resource type="Resource" path="res://data/items/hushfeather_boots.tres" id="4_qjxp8"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="5_2urbx"]
+
+[sub_resource type="Resource" id="Resource_u6id1"]
+script = ExtResource("1_3uv3l")
+item = ExtResource("2_vo6ps")
+count = 5
+
+[sub_resource type="Resource" id="Resource_k5f33"]
+script = ExtResource("1_3uv3l")
+item = ExtResource("3_7gavo")
+count = 2
+
+[resource]
+script = ExtResource("5_2urbx")
+id = &"rime_hushfeather_boots"
+output = ExtResource("4_qjxp8")
+ingredients = Array[ExtResource("1_3uv3l")]([SubResource("Resource_u6id1"), SubResource("Resource_k5f33")])
+gold_cost = 540
+skill = &"leatherworking"
+skill_level = 16
+xp = 660

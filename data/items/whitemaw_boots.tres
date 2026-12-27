@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_oxa22"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_b0cay"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_a3341"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_nxvrt"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ivr0t"]
+atlas = ExtResource("2_b0cay")
+region = Rect2(64, 5056, 16, 16)
+
+[sub_resource type="Resource" id="Resource_4lxog"]
+script = ExtResource("3_a3341")
+stat = &"defense"
+flat = 8.0
+
+[sub_resource type="Resource" id="Resource_2tyuj"]
+script = ExtResource("3_a3341")
+stat = &"attack"
+flat = 3.0
+
+[sub_resource type="Resource" id="Resource_heern"]
+script = ExtResource("3_a3341")
+stat = &"move_speed"
+percent = 0.05
+
+[resource]
+script = ExtResource("4_nxvrt")
+slot = 8
+modifiers = Array[ExtResource("3_a3341")]([SubResource("Resource_4lxog"), SubResource("Resource_2tyuj"), SubResource("Resource_heern")])
+affix_pool = ExtResource("1_oxa22")
+look = &"whitemaw_boots"
+tier = 3
+id = &"whitemaw_boots"
+display_name = "Whitemaw Boots"
+icon = SubResource("AtlasTexture_ivr0t")
+rarity = 3
+value = 450
+description = "Claws included. Mind the rug."

@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_7iyv4"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_nqf4e"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_a20gu"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_a0jh5"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ko6kg"]
+atlas = ExtResource("2_nqf4e")
+region = Rect2(208, 5088, 16, 16)
+
+[sub_resource type="Resource" id="Resource_53aon"]
+script = ExtResource("3_a20gu")
+stat = &"magic"
+flat = 23.0
+
+[sub_resource type="Resource" id="Resource_8kiax"]
+script = ExtResource("3_a20gu")
+stat = &"max_mp"
+flat = 20.0
+
+[sub_resource type="Resource" id="Resource_3dfvi"]
+script = ExtResource("3_a20gu")
+stat = &"crit_chance"
+flat = 0.04
+
+[resource]
+script = ExtResource("4_a0jh5")
+weapon_type = &"staff"
+modifiers = Array[ExtResource("3_a20gu")]([SubResource("Resource_53aon"), SubResource("Resource_8kiax"), SubResource("Resource_3dfvi")])
+affix_pool = ExtResource("1_7iyv4")
+tier = 3
+id = &"northlight_staff"
+display_name = "Northlight Staff"
+icon = SubResource("AtlasTexture_ko6kg")
+rarity = 3
+value = 450
+description = "Bright enough to read by, if the sky would hold still."

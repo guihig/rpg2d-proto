@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_npbdt"]
+[ext_resource type="Resource" path="res://data/items/snowmaw_pelt.tres" id="2_hu2m0"]
+[ext_resource type="Resource" path="res://data/items/hushmoss.tres" id="3_48ypu"]
+[ext_resource type="Resource" path="res://data/items/jacinth.tres" id="4_l5pt3"]
+[ext_resource type="Resource" path="res://data/items/whitemaw_hood.tres" id="5_2psd8"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_gky1d"]
+
+[sub_resource type="Resource" id="Resource_iwpq0"]
+script = ExtResource("1_npbdt")
+item = ExtResource("2_hu2m0")
+count = 5
+
+[sub_resource type="Resource" id="Resource_xdtnw"]
+script = ExtResource("1_npbdt")
+item = ExtResource("3_48ypu")
+count = 4
+
+[sub_resource type="Resource" id="Resource_tv5fy"]
+script = ExtResource("1_npbdt")
+item = ExtResource("4_l5pt3")
+
+[resource]
+script = ExtResource("6_gky1d")
+id = &"rime_whitemaw_hood"
+output = ExtResource("5_2psd8")
+ingredients = Array[ExtResource("1_npbdt")]([SubResource("Resource_iwpq0"), SubResource("Resource_xdtnw"), SubResource("Resource_tv5fy")])
+gold_cost = 1200
+skill = &"leatherworking"
+skill_level = 20
+xp = 1150

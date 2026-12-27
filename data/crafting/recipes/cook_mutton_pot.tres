@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_aetnm"]
+[ext_resource type="Resource" path="res://data/items/mutton.tres" id="2_n2lx7"]
+[ext_resource type="Resource" path="res://data/items/turnip.tres" id="3_iei3i"]
+[ext_resource type="Resource" path="res://data/items/carrot.tres" id="4_h7clj"]
+[ext_resource type="Resource" path="res://data/items/mutton_pot.tres" id="5_xawbf"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_jthpv"]
+
+[sub_resource type="Resource" id="Resource_vop7j"]
+script = ExtResource("1_aetnm")
+item = ExtResource("2_n2lx7")
+count = 2
+
+[sub_resource type="Resource" id="Resource_ji86t"]
+script = ExtResource("1_aetnm")
+item = ExtResource("3_iei3i")
+
+[sub_resource type="Resource" id="Resource_uhrao"]
+script = ExtResource("1_aetnm")
+item = ExtResource("4_h7clj")
+
+[resource]
+script = ExtResource("6_jthpv")
+id = &"cook_mutton_pot"
+output = ExtResource("5_xawbf")
+ingredients = Array[ExtResource("1_aetnm")]([SubResource("Resource_vop7j"), SubResource("Resource_ji86t"), SubResource("Resource_uhrao")])
+skill = &"cooking"
+skill_level = 18
+xp = 120

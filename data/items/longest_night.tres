@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_embax"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_87h6a"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_jxh1k"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_wjn4u"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vlahw"]
+atlas = ExtResource("2_87h6a")
+region = Rect2(128, 5088, 16, 16)
+
+[sub_resource type="Resource" id="Resource_pymrr"]
+script = ExtResource("3_jxh1k")
+stat = &"attack"
+flat = 23.0
+
+[sub_resource type="Resource" id="Resource_fdbss"]
+script = ExtResource("3_jxh1k")
+stat = &"crit_chance"
+flat = 0.06
+
+[sub_resource type="Resource" id="Resource_4g8ms"]
+script = ExtResource("3_jxh1k")
+stat = &"max_hp"
+flat = 14.0
+
+[resource]
+script = ExtResource("4_wjn4u")
+weapon_type = &"sword"
+modifiers = Array[ExtResource("3_jxh1k")]([SubResource("Resource_pymrr"), SubResource("Resource_fdbss"), SubResource("Resource_4g8ms")])
+affix_pool = ExtResource("1_embax")
+tier = 3
+id = &"longest_night"
+display_name = "The Longest Night"
+icon = SubResource("AtlasTexture_vlahw")
+rarity = 3
+value = 450
+description = "Every winter has one. This winter has only one, and it goes on."

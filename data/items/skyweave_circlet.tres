@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_nj1dw"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_31jwr"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_a4n01"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_c8oa4"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1x2r5"]
+atlas = ExtResource("2_31jwr")
+region = Rect2(80, 5056, 16, 16)
+
+[sub_resource type="Resource" id="Resource_tc45y"]
+script = ExtResource("3_a4n01")
+stat = &"magic"
+flat = 5.0
+
+[sub_resource type="Resource" id="Resource_4muuq"]
+script = ExtResource("3_a4n01")
+stat = &"defense"
+flat = 4.0
+
+[sub_resource type="Resource" id="Resource_adcg2"]
+script = ExtResource("3_a4n01")
+stat = &"crit_chance"
+flat = 0.03
+
+[resource]
+script = ExtResource("4_c8oa4")
+slot = 3
+modifiers = Array[ExtResource("3_a4n01")]([SubResource("Resource_tc45y"), SubResource("Resource_4muuq"), SubResource("Resource_adcg2")])
+affix_pool = ExtResource("1_nj1dw")
+look = &"skyweave_circlet"
+tier = 3
+id = &"skyweave_circlet"
+display_name = "Skyweave Circlet"
+icon = SubResource("AtlasTexture_1x2r5")
+rarity = 3
+value = 450
+description = "It hums, just above hearing, when the sky is out."

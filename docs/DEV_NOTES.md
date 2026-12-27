@@ -520,6 +520,16 @@ weak spots, and ideas not yet done. Update it when you finish a feature (alongsi
     - A new boss or enemy row makes the sheets taller: `vframes` in every enemy and boss scene must follow
       (`test_every_scene_uses_its_rows`), or bosses show another one's picture.
     - Two new bullet looks: `plate`, `wine`.
+59. **The Rimelands** (2026-12-26), user: "merge it, and what are the next steps?". Levels 14–25: Winter came to
+    visit forty years ago, was given the good chair, and nobody dares ask it to leave.
+    - A second choice for the Marches' levels, so it shares their tier, metals, tools and drop table
+      (`gear_marches` now holds both lands' gear). No new tier work was needed.
+    - It is lit by snow: the base snow is a pale blue, not white, so white shots, hats and roofs still show.
+      The owls were white at first and vanished on the Stair.
+    - `ZoneSnow` is the fog's twin: a shader with three layers of flakes in world pixels, harder the higher
+      you climb.
+    - The sea chart was rearranged: Midwater moved down to make room for a land in the north.
+    - Five new bullet looks: `snowball`, `icicle`, `lamplight`, `bellwave`, `aurora`; harpooners throw `harpoon`.
 
 ## Design decisions and why
 - **Crafting** (`tools/content/craft_content.gd`):
@@ -843,6 +853,15 @@ two were eased because ranger bots got stuck at them.
 | Crowgate, 21, rare tier 3 | warrior 1072, druid 1468, mage 1543, rogue 1572, ranger 1718, summoner 1861 |
 | Broken Crown, 23, epic tier 3 | warrior 2079, druid 2376, mage 2560, ranger and rogue 3012, summoner 3178 |
 
+**The Rimelands** (2026-12-26, 60 s hunts, one run each, six classes per region): 24 hunts, 1 death (the mage in
+Pinefall). The first round paid about a third less than the Marches, so every region got more camps.
+| Region, level, gear | XP per minute |
+|---|---|
+| Pinefall, 15, rare tier 2 | druid 592, warrior 618, mage 914, rogue and summoner 1014, ranger 1421 |
+| Glasswater, 18, rare tier 3 | warrior 981, druid 1124, rogue 1222, mage 1250, summoner 1352, ranger 1650 |
+| White Stair, 21, rare tier 3 | druid 915, mage 1271, ranger 1386, rogue 1592, warrior 1774, summoner 2392 |
+| Stormcrown, 23, epic tier 3 | druid, mage and warrior 1441, summoner 1787, ranger 2196, rogue 2438 |
+
 **The Muster Barrow and the Crownless Hall** (2026-12-26, full runs, `autoplay_dungeon.gd`, level 19 and 25):
 | Dungeon | lieutenants | last boss | tries lost |
 |---|---|---|---|
@@ -856,6 +875,9 @@ faster than `HERO_HIT` says, because crits, talents and sets multiply. The range
 the Portrait and Nobody, which it stands in, so those were weakened rather than the shots.
 
 ## Known issues / weak spots
+- The Rimelands: only bots have played it and the music was not heard by ear. Pinefall, Glasswater and Stormcrown still
+  pay some 15 to 30% less XP than the Marches' regions of the same level (longer walks between camps).
+  Pinefall shares Thawmouth's tune, Stormcrown the White Stair's. No dungeon and no legendary pieces yet.
 - The Muster Barrow and the Crownless Hall: only bots have played them, and their music was not heard by ear.
 - The Russet Marches: only bots have played it and the music was not heard by ear. The Broken Crown pays about
   half again as much XP as Crowgate, partly because the bot wears epic gear there. No

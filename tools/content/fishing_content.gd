@@ -60,6 +60,20 @@ const MARCHES_FISH: Array[Array] = [
 	[&"herald_sturgeon", "Herald Sturgeon", 3, 180, "It announces itself. Hold on to the rod."],
 ]
 const MARCHES_ROW: int = 265
+## The Rimelands', from the same column of RIME_ROW.
+const RIME_FISH: Array[Array] = [
+	[&"rime_char", "Rime Char", 1, 40, "Red as a nose. It isn't cold. It just looks it."],
+	[
+		&"glass_pike",
+		"Glass Pike",
+		1,
+		54,
+		"You can see what it had for lunch. It was a smaller pike."
+	],
+	[&"lamp_burbot", "Lamp Burbot", 2, 84, "It keeps the light on for somebody."],
+	[&"old_frostbeard", "Old Frostbeard", 3, 200, "Older than the ice. It remembers a summer."],
+]
+const RIME_ROW: int = 313
 ## Water -> [fish, fishing level, xp, weight next to the main fish's 100, always fights,
 ## strength, only at night].
 const ALSO: Dictionary[StringName, Array] = {
@@ -122,6 +136,12 @@ const ALSO: Dictionary[StringName, Array] = {
 		[&"leafback", 16, 170, 15.0, false, 1.5, false],
 		[&"herald_sturgeon", 21, 480, 8.0, true, 2.4, false],
 	],
+	&"fish_pike":
+	[
+		[&"lamp_burbot", 19, 210, 20.0, true, 1.7, false],
+		[&"old_frostbeard", 22, 500, 7.0, false, 2.5, false],
+	],
+	&"fish_burbot": [[&"old_frostbeard", 22, 500, 12.0, false, 2.5, false]],
 }
 ## [id, name, rarity, value, speed, chance of one more, other finds, stands lava, text]
 const RODS: Array[Array] = [
@@ -177,6 +197,7 @@ const BIG_CHANCE: float = 0.12
 const HOME: Vector2i = Vector2i(4, 14)
 const AMBER: Vector2i = Vector2i(25, 70)
 const MARCHES: Vector2i = Vector2i(50, 120)
+const RIME: Vector2i = Vector2i(55, 125)
 ## [id, fish, fishing level, xp, chance of a fight, strength, gem, gold, bag, light]
 const WATERS: Array[Array] = [
 	[&"fish_dace", &"meadow_dace", 1, 10, BIG_CHANCE, 1.0, &"garnet", HOME, &"linen_pouch"],
@@ -223,6 +244,9 @@ const WATERS: Array[Array] = [
 	[&"fish_carp", &"blind_carp", 11, 120, 1.0, 1.9, &"opal", AMBER, &"delvers_pack"],
 	[&"fish_salmon", &"weir_salmon", 14, 120, 0.2, 1.6, &"jacinth", MARCHES, &"delvers_pack"],
 	[&"fish_tench", &"moat_tench", 18, 180, BIG_CHANCE, 1.7, &"jacinth", MARCHES, &"delvers_pack"],
+	[&"fish_char", &"rime_char", 14, 125, 0.2, 1.6, &"jacinth", RIME, &"delvers_pack"],
+	[&"fish_pike", &"glass_pike", 17, 175, BIG_CHANCE, 1.8, &"jacinth", RIME, &"delvers_pack"],
+	[&"fish_burbot", &"lamp_burbot", 20, 215, 0.25, 1.7, &"jacinth", RIME, &"delvers_pack"],
 ]
 ## A soft light where it is dark: water -> color.
 const GLOW: Dictionary[StringName, Color] = {
@@ -364,6 +388,8 @@ func build_items(items: Dictionary[StringName, ItemData]) -> void:
 		_build_fish(items, MAW_FISH[i], MAW_CELL + i, MAW_ROW)
 	for i: int in MARCHES_FISH.size():
 		_build_fish(items, MARCHES_FISH[i], MAW_CELL + i, MARCHES_ROW)
+	for i: int in RIME_FISH.size():
+		_build_fish(items, RIME_FISH[i], MAW_CELL + i, RIME_ROW)
 
 
 func build_waters(items: Dictionary[StringName, ItemData]) -> void:

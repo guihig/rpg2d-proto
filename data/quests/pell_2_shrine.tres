@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_5xgfj"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_oc8rs"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="3_l3i0i"]
+
+[sub_resource type="Resource" id="Resource_7v17h"]
+script = ExtResource("1_5xgfj")
+kind = 2
+target = &"stair_shrine"
+label = "Reach the Shrine"
+
+[sub_resource type="Resource" id="Resource_uuwn4"]
+script = ExtResource("1_5xgfj")
+target = &"stair_pilgrim"
+count = 6
+label = "Pilgrims laid to rest"
+
+[sub_resource type="Resource" id="Resource_uvhyb"]
+script = ExtResource("1_5xgfj")
+target = &"bellmonk"
+count = 5
+label = "Bellmonks silenced"
+
+[resource]
+script = ExtResource("3_l3i0i")
+id = &"pell_2_shrine"
+title = "The Shrine of Sitting Down"
+giver = "Brother Pell"
+objectives = Array[ExtResource("1_5xgfj")]([SubResource("Resource_7v17h"), SubResource("Resource_uuwn4"), SubResource("Resource_uvhyb")])
+requires = Array[StringName]([&"pell_1_owls"])
+offer_lines = PackedStringArray("You climb the Stair to ask for one thing. Everybody asks for the same thing. Spring.", "Further up is a shrine for resting. They rested. They\'re still resting, until you pass.", "And the monks up there ring for an answer. The mountain answers. It comes down.", "Six of the ones who sat, five of the ones who ring. And don\'t sit. Promise me.")
+reminder_lines = PackedStringArray("Up, past Halfway. A pilgrim sits until you\'re close. Interrupt the bells.")
+complete_lines = PackedStringArray("You didn\'t sit down? Good. Me? I\'m only... I\'m getting up. I\'m getting up now.")
+reward_gold = 760
+reward_xp = 2200
+reward_gear_rarity = 3
+reward_gear_tier = 3

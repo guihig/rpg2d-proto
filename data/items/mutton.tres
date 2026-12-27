@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="1_mnhkr"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_xjs0y"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_58g6l"]
+atlas = ExtResource("1_mnhkr")
+region = Rect2(224, 5104, 16, 16)
+
+[resource]
+script = ExtResource("2_xjs0y")
+id = &"mutton"
+display_name = "Mutton"
+icon = SubResource("AtlasTexture_58g6l")
+rarity = 1
+stack_size = 99
+value = 19
+description = "It knocked you over first."

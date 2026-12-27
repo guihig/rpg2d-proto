@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_blk0b"]
+[ext_resource type="Resource" path="res://data/items/woolram_fleece.tres" id="2_4rtpv"]
+[ext_resource type="Resource" path="res://data/items/frostberry.tres" id="3_44goi"]
+[ext_resource type="Resource" path="res://data/items/snowdrift_cloak.tres" id="4_787up"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="5_i8pnb"]
+
+[sub_resource type="Resource" id="Resource_ypd0v"]
+script = ExtResource("1_blk0b")
+item = ExtResource("2_4rtpv")
+count = 4
+
+[sub_resource type="Resource" id="Resource_5r8cj"]
+script = ExtResource("1_blk0b")
+item = ExtResource("3_44goi")
+count = 4
+
+[resource]
+script = ExtResource("5_i8pnb")
+id = &"rime_snowdrift_cloak"
+output = ExtResource("4_787up")
+ingredients = Array[ExtResource("1_blk0b")]([SubResource("Resource_ypd0v"), SubResource("Resource_5r8cj")])
+gold_cost = 300
+skill = &"leatherworking"
+skill_level = 13
+xp = 400

@@ -82,6 +82,58 @@ const MARCHES_DISHES: Array[Array] = [
 		"Cooked every year, just in case."
 	],
 ]
+## The Rimelands'.
+const RIME_FOOD: Array[Array] = [
+	[&"sourmilk", "Sourmilk", 1, 17, "It stands up by itself. The spoon is for company."],
+	[&"mutton", "Mutton", 1, 19, "It knocked you over first."],
+]
+const RIME_DISHES: Array[Array] = [
+	[
+		&"frostberry_waffle",
+		"Frostberry Waffles",
+		1,
+		15,
+		{HP: 10, MP: 10},
+		{&"frostberry": 2, &"sourmilk": 1, &"flour": 1},
+		"Heart-shaped. Nobody in Thawmouth will discuss it."
+	],
+	[
+		&"smoked_char",
+		"Smoked Char",
+		1,
+		16,
+		{HP: 12, MAG: 3},
+		{&"rime_char": 1, &"salt": 1, &"onion": 1},
+		"Hung in the chimney until it looks worried."
+	],
+	[
+		&"mutton_pot",
+		"Woodcutter's Pot",
+		2,
+		18,
+		{ATK: 4, DEF: 5},
+		{&"mutton": 2, &"turnip": 1, &"carrot": 1},
+		"It has been on the stove since Tuesday. Some Tuesday."
+	],
+	[
+		&"widows_chowder",
+		"Widow's Chowder",
+		2,
+		20,
+		{DEF: 9, MP: 12},
+		{&"glass_pike": 1, &"sourmilk": 1, &"onion": 1},
+		"There is always one bowl too many. Leave it by the window."
+	],
+	[
+		&"winters_plate",
+		"The Guest's Plate",
+		3,
+		24,
+		{HP: 19, ATK: 4, MAG: 4},
+		{&"old_frostbeard": 1, &"lamp_burbot": 1, &"sourmilk": 2},
+		"Set every night for forty years. He has never once said thank you."
+	],
+]
 const MAW_DISHES: Array[Array] = [
 	[
 		&"snapleaf_wrap",
@@ -143,6 +195,13 @@ const ICONS: Dictionary[StringName, Vector2i] = {
 	&"conscript_skewer": Vector2i(7, 271),
 	&"tench_stew": Vector2i(8, 271),
 	&"coronation_feast": Vector2i(9, 271),
+	&"sourmilk": Vector2i(4, 319),
+	&"mutton": Vector2i(14, 319),
+	&"frostberry_waffle": Vector2i(5, 319),
+	&"smoked_char": Vector2i(6, 319),
+	&"mutton_pot": Vector2i(7, 319),
+	&"widows_chowder": Vector2i(8, 319),
+	&"winters_plate": Vector2i(9, 319),
 }
 const BOUGHT: Array[StringName] = [&"salt", &"flour", &"egg", &"onion", &"spices"]
 ## Who sells them.
@@ -153,6 +212,7 @@ const SHOPS: Array[StringName] = [
 	&"amber_merchant",
 	&"maw_merchant",
 	&"marches_merchant",
+	&"rime_merchant",
 	&"burrows_trader",
 	&"hollow_trader",
 	&"cistern_trader",
@@ -188,6 +248,9 @@ const DROPS: Dictionary[StringName, Array] = {
 	&"hedgewitch": [&"march_apple", 0.3],
 	&"bramblehog": [&"boar_meat", 0.5],
 	&"crownhart": [&"boar_meat", 0.6],
+	&"woolram": [&"mutton", 0.5],
+	&"snowkin": [&"sourmilk", 0.35],
+	&"stair_pilgrim": [&"sourmilk", 0.4],
 }
 const HP: StringName = &"max_hp"
 const MP: StringName = &"max_mp"
@@ -559,7 +622,7 @@ func _init(builder: Object) -> void:
 
 ## Adds the ingredients and the dishes to `items`. Needs the fish and the herbs.
 func build_items(items: Dictionary[StringName, ItemData]) -> void:
-	var foods: Array[Array] = FOOD + MAW_FOOD + MARCHES_FOOD
+	var foods: Array[Array] = FOOD + MAW_FOOD + MARCHES_FOOD + RIME_FOOD
 	for i: int in foods.size():
 		var food: ItemData = _fill(ItemData.new(), foods[i], i)
 		food.value = foods[i][3]
@@ -567,7 +630,9 @@ func build_items(items: Dictionary[StringName, ItemData]) -> void:
 		food.description = foods[i][4]
 		items[food.id] = _save(food, "res://data/items/%s.tres" % food.id)
 	for def: Array in _dishes():
-		var cell: int = FOOD.size() + 1 + (DISHES + MAW_DISHES + MARCHES_DISHES).find(def)
+		var cell: int = (
+			FOOD.size() + 1 + (DISHES + MAW_DISHES + MARCHES_DISHES + RIME_DISHES).find(def)
+		)
 		if def in FarmContent.DISHES:
 			cell = (FarmContent.DISH_ROW - ROW) * 16 + FarmContent.DISH_COLUMN
 			cell += FarmContent.DISHES.find(def)
@@ -627,7 +692,7 @@ func build_rest(items: Dictionary[StringName, ItemData]) -> void:
 func _dishes() -> Array[Array]:
 	var out: Array[Array] = []
 	for level: int in range(1, XpCurve.MAX_SKILL_LEVEL + 1):
-		for def: Array in DISHES + MAW_DISHES + MARCHES_DISHES + FarmContent.DISHES:
+		for def: Array in DISHES + MAW_DISHES + MARCHES_DISHES + RIME_DISHES + FarmContent.DISHES:
 			if def[3] == level:
 				out.append(def)
 	return out

@@ -1,0 +1,40 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Resource" path="res://data/loot_tables/snowkin.tres" id="1_edusf"]
+[ext_resource type="Resource" path="res://data/items/sourmilk.tres" id="1_vcle0"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_fnyed"]
+[ext_resource type="Resource" path="res://data/patterns/snowkin_toss.tres" id="3_fnyed"]
+[ext_resource type="Script" path="res://src/entities/enemies/enemy_data.gd" id="3_vcle0"]
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="4_1rl8b"]
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="5_e73ip"]
+
+[sub_resource type="Resource" id="Resource_0tarp"]
+script = ExtResource("5_e73ip")
+max_hp = 356
+attack = 6
+defense = 5
+move_speed = 50.0
+crit_chance = 0.0
+
+[resource]
+script = ExtResource("3_vcle0")
+id = &"snowkin"
+display_name = "Snowkin"
+roles = 2
+voice = &"plant"
+stats = SubResource("Resource_0tarp")
+xp = 44
+skill_xp_scale = 0.18
+level = 15
+loot_table = ExtResource("1_edusf")
+gold_min = 11
+gold_max = 22
+gold_chance = 0.5
+food = ExtResource("1_vcle0")
+food_chance = 0.35
+aggro_range = 145.0
+leash_range = 255.0
+attack_range = 132.0
+attack_cooldown = 1.5
+preferred_distance = 88.0
+patterns = Array[ExtResource("2_fnyed")]([ExtResource("3_fnyed")])

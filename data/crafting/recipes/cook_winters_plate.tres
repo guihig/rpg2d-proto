@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_5gxqh"]
+[ext_resource type="Resource" path="res://data/items/old_frostbeard.tres" id="2_y8gxw"]
+[ext_resource type="Resource" path="res://data/items/lamp_burbot.tres" id="3_r0yv4"]
+[ext_resource type="Resource" path="res://data/items/sourmilk.tres" id="4_vtk0n"]
+[ext_resource type="Resource" path="res://data/items/winters_plate.tres" id="5_o8nb4"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_ux35n"]
+
+[sub_resource type="Resource" id="Resource_yojw2"]
+script = ExtResource("1_5gxqh")
+item = ExtResource("2_y8gxw")
+
+[sub_resource type="Resource" id="Resource_06ksu"]
+script = ExtResource("1_5gxqh")
+item = ExtResource("3_r0yv4")
+
+[sub_resource type="Resource" id="Resource_eimje"]
+script = ExtResource("1_5gxqh")
+item = ExtResource("4_vtk0n")
+count = 2
+
+[resource]
+script = ExtResource("6_ux35n")
+id = &"cook_winters_plate"
+output = ExtResource("5_o8nb4")
+ingredients = Array[ExtResource("1_5gxqh")]([SubResource("Resource_yojw2"), SubResource("Resource_06ksu"), SubResource("Resource_eimje")])
+skill = &"cooking"
+skill_level = 24
+xp = 156

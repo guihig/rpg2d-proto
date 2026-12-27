@@ -1,0 +1,350 @@
+# The armor of the Rimelands worn (GearLooksRime). Format: see body.txt;
+# "all" and "from=" as in gear_loot.txt.
+
+@ head_gear.stovewood_cap front 5 2
+...rqqqrqqRr..
+..qrqqqrqqRr..
+.rrrrrrrrrrrr.
+qqqrqqqrqRRrRR
+qqqrqqqrRRRrRR
+qwAaAaAaAaAawr
+wwAAaAaAaAawwA
+wwARRRRRRRRwwA
+wwARRRRRRRrwwA
+wwARRRRRrrrwwA
+wwA........wwA
+wwA........wwA
+wAa........wwA
+.a..........a.
+
+@ head_gear.stovewood_cap side 5 2
+...rqqqrqqRr....
+..qrqqqrqqRr....
+.rrrrrrrrrrrr...
+qqqrqqqrqRRrRR..
+qqqrqqqrRRRrRR..
+qaAawwAaAaAwww..
+RAawwwAAaAaAAwA.
+.RRwwAARRRRRr...
+..RwwAARRRrr....
+...wwAaRrrr.....
+...wwAa.........
+...wwAa.........
+...wAAa.........
+...AAa..........
+
+@ head_gear.stovewood_cap back 5 2
+...rqqqrqqRr..
+..qrqqqrqqRr..
+.rrrrrrrrrrrr.
+qqqrqqqrqRRrRR
+qqqrqqqrRRRrRR
+qwAaAaAaAaAawr
+wwAAaAaAaAawwA
+wwARRRRRRRRwwA
+wwARRRRRRRrwwA
+wwARRRRRrrrwwA
+wwA........wwA
+wAa........wwA
+.a..........a.
+
+@ head_gear.icebreaker_helm front 5 2
+....wwwww4....
+...www53ww4...
+.wwwwww4ww443.
+.wwwwww4ww444.
+wwwwwww4w44433
+wwwwwww4444433
+wllllllllllll2
+4www......3332
+.44........32.
+.3..........2.
+
+@ head_gear.icebreaker_helm side 5 2
+....wwwwww54..
+...www5ww5443.
+.www5www55443.
+.wwwww5ww5543.
+wwwwwwwww44w53
+wwwwwwww444433
+wllllllllllll2
+4wwww44444....
+.44444444.....
+.3444443......
+...33333......
+....33222.....
+
+@ head_gear.icebreaker_helm back 5 2
+....wwwww4....
+...www53ww4...
+.wwwwww4ww443.
+.wwwwww4ww444.
+wwwwwww4w44433
+wwwwwww4444433
+wllllllllllll2
+4wwww444443332
+.444444443332.
+.344444333322.
+...33333322...
+....332222....
+
+@ head_gear.lakewarden_helm front 5 2
+....44uc43....
+...444wc443...
+..4444wc4433..
+.444444444333.
+.444444443332.
+4YYYYYYYYYYYY2
+44wwwwwwwwww22
+34ucucucucuc21
+.3cucucucucu1.
+.33333..22221.
+..3........1..
+
+@ head_gear.lakewarden_helm side 5 2
+....uuucB3....
+...uuuccBB3...
+..uucB444433..
+.444444444333.
+.444444443332.
+4YYYYYYYYYYYY2
+44444444wwwwww
+34444433ucucuc
+.3333333cucucu
+.33333332222..
+..3333222.....
+...222222.....
+.....1111.....
+
+@ head_gear.lakewarden_helm back 5 2
+....44uc43....
+...444wc443...
+..4444wc4433..
+.444444444333.
+.444444443332.
+4YYYYYYYYYYYY2
+44444444333222
+34444433333221
+.333333332221.
+.333333322221.
+..3333222211..
+...22222211...
+.....1111.....
+
+@ circlet.hushfeather_hood front 6 2
+w5........w5
+.w........w.
+.w5w....www.
+w4YzA..wYY4A
+wwkzaYYwYkAa
+.AAa.Yy.AAa.
+
+@ circlet.hushfeather_hood side 9 2
+w5.........
+.w.........
+.w5..www...
+....wwYza..
+....wwYka..
+.....AAa.Y.
+..........Y
+
+@ circlet.hushfeather_hood back 6 2
+w5........w5
+.w........w.
+.w5......ww.
+.4.....2..4.
+...2........
+............
+.....2...2..
+
+@ head_gear.pilgrim_hat front 3 2
+......wwwwww......
+......wwwww5......
+......z00zYy......
+.....z000zYYy.....
+.0wwww50zzzYYyzzY.
+0000000000zzzzzYYY
+.zzzzzzzzzzYYYYYy.
+....YYYYYYyyyyzz..
+..............zY..
+...............k..
+
+@ head_gear.pilgrim_hat side 3 2
+......wwwwww......
+......wwwww5......
+......z00zYy......
+.....z000zYYy.....
+.0wwww50zzzYYyzzY.
+0000000000zzzzzYY.
+.zzzzzzzzzzYYYYYy.
+....YYYYYYyyyzz...
+.............zY...
+..............k...
+
+@ head_gear.pilgrim_hat back 3 2
+......wwwwww......
+......wwwww5......
+......z00zYy......
+.....z000zYYy.....
+.0wwww50zzzYYyzzY.
+0000000000zzzzzYYY
+.zzzzzzzzzzYYYYYy.
+....YYYYYYyyyy....
+
+@ head_gear.wintersteel_helm front 5 2
+.w..uuuuuw..u.
+.w.uuuwcuwc.u.
+.wuuuuwcuwcwc.
+.wuuwuwuuucwc.
+uwuuwcwuwucwcB
+uuuuuBucuuwuBB
+uuuuuuuuccccBB
+uuuuuuuucccBBb
+ccu...uu...BBb
+.c....uu....b.
+.B....uu....b.
+..B........b..
+....bB..bb....
+
+@ head_gear.wintersteel_helm side 5 2
+.w..uuuuuw..u.
+.w.uuuwcuwc.u.
+.wuuuuwcuwcwc.
+.wuuwuwuuucwc.
+uwuuwcwuwucwcB
+uuuuuBucuuwuBB
+uuuuuuuuccccBB
+uuuuuucccccB..
+ccuuccccc.....
+.ccccccc......
+.BccccBB......
+..BBBBBBB.....
+....bBbbbb....
+
+@ head_gear.wintersteel_helm back 5 2
+.w..uuuuuw..u.
+.w.uuuwcuwc.u.
+.wuuuuwcuwcwc.
+.wuuwuwuuucwc.
+uwuuwcwuwucwcB
+uuuuuBucuuwuBB
+uuuuuuuuccccBB
+uuuuuucccccBBb
+ccuuccccccBBBb
+.cccccccBBBBb.
+.BccccBBBBBbb.
+..BBBBBBBbbb..
+....bBbbbb....
+
+@ head_gear.whitemaw_hood front 5 2
+www5wwwwwwwww5
+we54wwwwww5we4
+.4wwwwwwww554.
+wwwkwwwww5k544
+wwwwwwkkw55544
+wwwwwwwww55443
+55w5www55w4w33
+.5w5w5544w4w3.
+..w4w4444w3w..
+....444333....
+
+@ head_gear.whitemaw_hood side 5 2
+..www5wwww55....
+.wwwe4wwww555...
+.ww44wwwww555...
+wwwwwwwww5kwww..
+wwwwwwww55wwwwk.
+wwwwww5555wwww5.
+wwwwww545w4w5w..
+wwwww5544w4w3w..
+wwww55444w3w.w..
+5555544333......
+.554443.........
+..4433..........
+
+@ head_gear.whitemaw_hood back 5 2
+www5wwwwwwwww5
+we54wwwwww5we4
+.4wwwwwwww554.
+wwwwwwwww55544
+wwwwwwwww55544
+wwwwwwwwww5543
+5wwwwwwww55543
+.wwwwwww55544.
+.wwwwww555444.
+.555555554443.
+..5555444433..
+....444333....
+
+@ head_gear.skyweave_circlet front 3 2
+....wwH...wwvvvv..
+...HwHwwwwwHuvvEv.
+..HHhhHHwwHT..vvEv
+.HHhg..hHuT....vvP
+HHhg..............
+hhG.....ww........
+...PPPPPwHPPPPP...
+
+@ head_gear.skyweave_circlet side 4 2
+..........wEEv..
+...wwwH.wwwvvEv.
+..HHHwwwwHu.vvEv
+.HHhhhHwHu....vv
+HHhg...uT.......
+HhG.........ww..
+hGPPPPPPPPPPwH..
+
+@ head_gear.skyweave_circlet back 3 2
+....wwH...wwvvvv..
+...HwHwwwwwHuvvEv.
+..HHhhHHwwHT..vvEv
+.HHhg..hHuT....vvP
+HHhg..............
+hhG...............
+...PPPPPPPPPPPP...
+
+@ shoulders.stovewood_mantle all from=shoulders.iron_pauldrons swap=2r,3a,4A,5w
+
+@ torso.stovewood_coat all from=torso.leather_jerkin swap=jq,0A,lR,nr,YY
+
+@ shoulders.icebreaker_pauldrons all from=shoulders.iron_pauldrons swap=22,33,45,5w
+
+@ torso.icebreaker_coat all from=torso.squire_mail swap=37,48,59,26,Rl,qj,rm
+
+@ shoulders.lakewarden_pauldrons all from=shoulders.iron_pauldrons swap=21,32,4c,5u
+
+@ torso.lakewarden_plate all from=torso.squire_mail swap=32,43,54,21,Rc,qu,rB
+
+@ head_gear.hushfeather_hood all from=head_gear.shadow_hood swap=14,25,3w
+
+@ mantle.hushfeather_mantle all from=mantle.moss_mantle swap=hw,G5,g4
+
+@ torso.hushfeather_vest all from=torso.leather_jerkin swap=j5,0w,l4,n3,Yz
+
+@ mantle.pilgrim_mantle all from=mantle.moss_mantle swap=hA,Ga,gi
+
+@ torso.pilgrim_robe all from=torso.apprentice_robe swap=cq,BR,br,wz,5Y,Yz,yY
+
+@ shoulders.wintersteel_pauldrons all from=shoulders.iron_pauldrons swap=2B,3c,4u,5w
+
+@ torso.wintersteel_plate all from=torso.squire_mail swap=3B,4c,5u,2b,R5,qw,r4
+
+@ shoulders.whitemaw_spaulders all from=shoulders.iron_pauldrons swap=24,35,4w,5w
+
+@ torso.whitemaw_jerkin all from=torso.leather_jerkin swap=j5,0w,l4,n3,Yc
+
+@ mantle.skyweave_mantle all from=mantle.moss_mantle swap=hH,Gh,gT
+
+@ torso.skyweave_robe all from=torso.apprentice_robe swap=cv,BP,bp,wH,5h,YT,yt
+
+@ cloak.snowdrift_cloak all from=cloak.green_cloak swap=G5,g4,hw
+
+@ mantle.snowdrift_cloak all from=mantle.green_cloak swap=hw,q5,R4
+
+@ cloak.sealskin_cape all from=cloak.green_cloak swap=G3,g2,hA
+
+@ mantle.sealskin_cape all from=mantle.green_cloak swap=hw,qA,Ra
+
+@ cloak.aurora_cape all from=cloak.green_cloak swap=GP,gp,hH
+
+@ mantle.aurora_cape all from=mantle.green_cloak swap=hH,qh,RT

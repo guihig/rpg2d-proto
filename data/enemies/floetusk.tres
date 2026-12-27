@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Resource" path="res://data/loot_tables/floetusk.tres" id="1_hinbu"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_wyrb1"]
+[ext_resource type="Script" path="res://src/entities/enemies/enemy_data.gd" id="3_nbb8o"]
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="4_r1s1f"]
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="5_udbid"]
+
+[sub_resource type="Resource" id="Resource_m8uu6"]
+script = ExtResource("5_udbid")
+max_hp = 430
+attack = 23
+defense = 14
+move_speed = 54.0
+crit_chance = 0.0
+
+[resource]
+script = ExtResource("3_nbb8o")
+id = &"floetusk"
+display_name = "Floetusk"
+stats = SubResource("Resource_m8uu6")
+xp = 52
+skill_xp_scale = 0.17
+level = 17
+loot_table = ExtResource("1_hinbu")
+gold_min = 14
+gold_max = 28
+gold_chance = 0.55
+aggro_range = 140.0
+leash_range = 255.0
+attack_range = 92.0
+attack_cooldown = 1.7
+steady = true

@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_b2jfw"]
+[ext_resource type="Resource" path="res://data/items/wolfram_bar.tres" id="2_8cuoi"]
+[ext_resource type="Resource" path="res://data/items/glasswort.tres" id="3_j5xou"]
+[ext_resource type="Resource" path="res://data/items/red_gold_bar.tres" id="4_qp1yx"]
+[ext_resource type="Resource" path="res://data/items/hush_totem.tres" id="5_h508j"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_gnqnj"]
+
+[sub_resource type="Resource" id="Resource_ga1up"]
+script = ExtResource("1_b2jfw")
+item = ExtResource("2_8cuoi")
+count = 4
+
+[sub_resource type="Resource" id="Resource_db0ck"]
+script = ExtResource("1_b2jfw")
+item = ExtResource("3_j5xou")
+count = 4
+
+[sub_resource type="Resource" id="Resource_qx6h0"]
+script = ExtResource("1_b2jfw")
+item = ExtResource("4_qp1yx")
+
+[resource]
+script = ExtResource("6_gnqnj")
+id = &"rime_hush_totem"
+output = ExtResource("5_h508j")
+ingredients = Array[ExtResource("1_b2jfw")]([SubResource("Resource_ga1up"), SubResource("Resource_db0ck"), SubResource("Resource_qx6h0")])
+gold_cost = 560
+skill_level = 15
+xp = 680

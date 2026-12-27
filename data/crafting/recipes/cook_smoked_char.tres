@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_7ruaa"]
+[ext_resource type="Resource" path="res://data/items/rime_char.tres" id="2_61khf"]
+[ext_resource type="Resource" path="res://data/items/salt.tres" id="3_flqni"]
+[ext_resource type="Resource" path="res://data/items/onion.tres" id="4_y4eql"]
+[ext_resource type="Resource" path="res://data/items/smoked_char.tres" id="5_xbji0"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_6cyyj"]
+
+[sub_resource type="Resource" id="Resource_ka3la"]
+script = ExtResource("1_7ruaa")
+item = ExtResource("2_61khf")
+
+[sub_resource type="Resource" id="Resource_vgudl"]
+script = ExtResource("1_7ruaa")
+item = ExtResource("3_flqni")
+
+[sub_resource type="Resource" id="Resource_6iwcm"]
+script = ExtResource("1_7ruaa")
+item = ExtResource("4_y4eql")
+
+[resource]
+script = ExtResource("6_6cyyj")
+id = &"cook_smoked_char"
+output = ExtResource("5_xbji0")
+ingredients = Array[ExtResource("1_7ruaa")]([SubResource("Resource_ka3la"), SubResource("Resource_vgudl"), SubResource("Resource_6iwcm")])
+skill = &"cooking"
+skill_level = 16
+xp = 108

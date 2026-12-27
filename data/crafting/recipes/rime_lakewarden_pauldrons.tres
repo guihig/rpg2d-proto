@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_enief"]
+[ext_resource type="Resource" path="res://data/items/wolfram_bar.tres" id="2_dcb2b"]
+[ext_resource type="Resource" path="res://data/items/glasswort.tres" id="3_cthra"]
+[ext_resource type="Resource" path="res://data/items/red_gold_bar.tres" id="4_jh766"]
+[ext_resource type="Resource" path="res://data/items/lakewarden_pauldrons.tres" id="5_p715p"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_1n38h"]
+
+[sub_resource type="Resource" id="Resource_3kmq7"]
+script = ExtResource("1_enief")
+item = ExtResource("2_dcb2b")
+count = 4
+
+[sub_resource type="Resource" id="Resource_jglfu"]
+script = ExtResource("1_enief")
+item = ExtResource("3_cthra")
+count = 4
+
+[sub_resource type="Resource" id="Resource_i5wyk"]
+script = ExtResource("1_enief")
+item = ExtResource("4_jh766")
+
+[resource]
+script = ExtResource("6_1n38h")
+id = &"rime_lakewarden_pauldrons"
+output = ExtResource("5_p715p")
+ingredients = Array[ExtResource("1_enief")]([SubResource("Resource_3kmq7"), SubResource("Resource_jglfu"), SubResource("Resource_i5wyk")])
+gold_cost = 560
+skill_level = 15
+xp = 680

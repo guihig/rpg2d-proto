@@ -186,7 +186,9 @@ Plan: "Lands" in `docs/OPEN_WORLD.md`.
   17 quests, four herbs, four fish, five dishes, two metals, 79 pieces of the first tier 3 gear, music
 - [x] The Russet Marches' dungeons: the Muster Barrow (18–19) and the Crownless Hall (24–25): two villages, seven
   bosses, eight enemies, six quests, 45 pieces of tier 3 gear, five sets, music
-- [ ] The Rimelands (to 25) and their raid
+- [x] The Rimelands (14–25), the frozen north: Thawmouth, four regions, twelve enemies, 17 quests, four herbs,
+  four fish, five dishes, 79 pieces of tier 3 gear, falling snow, music
+- [ ] The Rimelands' raid, the Long Winter (25), and their other dungeon
 - [ ] The Undertide and the Duskmere (to 33)
 - [ ] The Brass Reach and Giantsfall (to 40)
 - [ ] The Skyfold, the Everburn and the Unwritten (to 50), and an ending

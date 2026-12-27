@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_daov6"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_mhxo8"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_pqs6g"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_vpybs"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a7y1m"]
+atlas = ExtResource("2_mhxo8")
+region = Rect2(48, 5104, 16, 16)
+
+[sub_resource type="Resource" id="Resource_7lip0"]
+script = ExtResource("3_pqs6g")
+stat = &"max_mp"
+flat = 20.0
+
+[sub_resource type="Resource" id="Resource_eqyj2"]
+script = ExtResource("3_pqs6g")
+stat = &"crit_chance"
+flat = 0.05
+
+[resource]
+script = ExtResource("4_vpybs")
+slot = 9
+weapon_type = &"wand"
+modifiers = Array[ExtResource("3_pqs6g")]([SubResource("Resource_7lip0"), SubResource("Resource_eqyj2")])
+shot_damage = 12
+affix_pool = ExtResource("1_daov6")
+tier = 3
+id = &"snowflake_wand"
+display_name = "The First Snowflake"
+icon = SubResource("AtlasTexture_a7y1m")
+rarity = 3
+value = 450
+description = "It said it would only stay a minute."

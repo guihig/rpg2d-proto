@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_msynw"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_h82jj"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_ql138"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_nti31"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p0toj"]
+atlas = ExtResource("2_h82jj")
+region = Rect2(48, 5040, 16, 16)
+
+[sub_resource type="Resource" id="Resource_2lc7c"]
+script = ExtResource("3_ql138")
+stat = &"defense"
+flat = 8.0
+
+[sub_resource type="Resource" id="Resource_8ww2b"]
+script = ExtResource("3_ql138")
+stat = &"attack"
+flat = 3.0
+
+[sub_resource type="Resource" id="Resource_im5h5"]
+script = ExtResource("3_ql138")
+stat = &"crit_chance"
+flat = 0.02
+
+[resource]
+script = ExtResource("4_nti31")
+slot = 7
+modifiers = Array[ExtResource("3_ql138")]([SubResource("Resource_2lc7c"), SubResource("Resource_8ww2b"), SubResource("Resource_im5h5")])
+affix_pool = ExtResource("1_msynw")
+look = &"hushfeather_leggings"
+tier = 3
+id = &"hushfeather_leggings"
+display_name = "Hushfeather Leggings"
+icon = SubResource("AtlasTexture_p0toj")
+rarity = 2
+value = 180
+description = "Sit very still on a very high thing."

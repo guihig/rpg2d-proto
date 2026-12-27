@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_bdj28"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_vh3js"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="3_w7tvm"]
+
+[sub_resource type="Resource" id="Resource_vm4kn"]
+script = ExtResource("1_bdj28")
+kind = 2
+target = &"frozen_ship"
+label = "Find the One Night"
+
+[sub_resource type="Resource" id="Resource_2gwya"]
+script = ExtResource("1_bdj28")
+target = &"harpooner"
+count = 6
+label = "Harpooners unbarbed"
+
+[resource]
+script = ExtResource("3_w7tvm")
+id = &"aslaug_3_ship"
+title = "She Came for One Night"
+giver = "Fisher Aslaug"
+objectives = Array[ExtResource("1_bdj28")]([SubResource("Resource_vm4kn"), SubResource("Resource_2gwya")])
+requires = Array[StringName]([&"aslaug_2_lamps"])
+offer_lines = PackedStringArray("There\'s a ship out west in the ice. The One Night. That was her name before, too.", "She brought him. The guest. Tied up, said thank you, and the water went hard behind her.", "Her crew never signed off. Six of them still throw at anything warm. See to it.")
+reminder_lines = PackedStringArray("West over the ice, to the ship. Six harpooners on the way.")
+complete_lines = PackedStringArray("The gangplank was down? On the inside, frost, and one set of prints. Going up the hill.")
+reward_gold = 660
+reward_xp = 1850
+reward_gear_rarity = 3
+reward_gear_tier = 3

@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_2tsts"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_m0mys"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_u6dnb"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_er2sk"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u7xt8"]
+atlas = ExtResource("2_m0mys")
+region = Rect2(48, 5088, 16, 16)
+
+[sub_resource type="Resource" id="Resource_tx7uy"]
+script = ExtResource("3_u6dnb")
+stat = &"magic"
+flat = 17.0
+
+[sub_resource type="Resource" id="Resource_073wy"]
+script = ExtResource("3_u6dnb")
+stat = &"defense"
+flat = 6.0
+
+[sub_resource type="Resource" id="Resource_3qhjw"]
+script = ExtResource("3_u6dnb")
+stat = &"max_hp"
+flat = 10.0
+
+[resource]
+script = ExtResource("4_er2sk")
+weapon_type = &"totem"
+modifiers = Array[ExtResource("3_u6dnb")]([SubResource("Resource_tx7uy"), SubResource("Resource_073wy"), SubResource("Resource_3qhjw")])
+affix_pool = ExtResource("1_2tsts")
+tier = 3
+id = &"hush_totem"
+display_name = "Hush"
+icon = SubResource("AtlasTexture_u7xt8")
+rarity = 2
+value = 180
+description = "It turned its head just now. Nobody heard it."

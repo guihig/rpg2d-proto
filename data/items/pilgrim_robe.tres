@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_vgxmm"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_6oqnq"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_ym7jp"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_bekui"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_drg0a"]
+atlas = ExtResource("2_6oqnq")
+region = Rect2(112, 5040, 16, 16)
+
+[sub_resource type="Resource" id="Resource_ql1f2"]
+script = ExtResource("3_ym7jp")
+stat = &"magic"
+flat = 6.0
+
+[sub_resource type="Resource" id="Resource_h5dn3"]
+script = ExtResource("3_ym7jp")
+stat = &"defense"
+flat = 10.0
+
+[sub_resource type="Resource" id="Resource_eqdlf"]
+script = ExtResource("3_ym7jp")
+stat = &"max_hp"
+flat = 12.0
+
+[resource]
+script = ExtResource("4_bekui")
+slot = 5
+modifiers = Array[ExtResource("3_ym7jp")]([SubResource("Resource_ql1f2"), SubResource("Resource_h5dn3"), SubResource("Resource_eqdlf")])
+affix_pool = ExtResource("1_vgxmm")
+look = &"pilgrim_robe"
+tier = 3
+id = &"pilgrim_robe"
+display_name = "Pilgrim Robe"
+icon = SubResource("AtlasTexture_drg0a")
+rarity = 2
+value = 180
+description = "Nine thousand steps, and one good robe."

@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_84od2"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_xnuqr"]
+[ext_resource type="Resource" path="res://data/items/rimewine.tres" id="3_lx7iv"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="4_s108c"]
+
+[sub_resource type="Resource" id="Resource_k7t4g"]
+script = ExtResource("1_84od2")
+kind = 1
+target = &"glasswort"
+count = 5
+label = "Glasswort"
+
+[sub_resource type="Resource" id="Resource_ly210"]
+script = ExtResource("1_84od2")
+kind = 3
+target = &"rimewine"
+count = 2
+label = "Rimewine brewed"
+
+[resource]
+script = ExtResource("4_s108c")
+id = &"fennika_2_glasswort"
+title = "Something to Keep Warm With"
+giver = "Sister Fennika"
+objectives = Array[ExtResource("1_84od2")]([SubResource("Resource_k7t4g"), SubResource("Resource_ly210")])
+requires = Array[StringName]([&"fennika_1_berries"])
+offer_lines = PackedStringArray("The fishers out on Glasswater wear three coats. It isn\'t enough. It\'s never enough.", "So we make rimewine. Glasswort, five stems, from the edges of the dark holes.", "The edges. Not the holes. Herbalism 17. Then brew two bottles at my cauldron.")
+reminder_lines = PackedStringArray("Five glasswort from the lake, then two bottles of rimewine in the cauldron.")
+complete_lines = PackedStringArray("One for the fishers, and one for whoever has to walk it out there. That\'s you. Cheers.")
+reward_gold = 440
+reward_xp = 1100
+reward_items = Array[ExtResource("2_xnuqr")]([ExtResource("3_lx7iv"), ExtResource("3_lx7iv")])
+reward_gear_tier = 3

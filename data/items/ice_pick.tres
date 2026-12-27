@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_vvplu"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_pu55q"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_crook"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_wmcjw"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lbo5u"]
+atlas = ExtResource("2_pu55q")
+region = Rect2(48, 5072, 16, 16)
+
+[sub_resource type="Resource" id="Resource_u32ai"]
+script = ExtResource("3_crook")
+stat = &"attack"
+flat = 13.0
+
+[sub_resource type="Resource" id="Resource_o5r5b"]
+script = ExtResource("3_crook")
+stat = &"crit_chance"
+flat = 0.03
+
+[resource]
+script = ExtResource("4_wmcjw")
+weapon_type = &"dagger"
+modifiers = Array[ExtResource("3_crook")]([SubResource("Resource_u32ai"), SubResource("Resource_o5r5b")])
+affix_pool = ExtResource("1_vvplu")
+tier = 3
+id = &"ice_pick"
+display_name = "Ice Pick"
+icon = SubResource("AtlasTexture_lbo5u")
+rarity = 1
+value = 60
+description = "One neat hole, then lunch."

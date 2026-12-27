@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_rvyu4"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_aiknn"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_01yk5"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_qx4lb"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w26vq"]
+atlas = ExtResource("2_aiknn")
+region = Rect2(128, 5072, 16, 16)
+
+[sub_resource type="Resource" id="Resource_ss5ts"]
+script = ExtResource("3_01yk5")
+stat = &"defense"
+flat = 12.0
+
+[resource]
+script = ExtResource("4_qx4lb")
+slot = 1
+weapon_type = &"shield"
+modifiers = Array[ExtResource("3_01yk5")]([SubResource("Resource_ss5ts")])
+affix_pool = ExtResource("1_rvyu4")
+tier = 3
+id = &"sled_shield"
+display_name = "Sled Shield"
+icon = SubResource("AtlasTexture_w26vq")
+rarity = 1
+value = 60
+description = "Downhill it is the other thing."

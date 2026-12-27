@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="SeedData" format=3]
+
+[ext_resource type="Resource" path="res://data/items/glasswort.tres" id="1_b8d7y"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_angcw"]
+[ext_resource type="Script" path="res://src/home/garden/seed_data.gd" id="3_5auru"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vcodh"]
+atlas = ExtResource("2_angcw")
+region = Rect2(176, 5104, 16, 16)
+
+[resource]
+script = ExtResource("3_5auru")
+plant_name = "Glasswort"
+crop = ExtResource("1_b8d7y")
+level = 17
+xp = 240
+hours = 24.0
+lands = Array[StringName]([&"rimelands"])
+only_there = true
+young = Rect2(240, 2864, 16, 16)
+ripe = Rect2(16, 5008, 16, 16)
+id = &"seed_glasswort"
+display_name = "Glasswort Seeds"
+icon = SubResource("AtlasTexture_vcodh")
+stack_size = 99
+value = 4

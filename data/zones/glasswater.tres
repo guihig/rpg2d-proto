@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ZoneData" format=3]
+
+[ext_resource type="Script" path="res://src/world/overworld/zone_data.gd" id="1_8gy8k"]
+
+[resource]
+script = ExtResource("1_8gy8k")
+id = &"glasswater"
+display_name = "Glasswater"
+hearts = PackedVector3Array(-70, -26, 46, -110, -22, 40, -34, -34, 30)
+label = Vector2i(-80, -34)
+level_min = 17
+level_max = 20
+tint = Color(0.9, 0.98, 1.06, 1)
+fog = 0.12
+snow = 0.2

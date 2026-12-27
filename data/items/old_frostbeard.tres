@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="1_l2tfn"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_vxkdf"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k4brd"]
+atlas = ExtResource("1_l2tfn")
+region = Rect2(240, 5008, 16, 16)
+
+[resource]
+script = ExtResource("2_vxkdf")
+id = &"old_frostbeard"
+display_name = "Old Frostbeard"
+icon = SubResource("AtlasTexture_k4brd")
+rarity = 3
+stack_size = 99
+value = 200
+description = "Older than the ice. It remembers a summer."

@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_1u2ta"]
+[ext_resource type="Resource" path="res://data/items/wolfram_bar.tres" id="2_1umhj"]
+[ext_resource type="Resource" path="res://data/items/frostberry.tres" id="3_7lo13"]
+[ext_resource type="Resource" path="res://data/items/icebreaker_coat.tres" id="4_67qhs"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="5_v3vor"]
+
+[sub_resource type="Resource" id="Resource_6mda5"]
+script = ExtResource("1_1u2ta")
+item = ExtResource("2_1umhj")
+count = 2
+
+[sub_resource type="Resource" id="Resource_s0law"]
+script = ExtResource("1_1u2ta")
+item = ExtResource("3_7lo13")
+count = 3
+
+[resource]
+script = ExtResource("5_v3vor")
+id = &"rime_icebreaker_coat"
+output = ExtResource("4_67qhs")
+ingredients = Array[ExtResource("1_1u2ta")]([SubResource("Resource_6mda5"), SubResource("Resource_s0law")])
+gold_cost = 320
+skill_level = 13
+xp = 420

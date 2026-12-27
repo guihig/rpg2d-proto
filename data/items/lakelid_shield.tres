@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_ikn7i"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_g33sc"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_cc2nm"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_07gfs"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f4bvh"]
+atlas = ExtResource("2_g33sc")
+region = Rect2(64, 5088, 16, 16)
+
+[sub_resource type="Resource" id="Resource_ia5u0"]
+script = ExtResource("3_cc2nm")
+stat = &"defense"
+flat = 16.0
+
+[sub_resource type="Resource" id="Resource_reso2"]
+script = ExtResource("3_cc2nm")
+stat = &"max_hp"
+flat = 14.0
+
+[resource]
+script = ExtResource("4_07gfs")
+slot = 1
+weapon_type = &"shield"
+modifiers = Array[ExtResource("3_cc2nm")]([SubResource("Resource_ia5u0"), SubResource("Resource_reso2")])
+affix_pool = ExtResource("1_ikn7i")
+tier = 3
+id = &"lakelid_shield"
+display_name = "Lid of the Lake"
+icon = SubResource("AtlasTexture_f4bvh")
+rarity = 2
+value = 180
+description = "Whatever knocks on the other side, do not knock back."
