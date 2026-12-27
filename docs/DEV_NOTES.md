@@ -661,6 +661,9 @@ weak spots, and ideas not yet done. Update it when you finish a feature (alongsi
       (bosses in full), quests twice their `reward_xp`. Mothwood grinding: 623 XP a minute, about 13 minutes a
       level; a hero doing most quests of its lands gets about three quarters of its levels from them.
       Saved heroes keep their level; their next one costs more.
+    - Then, user: "xp requirements for each level should raise with higher the level you are": × 1.03^(level-1)
+      on top, so a step grows from +5% (level 30, before) to +8%. Level 10 costs 2337, 20 9523, 30 24484,
+      49 94127; 292k XP to reach 33 (was 148k), 1.29M to 50. Mothwood grinding is now ~28 minutes a level.
     - Weak: the mage bot dies at its own level in the Breathing Hole too (12–21 times in a run, about 20% of its
       life a hit from the Skipper). That is from the boss rework (no. 68), not the gap; it needs a mage look.
 
