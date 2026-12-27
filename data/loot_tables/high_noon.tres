@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="LootTable" format=3]
+
+[ext_resource type="Script" path="res://src/items/loot_entry.gd" id="1_8dqjx"]
+[ext_resource type="Resource" path="res://data/items/furnaceguard_plate.tres" id="2_p7xio"]
+[ext_resource type="Resource" path="res://data/items/prismweave_robe.tres" id="3_bu32t"]
+[ext_resource type="Resource" path="res://data/items/sunpike.tres" id="4_qc343"]
+[ext_resource type="Resource" path="res://data/items/noon_staff.tres" id="5_22uuu"]
+[ext_resource type="Resource" path="res://data/items/noon_wand.tres" id="6_xp02l"]
+[ext_resource type="Script" path="res://src/items/loot_table.gd" id="7_oytyw"]
+
+[sub_resource type="Resource" id="Resource_gejb6"]
+script = ExtResource("1_8dqjx")
+item = ExtResource("2_p7xio")
+
+[sub_resource type="Resource" id="Resource_lm7yc"]
+script = ExtResource("1_8dqjx")
+item = ExtResource("3_bu32t")
+
+[sub_resource type="Resource" id="Resource_oj4bu"]
+script = ExtResource("1_8dqjx")
+item = ExtResource("4_qc343")
+
+[sub_resource type="Resource" id="Resource_2h6sx"]
+script = ExtResource("1_8dqjx")
+item = ExtResource("5_22uuu")
+
+[sub_resource type="Resource" id="Resource_ve0hq"]
+script = ExtResource("1_8dqjx")
+item = ExtResource("6_xp02l")
+
+[resource]
+script = ExtResource("7_oytyw")
+personal = true
+entries = Array[ExtResource("1_8dqjx")]([SubResource("Resource_gejb6"), SubResource("Resource_lm7yc"), SubResource("Resource_oj4bu"), SubResource("Resource_2h6sx"), SubResource("Resource_ve0hq")])

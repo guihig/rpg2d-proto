@@ -162,6 +162,15 @@ const THEMES: Dictionary[String, Array] = {
 		408,
 		409,
 	],
+	"noonfall":
+	[
+		Vector2i(11, 412),
+		Vector2i(12, 412),
+		[Vector2i(8, 412), Vector2i(10, 412)],
+		Vector2i(9, 412),
+		410,
+		411,
+	],
 }
 ## Themes that are houses: a carpet in every lair.
 const CARPETED: Array[String] = ["hall", "winter", "liner"]

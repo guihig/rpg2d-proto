@@ -1,0 +1,105 @@
+[gd_resource type="Resource" script_class="BossData" format=3]
+
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="1_pef1y"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_4edig"]
+[ext_resource type="Resource" path="res://data/spells/the_gaffer_ring.tres" id="2_gxu31"]
+[ext_resource type="Resource" path="res://data/spells/the_gaffer_spiral.tres" id="3_2x4to"]
+[ext_resource type="Resource" path="res://data/patterns/gaffer_gather.tres" id="3_y6uht"]
+[ext_resource type="Resource" path="res://data/loot_tables/the_gaffer.tres" id="4_cxpoa"]
+[ext_resource type="Resource" path="res://data/spells/the_gaffer_hazard.tres" id="4_sic4e"]
+[ext_resource type="Resource" path="res://data/spells/the_gaffer_slam.tres" id="5_d4qmi"]
+[ext_resource type="Resource" path="res://data/patterns/gaffer_bubble.tres" id="5_gxu31"]
+[ext_resource type="Script" path="res://src/entities/enemies/boss/boss_data.gd" id="6_2x4to"]
+[ext_resource type="Resource" path="res://data/patterns/sig_the_gaffer_wall.tres" id="7_d4qmi"]
+[ext_resource type="Resource" path="res://data/patterns/gaffer_spin.tres" id="7_sic4e"]
+[ext_resource type="Resource" path="res://data/patterns/sig_the_gaffer_bloom.tres" id="8_6v34a"]
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="8_d4qmi"]
+[ext_resource type="Resource" path="res://data/patterns/sig_the_gaffer_mines.tres" id="9_n6fyt"]
+
+[sub_resource type="Resource" id="Resource_v7nhg"]
+script = ExtResource("1_pef1y")
+id = &"the_gaffer_wall"
+display_name = "Pane of Glass"
+kind = 3
+cast_time = 0.7
+interruptible = false
+
+[sub_resource type="Resource" id="Resource_1e4dj"]
+script = ExtResource("1_pef1y")
+id = &"the_gaffer_bloom"
+display_name = "Bubble Bursts"
+kind = 3
+cast_time = 0.7
+interruptible = false
+
+[sub_resource type="Resource" id="Resource_d4b5r"]
+script = ExtResource("1_pef1y")
+id = &"the_gaffer_mines"
+display_name = "Cullet"
+kind = 3
+cast_time = 0.7
+interruptible = false
+
+[sub_resource type="Resource" id="Resource_6v34a"]
+script = ExtResource("8_d4qmi")
+max_hp = 61000
+attack = 17
+defense = 22
+move_speed = 30.0
+crit_chance = 0.0
+
+[resource]
+script = ExtResource("6_2x4to")
+title = "The Gaffer"
+phase_thresholds = PackedFloat32Array(0.66, 0.33)
+phase_attacks = Array[PackedStringArray]([PackedStringArray("ring", "wall", "slam", "hazard"), PackedStringArray("fan", "wall", "ring", "bloom", "hazard", "slam", "spiral"), PackedStringArray("hazard", "wall", "spiral", "bloom", "ring", "mines", "slam", "fan", "charge")])
+phase_cooldowns = PackedFloat32Array(0.972, 0.792, 0.648)
+phase_speed_bonus = PackedFloat32Array(0, 0.15, 0.3)
+casts = Dictionary[StringName, ExtResource("1_pef1y")]({
+&"bloom": SubResource("Resource_1e4dj"),
+&"hazard": ExtResource("4_sic4e"),
+&"mines": SubResource("Resource_d4b5r"),
+&"ring": ExtResource("2_gxu31"),
+&"slam": ExtResource("5_d4qmi"),
+&"spiral": ExtResource("3_2x4to"),
+&"wall": SubResource("Resource_v7nhg")
+})
+combo = PackedInt32Array(1, 2, 3)
+strafe = PackedFloat32Array(0, 0.45, 0.6)
+last_stand_below = 0.15
+armor_share = 0.5
+fan_pattern = ExtResource("3_y6uht")
+ring_pattern = ExtResource("5_gxu31")
+spiral_pattern = ExtResource("7_sic4e")
+extra_patterns = Dictionary[StringName, ExtResource("2_4edig")]({
+&"bloom": ExtResource("8_6v34a"),
+&"mines": ExtResource("9_n6fyt"),
+&"wall": ExtResource("7_d4qmi")
+})
+slam_radius = 56.0
+slam_damage = 40
+slam_windup = 0.85
+charge_speed = 250.0
+charge_windup = 0.7
+charge_time = 0.5
+charge_damage = 38
+hazard_count = 5
+hazard_lasts = 2.4
+hazard_slow = 0.4
+hazard_damage = 20
+hazard_spread = 84.0
+hazard_tint = Color(1, 0.6, 0.3, 1)
+hazard_region = Rect2(64, 6896, 32, 32)
+id = &"the_gaffer"
+display_name = "The Gaffer"
+roles = 5
+voice = &"folk"
+stats = SubResource("Resource_6v34a")
+xp = 1810
+skill_xp_scale = 0.25
+level = 29
+loot_table = ExtResource("4_cxpoa")
+gold_min = 170
+gold_max = 280
+aggro_range = 400.0
+leash_range = 9999.0

@@ -244,6 +244,11 @@ const TOUGHNESS: Dictionary[StringName, int] = {
 	&"dust_reader": 10,
 	&"glowgrub": 7,
 	&"silk_cocoon": 14,
+	&"shard_miner": 18,
+	&"glint_slinger": 10,
+	&"sunwatcher": 10,
+	&"cinderling": 7,
+	&"glow_seam": 14,
 }
 ## A tougher enemy is worth more XP, by this share of how much longer it lives.
 const TOUGH_XP: float = 0.09
@@ -481,6 +486,15 @@ const ROLES: Dictionary[StringName, int] = {
 	&"dame_dustwing": MELEE | CASTER,
 	&"candle_thief": MELEE | CASTER,
 	&"the_unhatched": MELEE | CASTER,
+	&"shard_miner": MELEE,
+	&"glint_slinger": RANGED,
+	&"sunwatcher": CASTER,
+	&"cinderling": MELEE,
+	&"glow_seam": CASTER,
+	&"the_gaffer": MELEE | CASTER,
+	&"lady_facet": MELEE | CASTER,
+	&"the_last_spark": MELEE | CASTER,
+	&"high_noon": MELEE | CASTER,
 }
 ## Enemy id -> what it sounds like (EnemyVoice.MATERIALS).
 const VOICES: Dictionary[StringName, StringName] = {
@@ -715,6 +729,15 @@ const VOICES: Dictionary[StringName, StringName] = {
 	&"dame_dustwing": &"beast",
 	&"candle_thief": &"folk",
 	&"the_unhatched": &"spirit",
+	&"shard_miner": &"folk",
+	&"glint_slinger": &"folk",
+	&"sunwatcher": &"folk",
+	&"cinderling": &"critter",
+	&"glow_seam": &"stone",
+	&"the_gaffer": &"folk",
+	&"lady_facet": &"stone",
+	&"the_last_spark": &"beast",
+	&"high_noon": &"spirit",
 }
 ## Enemy id -> the patterns (data/patterns/) of its quick shots.
 const SHOTS: Dictionary[StringName, Array] = {
@@ -758,6 +781,7 @@ const SHOTS: Dictionary[StringName, Array] = {
 	&"prism_eye": ["prism_split"],
 	&"unbell": ["unbell_toll"],
 	&"wick_thief": ["thief_wicks"],
+	&"glint_slinger": ["slinger_glints"],
 }
 
 var _builder: Object

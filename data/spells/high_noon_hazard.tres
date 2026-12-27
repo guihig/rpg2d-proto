@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="SpellData" format=3]
+
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="1_o0wmw"]
+
+[resource]
+script = ExtResource("1_o0wmw")
+id = &"high_noon_hazard"
+display_name = "Sunspots"
+kind = 3
+power = 1.8
+density = 1.35
+extra = 1

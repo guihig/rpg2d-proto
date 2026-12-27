@@ -542,6 +542,13 @@ const SPELLS: Dictionary[StringName, Array] = {
 		["scales", "Loose Scales", BOLTS, 1.0, 0.0, {"pattern": "reader_scales"}],
 	],
 	&"silk_cocoon": [["cocoon_hatching", "Splitting", SPECIAL, 1.8, 0.0, {}]],
+	&"sunwatcher":
+	[
+		["borrowed_noon", "Borrowed Noon", MEND, 1.9, 9.0, {"heal_share": 0.6, "reach": 140.0}],
+		["glare", "Glare", BOLTS, 1.6, 6.0, {"pattern": "watcher_glare"}],
+		["rays", "Rays", BOLTS, 1.0, 0.0, {"pattern": "watcher_rays"}],
+	],
+	&"glow_seam": [["seam_hatching", "Cracking Open", SPECIAL, 1.8, 0.0, {}]],
 }
 ## Boss id -> its attacks with a cast bar: [attack, name, cast seconds, breakable].
 const BOSS_CASTS: Dictionary[StringName, Array] = {
@@ -821,5 +828,33 @@ const BOSS_CASTS: Dictionary[StringName, Array] = {
 		["hazard", "First Warmth", 1.4, true],
 		["summon", "Siblings", 1.5, true],
 		["slam", "Turn Over", 0.9, false]
+	],
+	&"the_gaffer":
+	[
+		["ring", "Blow a Bubble", 1.4, true],
+		["spiral", "Spin the Pipe", 1.6, true],
+		["hazard", "Pour", 1.4, true],
+		["slam", "Marver", 0.85, false]
+	],
+	&"lady_facet":
+	[
+		["ring", "Halo", 1.4, true],
+		["spiral", "Spectrum", 1.6, true],
+		["hazard", "Caught Light", 1.3, true]
+	],
+	&"the_last_spark":
+	[
+		["ring", "Shake Off", 1.2, true],
+		["hazard", "Live Coals", 1.3, true],
+		["summon", "Kindling", 1.4, true],
+		["slam", "Pounce", 0.75, false]
+	],
+	&"high_noon":
+	[
+		["ring", "Flare", 1.5, true],
+		["spiral", "The Wheel Turns", 1.6, true],
+		["hazard", "Sunspots", 1.4, true],
+		["summon", "Embers Fall", 1.5, true],
+		["slam", "Midday", 0.9, false]
 	],
 }

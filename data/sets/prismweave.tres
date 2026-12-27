@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="GearSetData" format=3]
+
+[ext_resource type="Script" path="res://src/items/equipment/set_bonus.gd" id="1_41daq"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="2_682p3"]
+[ext_resource type="Script" path="res://src/items/equipment/gear_set_data.gd" id="3_5eo10"]
+
+[sub_resource type="Resource" id="Resource_d5c32"]
+script = ExtResource("2_682p3")
+stat = &"max_mp"
+flat = 46.0
+
+[sub_resource type="Resource" id="Resource_h6qyr"]
+script = ExtResource("2_682p3")
+stat = &"max_hp"
+flat = 28.0
+
+[sub_resource type="Resource" id="Resource_is2y7"]
+script = ExtResource("1_41daq")
+modifiers = Array[ExtResource("2_682p3")]([SubResource("Resource_d5c32"), SubResource("Resource_h6qyr")])
+
+[sub_resource type="Resource" id="Resource_g2lva"]
+script = ExtResource("2_682p3")
+stat = &"power"
+percent = 0.1
+
+[sub_resource type="Resource" id="Resource_elq8c"]
+script = ExtResource("1_41daq")
+pieces = 3
+modifiers = Array[ExtResource("2_682p3")]([SubResource("Resource_g2lva")])
+specials = Dictionary[StringName, float]({
+&"mana_regen": 0.12,
+&"skill_cooldown": -0.12
+})
+text = "Skills are ready 12% sooner and mana comes back 12% faster."
+
+[resource]
+script = ExtResource("3_5eo10")
+id = &"prismweave"
+display_name = "Prismweave"
+pieces = Array[StringName]([&"prismweave_circlet", &"prismweave_mantle", &"prismweave_robe", &"prismweave_slippers"])
+bonuses = Array[ExtResource("1_41daq")]([SubResource("Resource_is2y7"), SubResource("Resource_elq8c")])

@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_pvb01"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_f0k2l"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="3_pmij2"]
+
+[sub_resource type="Resource" id="Resource_41hfg"]
+script = ExtResource("1_pvb01")
+target = &"glow_seam"
+count = 4
+label = "Glow seams stamped shut"
+
+[sub_resource type="Resource" id="Resource_47gpg"]
+script = ExtResource("1_pvb01")
+target = &"cinderling"
+count = 10
+label = "Cinderlings put out"
+
+[resource]
+script = ExtResource("3_pmij2")
+id = &"noonfall_1_seams"
+title = "Mind the Cracks"
+giver = "Forewoman Ada Glaze"
+objectives = Array[ExtResource("1_pvb01")]([SubResource("Resource_41hfg"), SubResource("Resource_47gpg")])
+offer_lines = PackedStringArray("Boots on? Good soles? Then you can stand in Shardrest. Anywhere else, don\'t stand still.", "The glass cracks and fire comes up through it. Little coals with legs, and hungry.", "Stamp four seams shut and put out ten of what comes out. Then we can dig again.")
+reminder_lines = PackedStringArray("The seams glow in the Glass Galleries, north, and all over the Cooling Floor.")
+complete_lines = PackedStringArray("Ten! Your boots are smoking. That\'s normal. Mostly.")
+reward_gold = 1350
+reward_xp = 4700
+reward_gear_rarity = 2
+reward_gear_tier = 4

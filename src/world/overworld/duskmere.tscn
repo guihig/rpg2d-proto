@@ -80,6 +80,10 @@ region = Rect2(80, 112, 16, 16)
 atlas = ExtResource("scenery")
 region = Rect2(48, 176, 48, 48)
 
+[sub_resource type="AtlasTexture" id="tex_NoonfallEntrance"]
+atlas = ExtResource("scenery")
+region = Rect2(96, 176, 48, 48)
+
 [node name="Overworld" type="Node2D"]
 script = ExtResource("overworld")
 land = &"duskmere"
@@ -1465,6 +1469,15 @@ title = "Chrysalis"
 behind = false
 texture = SubResource("tex_ChrysalisEntrance")
 
+[node name="NoonfallEntrance" parent="World" instance=ExtResource("gate")]
+position = Vector2(2376.0, 696.0)
+target_scene = "res://src/world/dungeons/noonfall.tscn"
+target_spawn = &"FromHub"
+prompt = "Enter"
+title = "Noonfall"
+behind = false
+texture = SubResource("tex_NoonfallEntrance")
+
 [node name="Ferry" parent="World" instance=ExtResource("gate")]
 position = Vector2(-232.0, 152.0)
 script = ExtResource("ferry")
@@ -1490,6 +1503,9 @@ position = Vector2(-200.0, 168.0)
 
 [node name="FromChrysalis" type="Marker2D" parent="Spawns"]
 position = Vector2(584.0, -1032.0)
+
+[node name="FromNoonfall" type="Marker2D" parent="Spawns"]
+position = Vector2(2376.0, 744.0)
 
 [node name="WaystoneLampwick" type="Marker2D" parent="Spawns"]
 position = Vector2(360.0, 248.0)

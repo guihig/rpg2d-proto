@@ -203,7 +203,9 @@ Plan: "Lands" in `docs/OPEN_WORLD.md`.
   30%, quests twice as much
 - [x] The Chrysalis (26–27), the Duskmere's first dungeon: Lampblack, three bosses (Dame Dustwing, the Candle
   Thief, the Unhatched), five enemies, three quests, 19 pieces of tier 4 gear, two sets, music
-- [ ] The Duskmere's second dungeon (Shatterfields, 29–30) and its raid, the Last Lantern, with the tier 4 legendaries
+- [x] Noonfall (29–30), the Duskmere's second dungeon: Shardrest, four bosses (the Gaffer, Lady Facet, the Last
+  Spark, High Noon), five enemies, three quests, 19 pieces of tier 4 gear, two sets, a map of its own, music
+- [ ] The Duskmere's raid, the Last Lantern, with the tier 4 legendaries
 - [ ] The Brass Reach and Giantsfall (to 40)
 - [ ] The Skyfold, the Everburn and the Unwritten (to 50), and an ending
 

@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="LootTable" format=3]
+
+[ext_resource type="Script" path="res://src/items/loot_entry.gd" id="1_45wwl"]
+[ext_resource type="Resource" path="res://data/items/furnaceguard_pauldrons.tres" id="2_0c01x"]
+[ext_resource type="Resource" path="res://data/items/prismweave_circlet.tres" id="3_rk06r"]
+[ext_resource type="Resource" path="res://data/items/slag_axe.tres" id="4_2s5d3"]
+[ext_resource type="Resource" path="res://data/items/glass_hammer.tres" id="5_kacpj"]
+[ext_resource type="Resource" path="res://data/items/facet_crossbow.tres" id="6_xiheh"]
+[ext_resource type="Script" path="res://src/items/loot_table.gd" id="7_6hlqv"]
+
+[sub_resource type="Resource" id="Resource_ddewy"]
+script = ExtResource("1_45wwl")
+item = ExtResource("2_0c01x")
+
+[sub_resource type="Resource" id="Resource_kydvr"]
+script = ExtResource("1_45wwl")
+item = ExtResource("3_rk06r")
+
+[sub_resource type="Resource" id="Resource_cbl18"]
+script = ExtResource("1_45wwl")
+item = ExtResource("4_2s5d3")
+
+[sub_resource type="Resource" id="Resource_wcmv4"]
+script = ExtResource("1_45wwl")
+item = ExtResource("5_kacpj")
+
+[sub_resource type="Resource" id="Resource_6h7qg"]
+script = ExtResource("1_45wwl")
+item = ExtResource("6_xiheh")
+
+[resource]
+script = ExtResource("7_6hlqv")
+personal = true
+entries = Array[ExtResource("1_45wwl")]([SubResource("Resource_ddewy"), SubResource("Resource_kydvr"), SubResource("Resource_cbl18"), SubResource("Resource_wcmv4"), SubResource("Resource_6h7qg")])

@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_br0w2"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_k33a0"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_k312t"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_vokwa"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2h352"]
+atlas = ExtResource("2_k33a0")
+region = Rect2(112, 6928, 16, 16)
+
+[sub_resource type="Resource" id="Resource_k4vjp"]
+script = ExtResource("3_k312t")
+stat = &"attack"
+flat = 44.0
+
+[sub_resource type="Resource" id="Resource_kj062"]
+script = ExtResource("3_k312t")
+stat = &"max_hp"
+flat = 46.0
+
+[sub_resource type="Resource" id="Resource_piqhu"]
+script = ExtResource("3_k312t")
+stat = &"defense"
+flat = 10.0
+
+[resource]
+script = ExtResource("4_vokwa")
+weapon_type = &"hammer"
+modifiers = Array[ExtResource("3_k312t")]([SubResource("Resource_k4vjp"), SubResource("Resource_kj062"), SubResource("Resource_piqhu")])
+affix_pool = ExtResource("1_br0w2")
+tier = 4
+dropped_by = "the Gaffer"
+id = &"glass_hammer"
+display_name = "Glass Hammer"
+icon = SubResource("AtlasTexture_2h352")
+rarity = 3
+value = 600
+description = "It ought to break. It has broken everything else."

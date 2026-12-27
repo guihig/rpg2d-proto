@@ -51,4 +51,11 @@ const RIGS: Dictionary = {
 	&"dustreader":
 	{"kind": "folk", "motes": "vA", "sleeve": "345", "hand": "SD", "legs": "34", "boots": "23"},
 	&"glowgrub": {"kind": "blob"},
+	# Noonfall (noonfall.txt)
+	&"shardminer": {"kind": "folk", "sleeve": "098", "hand": "dD", "legs": "09", "boots": "1K"},
+	&"glintslinger":
+	{"kind": "folk", "motes": "Yz", "sleeve": "K12", "hand": "eE", "legs": "K1", "boots": "Kn"},
+	&"sunwatcher":
+	{"kind": "folk", "motes": "zw", "sleeve": "K1y", "hand": "dD", "legs": "K1", "boots": "Ky"},
+	&"cinderling": {"kind": "blob"},
 }

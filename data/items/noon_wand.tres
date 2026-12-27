@@ -1,0 +1,37 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_5i0pi"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_hft24"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_s0ste"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_f21tn"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nn8ig"]
+atlas = ExtResource("2_hft24")
+region = Rect2(160, 6928, 16, 16)
+
+[sub_resource type="Resource" id="Resource_bi5ub"]
+script = ExtResource("3_s0ste")
+stat = &"max_mp"
+flat = 34.0
+
+[sub_resource type="Resource" id="Resource_qmcnm"]
+script = ExtResource("3_s0ste")
+stat = &"crit_chance"
+flat = 0.05
+
+[resource]
+script = ExtResource("4_f21tn")
+slot = 9
+weapon_type = &"wand"
+modifiers = Array[ExtResource("3_s0ste")]([SubResource("Resource_bi5ub"), SubResource("Resource_qmcnm")])
+shot_damage = 22
+shot_look = &"star"
+affix_pool = ExtResource("1_5i0pi")
+tier = 4
+dropped_by = "High Noon"
+id = &"noon_wand"
+display_name = "Wand of Noon"
+icon = SubResource("AtlasTexture_nn8ig")
+rarity = 3
+value = 600
+description = "A sliver of the fall in a black handle. Point it away from your face."

@@ -684,6 +684,22 @@ weak spots, and ideas not yet done. Update it when you finish a feature (alongsi
       with 37–45% life); mage in 188 s, no deaths (37–42 s a boss, 67–75% life left).
     - Weak: the honey pools are flat bright orange; the layout is a mirror of the Breathing Hole, so a player who
       knows that one will feel it. The cave mouth is the old `cave_roots`, not one of its own.
+72. **Noonfall** (2026-12-27), user: "push it and continue with the Shatterfields dungeon".
+    - The crater beside Where the Sun Fell (door at (148, 43), `cave_obsidian`). A map of its own this time,
+      not a mirror: in at the Rim Stair (north), Shardrest just under it, the Gaffer north-west, Lady Facet
+      north-east, the Last Spark south-east; two of them crack the rim and the slope goes down to High Noon.
+      Lava pools; no fishing.
+    - Enemies: shard miner (melee, steady), glint slinger (ranged), sunwatcher (caster, heals), cinderling, glow
+      seam (nest), and the Shatterfields' shardling. Bosses: the Gaffer (a glassblower: pane wall, bubble
+      bloom, cullet mines; molten glass), Lady Facet (a prism: refraction lines, splinter volley, sweep), the
+      Last Spark (an ember hound: leap, tail sweep, ember mines; summons cinderlings), High Noon (the splinter:
+      noon wall, sundial sweep, corona bloom). The overworld already had a `glassblower` enemy, so the boss
+      is the Gaffer.
+    - Gear: 19 epic tier 4 pieces (`noonfall_items.gd`): Furnaceguard (plate), Prismweave (cloth), eight
+      weapons, three ranged; each set drops from all four bosses.
+    - Bot, lv30, seed 7: warrior cleared in 377 s, no deaths (55–71 s a boss; Lady Facet left it at 18% life);
+      mage in 250 s, no deaths (33–46 s a boss).
+    - Fixed on the way: the loot test grouped the Drain's and the Chrysalis's bosses as one dungeon.
 
 ## Design decisions and why
 - **Crafting** (`tools/content/craft_content.gd`):

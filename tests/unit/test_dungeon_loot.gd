@@ -63,6 +63,10 @@ const BOSSES: Array[StringName] = [
 	&"dame_dustwing",
 	&"candle_thief",
 	&"the_unhatched",
+	&"the_gaffer",
+	&"lady_facet",
+	&"the_last_spark",
+	&"high_noon",
 ]
 const CLASSES: Array[StringName] = [&"warrior", &"ranger", &"mage", &"rogue", &"summoner", &"druid"]
 ## Set -> [pieces, bosses they come from].
@@ -110,6 +114,8 @@ const SETS: Dictionary[StringName, Array] = {
 	&"clearwater": [4, 4],
 	&"lampwarden": [4, 3],
 	&"dustweave": [4, 3],
+	&"furnaceguard": [4, 4],
+	&"prismweave": [4, 4],
 }
 
 var _rng: RandomNumberGenerator
@@ -169,7 +175,7 @@ func test_boss_items_name_their_boss_and_drop_nowhere_else() -> void:
 				listed[entry.item.id] = boss
 	assert_eq(
 		listed.size(),
-		16 + 24 + 26 + 20 + 30 + 19 + 27 + 19 + 26 + 45 + 19 + 26 + 19 + 51 + 19 + 26 + 19
+		16 + 24 + 26 + 20 + 30 + 19 + 27 + 19 + 26 + 45 + 19 + 26 + 19 + 51 + 19 + 26 + 19 + 19
 	)
 	for item: ItemData in ItemDB.all_items():
 		var gear: EquipmentData = item as EquipmentData
@@ -203,7 +209,7 @@ func test_every_dungeon_arms_every_class_from_afar() -> void:
 		+ [BOSSES.slice(11, 14), BOSSES.slice(14, 18), BOSSES.slice(18, 21), BOSSES.slice(21, 25)]
 		+ [BOSSES.slice(25, 28), BOSSES.slice(28, 32), BOSSES.slice(32, 36)]
 		+ [BOSSES.slice(36, 39), BOSSES.slice(39, 43)]
-		+ [BOSSES.slice(43, 46), BOSSES.slice(46, 53), BOSSES.slice(53)]
+		+ [BOSSES.slice(43, 46), BOSSES.slice(46, 50), BOSSES.slice(50, 53), BOSSES.slice(53)]
 	):
 		for id: StringName in CLASSES:
 			var found: int = 0

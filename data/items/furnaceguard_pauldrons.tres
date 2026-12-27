@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_0tlg0"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_x7o0a"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_uql1d"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_op458"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wb3ye"]
+atlas = ExtResource("2_x7o0a")
+region = Rect2(144, 6800, 16, 16)
+
+[sub_resource type="Resource" id="Resource_lrt30"]
+script = ExtResource("3_uql1d")
+stat = &"defense"
+flat = 23.0
+
+[sub_resource type="Resource" id="Resource_rgsr5"]
+script = ExtResource("3_uql1d")
+stat = &"attack"
+flat = 7.0
+
+[sub_resource type="Resource" id="Resource_57ehe"]
+script = ExtResource("3_uql1d")
+stat = &"max_hp"
+flat = 23.0
+
+[resource]
+script = ExtResource("4_op458")
+slot = 4
+modifiers = Array[ExtResource("3_uql1d")]([SubResource("Resource_lrt30"), SubResource("Resource_rgsr5"), SubResource("Resource_57ehe")])
+affix_pool = ExtResource("1_0tlg0")
+look = &"furnaceguard_pauldrons"
+set_id = &"furnaceguard"
+tier = 4
+dropped_by = "the Gaffer"
+id = &"furnaceguard_pauldrons"
+display_name = "Furnaceguard Pauldrons"
+icon = SubResource("AtlasTexture_wb3ye")
+rarity = 3
+value = 600
+description = "Iron, blacked at the furnace mouth, and dented where the bubbles burst."

@@ -235,5 +235,17 @@ const ALL: Dictionary[String, Array] = {
 	"silk_tent": [Rect2i(2, 420, 2, 2), Vector2(26, 9), 1, 44, WARM, 8.0],
 	"loom_frame": [Rect2i(4, 420, 2, 2), Vector2(26, 8)],
 	"lamp_cage": [Rect2i(6, 420, 2, 2), Vector2(24, 8), 1, 70, GOLD, 16.0],
+	# Noonfall (assets/_source/art/noonfall.txt)
+	"glass_spire": [Rect2i(0, 426, 2, 3), Vector2(22, 9), 1, 40, GOLD, 22.0],
+	"sun_idol": [Rect2i(2, 426, 2, 3), Vector2(24, 9), 1, 64, GOLD, 30.0],
+	"glass_arch": [Rect2i(4, 426, 2, 3), Vector2(26, 9)],
+	"shard_lamp": [Rect2i(6, 426, 1, 2), Vector2(8, 5), 1, 78, GOLD, 22.0],
+	"noonfall_banner": [Rect2i(7, 426, 1, 2), Vector2.ZERO],
+	"glass_grit": [Rect2i(6, 428, 1, 1), Vector2.ZERO],
+	"ember_flecks": [Rect2i(7, 428, 1, 1), Vector2.ZERO, 1, 22, EMBER, 4.0],
+	"digger_hut": [Rect2i(0, 429, 2, 2), Vector2(26, 9), 1, 44, WARM, 8.0],
+	"shard_cart": [Rect2i(2, 429, 2, 2), Vector2(26, 9), 1, 36, GOLD, 12.0],
+	"sun_shard": [Rect2i(4, 429, 2, 2), Vector2(22, 8), 1, 84, GOLD, 16.0],
+	"slag_heap": [Rect2i(6, 429, 2, 2), Vector2(26, 9)],
 }
 const FLAT: Array[String] = ["floor_web", "lily_pads", "drain_grate"]

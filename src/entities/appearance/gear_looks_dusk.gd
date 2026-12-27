@@ -1,8 +1,9 @@
 class_name GearLooksDusk
 extends RefCounted
 ## Armor looks for GearLooks (same format) of the Duskmere's dungeons: the Chrysalis's two
-## sets of four. Their pieces on the body are in assets/_source/heroes/gear_dusk.txt; the
-## items are in tools/content/chrysalis_items.gd. Icons fill the rows from ICON_ROW on:
+## sets of four, then Noonfall's two. Their pieces on the body are in
+## assets/_source/heroes/gear_dusk.txt; the items are in tools/content/chrysalis_items.gd and
+## noonfall_items.gd. Icons fill the rows from ICON_ROW on:
 ## append new looks at the end.
 
 const ICON_ROW: int = 425
@@ -11,7 +12,7 @@ const GEAR: int = PuppetParts.L_HEAD_GEAR
 
 
 static func all() -> Array[Array]:
-	return _chrysalis()
+	return _chrysalis() + _noonfall()
 
 
 static func _chrysalis() -> Array[Array]:
@@ -26,6 +27,21 @@ static func _chrysalis() -> Array[Array]:
 		[&"dustweave_mantle", {"parts": [GearLooksLoot.mantle("pPv")]}],
 		[&"dustweave_robe", _robe("345", "pPv")],
 		[&"dustweave_slippers", {"parts": [], "boots": "34v"}],
+	]
+
+
+static func _noonfall() -> Array[Array]:
+	return [
+		# Furnaceguard: iron blacked at the furnace, a smoked-glass visor
+		[&"furnaceguard_helm", _visor_helm()],
+		[&"furnaceguard_pauldrons", {"parts": GearLooksLoot.pauldrons("K12")}],
+		[&"furnaceguard_plate", _tunic("K12", "0987", "qY")],
+		[&"furnaceguard_boots", {"parts": [], "boots": "K10"}],
+		# Prismweave: white, with every color at the edges
+		[&"prismweave_circlet", _prism_circlet()],
+		[&"prismweave_mantle", {"parts": [GearLooksLoot.mantle("5Aw")]}],
+		[&"prismweave_robe", _robe("5Aw", "tTu")],
+		[&"prismweave_slippers", {"parts": [], "boots": "5Au"}],
 	]
 
 
@@ -65,3 +81,21 @@ static func _moth_hood() -> Dictionary:
 			_dot(3, Vector2(16 + side * 6.0, 2.4), Vector2(2.2, 3.4), "pPv")
 		)
 	return look
+
+
+static func _visor_helm() -> Dictionary:
+	var p: Array[Dictionary] = [
+		PuppetParts.ball(
+			HEAD, GEAR, Vector2(16, 13), Vector2(11.6, 10), "K12", {"name": "h", "gloss": true}
+		),
+		PuppetParts.face_window(Vector2(16, 18.4), Vector2(7.6, 4), ["head", "h"]),
+		PuppetParts.decal(HEAD, GEAR + 1, Rect2(5, 15.2, 22, 2.4), "P5w", ["h"]),
+	]
+	p.append(_dot(2, Vector2(16, 5.2), Vector2(2.4, 2.2), "qYz"))
+	return {"parts": p, "hides_hair": true}
+
+
+static func _prism_circlet() -> Dictionary:
+	var p: Array[Dictionary] = [_dot(0, Vector2(16, 14.4), Vector2(11.6, 2.2), "5Aw")]
+	p.append(_dot(1, Vector2(16, 13.6), Vector2(2.6, 2.8), "tTuw"))
+	return {"parts": p, "flat_hair": true}

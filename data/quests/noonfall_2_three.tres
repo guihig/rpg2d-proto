@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_vagic"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_p33df"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="3_cbwn5"]
+
+[sub_resource type="Resource" id="Resource_xi1vr"]
+script = ExtResource("1_vagic")
+target = &"the_gaffer"
+label = "The Gaffer (north-west)"
+
+[sub_resource type="Resource" id="Resource_4r6mn"]
+script = ExtResource("1_vagic")
+target = &"lady_facet"
+label = "Lady Facet (north-east)"
+
+[sub_resource type="Resource" id="Resource_ieco8"]
+script = ExtResource("1_vagic")
+target = &"the_last_spark"
+label = "The Last Spark (south-east)"
+
+[resource]
+script = ExtResource("3_cbwn5")
+id = &"noonfall_2_three"
+title = "Who Keeps the Crater"
+giver = "Forewoman Ada Glaze"
+objectives = Array[ExtResource("1_vagic")]([SubResource("Resource_xi1vr"), SubResource("Resource_4r6mn"), SubResource("Resource_ieco8")])
+requires = Array[StringName]([&"noonfall_1_seams"])
+offer_lines = PackedStringArray("Three of them sit round the middle like the points of a crown. The Gaffer blows glass:", "bottles, bubbles, people, if they stand close. Lady Facet throws your light back at you.", "And the Last Spark runs and runs and never burns out. Two of them down and the rim cracks.")
+reminder_lines = PackedStringArray("The Gaffer\'s shop is north-west, Lady Facet\'s hall north-east, the kennel south-east.")
+complete_lines = PackedStringArray("I heard the rim go from here. Like a bell dropped in a well. The middle\'s open.")
+reward_gold = 1800
+reward_xp = 6300
+reward_gear_rarity = 3
+reward_gear_tier = 4

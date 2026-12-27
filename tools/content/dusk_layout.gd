@@ -234,6 +234,8 @@ const PATHS: Array[Dictionary] = [
 		"points": [Vector2(50, -38), Vector2(42, -50), Vector2(32, -58), Vector2(26, -60)],
 		"width": 1.5
 	},
+	# From the crater's edge to Noonfall's door.
+	{"points": [Vector2(142, 48), Vector2(146, 47), Vector2(148, 45)], "width": 1.3},
 	# Off the Silkhollow road, up to the Chrysalis.
 	{"points": [Vector2(35, -56), Vector2(36, -61), Vector2(36, -66)], "width": 1.3},
 	{
@@ -392,7 +394,8 @@ const SIGNS: Array[Vector2i] = [
 	Vector2i(106, 24),
 	Vector2i(150, -24)
 ]
-## The Chrysalis is under the Mothwood's roots, north of the Silkhollow road.
+## The Chrysalis is under the Mothwood's roots, north of the Silkhollow road; Noonfall is the
+## crater beside Where the Sun Fell.
 const ENTRANCES: Array[Dictionary] = [
 	{
 		"name": "ChrysalisEntrance",
@@ -402,6 +405,15 @@ const ENTRANCES: Array[Dictionary] = [
 		"outside": "FromChrysalis",
 		"title": "Chrysalis",
 		"cave": &"cave_roots",
+	},
+	{
+		"name": "NoonfallEntrance",
+		"cell": Vector2i(148, 43),
+		"scene": "res://src/world/dungeons/noonfall.tscn",
+		"spawn": "FromHub",
+		"outside": "FromNoonfall",
+		"title": "Noonfall",
+		"cave": &"cave_obsidian",
 	},
 ]
 
@@ -787,6 +799,7 @@ const SPAWNS: Dictionary[String, Vector2] = {
 	"Revive": Vector2(21, 15),
 	"Harbor": Vector2(-13, 10),
 	"FromChrysalis": Vector2(36, -65),
+	"FromNoonfall": Vector2(148, 46),
 }
 const NPCS: Array[Dictionary] = Folk.NPCS
 const PLAYER_START: Vector2 = Vector2(216, 184)

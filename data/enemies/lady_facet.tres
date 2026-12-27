@@ -1,0 +1,100 @@
+[gd_resource type="Resource" script_class="BossData" format=3]
+
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="1_doowy"]
+[ext_resource type="Resource" path="res://data/spells/lady_facet_ring.tres" id="2_4kges"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_pmitc"]
+[ext_resource type="Resource" path="res://data/spells/lady_facet_spiral.tres" id="3_ok63m"]
+[ext_resource type="Resource" path="res://data/patterns/facet_split.tres" id="3_rj6nb"]
+[ext_resource type="Resource" path="res://data/loot_tables/lady_facet.tres" id="4_4kges"]
+[ext_resource type="Resource" path="res://data/spells/lady_facet_hazard.tres" id="4_lmxkk"]
+[ext_resource type="Resource" path="res://data/patterns/facet_halo.tres" id="5_ok63m"]
+[ext_resource type="Script" path="res://src/entities/enemies/boss/boss_data.gd" id="6_lmxkk"]
+[ext_resource type="Resource" path="res://data/patterns/sig_lady_facet_lines.tres" id="6_vieha"]
+[ext_resource type="Resource" path="res://data/patterns/sig_lady_facet_volley.tres" id="7_6fij7"]
+[ext_resource type="Resource" path="res://data/patterns/facet_spectrum.tres" id="7_vieha"]
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="8_6fij7"]
+[ext_resource type="Resource" path="res://data/patterns/sig_lady_facet_sweep.tres" id="8_ndgp6"]
+
+[sub_resource type="Resource" id="Resource_1q5bp"]
+script = ExtResource("1_doowy")
+id = &"lady_facet_lines"
+display_name = "Refraction"
+kind = 3
+cast_time = 0.7
+interruptible = false
+
+[sub_resource type="Resource" id="Resource_bjd6n"]
+script = ExtResource("1_doowy")
+id = &"lady_facet_volley"
+display_name = "Splinters"
+kind = 3
+cast_time = 0.7
+interruptible = false
+
+[sub_resource type="Resource" id="Resource_y7ol6"]
+script = ExtResource("1_doowy")
+id = &"lady_facet_sweep"
+display_name = "Turn the Light"
+kind = 3
+cast_time = 0.7
+interruptible = false
+
+[sub_resource type="Resource" id="Resource_ndgp6"]
+script = ExtResource("8_6fij7")
+max_hp = 57000
+attack = 17
+defense = 18
+move_speed = 44.0
+crit_chance = 0.0
+
+[resource]
+script = ExtResource("6_lmxkk")
+title = "Lady Facet"
+phase_thresholds = PackedFloat32Array(0.66, 0.33)
+phase_attacks = Array[PackedStringArray]([PackedStringArray("fan", "lines", "spiral", "ring"), PackedStringArray("spiral", "lines", "fan", "volley", "hazard", "ring", "fan"), PackedStringArray("fan", "lines", "spiral", "volley", "hazard", "sweep", "charge", "ring", "spiral")])
+phase_cooldowns = PackedFloat32Array(0.936, 0.792, 0.648)
+phase_speed_bonus = PackedFloat32Array(0, 0.2, 0.4)
+casts = Dictionary[StringName, ExtResource("1_doowy")]({
+&"hazard": ExtResource("4_lmxkk"),
+&"lines": SubResource("Resource_1q5bp"),
+&"ring": ExtResource("2_4kges"),
+&"spiral": ExtResource("3_ok63m"),
+&"sweep": SubResource("Resource_y7ol6"),
+&"volley": SubResource("Resource_bjd6n")
+})
+combo = PackedInt32Array(1, 2, 3)
+strafe = PackedFloat32Array(0, 0.45, 0.6)
+last_stand_below = 0.15
+armor_share = 0.5
+fan_pattern = ExtResource("3_rj6nb")
+ring_pattern = ExtResource("5_ok63m")
+spiral_pattern = ExtResource("7_vieha")
+extra_patterns = Dictionary[StringName, ExtResource("2_pmitc")]({
+&"lines": ExtResource("6_vieha"),
+&"sweep": ExtResource("8_ndgp6"),
+&"volley": ExtResource("7_6fij7")
+})
+slam_radius = 48.0
+slam_damage = 36
+charge_speed = 300.0
+charge_damage = 36
+hazard_count = 5
+hazard_radius = 22.0
+hazard_lasts = 1.6
+hazard_damage = 20
+hazard_spread = 80.0
+hazard_tint = Color(0.7, 0.95, 1, 1)
+hazard_region = Rect2(96, 6896, 32, 32)
+id = &"lady_facet"
+display_name = "Lady Facet"
+roles = 5
+voice = &"stone"
+stats = SubResource("Resource_ndgp6")
+xp = 1810
+skill_xp_scale = 0.25
+level = 29
+loot_table = ExtResource("4_4kges")
+gold_min = 170
+gold_max = 280
+aggro_range = 400.0
+leash_range = 9999.0

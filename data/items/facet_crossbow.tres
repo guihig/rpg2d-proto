@@ -1,0 +1,40 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_rik5j"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_j5pfm"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_80m1t"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_fkpqn"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3afti"]
+atlas = ExtResource("2_j5pfm")
+region = Rect2(144, 6928, 16, 16)
+
+[sub_resource type="Resource" id="Resource_vfajp"]
+script = ExtResource("3_80m1t")
+stat = &"crit_multiplier"
+flat = 0.36
+
+[sub_resource type="Resource" id="Resource_b1m5k"]
+script = ExtResource("3_80m1t")
+stat = &"crit_chance"
+flat = 0.04
+
+[resource]
+script = ExtResource("4_fkpqn")
+slot = 9
+weapon_type = &"crossbow"
+modifiers = Array[ExtResource("3_80m1t")]([SubResource("Resource_vfajp"), SubResource("Resource_b1m5k")])
+shot_damage = 22
+shot_power = 1.5
+shot_speed = 1.2
+shot_pierce = 1
+shot_time = 1.55
+affix_pool = ExtResource("1_rik5j")
+tier = 4
+dropped_by = "the Gaffer"
+id = &"facet_crossbow"
+display_name = "Facet Crossbow"
+icon = SubResource("AtlasTexture_3afti")
+rarity = 3
+value = 600
+description = "Its bolts are cut like gems. They find the one soft spot and split there."

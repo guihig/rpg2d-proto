@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_1q0sx"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_uby2d"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_cwq4j"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_1b1yb"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ougbb"]
+atlas = ExtResource("2_uby2d")
+region = Rect2(0, 6928, 16, 16)
+
+[sub_resource type="Resource" id="Resource_t1p8x"]
+script = ExtResource("3_cwq4j")
+stat = &"attack"
+flat = 43.0
+
+[sub_resource type="Resource" id="Resource_uhlav"]
+script = ExtResource("3_cwq4j")
+stat = &"crit_chance"
+flat = 0.05
+
+[sub_resource type="Resource" id="Resource_drbcu"]
+script = ExtResource("3_cwq4j")
+stat = &"max_hp"
+flat = 28.0
+
+[resource]
+script = ExtResource("4_1b1yb")
+weapon_type = &"sword"
+modifiers = Array[ExtResource("3_cwq4j")]([SubResource("Resource_t1p8x"), SubResource("Resource_uhlav"), SubResource("Resource_drbcu")])
+affix_pool = ExtResource("1_1q0sx")
+tier = 4
+dropped_by = "Lady Facet"
+id = &"glass_edge"
+display_name = "Glass Edge"
+icon = SubResource("AtlasTexture_ougbb")
+rarity = 3
+value = 600
+description = "Black glass, ground to an edge you could shave a shadow with."

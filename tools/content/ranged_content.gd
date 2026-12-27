@@ -49,6 +49,7 @@ const WAND_LOOKS: Dictionary[StringName, StringName] = {
 	&"crystal_clear": &"icicle",
 	&"guest_list": &"spirit",
 	&"ember_wand": &"ember",
+	&"noon_wand": &"star",
 	&"april": &"leaf",
 }
 ## id -> as in weapon_content.gd.
@@ -333,6 +334,11 @@ const LOOKS: Dictionary[StringName, Array] = {
 	],
 	&"ember":
 	[
+		"spark_snap",
+		"spark_shake",
+		"gaffer_gather",
+		"gaffer_bubble",
+		"gaffer_spin",
 		"thief_wicks",
 		"thief_handful",
 		"thief_coat",
@@ -364,6 +370,11 @@ const LOOKS: Dictionary[StringName, Array] = {
 	],
 	&"star":
 	[
+		"noon_glare",
+		"noon_flare",
+		"noon_wheel",
+		"watcher_rays",
+		"watcher_glare",
 		"unhatched_glare",
 		"unhatched_pulse",
 		"unhatched_corona",
@@ -404,6 +415,10 @@ const LOOKS: Dictionary[StringName, Array] = {
 	],
 	&"glass":
 	[
+		"slinger_glints",
+		"facet_split",
+		"facet_halo",
+		"facet_spectrum",
 		"glass_shards",
 		"glass_burst",
 		"glass_spiral",

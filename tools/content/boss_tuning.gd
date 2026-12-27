@@ -157,6 +157,10 @@ const SIGNATURES: Dictionary[StringName, Array] = {
 	&"candle_thief":
 	[["volley", "Pickpocket"], ["lines", "Lit Wicks"], ["leap", "Over the Counter"]],
 	&"the_unhatched": [["wall", "Sunrise"], ["bloom", "Hatching"], ["sweep", "First Light"]],
+	&"the_gaffer": [["wall", "Pane of Glass"], ["bloom", "Bubble Bursts"], ["mines", "Cullet"]],
+	&"lady_facet": [["lines", "Refraction"], ["volley", "Splinters"], ["sweep", "Turn the Light"]],
+	&"the_last_spark": [["leap", "Fetch"], ["sweep", "Tail of Fire"], ["mines", "Spit Embers"]],
+	&"high_noon": [["wall", "Noon Line"], ["sweep", "Sundial"], ["bloom", "Corona"]],
 }
 
 var _builder: Object

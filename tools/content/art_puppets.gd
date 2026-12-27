@@ -523,6 +523,14 @@ const BAKED: Array[Array] = [
 	],
 	["tallow", [1, 2, 3, 2, 1], [&"lampwarden_pauldrons", &"merchant_apron", &"travel_trousers"]],
 	["pip_wick", [0, 1, 1, 3, 0], [&"dustweave_hood", &"leather_jerkin", &"soft_shoes"]],
+	# Shardrest, in Noonfall
+	[
+		"ada_glaze",
+		[2, 0, 2, 1, 3],
+		[&"furnaceguard_pauldrons", &"smith_apron", &"travel_trousers", &"furnaceguard_boots"]
+	],
+	["fritt", [1, 4, 4, 2, 1], [&"prismweave_mantle", &"merchant_apron", &"patched_breeches"]],
+	["bead", [0, 2, 0, 0, 2], [&"prismweave_circlet", &"leather_jerkin", &"soft_shoes"]],
 ]
 
 ## Icons of plain trousers and boots (on the body they are just recolored legs):

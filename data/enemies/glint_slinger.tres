@@ -1,0 +1,37 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Resource" path="res://data/loot_tables/glint_slinger.tres" id="1_2wgv5"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_mt6nj"]
+[ext_resource type="Script" path="res://src/entities/enemies/enemy_data.gd" id="3_ko6a2"]
+[ext_resource type="Resource" path="res://data/patterns/slinger_glints.tres" id="3_mt6nj"]
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="4_scg64"]
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="5_amjpa"]
+
+[sub_resource type="Resource" id="Resource_sgyll"]
+script = ExtResource("5_amjpa")
+max_hp = 1016
+attack = 19
+defense = 13
+move_speed = 50.0
+crit_chance = 0.0
+
+[resource]
+script = ExtResource("3_ko6a2")
+id = &"glint_slinger"
+display_name = "Glint Slinger"
+roles = 2
+voice = &"folk"
+stats = SubResource("Resource_sgyll")
+xp = 149
+skill_xp_scale = 0.11
+level = 29
+loot_table = ExtResource("1_2wgv5")
+gold_min = 38
+gold_max = 70
+gold_chance = 0.65
+aggro_range = 168.0
+leash_range = 263.0
+attack_range = 155.0
+attack_cooldown = 1.4
+preferred_distance = 108.0
+patterns = Array[ExtResource("2_mt6nj")]([ExtResource("3_mt6nj")])

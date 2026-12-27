@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_ljv0d"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_0a5hy"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_klr3c"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_41tid"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fomkf"]
+atlas = ExtResource("2_0a5hy")
+region = Rect2(160, 6800, 16, 16)
+
+[sub_resource type="Resource" id="Resource_vl7um"]
+script = ExtResource("3_klr3c")
+stat = &"defense"
+flat = 48.0
+
+[sub_resource type="Resource" id="Resource_jff2f"]
+script = ExtResource("3_klr3c")
+stat = &"attack"
+flat = 9.0
+
+[sub_resource type="Resource" id="Resource_81be6"]
+script = ExtResource("3_klr3c")
+stat = &"max_hp"
+flat = 46.0
+
+[resource]
+script = ExtResource("4_41tid")
+slot = 5
+modifiers = Array[ExtResource("3_klr3c")]([SubResource("Resource_vl7um"), SubResource("Resource_jff2f"), SubResource("Resource_81be6")])
+affix_pool = ExtResource("1_ljv0d")
+look = &"furnaceguard_plate"
+set_id = &"furnaceguard"
+tier = 4
+dropped_by = "High Noon"
+id = &"furnaceguard_plate"
+display_name = "Furnaceguard Plate"
+icon = SubResource("AtlasTexture_fomkf")
+rarity = 3
+value = 600
+description = "Worn by whoever stands nearest the fire. In Shardrest that is a promotion."

@@ -114,6 +114,9 @@ const SOLID: Array[Vector2i] = [
 	Vector2i(0, 412),
 	Vector2i(1, 412),
 	Vector2i(2, 412),
+	Vector2i(8, 412),
+	Vector2i(9, 412),
+	Vector2i(10, 412),
 ]
 ## Rock that blocks light (cave lights cast shadows, see CaveLighting): the
 ## whole tile, except the cliff rock that build_dungeons.gd places above a
@@ -149,6 +152,8 @@ const OCCLUDE_FULL: Array[Vector2i] = [
 	Vector2i(10, 372),
 	Vector2i(0, 412),
 	Vector2i(2, 412),
+	Vector2i(8, 412),
+	Vector2i(10, 412),
 ]
 const OCCLUDE_TOP_HALF: Array[Vector2i] = [
 	Vector2i(0, 1),
@@ -165,7 +170,8 @@ const OCCLUDE_TOP_HALF: Array[Vector2i] = [
 	Vector2i(9, 324),
 	Vector2i(1, 372),
 	Vector2i(9, 372),
-	Vector2i(1, 412)
+	Vector2i(1, 412),
+	Vector2i(9, 412)
 ]
 ## Props: collider on the bottom part only, so characters can overlap their tops.
 ## Outdoors: signpost (9,27), campfire (7,29). Trees, bushes and rocks are in
