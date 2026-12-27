@@ -18,8 +18,6 @@ const COAST_TIER: int = 3
 const ICON_ROW: int = 355
 const ICON_COLUMNS: int = 16
 const SHOT: StringName = RangedContent.SHOT
-## Weights in the tier 4 drop table: uncommon, rare, epic, and the (older) legendaries.
-const TABLE: Array[int] = [520, 340, 130, 10]
 ## id -> [name, type, rarity, [[stat, flat, percent?], ...], description]. The first
 ## COAST_WEAPONS are of tier 3.
 const COAST_WEAPONS: int = 12

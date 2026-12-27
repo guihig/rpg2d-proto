@@ -91,7 +91,8 @@ Warrior and Rogue skills cost no mana (their pools are tiny); cooldowns gate the
   melee hero can catch them.
 
 ## Loot
-- Rarity tiers: Common, Uncommon, Rare, Epic, Legendary. Legendary gear has a power of its own
+- Rarity tiers: Common, Uncommon, Rare, Epic, Legendary. An epic or legendary drops from under 1% of
+  kills (elites included); bosses drop from their own lists. Legendary gear has a power of its own
   (one or two weapons and two armor pieces per class) and only drops; Echoes are legendary too.
 - Sets: a class's legendaries are one set (2 pieces keep you alive, 3 feed how it fights).
 - Weighted loot tables per enemy/boss with sub-tables. Drops bias toward your class (~70%).

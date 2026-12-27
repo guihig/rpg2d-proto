@@ -505,9 +505,6 @@ const ARMOR: Dictionary[StringName, Array] = {
 		"Every thread is a debt somebody paid."
 	],
 }
-## Chance of uncommon, rare and epic in a drop, per 1000; the rest is one of the
-## legendaries of the first land.
-const TABLE: Array[int] = [500, 330, 155, 15]
 ## Sold by Sabeth in Port Amber, after her potions and arrows.
 const SHOP: Array[StringName] = [
 	&"harbor_cutlass",

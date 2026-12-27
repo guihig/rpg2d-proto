@@ -10,22 +10,22 @@
 [sub_resource type="Resource" id="Resource_4f2ys"]
 script = ExtResource("1_nya3j")
 sub_table = ExtResource("2_j6cmw")
-weight = 520
+weight = 600
 
 [sub_resource type="Resource" id="Resource_vkjbc"]
 script = ExtResource("1_nya3j")
 sub_table = ExtResource("3_f1s57")
-weight = 340
+weight = 375
 
 [sub_resource type="Resource" id="Resource_quix5"]
 script = ExtResource("1_nya3j")
 sub_table = ExtResource("4_e8cve")
-weight = 130
+weight = 22
 
 [sub_resource type="Resource" id="Resource_glmqf"]
 script = ExtResource("1_nya3j")
 sub_table = ExtResource("5_kfdtt")
-weight = 10
+weight = 3
 
 [resource]
 script = ExtResource("6_jw1yd")

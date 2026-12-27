@@ -11,7 +11,6 @@ extends RefCounted
 const RangedContent = preload("res://tools/content/ranged_content.gd")
 
 const TIER: int = 3
-const TABLE: Array[int] = [520, 340, 130, 10]
 const ICON_ROW: int = 269
 const ICON_COLUMNS: int = 16
 const SHOT: StringName = RangedContent.SHOT

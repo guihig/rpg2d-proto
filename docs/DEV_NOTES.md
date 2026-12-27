@@ -581,6 +581,11 @@ weak spots, and ideas not yet done. Update it when you finish a feature (alongsi
       every fixed key line. The shop says "Enter: trade one".
     - Chart names drop "The" and are drawn after every land picture.
     Not checked by eye yet: the character creator, long talent tooltips, the dungeon map, home screens.
+65. **Epics and legendaries are rare** (2026-12-27), user: "dim the loot chance of legendary/epic items, ive
+    dropped 3 already in 30min playtime, it should be bellow 1%". A kill dropped one 2–3% of the time (elites
+    about 5%). The gear tables now give epic and legendary together about 2.5% of gear drops (`GEAR_TABLES`,
+    `TIER_TABLE` in weapon_content.gd, one table for every later tier): a regular kill 0.3–0.45%, an elite at
+    most 0.83%, a legendary about 1 kill in 2,000. Bosses keep their fixed lists.
 
 ## Design decisions and why
 - **Crafting** (`tools/content/craft_content.gd`):

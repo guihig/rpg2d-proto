@@ -357,12 +357,16 @@ const RECIPES: Array[Array] = [
 	[&"cinderheart_totem", 6, 200, 220, {&"spider_silk": 8, &"emberroot": 6, &"spirit_shard": 3}],
 ]
 ## Chance of each rarity in a gear drop, per 1000 (common to legendary), by table.
+## Epic and legendary together are about 2.5% of gear drops: under 1% a kill, even for
+## elites (user, 2026-12-27: "it should be below 1%"). Bosses keep their own lists.
 const GEAR_TABLES: Dictionary[String, Array] = {
 	# Hearthmeadow, Whisperwood, the caves.
-	"gear": [560, 280, 115, 40, 5],
+	"gear": [600, 300, 80, 17, 3],
 	# Mirefen, Ashen Ridge and the Hollow's shades (level 5 and up).
-	"gear_fine": [400, 320, 190, 75, 15],
+	"gear_fine": [420, 360, 195, 22, 3],
 }
+## The same for the tiers after the first: uncommon, rare, epic and (older) legendaries.
+const TIER_TABLE: Array[int] = [600, 375, 22, 3]
 
 var _builder: Object
 
@@ -409,9 +413,9 @@ func build_gear_tables(items: Dictionary[StringName, ItemData]) -> void:
 			)
 		_builder.call(&"_save", table, "res://data/loot_tables/%s.tres" % name)
 	var legendary: LootTable = by_rarity[ItemData.Rarity.LEGENDARY]
-	_build_tier(items, "gear_amber", AmberItems.TIER, AmberItems.TABLE, legendary)
-	_build_tier(items, "gear_marches", MarchesItems.TIER, MarchesItems.TABLE, legendary)
-	_build_tier(items, "gear_tide", TideItems.TIER, TideItems.TABLE, legendary)
+	_build_tier(items, "gear_amber", AmberItems.TIER, TIER_TABLE, legendary)
+	_build_tier(items, "gear_marches", MarchesItems.TIER, TIER_TABLE, legendary)
+	_build_tier(items, "gear_tide", TideItems.TIER, TIER_TABLE, legendary)
 
 
 ## The drops of a later tier: uncommon to epic of its own, and the first tier's legendaries.
