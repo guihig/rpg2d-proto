@@ -84,7 +84,7 @@ static func describe(quest: QuestData, hero: Character) -> Array[Array]:
 		lines.append([quest.offer_lines[-1].replace("\n", " "), Paper.DIM])
 		lines.append(["", Paper.INK])
 	lines.append(["Reward", Paper.ACCENT])
-	lines.append(["%d gold, %d XP" % [quest.reward_gold, quest.reward_xp], Paper.INK])
+	lines.append(["%d gold, %d XP" % [quest.reward_gold, quest.xp_reward()], Paper.INK])
 	for item: ItemData in quest.reward_items:
 		lines.append([item.display_name, Paper.rarity(item)])
 	if quest.reward_gear_rarity >= 0:

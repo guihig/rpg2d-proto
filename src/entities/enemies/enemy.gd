@@ -95,7 +95,9 @@ func set_hp_scale(value: float) -> void:
 
 ## XP for killing this enemy at player level `player_level`.
 func xp_for(player_level: int) -> int:
-	return EnemyScaling.xp(data.xp, data.level, maxi(level, 1), player_level)
+	var amount: int = EnemyScaling.xp(data.xp, data.level, maxi(level, 1), player_level)
+	# Bosses pay in full; everything else a share, so quests carry the levels.
+	return amount if data is BossData else maxi(1, roundi(amount * EnemyScaling.KILL_XP))
 
 
 func find_target() -> Player:

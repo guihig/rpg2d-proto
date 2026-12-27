@@ -391,6 +391,9 @@ Key hooks:
   `assets/_source/music/*.txt`. A new class, skill, enemy (`VOICES` in `enemy_roles.gd`) or
   place (`Soundscape.PLACES`; `SHARED` lets two regions share a piece) needs its sounds; tests fail without them. Volumes: `SoundMix`,
   set on `SettingsScreen` (Esc), saved in `user://settings.cfg`. Tests read `Audio.heard`.
+- **Level gap and XP:** `LevelGap` (in `Hurtbox.receive`): a hero hits an enemy N levels up ×0.9^N and is hit by it
+  ×1.1^N (up to 10 levels; nothing below). Levels cost `XpCurve.LEVEL_XP` (45) × level^1.6; kills pay
+  `EnemyScaling.KILL_XP` (30%, bosses in full), quests `QuestData.xp_reward()` (×2 of `reward_xp`): quests carry the levels.
 - **Data:** `Character` (src/progression/) is pure data and is what gets saved; `Player`
   applies it (`refresh_stats`). Items are found by id through `ItemDB`.
 - **Looks:** `src/entities/appearance/`: `Appearance` (body from the creator, saved in

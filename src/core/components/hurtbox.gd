@@ -45,8 +45,9 @@ func receive(info: DamageInfo) -> bool:
 		return false
 	var defense: float = stats.get_stat(&"defense") if stats else 0.0
 	defense = DamageCalc.defense_against(info.type, defense) * info.armor_share
-	if damage_taken != 1.0:
-		info.amount = maxi(1, roundi(info.amount * damage_taken))
+	var scale: float = damage_taken * LevelGap.for_hit(info, owner)
+	if scale != 1.0:
+		info.amount = maxi(1, roundi(info.amount * scale))
 	info.amount = DamageCalc.mitigate(info.amount, defense)
 	if invulnerability_time > 0.0:
 		_iframes_left = invulnerability_time

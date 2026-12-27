@@ -206,7 +206,7 @@ func turn_in(quest: QuestData, rng: RandomNumberGenerator) -> Array[ItemStack]:
 	if not quests.complete(quest, inventory):
 		return given
 	add_gold(quest.reward_gold)
-	add_xp(quest.reward_xp)
+	add_xp(quest.xp_reward())
 	for item: ItemData in quest.reward_items:
 		given.append(ItemStack.new(item, 1))
 	if quest.reward_gear_rarity >= 0:

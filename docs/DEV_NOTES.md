@@ -647,6 +647,22 @@ weak spots, and ideas not yet done. Update it when you finish a feature (alongsi
     - Shots: `Player.mouse_aims` is on once the mouse moves or clicks, off on a gamepad; then every shot
       (C, the ranger's and casters' attack, charged shots) goes to the pointer. Bots never move the mouse.
     - The bag's "Equipped ..." news sat on the skills list: it now takes the key line for three seconds.
+70. **Level gap and slower levels** (2026-12-27), user: "a low level player shouldnt be able to finish
+    dungeons/raids above its level with ease ... scale down monster XP, players should level the character
+    through quest and it should take longer".
+    - Before: nothing in a hit knew levels; enemy stats grow with level but a hero five levels under a dungeon
+      with good gear walked through it. `LevelGap` now scales every hit by the gap between the source's level
+      and the target's: the hero's hits ×0.9 per level the enemy is above (5 → 59%), the enemy's hits on the
+      hero ×1.1 per level (5 → 161%), capped at 10. Enemies below are not touched. Minions, companions and
+      shots count as the hero (their `source`).
+    - Breathing Hole (20–21), warrior, 900 s: at 20 a clear in 287 s, no deaths; at 15, 13 deaths and no clear.
+    - XP: grinding gave about a level a minute in the Duskmere (2000–4000 XP a minute, 2585 a level) and all
+      quests together were twice the whole curve. Now a level costs 45 × level^1.6 (×3), kills pay 30%
+      (bosses in full), quests twice their `reward_xp`. Mothwood grinding: 623 XP a minute, about 13 minutes a
+      level; a hero doing most quests of its lands gets about three quarters of its levels from them.
+      Saved heroes keep their level; their next one costs more.
+    - Weak: the mage bot dies at its own level in the Breathing Hole too (12–21 times in a run, about 20% of its
+      life a hit from the Skipper). That is from the boss rework (no. 68), not the gap; it needs a mage look.
 
 ## Design decisions and why
 - **Crafting** (`tools/content/craft_content.gd`):

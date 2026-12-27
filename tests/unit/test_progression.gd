@@ -14,7 +14,7 @@ func _lookup(class_id: StringName) -> ClassData:
 
 
 func test_xp_curve_grows() -> void:
-	assert_eq(XpCurve.xp_to_next(1), 15)
+	assert_eq(XpCurve.xp_to_next(1), 45)
 	for level: int in range(1, XpCurve.MAX_LEVEL):
 		assert_gt(XpCurve.xp_to_next(level + 1), XpCurve.xp_to_next(level))
 
@@ -132,3 +132,10 @@ func test_round_trip_through_dict() -> void:
 func test_from_dict_rejects_unknown_class() -> void:
 	assert_null(Character.from_dict({"class_id": "bard"}, _lookup))
 	assert_push_error("unknown class")
+
+
+func test_quests_carry_the_levels_and_kills_pay_a_share() -> void:
+	var quest: QuestData = QuestData.new()
+	quest.reward_xp = 100
+	assert_eq(quest.xp_reward(), roundi(100 * QuestData.XP_SCALE))
+	assert_lt(EnemyScaling.KILL_XP, 0.5, "grinding is the slow way")
