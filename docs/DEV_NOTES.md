@@ -876,7 +876,7 @@ the Portrait and Nobody, which it stands in, so those were weakened rather than 
 
 ## Known issues / weak spots
 - The Rimelands: only bots have played it and the music was not heard by ear. Pinefall, Glasswater and Stormcrown still
-  pay some 15 to 30% less XP than the Marches' regions of the same level (longer walks between camps).
+  pay some 15 to 35% less XP than the Marches' regions of the same level (longer walks between camps).
   Pinefall shares Thawmouth's tune, Stormcrown the White Stair's. No dungeon and no legendary pieces yet.
 - The Muster Barrow and the Crownless Hall: only bots have played them, and their music was not heard by ear.
 - The Russet Marches: only bots have played it and the music was not heard by ear. The Broken Crown pays about
