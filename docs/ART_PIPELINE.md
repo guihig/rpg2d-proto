@@ -266,7 +266,9 @@ the regions for both the painter and the game. The lantern flames are drawn at r
 **Book** (`assets/ui/book.png`): the open book, tabs, paper cards, buttons and slots, painted by
 `tools/content/art_book.gd` in build_art; regions in `BookSheet`, drawn via `BookArt`, colors in
 `Paper`.
-**Fonts:** two of our own. **Lantern** (8 px, capitals 6 px tall, the project default) for small
+**Fonts:** two of our own. **Lantern** (the project default, 10 px lines: capitals 7 px tall,
+lowercase 5 px tall and mostly 4 wide with 2 px ascenders and descenders, digits 6 px tall and
+4 wide; punctuation and symbols are still the first drawing's, on 6 px capitals) for small
 text and numbers, **Lantern Sign** (16 px, capitals 10 px tall, serifs, thick uprights and thin
 level strokes) for names and headings. The letters are pixel strips in `assets/_source/fonts/`
 (the format is at the top of `lantern.txt`); `tools/build_fonts.gd` puts accents on them and

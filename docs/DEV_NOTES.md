@@ -571,6 +571,16 @@ weak spots, and ideas not yet done. Update it when you finish a feature (alongsi
     continents". Z (pad Y) or the mouse wheel flips the M page between the land you're in and every land on the
     sea chart, the same drawing as the ship's chart (`ChartArt`), with a blinking dot where you are and each
     land's levels colored against yours. The Undertide stuck 3 px out of the chart's right edge; it moved left.
+64. **A readable Lantern** (2026-12-27), user: "we need to improve the font, is unreadable". The small font's
+    lowercase was 3 px wide and 4 tall, so a, e, o and s ran together. It is drawn again on a classic 5×7 grid:
+    capitals 7 px, lowercase 5 px tall and 4 wide (m, v, w, x 5) with real ascenders and descenders, digits 6
+    px tall and 4 wide, a 3 px space. Lines grew from 9 to 10 px. What moved because of it:
+    - The bag's skill rows show progress as a fill behind the row: the bar under the words cut the g's.
+    - Small buttons grow to fit their word (`UiTheme.small_button`); the forge's tabs are "Bars" and "Bags" now.
+    - Key lines narrow their gaps when they are wider than the page (`MenuScreen.fit_hint`); a test checks
+      every fixed key line. The shop says "Enter: trade one".
+    - Chart names drop "The" and are drawn after every land picture.
+    Not checked by eye yet: the character creator, long talent tooltips, the dungeon map, home screens.
 
 ## Design decisions and why
 - **Crafting** (`tools/content/craft_content.gd`):

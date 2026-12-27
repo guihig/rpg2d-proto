@@ -438,13 +438,14 @@ func _draw_skills(hero: Character) -> void:
 	var half: int = ceili(rows.size() / 2.0)
 	for i: int in rows.size():
 		var at: Vector2 = Vector2(LEFT_X + (i / half) * 96.0, SKILLS_Y + (i % half) * SKILL_PITCH)
+		# The progress fills the row behind its words: a bar under them would cut the
+		# letters that hang below the line.
+		var row: Rect2 = Rect2(at + Vector2(-1, -8), Vector2(86, SKILL_PITCH - 1))
+		_ink.draw_rect(row, Color(Paper.FAINT, 0.25))
+		row.size.x = roundf(row.size.x * clampf(rows[i][2], 0.0, 1.0))
+		_ink.draw_rect(row, Color(Paper.GOLD if i == 0 else Paper.BLUE, 0.3))
 		BookArt.ink(_ink, at, rows[i][0], Paper.DIM)
 		BookArt.ink(_ink, at + Vector2(84, 0), rows[i][1], Paper.INK, PixelText.Align.RIGHT)
-		_ink.draw_rect(Rect2(at + Vector2(0, 2), Vector2(84, 2)), Color(Paper.FAINT, 0.6))
-		var width: float = roundf(84.0 * clampf(rows[i][2], 0.0, 1.0))
-		_ink.draw_rect(
-			Rect2(at + Vector2(0, 2), Vector2(width, 2)), Paper.GOLD if i == 0 else Paper.BLUE
-		)
 
 
 ## In place of the skills while a piece of a set is chosen: the set's bonuses and

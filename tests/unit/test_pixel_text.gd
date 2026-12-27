@@ -41,6 +41,17 @@ func test_both_fonts_can_write_names() -> void:
 			assert_true(font.has_char(sign.unicode_at(0)), "%s in %s" % [sign, font.resource_path])
 
 
+func test_key_lines_fit_under_the_page() -> void:
+	var finder: RegEx = RegEx.create_from_string('hint\\("([^"%]*)"\\)')
+	var checked: int = 0
+	for path: String in _files("res://src", ".gd"):
+		for found: RegExMatch in finder.search_all(FileAccess.get_file_as_string(path)):
+			var line: String = MenuScreen.fit_hint(found.get_string(1))
+			assert_lte(PixelText.width(line), MenuScreen.PAGE_WIDTH, "%s: %s" % [path, line])
+			checked += 1
+	assert_gt(checked, 5, "found the key lines")
+
+
 func test_digits_are_equally_wide() -> void:
 	for digit: String in "0123456789":
 		assert_eq(PixelText.width(digit), PixelText.width("0"), "numbers don't wobble")

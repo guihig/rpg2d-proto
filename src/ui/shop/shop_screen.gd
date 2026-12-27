@@ -49,7 +49,7 @@ func _on_open() -> void:
 		price.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 		price.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	say(shop.greeting)
-	hint("Enter: buy or sell one   G: materials   Esc: leave")
+	hint("Enter: trade one   G: materials   Esc: leave")
 	if not shop.stock.is_empty():
 		(_stock_list.get_child(-shop.stock.size()) as Button).grab_focus.call_deferred()
 

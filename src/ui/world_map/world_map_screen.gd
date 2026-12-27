@@ -287,7 +287,9 @@ func _draw_list(stones: Array[Waystone]) -> void:
 func _draw_world() -> void:
 	_chart.draw_sea(_view, MAP_RECT)
 	for id: StringName in Lands.ALL:
-		_chart.draw_land(_view, MAP_RECT, id, Color("ffd860") if id == land else PixelText.CREAM)
+		_chart.draw_land(_view, MAP_RECT, id)
+	for id: StringName in Lands.ALL:
+		_chart.draw_name(_view, MAP_RECT, id, Color("ffd860") if id == land else PixelText.CREAM)
 	var player: Node2D = get_tree().get_first_node_in_group(Player.GROUP) as Node2D
 	if player != null and _texture != null and int(_time * 3.0) % 3 != 0:
 		var cell: Vector2 = (player.global_position / 16.0).floor() - Vector2(map_origin)

@@ -8,13 +8,14 @@ extends MenuScreen
 enum Tab { WEAPONS, ARMOR, BARS, IMPROVE, BAGS, PATCH }
 
 ## Tab -> [name, width of its button].
+## Each tab's word; its button is as wide as the word needs (UiTheme.small_button).
 const TABS: Dictionary[Tab, Array] = {
-	Tab.WEAPONS: ["Weapons", 43.0],
-	Tab.ARMOR: ["Armor", 34.0],
-	Tab.BARS: ["Bars & more", 56.0],
-	Tab.IMPROVE: ["Improve", 41.0],
-	Tab.BAGS: ["Bags & more", 58.0],
-	Tab.PATCH: ["Patch", 34.0],
+	Tab.WEAPONS: ["Weapons", 0.0],
+	Tab.ARMOR: ["Armor", 0.0],
+	Tab.BARS: ["Bars", 0.0],
+	Tab.IMPROVE: ["Improve", 0.0],
+	Tab.BAGS: ["Bags", 0.0],
+	Tab.PATCH: ["Patch", 0.0],
 }
 ## The tabs of each craft's station; crafts that aren't here show one list.
 const STATIONS: Dictionary[StringName, Array] = {
@@ -75,7 +76,7 @@ func _on_open() -> void:
 		_tab_buttons[i].visible = i in tabs
 		if i in tabs:
 			_tab_buttons[i].position.x = x
-			x += TABS[i][1] + 2.0
+			x += _tab_buttons[i].size.x + 2.0
 	var area: Rect2 = LIST if tabs.is_empty() else FORGE_LIST
 	var scroll: ScrollContainer = _list.get_parent()
 	scroll.position = area.position

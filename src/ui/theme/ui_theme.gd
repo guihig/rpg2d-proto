@@ -3,6 +3,8 @@ extends RefCounted
 ## Shared colors + a Theme built in code (small fonts, flat boxes) for the
 ## 480×270 UI. Assign UiTheme.get_theme() to a UI root Control.
 
+## Paper left and right of a small button's word, together.
+const BUTTON_PADDING: float = 8.0
 const BG: Color = Color("1a1c2c")
 const PANEL: Color = Color("262b44")
 const PANEL_LIGHT: Color = Color("333c57")
@@ -99,5 +101,6 @@ static func small_button(parent: Control, text: String, rect: Rect2) -> Button:
 		button.add_theme_color_override(state, Paper.INK)
 	parent.add_child(button)
 	button.position = rect.position
-	button.size = rect.size
+	# Never narrower than its word plus a little paper on each side.
+	button.size = Vector2(maxf(rect.size.x, PixelText.width(text) + BUTTON_PADDING), rect.size.y)
 	return button

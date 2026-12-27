@@ -129,10 +129,12 @@ func _draw_view() -> void:
 	for id: StringName in ports():
 		_draw_route(_at(here()), _at(id), id == wanted)
 	for id: StringName in Lands.ALL:
+		_art.draw_land(_view, CHART, id)
+	for id: StringName in Lands.ALL:
 		var color: Color = PixelText.CREAM
 		if id == wanted and int(_time * 3.0) % 2 == 0:
 			color = Color("ffd860")
-		_art.draw_land(_view, CHART, id, color)
+		_art.draw_name(_view, CHART, id, color)
 	_draw_ship(_at(here()), _at(wanted))
 	ChartArt.draw_fold(_view, PANEL_RECT.size.x / 2.0, CHART)
 	_draw_list()

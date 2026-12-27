@@ -114,8 +114,16 @@ func say(text: String, color: Color = Paper.DIM) -> void:
 
 
 ## The keys this menu uses, at the bottom of the right page.
+## The key line under the right page.
 func hint(text: String) -> void:
-	_hint.text = text
+	_hint.text = fit_hint(text)
+
+
+## `text` with its gaps narrowed until it fits the page (if it can).
+static func fit_hint(text: String) -> String:
+	while PixelText.width(text) > PAGE_WIDTH and "   " in text:
+		text = text.replace("   ", "  ")
+	return text
 
 
 func character() -> Character:

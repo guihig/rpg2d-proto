@@ -62,14 +62,19 @@ func draw_sea(canvas: CanvasItem, chart: Rect2) -> void:
 	PixelText.draw(canvas, rose + Vector2(1, -17), "N", Paper.INK, PixelText.Align.CENTER, false)
 
 
-## Land `id`'s picture with its name under it in `color`.
-func draw_land(canvas: CanvasItem, chart: Rect2, id: StringName, color: Color) -> void:
-	var middle: Vector2 = at(chart, id)
-	var size: Vector2 = picture_size(id)
+## Land `id`'s picture. Draw every picture before any name: a name may run under the
+## next land.
+func draw_land(canvas: CanvasItem, chart: Rect2, id: StringName) -> void:
 	if _pictures.has(id):
-		canvas.draw_texture(_pictures[id], (middle - size / 2.0).round())
-	var text: Vector2 = middle + Vector2(0, size.y / 2.0 + 8)
-	PixelText.draw(canvas, text, Lands.title(id), color, PixelText.Align.CENTER)
+		var size: Vector2 = picture_size(id)
+		canvas.draw_texture(_pictures[id], (at(chart, id) - size / 2.0).round())
+
+
+## Land `id`'s name under its picture in `color`, without "The" to keep it short.
+func draw_name(canvas: CanvasItem, chart: Rect2, id: StringName, color: Color) -> void:
+	var text: Vector2 = at(chart, id) + Vector2(0, picture_size(id).y / 2.0 + 8)
+	var name: String = Lands.title(id).trim_prefix("The ")
+	PixelText.draw(canvas, text, name, color, PixelText.Align.CENTER)
 
 
 ## The fold of the book running down the middle of the page, over `rect`.
