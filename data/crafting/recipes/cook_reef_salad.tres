@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_lnfuk"]
+[ext_resource type="Resource" path="res://data/items/reef_wrasse.tres" id="2_kc8em"]
+[ext_resource type="Resource" path="res://data/items/sea_grapes.tres" id="3_ioefo"]
+[ext_resource type="Resource" path="res://data/items/reefbloom.tres" id="4_artod"]
+[ext_resource type="Resource" path="res://data/items/reef_salad.tres" id="5_etoyg"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_t1cru"]
+
+[sub_resource type="Resource" id="Resource_6c8aq"]
+script = ExtResource("1_lnfuk")
+item = ExtResource("2_kc8em")
+
+[sub_resource type="Resource" id="Resource_ucg1j"]
+script = ExtResource("1_lnfuk")
+item = ExtResource("3_ioefo")
+count = 2
+
+[sub_resource type="Resource" id="Resource_2wcsd"]
+script = ExtResource("1_lnfuk")
+item = ExtResource("4_artod")
+
+[resource]
+script = ExtResource("6_t1cru")
+id = &"cook_reef_salad"
+output = ExtResource("5_etoyg")
+ingredients = Array[ExtResource("1_lnfuk")]([SubResource("Resource_6c8aq"), SubResource("Resource_ucg1j"), SubResource("Resource_2wcsd")])
+skill = &"cooking"
+skill_level = 17
+xp = 114

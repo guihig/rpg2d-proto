@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_hus46"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_1jl7i"]
+[ext_resource type="Resource" path="res://data/items/deepwater_elixir.tres" id="3_or2u8"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="4_6t6vm"]
+
+[sub_resource type="Resource" id="Resource_fc1dj"]
+script = ExtResource("1_hus46")
+kind = 1
+target = &"glowkelp"
+count = 5
+label = "Glowkelp"
+
+[resource]
+script = ExtResource("4_6t6vm")
+id = &"limpet_4_glowkelp"
+title = "The Last Light Down There"
+giver = "Doctor Limpet"
+objectives = Array[ExtResource("1_hus46")]([SubResource("Resource_fc1dj")])
+requires = Array[StringName]([&"limpet_3_rustweed"])
+offer_lines = PackedStringArray("When I was small my father showed me a jar with a light in it.", "From the very bottom, he said.", "He went back for a second one.", "That was the year before the sea went up. He\'d have been so close.", "It\'s glowkelp. It grows in the Long Trench. Five. Herbalism 26. Take a cordial. Take two.")
+reminder_lines = PackedStringArray("Five glowkelp, from the Long Trench.")
+complete_lines = PackedStringArray("That\'s it. That\'s the light. ...There was a jar, you say? Standing there? Empty, and washed?")
+reward_gold = 1100
+reward_xp = 3300
+reward_items = Array[ExtResource("2_1jl7i")]([ExtResource("3_or2u8"), ExtResource("3_or2u8")])
+reward_gear_tier = 4

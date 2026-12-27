@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_thnod"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_jhrkq"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_x73ic"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_kncsq"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_05ccd"]
+atlas = ExtResource("2_jhrkq")
+region = Rect2(48, 5744, 16, 16)
+
+[sub_resource type="Resource" id="Resource_ec67r"]
+script = ExtResource("3_x73ic")
+stat = &"defense"
+flat = 11.0
+
+[resource]
+script = ExtResource("4_kncsq")
+slot = 8
+modifiers = Array[ExtResource("3_x73ic")]([SubResource("Resource_ec67r")])
+affix_pool = ExtResource("1_thnod")
+look = &"hullplate_boots"
+tier = 4
+id = &"hullplate_boots"
+display_name = "Hullplate Boots"
+icon = SubResource("AtlasTexture_05ccd")
+rarity = 1
+value = 80
+description = "Below the waterline."

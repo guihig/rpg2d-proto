@@ -1,7 +1,7 @@
 # rpg2d (working title)
 
 Single-player top-down **2D action RPG** built with **Godot 4 (GDScript)**: an open world
-(seven lands so far, joined by ships through the harbor city Midwater; a hero starts in Haven or Driftholm), instanced dungeons and bosses. (A side-view platformer mode existed and was removed on
+(eight lands so far, joined by ships through the harbor city Midwater; a hero starts in Haven or Driftholm), instanced dungeons and bosses. (A side-view platformer mode existed and was removed on
 2026-12-21; it is in git history.)
 
 Original game. The feel is inspired by Shining Soul II (GBA), Realm of the Mad God, World of
@@ -141,14 +141,14 @@ folder. One-off tools: `nix shell nixpkgs#xvfb-run`, `nix shell --inputs-from . 
   (needs ffmpeg; about a minute for all), then `godot --headless --import`
 - Tileset + test room: `godot --headless -s tools/build_test_room.gd` (also defines the tile
   collision: SOLID, PROPS)
-- Open world (layouts: `tools/content/world_layout.gd` with Haven, `amber_layout.gd`, `midwater_layout.gd`, `skerry_layout.gd`, `maw_layout.gd`, `marches_layout.gd`, `rime_layout.gd`):
-  `godot --headless -s tools/build_world.gd [-- <hearthlands|amberlands|midwater|skerrows|greenmaw|russet_marches|rimelands>]` (writes the land's map,
+- Open world (layouts: `tools/content/world_layout.gd` with Haven, `amber_layout.gd`, `midwater_layout.gd`, `skerry_layout.gd`, `maw_layout.gd`, `marches_layout.gd`, `rime_layout.gd`, `tide_layout.gd`):
+  `godot --headless -s tools/build_world.gd [-- <hearthlands|amberlands|midwater|skerrows|greenmaw|russet_marches|rimelands|undertide>]` (writes the land's map,
   scene, `data/zones/` and map picture; then `godot --headless --import`)
   · Dungeons:
   `godot --headless -s tools/build_dungeons.gd [-- <burrows|hollow|heart|cistern|tombs|belfry|gullet|hive|vault|kiln|barrow|hall|breath|winter>]`
 - Content: `godot --headless -s tools/build_content.gd` (OVERWRITES `data/`; normally edit the
   .tres instead)
-- Top-down bot: `godot --headless --path . -s tools/autoplay.gd -- <secs> <class> [hub|meadow|wood|mire|ridge|coast|palms|dunes|mesa|drift|kelp|bell|storm|fern|bloom|drum|thunder|apple|banner|crow|crown|pine|glass|stair|summit] [noecho] [noskills] [nointerrupt] [notalents] [build=<talent key>,..] [lv<N>] [gear=<0-4>] [gather] [fish] [night|dusk]`
+- Top-down bot: `godot --headless --path . -s tools/autoplay.gd -- <secs> <class> [hub|meadow|wood|mire|ridge|coast|palms|dunes|mesa|drift|kelp|bell|storm|fern|bloom|drum|thunder|apple|banner|crow|crown|pine|glass|stair|summit|coral|pearl|wreck|trench] [noecho] [noskills] [nointerrupt] [notalents] [build=<talent key>,..] [lv<N>] [gear=<0-4>] [gather] [fish] [night|dusk]`
   (hunts path with A* and get a zone weapon; it prints `xp_min` for balance checks;
   `gather` also picks herb patches, works veins and skins bodies and prints `harvests`, `veins` and `skins`; `fish` casts at ripples and prints `fish=`; `meal=<dish>` eats that dish first; `night` starts at
   22:00, `dusk` at 19:00; it casts class skills when they fit and prints `skills=`,
@@ -218,8 +218,11 @@ Milestones 0–2 are done. Milestone 3 (vertical slice) is mostly done:
 - **The Rimelands** (levels 14–25): the frozen north, where Winter came to visit and never left, reached by ship. Thawmouth (shop,
   stash, forge, cauldron, workbench), Pinefall, Glasswater (a lake you walk on), the White Stair and Stormcrown, twelve enemies, 17 quests,
   four herbs, 79 pieces of tier 3 gear, falling snow (`ZoneData.snow`, `ZoneSnow`). Its dungeon, the Breathing Hole, and its raid, the Long Winter, have 70 more, 24 of them the tier 3 legendaries (two weapons and two armor pieces per class).
+- **The Undertide** (levels 16–29): a sea floor you walk on, since the sea went up and stayed there; reached by ship. Hangwater (shop,
+  stash, forge, cauldron, workbench), the Coral Steps, the Pearlfields, Wreckwall and the Long Trench, thirteen enemies, 17 quests,
+  four herbs, tideiron and nadir, 27 pieces of tier 3 gear and the first 79 of tier 4, light nets and bubbles (`ZoneData.sea`, `ZoneSea`). Its dungeons are not built yet.
 - **Midwater:** the safe harbor island where all ships meet (shop, stash, forge, cauldron, inn,
-  lighthouse, two quests). Level cap 50; the plan for eight more lands is in `docs/OPEN_WORLD.md`.
+  lighthouse, two quests). Level cap 50; the plan for the rest is in `docs/OPEN_WORLD.md`.
 
 Key hooks:
 - **Lands:** `Lands.ALL` (id → name, scene, picture); the hero's is `Character.land`. A land is a
@@ -227,7 +230,7 @@ Key hooks:
   `land_content.gd`. `Lands.HOMES`: where a new hero can start (the creator's Home row). Ships are
   `Ferry` gates that open the sea chart (`SeaChartScreen`; routes in `Lands`); waystones and fast travel stay inside a land. The Amberlands' enemies, herbs,
   shops and quests: `amber_content.gd`; gear: `amber_items.gd`, `GearLooksAmber`; town: `port_painter.gd`.
-- **Gear tiers:** `EquipmentData.tier` (1 Hearthlands, 2 Amberlands, 3 Russet Marches and Rimelands). Drops, class swaps and
+- **Gear tiers:** `EquipmentData.tier` (1 Hearthlands, 2 Amberlands, 3 Russet Marches and Rimelands, 4 the deep Undertide). Drops, class swaps and
   quest rewards (`QuestData.reward_gear_tier`) stay inside one tier. Lands of the same
   levels share a tier; `GearTiers` maps enemy levels to tiers and lifts drops to it.
 - **Quests:** `data/quests/*.tres` (`QuestData.giver` = the Npc's `display_name`). Progress is
@@ -396,7 +399,7 @@ Key hooks:
 - **Boss art:** solid models (`tools/content/boss_models_*.gd`, `BossCanvas`, `BossPose`) drawn from
   three views into `bosses.png` by build_bosses; layout in `BossSheet`, played by `BossAnimator`
   (also `rear`, `charge`, `release`, `roar`). A new boss needs a model and a row in `BossSheet`.
-- **Gear pool:** 870 pieces, common to legendary (367 of them only from dungeon bosses, 269 of tier 2, 273 of tier 3, 30 leather ones only from workbenches). Weapons and drop chances per rarity:
+- **Gear pool:** 976 pieces, common to legendary (367 of them only from dungeon bosses, 269 of tier 2, 300 of tier 3, 79 of tier 4, 30 leather ones only from workbenches). Weapons and drop chances per rarity:
   `tools/content/weapon_content.gd` (`gear` table for early zones, `gear_fine` from level 5).
   Legendaries have a power: `EquipmentData.specials` (the same names talents use; worn gear is
   added into `TalentBook.value`) + `power_text`, and `made_for` a class (drops lean to it,
@@ -408,6 +411,6 @@ Key hooks:
 
 Next (from the roadmap):
 - The next lands: see "Lands" in `docs/OPEN_WORLD.md`. First the
-  Undertide and the Duskmere (to level 33).
+  Undertide's two dungeons, then the Duskmere (to level 33).
 - Audio: tune by ear; art follow-ups.
 - Talent wheel follow-ups: saved builds; the mage in the raid.

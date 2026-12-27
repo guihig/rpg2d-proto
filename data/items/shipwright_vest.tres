@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_i07ah"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_u2olk"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_0tan1"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_kj8a7"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_n7mnu"]
+atlas = ExtResource("2_u2olk")
+region = Rect2(96, 5744, 16, 16)
+
+[sub_resource type="Resource" id="Resource_jj37o"]
+script = ExtResource("3_0tan1")
+stat = &"defense"
+flat = 13.0
+
+[sub_resource type="Resource" id="Resource_1jetd"]
+script = ExtResource("3_0tan1")
+stat = &"attack"
+flat = 5.0
+
+[sub_resource type="Resource" id="Resource_043m8"]
+script = ExtResource("3_0tan1")
+stat = &"max_hp"
+flat = 12.0
+
+[resource]
+script = ExtResource("4_kj8a7")
+slot = 5
+modifiers = Array[ExtResource("3_0tan1")]([SubResource("Resource_jj37o"), SubResource("Resource_1jetd"), SubResource("Resource_043m8")])
+affix_pool = ExtResource("1_i07ah")
+look = &"shipwright_vest"
+tier = 4
+id = &"shipwright_vest"
+display_name = "Shipwright Vest"
+icon = SubResource("AtlasTexture_n7mnu")
+rarity = 1
+value = 80
+description = "Eleven pockets, nine of them full of nails."

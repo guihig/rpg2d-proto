@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_s8lia"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_sfjmn"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_kahm6"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_qj8ou"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6ctot"]
+atlas = ExtResource("2_sfjmn")
+region = Rect2(128, 5776, 16, 16)
+
+[sub_resource type="Resource" id="Resource_kkbf7"]
+script = ExtResource("3_kahm6")
+stat = &"magic"
+flat = 5.0
+
+[sub_resource type="Resource" id="Resource_whjnc"]
+script = ExtResource("3_kahm6")
+stat = &"defense"
+flat = 10.0
+
+[sub_resource type="Resource" id="Resource_ugcsg"]
+script = ExtResource("3_kahm6")
+stat = &"move_speed"
+percent = 0.04
+
+[resource]
+script = ExtResource("4_qj8ou")
+slot = 8
+modifiers = Array[ExtResource("3_kahm6")]([SubResource("Resource_kkbf7"), SubResource("Resource_whjnc"), SubResource("Resource_ugcsg")])
+affix_pool = ExtResource("1_s8lia")
+look = &"glimmerveil_slippers"
+tier = 4
+id = &"glimmerveil_slippers"
+display_name = "Glimmerveil Slippers"
+icon = SubResource("AtlasTexture_6ctot")
+rarity = 3
+value = 600
+description = "You touch the ground out of courtesy."

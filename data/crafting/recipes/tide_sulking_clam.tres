@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_i3kdd"]
+[ext_resource type="Resource" path="res://data/items/kingsilver_bar.tres" id="2_vnh52"]
+[ext_resource type="Resource" path="res://data/items/wolfram_bar.tres" id="3_2rulj"]
+[ext_resource type="Resource" path="res://data/items/nacre_lily.tres" id="4_cjmfm"]
+[ext_resource type="Resource" path="res://data/items/sulking_clam.tres" id="5_r54fp"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_xq6fs"]
+
+[sub_resource type="Resource" id="Resource_jh1ed"]
+script = ExtResource("1_i3kdd")
+item = ExtResource("2_vnh52")
+count = 2
+
+[sub_resource type="Resource" id="Resource_li7se"]
+script = ExtResource("1_i3kdd")
+item = ExtResource("3_2rulj")
+count = 2
+
+[sub_resource type="Resource" id="Resource_70m7t"]
+script = ExtResource("1_i3kdd")
+item = ExtResource("4_cjmfm")
+count = 4
+
+[resource]
+script = ExtResource("6_xq6fs")
+id = &"tide_sulking_clam"
+output = ExtResource("5_r54fp")
+ingredients = Array[ExtResource("1_i3kdd")]([SubResource("Resource_jh1ed"), SubResource("Resource_li7se"), SubResource("Resource_70m7t")])
+gold_cost = 700
+skill_level = 17
+xp = 820

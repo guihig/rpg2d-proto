@@ -703,6 +703,12 @@ func _sail_sign(sign: StringName, at: Vector2, cloth: Color) -> Color:
 				cloth = Color("f0f4f8")
 			if at.y < -11.0 and at.y > -18.0 and absf(at.x - 2.0 * sin(at.y * 0.8)) < 1.2:
 				cloth = Color("f0f4f8")
+		&"anchor":
+			var shank: bool = absf(at.x) < 1.6 and absf(at.y) < 12.0
+			var stock: bool = absf(at.y + 7.0) < 1.4 and absf(at.x) < 6.0
+			var arms: bool = at.y > 2.0 and d > 9.0 and d < 12.5
+			if shank or stock or arms or absf(at.distance_to(Vector2(0, -14)) - 2.6) < 1.1:
+				cloth = Color("2c4a78")
 		&"apple":
 			if at.distance_to(Vector2(0, 2)) < 9.5 or at.distance_to(Vector2(0, -2)) < 8.0:
 				cloth = Color("c83a40") if at.x < 4.0 else Color("8c1e34")

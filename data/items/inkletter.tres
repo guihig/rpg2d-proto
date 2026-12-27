@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_armlw"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_1h344"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_srxi5"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_c3gf4"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hsqmm"]
+atlas = ExtResource("2_1h344")
+region = Rect2(176, 5696, 16, 16)
+
+[sub_resource type="Resource" id="Resource_7v82r"]
+script = ExtResource("3_srxi5")
+stat = &"attack"
+flat = 28.0
+
+[sub_resource type="Resource" id="Resource_e6abi"]
+script = ExtResource("3_srxi5")
+stat = &"crit_chance"
+flat = 0.06
+
+[resource]
+script = ExtResource("4_c3gf4")
+weapon_type = &"dagger"
+modifiers = Array[ExtResource("3_srxi5")]([SubResource("Resource_7v82r"), SubResource("Resource_e6abi")])
+affix_pool = ExtResource("1_armlw")
+tier = 4
+id = &"inkletter"
+display_name = "Inkletter"
+icon = SubResource("AtlasTexture_hsqmm")
+rarity = 2
+value = 240
+description = "Signs things. The other party rarely reads the terms."

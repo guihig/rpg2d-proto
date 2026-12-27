@@ -1,0 +1,37 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Resource" path="res://data/loot_tables/lanternjelly.tres" id="1_r0tjq"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_ksxge"]
+[ext_resource type="Resource" path="res://data/patterns/jelly_flash.tres" id="3_ksxge"]
+[ext_resource type="Script" path="res://src/entities/enemies/enemy_data.gd" id="3_lu8on"]
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="4_yimhw"]
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="5_vyn2g"]
+
+[sub_resource type="Resource" id="Resource_bmxyy"]
+script = ExtResource("5_vyn2g")
+max_hp = 846
+attack = 18
+defense = 9
+move_speed = 46.0
+crit_chance = 0.0
+
+[resource]
+script = ExtResource("3_lu8on")
+id = &"lanternjelly"
+display_name = "Lantern Jelly"
+roles = 2
+voice = &"spirit"
+stats = SubResource("Resource_bmxyy")
+xp = 110
+skill_xp_scale = 0.13
+level = 27
+loot_table = ExtResource("1_r0tjq")
+gold_min = 24
+gold_max = 46
+gold_chance = 0.45
+aggro_range = 160.0
+leash_range = 270.0
+attack_range = 145.0
+attack_cooldown = 1.6
+preferred_distance = 95.0
+patterns = Array[ExtResource("2_ksxge")]([ExtResource("3_ksxge")])

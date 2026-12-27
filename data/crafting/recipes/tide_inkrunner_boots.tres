@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_rcbf4"]
+[ext_resource type="Resource" path="res://data/items/gulpjaw_hide.tres" id="2_cs65h"]
+[ext_resource type="Resource" path="res://data/items/rustweed.tres" id="3_wbajx"]
+[ext_resource type="Resource" path="res://data/items/inkrunner_boots.tres" id="4_y8cbl"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="5_34ph6"]
+
+[sub_resource type="Resource" id="Resource_kknbm"]
+script = ExtResource("1_rcbf4")
+item = ExtResource("2_cs65h")
+count = 4
+
+[sub_resource type="Resource" id="Resource_6eqd1"]
+script = ExtResource("1_rcbf4")
+item = ExtResource("3_wbajx")
+count = 3
+
+[resource]
+script = ExtResource("5_34ph6")
+id = &"tide_inkrunner_boots"
+output = ExtResource("4_y8cbl")
+ingredients = Array[ExtResource("1_rcbf4")]([SubResource("Resource_kknbm"), SubResource("Resource_6eqd1")])
+gold_cost = 1500
+skill = &"leatherworking"
+skill_level = 23
+xp = 2000

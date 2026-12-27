@@ -430,6 +430,56 @@ const BAKED: Array[Array] = [
 		[3, 3, 4, 1, 0],
 		[&"hearthlight_mantle", &"elder_dress", &"hearthlight_slippers"]
 	],
+	# Hangwater and the villages of the Undertide
+	[
+		"dry_merchant",
+		[1, 2, 4, 1, 1],
+		[&"purser_mantle", &"merchant_apron", &"travel_trousers", &"trail_boots"]
+	],
+	[
+		"ceiling_pilot",
+		[2, 1, 4, 3, 2],
+		[
+			&"purser_hat",
+			&"signal_cape",
+			&"shipwright_vest",
+			&"shipwright_trousers",
+			&"shipwright_boots"
+		]
+	],
+	[
+		"slow_smith",
+		[3, 0, 1, 2, 1],
+		[&"hullplate_pauldrons", &"smith_apron", &"hullplate_greaves", &"hullplate_boots"]
+	],
+	[
+		"sailmaker",
+		[1, 4, 0, 0, 3],
+		[
+			&"shipwright_bandana",
+			&"shipwright_mantle",
+			&"shipwright_vest",
+			&"patched_breeches",
+			&"soft_shoes"
+		]
+	],
+	["ear_doctor", [0, 3, 2, 1, 1], [&"nacre_mantle", &"apprentice_robe", &"nacre_slippers"]],
+	[
+		"coral_gardener",
+		[2, 5, 3, 2, 0],
+		[&"moss_mantle", &"leather_jerkin", &"pufferskin_leggings", &"sandals"]
+	],
+	[
+		"dry_diver",
+		[3, 2, 0, 1, 0],
+		[&"bellwrought_pauldrons", &"pufferskin_vest", &"dark_trousers", &"bellwrought_sabatons"]
+	],
+	[
+		"lost_captain",
+		[1, 1, 4, 0, 3],
+		[&"purser_hat", &"purser_mantle", &"broadside_plate", &"purser_hose", &"purser_shoes"]
+	],
+	["line_sounder", [0, 5, 4, 4, 0], [&"nightwater_cape", &"glimmerveil_robe", &"soft_shoes"]],
 ]
 
 ## Icons of plain trousers and boots (on the body they are just recolored legs):

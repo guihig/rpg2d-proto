@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_7ho2j"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_kx6yx"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_cquo5"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_iuop8"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kafd8"]
+atlas = ExtResource("2_kx6yx")
+region = Rect2(112, 5760, 16, 16)
+
+[sub_resource type="Resource" id="Resource_kmltk"]
+script = ExtResource("3_cquo5")
+stat = &"magic"
+flat = 5.0
+
+[sub_resource type="Resource" id="Resource_pxe3u"]
+script = ExtResource("3_cquo5")
+stat = &"defense"
+flat = 10.0
+
+[sub_resource type="Resource" id="Resource_ac3us"]
+script = ExtResource("3_cquo5")
+stat = &"max_hp"
+flat = 9.0
+
+[resource]
+script = ExtResource("4_iuop8")
+slot = 7
+modifiers = Array[ExtResource("3_cquo5")]([SubResource("Resource_kmltk"), SubResource("Resource_pxe3u"), SubResource("Resource_ac3us")])
+affix_pool = ExtResource("1_7ho2j")
+look = &"purser_hose"
+tier = 4
+id = &"purser_hose"
+display_name = "Purser's Hose"
+icon = SubResource("AtlasTexture_kafd8")
+rarity = 2
+value = 240
+description = "White, pressed, and at the bottom of the sea. Standards."

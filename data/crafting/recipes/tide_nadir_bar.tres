@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_hkadr"]
+[ext_resource type="Resource" path="res://data/items/nadir_ore.tres" id="2_5qqfn"]
+[ext_resource type="Resource" path="res://data/items/tideiron_ore.tres" id="3_yllja"]
+[ext_resource type="Resource" path="res://data/items/nadir_bar.tres" id="4_1pjj5"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="5_ysmw3"]
+
+[sub_resource type="Resource" id="Resource_8okih"]
+script = ExtResource("1_hkadr")
+item = ExtResource("2_5qqfn")
+count = 2
+
+[sub_resource type="Resource" id="Resource_2abtv"]
+script = ExtResource("1_hkadr")
+item = ExtResource("3_yllja")
+
+[resource]
+script = ExtResource("5_ysmw3")
+id = &"tide_nadir_bar"
+output = ExtResource("4_1pjj5")
+ingredients = Array[ExtResource("1_hkadr")]([SubResource("Resource_8okih"), SubResource("Resource_2abtv")])
+gold_cost = 70
+skill_level = 25
+xp = 520

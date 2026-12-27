@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="1_w8stm"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_dyw23"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a3s53"]
+atlas = ExtResource("1_w8stm")
+region = Rect2(16, 5664, 16, 16)
+
+[resource]
+script = ExtResource("2_dyw23")
+id = &"sea_grapes"
+display_name = "Sea Grapes"
+icon = SubResource("AtlasTexture_a3s53")
+rarity = 1
+stack_size = 99
+value = 24
+description = "They pop. Then everything tastes of the beach for an hour."

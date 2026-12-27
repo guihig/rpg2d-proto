@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_ky10a"]
+[ext_resource type="Resource" path="res://data/items/nadir_bar.tres" id="2_gakqy"]
+[ext_resource type="Resource" path="res://data/items/rustweed.tres" id="3_5xdpk"]
+[ext_resource type="Resource" path="res://data/items/aquamarine.tres" id="4_qfm2d"]
+[ext_resource type="Resource" path="res://data/items/nadir_pickaxe.tres" id="5_w0syv"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_w7lhl"]
+
+[sub_resource type="Resource" id="Resource_ojf8a"]
+script = ExtResource("1_ky10a")
+item = ExtResource("2_gakqy")
+count = 3
+
+[sub_resource type="Resource" id="Resource_87aca"]
+script = ExtResource("1_ky10a")
+item = ExtResource("3_5xdpk")
+count = 4
+
+[sub_resource type="Resource" id="Resource_kmbka"]
+script = ExtResource("1_ky10a")
+item = ExtResource("4_qfm2d")
+
+[resource]
+script = ExtResource("6_w7lhl")
+id = &"tide_nadir_pickaxe"
+output = ExtResource("5_w0syv")
+ingredients = Array[ExtResource("1_ky10a")]([SubResource("Resource_ojf8a"), SubResource("Resource_87aca"), SubResource("Resource_kmbka")])
+gold_cost = 2000
+skill_level = 26
+xp = 2200

@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_f6yfs"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_1yn3g"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_i7j2g"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_5a18r"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_24313"]
+atlas = ExtResource("2_1yn3g")
+region = Rect2(176, 5760, 16, 16)
+
+[sub_resource type="Resource" id="Resource_8r48g"]
+script = ExtResource("3_i7j2g")
+stat = &"defense"
+flat = 19.0
+
+[sub_resource type="Resource" id="Resource_wja7s"]
+script = ExtResource("3_i7j2g")
+stat = &"attack"
+flat = 6.0
+
+[sub_resource type="Resource" id="Resource_bwrs0"]
+script = ExtResource("3_i7j2g")
+stat = &"max_hp"
+flat = 16.0
+
+[resource]
+script = ExtResource("4_5a18r")
+slot = 4
+modifiers = Array[ExtResource("3_i7j2g")]([SubResource("Resource_8r48g"), SubResource("Resource_wja7s"), SubResource("Resource_bwrs0")])
+affix_pool = ExtResource("1_f6yfs")
+look = &"bellwrought_pauldrons"
+tier = 4
+id = &"bellwrought_pauldrons"
+display_name = "Bellwrought Pauldrons"
+icon = SubResource("AtlasTexture_24313")
+rarity = 3
+value = 600
+description = "Bolted on from the outside, by someone who wished you luck."

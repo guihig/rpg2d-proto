@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_sinae"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_25mon"]
+[ext_resource type="Resource" path="res://data/items/tideiron_bar.tres" id="3_u0t4l"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="4_x8so4"]
+
+[sub_resource type="Resource" id="Resource_h1g1p"]
+script = ExtResource("1_sinae")
+kind = 1
+target = &"tideiron_ore"
+count = 6
+label = "Tideiron ore"
+
+[resource]
+script = ExtResource("4_x8so4")
+id = &"dorrit_1_deep"
+title = "It Sank Already"
+giver = "Dorrit Rivet"
+objectives = Array[ExtResource("1_sinae")]([SubResource("Resource_h1g1p")])
+offer_lines = PackedStringArray("Everything rusts here. Hinges, spoons, my left knee. You know what doesn\'t? Tideiron.", "It lies in Wreckwall, where the ships went. It rusted until only the stubborn part was left.", "Six chunks. Mining 23. And a good hammer, because it\'s had enough of people.")
+reminder_lines = PackedStringArray("Six tideiron ore, from the banks of silt in Wreckwall.")
+complete_lines = PackedStringArray("Look at that. Not a spot. That\'s what I want to be when I\'m old.")
+reward_gold = 900
+reward_xp = 2500
+reward_items = Array[ExtResource("2_25mon")]([ExtResource("3_u0t4l"), ExtResource("3_u0t4l")])
+reward_gear_rarity = 2
+reward_gear_tier = 4

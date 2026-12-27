@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_4ma7s"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_1usfn"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_jqgak"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_nxuj5"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bpys1"]
+atlas = ExtResource("2_1usfn")
+region = Rect2(96, 5712, 16, 16)
+
+[sub_resource type="Resource" id="Resource_osl41"]
+script = ExtResource("3_jqgak")
+stat = &"attack"
+flat = 37.0
+
+[sub_resource type="Resource" id="Resource_1kqk4"]
+script = ExtResource("3_jqgak")
+stat = &"max_hp"
+flat = 37.0
+
+[sub_resource type="Resource" id="Resource_8s4sy"]
+script = ExtResource("3_jqgak")
+stat = &"defense"
+flat = 8.0
+
+[resource]
+script = ExtResource("4_nxuj5")
+weapon_type = &"hammer"
+modifiers = Array[ExtResource("3_jqgak")]([SubResource("Resource_osl41"), SubResource("Resource_1kqk4"), SubResource("Resource_8s4sy")])
+affix_pool = ExtResource("1_4ma7s")
+tier = 4
+id = &"nobodys_anchor"
+display_name = "Nobody's Anchor"
+icon = SubResource("AtlasTexture_bpys1")
+rarity = 3
+value = 600
+description = "It came down one night, and no ship ever asked for it."

@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_pr0jo"]
+[ext_resource type="Resource" path="res://data/items/pearl_ray.tres" id="2_oqv6s"]
+[ext_resource type="Resource" path="res://data/items/onion.tres" id="3_oiv38"]
+[ext_resource type="Resource" path="res://data/items/potato.tres" id="4_7wtua"]
+[ext_resource type="Resource" path="res://data/items/pearl_chowder.tres" id="5_dg5dh"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_yybgx"]
+
+[sub_resource type="Resource" id="Resource_1251q"]
+script = ExtResource("1_pr0jo")
+item = ExtResource("2_oqv6s")
+
+[sub_resource type="Resource" id="Resource_bljre"]
+script = ExtResource("1_pr0jo")
+item = ExtResource("3_oiv38")
+
+[sub_resource type="Resource" id="Resource_ai3f2"]
+script = ExtResource("1_pr0jo")
+item = ExtResource("4_7wtua")
+
+[resource]
+script = ExtResource("6_yybgx")
+id = &"cook_pearl_chowder"
+output = ExtResource("5_dg5dh")
+ingredients = Array[ExtResource("1_pr0jo")]([SubResource("Resource_1251q"), SubResource("Resource_bljre"), SubResource("Resource_ai3f2")])
+skill = &"cooking"
+skill_level = 20
+xp = 132

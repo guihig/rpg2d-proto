@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_e3u50"]
+[ext_resource type="Resource" path="res://data/items/reefbloom.tres" id="2_hwtp0"]
+[ext_resource type="Resource" path="res://data/items/nacre_lily.tres" id="3_b34eo"]
+[ext_resource type="Resource" path="res://data/items/rimewine.tres" id="4_b07hd"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="5_b8hfi"]
+
+[sub_resource type="Resource" id="Resource_r7ua3"]
+script = ExtResource("1_e3u50")
+item = ExtResource("2_hwtp0")
+count = 3
+
+[sub_resource type="Resource" id="Resource_kyfiq"]
+script = ExtResource("1_e3u50")
+item = ExtResource("3_b34eo")
+
+[resource]
+script = ExtResource("5_b8hfi")
+id = &"tide_brew_rimewine"
+output = ExtResource("4_b07hd")
+output_count = 2
+ingredients = Array[ExtResource("1_e3u50")]([SubResource("Resource_r7ua3"), SubResource("Resource_kyfiq")])
+gold_cost = 95
+skill = &"alchemy"
+skill_level = 17
+xp = 330

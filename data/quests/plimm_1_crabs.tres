@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_jf5o0"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_i3jy4"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="3_r0yqb"]
+
+[sub_resource type="Resource" id="Resource_t883q"]
+script = ExtResource("1_jf5o0")
+target = &"chimneycrab"
+count = 8
+label = "Chimney Crabs moved along"
+
+[resource]
+script = ExtResource("3_r0yqb")
+id = &"plimm_1_crabs"
+title = "Somebody Lives There"
+giver = "Harbormaster Plimm"
+objectives = Array[ExtResource("1_jf5o0")]([SubResource("Resource_t883q")])
+offer_lines = PackedStringArray("Welcome to Hangwater! Look up. No, further. That\'s the sea. It moved. We didn\'t.", "Trouble is, so did the crabs. They\'ve taken to wearing chimneys. Ours. With the fires in.", "Eight of them, out on the Steps. They back up before they charge. Don\'t be in front.")
+reminder_lines = PackedStringArray("Eight chimney crabs, east of town. When one backs up, step aside.")
+complete_lines = PackedStringArray("Eight chimneys! One of them\'s still warm.", "That\'ll be the Ballasts\'. They thought it was a draft.")
+reward_gold = 380
+reward_xp = 1050
+reward_gear_rarity = 2
+reward_gear_tier = 3

@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_uglt3"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_4cenw"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_c7o1d"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_6482b"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_m328j"]
+atlas = ExtResource("2_4cenw")
+region = Rect2(176, 5680, 16, 16)
+
+[sub_resource type="Resource" id="Resource_4t7im"]
+script = ExtResource("3_c7o1d")
+stat = &"crit_chance"
+flat = 0.04
+
+[resource]
+script = ExtResource("4_6482b")
+slot = 9
+weapon_type = &"wand"
+modifiers = Array[ExtResource("3_c7o1d")]([SubResource("Resource_4t7im")])
+shot_damage = 10
+affix_pool = ExtResource("1_uglt3")
+tier = 3
+id = &"bubble_wand"
+display_name = "Bubble Wand"
+icon = SubResource("AtlasTexture_m328j")
+rarity = 2
+value = 180
+description = "Harmless, it says on the box. It doesn't say to whom."

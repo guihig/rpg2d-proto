@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_vcpf7"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_nr1qd"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_kuwh6"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_5fhsq"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_84l73"]
+atlas = ExtResource("2_nr1qd")
+region = Rect2(112, 5712, 16, 16)
+
+[sub_resource type="Resource" id="Resource_hxssi"]
+script = ExtResource("3_kuwh6")
+stat = &"attack"
+flat = 35.0
+
+[sub_resource type="Resource" id="Resource_5igk8"]
+script = ExtResource("3_kuwh6")
+stat = &"crit_chance"
+flat = 0.08
+
+[sub_resource type="Resource" id="Resource_bdmw1"]
+script = ExtResource("3_kuwh6")
+stat = &"crit_multiplier"
+flat = 0.2
+
+[resource]
+script = ExtResource("4_5fhsq")
+weapon_type = &"dagger"
+modifiers = Array[ExtResource("3_kuwh6")]([SubResource("Resource_hxssi"), SubResource("Resource_5igk8"), SubResource("Resource_bdmw1")])
+affix_pool = ExtResource("1_vcpf7")
+tier = 4
+id = &"gulpjaw_tooth"
+display_name = "Gulpjaw Tooth"
+icon = SubResource("AtlasTexture_84l73")
+rarity = 3
+value = 600
+description = "There are two hundred more, and they are all behind you."

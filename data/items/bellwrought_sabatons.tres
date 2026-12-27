@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_ux1v3"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_onsui"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_xhgg6"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_yc6jq"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xiobx"]
+atlas = ExtResource("2_onsui")
+region = Rect2(224, 5760, 16, 16)
+
+[sub_resource type="Resource" id="Resource_kmo7i"]
+script = ExtResource("3_xhgg6")
+stat = &"defense"
+flat = 19.0
+
+[sub_resource type="Resource" id="Resource_fqyta"]
+script = ExtResource("3_xhgg6")
+stat = &"max_hp"
+flat = 25.0
+
+[resource]
+script = ExtResource("4_yc6jq")
+slot = 8
+modifiers = Array[ExtResource("3_xhgg6")]([SubResource("Resource_kmo7i"), SubResource("Resource_fqyta")])
+affix_pool = ExtResource("1_ux1v3")
+look = &"bellwrought_sabatons"
+tier = 4
+id = &"bellwrought_sabatons"
+display_name = "Bellwrought Sabatons"
+icon = SubResource("AtlasTexture_xiobx")
+rarity = 3
+value = 600
+description = "Lead soles. You will know where the ground is."

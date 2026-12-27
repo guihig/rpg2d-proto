@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="SpellData" format=3]
+
+[ext_resource type="Resource" path="res://data/patterns/keeper_string.tres" id="1_qidlb"]
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="2_x0aqi"]
+
+[resource]
+script = ExtResource("2_x0aqi")
+id = &"string_of_pearls"
+display_name = "String of Pearls"
+cast_time = 1.6
+cooldown = 6.0
+pattern = ExtResource("1_qidlb")
+power = 2.2
+density = 1.35

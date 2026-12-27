@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_oq2t2"]
+[ext_resource type="Resource" path="res://data/items/nadir_bar.tres" id="2_tbm6l"]
+[ext_resource type="Resource" path="res://data/items/glowkelp.tres" id="3_wuurw"]
+[ext_resource type="Resource" path="res://data/items/aquamarine.tres" id="4_ispl5"]
+[ext_resource type="Resource" path="res://data/items/bulkhead.tres" id="5_8blib"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_4youj"]
+
+[sub_resource type="Resource" id="Resource_g8uts"]
+script = ExtResource("1_oq2t2")
+item = ExtResource("2_tbm6l")
+count = 4
+
+[sub_resource type="Resource" id="Resource_jia8b"]
+script = ExtResource("1_oq2t2")
+item = ExtResource("3_wuurw")
+count = 5
+
+[sub_resource type="Resource" id="Resource_leanq"]
+script = ExtResource("1_oq2t2")
+item = ExtResource("4_ispl5")
+
+[resource]
+script = ExtResource("6_4youj")
+id = &"tide_bulkhead"
+output = ExtResource("5_8blib")
+ingredients = Array[ExtResource("1_oq2t2")]([SubResource("Resource_g8uts"), SubResource("Resource_jia8b"), SubResource("Resource_leanq")])
+gold_cost = 3200
+skill_level = 27
+xp = 3400

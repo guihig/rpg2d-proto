@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_riuwx"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_wn8st"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_o4uw5"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_ns57c"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_m7icp"]
+atlas = ExtResource("2_wn8st")
+region = Rect2(80, 5728, 16, 16)
+
+[sub_resource type="Resource" id="Resource_gn1bn"]
+script = ExtResource("3_o4uw5")
+stat = &"defense"
+flat = 6.0
+
+[sub_resource type="Resource" id="Resource_w3ejq"]
+script = ExtResource("3_o4uw5")
+stat = &"attack"
+flat = 3.0
+
+[sub_resource type="Resource" id="Resource_bfc77"]
+script = ExtResource("3_o4uw5")
+stat = &"crit_chance"
+flat = 0.04
+
+[resource]
+script = ExtResource("4_ns57c")
+slot = 3
+modifiers = Array[ExtResource("3_o4uw5")]([SubResource("Resource_gn1bn"), SubResource("Resource_w3ejq"), SubResource("Resource_bfc77")])
+affix_pool = ExtResource("1_riuwx")
+look = &"pufferskin_cap"
+tier = 3
+id = &"pufferskin_cap"
+display_name = "Pufferskin Cap"
+icon = SubResource("AtlasTexture_m7icp")
+rarity = 2
+value = 180
+description = "Don't startle it. It is on your head."

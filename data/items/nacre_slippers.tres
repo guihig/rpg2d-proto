@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_8ohfg"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_27y5k"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_tene4"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_h1fh5"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xbnod"]
+atlas = ExtResource("2_27y5k")
+region = Rect2(224, 5728, 16, 16)
+
+[sub_resource type="Resource" id="Resource_158qh"]
+script = ExtResource("3_tene4")
+stat = &"magic"
+flat = 2.0
+
+[sub_resource type="Resource" id="Resource_mskou"]
+script = ExtResource("3_tene4")
+stat = &"defense"
+flat = 3.0
+
+[sub_resource type="Resource" id="Resource_s3ixt"]
+script = ExtResource("3_tene4")
+stat = &"move_speed"
+percent = 0.03
+
+[resource]
+script = ExtResource("4_h1fh5")
+slot = 8
+modifiers = Array[ExtResource("3_tene4")]([SubResource("Resource_158qh"), SubResource("Resource_mskou"), SubResource("Resource_s3ixt")])
+affix_pool = ExtResource("1_8ohfg")
+look = &"nacre_slippers"
+tier = 3
+id = &"nacre_slippers"
+display_name = "Nacre Slippers"
+icon = SubResource("AtlasTexture_xbnod")
+rarity = 2
+value = 180
+description = "For walking on pearls. Badly."

@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_sehv1"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_4p50i"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_8nh8i"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_cy3h7"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_37a6k"]
+atlas = ExtResource("2_4p50i")
+region = Rect2(240, 5696, 16, 16)
+
+[sub_resource type="Resource" id="Resource_307q8"]
+script = ExtResource("3_8nh8i")
+stat = &"magic"
+flat = 28.0
+
+[sub_resource type="Resource" id="Resource_xyrq6"]
+script = ExtResource("3_8nh8i")
+stat = &"defense"
+flat = 10.0
+
+[sub_resource type="Resource" id="Resource_8jybw"]
+script = ExtResource("3_8nh8i")
+stat = &"max_hp"
+flat = 16.0
+
+[resource]
+script = ExtResource("4_cy3h7")
+weapon_type = &"totem"
+modifiers = Array[ExtResource("3_8nh8i")]([SubResource("Resource_307q8"), SubResource("Resource_xyrq6"), SubResource("Resource_8jybw")])
+affix_pool = ExtResource("1_sehv1")
+tier = 4
+id = &"unsent_message"
+display_name = "Unsent Message"
+icon = SubResource("AtlasTexture_37a6k")
+rarity = 2
+value = 240
+description = "The bottle is still corked. Nobody wants to be the one who reads it."

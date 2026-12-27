@@ -190,7 +190,10 @@ Plan: "Lands" in `docs/OPEN_WORLD.md`.
   four fish, five dishes, 79 pieces of tier 3 gear, falling snow, music
 - [x] The Rimelands' dungeon, the Breathing Hole (20–21), and raid, the Long Winter (25–26): two villages, seven
   bosses, eight enemies, six quests, 70 pieces of tier 3 gear with the first tier 3 legendaries, five sets, music
-- [ ] The Undertide and the Duskmere (to 33)
+- [x] The Undertide (16–29), a walkable sea floor: Hangwater, four regions, thirteen enemies, 17 quests, four
+  herbs, four fish, five dishes, two metals, 106 pieces of gear (79 of them the first of tier 4), light from above, music
+- [ ] The Undertide's two dungeons
+- [ ] The Duskmere (to 33), with its raid and the tier 4 legendaries
 - [ ] The Brass Reach and Giantsfall (to 40)
 - [ ] The Skyfold, the Everburn and the Unwritten (to 50), and an ending
 

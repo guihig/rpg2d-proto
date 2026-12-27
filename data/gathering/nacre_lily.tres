@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="GatherData" format=3]
+
+[ext_resource type="Resource" path="res://data/items/nacre_lily.tres" id="1_5m0ai"]
+[ext_resource type="Resource" path="res://data/items/seed_nacre_lily.tres" id="1_nvxy3"]
+[ext_resource type="Script" path="res://src/items/gathering/gather_data.gd" id="2_nvxy3"]
+
+[resource]
+script = ExtResource("2_nvxy3")
+id = &"nacre_lily"
+display_name = "Nacre Lilies"
+item = ExtResource("1_5m0ai")
+skill_level = 19
+xp = 215
+gem = ExtResource("1_nvxy3")
+gem_chance = 0.12
+region = Rect2(16, 5488, 16, 16)
+spent_region = Rect2(176, 480, 16, 16)

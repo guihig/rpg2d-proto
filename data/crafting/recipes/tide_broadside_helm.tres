@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_hshxe"]
+[ext_resource type="Resource" path="res://data/items/tideiron_bar.tres" id="2_0vagx"]
+[ext_resource type="Resource" path="res://data/items/rustweed.tres" id="3_mwfay"]
+[ext_resource type="Resource" path="res://data/items/kingsilver_bar.tres" id="4_x52px"]
+[ext_resource type="Resource" path="res://data/items/broadside_helm.tres" id="5_7wo8d"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_3b4fo"]
+
+[sub_resource type="Resource" id="Resource_5hkqf"]
+script = ExtResource("1_hshxe")
+item = ExtResource("2_0vagx")
+count = 4
+
+[sub_resource type="Resource" id="Resource_h1ssn"]
+script = ExtResource("1_hshxe")
+item = ExtResource("3_mwfay")
+count = 4
+
+[sub_resource type="Resource" id="Resource_p7xfw"]
+script = ExtResource("1_hshxe")
+item = ExtResource("4_x52px")
+
+[resource]
+script = ExtResource("6_3b4fo")
+id = &"tide_broadside_helm"
+output = ExtResource("5_7wo8d")
+ingredients = Array[ExtResource("1_hshxe")]([SubResource("Resource_5hkqf"), SubResource("Resource_h1ssn"), SubResource("Resource_p7xfw")])
+gold_cost = 1500
+skill_level = 23
+xp = 2000

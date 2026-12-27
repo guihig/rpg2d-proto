@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_jpte1"]
+[ext_resource type="Resource" path="res://data/items/nadir_bar.tres" id="2_qeby0"]
+[ext_resource type="Resource" path="res://data/items/glowkelp.tres" id="3_ior50"]
+[ext_resource type="Resource" path="res://data/items/aquamarine.tres" id="4_13bdu"]
+[ext_resource type="Resource" path="res://data/items/depth_charge.tres" id="5_aphqs"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_w8egt"]
+
+[sub_resource type="Resource" id="Resource_2dpyu"]
+script = ExtResource("1_jpte1")
+item = ExtResource("2_qeby0")
+count = 4
+
+[sub_resource type="Resource" id="Resource_hddib"]
+script = ExtResource("1_jpte1")
+item = ExtResource("3_ior50")
+count = 5
+
+[sub_resource type="Resource" id="Resource_25gd1"]
+script = ExtResource("1_jpte1")
+item = ExtResource("4_13bdu")
+
+[resource]
+script = ExtResource("6_w8egt")
+id = &"tide_depth_charge"
+output = ExtResource("5_aphqs")
+ingredients = Array[ExtResource("1_jpte1")]([SubResource("Resource_2dpyu"), SubResource("Resource_hddib"), SubResource("Resource_25gd1")])
+gold_cost = 3200
+skill_level = 27
+xp = 3400

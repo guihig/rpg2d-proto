@@ -1,0 +1,42 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Resource" path="res://data/items/sea_grapes.tres" id="1_1oydh"]
+[ext_resource type="Resource" path="res://data/loot_tables/reefsinger.tres" id="1_ooyre"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_h8v1f"]
+[ext_resource type="Script" path="res://src/entities/enemies/enemy_data.gd" id="3_15q5p"]
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="4_t4iue"]
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="5_1oydh"]
+[ext_resource type="Resource" path="res://data/spells/undertow.tres" id="5_t4iue"]
+[ext_resource type="Resource" path="res://data/spells/turned_hymn.tres" id="6_1oydh"]
+[ext_resource type="Resource" path="res://data/spells/quaver.tres" id="7_tid57"]
+
+[sub_resource type="Resource" id="Resource_tid57"]
+script = ExtResource("5_1oydh")
+max_hp = 474
+attack = 9
+defense = 7
+move_speed = 38.0
+crit_chance = 0.0
+
+[resource]
+script = ExtResource("3_15q5p")
+id = &"reefsinger"
+display_name = "Reefsinger"
+roles = 4
+voice = &"folk"
+stats = SubResource("Resource_tid57")
+xp = 63
+skill_xp_scale = 0.16
+level = 18
+loot_table = ExtResource("1_ooyre")
+gold_min = 16
+gold_max = 31
+gold_chance = 0.55
+food = ExtResource("1_1oydh")
+food_chance = 0.4
+aggro_range = 155.0
+leash_range = 260.0
+attack_range = 142.0
+attack_cooldown = 1.5
+preferred_distance = 100.0
+spells = Array[ExtResource("4_t4iue")]([ExtResource("5_t4iue"), ExtResource("6_1oydh"), ExtResource("7_tid57")])

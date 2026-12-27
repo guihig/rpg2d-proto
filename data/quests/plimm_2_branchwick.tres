@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_bj305"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_v28ga"]
+[ext_resource type="Resource" path="res://data/items/pearl_cordial.tres" id="3_umvtf"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="4_vlsip"]
+
+[sub_resource type="Resource" id="Resource_jkxe2"]
+script = ExtResource("1_bj305")
+kind = 2
+target = &"branchwick"
+label = "Reach Branchwick"
+
+[resource]
+script = ExtResource("4_vlsip")
+id = &"plimm_2_branchwick"
+title = "No Word from Branchwick"
+giver = "Harbormaster Plimm"
+objectives = Array[ExtResource("1_bj305")]([SubResource("Resource_jkxe2")])
+requires = Array[StringName]([&"plimm_1_crabs"])
+offer_lines = PackedStringArray("Branchwick\'s an hour east, on the Tide Road. They grow houses there. Lovely people. Slow.", "They send a fish every morning, to say good morning. Three days, no fish.", "Go and see. If they\'re only being slow, tell them I worried.")
+reminder_lines = PackedStringArray("East along the Tide Road, to Branchwick.")
+complete_lines = PackedStringArray("The reef\'s singing? By itself? Well. That\'d put me off my good mornings, too.")
+reward_gold = 320
+reward_xp = 820
+reward_items = Array[ExtResource("2_v28ga")]([ExtResource("3_umvtf")])
+reward_gear_tier = 3

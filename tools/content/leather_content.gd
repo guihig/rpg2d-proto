@@ -57,9 +57,21 @@ const KNIVES: Array[Array] = [
 		5.0,
 		"It bows, a little, before the first cut."
 	],
+	[
+		&"nadir_knife",
+		"Nadir Knife",
+		3,
+		1600,
+		1.95,
+		0.5,
+		6.0,
+		"Drop it and it goes into the floor. All of it. Don't drop it."
+	],
 ]
 ## Knives drawn away from the others (the quiver's cell comes after those).
-const KNIFE_ICONS: Dictionary[StringName, Vector2i] = {&"kingsilver_knife": Vector2i(12, 272)}
+const KNIFE_ICONS: Dictionary[StringName, Vector2i] = {
+	&"kingsilver_knife": Vector2i(12, 272), &"nadir_knife": Vector2i(12, 353)
+}
 const WORK_TIME: float = 1.0
 ## Seconds a body lies there, and a boss's.
 const LASTS: float = 60.0
@@ -82,6 +94,8 @@ const BODIES: Array[Array] = [
 	[&"crownhart", &"crownhart_hide", 20, 150, SUNFAST],
 	[&"woolram", &"woolram_fleece", 14, 76, SUNFAST],
 	[&"snowmaw", &"snowmaw_pelt", 20, 152, SUNFAST],
+	[&"seahorse", &"seahorse_hide", 19, 140, SUNFAST],
+	[&"gulpjaw", &"gulpjaw_hide", 26, 260, SUNFAST],
 ]
 ## Beasts that are bosses always give the fine hide.
 const BOSS_BODIES: Array[Array] = [

@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_vstac"]
+[ext_resource type="Resource" path="res://data/items/tideiron_bar.tres" id="2_y2ysj"]
+[ext_resource type="Resource" path="res://data/items/rustweed.tres" id="3_e40b1"]
+[ext_resource type="Resource" path="res://data/items/signal_crossbow.tres" id="4_t7x7h"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="5_awo7w"]
+
+[sub_resource type="Resource" id="Resource_lwovt"]
+script = ExtResource("1_vstac")
+item = ExtResource("2_y2ysj")
+count = 2
+
+[sub_resource type="Resource" id="Resource_lqtip"]
+script = ExtResource("1_vstac")
+item = ExtResource("3_e40b1")
+count = 3
+
+[resource]
+script = ExtResource("5_awo7w")
+id = &"tide_signal_crossbow"
+output = ExtResource("4_t7x7h")
+ingredients = Array[ExtResource("1_vstac")]([SubResource("Resource_lwovt"), SubResource("Resource_lqtip")])
+gold_cost = 900
+skill_level = 21
+xp = 1300

@@ -54,6 +54,11 @@ const PLACES: Dictionary[StringName, Array] = {
 	&"glasswater": [&"blizzard", &"blizzard", &"stone"],
 	&"white_stair": [&"blizzard", &"blizzard", &"snow"],
 	&"stormcrown": [&"blizzard", &"blizzard", &"snow"],
+	&"hangwater": [&"undersea", &"undersea", &"stone"],
+	&"coral_steps": [&"undersea", &"undersea", &"sand"],
+	&"pearlfields": [&"undersea", &"undersea", &"sand"],
+	&"wreckwall": [&"undersea", &"undersea", &"sand"],
+	&"long_trench": [&"undersea", &"undersea", &"sand"],
 	&"home": [&"meadow", &"night", &"wood"],
 	&"burrows": [&"cave", &"cave", &"stone"],
 	&"hollow": [&"cave", &"cave", &"stone"],
@@ -83,6 +88,8 @@ const SHARED: Dictionary[StringName, StringName] = {
 	&"broken_crown": &"bannerfield",
 	&"pinefall": &"thawmouth",
 	&"stormcrown": &"white_stair",
+	&"coral_steps": &"hangwater",
+	&"wreckwall": &"long_trench",
 }
 ## Regions that keep their own music at night (they are dark enough by day).
 const OWN_NIGHTS: Array[StringName] = [
@@ -97,7 +104,9 @@ const OWN_NIGHTS: Array[StringName] = [
 	&"crowgate",
 	&"glasswater",
 	&"white_stair",
-	&"stormcrown"
+	&"stormcrown",
+	&"wreckwall",
+	&"long_trench"
 ]
 
 var mix: SoundMix

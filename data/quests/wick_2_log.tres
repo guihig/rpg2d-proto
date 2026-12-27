@@ -1,0 +1,40 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_08u26"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_5ih2h"]
+[ext_resource type="Resource" path="res://data/items/pearl_cordial.tres" id="3_3vqeo"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="4_72mcx"]
+
+[sub_resource type="Resource" id="Resource_q6l4o"]
+script = ExtResource("1_08u26")
+kind = 2
+target = &"unsinkable"
+label = "Board the Unsinkable"
+
+[sub_resource type="Resource" id="Resource_f1p75"]
+script = ExtResource("1_08u26")
+target = &"cannoneer"
+count = 5
+label = "Gunners stood down"
+
+[sub_resource type="Resource" id="Resource_rh27t"]
+script = ExtResource("1_08u26")
+target = &"logkeeper"
+count = 5
+label = "Logs closed"
+
+[resource]
+script = ExtResource("4_72mcx")
+id = &"wick_2_log"
+title = "Nothing to Report"
+giver = "Captain Wick"
+objectives = Array[ExtResource("1_08u26")]([SubResource("Resource_q6l4o"), SubResource("Resource_f1p75"), SubResource("Resource_rh27t")])
+requires = Array[StringName]([&"wick_1_figureheads"])
+offer_lines = PackedStringArray("My ship is the Unsinkable. She didn\'t sink. I want that to be clear. It\'s in the log.", "The log\'s the trouble. The logkeepers never stopped writing. \'Sea returns. All hands saved.\'", "And whatever they write gets a bit wetter. Look at your boots! That\'s page four hundred.", "Close five, before they finish the sentence.", "And the gunners, five, they\'re only following orders.")
+reminder_lines = PackedStringArray("Interrupt the logkeepers. Five of them, five gunners, and visit the Unsinkable.")
+complete_lines = PackedStringArray("The last page was blank? No date, no weather?", "In my own hand? ...I was never any good at endings.")
+reward_gold = 1050
+reward_xp = 3100
+reward_items = Array[ExtResource("2_5ih2h")]([ExtResource("3_3vqeo")])
+reward_gear_rarity = 3
+reward_gear_tier = 4

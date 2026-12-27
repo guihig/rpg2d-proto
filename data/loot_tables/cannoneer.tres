@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="LootTable" format=3]
+
+[ext_resource type="Script" path="res://src/items/loot_entry.gd" id="1_5ptg1"]
+[ext_resource type="Resource" path="res://data/loot_tables/potions_marches.tres" id="2_epyqo"]
+[ext_resource type="Resource" path="res://data/loot_tables/gear_marches.tres" id="3_v0kep"]
+[ext_resource type="Resource" path="res://data/items/tideiron_ore.tres" id="4_d5ctb"]
+[ext_resource type="Script" path="res://src/items/loot_table.gd" id="5_anhn7"]
+
+[sub_resource type="Resource" id="Resource_oj63w"]
+script = ExtResource("1_5ptg1")
+sub_table = ExtResource("2_epyqo")
+weight = 3
+
+[sub_resource type="Resource" id="Resource_4lka8"]
+script = ExtResource("1_5ptg1")
+sub_table = ExtResource("3_v0kep")
+weight = 3
+
+[sub_resource type="Resource" id="Resource_cmk1c"]
+script = ExtResource("1_5ptg1")
+item = ExtResource("4_d5ctb")
+max_count = 2
+
+[resource]
+script = ExtResource("5_anhn7")
+nothing_weight = 12
+entries = Array[ExtResource("1_5ptg1")]([SubResource("Resource_oj63w"), SubResource("Resource_4lka8"), SubResource("Resource_cmk1c")])

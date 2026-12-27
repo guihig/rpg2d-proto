@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_yh02h"]
+[ext_resource type="Resource" path="res://data/items/seahorse_hide.tres" id="2_xpck5"]
+[ext_resource type="Resource" path="res://data/items/rustweed.tres" id="3_cjf4e"]
+[ext_resource type="Resource" path="res://data/items/signal_cape.tres" id="4_1i1i4"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="5_fh65q"]
+
+[sub_resource type="Resource" id="Resource_kxpqc"]
+script = ExtResource("1_yh02h")
+item = ExtResource("2_xpck5")
+count = 6
+
+[sub_resource type="Resource" id="Resource_cn32e"]
+script = ExtResource("1_yh02h")
+item = ExtResource("3_cjf4e")
+count = 5
+
+[resource]
+script = ExtResource("5_fh65q")
+id = &"tide_signal_cape"
+output = ExtResource("4_1i1i4")
+ingredients = Array[ExtResource("1_yh02h")]([SubResource("Resource_kxpqc"), SubResource("Resource_cn32e")])
+gold_cost = 1500
+skill = &"leatherworking"
+skill_level = 23
+xp = 2000

@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="1_7l52o"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_2rp7p"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_btjr7"]
+atlas = ExtResource("1_7l52o")
+region = Rect2(112, 5648, 16, 16)
+
+[resource]
+script = ExtResource("2_2rp7p")
+id = &"nadir_ore"
+display_name = "Nadir Ore"
+icon = SubResource("AtlasTexture_btjr7")
+rarity = 2
+stack_size = 99
+value = 82
+description = "The lowest rock there is. It pulls, very gently, further down."

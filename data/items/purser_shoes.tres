@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_dsqt0"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_6anul"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_2afkt"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_r5ug8"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3gqn4"]
+atlas = ExtResource("2_6anul")
+region = Rect2(128, 5760, 16, 16)
+
+[sub_resource type="Resource" id="Resource_g3j0x"]
+script = ExtResource("3_2afkt")
+stat = &"magic"
+flat = 3.0
+
+[sub_resource type="Resource" id="Resource_fxvvd"]
+script = ExtResource("3_2afkt")
+stat = &"defense"
+flat = 5.0
+
+[sub_resource type="Resource" id="Resource_q6o5j"]
+script = ExtResource("3_2afkt")
+stat = &"move_speed"
+percent = 0.03
+
+[resource]
+script = ExtResource("4_r5ug8")
+slot = 8
+modifiers = Array[ExtResource("3_2afkt")]([SubResource("Resource_g3j0x"), SubResource("Resource_fxvvd"), SubResource("Resource_q6o5j")])
+affix_pool = ExtResource("1_dsqt0")
+look = &"purser_shoes"
+tier = 4
+id = &"purser_shoes"
+display_name = "Purser's Shoes"
+icon = SubResource("AtlasTexture_3gqn4")
+rarity = 2
+value = 240
+description = "The buckles were an expense. It was noted."

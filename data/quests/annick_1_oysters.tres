@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_5qnqa"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_tvb4b"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="3_6xsna"]
+
+[sub_resource type="Resource" id="Resource_0irbk"]
+script = ExtResource("1_5qnqa")
+target = &"oysterman"
+count = 8
+label = "Oystermen opened"
+
+[resource]
+script = ExtResource("3_6xsna")
+id = &"annick_1_oysters"
+title = "Closed on Mondays"
+giver = "Diver Annick"
+objectives = Array[ExtResource("1_5qnqa")]([SubResource("Resource_0irbk")])
+offer_lines = PackedStringArray("You see an oyster. It\'s sitting there, it\'s shut.", "You think, that\'s a big oyster. You walk past.", "That\'s how they get you. There\'s a man in it. There\'s been a man in it since the sea left.", "Open eight. If it\'s shut and it\'s on the path, it\'s waiting. Poke it from far away.")
+reminder_lines = PackedStringArray("Eight oystermen, on the pearl beds. They sit shut until you\'re close.")
+complete_lines = PackedStringArray("What did they say? ...\'Shut the door.\' Yes. They always say that. It\'s sad, really.")
+reward_gold = 560
+reward_xp = 1650
+reward_gear_rarity = 2
+reward_gear_tier = 3

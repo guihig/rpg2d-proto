@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_hewpu"]
+[ext_resource type="Resource" path="res://data/items/tideiron_bar.tres" id="2_g44rh"]
+[ext_resource type="Resource" path="res://data/items/rustweed.tres" id="3_ubo4o"]
+[ext_resource type="Resource" path="res://data/items/kingsilver_bar.tres" id="4_tluv5"]
+[ext_resource type="Resource" path="res://data/items/inkletter.tres" id="5_4i1pp"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_blrjr"]
+
+[sub_resource type="Resource" id="Resource_ph4cl"]
+script = ExtResource("1_hewpu")
+item = ExtResource("2_g44rh")
+count = 4
+
+[sub_resource type="Resource" id="Resource_wftfe"]
+script = ExtResource("1_hewpu")
+item = ExtResource("3_ubo4o")
+count = 4
+
+[sub_resource type="Resource" id="Resource_240e2"]
+script = ExtResource("1_hewpu")
+item = ExtResource("4_tluv5")
+
+[resource]
+script = ExtResource("6_blrjr")
+id = &"tide_inkletter"
+output = ExtResource("5_4i1pp")
+ingredients = Array[ExtResource("1_hewpu")]([SubResource("Resource_ph4cl"), SubResource("Resource_wftfe"), SubResource("Resource_240e2")])
+gold_cost = 1500
+skill_level = 23
+xp = 2000

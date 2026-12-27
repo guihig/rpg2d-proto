@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="1_jugv6"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_xd7cf"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2qjqk"]
+atlas = ExtResource("1_jugv6")
+region = Rect2(0, 5664, 16, 16)
+
+[resource]
+script = ExtResource("2_xd7cf")
+id = &"ships_biscuit"
+display_name = "Ship's Biscuit"
+icon = SubResource("AtlasTexture_2qjqk")
+rarity = 1
+stack_size = 99
+value = 22
+description = "Older than you. Tougher than you. Dunk it."

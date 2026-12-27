@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_cx3xp"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_vjph5"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_6vdy0"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_68pu8"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rds1t"]
+atlas = ExtResource("2_vjph5")
+region = Rect2(144, 5712, 16, 16)
+
+[sub_resource type="Resource" id="Resource_d21p6"]
+script = ExtResource("3_6vdy0")
+stat = &"magic"
+flat = 37.0
+
+[sub_resource type="Resource" id="Resource_orr48"]
+script = ExtResource("3_6vdy0")
+stat = &"max_mp"
+flat = 31.0
+
+[sub_resource type="Resource" id="Resource_mohcw"]
+script = ExtResource("3_6vdy0")
+stat = &"crit_chance"
+flat = 0.04
+
+[resource]
+script = ExtResource("4_68pu8")
+weapon_type = &"staff"
+modifiers = Array[ExtResource("3_6vdy0")]([SubResource("Resource_d21p6"), SubResource("Resource_orr48"), SubResource("Resource_mohcw")])
+affix_pool = ExtResource("1_cx3xp")
+tier = 4
+id = &"wardens_lamp"
+display_name = "Warden's Lamp"
+icon = SubResource("AtlasTexture_rds1t")
+rarity = 3
+value = 600
+description = "It was hung out for someone, and it is still not too late."

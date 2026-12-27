@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_al082"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_gcclx"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_qc2w4"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_6wrkt"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7qdp8"]
+atlas = ExtResource("2_gcclx")
+region = Rect2(48, 5776, 16, 16)
+
+[sub_resource type="Resource" id="Resource_h0k80"]
+script = ExtResource("3_qc2w4")
+stat = &"defense"
+flat = 13.0
+
+[sub_resource type="Resource" id="Resource_rvc38"]
+script = ExtResource("3_qc2w4")
+stat = &"attack"
+flat = 5.0
+
+[sub_resource type="Resource" id="Resource_lf34j"]
+script = ExtResource("3_qc2w4")
+stat = &"move_speed"
+percent = 0.05
+
+[resource]
+script = ExtResource("4_6wrkt")
+slot = 8
+modifiers = Array[ExtResource("3_qc2w4")]([SubResource("Resource_h0k80"), SubResource("Resource_rvc38"), SubResource("Resource_lf34j")])
+affix_pool = ExtResource("1_al082")
+look = &"gulpjaw_boots"
+tier = 4
+id = &"gulpjaw_boots"
+display_name = "Gulpjaw Boots"
+icon = SubResource("AtlasTexture_7qdp8")
+rarity = 3
+value = 600
+description = "They swallow each step."

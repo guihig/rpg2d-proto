@@ -57,6 +57,7 @@ static func icon_slot(id: StringName) -> Vector2i:
 	# The later catalogs, at the end of the list, have icon rows of their own.
 	var first: int = item_looks().size()
 	for block: Array in [
+		[GearLooksTide.all().size(), GearLooksTide.ICON_ROW],
 		[GearLooksWinter.all().size(), GearLooksWinter.ICON_ROW],
 		[GearLooksRime.all().size(), GearLooksRime.ICON_ROW],
 		[GearLooksOldWar.all().size(), GearLooksOldWar.ICON_ROW],
@@ -101,6 +102,7 @@ static func _ensure() -> void:
 		GearLooksOldWar.all(),
 		GearLooksRime.all(),
 		GearLooksWinter.all(),
+		GearLooksTide.all(),
 	]
 	for entry: Array in catalogs.reduce(func(sum: Array, more: Array) -> Array: return sum + more):
 		_catalog[entry[0]] = entry[1]

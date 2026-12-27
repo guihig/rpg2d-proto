@@ -542,6 +542,19 @@ weak spots, and ideas not yet done. Update it when you finish a feature (alongsi
       older balance numbers of the Barrow and the Hall are too kind.
     - Pools stay off carpets: a lake hole in a rug looked like a mistake. New liquid: `lake`.
     - Three new bullet looks: `bubble`, `hook`, `teacup`.
+61. **The Undertide** (2026-12-27), user: "merge it", to "shall I start on the Undertide?". Levels 16–29: the sea
+    went up one morning and never came down, and people moved in under it. Something under the Grate answers.
+    - The first land over two tiers: the Coral Steps and the Pearlfields drop tier 3 (27 new pieces), Wreckwall's
+      deep end and the Trench tier 4 (79 pieces, `gear_tide`, `potions_tide`, metals tideiron and nadir).
+      Tier 4 has no legendaries yet: they belong to the Duskmere's raid.
+    - `ZoneSea` is the third of the sky shaders beside fog and snow: nets of light and bubbles, fainter with depth
+      and at night. The deep has its own light (glowkelp, lantern jellies).
+    - Camps are placed by a script that asks `RegionField` which region a cell is in. Guessing by the nearest
+      heart put six camps on the wrong side of a border.
+    - `HERO_HIT` goes to level 29 now, from the gear. It came out within 2% of the planned 6% a level.
+    - Bots, 240 s, one run per class and region: 3 deaths in 24 runs (all the mage, in the first two
+      regions), XP per minute 990–1950 (Coral), 1100–1710 (Pearl), 1320–2390 (Wreck), 990–1920 (Trench).
+    - The Undertide sits close to the edge of the sea chart. Five more lands need smaller pictures or pages.
 
 ## Design decisions and why
 - **Crafting** (`tools/content/craft_content.gd`):

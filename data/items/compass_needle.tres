@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_ah11o"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_s4uvi"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_co23y"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_jfdo4"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xhwos"]
+atlas = ExtResource("2_s4uvi")
+region = Rect2(48, 5712, 16, 16)
+
+[sub_resource type="Resource" id="Resource_fbllj"]
+script = ExtResource("3_co23y")
+stat = &"crit_chance"
+flat = 0.04
+
+[resource]
+script = ExtResource("4_jfdo4")
+slot = 9
+weapon_type = &"wand"
+modifiers = Array[ExtResource("3_co23y")]([SubResource("Resource_fbllj")])
+shot_damage = 16
+affix_pool = ExtResource("1_ah11o")
+tier = 4
+id = &"compass_needle"
+display_name = "Compass Needle"
+icon = SubResource("AtlasTexture_xhwos")
+rarity = 2
+value = 240
+description = "It points at what you should be pointing at."

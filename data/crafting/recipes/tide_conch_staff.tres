@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_nnfro"]
+[ext_resource type="Resource" path="res://data/items/kingsilver_bar.tres" id="2_chorw"]
+[ext_resource type="Resource" path="res://data/items/wolfram_bar.tres" id="3_24ck7"]
+[ext_resource type="Resource" path="res://data/items/nacre_lily.tres" id="4_2vlku"]
+[ext_resource type="Resource" path="res://data/items/conch_staff.tres" id="5_gh1s3"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_53c5i"]
+
+[sub_resource type="Resource" id="Resource_234k8"]
+script = ExtResource("1_nnfro")
+item = ExtResource("2_chorw")
+count = 2
+
+[sub_resource type="Resource" id="Resource_j5pog"]
+script = ExtResource("1_nnfro")
+item = ExtResource("3_24ck7")
+count = 2
+
+[sub_resource type="Resource" id="Resource_butcn"]
+script = ExtResource("1_nnfro")
+item = ExtResource("4_2vlku")
+count = 4
+
+[resource]
+script = ExtResource("6_53c5i")
+id = &"tide_conch_staff"
+output = ExtResource("5_gh1s3")
+ingredients = Array[ExtResource("1_nnfro")]([SubResource("Resource_234k8"), SubResource("Resource_j5pog"), SubResource("Resource_butcn")])
+gold_cost = 700
+skill_level = 17
+xp = 820

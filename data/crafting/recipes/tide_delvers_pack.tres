@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_2bios"]
+[ext_resource type="Resource" path="res://data/items/seahorse_hide.tres" id="2_18y8y"]
+[ext_resource type="Resource" path="res://data/items/spider_silk.tres" id="3_4preb"]
+[ext_resource type="Resource" path="res://data/items/delvers_pack.tres" id="4_alrrm"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="5_rnyf8"]
+
+[sub_resource type="Resource" id="Resource_wrx03"]
+script = ExtResource("1_2bios")
+item = ExtResource("2_18y8y")
+count = 3
+
+[sub_resource type="Resource" id="Resource_puwmg"]
+script = ExtResource("1_2bios")
+item = ExtResource("3_4preb")
+count = 6
+
+[resource]
+script = ExtResource("5_rnyf8")
+id = &"tide_delvers_pack"
+output = ExtResource("4_alrrm")
+ingredients = Array[ExtResource("1_2bios")]([SubResource("Resource_wrx03"), SubResource("Resource_puwmg")])
+gold_cost = 60
+skill = &"leatherworking"
+skill_level = 4
+xp = 120

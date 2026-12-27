@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_0m1aj"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_v5eqc"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_ldyau"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_bl4v7"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o24an"]
+atlas = ExtResource("2_v5eqc")
+region = Rect2(80, 5744, 16, 16)
+
+[sub_resource type="Resource" id="Resource_irqid"]
+script = ExtResource("3_ldyau")
+stat = &"defense"
+flat = 6.0
+
+[sub_resource type="Resource" id="Resource_lup7k"]
+script = ExtResource("3_ldyau")
+stat = &"attack"
+flat = 3.0
+
+[sub_resource type="Resource" id="Resource_rqvmk"]
+script = ExtResource("3_ldyau")
+stat = &"max_hp"
+flat = 8.0
+
+[resource]
+script = ExtResource("4_bl4v7")
+slot = 4
+modifiers = Array[ExtResource("3_ldyau")]([SubResource("Resource_irqid"), SubResource("Resource_lup7k"), SubResource("Resource_rqvmk")])
+affix_pool = ExtResource("1_0m1aj")
+look = &"shipwright_mantle"
+tier = 4
+id = &"shipwright_mantle"
+display_name = "Shipwright Mantle"
+icon = SubResource("AtlasTexture_o24an")
+rarity = 1
+value = 80
+description = "Sawdust. You will never get it all out."

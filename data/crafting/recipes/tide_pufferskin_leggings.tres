@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_xa1sy"]
+[ext_resource type="Resource" path="res://data/items/seahorse_hide.tres" id="2_248o0"]
+[ext_resource type="Resource" path="res://data/items/nacre_lily.tres" id="3_y5yx5"]
+[ext_resource type="Resource" path="res://data/items/pufferskin_leggings.tres" id="4_y2o8r"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="5_mfypk"]
+
+[sub_resource type="Resource" id="Resource_p0u7v"]
+script = ExtResource("1_xa1sy")
+item = ExtResource("2_248o0")
+count = 7
+
+[sub_resource type="Resource" id="Resource_wn51v"]
+script = ExtResource("1_xa1sy")
+item = ExtResource("3_y5yx5")
+count = 4
+
+[resource]
+script = ExtResource("5_mfypk")
+id = &"tide_pufferskin_leggings"
+output = ExtResource("4_y2o8r")
+ingredients = Array[ExtResource("1_xa1sy")]([SubResource("Resource_p0u7v"), SubResource("Resource_wn51v")])
+gold_cost = 700
+skill = &"leatherworking"
+skill_level = 19
+xp = 820

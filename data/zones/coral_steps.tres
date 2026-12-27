@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ZoneData" format=3]
+
+[ext_resource type="Script" path="res://src/world/overworld/zone_data.gd" id="1_34gk8"]
+
+[resource]
+script = ExtResource("1_34gk8")
+id = &"coral_steps"
+display_name = "The Coral Steps"
+hearts = PackedVector3Array(20, 12, 38, 52, -22, 40, 62, 30, 38)
+label = Vector2i(56, -32)
+level_min = 16
+level_max = 19
+tint = Color(0.94, 1, 1.04, 1)
+sea = 1.0

@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_nbobm"]
+[ext_resource type="Resource" path="res://data/items/gulpjaw_hide.tres" id="2_roemd"]
+[ext_resource type="Resource" path="res://data/items/glowkelp.tres" id="3_i3mhj"]
+[ext_resource type="Resource" path="res://data/items/aquamarine.tres" id="4_bn81m"]
+[ext_resource type="Resource" path="res://data/items/gulpjaw_spaulders.tres" id="5_8o72y"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_mawjq"]
+
+[sub_resource type="Resource" id="Resource_vmr08"]
+script = ExtResource("1_nbobm")
+item = ExtResource("2_roemd")
+count = 7
+
+[sub_resource type="Resource" id="Resource_v56yk"]
+script = ExtResource("1_nbobm")
+item = ExtResource("3_i3mhj")
+count = 4
+
+[sub_resource type="Resource" id="Resource_wxnmd"]
+script = ExtResource("1_nbobm")
+item = ExtResource("4_bn81m")
+
+[resource]
+script = ExtResource("6_mawjq")
+id = &"tide_gulpjaw_spaulders"
+output = ExtResource("5_8o72y")
+ingredients = Array[ExtResource("1_nbobm")]([SubResource("Resource_vmr08"), SubResource("Resource_v56yk"), SubResource("Resource_wxnmd")])
+gold_cost = 3000
+skill = &"leatherworking"
+skill_level = 27
+xp = 3300

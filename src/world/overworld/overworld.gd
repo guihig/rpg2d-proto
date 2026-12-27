@@ -32,11 +32,13 @@ var zone: ZoneData
 var region_tint: Color = Color.WHITE
 var region_fog: float = 0.0
 var region_snow: float = 0.0
+var region_sea: float = 0.0
 var _regions: RegionField
 var _banner: ZoneBanner
 var _tint: CanvasModulate
 var _fog: ZoneFog
 var _snow: ZoneSnow
+var _sea: ZoneSea
 var _day_night: DayNight
 
 @onready var _merchant: Npc = $World/Merchant
@@ -76,6 +78,9 @@ func _ready() -> void:
 	_snow = ZoneSnow.new()
 	_snow.name = "ZoneSnow"
 	add_child(_snow)
+	_sea = ZoneSea.new()
+	_sea.name = "ZoneSea"
+	add_child(_sea)
 	_day_night = DayNight.new()
 	_day_night.name = "DayNight"
 	add_child(_day_night)
@@ -104,6 +109,8 @@ func _ready() -> void:
 		_fog.settle()
 		_snow.target = region_snow
 		_snow.settle()
+		_sea.target = region_sea
+		_sea.settle()
 
 
 func _physics_process(delta: float) -> void:
@@ -111,10 +118,12 @@ func _physics_process(delta: float) -> void:
 		_tint.color = _tint.color.lerp(light_color(), minf(1.0, delta * TINT_SPEED))
 		_fog.target = region_fog
 		_snow.target = region_snow
+		_sea.target = region_sea
 	var view: Vector2 = get_viewport().get_visible_rect().size
 	var corner: Vector2 = player.camera.get_screen_center_position() - view / 2.0
 	_fog.follow(corner, delta)
 	_snow.follow(corner, delta)
+	_sea.follow(corner, _day_night.daylight(), delta)
 	if player.health.is_dead():
 		return
 	var character: Character = GameState.ensure_character()
@@ -258,6 +267,7 @@ func _update_zone() -> void:
 	region_tint = Color(0, 0, 0)
 	region_fog = 0.0
 	region_snow = 0.0
+	region_sea = 0.0
 	var best: int = 0
 	var here: float = 0.0
 	for i: int in shares.size():
@@ -265,6 +275,7 @@ func _update_zone() -> void:
 		region_tint += region.tint * shares[i]
 		region_fog += region.fog * shares[i]
 		region_snow += region.snow * shares[i]
+		region_sea += region.sea * shares[i]
 		if shares[i] > shares[best]:
 			best = i
 		if region == zone:

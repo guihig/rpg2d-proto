@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_6ydme"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_fs1gh"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_r6uua"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_m3m4m"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dtb38"]
+atlas = ExtResource("2_fs1gh")
+region = Rect2(144, 5744, 16, 16)
+
+[sub_resource type="Resource" id="Resource_h4ofw"]
+script = ExtResource("3_r6uua")
+stat = &"defense"
+flat = 5.0
+
+[sub_resource type="Resource" id="Resource_xinhq"]
+script = ExtResource("3_r6uua")
+stat = &"max_hp"
+flat = 12.0
+
+[resource]
+script = ExtResource("4_m3m4m")
+slot = 6
+modifiers = Array[ExtResource("3_r6uua")]([SubResource("Resource_h4ofw"), SubResource("Resource_xinhq")])
+affix_pool = ExtResource("1_6ydme")
+look = &"sailcloth_cloak"
+tier = 4
+id = &"sailcloth_cloak"
+display_name = "Sailcloth Cloak"
+icon = SubResource("AtlasTexture_dtb38")
+rarity = 1
+value = 80
+description = "In a good wind you arrive before you decided to go."

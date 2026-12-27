@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_5gpoy"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_rm6km"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_hadq1"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_ba1xy"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6vd88"]
+atlas = ExtResource("2_rm6km")
+region = Rect2(96, 5680, 16, 16)
+
+[sub_resource type="Resource" id="Resource_v0pb6"]
+script = ExtResource("3_hadq1")
+stat = &"magic"
+flat = 18.0
+
+[sub_resource type="Resource" id="Resource_k5fmi"]
+script = ExtResource("3_hadq1")
+stat = &"max_hp"
+flat = 14.0
+
+[resource]
+script = ExtResource("4_ba1xy")
+weapon_type = &"rod"
+modifiers = Array[ExtResource("3_hadq1")]([SubResource("Resource_v0pb6"), SubResource("Resource_k5fmi")])
+affix_pool = ExtResource("1_5gpoy")
+tier = 3
+id = &"reef_branch"
+display_name = "Reef Branch"
+icon = SubResource("AtlasTexture_6vd88")
+rarity = 2
+value = 180
+description = "Still growing. You will want to trim the handle in spring."

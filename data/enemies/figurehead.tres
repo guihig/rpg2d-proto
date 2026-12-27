@@ -1,0 +1,37 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Resource" path="res://data/loot_tables/figurehead.tres" id="1_2x3st"]
+[ext_resource type="Resource" path="res://data/items/ships_biscuit.tres" id="1_4hl04"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_4hl04"]
+[ext_resource type="Script" path="res://src/entities/enemies/enemy_data.gd" id="3_javou"]
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="4_861bt"]
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="5_h8ufi"]
+
+[sub_resource type="Resource" id="Resource_rt061"]
+script = ExtResource("5_h8ufi")
+max_hp = 667
+attack = 34
+defense = 16
+move_speed = 58.0
+crit_chance = 0.0
+
+[resource]
+script = ExtResource("3_javou")
+id = &"figurehead"
+display_name = "Figurehead"
+voice = &"stone"
+stats = SubResource("Resource_rt061")
+xp = 88
+skill_xp_scale = 0.14
+level = 23
+loot_table = ExtResource("1_2x3st")
+gold_min = 20
+gold_max = 38
+gold_chance = 0.5
+food = ExtResource("1_4hl04")
+food_chance = 0.3
+aggro_range = 120.0
+leash_range = 250.0
+attack_range = 84.0
+attack_cooldown = 1.4
+steady = true

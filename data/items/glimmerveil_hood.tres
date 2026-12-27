@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_p4jb7"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_h361t"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_3xjjp"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_nuflx"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bnbqi"]
+atlas = ExtResource("2_h361t")
+region = Rect2(64, 5776, 16, 16)
+
+[sub_resource type="Resource" id="Resource_fd226"]
+script = ExtResource("3_3xjjp")
+stat = &"magic"
+flat = 8.0
+
+[sub_resource type="Resource" id="Resource_lhyx8"]
+script = ExtResource("3_3xjjp")
+stat = &"defense"
+flat = 6.0
+
+[sub_resource type="Resource" id="Resource_gwpvx"]
+script = ExtResource("3_3xjjp")
+stat = &"crit_chance"
+flat = 0.03
+
+[resource]
+script = ExtResource("4_nuflx")
+slot = 3
+modifiers = Array[ExtResource("3_3xjjp")]([SubResource("Resource_fd226"), SubResource("Resource_lhyx8"), SubResource("Resource_gwpvx")])
+affix_pool = ExtResource("1_p4jb7")
+look = &"glimmerveil_hood"
+tier = 4
+id = &"glimmerveil_hood"
+display_name = "Glimmerveil Hood"
+icon = SubResource("AtlasTexture_bnbqi")
+rarity = 3
+value = 600
+description = "It pulses when you think. It goes quite bright sometimes."

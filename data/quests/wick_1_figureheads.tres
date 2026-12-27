@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_1litl"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_taarr"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="3_4503l"]
+
+[sub_resource type="Resource" id="Resource_vt8dv"]
+script = ExtResource("1_1litl")
+target = &"figurehead"
+count = 8
+label = "Figureheads unscrewed"
+
+[resource]
+script = ExtResource("3_4503l")
+id = &"wick_1_figureheads"
+title = "A Bit of a Stare"
+giver = "Captain Wick"
+objectives = Array[ExtResource("1_1litl")]([SubResource("Resource_vt8dv")])
+offer_lines = PackedStringArray("Ah! New crew? No? Pity. We\'re short nine hundred. They\'re all out there, still aboard.", "When the water went, the ships sat down in a row.", "Splendid sight. Then the figureheads got off.", "They\'ve pointed forward for a hundred years, and now they\'ve got legs.", "Unscrew eight of them.", "Don\'t let one point at you. I mean it. The arm\'s oak.")
+reminder_lines = PackedStringArray("Eight figureheads, in Wreckwall. Give the arm some room.")
+complete_lines = PackedStringArray("Eight! Did one of them have a chipped nose? No?", "Good. ...That\'s my wife. The likeness, I mean.")
+reward_gold = 900
+reward_xp = 2500
+reward_gear_rarity = 2
+reward_gear_tier = 4

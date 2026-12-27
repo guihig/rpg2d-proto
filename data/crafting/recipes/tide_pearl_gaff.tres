@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_eqkyn"]
+[ext_resource type="Resource" path="res://data/items/kingsilver_bar.tres" id="2_82tmc"]
+[ext_resource type="Resource" path="res://data/items/wolfram_bar.tres" id="3_alxlx"]
+[ext_resource type="Resource" path="res://data/items/nacre_lily.tres" id="4_q3cnv"]
+[ext_resource type="Resource" path="res://data/items/pearl_gaff.tres" id="5_idrbs"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_h5xqv"]
+
+[sub_resource type="Resource" id="Resource_qsp12"]
+script = ExtResource("1_eqkyn")
+item = ExtResource("2_82tmc")
+count = 2
+
+[sub_resource type="Resource" id="Resource_nrw0f"]
+script = ExtResource("1_eqkyn")
+item = ExtResource("3_alxlx")
+count = 2
+
+[sub_resource type="Resource" id="Resource_mh842"]
+script = ExtResource("1_eqkyn")
+item = ExtResource("4_q3cnv")
+count = 4
+
+[resource]
+script = ExtResource("6_h5xqv")
+id = &"tide_pearl_gaff"
+output = ExtResource("5_idrbs")
+ingredients = Array[ExtResource("1_eqkyn")]([SubResource("Resource_qsp12"), SubResource("Resource_nrw0f"), SubResource("Resource_mh842")])
+gold_cost = 700
+skill_level = 17
+xp = 820

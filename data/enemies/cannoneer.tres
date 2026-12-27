@@ -1,0 +1,40 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Resource" path="res://data/items/ships_biscuit.tres" id="1_a5jsu"]
+[ext_resource type="Resource" path="res://data/loot_tables/cannoneer.tres" id="1_rs2m7"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_q1hj1"]
+[ext_resource type="Script" path="res://src/entities/enemies/enemy_data.gd" id="3_a5jsu"]
+[ext_resource type="Resource" path="res://data/patterns/gunner_shot.tres" id="3_q1hj1"]
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="4_hfbt1"]
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="5_mf84u"]
+
+[sub_resource type="Resource" id="Resource_c2xu6"]
+script = ExtResource("5_mf84u")
+max_hp = 701
+attack = 17
+defense = 11
+move_speed = 44.0
+crit_chance = 0.0
+
+[resource]
+script = ExtResource("3_a5jsu")
+id = &"cannoneer"
+display_name = "Drowned Gunner"
+roles = 2
+voice = &"folk"
+stats = SubResource("Resource_c2xu6")
+xp = 89
+skill_xp_scale = 0.14
+level = 24
+loot_table = ExtResource("1_rs2m7")
+gold_min = 22
+gold_max = 42
+gold_chance = 0.55
+food = ExtResource("1_a5jsu")
+food_chance = 0.5
+aggro_range = 175.0
+leash_range = 285.0
+attack_range = 170.0
+attack_cooldown = 2.0
+preferred_distance = 120.0
+patterns = Array[ExtResource("2_q1hj1")]([ExtResource("3_q1hj1")])

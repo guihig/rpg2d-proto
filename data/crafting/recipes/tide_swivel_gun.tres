@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_6uvyw"]
+[ext_resource type="Resource" path="res://data/items/tideiron_bar.tres" id="2_1jwml"]
+[ext_resource type="Resource" path="res://data/items/rustweed.tres" id="3_8x2io"]
+[ext_resource type="Resource" path="res://data/items/kingsilver_bar.tres" id="4_awewd"]
+[ext_resource type="Resource" path="res://data/items/swivel_gun.tres" id="5_0j37l"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_pvosu"]
+
+[sub_resource type="Resource" id="Resource_6x16t"]
+script = ExtResource("1_6uvyw")
+item = ExtResource("2_1jwml")
+count = 4
+
+[sub_resource type="Resource" id="Resource_hud7l"]
+script = ExtResource("1_6uvyw")
+item = ExtResource("3_8x2io")
+count = 4
+
+[sub_resource type="Resource" id="Resource_pdswm"]
+script = ExtResource("1_6uvyw")
+item = ExtResource("4_awewd")
+
+[resource]
+script = ExtResource("6_pvosu")
+id = &"tide_swivel_gun"
+output = ExtResource("5_0j37l")
+ingredients = Array[ExtResource("1_6uvyw")]([SubResource("Resource_6x16t"), SubResource("Resource_hud7l"), SubResource("Resource_pdswm")])
+gold_cost = 1500
+skill_level = 23
+xp = 2000

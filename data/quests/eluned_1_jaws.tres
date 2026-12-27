@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_p5nt4"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_keosh"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="3_ggwti"]
+
+[sub_resource type="Resource" id="Resource_4bf7j"]
+script = ExtResource("1_p5nt4")
+target = &"gulpjaw"
+count = 8
+label = "Gulpjaws shut"
+
+[resource]
+script = ExtResource("3_ggwti")
+id = &"eluned_1_jaws"
+title = "What the Light Is For"
+giver = "Sounder Eluned"
+objectives = Array[ExtResource("1_p5nt4")]([SubResource("Resource_4bf7j")])
+offer_lines = PackedStringArray("Stay in the lamp. Whatever you see out there that\'s pretty, and small, and glowing: no.", "Behind the light there\'s a mouth. Behind the mouth there\'s Oswin, and Little Oswin.", "Eight of them. They wait, and then they don\'t. Go sideways when the jaw drops.")
+reminder_lines = PackedStringArray("Eight gulpjaws, in the Trench. Sidestep the lunge.")
+complete_lines = PackedStringArray("Oswin! Little Oswin! ...They\'re all right! They say it was roomy. They\'d like a bath.")
+reward_gold = 1100
+reward_xp = 3250
+reward_gear_rarity = 2
+reward_gear_tier = 4

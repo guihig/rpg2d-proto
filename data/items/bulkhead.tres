@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_n65gg"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_d4ayy"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_0sih7"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_j6mym"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fey1j"]
+atlas = ExtResource("2_d4ayy")
+region = Rect2(192, 5712, 16, 16)
+
+[sub_resource type="Resource" id="Resource_84uod"]
+script = ExtResource("3_0sih7")
+stat = &"defense"
+flat = 34.0
+
+[sub_resource type="Resource" id="Resource_drsnk"]
+script = ExtResource("3_0sih7")
+stat = &"max_hp"
+flat = 43.0
+
+[resource]
+script = ExtResource("4_j6mym")
+slot = 1
+weapon_type = &"shield"
+modifiers = Array[ExtResource("3_0sih7")]([SubResource("Resource_84uod"), SubResource("Resource_drsnk")])
+affix_pool = ExtResource("1_n65gg")
+tier = 4
+id = &"bulkhead"
+display_name = "Bulkhead"
+icon = SubResource("AtlasTexture_fey1j")
+rarity = 3
+value = 600
+description = "The whole sea leaned on it once. It leaned back."

@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_bjfit"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_m7r7r"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_xa5yg"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_l2ql8"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qjg1v"]
+atlas = ExtResource("2_m7r7r")
+region = Rect2(144, 5728, 16, 16)
+
+[sub_resource type="Resource" id="Resource_awhtg"]
+script = ExtResource("3_xa5yg")
+stat = &"defense"
+flat = 6.0
+
+[sub_resource type="Resource" id="Resource_6tsyk"]
+script = ExtResource("3_xa5yg")
+stat = &"attack"
+flat = 2.0
+
+[sub_resource type="Resource" id="Resource_jn2k3"]
+script = ExtResource("3_xa5yg")
+stat = &"move_speed"
+percent = 0.04
+
+[resource]
+script = ExtResource("4_l2ql8")
+slot = 8
+modifiers = Array[ExtResource("3_xa5yg")]([SubResource("Resource_awhtg"), SubResource("Resource_6tsyk"), SubResource("Resource_jn2k3")])
+affix_pool = ExtResource("1_bjfit")
+look = &"pufferskin_boots"
+tier = 3
+id = &"pufferskin_boots"
+display_name = "Pufferskin Boots"
+icon = SubResource("AtlasTexture_qjg1v")
+rarity = 2
+value = 180
+description = "They squeak when you sneak. Everybody assumes it was a gull."

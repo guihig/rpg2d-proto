@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_3c3db"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_e46e1"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_4ifqc"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_7yrom"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xfm5a"]
+atlas = ExtResource("2_e46e1")
+region = Rect2(32, 5696, 16, 16)
+
+[sub_resource type="Resource" id="Resource_ul0d8"]
+script = ExtResource("3_4ifqc")
+stat = &"magic"
+flat = 24.0
+
+[sub_resource type="Resource" id="Resource_m83ky"]
+script = ExtResource("3_4ifqc")
+stat = &"max_mp"
+flat = 12.0
+
+[resource]
+script = ExtResource("4_7yrom")
+weapon_type = &"rod"
+modifiers = Array[ExtResource("3_4ifqc")]([SubResource("Resource_ul0d8"), SubResource("Resource_m83ky")])
+affix_pool = ExtResource("1_3c3db")
+tier = 4
+id = &"belaying_pin"
+display_name = "Belaying Pin"
+icon = SubResource("AtlasTexture_xfm5a")
+rarity = 1
+value = 80
+description = "The oldest argument on any ship."

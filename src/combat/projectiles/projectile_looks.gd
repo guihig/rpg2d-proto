@@ -58,6 +58,14 @@ const LOOKS: Dictionary[StringName, Array] = {
 	&"bubble": [true, Color("2f62b0"), Color("d8f4ff")],
 	&"hook": [false, Color("45455c"), Color("d4dae2")],
 	&"teacup": [false, Color("2f62b0"), Color("f2eee6")],
+	&"puffspine": [false, Color("9a7a2c"), Color("fff0a0")],
+	&"loose_pearl": [false, Color("8686b0"), Color("ffffff")],
+	&"cannonball": [false, Color("22243a"), Color("9298ac")],
+	&"songbubble": [true, Color("e0586a"), Color("ffdcd0")],
+	&"nacrelight": [true, Color("8456b8"), Color("f2f0fa")],
+	&"inkdrop": [true, Color("2a1848"), Color("a87cd4")],
+	&"jellyspark": [true, Color("1c6c84"), Color("b8fff0")],
+	&"sounding": [true, Color("2a3a90"), Color("7ad0ff")],
 }
 
 

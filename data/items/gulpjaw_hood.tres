@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_51ect"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_wquji"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_jcyky"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_mps3j"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mx0da"]
+atlas = ExtResource("2_wquji")
+region = Rect2(240, 5760, 16, 16)
+
+[sub_resource type="Resource" id="Resource_6mfif"]
+script = ExtResource("3_jcyky")
+stat = &"defense"
+flat = 13.0
+
+[sub_resource type="Resource" id="Resource_r3sk3"]
+script = ExtResource("3_jcyky")
+stat = &"attack"
+flat = 6.0
+
+[sub_resource type="Resource" id="Resource_cql0k"]
+script = ExtResource("3_jcyky")
+stat = &"crit_chance"
+flat = 0.05
+
+[resource]
+script = ExtResource("4_mps3j")
+slot = 3
+modifiers = Array[ExtResource("3_jcyky")]([SubResource("Resource_6mfif"), SubResource("Resource_r3sk3"), SubResource("Resource_cql0k")])
+affix_pool = ExtResource("1_51ect")
+look = &"gulpjaw_hood"
+tier = 4
+id = &"gulpjaw_hood"
+display_name = "Gulpjaw Hood"
+icon = SubResource("AtlasTexture_mx0da")
+rarity = 3
+value = 600
+description = "The last thing a lot of fish saw. The view from inside is better."

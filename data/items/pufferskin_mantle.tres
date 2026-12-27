@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_3jai2"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_hoplq"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_wy5dp"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_catgr"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_n7ycx"]
+atlas = ExtResource("2_hoplq")
+region = Rect2(96, 5728, 16, 16)
+
+[sub_resource type="Resource" id="Resource_1hktx"]
+script = ExtResource("3_wy5dp")
+stat = &"defense"
+flat = 6.0
+
+[sub_resource type="Resource" id="Resource_1plaa"]
+script = ExtResource("3_wy5dp")
+stat = &"attack"
+flat = 4.0
+
+[sub_resource type="Resource" id="Resource_045mo"]
+script = ExtResource("3_wy5dp")
+stat = &"crit_chance"
+flat = 0.02
+
+[resource]
+script = ExtResource("4_catgr")
+slot = 4
+modifiers = Array[ExtResource("3_wy5dp")]([SubResource("Resource_1hktx"), SubResource("Resource_1plaa"), SubResource("Resource_045mo")])
+affix_pool = ExtResource("1_3jai2")
+look = &"pufferskin_mantle"
+tier = 3
+id = &"pufferskin_mantle"
+display_name = "Pufferskin Mantle"
+icon = SubResource("AtlasTexture_n7ycx")
+rarity = 2
+value = 180
+description = "Gives you twice the shoulders the moment you are insulted."

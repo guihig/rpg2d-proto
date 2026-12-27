@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_mshw3"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_ud3ga"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_785kw"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_q8si8"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qhcsy"]
+atlas = ExtResource("2_ud3ga")
+region = Rect2(192, 5744, 16, 16)
+
+[sub_resource type="Resource" id="Resource_7fkwk"]
+script = ExtResource("3_785kw")
+stat = &"defense"
+flat = 29.0
+
+[sub_resource type="Resource" id="Resource_6bybr"]
+script = ExtResource("3_785kw")
+stat = &"attack"
+flat = 5.0
+
+[sub_resource type="Resource" id="Resource_akg5o"]
+script = ExtResource("3_785kw")
+stat = &"max_hp"
+flat = 22.0
+
+[resource]
+script = ExtResource("4_q8si8")
+slot = 5
+modifiers = Array[ExtResource("3_785kw")]([SubResource("Resource_7fkwk"), SubResource("Resource_6bybr"), SubResource("Resource_akg5o")])
+affix_pool = ExtResource("1_mshw3")
+look = &"broadside_plate"
+tier = 4
+id = &"broadside_plate"
+display_name = "Broadside Plate"
+icon = SubResource("AtlasTexture_qhcsy")
+rarity = 2
+value = 240
+description = "There is a dent in it the size of a cannonball. That is what the dent is."

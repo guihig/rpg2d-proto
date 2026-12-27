@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Resource" path="res://data/gathering/body_gulpjaw.tres" id="1_5vda5"]
+[ext_resource type="Resource" path="res://data/loot_tables/gulpjaw.tres" id="1_hdld2"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_5vda5"]
+[ext_resource type="Script" path="res://src/entities/enemies/enemy_data.gd" id="3_kdye5"]
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="4_55jq8"]
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="5_17koc"]
+
+[sub_resource type="Resource" id="Resource_4wsl7"]
+script = ExtResource("5_17koc")
+max_hp = 807
+attack = 40
+defense = 15
+move_speed = 72.0
+crit_chance = 0.0
+
+[resource]
+script = ExtResource("3_kdye5")
+id = &"gulpjaw"
+display_name = "Gulpjaw"
+stats = SubResource("Resource_4wsl7")
+xp = 108
+skill_xp_scale = 0.13
+level = 26
+loot_table = ExtResource("1_hdld2")
+gold_min = 23
+gold_max = 44
+gold_chance = 0.45
+carcass = ExtResource("1_5vda5")
+aggro_range = 125.0
+leash_range = 265.0
+attack_range = 98.0
+attack_cooldown = 1.6
+steady = true

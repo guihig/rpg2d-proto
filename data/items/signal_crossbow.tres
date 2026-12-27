@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_mboaw"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_al1oi"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_g0se3"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_4iitj"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q6son"]
+atlas = ExtResource("2_al1oi")
+region = Rect2(96, 5696, 16, 16)
+
+[sub_resource type="Resource" id="Resource_x6ude"]
+script = ExtResource("3_g0se3")
+stat = &"max_hp"
+flat = 12.0
+
+[resource]
+script = ExtResource("4_4iitj")
+slot = 9
+weapon_type = &"crossbow"
+modifiers = Array[ExtResource("3_g0se3")]([SubResource("Resource_x6ude")])
+shot_damage = 13
+shot_power = 1.5
+shot_speed = 1.2
+shot_pierce = 1
+shot_time = 1.55
+affix_pool = ExtResource("1_mboaw")
+tier = 4
+id = &"signal_crossbow"
+display_name = "Signal Crossbow"
+icon = SubResource("AtlasTexture_q6son")
+rarity = 1
+value = 80
+description = "Red means danger. All the bolts are red."

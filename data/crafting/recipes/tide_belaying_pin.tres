@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_pyvyn"]
+[ext_resource type="Resource" path="res://data/items/tideiron_bar.tres" id="2_4yvja"]
+[ext_resource type="Resource" path="res://data/items/rustweed.tres" id="3_mr24n"]
+[ext_resource type="Resource" path="res://data/items/belaying_pin.tres" id="4_ilheh"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="5_vptuf"]
+
+[sub_resource type="Resource" id="Resource_yknyi"]
+script = ExtResource("1_pyvyn")
+item = ExtResource("2_4yvja")
+count = 2
+
+[sub_resource type="Resource" id="Resource_qiqme"]
+script = ExtResource("1_pyvyn")
+item = ExtResource("3_mr24n")
+count = 3
+
+[resource]
+script = ExtResource("5_vptuf")
+id = &"tide_belaying_pin"
+output = ExtResource("4_ilheh")
+ingredients = Array[ExtResource("1_pyvyn")]([SubResource("Resource_yknyi"), SubResource("Resource_qiqme")])
+gold_cost = 900
+skill_level = 21
+xp = 1300

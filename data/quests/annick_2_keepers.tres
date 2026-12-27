@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_ct5uv"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_erreq"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="3_nlyx2"]
+
+[sub_resource type="Resource" id="Resource_g28u8"]
+script = ExtResource("1_ct5uv")
+kind = 2
+target = &"old_mother"
+label = "Visit Old Mother"
+
+[sub_resource type="Resource" id="Resource_4kicx"]
+script = ExtResource("1_ct5uv")
+target = &"pearlkeeper"
+count = 5
+label = "Pearlkeepers relieved"
+
+[sub_resource type="Resource" id="Resource_vdhlp"]
+script = ExtResource("1_ct5uv")
+target = &"seahorse"
+count = 5
+label = "Seahorses turned"
+
+[resource]
+script = ExtResource("3_nlyx2")
+id = &"annick_2_keepers"
+title = "For Safekeeping"
+giver = "Diver Annick"
+objectives = Array[ExtResource("1_ct5uv")]([SubResource("Resource_g28u8"), SubResource("Resource_4kicx"), SubResource("Resource_vdhlp")])
+requires = Array[StringName]([&"annick_1_oysters"])
+offer_lines = PackedStringArray("The sea left things behind when it went. Pearls.", "You don\'t leave your pearls if you\'re not coming back.", "The pearlkeepers were asked to look after them.", "They mend whoever fights for them. Stop that first.", "Then go east and see Old Mother. She\'s the biggest clam there is. She watched it go.", "Don\'t touch the pearl. Just look, and tell me whether she\'s looking up.")
+reminder_lines = PackedStringArray("Interrupt the pearlkeepers, turn the seahorses, and visit Old Mother in the east.")
+complete_lines = PackedStringArray("She closed? While you were standing there? ...She did that the day before, last time.")
+reward_gold = 700
+reward_xp = 2100
+reward_gear_rarity = 3
+reward_gear_tier = 3

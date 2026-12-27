@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_1ctbu"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_c2my4"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_lkc2t"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_eqilk"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gbqxd"]
+atlas = ExtResource("2_c2my4")
+region = Rect2(176, 5728, 16, 16)
+
+[sub_resource type="Resource" id="Resource_14hft"]
+script = ExtResource("3_lkc2t")
+stat = &"magic"
+flat = 3.0
+
+[sub_resource type="Resource" id="Resource_wv6y4"]
+script = ExtResource("3_lkc2t")
+stat = &"defense"
+flat = 5.0
+
+[resource]
+script = ExtResource("4_eqilk")
+slot = 4
+modifiers = Array[ExtResource("3_lkc2t")]([SubResource("Resource_14hft"), SubResource("Resource_wv6y4")])
+affix_pool = ExtResource("1_1ctbu")
+look = &"nacre_mantle"
+tier = 3
+id = &"nacre_mantle"
+display_name = "Nacre Mantle"
+icon = SubResource("AtlasTexture_gbqxd")
+rarity = 2
+value = 180
+description = "Pink from the left, green from the right, priceless from the front."

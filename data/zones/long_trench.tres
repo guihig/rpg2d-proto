@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ZoneData" format=3]
+
+[ext_resource type="Script" path="res://src/world/overworld/zone_data.gd" id="1_081af"]
+
+[resource]
+script = ExtResource("1_081af")
+id = &"long_trench"
+display_name = "The Long Trench"
+hearts = PackedVector3Array(150, 56, 44, 178, 88, 42, 138, 104, 34)
+label = Vector2i(168, 78)
+level_min = 26
+level_max = 29
+tint = Color(0.66, 0.74, 1.02, 1)
+fog = 0.2
+sea = 0.12

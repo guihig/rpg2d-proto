@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_xotlp"]
+[ext_resource type="Resource" path="res://data/items/nadir_bar.tres" id="2_ymtra"]
+[ext_resource type="Resource" path="res://data/items/gulpjaw_hide.tres" id="3_ijjhd"]
+[ext_resource type="Resource" path="res://data/items/aquamarine.tres" id="4_x3qqb"]
+[ext_resource type="Resource" path="res://data/items/nadir_knife.tres" id="5_gmlcd"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_ryehf"]
+
+[sub_resource type="Resource" id="Resource_4tnux"]
+script = ExtResource("1_xotlp")
+item = ExtResource("2_ymtra")
+count = 2
+
+[sub_resource type="Resource" id="Resource_bvis7"]
+script = ExtResource("1_xotlp")
+item = ExtResource("3_ijjhd")
+count = 3
+
+[sub_resource type="Resource" id="Resource_pj5gc"]
+script = ExtResource("1_xotlp")
+item = ExtResource("4_x3qqb")
+
+[resource]
+script = ExtResource("6_ryehf")
+id = &"tide_nadir_knife"
+output = ExtResource("5_gmlcd")
+ingredients = Array[ExtResource("1_xotlp")]([SubResource("Resource_4tnux"), SubResource("Resource_bvis7"), SubResource("Resource_pj5gc")])
+gold_cost = 1850
+skill_level = 26
+xp = 2100

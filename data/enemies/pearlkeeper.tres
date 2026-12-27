@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Resource" path="res://data/loot_tables/pearlkeeper.tres" id="1_prm4e"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_ew8ix"]
+[ext_resource type="Script" path="res://src/entities/enemies/enemy_data.gd" id="3_pj5gb"]
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="4_bsng0"]
+[ext_resource type="Resource" path="res://data/spells/safekeeping.tres" id="5_bsng0"]
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="5_me3wp"]
+[ext_resource type="Resource" path="res://data/spells/string_of_pearls.tres" id="6_me3wp"]
+[ext_resource type="Resource" path="res://data/spells/glint.tres" id="7_ipqwg"]
+
+[sub_resource type="Resource" id="Resource_ipqwg"]
+script = ExtResource("5_me3wp")
+max_hp = 623
+attack = 11
+defense = 11
+move_speed = 42.0
+crit_chance = 0.0
+
+[resource]
+script = ExtResource("3_pj5gb")
+id = &"pearlkeeper"
+display_name = "Pearlkeeper"
+roles = 4
+voice = &"folk"
+stats = SubResource("Resource_ipqwg")
+xp = 84
+skill_xp_scale = 0.14
+level = 21
+loot_table = ExtResource("1_prm4e")
+gold_min = 20
+gold_max = 38
+gold_chance = 0.6
+aggro_range = 155.0
+leash_range = 260.0
+attack_range = 140.0
+attack_cooldown = 1.5
+preferred_distance = 96.0
+spells = Array[ExtResource("4_bsng0")]([ExtResource("5_bsng0"), ExtResource("6_me3wp"), ExtResource("7_ipqwg")])

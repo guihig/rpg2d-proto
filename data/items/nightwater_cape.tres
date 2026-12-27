@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_7na2k"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_vx3wy"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_g1vqv"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_qrmu8"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4qihs"]
+atlas = ExtResource("2_vx3wy")
+region = Rect2(144, 5776, 16, 16)
+
+[sub_resource type="Resource" id="Resource_2k8br"]
+script = ExtResource("3_g1vqv")
+stat = &"defense"
+flat = 15.0
+
+[sub_resource type="Resource" id="Resource_ir6l2"]
+script = ExtResource("3_g1vqv")
+stat = &"max_hp"
+flat = 28.0
+
+[sub_resource type="Resource" id="Resource_tbe37"]
+script = ExtResource("3_g1vqv")
+stat = &"crit_chance"
+flat = 0.02
+
+[resource]
+script = ExtResource("4_qrmu8")
+slot = 6
+modifiers = Array[ExtResource("3_g1vqv")]([SubResource("Resource_2k8br"), SubResource("Resource_ir6l2"), SubResource("Resource_tbe37")])
+affix_pool = ExtResource("1_7na2k")
+look = &"nightwater_cape"
+tier = 4
+id = &"nightwater_cape"
+display_name = "Nightwater Cape"
+icon = SubResource("AtlasTexture_4qihs")
+rarity = 3
+value = 600
+description = "A piece of the dark from right at the bottom. There was plenty."

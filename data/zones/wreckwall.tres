@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ZoneData" format=3]
+
+[ext_resource type="Script" path="res://src/world/overworld/zone_data.gd" id="1_avabp"]
+
+[resource]
+script = ExtResource("1_avabp")
+id = &"wreckwall"
+display_name = "Wreckwall"
+hearts = PackedVector3Array(38, 84, 42, 82, 98, 42, 16, 108, 28)
+label = Vector2i(60, 124)
+level_min = 23
+level_max = 26
+tint = Color(0.84, 0.93, 0.97, 1)
+fog = 0.35
+sea = 0.5

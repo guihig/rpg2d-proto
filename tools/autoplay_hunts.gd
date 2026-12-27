@@ -28,13 +28,21 @@ const HUNTS: Dictionary = {
 	"glass": [18, &"glasswater", &"WaystoneTenhole", 2],
 	"stair": [21, &"white_stair", &"WaystoneHalfway", 2],
 	"summit": [23, &"stormcrown", &"WaystoneLastfire", 3],
+	"coral": [17, &"coral_steps", &"WaystoneBranchwick", 2],
+	"pearl": [20, &"pearlfields", &"WaystoneOpenshell", 2],
+	"wreck": [24, &"wreckwall", &"WaystoneKeelover", 3],
+	"trench": [27, &"long_trench", &"WaystonePlumb", 3],
 }
 ## Hunts past level 9: the hero wears gear of the second tier.
 const SECOND_TIER: Array[String] = [
 	"coast", "palms", "dunes", "mesa", "drum", "thunder", "apple", "pine"
 ]
 ## And past 15, of the third.
-const THIRD_TIER: Array[String] = ["banner", "crow", "crown", "glass", "stair", "summit"]
+const THIRD_TIER: Array[String] = [
+	"banner", "crow", "crown", "glass", "stair", "summit", "coral", "pearl", "wreck"
+]
+## And past 24, of the fourth.
+const FOURTH_TIER: Array[String] = ["trench"]
 ## "gather": Herbalism and Mining XP for the level a player would have by each zone
 ## (levels 1, 3, 5, 7, 9, 11, 13, 15, then the Skerrows; XpCurve.skill_xp_for_level).
 const GATHER_XP: Dictionary = {
@@ -62,6 +70,10 @@ const GATHER_XP: Dictionary = {
 	"glass": 4400,
 	"stair": 6800,
 	"summit": 9400,
+	"coral": 4000,
+	"pearl": 6000,
+	"wreck": 11000,
+	"trench": 17000,
 }
 ## Mode -> the scene of its land, unless that is the Hearthlands.
 const SCENES: Dictionary[String, Array] = {
@@ -70,11 +82,14 @@ const SCENES: Dictionary[String, Array] = {
 	"res://src/world/overworld/greenmaw.tscn": ["fern", "bloom", "drum", "thunder"],
 	"res://src/world/overworld/russet_marches.tscn": ["apple", "banner", "crow", "crown"],
 	"res://src/world/overworld/rimelands.tscn": ["pine", "glass", "stair", "summit"],
+	"res://src/world/overworld/undertide.tscn": ["coral", "pearl", "wreck", "trench"],
 }
 const HOME: String = "res://src/world/overworld/overworld.tscn"
 
 
 static func tier(mode: String) -> int:
+	if mode in FOURTH_TIER:
+		return 4
 	if mode in THIRD_TIER:
 		return 3
 	return 2 if mode in SECOND_TIER else 1

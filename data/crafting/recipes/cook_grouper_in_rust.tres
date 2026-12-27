@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_fto24"]
+[ext_resource type="Resource" path="res://data/items/rust_grouper.tres" id="2_ht86a"]
+[ext_resource type="Resource" path="res://data/items/rustweed.tres" id="3_f4s6t"]
+[ext_resource type="Resource" path="res://data/items/onion.tres" id="4_ahimn"]
+[ext_resource type="Resource" path="res://data/items/grouper_in_rust.tres" id="5_p8kai"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_3e5tl"]
+
+[sub_resource type="Resource" id="Resource_6khwh"]
+script = ExtResource("1_fto24")
+item = ExtResource("2_ht86a")
+
+[sub_resource type="Resource" id="Resource_ys1bu"]
+script = ExtResource("1_fto24")
+item = ExtResource("3_f4s6t")
+
+[sub_resource type="Resource" id="Resource_epspb"]
+script = ExtResource("1_fto24")
+item = ExtResource("4_ahimn")
+
+[resource]
+script = ExtResource("6_3e5tl")
+id = &"cook_grouper_in_rust"
+output = ExtResource("5_p8kai")
+ingredients = Array[ExtResource("1_fto24")]([SubResource("Resource_6khwh"), SubResource("Resource_ys1bu"), SubResource("Resource_epspb")])
+skill = &"cooking"
+skill_level = 25
+xp = 162

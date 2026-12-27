@@ -29,11 +29,12 @@ const SPELL_DENSITY: float = 1.35
 ## Circles or adds a boss's cast brings on top of its usual number.
 const BOSS_EXTRA: int = 1
 
-## An average basic attack of a hero of level 1 to 24 dressed for it (all classes, an
+## An average basic attack of a hero of level 1 to 29 dressed for it (all classes, an
 ## uncommon weapon from level 3, rare gear from 8, crits counted, no skills); `hero_hit`
 ## goes on from there. From
 ## level 10 on: gear of the Amberlands, uncommon at first, rare from 13; from 16 on
-## gear of the Russet Marches: uncommon, rare from 19, epic from 23.
+## gear of the Russet Marches: uncommon, rare from 19, epic from 23;
+## from 26 on gear of the Undertide: rare, epic from 29.
 const HERO_HIT: Array[float] = [
 	7.0,
 	8.5,
@@ -58,7 +59,12 @@ const HERO_HIT: Array[float] = [
 	76.0,
 	81.0,
 	88.0,
-	95.0
+	95.0,
+	100.0,
+	105.0,
+	111.0,
+	118.0,
+	128.0
 ]
 ## Growth per level past the table: what the gear of later lands should add up to. A
 ## plan, not a measurement: extend HERO_HIT with bot runs when a land gets its gear.
@@ -176,6 +182,19 @@ const TOUGHNESS: Dictionary[StringName, int] = {
 	&"snowmaw": 10,
 	&"winterguard": 18,
 	&"skyweaver": 10,
+	&"chimneycrab": 10,
+	&"pufferling": 8,
+	&"reefsinger": 9,
+	&"oysterman": 11,
+	&"seahorse": 9,
+	&"pearlkeeper": 10,
+	&"figurehead": 10,
+	&"cannoneer": 9,
+	&"logkeeper": 10,
+	&"gulpjaw": 10,
+	&"lanternjelly": 9,
+	&"deepwarden": 18,
+	&"depthspeaker": 10,
 	&"barrow_pikeman": 14,
 	&"mound_archer": 9,
 	&"mourner": 10,
@@ -330,6 +349,19 @@ const ROLES: Dictionary[StringName, int] = {
 	&"snowmaw": MELEE,
 	&"winterguard": MELEE,
 	&"skyweaver": CASTER,
+	&"chimneycrab": MELEE,
+	&"pufferling": RANGED,
+	&"reefsinger": CASTER,
+	&"oysterman": MELEE,
+	&"seahorse": RANGED,
+	&"pearlkeeper": CASTER,
+	&"figurehead": MELEE,
+	&"cannoneer": RANGED,
+	&"logkeeper": CASTER,
+	&"gulpjaw": MELEE,
+	&"lanternjelly": RANGED,
+	&"deepwarden": MELEE,
+	&"depthspeaker": CASTER,
 	&"barrow_pikeman": MELEE,
 	&"mound_archer": RANGED,
 	&"mourner": CASTER,
@@ -520,6 +552,19 @@ const VOICES: Dictionary[StringName, StringName] = {
 	&"snowmaw": &"beast",
 	&"winterguard": &"stone",
 	&"skyweaver": &"folk",
+	&"chimneycrab": &"critter",
+	&"pufferling": &"critter",
+	&"reefsinger": &"folk",
+	&"oysterman": &"stone",
+	&"seahorse": &"beast",
+	&"pearlkeeper": &"folk",
+	&"figurehead": &"stone",
+	&"cannoneer": &"folk",
+	&"logkeeper": &"folk",
+	&"gulpjaw": &"beast",
+	&"lanternjelly": &"spirit",
+	&"deepwarden": &"stone",
+	&"depthspeaker": &"folk",
 	&"barrow_pikeman": &"folk",
 	&"mound_archer": &"folk",
 	&"mourner": &"spirit",
@@ -593,6 +638,10 @@ const SHOTS: Dictionary[StringName, Array] = {
 	&"snowkin": ["snowkin_toss"],
 	&"harpooner": ["harpooner_cast"],
 	&"hushowl": ["owl_quills"],
+	&"pufferling": ["puffer_burst"],
+	&"seahorse": ["seahorse_spit"],
+	&"cannoneer": ["gunner_shot"],
+	&"lanternjelly": ["jelly_flash"],
 	&"mound_archer": ["mound_volley"],
 	&"footman": ["footman_plates"],
 	&"line_angler": ["angler_cast"],

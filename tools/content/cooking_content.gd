@@ -134,6 +134,64 @@ const RIME_DISHES: Array[Array] = [
 		"Set every night for forty years. He has never once said thank you."
 	],
 ]
+## The Undertide's.
+const TIDE_FOOD: Array[Array] = [
+	[&"ships_biscuit", "Ship's Biscuit", 1, 22, "Older than you. Tougher than you. Dunk it."],
+	[
+		&"sea_grapes",
+		"Sea Grapes",
+		1,
+		24,
+		"They pop. Then everything tastes of the beach for an hour."
+	],
+]
+const TIDE_DISHES: Array[Array] = [
+	[
+		&"reef_salad",
+		"Reef Salad",
+		1,
+		17,
+		{MP: 16, MAG: 3},
+		{&"reef_wrasse": 1, &"sea_grapes": 2, &"reefbloom": 1},
+		"Dress it quickly. It has been known to leave."
+	],
+	[
+		&"pearl_chowder",
+		"Pearl Chowder",
+		2,
+		20,
+		{HP: 18, DEF: 6},
+		{&"pearl_ray": 1, &"onion": 1, &"potato": 1},
+		"One bowl in a hundred has a pearl in it. Chew politely."
+	],
+	[
+		&"biscuit_pudding",
+		"Biscuit Pudding",
+		2,
+		23,
+		{ATK: 7, HP: 10},
+		{&"ships_biscuit": 3, &"nacre_lily": 1, &"flour": 1},
+		"Soaked for nine days. It has given in, mostly."
+	],
+	[
+		&"grouper_in_rust",
+		"Grouper in Rust",
+		2,
+		25,
+		{MAG: 8, DEF: 7},
+		{&"rust_grouper": 1, &"rustweed": 1, &"onion": 1},
+		"The rust is a spice down here. Down here, most things are."
+	],
+	[
+		&"captains_table",
+		"The Captain's Table",
+		3,
+		28,
+		{HP: 28, ATK: 6, MAG: 6},
+		{&"nobodys_supper": 1, &"rust_grouper": 1, &"sea_grapes": 2},
+		"Set for nine hundred. Sit anywhere. He'll be along."
+	],
+]
 const MAW_DISHES: Array[Array] = [
 	[
 		&"snapleaf_wrap",
@@ -202,6 +260,13 @@ const ICONS: Dictionary[StringName, Vector2i] = {
 	&"mutton_pot": Vector2i(7, 319),
 	&"widows_chowder": Vector2i(8, 319),
 	&"winters_plate": Vector2i(9, 319),
+	&"ships_biscuit": Vector2i(0, 354),
+	&"sea_grapes": Vector2i(1, 354),
+	&"reef_salad": Vector2i(2, 354),
+	&"pearl_chowder": Vector2i(3, 354),
+	&"biscuit_pudding": Vector2i(4, 354),
+	&"grouper_in_rust": Vector2i(5, 354),
+	&"captains_table": Vector2i(6, 354),
 }
 const BOUGHT: Array[StringName] = [&"salt", &"flour", &"egg", &"onion", &"spices"]
 ## Who sells them.
@@ -213,6 +278,7 @@ const SHOPS: Array[StringName] = [
 	&"maw_merchant",
 	&"marches_merchant",
 	&"rime_merchant",
+	&"tide_merchant",
 	&"burrows_trader",
 	&"hollow_trader",
 	&"cistern_trader",
@@ -253,6 +319,10 @@ const DROPS: Dictionary[StringName, Array] = {
 	&"woolram": [&"mutton", 0.5],
 	&"snowkin": [&"sourmilk", 0.35],
 	&"stair_pilgrim": [&"sourmilk", 0.4],
+	&"pufferling": [&"sea_grapes", 0.4],
+	&"reefsinger": [&"sea_grapes", 0.4],
+	&"cannoneer": [&"ships_biscuit", 0.5],
+	&"figurehead": [&"ships_biscuit", 0.3],
 }
 const HP: StringName = &"max_hp"
 const MP: StringName = &"max_mp"
@@ -624,7 +694,7 @@ func _init(builder: Object) -> void:
 
 ## Adds the ingredients and the dishes to `items`. Needs the fish and the herbs.
 func build_items(items: Dictionary[StringName, ItemData]) -> void:
-	var foods: Array[Array] = FOOD + MAW_FOOD + MARCHES_FOOD + RIME_FOOD
+	var foods: Array[Array] = FOOD + MAW_FOOD + MARCHES_FOOD + RIME_FOOD + TIDE_FOOD
 	for i: int in foods.size():
 		var food: ItemData = _fill(ItemData.new(), foods[i], i)
 		food.value = foods[i][3]
@@ -633,7 +703,9 @@ func build_items(items: Dictionary[StringName, ItemData]) -> void:
 		items[food.id] = _save(food, "res://data/items/%s.tres" % food.id)
 	for def: Array in _dishes():
 		var cell: int = (
-			FOOD.size() + 1 + (DISHES + MAW_DISHES + MARCHES_DISHES + RIME_DISHES).find(def)
+			FOOD.size()
+			+ 1
+			+ (DISHES + MAW_DISHES + MARCHES_DISHES + RIME_DISHES + TIDE_DISHES).find(def)
 		)
 		if def in FarmContent.DISHES:
 			cell = (FarmContent.DISH_ROW - ROW) * 16 + FarmContent.DISH_COLUMN
@@ -694,7 +766,9 @@ func build_rest(items: Dictionary[StringName, ItemData]) -> void:
 func _dishes() -> Array[Array]:
 	var out: Array[Array] = []
 	for level: int in range(1, XpCurve.MAX_SKILL_LEVEL + 1):
-		for def: Array in DISHES + MAW_DISHES + MARCHES_DISHES + RIME_DISHES + FarmContent.DISHES:
+		for def: Array in (
+			DISHES + MAW_DISHES + MARCHES_DISHES + RIME_DISHES + TIDE_DISHES + FarmContent.DISHES
+		):
 			if def[3] == level:
 				out.append(def)
 	return out

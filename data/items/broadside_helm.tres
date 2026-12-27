@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_7ek0s"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_y4aec"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_5mv4p"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_6ddxv"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l37ay"]
+atlas = ExtResource("2_y4aec")
+region = Rect2(160, 5744, 16, 16)
+
+[sub_resource type="Resource" id="Resource_qtx0v"]
+script = ExtResource("3_5mv4p")
+stat = &"defense"
+flat = 16.0
+
+[sub_resource type="Resource" id="Resource_vkdxw"]
+script = ExtResource("3_5mv4p")
+stat = &"max_hp"
+flat = 16.0
+
+[resource]
+script = ExtResource("4_6ddxv")
+slot = 3
+modifiers = Array[ExtResource("3_5mv4p")]([SubResource("Resource_qtx0v"), SubResource("Resource_vkdxw")])
+affix_pool = ExtResource("1_7ek0s")
+look = &"broadside_helm"
+tier = 4
+id = &"broadside_helm"
+display_name = "Broadside Helm"
+icon = SubResource("AtlasTexture_l37ay")
+rarity = 2
+value = 240
+description = "You will not hear a thing. You weren't going to, after today."

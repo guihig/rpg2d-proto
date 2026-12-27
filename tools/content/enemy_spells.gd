@@ -371,6 +371,63 @@ const SPELLS: Dictionary[StringName, Array] = {
 		["curtain", "Curtain", BOLTS, 1.6, 6.0, {"pattern": "weaver_curtain"}],
 		["loose_thread", "Loose Thread", BOLTS, 1.0, 0.0, {"pattern": "weaver_bolt"}],
 	],
+	&"reefsinger":
+	[
+		[
+			"undertow",
+			"Undertow",
+			GROUND,
+			1.5,
+			8.0,
+			{"count": 5, "lasts": 3.5, "slow": 0.45, "damage": 18, "tint": Color(1.0, 0.6, 0.65)}
+		],
+		["turned_hymn", "Hymn for a Turned Tide", BOLTS, 1.5, 6.0, {"pattern": "singer_hymn"}],
+		["quaver", "Quaver", BOLTS, 1.0, 0.0, {"pattern": "singer_note"}],
+	],
+	&"pearlkeeper":
+	[
+		["safekeeping", "Safekeeping", MEND, 1.9, 9.0, {"heal_share": 0.6, "reach": 140.0}],
+		["string_of_pearls", "String of Pearls", BOLTS, 1.6, 6.0, {"pattern": "keeper_string"}],
+		["glint", "Glint", BOLTS, 1.0, 0.0, {"pattern": "keeper_glint"}],
+	],
+	&"logkeeper":
+	[
+		[
+			"blot",
+			"Blot",
+			GROUND,
+			1.6,
+			9.0,
+			{
+				"count": 7,
+				"damage": 31,
+				"spread": 50.0,
+				"reach": 150.0,
+				"tint": Color(0.6, 0.4, 0.95)
+			}
+		],
+		["dead_reckoning", "Dead Reckoning", BOLTS, 1.6, 6.0, {"pattern": "log_reckoning"}],
+		["ditto", "Ditto", BOLTS, 1.0, 0.0, {"pattern": "log_ditto"}],
+	],
+	&"depthspeaker":
+	[
+		[
+			"ten_fathoms",
+			"Ten Fathoms",
+			GROUND,
+			1.6,
+			9.0,
+			{
+				"count": 8,
+				"damage": 38,
+				"spread": 54.0,
+				"reach": 155.0,
+				"tint": Color(0.35, 0.65, 1.0)
+			}
+		],
+		["soundings", "Soundings", BOLTS, 1.6, 6.0, {"pattern": "speaker_sounding"}],
+		["ping", "Ping", BOLTS, 1.0, 0.0, {"pattern": "speaker_ping"}],
+	],
 	&"mourner":
 	[
 		["get_up", "Get Up, Love", MEND, 1.9, 9.0, {"heal_share": 0.6, "reach": 140.0}],

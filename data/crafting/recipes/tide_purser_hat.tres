@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_6arls"]
+[ext_resource type="Resource" path="res://data/items/spider_silk.tres" id="2_4ro58"]
+[ext_resource type="Resource" path="res://data/items/rustweed.tres" id="3_fcyjx"]
+[ext_resource type="Resource" path="res://data/items/spirit_shard.tres" id="4_72ai4"]
+[ext_resource type="Resource" path="res://data/items/purser_hat.tres" id="5_hgwt7"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_rtut4"]
+
+[sub_resource type="Resource" id="Resource_hk5ma"]
+script = ExtResource("1_6arls")
+item = ExtResource("2_4ro58")
+count = 20
+
+[sub_resource type="Resource" id="Resource_vrxnv"]
+script = ExtResource("1_6arls")
+item = ExtResource("3_fcyjx")
+count = 5
+
+[sub_resource type="Resource" id="Resource_ibcaf"]
+script = ExtResource("1_6arls")
+item = ExtResource("4_72ai4")
+count = 3
+
+[resource]
+script = ExtResource("6_rtut4")
+id = &"tide_purser_hat"
+output = ExtResource("5_hgwt7")
+ingredients = Array[ExtResource("1_6arls")]([SubResource("Resource_hk5ma"), SubResource("Resource_vrxnv"), SubResource("Resource_ibcaf")])
+gold_cost = 1500
+skill = &"leatherworking"
+skill_level = 23
+xp = 2000

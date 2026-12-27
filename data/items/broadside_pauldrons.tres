@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_ad2op"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_ial0n"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_kn5l5"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_q0t5y"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d2sas"]
+atlas = ExtResource("2_ial0n")
+region = Rect2(176, 5744, 16, 16)
+
+[sub_resource type="Resource" id="Resource_qg57u"]
+script = ExtResource("3_kn5l5")
+stat = &"defense"
+flat = 15.0
+
+[sub_resource type="Resource" id="Resource_31370"]
+script = ExtResource("3_kn5l5")
+stat = &"attack"
+flat = 3.0
+
+[resource]
+script = ExtResource("4_q0t5y")
+slot = 4
+modifiers = Array[ExtResource("3_kn5l5")]([SubResource("Resource_qg57u"), SubResource("Resource_31370")])
+affix_pool = ExtResource("1_ad2op")
+look = &"broadside_pauldrons"
+tier = 4
+id = &"broadside_pauldrons"
+display_name = "Broadside Pauldrons"
+icon = SubResource("AtlasTexture_d2sas")
+rarity = 2
+value = 240
+description = "Cast from the same gun."

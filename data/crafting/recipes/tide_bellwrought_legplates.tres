@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_0p0p7"]
+[ext_resource type="Resource" path="res://data/items/nadir_bar.tres" id="2_bd7mg"]
+[ext_resource type="Resource" path="res://data/items/glowkelp.tres" id="3_hray1"]
+[ext_resource type="Resource" path="res://data/items/aquamarine.tres" id="4_dlpbx"]
+[ext_resource type="Resource" path="res://data/items/bellwrought_legplates.tres" id="5_yxt47"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_wivms"]
+
+[sub_resource type="Resource" id="Resource_fvd2c"]
+script = ExtResource("1_0p0p7")
+item = ExtResource("2_bd7mg")
+count = 4
+
+[sub_resource type="Resource" id="Resource_kvgvh"]
+script = ExtResource("1_0p0p7")
+item = ExtResource("3_hray1")
+count = 5
+
+[sub_resource type="Resource" id="Resource_pi807"]
+script = ExtResource("1_0p0p7")
+item = ExtResource("4_dlpbx")
+
+[resource]
+script = ExtResource("6_wivms")
+id = &"tide_bellwrought_legplates"
+output = ExtResource("5_yxt47")
+ingredients = Array[ExtResource("1_0p0p7")]([SubResource("Resource_fvd2c"), SubResource("Resource_kvgvh"), SubResource("Resource_pi807")])
+gold_cost = 3200
+skill_level = 27
+xp = 3400

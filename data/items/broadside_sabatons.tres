@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_as5v4"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_1kmju"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_i5ykg"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_j8lkr"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_33kmx"]
+atlas = ExtResource("2_1kmju")
+region = Rect2(224, 5744, 16, 16)
+
+[sub_resource type="Resource" id="Resource_caqp0"]
+script = ExtResource("3_i5ykg")
+stat = &"defense"
+flat = 15.0
+
+[sub_resource type="Resource" id="Resource_dkap3"]
+script = ExtResource("3_i5ykg")
+stat = &"max_hp"
+flat = 12.0
+
+[resource]
+script = ExtResource("4_j8lkr")
+slot = 8
+modifiers = Array[ExtResource("3_i5ykg")]([SubResource("Resource_caqp0"), SubResource("Resource_dkap3")])
+affix_pool = ExtResource("1_as5v4")
+look = &"broadside_sabatons"
+tier = 4
+id = &"broadside_sabatons"
+display_name = "Broadside Sabatons"
+icon = SubResource("AtlasTexture_33kmx")
+rarity = 2
+value = 240
+description = "Stand fast, they said. So they did. So they are."

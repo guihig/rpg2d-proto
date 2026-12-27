@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_d4r4b"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_8qf4b"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_vohop"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_dkbss"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b33kr"]
+atlas = ExtResource("2_8qf4b")
+region = Rect2(64, 5728, 16, 16)
+
+[sub_resource type="Resource" id="Resource_kjklg"]
+script = ExtResource("3_vohop")
+stat = &"defense"
+flat = 9.0
+
+[sub_resource type="Resource" id="Resource_ji42w"]
+script = ExtResource("3_vohop")
+stat = &"max_hp"
+flat = 8.0
+
+[resource]
+script = ExtResource("4_dkbss")
+slot = 8
+modifiers = Array[ExtResource("3_vohop")]([SubResource("Resource_kjklg"), SubResource("Resource_ji42w")])
+affix_pool = ExtResource("1_d4r4b")
+look = &"reefwarden_sabatons"
+tier = 3
+id = &"reefwarden_sabatons"
+display_name = "Reefwarden Sabatons"
+icon = SubResource("AtlasTexture_b33kr")
+rarity = 2
+value = 180
+description = "You leave little gardens where you stand too long."

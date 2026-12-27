@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="FishingData" format=3]
+
+[ext_resource type="Resource" path="res://data/items/delvers_pack.tres" id="1_0lbrh"]
+[ext_resource type="Resource" path="res://data/items/jacinth.tres" id="2_k1uxm"]
+[ext_resource type="Resource" path="res://data/items/pearl_ray.tres" id="3_i5yra"]
+[ext_resource type="Script" path="res://src/items/fishing/fish_kind.gd" id="4_vquiy"]
+[ext_resource type="Resource" path="res://data/items/reef_wrasse.tres" id="5_wq2g1"]
+[ext_resource type="Script" path="res://src/items/fishing/fishing_data.gd" id="6_ah48k"]
+
+[sub_resource type="Resource" id="Resource_v55f3"]
+script = ExtResource("4_vquiy")
+item = ExtResource("5_wq2g1")
+skill_level = 17
+xp = 165
+weight = 30.0
+strength = 1.6
+
+[resource]
+script = ExtResource("6_ah48k")
+fight_chance = 0.2
+strength = 1.8
+others = Array[ExtResource("4_vquiy")]([SubResource("Resource_v55f3")])
+gold = Vector2i(80, 170)
+bag = ExtResource("1_0lbrh")
+id = &"fish_ray"
+display_name = "Pearl Ray"
+verb = "Fish"
+item = ExtResource("3_i5yra")
+max_yield = 1
+skill = &"fishing"
+skill_level = 19
+xp = 210
+tool = &"rod"
+gem = ExtResource("2_k1uxm")

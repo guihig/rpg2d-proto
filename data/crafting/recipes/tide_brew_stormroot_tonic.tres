@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_fkeio"]
+[ext_resource type="Resource" path="res://data/items/reefbloom.tres" id="2_x8a52"]
+[ext_resource type="Resource" path="res://data/items/stormroot_tonic.tres" id="3_o1sh0"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="4_5pvph"]
+
+[sub_resource type="Resource" id="Resource_qd4xi"]
+script = ExtResource("1_fkeio")
+item = ExtResource("2_x8a52")
+count = 4
+
+[resource]
+script = ExtResource("4_5pvph")
+id = &"tide_brew_stormroot_tonic"
+output = ExtResource("3_o1sh0")
+output_count = 2
+ingredients = Array[ExtResource("1_fkeio")]([SubResource("Resource_qd4xi")])
+gold_cost = 70
+skill = &"alchemy"
+skill_level = 14
+xp = 240

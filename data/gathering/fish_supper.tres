@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="FishingData" format=3]
+
+[ext_resource type="Resource" path="res://data/items/delvers_pack.tres" id="1_p11da"]
+[ext_resource type="Resource" path="res://data/items/aquamarine.tres" id="2_dulpx"]
+[ext_resource type="Resource" path="res://data/items/nobodys_supper.tres" id="3_es0tk"]
+[ext_resource type="Script" path="res://src/items/fishing/fish_kind.gd" id="4_8se3t"]
+[ext_resource type="Resource" path="res://data/items/rust_grouper.tres" id="5_mree1"]
+[ext_resource type="Script" path="res://src/items/fishing/fishing_data.gd" id="6_e51bl"]
+
+[sub_resource type="Resource" id="Resource_hx4oc"]
+script = ExtResource("4_8se3t")
+item = ExtResource("5_mree1")
+skill_level = 24
+xp = 300
+weight = 90.0
+strength = 1.8
+
+[resource]
+script = ExtResource("6_e51bl")
+fight_chance = 1.0
+strength = 2.6
+big_yield = 1
+others = Array[ExtResource("4_8se3t")]([SubResource("Resource_hx4oc")])
+gold = Vector2i(80, 170)
+bag = ExtResource("1_p11da")
+id = &"fish_supper"
+display_name = "Nobody's Supper"
+verb = "Fish"
+item = ExtResource("3_es0tk")
+max_yield = 1
+skill = &"fishing"
+skill_level = 26
+xp = 560
+tool = &"rod"
+gem = ExtResource("2_dulpx")

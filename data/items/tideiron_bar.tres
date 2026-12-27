@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="1_guvtt"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_8u8ks"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5ftvl"]
+atlas = ExtResource("1_guvtt")
+region = Rect2(128, 5648, 16, 16)
+
+[resource]
+script = ExtResource("2_8u8ks")
+id = &"tideiron_bar"
+display_name = "Tideiron Bar"
+icon = SubResource("AtlasTexture_5ftvl")
+rarity = 2
+stack_size = 99
+value = 128
+description = "It has finished rusting. All that is left is the part that wouldn't."

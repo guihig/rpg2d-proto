@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="1_h3vau"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_vh524"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1jiil"]
+atlas = ExtResource("1_h3vau")
+region = Rect2(128, 5488, 16, 16)
+
+[resource]
+script = ExtResource("2_vh524")
+id = &"pearl_cordial"
+display_name = "Pearl Cordial"
+icon = SubResource("AtlasTexture_1jiil")
+rarity = 3
+stack_size = 10
+value = 300
+description = "Restores 400 HP."
+heal_amount = 400

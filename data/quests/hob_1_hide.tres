@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_xnlk4"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_8w2ew"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="3_xyge1"]
+
+[sub_resource type="Resource" id="Resource_knmbx"]
+script = ExtResource("1_xnlk4")
+kind = 1
+target = &"seahorse_hide"
+count = 5
+label = "Seahorse hides"
+
+[resource]
+script = ExtResource("3_xyge1")
+id = &"hob_1_hide"
+title = "Something That Bends"
+giver = "Hob Fender"
+objectives = Array[ExtResource("1_xnlk4")]([SubResource("Resource_knmbx")])
+offer_lines = PackedStringArray("Ever tried to sit down in crab? No. That\'s why I\'m asking for seahorse.", "Five hides. They run in the Pearlfields.", "Nobody rides them any more, and it\'s gone to their heads.", "Skinning 19. Cut along the ridges. Across the ridges you\'ll be there all day.")
+reminder_lines = PackedStringArray("Five seahorse hides, from the Pearlfields. Skinning 19.")
+complete_lines = PackedStringArray("See how it curls? It\'ll do that on you, too. Very flattering at the waist.")
+reward_gold = 520
+reward_xp = 1500
+reward_gear_rarity = 2
+reward_gear_tier = 3
