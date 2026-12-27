@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_5fnbo"]
+[ext_resource type="Resource" path="res://data/items/wolfram_bar.tres" id="2_tl7ux"]
+[ext_resource type="Resource" path="res://data/items/glasswort.tres" id="3_xkwud"]
+[ext_resource type="Resource" path="res://data/items/red_gold_bar.tres" id="4_232vs"]
+[ext_resource type="Resource" path="res://data/items/long_harpoon.tres" id="5_agjck"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_oevb6"]
+
+[sub_resource type="Resource" id="Resource_dxo2s"]
+script = ExtResource("1_5fnbo")
+item = ExtResource("2_tl7ux")
+count = 4
+
+[sub_resource type="Resource" id="Resource_tebeb"]
+script = ExtResource("1_5fnbo")
+item = ExtResource("3_xkwud")
+count = 4
+
+[sub_resource type="Resource" id="Resource_v21pb"]
+script = ExtResource("1_5fnbo")
+item = ExtResource("4_232vs")
+
+[resource]
+script = ExtResource("6_oevb6")
+id = &"rime_long_harpoon"
+output = ExtResource("5_agjck")
+ingredients = Array[ExtResource("1_5fnbo")]([SubResource("Resource_dxo2s"), SubResource("Resource_tebeb"), SubResource("Resource_v21pb")])
+gold_cost = 560
+skill_level = 15
+xp = 680

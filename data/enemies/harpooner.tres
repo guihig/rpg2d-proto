@@ -1,0 +1,37 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Resource" path="res://data/loot_tables/harpooner.tres" id="1_4cy73"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_1ggur"]
+[ext_resource type="Resource" path="res://data/patterns/harpooner_cast.tres" id="3_1ggur"]
+[ext_resource type="Script" path="res://src/entities/enemies/enemy_data.gd" id="3_cmd0p"]
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="4_08p5v"]
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="5_rld5l"]
+
+[sub_resource type="Resource" id="Resource_8kxdg"]
+script = ExtResource("5_rld5l")
+max_hp = 474
+attack = 10
+defense = 7
+move_speed = 48.0
+crit_chance = 0.0
+
+[resource]
+script = ExtResource("3_cmd0p")
+id = &"harpooner"
+display_name = "Harpooner"
+roles = 2
+voice = &"folk"
+stats = SubResource("Resource_8kxdg")
+xp = 56
+skill_xp_scale = 0.16
+level = 18
+loot_table = ExtResource("1_4cy73")
+gold_min = 15
+gold_max = 30
+gold_chance = 0.55
+aggro_range = 170.0
+leash_range = 280.0
+attack_range = 165.0
+attack_cooldown = 1.8
+preferred_distance = 115.0
+patterns = Array[ExtResource("2_1ggur")]([ExtResource("3_1ggur")])

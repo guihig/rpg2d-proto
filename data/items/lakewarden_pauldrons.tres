@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_vi3g4"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_5rncw"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_5upwj"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_adt7q"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ube7i"]
+atlas = ExtResource("2_5rncw")
+region = Rect2(192, 5024, 16, 16)
+
+[sub_resource type="Resource" id="Resource_6w8te"]
+script = ExtResource("3_5upwj")
+stat = &"defense"
+flat = 9.0
+
+[sub_resource type="Resource" id="Resource_yjukx"]
+script = ExtResource("3_5upwj")
+stat = &"attack"
+flat = 2.0
+
+[resource]
+script = ExtResource("4_adt7q")
+slot = 4
+modifiers = Array[ExtResource("3_5upwj")]([SubResource("Resource_6w8te"), SubResource("Resource_yjukx")])
+affix_pool = ExtResource("1_vi3g4")
+look = &"lakewarden_pauldrons"
+tier = 3
+id = &"lakewarden_pauldrons"
+display_name = "Lakewarden Pauldrons"
+icon = SubResource("AtlasTexture_ube7i")
+rarity = 2
+value = 180
+description = "They ring a little when the ice moves."

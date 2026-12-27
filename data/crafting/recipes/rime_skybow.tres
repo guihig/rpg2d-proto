@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_kimeu"]
+[ext_resource type="Resource" path="res://data/items/kingsilver_bar.tres" id="2_e3qis"]
+[ext_resource type="Resource" path="res://data/items/skybloom.tres" id="3_igd3k"]
+[ext_resource type="Resource" path="res://data/items/jacinth.tres" id="4_uyvfg"]
+[ext_resource type="Resource" path="res://data/items/skybow.tres" id="5_j85hk"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_3tk3u"]
+
+[sub_resource type="Resource" id="Resource_47xaa"]
+script = ExtResource("1_kimeu")
+item = ExtResource("2_e3qis")
+count = 4
+
+[sub_resource type="Resource" id="Resource_01pyk"]
+script = ExtResource("1_kimeu")
+item = ExtResource("3_igd3k")
+count = 5
+
+[sub_resource type="Resource" id="Resource_7a04w"]
+script = ExtResource("1_kimeu")
+item = ExtResource("4_uyvfg")
+
+[resource]
+script = ExtResource("6_3tk3u")
+id = &"rime_skybow"
+output = ExtResource("5_j85hk")
+ingredients = Array[ExtResource("1_kimeu")]([SubResource("Resource_47xaa"), SubResource("Resource_01pyk"), SubResource("Resource_7a04w")])
+gold_cost = 1300
+skill_level = 19
+xp = 1200

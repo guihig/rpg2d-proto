@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_xa8lm"]
+[ext_resource type="Resource" path="res://data/items/kingsilver_bar.tres" id="2_5tlac"]
+[ext_resource type="Resource" path="res://data/items/skybloom.tres" id="3_sadds"]
+[ext_resource type="Resource" path="res://data/items/jacinth.tres" id="4_x22g3"]
+[ext_resource type="Resource" path="res://data/items/snowflake_wand.tres" id="5_nmruh"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_f876o"]
+
+[sub_resource type="Resource" id="Resource_peb28"]
+script = ExtResource("1_xa8lm")
+item = ExtResource("2_5tlac")
+count = 4
+
+[sub_resource type="Resource" id="Resource_3q826"]
+script = ExtResource("1_xa8lm")
+item = ExtResource("3_sadds")
+count = 5
+
+[sub_resource type="Resource" id="Resource_du5pa"]
+script = ExtResource("1_xa8lm")
+item = ExtResource("4_x22g3")
+
+[resource]
+script = ExtResource("6_f876o")
+id = &"rime_snowflake_wand"
+output = ExtResource("5_nmruh")
+ingredients = Array[ExtResource("1_xa8lm")]([SubResource("Resource_peb28"), SubResource("Resource_3q826"), SubResource("Resource_du5pa")])
+gold_cost = 1300
+skill_level = 19
+xp = 1200

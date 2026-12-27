@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="FishingData" format=3]
+
+[ext_resource type="Resource" path="res://data/items/delvers_pack.tres" id="1_i2ccv"]
+[ext_resource type="Resource" path="res://data/items/jacinth.tres" id="2_s3paj"]
+[ext_resource type="Resource" path="res://data/items/rime_char.tres" id="3_jtbrw"]
+[ext_resource type="Script" path="res://src/items/fishing/fish_kind.gd" id="4_yl4ym"]
+[ext_resource type="Script" path="res://src/items/fishing/fishing_data.gd" id="5_1rkj8"]
+
+[resource]
+script = ExtResource("5_1rkj8")
+fight_chance = 0.2
+strength = 1.6
+gold = Vector2i(55, 125)
+bag = ExtResource("1_i2ccv")
+id = &"fish_char"
+display_name = "Rime Char"
+verb = "Fish"
+item = ExtResource("3_jtbrw")
+max_yield = 1
+skill = &"fishing"
+skill_level = 14
+xp = 125
+tool = &"rod"
+gem = ExtResource("2_s3paj")

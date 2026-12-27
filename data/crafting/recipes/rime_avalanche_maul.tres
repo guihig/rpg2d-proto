@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_jlnmx"]
+[ext_resource type="Resource" path="res://data/items/kingsilver_bar.tres" id="2_oq2in"]
+[ext_resource type="Resource" path="res://data/items/skybloom.tres" id="3_yflua"]
+[ext_resource type="Resource" path="res://data/items/jacinth.tres" id="4_aqnvo"]
+[ext_resource type="Resource" path="res://data/items/avalanche_maul.tres" id="5_c7rkv"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_1pob0"]
+
+[sub_resource type="Resource" id="Resource_wybhm"]
+script = ExtResource("1_jlnmx")
+item = ExtResource("2_oq2in")
+count = 4
+
+[sub_resource type="Resource" id="Resource_p4spa"]
+script = ExtResource("1_jlnmx")
+item = ExtResource("3_yflua")
+count = 5
+
+[sub_resource type="Resource" id="Resource_72iku"]
+script = ExtResource("1_jlnmx")
+item = ExtResource("4_aqnvo")
+
+[resource]
+script = ExtResource("6_1pob0")
+id = &"rime_avalanche_maul"
+output = ExtResource("5_c7rkv")
+ingredients = Array[ExtResource("1_jlnmx")]([SubResource("Resource_wybhm"), SubResource("Resource_p4spa"), SubResource("Resource_72iku")])
+gold_cost = 1300
+skill_level = 19
+xp = 1200

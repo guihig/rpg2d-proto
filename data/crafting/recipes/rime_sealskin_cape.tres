@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_vru7j"]
+[ext_resource type="Resource" path="res://data/items/woolram_fleece.tres" id="2_rhact"]
+[ext_resource type="Resource" path="res://data/items/glasswort.tres" id="3_cbduq"]
+[ext_resource type="Resource" path="res://data/items/sealskin_cape.tres" id="4_jphnt"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="5_8rtm3"]
+
+[sub_resource type="Resource" id="Resource_g2kdj"]
+script = ExtResource("1_vru7j")
+item = ExtResource("2_rhact")
+count = 5
+
+[sub_resource type="Resource" id="Resource_mjheo"]
+script = ExtResource("1_vru7j")
+item = ExtResource("3_cbduq")
+count = 4
+
+[resource]
+script = ExtResource("5_8rtm3")
+id = &"rime_sealskin_cape"
+output = ExtResource("4_jphnt")
+ingredients = Array[ExtResource("1_vru7j")]([SubResource("Resource_g2kdj"), SubResource("Resource_mjheo")])
+gold_cost = 540
+skill = &"leatherworking"
+skill_level = 16
+xp = 660

@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_0226g"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_ga0yw"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_3iyqb"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_ir1bg"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5l52x"]
+atlas = ExtResource("2_ga0yw")
+region = Rect2(80, 5088, 16, 16)
+
+[sub_resource type="Resource" id="Resource_cyt25"]
+script = ExtResource("3_3iyqb")
+stat = &"crit_chance"
+flat = 0.05
+
+[resource]
+script = ExtResource("4_ir1bg")
+slot = 9
+weapon_type = &"bow"
+modifiers = Array[ExtResource("3_3iyqb")]([SubResource("Resource_cyt25")])
+shot_damage = 10
+affix_pool = ExtResource("1_0226g")
+tier = 3
+id = &"hushfeather_bow"
+display_name = "Hushfeather Bow"
+icon = SubResource("AtlasTexture_5l52x")
+rarity = 2
+value = 180
+description = "The string makes no sound. The other end does."

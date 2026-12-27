@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="LootTable" format=3]
+
+[ext_resource type="Script" path="res://src/items/loot_entry.gd" id="1_pipns"]
+[ext_resource type="Resource" path="res://data/loot_tables/potions_marches.tres" id="2_bdlwo"]
+[ext_resource type="Resource" path="res://data/loot_tables/gear_marches.tres" id="3_sb7ao"]
+[ext_resource type="Resource" path="res://data/items/hushmoss.tres" id="4_6t12n"]
+[ext_resource type="Script" path="res://src/items/loot_table.gd" id="5_ow42t"]
+
+[sub_resource type="Resource" id="Resource_2xi1b"]
+script = ExtResource("1_pipns")
+sub_table = ExtResource("2_bdlwo")
+weight = 3
+
+[sub_resource type="Resource" id="Resource_2w7rm"]
+script = ExtResource("1_pipns")
+sub_table = ExtResource("3_sb7ao")
+weight = 3
+
+[sub_resource type="Resource" id="Resource_xknw8"]
+script = ExtResource("1_pipns")
+item = ExtResource("4_6t12n")
+max_count = 2
+
+[resource]
+script = ExtResource("5_ow42t")
+nothing_weight = 13
+entries = Array[ExtResource("1_pipns")]([SubResource("Resource_2xi1b"), SubResource("Resource_2w7rm"), SubResource("Resource_xknw8")])

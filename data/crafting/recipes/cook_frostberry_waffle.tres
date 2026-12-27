@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_uh0cw"]
+[ext_resource type="Resource" path="res://data/items/frostberry.tres" id="2_yujeg"]
+[ext_resource type="Resource" path="res://data/items/sourmilk.tres" id="3_4ikjh"]
+[ext_resource type="Resource" path="res://data/items/flour.tres" id="4_vrus6"]
+[ext_resource type="Resource" path="res://data/items/frostberry_waffle.tres" id="5_jybhc"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_xs3vr"]
+
+[sub_resource type="Resource" id="Resource_pkw3w"]
+script = ExtResource("1_uh0cw")
+item = ExtResource("2_yujeg")
+count = 2
+
+[sub_resource type="Resource" id="Resource_cjwtn"]
+script = ExtResource("1_uh0cw")
+item = ExtResource("3_4ikjh")
+
+[sub_resource type="Resource" id="Resource_1q7c2"]
+script = ExtResource("1_uh0cw")
+item = ExtResource("4_vrus6")
+
+[resource]
+script = ExtResource("6_xs3vr")
+id = &"cook_frostberry_waffle"
+output = ExtResource("5_jybhc")
+ingredients = Array[ExtResource("1_uh0cw")]([SubResource("Resource_pkw3w"), SubResource("Resource_cjwtn"), SubResource("Resource_1q7c2")])
+skill = &"cooking"
+skill_level = 15
+xp = 102

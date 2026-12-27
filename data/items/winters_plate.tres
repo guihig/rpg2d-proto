@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="MealData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="1_nxkak"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="2_2058x"]
+[ext_resource type="Script" path="res://src/items/cooking/meal_data.gd" id="3_gbxx8"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u17gt"]
+atlas = ExtResource("1_nxkak")
+region = Rect2(144, 5104, 16, 16)
+
+[sub_resource type="Resource" id="Resource_rj1it"]
+script = ExtResource("2_2058x")
+stat = &"max_hp"
+flat = 19.0
+
+[sub_resource type="Resource" id="Resource_q7p7h"]
+script = ExtResource("2_2058x")
+stat = &"attack"
+flat = 4.0
+
+[sub_resource type="Resource" id="Resource_8rs2o"]
+script = ExtResource("2_2058x")
+stat = &"magic"
+flat = 4.0
+
+[resource]
+script = ExtResource("3_gbxx8")
+modifiers = Array[ExtResource("2_2058x")]([SubResource("Resource_rj1it"), SubResource("Resource_q7p7h"), SubResource("Resource_8rs2o")])
+id = &"winters_plate"
+display_name = "The Guest's Plate"
+icon = SubResource("AtlasTexture_u17gt")
+rarity = 3
+stack_size = 10
+value = 382
+description = "Set every night for forty years. He has never once said thank you."

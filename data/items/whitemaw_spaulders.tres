@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_v81du"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_2wndd"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_e0a0p"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_phwjm"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_iq73r"]
+atlas = ExtResource("2_2wndd")
+region = Rect2(16, 5056, 16, 16)
+
+[sub_resource type="Resource" id="Resource_hccjn"]
+script = ExtResource("3_e0a0p")
+stat = &"defense"
+flat = 8.0
+
+[sub_resource type="Resource" id="Resource_m3svr"]
+script = ExtResource("3_e0a0p")
+stat = &"attack"
+flat = 5.0
+
+[sub_resource type="Resource" id="Resource_vh0lr"]
+script = ExtResource("3_e0a0p")
+stat = &"crit_chance"
+flat = 0.02
+
+[resource]
+script = ExtResource("4_phwjm")
+slot = 4
+modifiers = Array[ExtResource("3_e0a0p")]([SubResource("Resource_hccjn"), SubResource("Resource_m3svr"), SubResource("Resource_vh0lr")])
+affix_pool = ExtResource("1_v81du")
+look = &"whitemaw_spaulders"
+tier = 3
+id = &"whitemaw_spaulders"
+display_name = "Whitemaw Spaulders"
+icon = SubResource("AtlasTexture_iq73r")
+rarity = 3
+value = 450
+description = "Still shrugs like a bear."

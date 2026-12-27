@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="SpellData" format=3]
+
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="1_6cldh"]
+
+[resource]
+script = ExtResource("1_6cldh")
+id = &"falling_sky"
+display_name = "Falling Sky"
+kind = 1
+cast_time = 1.6
+cooldown = 9.0
+reach = 155.0
+power = 2.2
+density = 1.35
+count = 7
+damage = 29
+spread = 50.0
+tint = Color(0.5, 1, 0.75, 1)

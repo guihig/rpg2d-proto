@@ -368,6 +368,44 @@ const BAKED: Array[Array] = [
 		[&"livery_wig", &"merchant_apron", &"dark_trousers", &"soft_shoes"]
 	],
 	["page_boy", [2, 2, 3, 4, 0], [&"livery_coat", &"levy_hose", &"livery_pumps"]],
+	# Thawmouth and the shelters of the Rimelands
+	[
+		"kettle_wife",
+		[2, 3, 2, 1, 2],
+		[&"stovewood_mantle", &"merchant_apron", &"travel_trousers", &"trail_boots"]
+	],
+	[
+		"ice_pilot",
+		[1, 1, 4, 3, 1],
+		[&"sealskin_cape", &"icebreaker_coat", &"dark_trousers", &"icebreaker_boots"]
+	],
+	["cold_smith", [2, 4, 0, 2, 0], [&"smith_apron", &"icebreaker_greaves", &"icebreaker_boots"]],
+	[
+		"furrier",
+		[1, 0, 4, 0, 3],
+		[&"snowdrift_cloak", &"stovewood_coat", &"patched_breeches", &"stovewood_boots"]
+	],
+	["bath_nurse", [3, 2, 3, 2, 1], [&"pilgrim_mantle", &"apprentice_robe", &"sandals"]],
+	[
+		"wood_boss",
+		[2, 5, 1, 1, 2],
+		[&"stovewood_cap", &"stovewood_coat", &"stovewood_trousers", &"stovewood_boots"]
+	],
+	[
+		"lake_fisher",
+		[1, 2, 2, 3, 0],
+		[&"sealskin_cape", &"hushfeather_vest", &"stovewood_trousers", &"stovewood_boots"]
+	],
+	[
+		"step_counter",
+		[2, 0, 4, 2, 1],
+		[&"pilgrim_hat", &"pilgrim_mantle", &"pilgrim_robe", &"pilgrim_sandals"]
+	],
+	[
+		"stove_keeper",
+		[3, 3, 4, 4, 2],
+		[&"whitemaw_spaulders", &"stovewood_coat", &"whitemaw_leggings", &"whitemaw_boots"]
+	],
 ]
 
 ## Icons of plain trousers and boots (on the body they are just recolored legs):

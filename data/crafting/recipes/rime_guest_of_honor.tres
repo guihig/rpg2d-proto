@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_fh3rg"]
+[ext_resource type="Resource" path="res://data/items/kingsilver_bar.tres" id="2_rfl5a"]
+[ext_resource type="Resource" path="res://data/items/skybloom.tres" id="3_e04gc"]
+[ext_resource type="Resource" path="res://data/items/jacinth.tres" id="4_ple0j"]
+[ext_resource type="Resource" path="res://data/items/guest_of_honor.tres" id="5_0tgs1"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_03p88"]
+
+[sub_resource type="Resource" id="Resource_o28wh"]
+script = ExtResource("1_fh3rg")
+item = ExtResource("2_rfl5a")
+count = 4
+
+[sub_resource type="Resource" id="Resource_xaerx"]
+script = ExtResource("1_fh3rg")
+item = ExtResource("3_e04gc")
+count = 5
+
+[sub_resource type="Resource" id="Resource_23j0p"]
+script = ExtResource("1_fh3rg")
+item = ExtResource("4_ple0j")
+
+[resource]
+script = ExtResource("6_03p88")
+id = &"rime_guest_of_honor"
+output = ExtResource("5_0tgs1")
+ingredients = Array[ExtResource("1_fh3rg")]([SubResource("Resource_o28wh"), SubResource("Resource_xaerx"), SubResource("Resource_23j0p")])
+gold_cost = 1300
+skill_level = 19
+xp = 1200

@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_ca8ut"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_sb442"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_1547s"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_tvbh6"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_57qg2"]
+atlas = ExtResource("2_sb442")
+region = Rect2(32, 5024, 16, 16)
+
+[sub_resource type="Resource" id="Resource_8de2w"]
+script = ExtResource("3_1547s")
+stat = &"defense"
+flat = 8.0
+
+[sub_resource type="Resource" id="Resource_55fl1"]
+script = ExtResource("3_1547s")
+stat = &"attack"
+flat = 3.0
+
+[sub_resource type="Resource" id="Resource_28g8e"]
+script = ExtResource("3_1547s")
+stat = &"max_hp"
+flat = 8.0
+
+[resource]
+script = ExtResource("4_tvbh6")
+slot = 5
+modifiers = Array[ExtResource("3_1547s")]([SubResource("Resource_8de2w"), SubResource("Resource_55fl1"), SubResource("Resource_28g8e")])
+affix_pool = ExtResource("1_ca8ut")
+look = &"stovewood_coat"
+tier = 3
+id = &"stovewood_coat"
+display_name = "Stovewood Coat"
+icon = SubResource("AtlasTexture_57qg2")
+rarity = 1
+value = 60
+description = "Red, so they can find you."

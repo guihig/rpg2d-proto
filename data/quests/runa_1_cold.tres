@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_w42xo"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_oanq0"]
+[ext_resource type="Resource" path="res://data/items/wolfram_bar.tres" id="3_gq8nl"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="4_8o7w4"]
+
+[sub_resource type="Resource" id="Resource_m2heu"]
+script = ExtResource("1_w42xo")
+kind = 1
+target = &"wolfram_ore"
+count = 6
+label = "Wolfram ore"
+
+[resource]
+script = ExtResource("4_8o7w4")
+id = &"runa_1_cold"
+title = "Cold Iron, Colder Smith"
+giver = "Runa Coldhammer"
+objectives = Array[ExtResource("1_w42xo")]([SubResource("Resource_m2heu")])
+offer_lines = PackedStringArray("You heat it, you hit it, you put it in the snow. The snow is the secret. Free snow!", "What isn\'t free is wolfram. Six chunks from the hills. Mining 15.", "The Marchers fought a war over it. Up here we just use it to hold doors shut.")
+reminder_lines = PackedStringArray("Six wolfram ore. The wooded hills south and west of town have some.")
+complete_lines = PackedStringArray("Listen to that ring. That\'s a door that stays shut. We need those.")
+reward_gold = 420
+reward_xp = 1000
+reward_items = Array[ExtResource("2_oanq0")]([ExtResource("3_gq8nl"), ExtResource("3_gq8nl")])
+reward_gear_rarity = 2
+reward_gear_tier = 3

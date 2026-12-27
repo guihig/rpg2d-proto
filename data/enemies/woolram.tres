@@ -1,0 +1,37 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Resource" path="res://data/loot_tables/woolram.tres" id="1_k86st"]
+[ext_resource type="Resource" path="res://data/gathering/body_woolram.tres" id="1_op28k"]
+[ext_resource type="Resource" path="res://data/items/mutton.tres" id="2_5ppbc"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_op28k"]
+[ext_resource type="Script" path="res://src/entities/enemies/enemy_data.gd" id="3_5ppbc"]
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="4_cd2ci"]
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="5_xgfn8"]
+
+[sub_resource type="Resource" id="Resource_gyskh"]
+script = ExtResource("5_xgfn8")
+max_hp = 351
+attack = 18
+defense = 9
+move_speed = 56.0
+crit_chance = 0.0
+
+[resource]
+script = ExtResource("3_5ppbc")
+id = &"woolram"
+display_name = "Woolram"
+stats = SubResource("Resource_gyskh")
+xp = 42
+skill_xp_scale = 0.17
+level = 14
+loot_table = ExtResource("1_k86st")
+gold_min = 10
+gold_max = 20
+gold_chance = 0.4
+carcass = ExtResource("1_op28k")
+food = ExtResource("2_5ppbc")
+food_chance = 0.5
+leash_range = 235.0
+attack_range = 88.0
+attack_cooldown = 1.6
+steady = true

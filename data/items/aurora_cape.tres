@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_5atab"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_nqqed"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_fvykj"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_o1ifs"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jsh78"]
+atlas = ExtResource("2_nqqed")
+region = Rect2(160, 5056, 16, 16)
+
+[sub_resource type="Resource" id="Resource_gecw6"]
+script = ExtResource("3_fvykj")
+stat = &"defense"
+flat = 9.0
+
+[sub_resource type="Resource" id="Resource_jumxb"]
+script = ExtResource("3_fvykj")
+stat = &"max_hp"
+flat = 18.0
+
+[sub_resource type="Resource" id="Resource_k6yyb"]
+script = ExtResource("3_fvykj")
+stat = &"crit_chance"
+flat = 0.02
+
+[resource]
+script = ExtResource("4_o1ifs")
+slot = 6
+modifiers = Array[ExtResource("3_fvykj")]([SubResource("Resource_gecw6"), SubResource("Resource_jumxb"), SubResource("Resource_k6yyb")])
+affix_pool = ExtResource("1_5atab")
+look = &"aurora_cape"
+tier = 3
+id = &"aurora_cape"
+display_name = "Aurora Cape"
+icon = SubResource("AtlasTexture_jsh78")
+rarity = 3
+value = 450
+description = "Moves when there is no wind. There is no wind indoors."

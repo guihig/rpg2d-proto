@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_0tprb"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_44ktr"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_rsci1"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_dkfw0"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0qhwg"]
+atlas = ExtResource("2_44ktr")
+region = Rect2(208, 5040, 16, 16)
+
+[sub_resource type="Resource" id="Resource_v3hqi"]
+script = ExtResource("3_rsci1")
+stat = &"defense"
+flat = 25.0
+
+[sub_resource type="Resource" id="Resource_nd65d"]
+script = ExtResource("3_rsci1")
+stat = &"attack"
+flat = 5.0
+
+[sub_resource type="Resource" id="Resource_quh4p"]
+script = ExtResource("3_rsci1")
+stat = &"max_hp"
+flat = 24.0
+
+[resource]
+script = ExtResource("4_dkfw0")
+slot = 5
+modifiers = Array[ExtResource("3_rsci1")]([SubResource("Resource_v3hqi"), SubResource("Resource_nd65d"), SubResource("Resource_quh4p")])
+affix_pool = ExtResource("1_0tprb")
+look = &"wintersteel_plate"
+tier = 3
+id = &"wintersteel_plate"
+display_name = "Wintersteel Plate"
+icon = SubResource("AtlasTexture_0qhwg")
+rarity = 3
+value = 450
+description = "Quenched once, forty years ago. Still quenching."

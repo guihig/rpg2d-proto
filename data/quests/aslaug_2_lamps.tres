@@ -1,0 +1,40 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_1pvsl"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_m4gac"]
+[ext_resource type="Resource" path="res://data/items/rimewine.tres" id="3_w2vdi"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="4_m4aia"]
+
+[sub_resource type="Resource" id="Resource_kaeem"]
+script = ExtResource("1_1pvsl")
+kind = 2
+target = &"the_breathing_hole"
+label = "Reach the Breathing Hole"
+
+[sub_resource type="Resource" id="Resource_kfv4j"]
+script = ExtResource("1_1pvsl")
+target = &"lampwidow"
+count = 5
+label = "Lamp Widows sent home"
+
+[sub_resource type="Resource" id="Resource_tl4g4"]
+script = ExtResource("1_1pvsl")
+target = &"harpooner"
+count = 5
+label = "Harpooners unbarbed"
+
+[resource]
+script = ExtResource("4_m4aia")
+id = &"aslaug_2_lamps"
+title = "One Lamp for Each Boat"
+giver = "Fisher Aslaug"
+objectives = Array[ExtResource("1_1pvsl")]([SubResource("Resource_kaeem"), SubResource("Resource_kfv4j"), SubResource("Resource_tl4g4")])
+requires = Array[StringName]([&"aslaug_1_tusks"])
+offer_lines = PackedStringArray("We hang a lamp for each boat that isn\'t back. It\'s nice. It\'s a nice custom.", "Some of them went out to look, with the lamps. They\'re still looking. For forty years.", "They keep the dead boats\' crews on their feet. Put out the light first, then the rest.", "And look into the Breathing Hole, east of here. It breathes. I\'d like to know who.")
+reminder_lines = PackedStringArray("East, to the Breathing Hole. Interrupt the widows, or they mend the harpooners.")
+complete_lines = PackedStringArray("In. And out. ...Yes, it does that. But it used to be slower.")
+reward_gold = 580
+reward_xp = 1650
+reward_items = Array[ExtResource("2_m4gac")]([ExtResource("3_w2vdi")])
+reward_gear_rarity = 2
+reward_gear_tier = 3

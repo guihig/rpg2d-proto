@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="1_ajtwc"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_ulv8r"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7r2nf"]
+atlas = ExtResource("1_ajtwc")
+region = Rect2(192, 5008, 16, 16)
+
+[resource]
+script = ExtResource("2_ulv8r")
+id = &"rime_char"
+display_name = "Rime Char"
+icon = SubResource("AtlasTexture_7r2nf")
+rarity = 1
+stack_size = 99
+value = 40
+description = "Red as a nose. It isn't cold. It just looks it."

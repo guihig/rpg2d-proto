@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_3i72k"]
+[ext_resource type="Resource" path="res://data/items/wolfram_bar.tres" id="2_g64sl"]
+[ext_resource type="Resource" path="res://data/items/frostberry.tres" id="3_uu1dc"]
+[ext_resource type="Resource" path="res://data/items/kindling_axe.tres" id="4_3on0e"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="5_fiwxl"]
+
+[sub_resource type="Resource" id="Resource_layql"]
+script = ExtResource("1_3i72k")
+item = ExtResource("2_g64sl")
+count = 2
+
+[sub_resource type="Resource" id="Resource_tq77d"]
+script = ExtResource("1_3i72k")
+item = ExtResource("3_uu1dc")
+count = 3
+
+[resource]
+script = ExtResource("5_fiwxl")
+id = &"rime_kindling_axe"
+output = ExtResource("4_3on0e")
+ingredients = Array[ExtResource("1_3i72k")]([SubResource("Resource_layql"), SubResource("Resource_tq77d")])
+gold_cost = 320
+skill_level = 13
+xp = 420

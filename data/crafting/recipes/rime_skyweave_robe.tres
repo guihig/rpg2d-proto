@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_kyarp"]
+[ext_resource type="Resource" path="res://data/items/spider_silk.tres" id="2_7w2ep"]
+[ext_resource type="Resource" path="res://data/items/skybloom.tres" id="3_qkvrg"]
+[ext_resource type="Resource" path="res://data/items/jacinth.tres" id="4_blwe3"]
+[ext_resource type="Resource" path="res://data/items/skyweave_robe.tres" id="5_w06vy"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_dwbe7"]
+
+[sub_resource type="Resource" id="Resource_37ebn"]
+script = ExtResource("1_kyarp")
+item = ExtResource("2_7w2ep")
+count = 34
+
+[sub_resource type="Resource" id="Resource_yjmmc"]
+script = ExtResource("1_kyarp")
+item = ExtResource("3_qkvrg")
+count = 8
+
+[sub_resource type="Resource" id="Resource_3xld5"]
+script = ExtResource("1_kyarp")
+item = ExtResource("4_blwe3")
+count = 2
+
+[resource]
+script = ExtResource("6_dwbe7")
+id = &"rime_skyweave_robe"
+output = ExtResource("5_w06vy")
+ingredients = Array[ExtResource("1_kyarp")]([SubResource("Resource_37ebn"), SubResource("Resource_yjmmc"), SubResource("Resource_3xld5")])
+gold_cost = 1680
+skill = &"leatherworking"
+skill_level = 21
+xp = 1495

@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="SeedData" format=3]
+
+[ext_resource type="Resource" path="res://data/items/skybloom.tres" id="1_3goxy"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_62krb"]
+[ext_resource type="Script" path="res://src/home/garden/seed_data.gd" id="3_qda4l"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ujig7"]
+atlas = ExtResource("2_62krb")
+region = Rect2(208, 5104, 16, 16)
+
+[resource]
+script = ExtResource("3_qda4l")
+plant_name = "Skybloom"
+crop = ExtResource("1_3goxy")
+level = 23
+xp = 390
+hours = 24.0
+lands = Array[StringName]([&"rimelands"])
+only_there = true
+young = Rect2(240, 2864, 16, 16)
+ripe = Rect2(48, 5008, 16, 16)
+id = &"seed_skybloom"
+display_name = "Skybloom Seeds"
+icon = SubResource("AtlasTexture_ujig7")
+stack_size = 99
+value = 4

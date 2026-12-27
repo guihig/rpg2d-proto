@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_10kay"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_qbtk8"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_sdo8l"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_ojqcd"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hbjwc"]
+atlas = ExtResource("2_qbtk8")
+region = Rect2(0, 5056, 16, 16)
+
+[sub_resource type="Resource" id="Resource_egpey"]
+script = ExtResource("3_sdo8l")
+stat = &"defense"
+flat = 8.0
+
+[sub_resource type="Resource" id="Resource_l4i3w"]
+script = ExtResource("3_sdo8l")
+stat = &"attack"
+flat = 4.0
+
+[sub_resource type="Resource" id="Resource_ir37y"]
+script = ExtResource("3_sdo8l")
+stat = &"crit_chance"
+flat = 0.05
+
+[resource]
+script = ExtResource("4_ojqcd")
+slot = 3
+modifiers = Array[ExtResource("3_sdo8l")]([SubResource("Resource_egpey"), SubResource("Resource_l4i3w"), SubResource("Resource_ir37y")])
+affix_pool = ExtResource("1_10kay")
+look = &"whitemaw_hood"
+tier = 3
+id = &"whitemaw_hood"
+display_name = "Whitemaw Hood"
+icon = SubResource("AtlasTexture_hbjwc")
+rarity = 3
+value = 450
+description = "You look out through the teeth."

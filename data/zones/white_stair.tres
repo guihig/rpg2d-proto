@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ZoneData" format=3]
+
+[ext_resource type="Script" path="res://src/world/overworld/zone_data.gd" id="1_incr4"]
+
+[resource]
+script = ExtResource("1_incr4")
+id = &"white_stair"
+display_name = "The White Stair"
+hearts = PackedVector3Array(-168, -10, 38, -166, -54, 42, -140, -84, 32)
+label = Vector2i(-186, -54)
+level_min = 20
+level_max = 23
+tint = Color(0.98, 0.96, 1, 1)
+fog = 0.3
+snow = 0.65

@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_g6a6m"]
+[ext_resource type="Resource" path="res://data/items/wolfram_bar.tres" id="2_kvmxr"]
+[ext_resource type="Resource" path="res://data/items/glasswort.tres" id="3_v33fh"]
+[ext_resource type="Resource" path="res://data/items/red_gold_bar.tres" id="4_io28l"]
+[ext_resource type="Resource" path="res://data/items/fishermans_rod.tres" id="5_a7j80"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_llf7q"]
+
+[sub_resource type="Resource" id="Resource_nuljh"]
+script = ExtResource("1_g6a6m")
+item = ExtResource("2_kvmxr")
+count = 4
+
+[sub_resource type="Resource" id="Resource_plg8m"]
+script = ExtResource("1_g6a6m")
+item = ExtResource("3_v33fh")
+count = 4
+
+[sub_resource type="Resource" id="Resource_1jhlj"]
+script = ExtResource("1_g6a6m")
+item = ExtResource("4_io28l")
+
+[resource]
+script = ExtResource("6_llf7q")
+id = &"rime_fishermans_rod"
+output = ExtResource("5_a7j80")
+ingredients = Array[ExtResource("1_g6a6m")]([SubResource("Resource_nuljh"), SubResource("Resource_plg8m"), SubResource("Resource_1jhlj")])
+gold_cost = 560
+skill_level = 15
+xp = 680

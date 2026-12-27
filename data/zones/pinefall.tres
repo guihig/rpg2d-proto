@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ZoneData" format=3]
+
+[ext_resource type="Script" path="res://src/world/overworld/zone_data.gd" id="1_fdsd4"]
+
+[resource]
+script = ExtResource("1_fdsd4")
+id = &"pinefall"
+display_name = "Pinefall"
+hearts = PackedVector3Array(8, 14, 36, -14, 20, 42, -60, 36, 44, -108, 42, 38)
+label = Vector2i(-60, 48)
+level_min = 14
+level_max = 17
+tint = Color(0.94, 0.97, 1.04, 1)
+snow = 0.35

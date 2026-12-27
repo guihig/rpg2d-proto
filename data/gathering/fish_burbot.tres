@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="FishingData" format=3]
+
+[ext_resource type="Resource" path="res://data/items/delvers_pack.tres" id="1_advr1"]
+[ext_resource type="Resource" path="res://data/items/jacinth.tres" id="2_t64uc"]
+[ext_resource type="Resource" path="res://data/items/lamp_burbot.tres" id="3_hk47j"]
+[ext_resource type="Script" path="res://src/items/fishing/fish_kind.gd" id="4_y7ofl"]
+[ext_resource type="Resource" path="res://data/items/old_frostbeard.tres" id="5_h0eq8"]
+[ext_resource type="Script" path="res://src/items/fishing/fishing_data.gd" id="6_hbchn"]
+
+[sub_resource type="Resource" id="Resource_g5awd"]
+script = ExtResource("4_y7ofl")
+item = ExtResource("5_h0eq8")
+skill_level = 22
+xp = 500
+weight = 12.0
+strength = 2.5
+
+[resource]
+script = ExtResource("6_hbchn")
+fight_chance = 0.25
+strength = 1.7
+others = Array[ExtResource("4_y7ofl")]([SubResource("Resource_g5awd")])
+gold = Vector2i(55, 125)
+bag = ExtResource("1_advr1")
+id = &"fish_burbot"
+display_name = "Lamp Burbot"
+verb = "Fish"
+item = ExtResource("3_hk47j")
+max_yield = 1
+skill = &"fishing"
+skill_level = 20
+xp = 215
+tool = &"rod"
+gem = ExtResource("2_t64uc")

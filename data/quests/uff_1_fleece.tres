@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_afu2b"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_q300o"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="3_n5cic"]
+
+[sub_resource type="Resource" id="Resource_cqol4"]
+script = ExtResource("1_afu2b")
+kind = 1
+target = &"woolram_fleece"
+count = 5
+label = "Woolram fleeces"
+
+[resource]
+script = ExtResource("3_n5cic")
+id = &"uff_1_fleece"
+title = "A Coat Is a Conversation"
+giver = "Grandfather Uff"
+objectives = Array[ExtResource("1_afu2b")]([SubResource("Resource_cqol4")])
+offer_lines = PackedStringArray("Seventy winters. Well. One winter, seventy years. That\'s how it feels.", "You know how I got to seventy? Coats. Five woolram fleeces, and I\'ll show you.", "Take it off in one piece. If you hear bleating, you were too early.")
+reminder_lines = PackedStringArray("Five woolram fleeces. Skinning 14 will do it.")
+complete_lines = PackedStringArray("Feel that! Now put your face in it. Everybody does. Go on, I\'ll look away.")
+reward_gold = 330
+reward_xp = 840
+reward_gear_rarity = 1
+reward_gear_tier = 3

@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="1_n8vvi"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_8jei8"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tk6vk"]
+atlas = ExtResource("1_n8vvi")
+region = Rect2(128, 5008, 16, 16)
+
+[resource]
+script = ExtResource("2_8jei8")
+id = &"rimewine"
+display_name = "Rimewine"
+icon = SubResource("AtlasTexture_tk6vk")
+rarity = 3
+stack_size = 10
+value = 200
+description = "Restores 260 HP."
+heal_amount = 260

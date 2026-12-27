@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_mefjn"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_510wf"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_inlvb"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_7wcnu"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t7ja8"]
+atlas = ExtResource("2_510wf")
+region = Rect2(96, 5024, 16, 16)
+
+[sub_resource type="Resource" id="Resource_y5n7d"]
+script = ExtResource("3_inlvb")
+stat = &"defense"
+flat = 7.0
+
+[resource]
+script = ExtResource("4_7wcnu")
+slot = 4
+modifiers = Array[ExtResource("3_inlvb")]([SubResource("Resource_y5n7d")])
+affix_pool = ExtResource("1_mefjn")
+look = &"icebreaker_pauldrons"
+tier = 3
+id = &"icebreaker_pauldrons"
+display_name = "Icebreaker Pauldrons"
+icon = SubResource("AtlasTexture_t7ja8")
+rarity = 1
+value = 60
+description = "For leaning on a stuck ship."

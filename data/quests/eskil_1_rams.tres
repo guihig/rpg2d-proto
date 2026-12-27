@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_os2gf"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_5uqlr"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="3_1knse"]
+
+[sub_resource type="Resource" id="Resource_gqn5q"]
+script = ExtResource("1_os2gf")
+target = &"woolram"
+count = 8
+label = "Woolrams turned back"
+
+[resource]
+script = ExtResource("3_1knse")
+id = &"eskil_1_rams"
+title = "Heads Down"
+giver = "Harbormaster Eskil"
+objectives = Array[ExtResource("1_os2gf")]([SubResource("Resource_gqn5q")])
+offer_lines = PackedStringArray("Welcome to Thawmouth! Hot water, cold everything else. Mind the sheep.", "They\'re not sheep. They\'re woolrams, and they\'ve decided the pier is theirs.", "Eight, please. They look at you, they put the head down, and then you step aside.")
+reminder_lines = PackedStringArray("Eight woolrams, in the woods west of town. Step aside, then swing.")
+complete_lines = PackedStringArray("The pier is ours again! ...No, there\'s one. That one can stay. That one\'s polite.")
+reward_gold = 300
+reward_xp = 820
+reward_gear_rarity = 1
+reward_gear_tier = 3

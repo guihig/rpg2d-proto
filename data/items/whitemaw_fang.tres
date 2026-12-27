@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_lb424"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_ter2l"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_xbn35"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_ny2b0"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_al1un"]
+atlas = ExtResource("2_ter2l")
+region = Rect2(176, 5088, 16, 16)
+
+[sub_resource type="Resource" id="Resource_0thok"]
+script = ExtResource("3_xbn35")
+stat = &"attack"
+flat = 22.0
+
+[sub_resource type="Resource" id="Resource_wab5i"]
+script = ExtResource("3_xbn35")
+stat = &"crit_chance"
+flat = 0.08
+
+[sub_resource type="Resource" id="Resource_eut5l"]
+script = ExtResource("3_xbn35")
+stat = &"crit_multiplier"
+flat = 0.2
+
+[resource]
+script = ExtResource("4_ny2b0")
+weapon_type = &"dagger"
+modifiers = Array[ExtResource("3_xbn35")]([SubResource("Resource_0thok"), SubResource("Resource_wab5i"), SubResource("Resource_eut5l")])
+affix_pool = ExtResource("1_lb424")
+tier = 3
+id = &"whitemaw_fang"
+display_name = "Whitemaw Fang"
+icon = SubResource("AtlasTexture_al1un")
+rarity = 3
+value = 450
+description = "The bear has others."

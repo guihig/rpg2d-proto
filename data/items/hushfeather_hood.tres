@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_06mr5"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_ql4da"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_vkrnj"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_hmfxe"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_drt4c"]
+atlas = ExtResource("2_ql4da")
+region = Rect2(0, 5040, 16, 16)
+
+[sub_resource type="Resource" id="Resource_w6syb"]
+script = ExtResource("3_vkrnj")
+stat = &"defense"
+flat = 6.0
+
+[sub_resource type="Resource" id="Resource_b05ok"]
+script = ExtResource("3_vkrnj")
+stat = &"attack"
+flat = 3.0
+
+[sub_resource type="Resource" id="Resource_307m5"]
+script = ExtResource("3_vkrnj")
+stat = &"crit_chance"
+flat = 0.04
+
+[resource]
+script = ExtResource("4_hmfxe")
+slot = 3
+modifiers = Array[ExtResource("3_vkrnj")]([SubResource("Resource_w6syb"), SubResource("Resource_b05ok"), SubResource("Resource_307m5")])
+affix_pool = ExtResource("1_06mr5")
+look = &"hushfeather_hood"
+tier = 3
+id = &"hushfeather_hood"
+display_name = "Hushfeather Hood"
+icon = SubResource("AtlasTexture_drt4c")
+rarity = 2
+value = 180
+description = "It blinks when you do not."

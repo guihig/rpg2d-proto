@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_4mxrr"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_itp0k"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="3_yv646"]
+
+[sub_resource type="Resource" id="Resource_6fffq"]
+script = ExtResource("1_4mxrr")
+target = &"snowmaw"
+count = 6
+label = "Snowmaws felled"
+
+[resource]
+script = ExtResource("3_yv646")
+id = &"yrsa_1_maws"
+title = "Wood for the Last Stove"
+giver = "Stove-Keeper Yrsa"
+objectives = Array[ExtResource("1_4mxrr")]([SubResource("Resource_6fffq")])
+offer_lines = PackedStringArray("Shut the... thank you. Nobody ever shuts it. This is the last stove before the end.", "Eleven woodcutters went out since autumn. The snowmaws are very fat this year.", "Six of them. You see them when they want you to. Step out of the jump, not back from it.")
+reminder_lines = PackedStringArray("Six snowmaws, on the black rock around Lastfire. Sidestep the pounce.")
+complete_lines = PackedStringArray("Three logs, a boot and a mitten. That\'ll burn till morning. All of it will.")
+reward_gold = 780
+reward_xp = 2250
+reward_gear_rarity = 2
+reward_gear_tier = 3

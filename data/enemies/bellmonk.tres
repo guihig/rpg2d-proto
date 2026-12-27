@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Resource" path="res://data/loot_tables/bellmonk.tres" id="1_r0b2c"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_r51r4"]
+[ext_resource type="Script" path="res://src/entities/enemies/enemy_data.gd" id="3_kl545"]
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="4_ydb7y"]
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="5_uvmls"]
+[ext_resource type="Resource" path="res://data/spells/avalanche.tres" id="5_ydb7y"]
+[ext_resource type="Resource" path="res://data/spells/peal.tres" id="6_uvmls"]
+[ext_resource type="Resource" path="res://data/spells/chime.tres" id="7_ufdmo"]
+
+[sub_resource type="Resource" id="Resource_ufdmo"]
+script = ExtResource("5_uvmls")
+max_hp = 686
+attack = 13
+defense = 9
+move_speed = 40.0
+crit_chance = 0.0
+
+[resource]
+script = ExtResource("3_kl545")
+id = &"bellmonk"
+display_name = "Bellmonk"
+roles = 4
+voice = &"folk"
+stats = SubResource("Resource_ufdmo")
+xp = 85
+skill_xp_scale = 0.13
+level = 22
+loot_table = ExtResource("1_r0b2c")
+gold_min = 20
+gold_max = 38
+gold_chance = 0.55
+aggro_range = 160.0
+leash_range = 265.0
+attack_range = 146.0
+attack_cooldown = 1.5
+preferred_distance = 102.0
+spells = Array[ExtResource("4_ydb7y")]([ExtResource("5_ydb7y"), ExtResource("6_uvmls"), ExtResource("7_ufdmo")])

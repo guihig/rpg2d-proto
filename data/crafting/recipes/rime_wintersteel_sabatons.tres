@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_w4co6"]
+[ext_resource type="Resource" path="res://data/items/kingsilver_bar.tres" id="2_5ykgh"]
+[ext_resource type="Resource" path="res://data/items/skybloom.tres" id="3_rwtlf"]
+[ext_resource type="Resource" path="res://data/items/jacinth.tres" id="4_lt0pm"]
+[ext_resource type="Resource" path="res://data/items/wintersteel_sabatons.tres" id="5_oaq5c"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_sbm2v"]
+
+[sub_resource type="Resource" id="Resource_d62xw"]
+script = ExtResource("1_w4co6")
+item = ExtResource("2_5ykgh")
+count = 4
+
+[sub_resource type="Resource" id="Resource_ouibp"]
+script = ExtResource("1_w4co6")
+item = ExtResource("3_rwtlf")
+count = 5
+
+[sub_resource type="Resource" id="Resource_kx278"]
+script = ExtResource("1_w4co6")
+item = ExtResource("4_lt0pm")
+
+[resource]
+script = ExtResource("6_sbm2v")
+id = &"rime_wintersteel_sabatons"
+output = ExtResource("5_oaq5c")
+ingredients = Array[ExtResource("1_w4co6")]([SubResource("Resource_d62xw"), SubResource("Resource_ouibp"), SubResource("Resource_kx278")])
+gold_cost = 1300
+skill_level = 19
+xp = 1200

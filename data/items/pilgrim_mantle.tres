@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_vr6ua"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_twytl"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_n2i85"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_ycdwv"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_noxco"]
+atlas = ExtResource("2_twytl")
+region = Rect2(96, 5040, 16, 16)
+
+[sub_resource type="Resource" id="Resource_e54gg"]
+script = ExtResource("3_n2i85")
+stat = &"magic"
+flat = 3.0
+
+[sub_resource type="Resource" id="Resource_mdayw"]
+script = ExtResource("3_n2i85")
+stat = &"defense"
+flat = 5.0
+
+[resource]
+script = ExtResource("4_ycdwv")
+slot = 4
+modifiers = Array[ExtResource("3_n2i85")]([SubResource("Resource_e54gg"), SubResource("Resource_mdayw")])
+affix_pool = ExtResource("1_vr6ua")
+look = &"pilgrim_mantle"
+tier = 3
+id = &"pilgrim_mantle"
+display_name = "Pilgrim Mantle"
+icon = SubResource("AtlasTexture_noxco")
+rarity = 2
+value = 180
+description = "Given at the first step, returned at the last."

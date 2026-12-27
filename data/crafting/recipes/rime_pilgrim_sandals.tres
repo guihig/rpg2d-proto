@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_l5w7s"]
+[ext_resource type="Resource" path="res://data/items/spider_silk.tres" id="2_t7goy"]
+[ext_resource type="Resource" path="res://data/items/glasswort.tres" id="3_glnkc"]
+[ext_resource type="Resource" path="res://data/items/spirit_shard.tres" id="4_4ogev"]
+[ext_resource type="Resource" path="res://data/items/pilgrim_sandals.tres" id="5_6pstc"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_k1hch"]
+
+[sub_resource type="Resource" id="Resource_e1ba2"]
+script = ExtResource("1_l5w7s")
+item = ExtResource("2_t7goy")
+count = 11
+
+[sub_resource type="Resource" id="Resource_b6y06"]
+script = ExtResource("1_l5w7s")
+item = ExtResource("3_glnkc")
+count = 3
+
+[sub_resource type="Resource" id="Resource_82rts"]
+script = ExtResource("1_l5w7s")
+item = ExtResource("4_4ogev")
+count = 2
+
+[resource]
+script = ExtResource("6_k1hch")
+id = &"rime_pilgrim_sandals"
+output = ExtResource("5_6pstc")
+ingredients = Array[ExtResource("1_l5w7s")]([SubResource("Resource_e1ba2"), SubResource("Resource_b6y06"), SubResource("Resource_82rts")])
+gold_cost = 540
+skill = &"leatherworking"
+skill_level = 16
+xp = 660

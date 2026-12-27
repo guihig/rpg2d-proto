@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_pcanc"]
+[ext_resource type="Resource" path="res://data/items/wolfram_bar.tres" id="2_h720a"]
+[ext_resource type="Resource" path="res://data/items/frostberry.tres" id="3_k3e6e"]
+[ext_resource type="Resource" path="res://data/items/trappers_crossbow.tres" id="4_swj67"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="5_d4bti"]
+
+[sub_resource type="Resource" id="Resource_wq2ks"]
+script = ExtResource("1_pcanc")
+item = ExtResource("2_h720a")
+count = 2
+
+[sub_resource type="Resource" id="Resource_jpd5b"]
+script = ExtResource("1_pcanc")
+item = ExtResource("3_k3e6e")
+count = 3
+
+[resource]
+script = ExtResource("5_d4bti")
+id = &"rime_trappers_crossbow"
+output = ExtResource("4_swj67")
+ingredients = Array[ExtResource("1_pcanc")]([SubResource("Resource_wq2ks"), SubResource("Resource_jpd5b")])
+gold_cost = 320
+skill_level = 13
+xp = 420

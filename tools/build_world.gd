@@ -20,6 +20,7 @@ const LAYOUTS: Dictionary[StringName, GDScript] = {
 	&"skerrows": preload("res://tools/content/skerry_layout.gd"),
 	&"greenmaw": preload("res://tools/content/maw_layout.gd"),
 	&"russet_marches": preload("res://tools/content/marches_layout.gd"),
+	&"rimelands": preload("res://tools/content/rime_layout.gd"),
 	&"midwater": preload("res://tools/content/midwater_layout.gd"),
 }
 

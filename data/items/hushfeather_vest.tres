@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_wkfol"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_pgq0v"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_fg0pv"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_dm3fd"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_in3g2"]
+atlas = ExtResource("2_pgq0v")
+region = Rect2(32, 5040, 16, 16)
+
+[sub_resource type="Resource" id="Resource_rxpm7"]
+script = ExtResource("3_fg0pv")
+stat = &"defense"
+flat = 13.0
+
+[sub_resource type="Resource" id="Resource_uv7ds"]
+script = ExtResource("3_fg0pv")
+stat = &"attack"
+flat = 5.0
+
+[sub_resource type="Resource" id="Resource_gb1sq"]
+script = ExtResource("3_fg0pv")
+stat = &"max_hp"
+flat = 10.0
+
+[resource]
+script = ExtResource("4_dm3fd")
+slot = 5
+modifiers = Array[ExtResource("3_fg0pv")]([SubResource("Resource_rxpm7"), SubResource("Resource_uv7ds"), SubResource("Resource_gb1sq")])
+affix_pool = ExtResource("1_wkfol")
+look = &"hushfeather_vest"
+tier = 3
+id = &"hushfeather_vest"
+display_name = "Hushfeather Vest"
+icon = SubResource("AtlasTexture_in3g2")
+rarity = 2
+value = 180
+description = "White on white on white."

@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_gxoy8"]
+[ext_resource type="Resource" path="res://data/items/woolram_fleece.tres" id="2_trpbt"]
+[ext_resource type="Resource" path="res://data/items/frostberry.tres" id="3_v3jme"]
+[ext_resource type="Resource" path="res://data/items/stovewood_trousers.tres" id="4_ffmnm"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="5_vmwq7"]
+
+[sub_resource type="Resource" id="Resource_g7wng"]
+script = ExtResource("1_gxoy8")
+item = ExtResource("2_trpbt")
+count = 5
+
+[sub_resource type="Resource" id="Resource_ch7h4"]
+script = ExtResource("1_gxoy8")
+item = ExtResource("3_v3jme")
+count = 2
+
+[resource]
+script = ExtResource("5_vmwq7")
+id = &"rime_stovewood_trousers"
+output = ExtResource("4_ffmnm")
+ingredients = Array[ExtResource("1_gxoy8")]([SubResource("Resource_g7wng"), SubResource("Resource_ch7h4")])
+gold_cost = 300
+skill = &"leatherworking"
+skill_level = 14
+xp = 400

@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_vl574"]
+[ext_resource type="Resource" path="res://data/items/glasswort.tres" id="2_4bn5u"]
+[ext_resource type="Resource" path="res://data/items/frostberry.tres" id="3_5wvac"]
+[ext_resource type="Resource" path="res://data/items/rimewine.tres" id="4_oohit"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="5_0bvjm"]
+
+[sub_resource type="Resource" id="Resource_yft2j"]
+script = ExtResource("1_vl574")
+item = ExtResource("2_4bn5u")
+count = 3
+
+[sub_resource type="Resource" id="Resource_2ei2s"]
+script = ExtResource("1_vl574")
+item = ExtResource("3_5wvac")
+count = 2
+
+[resource]
+script = ExtResource("5_0bvjm")
+id = &"rime_brew_rimewine"
+output = ExtResource("4_oohit")
+output_count = 2
+ingredients = Array[ExtResource("1_vl574")]([SubResource("Resource_yft2j"), SubResource("Resource_2ei2s")])
+gold_cost = 90
+skill = &"alchemy"
+skill_level = 16
+xp = 300

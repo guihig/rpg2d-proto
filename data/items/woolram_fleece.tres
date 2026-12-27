@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="1_gn76w"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_54buc"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ildva"]
+atlas = ExtResource("1_gn76w")
+region = Rect2(160, 5008, 16, 16)
+
+[resource]
+script = ExtResource("2_54buc")
+id = &"woolram_fleece"
+display_name = "Woolram Fleece"
+icon = SubResource("AtlasTexture_ildva")
+rarity = 1
+stack_size = 99
+value = 38
+description = "Still warm. Still annoyed."

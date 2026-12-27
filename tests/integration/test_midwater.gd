@@ -119,7 +119,7 @@ func test_midwater_has_what_a_city_needs() -> void:
 		for recipe: RecipeData in screen.book.recipes:
 			assert_false(made.has(recipe.output.id), "%s is listed once" % recipe.output.id)
 			made[recipe.output.id] = true
-		for town: String in ["haven", "amber", "skerry", "maw", "marches"]:
+		for town: String in ["haven", "amber", "skerry", "maw", "marches", "rime"]:
 			var book: RecipeBook = load(
 				"res://data/crafting/%s_%s.tres" % [town, bench_name.to_lower()]
 			)

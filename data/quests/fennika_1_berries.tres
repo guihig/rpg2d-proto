@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_y10ud"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_dyl3v"]
+[ext_resource type="Resource" path="res://data/items/stormroot_tonic.tres" id="3_oiits"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="4_ncl33"]
+
+[sub_resource type="Resource" id="Resource_df5pq"]
+script = ExtResource("1_y10ud")
+kind = 1
+target = &"frostberry"
+count = 5
+label = "Frostberries"
+
+[resource]
+script = ExtResource("4_ncl33")
+id = &"fennika_1_berries"
+title = "Tastes of July"
+giver = "Sister Fennika"
+objectives = Array[ExtResource("1_y10ud")]([SubResource("Resource_df5pq")])
+offer_lines = PackedStringArray("Tongue out. Hmm. Blue. Everybody\'s is, don\'t worry about it.", "Frostberries, five. They\'re the only thing out there that\'s warmer than it looks.", "Herbalism 14. Don\'t eat them on the way, you\'ll be no use to anyone till summer.")
+reminder_lines = PackedStringArray("Five frostberries, by the road through Pinefall.")
+complete_lines = PackedStringArray("You ate one. No, it\'s fine. What was it like? ...July. Yes. I\'d forgotten the bees.")
+reward_gold = 300
+reward_xp = 780
+reward_items = Array[ExtResource("2_dyl3v")]([ExtResource("3_oiits"), ExtResource("3_oiits")])
+reward_gear_tier = 3

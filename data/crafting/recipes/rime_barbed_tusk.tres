@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_8ipwn"]
+[ext_resource type="Resource" path="res://data/items/wolfram_bar.tres" id="2_6txca"]
+[ext_resource type="Resource" path="res://data/items/glasswort.tres" id="3_pqlrn"]
+[ext_resource type="Resource" path="res://data/items/red_gold_bar.tres" id="4_3fdo3"]
+[ext_resource type="Resource" path="res://data/items/barbed_tusk.tres" id="5_nypf2"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_f4vy0"]
+
+[sub_resource type="Resource" id="Resource_qmvcq"]
+script = ExtResource("1_8ipwn")
+item = ExtResource("2_6txca")
+count = 4
+
+[sub_resource type="Resource" id="Resource_mo4pw"]
+script = ExtResource("1_8ipwn")
+item = ExtResource("3_pqlrn")
+count = 4
+
+[sub_resource type="Resource" id="Resource_re655"]
+script = ExtResource("1_8ipwn")
+item = ExtResource("4_3fdo3")
+
+[resource]
+script = ExtResource("6_f4vy0")
+id = &"rime_barbed_tusk"
+output = ExtResource("5_nypf2")
+ingredients = Array[ExtResource("1_8ipwn")]([SubResource("Resource_qmvcq"), SubResource("Resource_mo4pw"), SubResource("Resource_re655")])
+gold_cost = 560
+skill_level = 15
+xp = 680

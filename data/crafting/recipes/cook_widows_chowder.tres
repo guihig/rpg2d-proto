@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_aknsd"]
+[ext_resource type="Resource" path="res://data/items/glass_pike.tres" id="2_belcd"]
+[ext_resource type="Resource" path="res://data/items/sourmilk.tres" id="3_7hrw5"]
+[ext_resource type="Resource" path="res://data/items/onion.tres" id="4_migw7"]
+[ext_resource type="Resource" path="res://data/items/widows_chowder.tres" id="5_vjvvl"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_as76n"]
+
+[sub_resource type="Resource" id="Resource_mdao0"]
+script = ExtResource("1_aknsd")
+item = ExtResource("2_belcd")
+
+[sub_resource type="Resource" id="Resource_ib25e"]
+script = ExtResource("1_aknsd")
+item = ExtResource("3_7hrw5")
+
+[sub_resource type="Resource" id="Resource_od8ir"]
+script = ExtResource("1_aknsd")
+item = ExtResource("4_migw7")
+
+[resource]
+script = ExtResource("6_as76n")
+id = &"cook_widows_chowder"
+output = ExtResource("5_vjvvl")
+ingredients = Array[ExtResource("1_aknsd")]([SubResource("Resource_mdao0"), SubResource("Resource_ib25e"), SubResource("Resource_od8ir")])
+skill = &"cooking"
+skill_level = 20
+xp = 132
