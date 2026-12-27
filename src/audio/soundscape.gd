@@ -81,6 +81,7 @@ const PLACES: Dictionary[StringName, Array] = {
 	&"winter": [&"cave", &"deep", &"stone"],
 	&"liner": [&"deep", &"deep", &"stone"],
 	&"drain": [&"deep", &"deep", &"stone"],
+	&"chrysalis": [&"cave", &"cave", &"grass"],
 }
 ## Places that play another place's piece.
 const SHARED: Dictionary[StringName, StringName] = {

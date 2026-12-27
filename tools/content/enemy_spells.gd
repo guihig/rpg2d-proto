@@ -535,6 +535,13 @@ const SPELLS: Dictionary[StringName, Array] = {
 		["hiss", "Hiss", BOLTS, 1.0, 0.0, {"pattern": "valve_hiss"}],
 	],
 	&"old_clog": [["clog_hatching", "Backing Up", SPECIAL, 1.8, 0.0, {}]],
+	&"dust_reader":
+	[
+		["read_the_wings", "Read the Wings", MEND, 1.9, 9.0, {"heal_share": 0.6, "reach": 140.0}],
+		["dustfall", "Dustfall", BOLTS, 1.6, 6.0, {"pattern": "reader_dustfall"}],
+		["scales", "Loose Scales", BOLTS, 1.0, 0.0, {"pattern": "reader_scales"}],
+	],
+	&"silk_cocoon": [["cocoon_hatching", "Splitting", SPECIAL, 1.8, 0.0, {}]],
 }
 ## Boss id -> its attacks with a cast bar: [attack, name, cast seconds, breakable].
 const BOSS_CASTS: Dictionary[StringName, Array] = {
@@ -793,5 +800,26 @@ const BOSS_CASTS: Dictionary[StringName, Array] = {
 		["hazard", "The Floor Drinks", 1.4, true],
 		["summon", "Turn the Taps", 1.5, true],
 		["slam", "Cupped Hands", 0.9, false]
+	],
+	&"dame_dustwing":
+	[
+		["ring", "Shake the Dust", 1.4, true],
+		["spiral", "Round the Lamp", 1.6, true],
+		["hazard", "Sleeping Dust", 1.4, true],
+		["summon", "Lay", 1.5, true]
+	],
+	&"candle_thief":
+	[
+		["ring", "Turn Out the Coat", 1.3, true],
+		["hazard", "Drip", 1.3, true],
+		["slam", "Snuff", 0.8, false]
+	],
+	&"the_unhatched":
+	[
+		["ring", "Pulse", 1.5, true],
+		["spiral", "Corona", 1.6, true],
+		["hazard", "First Warmth", 1.4, true],
+		["summon", "Siblings", 1.5, true],
+		["slam", "Turn Over", 0.9, false]
 	],
 }

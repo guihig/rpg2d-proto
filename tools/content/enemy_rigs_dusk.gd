@@ -44,4 +44,11 @@ const RIGS: Dictionary = {
 	&"unbell": {"kind": "blob"},
 	&"mutechoir":
 	{"kind": "folk", "motes": "5w", "sleeve": "345", "hand": "EA", "legs": "34", "boots": "23"},
+	# The Chrysalis (chrysalis.txt)
+	&"silktender": {"kind": "folk", "sleeve": "3Aw", "hand": "SD", "legs": "34", "boots": "23"},
+	&"wickthief":
+	{"kind": "folk", "motes": "zY", "sleeve": "K12", "hand": "eE", "legs": "K1", "boots": "Kn"},
+	&"dustreader":
+	{"kind": "folk", "motes": "vA", "sleeve": "345", "hand": "SD", "legs": "34", "boots": "23"},
+	&"glowgrub": {"kind": "blob"},
 }

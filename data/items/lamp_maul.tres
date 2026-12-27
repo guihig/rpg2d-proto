@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_v7srw"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_gu1aw"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_sqbqe"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_c1wg0"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_m0pic"]
+atlas = ExtResource("2_gu1aw")
+region = Rect2(112, 6784, 16, 16)
+
+[sub_resource type="Resource" id="Resource_ofol3"]
+script = ExtResource("3_sqbqe")
+stat = &"attack"
+flat = 42.0
+
+[sub_resource type="Resource" id="Resource_xj3wt"]
+script = ExtResource("3_sqbqe")
+stat = &"max_hp"
+flat = 44.0
+
+[sub_resource type="Resource" id="Resource_cjr0x"]
+script = ExtResource("3_sqbqe")
+stat = &"defense"
+flat = 9.0
+
+[resource]
+script = ExtResource("4_c1wg0")
+weapon_type = &"hammer"
+modifiers = Array[ExtResource("3_sqbqe")]([SubResource("Resource_ofol3"), SubResource("Resource_xj3wt"), SubResource("Resource_cjr0x")])
+affix_pool = ExtResource("1_v7srw")
+tier = 4
+dropped_by = "the Unhatched"
+id = &"lamp_maul"
+display_name = "Lamp Maul"
+icon = SubResource("AtlasTexture_m0pic")
+rarity = 3
+value = 600
+description = "A street lamp, cut down at the ankle. It still comes on at dusk."

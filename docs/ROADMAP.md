@@ -201,7 +201,9 @@ Plan: "Lands" in `docs/OPEN_WORLD.md`.
 - [x] A loot feed (lower left), shots that follow the mouse, bag news on the key line
 - [x] Out of your league: enemies above you take less and hit harder; levels three times dearer, kills pay
   30%, quests twice as much
-- [ ] The Duskmere's gear (tier 4), its dungeons and its raid, the Last Lantern, with the tier 4 legendaries
+- [x] The Chrysalis (26–27), the Duskmere's first dungeon: Lampblack, three bosses (Dame Dustwing, the Candle
+  Thief, the Unhatched), five enemies, three quests, 19 pieces of tier 4 gear, two sets, music
+- [ ] The Duskmere's second dungeon (Shatterfields, 29–30) and its raid, the Last Lantern, with the tier 4 legendaries
 - [ ] The Brass Reach and Giantsfall (to 40)
 - [ ] The Skyfold, the Everburn and the Unwritten (to 50), and an ending
 

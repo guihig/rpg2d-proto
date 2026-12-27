@@ -1,0 +1,346 @@
+# The Chrysalis: silktender, wickthief and dustreader (folk), glowgrub (blob, the sudling
+# recolored). Read by tools/content/art_enemies.gd. Format as in beasts.txt. Written by
+# .tmp/chr1/enemies.py.
+
+@ head.silktender front 6 4
+..3.......3..
+...3.....3...
+....3AAA3....
+...3AAwAA3...
+..3AwwwwwA3..
+..3A11111A3..
+..3A1z1z1A3..
+..3A11111A3..
+..33A111A33..
+...33AAA33...
+..3A33333A3..
+
+@ head.silktender side 6 4
+..3.......3..
+...3.....3...
+....3AAA3....
+...3AAwAA3...
+..3AwwwwwA3..
+..3AAA1111...
+..3AAA1z1z...
+..3AAA1111...
+..33AAA1133..
+...33AAA33...
+..3A33333A3..
+
+@ head.silktender back 6 4
+..3.......3..
+...3.....3...
+....3AAA3....
+...3AAwAA3...
+..3AwwwwwA3..
+..3AwwAwwA3..
+..3AAwwwAA3..
+..3AAAwAAA3..
+..33AAAAA33..
+...33AAA33...
+..3A33333A3..
+
+@ torso.silktender front 5 15
+..3AwAAAAwA3...
+..3AA4AAA4AA3..
+.3AwA4AAA4AA3..
+.3AAA4AAA4AAA3.
+.3AwA4AAA4AwA3.
+3AAAA4AAA4AAAA3
+333333333333333
+
+@ torso.silktender side 6 15
+..3AwAAAA3..
+..3AA4AAAA3.
+.3AwA4AAAA3.
+.3AAA4AAAAA3
+.3AwA4AAAA3.
+3AAAA4AAAAA3
+333333333333
+
+@ torso.silktender back 5 15
+..3AAAAAAAA3...
+..3AA4AAA4AA3..
+.3AAA4AAA4AA3..
+.3AAA4AAA4AAA3.
+.3AAA4AAA4AAA3.
+3AAAA4AAA4AAAA3
+333333333333333
+
+@ weapon.silktender front 2 10
+.4...4.
+.54.45.
+..545..
+...5...
+..454..
+.4...4.
+.n...n.
+nn...nn
+
+@ weapon.silktender side 11 10
+.4...4.
+.54.45.
+..545..
+...5...
+..454..
+.4...4.
+.n...n.
+nn...nn
+
+@ weapon.silktender back 18 10
+.4...4.
+.54.45.
+..545..
+...5...
+..454..
+.4...4.
+.n...n.
+nn...nn
+
+@ head.wickthief front 6 5
+.....KKK.....
+....K111K....
+...K11211K...
+..K1122211K..
+..K11KKK11K..
+..K1KwKwK1K..
+..K1K1K1K1K..
+..K1KKKKK1K..
+..K11KKK11K..
+...K11111K...
+..KK11111KK..
+
+@ head.wickthief side 6 5
+.....KKK.....
+....K111K....
+...K11211K...
+..K1122211K..
+..K11122KKK..
+..K1112KwKw..
+..K1112K1K1..
+..K1112KKKK..
+..K11122KKK..
+...K11111K...
+..KK11111KK..
+
+@ head.wickthief back 6 5
+.....KKK.....
+....K111K....
+...K11211K...
+..K1122211K..
+..K1122211K..
+..K1122211K..
+..K1122211K..
+..K1122211K..
+..K11222111K.
+...K11111K...
+..KK11111KK..
+
+@ torso.wickthief front 5 15
+..K112yy211K...
+..K1122y2211K..
+.K112222222K1..
+.K1122ny22211K.
+.K11222222221K.
+K1112222222211K
+KKKKKKKKKKKKKKK
+
+@ torso.wickthief side 6 15
+..K11222K...
+..K11222K1..
+.K1122222K..
+.K11222221K.
+.K112222211K
+K1112222221K
+KKKKKKKKKKKK
+
+@ torso.wickthief back 5 15
+..K11222211K...
+..K112222211K..
+.K112222222K1..
+.K11222222211K.
+.K11222222221K.
+K1112222222211K
+KKKKKKKKKKKKKKK
+
+@ weapon.wickthief front 2 7
+..z..
+.zYz.
+.YqY.
+..R..
+.AaA.
+.AaA.
+.AaA.
+.aia.
+..m..
+..m..
+..n..
+
+@ weapon.wickthief side 11 7
+..z..
+.zYz.
+.YqY.
+..R..
+.AaA.
+.AaA.
+.AaA.
+.aia.
+..m..
+..m..
+..n..
+
+@ weapon.wickthief back 18 7
+..z..
+.zYz.
+.YqY.
+..R..
+.AaA.
+.AaA.
+.AaA.
+.aia.
+..m..
+..m..
+..n..
+
+@ head.dustreader front 6 4
+.....555.....
+...5544455...
+..544444445..
+..44SSSSS44..
+..4SkSSSkS4..
+..4SwSSSwS4..
+..4SSSsSSS4..
+..44SSSSS44..
+.vP4SSSSS4Pv.
+vPPP44444PPPv
+.vP.......Pv.
+
+@ head.dustreader side 6 4
+.....555.....
+...5544455...
+..544444445..
+..4444SSSSS..
+..4444SSkSk..
+..4444SSwSw..
+..4444SSSSs..
+..4444SSSSS..
+.vP4444SSS...
+vPPP44444Pv..
+.vP......Pv..
+
+@ head.dustreader back 6 4
+.....555.....
+...5544455...
+..544444445..
+..444444444..
+..444444444..
+..444444444..
+..444444444..
+..444444444..
+.vP4444444Pv.
+vPPP44444PPPv
+.vP.......Pv.
+
+@ torso.dustreader front 5 15
+..344434443....
+..34434P34443..
+.344434P344443.
+.344434P344443.
+.344434P344443.
+3444434P3444443
+333333333333333
+
+@ torso.dustreader side 6 15
+..3444443...
+..34444443..
+.34444P443..
+.34444P4443.
+.34444P4443.
+3444444P443.
+333333333333
+
+@ torso.dustreader back 5 15
+..344434443....
+..34434434443..
+.3444344344443.
+.3444344344443.
+.3444344344443.
+344443443444443
+333333333333333
+
+@ weapon.dustreader front 2 13
+..y..
+.y.y.
+.yzy.
+y5v5y
+y5A5y
+y5v5y
+.yyy.
+
+@ weapon.dustreader side 11 13
+..y..
+.y.y.
+.yzy.
+y5v5y
+y5A5y
+y5v5y
+.yyy.
+
+@ weapon.dustreader back 18 13
+..y..
+.y.y.
+.yzy.
+y5v5y
+y5A5y
+y5v5y
+.yyy.
+
+@ body.glowgrub front 3 8
+....Aii......iii...
+...iAAa.....iAAAia.
+....aaiAAAAAiAAai..
+..a.iiAAAAAAiaaai..
+....AAAAAAAAAiii...
+...AAAAAAAAAAAaa..A
+...AAAAkAAAAkAza...
+...AAAkkAAAkkaai...
+..iiAAkkAAAkkaiAAi.
+.AAAiYAAAAaaaiYAAai
+iAAAaiAAkkkaiiAAAai
+iAAaaiaaaaiiiiAaaai
+.iaaiiiiiziizyiaai.
+..ii....yyy....ii..
+
+@ body.glowgrub side 2 7
+......ii............
+.....iAAai..AAi.....
+.....iAAai..AAi...a.
+.....iAaaiAAiii.....
+...a.iaaaiAAAAAa....
+.....AiAAAAAAAAa....
+....AAAAAAAAAAAaa..A
+....AAAAAAAAAAkAa...
+..iiiAAAAAAAAAkki...
+.iAAAiAAAAAAAakki...
+.AAAAaiAAAAaaYaii...
+iAAAaaiAAaaaaiikki..
+.aaaaaiaaaaiiiyAAai.
+.iaaaiiiiiziizyiaai.
+...i.....yyy...iii..
+
+@ body.glowgrub back 3 8
+...iii......Aii....
+..iAAAi.....AAai.a.
+..iAAaiAAAAAiaa....
+..aaaaiAAAAAAii....
+...iiiAAAAiiAAa....
+...AAAAAAAAAiiaa..A
+...AAiAAAAAAAAza...
+...AAAiiAAAAAaai...
+.iAAiAAAiAAAaaaii..
+iAAAaiAAAAaaaaAAAi.
+iAAAaiAAaaaaiiAAAai
+iAaaaiaaaaiiiiAAaai
+.iaaiiiiiziizyiaai.
+..ii....yyy....ii..

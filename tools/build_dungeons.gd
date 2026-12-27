@@ -24,6 +24,7 @@ const LAYOUTS: Array[GDScript] = [
 	preload("res://tools/content/winter_layout.gd"),
 	preload("res://tools/content/liner_layout.gd"),
 	preload("res://tools/content/drain_layout.gd"),
+	preload("res://tools/content/chrysalis_layout.gd"),
 ]
 
 

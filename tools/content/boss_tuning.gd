@@ -153,6 +153,10 @@ const SIGNATURES: Dictionary[StringName, Array] = {
 	[["mines", "Scale Drops"], ["bloom", "Limescale Burst"], ["wall", "Crust Ring"]],
 	&"the_tangle": [["sweep", "Hair Sweep"], ["volley", "Snag Volley"], ["mines", "Knotted Shots"]],
 	&"long_thirst": [["sweep", "Drawing Breath"], ["wall", "Whirlpool"], ["bloom", "Spat Sea"]],
+	&"dame_dustwing": [["mines", "Dust Hangs"], ["sweep", "Wingbeat"], ["bloom", "Molting"]],
+	&"candle_thief":
+	[["volley", "Pickpocket"], ["lines", "Lit Wicks"], ["leap", "Over the Counter"]],
+	&"the_unhatched": [["wall", "Sunrise"], ["bloom", "Hatching"], ["sweep", "First Light"]],
 }
 
 var _builder: Object

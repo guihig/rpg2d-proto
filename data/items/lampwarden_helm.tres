@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_dafw2"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_etnnc"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_gnsds"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_8ffto"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_53n0t"]
+atlas = ExtResource("2_etnnc")
+region = Rect2(0, 6800, 16, 16)
+
+[sub_resource type="Resource" id="Resource_f3ch2"]
+script = ExtResource("3_gnsds")
+stat = &"defense"
+flat = 25.0
+
+[sub_resource type="Resource" id="Resource_j4xax"]
+script = ExtResource("3_gnsds")
+stat = &"max_hp"
+flat = 31.0
+
+[resource]
+script = ExtResource("4_8ffto")
+slot = 3
+modifiers = Array[ExtResource("3_gnsds")]([SubResource("Resource_f3ch2"), SubResource("Resource_j4xax")])
+affix_pool = ExtResource("1_dafw2")
+look = &"lampwarden_helm"
+set_id = &"lampwarden"
+tier = 4
+dropped_by = "the Candle Thief"
+id = &"lampwarden_helm"
+display_name = "Lampwarden Helm"
+icon = SubResource("AtlasTexture_53n0t")
+rarity = 3
+value = 600
+description = "A lantern with room for a head. Somebody has to be the light."

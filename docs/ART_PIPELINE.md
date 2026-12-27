@@ -260,6 +260,11 @@ Slots kept the roles of the old placeholder atlas, so maps and scenes didn't mov
 | rows 392–400 | the Duskmere's ground: black sand, moth moss, glass dust, hush grass and their plateaus |
 | rows 401–402 | its herbs, potions, hide, silk, shards, fish, seeds and dishes (`art/duskmere.txt`) |
 | rows 403–407 | free |
+| rows 408–416 | the ground of the Duskmere's dungeons (`chrysalis` theme: silk floors and waxy walls); 410–411, 415–416 and row 412 from column 8 are kept for the next one |
+| rows 417–423 | the Chrysalis's props, nest and floor hazards (`art/chrysalis.txt`) |
+| row 424 | its weapons |
+| rows 425– | icons of the Duskmere dungeons' armor (`GearLooksDusk`, `heroes/gear_dusk.txt`) |
+| rows 426–439 | free (the atlas is now 16×440) |
 
 **Homes** (`assets/sprites/home.png`): the three houses, room tiles, furniture and trophy frames, painted by
 `tools/content/art_home.gd` in build_art; regions in `HomeSheet` (`src/home/home_sheet.gd`).

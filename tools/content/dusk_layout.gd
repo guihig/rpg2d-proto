@@ -234,6 +234,8 @@ const PATHS: Array[Dictionary] = [
 		"points": [Vector2(50, -38), Vector2(42, -50), Vector2(32, -58), Vector2(26, -60)],
 		"width": 1.5
 	},
+	# Off the Silkhollow road, up to the Chrysalis.
+	{"points": [Vector2(35, -56), Vector2(36, -61), Vector2(36, -66)], "width": 1.3},
 	{
 		"points":
 		[Vector2(58, 38), Vector2(44, 48), Vector2(28, 50), Vector2(14, 56), Vector2(6, 60)],
@@ -390,7 +392,18 @@ const SIGNS: Array[Vector2i] = [
 	Vector2i(106, 24),
 	Vector2i(150, -24)
 ]
-const ENTRANCES: Array[Dictionary] = []
+## The Chrysalis is under the Mothwood's roots, north of the Silkhollow road.
+const ENTRANCES: Array[Dictionary] = [
+	{
+		"name": "ChrysalisEntrance",
+		"cell": Vector2i(36, -68),
+		"scene": "res://src/world/dungeons/chrysalis.tscn",
+		"spawn": "FromHub",
+		"outside": "FromChrysalis",
+		"title": "Chrysalis",
+		"cave": &"cave_roots",
+	},
+]
 
 const WAYSTONES: Array[Dictionary] = [
 	{"id": &"lampwick", "cell": Vector2i(22, 14), "title": "Lampwick Waystone", "known": true},
@@ -773,6 +786,7 @@ const SPAWNS: Dictionary[String, Vector2] = {
 	"Default": Vector2(13, 11),
 	"Revive": Vector2(21, 15),
 	"Harbor": Vector2(-13, 10),
+	"FromChrysalis": Vector2(36, -65),
 }
 const NPCS: Array[Dictionary] = Folk.NPCS
 const PLAYER_START: Vector2 = Vector2(216, 184)

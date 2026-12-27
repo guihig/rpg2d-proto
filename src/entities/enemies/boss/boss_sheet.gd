@@ -81,6 +81,9 @@ const BOSSES: Array[StringName] = [
 	&"mother_limescale",
 	&"the_tangle",
 	&"long_thirst",
+	&"dame_dustwing",
+	&"candle_thief",
+	&"the_unhatched",
 ]
 ## How far under the boss's origin it stands (where its shadow lies).
 const GROUND: Array[int] = [
@@ -141,6 +144,9 @@ const GROUND: Array[int] = [
 	34,
 	34,
 	34,
+	38,
+	36,
+	36
 ]
 ## Highest painted pixel row of each boss standing still (a test checks it).
 const TOPS: Array[int] = [
@@ -201,6 +207,9 @@ const TOPS: Array[int] = [
 	9,
 	25,
 	6,
+	24,
+	22,
+	21
 ]
 
 

@@ -515,6 +515,14 @@ const BAKED: Array[Array] = [
 	["silk_spinner", [1, 3, 2, 2, 0], [&"moss_mantle", &"elder_dress", &"soft_shoes"]],
 	["glazier", [2, 0, 1, 4, 3], [&"stopcock_pauldrons", &"smith_apron", &"stopcock_boots"]],
 	["whisperer", [0, 4, 4, 1, 1], [&"nightwater_cape", &"glimmerveil_robe", &"encore_slippers"]],
+	# Lampblack, in the Chrysalis
+	[
+		"orla_snuff",
+		[3, 4, 0, 1, 2],
+		[&"dustweave_mantle", &"dustweave_robe", &"dustweave_slippers"]
+	],
+	["tallow", [1, 2, 3, 2, 1], [&"lampwarden_pauldrons", &"merchant_apron", &"travel_trousers"]],
+	["pip_wick", [0, 1, 1, 3, 0], [&"dustweave_hood", &"leather_jerkin", &"soft_shoes"]],
 ]
 
 ## Icons of plain trousers and boots (on the body they are just recolored legs):

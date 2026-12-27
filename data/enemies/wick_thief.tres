@@ -1,0 +1,37 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Resource" path="res://data/loot_tables/wick_thief.tres" id="1_da7tm"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_ocelf"]
+[ext_resource type="Script" path="res://src/entities/enemies/enemy_data.gd" id="3_lhihy"]
+[ext_resource type="Resource" path="res://data/patterns/thief_wicks.tres" id="3_ocelf"]
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="4_jxtli"]
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="5_ewmmg"]
+
+[sub_resource type="Resource" id="Resource_hnqkt"]
+script = ExtResource("5_ewmmg")
+max_hp = 846
+attack = 17
+defense = 12
+move_speed = 52.0
+crit_chance = 0.0
+
+[resource]
+script = ExtResource("3_lhihy")
+id = &"wick_thief"
+display_name = "Wick Thief"
+roles = 2
+voice = &"folk"
+stats = SubResource("Resource_hnqkt")
+xp = 125
+skill_xp_scale = 0.12
+level = 26
+loot_table = ExtResource("1_da7tm")
+gold_min = 34
+gold_max = 64
+gold_chance = 0.65
+aggro_range = 168.0
+leash_range = 263.0
+attack_range = 155.0
+attack_cooldown = 1.4
+preferred_distance = 108.0
+patterns = Array[ExtResource("2_ocelf")]([ExtResource("3_ocelf")])

@@ -223,5 +223,17 @@ const ALL: Dictionary[String, Array] = {
 	"valve_wheel": [Rect2i(14, 381, 2, 2), Vector2(18, 7)],
 	"toolbox": [Rect2i(10, 383, 2, 2), Vector2(24, 8)],
 	"drain_grate": [Rect2i(14, 383, 2, 2), Vector2.ZERO],
+	# The Chrysalis (assets/_source/art/chrysalis.txt)
+	"silk_pillar": [Rect2i(0, 417, 2, 3), Vector2(24, 9)],
+	"hung_cocoon": [Rect2i(2, 417, 2, 3), Vector2(26, 8), 1, 60, GOLD, 24.0],
+	"moth_idol": [Rect2i(4, 417, 2, 3), Vector2(24, 9)],
+	"wick_lamp": [Rect2i(6, 417, 1, 2), Vector2(8, 5), 1, 78, WARM, 20.0],
+	"chrysalis_banner": [Rect2i(7, 417, 1, 2), Vector2.ZERO],
+	"dust_motes": [Rect2i(6, 419, 1, 1), Vector2.ZERO],
+	"shed_wings": [Rect2i(7, 419, 1, 1), Vector2.ZERO],
+	"wax_crate": [Rect2i(0, 420, 2, 2), Vector2(26, 9)],
+	"silk_tent": [Rect2i(2, 420, 2, 2), Vector2(26, 9), 1, 44, WARM, 8.0],
+	"loom_frame": [Rect2i(4, 420, 2, 2), Vector2(26, 8)],
+	"lamp_cage": [Rect2i(6, 420, 2, 2), Vector2(24, 8), 1, 70, GOLD, 16.0],
 }
 const FLAT: Array[String] = ["floor_web", "lily_pads", "drain_grate"]

@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="LootTable" format=3]
+
+[ext_resource type="Script" path="res://src/items/loot_entry.gd" id="1_3l7bq"]
+[ext_resource type="Resource" path="res://data/items/lampwarden_pauldrons.tres" id="2_4ub15"]
+[ext_resource type="Resource" path="res://data/items/dustweave_mantle.tres" id="3_4ag7v"]
+[ext_resource type="Resource" path="res://data/items/silk_shears.tres" id="4_xwovc"]
+[ext_resource type="Resource" path="res://data/items/dust_axe.tres" id="5_vlsio"]
+[ext_resource type="Resource" path="res://data/items/moon_wand.tres" id="6_8w1ak"]
+[ext_resource type="Resource" path="res://data/items/silk_bow.tres" id="7_i5xws"]
+[ext_resource type="Script" path="res://src/items/loot_table.gd" id="8_7opbk"]
+
+[sub_resource type="Resource" id="Resource_w7g30"]
+script = ExtResource("1_3l7bq")
+item = ExtResource("2_4ub15")
+
+[sub_resource type="Resource" id="Resource_nqu7l"]
+script = ExtResource("1_3l7bq")
+item = ExtResource("3_4ag7v")
+
+[sub_resource type="Resource" id="Resource_qgg1w"]
+script = ExtResource("1_3l7bq")
+item = ExtResource("4_xwovc")
+
+[sub_resource type="Resource" id="Resource_1jrry"]
+script = ExtResource("1_3l7bq")
+item = ExtResource("5_vlsio")
+
+[sub_resource type="Resource" id="Resource_5ww85"]
+script = ExtResource("1_3l7bq")
+item = ExtResource("6_8w1ak")
+
+[sub_resource type="Resource" id="Resource_v4qoq"]
+script = ExtResource("1_3l7bq")
+item = ExtResource("7_i5xws")
+
+[resource]
+script = ExtResource("8_7opbk")
+personal = true
+entries = Array[ExtResource("1_3l7bq")]([SubResource("Resource_w7g30"), SubResource("Resource_nqu7l"), SubResource("Resource_qgg1w"), SubResource("Resource_1jrry"), SubResource("Resource_5ww85"), SubResource("Resource_v4qoq")])

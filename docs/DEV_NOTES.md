@@ -666,6 +666,24 @@ weak spots, and ideas not yet done. Update it when you finish a feature (alongsi
       49 94127; 292k XP to reach 33 (was 148k), 1.29M to 50. Mothwood grinding is now ~28 minutes a level.
     - Weak: the mage bot dies at its own level in the Breathing Hole too (12–21 times in a run, about 20% of its
       life a hit from the Skipper). That is from the boss rework (no. 68), not the gap; it needs a mage look.
+71. **The Chrysalis** (2026-12-27), user: "continue with the Duskmere dungeons". The plan: three instances,
+    each committed when it lands: the Chrysalis (Mothwood, 26–27), a Shatterfields dungeon (29–30), then the Last
+    Lantern raid (32–33) with the tier 4 legendaries.
+    - A cocoon under the Mothwood's roots (door at (36, -68), `cave_roots`). The layout is the Breathing Hole's,
+      mirrored left to right (W = 126) and renamed by a script; four placements broke in the mirror because the
+      walls are not symmetric and were moved by hand. Village Lampblack (Wickmistress Orla Snuff, Tallow's Ends,
+      Pip), honey pools.
+    - Enemies: silk tender (melee, steady), wick thief (ranged), dust reader (caster, heals), glowgrub, silk
+      cocoon (nest). Bosses: Dame Dustwing (a great moth: dust mines, wingbeat sweep, molting bloom), the Candle
+      Thief (volley, lit wick lines, a leap), the Unhatched (a cocoon with a sun inside: sunrise wall, hatching
+      bloom, first-light sweep).
+    - Gear: 19 epic tier 4 pieces (`chrysalis_items.gd`): Lampwarden (plate) and Dustweave (cloth), eight weapons,
+      three ranged. Worn looks reuse older pieces recolored (`gear_dusk.txt`).
+    - New atlas rows 408–425 (the sheet is now 16×440); the theme `chrysalis` (rows 408–416).
+    - Bot, lv27, seed 7: warrior cleared in 298 s, no deaths (Dustwing 78 s, Thief 64 s, Unhatched 83 s; left
+      with 37–45% life); mage in 188 s, no deaths (37–42 s a boss, 67–75% life left).
+    - Weak: the honey pools are flat bright orange; the layout is a mirror of the Breathing Hole, so a player who
+      knows that one will feel it. The cave mouth is the old `cave_roots`, not one of its own.
 
 ## Design decisions and why
 - **Crafting** (`tools/content/craft_content.gd`):

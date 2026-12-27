@@ -167,6 +167,10 @@ const ROWS: Array[StringName] = [
 	&"hush",
 	&"unbell",
 	&"mutechoir",
+	&"silktender",
+	&"wickthief",
+	&"dustreader",
+	&"glowgrub",
 ]
 ## Highest painted pixel row of each row's idle frame (a test checks it).
 const TOPS: Array[int] = [
@@ -319,7 +323,11 @@ const TOPS: Array[int] = [
 	6,
 	14,
 	11,
-	9
+	9,
+	9,
+	10,
+	9,
+	12
 ]
 
 ## The heroes' companions (Companion), drawn the same way: rows, highest rows.

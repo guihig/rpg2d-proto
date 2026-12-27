@@ -41,6 +41,8 @@ extends RefCounted
 ##           Winter, row 324: their plain tiles;
 ##   rows 368-369 / 373-374: of the Unsinkable, 370-371 / 375-376: of the Drain,
 ##           row 372: their plain tiles;
+##   rows 408-409 / 413-414: of the Chrysalis, row 412: its plain tiles (410-411 /
+##           415-416 and 412 from column 8 are kept for the Duskmere's next dungeon);
 ##   rows 240 / 245: of the Kiln (cobbles 241 / 246), row 244: its plain tiles
 ## Each terrain has two variants (VARIANT_OFFSET rows apart) with different
 ## noise. The noise fades out near tile borders, so any variant meets any other
@@ -189,6 +191,7 @@ const THEMES: Dictionary[String, Array] = {
 	"winter": [322, Vector2i(8, 324)],
 	"liner": [368, Vector2i(0, 372)],
 	"drain": [370, Vector2i(8, 372)],
+	"chrysalis": [408, Vector2i(0, 412)],
 }
 ## The built places: their carpets' ramp (they have carpets for cobbles).
 const RUGS: Dictionary[String, String] = {"hall": "carpet", "winter": "runner", "liner": "stairrug"}

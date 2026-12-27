@@ -1,0 +1,108 @@
+[gd_resource type="Resource" script_class="BossData" format=3]
+
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="1_jjqwb"]
+[ext_resource type="Resource" path="res://data/spells/the_unhatched_ring.tres" id="2_lb0se"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_soar1"]
+[ext_resource type="Resource" path="res://data/spells/the_unhatched_spiral.tres" id="3_5ybqe"]
+[ext_resource type="Resource" path="res://data/patterns/unhatched_glare.tres" id="3_ws3pg"]
+[ext_resource type="Resource" path="res://data/spells/the_unhatched_hazard.tres" id="4_0a0td"]
+[ext_resource type="Resource" path="res://data/loot_tables/the_unhatched.tres" id="4_uvnok"]
+[ext_resource type="Resource" path="res://data/patterns/unhatched_pulse.tres" id="5_qe61f"]
+[ext_resource type="Resource" path="res://data/spells/the_unhatched_summon.tres" id="5_vvtj2"]
+[ext_resource type="Script" path="res://src/entities/enemies/boss/boss_data.gd" id="6_lb0se"]
+[ext_resource type="Resource" path="res://data/spells/the_unhatched_slam.tres" id="6_rjwv7"]
+[ext_resource type="Resource" path="res://data/patterns/unhatched_corona.tres" id="7_5ybqe"]
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="8_0a0td"]
+[ext_resource type="Resource" path="res://data/patterns/sig_the_unhatched_wall.tres" id="8_vvtj2"]
+[ext_resource type="Resource" path="res://data/patterns/sig_the_unhatched_bloom.tres" id="9_rjwv7"]
+[ext_resource type="Resource" path="res://data/patterns/sig_the_unhatched_sweep.tres" id="10_lrb1f"]
+
+[sub_resource type="Resource" id="Resource_7smb8"]
+script = ExtResource("1_jjqwb")
+id = &"the_unhatched_wall"
+display_name = "Sunrise"
+kind = 3
+cast_time = 0.7
+interruptible = false
+
+[sub_resource type="Resource" id="Resource_1t8cr"]
+script = ExtResource("1_jjqwb")
+id = &"the_unhatched_bloom"
+display_name = "Hatching"
+kind = 3
+cast_time = 0.7
+interruptible = false
+
+[sub_resource type="Resource" id="Resource_b8gn1"]
+script = ExtResource("1_jjqwb")
+id = &"the_unhatched_sweep"
+display_name = "First Light"
+kind = 3
+cast_time = 0.7
+interruptible = false
+
+[sub_resource type="Resource" id="Resource_vvtj2"]
+script = ExtResource("8_0a0td")
+max_hp = 60000
+attack = 16
+defense = 20
+move_speed = 24.0
+crit_chance = 0.0
+
+[resource]
+script = ExtResource("6_lb0se")
+title = "The Unhatched"
+phase_thresholds = PackedFloat32Array(0.66, 0.33)
+phase_attacks = Array[PackedStringArray]([PackedStringArray("ring", "wall", "slam", "fan", "hazard"), PackedStringArray("summon", "wall", "spiral", "bloom", "hazard", "slam", "ring"), PackedStringArray("hazard", "wall", "ring", "bloom", "charge", "sweep", "spiral", "summon", "slam", "fan")])
+phase_cooldowns = PackedFloat32Array(1.008, 0.828, 0.684)
+phase_speed_bonus = PackedFloat32Array(0, 0.15, 0.35)
+casts = Dictionary[StringName, ExtResource("1_jjqwb")]({
+&"bloom": SubResource("Resource_1t8cr"),
+&"hazard": ExtResource("4_0a0td"),
+&"ring": ExtResource("2_lb0se"),
+&"slam": ExtResource("6_rjwv7"),
+&"spiral": ExtResource("3_5ybqe"),
+&"summon": ExtResource("5_vvtj2"),
+&"sweep": SubResource("Resource_b8gn1"),
+&"wall": SubResource("Resource_7smb8")
+})
+combo = PackedInt32Array(1, 2, 3)
+strafe = PackedFloat32Array(0, 0.45, 0.6)
+last_stand_below = 0.15
+armor_share = 0.5
+fan_pattern = ExtResource("3_ws3pg")
+ring_pattern = ExtResource("5_qe61f")
+spiral_pattern = ExtResource("7_5ybqe")
+extra_patterns = Dictionary[StringName, ExtResource("2_soar1")]({
+&"bloom": ExtResource("9_rjwv7"),
+&"sweep": ExtResource("10_lrb1f"),
+&"wall": ExtResource("8_vvtj2")
+})
+slam_radius = 58.0
+slam_damage = 38
+slam_windup = 0.9
+charge_windup = 0.75
+charge_time = 0.5
+charge_damage = 34
+summon_scene = "res://src/entities/enemies/glowgrub.tscn"
+max_adds = 2
+hazard_count = 6
+hazard_radius = 22.0
+hazard_lasts = 1.4
+hazard_damage = 19
+hazard_spread = 80.0
+hazard_tint = Color(1, 0.8, 0.45, 1)
+hazard_region = Rect2(96, 6752, 32, 32)
+id = &"the_unhatched"
+display_name = "The Unhatched"
+roles = 5
+voice = &"spirit"
+stats = SubResource("Resource_vvtj2")
+xp = 1630
+skill_xp_scale = 0.25
+level = 27
+loot_table = ExtResource("4_uvnok")
+gold_min = 420
+gold_max = 640
+aggro_range = 400.0
+leash_range = 9999.0

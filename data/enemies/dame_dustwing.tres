@@ -1,0 +1,104 @@
+[gd_resource type="Resource" script_class="BossData" format=3]
+
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="1_o8b6f"]
+[ext_resource type="Resource" path="res://data/spells/dame_dustwing_ring.tres" id="2_dyu12"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_h3fo3"]
+[ext_resource type="Resource" path="res://data/spells/dame_dustwing_spiral.tres" id="3_gp8mt"]
+[ext_resource type="Resource" path="res://data/patterns/dustwing_scales.tres" id="3_obria"]
+[ext_resource type="Resource" path="res://data/loot_tables/dame_dustwing.tres" id="4_2r6wi"]
+[ext_resource type="Resource" path="res://data/spells/dame_dustwing_hazard.tres" id="4_iy3mf"]
+[ext_resource type="Resource" path="res://data/patterns/dustwing_storm.tres" id="5_dyu12"]
+[ext_resource type="Resource" path="res://data/spells/dame_dustwing_summon.tres" id="5_qx2e1"]
+[ext_resource type="Script" path="res://src/entities/enemies/boss/boss_data.gd" id="6_gp8mt"]
+[ext_resource type="Resource" path="res://data/patterns/dustwing_flutter.tres" id="7_iy3mf"]
+[ext_resource type="Resource" path="res://data/patterns/sig_dame_dustwing_mines.tres" id="7_qx2e1"]
+[ext_resource type="Resource" path="res://data/patterns/sig_dame_dustwing_sweep.tres" id="8_ejx85"]
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="8_qx2e1"]
+[ext_resource type="Resource" path="res://data/patterns/sig_dame_dustwing_bloom.tres" id="9_vv28s"]
+
+[sub_resource type="Resource" id="Resource_a8u34"]
+script = ExtResource("1_o8b6f")
+id = &"dame_dustwing_mines"
+display_name = "Dust Hangs"
+kind = 3
+cast_time = 0.7
+interruptible = false
+
+[sub_resource type="Resource" id="Resource_b3s6s"]
+script = ExtResource("1_o8b6f")
+id = &"dame_dustwing_sweep"
+display_name = "Wingbeat"
+kind = 3
+cast_time = 0.7
+interruptible = false
+
+[sub_resource type="Resource" id="Resource_axi0q"]
+script = ExtResource("1_o8b6f")
+id = &"dame_dustwing_bloom"
+display_name = "Molting"
+kind = 3
+cast_time = 0.7
+interruptible = false
+
+[sub_resource type="Resource" id="Resource_ejx85"]
+script = ExtResource("8_qx2e1")
+max_hp = 56000
+attack = 16
+defense = 18
+move_speed = 40.0
+crit_chance = 0.0
+
+[resource]
+script = ExtResource("6_gp8mt")
+title = "Dame Dustwing"
+phase_thresholds = PackedFloat32Array(0.66, 0.33)
+phase_attacks = Array[PackedStringArray]([PackedStringArray("fan", "mines", "ring", "hazard"), PackedStringArray("summon", "mines", "spiral", "sweep", "fan", "hazard", "ring"), PackedStringArray("spiral", "mines", "hazard", "sweep", "ring", "bloom", "summon", "fan", "charge")])
+phase_cooldowns = PackedFloat32Array(0.936, 0.792, 0.648)
+phase_speed_bonus = PackedFloat32Array(0, 0.2, 0.4)
+casts = Dictionary[StringName, ExtResource("1_o8b6f")]({
+&"bloom": SubResource("Resource_axi0q"),
+&"hazard": ExtResource("4_iy3mf"),
+&"mines": SubResource("Resource_a8u34"),
+&"ring": ExtResource("2_dyu12"),
+&"spiral": ExtResource("3_gp8mt"),
+&"summon": ExtResource("5_qx2e1"),
+&"sweep": SubResource("Resource_b3s6s")
+})
+combo = PackedInt32Array(1, 2, 3)
+strafe = PackedFloat32Array(0, 0.45, 0.6)
+last_stand_below = 0.15
+armor_share = 0.5
+fan_pattern = ExtResource("3_obria")
+ring_pattern = ExtResource("5_dyu12")
+spiral_pattern = ExtResource("7_iy3mf")
+extra_patterns = Dictionary[StringName, ExtResource("2_h3fo3")]({
+&"bloom": ExtResource("9_vv28s"),
+&"mines": ExtResource("7_qx2e1"),
+&"sweep": ExtResource("8_ejx85")
+})
+slam_radius = 50.0
+slam_damage = 38
+charge_speed = 280.0
+charge_windup = 0.65
+charge_time = 0.5
+charge_damage = 36
+summon_scene = "res://src/entities/enemies/glowgrub.tscn"
+hazard_count = 5
+hazard_lasts = 2.4
+hazard_slow = 0.45
+hazard_damage = 18
+hazard_spread = 84.0
+hazard_tint = Color(0.85, 0.75, 1, 1)
+hazard_region = Rect2(64, 6752, 32, 32)
+id = &"dame_dustwing"
+display_name = "Dame Dustwing"
+roles = 5
+stats = SubResource("Resource_ejx85")
+xp = 1540
+skill_xp_scale = 0.25
+level = 26
+loot_table = ExtResource("4_2r6wi")
+gold_min = 170
+gold_max = 280
+aggro_range = 400.0
+leash_range = 9999.0

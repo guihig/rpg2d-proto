@@ -1,0 +1,14 @@
+# The armor of the Duskmere's dungeons worn (GearLooksDusk): the Chrysalis's two sets.
+# Format: see body.txt; "all" and "from=" as in gear_loot.txt.
+
+@ head_gear.lampwarden_helm all from=head_gear.boilerplate_helm swap=4K,31,22,1K,qz,rY,RY
+
+@ shoulders.lampwarden_pauldrons all from=shoulders.iron_pauldrons swap=2n,3y,4Y,5z
+
+@ torso.lampwarden_plate all from=torso.squire_mail swap=3K,41,52,2K,RY,qz,ry,Yz,zw
+
+@ head_gear.dustweave_hood all from=head_gear.shadow_hood swap=13,24,35
+
+@ mantle.dustweave_mantle all from=mantle.moss_mantle swap=hv,GP,gp
+
+@ torso.dustweave_robe all from=torso.apprentice_robe swap=c5,B4,b3,wv,5P,Yv,yP
