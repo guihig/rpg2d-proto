@@ -2,21 +2,48 @@
 
 [ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="1_m7lrc"]
 [ext_resource type="Resource" path="res://data/spells/sister_vitrine_ring.tres" id="2_6xet3"]
-[ext_resource type="Resource" path="res://data/patterns/vitrine_panes.tres" id="2_npvyn"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_npvyn"]
 [ext_resource type="Resource" path="res://data/spells/sister_vitrine_spiral.tres" id="3_euayk"]
-[ext_resource type="Resource" path="res://data/loot_tables/sister_vitrine.tres" id="3_vmt24"]
+[ext_resource type="Resource" path="res://data/patterns/vitrine_panes.tres" id="3_vmt24"]
 [ext_resource type="Resource" path="res://data/spells/sister_vitrine_hazard.tres" id="4_0pei7"]
-[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="4_bt31s"]
+[ext_resource type="Resource" path="res://data/loot_tables/sister_vitrine.tres" id="4_bt31s"]
 [ext_resource type="Resource" path="res://data/patterns/vitrine_rosette.tres" id="5_6xet3"]
 [ext_resource type="Resource" path="res://data/spells/sister_vitrine_slam.tres" id="5_kc3d5"]
 [ext_resource type="Script" path="res://src/entities/enemies/boss/boss_data.gd" id="6_euayk"]
 [ext_resource type="Resource" path="res://data/patterns/vitrine_thread.tres" id="7_0pei7"]
+[ext_resource type="Resource" path="res://data/patterns/sig_sister_vitrine_mines.tres" id="7_kc3d5"]
+[ext_resource type="Resource" path="res://data/patterns/sig_sister_vitrine_wall.tres" id="8_btxi0"]
 [ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="8_kc3d5"]
+[ext_resource type="Resource" path="res://data/patterns/sig_sister_vitrine_lines.tres" id="9_fhu50"]
+
+[sub_resource type="Resource" id="Resource_mefnq"]
+script = ExtResource("1_m7lrc")
+id = &"sister_vitrine_mines"
+display_name = "Hung Panes"
+kind = 3
+cast_time = 0.7
+interruptible = false
+
+[sub_resource type="Resource" id="Resource_x53q5"]
+script = ExtResource("1_m7lrc")
+id = &"sister_vitrine_wall"
+display_name = "Window Ring"
+kind = 3
+cast_time = 0.7
+interruptible = false
+
+[sub_resource type="Resource" id="Resource_h44o4"]
+script = ExtResource("1_m7lrc")
+id = &"sister_vitrine_lines"
+display_name = "Pane Ranks"
+kind = 3
+cast_time = 0.7
+interruptible = false
 
 [sub_resource type="Resource" id="Resource_btxi0"]
 script = ExtResource("8_kc3d5")
 max_hp = 10200
-attack = 6
+attack = 9
 defense = 8
 move_speed = 40.0
 crit_chance = 0.0
@@ -25,18 +52,30 @@ crit_chance = 0.0
 script = ExtResource("6_euayk")
 title = "Sister Vitrine"
 phase_thresholds = PackedFloat32Array(0.66, 0.33)
-phase_attacks = Array[PackedStringArray]([PackedStringArray("fan", "ring", "blink"), PackedStringArray("spiral", "blink", "fan", "hazard", "ring"), PackedStringArray("blink", "spiral", "fan", "hazard", "blink", "ring", "slam")])
-phase_cooldowns = PackedFloat32Array(1.3, 1.1, 0.9)
+phase_attacks = Array[PackedStringArray]([PackedStringArray("fan", "mines", "ring", "blink"), PackedStringArray("spiral", "mines", "blink", "wall", "fan", "hazard", "ring"), PackedStringArray("blink", "mines", "spiral", "wall", "fan", "lines", "hazard", "blink", "ring", "slam")])
+phase_cooldowns = PackedFloat32Array(0.936, 0.792, 0.648)
 phase_speed_bonus = PackedFloat32Array(0, 0.12, 0.25)
 casts = Dictionary[StringName, ExtResource("1_m7lrc")]({
 &"hazard": ExtResource("4_0pei7"),
+&"lines": SubResource("Resource_h44o4"),
+&"mines": SubResource("Resource_mefnq"),
 &"ring": ExtResource("2_6xet3"),
 &"slam": ExtResource("5_kc3d5"),
-&"spiral": ExtResource("3_euayk")
+&"spiral": ExtResource("3_euayk"),
+&"wall": SubResource("Resource_x53q5")
 })
-fan_pattern = ExtResource("2_npvyn")
+combo = PackedInt32Array(2, 3, 3)
+strafe = PackedFloat32Array(0, 0.45, 0.6)
+last_stand_below = 0.15
+armor_share = 0.5
+fan_pattern = ExtResource("3_vmt24")
 ring_pattern = ExtResource("5_6xet3")
 spiral_pattern = ExtResource("7_0pei7")
+extra_patterns = Dictionary[StringName, ExtResource("2_npvyn")]({
+&"lines": ExtResource("9_fhu50"),
+&"mines": ExtResource("7_kc3d5"),
+&"wall": ExtResource("8_btxi0")
+})
 slam_radius = 44.0
 slam_damage = 19
 hazard_count = 5
@@ -54,7 +93,7 @@ stats = SubResource("Resource_btxi0")
 xp = 700
 skill_xp_scale = 0.25
 level = 15
-loot_table = ExtResource("3_vmt24")
+loot_table = ExtResource("4_bt31s")
 gold_min = 60
 gold_max = 110
 aggro_range = 400.0

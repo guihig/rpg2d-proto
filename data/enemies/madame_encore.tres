@@ -2,21 +2,48 @@
 
 [ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="1_4u7wg"]
 [ext_resource type="Resource" path="res://data/spells/madame_encore_spiral.tres" id="2_ipbnt"]
-[ext_resource type="Resource" path="res://data/patterns/encore_verse.tres" id="2_v8hbn"]
-[ext_resource type="Resource" path="res://data/loot_tables/madame_encore.tres" id="3_nws8n"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_v8hbn"]
+[ext_resource type="Resource" path="res://data/patterns/encore_verse.tres" id="3_nws8n"]
 [ext_resource type="Resource" path="res://data/spells/madame_encore_ring.tres" id="3_qvamd"]
 [ext_resource type="Resource" path="res://data/spells/madame_encore_hazard.tres" id="4_43fct"]
-[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="4_fda5k"]
+[ext_resource type="Resource" path="res://data/loot_tables/madame_encore.tres" id="4_fda5k"]
 [ext_resource type="Resource" path="res://data/spells/madame_encore_slam.tres" id="5_2g2o0"]
 [ext_resource type="Resource" path="res://data/patterns/encore_chorus.tres" id="5_ipbnt"]
 [ext_resource type="Script" path="res://src/entities/enemies/boss/boss_data.gd" id="6_qvamd"]
+[ext_resource type="Resource" path="res://data/patterns/sig_madame_encore_wall.tres" id="7_2g2o0"]
 [ext_resource type="Resource" path="res://data/patterns/encore_trill.tres" id="7_43fct"]
 [ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="8_2g2o0"]
+[ext_resource type="Resource" path="res://data/patterns/sig_madame_encore_sweep.tres" id="8_pjumu"]
+[ext_resource type="Resource" path="res://data/patterns/sig_madame_encore_bloom.tres" id="9_l2tlr"]
+
+[sub_resource type="Resource" id="Resource_khmkh"]
+script = ExtResource("1_4u7wg")
+id = &"madame_encore_wall"
+display_name = "Curtain Call"
+kind = 3
+cast_time = 0.7
+interruptible = false
+
+[sub_resource type="Resource" id="Resource_7mcx0"]
+script = ExtResource("1_4u7wg")
+id = &"madame_encore_sweep"
+display_name = "Spotlight"
+kind = 3
+cast_time = 0.7
+interruptible = false
+
+[sub_resource type="Resource" id="Resource_6h820"]
+script = ExtResource("1_4u7wg")
+id = &"madame_encore_bloom"
+display_name = "Bouquet"
+kind = 3
+cast_time = 0.7
+interruptible = false
 
 [sub_resource type="Resource" id="Resource_pjumu"]
 script = ExtResource("8_2g2o0")
 max_hp = 50000
-attack = 10
+attack = 15
 defense = 14
 move_speed = 38.0
 crit_chance = 0.0
@@ -25,18 +52,30 @@ crit_chance = 0.0
 script = ExtResource("6_qvamd")
 title = "Madame Encore"
 phase_thresholds = PackedFloat32Array(0.66, 0.33)
-phase_attacks = Array[PackedStringArray]([PackedStringArray("fan", "ring", "slam"), PackedStringArray("spiral", "hazard", "fan", "ring"), PackedStringArray("spiral", "ring", "hazard", "slam", "spiral", "fan")])
-phase_cooldowns = PackedFloat32Array(1.35, 1.1, 0.9)
+phase_attacks = Array[PackedStringArray]([PackedStringArray("fan", "wall", "ring", "slam"), PackedStringArray("spiral", "wall", "hazard", "sweep", "fan", "ring"), PackedStringArray("spiral", "wall", "ring", "sweep", "hazard", "bloom", "slam", "spiral", "fan")])
+phase_cooldowns = PackedFloat32Array(0.972, 0.792, 0.648)
 phase_speed_bonus = PackedFloat32Array(0, 0.2, 0.4)
 casts = Dictionary[StringName, ExtResource("1_4u7wg")]({
+&"bloom": SubResource("Resource_6h820"),
 &"hazard": ExtResource("4_43fct"),
 &"ring": ExtResource("3_qvamd"),
 &"slam": ExtResource("5_2g2o0"),
-&"spiral": ExtResource("2_ipbnt")
+&"spiral": ExtResource("2_ipbnt"),
+&"sweep": SubResource("Resource_7mcx0"),
+&"wall": SubResource("Resource_khmkh")
 })
-fan_pattern = ExtResource("2_v8hbn")
+combo = PackedInt32Array(1, 2, 3)
+strafe = PackedFloat32Array(0, 0.45, 0.6)
+last_stand_below = 0.15
+armor_share = 0.5
+fan_pattern = ExtResource("3_nws8n")
 ring_pattern = ExtResource("5_ipbnt")
 spiral_pattern = ExtResource("7_43fct")
+extra_patterns = Dictionary[StringName, ExtResource("2_v8hbn")]({
+&"bloom": ExtResource("9_l2tlr"),
+&"sweep": ExtResource("8_pjumu"),
+&"wall": ExtResource("7_2g2o0")
+})
 slam_radius = 48.0
 slam_damage = 41
 hazard_count = 5
@@ -53,7 +92,7 @@ stats = SubResource("Resource_pjumu")
 xp = 1450
 skill_xp_scale = 0.25
 level = 25
-loot_table = ExtResource("3_nws8n")
+loot_table = ExtResource("4_fda5k")
 gold_min = 170
 gold_max = 280
 aggro_range = 400.0

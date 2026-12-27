@@ -13,6 +13,7 @@ extends RefCounted
 ## are ready every 8-16 s (skill_content.gd), so not every cast can be broken.
 
 const EnemySpells = preload("res://tools/content/enemy_spells.gd")
+const BossTuning = preload("res://tools/content/boss_tuning.gd")
 
 const MELEE: int = EnemyData.MELEE
 const RANGED: int = EnemyData.RANGED
@@ -762,6 +763,8 @@ func apply() -> void:
 		if data is BossData:
 			(data as BossData).casts = _boss_casts(id)
 		_builder.call(&"_save", data, path)
+	# The bosses' rhythm and signatures need their casts, set just above.
+	BossTuning.new(_builder).apply()
 
 
 ## A basic attack of a hero of `level`: HERO_HIT, and the plan past its end.

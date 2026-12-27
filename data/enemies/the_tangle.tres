@@ -1,21 +1,48 @@
 [gd_resource type="Resource" script_class="BossData" format=3]
 
 [ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="1_e6bjl"]
-[ext_resource type="Resource" path="res://data/patterns/tangle_lost_things.tres" id="2_htyua"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_htyua"]
 [ext_resource type="Resource" path="res://data/spells/the_tangle_ring.tres" id="2_y66iu"]
-[ext_resource type="Resource" path="res://data/loot_tables/the_tangle.tres" id="3_4khaj"]
+[ext_resource type="Resource" path="res://data/patterns/tangle_lost_things.tres" id="3_4khaj"]
 [ext_resource type="Resource" path="res://data/spells/the_tangle_hazard.tres" id="3_fhl80"]
-[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="4_gwu55"]
+[ext_resource type="Resource" path="res://data/loot_tables/the_tangle.tres" id="4_gwu55"]
 [ext_resource type="Resource" path="res://data/spells/the_tangle_summon.tres" id="4_w8oh6"]
 [ext_resource type="Resource" path="res://data/spells/the_tangle_slam.tres" id="5_2cpqo"]
 [ext_resource type="Resource" path="res://data/patterns/tangle_shake.tres" id="5_y66iu"]
 [ext_resource type="Script" path="res://src/entities/enemies/boss/boss_data.gd" id="6_fhl80"]
+[ext_resource type="Resource" path="res://data/patterns/sig_the_tangle_sweep.tres" id="7_2cpqo"]
 [ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="7_w8oh6"]
+[ext_resource type="Resource" path="res://data/patterns/sig_the_tangle_volley.tres" id="8_tiht7"]
+[ext_resource type="Resource" path="res://data/patterns/sig_the_tangle_mines.tres" id="9_hp1d2"]
+
+[sub_resource type="Resource" id="Resource_24bfj"]
+script = ExtResource("1_e6bjl")
+id = &"the_tangle_sweep"
+display_name = "Hair Sweep"
+kind = 3
+cast_time = 0.7
+interruptible = false
+
+[sub_resource type="Resource" id="Resource_w4pfl"]
+script = ExtResource("1_e6bjl")
+id = &"the_tangle_volley"
+display_name = "Snag Volley"
+kind = 3
+cast_time = 0.7
+interruptible = false
+
+[sub_resource type="Resource" id="Resource_c2k1j"]
+script = ExtResource("1_e6bjl")
+id = &"the_tangle_mines"
+display_name = "Knotted Shots"
+kind = 3
+cast_time = 0.7
+interruptible = false
 
 [sub_resource type="Resource" id="Resource_2cpqo"]
 script = ExtResource("7_w8oh6")
 max_hp = 55000
-attack = 11
+attack = 17
 defense = 17
 move_speed = 50.0
 crit_chance = 0.0
@@ -24,17 +51,29 @@ crit_chance = 0.0
 script = ExtResource("6_fhl80")
 title = "The Tangle"
 phase_thresholds = PackedFloat32Array(0.66, 0.33)
-phase_attacks = Array[PackedStringArray]([PackedStringArray("charge", "fan", "slam"), PackedStringArray("summon", "charge", "hazard", "fan", "slam"), PackedStringArray("charge", "hazard", "ring", "charge", "summon", "fan", "slam")])
-phase_cooldowns = PackedFloat32Array(1.3, 1.05, 0.85)
+phase_attacks = Array[PackedStringArray]([PackedStringArray("charge", "sweep", "fan", "slam"), PackedStringArray("summon", "sweep", "charge", "volley", "hazard", "fan", "slam"), PackedStringArray("charge", "sweep", "hazard", "volley", "ring", "mines", "charge", "summon", "fan", "slam")])
+phase_cooldowns = PackedFloat32Array(0.936, 0.756, 0.612)
 phase_speed_bonus = PackedFloat32Array(0, 0.2, 0.4)
 casts = Dictionary[StringName, ExtResource("1_e6bjl")]({
 &"hazard": ExtResource("3_fhl80"),
+&"mines": SubResource("Resource_c2k1j"),
 &"ring": ExtResource("2_y66iu"),
 &"slam": ExtResource("5_2cpqo"),
-&"summon": ExtResource("4_w8oh6")
+&"summon": ExtResource("4_w8oh6"),
+&"sweep": SubResource("Resource_24bfj"),
+&"volley": SubResource("Resource_w4pfl")
 })
-fan_pattern = ExtResource("2_htyua")
+combo = PackedInt32Array(1, 2, 3)
+strafe = PackedFloat32Array(0, 0.45, 0.6)
+last_stand_below = 0.15
+armor_share = 0.5
+fan_pattern = ExtResource("3_4khaj")
 ring_pattern = ExtResource("5_y66iu")
+extra_patterns = Dictionary[StringName, ExtResource("2_htyua")]({
+&"mines": ExtResource("9_hp1d2"),
+&"sweep": ExtResource("7_2cpqo"),
+&"volley": ExtResource("8_tiht7")
+})
 slam_radius = 54.0
 slam_damage = 49
 charge_speed = 320.0
@@ -57,7 +96,7 @@ stats = SubResource("Resource_2cpqo")
 xp = 1720
 skill_xp_scale = 0.25
 level = 28
-loot_table = ExtResource("3_4khaj")
+loot_table = ExtResource("4_gwu55")
 gold_min = 170
 gold_max = 280
 aggro_range = 400.0

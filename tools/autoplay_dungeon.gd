@@ -40,6 +40,9 @@ const FIGHT_RANGE: float = 120.0
 var _bosses: PackedStringArray = []
 var _at_door: bool = false
 var _fight_from: float = -1.0
+## Damage and hits the hero took in this boss fight.
+var _fight_taken: int = 0
+var _fight_hits: int = 0
 var _fight_name: String = ""
 var _log: PackedStringArray = []
 var _seed: int = 4242
@@ -89,7 +92,7 @@ func _initialize() -> void:
 	_xp_start = _total_xp(character)
 	var bus: Node = root.get_node(^"EventBus")
 	bus.enemy_killed.connect(_on_killed)
-	bus.player_damaged.connect(func(_i: Object) -> void: _hits_taken += 1)
+	bus.player_damaged.connect(_on_hurt)
 	bus.player_died.connect(_on_died)
 	bus.skill_used.connect(func(_s: Resource) -> void: _skills_used += 1)
 	bus.cast_interrupted.connect(func(_e: Node, _s: Resource) -> void: _interrupts += 1)
@@ -138,12 +141,28 @@ func _lair() -> Node:
 	return null
 
 
+func _on_hurt(info: Object) -> void:
+	_hits_taken += 1
+	if _fight_from >= 0.0:
+		_fight_hits += 1
+		_fight_taken += int(info.get(&"amount"))
+
+
+## "took N hits, X% of life": how much a fight hurt, in shares of the hero's life.
+func _hurt_text() -> String:
+	var player: Node = current_scene.get(&"player") if current_scene != null else null
+	var life: int = 1
+	if player != null:
+		life = maxi(1, int(player.get(&"health").get(&"max_health")))
+	return "took %d hits, %d%% of life" % [_fight_hits, roundi(100.0 * _fight_taken / life)]
+
+
 func _on_killed(enemy: Node, _at: Vector2) -> void:
 	_kills += 1
 	if not enemy.is_in_group(&"boss"):
 		return
 	var id: String = String(enemy.get(&"data").get(&"id"))
-	_log.append("%s won in %.0fs (at %.0fs)" % [id, _time - _fight_from, _time])
+	_log.append("%s won in %.0fs, %s" % [id, _time - _fight_from, _hurt_text()])
 	_fight_from = -1.0
 	if id in _bosses:
 		_bosses.remove_at(_bosses.find(id))
@@ -152,7 +171,12 @@ func _on_killed(enemy: Node, _at: Vector2) -> void:
 func _on_died() -> void:
 	_deaths += 1
 	if _fight_from >= 0.0:
-		_log.append("%s LOST after %.0fs, %s" % [_fight_name, _time - _fight_from, _boss_hp()])
+		_log.append(
+			(
+				"%s LOST after %.0fs, %s, %s"
+				% [_fight_name, _time - _fight_from, _boss_hp(), _hurt_text()]
+			)
+		)
 	else:
 		_log.append("died to monsters at %.0fs" % _time)
 	_fight_from = -1.0
@@ -222,6 +246,8 @@ func _hunt_elsewhere(player: Node2D, enemy: Node2D, delta: float) -> bool:
 	if boss != null:
 		if _fight_from < 0.0:
 			_fight_from = _time
+			_fight_taken = 0
+			_fight_hits = 0
 			_fight_name = String(boss.get(&"data").get(&"id"))
 		return false
 	if enemy != null and enemy.global_position.distance_to(player.global_position) < FIGHT_RANGE:

@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="BulletPattern" format=3]
+
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="1_lchii"]
+
+[resource]
+script = ExtResource("1_lchii")
+count = 30
+spread_degrees = 360.0
+speed = 83.08
+damage = 15
+waves = 4
+wave_delay = 0.55
+lifetime = 3.2
+look = &"star"
+windup = 0.0
+sturdy = true
+gap_degrees = 52.0
+gap_drift_degrees = -28.0

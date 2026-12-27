@@ -1,23 +1,50 @@
 [gd_resource type="Resource" script_class="BossData" format=3]
 
 [ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="1_ue2ts"]
-[ext_resource type="Resource" path="res://data/patterns/guest_snowfall.tres" id="2_1lbmw"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_1lbmw"]
 [ext_resource type="Resource" path="res://data/spells/winter_guest_spiral.tres" id="2_5ebww"]
-[ext_resource type="Resource" path="res://data/loot_tables/winter_guest.tres" id="3_bekji"]
+[ext_resource type="Resource" path="res://data/patterns/guest_snowfall.tres" id="3_bekji"]
 [ext_resource type="Resource" path="res://data/spells/winter_guest_ring.tres" id="3_qvila"]
 [ext_resource type="Resource" path="res://data/spells/winter_guest_hazard.tres" id="4_cj4fw"]
-[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="4_d5q54"]
+[ext_resource type="Resource" path="res://data/loot_tables/winter_guest.tres" id="4_d5q54"]
 [ext_resource type="Resource" path="res://data/spells/winter_guest_summon.tres" id="5_ctafs"]
 [ext_resource type="Resource" path="res://data/patterns/guest_long_night.tres" id="5_hk2ls"]
 [ext_resource type="Script" path="res://src/entities/enemies/boss/boss_data.gd" id="6_5ebww"]
 [ext_resource type="Resource" path="res://data/spells/winter_guest_slam.tres" id="6_kbvxt"]
 [ext_resource type="Resource" path="res://data/patterns/guest_whiteout.tres" id="7_qvila"]
 [ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="8_cj4fw"]
+[ext_resource type="Resource" path="res://data/patterns/sig_winter_guest_wall.tres" id="8_ctafs"]
+[ext_resource type="Resource" path="res://data/patterns/sig_winter_guest_mines.tres" id="9_kbvxt"]
+[ext_resource type="Resource" path="res://data/patterns/sig_winter_guest_sweep.tres" id="10_o1ayb"]
+
+[sub_resource type="Resource" id="Resource_p7voj"]
+script = ExtResource("1_ue2ts")
+id = &"winter_guest_wall"
+display_name = "Snowbound Ring"
+kind = 3
+cast_time = 0.7
+interruptible = false
+
+[sub_resource type="Resource" id="Resource_7523u"]
+script = ExtResource("1_ue2ts")
+id = &"winter_guest_mines"
+display_name = "Hanging Ice"
+kind = 3
+cast_time = 0.7
+interruptible = false
+
+[sub_resource type="Resource" id="Resource_8o0je"]
+script = ExtResource("1_ue2ts")
+id = &"winter_guest_sweep"
+display_name = "Blizzard Sweep"
+kind = 3
+cast_time = 0.7
+interruptible = false
 
 [sub_resource type="Resource" id="Resource_ctafs"]
 script = ExtResource("8_cj4fw")
 max_hp = 54000
-attack = 9
+attack = 16
 defense = 16
 move_speed = 34.0
 crit_chance = 0.0
@@ -27,19 +54,31 @@ script = ExtResource("6_5ebww")
 title = "Winter, the Guest"
 lockout_id = &"winter_guest"
 phase_thresholds = PackedFloat32Array(0.7, 0.4, 0.15)
-phase_attacks = Array[PackedStringArray]([PackedStringArray("fan", "slam", "ring"), PackedStringArray("hazard", "spiral", "slam", "fan", "ring"), PackedStringArray("summon", "hazard", "spiral", "charge", "ring", "slam"), PackedStringArray("spiral", "hazard", "ring", "charge", "slam", "fan")])
-phase_cooldowns = PackedFloat32Array(1.5, 1.35, 1.2, 1.05)
+phase_attacks = Array[PackedStringArray]([PackedStringArray("fan", "wall", "slam", "ring"), PackedStringArray("hazard", "wall", "spiral", "mines", "slam", "fan", "ring"), PackedStringArray("summon", "wall", "hazard", "mines", "spiral", "sweep", "charge", "ring", "slam"), PackedStringArray("spiral", "wall", "hazard", "mines", "ring", "sweep", "charge", "slam", "fan")])
+phase_cooldowns = PackedFloat32Array(1.08, 0.972, 0.864, 0.756)
 phase_speed_bonus = PackedFloat32Array(0, 0.1, 0.25, 0.45)
 casts = Dictionary[StringName, ExtResource("1_ue2ts")]({
 &"hazard": ExtResource("4_cj4fw"),
+&"mines": SubResource("Resource_7523u"),
 &"ring": ExtResource("3_qvila"),
 &"slam": ExtResource("6_kbvxt"),
 &"spiral": ExtResource("2_5ebww"),
-&"summon": ExtResource("5_ctafs")
+&"summon": ExtResource("5_ctafs"),
+&"sweep": SubResource("Resource_8o0je"),
+&"wall": SubResource("Resource_p7voj")
 })
-fan_pattern = ExtResource("2_1lbmw")
+combo = PackedInt32Array(2, 3, 3)
+strafe = PackedFloat32Array(0, 0.45, 0.6)
+last_stand_below = 0.15
+armor_share = 0.5
+fan_pattern = ExtResource("3_bekji")
 ring_pattern = ExtResource("5_hk2ls")
 spiral_pattern = ExtResource("7_qvila")
+extra_patterns = Dictionary[StringName, ExtResource("2_1lbmw")]({
+&"mines": ExtResource("9_kbvxt"),
+&"sweep": ExtResource("10_o1ayb"),
+&"wall": ExtResource("8_ctafs")
+})
 slam_radius = 58.0
 slam_damage = 42
 slam_windup = 0.9
@@ -63,7 +102,7 @@ stats = SubResource("Resource_ctafs")
 xp = 3300
 skill_xp_scale = 0.25
 level = 26
-loot_table = ExtResource("3_bekji")
+loot_table = ExtResource("4_d5q54")
 gold_min = 560
 gold_max = 880
 aggro_range = 400.0

@@ -1,22 +1,49 @@
 [gd_resource type="Resource" script_class="BossData" format=3]
 
 [ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="1_iu0vy"]
-[ext_resource type="Resource" path="res://data/patterns/skipper_orders.tres" id="2_8udml"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_8udml"]
 [ext_resource type="Resource" path="res://data/spells/skipper_below_ring.tres" id="2_u02pp"]
-[ext_resource type="Resource" path="res://data/loot_tables/skipper_below.tres" id="3_33dbm"]
+[ext_resource type="Resource" path="res://data/patterns/skipper_orders.tres" id="3_33dbm"]
 [ext_resource type="Resource" path="res://data/spells/skipper_below_spiral.tres" id="3_wa34r"]
-[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="4_3mmbj"]
+[ext_resource type="Resource" path="res://data/loot_tables/skipper_below.tres" id="4_3mmbj"]
 [ext_resource type="Resource" path="res://data/spells/skipper_below_summon.tres" id="4_ogbdw"]
 [ext_resource type="Resource" path="res://data/spells/skipper_below_slam.tres" id="5_m4eh1"]
 [ext_resource type="Resource" path="res://data/patterns/skipper_wake.tres" id="5_u02pp"]
 [ext_resource type="Script" path="res://src/entities/enemies/boss/boss_data.gd" id="6_wa34r"]
+[ext_resource type="Resource" path="res://data/patterns/sig_skipper_below_leap.tres" id="7_m4eh1"]
 [ext_resource type="Resource" path="res://data/patterns/skipper_wheel.tres" id="7_ogbdw"]
+[ext_resource type="Resource" path="res://data/patterns/sig_skipper_below_sweep.tres" id="8_dltd7"]
 [ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="8_m4eh1"]
+[ext_resource type="Resource" path="res://data/patterns/sig_skipper_below_volley.tres" id="9_nchih"]
+
+[sub_resource type="Resource" id="Resource_8vy6f"]
+script = ExtResource("1_iu0vy")
+id = &"skipper_below_leap"
+display_name = "Breach"
+kind = 3
+cast_time = 0.7
+interruptible = false
+
+[sub_resource type="Resource" id="Resource_0agx5"]
+script = ExtResource("1_iu0vy")
+id = &"skipper_below_sweep"
+display_name = "Undertow"
+kind = 3
+cast_time = 0.7
+interruptible = false
+
+[sub_resource type="Resource" id="Resource_pmoip"]
+script = ExtResource("1_iu0vy")
+id = &"skipper_below_volley"
+display_name = "Harpoon Volley"
+kind = 3
+cast_time = 0.7
+interruptible = false
 
 [sub_resource type="Resource" id="Resource_dltd7"]
 script = ExtResource("8_m4eh1")
 max_hp = 27000
-attack = 10
+attack = 12
 defense = 15
 move_speed = 38.0
 crit_chance = 0.0
@@ -25,18 +52,30 @@ crit_chance = 0.0
 script = ExtResource("6_wa34r")
 title = "The Skipper Below"
 phase_thresholds = PackedFloat32Array(0.6, 0.3)
-phase_attacks = Array[PackedStringArray]([PackedStringArray("fan", "slam", "ring"), PackedStringArray("summon", "slam", "fan", "charge", "ring"), PackedStringArray("charge", "slam", "spiral", "summon", "ring", "slam")])
-phase_cooldowns = PackedFloat32Array(1.35, 1.1, 0.9)
+phase_attacks = Array[PackedStringArray]([PackedStringArray("fan", "leap", "slam", "ring"), PackedStringArray("summon", "leap", "slam", "sweep", "fan", "charge", "ring"), PackedStringArray("charge", "leap", "slam", "sweep", "spiral", "volley", "summon", "ring", "slam")])
+phase_cooldowns = PackedFloat32Array(0.972, 0.792, 0.648)
 phase_speed_bonus = PackedFloat32Array(0, 0.2, 0.4)
 casts = Dictionary[StringName, ExtResource("1_iu0vy")]({
+&"leap": SubResource("Resource_8vy6f"),
 &"ring": ExtResource("2_u02pp"),
 &"slam": ExtResource("5_m4eh1"),
 &"spiral": ExtResource("3_wa34r"),
-&"summon": ExtResource("4_ogbdw")
+&"summon": ExtResource("4_ogbdw"),
+&"sweep": SubResource("Resource_0agx5"),
+&"volley": SubResource("Resource_pmoip")
 })
-fan_pattern = ExtResource("2_8udml")
+combo = PackedInt32Array(1, 2, 3)
+strafe = PackedFloat32Array(0, 0.45, 0.6)
+last_stand_below = 0.15
+armor_share = 0.5
+fan_pattern = ExtResource("3_33dbm")
 ring_pattern = ExtResource("5_u02pp")
 spiral_pattern = ExtResource("7_ogbdw")
+extra_patterns = Dictionary[StringName, ExtResource("2_8udml")]({
+&"leap": ExtResource("7_m4eh1"),
+&"sweep": ExtResource("8_dltd7"),
+&"volley": ExtResource("9_nchih")
+})
 slam_radius = 52.0
 slam_damage = 37
 slam_windup = 0.85
@@ -55,7 +94,7 @@ stats = SubResource("Resource_dltd7")
 xp = 1050
 skill_xp_scale = 0.25
 level = 20
-loot_table = ExtResource("3_33dbm")
+loot_table = ExtResource("4_3mmbj")
 gold_min = 110
 gold_max = 190
 aggro_range = 400.0

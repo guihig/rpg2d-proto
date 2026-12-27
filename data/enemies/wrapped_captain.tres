@@ -1,18 +1,45 @@
 [gd_resource type="Resource" script_class="BossData" format=3]
 
 [ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="1_p0adw"]
-[ext_resource type="Resource" path="res://data/patterns/captain_crescent.tres" id="2_1q164"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_1q164"]
 [ext_resource type="Resource" path="res://data/spells/wrapped_captain_slam.tres" id="2_3eecq"]
-[ext_resource type="Resource" path="res://data/loot_tables/wrapped_captain.tres" id="3_3eecq"]
-[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="4_saeh3"]
+[ext_resource type="Resource" path="res://data/patterns/captain_crescent.tres" id="3_3eecq"]
+[ext_resource type="Resource" path="res://data/loot_tables/wrapped_captain.tres" id="4_saeh3"]
+[ext_resource type="Resource" path="res://data/patterns/sig_wrapped_captain_volley.tres" id="4_xewrw"]
+[ext_resource type="Resource" path="res://data/patterns/sig_wrapped_captain_leap.tres" id="5_iamr7"]
 [ext_resource type="Resource" path="res://data/patterns/captain_ring.tres" id="5_xewrw"]
 [ext_resource type="Script" path="res://src/entities/enemies/boss/boss_data.gd" id="6_iamr7"]
+[ext_resource type="Resource" path="res://data/patterns/sig_wrapped_captain_lines.tres" id="6_pmhfg"]
 [ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="7_pmhfg"]
+
+[sub_resource type="Resource" id="Resource_4nxus"]
+script = ExtResource("1_p0adw")
+id = &"wrapped_captain_volley"
+display_name = "Wrapped Volley"
+kind = 3
+cast_time = 0.7
+interruptible = false
+
+[sub_resource type="Resource" id="Resource_6caoy"]
+script = ExtResource("1_p0adw")
+id = &"wrapped_captain_leap"
+display_name = "Tomb Leap"
+kind = 3
+cast_time = 0.7
+interruptible = false
+
+[sub_resource type="Resource" id="Resource_bscjs"]
+script = ExtResource("1_p0adw")
+id = &"wrapped_captain_lines"
+display_name = "Linen Ranks"
+kind = 3
+cast_time = 0.7
+interruptible = false
 
 [sub_resource type="Resource" id="Resource_m1ymc"]
 script = ExtResource("7_pmhfg")
 max_hp = 9400
-attack = 6
+attack = 8
 defense = 11
 move_speed = 56.0
 crit_chance = 0.0
@@ -21,14 +48,26 @@ crit_chance = 0.0
 script = ExtResource("6_iamr7")
 title = "The Wrapped Captain"
 phase_thresholds = PackedFloat32Array(0.6, 0.3)
-phase_attacks = Array[PackedStringArray]([PackedStringArray("slam", "charge", "fan", "slam"), PackedStringArray("blink", "slam", "charge", "summon", "fan"), PackedStringArray("blink", "slam", "charge", "blink", "charge", "ring")])
-phase_cooldowns = PackedFloat32Array(1.15, 0.95, 0.7)
+phase_attacks = Array[PackedStringArray]([PackedStringArray("slam", "volley", "charge", "fan", "slam"), PackedStringArray("blink", "volley", "slam", "leap", "charge", "summon", "fan"), PackedStringArray("blink", "volley", "slam", "leap", "charge", "lines", "blink", "charge", "ring")])
+phase_cooldowns = PackedFloat32Array(0.828, 0.684, 0.504)
 phase_speed_bonus = PackedFloat32Array(0, 0.2, 0.4)
 casts = Dictionary[StringName, ExtResource("1_p0adw")]({
-&"slam": ExtResource("2_3eecq")
+&"leap": SubResource("Resource_6caoy"),
+&"lines": SubResource("Resource_bscjs"),
+&"slam": ExtResource("2_3eecq"),
+&"volley": SubResource("Resource_4nxus")
 })
-fan_pattern = ExtResource("2_1q164")
+combo = PackedInt32Array(1, 2, 3)
+strafe = PackedFloat32Array(0, 0.45, 0.6)
+last_stand_below = 0.15
+armor_share = 0.5
+fan_pattern = ExtResource("3_3eecq")
 ring_pattern = ExtResource("5_xewrw")
+extra_patterns = Dictionary[StringName, ExtResource("2_1q164")]({
+&"leap": ExtResource("5_iamr7"),
+&"lines": ExtResource("6_pmhfg"),
+&"volley": ExtResource("4_xewrw")
+})
 slam_radius = 46.0
 slam_damage = 21
 slam_windup = 0.7
@@ -46,7 +85,7 @@ stats = SubResource("Resource_m1ymc")
 xp = 560
 skill_xp_scale = 0.25
 level = 13
-loot_table = ExtResource("3_3eecq")
+loot_table = ExtResource("4_saeh3")
 gold_min = 60
 gold_max = 110
 aggro_range = 400.0

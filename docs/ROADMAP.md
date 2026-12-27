@@ -196,6 +196,8 @@ Plan: "Lands" in `docs/OPEN_WORLD.md`.
   enemies, six quests, 45 pieces of tier 4 gear, five sets, music
 - [x] The Duskmere (22–32), a land the sun left: Lampwick, four regions, thirteen enemies, 16 quests, four
   herbs, four fish, four dishes, darkness at noon (`ZoneData.dusk`), lamps and sun-glass to see by, music
+- [x] Harder bosses: every dungeon and raid boss fought like a bullet hell (walls with doors, volleys,
+  sweeps, blooms, mines, lines, leaps), three signatures each, chains, strafing, a last stand, hits by level
 - [ ] The Duskmere's gear (tier 4), its dungeons and its raid, the Last Lantern, with the tier 4 legendaries
 - [ ] The Brass Reach and Giantsfall (to 40)
 - [ ] The Skyfold, the Everburn and the Unwritten (to 50), and an ending

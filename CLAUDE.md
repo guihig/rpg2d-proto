@@ -276,7 +276,11 @@ Key hooks:
 - **Bosses:** `Boss` extends `Enemy` (phases, roar, telegraphs, HUD bar via group `boss`) and
   is tuned in `BossData` .tres. Lockouts: `BossData.lockout_id` + `WorldClock` (saved in
   `Character.clock`) give loot once per in-game day; dungeon rooms can set enemy
-  `levels` and `hp_scale`. The AI is a `Fight` state: `boss_fight.gd`.
+  `levels` and `hp_scale`. The AI is a `Fight` state: `boss_fight.gd`. Every boss then goes through
+  `tools/content/boss_tuning.gd` (run by `EnemyRoles.apply`): attack by level, half armor, shorter pauses,
+  chains (`BossData.combo`), strafing, a last stand and three signatures (wall, volley, sweep, bloom,
+  mines, lines, leap) from `SIGNATURES` as `BossData.extra_patterns` + named casts. A new boss needs a
+  row there (tested). The bullet-hell pieces are `BulletPattern`'s "Flight" fields and `Projectile.shape_flight`.
 - **Crafting:** recipes are `data/crafting/recipes/*.tres`, listed by a `RecipeBook`
   (`haven_forge.tres` on Blacksmithing, `haven_cauldron.tres` on Alchemy; `RecipeData.skill`);
   rules in `RecipeData.check()/craft()`. Add recipes in `tools/content/craft_content.gd`

@@ -7,7 +7,7 @@ extends Node2D
 const GROUP: StringName = &"projectile_pool"
 const PROJECTILE_SCENE: PackedScene = preload("res://src/combat/projectiles/projectile.tscn")
 
-@export var size: int = 320
+@export var size: int = 640
 
 var _free: Array[Projectile] = []
 
@@ -53,7 +53,7 @@ func free_count() -> int:
 
 ## Recycles `team`'s projectiles within `radius` of `center` and inside `arc`
 ## radians around `facing` (TAU: all around). Melee swings cut bullets this
-## way. Returns where the cut projectiles were.
+## way; sturdy ones stay. Returns where the cut projectiles were.
 func cut(
 	center: Vector2, facing: Vector2, radius: float, arc: float, team: StringName
 ) -> PackedVector2Array:
@@ -61,6 +61,8 @@ func cut(
 	for child: Node in get_children():
 		var projectile: Projectile = child as Projectile
 		if projectile == null or not projectile.active or projectile.team != team:
+			continue
+		if projectile.sturdy:
 			continue
 		if in_arc(projectile.global_position, center, facing, radius, arc):
 			spots.append(projectile.global_position)

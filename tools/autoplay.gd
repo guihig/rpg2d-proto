@@ -482,8 +482,8 @@ func _dodge_bullet(player: Node2D) -> bool:
 	return false
 
 
-## Walks out of a boss's telegraphed slam circle or charge line, as a player
-## reading the warning would. True while doing so.
+## Walks out of a boss's telegraphed slam circle, charge line or leap mark, as a
+## player reading the warning would. True while doing so.
 func _avoid_telegraph(player: Node2D) -> bool:
 	var boss: Node2D = get_first_node_in_group(&"boss") as Node2D
 	return boss != null and _avoid_boss(player, boss)
@@ -496,6 +496,13 @@ func _avoid_boss(player: Node2D, boss: Node2D) -> bool:
 		if away.length() < radius + 14.0:
 			_release_charge()
 			_set_move(away)
+			return true
+	if boss.get(&"leap_telegraph") >= 0.0:
+		var spot: Vector2 = player.global_position - (boss.get(&"leap_to") as Vector2)
+		var reach: float = boss.call(&"boss_data").get(&"slam_radius")
+		if spot.length() < reach + 14.0:
+			_release_charge()
+			_set_move(spot if spot.length() > 2.0 else Vector2.RIGHT)
 			return true
 	if boss.get(&"charge_telegraph") >= 0.0:
 		var line: Vector2 = boss.get(&"charge_direction")

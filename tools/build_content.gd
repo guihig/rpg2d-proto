@@ -80,9 +80,9 @@ func _init() -> void:
 	var amber: AmberContent = AmberContent.new(self)
 	amber.build_items(_items)
 	var lands: Array[Object] = []
-	for script: GDScript in [SkerryContent, MawContent, MarchesContent, RimeContent]:
+	for script: GDScript in [SkerryContent, MawContent, MarchesContent, RimeContent, TideContent]:
 		lands.append(script.new(self))
-	lands.append_array([TideContent.new(self), DuskContent.new(self)])
+	lands.append(DuskContent.new(self))
 	for land: Object in lands:
 		land.call(&"build_items", _items)
 	var mining: MiningContent = MiningContent.new(self)

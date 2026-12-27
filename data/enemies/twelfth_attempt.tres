@@ -2,17 +2,44 @@
 
 [ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="1_7bnhu"]
 [ext_resource type="Resource" path="res://data/spells/twelfth_attempt_slam.tres" id="2_bhpap"]
-[ext_resource type="Resource" path="res://data/patterns/attempt_clods.tres" id="2_rncg2"]
-[ext_resource type="Resource" path="res://data/loot_tables/twelfth_attempt.tres" id="3_bhpap"]
-[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="4_nfs1a"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_rncg2"]
+[ext_resource type="Resource" path="res://data/patterns/attempt_clods.tres" id="3_bhpap"]
+[ext_resource type="Resource" path="res://data/loot_tables/twelfth_attempt.tres" id="4_nfs1a"]
+[ext_resource type="Resource" path="res://data/patterns/sig_twelfth_attempt_lines.tres" id="4_w7drh"]
+[ext_resource type="Resource" path="res://data/patterns/sig_twelfth_attempt_volley.tres" id="5_hoxw8"]
 [ext_resource type="Resource" path="res://data/patterns/attempt_crumble.tres" id="5_w7drh"]
+[ext_resource type="Resource" path="res://data/patterns/sig_twelfth_attempt_leap.tres" id="6_5otp0"]
 [ext_resource type="Script" path="res://src/entities/enemies/boss/boss_data.gd" id="6_hoxw8"]
 [ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="7_5otp0"]
+
+[sub_resource type="Resource" id="Resource_tq1n8"]
+script = ExtResource("1_7bnhu")
+id = &"twelfth_attempt_lines"
+display_name = "Failed Ranks"
+kind = 3
+cast_time = 0.7
+interruptible = false
+
+[sub_resource type="Resource" id="Resource_o3jv6"]
+script = ExtResource("1_7bnhu")
+id = &"twelfth_attempt_volley"
+display_name = "Again"
+kind = 3
+cast_time = 0.7
+interruptible = false
+
+[sub_resource type="Resource" id="Resource_ni67w"]
+script = ExtResource("1_7bnhu")
+id = &"twelfth_attempt_leap"
+display_name = "Thrown Down"
+kind = 3
+cast_time = 0.7
+interruptible = false
 
 [sub_resource type="Resource" id="Resource_ioq8n"]
 script = ExtResource("7_5otp0")
 max_hp = 11600
-attack = 6
+attack = 9
 defense = 14
 move_speed = 34.0
 crit_chance = 0.0
@@ -21,14 +48,26 @@ crit_chance = 0.0
 script = ExtResource("6_hoxw8")
 title = "The Twelfth Attempt"
 phase_thresholds = PackedFloat32Array(0.6, 0.3)
-phase_attacks = Array[PackedStringArray]([PackedStringArray("slam", "fan", "slam", "charge"), PackedStringArray("summon", "slam", "ring", "fan", "charge"), PackedStringArray("slam", "ring", "charge", "summon", "slam", "fan")])
-phase_cooldowns = PackedFloat32Array(1.4, 1.15, 0.9)
+phase_attacks = Array[PackedStringArray]([PackedStringArray("slam", "lines", "fan", "slam", "charge"), PackedStringArray("summon", "lines", "slam", "volley", "ring", "fan", "charge"), PackedStringArray("slam", "lines", "ring", "volley", "charge", "leap", "summon", "slam", "fan")])
+phase_cooldowns = PackedFloat32Array(1.008, 0.828, 0.648)
 phase_speed_bonus = PackedFloat32Array(0, 0.2, 0.45)
 casts = Dictionary[StringName, ExtResource("1_7bnhu")]({
-&"slam": ExtResource("2_bhpap")
+&"leap": SubResource("Resource_ni67w"),
+&"lines": SubResource("Resource_tq1n8"),
+&"slam": ExtResource("2_bhpap"),
+&"volley": SubResource("Resource_o3jv6")
 })
-fan_pattern = ExtResource("2_rncg2")
+combo = PackedInt32Array(2, 3, 3)
+strafe = PackedFloat32Array(0, 0.45, 0.6)
+last_stand_below = 0.15
+armor_share = 0.5
+fan_pattern = ExtResource("3_bhpap")
 ring_pattern = ExtResource("5_w7drh")
+extra_patterns = Dictionary[StringName, ExtResource("2_rncg2")]({
+&"leap": ExtResource("6_5otp0"),
+&"lines": ExtResource("4_w7drh"),
+&"volley": ExtResource("5_hoxw8")
+})
 slam_radius = 54.0
 slam_damage = 20
 slam_windup = 0.85
@@ -46,7 +85,7 @@ stats = SubResource("Resource_ioq8n")
 xp = 700
 skill_xp_scale = 0.25
 level = 15
-loot_table = ExtResource("3_bhpap")
+loot_table = ExtResource("4_nfs1a")
 gold_min = 60
 gold_max = 110
 aggro_range = 400.0

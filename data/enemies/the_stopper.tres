@@ -2,18 +2,45 @@
 
 [ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="1_0kilu"]
 [ext_resource type="Resource" path="res://data/spells/the_stopper_ring.tres" id="2_oeh4g"]
-[ext_resource type="Resource" path="res://data/patterns/stopper_splash.tres" id="2_x8gg0"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_x8gg0"]
 [ext_resource type="Resource" path="res://data/spells/the_stopper_slam.tres" id="3_jy4mb"]
-[ext_resource type="Resource" path="res://data/loot_tables/the_stopper.tres" id="3_oeh4g"]
-[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="4_jy4mb"]
+[ext_resource type="Resource" path="res://data/patterns/stopper_splash.tres" id="3_oeh4g"]
+[ext_resource type="Resource" path="res://data/loot_tables/the_stopper.tres" id="4_jy4mb"]
+[ext_resource type="Resource" path="res://data/patterns/sig_the_stopper_leap.tres" id="5_thwa6"]
 [ext_resource type="Resource" path="res://data/patterns/stopper_plop.tres" id="5_xfhvy"]
+[ext_resource type="Resource" path="res://data/patterns/sig_the_stopper_wall.tres" id="6_fvauh"]
 [ext_resource type="Script" path="res://src/entities/enemies/boss/boss_data.gd" id="6_thwa6"]
+[ext_resource type="Resource" path="res://data/patterns/sig_the_stopper_lines.tres" id="7_8aw3a"]
 [ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="7_fvauh"]
+
+[sub_resource type="Resource" id="Resource_bwe1d"]
+script = ExtResource("1_0kilu")
+id = &"the_stopper_leap"
+display_name = "Plug Drop"
+kind = 3
+cast_time = 0.7
+interruptible = false
+
+[sub_resource type="Resource" id="Resource_x7ab5"]
+script = ExtResource("1_0kilu")
+id = &"the_stopper_wall"
+display_name = "Seal Ring"
+kind = 3
+cast_time = 0.7
+interruptible = false
+
+[sub_resource type="Resource" id="Resource_1p5pp"]
+script = ExtResource("1_0kilu")
+id = &"the_stopper_lines"
+display_name = "Pressure Ranks"
+kind = 3
+cast_time = 0.7
+interruptible = false
 
 [sub_resource type="Resource" id="Resource_8aw3a"]
 script = ExtResource("7_fvauh")
 max_hp = 60000
-attack = 12
+attack = 17
 defense = 22
 move_speed = 30.0
 crit_chance = 0.0
@@ -22,15 +49,27 @@ crit_chance = 0.0
 script = ExtResource("6_thwa6")
 title = "The Stopper"
 phase_thresholds = PackedFloat32Array(0.66, 0.33)
-phase_attacks = Array[PackedStringArray]([PackedStringArray("slam", "charge", "slam"), PackedStringArray("ring", "slam", "charge", "fan", "slam"), PackedStringArray("charge", "ring", "slam", "slam", "charge", "ring")])
-phase_cooldowns = PackedFloat32Array(1.35, 1.1, 0.9)
+phase_attacks = Array[PackedStringArray]([PackedStringArray("slam", "leap", "charge", "slam"), PackedStringArray("ring", "leap", "slam", "wall", "charge", "fan", "slam"), PackedStringArray("charge", "leap", "ring", "wall", "slam", "lines", "slam", "charge", "ring")])
+phase_cooldowns = PackedFloat32Array(0.972, 0.792, 0.648)
 phase_speed_bonus = PackedFloat32Array(0, 0.2, 0.45)
 casts = Dictionary[StringName, ExtResource("1_0kilu")]({
+&"leap": SubResource("Resource_bwe1d"),
+&"lines": SubResource("Resource_1p5pp"),
 &"ring": ExtResource("2_oeh4g"),
-&"slam": ExtResource("3_jy4mb")
+&"slam": ExtResource("3_jy4mb"),
+&"wall": SubResource("Resource_x7ab5")
 })
-fan_pattern = ExtResource("2_x8gg0")
+combo = PackedInt32Array(1, 2, 3)
+strafe = PackedFloat32Array(0, 0.45, 0.6)
+last_stand_below = 0.15
+armor_share = 0.5
+fan_pattern = ExtResource("3_oeh4g")
 ring_pattern = ExtResource("5_xfhvy")
+extra_patterns = Dictionary[StringName, ExtResource("2_x8gg0")]({
+&"leap": ExtResource("5_thwa6"),
+&"lines": ExtResource("7_8aw3a"),
+&"wall": ExtResource("6_fvauh")
+})
 slam_radius = 62.0
 slam_damage = 52
 slam_windup = 0.9
@@ -46,7 +85,7 @@ stats = SubResource("Resource_8aw3a")
 xp = 1720
 skill_xp_scale = 0.25
 level = 28
-loot_table = ExtResource("3_oeh4g")
+loot_table = ExtResource("4_jy4mb")
 gold_min = 170
 gold_max = 280
 aggro_range = 400.0

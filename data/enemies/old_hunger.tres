@@ -2,20 +2,47 @@
 
 [ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="1_oe6bu"]
 [ext_resource type="Resource" path="res://data/spells/old_hunger_spiral.tres" id="2_bx1cq"]
-[ext_resource type="Resource" path="res://data/patterns/hunger_teeth.tres" id="2_k24d1"]
-[ext_resource type="Resource" path="res://data/loot_tables/old_hunger.tres" id="3_ahrjo"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_k24d1"]
+[ext_resource type="Resource" path="res://data/patterns/hunger_teeth.tres" id="3_ahrjo"]
 [ext_resource type="Resource" path="res://data/spells/old_hunger_hazard.tres" id="3_u5g0g"]
-[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="4_bx1cq"]
+[ext_resource type="Resource" path="res://data/loot_tables/old_hunger.tres" id="4_bx1cq"]
 [ext_resource type="Resource" path="res://data/spells/old_hunger_slam.tres" id="4_mn877"]
 [ext_resource type="Resource" path="res://data/patterns/hunger_belch.tres" id="5_u5g0g"]
 [ext_resource type="Script" path="res://src/entities/enemies/boss/boss_data.gd" id="6_mn877"]
+[ext_resource type="Resource" path="res://data/patterns/sig_old_hunger_mines.tres" id="6_xp5cn"]
+[ext_resource type="Resource" path="res://data/patterns/sig_old_hunger_bloom.tres" id="7_dxhjt"]
 [ext_resource type="Resource" path="res://data/patterns/hunger_lantern.tres" id="7_xp5cn"]
 [ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="8_dxhjt"]
+[ext_resource type="Resource" path="res://data/patterns/sig_old_hunger_sweep.tres" id="8_gyx4a"]
+
+[sub_resource type="Resource" id="Resource_fsryh"]
+script = ExtResource("1_oe6bu")
+id = &"old_hunger_mines"
+display_name = "Swallowed Shots"
+kind = 3
+cast_time = 0.7
+interruptible = false
+
+[sub_resource type="Resource" id="Resource_57r3p"]
+script = ExtResource("1_oe6bu")
+id = &"old_hunger_bloom"
+display_name = "Bile Burst"
+kind = 3
+cast_time = 0.7
+interruptible = false
+
+[sub_resource type="Resource" id="Resource_2v5rn"]
+script = ExtResource("1_oe6bu")
+id = &"old_hunger_sweep"
+display_name = "Gullet Sweep"
+kind = 3
+cast_time = 0.7
+interruptible = false
 
 [sub_resource type="Resource" id="Resource_gyx4a"]
 script = ExtResource("8_dxhjt")
 max_hp = 12500
-attack = 6
+attack = 7
 defense = 8
 move_speed = 26.0
 crit_chance = 0.0
@@ -24,17 +51,29 @@ crit_chance = 0.0
 script = ExtResource("6_mn877")
 title = "Old Hunger"
 phase_thresholds = PackedFloat32Array(0.66, 0.33)
-phase_attacks = Array[PackedStringArray]([PackedStringArray("fan", "slam", "hazard", "ring"), PackedStringArray("hazard", "spiral", "slam", "summon", "fan"), PackedStringArray("hazard", "ring", "slam", "spiral", "hazard", "fan", "slam")])
-phase_cooldowns = PackedFloat32Array(1.35, 1.1, 0.9)
+phase_attacks = Array[PackedStringArray]([PackedStringArray("fan", "mines", "slam", "hazard", "ring"), PackedStringArray("hazard", "mines", "spiral", "bloom", "slam", "summon", "fan"), PackedStringArray("hazard", "mines", "ring", "bloom", "slam", "sweep", "spiral", "hazard", "fan", "slam")])
+phase_cooldowns = PackedFloat32Array(0.972, 0.792, 0.648)
 phase_speed_bonus = PackedFloat32Array(0, 0.15, 0.45)
 casts = Dictionary[StringName, ExtResource("1_oe6bu")]({
+&"bloom": SubResource("Resource_57r3p"),
 &"hazard": ExtResource("3_u5g0g"),
+&"mines": SubResource("Resource_fsryh"),
 &"slam": ExtResource("4_mn877"),
-&"spiral": ExtResource("2_bx1cq")
+&"spiral": ExtResource("2_bx1cq"),
+&"sweep": SubResource("Resource_2v5rn")
 })
-fan_pattern = ExtResource("2_k24d1")
+combo = PackedInt32Array(1, 2, 3)
+strafe = PackedFloat32Array(0, 0.45, 0.6)
+last_stand_below = 0.15
+armor_share = 0.5
+fan_pattern = ExtResource("3_ahrjo")
 ring_pattern = ExtResource("5_u5g0g")
 spiral_pattern = ExtResource("7_xp5cn")
+extra_patterns = Dictionary[StringName, ExtResource("2_k24d1")]({
+&"bloom": ExtResource("7_dxhjt"),
+&"mines": ExtResource("6_xp5cn"),
+&"sweep": ExtResource("8_gyx4a")
+})
 slam_radius = 54.0
 slam_damage = 20
 slam_windup = 0.85
@@ -54,7 +93,7 @@ stats = SubResource("Resource_gyx4a")
 xp = 760
 skill_xp_scale = 0.25
 level = 12
-loot_table = ExtResource("3_ahrjo")
+loot_table = ExtResource("4_bx1cq")
 gold_min = 120
 gold_max = 200
 aggro_range = 400.0

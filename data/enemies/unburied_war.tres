@@ -1,22 +1,49 @@
 [gd_resource type="Resource" script_class="BossData" format=3]
 
 [ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="1_bjja3"]
-[ext_resource type="Resource" path="res://data/patterns/war_spears.tres" id="2_08650"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_08650"]
 [ext_resource type="Resource" path="res://data/spells/unburied_war_ring.tres" id="2_kvfdy"]
-[ext_resource type="Resource" path="res://data/loot_tables/unburied_war.tres" id="3_ltyyu"]
+[ext_resource type="Resource" path="res://data/patterns/war_spears.tres" id="3_ltyyu"]
 [ext_resource type="Resource" path="res://data/spells/unburied_war_spiral.tres" id="3_yb41a"]
-[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="4_0d07f"]
+[ext_resource type="Resource" path="res://data/loot_tables/unburied_war.tres" id="4_0d07f"]
 [ext_resource type="Resource" path="res://data/spells/unburied_war_hazard.tres" id="4_nyd6s"]
 [ext_resource type="Resource" path="res://data/spells/unburied_war_slam.tres" id="5_4wb7f"]
 [ext_resource type="Resource" path="res://data/patterns/war_drumbeat.tres" id="5_kvfdy"]
 [ext_resource type="Script" path="res://src/entities/enemies/boss/boss_data.gd" id="6_yb41a"]
+[ext_resource type="Resource" path="res://data/patterns/sig_unburied_war_leap.tres" id="7_4wb7f"]
 [ext_resource type="Resource" path="res://data/patterns/war_roll_call.tres" id="7_nyd6s"]
 [ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="8_4wb7f"]
+[ext_resource type="Resource" path="res://data/patterns/sig_unburied_war_mines.tres" id="8_rme8h"]
+[ext_resource type="Resource" path="res://data/patterns/sig_unburied_war_wall.tres" id="9_cd05w"]
+
+[sub_resource type="Resource" id="Resource_6w02q"]
+script = ExtResource("1_bjja3")
+id = &"unburied_war_leap"
+display_name = "War Drop"
+kind = 3
+cast_time = 0.7
+interruptible = false
+
+[sub_resource type="Resource" id="Resource_si1i7"]
+script = ExtResource("1_bjja3")
+id = &"unburied_war_mines"
+display_name = "Buried Shot"
+kind = 3
+cast_time = 0.7
+interruptible = false
+
+[sub_resource type="Resource" id="Resource_dupyb"]
+script = ExtResource("1_bjja3")
+id = &"unburied_war_wall"
+display_name = "Siege Ring"
+kind = 3
+cast_time = 0.7
+interruptible = false
 
 [sub_resource type="Resource" id="Resource_rme8h"]
 script = ExtResource("8_4wb7f")
 max_hp = 28000
-attack = 9
+attack = 11
 defense = 12
 move_speed = 26.0
 crit_chance = 0.0
@@ -25,18 +52,30 @@ crit_chance = 0.0
 script = ExtResource("6_yb41a")
 title = "The Unburied War"
 phase_thresholds = PackedFloat32Array(0.66, 0.33)
-phase_attacks = Array[PackedStringArray]([PackedStringArray("fan", "hazard", "slam", "ring"), PackedStringArray("summon", "hazard", "spiral", "slam", "fan"), PackedStringArray("hazard", "charge", "ring", "summon", "spiral", "slam")])
-phase_cooldowns = PackedFloat32Array(1.4, 1.2, 1)
+phase_attacks = Array[PackedStringArray]([PackedStringArray("fan", "leap", "hazard", "slam", "ring"), PackedStringArray("summon", "leap", "hazard", "mines", "spiral", "slam", "fan"), PackedStringArray("hazard", "leap", "charge", "mines", "ring", "wall", "summon", "spiral", "slam")])
+phase_cooldowns = PackedFloat32Array(1.008, 0.864, 0.72)
 phase_speed_bonus = PackedFloat32Array(0, 0.15, 0.35)
 casts = Dictionary[StringName, ExtResource("1_bjja3")]({
 &"hazard": ExtResource("4_nyd6s"),
+&"leap": SubResource("Resource_6w02q"),
+&"mines": SubResource("Resource_si1i7"),
 &"ring": ExtResource("2_kvfdy"),
 &"slam": ExtResource("5_4wb7f"),
-&"spiral": ExtResource("3_yb41a")
+&"spiral": ExtResource("3_yb41a"),
+&"wall": SubResource("Resource_dupyb")
 })
-fan_pattern = ExtResource("2_08650")
+combo = PackedInt32Array(1, 2, 3)
+strafe = PackedFloat32Array(0, 0.45, 0.6)
+last_stand_below = 0.15
+armor_share = 0.5
+fan_pattern = ExtResource("3_ltyyu")
 ring_pattern = ExtResource("5_kvfdy")
 spiral_pattern = ExtResource("7_nyd6s")
+extra_patterns = Dictionary[StringName, ExtResource("2_08650")]({
+&"leap": ExtResource("7_4wb7f"),
+&"mines": ExtResource("8_rme8h"),
+&"wall": ExtResource("9_cd05w")
+})
 slam_radius = 56.0
 slam_damage = 31
 slam_windup = 0.85
@@ -60,7 +99,7 @@ stats = SubResource("Resource_rme8h")
 xp = 1900
 skill_xp_scale = 0.25
 level = 19
-loot_table = ExtResource("3_ltyyu")
+loot_table = ExtResource("4_0d07f")
 gold_min = 340
 gold_max = 520
 aggro_range = 400.0

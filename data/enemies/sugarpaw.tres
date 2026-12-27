@@ -1,19 +1,46 @@
 [gd_resource type="Resource" script_class="BossData" format=3]
 
 [ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="1_ohr5h"]
-[ext_resource type="Resource" path="res://data/gathering/body_sugarpaw.tres" id="1_vyean"]
-[ext_resource type="Resource" path="res://data/patterns/bear_shake.tres" id="2_jxfhn"]
+[ext_resource type="Resource" path="res://data/gathering/body_sugarpaw.tres" id="1_uvx4x"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_jxfhn"]
 [ext_resource type="Resource" path="res://data/spells/sugarpaw_slam.tres" id="2_vyean"]
-[ext_resource type="Resource" path="res://data/loot_tables/sugarpaw.tres" id="3_vyean"]
-[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="4_0ku3a"]
+[ext_resource type="Resource" path="res://data/patterns/bear_shake.tres" id="3_vyean"]
+[ext_resource type="Resource" path="res://data/loot_tables/sugarpaw.tres" id="4_0ku3a"]
+[ext_resource type="Resource" path="res://data/patterns/sig_sugarpaw_leap.tres" id="4_aqby5"]
 [ext_resource type="Resource" path="res://data/patterns/bear_roar.tres" id="5_aqby5"]
+[ext_resource type="Resource" path="res://data/patterns/sig_sugarpaw_volley.tres" id="5_uvx4x"]
 [ext_resource type="Script" path="res://src/entities/enemies/boss/boss_data.gd" id="6_uvx4x"]
+[ext_resource type="Resource" path="res://data/patterns/sig_sugarpaw_lines.tres" id="6_vhv7o"]
 [ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="7_vhv7o"]
+
+[sub_resource type="Resource" id="Resource_mpbbt"]
+script = ExtResource("1_ohr5h")
+id = &"sugarpaw_leap"
+display_name = "Honey Pounce"
+kind = 3
+cast_time = 0.7
+interruptible = false
+
+[sub_resource type="Resource" id="Resource_pj1ei"]
+script = ExtResource("1_ohr5h")
+id = &"sugarpaw_lines"
+display_name = "Paw Ranks"
+kind = 3
+cast_time = 0.7
+interruptible = false
+
+[sub_resource type="Resource" id="Resource_mqab2"]
+script = ExtResource("1_ohr5h")
+id = &"sugarpaw_volley"
+display_name = "Sticky Volley"
+kind = 3
+cast_time = 0.7
+interruptible = false
 
 [sub_resource type="Resource" id="Resource_hch0v"]
 script = ExtResource("7_vhv7o")
 max_hp = 7400
-attack = 4
+attack = 5
 defense = 5
 move_speed = 42.0
 crit_chance = 0.0
@@ -22,14 +49,26 @@ crit_chance = 0.0
 script = ExtResource("6_uvx4x")
 title = "Sugarpaw"
 phase_thresholds = PackedFloat32Array(0.6, 0.3)
-phase_attacks = Array[PackedStringArray]([PackedStringArray("slam", "charge", "fan"), PackedStringArray("charge", "slam", "charge", "fan", "ring"), PackedStringArray("charge", "charge", "slam", "ring", "charge", "slam")])
-phase_cooldowns = PackedFloat32Array(1.35, 1.1, 0.85)
+phase_attacks = Array[PackedStringArray]([PackedStringArray("slam", "leap", "charge", "fan"), PackedStringArray("charge", "leap", "slam", "volley", "charge", "fan", "ring"), PackedStringArray("charge", "leap", "charge", "volley", "slam", "lines", "ring", "charge", "slam")])
+phase_cooldowns = PackedFloat32Array(0.972, 0.792, 0.612)
 phase_speed_bonus = PackedFloat32Array(0, 0.2, 0.4)
 casts = Dictionary[StringName, ExtResource("1_ohr5h")]({
-&"slam": ExtResource("2_vyean")
+&"leap": SubResource("Resource_mpbbt"),
+&"lines": SubResource("Resource_pj1ei"),
+&"slam": ExtResource("2_vyean"),
+&"volley": SubResource("Resource_mqab2")
 })
-fan_pattern = ExtResource("2_jxfhn")
+combo = PackedInt32Array(1, 2, 3)
+strafe = PackedFloat32Array(0, 0.45, 0.6)
+last_stand_below = 0.15
+armor_share = 0.5
+fan_pattern = ExtResource("3_vyean")
 ring_pattern = ExtResource("5_aqby5")
+extra_patterns = Dictionary[StringName, ExtResource("2_jxfhn")]({
+&"leap": ExtResource("4_aqby5"),
+&"lines": ExtResource("6_vhv7o"),
+&"volley": ExtResource("5_uvx4x")
+})
 slam_radius = 48.0
 slam_damage = 12
 charge_speed = 270.0
@@ -42,9 +81,9 @@ stats = SubResource("Resource_hch0v")
 xp = 300
 skill_xp_scale = 0.25
 level = 9
-loot_table = ExtResource("3_vyean")
+loot_table = ExtResource("4_0ku3a")
 gold_min = 45
 gold_max = 80
-carcass = ExtResource("1_vyean")
+carcass = ExtResource("1_uvx4x")
 aggro_range = 400.0
 leash_range = 9999.0

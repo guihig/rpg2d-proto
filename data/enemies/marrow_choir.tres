@@ -2,19 +2,46 @@
 
 [ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="1_m304n"]
 [ext_resource type="Resource" path="res://data/spells/marrow_choir_ring.tres" id="2_4pj2s"]
-[ext_resource type="Resource" path="res://data/patterns/choir_verse.tres" id="2_m3pay"]
-[ext_resource type="Resource" path="res://data/loot_tables/marrow_choir.tres" id="3_4pj2s"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_m3pay"]
+[ext_resource type="Resource" path="res://data/patterns/choir_verse.tres" id="3_4pj2s"]
 [ext_resource type="Resource" path="res://data/spells/marrow_choir_spiral.tres" id="3_j8gmy"]
-[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="4_j8gmy"]
+[ext_resource type="Resource" path="res://data/loot_tables/marrow_choir.tres" id="4_j8gmy"]
+[ext_resource type="Resource" path="res://data/patterns/sig_marrow_choir_wall.tres" id="5_7ahe0"]
 [ext_resource type="Resource" path="res://data/patterns/choir_chord.tres" id="5_tutdg"]
 [ext_resource type="Script" path="res://src/entities/enemies/boss/boss_data.gd" id="6_7ahe0"]
+[ext_resource type="Resource" path="res://data/patterns/sig_marrow_choir_lines.tres" id="6_hqelw"]
 [ext_resource type="Resource" path="res://data/patterns/choir_canon.tres" id="7_hqelw"]
+[ext_resource type="Resource" path="res://data/patterns/sig_marrow_choir_mines.tres" id="7_ju4sw"]
 [ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="8_ju4sw"]
+
+[sub_resource type="Resource" id="Resource_53xqn"]
+script = ExtResource("1_m304n")
+id = &"marrow_choir_wall"
+display_name = "Choral Ring"
+kind = 3
+cast_time = 0.7
+interruptible = false
+
+[sub_resource type="Resource" id="Resource_67vnq"]
+script = ExtResource("1_m304n")
+id = &"marrow_choir_lines"
+display_name = "Verse Ranks"
+kind = 3
+cast_time = 0.7
+interruptible = false
+
+[sub_resource type="Resource" id="Resource_o4kwm"]
+script = ExtResource("1_m304n")
+id = &"marrow_choir_mines"
+display_name = "Held Note"
+kind = 3
+cast_time = 0.7
+interruptible = false
 
 [sub_resource type="Resource" id="Resource_ler7f"]
 script = ExtResource("8_ju4sw")
 max_hp = 8500
-attack = 4
+attack = 5
 defense = 5
 move_speed = 20.0
 crit_chance = 0.0
@@ -23,16 +50,28 @@ crit_chance = 0.0
 script = ExtResource("6_7ahe0")
 title = "The Marrow Choir"
 phase_thresholds = PackedFloat32Array(0.66, 0.33)
-phase_attacks = Array[PackedStringArray]([PackedStringArray("ring", "fan", "spiral", "fan"), PackedStringArray("spiral", "hazard", "ring", "summon", "fan"), PackedStringArray("spiral", "ring", "hazard", "spiral", "fan")])
-phase_cooldowns = PackedFloat32Array(1.1, 0.95, 0.75)
+phase_attacks = Array[PackedStringArray]([PackedStringArray("ring", "wall", "fan", "spiral", "fan"), PackedStringArray("spiral", "wall", "hazard", "lines", "ring", "summon", "fan"), PackedStringArray("spiral", "wall", "ring", "lines", "hazard", "mines", "spiral", "fan")])
+phase_cooldowns = PackedFloat32Array(0.792, 0.684, 0.54)
 phase_speed_bonus = PackedFloat32Array(0, 0, 0.3)
 casts = Dictionary[StringName, ExtResource("1_m304n")]({
+&"lines": SubResource("Resource_67vnq"),
+&"mines": SubResource("Resource_o4kwm"),
 &"ring": ExtResource("2_4pj2s"),
-&"spiral": ExtResource("3_j8gmy")
+&"spiral": ExtResource("3_j8gmy"),
+&"wall": SubResource("Resource_53xqn")
 })
-fan_pattern = ExtResource("2_m3pay")
+combo = PackedInt32Array(1, 2, 3)
+strafe = PackedFloat32Array(0, 0.45, 0.6)
+last_stand_below = 0.15
+armor_share = 0.5
+fan_pattern = ExtResource("3_4pj2s")
 ring_pattern = ExtResource("5_tutdg")
 spiral_pattern = ExtResource("7_hqelw")
+extra_patterns = Dictionary[StringName, ExtResource("2_m3pay")]({
+&"lines": ExtResource("6_hqelw"),
+&"mines": ExtResource("7_ju4sw"),
+&"wall": ExtResource("5_7ahe0")
+})
 summon_scene = "res://src/entities/enemies/marrow_piper.tscn"
 summon_count = 1
 max_adds = 1
@@ -51,7 +90,7 @@ stats = SubResource("Resource_ler7f")
 xp = 260
 skill_xp_scale = 0.25
 level = 8
-loot_table = ExtResource("3_4pj2s")
+loot_table = ExtResource("4_j8gmy")
 gold_min = 40
 gold_max = 70
 aggro_range = 400.0

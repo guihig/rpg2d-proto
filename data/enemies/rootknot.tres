@@ -1,15 +1,42 @@
 [gd_resource type="Resource" script_class="BossData" format=3]
 
 [ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="1_mqnqm"]
-[ext_resource type="Resource" path="res://data/patterns/rootknot_seeds.tres" id="2_f0lvb"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_f0lvb"]
 [ext_resource type="Resource" path="res://data/spells/rootknot_ring.tres" id="2_islrt"]
 [ext_resource type="Resource" path="res://data/spells/rootknot_spiral.tres" id="3_ccch0"]
-[ext_resource type="Resource" path="res://data/loot_tables/rootknot.tres" id="3_islrt"]
-[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="4_ccch0"]
+[ext_resource type="Resource" path="res://data/patterns/rootknot_seeds.tres" id="3_islrt"]
+[ext_resource type="Resource" path="res://data/loot_tables/rootknot.tres" id="4_ccch0"]
+[ext_resource type="Resource" path="res://data/patterns/sig_rootknot_bloom.tres" id="5_jr83c"]
 [ext_resource type="Resource" path="res://data/patterns/rootknot_ring.tres" id="5_p7l1f"]
 [ext_resource type="Script" path="res://src/entities/enemies/boss/boss_data.gd" id="6_jr83c"]
+[ext_resource type="Resource" path="res://data/patterns/sig_rootknot_sweep.tres" id="6_ufuo0"]
+[ext_resource type="Resource" path="res://data/patterns/sig_rootknot_mines.tres" id="7_gy8pi"]
 [ext_resource type="Resource" path="res://data/patterns/rootknot_spiral.tres" id="7_ufuo0"]
 [ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="8_gy8pi"]
+
+[sub_resource type="Resource" id="Resource_wmbge"]
+script = ExtResource("1_mqnqm")
+id = &"rootknot_bloom"
+display_name = "Seedburst"
+kind = 3
+cast_time = 0.7
+interruptible = false
+
+[sub_resource type="Resource" id="Resource_0hs53"]
+script = ExtResource("1_mqnqm")
+id = &"rootknot_sweep"
+display_name = "Root Lash"
+kind = 3
+cast_time = 0.7
+interruptible = false
+
+[sub_resource type="Resource" id="Resource_8us2v"]
+script = ExtResource("1_mqnqm")
+id = &"rootknot_mines"
+display_name = "Hanging Spores"
+kind = 3
+cast_time = 0.7
+interruptible = false
 
 [sub_resource type="Resource" id="Resource_3ejvu"]
 script = ExtResource("8_gy8pi")
@@ -23,16 +50,28 @@ crit_chance = 0.0
 script = ExtResource("6_jr83c")
 title = "The Rootknot"
 phase_thresholds = PackedFloat32Array(0.5)
-phase_attacks = Array[PackedStringArray]([PackedStringArray("hazard", "ring", "fan", "hazard"), PackedStringArray("hazard", "spiral", "hazard", "fan", "ring")])
-phase_cooldowns = PackedFloat32Array(1.5, 1.1)
+phase_attacks = Array[PackedStringArray]([PackedStringArray("hazard", "bloom", "ring", "fan", "hazard"), PackedStringArray("hazard", "bloom", "spiral", "sweep", "hazard", "mines", "fan", "ring")])
+phase_cooldowns = PackedFloat32Array(1.08, 0.792)
 phase_speed_bonus = PackedFloat32Array(0, 0)
 casts = Dictionary[StringName, ExtResource("1_mqnqm")]({
+&"bloom": SubResource("Resource_wmbge"),
+&"mines": SubResource("Resource_8us2v"),
 &"ring": ExtResource("2_islrt"),
-&"spiral": ExtResource("3_ccch0")
+&"spiral": ExtResource("3_ccch0"),
+&"sweep": SubResource("Resource_0hs53")
 })
-fan_pattern = ExtResource("2_f0lvb")
+combo = PackedInt32Array(1, 2, 3)
+strafe = PackedFloat32Array(0, 0.45, 0.6)
+last_stand_below = 0.15
+armor_share = 0.5
+fan_pattern = ExtResource("3_islrt")
 ring_pattern = ExtResource("5_p7l1f")
 spiral_pattern = ExtResource("7_ufuo0")
+extra_patterns = Dictionary[StringName, ExtResource("2_f0lvb")]({
+&"bloom": ExtResource("5_jr83c"),
+&"mines": ExtResource("7_gy8pi"),
+&"sweep": ExtResource("6_ufuo0")
+})
 hazard_count = 4
 hazard_radius = 19.0
 hazard_delay = 1.1
@@ -50,7 +89,7 @@ stats = SubResource("Resource_3ejvu")
 xp = 40
 skill_xp_scale = 0.25
 level = 3
-loot_table = ExtResource("3_islrt")
+loot_table = ExtResource("4_ccch0")
 gold_min = 20
 gold_max = 40
 aggro_range = 400.0

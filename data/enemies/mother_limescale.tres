@@ -1,22 +1,49 @@
 [gd_resource type="Resource" script_class="BossData" format=3]
 
 [ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="1_3ncsl"]
-[ext_resource type="Resource" path="res://data/patterns/limescale_flakes.tres" id="2_mmdee"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_mmdee"]
 [ext_resource type="Resource" path="res://data/spells/mother_limescale_spiral.tres" id="2_sig5f"]
 [ext_resource type="Resource" path="res://data/spells/mother_limescale_ring.tres" id="3_eouas"]
-[ext_resource type="Resource" path="res://data/loot_tables/mother_limescale.tres" id="3_wragb"]
-[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="4_awn64"]
+[ext_resource type="Resource" path="res://data/patterns/limescale_flakes.tres" id="3_wragb"]
+[ext_resource type="Resource" path="res://data/loot_tables/mother_limescale.tres" id="4_awn64"]
 [ext_resource type="Resource" path="res://data/spells/mother_limescale_hazard.tres" id="4_hd6px"]
 [ext_resource type="Resource" path="res://data/spells/mother_limescale_slam.tres" id="5_cuqag"]
 [ext_resource type="Resource" path="res://data/patterns/limescale_boil.tres" id="5_sig5f"]
 [ext_resource type="Script" path="res://src/entities/enemies/boss/boss_data.gd" id="6_eouas"]
+[ext_resource type="Resource" path="res://data/patterns/sig_mother_limescale_mines.tres" id="7_cuqag"]
 [ext_resource type="Resource" path="res://data/patterns/limescale_kettle.tres" id="7_hd6px"]
 [ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="8_cuqag"]
+[ext_resource type="Resource" path="res://data/patterns/sig_mother_limescale_bloom.tres" id="8_fjb2m"]
+[ext_resource type="Resource" path="res://data/patterns/sig_mother_limescale_wall.tres" id="9_ovfdi"]
+
+[sub_resource type="Resource" id="Resource_wcuwy"]
+script = ExtResource("1_3ncsl")
+id = &"mother_limescale_mines"
+display_name = "Scale Drops"
+kind = 3
+cast_time = 0.7
+interruptible = false
+
+[sub_resource type="Resource" id="Resource_p0i8v"]
+script = ExtResource("1_3ncsl")
+id = &"mother_limescale_bloom"
+display_name = "Limescale Burst"
+kind = 3
+cast_time = 0.7
+interruptible = false
+
+[sub_resource type="Resource" id="Resource_gb5bh"]
+script = ExtResource("1_3ncsl")
+id = &"mother_limescale_wall"
+display_name = "Crust Ring"
+kind = 3
+cast_time = 0.7
+interruptible = false
 
 [sub_resource type="Resource" id="Resource_fjb2m"]
 script = ExtResource("8_cuqag")
 max_hp = 56000
-attack = 11
+attack = 17
 defense = 20
 move_speed = 28.0
 crit_chance = 0.0
@@ -25,18 +52,30 @@ crit_chance = 0.0
 script = ExtResource("6_eouas")
 title = "Mother Limescale"
 phase_thresholds = PackedFloat32Array(0.66, 0.33)
-phase_attacks = Array[PackedStringArray]([PackedStringArray("fan", "hazard", "slam"), PackedStringArray("spiral", "fan", "hazard", "slam", "ring"), PackedStringArray("hazard", "spiral", "ring", "slam", "fan", "hazard")])
-phase_cooldowns = PackedFloat32Array(1.35, 1.1, 0.9)
+phase_attacks = Array[PackedStringArray]([PackedStringArray("fan", "mines", "hazard", "slam"), PackedStringArray("spiral", "mines", "fan", "bloom", "hazard", "slam", "ring"), PackedStringArray("hazard", "mines", "spiral", "bloom", "ring", "wall", "slam", "fan", "hazard")])
+phase_cooldowns = PackedFloat32Array(0.972, 0.792, 0.648)
 phase_speed_bonus = PackedFloat32Array(0, 0.15, 0.3)
 casts = Dictionary[StringName, ExtResource("1_3ncsl")]({
+&"bloom": SubResource("Resource_p0i8v"),
 &"hazard": ExtResource("4_hd6px"),
+&"mines": SubResource("Resource_wcuwy"),
 &"ring": ExtResource("3_eouas"),
 &"slam": ExtResource("5_cuqag"),
-&"spiral": ExtResource("2_sig5f")
+&"spiral": ExtResource("2_sig5f"),
+&"wall": SubResource("Resource_gb5bh")
 })
-fan_pattern = ExtResource("2_mmdee")
+combo = PackedInt32Array(1, 2, 3)
+strafe = PackedFloat32Array(0, 0.45, 0.6)
+last_stand_below = 0.15
+armor_share = 0.5
+fan_pattern = ExtResource("3_wragb")
 ring_pattern = ExtResource("5_sig5f")
 spiral_pattern = ExtResource("7_hd6px")
+extra_patterns = Dictionary[StringName, ExtResource("2_mmdee")]({
+&"bloom": ExtResource("8_fjb2m"),
+&"mines": ExtResource("7_cuqag"),
+&"wall": ExtResource("9_ovfdi")
+})
 slam_radius = 52.0
 slam_damage = 48
 slam_windup = 0.85
@@ -54,7 +93,7 @@ stats = SubResource("Resource_fjb2m")
 xp = 1720
 skill_xp_scale = 0.25
 level = 28
-loot_table = ExtResource("3_wragb")
+loot_table = ExtResource("4_awn64")
 gold_min = 170
 gold_max = 280
 aggro_range = 400.0

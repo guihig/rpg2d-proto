@@ -1,23 +1,50 @@
 [gd_resource type="Resource" script_class="BossData" format=3]
 
 [ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="1_wpe58"]
-[ext_resource type="Resource" path="res://data/patterns/thirst_mouthful.tres" id="2_6n0wd"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_6n0wd"]
 [ext_resource type="Resource" path="res://data/spells/long_thirst_spiral.tres" id="2_r7qry"]
 [ext_resource type="Resource" path="res://data/spells/long_thirst_ring.tres" id="3_8ffds"]
-[ext_resource type="Resource" path="res://data/loot_tables/long_thirst.tres" id="3_pmp8g"]
+[ext_resource type="Resource" path="res://data/patterns/thirst_mouthful.tres" id="3_pmp8g"]
 [ext_resource type="Resource" path="res://data/spells/long_thirst_hazard.tres" id="4_hp8bh"]
-[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="4_x8ssu"]
+[ext_resource type="Resource" path="res://data/loot_tables/long_thirst.tres" id="4_x8ssu"]
 [ext_resource type="Resource" path="res://data/patterns/thirst_undertow.tres" id="5_3kfj1"]
 [ext_resource type="Resource" path="res://data/spells/long_thirst_summon.tres" id="5_st047"]
 [ext_resource type="Resource" path="res://data/spells/long_thirst_slam.tres" id="6_cdo0i"]
 [ext_resource type="Script" path="res://src/entities/enemies/boss/boss_data.gd" id="6_r7qry"]
 [ext_resource type="Resource" path="res://data/patterns/thirst_down_the_hole.tres" id="7_8ffds"]
 [ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="8_hp8bh"]
+[ext_resource type="Resource" path="res://data/patterns/sig_long_thirst_sweep.tres" id="8_st047"]
+[ext_resource type="Resource" path="res://data/patterns/sig_long_thirst_wall.tres" id="9_cdo0i"]
+[ext_resource type="Resource" path="res://data/patterns/sig_long_thirst_bloom.tres" id="10_v1b7n"]
+
+[sub_resource type="Resource" id="Resource_4rtyi"]
+script = ExtResource("1_wpe58")
+id = &"long_thirst_sweep"
+display_name = "Drawing Breath"
+kind = 3
+cast_time = 0.7
+interruptible = false
+
+[sub_resource type="Resource" id="Resource_raesw"]
+script = ExtResource("1_wpe58")
+id = &"long_thirst_wall"
+display_name = "Whirlpool"
+kind = 3
+cast_time = 0.7
+interruptible = false
+
+[sub_resource type="Resource" id="Resource_mbroa"]
+script = ExtResource("1_wpe58")
+id = &"long_thirst_bloom"
+display_name = "Spat Sea"
+kind = 3
+cast_time = 0.7
+interruptible = false
 
 [sub_resource type="Resource" id="Resource_st047"]
 script = ExtResource("8_hp8bh")
 max_hp = 64000
-attack = 10
+attack = 17
 defense = 20
 move_speed = 34.0
 crit_chance = 0.0
@@ -26,19 +53,31 @@ crit_chance = 0.0
 script = ExtResource("6_r7qry")
 title = "The Long Thirst"
 phase_thresholds = PackedFloat32Array(0.7, 0.4, 0.15)
-phase_attacks = Array[PackedStringArray]([PackedStringArray("fan", "slam", "ring"), PackedStringArray("hazard", "spiral", "slam", "fan", "ring"), PackedStringArray("summon", "hazard", "spiral", "charge", "ring", "slam"), PackedStringArray("spiral", "hazard", "ring", "charge", "slam", "fan")])
-phase_cooldowns = PackedFloat32Array(1.45, 1.3, 1.15, 1)
+phase_attacks = Array[PackedStringArray]([PackedStringArray("fan", "sweep", "slam", "ring"), PackedStringArray("hazard", "sweep", "spiral", "wall", "slam", "fan", "ring"), PackedStringArray("summon", "sweep", "hazard", "wall", "spiral", "bloom", "charge", "ring", "slam"), PackedStringArray("spiral", "sweep", "hazard", "wall", "ring", "bloom", "charge", "slam", "fan")])
+phase_cooldowns = PackedFloat32Array(1.044, 0.936, 0.828, 0.72)
 phase_speed_bonus = PackedFloat32Array(0, 0.1, 0.25, 0.45)
 casts = Dictionary[StringName, ExtResource("1_wpe58")]({
+&"bloom": SubResource("Resource_mbroa"),
 &"hazard": ExtResource("4_hp8bh"),
 &"ring": ExtResource("3_8ffds"),
 &"slam": ExtResource("6_cdo0i"),
 &"spiral": ExtResource("2_r7qry"),
-&"summon": ExtResource("5_st047")
+&"summon": ExtResource("5_st047"),
+&"sweep": SubResource("Resource_4rtyi"),
+&"wall": SubResource("Resource_raesw")
 })
-fan_pattern = ExtResource("2_6n0wd")
+combo = PackedInt32Array(1, 2, 3)
+strafe = PackedFloat32Array(0, 0.45, 0.6)
+last_stand_below = 0.15
+armor_share = 0.5
+fan_pattern = ExtResource("3_pmp8g")
 ring_pattern = ExtResource("5_3kfj1")
 spiral_pattern = ExtResource("7_8ffds")
+extra_patterns = Dictionary[StringName, ExtResource("2_6n0wd")]({
+&"bloom": ExtResource("10_v1b7n"),
+&"sweep": ExtResource("8_st047"),
+&"wall": ExtResource("9_cdo0i")
+})
 slam_radius = 60.0
 slam_damage = 46
 slam_windup = 0.9
@@ -64,7 +103,7 @@ stats = SubResource("Resource_st047")
 xp = 3300
 skill_xp_scale = 0.25
 level = 29
-loot_table = ExtResource("3_pmp8g")
+loot_table = ExtResource("4_x8ssu")
 gold_min = 560
 gold_max = 860
 aggro_range = 400.0

@@ -618,6 +618,26 @@ weak spots, and ideas not yet done. Update it when you finish a feature (alongsi
       Prose still says "the Kiln".
     - The dungeon builder read `layout.THEME` directly; the Burrows, Hollow and Heart have none, so their rebuild
       stopped halfway (lair floors). It uses `theme_id` now.
+68. **Bosses fought like a bullet hell** (2026-12-27), user: "dungeon/raid bosses should be way more difficult,
+    take a look in Enter the Gungeon boss designs, and try to improve every single boss in the game". Only
+    mechanics were borrowed: dense patterns with a readable way through, speeds layered, streams that sweep or
+    follow, shots that change in flight, a signature per boss, a last phase that escalates.
+    - `BulletPattern` "Flight": `gap_degrees`/`gap_drift_degrees` (a wall's door), `aim_each_wave`,
+      `aim_offset_degrees`, `layers`/`layer_speed`, `accel`, `retarget_after` (stop, then turn on you),
+      `burst_count` (a ring when its life ends), `sturdy` (swings can't cut it; a dark ring says so).
+    - `Boss`/`boss_fight.gd`: the `leap` (a marked spot, a slam and a ring where it lands), chains
+      (`combo`: 1/2/3 attacks by phase, 2/3/3 in raids from level 15), strafing while it shoots (`strafe`),
+      a last stand (`last_stand_below` 15%: pauses ×0.6), any `extra_patterns` name as a bullet attack.
+    - `tools/content/boss_tuning.gd` gives all 57 bosses three named signatures (171 patterns, `sig_*`),
+      pauses ×0.72, attack 0.6 × level and `armor_share` 0.5 (new: `DamageInfo.armor_share`).
+    - Why the attack: every boss had attack 2 at every level. A tier 4 warrior took under 1% of its life a hit.
+      Steeper attack past level 12 made a mage lose 17% a hit in the Drain; a 0.2 armor share 17–25% everywhere.
+    - Dungeon bot, all 16 dungeons, one run each, boss fights lost (before → after): warrior 1 → 3, mage
+      18 → 118 before the bot learned to leave leap marks, then the worst three fell from 19–30 to 1–7. A hit
+      costs the mage 9–13% of its life, the warrior 4–9% (1–2% in tier 4: its armor outgrows everything; that is a
+      class balance issue, not a boss one). The bot reports both now (`took N hits, X% of life`).
+    - Still to judge by hand: the Gullet for a mage (Ninth Mate, Old Hunger: 25 lost runs), and the Warden's
+      Heart, whose mage runs swing from 0 to 35 lost fights with the same seed.
 
 ## Design decisions and why
 - **Crafting** (`tools/content/craft_content.gd`):

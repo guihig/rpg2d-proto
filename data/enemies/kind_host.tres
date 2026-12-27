@@ -1,20 +1,47 @@
 [gd_resource type="Resource" script_class="BossData" format=3]
 
 [ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="1_dkhlo"]
-[ext_resource type="Resource" path="res://data/patterns/host_cups.tres" id="2_fllws"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_fllws"]
 [ext_resource type="Resource" path="res://data/spells/kind_host_spiral.tres" id="2_jjsi8"]
 [ext_resource type="Resource" path="res://data/spells/kind_host_hazard.tres" id="3_grea0"]
-[ext_resource type="Resource" path="res://data/loot_tables/kind_host.tres" id="3_tnycq"]
+[ext_resource type="Resource" path="res://data/patterns/host_cups.tres" id="3_tnycq"]
 [ext_resource type="Resource" path="res://data/spells/kind_host_slam.tres" id="4_dl45n"]
-[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="4_jjsi8"]
+[ext_resource type="Resource" path="res://data/loot_tables/kind_host.tres" id="4_jjsi8"]
 [ext_resource type="Script" path="res://src/entities/enemies/boss/boss_data.gd" id="5_grea0"]
 [ext_resource type="Resource" path="res://data/patterns/host_pouring.tres" id="6_dl45n"]
+[ext_resource type="Resource" path="res://data/patterns/sig_kind_host_bloom.tres" id="6_hxxdt"]
 [ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="7_hxxdt"]
+[ext_resource type="Resource" path="res://data/patterns/sig_kind_host_wall.tres" id="7_s8bfb"]
+[ext_resource type="Resource" path="res://data/patterns/sig_kind_host_sweep.tres" id="8_ill7b"]
+
+[sub_resource type="Resource" id="Resource_c08di"]
+script = ExtResource("1_dkhlo")
+id = &"kind_host_bloom"
+display_name = "Served Hot"
+kind = 3
+cast_time = 0.7
+interruptible = false
+
+[sub_resource type="Resource" id="Resource_dufjb"]
+script = ExtResource("1_dkhlo")
+id = &"kind_host_wall"
+display_name = "Table Ring"
+kind = 3
+cast_time = 0.7
+interruptible = false
+
+[sub_resource type="Resource" id="Resource_rnh6l"]
+script = ExtResource("1_dkhlo")
+id = &"kind_host_sweep"
+display_name = "Carving Sweep"
+kind = 3
+cast_time = 0.7
+interruptible = false
 
 [sub_resource type="Resource" id="Resource_s8bfb"]
 script = ExtResource("7_hxxdt")
 max_hp = 45000
-attack = 10
+attack = 15
 defense = 16
 move_speed = 34.0
 crit_chance = 0.0
@@ -23,16 +50,28 @@ crit_chance = 0.0
 script = ExtResource("5_grea0")
 title = "The Kind Host"
 phase_thresholds = PackedFloat32Array(0.66, 0.33)
-phase_attacks = Array[PackedStringArray]([PackedStringArray("fan", "slam", "hazard"), PackedStringArray("hazard", "fan", "spiral", "slam", "charge"), PackedStringArray("spiral", "hazard", "slam", "fan", "charge", "slam")])
-phase_cooldowns = PackedFloat32Array(1.35, 1.1, 0.9)
+phase_attacks = Array[PackedStringArray]([PackedStringArray("fan", "bloom", "slam", "hazard"), PackedStringArray("hazard", "bloom", "fan", "wall", "spiral", "slam", "charge"), PackedStringArray("spiral", "bloom", "hazard", "wall", "slam", "sweep", "fan", "charge", "slam")])
+phase_cooldowns = PackedFloat32Array(0.972, 0.792, 0.648)
 phase_speed_bonus = PackedFloat32Array(0, 0.15, 0.35)
 casts = Dictionary[StringName, ExtResource("1_dkhlo")]({
+&"bloom": SubResource("Resource_c08di"),
 &"hazard": ExtResource("3_grea0"),
 &"slam": ExtResource("4_dl45n"),
-&"spiral": ExtResource("2_jjsi8")
+&"spiral": ExtResource("2_jjsi8"),
+&"sweep": SubResource("Resource_rnh6l"),
+&"wall": SubResource("Resource_dufjb")
 })
-fan_pattern = ExtResource("2_fllws")
+combo = PackedInt32Array(2, 3, 3)
+strafe = PackedFloat32Array(0, 0.45, 0.6)
+last_stand_below = 0.15
+armor_share = 0.5
+fan_pattern = ExtResource("3_tnycq")
 spiral_pattern = ExtResource("6_dl45n")
+extra_patterns = Dictionary[StringName, ExtResource("2_fllws")]({
+&"bloom": ExtResource("6_hxxdt"),
+&"sweep": ExtResource("8_ill7b"),
+&"wall": ExtResource("7_s8bfb")
+})
 slam_radius = 54.0
 slam_damage = 44
 slam_windup = 0.85
@@ -54,7 +93,7 @@ stats = SubResource("Resource_s8bfb")
 xp = 1400
 skill_xp_scale = 0.25
 level = 25
-loot_table = ExtResource("3_tnycq")
+loot_table = ExtResource("4_jjsi8")
 gold_min = 110
 gold_max = 190
 aggro_range = 400.0

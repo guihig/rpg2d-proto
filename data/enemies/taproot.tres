@@ -1,22 +1,49 @@
 [gd_resource type="Resource" script_class="BossData" format=3]
 
 [ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="1_4e7ik"]
-[ext_resource type="Resource" path="res://data/patterns/taproot_bolts.tres" id="2_drvsi"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_drvsi"]
 [ext_resource type="Resource" path="res://data/spells/taproot_spiral.tres" id="2_wktcq"]
-[ext_resource type="Resource" path="res://data/loot_tables/taproot.tres" id="3_8jhdo"]
+[ext_resource type="Resource" path="res://data/patterns/taproot_bolts.tres" id="3_8jhdo"]
 [ext_resource type="Resource" path="res://data/spells/taproot_ring.tres" id="3_k667g"]
 [ext_resource type="Resource" path="res://data/spells/taproot_hazard.tres" id="4_dq1ei"]
-[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="4_mbruv"]
+[ext_resource type="Resource" path="res://data/loot_tables/taproot.tres" id="4_mbruv"]
 [ext_resource type="Resource" path="res://data/spells/taproot_slam.tres" id="5_2sh3l"]
 [ext_resource type="Resource" path="res://data/patterns/taproot_thunder.tres" id="5_wktcq"]
 [ext_resource type="Script" path="res://src/entities/enemies/boss/boss_data.gd" id="6_k667g"]
+[ext_resource type="Resource" path="res://data/patterns/sig_taproot_bloom.tres" id="7_2sh3l"]
 [ext_resource type="Resource" path="res://data/patterns/taproot_gaze.tres" id="7_dq1ei"]
 [ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="8_2sh3l"]
+[ext_resource type="Resource" path="res://data/patterns/sig_taproot_sweep.tres" id="8_chlx8"]
+[ext_resource type="Resource" path="res://data/patterns/sig_taproot_mines.tres" id="9_13pvf"]
+
+[sub_resource type="Resource" id="Resource_70ond"]
+script = ExtResource("1_4e7ik")
+id = &"taproot_bloom"
+display_name = "Sap Burst"
+kind = 3
+cast_time = 0.7
+interruptible = false
+
+[sub_resource type="Resource" id="Resource_0owqv"]
+script = ExtResource("1_4e7ik")
+id = &"taproot_sweep"
+display_name = "Root Sweep"
+kind = 3
+cast_time = 0.7
+interruptible = false
+
+[sub_resource type="Resource" id="Resource_wb5od"]
+script = ExtResource("1_4e7ik")
+id = &"taproot_mines"
+display_name = "Hanging Sap"
+kind = 3
+cast_time = 0.7
+interruptible = false
 
 [sub_resource type="Resource" id="Resource_chlx8"]
 script = ExtResource("8_2sh3l")
 max_hp = 13200
-attack = 6
+attack = 10
 defense = 9
 move_speed = 18.0
 crit_chance = 0.0
@@ -25,18 +52,30 @@ crit_chance = 0.0
 script = ExtResource("6_k667g")
 title = "The Taproot"
 phase_thresholds = PackedFloat32Array(0.66, 0.33)
-phase_attacks = Array[PackedStringArray]([PackedStringArray("fan", "hazard", "slam", "ring"), PackedStringArray("summon", "hazard", "spiral", "slam", "fan"), PackedStringArray("hazard", "ring", "slam", "summon", "spiral", "fan")])
-phase_cooldowns = PackedFloat32Array(1.45, 1.25, 1.05)
+phase_attacks = Array[PackedStringArray]([PackedStringArray("fan", "bloom", "hazard", "slam", "ring"), PackedStringArray("summon", "bloom", "hazard", "sweep", "spiral", "slam", "fan"), PackedStringArray("hazard", "bloom", "ring", "sweep", "slam", "mines", "summon", "spiral", "fan")])
+phase_cooldowns = PackedFloat32Array(1.044, 0.9, 0.756)
 phase_speed_bonus = PackedFloat32Array(0, 0.15, 0.3)
 casts = Dictionary[StringName, ExtResource("1_4e7ik")]({
+&"bloom": SubResource("Resource_70ond"),
 &"hazard": ExtResource("4_dq1ei"),
+&"mines": SubResource("Resource_wb5od"),
 &"ring": ExtResource("3_k667g"),
 &"slam": ExtResource("5_2sh3l"),
-&"spiral": ExtResource("2_wktcq")
+&"spiral": ExtResource("2_wktcq"),
+&"sweep": SubResource("Resource_0owqv")
 })
-fan_pattern = ExtResource("2_drvsi")
+combo = PackedInt32Array(1, 2, 3)
+strafe = PackedFloat32Array(0, 0.45, 0.6)
+last_stand_below = 0.15
+armor_share = 0.5
+fan_pattern = ExtResource("3_8jhdo")
 ring_pattern = ExtResource("5_wktcq")
 spiral_pattern = ExtResource("7_dq1ei")
+extra_patterns = Dictionary[StringName, ExtResource("2_drvsi")]({
+&"bloom": ExtResource("7_2sh3l"),
+&"mines": ExtResource("9_13pvf"),
+&"sweep": ExtResource("8_chlx8")
+})
 slam_radius = 56.0
 slam_damage = 18
 slam_windup = 0.9
@@ -58,7 +97,7 @@ stats = SubResource("Resource_chlx8")
 xp = 1350
 skill_xp_scale = 0.25
 level = 16
-loot_table = ExtResource("3_8jhdo")
+loot_table = ExtResource("4_mbruv")
 gold_min = 220
 gold_max = 360
 aggro_range = 400.0

@@ -1,19 +1,46 @@
 [gd_resource type="Resource" script_class="BossData" format=3]
 
 [ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="1_sl0q8"]
-[ext_resource type="Resource" path="res://data/patterns/bellringer_fan.tres" id="2_p5nvk"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_p5nvk"]
 [ext_resource type="Resource" path="res://data/spells/drowned_bellringer_ring.tres" id="2_rm4lk"]
 [ext_resource type="Resource" path="res://data/spells/drowned_bellringer_slam.tres" id="3_crc5w"]
-[ext_resource type="Resource" path="res://data/loot_tables/drowned_bellringer.tres" id="3_rm4lk"]
-[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="4_crc5w"]
+[ext_resource type="Resource" path="res://data/patterns/bellringer_fan.tres" id="3_rm4lk"]
+[ext_resource type="Resource" path="res://data/loot_tables/drowned_bellringer.tres" id="4_crc5w"]
+[ext_resource type="Resource" path="res://data/patterns/sig_drowned_bellringer_wall.tres" id="5_2iyu5"]
 [ext_resource type="Resource" path="res://data/patterns/bellringer_toll.tres" id="5_kfoxe"]
 [ext_resource type="Script" path="res://src/entities/enemies/boss/boss_data.gd" id="6_2iyu5"]
+[ext_resource type="Resource" path="res://data/patterns/sig_drowned_bellringer_lines.tres" id="6_soih7"]
 [ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="7_soih7"]
+[ext_resource type="Resource" path="res://data/patterns/sig_drowned_bellringer_leap.tres" id="7_wj1in"]
+
+[sub_resource type="Resource" id="Resource_rpoyn"]
+script = ExtResource("1_sl0q8")
+id = &"drowned_bellringer_wall"
+display_name = "Drowned Peal"
+kind = 3
+cast_time = 0.7
+interruptible = false
+
+[sub_resource type="Resource" id="Resource_1v2xc"]
+script = ExtResource("1_sl0q8")
+id = &"drowned_bellringer_lines"
+display_name = "Tolling Ranks"
+kind = 3
+cast_time = 0.7
+interruptible = false
+
+[sub_resource type="Resource" id="Resource_1tksx"]
+script = ExtResource("1_sl0q8")
+id = &"drowned_bellringer_leap"
+display_name = "Bell Drop"
+kind = 3
+cast_time = 0.7
+interruptible = false
 
 [sub_resource type="Resource" id="Resource_wj1in"]
 script = ExtResource("7_soih7")
 max_hp = 3000
-attack = 2
+attack = 3
 defense = 5
 move_speed = 30.0
 crit_chance = 0.0
@@ -22,15 +49,27 @@ crit_chance = 0.0
 script = ExtResource("6_2iyu5")
 title = "The Drowned Bellringer"
 phase_thresholds = PackedFloat32Array(0.5)
-phase_attacks = Array[PackedStringArray]([PackedStringArray("hazard", "ring", "slam", "fan"), PackedStringArray("hazard", "ring", "hazard", "slam", "ring")])
-phase_cooldowns = PackedFloat32Array(1.4, 1)
+phase_attacks = Array[PackedStringArray]([PackedStringArray("hazard", "wall", "ring", "slam", "fan"), PackedStringArray("hazard", "wall", "ring", "lines", "hazard", "leap", "slam", "ring")])
+phase_cooldowns = PackedFloat32Array(1.008, 0.72)
 phase_speed_bonus = PackedFloat32Array(0, 0.3)
 casts = Dictionary[StringName, ExtResource("1_sl0q8")]({
+&"leap": SubResource("Resource_1tksx"),
+&"lines": SubResource("Resource_1v2xc"),
 &"ring": ExtResource("2_rm4lk"),
-&"slam": ExtResource("3_crc5w")
+&"slam": ExtResource("3_crc5w"),
+&"wall": SubResource("Resource_rpoyn")
 })
-fan_pattern = ExtResource("2_p5nvk")
+combo = PackedInt32Array(1, 2, 3)
+strafe = PackedFloat32Array(0, 0.45, 0.6)
+last_stand_below = 0.15
+armor_share = 0.5
+fan_pattern = ExtResource("3_rm4lk")
 ring_pattern = ExtResource("5_kfoxe")
+extra_patterns = Dictionary[StringName, ExtResource("2_p5nvk")]({
+&"leap": ExtResource("7_wj1in"),
+&"lines": ExtResource("6_soih7"),
+&"wall": ExtResource("5_2iyu5")
+})
 slam_radius = 52.0
 slam_damage = 7
 slam_windup = 0.9
@@ -49,7 +88,7 @@ stats = SubResource("Resource_wj1in")
 xp = 110
 skill_xp_scale = 0.25
 level = 5
-loot_table = ExtResource("3_rm4lk")
+loot_table = ExtResource("4_crc5w")
 gold_min = 20
 gold_max = 40
 aggro_range = 400.0

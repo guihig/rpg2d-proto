@@ -539,8 +539,11 @@ func build_items(affixes: AffixPool, items: Dictionary[StringName, ItemData]) ->
 		column += 1
 
 
-## The look (and what goes with it) of pattern file `id`.
+## The look (and what goes with it) of pattern file `id`. A boss's signature
+## (sig_*, boss_tuning.gd) already has its boss's look.
 func pattern_values(id: String) -> Dictionary:
+	if id.begins_with("sig_"):
+		return {}
 	for look: StringName in LOOKS:
 		if id in LOOKS[look]:
 			var values: Dictionary = {"look": look, "homing": HOMING.get(id, 0.0)}

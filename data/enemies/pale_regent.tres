@@ -2,20 +2,47 @@
 
 [ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="1_o3mlo"]
 [ext_resource type="Resource" path="res://data/spells/pale_regent_ring.tres" id="2_n3fba"]
-[ext_resource type="Resource" path="res://data/patterns/regent_fan.tres" id="2_ya0t3"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_ya0t3"]
 [ext_resource type="Resource" path="res://data/spells/pale_regent_spiral.tres" id="3_phhwt"]
-[ext_resource type="Resource" path="res://data/loot_tables/pale_regent.tres" id="3_wr1qu"]
+[ext_resource type="Resource" path="res://data/patterns/regent_fan.tres" id="3_wr1qu"]
 [ext_resource type="Resource" path="res://data/spells/pale_regent_slam.tres" id="4_0of2b"]
-[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="4_n3fba"]
+[ext_resource type="Resource" path="res://data/loot_tables/pale_regent.tres" id="4_n3fba"]
 [ext_resource type="Resource" path="res://data/patterns/regent_ring.tres" id="5_phhwt"]
 [ext_resource type="Script" path="res://src/entities/enemies/boss/boss_data.gd" id="6_0of2b"]
+[ext_resource type="Resource" path="res://data/patterns/sig_pale_regent_wall.tres" id="6_a4x6l"]
 [ext_resource type="Resource" path="res://data/patterns/regent_spiral.tres" id="7_a4x6l"]
+[ext_resource type="Resource" path="res://data/patterns/sig_pale_regent_volley.tres" id="7_lexyo"]
+[ext_resource type="Resource" path="res://data/patterns/sig_pale_regent_mines.tres" id="8_0at78"]
 [ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="8_lexyo"]
+
+[sub_resource type="Resource" id="Resource_r2k53"]
+script = ExtResource("1_o3mlo")
+id = &"pale_regent_wall"
+display_name = "Court Circle"
+kind = 3
+cast_time = 0.7
+interruptible = false
+
+[sub_resource type="Resource" id="Resource_k5odo"]
+script = ExtResource("1_o3mlo")
+id = &"pale_regent_volley"
+display_name = "Royal Decree"
+kind = 3
+cast_time = 0.7
+interruptible = false
+
+[sub_resource type="Resource" id="Resource_x5x1h"]
+script = ExtResource("1_o3mlo")
+id = &"pale_regent_mines"
+display_name = "Hanging Verdicts"
+kind = 3
+cast_time = 0.7
+interruptible = false
 
 [sub_resource type="Resource" id="Resource_0at78"]
 script = ExtResource("8_lexyo")
 max_hp = 4800
-attack = 2
+attack = 4
 defense = 4
 move_speed = 34.0
 crit_chance = 0.0
@@ -24,17 +51,29 @@ crit_chance = 0.0
 script = ExtResource("6_0of2b")
 title = "The Pale Regent"
 phase_thresholds = PackedFloat32Array(0.66, 0.33)
-phase_attacks = Array[PackedStringArray]([PackedStringArray("fan", "ring", "slam", "fan"), PackedStringArray("summon", "spiral", "hazard", "fan", "slam"), PackedStringArray("hazard", "blink", "ring", "charge", "spiral", "blink", "fan")])
-phase_cooldowns = PackedFloat32Array(1.3, 1.1, 0.85)
+phase_attacks = Array[PackedStringArray]([PackedStringArray("fan", "wall", "ring", "slam", "fan"), PackedStringArray("summon", "wall", "spiral", "volley", "hazard", "fan", "slam"), PackedStringArray("hazard", "wall", "blink", "volley", "ring", "mines", "charge", "spiral", "blink", "fan")])
+phase_cooldowns = PackedFloat32Array(0.936, 0.792, 0.612)
 phase_speed_bonus = PackedFloat32Array(0, 0.1, 0.4)
 casts = Dictionary[StringName, ExtResource("1_o3mlo")]({
+&"mines": SubResource("Resource_x5x1h"),
 &"ring": ExtResource("2_n3fba"),
 &"slam": ExtResource("4_0of2b"),
-&"spiral": ExtResource("3_phhwt")
+&"spiral": ExtResource("3_phhwt"),
+&"volley": SubResource("Resource_k5odo"),
+&"wall": SubResource("Resource_r2k53")
 })
-fan_pattern = ExtResource("2_ya0t3")
+combo = PackedInt32Array(1, 2, 3)
+strafe = PackedFloat32Array(0, 0.45, 0.6)
+last_stand_below = 0.15
+armor_share = 0.5
+fan_pattern = ExtResource("3_wr1qu")
 ring_pattern = ExtResource("5_phhwt")
 spiral_pattern = ExtResource("7_a4x6l")
+extra_patterns = Dictionary[StringName, ExtResource("2_ya0t3")]({
+&"mines": ExtResource("8_0at78"),
+&"volley": ExtResource("7_lexyo"),
+&"wall": ExtResource("6_a4x6l")
+})
 slam_radius = 44.0
 slam_damage = 7
 charge_speed = 220.0
@@ -53,7 +92,7 @@ stats = SubResource("Resource_0at78")
 xp = 220
 skill_xp_scale = 0.25
 level = 6
-loot_table = ExtResource("3_wr1qu")
+loot_table = ExtResource("4_n3fba")
 gold_min = 40
 gold_max = 70
 aggro_range = 400.0

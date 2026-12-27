@@ -2,20 +2,47 @@
 
 [ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="1_qnqj7"]
 [ext_resource type="Resource" path="res://data/spells/hollow_warden_spiral.tres" id="2_172wo"]
-[ext_resource type="Resource" path="res://data/patterns/warden_fan.tres" id="2_xqhdf"]
-[ext_resource type="Resource" path="res://data/loot_tables/hollow_warden.tres" id="3_7get7"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_xqhdf"]
+[ext_resource type="Resource" path="res://data/patterns/warden_fan.tres" id="3_7get7"]
 [ext_resource type="Resource" path="res://data/spells/hollow_warden_summon.tres" id="3_q1me2"]
-[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="4_172wo"]
+[ext_resource type="Resource" path="res://data/loot_tables/hollow_warden.tres" id="4_172wo"]
 [ext_resource type="Resource" path="res://data/spells/hollow_warden_slam.tres" id="4_osd2x"]
 [ext_resource type="Resource" path="res://data/patterns/warden_ring.tres" id="5_q1me2"]
+[ext_resource type="Resource" path="res://data/patterns/sig_hollow_warden_leap.tres" id="6_0gsyi"]
 [ext_resource type="Script" path="res://src/entities/enemies/boss/boss_data.gd" id="6_osd2x"]
 [ext_resource type="Resource" path="res://data/patterns/warden_spiral.tres" id="7_0gsyi"]
+[ext_resource type="Resource" path="res://data/patterns/sig_hollow_warden_sweep.tres" id="7_m68lm"]
 [ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="8_m68lm"]
+[ext_resource type="Resource" path="res://data/patterns/sig_hollow_warden_wall.tres" id="8_yx38k"]
+
+[sub_resource type="Resource" id="Resource_pyv2d"]
+script = ExtResource("1_qnqj7")
+id = &"hollow_warden_leap"
+display_name = "Warden's Fall"
+kind = 3
+cast_time = 0.7
+interruptible = false
+
+[sub_resource type="Resource" id="Resource_5xnfb"]
+script = ExtResource("1_qnqj7")
+id = &"hollow_warden_sweep"
+display_name = "Ember Sweep"
+kind = 3
+cast_time = 0.7
+interruptible = false
+
+[sub_resource type="Resource" id="Resource_wvyk5"]
+script = ExtResource("1_qnqj7")
+id = &"hollow_warden_wall"
+display_name = "Heart Wall"
+kind = 3
+cast_time = 0.7
+interruptible = false
 
 [sub_resource type="Resource" id="Resource_yx38k"]
 script = ExtResource("8_m68lm")
 max_hp = 11000
-attack = 4
+attack = 5
 defense = 6
 move_speed = 36.0
 crit_chance = 0.0
@@ -25,17 +52,29 @@ script = ExtResource("6_osd2x")
 title = "The Hollow Warden"
 lockout_id = &"warden_heart"
 phase_thresholds = PackedFloat32Array(0.66, 0.33)
-phase_attacks = Array[PackedStringArray]([PackedStringArray("fan", "slam", "ring", "fan"), PackedStringArray("summon", "spiral", "slam", "hazard", "fan", "ring"), PackedStringArray("charge", "spiral", "hazard", "charge", "ring", "slam", "fan")])
-phase_cooldowns = PackedFloat32Array(1.3, 1, 0.75)
+phase_attacks = Array[PackedStringArray]([PackedStringArray("fan", "leap", "slam", "ring", "fan"), PackedStringArray("summon", "leap", "spiral", "sweep", "slam", "hazard", "fan", "ring"), PackedStringArray("charge", "leap", "spiral", "sweep", "hazard", "wall", "charge", "ring", "slam", "fan")])
+phase_cooldowns = PackedFloat32Array(0.936, 0.72, 0.54)
 phase_speed_bonus = PackedFloat32Array(0, 0, 0.6)
 casts = Dictionary[StringName, ExtResource("1_qnqj7")]({
+&"leap": SubResource("Resource_pyv2d"),
 &"slam": ExtResource("4_osd2x"),
 &"spiral": ExtResource("2_172wo"),
-&"summon": ExtResource("3_q1me2")
+&"summon": ExtResource("3_q1me2"),
+&"sweep": SubResource("Resource_5xnfb"),
+&"wall": SubResource("Resource_wvyk5")
 })
-fan_pattern = ExtResource("2_xqhdf")
+combo = PackedInt32Array(1, 2, 3)
+strafe = PackedFloat32Array(0, 0.45, 0.6)
+last_stand_below = 0.15
+armor_share = 0.5
+fan_pattern = ExtResource("3_7get7")
 ring_pattern = ExtResource("5_q1me2")
 spiral_pattern = ExtResource("7_0gsyi")
+extra_patterns = Dictionary[StringName, ExtResource("2_xqhdf")]({
+&"leap": ExtResource("6_0gsyi"),
+&"sweep": ExtResource("7_m68lm"),
+&"wall": ExtResource("8_yx38k")
+})
 slam_radius = 50.0
 slam_damage = 10
 charge_damage = 9
@@ -55,7 +94,7 @@ stats = SubResource("Resource_yx38k")
 xp = 480
 skill_xp_scale = 0.25
 level = 9
-loot_table = ExtResource("3_7get7")
+loot_table = ExtResource("4_172wo")
 gold_min = 90
 gold_max = 150
 aggro_range = 400.0

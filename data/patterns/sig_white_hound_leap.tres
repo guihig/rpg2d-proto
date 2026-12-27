@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="BulletPattern" format=3]
+
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="1_ao5rt"]
+
+[resource]
+script = ExtResource("1_ao5rt")
+count = 16
+spread_degrees = 360.0
+speed = 96.6
+damage = 15
+lifetime = 3.2
+look = &"icicle"
+windup = 0.0
+sturdy = true
+layers = 2
+layer_speed = 0.7

@@ -1,20 +1,47 @@
 [gd_resource type="Resource" script_class="BossData" format=3]
 
 [ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="1_lf86i"]
-[ext_resource type="Resource" path="res://data/patterns/maw_spit.tres" id="2_j3or8"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_j3or8"]
 [ext_resource type="Resource" path="res://data/spells/cinder_maw_ring.tres" id="2_s5dss"]
 [ext_resource type="Resource" path="res://data/spells/cinder_maw_spiral.tres" id="3_nmnkp"]
-[ext_resource type="Resource" path="res://data/loot_tables/cinder_maw.tres" id="3_s5dss"]
-[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="4_nmnkp"]
+[ext_resource type="Resource" path="res://data/patterns/maw_spit.tres" id="3_s5dss"]
+[ext_resource type="Resource" path="res://data/loot_tables/cinder_maw.tres" id="4_nmnkp"]
+[ext_resource type="Resource" path="res://data/patterns/sig_cinder_maw_sweep.tres" id="5_ftpyq"]
 [ext_resource type="Resource" path="res://data/patterns/maw_ring.tres" id="5_i4m6b"]
 [ext_resource type="Script" path="res://src/entities/enemies/boss/boss_data.gd" id="6_ftpyq"]
+[ext_resource type="Resource" path="res://data/patterns/sig_cinder_maw_bloom.tres" id="6_oxgdm"]
 [ext_resource type="Resource" path="res://data/patterns/maw_spiral.tres" id="7_oxgdm"]
+[ext_resource type="Resource" path="res://data/patterns/sig_cinder_maw_leap.tres" id="7_setkc"]
 [ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="8_setkc"]
+
+[sub_resource type="Resource" id="Resource_mi8mx"]
+script = ExtResource("1_lf86i")
+id = &"cinder_maw_sweep"
+display_name = "Flame Hose"
+kind = 3
+cast_time = 0.7
+interruptible = false
+
+[sub_resource type="Resource" id="Resource_b4icl"]
+script = ExtResource("1_lf86i")
+id = &"cinder_maw_bloom"
+display_name = "Cinder Burst"
+kind = 3
+cast_time = 0.7
+interruptible = false
+
+[sub_resource type="Resource" id="Resource_l68cc"]
+script = ExtResource("1_lf86i")
+id = &"cinder_maw_leap"
+display_name = "Maw Dive"
+kind = 3
+cast_time = 0.7
+interruptible = false
 
 [sub_resource type="Resource" id="Resource_ir5vl"]
 script = ExtResource("8_setkc")
 max_hp = 7000
-attack = 4
+attack = 5
 defense = 4
 move_speed = 10.0
 crit_chance = 0.0
@@ -23,16 +50,28 @@ crit_chance = 0.0
 script = ExtResource("6_ftpyq")
 title = "The Cinder Maw"
 phase_thresholds = PackedFloat32Array(0.5)
-phase_attacks = Array[PackedStringArray]([PackedStringArray("hazard", "fan", "blink", "ring", "fan"), PackedStringArray("blink", "hazard", "spiral", "blink", "fan", "hazard", "summon")])
-phase_cooldowns = PackedFloat32Array(1.2, 0.85)
+phase_attacks = Array[PackedStringArray]([PackedStringArray("hazard", "sweep", "fan", "blink", "ring", "fan"), PackedStringArray("blink", "sweep", "hazard", "bloom", "spiral", "leap", "blink", "fan", "hazard", "summon")])
+phase_cooldowns = PackedFloat32Array(0.864, 0.612)
 phase_speed_bonus = PackedFloat32Array(0, 0)
 casts = Dictionary[StringName, ExtResource("1_lf86i")]({
+&"bloom": SubResource("Resource_b4icl"),
+&"leap": SubResource("Resource_l68cc"),
 &"ring": ExtResource("2_s5dss"),
-&"spiral": ExtResource("3_nmnkp")
+&"spiral": ExtResource("3_nmnkp"),
+&"sweep": SubResource("Resource_mi8mx")
 })
-fan_pattern = ExtResource("2_j3or8")
+combo = PackedInt32Array(1, 2, 3)
+strafe = PackedFloat32Array(0, 0.45, 0.6)
+last_stand_below = 0.15
+armor_share = 0.5
+fan_pattern = ExtResource("3_s5dss")
 ring_pattern = ExtResource("5_i4m6b")
 spiral_pattern = ExtResource("7_oxgdm")
+extra_patterns = Dictionary[StringName, ExtResource("2_j3or8")]({
+&"bloom": ExtResource("6_oxgdm"),
+&"leap": ExtResource("7_setkc"),
+&"sweep": ExtResource("5_ftpyq")
+})
 summon_scene = "res://src/entities/enemies/cinder_imp.tscn"
 summon_count = 1
 max_adds = 2
@@ -48,7 +87,7 @@ stats = SubResource("Resource_ir5vl")
 xp = 260
 skill_xp_scale = 0.25
 level = 8
-loot_table = ExtResource("3_s5dss")
+loot_table = ExtResource("4_nmnkp")
 gold_min = 40
 gold_max = 70
 aggro_range = 400.0

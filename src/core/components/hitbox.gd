@@ -11,6 +11,8 @@ signal hit(hurtbox: Hurtbox, info: DamageInfo)
 @export var power: float = 1.0
 @export var damage_type: StringName = &"physical"
 @export var knockback_force: float = 120.0
+## Share of the target's armor that counts against this hit (bosses: BossData).
+@export var armor_share: float = 1.0
 ## Optional: adds the attacker's `attack_stat` and crits.
 @export var stats: StatsComponent
 ## Which stat scales the damage (&"attack" or &"magic").
@@ -67,6 +69,7 @@ func build_damage_info(target_position: Vector2, rng: RandomNumberGenerator) -> 
 	)
 	var info: DamageInfo = DamageInfo.create(rolled.amount, team, damage_type)
 	info.is_crit = rolled.is_crit
+	info.armor_share = armor_share
 	info.skill = skill
 	if source_node != null:
 		info.source = source_node
