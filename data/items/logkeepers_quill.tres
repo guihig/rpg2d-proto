@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_ajq4p"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_txry3"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_4oeph"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_1i6y2"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jdves"]
+atlas = ExtResource("2_txry3")
+region = Rect2(208, 5696, 16, 16)
+
+[sub_resource type="Resource" id="Resource_shb2e"]
+script = ExtResource("3_4oeph")
+stat = &"magic"
+flat = 30.0
+
+[sub_resource type="Resource" id="Resource_auj8p"]
+script = ExtResource("3_4oeph")
+stat = &"crit_multiplier"
+flat = 0.2
+
+[resource]
+script = ExtResource("4_1i6y2")
+weapon_type = &"staff"
+modifiers = Array[ExtResource("3_4oeph")]([SubResource("Resource_shb2e"), SubResource("Resource_auj8p")])
+affix_pool = ExtResource("1_ajq4p")
+tier = 4
+id = &"logkeepers_quill"
+display_name = "Logkeeper's Quill"
+icon = SubResource("AtlasTexture_jdves")
+rarity = 2
+value = 240
+description = "Whatever it writes down has happened."

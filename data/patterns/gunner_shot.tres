@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="BulletPattern" format=3]
+
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="1_3j3ed"]
+
+[resource]
+script = ExtResource("1_3j3ed")
+speed = 205.0
+damage = 24
+look = &"cannonball"
+windup = 0.8

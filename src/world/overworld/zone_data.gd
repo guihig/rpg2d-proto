@@ -23,6 +23,8 @@ extends Resource
 @export var fog: float = 0.0
 ## Falling snow (0 = none, 1 = a storm). Mixed like the tint.
 @export var snow: float = 0.0
+## Light that falls through a sea overhead, and bubbles (0 = none). Mixed like the tint.
+@export var sea: float = 0.0
 
 
 func has_cell(cell: Vector2i) -> bool:

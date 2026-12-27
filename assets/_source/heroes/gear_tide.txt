@@ -1,0 +1,480 @@
+# The armor of the Undertide worn (GearLooksTide). Format: see body.txt;
+# "all" and "from=" as in gear_loot.txt.
+
+@ head_gear.reefwarden_helm front 5 2
+....SSEqSq....
+..ESSSESSSEEE.
+..SESSESSEER..
+.SSSqSSqSSqqq.
+SSSSSSSSSqqqRR
+SSSSSSSSqqqqRR
+S9A9A9A9A9A9Ar
+qSSS......RRRr
+.qq........Rr.
+.q..........r.
+
+@ head_gear.reefwarden_helm side 5 2
+....SSEqSq....
+..ESSSESSSEEE.
+..SESSESSEER..
+.SSSqSSqSSqqq.
+SSSSSSSSSqqqRR
+SSSSSSSSqqqqRR
+S9A9A9A9A9A9Ar
+qSSSSqqqqq....
+.qqqqqqqq.....
+.qqqqqqR......
+..RqRRRR......
+...RRRRRr.....
+
+@ head_gear.reefwarden_helm back 5 2
+....SSEqSq....
+..ESSSESSSEEE.
+..SESSESSEER..
+.SSSqSSqSSqqq.
+SSSSSSSSSqqqRR
+SSSSSSSSqqqqRR
+S9A9A9A9A9A9Ar
+qSSSSqqqqqRRRr
+.qqqqqqqqRRRr.
+.qqqqqqRRRRrr.
+..RqRRRRRRrr..
+...RRRRRrrr...
+
+@ head_gear.pufferskin_cap front 3 2
+A....AazzzAaz....a
+.AA.zzzzzdzzzz.Aa.
+...zzzzzzzzzzzz...
+..zzwwdzzzzzwwYY..
+..zzwk5zzzzwkwYY..
+.AAzw55zzzz555Yy..
+.aazzzzzzzzzYYYy..
+...zzzzzzzYYYYy...
+....zzzzYYYYyy....
+.....YYYYYyyy.....
+
+@ head_gear.pufferskin_cap side 3 2
+....AazzzAaz....a
+AA.zzzzzdzzzz.Aa.
+..zzzzzzzzzzzz...
+.zzzzdzzzzzwwwY..
+.zzzzzzzzzdwwkY..
+YAzzzzzzzzz55Yy..
+YazzzzzzzzzYYYy..
+..zzzzzzzYYYYy...
+...zzzzYYYYyy....
+....YYYYYyyy.....
+
+@ head_gear.pufferskin_cap back 3 2
+A....AazzzAaz....a
+.AA.zzzzzdzzzz.Aa.
+...zzzzzzzzzzzz...
+..zzzzdzzzzzzzYY..
+..zzzzzzzzzdzzYY..
+.AAzzzzzzzzzzYYy..
+.aazzzzzzdzzYYYy..
+...zzzzzzYYYYYy...
+....zzzzzYYYyy....
+.....YYzzYdyy.....
+
+@ head_gear.nacre_crown front 5 2
+...wwEwwwwE...
+ww.vwwwwwwv.ww
+wwwwwwwwwwwwwE
+.wwwvwwwwvwwE.
+..wwwvwwvwwE..
+...wwwwwEw5...
+.vvvwwww45vvv.
+.....E445.....
+
+@ head_gear.nacre_crown side 5 2
+...wwEwwwwE...
+ww.vwwwwwwv.ww
+wwwwwwwwwwwwwE
+.wwwvwwwwvwwE.
+..wwwvwwvwww..
+...wwwwwwwwwE.
+.vvvwwvvwwww4.
+.....EwE5.44..
+
+@ head_gear.nacre_crown back 5 2
+...wwEwwwwE...
+ww.vwwwwwwv.ww
+wwwwwwwwwwwwwE
+.wwwvwwwwvwwE.
+..wwwvwwvwwE..
+...wwwwwww5...
+.vvvwwvvw5vvv.
+.....EwE5.....
+
+@ head_gear.hullplate_helm front 5 2
+....DD12DD....
+..DDDD21DDss..
+.DDDDD12DDssf.
+.DDDDD21DDsss.
+DDDDDD12DTssff
+DDDDDD21ssssff
+D521511225215n
+s212122112121n
+.ssT..12..ffn.
+.Ts...21...nn.
+
+@ head_gear.hullplate_helm side 5 2
+....DDDDDD....
+..DDDDDDDDss..
+.DDDDDDDDDssf.
+.DDDDDDDDDsss.
+DDDDDDDDDsTsff
+DDDDDDDDssssff
+D521512125215n
+s212121212121n
+.Tsssssssf....
+.Tssssssf.....
+..fssfff......
+...fffffn.....
+......nn......
+
+@ head_gear.hullplate_helm back 5 2
+....DD12DD....
+..DDDD21DDss..
+.DDDDD12DDssf.
+.DDDDD21DDsss.
+DDDDDD12DTssff
+DDDDDD21ssssff
+D521511225215n
+s212122112121n
+.ssTTs12sfffn.
+.sssss21fffnn.
+..fssf12ffnn..
+...fffffnnn...
+......nn......
+
+@ head_gear.shipwright_bandana front 5 2
+....cccccc....
+..ccccccccBB..
+.ccccccwccBBBz
+cccwcccccBBB1z
+ccccccccBBwB1z
+cccccwBBBBB1zY
+.wwwwwwwwwwwz.
+.BBBBBB1111bY.
+..1111111bbb..
+.....bbbb.....
+
+@ head_gear.shipwright_bandana side 3 2
+......cccccc....
+....ccccccccBB..
+...ccccccwccBBB.
+..cccwcccccBBB11
+..ccccccccBBwB11
+..cccccwBBBBB11b
+..BBwwwwwwzzzYk.
+.BB1BBBzzzY11bb.
+BBb.1111111bbb..
+Bb.....bbbb.....
+
+@ head_gear.shipwright_bandana back 5 2
+....cccccc....
+..ccccccccBB..
+.ccccccwccBBB.
+cccwcccccBBB11
+ccccccccBBwB11
+cccccwBBBBB11b
+.wwwwBBBBwwww.
+.BBBBB1BB11bb.
+..11BB11B1bb..
+....B1bbB1....
+....B....B....
+....1....B....
+
+@ head_gear.broadside_helm front 5 2
+....3qqRR2....
+...33qqRR32...
+..333qqRr322..
+.33333Rr33222.
+.333333332221.
+33333333322211
+3YzYzY22zYzYz1
+2333332222211K
+.222..22..11K.
+.22...22...1K.
+
+@ head_gear.broadside_helm side 3 2
+....qqqqqqqqRr..
+.qqqqqqqqRRRR...
+qqRqRRRRRrr322..
+qqRRrr333333222.
+qR.333333332221.
+qr33333333322211
+R.3YzYzYzYzYzYz1
+..2333332222211K
+...222222221....
+...22222221.....
+....222211......
+.....111111.....
+.......KKKK.....
+
+@ head_gear.broadside_helm back 5 2
+....3qqRR2....
+...33qqRR32...
+..333qqRr322..
+.33333Rr33222.
+.333333332221.
+33333333322211
+3YzYzYzYzYzYz1
+2333332222211K
+.22222222111K.
+.22222221111K.
+..22221111KK..
+...111111KK...
+.....KKKK.....
+
+@ circlet.inkrunner_hood front 6 3
+..P......P..
+..P......P..
+..P......P..
+..p......P..
+............
+PPPPPPvPPPPP
+
+@ circlet.inkrunner_hood side 7 3
+.....P...
+Pp...PP..
+.P....PP.
+.P.....PP
+.P......P
+.P.......
+.P.......
+.Pp......
+
+@ circlet.inkrunner_hood back 7 4
+.Pp.Pp.Pp.
+.P..Pp..P.
+.P..Pp..P.
+.P..Pp..P.
+.P..Pp..P.
+.P..Pp..P.
+.P..Pp..P.
+Pp..Pp..Pp
+....Pp....
+
+@ head_gear.purser_hat front 3 2
+......BBB11b......
+.....1BBB11bb.....
+.....BBzzzzbb.....
+....BzzYzzYzzB....
+.BzzY1bBzY11Bzzz1.
+BzYBBBBBYyB1111Yzb
+.11B1111111111bbb.
+.....bbbbbbbb.....
+
+@ head_gear.purser_hat side 3 2
+....55BB11b......
+....1BBB11bb.....
+....BBBB11bb.....
+...BBBBB111bB....
+zzzzzzzzzzzzzzzz.
+BBBBBBBBBB111111b
+11B1111111111bbb.
+....bbbbbbbb.....
+
+@ head_gear.purser_hat back 3 2
+......BBB11b......
+.....1BBB11bb.....
+.....BBBB11bb.....
+....BBBBB111bB....
+.zzzzzzzzzzzzzzzz.
+BYYYYYYYYYYYYYYYYb
+.11B1111111111bbb.
+.....bbbbbbbb.....
+
+@ head_gear.bellwrought_helm front 5 2
+....YYYyYY....
+..YYYYYYYYDD..
+.YYTYYYYYYDDd.
+.YYYYYYYYYtDD.
+YYYYYYYYYYDDDd
+YYYYYYzzYDDDdd
+YYYzz....zYDdd
+YYz........Ydf
+DYz........Ydf
+.Dz........Yf.
+.Dz........yf.
+..YY......yy..
+yzyzyzyzyzyzyz
+
+@ head_gear.bellwrought_helm side 5 2
+....YYYyYY.....
+..YYYYYYYYDD...
+.YYTYYYYYYDDd..
+.YYYYYYYYYtDD..
+YYYYYYYYYYDDDd.
+YYYYYYYYYDDDzd.
+YYYzkYYYDDzz...
+YYYzYYDDDzz....
+DYYYDDDDDz.....
+.DDDDDDDzz.....
+.DDDDDDddz.....
+..dddddddYY....
+yzyzyzyzyzyzyzy
+
+@ head_gear.bellwrought_helm back 5 2
+....YYYyYY....
+..YYYYYYYYDD..
+.YYTYYYYYYDDd.
+.YYYYYYYYYtDD.
+YYYYYYzzYYDDDd
+YYYYYz11YDDDdd
+YYYYYz1KyDDDdd
+YYYYYYYyDDDddf
+DYYYDDDDDDdddf
+.DDDDDDDDdddf.
+.DDDDDDddddff.
+..ddddddddff..
+yzyzyzyzyzyzyz
+
+@ head_gear.gulpjaw_hood front 5 2
+..BBBBB1BwwH..
+.BBBuBBBBBHu1.
+BBzzBBBBBBzz1b
+BBzkBBBBB1kY1b
+BBBBBBBB1111bb
+BuBBBB11111bbK
+ww1w1w5ww1wbww
+w51w1w11wbwbw5
+..bwbwbb5bwK..
+...5bbbKKKw...
+
+@ head_gear.gulpjaw_hood side 5 2
+..BBBBB1BwwH..
+.BBBuBBBBBHu1.
+BBBBBBBBBzzz1b
+BBBBBBBBBzzk1b
+BBBBBBBB1111bb
+BuBBBB11111bbK
+BBBBBB1bw1wbw5
+BBBBB11b5bwbw.
+BBBB11bbbbwKw.
+11111bbKKK5...
+.11bbbK.......
+..bbKK........
+
+@ head_gear.gulpjaw_hood back 5 2
+..BBBBwHBB11..
+.BBBuBHuBB111.
+BBBBBBBBBB111b
+BBBBBBBBB1111b
+BBBBBBBBB111bb
+BuBBBBBBBB11bK
+1BBBBBBBB111bK
+.BBBBBBB111bb.
+.BBBBBB111bbb.
+.11111111bbbK.
+..1111bbbbKK..
+....bbbKKK....
+
+@ head_gear.glimmerveil_hood front 4 2
+...EEEEEEEEvv....
+..EwwwEEEEEvvv...
+.EEEEEEEEEvvvPP..
+.EEEEEEEEvvvvPP..
+.EEEEEEvvvvvPPp..
+..vvvvvvvvPPPp...
+.u.uvuvuPuPupu.u.
+.uv.vPvPvpvpvuv.v
+.Tv.........T.v..
+u.P..........u.P.
+T.v..........T.v.
+u.P..........u.P.
+.T...........T...
+.u...........u...
+
+@ head_gear.glimmerveil_hood side 4 2
+..EEEEEEEEvv....
+.EwwwEEEEEvvv...
+EEEEEEEEEvvvPP..
+EEEEEEEEvvvvPP..
+EEEEEEvvvvvPPp..
+.vvvvvvvvPPPp...
+u.uvuvuPuPupu.u.
+uvuvPvuvpvpv.v.v
+TvT.v.T.........
+.Pu.P.u.........
+.v.T.vT.........
+.P.u.Pu.........
+T..T.T..........
+u..u.u..........
+
+@ head_gear.glimmerveil_hood back 4 2
+...EEEEEEEEvv....
+..EwwwEEEEEvvv...
+.EEEEEEEEEvvvPP..
+.EEEEEEEEvvvvPP..
+.EEEEEEvvvvvPPp..
+..vvvvvvvvPPPp...
+.u.uvuvuPuPupu.u.
+.uvPvPvPvpvPvuvPv
+.Tv.T.v..T.v.Tv..
+u.P.u..P.u.Pu.P..
+T.v..T.v.Tv.T.v..
+u..P.u.P.uP.u.P..
+.T...T..T...T....
+.u...u..u....u...
+
+@ head_gear.inkrunner_hood all from=head_gear.shadow_hood swap=1K,21,3b
+
+@ shoulders.reefwarden_pauldrons all from=shoulders.iron_pauldrons swap=2R,3q,4S,5E
+
+@ torso.reefwarden_plate all from=torso.squire_mail swap=3R,4q,5S,2r,RA,qw,r0
+
+@ mantle.pufferskin_mantle all from=mantle.moss_mantle swap=hz,GY,gy
+
+@ torso.pufferskin_vest all from=torso.leather_jerkin swap=jz,0A,lY,ny,Yd
+
+@ mantle.nacre_mantle all from=mantle.moss_mantle swap=hw,GE,gv
+
+@ torso.nacre_robe all from=torso.apprentice_robe swap=cw,BE,b5,wv,5P,Yv,yP
+
+@ shoulders.hullplate_pauldrons all from=shoulders.iron_pauldrons swap=2f,3s,4D,5S
+
+@ torso.hullplate_coat all from=torso.squire_mail swap=3f,4s,5D,2n,R2,q4,r1
+
+@ mantle.shipwright_mantle all from=mantle.moss_mantle swap=hA,Ga,gi
+
+@ torso.shipwright_vest all from=torso.leather_jerkin swap=jB,0c,l1,nb,Yz
+
+@ shoulders.broadside_pauldrons all from=shoulders.iron_pauldrons swap=21,32,43,5z
+
+@ torso.broadside_plate all from=torso.squire_mail swap=32,43,54,21,RR,qq,rr
+
+@ mantle.inkrunner_mantle all from=mantle.moss_mantle swap=hP,Gp,gK
+
+@ torso.inkrunner_leathers all from=torso.leather_jerkin swap=j2,03,l1,nK,YP
+
+@ mantle.purser_mantle all from=mantle.moss_mantle swap=hz,GB,gb
+
+@ torso.purser_coat all from=torso.apprentice_robe swap=cB,Bb,bK,wz,5Y,Yz,yY
+
+@ shoulders.bellwrought_pauldrons all from=shoulders.iron_pauldrons swap=2d,3D,4Y,5z
+
+@ torso.bellwrought_plate all from=torso.squire_mail swap=3d,4D,5Y,2f,RT,qu,rt
+
+@ shoulders.gulpjaw_spaulders all from=shoulders.iron_pauldrons swap=2b,31,4B,5u
+
+@ torso.gulpjaw_jerkin all from=torso.leather_jerkin swap=jB,0c,l1,nb,Yu
+
+@ mantle.glimmerveil_mantle all from=mantle.moss_mantle swap=hv,GP,gp
+
+@ torso.glimmerveil_robe all from=torso.apprentice_robe swap=cv,BP,bp,wu,5T,Yu,yT
+
+@ cloak.sailcloth_cloak all from=cloak.green_cloak swap=GA,ga,hw
+
+@ mantle.sailcloth_cloak all from=mantle.green_cloak swap=hw,qA,Ra
+
+@ cloak.signal_cape all from=cloak.green_cloak swap=GR,gr,hz
+
+@ mantle.signal_cape all from=mantle.green_cloak swap=hz,qz,RY
+
+@ cloak.nightwater_cape all from=cloak.green_cloak swap=Gb,gK,hu
+
+@ mantle.nightwater_cape all from=mantle.green_cloak swap=hu,qu,RT

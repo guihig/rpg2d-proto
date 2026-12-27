@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="LootTable" format=3]
+
+[ext_resource type="Script" path="res://src/items/loot_entry.gd" id="1_npgqc"]
+[ext_resource type="Resource" path="res://data/loot_tables/potions_marches.tres" id="2_j5fiv"]
+[ext_resource type="Resource" path="res://data/loot_tables/gear_marches.tres" id="3_oimmw"]
+[ext_resource type="Resource" path="res://data/items/reefbloom.tres" id="4_dq183"]
+[ext_resource type="Resource" path="res://data/items/raw_amber.tres" id="5_3uf5x"]
+[ext_resource type="Script" path="res://src/items/loot_table.gd" id="6_d73va"]
+
+[sub_resource type="Resource" id="Resource_3vl30"]
+script = ExtResource("1_npgqc")
+sub_table = ExtResource("2_j5fiv")
+weight = 3
+
+[sub_resource type="Resource" id="Resource_y1ldp"]
+script = ExtResource("1_npgqc")
+sub_table = ExtResource("3_oimmw")
+weight = 3
+
+[sub_resource type="Resource" id="Resource_vr54i"]
+script = ExtResource("1_npgqc")
+item = ExtResource("4_dq183")
+max_count = 2
+
+[sub_resource type="Resource" id="Resource_bg6sf"]
+script = ExtResource("1_npgqc")
+item = ExtResource("5_3uf5x")
+max_count = 2
+
+[resource]
+script = ExtResource("6_d73va")
+nothing_weight = 13
+entries = Array[ExtResource("1_npgqc")]([SubResource("Resource_3vl30"), SubResource("Resource_y1ldp"), SubResource("Resource_vr54i"), SubResource("Resource_bg6sf")])

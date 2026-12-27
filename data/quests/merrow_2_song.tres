@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_140cx"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_3ryql"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="3_uj3vb"]
+
+[sub_resource type="Resource" id="Resource_x8icq"]
+script = ExtResource("1_140cx")
+kind = 2
+target = &"coral_organ"
+label = "Listen at the Coral Organ"
+
+[sub_resource type="Resource" id="Resource_kmvrc"]
+script = ExtResource("1_140cx")
+target = &"reefsinger"
+count = 5
+label = "Reefsingers silenced"
+
+[resource]
+script = ExtResource("3_uj3vb")
+id = &"merrow_2_song"
+title = "Sung Flat"
+giver = "Gardener Merrow"
+objectives = Array[ExtResource("1_140cx")]([SubResource("Resource_x8icq"), SubResource("Resource_kmvrc")])
+requires = Array[StringName]([&"merrow_1_puffers"])
+offer_lines = PackedStringArray("The reef has always hummed.", "When the tide turned, the Organ played, and the reef hummed along.", "But there\'s no tide now, not down here. So the reefsingers are doing the tide\'s part. Badly.", "It\'s pulling at everything. My houses lean. Silence five, and break off the undertow song.", "And go by the Organ, north of the road. Tell me if anybody\'s playing it.")
+reminder_lines = PackedStringArray("Five reefsingers. Interrupt them, or the ground pulls you in. And visit the Coral Organ.")
+complete_lines = PackedStringArray("Nobody at the keys? And it was playing? ...Then somebody up there is turning the tide.")
+reward_gold = 540
+reward_xp = 1550
+reward_gear_rarity = 2
+reward_gear_tier = 3

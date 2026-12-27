@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_1qidq"]
+[ext_resource type="Resource" path="res://data/items/spider_silk.tres" id="2_t3y3m"]
+[ext_resource type="Resource" path="res://data/items/glowkelp.tres" id="3_k0nix"]
+[ext_resource type="Resource" path="res://data/items/aquamarine.tres" id="4_vya0g"]
+[ext_resource type="Resource" path="res://data/items/glimmerveil_leggings.tres" id="5_k1y5j"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_a6d58"]
+
+[sub_resource type="Resource" id="Resource_hq2a0"]
+script = ExtResource("1_1qidq")
+item = ExtResource("2_t3y3m")
+count = 34
+
+[sub_resource type="Resource" id="Resource_p3okc"]
+script = ExtResource("1_1qidq")
+item = ExtResource("3_k0nix")
+count = 7
+
+[sub_resource type="Resource" id="Resource_jaclj"]
+script = ExtResource("1_1qidq")
+item = ExtResource("4_vya0g")
+
+[resource]
+script = ExtResource("6_a6d58")
+id = &"tide_glimmerveil_leggings"
+output = ExtResource("5_k1y5j")
+ingredients = Array[ExtResource("1_1qidq")]([SubResource("Resource_hq2a0"), SubResource("Resource_p3okc"), SubResource("Resource_jaclj")])
+gold_cost = 3000
+skill = &"leatherworking"
+skill_level = 28
+xp = 3300

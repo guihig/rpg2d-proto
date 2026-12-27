@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_y4yog"]
+[ext_resource type="Resource" path="res://data/items/nadir_bar.tres" id="2_kuhoe"]
+[ext_resource type="Resource" path="res://data/items/glowkelp.tres" id="3_ohq10"]
+[ext_resource type="Resource" path="res://data/items/aquamarine.tres" id="4_tdgdq"]
+[ext_resource type="Resource" path="res://data/items/blink.tres" id="5_ehx16"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_ii1ra"]
+
+[sub_resource type="Resource" id="Resource_tl36h"]
+script = ExtResource("1_y4yog")
+item = ExtResource("2_kuhoe")
+count = 4
+
+[sub_resource type="Resource" id="Resource_mvsqh"]
+script = ExtResource("1_y4yog")
+item = ExtResource("3_ohq10")
+count = 5
+
+[sub_resource type="Resource" id="Resource_a7uuc"]
+script = ExtResource("1_y4yog")
+item = ExtResource("4_tdgdq")
+
+[resource]
+script = ExtResource("6_ii1ra")
+id = &"tide_blink"
+output = ExtResource("5_ehx16")
+ingredients = Array[ExtResource("1_y4yog")]([SubResource("Resource_tl36h"), SubResource("Resource_mvsqh"), SubResource("Resource_a7uuc")])
+gold_cost = 3200
+skill_level = 27
+xp = 3400

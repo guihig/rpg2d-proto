@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="1_fa3sq"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_bqqgf"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5i7hk"]
+atlas = ExtResource("1_fa3sq")
+region = Rect2(144, 5648, 16, 16)
+
+[resource]
+script = ExtResource("2_bqqgf")
+id = &"nadir_bar"
+display_name = "Nadir Bar"
+icon = SubResource("AtlasTexture_5i7hk")
+rarity = 3
+stack_size = 99
+value = 220
+description = "It weighs what it weighs, and then a bit more, for emphasis."

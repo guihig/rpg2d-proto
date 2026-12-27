@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="SpellData" format=3]
+
+[ext_resource type="Resource" path="res://data/patterns/speaker_ping.tres" id="1_31jil"]
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="2_dkxde"]
+
+[resource]
+script = ExtResource("2_dkxde")
+id = &"ping"
+display_name = "Ping"
+cast_time = 1.0
+pattern = ExtResource("1_31jil")
+power = 2.2
+density = 1.35

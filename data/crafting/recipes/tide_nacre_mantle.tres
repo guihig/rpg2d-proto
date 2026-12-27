@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_156eg"]
+[ext_resource type="Resource" path="res://data/items/spider_silk.tres" id="2_6jhuv"]
+[ext_resource type="Resource" path="res://data/items/nacre_lily.tres" id="3_1ukbf"]
+[ext_resource type="Resource" path="res://data/items/spirit_shard.tres" id="4_ln5jp"]
+[ext_resource type="Resource" path="res://data/items/nacre_mantle.tres" id="5_u7h23"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_b57x7"]
+
+[sub_resource type="Resource" id="Resource_ngmie"]
+script = ExtResource("1_156eg")
+item = ExtResource("2_6jhuv")
+count = 16
+
+[sub_resource type="Resource" id="Resource_psql8"]
+script = ExtResource("1_156eg")
+item = ExtResource("3_1ukbf")
+count = 4
+
+[sub_resource type="Resource" id="Resource_0r3o0"]
+script = ExtResource("1_156eg")
+item = ExtResource("4_ln5jp")
+count = 2
+
+[resource]
+script = ExtResource("6_b57x7")
+id = &"tide_nacre_mantle"
+output = ExtResource("5_u7h23")
+ingredients = Array[ExtResource("1_156eg")]([SubResource("Resource_ngmie"), SubResource("Resource_psql8"), SubResource("Resource_0r3o0")])
+gold_cost = 700
+skill = &"leatherworking"
+skill_level = 18
+xp = 820

@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="SpellData" format=3]
+
+[ext_resource type="Resource" path="res://data/patterns/singer_note.tres" id="1_ymorw"]
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="2_cco2r"]
+
+[resource]
+script = ExtResource("2_cco2r")
+id = &"quaver"
+display_name = "Quaver"
+cast_time = 1.0
+pattern = ExtResource("1_ymorw")
+power = 2.2
+density = 1.35

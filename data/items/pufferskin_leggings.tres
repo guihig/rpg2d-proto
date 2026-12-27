@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_48qm0"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_jf8g4"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_vudly"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_u6mt6"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mmdnr"]
+atlas = ExtResource("2_jf8g4")
+region = Rect2(128, 5728, 16, 16)
+
+[sub_resource type="Resource" id="Resource_6wqjb"]
+script = ExtResource("3_vudly")
+stat = &"defense"
+flat = 8.0
+
+[sub_resource type="Resource" id="Resource_uro75"]
+script = ExtResource("3_vudly")
+stat = &"attack"
+flat = 3.0
+
+[sub_resource type="Resource" id="Resource_t0r8o"]
+script = ExtResource("3_vudly")
+stat = &"crit_chance"
+flat = 0.02
+
+[resource]
+script = ExtResource("4_u6mt6")
+slot = 7
+modifiers = Array[ExtResource("3_vudly")]([SubResource("Resource_6wqjb"), SubResource("Resource_uro75"), SubResource("Resource_t0r8o")])
+affix_pool = ExtResource("1_48qm0")
+look = &"pufferskin_leggings"
+tier = 3
+id = &"pufferskin_leggings"
+display_name = "Pufferskin Leggings"
+icon = SubResource("AtlasTexture_mmdnr")
+rarity = 2
+value = 180
+description = "Sitting down is a decision now."

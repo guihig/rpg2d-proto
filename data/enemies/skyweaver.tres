@@ -11,7 +11,7 @@
 
 [sub_resource type="Resource" id="Resource_8e7x1"]
 script = ExtResource("5_fjwi4")
-max_hp = 826
+max_hp = 820
 attack = 16
 defense = 11
 move_speed = 40.0

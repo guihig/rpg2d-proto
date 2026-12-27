@@ -74,6 +74,33 @@ const RIME_FISH: Array[Array] = [
 	[&"old_frostbeard", "Old Frostbeard", 3, 200, "Older than the ice. It remembers a summer."],
 ]
 const RIME_ROW: int = 313
+## The Undertide's, from the same column of TIDE_ROW.
+const TIDE_FISH: Array[Array] = [
+	[
+		&"reef_wrasse",
+		"Reef Wrasse",
+		1,
+		50,
+		"It changes color when you name it. Pick a name it likes."
+	],
+	[
+		&"pearl_ray",
+		"Pearl Ray",
+		2,
+		82,
+		"It glides. Everything else in the bucket merely lies there."
+	],
+	[&"rust_grouper", "Rust Grouper", 2, 116, "Leaves orange fingerprints on whoever holds it."],
+	[
+		&"nobodys_supper",
+		"Nobody's Supper",
+		3,
+		260,
+		"It has caught more fishermen than the other way around."
+	],
+]
+const TIDE_ROW: int = 343
+const TIDE_CELL: int = 12
 ## Water -> [fish, fishing level, xp, weight next to the main fish's 100, always fights,
 ## strength, only at night].
 const ALSO: Dictionary[StringName, Array] = {
@@ -142,6 +169,9 @@ const ALSO: Dictionary[StringName, Array] = {
 		[&"old_frostbeard", 22, 500, 7.0, false, 2.5, false],
 	],
 	&"fish_burbot": [[&"old_frostbeard", 22, 500, 12.0, false, 2.5, false]],
+	&"fish_ray": [[&"reef_wrasse", 17, 165, 30.0, false, 1.6, false]],
+	&"fish_grouper": [[&"nobodys_supper", 26, 540, 8.0, true, 2.6, false]],
+	&"fish_supper": [[&"rust_grouper", 24, 300, 90.0, false, 1.8, false]],
 }
 ## [id, name, rarity, value, speed, chance of one more, other finds, stands lava, text]
 const RODS: Array[Array] = [
@@ -181,9 +211,22 @@ const RODS: Array[Array] = [
 		true,
 		"The line lands without a ripple. So does the fish."
 	],
+	[
+		&"nadir_rod",
+		"Nadir Rod",
+		3,
+		1600,
+		1.95,
+		0.5,
+		6.0,
+		true,
+		"The hook finds the bottom by itself, and asks around."
+	],
 ]
 ## Drawn away from the others.
-const KINGSILVER_ROD: Vector2i = Vector2i(13, 272)
+const ROD_ICONS: Dictionary[StringName, Vector2i] = {
+	&"kingsilver_rod": Vector2i(13, 272), &"nadir_rod": Vector2i(13, 353)
+}
 ## For the forges: [output, blacksmithing level, gold, xp, {material: count}].
 const HAVEN_RODS: Array[Array] = [
 	[&"ringed_rod", 1, 10, 40, {&"iron_bar": 1, &"spider_silk": 4}],
@@ -198,6 +241,7 @@ const HOME: Vector2i = Vector2i(4, 14)
 const AMBER: Vector2i = Vector2i(25, 70)
 const MARCHES: Vector2i = Vector2i(50, 120)
 const RIME: Vector2i = Vector2i(55, 125)
+const TIDE: Vector2i = Vector2i(80, 170)
 ## [id, fish, fishing level, xp, chance of a fight, strength, gem, gold, bag, light]
 const WATERS: Array[Array] = [
 	[&"fish_dace", &"meadow_dace", 1, 10, BIG_CHANCE, 1.0, &"garnet", HOME, &"linen_pouch"],
@@ -247,6 +291,10 @@ const WATERS: Array[Array] = [
 	[&"fish_char", &"rime_char", 14, 125, 0.2, 1.6, &"jacinth", RIME, &"delvers_pack"],
 	[&"fish_pike", &"glass_pike", 17, 175, BIG_CHANCE, 1.8, &"jacinth", RIME, &"delvers_pack"],
 	[&"fish_burbot", &"lamp_burbot", 20, 215, 0.25, 1.7, &"jacinth", RIME, &"delvers_pack"],
+	[&"fish_wrasse", &"reef_wrasse", 16, 155, 0.2, 1.7, &"jacinth", TIDE, &"delvers_pack"],
+	[&"fish_ray", &"pearl_ray", 19, 210, 0.2, 1.8, &"jacinth", TIDE, &"delvers_pack"],
+	[&"fish_grouper", &"rust_grouper", 23, 290, 0.25, 1.9, &"aquamarine", TIDE, &"delvers_pack"],
+	[&"fish_supper", &"nobodys_supper", 26, 560, 1.0, 2.6, &"aquamarine", TIDE, &"delvers_pack"],
 ]
 ## A soft light where it is dark: water -> color.
 const GLOW: Dictionary[StringName, Color] = {
@@ -374,8 +422,9 @@ func build_items(items: Dictionary[StringName, ItemData]) -> void:
 		rod.luck = def[6]
 		rod.heatproof = def[7]
 		rod.description = def[8]
-		if rod.id == &"kingsilver_rod":
-			rod.icon = _builder.call(&"_icon", KINGSILVER_ROD.x, KINGSILVER_ROD.y)
+		if ROD_ICONS.has(rod.id):
+			var at: Vector2i = ROD_ICONS[rod.id]
+			rod.icon = _builder.call(&"_icon", at.x, at.y)
 		else:
 			cell += 1
 		items[rod.id] = _save(rod, "res://data/items/%s.tres" % rod.id)
@@ -390,6 +439,8 @@ func build_items(items: Dictionary[StringName, ItemData]) -> void:
 		_build_fish(items, MARCHES_FISH[i], MAW_CELL + i, MARCHES_ROW)
 	for i: int in RIME_FISH.size():
 		_build_fish(items, RIME_FISH[i], MAW_CELL + i, RIME_ROW)
+	for i: int in TIDE_FISH.size():
+		_build_fish(items, TIDE_FISH[i], TIDE_CELL + i, TIDE_ROW)
 
 
 func build_waters(items: Dictionary[StringName, ItemData]) -> void:

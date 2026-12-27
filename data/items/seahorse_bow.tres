@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_jn0fy"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_1rwl8"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_d5h6m"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_vwjs2"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_le1yd"]
+atlas = ExtResource("2_1rwl8")
+region = Rect2(144, 5680, 16, 16)
+
+[sub_resource type="Resource" id="Resource_vcm6i"]
+script = ExtResource("3_d5h6m")
+stat = &"crit_chance"
+flat = 0.05
+
+[resource]
+script = ExtResource("4_vwjs2")
+slot = 9
+weapon_type = &"bow"
+modifiers = Array[ExtResource("3_d5h6m")]([SubResource("Resource_vcm6i")])
+shot_damage = 10
+affix_pool = ExtResource("1_jn0fy")
+tier = 3
+id = &"seahorse_bow"
+display_name = "Seahorse Bow"
+icon = SubResource("AtlasTexture_le1yd")
+rarity = 2
+value = 180
+description = "Curls up at both ends when it is happy."

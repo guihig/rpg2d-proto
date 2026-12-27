@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_tpwti"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_735nf"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_j5slo"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_xi701"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xijlj"]
+atlas = ExtResource("2_735nf")
+region = Rect2(0, 5744, 16, 16)
+
+[sub_resource type="Resource" id="Resource_jlius"]
+script = ExtResource("3_j5slo")
+stat = &"defense"
+flat = 11.0
+
+[resource]
+script = ExtResource("4_xi701")
+slot = 4
+modifiers = Array[ExtResource("3_j5slo")]([SubResource("Resource_jlius")])
+affix_pool = ExtResource("1_tpwti")
+look = &"hullplate_pauldrons"
+tier = 4
+id = &"hullplate_pauldrons"
+display_name = "Hullplate Pauldrons"
+icon = SubResource("AtlasTexture_xijlj")
+rarity = 1
+value = 80
+description = "Port and starboard. Do not mix them up."

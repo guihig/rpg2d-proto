@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_make2"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_oi2ha"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_nn01k"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_vg7qb"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_drc5y"]
+atlas = ExtResource("2_oi2ha")
+region = Rect2(64, 5760, 16, 16)
+
+[sub_resource type="Resource" id="Resource_jr1gw"]
+script = ExtResource("3_nn01k")
+stat = &"magic"
+flat = 5.0
+
+[sub_resource type="Resource" id="Resource_sduxk"]
+script = ExtResource("3_nn01k")
+stat = &"max_mp"
+flat = 16.0
+
+[resource]
+script = ExtResource("4_vg7qb")
+slot = 3
+modifiers = Array[ExtResource("3_nn01k")]([SubResource("Resource_jr1gw"), SubResource("Resource_sduxk")])
+affix_pool = ExtResource("1_make2")
+look = &"purser_hat"
+tier = 4
+id = &"purser_hat"
+display_name = "Purser's Hat"
+icon = SubResource("AtlasTexture_drc5y")
+rarity = 2
+value = 240
+description = "Three corners. One for each set of books."

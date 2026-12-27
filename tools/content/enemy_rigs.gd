@@ -513,6 +513,48 @@ const RIGS: Dictionary = {
 	{"kind": "folk", "motes": "cw", "sleeve": "Bcu", "hand": "cu", "legs": "Bc", "boots": "Bc"},
 	&"frostpainter": {"kind": "folk", "sleeve": "bBc", "hand": "cu", "legs": "Kb", "boots": "Kb"},
 	&"mitten": {"kind": "blob"},
+	# The Undertide (undertide.txt).
+	&"chimneycrab": {"kind": "crab", "legs": "rRq", "wide": 9},
+	&"pufferling": {"kind": "blob"},
+	&"reefsinger":
+	{"kind": "folk", "motes": "Ew", "sleeve": "RqS", "hand": "uw", "legs": "rR", "boots": "rR"},
+	&"oysterman": {"kind": "folk", "sleeve": "nml", "hand": "nm", "legs": "Kn", "boots": "Kn"},
+	&"seahorse": {"kind": "spirit", "claws": "", "tail": 1.0},
+	&"pearlkeeper":
+	{"kind": "folk", "motes": "vw", "sleeve": "45w", "hand": "Ew", "legs": "45", "boots": "4v"},
+	&"figurehead": {"kind": "folk", "sleeve": "nsD", "hand": "sD", "legs": "b1", "boots": "nf"},
+	&"cannoneer": {"kind": "folk", "sleeve": "rRq", "hand": "Tu", "legs": "aA", "boots": "K1"},
+	&"logkeeper":
+	{"kind": "folk", "motes": "Pv", "sleeve": "b1B", "hand": "Pv", "legs": "b1", "boots": "K1"},
+	&"gulpjaw":
+	{
+		"kind": "beast",
+		"legs": "K1B",
+		"hip": 19,
+		"feet":
+		[
+			[[8, true, false], [15, false, false]],
+			[[8, false, false], [15, true, false]],
+			[[7, true, true], [14, false, true], [5, false, false], [12, true, false]]
+		],
+	},
+	&"lanternjelly": {"kind": "spirit", "motes": "uz", "claws": "", "tail": 1.0},
+	&"deepwarden":
+	{
+		"kind": "folk",
+		"sleeve": "123",
+		"hand": "yz",
+		"legs": "12",
+		"boots": "fdY",
+		"leg": 3,
+		"arm": 3,
+		"shoulder_r": [Vector2i(4, 15), Vector2i(18, 15), Vector2i(10, 15)],
+		"shoulder_l": [Vector2i(18, 15), Vector2i(4, 15), Vector2i(13, 15)],
+		"hip_r": [Vector2i(8, 18), Vector2i(14, 18), Vector2i(9, 18)],
+		"hip_l": [Vector2i(14, 18), Vector2i(8, 18), Vector2i(13, 18)],
+	},
+	&"depthspeaker":
+	{"kind": "folk", "motes": "uT", "sleeve": "Kb1", "hand": "tT", "legs": "Kb", "boots": "Kb"},
 }
 
 ## Wing piece for each idle and walk frame of the bat.

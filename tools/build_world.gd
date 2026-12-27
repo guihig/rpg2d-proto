@@ -21,6 +21,7 @@ const LAYOUTS: Dictionary[StringName, GDScript] = {
 	&"greenmaw": preload("res://tools/content/maw_layout.gd"),
 	&"russet_marches": preload("res://tools/content/marches_layout.gd"),
 	&"rimelands": preload("res://tools/content/rime_layout.gd"),
+	&"undertide": preload("res://tools/content/tide_layout.gd"),
 	&"midwater": preload("res://tools/content/midwater_layout.gd"),
 }
 

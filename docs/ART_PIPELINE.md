@@ -132,7 +132,7 @@ by `tools/build_test_room.gd`. After changing tiles, rebuild the maps that use t
 ## Scenery sheet (outdoor trees, rocks, plants, caves, cliffs)
 `assets/tilesets/scenery.png` (512×2496) is its own sheet, the tileset's source 1, so it can
 change without touching the atlas. Drawn by `tools/content/art_scenery.gd` (trees) and
-`art_scenery_props.gd` (the rest), and `art_scenery_amber.gd` for the desert, `art_scenery_harbor.gd` for Midwater, `art_scenery_skerry.gd` for the Skerrows, `art_scenery_marches.gd` for the Russet Marches, `art_scenery_rime.gd` for the Rimelands, `art_scenery_maw.gd` for the Greenmaw (from row 80 of the sheet); slots, sizes and kinds are in `scenery_sheet.gd`; colors are
+`art_scenery_props.gd` (the rest), and `art_scenery_amber.gd` for the desert, `art_scenery_harbor.gd` for Midwater, `art_scenery_skerry.gd` for the Skerrows, `art_scenery_marches.gd` for the Russet Marches, `art_scenery_rime.gd` for the Rimelands, `art_scenery_tide.gd` for the Undertide, `art_scenery_maw.gd` for the Greenmaw (from row 80 of the sheet); slots, sizes and kinds are in `scenery_sheet.gd`; colors are
 named ramps (`leaf0`–`leaf5`…) in `assets/_source/scenery.gpl`, also used by the outdoor ground
 and water.
 - **Look:** pixel art with a cartoon shape. Crowns are piles of round lobes, shingled with leaf
@@ -248,7 +248,11 @@ Slots kept the roles of the old placeholder atlas, so maps and scenes didn't mov
 | rows 330–336 | their props, nests and floor hazards (`art/breath.txt`, `art/winter.txt`) |
 | rows 337–339 | the weapons of both, the legendary ones last |
 | rows 340–342 | icons of their armor (`GearLooksWinter`, `heroes/gear_winter.txt`) |
-| rows 343–351 | free |
+| row 343 | free |
+| rows 344–352 | the Undertide's ground: coral sand, pearl sand, wreck silt, trench ooze and their plateaus |
+| rows 353–357 | its herbs, potions, hides, fish and food, then its weapons (`art/undertide.txt`) |
+| rows 358–361 | icons of its armor (`GearLooksTide`, `heroes/gear_tide.txt`) |
+| rows 362–367 | free |
 
 **Homes** (`assets/sprites/home.png`): the three houses, room tiles, furniture and trophy frames, painted by
 `tools/content/art_home.gd` in build_art; regions in `HomeSheet` (`src/home/home_sheet.gd`).

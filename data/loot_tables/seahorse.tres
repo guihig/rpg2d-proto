@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="LootTable" format=3]
+
+[ext_resource type="Script" path="res://src/items/loot_entry.gd" id="1_lxocs"]
+[ext_resource type="Resource" path="res://data/loot_tables/potions_marches.tres" id="2_6xrdr"]
+[ext_resource type="Resource" path="res://data/loot_tables/gear_marches.tres" id="3_blco6"]
+[ext_resource type="Resource" path="res://data/items/nacre_lily.tres" id="4_x8f2p"]
+[ext_resource type="Script" path="res://src/items/loot_table.gd" id="5_0i3e0"]
+
+[sub_resource type="Resource" id="Resource_2ribw"]
+script = ExtResource("1_lxocs")
+sub_table = ExtResource("2_6xrdr")
+weight = 3
+
+[sub_resource type="Resource" id="Resource_c313d"]
+script = ExtResource("1_lxocs")
+sub_table = ExtResource("3_blco6")
+weight = 3
+
+[sub_resource type="Resource" id="Resource_x8nrf"]
+script = ExtResource("1_lxocs")
+item = ExtResource("4_x8f2p")
+max_count = 2
+
+[resource]
+script = ExtResource("5_0i3e0")
+nothing_weight = 13
+entries = Array[ExtResource("1_lxocs")]([SubResource("Resource_2ribw"), SubResource("Resource_c313d"), SubResource("Resource_x8nrf")])

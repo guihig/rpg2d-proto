@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_0oxvi"]
+[ext_resource type="Resource" path="res://data/items/kingsilver_bar.tres" id="2_kygtf"]
+[ext_resource type="Resource" path="res://data/items/wolfram_bar.tres" id="3_m1uww"]
+[ext_resource type="Resource" path="res://data/items/nacre_lily.tres" id="4_lujc3"]
+[ext_resource type="Resource" path="res://data/items/pincer_crossbow.tres" id="5_le1k0"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_bw8a5"]
+
+[sub_resource type="Resource" id="Resource_p05ug"]
+script = ExtResource("1_0oxvi")
+item = ExtResource("2_kygtf")
+count = 2
+
+[sub_resource type="Resource" id="Resource_glml6"]
+script = ExtResource("1_0oxvi")
+item = ExtResource("3_m1uww")
+count = 2
+
+[sub_resource type="Resource" id="Resource_fto13"]
+script = ExtResource("1_0oxvi")
+item = ExtResource("4_lujc3")
+count = 4
+
+[resource]
+script = ExtResource("6_bw8a5")
+id = &"tide_pincer_crossbow"
+output = ExtResource("5_le1k0")
+ingredients = Array[ExtResource("1_0oxvi")]([SubResource("Resource_p05ug"), SubResource("Resource_glml6"), SubResource("Resource_fto13")])
+gold_cost = 700
+skill_level = 17
+xp = 820

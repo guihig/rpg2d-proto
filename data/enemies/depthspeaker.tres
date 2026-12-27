@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Resource" path="res://data/loot_tables/depthspeaker.tres" id="1_bd4mw"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_gojov"]
+[ext_resource type="Script" path="res://src/entities/enemies/enemy_data.gd" id="3_7xn26"]
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="4_jvcs0"]
+[ext_resource type="Resource" path="res://data/spells/ten_fathoms.tres" id="5_jvcs0"]
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="5_t4674"]
+[ext_resource type="Resource" path="res://data/spells/soundings.tres" id="6_t4674"]
+[ext_resource type="Resource" path="res://data/spells/ping.tres" id="7_f005g"]
+
+[sub_resource type="Resource" id="Resource_f005g"]
+script = ExtResource("5_t4674")
+max_hp = 1000
+attack = 19
+defense = 14
+move_speed = 40.0
+crit_chance = 0.0
+
+[resource]
+script = ExtResource("3_7xn26")
+id = &"depthspeaker"
+display_name = "Depthspeaker"
+roles = 4
+voice = &"folk"
+stats = SubResource("Resource_f005g")
+xp = 143
+skill_xp_scale = 0.12
+level = 29
+loot_table = ExtResource("1_bd4mw")
+gold_min = 33
+gold_max = 60
+gold_chance = 0.6
+aggro_range = 165.0
+leash_range = 270.0
+attack_range = 152.0
+attack_cooldown = 1.5
+preferred_distance = 105.0
+spells = Array[ExtResource("4_jvcs0")]([ExtResource("5_jvcs0"), ExtResource("6_t4674"), ExtResource("7_f005g")])

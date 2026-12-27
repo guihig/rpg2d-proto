@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_in0kw"]
+[ext_resource type="Resource" path="res://data/items/nadir_bar.tres" id="2_wx8qu"]
+[ext_resource type="Resource" path="res://data/items/glowkelp.tres" id="3_hat4n"]
+[ext_resource type="Resource" path="res://data/items/aquamarine.tres" id="4_pkgor"]
+[ext_resource type="Resource" path="res://data/items/small_light.tres" id="5_gxnl8"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_43wl1"]
+
+[sub_resource type="Resource" id="Resource_17p0l"]
+script = ExtResource("1_in0kw")
+item = ExtResource("2_wx8qu")
+count = 4
+
+[sub_resource type="Resource" id="Resource_feue3"]
+script = ExtResource("1_in0kw")
+item = ExtResource("3_hat4n")
+count = 5
+
+[sub_resource type="Resource" id="Resource_7msby"]
+script = ExtResource("1_in0kw")
+item = ExtResource("4_pkgor")
+
+[resource]
+script = ExtResource("6_43wl1")
+id = &"tide_small_light"
+output = ExtResource("5_gxnl8")
+ingredients = Array[ExtResource("1_in0kw")]([SubResource("Resource_17p0l"), SubResource("Resource_feue3"), SubResource("Resource_7msby")])
+gold_cost = 3200
+skill_level = 27
+xp = 3400

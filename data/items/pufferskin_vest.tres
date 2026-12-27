@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_33o0s"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_5vod1"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_oe731"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_yrrrs"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qpaq8"]
+atlas = ExtResource("2_5vod1")
+region = Rect2(112, 5728, 16, 16)
+
+[sub_resource type="Resource" id="Resource_k1mgc"]
+script = ExtResource("3_oe731")
+stat = &"defense"
+flat = 13.0
+
+[sub_resource type="Resource" id="Resource_wo22h"]
+script = ExtResource("3_oe731")
+stat = &"attack"
+flat = 5.0
+
+[sub_resource type="Resource" id="Resource_7ir6q"]
+script = ExtResource("3_oe731")
+stat = &"max_hp"
+flat = 10.0
+
+[resource]
+script = ExtResource("4_yrrrs")
+slot = 5
+modifiers = Array[ExtResource("3_oe731")]([SubResource("Resource_k1mgc"), SubResource("Resource_wo22h"), SubResource("Resource_7ir6q")])
+affix_pool = ExtResource("1_33o0s")
+look = &"pufferskin_vest"
+tier = 3
+id = &"pufferskin_vest"
+display_name = "Pufferskin Vest"
+icon = SubResource("AtlasTexture_qpaq8")
+rarity = 2
+value = 180
+description = "Nobody hugs you, but nobody bites you either."

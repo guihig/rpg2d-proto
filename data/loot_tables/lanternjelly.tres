@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="LootTable" format=3]
+
+[ext_resource type="Script" path="res://src/items/loot_entry.gd" id="1_ye41y"]
+[ext_resource type="Resource" path="res://data/loot_tables/potions_tide.tres" id="2_jd5op"]
+[ext_resource type="Resource" path="res://data/loot_tables/gear_tide.tres" id="3_d014d"]
+[ext_resource type="Resource" path="res://data/items/glowkelp.tres" id="4_g8cpr"]
+[ext_resource type="Script" path="res://src/items/loot_table.gd" id="5_0lh43"]
+
+[sub_resource type="Resource" id="Resource_lov6l"]
+script = ExtResource("1_ye41y")
+sub_table = ExtResource("2_jd5op")
+weight = 3
+
+[sub_resource type="Resource" id="Resource_2khlh"]
+script = ExtResource("1_ye41y")
+sub_table = ExtResource("3_d014d")
+weight = 3
+
+[sub_resource type="Resource" id="Resource_vlyho"]
+script = ExtResource("1_ye41y")
+item = ExtResource("4_g8cpr")
+weight = 2
+max_count = 2
+
+[resource]
+script = ExtResource("5_0lh43")
+nothing_weight = 12
+entries = Array[ExtResource("1_ye41y")]([SubResource("Resource_lov6l"), SubResource("Resource_2khlh"), SubResource("Resource_vlyho")])

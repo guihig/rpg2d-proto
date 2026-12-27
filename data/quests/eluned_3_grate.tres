@@ -1,0 +1,40 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_artvb"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_avsmb"]
+[ext_resource type="Resource" path="res://data/items/deepwater_elixir.tres" id="3_5u7se"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="4_a6t23"]
+
+[sub_resource type="Resource" id="Resource_um11g"]
+script = ExtResource("1_artvb")
+kind = 2
+target = &"the_grate"
+label = "Reach the Grate"
+
+[sub_resource type="Resource" id="Resource_cwigs"]
+script = ExtResource("1_artvb")
+target = &"deepwarden"
+count = 4
+label = "Deepwardens passed"
+
+[sub_resource type="Resource" id="Resource_5tqdn"]
+script = ExtResource("1_artvb")
+target = &"depthspeaker"
+count = 5
+label = "Depthspeakers hushed"
+
+[resource]
+script = ExtResource("4_a6t23")
+id = &"eluned_3_grate"
+title = "The Drain"
+giver = "Sounder Eluned"
+objectives = Array[ExtResource("1_artvb")]([SubResource("Resource_um11g"), SubResource("Resource_cwigs"), SubResource("Resource_5tqdn")])
+requires = Array[StringName]([&"eluned_2_jellies"])
+offer_lines = PackedStringArray("Every tub has one. A hole at the bottom, with a lid. Why would the sea be any different?", "The Grate\'s at the end of the Trench.", "The deepwardens stand on it. The speakers talk down it.", "All the water went up, you know. Up. I\'ve wondered for years what it was running away from.", "Get past the wardens.", "Stop the speakers mid-word, the pressure will kill you. Look at the lock.")
+reminder_lines = PackedStringArray("Southeast, down to the Grate. Four wardens, five speakers. Interrupt every pressure cast.")
+complete_lines = PackedStringArray("It\'s locked from this side? Then it isn\'t to keep us out.", "...Something answered them, didn\'t it?")
+reward_gold = 1450
+reward_xp = 4400
+reward_items = Array[ExtResource("2_avsmb")]([ExtResource("3_5u7se")])
+reward_gear_rarity = 3
+reward_gear_tier = 4

@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_yejpq"]
+[ext_resource type="Resource" path="res://data/items/tideiron_bar.tres" id="2_6cfwi"]
+[ext_resource type="Resource" path="res://data/items/rustweed.tres" id="3_5frdc"]
+[ext_resource type="Resource" path="res://data/items/hullplate_boots.tres" id="4_q5rfp"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="5_ywphv"]
+
+[sub_resource type="Resource" id="Resource_pebgm"]
+script = ExtResource("1_yejpq")
+item = ExtResource("2_6cfwi")
+count = 2
+
+[sub_resource type="Resource" id="Resource_1t75j"]
+script = ExtResource("1_yejpq")
+item = ExtResource("3_5frdc")
+count = 3
+
+[resource]
+script = ExtResource("5_ywphv")
+id = &"tide_hullplate_boots"
+output = ExtResource("4_q5rfp")
+ingredients = Array[ExtResource("1_yejpq")]([SubResource("Resource_pebgm"), SubResource("Resource_1t75j")])
+gold_cost = 900
+skill_level = 21
+xp = 1300

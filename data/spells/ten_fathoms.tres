@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="SpellData" format=3]
+
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="1_trbhu"]
+
+[resource]
+script = ExtResource("1_trbhu")
+id = &"ten_fathoms"
+display_name = "Ten Fathoms"
+kind = 1
+cast_time = 1.6
+cooldown = 9.0
+reach = 155.0
+power = 2.2
+density = 1.35
+count = 8
+damage = 38
+spread = 54.0
+tint = Color(0.35, 0.65, 1, 1)

@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_8cewa"]
+[ext_resource type="Resource" path="res://data/items/nadir_bar.tres" id="2_afljd"]
+[ext_resource type="Resource" path="res://data/items/spider_silk.tres" id="3_e2q36"]
+[ext_resource type="Resource" path="res://data/items/aquamarine.tres" id="4_uebjc"]
+[ext_resource type="Resource" path="res://data/items/nadir_rod.tres" id="5_vhv2s"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_qbqhq"]
+
+[sub_resource type="Resource" id="Resource_ljve5"]
+script = ExtResource("1_8cewa")
+item = ExtResource("2_afljd")
+count = 2
+
+[sub_resource type="Resource" id="Resource_egjnr"]
+script = ExtResource("1_8cewa")
+item = ExtResource("3_e2q36")
+count = 20
+
+[sub_resource type="Resource" id="Resource_63rb6"]
+script = ExtResource("1_8cewa")
+item = ExtResource("4_uebjc")
+
+[resource]
+script = ExtResource("6_qbqhq")
+id = &"tide_nadir_rod"
+output = ExtResource("5_vhv2s")
+ingredients = Array[ExtResource("1_8cewa")]([SubResource("Resource_ljve5"), SubResource("Resource_egjnr"), SubResource("Resource_63rb6")])
+gold_cost = 1850
+skill_level = 26
+xp = 2100

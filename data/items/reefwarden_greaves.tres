@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_7wls7"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_eveon"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_6r5op"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_vne2r"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4vgw8"]
+atlas = ExtResource("2_eveon")
+region = Rect2(48, 5728, 16, 16)
+
+[sub_resource type="Resource" id="Resource_hilin"]
+script = ExtResource("3_6r5op")
+stat = &"defense"
+flat = 11.0
+
+[sub_resource type="Resource" id="Resource_p1a0p"]
+script = ExtResource("3_6r5op")
+stat = &"max_hp"
+flat = 10.0
+
+[resource]
+script = ExtResource("4_vne2r")
+slot = 7
+modifiers = Array[ExtResource("3_6r5op")]([SubResource("Resource_hilin"), SubResource("Resource_p1a0p")])
+affix_pool = ExtResource("1_7wls7")
+look = &"reefwarden_greaves"
+tier = 3
+id = &"reefwarden_greaves"
+display_name = "Reefwarden Greaves"
+icon = SubResource("AtlasTexture_4vgw8")
+rarity = 2
+value = 180
+description = "They grow a ring a year, like trees, or like waistlines."

@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_jl8pa"]
+[ext_resource type="Resource" path="res://data/items/tideiron_bar.tres" id="2_2bj8o"]
+[ext_resource type="Resource" path="res://data/items/rustweed.tres" id="3_co4xv"]
+[ext_resource type="Resource" path="res://data/items/kingsilver_bar.tres" id="4_rok0a"]
+[ext_resource type="Resource" path="res://data/items/broadside_greaves.tres" id="5_cvhcu"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_avshh"]
+
+[sub_resource type="Resource" id="Resource_r4sk5"]
+script = ExtResource("1_jl8pa")
+item = ExtResource("2_2bj8o")
+count = 4
+
+[sub_resource type="Resource" id="Resource_qeoxa"]
+script = ExtResource("1_jl8pa")
+item = ExtResource("3_co4xv")
+count = 4
+
+[sub_resource type="Resource" id="Resource_mfskk"]
+script = ExtResource("1_jl8pa")
+item = ExtResource("4_rok0a")
+
+[resource]
+script = ExtResource("6_avshh")
+id = &"tide_broadside_greaves"
+output = ExtResource("5_cvhcu")
+ingredients = Array[ExtResource("1_jl8pa")]([SubResource("Resource_r4sk5"), SubResource("Resource_qeoxa"), SubResource("Resource_mfskk")])
+gold_cost = 1500
+skill_level = 23
+xp = 2000

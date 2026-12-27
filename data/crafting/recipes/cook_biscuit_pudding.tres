@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_tbd5u"]
+[ext_resource type="Resource" path="res://data/items/ships_biscuit.tres" id="2_nrthu"]
+[ext_resource type="Resource" path="res://data/items/nacre_lily.tres" id="3_s32gg"]
+[ext_resource type="Resource" path="res://data/items/flour.tres" id="4_0iais"]
+[ext_resource type="Resource" path="res://data/items/biscuit_pudding.tres" id="5_q4lwp"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_jokap"]
+
+[sub_resource type="Resource" id="Resource_4k40m"]
+script = ExtResource("1_tbd5u")
+item = ExtResource("2_nrthu")
+count = 3
+
+[sub_resource type="Resource" id="Resource_o6vg6"]
+script = ExtResource("1_tbd5u")
+item = ExtResource("3_s32gg")
+
+[sub_resource type="Resource" id="Resource_tofgk"]
+script = ExtResource("1_tbd5u")
+item = ExtResource("4_0iais")
+
+[resource]
+script = ExtResource("6_jokap")
+id = &"cook_biscuit_pudding"
+output = ExtResource("5_q4lwp")
+ingredients = Array[ExtResource("1_tbd5u")]([SubResource("Resource_4k40m"), SubResource("Resource_o6vg6"), SubResource("Resource_tofgk")])
+skill = &"cooking"
+skill_level = 23
+xp = 150

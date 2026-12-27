@@ -196,7 +196,8 @@ func test_the_forges_make_rods() -> void:
 		["skerry_forge", 3],
 		["maw_forge", 3],
 		["marches_forge", 2],
-		["rime_forge", 2]
+		["rime_forge", 2],
+		["tide_forge", 2]
 	]:
 		var book: RecipeBook = load("res://data/crafting/%s.tres" % station[0])
 		var rods: Array[RecipeData] = book.recipes.filter(

@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_7vyfh"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_kyec8"]
+[ext_resource type="Resource" path="res://data/items/deepwater_elixir.tres" id="3_i5svc"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="4_xogbn"]
+
+[sub_resource type="Resource" id="Resource_nf1rw"]
+script = ExtResource("1_7vyfh")
+target = &"lanternjelly"
+count = 6
+label = "Lantern Jellies dimmed"
+
+[sub_resource type="Resource" id="Resource_t8o0v"]
+script = ExtResource("1_7vyfh")
+kind = 1
+target = &"nadir_ore"
+count = 4
+label = "Nadir ore"
+
+[resource]
+script = ExtResource("4_xogbn")
+id = &"eluned_2_jellies"
+title = "Lights Out"
+giver = "Sounder Eluned"
+objectives = Array[ExtResource("1_7vyfh")]([SubResource("Resource_nf1rw"), SubResource("Resource_t8o0v")])
+requires = Array[StringName]([&"eluned_1_jaws"])
+offer_lines = PackedStringArray("I let the line down, I count the knots, I write the number. The number\'s getting bigger.", "The floor\'s sinking. Something pulls at it. Nadir does that, a bit. This is more than a bit.", "Bring me four nadir ore, Mining 26.", "And dim six jellies, I can\'t read my own knots for the glare.")
+reminder_lines = PackedStringArray("Six lantern jellies, and four nadir ore from the Trench\'s cliffs.")
+complete_lines = PackedStringArray("It\'s leaning. See, on the table? Not down. That way. Toward the Grate.")
+reward_gold = 1200
+reward_xp = 3600
+reward_items = Array[ExtResource("2_kyec8")]([ExtResource("3_i5svc")])
+reward_gear_rarity = 2
+reward_gear_tier = 4

@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_q2bnj"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_rqoxv"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_hlmdd"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_wgn5o"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bcuk5"]
+atlas = ExtResource("2_rqoxv")
+region = Rect2(48, 5760, 16, 16)
+
+[sub_resource type="Resource" id="Resource_ci14w"]
+script = ExtResource("3_hlmdd")
+stat = &"defense"
+flat = 10.0
+
+[sub_resource type="Resource" id="Resource_rb37t"]
+script = ExtResource("3_hlmdd")
+stat = &"attack"
+flat = 3.0
+
+[sub_resource type="Resource" id="Resource_n0h47"]
+script = ExtResource("3_hlmdd")
+stat = &"move_speed"
+percent = 0.04
+
+[resource]
+script = ExtResource("4_wgn5o")
+slot = 8
+modifiers = Array[ExtResource("3_hlmdd")]([SubResource("Resource_ci14w"), SubResource("Resource_rb37t"), SubResource("Resource_n0h47")])
+affix_pool = ExtResource("1_q2bnj")
+look = &"inkrunner_boots"
+tier = 4
+id = &"inkrunner_boots"
+display_name = "Inkrunner Boots"
+icon = SubResource("AtlasTexture_bcuk5")
+rarity = 2
+value = 240
+description = "Leave a full stop with every step."

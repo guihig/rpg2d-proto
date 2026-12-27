@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_pi7x4"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_tuskk"]
+[ext_resource type="Resource" path="res://data/items/pearl_cordial.tres" id="3_xnp5m"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="4_sfy73"]
+
+[sub_resource type="Resource" id="Resource_6a7fa"]
+script = ExtResource("1_pi7x4")
+kind = 1
+target = &"nacre_lily"
+count = 5
+label = "Nacre lilies"
+
+[sub_resource type="Resource" id="Resource_np426"]
+script = ExtResource("1_pi7x4")
+kind = 3
+target = &"pearl_cordial"
+count = 2
+label = "Pearl Cordial brewed"
+
+[resource]
+script = ExtResource("4_sfy73")
+id = &"limpet_2_lilies"
+title = "Nerves"
+giver = "Doctor Limpet"
+objectives = Array[ExtResource("1_pi7x4")]([SubResource("Resource_6a7fa"), SubResource("Resource_np426")])
+requires = Array[StringName]([&"limpet_1_reefbloom"])
+offer_lines = PackedStringArray("Every patient asks the same thing. \'Doctor, what if it comes back down?\'", "I say: take this. It doesn\'t answer the question, but you\'ll stop asking.", "Five nacre lilies from the Pearlfields, Herbalism 19. Then brew two cordials in my cauldron.")
+reminder_lines = PackedStringArray("Five nacre lilies, then two bottles of Pearl Cordial in the cauldron.")
+complete_lines = PackedStringArray("One for the waiting room. One for the doctor. ...What? What if it does come back down?")
+reward_gold = 560
+reward_xp = 1650
+reward_items = Array[ExtResource("2_tuskk")]([ExtResource("3_xnp5m"), ExtResource("3_xnp5m")])
+reward_gear_tier = 3

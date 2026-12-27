@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_nxsea"]
+[ext_resource type="Resource" path="res://data/items/tideiron_bar.tres" id="2_p4drh"]
+[ext_resource type="Resource" path="res://data/items/rustweed.tres" id="3_b2u74"]
+[ext_resource type="Resource" path="res://data/items/kingsilver_bar.tres" id="4_1smrd"]
+[ext_resource type="Resource" path="res://data/items/compass_needle.tres" id="5_jy6lj"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_aer5p"]
+
+[sub_resource type="Resource" id="Resource_5nx1o"]
+script = ExtResource("1_nxsea")
+item = ExtResource("2_p4drh")
+count = 4
+
+[sub_resource type="Resource" id="Resource_jmwqa"]
+script = ExtResource("1_nxsea")
+item = ExtResource("3_b2u74")
+count = 4
+
+[sub_resource type="Resource" id="Resource_xcjbm"]
+script = ExtResource("1_nxsea")
+item = ExtResource("4_1smrd")
+
+[resource]
+script = ExtResource("6_aer5p")
+id = &"tide_compass_needle"
+output = ExtResource("5_jy6lj")
+ingredients = Array[ExtResource("1_nxsea")]([SubResource("Resource_5nx1o"), SubResource("Resource_jmwqa"), SubResource("Resource_xcjbm")])
+gold_cost = 1500
+skill_level = 23
+xp = 2000

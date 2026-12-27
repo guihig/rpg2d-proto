@@ -9,6 +9,7 @@ extends RefCounted
 
 const AmberItems = preload("res://tools/content/amber_items.gd")
 const MarchesItems = preload("res://tools/content/marches_items.gd")
+const TideItems = preload("res://tools/content/tide_items.gd")
 
 const ICON_ROW: int = 50
 const ICON_COLUMNS: int = 16
@@ -410,6 +411,7 @@ func build_gear_tables(items: Dictionary[StringName, ItemData]) -> void:
 	var legendary: LootTable = by_rarity[ItemData.Rarity.LEGENDARY]
 	_build_tier(items, "gear_amber", AmberItems.TIER, AmberItems.TABLE, legendary)
 	_build_tier(items, "gear_marches", MarchesItems.TIER, MarchesItems.TABLE, legendary)
+	_build_tier(items, "gear_tide", TideItems.TIER, TideItems.TABLE, legendary)
 
 
 ## The drops of a later tier: uncommon to epic of its own, and the first tier's legendaries.

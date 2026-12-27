@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="1_6lewh"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_ypha6"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_57cxu"]
+atlas = ExtResource("1_6lewh")
+region = Rect2(96, 5648, 16, 16)
+
+[resource]
+script = ExtResource("2_ypha6")
+id = &"tideiron_ore"
+display_name = "Tideiron Ore"
+icon = SubResource("AtlasTexture_57cxu")
+rarity = 1
+stack_size = 99
+value = 58
+description = "It sank as something else. It would rather not talk about it."

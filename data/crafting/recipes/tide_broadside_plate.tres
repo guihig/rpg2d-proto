@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_dmpke"]
+[ext_resource type="Resource" path="res://data/items/tideiron_bar.tres" id="2_o12i1"]
+[ext_resource type="Resource" path="res://data/items/rustweed.tres" id="3_02ffi"]
+[ext_resource type="Resource" path="res://data/items/kingsilver_bar.tres" id="4_bvm4a"]
+[ext_resource type="Resource" path="res://data/items/broadside_plate.tres" id="5_81645"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_pp02w"]
+
+[sub_resource type="Resource" id="Resource_p2i2q"]
+script = ExtResource("1_dmpke")
+item = ExtResource("2_o12i1")
+count = 4
+
+[sub_resource type="Resource" id="Resource_nskdi"]
+script = ExtResource("1_dmpke")
+item = ExtResource("3_02ffi")
+count = 4
+
+[sub_resource type="Resource" id="Resource_nc3it"]
+script = ExtResource("1_dmpke")
+item = ExtResource("4_bvm4a")
+
+[resource]
+script = ExtResource("6_pp02w")
+id = &"tide_broadside_plate"
+output = ExtResource("5_81645")
+ingredients = Array[ExtResource("1_dmpke")]([SubResource("Resource_p2i2q"), SubResource("Resource_nskdi"), SubResource("Resource_nc3it")])
+gold_cost = 1500
+skill_level = 23
+xp = 2000

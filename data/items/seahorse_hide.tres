@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="1_6qlm4"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_lftnv"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yuiu0"]
+atlas = ExtResource("1_6qlm4")
+region = Rect2(160, 5488, 16, 16)
+
+[resource]
+script = ExtResource("2_lftnv")
+id = &"seahorse_hide"
+display_name = "Seahorse Hide"
+icon = SubResource("AtlasTexture_yuiu0")
+rarity = 1
+stack_size = 99
+value = 56
+description = "Ridged, light, and still trying to curl up."

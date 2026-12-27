@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_mc1uu"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_cgu7d"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_bsgku"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_sdwks"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_n8f3o"]
+atlas = ExtResource("2_cgu7d")
+region = Rect2(224, 5696, 16, 16)
+
+[sub_resource type="Resource" id="Resource_21y5a"]
+script = ExtResource("3_bsgku")
+stat = &"magic"
+flat = 30.0
+
+[sub_resource type="Resource" id="Resource_whhp5"]
+script = ExtResource("3_bsgku")
+stat = &"max_hp"
+flat = 22.0
+
+[resource]
+script = ExtResource("4_sdwks")
+weapon_type = &"rod"
+modifiers = Array[ExtResource("3_bsgku")]([SubResource("Resource_21y5a"), SubResource("Resource_whhp5")])
+affix_pool = ExtResource("1_mc1uu")
+tier = 4
+id = &"spyglass"
+display_name = "Spyglass"
+icon = SubResource("AtlasTexture_n8f3o")
+rarity = 2
+value = 240
+description = "You see them coming from very far away. You see them leaving from nearer."

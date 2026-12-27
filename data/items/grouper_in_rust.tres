@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="MealData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="1_fwrrl"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="2_x2ny4"]
+[ext_resource type="Script" path="res://src/items/cooking/meal_data.gd" id="3_o5k86"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tupws"]
+atlas = ExtResource("1_fwrrl")
+region = Rect2(80, 5664, 16, 16)
+
+[sub_resource type="Resource" id="Resource_l5eo3"]
+script = ExtResource("2_x2ny4")
+stat = &"magic"
+flat = 8.0
+
+[sub_resource type="Resource" id="Resource_md1kn"]
+script = ExtResource("2_x2ny4")
+stat = &"defense"
+flat = 7.0
+
+[resource]
+script = ExtResource("3_o5k86")
+modifiers = Array[ExtResource("2_x2ny4")]([SubResource("Resource_l5eo3"), SubResource("Resource_md1kn")])
+id = &"grouper_in_rust"
+display_name = "Grouper in Rust"
+icon = SubResource("AtlasTexture_tupws")
+rarity = 2
+stack_size = 10
+value = 212
+description = "The rust is a spice down here. Down here, most things are."

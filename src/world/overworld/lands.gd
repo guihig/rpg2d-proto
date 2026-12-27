@@ -47,8 +47,8 @@ const ALL: Dictionary[StringName, Dictionary] = {
 		"picture": "res://assets/sprites/world_map_greenmaw.png",
 		"port": "Vinewharf",
 		"levels": Vector2i(4, 16),
-		"chart": Vector2(216, 44),
-		"near": [&"skerrows", &"russet_marches", &"rimelands"],
+		"chart": Vector2(210, 36),
+		"near": [&"skerrows", &"russet_marches", &"rimelands", &"undertide"],
 	},
 	&"amberlands":
 	{
@@ -57,8 +57,8 @@ const ALL: Dictionary[StringName, Dictionary] = {
 		"picture": "res://assets/sprites/world_map_amberlands.png",
 		"port": "Port Amber",
 		"levels": Vector2i(9, 15),
-		"chart": Vector2(218, 132),
-		"near": [&"hearthlands", &"russet_marches"],
+		"chart": Vector2(212, 153),
+		"near": [&"hearthlands", &"russet_marches", &"undertide"],
 	},
 	&"russet_marches":
 	{
@@ -79,6 +79,16 @@ const ALL: Dictionary[StringName, Dictionary] = {
 		"levels": Vector2i(14, 25),
 		"chart": Vector2(142, 32),
 		"near": [&"russet_marches", &"greenmaw"],
+	},
+	&"undertide":
+	{
+		"name": "The Undertide",
+		"scene": "res://src/world/overworld/undertide.tscn",
+		"picture": "res://assets/sprites/world_map_undertide.png",
+		"port": "Hangwater",
+		"levels": Vector2i(16, 29),
+		"chart": Vector2(254, 94),
+		"near": [&"greenmaw", &"amberlands"],
 	},
 	&"midwater":
 	{

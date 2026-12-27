@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_2egwq"]
+[ext_resource type="Resource" path="res://data/items/nadir_bar.tres" id="2_sl7q8"]
+[ext_resource type="Resource" path="res://data/items/glowkelp.tres" id="3_l4l0x"]
+[ext_resource type="Resource" path="res://data/items/aquamarine.tres" id="4_a2hxs"]
+[ext_resource type="Resource" path="res://data/items/plumbline.tres" id="5_qggx1"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_te5wx"]
+
+[sub_resource type="Resource" id="Resource_5w2lh"]
+script = ExtResource("1_2egwq")
+item = ExtResource("2_sl7q8")
+count = 4
+
+[sub_resource type="Resource" id="Resource_6kr26"]
+script = ExtResource("1_2egwq")
+item = ExtResource("3_l4l0x")
+count = 5
+
+[sub_resource type="Resource" id="Resource_uxf16"]
+script = ExtResource("1_2egwq")
+item = ExtResource("4_a2hxs")
+
+[resource]
+script = ExtResource("6_te5wx")
+id = &"tide_plumbline"
+output = ExtResource("5_qggx1")
+ingredients = Array[ExtResource("1_2egwq")]([SubResource("Resource_5w2lh"), SubResource("Resource_6kr26"), SubResource("Resource_uxf16")])
+gold_cost = 3200
+skill_level = 27
+xp = 3400

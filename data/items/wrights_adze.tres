@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_b0qig"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_tod75"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_imkg7"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_d71u6"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a6bnj"]
+atlas = ExtResource("2_tod75")
+region = Rect2(208, 5680, 16, 16)
+
+[sub_resource type="Resource" id="Resource_frcl8"]
+script = ExtResource("3_imkg7")
+stat = &"attack"
+flat = 26.0
+
+[sub_resource type="Resource" id="Resource_78b3a"]
+script = ExtResource("3_imkg7")
+stat = &"move_speed"
+percent = -0.02
+
+[resource]
+script = ExtResource("4_d71u6")
+weapon_type = &"axe"
+modifiers = Array[ExtResource("3_imkg7")]([SubResource("Resource_frcl8"), SubResource("Resource_78b3a")])
+affix_pool = ExtResource("1_b0qig")
+tier = 4
+id = &"wrights_adze"
+display_name = "Wright's Adze"
+icon = SubResource("AtlasTexture_a6bnj")
+rarity = 1
+value = 80
+description = "It has built forty ships. It would like to try the other thing."

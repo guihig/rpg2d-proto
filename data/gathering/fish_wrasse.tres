@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="FishingData" format=3]
+
+[ext_resource type="Resource" path="res://data/items/delvers_pack.tres" id="1_qwus1"]
+[ext_resource type="Resource" path="res://data/items/jacinth.tres" id="2_6edjv"]
+[ext_resource type="Resource" path="res://data/items/reef_wrasse.tres" id="3_n2r6o"]
+[ext_resource type="Script" path="res://src/items/fishing/fish_kind.gd" id="4_lcjw2"]
+[ext_resource type="Script" path="res://src/items/fishing/fishing_data.gd" id="5_l4n0w"]
+
+[resource]
+script = ExtResource("5_l4n0w")
+fight_chance = 0.2
+strength = 1.7
+gold = Vector2i(80, 170)
+bag = ExtResource("1_qwus1")
+id = &"fish_wrasse"
+display_name = "Reef Wrasse"
+verb = "Fish"
+item = ExtResource("3_n2r6o")
+max_yield = 1
+skill = &"fishing"
+skill_level = 16
+xp = 155
+tool = &"rod"
+gem = ExtResource("2_6edjv")

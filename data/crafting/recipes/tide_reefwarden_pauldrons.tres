@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_08y1i"]
+[ext_resource type="Resource" path="res://data/items/kingsilver_bar.tres" id="2_wq0ud"]
+[ext_resource type="Resource" path="res://data/items/wolfram_bar.tres" id="3_lonm8"]
+[ext_resource type="Resource" path="res://data/items/nacre_lily.tres" id="4_6g2ru"]
+[ext_resource type="Resource" path="res://data/items/reefwarden_pauldrons.tres" id="5_dohwv"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_v2ne4"]
+
+[sub_resource type="Resource" id="Resource_ojrbf"]
+script = ExtResource("1_08y1i")
+item = ExtResource("2_wq0ud")
+count = 2
+
+[sub_resource type="Resource" id="Resource_nt3qr"]
+script = ExtResource("1_08y1i")
+item = ExtResource("3_lonm8")
+count = 2
+
+[sub_resource type="Resource" id="Resource_c8yrb"]
+script = ExtResource("1_08y1i")
+item = ExtResource("4_6g2ru")
+count = 4
+
+[resource]
+script = ExtResource("6_v2ne4")
+id = &"tide_reefwarden_pauldrons"
+output = ExtResource("5_dohwv")
+ingredients = Array[ExtResource("1_08y1i")]([SubResource("Resource_ojrbf"), SubResource("Resource_nt3qr"), SubResource("Resource_c8yrb")])
+gold_cost = 700
+skill_level = 17
+xp = 820

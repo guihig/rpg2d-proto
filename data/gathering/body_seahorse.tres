@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="GatherData" format=3]
+
+[ext_resource type="Resource" path="res://data/items/sunfast_hide.tres" id="1_so12s"]
+[ext_resource type="Resource" path="res://data/items/seahorse_hide.tres" id="2_6xgmf"]
+[ext_resource type="Script" path="res://src/items/gathering/gather_data.gd" id="3_0mn7q"]
+
+[resource]
+script = ExtResource("3_0mn7q")
+id = &"body_seahorse"
+display_name = "Unridden Seahorse"
+verb = "Skin"
+item = ExtResource("2_6xgmf")
+skill = &"skinning"
+skill_level = 19
+xp = 140
+respawn_time = 60.0
+work_time = 1.0
+tool = &"knife"
+gem = ExtResource("1_so12s")
+gem_chance = 0.05

@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="GatherData" format=3]
+
+[ext_resource type="Resource" path="res://data/items/seed_glowkelp.tres" id="1_5kagt"]
+[ext_resource type="Resource" path="res://data/items/glowkelp.tres" id="1_ylnf6"]
+[ext_resource type="Script" path="res://src/items/gathering/gather_data.gd" id="2_5kagt"]
+
+[resource]
+script = ExtResource("2_5kagt")
+id = &"glowkelp"
+display_name = "Glowkelp"
+verb = "Cut"
+item = ExtResource("1_ylnf6")
+skill_level = 26
+xp = 360
+gem = ExtResource("1_5kagt")
+gem_chance = 0.12
+region = Rect2(48, 5488, 16, 16)
+spent_region = Rect2(176, 480, 16, 16)

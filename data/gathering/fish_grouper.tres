@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="FishingData" format=3]
+
+[ext_resource type="Resource" path="res://data/items/delvers_pack.tres" id="1_5wb8v"]
+[ext_resource type="Resource" path="res://data/items/aquamarine.tres" id="2_w4mln"]
+[ext_resource type="Resource" path="res://data/items/rust_grouper.tres" id="3_hnscq"]
+[ext_resource type="Script" path="res://src/items/fishing/fish_kind.gd" id="4_ba655"]
+[ext_resource type="Resource" path="res://data/items/nobodys_supper.tres" id="5_fuim8"]
+[ext_resource type="Script" path="res://src/items/fishing/fishing_data.gd" id="6_mvy85"]
+
+[sub_resource type="Resource" id="Resource_u06bj"]
+script = ExtResource("4_ba655")
+item = ExtResource("5_fuim8")
+skill_level = 26
+xp = 540
+weight = 8.0
+fight_chance = 1.0
+strength = 2.6
+
+[resource]
+script = ExtResource("6_mvy85")
+fight_chance = 0.25
+strength = 1.9
+others = Array[ExtResource("4_ba655")]([SubResource("Resource_u06bj")])
+gold = Vector2i(80, 170)
+bag = ExtResource("1_5wb8v")
+id = &"fish_grouper"
+display_name = "Rust Grouper"
+verb = "Fish"
+item = ExtResource("3_hnscq")
+max_yield = 1
+skill = &"fishing"
+skill_level = 23
+xp = 290
+tool = &"rod"
+gem = ExtResource("2_w4mln")

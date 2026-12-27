@@ -11,7 +11,7 @@
 
 [sub_resource type="Resource" id="Resource_xknsp"]
 script = ExtResource("5_bqdyu")
-max_hp = 839
+max_hp = 833
 attack = 16
 defense = 10
 move_speed = 45.0
@@ -24,7 +24,7 @@ display_name = "Cold Draught"
 roles = 4
 voice = &"spirit"
 stats = SubResource("Resource_xknsp")
-xp = 122
+xp = 121
 skill_xp_scale = 0.12
 level = 25
 loot_table = ExtResource("1_76ube")

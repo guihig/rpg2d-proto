@@ -21,6 +21,7 @@ const LOOPS: Dictionary[StringName, float] = {
 	&"shore": 0.06,
 	&"dunes": 0.05,
 	&"blizzard": 0.055,
+	&"undersea": 0.05,
 }
 
 var _rng: RandomNumberGenerator = RandomNumberGenerator.new()
@@ -73,6 +74,10 @@ func render(name: StringName) -> PackedFloat32Array:
 			_wind(210.0, 0.9, 3)
 			_wind(640.0, 0.5, 4)
 			_wind(2300.0, 0.1, 7)
+		&"undersea":
+			_wind(120.0, 1.0, 2)
+			_wind(320.0, 0.45, 3)
+			_scatter(16, _bubble)
 	Synth.scale(_out, LOOPS[name] / maxf(Synth.loudness(_out, 1.0), 0.0001))
 	Synth.limit(_out)
 	return _out

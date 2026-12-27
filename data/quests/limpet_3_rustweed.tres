@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_ldndf"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_fxw1s"]
+[ext_resource type="Resource" path="res://data/items/pearl_cordial.tres" id="3_ifrms"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="4_3ic7v"]
+
+[sub_resource type="Resource" id="Resource_2gtix"]
+script = ExtResource("1_ldndf")
+kind = 1
+target = &"rustweed"
+count = 5
+label = "Rustweed"
+
+[resource]
+script = ExtResource("4_3ic7v")
+id = &"limpet_3_rustweed"
+title = "An Iron Constitution"
+giver = "Doctor Limpet"
+objectives = Array[ExtResource("1_ldndf")]([SubResource("Resource_2gtix")])
+requires = Array[StringName]([&"limpet_2_lilies"])
+offer_lines = PackedStringArray("Captain Wick\'s crew have gone pale. They eat biscuit. The biscuit is older than the crew.", "Rustweed is what they need. It grows on the wrecks and it\'s nine parts anchor.", "Five bunches. Herbalism 23. Wear gloves, or you\'ll be magnetic for a week.")
+reminder_lines = PackedStringArray("Five bunches of rustweed, on the wrecks of Wreckwall.")
+complete_lines = PackedStringArray("Good color! ...Not you. The weed. You I\'d like to see again on Thursday.")
+reward_gold = 820
+reward_xp = 2400
+reward_items = Array[ExtResource("2_fxw1s")]([ExtResource("3_ifrms"), ExtResource("3_ifrms")])
+reward_gear_tier = 4

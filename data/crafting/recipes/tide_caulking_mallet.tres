@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_qpold"]
+[ext_resource type="Resource" path="res://data/items/tideiron_bar.tres" id="2_204ol"]
+[ext_resource type="Resource" path="res://data/items/rustweed.tres" id="3_w8wv2"]
+[ext_resource type="Resource" path="res://data/items/caulking_mallet.tres" id="4_5q6vj"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="5_b41qm"]
+
+[sub_resource type="Resource" id="Resource_aruqv"]
+script = ExtResource("1_qpold")
+item = ExtResource("2_204ol")
+count = 2
+
+[sub_resource type="Resource" id="Resource_vh70u"]
+script = ExtResource("1_qpold")
+item = ExtResource("3_w8wv2")
+count = 3
+
+[resource]
+script = ExtResource("5_b41qm")
+id = &"tide_caulking_mallet"
+output = ExtResource("4_5q6vj")
+ingredients = Array[ExtResource("1_qpold")]([SubResource("Resource_aruqv"), SubResource("Resource_vh70u")])
+gold_cost = 900
+skill_level = 21
+xp = 1300

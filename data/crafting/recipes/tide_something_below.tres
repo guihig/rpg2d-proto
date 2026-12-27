@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_t05wr"]
+[ext_resource type="Resource" path="res://data/items/nadir_bar.tres" id="2_stog8"]
+[ext_resource type="Resource" path="res://data/items/glowkelp.tres" id="3_h0wbi"]
+[ext_resource type="Resource" path="res://data/items/aquamarine.tres" id="4_oifmb"]
+[ext_resource type="Resource" path="res://data/items/something_below.tres" id="5_dki41"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_bkdvn"]
+
+[sub_resource type="Resource" id="Resource_hdpb2"]
+script = ExtResource("1_t05wr")
+item = ExtResource("2_stog8")
+count = 4
+
+[sub_resource type="Resource" id="Resource_dbhxi"]
+script = ExtResource("1_t05wr")
+item = ExtResource("3_h0wbi")
+count = 5
+
+[sub_resource type="Resource" id="Resource_j2lox"]
+script = ExtResource("1_t05wr")
+item = ExtResource("4_oifmb")
+
+[resource]
+script = ExtResource("6_bkdvn")
+id = &"tide_something_below"
+output = ExtResource("5_dki41")
+ingredients = Array[ExtResource("1_t05wr")]([SubResource("Resource_hdpb2"), SubResource("Resource_dbhxi"), SubResource("Resource_j2lox")])
+gold_cost = 3200
+skill_level = 27
+xp = 3400

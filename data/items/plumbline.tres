@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_uqmqj"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_mejc2"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_le5db"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_ebg56"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y6665"]
+atlas = ExtResource("2_mejc2")
+region = Rect2(128, 5712, 16, 16)
+
+[sub_resource type="Resource" id="Resource_t1j22"]
+script = ExtResource("3_le5db")
+stat = &"attack"
+flat = 37.0
+
+[sub_resource type="Resource" id="Resource_sg3qp"]
+script = ExtResource("3_le5db")
+stat = &"move_speed"
+percent = 0.03
+
+[sub_resource type="Resource" id="Resource_xxugp"]
+script = ExtResource("3_le5db")
+stat = &"crit_chance"
+flat = 0.04
+
+[resource]
+script = ExtResource("4_ebg56")
+weapon_type = &"spear"
+modifiers = Array[ExtResource("3_le5db")]([SubResource("Resource_t1j22"), SubResource("Resource_sg3qp"), SubResource("Resource_xxugp")])
+affix_pool = ExtResource("1_uqmqj")
+tier = 4
+id = &"plumbline"
+display_name = "Plumbline"
+icon = SubResource("AtlasTexture_y6665")
+rarity = 3
+value = 600
+description = "Straight down. That is all it knows, and all it needs to."

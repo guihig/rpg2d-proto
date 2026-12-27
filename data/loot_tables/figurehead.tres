@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="LootTable" format=3]
+
+[ext_resource type="Script" path="res://src/items/loot_entry.gd" id="1_uav1o"]
+[ext_resource type="Resource" path="res://data/loot_tables/potions_marches.tres" id="2_1doed"]
+[ext_resource type="Resource" path="res://data/loot_tables/gear_marches.tres" id="3_6wi2f"]
+[ext_resource type="Resource" path="res://data/items/kingsilver_ore.tres" id="4_ge4lg"]
+[ext_resource type="Resource" path="res://data/items/rustweed.tres" id="5_hets1"]
+[ext_resource type="Script" path="res://src/items/loot_table.gd" id="6_4wl1f"]
+
+[sub_resource type="Resource" id="Resource_5a148"]
+script = ExtResource("1_uav1o")
+sub_table = ExtResource("2_1doed")
+weight = 3
+
+[sub_resource type="Resource" id="Resource_cda7u"]
+script = ExtResource("1_uav1o")
+sub_table = ExtResource("3_6wi2f")
+weight = 3
+
+[sub_resource type="Resource" id="Resource_soldg"]
+script = ExtResource("1_uav1o")
+item = ExtResource("4_ge4lg")
+max_count = 2
+
+[sub_resource type="Resource" id="Resource_whgpi"]
+script = ExtResource("1_uav1o")
+item = ExtResource("5_hets1")
+max_count = 2
+
+[resource]
+script = ExtResource("6_4wl1f")
+nothing_weight = 12
+entries = Array[ExtResource("1_uav1o")]([SubResource("Resource_5a148"), SubResource("Resource_cda7u"), SubResource("Resource_soldg"), SubResource("Resource_whgpi")])

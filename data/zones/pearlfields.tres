@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ZoneData" format=3]
+
+[ext_resource type="Script" path="res://src/world/overworld/zone_data.gd" id="1_i7s37"]
+
+[resource]
+script = ExtResource("1_i7s37")
+id = &"pearlfields"
+display_name = "The Pearlfields"
+hearts = PackedVector3Array(112, -38, 44, 156, -24, 42, 84, -58, 28)
+label = Vector2i(140, -12)
+level_min = 19
+level_max = 22
+tint = Color(0.9, 0.97, 1.08, 1)
+fog = 0.1
+sea = 0.85

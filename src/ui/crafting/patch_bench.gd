@@ -4,7 +4,7 @@ extends GearBench
 ## hide patch adds and needs on the right. Rules: GearPatch.
 
 ## Where the hides for each tier come from.
-const LANDS: Array[String] = ["Hearthlands", "Amberlands", "Marches or Rimelands"]
+const LANDS: Array[String] = ["Hearthlands", "Amberlands", "Marches or Rimelands", "Undertide"]
 
 
 func _nothing() -> String:

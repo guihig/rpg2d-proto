@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_5vcwm"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_1ft11"]
+[ext_resource type="Resource" path="res://data/items/rimewine.tres" id="3_hdbb5"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="4_aloly"]
+
+[sub_resource type="Resource" id="Resource_5tq7w"]
+script = ExtResource("1_5vcwm")
+kind = 1
+target = &"reefbloom"
+count = 5
+label = "Reefblooms"
+
+[resource]
+script = ExtResource("4_aloly")
+id = &"limpet_1_reefbloom"
+title = "Breathe Normally"
+giver = "Doctor Limpet"
+objectives = Array[ExtResource("1_5vcwm")]([SubResource("Resource_5tq7w")])
+offer_lines = PackedStringArray("Say ah. Now hold it. ...Longer. Good. You\'d be amazed how many people forget to start again.", "It\'s the light. It makes them think they\'re under water.", "They ARE under water. It\'s complicated.", "Reefbloom tea helps. Five, from the Steps. Herbalism 16. Breathe while you pick.")
+reminder_lines = PackedStringArray("Five reefblooms, by the roads on the Coral Steps.")
+complete_lines = PackedStringArray("Lovely. Half for the patients, half for me. I\'ve been holding mine since breakfast.")
+reward_gold = 360
+reward_xp = 980
+reward_items = Array[ExtResource("2_1ft11")]([ExtResource("3_hdbb5"), ExtResource("3_hdbb5")])
+reward_gear_tier = 3

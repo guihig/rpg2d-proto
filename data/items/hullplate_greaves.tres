@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_ag6f2"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_faf86"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_b7meg"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_y2veg"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2aw0u"]
+atlas = ExtResource("2_faf86")
+region = Rect2(32, 5744, 16, 16)
+
+[sub_resource type="Resource" id="Resource_2hnnb"]
+script = ExtResource("3_b7meg")
+stat = &"defense"
+flat = 13.0
+
+[resource]
+script = ExtResource("4_y2veg")
+slot = 7
+modifiers = Array[ExtResource("3_b7meg")]([SubResource("Resource_2hnnb")])
+affix_pool = ExtResource("1_ag6f2")
+look = &"hullplate_greaves"
+tier = 4
+id = &"hullplate_greaves"
+display_name = "Hullplate Greaves"
+icon = SubResource("AtlasTexture_2aw0u")
+rarity = 1
+value = 80
+description = "A little rust. It is only sentimental."

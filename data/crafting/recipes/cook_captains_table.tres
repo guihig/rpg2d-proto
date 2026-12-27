@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_bj7al"]
+[ext_resource type="Resource" path="res://data/items/nobodys_supper.tres" id="2_uxogi"]
+[ext_resource type="Resource" path="res://data/items/rust_grouper.tres" id="3_nyvxm"]
+[ext_resource type="Resource" path="res://data/items/sea_grapes.tres" id="4_n3sx1"]
+[ext_resource type="Resource" path="res://data/items/captains_table.tres" id="5_8y47j"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_0rhq6"]
+
+[sub_resource type="Resource" id="Resource_0jexg"]
+script = ExtResource("1_bj7al")
+item = ExtResource("2_uxogi")
+
+[sub_resource type="Resource" id="Resource_vd4vr"]
+script = ExtResource("1_bj7al")
+item = ExtResource("3_nyvxm")
+
+[sub_resource type="Resource" id="Resource_2gjpy"]
+script = ExtResource("1_bj7al")
+item = ExtResource("4_n3sx1")
+count = 2
+
+[resource]
+script = ExtResource("6_0rhq6")
+id = &"cook_captains_table"
+output = ExtResource("5_8y47j")
+ingredients = Array[ExtResource("1_bj7al")]([SubResource("Resource_0jexg"), SubResource("Resource_vd4vr"), SubResource("Resource_2gjpy")])
+skill = &"cooking"
+skill_level = 28
+xp = 180

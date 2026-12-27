@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_v6x8q"]
+[ext_resource type="Resource" path="res://data/items/spider_silk.tres" id="2_bnjwq"]
+[ext_resource type="Resource" path="res://data/items/rustweed.tres" id="3_pgwhh"]
+[ext_resource type="Resource" path="res://data/items/sailcloth_cloak.tres" id="4_7g155"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="5_62432"]
+
+[sub_resource type="Resource" id="Resource_biscl"]
+script = ExtResource("1_v6x8q")
+item = ExtResource("2_bnjwq")
+count = 16
+
+[sub_resource type="Resource" id="Resource_2pxau"]
+script = ExtResource("1_v6x8q")
+item = ExtResource("3_pgwhh")
+count = 3
+
+[resource]
+script = ExtResource("5_62432")
+id = &"tide_sailcloth_cloak"
+output = ExtResource("4_7g155")
+ingredients = Array[ExtResource("1_v6x8q")]([SubResource("Resource_biscl"), SubResource("Resource_2pxau")])
+gold_cost = 900
+skill = &"leatherworking"
+skill_level = 21
+xp = 1300

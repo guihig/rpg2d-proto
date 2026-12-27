@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_mfnb8"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_et77a"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_g7ft2"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_2by3o"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j7web"]
+atlas = ExtResource("2_et77a")
+region = Rect2(112, 5744, 16, 16)
+
+[sub_resource type="Resource" id="Resource_tjqd4"]
+script = ExtResource("3_g7ft2")
+stat = &"defense"
+flat = 8.0
+
+[sub_resource type="Resource" id="Resource_ltfao"]
+script = ExtResource("3_g7ft2")
+stat = &"attack"
+flat = 3.0
+
+[sub_resource type="Resource" id="Resource_liylh"]
+script = ExtResource("3_g7ft2")
+stat = &"max_hp"
+flat = 9.0
+
+[resource]
+script = ExtResource("4_2by3o")
+slot = 7
+modifiers = Array[ExtResource("3_g7ft2")]([SubResource("Resource_tjqd4"), SubResource("Resource_ltfao"), SubResource("Resource_liylh")])
+affix_pool = ExtResource("1_mfnb8")
+look = &"shipwright_trousers"
+tier = 4
+id = &"shipwright_trousers"
+display_name = "Shipwright Trousers"
+icon = SubResource("AtlasTexture_j7web")
+rarity = 1
+value = 80
+description = "Tarred at the knee, twice."

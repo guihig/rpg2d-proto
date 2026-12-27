@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_00gp8"]
+[ext_resource type="Resource" path="res://data/items/tent_kit.tres" id="2_8qcw3"]
+[ext_resource type="Resource" path="res://data/items/seahorse_hide.tres" id="3_f1pg7"]
+[ext_resource type="Resource" path="res://data/items/coal.tres" id="4_r8hjk"]
+[ext_resource type="Resource" path="res://data/items/camp_kit.tres" id="5_3iu0p"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_esvbb"]
+
+[sub_resource type="Resource" id="Resource_utmrn"]
+script = ExtResource("1_00gp8")
+item = ExtResource("2_8qcw3")
+
+[sub_resource type="Resource" id="Resource_cff2p"]
+script = ExtResource("1_00gp8")
+item = ExtResource("3_f1pg7")
+count = 3
+
+[sub_resource type="Resource" id="Resource_mqkki"]
+script = ExtResource("1_00gp8")
+item = ExtResource("4_r8hjk")
+count = 3
+
+[resource]
+script = ExtResource("6_esvbb")
+id = &"tide_camp_kit"
+output = ExtResource("5_3iu0p")
+ingredients = Array[ExtResource("1_00gp8")]([SubResource("Resource_utmrn"), SubResource("Resource_cff2p"), SubResource("Resource_mqkki")])
+gold_cost = 80
+skill = &"leatherworking"
+skill_level = 5
+xp = 160

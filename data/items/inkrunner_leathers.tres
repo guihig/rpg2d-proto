@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_kfkfr"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_r44sg"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_vug7n"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_w50pd"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tmwti"]
+atlas = ExtResource("2_r44sg")
+region = Rect2(16, 5760, 16, 16)
+
+[sub_resource type="Resource" id="Resource_gf0fl"]
+script = ExtResource("3_vug7n")
+stat = &"defense"
+flat = 21.0
+
+[sub_resource type="Resource" id="Resource_7lww1"]
+script = ExtResource("3_vug7n")
+stat = &"attack"
+flat = 8.0
+
+[sub_resource type="Resource" id="Resource_5yfug"]
+script = ExtResource("3_vug7n")
+stat = &"max_hp"
+flat = 16.0
+
+[resource]
+script = ExtResource("4_w50pd")
+slot = 5
+modifiers = Array[ExtResource("3_vug7n")]([SubResource("Resource_gf0fl"), SubResource("Resource_7lww1"), SubResource("Resource_5yfug")])
+affix_pool = ExtResource("1_kfkfr")
+look = &"inkrunner_leathers"
+tier = 4
+id = &"inkrunner_leathers"
+display_name = "Inkrunner Leathers"
+icon = SubResource("AtlasTexture_tmwti")
+rarity = 2
+value = 240
+description = "A name was written on the inside. It has run."

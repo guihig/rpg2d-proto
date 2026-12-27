@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_u0gaj"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_hchc1"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_io5tb"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_np6rw"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_eifww"]
+atlas = ExtResource("2_hchc1")
+region = Rect2(32, 5728, 16, 16)
+
+[sub_resource type="Resource" id="Resource_lympm"]
+script = ExtResource("3_io5tb")
+stat = &"defense"
+flat = 18.0
+
+[sub_resource type="Resource" id="Resource_3qral"]
+script = ExtResource("3_io5tb")
+stat = &"attack"
+flat = 3.0
+
+[sub_resource type="Resource" id="Resource_2ga5l"]
+script = ExtResource("3_io5tb")
+stat = &"max_hp"
+flat = 14.0
+
+[resource]
+script = ExtResource("4_np6rw")
+slot = 5
+modifiers = Array[ExtResource("3_io5tb")]([SubResource("Resource_lympm"), SubResource("Resource_3qral"), SubResource("Resource_2ga5l")])
+affix_pool = ExtResource("1_u0gaj")
+look = &"reefwarden_plate"
+tier = 3
+id = &"reefwarden_plate"
+display_name = "Reefwarden Plate"
+icon = SubResource("AtlasTexture_eifww")
+rarity = 2
+value = 180
+description = "It is not heavy. It is settled."

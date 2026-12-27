@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="LootTable" format=3]
+
+[ext_resource type="Script" path="res://src/items/loot_entry.gd" id="1_ic4hu"]
+[ext_resource type="Resource" path="res://data/items/stormroot_tonic.tres" id="2_gmmgf"]
+[ext_resource type="Resource" path="res://data/items/rimewine.tres" id="3_u60op"]
+[ext_resource type="Resource" path="res://data/items/pearl_cordial.tres" id="4_wi3tj"]
+[ext_resource type="Script" path="res://src/items/loot_table.gd" id="5_ayhxd"]
+
+[sub_resource type="Resource" id="Resource_62v2o"]
+script = ExtResource("1_ic4hu")
+item = ExtResource("2_gmmgf")
+weight = 4
+
+[sub_resource type="Resource" id="Resource_yn6it"]
+script = ExtResource("1_ic4hu")
+item = ExtResource("3_u60op")
+weight = 5
+
+[sub_resource type="Resource" id="Resource_6u0m0"]
+script = ExtResource("1_ic4hu")
+item = ExtResource("4_wi3tj")
+weight = 2
+
+[resource]
+script = ExtResource("5_ayhxd")
+entries = Array[ExtResource("1_ic4hu")]([SubResource("Resource_62v2o"), SubResource("Resource_yn6it"), SubResource("Resource_6u0m0")])

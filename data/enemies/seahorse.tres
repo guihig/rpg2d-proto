@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Resource" path="res://data/gathering/body_seahorse.tres" id="1_g4aib"]
+[ext_resource type="Resource" path="res://data/loot_tables/seahorse.tres" id="1_ic16e"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_n2m5t"]
+[ext_resource type="Script" path="res://src/entities/enemies/enemy_data.gd" id="3_g4aib"]
+[ext_resource type="Resource" path="res://data/patterns/seahorse_spit.tres" id="3_n2m5t"]
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="4_2siag"]
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="5_bxlk8"]
+
+[sub_resource type="Resource" id="Resource_haehi"]
+script = ExtResource("5_bxlk8")
+max_hp = 559
+attack = 11
+defense = 8
+move_speed = 66.0
+crit_chance = 0.0
+
+[resource]
+script = ExtResource("3_g4aib")
+id = &"seahorse"
+display_name = "Unridden Seahorse"
+roles = 2
+stats = SubResource("Resource_haehi")
+xp = 65
+skill_xp_scale = 0.15
+level = 20
+loot_table = ExtResource("1_ic16e")
+gold_min = 15
+gold_max = 30
+gold_chance = 0.45
+carcass = ExtResource("1_g4aib")
+aggro_range = 160.0
+leash_range = 275.0
+attack_range = 144.0
+attack_cooldown = 1.5
+preferred_distance = 98.0
+patterns = Array[ExtResource("2_n2m5t")]([ExtResource("3_n2m5t")])

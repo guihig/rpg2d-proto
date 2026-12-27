@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_t15jo"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_2r74v"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_3iwdm"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_3vgqu"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p4cex"]
+atlas = ExtResource("2_2r74v")
+region = Rect2(208, 5760, 16, 16)
+
+[sub_resource type="Resource" id="Resource_3r4y8"]
+script = ExtResource("3_3iwdm")
+stat = &"defense"
+flat = 24.0
+
+[sub_resource type="Resource" id="Resource_woj1u"]
+script = ExtResource("3_3iwdm")
+stat = &"max_hp"
+flat = 28.0
+
+[resource]
+script = ExtResource("4_3vgqu")
+slot = 7
+modifiers = Array[ExtResource("3_3iwdm")]([SubResource("Resource_3r4y8"), SubResource("Resource_woj1u")])
+affix_pool = ExtResource("1_t15jo")
+look = &"bellwrought_legplates"
+tier = 4
+id = &"bellwrought_legplates"
+display_name = "Bellwrought Legplates"
+icon = SubResource("AtlasTexture_p4cex")
+rarity = 3
+value = 600
+description = "You do not walk. You are lowered."

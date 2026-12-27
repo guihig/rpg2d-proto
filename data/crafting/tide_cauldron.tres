@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="RecipeBook" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="1_bs1s1"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/tide_brew_stormroot_tonic.tres" id="2_nd041"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/tide_brew_rimewine.tres" id="3_fwfcl"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/tide_brew_pearl_cordial.tres" id="4_3xgp4"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/tide_brew_deepwater_elixir.tres" id="5_tkacu"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_book.gd" id="6_d430l"]
+
+[resource]
+script = ExtResource("6_d430l")
+id = &"tide_cauldron"
+display_name = "Doctor Limpet's Cauldron"
+skill = &"alchemy"
+greeting = "Stir it downward. It keeps wanting to go up."
+recipes = Array[ExtResource("1_bs1s1")]([ExtResource("2_nd041"), ExtResource("3_fwfcl"), ExtResource("4_3xgp4"), ExtResource("5_tkacu")])

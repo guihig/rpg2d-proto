@@ -54,7 +54,7 @@ world sounds like one place. New pieces should use it somewhere.
 
 Two regions can share a piece: `Soundscape.SHARED` (Saltwind Coast plays Palmshade's, Redstep Mesa
 plays Gildsand's, Driftholm's fields the town's, Stormshoal Kelpmoor's, Fernreach the piece of
-Vinewharf, Thunderroot Drumhollow's, Applemere Windfall's waltz, the Broken Crown Bannerfield's march, Pinefall Thawmouth's waltz, Stormcrown the White Stair's bells). The Amberlands have their own background sound, `shore` and `dunes`; the Rimelands `blizzard`, and steps in snow (`step_snow`);
+Vinewharf, Thunderroot Drumhollow's, Applemere Windfall's waltz, the Broken Crown Bannerfield's march, Pinefall Thawmouth's waltz, Stormcrown the White Stair's bells, the Coral Steps Hangwater's, Wreckwall the Long Trench's). The Amberlands have their own background sound, `shore` and `dunes`; the Rimelands `blizzard`, the Undertide `undersea`, and steps in snow (`step_snow`);
 their dungeons have a piece each (`cistern`, `tombs`) over the older cave sounds, and so have the
 Drowned Belfry (`belfry`, a waltz) and the Gullet (`gullet`, a work song over a heartbeat), the Honeyed Door (`hive`) and the
 Rootvault (`vault`), the Kiln (`kiln`), the Muster Barrow (`barrow`, two marches that never met) and the Crownless Hall (`hall`, a minuet),

@@ -564,3 +564,93 @@ Columns: 6
  52  84 146	runner2
  82 122 178	runner3
 214 226 238	runner4
+148  88 106	coralsand0
+184 124 120	coralsand1
+220 168 142	coralsand2
+232 188 158	coralsand3
+244 210 180	coralsand4
+255 232 208	coralsand5
+ 92  92 144	pearlsand0
+134 134 176	pearlsand1
+168 168 202	pearlsand2
+192 192 218	pearlsand3
+214 214 232	pearlsand4
+242 240 250	pearlsand5
+ 42  42  52	wrecksilt0
+ 68  68  62	wrecksilt1
+ 92  88  72	wrecksilt2
+116 108  84	wrecksilt3
+140 130 100	wrecksilt4
+176 166 132	wrecksilt5
+ 12  16  48	ooze0
+ 22  30  72	ooze1
+ 32  44  92	ooze2
+ 42  58 112	ooze3
+ 56  76 134	ooze4
+ 90 116 172	ooze5
+ 60  36  64	reefrock0
+106  63  92	reefrock1
+148  92 112	reefrock2
+184 124 128	reefrock3
+216 164 150	reefrock4
+244 208 184	reefrock5
+  8  10  30	trenchrock0
+ 20  26  56	trenchrock1
+ 34  42  80	trenchrock2
+ 52  63 106	trenchrock3
+ 76  90 136	trenchrock4
+116 134 176	trenchrock5
+124  30  60	coral0
+184  56  80	coral1
+224  88 106	coral2
+244 128 138	coral3
+252 174 170	coral4
+255 220 208	coral5
+138  74  24	sponge0
+188 116  32	sponge1
+224 156  48	sponge2
+244 192  76	sponge3
+252 220 120	sponge4
+255 244 180	sponge5
+ 60  32  96	violetcoral0
+ 94  56 144	violetcoral1
+132  86 184	violetcoral2
+168 124 212	violetcoral3
+204 170 232	violetcoral4
+238 220 248	violetcoral5
+ 14  52  68	kelp0
+ 22  84  96	kelp1
+ 32 122 116	kelp2
+ 56 160 136	kelp3
+102 196 154	kelp4
+174 228 180	kelp5
+108  64  88	shellpink0
+160 108 120	shellpink1
+200 150 144	shellpink2
+226 188 168	shellpink3
+242 218 196	shellpink4
+255 246 230	shellpink5
+ 92  80  96	bone0
+140 128 132	bone1
+180 168 156	bone2
+212 202 180	bone3
+236 228 208	bone4
+255 252 240	bone5
+ 32  22  30	wreckwood0
+ 60  42  44	wreckwood1
+ 88  64  56	wreckwood2
+116  90  72	wreckwood3
+148 120  92	wreckwood4
+188 160 122	wreckwood5
+ 76  70  80	sailrag0
+120 112 120	sailrag1
+160 150 142	sailrag2
+192 182 162	sailrag3
+220 210 186	sailrag4
+244 238 216	sailrag5
+ 60  36  24	bellbrass0
+108  68  32	bellbrass1
+152 104  44	bellbrass2
+192 142  60	bellbrass3
+224 180  88	bellbrass4
+252 224 140	bellbrass5

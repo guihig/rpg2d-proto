@@ -34,6 +34,10 @@ const LANDS: Array[Array] = [
 		preload("res://tools/content/rime_layout.gd"),
 		preload("res://src/world/overworld/rimelands_map.tscn")
 	],
+	[
+		preload("res://tools/content/tide_layout.gd"),
+		preload("res://src/world/overworld/undertide_map.tscn")
+	],
 ]
 const ROCK: Array[Vector2i] = [Vector2i(0, 0), Vector2i(0, 1)]
 const FACE_ROWS: int = 2

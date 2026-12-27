@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="GatherData" format=3]
+
+[ext_resource type="Resource" path="res://data/items/rustweed.tres" id="1_54gsg"]
+[ext_resource type="Resource" path="res://data/items/seed_rustweed.tres" id="1_ys17d"]
+[ext_resource type="Script" path="res://src/items/gathering/gather_data.gd" id="2_ys17d"]
+
+[resource]
+script = ExtResource("2_ys17d")
+id = &"rustweed"
+display_name = "Rustweed"
+verb = "Scrape off"
+item = ExtResource("1_54gsg")
+skill_level = 23
+xp = 290
+gem = ExtResource("1_ys17d")
+gem_chance = 0.12
+region = Rect2(32, 5488, 16, 16)
+spent_region = Rect2(176, 480, 16, 16)

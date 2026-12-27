@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_pa21i"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_xcs3b"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_qlpk0"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_b7g0i"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cbf44"]
+atlas = ExtResource("2_xcs3b")
+region = Rect2(208, 5744, 16, 16)
+
+[sub_resource type="Resource" id="Resource_au7au"]
+script = ExtResource("3_qlpk0")
+stat = &"defense"
+flat = 18.0
+
+[sub_resource type="Resource" id="Resource_1h6cm"]
+script = ExtResource("3_qlpk0")
+stat = &"max_hp"
+flat = 16.0
+
+[resource]
+script = ExtResource("4_b7g0i")
+slot = 7
+modifiers = Array[ExtResource("3_qlpk0")]([SubResource("Resource_au7au"), SubResource("Resource_1h6cm")])
+affix_pool = ExtResource("1_pa21i")
+look = &"broadside_greaves"
+tier = 4
+id = &"broadside_greaves"
+display_name = "Broadside Greaves"
+icon = SubResource("AtlasTexture_cbf44")
+rarity = 2
+value = 240
+description = "Braced for the recoil, forever."

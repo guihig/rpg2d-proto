@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_qtrjt"]
+[ext_resource type="Resource" path="res://data/items/tideiron_bar.tres" id="2_4djqt"]
+[ext_resource type="Resource" path="res://data/items/rustweed.tres" id="3_v3g2t"]
+[ext_resource type="Resource" path="res://data/items/kingsilver_bar.tres" id="4_uq6d2"]
+[ext_resource type="Resource" path="res://data/items/porthole.tres" id="5_717nw"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_fl8if"]
+
+[sub_resource type="Resource" id="Resource_8w77y"]
+script = ExtResource("1_qtrjt")
+item = ExtResource("2_4djqt")
+count = 4
+
+[sub_resource type="Resource" id="Resource_li5ds"]
+script = ExtResource("1_qtrjt")
+item = ExtResource("3_v3g2t")
+count = 4
+
+[sub_resource type="Resource" id="Resource_bvlt1"]
+script = ExtResource("1_qtrjt")
+item = ExtResource("4_uq6d2")
+
+[resource]
+script = ExtResource("6_fl8if")
+id = &"tide_porthole"
+output = ExtResource("5_717nw")
+ingredients = Array[ExtResource("1_qtrjt")]([SubResource("Resource_8w77y"), SubResource("Resource_li5ds"), SubResource("Resource_bvlt1")])
+gold_cost = 1500
+skill_level = 23
+xp = 2000

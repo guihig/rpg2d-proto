@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_gooku"]
+[ext_resource type="Resource" path="res://data/items/tideiron_bar.tres" id="2_hp6p3"]
+[ext_resource type="Resource" path="res://data/items/rustweed.tres" id="3_q864s"]
+[ext_resource type="Resource" path="res://data/items/kingsilver_bar.tres" id="4_bx2ad"]
+[ext_resource type="Resource" path="res://data/items/pointing_finger.tres" id="5_pfhru"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_hf5tb"]
+
+[sub_resource type="Resource" id="Resource_71s33"]
+script = ExtResource("1_gooku")
+item = ExtResource("2_hp6p3")
+count = 4
+
+[sub_resource type="Resource" id="Resource_1lyhu"]
+script = ExtResource("1_gooku")
+item = ExtResource("3_q864s")
+count = 4
+
+[sub_resource type="Resource" id="Resource_wwq5c"]
+script = ExtResource("1_gooku")
+item = ExtResource("4_bx2ad")
+
+[resource]
+script = ExtResource("6_hf5tb")
+id = &"tide_pointing_finger"
+output = ExtResource("5_pfhru")
+ingredients = Array[ExtResource("1_gooku")]([SubResource("Resource_71s33"), SubResource("Resource_1lyhu"), SubResource("Resource_wwq5c")])
+gold_cost = 1500
+skill_level = 23
+xp = 2000

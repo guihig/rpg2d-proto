@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_kmouj"]
+[ext_resource type="Resource" path="res://data/items/spider_silk.tres" id="2_h5ay8"]
+[ext_resource type="Resource" path="res://data/items/glowkelp.tres" id="3_864v4"]
+[ext_resource type="Resource" path="res://data/items/aquamarine.tres" id="4_ofakp"]
+[ext_resource type="Resource" path="res://data/items/glimmerveil_hood.tres" id="5_jmtvh"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_0vnqp"]
+
+[sub_resource type="Resource" id="Resource_ocoas"]
+script = ExtResource("1_kmouj")
+item = ExtResource("2_h5ay8")
+count = 28
+
+[sub_resource type="Resource" id="Resource_ylqfe"]
+script = ExtResource("1_kmouj")
+item = ExtResource("3_864v4")
+count = 6
+
+[sub_resource type="Resource" id="Resource_p1rsd"]
+script = ExtResource("1_kmouj")
+item = ExtResource("4_ofakp")
+
+[resource]
+script = ExtResource("6_0vnqp")
+id = &"tide_glimmerveil_hood"
+output = ExtResource("5_jmtvh")
+ingredients = Array[ExtResource("1_kmouj")]([SubResource("Resource_ocoas"), SubResource("Resource_ylqfe"), SubResource("Resource_p1rsd")])
+gold_cost = 3000
+skill = &"leatherworking"
+skill_level = 27
+xp = 3300

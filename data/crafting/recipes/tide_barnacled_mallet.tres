@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_rk72k"]
+[ext_resource type="Resource" path="res://data/items/kingsilver_bar.tres" id="2_fggo3"]
+[ext_resource type="Resource" path="res://data/items/wolfram_bar.tres" id="3_rwgsi"]
+[ext_resource type="Resource" path="res://data/items/nacre_lily.tres" id="4_btgqs"]
+[ext_resource type="Resource" path="res://data/items/barnacled_mallet.tres" id="5_dctcx"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_m3fsf"]
+
+[sub_resource type="Resource" id="Resource_f2yea"]
+script = ExtResource("1_rk72k")
+item = ExtResource("2_fggo3")
+count = 2
+
+[sub_resource type="Resource" id="Resource_c2au2"]
+script = ExtResource("1_rk72k")
+item = ExtResource("3_rwgsi")
+count = 2
+
+[sub_resource type="Resource" id="Resource_flgpd"]
+script = ExtResource("1_rk72k")
+item = ExtResource("4_btgqs")
+count = 4
+
+[resource]
+script = ExtResource("6_m3fsf")
+id = &"tide_barnacled_mallet"
+output = ExtResource("5_dctcx")
+ingredients = Array[ExtResource("1_rk72k")]([SubResource("Resource_f2yea"), SubResource("Resource_c2au2"), SubResource("Resource_flgpd")])
+gold_cost = 700
+skill_level = 17
+xp = 820

@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_l5ndt"]
+[ext_resource type="Resource" path="res://data/items/gulpjaw_hide.tres" id="2_ayak6"]
+[ext_resource type="Resource" path="res://data/items/rustweed.tres" id="3_4regt"]
+[ext_resource type="Resource" path="res://data/items/inkrunner_mantle.tres" id="4_jm7x8"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="5_nfclx"]
+
+[sub_resource type="Resource" id="Resource_p4gwu"]
+script = ExtResource("1_l5ndt")
+item = ExtResource("2_ayak6")
+count = 5
+
+[sub_resource type="Resource" id="Resource_461hj"]
+script = ExtResource("1_l5ndt")
+item = ExtResource("3_4regt")
+count = 4
+
+[resource]
+script = ExtResource("5_nfclx")
+id = &"tide_inkrunner_mantle"
+output = ExtResource("4_jm7x8")
+ingredients = Array[ExtResource("1_l5ndt")]([SubResource("Resource_p4gwu"), SubResource("Resource_461hj")])
+gold_cost = 1500
+skill = &"leatherworking"
+skill_level = 23
+xp = 2000
