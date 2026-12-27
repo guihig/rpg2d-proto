@@ -174,7 +174,7 @@ Milestones 0–2 are done. Milestone 3 (vertical slice) is mostly done:
   marsh, Mirestead, ambushing lurkers) east of it and Ashen Ridge (7–9, ash and lava,
   Emberwatch, the Obsidian Gate) north of the marsh: one seamless map with respawning
   enemy camps, waystones, landmarks and cave entrances, and a world map (M) with fast
-  travel between found waystones; sixteen open dungeons as instances, each with a village,
+  travel between found waystones (Z or the wheel zooms out to every land on the sea chart); sixteen open dungeons as instances, each with a village,
   camps and lieutenants in any order before a last boss (the Burrows, levels 2–4, three
   bosses; the Hollow, 4–6, four; the Warden's Heart raid, 8–9, four, one run per in-game
   day; in the Amberlands the Sunken Cistern, 11–12, three, and the Hourglass Tombs, 13–14, four, and the Kiln raid, 15–16, four, also one run a day; in the Skerrows the Drowned Belfry, 8–9, three, and the Gullet, 11–12, four; in the Greenmaw the Honeyed Door, 9–10, three, and the Rootvault, 15–16, four; in the Russet Marches the Muster Barrow, 18–19, three, and the Crownless Hall, 24–25, four; in the Rimelands the Breathing Hole, 20–21, three, and the Long Winter raid, 25–26, four, one run a day; in the Undertide the Unsinkable, 25–26, three, and the Drain, 28–29, four). Melee swings cut enemy bullets; kiting enemies back off slower. Herb
@@ -247,7 +247,8 @@ Key hooks:
   tint, style), the coast, mountains and everything placed in them live in `tools/content/world_layout.gd`.
   `Landmark`s fire `EventBus.place_reached` for EXPLORE quest goals. Zone styles can
   swap terrains and add pools/fog; the build also writes the world map picture
-  (`assets/sprites/world_map.png`) for `WorldMapScreen`.
+  (`assets/sprites/world_map.png`) for `WorldMapScreen`. Its zoomed-out view and the
+  ship's `SeaChartScreen` both draw through `ChartArt` (lands placed by `Lands.ALL` "chart").
 - **Open dungeons** (Burrows, Hollow, Heart, Cistern, Tombs, Belfry, Gullet, Hive, Vault, Kiln, Barrow, Hall, Breath, Winter, Liner, Drain): `OpenDungeon` + `BossLair`, `SealGate`, `DungeonProp`, `Nest`,
   `GroundHazard`. Everything placed is in `tools/content/<id>_layout.gd` (areas, ways, lairs,
   camps, folk, props; a prop that overlaps another or a wall fails the build), built by

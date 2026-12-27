@@ -113,6 +113,37 @@ func test_world_map_travels_between_found_waystones() -> void:
 	screen.close()
 
 
+func test_world_map_zooms_out_to_every_land() -> void:
+	await _load_world()
+	var screen: WorldMapScreen = world.get_node(^"WorldMapScreen")
+	assert_true(screen.open())
+	assert_false(screen.is_world(), "opens on this land")
+	var zoom: InputEventAction = InputEventAction.new()
+	zoom.action = &"map_zoom"
+	zoom.pressed = true
+	screen._unhandled_input(zoom)
+	assert_true(screen.is_world(), "map_zoom zooms out")
+	var wheel: InputEventMouseButton = InputEventMouseButton.new()
+	wheel.button_index = MOUSE_BUTTON_WHEEL_UP
+	wheel.pressed = true
+	screen._unhandled_input(wheel)
+	assert_false(screen.is_world(), "the wheel zooms back in")
+	wheel.button_index = MOUSE_BUTTON_WHEEL_DOWN
+	screen._unhandled_input(wheel)
+	assert_true(screen.is_world())
+	var chart: ChartArt = ChartArt.new()
+	var map: Rect2 = WorldMapScreen.MAP_RECT
+	for id: StringName in Lands.ALL:
+		var box: Rect2 = Rect2(
+			ChartArt.at(map, id) - chart.picture_size(id) / 2.0, chart.picture_size(id)
+		)
+		assert_true(map.encloses(box), "%s fits on the chart" % id)
+	screen.close()
+	screen.open()
+	assert_false(screen.is_world(), "opens zoomed in again")
+	screen.close()
+
+
 func test_landmark_is_discovered_and_counts_for_quests() -> void:
 	await _load_world()
 	var quest: QuestData = QuestDB.get_quest(&"elder_north")

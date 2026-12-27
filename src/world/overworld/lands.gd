@@ -87,7 +87,7 @@ const ALL: Dictionary[StringName, Dictionary] = {
 		"picture": "res://assets/sprites/world_map_undertide.png",
 		"port": "Hangwater",
 		"levels": Vector2i(16, 29),
-		"chart": Vector2(254, 94),
+		"chart": Vector2(250, 94),
 		"near": [&"greenmaw", &"amberlands"],
 	},
 	&"midwater":

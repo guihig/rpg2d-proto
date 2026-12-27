@@ -567,6 +567,10 @@ weak spots, and ideas not yet done. Update it when you finish a feature (alongsi
       takes (16384 px), and one boss can be redrawn without touching the others.
     - Pools stay off carpets here too; the first map had them in the ballrooms.
     - Three camps moved: they stood on the doorsteps of the two entrances, which had been empty hillside before.
+63. **The world map zooms out** (2026-12-27), user: "the world map needs to be able to zoom out to see all the
+    continents". Z (pad Y) or the mouse wheel flips the M page between the land you're in and every land on the
+    sea chart, the same drawing as the ship's chart (`ChartArt`), with a blinking dot where you are and each
+    land's levels colored against yours. The Undertide stuck 3 px out of the chart's right edge; it moved left.
 
 ## Design decisions and why
 - **Crafting** (`tools/content/craft_content.gd`):

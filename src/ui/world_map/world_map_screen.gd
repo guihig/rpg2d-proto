@@ -4,13 +4,18 @@ extends BookPage
 ## zone names, discovered waystones and landmarks, and where you are. Standing
 ## at a discovered waystone you can pick another one (up/down) and travel
 ## there (accept): the overworld reloads at that waystone. It also shows the
-## world clock and whether the raid's spoils are taken today.
+## world clock and whether the raid's spoils are taken today. Zooming out (map_zoom,
+## or the mouse wheel) shows every land on the sea chart, with where you are.
 
 ## Where the picture goes: a small land is drawn as large as fits.
 const MAP_RECT: Rect2 = Rect2(5, 1, 288, 216)
 const LIST_X: float = 301.0
 const LIST_WIDTH: float = 102.0
 const ROW_H: float = 12.0
+## The zoomed-out list of lands: its first row and the height of a row (name + levels).
+const LANDS_TOP: float = 30.0
+const LANDS_ROW_H: float = 20.0
+const HERE_COLOR: Color = Color("ff5a4a")
 ## How close to a waystone you must stand to travel from it.
 const TRAVEL_RADIUS: float = 40.0
 const TENT_COLOR: Color = Color("ffb347")
@@ -36,6 +41,9 @@ var _zoom: int = 1
 var _corner: Vector2 = MAP_RECT.position
 var _view: Control
 var _time: float = 0.0
+## True while the map is zoomed out to the whole world.
+var _world: bool = false
+var _chart: ChartArt
 
 
 func page() -> Page:
@@ -53,6 +61,7 @@ func _build(parent: Control) -> void:
 		var fits: Vector2 = (MAP_RECT.size / _texture.get_size()).floor()
 		_zoom = maxi(1, int(minf(fits.x, fits.y)))
 		_corner = (MAP_RECT.position + (MAP_RECT.size - _texture.get_size() * _zoom) / 2.0).floor()
+	_chart = ChartArt.new()
 	_view = Control.new()
 	_view.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_view.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -68,11 +77,23 @@ func _on_open() -> void:
 	var here: Waystone = standing_at()
 	if here != null:
 		selected = maxi(0, stones.find(here))
-	if here == null:
-		say("Stand at a waystone to travel.")
+	set_world(false)
+
+
+## Zooms out to every land on the sea chart (true) or in to this land's map (false).
+func set_world(world: bool) -> void:
+	_world = world
+	if world:
+		say("Z: zoom in")
+	elif standing_at() == null:
+		say("Stand at a waystone to travel.\nZ: zoom out")
 	else:
-		say("Up and down: pick a waystone\nEnter: travel")
+		say("Up and down: pick a waystone\nEnter: travel   Z: zoom out")
 	_view.queue_redraw()
+
+
+func is_world() -> bool:
+	return _world
 
 
 ## Discovered waystones, west to east.
@@ -128,19 +149,36 @@ func _process(delta: float) -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	var count: int = discovered().size() if visible else 0
-	if count > 0 and event.is_action_pressed(&"ui_up"):
+	var count: int = discovered().size() if visible and not _world else 0
+	var zoom: int = _zoom_step(event) if visible else 0
+	if zoom != 0:
+		if (zoom < 0) != _world:
+			set_world(zoom < 0)
+			Audio.play(&"ui_move")
+	elif count > 0 and event.is_action_pressed(&"ui_up"):
 		selected = posmod(selected - 1, count)
 		Audio.play(&"ui_move")
 	elif count > 0 and event.is_action_pressed(&"ui_down"):
 		selected = posmod(selected + 1, count)
 		Audio.play(&"ui_move")
-	elif visible and event.is_action_pressed(&"ui_accept"):
+	elif visible and not _world and event.is_action_pressed(&"ui_accept"):
 		travel(selected)
 	else:
 		super._unhandled_input(event)
 		return
 	get_viewport().set_input_as_handled()
+
+
+## -1 to zoom out, 1 to zoom in, 0 for neither: map_zoom flips, the wheel goes one way.
+func _zoom_step(event: InputEvent) -> int:
+	if event.is_action_pressed(&"map_zoom"):
+		return 1 if _world else -1
+	var wheel: InputEventMouseButton = event as InputEventMouseButton
+	if wheel == null or not wheel.pressed:
+		return 0
+	if wheel.button_index == MOUSE_BUTTON_WHEEL_DOWN:
+		return -1
+	return 1 if wheel.button_index == MOUSE_BUTTON_WHEEL_UP else 0
 
 
 ## Map pixel (inside the panel) of a world position.
@@ -149,17 +187,14 @@ func _to_map(at: Vector2) -> Vector2:
 
 
 func _draw_view() -> void:
+	if _world:
+		_draw_world()
+		return
 	if _texture != null:
 		var picture: Rect2 = Rect2(_corner, _texture.get_size() * _zoom)
 		_view.draw_rect(picture.grow(1), Paper.INK)
 		_view.draw_texture_rect(_texture, picture, false)
-		# The fold of the book runs under the map.
-		for x: int in range(-6, 7):
-			var fold: float = 0.35 * pow(1.0 - absf(x) / 7.0, 1.6)
-			_view.draw_rect(
-				Rect2(PANEL_RECT.size.x / 2.0 + x, picture.position.y, 1, picture.size.y),
-				Color(Paper.INK, fold)
-			)
+		ChartArt.draw_fold(_view, PANEL_RECT.size.x / 2.0, picture)
 	_draw_zones()
 	for node: Node in get_tree().get_nodes_in_group(&"landmarks"):
 		var place: Landmark = node as Landmark
@@ -245,3 +280,29 @@ func _draw_list(stones: Array[Waystone]) -> void:
 			_view.draw_rect(Rect2(LIST_X - 2, row - 8, LIST_WIDTH, 11), Color(Paper.GOLD, 0.25))
 		BookArt.ink(_view, Vector2(LIST_X + 2, row), text, color)
 	_draw_clock(30 + (stones.size() + 1) * ROW_H)
+
+
+## Zoomed out: every land on the sea chart, this one in gold with a blinking dot where
+## you are, and the list of lands with their levels.
+func _draw_world() -> void:
+	_chart.draw_sea(_view, MAP_RECT)
+	for id: StringName in Lands.ALL:
+		_chart.draw_land(_view, MAP_RECT, id, Color("ffd860") if id == land else PixelText.CREAM)
+	var player: Node2D = get_tree().get_first_node_in_group(Player.GROUP) as Node2D
+	if player != null and _texture != null and int(_time * 3.0) % 3 != 0:
+		var cell: Vector2 = (player.global_position / 16.0).floor() - Vector2(map_origin)
+		var fraction: Vector2 = (cell / _texture.get_size()).clampf(0.0, 1.0)
+		var at: Vector2 = _chart.on_land(MAP_RECT, land, fraction)
+		_view.draw_rect(Rect2(at - Vector2(1, 1), Vector2(3, 3)), HERE_COLOR)
+	ChartArt.draw_fold(_view, PANEL_RECT.size.x / 2.0, MAP_RECT)
+	BookArt.title(_view, Vector2(LIST_X, 13), "The world")
+	var level: int = character().level
+	var row: float = LANDS_TOP
+	for id: StringName in Lands.ALL:
+		var name: String = Lands.title(id) + (" (here)" if id == land else "")
+		BookArt.ink(_view, Vector2(LIST_X + 2, row), name, Paper.INK if id == land else Paper.DIM)
+		var levels: String = SeaChartScreen.level_text(id)
+		BookArt.ink(
+			_view, Vector2(LIST_X + 2, row + 8), levels, SeaChartScreen.level_color(id, level)
+		)
+		row += LANDS_ROW_H

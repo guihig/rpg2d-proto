@@ -216,8 +216,10 @@ Mirestead), Hale's "Teeth in the Mud" (6 lurkers) and "The Drowned Shrine" (find
 shades). **World map (M):** `tools/build_world.gd` also draws
 `assets/sprites/world_map.png` (1 px per cell); `WorldMapScreen` shows it with zone
 names, found waystones and landmarks and you; standing at a found waystone you pick
-another and travel (the overworld reloads at its marker). Not done: hiding unexplored
-parts of the map.
+another and travel (the overworld reloads at its marker). `map_zoom` (Z, pad Y) or the
+mouse wheel zooms out to the whole world: every land on the sea chart (`ChartArt`, shared
+with `SeaChartScreen`), a dot where you are, and the lands' levels. Not done: hiding
+unexplored parts of the map; zooming in on another land.
 
 Phase 4 is done (2026-12-22): Ashen Ridge (levels 7–9) north of Mirefen, up the Cinder
 Steps from the Sunken Shrine. Grey ash ground with ember specks, lava pools (solid,

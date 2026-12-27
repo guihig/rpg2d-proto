@@ -54,6 +54,8 @@ const ACTIONS: Dictionary = {
 	"interrupt": [["key", KEY_F], ["mouse", MOUSE_BUTTON_RIGHT], ["joy", JOY_BUTTON_LEFT_STICK]],
 	# So is the map.
 	"world_map": [["key", KEY_M]],
+	# On the world map: zoom out to every land and back (the mouse wheel too).
+	"map_zoom": [["key", KEY_Z], ["joy", JOY_BUTTON_Y]],
 	"quests": [["key", KEY_L]],
 	"skill_page": [["key", KEY_P]],
 	# While the book is open: turn to the page before or after.
