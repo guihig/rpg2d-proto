@@ -50,6 +50,8 @@ extends RefCounted
 ##   rows 487-488 / 492-493: of the Firebox, row 491: its plain tiles;
 ##   rows 489-490 / 494-495: of the Marrow Well, row 491 from column 8: its plain tiles;
 ##   rows 273-274 / 278-279: of Behind the Eye, row 275: its plain tiles;
+##   rows 487-488 / 492-493 from column 16: of the Stormloft, row 491 from column 16: its
+##           plain tiles;
 ##   rows 240 / 245: of the Kiln (cobbles 241 / 246), row 244: its plain tiles
 ## Each terrain has two variants (VARIANT_OFFSET rows apart) with different
 ## noise. The noise fades out near tile borders, so any variant meets any other
@@ -230,7 +232,8 @@ const BARE: Array[Array] = [
 const CLIFF: int = 8
 ## Dungeons with stone of their own: the cave's rock, cobbles and floor in the ramp
 ## <name>0..9 of scenery.gpl. Name -> [rock row (cobbles below it), cell of the first
-## of its plain tiles], those being THEME_TILES in that order.
+## of its plain tiles, and the column its rock starts at if not 0], those being THEME_TILES
+## in that order.
 const THEMES: Dictionary[String, Array] = {
 	"cistern": [100, Vector2i(0, 104)],
 	"tomb": [102, Vector2i(8, 104)],
@@ -252,6 +255,7 @@ const THEMES: Dictionary[String, Array] = {
 	"firebox": [487, Vector2i(0, 491)],
 	"well": [489, Vector2i(8, 491)],
 	"eye": [273, Vector2i(0, 275)],
+	"loft": [487, Vector2i(16, 491), 16],
 }
 ## The built places: their carpets' ramp (they have carpets for cobbles).
 const RUGS: Dictionary[String, String] = {"hall": "carpet", "winter": "runner", "liner": "stairrug"}
@@ -365,11 +369,13 @@ func _paint_theme(theme: String) -> void:
 		var from: Color = _b.call(&"color", THEME_KEYS[i])
 		swap[from.to_rgba32()] = _b.call(&"color", "%s%d" % [theme, i])
 	var rows: int = THEMES[theme][0]
+	var column: int = THEMES[theme][2] if THEMES[theme].size() > 2 else 0
 	for variant: int in VARIANTS:
 		var shift: int = variant * VARIANT_OFFSET
 		for mask: int in 16:
-			_copy(Vector2i(mask, ROCK_ROW + shift), Vector2i(mask, rows + shift), swap)
-			_copy(Vector2i(mask, COBBLE_ROW + shift), Vector2i(mask, rows + 1 + shift), swap)
+			var rock: Vector2i = Vector2i(column + mask, rows + shift)
+			_copy(Vector2i(mask, ROCK_ROW + shift), rock, swap)
+			_copy(Vector2i(mask, COBBLE_ROW + shift), rock + Vector2i(0, 1), swap)
 	for i: int in THEME_TILES.size():
 		_copy(THEME_TILES[i], THEMES[theme][1] + Vector2i(i, 0), swap)
 	if RUGS.has(theme):
@@ -397,7 +403,8 @@ func _paint_floor(theme: String) -> void:
 		"assembly": _plates,
 		"firebox": _firebrick,
 		"well": _spongebone,
-		"eye": _sutures
+		"eye": _sutures,
+		"loft": _loftboards
 	}
 	if not tones.has(theme):
 		return
@@ -742,6 +749,21 @@ func _spongebone(x: int, y: int, worn: int) -> int:
 	if (x * 3 + y * 5) % 13 == 0:
 		return 8
 	return 9
+
+
+## Old loft boards, weathered grey, with a copper strap nailed across every other one to carry
+## the lightning to the rods; the worn one is scorched where a bolt got loose.
+func _loftboards(x: int, y: int, worn: int) -> int:
+	var row: int = y / 4
+	if y % 4 == 3 or x == [2, 10, 6, 13][row]:
+		return 6
+	if row % 2 == 0 and (x + row) % 8 == 4:
+		return 9
+	if worn == 1 and absi(x - 8) + absi(y - 8) < 4 and (x + y) % 2 == 0:
+		return 6
+	if (x * 5 + row * 3 + worn) % 11 == 0:
+		return 7
+	return 8
 
 
 ## Polished skull bone in plates, the seams between them zigzag like sutures; the worn one has a

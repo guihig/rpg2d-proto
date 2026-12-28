@@ -407,6 +407,27 @@ const BOSS_CASTS: Dictionary[StringName, Array] = {
 		["hazard", "Shards of Sky", 1.4, true],
 		["slam", "Land", 0.9, false]
 	],
+	&"jarred_gale":
+	[
+		["ring", "Blow Out", 1.4, true],
+		["spiral", "Whirlwind", 1.6, true],
+		["hazard", "Static", 1.4, true],
+		["summon", "Let Out a Breath", 1.4, true],
+		["slam", "Thump the Boards", 0.85, false]
+	],
+	&"thunder_ram":
+	[
+		["ring", "Thunderclap", 1.4, true],
+		["spiral", "Rumble", 1.6, true],
+		["hazard", "Gusts", 1.3, true]
+	],
+	&"the_bolt":
+	[
+		["ring", "Flash", 1.5, true],
+		["spiral", "Arc", 1.6, true],
+		["hazard", "Static", 1.4, true],
+		["slam", "Strike", 0.9, false]
+	],
 	&"the_iris":
 	[
 		["ring", "Flash", 1.4, true],

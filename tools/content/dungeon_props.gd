@@ -310,6 +310,15 @@ const ALL: Dictionary[String, Array] = {
 	"sleeper_cot": [Rect2i(2, 195, 2, 2), Vector2(26, 8)],
 	"marrow_bud_big": [Rect2i(4, 195, 2, 2), Vector2(24, 9), 1, 40, PINK, 8.0],
 	"sky_shard": [Rect2i(6, 195, 2, 2), Vector2(24, 9), 1, 70, BLUE, 14.0],
+	# The Stormloft (assets/_source/art/loft.txt; the rest are the Assembly's and the Firebox's)
+	"lightning_rod": [Rect2i(18, 192, 2, 3), Vector2(14, 7), 1, 64, BLUE, 18.0],
+	"storm_lamp": [Rect2i(22, 192, 1, 2), Vector2(8, 5), 1, 78, BLUE, 22.0],
+	"loft_banner": [Rect2i(23, 192, 1, 2), Vector2.ZERO],
+	"copper_scraps": [Rect2i(22, 194, 1, 1), Vector2.ZERO],
+	"scorch_marks": [Rect2i(23, 194, 1, 1), Vector2.ZERO],
+	"rodkeeper_hut": [Rect2i(16, 195, 2, 2), Vector2(26, 9), 1, 44, WARM, 8.0],
+	"storm_jar_big": [Rect2i(20, 195, 2, 2), Vector2(24, 9), 1, 50, BLUE, 10.0],
+	"caught_bolt": [Rect2i(22, 195, 2, 2), Vector2(24, 9), 1, 80, GOLD, 16.0],
 	# Behind the Eye
 	"nerve_tree": [Rect2i(0, 434, 2, 3), Vector2(14, 7), 1, 60, VIOLET, 10.0],
 	"suture_pillar": [Rect2i(2, 434, 2, 3), Vector2(22, 9)],

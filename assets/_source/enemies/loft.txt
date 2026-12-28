@@ -1,0 +1,338 @@
+# The Stormloft: every one is a Marrow Well enemy in copper and storm blue: coilwarden (the
+# deep sleeper in copper plate), sparkslinger (the splinter thrower in a blue coat, throwing
+# sparks), stormsinger (the dreamspeaker in storm grey) and gustlet (the marrowmite as a puff
+# of wind). Read by tools/content/art_enemies.gd. Written by .tmp/loft1/enemies.py.
+
+@ head.coilwarden front 6 4
+.....444.....
+...44jjj44...
+..4jjjjjjj4..
+..4jjjjjjj4..
+..llbBlBbll..
+..lbcblbcbl..
+..llbBlBbll..
+..lmlmmmlml..
+..lmmmmmmml..
+...lmmmmml...
+..sslllllss..
+
+@ head.coilwarden side 6 4
+.....444.....
+...44jjj44...
+..4jjjjjjj4..
+..4jjjjjjj44.
+..lllllllbB..
+..lllllllcb..
+..lllllllbB..
+..lllllmmml..
+..llllmmmmm..
+...llllmmm...
+..sssllllss..
+
+@ head.coilwarden back 6 4
+.....444.....
+...44jjj44...
+..4jjjjjjj4..
+..4jjjjjjj4..
+..4bbbbbbb4..
+..lllllllll..
+..lllllllll..
+..lllllllll..
+..lllllllll..
+...lllllll...
+..sssssssss..
+
+@ torso.coilwarden front 5 15
+..ljllllllljl..
+..ljllllllljl..
+.lljjllllljjll.
+.llljjjjjjjlll.
+.llljjjsjjjlll.
+lllllllllllllll
+mmmmmmmmmmmmmmm
+
+@ torso.coilwarden side 6 15
+..ljjjjjjl..
+..ljjjjjjjl.
+.lljjjjjjjll
+.llljjjjjjll
+.llljjjjjjl.
+llllllllllll
+mmmmmmmmmmmm
+
+@ torso.coilwarden back 5 15
+..ljllllllljl..
+..ljllllllljl..
+.lljjllllljjll.
+.llljjjjjjjlll.
+.llljjjjjjjlll.
+lllllllllllllll
+mmmmmmmmmmmmmmm
+
+@ weapon.coilwarden front 2 9
+.5.5.5.
+.55555.
+...5...
+...j...
+...j...
+...j...
+...4...
+..44...
+
+@ weapon.coilwarden side 11 9
+.5.5.5.
+.55555.
+...5...
+...j...
+...j...
+...j...
+...4...
+..44...
+
+@ weapon.coilwarden back 18 9
+.5.5.5.
+.55555.
+...5...
+...j...
+...j...
+...j...
+...4...
+..44...
+
+@ head.sparkslinger front 6 5
+.....bbb.....
+....bBBBb....
+...bBBBBBb...
+..bBBBBBBBb..
+..bdsssssdb..
+..bszzzzzsb..
+..bdsssssdb..
+..bdsswssdb..
+..bBdsssdBb..
+...bBBBBBb...
+..bbBBBBBb...
+
+@ head.sparkslinger side 6 5
+.....bbb.....
+....bBBBb....
+...bBBBBBb...
+..bBBBBBBBb..
+..bBBBdsss...
+..bBBBszzz...
+..bBBBdsss...
+..bBBBdssw...
+..bBBBBdsd...
+...bBBBBBb...
+..bbBBBBBb...
+
+@ head.sparkslinger back 6 5
+.....bbb.....
+....bBBBb....
+...bBBBBBb...
+..bBBBBBBBb..
+..bBBBBBBBb..
+..bBBBBBBBb..
+..bBBBBBBBb..
+..bBBBBBBBb..
+..bBBBBBBBb..
+...bBBBBBb...
+..bbBBBBBb...
+
+@ torso.sparkslinger front 5 15
+..bbBBzBBbbK...
+..bbBBBzBBbbK..
+.bbBBBBBzBBbbK.
+.bbBBBBBBzBBbbK
+.bbBBBBBBBzBBbK
+bbbBBBBBBBBBzbK
+KKKKKKKKKKKKKKK
+
+@ torso.sparkslinger side 6 15
+..bbBBzBbK..
+..bbBBBzBbK.
+.bbBBBBBzbK.
+.bbBBBBBBzbK
+.bbBBBBBBBK.
+bbbBBBBBBBbK
+KKKKKKKKKKKK
+
+@ torso.sparkslinger back 5 15
+..bbBBBBBbbK...
+..bbBBBBBBbbK..
+.bbBBBBBBBBbbK.
+.bbBBBBBBBBBbbK
+.bbBBBBBBBBBBbK
+bbbBBBBBBBBBBbK
+KKKKKKKKKKKKKKK
+
+@ weapon.sparkslinger front 2 9
+.b...
+.b...
+.b...
+.bb..
+..b..
+.b.b.
+bszsb
+.zwz.
+
+@ weapon.sparkslinger side 11 9
+.b...
+.b...
+.b...
+.bb..
+..b..
+.b.b.
+bszsb
+.zwz.
+
+@ weapon.sparkslinger back 18 9
+.b...
+.b...
+.b...
+.bb..
+..b..
+.b.b.
+bszsb
+.zwz.
+
+@ head.stormsinger front 6 4
+....3ccc3....
+....c.3.c....
+....3ccc3....
+......3......
+..233333332..
+..23SSSSS32..
+..23Sw3SS32..
+..23SSSSS32..
+..233333332..
+...2333332...
+..222222222..
+
+@ head.stormsinger side 6 4
+....3ccc3....
+....c.3.c....
+....3ccc3....
+......3......
+..233333332..
+..233333SSS..
+..233333Sw3..
+..233333SSS..
+..233333332..
+...2333332...
+..222222222..
+
+@ head.stormsinger back 6 4
+....3ccc3....
+....c.3.c....
+....3ccc3....
+......3......
+..233333332..
+..233333332..
+..233333332..
+..233333332..
+..233333332..
+...2333332...
+..222222222..
+
+@ torso.stormsinger front 5 15
+..K2232322K....
+..K2223c222K...
+.K22223c2222K..
+.K22223c2222K..
+.K22223c22222K.
+K222223c222222K
+KKKKKKKKKKKKKKK
+
+@ torso.stormsinger side 6 15
+..K22232K...
+..K2223c2K..
+.K22223c22K.
+.K22223c222K
+.K22223c22K.
+K222223c222K
+KKKKKKKKKKKK
+
+@ torso.stormsinger back 5 15
+..K2222222K....
+..K22222222K...
+.K2222222222K..
+.K2222222222K..
+.K22222222222K.
+K2222222222222K
+KKKKKKKKKKKKKKK
+
+@ weapon.stormsinger front 2 12
+.3c3.
+3.c.3
+.3c3.
+..3..
+..3..
+..n..
+..n..
+
+@ weapon.stormsinger side 11 12
+.3c3.
+3.c.3
+.3c3.
+..3..
+..3..
+..n..
+..n..
+
+@ weapon.stormsinger back 18 12
+.3c3.
+3.c.3
+.3c3.
+..3..
+..3..
+..n..
+..n..
+
+@ body.gustlet front 3 8
+....cBB......BBB...
+...Bccu.....BcccBu.
+....uuBcccccBccuB..
+..u.BBccccccBuuuB..
+....cccccccccBBB...
+...cccccccccccuu..c
+...ccccKccccKcSu...
+...cccKKcccKKuuB...
+..BBccKKcccKKuBccB.
+.cccBwccccuuuBwccuB
+BcccuBccKKKuBBcccuB
+BccuuBuuuuBBBBcuuuB
+.BuuBBBBBSBBSwBuuB.
+..BB....www....BB..
+
+@ body.gustlet side 2 7
+......BB............
+.....BccuB..ccB.....
+.....BccuB..ccB...u.
+.....BcuuBccBBB.....
+...u.BuuuBcccccu....
+.....cBccccccccu....
+....cccccccccccuu..c
+....ccccccccccKcu...
+..BBBcccccccccKKB...
+.BcccBcccccccuKKB...
+.ccccuBccccuuwuBB...
+BcccuuBccuuuuBBKKB..
+.uuuuuBuuuuBBBwccuB.
+.BuuuBBBBBSBBSwBuuB.
+...B.....www...BBB..
+
+@ body.gustlet back 3 8
+...BBB......cBB....
+..BcccB.....ccuB.u.
+..BccuBcccccBuu....
+..uuuuBccccccBB....
+...BBBccccBBccu....
+...cccccccccBBuu..c
+...ccBccccccccSu...
+...cccBBcccccuuB...
+.BccBcccBcccuuuBB..
+BcccuBccccuuuucccB.
+BcccuBccuuuuBBcccuB
+BcuuuBuuuuBBBBccuuB
+.BuuBBBBBSBBSwBuuB.
+..BB....www....BB..

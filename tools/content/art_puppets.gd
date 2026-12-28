@@ -631,6 +631,14 @@ const BAKED: Array[Array] = [
 	["rodwarden", [1, 2, 4, 1, 0], [&"stormplate_helm", &"leather_jerkin", &"trail_boots"]],
 	["sunkeeper", [3, 4, 0, 4, 2], [&"halcyon_pauldrons", &"apprentice_robe", &"soft_shoes"]],
 	["edgewatcher", [2, 0, 3, 2, 1], [&"skyveil_cape", &"leather_jerkin", &"encore_slippers"]],
+	# The Coilhouse, in the Stormloft
+	["ivo_brand", [2, 2, 3, 2, 1], [&"rodguard_helm", &"stormweave_robe", &"rodguard_boots"]],
+	[
+		"wenna_strake",
+		[3, 4, 1, 1, 2],
+		[&"stormweave_mantle", &"merchant_apron", &"patched_breeches"]
+	],
+	["kip_brand", [1, 1, 3, 2, 1], [&"stormweave_slippers", &"leather_jerkin", &"soft_shoes"]],
 ]
 
 ## Icons of plain trousers and boots (on the body they are just recolored legs):

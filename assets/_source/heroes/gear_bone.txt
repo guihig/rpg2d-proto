@@ -26,3 +26,17 @@
 @ head_gear.mindweave_circlet all from=head_gear.spirit_circlet swap=tP,Tv,yp,YP
 
 @ circlet.mindweave_circlet all from=circlet.spirit_circlet swap=tP,Tv,yp,YP
+
+# The Stormloft's (GearLooksLoft): copper Rodguard, thundercloud Stormweave.
+
+@ head_gear.rodguard_helm all from=head_gear.boilerplate_helm swap=1n,2m,3l,4j,K8,YB,zc,qu,yb,Rc
+
+@ shoulders.rodguard_pauldrons all from=shoulders.iron_pauldrons swap=3m,4l,5j
+
+@ torso.rodguard_plate all from=torso.squire_mail swap=3m,4l,5j,YB,yb,zc,Rn,qm
+
+@ head_gear.stormweave_cowl all from=head_gear.shadow_hood swap=12,23,34
+
+@ mantle.stormweave_mantle all from=mantle.moss_mantle swap=g2,G3,h4
+
+@ torso.stormweave_robe all from=torso.apprentice_robe swap=c3,B2,Yc,yB,zu

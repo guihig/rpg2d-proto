@@ -102,6 +102,7 @@ const PLACES: Dictionary[StringName, Array] = {
 	&"assembly": [&"deep", &"deep", &"stone"],
 	&"firebox": [&"deep", &"deep", &"stone"],
 	&"well": [&"deep", &"deep", &"stone"],
+	&"loft": [&"ridge", &"ridge", &"wood"],
 	&"eye": [&"deep", &"deep", &"stone"],
 	&"dark": [&"deep", &"deep", &"mud"],
 	&"lantern": [&"deep", &"deep", &"stone"],

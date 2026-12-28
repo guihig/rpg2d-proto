@@ -298,7 +298,10 @@ used. Columns 16–31 are free in most rows; the tileset (`build_test_room.gd`) 
 columns 0–15, so ground tiles stay on the left half. The Skyfold: the sky (277), cloudmoss (389, plateau 390),
 stormslate (391, plateau 303), gildgrass (407); herbs, potions, pelt, fleece, skystone, windglass (185, columns
 16–31), fish, seeds, dishes (186), zephyrite (187) (`art/sky.txt`); tier 6 weapons in 472–474 and armor icons
-(`GearLooksSky`, `heroes/gear_sky.txt`) in 475–477, all from column 16.
+(`GearLooksSky`, `heroes/gear_sky.txt`) in 475–477, all from column 16. The Stormloft: its rock and cobbles in
+487–488/492–493 and plain tiles in 491, all from column 16 (`THEMES` take a column; `WIDE` rows in
+build_test_room); props, nest, hazards and weapons in 192–199 from column 16 (`art/loft.txt`); armor icons in
+276 from column 16 (`GearLooksLoft`).
 
 **Homes** (`assets/sprites/home.png`): the three houses, room tiles, furniture and trophy frames, painted by
 `tools/content/art_home.gd` in build_art; regions in `HomeSheet` (`src/home/home_sheet.gd`).

@@ -1,0 +1,98 @@
+[gd_resource type="Resource" script_class="BossData" format=3]
+
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="1_iajnv"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_tmnoc"]
+[ext_resource type="Resource" path="res://data/patterns/gale_gust.tres" id="3_irl10"]
+[ext_resource type="Resource" path="res://data/patterns/sig_jarred_gale_mines.tres" id="3_vgp0v"]
+[ext_resource type="Resource" path="res://data/patterns/sig_jarred_gale_wall.tres" id="4_7fbkb"]
+[ext_resource type="Resource" path="res://data/loot_tables/jarred_gale.tres" id="4_vgp0v"]
+[ext_resource type="Resource" path="res://data/patterns/gale_burst.tres" id="5_7fbkb"]
+[ext_resource type="Resource" path="res://data/patterns/sig_jarred_gale_bloom.tres" id="5_ubae8"]
+[ext_resource type="Script" path="res://src/entities/enemies/boss/boss_data.gd" id="6_ubae8"]
+[ext_resource type="Resource" path="res://data/patterns/gale_spin.tres" id="7_6q2tw"]
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="8_jloav"]
+
+[sub_resource type="Resource" id="Resource_6q2tw"]
+script = ExtResource("1_iajnv")
+id = &"jarred_gale_mines"
+display_name = "Little Squalls"
+kind = 3
+cast_time = 0.7
+interruptible = false
+
+[sub_resource type="Resource" id="Resource_jloav"]
+script = ExtResource("1_iajnv")
+id = &"jarred_gale_wall"
+display_name = "Gale Force"
+kind = 3
+cast_time = 0.7
+interruptible = false
+
+[sub_resource type="Resource" id="Resource_h8nrb"]
+script = ExtResource("1_iajnv")
+id = &"jarred_gale_bloom"
+display_name = "Burst Jar"
+kind = 3
+cast_time = 0.7
+interruptible = false
+
+[sub_resource type="Resource" id="Resource_8gvju"]
+script = ExtResource("8_jloav")
+max_hp = 90400
+attack = 25
+defense = 26
+move_speed = 26.0
+crit_chance = 0.0
+
+[resource]
+script = ExtResource("6_ubae8")
+title = "The Jarred Gale"
+phase_thresholds = PackedFloat32Array(0.66, 0.33)
+phase_attacks = Array[PackedStringArray]([PackedStringArray("ring", "mines", "slam", "hazard"), PackedStringArray("fan", "mines", "ring", "wall", "summon", "hazard", "slam", "spiral"), PackedStringArray("hazard", "mines", "spiral", "wall", "summon", "bloom", "ring", "slam", "fan", "charge")])
+phase_cooldowns = PackedFloat32Array(0.972, 0.792, 0.648)
+phase_speed_bonus = PackedFloat32Array(0, 0.15, 0.3)
+casts = Dictionary[StringName, ExtResource("1_iajnv")]({
+&"bloom": SubResource("Resource_h8nrb"),
+&"mines": SubResource("Resource_6q2tw"),
+&"wall": SubResource("Resource_jloav")
+})
+combo = PackedInt32Array(1, 2, 3)
+strafe = PackedFloat32Array(0, 0.45, 0.6)
+last_stand_below = 0.15
+armor_share = 0.5
+fan_pattern = ExtResource("3_irl10")
+ring_pattern = ExtResource("5_7fbkb")
+spiral_pattern = ExtResource("7_6q2tw")
+extra_patterns = Dictionary[StringName, ExtResource("2_tmnoc")]({
+&"bloom": ExtResource("5_ubae8"),
+&"mines": ExtResource("3_vgp0v"),
+&"wall": ExtResource("4_7fbkb")
+})
+slam_radius = 56.0
+slam_damage = 43
+slam_windup = 0.85
+charge_speed = 250.0
+charge_windup = 0.7
+charge_time = 0.5
+charge_damage = 41
+summon_scene = "res://src/entities/enemies/gustlet.tscn"
+summon_count = 1
+max_adds = 2
+hazard_count = 5
+hazard_lasts = 2.4
+hazard_slow = 0.4
+hazard_damage = 23
+hazard_spread = 84.0
+hazard_tint = Color(0.62, 0.82, 1, 1)
+hazard_region = Rect2(320, 3152, 32, 32)
+id = &"jarred_gale"
+display_name = "The Jarred Gale"
+stats = SubResource("Resource_8gvju")
+xp = 2980
+skill_xp_scale = 0.25
+level = 42
+loot_table = ExtResource("4_vgp0v")
+gold_min = 300
+gold_max = 500
+aggro_range = 400.0
+leash_range = 9999.0

@@ -1018,6 +1018,39 @@ weak spots, and ideas not yet done. Update it when you finish a feature (alongsi
       the town painter copied from Knucklebay's). The island edges are a grass shore over sky, not a rock
       underside, so they still look a bit like lake shores. Three fishing boxes are too small (build warnings).
       Music not tuned by ear.
+84. **The Stormloft** (2026-12-28), user: "push and continue". The Skyfold's first dungeon, 42–43, three bosses,
+    the first dungeon with tier 6 gear.
+    - The great lightning rod on the Tempest Stair is hollow. Rodkeepers catch storms in jars inside it and send
+      them down as rain; they live in the Coilhouse (Loftmaster Ivo Brand, Wenna Strake's shop, the child Kip).
+      The Jar Racks and the Open Floor go up the west side to the Jar Room (the Jarred Gale: the biggest storm
+      they ever caught, its jar cracked, letting out gustlets); the Wind Gallery and the Rafters up the east to
+      the Ram's Pen (the Thunder Ram: a storm goat struck between the horns, now cloud with horns of lightning).
+      Either opens the Copper Door past the Catwalk to the Top of the Rod, where the Bolt That Stayed stands in
+      its cage of coils. The door is the rod itself (`storm_rod`, which got a copper housing with a door), with a
+      path from the Rod Waystone.
+    - **Dungeon floors in the right half of the atlas.** No full row was left in columns 0–15. A theme may now
+      start at a column: `THEMES` in the builder takes a seventh entry, art_terrain's a third,
+      `Terrain.paint(..., column)`, and build_test_room makes tiles in all 32 columns of the `WIDE` rows
+      (487–495). The loft: rock 487/492 and cobbles 488/493 from column 16, plain tiles row 491 from column 16,
+      ramp `loft0–9`, floor `_loftboards`. Its liquid is the sky (`LIQUID "sky"`, row 277): gaps in the boards.
+    - Made from the Marrow Well by script (`.tmp/loft1/`: content, items, layout, enemies, art, reg). Enemies
+      (`loft.txt`, the Well's four in copper and storm blue): coil warden, spark slinger, stormsinger (caster,
+      heals), gustlet, storm jar (nest). Props mostly the Assembly's and the Firebox's copper; new ones in
+      `art/loft.txt` (rows 192–199 from column 16): lightning rod, storm lamp, banner, hut, storm jars, the caught
+      bolt, static and gusts on the floor, eleven weapons. Armor: `GearLooksLoft` (icons row 276 from column 16),
+      pieces in `gear_bone.txt`. Bosses: `boss_models_loft.gd`. Tier 6 in `dungeon_content.gd` (`TIER_LOOT` 6,
+      `_tier_6_boss`).
+    - Gear: the Well's x1.4 flat, x1.15 percents (main stat 87–94, the open land's epics are 90). Rodguard (plate;
+      3 pieces: 10% less damage, 8% faster swings) and Stormweave (cloth; 15% shorter skill cooldowns, mana).
+    - **A mistake caught by the bot:** the first content scaled the Well's shot damage x1.32 for seven levels,
+      but a boss's shots already add its attack stat, which grows 0.6 a level (`boss_tuning.gd`): seven levels
+      counted twice, a Gale bullet 48 against the Well's 38. The mage died twice on both seeds. Pattern damage
+      is the Well's now; boss life x1.35 (90k, 84k, 95k).
+    - Balance at lv43, seed 1: warrior 371 s (83–84 s a boss), ranger 148 s (9 potions), mage 308 s (lost the
+      Ram and the Bolt once each, won the second tries), rogue 130 s, summoner 135 s, druid 255 s; seed 7:
+      warrior 392 s, mage 205 s clean. A step harder than the Well (warrior 303 s there).
+    - Weak: the enemies are the Well's recolored; the board floor reads as brick at play size; the Thunder Ram is
+      the smallest of the three. Music (`loft`: A minor, quick, pizzicato and bells) not tuned by ear.
 
 ## Design decisions and why
 - **Crafting** (`tools/content/craft_content.gd`):
@@ -1391,6 +1424,8 @@ slams, and the ranger never beat it on what potions were left. The Drain's rows 
 are from before that easing (the mage was run again: 37 s).
 
 ## Known issues / weak spots
+- The Stormloft: only bots have played it; its floor reads as brick; the mage bot loses the Ram or the Bolt
+  on some seeds and wins the retry.
 - The Skyfold: only bots have played it and the music was not heard by ear. Island edges read a bit like lake
   shores (no rock underside under them); three of its fishing boxes are smaller than asked.
 - The Unsinkable and the Drain: only bots have played them, and their music was not heard by ear. The ranger at the

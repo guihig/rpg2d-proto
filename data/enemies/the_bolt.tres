@@ -1,0 +1,95 @@
+[gd_resource type="Resource" script_class="BossData" format=3]
+
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="1_7wfwe"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_q7cnl"]
+[ext_resource type="Resource" path="res://data/patterns/sig_the_bolt_leap.tres" id="3_mc338"]
+[ext_resource type="Resource" path="res://data/patterns/bolt_forks.tres" id="3_uvhea"]
+[ext_resource type="Resource" path="res://data/loot_tables/the_bolt.tres" id="4_mc338"]
+[ext_resource type="Resource" path="res://data/patterns/sig_the_bolt_sweep.tres" id="4_uvyyb"]
+[ext_resource type="Resource" path="res://data/patterns/sig_the_bolt_bloom.tres" id="5_ttn3i"]
+[ext_resource type="Resource" path="res://data/patterns/bolt_flash.tres" id="5_uvyyb"]
+[ext_resource type="Script" path="res://src/entities/enemies/boss/boss_data.gd" id="6_ttn3i"]
+[ext_resource type="Resource" path="res://data/patterns/bolt_arc.tres" id="7_4xinr"]
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="8_ktj10"]
+
+[sub_resource type="Resource" id="Resource_4xinr"]
+script = ExtResource("1_7wfwe")
+id = &"the_bolt_leap"
+display_name = "Ground Strike"
+kind = 3
+cast_time = 0.7
+interruptible = false
+
+[sub_resource type="Resource" id="Resource_ktj10"]
+script = ExtResource("1_7wfwe")
+id = &"the_bolt_sweep"
+display_name = "Chain Lightning"
+kind = 3
+cast_time = 0.7
+interruptible = false
+
+[sub_resource type="Resource" id="Resource_xfdru"]
+script = ExtResource("1_7wfwe")
+id = &"the_bolt_bloom"
+display_name = "Ball Lightning"
+kind = 3
+cast_time = 0.7
+interruptible = false
+
+[sub_resource type="Resource" id="Resource_gu2qh"]
+script = ExtResource("8_ktj10")
+max_hp = 95400
+attack = 26
+defense = 26
+move_speed = 26.0
+crit_chance = 0.0
+
+[resource]
+script = ExtResource("6_ttn3i")
+title = "The Bolt That Stayed"
+phase_thresholds = PackedFloat32Array(0.66, 0.33)
+phase_attacks = Array[PackedStringArray]([PackedStringArray("ring", "leap", "fan", "hazard", "slam"), PackedStringArray("charge", "leap", "spiral", "sweep", "hazard", "ring", "slam"), PackedStringArray("hazard", "leap", "spiral", "sweep", "ring", "bloom", "charge", "fan", "slam")])
+phase_cooldowns = PackedFloat32Array(1.008, 0.828, 0.684)
+phase_speed_bonus = PackedFloat32Array(0, 0.1, 0.25)
+casts = Dictionary[StringName, ExtResource("1_7wfwe")]({
+&"bloom": SubResource("Resource_xfdru"),
+&"leap": SubResource("Resource_4xinr"),
+&"sweep": SubResource("Resource_ktj10")
+})
+combo = PackedInt32Array(1, 2, 3)
+strafe = PackedFloat32Array(0, 0.45, 0.6)
+last_stand_below = 0.15
+armor_share = 0.5
+fan_pattern = ExtResource("3_uvhea")
+ring_pattern = ExtResource("5_uvyyb")
+spiral_pattern = ExtResource("7_4xinr")
+extra_patterns = Dictionary[StringName, ExtResource("2_q7cnl")]({
+&"bloom": ExtResource("5_ttn3i"),
+&"leap": ExtResource("3_mc338"),
+&"sweep": ExtResource("4_uvyyb")
+})
+slam_radius = 60.0
+slam_damage = 40
+slam_windup = 0.9
+charge_speed = 240.0
+charge_windup = 0.75
+charge_time = 0.5
+charge_damage = 36
+hazard_count = 5
+hazard_radius = 22.0
+hazard_lasts = 1.4
+hazard_damage = 23
+hazard_spread = 84.0
+hazard_tint = Color(0.62, 0.82, 1, 1)
+hazard_region = Rect2(320, 3152, 32, 32)
+id = &"the_bolt"
+display_name = "The Bolt That Stayed"
+stats = SubResource("Resource_gu2qh")
+xp = 3070
+skill_xp_scale = 0.25
+level = 43
+loot_table = ExtResource("4_mc338")
+gold_min = 980
+gold_max = 1400
+aggro_range = 400.0
+leash_range = 9999.0

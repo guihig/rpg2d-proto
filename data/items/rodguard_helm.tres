@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_sxrpv"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_75248"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_8okgp"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_wrtwk"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tuvct"]
+atlas = ExtResource("2_75248")
+region = Rect2(256, 4416, 16, 16)
+
+[sub_resource type="Resource" id="Resource_7teah"]
+script = ExtResource("3_8okgp")
+stat = &"defense"
+flat = 56.0
+
+[sub_resource type="Resource" id="Resource_qhajt"]
+script = ExtResource("3_8okgp")
+stat = &"max_hp"
+flat = 69.0
+
+[resource]
+script = ExtResource("4_wrtwk")
+slot = 3
+modifiers = Array[ExtResource("3_8okgp")]([SubResource("Resource_7teah"), SubResource("Resource_qhajt")])
+affix_pool = ExtResource("1_sxrpv")
+look = &"rodguard_helm"
+set_id = &"rodguard"
+tier = 6
+dropped_by = "the Thunder Ram"
+id = &"rodguard_helm"
+display_name = "Rodguard Helm"
+icon = SubResource("AtlasTexture_tuvct")
+rarity = 3
+value = 900
+description = "Copper, with a spike on top to take the strike instead of you. Mostly it does."

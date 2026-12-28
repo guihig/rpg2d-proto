@@ -265,4 +265,11 @@ const RIGS: Dictionary = {
 	&"driftray": {"kind": "bat"},
 	&"windcaller":
 	{"kind": "folk", "motes": "cu", "sleeve": "bBB", "hand": "BB", "legs": "b1", "boots": "bB"},
+	# The Stormloft (loft.txt)
+	&"coilwarden": {"kind": "folk", "sleeve": "ljj", "hand": "eE", "legs": "ml", "boots": "7m"},
+	&"sparkslinger":
+	{"kind": "folk", "motes": "zw", "sleeve": "bBB", "hand": "eE", "legs": "Kb", "boots": "Kb"},
+	&"stormsinger":
+	{"kind": "folk", "motes": "cw", "sleeve": "K22", "hand": "eE", "legs": "K2", "boots": "K2"},
+	&"gustlet": {"kind": "blob"},
 }

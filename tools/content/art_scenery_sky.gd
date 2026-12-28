@@ -488,9 +488,20 @@ func _storm_rod() -> Image:
 		var half: float = 1.0 + (y - 10) * 0.09
 		for x: int in range(ceili(40 - half), floori(40 + half) + 1):
 			_dot(image, x, y, Color("c87a3a") if x < 40 else Color("8a4a24"))
-	for y: int in [30, 52, 74]:
+	for y: int in [30, 52]:
 		_lamp(image, Vector2(40, y), 3.6, SPARK)
 	_lamp(image, Vector2(40, 8), 4.0, SPARK)
+	# The housing at its foot, where the rodkeepers go in (the Stormloft's door).
+	for y: int in range(64, 96):
+		var half: float = 15.0 if y > 70 else 15.0 - (70 - y) * 1.4
+		for x: int in range(ceili(40 - half), floori(40 + half) + 1):
+			var lit: bool = x < 40 - half * 0.3
+			_dot(image, x, y, Color("c87a3a") if lit else Color("9a5a2c"))
+	for x: int in range(25, 56):
+		_dot(image, x, 74, Color("6a3a1c"))
+		_dot(image, x, 86, Color("6a3a1c"))
+	_door(image, Rect2i(34, 76, 12, 20), "bark")
+	_lamp(image, Vector2(40, 68), 2.6, SPARK)
 	_outline(image, _color("stormslate", 0))
 	return image
 

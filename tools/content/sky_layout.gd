@@ -293,6 +293,12 @@ const PATHS: Array[Dictionary] = [
 		"points": [Vector2(120, 4), Vector2(132, -8), Vector2(142, -20), Vector2(151, -33)],
 		"width": 1.8
 	},
+	# Round to the Rod's door: the Stormloft.
+	{
+		"points": [Vector2(146, -8), Vector2(152, -8), Vector2(156, -9)],
+		"width": 1.4,
+		"straight": true
+	},
 	# Over the Zenith bridge.
 	{"points": [Vector2(151, -33), Vector2(151, -53)], "width": 1.8, "straight": true},
 	# Up to Sunstep.
@@ -429,7 +435,17 @@ const SIGNS: Array[Vector2i] = [
 	Vector2i(138, -22),
 	Vector2i(136, 28)
 ]
-const ENTRANCES: Array[Dictionary] = []
+const ENTRANCES: Array[Dictionary] = [
+	{
+		"name": "LoftEntrance",
+		"cell": Vector2i(156, -12),
+		"scene": "res://src/world/dungeons/loft.tscn",
+		"spawn": "FromHub",
+		"outside": "FromLoft",
+		"title": "The Stormloft",
+		"house": &"storm_rod",
+	},
+]
 
 const WAYSTONES: Array[Dictionary] = [
 	{"id": &"kitewharf", "cell": Vector2i(22, 14), "title": "Kitewharf Waystone", "known": true},
@@ -845,6 +861,7 @@ const SPAWNS: Dictionary[String, Vector2] = {
 	"Default": Vector2(13, 11),
 	"Revive": Vector2(21, 15),
 	"Harbor": Vector2(-13, 10),
+	"FromLoft": Vector2(156, -10),
 }
 const NPCS: Array[Dictionary] = Folk.NPCS
 const PLAYER_START: Vector2 = Vector2(216, 184)

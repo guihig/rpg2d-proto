@@ -88,7 +88,10 @@ const BOSSES: Array[StringName] = [
 	&"the_valve",
 	&"the_murmur",
 	&"clot_king",
-	&"the_stowaway"
+	&"the_stowaway",
+	&"jarred_gale",
+	&"thunder_ram",
+	&"the_bolt"
 ]
 const CLASSES: Array[StringName] = [&"warrior", &"ranger", &"mage", &"rogue", &"summoner", &"druid"]
 ## Set -> [pieces, bosses they come from].
@@ -236,6 +239,7 @@ func test_boss_items_name_their_boss_and_drop_nowhere_else() -> void:
 			+ 19
 			+ 19
 			+ 51
+			+ 19
 		)
 	)
 	for item: ItemData in ItemDB.all_items():

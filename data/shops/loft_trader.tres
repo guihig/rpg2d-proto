@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="ShopData" format=3]
+
+[ext_resource type="Script" path="res://src/items/shop/shop_data.gd" id="1_s1r6f"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_un6ng"]
+[ext_resource type="Resource" path="res://data/items/plain_arrow.tres" id="3_ey0c8"]
+[ext_resource type="Resource" path="res://data/items/barbed_arrow.tres" id="4_ch2ox"]
+[ext_resource type="Resource" path="res://data/items/marrow_tonic.tres" id="5_l53vd"]
+[ext_resource type="Resource" path="res://data/items/cloud_tonic.tres" id="6_8low0"]
+[ext_resource type="Resource" path="res://data/items/sunlit_draught.tres" id="7_lvdvh"]
+[ext_resource type="Resource" path="res://data/items/salt.tres" id="8_8low0"]
+[ext_resource type="Resource" path="res://data/items/flour.tres" id="9_lvdvh"]
+[ext_resource type="Resource" path="res://data/items/egg.tres" id="10_llcvg"]
+[ext_resource type="Resource" path="res://data/items/onion.tres" id="11_tmk85"]
+[ext_resource type="Resource" path="res://data/items/spices.tres" id="12_j2k81"]
+
+[resource]
+script = ExtResource("1_s1r6f")
+id = &"loft_trader"
+display_name = "Strake's Jars & Tonics"
+greeting = "Tonics for the climb and jars for what you catch. Don't open the blue ones."
+stock = Array[ExtResource("2_un6ng")]([ExtResource("3_ey0c8"), ExtResource("4_ch2ox"), ExtResource("5_l53vd"), ExtResource("6_8low0"), ExtResource("7_lvdvh"), ExtResource("8_8low0"), ExtResource("9_lvdvh"), ExtResource("10_llcvg"), ExtResource("11_tmk85"), ExtResource("12_j2k81")])

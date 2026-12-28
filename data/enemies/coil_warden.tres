@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Resource" path="res://data/loot_tables/coil_warden.tres" id="1_yuret"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_8dwsx"]
+[ext_resource type="Script" path="res://src/entities/enemies/enemy_data.gd" id="3_ivapt"]
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="4_p65bt"]
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="5_a6747"]
+
+[sub_resource type="Resource" id="Resource_kbo1k"]
+script = ExtResource("5_a6747")
+max_hp = 2791
+attack = 75
+defense = 43
+move_speed = 45.0
+crit_chance = 0.0
+
+[resource]
+script = ExtResource("3_ivapt")
+id = &"coil_warden"
+display_name = "Coil Warden"
+voice = &"folk"
+stats = SubResource("Resource_kbo1k")
+xp = 269
+skill_xp_scale = 0.06
+level = 42
+loot_table = ExtResource("1_yuret")
+gold_min = 62
+gold_max = 112
+gold_chance = 0.55
+aggro_range = 118.0
+leash_range = 240.0
+attack_range = 74.0
+attack_cooldown = 1.45
+steady = true

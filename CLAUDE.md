@@ -149,7 +149,7 @@ folder. One-off tools: `nix shell nixpkgs#xvfb-run`, `nix shell --inputs-from . 
   `godot --headless -s tools/build_world.gd [-- <hearthlands|amberlands|midwater|skerrows|greenmaw|russet_marches|rimelands|undertide|duskmere|brass_reach|giantsfall|skyfold>]` (writes the land's map,
   scene, `data/zones/` and map picture; then `godot --headless --import`)
   · Dungeons:
-  `godot --headless -s tools/build_dungeons.gd [-- <burrows|hollow|heart|cistern|tombs|belfry|gullet|hive|vault|kiln|barrow|hall|breath|winter|liner|drain|chrysalis|noonfall|lantern|assembly|firebox|well|eye|dark>]`
+  `godot --headless -s tools/build_dungeons.gd [-- <burrows|hollow|heart|cistern|tombs|belfry|gullet|hive|vault|kiln|barrow|hall|breath|winter|liner|drain|chrysalis|noonfall|lantern|assembly|firebox|well|eye|dark|loft>]`
 - Content: `godot --headless -s tools/build_content.gd` (OVERWRITES `data/`; normally edit the
   .tres instead)
 - Top-down bot: `godot --headless --path . -s tools/autoplay.gd -- <secs> <class> [hub|meadow|wood|mire|ridge|coast|palms|dunes|mesa|drift|kelp|bell|storm|fern|bloom|drum|thunder|apple|banner|crow|crown|pine|glass|stair|summit|coral|pearl|wreck|trench|lamp|moth|shard|hush|cog|smoke|works|boiler|rib|moor|skull|pit|kite|cloud|tempest|zenith|blue] [noecho] [noskills] [nointerrupt] [notalents] [build=<talent key>,..] [lv<N>] [gear=<0-4>] [gather] [fish] [night|dusk]`
@@ -158,7 +158,7 @@ folder. One-off tools: `nix shell nixpkgs#xvfb-run`, `nix shell --inputs-from . 
   22:00, `dusk` at 19:00; it casts class skills when they fit and prints `skills=`,
   `noskills` turns that off; hunters carry 500 arrows (`arrows=<N>`), melee
   classes shoot on the way in (`noshoot`: never); `gear=4` wears a full legendary set in hunt modes)
-- Dungeon bot: `godot --headless --path . --fixed-fps 60 -s tools/autoplay_dungeon.gd -- <secs> <class> [burrows|hollow|heart|cistern|tombs|belfry|gullet|hive|vault|kiln|barrow|hall|breath|winter|liner|drain|chrysalis|noonfall|lantern|assembly|firebox|well|eye|dark] [route=<boss>,..] [at=<boss>] [lv<N>] [gear=<0-4>] [seed=<N>]`
+- Dungeon bot: `godot --headless --path . --fixed-fps 60 -s tools/autoplay_dungeon.gd -- <secs> <class> [burrows|hollow|heart|cistern|tombs|belfry|gullet|hive|vault|kiln|barrow|hall|breath|winter|liner|drain|chrysalis|noonfall|lantern|assembly|firebox|well|eye|dark|loft] [route=<boss>,..] [at=<boss>] [lv<N>] [gear=<0-4>] [seed=<N>]`
   (walks from boss to boss; prints each fight's length, deaths and drops; `at` starts at one
   boss's door; level, gear and potions default to what fits the dungeon; a full clear takes
   100–350 game seconds, about 15 real ones)
@@ -184,10 +184,10 @@ Milestones 0–2 are done. Milestone 3 (vertical slice) is mostly done:
   marsh, Mirestead, ambushing lurkers) east of it and Ashen Ridge (7–9, ash and lava,
   Emberwatch, the Obsidian Gate) north of the marsh: one seamless map with respawning
   enemy camps, waystones, landmarks and cave entrances, and a world map (M) with fast
-  travel between found waystones (Z or the wheel zooms out to every land on the sea chart); twenty-four open dungeons as instances, each with a village,
+  travel between found waystones (Z or the wheel zooms out to every land on the sea chart); twenty-five open dungeons as instances, each with a village,
   camps and lieutenants in any order before a last boss (the Burrows, levels 2–4, three
   bosses; the Hollow, 4–6, four; the Warden's Heart raid, 8–9, four, one run per in-game
-  day; in the Amberlands the Sunken Cistern, 11–12, three, and the Hourglass Tombs, 13–14, four, and the Kiln raid, 15–16, four, also one run a day; in the Skerrows the Drowned Belfry, 8–9, three, and the Gullet, 11–12, four; in the Greenmaw the Honeyed Door, 9–10, three, and the Rootvault, 15–16, four; in the Russet Marches the Muster Barrow, 18–19, three, and the Crownless Hall, 24–25, four; in the Rimelands the Breathing Hole, 20–21, three, and the Long Winter raid, 25–26, four, one run a day; in the Undertide the Unsinkable, 25–26, three, and the Drain, 28–29, four; in the Duskmere the Chrysalis, 26–27, three, Noonfall, 29–30, four, and the Last Lantern raid, 32–33, four, one run a day; in the Brass Reach the Assembly, 33–34, three, and the Firebox, 36–37, four; in Giantsfall the Marrow Well, 35–36, three, Behind the Eye, 38–39, four, and the Beating Dark raid, 39–40, four, one run a day). Melee swings cut enemy bullets; kiting enemies back off slower. Herb
+  day; in the Amberlands the Sunken Cistern, 11–12, three, and the Hourglass Tombs, 13–14, four, and the Kiln raid, 15–16, four, also one run a day; in the Skerrows the Drowned Belfry, 8–9, three, and the Gullet, 11–12, four; in the Greenmaw the Honeyed Door, 9–10, three, and the Rootvault, 15–16, four; in the Russet Marches the Muster Barrow, 18–19, three, and the Crownless Hall, 24–25, four; in the Rimelands the Breathing Hole, 20–21, three, and the Long Winter raid, 25–26, four, one run a day; in the Undertide the Unsinkable, 25–26, three, and the Drain, 28–29, four; in the Duskmere the Chrysalis, 26–27, three, Noonfall, 29–30, four, and the Last Lantern raid, 32–33, four, one run a day; in the Brass Reach the Assembly, 33–34, three, and the Firebox, 36–37, four; in Giantsfall the Marrow Well, 35–36, three, Behind the Eye, 38–39, four, and the Beating Dark raid, 39–40, four, one run a day; in the Skyfold the Stormloft, 42–43, three). Melee swings cut enemy bullets; kiting enemies back off slower. Herb
   patches (one herb per zone, Herbalism) regrow after picking, ore veins (Mining) after three
   minutes, and each dungeon has rich veins, there once a run.
   Day and night on the world clock (20-minute days): darker nights with a lantern and
@@ -251,7 +251,8 @@ Milestones 0–2 are done. Milestone 3 (vertical slice) is mostly done:
   stash, forge, cauldron, workbench) around the Tether, the Kite Isles, the Cloud Gardens, the Tempest Stair, Zenith and the
   Open Blue, sixteen enemies, 18 quests, five herbs, four fish, zephyrite (Mining 43), and the first 79 pieces of tier 6 gear
   (`sky_content.gd`, `sky_items.gd`, `GearLooksSky`, `sky_folk.gd`; town: `kitewharf_painter.gd`; scenery: `art_scenery_sky.gd`).
-  The sky is water on its own atlas row (layout `SEA_ROW`); clouds drift over it (`ZoneData.clouds`, `ZoneClouds`).
+  The sky is water on its own atlas row (layout `SEA_ROW`); clouds drift over it (`ZoneData.clouds`, `ZoneClouds`). Its first
+  dungeon, the Stormloft (`loft`, door: the rod, `storm_rod`, on the Tempest Stair), has 19 pieces of tier 6 gear (`loft_items.gd`, looks in `GearLooksLoft`).
 - **Midwater:** the safe harbor island where all ships meet (shop, stash, forge, cauldron, inn,
   lighthouse, two quests). Level cap 50; the plan for the rest is in `docs/OPEN_WORLD.md`.
 
@@ -282,14 +283,14 @@ Key hooks:
   ship's `SeaChartScreen` both draw through `ChartArt` (lands placed by `Lands.ALL` "chart").
   Dungeon and raid doors are marked on the map and the minimap (`InstanceMark`, hover for name, kind and levels):
   the land builder writes `TravelGate.instance_levels` and `raid` from the dungeon's layout (`LEVELS`, `DAILY`).
-- **Open dungeons** (Burrows, Hollow, Heart, Cistern, Tombs, Belfry, Gullet, Hive, Vault, Kiln, Barrow, Hall, Breath, Winter, Liner, Drain, Chrysalis, Noonfall, Lantern, Assembly, Firebox, Well, Eye, Dark): `OpenDungeon` + `BossLair`, `SealGate`, `DungeonProp`, `Nest`,
+- **Open dungeons** (Burrows, Hollow, Heart, Cistern, Tombs, Belfry, Gullet, Hive, Vault, Kiln, Barrow, Hall, Breath, Winter, Liner, Drain, Chrysalis, Noonfall, Lantern, Assembly, Firebox, Well, Eye, Dark, Loft): `OpenDungeon` + `BossLair`, `SealGate`, `DungeonProp`, `Nest`,
   `GroundHazard`. Everything placed is in `tools/content/<id>_layout.gd` (areas, ways, lairs,
   camps, folk, props; a prop that overlaps another or a wall fails the build), built by
   `open_dungeon_builder.gd` through build_dungeons. Enemies, bosses, shop and quests:
   `<id>_content.gd` (shared helpers: `dungeon_content.gd`); items, sets and who drops what:
   `<id>_items.gd` (`dungeon_gear.gd`); props: `dungeon_props.gd`. `DAILY` in a layout makes the
-  run renew with the in-game day (the raids) instead of at the stone; `THEME` (cave, cistern, tomb, belfry, gullet, hive, vault, kiln, barrow, hall, breath, winter, liner, drain, chrysalis, noonfall, lantern, assembly, firebox, well, eye) picks
-  the stone and floors (`THEMES` in the builder), `LIQUID` (water, lava, bile, honey, sap, wine, lake) what fills the pools. A region with a fifth entry `"room"` is a straight-walled room; floor `rug` lays a carpet in it. What is dead is saved
+  run renew with the in-game day (the raids) instead of at the stone; `THEME` (cave, cistern, tomb, belfry, gullet, hive, vault, kiln, barrow, hall, breath, winter, liner, drain, chrysalis, noonfall, lantern, assembly, firebox, well, eye, loft) picks
+  the stone and floors (`THEMES` in the builder), `LIQUID` (water, lava, bile, honey, sap, wine, lake, sky) what fills the pools. A theme can sit in the right half of the atlas (a column in `THEMES`; tileset `WIDE` rows). A region with a fifth entry `"room"` is a straight-walled room; floor `rug` lays a carpet in it. What is dead is saved
   per run in `Character.dungeon_runs` (`DungeonRuns`). A boss's `LootTable.personal` drops exactly
   one listed item the class can use; `EquipmentData.dropped_by` keeps it out of every other
   drop. A new dungeon's content and items also need a row in `tools/content/dungeon_list.gd`. M shows `DungeonMapScreen` (bosses and their loot).
@@ -441,7 +442,7 @@ Key hooks:
 - **Boss art:** solid models (`tools/content/boss_models_*.gd`, `BossCanvas`, `BossPose`) drawn from
   three views into one sheet per boss (`assets/sprites/bosses/<id>.png`, `BossSheet.path`) by build_bosses; layout in `BossSheet`, played by `BossAnimator`
   (also `rear`, `charge`, `release`, `roar`). A new boss needs a model and a row in `BossSheet`.
-- **Gear pool:** 1451 pieces, common to legendary (628 of them only from dungeon bosses, 269 of tier 2, 300 of tier 3, 168 of tier 4, 262 of tier 5, 79 of tier 6, 30 leather ones only from workbenches). Weapons and drop chances per rarity:
+- **Gear pool:** 1470 pieces, common to legendary (647 of them only from dungeon bosses, 269 of tier 2, 300 of tier 3, 168 of tier 4, 262 of tier 5, 98 of tier 6, 30 leather ones only from workbenches). Weapons and drop chances per rarity:
   `tools/content/weapon_content.gd` (`gear` table for early zones, `gear_fine` from level 5).
   Legendaries have a power: `EquipmentData.specials` (the same names talents use; worn gear is
   added into `TalentBook.value`) + `power_text`, and `made_for` a class (drops lean to it,
@@ -452,6 +453,6 @@ Key hooks:
   `legendary_sets.gd`); the build writes `EquipmentData.set_id`. Shown by `ItemTooltip.set_lines`.
 
 Next (from the roadmap):
-- The Skyfold's dungeons and raid; the lands to 50 (the Everburn, the Unwritten) and an ending: see "Lands" in `docs/OPEN_WORLD.md`.
+- The Skyfold's second dungeon and raid; the lands to 50 (the Everburn, the Unwritten) and an ending: see "Lands" in `docs/OPEN_WORLD.md`.
 - Audio: tune by ear; art follow-ups.
 - Talent wheel follow-ups: saved builds; the mage in the raid.

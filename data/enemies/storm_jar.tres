@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Resource" path="res://data/loot_tables/storm_jar.tres" id="1_pn2yq"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_4e0jt"]
+[ext_resource type="Script" path="res://src/entities/enemies/enemy_data.gd" id="3_dvytw"]
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="4_g3bv0"]
+[ext_resource type="Resource" path="res://data/spells/jar_cracking.tres" id="5_4e0jt"]
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="5_06rlj"]
+
+[sub_resource type="Resource" id="Resource_tlmd8"]
+script = ExtResource("5_06rlj")
+max_hp = 2584
+attack = 0
+defense = 24
+move_speed = 0.0
+crit_chance = 0.0
+
+[resource]
+script = ExtResource("3_dvytw")
+id = &"storm_jar"
+display_name = "Storm Jar"
+roles = 4
+voice = &"stone"
+stats = SubResource("Resource_tlmd8")
+xp = 220
+skill_xp_scale = 0.07
+level = 42
+loot_table = ExtResource("1_pn2yq")
+gold_chance = 0.0
+aggro_range = 150.0
+spells = Array[ExtResource("4_g3bv0")]([ExtResource("5_4e0jt")])

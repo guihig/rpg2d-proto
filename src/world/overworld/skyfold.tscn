@@ -1567,6 +1567,15 @@ script = ExtResource("rest")
 position = Vector2(2616.0, 1192.0)
 script = ExtResource("rest")
 
+[node name="LoftEntrance" parent="World" instance=ExtResource("gate")]
+position = Vector2(2504.0, -184.0)
+target_scene = "res://src/world/dungeons/loft.tscn"
+target_spawn = &"FromHub"
+prompt = "Enter"
+title = "The Stormloft"
+behind = false
+instance_levels = Vector2i(42, 43)
+
 [node name="Ferry" parent="World" instance=ExtResource("gate")]
 position = Vector2(-232.0, 152.0)
 script = ExtResource("ferry")
@@ -1589,6 +1598,9 @@ position = Vector2(344.0, 248.0)
 
 [node name="Harbor" type="Marker2D" parent="Spawns"]
 position = Vector2(-200.0, 168.0)
+
+[node name="FromLoft" type="Marker2D" parent="Spawns"]
+position = Vector2(2504.0, -152.0)
 
 [node name="WaystoneKitewharf" type="Marker2D" parent="Spawns"]
 position = Vector2(360.0, 248.0)

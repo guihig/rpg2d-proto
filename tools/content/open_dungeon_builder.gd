@@ -25,7 +25,8 @@ const ASH_ROW: int = 38
 ## What pools can hold (layout.LIQUID) -> its terrain row.
 const SAND_ROW: int = 86
 ## Stone of their own for some dungeons (layout.THEME; art_terrain.gd THEMES):
-## [floor, floor with specks, rock, cliff rock, rock row, cobble row].
+## [floor, floor with specks, rock, cliff rock, rock row, cobble row, and the column the
+## rock and cobbles start at if not 0].
 const THEMES: Dictionary[String, Array] = {
 	"cave":
 	[
@@ -216,11 +217,28 @@ const THEMES: Dictionary[String, Array] = {
 		273,
 		274,
 	],
+	"loft":
+	[
+		Vector2i(19, 491),
+		Vector2i(20, 491),
+		[Vector2i(16, 491), Vector2i(18, 491)],
+		Vector2i(17, 491),
+		487,
+		488,
+		16,
+	],
 }
 ## Themes that are houses: a carpet in every lair.
 const CARPETED: Array[String] = ["hall", "winter", "liner"]
 const LIQUID_ROWS: Dictionary[String, int] = {
-	"water": 37, "lake": 24, "lava": 39, "bile": 171, "honey": 225, "sap": 226, "wine": 289
+	"water": 37,
+	"lake": 24,
+	"sky": 277,
+	"lava": 39,
+	"bile": 171,
+	"honey": 225,
+	"sap": 226,
+	"wine": 289
 }
 ## Liquids that glow.
 const POOL_LIGHTS: Dictionary[String, Color] = {
@@ -248,7 +266,8 @@ const PIC_LIQUIDS: Dictionary[String, Color] = {
 	"bile": Color("8fbf3f"),
 	"honey": Color("f0a838"),
 	"sap": Color("5fb0ec"),
-	"wine": Color("b8365a")
+	"wine": Color("b8365a"),
+	"sky": Color("8fc0ec")
 }
 const PIC_LAIR: Color = Color("9a5560")
 const PIC_FLOORS: Dictionary[String, Color] = {
@@ -586,6 +605,7 @@ func _save_map() -> Error:
 	var blockers: TileMapLayer = _layer(root, "Blockers")
 	for cell: Vector2i in water:
 		blockers.set_cell(cell, 0, BLOCK_FULL)
+	var column: int = theme[6] if theme.size() > 6 else 0
 	var moss: Dictionary = {}
 	var ash: Dictionary = {}
 	var sand: Dictionary = {}
@@ -593,19 +613,19 @@ func _save_map() -> Error:
 	_cover(moss, ash, cobbles)
 	_cover_sand(sand)
 	for entry: Array in [
-		["Moss", moss, MOSS_ROW, 1],
-		["Ash", ash, ASH_ROW, 1],
-		["Cobbles", cobbles, theme[5], Terrain.VARIANTS],
-		["Sand", sand, SAND_ROW, Terrain.VARIANTS],
-		["Water", water, LIQUID_ROWS[layout.LIQUID], 1],
-		["Rock", rock, theme[4], Terrain.VARIANTS],
+		["Moss", moss, MOSS_ROW, 1, 0],
+		["Ash", ash, ASH_ROW, 1, 0],
+		["Cobbles", cobbles, theme[5], Terrain.VARIANTS, column],
+		["Sand", sand, SAND_ROW, Terrain.VARIANTS, 0],
+		["Water", water, LIQUID_ROWS[layout.LIQUID], 1, 0],
+		["Rock", rock, theme[4], Terrain.VARIANTS, column],
 	]:
 		if entry[0] == "Sand" and sand.is_empty():
 			continue
 		var layer: TileMapLayer = Terrain.make_layer(entry[0], _tile_set)
 		root.add_child(layer)
 		layer.owner = root
-		Terrain.paint(layer, entry[1], entry[2], bounds, entry[3])
+		Terrain.paint(layer, entry[1], entry[2], bounds, entry[3], entry[4])
 		if entry[0] == "Water" and layout.LIQUID == "lava":
 			# Lava gives its own light.
 			var glow: CanvasItemMaterial = CanvasItemMaterial.new()

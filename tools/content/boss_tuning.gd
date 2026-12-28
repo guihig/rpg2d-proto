@@ -178,6 +178,10 @@ const SIGNATURES: Dictionary[StringName, Array] = {
 	[["lines", "Teeth in the Dark"], ["leap", "From Under the Bed"], ["volley", "Scream"]],
 	&"the_long_fall":
 	[["leap", "Hit the Ground"], ["sweep", "Turning Over"], ["bloom", "Pieces of Sky"]],
+	&"jarred_gale": [["mines", "Little Squalls"], ["wall", "Gale Force"], ["bloom", "Burst Jar"]],
+	&"thunder_ram": [["leap", "Butt"], ["lines", "Forked Horns"], ["volley", "Hailstones"]],
+	&"the_bolt":
+	[["leap", "Ground Strike"], ["sweep", "Chain Lightning"], ["bloom", "Ball Lightning"]],
 	&"the_iris": [["lines", "Stare"], ["volley", "Blink"], ["bloom", "Dilate"]],
 	&"old_grudge":
 	[["leap", "Hold It Against You"], ["wall", "Bad Blood"], ["mines", "Old Wounds"]],

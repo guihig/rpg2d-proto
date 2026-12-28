@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_6syfg"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_d04np"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_c40i5"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_pr703"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3wb01"]
+atlas = ExtResource("2_d04np")
+region = Rect2(256, 3184, 16, 16)
+
+[sub_resource type="Resource" id="Resource_dxhqa"]
+script = ExtResource("3_c40i5")
+stat = &"attack"
+flat = 91.0
+
+[sub_resource type="Resource" id="Resource_066ec"]
+script = ExtResource("3_c40i5")
+stat = &"crit_chance"
+flat = 0.069
+
+[sub_resource type="Resource" id="Resource_id86u"]
+script = ExtResource("3_c40i5")
+stat = &"max_hp"
+flat = 57.0
+
+[resource]
+script = ExtResource("4_pr703")
+weapon_type = &"sword"
+modifiers = Array[ExtResource("3_c40i5")]([SubResource("Resource_dxhqa"), SubResource("Resource_066ec"), SubResource("Resource_id86u")])
+affix_pool = ExtResource("1_6syfg")
+tier = 6
+dropped_by = "the Thunder Ram"
+id = &"rodblade"
+display_name = "Rodblade"
+icon = SubResource("AtlasTexture_3wb01")
+rarity = 3
+value = 900
+description = "Cut from the tip of an old lightning rod. Strike it on anything and it sparks."

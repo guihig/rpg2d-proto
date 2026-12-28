@@ -664,6 +664,13 @@ const SPELLS: Dictionary[StringName, Array] = {
 		["sleeptalk", "Sleeptalk", BOLTS, 1.0, 0.0, {"pattern": "dream_murmur"}],
 	],
 	&"marrow_bud": [["bud_bursting", "Bursting", SPECIAL, 1.8, 0.0, {}]],
+	&"stormsinger":
+	[
+		["calm_weather", "Calm Weather", MEND, 1.9, 9.0, {"heal_share": 0.6, "reach": 140.0}],
+		["squall", "Squall", BOLTS, 1.6, 6.0, {"pattern": "singer_squall"}],
+		["storm_hum", "Hum", BOLTS, 1.0, 0.0, {"pattern": "storm_hum"}],
+	],
+	&"storm_jar": [["jar_cracking", "Cracking", SPECIAL, 1.8, 0.0, {}]],
 	&"memory_monk":
 	[
 		["fond_memory", "Fond Memory", MEND, 1.9, 9.0, {"heal_share": 0.6, "reach": 140.0}],

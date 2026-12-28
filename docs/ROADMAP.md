@@ -241,7 +241,11 @@ Plan: "Lands" in `docs/OPEN_WORLD.md`.
   five regions (the Kite Isles, the Cloud Gardens, the Tempest Stair, Zenith, the Open Blue), sixteen enemies,
   18 quests, five herbs, four fish, four dishes, zephyrite, a garden plot, drifting cloud shadows, music, and the
   first 79 pieces of tier 6 gear
-- [ ] The Skyfold's dungeons and its raid, the Eye of the Storm
+- [x] The Stormloft (42–43), the Skyfold's first dungeon, inside the great lightning rod: the Coilhouse (the
+  rodkeepers), three bosses (the Jarred Gale, the Thunder Ram; the Bolt That Stayed behind the Copper Door,
+  which either opens), four enemies and their storm jar, three quests, 19 pieces of tier 6 gear, two sets, a
+  board floor with gaps onto the sky, music; its door is the rod on the Tempest Stair
+- [ ] The Skyfold's second dungeon and its raid, the Eye of the Storm
 - [ ] The Everburn and the Unwritten (to 50), and an ending
 
 ## Professions and camps ← also current

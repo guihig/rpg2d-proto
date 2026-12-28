@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_xd8xu"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_kgugl"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="3_urceh"]
+
+[sub_resource type="Resource" id="Resource_niq0s"]
+script = ExtResource("1_xd8xu")
+target = &"the_bolt"
+label = "The Bolt That Stayed grounded"
+
+[resource]
+script = ExtResource("3_urceh")
+id = &"loft_3_bolt"
+title = "Grounding"
+giver = "Loftmaster Ivo Brand"
+objectives = Array[ExtResource("1_xd8xu")]([SubResource("Resource_niq0s")])
+requires = Array[StringName]([&"loft_2_two"])
+offer_lines = PackedStringArray("A rod is meant to take the lightning down to the ground. That\'s all it is for.", "One bolt never went. It stayed at the top in the coil cage, and every storm feeds it.", "Ground it. Then the rod works again, and the Stair stops getting struck every night.")
+reminder_lines = PackedStringArray("Through the Copper Door, past the Catwalk, up to the Top of the Rod.")
+complete_lines = PackedStringArray("I felt it go. Down the rod and into the sea, every bit of it. Thank you.", "Take this. It was in the cage, where the bolt had been sitting all this time.")
+reward_gold = 4600
+reward_xp = 16000
+reward_gear_rarity = 3
+reward_gear_tier = 6

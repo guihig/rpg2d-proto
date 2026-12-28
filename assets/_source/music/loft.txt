@@ -1,0 +1,42 @@
+# The Stormloft: floor on floor of old boards inside the rod, storms in jars, and at the top a
+# bolt that never went down; quick and tense, the rod ringing like a bell when it is struck
+bpm 112
+beats 4
+room 0.6 0.35
+play I A B A C
+voice beat kit vol=-15
+voice low bass vol=-12 oct=1
+voice pulse pizz vol=-16 pan=-0.2 oct=3
+voice ring bell vol=-17 pan=0.2 oct=4 echo=0.3
+voice pad strings vol=-20 fold=c3
+voice lead horn vol=-13 pan=0.1 echo=0.3
+
+part I
+chords Am | F | Am | E
+beat@.5 k! - h - s - h - | k! - h k s - h -
+low@1 ~ 1 1 5 1
+pulse@.5 ~ 1 5 8 5 1 5 8 5
+
+part A
+chords Am | F | C | G | Am | F | Dm | E
+beat@.5 k! - h - s - h - | k! - h k s - h -
+low@1 ~ 1 1 5 1
+pulse@.5 ~ 1 5 8 5 1 5 8 5
+pad@4 ~ 1+3+5
+lead a4*2 c5 e5 | f5*3 e5 | e5 g5 c6 b5 | g5*4 | a5*2 g5 e5 | f5 a5 c6 a5 | d5 f5 a5 g#5 | e5*4
+
+part B
+chords Dm | Am | F | E | Dm | Am | Bb | E
+beat@.5 k! - h - s - h - | k! - h k s - h s
+low@1 ~ 1 1 5 1
+pulse@.5 ~ 1 5 8 5 1 5 8 5
+pad@4 ~ 1+3+5
+ring a5*4 | e5*4 | c6*4 | b5*4 | a5*4 | e5*4 | d6*4 | g#5*4
+lead d5*2 f5 a5 | c6*3 a5 | f5 a5 c6 a5 | g#5*4 | d6*2 c6 a5 | e5*2 a5 c6 | bb5 a5 g5 f5 | e5*4
+
+part C
+chords Am | Am | F | F | C | G | E | E
+beat@.5 k! - - - s - - - | k! - - - s - - -
+low@2 ~ 1 5
+ring e5*2 a5*2 | c6*4 | c6*2 f5*2 | a5*4 | g5*2 c6*2 | b5*4 | g#5*2 b5*2 | e6*4
+pad@4 ~ 1+3+5
