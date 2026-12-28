@@ -195,4 +195,11 @@ const RIGS: Dictionary = {
 	&"dreamspeaker":
 	{"kind": "folk", "motes": "vw", "sleeve": "Kpp", "hand": "eE", "legs": "Kp", "boots": "Kp"},
 	&"marrowmite": {"kind": "blob"},
+	# Behind the Eye (eye.txt)
+	&"sutureguard": {"kind": "folk", "sleeve": "433", "hand": "45", "legs": "23", "boots": "12"},
+	&"tearslinger":
+	{"kind": "folk", "motes": "cu", "sleeve": "433", "hand": "45", "legs": "23", "boots": "23"},
+	&"memorymonk":
+	{"kind": "folk", "motes": "vw", "sleeve": "344", "hand": "45", "legs": "3p", "boots": "3p"},
+	&"straynotion": {"kind": "blob"},
 }

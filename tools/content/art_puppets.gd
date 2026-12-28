@@ -601,6 +601,9 @@ const BAKED: Array[Array] = [
 	["agna_hollis", [1, 3, 2, 3, 1], [&"lullcloth_cowl", &"lullcloth_robe", &"marrowguard_boots"]],
 	["mother_murl", [3, 5, 1, 1, 2], [&"lullcloth_mantle", &"merchant_apron", &"patched_breeches"]],
 	["pim_hollis", [1, 0, 2, 3, 1], [&"lullcloth_slippers", &"leather_jerkin", &"soft_shoes"]],
+	["tamsin_gale", [2, 4, 1, 2, 3], [&"mindweave_circlet", &"mindweave_robe", &"soft_shoes"]],
+	["corvin_ash", [4, 1, 3, 0, 2], [&"mindweave_mantle", &"merchant_apron", &"patched_breeches"]],
+	["nib_gale", [2, 2, 0, 1, 3], [&"mindweave_slippers", &"leather_jerkin", &"soft_shoes"]],
 ]
 
 ## Icons of plain trousers and boots (on the body they are just recolored legs):

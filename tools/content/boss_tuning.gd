@@ -178,6 +178,13 @@ const SIGNATURES: Dictionary[StringName, Array] = {
 	[["lines", "Teeth in the Dark"], ["leap", "From Under the Bed"], ["volley", "Scream"]],
 	&"the_long_fall":
 	[["leap", "Hit the Ground"], ["sweep", "Turning Over"], ["bloom", "Pieces of Sky"]],
+	&"the_iris": [["lines", "Stare"], ["volley", "Blink"], ["bloom", "Dilate"]],
+	&"old_grudge":
+	[["leap", "Hold It Against You"], ["wall", "Bad Blood"], ["mines", "Old Wounds"]],
+	&"the_forgotten":
+	[["sweep", "Wipe Clean"], ["mines", "Blank Spots"], ["leap", "Slip the Mind"]],
+	&"the_last_thought":
+	[["wall", "Train of Thought"], ["bloom", "Brainstorm"], ["lines", "Flash of Insight"]],
 }
 
 var _builder: Object

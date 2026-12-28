@@ -96,6 +96,7 @@ const PLACES: Dictionary[StringName, Array] = {
 	&"assembly": [&"deep", &"deep", &"stone"],
 	&"firebox": [&"deep", &"deep", &"stone"],
 	&"well": [&"deep", &"deep", &"stone"],
+	&"eye": [&"deep", &"deep", &"stone"],
 	&"lantern": [&"deep", &"deep", &"stone"],
 }
 ## Places that play another place's piece.

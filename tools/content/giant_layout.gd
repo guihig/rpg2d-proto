@@ -270,6 +270,12 @@ const PATHS: Array[Dictionary] = [
 		"points": [Vector2(110, 6), Vector2(122, -8), Vector2(134, -20), Vector2(142, -24)],
 		"width": 1.6
 	},
+	# Round to the Eye's door, under the brow.
+	{
+		"points": [Vector2(142, -24), Vector2(146, -24), Vector2(146, -27)],
+		"width": 1.4,
+		"straight": true
+	},
 	{
 		"points":
 		[Vector2(110, 6), Vector2(126, 18), Vector2(140, 32), Vector2(152, 44), Vector2(160, 52)],
@@ -404,6 +410,15 @@ const ENTRANCES: Array[Dictionary] = [
 		"outside": "FromWell",
 		"title": "Marrow Well",
 		"house": &"marrow_well",
+	},
+	{
+		"name": "EyeEntrance",
+		"cell": Vector2i(146, -29),
+		"scene": "res://src/world/dungeons/eye.tscn",
+		"spawn": "FromHub",
+		"outside": "FromEye",
+		"title": "Behind the Eye",
+		"house": &"the_eye",
 	},
 ]
 
@@ -745,7 +760,7 @@ const CAMPS: Array[Dictionary] = [
 		"night": true
 	},
 	{
-		"cell": Vector2i(148, -21),
+		"cell": Vector2i(150, -21),
 		"members": [&"thoughtkeeper", &"thoughtkeeper", &"skullcrow"],
 		"level": 36,
 		"night": true
@@ -804,6 +819,7 @@ const SPAWNS: Dictionary[String, Vector2] = {
 	"Revive": Vector2(21, 15),
 	"Harbor": Vector2(-13, 10),
 	"FromWell": Vector2(24, 88),
+	"FromEye": Vector2(146, -27),
 }
 const NPCS: Array[Dictionary] = Folk.NPCS
 const PLAYER_START: Vector2 = Vector2(216, 184)

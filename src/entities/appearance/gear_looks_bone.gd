@@ -1,17 +1,17 @@
 class_name GearLooksBone
 extends RefCounted
-## Armor looks for GearLooks (same format) of Giantsfall's dungeons: the Marrow Well's two sets
-## of four. Their pieces on the body are in assets/_source/heroes/gear_bone.txt; the items in
-## tools/content/well_items.gd. Icons fill the rows from ICON_ROW on: append new looks at the
-## end.
+## Armor looks for GearLooks (same format) of Giantsfall's dungeons: two sets of four each
+## from the Marrow Well and Behind the Eye. Their pieces on the body are in
+## assets/_source/heroes/gear_bone.txt; the items in tools/content/well_items.gd and
+## eye_items.gd. Icons fill the rows from ICON_ROW on: append new looks at the end.
 
-const ICON_ROW: int = 273
+const ICON_ROW: int = 276
 const HEAD: String = "head"
 const GEAR: int = PuppetParts.L_HEAD_GEAR
 
 
 static func all() -> Array[Array]:
-	return _well()
+	return _well() + _eye()
 
 
 static func _well() -> Array[Array]:
@@ -27,6 +27,40 @@ static func _well() -> Array[Array]:
 		[&"lullcloth_robe", _robe("pPv", "SE")],
 		[&"lullcloth_slippers", {"parts": [], "boots": "pPv"}],
 	]
+
+
+static func _eye() -> Array[Array]:
+	return [
+		# Suturebound: pale skull plates, the seams dark
+		[&"suturebound_helm", _suture_helm()],
+		[&"suturebound_pauldrons", {"parts": GearLooksLoot.pauldrons("345")}],
+		[&"suturebound_plate", _tunic("345", "23", "Bc")],
+		[&"suturebound_boots", {"parts": [], "boots": "234"}],
+		# Mindweave: thought-violet, threads of light
+		[&"mindweave_circlet", _circlet()],
+		[&"mindweave_mantle", {"parts": [GearLooksLoot.mantle("Ppv")]}],
+		[&"mindweave_robe", _robe("345", "vz")],
+		[&"mindweave_slippers", {"parts": [], "boots": "pPv"}],
+	]
+
+
+static func _suture_helm() -> Dictionary:
+	var p: Array[Dictionary] = [
+		PuppetParts.ball(
+			HEAD, GEAR, Vector2(16, 13), Vector2(11.6, 10), "2345", {"name": "h", "gloss": true}
+		),
+		PuppetParts.face_window(Vector2(16, 18.4), Vector2(7.6, 4), ["head", "h"]),
+		PuppetParts.decal(HEAD, GEAR + 1, Rect2(15.2, 3.4, 1.6, 10), "12", ["h"]),
+	]
+	return {"parts": p, "hides_hair": true}
+
+
+static func _circlet() -> Dictionary:
+	var p: Array[Dictionary] = [
+		PuppetParts.decal(HEAD, GEAR, Rect2(5, 10.5, 22, 2.0), "Ppv", ["hair", "head"]),
+		PuppetParts.ball(HEAD, GEAR + 1, Vector2(16, 11.4), Vector2(2.4, 2.4), "vzw"),
+	]
+	return {"parts": p}
 
 
 static func _marrow_helm() -> Dictionary:

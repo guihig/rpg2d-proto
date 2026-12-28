@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_xr4ba"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_bbem7"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="3_yc0pd"]
+
+[sub_resource type="Resource" id="Resource_f7yn8"]
+script = ExtResource("1_xr4ba")
+target = &"half_thought"
+count = 4
+label = "Half thoughts finished"
+
+[sub_resource type="Resource" id="Resource_vfc6x"]
+script = ExtResource("1_xr4ba")
+target = &"stray_notion"
+count = 10
+label = "Stray notions caught"
+
+[resource]
+script = ExtResource("3_yc0pd")
+id = &"eye_1_notions"
+title = "Loose Ends"
+giver = "Listener Tamsin Gale"
+objectives = Array[ExtResource("1_xr4ba")]([SubResource("Resource_f7yn8"), SubResource("Resource_vfc6x")])
+offer_lines = PackedStringArray("We came in to listen. You can hear it thinking, in here, if you keep very quiet.", "But it never finishes a thought. They come apart, and the bits run about. Notions.", "Finish four half thoughts and catch ten notions, and we can hear ourselves listen.")
+reminder_lines = PackedStringArray("They are all over the Optic Way, west, and the Echo Chamber, east.")
+complete_lines = PackedStringArray("Ten. Nib counted them. Nib counts everything twice, in case one was a notion.")
+reward_gold = 2100
+reward_xp = 7200
+reward_gear_rarity = 2
+reward_gear_tier = 5

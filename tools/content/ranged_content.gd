@@ -346,7 +346,9 @@ const LOOKS: Dictionary[StringName, Array] = {
 		"setter_chip",
 		"splinter_toss",
 		"nightmare_teeth",
-		"fall_shards"
+		"fall_shards",
+		"grudge_spite",
+		"grudge_outburst"
 	],
 	&"frost":
 	[
@@ -410,7 +412,12 @@ const LOOKS: Dictionary[StringName, Array] = {
 		"dream_murmur",
 		"dream_bloom",
 		"nightmare_whisper",
-		"nightmare_wake"
+		"nightmare_wake",
+		"monk_murmur",
+		"monk_recall",
+		"grudge_mutter",
+		"forgotten_coil",
+		"forgotten_fog"
 	],
 	&"star":
 	[
@@ -455,7 +462,13 @@ const LOOKS: Dictionary[StringName, Array] = {
 		"keeper_notion",
 		"keeper_whisper",
 		"fall_rush",
-		"fall_tumble"
+		"fall_tumble",
+		"thought_sparks",
+		"thought_ring",
+		"thought_spiral",
+		"iris_swirl",
+		"iris_flash",
+		"iris_glare"
 	],
 	&"harpoon":
 	[
@@ -509,7 +522,8 @@ const LOOKS: Dictionary[StringName, Array] = {
 		"maiden_wake",
 		"witch_ring",
 		"moray_spit",
-		"sluice_spray"
+		"sluice_spray",
+		"tear_toss"
 	],
 	&"petal": ["matron_bloom", "matron_petals", "matron_spiral", "moth_storm", "moth_flutter"],
 	&"sand":

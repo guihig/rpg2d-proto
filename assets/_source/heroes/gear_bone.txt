@@ -1,4 +1,4 @@
-# The armor of Giantsfall's dungeons worn (GearLooksBone): the Marrow Well's two sets.
+# The armor of Giantsfall's dungeons worn (GearLooksBone): the Marrow Well's and Behind the Eye's two sets each.
 # Format: see body.txt; "all" and "from=" as in gear_loot.txt.
 
 @ head_gear.marrowguard_helm all from=head_gear.boilerplate_helm swap=19,20,3a,4A,K8,Yr,zR,qS,yr,Rq
@@ -12,3 +12,17 @@
 @ mantle.lullcloth_mantle all from=mantle.moss_mantle swap=gp,GP,hv
 
 @ torso.lullcloth_robe all from=torso.apprentice_robe swap=cv,BP,YS,ys,zE
+
+@ head_gear.suturebound_helm all from=head_gear.boilerplate_helm swap=12,23,3a,4A,K2,Yb,zB,qc,yb,RB
+
+@ shoulders.suturebound_pauldrons all from=shoulders.iron_pauldrons swap=33,44,55
+
+@ torso.suturebound_plate all from=torso.squire_mail swap=33,44,55,YB,yb,zc,R2,q3
+
+@ mantle.mindweave_mantle all from=mantle.moss_mantle swap=gp,GP,hv
+
+@ torso.mindweave_robe all from=torso.apprentice_robe swap=c4,B3,Yv,yP,zw
+
+@ head_gear.mindweave_circlet all from=head_gear.spirit_circlet swap=tP,Tv,yp,YP
+
+@ circlet.mindweave_circlet all from=circlet.spirit_circlet swap=tP,Tv,yp,YP

@@ -239,7 +239,7 @@ Slots kept the roles of the old placeholder atlas, so maps and scenes didn't mov
 | rows 266–268 | icons of its armor (`GearLooksMarches`, `heroes/gear_marches.txt`) |
 | rows 269–271 | its weapons, then its kitchen and seed bags |
 | row 272 | wolfram and kingsilver: veins, ore, bars, the jacinth and the kingsilver tools |
-| row 273 | icons of Giantsfall's dungeon armor (`GearLooksBone`, `heroes/gear_bone.txt`: the Marrow Well's two sets); 274–279 kept for its other dungeon and raid |
+| rows 273–279 | Behind the Eye's ground: `eye` (273–274/278–279, skull plates with zigzag sutures), row 275 its plain tiles; row 276 the icons of Giantsfall's dungeon armor (`GearLooksBone`, `heroes/gear_bone.txt`: the Marrow Well's and Behind the Eye's sets); 277 free |
 | rows 280–288 | the stone, floors and plain tiles (row 284) of the Muster Barrow and the Crownless Hall (ramps `barrow0–9`, `hall0–9`, `carpet0–4`): the Hall's paving is a red carpet with a gold hem |
 | row 289 | wine, for its pools |
 | rows 290–295 | their props, nests and floor hazards (`art/barrow.txt`, `art/hall.txt`) |
@@ -264,14 +264,17 @@ Slots kept the roles of the old placeholder atlas, so maps and scenes didn't mov
 | rows 387–388 | icons of their armor (`GearLooksUnderneath`, `heroes/gear_underneath.txt`) |
 | rows 392–400 | the Duskmere's ground: black sand, moth moss, glass dust, hush grass and their plateaus |
 | rows 401–402 | its herbs, potions, hide, silk, shards, fish, seeds and dishes (`art/duskmere.txt`) |
-| rows 403–407 | free |
+| rows 403–404 | Behind the Eye's nest (the half thought) and floor hazards (`art/eye.txt`) |
+| row 405 | its weapons |
+| rows 406–407 | free |
 | rows 408–416 | the ground of the Duskmere's dungeons: `chrysalis` (408–409/413–414, silk floors and waxy walls) and `noonfall` (410–411/415–416, black glass); row 412 their plain tiles |
 | rows 417–423 | the Chrysalis's props, nest and floor hazards (`art/chrysalis.txt`) |
 | row 424 | its weapons |
 | row 425 | icons of the Duskmere dungeons' armor (`GearLooksDusk`, `heroes/gear_dusk.txt`) |
 | rows 426–432 | Noonfall's props, nest and floor hazards (`art/noonfall.txt`) |
 | row 433 | its weapons |
-| rows 434–439 | free |
+| rows 434–438 | Behind the Eye's props (`art/eye.txt`) |
+| row 439 | free |
 | rows 440–448 | the Last Lantern's ground: `lantern` (440–441/445–446, worn flagstones) and the Assembly's: `assembly` (442–443/447–448, riveted iron plates); row 444 their plain tiles |
 | rows 449–455 | the Last Lantern's props, nest and floor hazards (`art/lantern.txt`) |
 | row 456 | its weapons |
@@ -290,8 +293,8 @@ Slots kept the roles of the old placeholder atlas, so maps and scenes didn't mov
 | rows 504–511 | Giantsfall's ground: fellgrass (504/509), marrow (505), bonedust (506), veinred (507) and their plateaus (508, 510–511; veinred's is row 184) (`art_terrain.gd`) |
 
 **The atlas is 16×512 = 256×8192 px and must not grow taller** (browsers on many GPUs drop textures past
-8192). New art goes in free rows (274–279, 301–303, 362–367, 389–391, 403–407, 434–439 were empty at the
-Marrow Well) or the sheet widens to 32 columns.
+8192). New art goes in free rows (277, 301–303, 362–367, 389–391, 406–407, 439 were empty after Behind the
+Eye) or the sheet widens to 32 columns.
 
 **Homes** (`assets/sprites/home.png`): the three houses, room tiles, furniture and trophy frames, painted by
 `tools/content/art_home.gd` in build_art; regions in `HomeSheet` (`src/home/home_sheet.gd`).

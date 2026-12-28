@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Resource" path="res://data/loot_tables/memory_monk.tres" id="1_jkswx"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_7w1ca"]
+[ext_resource type="Script" path="res://src/entities/enemies/enemy_data.gd" id="3_cr6tm"]
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="4_ft86d"]
+[ext_resource type="Resource" path="res://data/spells/fond_memory.tres" id="5_ft86d"]
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="5_yvvka"]
+[ext_resource type="Resource" path="res://data/spells/recall.tres" id="6_yvvka"]
+[ext_resource type="Resource" path="res://data/spells/monk_murmur.tres" id="7_bpqau"]
+
+[sub_resource type="Resource" id="Resource_bpqau"]
+script = ExtResource("5_yvvka")
+max_hp = 1663
+attack = 22
+defense = 15
+move_speed = 42.0
+crit_chance = 0.0
+
+[resource]
+script = ExtResource("3_cr6tm")
+id = &"memory_monk"
+display_name = "Memory Monk"
+roles = 4
+voice = &"folk"
+stats = SubResource("Resource_bpqau")
+xp = 197
+skill_xp_scale = 0.09
+level = 38
+loot_table = ExtResource("1_jkswx")
+gold_min = 50
+gold_max = 88
+gold_chance = 0.6
+aggro_range = 160.0
+leash_range = 255.0
+attack_range = 147.0
+attack_cooldown = 1.4
+preferred_distance = 104.0
+spells = Array[ExtResource("4_ft86d")]([ExtResource("5_ft86d"), ExtResource("6_yvvka"), ExtResource("7_bpqau")])

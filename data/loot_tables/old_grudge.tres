@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="LootTable" format=3]
+
+[ext_resource type="Script" path="res://src/items/loot_entry.gd" id="1_6bc1r"]
+[ext_resource type="Resource" path="res://data/items/suturebound_helm.tres" id="2_whkms"]
+[ext_resource type="Resource" path="res://data/items/mindweave_mantle.tres" id="3_wrd0d"]
+[ext_resource type="Resource" path="res://data/items/suture_saw.tres" id="4_mudul"]
+[ext_resource type="Resource" path="res://data/items/notion_rod.tres" id="5_g3130"]
+[ext_resource type="Resource" path="res://data/items/lash_bow.tres" id="6_ksg30"]
+[ext_resource type="Script" path="res://src/items/loot_table.gd" id="7_mhtfk"]
+
+[sub_resource type="Resource" id="Resource_dybpv"]
+script = ExtResource("1_6bc1r")
+item = ExtResource("2_whkms")
+
+[sub_resource type="Resource" id="Resource_qhrme"]
+script = ExtResource("1_6bc1r")
+item = ExtResource("3_wrd0d")
+
+[sub_resource type="Resource" id="Resource_nsu4b"]
+script = ExtResource("1_6bc1r")
+item = ExtResource("4_mudul")
+
+[sub_resource type="Resource" id="Resource_pdxwh"]
+script = ExtResource("1_6bc1r")
+item = ExtResource("5_g3130")
+
+[sub_resource type="Resource" id="Resource_e6br3"]
+script = ExtResource("1_6bc1r")
+item = ExtResource("6_ksg30")
+
+[resource]
+script = ExtResource("7_mhtfk")
+personal = true
+entries = Array[ExtResource("1_6bc1r")]([SubResource("Resource_dybpv"), SubResource("Resource_qhrme"), SubResource("Resource_nsu4b"), SubResource("Resource_pdxwh"), SubResource("Resource_e6br3")])

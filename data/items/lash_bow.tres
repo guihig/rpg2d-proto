@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_cd65g"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_17007"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_kk23i"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_lcdss"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qvlo7"]
+atlas = ExtResource("2_17007")
+region = Rect2(128, 6480, 16, 16)
+
+[sub_resource type="Resource" id="Resource_yco3a"]
+script = ExtResource("3_kk23i")
+stat = &"crit_chance"
+flat = 0.09
+
+[sub_resource type="Resource" id="Resource_7qrvj"]
+script = ExtResource("3_kk23i")
+stat = &"crit_multiplier"
+flat = 0.25
+
+[resource]
+script = ExtResource("4_lcdss")
+slot = 9
+weapon_type = &"bow"
+modifiers = Array[ExtResource("3_kk23i")]([SubResource("Resource_yco3a"), SubResource("Resource_7qrvj")])
+shot_damage = 36
+affix_pool = ExtResource("1_cd65g")
+tier = 5
+dropped_by = "the Old Grudge"
+id = &"lash_bow"
+display_name = "Lash Bow"
+icon = SubResource("AtlasTexture_qvlo7")
+rarity = 3
+value = 750
+description = "Strung with an eyelash as long as a man. It blinks the arrows away."

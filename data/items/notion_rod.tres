@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_6lxqk"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_g0dqv"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_341b0"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_tgsp3"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_feb6v"]
+atlas = ExtResource("2_g0dqv")
+region = Rect2(64, 6480, 16, 16)
+
+[sub_resource type="Resource" id="Resource_1v6ce"]
+script = ExtResource("3_341b0")
+stat = &"magic"
+flat = 74.0
+
+[sub_resource type="Resource" id="Resource_otkvd"]
+script = ExtResource("3_341b0")
+stat = &"max_mp"
+flat = 52.0
+
+[sub_resource type="Resource" id="Resource_ijdr6"]
+script = ExtResource("3_341b0")
+stat = &"crit_chance"
+flat = 0.05
+
+[resource]
+script = ExtResource("4_tgsp3")
+weapon_type = &"rod"
+modifiers = Array[ExtResource("3_341b0")]([SubResource("Resource_1v6ce"), SubResource("Resource_otkvd"), SubResource("Resource_ijdr6")])
+affix_pool = ExtResource("1_6lxqk")
+tier = 5
+dropped_by = "the Old Grudge"
+id = &"notion_rod"
+display_name = "Notion Rod"
+icon = SubResource("AtlasTexture_feb6v")
+rarity = 3
+value = 750
+description = "A small idea on a stick. Wave it and bigger ones come."

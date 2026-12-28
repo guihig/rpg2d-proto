@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Resource" path="res://data/loot_tables/suture_guard.tres" id="1_8dboi"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_p7f3m"]
+[ext_resource type="Script" path="res://src/entities/enemies/enemy_data.gd" id="3_iys71"]
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="4_onwmd"]
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="5_ax0sy"]
+
+[sub_resource type="Resource" id="Resource_t3y1e"]
+script = ExtResource("5_ax0sy")
+max_hp = 2474
+attack = 60
+defense = 33
+move_speed = 45.0
+crit_chance = 0.0
+
+[resource]
+script = ExtResource("3_iys71")
+id = &"suture_guard"
+display_name = "Suture Guard"
+voice = &"folk"
+stats = SubResource("Resource_t3y1e")
+xp = 266
+skill_xp_scale = 0.06
+level = 38
+loot_table = ExtResource("1_8dboi")
+gold_min = 48
+gold_max = 86
+gold_chance = 0.55
+aggro_range = 118.0
+leash_range = 240.0
+attack_range = 74.0
+attack_cooldown = 1.45
+steady = true

@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_evr3e"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_gi7l6"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="3_kw6pd"]
+
+[sub_resource type="Resource" id="Resource_uiwn4"]
+script = ExtResource("1_evr3e")
+target = &"the_last_thought"
+label = "The Last Thought finished"
+
+[resource]
+script = ExtResource("3_kw6pd")
+id = &"eye_3_thought"
+title = "Penny for It"
+giver = "Listener Tamsin Gale"
+objectives = Array[ExtResource("1_evr3e")]([SubResource("Resource_uiwn4")])
+requires = Array[StringName]([&"eye_2_three"])
+offer_lines = PackedStringArray("In the middle of the mind is the last thing it thought, as it fell. Still thinking it.", "It is too bright to listen to. It drowns out everything else, the whole land over.", "Help it finish. A thought that is finished can rest. So can the rest of us.")
+reminder_lines = PackedStringArray("Through the Last Fold, down from the Sutures to the middle of the mind.")
+complete_lines = PackedStringArray("Quiet. Real quiet. I can hear the sea through the bone. I\'d forgotten it was there.", "Take this. It was left where the thought had been. Like a word on the tip of the tongue.")
+reward_gold = 3600
+reward_xp = 12600
+reward_gear_rarity = 3
+reward_gear_tier = 5

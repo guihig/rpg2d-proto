@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="LootTable" format=3]
+
+[ext_resource type="Script" path="res://src/items/loot_entry.gd" id="1_1g0rf"]
+[ext_resource type="Resource" path="res://data/items/suturebound_boots.tres" id="2_ruv3v"]
+[ext_resource type="Resource" path="res://data/items/mindweave_slippers.tres" id="3_jvava"]
+[ext_resource type="Resource" path="res://data/items/grudge_knife.tres" id="4_ncdb8"]
+[ext_resource type="Resource" path="res://data/items/memory_totem.tres" id="5_0cgab"]
+[ext_resource type="Script" path="res://src/items/loot_table.gd" id="6_wjg3r"]
+
+[sub_resource type="Resource" id="Resource_tqh71"]
+script = ExtResource("1_1g0rf")
+item = ExtResource("2_ruv3v")
+
+[sub_resource type="Resource" id="Resource_mcx28"]
+script = ExtResource("1_1g0rf")
+item = ExtResource("3_jvava")
+
+[sub_resource type="Resource" id="Resource_kykig"]
+script = ExtResource("1_1g0rf")
+item = ExtResource("4_ncdb8")
+
+[sub_resource type="Resource" id="Resource_c2swa"]
+script = ExtResource("1_1g0rf")
+item = ExtResource("5_0cgab")
+
+[resource]
+script = ExtResource("6_wjg3r")
+personal = true
+entries = Array[ExtResource("1_1g0rf")]([SubResource("Resource_tqh71"), SubResource("Resource_mcx28"), SubResource("Resource_kykig"), SubResource("Resource_c2swa")])

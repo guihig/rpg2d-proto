@@ -49,6 +49,7 @@ extends RefCounted
 ##           row 444: their plain tiles;
 ##   rows 487-488 / 492-493: of the Firebox, row 491: its plain tiles;
 ##   rows 489-490 / 494-495: of the Marrow Well, row 491 from column 8: its plain tiles;
+##   rows 273-274 / 278-279: of Behind the Eye, row 275: its plain tiles;
 ##   rows 240 / 245: of the Kiln (cobbles 241 / 246), row 244: its plain tiles
 ## Each terrain has two variants (VARIANT_OFFSET rows apart) with different
 ## noise. The noise fades out near tile borders, so any variant meets any other
@@ -235,6 +236,7 @@ const THEMES: Dictionary[String, Array] = {
 	"assembly": [442, Vector2i(8, 444)],
 	"firebox": [487, Vector2i(0, 491)],
 	"well": [489, Vector2i(8, 491)],
+	"eye": [273, Vector2i(0, 275)],
 }
 ## The built places: their carpets' ramp (they have carpets for cobbles).
 const RUGS: Dictionary[String, String] = {"hall": "carpet", "winter": "runner", "liner": "stairrug"}
@@ -374,7 +376,8 @@ func _paint_floor(theme: String) -> void:
 		"lantern": _flags,
 		"assembly": _plates,
 		"firebox": _firebrick,
-		"well": _spongebone
+		"well": _spongebone,
+		"eye": _sutures
 	}
 	if not tones.has(theme):
 		return
@@ -719,3 +722,18 @@ func _spongebone(x: int, y: int, worn: int) -> int:
 	if (x * 3 + y * 5) % 13 == 0:
 		return 8
 	return 9
+
+
+## Polished skull bone in plates, the seams between them zigzag like sutures; the worn one has a
+## glint of thought caught in a seam.
+func _sutures(x: int, y: int, worn: int) -> int:
+	var zig: int = 7 + absi((x % 6) - 3) - 1
+	if y == zig or y == zig + 1 and x % 6 == 0:
+		return 6
+	if x == 15 - absi((y % 6) - 3) or x == 0:
+		return 6
+	if worn == 1 and absi(x - 5) <= 1 and absi(y - zig) <= 1:
+		return 5
+	if (x * 7 + y * 3) % 17 == 0:
+		return 7
+	return 9 if (x + y + worn) % 9 != 0 else 8

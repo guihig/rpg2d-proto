@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="SpellData" format=3]
+
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="1_ms164"]
+
+[resource]
+script = ExtResource("1_ms164")
+id = &"the_forgotten_hazard"
+display_name = "Fog"
+kind = 3
+cast_time = 1.3
+power = 1.8
+density = 1.35
+extra = 1

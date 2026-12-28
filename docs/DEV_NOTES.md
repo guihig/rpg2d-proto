@@ -892,6 +892,40 @@ weak spots, and ideas not yet done. Update it when you finish a feature (alongsi
       should be. No tuning was needed.
     - Weak: the enemies are the Firebox's in new colors, and the Mother's face is a little blank. Music not tuned
       by ear.
+80. **Behind the Eye** (2026-12-28), user: "push and continue with Behind the Eye". Giantsfall's second dungeon,
+    38–39, four bosses, tier 5.
+    - The Eye on the Skullcap is a socket of still water and the door (`the_eye` house; a path "Round to the
+      Eye's door" in `.tmp/gf1/head.py`, so `settle()` leaves the house where it is). You swim down through it
+      and come up inside the skull. The Browhold folk who went in to listen to the giant think live in the
+      Listening Room (Listener Tamsin Gale, Corvin Ash's shop, the child Nib). It never finishes a thought: the
+      last one it had, as it fell, is too bright and drowns out the rest. The Forgotten in the Blank (south-west,
+      past the Optic Way), the Iris in the Lens Room (north-west, past the Folds), the Old Grudge in its pit
+      (north-east, past the Echo Chamber and the Old Paths); any two open the Last Fold off the Sutures to the
+      middle of the mind and the Last Thought.
+    - Made from the Firebox by script, as the Marrow Well was: the map is the Firebox's (`.tmp/eye1/layout.py`
+      renames regions, props and folk; same cells, so it built clean on the first try), content
+      (`content.py`: levels +2, enemy attack ×1.05) and items (`items.py`: flat stats ×1.05; set bonuses
+      Suturebound: −10% damage taken, +10% to bosses; Mindweave: −15% cooldowns, shots fly 25% farther).
+      Enemies are the Firebox's four recolored (`.tmp/eye1/enemies.py`): suture guard, tear slinger, memory monk
+      (caster, heals), stray notion; nest: the half thought.
+    - Floor `eye` (polished skull plates with zigzag sutures, `_sutures`) in atlas rows 273–275/278–279, which
+      had been kept for this; the armor icons moved from 273 to 276. Props rows 434–438, nest and hazards
+      403–404, weapons 405 (`.tmp/eye1/art.py`). Still free: 277, 301–303, 362–367, 389–391, 406–407, 439.
+    - Bosses (`boss_models_eye.gd`): the Iris (a veined eyeball on stalks of nerve; it was first a flat disc,
+      which from the side and back was a pale blob, so it became a ball), the Old Grudge (a red knotted lump with
+      fists, muttering), the Forgotten (a pale coil with a blank where its face should be), the Last Thought (a
+      knot of bright threads round a white-hot middle).
+    - Balance at lv39. A mistake first: the layout kept the Firebox's lair and camp levels (36/37), so the first
+      bot runs fought bosses two levels low; at that level the Firebox's life ×1.08 was too easy (warrior 41–49 s)
+      and I raised it to ×1.5. With the right levels (38, the Last Thought 39) that was far too hard (warrior
+      84–117 s a boss, the ranger never got past the Iris), so it is back to the Firebox's ×1.08 and the Last
+      Thought, the ranger's hard fight as the Mainspring was, ×0.93 (78k/72k/72k/70k). Seed 1: warrior 401 s
+      (68–74 s a boss), ranger 205 s, mage 266 s, druid 281 s, rogue 170 s, summoner 166 s, no deaths. Seed 7:
+      warrior 399 s, mage 326 s (one death, the Grudge), ranger 318 s (three: two to camps on the way, one to
+      the Last Thought). Seed 3: ranger 271 s, two. The ranger is still the class that struggles, as in the
+      Firebox; the camps at 38 hit it hard.
+    - Weak: the enemies and the map are the Firebox's under new names (the shape of a boiler, not of a skull).
+      The Iris got smaller as a ball. Music not tuned by ear.
 
 ## Design decisions and why
 - **Crafting** (`tools/content/craft_content.gd`):

@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_ny2vt"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_l1kbb"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_cx6q5"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_gsq3n"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8l0n2"]
+atlas = ExtResource("2_l1kbb")
+region = Rect2(48, 6480, 16, 16)
+
+[sub_resource type="Resource" id="Resource_nnycp"]
+script = ExtResource("3_cx6q5")
+stat = &"attack"
+flat = 68.0
+
+[sub_resource type="Resource" id="Resource_trwpg"]
+script = ExtResource("3_cx6q5")
+stat = &"crit_chance"
+flat = 0.12
+
+[sub_resource type="Resource" id="Resource_l7bdr"]
+script = ExtResource("3_cx6q5")
+stat = &"crit_multiplier"
+flat = 0.25
+
+[resource]
+script = ExtResource("4_gsq3n")
+weapon_type = &"dagger"
+modifiers = Array[ExtResource("3_cx6q5")]([SubResource("Resource_nnycp"), SubResource("Resource_trwpg"), SubResource("Resource_l7bdr")])
+affix_pool = ExtResource("1_ny2vt")
+tier = 5
+dropped_by = "the Forgotten"
+id = &"grudge_knife"
+display_name = "Grudge Knife"
+icon = SubResource("AtlasTexture_8l0n2")
+rarity = 3
+value = 750
+description = "It remembers every cut. It would like to make more, for old times' sake."

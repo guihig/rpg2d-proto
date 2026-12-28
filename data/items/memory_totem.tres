@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_6xbey"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_vmrk8"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_n23n0"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_dmvrm"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t0f8h"]
+atlas = ExtResource("2_vmrk8")
+region = Rect2(96, 6480, 16, 16)
+
+[sub_resource type="Resource" id="Resource_dqbnj"]
+script = ExtResource("3_n23n0")
+stat = &"magic"
+flat = 69.0
+
+[sub_resource type="Resource" id="Resource_jga5m"]
+script = ExtResource("3_n23n0")
+stat = &"defense"
+flat = 26.0
+
+[sub_resource type="Resource" id="Resource_nd68p"]
+script = ExtResource("3_n23n0")
+stat = &"max_hp"
+flat = 56.0
+
+[resource]
+script = ExtResource("4_dmvrm")
+weapon_type = &"totem"
+modifiers = Array[ExtResource("3_n23n0")]([SubResource("Resource_dqbnj"), SubResource("Resource_jga5m"), SubResource("Resource_nd68p")])
+affix_pool = ExtResource("1_6xbey")
+tier = 5
+dropped_by = "the Forgotten"
+id = &"memory_totem"
+display_name = "Memory Totem"
+icon = SubResource("AtlasTexture_t0f8h")
+rarity = 3
+value = 750
+description = "A carved head with its eyes shut, remembering. The spirits come to hear what."

@@ -304,4 +304,13 @@ const VOICES: Dictionary[StringName, StringName] = {
 	&"marrow_mother": &"beast",
 	&"old_nightmare": &"beast",
 	&"the_long_fall": &"stone",
+	&"suture_guard": &"folk",
+	&"tear_slinger": &"folk",
+	&"memory_monk": &"folk",
+	&"stray_notion": &"critter",
+	&"half_thought": &"plant",
+	&"the_iris": &"beast",
+	&"old_grudge": &"beast",
+	&"the_forgotten": &"beast",
+	&"the_last_thought": &"stone",
 }

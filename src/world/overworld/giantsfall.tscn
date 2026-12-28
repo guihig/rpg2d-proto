@@ -631,7 +631,7 @@ level = 33
 night_only = true
 
 [node name="Camp75" type="Node2D" parent="World"]
-position = Vector2(2376.0, -328.0)
+position = Vector2(2408.0, -328.0)
 script = ExtResource("camp")
 members = Array[PackedScene]([ExtResource("enemy_thoughtkeeper"), ExtResource("enemy_thoughtkeeper"), ExtResource("enemy_skullcrow")])
 level = 36
@@ -1441,6 +1441,15 @@ title = "Marrow Well"
 behind = false
 instance_levels = Vector2i(35, 36)
 
+[node name="EyeEntrance" parent="World" instance=ExtResource("gate")]
+position = Vector2(2344.0, -456.0)
+target_scene = "res://src/world/dungeons/eye.tscn"
+target_spawn = &"FromHub"
+prompt = "Enter"
+title = "Behind the Eye"
+behind = false
+instance_levels = Vector2i(38, 39)
+
 [node name="Ferry" parent="World" instance=ExtResource("gate")]
 position = Vector2(-232.0, 152.0)
 script = ExtResource("ferry")
@@ -1466,6 +1475,9 @@ position = Vector2(-200.0, 168.0)
 
 [node name="FromWell" type="Marker2D" parent="Spawns"]
 position = Vector2(392.0, 1416.0)
+
+[node name="FromEye" type="Marker2D" parent="Spawns"]
+position = Vector2(2344.0, -424.0)
 
 [node name="WaystoneKnucklebay" type="Marker2D" parent="Spawns"]
 position = Vector2(360.0, 248.0)

@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="LootTable" format=3]
+
+[ext_resource type="Script" path="res://src/items/loot_entry.gd" id="1_5gcne"]
+[ext_resource type="Resource" path="res://data/items/suturebound_pauldrons.tres" id="2_yupvx"]
+[ext_resource type="Resource" path="res://data/items/mindweave_circlet.tres" id="3_lwpjl"]
+[ext_resource type="Resource" path="res://data/items/browsplitter.tres" id="4_ohgxq"]
+[ext_resource type="Resource" path="res://data/items/thinking_cap.tres" id="5_n25sg"]
+[ext_resource type="Resource" path="res://data/items/glance_crossbow.tres" id="6_w7x87"]
+[ext_resource type="Script" path="res://src/items/loot_table.gd" id="7_g3uhx"]
+
+[sub_resource type="Resource" id="Resource_22xgb"]
+script = ExtResource("1_5gcne")
+item = ExtResource("2_yupvx")
+
+[sub_resource type="Resource" id="Resource_ocujf"]
+script = ExtResource("1_5gcne")
+item = ExtResource("3_lwpjl")
+
+[sub_resource type="Resource" id="Resource_idjk0"]
+script = ExtResource("1_5gcne")
+item = ExtResource("4_ohgxq")
+
+[sub_resource type="Resource" id="Resource_o8wrt"]
+script = ExtResource("1_5gcne")
+item = ExtResource("5_n25sg")
+
+[sub_resource type="Resource" id="Resource_kce44"]
+script = ExtResource("1_5gcne")
+item = ExtResource("6_w7x87")
+
+[resource]
+script = ExtResource("7_g3uhx")
+personal = true
+entries = Array[ExtResource("1_5gcne")]([SubResource("Resource_22xgb"), SubResource("Resource_ocujf"), SubResource("Resource_idjk0"), SubResource("Resource_o8wrt"), SubResource("Resource_kce44")])

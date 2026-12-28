@@ -297,5 +297,17 @@ const ALL: Dictionary[String, Array] = {
 	"sleeper_cot": [Rect2i(2, 195, 2, 2), Vector2(26, 8)],
 	"marrow_bud_big": [Rect2i(4, 195, 2, 2), Vector2(24, 9), 1, 40, PINK, 8.0],
 	"sky_shard": [Rect2i(6, 195, 2, 2), Vector2(24, 9), 1, 70, BLUE, 14.0],
+	# Behind the Eye
+	"nerve_tree": [Rect2i(0, 434, 2, 3), Vector2(14, 7), 1, 60, VIOLET, 10.0],
+	"suture_pillar": [Rect2i(2, 434, 2, 3), Vector2(22, 9)],
+	"memory_jars": [Rect2i(4, 434, 2, 3), Vector2(26, 9), 1, 44, VIOLET, 6.0],
+	"thought_lamp": [Rect2i(6, 434, 1, 2), Vector2(8, 5), 1, 78, VIOLET, 22.0],
+	"eye_banner": [Rect2i(7, 434, 1, 2), Vector2.ZERO],
+	"bone_dust": [Rect2i(6, 436, 1, 1), Vector2.ZERO],
+	"glints": [Rect2i(7, 436, 1, 1), Vector2.ZERO, 1, 22, VIOLET, 4.0],
+	"listener_tent": [Rect2i(0, 437, 2, 2), Vector2(26, 9), 1, 44, WARM, 8.0],
+	"skull_shards": [Rect2i(2, 437, 2, 2), Vector2(26, 9)],
+	"lens_shard": [Rect2i(4, 437, 2, 2), Vector2(24, 9), 1, 56, BLUE, 6.0],
+	"bright_knot": [Rect2i(6, 437, 2, 2), Vector2(24, 9), 1, 70, VIOLET, 12.0],
 }
 const FLAT: Array[String] = ["floor_web", "lily_pads", "drain_grate", "soot"]

@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Resource" path="res://data/loot_tables/stray_notion.tres" id="1_qfqo4"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_n5inh"]
+[ext_resource type="Script" path="res://src/entities/enemies/enemy_data.gd" id="3_efx7m"]
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="4_wbhtr"]
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="5_ey5g7"]
+
+[sub_resource type="Resource" id="Resource_pm5k8"]
+script = ExtResource("5_ey5g7")
+max_hp = 1129
+attack = 45
+defense = 17
+move_speed = 86.0
+crit_chance = 0.0
+
+[resource]
+script = ExtResource("3_efx7m")
+id = &"stray_notion"
+display_name = "Stray Notion"
+voice = &"critter"
+stats = SubResource("Resource_pm5k8")
+xp = 107
+skill_xp_scale = 0.13
+level = 38
+loot_table = ExtResource("1_qfqo4")
+gold_min = 13
+gold_max = 30
+gold_chance = 0.3
+aggro_range = 136.0
+leash_range = 255.0
+attack_range = 68.0

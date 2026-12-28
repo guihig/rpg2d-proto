@@ -407,4 +407,32 @@ const BOSS_CASTS: Dictionary[StringName, Array] = {
 		["hazard", "Shards of Sky", 1.4, true],
 		["slam", "Land", 0.9, false]
 	],
+	&"the_iris":
+	[
+		["ring", "Flash", 1.4, true],
+		["spiral", "Swirl", 1.6, true],
+		["hazard", "Glare", 1.4, true],
+		["slam", "Shut", 0.85, false]
+	],
+	&"old_grudge":
+	[
+		["ring", "Outburst", 1.4, true],
+		["spiral", "Mutter", 1.6, true],
+		["hazard", "Spite", 1.3, true]
+	],
+	&"the_forgotten":
+	[
+		["ring", "Uncoil", 1.2, true],
+		["hazard", "Fog", 1.3, true],
+		["summon", "Lose Track", 1.4, true],
+		["slam", "Strike", 0.75, false]
+	],
+	&"the_last_thought":
+	[
+		["ring", "Ring of Thought", 1.5, true],
+		["spiral", "Spiral", 1.6, true],
+		["hazard", "Well Up", 1.4, true],
+		["summon", "Stray", 1.5, true],
+		["slam", "Make Up Its Mind", 0.9, false]
+	],
 }

@@ -871,6 +871,16 @@ Columns: 6
  98  44  56	well7
 140  72  80	well8
 182 112 110	well9
+ 20  18  30	eye0
+ 54  50  70	eye1
+ 96  92 112	eye2
+150 146 160	eye3
+206 202 210	eye4
+244 242 236	eye5
+ 70  66  84	eye6
+128 124 136	eye7
+170 166 172	eye8
+204 200 196	eye9
  40  44  28	fellgrass0
  70  76  42	fellgrass1
 104 108  58	fellgrass2

@@ -23,5 +23,6 @@ const CONTENT: Array[GDScript] = [
 	preload("res://tools/content/assembly_content.gd"),
 	preload("res://tools/content/firebox_content.gd"),
 	preload("res://tools/content/well_content.gd"),
+	preload("res://tools/content/eye_content.gd"),
 	preload("res://tools/content/lantern_content.gd"),
 ]

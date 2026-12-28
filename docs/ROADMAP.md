@@ -228,7 +228,11 @@ Plan: "Lands" in `docs/OPEN_WORLD.md`.
   (the dreamers), three bosses (the Marrow Mother, the Old Nightmare; the Long Fall behind the Soft Door, which
   either opens), four enemies and their bud, three quests, 19 pieces of tier 5 gear, two sets, a floor of spongy
   bone, pools of marrow, music; its door is the well house in Marrowmoor
-- [ ] Giantsfall's second dungeon, Behind the Eye (38–39), and its raid, the Beating Dark (40, the tier 5 legendaries)
+- [x] Behind the Eye (38–39), Giantsfall's second dungeon: swim down through the Eye on the Skullcap and come up
+  inside the skull. The Listening Room (the listeners), four bosses (the Iris, the Old Grudge, the Forgotten; the
+  Last Thought behind the Last Fold, which any two open), four enemies and their nest, three quests, 19 pieces of
+  tier 5 gear, two sets, a floor of skull plates and sutures, music
+- [ ] Giantsfall's raid, the Beating Dark (40, the tier 5 legendaries)
 - [ ] The Skyfold, the Everburn and the Unwritten (to 50), and an ending
 
 ## Professions and camps ← also current

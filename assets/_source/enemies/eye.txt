@@ -1,0 +1,338 @@
+# Behind the Eye: every one is a Firebox enemy in the skull's colors: sutureguard (the ash
+# raker, in plates of skull bone), tearslinger (the spark thrower, throwing the Eye's water),
+# memorymonk (the valve tender, grey and violet) and straynotion (the clinkerling, a loose bright
+# idea). Read by tools/content/art_enemies.gd. Written by .tmp/eye1/enemies.py.
+
+@ head.sutureguard front 6 4
+.....333.....
+...3322233...
+..322222223..
+..322222223..
+..44vz4zv44..
+..4vcv4vcv4..
+..44vz4zv44..
+..434333434..
+..433333334..
+...4333334...
+..BB44444BB..
+
+@ head.sutureguard side 6 4
+.....333.....
+...3322233...
+..322222223..
+..3222222233.
+..4444444vz..
+..4444444cv..
+..4444444vz..
+..444443334..
+..444433333..
+...4444333...
+..BBB4444BB..
+
+@ head.sutureguard back 6 4
+.....333.....
+...3322233...
+..322222223..
+..322222223..
+..3vvvvvvv3..
+..444444444..
+..444444444..
+..444444444..
+..444444444..
+...4444444...
+..BBBBBBBBB..
+
+@ torso.sutureguard front 5 15
+..42444444424..
+..42444444424..
+.4422444442244.
+.4442222222444.
+.444222B222444.
+444444444444444
+333333333333333
+
+@ torso.sutureguard side 6 15
+..42222224..
+..422222224.
+.44222222244
+.44422222244
+.4442222224.
+444444444444
+333333333333
+
+@ torso.sutureguard back 5 15
+..42444444424..
+..42444444424..
+.4422444442244.
+.4442222222444.
+.4442222222444.
+444444444444444
+333333333333333
+
+@ weapon.sutureguard front 2 9
+.5.5.5.
+.55555.
+...5...
+...2...
+...2...
+...2...
+...3...
+..33...
+
+@ weapon.sutureguard side 11 9
+.5.5.5.
+.55555.
+...5...
+...2...
+...2...
+...2...
+...3...
+..33...
+
+@ weapon.sutureguard back 18 9
+.5.5.5.
+.55555.
+...5...
+...2...
+...2...
+...2...
+...3...
+..33...
+
+@ head.tearslinger front 6 5
+.....444.....
+....43334....
+...4333334...
+..433333334..
+..4BbbbbbB4..
+..4bcccccb4..
+..4BbbbbbB4..
+..4BbbubbB4..
+..43BbbbB34..
+...4333334...
+..44333334...
+
+@ head.tearslinger side 6 5
+.....444.....
+....43334....
+...4333334...
+..433333334..
+..4333Bbbb...
+..4333bccc...
+..4333Bbbb...
+..4333Bbbu...
+..43333BbB...
+...4333334...
+..44333334...
+
+@ head.tearslinger back 6 5
+.....444.....
+....43334....
+...4333334...
+..433333334..
+..433333334..
+..433333334..
+..433333334..
+..433333334..
+..433333334..
+...4333334...
+..44333334...
+
+@ torso.tearslinger front 5 15
+..4433c3344K...
+..44333c3344K..
+.4433333c3344K.
+.44333333c3344K
+.443333333c334K
+444333333333c4K
+KKKKKKKKKKKKKKK
+
+@ torso.tearslinger side 6 15
+..4433c34K..
+..44333c34K.
+.4433333c4K.
+.44333333c4K
+.443333333K.
+44433333334K
+KKKKKKKKKKKK
+
+@ torso.tearslinger back 5 15
+..443333344K...
+..4433333344K..
+.443333333344K.
+.4433333333344K
+.4433333333334K
+44433333333334K
+KKKKKKKKKKKKKKK
+
+@ weapon.tearslinger front 2 9
+.n...
+.n...
+.n...
+.nn..
+..n..
+.n.n.
+nbcbn
+.cuc.
+
+@ weapon.tearslinger side 11 9
+.n...
+.n...
+.n...
+.nn..
+..n..
+.n.n.
+nbcbn
+.cuc.
+
+@ weapon.tearslinger back 18 9
+.n...
+.n...
+.n...
+.nn..
+..n..
+.n.n.
+nbcbn
+.cuc.
+
+@ head.memorymonk front 6 4
+....PvvvP....
+....v.P.v....
+....PvvvP....
+......P......
+..344444443..
+..342222243..
+..342w42243..
+..342222243..
+..344444443..
+...3444443...
+..553333355..
+
+@ head.memorymonk side 6 4
+....PvvvP....
+....v.P.v....
+....PvvvP....
+......P......
+..344444443..
+..344444222..
+..3444442w4..
+..344444222..
+..344444443..
+...3444443...
+..555333355..
+
+@ head.memorymonk back 6 4
+....PvvvP....
+....v.P.v....
+....PvvvP....
+......P......
+..344444443..
+..344444443..
+..34P4P4P43..
+..344444443..
+..344444443..
+...3444443...
+..555555555..
+
+@ torso.memorymonk front 5 15
+..K55P5P55K....
+..K555Pv555K...
+.K5555Pv5555K..
+.K5555Pv5555K..
+.K5555Pv55555K.
+K55555Pv555555K
+KKKKKKKKKKKKKKK
+
+@ torso.memorymonk side 6 15
+..K555P5K...
+..K555Pv5K..
+.K5555Pv55K.
+.K5555Pv555K
+.K5555Pv55K.
+K55555Pv555K
+KKKKKKKKKKKK
+
+@ torso.memorymonk back 5 15
+..K5555555K....
+..K55555555K...
+.K5555555555K..
+.K5555555555K..
+.K55555555555K.
+K5555555555555K
+KKKKKKKKKKKKKKK
+
+@ weapon.memorymonk front 2 12
+.PvP.
+P.v.P
+.PvP.
+..P..
+..P..
+..n..
+..n..
+
+@ weapon.memorymonk side 11 12
+.PvP.
+P.v.P
+.PvP.
+..P..
+..P..
+..n..
+..n..
+
+@ weapon.memorymonk back 18 12
+.PvP.
+P.v.P
+.PvP.
+..P..
+..P..
+..n..
+..n..
+
+@ body.straynotion front 3 8
+....vPP......PPP...
+...Pvvz.....PvvvPz.
+....zzPvvvvvPvvzP..
+..z.PPvvvvvvPzzzP..
+....vvvvvvvvvPPP...
+...vvvvvvvvvvvzz..v
+...vvvvpvvvvpvuz...
+...vvvppvvvppzzP...
+..PPvvppvvvppzPvvP.
+.vvvPwvvvvzzzPwvvzP
+PvvvzPvvpppzPPvvvzP
+PvvzzPzzzzPPPPvzzzP
+.PzzPPPPPuPPuwPzzP.
+..PP....www....PP..
+
+@ body.straynotion side 2 7
+......PP............
+.....PvvzP..vvP.....
+.....PvvzP..vvP...z.
+.....PvzzPvvPPP.....
+...z.PzzzPvvvvvz....
+.....vPvvvvvvvvz....
+....vvvvvvvvvvvzz..v
+....vvvvvvvvvvpvz...
+..PPPvvvvvvvvvppP...
+.PvvvPvvvvvvvzppP...
+.vvvvzPvvvvzzwzPP...
+PvvvzzPvvzzzzPPppP..
+.zzzzzPzzzzPPPwvvzP.
+.PzzzPPPPPuPPuwPzzP.
+...P.....www...PPP..
+
+@ body.straynotion back 3 8
+...PPP......vPP....
+..PvvvP.....vvzP.z.
+..PvvzPvvvvvPzz....
+..zzzzPvvvvvvPP....
+...PPPvvvvPPvvz....
+...vvvvvvvvvPPzz..v
+...vvPvvvvvvvvuz...
+...vvvPPvvvvvzzP...
+.PvvPvvvPvvvzzzPP..
+PvvvzPvvvvzzzzvvvP.
+PvvvzPvvzzzzPPvvvzP
+PvzzzPzzzzPPPPvvzzP
+.PzzPPPPPuPPuwPzzP.
+..PP....www....PP..

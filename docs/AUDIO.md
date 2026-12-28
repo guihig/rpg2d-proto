@@ -62,7 +62,8 @@ the Breathing Hole (`breath`) and the Long Winter (`winter`), the Unsinkable (`l
 playing) and the Drain (`drain`), the Chrysalis (`chrysalis`, a slow waltz in C minor inside a cocoon) Noonfall (`noonfall`, heat over black glass) the Last Lantern (`lantern`, a slow waltz in D minor with a fog bell) the Assembly (`assembly`, a stamping
 beat and a clockwork marimba in D minor) the Firebox (`firebox`, a slow forge beat, breathing horns and a
 cello in E minor) and the Marrow Well (`well`, a lullaby in D minor, three to the bar, a humming choir, a harp
-like dripping water and a far-off heartbeat).
+like dripping water and a far-off heartbeat) and Behind the Eye (`eye`, E minor in four: a bell that keeps starting
+the same figure and breaking off, held strings, a cello thinking aloud and a soft ticking pulse).
 
 ## Volumes
 `SoundMix` makes the buses in code: Music, Effects, Ambience, and Interface (follows Effects).

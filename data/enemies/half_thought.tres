@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Resource" path="res://data/loot_tables/half_thought.tres" id="1_gb6fh"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_s840b"]
+[ext_resource type="Script" path="res://src/entities/enemies/enemy_data.gd" id="3_inrpj"]
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="4_cign4"]
+[ext_resource type="Resource" path="res://data/spells/thought_splitting.tres" id="5_s840b"]
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="5_wdir2"]
+
+[sub_resource type="Resource" id="Resource_y2on8"]
+script = ExtResource("5_wdir2")
+max_hp = 2225
+attack = 0
+defense = 18
+move_speed = 0.0
+crit_chance = 0.0
+
+[resource]
+script = ExtResource("3_inrpj")
+id = &"half_thought"
+display_name = "Half Thought"
+roles = 4
+voice = &"plant"
+stats = SubResource("Resource_y2on8")
+xp = 214
+skill_xp_scale = 0.07
+level = 38
+loot_table = ExtResource("1_gb6fh")
+gold_chance = 0.0
+aggro_range = 150.0
+spells = Array[ExtResource("4_cign4")]([ExtResource("5_s840b")])
