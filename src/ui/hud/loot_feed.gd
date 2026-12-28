@@ -66,8 +66,12 @@ func _draw_row(row: LootLog.Row, at: Vector2) -> void:
 			Color(1, 1, 1, alpha)
 		)
 	elif row.is_gold():
-		draw_circle(at + Vector2(10, 8), 4.0, Color(COIN, alpha))
-		draw_circle(at + Vector2(10, 8), 2.0, Color(0.75, 0.5, 0.1, alpha))
+		draw_texture_rect_region(
+			ItemPickup.ATLAS,
+			Rect2(at + Vector2(2, 0), Vector2(ICON, ICON)),
+			ItemPickup.coin_cell(row.count, 0.0),
+			Color(1, 1, 1, alpha)
+		)
 	var base: Vector2 = at + Vector2(ICON + 6.0, 11)
 	PixelText.draw(self, base, text, Color(color, alpha))
 	if count != "":

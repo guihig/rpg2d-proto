@@ -34,6 +34,16 @@ var _coins: AtlasTexture
 @onready var sprite: Sprite2D = $Sprite
 
 
+## Where in ATLAS the coins for this much gold are: the biggest pile it reaches, or the
+## turning coin's frame at `time` (seconds). The loot feed draws its gold rows with it too.
+static func coin_cell(amount: int, time: float) -> Rect2:
+	var column: int = int(time * SPIN_FPS) % SPIN_FRAMES
+	for i: int in PILES.size():
+		if amount >= PILES[i]:
+			column = SPIN_FRAMES + i
+	return Rect2(column * 16, COIN_ROW * 16, 16, 16)
+
+
 ## Convenience for spawning plain items from code/tests.
 static func make(item: ItemData, count: int = 1) -> ItemStack:
 	return ItemStack.new(item, count)
@@ -148,15 +158,9 @@ func _draw_beam(glow: Color, pulse: float) -> void:
 		)
 
 
-## The atlas cell for this much gold: a pile, or the turning coin's frame now.
+## Shows the coins for this much gold now.
 func _show_coins() -> void:
-	var column: int = 0
-	for i: int in PILES.size():
-		if gold >= PILES[i]:
-			column = SPIN_FRAMES + i
-	if column == 0:
-		column = int(_time * SPIN_FPS) % SPIN_FRAMES
-	_coins.region = Rect2(column * 16, COIN_ROW * 16, 16, 16)
+	_coins.region = coin_cell(gold, _time)
 
 
 ## A soft shadow under the coins, smaller while they hop up.
