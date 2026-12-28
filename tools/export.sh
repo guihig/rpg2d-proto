@@ -1,7 +1,9 @@
 #!/usr/bin/env bash
 # Exports release builds of the game into export/ (gitignored).
-#   tools/export.sh            Linux and Windows
+#   tools/export.sh            Linux, Windows and Web
 #   tools/export.sh linux      only one (preset names: see export_presets.cfg)
+# The web build (export/web/index.html) is single-threaded, so any static host works, no
+# special headers: try it with `python3 -m http.server -d export/web 8060`.
 # Run from the project folder; it enters `nix develop` itself if Godot is not on PATH.
 # The export templates come from nixpkgs as pinned by flake.lock (godot-export-templates-bin),
 # so they always match the engine. Godot finds them through XDG_DATA_HOME, pointed at a
@@ -16,7 +18,7 @@ fi
 
 targets=("$@")
 if [ ${#targets[@]} -eq 0 ]; then
-	targets=(linux windows)
+	targets=(linux windows web)
 fi
 
 templates=$(nix build --inputs-from . nixpkgs#godot-export-templates-bin --no-link \
@@ -40,8 +42,9 @@ for target in "${targets[@]}"; do
 	case "$target" in
 	linux) preset=Linux out=export/linux/rpg2d.x86_64 ;;
 	windows) preset=Windows out=export/windows/rpg2d.exe ;;
+	web) preset=Web out=export/web/index.html ;;
 	*)
-		echo "unknown target '$target' (linux, windows)" >&2
+		echo "unknown target '$target' (linux, windows, web)" >&2
 		exit 1
 		;;
 	esac
@@ -51,5 +54,5 @@ for target in "${targets[@]}"; do
 		tail -20 ".tmp/export_data/$target.log" >&2
 		exit 1
 	}
-	ls -lh "$out" | awk '{print "  " $5}'
+	du -sh "$(dirname "$out")" | awk '{print "  " $1}'
 done

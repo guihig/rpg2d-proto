@@ -246,4 +246,4 @@ Plan: https://claude.ai/artifact/9ix7coUXuYZKDUQtVZ4WjW (in the user's Claude Do
 
 ## Milestone 5+
 More classes, gathering/crafting skills, more content, balancing.
-- [x] Export builds: `tools/export.sh` makes one-file release builds for Linux and Windows (2026-12-28).
+- [x] Export builds: `tools/export.sh` makes one-file release builds for Linux and Windows, and a web build (2026-12-28).

@@ -1292,6 +1292,14 @@ are from before that easing (the mage was run again: 37 s).
   must do the same or it finds nothing in an export. The exported game shares `user://` (saves, settings)
   with `godot --path .`. To look at a build on NixOS, run it through `steam-run` (it hides `/tmp`, so write a
   `--write-movie` into `.tmp/`). The Windows build has not been run (no Wine here).
+- The web build is single-threaded (`variant/thread_support=false`) so it needs no COOP/COEP headers and works
+  on itch.io or any static host; the game starts no threads, so nothing is lost. It runs on the Compatibility
+  renderer (WebGL 2) and saves `user://` in the browser's IndexedDB, apart from the desktop saves. About 160 MB
+  (120 MB pack + 40 MB engine). Headless check that worked: nixpkgs `chromium --headless=new
+  --enable-unsafe-swiftshader --use-angle=swiftshader --virtual-time-budget=60000 --screenshot=...`.
+  WebGL refuses textures past its max size (8192 on SwiftShader and many laptops, 16384 on most desktop
+  GPUs): `world_atlas.png` is 256x8192 at 16x512 slots, right at the limit, so it must not grow taller;
+  widen it to 32 columns instead.
 - Integration tests instance real scenes (`add_child_autofree`) and drive input with
   `Input.parse_input_event`.
 - When a bot or test misbehaves, trace positions per frame before changing game code. Several
