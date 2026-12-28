@@ -1,9 +1,9 @@
 class_name GearLooksWorks
 extends RefCounted
-## Armor looks for GearLooks (same format) of the Brass Reach's dungeons: the Assembly's two
-## sets of four. Their pieces on the body are in assets/_source/heroes/gear_works.txt; the
-## items are in tools/content/assembly_items.gd. Icons fill the rows from ICON_ROW on:
-## append new looks at the end.
+## Armor looks for GearLooks (same format) of the Brass Reach's dungeons: the Assembly's and
+## the Firebox's two sets of four each. Their pieces on the body are in
+## assets/_source/heroes/gear_works.txt; the items in tools/content/assembly_items.gd and
+## firebox_items.gd. Icons fill the rows from ICON_ROW on: append new looks at the end.
 
 const ICON_ROW: int = 478
 const HEAD: String = "head"
@@ -11,7 +11,7 @@ const GEAR: int = PuppetParts.L_HEAD_GEAR
 
 
 static func all() -> Array[Array]:
-	return _assembly()
+	return _assembly() + _firebox()
 
 
 static func _assembly() -> Array[Array]:
@@ -27,6 +27,32 @@ static func _assembly() -> Array[Array]:
 		[&"blueprint_robe", _robe("bBc", "Aw")],
 		[&"blueprint_slippers", {"parts": [], "boots": "bBw"}],
 	]
+
+
+static func _firebox() -> Array[Array]:
+	return [
+		# Firedoor: black iron off the firebox door, a glowing slot
+		[&"firedoor_helm", _firedoor_helm()],
+		[&"firedoor_pauldrons", {"parts": GearLooksLoot.pauldrons("K12")}],
+		[&"firedoor_plate", _tunic("K12", "rRq", "qYz")],
+		[&"firedoor_boots", {"parts": [], "boots": "rR9"}],
+		# Smokeweave: soot-grey cloth, ember trim
+		[&"smokeweave_circlet", GearLooksLoot.hood("234", "qY")],
+		[&"smokeweave_mantle", {"parts": [GearLooksLoot.mantle("234")]}],
+		[&"smokeweave_robe", _robe("234", "qY")],
+		[&"smokeweave_slippers", {"parts": [], "boots": "234"}],
+	]
+
+
+static func _firedoor_helm() -> Dictionary:
+	var p: Array[Dictionary] = [
+		PuppetParts.ball(
+			HEAD, GEAR, Vector2(16, 13), Vector2(11.6, 10), "K123", {"name": "h", "gloss": true}
+		),
+		PuppetParts.face_window(Vector2(16, 18.4), Vector2(7.6, 4), ["head", "h"]),
+		PuppetParts.decal(HEAD, GEAR + 1, Rect2(6, 15.4, 20, 1.6), "RqY", ["h"]),
+	]
+	return {"parts": p, "hides_hair": true}
 
 
 static func _tunic(ramp: String, belt: String, middle: String) -> Dictionary:

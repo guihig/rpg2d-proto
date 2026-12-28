@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_ean5d"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_vqa8b"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_h1bt3"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_j7o2g"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ss8ll"]
+atlas = ExtResource("2_vqa8b")
+region = Rect2(128, 7648, 16, 16)
+
+[sub_resource type="Resource" id="Resource_2l1qr"]
+script = ExtResource("3_h1bt3")
+stat = &"defense"
+flat = 42.0
+
+[sub_resource type="Resource" id="Resource_whs0f"]
+script = ExtResource("3_h1bt3")
+stat = &"max_hp"
+flat = 51.0
+
+[resource]
+script = ExtResource("4_j7o2g")
+slot = 3
+modifiers = Array[ExtResource("3_h1bt3")]([SubResource("Resource_2l1qr"), SubResource("Resource_whs0f")])
+affix_pool = ExtResource("1_ean5d")
+look = &"firedoor_helm"
+set_id = &"firedoor"
+tier = 5
+dropped_by = "Sister Valve"
+id = &"firedoor_helm"
+display_name = "Firedoor Helm"
+icon = SubResource("AtlasTexture_ss8ll")
+rarity = 3
+value = 750
+description = "A visor cut from the firebox door. Through the slot, everything looks warm."

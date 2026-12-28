@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_jn1wo"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_mrmpx"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_4aakp"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_4d0sc"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qxjpy"]
+atlas = ExtResource("2_mrmpx")
+region = Rect2(64, 8048, 16, 16)
+
+[sub_resource type="Resource" id="Resource_yu86j"]
+script = ExtResource("3_4aakp")
+stat = &"magic"
+flat = 70.0
+
+[sub_resource type="Resource" id="Resource_g3jtv"]
+script = ExtResource("3_4aakp")
+stat = &"max_mp"
+flat = 50.0
+
+[sub_resource type="Resource" id="Resource_ysali"]
+script = ExtResource("3_4aakp")
+stat = &"crit_chance"
+flat = 0.05
+
+[resource]
+script = ExtResource("4_4d0sc")
+weapon_type = &"rod"
+modifiers = Array[ExtResource("3_4aakp")]([SubResource("Resource_yu86j"), SubResource("Resource_g3jtv"), SubResource("Resource_ysali")])
+affix_pool = ExtResource("1_jn1wo")
+tier = 5
+dropped_by = "Sister Valve"
+id = &"damper_rod"
+display_name = "Damper Rod"
+icon = SubResource("AtlasTexture_qxjpy")
+rarity = 3
+value = 750
+description = "It opens and shuts the flues. Spells go up it like smoke."

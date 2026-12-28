@@ -851,3 +851,13 @@ Columns: 6
  56  56  62	assembly7
  74  72  78	assembly8
 104  98  92	assembly9
+ 16   8   8	firebox0
+ 44  20  18	firebox1
+ 70  34  28	firebox2
+108  54  40	firebox3
+230 110  50	firebox4
+255 190  90	firebox5
+ 40  20  18	firebox6
+ 76  36  30	firebox7
+104  52  40	firebox8
+140  76  52	firebox9

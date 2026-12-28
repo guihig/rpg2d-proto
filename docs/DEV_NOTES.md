@@ -791,6 +791,33 @@ weak spots, and ideas not yet done. Update it when you finish a feature (alongsi
       slam 40, charge 36 and not in phase 1, one scrapmite at a time (two at most), less oil and a lighter slow.
     - Weak: the mage still dies twice to the Prototype on seed 11 (then wins). The rooms are plain boxes; the
       Long Line's conveyor is a row of props, not a moving belt. Music not tuned by ear.
+77. **The Firebox** (2026-12-28), the second half of the same request: the Brass Reach's second dungeon.
+    - Inside the Boiler in Boilerheart; the door is the Boiler house itself (`the_boiler`, a path down to the
+      Gauge Hill road). The Boiler's heat winds the Mainspring, which winds the city each morning, and for forty
+      years it has been winding it tighter. The stokers who went in to bank the fire live in the Ashpan (Head
+      Stoker Inga Flue, Old Bram Cinder's shop, the child Kettle, who has never seen cold). Oval chambers, not
+      rooms: the Firebox Door, the Firegrate, the Steam Drum, the Tube Bank, the Superheater, the Flue Ways;
+      the Bellows (north-west), Sister Valve (north-east) and the Flue Wyrm (the Smokebox, south-west), any two
+      of which drop the damper on the way down from the Flue Ways to the Heart and the Mainspring.
+    - The atlas grew to 16×512 (`build_art.gd` SHEET). Floor `firebox` (herringbone fire brick, `_firebrick`)
+      on rows 487–488/492–493, plain tiles row 491; **`build_test_room.gd` ROWS must list new terrain rows**,
+      or the tileset has no tiles there (test_all_dungeons failed with "no tile at (3, 487)"). Props 496–502,
+      weapons 503. Lava for liquid.
+    - Enemies: ash raker (melee, steady), spark thrower, valve tender (caster, heals), clinkerling (the sudling
+      as a coal), coal scuttle (nest), plus the Reach's scaldling. Bosses (`boss_models_firebox.gd`): the
+      Bellows (a hide between two boards that fills before it blows), Sister Valve (a copper nun with a valve
+      wheel and a whistle for a head), the Flue Wyrm (a serpent of stovepipe rings) and the Mainspring (a
+      glowing coil in a brass cage with a winding key). Content and gear made from Noonfall's by script
+      (`.tmp/fbx1/items.py` ×1.58 on weapons, ×1.55 on other flat stats); the ids `valve_scald` and `hiss`
+      were taken, so the sister's patterns are `sister_*` and the tender's spell `tender_hiss`.
+    - Balance at lv37, seed 7: warrior 470 s, no deaths (54–88 s a boss); ranger 300 s, one death (Wyrm);
+      mage 324 s, one (Mainspring); rogue 195 s, summoner 196 s, druid 309 s, none. The ranger first died 14
+      times: the Wyrm charged at 360 with a 0.55 s windup and got 50% faster (now 300, 0.75 s, +30%, one add at
+      a time); lava pools were in two lairs (taken out: a kiting hero backed into them); boss life down 12%
+      (72k/67k/67k/76k) and patterns −1; the Mainspring lost a ring wave, three spiral waves and its charge.
+    - Weak: the ranger is still the class that struggles here (dies in about half the Mainspring fights from
+      a cold start on some seeds). The bot often reaches a boss hurt and loses the first try in seconds.
+      Music not tuned by ear.
 
 ## Design decisions and why
 - **Crafting** (`tools/content/craft_content.gd`):

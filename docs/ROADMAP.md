@@ -216,7 +216,11 @@ Plan: "Lands" in `docs/OPEN_WORLD.md`.
 - [x] The Assembly (33–34), the Brass Reach's first dungeon: the Canteen, three bosses (Mother Press, the
   Timekeeper, the Prototype), five enemies, three quests, 19 pieces of tier 5 gear, two sets, its own floor
   (riveted plates), a house of its own for a door in the Idle Works, music
-- [ ] The Brass Reach's second dungeon (Boilerheart), then Giantsfall (to 40)
+- [x] The Firebox (36–37), the Brass Reach's second dungeon, inside the Boiler: the Ashpan (the stokers who
+  went in to bank the fire forty years ago), four bosses (the Bellows, Sister Valve, the Flue Wyrm; the
+  Mainspring behind the damper, which two of them open), five enemies and the Reach's scaldling, three quests,
+  19 pieces of tier 5 gear, two sets, a fire-brick floor, lava, music; its door is the Boiler's own
+- [ ] Giantsfall (to 40)
 - [ ] The Skyfold, the Everburn and the Unwritten (to 50), and an ending
 
 ## Professions and camps ← also current

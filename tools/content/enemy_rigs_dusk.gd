@@ -127,4 +127,11 @@ const RIGS: Dictionary = {
 	&"inspector":
 	{"kind": "folk", "motes": "cu", "sleeve": "K11", "hand": "yY", "legs": "K1", "boots": "K1"},
 	&"scrapmite": {"kind": "blob"},
+	# The Firebox (firebox.txt)
+	&"ashraker": {"kind": "folk", "sleeve": "1mm", "hand": "dD", "legs": "K1", "boots": "Kn"},
+	&"sparkthrower":
+	{"kind": "folk", "motes": "qY", "sleeve": "122", "hand": "eE", "legs": "K1", "boots": "Kn"},
+	&"valvetender":
+	{"kind": "folk", "motes": "45", "sleeve": "K11", "hand": "rR", "legs": "K1", "boots": "K1"},
+	&"clinkerling": {"kind": "blob"},
 }

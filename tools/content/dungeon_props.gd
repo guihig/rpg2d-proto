@@ -272,5 +272,17 @@ const ALL: Dictionary[String, Array] = {
 	"canteen_table": [Rect2i(2, 482, 2, 2), Vector2(26, 9)],
 	"conveyor": [Rect2i(4, 482, 2, 2), Vector2(28, 8)],
 	"crate_stack": [Rect2i(6, 482, 2, 2), Vector2(26, 9)],
+	# The Firebox (assets/_source/art/firebox.txt)
+	"boiler_tubes": [Rect2i(0, 496, 2, 3), Vector2(26, 9), 1, 50, EMBER, 8.0],
+	"steam_pipe": [Rect2i(2, 496, 2, 3), Vector2(20, 9)],
+	"pressure_gauge": [Rect2i(4, 496, 2, 3), Vector2(20, 9)],
+	"ember_lamp": [Rect2i(6, 496, 1, 2), Vector2(8, 5), 1, 78, EMBER, 22.0],
+	"firebox_banner": [Rect2i(7, 496, 1, 2), Vector2.ZERO],
+	"ash_drift": [Rect2i(6, 498, 1, 1), Vector2.ZERO],
+	"live_coals": [Rect2i(7, 498, 1, 1), Vector2.ZERO, 1, 22, EMBER, 4.0],
+	"stoker_hut": [Rect2i(0, 499, 2, 2), Vector2(26, 9), 1, 44, WARM, 8.0],
+	"coal_heap_big": [Rect2i(2, 499, 2, 2), Vector2(26, 9)],
+	"grate_bars": [Rect2i(4, 499, 2, 2), Vector2(26, 9), 1, 56, EMBER, 6.0],
+	"mainspring_coil": [Rect2i(6, 499, 2, 2), Vector2(24, 9), 1, 70, GOLD, 12.0],
 }
 const FLAT: Array[String] = ["floor_web", "lily_pads", "drain_grate", "soot"]

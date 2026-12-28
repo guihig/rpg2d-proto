@@ -272,6 +272,11 @@ const TOUGHNESS: Dictionary[StringName, int] = {
 	&"inspector": 10,
 	&"scrapmite": 7,
 	&"parts_bin": 14,
+	&"ash_raker": 19,
+	&"spark_thrower": 10,
+	&"valve_tender": 10,
+	&"clinkerling": 7,
+	&"coal_scuttle": 14,
 }
 ## A tougher enemy is worth more XP, by this share of how much longer it lives.
 const TOUGH_XP: float = 0.09
@@ -548,6 +553,15 @@ const ROLES: Dictionary[StringName, int] = {
 	&"mother_press": MELEE | CASTER,
 	&"the_timekeeper": MELEE | CASTER,
 	&"the_prototype": MELEE | CASTER,
+	&"ash_raker": MELEE,
+	&"spark_thrower": RANGED,
+	&"valve_tender": CASTER,
+	&"clinkerling": MELEE,
+	&"coal_scuttle": CASTER,
+	&"the_bellows": MELEE | CASTER,
+	&"sister_valve": MELEE | CASTER,
+	&"flue_wyrm": MELEE | CASTER,
+	&"the_mainspring": MELEE | CASTER,
 }
 ## Enemy id -> what it sounds like (EnemyVoice.MATERIALS).
 const VOICES: Dictionary[StringName, StringName] = {
@@ -821,6 +835,15 @@ const VOICES: Dictionary[StringName, StringName] = {
 	&"mother_press": &"stone",
 	&"the_timekeeper": &"stone",
 	&"the_prototype": &"stone",
+	&"ash_raker": &"folk",
+	&"spark_thrower": &"folk",
+	&"valve_tender": &"stone",
+	&"clinkerling": &"critter",
+	&"coal_scuttle": &"stone",
+	&"the_bellows": &"beast",
+	&"sister_valve": &"stone",
+	&"flue_wyrm": &"beast",
+	&"the_mainspring": &"stone",
 }
 ## Enemy id -> the patterns (data/patterns/) of its quick shots.
 const SHOTS: Dictionary[StringName, Array] = {
@@ -871,6 +894,7 @@ const SHOTS: Dictionary[StringName, Array] = {
 	&"riveter": ["riveter_burst"],
 	&"redline": ["redline_needle"],
 	&"rivet_gunner": ["rivet_volley"],
+	&"spark_thrower": ["spark_toss"],
 }
 
 var _builder: Object

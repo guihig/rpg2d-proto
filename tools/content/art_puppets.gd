@@ -566,6 +566,18 @@ const BAKED: Array[Array] = [
 		[&"blueprint_mantle", &"merchant_apron", &"patched_breeches"]
 	],
 	["tick", [0, 0, 1, 3, 1], [&"blueprint_hood", &"leather_jerkin", &"soft_shoes"]],
+	# The Ashpan, in the Firebox
+	[
+		"inga_flue",
+		[2, 2, 0, 1, 3],
+		[&"firedoor_pauldrons", &"smith_apron", &"travel_trousers", &"firedoor_boots"]
+	],
+	[
+		"bram_cinder",
+		[1, 4, 4, 2, 1],
+		[&"smokeweave_mantle", &"merchant_apron", &"patched_breeches"]
+	],
+	["kettle", [0, 1, 2, 4, 2], [&"smokeweave_circlet", &"leather_jerkin", &"soft_shoes"]],
 ]
 
 ## Icons of plain trousers and boots (on the body they are just recolored legs):

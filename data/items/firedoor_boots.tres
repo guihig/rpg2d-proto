@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_1r6jb"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_3chvy"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_pfq00"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_jrvg8"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tbrr7"]
+atlas = ExtResource("2_3chvy")
+region = Rect2(176, 7648, 16, 16)
+
+[sub_resource type="Resource" id="Resource_4d852"]
+script = ExtResource("3_pfq00")
+stat = &"defense"
+flat = 37.0
+
+[sub_resource type="Resource" id="Resource_gw5sn"]
+script = ExtResource("3_pfq00")
+stat = &"max_hp"
+flat = 46.0
+
+[resource]
+script = ExtResource("4_jrvg8")
+slot = 8
+modifiers = Array[ExtResource("3_pfq00")]([SubResource("Resource_4d852"), SubResource("Resource_gw5sn")])
+affix_pool = ExtResource("1_1r6jb")
+look = &"firedoor_boots"
+set_id = &"firedoor"
+tier = 5
+dropped_by = "the Flue Wyrm"
+id = &"firedoor_boots"
+display_name = "Firedoor Boots"
+icon = SubResource("AtlasTexture_tbrr7")
+rarity = 3
+value = 750
+description = "Soled with fire brick. The Ashpan's floor is the coolest thing they have stood on."

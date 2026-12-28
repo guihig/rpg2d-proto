@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_qg2pf"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_ljnbv"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="3_hrrat"]
+
+[sub_resource type="Resource" id="Resource_q8yxk"]
+script = ExtResource("1_qg2pf")
+target = &"the_bellows"
+label = "The Bellows (north-west)"
+
+[sub_resource type="Resource" id="Resource_qkxqr"]
+script = ExtResource("1_qg2pf")
+target = &"sister_valve"
+label = "Sister Valve (north-east)"
+
+[sub_resource type="Resource" id="Resource_eei50"]
+script = ExtResource("1_qg2pf")
+target = &"flue_wyrm"
+label = "The Flue Wyrm (south-west)"
+
+[resource]
+script = ExtResource("3_hrrat")
+id = &"firebox_2_three"
+title = "Who Keeps the Fire"
+giver = "Head Stoker Inga Flue"
+objectives = Array[ExtResource("1_qg2pf")]([SubResource("Resource_q8yxk"), SubResource("Resource_qkxqr"), SubResource("Resource_eei50")])
+requires = Array[StringName]([&"firebox_1_scuttles"])
+offer_lines = PackedStringArray("Three of them keep it burning. The Bellows give it air. Sister Valve lets it scream.", "And the Wyrm goes up and down the flues, so the smoke always has somewhere to go.", "Two of them down and the damper drops open. Then you can get to the Heart.")
+reminder_lines = PackedStringArray("The Bellows Room is past the Tube Bank, the Valve Chamber past the Superheater.", "The Smokebox is down past the Firegrate, south-west.")
+complete_lines = PackedStringArray("I heard the damper go. Like a door in a house where nobody\'s lived for forty years.")
+reward_gold = 2500
+reward_xp = 8800
+reward_gear_rarity = 3
+reward_gear_tier = 5

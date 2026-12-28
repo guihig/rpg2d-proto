@@ -303,6 +303,8 @@ const LOOKS: Dictionary[StringName, Array] = {
 		"rivet_volley",
 		"inspector_flash",
 		"proto_sparks",
+		"spark_toss",
+		"spring_snap",
 		"toad_arc",
 		"toad_static",
 		"coil_arcs",
@@ -522,13 +524,28 @@ const LOOKS: Dictionary[StringName, Array] = {
 		"dimmer_snuff"
 	],
 	&"plate": ["press_offcuts", "footman_plates", "steward_plates"],
-	&"hotcoal": ["clinker_shovelful", "clinker_blowback", "heaver_shovel"],
+	&"hotcoal":
+	[
+		"bellows_gust",
+		"bellows_exhale",
+		"bellows_draught",
+		"wyrm_coil",
+		"wyrm_soot",
+		"clinker_shovelful",
+		"clinker_blowback",
+		"heaver_shovel"
+	],
 	&"musicnote":
 	["bandsman_toot", "bandsman_waltz", "encore_verse", "encore_chorus", "encore_trill"],
 	&"lifebuoy": ["captain_buoys"],
 	&"steam":
 	[
 		"proto_steam",
+		"tender_hiss",
+		"tender_blowoff",
+		"sister_scald",
+		"sister_blowoff",
+		"sister_whistle",
 		"valve_hiss",
 		"valve_scald",
 		"limescale_boil",
@@ -545,6 +562,8 @@ const LOOKS: Dictionary[StringName, Array] = {
 		"press_stamp",
 		"press_flywheel",
 		"proto_cogs",
+		"spring_unwind",
+		"spring_wind",
 		"riveter_burst",
 		"foreman_quota",
 		"foreman_memo"

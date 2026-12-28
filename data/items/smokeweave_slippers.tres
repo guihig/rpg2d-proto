@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_c75rp"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_10cbu"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_ygr0w"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_t7c26"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pe33c"]
+atlas = ExtResource("2_10cbu")
+region = Rect2(240, 7648, 16, 16)
+
+[sub_resource type="Resource" id="Resource_luoc1"]
+script = ExtResource("3_ygr0w")
+stat = &"magic"
+flat = 11.0
+
+[sub_resource type="Resource" id="Resource_j2yoo"]
+script = ExtResource("3_ygr0w")
+stat = &"defense"
+flat = 17.0
+
+[sub_resource type="Resource" id="Resource_2xbuk"]
+script = ExtResource("3_ygr0w")
+stat = &"move_speed"
+percent = 0.05
+
+[resource]
+script = ExtResource("4_t7c26")
+slot = 8
+modifiers = Array[ExtResource("3_ygr0w")]([SubResource("Resource_luoc1"), SubResource("Resource_j2yoo"), SubResource("Resource_2xbuk")])
+affix_pool = ExtResource("1_c75rp")
+look = &"smokeweave_slippers"
+set_id = &"smokeweave"
+tier = 5
+dropped_by = "the Flue Wyrm"
+id = &"smokeweave_slippers"
+display_name = "Smokeweave Slippers"
+icon = SubResource("AtlasTexture_pe33c")
+rarity = 3
+value = 750
+description = "Soft, grey and warm. They leave little puffs where you stepped."

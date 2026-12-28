@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_fiwa2"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_rj3um"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="3_236tp"]
+
+[sub_resource type="Resource" id="Resource_4bmlo"]
+script = ExtResource("1_fiwa2")
+target = &"the_mainspring"
+label = "The Mainspring let down"
+
+[resource]
+script = ExtResource("3_236tp")
+id = &"firebox_3_spring"
+title = "Unwound"
+giver = "Head Stoker Inga Flue"
+objectives = Array[ExtResource("1_fiwa2")]([SubResource("Resource_4bmlo")])
+requires = Array[StringName]([&"firebox_2_three"])
+offer_lines = PackedStringArray("In the Heart is the Mainspring. Every morning it winds the city: every clock, every lock.", "The fire\'s been winding it tighter. Forty years tighter. When it lets go, all at once,", "the Reach goes with it. Let it down gently, if you can. If you can\'t, let it down.")
+reminder_lines = PackedStringArray("Through the damper, down from the Flue Ways into the Heart.")
+complete_lines = PackedStringArray("Hear that? It\'s ticking. Slow. Like it should. The city will wind itself tomorrow, gently.", "Here. A turn off the old spring. Wind it once and it\'ll keep you going.")
+reward_gold = 3400
+reward_xp = 11600
+reward_gear_rarity = 3
+reward_gear_tier = 5

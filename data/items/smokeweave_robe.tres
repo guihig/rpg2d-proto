@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_thcul"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_ld7rf"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_8armt"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_o6jdm"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_oy6u1"]
+atlas = ExtResource("2_ld7rf")
+region = Rect2(224, 7648, 16, 16)
+
+[sub_resource type="Resource" id="Resource_7a6wx"]
+script = ExtResource("3_8armt")
+stat = &"magic"
+flat = 28.0
+
+[sub_resource type="Resource" id="Resource_g2t4v"]
+script = ExtResource("3_8armt")
+stat = &"defense"
+flat = 42.0
+
+[sub_resource type="Resource" id="Resource_xfruk"]
+script = ExtResource("3_8armt")
+stat = &"max_hp"
+flat = 57.0
+
+[resource]
+script = ExtResource("4_o6jdm")
+slot = 5
+modifiers = Array[ExtResource("3_8armt")]([SubResource("Resource_7a6wx"), SubResource("Resource_g2t4v"), SubResource("Resource_xfruk")])
+affix_pool = ExtResource("1_thcul")
+look = &"smokeweave_robe"
+set_id = &"smokeweave"
+tier = 5
+dropped_by = "the Mainspring"
+id = &"smokeweave_robe"
+display_name = "Smokeweave Robe"
+icon = SubResource("AtlasTexture_oy6u1")
+rarity = 3
+value = 750
+description = "It drifts at the hem like smoke out of a chimney on a still day."

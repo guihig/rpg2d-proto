@@ -276,10 +276,13 @@ Slots kept the roles of the old placeholder atlas, so maps and scenes didn't mov
 | rows 469–471 | its herbs, potions, hide, cogwork and mainspring; fish, seeds and dishes; galvan, obdurite, spinel and their tools (`art/brass.txt`, `.tmp/brass4/art.py`) |
 | rows 472–474 | tier 5 weapons (`brass_items.gd`) |
 | rows 475–477 | icons of tier 5 armor (`GearLooksBrass`, `heroes/gear_brass.txt`: the Undertide's pieces recolored) |
-| row 478 | icons of the Brass Reach dungeons' armor (`GearLooksWorks`, `heroes/gear_works.txt`) |
+| row 478 | icons of the Brass Reach dungeons' armor (`GearLooksWorks`, `heroes/gear_works.txt`: the Assembly's, then the Firebox's) |
 | rows 479–485 | the Assembly's props, nest and floor hazards (`art/assembly.txt`, `.tmp/asm1/art.py`) |
 | row 486 | its weapons |
-| rows 487–495 | free (the atlas is 16×496) |
+| rows 487–495 | the Firebox's ground: `firebox` (487–488/492–493, herringbone fire brick); row 491 its plain tiles; 489–490, 494–495 and row 491 from column 8 free for another |
+| rows 496–502 | the Firebox's props, nest and floor hazards (`art/firebox.txt`, `.tmp/fbx1/art.py`) |
+| row 503 | its weapons |
+| rows 504–511 | free (the atlas is 16×512) |
 
 **Homes** (`assets/sprites/home.png`): the three houses, room tiles, furniture and trophy frames, painted by
 `tools/content/art_home.gd` in build_art; regions in `HomeSheet` (`src/home/home_sheet.gd`).

@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="LootTable" format=3]
+
+[ext_resource type="Script" path="res://src/items/loot_entry.gd" id="1_fdt61"]
+[ext_resource type="Resource" path="res://data/items/firedoor_plate.tres" id="2_2h5um"]
+[ext_resource type="Resource" path="res://data/items/smokeweave_robe.tres" id="3_3qr81"]
+[ext_resource type="Resource" path="res://data/items/flue_spear.tres" id="4_yrev2"]
+[ext_resource type="Resource" path="res://data/items/stoking_staff.tres" id="5_1j4r2"]
+[ext_resource type="Resource" path="res://data/items/spring_wand.tres" id="6_5fwpj"]
+[ext_resource type="Script" path="res://src/items/loot_table.gd" id="7_rg4di"]
+
+[sub_resource type="Resource" id="Resource_wbneq"]
+script = ExtResource("1_fdt61")
+item = ExtResource("2_2h5um")
+
+[sub_resource type="Resource" id="Resource_46rkp"]
+script = ExtResource("1_fdt61")
+item = ExtResource("3_3qr81")
+
+[sub_resource type="Resource" id="Resource_2sj7n"]
+script = ExtResource("1_fdt61")
+item = ExtResource("4_yrev2")
+
+[sub_resource type="Resource" id="Resource_ce4ky"]
+script = ExtResource("1_fdt61")
+item = ExtResource("5_1j4r2")
+
+[sub_resource type="Resource" id="Resource_8phgp"]
+script = ExtResource("1_fdt61")
+item = ExtResource("6_5fwpj")
+
+[resource]
+script = ExtResource("7_rg4di")
+personal = true
+entries = Array[ExtResource("1_fdt61")]([SubResource("Resource_wbneq"), SubResource("Resource_46rkp"), SubResource("Resource_2sj7n"), SubResource("Resource_ce4ky"), SubResource("Resource_8phgp")])

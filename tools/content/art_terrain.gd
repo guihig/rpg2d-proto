@@ -47,6 +47,8 @@ extends RefCounted
 ##           row 412: their plain tiles;
 ##   rows 440-441 / 445-446: of the Last Lantern, 442-443 / 447-448: of the Assembly,
 ##           row 444: their plain tiles;
+##   rows 487-488 / 492-493: of the Firebox, row 491: its plain tiles (489-490 / 494-495 and
+##           491 from column 8 are kept for another);
 ##   rows 240 / 245: of the Kiln (cobbles 241 / 246), row 244: its plain tiles
 ## Each terrain has two variants (VARIANT_OFFSET rows apart) with different
 ## noise. The noise fades out near tile borders, so any variant meets any other
@@ -216,6 +218,7 @@ const THEMES: Dictionary[String, Array] = {
 	"noonfall": [410, Vector2i(8, 412)],
 	"lantern": [440, Vector2i(0, 444)],
 	"assembly": [442, Vector2i(8, 444)],
+	"firebox": [487, Vector2i(0, 491)],
 }
 ## The built places: their carpets' ramp (they have carpets for cobbles).
 const RUGS: Dictionary[String, String] = {"hall": "carpet", "winter": "runner", "liner": "stairrug"}
@@ -345,7 +348,8 @@ func _paint_floor(theme: String) -> void:
 		"liner": _parquet,
 		"drain": _tiled,
 		"lantern": _flags,
-		"assembly": _plates
+		"assembly": _plates,
+		"firebox": _firebrick
 	}
 	if not tones.has(theme):
 		return
@@ -659,3 +663,17 @@ func _plates(x: int, y: int, worn: int) -> int:
 	if (x * 3 + y * 7) % 23 == 0:
 		return 9
 	return 8 if (x / 8 + worn) % 2 == 0 else 7
+
+
+## Fire brick laid in a herringbone, scorched; a crack of ember in the worn one.
+func _firebrick(x: int, y: int, worn: int) -> int:
+	var along: bool = ((x / 4) + (y / 4)) % 2 == 0
+	var u: int = (x if along else y) % 8
+	var v: int = (y if along else x) % 4
+	if u == 7 or v == 3:
+		return 6
+	if worn == 1 and absi(x - y) < 1 and y > 3 and y < 13:
+		return 5
+	if (x * 5 + y * 3) % 19 == 0:
+		return 9
+	return 8 if (x / 8 + y / 4 + worn) % 3 != 0 else 7

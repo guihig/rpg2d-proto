@@ -262,6 +262,11 @@ const PATHS: Array[Dictionary] = [
 		],
 		"width": 1.7
 	},
+	# From the Boiler's firebox door to the Gauge Hill road.
+	{
+		"points": [Vector2(194, -4), Vector2(188, -3), Vector2(185, -6), Vector2(186, -11)],
+		"width": 1.3
+	},
 	# From the Assembly's doors to the Foreman road.
 	{
 		"points": [Vector2(126, 48), Vector2(129, 50), Vector2(134, 48), Vector2(138, 46)],
@@ -402,7 +407,8 @@ const SIGNS: Array[Vector2i] = [
 	Vector2i(106, 24),
 	Vector2i(150, -24)
 ]
-## The Assembly is the long shed off the Foreman road, in the Idle Works.
+## The Assembly is the long shed off the Foreman road, in the Idle Works; the Firebox is the
+## Boiler's own firebox door.
 const ENTRANCES: Array[Dictionary] = [
 	{
 		"name": "AssemblyEntrance",
@@ -412,6 +418,15 @@ const ENTRANCES: Array[Dictionary] = [
 		"outside": "FromAssembly",
 		"title": "Assembly",
 		"house": &"assembly_hall",
+	},
+	{
+		"name": "FireboxEntrance",
+		"cell": Vector2i(194, -6),
+		"scene": "res://src/world/dungeons/firebox.tscn",
+		"spawn": "FromHub",
+		"outside": "FromFirebox",
+		"title": "Firebox",
+		"house": &"the_boiler",
 	},
 ]
 
@@ -787,6 +802,7 @@ const SPAWNS: Dictionary[String, Vector2] = {
 	"Revive": Vector2(21, 15),
 	"Harbor": Vector2(-13, 10),
 	"FromAssembly": Vector2(126, 48),
+	"FromFirebox": Vector2(194, -4),
 }
 const NPCS: Array[Dictionary] = Folk.NPCS
 const PLAYER_START: Vector2 = Vector2(216, 184)

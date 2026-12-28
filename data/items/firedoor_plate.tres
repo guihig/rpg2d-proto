@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_etwet"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_lnj3p"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_ektla"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_lplr7"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tpjwa"]
+atlas = ExtResource("2_lnj3p")
+region = Rect2(160, 7648, 16, 16)
+
+[sub_resource type="Resource" id="Resource_k8snr"]
+script = ExtResource("3_ektla")
+stat = &"defense"
+flat = 74.0
+
+[sub_resource type="Resource" id="Resource_6an0j"]
+script = ExtResource("3_ektla")
+stat = &"attack"
+flat = 14.0
+
+[sub_resource type="Resource" id="Resource_jj252"]
+script = ExtResource("3_ektla")
+stat = &"max_hp"
+flat = 71.0
+
+[resource]
+script = ExtResource("4_lplr7")
+slot = 5
+modifiers = Array[ExtResource("3_ektla")]([SubResource("Resource_k8snr"), SubResource("Resource_6an0j"), SubResource("Resource_jj252")])
+affix_pool = ExtResource("1_etwet")
+look = &"firedoor_plate"
+set_id = &"firedoor"
+tier = 5
+dropped_by = "the Mainspring"
+id = &"firedoor_plate"
+display_name = "Firedoor Plate"
+icon = SubResource("AtlasTexture_tpjwa")
+rarity = 3
+value = 750
+description = "Iron that has stood between the fire and the stokers for forty years. It knows the job."

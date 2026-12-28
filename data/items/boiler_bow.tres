@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_emsov"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_2y2t6"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_olc1s"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_b5cjx"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6gia6"]
+atlas = ExtResource("2_2y2t6")
+region = Rect2(128, 8048, 16, 16)
+
+[sub_resource type="Resource" id="Resource_p2shq"]
+script = ExtResource("3_olc1s")
+stat = &"crit_chance"
+flat = 0.09
+
+[sub_resource type="Resource" id="Resource_77jm8"]
+script = ExtResource("3_olc1s")
+stat = &"crit_multiplier"
+flat = 0.25
+
+[resource]
+script = ExtResource("4_b5cjx")
+slot = 9
+weapon_type = &"bow"
+modifiers = Array[ExtResource("3_olc1s")]([SubResource("Resource_p2shq"), SubResource("Resource_77jm8")])
+shot_damage = 34
+affix_pool = ExtResource("1_emsov")
+tier = 5
+dropped_by = "Sister Valve"
+id = &"boiler_bow"
+display_name = "Boiler Bow"
+icon = SubResource("AtlasTexture_6gia6")
+rarity = 3
+value = 750
+description = "Bent from a boiler tube while it was hot. The string sings in a draught."

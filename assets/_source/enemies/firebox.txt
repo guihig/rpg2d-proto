@@ -1,0 +1,337 @@
+# The Firebox: ashraker, sparkthrower and valvetender (folk, the stokers the fire kept),
+# clinkerling (blob, the sudling as a live coal). Read by tools/content/art_enemies.gd. Format
+# as in beasts.txt. Written by .tmp/fbx1/enemies.py.
+
+@ head.ashraker front 6 4
+.....nnn.....
+...nnmmmnn...
+..nmmmmmmmn..
+..nmmmmmmmn..
+..11yY1Yy11..
+..1yqy1yqy1..
+..11yY1Yy11..
+..1K1KKK1K1..
+..1KKKKKKK1..
+...1KKKKK1...
+..RR11111RR..
+
+@ head.ashraker side 6 4
+.....nnn.....
+...nnmmmnn...
+..nmmmmmmmn..
+..nmmmmmmmnn.
+..1111111yY..
+..1111111qy..
+..1111111yY..
+..11111KKK1..
+..1111KKKKK..
+...1111KKK...
+..RRR1111RR..
+
+@ head.ashraker back 6 4
+.....nnn.....
+...nnmmmnn...
+..nmmmmmmmn..
+..nmmmmmmmn..
+..nyyyyyyyn..
+..111111111..
+..111111111..
+..111111111..
+..111111111..
+...1111111...
+..RRRRRRRRR..
+
+@ torso.ashraker front 5 15
+..1m1111111m1..
+..1m1111111m1..
+.11mm11111mm11.
+.111mmmmmmm111.
+.111mmmRmmm111.
+111111111111111
+KKKKKKKKKKKKKKK
+
+@ torso.ashraker side 6 15
+..1mmmmmm1..
+..1mmmmmmm1.
+.11mmmmmmm11
+.111mmmmmm11
+.111mmmmmm1.
+111111111111
+KKKKKKKKKKKK
+
+@ torso.ashraker back 5 15
+..1m1111111m1..
+..1m1111111m1..
+.11mm11111mm11.
+.111mmmmmmm111.
+.111mmmmmmm111.
+111111111111111
+KKKKKKKKKKKKKKK
+
+@ weapon.ashraker front 2 9
+.2.2.2.
+.22222.
+...2...
+...m...
+...m...
+...m...
+...n...
+..nn...
+
+@ weapon.ashraker side 11 9
+.2.2.2.
+.22222.
+...2...
+...m...
+...m...
+...m...
+...n...
+..nn...
+
+@ weapon.ashraker back 18 9
+.2.2.2.
+.22222.
+...2...
+...m...
+...m...
+...m...
+...n...
+..nn...
+
+@ head.sparkthrower front 6 5
+.....111.....
+....12221....
+...1222221...
+..122222221..
+..1rRRRRRr1..
+..1RqqqqqR1..
+..1rRRRRRr1..
+..1rRRYRRr1..
+..12rRRRr21..
+...1222221...
+..11222221...
+
+@ head.sparkthrower side 6 5
+.....111.....
+....12221....
+...1222221...
+..122222221..
+..1222rRRR...
+..1222Rqqq...
+..1222rRRR...
+..1222rRRY...
+..12222rRr...
+...1222221...
+..11222221...
+
+@ head.sparkthrower back 6 5
+.....111.....
+....12221....
+...1222221...
+..122222221..
+..122222221..
+..122222221..
+..122222221..
+..122222221..
+..122222221..
+...1222221...
+..11222221...
+
+@ torso.sparkthrower front 5 15
+..1122q2211K...
+..11222q2211K..
+.1122222q2211K.
+.11222222q2211K
+.112222222q221K
+111222222222q1K
+KKKKKKKKKKKKKKK
+
+@ torso.sparkthrower side 6 15
+..1122q21K..
+..11222q21K.
+.1122222q1K.
+.11222222q1K
+.112222222K.
+11122222221K
+KKKKKKKKKKKK
+
+@ torso.sparkthrower back 5 15
+..112222211K...
+..1122222211K..
+.112222222211K.
+.1122222222211K
+.1122222222221K
+11122222222221K
+KKKKKKKKKKKKKKK
+
+@ weapon.sparkthrower front 2 9
+.n...
+.n...
+.n...
+.nn..
+..n..
+.n.n.
+nRqRn
+.qYq.
+
+@ weapon.sparkthrower side 11 9
+.n...
+.n...
+.n...
+.nn..
+..n..
+.n.n.
+nRqRn
+.qYq.
+
+@ weapon.sparkthrower back 18 9
+.n...
+.n...
+.n...
+.nn..
+..n..
+.n.n.
+nRqRn
+.qYq.
+
+@ head.valvetender front 6 4
+....yYYYy....
+....Y.y.Y....
+....yYYYy....
+......y......
+..rRRRRRRRr..
+..rR44444Rr..
+..rR4wR44Rr..
+..rR44444Rr..
+..rRRRRRRRr..
+...rRRRRRr...
+..11rrrrr11..
+
+@ head.valvetender side 6 4
+....yYYYy....
+....Y.y.Y....
+....yYYYy....
+......y......
+..rRRRRRRRr..
+..rRRRRR444..
+..rRRRRR4wR..
+..rRRRRR444..
+..rRRRRRRRr..
+...rRRRRRr...
+..111rrrr11..
+
+@ head.valvetender back 6 4
+....yYYYy....
+....Y.y.Y....
+....yYYYy....
+......y......
+..rRRRRRRRr..
+..rRRRRRRRr..
+..rRyRyRyRr..
+..rRRRRRRRr..
+..rRRRRRRRr..
+...rRRRRRr...
+..111111111..
+
+@ torso.valvetender front 5 15
+..K11y1y11K....
+..K111yY111K...
+.K1111yY1111K..
+.K1111yY1111K..
+.K1111yY11111K.
+K11111yY111111K
+KKKKKKKKKKKKKKK
+
+@ torso.valvetender side 6 15
+..K111y1K...
+..K111yY1K..
+.K1111yY11K.
+.K1111yY111K
+.K1111yY11K.
+K11111yY111K
+KKKKKKKKKKKK
+
+@ torso.valvetender back 5 15
+..K1111111K....
+..K11111111K...
+.K1111111111K..
+.K1111111111K..
+.K11111111111K.
+K1111111111111K
+KKKKKKKKKKKKKKK
+
+@ weapon.valvetender front 2 12
+.yYy.
+y.Y.y
+.yYy.
+..y..
+..y..
+..n..
+..n..
+
+@ weapon.valvetender side 11 12
+.yYy.
+y.Y.y
+.yYy.
+..y..
+..y..
+..n..
+..n..
+
+@ weapon.valvetender back 18 12
+.yYy.
+y.Y.y
+.yYy.
+..y..
+..y..
+..n..
+..n..
+
+@ body.clinkerling front 3 8
+....1KK......KKK...
+...K112.....K111K2.
+....22K11111K112K..
+..2.KK111111K222K..
+....111111111KKK...
+...1111111111122..1
+...1111k1111k1Y2...
+...111kk111kk22K...
+..KK11kk111kk2K11K.
+.111Kz1111222Kz112K
+K1112K11kkk2KK1112K
+K1122K2222KKKK1222K
+.K22KKKKKYKKYqK22K.
+..KK....qqq....KK..
+
+@ body.clinkerling side 2 7
+......KK............
+.....K112K..11K.....
+.....K112K..11K...2.
+.....K122K11KKK.....
+...2.K222K111112....
+.....1K111111112....
+....1111111111122..1
+....1111111111k12...
+..KKK111111111kkK...
+.K111K11111112kkK...
+.11112K111122z2KK...
+K11122K112222KKkkK..
+.22222K2222KKKq112K.
+.K222KKKKKYKKYqK22K.
+...K.....qqq...KKK..
+
+@ body.clinkerling back 3 8
+...KKK......1KK....
+..K111K.....112K.2.
+..K112K11111K22....
+..2222K111111KK....
+...KKK1111KK112....
+...111111111KK22..1
+...11K11111111Y2...
+...111KK1111122K...
+.K11K111K111222KK..
+K1112K11112222111K.
+K1112K112222KK1112K
+K1222K2222KKKK1122K
+.K22KKKKKYKKYqK22K.
+..KK....qqq....KK..

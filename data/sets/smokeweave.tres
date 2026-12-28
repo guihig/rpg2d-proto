@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="GearSetData" format=3]
+
+[ext_resource type="Script" path="res://src/items/equipment/set_bonus.gd" id="1_nji6c"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="2_igu25"]
+[ext_resource type="Script" path="res://src/items/equipment/gear_set_data.gd" id="3_mkk87"]
+
+[sub_resource type="Resource" id="Resource_yfkmx"]
+script = ExtResource("2_igu25")
+stat = &"max_mp"
+flat = 71.0
+
+[sub_resource type="Resource" id="Resource_glg4d"]
+script = ExtResource("2_igu25")
+stat = &"max_hp"
+flat = 43.0
+
+[sub_resource type="Resource" id="Resource_1ynx7"]
+script = ExtResource("1_nji6c")
+modifiers = Array[ExtResource("2_igu25")]([SubResource("Resource_yfkmx"), SubResource("Resource_glg4d")])
+
+[sub_resource type="Resource" id="Resource_jgsyv"]
+script = ExtResource("2_igu25")
+stat = &"power"
+percent = 0.12
+
+[sub_resource type="Resource" id="Resource_qkeyc"]
+script = ExtResource("1_nji6c")
+pieces = 3
+modifiers = Array[ExtResource("2_igu25")]([SubResource("Resource_jgsyv")])
+specials = Dictionary[StringName, float]({
+&"mana_regen": 0.15,
+&"skill_cooldown": -0.15
+})
+text = "Skills are ready 15% sooner and mana comes back 15% faster."
+
+[resource]
+script = ExtResource("3_mkk87")
+id = &"smokeweave"
+display_name = "Smokeweave"
+pieces = Array[StringName]([&"smokeweave_circlet", &"smokeweave_mantle", &"smokeweave_robe", &"smokeweave_slippers"])
+bonuses = Array[ExtResource("1_nji6c")]([SubResource("Resource_1ynx7"), SubResource("Resource_qkeyc")])

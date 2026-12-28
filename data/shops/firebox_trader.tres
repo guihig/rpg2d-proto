@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="ShopData" format=3]
+
+[ext_resource type="Script" path="res://src/items/shop/shop_data.gd" id="1_8pvjq"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_bwv2r"]
+[ext_resource type="Resource" path="res://data/items/plain_arrow.tres" id="3_m05ma"]
+[ext_resource type="Resource" path="res://data/items/barbed_arrow.tres" id="4_aaqew"]
+[ext_resource type="Resource" path="res://data/items/steam_tonic.tres" id="5_iw3mv"]
+[ext_resource type="Resource" path="res://data/items/boiler_draught.tres" id="6_cr6jw"]
+[ext_resource type="Resource" path="res://data/items/wickwater.tres" id="7_d2sbr"]
+[ext_resource type="Resource" path="res://data/items/salt.tres" id="8_cr6jw"]
+[ext_resource type="Resource" path="res://data/items/flour.tres" id="9_d2sbr"]
+[ext_resource type="Resource" path="res://data/items/egg.tres" id="10_8au51"]
+[ext_resource type="Resource" path="res://data/items/onion.tres" id="11_nhmvq"]
+[ext_resource type="Resource" path="res://data/items/spices.tres" id="12_i4mvd"]
+
+[resource]
+script = ExtResource("1_8pvjq")
+id = &"firebox_trader"
+display_name = "Cinder's Coal & Cordial"
+greeting = "Coal by the scuttle, tonics by the bottle. Everything here is warm; nothing is cool."
+stock = Array[ExtResource("2_bwv2r")]([ExtResource("3_m05ma"), ExtResource("4_aaqew"), ExtResource("5_iw3mv"), ExtResource("6_cr6jw"), ExtResource("7_d2sbr"), ExtResource("8_cr6jw"), ExtResource("9_d2sbr"), ExtResource("10_8au51"), ExtResource("11_nhmvq"), ExtResource("12_i4mvd")])

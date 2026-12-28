@@ -1440,6 +1440,15 @@ title = "Assembly"
 behind = false
 instance_levels = Vector2i(33, 34)
 
+[node name="FireboxEntrance" parent="World" instance=ExtResource("gate")]
+position = Vector2(3112.0, -88.0)
+target_scene = "res://src/world/dungeons/firebox.tscn"
+target_spawn = &"FromHub"
+prompt = "Enter"
+title = "Firebox"
+behind = false
+instance_levels = Vector2i(36, 37)
+
 [node name="Ferry" parent="World" instance=ExtResource("gate")]
 position = Vector2(-232.0, 152.0)
 script = ExtResource("ferry")
@@ -1465,6 +1474,9 @@ position = Vector2(-200.0, 168.0)
 
 [node name="FromAssembly" type="Marker2D" parent="Spawns"]
 position = Vector2(2024.0, 776.0)
+
+[node name="FromFirebox" type="Marker2D" parent="Spawns"]
+position = Vector2(3112.0, -56.0)
 
 [node name="WaystoneTinwhistle" type="Marker2D" parent="Spawns"]
 position = Vector2(360.0, 248.0)

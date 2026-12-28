@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_msjce"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_x0ef7"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_e2sks"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_qn8fq"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fllw6"]
+atlas = ExtResource("2_x0ef7")
+region = Rect2(160, 8048, 16, 16)
+
+[sub_resource type="Resource" id="Resource_bthj4"]
+script = ExtResource("3_e2sks")
+stat = &"max_mp"
+flat = 53.0
+
+[sub_resource type="Resource" id="Resource_npcn6"]
+script = ExtResource("3_e2sks")
+stat = &"crit_chance"
+flat = 0.06
+
+[resource]
+script = ExtResource("4_qn8fq")
+slot = 9
+weapon_type = &"wand"
+modifiers = Array[ExtResource("3_e2sks")]([SubResource("Resource_bthj4"), SubResource("Resource_npcn6")])
+shot_damage = 34
+affix_pool = ExtResource("1_msjce")
+tier = 5
+dropped_by = "the Mainspring"
+id = &"spring_wand"
+display_name = "Spring Wand"
+icon = SubResource("AtlasTexture_fllw6")
+rarity = 3
+value = 750
+description = "A coil off the Mainspring. Wound once, it shoots till it runs down."

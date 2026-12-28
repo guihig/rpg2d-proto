@@ -570,7 +570,7 @@ const SPELLS: Dictionary[StringName, Array] = {
 			}
 		],
 		["scald", "Scald", BOLTS, 1.6, 6.0, {"pattern": "valve_scald"}],
-		["hiss", "Hiss", BOLTS, 1.0, 0.0, {"pattern": "valve_hiss"}],
+		["tender_hiss", "Hiss", BOLTS, 1.0, 0.0, {"pattern": "valve_hiss"}],
 	],
 	&"old_clog": [["clog_hatching", "Backing Up", SPECIAL, 1.8, 0.0, {}]],
 	&"dust_reader":
@@ -601,6 +601,13 @@ const SPELLS: Dictionary[StringName, Array] = {
 		["flashbulb", "Flashbulb", BOLTS, 1.0, 0.0, {"pattern": "inspector_flash"}],
 	],
 	&"parts_bin": [["bin_spilling", "Spilling Over", SPECIAL, 1.8, 0.0, {}]],
+	&"valve_tender":
+	[
+		["topped_up", "Topped Up", MEND, 1.9, 9.0, {"heal_share": 0.6, "reach": 140.0}],
+		["blow_off", "Blow Off", BOLTS, 1.6, 6.0, {"pattern": "tender_blowoff"}],
+		["tender_hiss", "Hiss", BOLTS, 1.0, 0.0, {"pattern": "tender_hiss"}],
+	],
+	&"coal_scuttle": [["scuttle_tipping", "Tipping Over", SPECIAL, 1.8, 0.0, {}]],
 }
 ## Boss id -> its attacks with a cast bar: [attack, name, cast seconds, breakable].
 const BOSS_CASTS: Dictionary[StringName, Array] = {
@@ -957,5 +964,33 @@ const BOSS_CASTS: Dictionary[StringName, Array] = {
 		["hazard", "Leak", 1.4, true],
 		["summon", "Spare Parts", 1.5, true],
 		["slam", "First Step", 0.9, false]
+	],
+	&"the_bellows":
+	[
+		["ring", "Exhale", 1.4, true],
+		["spiral", "Draught", 1.6, true],
+		["hazard", "Rake the Ash", 1.4, true],
+		["slam", "Bear Down", 0.85, false]
+	],
+	&"sister_valve":
+	[
+		["ring", "Blow Off", 1.4, true],
+		["spiral", "Whistle", 1.6, true],
+		["hazard", "Let Off Steam", 1.3, true]
+	],
+	&"flue_wyrm":
+	[
+		["ring", "Uncoil", 1.2, true],
+		["hazard", "Hot Ash", 1.3, true],
+		["summon", "Clinker", 1.4, true],
+		["slam", "Strike", 0.75, false]
+	],
+	&"the_mainspring":
+	[
+		["ring", "Unwind", 1.5, true],
+		["spiral", "Wind", 1.6, true],
+		["hazard", "Vent", 1.4, true],
+		["summon", "Shake Loose", 1.5, true],
+		["slam", "Let Go", 0.9, false]
 	],
 }

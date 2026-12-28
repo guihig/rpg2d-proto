@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_6pw8h"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_fao3o"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_imyh1"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_f2rj3"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ofggi"]
+atlas = ExtResource("2_fao3o")
+region = Rect2(48, 8048, 16, 16)
+
+[sub_resource type="Resource" id="Resource_jayw0"]
+script = ExtResource("3_imyh1")
+stat = &"attack"
+flat = 65.0
+
+[sub_resource type="Resource" id="Resource_hpxfh"]
+script = ExtResource("3_imyh1")
+stat = &"crit_chance"
+flat = 0.12
+
+[sub_resource type="Resource" id="Resource_m6ab8"]
+script = ExtResource("3_imyh1")
+stat = &"crit_multiplier"
+flat = 0.25
+
+[resource]
+script = ExtResource("4_f2rj3")
+weapon_type = &"dagger"
+modifiers = Array[ExtResource("3_imyh1")]([SubResource("Resource_jayw0"), SubResource("Resource_hpxfh"), SubResource("Resource_m6ab8")])
+affix_pool = ExtResource("1_6pw8h")
+tier = 5
+dropped_by = "the Flue Wyrm"
+id = &"ember_knife"
+display_name = "Ember Knife"
+icon = SubResource("AtlasTexture_ofggi")
+rarity = 3
+value = 750
+description = "Forged in the firebox and never cooled. Sheathe it in something you dislike."

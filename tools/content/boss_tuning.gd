@@ -169,6 +169,10 @@ const SIGNATURES: Dictionary[StringName, Array] = {
 	&"mother_press": [["mines", "Rivets"], ["wall", "Die Cut"], ["sweep", "Shear"]],
 	&"the_timekeeper": [["lines", "Clocking In"], ["sweep", "Second Hand"], ["volley", "Overtime"]],
 	&"the_prototype": [["bloom", "Spare Parts"], ["leap", "First Steps"], ["wall", "Blueprint"]],
+	&"the_bellows": [["wall", "Gust Front"], ["mines", "Live Coals"], ["sweep", "Fan the Fire"]],
+	&"sister_valve": [["lines", "Pressure Lines"], ["volley", "Scald"], ["bloom", "Burst Seal"]],
+	&"flue_wyrm": [["leap", "Down the Flue"], ["sweep", "Tail of Smoke"], ["mines", "Soot Fall"]],
+	&"the_mainspring": [["wall", "Escapement"], ["sweep", "Balance Wheel"], ["bloom", "Let Go"]],
 }
 
 var _builder: Object
