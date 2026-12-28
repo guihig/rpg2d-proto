@@ -13,6 +13,8 @@ signal died
 var current: int = 0
 ## Takes hits before the HP does. Only filled by healing past full HP.
 var shield: int = 0
+## Takes no damage at all (the debug console's god mode).
+var invulnerable: bool = false
 ## The shield holds up to this share of max HP (0 = no shield).
 var _overheal: float = 0.0
 
@@ -30,7 +32,7 @@ func is_dead() -> bool:
 
 ## Applies damage and returns the amount actually removed.
 func take_damage(amount: int, info: DamageInfo = null) -> int:
-	if is_dead() or amount <= 0:
+	if is_dead() or amount <= 0 or invulnerable:
 		return 0
 	var blocked: int = mini(amount, shield)
 	shield -= blocked

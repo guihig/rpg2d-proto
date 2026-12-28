@@ -50,6 +50,7 @@ Read these before working on a feature:
 ## Layout
 ```
 src/autoload/      EventBus, GameState, SaveManager, SceneRouter, Fx, Audio
+src/debug/         DebugConsole (autoload) and DebugCommands: the cheat console
 src/audio/         sound bank, buses and volumes, music and ambience (Soundscape), SoundCues
 src/core/          components (Health, Hitbox, Hurtbox, Stats, Velocity, Knockback,
                    FrameAnimator…), StateMachine, interaction (Interactable)
@@ -124,7 +125,10 @@ tests/unit|integration/   GUT tests
 ## Commands
 Run everything inside `nix develop` (Godot, gdtoolkit, Aseprite, imagemagick), from the project
 folder. One-off tools: `nix shell nixpkgs#xvfb-run`, `nix shell --inputs-from . nixpkgs#ffmpeg`.
-- Play: `godot --path .` (title screen → New Game / Continue)
+- Play: `godot --path .` (title screen → New Game / Continue). In play, ` or F1 opens the debug
+  console (`help`; give, gold, level, xp, skill, heal, god, spawn, npc, kill, quest, quests, tp,
+  places, land, dungeon, time, flag; Tab completes ids). A new command goes in `DebugCommands`
+  (`HELP` + a handler) and `tests/integration/test_debug_console.gd`.
 - Format + lint: `gdformat src tests tools && gdlint src tests tools`
 - Tests: `godot --headless -s addons/gut/gut_cmdln.gd -gdir=res://tests/unit,res://tests/integration -gexit`
   (one file: `-gtest=res://tests/integration/test_hub.gd`; one test: add

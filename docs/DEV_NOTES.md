@@ -926,6 +926,21 @@ weak spots, and ideas not yet done. Update it when you finish a feature (alongsi
       Firebox; the camps at 38 hit it hard.
     - Weak: the enemies and the map are the Firebox's under new names (the shape of a boiler, not of a skull).
       The Iris got smaller as a ball. Music not tuned by ear.
+81. **Coins and a debug console** (2026-12-28), user: "the coin sprite looks like shit", "the loot feed coin still
+    looks like shit", "i need a debug console midplay to spawn items, give player levels, spawn npc, start/stop
+    quests, teleport to locations".
+    - Coins: gold on the ground and in the loot feed were circles drawn in code. Now pixel art in atlas row 439
+      (`art/coins.txt`, from `.tmp/coin1/coins.py`): a coin turning on its edge (6 frames) and three piles
+      (from 8, 40 and 200 gold; `ItemPickup.coin_cell`, used by `LootFeed` too, which shows the coin face-on
+      because an edge-on frame read as a bar). Weak: piles 2 and 3 look alike, and the steps don't grow with
+      level, so late drops are all the big pile.
+    - Debug console: autoload `DebugConsole` (` or F1, action `debug_console`) pauses and shows a log and a
+      line; `DebugCommands` does the work (pure enough to test without the overlay). `give` takes an id or a
+      unique part of a name; `spawn <enemy> [count] [level]` looks in enemies/, boss/ and nest/; `npc <name>`
+      makes a townsperson whose quests (by `QuestData.giver`) are then offered; `quest start|finish|drop|reset`
+      ignores requirements (`finish` brings COLLECT items and pays rewards); `tp` knows waystones, doors,
+      landmarks and townsfolk in the scene, or a cell; `land` and `dungeon` change scene; `god` is
+      `HealthComponent.invulnerable`. It is in release builds too (no flag hides it).
 
 ## Design decisions and why
 - **Crafting** (`tools/content/craft_content.gd`):
