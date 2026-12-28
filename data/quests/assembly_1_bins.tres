@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_ne3ip"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_6sush"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="3_cgo1o"]
+
+[sub_resource type="Resource" id="Resource_f3suq"]
+script = ExtResource("1_ne3ip")
+target = &"parts_bin"
+count = 4
+label = "Parts bins tipped over"
+
+[sub_resource type="Resource" id="Resource_ndqpv"]
+script = ExtResource("1_ne3ip")
+target = &"scrapmite"
+count = 10
+label = "Scrapmites put back"
+
+[resource]
+script = ExtResource("3_cgo1o")
+id = &"assembly_1_bins"
+title = "Sort It Out"
+giver = "Shift Captain Dorrit Hale"
+objectives = Array[ExtResource("1_ne3ip")]([SubResource("Resource_f3suq"), SubResource("Resource_ndqpv")])
+offer_lines = PackedStringArray("The line\'s short of brass, so it\'s taking whatever it finds. Spanners. Kettles. Us.", "The bins on the floor have started building little ones of their own. Scrapmites.", "Tip four bins and stamp on ten of what climbs out, and we can get to the switches.")
+reminder_lines = PackedStringArray("There are bins all over the Sorting Floor, west, and down the Long Line.")
+complete_lines = PackedStringArray("Ten. Tick counted. Tick counts everything. Thank you; I\'ll put the kettle on.")
+reward_gold = 1600
+reward_xp = 5600
+reward_gear_rarity = 2
+reward_gear_tier = 5

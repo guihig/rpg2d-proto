@@ -1,0 +1,111 @@
+[gd_resource type="Resource" script_class="BossData" format=3]
+
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="1_q5bya"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_ckqmp"]
+[ext_resource type="Resource" path="res://data/spells/the_prototype_ring.tres" id="2_in02y"]
+[ext_resource type="Resource" path="res://data/spells/the_prototype_spiral.tres" id="3_1edmi"]
+[ext_resource type="Resource" path="res://data/patterns/proto_sparks.tres" id="3_anp2y"]
+[ext_resource type="Resource" path="res://data/loot_tables/the_prototype.tres" id="4_0130p"]
+[ext_resource type="Resource" path="res://data/spells/the_prototype_hazard.tres" id="4_pdsxs"]
+[ext_resource type="Resource" path="res://data/patterns/proto_cogs.tres" id="5_ip1oy"]
+[ext_resource type="Resource" path="res://data/spells/the_prototype_summon.tres" id="5_ln2eb"]
+[ext_resource type="Resource" path="res://data/spells/the_prototype_slam.tres" id="6_7gwk8"]
+[ext_resource type="Script" path="res://src/entities/enemies/boss/boss_data.gd" id="6_in02y"]
+[ext_resource type="Resource" path="res://data/patterns/proto_steam.tres" id="7_1edmi"]
+[ext_resource type="Resource" path="res://data/patterns/sig_the_prototype_bloom.tres" id="8_ln2eb"]
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="8_pdsxs"]
+[ext_resource type="Resource" path="res://data/patterns/sig_the_prototype_leap.tres" id="9_7gwk8"]
+[ext_resource type="Resource" path="res://data/patterns/sig_the_prototype_wall.tres" id="10_38ks6"]
+
+[sub_resource type="Resource" id="Resource_emdr5"]
+script = ExtResource("1_q5bya")
+id = &"the_prototype_bloom"
+display_name = "Spare Parts"
+kind = 3
+cast_time = 0.7
+interruptible = false
+
+[sub_resource type="Resource" id="Resource_hb3f6"]
+script = ExtResource("1_q5bya")
+id = &"the_prototype_leap"
+display_name = "First Steps"
+kind = 3
+cast_time = 0.7
+interruptible = false
+
+[sub_resource type="Resource" id="Resource_gqmmw"]
+script = ExtResource("1_q5bya")
+id = &"the_prototype_wall"
+display_name = "Blueprint"
+kind = 3
+cast_time = 0.7
+interruptible = false
+
+[sub_resource type="Resource" id="Resource_ln2eb"]
+script = ExtResource("8_pdsxs")
+max_hp = 84000
+attack = 20
+defense = 24
+move_speed = 32.0
+crit_chance = 0.0
+
+[resource]
+script = ExtResource("6_in02y")
+title = "The Prototype"
+phase_thresholds = PackedFloat32Array(0.66, 0.33)
+phase_attacks = Array[PackedStringArray]([PackedStringArray("fan", "bloom", "slam", "ring"), PackedStringArray("summon", "bloom", "spiral", "leap", "hazard", "ring", "slam"), PackedStringArray("hazard", "bloom", "spiral", "leap", "charge", "wall", "ring", "summon", "fan", "slam")])
+phase_cooldowns = PackedFloat32Array(1.008, 0.828, 0.684)
+phase_speed_bonus = PackedFloat32Array(0, 0.2, 0.4)
+casts = Dictionary[StringName, ExtResource("1_q5bya")]({
+&"bloom": SubResource("Resource_emdr5"),
+&"hazard": ExtResource("4_pdsxs"),
+&"leap": SubResource("Resource_hb3f6"),
+&"ring": ExtResource("2_in02y"),
+&"slam": ExtResource("6_7gwk8"),
+&"spiral": ExtResource("3_1edmi"),
+&"summon": ExtResource("5_ln2eb"),
+&"wall": SubResource("Resource_gqmmw")
+})
+combo = PackedInt32Array(1, 2, 3)
+strafe = PackedFloat32Array(0, 0.45, 0.6)
+last_stand_below = 0.15
+armor_share = 0.5
+fan_pattern = ExtResource("3_anp2y")
+ring_pattern = ExtResource("5_ip1oy")
+spiral_pattern = ExtResource("7_1edmi")
+extra_patterns = Dictionary[StringName, ExtResource("2_ckqmp")]({
+&"bloom": ExtResource("8_ln2eb"),
+&"leap": ExtResource("9_7gwk8"),
+&"wall": ExtResource("10_38ks6")
+})
+slam_radius = 60.0
+slam_damage = 40
+slam_windup = 0.9
+charge_speed = 240.0
+charge_windup = 0.75
+charge_time = 0.5
+charge_damage = 36
+summon_scene = "res://src/entities/enemies/scrapmite.tscn"
+summon_count = 1
+max_adds = 2
+hazard_count = 5
+hazard_radius = 22.0
+hazard_lasts = 2.0
+hazard_slow = 0.25
+hazard_damage = 21
+hazard_spread = 84.0
+hazard_tint = Color(0.7, 0.55, 1, 1)
+hazard_region = Rect2(64, 7744, 32, 32)
+id = &"the_prototype"
+display_name = "The Prototype"
+roles = 5
+voice = &"stone"
+stats = SubResource("Resource_ln2eb")
+xp = 2260
+skill_xp_scale = 0.25
+level = 34
+loot_table = ExtResource("4_0130p")
+gold_min = 700
+gold_max = 1000
+aggro_range = 400.0
+leash_range = 9999.0

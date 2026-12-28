@@ -1,0 +1,37 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Resource" path="res://data/loot_tables/rivet_gunner.tres" id="1_py4u8"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_fsf4x"]
+[ext_resource type="Script" path="res://src/entities/enemies/enemy_data.gd" id="3_7ryos"]
+[ext_resource type="Resource" path="res://data/patterns/rivet_volley.tres" id="3_fsf4x"]
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="4_m0fe8"]
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="5_7tbk2"]
+
+[sub_resource type="Resource" id="Resource_37rvx"]
+script = ExtResource("5_7tbk2")
+max_hp = 1243
+attack = 21
+defense = 15
+move_speed = 50.0
+crit_chance = 0.0
+
+[resource]
+script = ExtResource("3_7ryos")
+id = &"rivet_gunner"
+display_name = "Rivet Gunner"
+roles = 2
+voice = &"stone"
+stats = SubResource("Resource_37rvx")
+xp = 169
+skill_xp_scale = 0.11
+level = 33
+loot_table = ExtResource("1_py4u8")
+gold_min = 44
+gold_max = 80
+gold_chance = 0.65
+aggro_range = 168.0
+leash_range = 263.0
+attack_range = 155.0
+attack_cooldown = 1.4
+preferred_distance = 108.0
+patterns = Array[ExtResource("2_fsf4x")]([ExtResource("3_fsf4x")])

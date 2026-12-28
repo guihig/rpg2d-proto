@@ -267,7 +267,7 @@ Slots kept the roles of the old placeholder atlas, so maps and scenes didn't mov
 | rows 426–432 | Noonfall's props, nest and floor hazards (`art/noonfall.txt`) |
 | row 433 | its weapons |
 | rows 434–439 | free |
-| rows 440–448 | the Last Lantern's ground: `lantern` (440–441/445–446, worn flagstones); row 444 its plain tiles (442–443, 447–448 and the rest of 444 kept for another theme) |
+| rows 440–448 | the Last Lantern's ground: `lantern` (440–441/445–446, worn flagstones) and the Assembly's: `assembly` (442–443/447–448, riveted iron plates); row 444 their plain tiles |
 | rows 449–455 | the Last Lantern's props, nest and floor hazards (`art/lantern.txt`) |
 | row 456 | its weapons |
 | row 457 | its legendary weapons |
@@ -276,7 +276,10 @@ Slots kept the roles of the old placeholder atlas, so maps and scenes didn't mov
 | rows 469–471 | its herbs, potions, hide, cogwork and mainspring; fish, seeds and dishes; galvan, obdurite, spinel and their tools (`art/brass.txt`, `.tmp/brass4/art.py`) |
 | rows 472–474 | tier 5 weapons (`brass_items.gd`) |
 | rows 475–477 | icons of tier 5 armor (`GearLooksBrass`, `heroes/gear_brass.txt`: the Undertide's pieces recolored) |
-| rows 478–495 | free (the atlas is 16×496) |
+| row 478 | icons of the Brass Reach dungeons' armor (`GearLooksWorks`, `heroes/gear_works.txt`) |
+| rows 479–485 | the Assembly's props, nest and floor hazards (`art/assembly.txt`, `.tmp/asm1/art.py`) |
+| row 486 | its weapons |
+| rows 487–495 | free (the atlas is 16×496) |
 
 **Homes** (`assets/sprites/home.png`): the three houses, room tiles, furniture and trophy frames, painted by
 `tools/content/art_home.gd` in build_art; regions in `HomeSheet` (`src/home/home_sheet.gd`).

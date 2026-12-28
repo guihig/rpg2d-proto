@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_3yscx"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_6bewb"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_2vmjq"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_dlaak"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ufnj4"]
+atlas = ExtResource("2_6bewb")
+region = Rect2(0, 7648, 16, 16)
+
+[sub_resource type="Resource" id="Resource_ic4k5"]
+script = ExtResource("3_2vmjq")
+stat = &"defense"
+flat = 38.0
+
+[sub_resource type="Resource" id="Resource_3t25f"]
+script = ExtResource("3_2vmjq")
+stat = &"max_hp"
+flat = 46.0
+
+[resource]
+script = ExtResource("4_dlaak")
+slot = 3
+modifiers = Array[ExtResource("3_2vmjq")]([SubResource("Resource_ic4k5"), SubResource("Resource_3t25f")])
+affix_pool = ExtResource("1_3yscx")
+look = &"pressguard_helm"
+set_id = &"pressguard"
+tier = 5
+dropped_by = "the Timekeeper"
+id = &"pressguard_helm"
+display_name = "Pressguard Helm"
+icon = SubResource("AtlasTexture_ufnj4")
+rarity = 3
+value = 750
+description = "A face plate stamped in one blow. Mother Press made a great many; she liked this one."

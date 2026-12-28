@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="LootTable" format=3]
+
+[ext_resource type="Script" path="res://src/items/loot_entry.gd" id="1_l2jtx"]
+[ext_resource type="Resource" path="res://data/loot_tables/potions_brass.tres" id="2_u5i3c"]
+[ext_resource type="Resource" path="res://data/loot_tables/gear_brass.tres" id="3_65loc"]
+[ext_resource type="Resource" path="res://data/items/cogwork.tres" id="4_e28o5"]
+[ext_resource type="Script" path="res://src/items/loot_table.gd" id="5_ovoq3"]
+
+[sub_resource type="Resource" id="Resource_jgp2h"]
+script = ExtResource("1_l2jtx")
+sub_table = ExtResource("2_u5i3c")
+weight = 3
+
+[sub_resource type="Resource" id="Resource_pfh5w"]
+script = ExtResource("1_l2jtx")
+sub_table = ExtResource("3_65loc")
+weight = 3
+
+[sub_resource type="Resource" id="Resource_243ou"]
+script = ExtResource("1_l2jtx")
+item = ExtResource("4_e28o5")
+max_count = 2
+
+[resource]
+script = ExtResource("5_ovoq3")
+nothing_weight = 18
+entries = Array[ExtResource("1_l2jtx")]([SubResource("Resource_jgp2h"), SubResource("Resource_pfh5w"), SubResource("Resource_243ou")])

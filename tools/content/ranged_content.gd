@@ -260,7 +260,15 @@ const LOOKS: Dictionary[StringName, Array] = {
 		"guest_long_night"
 	],
 	&"lamplight": ["widow_ring", "widow_spark", "blower_rings", "blower_bead"],
-	&"bellwave": ["monk_peal", "monk_chime", "clock_chimes", "unbell_toll"],
+	&"bellwave":
+	[
+		"timekeeper_ticks",
+		"timekeeper_chime",
+		"monk_peal",
+		"monk_chime",
+		"clock_chimes",
+		"unbell_toll"
+	],
 	&"puffspine": ["puffer_burst"],
 	&"loose_pearl": ["seahorse_spit"],
 	&"cannonball": ["gunner_shot"],
@@ -269,7 +277,7 @@ const LOOKS: Dictionary[StringName, Array] = {
 	&"inkdrop": ["log_reckoning", "log_ditto", "oil_slick_ring", "oil_squirt"],
 	&"jellyspark": ["jelly_flash"],
 	&"sounding": ["speaker_sounding", "speaker_ping"],
-	&"aurora": ["weaver_curtain", "weaver_bolt", "clock_hands"],
+	&"aurora": ["timekeeper_hands", "weaver_curtain", "weaver_bolt", "clock_hands"],
 	&"feather": ["crow_feathers"],
 	&"crow": ["caller_caw", "caller_murder"],
 	&"regalia":
@@ -292,6 +300,9 @@ const LOOKS: Dictionary[StringName, Array] = {
 	&"dart": ["dartling_darts", "honeyguard_sting", "quill_fan", "queen_heralds"],
 	&"spark":
 	[
+		"rivet_volley",
+		"inspector_flash",
+		"proto_sparks",
 		"toad_arc",
 		"toad_static",
 		"coil_arcs",
@@ -510,17 +521,34 @@ const LOOKS: Dictionary[StringName, Array] = {
 		"dimmer_gutter",
 		"dimmer_snuff"
 	],
-	&"plate": ["footman_plates", "steward_plates"],
+	&"plate": ["press_offcuts", "footman_plates", "steward_plates"],
 	&"hotcoal": ["clinker_shovelful", "clinker_blowback", "heaver_shovel"],
 	&"musicnote":
 	["bandsman_toot", "bandsman_waltz", "encore_verse", "encore_chorus", "encore_trill"],
 	&"lifebuoy": ["captain_buoys"],
-	&"steam": ["valve_hiss", "valve_scald", "limescale_boil", "whistle_shriek", "whistle_peep"],
+	&"steam":
+	[
+		"proto_steam",
+		"valve_hiss",
+		"valve_scald",
+		"limescale_boil",
+		"whistle_shriek",
+		"whistle_peep"
+	],
 	&"limeflake": ["limescale_flakes", "limescale_kettle"],
 	&"oddment": ["tangle_lost_things", "tangle_shake"],
 	&"wine": ["courtier_toast", "sippet_spit", "sippet_refill"],
 	&"honey": ["sot_spit", "bear_shake", "bear_roar"],
-	&"cog": ["riveter_burst", "foreman_quota", "foreman_memo"],
+	&"cog":
+	[
+		"inspector_stamp",
+		"press_stamp",
+		"press_flywheel",
+		"proto_cogs",
+		"riveter_burst",
+		"foreman_quota",
+		"foreman_memo"
+	],
 }
 ## The hero's wand bolts and the spirits' bend toward foes (degrees per second); what
 ## is thrown or shot never does.

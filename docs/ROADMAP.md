@@ -213,7 +213,10 @@ Plan: "Lands" in `docs/OPEN_WORLD.md`.
   Works, Boilerheart), thirteen enemies (automatons, soot hounds, smog), 16 quests, four herbs, four fish, four
   dishes, galvan, obdurite and spinel with their tools, a garden plot, music, and the first tier 5 gear: 36
   weapons and 43 armor pieces (eight suits and three cloaks) at the forge, the workbench and in the drops
-- [ ] The Brass Reach's two dungeons, then Giantsfall (to 40)
+- [x] The Assembly (33–34), the Brass Reach's first dungeon: the Canteen, three bosses (Mother Press, the
+  Timekeeper, the Prototype), five enemies, three quests, 19 pieces of tier 5 gear, two sets, its own floor
+  (riveted plates), a house of its own for a door in the Idle Works, music
+- [ ] The Brass Reach's second dungeon (Boilerheart), then Giantsfall (to 40)
 - [ ] The Skyfold, the Everburn and the Unwritten (to 50), and an ending
 
 ## Professions and camps ← also current

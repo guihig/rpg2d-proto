@@ -479,6 +479,7 @@ const SPRITES: Dictionary[StringName, Array] = {
 	&"great_wheel": [Vector2i(9, 240), Vector2i(9, 7), Kind.HOUSE],
 	&"the_foreman": [Vector2i(18, 240), Vector2i(9, 7), Kind.HOUSE],
 	&"the_boiler": [Vector2i(0, 247), Vector2i(9, 7), Kind.HOUSE],
+	&"assembly_hall": [Vector2i(9, 247), Vector2i(9, 7), Kind.HOUSE],
 }
 ## The cells a house blocks: [columns, rows] up from its own cell.
 const FOOTPRINTS: Dictionary[StringName, Vector2i] = {
@@ -575,6 +576,7 @@ const FOOTPRINTS: Dictionary[StringName, Vector2i] = {
 	&"great_wheel": Vector2i(9, 2),
 	&"the_foreman": Vector2i(9, 2),
 	&"the_boiler": Vector2i(9, 2),
+	&"assembly_hall": Vector2i(9, 2),
 }
 
 ## Entrances (TravelGate textures), 48×48 each. Rows 8–39 of the picture fill

@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="LootTable" format=3]
+
+[ext_resource type="Script" path="res://src/items/loot_entry.gd" id="1_bifd3"]
+[ext_resource type="Resource" path="res://data/items/pressguard_pauldrons.tres" id="2_5cyty"]
+[ext_resource type="Resource" path="res://data/items/blueprint_mantle.tres" id="3_54i58"]
+[ext_resource type="Resource" path="res://data/items/shear_blade.tres" id="4_e2gej"]
+[ext_resource type="Resource" path="res://data/items/press_axe.tres" id="5_dm7uc"]
+[ext_resource type="Resource" path="res://data/items/gauge_rod.tres" id="6_6hnq6"]
+[ext_resource type="Resource" path="res://data/items/coil_bow.tres" id="7_mym1t"]
+[ext_resource type="Script" path="res://src/items/loot_table.gd" id="8_jwq60"]
+
+[sub_resource type="Resource" id="Resource_blegy"]
+script = ExtResource("1_bifd3")
+item = ExtResource("2_5cyty")
+
+[sub_resource type="Resource" id="Resource_nwryo"]
+script = ExtResource("1_bifd3")
+item = ExtResource("3_54i58")
+
+[sub_resource type="Resource" id="Resource_v8vni"]
+script = ExtResource("1_bifd3")
+item = ExtResource("4_e2gej")
+
+[sub_resource type="Resource" id="Resource_t0vu6"]
+script = ExtResource("1_bifd3")
+item = ExtResource("5_dm7uc")
+
+[sub_resource type="Resource" id="Resource_yxi1o"]
+script = ExtResource("1_bifd3")
+item = ExtResource("6_6hnq6")
+
+[sub_resource type="Resource" id="Resource_khxci"]
+script = ExtResource("1_bifd3")
+item = ExtResource("7_mym1t")
+
+[resource]
+script = ExtResource("8_jwq60")
+personal = true
+entries = Array[ExtResource("1_bifd3")]([SubResource("Resource_blegy"), SubResource("Resource_nwryo"), SubResource("Resource_v8vni"), SubResource("Resource_t0vu6"), SubResource("Resource_yxi1o"), SubResource("Resource_khxci")])

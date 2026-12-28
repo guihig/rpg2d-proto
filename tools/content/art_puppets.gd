@@ -554,6 +554,18 @@ const BAKED: Array[Array] = [
 	],
 	["shiftworker", [1, 0, 0, 1, 2], [&"stopcock_pauldrons", &"smith_apron", &"stopcock_boots"]],
 	["gaugewatcher", [2, 4, 3, 2, 1], [&"purser_hat", &"signal_cape", &"encore_slippers"]],
+	# The Canteen, in the Assembly
+	[
+		"dorrit_hale",
+		[1, 3, 1, 2, 2],
+		[&"pressguard_pauldrons", &"smith_apron", &"travel_trousers", &"pressguard_boots"]
+	],
+	[
+		"penny_spanner",
+		[2, 1, 3, 1, 0],
+		[&"blueprint_mantle", &"merchant_apron", &"patched_breeches"]
+	],
+	["tick", [0, 0, 1, 3, 1], [&"blueprint_hood", &"leather_jerkin", &"soft_shoes"]],
 ]
 
 ## Icons of plain trousers and boots (on the body they are just recolored legs):

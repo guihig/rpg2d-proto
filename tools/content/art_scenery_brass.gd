@@ -61,6 +61,7 @@ func paint(sheet: Image) -> void:
 	_put(sheet, "great_wheel", _great_wheel())
 	_put(sheet, "the_foreman", _the_foreman())
 	_put(sheet, "the_boiler", _the_boiler())
+	_put(sheet, "assembly_hall", _assembly_hall())
 
 
 # --- Shorthands ----------------------------------------------------------------------
@@ -794,4 +795,48 @@ func _the_boiler() -> Image:
 	for puff: Array in [[30, 3, 5.0], [96, 2, 4.0], [104, 6, 5.0]]:
 		_puff(steam, Vector2(puff[0], puff[1] + 3), puff[2], "steam")
 	_over(image, steam)
+	return image
+
+
+## The Assembly's front: a long brick shed under a sawtooth roof, the line's great doors open
+## a crack, and a cog over them that still turns.
+func _assembly_hall() -> Image:
+	var image: Image = _canvas(BIG)
+	_bricks(image, Rect2i(10, 44, 124, 60), "brick")
+	for tooth: int in 4:  # the sawtooth roof: a steep glazed face and a long slope
+		var left: int = 10 + tooth * 31
+		for y: int in range(18, 45):
+			var t: float = (y - 18) / 26.0
+			for x: int in range(left, left + 32):
+				var u: float = (x - left) / 31.0
+				if u < 1.0 - t * 1.0 and x > left + 8:
+					continue
+				var glass: bool = x <= left + 8
+				var step: int = (
+					(4 if posmod(y, 3) > 0 else 3) if glass else (2 if posmod(x, 4) else 1)
+				)
+				_dot(image, x, y, _color("lampbrass" if glass else "gunmetal", step))
+	_block(image, Rect2i(8, 43, 128, 3), _color("gunmetal", 3))
+	for x: int in [26, 118]:  # windows, lit
+		_block(image, Rect2i(x - 7, 58, 14, 18), _color("gunmetal", 1))
+		_block(image, Rect2i(x - 6, 59, 12, 16), GLOW)
+		_block(image, Rect2i(x - 1, 59, 1, 16), _color("gunmetal", 2))
+		_block(image, Rect2i(x - 6, 66, 12, 1), _color("gunmetal", 2))
+	_door(image, Rect2i(54, 70, 36, 34), "gunmetal")
+	_block(image, Rect2i(70, 70, 4, 34), _color("gunmetal", 0))
+	_block(image, Rect2i(71, 72, 2, 30), Color("ff8a3a"))  # the crack: the line's own light
+	var cog: Image = _canvas(BIG)
+	_gear(cog, Vector2(72, 57), 8.0, 10, "lampbrass")
+	_outline(cog, _color("lampbrass", 0))
+	_over(image, cog)
+	for pipe: Array in [[20, 2, 3], [124, 6, 3]]:
+		var part: Image = _canvas(BIG)
+		_pipe(part, Vector2i(pipe[0], 40), pipe[1] + 8, pipe[2], "gunmetal")
+		_outline(part, _color("gunmetal", 0))
+		_over(image, part)
+	var steam: Image = _canvas(BIG)
+	for puff: Array in [[20, 7, 5.0], [124, 11, 4.0], [129, 5, 3.0]]:
+		_puff(steam, Vector2(puff[0], puff[1]), puff[2], "soot")
+	_over(image, steam)
+	_outline(image, _color("brick", 0))
 	return image

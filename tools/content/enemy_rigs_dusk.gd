@@ -121,4 +121,10 @@ const RIGS: Dictionary = {
 	&"redline": {"kind": "spirit", "motes": "Rq", "claws": "", "tail": 1.0},
 	&"whistler":
 	{"kind": "folk", "motes": "4w", "sleeve": "nyY", "hand": "yY", "legs": "Kn", "boots": "K1"},
+	# The Assembly (assembly.txt)
+	&"linehand": {"kind": "folk", "sleeve": "2BB", "hand": "yY", "legs": "BB", "boots": "12"},
+	&"rivetgunner": {"kind": "folk", "sleeve": "nm2", "hand": "34", "legs": "12", "boots": "Kn"},
+	&"inspector":
+	{"kind": "folk", "motes": "cu", "sleeve": "K11", "hand": "yY", "legs": "K1", "boots": "K1"},
+	&"scrapmite": {"kind": "blob"},
 }

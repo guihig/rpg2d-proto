@@ -260,5 +260,17 @@ const ALL: Dictionary[String, Array] = {
 	"keeper_bunk": [Rect2i(2, 452, 2, 2), Vector2(26, 9), 1, 40, WARM, 8.0],
 	"lamp_rack": [Rect2i(4, 452, 2, 2), Vector2(26, 9), 1, 50, WARM, 14.0],
 	"wick_spool": [Rect2i(6, 452, 2, 2), Vector2(24, 9)],
+	# The Assembly (assets/_source/art/assembly.txt)
+	"line_robot": [Rect2i(0, 479, 2, 3), Vector2(20, 9)],
+	"parts_rack": [Rect2i(2, 479, 2, 3), Vector2(26, 9)],
+	"gantry_crane": [Rect2i(4, 479, 2, 3), Vector2(26, 9)],
+	"work_lamp": [Rect2i(6, 479, 1, 2), Vector2(8, 5), 1, 76, WARM, 22.0],
+	"assembly_banner": [Rect2i(7, 479, 1, 2), Vector2.ZERO],
+	"bolts": [Rect2i(6, 481, 1, 1), Vector2.ZERO],
+	"oil_drips": [Rect2i(7, 481, 1, 1), Vector2.ZERO],
+	"shift_hut": [Rect2i(0, 482, 2, 2), Vector2(26, 9), 1, 44, WARM, 8.0],
+	"canteen_table": [Rect2i(2, 482, 2, 2), Vector2(26, 9)],
+	"conveyor": [Rect2i(4, 482, 2, 2), Vector2(28, 8)],
+	"crate_stack": [Rect2i(6, 482, 2, 2), Vector2(26, 9)],
 }
 const FLAT: Array[String] = ["floor_web", "lily_pads", "drain_grate", "soot"]

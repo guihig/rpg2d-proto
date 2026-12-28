@@ -594,6 +594,13 @@ const SPELLS: Dictionary[StringName, Array] = {
 		["hush", "Hush", BOLTS, 1.0, 0.0, {"pattern": "dimsayer_hush"}],
 	],
 	&"dark_well": [["well_rising", "Welling Up", SPECIAL, 1.8, 0.0, {}]],
+	&"inspector":
+	[
+		["passed_fit", "Passed Fit", MEND, 1.9, 9.0, {"heal_share": 0.6, "reach": 140.0}],
+		["rubber_stamp", "Rubber Stamp", BOLTS, 1.6, 6.0, {"pattern": "inspector_stamp"}],
+		["flashbulb", "Flashbulb", BOLTS, 1.0, 0.0, {"pattern": "inspector_flash"}],
+	],
+	&"parts_bin": [["bin_spilling", "Spilling Over", SPECIAL, 1.8, 0.0, {}]],
 }
 ## Boss id -> its attacks with a cast bar: [attack, name, cast seconds, breakable].
 const BOSS_CASTS: Dictionary[StringName, Array] = {
@@ -929,5 +936,26 @@ const BOSS_CASTS: Dictionary[StringName, Array] = {
 		["hazard", "Drip", 1.4, true],
 		["summon", "Let In the Dark", 1.5, true],
 		["slam", "Gutter", 0.9, false]
+	],
+	&"mother_press":
+	[
+		["ring", "Stamp", 1.4, true],
+		["spiral", "Flywheel", 1.6, true],
+		["hazard", "Oil the Bed", 1.4, true],
+		["slam", "Come Down", 0.9, false]
+	],
+	&"the_timekeeper":
+	[
+		["ring", "On the Hour", 1.4, true],
+		["spiral", "Overtime", 1.6, true],
+		["hazard", "Late Stamp", 1.3, true]
+	],
+	&"the_prototype":
+	[
+		["ring", "Throw a Gear", 1.5, true],
+		["spiral", "Let Off Steam", 1.6, true],
+		["hazard", "Leak", 1.4, true],
+		["summon", "Spare Parts", 1.5, true],
+		["slam", "First Step", 0.9, false]
 	],
 }

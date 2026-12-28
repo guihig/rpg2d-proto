@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_p2fua"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_yvm2q"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_5mkap"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_128sv"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_swmwy"]
+atlas = ExtResource("2_yvm2q")
+region = Rect2(48, 7648, 16, 16)
+
+[sub_resource type="Resource" id="Resource_yxwv6"]
+script = ExtResource("3_5mkap")
+stat = &"defense"
+flat = 34.0
+
+[sub_resource type="Resource" id="Resource_6hnik"]
+script = ExtResource("3_5mkap")
+stat = &"max_hp"
+flat = 44.0
+
+[resource]
+script = ExtResource("4_128sv")
+slot = 8
+modifiers = Array[ExtResource("3_5mkap")]([SubResource("Resource_yxwv6"), SubResource("Resource_6hnik")])
+affix_pool = ExtResource("1_p2fua")
+look = &"pressguard_boots"
+set_id = &"pressguard"
+tier = 5
+dropped_by = "the Prototype"
+id = &"pressguard_boots"
+display_name = "Pressguard Boots"
+icon = SubResource("AtlasTexture_swmwy")
+rarity = 3
+value = 750
+description = "Iron toes, for standing under things that come down."

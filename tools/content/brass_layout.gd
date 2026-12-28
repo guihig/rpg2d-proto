@@ -262,6 +262,11 @@ const PATHS: Array[Dictionary] = [
 		],
 		"width": 1.7
 	},
+	# From the Assembly's doors to the Foreman road.
+	{
+		"points": [Vector2(126, 48), Vector2(129, 50), Vector2(134, 48), Vector2(138, 46)],
+		"width": 1.3
+	},
 	# Last Shift -> the Foreman.
 	{
 		"points": [Vector2(110, 16), Vector2(122, 30), Vector2(134, 42), Vector2(142, 46)],
@@ -336,6 +341,8 @@ const HOUSES: Array[Array] = [
 	[Vector2i(160, -37), &"gaslamp"],
 	# The Boiler.
 	[Vector2i(194, -6), &"the_boiler"],
+	# The Assembly's doors, off the Foreman road.
+	[Vector2i(126, 46), &"assembly_hall"],
 ]
 const PONDS: Array[Array] = [
 	# Turning basins and old lock pools.
@@ -395,7 +402,18 @@ const SIGNS: Array[Vector2i] = [
 	Vector2i(106, 24),
 	Vector2i(150, -24)
 ]
-const ENTRANCES: Array[Dictionary] = []
+## The Assembly is the long shed off the Foreman road, in the Idle Works.
+const ENTRANCES: Array[Dictionary] = [
+	{
+		"name": "AssemblyEntrance",
+		"cell": Vector2i(126, 46),
+		"scene": "res://src/world/dungeons/assembly.tscn",
+		"spawn": "FromHub",
+		"outside": "FromAssembly",
+		"title": "Assembly",
+		"house": &"assembly_hall",
+	},
+]
 
 const WAYSTONES: Array[Dictionary] = [
 	{"id": &"tinwhistle", "cell": Vector2i(22, 14), "title": "Tinwhistle Waystone", "known": true},
@@ -768,6 +786,7 @@ const SPAWNS: Dictionary[String, Vector2] = {
 	"Default": Vector2(13, 11),
 	"Revive": Vector2(21, 15),
 	"Harbor": Vector2(-13, 10),
+	"FromAssembly": Vector2(126, 48),
 }
 const NPCS: Array[Dictionary] = Folk.NPCS
 const PLAYER_START: Vector2 = Vector2(216, 184)

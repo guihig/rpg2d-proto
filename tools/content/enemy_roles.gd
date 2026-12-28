@@ -267,6 +267,11 @@ const TOUGHNESS: Dictionary[StringName, int] = {
 	&"dimsayer": 10,
 	&"shadowmite": 7,
 	&"dark_well": 14,
+	&"line_hand": 18,
+	&"rivet_gunner": 10,
+	&"inspector": 10,
+	&"scrapmite": 7,
+	&"parts_bin": 14,
 }
 ## A tougher enemy is worth more XP, by this share of how much longer it lives.
 const TOUGH_XP: float = 0.09
@@ -535,6 +540,14 @@ const ROLES: Dictionary[StringName, int] = {
 	&"night_watch": MELEE | CASTER,
 	&"the_unlit": MELEE | CASTER,
 	&"last_flame": MELEE | CASTER,
+	&"line_hand": MELEE,
+	&"rivet_gunner": RANGED,
+	&"inspector": CASTER,
+	&"scrapmite": MELEE,
+	&"parts_bin": CASTER,
+	&"mother_press": MELEE | CASTER,
+	&"the_timekeeper": MELEE | CASTER,
+	&"the_prototype": MELEE | CASTER,
 }
 ## Enemy id -> what it sounds like (EnemyVoice.MATERIALS).
 const VOICES: Dictionary[StringName, StringName] = {
@@ -800,6 +813,14 @@ const VOICES: Dictionary[StringName, StringName] = {
 	&"night_watch": &"spirit",
 	&"the_unlit": &"spirit",
 	&"last_flame": &"spirit",
+	&"line_hand": &"stone",
+	&"rivet_gunner": &"stone",
+	&"inspector": &"stone",
+	&"scrapmite": &"critter",
+	&"parts_bin": &"stone",
+	&"mother_press": &"stone",
+	&"the_timekeeper": &"stone",
+	&"the_prototype": &"stone",
 }
 ## Enemy id -> the patterns (data/patterns/) of its quick shots.
 const SHOTS: Dictionary[StringName, Array] = {
@@ -849,6 +870,7 @@ const SHOTS: Dictionary[StringName, Array] = {
 	&"smog_wisp": ["smog_cough"],
 	&"riveter": ["riveter_burst"],
 	&"redline": ["redline_needle"],
+	&"rivet_gunner": ["rivet_volley"],
 }
 
 var _builder: Object

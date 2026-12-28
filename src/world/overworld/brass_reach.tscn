@@ -1431,6 +1431,15 @@ script = ExtResource("rest")
 position = Vector2(2504.0, -456.0)
 script = ExtResource("rest")
 
+[node name="AssemblyEntrance" parent="World" instance=ExtResource("gate")]
+position = Vector2(2024.0, 744.0)
+target_scene = "res://src/world/dungeons/assembly.tscn"
+target_spawn = &"FromHub"
+prompt = "Enter"
+title = "Assembly"
+behind = false
+instance_levels = Vector2i(33, 34)
+
 [node name="Ferry" parent="World" instance=ExtResource("gate")]
 position = Vector2(-232.0, 152.0)
 script = ExtResource("ferry")
@@ -1453,6 +1462,9 @@ position = Vector2(344.0, 248.0)
 
 [node name="Harbor" type="Marker2D" parent="Spawns"]
 position = Vector2(-200.0, 168.0)
+
+[node name="FromAssembly" type="Marker2D" parent="Spawns"]
+position = Vector2(2024.0, 776.0)
 
 [node name="WaystoneTinwhistle" type="Marker2D" parent="Spawns"]
 position = Vector2(360.0, 248.0)

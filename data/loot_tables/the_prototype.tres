@@ -1,0 +1,49 @@
+[gd_resource type="Resource" script_class="LootTable" format=3]
+
+[ext_resource type="Script" path="res://src/items/loot_entry.gd" id="1_gu14o"]
+[ext_resource type="Resource" path="res://data/items/pressguard_plate.tres" id="2_1akk2"]
+[ext_resource type="Resource" path="res://data/items/pressguard_boots.tres" id="3_23t8s"]
+[ext_resource type="Resource" path="res://data/items/blueprint_hood.tres" id="4_ubpn3"]
+[ext_resource type="Resource" path="res://data/items/blueprint_robe.tres" id="5_2a4vv"]
+[ext_resource type="Resource" path="res://data/items/piston_staff.tres" id="6_6u3k5"]
+[ext_resource type="Resource" path="res://data/items/spare_totem.tres" id="7_3cibq"]
+[ext_resource type="Resource" path="res://data/items/stamp_hammer.tres" id="8_gq22b"]
+[ext_resource type="Resource" path="res://data/items/spark_wand.tres" id="9_nuagu"]
+[ext_resource type="Script" path="res://src/items/loot_table.gd" id="10_uc57d"]
+
+[sub_resource type="Resource" id="Resource_at2n2"]
+script = ExtResource("1_gu14o")
+item = ExtResource("2_1akk2")
+
+[sub_resource type="Resource" id="Resource_x60gh"]
+script = ExtResource("1_gu14o")
+item = ExtResource("3_23t8s")
+
+[sub_resource type="Resource" id="Resource_7lf6s"]
+script = ExtResource("1_gu14o")
+item = ExtResource("4_ubpn3")
+
+[sub_resource type="Resource" id="Resource_4o40v"]
+script = ExtResource("1_gu14o")
+item = ExtResource("5_2a4vv")
+
+[sub_resource type="Resource" id="Resource_moeu7"]
+script = ExtResource("1_gu14o")
+item = ExtResource("6_6u3k5")
+
+[sub_resource type="Resource" id="Resource_p5n5n"]
+script = ExtResource("1_gu14o")
+item = ExtResource("7_3cibq")
+
+[sub_resource type="Resource" id="Resource_1hfmd"]
+script = ExtResource("1_gu14o")
+item = ExtResource("8_gq22b")
+
+[sub_resource type="Resource" id="Resource_qpljy"]
+script = ExtResource("1_gu14o")
+item = ExtResource("9_nuagu")
+
+[resource]
+script = ExtResource("10_uc57d")
+personal = true
+entries = Array[ExtResource("1_gu14o")]([SubResource("Resource_at2n2"), SubResource("Resource_x60gh"), SubResource("Resource_7lf6s"), SubResource("Resource_4o40v"), SubResource("Resource_moeu7"), SubResource("Resource_p5n5n"), SubResource("Resource_1hfmd"), SubResource("Resource_qpljy")])

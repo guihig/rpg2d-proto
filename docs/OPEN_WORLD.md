@@ -80,7 +80,7 @@ two lands. Each land is one seamless map with its own towns, enemies, music and 
 | Rimelands, frozen north | 14–25 | Pinefall 14–17, Glasswater 17–20, the White Stair 20–23, Stormcrown 22–25 | built |
 | Undertide, a walkable sea floor | 16–29 | Coral Steps 16–19, Pearlfields 19–22, Wreckwall 23–26, the Long Trench 26–29 | built |
 | Duskmere, no sun | 22–32 | Lanternless Shore 22–25, Mothwood 25–28, the Shatterfields 28–31, the Quiet 30–32 | built, with the Chrysalis (26–27), Noonfall (29–30) and the Last Lantern raid (33) |
-| Brass Reach, a machine city | 25–37 | Cogwater 25–28, Smokeflats 28–31, the Idle Works 31–34, Boilerheart 34–37 | built (tier 5 gear starts here); its two dungeons next |
+| Brass Reach, a machine city | 25–37 | Cogwater 25–28, Smokeflats 28–31, the Idle Works 31–34, Boilerheart 34–37 | built (tier 5 gear starts here); the Assembly (33–34) built, a second dungeon next |
 | Giantsfall, a giant's bones | 28–40 | Ribgate 28–31, Marrowmoor 31–34, the Skullcap 34–37, Heartpit 37–40 | – |
 | Skyfold, floating islands | 32–50 | Kite Isles 32–35, the Cloud Gardens 35–38, Tempest Stair 39–42, Zenith 43–46, the Open Blue 47–50 | – |
 | Everburn, glass and fire | 36–50 | Emberwood 36–39, Cinderfall 40–43, Lanternglass 43–46, Crownfire 47–50 | – |
@@ -139,6 +139,14 @@ Order: Duskmere; Brass Reach and Giantsfall; Skyfold, Everburn, Unwritten.
   (`lantern`, 32–33, one run a day), the lighthouse at the north point past Hushby, where the keepers kept the
   last flame of the sun until it began to burn the tower: the Shutter, the Night Watch, the Unlit and the Last
   Flame, which holds the tier 4 legendaries.
+- **The Brass Reach** (`brass_layout.gd`, written by a script from the real `RegionField`; people in
+  `brass_folk.gd`, `tinwhistle_painter.gd`, `brass_content.gd`): a machine city the Makers built to build itself,
+  wound up and left; tinkers live in its gaps and keep it oiled. Tinwhistle on the west shore, Cogwater's canals
+  around it, the Smokeflats north, the Idle Works east and Boilerheart in the far north-east. Tier 5 gear starts
+  in the Idle Works (level 33). Its first dungeon is the Assembly (`assembly`, 33–34), the hall under the Idle
+  Works where the city's machines were put together; the line never stopped, and lately it has run short of
+  brass. Its door is a house of its own (`assembly_hall`) off the Foreman road. The night shift camps in the
+  Canteen; three bosses: Mother Press, the Timekeeper and the Prototype (the first machine, never finished).
 - **Gear follows levels:** `GearTiers.LAST_LEVEL` says which levels a tier covers (9, 15, 24, 32,
   41, 50). An enemy above its table's tier drops the next tier's gear of the same rarity; nothing
   gets weaker. Zones of the same level in two lands share a tier.

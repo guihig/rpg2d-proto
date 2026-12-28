@@ -1,0 +1,14 @@
+# The armor of the Brass Reach's dungeons worn (GearLooksWorks): the Assembly's two sets.
+# Format: see body.txt; "all" and "from=" as in gear_loot.txt.
+
+@ head_gear.pressguard_helm all from=head_gear.boilerplate_helm swap=43,32,21,1K,qY,ry,Ry
+
+@ shoulders.pressguard_pauldrons all from=shoulders.iron_pauldrons swap=21,32,43,54
+
+@ torso.pressguard_plate all from=torso.squire_mail swap=32,43,54,21,Ry,qY,rn,Yz,zw
+
+@ head_gear.blueprint_hood all from=head_gear.shadow_hood swap=1b,2B,3c
+
+@ mantle.blueprint_mantle all from=mantle.moss_mantle swap=hc,GB,gb
+
+@ torso.blueprint_robe all from=torso.apprentice_robe swap=Yw,yA

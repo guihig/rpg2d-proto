@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_xtf1l"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_tw8tc"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="3_r7chp"]
+
+[sub_resource type="Resource" id="Resource_t81kc"]
+script = ExtResource("1_xtf1l")
+target = &"the_prototype"
+label = "The Prototype stopped"
+
+[resource]
+script = ExtResource("3_r7chp")
+id = &"assembly_3_proto"
+title = "Number One"
+giver = "Shift Captain Dorrit Hale"
+objectives = Array[ExtResource("1_xtf1l")]([SubResource("Resource_t81kc")])
+requires = Array[StringName]([&"assembly_2_two"])
+offer_lines = PackedStringArray("Behind the test floor is the First Bench. The Makers\' first machine is on it.", "They never finished it. It\'s been finishing itself, with the line, with the city.", "It wants to stand up. If it stands up, I don\'t think the Reach stays standing.")
+reminder_lines = PackedStringArray("Through the test floor door, south. Don\'t let it pick you up. It\'s short of parts.")
+complete_lines = PackedStringArray("It\'s stopped. It\'s... smaller than I thought. Lying there, it looks like it\'s sleeping.", "Take this. It came off the bench. Somebody ought to have it who will finish things.")
+reward_gold = 2900
+reward_xp = 9800
+reward_gear_rarity = 3
+reward_gear_tier = 5

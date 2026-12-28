@@ -1,0 +1,337 @@
+# The Assembly: linehand, rivetgunner and inspector (folk, automatons of the line),
+# scrapmite (blob, the sudling in scrap iron). Read by tools/content/art_enemies.gd. Format
+# as in beasts.txt. Written by .tmp/asm1/enemies.py.
+
+@ head.linehand front 6 4
+.....yyy.....
+...yyYYYyy...
+..yYYzzYYYy..
+..yYzYYYYYy..
+..yKKKKKKKy..
+..yKuKKKuKy..
+..yKKKKKKKy..
+..yK1K1K1Ky..
+..yyK1K1Kyy..
+...yyyyyyy...
+..22yyyyy22..
+
+@ head.linehand side 6 4
+.....yyy.....
+...yyYYYyy...
+..yYYzzYYYy..
+..yYYYYzYYy..
+..yYYYYKKKK..
+..yYYYYKuKK..
+..yYYYYKKKK..
+..yYYYYK1K1..
+..yyYYYyK1K..
+...yyyyyyy...
+..222yyyy22..
+
+@ head.linehand back 6 4
+.....yyy.....
+...yyYYYyy...
+..yYYYYYYYy..
+..yYYYYYYYy..
+..yYYYYYYYy..
+..yYyYyYyYy..
+..yYYYYYYYy..
+..yYYYYYYYy..
+..yyYYYYYyy..
+...yyyyyyy...
+..222222222..
+
+@ torso.linehand front 5 15
+..2B2222222B2..
+..2B2BBBBB2B2..
+.22BBBBBBBBB22.
+.22BBBBBBBBB22.
+.22BBByyyBBB22.
+222BBBBBBBBB222
+111111111111111
+
+@ torso.linehand side 6 15
+..2BBBBBB2..
+..2BBBBBBB2.
+.22BBBBBBB22
+.22BBBBBBB22
+.22BBBBBBB2.
+222BBBBBBB22
+111111111111
+
+@ torso.linehand back 5 15
+..2B2222222B2..
+..2B2BBBBB2B2..
+.22BBBBBBBBB22.
+.22BBBBBBBBB22.
+.22BBBBBBBBB22.
+222BBBBBBBBB222
+111111111111111
+
+@ weapon.linehand front 2 10
+3...3..
+34.43..
+.444...
+..3....
+..3....
+..3....
+..2....
+.22....
+
+@ weapon.linehand side 11 10
+3...3..
+34.43..
+.444...
+..3....
+..3....
+..3....
+..2....
+.22....
+
+@ weapon.linehand back 18 10
+3...3..
+34.43..
+.444...
+..3....
+..3....
+..3....
+..2....
+.22....
+
+@ head.rivetgunner front 6 5
+.....222.....
+....23332....
+...2333332...
+..233333332..
+..2qqY3Yqq2..
+..2qzq3qzq2..
+..2qqY3Yqq2..
+..233333332..
+..2311K1132..
+...2333332...
+..112333211..
+
+@ head.rivetgunner side 6 5
+.....222.....
+....23332....
+...2333332...
+..233333332..
+..2333333qY..
+..2333333zq..
+..2333333qY..
+..233333332..
+..23333311K..
+...2333332...
+..112333211..
+
+@ head.rivetgunner back 6 5
+.....222.....
+....23332....
+...2333332...
+..233333332..
+..2nnnnnnn2..
+..233333332..
+..233333332..
+..233333332..
+..233333332..
+...2333332...
+..112333211..
+
+@ torso.rivetgunner front 5 15
+..nm2222222mn..
+..nm22222222mn.
+.nm222yy22222mn
+.nm222yy2222mn.
+.nm2222222222mn
+nm22222222222mn
+111111111111111
+
+@ torso.rivetgunner side 6 15
+..nm22222mn.
+..nm222222mn
+.nm2222222mn
+.nm222222mn.
+.nm2222222mn
+nm22222222mn
+111111111111
+
+@ torso.rivetgunner back 5 15
+..nm2222222mn..
+..nm22222222mn.
+.nm2222222222mn
+.nm222222222mn.
+.nm2222222222mn
+nm22222222222mn
+111111111111111
+
+@ weapon.rivetgunner front 2 11
+.......
+.4444q.
+.3333..
+.yy3...
+..y3...
+..12...
+.......
+.......
+
+@ weapon.rivetgunner side 11 11
+.......
+.4444q.
+.3333..
+.yy3...
+..y3...
+..12...
+.......
+.......
+
+@ weapon.rivetgunner back 18 11
+.......
+.4444q.
+.3333..
+.yy3...
+..y3...
+..12...
+.......
+.......
+
+@ head.inspector front 6 4
+....KKKKK....
+....K111K....
+....K111K....
+...KKKKKKK...
+..yYYYYYYYy..
+..yYccuYYYy..
+..yYcwcYYYy..
+..yYccuYYYy..
+..yYYYYYYYy..
+...yYYYYYy...
+..11yyyyy11..
+
+@ head.inspector side 6 4
+....KKKKK....
+....K111K....
+....K111K....
+...KKKKKKKK..
+..yYYYYYYcc..
+..yYYYYYcwc..
+..yYYYYYccu..
+..yYYYYYYYy..
+..yYYYYYYYy..
+...yYYYYYy...
+..111yyyy11..
+
+@ head.inspector back 6 4
+....KKKKK....
+....K111K....
+....K111K....
+...KKKKKKK...
+..yYYYYYYYy..
+..yYYYYYYYy..
+..yYyYyYyYy..
+..yYYYYYYYy..
+..yYYYYYYYy..
+...yYYYYYy...
+..111111111..
+
+@ torso.inspector front 5 15
+..1K11w11K1....
+..1K111w11K1...
+.1K1111w111K1..
+.1K1111w111K1..
+.1K1111w1111K1.
+1K11111w11111K1
+KKKKKKKKKKKKKKK
+
+@ torso.inspector side 6 15
+..1K1111K...
+..1K11111K..
+.1K111111K1.
+.1K1111111K1
+.1K111111K1.
+1K11111111K1
+KKKKKKKKKKKK
+
+@ torso.inspector back 5 15
+..1K11111K1....
+..1K111111K1...
+.1K11111111K1..
+.1K11111111K1..
+.1K111111111K1.
+1K11111111111K1
+KKKKKKKKKKKKKKK
+
+@ weapon.inspector front 2 12
+.nyn.
+naaan
+naian
+naaan
+naian
+nnnnn
+.....
+
+@ weapon.inspector side 11 12
+.nyn.
+naaan
+naian
+naaan
+naian
+nnnnn
+.....
+
+@ weapon.inspector back 18 12
+.nyn.
+naaan
+naian
+naaan
+naian
+nnnnn
+.....
+
+@ body.scrapmite front 3 8
+....422......222...
+...2443.....244423.
+....3324444424432..
+..3.2244444423332..
+....444444444222...
+...4444444444433..4
+...4444K4444K4Y3...
+...444KK444KK332...
+..2244KK444KK32442.
+.4442u44443332u4432
+24443244KKK32244432
+2443323333222243332
+.23322222Y22Yy2332.
+..22....yyy....22..
+
+@ body.scrapmite side 2 7
+......22............
+.....24432..442.....
+.....24432..442...3.
+.....2433244222.....
+...3.23332444443....
+.....42444444443....
+....4444444444433..4
+....4444444444K43...
+..222444444444KK2...
+.2444244444443KK2...
+.444432444433u322...
+244433244333322KK2..
+.3333323333222y4432.
+.233322222Y22Yy2332.
+...2.....yyy...222..
+
+@ body.scrapmite back 3 8
+...222......422....
+..24442.....4432.3.
+..2443244444233....
+..3333244444422....
+...222444422443....
+...4444444442233..4
+...44244444444Y3...
+...4442244444332...
+.2442444244433322..
+244432444433334442.
+2444324433332244432
+2433323333222244332
+.23322222Y22Yy2332.
+..22....yyy....22..

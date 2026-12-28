@@ -384,6 +384,7 @@ const SHOPS: Array[StringName] = [
 	&"drain_trader",
 	&"chrysalis_trader",
 	&"noonfall_trader",
+	&"assembly_trader",
 	&"lantern_trader",
 	&"heart_quartermaster",
 ]

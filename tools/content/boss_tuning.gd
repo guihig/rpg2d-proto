@@ -166,6 +166,9 @@ const SIGNATURES: Dictionary[StringName, Array] = {
 	&"night_watch": [["volley", "Lamp Raised"], ["leap", "Rounds End"], ["mines", "Footsteps"]],
 	&"the_unlit": [["bloom", "Open Eyes"], ["mines", "Puddles"], ["leap", "Swallow"]],
 	&"last_flame": [["sweep", "Lighthouse"], ["bloom", "Burst Glass"], ["wall", "Firebreak"]],
+	&"mother_press": [["mines", "Rivets"], ["wall", "Die Cut"], ["sweep", "Shear"]],
+	&"the_timekeeper": [["lines", "Clocking In"], ["sweep", "Second Hand"], ["volley", "Overtime"]],
+	&"the_prototype": [["bloom", "Spare Parts"], ["leap", "First Steps"], ["wall", "Blueprint"]],
 }
 
 var _builder: Object

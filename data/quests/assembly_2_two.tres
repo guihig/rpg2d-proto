@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_43kdi"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_fl27p"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="3_3vm0h"]
+
+[sub_resource type="Resource" id="Resource_fbimn"]
+script = ExtResource("1_43kdi")
+target = &"mother_press"
+label = "Mother Press (north-west)"
+
+[sub_resource type="Resource" id="Resource_6cw1p"]
+script = ExtResource("1_43kdi")
+target = &"the_timekeeper"
+label = "The Timekeeper (north-east)"
+
+[resource]
+script = ExtResource("3_3vm0h")
+id = &"assembly_2_two"
+title = "Management"
+giver = "Shift Captain Dorrit Hale"
+objectives = Array[ExtResource("1_43kdi")]([SubResource("Resource_fbimn"), SubResource("Resource_6cw1p")])
+requires = Array[StringName]([&"assembly_1_bins"])
+offer_lines = PackedStringArray("Two of them run the floor. Mother Press makes the parts: she\'ll make one out of you.", "The Timekeeper keeps the shifts, and nobody has clocked off in sixty years.", "Stop either one and the test floor door opens. Stop both and I\'ll buy you a pie.")
+reminder_lines = PackedStringArray("The Press Room is up past the Sorting Floor; the Time Office past the Drawing Office.")
+complete_lines = PackedStringArray("I felt the floor stop shaking. First time since I was a girl. Here, have your pie.")
+reward_gold = 2100
+reward_xp = 7400
+reward_gear_rarity = 3
+reward_gear_tier = 5

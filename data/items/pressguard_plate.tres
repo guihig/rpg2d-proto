@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_cuape"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_iddc5"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_d32qj"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_emmxf"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_oxfoq"]
+atlas = ExtResource("2_iddc5")
+region = Rect2(32, 7648, 16, 16)
+
+[sub_resource type="Resource" id="Resource_05rcx"]
+script = ExtResource("3_d32qj")
+stat = &"defense"
+flat = 69.0
+
+[sub_resource type="Resource" id="Resource_kkc8r"]
+script = ExtResource("3_d32qj")
+stat = &"attack"
+flat = 12.0
+
+[sub_resource type="Resource" id="Resource_b0flc"]
+script = ExtResource("3_d32qj")
+stat = &"max_hp"
+flat = 66.0
+
+[resource]
+script = ExtResource("4_emmxf")
+slot = 5
+modifiers = Array[ExtResource("3_d32qj")]([SubResource("Resource_05rcx"), SubResource("Resource_kkc8r"), SubResource("Resource_b0flc")])
+affix_pool = ExtResource("1_cuape")
+look = &"pressguard_plate"
+set_id = &"pressguard"
+tier = 5
+dropped_by = "the Prototype"
+id = &"pressguard_plate"
+display_name = "Pressguard Plate"
+icon = SubResource("AtlasTexture_oxfoq")
+rarity = 3
+value = 750
+description = "Built for the first machine, which never grew into it. You might."
