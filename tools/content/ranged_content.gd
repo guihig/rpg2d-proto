@@ -50,6 +50,10 @@ const WAND_LOOKS: Dictionary[StringName, StringName] = {
 	&"guest_list": &"spirit",
 	&"ember_wand": &"ember",
 	&"noon_wand": &"star",
+	&"watch_wand": &"star",
+	&"lamp_black": &"spirit",
+	&"night_shift": &"spirit",
+	&"first_light": &"leaf",
 	&"april": &"leaf",
 }
 ## id -> as in weapon_content.gd.
@@ -335,10 +339,15 @@ const LOOKS: Dictionary[StringName, Array] = {
 	&"ember":
 	[
 		"spark_snap",
+		"unlit_reach",
 		"spark_shake",
+		"unlit_blink",
 		"gaffer_gather",
+		"shutter_slats",
 		"gaffer_bubble",
+		"shutter_beam",
 		"gaffer_spin",
+		"shutter_turn",
 		"thief_wicks",
 		"thief_handful",
 		"thief_coat",
@@ -371,10 +380,15 @@ const LOOKS: Dictionary[StringName, Array] = {
 	&"star":
 	[
 		"noon_glare",
+		"flame_tongues",
 		"noon_flare",
+		"flame_flare",
 		"noon_wheel",
+		"flame_wheel",
 		"watcher_rays",
+		"dimsayer_hush",
 		"watcher_glare",
+		"dimsayer_dimming",
 		"unhatched_glare",
 		"unhatched_pulse",
 		"unhatched_corona",
@@ -416,9 +430,13 @@ const LOOKS: Dictionary[StringName, Array] = {
 	&"glass":
 	[
 		"slinger_glints",
+		"sootshot_coals",
 		"facet_split",
+		"watch_who_goes",
 		"facet_halo",
+		"watch_bell",
 		"facet_spectrum",
+		"watch_rounds",
 		"glass_shards",
 		"glass_burst",
 		"glass_spiral",

@@ -98,7 +98,8 @@ func test_dungeon_maps_are_dark_with_torch_lights() -> void:
 		Vector2i(1, 372),
 		Vector2i(9, 372),
 		Vector2i(1, 412),
-		Vector2i(9, 412)
+		Vector2i(9, 412),
+		Vector2i(1, 444)
 	]
 	var ids: Array[String] = ["burrows", "hollow", "heart", "cistern", "tombs", "belfry", "gullet"]
 	ids.append_array(

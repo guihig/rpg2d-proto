@@ -27,6 +27,7 @@ const RAIDS: Array[Array] = [
 	[&"warden_heart", "Warden's Heart"],
 	[&"kiln_noon", "Kiln"],
 	[&"winter_guest", "Long Winter"],
+	[&"last_flame", "Last Lantern"],
 ]
 
 ## The world's top-left cell (where the picture starts). Set by the builder.

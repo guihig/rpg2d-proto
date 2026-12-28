@@ -25,6 +25,7 @@ const MODELS: Array[GDScript] = [
 	preload("res://tools/content/boss_models_drain.gd"),
 	preload("res://tools/content/boss_models_chrysalis.gd"),
 	preload("res://tools/content/boss_models_noonfall.gd"),
+	preload("res://tools/content/boss_models_lantern.gd"),
 ]
 
 var errors: int = 0

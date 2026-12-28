@@ -43,6 +43,8 @@ extends RefCounted
 ##           row 372: their plain tiles;
 ##   rows 408-409 / 413-414: of the Chrysalis, 410-411 / 415-416: of Noonfall,
 ##           row 412: their plain tiles;
+##   rows 440-441 / 445-446: of the Last Lantern, row 444: its plain tiles (442-443 /
+##           447-448 and 444 from column 8 are kept for another);
 ##   rows 240 / 245: of the Kiln (cobbles 241 / 246), row 244: its plain tiles
 ## Each terrain has two variants (VARIANT_OFFSET rows apart) with different
 ## noise. The noise fades out near tile borders, so any variant meets any other
@@ -193,6 +195,7 @@ const THEMES: Dictionary[String, Array] = {
 	"drain": [370, Vector2i(8, 372)],
 	"chrysalis": [408, Vector2i(0, 412)],
 	"noonfall": [410, Vector2i(8, 412)],
+	"lantern": [440, Vector2i(0, 444)],
 }
 ## The built places: their carpets' ramp (they have carpets for cobbles).
 const RUGS: Dictionary[String, String] = {"hall": "carpet", "winter": "runner", "liner": "stairrug"}
@@ -309,7 +312,7 @@ func _paint_carpets(theme: String, carpet_row: int) -> void:
 ## second of the two tiles.
 func _paint_floor(theme: String) -> void:
 	var tones: Dictionary[String, Callable] = {
-		"hall": _marble, "winter": _board, "liner": _parquet, "drain": _tiled
+		"hall": _marble, "winter": _board, "liner": _parquet, "drain": _tiled, "lantern": _flags
 	}
 	if not tones.has(theme):
 		return
@@ -596,3 +599,15 @@ func _grass(mask: int, row: int, keys: Array[String]) -> void:
 			else:
 				var above: float = _field(mask, x, y - 2, 5, 0.22) if y >= 2 else 0.0
 				_b.call(&"put_color", slot, x, y, _shadow(0.28 if above > 0.5 else 0.0))
+
+
+## Big worn flagstones, laid in courses that do not line up (the Last Lantern).
+func _flags(x: int, y: int, worn: int) -> int:
+	var course: int = y / 8
+	var shift: int = 4 if course % 2 == 1 else 0
+	if y % 8 == 7 or (x + shift) % 8 == 7:
+		return 6
+	var stone: int = (x + shift) / 8 + course * 3 + worn
+	if (x * 7 + y * 3 + stone) % 19 == 0:
+		return 9
+	return 8 if stone % 3 != 0 else 7

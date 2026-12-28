@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_ve3ak"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_57v0i"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_liet3"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_upueq"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r26tn"]
+atlas = ExtResource("2_57v0i")
+region = Rect2(176, 7328, 16, 16)
+
+[sub_resource type="Resource" id="Resource_2pego"]
+script = ExtResource("3_liet3")
+stat = &"magic"
+flat = 11.0
+
+[sub_resource type="Resource" id="Resource_2byrw"]
+script = ExtResource("3_liet3")
+stat = &"defense"
+flat = 11.0
+
+[sub_resource type="Resource" id="Resource_wk3ai"]
+script = ExtResource("3_liet3")
+stat = &"max_hp"
+flat = 26.0
+
+[resource]
+script = ExtResource("4_upueq")
+slot = 4
+modifiers = Array[ExtResource("3_liet3")]([SubResource("Resource_2pego"), SubResource("Resource_2byrw"), SubResource("Resource_wk3ai")])
+affix_pool = ExtResource("1_ve3ak")
+look = &"wickweave_mantle"
+set_id = &"wickweave"
+tier = 4
+dropped_by = "the Last Flame"
+id = &"wickweave_mantle"
+display_name = "Wickweave Mantle"
+icon = SubResource("AtlasTexture_r26tn")
+rarity = 3
+value = 600
+description = "A collar of plaited wick. It smells, faintly and forever, of an evening."

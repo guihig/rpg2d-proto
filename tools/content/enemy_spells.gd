@@ -549,6 +549,13 @@ const SPELLS: Dictionary[StringName, Array] = {
 		["rays", "Rays", BOLTS, 1.0, 0.0, {"pattern": "watcher_rays"}],
 	],
 	&"glow_seam": [["seam_hatching", "Cracking Open", SPECIAL, 1.8, 0.0, {}]],
+	&"dimsayer":
+	[
+		["borrowed_dark", "Borrowed Dark", MEND, 1.9, 9.0, {"heal_share": 0.6, "reach": 140.0}],
+		["dimming", "Dimming", BOLTS, 1.6, 6.0, {"pattern": "dimsayer_dimming"}],
+		["hush", "Hush", BOLTS, 1.0, 0.0, {"pattern": "dimsayer_hush"}],
+	],
+	&"dark_well": [["well_rising", "Welling Up", SPECIAL, 1.8, 0.0, {}]],
 }
 ## Boss id -> its attacks with a cast bar: [attack, name, cast seconds, breakable].
 const BOSS_CASTS: Dictionary[StringName, Array] = {
@@ -856,5 +863,33 @@ const BOSS_CASTS: Dictionary[StringName, Array] = {
 		["hazard", "Sunspots", 1.4, true],
 		["summon", "Embers Fall", 1.5, true],
 		["slam", "Midday", 0.9, false]
+	],
+	&"the_shutter":
+	[
+		["ring", "Open the Slats", 1.4, true],
+		["spiral", "Turn the Light", 1.6, true],
+		["hazard", "Spill the Oil", 1.4, true],
+		["slam", "Slam Shut", 0.85, false]
+	],
+	&"night_watch":
+	[
+		["ring", "The Bell", 1.4, true],
+		["spiral", "Rounds", 1.6, true],
+		["hazard", "Who Goes There", 1.3, true]
+	],
+	&"the_unlit":
+	[
+		["ring", "Every Eye Opens", 1.2, true],
+		["hazard", "Pool", 1.3, true],
+		["summon", "Shed", 1.4, true],
+		["slam", "Fall In", 0.75, false]
+	],
+	&"last_flame":
+	[
+		["ring", "Flare Up", 1.5, true],
+		["spiral", "The Lamp Turns", 1.6, true],
+		["hazard", "Drip", 1.4, true],
+		["summon", "Let In the Dark", 1.5, true],
+		["slam", "Gutter", 0.9, false]
 	],
 }

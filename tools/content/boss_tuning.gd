@@ -161,6 +161,11 @@ const SIGNATURES: Dictionary[StringName, Array] = {
 	&"lady_facet": [["lines", "Refraction"], ["volley", "Splinters"], ["sweep", "Turn the Light"]],
 	&"the_last_spark": [["leap", "Fetch"], ["sweep", "Tail of Fire"], ["mines", "Spit Embers"]],
 	&"high_noon": [["wall", "Noon Line"], ["sweep", "Sundial"], ["bloom", "Corona"]],
+	&"the_shutter":
+	[["lines", "Louvres"], ["sweep", "The Beam Comes Round"], ["wall", "Storm Cover"]],
+	&"night_watch": [["volley", "Lamp Raised"], ["leap", "Rounds End"], ["mines", "Footsteps"]],
+	&"the_unlit": [["bloom", "Open Eyes"], ["mines", "Puddles"], ["leap", "Swallow"]],
+	&"last_flame": [["sweep", "Lighthouse"], ["bloom", "Burst Glass"], ["wall", "Firebreak"]],
 }
 
 var _builder: Object

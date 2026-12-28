@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_18314"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_k7c1o"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_h5cbl"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_t6prp"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rphv3"]
+atlas = ExtResource("2_k7c1o")
+region = Rect2(128, 7344, 16, 16)
+
+[sub_resource type="Resource" id="Resource_ksugj"]
+script = ExtResource("3_h5cbl")
+stat = &"magic"
+flat = 16.0
+
+[sub_resource type="Resource" id="Resource_3ixe1"]
+script = ExtResource("3_h5cbl")
+stat = &"max_mp"
+flat = 38.0
+
+[resource]
+script = ExtResource("4_t6prp")
+slot = 3
+modifiers = Array[ExtResource("3_h5cbl")]([SubResource("Resource_ksugj"), SubResource("Resource_3ixe1")])
+affix_pool = ExtResource("1_18314")
+look = &"logbook_circlet"
+made_for = &"summoner"
+specials = Dictionary[StringName, float]({
+&"minion_haste": 0.22
+})
+power_text = "Spirits attack 22% faster."
+set_id = &"choir_of_many"
+tier = 4
+dropped_by = "the Last Flame"
+id = &"logbook_circlet"
+display_name = "Logbook Circlet"
+icon = SubResource("AtlasTexture_rphv3")
+rarity = 4
+value = 1600
+description = "Every keeper's name, scratched round the inside. There is room for yours."

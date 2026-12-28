@@ -1,0 +1,47 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_qke7n"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_bawwk"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_i33ob"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_clj2h"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8kkyr"]
+atlas = ExtResource("2_bawwk")
+region = Rect2(176, 7344, 16, 16)
+
+[sub_resource type="Resource" id="Resource_rx8ho"]
+script = ExtResource("3_i33ob")
+stat = &"magic"
+flat = 22.0
+
+[sub_resource type="Resource" id="Resource_b8grb"]
+script = ExtResource("3_i33ob")
+stat = &"defense"
+flat = 29.0
+
+[sub_resource type="Resource" id="Resource_yc03t"]
+script = ExtResource("3_i33ob")
+stat = &"max_hp"
+flat = 42.0
+
+[resource]
+script = ExtResource("4_clj2h")
+slot = 5
+modifiers = Array[ExtResource("3_i33ob")]([SubResource("Resource_rx8ho"), SubResource("Resource_b8grb"), SubResource("Resource_yc03t")])
+affix_pool = ExtResource("1_qke7n")
+look = &"ember_robe"
+made_for = &"druid"
+specials = Dictionary[StringName, float]({
+&"heal_power": 0.22,
+&"mana_regen": 0.18
+})
+power_text = "Your heals are 22% stronger and mana comes back 18% faster."
+set_id = &"the_eldertide"
+tier = 4
+dropped_by = "the Last Flame"
+id = &"ember_robe"
+display_name = "Ember Robe"
+icon = SubResource("AtlasTexture_8kkyr")
+rarity = 4
+value = 1600
+description = "Under the soot, it is the warm red of the last evening. It always was."

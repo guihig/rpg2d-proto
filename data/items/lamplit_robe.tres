@@ -1,0 +1,47 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_q5bnb"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_gnubx"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_3bqpp"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_s38go"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t3gjg"]
+atlas = ExtResource("2_gnubx")
+region = Rect2(80, 7344, 16, 16)
+
+[sub_resource type="Resource" id="Resource_g6t7u"]
+script = ExtResource("3_3bqpp")
+stat = &"magic"
+flat = 24.0
+
+[sub_resource type="Resource" id="Resource_ooj65"]
+script = ExtResource("3_3bqpp")
+stat = &"defense"
+flat = 24.0
+
+[sub_resource type="Resource" id="Resource_w4kx7"]
+script = ExtResource("3_3bqpp")
+stat = &"max_mp"
+flat = 42.0
+
+[resource]
+script = ExtResource("4_s38go")
+slot = 5
+modifiers = Array[ExtResource("3_3bqpp")]([SubResource("Resource_g6t7u"), SubResource("Resource_ooj65"), SubResource("Resource_w4kx7")])
+affix_pool = ExtResource("1_q5bnb")
+look = &"lamplit_robe"
+made_for = &"mage"
+specials = Dictionary[StringName, float]({
+&"mana_regen": 0.18,
+&"skill_cooldown": -0.15
+})
+power_text = "Skills are ready 15% sooner and mana comes back 18% faster."
+set_id = &"the_quiet_stars"
+tier = 4
+dropped_by = "the Last Flame"
+id = &"lamplit_robe"
+display_name = "Lamplit Robe"
+icon = SubResource("AtlasTexture_t3gjg")
+rarity = 4
+value = 1600
+description = "Embroidered with every star the keepers could remember. They argued about some."

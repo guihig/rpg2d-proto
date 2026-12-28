@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Resource" path="res://data/loot_tables/dimsayer.tres" id="1_sqhyu"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_pyptj"]
+[ext_resource type="Script" path="res://src/entities/enemies/enemy_data.gd" id="3_27k04"]
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="4_4csr6"]
+[ext_resource type="Resource" path="res://data/spells/borrowed_dark.tres" id="5_4csr6"]
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="5_jq8j8"]
+[ext_resource type="Resource" path="res://data/spells/dimming.tres" id="6_jq8j8"]
+[ext_resource type="Resource" path="res://data/spells/hush.tres" id="7_86byt"]
+
+[sub_resource type="Resource" id="Resource_86byt"]
+script = ExtResource("5_jq8j8")
+max_hp = 1210
+attack = 19
+defense = 13
+move_speed = 42.0
+crit_chance = 0.0
+
+[resource]
+script = ExtResource("3_27k04")
+id = &"dimsayer"
+display_name = "Dimsayer"
+roles = 4
+voice = &"folk"
+stats = SubResource("Resource_86byt")
+xp = 169
+skill_xp_scale = 0.11
+level = 32
+loot_table = ExtResource("1_sqhyu")
+gold_min = 44
+gold_max = 78
+gold_chance = 0.6
+aggro_range = 160.0
+leash_range = 255.0
+attack_range = 147.0
+attack_cooldown = 1.4
+preferred_distance = 104.0
+spells = Array[ExtResource("4_4csr6")]([ExtResource("5_4csr6"), ExtResource("6_jq8j8"), ExtResource("7_86byt")])

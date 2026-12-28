@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_ve22s"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_uj66h"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_nwae6"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_hfkc7"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yfln7"]
+atlas = ExtResource("2_uj66h")
+region = Rect2(176, 7312, 16, 16)
+
+[sub_resource type="Resource" id="Resource_eda2e"]
+script = ExtResource("3_nwae6")
+stat = &"max_mp"
+flat = 32.0
+
+[sub_resource type="Resource" id="Resource_8lhtf"]
+script = ExtResource("3_nwae6")
+stat = &"max_hp"
+flat = 29.0
+
+[resource]
+script = ExtResource("4_hfkc7")
+slot = 9
+weapon_type = &"wand"
+modifiers = Array[ExtResource("3_nwae6")]([SubResource("Resource_eda2e"), SubResource("Resource_8lhtf")])
+shot_damage = 26
+shot_look = &"leaf"
+affix_pool = ExtResource("1_ve22s")
+made_for = &"druid"
+specials = Dictionary[StringName, float]({
+&"bloom_heal": 0.24,
+&"mana_regen": 0.36
+})
+power_text = "Mana comes back 36% faster and Bloom heals 24% more."
+set_id = &"the_eldertide"
+tier = 4
+dropped_by = "the Last Flame"
+id = &"first_light"
+display_name = "First Light"
+icon = SubResource("AtlasTexture_yfln7")
+rarity = 4
+value = 1600
+description = "Nobody here has seen it. Everybody here believes in it."

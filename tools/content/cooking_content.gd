@@ -340,6 +340,7 @@ const SHOPS: Array[StringName] = [
 	&"drain_trader",
 	&"chrysalis_trader",
 	&"noonfall_trader",
+	&"lantern_trader",
 	&"heart_quartermaster",
 ]
 ## Enemy -> [what it leaves, how often].

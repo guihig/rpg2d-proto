@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="ShopData" format=3]
+
+[ext_resource type="Script" path="res://src/items/shop/shop_data.gd" id="1_1bwjb"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_0jrrq"]
+[ext_resource type="Resource" path="res://data/items/plain_arrow.tres" id="3_y5464"]
+[ext_resource type="Resource" path="res://data/items/barbed_arrow.tres" id="4_pr4uj"]
+[ext_resource type="Resource" path="res://data/items/bottled_morning.tres" id="5_wos02"]
+[ext_resource type="Resource" path="res://data/items/deepwater_elixir.tres" id="6_wuafj"]
+[ext_resource type="Resource" path="res://data/items/wickwater.tres" id="7_yahpy"]
+[ext_resource type="Resource" path="res://data/items/salt.tres" id="8_wuafj"]
+[ext_resource type="Resource" path="res://data/items/flour.tres" id="9_yahpy"]
+[ext_resource type="Resource" path="res://data/items/egg.tres" id="10_6nci6"]
+[ext_resource type="Resource" path="res://data/items/onion.tres" id="11_8kl6t"]
+[ext_resource type="Resource" path="res://data/items/spices.tres" id="12_mxph0"]
+
+[resource]
+script = ExtResource("1_1bwjb")
+id = &"lantern_trader"
+display_name = "Hobb's Wicks and Oils"
+greeting = "Wicks, oil, a little light in a bottle. Pay what you can; it all goes up the stair anyway."
+stock = Array[ExtResource("2_0jrrq")]([ExtResource("3_y5464"), ExtResource("4_pr4uj"), ExtResource("5_wos02"), ExtResource("6_wuafj"), ExtResource("7_yahpy"), ExtResource("8_wuafj"), ExtResource("9_yahpy"), ExtResource("10_6nci6"), ExtResource("11_8kl6t"), ExtResource("12_mxph0")])

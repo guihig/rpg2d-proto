@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_mjat2"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_v06ig"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="3_glrio"]
+
+[sub_resource type="Resource" id="Resource_f3j61"]
+script = ExtResource("1_mjat2")
+target = &"the_shutter"
+label = "The Shutter (north-west)"
+
+[sub_resource type="Resource" id="Resource_ct524"]
+script = ExtResource("1_mjat2")
+target = &"night_watch"
+label = "The Night Watch (north-east)"
+
+[sub_resource type="Resource" id="Resource_6exfq"]
+script = ExtResource("1_mjat2")
+target = &"the_unlit"
+label = "The Unlit (east)"
+
+[resource]
+script = ExtResource("3_glrio")
+id = &"lantern_2_watch"
+title = "Three Who Keep the Tower"
+giver = "Head Keeper Oriel Vane"
+objectives = Array[ExtResource("1_mjat2")]([SubResource("Resource_f3j61"), SubResource("Resource_ct524"), SubResource("Resource_6exfq")])
+requires = Array[StringName]([&"lantern_1_wells"])
+offer_lines = PackedStringArray("The Shutter was the storm cover. It was made to close the light at dawn. Dawn never came.", "The Night Watch was a keeper. He walked the gallery every night. He still does.", "The Unlit is what was left over when the lamps went up. Two of them, and the stair opens.")
+reminder_lines = PackedStringArray("Shutter Room north-west, the Gallery north-east, the Dark Store east past the lenses.")
+complete_lines = PackedStringArray("The stair door\'s open. We heard it. Nobody has been up there since I was a girl.")
+reward_gold = 2000
+reward_xp = 7000
+reward_gear_rarity = 3
+reward_gear_tier = 4

@@ -135,7 +135,10 @@ Order: Duskmere; Brass Reach and Giantsfall; Skyfold, Everburn, Unwritten.
   Its first dungeon is the Chrysalis (`chrysalis`, 26–27), a cocoon under the Mothwood's roots off the Silkhollow
   road, with the moth-keepers' village Lampblack and three bosses: Dame Dustwing, the Candle Thief, the Unhatched.
   The second is Noonfall (`noonfall`, 29–30), the crater beside Where the Sun Fell, with the diggers' village
-  Shardrest and four bosses: the Gaffer, Lady Facet, the Last Spark and High Noon.
+  Shardrest and four bosses: the Gaffer, Lady Facet, the Last Spark and High Noon. Its raid is the Last Lantern
+  (`lantern`, 32–33, one run a day), the lighthouse at the north point past Hushby, where the keepers kept the
+  last flame of the sun until it began to burn the tower: the Shutter, the Night Watch, the Unlit and the Last
+  Flame, which holds the tier 4 legendaries.
 - **Gear follows levels:** `GearTiers.LAST_LEVEL` says which levels a tier covers (9, 15, 24, 32,
   41, 50). An enemy above its table's tier drops the next tier's gear of the same rarity; nothing
   gets weaker. Zones of the same level in two lands share a tier.

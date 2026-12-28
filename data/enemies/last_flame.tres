@@ -1,0 +1,110 @@
+[gd_resource type="Resource" script_class="BossData" format=3]
+
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="1_1c4te"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_2s2i5"]
+[ext_resource type="Resource" path="res://data/spells/last_flame_ring.tres" id="2_6kpbj"]
+[ext_resource type="Resource" path="res://data/patterns/flame_tongues.tres" id="3_r8d6r"]
+[ext_resource type="Resource" path="res://data/spells/last_flame_spiral.tres" id="3_rfg0u"]
+[ext_resource type="Resource" path="res://data/spells/last_flame_hazard.tres" id="4_kc5dh"]
+[ext_resource type="Resource" path="res://data/loot_tables/last_flame.tres" id="4_pwtyv"]
+[ext_resource type="Resource" path="res://data/spells/last_flame_summon.tres" id="5_fp1a4"]
+[ext_resource type="Resource" path="res://data/patterns/flame_flare.tres" id="5_vckfe"]
+[ext_resource type="Script" path="res://src/entities/enemies/boss/boss_data.gd" id="6_6kpbj"]
+[ext_resource type="Resource" path="res://data/spells/last_flame_slam.tres" id="6_ks1gx"]
+[ext_resource type="Resource" path="res://data/patterns/flame_wheel.tres" id="7_rfg0u"]
+[ext_resource type="Resource" path="res://data/patterns/sig_last_flame_sweep.tres" id="8_fp1a4"]
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="8_kc5dh"]
+[ext_resource type="Resource" path="res://data/patterns/sig_last_flame_bloom.tres" id="9_ks1gx"]
+[ext_resource type="Resource" path="res://data/patterns/sig_last_flame_wall.tres" id="10_ky4gk"]
+
+[sub_resource type="Resource" id="Resource_40xaj"]
+script = ExtResource("1_1c4te")
+id = &"last_flame_sweep"
+display_name = "Lighthouse"
+kind = 3
+cast_time = 0.7
+interruptible = false
+
+[sub_resource type="Resource" id="Resource_xtapk"]
+script = ExtResource("1_1c4te")
+id = &"last_flame_bloom"
+display_name = "Burst Glass"
+kind = 3
+cast_time = 0.7
+interruptible = false
+
+[sub_resource type="Resource" id="Resource_itxxk"]
+script = ExtResource("1_1c4te")
+id = &"last_flame_wall"
+display_name = "Firebreak"
+kind = 3
+cast_time = 0.7
+interruptible = false
+
+[sub_resource type="Resource" id="Resource_fp1a4"]
+script = ExtResource("8_kc5dh")
+max_hp = 82000
+attack = 20
+defense = 24
+move_speed = 26.0
+crit_chance = 0.0
+
+[resource]
+script = ExtResource("6_6kpbj")
+title = "The Last Flame"
+lockout_id = &"last_flame"
+phase_thresholds = PackedFloat32Array(0.66, 0.33)
+phase_attacks = Array[PackedStringArray]([PackedStringArray("ring", "sweep", "fan", "hazard", "slam"), PackedStringArray("summon", "sweep", "spiral", "bloom", "hazard", "ring", "slam"), PackedStringArray("hazard", "sweep", "spiral", "bloom", "ring", "wall", "charge", "summon", "fan", "slam")])
+phase_cooldowns = PackedFloat32Array(1.008, 0.828, 0.684)
+phase_speed_bonus = PackedFloat32Array(0, 0.15, 0.35)
+casts = Dictionary[StringName, ExtResource("1_1c4te")]({
+&"bloom": SubResource("Resource_xtapk"),
+&"hazard": ExtResource("4_kc5dh"),
+&"ring": ExtResource("2_6kpbj"),
+&"slam": ExtResource("6_ks1gx"),
+&"spiral": ExtResource("3_rfg0u"),
+&"summon": ExtResource("5_fp1a4"),
+&"sweep": SubResource("Resource_40xaj"),
+&"wall": SubResource("Resource_itxxk")
+})
+combo = PackedInt32Array(1, 2, 3)
+strafe = PackedFloat32Array(0, 0.45, 0.6)
+last_stand_below = 0.15
+armor_share = 0.5
+fan_pattern = ExtResource("3_r8d6r")
+ring_pattern = ExtResource("5_vckfe")
+spiral_pattern = ExtResource("7_rfg0u")
+extra_patterns = Dictionary[StringName, ExtResource("2_2s2i5")]({
+&"bloom": ExtResource("9_ks1gx"),
+&"sweep": ExtResource("8_fp1a4"),
+&"wall": ExtResource("10_ky4gk")
+})
+slam_radius = 60.0
+slam_damage = 40
+slam_windup = 0.9
+charge_speed = 240.0
+charge_windup = 0.75
+charge_time = 0.5
+charge_damage = 36
+summon_scene = "res://src/entities/enemies/shadowmite.tscn"
+max_adds = 2
+hazard_count = 6
+hazard_radius = 22.0
+hazard_lasts = 1.4
+hazard_damage = 20
+hazard_spread = 84.0
+hazard_tint = Color(1, 0.6, 0.3, 1)
+hazard_region = Rect2(96, 7264, 32, 32)
+id = &"last_flame"
+display_name = "The Last Flame"
+roles = 5
+voice = &"spirit"
+stats = SubResource("Resource_fp1a4")
+xp = 4600
+skill_xp_scale = 0.25
+level = 33
+loot_table = ExtResource("4_pwtyv")
+gold_min = 800
+gold_max = 1200
+aggro_range = 400.0
+leash_range = 9999.0

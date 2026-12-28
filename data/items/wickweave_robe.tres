@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_et75v"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_q7w6r"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_ac8bp"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_3v32c"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wrtwb"]
+atlas = ExtResource("2_q7w6r")
+region = Rect2(192, 7328, 16, 16)
+
+[sub_resource type="Resource" id="Resource_06eei"]
+script = ExtResource("3_ac8bp")
+stat = &"magic"
+flat = 21.0
+
+[sub_resource type="Resource" id="Resource_mqofl"]
+script = ExtResource("3_ac8bp")
+stat = &"defense"
+flat = 29.0
+
+[sub_resource type="Resource" id="Resource_qx1w8"]
+script = ExtResource("3_ac8bp")
+stat = &"max_hp"
+flat = 40.0
+
+[resource]
+script = ExtResource("4_3v32c")
+slot = 5
+modifiers = Array[ExtResource("3_ac8bp")]([SubResource("Resource_06eei"), SubResource("Resource_mqofl"), SubResource("Resource_qx1w8")])
+affix_pool = ExtResource("1_et75v")
+look = &"wickweave_robe"
+set_id = &"wickweave"
+tier = 4
+dropped_by = "the Last Flame"
+id = &"wickweave_robe"
+display_name = "Wickweave Robe"
+icon = SubResource("AtlasTexture_wrtwb")
+rarity = 3
+value = 600
+description = "Every keeper's child learns to plait wick. This took all of them a winter."

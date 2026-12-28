@@ -1,0 +1,47 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_5x1fo"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_40at5"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_slepm"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_642ot"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0qpj1"]
+atlas = ExtResource("2_40at5")
+region = Rect2(16, 7344, 16, 16)
+
+[sub_resource type="Resource" id="Resource_m4tsm"]
+script = ExtResource("3_slepm")
+stat = &"defense"
+flat = 51.0
+
+[sub_resource type="Resource" id="Resource_qnrcl"]
+script = ExtResource("3_slepm")
+stat = &"attack"
+flat = 11.0
+
+[sub_resource type="Resource" id="Resource_voqbk"]
+script = ExtResource("3_slepm")
+stat = &"max_hp"
+flat = 50.0
+
+[resource]
+script = ExtResource("4_642ot")
+slot = 5
+modifiers = Array[ExtResource("3_slepm")]([SubResource("Resource_m4tsm"), SubResource("Resource_qnrcl"), SubResource("Resource_voqbk")])
+affix_pool = ExtResource("1_5x1fo")
+look = &"dawnless_plate"
+made_for = &"warrior"
+specials = Dictionary[StringName, float]({
+&"damage_taken": -0.1,
+&"low_hp_defense": 28.0
+})
+power_text = "You take 10% less damage. Below half health: +28 defense."
+set_id = &"oath_of_the_sun"
+tier = 4
+dropped_by = "the Last Flame"
+id = &"dawnless_plate"
+display_name = "Dawnless Plate"
+icon = SubResource("AtlasTexture_0qpj1")
+rarity = 4
+value = 1600
+description = "Whoever wears it stands between the light and the dark, on purpose."

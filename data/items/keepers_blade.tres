@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_mv8sd"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_g6kx4"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_kbfl5"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_n0hi0"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wx1ee"]
+atlas = ExtResource("2_g6kx4")
+region = Rect2(0, 7296, 16, 16)
+
+[sub_resource type="Resource" id="Resource_7kx4m"]
+script = ExtResource("3_kbfl5")
+stat = &"attack"
+flat = 45.0
+
+[sub_resource type="Resource" id="Resource_xltxj"]
+script = ExtResource("3_kbfl5")
+stat = &"crit_chance"
+flat = 0.06
+
+[sub_resource type="Resource" id="Resource_fwm7c"]
+script = ExtResource("3_kbfl5")
+stat = &"max_hp"
+flat = 32.0
+
+[resource]
+script = ExtResource("4_n0hi0")
+weapon_type = &"sword"
+modifiers = Array[ExtResource("3_kbfl5")]([SubResource("Resource_7kx4m"), SubResource("Resource_xltxj"), SubResource("Resource_fwm7c")])
+affix_pool = ExtResource("1_mv8sd")
+tier = 4
+dropped_by = "the Night Watch"
+id = &"keepers_blade"
+display_name = "Keeper's Blade"
+icon = SubResource("AtlasTexture_wx1ee")
+rarity = 3
+value = 600
+description = "For trimming wicks. Long wicks. The keepers did not say what else."

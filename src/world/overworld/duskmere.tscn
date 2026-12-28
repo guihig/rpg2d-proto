@@ -1480,6 +1480,16 @@ behind = false
 texture = SubResource("tex_NoonfallEntrance")
 instance_levels = Vector2i(29, 30)
 
+[node name="LanternEntrance" parent="World" instance=ExtResource("gate")]
+position = Vector2(2408.0, -1000.0)
+target_scene = "res://src/world/dungeons/lantern.tscn"
+target_spawn = &"FromHub"
+prompt = "Enter"
+title = "Last Lantern"
+behind = false
+instance_levels = Vector2i(32, 33)
+raid = true
+
 [node name="Ferry" parent="World" instance=ExtResource("gate")]
 position = Vector2(-232.0, 152.0)
 script = ExtResource("ferry")
@@ -1508,6 +1518,9 @@ position = Vector2(584.0, -1032.0)
 
 [node name="FromNoonfall" type="Marker2D" parent="Spawns"]
 position = Vector2(2376.0, 744.0)
+
+[node name="FromLantern" type="Marker2D" parent="Spawns"]
+position = Vector2(2408.0, -968.0)
 
 [node name="WaystoneLampwick" type="Marker2D" parent="Spawns"]
 position = Vector2(360.0, 248.0)

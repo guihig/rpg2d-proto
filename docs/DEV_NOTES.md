@@ -709,6 +709,26 @@ weak spots, and ideas not yet done. Update it when you finish a feature (alongsi
       `LEVELS` and `DAILY`; such a gate joins `InstanceMark.GROUP`. A test checks all 18 doors carry it.
     - Weak: the tooltip needs the mouse (the map has no cursor for a gamepad yet); a mark can sit under a
       zone's name (the Chrysalis under "The Mothwood 25–28"); the zoomed-out sea chart has no marks.
+74. **The Last Lantern** (2026-12-27), user: "push and continue". The Duskmere's raid, 32–33, `DAILY`.
+    - The lighthouse at the north point (door on the `last_lantern` house at (150, -63), out at (150, -61)).
+      The keepers lit its lamp from the last sunset and swore to keep it; now the flame burns the tower and
+      the dark comes in where it does not reach. The map reuses the Long Winter's rooms (proven to build) with
+      its own floor (`lantern`, flagstones), props, water and names: the Sea Door, the Keepers' Hall (village:
+      Head Keeper Oriel Vane, Wicker Hobb's shop, Little Flint), the Oil Store, the Wick Room, the Lens
+      Gallery, the Watch Rooms, the Great Stair; lairs: the Shutter Room, the Outer Gallery, the Dark Store,
+      the Lamp Room.
+    - Enemies: wickwarden (melee, steady), sootshot (ranged), dimsayer (caster, heals), shadowmite, dark well
+      (nest), and the Quiet's hush. Bosses as solids (`boss_models_lantern.gd`): the Shutter (iron louvres
+      with the light behind them), the Night Watch (a keeper's ghost with bell and lamp), the Unlit (a heap of
+      the dark with eyes; summons shadowmites), the Last Flame (lockout `last_flame`, listed under the clock).
+    - Gear (`lantern_items.gd`): the Long Winter's table ×1.6 on flat stats with new names and text: three
+      sets of five (Beaconguard, Lampblack, Wickweave), the Keeper's Oilcloth, eleven epic weapons; the tier 4
+      legendaries from the Last Flame, specials a notch over the north's, in each class's `legendary_sets.gd`.
+      The raid's hammer is the Foghorn Maul: `bell_hammer` was already a forge item.
+    - Bot, lv33, seed 7, all six clear without deaths: warrior 444 s (67–96 s a boss), mage 251 s (one death
+      to trash), druid 353 s, summoner 194 s, ranger 158 s, rogue 151 s (15–33 s a boss: too easy for them).
+      The Unlit first killed the mage 15 times and the ranger 20: now 64 000 life, attack 12, one shadowmite
+      at a time (two at most), slower charges. At lv31 the mage fails (12 deaths); the warrior still clears.
 
 ## Design decisions and why
 - **Crafting** (`tools/content/craft_content.gd`):

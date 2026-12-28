@@ -1,0 +1,42 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_yroo7"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_kjpvf"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_i4cky"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_xej4k"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_iduyj"]
+atlas = ExtResource("2_kjpvf")
+region = Rect2(112, 7312, 16, 16)
+
+[sub_resource type="Resource" id="Resource_efe1h"]
+script = ExtResource("3_i4cky")
+stat = &"crit_chance"
+flat = 0.09
+
+[sub_resource type="Resource" id="Resource_ex6m2"]
+script = ExtResource("3_i4cky")
+stat = &"move_speed"
+percent = 0.03
+
+[resource]
+script = ExtResource("4_xej4k")
+slot = 9
+weapon_type = &"bow"
+modifiers = Array[ExtResource("3_i4cky")]([SubResource("Resource_efe1h"), SubResource("Resource_ex6m2")])
+shot_damage = 26
+affix_pool = ExtResource("1_yroo7")
+made_for = &"ranger"
+specials = Dictionary[StringName, float]({
+&"extra_shots": 1.0
+})
+power_text = "You loose one more arrow."
+set_id = &"flight_of_the_gale"
+tier = 4
+dropped_by = "the Last Flame"
+id = &"lodestar"
+display_name = "Lodestar"
+icon = SubResource("AtlasTexture_iduyj")
+rarity = 4
+value = 1600
+description = "Ships steered by it for a hundred years. Your arrows do the same."

@@ -1,0 +1,46 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_vuuso"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_v077r"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_qtact"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_8jrqh"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3irp4"]
+atlas = ExtResource("2_v077r")
+region = Rect2(32, 7344, 16, 16)
+
+[sub_resource type="Resource" id="Resource_wm6t7"]
+script = ExtResource("3_qtact")
+stat = &"defense"
+flat = 32.0
+
+[sub_resource type="Resource" id="Resource_t1cyx"]
+script = ExtResource("3_qtact")
+stat = &"attack"
+flat = 16.0
+
+[sub_resource type="Resource" id="Resource_8qq4f"]
+script = ExtResource("3_qtact")
+stat = &"move_speed"
+percent = 0.05
+
+[resource]
+script = ExtResource("4_8jrqh")
+slot = 5
+modifiers = Array[ExtResource("3_qtact")]([SubResource("Resource_wm6t7"), SubResource("Resource_t1cyx"), SubResource("Resource_8qq4f")])
+affix_pool = ExtResource("1_vuuso")
+look = &"farsight_jerkin"
+made_for = &"ranger"
+specials = Dictionary[StringName, float]({
+&"far_foes": 0.17
+})
+power_text = "You deal 17% more damage to far foes."
+set_id = &"flight_of_the_gale"
+tier = 4
+dropped_by = "the Last Flame"
+id = &"farsight_jerkin"
+display_name = "Farsight Jerkin"
+icon = SubResource("AtlasTexture_3irp4")
+rarity = 4
+value = 1600
+description = "The lookout's coat. From the gallery you can see a ship a day before it sees you."

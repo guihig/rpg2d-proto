@@ -1,0 +1,46 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_2xdgk"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_sbto3"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_x61ns"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_ll2bv"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j3wt3"]
+atlas = ExtResource("2_sbto3")
+region = Rect2(160, 7344, 16, 16)
+
+[sub_resource type="Resource" id="Resource_6epeb"]
+script = ExtResource("3_x61ns")
+stat = &"magic"
+flat = 14.0
+
+[sub_resource type="Resource" id="Resource_bc8c5"]
+script = ExtResource("3_x61ns")
+stat = &"defense"
+flat = 14.0
+
+[sub_resource type="Resource" id="Resource_oru23"]
+script = ExtResource("3_x61ns")
+stat = &"max_hp"
+flat = 29.0
+
+[resource]
+script = ExtResource("4_ll2bv")
+slot = 3
+modifiers = Array[ExtResource("3_x61ns")]([SubResource("Resource_6epeb"), SubResource("Resource_bc8c5"), SubResource("Resource_oru23")])
+affix_pool = ExtResource("1_2xdgk")
+look = &"ember_crown"
+made_for = &"druid"
+specials = Dictionary[StringName, float]({
+&"bloom_heal": 0.42
+})
+power_text = "Bloom heals 42% more."
+set_id = &"the_eldertide"
+tier = 4
+dropped_by = "the Last Flame"
+id = &"ember_crown"
+display_name = "Ember Crown"
+icon = SubResource("AtlasTexture_j3wt3")
+rarity = 4
+value = 1600
+description = "A ring of coals that never go out and never burn. The keepers' children made it."

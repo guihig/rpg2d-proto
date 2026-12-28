@@ -531,6 +531,14 @@ const BAKED: Array[Array] = [
 	],
 	["fritt", [1, 4, 4, 2, 1], [&"prismweave_mantle", &"merchant_apron", &"patched_breeches"]],
 	["bead", [0, 2, 0, 0, 2], [&"prismweave_circlet", &"leather_jerkin", &"soft_shoes"]],
+	# The Keepers' Hall, in the Last Lantern
+	[
+		"oriel_vane",
+		[3, 1, 4, 2, 0],
+		[&"lampblack_spaulders", &"lampblack_jerkin", &"travel_trousers", &"lampblack_boots"]
+	],
+	["wicker_hobb", [1, 3, 2, 1, 2], [&"wickweave_mantle", &"merchant_apron", &"patched_breeches"]],
+	["little_flint", [0, 0, 1, 3, 1], [&"wickweave_cowl", &"leather_jerkin", &"soft_shoes"]],
 ]
 
 ## Icons of plain trousers and boots (on the body they are just recolored legs):

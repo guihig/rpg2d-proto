@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="GearSetData" format=3]
+
+[ext_resource type="Script" path="res://src/items/equipment/set_bonus.gd" id="1_cs1om"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="2_nio8e"]
+[ext_resource type="Script" path="res://src/items/equipment/gear_set_data.gd" id="3_sksg6"]
+
+[sub_resource type="Resource" id="Resource_ebp6o"]
+script = ExtResource("2_nio8e")
+stat = &"max_hp"
+flat = 74.0
+
+[sub_resource type="Resource" id="Resource_8shwj"]
+script = ExtResource("2_nio8e")
+stat = &"defense"
+flat = 19.0
+
+[sub_resource type="Resource" id="Resource_vm5t1"]
+script = ExtResource("1_cs1om")
+modifiers = Array[ExtResource("2_nio8e")]([SubResource("Resource_ebp6o"), SubResource("Resource_8shwj")])
+
+[sub_resource type="Resource" id="Resource_q51uw"]
+script = ExtResource("2_nio8e")
+stat = &"attack"
+percent = 0.1
+
+[sub_resource type="Resource" id="Resource_eqmpt"]
+script = ExtResource("1_cs1om")
+pieces = 4
+modifiers = Array[ExtResource("2_nio8e")]([SubResource("Resource_q51uw")])
+specials = Dictionary[StringName, float]({
+&"damage_taken": -0.15,
+&"heal_on_kill": 0.04
+})
+text = "You take 15% less damage and kills heal 4% of your health."
+
+[resource]
+script = ExtResource("3_sksg6")
+id = &"beaconguard"
+display_name = "Beaconguard"
+pieces = Array[StringName]([&"beaconguard_helm", &"beaconguard_pauldrons", &"beaconguard_plate", &"beaconguard_greaves", &"beaconguard_sabatons"])
+bonuses = Array[ExtResource("1_cs1om")]([SubResource("Resource_vm5t1"), SubResource("Resource_eqmpt")])

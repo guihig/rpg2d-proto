@@ -1,0 +1,46 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_wxrfm"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_78oss"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_by86u"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_ait1v"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0eyaq"]
+atlas = ExtResource("2_78oss")
+region = Rect2(96, 7344, 16, 16)
+
+[sub_resource type="Resource" id="Resource_6ow2w"]
+script = ExtResource("3_by86u")
+stat = &"attack"
+flat = 13.0
+
+[sub_resource type="Resource" id="Resource_5jddy"]
+script = ExtResource("3_by86u")
+stat = &"crit_multiplier"
+flat = 0.22
+
+[sub_resource type="Resource" id="Resource_val6x"]
+script = ExtResource("3_by86u")
+stat = &"defense"
+flat = 13.0
+
+[resource]
+script = ExtResource("4_ait1v")
+slot = 3
+modifiers = Array[ExtResource("3_by86u")]([SubResource("Resource_6ow2w"), SubResource("Resource_5jddy"), SubResource("Resource_val6x")])
+affix_pool = ExtResource("1_wxrfm")
+look = &"snuffer_cowl"
+made_for = &"rogue"
+specials = Dictionary[StringName, float]({
+&"crit_hits": 0.15
+})
+power_text = "Critical hits deal 15% more damage."
+set_id = &"the_nameless_hour"
+tier = 4
+dropped_by = "the Last Flame"
+id = &"snuffer_cowl"
+display_name = "Snuffer Cowl"
+icon = SubResource("AtlasTexture_0eyaq")
+rarity = 4
+value = 1600
+description = "Shaped like the brass cap that puts a wick out. It does the same to people."

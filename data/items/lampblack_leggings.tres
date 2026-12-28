@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_y770u"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_tw6ps"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_psr8s"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_naxgr"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6g3j8"]
+atlas = ExtResource("2_tw6ps")
+region = Rect2(128, 7328, 16, 16)
+
+[sub_resource type="Resource" id="Resource_najwj"]
+script = ExtResource("3_psr8s")
+stat = &"defense"
+flat = 19.0
+
+[sub_resource type="Resource" id="Resource_2ac6r"]
+script = ExtResource("3_psr8s")
+stat = &"attack"
+flat = 8.0
+
+[sub_resource type="Resource" id="Resource_2nsrt"]
+script = ExtResource("3_psr8s")
+stat = &"crit_chance"
+flat = 0.04
+
+[resource]
+script = ExtResource("4_naxgr")
+slot = 7
+modifiers = Array[ExtResource("3_psr8s")]([SubResource("Resource_najwj"), SubResource("Resource_2ac6r"), SubResource("Resource_2nsrt")])
+affix_pool = ExtResource("1_y770u")
+look = &"lampblack_leggings"
+set_id = &"lampblack"
+tier = 4
+dropped_by = "the Night Watch"
+id = &"lampblack_leggings"
+display_name = "Lampblack Leggings"
+icon = SubResource("AtlasTexture_6g3j8")
+rarity = 3
+value = 600
+description = "Patched with candle wax at the knees. Keepers kneel a great deal."

@@ -59,7 +59,7 @@ their dungeons have a piece each (`cistern`, `tombs`) over the older cave sounds
 Drowned Belfry (`belfry`, a waltz) and the Gullet (`gullet`, a work song over a heartbeat), the Honeyed Door (`hive`) and the
 Rootvault (`vault`), the Kiln (`kiln`), the Muster Barrow (`barrow`, two marches that never met) and the Crownless Hall (`hall`, a minuet),
 the Breathing Hole (`breath`) and the Long Winter (`winter`), the Unsinkable (`liner`, the waltz the band is still
-playing) and the Drain (`drain`), the Chrysalis (`chrysalis`, a slow waltz in C minor inside a cocoon) and Noonfall (`noonfall`, heat over black glass).
+playing) and the Drain (`drain`), the Chrysalis (`chrysalis`, a slow waltz in C minor inside a cocoon) Noonfall (`noonfall`, heat over black glass) and the Last Lantern (`lantern`, a slow waltz in D minor with a fog bell).
 
 ## Volumes
 `SoundMix` makes the buses in code: Music, Effects, Ambience, and Interface (follows Effects).

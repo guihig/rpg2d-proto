@@ -247,5 +247,18 @@ const ALL: Dictionary[String, Array] = {
 	"shard_cart": [Rect2i(2, 429, 2, 2), Vector2(26, 9), 1, 36, GOLD, 12.0],
 	"sun_shard": [Rect2i(4, 429, 2, 2), Vector2(22, 8), 1, 84, GOLD, 16.0],
 	"slag_heap": [Rect2i(6, 429, 2, 2), Vector2(26, 9)],
+	# The Last Lantern (assets/_source/art/lantern.txt)
+	"lens_pillar": [Rect2i(0, 449, 2, 3), Vector2(22, 9), 1, 70, GOLD, 34.0],
+	"turning_gear": [Rect2i(2, 449, 2, 3), Vector2(16, 7)],
+	"keeper_statue": [Rect2i(4, 449, 2, 3), Vector2(24, 9), 1, 40, GOLD, 36.0],
+	"keeper_lamp": [Rect2i(6, 449, 1, 2), Vector2(8, 5), 1, 80, WARM, 22.0],
+	"dark_lamp": [Rect2i(7, 449, 1, 2), Vector2(8, 5)],
+	"lantern_banner": [Rect2i(8, 449, 1, 2), Vector2.ZERO],
+	"soot": [Rect2i(6, 451, 1, 1), Vector2.ZERO],
+	"ash_motes": [Rect2i(7, 451, 1, 1), Vector2.ZERO, 1, 20, EMBER, 4.0],
+	"oil_tank": [Rect2i(0, 452, 2, 2), Vector2(26, 9)],
+	"keeper_bunk": [Rect2i(2, 452, 2, 2), Vector2(26, 9), 1, 40, WARM, 8.0],
+	"lamp_rack": [Rect2i(4, 452, 2, 2), Vector2(26, 9), 1, 50, WARM, 14.0],
+	"wick_spool": [Rect2i(6, 452, 2, 2), Vector2(24, 9)],
 }
-const FLAT: Array[String] = ["floor_web", "lily_pads", "drain_grate"]
+const FLAT: Array[String] = ["floor_web", "lily_pads", "drain_grate", "soot"]

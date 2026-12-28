@@ -1,0 +1,45 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_82dmb"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_rf37p"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_ct8do"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_maydk"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r4mrn"]
+atlas = ExtResource("2_rf37p")
+region = Rect2(32, 7312, 16, 16)
+
+[sub_resource type="Resource" id="Resource_2uih3"]
+script = ExtResource("3_ct8do")
+stat = &"magic"
+flat = 45.0
+
+[sub_resource type="Resource" id="Resource_vvjqk"]
+script = ExtResource("3_ct8do")
+stat = &"max_mp"
+flat = 42.0
+
+[sub_resource type="Resource" id="Resource_0xu2l"]
+script = ExtResource("3_ct8do")
+stat = &"crit_chance"
+flat = 0.05
+
+[resource]
+script = ExtResource("4_maydk")
+weapon_type = &"staff"
+modifiers = Array[ExtResource("3_ct8do")]([SubResource("Resource_2uih3"), SubResource("Resource_vvjqk"), SubResource("Resource_0xu2l")])
+affix_pool = ExtResource("1_82dmb")
+made_for = &"mage"
+specials = Dictionary[StringName, float]({
+&"extra_shots": 1.0
+})
+power_text = "Your bolts come with one more."
+set_id = &"the_quiet_stars"
+tier = 4
+dropped_by = "the Last Flame"
+id = &"pharos"
+display_name = "Pharos"
+icon = SubResource("AtlasTexture_r4mrn")
+rarity = 4
+value = 1600
+description = "The first light anybody ever lit to say: here is the shore. This way, and careful."

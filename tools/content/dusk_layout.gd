@@ -395,7 +395,8 @@ const SIGNS: Array[Vector2i] = [
 	Vector2i(150, -24)
 ]
 ## The Chrysalis is under the Mothwood's roots, north of the Silkhollow road; Noonfall is the
-## crater beside Where the Sun Fell.
+## crater beside Where the Sun Fell; the raid, the Last Lantern, is the tower at the north
+## point.
 const ENTRANCES: Array[Dictionary] = [
 	{
 		"name": "ChrysalisEntrance",
@@ -414,6 +415,15 @@ const ENTRANCES: Array[Dictionary] = [
 		"outside": "FromNoonfall",
 		"title": "Noonfall",
 		"cave": &"cave_obsidian",
+	},
+	{
+		"name": "LanternEntrance",
+		"cell": Vector2i(150, -63),
+		"scene": "res://src/world/dungeons/lantern.tscn",
+		"spawn": "FromHub",
+		"outside": "FromLantern",
+		"title": "Last Lantern",
+		"house": &"last_lantern",
 	},
 ]
 
@@ -800,6 +810,7 @@ const SPAWNS: Dictionary[String, Vector2] = {
 	"Harbor": Vector2(-13, 10),
 	"FromChrysalis": Vector2(36, -65),
 	"FromNoonfall": Vector2(148, 46),
+	"FromLantern": Vector2(150, -61),
 }
 const NPCS: Array[Dictionary] = Folk.NPCS
 const PLAYER_START: Vector2 = Vector2(216, 184)

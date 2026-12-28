@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_ptfx6"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_675es"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_hwsj6"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_f0p2m"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q6kty"]
+atlas = ExtResource("2_675es")
+region = Rect2(112, 7328, 16, 16)
+
+[sub_resource type="Resource" id="Resource_lckhq"]
+script = ExtResource("3_hwsj6")
+stat = &"defense"
+flat = 35.0
+
+[sub_resource type="Resource" id="Resource_iry3t"]
+script = ExtResource("3_hwsj6")
+stat = &"attack"
+flat = 14.0
+
+[sub_resource type="Resource" id="Resource_1hvh6"]
+script = ExtResource("3_hwsj6")
+stat = &"max_hp"
+flat = 35.0
+
+[resource]
+script = ExtResource("4_f0p2m")
+slot = 5
+modifiers = Array[ExtResource("3_hwsj6")]([SubResource("Resource_lckhq"), SubResource("Resource_iry3t"), SubResource("Resource_1hvh6")])
+affix_pool = ExtResource("1_ptfx6")
+look = &"lampblack_jerkin"
+set_id = &"lampblack"
+tier = 4
+dropped_by = "the Last Flame"
+id = &"lampblack_jerkin"
+display_name = "Lampblack Jerkin"
+icon = SubResource("AtlasTexture_q6kty")
+rarity = 3
+value = 600
+description = "The keepers who trimmed the wick wore black, so the light would not notice them."

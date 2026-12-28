@@ -1,0 +1,43 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_yqtnv"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_qoeyq"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_atc8e"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_kqv1g"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_it0y2"]
+atlas = ExtResource("2_qoeyq")
+region = Rect2(160, 7312, 16, 16)
+
+[sub_resource type="Resource" id="Resource_o8n6g"]
+script = ExtResource("3_atc8e")
+stat = &"max_mp"
+flat = 42.0
+
+[sub_resource type="Resource" id="Resource_w4iv3"]
+script = ExtResource("3_atc8e")
+stat = &"max_hp"
+flat = 22.0
+
+[resource]
+script = ExtResource("4_kqv1g")
+slot = 9
+weapon_type = &"wand"
+modifiers = Array[ExtResource("3_atc8e")]([SubResource("Resource_o8n6g"), SubResource("Resource_w4iv3")])
+shot_damage = 26
+shot_look = &"spirit"
+affix_pool = ExtResource("1_yqtnv")
+made_for = &"summoner"
+specials = Dictionary[StringName, float]({
+&"minion_power": 0.17
+})
+power_text = "Spirits deal 17% more damage."
+set_id = &"choir_of_many"
+tier = 4
+dropped_by = "the Last Flame"
+id = &"night_shift"
+display_name = "Night Shift"
+icon = SubResource("AtlasTexture_it0y2")
+rarity = 4
+value = 1600
+description = "The roll of the keepers on watch. They still answer when they are called."

@@ -58,4 +58,11 @@ const RIGS: Dictionary = {
 	&"sunwatcher":
 	{"kind": "folk", "motes": "zw", "sleeve": "K1y", "hand": "dD", "legs": "K1", "boots": "Ky"},
 	&"cinderling": {"kind": "blob"},
+	# The Last Lantern (lantern.txt)
+	&"wickwarden": {"kind": "folk", "sleeve": "Bcb", "hand": "dD", "legs": "K1", "boots": "Kn"},
+	&"sootshot":
+	{"kind": "folk", "motes": "qY", "sleeve": "K12", "hand": "12", "legs": "K1", "boots": "K1"},
+	&"dimsayer":
+	{"kind": "folk", "motes": "pv", "sleeve": "234", "hand": "SD", "legs": "23", "boots": "12"},
+	&"shadowmite": {"kind": "blob"},
 }

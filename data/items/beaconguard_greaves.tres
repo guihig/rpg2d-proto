@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_aj3bm"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_aa4of"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_sx22x"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_ljpi5"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7b5m4"]
+atlas = ExtResource("2_aa4of")
+region = Rect2(48, 7328, 16, 16)
+
+[sub_resource type="Resource" id="Resource_onvk6"]
+script = ExtResource("3_sx22x")
+stat = &"defense"
+flat = 29.0
+
+[sub_resource type="Resource" id="Resource_3s7qq"]
+script = ExtResource("3_sx22x")
+stat = &"max_hp"
+flat = 34.0
+
+[resource]
+script = ExtResource("4_ljpi5")
+slot = 7
+modifiers = Array[ExtResource("3_sx22x")]([SubResource("Resource_onvk6"), SubResource("Resource_3s7qq")])
+affix_pool = ExtResource("1_aj3bm")
+look = &"beaconguard_greaves"
+set_id = &"beaconguard"
+tier = 4
+dropped_by = "the Night Watch"
+id = &"beaconguard_greaves"
+display_name = "Beaconguard Greaves"
+icon = SubResource("AtlasTexture_7b5m4")
+rarity = 3
+value = 600
+description = "For climbing four hundred steps with a can of oil in each hand."

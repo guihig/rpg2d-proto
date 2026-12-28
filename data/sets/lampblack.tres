@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="GearSetData" format=3]
+
+[ext_resource type="Script" path="res://src/items/equipment/set_bonus.gd" id="1_0dsfj"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="2_jings"]
+[ext_resource type="Script" path="res://src/items/equipment/gear_set_data.gd" id="3_2vhw3"]
+
+[sub_resource type="Resource" id="Resource_w5sf2"]
+script = ExtResource("2_jings")
+stat = &"crit_chance"
+flat = 0.08
+
+[sub_resource type="Resource" id="Resource_w3fqf"]
+script = ExtResource("2_jings")
+stat = &"max_hp"
+flat = 42.0
+
+[sub_resource type="Resource" id="Resource_gu7e6"]
+script = ExtResource("1_0dsfj")
+modifiers = Array[ExtResource("2_jings")]([SubResource("Resource_w5sf2"), SubResource("Resource_w3fqf")])
+
+[sub_resource type="Resource" id="Resource_j0lkk"]
+script = ExtResource("2_jings")
+stat = &"crit_multiplier"
+flat = 0.38
+
+[sub_resource type="Resource" id="Resource_30idr"]
+script = ExtResource("1_0dsfj")
+pieces = 4
+modifiers = Array[ExtResource("2_jings")]([SubResource("Resource_j0lkk")])
+specials = Dictionary[StringName, float]({
+&"attack_speed": 0.12,
+&"dodge_cooldown": -0.18
+})
+text = "Melee attacks are 12% faster and dodges are ready 18% sooner."
+
+[resource]
+script = ExtResource("3_2vhw3")
+id = &"lampblack"
+display_name = "Lampblack"
+pieces = Array[StringName]([&"lampblack_hood", &"lampblack_spaulders", &"lampblack_jerkin", &"lampblack_leggings", &"lampblack_boots"])
+bonuses = Array[ExtResource("1_0dsfj")]([SubResource("Resource_gu7e6"), SubResource("Resource_30idr")])

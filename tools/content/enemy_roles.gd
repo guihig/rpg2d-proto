@@ -249,6 +249,11 @@ const TOUGHNESS: Dictionary[StringName, int] = {
 	&"sunwatcher": 10,
 	&"cinderling": 7,
 	&"glow_seam": 14,
+	&"wickwarden": 18,
+	&"sootshot": 10,
+	&"dimsayer": 10,
+	&"shadowmite": 7,
+	&"dark_well": 14,
 }
 ## A tougher enemy is worth more XP, by this share of how much longer it lives.
 const TOUGH_XP: float = 0.09
@@ -495,6 +500,15 @@ const ROLES: Dictionary[StringName, int] = {
 	&"lady_facet": MELEE | CASTER,
 	&"the_last_spark": MELEE | CASTER,
 	&"high_noon": MELEE | CASTER,
+	&"wickwarden": MELEE,
+	&"sootshot": RANGED,
+	&"dimsayer": CASTER,
+	&"shadowmite": MELEE,
+	&"dark_well": CASTER,
+	&"the_shutter": MELEE | CASTER,
+	&"night_watch": MELEE | CASTER,
+	&"the_unlit": MELEE | CASTER,
+	&"last_flame": MELEE | CASTER,
 }
 ## Enemy id -> what it sounds like (EnemyVoice.MATERIALS).
 const VOICES: Dictionary[StringName, StringName] = {
@@ -738,6 +752,15 @@ const VOICES: Dictionary[StringName, StringName] = {
 	&"lady_facet": &"stone",
 	&"the_last_spark": &"beast",
 	&"high_noon": &"spirit",
+	&"wickwarden": &"folk",
+	&"sootshot": &"folk",
+	&"dimsayer": &"folk",
+	&"shadowmite": &"critter",
+	&"dark_well": &"stone",
+	&"the_shutter": &"stone",
+	&"night_watch": &"spirit",
+	&"the_unlit": &"spirit",
+	&"last_flame": &"spirit",
 }
 ## Enemy id -> the patterns (data/patterns/) of its quick shots.
 const SHOTS: Dictionary[StringName, Array] = {
@@ -782,6 +805,7 @@ const SHOTS: Dictionary[StringName, Array] = {
 	&"unbell": ["unbell_toll"],
 	&"wick_thief": ["thief_wicks"],
 	&"glint_slinger": ["slinger_glints"],
+	&"sootshot": ["sootshot_coals"],
 }
 
 var _builder: Object

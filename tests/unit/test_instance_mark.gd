@@ -42,4 +42,4 @@ func test_every_dungeon_door_in_every_land_is_marked() -> void:
 				continue
 			assert_true(block.contains("instance_levels = Vector2i("), block.get_slice("\n", 0))
 			marked += 1
-	assert_eq(marked, 18, "every open dungeon and raid has a door outside")
+	assert_eq(marked, 19, "every open dungeon and raid has a door outside")

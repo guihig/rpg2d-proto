@@ -1,0 +1,46 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_t5e2o"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_t407e"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_fmnk8"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_jcisj"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kw4y3"]
+atlas = ExtResource("2_t407e")
+region = Rect2(144, 7344, 16, 16)
+
+[sub_resource type="Resource" id="Resource_m3brx"]
+script = ExtResource("3_fmnk8")
+stat = &"magic"
+flat = 22.0
+
+[sub_resource type="Resource" id="Resource_js4ha"]
+script = ExtResource("3_fmnk8")
+stat = &"defense"
+flat = 24.0
+
+[sub_resource type="Resource" id="Resource_av34c"]
+script = ExtResource("3_fmnk8")
+stat = &"max_mp"
+flat = 40.0
+
+[resource]
+script = ExtResource("4_jcisj")
+slot = 5
+modifiers = Array[ExtResource("3_fmnk8")]([SubResource("Resource_m3brx"), SubResource("Resource_js4ha"), SubResource("Resource_av34c")])
+affix_pool = ExtResource("1_t5e2o")
+look = &"logbook_vestment"
+made_for = &"summoner"
+specials = Dictionary[StringName, float]({
+&"extra_minions": 1.0
+})
+power_text = "You can keep one more spirit."
+set_id = &"choir_of_many"
+tier = 4
+dropped_by = "the Last Flame"
+id = &"logbook_vestment"
+display_name = "Logbook Vestment"
+icon = SubResource("AtlasTexture_kw4y3")
+rarity = 4
+value = 1600
+description = "The watch log, three hundred years of it, sewn into one coat. Ships, storms, ghosts."

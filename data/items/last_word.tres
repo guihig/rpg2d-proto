@@ -1,0 +1,45 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_t5la5"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_on45m"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_hskmf"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_kf8ur"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2ck3p"]
+atlas = ExtResource("2_on45m")
+region = Rect2(0, 7312, 16, 16)
+
+[sub_resource type="Resource" id="Resource_vfadg"]
+script = ExtResource("3_hskmf")
+stat = &"attack"
+flat = 45.0
+
+[sub_resource type="Resource" id="Resource_0pm60"]
+script = ExtResource("3_hskmf")
+stat = &"max_hp"
+flat = 38.0
+
+[sub_resource type="Resource" id="Resource_74jat"]
+script = ExtResource("3_hskmf")
+stat = &"crit_multiplier"
+flat = 0.2
+
+[resource]
+script = ExtResource("4_kf8ur")
+weapon_type = &"sword"
+modifiers = Array[ExtResource("3_hskmf")]([SubResource("Resource_vfadg"), SubResource("Resource_0pm60"), SubResource("Resource_74jat")])
+affix_pool = ExtResource("1_t5la5")
+made_for = &"warrior"
+specials = Dictionary[StringName, float]({
+&"charged_power": 0.3
+})
+power_text = "Charged attacks hit 30% harder."
+set_id = &"oath_of_the_sun"
+tier = 4
+dropped_by = "the Last Flame"
+id = &"last_word"
+display_name = "The Last Word"
+icon = SubResource("AtlasTexture_2ck3p")
+rarity = 4
+value = 1600
+description = "When the light goes out somebody has to say it. This is what they say."

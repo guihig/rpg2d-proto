@@ -266,7 +266,13 @@ Slots kept the roles of the old placeholder atlas, so maps and scenes didn't mov
 | row 425 | icons of the Duskmere dungeons' armor (`GearLooksDusk`, `heroes/gear_dusk.txt`) |
 | rows 426–432 | Noonfall's props, nest and floor hazards (`art/noonfall.txt`) |
 | row 433 | its weapons |
-| rows 434–439 | free (the atlas is 16×440) |
+| rows 434–439 | free |
+| rows 440–448 | the Last Lantern's ground: `lantern` (440–441/445–446, worn flagstones); row 444 its plain tiles (442–443, 447–448 and the rest of 444 kept for another theme) |
+| rows 449–455 | the Last Lantern's props, nest and floor hazards (`art/lantern.txt`) |
+| row 456 | its weapons |
+| row 457 | its legendary weapons |
+| rows 458–459 | icons of its armor (`GearLooksLantern`, `heroes/gear_lantern.txt`) |
+| rows 460–471 | free (the atlas is 16×472) |
 
 **Homes** (`assets/sprites/home.png`): the three houses, room tiles, furniture and trophy frames, painted by
 `tools/content/art_home.gd` in build_art; regions in `HomeSheet` (`src/home/home_sheet.gd`).

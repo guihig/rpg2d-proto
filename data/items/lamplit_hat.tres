@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_mgmow"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_wk3gn"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_ajmdp"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_6bpq1"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ufr3h"]
+atlas = ExtResource("2_wk3gn")
+region = Rect2(64, 7344, 16, 16)
+
+[sub_resource type="Resource" id="Resource_qd00u"]
+script = ExtResource("3_ajmdp")
+stat = &"magic"
+flat = 16.0
+
+[sub_resource type="Resource" id="Resource_e3axy"]
+script = ExtResource("3_ajmdp")
+stat = &"max_mp"
+flat = 38.0
+
+[resource]
+script = ExtResource("4_6bpq1")
+slot = 3
+modifiers = Array[ExtResource("3_ajmdp")]([SubResource("Resource_qd00u"), SubResource("Resource_e3axy")])
+affix_pool = ExtResource("1_mgmow")
+look = &"lamplit_hat"
+made_for = &"mage"
+specials = Dictionary[StringName, float]({
+&"high_mana_power": 0.15
+})
+power_text = "Above 80% mana: +15% magic."
+set_id = &"the_quiet_stars"
+tier = 4
+dropped_by = "the Last Flame"
+id = &"lamplit_hat"
+display_name = "Lamplit Hat"
+icon = SubResource("AtlasTexture_ufr3h")
+rarity = 4
+value = 1600
+description = "A small flame sits on the brim and reads over your shoulder."

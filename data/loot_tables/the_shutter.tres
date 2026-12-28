@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="LootTable" format=3]
+
+[ext_resource type="Script" path="res://src/items/loot_entry.gd" id="1_2hhhs"]
+[ext_resource type="Resource" path="res://data/items/beaconguard_sabatons.tres" id="2_wuxqn"]
+[ext_resource type="Resource" path="res://data/items/lampblack_boots.tres" id="3_vn2vs"]
+[ext_resource type="Resource" path="res://data/items/wickweave_slippers.tres" id="4_1iubu"]
+[ext_resource type="Resource" path="res://data/items/snuffing_knife.tres" id="5_tbmkl"]
+[ext_resource type="Resource" path="res://data/items/foghorn_maul.tres" id="6_j4kmc"]
+[ext_resource type="Script" path="res://src/items/loot_table.gd" id="7_arxi3"]
+
+[sub_resource type="Resource" id="Resource_54i7t"]
+script = ExtResource("1_2hhhs")
+item = ExtResource("2_wuxqn")
+
+[sub_resource type="Resource" id="Resource_2i62i"]
+script = ExtResource("1_2hhhs")
+item = ExtResource("3_vn2vs")
+
+[sub_resource type="Resource" id="Resource_apra6"]
+script = ExtResource("1_2hhhs")
+item = ExtResource("4_1iubu")
+
+[sub_resource type="Resource" id="Resource_23f45"]
+script = ExtResource("1_2hhhs")
+item = ExtResource("5_tbmkl")
+
+[sub_resource type="Resource" id="Resource_4dnnd"]
+script = ExtResource("1_2hhhs")
+item = ExtResource("6_j4kmc")
+
+[resource]
+script = ExtResource("7_arxi3")
+personal = true
+entries = Array[ExtResource("1_2hhhs")]([SubResource("Resource_54i7t"), SubResource("Resource_2i62i"), SubResource("Resource_apra6"), SubResource("Resource_23f45"), SubResource("Resource_4dnnd")])

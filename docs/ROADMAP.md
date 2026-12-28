@@ -206,7 +206,9 @@ Plan: "Lands" in `docs/OPEN_WORLD.md`.
 - [x] Noonfall (29–30), the Duskmere's second dungeon: Shardrest, four bosses (the Gaffer, Lady Facet, the Last
   Spark, High Noon), five enemies, three quests, 19 pieces of tier 4 gear, two sets, a map of its own, music
 - [x] Dungeon and raid entrances marked on the world map and the minimap, with a tooltip (name, kind, levels)
-- [ ] The Duskmere's raid, the Last Lantern, with the tier 4 legendaries
+- [x] The Last Lantern (32–33), the Duskmere's raid (one run a day): the Keepers' Hall, four bosses (the
+  Shutter, the Night Watch, the Unlit, the Last Flame), five enemies, three quests, three sets of five, a
+  cloak, eleven weapons and the tier 4 legendaries (two weapons and two armor pieces per class), music
 - [ ] The Brass Reach and Giantsfall (to 40)
 - [ ] The Skyfold, the Everburn and the Unwritten (to 50), and an ending
 
