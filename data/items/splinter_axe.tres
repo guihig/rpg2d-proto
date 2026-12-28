@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_vobvv"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_bs6ek"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_wjjnk"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_58yyk"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p1j2p"]
+atlas = ExtResource("2_bs6ek")
+region = Rect2(16, 3184, 16, 16)
+
+[sub_resource type="Resource" id="Resource_01y4x"]
+script = ExtResource("3_wjjnk")
+stat = &"attack"
+flat = 67.0
+
+[sub_resource type="Resource" id="Resource_02rgw"]
+script = ExtResource("3_wjjnk")
+stat = &"crit_multiplier"
+flat = 0.33
+
+[resource]
+script = ExtResource("4_58yyk")
+weapon_type = &"axe"
+modifiers = Array[ExtResource("3_wjjnk")]([SubResource("Resource_01y4x"), SubResource("Resource_02rgw")])
+affix_pool = ExtResource("1_vobvv")
+tier = 5
+dropped_by = "the Marrow Mother"
+id = &"splinter_axe"
+display_name = "Splinter Axe"
+icon = SubResource("AtlasTexture_p1j2p")
+rarity = 3
+value = 750
+description = "A shard of the giant's shin on a haft. It never needed sharpening: it broke sharp."

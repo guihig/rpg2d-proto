@@ -354,8 +354,8 @@ const ENEMIES: Dictionary[StringName, Array] = {
 		[10, 3, {&"heartroot": 2, &"giant_marrow": 1, &"skyiron_ore": 1}]
 	],
 }
-const ROW: int = 513
-const METAL_ROW: int = 515
+const ROW: int = 185
+const METAL_ROW: int = 187
 const MATERIALS: Array[Array] = [
 	[
 		&"bonebell",

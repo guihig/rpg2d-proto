@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_kp4ok"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_eav0l"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_80bo0"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_fcag6"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_abtw8"]
+atlas = ExtResource("2_eav0l")
+region = Rect2(0, 4368, 16, 16)
+
+[sub_resource type="Resource" id="Resource_byif5"]
+script = ExtResource("3_80bo0")
+stat = &"defense"
+flat = 40.0
+
+[sub_resource type="Resource" id="Resource_domha"]
+script = ExtResource("3_80bo0")
+stat = &"max_hp"
+flat = 49.0
+
+[resource]
+script = ExtResource("4_fcag6")
+slot = 3
+modifiers = Array[ExtResource("3_80bo0")]([SubResource("Resource_byif5"), SubResource("Resource_domha")])
+affix_pool = ExtResource("1_kp4ok")
+look = &"marrowguard_helm"
+set_id = &"marrowguard"
+tier = 5
+dropped_by = "the Old Nightmare"
+id = &"marrowguard_helm"
+display_name = "Marrowguard Helm"
+icon = SubResource("AtlasTexture_abtw8")
+rarity = 3
+value = 750
+description = "Grown, not made: the marrow built it in the dark around a dreamer's head."

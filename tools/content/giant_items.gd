@@ -2,14 +2,14 @@ extends RefCounted
 ## The gear of Giantsfall (levels 28-40) for tools/build_content.gd: tier 5, like the Brass
 ## Reach's, and a step above it: 24 weapons (each kind rare and epic) and 32 pieces of armor
 ## (rare: ribplate, fleecewalker, moorweaver and a cape; epic: skyforged, browstalker,
-## dreamweave and a cape). Icons: assets/_source/art/giant.txt (weapons, rows 516-517);
+## dreamweave and a cape). Icons: assets/_source/art/giant.txt (weapons, rows 188-189);
 ## armor icons and looks: GearLooksGiant. Written by .tmp/gf2/items.py.
 ##
 ## Balance: the Reach's rare and epic numbers, rare x1.085 (main stat 51) and epic x1.07 (62);
 ## the Firebox's epics stay a little above (64).
 
 const TIER: int = 5
-const ICON_ROW: int = 516
+const ICON_ROW: int = 188
 const ICON_COLUMNS: int = 12
 ## id -> [name, type, rarity, [[stat, flat, percent?], ...], description].
 const WEAPONS: Dictionary[StringName, Array] = {

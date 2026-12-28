@@ -216,7 +216,12 @@ Slots kept the roles of the old placeholder atlas, so maps and scenes didn't mov
 | rows 172–176 | camps (`assets/_source/art/camping.txt`): kit icons, branches, chest, drying rack, both tents, the bare fire |
 | row 177 | timber and stone, the axe, the fallen tree and what is left of it (`assets/_source/art/homes.txt`) |
 | rows 178–183 | farming (`assets/_source/art/farming.txt`): vegetables, watering can, compost (178); how crops grow (179: sprout, leafy, vine, grain, ripe ones, young herb); beds dry and wet, dishes (180); seed bags, recolors of one (181–182); the scarecrow |
-| rows 178–199 | kept for farming |
+| row 184 | Giantsfall's veinred plateau (moved here from row 512 when the atlas went back to 16×512) |
+| rows 185–187 | Giantsfall's herbs, potions, hide, fleece, giant's bone and marrow; fish, seeds and dishes; skyiron (`art/giant.txt`, `.tmp/gf2/art.py`) |
+| rows 188–189 | its weapons (`giant_items.gd`) |
+| rows 190–191 | icons of its armor (`GearLooksGiant`, `heroes/gear_giant.txt`: the Brass Reach's rare and epic pieces recolored) |
+| rows 192–198 | the Marrow Well's props, nest and floor hazards (`art/well.txt`, `.tmp/mw1/art.py`) |
+| row 199 | its weapons |
 | rows 200–208 | the Greenmaw's ground: jungle, petal meadow, hollow moss and storm soil |
 | row 209 | its herbs, potions, hides and fish (`assets/_source/art/maw.txt`) |
 | rows 210–211 | icons of its armor (`GearLooksMaw`, `heroes/gear_maw.txt`) |
@@ -234,7 +239,7 @@ Slots kept the roles of the old placeholder atlas, so maps and scenes didn't mov
 | rows 266–268 | icons of its armor (`GearLooksMarches`, `heroes/gear_marches.txt`) |
 | rows 269–271 | its weapons, then its kitchen and seed bags |
 | row 272 | wolfram and kingsilver: veins, ore, bars, the jacinth and the kingsilver tools |
-| rows 273–279 | free |
+| row 273 | icons of Giantsfall's dungeon armor (`GearLooksBone`, `heroes/gear_bone.txt`: the Marrow Well's two sets); 274–279 kept for its other dungeon and raid |
 | rows 280–288 | the stone, floors and plain tiles (row 284) of the Muster Barrow and the Crownless Hall (ramps `barrow0–9`, `hall0–9`, `carpet0–4`): the Hall's paving is a red carpet with a gold hem |
 | row 289 | wine, for its pools |
 | rows 290–295 | their props, nests and floor hazards (`art/barrow.txt`, `art/hall.txt`) |
@@ -279,14 +284,14 @@ Slots kept the roles of the old placeholder atlas, so maps and scenes didn't mov
 | row 478 | icons of the Brass Reach dungeons' armor (`GearLooksWorks`, `heroes/gear_works.txt`: the Assembly's, then the Firebox's) |
 | rows 479–485 | the Assembly's props, nest and floor hazards (`art/assembly.txt`, `.tmp/asm1/art.py`) |
 | row 486 | its weapons |
-| rows 487–495 | the Firebox's ground: `firebox` (487–488/492–493, herringbone fire brick); row 491 its plain tiles; 489–490, 494–495 and row 491 from column 8 free for another |
+| rows 487–495 | the Firebox's ground: `firebox` (487–488/492–493, herringbone fire brick), row 491 its plain tiles; the Marrow Well's: `well` (489–490/494–495, spongy bone), row 491 from column 8 its plain tiles |
 | rows 496–502 | the Firebox's props, nest and floor hazards (`art/firebox.txt`, `.tmp/fbx1/art.py`) |
 | row 503 | its weapons |
-| rows 504–512 | Giantsfall's ground: fellgrass (504/509), marrow (505), bonedust (506), veinred (507) and their plateaus (508, 510–512) (`art_terrain.gd`) |
-| rows 513–515 | its herbs, potions, hide, fleece, giant's bone and marrow; fish, seeds and dishes; skyiron (`art/giant.txt`, `.tmp/gf2/art.py`) |
-| rows 516–517 | its weapons (`giant_items.gd`) |
-| rows 518–519 | icons of its armor (`GearLooksGiant`, `heroes/gear_giant.txt`: the Brass Reach's rare and epic pieces recolored) |
-| rows 520–527 | free (the atlas is 16×528) |
+| rows 504–511 | Giantsfall's ground: fellgrass (504/509), marrow (505), bonedust (506), veinred (507) and their plateaus (508, 510–511; veinred's is row 184) (`art_terrain.gd`) |
+
+**The atlas is 16×512 = 256×8192 px and must not grow taller** (browsers on many GPUs drop textures past
+8192). New art goes in free rows (274–279, 301–303, 362–367, 389–391, 403–407, 434–439 were empty at the
+Marrow Well) or the sheet widens to 32 columns.
 
 **Homes** (`assets/sprites/home.png`): the three houses, room tiles, furniture and trophy frames, painted by
 `tools/content/art_home.gd` in build_art; regions in `HomeSheet` (`src/home/home_sheet.gd`).

@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_gx5to"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_g8pkj"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_ubo3d"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_ua3um"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7d1lu"]
+atlas = ExtResource("2_g8pkj")
+region = Rect2(112, 4368, 16, 16)
+
+[sub_resource type="Resource" id="Resource_yk34c"]
+script = ExtResource("3_ubo3d")
+stat = &"magic"
+flat = 11.0
+
+[sub_resource type="Resource" id="Resource_aoy87"]
+script = ExtResource("3_ubo3d")
+stat = &"defense"
+flat = 16.0
+
+[sub_resource type="Resource" id="Resource_g75fp"]
+script = ExtResource("3_ubo3d")
+stat = &"move_speed"
+percent = 0.05
+
+[resource]
+script = ExtResource("4_ua3um")
+slot = 8
+modifiers = Array[ExtResource("3_ubo3d")]([SubResource("Resource_yk34c"), SubResource("Resource_aoy87"), SubResource("Resource_g75fp")])
+affix_pool = ExtResource("1_gx5to")
+look = &"lullcloth_slippers"
+set_id = &"lullcloth"
+tier = 5
+dropped_by = "the Marrow Mother"
+id = &"lullcloth_slippers"
+display_name = "Lullcloth Slippers"
+icon = SubResource("AtlasTexture_7d1lu")
+rarity = 3
+value = 750
+description = "Felted marrowcap. Made for walking among sleepers without a sound."

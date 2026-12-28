@@ -136,7 +136,7 @@ const GIANT_FISH: Array[Array] = [
 	],
 	[&"pulsefin", "Pulsefin", 3, 420, "It swims in time with the heart. Everything here does."],
 ]
-const GIANT_ROW: int = 514
+const GIANT_ROW: int = 186
 ## Water -> [fish, fishing level, xp, weight next to the main fish's 100, always fights,
 ## strength, only at night].
 const ALSO: Dictionary[StringName, Array] = {

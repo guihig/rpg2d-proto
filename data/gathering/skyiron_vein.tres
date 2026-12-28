@@ -21,5 +21,5 @@ gem = ExtResource("1_83agp")
 gem_chance = 0.08
 extra = ExtResource("1_wx2kg")
 extra_max = 2
-region = Rect2(0, 8240, 16, 16)
-spent_region = Rect2(16, 8240, 16, 16)
+region = Rect2(0, 2992, 16, 16)
+spent_region = Rect2(16, 2992, 16, 16)

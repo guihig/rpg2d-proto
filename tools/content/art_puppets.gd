@@ -597,6 +597,10 @@ const BAKED: Array[Array] = [
 	],
 	["elder_yarrow", [1, 5, 0, 1, 2], [&"fleecewalker_hood", &"apprentice_robe", &"soft_shoes"]],
 	["pulsewatcher", [2, 4, 3, 2, 1], [&"bonebell_cape", &"leather_jerkin", &"encore_slippers"]],
+	# The Lull, in the Marrow Well
+	["agna_hollis", [1, 3, 2, 3, 1], [&"lullcloth_cowl", &"lullcloth_robe", &"marrowguard_boots"]],
+	["mother_murl", [3, 5, 1, 1, 2], [&"lullcloth_mantle", &"merchant_apron", &"patched_breeches"]],
+	["pim_hollis", [1, 0, 2, 3, 1], [&"lullcloth_slippers", &"leather_jerkin", &"soft_shoes"]],
 ]
 
 ## Icons of plain trousers and boots (on the body they are just recolored legs):

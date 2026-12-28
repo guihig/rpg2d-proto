@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_d6pf5"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_f2wt6"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="3_euu03"]
+
+[sub_resource type="Resource" id="Resource_a4hef"]
+script = ExtResource("1_d6pf5")
+target = &"marrow_mother"
+label = "The Marrow Mother (south-west)"
+
+[sub_resource type="Resource" id="Resource_tlkay"]
+script = ExtResource("1_d6pf5")
+target = &"old_nightmare"
+label = "The Old Nightmare (south-east)"
+
+[resource]
+script = ExtResource("3_euu03")
+id = &"well_2_two"
+title = "Two Bad Dreams"
+giver = "Sleepwarden Agna Hollis"
+objectives = Array[ExtResource("1_d6pf5")]([SubResource("Resource_a4hef"), SubResource("Resource_tlkay")])
+requires = Array[StringName]([&"well_1_buds"])
+offer_lines = PackedStringArray("Two things keep the well awake. The Marrow Mother makes, and makes, and makes.", "The Old Nightmare is the dream the giant always had. With nobody to wake it, it\'s out.", "Put either one to rest and the Soft Door opens. Both, and I\'ll sleep for a week.")
+reminder_lines = PackedStringArray("The Mother is down the west side, past the Pools; the Nightmare down the east, past the Run.")
+complete_lines = PackedStringArray("The well\'s gone quiet. You can hear the dreamers breathing. That\'s how it should be.")
+reward_gold = 2300
+reward_xp = 8000
+reward_gear_rarity = 3
+reward_gear_tier = 5

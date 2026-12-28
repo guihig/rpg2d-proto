@@ -6,7 +6,7 @@
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_fq113"]
 atlas = ExtResource("2_jqak7")
-region = Rect2(96, 8224, 16, 16)
+region = Rect2(96, 2976, 16, 16)
 
 [resource]
 script = ExtResource("3_rilgj")
@@ -18,7 +18,7 @@ hours = 24.0
 lands = Array[StringName]([&"giantsfall"])
 only_there = true
 young = Rect2(240, 2864, 16, 16)
-ripe = Rect2(32, 8208, 16, 16)
+ripe = Rect2(32, 2960, 16, 16)
 id = &"seed_browmoss"
 display_name = "Browmoss Cuttings"
 icon = SubResource("AtlasTexture_fq113")

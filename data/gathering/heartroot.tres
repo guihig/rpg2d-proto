@@ -14,5 +14,5 @@ skill_level = 37
 xp = 740
 gem = ExtResource("1_j7svk")
 gem_chance = 0.12
-region = Rect2(48, 8208, 16, 16)
+region = Rect2(48, 2960, 16, 16)
 spent_region = Rect2(176, 480, 16, 16)

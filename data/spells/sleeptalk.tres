@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="SpellData" format=3]
+
+[ext_resource type="Resource" path="res://data/patterns/dream_murmur.tres" id="1_3pps1"]
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="2_r8i6o"]
+
+[resource]
+script = ExtResource("2_r8i6o")
+id = &"sleeptalk"
+display_name = "Sleeptalk"
+cast_time = 1.0
+pattern = ExtResource("1_3pps1")
+power = 2.2
+density = 1.35

@@ -386,4 +386,25 @@ const BOSS_CASTS: Dictionary[StringName, Array] = {
 		["summon", "Shake Loose", 1.5, true],
 		["slam", "Let Go", 0.9, false]
 	],
+	&"marrow_mother":
+	[
+		["ring", "Swell", 1.4, true],
+		["spiral", "Make Blood", 1.6, true],
+		["hazard", "Well Up", 1.4, true],
+		["summon", "Bud", 1.4, true],
+		["slam", "Settle", 0.85, false]
+	],
+	&"old_nightmare":
+	[
+		["ring", "Wake Up Screaming", 1.4, true],
+		["spiral", "Whisper", 1.6, true],
+		["hazard", "Bad Dream", 1.3, true]
+	],
+	&"the_long_fall":
+	[
+		["ring", "Rushing Air", 1.5, true],
+		["spiral", "Tumble", 1.6, true],
+		["hazard", "Shards of Sky", 1.4, true],
+		["slam", "Land", 0.9, false]
+	],
 }

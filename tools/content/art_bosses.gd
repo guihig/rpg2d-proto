@@ -27,6 +27,7 @@ const MODELS: Array[GDScript] = [
 	preload("res://tools/content/boss_models_noonfall.gd"),
 	preload("res://tools/content/boss_models_assembly.gd"),
 	preload("res://tools/content/boss_models_firebox.gd"),
+	preload("res://tools/content/boss_models_well.gd"),
 	preload("res://tools/content/boss_models_lantern.gd"),
 ]
 

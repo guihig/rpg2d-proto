@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_2lqbv"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_y280a"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_osnsd"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_6bdvk"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b8ohu"]
+atlas = ExtResource("2_y280a")
+region = Rect2(32, 3184, 16, 16)
+
+[sub_resource type="Resource" id="Resource_uvetj"]
+script = ExtResource("3_osnsd")
+stat = &"attack"
+flat = 65.0
+
+[sub_resource type="Resource" id="Resource_2ymw5"]
+script = ExtResource("3_osnsd")
+stat = &"crit_chance"
+flat = 0.06
+
+[sub_resource type="Resource" id="Resource_3lfsd"]
+script = ExtResource("3_osnsd")
+stat = &"crit_multiplier"
+flat = 0.21
+
+[resource]
+script = ExtResource("4_6bdvk")
+weapon_type = &"spear"
+modifiers = Array[ExtResource("3_osnsd")]([SubResource("Resource_uvetj"), SubResource("Resource_2ymw5"), SubResource("Resource_3lfsd")])
+affix_pool = ExtResource("1_2lqbv")
+tier = 5
+dropped_by = "the Long Fall"
+id = &"sleepers_pike"
+display_name = "Sleeper's Pike"
+icon = SubResource("AtlasTexture_b8ohu")
+rarity = 3
+value = 750
+description = "The dreamers stand one by the door at night. Nightmares don't like the look of it."

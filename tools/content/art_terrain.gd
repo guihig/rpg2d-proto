@@ -47,8 +47,8 @@ extends RefCounted
 ##           row 412: their plain tiles;
 ##   rows 440-441 / 445-446: of the Last Lantern, 442-443 / 447-448: of the Assembly,
 ##           row 444: their plain tiles;
-##   rows 487-488 / 492-493: of the Firebox, row 491: its plain tiles (489-490 / 494-495 and
-##           491 from column 8 are kept for another);
+##   rows 487-488 / 492-493: of the Firebox, row 491: its plain tiles;
+##   rows 489-490 / 494-495: of the Marrow Well, row 491 from column 8: its plain tiles;
 ##   rows 240 / 245: of the Kiln (cobbles 241 / 246), row 244: its plain tiles
 ## Each terrain has two variants (VARIANT_OFFSET rows apart) with different
 ## noise. The noise fades out near tile borders, so any variant meets any other
@@ -152,7 +152,7 @@ const VEINRED_ROW: int = 507
 const FELLGRASS_PLATEAU_ROW: int = 508
 const MARROW_PLATEAU_ROW: int = 510
 const BONEDUST_PLATEAU_ROW: int = 511
-const VEINRED_PLATEAU_ROW: int = 512
+const VEINRED_PLATEAU_ROW: int = 184
 const FELLGRASS: Array[String] = [
 	"fellgrass0", "fellgrass1", "fellgrass2", "fellgrass3", "fellgrass4"
 ]
@@ -234,6 +234,7 @@ const THEMES: Dictionary[String, Array] = {
 	"lantern": [440, Vector2i(0, 444)],
 	"assembly": [442, Vector2i(8, 444)],
 	"firebox": [487, Vector2i(0, 491)],
+	"well": [489, Vector2i(8, 491)],
 }
 ## The built places: their carpets' ramp (they have carpets for cobbles).
 const RUGS: Dictionary[String, String] = {"hall": "carpet", "winter": "runner", "liner": "stairrug"}
@@ -372,7 +373,8 @@ func _paint_floor(theme: String) -> void:
 		"drain": _tiled,
 		"lantern": _flags,
 		"assembly": _plates,
-		"firebox": _firebrick
+		"firebox": _firebrick,
+		"well": _spongebone
 	}
 	if not tones.has(theme):
 		return
@@ -700,3 +702,20 @@ func _firebrick(x: int, y: int, worn: int) -> int:
 	if (x * 5 + y * 3) % 19 == 0:
 		return 9
 	return 8 if (x / 8 + y / 4 + worn) % 3 != 0 else 7
+
+
+## Spongy bone: a pale lattice round dark holes, row on row staggered; the worn one weeps a
+## thread of marrow down through it.
+func _spongebone(x: int, y: int, worn: int) -> int:
+	var cx: int = (x + (y / 6) * 3) % 6
+	var cy: int = y % 6
+	var d: int = absi(cx - 3) + absi(cy - 3)
+	if worn == 1 and absi(x - 7 - (y / 4) % 2) < 1 and y > 1 and y < 14:
+		return 6
+	if d <= 1:
+		return 6
+	if d == 2:
+		return 7
+	if (x * 3 + y * 5) % 13 == 0:
+		return 8
+	return 9

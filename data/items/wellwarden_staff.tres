@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_7i8re"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_1d7o6"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_jxx00"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_p8nka"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_40ft6"]
+atlas = ExtResource("2_1d7o6")
+region = Rect2(80, 3184, 16, 16)
+
+[sub_resource type="Resource" id="Resource_uxpkb"]
+script = ExtResource("3_jxx00")
+stat = &"magic"
+flat = 65.0
+
+[sub_resource type="Resource" id="Resource_ydx4x"]
+script = ExtResource("3_jxx00")
+stat = &"max_mp"
+flat = 48.0
+
+[sub_resource type="Resource" id="Resource_yrd14"]
+script = ExtResource("3_jxx00")
+stat = &"max_hp"
+flat = 38.0
+
+[resource]
+script = ExtResource("4_p8nka")
+weapon_type = &"staff"
+modifiers = Array[ExtResource("3_jxx00")]([SubResource("Resource_uxpkb"), SubResource("Resource_ydx4x"), SubResource("Resource_yrd14")])
+affix_pool = ExtResource("1_7i8re")
+tier = 5
+dropped_by = "the Long Fall"
+id = &"wellwarden_staff"
+display_name = "Wellwarden Staff"
+icon = SubResource("AtlasTexture_40ft6")
+rarity = 3
+value = 750
+description = "The sleepwardens tap the bone with these, listening for who is dreaming what."

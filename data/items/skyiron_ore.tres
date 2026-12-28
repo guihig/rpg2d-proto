@@ -5,7 +5,7 @@
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_gpeja"]
 atlas = ExtResource("1_p2ob1")
-region = Rect2(48, 8240, 16, 16)
+region = Rect2(48, 2992, 16, 16)
 
 [resource]
 script = ExtResource("2_p1pda")

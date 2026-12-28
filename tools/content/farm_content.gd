@@ -124,10 +124,10 @@ const SEED_ICONS: Dictionary[StringName, Vector2i] = {
 	&"smokebloom": Vector2i(5, 470),
 	&"oilthistle": Vector2i(6, 470),
 	&"kettleroot": Vector2i(7, 470),
-	&"bonebell": Vector2i(4, 514),
-	&"marrowcap": Vector2i(5, 514),
-	&"browmoss": Vector2i(6, 514),
-	&"heartroot": Vector2i(7, 514),
+	&"bonebell": Vector2i(4, 186),
+	&"marrowcap": Vector2i(5, 186),
+	&"browmoss": Vector2i(6, 186),
+	&"heartroot": Vector2i(7, 186),
 }
 ## Plants with another name than what they give.
 const PLANTS: Dictionary[StringName, String] = {&"flour": "Wheat", &"spices": "Peppers"}

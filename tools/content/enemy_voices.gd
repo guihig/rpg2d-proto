@@ -296,4 +296,12 @@ const VOICES: Dictionary[StringName, StringName] = {
 	&"sister_valve": &"stone",
 	&"flue_wyrm": &"beast",
 	&"the_mainspring": &"stone",
+	&"deep_sleeper": &"folk",
+	&"splinter_thrower": &"folk",
+	&"dreamspeaker": &"folk",
+	&"marrowmite": &"critter",
+	&"marrow_bud": &"plant",
+	&"marrow_mother": &"beast",
+	&"old_nightmare": &"beast",
+	&"the_long_fall": &"stone",
 }

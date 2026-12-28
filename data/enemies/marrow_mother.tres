@@ -1,0 +1,109 @@
+[gd_resource type="Resource" script_class="BossData" format=3]
+
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="1_mdfyd"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_442yj"]
+[ext_resource type="Resource" path="res://data/spells/marrow_mother_ring.tres" id="2_qccdm"]
+[ext_resource type="Resource" path="res://data/spells/marrow_mother_spiral.tres" id="3_t3x66"]
+[ext_resource type="Resource" path="res://data/patterns/mother_spatter.tres" id="3_uboeo"]
+[ext_resource type="Resource" path="res://data/loot_tables/marrow_mother.tres" id="4_b0w3i"]
+[ext_resource type="Resource" path="res://data/spells/marrow_mother_hazard.tres" id="4_sramw"]
+[ext_resource type="Resource" path="res://data/patterns/mother_swell.tres" id="5_s3nos"]
+[ext_resource type="Resource" path="res://data/spells/marrow_mother_summon.tres" id="5_sk18y"]
+[ext_resource type="Resource" path="res://data/spells/marrow_mother_slam.tres" id="6_as8be"]
+[ext_resource type="Script" path="res://src/entities/enemies/boss/boss_data.gd" id="6_qccdm"]
+[ext_resource type="Resource" path="res://data/patterns/mother_flow.tres" id="7_t3x66"]
+[ext_resource type="Resource" path="res://data/patterns/sig_marrow_mother_mines.tres" id="8_sk18y"]
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="8_sramw"]
+[ext_resource type="Resource" path="res://data/patterns/sig_marrow_mother_wall.tres" id="9_as8be"]
+[ext_resource type="Resource" path="res://data/patterns/sig_marrow_mother_bloom.tres" id="10_81o26"]
+
+[sub_resource type="Resource" id="Resource_6angs"]
+script = ExtResource("1_mdfyd")
+id = &"marrow_mother_mines"
+display_name = "Clots"
+kind = 3
+cast_time = 0.7
+interruptible = false
+
+[sub_resource type="Resource" id="Resource_j3p2a"]
+script = ExtResource("1_mdfyd")
+id = &"marrow_mother_wall"
+display_name = "Tide of Blood"
+kind = 3
+cast_time = 0.7
+interruptible = false
+
+[sub_resource type="Resource" id="Resource_dyf2u"]
+script = ExtResource("1_mdfyd")
+id = &"marrow_mother_bloom"
+display_name = "Burst Bud"
+kind = 3
+cast_time = 0.7
+interruptible = false
+
+[sub_resource type="Resource" id="Resource_sk18y"]
+script = ExtResource("8_sramw")
+max_hp = 67000
+attack = 21
+defense = 26
+move_speed = 26.0
+crit_chance = 0.0
+
+[resource]
+script = ExtResource("6_qccdm")
+title = "The Marrow Mother"
+phase_thresholds = PackedFloat32Array(0.66, 0.33)
+phase_attacks = Array[PackedStringArray]([PackedStringArray("ring", "mines", "slam", "hazard"), PackedStringArray("fan", "mines", "ring", "wall", "summon", "hazard", "slam", "spiral"), PackedStringArray("hazard", "mines", "spiral", "wall", "summon", "bloom", "ring", "slam", "fan", "charge")])
+phase_cooldowns = PackedFloat32Array(0.972, 0.792, 0.648)
+phase_speed_bonus = PackedFloat32Array(0, 0.15, 0.3)
+casts = Dictionary[StringName, ExtResource("1_mdfyd")]({
+&"bloom": SubResource("Resource_dyf2u"),
+&"hazard": ExtResource("4_sramw"),
+&"mines": SubResource("Resource_6angs"),
+&"ring": ExtResource("2_qccdm"),
+&"slam": ExtResource("6_as8be"),
+&"spiral": ExtResource("3_t3x66"),
+&"summon": ExtResource("5_sk18y"),
+&"wall": SubResource("Resource_j3p2a")
+})
+combo = PackedInt32Array(1, 2, 3)
+strafe = PackedFloat32Array(0, 0.45, 0.6)
+last_stand_below = 0.15
+armor_share = 0.5
+fan_pattern = ExtResource("3_uboeo")
+ring_pattern = ExtResource("5_s3nos")
+spiral_pattern = ExtResource("7_t3x66")
+extra_patterns = Dictionary[StringName, ExtResource("2_442yj")]({
+&"bloom": ExtResource("10_81o26"),
+&"mines": ExtResource("8_sk18y"),
+&"wall": ExtResource("9_as8be")
+})
+slam_radius = 56.0
+slam_damage = 43
+slam_windup = 0.85
+charge_speed = 250.0
+charge_windup = 0.7
+charge_time = 0.5
+charge_damage = 41
+summon_scene = "res://src/entities/enemies/marrowmite.tscn"
+summon_count = 1
+max_adds = 2
+hazard_count = 5
+hazard_lasts = 2.4
+hazard_slow = 0.4
+hazard_damage = 23
+hazard_spread = 84.0
+hazard_tint = Color(1, 0.55, 0.62, 1)
+hazard_region = Rect2(64, 3152, 32, 32)
+id = &"marrow_mother"
+display_name = "The Marrow Mother"
+roles = 5
+stats = SubResource("Resource_sk18y")
+xp = 2350
+skill_xp_scale = 0.25
+level = 35
+loot_table = ExtResource("4_b0w3i")
+gold_min = 230
+gold_max = 380
+aggro_range = 400.0
+leash_range = 9999.0

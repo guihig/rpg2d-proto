@@ -224,7 +224,11 @@ Plan: "Lands" in `docs/OPEN_WORLD.md`.
   regions (Ribgate, Marrowmoor, the Skullcap, Heartpit), fourteen enemies, 16 quests, four herbs, four fish,
   four dishes, skyiron, giant's bone and marrow, a garden plot, music, and 56 more pieces of tier 5 gear (24
   weapons, eight suits and two capes) at the forge, the workbench and in the drops
-- [ ] Giantsfall's two dungeons and its raid, the Beating Dark (40, the tier 5 legendaries)
+- [x] The Marrow Well (35–36), Giantsfall's first dungeon, down the split thighbone into the marrow: the Lull
+  (the dreamers), three bosses (the Marrow Mother, the Old Nightmare; the Long Fall behind the Soft Door, which
+  either opens), four enemies and their bud, three quests, 19 pieces of tier 5 gear, two sets, a floor of spongy
+  bone, pools of marrow, music; its door is the well house in Marrowmoor
+- [ ] Giantsfall's second dungeon, Behind the Eye (38–39), and its raid, the Beating Dark (40, the tier 5 legendaries)
 - [ ] The Skyfold, the Everburn and the Unwritten (to 50), and an ending
 
 ## Professions and camps ← also current

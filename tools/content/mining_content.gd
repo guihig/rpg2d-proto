@@ -209,8 +209,8 @@ const VEINS: Array[Array] = [
 		&"skyiron_ore",
 		37,
 		760,
-		Vector2i(0, 515),
-		Vector2i(1, 515),
+		Vector2i(0, 187),
+		Vector2i(1, 187),
 		&"spinel",
 		0.08
 	],
@@ -240,7 +240,7 @@ const RICH: Dictionary[StringName, Array] = {
 	&"obdurite_vein":
 	["Rich Obdurite Vein", Vector2i(5, 471), Vector2i(7, 120), Color(0.7, 0.45, 0.95, 0.55)],
 	&"skyiron_vein":
-	["Rich Skyiron Vein", Vector2i(2, 515), Vector2i(7, 120), Color(0.55, 0.75, 1.0, 0.55)],
+	["Rich Skyiron Vein", Vector2i(2, 187), Vector2i(7, 120), Color(0.55, 0.75, 1.0, 0.55)],
 }
 ## [output, blacksmithing level, gold, xp, {material: count}], also at Orrin's.
 const SMELTING: Dictionary[StringName, Array] = {

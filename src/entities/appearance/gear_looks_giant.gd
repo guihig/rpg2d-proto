@@ -6,7 +6,7 @@ extends RefCounted
 ## Icons fill the rows from ICON_ROW on: append new looks at the end. Written by
 ## .tmp/gf2/looks.py.
 
-const ICON_ROW: int = 518
+const ICON_ROW: int = 190
 const HEAD: String = "head"
 const GEAR: int = PuppetParts.L_HEAD_GEAR
 

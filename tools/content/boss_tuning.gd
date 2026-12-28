@@ -173,6 +173,11 @@ const SIGNATURES: Dictionary[StringName, Array] = {
 	&"sister_valve": [["lines", "Pressure Lines"], ["volley", "Scald"], ["bloom", "Burst Seal"]],
 	&"flue_wyrm": [["leap", "Down the Flue"], ["sweep", "Tail of Smoke"], ["mines", "Soot Fall"]],
 	&"the_mainspring": [["wall", "Escapement"], ["sweep", "Balance Wheel"], ["bloom", "Let Go"]],
+	&"marrow_mother": [["mines", "Clots"], ["wall", "Tide of Blood"], ["bloom", "Burst Bud"]],
+	&"old_nightmare":
+	[["lines", "Teeth in the Dark"], ["leap", "From Under the Bed"], ["volley", "Scream"]],
+	&"the_long_fall":
+	[["leap", "Hit the Ground"], ["sweep", "Turning Over"], ["bloom", "Pieces of Sky"]],
 }
 
 var _builder: Object

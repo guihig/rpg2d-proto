@@ -5,7 +5,7 @@
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_06li6"]
 atlas = ExtResource("1_25avo")
-region = Rect2(32, 8224, 16, 16)
+region = Rect2(32, 2976, 16, 16)
 
 [resource]
 script = ExtResource("2_vkmfh")

@@ -343,7 +343,10 @@ const LOOKS: Dictionary[StringName, Array] = {
 		"hunger_teeth",
 		"pike_teeth",
 		"setter_splints",
-		"setter_chip"
+		"setter_chip",
+		"splinter_toss",
+		"nightmare_teeth",
+		"fall_shards"
 	],
 	&"frost":
 	[
@@ -403,7 +406,11 @@ const LOOKS: Dictionary[StringName, Array] = {
 		"widow_thread",
 		"wisp_drift",
 		"sleeper_murmur",
-		"sleeper_sigh"
+		"sleeper_sigh",
+		"dream_murmur",
+		"dream_bloom",
+		"nightmare_whisper",
+		"nightmare_wake"
 	],
 	&"star":
 	[
@@ -446,7 +453,9 @@ const LOOKS: Dictionary[StringName, Array] = {
 		"noon_unwinding",
 		"prism_split",
 		"keeper_notion",
-		"keeper_whisper"
+		"keeper_whisper",
+		"fall_rush",
+		"fall_tumble"
 	],
 	&"harpoon":
 	[
@@ -569,7 +578,17 @@ const LOOKS: Dictionary[StringName, Array] = {
 	&"limeflake": ["limescale_flakes", "limescale_kettle"],
 	&"oddment": ["tangle_lost_things", "tangle_shake"],
 	&"wine":
-	["courtier_toast", "sippet_spit", "sippet_refill", "mote_spurt", "pulse_beat", "pulse_throb"],
+	[
+		"courtier_toast",
+		"sippet_spit",
+		"sippet_refill",
+		"mote_spurt",
+		"pulse_beat",
+		"pulse_throb",
+		"mother_spatter",
+		"mother_swell",
+		"mother_flow"
+	],
 	&"honey": ["sot_spit", "bear_shake", "bear_roar"],
 	&"cog":
 	[

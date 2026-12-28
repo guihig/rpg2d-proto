@@ -29,6 +29,7 @@ const LAYOUTS: Array[GDScript] = [
 	preload("res://tools/content/lantern_layout.gd"),
 	preload("res://tools/content/assembly_layout.gd"),
 	preload("res://tools/content/firebox_layout.gd"),
+	preload("res://tools/content/well_layout.gd"),
 ]
 
 

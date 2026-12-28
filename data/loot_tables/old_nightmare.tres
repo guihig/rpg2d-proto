@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="LootTable" format=3]
+
+[ext_resource type="Script" path="res://src/items/loot_entry.gd" id="1_3nveq"]
+[ext_resource type="Resource" path="res://data/items/marrowguard_helm.tres" id="2_jsqnu"]
+[ext_resource type="Resource" path="res://data/items/marrowguard_boots.tres" id="3_ft635"]
+[ext_resource type="Resource" path="res://data/items/lullcloth_mantle.tres" id="4_8ny5c"]
+[ext_resource type="Resource" path="res://data/items/marrowblade.tres" id="5_a3llb"]
+[ext_resource type="Resource" path="res://data/items/nightmare_tooth.tres" id="6_4pim0"]
+[ext_resource type="Resource" path="res://data/items/dreaming_rod.tres" id="7_gx8kk"]
+[ext_resource type="Resource" path="res://data/items/longfall_bow.tres" id="8_6sisb"]
+[ext_resource type="Script" path="res://src/items/loot_table.gd" id="9_w4i43"]
+
+[sub_resource type="Resource" id="Resource_3dhcd"]
+script = ExtResource("1_3nveq")
+item = ExtResource("2_jsqnu")
+
+[sub_resource type="Resource" id="Resource_8qlrs"]
+script = ExtResource("1_3nveq")
+item = ExtResource("3_ft635")
+
+[sub_resource type="Resource" id="Resource_ttxk7"]
+script = ExtResource("1_3nveq")
+item = ExtResource("4_8ny5c")
+
+[sub_resource type="Resource" id="Resource_v15r0"]
+script = ExtResource("1_3nveq")
+item = ExtResource("5_a3llb")
+
+[sub_resource type="Resource" id="Resource_8l6bv"]
+script = ExtResource("1_3nveq")
+item = ExtResource("6_4pim0")
+
+[sub_resource type="Resource" id="Resource_thi73"]
+script = ExtResource("1_3nveq")
+item = ExtResource("7_gx8kk")
+
+[sub_resource type="Resource" id="Resource_4gufh"]
+script = ExtResource("1_3nveq")
+item = ExtResource("8_6sisb")
+
+[resource]
+script = ExtResource("9_w4i43")
+personal = true
+entries = Array[ExtResource("1_3nveq")]([SubResource("Resource_3dhcd"), SubResource("Resource_8qlrs"), SubResource("Resource_ttxk7"), SubResource("Resource_v15r0"), SubResource("Resource_8l6bv"), SubResource("Resource_thi73"), SubResource("Resource_4gufh")])

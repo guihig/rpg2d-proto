@@ -31,7 +31,7 @@ const BONEDUST_ROW: int = 506
 const VEINRED_ROW: int = 507
 const MARROW_PLATEAU_ROW: int = 510
 const BONEDUST_PLATEAU_ROW: int = 511
-const VEINRED_PLATEAU_ROW: int = 512
+const VEINRED_PLATEAU_ROW: int = 184
 ## Map cells per pixel of its picture on the sea chart (world_minimap.gd; 4 elsewhere).
 const CHART_CELL: int = 8
 
@@ -235,6 +235,12 @@ const PATHS: Array[Dictionary] = [
 	},
 	# Mirestead -> the Marrow Well.
 	{"points": [Vector2(50, 60), Vector2(42, 72), Vector2(32, 80), Vector2(26, 82)], "width": 1.5},
+	# Round the well to its door, on the south side.
+	{
+		"points": [Vector2(26, 82), Vector2(28, 83), Vector2(28, 88), Vector2(24, 88)],
+		"width": 1.4,
+		"straight": true
+	},
 	# Rib Hollow -> under the ribs to the Great Rib.
 	{
 		"points": [Vector2(64, -20), Vector2(52, -26), Vector2(40, -28), Vector2(34, -30)],
@@ -389,7 +395,17 @@ const SIGNS: Array[Vector2i] = [
 	Vector2i(106, -2),
 	Vector2i(150, 46)
 ]
-const ENTRANCES: Array[Dictionary] = []
+const ENTRANCES: Array[Dictionary] = [
+	{
+		"name": "WellEntrance",
+		"cell": Vector2i(24, 86),
+		"scene": "res://src/world/dungeons/well.tscn",
+		"spawn": "FromHub",
+		"outside": "FromWell",
+		"title": "Marrow Well",
+		"house": &"marrow_well",
+	},
+]
 
 const WAYSTONES: Array[Dictionary] = [
 	{"id": &"knucklebay", "cell": Vector2i(22, 14), "title": "Knucklebay Waystone", "known": true},
@@ -787,6 +803,7 @@ const SPAWNS: Dictionary[String, Vector2] = {
 	"Default": Vector2(13, 11),
 	"Revive": Vector2(21, 15),
 	"Harbor": Vector2(-13, 10),
+	"FromWell": Vector2(24, 88),
 }
 const NPCS: Array[Dictionary] = Folk.NPCS
 const PLAYER_START: Vector2 = Vector2(216, 184)

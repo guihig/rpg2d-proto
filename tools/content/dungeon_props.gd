@@ -9,6 +9,7 @@ const BLUE: Color = Color(0.45, 0.7, 1.0)
 const GOLD: Color = Color(1.0, 0.85, 0.4)
 const EMBER: Color = Color(1.0, 0.45, 0.28)
 const LIME: Color = Color(0.7, 1.0, 0.5)
+const PINK: Color = Color(1.0, 0.55, 0.65)
 
 ## Art of the bigger props, in atlas tiles, and how they stand:
 ## name -> [art, solid box px, frames, glow radius, glow color, glow height]
@@ -284,5 +285,17 @@ const ALL: Dictionary[String, Array] = {
 	"coal_heap_big": [Rect2i(2, 499, 2, 2), Vector2(26, 9)],
 	"grate_bars": [Rect2i(4, 499, 2, 2), Vector2(26, 9), 1, 56, EMBER, 6.0],
 	"mainspring_coil": [Rect2i(6, 499, 2, 2), Vector2(24, 9), 1, 70, GOLD, 12.0],
+	# The Marrow Well (assets/_source/art/well.txt)
+	"spongebone_column": [Rect2i(0, 192, 2, 3), Vector2(22, 9)],
+	"dreamcatcher": [Rect2i(2, 192, 2, 3), Vector2(24, 8), 1, 60, VIOLET, 22.0],
+	"vertebra_stack": [Rect2i(4, 192, 2, 3), Vector2(26, 9)],
+	"sleep_lamp": [Rect2i(6, 192, 1, 2), Vector2(8, 5), 1, 78, WARM, 22.0],
+	"well_banner": [Rect2i(7, 192, 1, 2), Vector2.ZERO],
+	"bone_chips": [Rect2i(6, 194, 1, 1), Vector2.ZERO],
+	"marrow_drops": [Rect2i(7, 194, 1, 1), Vector2.ZERO],
+	"dreamer_tent": [Rect2i(0, 195, 2, 2), Vector2(26, 9), 1, 44, WARM, 8.0],
+	"sleeper_cot": [Rect2i(2, 195, 2, 2), Vector2(26, 8)],
+	"marrow_bud_big": [Rect2i(4, 195, 2, 2), Vector2(24, 9), 1, 40, PINK, 8.0],
+	"sky_shard": [Rect2i(6, 195, 2, 2), Vector2(24, 9), 1, 70, BLUE, 14.0],
 }
 const FLAT: Array[String] = ["floor_web", "lily_pads", "drain_grate", "soot"]

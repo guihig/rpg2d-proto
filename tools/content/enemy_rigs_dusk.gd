@@ -188,4 +188,11 @@ const RIGS: Dictionary = {
 	&"bloodmote": {"kind": "spirit", "motes": "qE", "claws": "", "tail": -1.0},
 	&"pulsecaller":
 	{"kind": "folk", "motes": "qS", "sleeve": "rRR", "hand": "RR", "legs": "K1", "boots": "rR"},
+	# The Marrow Well (well.txt)
+	&"deepsleeper": {"kind": "folk", "sleeve": "900", "hand": "eE", "legs": "89", "boots": "78"},
+	&"splinterthrower":
+	{"kind": "folk", "motes": "aA", "sleeve": "nmm", "hand": "eE", "legs": "Kn", "boots": "Kn"},
+	&"dreamspeaker":
+	{"kind": "folk", "motes": "vw", "sleeve": "Kpp", "hand": "eE", "legs": "Kp", "boots": "Kp"},
+	&"marrowmite": {"kind": "blob"},
 }

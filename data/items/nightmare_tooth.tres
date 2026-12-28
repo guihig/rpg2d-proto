@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_0xfts"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_hrr5l"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_8njt4"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_mm4cf"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dfsqn"]
+atlas = ExtResource("2_hrr5l")
+region = Rect2(48, 3184, 16, 16)
+
+[sub_resource type="Resource" id="Resource_iijlq"]
+script = ExtResource("3_8njt4")
+stat = &"attack"
+flat = 62.0
+
+[sub_resource type="Resource" id="Resource_7vu20"]
+script = ExtResource("3_8njt4")
+stat = &"crit_chance"
+flat = 0.12
+
+[sub_resource type="Resource" id="Resource_31oce"]
+script = ExtResource("3_8njt4")
+stat = &"crit_multiplier"
+flat = 0.25
+
+[resource]
+script = ExtResource("4_mm4cf")
+weapon_type = &"dagger"
+modifiers = Array[ExtResource("3_8njt4")]([SubResource("Resource_iijlq"), SubResource("Resource_7vu20"), SubResource("Resource_31oce")])
+affix_pool = ExtResource("1_0xfts")
+tier = 5
+dropped_by = "the Old Nightmare"
+id = &"nightmare_tooth"
+display_name = "Nightmare Tooth"
+icon = SubResource("AtlasTexture_dfsqn")
+rarity = 3
+value = 750
+description = "One of very many. It wants to go back in a mouth, and any mouth will do."

@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="LootTable" format=3]
+
+[ext_resource type="Script" path="res://src/items/loot_entry.gd" id="1_xhhyo"]
+[ext_resource type="Resource" path="res://data/items/marrowguard_pauldrons.tres" id="2_bmhav"]
+[ext_resource type="Resource" path="res://data/items/lullcloth_cowl.tres" id="3_dum0p"]
+[ext_resource type="Resource" path="res://data/items/lullcloth_slippers.tres" id="4_roto6"]
+[ext_resource type="Resource" path="res://data/items/splinter_axe.tres" id="5_jf3me"]
+[ext_resource type="Resource" path="res://data/items/lullaby_totem.tres" id="6_csawu"]
+[ext_resource type="Resource" path="res://data/items/marrowmaul.tres" id="7_p5b70"]
+[ext_resource type="Resource" path="res://data/items/jolt_crossbow.tres" id="8_witf0"]
+[ext_resource type="Script" path="res://src/items/loot_table.gd" id="9_7uc1a"]
+
+[sub_resource type="Resource" id="Resource_daiid"]
+script = ExtResource("1_xhhyo")
+item = ExtResource("2_bmhav")
+
+[sub_resource type="Resource" id="Resource_258pc"]
+script = ExtResource("1_xhhyo")
+item = ExtResource("3_dum0p")
+
+[sub_resource type="Resource" id="Resource_211ro"]
+script = ExtResource("1_xhhyo")
+item = ExtResource("4_roto6")
+
+[sub_resource type="Resource" id="Resource_utycm"]
+script = ExtResource("1_xhhyo")
+item = ExtResource("5_jf3me")
+
+[sub_resource type="Resource" id="Resource_bbepb"]
+script = ExtResource("1_xhhyo")
+item = ExtResource("6_csawu")
+
+[sub_resource type="Resource" id="Resource_pqyhk"]
+script = ExtResource("1_xhhyo")
+item = ExtResource("7_p5b70")
+
+[sub_resource type="Resource" id="Resource_6grse"]
+script = ExtResource("1_xhhyo")
+item = ExtResource("8_witf0")
+
+[resource]
+script = ExtResource("9_7uc1a")
+personal = true
+entries = Array[ExtResource("1_xhhyo")]([SubResource("Resource_daiid"), SubResource("Resource_258pc"), SubResource("Resource_211ro"), SubResource("Resource_utycm"), SubResource("Resource_bbepb"), SubResource("Resource_pqyhk"), SubResource("Resource_6grse")])

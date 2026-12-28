@@ -6,7 +6,7 @@
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_u5qtv"]
 atlas = ExtResource("2_jtsa8")
-region = Rect2(80, 8224, 16, 16)
+region = Rect2(80, 2976, 16, 16)
 
 [resource]
 script = ExtResource("3_7dkfp")
@@ -18,7 +18,7 @@ hours = 24.0
 lands = Array[StringName]([&"giantsfall"])
 only_there = true
 young = Rect2(240, 2864, 16, 16)
-ripe = Rect2(16, 8208, 16, 16)
+ripe = Rect2(16, 2960, 16, 16)
 id = &"seed_marrowcap"
 display_name = "Marrowcap Spores"
 icon = SubResource("AtlasTexture_u5qtv")

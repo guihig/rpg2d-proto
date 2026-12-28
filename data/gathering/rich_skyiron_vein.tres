@@ -23,6 +23,6 @@ gem = ExtResource("1_fi443")
 gem_chance = 0.24
 extra = ExtResource("1_lo7sw")
 extra_max = 2
-region = Rect2(32, 8240, 16, 16)
+region = Rect2(32, 2992, 16, 16)
 spent_region = Rect2(112, 1920, 16, 16)
 glint = Color(0.55, 0.75, 1, 0.55)

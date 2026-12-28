@@ -6,7 +6,7 @@
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_3edce"]
 atlas = ExtResource("2_pm5no")
-region = Rect2(112, 8224, 16, 16)
+region = Rect2(112, 2976, 16, 16)
 
 [resource]
 script = ExtResource("3_6sbjs")
@@ -18,7 +18,7 @@ hours = 24.0
 lands = Array[StringName]([&"giantsfall"])
 only_there = true
 young = Rect2(240, 2864, 16, 16)
-ripe = Rect2(48, 8208, 16, 16)
+ripe = Rect2(48, 2960, 16, 16)
 id = &"seed_heartroot"
 display_name = "Heartroot Sets"
 icon = SubResource("AtlasTexture_3edce")
