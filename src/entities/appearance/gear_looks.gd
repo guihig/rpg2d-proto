@@ -57,6 +57,7 @@ static func icon_slot(id: StringName) -> Vector2i:
 	# The later catalogs, at the end of the list, have icon rows of their own.
 	var first: int = item_looks().size()
 	for block: Array in [
+		[GearLooksSky.all().size(), GearLooksSky.ICON_ROW, GearLooksSky.ICON_COLUMN],
 		[GearLooksDark.all().size(), GearLooksDark.ICON_ROW],
 		[GearLooksBone.all().size(), GearLooksBone.ICON_ROW],
 		[GearLooksGiant.all().size(), GearLooksGiant.ICON_ROW],
@@ -85,7 +86,8 @@ static func icon_slot(id: StringName) -> Vector2i:
 		first -= block[0]
 		if index >= first:
 			var place: int = index - first
-			return Vector2i(place % ICON_COLUMNS, block[1] + place / ICON_COLUMNS)
+			var column: int = block[2] if block.size() > 2 else 0
+			return Vector2i(column + place % ICON_COLUMNS, block[1] + place / ICON_COLUMNS)
 	return Vector2i(index % ICON_COLUMNS, ICON_ROW + index / ICON_COLUMNS)
 
 
@@ -119,6 +121,7 @@ static func _ensure() -> void:
 		GearLooksGiant.all(),
 		GearLooksBone.all(),
 		GearLooksDark.all(),
+		GearLooksSky.all(),
 	]
 	for entry: Array in catalogs.reduce(func(sum: Array, more: Array) -> Array: return sum + more):
 		_catalog[entry[0]] = entry[1]

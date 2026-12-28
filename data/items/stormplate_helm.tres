@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_020dy"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_m7xag"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_2bwif"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_gubqy"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0hyup"]
+atlas = ExtResource("2_m7xag")
+region = Rect2(432, 7600, 16, 16)
+
+[sub_resource type="Resource" id="Resource_wobf8"]
+script = ExtResource("3_2bwif")
+stat = &"defense"
+flat = 39.0
+
+[sub_resource type="Resource" id="Resource_mifj5"]
+script = ExtResource("3_2bwif")
+stat = &"max_hp"
+flat = 39.0
+
+[resource]
+script = ExtResource("4_gubqy")
+slot = 3
+modifiers = Array[ExtResource("3_2bwif")]([SubResource("Resource_wobf8"), SubResource("Resource_mifj5")])
+affix_pool = ExtResource("1_020dy")
+look = &"stormplate_helm"
+tier = 6
+id = &"stormplate_helm"
+display_name = "Stormplate Helm"
+icon = SubResource("AtlasTexture_0hyup")
+rarity = 2
+value = 360
+description = "Grey steel with a copper crest that takes the lightning so you don't."

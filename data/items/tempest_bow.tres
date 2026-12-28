@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_cab7v"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_dgd4r"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_uxeoe"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_arjk2"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bhbx4"]
+atlas = ExtResource("2_dgd4r")
+region = Rect2(336, 7568, 16, 16)
+
+[sub_resource type="Resource" id="Resource_8dg82"]
+script = ExtResource("3_uxeoe")
+stat = &"crit_chance"
+flat = 0.077
+
+[resource]
+script = ExtResource("4_arjk2")
+slot = 9
+weapon_type = &"bow"
+modifiers = Array[ExtResource("3_uxeoe")]([SubResource("Resource_8dg82")])
+shot_damage = 39
+affix_pool = ExtResource("1_cab7v")
+tier = 6
+id = &"tempest_bow"
+display_name = "Tempest Bow"
+icon = SubResource("AtlasTexture_bhbx4")
+rarity = 2
+value = 360
+description = "Strung with a line that was out in a storm for a week. It hums."

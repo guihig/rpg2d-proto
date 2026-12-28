@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="MealData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="1_gjasv"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="2_dbkjj"]
+[ext_resource type="Script" path="res://src/items/cooking/meal_data.gd" id="3_oiirr"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rbcij"]
+atlas = ExtResource("1_gjasv")
+region = Rect2(448, 2976, 16, 16)
+
+[sub_resource type="Resource" id="Resource_7lfbp"]
+script = ExtResource("2_dbkjj")
+stat = &"max_hp"
+flat = 60.0
+
+[sub_resource type="Resource" id="Resource_jpd7e"]
+script = ExtResource("2_dbkjj")
+stat = &"attack"
+flat = 12.0
+
+[sub_resource type="Resource" id="Resource_j3e6r"]
+script = ExtResource("2_dbkjj")
+stat = &"magic"
+flat = 12.0
+
+[resource]
+script = ExtResource("3_oiirr")
+modifiers = Array[ExtResource("2_dbkjj")]([SubResource("Resource_7lfbp"), SubResource("Resource_jpd7e"), SubResource("Resource_j3e6r")])
+id = &"sunscale_stew"
+display_name = "Sunscale Stew"
+icon = SubResource("AtlasTexture_rbcij")
+rarity = 3
+stack_size = 10
+value = 761
+description = "Gold and warm as the light at Zenith. It never quite cools."

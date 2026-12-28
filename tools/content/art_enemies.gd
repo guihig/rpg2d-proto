@@ -36,6 +36,7 @@ const SOURCES: Array[String] = [
 	"res://assets/_source/enemies/well.txt",
 	"res://assets/_source/enemies/eye.txt",
 	"res://assets/_source/enemies/dark.txt",
+	"res://assets/_source/enemies/sky.txt",
 ]
 
 var errors: int = 0

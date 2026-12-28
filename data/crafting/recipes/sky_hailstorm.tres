@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_c7dao"]
+[ext_resource type="Resource" path="res://data/items/zephyrite_bar.tres" id="2_na22n"]
+[ext_resource type="Resource" path="res://data/items/windglass.tres" id="3_7g4s2"]
+[ext_resource type="Resource" path="res://data/items/spinel.tres" id="4_7etaw"]
+[ext_resource type="Resource" path="res://data/items/hailstorm.tres" id="5_1bxrc"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_36ai7"]
+
+[sub_resource type="Resource" id="Resource_b2cx7"]
+script = ExtResource("1_c7dao")
+item = ExtResource("2_na22n")
+count = 4
+
+[sub_resource type="Resource" id="Resource_l8n54"]
+script = ExtResource("1_c7dao")
+item = ExtResource("3_7g4s2")
+
+[sub_resource type="Resource" id="Resource_qjg7m"]
+script = ExtResource("1_c7dao")
+item = ExtResource("4_7etaw")
+
+[resource]
+script = ExtResource("6_36ai7")
+id = &"sky_hailstorm"
+output = ExtResource("5_1bxrc")
+ingredients = Array[ExtResource("1_c7dao")]([SubResource("Resource_b2cx7"), SubResource("Resource_l8n54"), SubResource("Resource_qjg7m")])
+gold_cost = 8400
+skill_level = 46
+xp = 7600

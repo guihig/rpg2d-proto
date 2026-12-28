@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_vwefm"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_51yhl"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_lohh6"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_gdtpy"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h4rob"]
+atlas = ExtResource("2_51yhl")
+region = Rect2(288, 7600, 16, 16)
+
+[sub_resource type="Resource" id="Resource_bq6no"]
+script = ExtResource("3_lohh6")
+stat = &"defense"
+flat = 56.0
+
+[sub_resource type="Resource" id="Resource_mv6gv"]
+script = ExtResource("3_lohh6")
+stat = &"max_hp"
+flat = 29.0
+
+[resource]
+script = ExtResource("4_gdtpy")
+slot = 5
+modifiers = Array[ExtResource("3_lohh6")]([SubResource("Resource_bq6no"), SubResource("Resource_mv6gv")])
+affix_pool = ExtResource("1_vwefm")
+look = &"gustplate_plate"
+tier = 6
+id = &"gustplate_plate"
+display_name = "Gustplate Plate"
+icon = SubResource("AtlasTexture_h4rob")
+rarity = 1
+value = 120
+description = "Kitewharf's guards wear it. It is weighted at the hem so they don't blow off the quay."

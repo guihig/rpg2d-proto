@@ -616,6 +616,21 @@ const BAKED: Array[Array] = [
 		[&"pulsehide_spaulders", &"merchant_apron", &"patched_breeches"]
 	],
 	["tock_thrum", [0, 2, 1, 3, 1], [&"pulsehide_hood", &"leather_jerkin", &"soft_shoes"]],
+	# Kitewharf and the villages of the Skyfold
+	[
+		"marta_lofting",
+		[1, 4, 2, 1, 3],
+		[&"skyscribe_mantle", &"merchant_apron", &"travel_trousers"]
+	],
+	["quill", [2, 1, 4, 2, 0], [&"windsock_cloak", &"shipwright_vest", &"kiterunner_boots"]],
+	["hal_teague", [3, 2, 1, 4, 2], [&"gustplate_pauldrons", &"smith_apron", &"gustplate_boots"]],
+	["tanner_wynn", [0, 0, 3, 1, 1], [&"kiterunner_cap", &"leather_jerkin", &"trail_boots"]],
+	["linnet", [1, 5, 0, 3, 2], [&"skyscribe_hat", &"apprentice_robe", &"soft_shoes"]],
+	["kitemaster", [2, 1, 2, 0, 1], [&"kiterunner_cap", &"kiterunner_apron", &"kiterunner_boots"]],
+	["gardener", [0, 3, 1, 2, 3], [&"skyscribe_hat", &"merchant_apron", &"patched_breeches"]],
+	["rodwarden", [1, 2, 4, 1, 0], [&"stormplate_helm", &"leather_jerkin", &"trail_boots"]],
+	["sunkeeper", [3, 4, 0, 4, 2], [&"halcyon_pauldrons", &"apprentice_robe", &"soft_shoes"]],
+	["edgewatcher", [2, 0, 3, 2, 1], [&"skyveil_cape", &"leather_jerkin", &"encore_slippers"]],
 ]
 
 ## Icons of plain trousers and boots (on the body they are just recolored legs):

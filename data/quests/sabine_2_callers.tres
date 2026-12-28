@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_t08qy"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_bhgwx"]
+[ext_resource type="Resource" path="res://data/items/sunlit_draught.tres" id="3_ohwh8"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="4_hj5go"]
+
+[sub_resource type="Resource" id="Resource_6h2ag"]
+script = ExtResource("1_t08qy")
+target = &"windcaller"
+count = 6
+label = "Windcallers"
+
+[sub_resource type="Resource" id="Resource_gvhce"]
+script = ExtResource("1_t08qy")
+kind = 2
+target = &"last_post"
+label = "Reach the Last Post"
+
+[resource]
+script = ExtResource("4_hj5go")
+id = &"sabine_2_callers"
+title = "Past the Last Post"
+giver = "Edgewatcher Sabine"
+objectives = Array[ExtResource("1_t08qy")]([SubResource("Resource_6h2ag"), SubResource("Resource_gvhce")])
+requires = Array[StringName]([&"sabine_1_rays"])
+offer_lines = PackedStringArray("The windcallers stand at the edge and call the wind in from past it.", "It comes, and it\'s stronger every year. One day it\'ll fold up the rest of the world.", "Six of them. Then go to the Last Post and look out. Tell me there\'s nothing there.")
+reminder_lines = PackedStringArray("Windcallers at the far edge of the Open Blue, by the Last Post.")
+complete_lines = PackedStringArray("Something out there? Far off? ...Well. I\'ll keep watching. Somebody has to.", "Whatever it is, it isn\'t coming today.")
+reward_gold = 3400
+reward_xp = 11000
+reward_items = Array[ExtResource("2_bhgwx")]([ExtResource("3_ohwh8"), ExtResource("3_ohwh8")])
+reward_gear_rarity = 3
+reward_gear_tier = 6

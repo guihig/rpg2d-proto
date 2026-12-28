@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_7iu1d"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_lne1w"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="3_swu8g"]
+
+[sub_resource type="Resource" id="Resource_bwu61"]
+script = ExtResource("1_7iu1d")
+target = &"storm_goat"
+count = 6
+label = "Storm goats"
+
+[sub_resource type="Resource" id="Resource_er43l"]
+script = ExtResource("1_7iu1d")
+target = &"stormcrow"
+count = 6
+label = "Stormcrows"
+
+[resource]
+script = ExtResource("3_swu8g")
+id = &"kestrel_1_goats"
+title = "Weather Warning"
+giver = "Rodwarden Kestrel"
+objectives = Array[ExtResource("1_7iu1d")]([SubResource("Resource_bwu61"), SubResource("Resource_er43l")])
+offer_lines = PackedStringArray("The goats butt you off the steps and the crows come down after the lightning.", "Six of each, and we can climb to the Rod without a rope round our middles.")
+reminder_lines = PackedStringArray("Storm goats and stormcrows on the Tempest Stair, around Rodholm.")
+complete_lines = PackedStringArray("You can climb to the Rod now. Keep low on the top step all the same.")
+reward_gold = 2000
+reward_xp = 6600
+reward_gear_rarity = 2
+reward_gear_tier = 5

@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Resource" path="res://data/gathering/body_storm_goat.tres" id="1_cydhi"]
+[ext_resource type="Resource" path="res://data/loot_tables/storm_goat.tres" id="1_i7qjt"]
+[ext_resource type="Resource" path="res://data/items/mutton.tres" id="2_2vgsu"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_cydhi"]
+[ext_resource type="Script" path="res://src/entities/enemies/enemy_data.gd" id="3_2vgsu"]
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="4_ht30g"]
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="5_w4fnn"]
+
+[sub_resource type="Resource" id="Resource_yf0xr"]
+script = ExtResource("5_w4fnn")
+max_hp = 1596
+attack = 71
+defense = 29
+move_speed = 70.0
+crit_chance = 0.0
+
+[resource]
+script = ExtResource("3_2vgsu")
+id = &"storm_goat"
+display_name = "Storm Goat"
+stats = SubResource("Resource_yf0xr")
+xp = 212
+skill_xp_scale = 0.1
+level = 39
+loot_table = ExtResource("1_i7qjt")
+gold_min = 39
+gold_max = 71
+gold_chance = 0.45
+carcass = ExtResource("1_cydhi")
+food = ExtResource("2_2vgsu")
+food_chance = 0.5
+aggro_range = 120.0
+leash_range = 260.0
+attack_range = 100.0
+attack_cooldown = 1.6
+steady = true

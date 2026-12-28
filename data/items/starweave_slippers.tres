@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_sneol"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_7ick1"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_v0dw2"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_38cqh"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h2y7y"]
+atlas = ExtResource("2_7ick1")
+region = Rect2(400, 7632, 16, 16)
+
+[sub_resource type="Resource" id="Resource_5bulg"]
+script = ExtResource("3_v0dw2")
+stat = &"magic"
+flat = 12.0
+
+[sub_resource type="Resource" id="Resource_hcoms"]
+script = ExtResource("3_v0dw2")
+stat = &"defense"
+flat = 25.0
+
+[sub_resource type="Resource" id="Resource_ycvt1"]
+script = ExtResource("3_v0dw2")
+stat = &"move_speed"
+percent = 0.062
+
+[resource]
+script = ExtResource("4_38cqh")
+slot = 8
+modifiers = Array[ExtResource("3_v0dw2")]([SubResource("Resource_5bulg"), SubResource("Resource_hcoms"), SubResource("Resource_ycvt1")])
+affix_pool = ExtResource("1_sneol")
+look = &"starweave_slippers"
+tier = 6
+id = &"starweave_slippers"
+display_name = "Starweave Slippers"
+icon = SubResource("AtlasTexture_h2y7y")
+rarity = 3
+value = 900
+description = "You leave footprints of light, for a moment."

@@ -1,0 +1,37 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Resource" path="res://data/loot_tables/gildhawk.tres" id="1_ect87"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_ln623"]
+[ext_resource type="Script" path="res://src/entities/enemies/enemy_data.gd" id="3_jwlmn"]
+[ext_resource type="Resource" path="res://data/patterns/gildhawk_glare.tres" id="3_ln623"]
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="4_kml1u"]
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="5_v3nyu"]
+
+[sub_resource type="Resource" id="Resource_y8xv0"]
+script = ExtResource("5_v3nyu")
+max_hp = 2002
+attack = 36
+defense = 19
+move_speed = 60.0
+crit_chance = 0.0
+
+[resource]
+script = ExtResource("3_jwlmn")
+id = &"gildhawk"
+display_name = "Gildhawk"
+roles = 2
+voice = &"bat"
+stats = SubResource("Resource_y8xv0")
+xp = 250
+skill_xp_scale = 0.09
+level = 44
+loot_table = ExtResource("1_ect87")
+gold_min = 48
+gold_max = 85
+gold_chance = 0.5
+aggro_range = 170.0
+leash_range = 280.0
+attack_range = 150.0
+attack_cooldown = 1.7
+preferred_distance = 104.0
+patterns = Array[ExtResource("2_ln623")]([ExtResource("3_ln623")])

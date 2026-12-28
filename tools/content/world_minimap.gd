@@ -51,6 +51,11 @@ const GROUND: Dictionary[StringName, Color] = {
 	&"marrowmoor": Color("9a5a6a"),
 	&"skullcap": Color("c4bca8"),
 	&"heartpit": Color("7a2430"),
+	&"kite_isles": Color("7aa85a"),
+	&"cloud_gardens": Color("c8d8c8"),
+	&"tempest_stair": Color("5a6470"),
+	&"zenith": Color("d8b850"),
+	&"open_blue": Color("a0c0d8"),
 }
 ## Pools per atlas row (bog, lava); other water is WATER, the sea darkens
 ## away from the shore.
@@ -58,6 +63,11 @@ const POOLS: Dictionary[int, Color] = {37: Color("24585a"), 39: Color("c0453b")}
 const WATER: Color = Color("3a74c0")
 const DEEP: Color = Color("1f3f80")
 const SHORE: Color = Color("d8b67c")
+## A land in the sky (layout SEA_ROW = the sky row) shows open air instead of sea.
+const SKY_ROW: int = 277
+const SKY: Color = Color("96c4ec")
+const SKY_DEEP: Color = Color("6a9ad0")
+const SKY_SHORE: Color = Color("e2eefa")
 ## Cells from the shore to the deepest blue.
 const SHELF: int = 5
 ## The sea chart: map cells per pixel, its paper and ink.
@@ -69,6 +79,7 @@ const PIER: Color = Color("6b4a35")
 var _town: Rect2i
 var _walled: bool
 var _houses: Dictionary = {}
+var _sky: bool = false
 
 
 ## `b` is the world builder: its world, zones and cell sets (rock, water,
@@ -77,6 +88,7 @@ func save(b: Object, path: String) -> Error:
 	var layout: Object = b.get(&"_layout")
 	_town = layout.TOWN.RECT
 	_walled = layout.TOWN.WALLED
+	_sky = layout.get(&"SEA_ROW") == SKY_ROW
 	for house: Array in layout.HOUSES:
 		for cell: Vector2i in Scenery.footprint(house[1], house[0]):
 			_houses[cell] = true
@@ -110,7 +122,7 @@ func _color(b: Object, cell: Vector2i) -> Color:
 			[b.get(&"cobbles"), PATH_COLOR],
 			[b.get(&"field"), FIELD],
 			[trees, _ground(b, cell).darkened(0.35)],
-			[_coast(b, cell), SHORE],
+			[_coast(b, cell), SKY_SHORE if _sky else SHORE],
 		],
 		cell
 	)
@@ -158,8 +170,10 @@ func _sea_color(b: Object, cell: Vector2i) -> Color:
 				cell + Vector2i((Vector2.from_angle(angle * TAU / 8.0) * reach).round())
 			)
 			if world.has_point(at) and not sea.has(at):
-				return WATER.lerp(DEEP, float(reach - 1) / SHELF)
-	return DEEP
+				return (SKY if _sky else WATER).lerp(
+					SKY_DEEP if _sky else DEEP, float(reach - 1) / SHELF
+				)
+	return SKY_DEEP if _sky else DEEP
 
 
 ## The land as the sea chart shows it (SeaChartScreen): CHART_CELL cells per pixel, clear

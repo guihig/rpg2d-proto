@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_0gofi"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_xmwse"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="3_6ng3v"]
+
+[sub_resource type="Resource" id="Resource_1fu2l"]
+script = ExtResource("1_0gofi")
+target = &"zephyr"
+count = 8
+label = "Zephyrs"
+
+[sub_resource type="Resource" id="Resource_h0mqg"]
+script = ExtResource("1_0gofi")
+target = &"driftray"
+count = 6
+label = "Driftrays"
+
+[resource]
+script = ExtResource("3_6ng3v")
+id = &"sabine_1_rays"
+title = "From the Blue"
+giver = "Edgewatcher Sabine"
+objectives = Array[ExtResource("1_0gofi")]([SubResource("Resource_1fu2l"), SubResource("Resource_h0mqg")])
+offer_lines = PackedStringArray("Things come in from the Open Blue. Rays that swim in air, winds that want something.", "Eight zephyrs and six rays, before they get to Driftmoor\'s washing.")
+reminder_lines = PackedStringArray("Zephyrs and driftrays on the Open Blue, around Driftmoor.")
+complete_lines = PackedStringArray("Quiet out there. Just the blue. I\'ll take it.")
+reward_gold = 3000
+reward_xp = 9600
+reward_gear_rarity = 3
+reward_gear_tier = 6

@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_c3yk7"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_byk8o"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_ki0xj"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_30tj3"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ht4fw"]
+atlas = ExtResource("2_byk8o")
+region = Rect2(320, 7568, 16, 16)
+
+[sub_resource type="Resource" id="Resource_6tuk2"]
+script = ExtResource("3_ki0xj")
+stat = &"defense"
+flat = 64.0
+
+[sub_resource type="Resource" id="Resource_50kje"]
+script = ExtResource("3_ki0xj")
+stat = &"max_hp"
+flat = 54.0
+
+[resource]
+script = ExtResource("4_30tj3")
+slot = 1
+weapon_type = &"shield"
+modifiers = Array[ExtResource("3_ki0xj")]([SubResource("Resource_6tuk2"), SubResource("Resource_50kje")])
+affix_pool = ExtResource("1_c3yk7")
+tier = 6
+id = &"thunderhead"
+display_name = "Thunderhead"
+icon = SubResource("AtlasTexture_ht4fw")
+rarity = 2
+value = 360
+description = "Round and grey and heavy, and the air around it crackles."

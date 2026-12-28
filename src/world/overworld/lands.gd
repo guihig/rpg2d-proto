@@ -58,7 +58,7 @@ const ALL: Dictionary[StringName, Dictionary] = {
 		"port": "Port Amber",
 		"levels": Vector2i(9, 15),
 		"chart": Vector2(212, 153),
-		"near": [&"hearthlands", &"russet_marches", &"undertide"],
+		"near": [&"hearthlands", &"russet_marches", &"undertide", &"skyfold"],
 	},
 	&"russet_marches":
 	{
@@ -108,7 +108,7 @@ const ALL: Dictionary[StringName, Dictionary] = {
 		"port": "Tinwhistle",
 		"levels": Vector2i(25, 37),
 		"chart": Vector2(196, 90),
-		"near": [&"undertide", &"duskmere", &"giantsfall"],
+		"near": [&"undertide", &"duskmere", &"giantsfall", &"skyfold"],
 	},
 	&"giantsfall":
 	{
@@ -118,7 +118,17 @@ const ALL: Dictionary[StringName, Dictionary] = {
 		"port": "Knucklebay",
 		"levels": Vector2i(28, 40),
 		"chart": Vector2(266, 30),
-		"near": [&"greenmaw", &"undertide", &"brass_reach"],
+		"near": [&"greenmaw", &"undertide", &"brass_reach", &"skyfold"],
+	},
+	&"skyfold":
+	{
+		"name": "The Skyfold",
+		"scene": "res://src/world/overworld/skyfold.tscn",
+		"picture": "res://assets/sprites/world_map_skyfold.png",
+		"port": "Kitewharf",
+		"levels": Vector2i(32, 50),
+		"chart": Vector2(262, 184),
+		"near": [&"giantsfall", &"amberlands", &"brass_reach"],
 	},
 	&"midwater":
 	{

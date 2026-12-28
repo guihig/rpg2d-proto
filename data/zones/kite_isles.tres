@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ZoneData" format=3]
+
+[ext_resource type="Script" path="res://src/world/overworld/zone_data.gd" id="1_jjt48"]
+
+[resource]
+script = ExtResource("1_jjt48")
+id = &"kite_isles"
+display_name = "The Kite Isles"
+hearts = PackedVector3Array(30, 14, 40, 46, 30, 30, 6, 36, 22, 50, -6, 22)
+label = Vector2i(30, 42)
+level_min = 32
+level_max = 35
+tint = Color(1, 1, 0.96, 1)
+clouds = 1.0

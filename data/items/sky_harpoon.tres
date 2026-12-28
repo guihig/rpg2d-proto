@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_s65mi"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_4r307"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_qhtcf"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_2calm"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cw8a1"]
+atlas = ExtResource("2_4r307")
+region = Rect2(320, 7552, 16, 16)
+
+[sub_resource type="Resource" id="Resource_nib2n"]
+script = ExtResource("3_qhtcf")
+stat = &"attack"
+flat = 59.0
+
+[resource]
+script = ExtResource("4_2calm")
+weapon_type = &"spear"
+modifiers = Array[ExtResource("3_qhtcf")]([SubResource("Resource_nib2n")])
+affix_pool = ExtResource("1_s65mi")
+tier = 6
+id = &"sky_harpoon"
+display_name = "Sky Harpoon"
+icon = SubResource("AtlasTexture_cw8a1")
+rarity = 1
+value = 120
+description = "For catching driftrays. It flies straighter than anything up here."

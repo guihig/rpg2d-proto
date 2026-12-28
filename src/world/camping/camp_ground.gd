@@ -16,7 +16,10 @@ const COVERS: Array[String] = [
 	"Coralsand",
 	"Blacksand",
 	"Verdigris",
-	"Fellgrass"
+	"Fellgrass",
+	"Turf389",
+	"Turf391",
+	"Turf407"
 ]
 ## Layers with nothing in them where a camp stands.
 const SOLID: Array[String] = ["Cliff", "Plateau", "Pier", "Blockers", "Torches", "Cobbles", "Water"]

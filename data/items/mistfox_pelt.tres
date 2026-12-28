@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="1_oiabi"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_0imef"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cwi1m"]
+atlas = ExtResource("1_oiabi")
+region = Rect2(448, 2960, 16, 16)
+
+[resource]
+script = ExtResource("2_0imef")
+id = &"mistfox_pelt"
+display_name = "Mistfox Pelt"
+icon = SubResource("AtlasTexture_cwi1m")
+rarity = 2
+stack_size = 99
+value = 170
+description = "White and very soft. In the mist you can hardly see it, even in your hands."

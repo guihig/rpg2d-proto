@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="MealData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="1_rhm80"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="2_jbe1s"]
+[ext_resource type="Script" path="res://src/items/cooking/meal_data.gd" id="3_vkdeh"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_17w72"]
+atlas = ExtResource("1_rhm80")
+region = Rect2(432, 2976, 16, 16)
+
+[sub_resource type="Resource" id="Resource_velqu"]
+script = ExtResource("2_jbe1s")
+stat = &"attack"
+flat = 14.0
+
+[sub_resource type="Resource" id="Resource_06pv0"]
+script = ExtResource("2_jbe1s")
+stat = &"crit_chance"
+flat = 0.025
+
+[resource]
+script = ExtResource("3_vkdeh")
+modifiers = Array[ExtResource("2_jbe1s")]([SubResource("Resource_velqu"), SubResource("Resource_06pv0")])
+id = &"stormpike_supper"
+display_name = "Stormpike Supper"
+icon = SubResource("AtlasTexture_17w72")
+rarity = 3
+stack_size = 10
+value = 639
+description = "It crackles on the tongue. You see a little quicker after."

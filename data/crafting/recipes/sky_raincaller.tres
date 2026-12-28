@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_ueqeu"]
+[ext_resource type="Resource" path="res://data/items/skyiron_bar.tres" id="2_4ufqc"]
+[ext_resource type="Resource" path="res://data/items/skystone.tres" id="3_k2q6v"]
+[ext_resource type="Resource" path="res://data/items/zephyrite_bar.tres" id="4_ykfry"]
+[ext_resource type="Resource" path="res://data/items/raincaller.tres" id="5_bgnde"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_g2nu7"]
+
+[sub_resource type="Resource" id="Resource_kigfm"]
+script = ExtResource("1_ueqeu")
+item = ExtResource("2_4ufqc")
+count = 4
+
+[sub_resource type="Resource" id="Resource_3vtyr"]
+script = ExtResource("1_ueqeu")
+item = ExtResource("3_k2q6v")
+count = 6
+
+[sub_resource type="Resource" id="Resource_pkncf"]
+script = ExtResource("1_ueqeu")
+item = ExtResource("4_ykfry")
+
+[resource]
+script = ExtResource("6_g2nu7")
+id = &"sky_raincaller"
+output = ExtResource("5_bgnde")
+ingredients = Array[ExtResource("1_ueqeu")]([SubResource("Resource_kigfm"), SubResource("Resource_3vtyr"), SubResource("Resource_pkncf")])
+gold_cost = 6800
+skill_level = 43
+xp = 6600

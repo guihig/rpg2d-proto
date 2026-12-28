@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_ic2cp"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_jtojq"]
+[ext_resource type="Resource" path="res://data/items/heartbeat_draught.tres" id="3_too55"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="4_4fh13"]
+
+[sub_resource type="Resource" id="Resource_uaxg1"]
+script = ExtResource("1_ic2cp")
+target = &"rodkeeper"
+count = 5
+label = "Rodkeepers"
+
+[sub_resource type="Resource" id="Resource_ywyj2"]
+script = ExtResource("1_ic2cp")
+kind = 2
+target = &"the_rod"
+label = "Reach the Rod"
+
+[resource]
+script = ExtResource("4_4fh13")
+id = &"kestrel_2_keepers"
+title = "Share the Lightning"
+giver = "Rodwarden Kestrel"
+objectives = Array[ExtResource("1_ic2cp")]([SubResource("Resource_uaxg1"), SubResource("Resource_ywyj2")])
+requires = Array[StringName]([&"kestrel_1_goats"])
+offer_lines = PackedStringArray("The Rod on the top step catches the storm\'s lightning. It lit the whole Skyfold once.", "The rodkeepers keep it all now. Five of them, then go and touch the Rod.", "Not with your hand.")
+reminder_lines = PackedStringArray("Rodkeepers on the upper steps, around the Rod.")
+complete_lines = PackedStringArray("The lamps in Rodholm came on last night. First time in years. Thank you.")
+reward_gold = 2400
+reward_xp = 7800
+reward_items = Array[ExtResource("2_jtojq")]([ExtResource("3_too55")])
+reward_gear_rarity = 3
+reward_gear_tier = 5

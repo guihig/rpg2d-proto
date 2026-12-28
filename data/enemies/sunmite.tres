@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Resource" path="res://data/loot_tables/sunmite.tres" id="1_ixdpt"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_s7x3s"]
+[ext_resource type="Script" path="res://src/entities/enemies/enemy_data.gd" id="3_o5te1"]
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="4_xeyfb"]
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="5_5xujq"]
+
+[sub_resource type="Resource" id="Resource_wktt1"]
+script = ExtResource("5_5xujq")
+max_hp = 1855
+attack = 78
+defense = 28
+move_speed = 78.0
+crit_chance = 0.0
+
+[resource]
+script = ExtResource("3_o5te1")
+id = &"sunmite"
+display_name = "Sunmite"
+voice = &"critter"
+stats = SubResource("Resource_wktt1")
+xp = 230
+skill_xp_scale = 0.09
+level = 43
+loot_table = ExtResource("1_ixdpt")
+gold_min = 46
+gold_max = 81
+gold_chance = 0.45
+leash_range = 265.0
+attack_range = 100.0
+attack_cooldown = 1.5
+steady = true

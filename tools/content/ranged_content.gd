@@ -55,6 +55,8 @@ const WAND_LOOKS: Dictionary[StringName, StringName] = {
 	&"night_shift": &"spirit",
 	&"first_light": &"leaf",
 	&"april": &"leaf",
+	&"static_wand": &"spark",
+	&"polestar": &"star",
 }
 ## id -> as in weapon_content.gd.
 const DEFS: Dictionary[StringName, Array] = {
@@ -234,7 +236,9 @@ const LOOKS: Dictionary[StringName, Array] = {
 		"queen_hum",
 		"ghast_salt",
 		"choir_silence",
-		"choir_breath"
+		"choir_breath",
+		"bloom_pollen",
+		"bloom_sigh"
 	],
 	&"leaf": ["druid_thorns", "druid_bloom", "hedge_leaves"],
 	&"apple": ["pipkin_toss"],
@@ -316,7 +320,10 @@ const LOOKS: Dictionary[StringName, Array] = {
 		"ashlar_storm",
 		"taproot_bolts",
 		"taproot_thunder",
-		"redline_needle"
+		"redline_needle",
+		"stormcrow_crack",
+		"rod_static",
+		"rod_spark"
 	],
 	&"stone":
 	[
@@ -362,7 +369,11 @@ const LOOKS: Dictionary[StringName, Array] = {
 		"bellringer_fan",
 		"bellringer_toll",
 		"squall_sleet",
-		"witch_bolt"
+		"witch_bolt",
+		"wright_gusts",
+		"wright_chip",
+		"caller_gale",
+		"caller_gust"
 	],
 	&"ember":
 	[
@@ -474,7 +485,8 @@ const LOOKS: Dictionary[StringName, Array] = {
 		"iris_glare",
 		"stowaway_tongues",
 		"stowaway_flare",
-		"stowaway_wheel"
+		"stowaway_wheel",
+		"gildhawk_glare"
 	],
 	&"harpoon":
 	[
@@ -593,7 +605,9 @@ const LOOKS: Dictionary[StringName, Array] = {
 		"valve_scald",
 		"limescale_boil",
 		"whistle_shriek",
-		"whistle_peep"
+		"whistle_peep",
+		"cloudling_puff",
+		"zephyr_gust"
 	],
 	&"limeflake": ["limescale_flakes", "limescale_kettle"],
 	&"oddment": ["tangle_lost_things", "tangle_shake"],

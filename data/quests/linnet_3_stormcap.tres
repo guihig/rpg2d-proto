@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_t0d15"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_r5adb"]
+[ext_resource type="Resource" path="res://data/items/heartbeat_draught.tres" id="3_52eqe"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="4_4rucl"]
+
+[sub_resource type="Resource" id="Resource_ysjil"]
+script = ExtResource("1_t0d15")
+kind = 1
+target = &"stormcap"
+count = 5
+label = "Stormcap"
+
+[resource]
+script = ExtResource("4_4rucl")
+id = &"linnet_3_stormcap"
+title = "Static"
+giver = "Herbalist Linnet"
+objectives = Array[ExtResource("1_t0d15")]([SubResource("Resource_ysjil")])
+requires = Array[StringName]([&"linnet_2_cloudbloom"])
+offer_lines = PackedStringArray("Stormcap grows on the Stair, in the storm. It crackles. That\'s the strength in it.", "Five, Herbalism 43. Wear gloves. Or don\'t, and learn something.")
+reminder_lines = PackedStringArray("Five stormcap from the Tempest Stair. Herbalism 43.")
+complete_lines = PackedStringArray("Ow. Yes. That\'s the good kind. Here, a draught that keeps the heart going.")
+reward_gold = 1700
+reward_xp = 5800
+reward_items = Array[ExtResource("2_r5adb")]([ExtResource("3_52eqe")])
+reward_gear_rarity = 2
+reward_gear_tier = 5

@@ -237,7 +237,12 @@ Plan: "Lands" in `docs/OPEN_WORLD.md`.
   the Heart behind the Heartstrings, which any two slacken), four enemies and their nest, three quests, 51
   pieces of tier 5 gear (three sets, a cloak, 11 epic weapons and the 24 tier 5 legendaries), music; its door
   is the Heart in Heartpit
-- [ ] The Skyfold, the Everburn and the Unwritten (to 50), and an ending
+- [x] The Skyfold (32–50), islands held up in the sky and joined by rope bridges: Kitewharf (around the Tether),
+  five regions (the Kite Isles, the Cloud Gardens, the Tempest Stair, Zenith, the Open Blue), sixteen enemies,
+  18 quests, five herbs, four fish, four dishes, zephyrite, a garden plot, drifting cloud shadows, music, and the
+  first 79 pieces of tier 6 gear
+- [ ] The Skyfold's dungeons and its raid, the Eye of the Storm
+- [ ] The Everburn and the Unwritten (to 50), and an ending
 
 ## Professions and camps ← also current
 Plan: https://claude.ai/artifact/9ix7coUXuYZKDUQtVZ4WjW (in the user's Claude Docs)

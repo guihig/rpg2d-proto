@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_a0i75"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_8n8tx"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_toqhb"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_vff1b"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_deaut"]
+atlas = ExtResource("2_8n8tx")
+region = Rect2(400, 7568, 16, 16)
+
+[sub_resource type="Resource" id="Resource_srjel"]
+script = ExtResource("3_toqhb")
+stat = &"attack"
+flat = 96.0
+
+[sub_resource type="Resource" id="Resource_jrxal"]
+script = ExtResource("3_toqhb")
+stat = &"crit_multiplier"
+flat = 0.39
+
+[resource]
+script = ExtResource("4_vff1b")
+weapon_type = &"axe"
+modifiers = Array[ExtResource("3_toqhb")]([SubResource("Resource_srjel"), SubResource("Resource_jrxal")])
+affix_pool = ExtResource("1_a0i75")
+tier = 6
+id = &"the_last_gust"
+display_name = "The Last Gust"
+icon = SubResource("AtlasTexture_deaut")
+rarity = 3
+value = 900
+description = "The wind that lifted the Skyfold, they say, caught in an axe. It is still pushing."

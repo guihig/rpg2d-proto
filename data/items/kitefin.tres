@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="1_t0p8c"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_n0tpo"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nih6t"]
+atlas = ExtResource("1_t0p8c")
+region = Rect2(256, 2976, 16, 16)
+
+[resource]
+script = ExtResource("2_n0tpo")
+id = &"kitefin"
+display_name = "Kitefin"
+icon = SubResource("AtlasTexture_nih6t")
+rarity = 2
+stack_size = 99
+value = 290
+description = "Its fins are as wide as a kite's. In a high wind it leaves the pond."

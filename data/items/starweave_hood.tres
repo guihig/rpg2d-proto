@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_sexjq"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_ux0fr"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_g1cne"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_3ymxu"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xu40b"]
+atlas = ExtResource("2_ux0fr")
+region = Rect2(336, 7632, 16, 16)
+
+[sub_resource type="Resource" id="Resource_rmm4u"]
+script = ExtResource("3_g1cne")
+stat = &"magic"
+flat = 19.0
+
+[sub_resource type="Resource" id="Resource_25cu5"]
+script = ExtResource("3_g1cne")
+stat = &"defense"
+flat = 14.0
+
+[sub_resource type="Resource" id="Resource_ormgx"]
+script = ExtResource("3_g1cne")
+stat = &"crit_chance"
+flat = 0.046
+
+[resource]
+script = ExtResource("4_3ymxu")
+slot = 3
+modifiers = Array[ExtResource("3_g1cne")]([SubResource("Resource_rmm4u"), SubResource("Resource_25cu5"), SubResource("Resource_ormgx")])
+affix_pool = ExtResource("1_sexjq")
+look = &"starweave_hood"
+tier = 6
+id = &"starweave_hood"
+display_name = "Starweave Hood"
+icon = SubResource("AtlasTexture_xu40b")
+rarity = 3
+value = 900
+description = "Woven at night at Zenith, where you can see every star at once."

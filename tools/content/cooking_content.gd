@@ -309,6 +309,45 @@ const GIANT_DISHES: Array[Array] = [
 		"Red, hot and thick. You can feel your heart keep time with it."
 	],
 ]
+## The Skyfold's: its four fish.
+const SKY_DISHES: Array[Array] = [
+	[
+		&"kitefin_grill",
+		"Grilled Kitefin",
+		2,
+		40,
+		{HP: 44, DEF: 12},
+		{&"kitefin": 1, &"windthistle": 1, &"salt": 1},
+		"Grilled on the quay in a gale. The smoke goes sideways."
+	],
+	[
+		&"cloud_carp_pie",
+		"Cloud Carp Pie",
+		2,
+		43,
+		{MAG: 14, MP: 26},
+		{&"cloud_carp": 1, &"cloudbloom": 1, &"flour": 1},
+		"Light as a cloud. You will want a second piece."
+	],
+	[
+		&"stormpike_supper",
+		"Stormpike Supper",
+		3,
+		46,
+		{ATK: 14, CRIT: 0.025},
+		{&"storm_pike": 1, &"stormcap": 1, &"potato": 1},
+		"It crackles on the tongue. You see a little quicker after."
+	],
+	[
+		&"sunscale_stew",
+		"Sunscale Stew",
+		3,
+		49,
+		{HP: 60, ATK: 12, MAG: 12},
+		{&"sunscale": 1, &"gildpetal": 1, &"beans": 1},
+		"Gold and warm as the light at Zenith. It never quite cools."
+	],
+]
 const MAW_DISHES: Array[Array] = [
 	[
 		&"snapleaf_wrap",
@@ -371,6 +410,10 @@ const ICONS: Dictionary[StringName, Vector2i] = {
 	&"mooreel_pie": Vector2i(9, 186),
 	&"socket_trout_supper": Vector2i(10, 186),
 	&"heartpit_stew": Vector2i(11, 186),
+	&"kitefin_grill": Vector2i(25, 186),
+	&"cloud_carp_pie": Vector2i(26, 186),
+	&"stormpike_supper": Vector2i(27, 186),
+	&"sunscale_stew": Vector2i(28, 186),
 	&"snapleaf_wrap": Vector2i(9, 213),
 	&"betta_tartlet": Vector2i(10, 213),
 	&"honeyed_ham": Vector2i(11, 213),
@@ -411,6 +454,7 @@ const SHOPS: Array[StringName] = [
 	&"dusk_merchant",
 	&"brass_merchant",
 	&"giant_merchant",
+	&"sky_merchant",
 	&"burrows_trader",
 	&"hollow_trader",
 	&"cistern_trader",
@@ -460,6 +504,7 @@ const DROPS: Dictionary[StringName, Array] = {
 	&"crownhart": [&"boar_meat", 0.6],
 	&"woolram": [&"mutton", 0.5],
 	&"brow_ram": [&"mutton", 0.5],
+	&"storm_goat": [&"mutton", 0.5],
 	&"snowkin": [&"sourmilk", 0.35],
 	&"stair_pilgrim": [&"sourmilk", 0.4],
 	&"pufferling": [&"sea_grapes", 0.4],
@@ -918,6 +963,7 @@ func _dishes() -> Array[Array]:
 			+ DUSK_DISHES
 			+ BRASS_DISHES
 			+ GIANT_DISHES
+			+ SKY_DISHES
 			+ FarmContent.DISHES
 		):
 			if def[3] == level:

@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_edhs0"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_qa373"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_5hy2q"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_bhcg6"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1nywx"]
+atlas = ExtResource("2_qa373")
+region = Rect2(304, 7632, 16, 16)
+
+[sub_resource type="Resource" id="Resource_rnbj0"]
+script = ExtResource("3_5hy2q")
+stat = &"defense"
+flat = 43.0
+
+[sub_resource type="Resource" id="Resource_06tfl"]
+script = ExtResource("3_5hy2q")
+stat = &"attack"
+flat = 14.0
+
+[sub_resource type="Resource" id="Resource_exj3p"]
+script = ExtResource("3_5hy2q")
+stat = &"crit_chance"
+flat = 0.046
+
+[resource]
+script = ExtResource("4_bhcg6")
+slot = 7
+modifiers = Array[ExtResource("3_5hy2q")]([SubResource("Resource_rnbj0"), SubResource("Resource_06tfl"), SubResource("Resource_exj3p")])
+affix_pool = ExtResource("1_edhs0")
+look = &"galewalker_leggings"
+tier = 6
+id = &"galewalker_leggings"
+display_name = "Galewalker Leggings"
+icon = SubResource("AtlasTexture_1nywx")
+rarity = 3
+value = 900
+description = "For jumping between islands. Don't miss."

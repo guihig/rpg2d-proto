@@ -1,7 +1,7 @@
 # rpg2d (working title)
 
 Single-player top-down **2D action RPG** built with **Godot 4 (GDScript)**: an open world
-(ten lands so far, joined by ships through the harbor city Midwater; a hero starts in Haven or Driftholm), instanced dungeons and bosses. (A side-view platformer mode existed and was removed on
+(twelve lands so far, joined by ships through the harbor city Midwater; a hero starts in Haven or Driftholm), instanced dungeons and bosses. (A side-view platformer mode existed and was removed on
 2026-12-21; it is in git history.)
 
 Original game. The feel is inspired by Shining Soul II (GBA), Realm of the Mad God, World of
@@ -35,7 +35,7 @@ Read these before working on a feature:
 - Resolution: 480×270 internal viewport, integer-scaled. Stretch mode `canvas_items`, aspect
   `keep`, nearest filtering.
 - Tile grid: **16×16**. All art is original: the atlas `assets/tilesets/world_atlas.png`
-  (16×512 slots, 256×8192 px: **never taller**, browsers drop it) and the hero sheet `assets/sprites/characters.png` (24×24 native pixel
+  (32×512 slots, 512×8192 px: **never taller**, browsers drop it; terrain only in columns 0–15) and the hero sheet `assets/sprites/characters.png` (24×24 native pixel
   frames), generated
   by `tools/build_art.gd` from `assets/_source/palette.gpl` and the pixel maps in
   `assets/_source/art/*.txt` and `assets/_source/heroes/*.txt`. Style rules and the slot map are in
@@ -145,14 +145,14 @@ folder. One-off tools: `nix shell nixpkgs#xvfb-run`, `nix shell --inputs-from . 
   (needs ffmpeg; about a minute for all), then `godot --headless --import`
 - Tileset + test room: `godot --headless -s tools/build_test_room.gd` (also defines the tile
   collision: SOLID, PROPS)
-- Open world (layouts: `tools/content/world_layout.gd` with Haven, `amber_layout.gd`, `midwater_layout.gd`, `skerry_layout.gd`, `maw_layout.gd`, `marches_layout.gd`, `rime_layout.gd`, `tide_layout.gd`, `dusk_layout.gd`, `brass_layout.gd`, `giant_layout.gd`):
-  `godot --headless -s tools/build_world.gd [-- <hearthlands|amberlands|midwater|skerrows|greenmaw|russet_marches|rimelands|undertide|duskmere|brass_reach|giantsfall>]` (writes the land's map,
+- Open world (layouts: `tools/content/world_layout.gd` with Haven, `amber_layout.gd`, `midwater_layout.gd`, `skerry_layout.gd`, `maw_layout.gd`, `marches_layout.gd`, `rime_layout.gd`, `tide_layout.gd`, `dusk_layout.gd`, `brass_layout.gd`, `giant_layout.gd`, `sky_layout.gd`):
+  `godot --headless -s tools/build_world.gd [-- <hearthlands|amberlands|midwater|skerrows|greenmaw|russet_marches|rimelands|undertide|duskmere|brass_reach|giantsfall|skyfold>]` (writes the land's map,
   scene, `data/zones/` and map picture; then `godot --headless --import`)
   · Dungeons:
   `godot --headless -s tools/build_dungeons.gd [-- <burrows|hollow|heart|cistern|tombs|belfry|gullet|hive|vault|kiln|barrow|hall|breath|winter|liner|drain|chrysalis|noonfall|lantern|assembly|firebox|well|eye|dark>]`
 - Content: `godot --headless -s tools/build_content.gd` (OVERWRITES `data/`; normally edit the
   .tres instead)
-- Top-down bot: `godot --headless --path . -s tools/autoplay.gd -- <secs> <class> [hub|meadow|wood|mire|ridge|coast|palms|dunes|mesa|drift|kelp|bell|storm|fern|bloom|drum|thunder|apple|banner|crow|crown|pine|glass|stair|summit|coral|pearl|wreck|trench|lamp|moth|shard|hush|cog|smoke|works|boiler|rib|moor|skull|pit] [noecho] [noskills] [nointerrupt] [notalents] [build=<talent key>,..] [lv<N>] [gear=<0-4>] [gather] [fish] [night|dusk]`
+- Top-down bot: `godot --headless --path . -s tools/autoplay.gd -- <secs> <class> [hub|meadow|wood|mire|ridge|coast|palms|dunes|mesa|drift|kelp|bell|storm|fern|bloom|drum|thunder|apple|banner|crow|crown|pine|glass|stair|summit|coral|pearl|wreck|trench|lamp|moth|shard|hush|cog|smoke|works|boiler|rib|moor|skull|pit|kite|cloud|tempest|zenith|blue] [noecho] [noskills] [nointerrupt] [notalents] [build=<talent key>,..] [lv<N>] [gear=<0-4>] [gather] [fish] [night|dusk]`
   (hunts path with A* and get a zone weapon; it prints `xp_min` for balance checks;
   `gather` also picks herb patches, works veins and skins bodies and prints `harvests`, `veins` and `skins`; `fish` casts at ripples and prints `fish=`; `meal=<dish>` eats that dish first; `night` starts at
   22:00, `dusk` at 19:00; it casts class skills when they fit and prints `skills=`,
@@ -247,6 +247,11 @@ Milestones 0–2 are done. Milestone 3 (vertical slice) is mostly done:
   `art_scenery_giant.gd`). Its first dungeon, the Marrow Well (`well`, door: the `marrow_well` house in Marrowmoor), has
   19 more (`well_items.gd`, looks in `GearLooksBone`); the second, Behind the Eye (`eye`, door: the Eye itself, `the_eye` on the
   Skullcap), 19 more (`eye_items.gd`); the raid, the Beating Dark (`dark`, door: the Heart in Heartpit, `the_heart`), 51 more, 24 of them the tier 5 legendaries (`dark_items.gd`, looks in `GearLooksDark`).
+- **The Skyfold** (levels 32–50): islands held up in the sky, joined by rope bridges, reached by ship. Kitewharf (shop,
+  stash, forge, cauldron, workbench) around the Tether, the Kite Isles, the Cloud Gardens, the Tempest Stair, Zenith and the
+  Open Blue, sixteen enemies, 18 quests, five herbs, four fish, zephyrite (Mining 43), and the first 79 pieces of tier 6 gear
+  (`sky_content.gd`, `sky_items.gd`, `GearLooksSky`, `sky_folk.gd`; town: `kitewharf_painter.gd`; scenery: `art_scenery_sky.gd`).
+  The sky is water on its own atlas row (layout `SEA_ROW`); clouds drift over it (`ZoneData.clouds`, `ZoneClouds`).
 - **Midwater:** the safe harbor island where all ships meet (shop, stash, forge, cauldron, inn,
   lighthouse, two quests). Level cap 50; the plan for the rest is in `docs/OPEN_WORLD.md`.
 
@@ -256,7 +261,7 @@ Key hooks:
   `land_content.gd`. `Lands.HOMES`: where a new hero can start (the creator's Home row). Ships are
   `Ferry` gates that open the sea chart (`SeaChartScreen`; routes in `Lands`); waystones and fast travel stay inside a land. The Amberlands' enemies, herbs,
   shops and quests: `amber_content.gd`; gear: `amber_items.gd`, `GearLooksAmber`; town: `port_painter.gd`.
-- **Gear tiers:** `EquipmentData.tier` (1 Hearthlands, 2 Amberlands, 3 Russet Marches and Rimelands, 4 the deep Undertide and the Duskmere, 5 the Brass Reach from the Idle Works and Giantsfall from Marrowmoor). Drops, class swaps and
+- **Gear tiers:** `EquipmentData.tier` (1 Hearthlands, 2 Amberlands, 3 Russet Marches and Rimelands, 4 the deep Undertide and the Duskmere, 5 the Brass Reach from the Idle Works and Giantsfall from Marrowmoor, 6 the Skyfold from Zenith). Drops, class swaps and
   quest rewards (`QuestData.reward_gear_tier`) stay inside one tier. Lands of the same
   levels share a tier; `GearTiers` maps enemy levels to tiers and lifts drops to it.
 - **Quests:** `data/quests/*.tres` (`QuestData.giver` = the Npc's `display_name`). Progress is
@@ -436,7 +441,7 @@ Key hooks:
 - **Boss art:** solid models (`tools/content/boss_models_*.gd`, `BossCanvas`, `BossPose`) drawn from
   three views into one sheet per boss (`assets/sprites/bosses/<id>.png`, `BossSheet.path`) by build_bosses; layout in `BossSheet`, played by `BossAnimator`
   (also `rear`, `charge`, `release`, `roar`). A new boss needs a model and a row in `BossSheet`.
-- **Gear pool:** 1372 pieces, common to legendary (628 of them only from dungeon bosses, 269 of tier 2, 300 of tier 3, 168 of tier 4, 262 of tier 5, 30 leather ones only from workbenches). Weapons and drop chances per rarity:
+- **Gear pool:** 1451 pieces, common to legendary (628 of them only from dungeon bosses, 269 of tier 2, 300 of tier 3, 168 of tier 4, 262 of tier 5, 79 of tier 6, 30 leather ones only from workbenches). Weapons and drop chances per rarity:
   `tools/content/weapon_content.gd` (`gear` table for early zones, `gear_fine` from level 5).
   Legendaries have a power: `EquipmentData.specials` (the same names talents use; worn gear is
   added into `TalentBook.value`) + `power_text`, and `made_for` a class (drops lean to it,
@@ -447,6 +452,6 @@ Key hooks:
   `legendary_sets.gd`); the build writes `EquipmentData.set_id`. Shown by `ItemTooltip.set_lines`.
 
 Next (from the roadmap):
-- The lands to 50 (the Skyfold, the Everburn, the Unwritten) and an ending: see "Lands" in `docs/OPEN_WORLD.md`.
+- The Skyfold's dungeons and raid; the lands to 50 (the Everburn, the Unwritten) and an ending: see "Lands" in `docs/OPEN_WORLD.md`.
 - Audio: tune by ear; art follow-ups.
 - Talent wheel follow-ups: saved builds; the mage in the raid.

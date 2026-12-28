@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_f4avc"]
+[ext_resource type="Resource" path="res://data/items/windthistle.tres" id="2_6itib"]
+[ext_resource type="Resource" path="res://data/items/cloudbloom.tres" id="3_quswg"]
+[ext_resource type="Resource" path="res://data/items/marrow_tonic.tres" id="4_nojma"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="5_j33uu"]
+
+[sub_resource type="Resource" id="Resource_hqrla"]
+script = ExtResource("1_f4avc")
+item = ExtResource("2_6itib")
+count = 3
+
+[sub_resource type="Resource" id="Resource_t6f85"]
+script = ExtResource("1_f4avc")
+item = ExtResource("3_quswg")
+count = 2
+
+[resource]
+script = ExtResource("5_j33uu")
+id = &"sky_brew_marrow_tonic"
+output = ExtResource("4_nojma")
+output_count = 2
+ingredients = Array[ExtResource("1_f4avc")]([SubResource("Resource_hqrla"), SubResource("Resource_t6f85")])
+gold_cost = 600
+skill = &"alchemy"
+skill_level = 39
+xp = 1600

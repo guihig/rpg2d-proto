@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_vjpy1"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_34d2f"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_xwur1"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_4ot33"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nswyh"]
+atlas = ExtResource("2_34d2f")
+region = Rect2(432, 7616, 16, 16)
+
+[sub_resource type="Resource" id="Resource_x3558"]
+script = ExtResource("3_xwur1")
+stat = &"defense"
+flat = 51.0
+
+[sub_resource type="Resource" id="Resource_2o3nu"]
+script = ExtResource("3_xwur1")
+stat = &"max_hp"
+flat = 67.0
+
+[resource]
+script = ExtResource("4_4ot33")
+slot = 3
+modifiers = Array[ExtResource("3_xwur1")]([SubResource("Resource_x3558"), SubResource("Resource_2o3nu")])
+affix_pool = ExtResource("1_vjpy1")
+look = &"halcyon_helm"
+tier = 6
+id = &"halcyon_helm"
+display_name = "Halcyon Helm"
+icon = SubResource("AtlasTexture_nswyh")
+rarity = 3
+value = 900
+description = "Gold and calm. Storms go quiet around it, a little."

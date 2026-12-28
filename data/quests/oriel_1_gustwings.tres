@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_i2xqw"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_yqjfq"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="3_a08l7"]
+
+[sub_resource type="Resource" id="Resource_1essi"]
+script = ExtResource("1_i2xqw")
+target = &"gustwing"
+count = 8
+label = "Gustwings"
+
+[sub_resource type="Resource" id="Resource_mmhlt"]
+script = ExtResource("1_i2xqw")
+target = &"thistle_beetle"
+count = 4
+label = "Thistle beetles"
+
+[resource]
+script = ExtResource("3_a08l7")
+id = &"oriel_1_gustwings"
+title = "Grounded"
+giver = "Kitemaster Oriel"
+objectives = Array[ExtResource("1_i2xqw")]([SubResource("Resource_1essi"), SubResource("Resource_mmhlt")])
+offer_lines = PackedStringArray("The gustwings ride the same updrafts as the kites. They tear them. Then the lines.", "And the beetles eat the line, spool and all. Eight wings and four beetles.")
+reminder_lines = PackedStringArray("Gustwings and thistle beetles around Tailwind.")
+complete_lines = PackedStringArray("The first kite went up this morning. It came down again, but in one piece.")
+reward_gold = 1300
+reward_xp = 4400
+reward_gear_rarity = 2
+reward_gear_tier = 5

@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_0mm4e"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_0ygs3"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_7c5nt"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_wu3fs"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nm1c4"]
+atlas = ExtResource("2_0ygs3")
+region = Rect2(400, 7600, 16, 16)
+
+[sub_resource type="Resource" id="Resource_fppn4"]
+script = ExtResource("3_7c5nt")
+stat = &"defense"
+flat = 14.0
+
+[sub_resource type="Resource" id="Resource_wyrve"]
+script = ExtResource("3_7c5nt")
+stat = &"attack"
+flat = 5.0
+
+[sub_resource type="Resource" id="Resource_t1y8s"]
+script = ExtResource("3_7c5nt")
+stat = &"move_speed"
+percent = 0.031
+
+[resource]
+script = ExtResource("4_wu3fs")
+slot = 8
+modifiers = Array[ExtResource("3_7c5nt")]([SubResource("Resource_fppn4"), SubResource("Resource_wyrve"), SubResource("Resource_t1y8s")])
+affix_pool = ExtResource("1_0mm4e")
+look = &"kiterunner_boots"
+tier = 6
+id = &"kiterunner_boots"
+display_name = "Kiterunner's Boots"
+icon = SubResource("AtlasTexture_nm1c4")
+rarity = 1
+value = 120
+description = "Soft, for running along a ridge with a kite pulling at you."

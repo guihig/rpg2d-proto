@@ -734,4 +734,9 @@ func _sail_sign(sign: StringName, at: Vector2, cloth: Color) -> Color:
 			var tooth: bool = d < 14.0 and int(rad_to_deg(at.angle()) + 360) % 40 < 18
 			if (d < 10.5 or tooth) and d > 4.0:
 				cloth = Color("d8a040") if at.x + at.y < 2.0 else Color("8a5a1c")
+		&"kite":
+			if absf(at.x) / 9.0 + absf(at.y) / (13.0 if at.y > 0.0 else 9.0) <= 1.0:
+				cloth = Color("d8523c") if at.x < 0.0 else Color("a8342c")
+			if at.y > 13.0 and at.y < 20.0 and absf(at.x - 2.0 * sin(at.y * 0.7)) < 1.0:
+				cloth = Color("d8523c")
 	return cloth

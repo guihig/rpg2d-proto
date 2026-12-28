@@ -11,6 +11,7 @@ const AmberItems = preload("res://tools/content/amber_items.gd")
 const MarchesItems = preload("res://tools/content/marches_items.gd")
 const TideItems = preload("res://tools/content/tide_items.gd")
 const BrassItems = preload("res://tools/content/brass_items.gd")
+const SkyItems = preload("res://tools/content/sky_items.gd")
 
 const ICON_ROW: int = 50
 const ICON_COLUMNS: int = 16
@@ -418,6 +419,7 @@ func build_gear_tables(items: Dictionary[StringName, ItemData]) -> void:
 	_build_tier(items, "gear_marches", MarchesItems.TIER, TIER_TABLE, legendary)
 	_build_tier(items, "gear_tide", TideItems.TIER, TIER_TABLE, legendary)
 	_build_tier(items, "gear_brass", BrassItems.TIER, TIER_TABLE, legendary)
+	_build_tier(items, "gear_sky", SkyItems.TIER, TIER_TABLE, legendary)
 
 
 ## The drops of a later tier: uncommon to epic of its own, and the first tier's legendaries.

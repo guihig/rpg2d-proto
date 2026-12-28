@@ -154,12 +154,26 @@ const FELLGRASS_PLATEAU_ROW: int = 508
 const MARROW_PLATEAU_ROW: int = 510
 const BONEDUST_PLATEAU_ROW: int = 511
 const VEINRED_PLATEAU_ROW: int = 184
+const CLOUDMOSS_ROW: int = 389
+const CLOUDMOSS_PLATEAU_ROW: int = 390
+const STORMSLATE_ROW: int = 391
+const STORMSLATE_PLATEAU_ROW: int = 303
+const GILDGRASS_ROW: int = 407
 const FELLGRASS: Array[String] = [
 	"fellgrass0", "fellgrass1", "fellgrass2", "fellgrass3", "fellgrass4"
 ]
 const MARROW: Array[String] = ["marrow0", "marrow1", "marrow2", "marrow3", "marrow4"]
 const BONEDUST: Array[String] = ["bonedust0", "bonedust1", "bonedust2", "bonedust3", "bonedust4"]
 const VEINRED: Array[String] = ["veinred0", "veinred1", "veinred2", "veinred3", "veinred4"]
+const CLOUDMOSS: Array[String] = [
+	"cloudmoss0", "cloudmoss1", "cloudmoss2", "cloudmoss3", "cloudmoss4"
+]
+const STORMSLATE: Array[String] = [
+	"stormslate0", "stormslate1", "stormslate2", "stormslate3", "stormslate4"
+]
+const GILDGRASS: Array[String] = [
+	"gildgrass0", "gildgrass1", "gildgrass2", "gildgrass3", "gildgrass4"
+]
 const VERDIGRIS: Array[String] = [
 	"verdigris0", "verdigris1", "verdigris2", "verdigris3", "verdigris4"
 ]
@@ -210,7 +224,8 @@ const BARE: Array[Array] = [
 	SOOT,
 	RUSTDUST,
 	CLINKER,
-	BONEDUST
+	BONEDUST,
+	STORMSLATE
 ]
 const CLIFF: int = 8
 ## Dungeons with stone of their own: the cave's rock, cobbles and floor in the ramp
@@ -334,6 +349,11 @@ func paint() -> void:
 		_plateau(Vector2i(mask, MARROW_PLATEAU_ROW), mask, MARROW)
 		_plateau(Vector2i(mask, BONEDUST_PLATEAU_ROW), mask, BONEDUST)
 		_plateau(Vector2i(mask, VEINRED_PLATEAU_ROW), mask, VEINRED)
+		_grass(mask, CLOUDMOSS_ROW, CLOUDMOSS)
+		_grass(mask, STORMSLATE_ROW, STORMSLATE)
+		_grass(mask, GILDGRASS_ROW, GILDGRASS)
+		_plateau(Vector2i(mask, CLOUDMOSS_PLATEAU_ROW), mask, CLOUDMOSS)
+		_plateau(Vector2i(mask, STORMSLATE_PLATEAU_ROW), mask, STORMSLATE)
 	for theme: String in THEMES:
 		_paint_theme(theme)
 

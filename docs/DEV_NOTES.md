@@ -977,6 +977,47 @@ weak spots, and ideas not yet done. Update it when you finish a feature (alongsi
     - Weak: the map and the enemies are the Lantern's and the Firebox's under new names and colors; the armor
       too (the Lantern's shapes, recolored). The Stowaway's glass head reads as a plain blue ball. Music not
       tuned by ear.
+83. **The Skyfold** (2026-12-28), user: "push and continue". Levels 32–50, the twelfth land and the first of the
+    three to 50, with the first tier 6 gear. Its dungeons and its raid (the Eye of the Storm) come next.
+    - Five islands held up in the sky, joined by rope bridges (`PIERS`) over open air. Kitewharf (shop "Lofting &
+      Line", Hal Teague's forge, Tanner Wynn's workbench, Herbalist Linnet's cauldron, Harbormaster Quill) on the
+      lowest island around the Tether, the rope that moors it to the sea; the ship is the Updraft. The Kite Isles
+      (32–35, kites on the turf, Kitemaster Oriel), the Cloud Gardens (35–38, orchards on cloudmoss, Gardener
+      Bryony), the Tempest Stair (39–42, stormslate and lightning rods, Rodwarden Kestrel), Zenith (43–46, gilded
+      grass under a sun that never sets, Sunkeeper Aurel, the Zenith Gate) and the Open Blue (47–50, the last
+      islands, Edgewatcher Sabine at the Last Post). On the chart in the bottom right, with ships to Giantsfall,
+      the Amberlands and the Brass Reach.
+    - **The atlas is 32 columns wide now** (`build_art.gd` SHEET 32×512, 512×8192 px): it had no rows left. The
+      Skyfold's art is in columns 16–31 (herbs, fish, dishes and zephyrite in rows 185–187, weapons in 472–474,
+      armor icons in 475–477); the tileset still makes terrain from columns 0–15 only. Ground: cloudmoss (389,
+      plateau 390, cliff `cloudrock`), stormslate (391, plateau 303, cliff `stormrock`), gildgrass (407).
+    - **The sky** is water with its own row (277, layout `SEA_ROW`; `land_builder._split_water` reads it), pale
+      and flat, so you cannot walk off the edge. The first try had two white streaks in every sky tile; one tile
+      repeated over the whole sky read as a lake. They went, and a new weather layer came in instead:
+      `ZoneData.clouds` → `ZoneClouds` (shader `zone_clouds.gdshader`), big slow cloud shadows that drift over
+      islands and sky by day, mixed per region like the snow and the sea.
+    - Enemies (16, `sky.txt`, recolors of Giantsfall's by `.tmp/sky2/enemies.py`, stats ×1.04 a level): kite
+      reaver 32, gustwing 33, thistle beetle 34, windwright 35 (caster), mistfox 36 (skinnable), cloudling 37,
+      bloomwarden 38 (caster), storm goat 39 (skinnable), stormcrow 40, rodkeeper 41 (caster), sunmite 43,
+      gildhawk 44, sunwarden 45 (elite), zephyr 47, driftray 48, windcaller 49 (caster). Five of them float.
+      Enemy sheet now 225 rows.
+    - Gear (`sky_items.gd`, 79 pieces of tier 6: 36 weapons, 43 armor; `GearLooksSky`, `gear_sky.txt`): flat
+      stats ×1.55 and percents ×1.25 of the Brass Reach's tables. `GearTiers.LAST_LEVEL` already ended tier 6 at
+      50, so Zenith and the Open Blue (43+) drop tier 6 (`gear_sky`), the Kite Isles tier 4 and the Gardens and
+      the Stair tier 5. The first build kept `TIER = 5` from the copied script: the bot found the new axe at
+      level 34; fixed before anything else.
+    - Trades: zephyrite (Mining 43, gem windglass, bar at Smithing 43), skystone; herbs windthistle, cloudbloom,
+      stormcap, gildpetal, skybell (Herbalism 39–47), two potions (cloud tonic, sunlit draught, from 42); fish
+      kitefin, cloud carp, storm pike, sunscale; four dishes; mistfox pelt and goat fleece; five seeds; a garden
+      plot. 18 quests from Quill, Teague, Wynn, Linnet and the five villages.
+    - Music: `kitewharf` (harp and flute in D, three to the bar), `cloud_gardens` (slow bells and flute, also
+      Zenith's) and `open_blue` (far-thunder drums and horn in E minor, also the Stair's).
+    - Bot, 120 s, no deaths, no errors, warrior and mage in each region: xp_min kite (lv34) 487/437, cloud (37)
+      961/1287, tempest (41) 1222/1560, zenith (45) 1226/2179, blue (49) 1729/2312; 17–48 kills.
+    - Weak: every enemy is a recolor again, and the map is Giantsfall's way of building (islands from coasts,
+      the town painter copied from Knucklebay's). The island edges are a grass shore over sky, not a rock
+      underside, so they still look a bit like lake shores. Three fishing boxes are too small (build warnings).
+      Music not tuned by ear.
 
 ## Design decisions and why
 - **Crafting** (`tools/content/craft_content.gd`):
@@ -1350,6 +1391,8 @@ slams, and the ranger never beat it on what potions were left. The Drain's rows 
 are from before that easing (the mage was run again: 37 s).
 
 ## Known issues / weak spots
+- The Skyfold: only bots have played it and the music was not heard by ear. Island edges read a bit like lake
+  shores (no rock underside under them); three of its fishing boxes are smaller than asked.
 - The Unsinkable and the Drain: only bots have played them, and their music was not heard by ear. The ranger at the
   Long Thirst still loses often once its potions are gone.
 - The Breathing Hole and the Long Winter: only bots have played them, and their music was not heard by ear. The
@@ -1458,7 +1501,7 @@ are from before that easing (the mage was run again: 37 s).
   --enable-unsafe-swiftshader --use-angle=swiftshader --virtual-time-budget=60000 --screenshot=...`.
   WebGL refuses textures past its max size (8192 on SwiftShader and many laptops, 16384 on most desktop
   GPUs): `world_atlas.png` is 256x8192 at 16x512 slots, right at the limit, so it must not grow taller;
-  widen it to 32 columns instead.
+  it is 32 columns wide since the Skyfold (512x8192).
 - Integration tests instance real scenes (`add_child_autofree`) and drive input with
   `Input.parse_input_event`.
 - When a bot or test misbehaves, trace positions per frame before changing game code. Several

@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="RecipeBook" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="1_qxx4v"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/sky_brew_marrow_tonic.tres" id="2_2rc6g"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/sky_brew_cloud_tonic.tres" id="3_e0c1j"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/sky_brew_heartbeat_draught.tres" id="4_vdeyo"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/sky_brew_sunlit_draught.tres" id="5_kx3d5"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_book.gd" id="6_8aene"]
+
+[resource]
+script = ExtResource("6_8aene")
+id = &"sky_cauldron"
+display_name = "Herbalist Linnet's Cauldron"
+skill = &"alchemy"
+greeting = "Lid on. Always the lid on, up here, or the wind has your brew."
+recipes = Array[ExtResource("1_qxx4v")]([ExtResource("2_2rc6g"), ExtResource("3_e0c1j"), ExtResource("4_vdeyo"), ExtResource("5_kx3d5")])

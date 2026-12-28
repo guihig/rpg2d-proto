@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_eeobf"]
+[ext_resource type="Resource" path="res://data/items/zephyrite_bar.tres" id="2_e0a7w"]
+[ext_resource type="Resource" path="res://data/items/windglass.tres" id="3_n70ke"]
+[ext_resource type="Resource" path="res://data/items/spinel.tres" id="4_wt7l7"]
+[ext_resource type="Resource" path="res://data/items/halcyon_plate.tres" id="5_bl01q"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_7du04"]
+
+[sub_resource type="Resource" id="Resource_wbrfk"]
+script = ExtResource("1_eeobf")
+item = ExtResource("2_e0a7w")
+count = 4
+
+[sub_resource type="Resource" id="Resource_foa7e"]
+script = ExtResource("1_eeobf")
+item = ExtResource("3_n70ke")
+
+[sub_resource type="Resource" id="Resource_taslv"]
+script = ExtResource("1_eeobf")
+item = ExtResource("4_wt7l7")
+
+[resource]
+script = ExtResource("6_7du04")
+id = &"sky_halcyon_plate"
+output = ExtResource("5_bl01q")
+ingredients = Array[ExtResource("1_eeobf")]([SubResource("Resource_wbrfk"), SubResource("Resource_foa7e"), SubResource("Resource_taslv")])
+gold_cost = 8400
+skill_level = 46
+xp = 7600

@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_k183g"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_vhxgo"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_35t2c"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_p7wwy"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ejo70"]
+atlas = ExtResource("2_vhxgo")
+region = Rect2(384, 7632, 16, 16)
+
+[sub_resource type="Resource" id="Resource_fek05"]
+script = ExtResource("3_35t2c")
+stat = &"magic"
+flat = 19.0
+
+[sub_resource type="Resource" id="Resource_i5kfo"]
+script = ExtResource("3_35t2c")
+stat = &"defense"
+flat = 31.0
+
+[sub_resource type="Resource" id="Resource_g1huv"]
+script = ExtResource("3_35t2c")
+stat = &"max_hp"
+flat = 39.0
+
+[resource]
+script = ExtResource("4_p7wwy")
+slot = 7
+modifiers = Array[ExtResource("3_35t2c")]([SubResource("Resource_fek05"), SubResource("Resource_i5kfo"), SubResource("Resource_g1huv")])
+affix_pool = ExtResource("1_k183g")
+look = &"starweave_leggings"
+tier = 6
+id = &"starweave_leggings"
+display_name = "Starweave Leggings"
+icon = SubResource("AtlasTexture_ejo70")
+rarity = 3
+value = 900
+description = "They hang still, even in a gale."

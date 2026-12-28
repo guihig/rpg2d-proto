@@ -3,16 +3,16 @@
 [ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="1_h1sih"]
 [ext_resource type="Script" path="res://src/items/item_data.gd" id="2_6ld2i"]
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_wxhoj"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_h1sih"]
 atlas = ExtResource("1_h1sih")
-region = Rect2(208, 2336, 16, 16)
+region = Rect2(304, 2976, 16, 16)
 
 [resource]
 script = ExtResource("2_6ld2i")
 id = &"sunscale"
 display_name = "Sunscale"
-icon = SubResource("AtlasTexture_wxhoj")
-rarity = 2
+icon = SubResource("AtlasTexture_h1sih")
+rarity = 3
 stack_size = 99
-value = 55
-description = "The palm pools' only coin."
+value = 480
+description = "Gold all over. It has never seen night and does not want to."

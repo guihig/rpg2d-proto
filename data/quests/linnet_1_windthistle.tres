@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_i22re"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_onslc"]
+[ext_resource type="Resource" path="res://data/items/marrow_tonic.tres" id="3_5ysck"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="4_q7r7n"]
+
+[sub_resource type="Resource" id="Resource_p27g4"]
+script = ExtResource("1_i22re")
+kind = 1
+target = &"windthistle"
+count = 5
+label = "Windthistle"
+
+[resource]
+script = ExtResource("4_q7r7n")
+id = &"linnet_1_windthistle"
+title = "Before It Lets Go"
+giver = "Herbalist Linnet"
+objectives = Array[ExtResource("1_i22re")]([SubResource("Resource_p27g4")])
+offer_lines = PackedStringArray("Windthistle seeds never land. They just go round the Skyfold, forever.", "Pick it before it lets go of them. Five, Herbalism 39. Hold your breath.")
+reminder_lines = PackedStringArray("Five windthistle from the Kite Isles. Herbalism 39.")
+complete_lines = PackedStringArray("Every seed still on. You\'ve a light hand. Here, a tonic of it.")
+reward_gold = 1100
+reward_xp = 4000
+reward_items = Array[ExtResource("2_onslc")]([ExtResource("3_5ysck"), ExtResource("3_5ysck")])
+reward_gear_tier = 5

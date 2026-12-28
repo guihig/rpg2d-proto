@@ -137,6 +137,32 @@ const GIANT_FISH: Array[Array] = [
 	[&"pulsefin", "Pulsefin", 3, 420, "It swims in time with the heart. Everything here does."],
 ]
 const GIANT_ROW: int = 186
+## The Skyfold's, from column SKY_COLUMN of GIANT_ROW.
+const SKY_FISH: Array[Array] = [
+	[
+		&"kitefin",
+		"Kitefin",
+		2,
+		290,
+		"Its fins are as wide as a kite's. In a high wind it leaves the pond."
+	],
+	[
+		&"cloud_carp",
+		"Cloud Carp",
+		2,
+		330,
+		"White and soft and nearly see-through. It swims in rain that never fell."
+	],
+	[&"storm_pike", "Storm Pike", 3, 400, "It strikes like lightning, and it is charged like it."],
+	[
+		&"sunscale",
+		"Sunscale",
+		3,
+		480,
+		"Gold all over. It has never seen night and does not want to."
+	],
+]
+const SKY_COLUMN: int = 16
 ## Water -> [fish, fishing level, xp, weight next to the main fish's 100, always fights,
 ## strength, only at night].
 const ALSO: Dictionary[StringName, Array] = {
@@ -296,6 +322,7 @@ const TIDE: Vector2i = Vector2i(80, 170)
 const DUSK: Vector2i = Vector2i(100, 210)
 const BRASS: Vector2i = Vector2i(130, 260)
 const GIANT: Vector2i = Vector2i(150, 290)
+const SKY: Vector2i = Vector2i(170, 320)
 ## [id, fish, fishing level, xp, chance of a fight, strength, gem, gold, bag, light]
 const WATERS: Array[Array] = [
 	[&"fish_dace", &"meadow_dace", 1, 10, BIG_CHANCE, 1.0, &"garnet", HOME, &"linen_pouch"],
@@ -361,6 +388,10 @@ const WATERS: Array[Array] = [
 	[&"fish_mooreel", &"moor_eel", 31, 560, 0.25, 2.5, &"spinel", GIANT, &"delvers_pack"],
 	[&"fish_sockettrout", &"socket_trout", 34, 660, 0.25, 2.7, &"spinel", GIANT, &"delvers_pack"],
 	[&"fish_pulsefin", &"pulsefin", 37, 760, 1.0, 3.0, &"spinel", GIANT, &"delvers_pack"],
+	[&"fish_kitefin", &"kitefin", 38, 860, 0.2, 3.1, &"spinel", SKY, &"delvers_pack"],
+	[&"fish_cloudcarp", &"cloud_carp", 41, 960, 0.25, 3.3, &"spinel", SKY, &"delvers_pack"],
+	[&"fish_stormpike", &"storm_pike", 44, 1060, 1.0, 3.5, &"windglass", SKY, &"delvers_pack"],
+	[&"fish_sunscale", &"sunscale", 47, 1180, 0.25, 3.7, &"windglass", SKY, &"delvers_pack"],
 ]
 ## A soft light where it is dark: water -> color.
 const GLOW: Dictionary[StringName, Color] = {
@@ -515,6 +546,8 @@ func build_items(items: Dictionary[StringName, ItemData]) -> void:
 		_build_fish(items, BRASS_FISH[i], i, BRASS_ROW)
 	for i: int in GIANT_FISH.size():
 		_build_fish(items, GIANT_FISH[i], i, GIANT_ROW)
+	for i: int in SKY_FISH.size():
+		_build_fish(items, SKY_FISH[i], SKY_COLUMN + i, GIANT_ROW)
 
 
 func build_waters(items: Dictionary[StringName, ItemData]) -> void:

@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_l6kyo"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_87feg"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_ne535"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_avsh7"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o8nev"]
+atlas = ExtResource("2_87feg")
+region = Rect2(448, 7568, 16, 16)
+
+[sub_resource type="Resource" id="Resource_cxcrj"]
+script = ExtResource("3_ne535")
+stat = &"attack"
+flat = 90.0
+
+[sub_resource type="Resource" id="Resource_ishlj"]
+script = ExtResource("3_ne535")
+stat = &"move_speed"
+percent = 0.046
+
+[sub_resource type="Resource" id="Resource_1dfby"]
+script = ExtResource("3_ne535")
+stat = &"crit_chance"
+flat = 0.062
+
+[resource]
+script = ExtResource("4_avsh7")
+weapon_type = &"spear"
+modifiers = Array[ExtResource("3_ne535")]([SubResource("Resource_cxcrj"), SubResource("Resource_ishlj"), SubResource("Resource_1dfby")])
+affix_pool = ExtResource("1_l6kyo")
+tier = 6
+id = &"sunspear"
+display_name = "Sunspear"
+icon = SubResource("AtlasTexture_o8nev")
+rarity = 3
+value = 900
+description = "A ray of Zenith's sun, held still long enough to put a handle on."

@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_qshte"]
+[ext_resource type="Resource" path="res://data/items/zephyrite_bar.tres" id="2_n1570"]
+[ext_resource type="Resource" path="res://data/items/windglass.tres" id="3_agurw"]
+[ext_resource type="Resource" path="res://data/items/spinel.tres" id="4_8klrq"]
+[ext_resource type="Resource" path="res://data/items/zenith_edge.tres" id="5_67kyu"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_7yu5r"]
+
+[sub_resource type="Resource" id="Resource_lceki"]
+script = ExtResource("1_qshte")
+item = ExtResource("2_n1570")
+count = 4
+
+[sub_resource type="Resource" id="Resource_x78uv"]
+script = ExtResource("1_qshte")
+item = ExtResource("3_agurw")
+
+[sub_resource type="Resource" id="Resource_6d8jm"]
+script = ExtResource("1_qshte")
+item = ExtResource("4_8klrq")
+
+[resource]
+script = ExtResource("6_7yu5r")
+id = &"sky_zenith_edge"
+output = ExtResource("5_67kyu")
+ingredients = Array[ExtResource("1_qshte")]([SubResource("Resource_lceki"), SubResource("Resource_x78uv"), SubResource("Resource_6d8jm")])
+gold_cost = 8400
+skill_level = 46
+xp = 7600

@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_sfewm"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_uuftx"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_6xs3v"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_s4j0a"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2qtxp"]
+atlas = ExtResource("2_uuftx")
+region = Rect2(336, 7600, 16, 16)
+
+[sub_resource type="Resource" id="Resource_mx3vf"]
+script = ExtResource("3_6xs3v")
+stat = &"defense"
+flat = 14.0
+
+[sub_resource type="Resource" id="Resource_qnfk3"]
+script = ExtResource("3_6xs3v")
+stat = &"attack"
+flat = 8.0
+
+[sub_resource type="Resource" id="Resource_0op63"]
+script = ExtResource("3_6xs3v")
+stat = &"crit_chance"
+flat = 0.031
+
+[resource]
+script = ExtResource("4_s4j0a")
+slot = 3
+modifiers = Array[ExtResource("3_6xs3v")]([SubResource("Resource_mx3vf"), SubResource("Resource_qnfk3"), SubResource("Resource_0op63")])
+affix_pool = ExtResource("1_sfewm")
+look = &"kiterunner_cap"
+tier = 6
+id = &"kiterunner_cap"
+display_name = "Kiterunner's Cap"
+icon = SubResource("AtlasTexture_2qtxp")
+rarity = 1
+value = 120
+description = "Tied under the chin. Everyone who didn't tie it has lost one."

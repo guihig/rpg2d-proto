@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ZoneData" format=3]
+
+[ext_resource type="Script" path="res://src/world/overworld/zone_data.gd" id="1_nntci"]
+
+[resource]
+script = ExtResource("1_nntci")
+id = &"tempest_stair"
+display_name = "The Tempest Stair"
+hearts = PackedVector3Array(124, 0, 40, 150, -12, 26, 110, 22, 24)
+label = Vector2i(126, 28)
+level_min = 39
+level_max = 42
+tint = Color(0.84, 0.88, 0.98, 1)
+fog = 0.12
+clouds = 1.0

@@ -132,7 +132,7 @@ by `tools/build_test_room.gd`. After changing tiles, rebuild the maps that use t
 ## Scenery sheet (outdoor trees, rocks, plants, caves, cliffs)
 `assets/tilesets/scenery.png` (512×4160) is its own sheet, the tileset's source 1, so it can
 change without touching the atlas. Drawn by `tools/content/art_scenery.gd` (trees) and
-`art_scenery_props.gd` (the rest), and `art_scenery_amber.gd` for the desert, `art_scenery_harbor.gd` for Midwater, `art_scenery_skerry.gd` for the Skerrows, `art_scenery_marches.gd` for the Russet Marches, `art_scenery_rime.gd` for the Rimelands, `art_scenery_tide.gd` for the Undertide, `art_scenery_dusk.gd` for the Duskmere, `art_scenery_brass.gd` for the Brass Reach (rows 224–259), `art_scenery_giant.gd` for Giantsfall (rows 260–291; its cliffs `ribrock` and `veinrock` beside the Heart), `art_scenery_maw.gd` for the Greenmaw (from row 80 of the sheet); slots, sizes and kinds are in `scenery_sheet.gd`; colors are
+`art_scenery_props.gd` (the rest), and `art_scenery_amber.gd` for the desert, `art_scenery_harbor.gd` for Midwater, `art_scenery_skerry.gd` for the Skerrows, `art_scenery_marches.gd` for the Russet Marches, `art_scenery_rime.gd` for the Rimelands, `art_scenery_tide.gd` for the Undertide, `art_scenery_dusk.gd` for the Duskmere, `art_scenery_brass.gd` for the Brass Reach (rows 224–259), `art_scenery_giant.gd` for Giantsfall (rows 260–291; its cliffs `ribrock` and `veinrock` beside the Heart), `art_scenery_sky.gd` for the Skyfold (rows 292–316, cliff `cloudrock`), `art_scenery_maw.gd` for the Greenmaw (from row 80 of the sheet); slots, sizes and kinds are in `scenery_sheet.gd`; colors are
 named ramps (`leaf0`–`leaf5`…) in `assets/_source/scenery.gpl`, also used by the outdoor ground
 and water.
 - **Look:** pixel art with a cartoon shape. Crowns are piles of round lobes, shingled with leaf
@@ -292,9 +292,13 @@ Slots kept the roles of the old placeholder atlas, so maps and scenes didn't mov
 | row 503 | its weapons |
 | rows 504–511 | Giantsfall's ground: fellgrass (504/509), marrow (505), bonedust (506), veinred (507) and their plateaus (508, 510–511; veinred's is row 184) (`art_terrain.gd`) |
 
-**The atlas is 16×512 = 256×8192 px and must not grow taller** (browsers on many GPUs drop textures past
-8192). New art goes in free rows (277, 303, 389–391, 407 were empty after the Beating Dark) or the sheet
-widens to 32 columns.
+**The atlas is 32×512 = 512×8192 px and must not grow taller** (browsers on many GPUs drop textures past
+8192). It went to 32 columns for the Skyfold, when rows 277, 303, 389–391 and 407 (the last free ones) were
+used. Columns 16–31 are free in most rows; the tileset (`build_test_room.gd`) only makes terrain from
+columns 0–15, so ground tiles stay on the left half. The Skyfold: the sky (277), cloudmoss (389, plateau 390),
+stormslate (391, plateau 303), gildgrass (407); herbs, potions, pelt, fleece, skystone, windglass (185, columns
+16–31), fish, seeds, dishes (186), zephyrite (187) (`art/sky.txt`); tier 6 weapons in 472–474 and armor icons
+(`GearLooksSky`, `heroes/gear_sky.txt`) in 475–477, all from column 16.
 
 **Homes** (`assets/sprites/home.png`): the three houses, room tiles, furniture and trophy frames, painted by
 `tools/content/art_home.gd` in build_art; regions in `HomeSheet` (`src/home/home_sheet.gd`).

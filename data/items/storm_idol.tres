@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_v4f21"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_oqx26"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_wd4tr"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_s7ce8"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cr0yt"]
+atlas = ExtResource("2_oqx26")
+region = Rect2(304, 7568, 16, 16)
+
+[sub_resource type="Resource" id="Resource_4npaj"]
+script = ExtResource("3_wd4tr")
+stat = &"magic"
+flat = 68.0
+
+[sub_resource type="Resource" id="Resource_sg0b4"]
+script = ExtResource("3_wd4tr")
+stat = &"defense"
+flat = 25.0
+
+[sub_resource type="Resource" id="Resource_ti0gt"]
+script = ExtResource("3_wd4tr")
+stat = &"max_hp"
+flat = 39.0
+
+[resource]
+script = ExtResource("4_s7ce8")
+weapon_type = &"totem"
+modifiers = Array[ExtResource("3_wd4tr")]([SubResource("Resource_4npaj"), SubResource("Resource_sg0b4"), SubResource("Resource_ti0gt")])
+affix_pool = ExtResource("1_v4f21")
+tier = 6
+id = &"storm_idol"
+display_name = "Storm Idol"
+icon = SubResource("AtlasTexture_cr0yt")
+rarity = 2
+value = 360
+description = "A little god of the Stair carved in slate. It is in a temper."

@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_wuw3d"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_wtdpk"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_qfk7g"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_wujxy"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d7mxp"]
+atlas = ExtResource("2_wtdpk")
+region = Rect2(448, 7616, 16, 16)
+
+[sub_resource type="Resource" id="Resource_tdpa6"]
+script = ExtResource("3_qfk7g")
+stat = &"defense"
+flat = 45.0
+
+[sub_resource type="Resource" id="Resource_7rhqg"]
+script = ExtResource("3_qfk7g")
+stat = &"attack"
+flat = 14.0
+
+[sub_resource type="Resource" id="Resource_q40xb"]
+script = ExtResource("3_qfk7g")
+stat = &"max_hp"
+flat = 39.0
+
+[resource]
+script = ExtResource("4_wujxy")
+slot = 4
+modifiers = Array[ExtResource("3_qfk7g")]([SubResource("Resource_tdpa6"), SubResource("Resource_7rhqg"), SubResource("Resource_q40xb")])
+affix_pool = ExtResource("1_wuw3d")
+look = &"halcyon_pauldrons"
+tier = 6
+id = &"halcyon_pauldrons"
+display_name = "Halcyon Pauldrons"
+icon = SubResource("AtlasTexture_d7mxp")
+rarity = 3
+value = 900
+description = "Wings of gold at the shoulder. They are only for show, mostly."

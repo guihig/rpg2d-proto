@@ -74,6 +74,12 @@ const PLACES: Dictionary[StringName, Array] = {
 	&"marrowmoor": [&"marsh", &"night", &"grass"],
 	&"skullcap": [&"ridge", &"ridge", &"stone"],
 	&"heartpit": [&"deep", &"deep", &"grass"],
+	&"kitewharf": [&"ridge", &"night", &"stone"],
+	&"kite_isles": [&"ridge", &"night", &"grass"],
+	&"cloud_gardens": [&"meadow", &"night", &"grass"],
+	&"tempest_stair": [&"blizzard", &"ridge", &"stone"],
+	&"zenith": [&"ridge", &"ridge", &"grass"],
+	&"open_blue": [&"ridge", &"night", &"grass"],
 	&"home": [&"meadow", &"night", &"wood"],
 	&"burrows": [&"cave", &"cave", &"stone"],
 	&"hollow": [&"cave", &"cave", &"stone"],
@@ -121,6 +127,9 @@ const SHARED: Dictionary[StringName, StringName] = {
 	&"idle_works": &"smokeflats",
 	&"ribgate": &"knucklebay",
 	&"skullcap": &"heartpit",
+	&"kite_isles": &"kitewharf",
+	&"zenith": &"cloud_gardens",
+	&"tempest_stair": &"open_blue",
 }
 ## Regions that keep their own music at night (they are dark enough by day).
 const OWN_NIGHTS: Array[StringName] = [

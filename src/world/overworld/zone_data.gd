@@ -25,6 +25,8 @@ extends Resource
 @export var snow: float = 0.0
 ## Light that falls through a sea overhead, and bubbles (0 = none). Mixed like the tint.
 @export var sea: float = 0.0
+## Shadows of clouds going by (0 = none). Mixed like the tint.
+@export var clouds: float = 0.0
 ## How far the sun stays down whatever the hour (0 = the clock decides, 1 = always
 ## night, as in the Duskmere). Mixed like the tint.
 @export var dusk: float = 0.0

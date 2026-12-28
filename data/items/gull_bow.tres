@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_1erw0"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_5ar2l"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_ej4ik"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_8f1tp"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_oe4kk"]
+atlas = ExtResource("2_5ar2l")
+region = Rect2(400, 7552, 16, 16)
+
+[sub_resource type="Resource" id="Resource_kihn4"]
+script = ExtResource("3_ej4ik")
+stat = &"crit_chance"
+flat = 0.031
+
+[resource]
+script = ExtResource("4_8f1tp")
+slot = 9
+weapon_type = &"bow"
+modifiers = Array[ExtResource("3_ej4ik")]([SubResource("Resource_kihn4")])
+shot_damage = 33
+affix_pool = ExtResource("1_1erw0")
+tier = 6
+id = &"gull_bow"
+display_name = "Gull Bow"
+icon = SubResource("AtlasTexture_oe4kk")
+rarity = 1
+value = 120
+description = "White and curved like a gull's wing. The arrows scream like one."

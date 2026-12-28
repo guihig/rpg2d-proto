@@ -3,7 +3,7 @@ extends RefCounted
 ## blended "dual grid" terrain (see art_terrain.gd), one variant each:
 ##   row 24: water, row 37: bog water (Mirefen), row 39: lava (Ashen Ridge),
 ##   row 171: the Gullet's bile, 225: the Honeyed Door's honey, 226: the Rootvault's sap,
-##   289: the Crownless Hall's wine.
+##   289: the Crownless Hall's wine, 277: open sky under the Skyfold's islands.
 ## Row 94: the boards of a pier (2), the posts under it, packed desert earth (2).
 ## A wet earth bank, a dark lip below the north shore, a light line along the
 ## others. Trees, rocks and plants are in art_scenery.gd; small props (fences,
@@ -18,6 +18,7 @@ const BILE_ROW: int = 171
 const HONEY_ROW: int = 225
 const SAP_ROW: int = 226
 const WINE_ROW: int = 289
+const SKY_ROW: int = 277
 const BOARDS_ROW: int = 94
 ## Bank shadow, shallow rim, open water, ripple (scenery.gpl).
 const WATER_KEYS: Array[String] = ["water0", "water3", "water2", "water4"]
@@ -27,6 +28,8 @@ const BILE_KEYS: Array[String] = ["bile0", "bile1", "bile2", "bile3"]
 const HONEY_KEYS: Array[String] = ["honey0", "honey1", "honey2", "honey3"]
 const SAP_KEYS: Array[String] = ["sap0", "sap1", "sap2", "sap3"]
 const WINE_KEYS: Array[String] = ["wine0", "wine1", "wine2", "wine3"]
+## The island's underside (dark, earth), deep sky, sky, cloud (scenery.gpl).
+const SKY_KEYS: Array[String] = ["6", "7", "sky1", "sky2"]
 ## Ripples: x, y, length.
 const RIPPLES: Array[Vector3i] = [Vector3i(3, 5, 4), Vector3i(10, 12, 3)]
 
@@ -46,6 +49,7 @@ func paint() -> void:
 		_water(mask, HONEY_ROW, HONEY_KEYS)
 		_water(mask, SAP_ROW, SAP_KEYS)
 		_water(mask, WINE_ROW, WINE_KEYS)
+		_sky(mask)
 	for variant: int in 2:
 		_boards(variant)
 		_packed_earth(variant)
@@ -90,6 +94,26 @@ func _water(mask: int, row: int, keys: Array[String]) -> void:
 				for ripple: Vector3i in RIPPLES:
 					if y == ripple.y and x >= ripple.x and x < ripple.x + ripple.z:
 						key = keys[3]
+			_b.call(&"put", slot, x, y, key)
+
+
+## Open sky below an island's edge: under the north rim the island's underside of earth hangs
+## down a few pixels, further out the sky is lighter, with a wisp of cloud.
+func _sky(mask: int) -> void:
+	var slot: Vector2i = Vector2i(mask, SKY_ROW)
+	for y: int in TILE:
+		for x: int in TILE:
+			var f: float = _field(mask, x, y)
+			if f <= 0.5:
+				_b.call(&"put_color", slot, x, y, Color(0, 0, 0, 0))
+				continue
+			var key: String = SKY_KEYS[3]
+			if y >= 1 and _field(mask, x, y - 1) <= 0.5:
+				key = SKY_KEYS[1]
+			elif y >= 3 and _field(mask, x, y - 3) <= 0.5:
+				key = SKY_KEYS[0]
+			elif y >= 6 and _field(mask, x, y - 6) <= 0.5:
+				key = SKY_KEYS[2]
 			_b.call(&"put", slot, x, y, key)
 
 

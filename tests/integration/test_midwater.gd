@@ -67,7 +67,8 @@ func test_a_ship_opens_the_chart_of_this_harbor() -> void:
 	(world.get_node(^"World/Ferry") as Ferry).travel()
 	assert_true(chart.is_open())
 	assert_eq(
-		chart.ports(), [MID, Lands.HOME, &"russet_marches", &"undertide"] as Array[StringName]
+		chart.ports(),
+		[MID, Lands.HOME, &"russet_marches", &"undertide", &"skyfold"] as Array[StringName]
 	)
 	assert_false(chart.sail(AMBER), "you are already there")
 	chart.close()

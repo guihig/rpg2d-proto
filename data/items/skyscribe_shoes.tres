@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_8use3"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_wljya"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_uurqm"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_gxxjh"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5pvbe"]
+atlas = ExtResource("2_wljya")
+region = Rect2(400, 7616, 16, 16)
+
+[sub_resource type="Resource" id="Resource_lclw5"]
+script = ExtResource("3_uurqm")
+stat = &"magic"
+flat = 8.0
+
+[sub_resource type="Resource" id="Resource_lor4j"]
+script = ExtResource("3_uurqm")
+stat = &"defense"
+flat = 12.0
+
+[sub_resource type="Resource" id="Resource_wi3un"]
+script = ExtResource("3_uurqm")
+stat = &"move_speed"
+percent = 0.046
+
+[resource]
+script = ExtResource("4_gxxjh")
+slot = 8
+modifiers = Array[ExtResource("3_uurqm")]([SubResource("Resource_lclw5"), SubResource("Resource_lor4j"), SubResource("Resource_wi3un")])
+affix_pool = ExtResource("1_8use3")
+look = &"skyscribe_shoes"
+tier = 6
+id = &"skyscribe_shoes"
+display_name = "Skyscribe's Shoes"
+icon = SubResource("AtlasTexture_5pvbe")
+rarity = 2
+value = 360
+description = "Soft, for walking on maps."

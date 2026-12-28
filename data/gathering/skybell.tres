@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="GatherData" format=3]
+
+[ext_resource type="Resource" path="res://data/items/skybell.tres" id="1_ou0kc"]
+[ext_resource type="Resource" path="res://data/items/seed_skybell.tres" id="1_sfy5p"]
+[ext_resource type="Script" path="res://src/items/gathering/gather_data.gd" id="2_sfy5p"]
+
+[resource]
+script = ExtResource("2_sfy5p")
+id = &"skybell"
+display_name = "Skybell"
+item = ExtResource("1_ou0kc")
+skill_level = 47
+xp = 1200
+gem = ExtResource("1_sfy5p")
+gem_chance = 0.12
+region = Rect2(320, 2960, 16, 16)
+spent_region = Rect2(176, 480, 16, 16)

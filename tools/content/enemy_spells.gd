@@ -510,6 +510,30 @@ const SPELLS: Dictionary[StringName, Array] = {
 		["beat", "Beat", BOLTS, 1.6, 6.0, {"pattern": "pulse_beat"}],
 		["throb", "Throb", BOLTS, 1.0, 0.0, {"pattern": "pulse_throb"}],
 	],
+	&"windwright":
+	[
+		["retie", "Retie", MEND, 1.9, 9.0, {"heal_share": 0.6, "reach": 145.0}],
+		["gusts", "Gusts", BOLTS, 1.6, 6.0, {"pattern": "wright_gusts"}],
+		["wright_chip", "Chip", BOLTS, 1.0, 0.0, {"pattern": "wright_chip"}],
+	],
+	&"bloomwarden":
+	[
+		["pollinate", "Pollinate", MEND, 1.9, 9.0, {"heal_share": 0.6, "reach": 150.0}],
+		["pollen", "Pollen", BOLTS, 1.6, 6.0, {"pattern": "bloom_pollen"}],
+		["bloom_sigh", "Sigh", BOLTS, 1.0, 0.0, {"pattern": "bloom_sigh"}],
+	],
+	&"rodkeeper":
+	[
+		["ground_it", "Ground It", MEND, 1.9, 9.0, {"heal_share": 0.6, "reach": 150.0}],
+		["static", "Static", BOLTS, 1.6, 6.0, {"pattern": "rod_static"}],
+		["spark", "Spark", BOLTS, 1.0, 0.0, {"pattern": "rod_spark"}],
+	],
+	&"windcaller":
+	[
+		["second_wind", "Second Wind", MEND, 1.9, 9.0, {"heal_share": 0.6, "reach": 150.0}],
+		["gale", "Gale", BOLTS, 1.6, 6.0, {"pattern": "caller_gale"}],
+		["caller_gust", "Gust", BOLTS, 1.0, 0.0, {"pattern": "caller_gust"}],
+	],
 	&"foreman":
 	[
 		["wind_up", "Wind Up", MEND, 1.9, 9.0, {"heal_share": 0.6, "reach": 150.0}],

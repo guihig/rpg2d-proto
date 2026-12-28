@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_bbie2"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_n5k6i"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_gadvy"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_e0vhc"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_61pkv"]
+atlas = ExtResource("2_n5k6i")
+region = Rect2(256, 7552, 16, 16)
+
+[sub_resource type="Resource" id="Resource_eoa8e"]
+script = ExtResource("3_gadvy")
+stat = &"attack"
+flat = 59.0
+
+[resource]
+script = ExtResource("4_e0vhc")
+weapon_type = &"sword"
+modifiers = Array[ExtResource("3_gadvy")]([SubResource("Resource_eoa8e")])
+affix_pool = ExtResource("1_bbie2")
+tier = 6
+id = &"kite_cutter"
+display_name = "Kite Cutter"
+icon = SubResource("AtlasTexture_61pkv")
+rarity = 1
+value = 120
+description = "For cutting kite lines in a hurry. It has cut other things since."

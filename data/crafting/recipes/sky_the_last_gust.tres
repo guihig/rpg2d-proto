@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_0noeb"]
+[ext_resource type="Resource" path="res://data/items/zephyrite_bar.tres" id="2_6eliv"]
+[ext_resource type="Resource" path="res://data/items/windglass.tres" id="3_3w3nh"]
+[ext_resource type="Resource" path="res://data/items/spinel.tres" id="4_bjou3"]
+[ext_resource type="Resource" path="res://data/items/the_last_gust.tres" id="5_33uj1"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_t66w6"]
+
+[sub_resource type="Resource" id="Resource_2mpyt"]
+script = ExtResource("1_0noeb")
+item = ExtResource("2_6eliv")
+count = 4
+
+[sub_resource type="Resource" id="Resource_undyv"]
+script = ExtResource("1_0noeb")
+item = ExtResource("3_3w3nh")
+
+[sub_resource type="Resource" id="Resource_02e7d"]
+script = ExtResource("1_0noeb")
+item = ExtResource("4_bjou3")
+
+[resource]
+script = ExtResource("6_t66w6")
+id = &"sky_the_last_gust"
+output = ExtResource("5_33uj1")
+ingredients = Array[ExtResource("1_0noeb")]([SubResource("Resource_2mpyt"), SubResource("Resource_undyv"), SubResource("Resource_02e7d")])
+gold_cost = 8400
+skill_level = 46
+xp = 7600

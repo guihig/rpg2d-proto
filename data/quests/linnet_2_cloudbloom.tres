@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_oaoxm"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_b200b"]
+[ext_resource type="Resource" path="res://data/items/cloud_tonic.tres" id="3_g4m2b"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="4_1ympi"]
+
+[sub_resource type="Resource" id="Resource_cfdle"]
+script = ExtResource("1_oaoxm")
+kind = 1
+target = &"cloudbloom"
+count = 5
+label = "Cloudbloom"
+
+[resource]
+script = ExtResource("4_1ympi")
+id = &"linnet_2_cloudbloom"
+title = "Grown on Cloud"
+giver = "Herbalist Linnet"
+objectives = Array[ExtResource("1_oaoxm")]([SubResource("Resource_cfdle")])
+requires = Array[StringName]([&"linnet_1_windthistle"])
+offer_lines = PackedStringArray("Cloudbloom grows in the Gardens, north over the long bridge. It grows on cloud.", "It doesn\'t need soil, only damp. Five, Herbalism 41. Don\'t step where it grows.")
+reminder_lines = PackedStringArray("Five cloudbloom from the Cloud Gardens. Herbalism 41.")
+complete_lines = PackedStringArray("Still damp. Perfect. A cloud tonic for you; it goes down like rain.")
+reward_gold = 1400
+reward_xp = 4800
+reward_items = Array[ExtResource("2_b200b")]([ExtResource("3_g4m2b")])
+reward_gear_rarity = 2
+reward_gear_tier = 5

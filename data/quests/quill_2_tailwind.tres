@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_0fv0t"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_wcw27"]
+[ext_resource type="Resource" path="res://data/items/marrow_tonic.tres" id="3_ah05e"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="4_0uqve"]
+
+[sub_resource type="Resource" id="Resource_0i4xf"]
+script = ExtResource("1_0fv0t")
+kind = 2
+target = &"tailwind"
+label = "Reach Tailwind"
+
+[resource]
+script = ExtResource("4_0uqve")
+id = &"quill_2_tailwind"
+title = "Where the Kites Go Up"
+giver = "Harbormaster Quill"
+objectives = Array[ExtResource("1_0fv0t")]([SubResource("Resource_0i4xf")])
+requires = Array[StringName]([&"quill_1_reavers"])
+offer_lines = PackedStringArray("Oriel runs the kites at Tailwind. No kites have gone up in three days.", "Follow the Line Road south-east and see why. Take a coat; it\'s windy. It\'s always windy.")
+reminder_lines = PackedStringArray("South-east along the Line Road to Tailwind.")
+complete_lines = PackedStringArray("Grounded? All of them? ...Well. Oriel will tell you more than I can.")
+reward_gold = 880
+reward_xp = 3200
+reward_items = Array[ExtResource("2_wcw27")]([ExtResource("3_ah05e")])
+reward_gear_tier = 5

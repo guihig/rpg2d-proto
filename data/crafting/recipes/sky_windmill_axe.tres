@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_3ljx7"]
+[ext_resource type="Resource" path="res://data/items/skyiron_bar.tres" id="2_h0xou"]
+[ext_resource type="Resource" path="res://data/items/skystone.tres" id="3_322my"]
+[ext_resource type="Resource" path="res://data/items/obdurite_bar.tres" id="4_2dj0n"]
+[ext_resource type="Resource" path="res://data/items/windmill_axe.tres" id="5_l4w86"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_6t4bc"]
+
+[sub_resource type="Resource" id="Resource_nltpq"]
+script = ExtResource("1_3ljx7")
+item = ExtResource("2_h0xou")
+count = 3
+
+[sub_resource type="Resource" id="Resource_uhogj"]
+script = ExtResource("1_3ljx7")
+item = ExtResource("3_322my")
+count = 4
+
+[sub_resource type="Resource" id="Resource_vgrki"]
+script = ExtResource("1_3ljx7")
+item = ExtResource("4_2dj0n")
+
+[resource]
+script = ExtResource("6_6t4bc")
+id = &"sky_windmill_axe"
+output = ExtResource("5_l4w86")
+ingredients = Array[ExtResource("1_3ljx7")]([SubResource("Resource_nltpq"), SubResource("Resource_uhogj"), SubResource("Resource_vgrki")])
+gold_cost = 5600
+skill_level = 40
+xp = 5800

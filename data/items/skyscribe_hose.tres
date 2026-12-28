@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_bpmxh"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_t5x0t"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_qdf4g"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_hh6lj"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h4juo"]
+atlas = ExtResource("2_t5x0t")
+region = Rect2(384, 7616, 16, 16)
+
+[sub_resource type="Resource" id="Resource_vdcwx"]
+script = ExtResource("3_qdf4g")
+stat = &"magic"
+flat = 12.0
+
+[sub_resource type="Resource" id="Resource_g3u44"]
+script = ExtResource("3_qdf4g")
+stat = &"defense"
+flat = 25.0
+
+[sub_resource type="Resource" id="Resource_ngva5"]
+script = ExtResource("3_qdf4g")
+stat = &"max_hp"
+flat = 22.0
+
+[resource]
+script = ExtResource("4_hh6lj")
+slot = 7
+modifiers = Array[ExtResource("3_qdf4g")]([SubResource("Resource_vdcwx"), SubResource("Resource_g3u44"), SubResource("Resource_ngva5")])
+affix_pool = ExtResource("1_bpmxh")
+look = &"skyscribe_hose"
+tier = 6
+id = &"skyscribe_hose"
+display_name = "Skyscribe's Hose"
+icon = SubResource("AtlasTexture_h4juo")
+rarity = 2
+value = 360
+description = "For long walks with a map, and longer waits for the clouds to clear."

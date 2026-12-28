@@ -935,3 +935,54 @@ Columns: 6
 186 100  96	flesh3
 218 140 128	flesh4
 242 186 168	flesh5
+112 150 204	sky1
+150 196 236	sky2
+226 238 250	sky3
+ 44  60  58	cloudmoss0
+ 74 100  92	cloudmoss1
+110 140 124	cloudmoss2
+150 180 160	cloudmoss3
+190 214 196	cloudmoss4
+228 240 230	cloudmoss5
+ 30  34  46	stormslate0
+ 52  58  74	stormslate1
+ 78  86 104	stormslate2
+108 118 136	stormslate3
+142 152 168	stormslate4
+180 188 200	stormslate5
+ 52  44  20	gildgrass0
+ 92  80  30	gildgrass1
+140 122  40	gildgrass2
+186 164  56	gildgrass3
+222 200  90	gildgrass4
+246 232 150	gildgrass5
+ 40  46  64	cloudrock0
+ 76  86 110	cloudrock1
+118 130 156	cloudrock2
+160 172 196	cloudrock3
+200 210 228	cloudrock4
+236 242 250	cloudrock5
+ 60  76  80	cloudleaf0
+104 128 128	cloudleaf1
+150 176 170	cloudleaf2
+196 218 208	cloudleaf3
+228 240 232	cloudleaf4
+250 252 246	cloudleaf5
+ 20  32  40	stormleaf0
+ 32  56  64	stormleaf1
+ 46  84  86	stormleaf2
+ 70 114 108	stormleaf3
+104 148 132	stormleaf4
+150 184 160	stormleaf5
+ 26  44  84	skyleaf0
+ 40  72 130	skyleaf1
+ 62 108 172	skyleaf2
+ 96 148 208	skyleaf3
+140 190 236	skyleaf4
+196 226 250	skyleaf5
+ 92  22  30	kitecloth0
+164  44  44	kitecloth1
+216  82  60	kitecloth2
+236 140  76	kitecloth3
+246 196 104	kitecloth4
+252 232 170	kitecloth5

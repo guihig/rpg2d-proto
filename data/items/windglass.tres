@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="1_cixxn"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_mkwa3"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_v6g4x"]
+atlas = ExtResource("1_cixxn")
+region = Rect2(496, 2960, 16, 16)
+
+[resource]
+script = ExtResource("2_mkwa3")
+id = &"windglass"
+display_name = "Windglass"
+icon = SubResource("AtlasTexture_v6g4x")
+rarity = 3
+stack_size = 99
+value = 460
+description = "Clear glass with a wind caught inside. Hold it to your ear and it is still blowing."

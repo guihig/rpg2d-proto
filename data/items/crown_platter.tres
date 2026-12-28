@@ -36,5 +36,5 @@ display_name = "Crowned Platter"
 icon = SubResource("AtlasTexture_wayy6")
 rarity = 3
 stack_size = 10
-value = 210
+value = 720
 description = "Songs have been written about less."

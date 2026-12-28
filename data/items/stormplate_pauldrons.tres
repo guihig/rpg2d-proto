@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_aqbx5"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_h3gsn"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_rt0vl"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_aurry"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_v01u2"]
+atlas = ExtResource("2_h3gsn")
+region = Rect2(448, 7600, 16, 16)
+
+[sub_resource type="Resource" id="Resource_jypgq"]
+script = ExtResource("3_rt0vl")
+stat = &"defense"
+flat = 36.0
+
+[sub_resource type="Resource" id="Resource_r26ou"]
+script = ExtResource("3_rt0vl")
+stat = &"attack"
+flat = 8.0
+
+[resource]
+script = ExtResource("4_aurry")
+slot = 4
+modifiers = Array[ExtResource("3_rt0vl")]([SubResource("Resource_jypgq"), SubResource("Resource_r26ou")])
+affix_pool = ExtResource("1_aqbx5")
+look = &"stormplate_pauldrons"
+tier = 6
+id = &"stormplate_pauldrons"
+display_name = "Stormplate Pauldrons"
+icon = SubResource("AtlasTexture_v01u2")
+rarity = 2
+value = 360
+description = "Rain runs off them in sheets. So does most else."

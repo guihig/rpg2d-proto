@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_0o841"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_8gmum"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_2n8rw"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_hy1qs"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ly47w"]
+atlas = ExtResource("2_8gmum")
+region = Rect2(368, 7632, 16, 16)
+
+[sub_resource type="Resource" id="Resource_i3tk7"]
+script = ExtResource("3_2n8rw")
+stat = &"magic"
+flat = 34.0
+
+[sub_resource type="Resource" id="Resource_8bcit"]
+script = ExtResource("3_2n8rw")
+stat = &"defense"
+flat = 56.0
+
+[sub_resource type="Resource" id="Resource_wt3e2"]
+script = ExtResource("3_2n8rw")
+stat = &"max_hp"
+flat = 74.0
+
+[resource]
+script = ExtResource("4_hy1qs")
+slot = 5
+modifiers = Array[ExtResource("3_2n8rw")]([SubResource("Resource_i3tk7"), SubResource("Resource_8bcit"), SubResource("Resource_wt3e2")])
+affix_pool = ExtResource("1_0o841")
+look = &"starweave_robe"
+tier = 6
+id = &"starweave_robe"
+display_name = "Starweave Robe"
+icon = SubResource("AtlasTexture_ly47w")
+rarity = 3
+value = 900
+description = "Dark blue, with the stars in the right places. A scribe checked."

@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_whphv"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_fv8n1"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_2cpcv"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_1nsk5"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_aentb"]
+atlas = ExtResource("2_fv8n1")
+region = Rect2(368, 7616, 16, 16)
+
+[sub_resource type="Resource" id="Resource_tgyr8"]
+script = ExtResource("3_2cpcv")
+stat = &"magic"
+flat = 25.0
+
+[sub_resource type="Resource" id="Resource_2wv25"]
+script = ExtResource("3_2cpcv")
+stat = &"defense"
+flat = 39.0
+
+[sub_resource type="Resource" id="Resource_wxdou"]
+script = ExtResource("3_2cpcv")
+stat = &"max_hp"
+flat = 45.0
+
+[resource]
+script = ExtResource("4_1nsk5")
+slot = 5
+modifiers = Array[ExtResource("3_2cpcv")]([SubResource("Resource_tgyr8"), SubResource("Resource_2wv25"), SubResource("Resource_wxdou")])
+affix_pool = ExtResource("1_whphv")
+look = &"skyscribe_coat"
+tier = 6
+id = &"skyscribe_coat"
+display_name = "Skyscribe's Coat"
+icon = SubResource("AtlasTexture_aentb")
+rarity = 2
+value = 360
+description = "Ink-stained at the cuffs. The ink is the color of the sky."

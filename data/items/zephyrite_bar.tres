@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="1_mw7ic"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_2d1ac"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hucbv"]
+atlas = ExtResource("1_mw7ic")
+region = Rect2(320, 2992, 16, 16)
+
+[resource]
+script = ExtResource("2_2d1ac")
+id = &"zephyrite_bar"
+display_name = "Zephyrite Bar"
+icon = SubResource("AtlasTexture_hucbv")
+rarity = 3
+stack_size = 99
+value = 560
+description = "It weighs almost nothing and rings like a bell. The smiths hold it down to work it."

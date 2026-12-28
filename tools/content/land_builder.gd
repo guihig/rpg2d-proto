@@ -62,6 +62,8 @@ const CLIFF_LOOKS: Dictionary[int, StringName] = {
 	Terrain.MARROW_PLATEAU_ROW: &"ribrock",
 	Terrain.BONEDUST_PLATEAU_ROW: &"ribrock",
 	Terrain.VEINRED_PLATEAU_ROW: &"veinrock",
+	Terrain.CLOUDMOSS_PLATEAU_ROW: &"cloudrock",
+	Terrain.STORMSLATE_PLATEAU_ROW: &"stormrock",
 	Terrain.AUBURN_PLATEAU_ROW: &"marchrock",
 	Terrain.STUBBLE_PLATEAU_ROW: &"marchrock",
 	Terrain.CROWSOIL_PLATEAU_ROW: &"marchrock",
@@ -716,7 +718,9 @@ func _split_water() -> Array[Array]:
 		if not by_row.has(pools[cell]):
 			by_row[pools[cell]] = {}
 		by_row[pools[cell]][cell] = true
-	var out: Array[Array] = [["Water", open, Terrain.WATER_ROW, 1]]
+	var constants: Dictionary = (_layout.get_script() as GDScript).get_script_constant_map()
+	var sea_row: int = constants.get("SEA_ROW", Terrain.WATER_ROW)
+	var out: Array[Array] = [["Water", open, sea_row, 1]]
 	for row: int in by_row:
 		out.append(["Water%d" % row, by_row[row], row, 1])
 	return out
@@ -795,5 +799,6 @@ func _zone_data(entry: Dictionary) -> ZoneData:
 	zone.fog = entry.get("fog", 0.0)
 	zone.snow = entry.get("snow", 0.0)
 	zone.sea = entry.get("sea", 0.0)
+	zone.clouds = entry.get("clouds", 0.0)
 	zone.dusk = entry.get("dusk", 0.0)
 	return zone

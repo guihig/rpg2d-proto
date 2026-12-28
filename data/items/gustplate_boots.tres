@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_k5bxu"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_8lbqs"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_fy40e"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_cugmr"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i4h5v"]
+atlas = ExtResource("2_8lbqs")
+region = Rect2(320, 7600, 16, 16)
+
+[sub_resource type="Resource" id="Resource_48v4f"]
+script = ExtResource("3_fy40e")
+stat = &"defense"
+flat = 26.0
+
+[resource]
+script = ExtResource("4_cugmr")
+slot = 8
+modifiers = Array[ExtResource("3_fy40e")]([SubResource("Resource_48v4f")])
+affix_pool = ExtResource("1_k5bxu")
+look = &"gustplate_boots"
+tier = 6
+id = &"gustplate_boots"
+display_name = "Gustplate Boots"
+icon = SubResource("AtlasTexture_i4h5v")
+rarity = 1
+value = 120
+description = "Iron soles. Up here, that is a kindness."

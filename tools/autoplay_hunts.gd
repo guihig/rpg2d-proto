@@ -44,6 +44,11 @@ const HUNTS: Dictionary = {
 	"moor": [32, &"marrowmoor", &"WaystoneMirestead", 3],
 	"skull": [35, &"skullcap", &"WaystoneBrowhold", 3],
 	"pit": [38, &"heartpit", &"WaystonePulsewatch", 3],
+	"kite": [34, &"kite_isles", &"WaystoneTailwind", 3],
+	"cloud": [37, &"cloud_gardens", &"WaystoneCloudrest", 3],
+	"tempest": [41, &"tempest_stair", &"WaystoneRodholm", 3],
+	"zenith": [45, &"zenith", &"WaystoneSunstep", 3],
+	"blue": [49, &"open_blue", &"WaystoneDriftmoor", 3],
 }
 ## Hunts past level 9: the hero wears gear of the second tier.
 const SECOND_TIER: Array[String] = [
@@ -58,7 +63,11 @@ const FOURTH_TIER: Array[String] = [
 	"trench", "lamp", "moth", "shard", "hush", "cog", "smoke", "rib"
 ]
 ## And past 32, of the fifth.
-const FIFTH_TIER: Array[String] = ["works", "boiler", "moor", "skull", "pit"]
+const FIFTH_TIER: Array[String] = [
+	"works", "boiler", "moor", "skull", "pit", "kite", "cloud", "tempest"
+]
+## And past 41, of the sixth.
+const SIXTH_TIER: Array[String] = ["zenith", "blue"]
 ## "gather": Herbalism and Mining XP for the level a player would have by each zone
 ## (levels 1, 3, 5, 7, 9, 11, 13, 15, then the Skerrows; XpCurve.skill_xp_for_level).
 const GATHER_XP: Dictionary = {
@@ -102,6 +111,11 @@ const GATHER_XP: Dictionary = {
 	"moor": 40000,
 	"skull": 50000,
 	"pit": 60000,
+	"kite": 62000,
+	"cloud": 74000,
+	"tempest": 90000,
+	"zenith": 110000,
+	"blue": 130000,
 }
 ## Mode -> the scene of its land, unless that is the Hearthlands.
 const SCENES: Dictionary[String, Array] = {
@@ -114,11 +128,14 @@ const SCENES: Dictionary[String, Array] = {
 	"res://src/world/overworld/duskmere.tscn": ["lamp", "moth", "shard", "hush"],
 	"res://src/world/overworld/brass_reach.tscn": ["cog", "smoke", "works", "boiler"],
 	"res://src/world/overworld/giantsfall.tscn": ["rib", "moor", "skull", "pit"],
+	"res://src/world/overworld/skyfold.tscn": ["kite", "cloud", "tempest", "zenith", "blue"],
 }
 const HOME: String = "res://src/world/overworld/overworld.tscn"
 
 
 static func tier(mode: String) -> int:
+	if mode in SIXTH_TIER:
+		return 6
 	if mode in FIFTH_TIER:
 		return 5
 	if mode in FOURTH_TIER:

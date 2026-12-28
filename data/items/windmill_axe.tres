@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_auugg"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_nemlk"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_3grqx"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_d47gq"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jxlai"]
+atlas = ExtResource("2_nemlk")
+region = Rect2(272, 7552, 16, 16)
+
+[sub_resource type="Resource" id="Resource_c318m"]
+script = ExtResource("3_3grqx")
+stat = &"attack"
+flat = 64.0
+
+[sub_resource type="Resource" id="Resource_ln4np"]
+script = ExtResource("3_3grqx")
+stat = &"move_speed"
+percent = -0.031
+
+[resource]
+script = ExtResource("4_d47gq")
+weapon_type = &"axe"
+modifiers = Array[ExtResource("3_3grqx")]([SubResource("Resource_c318m"), SubResource("Resource_ln4np")])
+affix_pool = ExtResource("1_auugg")
+tier = 6
+id = &"windmill_axe"
+display_name = "Windmill Axe"
+icon = SubResource("AtlasTexture_jxlai")
+rarity = 1
+value = 120
+description = "The blade off a windmill sail, on a handle. It still wants to go round."

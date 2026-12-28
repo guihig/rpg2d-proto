@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_t5k57"]
+[ext_resource type="Resource" path="res://data/items/gildpetal.tres" id="2_nhdeg"]
+[ext_resource type="Resource" path="res://data/items/skybell.tres" id="3_2j3ok"]
+[ext_resource type="Resource" path="res://data/items/sunlit_draught.tres" id="4_t24n4"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="5_altct"]
+
+[sub_resource type="Resource" id="Resource_dl74l"]
+script = ExtResource("1_t5k57")
+item = ExtResource("2_nhdeg")
+count = 3
+
+[sub_resource type="Resource" id="Resource_rbnu0"]
+script = ExtResource("1_t5k57")
+item = ExtResource("3_2j3ok")
+count = 2
+
+[resource]
+script = ExtResource("5_altct")
+id = &"sky_brew_sunlit_draught"
+output = ExtResource("4_t24n4")
+output_count = 2
+ingredients = Array[ExtResource("1_t5k57")]([SubResource("Resource_dl74l"), SubResource("Resource_rbnu0")])
+gold_cost = 880
+skill = &"alchemy"
+skill_level = 45
+xp = 2200

@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_g7oj6"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_0evh5"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="3_72iv6"]
+
+[sub_resource type="Resource" id="Resource_6uddq"]
+script = ExtResource("1_g7oj6")
+target = &"kite_reaver"
+count = 8
+label = "Kite reavers grounded"
+
+[resource]
+script = ExtResource("3_72iv6")
+id = &"quill_1_reavers"
+title = "Cut Loose"
+giver = "Harbormaster Quill"
+objectives = Array[ExtResource("1_g7oj6")]([SubResource("Resource_6uddq")])
+offer_lines = PackedStringArray("Welcome to Kitewharf. You came up the Updraft; everyone does. Mind the edge.", "The kite reavers fly cut kites with knives on the lines. They cut ours for fun.", "Eight of them, east of town. Ground them. They come down slower than you\'d think.")
+reminder_lines = PackedStringArray("Eight kite reavers on the Kite Isles, east of town.")
+complete_lines = PackedStringArray("Eight. I watched the sky all morning and not one knife in it. Lovely.")
+reward_gold = 1000
+reward_xp = 3600
+reward_gear_rarity = 2
+reward_gear_tier = 5

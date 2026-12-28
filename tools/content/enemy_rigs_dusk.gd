@@ -209,4 +209,60 @@ const RIGS: Dictionary = {
 	&"pulsesinger":
 	{"kind": "folk", "motes": "qE", "sleeve": "900", "hand": "eE", "legs": "rR", "boots": "rR"},
 	&"clotmite": {"kind": "blob"},
+	# The Skyfold (sky.txt)
+	&"kite_reaver": {"kind": "folk", "sleeve": "bBB", "hand": "45", "legs": "K12", "boots": "Kb"},
+	&"gustwing": {"kind": "bat"},
+	&"thistle_beetle": {"kind": "crab", "legs": "gGh", "wide": 9},
+	&"windwright":
+	{"kind": "folk", "motes": "uw", "sleeve": "Bcu", "hand": "SD", "legs": "Bc", "boots": "2B"},
+	&"mistfox":
+	{
+		"kind": "beast",
+		"legs": "345",
+		"hip": 15,
+		"feet":
+		[
+			[[8, true, false], [14, false, false]],
+			[[8, false, false], [14, true, false]],
+			[[7, true, true], [15, false, true], [4, false, false], [13, true, false]],
+		],
+	},
+	&"cloudling": {"kind": "spirit", "motes": "ww", "claws": "", "tail": 1.0},
+	&"bloomwarden":
+	{"kind": "folk", "motes": "hH", "sleeve": "gGh", "hand": "Hh", "legs": "gG", "boots": "nm"},
+	&"storm_goat":
+	{
+		"kind": "beast",
+		"legs": "112",
+		"hip": 17,
+		"feet":
+		[
+			[[8, true, false], [15, false, false]],
+			[[8, false, false], [15, true, false]],
+			[[7, true, true], [14, false, true], [5, false, false], [12, true, false]]
+		]
+	},
+	&"stormcrow": {"kind": "bat"},
+	&"rodkeeper":
+	{"kind": "folk", "motes": "3w", "sleeve": "212", "hand": "DS", "legs": "21", "boots": "K2"},
+	&"sunmite": {"kind": "blob"},
+	&"gildhawk": {"kind": "bat"},
+	&"sunwarden":
+	{
+		"kind": "folk",
+		"sleeve": "yYz",
+		"hand": "zA",
+		"legs": "yY",
+		"boots": "yYz",
+		"leg": 3,
+		"arm": 3,
+		"shoulder_r": [Vector2i(4, 15), Vector2i(18, 15), Vector2i(10, 15)],
+		"shoulder_l": [Vector2i(18, 15), Vector2i(4, 15), Vector2i(13, 15)],
+		"hip_r": [Vector2i(8, 18), Vector2i(14, 18), Vector2i(9, 18)],
+		"hip_l": [Vector2i(14, 18), Vector2i(8, 18), Vector2i(13, 18)],
+	},
+	&"zephyr": {"kind": "spirit", "motes": "cu", "claws": "", "tail": -1.0},
+	&"driftray": {"kind": "bat"},
+	&"windcaller":
+	{"kind": "folk", "motes": "cu", "sleeve": "bBB", "hand": "BB", "legs": "b1", "boots": "bB"},
 }

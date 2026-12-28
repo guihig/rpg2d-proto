@@ -177,7 +177,7 @@ func test_every_tier_has_stronger_weapons_than_the_last() -> void:
 	for class_data: ClassData in GameState.all_classes():
 		for slot: EquipmentData.Slot in [EquipmentData.Slot.WEAPON, EquipmentData.Slot.RANGED]:
 			for rarity: int in [1, 2, 3]:
-				var best: Array[float] = [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+				var best: Array[float] = [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
 				for gear: EquipmentData in _gear():
 					if gear.slot != slot or gear.rarity != rarity or not class_data.can_use(gear):
 						continue
@@ -191,6 +191,7 @@ func test_every_tier_has_stronger_weapons_than_the_last() -> void:
 				assert_gt(best[3], best[2], what)
 				assert_gt(best[4], best[3], what)
 				assert_gt(best[5], best[4], what)
+				assert_gt(best[6], best[5], what)
 
 
 func test_gear_stays_in_its_land() -> void:
