@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_7tyka"]
+[ext_resource type="Resource" path="res://data/items/galvan_bar.tres" id="2_ekq8l"]
+[ext_resource type="Resource" path="res://data/items/cogwork.tres" id="3_kmy2h"]
+[ext_resource type="Resource" path="res://data/items/obdurite_bar.tres" id="4_iosva"]
+[ext_resource type="Resource" path="res://data/items/overtime.tres" id="5_w5wb0"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_kixyi"]
+
+[sub_resource type="Resource" id="Resource_40kda"]
+script = ExtResource("1_7tyka")
+item = ExtResource("2_ekq8l")
+count = 4
+
+[sub_resource type="Resource" id="Resource_8ds18"]
+script = ExtResource("1_7tyka")
+item = ExtResource("3_kmy2h")
+count = 6
+
+[sub_resource type="Resource" id="Resource_nup2s"]
+script = ExtResource("1_7tyka")
+item = ExtResource("4_iosva")
+
+[resource]
+script = ExtResource("6_kixyi")
+id = &"brass_overtime"
+output = ExtResource("5_w5wb0")
+ingredients = Array[ExtResource("1_7tyka")]([SubResource("Resource_40kda"), SubResource("Resource_8ds18"), SubResource("Resource_nup2s")])
+gold_cost = 2600
+skill_level = 31
+xp = 3200

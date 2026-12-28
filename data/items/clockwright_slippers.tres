@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_1grjc"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_ouwvd"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_63nxj"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_wkrgu"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k16ko"]
+atlas = ExtResource("2_ouwvd")
+region = Rect2(144, 7632, 16, 16)
+
+[sub_resource type="Resource" id="Resource_vghfo"]
+script = ExtResource("3_63nxj")
+stat = &"magic"
+flat = 8.0
+
+[sub_resource type="Resource" id="Resource_sesr3"]
+script = ExtResource("3_63nxj")
+stat = &"defense"
+flat = 16.0
+
+[sub_resource type="Resource" id="Resource_8s0j6"]
+script = ExtResource("3_63nxj")
+stat = &"move_speed"
+percent = 0.05
+
+[resource]
+script = ExtResource("4_wkrgu")
+slot = 8
+modifiers = Array[ExtResource("3_63nxj")]([SubResource("Resource_vghfo"), SubResource("Resource_sesr3"), SubResource("Resource_8s0j6")])
+affix_pool = ExtResource("1_1grjc")
+look = &"clockwright_slippers"
+tier = 5
+id = &"clockwright_slippers"
+display_name = "Clockwright Slippers"
+icon = SubResource("AtlasTexture_k16ko")
+rarity = 3
+value = 750
+description = "Every step lands on the tick. None on the tock."

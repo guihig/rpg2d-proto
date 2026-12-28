@@ -231,6 +231,45 @@ const DUSK_DISHES: Array[Array] = [
 		"Nobody says a word. Nobody needs to."
 	],
 ]
+## The Brass Reach's: its four fish.
+const BRASS_DISHES: Array[Array] = [
+	[
+		&"canal_perch_supper",
+		"Canal Perch on Toast",
+		2,
+		28,
+		{HP: 24, MAG: 7},
+		{&"canal_perch": 1, &"copperleaf": 1, &"flour": 1},
+		"The toast is burnt. Everything in Tinwhistle is a little burnt."
+	],
+	[
+		&"sootloach_pie",
+		"Sootloach Pie",
+		2,
+		31,
+		{ATK: 9, HP: 16},
+		{&"soot_loach": 1, &"potato": 1, &"smokebloom": 1},
+		"Black on top, which is the crust, and black inside, which is the loach."
+	],
+	[
+		&"slickfin_fry",
+		"Slickfin Fry-Up",
+		3,
+		34,
+		{DEF: 10, MP: 22},
+		{&"slickfin": 1, &"oilthistle": 1, &"onion": 1},
+		"Cooked in its own oil. It slides off the plate if you don't hold the plate level."
+	],
+	[
+		&"end_of_shift_stew",
+		"End of Shift Stew",
+		3,
+		36,
+		{HP: 36, ATK: 8, MAG: 8},
+		{&"scald_char": 1, &"kettleroot": 1, &"beans": 1},
+		"Kept hot on the boiler all day, for whoever comes in last."
+	],
+]
 const MAW_DISHES: Array[Array] = [
 	[
 		&"snapleaf_wrap",
@@ -285,6 +324,10 @@ const ICONS: Dictionary[StringName, Vector2i] = {
 	&"mothcarp_pie": Vector2i(9, 402),
 	&"eel_in_aspic": Vector2i(10, 402),
 	&"quiet_supper": Vector2i(11, 402),
+	&"canal_perch_supper": Vector2i(8, 470),
+	&"sootloach_pie": Vector2i(9, 470),
+	&"slickfin_fry": Vector2i(10, 470),
+	&"end_of_shift_stew": Vector2i(11, 470),
 	&"snapleaf_wrap": Vector2i(9, 213),
 	&"betta_tartlet": Vector2i(10, 213),
 	&"honeyed_ham": Vector2i(11, 213),
@@ -323,6 +366,7 @@ const SHOPS: Array[StringName] = [
 	&"rime_merchant",
 	&"tide_merchant",
 	&"dusk_merchant",
+	&"brass_merchant",
 	&"burrows_trader",
 	&"hollow_trader",
 	&"cistern_trader",
@@ -822,6 +866,7 @@ func _dishes() -> Array[Array]:
 			+ RIME_DISHES
 			+ TIDE_DISHES
 			+ DUSK_DISHES
+			+ BRASS_DISHES
 			+ FarmContent.DISHES
 		):
 			if def[3] == level:

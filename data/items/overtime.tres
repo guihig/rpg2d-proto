@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_6cmrv"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_al2l8"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_ati08"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_ab2uf"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0g8m6"]
+atlas = ExtResource("2_al2l8")
+region = Rect2(192, 7552, 16, 16)
+
+[sub_resource type="Resource" id="Resource_55jfe"]
+script = ExtResource("3_ati08")
+stat = &"attack"
+flat = 47.0
+
+[sub_resource type="Resource" id="Resource_b5okj"]
+script = ExtResource("3_ati08")
+stat = &"crit_chance"
+flat = 0.05
+
+[resource]
+script = ExtResource("4_ab2uf")
+weapon_type = &"sword"
+modifiers = Array[ExtResource("3_ati08")]([SubResource("Resource_55jfe"), SubResource("Resource_b5okj")])
+affix_pool = ExtResource("1_6cmrv")
+tier = 5
+id = &"overtime"
+display_name = "Overtime"
+icon = SubResource("AtlasTexture_0g8m6")
+rarity = 2
+value = 300
+description = "It does not stop when the whistle goes. Nor do you."

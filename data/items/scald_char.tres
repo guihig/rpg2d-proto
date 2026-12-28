@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="1_oyasx"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_qb6r5"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_clpx6"]
+atlas = ExtResource("1_oyasx")
+region = Rect2(48, 7520, 16, 16)
+
+[resource]
+script = ExtResource("2_qb6r5")
+id = &"scald_char"
+display_name = "Scald Char"
+icon = SubResource("AtlasTexture_clpx6")
+rarity = 3
+stack_size = 99
+value = 380
+description = "It swims where the water boils. It comes out cooked."

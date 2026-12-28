@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_pddhy"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_ihj31"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_d6aa0"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_0s3xc"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3u8o2"]
+atlas = ExtResource("2_ihj31")
+region = Rect2(64, 7616, 16, 16)
+
+[sub_resource type="Resource" id="Resource_8lnog"]
+script = ExtResource("3_d6aa0")
+stat = &"defense"
+flat = 16.0
+
+[sub_resource type="Resource" id="Resource_ej5wl"]
+script = ExtResource("3_d6aa0")
+stat = &"attack"
+flat = 5.0
+
+[sub_resource type="Resource" id="Resource_7thq4"]
+script = ExtResource("3_d6aa0")
+stat = &"move_speed"
+percent = 0.05
+
+[resource]
+script = ExtResource("4_0s3xc")
+slot = 8
+modifiers = Array[ExtResource("3_d6aa0")]([SubResource("Resource_8lnog"), SubResource("Resource_ej5wl"), SubResource("Resource_7thq4")])
+affix_pool = ExtResource("1_pddhy")
+look = &"sootwalker_boots"
+tier = 5
+id = &"sootwalker_boots"
+display_name = "Sootwalker Boots"
+icon = SubResource("AtlasTexture_3u8o2")
+rarity = 2
+value = 300
+description = "They grip brick, iron and the edge of a chimney in a high wind."

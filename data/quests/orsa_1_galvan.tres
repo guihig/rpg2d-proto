@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_1heam"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_fk37t"]
+[ext_resource type="Resource" path="res://data/items/galvan_bar.tres" id="3_y0lu0"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="4_7poqu"]
+
+[sub_resource type="Resource" id="Resource_lg6hd"]
+script = ExtResource("1_1heam")
+kind = 1
+target = &"galvan_ore"
+count = 6
+label = "Galvan ore"
+
+[resource]
+script = ExtResource("4_7poqu")
+id = &"orsa_1_galvan"
+title = "Something That Bends"
+giver = "Orsa Flange"
+objectives = Array[ExtResource("1_1heam")]([SubResource("Resource_lg6hd")])
+offer_lines = PackedStringArray("The Makers\' metal is perfect. Doesn\'t rust, doesn\'t bend, doesn\'t take an edge.", "Useless. I want galvan. It\'s in the slag of the Smokeflats and the yards of the works.", "Six chunks. Mining 29. And mind the hounds, they like the warm veins.")
+reminder_lines = PackedStringArray("Six galvan ore, from the veins of the Smokeflats and the Idle Works.")
+complete_lines = PackedStringArray("Look at that. It bends. It bends! Nobody here has bent anything in a hundred years.")
+reward_gold = 1700
+reward_xp = 5200
+reward_items = Array[ExtResource("2_fk37t")]([ExtResource("3_y0lu0"), ExtResource("3_y0lu0")])
+reward_gear_rarity = 2
+reward_gear_tier = 5

@@ -72,6 +72,16 @@ const PICKAXES: Array[Array] = [
 		0.5,
 		"You lift it. It does the rest. It has been wanting to."
 	],
+	[
+		&"obdurite_pickaxe",
+		"Obdurite Pickaxe",
+		Vector2i(11, 471),
+		3,
+		3400,
+		2.1,
+		0.6,
+		"The stone gives up before you swing. It has heard about this pickaxe."
+	],
 ]
 ## Seconds of work on a vein and on a rich one, with the worn pickaxe.
 const WORK_TIME: float = 1.5
@@ -171,6 +181,28 @@ const VEINS: Array[Array] = [
 		&"aquamarine",
 		0.07
 	],
+	[
+		&"galvan_vein",
+		"Galvan Vein",
+		&"galvan_ore",
+		29,
+		500,
+		Vector2i(0, 471),
+		Vector2i(1, 471),
+		&"spinel",
+		0.05
+	],
+	[
+		&"obdurite_vein",
+		"Obdurite Vein",
+		&"obdurite_ore",
+		33,
+		620,
+		Vector2i(2, 471),
+		Vector2i(3, 471),
+		&"spinel",
+		0.07
+	],
 ]
 ## Vein -> [name, cell, spent cell, light] of its rich kind (dungeons).
 const RICH: Dictionary[StringName, Array] = {
@@ -192,6 +224,10 @@ const RICH: Dictionary[StringName, Array] = {
 	["Rich Tideiron Vein", Vector2i(4, 353), Vector2i(7, 120), Color(0.4, 0.85, 0.8, 0.5)],
 	&"nadir_vein":
 	["Rich Nadir Vein", Vector2i(5, 353), Vector2i(7, 120), Color(0.5, 0.55, 1.0, 0.55)],
+	&"galvan_vein":
+	["Rich Galvan Vein", Vector2i(4, 471), Vector2i(7, 120), Color(0.85, 0.9, 0.95, 0.5)],
+	&"obdurite_vein":
+	["Rich Obdurite Vein", Vector2i(5, 471), Vector2i(7, 120), Color(0.7, 0.45, 0.95, 0.55)],
 }
 ## [output, blacksmithing level, gold, xp, {material: count}], also at Orrin's.
 const SMELTING: Dictionary[StringName, Array] = {

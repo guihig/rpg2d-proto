@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_dxjny"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_ae48x"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_140yj"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_grb6f"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nrhaw"]
+atlas = ExtResource("2_ae48x")
+region = Rect2(224, 7568, 16, 16)
+
+[sub_resource type="Resource" id="Resource_k3mh3"]
+script = ExtResource("3_140yj")
+stat = &"magic"
+flat = 58.0
+
+[sub_resource type="Resource" id="Resource_8i3is"]
+script = ExtResource("3_140yj")
+stat = &"max_hp"
+flat = 44.0
+
+[sub_resource type="Resource" id="Resource_vd43d"]
+script = ExtResource("3_140yj")
+stat = &"max_mp"
+flat = 35.0
+
+[resource]
+script = ExtResource("4_grb6f")
+weapon_type = &"rod"
+modifiers = Array[ExtResource("3_140yj")]([SubResource("Resource_k3mh3"), SubResource("Resource_8i3is"), SubResource("Resource_vd43d")])
+affix_pool = ExtResource("1_dxjny")
+tier = 5
+id = &"pendulum"
+display_name = "Pendulum"
+icon = SubResource("AtlasTexture_nrhaw")
+rarity = 3
+value = 750
+description = "It keeps time. It also keeps count."

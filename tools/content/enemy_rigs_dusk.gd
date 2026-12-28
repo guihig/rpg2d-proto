@@ -65,4 +65,60 @@ const RIGS: Dictionary = {
 	&"dimsayer":
 	{"kind": "folk", "motes": "pv", "sleeve": "234", "hand": "SD", "legs": "23", "boots": "12"},
 	&"shadowmite": {"kind": "blob"},
+	# The Brass Reach (brass.txt)
+	&"cogling": {"kind": "crab", "legs": "nyY", "wide": 9},
+	&"sluicer": {"kind": "folk", "sleeve": "tTu", "hand": "yY", "legs": "nt", "boots": "Kn"},
+	&"oilwright":
+	{"kind": "folk", "motes": "K1", "sleeve": "K12", "hand": "yY", "legs": "K1", "boots": "Kn"},
+	&"soothound":
+	{
+		"kind": "beast",
+		"legs": "K12",
+		"hip": 15,
+		"feet":
+		[
+			[[8, true, false], [14, false, false]],
+			[[8, false, false], [14, true, false]],
+			[[7, true, true], [15, false, true], [4, false, false], [13, true, false]],
+		],
+	},
+	&"smogwisp": {"kind": "spirit", "motes": "2q", "claws": "", "tail": 1.0},
+	&"coalheaver":
+	{"kind": "folk", "motes": "qY", "sleeve": "K12", "hand": "34", "legs": "K1", "boots": "K1"},
+	&"rustjack":
+	{
+		"kind": "folk",
+		"sleeve": "678",
+		"hand": "8d",
+		"legs": "678",
+		"boots": "78d",
+		"leg": 5,
+		"arm": 4,
+		"arm_length": 6,
+		"shoulder_r": [Vector2i(1, 10), Vector2i(19, 10), Vector2i(9, 10)],
+		"shoulder_l": [Vector2i(19, 10), Vector2i(1, 10), Vector2i(12, 10)],
+		"hip_r": [Vector2i(6, 15), Vector2i(13, 15), Vector2i(8, 15)],
+		"hip_l": [Vector2i(13, 15), Vector2i(6, 15), Vector2i(12, 15)],
+	},
+	&"riveter": {"kind": "blob"},
+	&"foreman":
+	{"kind": "folk", "motes": "Yz", "sleeve": "nml", "hand": "yY", "legs": "Kn", "boots": "K1"},
+	&"idlecolossus":
+	{
+		"kind": "folk",
+		"sleeve": "678",
+		"hand": "qR",
+		"legs": "67",
+		"boots": "12R",
+		"leg": 3,
+		"arm": 3,
+		"shoulder_r": [Vector2i(4, 15), Vector2i(18, 15), Vector2i(10, 15)],
+		"shoulder_l": [Vector2i(18, 15), Vector2i(4, 15), Vector2i(13, 15)],
+		"hip_r": [Vector2i(8, 18), Vector2i(14, 18), Vector2i(9, 18)],
+		"hip_l": [Vector2i(14, 18), Vector2i(8, 18), Vector2i(13, 18)],
+	},
+	&"scaldling": {"kind": "blob"},
+	&"redline": {"kind": "spirit", "motes": "Rq", "claws": "", "tail": 1.0},
+	&"whistler":
+	{"kind": "folk", "motes": "4w", "sleeve": "nyY", "hand": "yY", "legs": "Kn", "boots": "K1"},
 }

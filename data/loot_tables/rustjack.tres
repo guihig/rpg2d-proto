@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="LootTable" format=3]
+
+[ext_resource type="Script" path="res://src/items/loot_entry.gd" id="1_filry"]
+[ext_resource type="Resource" path="res://data/loot_tables/potions_dusk.tres" id="2_62kwp"]
+[ext_resource type="Resource" path="res://data/loot_tables/gear_tide.tres" id="3_camax"]
+[ext_resource type="Resource" path="res://data/items/cogwork.tres" id="4_avshf"]
+[ext_resource type="Resource" path="res://data/items/galvan_ore.tres" id="5_bgl5a"]
+[ext_resource type="Script" path="res://src/items/loot_table.gd" id="6_kbwph"]
+
+[sub_resource type="Resource" id="Resource_sg36q"]
+script = ExtResource("1_filry")
+sub_table = ExtResource("2_62kwp")
+weight = 3
+
+[sub_resource type="Resource" id="Resource_hmwm5"]
+script = ExtResource("1_filry")
+sub_table = ExtResource("3_camax")
+weight = 3
+
+[sub_resource type="Resource" id="Resource_k8mka"]
+script = ExtResource("1_filry")
+item = ExtResource("4_avshf")
+weight = 2
+max_count = 2
+
+[sub_resource type="Resource" id="Resource_sd8e2"]
+script = ExtResource("1_filry")
+item = ExtResource("5_bgl5a")
+max_count = 2
+
+[resource]
+script = ExtResource("6_kbwph")
+nothing_weight = 12
+entries = Array[ExtResource("1_filry")]([SubResource("Resource_sg36q"), SubResource("Resource_hmwm5"), SubResource("Resource_k8mka"), SubResource("Resource_sd8e2")])

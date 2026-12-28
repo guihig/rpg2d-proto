@@ -88,7 +88,7 @@ const ALL: Dictionary[StringName, Dictionary] = {
 		"port": "Hangwater",
 		"levels": Vector2i(16, 29),
 		"chart": Vector2(250, 94),
-		"near": [&"greenmaw", &"amberlands"],
+		"near": [&"greenmaw", &"amberlands", &"brass_reach"],
 	},
 	&"duskmere":
 	{
@@ -98,7 +98,17 @@ const ALL: Dictionary[StringName, Dictionary] = {
 		"port": "Lampwick",
 		"levels": Vector2i(22, 32),
 		"chart": Vector2(70, 160),
-		"near": [&"russet_marches", &"hearthlands"],
+		"near": [&"russet_marches", &"hearthlands", &"brass_reach"],
+	},
+	&"brass_reach":
+	{
+		"name": "The Brass Reach",
+		"scene": "res://src/world/overworld/brass_reach.tscn",
+		"picture": "res://assets/sprites/world_map_brass_reach.png",
+		"port": "Tinwhistle",
+		"levels": Vector2i(25, 37),
+		"chart": Vector2(196, 90),
+		"near": [&"undertide", &"duskmere"],
 	},
 	&"midwater":
 	{

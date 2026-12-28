@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="GatherData" format=3]
+
+[ext_resource type="Resource" path="res://data/items/spinel.tres" id="1_bhse3"]
+[ext_resource type="Resource" path="res://data/items/stone.tres" id="1_wml4u"]
+[ext_resource type="Resource" path="res://data/items/galvan_ore.tres" id="2_wml4u"]
+[ext_resource type="Script" path="res://src/items/gathering/gather_data.gd" id="3_ppx01"]
+
+[resource]
+script = ExtResource("3_ppx01")
+id = &"galvan_vein"
+display_name = "Galvan Vein"
+verb = "Mine"
+item = ExtResource("2_wml4u")
+skill = &"mining"
+skill_level = 29
+xp = 500
+respawn_time = 180.0
+work_time = 1.5
+tool = &"pickaxe"
+gem = ExtResource("1_bhse3")
+gem_chance = 0.05
+extra = ExtResource("1_wml4u")
+extra_max = 2
+region = Rect2(0, 7536, 16, 16)
+spent_region = Rect2(16, 7536, 16, 16)

@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_owyiy"]
+[ext_resource type="Resource" path="res://data/items/obdurite_bar.tres" id="2_3ph25"]
+[ext_resource type="Resource" path="res://data/items/mainspring.tres" id="3_nur0m"]
+[ext_resource type="Resource" path="res://data/items/spinel.tres" id="4_d2lis"]
+[ext_resource type="Resource" path="res://data/items/whistle_stop.tres" id="5_877el"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_8y5u4"]
+
+[sub_resource type="Resource" id="Resource_pb31g"]
+script = ExtResource("1_owyiy")
+item = ExtResource("2_3ph25")
+count = 4
+
+[sub_resource type="Resource" id="Resource_yytdo"]
+script = ExtResource("1_owyiy")
+item = ExtResource("3_nur0m")
+
+[sub_resource type="Resource" id="Resource_x7jjh"]
+script = ExtResource("1_owyiy")
+item = ExtResource("4_d2lis")
+
+[resource]
+script = ExtResource("6_8y5u4")
+id = &"brass_whistle_stop"
+output = ExtResource("5_877el")
+ingredients = Array[ExtResource("1_owyiy")]([SubResource("Resource_pb31g"), SubResource("Resource_yytdo"), SubResource("Resource_x7jjh")])
+gold_cost = 4400
+skill_level = 34
+xp = 4600

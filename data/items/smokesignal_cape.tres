@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_hg227"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_kofl7"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_g2fe5"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_hvg75"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yu0sf"]
+atlas = ExtResource("2_kofl7")
+region = Rect2(160, 7616, 16, 16)
+
+[sub_resource type="Resource" id="Resource_783ff"]
+script = ExtResource("3_g2fe5")
+stat = &"defense"
+flat = 16.0
+
+[sub_resource type="Resource" id="Resource_kgcs8"]
+script = ExtResource("3_g2fe5")
+stat = &"max_hp"
+flat = 29.0
+
+[resource]
+script = ExtResource("4_hvg75")
+slot = 6
+modifiers = Array[ExtResource("3_g2fe5")]([SubResource("Resource_783ff"), SubResource("Resource_kgcs8")])
+affix_pool = ExtResource("1_hg227")
+look = &"smokesignal_cape"
+tier = 5
+id = &"smokesignal_cape"
+display_name = "Smokesignal Cape"
+icon = SubResource("AtlasTexture_yu0sf")
+rarity = 2
+value = 300
+description = "Red, so that somebody on the Tall Stack can see you through the smog."

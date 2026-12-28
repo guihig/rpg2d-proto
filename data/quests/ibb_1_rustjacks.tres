@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_7lkfm"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_qkmx2"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="3_gpytt"]
+
+[sub_resource type="Resource" id="Resource_5k3we"]
+script = ExtResource("1_7lkfm")
+target = &"rustjack"
+count = 8
+label = "Rustjacks stopped"
+
+[resource]
+script = ExtResource("3_gpytt")
+id = &"ibb_1_rustjacks"
+title = "Clocking In"
+giver = "Shiftworker Ibb"
+objectives = Array[ExtResource("1_7lkfm")]([SubResource("Resource_5k3we")])
+offer_lines = PackedStringArray("My grandmother\'s shift was the last. The machines stopped. Then they didn\'t.", "Rustjacks. They walk the yards with their wrenches, fixing things that aren\'t broken.", "And people. They try to fix people. Eight of them, please, before they fix me.")
+reminder_lines = PackedStringArray("Eight rustjacks in the yards of the Idle Works. Hard shells, short charges.")
+complete_lines = PackedStringArray("Thank you. My arm was getting tightened. You don\'t want your arm tightened.")
+reward_gold = 1800
+reward_xp = 5800
+reward_gear_rarity = 2
+reward_gear_tier = 5

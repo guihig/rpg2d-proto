@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_e01dr"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_k3qw0"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_r46e5"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_hmvfa"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2cqnx"]
+atlas = ExtResource("2_k3qw0")
+region = Rect2(176, 7600, 16, 16)
+
+[sub_resource type="Resource" id="Resource_53cqd"]
+script = ExtResource("3_r46e5")
+stat = &"defense"
+flat = 25.0
+
+[sub_resource type="Resource" id="Resource_8hh3f"]
+script = ExtResource("3_r46e5")
+stat = &"max_hp"
+flat = 25.0
+
+[resource]
+script = ExtResource("4_hmvfa")
+slot = 3
+modifiers = Array[ExtResource("3_r46e5")]([SubResource("Resource_53cqd"), SubResource("Resource_8hh3f")])
+affix_pool = ExtResource("1_e01dr")
+look = &"gaugeplate_helm"
+tier = 5
+id = &"gaugeplate_helm"
+display_name = "Gaugeplate Helm"
+icon = SubResource("AtlasTexture_2cqnx")
+rarity = 2
+value = 300
+description = "A pressure gauge sits on the brow. It reads how cross you are."

@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_iloa0"]
+[ext_resource type="Resource" path="res://data/items/obdurite_bar.tres" id="2_posmo"]
+[ext_resource type="Resource" path="res://data/items/mainspring.tres" id="3_d0emw"]
+[ext_resource type="Resource" path="res://data/items/spinel.tres" id="4_coisx"]
+[ext_resource type="Resource" path="res://data/items/boilershot.tres" id="5_hk758"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_py2jr"]
+
+[sub_resource type="Resource" id="Resource_oi7rs"]
+script = ExtResource("1_iloa0")
+item = ExtResource("2_posmo")
+count = 4
+
+[sub_resource type="Resource" id="Resource_w5t6t"]
+script = ExtResource("1_iloa0")
+item = ExtResource("3_d0emw")
+
+[sub_resource type="Resource" id="Resource_mu46j"]
+script = ExtResource("1_iloa0")
+item = ExtResource("4_coisx")
+
+[resource]
+script = ExtResource("6_py2jr")
+id = &"brass_boilershot"
+output = ExtResource("5_hk758")
+ingredients = Array[ExtResource("1_iloa0")]([SubResource("Resource_oi7rs"), SubResource("Resource_w5t6t"), SubResource("Resource_mu46j")])
+gold_cost = 4400
+skill_level = 34
+xp = 4600

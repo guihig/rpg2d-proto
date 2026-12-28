@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="SpellData" format=3]
+
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="1_pdv7k"]
+
+[resource]
+script = ExtResource("1_pdv7k")
+id = &"blowdown"
+display_name = "Blowdown"
+kind = 1
+cast_time = 1.5
+cooldown = 9.0
+power = 2.2
+density = 1.35
+count = 5
+lasts = 3.5
+slow = 0.45
+damage = 26
+tint = Color(0.95, 0.95, 1, 1)

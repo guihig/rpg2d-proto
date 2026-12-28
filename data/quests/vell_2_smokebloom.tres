@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_pavc7"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_le6bn"]
+[ext_resource type="Resource" path="res://data/items/wickwater.tres" id="3_a830x"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="4_luekx"]
+
+[sub_resource type="Resource" id="Resource_t0kak"]
+script = ExtResource("1_pavc7")
+kind = 1
+target = &"smokebloom"
+count = 5
+label = "Smokebloom"
+
+[sub_resource type="Resource" id="Resource_6wnh7"]
+script = ExtResource("1_pavc7")
+kind = 3
+target = &"wickwater"
+count = 2
+label = "Wickwater brewed"
+
+[resource]
+script = ExtResource("4_luekx")
+id = &"vell_2_smokebloom"
+title = "Something to Drink"
+giver = "Apothecary Vell"
+objectives = Array[ExtResource("1_pavc7")]([SubResource("Resource_t0kak"), SubResource("Resource_6wnh7")])
+requires = Array[StringName]([&"vell_1_copperleaf"])
+offer_lines = PackedStringArray("The sweeps come back from the flats grey to the eyes. Wickwater clears them.", "Five smokebloom, from the Smokeflats. Herbalism 28.", "Then brew two bottles at the cauldron. The Duskmere\'s recipe. It works here too.")
+reminder_lines = PackedStringArray("Five smokebloom, then two bottles of Wickwater in the cauldron.")
+complete_lines = PackedStringArray("Two bottles. The sweeps will thank you. They won\'t say it. They\'ll cough it.")
+reward_gold = 1200
+reward_xp = 4000
+reward_items = Array[ExtResource("2_le6bn")]([ExtResource("3_a830x"), ExtResource("3_a830x")])
+reward_gear_tier = 4

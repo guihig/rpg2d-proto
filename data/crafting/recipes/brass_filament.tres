@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_ioowr"]
+[ext_resource type="Resource" path="res://data/items/galvan_bar.tres" id="2_5j213"]
+[ext_resource type="Resource" path="res://data/items/cogwork.tres" id="3_ca0m0"]
+[ext_resource type="Resource" path="res://data/items/nadir_bar.tres" id="4_o7yyh"]
+[ext_resource type="Resource" path="res://data/items/filament.tres" id="5_vmu00"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_e5ssp"]
+
+[sub_resource type="Resource" id="Resource_8url4"]
+script = ExtResource("1_ioowr")
+item = ExtResource("2_5j213")
+count = 3
+
+[sub_resource type="Resource" id="Resource_ef1ve"]
+script = ExtResource("1_ioowr")
+item = ExtResource("3_ca0m0")
+count = 4
+
+[sub_resource type="Resource" id="Resource_yyfin"]
+script = ExtResource("1_ioowr")
+item = ExtResource("4_o7yyh")
+
+[resource]
+script = ExtResource("6_e5ssp")
+id = &"brass_filament"
+output = ExtResource("5_vmu00")
+ingredients = Array[ExtResource("1_ioowr")]([SubResource("Resource_8url4"), SubResource("Resource_ef1ve"), SubResource("Resource_yyfin")])
+gold_cost = 1900
+skill_level = 29
+xp = 2600

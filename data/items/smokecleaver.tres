@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_2bw5k"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_spjyr"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_fl4mx"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_p2dlr"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hqrso"]
+atlas = ExtResource("2_spjyr")
+region = Rect2(208, 7552, 16, 16)
+
+[sub_resource type="Resource" id="Resource_57lhu"]
+script = ExtResource("3_fl4mx")
+stat = &"attack"
+flat = 51.0
+
+[sub_resource type="Resource" id="Resource_8xv3t"]
+script = ExtResource("3_fl4mx")
+stat = &"max_hp"
+flat = 30.0
+
+[resource]
+script = ExtResource("4_p2dlr")
+weapon_type = &"axe"
+modifiers = Array[ExtResource("3_fl4mx")]([SubResource("Resource_57lhu"), SubResource("Resource_8xv3t")])
+affix_pool = ExtResource("1_2bw5k")
+tier = 5
+id = &"smokecleaver"
+display_name = "Smokecleaver"
+icon = SubResource("AtlasTexture_hqrso")
+rarity = 2
+value = 300
+description = "Swing it through the smog and the smog stays parted for a breath."

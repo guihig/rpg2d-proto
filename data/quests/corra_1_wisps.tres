@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_jtr8i"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_mv657"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="3_w85bo"]
+
+[sub_resource type="Resource" id="Resource_hcsi8"]
+script = ExtResource("1_jtr8i")
+target = &"smog_wisp"
+count = 8
+label = "Smog wisps cleared"
+
+[resource]
+script = ExtResource("3_w85bo")
+id = &"corra_1_wisps"
+title = "Chimney Sweep"
+giver = "Sweep Corra"
+objectives = Array[ExtResource("1_jtr8i")]([SubResource("Resource_hcsi8")])
+offer_lines = PackedStringArray("Somebody has to sweep the chimneys. These days the smoke sweeps back.", "It gets up out of the stacks in lumps and coughs embers at people. At me.", "Eight of them. They come at you in threes, the coughs. Step between.")
+reminder_lines = PackedStringArray("Eight smog wisps on the Smokeflats. They cough embers in threes.")
+complete_lines = PackedStringArray("You\'ve soot on your face. Here. No, worse now. Leave it, it suits you.")
+reward_gold = 1400
+reward_xp = 4500
+reward_gear_rarity = 2
+reward_gear_tier = 4

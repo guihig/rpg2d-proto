@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="1_w3j5m"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_2lxmd"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ef4jd"]
+atlas = ExtResource("1_w3j5m")
+region = Rect2(160, 7504, 16, 16)
+
+[resource]
+script = ExtResource("2_2lxmd")
+id = &"soot_hound_hide"
+display_name = "Soot Hound Hide"
+icon = SubResource("AtlasTexture_ef4jd")
+rarity = 2
+stack_size = 99
+value = 120
+description = "Black right through, and still warm. It will never be clean. It does not want to be."

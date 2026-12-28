@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="FishingData" format=3]
+
+[ext_resource type="Resource" path="res://data/items/delvers_pack.tres" id="1_1rgax"]
+[ext_resource type="Resource" path="res://data/items/spinel.tres" id="2_yk3fe"]
+[ext_resource type="Resource" path="res://data/items/slickfin.tres" id="3_f0abv"]
+[ext_resource type="Script" path="res://src/items/fishing/fish_kind.gd" id="4_j16h8"]
+[ext_resource type="Script" path="res://src/items/fishing/fishing_data.gd" id="5_h5wc3"]
+
+[resource]
+script = ExtResource("5_h5wc3")
+fight_chance = 0.25
+strength = 2.5
+gold = Vector2i(130, 260)
+bag = ExtResource("1_1rgax")
+id = &"fish_slickfin"
+display_name = "Slickfin"
+verb = "Fish"
+item = ExtResource("3_f0abv")
+max_yield = 1
+skill = &"fishing"
+skill_level = 31
+xp = 540
+tool = &"rod"
+gem = ExtResource("2_yk3fe")

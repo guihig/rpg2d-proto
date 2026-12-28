@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_2xa1k"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_5hkx1"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_4ihyo"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_j73rx"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b4wvx"]
+atlas = ExtResource("2_5hkx1")
+region = Rect2(144, 7552, 16, 16)
+
+[sub_resource type="Resource" id="Resource_e6lwg"]
+script = ExtResource("3_4ihyo")
+stat = &"crit_chance"
+flat = 0.025
+
+[resource]
+script = ExtResource("4_j73rx")
+slot = 9
+weapon_type = &"bow"
+modifiers = Array[ExtResource("3_4ihyo")]([SubResource("Resource_e6lwg")])
+shot_damage = 21
+affix_pool = ExtResource("1_2xa1k")
+tier = 5
+id = &"spring_bow"
+display_name = "Spring Bow"
+icon = SubResource("AtlasTexture_b4wvx")
+rarity = 1
+value = 100
+description = "No string to wear out: a coil of the Reach's steel does the pulling."

@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_mehou"]
+[ext_resource type="Resource" path="res://data/items/galvan_bar.tres" id="2_c3kud"]
+[ext_resource type="Resource" path="res://data/items/cogwork.tres" id="3_kpnbn"]
+[ext_resource type="Resource" path="res://data/items/obdurite_bar.tres" id="4_6ccvl"]
+[ext_resource type="Resource" path="res://data/items/governor.tres" id="5_7wu00"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_v74w7"]
+
+[sub_resource type="Resource" id="Resource_v5vtu"]
+script = ExtResource("1_mehou")
+item = ExtResource("2_c3kud")
+count = 4
+
+[sub_resource type="Resource" id="Resource_pjfu7"]
+script = ExtResource("1_mehou")
+item = ExtResource("3_kpnbn")
+count = 6
+
+[sub_resource type="Resource" id="Resource_hhis3"]
+script = ExtResource("1_mehou")
+item = ExtResource("4_6ccvl")
+
+[resource]
+script = ExtResource("6_v74w7")
+id = &"brass_governor"
+output = ExtResource("5_7wu00")
+ingredients = Array[ExtResource("1_mehou")]([SubResource("Resource_v5vtu"), SubResource("Resource_pjfu7"), SubResource("Resource_hhis3")])
+gold_cost = 2600
+skill_level = 31
+xp = 3200

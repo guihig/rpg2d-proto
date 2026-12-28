@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_v6drh"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_g2hn2"]
+[ext_resource type="Resource" path="res://data/items/wickwater.tres" id="3_68m2c"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="4_4g2fe"]
+
+[sub_resource type="Resource" id="Resource_mwlnn"]
+script = ExtResource("1_v6drh")
+kind = 2
+target = &"great_wheel"
+label = "Visit the Great Wheel"
+
+[resource]
+script = ExtResource("4_4g2fe")
+id = &"odo_2_wheel"
+title = "The Great Wheel"
+giver = "Lockkeeper Odo"
+objectives = Array[ExtResource("1_v6drh")]([SubResource("Resource_mwlnn")])
+requires = Array[StringName]([&"odo_1_locks"])
+offer_lines = PackedStringArray("The Old Cut turns the Great Wheel, and the Wheel turns half of Cogwater.", "It\'s been turning backwards since Tuesday. Hesk, the miller, says it\'s fine.", "Go and see Hesk. If it\'s fine, I\'ll believe it. If he says so twice, I won\'t.")
+reminder_lines = PackedStringArray("South along the Old Cut, to the Great Wheel.")
+complete_lines = PackedStringArray("Backwards, but on time. Hesk says it\'s running the whole town in reverse. Slowly.")
+reward_gold = 1000
+reward_xp = 3500
+reward_items = Array[ExtResource("2_g2hn2")]([ExtResource("3_68m2c")])
+reward_gear_tier = 4

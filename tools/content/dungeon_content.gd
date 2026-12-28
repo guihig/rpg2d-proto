@@ -13,6 +13,7 @@ const TIER_LOOT: Dictionary[int, Array] = {
 	2: ["potions_amber", "gear_amber"],
 	3: ["potions_marches", "gear_marches"],
 	4: ["potions_tide", "gear_tide"],
+	5: ["potions_brass", "gear_brass"],
 }
 
 var _builder: Object

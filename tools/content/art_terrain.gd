@@ -29,6 +29,8 @@ extends RefCounted
 ##           silt and ooze, rows 348 and 350-352: their plateaus
 ##   rows 392 / 397: black sand (the Duskmere's ground), rows 393-395: moth moss, glass
 ##           dust and hush grass, rows 396 and 398-400: their plateaus
+##   rows 460 / 465: verdigris (the Brass Reach's ground), rows 461-463: soot, rust dust
+##           and clinker, rows 464 and 466-468: their plateaus
 ##   rows 100-101 / 105-106: rock and cobbles of the Sunken Cistern, 102-103 /
 ##           107-108: of the Hourglass Tombs, row 104: their plain tiles (THEMES);
 ##   rows 152-153 / 157-158: of the Drowned Belfry, 154-155 / 159-160: of the
@@ -133,6 +135,20 @@ const BLACKSAND_PLATEAU_ROW: int = 396
 const MOTHMOSS_PLATEAU_ROW: int = 398
 const GLASSDUST_PLATEAU_ROW: int = 399
 const HUSHGRASS_PLATEAU_ROW: int = 400
+const VERDIGRIS_ROW: int = 460
+const SOOT_ROW: int = 461
+const RUSTDUST_ROW: int = 462
+const CLINKER_ROW: int = 463
+const VERDIGRIS_PLATEAU_ROW: int = 464
+const SOOT_PLATEAU_ROW: int = 466
+const RUSTDUST_PLATEAU_ROW: int = 467
+const CLINKER_PLATEAU_ROW: int = 468
+const VERDIGRIS: Array[String] = [
+	"verdigris0", "verdigris1", "verdigris2", "verdigris3", "verdigris4"
+]
+const SOOT: Array[String] = ["soot0", "soot1", "soot2", "soot3", "soot4"]
+const RUSTDUST: Array[String] = ["rustdust0", "rustdust1", "rustdust2", "rustdust3", "rustdust4"]
+const CLINKER: Array[String] = ["clinker0", "clinker1", "clinker2", "clinker3", "clinker4"]
 const BLACKSAND: Array[String] = [
 	"blacksand0", "blacksand1", "blacksand2", "blacksand3", "blacksand4"
 ]
@@ -173,7 +189,10 @@ const BARE: Array[Array] = [
 	WRECKSILT,
 	OOZE,
 	BLACKSAND,
-	GLASSDUST
+	GLASSDUST,
+	SOOT,
+	RUSTDUST,
+	CLINKER
 ]
 const CLIFF: int = 8
 ## Dungeons with stone of their own: the cave's rock, cobbles and floor in the ramp
@@ -228,6 +247,7 @@ func paint() -> void:
 			_grass(mask, SNOW_ROW + shift, SNOW)
 			_grass(mask, CORALSAND_ROW + shift, CORALSAND)
 			_grass(mask, BLACKSAND_ROW + shift, BLACKSAND)
+			_grass(mask, VERDIGRIS_ROW + shift, VERDIGRIS)
 	_salt = 0
 	for mask: int in 16:
 		_plateau(Vector2i(mask, PLATEAU_ROW), mask, GRASS)
@@ -277,6 +297,13 @@ func paint() -> void:
 		_plateau(Vector2i(mask, MOTHMOSS_PLATEAU_ROW), mask, MOTHMOSS)
 		_plateau(Vector2i(mask, GLASSDUST_PLATEAU_ROW), mask, GLASSDUST)
 		_plateau(Vector2i(mask, HUSHGRASS_PLATEAU_ROW), mask, HUSHGRASS)
+		_grass(mask, SOOT_ROW, SOOT)
+		_grass(mask, RUSTDUST_ROW, RUSTDUST)
+		_grass(mask, CLINKER_ROW, CLINKER)
+		_plateau(Vector2i(mask, VERDIGRIS_PLATEAU_ROW), mask, VERDIGRIS)
+		_plateau(Vector2i(mask, SOOT_PLATEAU_ROW), mask, SOOT)
+		_plateau(Vector2i(mask, RUSTDUST_PLATEAU_ROW), mask, RUSTDUST)
+		_plateau(Vector2i(mask, CLINKER_PLATEAU_ROW), mask, CLINKER)
 	for theme: String in THEMES:
 		_paint_theme(theme)
 

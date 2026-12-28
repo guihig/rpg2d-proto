@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_802tg"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_0k6py"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_lj3a0"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_xbfi5"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_oi6me"]
+atlas = ExtResource("2_0k6py")
+region = Rect2(48, 7600, 16, 16)
+
+[sub_resource type="Resource" id="Resource_rs3co"]
+script = ExtResource("3_lj3a0")
+stat = &"defense"
+flat = 20.0
+
+[resource]
+script = ExtResource("4_xbfi5")
+slot = 7
+modifiers = Array[ExtResource("3_lj3a0")]([SubResource("Resource_rs3co")])
+affix_pool = ExtResource("1_802tg")
+look = &"rivetplate_greaves"
+tier = 5
+id = &"rivetplate_greaves"
+display_name = "Rivetplate Greaves"
+icon = SubResource("AtlasTexture_oi6me")
+rarity = 1
+value = 100
+description = "They clank. Everybody in the yards clanks. It is how you know who is coming."

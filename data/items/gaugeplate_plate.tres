@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_juyee"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_g11la"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_0abmf"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_23012"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kwad5"]
+atlas = ExtResource("2_g11la")
+region = Rect2(208, 7600, 16, 16)
+
+[sub_resource type="Resource" id="Resource_3e8dg"]
+script = ExtResource("3_0abmf")
+stat = &"defense"
+flat = 45.0
+
+[sub_resource type="Resource" id="Resource_byew6"]
+script = ExtResource("3_0abmf")
+stat = &"attack"
+flat = 8.0
+
+[sub_resource type="Resource" id="Resource_j50yw"]
+script = ExtResource("3_0abmf")
+stat = &"max_hp"
+flat = 34.0
+
+[resource]
+script = ExtResource("4_23012")
+slot = 5
+modifiers = Array[ExtResource("3_0abmf")]([SubResource("Resource_3e8dg"), SubResource("Resource_byew6"), SubResource("Resource_j50yw")])
+affix_pool = ExtResource("1_juyee")
+look = &"gaugeplate_plate"
+tier = 5
+id = &"gaugeplate_plate"
+display_name = "Gaugeplate Plate"
+icon = SubResource("AtlasTexture_kwad5")
+rarity = 2
+value = 300
+description = "There are dials on the front. Do not let the needles reach the red."

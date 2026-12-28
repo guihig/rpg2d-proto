@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_6o6nk"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_3tuky"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_gh0i3"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_djal5"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4pwqv"]
+atlas = ExtResource("2_3tuky")
+region = Rect2(0, 7552, 16, 16)
+
+[sub_resource type="Resource" id="Resource_nc81t"]
+script = ExtResource("3_gh0i3")
+stat = &"attack"
+flat = 38.0
+
+[resource]
+script = ExtResource("4_djal5")
+weapon_type = &"sword"
+modifiers = Array[ExtResource("3_gh0i3")]([SubResource("Resource_nc81t")])
+affix_pool = ExtResource("1_6o6nk")
+tier = 5
+id = &"shift_blade"
+display_name = "Shift Blade"
+icon = SubResource("AtlasTexture_4pwqv")
+rarity = 1
+value = 100
+description = "Long enough for an eight-hour cut. Sharpened at the start of every one."

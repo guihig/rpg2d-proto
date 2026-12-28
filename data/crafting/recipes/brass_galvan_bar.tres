@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_bjyav"]
+[ext_resource type="Resource" path="res://data/items/galvan_ore.tres" id="2_8s21i"]
+[ext_resource type="Resource" path="res://data/items/coal.tres" id="3_7qh1x"]
+[ext_resource type="Resource" path="res://data/items/galvan_bar.tres" id="4_a2p0y"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="5_kpikv"]
+
+[sub_resource type="Resource" id="Resource_y12kx"]
+script = ExtResource("1_bjyav")
+item = ExtResource("2_8s21i")
+count = 2
+
+[sub_resource type="Resource" id="Resource_u5l0p"]
+script = ExtResource("1_bjyav")
+item = ExtResource("3_7qh1x")
+count = 3
+
+[resource]
+script = ExtResource("5_kpikv")
+id = &"brass_galvan_bar"
+output = ExtResource("4_a2p0y")
+ingredients = Array[ExtResource("1_bjyav")]([SubResource("Resource_y12kx"), SubResource("Resource_u5l0p")])
+gold_cost = 90
+skill_level = 29
+xp = 640

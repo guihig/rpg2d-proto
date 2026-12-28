@@ -539,6 +539,21 @@ const BAKED: Array[Array] = [
 	],
 	["wicker_hobb", [1, 3, 2, 1, 2], [&"wickweave_mantle", &"merchant_apron", &"patched_breeches"]],
 	["little_flint", [0, 0, 1, 3, 1], [&"wickweave_cowl", &"leather_jerkin", &"soft_shoes"]],
+	# Tinwhistle and the villages of the Brass Reach
+	["spring_merchant", [1, 3, 2, 1, 3], [&"purser_hat", &"merchant_apron", &"travel_trousers"]],
+	["brass_harbormaster", [2, 1, 4, 2, 0], [&"signal_cape", &"shipwright_vest", &"purser_shoes"]],
+	["flange_smith", [3, 2, 1, 4, 2], [&"hullplate_pauldrons", &"smith_apron", &"hullplate_boots"]],
+	["hobnail_tanner", [0, 0, 3, 1, 1], [&"shipwright_bandana", &"leather_jerkin", &"trail_boots"]],
+	["vell_apothecary", [1, 4, 0, 3, 2], [&"nacre_mantle", &"apprentice_robe", &"soft_shoes"]],
+	["lockkeeper", [2, 2, 2, 0, 1], [&"stovewood_cap", &"shipwright_vest", &"hullplate_boots"]],
+	["miller", [3, 5, 1, 2, 0], [&"purser_mantle", &"merchant_apron", &"patched_breeches"]],
+	[
+		"chimney_sweep",
+		[0, 1, 4, 4, 3],
+		[&"pipecrawler_hood", &"pipecrawler_jerkin", &"pipecrawler_boots"]
+	],
+	["shiftworker", [1, 0, 0, 1, 2], [&"stopcock_pauldrons", &"smith_apron", &"stopcock_boots"]],
+	["gaugewatcher", [2, 4, 3, 2, 1], [&"purser_hat", &"signal_cape", &"encore_slippers"]],
 ]
 
 ## Icons of plain trousers and boots (on the body they are just recolored legs):

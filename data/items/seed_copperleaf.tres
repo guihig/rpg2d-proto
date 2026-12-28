@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="SeedData" format=3]
+
+[ext_resource type="Resource" path="res://data/items/copperleaf.tres" id="1_rvtnd"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_1ptll"]
+[ext_resource type="Script" path="res://src/home/garden/seed_data.gd" id="3_xr6dn"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j6ps2"]
+atlas = ExtResource("2_1ptll")
+region = Rect2(64, 7520, 16, 16)
+
+[resource]
+script = ExtResource("3_xr6dn")
+plant_name = "Copperleaf"
+crop = ExtResource("1_rvtnd")
+level = 25
+xp = 500
+hours = 24.0
+lands = Array[StringName]([&"brass_reach"])
+only_there = true
+young = Rect2(240, 2864, 16, 16)
+ripe = Rect2(0, 7504, 16, 16)
+id = &"seed_copperleaf"
+display_name = "Copperleaf Cuttings"
+icon = SubResource("AtlasTexture_j6ps2")
+stack_size = 99
+value = 4

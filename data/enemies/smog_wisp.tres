@@ -1,0 +1,37 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Resource" path="res://data/loot_tables/smog_wisp.tres" id="1_n062u"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_cs7yl"]
+[ext_resource type="Resource" path="res://data/patterns/smog_cough.tres" id="3_cs7yl"]
+[ext_resource type="Script" path="res://src/entities/enemies/enemy_data.gd" id="3_r61se"]
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="4_1047p"]
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="5_efbij"]
+
+[sub_resource type="Resource" id="Resource_hod6o"]
+script = ExtResource("5_efbij")
+max_hp = 976
+attack = 20
+defense = 9
+move_speed = 56.0
+crit_chance = 0.0
+
+[resource]
+script = ExtResource("3_r61se")
+id = &"smog_wisp"
+display_name = "Smog Wisp"
+roles = 2
+voice = &"spirit"
+stats = SubResource("Resource_hod6o")
+xp = 128
+skill_xp_scale = 0.12
+level = 29
+loot_table = ExtResource("1_n062u")
+gold_min = 26
+gold_max = 48
+gold_chance = 0.45
+aggro_range = 165.0
+leash_range = 275.0
+attack_range = 148.0
+attack_cooldown = 1.5
+preferred_distance = 100.0
+patterns = Array[ExtResource("2_cs7yl")]([ExtResource("3_cs7yl")])

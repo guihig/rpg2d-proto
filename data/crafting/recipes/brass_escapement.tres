@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_uckyk"]
+[ext_resource type="Resource" path="res://data/items/galvan_bar.tres" id="2_dhc0i"]
+[ext_resource type="Resource" path="res://data/items/cogwork.tres" id="3_ie61b"]
+[ext_resource type="Resource" path="res://data/items/obdurite_bar.tres" id="4_lfeq4"]
+[ext_resource type="Resource" path="res://data/items/escapement.tres" id="5_7k2t1"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_687qy"]
+
+[sub_resource type="Resource" id="Resource_0t7wf"]
+script = ExtResource("1_uckyk")
+item = ExtResource("2_dhc0i")
+count = 4
+
+[sub_resource type="Resource" id="Resource_oc3tv"]
+script = ExtResource("1_uckyk")
+item = ExtResource("3_ie61b")
+count = 6
+
+[sub_resource type="Resource" id="Resource_3mcg6"]
+script = ExtResource("1_uckyk")
+item = ExtResource("4_lfeq4")
+
+[resource]
+script = ExtResource("6_687qy")
+id = &"brass_escapement"
+output = ExtResource("5_7k2t1")
+ingredients = Array[ExtResource("1_uckyk")]([SubResource("Resource_0t7wf"), SubResource("Resource_oc3tv"), SubResource("Resource_3mcg6")])
+gold_cost = 2600
+skill_level = 31
+xp = 3200

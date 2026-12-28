@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="ToolData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="1_cpup7"]
+[ext_resource type="Script" path="res://src/items/tools/tool_data.gd" id="2_aoxuw"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ofaf5"]
+atlas = ExtResource("1_cpup7")
+region = Rect2(192, 7536, 16, 16)
+
+[resource]
+script = ExtResource("2_aoxuw")
+kind = &"knife"
+speed = 2.1
+bonus_yield = 0.6
+luck = 7.0
+id = &"obdurite_knife"
+display_name = "Obdurite Knife"
+icon = SubResource("AtlasTexture_ofaf5")
+rarity = 3
+value = 3200
+description = "It does not cut so much as tell the hide where to part."

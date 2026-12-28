@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_ah0wo"]
+[ext_resource type="Resource" path="res://data/items/slickfin.tres" id="2_fmhxv"]
+[ext_resource type="Resource" path="res://data/items/oilthistle.tres" id="3_shl6q"]
+[ext_resource type="Resource" path="res://data/items/onion.tres" id="4_wnlxs"]
+[ext_resource type="Resource" path="res://data/items/slickfin_fry.tres" id="5_odqlv"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_r7i88"]
+
+[sub_resource type="Resource" id="Resource_7t8yc"]
+script = ExtResource("1_ah0wo")
+item = ExtResource("2_fmhxv")
+
+[sub_resource type="Resource" id="Resource_4kaop"]
+script = ExtResource("1_ah0wo")
+item = ExtResource("3_shl6q")
+
+[sub_resource type="Resource" id="Resource_kjtp7"]
+script = ExtResource("1_ah0wo")
+item = ExtResource("4_wnlxs")
+
+[resource]
+script = ExtResource("6_r7i88")
+id = &"cook_slickfin_fry"
+output = ExtResource("5_odqlv")
+ingredients = Array[ExtResource("1_ah0wo")]([SubResource("Resource_7t8yc"), SubResource("Resource_4kaop"), SubResource("Resource_kjtp7")])
+skill = &"cooking"
+skill_level = 34
+xp = 216

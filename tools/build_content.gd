@@ -21,13 +21,18 @@ const LAND_ITEMS: Array[GDScript] = [
 	preload("res://tools/content/marches_items.gd"),
 	preload("res://tools/content/rime_items.gd"),
 	preload("res://tools/content/tide_items.gd"),
+	preload("res://tools/content/brass_items.gd"),
 ]
-const SkerryContent = preload("res://tools/content/skerry_content.gd")
-const MawContent = preload("res://tools/content/maw_content.gd")
-const MarchesContent = preload("res://tools/content/marches_content.gd")
-const RimeContent = preload("res://tools/content/rime_content.gd")
-const TideContent = preload("res://tools/content/tide_content.gd")
-const DuskContent = preload("res://tools/content/dusk_content.gd")
+## The lands built after the Amberlands, in order (each extends land_content.gd).
+const LANDS: Array[GDScript] = [
+	preload("res://tools/content/skerry_content.gd"),
+	preload("res://tools/content/maw_content.gd"),
+	preload("res://tools/content/marches_content.gd"),
+	preload("res://tools/content/rime_content.gd"),
+	preload("res://tools/content/tide_content.gd"),
+	preload("res://tools/content/dusk_content.gd"),
+	preload("res://tools/content/brass_content.gd"),
+]
 const AmberContent = preload("res://tools/content/amber_content.gd")
 const MidwaterContent = preload("res://tools/content/midwater_content.gd")
 const EnemyRoles = preload("res://tools/content/enemy_roles.gd")
@@ -80,9 +85,8 @@ func _init() -> void:
 	var amber: AmberContent = AmberContent.new(self)
 	amber.build_items(_items)
 	var lands: Array[Object] = []
-	for script: GDScript in [SkerryContent, MawContent, MarchesContent, RimeContent, TideContent]:
+	for script: GDScript in LANDS:
 		lands.append(script.new(self))
-	lands.append(DuskContent.new(self))
 	for land: Object in lands:
 		land.call(&"build_items", _items)
 	var mining: MiningContent = MiningContent.new(self)
@@ -846,26 +850,12 @@ func _build_shops() -> void:
 	merchant.id = &"haven_merchant"
 	merchant.display_name = "Brannoc's Supplies"
 	merchant.greeting = "Coin for steel, steel for coin. Bring me what the caves spit out."
-	for item_id: StringName in (
-		[
-			&"health_potion",
-			&"greater_potion",
-			&"plain_arrow",
-			&"barbed_arrow",
-			&"iron_ore",
-			&"linen_pouch",
-			&"rusty_dagger",
-			&"iron_sword",
-			&"round_shield",
-			&"war_pike",
-			&"crystal_staff",
-		]
-		+ RangedContent.SHOP
-		+ WeaponContent.SHOP
-		+ ArmorContent.SHOP
-		+ ArmorContent.ArmorLoot.SHOP
-	):
-		merchant.stock.append(_items[item_id])
+	var own: Array = Array("health_potion greater_potion plain_arrow barbed_arrow".split(" "))
+	own += Array("iron_ore linen_pouch rusty_dagger iron_sword round_shield".split(" "))
+	own += ["war_pike", "crystal_staff"]
+	var more: Array = WeaponContent.SHOP + ArmorContent.SHOP + ArmorContent.ArmorLoot.SHOP
+	for item_id: Variant in own + RangedContent.SHOP + more:
+		merchant.stock.append(_items[StringName(item_id)])
 	_save(merchant, "res://data/shops/haven_merchant.tres")
 
 

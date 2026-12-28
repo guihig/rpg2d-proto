@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_lmdmt"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_cvy8h"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_gr5da"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_67mi4"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7v7n5"]
+atlas = ExtResource("2_cvy8h")
+region = Rect2(80, 7552, 16, 16)
+
+[sub_resource type="Resource" id="Resource_o74s5"]
+script = ExtResource("3_gr5da")
+stat = &"magic"
+flat = 38.0
+
+[resource]
+script = ExtResource("4_67mi4")
+weapon_type = &"staff"
+modifiers = Array[ExtResource("3_gr5da")]([SubResource("Resource_o74s5")])
+affix_pool = ExtResource("1_lmdmt")
+tier = 5
+id = &"steam_pipe"
+display_name = "Steam Pipe"
+icon = SubResource("AtlasTexture_7v7n5")
+rarity = 1
+value = 100
+description = "Still warm in the middle. Do not look down it."

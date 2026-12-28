@@ -37,7 +37,7 @@ func build(items: Dictionary[StringName, ItemData]) -> void:
 		&"midwater_forge",
 		"Bram's Forge",
 		&"smithing",
-		"Eight towns' worth of tricks and one hammer. What'll it be?",
+		"Nine towns' worth of tricks and one hammer. What'll it be?",
 		[
 			"haven_forge",
 			"skerry_forge",
@@ -46,7 +46,8 @@ func build(items: Dictionary[StringName, ItemData]) -> void:
 			"marches_forge",
 			"rime_forge",
 			"tide_forge",
-			"dusk_forge"
+			"dusk_forge",
+			"brass_forge"
 		]
 	)
 	_book(
@@ -62,7 +63,8 @@ func build(items: Dictionary[StringName, ItemData]) -> void:
 			"marches_cauldron",
 			"rime_cauldron",
 			"tide_cauldron",
-			"dusk_cauldron"
+			"dusk_cauldron",
+			"brass_cauldron"
 		]
 	)
 	_book(
@@ -78,7 +80,8 @@ func build(items: Dictionary[StringName, ItemData]) -> void:
 			"marches_workbench",
 			"rime_workbench",
 			"tide_workbench",
-			"dusk_workbench"
+			"dusk_workbench",
+			"brass_workbench"
 		]
 	)
 	_quests(items)

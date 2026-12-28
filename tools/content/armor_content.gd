@@ -17,6 +17,7 @@ const MawItems = preload("res://tools/content/maw_items.gd")
 const MarchesItems = preload("res://tools/content/marches_items.gd")
 const RimeItems = preload("res://tools/content/rime_items.gd")
 const TideItems = preload("res://tools/content/tide_items.gd")
+const BrassItems = preload("res://tools/content/brass_items.gd")
 const DungeonGear = preload("res://tools/content/dungeon_gear.gd")
 const ArtPuppets = preload("res://tools/content/art_puppets.gd")
 
@@ -103,6 +104,8 @@ func build_items(affixes: AffixPool, items: Dictionary[StringName, ItemData]) ->
 			values["tier"] = TideItems.COAST_TIER
 		if TideItems.ARMOR.has(id):
 			values["tier"] = TideItems.TIER
+		if BrassItems.ARMOR.has(id):
+			values["tier"] = BrassItems.TIER
 		if ArmorHide.tier(id) > 0:
 			values["tier"] = ArmorHide.tier(id)
 		var item: EquipmentData = _builder.call(&"_item", values)
@@ -129,6 +132,7 @@ func _def(id: StringName) -> Array:
 		RimeItems.ARMOR,
 		TideItems.COAST_ARMOR,
 		TideItems.ARMOR,
+		BrassItems.ARMOR,
 		ArmorLoot.DEFS
 	]:
 		if more.has(id):

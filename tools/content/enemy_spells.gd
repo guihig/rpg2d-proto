@@ -466,6 +466,44 @@ const SPELLS: Dictionary[StringName, Array] = {
 		["silence", "Silence", BOLTS, 1.6, 6.0, {"pattern": "choir_silence"}],
 		["breath", "Breath", BOLTS, 1.0, 0.0, {"pattern": "choir_breath"}],
 	],
+	&"oilwright":
+	[
+		["oil_the_joints", "Oil the Joints", MEND, 1.9, 9.0, {"heal_share": 0.6, "reach": 140.0}],
+		["slick", "Slick", BOLTS, 1.6, 6.0, {"pattern": "oil_slick_ring"}],
+		["squirt", "Squirt", BOLTS, 1.0, 0.0, {"pattern": "oil_squirt"}],
+	],
+	&"coalheaver":
+	[
+		[
+			"hot_coals",
+			"Hot Coals",
+			GROUND,
+			1.6,
+			9.0,
+			{"count": 8, "damage": 42, "spread": 54.0, "reach": 155.0, "tint": Color(1.0, 0.5, 0.2)}
+		],
+		["shovelful", "Shovelful", BOLTS, 1.5, 6.0, {"pattern": "heaver_shovel"}],
+		["spark", "Spark", BOLTS, 1.0, 0.0, {"pattern": "heaver_spark"}],
+	],
+	&"foreman":
+	[
+		["wind_up", "Wind Up", MEND, 1.9, 9.0, {"heal_share": 0.6, "reach": 150.0}],
+		["quota", "Quota", BOLTS, 1.6, 6.0, {"pattern": "foreman_quota"}],
+		["memo", "Memo", BOLTS, 1.0, 0.0, {"pattern": "foreman_memo"}],
+	],
+	&"whistler":
+	[
+		["end_of_shift", "End of Shift", BOLTS, 1.7, 6.0, {"pattern": "whistle_shriek"}],
+		[
+			"blowdown",
+			"Blowdown",
+			GROUND,
+			1.5,
+			9.0,
+			{"count": 5, "lasts": 3.5, "slow": 0.45, "damage": 26, "tint": Color(0.95, 0.95, 1.0)}
+		],
+		["peep", "Peep", BOLTS, 1.0, 0.0, {"pattern": "whistle_peep"}],
+	],
 	&"mourner":
 	[
 		["get_up", "Get Up, Love", MEND, 1.9, 9.0, {"heal_share": 0.6, "reach": 140.0}],

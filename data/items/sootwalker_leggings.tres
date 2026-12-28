@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_sjriu"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_2x7pa"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_8hj0m"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_vuvso"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_n0dgi"]
+atlas = ExtResource("2_2x7pa")
+region = Rect2(48, 7616, 16, 16)
+
+[sub_resource type="Resource" id="Resource_1r68y"]
+script = ExtResource("3_8hj0m")
+stat = &"defense"
+flat = 20.0
+
+[sub_resource type="Resource" id="Resource_s4y8p"]
+script = ExtResource("3_8hj0m")
+stat = &"attack"
+flat = 8.0
+
+[sub_resource type="Resource" id="Resource_de8qm"]
+script = ExtResource("3_8hj0m")
+stat = &"crit_chance"
+flat = 0.025
+
+[resource]
+script = ExtResource("4_vuvso")
+slot = 7
+modifiers = Array[ExtResource("3_8hj0m")]([SubResource("Resource_1r68y"), SubResource("Resource_s4y8p"), SubResource("Resource_de8qm")])
+affix_pool = ExtResource("1_sjriu")
+look = &"sootwalker_leggings"
+tier = 5
+id = &"sootwalker_leggings"
+display_name = "Sootwalker Leggings"
+icon = SubResource("AtlasTexture_n0dgi")
+rarity = 2
+value = 300
+description = "For climbing. Every stack in the Reach is taller than it looks."

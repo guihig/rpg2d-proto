@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_1153q"]
+[ext_resource type="Resource" path="res://data/items/soot_loach.tres" id="2_byymo"]
+[ext_resource type="Resource" path="res://data/items/potato.tres" id="3_ffjfa"]
+[ext_resource type="Resource" path="res://data/items/smokebloom.tres" id="4_gmg46"]
+[ext_resource type="Resource" path="res://data/items/sootloach_pie.tres" id="5_ueka6"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_00t3d"]
+
+[sub_resource type="Resource" id="Resource_dy4df"]
+script = ExtResource("1_1153q")
+item = ExtResource("2_byymo")
+
+[sub_resource type="Resource" id="Resource_brbl5"]
+script = ExtResource("1_1153q")
+item = ExtResource("3_ffjfa")
+
+[sub_resource type="Resource" id="Resource_l5rgq"]
+script = ExtResource("1_1153q")
+item = ExtResource("4_gmg46")
+
+[resource]
+script = ExtResource("6_00t3d")
+id = &"cook_sootloach_pie"
+output = ExtResource("5_ueka6")
+ingredients = Array[ExtResource("1_1153q")]([SubResource("Resource_dy4df"), SubResource("Resource_brbl5"), SubResource("Resource_l5rgq")])
+skill = &"cooking"
+skill_level = 31
+xp = 198

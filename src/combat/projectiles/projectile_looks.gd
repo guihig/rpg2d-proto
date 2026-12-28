@@ -72,6 +72,7 @@ const LOOKS: Dictionary[StringName, Array] = {
 	&"inkdrop": [true, Color("2a1848"), Color("a87cd4")],
 	&"jellyspark": [true, Color("1c6c84"), Color("b8fff0")],
 	&"sounding": [true, Color("2a3a90"), Color("7ad0ff")],
+	&"cog": [false, Color("5a3a10"), Color("ffd860")],
 }
 
 

@@ -1,0 +1,40 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_ml8be"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_uihdv"]
+[ext_resource type="Resource" path="res://data/items/boiler_draught.tres" id="3_euhyg"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="4_glrip"]
+
+[sub_resource type="Resource" id="Resource_d73qc"]
+script = ExtResource("1_ml8be")
+kind = 2
+target = &"boiler"
+label = "Reach the Boiler"
+
+[sub_resource type="Resource" id="Resource_kbxih"]
+script = ExtResource("1_ml8be")
+target = &"redline"
+count = 5
+label = "Redlines broken"
+
+[sub_resource type="Resource" id="Resource_614ac"]
+script = ExtResource("1_ml8be")
+target = &"whistler"
+count = 5
+label = "Whistlers silenced"
+
+[resource]
+script = ExtResource("4_glrip")
+id = &"senna_2_boiler"
+title = "The Boiler"
+giver = "Gaugewatcher Senna"
+objectives = Array[ExtResource("1_ml8be")]([SubResource("Resource_d73qc"), SubResource("Resource_kbxih"), SubResource("Resource_614ac")])
+requires = Array[StringName]([&"senna_1_scaldlings"])
+offer_lines = PackedStringArray("East of here is the Boiler. The heart of the Reach. It\'s never been this hot.", "The gauges around it have gone past the red and kept going. The whistles won\'t stop.", "Break the gauges. Stop the whistles mid-scream. Then look at the firebox door.")
+reminder_lines = PackedStringArray("East to the Boiler. Five redlines, five whistlers: stop every scream.")
+complete_lines = PackedStringArray("Open? The firebox door was open? From the inside?", "Then the Makers aren\'t asleep in there. Somebody\'s stoking it. And it\'s not us.")
+reward_gold = 2400
+reward_xp = 7600
+reward_items = Array[ExtResource("2_uihdv")]([ExtResource("3_euhyg")])
+reward_gear_rarity = 3
+reward_gear_tier = 5

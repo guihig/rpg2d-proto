@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_njbab"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_807eb"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_vlqau"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_saaq5"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_53ar8"]
+atlas = ExtResource("2_807eb")
+region = Rect2(240, 7600, 16, 16)
+
+[sub_resource type="Resource" id="Resource_g1tfd"]
+script = ExtResource("3_vlqau")
+stat = &"defense"
+flat = 23.0
+
+[sub_resource type="Resource" id="Resource_xy2ir"]
+script = ExtResource("3_vlqau")
+stat = &"max_hp"
+flat = 19.0
+
+[resource]
+script = ExtResource("4_saaq5")
+slot = 8
+modifiers = Array[ExtResource("3_vlqau")]([SubResource("Resource_g1tfd"), SubResource("Resource_xy2ir")])
+affix_pool = ExtResource("1_njbab")
+look = &"gaugeplate_sabatons"
+tier = 5
+id = &"gaugeplate_sabatons"
+display_name = "Gaugeplate Sabatons"
+icon = SubResource("AtlasTexture_53ar8")
+rarity = 2
+value = 300
+description = "They leave the same print the machines of the works do."

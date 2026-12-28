@@ -11,6 +11,7 @@ const Marches = preload("res://tools/content/art_scenery_marches.gd")
 const Rime = preload("res://tools/content/art_scenery_rime.gd")
 const Tide = preload("res://tools/content/art_scenery_tide.gd")
 const Dusk = preload("res://tools/content/art_scenery_dusk.gd")
+const Brass = preload("res://tools/content/art_scenery_brass.gd")
 const Skerry = preload("res://tools/content/art_scenery_skerry.gd")
 const TILE: int = 16
 const PROP: Vector2i = Vector2i(32, 32)
@@ -69,6 +70,7 @@ func paint(sheet: Image) -> void:
 	Rime.new(_art, self, amber).paint(sheet)
 	Tide.new(_art, self, amber).paint(sheet)
 	Dusk.new(_art, self, amber).paint(sheet)
+	Brass.new(_art, self, amber).paint(sheet)
 	for ramp: StringName in Sheet.CLIFFS:
 		_cliffs(sheet, ramp)
 

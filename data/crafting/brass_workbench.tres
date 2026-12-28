@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="RecipeBook" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="1_d6li4"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/brass_tent_kit.tres" id="2_qo5x7"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/brass_camp_kit.tres" id="3_r7o5a"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/brass_hide_quiver.tres" id="4_bxwfb"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/brass_delvers_pack.tres" id="5_6u6as"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/brass_stoker_cap.tres" id="6_546fx"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/brass_stoker_mantle.tres" id="7_s8vqv"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/brass_stoker_apron.tres" id="8_humty"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/brass_stoker_trousers.tres" id="9_pu0ju"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/brass_stoker_boots.tres" id="10_wxxev"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/brass_soot_cloak.tres" id="11_u20lv"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/brass_sootwalker_hood.tres" id="12_71b3n"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/brass_sootwalker_mantle.tres" id="13_icv42"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/brass_sootwalker_leathers.tres" id="14_myeve"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/brass_sootwalker_leggings.tres" id="15_4f6pl"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/brass_sootwalker_boots.tres" id="16_6sqqb"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_book.gd" id="17_s40p0"]
+
+[resource]
+script = ExtResource("17_s40p0")
+id = &"brass_workbench"
+display_name = "Tam's Workbench"
+skill = &"leatherworking"
+greeting = "Oilcloth on the left, hide on the right. Don't mix them up; they argue."
+recipes = Array[ExtResource("1_d6li4")]([ExtResource("2_qo5x7"), ExtResource("3_r7o5a"), ExtResource("4_bxwfb"), ExtResource("5_6u6as"), ExtResource("6_546fx"), ExtResource("7_s8vqv"), ExtResource("8_humty"), ExtResource("9_pu0ju"), ExtResource("10_wxxev"), ExtResource("11_u20lv"), ExtResource("12_71b3n"), ExtResource("13_icv42"), ExtResource("14_myeve"), ExtResource("15_4f6pl"), ExtResource("16_6sqqb")])

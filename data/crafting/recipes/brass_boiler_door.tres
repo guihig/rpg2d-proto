@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_ryhpi"]
+[ext_resource type="Resource" path="res://data/items/galvan_bar.tres" id="2_7dvev"]
+[ext_resource type="Resource" path="res://data/items/cogwork.tres" id="3_nfyha"]
+[ext_resource type="Resource" path="res://data/items/obdurite_bar.tres" id="4_nim82"]
+[ext_resource type="Resource" path="res://data/items/boiler_door.tres" id="5_fe22x"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_53aul"]
+
+[sub_resource type="Resource" id="Resource_p3nx2"]
+script = ExtResource("1_ryhpi")
+item = ExtResource("2_7dvev")
+count = 4
+
+[sub_resource type="Resource" id="Resource_q5esp"]
+script = ExtResource("1_ryhpi")
+item = ExtResource("3_nfyha")
+count = 6
+
+[sub_resource type="Resource" id="Resource_qxfri"]
+script = ExtResource("1_ryhpi")
+item = ExtResource("4_nim82")
+
+[resource]
+script = ExtResource("6_53aul")
+id = &"brass_boiler_door"
+output = ExtResource("5_fe22x")
+ingredients = Array[ExtResource("1_ryhpi")]([SubResource("Resource_p3nx2"), SubResource("Resource_q5esp"), SubResource("Resource_qxfri")])
+gold_cost = 2600
+skill_level = 31
+xp = 3200

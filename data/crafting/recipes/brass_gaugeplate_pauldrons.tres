@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_3qcty"]
+[ext_resource type="Resource" path="res://data/items/galvan_bar.tres" id="2_2o6uj"]
+[ext_resource type="Resource" path="res://data/items/cogwork.tres" id="3_xqxqh"]
+[ext_resource type="Resource" path="res://data/items/obdurite_bar.tres" id="4_x74y7"]
+[ext_resource type="Resource" path="res://data/items/gaugeplate_pauldrons.tres" id="5_d81kp"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_pool2"]
+
+[sub_resource type="Resource" id="Resource_gj5k1"]
+script = ExtResource("1_3qcty")
+item = ExtResource("2_2o6uj")
+count = 4
+
+[sub_resource type="Resource" id="Resource_4ajvs"]
+script = ExtResource("1_3qcty")
+item = ExtResource("3_xqxqh")
+count = 6
+
+[sub_resource type="Resource" id="Resource_vitce"]
+script = ExtResource("1_3qcty")
+item = ExtResource("4_x74y7")
+
+[resource]
+script = ExtResource("6_pool2")
+id = &"brass_gaugeplate_pauldrons"
+output = ExtResource("5_d81kp")
+ingredients = Array[ExtResource("1_3qcty")]([SubResource("Resource_gj5k1"), SubResource("Resource_4ajvs"), SubResource("Resource_vitce")])
+gold_cost = 2600
+skill_level = 31
+xp = 3200

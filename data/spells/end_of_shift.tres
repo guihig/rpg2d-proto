@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="SpellData" format=3]
+
+[ext_resource type="Resource" path="res://data/patterns/whistle_shriek.tres" id="1_d1f6o"]
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="2_fn1k6"]
+
+[resource]
+script = ExtResource("2_fn1k6")
+id = &"end_of_shift"
+display_name = "End of Shift"
+cast_time = 1.7
+cooldown = 6.0
+pattern = ExtResource("1_d1f6o")
+power = 2.2
+density = 1.35

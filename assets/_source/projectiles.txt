@@ -647,3 +647,14 @@ BcuuuucB
 BcK12KcB
 .BcuucB.
 ..BBBB..
+
+= cog
+..y.Y.y..
+.yYYzYYy.
+.YYy.yYY.
+YzY...YzY
+.Yy...yY.
+YzY...YzY
+.YYy.yYY.
+.yYYzYYy.
+..y.Y.y..

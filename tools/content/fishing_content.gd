@@ -109,6 +109,20 @@ const DUSK_FISH: Array[Array] = [
 	[&"stillfin", "Stillfin", 3, 300, "It has never once made a splash. It isn't going to start."],
 ]
 const DUSK_ROW: int = 402
+## The Brass Reach's, from the first column of BRASS_ROW.
+const BRASS_FISH: Array[Array] = [
+	[&"canal_perch", "Canal Perch", 2, 200, "Green about the gills. Everything in the cuts is."],
+	[&"soot_loach", "Soot Loach", 2, 240, "It lives in the warm runoff. It tastes of chimney."],
+	[
+		&"slickfin",
+		"Slickfin",
+		3,
+		300,
+		"It slides out of your hands, the net, the pan and the plate."
+	],
+	[&"scald_char", "Scald Char", 3, 380, "It swims where the water boils. It comes out cooked."],
+]
+const BRASS_ROW: int = 470
 ## Water -> [fish, fishing level, xp, weight next to the main fish's 100, always fights,
 ## strength, only at night].
 const ALSO: Dictionary[StringName, Array] = {
@@ -232,10 +246,23 @@ const RODS: Array[Array] = [
 		true,
 		"The hook finds the bottom by itself, and asks around."
 	],
+	[
+		&"obdurite_rod",
+		"Obdurite Rod",
+		3,
+		3200,
+		2.1,
+		0.6,
+		7.0,
+		true,
+		"It does not bend. The fish does."
+	],
 ]
 ## Drawn away from the others.
 const ROD_ICONS: Dictionary[StringName, Vector2i] = {
-	&"kingsilver_rod": Vector2i(13, 272), &"nadir_rod": Vector2i(13, 353)
+	&"kingsilver_rod": Vector2i(13, 272),
+	&"nadir_rod": Vector2i(13, 353),
+	&"obdurite_rod": Vector2i(13, 471),
 }
 ## For the forges: [output, blacksmithing level, gold, xp, {material: count}].
 const HAVEN_RODS: Array[Array] = [
@@ -253,6 +280,7 @@ const MARCHES: Vector2i = Vector2i(50, 120)
 const RIME: Vector2i = Vector2i(55, 125)
 const TIDE: Vector2i = Vector2i(80, 170)
 const DUSK: Vector2i = Vector2i(100, 210)
+const BRASS: Vector2i = Vector2i(130, 260)
 ## [id, fish, fishing level, xp, chance of a fight, strength, gem, gold, bag, light]
 const WATERS: Array[Array] = [
 	[&"fish_dace", &"meadow_dace", 1, 10, BIG_CHANCE, 1.0, &"garnet", HOME, &"linen_pouch"],
@@ -310,6 +338,10 @@ const WATERS: Array[Array] = [
 	[&"fish_mothcarp", &"mothcarp", 25, 360, 0.25, 2.1, &"sunstone", DUSK, &"delvers_pack"],
 	[&"fish_glasseel", &"glass_eel", 28, 430, 1.0, 2.4, &"sunstone", DUSK, &"delvers_pack"],
 	[&"fish_stillfin", &"stillfin", 30, 520, 0.25, 2.6, &"sunstone", DUSK, &"delvers_pack"],
+	[&"fish_canalperch", &"canal_perch", 25, 380, 0.2, 2.1, &"spinel", BRASS, &"delvers_pack"],
+	[&"fish_sootloach", &"soot_loach", 28, 450, 0.25, 2.3, &"spinel", BRASS, &"delvers_pack"],
+	[&"fish_slickfin", &"slickfin", 31, 540, 0.25, 2.5, &"spinel", BRASS, &"delvers_pack"],
+	[&"fish_scaldchar", &"scald_char", 34, 640, 1.0, 2.8, &"spinel", BRASS, &"delvers_pack"],
 ]
 ## A soft light where it is dark: water -> color.
 const GLOW: Dictionary[StringName, Color] = {
@@ -318,7 +350,7 @@ const GLOW: Dictionary[StringName, Color] = {
 	&"fish_lampfish": Color(1.0, 0.8, 0.45, 0.6),
 }
 const NIGHT_ONLY: Array[StringName] = [&"fish_moon_eel"]
-const HOT: Array[StringName] = [&"fish_cinderfin"]
+const HOT: Array[StringName] = [&"fish_cinderfin", &"fish_scaldchar"]
 const COLLECT: int = QuestObjective.Kind.COLLECT
 const CRAFT: int = QuestObjective.Kind.CRAFT
 const ANGLER: String = "Old Tarn"
@@ -460,6 +492,8 @@ func build_items(items: Dictionary[StringName, ItemData]) -> void:
 		_build_fish(items, TIDE_FISH[i], TIDE_CELL + i, TIDE_ROW)
 	for i: int in DUSK_FISH.size():
 		_build_fish(items, DUSK_FISH[i], i, DUSK_ROW)
+	for i: int in BRASS_FISH.size():
+		_build_fish(items, BRASS_FISH[i], i, BRASS_ROW)
 
 
 func build_waters(items: Dictionary[StringName, ItemData]) -> void:

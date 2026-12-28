@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_300pq"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_58m7t"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_jeq0m"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_cxtjw"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x4g6c"]
+atlas = ExtResource("2_58m7t")
+region = Rect2(128, 7568, 16, 16)
+
+[sub_resource type="Resource" id="Resource_cjymb"]
+script = ExtResource("3_jeq0m")
+stat = &"attack"
+flat = 58.0
+
+[sub_resource type="Resource" id="Resource_8kj7q"]
+script = ExtResource("3_jeq0m")
+stat = &"crit_chance"
+flat = 0.075
+
+[sub_resource type="Resource" id="Resource_ad0eb"]
+script = ExtResource("3_jeq0m")
+stat = &"max_hp"
+flat = 35.0
+
+[resource]
+script = ExtResource("4_cxtjw")
+weapon_type = &"sword"
+modifiers = Array[ExtResource("3_jeq0m")]([SubResource("Resource_cjymb"), SubResource("Resource_8kj7q"), SubResource("Resource_ad0eb")])
+affix_pool = ExtResource("1_300pq")
+tier = 5
+id = &"end_of_shift"
+display_name = "End of Shift"
+icon = SubResource("AtlasTexture_x4g6c")
+rarity = 3
+value = 750
+description = "The last thing a long day sees."

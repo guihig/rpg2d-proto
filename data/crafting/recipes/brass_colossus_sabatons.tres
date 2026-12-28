@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_aaqjf"]
+[ext_resource type="Resource" path="res://data/items/obdurite_bar.tres" id="2_lpjof"]
+[ext_resource type="Resource" path="res://data/items/mainspring.tres" id="3_m3hqr"]
+[ext_resource type="Resource" path="res://data/items/spinel.tres" id="4_4kocf"]
+[ext_resource type="Resource" path="res://data/items/colossus_sabatons.tres" id="5_pq0hx"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_cxcg7"]
+
+[sub_resource type="Resource" id="Resource_dlqi2"]
+script = ExtResource("1_aaqjf")
+item = ExtResource("2_lpjof")
+count = 4
+
+[sub_resource type="Resource" id="Resource_sexi4"]
+script = ExtResource("1_aaqjf")
+item = ExtResource("3_m3hqr")
+
+[sub_resource type="Resource" id="Resource_532wo"]
+script = ExtResource("1_aaqjf")
+item = ExtResource("4_4kocf")
+
+[resource]
+script = ExtResource("6_cxcg7")
+id = &"brass_colossus_sabatons"
+output = ExtResource("5_pq0hx")
+ingredients = Array[ExtResource("1_aaqjf")]([SubResource("Resource_dlqi2"), SubResource("Resource_sexi4"), SubResource("Resource_532wo")])
+gold_cost = 4400
+skill_level = 34
+xp = 4600

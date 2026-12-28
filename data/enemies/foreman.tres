@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Resource" path="res://data/loot_tables/foreman.tres" id="1_7y0qr"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_h1n0c"]
+[ext_resource type="Script" path="res://src/entities/enemies/enemy_data.gd" id="3_s7loq"]
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="4_4i124"]
+[ext_resource type="Resource" path="res://data/spells/wind_up.tres" id="5_4i124"]
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="5_rs05u"]
+[ext_resource type="Resource" path="res://data/spells/quota.tres" id="6_rs05u"]
+[ext_resource type="Resource" path="res://data/spells/memo.tres" id="7_u1cga"]
+
+[sub_resource type="Resource" id="Resource_u1cga"]
+script = ExtResource("5_rs05u")
+max_hp = 1225
+attack = 24
+defense = 16
+move_speed = 42.0
+crit_chance = 0.0
+
+[resource]
+script = ExtResource("3_s7loq")
+id = &"foreman"
+display_name = "Foreman"
+roles = 4
+voice = &"folk"
+stats = SubResource("Resource_u1cga")
+xp = 169
+skill_xp_scale = 0.11
+level = 33
+loot_table = ExtResource("1_7y0qr")
+gold_min = 36
+gold_max = 64
+gold_chance = 0.6
+aggro_range = 165.0
+leash_range = 270.0
+attack_range = 152.0
+attack_cooldown = 1.5
+preferred_distance = 105.0
+spells = Array[ExtResource("4_4i124")]([ExtResource("5_4i124"), ExtResource("6_rs05u"), ExtResource("7_u1cga")])

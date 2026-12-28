@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="MealData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="1_gjw3o"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="2_lq3l4"]
+[ext_resource type="Script" path="res://src/items/cooking/meal_data.gd" id="3_s0l1m"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_esq4y"]
+atlas = ExtResource("1_gjw3o")
+region = Rect2(160, 7520, 16, 16)
+
+[sub_resource type="Resource" id="Resource_l21hx"]
+script = ExtResource("2_lq3l4")
+stat = &"defense"
+flat = 10.0
+
+[sub_resource type="Resource" id="Resource_umefo"]
+script = ExtResource("2_lq3l4")
+stat = &"max_mp"
+flat = 22.0
+
+[resource]
+script = ExtResource("3_s0l1m")
+modifiers = Array[ExtResource("2_lq3l4")]([SubResource("Resource_l21hx"), SubResource("Resource_umefo")])
+id = &"slickfin_fry"
+display_name = "Slickfin Fry-Up"
+icon = SubResource("AtlasTexture_esq4y")
+rarity = 3
+stack_size = 10
+value = 483
+description = "Cooked in its own oil. It slides off the plate if you don't hold the plate level."

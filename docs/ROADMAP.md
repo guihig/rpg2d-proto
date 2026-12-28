@@ -209,7 +209,11 @@ Plan: "Lands" in `docs/OPEN_WORLD.md`.
 - [x] The Last Lantern (32–33), the Duskmere's raid (one run a day): the Keepers' Hall, four bosses (the
   Shutter, the Night Watch, the Unlit, the Last Flame), five enemies, three quests, three sets of five, a
   cloak, eleven weapons and the tier 4 legendaries (two weapons and two armor pieces per class), music
-- [ ] The Brass Reach and Giantsfall (to 40)
+- [x] The Brass Reach (25–37), a machine city: Tinwhistle, four regions (Cogwater, the Smokeflats, the Idle
+  Works, Boilerheart), thirteen enemies (automatons, soot hounds, smog), 16 quests, four herbs, four fish, four
+  dishes, galvan, obdurite and spinel with their tools, a garden plot, music, and the first tier 5 gear: 36
+  weapons and 43 armor pieces (eight suits and three cloaks) at the forge, the workbench and in the drops
+- [ ] The Brass Reach's two dungeons, then Giantsfall (to 40)
 - [ ] The Skyfold, the Everburn and the Unwritten (to 50), and an ending
 
 ## Professions and camps ← also current

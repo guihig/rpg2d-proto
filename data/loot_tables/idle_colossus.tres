@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="LootTable" format=3]
+
+[ext_resource type="Script" path="res://src/items/loot_entry.gd" id="1_pr5ve"]
+[ext_resource type="Resource" path="res://data/loot_tables/potions_brass.tres" id="2_hijk8"]
+[ext_resource type="Resource" path="res://data/loot_tables/gear_brass.tres" id="3_3nlq8"]
+[ext_resource type="Resource" path="res://data/items/cogwork.tres" id="4_xnqk0"]
+[ext_resource type="Resource" path="res://data/items/obdurite_ore.tres" id="5_6ccce"]
+[ext_resource type="Resource" path="res://data/items/mainspring.tres" id="6_tfa4l"]
+[ext_resource type="Script" path="res://src/items/loot_table.gd" id="7_0ebhc"]
+
+[sub_resource type="Resource" id="Resource_vr2x4"]
+script = ExtResource("1_pr5ve")
+sub_table = ExtResource("2_hijk8")
+weight = 3
+
+[sub_resource type="Resource" id="Resource_hy5vy"]
+script = ExtResource("1_pr5ve")
+sub_table = ExtResource("3_3nlq8")
+weight = 6
+
+[sub_resource type="Resource" id="Resource_jcgrc"]
+script = ExtResource("1_pr5ve")
+item = ExtResource("4_xnqk0")
+weight = 3
+max_count = 2
+
+[sub_resource type="Resource" id="Resource_duael"]
+script = ExtResource("1_pr5ve")
+item = ExtResource("5_6ccce")
+weight = 2
+max_count = 2
+
+[sub_resource type="Resource" id="Resource_geduq"]
+script = ExtResource("1_pr5ve")
+item = ExtResource("6_tfa4l")
+max_count = 2
+
+[resource]
+script = ExtResource("7_0ebhc")
+nothing_weight = 5
+entries = Array[ExtResource("1_pr5ve")]([SubResource("Resource_vr2x4"), SubResource("Resource_hy5vy"), SubResource("Resource_jcgrc"), SubResource("Resource_duael"), SubResource("Resource_geduq")])

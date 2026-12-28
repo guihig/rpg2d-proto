@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_wpby3"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_vg7e0"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_bhdub"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_hbbyp"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u1wj7"]
+atlas = ExtResource("2_vg7e0")
+region = Rect2(112, 7632, 16, 16)
+
+[sub_resource type="Resource" id="Resource_sb5xv"]
+script = ExtResource("3_bhdub")
+stat = &"magic"
+flat = 22.0
+
+[sub_resource type="Resource" id="Resource_76ddl"]
+script = ExtResource("3_bhdub")
+stat = &"defense"
+flat = 36.0
+
+[sub_resource type="Resource" id="Resource_36so5"]
+script = ExtResource("3_bhdub")
+stat = &"max_hp"
+flat = 48.0
+
+[resource]
+script = ExtResource("4_hbbyp")
+slot = 5
+modifiers = Array[ExtResource("3_bhdub")]([SubResource("Resource_sb5xv"), SubResource("Resource_76ddl"), SubResource("Resource_36so5")])
+affix_pool = ExtResource("1_wpby3")
+look = &"clockwright_robe"
+tier = 5
+id = &"clockwright_robe"
+display_name = "Clockwright Robe"
+icon = SubResource("AtlasTexture_u1wj7")
+rarity = 3
+value = 750
+description = "Made by the Makers' own tailors, who were also clocks."

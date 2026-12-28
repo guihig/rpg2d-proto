@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="RecipeBook" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="1_gb1ku"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/brass_brew_wickwater.tres" id="2_tqm45"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/brass_brew_bottled_morning.tres" id="3_6qo8i"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/brass_brew_steam_tonic.tres" id="4_tbc3i"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/brass_brew_boiler_draught.tres" id="5_8834q"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_book.gd" id="6_yylv0"]
+
+[resource]
+script = ExtResource("6_yylv0")
+id = &"brass_cauldron"
+display_name = "Apothecary Vell's Cauldron"
+skill = &"alchemy"
+greeting = "Keep the lid on. Everything here wants to whistle."
+recipes = Array[ExtResource("1_gb1ku")]([ExtResource("2_tqm45"), ExtResource("3_6qo8i"), ExtResource("4_tbc3i"), ExtResource("5_8834q")])

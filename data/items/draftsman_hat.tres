@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_pkljq"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_7kg1o"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_wfh2t"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_4fagk"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d1vm1"]
+atlas = ExtResource("2_7kg1o")
+region = Rect2(80, 7616, 16, 16)
+
+[sub_resource type="Resource" id="Resource_ndmxv"]
+script = ExtResource("3_wfh2t")
+stat = &"magic"
+flat = 8.0
+
+[sub_resource type="Resource" id="Resource_p3fkx"]
+script = ExtResource("3_wfh2t")
+stat = &"max_mp"
+flat = 25.0
+
+[resource]
+script = ExtResource("4_4fagk")
+slot = 3
+modifiers = Array[ExtResource("3_wfh2t")]([SubResource("Resource_ndmxv"), SubResource("Resource_p3fkx")])
+affix_pool = ExtResource("1_pkljq")
+look = &"draftsman_hat"
+tier = 5
+id = &"draftsman_hat"
+display_name = "Draftsman's Hat"
+icon = SubResource("AtlasTexture_d1vm1")
+rarity = 2
+value = 300
+description = "A wide brim for keeping the drips off the drawings."

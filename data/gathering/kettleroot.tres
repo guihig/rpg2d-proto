@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="GatherData" format=3]
+
+[ext_resource type="Resource" path="res://data/items/seed_kettleroot.tres" id="1_g5taj"]
+[ext_resource type="Resource" path="res://data/items/kettleroot.tres" id="1_p2xb0"]
+[ext_resource type="Script" path="res://src/items/gathering/gather_data.gd" id="2_g5taj"]
+
+[resource]
+script = ExtResource("2_g5taj")
+id = &"kettleroot"
+display_name = "Kettleroot"
+verb = "Pull up"
+item = ExtResource("1_p2xb0")
+skill_level = 34
+xp = 650
+gem = ExtResource("1_g5taj")
+gem_chance = 0.12
+region = Rect2(48, 7504, 16, 16)
+spent_region = Rect2(176, 480, 16, 16)

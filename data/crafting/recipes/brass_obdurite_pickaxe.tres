@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_60bw7"]
+[ext_resource type="Resource" path="res://data/items/obdurite_bar.tres" id="2_h7qki"]
+[ext_resource type="Resource" path="res://data/items/cogwork.tres" id="3_h4usd"]
+[ext_resource type="Resource" path="res://data/items/spinel.tres" id="4_m4np1"]
+[ext_resource type="Resource" path="res://data/items/obdurite_pickaxe.tres" id="5_1m0xw"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_tr6lp"]
+
+[sub_resource type="Resource" id="Resource_bwi22"]
+script = ExtResource("1_60bw7")
+item = ExtResource("2_h7qki")
+count = 3
+
+[sub_resource type="Resource" id="Resource_773yk"]
+script = ExtResource("1_60bw7")
+item = ExtResource("3_h4usd")
+count = 6
+
+[sub_resource type="Resource" id="Resource_7q5jw"]
+script = ExtResource("1_60bw7")
+item = ExtResource("4_m4np1")
+
+[resource]
+script = ExtResource("6_tr6lp")
+id = &"brass_obdurite_pickaxe"
+output = ExtResource("5_1m0xw")
+ingredients = Array[ExtResource("1_60bw7")]([SubResource("Resource_bwi22"), SubResource("Resource_773yk"), SubResource("Resource_7q5jw")])
+gold_cost = 3600
+skill_level = 34
+xp = 3200

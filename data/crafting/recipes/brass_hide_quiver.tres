@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_4xx1b"]
+[ext_resource type="Resource" path="res://data/items/soot_hound_hide.tres" id="2_7crya"]
+[ext_resource type="Resource" path="res://data/items/cogwork.tres" id="3_1jkx2"]
+[ext_resource type="Resource" path="res://data/items/hide_quiver.tres" id="4_xm11h"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="5_e78js"]
+
+[sub_resource type="Resource" id="Resource_lk0c5"]
+script = ExtResource("1_4xx1b")
+item = ExtResource("2_7crya")
+
+[sub_resource type="Resource" id="Resource_rpnqo"]
+script = ExtResource("1_4xx1b")
+item = ExtResource("3_1jkx2")
+count = 2
+
+[resource]
+script = ExtResource("5_e78js")
+id = &"brass_hide_quiver"
+output = ExtResource("4_xm11h")
+ingredients = Array[ExtResource("1_4xx1b")]([SubResource("Resource_lk0c5"), SubResource("Resource_rpnqo")])
+gold_cost = 40
+skill = &"leatherworking"
+skill_level = 3
+xp = 90

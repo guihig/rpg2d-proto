@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_qeusi"]
+[ext_resource type="Resource" path="res://data/items/galvan_bar.tres" id="2_no4q7"]
+[ext_resource type="Resource" path="res://data/items/cogwork.tres" id="3_hau6j"]
+[ext_resource type="Resource" path="res://data/items/nadir_bar.tres" id="4_7eueo"]
+[ext_resource type="Resource" path="res://data/items/steam_pipe.tres" id="5_33s6s"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_peo4f"]
+
+[sub_resource type="Resource" id="Resource_b687i"]
+script = ExtResource("1_qeusi")
+item = ExtResource("2_no4q7")
+count = 3
+
+[sub_resource type="Resource" id="Resource_pj46k"]
+script = ExtResource("1_qeusi")
+item = ExtResource("3_hau6j")
+count = 4
+
+[sub_resource type="Resource" id="Resource_i2ife"]
+script = ExtResource("1_qeusi")
+item = ExtResource("4_7eueo")
+
+[resource]
+script = ExtResource("6_peo4f")
+id = &"brass_steam_pipe"
+output = ExtResource("5_33s6s")
+ingredients = Array[ExtResource("1_qeusi")]([SubResource("Resource_b687i"), SubResource("Resource_pj46k"), SubResource("Resource_i2ife")])
+gold_cost = 1900
+skill_level = 29
+xp = 2600

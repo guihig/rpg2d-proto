@@ -43,6 +43,10 @@ const GROUND: Dictionary[StringName, Color] = {
 	&"mothwood": Color("74808a"),
 	&"shatterfields": Color("a49cc2"),
 	&"the_quiet": Color("646266"),
+	&"cogwater": Color("5e9a80"),
+	&"smokeflats": Color("4e4846"),
+	&"idle_works": Color("96582c"),
+	&"boilerheart": Color("a0402c"),
 }
 ## Pools per atlas row (bog, lava); other water is WATER, the sea darkens
 ## away from the shore.
@@ -159,19 +163,22 @@ func _sea_color(b: Object, cell: Vector2i) -> Color:
 func _save_chart(b: Object, map: Image) -> Error:
 	var sea: Dictionary = b.get(&"sea")
 	var origin: Vector2i = (b.get(&"world") as Rect2i).position
-	var size: Vector2i = map.get_size() / CHART_CELL + Vector2i(2, 2)
+	# A layout may draw itself smaller (CHART_CELL of its own): the chart is filling up.
+	var own: Variant = b.get(&"_layout").get(&"CHART_CELL")
+	var step: int = own if own != null else CHART_CELL
+	var size: Vector2i = map.get_size() / step + Vector2i(2, 2)
 	var chart: Image = Image.create_empty(size.x, size.y, false, Image.FORMAT_RGBA8)
 	for y: int in range(1, size.y - 1):
 		for x: int in range(1, size.x - 1):
 			var mix: Color = Color(0, 0, 0, 0)
 			var dry: int = 0
-			for i: int in CHART_CELL * CHART_CELL:
-				var part: Vector2i = Vector2i(i % CHART_CELL, i / CHART_CELL)
-				var at: Vector2i = Vector2i(x - 1, y - 1) * CHART_CELL + part
+			for i: int in step * step:
+				var part: Vector2i = Vector2i(i % step, i / step)
+				var at: Vector2i = Vector2i(x - 1, y - 1) * step + part
 				if not sea.has(origin + at):
 					dry += 1
 					mix += map.get_pixelv(at)
-			if dry * 2 >= CHART_CELL * CHART_CELL:
+			if dry * 2 >= step * step:
 				var tone: Color = (mix / dry).lerp(CHART_PAPER, 0.35)
 				chart.set_pixel(x, y, Color(tone, 1.0))
 	var dry_land: Image = chart.duplicate()

@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="FishingData" format=3]
+
+[ext_resource type="Resource" path="res://data/items/delvers_pack.tres" id="1_3q082"]
+[ext_resource type="Resource" path="res://data/items/spinel.tres" id="2_regf8"]
+[ext_resource type="Resource" path="res://data/items/soot_loach.tres" id="3_uvclg"]
+[ext_resource type="Script" path="res://src/items/fishing/fish_kind.gd" id="4_m5nvs"]
+[ext_resource type="Script" path="res://src/items/fishing/fishing_data.gd" id="5_51in4"]
+
+[resource]
+script = ExtResource("5_51in4")
+fight_chance = 0.25
+strength = 2.3
+gold = Vector2i(130, 260)
+bag = ExtResource("1_3q082")
+id = &"fish_sootloach"
+display_name = "Soot Loach"
+verb = "Fish"
+item = ExtResource("3_uvclg")
+max_yield = 1
+skill = &"fishing"
+skill_level = 28
+xp = 450
+tool = &"rod"
+gem = ExtResource("2_regf8")

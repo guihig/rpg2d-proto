@@ -36,6 +36,10 @@ const HUNTS: Dictionary = {
 	"moth": [26, &"mothwood", &"WaystoneSilkhollow", 3],
 	"shard": [29, &"shatterfields", &"WaystoneGlazemouth", 3],
 	"hush": [31, &"the_quiet", &"WaystoneHushby", 3],
+	"cog": [26, &"cogwater", &"WaystoneLockside", 3],
+	"smoke": [29, &"smokeflats", &"WaystoneFlueEnd", 3],
+	"works": [32, &"idle_works", &"WaystoneLastShift", 3],
+	"boiler": [35, &"boilerheart", &"WaystoneGaugeHill", 3],
 }
 ## Hunts past level 9: the hero wears gear of the second tier.
 const SECOND_TIER: Array[String] = [
@@ -46,7 +50,9 @@ const THIRD_TIER: Array[String] = [
 	"banner", "crow", "crown", "glass", "stair", "summit", "coral", "pearl", "wreck"
 ]
 ## And past 24, of the fourth.
-const FOURTH_TIER: Array[String] = ["trench", "lamp", "moth", "shard", "hush"]
+const FOURTH_TIER: Array[String] = ["trench", "lamp", "moth", "shard", "hush", "cog", "smoke"]
+## And past 32, of the fifth.
+const FIFTH_TIER: Array[String] = ["works", "boiler"]
 ## "gather": Herbalism and Mining XP for the level a player would have by each zone
 ## (levels 1, 3, 5, 7, 9, 11, 13, 15, then the Skerrows; XpCurve.skill_xp_for_level).
 const GATHER_XP: Dictionary = {
@@ -82,6 +88,10 @@ const GATHER_XP: Dictionary = {
 	"moth": 20000,
 	"shard": 27000,
 	"hush": 33000,
+	"cog": 20000,
+	"smoke": 27000,
+	"works": 36000,
+	"boiler": 46000,
 }
 ## Mode -> the scene of its land, unless that is the Hearthlands.
 const SCENES: Dictionary[String, Array] = {
@@ -92,11 +102,14 @@ const SCENES: Dictionary[String, Array] = {
 	"res://src/world/overworld/rimelands.tscn": ["pine", "glass", "stair", "summit"],
 	"res://src/world/overworld/undertide.tscn": ["coral", "pearl", "wreck", "trench"],
 	"res://src/world/overworld/duskmere.tscn": ["lamp", "moth", "shard", "hush"],
+	"res://src/world/overworld/brass_reach.tscn": ["cog", "smoke", "works", "boiler"],
 }
 const HOME: String = "res://src/world/overworld/overworld.tscn"
 
 
 static func tier(mode: String) -> int:
+	if mode in FIFTH_TIER:
+		return 5
 	if mode in FOURTH_TIER:
 		return 4
 	if mode in THIRD_TIER:

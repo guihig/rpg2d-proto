@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="1_eg3dj"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_aiv46"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pl5u1"]
+atlas = ExtResource("1_eg3dj")
+region = Rect2(32, 7520, 16, 16)
+
+[resource]
+script = ExtResource("2_aiv46")
+id = &"slickfin"
+display_name = "Slickfin"
+icon = SubResource("AtlasTexture_pl5u1")
+rarity = 3
+stack_size = 99
+value = 300
+description = "It slides out of your hands, the net, the pan and the plate."

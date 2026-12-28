@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_es37o"]
+[ext_resource type="Resource" path="res://data/items/obdurite_bar.tres" id="2_avwh6"]
+[ext_resource type="Resource" path="res://data/items/mainspring.tres" id="3_5rbft"]
+[ext_resource type="Resource" path="res://data/items/spinel.tres" id="4_jee7a"]
+[ext_resource type="Resource" path="res://data/items/clockwork_heart.tres" id="5_cp0x5"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_6vu6d"]
+
+[sub_resource type="Resource" id="Resource_iopuv"]
+script = ExtResource("1_es37o")
+item = ExtResource("2_avwh6")
+count = 4
+
+[sub_resource type="Resource" id="Resource_rbhfx"]
+script = ExtResource("1_es37o")
+item = ExtResource("3_5rbft")
+
+[sub_resource type="Resource" id="Resource_tt2ir"]
+script = ExtResource("1_es37o")
+item = ExtResource("4_jee7a")
+
+[resource]
+script = ExtResource("6_6vu6d")
+id = &"brass_clockwork_heart"
+output = ExtResource("5_cp0x5")
+ingredients = Array[ExtResource("1_es37o")]([SubResource("Resource_iopuv"), SubResource("Resource_rbhfx"), SubResource("Resource_tt2ir")])
+gold_cost = 4400
+skill_level = 34
+xp = 4600

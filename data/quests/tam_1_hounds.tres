@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_sbfoi"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_wdjgl"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="3_a8nkl"]
+
+[sub_resource type="Resource" id="Resource_o0fmp"]
+script = ExtResource("1_sbfoi")
+kind = 1
+target = &"soot_hound_hide"
+count = 5
+label = "Soot hound hides"
+
+[resource]
+script = ExtResource("3_a8nkl")
+id = &"tam_1_hounds"
+title = "Warm as a Stove"
+giver = "Tam Hobnail"
+objectives = Array[ExtResource("1_sbfoi")]([SubResource("Resource_o0fmp")])
+offer_lines = PackedStringArray("The soot hounds came for the warmth of the chimneys and stayed for the coal.", "Their hides hold heat like a stone holds the sun. Five of them, from the Smokeflats.", "Skinning 28. They bite, mind. They\'re not anybody\'s dogs anymore.")
+reminder_lines = PackedStringArray("Five soot hound hides, from the Smokeflats. Skinning 28.")
+complete_lines = PackedStringArray("Feel that. Still warm. I\'ll make you something you can sleep outside in.")
+reward_gold = 1200
+reward_xp = 3800
+reward_gear_rarity = 2
+reward_gear_tier = 4
