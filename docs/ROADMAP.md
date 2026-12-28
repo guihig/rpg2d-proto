@@ -245,4 +245,5 @@ Plan: https://claude.ai/artifact/9ix7coUXuYZKDUQtVZ4WjW (in the user's Claude Do
   on the world clock (twice as fast if watered), compost, prize harvests, nine dishes, four quests
 
 ## Milestone 5+
-More classes, gathering/crafting skills, more content, balancing, export builds.
+More classes, gathering/crafting skills, more content, balancing.
+- [x] Export builds: `tools/export.sh` makes one-file release builds for Linux and Windows (2026-12-28).

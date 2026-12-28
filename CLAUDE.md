@@ -162,6 +162,10 @@ folder. One-off tools: `nix shell nixpkgs#xvfb-run`, `nix shell --inputs-from . 
   `xvfb-run -a -s "-screen 0 1600x900x24" godot --path . --rendering-driver opengl3 -s tools/autoplay.gd --write-movie .tmp/rec/frame.png --fixed-fps 30 -- 40 warrior hub`
   then `ffmpeg -framerate 30 -i .tmp/rec/frame%08d.png -vf "scale=960:540:flags=neighbor" -c:v libx264 -pix_fmt yuv420p out.mp4`.
   Contact sheet: `magick montage <frames> -tile 3x3 -geometry 480x270+2+2 sheet.png`.
+- Release builds: `tools/export.sh [linux|windows]` (both by default; presets in
+  `export_presets.cfg`, output in `export/`, gitignored; templates from nixpkgs, matched to the
+  engine). On NixOS the Linux build runs only inside an FHS env:
+  `NIXPKGS_ALLOW_UNFREE=1 nix shell --impure --inputs-from . nixpkgs#steam-run -c steam-run ./export/linux/rpg2d.x86_64`.
 - Scratch files go in a **fresh** `.tmp/<name>/` folder (gitignored). Never glob-delete
   (`rm .tmp/x/*`).
 - Classes: warrior, ranger, mage, rogue, summoner, druid.

@@ -1287,6 +1287,11 @@ are from before that easing (the mage was run again: 37 s).
   uses them. Don't build it unless the user brings it back.
 
 ## Testing tips
+- Release builds (`tools/export.sh`): one file each, the data packed inside; `tests/`, `tools/`, `docs/` and
+  GUT are left out. ItemDB and QuestDB already strip `.remap` when they list folders, so a new folder scan
+  must do the same or it finds nothing in an export. The exported game shares `user://` (saves, settings)
+  with `godot --path .`. To look at a build on NixOS, run it through `steam-run` (it hides `/tmp`, so write a
+  `--write-movie` into `.tmp/`). The Windows build has not been run (no Wine here).
 - Integration tests instance real scenes (`add_child_autofree`) and drive input with
   `Input.parse_input_event`.
 - When a bot or test misbehaves, trace positions per frame before changing game code. Several
