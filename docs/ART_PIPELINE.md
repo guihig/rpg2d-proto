@@ -274,7 +274,7 @@ Slots kept the roles of the old placeholder atlas, so maps and scenes didn't mov
 | rows 426–432 | Noonfall's props, nest and floor hazards (`art/noonfall.txt`) |
 | row 433 | its weapons |
 | rows 434–438 | Behind the Eye's props (`art/eye.txt`) |
-| row 439 | free |
+| row 439 | coins on the ground: a coin turning (columns 0–5) and three piles (6–8) (`art/coins.txt`, `ItemPickup`) |
 | rows 440–448 | the Last Lantern's ground: `lantern` (440–441/445–446, worn flagstones) and the Assembly's: `assembly` (442–443/447–448, riveted iron plates); row 444 their plain tiles |
 | rows 449–455 | the Last Lantern's props, nest and floor hazards (`art/lantern.txt`) |
 | row 456 | its weapons |
@@ -293,8 +293,8 @@ Slots kept the roles of the old placeholder atlas, so maps and scenes didn't mov
 | rows 504–511 | Giantsfall's ground: fellgrass (504/509), marrow (505), bonedust (506), veinred (507) and their plateaus (508, 510–511; veinred's is row 184) (`art_terrain.gd`) |
 
 **The atlas is 16×512 = 256×8192 px and must not grow taller** (browsers on many GPUs drop textures past
-8192). New art goes in free rows (277, 301–303, 362–367, 389–391, 406–407, 439 were empty after Behind the
-Eye) or the sheet widens to 32 columns.
+8192). New art goes in free rows (277, 301–303, 362–367, 389–391, 406–407 were empty after the coins) or the sheet
+widens to 32 columns.
 
 **Homes** (`assets/sprites/home.png`): the three houses, room tiles, furniture and trophy frames, painted by
 `tools/content/art_home.gd` in build_art; regions in `HomeSheet` (`src/home/home_sheet.gd`).
