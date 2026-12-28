@@ -4,7 +4,7 @@ extends RefCounted
 ## the first bonus comes with any two of them and the last with any three.
 ##
 ## The later raids' legendaries (tombs_items.gd, kiln_items.gd, winter_items.gd,
-## lantern_items.gd) count too.
+## lantern_items.gd, dark_items.gd) count too.
 ##
 ## The two-piece bonus keeps you alive (legendaries hit harder than epics but
 ## are not tougher), except the warrior's, who is tough enough: it adds speed.
@@ -30,9 +30,13 @@ const DEFS: Dictionary[StringName, Array] = {
 			&"thawbreaker_helm",
 			&"thawbreaker_plate",
 			&"last_word",
+			&"heartstopper",
 			&"closing_time",
+			&"flatline",
 			&"dawnless_helm",
-			&"dawnless_plate"
+			&"lastbeat_helm",
+			&"dawnless_plate",
+			&"lastbeat_plate"
 		],
 		[
 			[2, [[&"max_hp", 5], [&"move_speed", 0, 0.05]]],
@@ -62,9 +66,13 @@ const DEFS: Dictionary[StringName, Array] = {
 			&"snowline_jerkin",
 			&"goosewing_cloak",
 			&"bright_line",
+			&"falling_star",
 			&"lodestar",
+			&"skys_edge",
 			&"farsight_jerkin",
-			&"beamcatcher_cloak"
+			&"skyfall_jerkin",
+			&"beamcatcher_cloak",
+			&"starlit_cloak"
 		],
 		[
 			[2, [[&"max_hp", 10], [&"defense", 4]]],
@@ -94,9 +102,13 @@ const DEFS: Dictionary[StringName, Array] = {
 			&"stillpoint_hat",
 			&"stillpoint_robe",
 			&"pharos",
+			&"fever_pitch",
 			&"lamp_black",
+			&"spark_of_life",
 			&"lamplit_hat",
-			&"lamplit_robe"
+			&"fevered_hat",
+			&"lamplit_robe",
+			&"fevered_robe"
 		],
 		[
 			[2, [[&"max_hp", 10], [&"defense", 5]]],
@@ -127,9 +139,13 @@ const DEFS: Dictionary[StringName, Array] = {
 			&"lastlight_cowl",
 			&"lastlight_leathers",
 			&"lights_out",
+			&"skipped_beat",
 			&"blind_spot",
+			&"arrhythmia",
 			&"snuffer_cowl",
-			&"snuffer_leathers"
+			&"skipped_cowl",
+			&"snuffer_leathers",
+			&"skipped_leathers"
 		],
 		[
 			[2, [[&"max_hp", 10], [&"move_speed", 0, 0.04]]],
@@ -159,9 +175,13 @@ const DEFS: Dictionary[StringName, Array] = {
 			&"namesake_circlet",
 			&"namesake_vestment",
 			&"vigil",
+			&"homeward",
 			&"night_shift",
+			&"ticket_home",
 			&"logbook_circlet",
-			&"logbook_vestment"
+			&"passengers_circlet",
+			&"logbook_vestment",
+			&"passengers_vestment"
 		],
 		[
 			[2, [[&"max_hp", 10], [&"defense", 5]]],
@@ -191,9 +211,13 @@ const DEFS: Dictionary[StringName, Array] = {
 			&"snowdrop_crown",
 			&"snowdrop_robe",
 			&"ember_heart",
+			&"heartroot_totem",
 			&"first_light",
+			&"first_beat",
 			&"ember_crown",
-			&"ember_robe"
+			&"heartroot_crown",
+			&"ember_robe",
+			&"heartroot_robe"
 		],
 		[
 			[2, [[&"max_hp", 10], [&"max_mp", 10]]],

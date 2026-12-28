@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_7igmk"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_8pnof"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_laumd"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_edvgg"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q8d6i"]
+atlas = ExtResource("2_8pnof")
+region = Rect2(80, 4816, 16, 16)
+
+[sub_resource type="Resource" id="Resource_gko3b"]
+script = ExtResource("3_laumd")
+stat = &"defense"
+flat = 27.0
+
+[sub_resource type="Resource" id="Resource_lsxa6"]
+script = ExtResource("3_laumd")
+stat = &"attack"
+flat = 17.0
+
+[sub_resource type="Resource" id="Resource_shibc"]
+script = ExtResource("3_laumd")
+stat = &"crit_chance"
+flat = 0.05
+
+[resource]
+script = ExtResource("4_edvgg")
+slot = 3
+modifiers = Array[ExtResource("3_laumd")]([SubResource("Resource_gko3b"), SubResource("Resource_lsxa6"), SubResource("Resource_shibc")])
+affix_pool = ExtResource("1_7igmk")
+look = &"pulsehide_hood"
+set_id = &"pulsehide"
+tier = 5
+dropped_by = "the Clot King"
+id = &"pulsehide_hood"
+display_name = "Pulsehide Hood"
+icon = SubResource("AtlasTexture_q8d6i")
+rarity = 3
+value = 750
+description = "Dark leather that throbs very faintly against your ears. In time, of course."

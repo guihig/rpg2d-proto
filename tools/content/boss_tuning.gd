@@ -185,6 +185,11 @@ const SIGNATURES: Dictionary[StringName, Array] = {
 	[["sweep", "Wipe Clean"], ["mines", "Blank Spots"], ["leap", "Slip the Mind"]],
 	&"the_last_thought":
 	[["wall", "Train of Thought"], ["bloom", "Brainstorm"], ["lines", "Flash of Insight"]],
+	&"the_valve": [["lines", "Leaflets"], ["sweep", "Swing Open"], ["wall", "Backflow"]],
+	&"the_murmur": [["volley", "Hearsay"], ["leap", "Skip"], ["mines", "Missed Beats"]],
+	&"clot_king": [["bloom", "Coagulate"], ["mines", "Clotting"], ["leap", "Embolism"]],
+	&"the_stowaway":
+	[["sweep", "Heartstring Pull"], ["bloom", "Falling Stars"], ["wall", "Systole"]],
 }
 
 var _builder: Object

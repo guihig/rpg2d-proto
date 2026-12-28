@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_huv8o"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_ar3d6"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_g6o88"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_8ymni"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w7wy3"]
+atlas = ExtResource("2_ar3d6")
+region = Rect2(0, 5872, 16, 16)
+
+[sub_resource type="Resource" id="Resource_fa8ne"]
+script = ExtResource("3_g6o88")
+stat = &"attack"
+flat = 76.0
+
+[sub_resource type="Resource" id="Resource_gfip3"]
+script = ExtResource("3_g6o88")
+stat = &"crit_chance"
+flat = 0.06
+
+[sub_resource type="Resource" id="Resource_vx6cb"]
+script = ExtResource("3_g6o88")
+stat = &"max_hp"
+flat = 54.0
+
+[resource]
+script = ExtResource("4_8ymni")
+weapon_type = &"sword"
+modifiers = Array[ExtResource("3_g6o88")]([SubResource("Resource_fa8ne"), SubResource("Resource_gfip3"), SubResource("Resource_vx6cb")])
+affix_pool = ExtResource("1_huv8o")
+tier = 5
+dropped_by = "the Murmur"
+id = &"pulse_blade"
+display_name = "Pulse Blade"
+icon = SubResource("AtlasTexture_w7wy3")
+rarity = 3
+value = 750
+description = "It throbs in the hand. Every swing lands on the beat."

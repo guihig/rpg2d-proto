@@ -232,7 +232,11 @@ Plan: "Lands" in `docs/OPEN_WORLD.md`.
   inside the skull. The Listening Room (the listeners), four bosses (the Iris, the Old Grudge, the Forgotten; the
   Last Thought behind the Last Fold, which any two open), four enemies and their nest, three quests, 19 pieces of
   tier 5 gear, two sets, a floor of skull plates and sutures, music
-- [ ] Giantsfall's raid, the Beating Dark (40, the tier 5 legendaries)
+- [x] Giantsfall's raid, the Beating Dark (39–40, one run a day): inside the giant's heart, still beating. The
+  Right Atrium (the Pulsehold), four bosses (the Valve, the Murmur, the Clot King; the Stowaway at the Top of
+  the Heart behind the Heartstrings, which any two slacken), four enemies and their nest, three quests, 51
+  pieces of tier 5 gear (three sets, a cloak, 11 epic weapons and the 24 tier 5 legendaries), music; its door
+  is the Heart in Heartpit
 - [ ] The Skyfold, the Everburn and the Unwritten (to 50), and an ending
 
 ## Professions and camps ← also current

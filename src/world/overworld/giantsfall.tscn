@@ -638,7 +638,7 @@ level = 36
 night_only = true
 
 [node name="Camp76" type="Node2D" parent="World"]
-position = Vector2(3128.0, 600.0)
+position = Vector2(3016.0, 376.0)
 script = ExtResource("camp")
 members = Array[PackedScene]([ExtResource("enemy_pulsecaller"), ExtResource("enemy_pulsecaller"), ExtResource("enemy_bloodmote")])
 level = 39
@@ -1439,7 +1439,7 @@ target_spawn = &"FromHub"
 prompt = "Enter"
 title = "Marrow Well"
 behind = false
-instance_levels = Vector2i(35, 36)
+instance_levels = Vector2i(0, 0)
 
 [node name="EyeEntrance" parent="World" instance=ExtResource("gate")]
 position = Vector2(2344.0, -456.0)
@@ -1448,7 +1448,16 @@ target_spawn = &"FromHub"
 prompt = "Enter"
 title = "Behind the Eye"
 behind = false
-instance_levels = Vector2i(38, 39)
+instance_levels = Vector2i(0, 0)
+
+[node name="DarkEntrance" parent="World" instance=ExtResource("gate")]
+position = Vector2(3112.0, 472.0)
+target_scene = "res://src/world/dungeons/dark.tscn"
+target_spawn = &"FromHub"
+prompt = "Enter"
+title = "The Beating Dark"
+behind = false
+instance_levels = Vector2i(0, 0)
 
 [node name="Ferry" parent="World" instance=ExtResource("gate")]
 position = Vector2(-232.0, 152.0)
@@ -1478,6 +1487,9 @@ position = Vector2(392.0, 1416.0)
 
 [node name="FromEye" type="Marker2D" parent="Spawns"]
 position = Vector2(2344.0, -424.0)
+
+[node name="FromDark" type="Marker2D" parent="Spawns"]
+position = Vector2(3112.0, 504.0)
 
 [node name="WaystoneKnucklebay" type="Marker2D" parent="Spawns"]
 position = Vector2(360.0, 248.0)

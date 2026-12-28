@@ -10,6 +10,7 @@ const GOLD: Color = Color(1.0, 0.85, 0.4)
 const EMBER: Color = Color(1.0, 0.45, 0.28)
 const LIME: Color = Color(0.7, 1.0, 0.5)
 const PINK: Color = Color(1.0, 0.55, 0.65)
+const BLOOD: Color = Color(1.0, 0.35, 0.35)
 
 ## Art of the bigger props, in atlas tiles, and how they stand:
 ## name -> [art, solid box px, frames, glow radius, glow color, glow height]
@@ -261,6 +262,18 @@ const ALL: Dictionary[String, Array] = {
 	"keeper_bunk": [Rect2i(2, 452, 2, 2), Vector2(26, 9), 1, 40, WARM, 8.0],
 	"lamp_rack": [Rect2i(4, 452, 2, 2), Vector2(26, 9), 1, 50, WARM, 14.0],
 	"wick_spool": [Rect2i(6, 452, 2, 2), Vector2(24, 9)],
+	# The Beating Dark (assets/_source/art/dark.txt)
+	"artery_column": [Rect2i(0, 362, 2, 3), Vector2(20, 9), 1, 40, BLOOD, 30.0],
+	"heart_strings": [Rect2i(2, 362, 2, 3), Vector2(24, 9)],
+	"pulse_totem": [Rect2i(4, 362, 2, 3), Vector2(20, 9), 1, 40, BLOOD, 30.0],
+	"vein_lamp": [Rect2i(6, 362, 1, 2), Vector2(8, 5), 1, 80, BLOOD, 22.0],
+	"pulse_banner": [Rect2i(7, 362, 1, 2), Vector2.ZERO],
+	"clots": [Rect2i(6, 364, 1, 1), Vector2.ZERO],
+	"blood_motes": [Rect2i(7, 364, 1, 1), Vector2.ZERO, 1, 20, BLOOD, 4.0],
+	"bone_cask": [Rect2i(8, 362, 2, 2), Vector2(24, 9)],
+	"pulse_cot": [Rect2i(10, 362, 2, 2), Vector2(26, 9), 1, 40, WARM, 8.0],
+	"drum_rack": [Rect2i(12, 362, 2, 2), Vector2(26, 9)],
+	"sinew_coil": [Rect2i(14, 362, 2, 2), Vector2(24, 9)],
 	# The Assembly (assets/_source/art/assembly.txt)
 	"line_robot": [Rect2i(0, 479, 2, 3), Vector2(20, 9)],
 	"parts_rack": [Rect2i(2, 479, 2, 3), Vector2(26, 9)],
@@ -310,4 +323,4 @@ const ALL: Dictionary[String, Array] = {
 	"lens_shard": [Rect2i(4, 437, 2, 2), Vector2(24, 9), 1, 56, BLUE, 6.0],
 	"bright_knot": [Rect2i(6, 437, 2, 2), Vector2(24, 9), 1, 70, VIOLET, 12.0],
 }
-const FLAT: Array[String] = ["floor_web", "lily_pads", "drain_grate", "soot"]
+const FLAT: Array[String] = ["floor_web", "lily_pads", "drain_grate", "soot", "clots"]

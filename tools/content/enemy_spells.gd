@@ -647,6 +647,13 @@ const SPELLS: Dictionary[StringName, Array] = {
 		["monk_murmur", "Murmur", BOLTS, 1.0, 0.0, {"pattern": "monk_murmur"}],
 	],
 	&"half_thought": [["thought_splitting", "Splitting", SPECIAL, 1.8, 0.0, {}]],
+	&"pulse_singer":
+	[
+		["steady_beat", "Steady Beat", MEND, 1.9, 9.0, {"heal_share": 0.6, "reach": 140.0}],
+		["lull", "Lull", BOLTS, 1.6, 6.0, {"pattern": "singer_lull"}],
+		["hum", "Hum", BOLTS, 1.0, 0.0, {"pattern": "singer_hum"}],
+	],
+	&"bleeding_vein": [["vein_welling", "Welling", SPECIAL, 1.8, 0.0, {}]],
 }
 ## Boss id -> its attacks with a cast bar: boss_casts.gd.
 const BOSS_CASTS: Dictionary[StringName, Array] = BossCasts.BOSS_CASTS

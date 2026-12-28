@@ -1,0 +1,40 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_7c12j"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_gwf8b"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_4intc"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_s5stm"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xa263"]
+atlas = ExtResource("2_gwf8b")
+region = Rect2(16, 6496, 16, 16)
+
+[sub_resource type="Resource" id="Resource_nst1l"]
+script = ExtResource("3_4intc")
+stat = &"crit_multiplier"
+flat = 0.35
+
+[sub_resource type="Resource" id="Resource_73ldk"]
+script = ExtResource("3_4intc")
+stat = &"crit_chance"
+flat = 0.04
+
+[resource]
+script = ExtResource("4_s5stm")
+slot = 9
+weapon_type = &"crossbow"
+modifiers = Array[ExtResource("3_4intc")]([SubResource("Resource_nst1l"), SubResource("Resource_73ldk")])
+shot_damage = 40
+shot_power = 1.5
+shot_speed = 1.2
+shot_pierce = 1
+shot_time = 1.55
+affix_pool = ExtResource("1_7c12j")
+tier = 5
+dropped_by = "the Murmur"
+id = &"leaflet_crossbow"
+display_name = "Leaflet Crossbow"
+icon = SubResource("AtlasTexture_xa263")
+rarity = 3
+value = 750
+description = "Its latch is a leaf of valve. It opens, and the bolt goes through."

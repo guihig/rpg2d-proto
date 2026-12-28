@@ -1,0 +1,46 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_fhf1i"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_2dbtd"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_si1dn"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_io2wx"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vx4cf"]
+atlas = ExtResource("2_2dbtd")
+region = Rect2(96, 4832, 16, 16)
+
+[sub_resource type="Resource" id="Resource_cf750"]
+script = ExtResource("3_si1dn")
+stat = &"attack"
+flat = 22.0
+
+[sub_resource type="Resource" id="Resource_f0asr"]
+script = ExtResource("3_si1dn")
+stat = &"crit_multiplier"
+flat = 0.22
+
+[sub_resource type="Resource" id="Resource_aoyfj"]
+script = ExtResource("3_si1dn")
+stat = &"defense"
+flat = 22.0
+
+[resource]
+script = ExtResource("4_io2wx")
+slot = 3
+modifiers = Array[ExtResource("3_si1dn")]([SubResource("Resource_cf750"), SubResource("Resource_f0asr"), SubResource("Resource_aoyfj")])
+affix_pool = ExtResource("1_fhf1i")
+look = &"skipped_cowl"
+made_for = &"rogue"
+specials = Dictionary[StringName, float]({
+&"crit_hits": 0.17
+})
+power_text = "Critical hits deal 17% more damage."
+set_id = &"the_nameless_hour"
+tier = 5
+dropped_by = "the Stowaway"
+id = &"skipped_cowl"
+display_name = "Skipped Beat Cowl"
+icon = SubResource("AtlasTexture_vx4cf")
+rarity = 4
+value = 2000
+description = "You are there, and then for one beat you are not."

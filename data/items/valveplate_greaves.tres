@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_gcfiu"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_hfdod"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_pp8wh"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_ac0xq"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_oxxlh"]
+atlas = ExtResource("2_hfdod")
+region = Rect2(48, 4816, 16, 16)
+
+[sub_resource type="Resource" id="Resource_22wu0"]
+script = ExtResource("3_pp8wh")
+stat = &"defense"
+flat = 49.0
+
+[sub_resource type="Resource" id="Resource_0pv88"]
+script = ExtResource("3_pp8wh")
+stat = &"max_hp"
+flat = 57.0
+
+[resource]
+script = ExtResource("4_ac0xq")
+slot = 7
+modifiers = Array[ExtResource("3_pp8wh")]([SubResource("Resource_22wu0"), SubResource("Resource_0pv88")])
+affix_pool = ExtResource("1_gcfiu")
+look = &"valveplate_greaves"
+set_id = &"valveplate"
+tier = 5
+dropped_by = "the Murmur"
+id = &"valveplate_greaves"
+display_name = "Valveplate Greaves"
+icon = SubResource("AtlasTexture_oxxlh")
+rarity = 3
+value = 750
+description = "For standing in the current between the chambers without being carried off."

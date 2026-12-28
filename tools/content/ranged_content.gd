@@ -417,7 +417,10 @@ const LOOKS: Dictionary[StringName, Array] = {
 		"monk_recall",
 		"grudge_mutter",
 		"forgotten_coil",
-		"forgotten_fog"
+		"forgotten_fog",
+		"murmur_whisper",
+		"murmur_skip",
+		"murmur_rounds"
 	],
 	&"star":
 	[
@@ -468,7 +471,10 @@ const LOOKS: Dictionary[StringName, Array] = {
 		"thought_spiral",
 		"iris_swirl",
 		"iris_flash",
-		"iris_glare"
+		"iris_glare",
+		"stowaway_tongues",
+		"stowaway_flare",
+		"stowaway_wheel"
 	],
 	&"harpoon":
 	[
@@ -601,7 +607,15 @@ const LOOKS: Dictionary[StringName, Array] = {
 		"pulse_throb",
 		"mother_spatter",
 		"mother_swell",
-		"mother_flow"
+		"mother_flow",
+		"slinger_clots",
+		"singer_hum",
+		"singer_lull",
+		"valve_flaps",
+		"valve_jet",
+		"valve_churn",
+		"clot_reach",
+		"clot_burst"
 	],
 	&"honey": ["sot_spit", "bear_shake", "bear_roar"],
 	&"cog":

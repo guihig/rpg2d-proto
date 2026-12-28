@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_upm37"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_rktn6"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="3_4wr1w"]
+
+[sub_resource type="Resource" id="Resource_ddphy"]
+script = ExtResource("1_upm37")
+target = &"the_valve"
+label = "The Valve (north-west)"
+
+[sub_resource type="Resource" id="Resource_obwfn"]
+script = ExtResource("1_upm37")
+target = &"the_murmur"
+label = "The Murmur (north-east)"
+
+[sub_resource type="Resource" id="Resource_rxspi"]
+script = ExtResource("1_upm37")
+target = &"clot_king"
+label = "The Clot King (east)"
+
+[resource]
+script = ExtResource("3_4wr1w")
+id = &"dark_2_three"
+title = "Out of Rhythm"
+giver = "Pulsekeeper Odile Thrum"
+objectives = Array[ExtResource("1_upm37")]([SubResource("Resource_ddphy"), SubResource("Resource_obwfn"), SubResource("Resource_rxspi")])
+requires = Array[StringName]([&"dark_1_veins"])
+offer_lines = PackedStringArray("Three things keep us from the top chamber. The Valve, which opens when it likes.", "The Murmur, which walks about saying the beat wrong. The Clot King, in its vein.", "Two of them gone and the Heartstrings let you up. There\'s someone up there. Driving.")
+reminder_lines = PackedStringArray("The Valve is past the Left Chamber; the Murmur walks the Outer Wall.", "The Clot King sits in the Blocked Vein, east of the Bloodways.")
+complete_lines = PackedStringArray("The strings went slack. I felt it in my teeth. Go on up, if you\'re going.")
+reward_gold = 3000
+reward_xp = 10800
+reward_gear_rarity = 3
+reward_gear_tier = 5

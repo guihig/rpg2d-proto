@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_v6max"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_6wclr"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="3_joxjr"]
+
+[sub_resource type="Resource" id="Resource_gqvr1"]
+script = ExtResource("1_v6max")
+target = &"bleeding_vein"
+count = 4
+label = "Bleeding veins tied off"
+
+[sub_resource type="Resource" id="Resource_x5ved"]
+script = ExtResource("1_v6max")
+target = &"clotmite"
+count = 10
+label = "Clotmites cleared"
+
+[resource]
+script = ExtResource("3_joxjr")
+id = &"dark_1_veins"
+title = "Stop the Bleeding"
+giver = "Pulsekeeper Odile Thrum"
+objectives = Array[ExtResource("1_v6max")]([SubResource("Resource_gqvr1"), SubResource("Resource_x5ved")])
+offer_lines = PackedStringArray("Feel that? Every beat. We\'ve lived in it so long we stand in time with it without trying.", "But the veins have started to bleed into the chambers, and the clots crawl out of them.", "Tie off four of the veins and clear ten clotmites, and the beat will come back even.")
+reminder_lines = PackedStringArray("The veins open in the Left Chamber, the Right Chamber, the Bloodways and the Drum.")
+complete_lines = PackedStringArray("Even again. Listen. Ba-dum. You never forget it once you\'ve heard it right.")
+reward_gold = 2400
+reward_xp = 8200
+reward_gear_rarity = 3
+reward_gear_tier = 5

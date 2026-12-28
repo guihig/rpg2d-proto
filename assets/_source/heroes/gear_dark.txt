@@ -1,0 +1,50 @@
+# The armor of the Beating Dark worn (GearLooksDark): three sets, a cloak, then the
+# legendaries. Format: see body.txt; "all" and "from=" as in gear_loot.txt.
+
+@ head_gear.valveplate_helm all from=head_gear.boilerplate_helm swap=4r,3R,2q,1K,qq,rq,Rq
+
+@ shoulders.valveplate_pauldrons all from=shoulders.iron_pauldrons swap=2r,3R,4q,5E
+
+@ torso.valveplate_plate all from=torso.squire_mail swap=3r,4R,5q,2K,Rq,qE,rR,YE,zw
+
+@ head_gear.pulsehide_hood all from=head_gear.shadow_hood swap=1K,2p,3P
+
+@ shoulders.pulsehide_spaulders all from=shoulders.iron_pauldrons swap=2K,3p,4P,5p
+
+@ torso.pulsehide_jerkin all from=torso.leather_jerkin swap=jK,0p,lP,nK,Yq
+
+@ head_gear.heartstring_cowl all from=head_gear.shadow_hood swap=19,20,3a
+
+@ mantle.heartstring_mantle all from=mantle.moss_mantle swap=ha,G0,g9
+
+@ torso.heartstring_robe all from=torso.apprentice_robe swap=ca,B0,b9,wv,5P,Yp,yp
+
+@ cloak.pericardium_cloak all from=cloak.green_cloak swap=Gp,gK,hv
+
+@ mantle.pericardium_cloak all from=mantle.green_cloak swap=hv,qq,RR
+
+@ head_gear.lastbeat_helm all from=head_gear.thawbreaker_helm swap=gK,Gp,hP,HP,cq,uE,Bq,wE
+
+@ torso.lastbeat_plate all from=torso.squire_mail swap=Rr,qR,rR,3r,4R,5q,YE,zw
+
+@ torso.skyfall_jerkin all from=torso.leather_jerkin swap=jp,0P,lv,nK,YE
+
+@ cloak.starlit_cloak all from=cloak.green_cloak swap=Gq,gE,hw
+
+@ mantle.starlit_cloak all from=mantle.green_cloak swap=hw,qR,Rr
+
+@ head_gear.fevered_hat all from=head_gear.stillpoint_hat swap=bK,BK,cR,uq,wE
+
+@ torso.fevered_robe all from=torso.apprentice_robe swap=cP,Bp,bK,wq,5E,Yw,yE
+
+@ head_gear.skipped_cowl all from=head_gear.nameless_cowl swap=1K,2p,3p,pK,Pp,vR,KK
+
+@ torso.skipped_leathers all from=torso.shadow_leathers swap=1K,2p,3p,Pq,vE,zE
+
+@ head_gear.passengers_circlet all from=head_gear.namesake_circlet swap=a0,Aa,ww
+
+@ torso.passengers_vestment all from=torso.spirit_robe swap=Ta,u0,wR,5q
+
+@ head_gear.heartroot_crown all from=head_gear.snowdrop_crown swap=gr,GR,hq,Hq,5q,wE
+
+@ torso.heartroot_robe all from=torso.spirit_robe swap=TR,ur,wq,5q

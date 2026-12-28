@@ -1,0 +1,106 @@
+[gd_resource type="Resource" script_class="BossData" format=3]
+
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="1_je3yx"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_71tt6"]
+[ext_resource type="Resource" path="res://data/spells/clot_king_ring.tres" id="2_udjea"]
+[ext_resource type="Resource" path="res://data/patterns/clot_reach.tres" id="3_1fu4i"]
+[ext_resource type="Resource" path="res://data/spells/clot_king_hazard.tres" id="3_47ccu"]
+[ext_resource type="Resource" path="res://data/spells/clot_king_summon.tres" id="4_hy4ng"]
+[ext_resource type="Resource" path="res://data/loot_tables/clot_king.tres" id="4_lj8xl"]
+[ext_resource type="Resource" path="res://data/spells/clot_king_slam.tres" id="5_lxoja"]
+[ext_resource type="Resource" path="res://data/patterns/clot_burst.tres" id="5_udjea"]
+[ext_resource type="Script" path="res://src/entities/enemies/boss/boss_data.gd" id="6_47ccu"]
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="7_hy4ng"]
+[ext_resource type="Resource" path="res://data/patterns/sig_clot_king_bloom.tres" id="7_lxoja"]
+[ext_resource type="Resource" path="res://data/patterns/sig_clot_king_mines.tres" id="8_x4e50"]
+[ext_resource type="Resource" path="res://data/patterns/sig_clot_king_leap.tres" id="9_2op0h"]
+
+[sub_resource type="Resource" id="Resource_houc1"]
+script = ExtResource("1_je3yx")
+id = &"clot_king_bloom"
+display_name = "Coagulate"
+kind = 3
+cast_time = 0.7
+interruptible = false
+
+[sub_resource type="Resource" id="Resource_tkyn3"]
+script = ExtResource("1_je3yx")
+id = &"clot_king_mines"
+display_name = "Clotting"
+kind = 3
+cast_time = 0.7
+interruptible = false
+
+[sub_resource type="Resource" id="Resource_r45yx"]
+script = ExtResource("1_je3yx")
+id = &"clot_king_leap"
+display_name = "Embolism"
+kind = 3
+cast_time = 0.7
+interruptible = false
+
+[sub_resource type="Resource" id="Resource_lxoja"]
+script = ExtResource("7_hy4ng")
+max_hp = 78000
+attack = 23
+defense = 18
+move_speed = 40.0
+crit_chance = 0.0
+
+[resource]
+script = ExtResource("6_47ccu")
+title = "The Clot King"
+phase_thresholds = PackedFloat32Array(0.66, 0.33)
+phase_attacks = Array[PackedStringArray]([PackedStringArray("charge", "bloom", "fan", "slam"), PackedStringArray("charge", "bloom", "hazard", "mines", "summon", "charge", "slam"), PackedStringArray("charge", "bloom", "hazard", "mines", "fan", "leap", "charge", "ring", "summon", "slam")])
+phase_cooldowns = PackedFloat32Array(0.936, 0.792, 0.684)
+phase_speed_bonus = PackedFloat32Array(0, 0.25, 0.5)
+casts = Dictionary[StringName, ExtResource("1_je3yx")]({
+&"bloom": SubResource("Resource_houc1"),
+&"hazard": ExtResource("3_47ccu"),
+&"leap": SubResource("Resource_r45yx"),
+&"mines": SubResource("Resource_tkyn3"),
+&"ring": ExtResource("2_udjea"),
+&"slam": ExtResource("5_lxoja"),
+&"summon": ExtResource("4_hy4ng")
+})
+combo = PackedInt32Array(1, 2, 3)
+strafe = PackedFloat32Array(0, 0.45, 0.6)
+last_stand_below = 0.15
+armor_share = 0.5
+fan_pattern = ExtResource("3_1fu4i")
+ring_pattern = ExtResource("5_udjea")
+extra_patterns = Dictionary[StringName, ExtResource("2_71tt6")]({
+&"bloom": ExtResource("7_lxoja"),
+&"leap": ExtResource("9_2op0h"),
+&"mines": ExtResource("8_x4e50")
+})
+slam_radius = 46.0
+slam_damage = 34
+slam_windup = 0.7
+charge_speed = 300.0
+charge_windup = 0.65
+charge_time = 0.5
+charge_damage = 34
+summon_scene = "res://src/entities/enemies/clotmite.tscn"
+summon_count = 1
+max_adds = 2
+hazard_count = 4
+hazard_radius = 22.0
+hazard_lasts = 2.0
+hazard_slow = 0.35
+hazard_damage = 20
+hazard_spread = 70.0
+hazard_tint = Color(0.55, 0.12, 0.2, 1)
+hazard_region = Rect2(128, 5840, 32, 32)
+id = &"clot_king"
+display_name = "The Clot King"
+roles = 5
+stats = SubResource("Resource_lxoja")
+xp = 2710
+skill_xp_scale = 0.25
+level = 39
+loot_table = ExtResource("4_lj8xl")
+gold_min = 230
+gold_max = 380
+aggro_range = 400.0
+leash_range = 9999.0

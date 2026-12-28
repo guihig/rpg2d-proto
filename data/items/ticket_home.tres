@@ -1,0 +1,42 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_2v53r"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_kjovt"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_iqm1i"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_whhww"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1lk1s"]
+atlas = ExtResource("2_kjovt")
+region = Rect2(208, 6496, 16, 16)
+
+[sub_resource type="Resource" id="Resource_vties"]
+script = ExtResource("3_iqm1i")
+stat = &"max_mp"
+flat = 71.0
+
+[sub_resource type="Resource" id="Resource_dflwc"]
+script = ExtResource("3_iqm1i")
+stat = &"max_hp"
+flat = 37.0
+
+[resource]
+script = ExtResource("4_whhww")
+slot = 9
+weapon_type = &"wand"
+modifiers = Array[ExtResource("3_iqm1i")]([SubResource("Resource_vties"), SubResource("Resource_dflwc")])
+shot_damage = 44
+affix_pool = ExtResource("1_2v53r")
+made_for = &"summoner"
+specials = Dictionary[StringName, float]({
+&"minion_power": 0.2
+})
+power_text = "Spirits deal 20% more damage."
+set_id = &"choir_of_many"
+tier = 5
+dropped_by = "the Stowaway"
+id = &"ticket_home"
+display_name = "Ticket Home"
+icon = SubResource("AtlasTexture_1lk1s")
+rarity = 4
+value = 2000
+description = "What the Stowaway held on to. It was waiting for its stop. The spirits wait too."

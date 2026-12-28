@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_qtxuy"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_4si0b"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_glcbm"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_83tcv"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f434e"]
+atlas = ExtResource("2_4si0b")
+region = Rect2(96, 5872, 16, 16)
+
+[sub_resource type="Resource" id="Resource_h66qy"]
+script = ExtResource("3_glcbm")
+stat = &"magic"
+flat = 71.0
+
+[sub_resource type="Resource" id="Resource_jrxm1"]
+script = ExtResource("3_glcbm")
+stat = &"defense"
+flat = 30.0
+
+[sub_resource type="Resource" id="Resource_ah1vy"]
+script = ExtResource("3_glcbm")
+stat = &"max_hp"
+flat = 62.0
+
+[resource]
+script = ExtResource("4_83tcv")
+weapon_type = &"totem"
+modifiers = Array[ExtResource("3_glcbm")]([SubResource("Resource_h66qy"), SubResource("Resource_jrxm1"), SubResource("Resource_ah1vy")])
+affix_pool = ExtResource("1_qtxuy")
+tier = 5
+dropped_by = "the Stowaway"
+id = &"drum_totem"
+display_name = "Drum Totem"
+icon = SubResource("AtlasTexture_f434e")
+rarity = 3
+value = 750
+description = "Skin over bone. The spirits come to its beat like dancers."

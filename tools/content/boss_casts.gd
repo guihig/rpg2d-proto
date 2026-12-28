@@ -435,4 +435,32 @@ const BOSS_CASTS: Dictionary[StringName, Array] = {
 		["summon", "Stray", 1.5, true],
 		["slam", "Make Up Its Mind", 0.9, false]
 	],
+	&"the_valve":
+	[
+		["ring", "Open Wide", 1.4, true],
+		["spiral", "Churn", 1.6, true],
+		["hazard", "Backflow", 1.4, true],
+		["slam", "Slam Shut", 0.85, false]
+	],
+	&"the_murmur":
+	[
+		["ring", "Skipped Beat", 1.4, true],
+		["spiral", "Wrong Rhythm", 1.6, true],
+		["hazard", "Whisper", 1.3, true]
+	],
+	&"clot_king":
+	[
+		["ring", "Throw Off", 1.2, true],
+		["hazard", "Thicken", 1.3, true],
+		["summon", "Shed Clots", 1.4, true],
+		["slam", "Block", 0.75, false]
+	],
+	&"the_stowaway":
+	[
+		["ring", "Starburst", 1.5, true],
+		["spiral", "Wind the Heart", 1.6, true],
+		["hazard", "Spill the Sky", 1.4, true],
+		["summon", "Clot Up", 1.5, true],
+		["slam", "Squeeze", 0.9, false]
+	],
 }

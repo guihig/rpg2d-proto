@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_unnvx"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_sda5h"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_rkpgr"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_vx4bm"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fdimk"]
+atlas = ExtResource("2_sda5h")
+region = Rect2(128, 4816, 16, 16)
+
+[sub_resource type="Resource" id="Resource_lv4pw"]
+script = ExtResource("3_rkpgr")
+stat = &"defense"
+flat = 32.0
+
+[sub_resource type="Resource" id="Resource_4g7jm"]
+script = ExtResource("3_rkpgr")
+stat = &"attack"
+flat = 13.0
+
+[sub_resource type="Resource" id="Resource_ii7a2"]
+script = ExtResource("3_rkpgr")
+stat = &"crit_chance"
+flat = 0.04
+
+[resource]
+script = ExtResource("4_vx4bm")
+slot = 7
+modifiers = Array[ExtResource("3_rkpgr")]([SubResource("Resource_lv4pw"), SubResource("Resource_4g7jm"), SubResource("Resource_ii7a2")])
+affix_pool = ExtResource("1_unnvx")
+look = &"pulsehide_leggings"
+set_id = &"pulsehide"
+tier = 5
+dropped_by = "the Murmur"
+id = &"pulsehide_leggings"
+display_name = "Pulsehide Leggings"
+icon = SubResource("AtlasTexture_fdimk")
+rarity = 3
+value = 750
+description = "Soft at the knee for crouching in the veins. Tough everywhere else."

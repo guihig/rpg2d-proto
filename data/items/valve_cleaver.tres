@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_kr4qa"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_4vkg2"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_6ingt"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_ai8gy"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fhajw"]
+atlas = ExtResource("2_4vkg2")
+region = Rect2(16, 5872, 16, 16)
+
+[sub_resource type="Resource" id="Resource_gqnei"]
+script = ExtResource("3_6ingt")
+stat = &"attack"
+flat = 76.0
+
+[sub_resource type="Resource" id="Resource_liiep"]
+script = ExtResource("3_6ingt")
+stat = &"crit_multiplier"
+flat = 0.27
+
+[resource]
+script = ExtResource("4_ai8gy")
+weapon_type = &"axe"
+modifiers = Array[ExtResource("3_6ingt")]([SubResource("Resource_gqnei"), SubResource("Resource_liiep")])
+affix_pool = ExtResource("1_kr4qa")
+tier = 5
+dropped_by = "the Clot King"
+id = &"valve_cleaver"
+display_name = "Valve Cleaver"
+icon = SubResource("AtlasTexture_fhajw")
+rarity = 3
+value = 750
+description = "For the gristle down here, which is tougher than any wood."

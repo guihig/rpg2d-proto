@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_767t3"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_rcgs4"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_l6x4n"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_6y2cg"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_slgsj"]
+atlas = ExtResource("2_rcgs4")
+region = Rect2(64, 4816, 16, 16)
+
+[sub_resource type="Resource" id="Resource_v31xf"]
+script = ExtResource("3_l6x4n")
+stat = &"defense"
+flat = 44.0
+
+[sub_resource type="Resource" id="Resource_eil01"]
+script = ExtResource("3_l6x4n")
+stat = &"attack"
+flat = 5.0
+
+[sub_resource type="Resource" id="Resource_qmmi6"]
+script = ExtResource("3_l6x4n")
+stat = &"max_hp"
+flat = 49.0
+
+[resource]
+script = ExtResource("4_6y2cg")
+slot = 8
+modifiers = Array[ExtResource("3_l6x4n")]([SubResource("Resource_v31xf"), SubResource("Resource_eil01"), SubResource("Resource_qmmi6")])
+affix_pool = ExtResource("1_767t3")
+look = &"valveplate_sabatons"
+set_id = &"valveplate"
+tier = 5
+dropped_by = "the Valve"
+id = &"valveplate_sabatons"
+display_name = "Valveplate Sabatons"
+icon = SubResource("AtlasTexture_slgsj")
+rarity = 3
+value = 750
+description = "Heavy toes. The floor here moves, and you would rather not."

@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_52o27"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_d774a"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_0etia"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_d3735"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u3spx"]
+atlas = ExtResource("2_d774a")
+region = Rect2(32, 5872, 16, 16)
+
+[sub_resource type="Resource" id="Resource_kms81"]
+script = ExtResource("3_0etia")
+stat = &"attack"
+flat = 72.0
+
+[sub_resource type="Resource" id="Resource_y41qx"]
+script = ExtResource("3_0etia")
+stat = &"crit_chance"
+flat = 0.05
+
+[sub_resource type="Resource" id="Resource_bvovu"]
+script = ExtResource("3_0etia")
+stat = &"max_hp"
+flat = 44.0
+
+[resource]
+script = ExtResource("4_d3735")
+weapon_type = &"spear"
+modifiers = Array[ExtResource("3_0etia")]([SubResource("Resource_kms81"), SubResource("Resource_y41qx"), SubResource("Resource_bvovu")])
+affix_pool = ExtResource("1_52o27")
+tier = 5
+dropped_by = "the Clot King"
+id = &"artery_pike"
+display_name = "Artery Pike"
+icon = SubResource("AtlasTexture_u3spx")
+rarity = 3
+value = 750
+description = "Long, red and very direct. It goes where the blood goes."

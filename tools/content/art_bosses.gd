@@ -29,6 +29,7 @@ const MODELS: Array[GDScript] = [
 	preload("res://tools/content/boss_models_firebox.gd"),
 	preload("res://tools/content/boss_models_well.gd"),
 	preload("res://tools/content/boss_models_eye.gd"),
+	preload("res://tools/content/boss_models_dark.gd"),
 	preload("res://tools/content/boss_models_lantern.gd"),
 ]
 

@@ -105,7 +105,11 @@ const BOSSES: Array[StringName] = [
 	&"the_iris",
 	&"old_grudge",
 	&"the_forgotten",
-	&"the_last_thought"
+	&"the_last_thought",
+	&"the_valve",
+	&"the_murmur",
+	&"clot_king",
+	&"the_stowaway"
 ]
 ## How far under the boss's origin it stands (where its shadow lies).
 const GROUND: Array[int] = [
@@ -167,6 +171,10 @@ const GROUND: Array[int] = [
 	34,
 	34,
 	38,
+	36,
+	36,
+	36,
+	36,
 	36,
 	36,
 	36,
@@ -275,6 +283,10 @@ const TOPS: Array[int] = [
 	32,
 	31,
 	33,
+	31,
+	36,
+	35,
+	43,
 	31
 ]
 

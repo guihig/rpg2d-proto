@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_44o1n"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_tjl0u"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_ygt3g"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_ipkkt"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mekba"]
+atlas = ExtResource("2_tjl0u")
+region = Rect2(48, 5872, 16, 16)
+
+[sub_resource type="Resource" id="Resource_8hql4"]
+script = ExtResource("3_ygt3g")
+stat = &"attack"
+flat = 71.0
+
+[sub_resource type="Resource" id="Resource_e5clc"]
+script = ExtResource("3_ygt3g")
+stat = &"crit_chance"
+flat = 0.1
+
+[sub_resource type="Resource" id="Resource_ec7at"]
+script = ExtResource("3_ygt3g")
+stat = &"crit_multiplier"
+flat = 0.2
+
+[resource]
+script = ExtResource("4_ipkkt")
+weapon_type = &"dagger"
+modifiers = Array[ExtResource("3_ygt3g")]([SubResource("Resource_8hql4"), SubResource("Resource_e5clc"), SubResource("Resource_ec7at")])
+affix_pool = ExtResource("1_44o1n")
+tier = 5
+dropped_by = "the Valve"
+id = &"the_lancet"
+display_name = "The Lancet"
+icon = SubResource("AtlasTexture_mekba")
+rarity = 3
+value = 750
+description = "For letting blood. The Pulsehold used it on the veins; it works on anything."

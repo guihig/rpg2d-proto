@@ -1,0 +1,104 @@
+[gd_resource type="Resource" script_class="BossData" format=3]
+
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="1_msdnr"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_oi3bp"]
+[ext_resource type="Resource" path="res://data/spells/the_valve_ring.tres" id="2_yi6k7"]
+[ext_resource type="Resource" path="res://data/patterns/valve_flaps.tres" id="3_c4bgv"]
+[ext_resource type="Resource" path="res://data/spells/the_valve_spiral.tres" id="3_u42ky"]
+[ext_resource type="Resource" path="res://data/spells/the_valve_hazard.tres" id="4_47reh"]
+[ext_resource type="Resource" path="res://data/loot_tables/the_valve.tres" id="4_y50s2"]
+[ext_resource type="Resource" path="res://data/spells/the_valve_slam.tres" id="5_awk1e"]
+[ext_resource type="Resource" path="res://data/patterns/valve_jet.tres" id="5_yi6k7"]
+[ext_resource type="Script" path="res://src/entities/enemies/boss/boss_data.gd" id="6_u42ky"]
+[ext_resource type="Resource" path="res://data/patterns/valve_churn.tres" id="7_47reh"]
+[ext_resource type="Resource" path="res://data/patterns/sig_the_valve_lines.tres" id="7_awk1e"]
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="8_awk1e"]
+[ext_resource type="Resource" path="res://data/patterns/sig_the_valve_sweep.tres" id="8_y328g"]
+[ext_resource type="Resource" path="res://data/patterns/sig_the_valve_wall.tres" id="9_4fctk"]
+
+[sub_resource type="Resource" id="Resource_ngt35"]
+script = ExtResource("1_msdnr")
+id = &"the_valve_lines"
+display_name = "Leaflets"
+kind = 3
+cast_time = 0.7
+interruptible = false
+
+[sub_resource type="Resource" id="Resource_bbkmg"]
+script = ExtResource("1_msdnr")
+id = &"the_valve_sweep"
+display_name = "Swing Open"
+kind = 3
+cast_time = 0.7
+interruptible = false
+
+[sub_resource type="Resource" id="Resource_5hl20"]
+script = ExtResource("1_msdnr")
+id = &"the_valve_wall"
+display_name = "Backflow"
+kind = 3
+cast_time = 0.7
+interruptible = false
+
+[sub_resource type="Resource" id="Resource_y328g"]
+script = ExtResource("8_awk1e")
+max_hp = 88000
+attack = 23
+defense = 24
+move_speed = 30.0
+crit_chance = 0.0
+
+[resource]
+script = ExtResource("6_u42ky")
+title = "The Valve"
+phase_thresholds = PackedFloat32Array(0.66, 0.33)
+phase_attacks = Array[PackedStringArray]([PackedStringArray("ring", "lines", "slam", "hazard"), PackedStringArray("fan", "lines", "ring", "sweep", "hazard", "slam", "spiral"), PackedStringArray("hazard", "lines", "spiral", "sweep", "ring", "wall", "slam", "fan", "charge")])
+phase_cooldowns = PackedFloat32Array(0.972, 0.792, 0.648)
+phase_speed_bonus = PackedFloat32Array(0, 0.15, 0.3)
+casts = Dictionary[StringName, ExtResource("1_msdnr")]({
+&"hazard": ExtResource("4_47reh"),
+&"lines": SubResource("Resource_ngt35"),
+&"ring": ExtResource("2_yi6k7"),
+&"slam": ExtResource("5_awk1e"),
+&"spiral": ExtResource("3_u42ky"),
+&"sweep": SubResource("Resource_bbkmg"),
+&"wall": SubResource("Resource_5hl20")
+})
+combo = PackedInt32Array(1, 2, 3)
+strafe = PackedFloat32Array(0, 0.45, 0.6)
+last_stand_below = 0.15
+armor_share = 0.5
+fan_pattern = ExtResource("3_c4bgv")
+ring_pattern = ExtResource("5_yi6k7")
+spiral_pattern = ExtResource("7_47reh")
+extra_patterns = Dictionary[StringName, ExtResource("2_oi3bp")]({
+&"lines": ExtResource("7_awk1e"),
+&"sweep": ExtResource("8_y328g"),
+&"wall": ExtResource("9_4fctk")
+})
+slam_radius = 56.0
+slam_damage = 40
+slam_windup = 0.85
+charge_speed = 250.0
+charge_windup = 0.7
+charge_time = 0.5
+charge_damage = 38
+hazard_count = 5
+hazard_lasts = 2.4
+hazard_slow = 0.4
+hazard_damage = 20
+hazard_spread = 84.0
+hazard_tint = Color(1, 0.45, 0.45, 1)
+hazard_region = Rect2(160, 5840, 32, 32)
+id = &"the_valve"
+display_name = "The Valve"
+roles = 5
+stats = SubResource("Resource_y328g")
+xp = 2710
+skill_xp_scale = 0.25
+level = 39
+loot_table = ExtResource("4_y50s2")
+gold_min = 230
+gold_max = 380
+aggro_range = 400.0
+leash_range = 9999.0

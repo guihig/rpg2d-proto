@@ -604,6 +604,18 @@ const BAKED: Array[Array] = [
 	["tamsin_gale", [2, 4, 1, 2, 3], [&"mindweave_circlet", &"mindweave_robe", &"soft_shoes"]],
 	["corvin_ash", [4, 1, 3, 0, 2], [&"mindweave_mantle", &"merchant_apron", &"patched_breeches"]],
 	["nib_gale", [2, 2, 0, 1, 3], [&"mindweave_slippers", &"leather_jerkin", &"soft_shoes"]],
+	# The Pulsehold, in the Beating Dark
+	[
+		"odile_thrum",
+		[3, 2, 4, 1, 0],
+		[&"heartstring_mantle", &"heartstring_robe", &"heartstring_slippers"]
+	],
+	[
+		"hollin_thrum",
+		[1, 2, 2, 1, 2],
+		[&"pulsehide_spaulders", &"merchant_apron", &"patched_breeches"]
+	],
+	["tock_thrum", [0, 2, 1, 3, 1], [&"pulsehide_hood", &"leather_jerkin", &"soft_shoes"]],
 ]
 
 ## Icons of plain trousers and boots (on the body they are just recolored legs):

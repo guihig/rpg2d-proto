@@ -1,0 +1,110 @@
+[gd_resource type="Resource" script_class="BossData" format=3]
+
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="1_ygyj3"]
+[ext_resource type="Resource" path="res://data/spells/the_stowaway_ring.tres" id="2_g7vha"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_h3jii"]
+[ext_resource type="Resource" path="res://data/patterns/stowaway_tongues.tres" id="3_1d4hr"]
+[ext_resource type="Resource" path="res://data/spells/the_stowaway_spiral.tres" id="3_2vl7j"]
+[ext_resource type="Resource" path="res://data/spells/the_stowaway_hazard.tres" id="4_hk3ir"]
+[ext_resource type="Resource" path="res://data/loot_tables/the_stowaway.tres" id="4_mou7j"]
+[ext_resource type="Resource" path="res://data/patterns/stowaway_flare.tres" id="5_m55ko"]
+[ext_resource type="Resource" path="res://data/spells/the_stowaway_summon.tres" id="5_md5hs"]
+[ext_resource type="Script" path="res://src/entities/enemies/boss/boss_data.gd" id="6_g7vha"]
+[ext_resource type="Resource" path="res://data/spells/the_stowaway_slam.tres" id="6_xsn76"]
+[ext_resource type="Resource" path="res://data/patterns/stowaway_wheel.tres" id="7_2vl7j"]
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="8_hk3ir"]
+[ext_resource type="Resource" path="res://data/patterns/sig_the_stowaway_sweep.tres" id="8_md5hs"]
+[ext_resource type="Resource" path="res://data/patterns/sig_the_stowaway_bloom.tres" id="9_xsn76"]
+[ext_resource type="Resource" path="res://data/patterns/sig_the_stowaway_wall.tres" id="10_m88pe"]
+
+[sub_resource type="Resource" id="Resource_4qo30"]
+script = ExtResource("1_ygyj3")
+id = &"the_stowaway_sweep"
+display_name = "Heartstring Pull"
+kind = 3
+cast_time = 0.7
+interruptible = false
+
+[sub_resource type="Resource" id="Resource_7mds7"]
+script = ExtResource("1_ygyj3")
+id = &"the_stowaway_bloom"
+display_name = "Falling Stars"
+kind = 3
+cast_time = 0.7
+interruptible = false
+
+[sub_resource type="Resource" id="Resource_v4qjy"]
+script = ExtResource("1_ygyj3")
+id = &"the_stowaway_wall"
+display_name = "Systole"
+kind = 3
+cast_time = 0.7
+interruptible = false
+
+[sub_resource type="Resource" id="Resource_md5hs"]
+script = ExtResource("8_hk3ir")
+max_hp = 96000
+attack = 24
+defense = 24
+move_speed = 26.0
+crit_chance = 0.0
+
+[resource]
+script = ExtResource("6_g7vha")
+title = "The Stowaway"
+lockout_id = &"the_stowaway"
+phase_thresholds = PackedFloat32Array(0.66, 0.33)
+phase_attacks = Array[PackedStringArray]([PackedStringArray("ring", "sweep", "fan", "hazard", "slam"), PackedStringArray("summon", "sweep", "spiral", "bloom", "hazard", "ring", "slam"), PackedStringArray("hazard", "sweep", "spiral", "bloom", "ring", "wall", "charge", "summon", "fan", "slam")])
+phase_cooldowns = PackedFloat32Array(1.008, 0.828, 0.684)
+phase_speed_bonus = PackedFloat32Array(0, 0.15, 0.35)
+casts = Dictionary[StringName, ExtResource("1_ygyj3")]({
+&"bloom": SubResource("Resource_7mds7"),
+&"hazard": ExtResource("4_hk3ir"),
+&"ring": ExtResource("2_g7vha"),
+&"slam": ExtResource("6_xsn76"),
+&"spiral": ExtResource("3_2vl7j"),
+&"summon": ExtResource("5_md5hs"),
+&"sweep": SubResource("Resource_4qo30"),
+&"wall": SubResource("Resource_v4qjy")
+})
+combo = PackedInt32Array(1, 2, 3)
+strafe = PackedFloat32Array(0, 0.45, 0.6)
+last_stand_below = 0.15
+armor_share = 0.5
+fan_pattern = ExtResource("3_1d4hr")
+ring_pattern = ExtResource("5_m55ko")
+spiral_pattern = ExtResource("7_2vl7j")
+extra_patterns = Dictionary[StringName, ExtResource("2_h3jii")]({
+&"bloom": ExtResource("9_xsn76"),
+&"sweep": ExtResource("8_md5hs"),
+&"wall": ExtResource("10_m88pe")
+})
+slam_radius = 60.0
+slam_damage = 40
+slam_windup = 0.9
+charge_speed = 240.0
+charge_windup = 0.75
+charge_time = 0.5
+charge_damage = 36
+summon_scene = "res://src/entities/enemies/clotmite.tscn"
+max_adds = 2
+hazard_count = 6
+hazard_radius = 22.0
+hazard_lasts = 1.4
+hazard_damage = 20
+hazard_spread = 84.0
+hazard_tint = Color(0.55, 0.75, 1, 1)
+hazard_region = Rect2(160, 5840, 32, 32)
+id = &"the_stowaway"
+display_name = "The Stowaway"
+roles = 5
+voice = &"spirit"
+stats = SubResource("Resource_md5hs")
+xp = 4600
+skill_xp_scale = 0.25
+level = 40
+loot_table = ExtResource("4_mou7j")
+gold_min = 1000
+gold_max = 1500
+aggro_range = 400.0
+leash_range = 9999.0

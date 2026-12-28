@@ -313,4 +313,13 @@ const VOICES: Dictionary[StringName, StringName] = {
 	&"old_grudge": &"beast",
 	&"the_forgotten": &"beast",
 	&"the_last_thought": &"stone",
+	&"valve_warden": &"folk",
+	&"clot_slinger": &"folk",
+	&"pulse_singer": &"folk",
+	&"clotmite": &"critter",
+	&"bleeding_vein": &"plant",
+	&"the_valve": &"beast",
+	&"the_murmur": &"spirit",
+	&"clot_king": &"beast",
+	&"the_stowaway": &"spirit",
 }

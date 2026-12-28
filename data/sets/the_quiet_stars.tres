@@ -32,5 +32,5 @@ script = ExtResource("3_g3nn7")
 id = &"the_quiet_stars"
 display_name = "The Quiet Stars"
 made_for = &"mage"
-pieces = Array[StringName]([&"skyglass_staff", &"glass_meridian", &"first_light_quill", &"thirteenth_ray", &"starbrim_hat", &"quiet_stars_robe", &"perihelion_hat", &"perihelion_robe", &"six_sided_silence", &"crystal_clear", &"stillpoint_hat", &"stillpoint_robe", &"pharos", &"lamp_black", &"lamplit_hat", &"lamplit_robe"])
+pieces = Array[StringName]([&"skyglass_staff", &"glass_meridian", &"first_light_quill", &"thirteenth_ray", &"starbrim_hat", &"quiet_stars_robe", &"perihelion_hat", &"perihelion_robe", &"six_sided_silence", &"crystal_clear", &"stillpoint_hat", &"stillpoint_robe", &"pharos", &"fever_pitch", &"lamp_black", &"spark_of_life", &"lamplit_hat", &"fevered_hat", &"lamplit_robe", &"fevered_robe"])
 bonuses = Array[ExtResource("1_qb7un")]([SubResource("Resource_nlew5"), SubResource("Resource_a2gw3")])

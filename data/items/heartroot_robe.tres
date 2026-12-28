@@ -1,0 +1,47 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_so7uk"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_2p740"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_niox1"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_tmkdq"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_melnq"]
+atlas = ExtResource("2_2p740")
+region = Rect2(176, 4832, 16, 16)
+
+[sub_resource type="Resource" id="Resource_pj7kx"]
+script = ExtResource("3_niox1")
+stat = &"magic"
+flat = 37.0
+
+[sub_resource type="Resource" id="Resource_nw2xn"]
+script = ExtResource("3_niox1")
+stat = &"defense"
+flat = 49.0
+
+[sub_resource type="Resource" id="Resource_oj1k3"]
+script = ExtResource("3_niox1")
+stat = &"max_hp"
+flat = 71.0
+
+[resource]
+script = ExtResource("4_tmkdq")
+slot = 5
+modifiers = Array[ExtResource("3_niox1")]([SubResource("Resource_pj7kx"), SubResource("Resource_nw2xn"), SubResource("Resource_oj1k3")])
+affix_pool = ExtResource("1_so7uk")
+look = &"heartroot_robe"
+made_for = &"druid"
+specials = Dictionary[StringName, float]({
+&"heal_power": 0.25,
+&"mana_regen": 0.21
+})
+power_text = "Your heals are 25% stronger and mana comes back 21% faster."
+set_id = &"the_eldertide"
+tier = 5
+dropped_by = "the Stowaway"
+id = &"heartroot_robe"
+display_name = "Heartroot Robe"
+icon = SubResource("AtlasTexture_melnq")
+rarity = 4
+value = 2000
+description = "Grown, not woven, by the roots that drink the giant's blood."

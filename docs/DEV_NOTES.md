@@ -941,6 +941,42 @@ weak spots, and ideas not yet done. Update it when you finish a feature (alongsi
       ignores requirements (`finish` brings COLLECT items and pays rewards); `tp` knows waystones, doors,
       landmarks and townsfolk in the scene, or a cell; `land` and `dungeon` change scene; `god` is
       `HealthComponent.invulnerable`. It is in release builds too (no flag hides it).
+82. **The Beating Dark** (2026-12-28), user: "push and continue with the Beating Dark raid". Giantsfall's raid,
+    39–40, four bosses, one run per in-game day, the tier 5 legendaries.
+    - Inside the giant's heart, which is still beating three hundred years after it fell. Its door is the Heart in
+      Heartpit (`the_heart` house; a path "Round to the Heart's door" in `.tmp/gf1/head.py`, spawn `FromDark`).
+      The Pulsehold folk, who came down to hear it beat, live in the Right Atrium (Pulsekeeper Odile Thrum, Hollin
+      Thrum's shop, the child Tock). The Valve (north-west), the Murmur (north-east) and the Clot King (east, it
+      sheds clotmites) keep the Heartstrings; any two slacken them, and at the Top of the Heart is the Stowaway:
+      whatever rode down inside the giant, working its heart to keep its ride alive. It holds the legendaries.
+    - Made from the Last Lantern by script (`.tmp/dark1/`): `layout.py` (same rooms and cells, levels 39/40,
+      camps 39; floor theme `gullet`, liquid `wine`, so no new floor rows were needed),
+      `content.py` (bosses 88k/83k/78k/96k on `_tier_5_boss`, enemy attack and defense ×~1.2, Giantsfall
+      materials), `items.py` (the Lantern's 51 items, flat stats ×1.68 = the tier 4→5 step measured between an
+      epic weapon of the Lantern and one of the Firebox; legendary and set specials ×1.15 with their texts
+      rewritten to match), `looks.py` (`GearLooksDark`, icon rows 301–302, `heroes/gear_dark.txt`: the
+      Lantern's shapes recolored), `art.py` (`art/dark.txt`: new props in rows 362–366, nest and hazards row 365,
+      weapon icons rows 367 and 406), `scenes.py` (enemy sheet rows 205–208, the Firebox's four in the heart's
+      colors: valve warden, clot slinger, pulse singer (caster, heals), clotmite; nest: the bleeding vein).
+      The 24 new legendaries went into each class's legendary set (`legendary_sets.gd`).
+    - Mistakes on the way: two item ids clashed with existing ones (`heartroot` is Heartpit's herb,
+      `valve_crossbow` a Firebox drop) and the first content build overwrote them; restored from git and
+      renamed (`heartroot_totem`, `leaflet_crossbow`). A prop called `heart_banner` already existed (the
+      Warden's Heart): the duplicate key broke `dungeon_props.gd` and with it every dungeon layout, and
+      build_dungeons hung instead of failing; now `pulse_banner`.
+    - Bosses (`boss_models_dark.gd`): the Valve (a ring of muscle with four leaves of gristle that open before it
+      pushes), the Murmur (a hooded shape of red-violet mist with a beating light in its chest that skips), the
+      Clot King (a lump of clotted blood with things caught in it and a crown of bone splinters), the Stowaway
+      (a thin blue traveller with a glass head full of stars, hanging in the heartstrings). Their faces were
+      first drawn inside the bodies and didn't show; moved out to the surface.
+    - Balance at lv40, seed 7: warrior 469 s (71–88 s a boss), ranger 188 s (one death, to a camp on the way),
+      mage 272 s, rogue 181 s, summoner 179 s, druid 304 s. The Last Lantern at 33 was 444/158/251/151/194/353,
+      so the raid sits where the last one did. The first runs had the camps at 36 (the script kept a lower
+      number); at 39 every class is 5–10% slower. The Last Lantern's own camps are at 25 in a level-32 raid,
+      which looks like the same slip; not changed here.
+    - Weak: the map and the enemies are the Lantern's and the Firebox's under new names and colors; the armor
+      too (the Lantern's shapes, recolored). The Stowaway's glass head reads as a plain blue ball. Music not
+      tuned by ear.
 
 ## Design decisions and why
 - **Crafting** (`tools/content/craft_content.gd`):

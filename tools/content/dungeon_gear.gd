@@ -27,6 +27,7 @@ const AssemblyItems = preload("res://tools/content/assembly_items.gd")
 const FireboxItems = preload("res://tools/content/firebox_items.gd")
 const WellItems = preload("res://tools/content/well_items.gd")
 const EyeItems = preload("res://tools/content/eye_items.gd")
+const DarkItems = preload("res://tools/content/dark_items.gd")
 
 
 static func sources() -> Array[GDScript]:
@@ -53,7 +54,8 @@ static func sources() -> Array[GDScript]:
 		AssemblyItems,
 		FireboxItems,
 		WellItems,
-		EyeItems
+		EyeItems,
+		DarkItems
 	]
 
 

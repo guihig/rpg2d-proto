@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_shn76"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_oum2o"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_gv4ba"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_n3atx"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ocrt6"]
+atlas = ExtResource("2_oum2o")
+region = Rect2(32, 6496, 16, 16)
+
+[sub_resource type="Resource" id="Resource_ueoo5"]
+script = ExtResource("3_gv4ba")
+stat = &"max_mp"
+flat = 71.0
+
+[sub_resource type="Resource" id="Resource_io2fj"]
+script = ExtResource("3_gv4ba")
+stat = &"crit_chance"
+flat = 0.05
+
+[resource]
+script = ExtResource("4_n3atx")
+slot = 9
+weapon_type = &"wand"
+modifiers = Array[ExtResource("3_gv4ba")]([SubResource("Resource_ueoo5"), SubResource("Resource_io2fj")])
+shot_damage = 40
+affix_pool = ExtResource("1_shn76")
+tier = 5
+dropped_by = "the Stowaway"
+id = &"clot_wand"
+display_name = "Clot Wand"
+icon = SubResource("AtlasTexture_ocrt6")
+rarity = 3
+value = 750
+description = "A red bead on a stick of bone. Point it and the blood in a thing goes thick."

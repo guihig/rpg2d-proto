@@ -1,0 +1,1910 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/world/dungeons/open_dungeon.gd" id="dungeon"]
+[ext_resource type="Script" path="res://src/world/dungeons/boss_lair.gd" id="lair"]
+[ext_resource type="Script" path="res://src/world/dungeons/seal_gate.gd" id="seal_gate"]
+[ext_resource type="Script" path="res://src/world/dungeons/dungeon_prop.gd" id="prop"]
+[ext_resource type="PackedScene" path="res://src/world/dungeons/barrier.tscn" id="barrier"]
+[ext_resource type="Script" path="res://src/world/overworld/camp.gd" id="camp"]
+[ext_resource type="Script" path="res://src/world/overworld/waystone.gd" id="waystone"]
+[ext_resource type="Script" path="res://src/world/overworld/landmark.gd" id="landmark"]
+[ext_resource type="Script" path="res://src/world/overworld/rest_spot.gd" id="rest"]
+[ext_resource type="Script" path="res://src/world/overworld/gather_node.gd" id="gather"]
+[ext_resource type="PackedScene" path="res://src/world/dungeons/dark_map.tscn" id="map"]
+[ext_resource type="PackedScene" path="res://src/entities/player/player.tscn" id="player"]
+[ext_resource type="PackedScene" path="res://src/entities/npcs/npc.tscn" id="npc"]
+[ext_resource type="PackedScene" path="res://src/world/travel_gate.tscn" id="gate"]
+[ext_resource type="Script" path="res://src/combat/projectiles/projectile_pool.gd" id="pool"]
+[ext_resource type="PackedScene" path="res://src/ui/hud/hud.tscn" id="hud"]
+[ext_resource type="PackedScene" path="res://src/ui/inventory/inventory_screen.tscn" id="inventory"]
+[ext_resource type="Script" path="res://src/ui/shop/shop_screen.gd" id="shop"]
+[ext_resource type="Script" path="res://src/ui/stash/stash_screen.gd" id="stash"]
+[ext_resource type="Script" path="res://src/ui/world_map/dungeon_map_screen.gd" id="dungeon_map"]
+[ext_resource type="Resource" path="res://data/shops/dark_trader.tres" id="shop_data"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="sheet"]
+[ext_resource type="PackedScene" path="res://src/entities/enemies/valve_warden.tscn" id="enemy_valve_warden"]
+[ext_resource type="PackedScene" path="res://src/entities/enemies/clot_slinger.tscn" id="enemy_clot_slinger"]
+[ext_resource type="PackedScene" path="res://src/entities/enemies/pulse_singer.tscn" id="enemy_pulse_singer"]
+[ext_resource type="PackedScene" path="res://src/entities/enemies/clotmite.tscn" id="enemy_clotmite"]
+[ext_resource type="PackedScene" path="res://src/entities/enemies/nest/bleeding_vein.tscn" id="enemy_bleeding_vein"]
+[ext_resource type="PackedScene" path="res://src/entities/enemies/pulsecaller.tscn" id="enemy_pulsecaller"]
+[ext_resource type="PackedScene" path="res://src/entities/enemies/boss/the_valve.tscn" id="enemy_the_valve"]
+[ext_resource type="PackedScene" path="res://src/entities/enemies/boss/the_murmur.tscn" id="enemy_the_murmur"]
+[ext_resource type="PackedScene" path="res://src/entities/enemies/boss/clot_king.tscn" id="enemy_clot_king"]
+[ext_resource type="PackedScene" path="res://src/entities/enemies/boss/the_stowaway.tscn" id="enemy_the_stowaway"]
+[ext_resource type="Resource" path="res://data/gathering/rich_skyiron_vein.tres" id="gather_rich_skyiron_vein"]
+
+[sub_resource type="AtlasTexture" id="tex_banner0"]
+atlas = ExtResource("sheet")
+region = Rect2(112, 5792, 16, 32)
+
+[sub_resource type="AtlasTexture" id="tex_banner1"]
+atlas = ExtResource("sheet")
+region = Rect2(112, 5792, 16, 32)
+
+[sub_resource type="AtlasTexture" id="tex_banner2"]
+atlas = ExtResource("sheet")
+region = Rect2(112, 5792, 16, 32)
+
+[sub_resource type="AtlasTexture" id="tex_banner3"]
+atlas = ExtResource("sheet")
+region = Rect2(112, 5792, 16, 32)
+
+[sub_resource type="AtlasTexture" id="tex_banner4"]
+atlas = ExtResource("sheet")
+region = Rect2(112, 5792, 16, 32)
+
+[sub_resource type="AtlasTexture" id="tex_banner5"]
+atlas = ExtResource("sheet")
+region = Rect2(112, 5792, 16, 32)
+
+[sub_resource type="AtlasTexture" id="tex_banner6"]
+atlas = ExtResource("sheet")
+region = Rect2(112, 5792, 16, 32)
+
+[sub_resource type="AtlasTexture" id="tex_banner7"]
+atlas = ExtResource("sheet")
+region = Rect2(112, 5792, 16, 32)
+
+[sub_resource type="AtlasTexture" id="tex_banner8"]
+atlas = ExtResource("sheet")
+region = Rect2(112, 5792, 16, 32)
+
+[sub_resource type="AtlasTexture" id="tex_banner9"]
+atlas = ExtResource("sheet")
+region = Rect2(112, 5792, 16, 32)
+
+[sub_resource type="AtlasTexture" id="tex_StashChest"]
+atlas = ExtResource("sheet")
+region = Rect2(80, 112, 16, 16)
+
+[sub_resource type="AtlasTexture" id="tex_WaystoneEntrance"]
+atlas = ExtResource("sheet")
+region = Rect2(128, 240, 64, 16)
+
+[sub_resource type="AtlasTexture" id="tex_WaystoneDeep"]
+atlas = ExtResource("sheet")
+region = Rect2(128, 240, 64, 16)
+
+[node name="Dark" type="Node2D"]
+script = ExtResource("dungeon")
+title = "The Beating Dark"
+enter_flag = &"reached_dark"
+exit_spawn = &"FromDark"
+dungeon_id = &"dark"
+level_range = Vector2i(39, 40)
+region_names = PackedStringArray("The Pulse Door", "The Right Atrium", "The Bloodways", "The Left Chamber", "The Drum", "The Right Chamber", "The Heartstrings", "The Valve Room", "The Outer Wall", "The Blocked Vein", "The Top of the Heart")
+region_centers = PackedVector2Array(1208, 1720, 600, 1480, 1208, 1160, 392, 920, 1896, 1480, 1960, 808, 1208, 664, 392, 440, 1960, 328, 2408, 1480, 1208, 248)
+region_reach = PackedFloat32Array(9.0, 13.0, 13.5, 11.5, 12.5, 12.0, 11.0, 9.8, 10.2, 9.8, 13.8)
+lieutenants = Array[StringName]([&"the_valve", &"the_murmur", &"clot_king"])
+final_boss = &"the_stowaway"
+daily = true
+shop = ExtResource("shop_data")
+map_picture = "res://assets/sprites/dark_map.png"
+
+[node name="World" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="Map" parent="World" instance=ExtResource("map")]
+
+
+[node name="Player" parent="World" instance=ExtResource("player")]
+position = Vector2(1208, 1768)
+
+[node name="PulseCot1" type="Node2D" parent="World"]
+position = Vector2(360, 1373)
+script = ExtResource("prop")
+region = Rect2(160, 5792, 32, 32)
+solid = Vector2(26, 9)
+frames = 1
+glow_radius = 40
+glow_tint = Color(1.0, 0.75, 0.44999998807907, 1)
+glow_height = 8.0
+
+[node name="PulseCot2" type="Node2D" parent="World"]
+position = Vector2(536, 1373)
+script = ExtResource("prop")
+region = Rect2(160, 5792, 32, 32)
+solid = Vector2(26, 9)
+frames = 1
+glow_radius = 40
+glow_tint = Color(1.0, 0.75, 0.44999998807907, 1)
+glow_height = 8.0
+
+[node name="PulseCot3" type="Node2D" parent="World"]
+position = Vector2(696, 1373)
+script = ExtResource("prop")
+region = Rect2(160, 5792, 32, 32)
+solid = Vector2(26, 9)
+frames = 1
+glow_radius = 40
+glow_tint = Color(1.0, 0.75, 0.44999998807907, 1)
+glow_height = 8.0
+
+[node name="PulseCot4" type="Node2D" parent="World"]
+position = Vector2(808, 1405)
+script = ExtResource("prop")
+region = Rect2(160, 5792, 32, 32)
+solid = Vector2(26, 9)
+frames = 1
+glow_radius = 40
+glow_tint = Color(1.0, 0.75, 0.44999998807907, 1)
+glow_height = 8.0
+
+[node name="PulseCot5" type="Node2D" parent="World"]
+position = Vector2(360, 1597)
+script = ExtResource("prop")
+region = Rect2(160, 5792, 32, 32)
+solid = Vector2(26, 9)
+frames = 1
+glow_radius = 40
+glow_tint = Color(1.0, 0.75, 0.44999998807907, 1)
+glow_height = 8.0
+
+[node name="PulseCot6" type="Node2D" parent="World"]
+position = Vector2(808, 1597)
+script = ExtResource("prop")
+region = Rect2(160, 5792, 32, 32)
+solid = Vector2(26, 9)
+frames = 1
+glow_radius = 40
+glow_tint = Color(1.0, 0.75, 0.44999998807907, 1)
+glow_height = 8.0
+
+[node name="MarketStall7" type="Node2D" parent="World"]
+position = Vector2(456, 1373)
+script = ExtResource("prop")
+region = Rect2(160, 960, 32, 32)
+solid = Vector2(28, 9)
+
+[node name="BoneCask8" type="Node2D" parent="World"]
+position = Vector2(600, 1565)
+script = ExtResource("prop")
+region = Rect2(128, 5792, 32, 32)
+solid = Vector2(24, 9)
+
+[node name="VeinLamp9" type="Node2D" parent="World"]
+position = Vector2(408, 1405)
+script = ExtResource("prop")
+region = Rect2(96, 5792, 16, 32)
+solid = Vector2(8, 5)
+frames = 1
+glow_radius = 80
+glow_tint = Color(1.0, 0.34999999403954, 0.34999999403954, 1)
+glow_height = 22.0
+
+[node name="VeinLamp10" type="Node2D" parent="World"]
+position = Vector2(600, 1389)
+script = ExtResource("prop")
+region = Rect2(96, 5792, 16, 32)
+solid = Vector2(8, 5)
+frames = 1
+glow_radius = 80
+glow_tint = Color(1.0, 0.34999999403954, 0.34999999403954, 1)
+glow_height = 22.0
+
+[node name="VeinLamp11" type="Node2D" parent="World"]
+position = Vector2(760, 1389)
+script = ExtResource("prop")
+region = Rect2(96, 5792, 16, 32)
+solid = Vector2(8, 5)
+frames = 1
+glow_radius = 80
+glow_tint = Color(1.0, 0.34999999403954, 0.34999999403954, 1)
+glow_height = 22.0
+
+[node name="VeinLamp12" type="Node2D" parent="World"]
+position = Vector2(440, 1597)
+script = ExtResource("prop")
+region = Rect2(96, 5792, 16, 32)
+solid = Vector2(8, 5)
+frames = 1
+glow_radius = 80
+glow_tint = Color(1.0, 0.34999999403954, 0.34999999403954, 1)
+glow_height = 22.0
+
+[node name="VeinLamp13" type="Node2D" parent="World"]
+position = Vector2(680, 1597)
+script = ExtResource("prop")
+region = Rect2(96, 5792, 16, 32)
+solid = Vector2(8, 5)
+frames = 1
+glow_radius = 80
+glow_tint = Color(1.0, 0.34999999403954, 0.34999999403954, 1)
+glow_height = 22.0
+
+[node name="VeinLamp14" type="Node2D" parent="World"]
+position = Vector2(856, 1517)
+script = ExtResource("prop")
+region = Rect2(96, 5792, 16, 32)
+solid = Vector2(8, 5)
+frames = 1
+glow_radius = 80
+glow_tint = Color(1.0, 0.34999999403954, 0.34999999403954, 1)
+glow_height = 22.0
+
+[node name="DrumRack15" type="Node2D" parent="World"]
+position = Vector2(1064, 1757)
+script = ExtResource("prop")
+region = Rect2(192, 5792, 32, 32)
+solid = Vector2(26, 9)
+
+[node name="DrumRack16" type="Node2D" parent="World"]
+position = Vector2(1352, 1725)
+script = ExtResource("prop")
+region = Rect2(192, 5792, 32, 32)
+solid = Vector2(26, 9)
+
+[node name="ArteryColumn17" type="Node2D" parent="World"]
+position = Vector2(1064, 1693)
+script = ExtResource("prop")
+region = Rect2(0, 5792, 32, 48)
+solid = Vector2(20, 9)
+frames = 1
+glow_radius = 40
+glow_tint = Color(1.0, 0.34999999403954, 0.34999999403954, 1)
+glow_height = 30.0
+
+[node name="VeinLamp18" type="Node2D" parent="World"]
+position = Vector2(1144, 1661)
+script = ExtResource("prop")
+region = Rect2(96, 5792, 16, 32)
+solid = Vector2(8, 5)
+frames = 1
+glow_radius = 80
+glow_tint = Color(1.0, 0.34999999403954, 0.34999999403954, 1)
+glow_height = 22.0
+
+[node name="VeinLamp19" type="Node2D" parent="World"]
+position = Vector2(1272, 1661)
+script = ExtResource("prop")
+region = Rect2(96, 5792, 16, 32)
+solid = Vector2(8, 5)
+frames = 1
+glow_radius = 80
+glow_tint = Color(1.0, 0.34999999403954, 0.34999999403954, 1)
+glow_height = 22.0
+
+[node name="VeinLamp20" type="Node2D" parent="World"]
+position = Vector2(1128, 1805)
+script = ExtResource("prop")
+region = Rect2(96, 5792, 16, 32)
+solid = Vector2(8, 5)
+frames = 1
+glow_radius = 80
+glow_tint = Color(1.0, 0.34999999403954, 0.34999999403954, 1)
+glow_height = 22.0
+
+[node name="VeinLamp21" type="Node2D" parent="World"]
+position = Vector2(1288, 1805)
+script = ExtResource("prop")
+region = Rect2(96, 5792, 16, 32)
+solid = Vector2(8, 5)
+frames = 1
+glow_radius = 80
+glow_tint = Color(1.0, 0.34999999403954, 0.34999999403954, 1)
+glow_height = 22.0
+
+[node name="SinewCoil22" type="Node2D" parent="World"]
+position = Vector2(968, 1101)
+script = ExtResource("prop")
+region = Rect2(224, 5792, 32, 32)
+solid = Vector2(24, 9)
+
+[node name="SinewCoil23" type="Node2D" parent="World"]
+position = Vector2(1448, 1181)
+script = ExtResource("prop")
+region = Rect2(224, 5792, 32, 32)
+solid = Vector2(24, 9)
+
+[node name="SinewCoil24" type="Node2D" parent="World"]
+position = Vector2(1144, 1117)
+script = ExtResource("prop")
+region = Rect2(224, 5792, 32, 32)
+solid = Vector2(24, 9)
+
+[node name="BoneCask25" type="Node2D" parent="World"]
+position = Vector2(1288, 1149)
+script = ExtResource("prop")
+region = Rect2(128, 5792, 32, 32)
+solid = Vector2(24, 9)
+
+[node name="BoneCask26" type="Node2D" parent="World"]
+position = Vector2(1000, 1277)
+script = ExtResource("prop")
+region = Rect2(128, 5792, 32, 32)
+solid = Vector2(24, 9)
+
+[node name="PulseTotem27" type="Node2D" parent="World"]
+position = Vector2(1128, 1053)
+script = ExtResource("prop")
+region = Rect2(64, 5792, 32, 48)
+solid = Vector2(20, 9)
+frames = 1
+glow_radius = 40
+glow_tint = Color(1.0, 0.34999999403954, 0.34999999403954, 1)
+glow_height = 30.0
+
+[node name="PulseTotem28" type="Node2D" parent="World"]
+position = Vector2(1304, 1053)
+script = ExtResource("prop")
+region = Rect2(64, 5792, 32, 48)
+solid = Vector2(20, 9)
+frames = 1
+glow_radius = 40
+glow_tint = Color(1.0, 0.34999999403954, 0.34999999403954, 1)
+glow_height = 30.0
+
+[node name="ArteryColumn29" type="Node2D" parent="World"]
+position = Vector2(952, 1197)
+script = ExtResource("prop")
+region = Rect2(0, 5792, 32, 48)
+solid = Vector2(20, 9)
+frames = 1
+glow_radius = 40
+glow_tint = Color(1.0, 0.34999999403954, 0.34999999403954, 1)
+glow_height = 30.0
+
+[node name="ArteryColumn30" type="Node2D" parent="World"]
+position = Vector2(1464, 1293)
+script = ExtResource("prop")
+region = Rect2(0, 5792, 32, 48)
+solid = Vector2(20, 9)
+frames = 1
+glow_radius = 40
+glow_tint = Color(1.0, 0.34999999403954, 0.34999999403954, 1)
+glow_height = 30.0
+
+[node name="HeartStrings31" type="Node2D" parent="World"]
+position = Vector2(1112, 1197)
+script = ExtResource("prop")
+region = Rect2(32, 5792, 32, 48)
+solid = Vector2(24, 9)
+
+[node name="HeartStrings32" type="Node2D" parent="World"]
+position = Vector2(1368, 1165)
+script = ExtResource("prop")
+region = Rect2(32, 5792, 32, 48)
+solid = Vector2(24, 9)
+
+[node name="VeinLamp33" type="Node2D" parent="World"]
+position = Vector2(1272, 1277)
+script = ExtResource("prop")
+region = Rect2(96, 5792, 16, 32)
+solid = Vector2(8, 5)
+frames = 1
+glow_radius = 80
+glow_tint = Color(1.0, 0.34999999403954, 0.34999999403954, 1)
+glow_height = 22.0
+
+[node name="DrumRack34" type="Node2D" parent="World"]
+position = Vector2(216, 813)
+script = ExtResource("prop")
+region = Rect2(192, 5792, 32, 32)
+solid = Vector2(26, 9)
+
+[node name="DrumRack35" type="Node2D" parent="World"]
+position = Vector2(344, 797)
+script = ExtResource("prop")
+region = Rect2(192, 5792, 32, 32)
+solid = Vector2(26, 9)
+
+[node name="DrumRack36" type="Node2D" parent="World"]
+position = Vector2(568, 893)
+script = ExtResource("prop")
+region = Rect2(192, 5792, 32, 32)
+solid = Vector2(26, 9)
+
+[node name="DrumRack37" type="Node2D" parent="World"]
+position = Vector2(216, 1053)
+script = ExtResource("prop")
+region = Rect2(192, 5792, 32, 32)
+solid = Vector2(26, 9)
+
+[node name="BoneCask38" type="Node2D" parent="World"]
+position = Vector2(440, 1005)
+script = ExtResource("prop")
+region = Rect2(128, 5792, 32, 32)
+solid = Vector2(24, 9)
+
+[node name="ArteryColumn39" type="Node2D" parent="World"]
+position = Vector2(584, 1021)
+script = ExtResource("prop")
+region = Rect2(0, 5792, 32, 48)
+solid = Vector2(20, 9)
+frames = 1
+glow_radius = 40
+glow_tint = Color(1.0, 0.34999999403954, 0.34999999403954, 1)
+glow_height = 30.0
+
+[node name="ArteryColumn40" type="Node2D" parent="World"]
+position = Vector2(200, 925)
+script = ExtResource("prop")
+region = Rect2(0, 5792, 32, 48)
+solid = Vector2(20, 9)
+frames = 1
+glow_radius = 40
+glow_tint = Color(1.0, 0.34999999403954, 0.34999999403954, 1)
+glow_height = 30.0
+
+[node name="HeartStrings41" type="Node2D" parent="World"]
+position = Vector2(440, 845)
+script = ExtResource("prop")
+region = Rect2(32, 5792, 32, 48)
+solid = Vector2(24, 9)
+
+[node name="VeinLamp42" type="Node2D" parent="World"]
+position = Vector2(328, 925)
+script = ExtResource("prop")
+region = Rect2(96, 5792, 16, 32)
+solid = Vector2(8, 5)
+frames = 1
+glow_radius = 80
+glow_tint = Color(1.0, 0.34999999403954, 0.34999999403954, 1)
+glow_height = 22.0
+
+[node name="VeinLamp43" type="Node2D" parent="World"]
+position = Vector2(536, 1069)
+script = ExtResource("prop")
+region = Rect2(96, 5792, 16, 32)
+solid = Vector2(8, 5)
+frames = 1
+glow_radius = 80
+glow_tint = Color(1.0, 0.34999999403954, 0.34999999403954, 1)
+glow_height = 22.0
+
+[node name="PulseTotem44" type="Node2D" parent="World"]
+position = Vector2(1704, 1357)
+script = ExtResource("prop")
+region = Rect2(64, 5792, 32, 48)
+solid = Vector2(20, 9)
+frames = 1
+glow_radius = 40
+glow_tint = Color(1.0, 0.34999999403954, 0.34999999403954, 1)
+glow_height = 30.0
+
+[node name="PulseTotem45" type="Node2D" parent="World"]
+position = Vector2(1800, 1357)
+script = ExtResource("prop")
+region = Rect2(64, 5792, 32, 48)
+solid = Vector2(20, 9)
+frames = 1
+glow_radius = 40
+glow_tint = Color(1.0, 0.34999999403954, 0.34999999403954, 1)
+glow_height = 30.0
+
+[node name="PulseTotem46" type="Node2D" parent="World"]
+position = Vector2(1976, 1357)
+script = ExtResource("prop")
+region = Rect2(64, 5792, 32, 48)
+solid = Vector2(20, 9)
+frames = 1
+glow_radius = 40
+glow_tint = Color(1.0, 0.34999999403954, 0.34999999403954, 1)
+glow_height = 30.0
+
+[node name="PulseTotem47" type="Node2D" parent="World"]
+position = Vector2(2072, 1357)
+script = ExtResource("prop")
+region = Rect2(64, 5792, 32, 48)
+solid = Vector2(20, 9)
+frames = 1
+glow_radius = 40
+glow_tint = Color(1.0, 0.34999999403954, 0.34999999403954, 1)
+glow_height = 30.0
+
+[node name="ArteryColumn48" type="Node2D" parent="World"]
+position = Vector2(1688, 1565)
+script = ExtResource("prop")
+region = Rect2(0, 5792, 32, 48)
+solid = Vector2(20, 9)
+frames = 1
+glow_radius = 40
+glow_tint = Color(1.0, 0.34999999403954, 0.34999999403954, 1)
+glow_height = 30.0
+
+[node name="ArteryColumn49" type="Node2D" parent="World"]
+position = Vector2(2120, 1405)
+script = ExtResource("prop")
+region = Rect2(0, 5792, 32, 48)
+solid = Vector2(20, 9)
+frames = 1
+glow_radius = 40
+glow_tint = Color(1.0, 0.34999999403954, 0.34999999403954, 1)
+glow_height = 30.0
+
+[node name="SinewCoil50" type="Node2D" parent="World"]
+position = Vector2(1960, 1469)
+script = ExtResource("prop")
+region = Rect2(224, 5792, 32, 32)
+solid = Vector2(24, 9)
+
+[node name="HeartStrings51" type="Node2D" parent="World"]
+position = Vector2(1848, 1389)
+script = ExtResource("prop")
+region = Rect2(32, 5792, 32, 48)
+solid = Vector2(24, 9)
+
+[node name="HeartStrings52" type="Node2D" parent="World"]
+position = Vector2(1944, 1549)
+script = ExtResource("prop")
+region = Rect2(32, 5792, 32, 48)
+solid = Vector2(24, 9)
+
+[node name="VeinLamp53" type="Node2D" parent="World"]
+position = Vector2(1704, 1437)
+script = ExtResource("prop")
+region = Rect2(96, 5792, 16, 32)
+solid = Vector2(8, 5)
+frames = 1
+glow_radius = 80
+glow_tint = Color(1.0, 0.34999999403954, 0.34999999403954, 1)
+glow_height = 22.0
+
+[node name="DrumRack54" type="Node2D" parent="World"]
+position = Vector2(1768, 701)
+script = ExtResource("prop")
+region = Rect2(192, 5792, 32, 32)
+solid = Vector2(26, 9)
+
+[node name="DrumRack55" type="Node2D" parent="World"]
+position = Vector2(1880, 717)
+script = ExtResource("prop")
+region = Rect2(192, 5792, 32, 32)
+solid = Vector2(26, 9)
+
+[node name="DrumRack56" type="Node2D" parent="World"]
+position = Vector2(2152, 829)
+script = ExtResource("prop")
+region = Rect2(192, 5792, 32, 32)
+solid = Vector2(26, 9)
+
+[node name="DrumRack57" type="Node2D" parent="World"]
+position = Vector2(1752, 845)
+script = ExtResource("prop")
+region = Rect2(192, 5792, 32, 32)
+solid = Vector2(26, 9)
+
+[node name="PulseTotem58" type="Node2D" parent="World"]
+position = Vector2(2056, 685)
+script = ExtResource("prop")
+region = Rect2(64, 5792, 32, 48)
+solid = Vector2(20, 9)
+frames = 1
+glow_radius = 40
+glow_tint = Color(1.0, 0.34999999403954, 0.34999999403954, 1)
+glow_height = 30.0
+
+[node name="SinewCoil59" type="Node2D" parent="World"]
+position = Vector2(2008, 957)
+script = ExtResource("prop")
+region = Rect2(224, 5792, 32, 32)
+solid = Vector2(24, 9)
+
+[node name="ArteryColumn60" type="Node2D" parent="World"]
+position = Vector2(1768, 957)
+script = ExtResource("prop")
+region = Rect2(0, 5792, 32, 48)
+solid = Vector2(20, 9)
+frames = 1
+glow_radius = 40
+glow_tint = Color(1.0, 0.34999999403954, 0.34999999403954, 1)
+glow_height = 30.0
+
+[node name="ArteryColumn61" type="Node2D" parent="World"]
+position = Vector2(2168, 941)
+script = ExtResource("prop")
+region = Rect2(0, 5792, 32, 48)
+solid = Vector2(20, 9)
+frames = 1
+glow_radius = 40
+glow_tint = Color(1.0, 0.34999999403954, 0.34999999403954, 1)
+glow_height = 30.0
+
+[node name="HeartStrings62" type="Node2D" parent="World"]
+position = Vector2(1912, 797)
+script = ExtResource("prop")
+region = Rect2(32, 5792, 32, 48)
+solid = Vector2(24, 9)
+
+[node name="HeartStrings63" type="Node2D" parent="World"]
+position = Vector2(2024, 829)
+script = ExtResource("prop")
+region = Rect2(32, 5792, 32, 48)
+solid = Vector2(24, 9)
+
+[node name="VeinLamp64" type="Node2D" parent="World"]
+position = Vector2(2168, 701)
+script = ExtResource("prop")
+region = Rect2(96, 5792, 16, 32)
+solid = Vector2(8, 5)
+frames = 1
+glow_radius = 80
+glow_tint = Color(1.0, 0.34999999403954, 0.34999999403954, 1)
+glow_height = 22.0
+
+[node name="ArteryColumn65" type="Node2D" parent="World"]
+position = Vector2(984, 605)
+script = ExtResource("prop")
+region = Rect2(0, 5792, 32, 48)
+solid = Vector2(20, 9)
+frames = 1
+glow_radius = 40
+glow_tint = Color(1.0, 0.34999999403954, 0.34999999403954, 1)
+glow_height = 30.0
+
+[node name="ArteryColumn66" type="Node2D" parent="World"]
+position = Vector2(1432, 605)
+script = ExtResource("prop")
+region = Rect2(0, 5792, 32, 48)
+solid = Vector2(20, 9)
+frames = 1
+glow_radius = 40
+glow_tint = Color(1.0, 0.34999999403954, 0.34999999403954, 1)
+glow_height = 30.0
+
+[node name="SinewCoil67" type="Node2D" parent="World"]
+position = Vector2(1128, 765)
+script = ExtResource("prop")
+region = Rect2(224, 5792, 32, 32)
+solid = Vector2(24, 9)
+
+[node name="DrumRack68" type="Node2D" parent="World"]
+position = Vector2(1432, 749)
+script = ExtResource("prop")
+region = Rect2(192, 5792, 32, 32)
+solid = Vector2(26, 9)
+
+[node name="HeartStrings69" type="Node2D" parent="World"]
+position = Vector2(1144, 669)
+script = ExtResource("prop")
+region = Rect2(32, 5792, 32, 48)
+solid = Vector2(24, 9)
+
+[node name="VeinLamp70" type="Node2D" parent="World"]
+position = Vector2(1272, 749)
+script = ExtResource("prop")
+region = Rect2(96, 5792, 16, 32)
+solid = Vector2(8, 5)
+frames = 1
+glow_radius = 80
+glow_tint = Color(1.0, 0.34999999403954, 0.34999999403954, 1)
+glow_height = 22.0
+
+[node name="SinewCoil71" type="Node2D" parent="World"]
+position = Vector2(248, 413)
+script = ExtResource("prop")
+region = Rect2(224, 5792, 32, 32)
+solid = Vector2(24, 9)
+
+[node name="DrumRack72" type="Node2D" parent="World"]
+position = Vector2(520, 413)
+script = ExtResource("prop")
+region = Rect2(192, 5792, 32, 32)
+solid = Vector2(26, 9)
+
+[node name="ArteryColumn73" type="Node2D" parent="World"]
+position = Vector2(232, 477)
+script = ExtResource("prop")
+region = Rect2(0, 5792, 32, 48)
+solid = Vector2(20, 9)
+frames = 1
+glow_radius = 40
+glow_tint = Color(1.0, 0.34999999403954, 0.34999999403954, 1)
+glow_height = 30.0
+
+[node name="VeinLamp74" type="Node2D" parent="World"]
+position = Vector2(328, 397)
+script = ExtResource("prop")
+region = Rect2(96, 5792, 16, 32)
+solid = Vector2(8, 5)
+frames = 1
+glow_radius = 80
+glow_tint = Color(1.0, 0.34999999403954, 0.34999999403954, 1)
+glow_height = 22.0
+
+[node name="VeinLamp75" type="Node2D" parent="World"]
+position = Vector2(456, 397)
+script = ExtResource("prop")
+region = Rect2(96, 5792, 16, 32)
+solid = Vector2(8, 5)
+frames = 1
+glow_radius = 80
+glow_tint = Color(1.0, 0.34999999403954, 0.34999999403954, 1)
+glow_height = 22.0
+
+[node name="BoneCask76" type="Node2D" parent="World"]
+position = Vector2(1816, 285)
+script = ExtResource("prop")
+region = Rect2(128, 5792, 32, 32)
+solid = Vector2(24, 9)
+
+[node name="BoneCask77" type="Node2D" parent="World"]
+position = Vector2(2104, 285)
+script = ExtResource("prop")
+region = Rect2(128, 5792, 32, 32)
+solid = Vector2(24, 9)
+
+[node name="BoneCask78" type="Node2D" parent="World"]
+position = Vector2(1816, 413)
+script = ExtResource("prop")
+region = Rect2(128, 5792, 32, 32)
+solid = Vector2(24, 9)
+
+[node name="ArteryColumn79" type="Node2D" parent="World"]
+position = Vector2(2120, 413)
+script = ExtResource("prop")
+region = Rect2(0, 5792, 32, 48)
+solid = Vector2(20, 9)
+frames = 1
+glow_radius = 40
+glow_tint = Color(1.0, 0.34999999403954, 0.34999999403954, 1)
+glow_height = 30.0
+
+[node name="HeartStrings80" type="Node2D" parent="World"]
+position = Vector2(1880, 269)
+script = ExtResource("prop")
+region = Rect2(32, 5792, 32, 48)
+solid = Vector2(24, 9)
+
+[node name="HeartStrings81" type="Node2D" parent="World"]
+position = Vector2(2040, 269)
+script = ExtResource("prop")
+region = Rect2(32, 5792, 32, 48)
+solid = Vector2(24, 9)
+
+[node name="PulseTotem82" type="Node2D" parent="World"]
+position = Vector2(2296, 1405)
+script = ExtResource("prop")
+region = Rect2(64, 5792, 32, 48)
+solid = Vector2(20, 9)
+frames = 1
+glow_radius = 40
+glow_tint = Color(1.0, 0.34999999403954, 0.34999999403954, 1)
+glow_height = 30.0
+
+[node name="PulseTotem83" type="Node2D" parent="World"]
+position = Vector2(2536, 1405)
+script = ExtResource("prop")
+region = Rect2(64, 5792, 32, 48)
+solid = Vector2(20, 9)
+frames = 1
+glow_radius = 40
+glow_tint = Color(1.0, 0.34999999403954, 0.34999999403954, 1)
+glow_height = 30.0
+
+[node name="ArteryColumn84" type="Node2D" parent="World"]
+position = Vector2(2280, 1565)
+script = ExtResource("prop")
+region = Rect2(0, 5792, 32, 48)
+solid = Vector2(20, 9)
+frames = 1
+glow_radius = 40
+glow_tint = Color(1.0, 0.34999999403954, 0.34999999403954, 1)
+glow_height = 30.0
+
+[node name="ArteryColumn85" type="Node2D" parent="World"]
+position = Vector2(2552, 1565)
+script = ExtResource("prop")
+region = Rect2(0, 5792, 32, 48)
+solid = Vector2(20, 9)
+frames = 1
+glow_radius = 40
+glow_tint = Color(1.0, 0.34999999403954, 0.34999999403954, 1)
+glow_height = 30.0
+
+[node name="HeartStrings86" type="Node2D" parent="World"]
+position = Vector2(2344, 1421)
+script = ExtResource("prop")
+region = Rect2(32, 5792, 32, 48)
+solid = Vector2(24, 9)
+
+[node name="HeartStrings87" type="Node2D" parent="World"]
+position = Vector2(2472, 1421)
+script = ExtResource("prop")
+region = Rect2(32, 5792, 32, 48)
+solid = Vector2(24, 9)
+
+[node name="SinewCoil88" type="Node2D" parent="World"]
+position = Vector2(1208, 141)
+script = ExtResource("prop")
+region = Rect2(224, 5792, 32, 32)
+solid = Vector2(24, 9)
+
+[node name="BoneCask89" type="Node2D" parent="World"]
+position = Vector2(1128, 157)
+script = ExtResource("prop")
+region = Rect2(128, 5792, 32, 32)
+solid = Vector2(24, 9)
+
+[node name="PulseTotem90" type="Node2D" parent="World"]
+position = Vector2(1032, 157)
+script = ExtResource("prop")
+region = Rect2(64, 5792, 32, 48)
+solid = Vector2(20, 9)
+frames = 1
+glow_radius = 40
+glow_tint = Color(1.0, 0.34999999403954, 0.34999999403954, 1)
+glow_height = 30.0
+
+[node name="PulseTotem91" type="Node2D" parent="World"]
+position = Vector2(1368, 157)
+script = ExtResource("prop")
+region = Rect2(64, 5792, 32, 48)
+solid = Vector2(20, 9)
+frames = 1
+glow_radius = 40
+glow_tint = Color(1.0, 0.34999999403954, 0.34999999403954, 1)
+glow_height = 30.0
+
+[node name="ArteryColumn92" type="Node2D" parent="World"]
+position = Vector2(984, 237)
+script = ExtResource("prop")
+region = Rect2(0, 5792, 32, 48)
+solid = Vector2(20, 9)
+frames = 1
+glow_radius = 40
+glow_tint = Color(1.0, 0.34999999403954, 0.34999999403954, 1)
+glow_height = 30.0
+
+[node name="ArteryColumn93" type="Node2D" parent="World"]
+position = Vector2(1448, 333)
+script = ExtResource("prop")
+region = Rect2(0, 5792, 32, 48)
+solid = Vector2(20, 9)
+frames = 1
+glow_radius = 40
+glow_tint = Color(1.0, 0.34999999403954, 0.34999999403954, 1)
+glow_height = 30.0
+
+[node name="HeartStrings94" type="Node2D" parent="World"]
+position = Vector2(1272, 173)
+script = ExtResource("prop")
+region = Rect2(32, 5792, 32, 48)
+solid = Vector2(24, 9)
+
+[node name="HeartStrings95" type="Node2D" parent="World"]
+position = Vector2(1080, 221)
+script = ExtResource("prop")
+region = Rect2(32, 5792, 32, 48)
+solid = Vector2(24, 9)
+
+[node name="HeartStrings96" type="Node2D" parent="World"]
+position = Vector2(1336, 237)
+script = ExtResource("prop")
+region = Rect2(32, 5792, 32, 48)
+solid = Vector2(24, 9)
+
+[node name="DrumRack97" type="Node2D" parent="World"]
+position = Vector2(1000, 365)
+script = ExtResource("prop")
+region = Rect2(192, 5792, 32, 32)
+solid = Vector2(26, 9)
+
+[node name="HeartStrings98" type="Node2D" parent="World"]
+position = Vector2(1144, 381)
+script = ExtResource("prop")
+region = Rect2(32, 5792, 32, 48)
+solid = Vector2(24, 9)
+
+[node name="HeartStrings99" type="Node2D" parent="World"]
+position = Vector2(1272, 381)
+script = ExtResource("prop")
+region = Rect2(32, 5792, 32, 48)
+solid = Vector2(24, 9)
+
+[node name="Clots100" type="Node2D" parent="World"]
+position = Vector2(1400, 1176)
+script = ExtResource("prop")
+region = Rect2(96, 5824, 16, 16)
+flat = true
+
+[node name="Clots101" type="Node2D" parent="World"]
+position = Vector2(1240, 1224)
+script = ExtResource("prop")
+region = Rect2(96, 5824, 16, 16)
+flat = true
+
+[node name="Clots102" type="Node2D" parent="World"]
+position = Vector2(1032, 1256)
+script = ExtResource("prop")
+region = Rect2(96, 5824, 16, 16)
+flat = true
+
+[node name="Clots103" type="Node2D" parent="World"]
+position = Vector2(1320, 1272)
+script = ExtResource("prop")
+region = Rect2(96, 5824, 16, 16)
+flat = true
+
+[node name="Clots104" type="Node2D" parent="World"]
+position = Vector2(968, 1128)
+script = ExtResource("prop")
+region = Rect2(96, 5824, 16, 16)
+flat = true
+
+[node name="Clots105" type="Node2D" parent="World"]
+position = Vector2(1160, 1160)
+script = ExtResource("prop")
+region = Rect2(96, 5824, 16, 16)
+flat = true
+
+[node name="Clots106" type="Node2D" parent="World"]
+position = Vector2(968, 1288)
+script = ExtResource("prop")
+region = Rect2(96, 5824, 16, 16)
+flat = true
+
+[node name="Clots107" type="Node2D" parent="World"]
+position = Vector2(936, 1288)
+script = ExtResource("prop")
+region = Rect2(96, 5824, 16, 16)
+flat = true
+
+[node name="Clots108" type="Node2D" parent="World"]
+position = Vector2(1080, 1128)
+script = ExtResource("prop")
+region = Rect2(96, 5824, 16, 16)
+flat = true
+
+[node name="Clots109" type="Node2D" parent="World"]
+position = Vector2(1272, 1288)
+script = ExtResource("prop")
+region = Rect2(96, 5824, 16, 16)
+flat = true
+
+[node name="Clots110" type="Node2D" parent="World"]
+position = Vector2(1480, 1032)
+script = ExtResource("prop")
+region = Rect2(96, 5824, 16, 16)
+flat = true
+
+[node name="Clots111" type="Node2D" parent="World"]
+position = Vector2(1144, 1128)
+script = ExtResource("prop")
+region = Rect2(96, 5824, 16, 16)
+flat = true
+
+[node name="BloodMotes112" type="Node2D" parent="World"]
+position = Vector2(1144, 1085)
+script = ExtResource("prop")
+region = Rect2(112, 5824, 16, 16)
+frames = 1
+glow_radius = 20
+glow_tint = Color(1.0, 0.34999999403954, 0.34999999403954, 1)
+glow_height = 4.0
+
+[node name="BloodMotes113" type="Node2D" parent="World"]
+position = Vector2(1320, 1213)
+script = ExtResource("prop")
+region = Rect2(112, 5824, 16, 16)
+frames = 1
+glow_radius = 20
+glow_tint = Color(1.0, 0.34999999403954, 0.34999999403954, 1)
+glow_height = 4.0
+
+[node name="BloodMotes114" type="Node2D" parent="World"]
+position = Vector2(1112, 1229)
+script = ExtResource("prop")
+region = Rect2(112, 5824, 16, 16)
+frames = 1
+glow_radius = 20
+glow_tint = Color(1.0, 0.34999999403954, 0.34999999403954, 1)
+glow_height = 4.0
+
+[node name="BloodMotes115" type="Node2D" parent="World"]
+position = Vector2(1160, 1261)
+script = ExtResource("prop")
+region = Rect2(112, 5824, 16, 16)
+frames = 1
+glow_radius = 20
+glow_tint = Color(1.0, 0.34999999403954, 0.34999999403954, 1)
+glow_height = 4.0
+
+[node name="BloodMotes116" type="Node2D" parent="World"]
+position = Vector2(1480, 1085)
+script = ExtResource("prop")
+region = Rect2(112, 5824, 16, 16)
+frames = 1
+glow_radius = 20
+glow_tint = Color(1.0, 0.34999999403954, 0.34999999403954, 1)
+glow_height = 4.0
+
+[node name="Clots117" type="Node2D" parent="World"]
+position = Vector2(536, 984)
+script = ExtResource("prop")
+region = Rect2(96, 5824, 16, 16)
+flat = true
+
+[node name="Clots118" type="Node2D" parent="World"]
+position = Vector2(328, 1032)
+script = ExtResource("prop")
+region = Rect2(96, 5824, 16, 16)
+flat = true
+
+[node name="Clots119" type="Node2D" parent="World"]
+position = Vector2(280, 1016)
+script = ExtResource("prop")
+region = Rect2(96, 5824, 16, 16)
+flat = true
+
+[node name="Clots120" type="Node2D" parent="World"]
+position = Vector2(376, 952)
+script = ExtResource("prop")
+region = Rect2(96, 5824, 16, 16)
+flat = true
+
+[node name="Clots121" type="Node2D" parent="World"]
+position = Vector2(568, 840)
+script = ExtResource("prop")
+region = Rect2(96, 5824, 16, 16)
+flat = true
+
+[node name="Clots122" type="Node2D" parent="World"]
+position = Vector2(408, 952)
+script = ExtResource("prop")
+region = Rect2(96, 5824, 16, 16)
+flat = true
+
+[node name="Clots123" type="Node2D" parent="World"]
+position = Vector2(520, 856)
+script = ExtResource("prop")
+region = Rect2(96, 5824, 16, 16)
+flat = true
+
+[node name="BloodMotes124" type="Node2D" parent="World"]
+position = Vector2(184, 1069)
+script = ExtResource("prop")
+region = Rect2(112, 5824, 16, 16)
+frames = 1
+glow_radius = 20
+glow_tint = Color(1.0, 0.34999999403954, 0.34999999403954, 1)
+glow_height = 4.0
+
+[node name="BloodMotes125" type="Node2D" parent="World"]
+position = Vector2(216, 941)
+script = ExtResource("prop")
+region = Rect2(112, 5824, 16, 16)
+frames = 1
+glow_radius = 20
+glow_tint = Color(1.0, 0.34999999403954, 0.34999999403954, 1)
+glow_height = 4.0
+
+[node name="BloodMotes126" type="Node2D" parent="World"]
+position = Vector2(600, 957)
+script = ExtResource("prop")
+region = Rect2(112, 5824, 16, 16)
+frames = 1
+glow_radius = 20
+glow_tint = Color(1.0, 0.34999999403954, 0.34999999403954, 1)
+glow_height = 4.0
+
+[node name="BloodMotes127" type="Node2D" parent="World"]
+position = Vector2(248, 1053)
+script = ExtResource("prop")
+region = Rect2(112, 5824, 16, 16)
+frames = 1
+glow_radius = 20
+glow_tint = Color(1.0, 0.34999999403954, 0.34999999403954, 1)
+glow_height = 4.0
+
+[node name="Clots128" type="Node2D" parent="World"]
+position = Vector2(1656, 1384)
+script = ExtResource("prop")
+region = Rect2(96, 5824, 16, 16)
+flat = true
+
+[node name="Clots129" type="Node2D" parent="World"]
+position = Vector2(1672, 1592)
+script = ExtResource("prop")
+region = Rect2(96, 5824, 16, 16)
+flat = true
+
+[node name="Clots130" type="Node2D" parent="World"]
+position = Vector2(2120, 1320)
+script = ExtResource("prop")
+region = Rect2(96, 5824, 16, 16)
+flat = true
+
+[node name="Clots131" type="Node2D" parent="World"]
+position = Vector2(1832, 1320)
+script = ExtResource("prop")
+region = Rect2(96, 5824, 16, 16)
+flat = true
+
+[node name="Clots132" type="Node2D" parent="World"]
+position = Vector2(1656, 1416)
+script = ExtResource("prop")
+region = Rect2(96, 5824, 16, 16)
+flat = true
+
+[node name="Clots133" type="Node2D" parent="World"]
+position = Vector2(2056, 1624)
+script = ExtResource("prop")
+region = Rect2(96, 5824, 16, 16)
+flat = true
+
+[node name="Clots134" type="Node2D" parent="World"]
+position = Vector2(1656, 1320)
+script = ExtResource("prop")
+region = Rect2(96, 5824, 16, 16)
+flat = true
+
+[node name="Clots135" type="Node2D" parent="World"]
+position = Vector2(1784, 1624)
+script = ExtResource("prop")
+region = Rect2(96, 5824, 16, 16)
+flat = true
+
+[node name="Clots136" type="Node2D" parent="World"]
+position = Vector2(2024, 1624)
+script = ExtResource("prop")
+region = Rect2(96, 5824, 16, 16)
+flat = true
+
+[node name="BloodMotes137" type="Node2D" parent="World"]
+position = Vector2(1688, 1517)
+script = ExtResource("prop")
+region = Rect2(112, 5824, 16, 16)
+frames = 1
+glow_radius = 20
+glow_tint = Color(1.0, 0.34999999403954, 0.34999999403954, 1)
+glow_height = 4.0
+
+[node name="BloodMotes138" type="Node2D" parent="World"]
+position = Vector2(1736, 1645)
+script = ExtResource("prop")
+region = Rect2(112, 5824, 16, 16)
+frames = 1
+glow_radius = 20
+glow_tint = Color(1.0, 0.34999999403954, 0.34999999403954, 1)
+glow_height = 4.0
+
+[node name="BloodMotes139" type="Node2D" parent="World"]
+position = Vector2(1752, 749)
+script = ExtResource("prop")
+region = Rect2(112, 5824, 16, 16)
+frames = 1
+glow_radius = 20
+glow_tint = Color(1.0, 0.34999999403954, 0.34999999403954, 1)
+glow_height = 4.0
+
+[node name="BloodMotes140" type="Node2D" parent="World"]
+position = Vector2(1912, 813)
+script = ExtResource("prop")
+region = Rect2(112, 5824, 16, 16)
+frames = 1
+glow_radius = 20
+glow_tint = Color(1.0, 0.34999999403954, 0.34999999403954, 1)
+glow_height = 4.0
+
+[node name="BloodMotes141" type="Node2D" parent="World"]
+position = Vector2(1736, 653)
+script = ExtResource("prop")
+region = Rect2(112, 5824, 16, 16)
+frames = 1
+glow_radius = 20
+glow_tint = Color(1.0, 0.34999999403954, 0.34999999403954, 1)
+glow_height = 4.0
+
+[node name="BloodMotes142" type="Node2D" parent="World"]
+position = Vector2(1912, 893)
+script = ExtResource("prop")
+region = Rect2(112, 5824, 16, 16)
+frames = 1
+glow_radius = 20
+glow_tint = Color(1.0, 0.34999999403954, 0.34999999403954, 1)
+glow_height = 4.0
+
+[node name="BloodMotes143" type="Node2D" parent="World"]
+position = Vector2(2008, 749)
+script = ExtResource("prop")
+region = Rect2(112, 5824, 16, 16)
+frames = 1
+glow_radius = 20
+glow_tint = Color(1.0, 0.34999999403954, 0.34999999403954, 1)
+glow_height = 4.0
+
+[node name="BloodMotes144" type="Node2D" parent="World"]
+position = Vector2(2136, 909)
+script = ExtResource("prop")
+region = Rect2(112, 5824, 16, 16)
+frames = 1
+glow_radius = 20
+glow_tint = Color(1.0, 0.34999999403954, 0.34999999403954, 1)
+glow_height = 4.0
+
+[node name="BloodMotes145" type="Node2D" parent="World"]
+position = Vector2(2136, 877)
+script = ExtResource("prop")
+region = Rect2(112, 5824, 16, 16)
+frames = 1
+glow_radius = 20
+glow_tint = Color(1.0, 0.34999999403954, 0.34999999403954, 1)
+glow_height = 4.0
+
+[node name="Clots146" type="Node2D" parent="World"]
+position = Vector2(1992, 840)
+script = ExtResource("prop")
+region = Rect2(96, 5824, 16, 16)
+flat = true
+
+[node name="Clots147" type="Node2D" parent="World"]
+position = Vector2(1848, 808)
+script = ExtResource("prop")
+region = Rect2(96, 5824, 16, 16)
+flat = true
+
+[node name="Clots148" type="Node2D" parent="World"]
+position = Vector2(2104, 808)
+script = ExtResource("prop")
+region = Rect2(96, 5824, 16, 16)
+flat = true
+
+[node name="Clots149" type="Node2D" parent="World"]
+position = Vector2(2152, 856)
+script = ExtResource("prop")
+region = Rect2(96, 5824, 16, 16)
+flat = true
+
+[node name="Clots150" type="Node2D" parent="World"]
+position = Vector2(1800, 696)
+script = ExtResource("prop")
+region = Rect2(96, 5824, 16, 16)
+flat = true
+
+[node name="Clots151" type="Node2D" parent="World"]
+position = Vector2(2136, 664)
+script = ExtResource("prop")
+region = Rect2(96, 5824, 16, 16)
+flat = true
+
+[node name="Clots152" type="Node2D" parent="World"]
+position = Vector2(1992, 872)
+script = ExtResource("prop")
+region = Rect2(96, 5824, 16, 16)
+flat = true
+
+[node name="Clots153" type="Node2D" parent="World"]
+position = Vector2(1272, 568)
+script = ExtResource("prop")
+region = Rect2(96, 5824, 16, 16)
+flat = true
+
+[node name="Clots154" type="Node2D" parent="World"]
+position = Vector2(1352, 712)
+script = ExtResource("prop")
+region = Rect2(96, 5824, 16, 16)
+flat = true
+
+[node name="Clots155" type="Node2D" parent="World"]
+position = Vector2(1240, 744)
+script = ExtResource("prop")
+region = Rect2(96, 5824, 16, 16)
+flat = true
+
+[node name="Clots156" type="Node2D" parent="World"]
+position = Vector2(1368, 744)
+script = ExtResource("prop")
+region = Rect2(96, 5824, 16, 16)
+flat = true
+
+[node name="Clots157" type="Node2D" parent="World"]
+position = Vector2(984, 616)
+script = ExtResource("prop")
+region = Rect2(96, 5824, 16, 16)
+flat = true
+
+[node name="Clots158" type="Node2D" parent="World"]
+position = Vector2(1432, 616)
+script = ExtResource("prop")
+region = Rect2(96, 5824, 16, 16)
+flat = true
+
+[node name="BloodMotes159" type="Node2D" parent="World"]
+position = Vector2(1400, 605)
+script = ExtResource("prop")
+region = Rect2(112, 5824, 16, 16)
+frames = 1
+glow_radius = 20
+glow_tint = Color(1.0, 0.34999999403954, 0.34999999403954, 1)
+glow_height = 4.0
+
+[node name="BloodMotes160" type="Node2D" parent="World"]
+position = Vector2(1256, 733)
+script = ExtResource("prop")
+region = Rect2(112, 5824, 16, 16)
+frames = 1
+glow_radius = 20
+glow_tint = Color(1.0, 0.34999999403954, 0.34999999403954, 1)
+glow_height = 4.0
+
+[node name="Clots161" type="Node2D" parent="World"]
+position = Vector2(1048, 1624)
+script = ExtResource("prop")
+region = Rect2(96, 5824, 16, 16)
+flat = true
+
+[node name="Clots162" type="Node2D" parent="World"]
+position = Vector2(1320, 1800)
+script = ExtResource("prop")
+region = Rect2(96, 5824, 16, 16)
+flat = true
+
+[node name="Clots163" type="Node2D" parent="World"]
+position = Vector2(1144, 1752)
+script = ExtResource("prop")
+region = Rect2(96, 5824, 16, 16)
+flat = true
+
+[node name="Clots164" type="Node2D" parent="World"]
+position = Vector2(1032, 1800)
+script = ExtResource("prop")
+region = Rect2(96, 5824, 16, 16)
+flat = true
+
+[node name="BloodMotes165" type="Node2D" parent="World"]
+position = Vector2(1240, 1629)
+script = ExtResource("prop")
+region = Rect2(112, 5824, 16, 16)
+frames = 1
+glow_radius = 20
+glow_tint = Color(1.0, 0.34999999403954, 0.34999999403954, 1)
+glow_height = 4.0
+
+[node name="BloodMotes166" type="Node2D" parent="World"]
+position = Vector2(1176, 1757)
+script = ExtResource("prop")
+region = Rect2(112, 5824, 16, 16)
+frames = 1
+glow_radius = 20
+glow_tint = Color(1.0, 0.34999999403954, 0.34999999403954, 1)
+glow_height = 4.0
+
+[node name="BloodMotes167" type="Node2D" parent="World"]
+position = Vector2(344, 1341)
+script = ExtResource("prop")
+region = Rect2(112, 5824, 16, 16)
+frames = 1
+glow_radius = 20
+glow_tint = Color(1.0, 0.34999999403954, 0.34999999403954, 1)
+glow_height = 4.0
+
+[node name="BloodMotes168" type="Node2D" parent="World"]
+position = Vector2(792, 1341)
+script = ExtResource("prop")
+region = Rect2(112, 5824, 16, 16)
+frames = 1
+glow_radius = 20
+glow_tint = Color(1.0, 0.34999999403954, 0.34999999403954, 1)
+glow_height = 4.0
+
+[node name="BloodMotes169" type="Node2D" parent="World"]
+position = Vector2(408, 1501)
+script = ExtResource("prop")
+region = Rect2(112, 5824, 16, 16)
+frames = 1
+glow_radius = 20
+glow_tint = Color(1.0, 0.34999999403954, 0.34999999403954, 1)
+glow_height = 4.0
+
+[node name="BloodMotes170" type="Node2D" parent="World"]
+position = Vector2(520, 1341)
+script = ExtResource("prop")
+region = Rect2(112, 5824, 16, 16)
+frames = 1
+glow_radius = 20
+glow_tint = Color(1.0, 0.34999999403954, 0.34999999403954, 1)
+glow_height = 4.0
+
+[node name="BloodMotes171" type="Node2D" parent="World"]
+position = Vector2(552, 1485)
+script = ExtResource("prop")
+region = Rect2(112, 5824, 16, 16)
+frames = 1
+glow_radius = 20
+glow_tint = Color(1.0, 0.34999999403954, 0.34999999403954, 1)
+glow_height = 4.0
+
+[node name="BloodMotes172" type="Node2D" parent="World"]
+position = Vector2(728, 1613)
+script = ExtResource("prop")
+region = Rect2(112, 5824, 16, 16)
+frames = 1
+glow_radius = 20
+glow_tint = Color(1.0, 0.34999999403954, 0.34999999403954, 1)
+glow_height = 4.0
+
+[node name="Banner1" type="Sprite2D" parent="World"]
+z_index = -1
+position = Vector2(344, 312)
+texture = SubResource("tex_banner0")
+
+[node name="Banner2" type="Sprite2D" parent="World"]
+z_index = -1
+position = Vector2(440, 312)
+texture = SubResource("tex_banner1")
+
+[node name="Banner3" type="Sprite2D" parent="World"]
+z_index = -1
+position = Vector2(1912, 184)
+texture = SubResource("tex_banner2")
+
+[node name="Banner4" type="Sprite2D" parent="World"]
+z_index = -1
+position = Vector2(2008, 184)
+texture = SubResource("tex_banner3")
+
+[node name="Banner5" type="Sprite2D" parent="World"]
+z_index = -1
+position = Vector2(2376, 1336)
+texture = SubResource("tex_banner4")
+
+[node name="Banner6" type="Sprite2D" parent="World"]
+z_index = -1
+position = Vector2(2456, 1336)
+texture = SubResource("tex_banner5")
+
+[node name="Banner7" type="Sprite2D" parent="World"]
+z_index = -1
+position = Vector2(1096, 72)
+texture = SubResource("tex_banner6")
+
+[node name="Banner8" type="Sprite2D" parent="World"]
+z_index = -1
+position = Vector2(1160, 72)
+texture = SubResource("tex_banner7")
+
+[node name="Banner9" type="Sprite2D" parent="World"]
+z_index = -1
+position = Vector2(1256, 72)
+texture = SubResource("tex_banner8")
+
+[node name="Banner10" type="Sprite2D" parent="World"]
+z_index = -1
+position = Vector2(1320, 72)
+texture = SubResource("tex_banner9")
+
+[node name="Pulsekeeper" parent="World" instance=ExtResource("npc")]
+position = Vector2(648, 1416)
+display_name = "Pulsekeeper Odile Thrum"
+sheet_row = 176
+lines = PackedStringArray("Welcome to the Pulsehold. Step in time, please; it's rude not to.", "We came down to hear it beat. Our grandmothers did. Nobody has ever gone back up.")
+
+[node name="Trader" parent="World" instance=ExtResource("npc")]
+position = Vector2(456, 1416)
+display_name = "Hollin Thrum"
+sheet_row = 177
+
+[node name="Child" parent="World" instance=ExtResource("npc")]
+position = Vector2(760, 1464)
+display_name = "Tock"
+sheet_row = 178
+lines = PackedStringArray("I was born on the downbeat. Mum says that's lucky. Ba-dum.", "The Valve opens before it pushes. When the flaps go wide, get out of the way of them.", "The Murmur skips before it shouts. Count the beats; when one is missing, run.")
+
+[node name="StashChest" parent="World" instance=ExtResource("npc")]
+position = Vector2(360, 1480)
+display_name = "Stash"
+prompt = "Open"
+bob = false
+texture = SubResource("tex_StashChest")
+
+[node name="RunStone" parent="World" instance=ExtResource("npc")]
+position = Vector2(1320, 1768)
+display_name = "Forgetting stone"
+prompt = "Touch"
+bob = false
+
+[node name="Camp1" type="Node2D" parent="World"]
+position = Vector2(1032, 1208)
+script = ExtResource("camp")
+members = Array[PackedScene]([ExtResource("enemy_valve_warden"), ExtResource("enemy_pulse_singer")])
+level = 39
+once = true
+spread = 24.0
+
+[node name="Camp2" type="Node2D" parent="World"]
+position = Vector2(1384, 1096)
+script = ExtResource("camp")
+members = Array[PackedScene]([ExtResource("enemy_clot_slinger"), ExtResource("enemy_clot_slinger")])
+level = 39
+once = true
+spread = 24.0
+
+[node name="Camp3" type="Node2D" parent="World"]
+position = Vector2(1064, 1032)
+script = ExtResource("camp")
+members = Array[PackedScene]([ExtResource("enemy_bleeding_vein"), ExtResource("enemy_clotmite"), ExtResource("enemy_clotmite")])
+level = 39
+once = true
+spread = 24.0
+
+[node name="Camp4" type="Node2D" parent="World"]
+position = Vector2(1384, 1288)
+script = ExtResource("camp")
+members = Array[PackedScene]([ExtResource("enemy_pulse_singer"), ExtResource("enemy_clotmite"), ExtResource("enemy_valve_warden")])
+level = 39
+once = true
+spread = 24.0
+
+[node name="Camp5" type="Node2D" parent="World"]
+position = Vector2(280, 968)
+script = ExtResource("camp")
+members = Array[PackedScene]([ExtResource("enemy_bleeding_vein"), ExtResource("enemy_clotmite"), ExtResource("enemy_clotmite")])
+level = 39
+once = true
+spread = 24.0
+
+[node name="Camp6" type="Node2D" parent="World"]
+position = Vector2(520, 808)
+script = ExtResource("camp")
+members = Array[PackedScene]([ExtResource("enemy_valve_warden"), ExtResource("enemy_clot_slinger")])
+level = 39
+once = true
+spread = 24.0
+
+[node name="Camp7" type="Node2D" parent="World"]
+position = Vector2(264, 792)
+script = ExtResource("camp")
+members = Array[PackedScene]([ExtResource("enemy_pulse_singer"), ExtResource("enemy_pulse_singer")])
+level = 39
+once = true
+spread = 24.0
+
+[node name="Camp8" type="Node2D" parent="World"]
+position = Vector2(1736, 1480)
+script = ExtResource("camp")
+members = Array[PackedScene]([ExtResource("enemy_pulse_singer"), ExtResource("enemy_clot_slinger")])
+level = 39
+once = true
+spread = 24.0
+
+[node name="Camp9" type="Node2D" parent="World"]
+position = Vector2(2056, 1480)
+script = ExtResource("camp")
+members = Array[PackedScene]([ExtResource("enemy_bleeding_vein"), ExtResource("enemy_valve_warden")])
+level = 39
+once = true
+spread = 24.0
+
+[node name="Camp10" type="Node2D" parent="World"]
+position = Vector2(1912, 1592)
+script = ExtResource("camp")
+members = Array[PackedScene]([ExtResource("enemy_pulse_singer"), ExtResource("enemy_clotmite"), ExtResource("enemy_clotmite")])
+level = 39
+once = true
+spread = 24.0
+
+[node name="Camp11" type="Node2D" parent="World"]
+position = Vector2(1816, 760)
+script = ExtResource("camp")
+members = Array[PackedScene]([ExtResource("enemy_pulsecaller"), ExtResource("enemy_valve_warden")])
+level = 39
+once = true
+spread = 24.0
+
+[node name="Camp12" type="Node2D" parent="World"]
+position = Vector2(2104, 760)
+script = ExtResource("camp")
+members = Array[PackedScene]([ExtResource("enemy_clot_slinger"), ExtResource("enemy_pulse_singer")])
+level = 39
+once = true
+spread = 24.0
+
+[node name="Camp13" type="Node2D" parent="World"]
+position = Vector2(1848, 904)
+script = ExtResource("camp")
+members = Array[PackedScene]([ExtResource("enemy_bleeding_vein"), ExtResource("enemy_clotmite"), ExtResource("enemy_clotmite")])
+level = 39
+once = true
+spread = 24.0
+
+[node name="Camp14" type="Node2D" parent="World"]
+position = Vector2(2088, 920)
+script = ExtResource("camp")
+members = Array[PackedScene]([ExtResource("enemy_valve_warden"), ExtResource("enemy_clot_slinger")])
+level = 39
+once = true
+spread = 24.0
+
+[node name="Camp15" type="Node2D" parent="World"]
+position = Vector2(1064, 680)
+script = ExtResource("camp")
+members = Array[PackedScene]([ExtResource("enemy_pulsecaller"), ExtResource("enemy_pulse_singer")])
+level = 39
+once = true
+spread = 24.0
+
+[node name="Camp16" type="Node2D" parent="World"]
+position = Vector2(1368, 664)
+script = ExtResource("camp")
+members = Array[PackedScene]([ExtResource("enemy_valve_warden"), ExtResource("enemy_clot_slinger")])
+level = 39
+once = true
+spread = 24.0
+
+[node name="Camp17" type="Node2D" parent="World"]
+position = Vector2(392, 664)
+script = ExtResource("camp")
+members = Array[PackedScene]([ExtResource("enemy_valve_warden"), ExtResource("enemy_clotmite")])
+level = 39
+once = true
+spread = 24.0
+route = PackedVector2Array(392, 712, 392, 616)
+
+[node name="Camp18" type="Node2D" parent="World"]
+position = Vector2(1608, 536)
+script = ExtResource("camp")
+members = Array[PackedScene]([ExtResource("enemy_clot_slinger"), ExtResource("enemy_clotmite")])
+level = 39
+once = true
+spread = 24.0
+route = PackedVector2Array(1608, 616, 1608, 456)
+
+[node name="Camp19" type="Node2D" parent="World"]
+position = Vector2(1608, 1128)
+script = ExtResource("camp")
+members = Array[PackedScene]([ExtResource("enemy_valve_warden"), ExtResource("enemy_pulse_singer")])
+level = 39
+once = true
+spread = 24.0
+route = PackedVector2Array(1544, 1128, 1736, 1128)
+
+[node name="Camp20" type="Node2D" parent="World"]
+position = Vector2(744, 1048)
+script = ExtResource("camp")
+members = Array[PackedScene]([ExtResource("enemy_clot_slinger"), ExtResource("enemy_clotmite")])
+level = 39
+once = true
+spread = 24.0
+route = PackedVector2Array(680, 1048, 840, 1048)
+
+[node name="Camp21" type="Node2D" parent="World"]
+position = Vector2(1960, 568)
+script = ExtResource("camp")
+members = Array[PackedScene]([ExtResource("enemy_pulsecaller"), ExtResource("enemy_pulse_singer")])
+level = 39
+once = true
+spread = 24.0
+route = PackedVector2Array(1960, 616, 1960, 520)
+
+[node name="Vein1" type="Node2D" parent="World"]
+position = Vector2(184, 1000)
+script = ExtResource("gather")
+data = ExtResource("gather_rich_skyiron_vein")
+once = true
+
+[node name="Vein2" type="Node2D" parent="World"]
+position = Vector2(600, 808)
+script = ExtResource("gather")
+data = ExtResource("gather_rich_skyiron_vein")
+once = true
+
+[node name="Vein3" type="Node2D" parent="World"]
+position = Vector2(2136, 1560)
+script = ExtResource("gather")
+data = ExtResource("gather_rich_skyiron_vein")
+once = true
+
+[node name="Vein4" type="Node2D" parent="World"]
+position = Vector2(2184, 728)
+script = ExtResource("gather")
+data = ExtResource("gather_rich_skyiron_vein")
+once = true
+
+[node name="Vein5" type="Node2D" parent="World"]
+position = Vector2(936, 1256)
+script = ExtResource("gather")
+data = ExtResource("gather_rich_skyiron_vein")
+once = true
+
+[node name="ValveRoom" type="Node2D" parent="World"]
+y_sort_enabled = true
+script = ExtResource("lair")
+room_rect = Rect2(192, 320, 384, 240)
+
+[node name="Enemies" type="Node2D" parent="World/ValveRoom"]
+y_sort_enabled = true
+
+[node name="TheValve" parent="World/ValveRoom/Enemies" instance=ExtResource("enemy_the_valve")]
+position = Vector2(392, 408)
+level = 39
+
+[node name="Barriers" type="Node2D" parent="World/ValveRoom"]
+
+
+[node name="Barrier1" parent="World/ValveRoom/Barriers" instance=ExtResource("barrier")]
+position = Vector2(368, 560)
+cells = Vector2i(4, 1)
+
+[node name="Barrier2" parent="World/ValveRoom/Barriers" instance=ExtResource("barrier")]
+position = Vector2(576, 480)
+cells = Vector2i(1, 3)
+
+[node name="OuterWall" type="Node2D" parent="World"]
+y_sort_enabled = true
+script = ExtResource("lair")
+room_rect = Rect2(1760, 192, 400, 256)
+
+[node name="Enemies" type="Node2D" parent="World/OuterWall"]
+y_sort_enabled = true
+
+[node name="TheMurmur" parent="World/OuterWall/Enemies" instance=ExtResource("enemy_the_murmur")]
+position = Vector2(1960, 296)
+level = 39
+
+[node name="Barriers" type="Node2D" parent="World/OuterWall"]
+
+
+[node name="Barrier1" parent="World/OuterWall/Barriers" instance=ExtResource("barrier")]
+position = Vector2(1936, 448)
+cells = Vector2i(4, 1)
+
+[node name="Barrier2" parent="World/OuterWall/Barriers" instance=ExtResource("barrier")]
+position = Vector2(1744, 368)
+cells = Vector2i(1, 3)
+
+[node name="BlockedVein" type="Node2D" parent="World"]
+y_sort_enabled = true
+script = ExtResource("lair")
+room_rect = Rect2(2224, 1344, 368, 256)
+
+[node name="Enemies" type="Node2D" parent="World/BlockedVein"]
+y_sort_enabled = true
+
+[node name="ClotKing" parent="World/BlockedVein/Enemies" instance=ExtResource("enemy_clot_king")]
+position = Vector2(2408, 1448)
+level = 39
+
+[node name="Barriers" type="Node2D" parent="World/BlockedVein"]
+
+
+[node name="Barrier1" parent="World/BlockedVein/Barriers" instance=ExtResource("barrier")]
+position = Vector2(2208, 1456)
+cells = Vector2i(1, 4)
+
+[node name="TopOfHeart" type="Node2D" parent="World"]
+y_sort_enabled = true
+script = ExtResource("lair")
+room_rect = Rect2(928, 80, 560, 320)
+
+[node name="Enemies" type="Node2D" parent="World/TopOfHeart"]
+y_sort_enabled = true
+
+[node name="TheStowaway" parent="World/TopOfHeart/Enemies" instance=ExtResource("enemy_the_stowaway")]
+position = Vector2(1208, 216)
+level = 40
+
+[node name="Barriers" type="Node2D" parent="World/TopOfHeart"]
+
+
+[node name="Barrier1" parent="World/TopOfHeart/Barriers" instance=ExtResource("barrier")]
+position = Vector2(1184, 400)
+cells = Vector2i(4, 1)
+
+[node name="SealGate" type="Node2D" parent="World"]
+position = Vector2(1184, 480)
+script = ExtResource("seal_gate")
+title = "The Heartstrings"
+seals = Array[StringName]([&"the_valve", &"the_murmur", &"clot_king"])
+needed = 2
+cells = Vector2i(4, 1)
+posts = PackedVector2Array(-56, 248, 88, 120, -56, 120)
+
+[node name="WaystoneDarkDoor" type="Node2D" parent="World"]
+position = Vector2(1320, 1672)
+script = ExtResource("waystone")
+id = &"dark_door"
+title = "Pulse Door Waystone"
+known_from_start = true
+
+[node name="WaystoneDarkAtrium" type="Node2D" parent="World"]
+position = Vector2(504, 1544)
+script = ExtResource("waystone")
+id = &"dark_atrium"
+title = "Right Atrium Waystone"
+
+[node name="WaystoneDarkBloodways" type="Node2D" parent="World"]
+position = Vector2(1112, 1272)
+script = ExtResource("waystone")
+id = &"dark_bloodways"
+title = "Bloodways Waystone"
+
+[node name="WaystoneDarkStrings" type="Node2D" parent="World"]
+position = Vector2(1320, 728)
+script = ExtResource("waystone")
+id = &"dark_strings"
+title = "Heartstrings Waystone"
+
+[node name="RightAtriumPlace" type="Node2D" parent="World"]
+position = Vector2(600, 1480)
+script = ExtResource("landmark")
+id = &"right_atrium"
+title = "The Right Atrium"
+radius = 120.0
+
+[node name="Rest" type="Node2D" parent="World"]
+position = Vector2(712, 1544)
+script = ExtResource("rest")
+
+[node name="WaystoneEntrance" parent="World" instance=ExtResource("gate")]
+position = Vector2(1096, 1672)
+target_scene = "res://src/world/overworld/giantsfall.tscn"
+target_spawn = &"FromDark"
+prompt = "Return"
+title = "Waystone: back outside"
+texture = SubResource("tex_WaystoneEntrance")
+frames = 4
+loop = true
+
+[node name="WaystoneDeep" parent="World" instance=ExtResource("gate")]
+position = Vector2(1416, 184)
+target_scene = "res://src/world/overworld/giantsfall.tscn"
+target_spawn = &"FromDark"
+prompt = "Return"
+title = "Waystone: back outside"
+texture = SubResource("tex_WaystoneDeep")
+frames = 4
+loop = true
+unlock_room = NodePath("../TopOfHeart")
+locked_message = "The waystone beats in time with the heart. Something up there is keeping it going."
+
+[node name="Spawns" type="Node2D" parent="."]
+
+
+[node name="Default" type="Marker2D" parent="Spawns"]
+position = Vector2(1208, 1768)
+
+[node name="FromHub" type="Marker2D" parent="Spawns"]
+position = Vector2(1208, 1768)
+
+[node name="WaystoneDarkDoor" type="Marker2D" parent="Spawns"]
+position = Vector2(1320, 1688)
+
+[node name="WaystoneDarkAtrium" type="Marker2D" parent="Spawns"]
+position = Vector2(504, 1560)
+
+[node name="WaystoneDarkBloodways" type="Marker2D" parent="Spawns"]
+position = Vector2(1112, 1288)
+
+[node name="WaystoneDarkStrings" type="Marker2D" parent="Spawns"]
+position = Vector2(1320, 744)
+
+[node name="Projectiles" type="Node2D" parent="."]
+script = ExtResource("pool")
+
+[node name="HUD" parent="." instance=ExtResource("hud")]
+
+
+[node name="InventoryScreen" parent="." instance=ExtResource("inventory")]
+
+
+[node name="ShopScreen" type="CanvasLayer" parent="."]
+script = ExtResource("shop")
+
+[node name="StashScreen" type="CanvasLayer" parent="."]
+script = ExtResource("stash")
+
+[node name="DungeonMapScreen" type="CanvasLayer" parent="."]
+script = ExtResource("dungeon_map")
+

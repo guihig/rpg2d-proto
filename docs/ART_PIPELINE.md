@@ -244,7 +244,7 @@ Slots kept the roles of the old placeholder atlas, so maps and scenes didn't mov
 | row 289 | wine, for its pools |
 | rows 290–295 | their props, nests and floor hazards (`art/barrow.txt`, `art/hall.txt`) |
 | rows 297–298 | the weapons of the Barrow, then of the Hall |
-| rows 299–300 | icons of their armor (`GearLooksOldWar`, `heroes/gear_oldwar.txt`); rows 296 and 301–303 are free |
+| rows 299–300 | icons of their armor (`GearLooksOldWar`, `heroes/gear_oldwar.txt`); row 296 is free; rows 301–302 the Beating Dark's armor icons (`GearLooksDark`, `heroes/gear_dark.txt`), 303 free |
 | rows 304–312 | the Rimelands' ground: snow, lake ice, the Stair's packed snow, storm frost and their plateaus |
 | row 313 | its herbs, potions, hides and fish (`assets/_source/art/rimelands.txt`) |
 | rows 314–316 | icons of its armor (`GearLooksRime`, `heroes/gear_rime.txt`) |
@@ -257,7 +257,7 @@ Slots kept the roles of the old placeholder atlas, so maps and scenes didn't mov
 | rows 344–352 | the Undertide's ground: coral sand, pearl sand, wreck silt, trench ooze and their plateaus |
 | rows 353–357 | its herbs, potions, hides, fish and food, then its weapons (`art/undertide.txt`) |
 | rows 358–361 | icons of its armor (`GearLooksTide`, `heroes/gear_tide.txt`) |
-| rows 362–367 | free |
+| rows 362–367 | the Beating Dark (`art/dark.txt`): props 362–364, the bleeding vein and the floor hazards 365–366, epic weapons 367 |
 | rows 368–376 | the ground of the Unsinkable and the Drain: planks, parquet, tiles, walls and the stair carpet |
 | rows 378–384 | their props, nests and floor hazards (`art/liner.txt`, `art/drain.txt`) |
 | rows 385–386 | their weapons |
@@ -266,7 +266,7 @@ Slots kept the roles of the old placeholder atlas, so maps and scenes didn't mov
 | rows 401–402 | its herbs, potions, hide, silk, shards, fish, seeds and dishes (`art/duskmere.txt`) |
 | rows 403–404 | Behind the Eye's nest (the half thought) and floor hazards (`art/eye.txt`) |
 | row 405 | its weapons |
-| rows 406–407 | free |
+| rows 406–407 | the Beating Dark's ranged and legendary weapons (406); 407 free |
 | rows 408–416 | the ground of the Duskmere's dungeons: `chrysalis` (408–409/413–414, silk floors and waxy walls) and `noonfall` (410–411/415–416, black glass); row 412 their plain tiles |
 | rows 417–423 | the Chrysalis's props, nest and floor hazards (`art/chrysalis.txt`) |
 | row 424 | its weapons |
@@ -293,7 +293,7 @@ Slots kept the roles of the old placeholder atlas, so maps and scenes didn't mov
 | rows 504–511 | Giantsfall's ground: fellgrass (504/509), marrow (505), bonedust (506), veinred (507) and their plateaus (508, 510–511; veinred's is row 184) (`art_terrain.gd`) |
 
 **The atlas is 16×512 = 256×8192 px and must not grow taller** (browsers on many GPUs drop textures past
-8192). New art goes in free rows (277, 301–303, 362–367, 389–391, 406–407 were empty after the coins) or the sheet
+8192). New art goes in free rows (277, 303, 389–391, 407 were empty after the Beating Dark) or the sheet
 widens to 32 columns.
 
 **Homes** (`assets/sprites/home.png`): the three houses, room tiles, furniture and trophy frames, painted by

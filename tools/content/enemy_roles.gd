@@ -302,6 +302,11 @@ const TOUGHNESS: Dictionary[StringName, int] = {
 	&"memory_monk": 10,
 	&"stray_notion": 7,
 	&"half_thought": 14,
+	&"valve_warden": 20,
+	&"clot_slinger": 10,
+	&"pulse_singer": 10,
+	&"clotmite": 7,
+	&"bleeding_vein": 14,
 }
 ## A tougher enemy is worth more XP, by this share of how much longer it lives.
 const TOUGH_XP: float = 0.09
@@ -618,6 +623,15 @@ const ROLES: Dictionary[StringName, int] = {
 	&"old_grudge": MELEE | CASTER,
 	&"the_forgotten": MELEE | CASTER,
 	&"the_last_thought": MELEE | CASTER,
+	&"valve_warden": MELEE,
+	&"clot_slinger": RANGED,
+	&"pulse_singer": CASTER,
+	&"clotmite": MELEE,
+	&"bleeding_vein": CASTER,
+	&"the_valve": MELEE | CASTER,
+	&"the_murmur": MELEE | CASTER,
+	&"clot_king": MELEE | CASTER,
+	&"the_stowaway": MELEE | CASTER,
 }
 ## Enemy id -> what it sounds like (EnemyVoice.MATERIALS): enemy_voices.gd.
 const VOICES: Dictionary[StringName, StringName] = EnemyVoices.VOICES
@@ -676,6 +690,7 @@ const SHOTS: Dictionary[StringName, Array] = {
 	&"bloodmote": ["mote_spurt"],
 	&"splinter_thrower": ["splinter_toss"],
 	&"tear_slinger": ["tear_toss"],
+	&"clot_slinger": ["slinger_clots"],
 }
 
 var _builder: Object

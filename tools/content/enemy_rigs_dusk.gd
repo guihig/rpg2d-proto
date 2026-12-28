@@ -202,4 +202,11 @@ const RIGS: Dictionary = {
 	&"memorymonk":
 	{"kind": "folk", "motes": "vw", "sleeve": "344", "hand": "45", "legs": "3p", "boots": "3p"},
 	&"straynotion": {"kind": "blob"},
+	# The Beating Dark (dark.txt)
+	&"valvewarden": {"kind": "folk", "sleeve": "rRR", "hand": "eE", "legs": "kr", "boots": "kr"},
+	&"clotslinger":
+	{"kind": "folk", "motes": "Rq", "sleeve": "rRR", "hand": "eE", "legs": "kr", "boots": "kr"},
+	&"pulsesinger":
+	{"kind": "folk", "motes": "qE", "sleeve": "900", "hand": "eE", "legs": "rR", "boots": "rR"},
+	&"clotmite": {"kind": "blob"},
 }

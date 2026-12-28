@@ -287,6 +287,12 @@ const PATHS: Array[Dictionary] = [
 		"points": [Vector2(160, 52), Vector2(172, 42), Vector2(184, 36), Vector2(190, 34)],
 		"width": 1.5
 	},
+	# Round to the Heart's door.
+	{
+		"points": [Vector2(190, 34), Vector2(194, 34), Vector2(194, 31)],
+		"width": 1.4,
+		"straight": true
+	},
 ]
 ## The quay.
 const PIERS: Array[Rect2i] = [Rect2i(-22, 9, 33, 3)]
@@ -419,6 +425,15 @@ const ENTRANCES: Array[Dictionary] = [
 		"outside": "FromEye",
 		"title": "Behind the Eye",
 		"house": &"the_eye",
+	},
+	{
+		"name": "DarkEntrance",
+		"cell": Vector2i(194, 29),
+		"scene": "res://src/world/dungeons/dark.tscn",
+		"spawn": "FromHub",
+		"outside": "FromDark",
+		"title": "The Beating Dark",
+		"house": &"the_heart",
 	},
 ]
 
@@ -766,7 +781,7 @@ const CAMPS: Array[Dictionary] = [
 		"night": true
 	},
 	{
-		"cell": Vector2i(195, 37),
+		"cell": Vector2i(188, 23),
 		"members": [&"pulsecaller", &"pulsecaller", &"bloodmote"],
 		"level": 39,
 		"night": true
@@ -820,6 +835,7 @@ const SPAWNS: Dictionary[String, Vector2] = {
 	"Harbor": Vector2(-13, 10),
 	"FromWell": Vector2(24, 88),
 	"FromEye": Vector2(146, -27),
+	"FromDark": Vector2(194, 31),
 }
 const NPCS: Array[Dictionary] = Folk.NPCS
 const PLAYER_START: Vector2 = Vector2(216, 184)

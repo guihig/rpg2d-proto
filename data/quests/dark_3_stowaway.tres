@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_8iifb"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_m3cbc"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="3_dq67b"]
+
+[sub_resource type="Resource" id="Resource_vkujh"]
+script = ExtResource("1_8iifb")
+target = &"the_stowaway"
+label = "The Stowaway"
+
+[resource]
+script = ExtResource("3_dq67b")
+id = &"dark_3_stowaway"
+title = "The Passenger"
+giver = "Pulsekeeper Odile Thrum"
+objectives = Array[ExtResource("1_8iifb")]([SubResource("Resource_vkujh")])
+requires = Array[StringName]([&"dark_2_three"])
+offer_lines = PackedStringArray("It came down with the giant. In it. It\'s been keeping the heart going so it had a ride.", "The giant\'s been dead three hundred years and its heart\'s still beating. That\'s why.", "Let the heart stop. We\'ll be all right. It\'s earned a rest, and so have we.")
+reminder_lines = PackedStringArray("Up the Heartstrings to the Top of the Heart. Mind the sky. It leaks.")
+complete_lines = PackedStringArray("It\'s quiet. I\'ve never heard quiet. It\'s very loud.", "This was in its hands. It was holding on to it like a ticket.")
+reward_gold = 4000
+reward_xp = 14000
+reward_gear_rarity = 4
+reward_gear_tier = 5

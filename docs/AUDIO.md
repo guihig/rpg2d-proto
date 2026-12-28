@@ -63,7 +63,8 @@ playing) and the Drain (`drain`), the Chrysalis (`chrysalis`, a slow waltz in C 
 beat and a clockwork marimba in D minor) the Firebox (`firebox`, a slow forge beat, breathing horns and a
 cello in E minor) and the Marrow Well (`well`, a lullaby in D minor, three to the bar, a humming choir, a harp
 like dripping water and a far-off heartbeat) and Behind the Eye (`eye`, E minor in four: a bell that keeps starting
-the same figure and breaking off, held strings, a cello thinking aloud and a soft ticking pulse).
+the same figure and breaking off, held strings, a cello thinking aloud and a soft ticking pulse) and the Beating Dark (`dark`, C minor at 64: a lub-dub on the drum
+under everything, a cello walking in time, swelling strings and a far bell).
 
 ## Volumes
 `SoundMix` makes the buses in code: Music, Effects, Ambience, and Interface (follows Effects).

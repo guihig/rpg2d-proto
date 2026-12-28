@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="ShopData" format=3]
+
+[ext_resource type="Script" path="res://src/items/shop/shop_data.gd" id="1_h6it2"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_jfa8r"]
+[ext_resource type="Resource" path="res://data/items/plain_arrow.tres" id="3_kf64m"]
+[ext_resource type="Resource" path="res://data/items/barbed_arrow.tres" id="4_7655f"]
+[ext_resource type="Resource" path="res://data/items/marrow_tonic.tres" id="5_n4h6j"]
+[ext_resource type="Resource" path="res://data/items/heartbeat_draught.tres" id="6_hrj2g"]
+[ext_resource type="Resource" path="res://data/items/boiler_draught.tres" id="7_gk1wj"]
+[ext_resource type="Resource" path="res://data/items/salt.tres" id="8_hrj2g"]
+[ext_resource type="Resource" path="res://data/items/flour.tres" id="9_gk1wj"]
+[ext_resource type="Resource" path="res://data/items/egg.tres" id="10_0wyox"]
+[ext_resource type="Resource" path="res://data/items/onion.tres" id="11_cvami"]
+[ext_resource type="Resource" path="res://data/items/spices.tres" id="12_1h0b5"]
+
+[resource]
+script = ExtResource("1_h6it2")
+id = &"dark_trader"
+display_name = "Thrum & Daughter"
+greeting = "Tonics to keep you in time. We take coin; the heart takes everything else."
+stock = Array[ExtResource("2_jfa8r")]([ExtResource("3_kf64m"), ExtResource("4_7655f"), ExtResource("5_n4h6j"), ExtResource("6_hrj2g"), ExtResource("7_gk1wj"), ExtResource("8_hrj2g"), ExtResource("9_gk1wj"), ExtResource("10_0wyox"), ExtResource("11_cvami"), ExtResource("12_1h0b5")])
