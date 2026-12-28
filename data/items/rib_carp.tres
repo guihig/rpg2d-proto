@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="1_4jhjx"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_snqlo"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kyuga"]
+atlas = ExtResource("1_4jhjx")
+region = Rect2(0, 8224, 16, 16)
+
+[resource]
+script = ExtResource("2_snqlo")
+id = &"rib_carp"
+display_name = "Rib Carp"
+icon = SubResource("AtlasTexture_kyuga")
+rarity = 2
+stack_size = 99
+value = 230
+description = "It grows in the rain that stands between the ribs. Bony."

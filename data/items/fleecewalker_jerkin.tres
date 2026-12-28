@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_uq5dm"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_ya8rr"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_bkyx3"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_uixdj"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2s7a3"]
+atlas = ExtResource("2_ya8rr")
+region = Rect2(112, 8288, 16, 16)
+
+[sub_resource type="Resource" id="Resource_c3s54"]
+script = ExtResource("3_bkyx3")
+stat = &"defense"
+flat = 36.0
+
+[sub_resource type="Resource" id="Resource_jm6fp"]
+script = ExtResource("3_bkyx3")
+stat = &"attack"
+flat = 13.0
+
+[sub_resource type="Resource" id="Resource_idtk5"]
+script = ExtResource("3_bkyx3")
+stat = &"max_hp"
+flat = 27.0
+
+[resource]
+script = ExtResource("4_uixdj")
+slot = 5
+modifiers = Array[ExtResource("3_bkyx3")]([SubResource("Resource_c3s54"), SubResource("Resource_jm6fp"), SubResource("Resource_idtk5")])
+affix_pool = ExtResource("1_uq5dm")
+look = &"fleecewalker_jerkin"
+tier = 5
+id = &"fleecewalker_jerkin"
+display_name = "Fleecewalker Jerkin"
+icon = SubResource("AtlasTexture_2s7a3")
+rarity = 2
+value = 300
+description = "Gristlehound hide outside, fleece inside, you in the middle."

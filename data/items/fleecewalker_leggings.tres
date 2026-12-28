@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_03r7k"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_fuyaq"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_cq077"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_uv2vl"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_floh0"]
+atlas = ExtResource("2_fuyaq")
+region = Rect2(128, 8288, 16, 16)
+
+[sub_resource type="Resource" id="Resource_s75yl"]
+script = ExtResource("3_cq077")
+stat = &"defense"
+flat = 22.0
+
+[sub_resource type="Resource" id="Resource_icbeu"]
+script = ExtResource("3_cq077")
+stat = &"attack"
+flat = 9.0
+
+[sub_resource type="Resource" id="Resource_msew5"]
+script = ExtResource("3_cq077")
+stat = &"crit_chance"
+flat = 0.027
+
+[resource]
+script = ExtResource("4_uv2vl")
+slot = 7
+modifiers = Array[ExtResource("3_cq077")]([SubResource("Resource_s75yl"), SubResource("Resource_icbeu"), SubResource("Resource_msew5")])
+affix_pool = ExtResource("1_03r7k")
+look = &"fleecewalker_leggings"
+tier = 5
+id = &"fleecewalker_leggings"
+display_name = "Fleecewalker Leggings"
+icon = SubResource("AtlasTexture_floh0")
+rarity = 2
+value = 300
+description = "Soft as the moor and quieter."

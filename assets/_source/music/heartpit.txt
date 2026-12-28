@@ -1,0 +1,40 @@
+# Heartpit and the Skullcap: red ground over a heart that beats about once a day, and the
+# cold brow above it where the last thought is kept
+bpm 58
+beats 4
+room 0.85 0.45
+play I A B A C
+voice beat kit vol=-12
+voice low bass vol=-11 oct=1
+voice drone cello vol=-15 oct=2
+voice pad choir vol=-18 pan=0.1 fold=c3
+voice lead horn vol=-14 pan=0.15 echo=0.4
+
+part I
+chords Cm | Cm | Ab | G
+beat@.5 k! - k, - - - - - | k! - k, - - - - -
+low@4 ~ 1
+
+part A
+chords Cm | Ab | Fm | G | Cm | Eb | Fm | G
+beat@.5 k! - k, - - - - - | k! - k, - - - - -
+low@4 ~ 1
+drone@4 ~ 1+5
+pad@4 ~ 1+3+5
+lead c4*4 | eb4*2 c4*2 | f4*3 ab4 | g4*4 | c5*2 bb4 g4 | eb4*4 | f4 ab4 c5 f4 | g4*4
+
+part B
+chords Ab | Eb | Fm | Cm | Ab | Eb | Db | G
+beat@.5 k! - k, - - - - - | k! - k, - s, - - -
+low@4 ~ 1
+drone@4 ~ 1+5
+pad@4 ~ 1+3+5
+lead -*2 c5 eb5 | bb4*4 | -*2 ab4 c5 | g4*4 | -*2 eb5 f5 | g5*2 eb5*2 | f5 db5 ab4 f4 | g4*4
+
+part C
+chords Fm | Cm | Db | G | Fm | Cm | Ab | G
+beat@.5 k! - k, - - - - - | - - - - - - - -
+low@4 ~ 1
+drone@4 ~ 1+5
+pad@4 ~ 1+3+5
+lead f4*4 | eb4*2 c4*2 | db4*4 | b3*4 | f4 ab4 c5*2 | eb5*2 c5*2 | ab4 g4 f4 eb4 | d4*4

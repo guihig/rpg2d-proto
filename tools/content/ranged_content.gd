@@ -279,7 +279,7 @@ const LOOKS: Dictionary[StringName, Array] = {
 	&"sounding": ["speaker_sounding", "speaker_ping"],
 	&"aurora": ["timekeeper_hands", "weaver_curtain", "weaver_bolt", "clock_hands"],
 	&"feather": ["crow_feathers"],
-	&"crow": ["caller_caw", "caller_murder"],
+	&"crow": ["caller_caw", "caller_murder", "crow_caw"],
 	&"regalia":
 	[
 		"sides_argument",
@@ -335,7 +335,16 @@ const LOOKS: Dictionary[StringName, Array] = {
 		"attempt_crumble"
 	],
 	&"bone":
-	["tally_salute", "war_spears", "piper_scale", "choir_chord", "hunger_teeth", "pike_teeth"],
+	[
+		"tally_salute",
+		"war_spears",
+		"piper_scale",
+		"choir_chord",
+		"hunger_teeth",
+		"pike_teeth",
+		"setter_splints",
+		"setter_chip"
+	],
 	&"frost":
 	[
 		"breather_sigh",
@@ -391,7 +400,10 @@ const LOOKS: Dictionary[StringName, Array] = {
 		"threadmother_fan",
 		"threadmother_ring",
 		"widow_spinning",
-		"widow_thread"
+		"widow_thread",
+		"wisp_drift",
+		"sleeper_murmur",
+		"sleeper_sigh"
 	],
 	&"star":
 	[
@@ -432,7 +444,9 @@ const LOOKS: Dictionary[StringName, Array] = {
 		"noon_rays",
 		"noon_corona",
 		"noon_unwinding",
-		"prism_split"
+		"prism_split",
+		"keeper_notion",
+		"keeper_whisper"
 	],
 	&"harpoon":
 	[
@@ -554,7 +568,8 @@ const LOOKS: Dictionary[StringName, Array] = {
 	],
 	&"limeflake": ["limescale_flakes", "limescale_kettle"],
 	&"oddment": ["tangle_lost_things", "tangle_shake"],
-	&"wine": ["courtier_toast", "sippet_spit", "sippet_refill"],
+	&"wine":
+	["courtier_toast", "sippet_spit", "sippet_refill", "mote_spurt", "pulse_beat", "pulse_throb"],
 	&"honey": ["sot_spit", "bear_shake", "bear_roar"],
 	&"cog":
 	[

@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="FishingData" format=3]
+
+[ext_resource type="Resource" path="res://data/items/delvers_pack.tres" id="1_eobk8"]
+[ext_resource type="Resource" path="res://data/items/spinel.tres" id="2_gyf0m"]
+[ext_resource type="Resource" path="res://data/items/socket_trout.tres" id="3_suxbg"]
+[ext_resource type="Script" path="res://src/items/fishing/fish_kind.gd" id="4_a3f7t"]
+[ext_resource type="Script" path="res://src/items/fishing/fishing_data.gd" id="5_rgwao"]
+
+[resource]
+script = ExtResource("5_rgwao")
+fight_chance = 0.25
+strength = 2.7
+gold = Vector2i(150, 290)
+bag = ExtResource("1_eobk8")
+id = &"fish_sockettrout"
+display_name = "Socket Trout"
+verb = "Fish"
+item = ExtResource("3_suxbg")
+max_yield = 1
+skill = &"fishing"
+skill_level = 34
+xp = 660
+tool = &"rod"
+gem = ExtResource("2_gyf0m")

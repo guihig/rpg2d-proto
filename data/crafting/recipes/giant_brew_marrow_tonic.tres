@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_n0sfh"]
+[ext_resource type="Resource" path="res://data/items/marrowcap.tres" id="2_5bfqd"]
+[ext_resource type="Resource" path="res://data/items/giant_marrow.tres" id="3_6cvnd"]
+[ext_resource type="Resource" path="res://data/items/marrow_tonic.tres" id="4_g5j5d"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="5_daf68"]
+
+[sub_resource type="Resource" id="Resource_2vgl8"]
+script = ExtResource("1_n0sfh")
+item = ExtResource("2_5bfqd")
+count = 3
+
+[sub_resource type="Resource" id="Resource_cc52w"]
+script = ExtResource("1_n0sfh")
+item = ExtResource("3_6cvnd")
+
+[resource]
+script = ExtResource("5_daf68")
+id = &"giant_brew_marrow_tonic"
+output = ExtResource("4_g5j5d")
+output_count = 2
+ingredients = Array[ExtResource("1_n0sfh")]([SubResource("Resource_2vgl8"), SubResource("Resource_cc52w")])
+gold_cost = 520
+skill = &"alchemy"
+skill_level = 33
+xp = 1380

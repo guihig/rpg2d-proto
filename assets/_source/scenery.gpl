@@ -861,3 +861,57 @@ Columns: 6
  76  36  30	firebox7
 104  52  40	firebox8
 140  76  52	firebox9
+ 40  44  28	fellgrass0
+ 70  76  42	fellgrass1
+104 108  58	fellgrass2
+140 140  78	fellgrass3
+176 170 104	fellgrass4
+212 204 140	fellgrass5
+ 44  22  32	marrow0
+ 78  40  52	marrow1
+114  60  70	marrow2
+150  86  90	marrow3
+186 118 114	marrow4
+220 158 146	marrow5
+ 70  64  72	bonedust0
+116 108 110	bonedust1
+160 152 146	bonedust2
+196 188 174	bonedust3
+222 216 198	bonedust4
+244 240 224	bonedust5
+ 30  10  16	veinred0
+ 58  18  26	veinred1
+ 88  28  36	veinred2
+120  40  46	veinred3
+156  60  58	veinred4
+196  92  80	veinred5
+ 48  42  50	ribrock0
+ 92  84  86	ribrock1
+138 128 122	ribrock2
+178 168 152	ribrock3
+210 200 180	ribrock4
+236 230 212	ribrock5
+ 26   8  14	veinrock0
+ 52  18  26	veinrock1
+ 80  30  38	veinrock2
+110  46  50	veinrock3
+142  68  64	veinrock4
+178  98  88	veinrock5
+ 34  24  20	giantbark0
+ 62  44  34	giantbark1
+ 92  66  48	giantbark2
+124  92  66	giantbark3
+158 122  88	giantbark4
+192 156 116	giantbark5
+ 28  30  52	dreamleaf0
+ 52  54  90	dreamleaf1
+ 84  82 128	dreamleaf2
+122 116 164	dreamleaf3
+164 156 196	dreamleaf4
+206 200 226	dreamleaf5
+ 52  20  28	flesh0
+ 98  40  48	flesh1
+146  66  70	flesh2
+186 100  96	flesh3
+218 140 128	flesh4
+242 186 168	flesh5

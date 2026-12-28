@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_kycb2"]
+[ext_resource type="Resource" path="res://data/items/skyiron_bar.tres" id="2_80wl7"]
+[ext_resource type="Resource" path="res://data/items/giant_marrow.tres" id="3_dvep6"]
+[ext_resource type="Resource" path="res://data/items/spinel.tres" id="4_je665"]
+[ext_resource type="Resource" path="res://data/items/meteor_bow.tres" id="5_xhdjy"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_m6vvf"]
+
+[sub_resource type="Resource" id="Resource_jwrkb"]
+script = ExtResource("1_kycb2")
+item = ExtResource("2_80wl7")
+count = 4
+
+[sub_resource type="Resource" id="Resource_7hv56"]
+script = ExtResource("1_kycb2")
+item = ExtResource("3_dvep6")
+count = 2
+
+[sub_resource type="Resource" id="Resource_8bl2l"]
+script = ExtResource("1_kycb2")
+item = ExtResource("4_je665")
+
+[resource]
+script = ExtResource("6_m6vvf")
+id = &"giant_meteor_bow"
+output = ExtResource("5_xhdjy")
+ingredients = Array[ExtResource("1_kycb2")]([SubResource("Resource_jwrkb"), SubResource("Resource_7hv56"), SubResource("Resource_8bl2l")])
+gold_cost = 5200
+skill_level = 38
+xp = 5200

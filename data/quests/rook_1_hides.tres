@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_u4mxy"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_bp07h"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="3_fof2h"]
+
+[sub_resource type="Resource" id="Resource_heu8r"]
+script = ExtResource("1_u4mxy")
+kind = 1
+target = &"gristle_hide"
+count = 4
+label = "Gristlehound hides"
+
+[sub_resource type="Resource" id="Resource_djmtb"]
+script = ExtResource("1_u4mxy")
+kind = 1
+target = &"ram_fleece"
+count = 3
+label = "Ram fleeces"
+
+[resource]
+script = ExtResource("3_fof2h")
+id = &"rook_1_hides"
+title = "Gristle and Fleece"
+giver = "Tanner Rook"
+objectives = Array[ExtResource("1_u4mxy")]([SubResource("Resource_heu8r"), SubResource("Resource_djmtb")])
+offer_lines = PackedStringArray("The gristlehounds of the moor and the rams of the brow: that\'s leather, up here.", "Four hides and three fleeces. Skinning 31 for the hounds, 34 for the rams.")
+reminder_lines = PackedStringArray("Four gristlehound hides from Marrowmoor, three ram fleeces from the Skullcap.")
+complete_lines = PackedStringArray("Now that\'s a coat. The wind on the brow can keep trying.")
+reward_gold = 1500
+reward_xp = 4800
+reward_gear_rarity = 2
+reward_gear_tier = 5

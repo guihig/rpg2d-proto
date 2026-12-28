@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="1_25avo"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_vkmfh"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_06li6"]
+atlas = ExtResource("1_25avo")
+region = Rect2(32, 8224, 16, 16)
+
+[resource]
+script = ExtResource("2_vkmfh")
+id = &"socket_trout"
+display_name = "Socket Trout"
+icon = SubResource("AtlasTexture_06li6")
+rarity = 3
+stack_size = 99
+value = 340
+description = "From the dark water of the Eye. It looks back at you."

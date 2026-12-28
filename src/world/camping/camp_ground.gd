@@ -7,7 +7,16 @@ extends RefCounted
 
 ## Ground cover you can stand a tent on; roads, floors and shores have none.
 const COVERS: Array[String] = [
-	"Grass", "Sand", "Turf", "Jungle", "Auburn", "Snow", "Coralsand", "Blacksand", "Verdigris"
+	"Grass",
+	"Sand",
+	"Turf",
+	"Jungle",
+	"Auburn",
+	"Snow",
+	"Coralsand",
+	"Blacksand",
+	"Verdigris",
+	"Fellgrass"
 ]
 ## Layers with nothing in them where a camp stands.
 const SOLID: Array[String] = ["Cliff", "Plateau", "Pier", "Blockers", "Torches", "Cobbles", "Water"]

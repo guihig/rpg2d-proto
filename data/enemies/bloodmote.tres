@@ -1,0 +1,37 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Resource" path="res://data/loot_tables/bloodmote.tres" id="1_q0qjj"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_bew7e"]
+[ext_resource type="Resource" path="res://data/patterns/mote_spurt.tres" id="3_bew7e"]
+[ext_resource type="Script" path="res://src/entities/enemies/enemy_data.gd" id="3_blmvt"]
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="4_pe6cj"]
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="5_ub1k5"]
+
+[sub_resource type="Resource" id="Resource_f6jug"]
+script = ExtResource("5_ub1k5")
+max_hp = 1520
+attack = 28
+defense = 14
+move_speed = 48.0
+crit_chance = 0.0
+
+[resource]
+script = ExtResource("3_blmvt")
+id = &"bloodmote"
+display_name = "Bloodmote"
+roles = 2
+voice = &"spirit"
+stats = SubResource("Resource_f6jug")
+xp = 179
+skill_xp_scale = 0.1
+level = 38
+loot_table = ExtResource("1_q0qjj")
+gold_min = 38
+gold_max = 66
+gold_chance = 0.5
+aggro_range = 165.0
+leash_range = 275.0
+attack_range = 140.0
+attack_cooldown = 1.8
+preferred_distance = 92.0
+patterns = Array[ExtResource("2_bew7e")]([ExtResource("3_bew7e")])

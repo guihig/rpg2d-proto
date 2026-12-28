@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_15lp5"]
+[ext_resource type="Resource" path="res://data/items/obdurite_bar.tres" id="2_db4d2"]
+[ext_resource type="Resource" path="res://data/items/giant_bone.tres" id="3_cugb8"]
+[ext_resource type="Resource" path="res://data/items/skyiron_bar.tres" id="4_svlyb"]
+[ext_resource type="Resource" path="res://data/items/ribcutter.tres" id="5_wifor"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_12crt"]
+
+[sub_resource type="Resource" id="Resource_eyh3a"]
+script = ExtResource("1_15lp5")
+item = ExtResource("2_db4d2")
+count = 3
+
+[sub_resource type="Resource" id="Resource_yoem4"]
+script = ExtResource("1_15lp5")
+item = ExtResource("3_cugb8")
+count = 6
+
+[sub_resource type="Resource" id="Resource_hajeu"]
+script = ExtResource("1_15lp5")
+item = ExtResource("4_svlyb")
+
+[resource]
+script = ExtResource("6_12crt")
+id = &"giant_ribcutter"
+output = ExtResource("5_wifor")
+ingredients = Array[ExtResource("1_15lp5")]([SubResource("Resource_eyh3a"), SubResource("Resource_yoem4"), SubResource("Resource_hajeu")])
+gold_cost = 3000
+skill_level = 35
+xp = 3600

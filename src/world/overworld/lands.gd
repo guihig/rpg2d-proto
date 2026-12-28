@@ -48,7 +48,7 @@ const ALL: Dictionary[StringName, Dictionary] = {
 		"port": "Vinewharf",
 		"levels": Vector2i(4, 16),
 		"chart": Vector2(210, 36),
-		"near": [&"skerrows", &"russet_marches", &"rimelands", &"undertide"],
+		"near": [&"skerrows", &"russet_marches", &"rimelands", &"undertide", &"giantsfall"],
 	},
 	&"amberlands":
 	{
@@ -88,7 +88,7 @@ const ALL: Dictionary[StringName, Dictionary] = {
 		"port": "Hangwater",
 		"levels": Vector2i(16, 29),
 		"chart": Vector2(250, 94),
-		"near": [&"greenmaw", &"amberlands", &"brass_reach"],
+		"near": [&"greenmaw", &"amberlands", &"brass_reach", &"giantsfall"],
 	},
 	&"duskmere":
 	{
@@ -108,7 +108,17 @@ const ALL: Dictionary[StringName, Dictionary] = {
 		"port": "Tinwhistle",
 		"levels": Vector2i(25, 37),
 		"chart": Vector2(196, 90),
-		"near": [&"undertide", &"duskmere"],
+		"near": [&"undertide", &"duskmere", &"giantsfall"],
+	},
+	&"giantsfall":
+	{
+		"name": "Giantsfall",
+		"scene": "res://src/world/overworld/giantsfall.tscn",
+		"picture": "res://assets/sprites/world_map_giantsfall.png",
+		"port": "Knucklebay",
+		"levels": Vector2i(28, 40),
+		"chart": Vector2(266, 30),
+		"near": [&"greenmaw", &"undertide", &"brass_reach"],
 	},
 	&"midwater":
 	{

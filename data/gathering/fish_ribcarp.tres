@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="FishingData" format=3]
+
+[ext_resource type="Resource" path="res://data/items/delvers_pack.tres" id="1_gk002"]
+[ext_resource type="Resource" path="res://data/items/spinel.tres" id="2_xud7s"]
+[ext_resource type="Resource" path="res://data/items/rib_carp.tres" id="3_eay0t"]
+[ext_resource type="Script" path="res://src/items/fishing/fish_kind.gd" id="4_kd5wk"]
+[ext_resource type="Script" path="res://src/items/fishing/fishing_data.gd" id="5_55ecc"]
+
+[resource]
+script = ExtResource("5_55ecc")
+fight_chance = 0.2
+strength = 2.3
+gold = Vector2i(150, 290)
+bag = ExtResource("1_gk002")
+id = &"fish_ribcarp"
+display_name = "Rib Carp"
+verb = "Fish"
+item = ExtResource("3_eay0t")
+max_yield = 1
+skill = &"fishing"
+skill_level = 28
+xp = 470
+tool = &"rod"
+gem = ExtResource("2_xud7s")

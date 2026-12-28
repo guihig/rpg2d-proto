@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="SpellData" format=3]
+
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="1_elrd0"]
+
+[resource]
+script = ExtResource("1_elrd0")
+id = &"set_the_bone"
+display_name = "Set the Bone"
+kind = 2
+cast_time = 1.9
+cooldown = 9.0
+reach = 145.0
+heal_share = 0.6

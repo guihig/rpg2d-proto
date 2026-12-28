@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="LootTable" format=3]
 
 [ext_resource type="Script" path="res://src/items/loot_entry.gd" id="1_27khc"]
-[ext_resource type="Resource" path="res://data/loot_tables/potions_brass.tres" id="2_pp4h5"]
+[ext_resource type="Resource" path="res://data/loot_tables/potions_giant.tres" id="2_pp4h5"]
 [ext_resource type="Resource" path="res://data/loot_tables/gear_brass.tres" id="3_ob1qm"]
 [ext_resource type="Resource" path="res://data/items/kettleroot.tres" id="4_si0vx"]
 [ext_resource type="Resource" path="res://data/items/spirit_shard.tres" id="5_yuqdp"]

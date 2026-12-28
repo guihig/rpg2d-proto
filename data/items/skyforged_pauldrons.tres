@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_pemxi"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_n8p0p"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_yumxb"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_bgxo7"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_neimd"]
+atlas = ExtResource("2_n8p0p")
+region = Rect2(16, 8304, 16, 16)
+
+[sub_resource type="Resource" id="Resource_tj8bg"]
+script = ExtResource("3_yumxb")
+stat = &"defense"
+flat = 31.0
+
+[sub_resource type="Resource" id="Resource_k5jda"]
+script = ExtResource("3_yumxb")
+stat = &"attack"
+flat = 10.0
+
+[sub_resource type="Resource" id="Resource_vefa8"]
+script = ExtResource("3_yumxb")
+stat = &"max_hp"
+flat = 27.0
+
+[resource]
+script = ExtResource("4_bgxo7")
+slot = 4
+modifiers = Array[ExtResource("3_yumxb")]([SubResource("Resource_tj8bg"), SubResource("Resource_k5jda"), SubResource("Resource_vefa8")])
+affix_pool = ExtResource("1_pemxi")
+look = &"skyforged_pauldrons"
+tier = 5
+id = &"skyforged_pauldrons"
+display_name = "Skyforged Pauldrons"
+icon = SubResource("AtlasTexture_neimd")
+rarity = 3
+value = 750
+description = "Each one hums a little, like a star a long way off."

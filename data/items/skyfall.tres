@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_5f1jk"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_c5hlk"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_0iuja"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_p62t2"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5bigr"]
+atlas = ExtResource("2_c5hlk")
+region = Rect2(0, 8272, 16, 16)
+
+[sub_resource type="Resource" id="Resource_ic7a2"]
+script = ExtResource("3_0iuja")
+stat = &"attack"
+flat = 62.0
+
+[sub_resource type="Resource" id="Resource_gf7ce"]
+script = ExtResource("3_0iuja")
+stat = &"crit_chance"
+flat = 0.08
+
+[sub_resource type="Resource" id="Resource_h1f2h"]
+script = ExtResource("3_0iuja")
+stat = &"max_hp"
+flat = 37.0
+
+[resource]
+script = ExtResource("4_p62t2")
+weapon_type = &"sword"
+modifiers = Array[ExtResource("3_0iuja")]([SubResource("Resource_ic7a2"), SubResource("Resource_gf7ce"), SubResource("Resource_h1f2h")])
+affix_pool = ExtResource("1_5f1jk")
+tier = 5
+id = &"skyfall"
+display_name = "Skyfall"
+icon = SubResource("AtlasTexture_5bigr")
+rarity = 3
+value = 750
+description = "Forged of skyiron. Swing it and it tries to finish falling."

@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_aa1oy"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_f37l1"]
+[ext_resource type="Resource" path="res://data/items/boiler_draught.tres" id="3_v8k1k"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="4_nnc3p"]
+
+[sub_resource type="Resource" id="Resource_laqqa"]
+script = ExtResource("1_aa1oy")
+kind = 1
+target = &"browmoss"
+count = 5
+label = "Browmoss"
+
+[resource]
+script = ExtResource("4_nnc3p")
+id = &"nell_3_browmoss"
+title = "Almost a Thought"
+giver = "Herbwife Nell"
+objectives = Array[ExtResource("1_aa1oy")]([SubResource("Resource_laqqa")])
+requires = Array[StringName]([&"nell_2_marrowcap"])
+offer_lines = PackedStringArray("Up on the brow there\'s a grey moss that smells of a thought you almost had.", "The thoughtkeepers scrape it off. I\'d like some before they\'ve scraped it all.", "Five. Herbalism 34. And if you have the thought, don\'t tell anyone.")
+reminder_lines = PackedStringArray("Five browmoss from the Skullcap. Herbalism 34.")
+complete_lines = PackedStringArray("...Oh. I nearly had it. Never mind. Put it in a draught; it keeps the wits sharp.")
+reward_gold = 1500
+reward_xp = 4800
+reward_items = Array[ExtResource("2_f37l1")]([ExtResource("3_v8k1k")])
+reward_gear_rarity = 2
+reward_gear_tier = 5

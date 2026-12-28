@@ -1,522 +1,535 @@
 [gd_resource type="Resource" script_class="HomeCatalog" format=3]
 
-[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_xgjq1"]
-[ext_resource type="Script" path="res://src/home/furniture_data.gd" id="2_ougjy"]
-[ext_resource type="Resource" path="res://data/items/timber.tres" id="3_r8qrc"]
-[ext_resource type="Texture2D" path="res://assets/sprites/home.png" id="4_6aic3"]
-[ext_resource type="Resource" path="res://data/items/stone.tres" id="5_fuk2l"]
-[ext_resource type="Resource" path="res://data/items/iron_bar.tres" id="6_5ldtt"]
-[ext_resource type="Script" path="res://src/home/home_plot_data.gd" id="7_n82v2"]
-[ext_resource type="Resource" path="res://data/crafting/haven_cauldron.tres" id="8_n66nk"]
-[ext_resource type="Resource" path="res://data/crafting/haven_forge.tres" id="9_lp1c4"]
-[ext_resource type="Resource" path="res://data/crafting/haven_workbench.tres" id="10_nuaau"]
-[ext_resource type="Resource" path="res://data/crafting/skerry_cauldron.tres" id="11_ygic7"]
-[ext_resource type="Resource" path="res://data/crafting/skerry_forge.tres" id="12_cgx56"]
-[ext_resource type="Resource" path="res://data/crafting/skerry_workbench.tres" id="13_vmhjm"]
-[ext_resource type="Resource" path="res://data/crafting/midwater_cauldron.tres" id="14_wgkbc"]
-[ext_resource type="Resource" path="res://data/crafting/midwater_forge.tres" id="15_h46p0"]
-[ext_resource type="Resource" path="res://data/crafting/midwater_workbench.tres" id="16_dntpm"]
-[ext_resource type="Resource" path="res://data/crafting/amber_cauldron.tres" id="17_uq57h"]
-[ext_resource type="Resource" path="res://data/crafting/amber_forge.tres" id="18_fvog1"]
-[ext_resource type="Resource" path="res://data/crafting/amber_workbench.tres" id="19_g62bv"]
-[ext_resource type="Resource" path="res://data/crafting/maw_cauldron.tres" id="20_bgwwt"]
-[ext_resource type="Resource" path="res://data/crafting/maw_forge.tres" id="21_de5wk"]
-[ext_resource type="Resource" path="res://data/crafting/maw_workbench.tres" id="22_54gsb"]
-[ext_resource type="Resource" path="res://data/crafting/marches_cauldron.tres" id="23_1s08h"]
-[ext_resource type="Resource" path="res://data/crafting/marches_forge.tres" id="24_g2bbp"]
-[ext_resource type="Resource" path="res://data/crafting/marches_workbench.tres" id="25_iktto"]
-[ext_resource type="Resource" path="res://data/crafting/rime_cauldron.tres" id="26_gio6l"]
-[ext_resource type="Resource" path="res://data/crafting/rime_forge.tres" id="27_bayyt"]
-[ext_resource type="Resource" path="res://data/crafting/rime_workbench.tres" id="28_f7mk1"]
-[ext_resource type="Resource" path="res://data/crafting/tide_cauldron.tres" id="29_plcsg"]
-[ext_resource type="Resource" path="res://data/crafting/tide_forge.tres" id="30_7n6hg"]
-[ext_resource type="Resource" path="res://data/crafting/tide_workbench.tres" id="31_grksn"]
-[ext_resource type="Resource" path="res://data/crafting/dusk_cauldron.tres" id="32_tj7i7"]
-[ext_resource type="Resource" path="res://data/crafting/dusk_forge.tres" id="33_rgyvx"]
-[ext_resource type="Resource" path="res://data/crafting/dusk_workbench.tres" id="34_65glr"]
-[ext_resource type="Resource" path="res://data/crafting/brass_cauldron.tres" id="35_g5t07"]
-[ext_resource type="Resource" path="res://data/crafting/brass_forge.tres" id="36_or224"]
-[ext_resource type="Resource" path="res://data/crafting/brass_workbench.tres" id="37_ut3we"]
-[ext_resource type="Script" path="res://src/home/home_room_data.gd" id="38_naa2b"]
-[ext_resource type="Resource" path="res://data/items/steel_bar.tres" id="39_m0h5e"]
-[ext_resource type="Resource" path="res://data/items/garnet.tres" id="40_b0xei"]
-[ext_resource type="Script" path="res://src/home/home_catalog.gd" id="41_753bx"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_6aic3"]
+[ext_resource type="Script" path="res://src/home/furniture_data.gd" id="2_fuk2l"]
+[ext_resource type="Resource" path="res://data/items/timber.tres" id="3_5ldtt"]
+[ext_resource type="Texture2D" path="res://assets/sprites/home.png" id="4_n82v2"]
+[ext_resource type="Resource" path="res://data/items/stone.tres" id="5_n66nk"]
+[ext_resource type="Resource" path="res://data/items/iron_bar.tres" id="6_lp1c4"]
+[ext_resource type="Script" path="res://src/home/home_plot_data.gd" id="7_nuaau"]
+[ext_resource type="Resource" path="res://data/crafting/haven_cauldron.tres" id="8_ygic7"]
+[ext_resource type="Resource" path="res://data/crafting/haven_forge.tres" id="9_cgx56"]
+[ext_resource type="Resource" path="res://data/crafting/haven_workbench.tres" id="10_vmhjm"]
+[ext_resource type="Resource" path="res://data/crafting/skerry_cauldron.tres" id="11_wgkbc"]
+[ext_resource type="Resource" path="res://data/crafting/skerry_forge.tres" id="12_h46p0"]
+[ext_resource type="Resource" path="res://data/crafting/skerry_workbench.tres" id="13_dntpm"]
+[ext_resource type="Resource" path="res://data/crafting/midwater_cauldron.tres" id="14_uq57h"]
+[ext_resource type="Resource" path="res://data/crafting/midwater_forge.tres" id="15_fvog1"]
+[ext_resource type="Resource" path="res://data/crafting/midwater_workbench.tres" id="16_g62bv"]
+[ext_resource type="Resource" path="res://data/crafting/amber_cauldron.tres" id="17_bgwwt"]
+[ext_resource type="Resource" path="res://data/crafting/amber_forge.tres" id="18_de5wk"]
+[ext_resource type="Resource" path="res://data/crafting/amber_workbench.tres" id="19_54gsb"]
+[ext_resource type="Resource" path="res://data/crafting/maw_cauldron.tres" id="20_1s08h"]
+[ext_resource type="Resource" path="res://data/crafting/maw_forge.tres" id="21_g2bbp"]
+[ext_resource type="Resource" path="res://data/crafting/maw_workbench.tres" id="22_iktto"]
+[ext_resource type="Resource" path="res://data/crafting/marches_cauldron.tres" id="23_gio6l"]
+[ext_resource type="Resource" path="res://data/crafting/marches_forge.tres" id="24_bayyt"]
+[ext_resource type="Resource" path="res://data/crafting/marches_workbench.tres" id="25_f7mk1"]
+[ext_resource type="Resource" path="res://data/crafting/rime_cauldron.tres" id="26_plcsg"]
+[ext_resource type="Resource" path="res://data/crafting/rime_forge.tres" id="27_7n6hg"]
+[ext_resource type="Resource" path="res://data/crafting/rime_workbench.tres" id="28_grksn"]
+[ext_resource type="Resource" path="res://data/crafting/tide_cauldron.tres" id="29_tj7i7"]
+[ext_resource type="Resource" path="res://data/crafting/tide_forge.tres" id="30_rgyvx"]
+[ext_resource type="Resource" path="res://data/crafting/tide_workbench.tres" id="31_65glr"]
+[ext_resource type="Resource" path="res://data/crafting/dusk_cauldron.tres" id="32_g5t07"]
+[ext_resource type="Resource" path="res://data/crafting/dusk_forge.tres" id="33_or224"]
+[ext_resource type="Resource" path="res://data/crafting/dusk_workbench.tres" id="34_ut3we"]
+[ext_resource type="Resource" path="res://data/crafting/brass_cauldron.tres" id="35_naa2b"]
+[ext_resource type="Resource" path="res://data/crafting/brass_forge.tres" id="36_m0h5e"]
+[ext_resource type="Resource" path="res://data/crafting/brass_workbench.tres" id="37_b0xei"]
+[ext_resource type="Resource" path="res://data/crafting/giant_cauldron.tres" id="38_753bx"]
+[ext_resource type="Resource" path="res://data/crafting/giant_forge.tres" id="39_avqxx"]
+[ext_resource type="Resource" path="res://data/crafting/giant_workbench.tres" id="40_3mn61"]
+[ext_resource type="Script" path="res://src/home/home_room_data.gd" id="41_y7c8x"]
+[ext_resource type="Resource" path="res://data/items/steel_bar.tres" id="42_4ahsr"]
+[ext_resource type="Resource" path="res://data/items/garnet.tres" id="43_6msif"]
+[ext_resource type="Script" path="res://src/home/home_catalog.gd" id="44_5f8e6"]
 
-[sub_resource type="Resource" id="Resource_xgjq1"]
-script = ExtResource("1_xgjq1")
-item = ExtResource("3_r8qrc")
+[sub_resource type="Resource" id="Resource_6aic3"]
+script = ExtResource("1_6aic3")
+item = ExtResource("3_5ldtt")
 count = 3
 
-[sub_resource type="Resource" id="Resource_ougjy"]
-script = ExtResource("1_xgjq1")
-item = ExtResource("5_fuk2l")
+[sub_resource type="Resource" id="Resource_fuk2l"]
+script = ExtResource("1_6aic3")
+item = ExtResource("5_n66nk")
 count = 2
 
-[sub_resource type="Resource" id="Resource_avqxx"]
-script = ExtResource("1_xgjq1")
-item = ExtResource("3_r8qrc")
+[sub_resource type="Resource" id="Resource_cocv3"]
+script = ExtResource("1_6aic3")
+item = ExtResource("3_5ldtt")
 count = 3
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_3mn61"]
-atlas = ExtResource("4_6aic3")
+[sub_resource type="AtlasTexture" id="AtlasTexture_vfj46"]
+atlas = ExtResource("4_n82v2")
 region = Rect2(0, 224, 32, 28)
 
-[sub_resource type="Resource" id="Resource_y7c8x"]
-script = ExtResource("2_ougjy")
+[sub_resource type="Resource" id="Resource_w5tep"]
+script = ExtResource("2_fuk2l")
 id = &"table"
 display_name = "Table"
 description = "Comes with two apples. The apples are painted."
-cost = Array[ExtResource("1_xgjq1")]([SubResource("Resource_avqxx")])
+cost = Array[ExtResource("1_6aic3")]([SubResource("Resource_cocv3")])
 gold = 15
-picture = SubResource("AtlasTexture_3mn61")
+picture = SubResource("AtlasTexture_vfj46")
 ground = Rect2(-15, -15, 30, 15)
 
-[sub_resource type="Resource" id="Resource_4ahsr"]
-script = ExtResource("1_xgjq1")
-item = ExtResource("3_r8qrc")
+[sub_resource type="Resource" id="Resource_a62fh"]
+script = ExtResource("1_6aic3")
+item = ExtResource("3_5ldtt")
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_6msif"]
-atlas = ExtResource("4_6aic3")
+[sub_resource type="AtlasTexture" id="AtlasTexture_yik81"]
+atlas = ExtResource("4_n82v2")
 region = Rect2(32, 224, 16, 24)
 
-[sub_resource type="Resource" id="Resource_5f8e6"]
-script = ExtResource("2_ougjy")
+[sub_resource type="Resource" id="Resource_n7weo"]
+script = ExtResource("2_fuk2l")
 id = &"chair"
 display_name = "Chair"
 description = "For sitting. For putting coats on, mostly."
-cost = Array[ExtResource("1_xgjq1")]([SubResource("Resource_4ahsr")])
+cost = Array[ExtResource("1_6aic3")]([SubResource("Resource_a62fh")])
 gold = 8
-picture = SubResource("AtlasTexture_6msif")
+picture = SubResource("AtlasTexture_yik81")
 ground = Rect2(-6, -9, 12, 9)
 
-[sub_resource type="Resource" id="Resource_cocv3"]
-script = ExtResource("1_xgjq1")
-item = ExtResource("3_r8qrc")
+[sub_resource type="Resource" id="Resource_cd6p1"]
+script = ExtResource("1_6aic3")
+item = ExtResource("3_5ldtt")
 count = 2
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_vfj46"]
-atlas = ExtResource("4_6aic3")
+[sub_resource type="AtlasTexture" id="AtlasTexture_7gpel"]
+atlas = ExtResource("4_n82v2")
 region = Rect2(48, 224, 24, 24)
 
-[sub_resource type="Resource" id="Resource_w5tep"]
-script = ExtResource("2_ougjy")
+[sub_resource type="Resource" id="Resource_evhns"]
+script = ExtResource("2_fuk2l")
 id = &"armchair"
 display_name = "Armchair"
 description = "It has eaten three coins and a spoon already."
-cost = Array[ExtResource("1_xgjq1")]([SubResource("Resource_cocv3")])
+cost = Array[ExtResource("1_6aic3")]([SubResource("Resource_cd6p1")])
 gold = 55
-picture = SubResource("AtlasTexture_vfj46")
+picture = SubResource("AtlasTexture_7gpel")
 ground = Rect2(-11, -13, 22, 13)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_a62fh"]
-atlas = ExtResource("4_6aic3")
+[sub_resource type="AtlasTexture" id="AtlasTexture_adttr"]
+atlas = ExtResource("4_n82v2")
 region = Rect2(80, 224, 48, 32)
 
-[sub_resource type="Resource" id="Resource_yik81"]
-script = ExtResource("2_ougjy")
+[sub_resource type="Resource" id="Resource_8slgq"]
+script = ExtResource("2_fuk2l")
 id = &"rug_red"
 display_name = "Red rug"
 description = "Really ties the cabin together."
 gold = 60
-picture = SubResource("AtlasTexture_a62fh")
+picture = SubResource("AtlasTexture_adttr")
 ground = Rect2(-23, -30, 46, 28)
 flat = true
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_n7weo"]
-atlas = ExtResource("4_6aic3")
+[sub_resource type="AtlasTexture" id="AtlasTexture_ygtpi"]
+atlas = ExtResource("4_n82v2")
 region = Rect2(128, 224, 32, 32)
 
-[sub_resource type="Resource" id="Resource_cd6p1"]
-script = ExtResource("2_ougjy")
+[sub_resource type="Resource" id="Resource_w1rmb"]
+script = ExtResource("2_fuk2l")
 id = &"rug_blue"
 display_name = "Blue rug"
 description = "Woven by someone who misses the sea."
 gold = 45
-picture = SubResource("AtlasTexture_n7weo")
+picture = SubResource("AtlasTexture_ygtpi")
 ground = Rect2(-15, -30, 30, 28)
 flat = true
 
-[sub_resource type="Resource" id="Resource_7gpel"]
-script = ExtResource("1_xgjq1")
-item = ExtResource("3_r8qrc")
+[sub_resource type="Resource" id="Resource_xm1ky"]
+script = ExtResource("1_6aic3")
+item = ExtResource("3_5ldtt")
 count = 4
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_evhns"]
-atlas = ExtResource("4_6aic3")
+[sub_resource type="AtlasTexture" id="AtlasTexture_wi08v"]
+atlas = ExtResource("4_n82v2")
 region = Rect2(160, 224, 32, 40)
 
-[sub_resource type="Resource" id="Resource_adttr"]
-script = ExtResource("2_ougjy")
+[sub_resource type="Resource" id="Resource_3enpy"]
+script = ExtResource("2_fuk2l")
 id = &"bookshelf"
 display_name = "Bookshelf"
 description = "Forty books. Twelve are about fish."
-cost = Array[ExtResource("1_xgjq1")]([SubResource("Resource_7gpel")])
+cost = Array[ExtResource("1_6aic3")]([SubResource("Resource_xm1ky")])
 gold = 45
-picture = SubResource("AtlasTexture_evhns")
+picture = SubResource("AtlasTexture_wi08v")
 ground = Rect2(-15, -11, 30, 11)
 
-[sub_resource type="Resource" id="Resource_8slgq"]
-script = ExtResource("1_xgjq1")
-item = ExtResource("5_fuk2l")
+[sub_resource type="Resource" id="Resource_l45pf"]
+script = ExtResource("1_6aic3")
+item = ExtResource("5_n66nk")
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_ygtpi"]
-atlas = ExtResource("4_6aic3")
+[sub_resource type="AtlasTexture" id="AtlasTexture_0f8i1"]
+atlas = ExtResource("4_n82v2")
 region = Rect2(192, 224, 16, 32)
 
-[sub_resource type="Resource" id="Resource_w1rmb"]
-script = ExtResource("2_ougjy")
+[sub_resource type="Resource" id="Resource_0xpr7"]
+script = ExtResource("2_fuk2l")
 id = &"potted_fern"
 display_name = "Potted fern"
 description = "Don't name it. Fine. Name it."
-cost = Array[ExtResource("1_xgjq1")]([SubResource("Resource_8slgq")])
+cost = Array[ExtResource("1_6aic3")]([SubResource("Resource_l45pf")])
 gold = 15
-picture = SubResource("AtlasTexture_ygtpi")
+picture = SubResource("AtlasTexture_0f8i1")
 ground = Rect2(-6, -8, 12, 8)
 
-[sub_resource type="Resource" id="Resource_xm1ky"]
-script = ExtResource("1_xgjq1")
-item = ExtResource("3_r8qrc")
+[sub_resource type="Resource" id="Resource_su3ec"]
+script = ExtResource("1_6aic3")
+item = ExtResource("3_5ldtt")
 count = 2
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_wi08v"]
-atlas = ExtResource("4_6aic3")
+[sub_resource type="AtlasTexture" id="AtlasTexture_t205i"]
+atlas = ExtResource("4_n82v2")
 region = Rect2(208, 224, 16, 24)
 
-[sub_resource type="Resource" id="Resource_3enpy"]
-script = ExtResource("2_ougjy")
+[sub_resource type="Resource" id="Resource_4ccgu"]
+script = ExtResource("2_fuk2l")
 id = &"cider_barrel"
 display_name = "Cider barrel"
 description = "Half full, or so it was when you last looked."
-cost = Array[ExtResource("1_xgjq1")]([SubResource("Resource_xm1ky")])
+cost = Array[ExtResource("1_6aic3")]([SubResource("Resource_su3ec")])
 gold = 20
-picture = SubResource("AtlasTexture_wi08v")
+picture = SubResource("AtlasTexture_t205i")
 ground = Rect2(-7, -9, 14, 9)
 
-[sub_resource type="Resource" id="Resource_l45pf"]
-script = ExtResource("1_xgjq1")
-item = ExtResource("6_5ldtt")
+[sub_resource type="Resource" id="Resource_72gnl"]
+script = ExtResource("1_6aic3")
+item = ExtResource("6_lp1c4")
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_0f8i1"]
-atlas = ExtResource("4_6aic3")
+[sub_resource type="AtlasTexture" id="AtlasTexture_e1ugv"]
+atlas = ExtResource("4_n82v2")
 region = Rect2(224, 224, 16, 40)
 
-[sub_resource type="Resource" id="Resource_0xpr7"]
-script = ExtResource("2_ougjy")
+[sub_resource type="Resource" id="Resource_vn167"]
+script = ExtResource("2_fuk2l")
 id = &"floor_lamp"
 display_name = "Floor lamp"
 description = "A small sun on a stick."
-cost = Array[ExtResource("1_xgjq1")]([SubResource("Resource_l45pf")])
+cost = Array[ExtResource("1_6aic3")]([SubResource("Resource_72gnl")])
 gold = 30
-picture = SubResource("AtlasTexture_0f8i1")
+picture = SubResource("AtlasTexture_e1ugv")
 ground = Rect2(-5, -6, 10, 6)
 light = 80
 
-[sub_resource type="Resource" id="Resource_su3ec"]
-script = ExtResource("1_xgjq1")
-item = ExtResource("3_r8qrc")
+[sub_resource type="Resource" id="Resource_xemjv"]
+script = ExtResource("1_6aic3")
+item = ExtResource("3_5ldtt")
 count = 2
 
-[sub_resource type="Resource" id="Resource_t205i"]
-script = ExtResource("1_xgjq1")
-item = ExtResource("6_5ldtt")
+[sub_resource type="Resource" id="Resource_5g0k0"]
+script = ExtResource("1_6aic3")
+item = ExtResource("6_lp1c4")
 count = 2
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_4ccgu"]
-atlas = ExtResource("4_6aic3")
+[sub_resource type="AtlasTexture" id="AtlasTexture_mi1gv"]
+atlas = ExtResource("4_n82v2")
 region = Rect2(0, 264, 32, 32)
 
-[sub_resource type="Resource" id="Resource_72gnl"]
-script = ExtResource("2_ougjy")
+[sub_resource type="Resource" id="Resource_nsopl"]
+script = ExtResource("2_fuk2l")
 id = &"weapon_rack"
 display_name = "Weapon rack"
 description = "The ones you couldn't bear to sell."
-cost = Array[ExtResource("1_xgjq1")]([SubResource("Resource_su3ec"), SubResource("Resource_t205i")])
+cost = Array[ExtResource("1_6aic3")]([SubResource("Resource_xemjv"), SubResource("Resource_5g0k0")])
 gold = 50
-picture = SubResource("AtlasTexture_4ccgu")
+picture = SubResource("AtlasTexture_mi1gv")
 ground = Rect2(-15, -10, 30, 10)
 
-[sub_resource type="Resource" id="Resource_e1ugv"]
-script = ExtResource("1_xgjq1")
-item = ExtResource("5_fuk2l")
+[sub_resource type="Resource" id="Resource_1uto5"]
+script = ExtResource("1_6aic3")
+item = ExtResource("5_n66nk")
 count = 4
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_vn167"]
-atlas = ExtResource("4_6aic3")
+[sub_resource type="AtlasTexture" id="AtlasTexture_vkieg"]
+atlas = ExtResource("4_n82v2")
 region = Rect2(32, 264, 32, 32)
 
-[sub_resource type="Resource" id="Resource_xemjv"]
-script = ExtResource("2_ougjy")
+[sub_resource type="Resource" id="Resource_m6c8s"]
+script = ExtResource("2_fuk2l")
 id = &"fish_tank"
 display_name = "Fish tank"
 description = "Two fish. They don't get along, but they're used to each other."
-cost = Array[ExtResource("1_xgjq1")]([SubResource("Resource_e1ugv")])
+cost = Array[ExtResource("1_6aic3")]([SubResource("Resource_1uto5")])
 gold = 90
-picture = SubResource("AtlasTexture_vn167")
+picture = SubResource("AtlasTexture_vkieg")
 ground = Rect2(-15, -11, 30, 11)
 
-[sub_resource type="Resource" id="Resource_5g0k0"]
-script = ExtResource("1_xgjq1")
-item = ExtResource("3_r8qrc")
+[sub_resource type="Resource" id="Resource_mwktk"]
+script = ExtResource("1_6aic3")
+item = ExtResource("3_5ldtt")
 count = 3
 
-[sub_resource type="Resource" id="Resource_mi1gv"]
-script = ExtResource("1_xgjq1")
-item = ExtResource("6_5ldtt")
+[sub_resource type="Resource" id="Resource_jrr5n"]
+script = ExtResource("1_6aic3")
+item = ExtResource("6_lp1c4")
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_nsopl"]
-atlas = ExtResource("4_6aic3")
+[sub_resource type="AtlasTexture" id="AtlasTexture_10q3p"]
+atlas = ExtResource("4_n82v2")
 region = Rect2(64, 264, 16, 40)
 
-[sub_resource type="Resource" id="Resource_1uto5"]
-script = ExtResource("2_ougjy")
+[sub_resource type="Resource" id="Resource_a3iak"]
+script = ExtResource("2_fuk2l")
 id = &"tall_clock"
 display_name = "Tall clock"
 description = "Always right about the hour, never about the day."
-cost = Array[ExtResource("1_xgjq1")]([SubResource("Resource_5g0k0"), SubResource("Resource_mi1gv")])
+cost = Array[ExtResource("1_6aic3")]([SubResource("Resource_mwktk"), SubResource("Resource_jrr5n")])
 gold = 120
-picture = SubResource("AtlasTexture_nsopl")
+picture = SubResource("AtlasTexture_10q3p")
 ground = Rect2(-7, -9, 14, 9)
 
-[sub_resource type="Resource" id="Resource_vkieg"]
-script = ExtResource("7_n82v2")
+[sub_resource type="Resource" id="Resource_6idht"]
+script = ExtResource("7_nuaau")
 land = &"hearthlands"
 title = "Land behind the farm"
 description = "Twelve paces of good meadow north of the farm, with Haven's wall to keep the wind off."
 price = 150
-forge = ExtResource("9_lp1c4")
-workbench = ExtResource("10_nuaau")
-cauldron = ExtResource("8_n66nk")
+forge = ExtResource("9_cgx56")
+workbench = ExtResource("10_vmhjm")
+cauldron = ExtResource("8_ygic7")
 
-[sub_resource type="Resource" id="Resource_m6c8s"]
-script = ExtResource("7_n82v2")
+[sub_resource type="Resource" id="Resource_jl0tv"]
+script = ExtResource("7_nuaau")
 land = &"skerrows"
 title = "Land under the town wall"
 description = "Springy turf south of Driftholm. The sheep say it is theirs. The sheep say that a lot."
 price = 150
-forge = ExtResource("12_cgx56")
-workbench = ExtResource("13_vmhjm")
-cauldron = ExtResource("11_ygic7")
+forge = ExtResource("12_h46p0")
+workbench = ExtResource("13_dntpm")
+cauldron = ExtResource("11_wgkbc")
 
-[sub_resource type="Resource" id="Resource_mwktk"]
-script = ExtResource("7_n82v2")
+[sub_resource type="Resource" id="Resource_vcsi5"]
+script = ExtResource("7_nuaau")
 land = &"midwater"
 title = "The green by the hayfield"
 description = "The last free green on the island. Every ship passes, so does everybody's news."
 price = 350
-forge = ExtResource("15_h46p0")
-workbench = ExtResource("16_dntpm")
-cauldron = ExtResource("14_wgkbc")
+forge = ExtResource("15_fvog1")
+workbench = ExtResource("16_g62bv")
+cauldron = ExtResource("14_uq57h")
 
-[sub_resource type="Resource" id="Resource_jrr5n"]
-script = ExtResource("7_n82v2")
+[sub_resource type="Resource" id="Resource_rhasq"]
+script = ExtResource("7_nuaau")
 land = &"amberlands"
 title = "Land above the port"
 description = "Warm ground north of Port Amber, with palms for neighbors and the sea in the window."
 price = 500
-forge = ExtResource("18_fvog1")
-workbench = ExtResource("19_g62bv")
-cauldron = ExtResource("17_uq57h")
+forge = ExtResource("18_de5wk")
+workbench = ExtResource("19_54gsb")
+cauldron = ExtResource("17_bgwwt")
 
-[sub_resource type="Resource" id="Resource_10q3p"]
-script = ExtResource("7_n82v2")
+[sub_resource type="Resource" id="Resource_odhfk"]
+script = ExtResource("7_nuaau")
 land = &"greenmaw"
 title = "The cleared acre"
 description = "East of Vinewharf, by the Root Road. The jungle has been asked nicely to stay off it."
 price = 300
-forge = ExtResource("21_de5wk")
-workbench = ExtResource("22_54gsb")
-cauldron = ExtResource("20_bgwwt")
+forge = ExtResource("21_g2bbp")
+workbench = ExtResource("22_iktto")
+cauldron = ExtResource("20_1s08h")
 
-[sub_resource type="Resource" id="Resource_a3iak"]
-script = ExtResource("7_n82v2")
+[sub_resource type="Resource" id="Resource_vd8nj"]
+script = ExtResource("7_nuaau")
 land = &"russet_marches"
 title = "The old cider garden"
 description = "A walled plot outside Windfall. It rains leaves, all day, in the best colors."
 price = 900
-forge = ExtResource("24_g2bbp")
-workbench = ExtResource("25_iktto")
-cauldron = ExtResource("23_1s08h")
+forge = ExtResource("24_bayyt")
+workbench = ExtResource("25_f7mk1")
+cauldron = ExtResource("23_gio6l")
 
-[sub_resource type="Resource" id="Resource_6idht"]
-script = ExtResource("7_n82v2")
+[sub_resource type="Resource" id="Resource_hlno3"]
+script = ExtResource("7_nuaau")
 land = &"rimelands"
 title = "The old steam garden"
 description = "A plot by the Wool Road, over warm ground. The snow melts before it lands."
 price = 950
-forge = ExtResource("27_bayyt")
-workbench = ExtResource("28_f7mk1")
-cauldron = ExtResource("26_gio6l")
+forge = ExtResource("27_7n6hg")
+workbench = ExtResource("28_grksn")
+cauldron = ExtResource("26_plcsg")
 
-[sub_resource type="Resource" id="Resource_jl0tv"]
-script = ExtResource("7_n82v2")
+[sub_resource type="Resource" id="Resource_kmome"]
+script = ExtResource("7_nuaau")
 land = &"undertide"
 title = "The terrace over the pier"
 description = "A flat step of coral above Hangwater. It grows an inch a year. Free of charge."
 price = 1100
-forge = ExtResource("30_7n6hg")
-workbench = ExtResource("31_grksn")
-cauldron = ExtResource("29_plcsg")
+forge = ExtResource("30_rgyvx")
+workbench = ExtResource("31_65glr")
+cauldron = ExtResource("29_tj7i7")
 
-[sub_resource type="Resource" id="Resource_vcsi5"]
-script = ExtResource("7_n82v2")
+[sub_resource type="Resource" id="Resource_552ox"]
+script = ExtResource("7_nuaau")
 land = &"duskmere"
 title = "The lamplit yard"
 description = "A walled yard north of Lampwick, with a lamppost of its own. The town keeps it lit."
 price = 1300
-forge = ExtResource("33_rgyvx")
-workbench = ExtResource("34_65glr")
-cauldron = ExtResource("32_tj7i7")
+forge = ExtResource("33_or224")
+workbench = ExtResource("34_ut3we")
+cauldron = ExtResource("32_g5t07")
 
-[sub_resource type="Resource" id="Resource_rhasq"]
-script = ExtResource("7_n82v2")
+[sub_resource type="Resource" id="Resource_h4n43"]
+script = ExtResource("7_nuaau")
 land = &"brass_reach"
 title = "The yard by the clock"
 description = "A walled yard under the Town Clock. It is never quiet, and it is never late."
 price = 1500
-forge = ExtResource("36_or224")
-workbench = ExtResource("37_ut3we")
-cauldron = ExtResource("35_g5t07")
+forge = ExtResource("36_m0h5e")
+workbench = ExtResource("37_b0xei")
+cauldron = ExtResource("35_naa2b")
 
-[sub_resource type="Resource" id="Resource_odhfk"]
-script = ExtResource("1_xgjq1")
-item = ExtResource("3_r8qrc")
+[sub_resource type="Resource" id="Resource_mx2gs"]
+script = ExtResource("7_nuaau")
+land = &"giantsfall"
+title = "The yard in the palm"
+description = "A yard in the hollow of the giant's palm, above Knucklebay. Warm ground, soft turf."
+price = 1700
+forge = ExtResource("39_avqxx")
+workbench = ExtResource("40_3mn61")
+cauldron = ExtResource("38_753bx")
+
+[sub_resource type="Resource" id="Resource_kl5bf"]
+script = ExtResource("1_6aic3")
+item = ExtResource("3_5ldtt")
 count = 12
 
-[sub_resource type="Resource" id="Resource_vd8nj"]
-script = ExtResource("1_xgjq1")
-item = ExtResource("5_fuk2l")
+[sub_resource type="Resource" id="Resource_fordi"]
+script = ExtResource("1_6aic3")
+item = ExtResource("5_n66nk")
 count = 10
 
-[sub_resource type="Resource" id="Resource_hlno3"]
-script = ExtResource("1_xgjq1")
-item = ExtResource("6_5ldtt")
+[sub_resource type="Resource" id="Resource_gal74"]
+script = ExtResource("1_6aic3")
+item = ExtResource("6_lp1c4")
 count = 2
 
-[sub_resource type="Resource" id="Resource_kmome"]
-script = ExtResource("38_naa2b")
+[sub_resource type="Resource" id="Resource_rss5h"]
+script = ExtResource("41_y7c8x")
 id = &"cabin"
 display_name = "Cabin"
 description = "Four walls and a roof that are yours. A bed to rest in without firewood, always well rested, your stash, and a desk for the plans."
-cost = Array[ExtResource("1_xgjq1")]([SubResource("Resource_odhfk"), SubResource("Resource_vd8nj"), SubResource("Resource_hlno3")])
+cost = Array[ExtResource("1_6aic3")]([SubResource("Resource_kl5bf"), SubResource("Resource_fordi"), SubResource("Resource_gal74")])
 gold = 80
 floor_area = Rect2i(0, 0, 11, 7)
 doorway = Rect2i(5, 7, 1, 1)
 
-[sub_resource type="Resource" id="Resource_552ox"]
-script = ExtResource("1_xgjq1")
-item = ExtResource("3_r8qrc")
+[sub_resource type="Resource" id="Resource_f6edl"]
+script = ExtResource("1_6aic3")
+item = ExtResource("3_5ldtt")
 count = 10
 
-[sub_resource type="Resource" id="Resource_h4n43"]
-script = ExtResource("1_xgjq1")
-item = ExtResource("5_fuk2l")
+[sub_resource type="Resource" id="Resource_55gv6"]
+script = ExtResource("1_6aic3")
+item = ExtResource("5_n66nk")
 count = 16
 
-[sub_resource type="Resource" id="Resource_mx2gs"]
-script = ExtResource("1_xgjq1")
-item = ExtResource("6_5ldtt")
+[sub_resource type="Resource" id="Resource_vyqgc"]
+script = ExtResource("1_6aic3")
+item = ExtResource("6_lp1c4")
 count = 2
 
-[sub_resource type="Resource" id="Resource_kl5bf"]
-script = ExtResource("38_naa2b")
+[sub_resource type="Resource" id="Resource_h3bto"]
+script = ExtResource("41_y7c8x")
 id = &"kitchen"
 display_name = "Kitchen"
 description = "A hearth to cook at. Meals eaten at home last 15 minutes instead of 10."
-cost = Array[ExtResource("1_xgjq1")]([SubResource("Resource_552ox"), SubResource("Resource_h4n43"), SubResource("Resource_mx2gs")])
+cost = Array[ExtResource("1_6aic3")]([SubResource("Resource_f6edl"), SubResource("Resource_55gv6"), SubResource("Resource_vyqgc")])
 gold = 150
 needs = &"cabin"
 floor_area = Rect2i(-9, 0, 8, 7)
 doorway = Rect2i(-1, 3, 1, 2)
 stone = true
 
-[sub_resource type="Resource" id="Resource_fordi"]
-script = ExtResource("1_xgjq1")
-item = ExtResource("3_r8qrc")
+[sub_resource type="Resource" id="Resource_ijmxi"]
+script = ExtResource("1_6aic3")
+item = ExtResource("3_5ldtt")
 count = 18
 
-[sub_resource type="Resource" id="Resource_gal74"]
-script = ExtResource("1_xgjq1")
-item = ExtResource("5_fuk2l")
+[sub_resource type="Resource" id="Resource_eghic"]
+script = ExtResource("1_6aic3")
+item = ExtResource("5_n66nk")
 count = 6
 
-[sub_resource type="Resource" id="Resource_rss5h"]
-script = ExtResource("1_xgjq1")
-item = ExtResource("6_5ldtt")
+[sub_resource type="Resource" id="Resource_1o26v"]
+script = ExtResource("1_6aic3")
+item = ExtResource("6_lp1c4")
 count = 3
 
-[sub_resource type="Resource" id="Resource_f6edl"]
-script = ExtResource("38_naa2b")
+[sub_resource type="Resource" id="Resource_vbo6v"]
+script = ExtResource("41_y7c8x")
 id = &"storeroom"
 display_name = "Storeroom"
 description = "Shelves up to the ceiling: 24 more places in your stash, in every town too."
-cost = Array[ExtResource("1_xgjq1")]([SubResource("Resource_fordi"), SubResource("Resource_gal74"), SubResource("Resource_rss5h")])
+cost = Array[ExtResource("1_6aic3")]([SubResource("Resource_ijmxi"), SubResource("Resource_eghic"), SubResource("Resource_1o26v")])
 gold = 200
 needs = &"kitchen"
 floor_area = Rect2i(-9, -9, 8, 6)
 doorway = Rect2i(-3, -3, 1, 3)
 
-[sub_resource type="Resource" id="Resource_55gv6"]
-script = ExtResource("1_xgjq1")
-item = ExtResource("3_r8qrc")
+[sub_resource type="Resource" id="Resource_wi3b5"]
+script = ExtResource("1_6aic3")
+item = ExtResource("3_5ldtt")
 count = 14
 
-[sub_resource type="Resource" id="Resource_vyqgc"]
-script = ExtResource("1_xgjq1")
-item = ExtResource("5_fuk2l")
+[sub_resource type="Resource" id="Resource_qvh6v"]
+script = ExtResource("1_6aic3")
+item = ExtResource("5_n66nk")
 count = 20
 
-[sub_resource type="Resource" id="Resource_h3bto"]
-script = ExtResource("1_xgjq1")
-item = ExtResource("39_m0h5e")
+[sub_resource type="Resource" id="Resource_po05o"]
+script = ExtResource("1_6aic3")
+item = ExtResource("42_4ahsr")
 count = 3
 
-[sub_resource type="Resource" id="Resource_ijmxi"]
-script = ExtResource("38_naa2b")
+[sub_resource type="Resource" id="Resource_f40pv"]
+script = ExtResource("41_y7c8x")
 id = &"workshop"
 display_name = "Workshop"
 description = "A forge, a workbench and a cauldron, with the recipes of the nearest town."
-cost = Array[ExtResource("1_xgjq1")]([SubResource("Resource_55gv6"), SubResource("Resource_vyqgc"), SubResource("Resource_h3bto")])
+cost = Array[ExtResource("1_6aic3")]([SubResource("Resource_wi3b5"), SubResource("Resource_qvh6v"), SubResource("Resource_po05o")])
 gold = 320
 needs = &"cabin"
 floor_area = Rect2i(12, 0, 9, 7)
 doorway = Rect2i(11, 3, 1, 2)
 stone = true
 
-[sub_resource type="Resource" id="Resource_eghic"]
-script = ExtResource("1_xgjq1")
-item = ExtResource("3_r8qrc")
+[sub_resource type="Resource" id="Resource_5q00a"]
+script = ExtResource("1_6aic3")
+item = ExtResource("3_5ldtt")
 count = 20
 
-[sub_resource type="Resource" id="Resource_1o26v"]
-script = ExtResource("1_xgjq1")
-item = ExtResource("5_fuk2l")
+[sub_resource type="Resource" id="Resource_u6u60"]
+script = ExtResource("1_6aic3")
+item = ExtResource("5_n66nk")
 count = 14
 
-[sub_resource type="Resource" id="Resource_vbo6v"]
-script = ExtResource("1_xgjq1")
-item = ExtResource("39_m0h5e")
+[sub_resource type="Resource" id="Resource_x14kg"]
+script = ExtResource("1_6aic3")
+item = ExtResource("42_4ahsr")
 count = 2
 
-[sub_resource type="Resource" id="Resource_wi3b5"]
-script = ExtResource("1_xgjq1")
-item = ExtResource("40_b0xei")
+[sub_resource type="Resource" id="Resource_c1a4x"]
+script = ExtResource("1_6aic3")
+item = ExtResource("43_6msif")
 count = 2
 
-[sub_resource type="Resource" id="Resource_qvh6v"]
-script = ExtResource("38_naa2b")
+[sub_resource type="Resource" id="Resource_652pq"]
+script = ExtResource("41_y7c8x")
 id = &"hall"
 display_name = "Trophy hall"
 description = "Six frames for the bosses you have beaten. You choose who hangs where."
-cost = Array[ExtResource("1_xgjq1")]([SubResource("Resource_eghic"), SubResource("Resource_1o26v"), SubResource("Resource_vbo6v"), SubResource("Resource_wi3b5")])
+cost = Array[ExtResource("1_6aic3")]([SubResource("Resource_5q00a"), SubResource("Resource_u6u60"), SubResource("Resource_x14kg"), SubResource("Resource_c1a4x")])
 gold = 450
 needs = &"cabin"
 floor_area = Rect2i(0, -9, 12, 6)
 doorway = Rect2i(5, -3, 2, 3)
 
 [resource]
-script = ExtResource("41_753bx")
-plots = Array[ExtResource("7_n82v2")]([SubResource("Resource_vkieg"), SubResource("Resource_m6c8s"), SubResource("Resource_mwktk"), SubResource("Resource_jrr5n"), SubResource("Resource_10q3p"), SubResource("Resource_a3iak"), SubResource("Resource_6idht"), SubResource("Resource_jl0tv"), SubResource("Resource_vcsi5"), SubResource("Resource_rhasq")])
-rooms = Array[ExtResource("38_naa2b")]([SubResource("Resource_kmome"), SubResource("Resource_kl5bf"), SubResource("Resource_f6edl"), SubResource("Resource_ijmxi"), SubResource("Resource_qvh6v")])
-furniture = Array[ExtResource("2_ougjy")]([SubResource("Resource_y7c8x"), SubResource("Resource_5f8e6"), SubResource("Resource_w5tep"), SubResource("Resource_yik81"), SubResource("Resource_cd6p1"), SubResource("Resource_adttr"), SubResource("Resource_w1rmb"), SubResource("Resource_3enpy"), SubResource("Resource_0xpr7"), SubResource("Resource_72gnl"), SubResource("Resource_xemjv"), SubResource("Resource_1uto5")])
-bed_cost = Array[ExtResource("1_xgjq1")]([SubResource("Resource_xgjq1"), SubResource("Resource_ougjy")])
+script = ExtResource("44_5f8e6")
+plots = Array[ExtResource("7_nuaau")]([SubResource("Resource_6idht"), SubResource("Resource_jl0tv"), SubResource("Resource_vcsi5"), SubResource("Resource_rhasq"), SubResource("Resource_odhfk"), SubResource("Resource_vd8nj"), SubResource("Resource_hlno3"), SubResource("Resource_kmome"), SubResource("Resource_552ox"), SubResource("Resource_h4n43"), SubResource("Resource_mx2gs")])
+rooms = Array[ExtResource("41_y7c8x")]([SubResource("Resource_rss5h"), SubResource("Resource_h3bto"), SubResource("Resource_vbo6v"), SubResource("Resource_f40pv"), SubResource("Resource_652pq")])
+furniture = Array[ExtResource("2_fuk2l")]([SubResource("Resource_w5tep"), SubResource("Resource_n7weo"), SubResource("Resource_evhns"), SubResource("Resource_8slgq"), SubResource("Resource_w1rmb"), SubResource("Resource_3enpy"), SubResource("Resource_0xpr7"), SubResource("Resource_4ccgu"), SubResource("Resource_vn167"), SubResource("Resource_nsopl"), SubResource("Resource_m6c8s"), SubResource("Resource_a3iak")])
+bed_cost = Array[ExtResource("1_6aic3")]([SubResource("Resource_6aic3"), SubResource("Resource_fuk2l")])
 bed_gold = Array[int]([15, 25, 40, 60, 90, 130])

@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="1_kmuur"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_il68d"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7bnnp"]
+atlas = ExtResource("1_kmuur")
+region = Rect2(64, 8240, 16, 16)
+
+[resource]
+script = ExtResource("2_il68d")
+id = &"skyiron_bar"
+display_name = "Skyiron Bar"
+icon = SubResource("AtlasTexture_7bnnp")
+rarity = 3
+stack_size = 99
+value = 440
+description = "Pale and blue and very light. Smiths say it wants to go back up."

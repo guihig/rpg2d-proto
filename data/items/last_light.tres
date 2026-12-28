@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_qvt2l"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_e27xm"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_gwfrj"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_u4mxv"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bx4ax"]
+atlas = ExtResource("2_e27xm")
+region = Rect2(48, 8272, 16, 16)
+
+[sub_resource type="Resource" id="Resource_gqmhx"]
+script = ExtResource("3_gwfrj")
+stat = &"attack"
+flat = 59.0
+
+[sub_resource type="Resource" id="Resource_wyn5d"]
+script = ExtResource("3_gwfrj")
+stat = &"crit_chance"
+flat = 0.107
+
+[sub_resource type="Resource" id="Resource_ki702"]
+script = ExtResource("3_gwfrj")
+stat = &"crit_multiplier"
+flat = 0.268
+
+[resource]
+script = ExtResource("4_u4mxv")
+weapon_type = &"dagger"
+modifiers = Array[ExtResource("3_gwfrj")]([SubResource("Resource_gqmhx"), SubResource("Resource_wyn5d"), SubResource("Resource_ki702")])
+affix_pool = ExtResource("1_qvt2l")
+tier = 5
+id = &"last_light"
+display_name = "Last Light"
+icon = SubResource("AtlasTexture_bx4ax")
+rarity = 3
+value = 750
+description = "A blade of skyiron so thin it is almost not there. Then it is."

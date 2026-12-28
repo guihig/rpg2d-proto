@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_2geyy"]
+[ext_resource type="Resource" path="res://data/items/skyiron_ore.tres" id="2_k122g"]
+[ext_resource type="Resource" path="res://data/items/obdurite_ore.tres" id="3_o4iuh"]
+[ext_resource type="Resource" path="res://data/items/skyiron_bar.tres" id="4_tjcog"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="5_i7uaj"]
+
+[sub_resource type="Resource" id="Resource_maeeh"]
+script = ExtResource("1_2geyy")
+item = ExtResource("2_k122g")
+count = 2
+
+[sub_resource type="Resource" id="Resource_elldx"]
+script = ExtResource("1_2geyy")
+item = ExtResource("3_o4iuh")
+
+[resource]
+script = ExtResource("5_i7uaj")
+id = &"giant_skyiron_bar"
+output = ExtResource("4_tjcog")
+ingredients = Array[ExtResource("1_2geyy")]([SubResource("Resource_maeeh"), SubResource("Resource_elldx")])
+gold_cost = 140
+skill_level = 37
+xp = 940

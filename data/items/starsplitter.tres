@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_8pan2"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_dqvh7"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_h7uya"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_12jtu"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pdvyf"]
+atlas = ExtResource("2_dqvh7")
+region = Rect2(16, 8272, 16, 16)
+
+[sub_resource type="Resource" id="Resource_488yw"]
+script = ExtResource("3_h7uya")
+stat = &"attack"
+flat = 66.0
+
+[sub_resource type="Resource" id="Resource_c206l"]
+script = ExtResource("3_h7uya")
+stat = &"crit_multiplier"
+flat = 0.334
+
+[resource]
+script = ExtResource("4_12jtu")
+weapon_type = &"axe"
+modifiers = Array[ExtResource("3_h7uya")]([SubResource("Resource_488yw"), SubResource("Resource_c206l")])
+affix_pool = ExtResource("1_8pan2")
+tier = 5
+id = &"starsplitter"
+display_name = "Starsplitter"
+icon = SubResource("AtlasTexture_pdvyf")
+rarity = 3
+value = 750
+description = "The skyiron in it came from very high. It remembers the way down."

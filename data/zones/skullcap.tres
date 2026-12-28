@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ZoneData" format=3]
+
+[ext_resource type="Script" path="res://src/world/overworld/zone_data.gd" id="1_la7ap"]
+
+[resource]
+script = ExtResource("1_la7ap")
+id = &"skullcap"
+display_name = "The Skullcap"
+hearts = PackedVector3Array(108, -2, 36, 148, -28, 32, 120, 36, 24)
+label = Vector2i(150, -44)
+level_min = 34
+level_max = 37
+tint = Color(0.92, 0.95, 1, 1)
+fog = 0.08

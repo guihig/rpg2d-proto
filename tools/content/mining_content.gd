@@ -203,6 +203,17 @@ const VEINS: Array[Array] = [
 		&"spinel",
 		0.07
 	],
+	[
+		&"skyiron_vein",
+		"Skyiron Vein",
+		&"skyiron_ore",
+		37,
+		760,
+		Vector2i(0, 515),
+		Vector2i(1, 515),
+		&"spinel",
+		0.08
+	],
 ]
 ## Vein -> [name, cell, spent cell, light] of its rich kind (dungeons).
 const RICH: Dictionary[StringName, Array] = {
@@ -228,6 +239,8 @@ const RICH: Dictionary[StringName, Array] = {
 	["Rich Galvan Vein", Vector2i(4, 471), Vector2i(7, 120), Color(0.85, 0.9, 0.95, 0.5)],
 	&"obdurite_vein":
 	["Rich Obdurite Vein", Vector2i(5, 471), Vector2i(7, 120), Color(0.7, 0.45, 0.95, 0.55)],
+	&"skyiron_vein":
+	["Rich Skyiron Vein", Vector2i(2, 515), Vector2i(7, 120), Color(0.55, 0.75, 1.0, 0.55)],
 }
 ## [output, blacksmithing level, gold, xp, {material: count}], also at Orrin's.
 const SMELTING: Dictionary[StringName, Array] = {

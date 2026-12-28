@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_7wij8"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_fjk6r"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="3_n1r64"]
+
+[sub_resource type="Resource" id="Resource_ntrtb"]
+script = ExtResource("1_7wij8")
+target = &"thoughtkeeper"
+count = 5
+label = "Thoughtkeepers"
+
+[sub_resource type="Resource" id="Resource_p7nqd"]
+script = ExtResource("1_7wij8")
+target = &"skullwarden"
+label = "A skullwarden"
+
+[resource]
+script = ExtResource("3_n1r64")
+id = &"yarrow_2_keepers"
+title = "The Last Thought"
+giver = "Elder Yarrow"
+objectives = Array[ExtResource("1_7wij8")]([SubResource("Resource_ntrtb"), SubResource("Resource_p7nqd")])
+requires = Array[StringName]([&"yarrow_1_rams"])
+offer_lines = PackedStringArray("The thoughtkeepers guard the giant\'s last thought, so nobody thinks it through.", "But they\'ve started guarding it from us. From Browhold. With wardens of bone.", "Five keepers and a warden. Then go and look in the Eye, and don\'t think too hard.")
+reminder_lines = PackedStringArray("Thoughtkeepers and skullwardens on the east of the Skullcap, by the Eye.")
+complete_lines = PackedStringArray("Quiet up here. I can nearly hear it, you know. The thought. Nearly.")
+reward_gold = 2200
+reward_xp = 7000
+reward_gear_rarity = 3
+reward_gear_tier = 5

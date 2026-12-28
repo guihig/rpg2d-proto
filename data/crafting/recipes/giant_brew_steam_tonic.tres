@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_jhrkd"]
+[ext_resource type="Resource" path="res://data/items/bonebell.tres" id="2_wt06f"]
+[ext_resource type="Resource" path="res://data/items/marrowcap.tres" id="3_bg1lp"]
+[ext_resource type="Resource" path="res://data/items/steam_tonic.tres" id="4_dnlo8"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="5_qieo3"]
+
+[sub_resource type="Resource" id="Resource_reb52"]
+script = ExtResource("1_jhrkd")
+item = ExtResource("2_wt06f")
+count = 3
+
+[sub_resource type="Resource" id="Resource_cpvii"]
+script = ExtResource("1_jhrkd")
+item = ExtResource("3_bg1lp")
+count = 2
+
+[resource]
+script = ExtResource("5_qieo3")
+id = &"giant_brew_steam_tonic"
+output = ExtResource("4_dnlo8")
+output_count = 2
+ingredients = Array[ExtResource("1_jhrkd")]([SubResource("Resource_reb52"), SubResource("Resource_cpvii")])
+gold_cost = 440
+skill = &"alchemy"
+skill_level = 31
+xp = 1200

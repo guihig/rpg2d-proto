@@ -134,4 +134,58 @@ const RIGS: Dictionary = {
 	&"valvetender":
 	{"kind": "folk", "motes": "45", "sleeve": "K11", "hand": "rR", "legs": "K1", "boots": "K1"},
 	&"clinkerling": {"kind": "blob"},
+	# Giantsfall (giant.txt)
+	&"bonepicker": {"kind": "folk", "sleeve": "nmm", "hand": "45", "legs": "K12", "boots": "Kn"},
+	&"ribwing": {"kind": "bat"},
+	&"marrowtick": {"kind": "crab", "legs": "rRq", "wide": 9},
+	&"bonesetter":
+	{"kind": "folk", "motes": "5w", "sleeve": "345", "hand": "SD", "legs": "34", "boots": "23"},
+	&"gristlehound":
+	{
+		"kind": "beast",
+		"legs": "fdD",
+		"hip": 15,
+		"feet":
+		[
+			[[8, true, false], [14, false, false]],
+			[[8, false, false], [14, true, false]],
+			[[7, true, true], [15, false, true], [4, false, false], [13, true, false]],
+		],
+	},
+	&"dreamwisp": {"kind": "spirit", "motes": "vw", "claws": "", "tail": 1.0},
+	&"sleepwalker":
+	{"kind": "folk", "motes": "vE", "sleeve": "pPv", "hand": "Ev", "legs": "pP", "boots": "nm"},
+	&"brow_ram":
+	{
+		"kind": "beast",
+		"legs": "123",
+		"hip": 17,
+		"feet":
+		[
+			[[8, true, false], [15, false, false]],
+			[[8, false, false], [15, true, false]],
+			[[7, true, true], [14, false, true], [5, false, false], [12, true, false]]
+		]
+	},
+	&"skullcrow": {"kind": "bat"},
+	&"thoughtkeeper":
+	{"kind": "folk", "motes": "5w", "sleeve": "234", "hand": "DS", "legs": "23", "boots": "K2"},
+	&"skullwarden":
+	{
+		"kind": "folk",
+		"sleeve": "345",
+		"hand": "5w",
+		"legs": "34",
+		"boots": "345",
+		"leg": 3,
+		"arm": 3,
+		"shoulder_r": [Vector2i(4, 15), Vector2i(18, 15), Vector2i(10, 15)],
+		"shoulder_l": [Vector2i(18, 15), Vector2i(4, 15), Vector2i(13, 15)],
+		"hip_r": [Vector2i(8, 18), Vector2i(14, 18), Vector2i(9, 18)],
+		"hip_l": [Vector2i(14, 18), Vector2i(8, 18), Vector2i(13, 18)],
+	},
+	&"clotling": {"kind": "blob"},
+	&"bloodmote": {"kind": "spirit", "motes": "qE", "claws": "", "tail": -1.0},
+	&"pulsecaller":
+	{"kind": "folk", "motes": "qS", "sleeve": "rRR", "hand": "RR", "legs": "K1", "boots": "rR"},
 }

@@ -141,14 +141,14 @@ folder. One-off tools: `nix shell nixpkgs#xvfb-run`, `nix shell --inputs-from . 
   (needs ffmpeg; about a minute for all), then `godot --headless --import`
 - Tileset + test room: `godot --headless -s tools/build_test_room.gd` (also defines the tile
   collision: SOLID, PROPS)
-- Open world (layouts: `tools/content/world_layout.gd` with Haven, `amber_layout.gd`, `midwater_layout.gd`, `skerry_layout.gd`, `maw_layout.gd`, `marches_layout.gd`, `rime_layout.gd`, `tide_layout.gd`, `dusk_layout.gd`, `brass_layout.gd`):
-  `godot --headless -s tools/build_world.gd [-- <hearthlands|amberlands|midwater|skerrows|greenmaw|russet_marches|rimelands|undertide|duskmere|brass_reach>]` (writes the land's map,
+- Open world (layouts: `tools/content/world_layout.gd` with Haven, `amber_layout.gd`, `midwater_layout.gd`, `skerry_layout.gd`, `maw_layout.gd`, `marches_layout.gd`, `rime_layout.gd`, `tide_layout.gd`, `dusk_layout.gd`, `brass_layout.gd`, `giant_layout.gd`):
+  `godot --headless -s tools/build_world.gd [-- <hearthlands|amberlands|midwater|skerrows|greenmaw|russet_marches|rimelands|undertide|duskmere|brass_reach|giantsfall>]` (writes the land's map,
   scene, `data/zones/` and map picture; then `godot --headless --import`)
   · Dungeons:
   `godot --headless -s tools/build_dungeons.gd [-- <burrows|hollow|heart|cistern|tombs|belfry|gullet|hive|vault|kiln|barrow|hall|breath|winter|liner|drain|chrysalis|noonfall|lantern|assembly|firebox>]`
 - Content: `godot --headless -s tools/build_content.gd` (OVERWRITES `data/`; normally edit the
   .tres instead)
-- Top-down bot: `godot --headless --path . -s tools/autoplay.gd -- <secs> <class> [hub|meadow|wood|mire|ridge|coast|palms|dunes|mesa|drift|kelp|bell|storm|fern|bloom|drum|thunder|apple|banner|crow|crown|pine|glass|stair|summit|coral|pearl|wreck|trench|lamp|moth|shard|hush|cog|smoke|works|boiler] [noecho] [noskills] [nointerrupt] [notalents] [build=<talent key>,..] [lv<N>] [gear=<0-4>] [gather] [fish] [night|dusk]`
+- Top-down bot: `godot --headless --path . -s tools/autoplay.gd -- <secs> <class> [hub|meadow|wood|mire|ridge|coast|palms|dunes|mesa|drift|kelp|bell|storm|fern|bloom|drum|thunder|apple|banner|crow|crown|pine|glass|stair|summit|coral|pearl|wreck|trench|lamp|moth|shard|hush|cog|smoke|works|boiler|rib|moor|skull|pit] [noecho] [noskills] [nointerrupt] [notalents] [build=<talent key>,..] [lv<N>] [gear=<0-4>] [gather] [fish] [night|dusk]`
   (hunts path with A* and get a zone weapon; it prints `xp_min` for balance checks;
   `gather` also picks herb patches, works veins and skins bodies and prints `harvests`, `veins` and `skins`; `fish` casts at ripples and prints `fish=`; `meal=<dish>` eats that dish first; `night` starts at
   22:00, `dusk` at 19:00; it casts class skills when they fit and prints `skills=`,
@@ -235,6 +235,12 @@ Milestones 0–2 are done. Milestone 3 (vertical slice) is mostly done:
   beasts, 16 quests, four herbs, four fish, galvan and obdurite (and spinel), and the first 79 pieces of tier 5 gear
   (`brass_content.gd`, `brass_items.gd`, `GearLooksBrass`; town: `tinwhistle_painter.gd`). Its first dungeon, the Assembly (door: the
   `assembly_hall` house in the Idle Works), has 19 more (`assembly_items.gd`, looks in `GearLooksWorks`); the second, the Firebox (door: the Boiler itself, `the_boiler`), 19 more (`firebox_items.gd`).
+- **Giantsfall** (levels 28–40): a land grown over a giant that fell from the sky, reached by ship. Knucklebay (shop, stash,
+  forge, cauldron, workbench) in the curl of its fingers, Ribgate (ribs and turf), Marrowmoor (a pink moor where people sleep and
+  dream its dreams), the Skullcap (the white brow, the Eye) and Heartpit (red ground, the Heart, which beats), fourteen enemies,
+  16 quests, four herbs, four fish, skyiron (Mining 37), giant's bone and marrow, and 56 more pieces of tier 5 gear
+  (`giant_content.gd`, `giant_items.gd`, `GearLooksGiant`, `giant_folk.gd`; town: `knucklebay_painter.gd`; scenery:
+  `art_scenery_giant.gd`). Its dungeons and raid (the Beating Dark) are not built yet.
 - **Midwater:** the safe harbor island where all ships meet (shop, stash, forge, cauldron, inn,
   lighthouse, two quests). Level cap 50; the plan for the rest is in `docs/OPEN_WORLD.md`.
 
@@ -244,7 +250,7 @@ Key hooks:
   `land_content.gd`. `Lands.HOMES`: where a new hero can start (the creator's Home row). Ships are
   `Ferry` gates that open the sea chart (`SeaChartScreen`; routes in `Lands`); waystones and fast travel stay inside a land. The Amberlands' enemies, herbs,
   shops and quests: `amber_content.gd`; gear: `amber_items.gd`, `GearLooksAmber`; town: `port_painter.gd`.
-- **Gear tiers:** `EquipmentData.tier` (1 Hearthlands, 2 Amberlands, 3 Russet Marches and Rimelands, 4 the deep Undertide and the Duskmere, 5 the Brass Reach from the Idle Works). Drops, class swaps and
+- **Gear tiers:** `EquipmentData.tier` (1 Hearthlands, 2 Amberlands, 3 Russet Marches and Rimelands, 4 the deep Undertide and the Duskmere, 5 the Brass Reach from the Idle Works and Giantsfall from Marrowmoor). Drops, class swaps and
   quest rewards (`QuestData.reward_gear_tier`) stay inside one tier. Lands of the same
   levels share a tier; `GearTiers` maps enemy levels to tiers and lifts drops to it.
 - **Quests:** `data/quests/*.tres` (`QuestData.giver` = the Npc's `display_name`). Progress is
@@ -378,8 +384,8 @@ Key hooks:
   magic: glow, `homing`, half of defense). A new pattern needs a look (tested); draw it in
   `assets/_source/projectiles.txt`, then rebuild art.
 - **Enemy roles, casts, interrupts:** all in `tools/content/enemy_roles.gd` (runs last in
-  build_content): `ROLES`, quick `SHOTS`; `SPELLS` (`SpellData`, `data/spells/`) and
-  `BOSS_CASTS` are in `enemy_spells.gd` beside it. A new enemy needs a row there; a CASTER must have an interruptible spell and
+  build_content): `ROLES`, quick `SHOTS`; `SPELLS` (`SpellData`, `data/spells/`) are in `enemy_spells.gd` beside it,
+  `BOSS_CASTS` in `boss_casts.gd` and `VOICES` in `enemy_voices.gd`. A new enemy needs a row there; a CASTER must have an interruptible spell and
   nobody else may (the nameplate's violet promises it; tested). `EnemyCaster` runs casts, the
   `Cast` state is added by `Enemy`. Class interrupts: `ClassData.interrupt`, tuned in
   `skill_content.gd` (`_interrupt_defs`), used by `ClassInterrupt` (F, right mouse, left stick
@@ -401,7 +407,7 @@ Key hooks:
 - **Sound:** `Audio.play(&"id")` (hero, menus) or `Audio.play_at(&"id", position)`; ids by
   name: `attack_/charged_<class>`, `skill_<id>`, `alert_/die_<voice>`, `hit_<material>`,
   `step_<ground>`, `drop_<rarity>`. Recipes in `tools/content/audio/sfx_content.gd`, scores in
-  `assets/_source/music/*.txt`. A new class, skill, enemy (`VOICES` in `enemy_roles.gd`) or
+  `assets/_source/music/*.txt`. A new class, skill, enemy (`VOICES` in `enemy_voices.gd`) or
   place (`Soundscape.PLACES`; `SHARED` lets two regions share a piece) needs its sounds; tests fail without them. Volumes: `SoundMix`,
   set on `SettingsScreen` (Esc), saved in `user://settings.cfg`. Tests read `Audio.heard`.
 - **Level gap and XP:** `LevelGap` (in `Hurtbox.receive`): a hero hits an enemy N levels up ×0.9^N and is hit by it
@@ -424,7 +430,7 @@ Key hooks:
 - **Boss art:** solid models (`tools/content/boss_models_*.gd`, `BossCanvas`, `BossPose`) drawn from
   three views into one sheet per boss (`assets/sprites/bosses/<id>.png`, `BossSheet.path`) by build_bosses; layout in `BossSheet`, played by `BossAnimator`
   (also `rear`, `charge`, `release`, `roar`). A new boss needs a model and a row in `BossSheet`.
-- **Gear pool:** 1227 pieces, common to legendary (539 of them only from dungeon bosses, 269 of tier 2, 300 of tier 3, 168 of tier 4, 117 of tier 5, 30 leather ones only from workbenches). Weapons and drop chances per rarity:
+- **Gear pool:** 1283 pieces, common to legendary (539 of them only from dungeon bosses, 269 of tier 2, 300 of tier 3, 168 of tier 4, 173 of tier 5, 30 leather ones only from workbenches). Weapons and drop chances per rarity:
   `tools/content/weapon_content.gd` (`gear` table for early zones, `gear_fine` from level 5).
   Legendaries have a power: `EquipmentData.specials` (the same names talents use; worn gear is
   added into `TalentBook.value`) + `power_text`, and `made_for` a class (drops lean to it,
@@ -435,6 +441,6 @@ Key hooks:
   `legendary_sets.gd`); the build writes `EquipmentData.set_id`. Shown by `ItemTooltip.set_lines`.
 
 Next (from the roadmap):
-- Giantsfall (to 40): see "Lands" in `docs/OPEN_WORLD.md`.
+- Giantsfall's two dungeons and the Beating Dark raid (40, tier 5 legendaries): see "Lands" in `docs/OPEN_WORLD.md`.
 - Audio: tune by ear; art follow-ups.
 - Talent wheel follow-ups: saved builds; the mage in the raid.

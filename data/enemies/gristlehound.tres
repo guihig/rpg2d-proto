@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Resource" path="res://data/loot_tables/gristlehound.tres" id="1_4wfs6"]
+[ext_resource type="Resource" path="res://data/gathering/body_gristlehound.tres" id="1_fhghr"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_fhghr"]
+[ext_resource type="Script" path="res://src/entities/enemies/enemy_data.gd" id="3_cssk2"]
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="4_7hvyu"]
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="5_y1nhs"]
+
+[sub_resource type="Resource" id="Resource_00mdn"]
+script = ExtResource("5_y1nhs")
+max_hp = 1043
+attack = 51
+defense = 19
+move_speed = 82.0
+crit_chance = 0.0
+
+[resource]
+script = ExtResource("3_cssk2")
+id = &"gristlehound"
+display_name = "Gristlehound"
+stats = SubResource("Resource_00mdn")
+xp = 141
+skill_xp_scale = 0.12
+level = 31
+loot_table = ExtResource("1_4wfs6")
+gold_min = 28
+gold_max = 52
+gold_chance = 0.45
+carcass = ExtResource("1_fhghr")
+aggro_range = 130.0
+leash_range = 270.0
+attack_range = 100.0
+attack_cooldown = 1.5
+steady = true

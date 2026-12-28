@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Resource" path="res://data/loot_tables/pulsecaller.tres" id="1_usw8l"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_ppeas"]
+[ext_resource type="Script" path="res://src/entities/enemies/enemy_data.gd" id="3_q3uto"]
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="4_w1yxp"]
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="5_ajpcv"]
+[ext_resource type="Resource" path="res://data/spells/quicken.tres" id="5_w1yxp"]
+[ext_resource type="Resource" path="res://data/spells/beat.tres" id="6_ajpcv"]
+[ext_resource type="Resource" path="res://data/spells/throb.tres" id="7_0qmwn"]
+
+[sub_resource type="Resource" id="Resource_0qmwn"]
+script = ExtResource("5_ajpcv")
+max_hp = 1662
+attack = 29
+defense = 19
+move_speed = 40.0
+crit_chance = 0.0
+
+[resource]
+script = ExtResource("3_q3uto")
+id = &"pulsecaller"
+display_name = "Pulsecaller"
+roles = 4
+voice = &"folk"
+stats = SubResource("Resource_0qmwn")
+xp = 210
+skill_xp_scale = 0.1
+level = 39
+loot_table = ExtResource("1_usw8l")
+gold_min = 44
+gold_max = 76
+gold_chance = 0.6
+aggro_range = 165.0
+leash_range = 270.0
+attack_range = 154.0
+attack_cooldown = 1.5
+preferred_distance = 106.0
+spells = Array[ExtResource("4_w1yxp")]([ExtResource("5_w1yxp"), ExtResource("6_ajpcv"), ExtResource("7_0qmwn")])

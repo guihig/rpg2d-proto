@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="SeedData" format=3]
+
+[ext_resource type="Resource" path="res://data/items/browmoss.tres" id="1_l4kyd"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_jqak7"]
+[ext_resource type="Script" path="res://src/home/garden/seed_data.gd" id="3_rilgj"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fq113"]
+atlas = ExtResource("2_jqak7")
+region = Rect2(96, 8224, 16, 16)
+
+[resource]
+script = ExtResource("3_rilgj")
+plant_name = "Browmoss"
+crop = ExtResource("1_l4kyd")
+level = 34
+xp = 760
+hours = 24.0
+lands = Array[StringName]([&"giantsfall"])
+only_there = true
+young = Rect2(240, 2864, 16, 16)
+ripe = Rect2(32, 8208, 16, 16)
+id = &"seed_browmoss"
+display_name = "Browmoss Cuttings"
+icon = SubResource("AtlasTexture_fq113")
+stack_size = 99
+value = 4

@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_57s38"]
+[ext_resource type="Resource" path="res://data/items/skyiron_bar.tres" id="2_wnsos"]
+[ext_resource type="Resource" path="res://data/items/giant_marrow.tres" id="3_ix407"]
+[ext_resource type="Resource" path="res://data/items/spinel.tres" id="4_ma63i"]
+[ext_resource type="Resource" path="res://data/items/comet_lance.tres" id="5_tcnt3"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_twjav"]
+
+[sub_resource type="Resource" id="Resource_hnnd6"]
+script = ExtResource("1_57s38")
+item = ExtResource("2_wnsos")
+count = 4
+
+[sub_resource type="Resource" id="Resource_x0dxm"]
+script = ExtResource("1_57s38")
+item = ExtResource("3_ix407")
+count = 2
+
+[sub_resource type="Resource" id="Resource_dhbrj"]
+script = ExtResource("1_57s38")
+item = ExtResource("4_ma63i")
+
+[resource]
+script = ExtResource("6_twjav")
+id = &"giant_comet_lance"
+output = ExtResource("5_tcnt3")
+ingredients = Array[ExtResource("1_57s38")]([SubResource("Resource_hnnd6"), SubResource("Resource_x0dxm"), SubResource("Resource_dhbrj")])
+gold_cost = 5200
+skill_level = 38
+xp = 5200

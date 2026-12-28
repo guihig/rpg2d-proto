@@ -22,6 +22,7 @@ const LAND_ITEMS: Array[GDScript] = [
 	preload("res://tools/content/rime_items.gd"),
 	preload("res://tools/content/tide_items.gd"),
 	preload("res://tools/content/brass_items.gd"),
+	preload("res://tools/content/giant_items.gd"),
 ]
 ## The lands built after the Amberlands, in order (each extends land_content.gd).
 const LANDS: Array[GDScript] = [
@@ -32,6 +33,7 @@ const LANDS: Array[GDScript] = [
 	preload("res://tools/content/tide_content.gd"),
 	preload("res://tools/content/dusk_content.gd"),
 	preload("res://tools/content/brass_content.gd"),
+	preload("res://tools/content/giant_content.gd"),
 ]
 const AmberContent = preload("res://tools/content/amber_content.gd")
 const MidwaterContent = preload("res://tools/content/midwater_content.gd")

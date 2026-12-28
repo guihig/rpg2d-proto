@@ -724,6 +724,12 @@ func _sail_sign(sign: StringName, at: Vector2, cloth: Color) -> Color:
 		&"wave":
 			if d < 13.0 and posmod(int(at.y + 2.5 * sin(at.x * 0.55)), 8) < 3:
 				return Color("f4ecd8")
+		&"bone":
+			var shaft: bool = absf(at.x + at.y) < 2.2 and absf(at.x - at.y) < 18.0
+			var shaft2: bool = absf(at.x - at.y) < 2.2 and absf(at.x + at.y) < 18.0
+			var knobs: bool = absf(absf(at.x) - 9.0) < 2.6 and absf(absf(at.y) - 9.0) < 2.6
+			if shaft or shaft2 or knobs:
+				cloth = Color("5a4a3a")
 		&"gear":
 			var tooth: bool = d < 14.0 and int(rad_to_deg(at.angle()) + 360) % 40 < 18
 			if (d < 10.5 or tooth) and d > 4.0:

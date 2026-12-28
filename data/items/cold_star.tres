@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_p2oye"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_ulp7l"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_chdsb"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_utfmq"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1rx4v"]
+atlas = ExtResource("2_ulp7l")
+region = Rect2(96, 8272, 16, 16)
+
+[sub_resource type="Resource" id="Resource_cm8cq"]
+script = ExtResource("3_chdsb")
+stat = &"magic"
+flat = 62.0
+
+[sub_resource type="Resource" id="Resource_wku1o"]
+script = ExtResource("3_chdsb")
+stat = &"max_hp"
+flat = 47.0
+
+[sub_resource type="Resource" id="Resource_vcxm8"]
+script = ExtResource("3_chdsb")
+stat = &"max_mp"
+flat = 37.0
+
+[resource]
+script = ExtResource("4_utfmq")
+weapon_type = &"rod"
+modifiers = Array[ExtResource("3_chdsb")]([SubResource("Resource_cm8cq"), SubResource("Resource_wku1o"), SubResource("Resource_vcxm8")])
+affix_pool = ExtResource("1_p2oye")
+tier = 5
+id = &"cold_star"
+display_name = "Cold Star"
+icon = SubResource("AtlasTexture_1rx4v")
+rarity = 3
+value = 750
+description = "A bit of the sky the giant brought with it. It is very cold and very bright."

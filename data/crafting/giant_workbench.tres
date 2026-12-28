@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="RecipeBook" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="1_g5oym"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/giant_tent_kit.tres" id="2_n6gi5"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/giant_camp_kit.tres" id="3_j3t5a"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/giant_hide_quiver.tres" id="4_82mxk"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/giant_delvers_pack.tres" id="5_rcqs3"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/giant_fleecewalker_hood.tres" id="6_f81tr"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/giant_fleecewalker_mantle.tres" id="7_wii1w"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/giant_fleecewalker_jerkin.tres" id="8_ds74k"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/giant_fleecewalker_leggings.tres" id="9_6samj"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/giant_fleecewalker_boots.tres" id="10_4osn8"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/giant_browstalker_hood.tres" id="11_m8mv6"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/giant_browstalker_spaulders.tres" id="12_6fn0j"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/giant_browstalker_jerkin.tres" id="13_baj3x"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/giant_browstalker_leggings.tres" id="14_3g2u7"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/giant_browstalker_boots.tres" id="15_nutbv"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_book.gd" id="16_hujs4"]
+
+[resource]
+script = ExtResource("16_hujs4")
+id = &"giant_workbench"
+display_name = "Rook's Workbench"
+skill = &"leatherworking"
+greeting = "Hide on the left, fleece on the right. The fleece sheds. Everything sheds."
+recipes = Array[ExtResource("1_g5oym")]([ExtResource("2_n6gi5"), ExtResource("3_j3t5a"), ExtResource("4_82mxk"), ExtResource("5_rcqs3"), ExtResource("6_f81tr"), ExtResource("7_wii1w"), ExtResource("8_ds74k"), ExtResource("9_6samj"), ExtResource("10_4osn8"), ExtResource("11_m8mv6"), ExtResource("12_6fn0j"), ExtResource("13_baj3x"), ExtResource("14_3g2u7"), ExtResource("15_nutbv")])

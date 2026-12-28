@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_am4tk"]
+[ext_resource type="Resource" path="res://data/items/skyiron_bar.tres" id="2_wwrv2"]
+[ext_resource type="Resource" path="res://data/items/giant_marrow.tres" id="3_pfrjg"]
+[ext_resource type="Resource" path="res://data/items/spinel.tres" id="4_vtmqs"]
+[ext_resource type="Resource" path="res://data/items/starsplitter.tres" id="5_hby33"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_5ofso"]
+
+[sub_resource type="Resource" id="Resource_5saiv"]
+script = ExtResource("1_am4tk")
+item = ExtResource("2_wwrv2")
+count = 4
+
+[sub_resource type="Resource" id="Resource_y4iif"]
+script = ExtResource("1_am4tk")
+item = ExtResource("3_pfrjg")
+count = 2
+
+[sub_resource type="Resource" id="Resource_p5jk5"]
+script = ExtResource("1_am4tk")
+item = ExtResource("4_vtmqs")
+
+[resource]
+script = ExtResource("6_5ofso")
+id = &"giant_starsplitter"
+output = ExtResource("5_hby33")
+ingredients = Array[ExtResource("1_am4tk")]([SubResource("Resource_5saiv"), SubResource("Resource_y4iif"), SubResource("Resource_p5jk5")])
+gold_cost = 5200
+skill_level = 38
+xp = 5200

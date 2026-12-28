@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_6rycb"]
+[ext_resource type="Resource" path="res://data/items/skyiron_bar.tres" id="2_4yo7k"]
+[ext_resource type="Resource" path="res://data/items/giant_marrow.tres" id="3_11pjs"]
+[ext_resource type="Resource" path="res://data/items/spinel.tres" id="4_pv4m1"]
+[ext_resource type="Resource" path="res://data/items/skyfall.tres" id="5_lbmo7"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_al2oh"]
+
+[sub_resource type="Resource" id="Resource_rqsj5"]
+script = ExtResource("1_6rycb")
+item = ExtResource("2_4yo7k")
+count = 4
+
+[sub_resource type="Resource" id="Resource_a75q8"]
+script = ExtResource("1_6rycb")
+item = ExtResource("3_11pjs")
+count = 2
+
+[sub_resource type="Resource" id="Resource_wmf0r"]
+script = ExtResource("1_6rycb")
+item = ExtResource("4_pv4m1")
+
+[resource]
+script = ExtResource("6_al2oh")
+id = &"giant_skyfall"
+output = ExtResource("5_lbmo7")
+ingredients = Array[ExtResource("1_6rycb")]([SubResource("Resource_rqsj5"), SubResource("Resource_a75q8"), SubResource("Resource_wmf0r")])
+gold_cost = 5200
+skill_level = 38
+xp = 5200

@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_246f2"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_meat8"]
+[ext_resource type="Resource" path="res://data/items/heartbeat_draught.tres" id="3_jf3y7"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="4_auj3o"]
+
+[sub_resource type="Resource" id="Resource_g32ri"]
+script = ExtResource("1_246f2")
+target = &"pulsecaller"
+count = 6
+label = "Pulsecallers"
+
+[sub_resource type="Resource" id="Resource_30pyk"]
+script = ExtResource("1_246f2")
+kind = 2
+target = &"the_heart"
+label = "Look at the Heart"
+
+[resource]
+script = ExtResource("4_auj3o")
+id = &"moll_2_callers"
+title = "Don't Call It"
+giver = "Pulsewatcher Moll"
+objectives = Array[ExtResource("1_246f2")]([SubResource("Resource_g32ri"), SubResource("Resource_30pyk")])
+requires = Array[StringName]([&"moll_1_clots"])
+offer_lines = PackedStringArray("The pulsecallers beat a drum by the Heart, and the Heart answers. Faster every year.", "Once a year, then once a month, now once a day. Stop the drummers. Six of them.", "Then go and look at it. Just look. Tell me it isn\'t getting bigger.")
+reminder_lines = PackedStringArray("Pulsecallers around the Heart, in the far southeast of Heartpit.")
+complete_lines = PackedStringArray("It is getting bigger. ...Well. Better we know. I\'ll keep counting.", "Somebody will have to go in, one day. Not today.")
+reward_gold = 2600
+reward_xp = 8400
+reward_items = Array[ExtResource("2_meat8")]([ExtResource("3_jf3y7")])
+reward_gear_rarity = 3
+reward_gear_tier = 5

@@ -123,6 +123,20 @@ const BRASS_FISH: Array[Array] = [
 	[&"scald_char", "Scald Char", 3, 380, "It swims where the water boils. It comes out cooked."],
 ]
 const BRASS_ROW: int = 470
+## Giantsfall's, from the first column of GIANT_ROW.
+const GIANT_FISH: Array[Array] = [
+	[&"rib_carp", "Rib Carp", 2, 230, "It grows in the rain that stands between the ribs. Bony."],
+	[&"moor_eel", "Moor Eel", 2, 270, "Pink as marrow. It sleeps in the peat and dreams of eels."],
+	[
+		&"socket_trout",
+		"Socket Trout",
+		3,
+		340,
+		"From the dark water of the Eye. It looks back at you."
+	],
+	[&"pulsefin", "Pulsefin", 3, 420, "It swims in time with the heart. Everything here does."],
+]
+const GIANT_ROW: int = 514
 ## Water -> [fish, fishing level, xp, weight next to the main fish's 100, always fights,
 ## strength, only at night].
 const ALSO: Dictionary[StringName, Array] = {
@@ -281,6 +295,7 @@ const RIME: Vector2i = Vector2i(55, 125)
 const TIDE: Vector2i = Vector2i(80, 170)
 const DUSK: Vector2i = Vector2i(100, 210)
 const BRASS: Vector2i = Vector2i(130, 260)
+const GIANT: Vector2i = Vector2i(150, 290)
 ## [id, fish, fishing level, xp, chance of a fight, strength, gem, gold, bag, light]
 const WATERS: Array[Array] = [
 	[&"fish_dace", &"meadow_dace", 1, 10, BIG_CHANCE, 1.0, &"garnet", HOME, &"linen_pouch"],
@@ -342,6 +357,10 @@ const WATERS: Array[Array] = [
 	[&"fish_sootloach", &"soot_loach", 28, 450, 0.25, 2.3, &"spinel", BRASS, &"delvers_pack"],
 	[&"fish_slickfin", &"slickfin", 31, 540, 0.25, 2.5, &"spinel", BRASS, &"delvers_pack"],
 	[&"fish_scaldchar", &"scald_char", 34, 640, 1.0, 2.8, &"spinel", BRASS, &"delvers_pack"],
+	[&"fish_ribcarp", &"rib_carp", 28, 470, 0.2, 2.3, &"spinel", GIANT, &"delvers_pack"],
+	[&"fish_mooreel", &"moor_eel", 31, 560, 0.25, 2.5, &"spinel", GIANT, &"delvers_pack"],
+	[&"fish_sockettrout", &"socket_trout", 34, 660, 0.25, 2.7, &"spinel", GIANT, &"delvers_pack"],
+	[&"fish_pulsefin", &"pulsefin", 37, 760, 1.0, 3.0, &"spinel", GIANT, &"delvers_pack"],
 ]
 ## A soft light where it is dark: water -> color.
 const GLOW: Dictionary[StringName, Color] = {
@@ -494,6 +513,8 @@ func build_items(items: Dictionary[StringName, ItemData]) -> void:
 		_build_fish(items, DUSK_FISH[i], i, DUSK_ROW)
 	for i: int in BRASS_FISH.size():
 		_build_fish(items, BRASS_FISH[i], i, BRASS_ROW)
+	for i: int in GIANT_FISH.size():
+		_build_fish(items, GIANT_FISH[i], i, GIANT_ROW)
 
 
 func build_waters(items: Dictionary[StringName, ItemData]) -> void:

@@ -132,7 +132,7 @@ by `tools/build_test_room.gd`. After changing tiles, rebuild the maps that use t
 ## Scenery sheet (outdoor trees, rocks, plants, caves, cliffs)
 `assets/tilesets/scenery.png` (512×4160) is its own sheet, the tileset's source 1, so it can
 change without touching the atlas. Drawn by `tools/content/art_scenery.gd` (trees) and
-`art_scenery_props.gd` (the rest), and `art_scenery_amber.gd` for the desert, `art_scenery_harbor.gd` for Midwater, `art_scenery_skerry.gd` for the Skerrows, `art_scenery_marches.gd` for the Russet Marches, `art_scenery_rime.gd` for the Rimelands, `art_scenery_tide.gd` for the Undertide, `art_scenery_dusk.gd` for the Duskmere, `art_scenery_brass.gd` for the Brass Reach (rows 224–259), `art_scenery_maw.gd` for the Greenmaw (from row 80 of the sheet); slots, sizes and kinds are in `scenery_sheet.gd`; colors are
+`art_scenery_props.gd` (the rest), and `art_scenery_amber.gd` for the desert, `art_scenery_harbor.gd` for Midwater, `art_scenery_skerry.gd` for the Skerrows, `art_scenery_marches.gd` for the Russet Marches, `art_scenery_rime.gd` for the Rimelands, `art_scenery_tide.gd` for the Undertide, `art_scenery_dusk.gd` for the Duskmere, `art_scenery_brass.gd` for the Brass Reach (rows 224–259), `art_scenery_giant.gd` for Giantsfall (rows 260–291; its cliffs `ribrock` and `veinrock` beside the Heart), `art_scenery_maw.gd` for the Greenmaw (from row 80 of the sheet); slots, sizes and kinds are in `scenery_sheet.gd`; colors are
 named ramps (`leaf0`–`leaf5`…) in `assets/_source/scenery.gpl`, also used by the outdoor ground
 and water.
 - **Look:** pixel art with a cartoon shape. Crowns are piles of round lobes, shingled with leaf
@@ -282,7 +282,11 @@ Slots kept the roles of the old placeholder atlas, so maps and scenes didn't mov
 | rows 487–495 | the Firebox's ground: `firebox` (487–488/492–493, herringbone fire brick); row 491 its plain tiles; 489–490, 494–495 and row 491 from column 8 free for another |
 | rows 496–502 | the Firebox's props, nest and floor hazards (`art/firebox.txt`, `.tmp/fbx1/art.py`) |
 | row 503 | its weapons |
-| rows 504–511 | free (the atlas is 16×512) |
+| rows 504–512 | Giantsfall's ground: fellgrass (504/509), marrow (505), bonedust (506), veinred (507) and their plateaus (508, 510–512) (`art_terrain.gd`) |
+| rows 513–515 | its herbs, potions, hide, fleece, giant's bone and marrow; fish, seeds and dishes; skyiron (`art/giant.txt`, `.tmp/gf2/art.py`) |
+| rows 516–517 | its weapons (`giant_items.gd`) |
+| rows 518–519 | icons of its armor (`GearLooksGiant`, `heroes/gear_giant.txt`: the Brass Reach's rare and epic pieces recolored) |
+| rows 520–527 | free (the atlas is 16×528) |
 
 **Homes** (`assets/sprites/home.png`): the three houses, room tiles, furniture and trophy frames, painted by
 `tools/content/art_home.gd` in build_art; regions in `HomeSheet` (`src/home/home_sheet.gd`).

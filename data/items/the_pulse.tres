@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_jgjtp"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_g64he"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_ecutd"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_mhqo6"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dfon5"]
+atlas = ExtResource("2_g64he")
+region = Rect2(112, 8272, 16, 16)
+
+[sub_resource type="Resource" id="Resource_kv8sm"]
+script = ExtResource("3_ecutd")
+stat = &"magic"
+flat = 59.0
+
+[sub_resource type="Resource" id="Resource_vxnr2"]
+script = ExtResource("3_ecutd")
+stat = &"defense"
+flat = 26.0
+
+[sub_resource type="Resource" id="Resource_e3n6i"]
+script = ExtResource("3_ecutd")
+stat = &"max_hp"
+flat = 47.0
+
+[resource]
+script = ExtResource("4_mhqo6")
+weapon_type = &"totem"
+modifiers = Array[ExtResource("3_ecutd")]([SubResource("Resource_kv8sm"), SubResource("Resource_vxnr2"), SubResource("Resource_e3n6i")])
+affix_pool = ExtResource("1_jgjtp")
+tier = 5
+id = &"the_pulse"
+display_name = "The Pulse"
+icon = SubResource("AtlasTexture_dfon5")
+rarity = 3
+value = 750
+description = "A clot of the giant's blood gone hard and red. It keeps time."

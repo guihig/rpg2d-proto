@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_kqlvh"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_ojqhs"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="3_kbedm"]
+
+[sub_resource type="Resource" id="Resource_0l7lr"]
+script = ExtResource("1_kqlvh")
+target = &"sleepwalker"
+count = 6
+label = "Sleepwalkers laid down"
+
+[resource]
+script = ExtResource("3_kbedm")
+id = &"ilse_2_walkers"
+title = "Let Them Sleep"
+giver = "Dreamwatcher Ilse"
+objectives = Array[ExtResource("1_kqlvh")]([SubResource("Resource_0l7lr")])
+requires = Array[StringName]([&"ilse_1_wisps"])
+offer_lines = PackedStringArray("Some of them get up. They\'re still asleep, but they walk, and they fight.", "Lay them down. Gently, if you can. They won\'t remember. Six of them.")
+reminder_lines = PackedStringArray("Sleepwalkers on the far moor. They mend each other; break the cast.")
+complete_lines = PackedStringArray("They\'re sleeping properly again. I\'ll sit with them till they wake. Thank you.")
+reward_gold = 1700
+reward_xp = 5400
+reward_gear_rarity = 3
+reward_gear_tier = 5

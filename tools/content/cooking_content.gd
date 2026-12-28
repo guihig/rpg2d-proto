@@ -270,6 +270,45 @@ const BRASS_DISHES: Array[Array] = [
 		"Kept hot on the boiler all day, for whoever comes in last."
 	],
 ]
+## Giantsfall's: its four fish.
+const GIANT_DISHES: Array[Array] = [
+	[
+		&"ribcarp_broth",
+		"Rib Carp Broth",
+		2,
+		29,
+		{HP: 26, DEF: 8},
+		{&"rib_carp": 1, &"bonebell": 1, &"salt": 1},
+		"Boiled on a bone fire in a bone pot. It is very clear and very good for you."
+	],
+	[
+		&"mooreel_pie",
+		"Moor Eel Pie",
+		2,
+		32,
+		{MAG: 10, MP: 18},
+		{&"moor_eel": 1, &"marrowcap": 1, &"flour": 1},
+		"Eat it before bed and you will sleep without dreaming. Mostly."
+	],
+	[
+		&"socket_trout_supper",
+		"Socket Trout Supper",
+		3,
+		35,
+		{ATK: 10, CRIT: 0.02},
+		{&"socket_trout": 1, &"browmoss": 1, &"potato": 1},
+		"It keeps looking at you from the plate. Eat it anyway; it sharpens the eye."
+	],
+	[
+		&"heartpit_stew",
+		"Heartpit Stew",
+		3,
+		38,
+		{HP: 40, ATK: 9, MAG: 9},
+		{&"pulsefin": 1, &"heartroot": 1, &"beans": 1},
+		"Red, hot and thick. You can feel your heart keep time with it."
+	],
+]
 const MAW_DISHES: Array[Array] = [
 	[
 		&"snapleaf_wrap",
@@ -328,6 +367,10 @@ const ICONS: Dictionary[StringName, Vector2i] = {
 	&"sootloach_pie": Vector2i(9, 470),
 	&"slickfin_fry": Vector2i(10, 470),
 	&"end_of_shift_stew": Vector2i(11, 470),
+	&"ribcarp_broth": Vector2i(8, 514),
+	&"mooreel_pie": Vector2i(9, 514),
+	&"socket_trout_supper": Vector2i(10, 514),
+	&"heartpit_stew": Vector2i(11, 514),
 	&"snapleaf_wrap": Vector2i(9, 213),
 	&"betta_tartlet": Vector2i(10, 213),
 	&"honeyed_ham": Vector2i(11, 213),
@@ -367,6 +410,7 @@ const SHOPS: Array[StringName] = [
 	&"tide_merchant",
 	&"dusk_merchant",
 	&"brass_merchant",
+	&"giant_merchant",
 	&"burrows_trader",
 	&"hollow_trader",
 	&"cistern_trader",
@@ -412,6 +456,7 @@ const DROPS: Dictionary[StringName, Array] = {
 	&"bramblehog": [&"boar_meat", 0.5],
 	&"crownhart": [&"boar_meat", 0.6],
 	&"woolram": [&"mutton", 0.5],
+	&"brow_ram": [&"mutton", 0.5],
 	&"snowkin": [&"sourmilk", 0.35],
 	&"stair_pilgrim": [&"sourmilk", 0.4],
 	&"pufferling": [&"sea_grapes", 0.4],
@@ -869,6 +914,7 @@ func _dishes() -> Array[Array]:
 			+ TIDE_DISHES
 			+ DUSK_DISHES
 			+ BRASS_DISHES
+			+ GIANT_DISHES
 			+ FarmContent.DISHES
 		):
 			if def[3] == level:

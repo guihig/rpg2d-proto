@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_si01h"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_sge2l"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_gar04"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_wibtf"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7mkll"]
+atlas = ExtResource("2_sge2l")
+region = Rect2(32, 8288, 16, 16)
+
+[sub_resource type="Resource" id="Resource_0kfw3"]
+script = ExtResource("3_gar04")
+stat = &"defense"
+flat = 49.0
+
+[sub_resource type="Resource" id="Resource_umy1c"]
+script = ExtResource("3_gar04")
+stat = &"attack"
+flat = 9.0
+
+[sub_resource type="Resource" id="Resource_t38lo"]
+script = ExtResource("3_gar04")
+stat = &"max_hp"
+flat = 37.0
+
+[resource]
+script = ExtResource("4_wibtf")
+slot = 5
+modifiers = Array[ExtResource("3_gar04")]([SubResource("Resource_0kfw3"), SubResource("Resource_umy1c"), SubResource("Resource_t38lo")])
+affix_pool = ExtResource("1_si01h")
+look = &"ribplate_cuirass"
+tier = 5
+id = &"ribplate_cuirass"
+display_name = "Ribplate Cuirass"
+icon = SubResource("AtlasTexture_7mkll")
+rarity = 2
+value = 300
+description = "A cage of ribs with you inside it. It is meant to keep things out this time."

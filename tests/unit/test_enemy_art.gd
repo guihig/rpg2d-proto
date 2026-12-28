@@ -4,6 +4,9 @@ extends GutTest
 
 const ENEMY_DIR: String = "res://src/entities/enemies/"
 const GLIDERS: Array[StringName] = [
+	&"ribwing",
+	&"skullcrow",
+	&"bloodmote",
 	&"shade",
 	&"marsh",
 	&"wisp",

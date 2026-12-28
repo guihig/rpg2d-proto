@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="MealData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="1_g2ar5"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="2_ro8c5"]
+[ext_resource type="Script" path="res://src/items/cooking/meal_data.gd" id="3_flci5"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0vb0f"]
+atlas = ExtResource("1_g2ar5")
+region = Rect2(160, 8224, 16, 16)
+
+[sub_resource type="Resource" id="Resource_oib4f"]
+script = ExtResource("2_ro8c5")
+stat = &"attack"
+flat = 10.0
+
+[sub_resource type="Resource" id="Resource_7mq8s"]
+script = ExtResource("2_ro8c5")
+stat = &"crit_chance"
+flat = 0.02
+
+[resource]
+script = ExtResource("3_flci5")
+modifiers = Array[ExtResource("2_ro8c5")]([SubResource("Resource_oib4f"), SubResource("Resource_7mq8s")])
+id = &"socket_trout_supper"
+display_name = "Socket Trout Supper"
+icon = SubResource("AtlasTexture_0vb0f")
+rarity = 3
+stack_size = 10
+value = 540
+description = "It keeps looking at you from the plate. Eat it anyway; it sharpens the eye."

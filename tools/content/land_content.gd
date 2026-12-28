@@ -165,7 +165,7 @@ static func _potion_table(level: int) -> String:
 	if level < 25:
 		return "potions_amber" if level < 16 else "potions_marches"
 	if level >= 33:
-		return "potions_brass"
+		return "potions_giant" if level >= 36 else "potions_brass"
 	return "potions_tide" if level < 28 else "potions_dusk"
 
 

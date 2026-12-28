@@ -40,6 +40,10 @@ const HUNTS: Dictionary = {
 	"smoke": [29, &"smokeflats", &"WaystoneFlueEnd", 3],
 	"works": [32, &"idle_works", &"WaystoneLastShift", 3],
 	"boiler": [35, &"boilerheart", &"WaystoneGaugeHill", 3],
+	"rib": [29, &"ribgate", &"WaystoneRibHollow", 3],
+	"moor": [32, &"marrowmoor", &"WaystoneMirestead", 3],
+	"skull": [35, &"skullcap", &"WaystoneBrowhold", 3],
+	"pit": [38, &"heartpit", &"WaystonePulsewatch", 3],
 }
 ## Hunts past level 9: the hero wears gear of the second tier.
 const SECOND_TIER: Array[String] = [
@@ -50,9 +54,11 @@ const THIRD_TIER: Array[String] = [
 	"banner", "crow", "crown", "glass", "stair", "summit", "coral", "pearl", "wreck"
 ]
 ## And past 24, of the fourth.
-const FOURTH_TIER: Array[String] = ["trench", "lamp", "moth", "shard", "hush", "cog", "smoke"]
+const FOURTH_TIER: Array[String] = [
+	"trench", "lamp", "moth", "shard", "hush", "cog", "smoke", "rib"
+]
 ## And past 32, of the fifth.
-const FIFTH_TIER: Array[String] = ["works", "boiler"]
+const FIFTH_TIER: Array[String] = ["works", "boiler", "moor", "skull", "pit"]
 ## "gather": Herbalism and Mining XP for the level a player would have by each zone
 ## (levels 1, 3, 5, 7, 9, 11, 13, 15, then the Skerrows; XpCurve.skill_xp_for_level).
 const GATHER_XP: Dictionary = {
@@ -92,6 +98,10 @@ const GATHER_XP: Dictionary = {
 	"smoke": 27000,
 	"works": 36000,
 	"boiler": 46000,
+	"rib": 30000,
+	"moor": 40000,
+	"skull": 50000,
+	"pit": 60000,
 }
 ## Mode -> the scene of its land, unless that is the Hearthlands.
 const SCENES: Dictionary[String, Array] = {
@@ -103,6 +113,7 @@ const SCENES: Dictionary[String, Array] = {
 	"res://src/world/overworld/undertide.tscn": ["coral", "pearl", "wreck", "trench"],
 	"res://src/world/overworld/duskmere.tscn": ["lamp", "moth", "shard", "hush"],
 	"res://src/world/overworld/brass_reach.tscn": ["cog", "smoke", "works", "boiler"],
+	"res://src/world/overworld/giantsfall.tscn": ["rib", "moor", "skull", "pit"],
 }
 const HOME: String = "res://src/world/overworld/overworld.tscn"
 

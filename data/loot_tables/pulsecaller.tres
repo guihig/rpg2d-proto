@@ -1,0 +1,40 @@
+[gd_resource type="Resource" script_class="LootTable" format=3]
+
+[ext_resource type="Script" path="res://src/items/loot_entry.gd" id="1_1hurr"]
+[ext_resource type="Resource" path="res://data/loot_tables/potions_giant.tres" id="2_jdg1x"]
+[ext_resource type="Resource" path="res://data/loot_tables/gear_brass.tres" id="3_ikma6"]
+[ext_resource type="Resource" path="res://data/items/heartroot.tres" id="4_lveny"]
+[ext_resource type="Resource" path="res://data/items/giant_marrow.tres" id="5_h30bh"]
+[ext_resource type="Resource" path="res://data/items/skyiron_ore.tres" id="6_hs7fq"]
+[ext_resource type="Script" path="res://src/items/loot_table.gd" id="7_5qt48"]
+
+[sub_resource type="Resource" id="Resource_t3246"]
+script = ExtResource("1_1hurr")
+sub_table = ExtResource("2_jdg1x")
+weight = 3
+
+[sub_resource type="Resource" id="Resource_02fgl"]
+script = ExtResource("1_1hurr")
+sub_table = ExtResource("3_ikma6")
+weight = 3
+
+[sub_resource type="Resource" id="Resource_xlkk5"]
+script = ExtResource("1_1hurr")
+item = ExtResource("4_lveny")
+weight = 2
+max_count = 2
+
+[sub_resource type="Resource" id="Resource_8s4ly"]
+script = ExtResource("1_1hurr")
+item = ExtResource("5_h30bh")
+max_count = 2
+
+[sub_resource type="Resource" id="Resource_btaiq"]
+script = ExtResource("1_1hurr")
+item = ExtResource("6_hs7fq")
+max_count = 2
+
+[resource]
+script = ExtResource("7_5qt48")
+nothing_weight = 10
+entries = Array[ExtResource("1_1hurr")]([SubResource("Resource_t3246"), SubResource("Resource_02fgl"), SubResource("Resource_xlkk5"), SubResource("Resource_8s4ly"), SubResource("Resource_btaiq")])

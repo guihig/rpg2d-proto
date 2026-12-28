@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_ei4e5"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_4evq7"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_ih3py"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_h4v7w"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rt7al"]
+atlas = ExtResource("2_4evq7")
+region = Rect2(224, 8304, 16, 16)
+
+[sub_resource type="Resource" id="Resource_ep7yu"]
+script = ExtResource("3_ih3py")
+stat = &"magic"
+flat = 9.0
+
+[sub_resource type="Resource" id="Resource_5mwvy"]
+script = ExtResource("3_ih3py")
+stat = &"defense"
+flat = 17.0
+
+[sub_resource type="Resource" id="Resource_gc4e0"]
+script = ExtResource("3_ih3py")
+stat = &"move_speed"
+percent = 0.05
+
+[resource]
+script = ExtResource("4_h4v7w")
+slot = 8
+modifiers = Array[ExtResource("3_ih3py")]([SubResource("Resource_ep7yu"), SubResource("Resource_5mwvy"), SubResource("Resource_gc4e0")])
+affix_pool = ExtResource("1_ei4e5")
+look = &"dreamweave_slippers"
+tier = 5
+id = &"dreamweave_slippers"
+display_name = "Dreamweave Slippers"
+icon = SubResource("AtlasTexture_rt7al")
+rarity = 3
+value = 750
+description = "Your feet never quite touch the giant."

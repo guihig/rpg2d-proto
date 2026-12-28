@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Resource" path="res://data/loot_tables/sleepwalker.tres" id="1_lor2q"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_6hala"]
+[ext_resource type="Script" path="res://src/entities/enemies/enemy_data.gd" id="3_iv570"]
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="4_54a2k"]
+[ext_resource type="Resource" path="res://data/spells/lullaby.tres" id="5_54a2k"]
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="5_g5sca"]
+[ext_resource type="Resource" path="res://data/spells/murmur.tres" id="6_g5sca"]
+[ext_resource type="Resource" path="res://data/spells/sigh.tres" id="7_rqiq3"]
+
+[sub_resource type="Resource" id="Resource_rqiq3"]
+script = ExtResource("5_g5sca")
+max_hp = 1225
+attack = 24
+defense = 16
+move_speed = 40.0
+crit_chance = 0.0
+
+[resource]
+script = ExtResource("3_iv570")
+id = &"sleepwalker"
+display_name = "Sleepwalker"
+roles = 4
+voice = &"folk"
+stats = SubResource("Resource_rqiq3")
+xp = 169
+skill_xp_scale = 0.11
+level = 33
+loot_table = ExtResource("1_lor2q")
+gold_min = 36
+gold_max = 64
+gold_chance = 0.6
+aggro_range = 160.0
+leash_range = 265.0
+attack_range = 150.0
+attack_cooldown = 1.5
+preferred_distance = 104.0
+spells = Array[ExtResource("4_54a2k")]([ExtResource("5_54a2k"), ExtResource("6_g5sca"), ExtResource("7_rqiq3")])

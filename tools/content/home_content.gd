@@ -31,6 +31,7 @@ const SHOPS: Array[StringName] = [
 	&"tide_merchant",
 	&"dusk_merchant",
 	&"brass_merchant",
+	&"giant_merchant",
 ]
 ## Land -> [title, text, price, whose books the workshop has]
 const PLOTS: Dictionary[StringName, Array] = {
@@ -103,6 +104,13 @@ const PLOTS: Dictionary[StringName, Array] = {
 		"A walled yard under the Town Clock. It is never quiet, and it is never late.",
 		1500,
 		"brass"
+	],
+	&"giantsfall":
+	[
+		"The yard in the palm",
+		"A yard in the hollow of the giant's palm, above Knucklebay. Warm ground, soft turf.",
+		1700,
+		"giant"
 	],
 }
 const MOVING_GOLD: int = 100

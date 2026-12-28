@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="SeedData" format=3]
+
+[ext_resource type="Resource" path="res://data/items/heartroot.tres" id="1_v5qva"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_pm5no"]
+[ext_resource type="Script" path="res://src/home/garden/seed_data.gd" id="3_6sbjs"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3edce"]
+atlas = ExtResource("2_pm5no")
+region = Rect2(112, 8224, 16, 16)
+
+[resource]
+script = ExtResource("3_6sbjs")
+plant_name = "Heartroot"
+crop = ExtResource("1_v5qva")
+level = 37
+xp = 840
+hours = 24.0
+lands = Array[StringName]([&"giantsfall"])
+only_there = true
+young = Rect2(240, 2864, 16, 16)
+ripe = Rect2(48, 8208, 16, 16)
+id = &"seed_heartroot"
+display_name = "Heartroot Sets"
+icon = SubResource("AtlasTexture_3edce")
+stack_size = 99
+value = 4

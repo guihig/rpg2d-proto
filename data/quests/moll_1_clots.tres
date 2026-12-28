@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_046tk"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_djfs5"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="3_5a7id"]
+
+[sub_resource type="Resource" id="Resource_qmvee"]
+script = ExtResource("1_046tk")
+target = &"clotling"
+count = 8
+label = "Clotlings"
+
+[sub_resource type="Resource" id="Resource_wuvjl"]
+script = ExtResource("1_046tk")
+target = &"bloodmote"
+count = 6
+label = "Bloodmotes"
+
+[resource]
+script = ExtResource("3_5a7id")
+id = &"moll_1_clots"
+title = "Bad Blood"
+giver = "Pulsewatcher Moll"
+objectives = Array[ExtResource("1_046tk")]([SubResource("Resource_qmvee"), SubResource("Resource_wuvjl")])
+offer_lines = PackedStringArray("It beats once a day now. Every beat, some of its blood comes up through the ground.", "It clots, and the clots crawl, and the drops float about hot. Eight and six.")
+reminder_lines = PackedStringArray("Clotlings and bloodmotes in Heartpit, around Pulsewatch.")
+complete_lines = PackedStringArray("Better. The ground\'s still red. It\'s always red. But it\'s not crawling.")
+reward_gold = 2200
+reward_xp = 7000
+reward_gear_rarity = 2
+reward_gear_tier = 5

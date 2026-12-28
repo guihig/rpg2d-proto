@@ -1,0 +1,37 @@
+# Marrowmoor: a pink moor where people come to sleep, and dream the giant's dreams
+bpm 64
+beats 4
+room 0.9 0.5
+play I A B A C
+voice harp harp vol=-13 pan=-0.3 echo=0.4
+voice low cello vol=-15 oct=2
+voice pad choir vol=-17 pan=0.1 fold=e3
+voice lead ocarina vol=-13 pan=0.2 echo=0.5
+voice glint bell vol=-23 pan=0.45 echo=0.7
+
+part I
+chords Em | C | Em | B
+harp@.5 ~ 1 5 8 10 8 5 1 5
+low@4 ~ 1
+
+part A
+chords Em | C | G | D | Em | Am | C | B
+harp@.5 ~ 1 5 8 10 8 5 1 5
+low@4 ~ 1
+pad@4 ~ 1+3+5
+lead b4*2 e5*2 | g5*3 f#5 | d5*4 | -*4 | e5 g5 b5*2 | a5*2 g5 e5 | g5*2 e5 c5 | b4*4
+
+part B
+chords Am | Em | C | G | Am | Em | C | B
+harp@.5 ~ 1 3 5 8 5 3 1 3
+low@4 ~ 1
+pad@4 ~ 1+3+5
+lead -*2 c6 b5 | g5*4 | -*2 e5 g5 | d5*4 | -*2 c6 e6 | b5*2 g5*2 | a5 g5 e5 c5 | d#5*4
+glint -*4 | -*3 b6 | -*4 | -*3 d6 | -*4 | -*3 g6 | -*4 | f#6*4
+
+part C
+chords C | Bm | Am | Em | C | Bm | C | B
+harp@1 ~ 1 5 8 5
+low@4 ~ 1
+pad@4 ~ 1+3+5
+lead e5*4 | d5*2 f#5*2 | e5*2 c5*2 | b4*4 | g5*4 | f#5*2 d5*2 | e5 d5 c5 a4 | b4*4

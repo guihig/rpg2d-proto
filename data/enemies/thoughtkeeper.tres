@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Resource" path="res://data/loot_tables/thoughtkeeper.tres" id="1_o8yls"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_ykcvu"]
+[ext_resource type="Script" path="res://src/entities/enemies/enemy_data.gd" id="3_jsyuk"]
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="4_gl1sl"]
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="5_2hmsk"]
+[ext_resource type="Resource" path="res://data/spells/forget_it.tres" id="5_gl1sl"]
+[ext_resource type="Resource" path="res://data/spells/notion.tres" id="6_2hmsk"]
+[ext_resource type="Resource" path="res://data/spells/whisper.tres" id="7_3lbhb"]
+
+[sub_resource type="Resource" id="Resource_3lbhb"]
+script = ExtResource("5_2hmsk")
+max_hp = 1436
+attack = 26
+defense = 17
+move_speed = 40.0
+crit_chance = 0.0
+
+[resource]
+script = ExtResource("3_jsyuk")
+id = &"thoughtkeeper"
+display_name = "Thoughtkeeper"
+roles = 4
+voice = &"spirit"
+stats = SubResource("Resource_3lbhb")
+xp = 189
+skill_xp_scale = 0.1
+level = 36
+loot_table = ExtResource("1_o8yls")
+gold_min = 40
+gold_max = 70
+gold_chance = 0.6
+aggro_range = 165.0
+leash_range = 270.0
+attack_range = 154.0
+attack_cooldown = 1.5
+preferred_distance = 106.0
+spells = Array[ExtResource("4_gl1sl")]([ExtResource("5_gl1sl"), ExtResource("6_2hmsk"), ExtResource("7_3lbhb")])

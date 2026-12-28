@@ -145,6 +145,20 @@ const VERDIGRIS_PLATEAU_ROW: int = 464
 const SOOT_PLATEAU_ROW: int = 466
 const RUSTDUST_PLATEAU_ROW: int = 467
 const CLINKER_PLATEAU_ROW: int = 468
+const FELLGRASS_ROW: int = 504
+const MARROW_ROW: int = 505
+const BONEDUST_ROW: int = 506
+const VEINRED_ROW: int = 507
+const FELLGRASS_PLATEAU_ROW: int = 508
+const MARROW_PLATEAU_ROW: int = 510
+const BONEDUST_PLATEAU_ROW: int = 511
+const VEINRED_PLATEAU_ROW: int = 512
+const FELLGRASS: Array[String] = [
+	"fellgrass0", "fellgrass1", "fellgrass2", "fellgrass3", "fellgrass4"
+]
+const MARROW: Array[String] = ["marrow0", "marrow1", "marrow2", "marrow3", "marrow4"]
+const BONEDUST: Array[String] = ["bonedust0", "bonedust1", "bonedust2", "bonedust3", "bonedust4"]
+const VEINRED: Array[String] = ["veinred0", "veinred1", "veinred2", "veinred3", "veinred4"]
 const VERDIGRIS: Array[String] = [
 	"verdigris0", "verdigris1", "verdigris2", "verdigris3", "verdigris4"
 ]
@@ -194,7 +208,8 @@ const BARE: Array[Array] = [
 	GLASSDUST,
 	SOOT,
 	RUSTDUST,
-	CLINKER
+	CLINKER,
+	BONEDUST
 ]
 const CLIFF: int = 8
 ## Dungeons with stone of their own: the cave's rock, cobbles and floor in the ramp
@@ -252,6 +267,7 @@ func paint() -> void:
 			_grass(mask, CORALSAND_ROW + shift, CORALSAND)
 			_grass(mask, BLACKSAND_ROW + shift, BLACKSAND)
 			_grass(mask, VERDIGRIS_ROW + shift, VERDIGRIS)
+			_grass(mask, FELLGRASS_ROW + shift, FELLGRASS)
 	_salt = 0
 	for mask: int in 16:
 		_plateau(Vector2i(mask, PLATEAU_ROW), mask, GRASS)
@@ -308,6 +324,13 @@ func paint() -> void:
 		_plateau(Vector2i(mask, SOOT_PLATEAU_ROW), mask, SOOT)
 		_plateau(Vector2i(mask, RUSTDUST_PLATEAU_ROW), mask, RUSTDUST)
 		_plateau(Vector2i(mask, CLINKER_PLATEAU_ROW), mask, CLINKER)
+		_grass(mask, MARROW_ROW, MARROW)
+		_grass(mask, BONEDUST_ROW, BONEDUST)
+		_grass(mask, VEINRED_ROW, VEINRED)
+		_plateau(Vector2i(mask, FELLGRASS_PLATEAU_ROW), mask, FELLGRASS)
+		_plateau(Vector2i(mask, MARROW_PLATEAU_ROW), mask, MARROW)
+		_plateau(Vector2i(mask, BONEDUST_PLATEAU_ROW), mask, BONEDUST)
+		_plateau(Vector2i(mask, VEINRED_PLATEAU_ROW), mask, VEINRED)
 	for theme: String in THEMES:
 		_paint_theme(theme)
 

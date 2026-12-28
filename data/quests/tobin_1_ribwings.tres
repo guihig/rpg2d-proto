@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_0pjw0"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_hfa4g"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="3_ckgwy"]
+
+[sub_resource type="Resource" id="Resource_nvqwm"]
+script = ExtResource("1_0pjw0")
+target = &"ribwing"
+count = 8
+label = "Ribwings"
+
+[sub_resource type="Resource" id="Resource_uhwor"]
+script = ExtResource("1_0pjw0")
+target = &"marrowtick"
+count = 4
+label = "Marrowticks"
+
+[resource]
+script = ExtResource("3_ckgwy")
+id = &"tobin_1_ribwings"
+title = "Under the Ribs"
+giver = "Ribwarden Tobin"
+objectives = Array[ExtResource("1_0pjw0")]([SubResource("Resource_nvqwm"), SubResource("Resource_uhwor")])
+offer_lines = PackedStringArray("The ribwings roost under the ribs and the ticks come up through the turf.", "Between them they\'ve had half our goats. Eight wings and four ticks, if you can.")
+reminder_lines = PackedStringArray("Ribwings and marrowticks all over Ribgate, around Rib Hollow.")
+complete_lines = PackedStringArray("The goats came out of the byre this morning on their own. That\'s a good sign.")
+reward_gold = 1100
+reward_xp = 3600
+reward_gear_rarity = 2
+reward_gear_tier = 4

@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_853u0"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_mjse1"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_ayd8y"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_u8o24"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_biht4"]
+atlas = ExtResource("2_mjse1")
+region = Rect2(160, 8288, 16, 16)
+
+[sub_resource type="Resource" id="Resource_grkui"]
+script = ExtResource("3_ayd8y")
+stat = &"magic"
+flat = 9.0
+
+[sub_resource type="Resource" id="Resource_gdrgu"]
+script = ExtResource("3_ayd8y")
+stat = &"max_mp"
+flat = 27.0
+
+[resource]
+script = ExtResource("4_u8o24")
+slot = 3
+modifiers = Array[ExtResource("3_ayd8y")]([SubResource("Resource_grkui"), SubResource("Resource_gdrgu")])
+affix_pool = ExtResource("1_853u0")
+look = &"moorweaver_hat"
+tier = 5
+id = &"moorweaver_hat"
+display_name = "Moorweaver Hat"
+icon = SubResource("AtlasTexture_biht4")
+rarity = 2
+value = 300
+description = "Woven of moor grass by the dreamwatchers. You dream better under it."

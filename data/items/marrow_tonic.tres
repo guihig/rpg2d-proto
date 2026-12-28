@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="1_hsrcx"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_wsrm6"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_khu45"]
+atlas = ExtResource("1_hsrcx")
+region = Rect2(128, 8208, 16, 16)
+
+[resource]
+script = ExtResource("2_wsrm6")
+id = &"marrow_tonic"
+display_name = "Marrow Tonic"
+icon = SubResource("AtlasTexture_khu45")
+rarity = 3
+stack_size = 10
+value = 760
+description = "Restores 940 HP."
+heal_amount = 940

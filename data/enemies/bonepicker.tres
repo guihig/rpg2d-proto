@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Resource" path="res://data/loot_tables/bonepicker.tres" id="1_mpcy1"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_mv4og"]
+[ext_resource type="Script" path="res://src/entities/enemies/enemy_data.gd" id="3_bfdbi"]
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="4_bd86u"]
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="5_v860q"]
+
+[sub_resource type="Resource" id="Resource_a1tps"]
+script = ExtResource("5_v860q")
+max_hp = 856
+attack = 45
+defense = 19
+move_speed = 52.0
+crit_chance = 0.0
+
+[resource]
+script = ExtResource("3_bfdbi")
+id = &"bonepicker"
+display_name = "Bonepicker"
+voice = &"folk"
+stats = SubResource("Resource_a1tps")
+xp = 120
+skill_xp_scale = 0.14
+level = 28
+loot_table = ExtResource("1_mpcy1")
+gold_min = 24
+gold_max = 46
+gold_chance = 0.5
+aggro_range = 115.0
+leash_range = 245.0
+attack_range = 88.0
+attack_cooldown = 1.5
+steady = true

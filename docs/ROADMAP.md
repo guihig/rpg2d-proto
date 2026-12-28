@@ -220,7 +220,11 @@ Plan: "Lands" in `docs/OPEN_WORLD.md`.
   went in to bank the fire forty years ago), four bosses (the Bellows, Sister Valve, the Flue Wyrm; the
   Mainspring behind the damper, which two of them open), five enemies and the Reach's scaldling, three quests,
   19 pieces of tier 5 gear, two sets, a fire-brick floor, lava, music; its door is the Boiler's own
-- [ ] Giantsfall (to 40)
+- [x] Giantsfall (28–40), a land grown over a fallen giant: Knucklebay (in the curl of its fingers), four
+  regions (Ribgate, Marrowmoor, the Skullcap, Heartpit), fourteen enemies, 16 quests, four herbs, four fish,
+  four dishes, skyiron, giant's bone and marrow, a garden plot, music, and 56 more pieces of tier 5 gear (24
+  weapons, eight suits and two capes) at the forge, the workbench and in the drops
+- [ ] Giantsfall's two dungeons and its raid, the Beating Dark (40, the tier 5 legendaries)
 - [ ] The Skyfold, the Everburn and the Unwritten (to 50), and an ending
 
 ## Professions and camps ← also current

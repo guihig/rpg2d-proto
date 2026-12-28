@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_0d11v"]
+[ext_resource type="Resource" path="res://data/items/skyiron_bar.tres" id="2_sapb2"]
+[ext_resource type="Resource" path="res://data/items/giant_marrow.tres" id="3_swba8"]
+[ext_resource type="Resource" path="res://data/items/spinel.tres" id="4_k2o3f"]
+[ext_resource type="Resource" path="res://data/items/skyforged_plate.tres" id="5_ib2ui"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_880pi"]
+
+[sub_resource type="Resource" id="Resource_urgps"]
+script = ExtResource("1_0d11v")
+item = ExtResource("2_sapb2")
+count = 4
+
+[sub_resource type="Resource" id="Resource_qnmsx"]
+script = ExtResource("1_0d11v")
+item = ExtResource("3_swba8")
+count = 2
+
+[sub_resource type="Resource" id="Resource_4gxv4"]
+script = ExtResource("1_0d11v")
+item = ExtResource("4_k2o3f")
+
+[resource]
+script = ExtResource("6_880pi")
+id = &"giant_skyforged_plate"
+output = ExtResource("5_ib2ui")
+ingredients = Array[ExtResource("1_0d11v")]([SubResource("Resource_urgps"), SubResource("Resource_qnmsx"), SubResource("Resource_4gxv4")])
+gold_cost = 5200
+skill_level = 38
+xp = 5200

@@ -578,6 +578,25 @@ const BAKED: Array[Array] = [
 		[&"smokeweave_mantle", &"merchant_apron", &"patched_breeches"]
 	],
 	["kettle", [0, 1, 2, 4, 2], [&"smokeweave_circlet", &"leather_jerkin", &"soft_shoes"]],
+	# Knucklebay and the villages of Giantsfall
+	["hilde_knap", [2, 3, 1, 1, 3], [&"moorweaver_mantle", &"merchant_apron", &"travel_trousers"]],
+	["brannoc", [3, 1, 4, 2, 0], [&"bonebell_cape", &"shipwright_vest", &"fleecewalker_boots"]],
+	["gerda_thew", [1, 2, 2, 4, 2], [&"ribplate_pauldrons", &"smith_apron", &"ribplate_sabatons"]],
+	["tanner_rook", [0, 0, 3, 1, 1], [&"fleecewalker_hood", &"leather_jerkin", &"trail_boots"]],
+	["herbwife_nell", [2, 5, 0, 3, 2], [&"moorweaver_hat", &"apprentice_robe", &"soft_shoes"]],
+	["ribwarden", [1, 1, 2, 0, 1], [&"ribplate_helm", &"fleecewalker_jerkin", &"trail_boots"]],
+	[
+		"carver_esk",
+		[3, 4, 1, 2, 0],
+		[&"fleecewalker_mantle", &"merchant_apron", &"patched_breeches"]
+	],
+	[
+		"dreamwatcher",
+		[0, 3, 4, 4, 3],
+		[&"moorweaver_mantle", &"moorweaver_robe", &"moorweaver_shoes"]
+	],
+	["elder_yarrow", [1, 5, 0, 1, 2], [&"fleecewalker_hood", &"apprentice_robe", &"soft_shoes"]],
+	["pulsewatcher", [2, 4, 3, 2, 1], [&"bonebell_cape", &"leather_jerkin", &"encore_slippers"]],
 ]
 
 ## Icons of plain trousers and boots (on the body they are just recolored legs):

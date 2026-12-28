@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="1_67qcg"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_5t3hj"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kilro"]
+atlas = ExtResource("1_67qcg")
+region = Rect2(160, 8208, 16, 16)
+
+[resource]
+script = ExtResource("2_5t3hj")
+id = &"gristle_hide"
+display_name = "Gristlehound Hide"
+icon = SubResource("AtlasTexture_kilro")
+rarity = 2
+stack_size = 99
+value = 128
+description = "Tough as gristle, which is what the hounds eat. It takes a long time to chew through."

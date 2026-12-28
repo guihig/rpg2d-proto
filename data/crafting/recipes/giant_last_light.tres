@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_4yti8"]
+[ext_resource type="Resource" path="res://data/items/skyiron_bar.tres" id="2_uo7q2"]
+[ext_resource type="Resource" path="res://data/items/giant_marrow.tres" id="3_kkkf7"]
+[ext_resource type="Resource" path="res://data/items/spinel.tres" id="4_ogdho"]
+[ext_resource type="Resource" path="res://data/items/last_light.tres" id="5_wl483"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_lw75o"]
+
+[sub_resource type="Resource" id="Resource_708nj"]
+script = ExtResource("1_4yti8")
+item = ExtResource("2_uo7q2")
+count = 4
+
+[sub_resource type="Resource" id="Resource_cnpdx"]
+script = ExtResource("1_4yti8")
+item = ExtResource("3_kkkf7")
+count = 2
+
+[sub_resource type="Resource" id="Resource_6e1js"]
+script = ExtResource("1_4yti8")
+item = ExtResource("4_ogdho")
+
+[resource]
+script = ExtResource("6_lw75o")
+id = &"giant_last_light"
+output = ExtResource("5_wl483")
+ingredients = Array[ExtResource("1_4yti8")]([SubResource("Resource_708nj"), SubResource("Resource_cnpdx"), SubResource("Resource_6e1js")])
+gold_cost = 5200
+skill_level = 38
+xp = 5200

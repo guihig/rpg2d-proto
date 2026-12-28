@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="GatherData" format=3]
+
+[ext_resource type="Resource" path="res://data/items/bonebell.tres" id="1_layik"]
+[ext_resource type="Resource" path="res://data/items/seed_bonebell.tres" id="1_lxlwq"]
+[ext_resource type="Script" path="res://src/items/gathering/gather_data.gd" id="2_lxlwq"]
+
+[resource]
+script = ExtResource("2_lxlwq")
+id = &"bonebell"
+display_name = "Bonebell"
+item = ExtResource("1_layik")
+skill_level = 28
+xp = 480
+gem = ExtResource("1_lxlwq")
+gem_chance = 0.12
+region = Rect2(0, 8208, 16, 16)
+spent_region = Rect2(176, 480, 16, 16)

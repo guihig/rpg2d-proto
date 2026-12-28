@@ -200,6 +200,20 @@ const ROWS: Array[StringName] = [
 	&"sparkthrower",
 	&"valvetender",
 	&"clinkerling",
+	&"bonepicker",
+	&"ribwing",
+	&"marrowtick",
+	&"bonesetter",
+	&"gristlehound",
+	&"dreamwisp",
+	&"sleepwalker",
+	&"brow_ram",
+	&"skullcrow",
+	&"thoughtkeeper",
+	&"skullwarden",
+	&"clotling",
+	&"bloodmote",
+	&"pulsecaller",
 ]
 ## Highest painted pixel row of each row's idle frame (a test checks it).
 const TOPS: Array[int] = [
@@ -385,7 +399,21 @@ const TOPS: Array[int] = [
 	9,
 	10,
 	9,
-	12
+	12,
+	7,
+	7,
+	16,
+	9,
+	8,
+	14,
+	7,
+	10,
+	7,
+	7,
+	6,
+	12,
+	6,
+	6,
 ]
 
 ## The heroes' companions (Companion), drawn the same way: rows, highest rows.

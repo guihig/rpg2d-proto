@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_teoh7"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_8hynf"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_esgnq"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_reem4"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ay41f"]
+atlas = ExtResource("2_8hynf")
+region = Rect2(176, 8304, 16, 16)
+
+[sub_resource type="Resource" id="Resource_3mybs"]
+script = ExtResource("3_esgnq")
+stat = &"magic"
+flat = 13.0
+
+[sub_resource type="Resource" id="Resource_5xjvg"]
+script = ExtResource("3_esgnq")
+stat = &"defense"
+flat = 13.0
+
+[sub_resource type="Resource" id="Resource_r2mm1"]
+script = ExtResource("3_esgnq")
+stat = &"max_mp"
+flat = 42.0
+
+[resource]
+script = ExtResource("4_reem4")
+slot = 4
+modifiers = Array[ExtResource("3_esgnq")]([SubResource("Resource_3mybs"), SubResource("Resource_5xjvg"), SubResource("Resource_r2mm1")])
+affix_pool = ExtResource("1_teoh7")
+look = &"dreamweave_mantle"
+tier = 5
+id = &"dreamweave_mantle"
+display_name = "Dreamweave Mantle"
+icon = SubResource("AtlasTexture_ay41f")
+rarity = 3
+value = 750
+description = "It drifts a little behind you, like a dream does."
