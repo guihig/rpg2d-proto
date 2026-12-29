@@ -12,6 +12,8 @@ extends Level
 const SAVED_SPAWN: StringName = &"Saved"
 ## How fast the outdoor light follows the regions around you (per second).
 const TINT_SPEED: float = 1.2
+## The middle of the hero's body from its feet, for the clearing in the fog.
+const HERO_MIDDLE: Vector2 = Vector2(0, -10)
 ## How much more of another region than the current one must be around you
 ## before the name changes (so walking along a border doesn't flicker).
 const NAME_MARGIN: float = 0.15
@@ -122,16 +124,22 @@ func _ready() -> void:
 		_clouds.settle()
 
 
+## Dungeons and the house keep their own light: no rim from out here.
+func _exit_tree() -> void:
+	HitFeedback.rim = 0.0
+
+
 func _physics_process(delta: float) -> void:
 	if zone != null:
 		_tint.color = _tint.color.lerp(light_color(), minf(1.0, delta * TINT_SPEED))
+		HitFeedback.set_rim(get_tree(), HitFeedback.rim_for(_tint.color), _tint.color)
 		_fog.target = region_fog
 		_snow.target = region_snow
 		_sea.target = region_sea
 		_clouds.target = region_clouds
 	var view: Vector2 = get_viewport().get_visible_rect().size
 	var corner: Vector2 = player.camera.get_screen_center_position() - view / 2.0
-	_fog.follow(corner, delta)
+	_fog.follow(corner, delta, player.global_position + HERO_MIDDLE - corner)
 	_snow.follow(corner, delta)
 	_sea.follow(corner, _day_night.daylight(), delta)
 	_clouds.follow(corner, _day_night.daylight(), delta)

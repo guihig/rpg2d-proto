@@ -425,6 +425,9 @@ Key hooks:
   set on `SettingsScreen` (Esc), saved in `user://settings.cfg` (with the window and keys). Tests read `Audio.heard`.
 - **Key names:** never write a key into a prompt; use `InputNames.of(&"action")` (the bound key, or the gamepad
   button after the pad was used) and `InputNames.moves()`.
+- **Readability:** fog drifts over a haze and clears around the hero (`zone_fog.gdshader`); actors get a pale rim
+  in dim light (`HitFeedback.rim_for`/`set_rim`, from the Overworld); one name per enemy kind in a pack
+  (`NameplateStack`); tall pictures in front of the hero fade (`SeeThroughProps`, on every land's Props layer).
 - **Haven:** walled (`haven_painter.gd`, which also holds the town's `HOUSES`, `PLANTS` and `LIGHTS`, added to
   world_layout's); its art is `art_scenery_haven.gd`.
 - **Saves:** three slots (`SaveManager.SLOTS`, `slot`, `peek`, `latest_slot`); the title picks one. Tests that save

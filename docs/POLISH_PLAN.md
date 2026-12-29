@@ -52,17 +52,22 @@ and the ranger bot never had potions. The bag fix was the bot's (it wore no bags
 
 ## 2. Readability (can you see the hero, the enemy and the bullet)
 
-- [ ] **Blotchy ground blends.** Mirefen, Kelpmoor, Ribgate, Marrowmoor and the Tempest Stair mix two
+- [x] **Blotchy ground blends.** Mirefen, Kelpmoor, Ribgate, Marrowmoor and the Tempest Stair mix two
   grounds in large camouflage blots with too much contrast; the hero gets lost in them. Lower the
   contrast between the blended tones, smaller blots, and keep paths clear.
+  Done (history 88): it was the fog. A haze under softer drifts, and a clearing around the hero.
 - [ ] **Empty fields.** The Kite Isles, Zenith, the Open Blue and parts of the Amberlands are big flat
   areas of one color. Add ground details (tufts, stones, cracks, flowers) as decals placed by the
   scenery planner, not more trees.
-- [ ] **Dark lands.** In the Duskmere and on the Tempest Stair the hero and enemies sink into the
+- [x] **Dark lands.** In the Duskmere and on the Tempest Stair the hero and enemies sink into the
   ground. Give actors a light rim or a stronger outline at night, or a bigger hero light there.
-- [ ] **Nameplates overlap** in packs (two Dune Skitters on one line; a Gnawer under "Skin (hold)" and
+  Done (history 88): a pale rim on every actor when the light is dim.
+- [x] **Nameplates overlap** in packs (two Dune Skitters on one line; a Gnawer under "Skin (hold)" and
   "Needs Skinning"). Stack plates that collide, and hide full-health plates of plain enemies until hurt.
-- [ ] **Tall trees hide the hero** (known). Fade a crown when the hero or a boss is under it.
+  Done (history 88): one name per kind in a pack (plates already stacked). Not done: prompts over
+  carcasses can still sit under a living enemy's plate.
+- [x] **Tall trees hide the hero** (known). Fade a crown when the hero or a boss is under it.
+  Done (history 88) for the hero; enemies behind a crown still hide.
 
 ## 3. Art polish
 

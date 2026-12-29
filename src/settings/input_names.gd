@@ -23,6 +23,8 @@ const BUTTONS: Dictionary[int, String] = {
 }
 ## A stick has to lean this far before it counts as the gamepad being used.
 const LEAN: float = 0.5
+## The most letters a key's name has under a HUD slot.
+const SHORT: int = 3
 
 ## The last input came from a gamepad.
 static var pad: bool = false
@@ -45,6 +47,11 @@ static func of(action: StringName) -> String:
 		if button != "":
 			return button
 	return KeyBindings.key_name(action)
+
+
+## `of`, cut to fit a 16 px slot ("Space" -> "Spa").
+static func short(action: StringName) -> String:
+	return of(action).left(SHORT)
 
 
 ## The first gamepad button or trigger of `action`, or "".

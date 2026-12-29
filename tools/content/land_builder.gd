@@ -9,6 +9,8 @@ const Terrain = preload("res://tools/content/terrain_painter.gd")
 const SceneWriter = preload("res://tools/content/world_scene_writer.gd")
 const SceneryPlanner = preload("res://tools/content/scenery_planner.gd")
 const Scenery = preload("res://tools/content/scenery_sheet.gd")
+## The Props layer's script: tall pictures fade when the hero is behind them.
+const SEE_THROUGH: Script = preload("res://src/world/overworld/see_through_props.gd")
 const Minimap = preload("res://tools/content/world_minimap.gd")
 const FishingSpots = preload("res://tools/content/fishing_spots.gd")
 
@@ -620,6 +622,7 @@ func _save_map(tile_set: TileSet) -> Error:
 	_town.paint_torches(torches)
 	var props: TileMapLayer = _layer(root, "Props", tile_set)
 	props.y_sort_enabled = true
+	props.set_script(SEE_THROUGH)
 	var blockers: TileMapLayer = _layer(root, "Blockers", tile_set)
 	_town.paint_props(props)
 	_paint_fields(props, decor)

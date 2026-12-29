@@ -21,7 +21,8 @@ const LOCKED: Color = Color("6fe3ff")
 const HOLLOW: Color = Color("241522")
 const WIDTH: float = 30.0
 const BOSS_WIDTH: float = 48.0
-## Names are left out for enemies farther from the player than this (px).
+## Names are left out for enemies farther from the player than this (px), and
+## for all but the nearest of a kind (NameplateStack).
 const NAME_RANGE: float = 170.0
 const CAST_HEIGHT: float = 9.0
 ## How long "Interrupted" stays.
@@ -30,10 +31,11 @@ const LIFT_SPEED: float = 90.0
 
 ## How far NameplateStack wants it moved up.
 var wanted_lift: float = 0.0
+## Whether the name shows (NameplateStack: near, and the nearest of its kind).
+var show_name: bool = false
 var _enemy: Enemy
 var _lift: float = 0.0
 var _broken_left: float = 0.0
-var _show_name: bool = false
 var _player: Player
 ## What was drawn last: redrawn only when it changes.
 var _drawn: Array = []
@@ -57,9 +59,6 @@ func _process(delta: float) -> void:
 	_broken_left = maxf(0.0, _broken_left - delta)
 	NameplateStack.arrange(get_tree())
 	_lift = move_toward(_lift, wanted_lift, LIFT_SPEED * delta)
-	_show_name = (
-		_player != null and _player.global_position.distance_to(_enemy.global_position) < NAME_RANGE
-	)
 	var now: Array = _state()
 	if now != _drawn:
 		_drawn = now
@@ -89,10 +88,14 @@ static func cast_color(spell: SpellData, cooldown: float) -> Color:
 	return CAST_READY if cooldown <= 0.0 else CAST_WAITING
 
 
+func enemy() -> Enemy:
+	return _enemy
+
+
 ## Room it takes, from its anchor at (0, 0) up (NameplateStack).
 func size() -> Vector2:
 	var box: Vector2 = Vector2(_bar_width() + 26.0, 6.0)
-	if _show_name:
+	if show_name:
 		box.x = maxf(box.x, PixelText.width(_enemy.data.display_name))
 		box.y += 7.0
 	if _has_cast_row():
@@ -135,7 +138,7 @@ func _state() -> Array:
 		_enemy.health.max_health,
 		_enemy.level,
 		GameState.ensure_character().level,
-		_show_name,
+		show_name,
 		caster.spell,
 		roundi(caster.progress() * width),
 		_broken_left > 0.0,
@@ -153,7 +156,7 @@ func _draw() -> void:
 		_draw_cast(y)
 		y -= CAST_HEIGHT
 	_draw_health(y)
-	if _show_name:
+	if show_name:
 		PixelText.draw(
 			self,
 			Vector2(0, y - 7.0),
@@ -219,13 +222,15 @@ func _draw_cast(y: float) -> void:
 		NameplateSigns.draw(self, NameplateSigns.SHIELD, bar.position + Vector2(-9, 0))
 	elif cooldown <= 0.0 and _is_your_target():
 		draw_rect(bar.grow(1), Color.WHITE, false, 1.0)
-		var key: Rect2 = Rect2(bar.position + Vector2(-11, 0), Vector2(8, 7))
+		var label: String = InputNames.short(&"interrupt")
+		var wide: float = maxf(8.0, ceilf(PixelText.width(label)) + 3.0)
+		var key: Rect2 = Rect2(bar.position + Vector2(-3.0 - wide, 0), Vector2(wide, 7))
 		draw_rect(key.grow(1), PixelText.INK)
 		draw_rect(key, PixelText.CREAM)
 		PixelText.draw(
 			self,
 			Vector2(key.get_center().x + 0.5, key.end.y - 1.0),
-			ClassInterrupt.KEY,
+			label,
 			PixelText.INK,
 			PixelText.Align.CENTER,
 			false

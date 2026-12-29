@@ -1439,7 +1439,7 @@ target_spawn = &"FromHub"
 prompt = "Enter"
 title = "Marrow Well"
 behind = false
-instance_levels = Vector2i(0, 0)
+instance_levels = Vector2i(35, 36)
 
 [node name="EyeEntrance" parent="World" instance=ExtResource("gate")]
 position = Vector2(2344.0, -456.0)
@@ -1448,7 +1448,7 @@ target_spawn = &"FromHub"
 prompt = "Enter"
 title = "Behind the Eye"
 behind = false
-instance_levels = Vector2i(0, 0)
+instance_levels = Vector2i(38, 39)
 
 [node name="DarkEntrance" parent="World" instance=ExtResource("gate")]
 position = Vector2(3112.0, 472.0)
@@ -1457,7 +1457,8 @@ target_spawn = &"FromHub"
 prompt = "Enter"
 title = "The Beating Dark"
 behind = false
-instance_levels = Vector2i(0, 0)
+instance_levels = Vector2i(39, 40)
+raid = true
 
 [node name="Ferry" parent="World" instance=ExtResource("gate")]
 position = Vector2(-232.0, 152.0)

@@ -89,3 +89,23 @@ func test_minimap_centers_on_the_player() -> void:
 	var east: Vector2 = minimap.to_screen(at + Vector2(160, 0), at)
 	assert_eq(east.x - Minimap.CENTER.x, 10.0 * Minimap.MAP_SCALE)
 	assert_eq(minimap.map_origin, (world.get_node(^"WorldMapScreen") as WorldMapScreen).map_origin)
+
+
+func test_a_pack_shows_one_name_per_kind() -> void:
+	GameState.character.clock.set_hour(12.0)
+	await _load_world()
+	var patrol: Camp = _patrols()[0]
+	world.player.global_position = patrol.center() + Vector2(0, 300)
+	await wait_physics_frames(20)
+	var members: Array = patrol.alive()
+	world.player.global_position = (members[0] as Enemy).global_position + Vector2(0, 60)
+	await wait_frames(6)
+	var named: Dictionary[String, int] = {}
+	for node: Node in get_tree().get_nodes_in_group(Nameplate.GROUP):
+		var plate: Nameplate = node
+		if plate.visible and plate.show_name:
+			var kind: String = plate.enemy().data.display_name
+			named[kind] = named.get(kind, 0) + 1
+	assert_false(named.is_empty(), "the enemies near you are named")
+	for kind: String in named:
+		assert_eq(named[kind], 1, "one %s name, however many there are" % kind)

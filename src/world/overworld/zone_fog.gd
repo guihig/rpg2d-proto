@@ -41,9 +41,10 @@ func settle() -> void:
 	_apply()
 
 
-func follow(view_origin: Vector2, delta: float) -> void:
+func follow(view_origin: Vector2, delta: float, hero: Vector2 = Vector2(-9999.0, -9999.0)) -> void:
 	amount = move_toward(amount, target, delta * BLEND_SPEED)
 	_material.set_shader_parameter(&"offset", view_origin)
+	_material.set_shader_parameter(&"clear_at", hero)
 	_apply()
 
 

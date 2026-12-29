@@ -1100,6 +1100,23 @@ weak spots, and ideas not yet done. Update it when you finish a feature (alongsi
     - Prompts ("E: Talk"), the placing outline and the first-level key hints name the key as bound now
       (`InputNames.of`), or the gamepad button (A, RB, RT…) once a gamepad was the last thing used
       (`InputNames.note`, fed by `SceneRouter._input`; any key or click goes back to keys).
+88. **Readability** (2026-12-29), plan item 2.
+    - The "blotchy ground" in Mirefen, Kelpmoor, Marrowmoor and the Tempest Stair was mostly the drifting fog:
+      four hard alpha steps over clear ground. Now a thin even haze lies under the drifts (`haze` 0.4 of the
+      fog everywhere), six steps, and the fog thins to a quarter in a ring around the hero (`clear_at`, fed
+      by the Overworld). Ribgate's grey patches are where it meets the Skullcap's bone dust: left as is.
+    - Dark lands and nights: every actor's sprite (`hit_flash.gdshader`, already on all of them through
+      `HitFeedback`) lightens its edge pixels toward a pale blue when the light is dim. `HitFeedback.rim_for`
+      (none above 80% light, full at 50%) and `set_rim` (the light partly divided back out of the color, so it
+      stays pale under the CanvasModulate); the Overworld sets it each frame, small changes are skipped, and
+      it goes back to 0 on leaving (dungeons keep their own light).
+    - Nameplates: in a pack only the nearest enemy of each kind shows its name (`NameplateStack._pick_names`,
+      held 16 px so it doesn't flick); the rest keep level, bar and signs. Stacking was already there.
+    - Trees, houses and tall rocks in front of the hero fade to 45% (`SeeThroughProps`, the script
+      LandBuilder puts on every land's Props layer; one tile per picture, so `_tile_data_runtime_update`).
+    - Keys left over from item 1: the HUD slots (1 2 3, F, C, R, Q), the Skills page and the cast bar's
+      interrupt cap now use `InputNames` (`short` cuts to three letters for a slot). `ClassInterrupt.KEY` is gone.
+    - Rebuilding the lands also refreshed Giantsfall's scene, whose three dungeon doors had no levels or raid mark.
 
 ## Design decisions and why
 - **Crafting** (`tools/content/craft_content.gd`):
@@ -1533,8 +1550,8 @@ are from before that easing (the mage was run again: 37 s).
 - The mage lost all three Warden fights from its door (level 8, no loot from the run); the ranger
   won one of three. The bot can't aim or dodge well, so check with people first.
 - The bot can't judge builds: it buys the class talents, then its own wedge.
-- Tall trees hide whoever stands right behind them (the crowns are bigger than before). If
-  that hurts fights, fade a crown when the player is under it.
+- Tall trees fade when the hero is behind them (history 88), but enemies and bosses behind a crown
+  are still hidden.
 - Nothing but enemy levels warns you at the High Pass.
 - The bot's test room still uses the old square walls (it's a dev room).
 - The sound and music were never tuned by ear (history 38). Godot may print "resources still
