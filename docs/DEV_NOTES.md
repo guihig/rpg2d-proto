@@ -1177,6 +1177,12 @@ weak spots, and ideas not yet done. Update it when you finish a feature (alongsi
       The driftray's `TOPS` 7 → 8.
     - Left in the Skyfold: the other twelve (thistle beetle, mistfox, cloudling, bloomwarden, storm goat,
       rodkeeper, sunmite, sunwarden, zephyr, windcaller and the two kept birds) are still Giantsfall shapes.
+97. **Skyfold trees with shapes of their own** (2026-12-29), plan item 3.
+    - The gilt tree (Zenith) and the blue birch (the Open Blue) were round balls on a pole like the cloud tree,
+      and their two variants nearly the same. `art_scenery_sky._gilt_tree` is now a forked trunk under flat
+      tiers of gold leaf like a sunshade (one tier, or two); `_blue_birch` a tall slim birch with small leaf
+      clusters up the trunk (two different arrangements). Same atlas slots, so no land rebuild.
+    - Left: the cloud tree's two variants are still near twins.
 
 ## Design decisions and why
 - **Crafting** (`tools/content/craft_content.gd`):

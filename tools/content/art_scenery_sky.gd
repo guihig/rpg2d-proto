@@ -207,35 +207,55 @@ func _storm_oak(variant: int) -> Image:
 	return image
 
 
-## A tree of Zenith: it has never seen night, so it has never dropped a leaf. Gold.
+## A gilt tree of the heights: a forked trunk under flat, wide tiers of gold leaf, like a sunshade
+## (one tier on the first, two on the second).
 func _gilt_tree(variant: int) -> Image:
 	var image: Image = _canvas(TREE)
-	var lean: float = [1.0, -1.4][variant]
-	_branch(image, Vector2(24, 61), Vector2(24 + lean, 22), 3.0, 1.8, "birchbark")
-	_branch(image, Vector2(24 + lean, 32), Vector2(14, 20), 1.4, 0.8, "birchbark")
-	_branch(image, Vector2(24 + lean, 28), Vector2(35, 18), 1.4, 0.8, "birchbark")
+	var lean: float = [1.0, -1.5][variant]
+	var fork: Vector2 = Vector2(24 + lean, 40)
+	_branch(image, Vector2(24, 61), fork, 3.0, 2.2, "birchbark")
+	_branch(image, fork, Vector2(12 + lean, 22 - variant * 4), 1.8, 0.9, "birchbark")
+	_branch(image, fork, Vector2(36 + lean, 20 - variant * 4), 1.8, 0.9, "birchbark")
+	_branch(image, fork, Vector2(25 + lean, 16), 1.4, 0.8, "birchbark")
 	_outline(image, _color("birchbark", 0))
 	var crown: Image = _canvas(TREE)
-	_mound(crown, Vector2(24 + lean, 17), Vector2(15, 12), "goldleaf")
-	for spot: Vector2i in [Vector2i(16, 10), Vector2i(30, 14), Vector2i(22, 22), Vector2i(27, 7)]:
-		_dot(crown, spot.x + variant * 2, spot.y, SUN[2])
+	var tiers: Array = [[Vector2(24 + lean, 19), Vector2(21, 6)]]
+	if variant == 1:
+		tiers = [[Vector2(24 + lean, 23), Vector2(21, 5)], [Vector2(25 + lean, 12), Vector2(14, 5)]]
+	for tier: Array in tiers:
+		_mound(crown, tier[0], tier[1], "goldleaf")
+	for tier: Array in tiers:
+		var at: Vector2 = tier[0]
+		var r: Vector2 = tier[1]
+		for k: int in 5:
+			_dot(crown, int(at.x - r.x * 0.7 + k * r.x * 0.35), int(at.y - r.y * 0.4), SUN[2])
 	_outline(crown, _color("goldleaf", 0))
 	_over(image, crown)
 	_mound(image, Vector2(24, 60.5), Vector2(8, 2.4), "gildgrass")
 	return image
 
 
-## A birch with blue leaves, the color of the sky it grows in.
+## A blue birch, tall and slim, its leaves in small loose clusters up the trunk, the color of the
+## sky it grows in.
 func _blue_birch(variant: int) -> Image:
 	var image: Image = _canvas(TREE)
 	var lean: float = [1.4, -1.0][variant]
-	_branch(image, Vector2(24, 61), Vector2(24 + lean, 20), 2.6, 1.6, "birchbark")
-	for y: int in range(24, 60, 5):  # the dark rings of a birch
-		_dot(image, 23 + int(lean * (61 - y) / 41.0), y, _color("birchbark", 1))
+	var top: Vector2 = Vector2(24 + lean, 8)
+	_branch(image, Vector2(24, 61), top, 2.4, 1.0, "birchbark")
+	var clusters: Array = [
+		[Vector2(-7, 32), Vector2(7, 33), Vector2(-6, 21), Vector2(6, 15), Vector2(0, 8)],
+		[Vector2(7, 35), Vector2(-7, 27), Vector2(6, 20), Vector2(-5, 13), Vector2(1, 7)],
+	][variant]
+	for spot: Vector2 in clusters:
+		var on: Vector2 = Vector2(24 + lean * (61 - spot.y) / 53.0, spot.y)
+		_branch(image, on, on + Vector2(spot.x * 0.7, -2), 1.0, 0.6, "birchbark")
+	for y: int in range(14, 60, 5):  # the dark rings of a birch
+		_dot(image, 23 + int(lean * (61 - y) / 53.0), y, _color("birchbark", 1))
 	_outline(image, _color("birchbark", 0))
 	var crown: Image = _canvas(TREE)
-	_mound(crown, Vector2(24 + lean, 15), Vector2(12, 12), "skyleaf")
-	_mound(crown, Vector2(20 + lean, 26), Vector2(8, 5), "skyleaf")
+	for spot: Vector2 in clusters:
+		var on: Vector2 = Vector2(24 + lean * (61 - spot.y) / 53.0 + spot.x, spot.y - 2)
+		_mound(crown, on, Vector2(6, 4.5), "skyleaf")
 	_outline(crown, _color("skyleaf", 0))
 	_over(image, crown)
 	_mound(image, Vector2(24, 60.5), Vector2(7, 2.4), "leaf")
