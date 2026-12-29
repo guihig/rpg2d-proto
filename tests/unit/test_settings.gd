@@ -122,3 +122,27 @@ func _mouse(button: MouseButton) -> InputEventMouseButton:
 	var click: InputEventMouseButton = InputEventMouseButton.new()
 	click.button_index = button
 	return click
+
+
+func test_shake_and_flashes_can_be_turned_down_and_are_kept() -> void:
+	var old_path: String = Comfort.path
+	Comfort.path = SCRATCH + "settings.cfg"
+	Comfort.shake = 2
+	Comfort.flashes = 1
+	Comfort.save()
+	Comfort.shake = 0
+	Comfort.flashes = 0
+	Comfort.load_saved()
+	assert_eq(Comfort.shake, 2, "shake off is kept")
+	assert_eq(Comfort.shake_scale(), 0.0)
+	assert_lt(Comfort.flash_scale(), 0.5, "soft flashes")
+	var camera: ShakeCamera = ShakeCamera.new()
+	add_child_autofree(camera)
+	camera.make_current()
+	Fx.shake(0.8)
+	assert_eq(camera.get(&"_trauma"), 0.0, "no shake when it is off")
+	Comfort.shake = 0
+	Fx.shake(0.8)
+	assert_gt(camera.get(&"_trauma"), 0.0, "and back when it is on")
+	Comfort.flashes = 0
+	Comfort.path = old_path

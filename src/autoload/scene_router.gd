@@ -14,6 +14,7 @@ func _ready() -> void:
 	# The player's window size and keys, before the first screen.
 	DisplayMode.apply_saved()
 	KeyBindings.load_saved()
+	Comfort.load_saved()
 	layer = 100
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	_fade = ColorRect.new()

@@ -80,11 +80,11 @@ func flash(color: Color = Color.WHITE) -> void:
 	if _material == null:
 		return
 	_material.set_shader_parameter(&"flash_color", color)
-	_material.set_shader_parameter(&"flash", 1.0)
+	_material.set_shader_parameter(&"flash", Comfort.flash_scale())
 	if _tween:
 		_tween.kill()
 	_tween = create_tween()
-	_tween.tween_method(_set_flash, 1.0, 0.0, FLASH_TIME)
+	_tween.tween_method(_set_flash, Comfort.flash_scale(), 0.0, FLASH_TIME)
 
 
 func _set_flash(value: float) -> void:

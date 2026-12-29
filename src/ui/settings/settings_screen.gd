@@ -7,14 +7,16 @@ extends MenuScreen
 const ROW_Y: float = 28.0
 const ROW_PITCH: float = 22.0
 const KEYS_Y: float = 24.0
-## Keys no row changes, under the left page's buttons.
-const FIXED_KEYS: String = "T P L: talents, skills, quests"
+## Keys no row changes, under the left page's buttons (named as bound).
+const FIXED_KEYS: Array[StringName] = [&"talents", &"skill_page", &"quests"]
 const TITLES: Dictionary[StringName, String] = {
 	SoundMix.MUSIC: "Music", SoundMix.EFFECTS: "Effects", SoundMix.AMBIENCE: "Ambience"
 }
 
 var rows: Dictionary[StringName, VolumeRow] = {}
 var display: ChoiceRow
+var shake: ChoiceRow
+var flashes: ChoiceRow
 var key_rows: Array[KeyRow] = []
 
 
@@ -27,7 +29,13 @@ func _build(parent: Control) -> void:
 	display = ChoiceRow.new("Window", DisplayMode.NAMES)
 	display.choice_picked.connect(_on_display_picked)
 	_place(parent, display, ROW_Y + rows.size() * ROW_PITCH)
-	var y: float = ROW_Y + (rows.size() + 1) * ROW_PITCH + 4.0
+	shake = ChoiceRow.new("Shake", Comfort.SHAKES)
+	shake.choice_picked.connect(_on_comfort_picked)
+	_place(parent, shake, ROW_Y + (rows.size() + 1) * ROW_PITCH)
+	flashes = ChoiceRow.new("Flashes", Comfort.FLASHES)
+	flashes.choice_picked.connect(_on_comfort_picked)
+	_place(parent, flashes, ROW_Y + (rows.size() + 2) * ROW_PITCH)
+	var y: float = ROW_Y + (rows.size() + 3) * ROW_PITCH + 4.0
 	_place(parent, _button("Reset keys", _on_reset_keys), y)
 	_place(parent, _button("Back", close), y + 20.0)
 	for i: int in KeyBindings.ACTIONS.size():
@@ -62,6 +70,8 @@ func _on_open() -> void:
 	for channel: StringName in rows:
 		rows[channel].step = Audio.mix.volume(channel)
 	display.index = DisplayMode.saved()
+	shake.index = Comfort.shake
+	flashes.index = Comfort.flashes
 	rows[SoundMix.MUSIC].grab_focus.call_deferred()
 
 
@@ -93,6 +103,12 @@ func _on_display_picked(mode: int) -> void:
 	DisplayMode.save(mode)
 
 
+func _on_comfort_picked(_index: int) -> void:
+	Comfort.shake = shake.index
+	Comfort.flashes = flashes.index
+	Comfort.save()
+
+
 func _on_key_picked(physical: Key, action: StringName) -> void:
 	var taken: StringName = KeyBindings.bind(action, physical)
 	KeyBindings.save()
@@ -117,4 +133,8 @@ static func _title_of(action: StringName) -> String:
 
 
 func _draw_fixed_keys() -> void:
-	BookArt.ink(_ink, Vector2(LEFT_X, 178), FIXED_KEYS, Paper.DIM)
+	var names: PackedStringArray = []
+	for action: StringName in FIXED_KEYS:
+		names.append(InputNames.of(action))
+	var text: String = "%s: talents, skills, quests" % " ".join(names)
+	BookArt.ink(_ink, Vector2(LEFT_X, 214), text, Paper.DIM)

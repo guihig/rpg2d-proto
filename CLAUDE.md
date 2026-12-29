@@ -51,7 +51,7 @@ Read these before working on a feature:
 ```
 src/autoload/      EventBus, GameState, SaveManager, SceneRouter, Fx, Audio
 src/debug/         DebugConsole (autoload) and DebugCommands: the cheat console
-src/settings/      DisplayMode (window), KeyBindings (rebinding), kept in user://settings.cfg; InputNames
+src/settings/      DisplayMode (window), KeyBindings (rebinding), Comfort (shake, flashes), in user://settings.cfg; InputNames
 src/audio/         sound bank, buses and volumes, music and ambience (Soundscape), SoundCues
 src/core/          components (Health, Hitbox, Hurtbox, Stats, Velocity, Knockback,
                    FrameAnimator…), StateMachine, interaction (Interactable)

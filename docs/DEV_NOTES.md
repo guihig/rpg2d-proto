@@ -1125,6 +1125,10 @@ weak spots, and ideas not yet done. Update it when you finish a feature (alongsi
     - `SeeThroughProps` faded a house when the hero stood beside its roof (the picture's box has clear corners).
       It now looks at the picture's pixels over four points on the hero's body (`PROBES`); headless runs have
       no pixels and fall back to the box.
+90. **Shake and flashes** (2026-12-29), plan item 1.
+    - Settings has Shake (Full, Half, Off) and Flashes (Full, Soft: hit flashes at 35%), in `Comfort`
+      (src/settings/, user://settings.cfg, loaded by SceneRouter). `Fx.shake` and `HitFeedback.flash` read it.
+    - The settings page's last line named T P L as fixed text; it uses `InputNames` now.
 
 ## Design decisions and why
 - **Crafting** (`tools/content/craft_content.gd`):
