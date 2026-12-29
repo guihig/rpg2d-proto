@@ -1135,6 +1135,14 @@ weak spots, and ideas not yet done. Update it when you finish a feature (alongsi
       torch (and its light) on the wall over a way wherever none hangs within `WAY_TORCH_GAP` (11) cells.
       Every dungeon has 1.5–2.3 times the lights now (the Drain 13 → 28). Only the torch layer changed.
     - Not done: corridors that run up and down have no top wall, so they stay dark; still few props in them.
+92. **Lamps in up-and-down corridors** (2026-12-29), plan item 3.
+    - Ways that run up and down have no top wall for a torch. `_lamp_ways` stands the dungeon's own lamp (the
+      small glowing prop its layout places most, `_way_lamp`; a brazier if none) against a side wall that runs
+      straight 3 cells up and down (`WAY_RUN`), where no glowing prop stands within 11 cells. Lamps go in before
+      the wall torches, which then keep their distance from them. 1–8 per dungeon (the Burrows none).
+    - Tried first: wall torches on the side rock. The torch tile carries a square of wall face, which looks
+      like a box stuck to the rock from above.
+    - Not done: still few props along the corridors.
 
 ## Design decisions and why
 - **Crafting** (`tools/content/craft_content.gd`):

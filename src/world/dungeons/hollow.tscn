@@ -1534,6 +1534,16 @@ glow_radius = 30
 glow_tint = Color(0.40000000596046, 1.0, 0.87999999523163, 1)
 glow_height = 8.0
 
+[node name="LampPost190" type="Node2D" parent="World"]
+position = Vector2(616, 733)
+script = ExtResource("prop")
+region = Rect2(192, 960, 16, 32)
+solid = Vector2(6, 5)
+frames = 1
+glow_radius = 76
+glow_tint = Color(1.0, 0.75, 0.44999998807907, 1)
+glow_height = 24.0
+
 [node name="Banner1" type="Sprite2D" parent="World"]
 z_index = -1
 position = Vector2(952, 72)

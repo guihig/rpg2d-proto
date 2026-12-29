@@ -1033,6 +1033,26 @@ position = Vector2(1240, 541)
 script = ExtResource("prop")
 region = Rect2(96, 6848, 16, 16)
 
+[node name="ShardLamp129" type="Node2D" parent="World"]
+position = Vector2(360, 1133)
+script = ExtResource("prop")
+region = Rect2(96, 6816, 16, 32)
+solid = Vector2(8, 5)
+frames = 1
+glow_radius = 78
+glow_tint = Color(1.0, 0.85000002384186, 0.40000000596046, 1)
+glow_height = 22.0
+
+[node name="ShardLamp130" type="Node2D" parent="World"]
+position = Vector2(1144, 1373)
+script = ExtResource("prop")
+region = Rect2(96, 6816, 16, 32)
+solid = Vector2(8, 5)
+frames = 1
+glow_radius = 78
+glow_tint = Color(1.0, 0.85000002384186, 0.40000000596046, 1)
+glow_height = 22.0
+
 [node name="Banner1" type="Sprite2D" parent="World"]
 z_index = -1
 position = Vector2(344, 120)

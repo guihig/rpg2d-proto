@@ -918,6 +918,36 @@ script = ExtResource("prop")
 region = Rect2(0, 1248, 16, 32)
 solid = Vector2(11, 6)
 
+[node name="EmberBrazier121" type="Node2D" parent="World"]
+position = Vector2(248, 861)
+script = ExtResource("prop")
+region = Rect2(208, 1248, 16, 16)
+solid = Vector2(10, 6)
+frames = 2
+glow_radius = 68
+glow_tint = Color(1.0, 0.44999998807907, 0.28000000119209, 1)
+glow_height = 10.0
+
+[node name="EmberBrazier122" type="Node2D" parent="World"]
+position = Vector2(1416, 413)
+script = ExtResource("prop")
+region = Rect2(208, 1248, 16, 16)
+solid = Vector2(10, 6)
+frames = 2
+glow_radius = 68
+glow_tint = Color(1.0, 0.44999998807907, 0.28000000119209, 1)
+glow_height = 10.0
+
+[node name="EmberBrazier123" type="Node2D" parent="World"]
+position = Vector2(1432, 1181)
+script = ExtResource("prop")
+region = Rect2(208, 1248, 16, 16)
+solid = Vector2(10, 6)
+frames = 2
+glow_radius = 68
+glow_tint = Color(1.0, 0.44999998807907, 0.28000000119209, 1)
+glow_height = 10.0
+
 [node name="Banner1" type="Sprite2D" parent="World"]
 z_index = -1
 position = Vector2(1400, 104)

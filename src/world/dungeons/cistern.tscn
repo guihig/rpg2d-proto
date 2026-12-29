@@ -1231,6 +1231,26 @@ position = Vector2(312, 1117)
 script = ExtResource("prop")
 region = Rect2(192, 1808, 16, 32)
 
+[node name="TileLamp166" type="Node2D" parent="World"]
+position = Vector2(264, 413)
+script = ExtResource("prop")
+region = Rect2(176, 1808, 16, 32)
+solid = Vector2(8, 5)
+frames = 1
+glow_radius = 76
+glow_tint = Color(0.40000000596046, 1.0, 0.87999999523163, 1)
+glow_height = 22.0
+
+[node name="TileLamp167" type="Node2D" parent="World"]
+position = Vector2(920, 1245)
+script = ExtResource("prop")
+region = Rect2(176, 1808, 16, 32)
+solid = Vector2(8, 5)
+frames = 1
+glow_radius = 76
+glow_tint = Color(0.40000000596046, 1.0, 0.87999999523163, 1)
+glow_height = 22.0
+
 [node name="Banner1" type="Sprite2D" parent="World"]
 z_index = -1
 position = Vector2(840, 56)

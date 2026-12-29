@@ -1244,6 +1244,46 @@ glow_radius = 34
 glow_tint = Color(1.0, 0.75, 0.44999998807907, 1)
 glow_height = 8.0
 
+[node name="PilotLight172" type="Node2D" parent="World"]
+position = Vector2(328, 445)
+script = ExtResource("prop")
+region = Rect2(224, 6048, 16, 32)
+solid = Vector2(9, 5)
+frames = 1
+glow_radius = 82
+glow_tint = Color(0.44999998807907, 0.69999998807907, 1.0, 1)
+glow_height = 22.0
+
+[node name="PilotLight173" type="Node2D" parent="World"]
+position = Vector2(1192, 1005)
+script = ExtResource("prop")
+region = Rect2(224, 6048, 16, 32)
+solid = Vector2(9, 5)
+frames = 1
+glow_radius = 82
+glow_tint = Color(0.44999998807907, 0.69999998807907, 1.0, 1)
+glow_height = 22.0
+
+[node name="PilotLight174" type="Node2D" parent="World"]
+position = Vector2(1192, 1565)
+script = ExtResource("prop")
+region = Rect2(224, 6048, 16, 32)
+solid = Vector2(9, 5)
+frames = 1
+glow_radius = 82
+glow_tint = Color(0.44999998807907, 0.69999998807907, 1.0, 1)
+glow_height = 22.0
+
+[node name="PilotLight175" type="Node2D" parent="World"]
+position = Vector2(1944, 509)
+script = ExtResource("prop")
+region = Rect2(224, 6048, 16, 32)
+solid = Vector2(9, 5)
+frames = 1
+glow_radius = 82
+glow_tint = Color(0.44999998807907, 0.69999998807907, 1.0, 1)
+glow_height = 22.0
+
 [node name="Banner1" type="Sprite2D" parent="World"]
 z_index = -1
 position = Vector2(296, 120)

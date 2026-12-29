@@ -1435,6 +1435,66 @@ glow_radius = 20
 glow_tint = Color(1.0, 0.34999999403954, 0.34999999403954, 1)
 glow_height = 4.0
 
+[node name="VeinLamp173" type="Node2D" parent="World"]
+position = Vector2(376, 653)
+script = ExtResource("prop")
+region = Rect2(96, 5792, 16, 32)
+solid = Vector2(8, 5)
+frames = 1
+glow_radius = 80
+glow_tint = Color(1.0, 0.34999999403954, 0.34999999403954, 1)
+glow_height = 22.0
+
+[node name="VeinLamp174" type="Node2D" parent="World"]
+position = Vector2(728, 589)
+script = ExtResource("prop")
+region = Rect2(96, 5792, 16, 32)
+solid = Vector2(8, 5)
+frames = 1
+glow_radius = 80
+glow_tint = Color(1.0, 0.34999999403954, 0.34999999403954, 1)
+glow_height = 22.0
+
+[node name="VeinLamp175" type="Node2D" parent="World"]
+position = Vector2(1192, 461)
+script = ExtResource("prop")
+region = Rect2(96, 5792, 16, 32)
+solid = Vector2(8, 5)
+frames = 1
+glow_radius = 80
+glow_tint = Color(1.0, 0.34999999403954, 0.34999999403954, 1)
+glow_height = 22.0
+
+[node name="VeinLamp176" type="Node2D" parent="World"]
+position = Vector2(1624, 477)
+script = ExtResource("prop")
+region = Rect2(96, 5792, 16, 32)
+solid = Vector2(8, 5)
+frames = 1
+glow_radius = 80
+glow_tint = Color(1.0, 0.34999999403954, 0.34999999403954, 1)
+glow_height = 22.0
+
+[node name="VeinLamp177" type="Node2D" parent="World"]
+position = Vector2(1944, 509)
+script = ExtResource("prop")
+region = Rect2(96, 5792, 16, 32)
+solid = Vector2(8, 5)
+frames = 1
+glow_radius = 80
+glow_tint = Color(1.0, 0.34999999403954, 0.34999999403954, 1)
+glow_height = 22.0
+
+[node name="VeinLamp178" type="Node2D" parent="World"]
+position = Vector2(1992, 1085)
+script = ExtResource("prop")
+region = Rect2(96, 5792, 16, 32)
+solid = Vector2(8, 5)
+frames = 1
+glow_radius = 80
+glow_tint = Color(1.0, 0.34999999403954, 0.34999999403954, 1)
+glow_height = 22.0
+
 [node name="Banner1" type="Sprite2D" parent="World"]
 z_index = -1
 position = Vector2(344, 312)

@@ -1259,6 +1259,76 @@ glow_radius = 34
 glow_tint = Color(1.0, 0.75, 0.44999998807907, 1)
 glow_height = 8.0
 
+[node name="StoveLamp173" type="Node2D" parent="World"]
+position = Vector2(376, 621)
+script = ExtResource("prop")
+region = Rect2(224, 5280, 16, 32)
+solid = Vector2(9, 5)
+frames = 1
+glow_radius = 80
+glow_tint = Color(1.0, 0.75, 0.44999998807907, 1)
+glow_height = 18.0
+
+[node name="StoveLamp174" type="Node2D" parent="World"]
+position = Vector2(728, 589)
+script = ExtResource("prop")
+region = Rect2(224, 5280, 16, 32)
+solid = Vector2(9, 5)
+frames = 1
+glow_radius = 80
+glow_tint = Color(1.0, 0.75, 0.44999998807907, 1)
+glow_height = 18.0
+
+[node name="StoveLamp175" type="Node2D" parent="World"]
+position = Vector2(1192, 925)
+script = ExtResource("prop")
+region = Rect2(224, 5280, 16, 32)
+solid = Vector2(9, 5)
+frames = 1
+glow_radius = 80
+glow_tint = Color(1.0, 0.75, 0.44999998807907, 1)
+glow_height = 18.0
+
+[node name="StoveLamp176" type="Node2D" parent="World"]
+position = Vector2(1592, 429)
+script = ExtResource("prop")
+region = Rect2(224, 5280, 16, 32)
+solid = Vector2(9, 5)
+frames = 1
+glow_radius = 80
+glow_tint = Color(1.0, 0.75, 0.44999998807907, 1)
+glow_height = 18.0
+
+[node name="StoveLamp177" type="Node2D" parent="World"]
+position = Vector2(1592, 605)
+script = ExtResource("prop")
+region = Rect2(224, 5280, 16, 32)
+solid = Vector2(9, 5)
+frames = 1
+glow_radius = 80
+glow_tint = Color(1.0, 0.75, 0.44999998807907, 1)
+glow_height = 18.0
+
+[node name="StoveLamp178" type="Node2D" parent="World"]
+position = Vector2(1944, 509)
+script = ExtResource("prop")
+region = Rect2(224, 5280, 16, 32)
+solid = Vector2(9, 5)
+frames = 1
+glow_radius = 80
+glow_tint = Color(1.0, 0.75, 0.44999998807907, 1)
+glow_height = 18.0
+
+[node name="StoveLamp179" type="Node2D" parent="World"]
+position = Vector2(1944, 1037)
+script = ExtResource("prop")
+region = Rect2(224, 5280, 16, 32)
+solid = Vector2(9, 5)
+frames = 1
+glow_radius = 80
+glow_tint = Color(1.0, 0.75, 0.44999998807907, 1)
+glow_height = 18.0
+
 [node name="Banner1" type="Sprite2D" parent="World"]
 z_index = -1
 position = Vector2(344, 312)

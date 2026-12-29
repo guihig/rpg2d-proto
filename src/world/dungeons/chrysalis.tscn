@@ -1107,6 +1107,56 @@ glow_radius = 34
 glow_tint = Color(1.0, 0.75, 0.44999998807907, 1)
 glow_height = 8.0
 
+[node name="WickLamp146" type="Node2D" parent="World"]
+position = Vector2(328, 1021)
+script = ExtResource("prop")
+region = Rect2(96, 6672, 16, 32)
+solid = Vector2(8, 5)
+frames = 1
+glow_radius = 78
+glow_tint = Color(1.0, 0.75, 0.44999998807907, 1)
+glow_height = 20.0
+
+[node name="WickLamp147" type="Node2D" parent="World"]
+position = Vector2(1032, 845)
+script = ExtResource("prop")
+region = Rect2(96, 6672, 16, 32)
+solid = Vector2(8, 5)
+frames = 1
+glow_radius = 78
+glow_tint = Color(1.0, 0.75, 0.44999998807907, 1)
+glow_height = 20.0
+
+[node name="WickLamp148" type="Node2D" parent="World"]
+position = Vector2(1672, 1149)
+script = ExtResource("prop")
+region = Rect2(96, 6672, 16, 32)
+solid = Vector2(8, 5)
+frames = 1
+glow_radius = 78
+glow_tint = Color(1.0, 0.75, 0.44999998807907, 1)
+glow_height = 20.0
+
+[node name="WickLamp149" type="Node2D" parent="World"]
+position = Vector2(1784, 541)
+script = ExtResource("prop")
+region = Rect2(96, 6672, 16, 32)
+solid = Vector2(8, 5)
+frames = 1
+glow_radius = 78
+glow_tint = Color(1.0, 0.75, 0.44999998807907, 1)
+glow_height = 20.0
+
+[node name="WickLamp150" type="Node2D" parent="World"]
+position = Vector2(1816, 717)
+script = ExtResource("prop")
+region = Rect2(96, 6672, 16, 32)
+solid = Vector2(8, 5)
+frames = 1
+glow_radius = 78
+glow_tint = Color(1.0, 0.75, 0.44999998807907, 1)
+glow_height = 20.0
+
 [node name="Banner1" type="Sprite2D" parent="World"]
 z_index = -1
 position = Vector2(456, 72)

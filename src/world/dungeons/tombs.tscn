@@ -1092,6 +1092,26 @@ script = ExtResource("prop")
 region = Rect2(80, 992, 16, 16)
 solid = Vector2(12, 6)
 
+[node name="HourLamp136" type="Node2D" parent="World"]
+position = Vector2(296, 413)
+script = ExtResource("prop")
+region = Rect2(208, 1808, 16, 32)
+solid = Vector2(9, 5)
+frames = 1
+glow_radius = 76
+glow_tint = Color(1.0, 0.85000002384186, 0.40000000596046, 1)
+glow_height = 18.0
+
+[node name="HourLamp137" type="Node2D" parent="World"]
+position = Vector2(312, 957)
+script = ExtResource("prop")
+region = Rect2(208, 1808, 16, 32)
+solid = Vector2(9, 5)
+frames = 1
+glow_radius = 76
+glow_tint = Color(1.0, 0.85000002384186, 0.40000000596046, 1)
+glow_height = 18.0
+
 [node name="Banner1" type="Sprite2D" parent="World"]
 z_index = -1
 position = Vector2(904, 72)

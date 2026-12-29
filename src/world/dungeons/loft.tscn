@@ -841,6 +841,56 @@ position = Vector2(1320, 445)
 script = ExtResource("prop")
 region = Rect2(352, 3104, 16, 16)
 
+[node name="StormLamp114" type="Node2D" parent="World"]
+position = Vector2(376, 941)
+script = ExtResource("prop")
+region = Rect2(352, 3072, 16, 32)
+solid = Vector2(8, 5)
+frames = 1
+glow_radius = 78
+glow_tint = Color(0.44999998807907, 0.69999998807907, 1.0, 1)
+glow_height = 22.0
+
+[node name="StormLamp115" type="Node2D" parent="World"]
+position = Vector2(1112, 765)
+script = ExtResource("prop")
+region = Rect2(352, 3072, 16, 32)
+solid = Vector2(8, 5)
+frames = 1
+glow_radius = 78
+glow_tint = Color(0.44999998807907, 0.69999998807907, 1.0, 1)
+glow_height = 22.0
+
+[node name="StormLamp116" type="Node2D" parent="World"]
+position = Vector2(1112, 941)
+script = ExtResource("prop")
+region = Rect2(352, 3072, 16, 32)
+solid = Vector2(8, 5)
+frames = 1
+glow_radius = 78
+glow_tint = Color(0.44999998807907, 0.69999998807907, 1.0, 1)
+glow_height = 22.0
+
+[node name="StormLamp117" type="Node2D" parent="World"]
+position = Vector2(1112, 1405)
+script = ExtResource("prop")
+region = Rect2(352, 3072, 16, 32)
+solid = Vector2(8, 5)
+frames = 1
+glow_radius = 78
+glow_tint = Color(0.44999998807907, 0.69999998807907, 1.0, 1)
+glow_height = 22.0
+
+[node name="StormLamp118" type="Node2D" parent="World"]
+position = Vector2(1848, 941)
+script = ExtResource("prop")
+region = Rect2(352, 3072, 16, 32)
+solid = Vector2(8, 5)
+frames = 1
+glow_radius = 78
+glow_tint = Color(0.44999998807907, 0.69999998807907, 1.0, 1)
+glow_height = 22.0
+
 [node name="Banner1" type="Sprite2D" parent="World"]
 z_index = -1
 position = Vector2(200, 1560)

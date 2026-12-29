@@ -1488,6 +1488,56 @@ glow_radius = 34
 glow_tint = Color(1.0, 0.75, 0.44999998807907, 1)
 glow_height = 8.0
 
+[node name="KeeperLamp173" type="Node2D" parent="World"]
+position = Vector2(424, 621)
+script = ExtResource("prop")
+region = Rect2(96, 7184, 16, 32)
+solid = Vector2(8, 5)
+frames = 1
+glow_radius = 80
+glow_tint = Color(1.0, 0.75, 0.44999998807907, 1)
+glow_height = 22.0
+
+[node name="KeeperLamp174" type="Node2D" parent="World"]
+position = Vector2(728, 589)
+script = ExtResource("prop")
+region = Rect2(96, 7184, 16, 32)
+solid = Vector2(8, 5)
+frames = 1
+glow_radius = 80
+glow_tint = Color(1.0, 0.75, 0.44999998807907, 1)
+glow_height = 22.0
+
+[node name="KeeperLamp175" type="Node2D" parent="World"]
+position = Vector2(1192, 461)
+script = ExtResource("prop")
+region = Rect2(96, 7184, 16, 32)
+solid = Vector2(8, 5)
+frames = 1
+glow_radius = 80
+glow_tint = Color(1.0, 0.75, 0.44999998807907, 1)
+glow_height = 22.0
+
+[node name="KeeperLamp176" type="Node2D" parent="World"]
+position = Vector2(1624, 477)
+script = ExtResource("prop")
+region = Rect2(96, 7184, 16, 32)
+solid = Vector2(8, 5)
+frames = 1
+glow_radius = 80
+glow_tint = Color(1.0, 0.75, 0.44999998807907, 1)
+glow_height = 22.0
+
+[node name="KeeperLamp177" type="Node2D" parent="World"]
+position = Vector2(1944, 509)
+script = ExtResource("prop")
+region = Rect2(96, 7184, 16, 32)
+solid = Vector2(8, 5)
+frames = 1
+glow_radius = 80
+glow_tint = Color(1.0, 0.75, 0.44999998807907, 1)
+glow_height = 22.0
+
 [node name="Banner1" type="Sprite2D" parent="World"]
 z_index = -1
 position = Vector2(344, 312)
