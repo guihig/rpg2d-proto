@@ -20,6 +20,9 @@ const SAP_ROW: int = 226
 const WINE_ROW: int = 289
 const SKY_ROW: int = 277
 const BOARDS_ROW: int = 94
+## The rock that hangs under a floating island's south edge: (depth * 4 + ends, row), where ends
+## has 1 for a left end and 2 for a right end (land_builder places them).
+const UNDERSIDE_ROW: int = 33
 ## Bank shadow, shallow rim, open water, ripple (scenery.gpl).
 const WATER_KEYS: Array[String] = ["water0", "water3", "water2", "water4"]
 const BOG_KEYS: Array[String] = ["mud0", "mud3", "mud2", "mud4"]
@@ -50,6 +53,9 @@ func paint() -> void:
 		_water(mask, SAP_ROW, SAP_KEYS)
 		_water(mask, WINE_ROW, WINE_KEYS)
 		_sky(mask)
+	for depth: int in 3:
+		for ends: int in 4:
+			_underside(depth, ends)
 	for variant: int in 2:
 		_boards(variant)
 		_packed_earth(variant)
@@ -115,6 +121,47 @@ func _sky(mask: int) -> void:
 			elif y >= 6 and _field(mask, x, y - 6) <= 0.5:
 				key = SKY_KEYS[2]
 			_b.call(&"put", slot, x, y, key)
+
+
+## How far (px, from the island's edge) the rock under it hangs at column `x` of a tile; it
+## repeats every tile so neighbours meet, and narrows to a point at an end.
+func _hang(x: int, ends: int) -> float:
+	var u: float = (x + 0.5) / TILE * TAU
+	var h: float = 30.0 + 5.0 * sin(u) + 3.0 * sin(3.0 * u + 1.0)
+	if ends & 1:
+		h *= pow(clampf((x + 0.5) / 15.0, 0.0, 1.0), 0.8)
+	if ends & 2:
+		h *= pow(clampf((TILE - x - 0.5) / 15.0, 0.0, 1.0), 0.8)
+	return h
+
+
+## One tile of an island's underside: earth and roots at the top, banded rock below, darker
+## toward its jagged bottom, a root or two hanging out of it.
+func _underside(depth: int, ends: int) -> void:
+	var slot: Vector2i = Vector2i(depth * 4 + ends, UNDERSIDE_ROW)
+	for y: int in TILE:
+		for x: int in TILE:
+			var h: float = _hang(x, ends)
+			var at: int = y + depth * TILE
+			var key: String = ""
+			if at < h:
+				key = "2"
+				if at >= h - 1.0:
+					key = "k"
+				elif at >= h - 4.0:
+					key = "1"
+				elif at < 4:
+					key = "6" if (x * 5 + at) % 7 == 0 else "7"
+				elif (at + (x * 3) % 5) % 7 == 0:
+					key = "1"
+				elif x % 5 == 0 and at % 4 == 1:
+					key = "3"
+			elif ends == 0 and x in [3, 11] and at < h + 4.0 + (x % 3):
+				key = "6"
+			if key == "":
+				_b.call(&"put_color", slot, x, y, Color(0, 0, 0, 0))
+			else:
+				_b.call(&"put", slot, x, y, key)
 
 
 # --- Piers and roads -----------------------------------------------------------------

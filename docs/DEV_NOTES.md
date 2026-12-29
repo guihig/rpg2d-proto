@@ -1183,6 +1183,13 @@ weak spots, and ideas not yet done. Update it when you finish a feature (alongsi
       tiers of gold leaf like a sunshade (one tier, or two); `_blue_birch` a tall slim birch with small leaf
       clusters up the trunk (two different arrangements). Same atlas slots, so no land rebuild.
     - Left: the cloud tree's two variants are still near twins.
+98. **Rock under the Skyfold's islands** (2026-12-29), plan item 3.
+    - The islands' south edges met the sky like a lake shore. Under every edge over open sky (not under
+      bridges) `LandBuilder._paint_undersides` lays an `Underside` layer (z -1, over the sky): rock hanging up
+      to three cells, earth and roots at the top, banded and darker toward a jagged bottom, a root or two
+      hanging out. Tiles in atlas row 33 (`art_outdoor._underside`: depth × ends, the profile repeats every
+      tile so neighbours meet and narrows to a point at an end). Only lands whose `SEA_ROW` is the sky.
+    - Stepped (diagonal) edges come out as a row of points rather than one face; it reads as crags.
 
 ## Design decisions and why
 - **Crafting** (`tools/content/craft_content.gd`):

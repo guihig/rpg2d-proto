@@ -87,7 +87,8 @@ and the ranger bot never had potions. The bag fix was the bot's (it wore no bags
 - [x] **Reused trees in the Skyfold:** the same round-crown tree stands in Marrowmoor, the Tempest
   Stair, Zenith and the Open Blue. One or two trees of its own per region.
   Done (history 97): a sunshade gilt tree for Zenith, a clustered birch for the Open Blue.
-- [ ] **Skyfold island edges** read as lake shores: draw the rock underside below the edge.
+- [x] **Skyfold island edges** read as lake shores: draw the rock underside below the edge.
+  Done (history 98).
 - [ ] **Boss sizes:** the Thunder Ram is the smallest of the Stormloft's three; check every dungeon's
   bosses side by side (`assets/sprites/bosses/`) for ones that read too small for their role.
 - [ ] **Druid and smith looks** are uniformly brown (known).

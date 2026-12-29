@@ -74,6 +74,10 @@ const CLIFF_LOOKS: Dictionary[int, StringName] = {
 ## Boards of a pier, and the posts under its south edge.
 const PLANKS: Array[Vector2i] = [Vector2i(0, 94), Vector2i(1, 94)]
 const PIER_FRONT: Vector2i = Vector2i(2, 94)
+## Open sky (art_outdoor.gd SKY_ROW) and the rock hanging under an island over it (UNDERSIDE_ROW).
+const SKY_ROW: int = 277
+const UNDERSIDE_ROW: int = 33
+const UNDERSIDE_DEPTH: int = 3
 
 ## A region's ground or water shows where its share of a cell, nudged by noise,
 ## passes this. Water wants a surer place, so lava never sits in a meadow.
@@ -605,6 +609,11 @@ func _save_map(tile_set: TileSet) -> Error:
 	)
 	terrains.append_array(_split_water())
 	_paint_terrains(root, tile_set, terrains)
+	var constants: Dictionary = (_layout.get_script() as GDScript).get_script_constant_map()
+	if constants.get("SEA_ROW", 0) == SKY_ROW:
+		var underside: TileMapLayer = _layer(root, "Underside", tile_set)
+		underside.z_index = -1
+		_paint_undersides(underside)
 	# Outdoor rock: a stone face two cells tall with a plateau on top, drawn over
 	# the ground. Where two looks meet, both layers overlap a cell so no seam shows.
 	_paint_cliffs(root, tile_set)
@@ -727,6 +736,33 @@ func _split_water() -> Array[Array]:
 	for row: int in by_row:
 		out.append(["Water%d" % row, by_row[row], row, 1])
 	return out
+
+
+## Rock hanging under each island's south edge, over the open sky (not under bridges).
+func _paint_undersides(layer: TileMapLayer) -> void:
+	for cell: Vector2i in water:
+		var depth: int = _underside_depth(cell)
+		if depth == 0:
+			continue
+		var ends: int = 0
+		if _underside_depth(cell + Vector2i.LEFT) != depth:
+			ends |= 1
+		if _underside_depth(cell + Vector2i.RIGHT) != depth:
+			ends |= 2
+		layer.set_cell(cell, 0, Vector2i((depth - 1) * 4 + ends, UNDERSIDE_ROW))
+
+
+## How many cells below an island's edge an open-sky cell is (1 = right under it), or 0.
+func _underside_depth(cell: Vector2i) -> int:
+	if not water.has(cell) or pools.has(cell):
+		return 0
+	for depth: int in range(1, UNDERSIDE_DEPTH + 1):
+		var above: Vector2i = cell + Vector2i.UP * depth
+		if not world.has_point(above):
+			return 0
+		if not water.has(above):
+			return 0 if pier.has(above) else depth
+	return 0
 
 
 func _paint_ground(layer: TileMapLayer) -> void:

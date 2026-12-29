@@ -176,7 +176,7 @@ Slots kept the roles of the old placeholder atlas, so maps and scenes didn't mov
 | row 30 | gathering (`assets/_source/art/gathering.txt`): Sunleaf (4,30), Glowcap (5,30), Bogbloom (6,30), Emberroot (7,30), iron vein (8,30), spent vein (9,30), Wren's cauldron (10,30), picked stub (11,30), moonpetal open (12,30) and closed by day (13,30) |
 | row 31 | herb icons: Sunleaf (4,31), Glowcap (5,31), Bogbloom (6,31), Emberroot (7,31); Superior Potion (8,31), Ember Elixir (9,31), Moonpetal (10,31), Moonlit Draught (11,31) |
 | row 32 | Mirefen (`assets/_source/art/mire.txt`): Bog Lurker 2 frames (5–6,32), Marsh Shade 2 frames (7–8,32) |
-| rows 33–35 | free |
+| row 33 | the rock under the Skyfold's islands (art_outdoor.gd `UNDERSIDE_ROW`: 3 depths × 4 ends, columns 0–11); the rest and rows 34–35 are free |
 | row 36 / 37 | marsh moss terrain (art_terrain.gd) / bog water terrain (art_outdoor.gd), one variant each |
 | row 38 / 39 / 40 | ash terrain (art_terrain.gd) / lava terrain (art_outdoor.gd) / ash cliff top (art_terrain.gd) |
 | row 41 | Ashen Ridge (`assets/_source/art/ridge.txt`): Cinder Imp 2 frames (3–4,41) |
