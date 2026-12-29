@@ -1157,6 +1157,16 @@ weak spots, and ideas not yet done. Update it when you finish a feature (alongsi
       blowing scarf, spark jars on the belt; the stormsinger a hood crowned with lightning and a forked staff;
       the gustlet a little whirlwind with eyes (`TOPS` 12 → 13).
     - Left: other late dungeons that reuse enemies (see POLISH_PLAN item 3).
+95. **Behind the Eye's and the Beating Dark's own enemies** (2026-12-29), plan item 3.
+    - Both were the Firebox's four in new colors, as the Marrow Well still is (so each Giantsfall dungeon now
+      looks its own). `eye.txt`: the suture guard a skull-plate helm with a zigzag suture and one eye and a
+      bone cleaver; the tear slinger a weeping veil that spreads like a bell and a crook; the memory monk a
+      glass jar for a head with a memory glowing in it and a censer; the stray notion a bright star with eyes.
+      `dark.txt`: the valve warden a crown of three valve flaps, a toothed bone jaw, a heart chamber in its chest
+      and a vein hook; the clot slinger a leech mouth with tendrils; the pulse singer a heart beating over its
+      hood; the clotmite a drop of blood with eyes. Same rigs and sizes; the blobs' `TOPS` 12 → 13.
+    - Left: the Skyfold's open-land enemies (Giantsfall's in sky colors), the Brass Reach's and Giantsfall's
+      recolors, and the blobs of the Duskmere dungeons (the sudling recolored).
 
 ## Design decisions and why
 - **Crafting** (`tools/content/craft_content.gd`):
