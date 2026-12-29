@@ -74,6 +74,7 @@ charge_speed = 265.0
 charge_windup = 0.65
 charge_time = 0.55
 charge_damage = 9
+hit_scale = 0.67
 id = &"clapperclaw"
 display_name = "Old Clapperclaw"
 voice = &"critter"

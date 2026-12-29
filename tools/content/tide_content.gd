@@ -429,8 +429,8 @@ const MATERIALS: Array[Array] = [
 	],
 ]
 const POTIONS: Array[Array] = [
-	[&"pearl_cordial", "Pearl Cordial", Vector2i(8, 343), 3, 300, 400],
-	[&"deepwater_elixir", "Deepwater Elixir", Vector2i(9, 343), 3, 390, 500],
+	[&"pearl_cordial", "Pearl Cordial", Vector2i(8, 343), 3, 300, 100],
+	[&"deepwater_elixir", "Deepwater Elixir", Vector2i(9, 343), 3, 390, 120],
 ]
 ## What enemies from level 25 on drop: potion -> weight.
 const DROPPED: Dictionary[StringName, int] = {

@@ -7,27 +7,32 @@ into DEV_NOTES history as usual.
 
 ## 0. Wrong numbers and bugs (do first: everything after is measured with them)
 
-- [ ] **The bots heal with 15 HP potions at every level.** `autoplay_dungeon.gd` gives `health_potion`
+- [x] **The bots heal with 15 HP potions at every level.** `autoplay_dungeon.gd` gives `health_potion`
   (15 HP) whatever the level; the hunt bot also carries only those. The game has potions up to 1520 HP.
   So every dungeon balance number since the Amberlands was measured with almost no healing, and
   "potions=9" in the logs means little. Fix: give the bot the best potion its level can buy or brew,
   then rerun all 25 dungeons for all six classes and write a new baseline table in DEV_NOTES.
-- [ ] **Crit has no cap.** The rogue shows 104% crit at level 9 and 141% at 32, the ranger 73–76%.
+- [x] **Crit has no cap.** The rogue shows 104% crit at level 9 and 141% at 32, the ranger 73–76%.
   Past 100% the stat does nothing (`DamageCalc` rolls `randf() < crit_chance`), and rogue affixes become
   dead rolls. Pick a rule: a cap (say 60–75%) with the rest turned into crit damage, or smaller crit
   numbers on rogue gear and talents. Then re-check the rogue's times.
-- [ ] **New Game overwrites the only save without asking.** There is one slot (`SaveManager.slot`)
+- [x] **New Game overwrites the only save without asking.** There is one slot (`SaveManager.slot`)
   and `_start_new_game` saves at once. Add a confirmation at the very least; better, three slots on the
   title.
-- [ ] **A sealed skill reads "Lv1" on the HUD.** `HeroBar._draw_skill` shows "Lv%d" for any skill that
+- [x] **A sealed skill reads "Lv1" on the HUD.** `HeroBar._draw_skill` shows "Lv%d" for any skill that
   `is_unlocked` refuses, and a seal (the Open Blue's Spellbreak) is one of the refusals. Draw a seal
   mark and the time left instead.
-- [ ] **The bag is full in nearly every dungeon run from level 15** ("Bag full" on the HUD; 16/16 in
+- [x] **The bag is full in nearly every dungeon run from level 15** ("Bag full" on the HUD; 16/16 in
   the bag shots). Loot left on the floor is lost. Options: bigger bags earlier, junk that sells itself,
   salvage at the forge, or a "send to stash" item.
-- [ ] **Prune DEV_NOTES "Known issues".** Some lines are stale (attacks are no longer "the rotating
+- [x] **Prune DEV_NOTES "Known issues".** Some lines are stale (attacks are no longer "the rotating
   weapon icon": `HeroMotion` has five attack frames; the outer lands now have quests and waystones).
   The hand-off must be true.
+
+Item 0 also found (history 85): potions healed up to 3.7 lives with no wait (now a 10 s cooldown and
+60% of a life late), the 19 older dungeons had broken after the level gap (now `BossData.hit_scale`),
+and the ranger bot never had potions. The bag fix was the bot's (it wore no bags); bags still stop at
+10 slots from the Hollow on (see item 4).
 
 ## 1. First impression (what a new player sees in the first five minutes)
 
@@ -83,6 +88,7 @@ into DEV_NOTES history as usual.
 - [ ] **Economy with no bot:** crafting, houses, farming, camps, fishing and cooking prices are guesses.
   Write a small simulation (gold and materials per hour from the hunt bot's logs against the price
   lists) to find the prices that are off by an order of magnitude before a person plays.
+- [ ] **Bags stop growing at level 5:** the biggest has 10 slots (the Hollow). Bigger bags in later lands.
 - [ ] **The bag's Skills list** is full (two columns of seven): the next profession needs a new layout.
 - [ ] **Drops lost** when you die or leave; consider a loot bag at the death spot.
 - [ ] **Bot gaps:** the top-down bot can't aim ranged attacks; the bots never camp, craft, farm or

@@ -75,6 +75,7 @@ charge_speed = 270.0
 charge_windup = 0.65
 charge_time = 0.55
 charge_damage = 10
+hit_scale = 0.685
 id = &"sugarpaw"
 display_name = "Sugarpaw"
 stats = SubResource("Resource_hch0v")

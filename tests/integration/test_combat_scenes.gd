@@ -221,6 +221,18 @@ func test_quick_potion_heals_and_consumes() -> void:
 	assert_eq(GameState.inventory.count_of(&"health_potion"), 1)
 
 
+func test_potions_wait_between_drinks() -> void:
+	await wait_physics_frames(2)
+	GameState.inventory.add(POTION, 2)
+	var stock: int = GameState.inventory.count_of(&"health_potion")
+	player.health.take_damage(player.health.max_health - 1)
+	assert_true(player.drink_potion())
+	assert_false(player.drink_potion(), "the second waits")
+	assert_eq(GameState.inventory.count_of(&"health_potion"), stock - 1)
+	player.potions.tick(PotionCooldown.SECONDS)
+	assert_true(player.drink_potion())
+
+
 func test_equipping_updates_player_stats() -> void:
 	await wait_physics_frames(2)
 	var defense: float = player.stats.get_stat(&"defense")

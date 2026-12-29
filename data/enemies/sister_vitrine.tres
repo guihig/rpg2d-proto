@@ -83,6 +83,7 @@ hazard_radius = 22.0
 hazard_lasts = 2.2
 hazard_slow = 0.35
 hazard_damage = 10
+hit_scale = 0.775
 hazard_spread = 72.0
 hazard_tint = Color(0.55, 1, 0.92, 1)
 id = &"sister_vitrine"

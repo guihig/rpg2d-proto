@@ -15,5 +15,5 @@ icon = SubResource("AtlasTexture_khu45")
 rarity = 3
 stack_size = 10
 value = 760
-description = "Restores 940 HP."
-heal_amount = 940
+description = "Restores 240 HP."
+heal_amount = 240

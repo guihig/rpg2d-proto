@@ -84,6 +84,7 @@ hazard_count = 4
 hazard_lasts = 4.0
 hazard_slow = 0.45
 hazard_damage = 8
+hit_scale = 0.7150000000000001
 hazard_spread = 70.0
 hazard_tint = Color(0.5, 0.75, 1, 1)
 id = &"maiden_prow"

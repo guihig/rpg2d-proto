@@ -423,8 +423,11 @@ Key hooks:
   place (`Soundscape.PLACES`; `SHARED` lets two regions share a piece) needs its sounds; tests fail without them. Volumes: `SoundMix`,
   set on `SettingsScreen` (Esc), saved in `user://settings.cfg`. Tests read `Audio.heard`.
 - **Level gap and XP:** `LevelGap` (in `Hurtbox.receive`): a hero hits an enemy N levels up ×0.9^N and is hit by it
-  ×1.1^N (up to 10 levels; nothing below). Levels cost `XpCurve.LEVEL_XP` (45) × level^1.6 × 1.03^(level-1); kills pay
+  ×1.1^N (up to 10 levels; nothing below). Boss hits also scale by `BossData.hit_scale` (0.55 at level 0 → 1 at 30, boss_tuning). Levels cost `XpCurve.LEVEL_XP` (45) × level^1.6 × 1.03^(level-1); kills pay
   `EnemyScaling.KILL_XP` (30%, bosses in full), quests `QuestData.xp_reward()` (×2 of `reward_xp`): quests carry the levels.
+- **Potions and crit:** every potion waits `PotionCooldown.SECONDS` (10) after the last (`Player.potions`); heals are about
+  a life to level 16 and 60% of one from 22 (history 85). Crit chance stops at `DamageCalc.CRIT_CAP` (75%), the rest adds
+  to the crit multiplier. The dungeon bot wears bags and a quiver and carries its dungeon trader's best potion.
 - **Data:** `Character` (src/progression/) is pure data and is what gets saved; `Player`
   applies it (`refresh_stats`). Items are found by id through `ItemDB`.
 - **Looks:** `src/entities/appearance/`: `Appearance` (body from the creator, saved in

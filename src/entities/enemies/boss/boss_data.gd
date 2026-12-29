@@ -66,6 +66,10 @@ extends EnemyData
 ## Move speed lost inside it while it stays (0.4 = -40%).
 @export var hazard_slow: float = 0.0
 @export var hazard_damage: int = 5
+## Every hit it lands (shots, slams, charges, hazards) is multiplied by this. Set by
+## boss_tuning.gd from the level (HIT_SCALE_*): early bosses took a far bigger share of a
+## hero's life a hit than late ones.
+@export var hit_scale: float = 1.0
 ## How far from the player the later ones land, at most.
 @export var hazard_spread: float = 60.0
 @export var hazard_tint: Color = Color(1.0, 0.25, 0.2)

@@ -1051,6 +1051,31 @@ weak spots, and ideas not yet done. Update it when you finish a feature (alongsi
       warrior 392 s, mage 205 s clean. A step harder than the Well (warrior 303 s there).
     - Weak: the enemies are the Well's recolored; the board floor reads as brick at play size; the Thunder Ram is
       the smallest of the three. Music (`loft`: A minor, quick, pizzicato and bells) not tuned by ear.
+85. **Wrong numbers fixed, and a baseline of every dungeon** (2026-12-29), user: "continue with the plan"
+    (`docs/POLISH_PLAN.md`, item 0).
+    - **Potions:** there was no wait between them, and from the Amberlands on one healed 1.5–3.7 times a
+      hero's whole life (the Sunlit Draught 1520 at the Stormloft, where heroes have 300–540). Now every
+      potion waits `PotionCooldown.SECONDS` (10) after the last (shaded on the Q slot, "Not yet"), and heals
+      are cut to about a life up to level 16 and 60% of one from level 22 (`.tmp/pot1/rescale.py`: life by
+      level from bot runs, the recipe's Alchemy level as the potion's level; up to level 5 unchanged).
+    - **Crit** stops at `DamageCalc.CRIT_CAP` (75%); the rest adds to the crit multiplier one for one. The
+      rogue had 104% at level 9. The bag shows "75% x2.2".
+    - **New Game** asks before it replaces the one save. A skill a talent sealed reads "--", not "Lv1".
+    - **The old dungeons had broken.** A full run of every dungeon for every class (first in months) found
+      the 19 before the Assembly losing 10–30 times. Bisect: the boss rework (no. 68) and above all the level
+      gap (no. 70). Before it heroes out-levelled a dungeon on its camps; now kills pay 30% and nobody does,
+      and an early boss took 9–17% of a hero's life a hit against 2–3% at the Stormloft (life grows ~10 a
+      level, a boss's hits much slower). `BossData.hit_scale` (set by boss_tuning from the level: 0.55 at 0
+      up to 1 at 30, applied in `Hurtbox` through `LevelGap.boss_scale`) evens it out.
+    - **The bots were wrong too:** the dungeon bot carried 15 HP potions everywhere, and the ranger's never
+      reached its bag (500 arrows and the gear filled it first): every ranger number in this file since the
+      ranged slot was without potions, which is why "the ranger runs dry". The bot now wears its bags (two
+      delver's packs from level 9, four from 20) and a quiver, carries the best potion its dungeon's trader
+      sells, waits for the cooldown, and fights at the dungeon's top level.
+    - **Baseline, seed 1, 700 s cap, every run a clear:** deaths warrior 0, ranger 11, mage 24, rogue 2,
+      summoner 1, druid 0 over 25 dungeons. The mage dies most in the Gullet (5), the Tombs (7), the Kiln (4)
+      and the Breathing Hole (6). Times: summoner 115–204 s, ranger 124–328, rogue 127–211, mage 127–507,
+      druid 157–355, warrior 190–494 (the slowest everywhere from the Hall on). Logs: `.tmp/base4/`.
 
 ## Design decisions and why
 - **Crafting** (`tools/content/craft_content.gd`):
@@ -1441,8 +1466,8 @@ are from before that easing (the mage was run again: 37 s).
 - The Russet Marches: only bots have played it and the music was not heard by ear. The Broken Crown pays about
   half again as much XP as Crowgate, partly because the bot wears epic gear there. Applemere shares
   Windfall's tune, the Broken Crown Bannerfield's.
-- The ranger bot often runs dry at the last boss of a dungeon (Tombs, Gullet, Rootvault, Crownless Hall, Drain): camps on the
-  way eat its potions. A person dodges better, but look here first if rangers complain.
+- Dungeon balance (history 85): the mage dies most (Gullet, Tombs, Kiln, Breathing Hole) and the warrior is two to three
+  times slower than the summoner from the Hall on. Older "the ranger runs dry" notes were a bot without potions.
 - The Greenmaw: its first half pays a fifth to a third less XP than regions of the same level elsewhere;
   Fernreach shares the town's tune and Thunderroot shares Drumhollow's. The music was not heard by ear, no person has
   played it. The same goes for the music of its two dungeons
@@ -1463,7 +1488,6 @@ are from before that easing (the mage was run again: 37 s).
   ear. Midwater has only three fallen trees. Nobody lives in the house but you.
 - Farming: no bot farms, so growing times, prices and XP are guesses, and the four garden sounds were not heard by ear.
 - Smithing costs and vein XP are guesses too; no bot crafts its way up yet.
-- Amberlands: no raid yet, so legendary armor and ranged weapons of tier 1 stay good for a while.
 - The two Amberlands dungeons are hard for the ranger and the mage (King of Hours, Cupbearer). Knobs:
   `phase_cooldowns` and the pattern damage in `tombs_content.gd` and `cistern_content.gd`. A run gives
   two or three levels, like the older dungeons.
@@ -1487,11 +1511,8 @@ are from before that easing (the mage was run again: 37 s).
 - The bot can't judge builds: it buys the class talents, then its own wedge.
 - Tall trees hide whoever stands right behind them (the crowns are bigger than before). If
   that hurts fights, fade a crown when the player is under it.
-- One land (2026-12-23): the outer lands are thin on things to do (camps, herbs and four
-  landmarks, no waystones, quests or folk yet), and nothing but enemy levels warns you at
-  the High Pass.
-- Heroes walk and idle, but attacks are still the rotating weapon icon, and sprites only
-  face left/right. The bot's test room still uses the old square walls (it's a dev room).
+- Nothing but enemy levels warns you at the High Pass.
+- The bot's test room still uses the old square walls (it's a dev room).
 - The sound and music were never tuned by ear (history 38). Godot may print "resources still
   in use at exit" when it quits while sounds play; nothing is lost.
 - The top-down bot can't aim ranged attacks (should fake mouse input).
@@ -1509,11 +1530,10 @@ are from before that easing (the mage was run again: 37 s).
   already facing away).
 - Crafting, next steps: Alchemy beyond healing (buffs, mana once spells use it); nodes that
   remember being picked across a reload.
-- A "transmog"-style look override; accessory slots; set bonuses; affixes that suit the
+- A "transmog"-style look override; accessory slots; affixes that suit the
   weapon (a wand can roll attack).
 - Druid and smith prebaked looks are a bit uniformly brown.
-- Open world: wandering enemies/patrols; enemy level shown on the enemy; a minimap; the
-  plateau edge could read more clearly from the sides.
+- Open world: the plateau edge could read more clearly from the sides.
 - Day/night follow-ups: fireflies or stars; night-only drops or quests beyond Wren's.
 - Living world follow-ups: patrols that cross between zones or visit outposts; a bigger
   minimap toggle; showing undiscovered parts of the map as fog.

@@ -58,7 +58,7 @@ func _draw() -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
 	if _class_select.visible and event.is_action_pressed(&"ui_cancel"):
-		_show_menu()
+		_back_to_menu()
 		get_viewport().set_input_as_handled()
 
 
@@ -76,9 +76,31 @@ func _build_menu() -> void:
 		child.queue_free()
 	if SaveManager.has_save():
 		_menu.add_child(_button("Continue", _on_continue))
-	_menu.add_child(_button("New Game", _show_class_select))
+	_menu.add_child(_button("New Game", _on_new_game))
 	_menu.add_child(_button("Sound", _settings.open))
 	_menu.add_child(_button("Quit", get_tree().quit))
+
+
+## With a save, New Game asks first: there is one save and a new hero replaces it.
+func _on_new_game() -> void:
+	if not SaveManager.has_save():
+		_show_class_select()
+		return
+	for child: Node in _menu.get_children():
+		_menu.remove_child(child)
+		child.queue_free()
+	var ask: Label = Label.new()
+	ask.text = "Replace your saved hero?"
+	ask.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_menu.add_child(ask)
+	_menu.add_child(_button("Keep it", _back_to_menu))
+	_menu.add_child(_button("Start anew", _show_class_select))
+	(_menu.get_child(1) as Button).grab_focus()
+
+
+func _back_to_menu() -> void:
+	_build_menu()
+	_show_menu()
 
 
 func _button(text: String, callback: Callable) -> Button:

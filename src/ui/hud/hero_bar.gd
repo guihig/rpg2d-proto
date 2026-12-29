@@ -227,7 +227,7 @@ func _draw_skill(slot: int) -> void:
 			DARK_BRASS,
 			Color(0.3, 0.3, 0.35),
 			0.0,
-			"Lv%d" % skill.unlock_level
+			"--" if skills.is_sealed(slot) else "Lv%d" % skill.unlock_level
 		)
 		return
 	var left: float = skills.cooldown_left(slot)
@@ -320,7 +320,16 @@ func _draw_potion() -> void:
 	if best < 0:
 		_draw_slot(POTION_SLOT, null, "Q", DARK_BRASS, Color.WHITE, 0.0, "")
 		return
-	_draw_slot(POTION_SLOT, inventory.slots[best].item.icon, "Q", BRASS, Color.WHITE, 0.0, "")
+	var wait: PotionCooldown = _player.potions
+	_draw_slot(
+		POTION_SLOT,
+		inventory.slots[best].item.icon,
+		"Q",
+		BRASS,
+		Color.WHITE,
+		wait.ratio(),
+		seconds_label(wait.left())
+	)
 	PixelText.draw(
 		self,
 		Vector2(SLOT_X[POTION_SLOT] + 17, SLOT_Y + 5),

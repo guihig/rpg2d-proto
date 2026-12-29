@@ -84,6 +84,7 @@ hazard_count = 6
 hazard_radius = 22.0
 hazard_lasts = 1.5
 hazard_damage = 6
+hit_scale = 0.685
 hazard_spread = 80.0
 hazard_tint = Color(0.75, 0.45, 1, 1)
 id = &"hollow_warden"

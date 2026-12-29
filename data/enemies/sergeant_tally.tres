@@ -81,6 +81,7 @@ charge_damage = 29
 summon_scene = "res://src/entities/enemies/rattlebone.tscn"
 summon_count = 1
 max_adds = 2
+hit_scale = 0.8200000000000001
 id = &"sergeant_tally"
 display_name = "Sergeant Tally"
 roles = 5

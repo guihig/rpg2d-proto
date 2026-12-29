@@ -432,7 +432,7 @@ func _draw_stats(player: Player) -> void:
 			_num(stats.get_stat(&"move_speed")),
 			stats.get_stat(&"move_speed") - base.move_speed
 		],
-		["Crit", "%d%%" % roundi(stats.get_stat(&"crit_chance") * 100.0), 0.0],
+		["Crit", _crit_text(stats), 0.0],
 	]
 	BookArt.rule(_ink, Vector2(LEFT_X, STATS_Y - 10.0), PAGE_WIDTH)
 	for i: int in rows.size():
@@ -440,6 +440,14 @@ func _draw_stats(player: Player) -> void:
 		BookArt.ink(_ink, at, rows[i][0], Paper.DIM)
 		var color: Color = Paper.GOOD if rows[i][2] > 0.05 else Paper.INK
 		BookArt.ink(_ink, at + Vector2(84, 0), rows[i][1], color, PixelText.Align.RIGHT)
+
+
+## Chance and multiplier as hits use them (`DamageCalc.CRIT_CAP`): "75% x2.2".
+static func _crit_text(stats: StatsComponent) -> String:
+	var chance: float = stats.get_stat(&"crit_chance")
+	var times: float = stats.get_stat(&"crit_multiplier")
+	times += maxf(0.0, chance - DamageCalc.CRIT_CAP)
+	return "%d%% x%.1f" % [roundi(minf(chance, DamageCalc.CRIT_CAP) * 100.0), times]
 
 
 ## Experience, then every skill's level with its progress.

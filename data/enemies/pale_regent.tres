@@ -82,6 +82,7 @@ max_adds = 2
 hazard_count = 5
 hazard_radius = 22.0
 hazard_lasts = 2.5
+hit_scale = 0.64
 hazard_spread = 75.0
 hazard_tint = Color(0.85, 0.75, 1, 1)
 id = &"pale_regent"

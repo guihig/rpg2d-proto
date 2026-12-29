@@ -77,6 +77,7 @@ slam_windup = 0.75
 charge_speed = 340.0
 charge_time = 0.46
 charge_damage = 42
+hit_scale = 0.925
 id = &"white_hound"
 display_name = "Heel, the White Hound"
 roles = 5

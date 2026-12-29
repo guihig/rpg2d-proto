@@ -76,6 +76,7 @@ hazard_count = 5
 hazard_radius = 23.0
 hazard_lasts = 3.5
 hazard_damage = 11
+hit_scale = 0.745
 hazard_spread = 74.0
 hazard_tint = Color(1, 0.5, 0.25, 1)
 blink_distance = 95.0

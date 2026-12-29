@@ -86,6 +86,7 @@ hazard_count = 4
 hazard_radius = 23.0
 hazard_lasts = 1.8
 hazard_damage = 16
+hit_scale = 0.8200000000000001
 hazard_spread = 70.0
 hazard_tint = Color(1, 0.5, 0.42, 1)
 id = &"both_sides"

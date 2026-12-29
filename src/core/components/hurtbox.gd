@@ -46,6 +46,7 @@ func receive(info: DamageInfo) -> bool:
 	var defense: float = stats.get_stat(&"defense") if stats else 0.0
 	defense = DamageCalc.defense_against(info.type, defense) * info.armor_share
 	var scale: float = damage_taken * LevelGap.for_hit(info, owner)
+	scale *= LevelGap.boss_scale(info.source)
 	if scale != 1.0:
 		info.amount = maxi(1, roundi(info.amount * scale))
 	info.amount = DamageCalc.mitigate(info.amount, defense)

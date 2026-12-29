@@ -87,6 +87,7 @@ hazard_radius = 26.0
 hazard_lasts = 3.2
 hazard_slow = 0.55
 hazard_damage = 16
+hit_scale = 0.97
 hazard_spread = 76.0
 hazard_tint = Color(0.75, 0.6, 0.5, 1)
 id = &"the_tangle"

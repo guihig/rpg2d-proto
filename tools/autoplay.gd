@@ -305,7 +305,8 @@ func _drive(player: Node2D, delta: float) -> void:
 	_spin_timer -= delta
 
 	var health: Object = player.get(&"health")
-	if health.get(&"current") < health.get(&"max_health") * 0.4 and _attack_timer <= 0.0:
+	var low: bool = health.get(&"current") < health.get(&"max_health") * 0.4
+	if low and _attack_timer <= 0.0 and player.get(&"potions").call(&"is_ready"):
 		if player.call(&"drink_potion"):
 			_potions += 1
 

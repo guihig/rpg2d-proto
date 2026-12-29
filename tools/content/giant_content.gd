@@ -439,8 +439,8 @@ const MATERIALS: Array[Array] = [
 	],
 ]
 const POTIONS: Array[Array] = [
-	[&"marrow_tonic", "Marrow Tonic", Vector2i(8, ROW), 3, 760, 940],
-	[&"heartbeat_draught", "Heartbeat Draught", Vector2i(9, ROW), 3, 880, 1100],
+	[&"marrow_tonic", "Marrow Tonic", Vector2i(8, ROW), 3, 760, 240],
+	[&"heartbeat_draught", "Heartbeat Draught", Vector2i(9, ROW), 3, 880, 235],
 ]
 ## What enemies from level 33 on drop here: potion -> weight (potions_brass is the Reach's).
 const DROPPED: Dictionary[StringName, int] = {

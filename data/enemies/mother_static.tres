@@ -88,6 +88,7 @@ hazard_count = 4
 hazard_radius = 23.0
 hazard_lasts = 1.8
 hazard_damage = 9
+hit_scale = 0.775
 hazard_spread = 72.0
 hazard_tint = Color(0.5, 0.82, 1, 1)
 id = &"mother_static"

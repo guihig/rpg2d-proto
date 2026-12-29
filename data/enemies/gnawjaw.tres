@@ -79,6 +79,7 @@ max_adds = 2
 hazard_radius = 18.0
 hazard_delay = 1.1
 hazard_damage = 4
+hit_scale = 0.5950000000000001
 hazard_region = Rect2(224, 1216, 32, 32)
 hazard_falls = true
 id = &"gnawjaw"

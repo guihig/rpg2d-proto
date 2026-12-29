@@ -83,6 +83,7 @@ hazard_count = 5
 hazard_lasts = 3.0
 hazard_slow = 0.4
 hazard_damage = 16
+hit_scale = 0.925
 hazard_spread = 74.0
 hazard_tint = Color(1, 0.82, 0.55, 1)
 id = &"kind_host"

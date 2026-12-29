@@ -15,5 +15,5 @@ icon = SubResource("AtlasTexture_cggej")
 rarity = 3
 stack_size = 10
 value = 1200
-description = "Restores 1520 HP."
-heal_amount = 1520
+description = "Restores 250 HP."
+heal_amount = 250

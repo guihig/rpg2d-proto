@@ -300,8 +300,8 @@ const MATERIALS: Array[Array] = [
 	[&"sparktoad_skin", "Sparktoad Skin", Vector2i(11, 209), 1, 34, "Touch it with one hand only."],
 ]
 const POTIONS: Array[Array] = [
-	[&"nectar_draught", "Nectar Draught", Vector2i(8, 209), 2, 50, 80],
-	[&"stormroot_tonic", "Stormroot Tonic", Vector2i(9, 209), 3, 150, 180],
+	[&"nectar_draught", "Nectar Draught", Vector2i(8, 209), 2, 50, 60],
+	[&"stormroot_tonic", "Stormroot Tonic", Vector2i(9, 209), 3, 150, 85],
 ]
 ## One herb per region, a region's worth of Herbalism apart.
 const NODES: Array[Array] = [

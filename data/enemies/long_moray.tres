@@ -79,6 +79,7 @@ charge_damage = 15
 summon_scene = "res://src/entities/enemies/gorge_leech.tscn"
 summon_count = 1
 max_adds = 2
+hit_scale = 0.7150000000000001
 id = &"long_moray"
 display_name = "The Long Moray"
 stats = SubResource("Resource_qnmos")

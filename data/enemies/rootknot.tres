@@ -78,6 +78,7 @@ hazard_delay = 1.1
 hazard_lasts = 2.0
 hazard_slow = 0.3
 hazard_damage = 3
+hit_scale = 0.5950000000000001
 hazard_spread = 58.0
 hazard_tint = Color(0.55, 1, 0.45, 1)
 hazard_region = Rect2(0, 1280, 32, 32)

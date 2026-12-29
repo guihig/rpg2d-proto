@@ -78,6 +78,7 @@ charge_damage = 16
 summon_scene = "res://src/entities/enemies/crackpot.tscn"
 summon_count = 1
 max_adds = 1
+hit_scale = 0.775
 id = &"twelfth_attempt"
 display_name = "The Twelfth Attempt"
 voice = &"stone"

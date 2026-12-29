@@ -81,6 +81,7 @@ hazard_count = 4
 hazard_radius = 22.0
 hazard_lasts = 3.0
 hazard_slow = 0.3
+hit_scale = 0.67
 hazard_spread = 66.0
 hazard_tint = Color(0.4, 0.8, 0.95, 1)
 id = &"drowned_organist"

@@ -25,7 +25,7 @@ const HERBS: Array[Array] = [
 ## [id, name, icon, rarity, value, heal]
 const POTIONS: Array[Array] = [
 	[&"superior_potion", "Superior Potion", Vector2i(8, 31), 2, 30, 55],
-	[&"ember_elixir", "Ember Elixir", Vector2i(9, 31), 3, 60, 90],
+	[&"ember_elixir", "Ember Elixir", Vector2i(9, 31), 3, 60, 65],
 	[&"moonlit_draught", "Moonlit Draught", Vector2i(11, 31), 2, 24, 45],
 ]
 ## What a picked herb patch looks like (atlas cell).

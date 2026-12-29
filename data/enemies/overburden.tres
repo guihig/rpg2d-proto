@@ -81,6 +81,7 @@ max_adds = 2
 hazard_count = 5
 hazard_radius = 19.0
 hazard_delay = 1.1
+hit_scale = 0.61
 hazard_spread = 70.0
 hazard_region = Rect2(224, 1216, 32, 32)
 hazard_falls = true

@@ -84,6 +84,7 @@ hazard_radius = 23.0
 hazard_lasts = 1.8
 hazard_slow = 0.4
 hazard_damage = 17
+hit_scale = 0.85
 hazard_spread = 72.0
 hazard_tint = Color(0.55, 0.85, 1, 1)
 id = &"got_away"

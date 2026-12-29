@@ -83,6 +83,7 @@ hazard_count = 5
 hazard_lasts = 3.2
 hazard_slow = 0.4
 hazard_damage = 17
+hit_scale = 0.91
 hazard_spread = 74.0
 hazard_tint = Color(1, 0.42, 0.55, 1)
 id = &"master_sippet"

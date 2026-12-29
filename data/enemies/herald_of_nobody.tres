@@ -83,6 +83,7 @@ charge_damage = 39
 summon_scene = "res://src/entities/enemies/footstool.tscn"
 summon_count = 1
 max_adds = 1
+hit_scale = 0.91
 id = &"herald_of_nobody"
 display_name = "The Herald of Nobody"
 roles = 4

@@ -84,6 +84,7 @@ hazard_radius = 23.0
 hazard_lasts = 2.0
 hazard_slow = 0.35
 hazard_damage = 15
+hit_scale = 0.91
 hazard_spread = 74.0
 hazard_tint = Color(1, 0.78, 0.42, 1)
 id = &"family_portrait"

@@ -487,8 +487,8 @@ const MATERIALS: Array[Array] = [
 	],
 ]
 const POTIONS: Array[Array] = [
-	[&"cloud_tonic", "Cloud Tonic", Vector2i(26, ROW), 3, 1040, 1300],
-	[&"sunlit_draught", "Sunlit Draught", Vector2i(27, ROW), 3, 1200, 1520],
+	[&"cloud_tonic", "Cloud Tonic", Vector2i(26, ROW), 3, 1040, 245],
+	[&"sunlit_draught", "Sunlit Draught", Vector2i(27, ROW), 3, 1200, 250],
 ]
 ## What enemies from level 42 on drop here: potion -> weight (potions_giant is Giantsfall's).
 const DROPPED: Dictionary[StringName, int] = {

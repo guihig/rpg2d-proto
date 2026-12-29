@@ -56,6 +56,8 @@ var effects: TalentEffects
 var meals: PlayerMeals
 ## Putting up a camp, and being well rested after a night in it.
 var camping: PlayerCamping
+## The wait between two potions.
+var potions: PotionCooldown = PotionCooldown.new()
 var _look_key: String = ""
 var _dodge_cooldown_left: float = 0.0
 var _echo_cooldown_left: float = 0.0
@@ -152,6 +154,7 @@ func _physics_process(delta: float) -> void:
 		_dodge_cooldown_left -= delta
 	if _echo_cooldown_left > 0.0:
 		_echo_cooldown_left -= delta
+	potions.tick(delta)
 	if _guard_left > 0.0:
 		_guard_left -= delta
 		if _guard_left <= 0.0 and state_machine.get_current_name() != &"Dodge":
@@ -364,6 +367,12 @@ func use_item(index: int) -> bool:
 		Fx.float_text(get_parent(), global_position, "HP full", Color(0.8, 0.8, 0.8))
 		Audio.play(&"denied")
 		return false
+	if stack.item.heal_amount > 0 and not potions.is_ready():
+		Fx.float_text(get_parent(), global_position, "Not yet", Color(0.8, 0.8, 0.8))
+		Audio.play(&"denied")
+		return false
+	if stack.item.heal_amount > 0:
+		potions.start()
 	var healed: int = health.heal(effects.potion_heal(stack.item.heal_amount))
 	character.inventory.take(index, 1)
 	Audio.play(&"potion")

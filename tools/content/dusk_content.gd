@@ -403,8 +403,8 @@ const MATERIALS: Array[Array] = [
 	],
 ]
 const POTIONS: Array[Array] = [
-	[&"wickwater", "Wickwater", Vector2i(8, 401), 3, 480, 600],
-	[&"bottled_morning", "Bottled Morning", Vector2i(9, 401), 3, 580, 720],
+	[&"wickwater", "Wickwater", Vector2i(8, 401), 3, 480, 110],
+	[&"bottled_morning", "Bottled Morning", Vector2i(9, 401), 3, 580, 150],
 ]
 ## What enemies from level 28 on drop: potion -> weight.
 const DROPPED: Dictionary[StringName, int] = {

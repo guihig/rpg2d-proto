@@ -92,6 +92,7 @@ hazard_radius = 25.0
 hazard_lasts = 2.4
 hazard_slow = 0.4
 hazard_damage = 17
+hit_scale = 0.94
 hazard_spread = 78.0
 hazard_tint = Color(0.45, 0.75, 0.95, 1)
 id = &"captain_who_stayed"

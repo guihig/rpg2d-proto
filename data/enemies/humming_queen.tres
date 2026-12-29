@@ -88,6 +88,7 @@ hazard_radius = 22.0
 hazard_lasts = 2.4
 hazard_slow = 0.35
 hazard_damage = 7
+hit_scale = 0.7
 hazard_spread = 74.0
 hazard_tint = Color(1, 0.76, 0.3, 1)
 hazard_region = Rect2(64, 3712, 32, 32)

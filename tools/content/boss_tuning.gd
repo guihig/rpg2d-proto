@@ -36,6 +36,12 @@ const CAST_TIME: float = 0.7
 ## were built with 2 at every level: armor took their bullets to nothing. Steeper
 ## growth past level 12 was tried: a mage then lost a hit's 17% of life in the Drain.
 const ATTACK_PER_LEVEL: float = 0.6
+## Boss hits from HIT_SCALE_LOW at level 0 up to 1 at HIT_SCALE_FULL (BossData.hit_scale).
+## Life grows ~10 a level, a boss's hits far slower, so before this a level-4 boss took
+## 9-17% of a hero's life a hit and a level-43 one 2-3%. Unseen while heroes out-levelled
+## dungeons on their camps; since kills pay 30% (history 70) nobody does.
+const HIT_SCALE_LOW: float = 0.55
+const HIT_SCALE_FULL: int = 30
 ## Share of the hero's armor a boss's hits meet: plate helps, never saves you. At 0.2
 ## a mage lost 17-25% of its life a hit from tier 3 on; at 1.0 a warrior 1% in tier 4.
 const ARMOR_SHARE: float = 0.5
@@ -219,6 +225,7 @@ func tune(boss: BossData, signatures: Array, raid: bool) -> void:
 		pauses.append(maxf(MIN_PAUSE, pause * QUICKER))
 	boss.phase_cooldowns = pauses
 	boss.stats.attack = maxi(boss.stats.attack, attack_at(boss.level))
+	boss.hit_scale = hit_scale_at(boss.level)
 	boss.armor_share = ARMOR_SHARE
 	boss.combo = RAID_COMBO if raid and boss.level >= RAID_FROM else COMBO
 	boss.strafe = STRAFE
@@ -243,6 +250,12 @@ func tune(boss: BossData, signatures: Array, raid: bool) -> void:
 			&"_save", shots, "res://data/patterns/sig_%s_%s.tres" % [boss.id, kind]
 		)
 		boss.casts[kind] = _cast(boss.id, kind, row[1])
+
+
+## A boss's `hit_scale` at `level`.
+static func hit_scale_at(level: int) -> float:
+	var share: float = clampf(float(level) / HIT_SCALE_FULL, 0.0, 1.0)
+	return lerpf(HIT_SCALE_LOW, 1.0, share)
 
 
 ## A boss's attack stat at `level`.

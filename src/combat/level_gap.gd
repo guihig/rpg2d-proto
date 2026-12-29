@@ -37,3 +37,12 @@ static func for_hit(info: DamageInfo, defender: Node) -> float:
 	if info.source == null or not is_instance_valid(info.source) or defender == null:
 		return 1.0
 	return factor(level_of(info.source), level_of(defender), defender is Player)
+
+
+## The `BossData.hit_scale` of the boss behind a hit's `source` (1 for anyone else).
+static func boss_scale(source: Node) -> float:
+	if source is Enemy and is_instance_valid(source):
+		var boss: BossData = (source as Enemy).data as BossData
+		if boss != null:
+			return boss.hit_scale
+	return 1.0

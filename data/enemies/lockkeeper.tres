@@ -80,6 +80,7 @@ hazard_count = 4
 hazard_radius = 22.0
 hazard_lasts = 0.8
 hazard_damage = 15
+hit_scale = 0.775
 hazard_spread = 64.0
 hazard_tint = Color(0.5, 0.82, 1, 1)
 id = &"lockkeeper"
