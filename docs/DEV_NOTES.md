@@ -1076,6 +1076,16 @@ weak spots, and ideas not yet done. Update it when you finish a feature (alongsi
       summoner 1, druid 0 over 25 dungeons. The mage dies most in the Gullet (5), the Tombs (7), the Kiln (4)
       and the Breathing Hole (6). Times: summoner 115–204 s, ranger 124–328, rogue 127–211, mage 127–507,
       druid 157–355, warrior 190–494 (the slowest everywhere from the Hall on). Logs: `.tmp/base4/`.
+86. **Save slots, settings, a title backdrop** (2026-12-29), plan item 1.
+    - Three save slots (`SaveManager.SLOTS`; slot_1 is the old single save). The title: Continue loads
+      the slot saved last (`latest_slot`), New Game asks for a slot and asks again before replacing a hero
+      (`peek` reads class, level and land without loading), Load picks one, Settings, Quit.
+    - Settings (`src/settings/`, all in `user://settings.cfg`, applied by `SceneRouter._ready`): the window
+      (`DisplayMode`: x2, x3, x4, full screen) and 16 rebindable keys (`KeyBindings`): a new key replaces an
+      action's first keyboard key only (arrows, mouse and gamepad stay); an action that had it gets the old
+      one; "Reset keys" restores project.godot's. Rows: `ChoiceRow`, `KeyRow`.
+    - The title draws the sea chart (`ChartArt`) behind the menu under a dark wash, drifting slowly.
+    - Still to do in item 1: the game's name (the user's call), gamepad button names in prompts, Haven.
 
 ## Design decisions and why
 - **Crafting** (`tools/content/craft_content.gd`):

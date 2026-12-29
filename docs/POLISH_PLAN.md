@@ -37,10 +37,12 @@ and the ranger bot never had potions. The bag fix was the bot's (it wore no bags
 ## 1. First impression (what a new player sees in the first five minutes)
 
 - [ ] **A name.** The title still says "RPG2D / working title, prototype build". The user picks the name.
-- [ ] **Title screen:** a painted backdrop (the sea chart, a camp at night), a logo, title music, a
+- [x] **Title screen:** a painted backdrop (the sea chart, a camp at night), a logo, title music, a
   "Settings" entry instead of "Sound", save slots.
-- [ ] **Settings:** today only three volumes and a key list. Add window scale and fullscreen, key
+- [x] **Settings:** today only three volumes and a key list. Add window scale and fullscreen, key
   rebinding (keys and gamepad), gamepad button names in prompts, screen shake and flash toggles.
+  Done (history 86): window and full screen, keyboard rebinding, three save slots, the chart backdrop.
+  Left: gamepad rebinding and button names, shake and flash toggles, title music.
 - [ ] **Haven:** the oldest town and the first one seen. Its square is a large plain of dirt; the help
   line and the "Haven" banner overlap at the start. Bring it up to Kitewharf's or Knucklebay's level
   (painter like `kitewharf_painter.gd`, stalls, people moving, a well, flowers).

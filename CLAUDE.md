@@ -51,6 +51,7 @@ Read these before working on a feature:
 ```
 src/autoload/      EventBus, GameState, SaveManager, SceneRouter, Fx, Audio
 src/debug/         DebugConsole (autoload) and DebugCommands: the cheat console
+src/settings/      DisplayMode (window) and KeyBindings (rebinding), kept in user://settings.cfg
 src/audio/         sound bank, buses and volumes, music and ambience (Soundscape), SoundCues
 src/core/          components (Health, Hitbox, Hurtbox, Stats, Velocity, Knockback,
                    FrameAnimator…), StateMachine, interaction (Interactable)
@@ -421,7 +422,9 @@ Key hooks:
   `step_<ground>`, `drop_<rarity>`. Recipes in `tools/content/audio/sfx_content.gd`, scores in
   `assets/_source/music/*.txt`. A new class, skill, enemy (`VOICES` in `enemy_voices.gd`) or
   place (`Soundscape.PLACES`; `SHARED` lets two regions share a piece) needs its sounds; tests fail without them. Volumes: `SoundMix`,
-  set on `SettingsScreen` (Esc), saved in `user://settings.cfg`. Tests read `Audio.heard`.
+  set on `SettingsScreen` (Esc), saved in `user://settings.cfg` (with the window and keys). Tests read `Audio.heard`.
+- **Saves:** three slots (`SaveManager.SLOTS`, `slot`, `peek`, `latest_slot`); the title picks one. Tests that save
+  point `SaveManager.save_dir` (and `KeyBindings.path`, `DisplayMode.path`) at a scratch folder.
 - **Level gap and XP:** `LevelGap` (in `Hurtbox.receive`): a hero hits an enemy N levels up ×0.9^N and is hit by it
   ×1.1^N (up to 10 levels; nothing below). Boss hits also scale by `BossData.hit_scale` (0.55 at level 0 → 1 at 30, boss_tuning). Levels cost `XpCurve.LEVEL_XP` (45) × level^1.6 × 1.03^(level-1); kills pay
   `EnemyScaling.KILL_XP` (30%, bosses in full), quests `QuestData.xp_reward()` (×2 of `reward_xp`): quests carry the levels.

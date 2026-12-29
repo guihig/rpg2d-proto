@@ -4,6 +4,8 @@ extends Node
 ## Bump VERSION when the format changes and add a step to _migrate().
 
 const VERSION: int = 4
+## The heroes kept side by side (the title's slot list). slot_1 is the old single save.
+const SLOTS: PackedStringArray = ["slot_1", "slot_2", "slot_3"]
 
 ## Overridable (tests point it at a scratch folder).
 var save_dir: String = "user://saves/"
@@ -63,6 +65,36 @@ func load_game() -> Error:
 	GameState.character = character
 	GameState.hardcore = data.get("hardcore", false)
 	return OK
+
+
+## What the title shows of `slot_id` without loading it: class_id, level, land, saved_at
+## (empty if there is no readable save there).
+func peek(slot_id: String) -> Dictionary:
+	var path: String = save_dir.path_join(slot_id + ".json")
+	if not FileAccess.file_exists(path):
+		return {}
+	var json: JSON = JSON.new()
+	if json.parse(FileAccess.get_file_as_string(path)) != OK or not json.data is Dictionary:
+		return {}
+	var hero: Dictionary = json.data.get("character", {})
+	return {
+		"class_id": String(hero.get("class_id", "")),
+		"level": int(hero.get("level", 1)),
+		"land": String(hero.get("land", "")),
+		"saved_at": String(json.data.get("saved_at", "")),
+	}
+
+
+## The slot saved last, or "" when there is none (Continue picks it).
+func latest_slot() -> String:
+	var best: String = ""
+	var best_at: String = ""
+	for slot_id: String in SLOTS:
+		var info: Dictionary = peek(slot_id)
+		if not info.is_empty() and String(info.saved_at) >= best_at:
+			best = slot_id
+			best_at = info.saved_at
+	return best
 
 
 func delete_save() -> void:
