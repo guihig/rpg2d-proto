@@ -77,8 +77,9 @@ and the ranger bot never had potions. The bag fix was the bot's (it wore no bags
   (Beating Dark), the Oil Store (Lantern). Few props, much black. A prop and light pass per dungeon,
   wider rooms where the layout allows.
   Started (history 91, 92): torches along every corridor's top wall, lamps in up-and-down ones. Left: props.
-- [ ] **Flat floors:** Belowstairs (Hall) repeats one tile; the Hall's red carpet is loud; the
+- [x] **Flat floors:** Belowstairs (Hall) repeats one tile; the Hall's red carpet is loud; the
   Stormloft's boards read as brick. A floor variation pass (`art_terrain.gd`).
+  Done (history 93): a darker carpet with a lattice, boards with grain. Belowstairs kept plain.
 - [ ] **Reused enemies:** dungeons from the Assembly on reuse earlier enemies in new colors (the
   Stormloft's four are the Marrow Well's). New silhouettes for at least each land's dungeon enemies.
 - [ ] **Reused trees in the Skyfold:** the same round-crown tree stands in Marrowmoor, the Tempest

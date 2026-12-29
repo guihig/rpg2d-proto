@@ -469,7 +469,7 @@ func _carpet(slot: Vector2i, mask: int, ramp: String) -> void:
 				key = "0" if f < 0.58 else ("4" if f < 0.7 else "2")
 				if f >= 0.7:
 					var weave: int = absi(x % 8 - 4) + absi(y % 8 - 4)
-					key = "3" if weave == 3 else ("1" if weave == 0 else key)
+					key = "1" if weave == 4 else ("3" if weave < 2 else key)
 			_b.call(&"put", slot, x, y, key if key == "." else ramp + key)
 
 
@@ -751,19 +751,24 @@ func _spongebone(x: int, y: int, worn: int) -> int:
 	return 9
 
 
-## Old loft boards, weathered grey, with a copper strap nailed across every other one to carry
-## the lightning to the rods; the worn one is scorched where a bolt got loose.
+## Weathered boards four pixels wide with long grain: a seam between rows, the soft end of a
+## board once in each row with a copper nail beside it, some boards darker; the worn one has a knot.
 func _loftboards(x: int, y: int, worn: int) -> int:
 	var row: int = y / 4
-	if y % 4 == 3 or x == [2, 10, 6, 13][row]:
+	var joint: int = [2, 10, 6, 13][row]
+	var line: int = y % 4
+	if line == 3:
 		return 6
-	if row % 2 == 0 and (x + row) % 8 == 4:
-		return 9
-	if worn == 1 and absi(x - 8) + absi(y - 8) < 4 and (x + y) % 2 == 0:
-		return 6
-	if (x * 5 + row * 3 + worn) % 11 == 0:
+	if x == joint:
 		return 7
-	return 8
+	if x == joint + 1 and line == 1 and row % 2 == 0:
+		return 9
+	var dark: bool = (int(x > joint) + row * 2 + worn) % 3 == 0
+	if worn == 1 and absi(x - 8) + absi(y - 9) * 2 <= 2:
+		return 6 if absi(x - 8) + absi(y - 9) * 2 == 2 else 7
+	if line == 1 and (x * 7 + row * 3) % 9 < 3:
+		return 6 if dark else 7
+	return 7 if dark else 8
 
 
 ## Polished skull bone in plates, the seams between them zigzag like sutures; the worn one has a

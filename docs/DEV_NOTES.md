@@ -1143,6 +1143,13 @@ weak spots, and ideas not yet done. Update it when you finish a feature (alongsi
     - Tried first: wall torches on the side rock. The torch tile carries a square of wall face, which looks
       like a box stuck to the rock from above.
     - Not done: still few props along the corridors.
+93. **Quieter carpets and Stormloft boards** (2026-12-29), plan item 3.
+    - The Crownless Hall's carpet was one bright flat red that glowed under every candle. Its ramp is darker
+      (wine, `carpet0-3` in scenery.gpl) and `art_terrain._carpet` weaves a diamond lattice (dark lines,
+      light centers) instead of faint dots; the Long Winter's and the Unsinkable's carpets share the weave.
+    - The Stormloft's boards read as grey brick: short boards with dark ends in a brick bond.
+      `_loftboards` now draws grain, soft board ends with a copper nail, some darker boards and a knot.
+    - Left as it is: Belowstairs' plain marble (a servants' floor; the worn tile breaks it up a little).
 
 ## Design decisions and why
 - **Crafting** (`tools/content/craft_content.gd`):

@@ -482,10 +482,10 @@ Columns: 6
 118 102 112	hall7
 146 130 134	hall8
 180 164 160	hall9
- 78  16  34	carpet0
-122  30  46	carpet1
-150  42  54	carpet2
-176  62  62	carpet3
+ 60  14  30	carpet0
+ 92  26  42	carpet1
+118  36  48	carpet2
+142  60  60	carpet3
 222 164  70	carpet4
  44   8  30	wine0
 110  20  50	wine1
