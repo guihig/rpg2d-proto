@@ -17,8 +17,15 @@ const TALENT_SIGN: Vector2 = Vector2(346, 254)
 const BAG_SIGN: Vector2 = Vector2(135, 254)
 ## The keys, above the bar, until the first level-up.
 const HINT_LEVEL: int = 1
-const HINTS: Array[String] = [
-	"WASD move   J attack   C shoot   Space dodge   E use", "B bag   T talents   L quests   M map"
+const HINTS: Array[Array] = [
+	[
+		[&"", "move"],
+		[&"attack", "attack"],
+		[&"shoot", "shoot"],
+		[&"dodge", "dodge"],
+		[&"interact", "use"],
+	],
+	[[&"inventory", "bag"], [&"talents", "talents"], [&"quests", "quests"], [&"world_map", "map"]],
 ]
 const HINT_AT: Vector2 = Vector2(240, 199)
 
@@ -65,10 +72,19 @@ func _draw() -> void:
 			PixelText.draw(
 				self,
 				HINT_AT + Vector2(0, i * LINE),
-				HINTS[i],
+				hint_line(i),
 				Color(PixelText.CREAM, 0.85),
 				PixelText.Align.CENTER
 			)
+
+
+## Hint line `index` with the keys as they are bound now ("WASD move   J attack ...").
+static func hint_line(index: int) -> String:
+	var parts: PackedStringArray = []
+	for pair: Array in HINTS[index]:
+		var key: String = InputNames.moves() if pair[0] == &"" else InputNames.of(pair[0])
+		parts.append("%s %s" % [key, pair[1]])
+	return "   ".join(parts)
 
 
 ## Active quests: the title in gold, then a line for each goal, green once met.

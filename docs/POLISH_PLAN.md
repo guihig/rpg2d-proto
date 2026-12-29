@@ -42,10 +42,13 @@ and the ranger bot never had potions. The bag fix was the bot's (it wore no bags
 - [x] **Settings:** today only three volumes and a key list. Add window scale and fullscreen, key
   rebinding (keys and gamepad), gamepad button names in prompts, screen shake and flash toggles.
   Done (history 86): window and full screen, keyboard rebinding, three save slots, the chart backdrop.
-  Left: gamepad rebinding and button names, shake and flash toggles, title music.
-- [ ] **Haven:** the oldest town and the first one seen. Its square is a large plain of dirt; the help
+  Left: gamepad rebinding, shake and flash toggles, title music. Button names in prompts: done
+  (history 87).
+- [x] **Haven:** the oldest town and the first one seen. Its square is a large plain of dirt; the help
   line and the "Haven" banner overlap at the start. Bring it up to Kitewharf's or Knucklebay's level
   (painter like `kitewharf_painter.gd`, stalls, people moving, a well, flowers).
+  Done (history 87): lawn, lanes, four cottages, the stall, the well, lamps, flowers; the banner has a
+  band. Not done: townsfolk who walk about (no NPC walks yet anywhere).
 
 ## 2. Readability (can you see the hero, the enemy and the bullet)
 

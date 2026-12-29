@@ -1086,6 +1086,20 @@ weak spots, and ideas not yet done. Update it when you finish a feature (alongsi
       one; "Reset keys" restores project.godot's. Rows: `ChoiceRow`, `KeyRow`.
     - The title draws the sea chart (`ChartArt`) behind the menu under a dark wash, drifting slowly.
     - Still to do in item 1: the game's name (the user's call), gamepad button names in prompts, Haven.
+87. **Haven rebuilt, keys in prompts** (2026-12-29), plan item 1.
+    - Haven was a walled square of bare dirt with pillars and barrels. Now: lawn inside the walls, cobbled lanes
+      from the square to the stall and the tanner, a dirt yard at the smithy, four thatched cottages (whitewashed
+      timber and old fieldstone: `house_haven`, `house_haven_stone`), Brannoc's stall (`stall_haven`, the
+      counter he stands behind), the well in the square (`well_haven`), four street lamps lit at night, flowers.
+      Art: `art_scenery_haven.gd` (uses the harbor's doors and windows and the Greenmaw's thatch). The town's
+      houses, plants and lights are `HOUSES`, `PLANTS`, `LIGHTS` of `haven_painter.gd`, added to world_layout's
+      (which was at the 1000-line limit). Services and NPCs did not move; the new-game spawn is one cell south.
+    - Plants placed by hand in a layout's PROPS (flowers, tufts) now go on the decor layer without a shadow,
+      like the planner's own (the variant is still picked once, so other lands' scenery is unchanged).
+    - The zone banner has a dark band behind it, so it reads over a busy town.
+    - Prompts ("E: Talk"), the placing outline and the first-level key hints name the key as bound now
+      (`InputNames.of`), or the gamepad button (A, RB, RT…) once a gamepad was the last thing used
+      (`InputNames.note`, fed by `SceneRouter._input`; any key or click goes back to keys).
 
 ## Design decisions and why
 - **Crafting** (`tools/content/craft_content.gd`):

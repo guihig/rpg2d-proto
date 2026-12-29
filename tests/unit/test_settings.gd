@@ -2,6 +2,7 @@ extends GutTest
 ## Save slots, key bindings and the window setting.
 
 const SCRATCH: String = "user://test_settings/"
+const HudScript = preload("res://src/ui/hud/hud.gd")
 
 var _old_dir: String
 var _old_slot: String
@@ -21,6 +22,7 @@ func before_each() -> void:
 
 func after_each() -> void:
 	KeyBindings.reset()
+	InputNames.pad = false
 	SaveManager.save_dir = _old_dir
 	SaveManager.slot = _old_slot
 	KeyBindings.path = _old_keys
@@ -56,6 +58,7 @@ func test_keys_are_saved_and_reset() -> void:
 	KeyBindings.bind(&"move_up", KEY_I)
 	KeyBindings.save()
 	KeyBindings.reset()
+	InputNames.pad = false
 	assert_eq(KeyBindings.key_name(&"move_up"), up)
 	var file: ConfigFile = ConfigFile.new()
 	file.load(KeyBindings.path)
@@ -73,6 +76,38 @@ func test_the_window_choice_is_kept() -> void:
 	DisplayMode.save(DisplayMode.FULL)
 	assert_eq(DisplayMode.saved(), DisplayMode.FULL)
 	DisplayMode.path = old
+
+
+func test_prompts_and_hints_name_the_bound_key() -> void:
+	InputNames.pad = false
+	assert_eq(InputNames.of(&"interact"), "E")
+	assert_string_contains(HudScript.hint_line(0), "WASD move")
+	assert_string_contains(HudScript.hint_line(0), "E use")
+	KeyBindings.bind(&"interact", KEY_U)
+	KeyBindings.bind(&"move_up", KEY_I)
+	assert_eq(InputNames.of(&"interact"), "U")
+	assert_string_contains(HudScript.hint_line(0), "IASD move")
+	assert_string_contains(HudScript.hint_line(0), "U use")
+
+
+func test_a_gamepad_shows_its_buttons_until_a_key_is_pressed() -> void:
+	var button: InputEventJoypadButton = InputEventJoypadButton.new()
+	button.button_index = JOY_BUTTON_A
+	button.pressed = true
+	InputNames.note(button)
+	assert_true(InputNames.pad)
+	assert_eq(InputNames.of(&"interact"), "A")
+	assert_eq(InputNames.of(&"skill_3"), "RT")
+	assert_eq(InputNames.of(&"echo"), "RB")
+	assert_eq(InputNames.moves(), "Stick")
+	# Actions with no button keep their key.
+	assert_eq(InputNames.of(&"world_map"), "M")
+	var key: InputEventKey = InputEventKey.new()
+	key.physical_keycode = KEY_W
+	key.pressed = true
+	InputNames.note(key)
+	assert_false(InputNames.pad)
+	assert_eq(InputNames.of(&"interact"), "E")
 
 
 func _keys(action: StringName) -> Array[Key]:

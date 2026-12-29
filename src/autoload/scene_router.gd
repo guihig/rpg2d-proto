@@ -23,6 +23,11 @@ func _ready() -> void:
 	add_child(_fade)
 
 
+## Which device was used last, for the names in prompts (InputNames).
+func _input(event: InputEvent) -> void:
+	InputNames.note(event)
+
+
 func is_busy() -> bool:
 	return _busy
 

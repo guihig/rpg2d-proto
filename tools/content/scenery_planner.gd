@@ -170,8 +170,14 @@ func paint(props: TileMapLayer, decor: TileMapLayer, shadows: TileMapLayer) -> v
 	for spot: Array in _layout.PROPS:
 		if spot[1] is Vector2i:
 			props.set_cell(spot[0], 0, spot[1])
+			continue
+		var sprite: StringName = _variant(spot[1])
+		if Scenery.kind(sprite) == Scenery.Kind.DECOR:
+			# Placed plants lie flat on the ground like the planner's own: no shadow.
+			decor.set_cell(spot[0], Scenery.SOURCE, Scenery.slot(sprite))
+			used[spot[0]] = true
 		else:
-			_stand(props, shadows, spot[0], _variant(spot[1]))
+			_stand(props, shadows, spot[0], sprite)
 	var world: Rect2i = _b.get(&"world")
 	# Trees first, over the whole map: what they hide stays empty.
 	for y: int in range(world.position.y, world.end.y):

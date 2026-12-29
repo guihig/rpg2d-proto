@@ -13,7 +13,7 @@ const PATH: String = "res://assets/tilesets/scenery.png"
 ## The sheet's source id in world_tiles.tres (0 is world_atlas.png).
 const SOURCE: int = 1
 const TILE: int = 16
-const SHEET: Vector2i = Vector2i(32, 317)
+const SHEET: Vector2i = Vector2i(32, 322)
 
 const TREE_SIZE: Vector2i = Vector2i(3, 4)
 const PROP_SIZE: Vector2i = Vector2i(2, 2)
@@ -581,6 +581,11 @@ const SPRITES: Dictionary[StringName, Array] = {
 	&"great_kite": [Vector2i(9, 306), Vector2i(9, 7), Kind.HOUSE],
 	&"zenith_gate": [Vector2i(18, 306), Vector2i(9, 7), Kind.HOUSE],
 	&"last_post": [Vector2i(27, 306), Vector2i(5, 7), Kind.HOUSE],
+	# Haven (art_scenery_haven.gd).
+	&"house_haven": [Vector2i(0, 317), HOUSE_SIZE, Kind.HOUSE],
+	&"house_haven_stone": [Vector2i(5, 317), HOUSE_SIZE, Kind.HOUSE],
+	&"stall_haven": [Vector2i(10, 317), STALL_SIZE, Kind.HOUSE],
+	&"well_haven": [Vector2i(13, 317), STALL_SIZE, Kind.HOUSE],
 }
 ## The cells a house blocks: [columns, rows] up from its own cell.
 const FOOTPRINTS: Dictionary[StringName, Vector2i] = {
@@ -699,7 +704,11 @@ const FOOTPRINTS: Dictionary[StringName, Vector2i] = {
 	&"last_post": Vector2i(3, 2),
 	&"ship_sky": Vector2i(9, 2),
 	&"great_kite": Vector2i(9, 2),
-	&"zenith_gate": Vector2i(9, 2)
+	&"zenith_gate": Vector2i(9, 2),
+	&"house_haven": Vector2i(5, 2),
+	&"house_haven_stone": Vector2i(5, 2),
+	&"stall_haven": Vector2i(3, 1),
+	&"well_haven": Vector2i(3, 1),
 }
 
 ## Entrances (TravelGate textures), 48×48 each. Rows 8–39 of the picture fill

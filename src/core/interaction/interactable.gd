@@ -69,7 +69,7 @@ static func closest(tree: SceneTree, from: Vector2) -> Interactable:
 func _draw() -> void:
 	if not focused:
 		return
-	var text: String = "E: %s" % prompt
+	var text: String = "%s: %s" % [InputNames.of(&"interact"), prompt]
 	var at: Vector2 = prompt_offset.round()
 	if title != "":
 		PixelText.draw(self, at + Vector2(0, -12), title, Color.WHITE, PixelText.Align.CENTER)

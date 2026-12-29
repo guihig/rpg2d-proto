@@ -51,7 +51,7 @@ Read these before working on a feature:
 ```
 src/autoload/      EventBus, GameState, SaveManager, SceneRouter, Fx, Audio
 src/debug/         DebugConsole (autoload) and DebugCommands: the cheat console
-src/settings/      DisplayMode (window) and KeyBindings (rebinding), kept in user://settings.cfg
+src/settings/      DisplayMode (window), KeyBindings (rebinding), kept in user://settings.cfg; InputNames
 src/audio/         sound bank, buses and volumes, music and ambience (Soundscape), SoundCues
 src/core/          components (Health, Hitbox, Hurtbox, Stats, Velocity, Knockback,
                    FrameAnimator…), StateMachine, interaction (Interactable)
@@ -423,6 +423,10 @@ Key hooks:
   `assets/_source/music/*.txt`. A new class, skill, enemy (`VOICES` in `enemy_voices.gd`) or
   place (`Soundscape.PLACES`; `SHARED` lets two regions share a piece) needs its sounds; tests fail without them. Volumes: `SoundMix`,
   set on `SettingsScreen` (Esc), saved in `user://settings.cfg` (with the window and keys). Tests read `Audio.heard`.
+- **Key names:** never write a key into a prompt; use `InputNames.of(&"action")` (the bound key, or the gamepad
+  button after the pad was used) and `InputNames.moves()`.
+- **Haven:** walled (`haven_painter.gd`, which also holds the town's `HOUSES`, `PLANTS` and `LIGHTS`, added to
+  world_layout's); its art is `art_scenery_haven.gd`.
 - **Saves:** three slots (`SaveManager.SLOTS`, `slot`, `peek`, `latest_slot`); the title picks one. Tests that save
   point `SaveManager.save_dir` (and `KeyBindings.path`, `DisplayMode.path`) at a scratch folder.
 - **Level gap and XP:** `LevelGap` (in `Hurtbox.receive`): a hero hits an enemy N levels up ×0.9^N and is hit by it
