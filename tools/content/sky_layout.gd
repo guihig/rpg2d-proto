@@ -56,7 +56,8 @@ const KITE_STYLE: Dictionary = {
 	"tree_grove": 0.32,
 	"tree_edge": 0.28,
 	"clutter": [[WINDSTONE, 0.01], [KITEPOST, 0.004], [LOG, 0.004]],
-	"decor": [[&"kitegrass", 0.06], [&"windflower", 0.03]],
+	"decor":
+	[[&"kitegrass", 0.08], [&"windflower", 0.04], [&"featherfall", 0.025], [&"skystones", 0.02]],
 }
 const GARDEN_STYLE: Dictionary = {
 	"trees": [[CLOUDTREE, 3.0], [GALEPINE, 0.6]],
@@ -64,7 +65,7 @@ const GARDEN_STYLE: Dictionary = {
 	"tree_grove": 0.34,
 	"tree_edge": 0.3,
 	"clutter": [[CLOUDTUFT, 0.01], [WINDSTONE, 0.004], [STUMP, 0.003]],
-	"decor": [[&"cloudclover", 0.06], [&"windflower", 0.03]],
+	"decor": [[&"cloudclover", 0.08], [&"windflower", 0.04], [&"skystones", 0.02]],
 	"water_decor": [[&"skylily", 0.04]],
 	"grass_row": CLOUDMOSS_ROW,
 	"plateau_row": CLOUDMOSS_PLATEAU_ROW,
@@ -75,7 +76,7 @@ const STAIR_STYLE: Dictionary = {
 	"tree_grove": 0.3,
 	"tree_edge": 0.26,
 	"clutter": [[STORMSTONE, 0.014], [STUMP, 0.004]],
-	"decor": [[&"stormgrass", 0.05], [&"rainpebbles", 0.03]],
+	"decor": [[&"stormgrass", 0.07], [&"rainpebbles", 0.04], [&"skystones", 0.015]],
 	"grass_row": STORMSLATE_ROW,
 	"plateau_row": STORMSLATE_PLATEAU_ROW,
 }
@@ -85,7 +86,8 @@ const ZENITH_STYLE: Dictionary = {
 	"tree_grove": 0.3,
 	"tree_edge": 0.26,
 	"clutter": [[SUNSPAR, 0.01], [WINDSTONE, 0.005]],
-	"decor": [[&"gildbloom", 0.05], [&"sunmotes", 0.03]],
+	"decor":
+	[[&"giltblades", 0.08], [&"gildbloom", 0.05], [&"sunmotes", 0.03], [&"skystones", 0.015]],
 	"grass_row": GILDGRASS_ROW,
 	"plateau_row": CLOUDMOSS_PLATEAU_ROW,
 }
@@ -95,7 +97,8 @@ const BLUE_STYLE: Dictionary = {
 	"tree_grove": 0.3,
 	"tree_edge": 0.26,
 	"clutter": [[CLOUDTUFT, 0.012], [WINDSTONE, 0.004]],
-	"decor": [[&"bluetuft", 0.05], [&"cloudclover", 0.03]],
+	"decor":
+	[[&"bluetuft", 0.08], [&"cloudclover", 0.04], [&"featherfall", 0.03], [&"skystones", 0.02]],
 	"water_decor": [[&"skylily", 0.03]],
 	"grass_row": CLOUDMOSS_ROW,
 	"plateau_row": CLOUDMOSS_PLATEAU_ROW,

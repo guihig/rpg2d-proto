@@ -13,8 +13,11 @@ const MIN_TALL: int = 3
 ## How far around the hero to look for a picture's foot (cells; down, sideways).
 const REACH: Vector2i = Vector2i(3, 7)
 const FADE: float = 0.45
-## The hero's body reaches about this far above its feet (px).
-const BODY: float = 14.0
+## Points on the hero's body, from its feet (px): a picture drawn over any of
+## them hides the hero.
+const PROBES: Array[Vector2] = [Vector2(0, -3), Vector2(-4, -8), Vector2(4, -8), Vector2(0, -14)]
+
+static var _sheet: Image
 
 var _player: Node2D
 var _hero_cell: Vector2i = Vector2i(-99999, -99999)
@@ -39,24 +42,43 @@ func _process(_delta: float) -> void:
 
 
 ## Foot cells of tall pictures that cover a hero standing at `at` (local px):
-## the hero's feet or head inside the picture, and behind its foot.
+## behind the picture's foot, with a drawn (not clear) pixel of the picture over
+## the hero's body. Without the sheet's pixels (headless) the picture's box counts.
 func covering(at: Vector2) -> Dictionary[Vector2i, bool]:
 	var out: Dictionary[Vector2i, bool] = {}
 	var feet: Vector2i = local_to_map(at)
-	var head: Vector2i = local_to_map(at - Vector2(0, BODY))
+	var source: TileSetAtlasSource = tile_set.get_source(SCENERY_SOURCE)
+	if _sheet == null and source.texture != null:
+		_sheet = source.texture.get_image()
 	for dy: int in range(1, REACH.y + 1):
 		for dx: int in range(-REACH.x, REACH.x + 1):
 			var foot: Vector2i = feet + Vector2i(dx, dy)
 			if get_cell_source_id(foot) != SCENERY_SOURCE:
 				continue
-			var source: TileSetAtlasSource = tile_set.get_source(SCENERY_SOURCE)
-			var tall: Vector2i = source.get_tile_size_in_atlas(get_cell_atlas_coords(foot))
-			if tall.y < MIN_TALL:
-				continue
-			var picture: Rect2i = Rect2i(foot - Vector2i(tall.x / 2, tall.y - 1), tall)
-			if picture.has_point(feet) or picture.has_point(head):
+			var slot: Vector2i = get_cell_atlas_coords(foot)
+			var tall: Vector2i = source.get_tile_size_in_atlas(slot)
+			if tall.y >= MIN_TALL and _hides(source, foot, slot, tall, at):
 				out[foot] = true
 	return out
+
+
+func _hides(
+	source: TileSetAtlasSource, foot: Vector2i, slot: Vector2i, tall: Vector2i, at: Vector2
+) -> bool:
+	var data: TileData = source.get_tile_data(slot, get_cell_alternative_tile(foot))
+	var size: Vector2 = Vector2(tall * tile_set.tile_size)
+	var corner: Vector2 = map_to_local(foot) - size / 2.0 - Vector2(data.texture_origin)
+	var region: Vector2 = Vector2(slot * tile_set.tile_size)
+	for probe: Vector2 in PROBES:
+		var inside: Vector2 = at + probe - corner
+		if inside.x < 0.0 or inside.y < 0.0 or inside.x >= size.x or inside.y >= size.y:
+			continue
+		if _sheet == null:
+			return true
+		var pixel: Vector2i = Vector2i(region + inside)
+		if _sheet.get_pixelv(pixel).a > 0.5:
+			return true
+	return false
 
 
 func _use_tile_data_runtime_update(coords: Vector2i) -> bool:

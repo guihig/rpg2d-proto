@@ -46,7 +46,7 @@ const COAST_STYLE: Dictionary = {
 	"tree_grove": 0.16,
 	"tree_edge": 0.16,
 	"clutter": [[DRIFTWOOD, 0.006], [SANDSTONE, 0.007], [AGAVE, 0.006]],
-	"decor": [[&"dune_grass", 0.1], [&"shells", 0.04], [&"pebbles", 0.02]],
+	"decor": [[&"dune_grass", 0.12], [&"shells", 0.05], [&"pebbles", 0.04]],
 }
 const PALM_STYLE: Dictionary = {
 	"trees": [[PALM, 6.0], [ACACIA, 1.5]],
@@ -67,7 +67,7 @@ const DUNE_STYLE: Dictionary = {
 	"tree_grove": 0.07,
 	"tree_edge": 0.12,
 	"clutter": [[BARREL_CACTUS, 0.007], [BONES, 0.003], [SANDSTONE, 0.006], [AGAVE, 0.004]],
-	"decor": [[&"ripples", 0.08], [&"pebbles", 0.03], [&"dust_bloom", 0.03]],
+	"decor": [[&"ripples", 0.1], [&"pebbles", 0.04], [&"dust_bloom", 0.04]],
 }
 const MESA_STYLE: Dictionary = {
 	"trees": [[SPIRE, 4.0], [CACTUS, 1.5], [BLEACHED, 1.5]],

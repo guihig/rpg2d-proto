@@ -309,6 +309,14 @@ func _plants(sheet: Image) -> void:
 	_put(sheet, "sunmotes_b", _motes([Vector2i(8, 7), Vector2i(12, 11)]))
 	_put(sheet, "bluetuft_a", _blades([[4, 5, -1], [7, 6, 0], [10, 5, 1]], "skyleaf"))
 	_put(sheet, "bluetuft_b", _blades([[6, 6, -1], [9, 5, 1]], "skyleaf"))
+	# Ground details for the open fields (plan item 2): pale stones, fallen
+	# feathers, gold blades.
+	_put(sheet, "skystones_a", _stones([Vector2i(4, 9), Vector2i(10, 6), Vector2i(12, 12)]))
+	_put(sheet, "skystones_b", _stones([Vector2i(7, 10)]))
+	_put(sheet, "featherfall_a", _feathers([Vector2i(4, 6), Vector2i(10, 11)]))
+	_put(sheet, "featherfall_b", _feathers([Vector2i(8, 8)]))
+	_put(sheet, "giltblades_a", _blades([[4, 6, -1], [7, 8, 0], [11, 6, 1]], "gildgrass"))
+	_put(sheet, "giltblades_b", _blades([[6, 7, 0], [10, 5, 1]], "gildgrass"))
 
 
 func _blades(blades: Array, ramp: String) -> Image:
@@ -347,6 +355,29 @@ func _motes(spots: Array[Vector2i]) -> Image:
 		_dot(image, at.x, at.y, SUN[2])
 		_dot(image, at.x + 1, at.y, SUN[1])
 		_dot(image, at.x, at.y + 1, SUN[0])
+	return image
+
+
+## Small pale stones, each with a lit top and a shadow under it.
+func _stones(spots: Array[Vector2i]) -> Image:
+	var image: Image = _tile()
+	for at: Vector2i in spots:
+		for x: int in range(at.x - 1, at.x + 2):
+			_dot(image, x, at.y + 1, _color("rock", 1))
+			_dot(image, x, at.y, _color("chalk", 3))
+		_dot(image, at.x, at.y - 1, _color("chalk", 5))
+		_dot(image, at.x - 1, at.y - 1, _color("chalk", 4))
+	return image
+
+
+## White feathers lying on the grass: a quill and a few barbs leaning off it.
+func _feathers(spots: Array[Vector2i]) -> Image:
+	var image: Image = _tile()
+	for at: Vector2i in spots:
+		for i: int in 4:
+			_dot(image, at.x + i, at.y - i / 2, Color("e8eef4"))
+			_dot(image, at.x + i, at.y - i / 2 + 1, Color("b8c4d0"))
+		_dot(image, at.x - 1, at.y + 1, Color("8a96a4"))
 	return image
 
 

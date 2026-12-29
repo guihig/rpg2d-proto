@@ -56,9 +56,11 @@ and the ranger bot never had potions. The bag fix was the bot's (it wore no bags
   grounds in large camouflage blots with too much contrast; the hero gets lost in them. Lower the
   contrast between the blended tones, smaller blots, and keep paths clear.
   Done (history 88): it was the fog. A haze under softer drifts, and a clearing around the hero.
-- [ ] **Empty fields.** The Kite Isles, Zenith, the Open Blue and parts of the Amberlands are big flat
+- [x] **Empty fields.** The Kite Isles, Zenith, the Open Blue and parts of the Amberlands are big flat
   areas of one color. Add ground details (tufts, stones, cracks, flowers) as decals placed by the
   scenery planner, not more trees.
+  Done (history 89): three new ground details and denser decor in the Skyfold, a little more on the
+  Amberlands' coast and dunes.
 - [x] **Dark lands.** In the Duskmere and on the Tempest Stair the hero and enemies sink into the
   ground. Give actors a light rim or a stronger outline at night, or a bigger hero light there.
   Done (history 88): a pale rim on every actor when the light is dim.

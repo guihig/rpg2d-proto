@@ -1117,6 +1117,14 @@ weak spots, and ideas not yet done. Update it when you finish a feature (alongsi
     - Keys left over from item 1: the HUD slots (1 2 3, F, C, R, Q), the Skills page and the cast bar's
       interrupt cap now use `InputNames` (`short` cuts to three letters for a slot). `ClassInterrupt.KEY` is gone.
     - Rebuilding the lands also refreshed Giantsfall's scene, whose three dungeon doors had no levels or raid mark.
+89. **Fuller fields** (2026-12-29), plan item 2.
+    - The Skyfold's regions had plants on 8–9% of the ground (the Greenmaw and the Marches 15–20%). Three new
+      ground details in `art_scenery_sky.gd` (`skystones`, `featherfall`, `giltblades`, row 297 of the scenery
+      sheet) and denser decor: every Skyfold region now has three or four kinds at 13–18%. Saltwind Coast and
+      Gildsand got a little more too.
+    - `SeeThroughProps` faded a house when the hero stood beside its roof (the picture's box has clear corners).
+      It now looks at the picture's pixels over four points on the hero's body (`PROBES`); headless runs have
+      no pixels and fall back to the box.
 
 ## Design decisions and why
 - **Crafting** (`tools/content/craft_content.gd`):
