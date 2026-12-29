@@ -1129,6 +1129,12 @@ weak spots, and ideas not yet done. Update it when you finish a feature (alongsi
     - Settings has Shake (Full, Half, Off) and Flashes (Full, Soft: hit flashes at 35%), in `Comfort`
       (src/settings/, user://settings.cfg, loaded by SceneRouter). `Fx.shake` and `HitFeedback.flash` read it.
     - The settings page's last line named T P L as fixed text; it uses `InputNames` now.
+91. **Corridor torches** (2026-12-29), plan item 3, first part.
+    - Torches hung only over town floors and lair doors, so the ways between rooms were black stretches
+      (Overflow, the Ashpan, the Bloodways, the Oil Store). `open_dungeon_builder._hang_way_torches` puts a
+      torch (and its light) on the wall over a way wherever none hangs within `WAY_TORCH_GAP` (11) cells.
+      Every dungeon has 1.5–2.3 times the lights now (the Drain 13 → 28). Only the torch layer changed.
+    - Not done: corridors that run up and down have no top wall, so they stay dark; still few props in them.
 
 ## Design decisions and why
 - **Crafting** (`tools/content/craft_content.gd`):

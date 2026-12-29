@@ -76,6 +76,7 @@ and the ranger bot never had potions. The bag fix was the bot's (it wore no bags
 - [ ] **Late dungeons are long dark corridors:** Overflow (Drain), the Ashpan (Firebox), the Bloodways
   (Beating Dark), the Oil Store (Lantern). Few props, much black. A prop and light pass per dungeon,
   wider rooms where the layout allows.
+  Started (history 91): torches along every corridor's top wall. Left: up-and-down corridors, props.
 - [ ] **Flat floors:** Belowstairs (Hall) repeats one tile; the Hall's red carpet is loud; the
   Stormloft's boards read as brick. A floor variation pass (`art_terrain.gd`).
 - [ ] **Reused enemies:** dungeons from the Assembly on reuse earlier enemies in new colors (the

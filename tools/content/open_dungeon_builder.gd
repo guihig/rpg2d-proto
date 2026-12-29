@@ -254,6 +254,9 @@ const THIN: int = 3
 const RUG_EDGE: int = 3
 ## Torches hang on the walls over town floors this far apart.
 const TORCH_GAP: int = 9
+## Along the ways (corridors), a torch hangs where none is this near (cells), so
+## no stretch of a long corridor is black (plan item 3).
+const WAY_TORCH_GAP: int = 11
 ## Floor cells kept free of strewn props around camps, gates and people.
 const CLEARING: int = 3
 const PIC_ROCK: Color = Color("241f33")
@@ -305,6 +308,8 @@ var floors: Dictionary[Vector2i, bool] = {}
 var taken: Dictionary[Vector2i, bool] = {}
 var water: Dictionary[Vector2i, bool] = {}
 var road: Dictionary[Vector2i, bool] = {}
+## Floor cells carved by the ways.
+var way_cells: Dictionary[Vector2i, bool] = {}
 ## Region or lair name -> its cells.
 var areas: Dictionary[String, Dictionary] = {}
 ## Every prop: [name, cell of its foot].
@@ -410,6 +415,7 @@ func _way(way: Array) -> void:
 	var points: Array = way.slice(1)
 	for cell: Vector2i in _line(points, way[0], true):
 		floors[cell] = true
+		way_cells[cell] = true
 	for cell: Vector2i in _line(points, 3, false):
 		taken[cell] = true
 
@@ -751,6 +757,7 @@ func _light(root: Node2D) -> void:
 			if x - last >= TORCH_GAP and town.has(cell) and not floors.has(cell + Vector2i.UP):
 				torches.set_cell(cell + Vector2i.UP, 0, TORCH)
 				last = x
+	_hang_way_torches(torches, town)
 	var lights: Node2D = Node2D.new()
 	lights.name = "TorchLights"
 	root.add_child(lights)
@@ -773,6 +780,26 @@ func _light(root: Node2D) -> void:
 			light.set(&"tint", POOL_LIGHTS[layout.LIQUID])
 			light.set(&"radius", roundi((pool[1] as Vector2).x * TILE + 44.0))
 			light.set(&"flicker", 0.05)
+
+
+## Torches on the walls over the ways, where no torch hangs near.
+func _hang_way_torches(torches: TileMapLayer, town: Dictionary) -> void:
+	var hung: Array[Vector2i] = torches.get_used_cells()
+	var cells: Array[Vector2i] = way_cells.keys()
+	cells.sort()
+	for cell: Vector2i in cells:
+		var wall: Vector2i = cell + Vector2i.UP
+		if floors.has(wall) or town.has(cell) or water.has(cell) or not floors.has(cell):
+			continue
+		var near: bool = false
+		for other: Vector2i in hung:
+			var gap: Vector2i = (other - wall).abs()
+			if maxi(gap.x, gap.y) < WAY_TORCH_GAP:
+				near = true
+				break
+		if not near:
+			torches.set_cell(wall, 0, TORCH)
+			hung.append(wall)
 
 
 func _add_light(lights: Node2D, light_name: String, at: Vector2) -> Node:
