@@ -1167,6 +1167,16 @@ weak spots, and ideas not yet done. Update it when you finish a feature (alongsi
       hood; the clotmite a drop of blood with eyes. Same rigs and sizes; the blobs' `TOPS` 12 → 13.
     - Left: the Skyfold's open-land enemies (Giantsfall's in sky colors), the Brass Reach's and Giantsfall's
       recolors, and the blobs of the Duskmere dungeons (the sudling recolored).
+96. **Four Skyfold enemies of their own** (2026-12-29), plan item 3.
+    - The Skyfold's sixteen are Giantsfall's in sky colors, and two pairs shared one body inside the land
+      (gustwing and driftray the ribwing, stormcrow and gildhawk the skullcrow). `sky.txt` now draws the
+      driftray as a manta (horn fins, white belly, whip tail; fins for wings, a flat side view) and the
+      gildhawk as a hawk (hooked beak, barred chest, fan tail, fingered wings; its side view is still the
+      crow's). The kite reaver has an aviator's cap, goggles, ear flaps and a red scarf, and its spear
+      flies a diamond kite; the windwright a wide hat with a pinwheel (head 3 px taller, `TOPS` 9 → 6).
+      The driftray's `TOPS` 7 → 8.
+    - Left in the Skyfold: the other twelve (thistle beetle, mistfox, cloudling, bloomwarden, storm goat,
+      rodkeeper, sunmite, sunwarden, zephyr, windcaller and the two kept birds) are still Giantsfall shapes.
 
 ## Design decisions and why
 - **Crafting** (`tools/content/craft_content.gd`):
