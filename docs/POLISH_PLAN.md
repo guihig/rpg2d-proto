@@ -1,0 +1,123 @@
+# Polish plan (audit of 2026-12-29)
+
+How this was made: bot clips in 20 open-world zones, 12 dungeons and the title screen (`.tmp/audit1/`,
+contact sheets `w1.png`, `w2.png`, `d2.png`, `t.png`), the known issues in `DEV_NOTES.md`, and a read
+of the code behind what the pictures showed. Tick items off here as they land; move the reasons
+into DEV_NOTES history as usual.
+
+## 0. Wrong numbers and bugs (do first: everything after is measured with them)
+
+- [ ] **The bots heal with 15 HP potions at every level.** `autoplay_dungeon.gd` gives `health_potion`
+  (15 HP) whatever the level; the hunt bot also carries only those. The game has potions up to 1520 HP.
+  So every dungeon balance number since the Amberlands was measured with almost no healing, and
+  "potions=9" in the logs means little. Fix: give the bot the best potion its level can buy or brew,
+  then rerun all 25 dungeons for all six classes and write a new baseline table in DEV_NOTES.
+- [ ] **Crit has no cap.** The rogue shows 104% crit at level 9 and 141% at 32, the ranger 73–76%.
+  Past 100% the stat does nothing (`DamageCalc` rolls `randf() < crit_chance`), and rogue affixes become
+  dead rolls. Pick a rule: a cap (say 60–75%) with the rest turned into crit damage, or smaller crit
+  numbers on rogue gear and talents. Then re-check the rogue's times.
+- [ ] **New Game overwrites the only save without asking.** There is one slot (`SaveManager.slot`)
+  and `_start_new_game` saves at once. Add a confirmation at the very least; better, three slots on the
+  title.
+- [ ] **A sealed skill reads "Lv1" on the HUD.** `HeroBar._draw_skill` shows "Lv%d" for any skill that
+  `is_unlocked` refuses, and a seal (the Open Blue's Spellbreak) is one of the refusals. Draw a seal
+  mark and the time left instead.
+- [ ] **The bag is full in nearly every dungeon run from level 15** ("Bag full" on the HUD; 16/16 in
+  the bag shots). Loot left on the floor is lost. Options: bigger bags earlier, junk that sells itself,
+  salvage at the forge, or a "send to stash" item.
+- [ ] **Prune DEV_NOTES "Known issues".** Some lines are stale (attacks are no longer "the rotating
+  weapon icon": `HeroMotion` has five attack frames; the outer lands now have quests and waystones).
+  The hand-off must be true.
+
+## 1. First impression (what a new player sees in the first five minutes)
+
+- [ ] **A name.** The title still says "RPG2D / working title, prototype build". The user picks the name.
+- [ ] **Title screen:** a painted backdrop (the sea chart, a camp at night), a logo, title music, a
+  "Settings" entry instead of "Sound", save slots.
+- [ ] **Settings:** today only three volumes and a key list. Add window scale and fullscreen, key
+  rebinding (keys and gamepad), gamepad button names in prompts, screen shake and flash toggles.
+- [ ] **Haven:** the oldest town and the first one seen. Its square is a large plain of dirt; the help
+  line and the "Haven" banner overlap at the start. Bring it up to Kitewharf's or Knucklebay's level
+  (painter like `kitewharf_painter.gd`, stalls, people moving, a well, flowers).
+
+## 2. Readability (can you see the hero, the enemy and the bullet)
+
+- [ ] **Blotchy ground blends.** Mirefen, Kelpmoor, Ribgate, Marrowmoor and the Tempest Stair mix two
+  grounds in large camouflage blots with too much contrast; the hero gets lost in them. Lower the
+  contrast between the blended tones, smaller blots, and keep paths clear.
+- [ ] **Empty fields.** The Kite Isles, Zenith, the Open Blue and parts of the Amberlands are big flat
+  areas of one color. Add ground details (tufts, stones, cracks, flowers) as decals placed by the
+  scenery planner, not more trees.
+- [ ] **Dark lands.** In the Duskmere and on the Tempest Stair the hero and enemies sink into the
+  ground. Give actors a light rim or a stronger outline at night, or a bigger hero light there.
+- [ ] **Nameplates overlap** in packs (two Dune Skitters on one line; a Gnawer under "Skin (hold)" and
+  "Needs Skinning"). Stack plates that collide, and hide full-health plates of plain enemies until hurt.
+- [ ] **Tall trees hide the hero** (known). Fade a crown when the hero or a boss is under it.
+
+## 3. Art polish
+
+- [ ] **Late dungeons are long dark corridors:** Overflow (Drain), the Ashpan (Firebox), the Bloodways
+  (Beating Dark), the Oil Store (Lantern). Few props, much black. A prop and light pass per dungeon,
+  wider rooms where the layout allows.
+- [ ] **Flat floors:** Belowstairs (Hall) repeats one tile; the Hall's red carpet is loud; the
+  Stormloft's boards read as brick. A floor variation pass (`art_terrain.gd`).
+- [ ] **Reused enemies:** dungeons from the Assembly on reuse earlier enemies in new colors (the
+  Stormloft's four are the Marrow Well's). New silhouettes for at least each land's dungeon enemies.
+- [ ] **Reused trees in the Skyfold:** the same round-crown tree stands in Marrowmoor, the Tempest
+  Stair, Zenith and the Open Blue. One or two trees of its own per region.
+- [ ] **Skyfold island edges** read as lake shores: draw the rock underside below the edge.
+- [ ] **Boss sizes:** the Thunder Ram is the smallest of the Stormloft's three; check every dungeon's
+  bosses side by side (`assets/sprites/bosses/`) for ones that read too small for their role.
+- [ ] **Druid and smith looks** are uniformly brown (known).
+- [ ] Attack effects: skill-specific hit effects (bursts reuse the plain projectile look); glowing
+  shots that light the floor.
+
+## 4. Mechanics and balance (after item 0's new baseline)
+
+- [ ] **Class spread:** in the Stormloft the warrior's boss fights take 83–90 s, the summoner's 19–22 s.
+  The summoner kills bosses fastest in every dungeon, the mage dies most. Aim for about 2x between the
+  fastest and slowest class, not 4x.
+- [ ] **XP holes:** Pinefall, Glasswater, Stormcrown pay 15–35% less than the Marches' regions of the
+  same level; the Greenmaw's first half a fifth to a third less; the Skerrows have no dungeon from 4 to 8.
+- [ ] **Companions:** enemies never attack the hound or the treant, and both hide behind big bosses.
+- [ ] **Economy with no bot:** crafting, houses, farming, camps, fishing and cooking prices are guesses.
+  Write a small simulation (gold and materials per hour from the hunt bot's logs against the price
+  lists) to find the prices that are off by an order of magnitude before a person plays.
+- [ ] **The bag's Skills list** is full (two columns of seven): the next profession needs a new layout.
+- [ ] **Drops lost** when you die or leave; consider a loot bag at the death spot.
+- [ ] **Bot gaps:** the top-down bot can't aim ranged attacks; the bots never camp, craft, farm or
+  build, and never blink away. Each gap hides balance problems.
+
+## 5. Audio
+
+- [ ] Nothing has been heard by a person: 132 pieces of music from 66 scores, many shared between
+  regions, and all the effects. A listening pass by the user is the only real fix; make it easy with a
+  jukebox page in the debug console (`music <id>`, next/previous) and a list to mark "good / redo".
+- [ ] A theme for each dungeon's last boss; victory music.
+
+## 6. Content still to build (roadmap)
+
+- [ ] The Skyfold's second dungeon (46–47, Zenith) and the Eye of the Storm raid (50).
+- [ ] The Everburn and the Unwritten (40–50) and an ending.
+- [ ] Something to do at level 50 (harder dungeon modes, weekly raid, collections).
+
+## 7. Tech health
+
+- [ ] **Files near the 1000-line lint cap:** `world_layout.gd` 996, `build_content.gd` 994,
+  `cooking_content.gd` 985, `enemy_rigs.gd` 984, `autoplay.gd` 983, `rime_layout.gd` 988 and others.
+  Split them before a feature has to.
+- [ ] **Dungeons are made by throwaway scripts** in `.tmp/` that copy an older dungeon. Turn that into a
+  real tool (`tools/new_dungeon.py` or GDScript), so a dungeon starts from a template on purpose.
+- [ ] **Web build is 153 MB** (music and sound 87 MB): a lower music bitrate for web, or stream music.
+- [ ] **The Windows build has never been run.**
+- [ ] **DEV_NOTES is 1544 lines:** move history before entry 60 into `docs/HISTORY.md`.
+
+## Suggested order
+
+1. Item 0 (one session): fix the bots' potions, crit, save safety, the HUD seal; rerun every dungeon
+   and write the new baseline. Everything else depends on these numbers.
+2. Item 1 (one or two sessions): name, title, settings, save slots, Haven.
+3. Item 2 (one session): ground blends, dark lands, nameplates.
+4. A human playtest of the first hour, with the user, before more balance work.
+5. Items 3 and 4 alternating with the content in item 6, one dungeon or land at a time.
+6. Item 7 whenever a file blocks; item 5 when the user has time to listen.
