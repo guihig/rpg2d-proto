@@ -82,6 +82,7 @@ and the ranger bot never had potions. The bag fix was the bot's (it wore no bags
   Done (history 93): a darker carpet with a lattice, boards with grain. Belowstairs kept plain.
 - [ ] **Reused enemies:** dungeons from the Assembly on reuse earlier enemies in new colors (the
   Stormloft's four are the Marrow Well's). New silhouettes for at least each land's dungeon enemies.
+  Started (history 94): the Stormloft's four are drawn anew.
 - [ ] **Reused trees in the Skyfold:** the same round-crown tree stands in Marrowmoor, the Tempest
   Stair, Zenith and the Open Blue. One or two trees of its own per region.
 - [ ] **Skyfold island edges** read as lake shores: draw the rock underside below the edge.

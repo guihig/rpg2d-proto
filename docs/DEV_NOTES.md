@@ -1150,6 +1150,13 @@ weak spots, and ideas not yet done. Update it when you finish a feature (alongsi
     - The Stormloft's boards read as grey brick: short boards with dark ends in a brick bond.
       `_loftboards` now draws grain, soft board ends with a copper nail, some darker boards and a knot.
     - Left as it is: Belowstairs' plain marble (a servants' floor; the worn tile breaks it up a little).
+94. **The Stormloft's own enemies** (2026-12-29), plan item 3.
+    - Its four were the Marrow Well's in new colors. `assets/_source/enemies/loft.txt` now draws them anew
+      (same rigs, same rows): the coil warden a copper machine wound with coil, a lightning rod for a crest
+      (its head is 3 px taller, so `TOPS` 9 → 6); the spark slinger a rigger in a wide hat, goggles and a
+      blowing scarf, spark jars on the belt; the stormsinger a hood crowned with lightning and a forked staff;
+      the gustlet a little whirlwind with eyes (`TOPS` 12 → 13).
+    - Left: other late dungeons that reuse enemies (see POLISH_PLAN item 3).
 
 ## Design decisions and why
 - **Crafting** (`tools/content/craft_content.gd`):

@@ -474,10 +474,10 @@ const TOPS: Array[int] = [
 	6,
 	7,
 	6,
-	9,
+	6,
 	10,
 	9,
-	12,
+	13,
 ]
 
 ## The heroes' companions (Companion), drawn the same way: rows, highest rows.
