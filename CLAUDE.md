@@ -160,7 +160,8 @@ folder. One-off tools: `nix shell nixpkgs#xvfb-run`, `nix shell --inputs-from . 
   `noskills` turns that off; hunters carry 500 arrows (`arrows=<N>`), melee
   classes shoot on the way in (`noshoot`: never); `gear=4` wears a full legendary set in hunt modes)
 - Dungeon bot: `godot --headless --path . --fixed-fps 60 -s tools/autoplay_dungeon.gd -- <secs> <class> [burrows|hollow|heart|cistern|tombs|belfry|gullet|hive|vault|kiln|barrow|hall|breath|winter|liner|drain|chrysalis|noonfall|lantern|assembly|firebox|well|eye|dark|loft] [route=<boss>,..] [at=<boss>] [lv<N>] [gear=<0-4>] [seed=<N>]`
-  (walks from boss to boss; prints each fight's length, deaths and drops; `at` starts at one
+  (walks from boss to boss; prints each fight's length, deaths and drops, where the fight's time went and what
+  each skill dealt, and a `STATS` line; bots take no trade-off talents (", but") unless named in `build=`; `at` starts at one
   boss's door; level, gear and potions default to what fits the dungeon; a full clear takes
   100–350 game seconds, about 15 real ones)
 - Record a bot run:

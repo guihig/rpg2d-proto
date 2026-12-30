@@ -1209,6 +1209,31 @@ weak spots, and ideas not yet done. Update it when you finish a feature (alongsi
     - The smith was bald with bronze skin and bare arms over a brown apron: now warm skin, short black hair
       and a moustache, and an iron-grey shirt under the apron (`_smith_apron`).
 
+101. **Class spread** (2026-12-30), plan item 4.
+    - Boss seconds per clear, all six classes (warrior, ranger, mage, rogue, summoner, druid), before:
+      Hollow 142/99/96/95/76/124 (1.9x), Hall 295/111/153/101/86/175 (3.4x), Stormloft 239/72/118/79/62/130
+      (3.9x). The dungeon bot now says where each fight's time went (walk, swing, ranged, charge,
+      telegraph, dodge) and what each skill dealt, and every bot ends with a `STATS` line (attack, magic,
+      crit chance and multiplier). That showed three bot faults behind most of the gap:
+      - The bot took every talent in its class's part of the wheel, the two trade-off capstones too: the
+        warrior wore crit gear under Iron Vow ("no crits"). Talents whose text says ", but" are a person's
+        choice now; the bots take them only from `build=`.
+      - Melee tapped attack every 0.32 s and ranged every 0.3 s, whatever the class: attack speed never
+        showed. Now both press again as the swing or shot ends (`autoplay_pace.gd`), never faster than a
+        person mashes (0.2 s).
+      - It swung only within 18 px of an enemy's middle, which a big boss's body never lets it reach: the
+        reach now grows with the enemy's hurtbox.
+    - Then the warrior was still last (its hits average about 1.5x with crits against the rogue's 4x, and
+      it walks in and out of telegraphs): it grows 3 attack a level (`data/classes/warrior.tres`; casters
+      grow 1 magic). Swinging as fast as the rogue (1.4) was tried and gave 3%, so it stays at 1.15. The
+      ranger, fastest everywhere, shoots a little slower (class `shot_time` 0.2 -> 0.23).
+    - After: Burrows 81/70/64/78/69/77 (1.3x), Hollow 105/96/91/94/92/102 (1.15x), Tombs 108/95/133/95/103/132
+      (1.4x; the mage died 5 times), Long Winter 169/110/165/166/152/177 (1.6x), Hall 179/102/160/153/159/179
+      (1.75x), Behind the Eye 177/92/149/132/144/156 (1.9x), Stormloft 138/75/143/107/99/129 (1.9x). The ranger is
+      the fastest from the mid-20s; the warrior and druid the slowest. A Broken Crown hunt (60 s, no level or gear
+      given): warrior 681 XP a minute, druid 799, mage and rogue 903, summoner 953, ranger 978.
+    - The same build varies by up to a fifth between runs (gear rolls); compare with `seed=`.
+
 ## Design decisions and why
 - **Crafting** (`tools/content/craft_content.gd`):
   - Recipes make items that also drop, so crafting is a reliable path to gear, not the only
@@ -1627,8 +1652,8 @@ are from before that easing (the mage was run again: 37 s).
   so do Gildsand and the Mesa. None of it was heard by ear or played by a person.
 - Ships take heroes of any level; the captain only asks twice.
 - Midwater has no bot mode and no shop gear of its own; its music was not heard by ear.
-- All dungeons: the summoner still kills bosses fastest (about 1.5x the mage and druid), the mage dies most. Balance
-  comes from bots at one level per dungeon. A drop left on the floor is lost if you die or leave.
+- All dungeons: the ranger kills bosses fastest from the mid-20s (about 1.9x the warrior, history 101), the mage dies
+  most. Balance comes from bots at one level per dungeon. A drop left on the floor is lost if you die or leave.
 - For the warrior the bow is for foes they can't reach,
   not for more damage. The "Gear tiers" table predates the ranged slot.
 - The raid is hard for the mage and the rogue (3 and 6 bot deaths in the last runs). Knobs:

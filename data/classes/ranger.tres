@@ -63,6 +63,7 @@ main_skill = &"ranged"
 basic_pattern = ExtResource("2_k0t3w")
 charged_pattern = ExtResource("3_6sech")
 charged_arrows = 2
+shot_time = 0.23
 allowed_weapon_types = Array[StringName]([&"spear", &"dagger", &"bow", &"crossbow"])
 skills = Array[ExtResource("6_dtvib")]([ExtResource("7_u0ij7"), ExtResource("8_rhu4a"), ExtResource("9_3720j")])
 interrupt = ExtResource("4_v4pus")

@@ -39,6 +39,7 @@ extends SceneTree
 
 const Hunts = preload("res://tools/autoplay_hunts.gd")
 const BotFisher = preload("res://tools/autoplay_fisher.gd")
+const Pace = preload("res://tools/autoplay_pace.gd")
 const SCENE: String = "res://src/world/test_room.tscn"
 const HUB_SCENE: String = "res://src/world/overworld/overworld.tscn"
 ## Scripted town visit: walk to a point, tap an action, or wait.
@@ -154,6 +155,8 @@ var _visited: Array[Node] = []
 var _last_spot: Vector2 = Vector2.ZERO
 var _stuck_timer: float = 0.0
 var _sidestep: float = 0.0
+## Seconds spent on each kind of move (dodge, telegraph, walk, swing, shoot...), for balance.
+var _doing: Dictionary[String, float] = {}
 var _stuck_count: int = 0
 ## Hunts: enemies the bot couldn't reach -> time it stops ignoring them.
 var _ignored: Dictionary = {}
@@ -312,7 +315,9 @@ func _drive(player: Node2D, delta: float) -> void:
 
 	_spend_talents(player.get(&"character"))
 
-	if _avoid_telegraph(player) or _dodge_bullet(player):
+	var away: String = "telegraph" if _avoid_telegraph(player) else ""
+	if away != "" or _dodge_bullet(player):
+		_count(away if away != "" else "dodge", delta)
 		return
 
 	var enemy: Node2D = _closest_enemy(player)
@@ -333,6 +338,7 @@ func _drive(player: Node2D, delta: float) -> void:
 
 	if _charging >= 0.0:
 		_charging += delta
+		_count(&"charge", delta)
 		_set_move(to_enemy if distance > 10.0 else Vector2.ZERO)
 		if _charging >= CHARGE_TIME + 0.1:
 			_hold(&"attack", false)
@@ -341,9 +347,11 @@ func _drive(player: Node2D, delta: float) -> void:
 		return
 
 	if _ranged and player.get(&"abilities").call(&"can_shoot"):
+		_count(&"ranged", delta)
 		_drive_ranged(player, enemy, distance)
 		return
-	if distance > 18.0:
+	_count(&"walk" if distance > Pace.reach(enemy) else &"swing", delta)
+	if distance > Pace.reach(enemy):
 		_set_move(_steer(player, enemy.global_position))
 		if not _no_shooting and distance > 45.0 and distance < 120.0 and _attack_timer <= 0.0:
 			_tap(&"shoot")
@@ -355,7 +363,11 @@ func _drive(player: Node2D, delta: float) -> void:
 			_charging = 0.0
 		elif _attack_timer <= 0.0:
 			_tap(&"attack")
-			_attack_timer = 0.32
+			_attack_timer = Pace.swing_time(player)
+
+
+func _count(what: String, delta: float) -> void:
+	_doing[what] = _doing.get(what, 0.0) + delta
 
 
 ## Breaks a cast that is well under way (a person needs a moment to see it too).
@@ -429,7 +441,7 @@ func _drive_ranged(player: Node2D, enemy: Node2D, distance: float) -> void:
 		_charging = 0.0
 	elif _attack_timer <= 0.0:
 		_tap(&"attack")
-		_attack_timer = 0.3
+		_attack_timer = Pace.shot_time(player)
 
 
 ## Spends points on the talents named by "build=" first, then the class's own,
@@ -463,7 +475,9 @@ func _plan_talents(wheel: Resource) -> Array[int]:
 	for kind: int in [2, 1, 3]:  # class, major, capstone (TalentData.Kind)
 		for spot: int in keys.size():
 			var talent: Resource = wheel.get(&"talents")[spot]
-			if talent.get(&"kind") == kind and wheel.call(&"class_of", spot) == _class_id:
+			if talent.get(&"kind") != kind or wheel.call(&"class_of", spot) != _class_id:
+				continue
+			if not Pace.is_trade_off(talent) or spot in goals:
 				goals.append(spot)
 	return goals
 
@@ -956,6 +970,8 @@ func _finish() -> void:
 			]
 		)
 	)
+	if player != null:
+		print(Pace.stats_line(player))
 	quit(0)
 
 

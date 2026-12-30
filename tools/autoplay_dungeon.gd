@@ -54,6 +54,8 @@ var _fight_from: float = -1.0
 var _fight_taken: int = 0
 var _fight_hits: int = 0
 var _fight_name: String = ""
+## Damage the hero's blows (and spirits') did in this fight, by skill.
+var _dealt: Dictionary[String, int] = {}
 var _log: PackedStringArray = []
 var _seed: int = 4242
 
@@ -197,6 +199,32 @@ func _on_hurt(info: Object) -> void:
 		_fight_taken += int(info.get(&"amount"))
 
 
+## Hooks the hero's blows once, to add up what they deal.
+func _watch_blows() -> void:
+	var player: Node = current_scene.get(&"player") if current_scene != null else null
+	if player == null:
+		return
+	for blows: Object in [player.get(&"blows"), player.get(&"spirit_blows")]:
+		if not blows.is_connected(&"landed", _on_blow):
+			blows.connect(&"landed", _on_blow)
+
+
+func _on_blow(info: Object) -> void:
+	var skill: String = String(info.get(&"skill"))
+	_dealt[skill] = _dealt.get(skill, 0) + int(info.get(&"amount"))
+	_dealt[skill + " hits"] = _dealt.get(skill + " hits", 0) + 1
+
+
+## Where the fight's time went and what dealt the damage.
+func _fight_text() -> String:
+	var parts: PackedStringArray = []
+	for what: String in _doing:
+		parts.append("%s %.0fs" % [what, _doing[what]])
+	for skill: String in _dealt:
+		parts.append("%s dmg %d" % [skill, _dealt[skill]])
+	return ", ".join(parts)
+
+
 ## "took N hits, X% of life": how much a fight hurt, in shares of the hero's life.
 func _hurt_text() -> String:
 	var player: Node = current_scene.get(&"player") if current_scene != null else null
@@ -211,7 +239,7 @@ func _on_killed(enemy: Node, _at: Vector2) -> void:
 	if not enemy.is_in_group(&"boss"):
 		return
 	var id: String = String(enemy.get(&"data").get(&"id"))
-	_log.append("%s won in %.0fs, %s" % [id, _time - _fight_from, _hurt_text()])
+	_log.append("%s won in %.0fs, %s [%s]" % [id, _time - _fight_from, _hurt_text(), _fight_text()])
 	_fight_from = -1.0
 	if id in _bosses:
 		_bosses.remove_at(_bosses.find(id))
@@ -297,6 +325,9 @@ func _hunt_elsewhere(player: Node2D, enemy: Node2D, delta: float) -> bool:
 			_fight_from = _time
 			_fight_taken = 0
 			_fight_hits = 0
+			_doing = {}
+			_dealt = {}
+			_watch_blows()
 			_fight_name = String(boss.get(&"data").get(&"id"))
 		return false
 	if enemy != null and enemy.global_position.distance_to(player.global_position) < FIGHT_RANGE:

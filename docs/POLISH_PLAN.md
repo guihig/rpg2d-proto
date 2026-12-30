@@ -99,9 +99,11 @@ and the ranger bot never had potions. The bag fix was the bot's (it wore no bags
 
 ## 4. Mechanics and balance (after item 0's new baseline)
 
-- [ ] **Class spread:** in the Stormloft the warrior's boss fights take 83–90 s, the summoner's 19–22 s.
+- [x] **Class spread:** in the Stormloft the warrior's boss fights take 83–90 s, the summoner's 19–22 s.
   The summoner kills bosses fastest in every dungeon, the mage dies most. Aim for about 2x between the
   fastest and slowest class, not 4x.
+  Done (history 101): bot fixes (trade-off talents, attack pacing, reach), the warrior +3 attack a level, the
+  ranger shoots slower. Now 1.15x to 1.9x; the ranger is fastest from the mid-20s.
 - [ ] **XP holes:** Pinefall, Glasswater, Stormcrown pay 15–35% less than the Marches' regions of the
   same level; the Greenmaw's first half a fifth to a third less; the Skerrows have no dungeon from 4 to 8.
 - [ ] **Companions:** enemies never attack the hound or the treant, and both hide behind big bosses.
