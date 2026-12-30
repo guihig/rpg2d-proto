@@ -1254,6 +1254,16 @@ weak spots, and ideas not yet done. Update it when you finish a feature (alongsi
     - One 60 s hunt from one waystone is a rough measure: the same region moves by a tenth between runs.
     - Left: the Skerrows still have no dungeon from level 4 to 8.
 
+103. **Companions in the fight** (2026-12-30), plan item 4.
+    - Enemies never went for the hound or the treant, so they were free damage, and both vanished behind a big
+      boss (y-sorted under its picture). Now an enemy a companion hits turns on it for a while (`Enemy.taunt`:
+      `distance_to_target`/`direction_to_target` aim at the companion while `focus` lasts): the hound 2 s
+      (fragile, and the ranger's interrupt), the treant 4 s (it is meant to hold them). Bosses keep their eyes on
+      the hero. A companion standing just above an enemy at least 14 px wide draws in front of it (z 1).
+    - Bots, before -> after: Hall ranger 102 -> 101 s of boss fights, druid 179 -> 176; Stormloft 75 -> 67 and
+      129 -> 123; no deaths. Hunts (60 s): Broken Crown ranger 978, druid 903 XP a minute; Mothwood 1248 and 764.
+    - Tests: `test_companions.gd`.
+
 ## Design decisions and why
 - **Crafting** (`tools/content/craft_content.gd`):
   - Recipes make items that also drop, so crafting is a reliable path to gear, not the only

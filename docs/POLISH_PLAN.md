@@ -108,7 +108,8 @@ and the ranger bot never had potions. The bag fix was the bot's (it wore no bags
   same level; the Greenmaw's first half a fifth to a third less; the Skerrows have no dungeon from 4 to 8.
   Done (history 102): measured again (the old numbers were from before quests carried the levels); more enemies
   in eight regions' camps, two camps more in the Kite Isles. Left: the Skerrows' dungeon gap (content).
-- [ ] **Companions:** enemies never attack the hound or the treant, and both hide behind big bosses.
+- [x] **Companions:** enemies never attack the hound or the treant, and both hide behind big bosses.
+  Done (history 103): an enemy a companion hits turns on it (not bosses); in front of big enemies.
 - [ ] **Economy with no bot:** crafting, houses, farming, camps, fishing and cooking prices are guesses.
   Write a small simulation (gold and materials per hour from the hunt bot's logs against the price
   lists) to find the prices that are off by an order of magnitude before a person plays.
