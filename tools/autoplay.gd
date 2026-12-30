@@ -40,6 +40,7 @@ extends SceneTree
 const Hunts = preload("res://tools/autoplay_hunts.gd")
 const BotFisher = preload("res://tools/autoplay_fisher.gd")
 const Pace = preload("res://tools/autoplay_pace.gd")
+const Ledger = preload("res://tools/autoplay_ledger.gd")
 const SCENE: String = "res://src/world/test_room.tscn"
 const HUB_SCENE: String = "res://src/world/overworld/overworld.tscn"
 ## Scripted town visit: walk to a point, tap an action, or wait.
@@ -157,6 +158,7 @@ var _stuck_timer: float = 0.0
 var _sidestep: float = 0.0
 ## Seconds spent on each kind of move (dodge, telegraph, walk, swing, shoot...), for balance.
 var _doing: Dictionary[String, float] = {}
+var _ledger: Ledger = Ledger.new()
 var _stuck_count: int = 0
 ## Hunts: enemies the bot couldn't reach -> time it stops ignoring them.
 var _ignored: Dictionary = {}
@@ -238,19 +240,15 @@ func _initialize() -> void:
 	_arrows_start = _arrows(character)
 	await process_frame
 	await process_frame
-	root.get_node(^"EventBus").enemy_killed.connect(
-		func(_e: Node, _p: Vector2) -> void: _kills += 1
-	)
-	root.get_node(^"EventBus").player_damaged.connect(func(_i: Object) -> void: _hits_taken += 1)
-	root.get_node(^"EventBus").player_died.connect(func() -> void: _deaths += 1)
-	root.get_node(^"EventBus").echo_used.connect(func(_e: Resource) -> void: _echoes += 1)
-	root.get_node(^"EventBus").skill_used.connect(func(_s: Resource) -> void: _skills_used += 1)
-	root.get_node(^"EventBus").cast_interrupted.connect(
-		func(_e: Node, _s: Resource) -> void: _interrupts += 1
-	)
-	root.get_node(^"EventBus").item_crafted.connect(
-		func(id: StringName) -> void: _crafted.append(String(id))
-	)
+	var bus: Node = root.get_node(^"EventBus")
+	bus.enemy_killed.connect(func(_e: Node, _p: Vector2) -> void: _kills += 1)
+	bus.player_damaged.connect(func(_i: Object) -> void: _hits_taken += 1)
+	bus.player_died.connect(func() -> void: _deaths += 1)
+	bus.echo_used.connect(func(_e: Resource) -> void: _echoes += 1)
+	bus.skill_used.connect(func(_s: Resource) -> void: _skills_used += 1)
+	bus.cast_interrupted.connect(func(_e: Node, _s: Resource) -> void: _interrupts += 1)
+	bus.item_crafted.connect(func(id: StringName) -> void: _crafted.append(String(id)))
+	_ledger.listen(bus)
 
 
 func _physics_process(delta: float) -> bool:
@@ -980,6 +978,7 @@ func _progress() -> String:
 	var skills: Dictionary = character.get(&"skill_xp")
 	var weapon: Object = character.call(&"equipped", 0)
 	var extra: String = " clock=%s" % character.get(&"clock").call(&"hour_text")
+	extra += _ledger.line(_time)
 	if _gather:
 		extra += " harvests=%d veins=%d skins=%d" % [_harvests, _veins, _skins]
 		if _fisher != null:

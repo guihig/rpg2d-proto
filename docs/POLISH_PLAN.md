@@ -110,9 +110,10 @@ and the ranger bot never had potions. The bag fix was the bot's (it wore no bags
   in eight regions' camps, two camps more in the Kite Isles. Left: the Skerrows' dungeon gap (content).
 - [x] **Companions:** enemies never attack the hound or the treant, and both hide behind big bosses.
   Done (history 103): an enemy a companion hits turns on it (not bosses); in front of big enemies.
-- [ ] **Economy with no bot:** crafting, houses, farming, camps, fishing and cooking prices are guesses.
+- [x] **Economy with no bot:** crafting, houses, farming, camps, fishing and cooking prices are guesses.
   Write a small simulation (gold and materials per hour from the hunt bot's logs against the price
   lists) to find the prices that are off by an order of magnitude before a person plays.
+  Done (history 104): the bot's `gold_min` and `tools/economy.gd`; houses were 10x too cheap and went up.
 - [ ] **Bags stop growing at level 5:** the biggest has 10 slots (the Hollow). Bigger bags in later lands.
 - [ ] **The bag's Skills list** is full (two columns of seven): the next profession needs a new layout.
 - [ ] **Drops lost** when you die or leave; consider a loot bag at the death spot.

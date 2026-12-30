@@ -151,7 +151,7 @@ const COMPOST_VALUE: int = 2
 const WATER_TIME: float = 0.9
 ## A bed: materials, and gold for the first to the sixth.
 const BED_COST: Dictionary[StringName, int] = {&"timber": 3, &"stone": 2}
-const BED_GOLD: Array[int] = [15, 25, 40, 60, 90, 130]
+const BED_GOLD: Array[int] = [75, 125, 200, 300, 450, 650]
 const SHOPS: Dictionary[StringName, Array] = {
 	&"haven_merchant": [&"potato", &"flour", &"onion", &"carrot", &"strawberry", &"pumpkin"],
 	&"skerry_merchant": [&"potato", &"flour", &"onion", &"turnip", &"beans", &"strawberry"],

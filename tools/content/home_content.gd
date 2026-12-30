@@ -4,9 +4,10 @@ extends RefCounted
 ## (plots, rooms and furniture: HomeCatalog) and the quests. Where a plot lies is the PLOT
 ## of a land's layout. A new land needs a row in PLOTS.
 ##
-## Balance: the hero who does the quests of the Hearthlands has about 1500 gold by level 9,
-## which buys the plot, the cabin and two or three rooms; everything is 1200 gold and the
-## plot. A fallen tree gives 2-3 timber, a vein 1-2 stone on top of its ore.
+## Balance (history 104, tools/economy.gd): a plot costs about ten minutes of hunting at its
+## land's level, everything sold (the hunt bot's gold_min); the quests of the Hearthlands pay
+## about 1500 gold by level 9, the plot and the cabin. The five rooms are 12000 gold, an hour
+## or two of hunting in the twenties. A fallen tree gives 2-3 timber, a vein 1-2 stone.
 
 const ROW: int = 177
 ## [id, name, column, rarity, value, text]
@@ -40,88 +41,88 @@ const PLOTS: Dictionary[StringName, Array] = {
 	[
 		"Land behind the farm",
 		"Twelve paces of good meadow north of the farm, with Haven's wall to keep the wind off.",
-		150,
+		900,
 		"haven"
 	],
 	&"skerrows":
 	[
 		"Land under the town wall",
 		"Springy turf south of Driftholm. The sheep say it is theirs. The sheep say that a lot.",
-		150,
+		1200,
 		"skerry"
 	],
 	&"midwater":
 	[
 		"The green by the hayfield",
 		"The last free green on the island. Every ship passes, so does everybody's news.",
-		350,
+		4000,
 		"midwater"
 	],
 	&"amberlands":
 	[
 		"Land above the port",
 		"Warm ground north of Port Amber, with palms for neighbors and the sea in the window.",
-		500,
+		3000,
 		"amber"
 	],
 	&"greenmaw":
 	[
 		"The cleared acre",
 		"East of Vinewharf, by the Root Road. The jungle has been asked nicely to stay off it.",
-		300,
+		2000,
 		"maw"
 	],
 	&"russet_marches":
 	[
 		"The old cider garden",
 		"A walled plot outside Windfall. It rains leaves, all day, in the best colors.",
-		900,
+		6500,
 		"marches"
 	],
 	&"rimelands":
 	[
 		"The old steam garden",
 		"A plot by the Wool Road, over warm ground. The snow melts before it lands.",
-		950,
+		7000,
 		"rime"
 	],
 	&"undertide":
 	[
 		"The terrace over the pier",
 		"A flat step of coral above Hangwater. It grows an inch a year. Free of charge.",
-		1100,
+		9000,
 		"tide"
 	],
 	&"duskmere":
 	[
 		"The lamplit yard",
 		"A walled yard north of Lampwick, with a lamppost of its own. The town keeps it lit.",
-		1300,
+		13000,
 		"dusk"
 	],
 	&"brass_reach":
 	[
 		"The yard by the clock",
 		"A walled yard under the Town Clock. It is never quiet, and it is never late.",
-		1500,
+		15000,
 		"brass"
 	],
 	&"giantsfall":
 	[
 		"The yard in the palm",
 		"A yard in the hollow of the giant's palm, above Knucklebay. Warm ground, soft turf.",
-		1700,
+		16000,
 		"giant"
 	],
 	&"skyfold":
 	[
 		"The yard on the edge",
 		"A yard on the east side of Kitewharf, staked down against the wind. The view goes on forever.",
-		1900,
+		19000,
 		"sky"
 	],
 }
-const MOVING_GOLD: int = 100
+const MOVING_GOLD: int = 500
 ## [id, name, needs, floor, doorway, stone?, gold, materials, text]
 const ROOMS: Array[Array] = [
 	[
@@ -131,7 +132,7 @@ const ROOMS: Array[Array] = [
 		Rect2i(0, 0, 11, 7),
 		Rect2i(5, 7, 1, 1),
 		false,
-		80,
+		800,
 		{&"timber": 12, &"stone": 10, &"iron_bar": 2},
 		(
 			"Four walls and a roof that are yours. A bed to rest in without firewood, always"
@@ -145,7 +146,7 @@ const ROOMS: Array[Array] = [
 		Rect2i(-9, 0, 8, 7),
 		Rect2i(-1, 3, 1, 2),
 		true,
-		150,
+		1500,
 		{&"timber": 10, &"stone": 16, &"iron_bar": 2},
 		"A hearth to cook at. Meals eaten at home last 15 minutes instead of 10."
 	],
@@ -156,7 +157,7 @@ const ROOMS: Array[Array] = [
 		Rect2i(-9, -9, 8, 6),
 		Rect2i(-3, -3, 1, 3),
 		false,
-		200,
+		2000,
 		{&"timber": 18, &"stone": 6, &"iron_bar": 3},
 		"Shelves up to the ceiling: 24 more places in your stash, in every town too."
 	],
@@ -167,7 +168,7 @@ const ROOMS: Array[Array] = [
 		Rect2i(12, 0, 9, 7),
 		Rect2i(11, 3, 1, 2),
 		true,
-		320,
+		3200,
 		{&"timber": 14, &"stone": 20, &"steel_bar": 3},
 		"A forge, a workbench and a cauldron, with the recipes of the nearest town."
 	],
@@ -178,7 +179,7 @@ const ROOMS: Array[Array] = [
 		Rect2i(0, -9, 12, 6),
 		Rect2i(5, -3, 2, 3),
 		false,
-		450,
+		4500,
 		{&"timber": 20, &"stone": 14, &"steel_bar": 2, &"garnet": 2},
 		"Six frames for the bosses you have beaten. You choose who hangs where."
 	],
@@ -191,7 +192,7 @@ const FURNITURE: Array[Array] = [
 		Rect2(-15, -15, 30, 15),
 		false,
 		0,
-		15,
+		75,
 		{&"timber": 3},
 		"Comes with two apples. The apples are painted."
 	],
@@ -201,7 +202,7 @@ const FURNITURE: Array[Array] = [
 		Rect2(-6, -9, 12, 9),
 		false,
 		0,
-		8,
+		40,
 		{&"timber": 1},
 		"For sitting. For putting coats on, mostly."
 	],
@@ -211,7 +212,7 @@ const FURNITURE: Array[Array] = [
 		Rect2(-11, -13, 22, 13),
 		false,
 		0,
-		55,
+		275,
 		{&"timber": 2},
 		"It has eaten three coins and a spoon already."
 	],
@@ -221,7 +222,7 @@ const FURNITURE: Array[Array] = [
 		Rect2(-23, -30, 46, 28),
 		true,
 		0,
-		60,
+		300,
 		{},
 		"Really ties the cabin together."
 	],
@@ -231,7 +232,7 @@ const FURNITURE: Array[Array] = [
 		Rect2(-15, -30, 30, 28),
 		true,
 		0,
-		45,
+		225,
 		{},
 		"Woven by someone who misses the sea."
 	],
@@ -241,7 +242,7 @@ const FURNITURE: Array[Array] = [
 		Rect2(-15, -11, 30, 11),
 		false,
 		0,
-		45,
+		225,
 		{&"timber": 4},
 		"Forty books. Twelve are about fish."
 	],
@@ -251,7 +252,7 @@ const FURNITURE: Array[Array] = [
 		Rect2(-6, -8, 12, 8),
 		false,
 		0,
-		15,
+		75,
 		{&"stone": 1},
 		"Don't name it. Fine. Name it."
 	],
@@ -261,7 +262,7 @@ const FURNITURE: Array[Array] = [
 		Rect2(-7, -9, 14, 9),
 		false,
 		0,
-		20,
+		100,
 		{&"timber": 2},
 		"Half full, or so it was when you last looked."
 	],
@@ -271,7 +272,7 @@ const FURNITURE: Array[Array] = [
 		Rect2(-5, -6, 10, 6),
 		false,
 		80,
-		30,
+		150,
 		{&"iron_bar": 1},
 		"A small sun on a stick."
 	],
@@ -281,7 +282,7 @@ const FURNITURE: Array[Array] = [
 		Rect2(-15, -10, 30, 10),
 		false,
 		0,
-		50,
+		250,
 		{&"timber": 2, &"iron_bar": 2},
 		"The ones you couldn't bear to sell."
 	],
@@ -291,7 +292,7 @@ const FURNITURE: Array[Array] = [
 		Rect2(-15, -11, 30, 11),
 		false,
 		0,
-		90,
+		450,
 		{&"stone": 4},
 		"Two fish. They don't get along, but they're used to each other."
 	],
@@ -301,7 +302,7 @@ const FURNITURE: Array[Array] = [
 		Rect2(-7, -9, 14, 9),
 		false,
 		0,
-		120,
+		600,
 		{&"timber": 3, &"iron_bar": 1},
 		"Always right about the hour, never about the day."
 	],

@@ -453,7 +453,7 @@ weak spots, and ideas not yet done. Update it when you finish a feature (alongsi
     - A taller atlas needs `--import` between build_art and build_test_room; without it the tileset
       stops at "tile is outside the texture".
 53. **House plots** (2026-12-25), user: "merge it and start on house plota". Farming spots come after it.
-    - One house, not one per land: it moves for 100 gold with everything in it, so a hero never leaves rooms behind
+    - One house, not one per land: it moves for 100 gold (500 since history 104) with everything in it, so a hero never leaves rooms behind
       when they outgrow a land. Plots stay yours.
     - The inside is one scene built from the rooms you own. New rooms may put a door where furniture
       stood; that goes back into storage.
@@ -1264,6 +1264,22 @@ weak spots, and ideas not yet done. Update it when you finish a feature (alongsi
       129 -> 123; no deaths. Hunts (60 s): Broken Crown ranger 978, druid 903 XP a minute; Mothwood 1248 and 764.
     - Tests: `test_companions.gd`.
 
+104. **What hunting pays against what things cost** (2026-12-30), plan item 4.
+    - The hunt bot counts money (`autoplay_ledger.gd`): coins, and what the loot would sell for (gear, materials,
+      the rest), as `gold_min`. `tools/economy.gd` reads every shop, recipe, plot, room, piece of furniture and bed,
+      prices it in minutes of hunting at its level (`INCOME`, from the bot) and looks for money loops (a recipe whose
+      bought inputs cost less than it sells for: none in 784).
+    - Measured (45 hunts and 22 gathering runs of 60 s, a warrior, everything sold): about 50 gold a minute at level
+      2, 200 at 10, 700 at 20, 1500 at 30, 1800 at 40, 2500 at 50. Coins are a fifth of it; the rest is selling. Noisy
+      (one gear drop can be half a minute's worth); gathering runs pay about as much as hunting.
+    - Nothing cost more than 25 minutes of that; a plot cost about one minute, every room together 25 minutes at
+      level 4 and two at 20. The house was meant as the long goal (the note said 1500 gold by level 9 from quests,
+      and never counted hunting). Now: a plot is ten minutes at its land's level (900 gold in the Hearthlands to
+      19000 in the Skyfold), rooms x10 (800 to 4500), furniture and garden beds x5, moving the house 500.
+    - Left as they are: potions, food and arrows cost seconds (the potion cooldown is the limit), and crafting's
+      gold and bought inputs are a few minutes. Real play earns less than the bot (selling trips, walking, bag
+      space), so a person will find these prices higher; retune `INCOME` when someone has played.
+
 ## Design decisions and why
 - **Crafting** (`tools/content/craft_content.gd`):
   - Recipes make items that also drop, so crafting is a reliable path to gear, not the only
@@ -1324,7 +1340,7 @@ weak spots, and ideas not yet done. Update it when you finish a feature (alongsi
 - **Farming** (`tools/content/farm_content.gd`):
   - Vegetables at Farming 1–12: 10–32 in-game hours (8 to 27 minutes) dry, half that watered, 25–145 XP. Herbs at
     2–15: 24 hours, 2–4 of them, 30–200 XP. The soil stays wet for 12 hours.
-  - A bed: 3 timber, 2 stone and 15, 25, 40, 60, 90, 130 gold for the first to the sixth on a plot.
+  - A bed: 3 timber, 2 stone and 75, 125, 200, 300, 450, 650 gold for the first to the sixth on a plot (x5 in history 104).
   - A harvest sells for 8–30 gold a bed, two to four times its seeds: less than hunting pays in the same time.
   - One harvest in 16 is a prize (twice the crop and XP); three in ten leave a sack of compost (two more next time).
   - A wild herb drops its seeds one time in eight.

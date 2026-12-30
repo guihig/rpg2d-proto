@@ -154,7 +154,7 @@ folder. One-off tools: `nix shell nixpkgs#xvfb-run`, `nix shell --inputs-from . 
 - Content: `godot --headless -s tools/build_content.gd` (OVERWRITES `data/`; normally edit the
   .tres instead)
 - Top-down bot: `godot --headless --path . -s tools/autoplay.gd -- <secs> <class> [hub|meadow|wood|mire|ridge|coast|palms|dunes|mesa|drift|kelp|bell|storm|fern|bloom|drum|thunder|apple|banner|crow|crown|pine|glass|stair|summit|coral|pearl|wreck|trench|lamp|moth|shard|hush|cog|smoke|works|boiler|rib|moor|skull|pit|kite|cloud|tempest|zenith|blue] [noecho] [noskills] [nointerrupt] [notalents] [build=<talent key>,..] [lv<N>] [gear=<0-4>] [gather] [fish] [night|dusk]`
-  (hunts path with A* and get a zone weapon; it prints `xp_min` for balance checks;
+  (hunts path with A* and get a zone weapon; it prints `xp_min` and `gold_min` (coins plus what the loot sells for) for balance checks;
   `gather` also picks herb patches, works veins and skins bodies and prints `harvests`, `veins` and `skins`; `fish` casts at ripples and prints `fish=`; `meal=<dish>` eats that dish first; `night` starts at
   22:00, `dusk` at 19:00; it casts class skills when they fit and prints `skills=`,
   `noskills` turns that off; hunters carry 500 arrows (`arrows=<N>`), melee
@@ -164,6 +164,8 @@ folder. One-off tools: `nix shell nixpkgs#xvfb-run`, `nix shell --inputs-from . 
   each skill dealt, and a `STATS` line; bots take no trade-off talents (", but") unless named in `build=`; `at` starts at one
   boss's door; level, gear and potions default to what fits the dungeon; a full clear takes
   100–350 game seconds, about 15 real ones)
+- Prices against income: `godot --headless --path . -s tools/economy.gd [-- all]` (minutes of hunting for every
+  shop item, recipe and house price; money loops; `INCOME` there comes from the hunt bot's `gold_min`)
 - Record a bot run:
   `xvfb-run -a -s "-screen 0 1600x900x24" godot --path . --rendering-driver opengl3 -s tools/autoplay.gd --write-movie .tmp/rec/frame.png --fixed-fps 30 -- 40 warrior hub`
   then `ffmpeg -framerate 30 -i .tmp/rec/frame%08d.png -vf "scale=960:540:flags=neighbor" -c:v libx264 -pix_fmt yuv420p out.mp4`.
