@@ -363,7 +363,7 @@ level = 19
 [node name="Camp31" type="Node2D" parent="World"]
 position = Vector2(296.0, -824.0)
 script = ExtResource("camp")
-members = Array[PackedScene]([ExtResource("enemy_gallowcrow"), ExtResource("enemy_gallowcrow")])
+members = Array[PackedScene]([ExtResource("enemy_gallowcrow"), ExtResource("enemy_gallowcrow"), ExtResource("enemy_gallowcrow")])
 level = 19
 
 [node name="Camp32" type="Node2D" parent="World"]
@@ -381,7 +381,7 @@ level = 20
 [node name="Camp34" type="Node2D" parent="World"]
 position = Vector2(232.0, -1240.0)
 script = ExtResource("camp")
-members = Array[PackedScene]([ExtResource("enemy_strawman"), ExtResource("enemy_strawman")])
+members = Array[PackedScene]([ExtResource("enemy_strawman"), ExtResource("enemy_strawman"), ExtResource("enemy_strawman")])
 level = 20
 
 [node name="Camp35" type="Node2D" parent="World"]
@@ -393,7 +393,7 @@ level = 20
 [node name="Camp36" type="Node2D" parent="World"]
 position = Vector2(-184.0, -1464.0)
 script = ExtResource("camp")
-members = Array[PackedScene]([ExtResource("enemy_crowcaller"), ExtResource("enemy_gallowcrow")])
+members = Array[PackedScene]([ExtResource("enemy_crowcaller"), ExtResource("enemy_gallowcrow"), ExtResource("enemy_crowcaller")])
 level = 21
 
 [node name="Camp37" type="Node2D" parent="World"]
@@ -405,7 +405,7 @@ level = 21
 [node name="Camp38" type="Node2D" parent="World"]
 position = Vector2(552.0, -1400.0)
 script = ExtResource("camp")
-members = Array[PackedScene]([ExtResource("enemy_strawman"), ExtResource("enemy_strawman")])
+members = Array[PackedScene]([ExtResource("enemy_strawman"), ExtResource("enemy_strawman"), ExtResource("enemy_strawman")])
 level = 21
 
 [node name="Camp39" type="Node2D" parent="World"]
@@ -423,7 +423,7 @@ level = 22
 [node name="Camp41" type="Node2D" parent="World"]
 position = Vector2(520.0, -1752.0)
 script = ExtResource("camp")
-members = Array[PackedScene]([ExtResource("enemy_crowcaller"), ExtResource("enemy_crowcaller")])
+members = Array[PackedScene]([ExtResource("enemy_crowcaller"), ExtResource("enemy_crowcaller"), ExtResource("enemy_crowcaller")])
 level = 22
 
 [node name="Camp42" type="Node2D" parent="World"]

@@ -666,13 +666,24 @@ const GATHER: Array[Array] = [
 
 const CAMPS: Array[Dictionary] = [
 	# The Kite Isles (32-35).
-	{"cell": Vector2i(28, -5), "members": [&"kite_reaver"], "level": 32},
-	{"cell": Vector2i(57, 14), "members": [&"kite_reaver", &"kite_reaver"], "level": 32},
+	{"cell": Vector2i(28, -5), "members": [&"kite_reaver", &"gustwing"], "level": 32},
+	{
+		"cell": Vector2i(57, 14),
+		"members": [&"kite_reaver", &"kite_reaver", &"gustwing"],
+		"level": 32
+	},
 	{"cell": Vector2i(31, 31), "members": [&"gustwing", &"kite_reaver"], "level": 33},
-	{"cell": Vector2i(53, -10), "members": [&"gustwing", &"gustwing"], "level": 33},
+	{"cell": Vector2i(53, -10), "members": [&"gustwing", &"gustwing", &"kite_reaver"], "level": 33},
 	{"cell": Vector2i(14, 28), "members": [&"thistle_beetle", &"kite_reaver"], "level": 34},
 	{"cell": Vector2i(14, -10), "members": [&"thistle_beetle", &"gustwing"], "level": 34},
-	{"cell": Vector2i(-1, -6), "members": [&"windwright"], "level": 35},
+	{"cell": Vector2i(-1, -6), "members": [&"windwright", &"kite_reaver"], "level": 35},
+	# More of them on the open turf at the island's edges (history 102: the bot ran out of camps).
+	{"cell": Vector2i(-1, 23), "members": [&"thistle_beetle", &"thistle_beetle"], "level": 34},
+	{
+		"cell": Vector2i(44, 39),
+		"members": [&"kite_reaver", &"windwright", &"gustwing"],
+		"level": 35
+	},
 	{
 		"cell": Vector2i(0, 36),
 		"members": [&"thistle_beetle", &"kite_reaver", &"gustwing"],

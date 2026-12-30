@@ -179,7 +179,7 @@ lines = PackedStringArray("This stove has burned for forty years. It's a lot of 
 [node name="Camp1" type="Node2D" parent="World"]
 position = Vector2(-344.0, 328.0)
 script = ExtResource("camp")
-members = Array[PackedScene]([ExtResource("enemy_woolram"), ExtResource("enemy_woolram")])
+members = Array[PackedScene]([ExtResource("enemy_woolram"), ExtResource("enemy_woolram"), ExtResource("enemy_woolram")])
 level = 14
 
 [node name="Camp2" type="Node2D" parent="World"]
@@ -191,7 +191,7 @@ level = 14
 [node name="Camp3" type="Node2D" parent="World"]
 position = Vector2(328.0, 520.0)
 script = ExtResource("camp")
-members = Array[PackedScene]([ExtResource("enemy_woolram"), ExtResource("enemy_woolram")])
+members = Array[PackedScene]([ExtResource("enemy_woolram"), ExtResource("enemy_woolram"), ExtResource("enemy_woolram")])
 level = 14
 
 [node name="Camp4" type="Node2D" parent="World"]
@@ -209,7 +209,7 @@ level = 14
 [node name="Camp6" type="Node2D" parent="World"]
 position = Vector2(-424.0, -152.0)
 script = ExtResource("camp")
-members = Array[PackedScene]([ExtResource("enemy_woolram"), ExtResource("enemy_snowkin")])
+members = Array[PackedScene]([ExtResource("enemy_woolram"), ExtResource("enemy_snowkin"), ExtResource("enemy_woolram")])
 level = 14
 
 [node name="Camp7" type="Node2D" parent="World"]
@@ -239,7 +239,7 @@ level = 15
 [node name="Camp11" type="Node2D" parent="World"]
 position = Vector2(-408.0, 120.0)
 script = ExtResource("camp")
-members = Array[PackedScene]([ExtResource("enemy_snowkin"), ExtResource("enemy_woolram")])
+members = Array[PackedScene]([ExtResource("enemy_snowkin"), ExtResource("enemy_woolram"), ExtResource("enemy_snowkin")])
 level = 15
 
 [node name="Camp12" type="Node2D" parent="World"]
@@ -269,7 +269,7 @@ level = 16
 [node name="Camp16" type="Node2D" parent="World"]
 position = Vector2(-2040.0, 264.0)
 script = ExtResource("camp")
-members = Array[PackedScene]([ExtResource("enemy_hoarsinger"), ExtResource("enemy_woolram")])
+members = Array[PackedScene]([ExtResource("enemy_hoarsinger"), ExtResource("enemy_woolram"), ExtResource("enemy_hoarsinger")])
 level = 17
 
 [node name="Camp17" type="Node2D" parent="World"]
@@ -293,7 +293,7 @@ level = 14
 [node name="Camp20" type="Node2D" parent="World"]
 position = Vector2(-1048.0, 744.0)
 script = ExtResource("camp")
-members = Array[PackedScene]([ExtResource("enemy_snowkin"), ExtResource("enemy_snowkin")])
+members = Array[PackedScene]([ExtResource("enemy_snowkin"), ExtResource("enemy_snowkin"), ExtResource("enemy_snowkin")])
 level = 15
 
 [node name="Camp21" type="Node2D" parent="World"]

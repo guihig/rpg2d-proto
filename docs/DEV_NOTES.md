@@ -1234,6 +1234,26 @@ weak spots, and ideas not yet done. Update it when you finish a feature (alongsi
       given): warrior 681 XP a minute, druid 799, mage and rogue 903, summoner 953, ranger 978.
     - The same build varies by up to a fifth between runs (gear rolls); compare with `seed=`.
 
+102. **XP holes** (2026-12-30), plan item 4.
+    - A new baseline: every region, six classes, one 60 s hunt each (276 runs). Since history 70 (quests carry the
+      levels) the hunts pay about a third of the old tables' XP, so the holes were measured again, as minutes of
+      hunting a level (the XP to the next level over the median XP a minute).
+    - XP per camp turned out about even between regions of the same level (enemy XP by level; the later lands'
+      camps were placed by one rule, 18 a region): most holes are walking, from the region's shape and where
+      its waystone stands. Fixed by more enemies in the camps there (a third member, a copy of the first, in
+      camps of two; nothing moved): every one in Ribgate, the Skullcap and the Long Trench, every other one in
+      Blossomdeep, Pinefall and Crowgate, all of Thunderroot's, and the Skullcap's camps of one got a second.
+      The Kite Isles had only 8 camps around the town, and the bot ran out of them: two more on the open turf
+      at its edges (no more fit outside the town and the house plot) and two camps grown.
+      The Long Trench's camps name their members with short consts (`tide_layout.gd`) to stay on one line.
+    - Minutes a level, before -> after: Blossomdeep (8) 13.0 -> 11.9 (Ashen Ridge 9.9), Thunderroot (14) 17.3
+      -> 15.5 (Redstep Mesa 13.9), Pinefall (15) 21.6 -> 15.7 (Applemere 16.5), Crowgate (21) 25.5 -> 19.6 (White
+      Stair 20.6), Long Trench (27) 30.4 -> 20.6 (Mothwood 21.6), Ribgate (29) 28.7 -> 24.5 (Smokeflats 20.2), Kite
+      Isles (34) 38.5 -> 24.8 (Idle Works 20.1), the Skullcap (35) 40.5 -> 29.0 (Boilerheart 23.5; Heartpit, 38,
+      is 37). The Brass Reach is the most generous land from 29 on.
+    - One 60 s hunt from one waystone is a rough measure: the same region moves by a tenth between runs.
+    - Left: the Skerrows still have no dungeon from level 4 to 8.
+
 ## Design decisions and why
 - **Crafting** (`tools/content/craft_content.gd`):
   - Recipes make items that also drop, so crafting is a reliable path to gear, not the only
@@ -1616,16 +1636,16 @@ are from before that easing (the mage was run again: 37 s).
   mage at the Breather and the ranger at Winter need a few tries. The warrior's fights are the longest (a minute or more).
 - The Crownless Hall is harder for the ranger than history 58 says: without the Hall's own loot, two bot runs
   lost 11 and 14 tries and never beat Nobody. Life or cooldowns in `hall_content.gd` are the knobs.
-- The Rimelands: only bots have played it and the music was not heard by ear. Pinefall, Glasswater and Stormcrown still
-  pay some 15 to 35% less XP than the Marches' regions of the same level (longer walks between camps).
+- The Rimelands: only bots have played it and the music was not heard by ear. Hunting XP is near the Marches'
+  since history 102.
   Pinefall shares Thawmouth's tune, Stormcrown the White Stair's.
 - The Muster Barrow and the Crownless Hall: only bots have played them, and their music was not heard by ear.
-- The Russet Marches: only bots have played it and the music was not heard by ear. The Broken Crown pays about
-  half again as much XP as Crowgate, partly because the bot wears epic gear there. Applemere shares
+- The Russet Marches: only bots have played it and the music was not heard by ear. The Broken Crown pays the most
+  hunting XP of its levels (15 minutes a level against 16 to 20), partly because the bot wears epic gear there. Applemere shares
   Windfall's tune, the Broken Crown Bannerfield's.
-- Dungeon balance (history 85): the mage dies most (Gullet, Tombs, Kiln, Breathing Hole) and the warrior is two to three
-  times slower than the summoner from the Hall on. Older "the ranger runs dry" notes were a bot without potions.
-- The Greenmaw: its first half pays a fifth to a third less XP than regions of the same level elsewhere;
+- Dungeon balance (history 85, 101): the mage dies most (Gullet, Tombs, Kiln, Breathing Hole). Older "the ranger runs
+  dry" notes were a bot without potions.
+- The Greenmaw: Blossomdeep still pays about a sixth less hunting XP than Ashen Ridge (history 102);
   Fernreach shares the town's tune and Thunderroot shares Drumhollow's. The music was not heard by ear, no person has
   played it. The same goes for the music of its two dungeons
   and of the Kiln, which only bots have played.

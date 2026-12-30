@@ -632,16 +632,32 @@ const CAMPS: Array[Dictionary] = [
 	# Ribgate (28-31).
 	{"cell": Vector2i(38, -14), "members": [&"bonepicker"], "level": 28},
 	{"cell": Vector2i(44, 16), "members": [&"bonepicker"], "level": 28},
-	{"cell": Vector2i(17, -18), "members": [&"bonepicker", &"bonepicker"], "level": 28},
-	{"cell": Vector2i(63, 17), "members": [&"bonepicker", &"bonepicker"], "level": 28},
-	{"cell": Vector2i(74, -1), "members": [&"ribwing", &"bonepicker"], "level": 28},
-	{"cell": Vector2i(1, -5), "members": [&"ribwing", &"bonepicker"], "level": 29},
-	{"cell": Vector2i(16, -39), "members": [&"ribwing", &"ribwing"], "level": 29},
-	{"cell": Vector2i(63, -42), "members": [&"ribwing", &"ribwing"], "level": 29},
-	{"cell": Vector2i(81, -21), "members": [&"marrowtick", &"bonepicker"], "level": 29},
-	{"cell": Vector2i(26, 33), "members": [&"marrowtick", &"bonepicker"], "level": 30},
-	{"cell": Vector2i(10, 28), "members": [&"marrowtick", &"ribwing"], "level": 30},
-	{"cell": Vector2i(36, -56), "members": [&"marrowtick", &"ribwing"], "level": 30},
+	{
+		"cell": Vector2i(17, -18),
+		"members": [&"bonepicker", &"bonepicker", &"bonepicker"],
+		"level": 28
+	},
+	{
+		"cell": Vector2i(63, 17),
+		"members": [&"bonepicker", &"bonepicker", &"bonepicker"],
+		"level": 28
+	},
+	{"cell": Vector2i(74, -1), "members": [&"ribwing", &"bonepicker", &"ribwing"], "level": 28},
+	{"cell": Vector2i(1, -5), "members": [&"ribwing", &"bonepicker", &"ribwing"], "level": 29},
+	{"cell": Vector2i(16, -39), "members": [&"ribwing", &"ribwing", &"ribwing"], "level": 29},
+	{"cell": Vector2i(63, -42), "members": [&"ribwing", &"ribwing", &"ribwing"], "level": 29},
+	{
+		"cell": Vector2i(81, -21),
+		"members": [&"marrowtick", &"bonepicker", &"marrowtick"],
+		"level": 29
+	},
+	{
+		"cell": Vector2i(26, 33),
+		"members": [&"marrowtick", &"bonepicker", &"marrowtick"],
+		"level": 30
+	},
+	{"cell": Vector2i(10, 28), "members": [&"marrowtick", &"ribwing", &"marrowtick"], "level": 30},
+	{"cell": Vector2i(36, -56), "members": [&"marrowtick", &"ribwing", &"marrowtick"], "level": 30},
 	{"cell": Vector2i(90, -36), "members": [&"bonesetter"], "level": 30},
 	{"cell": Vector2i(-9, -41), "members": [&"bonesetter"], "level": 30},
 	{"cell": Vector2i(0, 42), "members": [&"marrowtick", &"bonepicker", &"ribwing"], "level": 31},
@@ -692,20 +708,40 @@ const CAMPS: Array[Dictionary] = [
 		"level": 34
 	},
 	# The Skullcap (34-37).
-	{"cell": Vector2i(84, -3), "members": [&"brow_ram"], "level": 34},
-	{"cell": Vector2i(108, -4), "members": [&"brow_ram"], "level": 34},
-	{"cell": Vector2i(89, 18), "members": [&"brow_ram", &"brow_ram"], "level": 34},
-	{"cell": Vector2i(96, -35), "members": [&"brow_ram", &"brow_ram"], "level": 34},
-	{"cell": Vector2i(69, 26), "members": [&"skullcrow", &"brow_ram"], "level": 34},
-	{"cell": Vector2i(108, 28), "members": [&"skullcrow", &"brow_ram"], "level": 35},
-	{"cell": Vector2i(124, -22), "members": [&"skullcrow", &"skullcrow"], "level": 35},
-	{"cell": Vector2i(142, 4), "members": [&"skullcrow", &"skullcrow"], "level": 35},
-	{"cell": Vector2i(145, -16), "members": [&"thoughtkeeper", &"brow_ram"], "level": 35},
-	{"cell": Vector2i(124, -55), "members": [&"thoughtkeeper", &"brow_ram"], "level": 36},
-	{"cell": Vector2i(134, 34), "members": [&"thoughtkeeper", &"skullcrow"], "level": 36},
-	{"cell": Vector2i(109, 57), "members": [&"thoughtkeeper", &"skullcrow"], "level": 36},
-	{"cell": Vector2i(152, -35), "members": [&"skullwarden"], "level": 36},
-	{"cell": Vector2i(143, -52), "members": [&"skullwarden"], "level": 36},
+	{"cell": Vector2i(84, -3), "members": [&"brow_ram", &"brow_ram"], "level": 34},
+	{"cell": Vector2i(108, -4), "members": [&"brow_ram", &"brow_ram"], "level": 34},
+	{"cell": Vector2i(89, 18), "members": [&"brow_ram", &"brow_ram", &"brow_ram"], "level": 34},
+	{"cell": Vector2i(96, -35), "members": [&"brow_ram", &"brow_ram", &"brow_ram"], "level": 34},
+	{"cell": Vector2i(69, 26), "members": [&"skullcrow", &"brow_ram", &"skullcrow"], "level": 34},
+	{"cell": Vector2i(108, 28), "members": [&"skullcrow", &"brow_ram", &"skullcrow"], "level": 35},
+	{
+		"cell": Vector2i(124, -22),
+		"members": [&"skullcrow", &"skullcrow", &"skullcrow"],
+		"level": 35
+	},
+	{"cell": Vector2i(142, 4), "members": [&"skullcrow", &"skullcrow", &"skullcrow"], "level": 35},
+	{
+		"cell": Vector2i(145, -16),
+		"members": [&"thoughtkeeper", &"brow_ram", &"thoughtkeeper"],
+		"level": 35
+	},
+	{
+		"cell": Vector2i(124, -55),
+		"members": [&"thoughtkeeper", &"brow_ram", &"thoughtkeeper"],
+		"level": 36
+	},
+	{
+		"cell": Vector2i(134, 34),
+		"members": [&"thoughtkeeper", &"skullcrow", &"thoughtkeeper"],
+		"level": 36
+	},
+	{
+		"cell": Vector2i(109, 57),
+		"members": [&"thoughtkeeper", &"skullcrow", &"thoughtkeeper"],
+		"level": 36
+	},
+	{"cell": Vector2i(152, -35), "members": [&"skullwarden", &"skullwarden"], "level": 36},
+	{"cell": Vector2i(143, -52), "members": [&"skullwarden", &"skullwarden"], "level": 36},
 	{
 		"cell": Vector2i(129, 61),
 		"members": [&"thoughtkeeper", &"brow_ram", &"skullcrow"],

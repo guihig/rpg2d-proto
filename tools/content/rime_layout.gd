@@ -674,26 +674,30 @@ const GATHER: Array[Array] = [
 
 const CAMPS: Array[Dictionary] = [
 	# Pinefall (14–17).
-	{"cell": Vector2i(-22, 20), "members": [&"woolram", &"woolram"], "level": 14},
+	{"cell": Vector2i(-22, 20), "members": [&"woolram", &"woolram", &"woolram"], "level": 14},
 	{"cell": Vector2i(-6, 28), "members": [&"woolram", &"woolram"], "level": 14},
-	{"cell": Vector2i(20, 32), "members": [&"woolram", &"woolram"], "level": 14},
+	{"cell": Vector2i(20, 32), "members": [&"woolram", &"woolram", &"woolram"], "level": 14},
 	{"cell": Vector2i(-30, 40), "members": [&"snowkin", &"woolram"], "level": 14},
 	{"cell": Vector2i(4, -26), "members": [&"woolram"], "level": 14},
-	{"cell": Vector2i(-27, -10), "members": [&"woolram", &"snowkin"], "level": 14},
+	{"cell": Vector2i(-27, -10), "members": [&"woolram", &"snowkin", &"woolram"], "level": 14},
 	{"cell": Vector2i(-34, 60), "members": [&"snowkin", &"snowkin"], "level": 15},
 	{"cell": Vector2i(-66, 22), "members": [&"woolram", &"snowkin", &"snowkin"], "level": 15},
 	{"cell": Vector2i(-78, 44), "members": [&"snowkin", &"snowkin", &"snowkin"], "level": 15},
 	{"cell": Vector2i(-52, 42), "members": [&"snowkin", &"woolram", &"snowkin"], "level": 15},
-	{"cell": Vector2i(-26, 7), "members": [&"snowkin", &"woolram"], "level": 15},
+	{"cell": Vector2i(-26, 7), "members": [&"snowkin", &"woolram", &"snowkin"], "level": 15},
 	{"cell": Vector2i(-96, 46), "members": [&"hoarsinger", &"snowkin", &"snowkin"], "level": 16},
 	{"cell": Vector2i(-120, 40), "members": [&"hoarsinger", &"woolram"], "level": 16},
 	{"cell": Vector2i(-104, 26), "members": [&"hoarsinger", &"snowkin", &"woolram"], "level": 16},
 	{"cell": Vector2i(-146, 36), "members": [&"hoarsinger", &"snowkin", &"snowkin"], "level": 16},
-	{"cell": Vector2i(-128, 16), "members": [&"hoarsinger", &"woolram"], "level": 17},
+	{
+		"cell": Vector2i(-128, 16),
+		"members": [&"hoarsinger", &"woolram", &"hoarsinger"],
+		"level": 17
+	},
 	{"cell": Vector2i(-104, 8), "members": [&"hoarsinger", &"woolram", &"snowkin"], "level": 17},
 	{"cell": Vector2i(-42, 37), "members": [&"woolram", &"snowkin", &"snowkin"], "level": 15},
 	{"cell": Vector2i(-18, 30), "members": [&"woolram", &"woolram"], "level": 14},
-	{"cell": Vector2i(-66, 46), "members": [&"snowkin", &"snowkin"], "level": 15},
+	{"cell": Vector2i(-66, 46), "members": [&"snowkin", &"snowkin", &"snowkin"], "level": 15},
 	{"cell": Vector2i(-92, 26), "members": [&"hoarsinger", &"woolram"], "level": 16},
 	# Glasswater (17–20).
 	{"cell": Vector2i(-24, -36), "members": [&"floetusk"], "level": 17},

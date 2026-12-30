@@ -199,61 +199,61 @@ level = 28
 [node name="Camp3" type="Node2D" parent="World"]
 position = Vector2(280.0, -280.0)
 script = ExtResource("camp")
-members = Array[PackedScene]([ExtResource("enemy_bonepicker"), ExtResource("enemy_bonepicker")])
+members = Array[PackedScene]([ExtResource("enemy_bonepicker"), ExtResource("enemy_bonepicker"), ExtResource("enemy_bonepicker")])
 level = 28
 
 [node name="Camp4" type="Node2D" parent="World"]
 position = Vector2(1016.0, 280.0)
 script = ExtResource("camp")
-members = Array[PackedScene]([ExtResource("enemy_bonepicker"), ExtResource("enemy_bonepicker")])
+members = Array[PackedScene]([ExtResource("enemy_bonepicker"), ExtResource("enemy_bonepicker"), ExtResource("enemy_bonepicker")])
 level = 28
 
 [node name="Camp5" type="Node2D" parent="World"]
 position = Vector2(1192.0, -8.0)
 script = ExtResource("camp")
-members = Array[PackedScene]([ExtResource("enemy_ribwing"), ExtResource("enemy_bonepicker")])
+members = Array[PackedScene]([ExtResource("enemy_ribwing"), ExtResource("enemy_bonepicker"), ExtResource("enemy_ribwing")])
 level = 28
 
 [node name="Camp6" type="Node2D" parent="World"]
 position = Vector2(24.0, -72.0)
 script = ExtResource("camp")
-members = Array[PackedScene]([ExtResource("enemy_ribwing"), ExtResource("enemy_bonepicker")])
+members = Array[PackedScene]([ExtResource("enemy_ribwing"), ExtResource("enemy_bonepicker"), ExtResource("enemy_ribwing")])
 level = 29
 
 [node name="Camp7" type="Node2D" parent="World"]
 position = Vector2(264.0, -616.0)
 script = ExtResource("camp")
-members = Array[PackedScene]([ExtResource("enemy_ribwing"), ExtResource("enemy_ribwing")])
+members = Array[PackedScene]([ExtResource("enemy_ribwing"), ExtResource("enemy_ribwing"), ExtResource("enemy_ribwing")])
 level = 29
 
 [node name="Camp8" type="Node2D" parent="World"]
 position = Vector2(1016.0, -664.0)
 script = ExtResource("camp")
-members = Array[PackedScene]([ExtResource("enemy_ribwing"), ExtResource("enemy_ribwing")])
+members = Array[PackedScene]([ExtResource("enemy_ribwing"), ExtResource("enemy_ribwing"), ExtResource("enemy_ribwing")])
 level = 29
 
 [node name="Camp9" type="Node2D" parent="World"]
 position = Vector2(1304.0, -328.0)
 script = ExtResource("camp")
-members = Array[PackedScene]([ExtResource("enemy_marrowtick"), ExtResource("enemy_bonepicker")])
+members = Array[PackedScene]([ExtResource("enemy_marrowtick"), ExtResource("enemy_bonepicker"), ExtResource("enemy_marrowtick")])
 level = 29
 
 [node name="Camp10" type="Node2D" parent="World"]
 position = Vector2(424.0, 536.0)
 script = ExtResource("camp")
-members = Array[PackedScene]([ExtResource("enemy_marrowtick"), ExtResource("enemy_bonepicker")])
+members = Array[PackedScene]([ExtResource("enemy_marrowtick"), ExtResource("enemy_bonepicker"), ExtResource("enemy_marrowtick")])
 level = 30
 
 [node name="Camp11" type="Node2D" parent="World"]
 position = Vector2(168.0, 456.0)
 script = ExtResource("camp")
-members = Array[PackedScene]([ExtResource("enemy_marrowtick"), ExtResource("enemy_ribwing")])
+members = Array[PackedScene]([ExtResource("enemy_marrowtick"), ExtResource("enemy_ribwing"), ExtResource("enemy_marrowtick")])
 level = 30
 
 [node name="Camp12" type="Node2D" parent="World"]
 position = Vector2(584.0, -888.0)
 script = ExtResource("camp")
-members = Array[PackedScene]([ExtResource("enemy_marrowtick"), ExtResource("enemy_ribwing")])
+members = Array[PackedScene]([ExtResource("enemy_marrowtick"), ExtResource("enemy_ribwing"), ExtResource("enemy_marrowtick")])
 level = 30
 
 [node name="Camp13" type="Node2D" parent="World"]
@@ -403,85 +403,85 @@ level = 34
 [node name="Camp37" type="Node2D" parent="World"]
 position = Vector2(1352.0, -40.0)
 script = ExtResource("camp")
-members = Array[PackedScene]([ExtResource("enemy_brow_ram")])
+members = Array[PackedScene]([ExtResource("enemy_brow_ram"), ExtResource("enemy_brow_ram")])
 level = 34
 
 [node name="Camp38" type="Node2D" parent="World"]
 position = Vector2(1736.0, -56.0)
 script = ExtResource("camp")
-members = Array[PackedScene]([ExtResource("enemy_brow_ram")])
+members = Array[PackedScene]([ExtResource("enemy_brow_ram"), ExtResource("enemy_brow_ram")])
 level = 34
 
 [node name="Camp39" type="Node2D" parent="World"]
 position = Vector2(1432.0, 296.0)
 script = ExtResource("camp")
-members = Array[PackedScene]([ExtResource("enemy_brow_ram"), ExtResource("enemy_brow_ram")])
+members = Array[PackedScene]([ExtResource("enemy_brow_ram"), ExtResource("enemy_brow_ram"), ExtResource("enemy_brow_ram")])
 level = 34
 
 [node name="Camp40" type="Node2D" parent="World"]
 position = Vector2(1544.0, -552.0)
 script = ExtResource("camp")
-members = Array[PackedScene]([ExtResource("enemy_brow_ram"), ExtResource("enemy_brow_ram")])
+members = Array[PackedScene]([ExtResource("enemy_brow_ram"), ExtResource("enemy_brow_ram"), ExtResource("enemy_brow_ram")])
 level = 34
 
 [node name="Camp41" type="Node2D" parent="World"]
 position = Vector2(1112.0, 424.0)
 script = ExtResource("camp")
-members = Array[PackedScene]([ExtResource("enemy_skullcrow"), ExtResource("enemy_brow_ram")])
+members = Array[PackedScene]([ExtResource("enemy_skullcrow"), ExtResource("enemy_brow_ram"), ExtResource("enemy_skullcrow")])
 level = 34
 
 [node name="Camp42" type="Node2D" parent="World"]
 position = Vector2(1736.0, 456.0)
 script = ExtResource("camp")
-members = Array[PackedScene]([ExtResource("enemy_skullcrow"), ExtResource("enemy_brow_ram")])
+members = Array[PackedScene]([ExtResource("enemy_skullcrow"), ExtResource("enemy_brow_ram"), ExtResource("enemy_skullcrow")])
 level = 35
 
 [node name="Camp43" type="Node2D" parent="World"]
 position = Vector2(1992.0, -344.0)
 script = ExtResource("camp")
-members = Array[PackedScene]([ExtResource("enemy_skullcrow"), ExtResource("enemy_skullcrow")])
+members = Array[PackedScene]([ExtResource("enemy_skullcrow"), ExtResource("enemy_skullcrow"), ExtResource("enemy_skullcrow")])
 level = 35
 
 [node name="Camp44" type="Node2D" parent="World"]
 position = Vector2(2280.0, 72.0)
 script = ExtResource("camp")
-members = Array[PackedScene]([ExtResource("enemy_skullcrow"), ExtResource("enemy_skullcrow")])
+members = Array[PackedScene]([ExtResource("enemy_skullcrow"), ExtResource("enemy_skullcrow"), ExtResource("enemy_skullcrow")])
 level = 35
 
 [node name="Camp45" type="Node2D" parent="World"]
 position = Vector2(2328.0, -248.0)
 script = ExtResource("camp")
-members = Array[PackedScene]([ExtResource("enemy_thoughtkeeper"), ExtResource("enemy_brow_ram")])
+members = Array[PackedScene]([ExtResource("enemy_thoughtkeeper"), ExtResource("enemy_brow_ram"), ExtResource("enemy_thoughtkeeper")])
 level = 35
 
 [node name="Camp46" type="Node2D" parent="World"]
 position = Vector2(1992.0, -872.0)
 script = ExtResource("camp")
-members = Array[PackedScene]([ExtResource("enemy_thoughtkeeper"), ExtResource("enemy_brow_ram")])
+members = Array[PackedScene]([ExtResource("enemy_thoughtkeeper"), ExtResource("enemy_brow_ram"), ExtResource("enemy_thoughtkeeper")])
 level = 36
 
 [node name="Camp47" type="Node2D" parent="World"]
 position = Vector2(2152.0, 552.0)
 script = ExtResource("camp")
-members = Array[PackedScene]([ExtResource("enemy_thoughtkeeper"), ExtResource("enemy_skullcrow")])
+members = Array[PackedScene]([ExtResource("enemy_thoughtkeeper"), ExtResource("enemy_skullcrow"), ExtResource("enemy_thoughtkeeper")])
 level = 36
 
 [node name="Camp48" type="Node2D" parent="World"]
 position = Vector2(1752.0, 920.0)
 script = ExtResource("camp")
-members = Array[PackedScene]([ExtResource("enemy_thoughtkeeper"), ExtResource("enemy_skullcrow")])
+members = Array[PackedScene]([ExtResource("enemy_thoughtkeeper"), ExtResource("enemy_skullcrow"), ExtResource("enemy_thoughtkeeper")])
 level = 36
 
 [node name="Camp49" type="Node2D" parent="World"]
 position = Vector2(2440.0, -552.0)
 script = ExtResource("camp")
-members = Array[PackedScene]([ExtResource("enemy_skullwarden")])
+members = Array[PackedScene]([ExtResource("enemy_skullwarden"), ExtResource("enemy_skullwarden")])
 level = 36
 
 [node name="Camp50" type="Node2D" parent="World"]
 position = Vector2(2296.0, -824.0)
 script = ExtResource("camp")
-members = Array[PackedScene]([ExtResource("enemy_skullwarden")])
+members = Array[PackedScene]([ExtResource("enemy_skullwarden"), ExtResource("enemy_skullwarden")])
 level = 36
 
 [node name="Camp51" type="Node2D" parent="World"]
