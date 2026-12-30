@@ -467,7 +467,7 @@ static func _bark_robe() -> Dictionary:
 		"sleeve": "nml",
 		"sleeve_width": 2.6,
 		"parts":
-		[PuppetParts.robe("nml", 9.0), _band(Rect2(15.5, 28, 1.2, 13), "n", {"flat": true})],
+		[PuppetParts.robe("nml", 9.0), _band(Rect2(15.5, 28, 1.2, 13), "G", {"flat": true})],
 	}
 
 
@@ -497,7 +497,7 @@ static func _smith_apron() -> Dictionary:
 		"npc": true,
 		"sleeve": PuppetParts.SKIN,
 		"sleeve_width": 3.0,
-		"parts": [PuppetParts.tunic("123", 38.5, 8.5), _band(Rect2(11, 27, 10, 13), "nml")],
+		"parts": [PuppetParts.tunic("234", 38.5, 8.5), _band(Rect2(11, 27, 10, 13), "nml")],
 	}
 
 

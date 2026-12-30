@@ -37,7 +37,7 @@ const BAKED: Array[Array] = [
 	],
 	[
 		"druid",
-		[3, 1, 4, 2, 2],
+		[3, 0, 4, 2, 2],
 		[&"antler_crown", &"moss_mantle", &"bark_robe", &"travel_trousers", &"leather_boots"]
 	],
 	[
@@ -45,7 +45,7 @@ const BAKED: Array[Array] = [
 		[1, 0, 0, 0, 3],
 		[&"merchant_cap", &"merchant_apron", &"travel_trousers", &"leather_boots"]
 	],
-	["smith", [2, 5, 3, 0, 3], [&"smith_apron", &"dark_trousers", &"leather_boots"]],
+	["smith", [1, 0, 1, 0, 3], [&"smith_apron", &"dark_trousers", &"leather_boots"]],
 	["elder", [0, 2, 4, 0, 1], [&"elder_shawl", &"elder_dress", &"soft_shoes"]],
 	[
 		"scout",

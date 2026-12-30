@@ -1201,6 +1201,14 @@ weak spots, and ideas not yet done. Update it when you finish a feature (alongsi
       its paws swung ±30 px and it hopped 10 px (an 83 px wide side view). Now it steps by `stride`.
     - Every dungeon's last boss is as tall as or taller than its lieutenants; the rest looked right.
 
+100. **Druid and smith looks** (2026-12-29), plan item 3.
+    - Both prebaked rows (class portrait and townsfolk) were one brown mass. The druid's long grey hair
+      covered its whole body; now short grey hair, so the face, the moss mantle and the robe show, and the
+      bark robe's middle seam is a green vine (`GearLooks._bark_robe`, also on the herbalist). The class's
+      `default_appearance` in `data/classes/druid.tres` follows `ArtPuppets.BAKED`.
+    - The smith was bald with bronze skin and bare arms over a brown apron: now warm skin, short black hair
+      and a moustache, and an iron-grey shirt under the apron (`_smith_apron`).
+
 ## Design decisions and why
 - **Crafting** (`tools/content/craft_content.gd`):
   - Recipes make items that also drop, so crafting is a reliable path to gear, not the only
@@ -1656,7 +1664,6 @@ are from before that easing (the mage was run again: 37 s).
   remember being picked across a reload.
 - A "transmog"-style look override; accessory slots; affixes that suit the
   weapon (a wand can roll attack).
-- Druid and smith prebaked looks are a bit uniformly brown.
 - Open world: the plateau edge could read more clearly from the sides.
 - Day/night follow-ups: fireflies or stars; night-only drops or quests beyond Wren's.
 - Living world follow-ups: patrols that cross between zones or visit outposts; a bigger

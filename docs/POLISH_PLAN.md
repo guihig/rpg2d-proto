@@ -92,7 +92,8 @@ and the ranger bot never had potions. The bag fix was the bot's (it wore no bags
 - [x] **Boss sizes:** the Thunder Ram is the smallest of the Stormloft's three; check every dungeon's
   bosses side by side (`assets/sprites/bosses/`) for ones that read too small for their role.
   Done (history 99): the Thunder Ram, Gnawjaw and the Last Spark drawn bigger (`BossCanvas.grow`).
-- [ ] **Druid and smith looks** are uniformly brown (known).
+- [x] **Druid and smith looks** are uniformly brown (known).
+  Done (history 100): short hair for the druid, a vine belt; black hair, moustache and a grey shirt for the smith.
 - [ ] Attack effects: skill-specific hit effects (bursts reuse the plain projectile look); glowing
   shots that light the floor.
 

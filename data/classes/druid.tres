@@ -55,7 +55,7 @@ default_appearance = {
 "eyes": 2,
 "face": 2,
 "hair_color": 4,
-"hair_style": 1,
+"hair_style": 0,
 "skin": 3
 }
 base_stats = SubResource("Resource_3sct8")
