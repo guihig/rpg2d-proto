@@ -111,11 +111,12 @@ func _facet(c: BossCanvas, o: BossPose) -> void:
 
 ## A hound made of the last coal of the fire that fell. It has never once sat down.
 func _spark(c: BossCanvas, o: BossPose) -> void:
-	c.bob = o.bob + absf(sin(o.phase * 2.0)) * 2.0 * o.stride + o.raise * 4.0
+	c.grow = 1.25
+	c.bob = o.bob + absf(sin(o.phase * 2.0)) * 0.4 * o.stride + o.raise * 4.0
 	c.lean = o.lean + o.rush * 3.0
 	c.turn = 0.5
 	c.disc(Vector2(20.0, 10.0), "Kp")
-	var stride: float = sin(o.phase * 2.0) * 6.0 * (o.stride + o.rush)
+	var stride: float = sin(o.phase * 2.0) * (o.stride + o.rush * 6.0)
 	for front: int in [-1, 1]:
 		for side: int in [-1, 1]:
 			var hip: Vector3 = Vector3(side * 6.0, 16, front * 11.0)

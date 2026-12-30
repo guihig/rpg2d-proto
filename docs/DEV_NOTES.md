@@ -1190,6 +1190,16 @@ weak spots, and ideas not yet done. Update it when you finish a feature (alongsi
       hanging out. Tiles in atlas row 33 (`art_outdoor._underside`: depth × ends, the profile repeats every
       tile so neighbours meet and narrows to a point at an end). Only lands whose `SEA_ROW` is the sky.
     - Stepped (diagonal) edges come out as a row of points rather than one face; it reads as crags.
+99. **Boss sizes** (2026-12-29), plan item 3.
+    - Measured every boss's standing frame (painted pixels) and put each dungeon's side by side. Three read
+      too small for their place: the Thunder Ram (1126 px against its siblings' 1700), Gnawjaw (940, the
+      smallest boss of all, beside the Burrows' Overburden at 2200) and Noonfall's Last Spark (872).
+    - `BossCanvas.grow` scales a whole model about its feet (positions and radii) without touching its
+      numbers; set it first thing in a model. The Ram is drawn at 1.3 (now 1844 px), Gnawjaw and the Last
+      Spark at 1.25 (1412 and 1328). `TOPS` updated (43 → 32, 25 → 16, 42 → 31).
+    - The Last Spark's model read `BossPose.stride` (pixels, 5 when walking) as a 0-1 factor times 6, so
+      its paws swung ±30 px and it hopped 10 px (an 83 px wide side view). Now it steps by `stride`.
+    - Every dungeon's last boss is as tall as or taller than its lieutenants; the rest looked right.
 
 ## Design decisions and why
 - **Crafting** (`tools/content/craft_content.gd`):

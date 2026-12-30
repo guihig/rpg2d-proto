@@ -87,6 +87,7 @@ func _gale(c: BossCanvas, o: BossPose) -> void:
 ## A storm goat that took a bolt between the horns and came down the stair made of cloud. Its
 ## horns are curls of lightning; it paws the boards and lowers its head before it charges.
 func _ram(c: BossCanvas, o: BossPose) -> void:
+	c.grow = 1.3
 	c.bob = o.bob * 0.5
 	c.lean = o.lean * 0.5 + o.rush * 3.0 + o.thrust * 1.5
 	c.turn = 0.5

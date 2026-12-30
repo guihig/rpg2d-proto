@@ -60,6 +60,7 @@ Soul** (colorful chibi heroes with bold class silhouettes).
   always agree. `BossPose` turns a frame into pose numbers (arms, feet, lean, jaw). In a model
   (0,0,0) is the ground under it, x+ its own left, y+ up, z+ forward. Sheet layout: `BossSheet`
   (one file per boss, 96×96 cells, 37 frames, three rows: front, side, back); check that a pose stays inside its cell.
+  To draw a model bigger, set `c.grow` (scale about the feet) at the top of it rather than changing its numbers.
 - The hound and treant are drawn like enemies (`enemies/companions.txt`) into `companions.png`.
   Never scale sprites by fractions; prefer drawing bigger over scaling.
 - **Items:** weapons stand upright, point up (the player's swing rotates the icon). Recolors

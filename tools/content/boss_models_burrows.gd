@@ -34,6 +34,7 @@ func draw(id: StringName, c: BossCanvas, o: BossPose) -> bool:
 
 ## A mole as big as a cart: tusks in front, a miner's lamp strapped on its back.
 func _gnawjaw(c: BossCanvas, o: BossPose) -> void:
+	c.grow = 1.25
 	var rear: float = o.raise * 9.0 + o.cast * 5.0  # stands up on its hind legs
 	var head: Vector3 = Vector3(0, 12.0 + rear - o.smash * 3.0 - o.rush * 2.0, 10.0 - rear * 0.4)
 	head.z += o.smash * 4.0 + o.rush * 3.0 + o.thrust * 2.0

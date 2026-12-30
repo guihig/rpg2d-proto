@@ -89,8 +89,9 @@ and the ranger bot never had potions. The bag fix was the bot's (it wore no bags
   Done (history 97): a sunshade gilt tree for Zenith, a clustered birch for the Open Blue.
 - [x] **Skyfold island edges** read as lake shores: draw the rock underside below the edge.
   Done (history 98).
-- [ ] **Boss sizes:** the Thunder Ram is the smallest of the Stormloft's three; check every dungeon's
+- [x] **Boss sizes:** the Thunder Ram is the smallest of the Stormloft's three; check every dungeon's
   bosses side by side (`assets/sprites/bosses/`) for ones that read too small for their role.
+  Done (history 99): the Thunder Ram, Gnawjaw and the Last Spark drawn bigger (`BossCanvas.grow`).
 - [ ] **Druid and smith looks** are uniformly brown (known).
 - [ ] Attack effects: skill-specific hit effects (bursts reuse the plain projectile look); glowing
   shots that light the floor.

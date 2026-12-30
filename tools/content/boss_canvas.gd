@@ -29,6 +29,9 @@ var bob: float = 0.0
 var turn: float = 0.0
 ## Moves the whole boss (jumps, lunges).
 var shift: Vector3 = Vector3.ZERO
+## Scales the whole boss about its feet, so a model can be drawn bigger without changing
+## its numbers.
+var grow: float = 1.0
 
 var _size: int
 var _foot: Vector2
@@ -51,6 +54,7 @@ func begin(new_view: int, foot: int) -> void:
 	bob = 0.0
 	turn = 0.0
 	shift = Vector3.ZERO
+	grow = 1.0
 	_foot = Vector2(_size / 2.0, foot)
 	_depth = PackedFloat32Array()
 	_depth.resize(_size * _size)
@@ -63,6 +67,7 @@ func begin(new_view: int, foot: int) -> void:
 
 ## An egg with radii `r`. `glows`: lit from inside (light in the middle).
 func ball(at: Vector3, r: Vector3, ramp: String, glows: bool = false) -> void:
+	r *= grow
 	var c: Vector3 = _project(at)
 	var seen: Vector2 = _seen(r)
 	var a: float = seen.x
@@ -85,6 +90,8 @@ func ball(at: Vector3, r: Vector3, ramp: String, glows: bool = false) -> void:
 
 ## A round bar from `a` to `b`, `ra` and `rb` thick at its ends.
 func limb(a: Vector3, b: Vector3, ra: float, rb: float, ramp: String, glows: bool = false) -> void:
+	ra *= grow
+	rb *= grow
 	var p: Vector3 = _project(a)
 	var q: Vector3 = _project(b)
 	var id: int = _ramp_id(ramp)
@@ -119,6 +126,8 @@ func limb(a: Vector3, b: Vector3, ra: float, rb: float, ramp: String, glows: boo
 func cone(
 	at: Vector3, height: float, low: Vector2, high: Vector2, ramp: String, more: Dictionary = {}
 ) -> void:
+	low *= grow
+	high *= grow
 	var bottom: Vector3 = _project(at)
 	var top: Vector3 = _project(at + Vector3(0, height, 0) + more.get("tip", Vector3.ZERO))
 	var side: bool = view == SIDE
@@ -170,6 +179,7 @@ func cone(
 
 ## A block with half sizes `half`: a front face and a lighter top.
 func box(at: Vector3, half: Vector3, ramp: String) -> void:
+	half *= grow
 	var c: Vector3 = _project(at)
 	var seen: Vector2 = _seen(half)
 	var a: float = seen.x
@@ -213,6 +223,7 @@ func stamp(rows: Array[String], at: Vector3, views: Array[int], over: float = 4.
 
 ## A flat round pool on the ground, under everything else there.
 func disc(radius: Vector2, ramp: String) -> void:
+	radius *= grow
 	var c: Vector3 = _project(Vector3.ZERO)
 	var a: float = radius.y if view == SIDE else radius.x
 	var b: float = (radius.x if view == SIDE else radius.y) * 0.42
@@ -259,6 +270,7 @@ func _is_behind(x: int, y: int, depth: float) -> bool:
 
 ## Screen x, y and closeness (z) of a point of the boss.
 func _project(p: Vector3) -> Vector3:
+	p *= grow
 	var high: float = p.y / 40.0
 	p += Vector3(sway * high, bob * clampf(p.y / 14.0, 0.0, 1.0), lean * high) + shift
 	var across: float = p.x
