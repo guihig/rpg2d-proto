@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_lul4d"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_a8m6y"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="3_1i2ex"]
+
+[sub_resource type="Resource" id="Resource_j15jv"]
+script = ExtResource("1_lul4d")
+target = &"bundled_night"
+count = 4
+label = "Tied-up nights cut open"
+
+[sub_resource type="Resource" id="Resource_0prge"]
+script = ExtResource("1_lul4d")
+target = &"nightcap"
+count = 10
+label = "Nightcaps sent to bed"
+
+[resource]
+script = ExtResource("3_1i2ex")
+id = &"nights_1_bundles"
+title = "Loose Ends"
+giver = "Stargazer Ione Farrow"
+objectives = Array[ExtResource("1_lul4d")]([SubResource("Resource_j15jv"), SubResource("Resource_0prge")])
+offer_lines = PackedStringArray("A night is meant to be used the day it\'s made. These have been tied up for a century.", "Things grow in them. Little things in caps. They bite, and they will not go to bed.", "Cut four of the bundles and see to ten nightcaps. I have only the one good lens left.")
+reminder_lines = PackedStringArray("There are bundles in the Folded Nights, west, and the Star Store, east, and further on.")
+complete_lines = PackedStringArray("Ten! Pin has kept one. It lives in the boot. I\'m told its name is Gerald.")
+reward_gold = 3200
+reward_xp = 12500
+reward_gear_rarity = 2
+reward_gear_tier = 6

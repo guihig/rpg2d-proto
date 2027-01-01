@@ -1,0 +1,98 @@
+[gd_resource type="Resource" script_class="BossData" format=3]
+
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="1_np6l3"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_sykd0"]
+[ext_resource type="Resource" path="res://data/patterns/night_stars.tres" id="3_jt78d"]
+[ext_resource type="Resource" path="res://data/patterns/sig_hundredth_night_bloom.tres" id="3_jw5tq"]
+[ext_resource type="Resource" path="res://data/patterns/sig_hundredth_night_wall.tres" id="4_efbqg"]
+[ext_resource type="Resource" path="res://data/loot_tables/hundredth_night.tres" id="4_jw5tq"]
+[ext_resource type="Resource" path="res://data/patterns/night_falls.tres" id="5_efbqg"]
+[ext_resource type="Resource" path="res://data/patterns/sig_hundredth_night_sweep.tres" id="5_m0cv0"]
+[ext_resource type="Script" path="res://src/entities/enemies/boss/boss_data.gd" id="6_m0cv0"]
+[ext_resource type="Resource" path="res://data/patterns/night_turning.tres" id="7_m4ps5"]
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="8_83xs0"]
+
+[sub_resource type="Resource" id="Resource_m4ps5"]
+script = ExtResource("1_np6l3")
+id = &"hundredth_night_bloom"
+display_name = "A Hundred Stars"
+kind = 3
+cast_time = 0.7
+interruptible = false
+
+[sub_resource type="Resource" id="Resource_83xs0"]
+script = ExtResource("1_np6l3")
+id = &"hundredth_night_wall"
+display_name = "The Gate Shuts"
+kind = 3
+cast_time = 0.7
+interruptible = false
+
+[sub_resource type="Resource" id="Resource_mhxft"]
+script = ExtResource("1_np6l3")
+id = &"hundredth_night_sweep"
+display_name = "Shooting Stars"
+kind = 3
+cast_time = 0.7
+interruptible = false
+
+[sub_resource type="Resource" id="Resource_t8eam"]
+script = ExtResource("8_83xs0")
+max_hp = 126000
+attack = 28
+defense = 30
+move_speed = 28.0
+crit_chance = 0.0
+
+[resource]
+script = ExtResource("6_m0cv0")
+title = "The Hundredth Night"
+phase_thresholds = PackedFloat32Array(0.66, 0.33)
+phase_attacks = Array[PackedStringArray]([PackedStringArray("ring", "bloom", "fan", "hazard", "slam"), PackedStringArray("spiral", "bloom", "summon", "wall", "hazard", "ring", "slam", "fan"), PackedStringArray("hazard", "bloom", "spiral", "wall", "ring", "sweep", "summon", "fan", "slam")])
+phase_cooldowns = PackedFloat32Array(1.008, 0.828, 0.684)
+phase_speed_bonus = PackedFloat32Array(0, 0.1, 0.2)
+casts = Dictionary[StringName, ExtResource("1_np6l3")]({
+&"bloom": SubResource("Resource_m4ps5"),
+&"sweep": SubResource("Resource_mhxft"),
+&"wall": SubResource("Resource_83xs0")
+})
+combo = PackedInt32Array(1, 2, 3)
+strafe = PackedFloat32Array(0, 0.45, 0.6)
+last_stand_below = 0.15
+armor_share = 0.5
+fan_pattern = ExtResource("3_jt78d")
+ring_pattern = ExtResource("5_efbqg")
+spiral_pattern = ExtResource("7_m4ps5")
+extra_patterns = Dictionary[StringName, ExtResource("2_sykd0")]({
+&"bloom": ExtResource("3_jw5tq"),
+&"sweep": ExtResource("5_m0cv0"),
+&"wall": ExtResource("4_efbqg")
+})
+slam_radius = 62.0
+slam_damage = 42
+slam_windup = 0.9
+charge_speed = 240.0
+charge_windup = 0.75
+charge_time = 0.5
+charge_damage = 38
+summon_scene = "res://src/entities/enemies/nightcap.tscn"
+summon_count = 1
+max_adds = 2
+hazard_count = 6
+hazard_lasts = 2.0
+hazard_slow = 0.3
+hazard_damage = 24
+hazard_spread = 88.0
+hazard_tint = Color(0.72, 0.66, 1, 1)
+hazard_region = Rect2(416, 3248, 32, 32)
+id = &"hundredth_night"
+display_name = "The Hundredth Night"
+stats = SubResource("Resource_t8eam")
+xp = 3430
+skill_xp_scale = 0.25
+level = 47
+loot_table = ExtResource("4_jw5tq")
+gold_min = 1120
+gold_max = 1600
+aggro_range = 400.0
+leash_range = 9999.0

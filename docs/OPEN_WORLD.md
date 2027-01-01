@@ -82,7 +82,7 @@ two lands. Each land is one seamless map with its own towns, enemies, music and 
 | Duskmere, no sun | 22–32 | Lanternless Shore 22–25, Mothwood 25–28, the Shatterfields 28–31, the Quiet 30–32 | built, with the Chrysalis (26–27), Noonfall (29–30) and the Last Lantern raid (33) |
 | Brass Reach, a machine city | 25–37 | Cogwater 25–28, Smokeflats 28–31, the Idle Works 31–34, Boilerheart 34–37 | built (tier 5 gear starts here); the Assembly (33–34) and the Firebox (36–37) built |
 | Giantsfall, a giant's bones | 28–40 | Ribgate 28–31, Marrowmoor 31–34, the Skullcap 34–37, Heartpit 37–40 | built (more tier 5 gear, skyiron), the Marrow Well (35–36), Behind the Eye (38–39), the Beating Dark raid (39–40) |
-| Skyfold, floating islands | 32–50 | Kite Isles 32–35, the Cloud Gardens 35–38, Tempest Stair 39–42, Zenith 43–46, the Open Blue 47–50 | built (the first tier 6 gear, zephyrite, cloud shadows), the Stormloft (42–43); a second dungeon and the Eye of the Storm to come |
+| Skyfold, floating islands | 32–50 | Kite Isles 32–35, the Cloud Gardens 35–38, Tempest Stair 39–42, Zenith 43–46, the Open Blue 47–50 | built (the first tier 6 gear, zephyrite, cloud shadows), the Stormloft (42–43) and the Hundred Nights (46–47); the Eye of the Storm to come |
 | Everburn, glass and fire | 36–50 | Emberwood 36–39, Cinderfall 40–43, Lanternglass 43–46, Crownfire 47–50 | – |
 | Unwritten, the pale edge, the ending | 40–50 | Inkshore 40–43, the Blank Fields 43–46, the Margins 46–49, the Last Page 48–50 | – |
 
@@ -170,6 +170,11 @@ Order: Duskmere; Brass Reach and Giantsfall; Skyfold, Everburn, Unwritten.
   Tempest Stair, whose door is the rod's copper housing (`storm_rod`). The rodkeepers who catch storms in jars
   live in the Coilhouse. The Jarred Gale (a cracked jar of storm) and the Thunder Ram (a goat struck by
   lightning) keep the Copper Door; either opens it, and at the Top of the Rod is the Bolt That Stayed.
+  The second is the Hundred Nights (`nights`, 46–47), behind the gate in Zenith (`zenith_gate`). The sun there
+  has not set for a hundred years, and every night that should have come is folded, tied with string and
+  stacked behind the gate. The stargazers live in the Eyepiece, at the bottom of a ring of halls. The Unrisen
+  Moon, the Nine-Star Heron and the Late Comet keep the Evening Door; any two open it, and in the middle of
+  the ring waits the Hundredth Night.
 - **Gear follows levels:** `GearTiers.LAST_LEVEL` says which levels a tier covers (9, 15, 24, 32,
   41, 50). An enemy above its table's tier drops the next tier's gear of the same rarity; nothing
   gets weaker. Zones of the same level in two lands share a tier.

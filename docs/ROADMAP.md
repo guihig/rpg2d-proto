@@ -245,7 +245,11 @@ Plan: "Lands" in `docs/OPEN_WORLD.md`.
   rodkeepers), three bosses (the Jarred Gale, the Thunder Ram; the Bolt That Stayed behind the Copper Door,
   which either opens), four enemies and their storm jar, three quests, 19 pieces of tier 6 gear, two sets, a
   board floor with gaps onto the sky, music; its door is the rod on the Tempest Stair
-- [ ] The Skyfold's second dungeon and its raid, the Eye of the Storm
+- [x] The Hundred Nights (46–47), the Skyfold's second dungeon, behind the gate in Zenith: the Eyepiece (the
+  stargazers), four bosses (the Unrisen Moon, the Nine-Star Heron, the Late Comet; the Hundredth Night behind
+  the Evening Door, which any two open), four enemies and their tied-up night, three quests, 19 pieces of
+  tier 6 gear, two sets, a star-tiled floor with pools of night, music
+- [ ] The Skyfold's raid, the Eye of the Storm (50)
 - [ ] The Everburn and the Unwritten (to 50), and an ending
 
 ## Professions and camps ← also current

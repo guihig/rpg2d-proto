@@ -306,6 +306,18 @@ const PATHS: Array[Dictionary] = [
 	{"points": [Vector2(151, -33), Vector2(151, -53)], "width": 1.8, "straight": true},
 	# Up to Sunstep.
 	{"points": [Vector2(151, -53), Vector2(156, -68), Vector2(160, -78)], "width": 1.7},
+	# From Sunstep to the Zenith Gate, where the sunwardens stand.
+	{
+		"points":
+		[
+			Vector2(158, -72),
+			Vector2(176, -71),
+			Vector2(188, -68),
+			Vector2(195, -69),
+			Vector2(196, -72)
+		],
+		"width": 1.5
+	},
 	# Rodholm -> down to the Blue bridge.
 	{"points": [Vector2(120, 12), Vector2(132, 24), Vector2(141, 33)], "width": 1.8},
 	# Over the Blue bridge.
@@ -447,6 +459,15 @@ const ENTRANCES: Array[Dictionary] = [
 		"outside": "FromLoft",
 		"title": "The Stormloft",
 		"house": &"storm_rod",
+	},
+	{
+		"name": "NightsEntrance",
+		"cell": Vector2i(196, -74),
+		"scene": "res://src/world/dungeons/nights.tscn",
+		"spawn": "FromHub",
+		"outside": "FromNights",
+		"title": "The Hundred Nights",
+		"house": &"zenith_gate",
 	},
 ]
 
@@ -876,6 +897,7 @@ const SPAWNS: Dictionary[String, Vector2] = {
 	"Revive": Vector2(21, 15),
 	"Harbor": Vector2(-13, 10),
 	"FromLoft": Vector2(156, -10),
+	"FromNights": Vector2(196, -72),
 }
 const NPCS: Array[Dictionary] = Folk.NPCS
 const PLAYER_START: Vector2 = Vector2(216, 184)

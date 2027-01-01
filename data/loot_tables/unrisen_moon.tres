@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="LootTable" format=3]
+
+[ext_resource type="Script" path="res://src/items/loot_entry.gd" id="1_25qy6"]
+[ext_resource type="Resource" path="res://data/items/evenguard_boots.tres" id="2_4w1ot"]
+[ext_resource type="Resource" path="res://data/items/nightloom_hood.tres" id="3_kkf4a"]
+[ext_resource type="Resource" path="res://data/items/crescent_axe.tres" id="4_mstej"]
+[ext_resource type="Resource" path="res://data/items/mooncrook.tres" id="5_egf5s"]
+[ext_resource type="Resource" path="res://data/items/moonfall.tres" id="6_pac62"]
+[ext_resource type="Script" path="res://src/items/loot_table.gd" id="7_njrbt"]
+
+[sub_resource type="Resource" id="Resource_suhbf"]
+script = ExtResource("1_25qy6")
+item = ExtResource("2_4w1ot")
+
+[sub_resource type="Resource" id="Resource_4n58b"]
+script = ExtResource("1_25qy6")
+item = ExtResource("3_kkf4a")
+
+[sub_resource type="Resource" id="Resource_8466a"]
+script = ExtResource("1_25qy6")
+item = ExtResource("4_mstej")
+
+[sub_resource type="Resource" id="Resource_cvrsx"]
+script = ExtResource("1_25qy6")
+item = ExtResource("5_egf5s")
+
+[sub_resource type="Resource" id="Resource_bdmth"]
+script = ExtResource("1_25qy6")
+item = ExtResource("6_pac62")
+
+[resource]
+script = ExtResource("7_njrbt")
+personal = true
+entries = Array[ExtResource("1_25qy6")]([SubResource("Resource_suhbf"), SubResource("Resource_4n58b"), SubResource("Resource_8466a"), SubResource("Resource_cvrsx"), SubResource("Resource_bdmth")])

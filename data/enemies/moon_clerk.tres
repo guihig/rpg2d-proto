@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Resource" path="res://data/loot_tables/moon_clerk.tres" id="1_3u0co"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_12g2m"]
+[ext_resource type="Script" path="res://src/entities/enemies/enemy_data.gd" id="3_uquox"]
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="4_r5x6b"]
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="5_5p8gx"]
+[ext_resource type="Resource" path="res://data/spells/balance_the_books.tres" id="5_r5x6b"]
+[ext_resource type="Resource" path="res://data/spells/high_tide.tres" id="6_5p8gx"]
+[ext_resource type="Resource" path="res://data/spells/tally.tres" id="7_braw3"]
+
+[sub_resource type="Resource" id="Resource_braw3"]
+script = ExtResource("5_5p8gx")
+max_hp = 2361
+attack = 33
+defense = 23
+move_speed = 42.0
+crit_chance = 0.0
+
+[resource]
+script = ExtResource("3_uquox")
+id = &"moon_clerk"
+display_name = "Moon Clerk"
+roles = 4
+voice = &"folk"
+stats = SubResource("Resource_braw3")
+xp = 252
+skill_xp_scale = 0.08
+level = 46
+loot_table = ExtResource("1_3u0co")
+gold_min = 73
+gold_max = 128
+gold_chance = 0.6
+aggro_range = 160.0
+leash_range = 255.0
+attack_range = 147.0
+attack_cooldown = 1.4
+preferred_distance = 104.0
+spells = Array[ExtResource("4_r5x6b")]([ExtResource("5_r5x6b"), ExtResource("6_5p8gx"), ExtResource("7_braw3")])

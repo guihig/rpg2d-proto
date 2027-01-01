@@ -3,7 +3,8 @@ extends RefCounted
 ## blended "dual grid" terrain (see art_terrain.gd), one variant each:
 ##   row 24: water, row 37: bog water (Mirefen), row 39: lava (Ashen Ridge),
 ##   row 171: the Gullet's bile, 225: the Honeyed Door's honey, 226: the Rootvault's sap,
-##   289: the Crownless Hall's wine, 277: open sky under the Skyfold's islands.
+##   289: the Crownless Hall's wine, 277: open sky under the Skyfold's islands,
+##   214: the night that has spilled in the Hundred Nights.
 ## Row 94: the boards of a pier (2), the posts under it, packed desert earth (2).
 ## A wet earth bank, a dark lip below the north shore, a light line along the
 ## others. Trees, rocks and plants are in art_scenery.gd; small props (fences,
@@ -19,6 +20,7 @@ const HONEY_ROW: int = 225
 const SAP_ROW: int = 226
 const WINE_ROW: int = 289
 const SKY_ROW: int = 277
+const NIGHT_ROW: int = 214
 const BOARDS_ROW: int = 94
 ## The rock that hangs under a floating island's south edge: (depth * 4 + ends, row), where ends
 ## has 1 for a left end and 2 for a right end (land_builder places them).
@@ -31,6 +33,9 @@ const BILE_KEYS: Array[String] = ["bile0", "bile1", "bile2", "bile3"]
 const HONEY_KEYS: Array[String] = ["honey0", "honey1", "honey2", "honey3"]
 const SAP_KEYS: Array[String] = ["sap0", "sap1", "sap2", "sap3"]
 const WINE_KEYS: Array[String] = ["wine0", "wine1", "wine2", "wine3"]
+const NIGHT_KEYS: Array[String] = ["night0", "night3", "night1", "night2"]
+## Stars in the spilled night: x, y.
+const STARS: Array[Vector2i] = [Vector2i(4, 9), Vector2i(12, 4), Vector2i(10, 13)]
 ## The island's underside (dark, earth), deep sky, sky, cloud (scenery.gpl).
 const SKY_KEYS: Array[String] = ["6", "7", "sky1", "sky2"]
 ## Ripples: x, y, length.
@@ -53,6 +58,7 @@ func paint() -> void:
 		_water(mask, SAP_ROW, SAP_KEYS)
 		_water(mask, WINE_ROW, WINE_KEYS)
 		_sky(mask)
+		_water(mask, NIGHT_ROW, NIGHT_KEYS)
 	for depth: int in 3:
 		for ends: int in 4:
 			_underside(depth, ends)
@@ -97,6 +103,10 @@ func _water(mask: int, row: int, keys: Array[String]) -> void:
 			else:
 				# Calm open water with two short ripples.
 				key = keys[2]
+				if row == NIGHT_ROW:
+					key = keys[3] if Vector2i(x, y) in STARS else key
+					_b.call(&"put", slot, x, y, key)
+					continue
 				for ripple: Vector3i in RIPPLES:
 					if y == ripple.y and x >= ripple.x and x < ripple.x + ripple.z:
 						key = keys[3]

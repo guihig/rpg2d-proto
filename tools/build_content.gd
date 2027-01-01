@@ -498,7 +498,7 @@ func _build_classes() -> void:
 			&"crit_multiplier": 1.75,
 		}
 	)
-	warrior.growth = _stats({&"max_hp": 5, &"attack": 1, &"defense": 2})
+	warrior.growth = _stats({&"max_hp": 5, &"attack": 3, &"defense": 2})
 	warrior.attack_speed = 1.15
 	warrior.attack_style = ClassData.AttackStyle.MELEE
 	warrior.attack_stat = &"attack"
@@ -545,6 +545,7 @@ func _build_classes() -> void:
 		}
 	)
 	ranger.growth = _stats({&"max_hp": 3, &"attack": 1})
+	ranger.shot_time = 0.23
 	ranger.attack_style = ClassData.AttackStyle.RANGED
 	ranger.attack_stat = &"attack"
 	ranger.main_skill = &"ranged"

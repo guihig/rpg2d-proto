@@ -407,6 +407,35 @@ const BOSS_CASTS: Dictionary[StringName, Array] = {
 		["hazard", "Shards of Sky", 1.4, true],
 		["slam", "Land", 0.9, false]
 	],
+	&"unrisen_moon":
+	[
+		["ring", "Tide", 1.5, true],
+		["spiral", "Waxing", 1.6, true],
+		["hazard", "Cold Light", 1.4, true],
+		["slam", "Moonfall", 0.9, false]
+	],
+	&"star_heron":
+	[
+		["ring", "Ripples", 1.4, true],
+		["spiral", "Wheel of Wings", 1.6, true],
+		["hazard", "Still Water", 1.4, true],
+		["slam", "Stab", 0.75, false]
+	],
+	&"late_comet":
+	[
+		["ring", "Whistle", 1.4, true],
+		["spiral", "Tail", 1.6, true],
+		["hazard", "Black Ice", 1.4, true],
+		["slam", "Brakes", 0.8, false]
+	],
+	&"hundredth_night":
+	[
+		["ring", "Nightfall", 1.5, true],
+		["spiral", "The Stars Go Round", 1.6, true],
+		["hazard", "Pitch Dark", 1.4, true],
+		["summon", "Bedtime", 1.4, true],
+		["slam", "Lights Out", 0.9, false]
+	],
 	&"jarred_gale":
 	[
 		["ring", "Blow Out", 1.4, true],

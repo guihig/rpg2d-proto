@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_g71yw"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_dif5r"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_3t3hp"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_0c4yc"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_m6d86"]
+atlas = ExtResource("2_dif5r")
+region = Rect2(368, 3296, 16, 16)
+
+[sub_resource type="Resource" id="Resource_xhc3c"]
+script = ExtResource("3_3t3hp")
+stat = &"attack"
+flat = 101.0
+
+[sub_resource type="Resource" id="Resource_l882y"]
+script = ExtResource("3_3t3hp")
+stat = &"max_hp"
+flat = 102.0
+
+[sub_resource type="Resource" id="Resource_lg6gq"]
+script = ExtResource("3_3t3hp")
+stat = &"defense"
+flat = 22.0
+
+[resource]
+script = ExtResource("4_0c4yc")
+weapon_type = &"hammer"
+modifiers = Array[ExtResource("3_3t3hp")]([SubResource("Resource_xhc3c"), SubResource("Resource_l882y"), SubResource("Resource_lg6gq")])
+affix_pool = ExtResource("1_g71yw")
+tier = 6
+dropped_by = "the Unrisen Moon"
+id = &"moonfall"
+display_name = "Moonfall"
+icon = SubResource("AtlasTexture_m6d86")
+rarity = 3
+value = 900
+description = "A moon that was being kept as a spare. Mind your feet; mind everybody's feet."

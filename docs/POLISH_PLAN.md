@@ -122,14 +122,15 @@ and the ranger bot never had potions. The bag fix was the bot's (it wore no bags
 
 ## 5. Audio
 
-- [ ] Nothing has been heard by a person: 132 pieces of music from 66 scores, many shared between
+- [ ] Nothing has been heard by a person: 132 pieces of music from 67 scores, many shared between
   regions, and all the effects. A listening pass by the user is the only real fix; make it easy with a
   jukebox page in the debug console (`music <id>`, next/previous) and a list to mark "good / redo".
 - [ ] A theme for each dungeon's last boss; victory music.
 
 ## 6. Content still to build (roadmap)
 
-- [ ] The Skyfold's second dungeon (46–47, Zenith) and the Eye of the Storm raid (50).
+- [x] The Skyfold's second dungeon, the Hundred Nights (46–47, Zenith). Done (history 105).
+- [ ] The Eye of the Storm raid (50).
 - [ ] The Everburn and the Unwritten (40–50) and an ending.
 - [ ] Something to do at level 50 (harder dungeon modes, weekly raid, collections).
 

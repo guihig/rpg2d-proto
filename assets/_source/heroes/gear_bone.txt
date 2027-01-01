@@ -40,3 +40,17 @@
 @ mantle.stormweave_mantle all from=mantle.moss_mantle swap=g2,G3,h4
 
 @ torso.stormweave_robe all from=torso.apprentice_robe swap=c3,B2,Yc,yB,zu
+
+# The Hundred Nights' (GearLooksLoft): night-blue Evenguard, star-strewn Nightloom.
+
+@ head_gear.evenguard_helm all from=head_gear.boilerplate_helm swap=1K,2b,3B,4c,K8,YY,zz,qw,yy,Rz
+
+@ shoulders.evenguard_pauldrons all from=shoulders.iron_pauldrons swap=3b,4B,5c
+
+@ torso.evenguard_plate all from=torso.squire_mail swap=3b,4B,5c,YY,yy,zw,Ry,qY
+
+@ head_gear.nightloom_hood all from=head_gear.shadow_hood swap=1K,2p,3P
+
+@ mantle.nightloom_mantle all from=mantle.moss_mantle swap=gK,Gp,hP
+
+@ torso.nightloom_robe all from=torso.apprentice_robe swap=cP,Bp,Yz,yY,zw

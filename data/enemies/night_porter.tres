@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Resource" path="res://data/loot_tables/night_porter.tres" id="1_hq7yr"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_f20lo"]
+[ext_resource type="Script" path="res://src/entities/enemies/enemy_data.gd" id="3_tnhoh"]
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="4_27j76"]
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="5_2n0s6"]
+
+[sub_resource type="Resource" id="Resource_33opa"]
+script = ExtResource("5_2n0s6")
+max_hp = 3274
+attack = 88
+defense = 50
+move_speed = 45.0
+crit_chance = 0.0
+
+[resource]
+script = ExtResource("3_tnhoh")
+id = &"night_porter"
+display_name = "Night Porter"
+voice = &"folk"
+stats = SubResource("Resource_33opa")
+xp = 329
+skill_xp_scale = 0.06
+level = 46
+loot_table = ExtResource("1_hq7yr")
+gold_min = 69
+gold_max = 125
+gold_chance = 0.55
+aggro_range = 118.0
+leash_range = 240.0
+attack_range = 74.0
+attack_cooldown = 1.45
+steady = true

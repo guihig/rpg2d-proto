@@ -584,7 +584,8 @@ func _great_kite() -> Image:
 	return image
 
 
-## The Zenith Gate: two gold pillars and a lintel, and through them more sky.
+## The Zenith Gate: two gold pillars and a lintel, and through them more sky; low down, where
+## you would walk in, it is night (the door of the Hundred Nights).
 func _zenith_gate() -> Image:
 	var image: Image = _canvas(BIG)
 	for x: int in [36, 108]:
@@ -596,6 +597,14 @@ func _zenith_gate() -> Image:
 	for y: int in range(28, 108):
 		for x: int in range(46, 98):
 			_dot(image, x, y, Color("a8d4f8") if posmod(y + x / 9, 13) > 1 else Color("e8f4ff"))
+	for y: int in range(58, 108):
+		for x: int in range(46, 98):
+			var d: Vector2 = Vector2((x - 71.5) / 24.0, (108 - y) / 46.0)
+			var edge: float = d.length() + 0.05 * sin(x * 0.9) + 0.04 * sin(y * 1.3)
+			if edge < 1.0:
+				_dot(image, x, y, Color("0e1030") if edge < 0.86 else Color("2c3a78"))
+			if edge < 0.84 and posmod(x * 37 + y * 61, 101) < 3:
+				_dot(image, x, y, Color("fff0b0"))
 	_lamp(image, Vector2(72, 12), 6.0, SUN)
 	_outline(image, _color("goldleaf", 0))
 	return image

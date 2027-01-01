@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_l7b7q"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_7nk3q"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_5bu0g"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_oi6h5"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t3o31"]
+atlas = ExtResource("2_7nk3q")
+region = Rect2(256, 3296, 16, 16)
+
+[sub_resource type="Resource" id="Resource_k25p2"]
+script = ExtResource("3_5bu0g")
+stat = &"attack"
+flat = 97.0
+
+[sub_resource type="Resource" id="Resource_exqiv"]
+script = ExtResource("3_5bu0g")
+stat = &"crit_chance"
+flat = 0.072
+
+[sub_resource type="Resource" id="Resource_ouw3i"]
+script = ExtResource("3_5bu0g")
+stat = &"max_hp"
+flat = 61.0
+
+[resource]
+script = ExtResource("4_oi6h5")
+weapon_type = &"sword"
+modifiers = Array[ExtResource("3_5bu0g")]([SubResource("Resource_k25p2"), SubResource("Resource_exqiv"), SubResource("Resource_ouw3i")])
+affix_pool = ExtResource("1_l7b7q")
+tier = 6
+dropped_by = "the Hundredth Night"
+id = &"evening_edge"
+display_name = "Evening Edge"
+icon = SubResource("AtlasTexture_t3o31")
+rarity = 3
+value = 900
+description = "The line between a day and a night, ground sharp. It has not been used in a century."

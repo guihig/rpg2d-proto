@@ -10,6 +10,7 @@ const GOLD: Color = Color(1.0, 0.85, 0.4)
 const EMBER: Color = Color(1.0, 0.45, 0.28)
 const LIME: Color = Color(0.7, 1.0, 0.5)
 const PINK: Color = Color(1.0, 0.55, 0.65)
+const MOON: Color = Color(0.9, 0.9, 1.0)
 const BLOOD: Color = Color(1.0, 0.35, 0.35)
 
 ## Art of the bigger props, in atlas tiles, and how they stand:
@@ -319,6 +320,19 @@ const ALL: Dictionary[String, Array] = {
 	"rodkeeper_hut": [Rect2i(16, 195, 2, 2), Vector2(26, 9), 1, 44, WARM, 8.0],
 	"storm_jar_big": [Rect2i(20, 195, 2, 2), Vector2(24, 9), 1, 50, BLUE, 10.0],
 	"caught_bolt": [Rect2i(22, 195, 2, 2), Vector2(24, 9), 1, 80, GOLD, 16.0],
+	# The Hundred Nights (assets/_source/art/nights.txt)
+	"star_globe": [Rect2i(16, 200, 2, 3), Vector2(18, 8), 1, 64, GOLD, 30.0],
+	"night_stack": [Rect2i(18, 200, 2, 2), Vector2(26, 9), 1, 34, VIOLET, 12.0],
+	"moon_lamp": [Rect2i(20, 200, 1, 2), Vector2(8, 5), 1, 78, MOON, 23.0],
+	"nights_banner": [Rect2i(21, 200, 1, 2), Vector2.ZERO],
+	"big_telescope": [Rect2i(22, 200, 2, 3), Vector2(18, 8)],
+	"star_crate": [Rect2i(24, 200, 2, 2), Vector2(24, 9), 1, 56, GOLD, 18.0],
+	"stopped_clock": [Rect2i(26, 200, 2, 3), Vector2(20, 8)],
+	"stargazer_tent": [Rect2i(18, 202, 2, 2), Vector2(26, 9), 1, 44, WARM, 8.0],
+	"spilled_stars": [Rect2i(20, 202, 1, 1), Vector2.ZERO, 1, 26, GOLD, 4.0],
+	"night_scraps": [Rect2i(21, 202, 1, 1), Vector2.ZERO],
+	"star_reeds": [Rect2i(20, 203, 1, 2), Vector2(9, 5), 1, 44, TEAL, 22.0],
+	"late_luggage": [Rect2i(22, 203, 2, 2), Vector2(26, 9)],
 	# Behind the Eye
 	"nerve_tree": [Rect2i(0, 434, 2, 3), Vector2(14, 7), 1, 60, VIOLET, 10.0],
 	"suture_pillar": [Rect2i(2, 434, 2, 3), Vector2(22, 9)],

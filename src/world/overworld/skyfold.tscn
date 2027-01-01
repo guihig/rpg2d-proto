@@ -1588,6 +1588,15 @@ title = "The Stormloft"
 behind = false
 instance_levels = Vector2i(42, 43)
 
+[node name="NightsEntrance" parent="World" instance=ExtResource("gate")]
+position = Vector2(3144.0, -1176.0)
+target_scene = "res://src/world/dungeons/nights.tscn"
+target_spawn = &"FromHub"
+prompt = "Enter"
+title = "The Hundred Nights"
+behind = false
+instance_levels = Vector2i(46, 47)
+
 [node name="Ferry" parent="World" instance=ExtResource("gate")]
 position = Vector2(-232.0, 152.0)
 script = ExtResource("ferry")
@@ -1613,6 +1622,9 @@ position = Vector2(-200.0, 168.0)
 
 [node name="FromLoft" type="Marker2D" parent="Spawns"]
 position = Vector2(2504.0, -152.0)
+
+[node name="FromNights" type="Marker2D" parent="Spawns"]
+position = Vector2(3144.0, -1144.0)
 
 [node name="WaystoneKitewharf" type="Marker2D" parent="Spawns"]
 position = Vector2(360.0, 248.0)

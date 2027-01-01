@@ -188,6 +188,11 @@ const SIGNATURES: Dictionary[StringName, Array] = {
 	&"thunder_ram": [["leap", "Butt"], ["lines", "Forked Horns"], ["volley", "Hailstones"]],
 	&"the_bolt":
 	[["leap", "Ground Strike"], ["sweep", "Chain Lightning"], ["bloom", "Ball Lightning"]],
+	&"unrisen_moon": [["wall", "Spring Tide"], ["bloom", "Craters"], ["leap", "Moonrise"]],
+	&"star_heron": [["leap", "Strike"], ["lines", "Join the Stars"], ["mines", "Minnows"]],
+	&"late_comet": [["sweep", "Streaming Tail"], ["volley", "Running Late"], ["leap", "Impact"]],
+	&"hundredth_night":
+	[["bloom", "A Hundred Stars"], ["wall", "The Gate Shuts"], ["sweep", "Shooting Stars"]],
 	&"the_iris": [["lines", "Stare"], ["volley", "Blink"], ["bloom", "Dilate"]],
 	&"old_grudge":
 	[["leap", "Hold It Against You"], ["wall", "Bad Blood"], ["mines", "Old Wounds"]],

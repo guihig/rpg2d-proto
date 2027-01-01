@@ -1,0 +1,1602 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/world/dungeons/open_dungeon.gd" id="dungeon"]
+[ext_resource type="Script" path="res://src/world/dungeons/boss_lair.gd" id="lair"]
+[ext_resource type="Script" path="res://src/world/dungeons/seal_gate.gd" id="seal_gate"]
+[ext_resource type="Script" path="res://src/world/dungeons/dungeon_prop.gd" id="prop"]
+[ext_resource type="PackedScene" path="res://src/world/dungeons/barrier.tscn" id="barrier"]
+[ext_resource type="Script" path="res://src/world/overworld/camp.gd" id="camp"]
+[ext_resource type="Script" path="res://src/world/overworld/waystone.gd" id="waystone"]
+[ext_resource type="Script" path="res://src/world/overworld/landmark.gd" id="landmark"]
+[ext_resource type="Script" path="res://src/world/overworld/rest_spot.gd" id="rest"]
+[ext_resource type="Script" path="res://src/world/overworld/gather_node.gd" id="gather"]
+[ext_resource type="PackedScene" path="res://src/world/dungeons/nights_map.tscn" id="map"]
+[ext_resource type="PackedScene" path="res://src/entities/player/player.tscn" id="player"]
+[ext_resource type="PackedScene" path="res://src/entities/npcs/npc.tscn" id="npc"]
+[ext_resource type="PackedScene" path="res://src/world/travel_gate.tscn" id="gate"]
+[ext_resource type="Script" path="res://src/combat/projectiles/projectile_pool.gd" id="pool"]
+[ext_resource type="PackedScene" path="res://src/ui/hud/hud.tscn" id="hud"]
+[ext_resource type="PackedScene" path="res://src/ui/inventory/inventory_screen.tscn" id="inventory"]
+[ext_resource type="Script" path="res://src/ui/shop/shop_screen.gd" id="shop"]
+[ext_resource type="Script" path="res://src/ui/stash/stash_screen.gd" id="stash"]
+[ext_resource type="Script" path="res://src/ui/world_map/dungeon_map_screen.gd" id="dungeon_map"]
+[ext_resource type="Resource" path="res://data/shops/nights_trader.tres" id="shop_data"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="sheet"]
+[ext_resource type="PackedScene" path="res://src/entities/enemies/night_porter.tscn" id="enemy_night_porter"]
+[ext_resource type="PackedScene" path="res://src/entities/enemies/star_pitcher.tscn" id="enemy_star_pitcher"]
+[ext_resource type="PackedScene" path="res://src/entities/enemies/moon_clerk.tscn" id="enemy_moon_clerk"]
+[ext_resource type="PackedScene" path="res://src/entities/enemies/nightcap.tscn" id="enemy_nightcap"]
+[ext_resource type="PackedScene" path="res://src/entities/enemies/nest/bundled_night.tscn" id="enemy_bundled_night"]
+[ext_resource type="PackedScene" path="res://src/entities/enemies/boss/unrisen_moon.tscn" id="enemy_unrisen_moon"]
+[ext_resource type="PackedScene" path="res://src/entities/enemies/boss/star_heron.tscn" id="enemy_star_heron"]
+[ext_resource type="PackedScene" path="res://src/entities/enemies/boss/late_comet.tscn" id="enemy_late_comet"]
+[ext_resource type="PackedScene" path="res://src/entities/enemies/boss/hundredth_night.tscn" id="enemy_hundredth_night"]
+[ext_resource type="Resource" path="res://data/gathering/rich_zephyrite_vein.tres" id="gather_rich_zephyrite_vein"]
+
+[sub_resource type="AtlasTexture" id="tex_banner0"]
+atlas = ExtResource("sheet")
+region = Rect2(336, 3200, 16, 32)
+
+[sub_resource type="AtlasTexture" id="tex_banner1"]
+atlas = ExtResource("sheet")
+region = Rect2(336, 3200, 16, 32)
+
+[sub_resource type="AtlasTexture" id="tex_banner2"]
+atlas = ExtResource("sheet")
+region = Rect2(336, 3200, 16, 32)
+
+[sub_resource type="AtlasTexture" id="tex_banner3"]
+atlas = ExtResource("sheet")
+region = Rect2(336, 3200, 16, 32)
+
+[sub_resource type="AtlasTexture" id="tex_banner4"]
+atlas = ExtResource("sheet")
+region = Rect2(336, 3200, 16, 32)
+
+[sub_resource type="AtlasTexture" id="tex_banner5"]
+atlas = ExtResource("sheet")
+region = Rect2(336, 3200, 16, 32)
+
+[sub_resource type="AtlasTexture" id="tex_StashChest"]
+atlas = ExtResource("sheet")
+region = Rect2(80, 112, 16, 16)
+
+[sub_resource type="AtlasTexture" id="tex_WaystoneEntrance"]
+atlas = ExtResource("sheet")
+region = Rect2(128, 240, 64, 16)
+
+[sub_resource type="AtlasTexture" id="tex_WaystoneDeep"]
+atlas = ExtResource("sheet")
+region = Rect2(128, 240, 64, 16)
+
+[node name="Nights" type="Node2D"]
+script = ExtResource("dungeon")
+title = "The Hundred Nights"
+enter_flag = &"reached_nights"
+exit_spawn = &"FromNights"
+dungeon_id = &"nights"
+level_range = Vector2i(46, 47)
+region_names = PackedStringArray("Behind the Gate", "The Eyepiece", "The Folded Nights", "The Star Store", "The Small Hours", "The Water Garden", "The Evening Hall", "The Moon's Berth", "The Long Platform", "The Star Reeds", "The Last Evening")
+region_centers = PackedVector2Array(1208, 1896, 1208, 1544, 648, 1448, 1768, 1448, 616, 680, 1800, 680, 1208, 552, 280, 1048, 2136, 1048, 1208, 216, 1208, 1048)
+region_reach = PackedFloat32Array(8.5, 13.0, 11.0, 11.0, 11.0, 11.0, 11.5, 10.8, 10.8, 11.5, 14.2)
+lieutenants = Array[StringName]([&"unrisen_moon", &"star_heron", &"late_comet"])
+final_boss = &"hundredth_night"
+shop = ExtResource("shop_data")
+map_picture = "res://assets/sprites/nights_map.png"
+
+[node name="World" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="Map" parent="World" instance=ExtResource("map")]
+
+
+[node name="Player" parent="World" instance=ExtResource("player")]
+position = Vector2(1208, 1944)
+
+[node name="BigTelescope1" type="Node2D" parent="World"]
+position = Vector2(1272, 1469)
+script = ExtResource("prop")
+region = Rect2(352, 3200, 32, 48)
+solid = Vector2(18, 8)
+
+[node name="StargazerTent2" type="Node2D" parent="World"]
+position = Vector2(1000, 1517)
+script = ExtResource("prop")
+region = Rect2(288, 3232, 32, 32)
+solid = Vector2(26, 9)
+frames = 1
+glow_radius = 44
+glow_tint = Color(1.0, 0.75, 0.44999998807907, 1)
+glow_height = 8.0
+
+[node name="StargazerTent3" type="Node2D" parent="World"]
+position = Vector2(1416, 1517)
+script = ExtResource("prop")
+region = Rect2(288, 3232, 32, 32)
+solid = Vector2(26, 9)
+frames = 1
+glow_radius = 44
+glow_tint = Color(1.0, 0.75, 0.44999998807907, 1)
+glow_height = 8.0
+
+[node name="StargazerTent4" type="Node2D" parent="World"]
+position = Vector2(1128, 1613)
+script = ExtResource("prop")
+region = Rect2(288, 3232, 32, 32)
+solid = Vector2(26, 9)
+frames = 1
+glow_radius = 44
+glow_tint = Color(1.0, 0.75, 0.44999998807907, 1)
+glow_height = 8.0
+
+[node name="CanteenTable5" type="Node2D" parent="World"]
+position = Vector2(1272, 1629)
+script = ExtResource("prop")
+region = Rect2(32, 7712, 32, 32)
+solid = Vector2(26, 9)
+
+[node name="StarGlobe6" type="Node2D" parent="World"]
+position = Vector2(1064, 1485)
+script = ExtResource("prop")
+region = Rect2(256, 3200, 32, 48)
+solid = Vector2(18, 8)
+frames = 1
+glow_radius = 64
+glow_tint = Color(1.0, 0.85000002384186, 0.40000000596046, 1)
+glow_height = 30.0
+
+[node name="MoonLamp7" type="Node2D" parent="World"]
+position = Vector2(1176, 1469)
+script = ExtResource("prop")
+region = Rect2(320, 3200, 16, 32)
+solid = Vector2(8, 5)
+frames = 1
+glow_radius = 78
+glow_tint = Color(0.89999997615814, 0.89999997615814, 1.0, 1)
+glow_height = 23.0
+
+[node name="MoonLamp8" type="Node2D" parent="World"]
+position = Vector2(1368, 1485)
+script = ExtResource("prop")
+region = Rect2(320, 3200, 16, 32)
+solid = Vector2(8, 5)
+frames = 1
+glow_radius = 78
+glow_tint = Color(0.89999997615814, 0.89999997615814, 1.0, 1)
+glow_height = 23.0
+
+[node name="MoonLamp9" type="Node2D" parent="World"]
+position = Vector2(1160, 1645)
+script = ExtResource("prop")
+region = Rect2(320, 3200, 16, 32)
+solid = Vector2(8, 5)
+frames = 1
+glow_radius = 78
+glow_tint = Color(0.89999997615814, 0.89999997615814, 1.0, 1)
+glow_height = 23.0
+
+[node name="StarGlobe10" type="Node2D" parent="World"]
+position = Vector2(1336, 1933)
+script = ExtResource("prop")
+region = Rect2(256, 3200, 32, 48)
+solid = Vector2(18, 8)
+frames = 1
+glow_radius = 64
+glow_tint = Color(1.0, 0.85000002384186, 0.40000000596046, 1)
+glow_height = 30.0
+
+[node name="NightStack11" type="Node2D" parent="World"]
+position = Vector2(1080, 1933)
+script = ExtResource("prop")
+region = Rect2(288, 3200, 32, 32)
+solid = Vector2(26, 9)
+frames = 1
+glow_radius = 34
+glow_tint = Color(0.75, 0.55000001192093, 1.0, 1)
+glow_height = 12.0
+
+[node name="MoonLamp12" type="Node2D" parent="World"]
+position = Vector2(1128, 1853)
+script = ExtResource("prop")
+region = Rect2(320, 3200, 16, 32)
+solid = Vector2(8, 5)
+frames = 1
+glow_radius = 78
+glow_tint = Color(0.89999997615814, 0.89999997615814, 1.0, 1)
+glow_height = 23.0
+
+[node name="MoonLamp13" type="Node2D" parent="World"]
+position = Vector2(1272, 1869)
+script = ExtResource("prop")
+region = Rect2(320, 3200, 16, 32)
+solid = Vector2(8, 5)
+frames = 1
+glow_radius = 78
+glow_tint = Color(0.89999997615814, 0.89999997615814, 1.0, 1)
+glow_height = 23.0
+
+[node name="NightStack14" type="Node2D" parent="World"]
+position = Vector2(584, 1485)
+script = ExtResource("prop")
+region = Rect2(288, 3200, 32, 32)
+solid = Vector2(26, 9)
+frames = 1
+glow_radius = 34
+glow_tint = Color(0.75, 0.55000001192093, 1.0, 1)
+glow_height = 12.0
+
+[node name="NightStack15" type="Node2D" parent="World"]
+position = Vector2(696, 1357)
+script = ExtResource("prop")
+region = Rect2(288, 3200, 32, 32)
+solid = Vector2(26, 9)
+frames = 1
+glow_radius = 34
+glow_tint = Color(0.75, 0.55000001192093, 1.0, 1)
+glow_height = 12.0
+
+[node name="NightStack16" type="Node2D" parent="World"]
+position = Vector2(808, 1501)
+script = ExtResource("prop")
+region = Rect2(288, 3200, 32, 32)
+solid = Vector2(26, 9)
+frames = 1
+glow_radius = 34
+glow_tint = Color(0.75, 0.55000001192093, 1.0, 1)
+glow_height = 12.0
+
+[node name="NightStack17" type="Node2D" parent="World"]
+position = Vector2(568, 1565)
+script = ExtResource("prop")
+region = Rect2(288, 3200, 32, 32)
+solid = Vector2(26, 9)
+frames = 1
+glow_radius = 34
+glow_tint = Color(0.75, 0.55000001192093, 1.0, 1)
+glow_height = 12.0
+
+[node name="NightStack18" type="Node2D" parent="World"]
+position = Vector2(488, 1469)
+script = ExtResource("prop")
+region = Rect2(288, 3200, 32, 32)
+solid = Vector2(26, 9)
+frames = 1
+glow_radius = 34
+glow_tint = Color(0.75, 0.55000001192093, 1.0, 1)
+glow_height = 12.0
+
+[node name="MoonLamp19" type="Node2D" parent="World"]
+position = Vector2(600, 1341)
+script = ExtResource("prop")
+region = Rect2(320, 3200, 16, 32)
+solid = Vector2(8, 5)
+frames = 1
+glow_radius = 78
+glow_tint = Color(0.89999997615814, 0.89999997615814, 1.0, 1)
+glow_height = 23.0
+
+[node name="MoonLamp20" type="Node2D" parent="World"]
+position = Vector2(744, 1533)
+script = ExtResource("prop")
+region = Rect2(320, 3200, 16, 32)
+solid = Vector2(8, 5)
+frames = 1
+glow_radius = 78
+glow_tint = Color(0.89999997615814, 0.89999997615814, 1.0, 1)
+glow_height = 23.0
+
+[node name="StarCrate21" type="Node2D" parent="World"]
+position = Vector2(1720, 1357)
+script = ExtResource("prop")
+region = Rect2(384, 3200, 32, 32)
+solid = Vector2(24, 9)
+frames = 1
+glow_radius = 56
+glow_tint = Color(1.0, 0.85000002384186, 0.40000000596046, 1)
+glow_height = 18.0
+
+[node name="StarCrate22" type="Node2D" parent="World"]
+position = Vector2(1912, 1469)
+script = ExtResource("prop")
+region = Rect2(384, 3200, 32, 32)
+solid = Vector2(24, 9)
+frames = 1
+glow_radius = 56
+glow_tint = Color(1.0, 0.85000002384186, 0.40000000596046, 1)
+glow_height = 18.0
+
+[node name="StarCrate23" type="Node2D" parent="World"]
+position = Vector2(1832, 1485)
+script = ExtResource("prop")
+region = Rect2(384, 3200, 32, 32)
+solid = Vector2(24, 9)
+frames = 1
+glow_radius = 56
+glow_tint = Color(1.0, 0.85000002384186, 0.40000000596046, 1)
+glow_height = 18.0
+
+[node name="StarCrate24" type="Node2D" parent="World"]
+position = Vector2(1624, 1501)
+script = ExtResource("prop")
+region = Rect2(384, 3200, 32, 32)
+solid = Vector2(24, 9)
+frames = 1
+glow_radius = 56
+glow_tint = Color(1.0, 0.85000002384186, 0.40000000596046, 1)
+glow_height = 18.0
+
+[node name="StarCrate25" type="Node2D" parent="World"]
+position = Vector2(1848, 1565)
+script = ExtResource("prop")
+region = Rect2(384, 3200, 32, 32)
+solid = Vector2(24, 9)
+frames = 1
+glow_radius = 56
+glow_tint = Color(1.0, 0.85000002384186, 0.40000000596046, 1)
+glow_height = 18.0
+
+[node name="MoonLamp26" type="Node2D" parent="World"]
+position = Vector2(1816, 1341)
+script = ExtResource("prop")
+region = Rect2(320, 3200, 16, 32)
+solid = Vector2(8, 5)
+frames = 1
+glow_radius = 78
+glow_tint = Color(0.89999997615814, 0.89999997615814, 1.0, 1)
+glow_height = 23.0
+
+[node name="MoonLamp27" type="Node2D" parent="World"]
+position = Vector2(1672, 1549)
+script = ExtResource("prop")
+region = Rect2(320, 3200, 16, 32)
+solid = Vector2(8, 5)
+frames = 1
+glow_radius = 78
+glow_tint = Color(0.89999997615814, 0.89999997615814, 1.0, 1)
+glow_height = 23.0
+
+[node name="StoppedClock28" type="Node2D" parent="World"]
+position = Vector2(536, 605)
+script = ExtResource("prop")
+region = Rect2(416, 3200, 32, 48)
+solid = Vector2(20, 8)
+
+[node name="StoppedClock29" type="Node2D" parent="World"]
+position = Vector2(632, 605)
+script = ExtResource("prop")
+region = Rect2(416, 3200, 32, 48)
+solid = Vector2(20, 8)
+
+[node name="StoppedClock30" type="Node2D" parent="World"]
+position = Vector2(456, 717)
+script = ExtResource("prop")
+region = Rect2(416, 3200, 32, 48)
+solid = Vector2(20, 8)
+
+[node name="StoppedClock31" type="Node2D" parent="World"]
+position = Vector2(584, 813)
+script = ExtResource("prop")
+region = Rect2(416, 3200, 32, 48)
+solid = Vector2(20, 8)
+
+[node name="StoppedClock32" type="Node2D" parent="World"]
+position = Vector2(792, 733)
+script = ExtResource("prop")
+region = Rect2(416, 3200, 32, 48)
+solid = Vector2(20, 8)
+
+[node name="MoonLamp33" type="Node2D" parent="World"]
+position = Vector2(584, 589)
+script = ExtResource("prop")
+region = Rect2(320, 3200, 16, 32)
+solid = Vector2(8, 5)
+frames = 1
+glow_radius = 78
+glow_tint = Color(0.89999997615814, 0.89999997615814, 1.0, 1)
+glow_height = 23.0
+
+[node name="MoonLamp34" type="Node2D" parent="World"]
+position = Vector2(600, 749)
+script = ExtResource("prop")
+region = Rect2(320, 3200, 16, 32)
+solid = Vector2(8, 5)
+frames = 1
+glow_radius = 78
+glow_tint = Color(0.89999997615814, 0.89999997615814, 1.0, 1)
+glow_height = 23.0
+
+[node name="StarReeds35" type="Node2D" parent="World"]
+position = Vector2(1848, 797)
+script = ExtResource("prop")
+region = Rect2(320, 3248, 16, 32)
+solid = Vector2(9, 5)
+frames = 1
+glow_radius = 44
+glow_tint = Color(0.40000000596046, 1.0, 0.87999999523163, 1)
+glow_height = 22.0
+
+[node name="StarReeds36" type="Node2D" parent="World"]
+position = Vector2(1752, 797)
+script = ExtResource("prop")
+region = Rect2(320, 3248, 16, 32)
+solid = Vector2(9, 5)
+frames = 1
+glow_radius = 44
+glow_tint = Color(0.40000000596046, 1.0, 0.87999999523163, 1)
+glow_height = 22.0
+
+[node name="StarReeds37" type="Node2D" parent="World"]
+position = Vector2(1960, 621)
+script = ExtResource("prop")
+region = Rect2(320, 3248, 16, 32)
+solid = Vector2(9, 5)
+frames = 1
+glow_radius = 44
+glow_tint = Color(0.40000000596046, 1.0, 0.87999999523163, 1)
+glow_height = 22.0
+
+[node name="StarReeds38" type="Node2D" parent="World"]
+position = Vector2(1816, 589)
+script = ExtResource("prop")
+region = Rect2(320, 3248, 16, 32)
+solid = Vector2(9, 5)
+frames = 1
+glow_radius = 44
+glow_tint = Color(0.40000000596046, 1.0, 0.87999999523163, 1)
+glow_height = 22.0
+
+[node name="StarReeds39" type="Node2D" parent="World"]
+position = Vector2(1736, 589)
+script = ExtResource("prop")
+region = Rect2(320, 3248, 16, 32)
+solid = Vector2(9, 5)
+frames = 1
+glow_radius = 44
+glow_tint = Color(0.40000000596046, 1.0, 0.87999999523163, 1)
+glow_height = 22.0
+
+[node name="StarReeds40" type="Node2D" parent="World"]
+position = Vector2(1624, 637)
+script = ExtResource("prop")
+region = Rect2(320, 3248, 16, 32)
+solid = Vector2(9, 5)
+frames = 1
+glow_radius = 44
+glow_tint = Color(0.40000000596046, 1.0, 0.87999999523163, 1)
+glow_height = 22.0
+
+[node name="StarReeds41" type="Node2D" parent="World"]
+position = Vector2(1976, 717)
+script = ExtResource("prop")
+region = Rect2(320, 3248, 16, 32)
+solid = Vector2(9, 5)
+frames = 1
+glow_radius = 44
+glow_tint = Color(0.40000000596046, 1.0, 0.87999999523163, 1)
+glow_height = 22.0
+
+[node name="MoonLamp42" type="Node2D" parent="World"]
+position = Vector2(1704, 813)
+script = ExtResource("prop")
+region = Rect2(320, 3200, 16, 32)
+solid = Vector2(8, 5)
+frames = 1
+glow_radius = 78
+glow_tint = Color(0.89999997615814, 0.89999997615814, 1.0, 1)
+glow_height = 23.0
+
+[node name="MoonLamp43" type="Node2D" parent="World"]
+position = Vector2(1880, 685)
+script = ExtResource("prop")
+region = Rect2(320, 3200, 16, 32)
+solid = Vector2(8, 5)
+frames = 1
+glow_radius = 78
+glow_tint = Color(0.89999997615814, 0.89999997615814, 1.0, 1)
+glow_height = 23.0
+
+[node name="StarGlobe44" type="Node2D" parent="World"]
+position = Vector2(1016, 621)
+script = ExtResource("prop")
+region = Rect2(256, 3200, 32, 48)
+solid = Vector2(18, 8)
+frames = 1
+glow_radius = 64
+glow_tint = Color(1.0, 0.85000002384186, 0.40000000596046, 1)
+glow_height = 30.0
+
+[node name="StarGlobe45" type="Node2D" parent="World"]
+position = Vector2(1336, 525)
+script = ExtResource("prop")
+region = Rect2(256, 3200, 32, 48)
+solid = Vector2(18, 8)
+frames = 1
+glow_radius = 64
+glow_tint = Color(1.0, 0.85000002384186, 0.40000000596046, 1)
+glow_height = 30.0
+
+[node name="MoonLamp46" type="Node2D" parent="World"]
+position = Vector2(1144, 493)
+script = ExtResource("prop")
+region = Rect2(320, 3200, 16, 32)
+solid = Vector2(8, 5)
+frames = 1
+glow_radius = 78
+glow_tint = Color(0.89999997615814, 0.89999997615814, 1.0, 1)
+glow_height = 23.0
+
+[node name="MoonLamp47" type="Node2D" parent="World"]
+position = Vector2(968, 573)
+script = ExtResource("prop")
+region = Rect2(320, 3200, 16, 32)
+solid = Vector2(8, 5)
+frames = 1
+glow_radius = 78
+glow_tint = Color(0.89999997615814, 0.89999997615814, 1.0, 1)
+glow_height = 23.0
+
+[node name="NightStack48" type="Node2D" parent="World"]
+position = Vector2(136, 989)
+script = ExtResource("prop")
+region = Rect2(288, 3200, 32, 32)
+solid = Vector2(26, 9)
+frames = 1
+glow_radius = 34
+glow_tint = Color(0.75, 0.55000001192093, 1.0, 1)
+glow_height = 12.0
+
+[node name="NightStack49" type="Node2D" parent="World"]
+position = Vector2(392, 989)
+script = ExtResource("prop")
+region = Rect2(288, 3200, 32, 32)
+solid = Vector2(26, 9)
+frames = 1
+glow_radius = 34
+glow_tint = Color(0.75, 0.55000001192093, 1.0, 1)
+glow_height = 12.0
+
+[node name="MoonLamp50" type="Node2D" parent="World"]
+position = Vector2(136, 1149)
+script = ExtResource("prop")
+region = Rect2(320, 3200, 16, 32)
+solid = Vector2(8, 5)
+frames = 1
+glow_radius = 78
+glow_tint = Color(0.89999997615814, 0.89999997615814, 1.0, 1)
+glow_height = 23.0
+
+[node name="MoonLamp51" type="Node2D" parent="World"]
+position = Vector2(392, 1149)
+script = ExtResource("prop")
+region = Rect2(320, 3200, 16, 32)
+solid = Vector2(8, 5)
+frames = 1
+glow_radius = 78
+glow_tint = Color(0.89999997615814, 0.89999997615814, 1.0, 1)
+glow_height = 23.0
+
+[node name="StoppedClock52" type="Node2D" parent="World"]
+position = Vector2(2120, 973)
+script = ExtResource("prop")
+region = Rect2(416, 3200, 32, 48)
+solid = Vector2(20, 8)
+
+[node name="LateLuggage53" type="Node2D" parent="World"]
+position = Vector2(2008, 989)
+script = ExtResource("prop")
+region = Rect2(352, 3248, 32, 32)
+solid = Vector2(26, 9)
+
+[node name="LateLuggage54" type="Node2D" parent="World"]
+position = Vector2(2264, 989)
+script = ExtResource("prop")
+region = Rect2(352, 3248, 32, 32)
+solid = Vector2(26, 9)
+
+[node name="LateLuggage55" type="Node2D" parent="World"]
+position = Vector2(2280, 1133)
+script = ExtResource("prop")
+region = Rect2(352, 3248, 32, 32)
+solid = Vector2(26, 9)
+
+[node name="MoonLamp56" type="Node2D" parent="World"]
+position = Vector2(2024, 1149)
+script = ExtResource("prop")
+region = Rect2(320, 3200, 16, 32)
+solid = Vector2(8, 5)
+frames = 1
+glow_radius = 78
+glow_tint = Color(0.89999997615814, 0.89999997615814, 1.0, 1)
+glow_height = 23.0
+
+[node name="MoonLamp57" type="Node2D" parent="World"]
+position = Vector2(2200, 1165)
+script = ExtResource("prop")
+region = Rect2(320, 3200, 16, 32)
+solid = Vector2(8, 5)
+frames = 1
+glow_radius = 78
+glow_tint = Color(0.89999997615814, 0.89999997615814, 1.0, 1)
+glow_height = 23.0
+
+[node name="StarReeds58" type="Node2D" parent="World"]
+position = Vector2(1016, 157)
+script = ExtResource("prop")
+region = Rect2(320, 3248, 16, 32)
+solid = Vector2(9, 5)
+frames = 1
+glow_radius = 44
+glow_tint = Color(0.40000000596046, 1.0, 0.87999999523163, 1)
+glow_height = 22.0
+
+[node name="StarReeds59" type="Node2D" parent="World"]
+position = Vector2(1048, 141)
+script = ExtResource("prop")
+region = Rect2(320, 3248, 16, 32)
+solid = Vector2(9, 5)
+frames = 1
+glow_radius = 44
+glow_tint = Color(0.40000000596046, 1.0, 0.87999999523163, 1)
+glow_height = 22.0
+
+[node name="StarReeds60" type="Node2D" parent="World"]
+position = Vector2(1384, 141)
+script = ExtResource("prop")
+region = Rect2(320, 3248, 16, 32)
+solid = Vector2(9, 5)
+frames = 1
+glow_radius = 44
+glow_tint = Color(0.40000000596046, 1.0, 0.87999999523163, 1)
+glow_height = 22.0
+
+[node name="StarReeds61" type="Node2D" parent="World"]
+position = Vector2(1416, 173)
+script = ExtResource("prop")
+region = Rect2(320, 3248, 16, 32)
+solid = Vector2(9, 5)
+frames = 1
+glow_radius = 44
+glow_tint = Color(0.40000000596046, 1.0, 0.87999999523163, 1)
+glow_height = 22.0
+
+[node name="StarReeds62" type="Node2D" parent="World"]
+position = Vector2(1032, 301)
+script = ExtResource("prop")
+region = Rect2(320, 3248, 16, 32)
+solid = Vector2(9, 5)
+frames = 1
+glow_radius = 44
+glow_tint = Color(0.40000000596046, 1.0, 0.87999999523163, 1)
+glow_height = 22.0
+
+[node name="StarReeds63" type="Node2D" parent="World"]
+position = Vector2(1384, 301)
+script = ExtResource("prop")
+region = Rect2(320, 3248, 16, 32)
+solid = Vector2(9, 5)
+frames = 1
+glow_radius = 44
+glow_tint = Color(0.40000000596046, 1.0, 0.87999999523163, 1)
+glow_height = 22.0
+
+[node name="MoonLamp64" type="Node2D" parent="World"]
+position = Vector2(1128, 125)
+script = ExtResource("prop")
+region = Rect2(320, 3200, 16, 32)
+solid = Vector2(8, 5)
+frames = 1
+glow_radius = 78
+glow_tint = Color(0.89999997615814, 0.89999997615814, 1.0, 1)
+glow_height = 23.0
+
+[node name="MoonLamp65" type="Node2D" parent="World"]
+position = Vector2(1304, 125)
+script = ExtResource("prop")
+region = Rect2(320, 3200, 16, 32)
+solid = Vector2(8, 5)
+frames = 1
+glow_radius = 78
+glow_tint = Color(0.89999997615814, 0.89999997615814, 1.0, 1)
+glow_height = 23.0
+
+[node name="StarGlobe66" type="Node2D" parent="World"]
+position = Vector2(1000, 957)
+script = ExtResource("prop")
+region = Rect2(256, 3200, 32, 48)
+solid = Vector2(18, 8)
+frames = 1
+glow_radius = 64
+glow_tint = Color(1.0, 0.85000002384186, 0.40000000596046, 1)
+glow_height = 30.0
+
+[node name="NightStack67" type="Node2D" parent="World"]
+position = Vector2(1000, 1197)
+script = ExtResource("prop")
+region = Rect2(288, 3200, 32, 32)
+solid = Vector2(26, 9)
+frames = 1
+glow_radius = 34
+glow_tint = Color(0.75, 0.55000001192093, 1.0, 1)
+glow_height = 12.0
+
+[node name="NightStack68" type="Node2D" parent="World"]
+position = Vector2(1416, 1197)
+script = ExtResource("prop")
+region = Rect2(288, 3200, 32, 32)
+solid = Vector2(26, 9)
+frames = 1
+glow_radius = 34
+glow_tint = Color(0.75, 0.55000001192093, 1.0, 1)
+glow_height = 12.0
+
+[node name="StarCrate69" type="Node2D" parent="World"]
+position = Vector2(1304, 1213)
+script = ExtResource("prop")
+region = Rect2(384, 3200, 32, 32)
+solid = Vector2(24, 9)
+frames = 1
+glow_radius = 56
+glow_tint = Color(1.0, 0.85000002384186, 0.40000000596046, 1)
+glow_height = 18.0
+
+[node name="MoonLamp70" type="Node2D" parent="World"]
+position = Vector2(984, 1069)
+script = ExtResource("prop")
+region = Rect2(320, 3200, 16, 32)
+solid = Vector2(8, 5)
+frames = 1
+glow_radius = 78
+glow_tint = Color(0.89999997615814, 0.89999997615814, 1.0, 1)
+glow_height = 23.0
+
+[node name="MoonLamp71" type="Node2D" parent="World"]
+position = Vector2(1416, 1069)
+script = ExtResource("prop")
+region = Rect2(320, 3200, 16, 32)
+solid = Vector2(8, 5)
+frames = 1
+glow_radius = 78
+glow_tint = Color(0.89999997615814, 0.89999997615814, 1.0, 1)
+glow_height = 23.0
+
+[node name="MoonLamp72" type="Node2D" parent="World"]
+position = Vector2(1128, 1213)
+script = ExtResource("prop")
+region = Rect2(320, 3200, 16, 32)
+solid = Vector2(8, 5)
+frames = 1
+glow_radius = 78
+glow_tint = Color(0.89999997615814, 0.89999997615814, 1.0, 1)
+glow_height = 23.0
+
+[node name="NightScraps73" type="Node2D" parent="World"]
+position = Vector2(1176, 1965)
+script = ExtResource("prop")
+region = Rect2(336, 3232, 16, 16)
+
+[node name="NightScraps74" type="Node2D" parent="World"]
+position = Vector2(1256, 1949)
+script = ExtResource("prop")
+region = Rect2(336, 3232, 16, 16)
+
+[node name="NightScraps75" type="Node2D" parent="World"]
+position = Vector2(1240, 1853)
+script = ExtResource("prop")
+region = Rect2(336, 3232, 16, 16)
+
+[node name="NightScraps76" type="Node2D" parent="World"]
+position = Vector2(1272, 1901)
+script = ExtResource("prop")
+region = Rect2(336, 3232, 16, 16)
+
+[node name="NightScraps77" type="Node2D" parent="World"]
+position = Vector2(1144, 1901)
+script = ExtResource("prop")
+region = Rect2(336, 3232, 16, 16)
+
+[node name="SpilledStars78" type="Node2D" parent="World"]
+position = Vector2(1128, 1437)
+script = ExtResource("prop")
+region = Rect2(320, 3232, 16, 16)
+frames = 1
+glow_radius = 26
+glow_tint = Color(1.0, 0.85000002384186, 0.40000000596046, 1)
+glow_height = 4.0
+
+[node name="SpilledStars79" type="Node2D" parent="World"]
+position = Vector2(1064, 1645)
+script = ExtResource("prop")
+region = Rect2(320, 3232, 16, 16)
+frames = 1
+glow_radius = 26
+glow_tint = Color(1.0, 0.85000002384186, 0.40000000596046, 1)
+glow_height = 4.0
+
+[node name="SpilledStars80" type="Node2D" parent="World"]
+position = Vector2(1128, 1565)
+script = ExtResource("prop")
+region = Rect2(320, 3232, 16, 16)
+frames = 1
+glow_radius = 26
+glow_tint = Color(1.0, 0.85000002384186, 0.40000000596046, 1)
+glow_height = 4.0
+
+[node name="NightScraps81" type="Node2D" parent="World"]
+position = Vector2(552, 1437)
+script = ExtResource("prop")
+region = Rect2(336, 3232, 16, 16)
+
+[node name="NightScraps82" type="Node2D" parent="World"]
+position = Vector2(648, 1501)
+script = ExtResource("prop")
+region = Rect2(336, 3232, 16, 16)
+
+[node name="NightScraps83" type="Node2D" parent="World"]
+position = Vector2(824, 1437)
+script = ExtResource("prop")
+region = Rect2(336, 3232, 16, 16)
+
+[node name="NightScraps84" type="Node2D" parent="World"]
+position = Vector2(808, 1389)
+script = ExtResource("prop")
+region = Rect2(336, 3232, 16, 16)
+
+[node name="NightScraps85" type="Node2D" parent="World"]
+position = Vector2(744, 1549)
+script = ExtResource("prop")
+region = Rect2(336, 3232, 16, 16)
+
+[node name="NightScraps86" type="Node2D" parent="World"]
+position = Vector2(472, 1373)
+script = ExtResource("prop")
+region = Rect2(336, 3232, 16, 16)
+
+[node name="NightScraps87" type="Node2D" parent="World"]
+position = Vector2(696, 1437)
+script = ExtResource("prop")
+region = Rect2(336, 3232, 16, 16)
+
+[node name="NightScraps88" type="Node2D" parent="World"]
+position = Vector2(696, 1533)
+script = ExtResource("prop")
+region = Rect2(336, 3232, 16, 16)
+
+[node name="NightScraps89" type="Node2D" parent="World"]
+position = Vector2(600, 1405)
+script = ExtResource("prop")
+region = Rect2(336, 3232, 16, 16)
+
+[node name="NightScraps90" type="Node2D" parent="World"]
+position = Vector2(680, 1325)
+script = ExtResource("prop")
+region = Rect2(336, 3232, 16, 16)
+
+[node name="NightScraps91" type="Node2D" parent="World"]
+position = Vector2(552, 1469)
+script = ExtResource("prop")
+region = Rect2(336, 3232, 16, 16)
+
+[node name="NightScraps92" type="Node2D" parent="World"]
+position = Vector2(600, 1421)
+script = ExtResource("prop")
+region = Rect2(336, 3232, 16, 16)
+
+[node name="SpilledStars93" type="Node2D" parent="World"]
+position = Vector2(1656, 1533)
+script = ExtResource("prop")
+region = Rect2(320, 3232, 16, 16)
+frames = 1
+glow_radius = 26
+glow_tint = Color(1.0, 0.85000002384186, 0.40000000596046, 1)
+glow_height = 4.0
+
+[node name="SpilledStars94" type="Node2D" parent="World"]
+position = Vector2(1704, 1325)
+script = ExtResource("prop")
+region = Rect2(320, 3232, 16, 16)
+frames = 1
+glow_radius = 26
+glow_tint = Color(1.0, 0.85000002384186, 0.40000000596046, 1)
+glow_height = 4.0
+
+[node name="SpilledStars95" type="Node2D" parent="World"]
+position = Vector2(1592, 1437)
+script = ExtResource("prop")
+region = Rect2(320, 3232, 16, 16)
+frames = 1
+glow_radius = 26
+glow_tint = Color(1.0, 0.85000002384186, 0.40000000596046, 1)
+glow_height = 4.0
+
+[node name="SpilledStars96" type="Node2D" parent="World"]
+position = Vector2(1736, 1405)
+script = ExtResource("prop")
+region = Rect2(320, 3232, 16, 16)
+frames = 1
+glow_radius = 26
+glow_tint = Color(1.0, 0.85000002384186, 0.40000000596046, 1)
+glow_height = 4.0
+
+[node name="SpilledStars97" type="Node2D" parent="World"]
+position = Vector2(1816, 1549)
+script = ExtResource("prop")
+region = Rect2(320, 3232, 16, 16)
+frames = 1
+glow_radius = 26
+glow_tint = Color(1.0, 0.85000002384186, 0.40000000596046, 1)
+glow_height = 4.0
+
+[node name="SpilledStars98" type="Node2D" parent="World"]
+position = Vector2(1704, 1517)
+script = ExtResource("prop")
+region = Rect2(320, 3232, 16, 16)
+frames = 1
+glow_radius = 26
+glow_tint = Color(1.0, 0.85000002384186, 0.40000000596046, 1)
+glow_height = 4.0
+
+[node name="SpilledStars99" type="Node2D" parent="World"]
+position = Vector2(1880, 1341)
+script = ExtResource("prop")
+region = Rect2(320, 3232, 16, 16)
+frames = 1
+glow_radius = 26
+glow_tint = Color(1.0, 0.85000002384186, 0.40000000596046, 1)
+glow_height = 4.0
+
+[node name="SpilledStars100" type="Node2D" parent="World"]
+position = Vector2(1720, 1549)
+script = ExtResource("prop")
+region = Rect2(320, 3232, 16, 16)
+frames = 1
+glow_radius = 26
+glow_tint = Color(1.0, 0.85000002384186, 0.40000000596046, 1)
+glow_height = 4.0
+
+[node name="SpilledStars101" type="Node2D" parent="World"]
+position = Vector2(1720, 1421)
+script = ExtResource("prop")
+region = Rect2(320, 3232, 16, 16)
+frames = 1
+glow_radius = 26
+glow_tint = Color(1.0, 0.85000002384186, 0.40000000596046, 1)
+glow_height = 4.0
+
+[node name="SpilledStars102" type="Node2D" parent="World"]
+position = Vector2(1720, 1533)
+script = ExtResource("prop")
+region = Rect2(320, 3232, 16, 16)
+frames = 1
+glow_radius = 26
+glow_tint = Color(1.0, 0.85000002384186, 0.40000000596046, 1)
+glow_height = 4.0
+
+[node name="SpilledStars103" type="Node2D" parent="World"]
+position = Vector2(1656, 1565)
+script = ExtResource("prop")
+region = Rect2(320, 3232, 16, 16)
+frames = 1
+glow_radius = 26
+glow_tint = Color(1.0, 0.85000002384186, 0.40000000596046, 1)
+glow_height = 4.0
+
+[node name="SpilledStars104" type="Node2D" parent="World"]
+position = Vector2(1608, 1453)
+script = ExtResource("prop")
+region = Rect2(320, 3232, 16, 16)
+frames = 1
+glow_radius = 26
+glow_tint = Color(1.0, 0.85000002384186, 0.40000000596046, 1)
+glow_height = 4.0
+
+[node name="NightScraps105" type="Node2D" parent="World"]
+position = Vector2(456, 621)
+script = ExtResource("prop")
+region = Rect2(336, 3232, 16, 16)
+
+[node name="NightScraps106" type="Node2D" parent="World"]
+position = Vector2(680, 621)
+script = ExtResource("prop")
+region = Rect2(336, 3232, 16, 16)
+
+[node name="NightScraps107" type="Node2D" parent="World"]
+position = Vector2(584, 605)
+script = ExtResource("prop")
+region = Rect2(336, 3232, 16, 16)
+
+[node name="NightScraps108" type="Node2D" parent="World"]
+position = Vector2(792, 685)
+script = ExtResource("prop")
+region = Rect2(336, 3232, 16, 16)
+
+[node name="NightScraps109" type="Node2D" parent="World"]
+position = Vector2(696, 653)
+script = ExtResource("prop")
+region = Rect2(336, 3232, 16, 16)
+
+[node name="NightScraps110" type="Node2D" parent="World"]
+position = Vector2(792, 669)
+script = ExtResource("prop")
+region = Rect2(336, 3232, 16, 16)
+
+[node name="NightScraps111" type="Node2D" parent="World"]
+position = Vector2(808, 669)
+script = ExtResource("prop")
+region = Rect2(336, 3232, 16, 16)
+
+[node name="SpilledStars112" type="Node2D" parent="World"]
+position = Vector2(536, 541)
+script = ExtResource("prop")
+region = Rect2(320, 3232, 16, 16)
+frames = 1
+glow_radius = 26
+glow_tint = Color(1.0, 0.85000002384186, 0.40000000596046, 1)
+glow_height = 4.0
+
+[node name="SpilledStars113" type="Node2D" parent="World"]
+position = Vector2(728, 589)
+script = ExtResource("prop")
+region = Rect2(320, 3232, 16, 16)
+frames = 1
+glow_radius = 26
+glow_tint = Color(1.0, 0.85000002384186, 0.40000000596046, 1)
+glow_height = 4.0
+
+[node name="SpilledStars114" type="Node2D" parent="World"]
+position = Vector2(1800, 813)
+script = ExtResource("prop")
+region = Rect2(320, 3232, 16, 16)
+frames = 1
+glow_radius = 26
+glow_tint = Color(1.0, 0.85000002384186, 0.40000000596046, 1)
+glow_height = 4.0
+
+[node name="SpilledStars115" type="Node2D" parent="World"]
+position = Vector2(1768, 605)
+script = ExtResource("prop")
+region = Rect2(320, 3232, 16, 16)
+frames = 1
+glow_radius = 26
+glow_tint = Color(1.0, 0.85000002384186, 0.40000000596046, 1)
+glow_height = 4.0
+
+[node name="SpilledStars116" type="Node2D" parent="World"]
+position = Vector2(1848, 749)
+script = ExtResource("prop")
+region = Rect2(320, 3232, 16, 16)
+frames = 1
+glow_radius = 26
+glow_tint = Color(1.0, 0.85000002384186, 0.40000000596046, 1)
+glow_height = 4.0
+
+[node name="SpilledStars117" type="Node2D" parent="World"]
+position = Vector2(1912, 653)
+script = ExtResource("prop")
+region = Rect2(320, 3232, 16, 16)
+frames = 1
+glow_radius = 26
+glow_tint = Color(1.0, 0.85000002384186, 0.40000000596046, 1)
+glow_height = 4.0
+
+[node name="NightScraps118" type="Node2D" parent="World"]
+position = Vector2(1320, 605)
+script = ExtResource("prop")
+region = Rect2(336, 3232, 16, 16)
+
+[node name="NightScraps119" type="Node2D" parent="World"]
+position = Vector2(1080, 621)
+script = ExtResource("prop")
+region = Rect2(336, 3232, 16, 16)
+
+[node name="NightScraps120" type="Node2D" parent="World"]
+position = Vector2(1256, 477)
+script = ExtResource("prop")
+region = Rect2(336, 3232, 16, 16)
+
+[node name="NightScraps121" type="Node2D" parent="World"]
+position = Vector2(1288, 509)
+script = ExtResource("prop")
+region = Rect2(336, 3232, 16, 16)
+
+[node name="NightScraps122" type="Node2D" parent="World"]
+position = Vector2(1272, 493)
+script = ExtResource("prop")
+region = Rect2(336, 3232, 16, 16)
+
+[node name="SpilledStars123" type="Node2D" parent="World"]
+position = Vector2(1384, 477)
+script = ExtResource("prop")
+region = Rect2(320, 3232, 16, 16)
+frames = 1
+glow_radius = 26
+glow_tint = Color(1.0, 0.85000002384186, 0.40000000596046, 1)
+glow_height = 4.0
+
+[node name="SpilledStars124" type="Node2D" parent="World"]
+position = Vector2(1288, 653)
+script = ExtResource("prop")
+region = Rect2(320, 3232, 16, 16)
+frames = 1
+glow_radius = 26
+glow_tint = Color(1.0, 0.85000002384186, 0.40000000596046, 1)
+glow_height = 4.0
+
+[node name="SpilledStars125" type="Node2D" parent="World"]
+position = Vector2(1160, 621)
+script = ExtResource("prop")
+region = Rect2(320, 3232, 16, 16)
+frames = 1
+glow_radius = 26
+glow_tint = Color(1.0, 0.85000002384186, 0.40000000596046, 1)
+glow_height = 4.0
+
+[node name="SpilledStars126" type="Node2D" parent="World"]
+position = Vector2(1048, 605)
+script = ExtResource("prop")
+region = Rect2(320, 3232, 16, 16)
+frames = 1
+glow_radius = 26
+glow_tint = Color(1.0, 0.85000002384186, 0.40000000596046, 1)
+glow_height = 4.0
+
+[node name="SpilledStars127" type="Node2D" parent="World"]
+position = Vector2(1144, 525)
+script = ExtResource("prop")
+region = Rect2(320, 3232, 16, 16)
+frames = 1
+glow_radius = 26
+glow_tint = Color(1.0, 0.85000002384186, 0.40000000596046, 1)
+glow_height = 4.0
+
+[node name="MoonLamp128" type="Node2D" parent="World"]
+position = Vector2(632, 925)
+script = ExtResource("prop")
+region = Rect2(320, 3200, 16, 32)
+solid = Vector2(8, 5)
+frames = 1
+glow_radius = 78
+glow_tint = Color(0.89999997615814, 0.89999997615814, 1.0, 1)
+glow_height = 23.0
+
+[node name="MoonLamp129" type="Node2D" parent="World"]
+position = Vector2(632, 1165)
+script = ExtResource("prop")
+region = Rect2(320, 3200, 16, 32)
+solid = Vector2(8, 5)
+frames = 1
+glow_radius = 78
+glow_tint = Color(0.89999997615814, 0.89999997615814, 1.0, 1)
+glow_height = 23.0
+
+[node name="MoonLamp130" type="Node2D" parent="World"]
+position = Vector2(1752, 989)
+script = ExtResource("prop")
+region = Rect2(320, 3200, 16, 32)
+solid = Vector2(8, 5)
+frames = 1
+glow_radius = 78
+glow_tint = Color(0.89999997615814, 0.89999997615814, 1.0, 1)
+glow_height = 23.0
+
+[node name="Banner1" type="Sprite2D" parent="World"]
+z_index = -1
+position = Vector2(168, 904)
+texture = SubResource("tex_banner0")
+
+[node name="Banner2" type="Sprite2D" parent="World"]
+z_index = -1
+position = Vector2(328, 904)
+texture = SubResource("tex_banner1")
+
+[node name="Banner3" type="Sprite2D" parent="World"]
+z_index = -1
+position = Vector2(2056, 904)
+texture = SubResource("tex_banner2")
+
+[node name="Banner4" type="Sprite2D" parent="World"]
+z_index = -1
+position = Vector2(2200, 904)
+texture = SubResource("tex_banner3")
+
+[node name="Banner5" type="Sprite2D" parent="World"]
+z_index = -1
+position = Vector2(1064, 856)
+texture = SubResource("tex_banner4")
+
+[node name="Banner6" type="Sprite2D" parent="World"]
+z_index = -1
+position = Vector2(1352, 856)
+texture = SubResource("tex_banner5")
+
+[node name="Stargazer" parent="World" instance=ExtResource("npc")]
+position = Vector2(1128, 1480)
+display_name = "Stargazer Ione Farrow"
+sheet_row = 192
+lines = PackedStringArray("The Eyepiece. Mind the tripod. You can see eleven thousand stars from here; I've counted.", "The sun won't set out there, so the nights pile up in here. A hundred years of them.")
+
+[node name="Trader" parent="World" instance=ExtResource("npc")]
+position = Vector2(1320, 1480)
+display_name = "Osric Nod"
+sheet_row = 193
+
+[node name="Child" parent="World" instance=ExtResource("npc")]
+position = Vector2(1064, 1560)
+display_name = "Pin"
+sheet_row = 194
+lines = PackedStringArray("When you cut the string on a night, all the nightcaps get out. I'm not allowed scissors.", "The Moon goes full before it throws the tide at you. That's when to run.", "The Comet only runs in straight lines. It's too late to go round anything!")
+
+[node name="StashChest" parent="World" instance=ExtResource("npc")]
+position = Vector2(1032, 1592)
+display_name = "Stash"
+prompt = "Open"
+bob = false
+texture = SubResource("tex_StashChest")
+
+[node name="RunStone" parent="World" instance=ExtResource("npc")]
+position = Vector2(1304, 1944)
+display_name = "Forgetting stone"
+prompt = "Touch"
+bob = false
+
+[node name="Camp1" type="Node2D" parent="World"]
+position = Vector2(552, 1384)
+script = ExtResource("camp")
+members = Array[PackedScene]([ExtResource("enemy_bundled_night"), ExtResource("enemy_nightcap"), ExtResource("enemy_nightcap")])
+level = 46
+once = true
+spread = 24.0
+
+[node name="Camp2" type="Node2D" parent="World"]
+position = Vector2(744, 1432)
+script = ExtResource("camp")
+members = Array[PackedScene]([ExtResource("enemy_night_porter"), ExtResource("enemy_star_pitcher")])
+level = 46
+once = true
+spread = 24.0
+
+[node name="Camp3" type="Node2D" parent="World"]
+position = Vector2(648, 1544)
+script = ExtResource("camp")
+members = Array[PackedScene]([ExtResource("enemy_moon_clerk"), ExtResource("enemy_night_porter")])
+level = 46
+once = true
+spread = 24.0
+
+[node name="Camp4" type="Node2D" parent="World"]
+position = Vector2(1672, 1432)
+script = ExtResource("camp")
+members = Array[PackedScene]([ExtResource("enemy_star_pitcher"), ExtResource("enemy_star_pitcher")])
+level = 46
+once = true
+spread = 24.0
+
+[node name="Camp5" type="Node2D" parent="World"]
+position = Vector2(1864, 1384)
+script = ExtResource("camp")
+members = Array[PackedScene]([ExtResource("enemy_night_porter"), ExtResource("enemy_moon_clerk")])
+level = 46
+once = true
+spread = 24.0
+
+[node name="Camp6" type="Node2D" parent="World"]
+position = Vector2(1768, 1544)
+script = ExtResource("camp")
+members = Array[PackedScene]([ExtResource("enemy_bundled_night"), ExtResource("enemy_nightcap"), ExtResource("enemy_nightcap")])
+level = 46
+once = true
+spread = 24.0
+
+[node name="Camp7" type="Node2D" parent="World"]
+position = Vector2(536, 680)
+script = ExtResource("camp")
+members = Array[PackedScene]([ExtResource("enemy_moon_clerk"), ExtResource("enemy_star_pitcher")])
+level = 46
+once = true
+spread = 24.0
+
+[node name="Camp8" type="Node2D" parent="World"]
+position = Vector2(712, 760)
+script = ExtResource("camp")
+members = Array[PackedScene]([ExtResource("enemy_bundled_night"), ExtResource("enemy_nightcap"), ExtResource("enemy_night_porter")])
+level = 46
+once = true
+spread = 24.0
+
+[node name="Camp9" type="Node2D" parent="World"]
+position = Vector2(1704, 728)
+script = ExtResource("camp")
+members = Array[PackedScene]([ExtResource("enemy_night_porter"), ExtResource("enemy_star_pitcher")])
+level = 46
+once = true
+spread = 24.0
+
+[node name="Camp10" type="Node2D" parent="World"]
+position = Vector2(1832, 648)
+script = ExtResource("camp")
+members = Array[PackedScene]([ExtResource("enemy_bundled_night"), ExtResource("enemy_nightcap"), ExtResource("enemy_moon_clerk")])
+level = 46
+once = true
+spread = 24.0
+
+[node name="Camp11" type="Node2D" parent="World"]
+position = Vector2(1048, 536)
+script = ExtResource("camp")
+members = Array[PackedScene]([ExtResource("enemy_moon_clerk"), ExtResource("enemy_night_porter")])
+level = 46
+once = true
+spread = 24.0
+
+[node name="Camp12" type="Node2D" parent="World"]
+position = Vector2(1368, 584)
+script = ExtResource("camp")
+members = Array[PackedScene]([ExtResource("enemy_star_pitcher"), ExtResource("enemy_nightcap")])
+level = 46
+once = true
+spread = 24.0
+
+[node name="Camp13" type="Node2D" parent="World"]
+position = Vector2(648, 1192)
+script = ExtResource("camp")
+members = Array[PackedScene]([ExtResource("enemy_night_porter"), ExtResource("enemy_nightcap")])
+level = 46
+once = true
+spread = 24.0
+route = PackedVector2Array(648, 1272, 648, 1128)
+
+[node name="Camp14" type="Node2D" parent="World"]
+position = Vector2(648, 920)
+script = ExtResource("camp")
+members = Array[PackedScene]([ExtResource("enemy_star_pitcher"), ExtResource("enemy_nightcap")])
+level = 46
+once = true
+spread = 24.0
+route = PackedVector2Array(648, 984, 648, 856)
+
+[node name="Camp15" type="Node2D" parent="World"]
+position = Vector2(1768, 1192)
+script = ExtResource("camp")
+members = Array[PackedScene]([ExtResource("enemy_star_pitcher"), ExtResource("enemy_nightcap")])
+level = 46
+once = true
+spread = 24.0
+route = PackedVector2Array(1768, 1272, 1768, 1128)
+
+[node name="Camp16" type="Node2D" parent="World"]
+position = Vector2(1768, 920)
+script = ExtResource("camp")
+members = Array[PackedScene]([ExtResource("enemy_night_porter"), ExtResource("enemy_nightcap")])
+level = 46
+once = true
+spread = 24.0
+route = PackedVector2Array(1768, 984, 1768, 856)
+
+[node name="Camp17" type="Node2D" parent="World"]
+position = Vector2(872, 600)
+script = ExtResource("camp")
+members = Array[PackedScene]([ExtResource("enemy_moon_clerk"), ExtResource("enemy_nightcap")])
+level = 46
+once = true
+spread = 24.0
+route = PackedVector2Array(808, 632, 936, 568)
+
+[node name="Camp18" type="Node2D" parent="World"]
+position = Vector2(1544, 600)
+script = ExtResource("camp")
+members = Array[PackedScene]([ExtResource("enemy_nightcap"), ExtResource("enemy_nightcap")])
+level = 46
+once = true
+spread = 24.0
+route = PackedVector2Array(1608, 632, 1480, 568)
+
+[node name="Vein1" type="Node2D" parent="World"]
+position = Vector2(488, 1416)
+script = ExtResource("gather")
+data = ExtResource("gather_rich_zephyrite_vein")
+once = true
+
+[node name="Vein2" type="Node2D" parent="World"]
+position = Vector2(1928, 1416)
+script = ExtResource("gather")
+data = ExtResource("gather_rich_zephyrite_vein")
+once = true
+
+[node name="Vein3" type="Node2D" parent="World"]
+position = Vector2(456, 648)
+script = ExtResource("gather")
+data = ExtResource("gather_rich_zephyrite_vein")
+once = true
+
+[node name="Vein4" type="Node2D" parent="World"]
+position = Vector2(1944, 680)
+script = ExtResource("gather")
+data = ExtResource("gather_rich_zephyrite_vein")
+once = true
+
+[node name="Vein5" type="Node2D" parent="World"]
+position = Vector2(1384, 504)
+script = ExtResource("gather")
+data = ExtResource("gather_rich_zephyrite_vein")
+once = true
+
+[node name="MoonBerth" type="Node2D" parent="World"]
+y_sort_enabled = true
+script = ExtResource("lair")
+room_rect = Rect2(64, 912, 416, 272)
+
+[node name="Enemies" type="Node2D" parent="World/MoonBerth"]
+y_sort_enabled = true
+
+[node name="UnrisenMoon" parent="World/MoonBerth/Enemies" instance=ExtResource("enemy_unrisen_moon")]
+position = Vector2(264, 1048)
+level = 46
+
+[node name="Barriers" type="Node2D" parent="World/MoonBerth"]
+
+
+[node name="Barrier1" parent="World/MoonBerth/Barriers" instance=ExtResource("barrier")]
+position = Vector2(480, 1040)
+cells = Vector2i(1, 4)
+
+[node name="LongPlatform" type="Node2D" parent="World"]
+y_sort_enabled = true
+script = ExtResource("lair")
+room_rect = Rect2(1920, 912, 416, 272)
+
+[node name="Enemies" type="Node2D" parent="World/LongPlatform"]
+y_sort_enabled = true
+
+[node name="LateComet" parent="World/LongPlatform/Enemies" instance=ExtResource("enemy_late_comet")]
+position = Vector2(2136, 1048)
+level = 46
+
+[node name="Barriers" type="Node2D" parent="World/LongPlatform"]
+
+
+[node name="Barrier1" parent="World/LongPlatform/Barriers" instance=ExtResource("barrier")]
+position = Vector2(1904, 1040)
+cells = Vector2i(1, 4)
+
+[node name="HeronReeds" type="Node2D" parent="World"]
+y_sort_enabled = true
+script = ExtResource("lair")
+room_rect = Rect2(960, 80, 480, 256)
+
+[node name="Enemies" type="Node2D" parent="World/HeronReeds"]
+y_sort_enabled = true
+
+[node name="StarHeron" parent="World/HeronReeds/Enemies" instance=ExtResource("enemy_star_heron")]
+position = Vector2(1208, 184)
+level = 46
+
+[node name="Barriers" type="Node2D" parent="World/HeronReeds"]
+
+
+[node name="Barrier1" parent="World/HeronReeds/Barriers" instance=ExtResource("barrier")]
+position = Vector2(1184, 336)
+cells = Vector2i(4, 1)
+
+[node name="Heart" type="Node2D" parent="World"]
+y_sort_enabled = true
+script = ExtResource("lair")
+room_rect = Rect2(928, 864, 544, 368)
+
+[node name="Enemies" type="Node2D" parent="World/Heart"]
+y_sort_enabled = true
+
+[node name="HundredthNight" parent="World/Heart/Enemies" instance=ExtResource("enemy_hundredth_night")]
+position = Vector2(1208, 1064)
+level = 47
+
+[node name="Barriers" type="Node2D" parent="World/Heart"]
+
+
+[node name="Barrier1" parent="World/Heart/Barriers" instance=ExtResource("barrier")]
+position = Vector2(1184, 848)
+cells = Vector2i(4, 1)
+
+[node name="SealGate" type="Node2D" parent="World"]
+position = Vector2(1184, 736)
+script = ExtResource("seal_gate")
+title = "The Evening Door"
+seals = Array[StringName]([&"unrisen_moon", &"star_heron", &"late_comet"])
+needed = 2
+cells = Vector2i(4, 1)
+posts = PackedVector2Array(-56, -104, 104, -104, 104, -248)
+
+[node name="WaystoneNightsGate" type="Node2D" parent="World"]
+position = Vector2(1320, 1848)
+script = ExtResource("waystone")
+id = &"nights_gate"
+title = "Behind the Gate Waystone"
+known_from_start = true
+
+[node name="WaystoneNightsEyepiece" type="Node2D" parent="World"]
+position = Vector2(1384, 1592)
+script = ExtResource("waystone")
+id = &"nights_eyepiece"
+title = "Eyepiece Waystone"
+
+[node name="WaystoneNightsHours" type="Node2D" parent="World"]
+position = Vector2(728, 632)
+script = ExtResource("waystone")
+id = &"nights_hours"
+title = "Small Hours Waystone"
+
+[node name="WaystoneNightsEvening" type="Node2D" parent="World"]
+position = Vector2(1112, 584)
+script = ExtResource("waystone")
+id = &"nights_evening"
+title = "Evening Hall Waystone"
+
+[node name="TheEyepiecePlace" type="Node2D" parent="World"]
+position = Vector2(1208, 1544)
+script = ExtResource("landmark")
+id = &"the_eyepiece"
+title = "The Eyepiece"
+radius = 120.0
+
+[node name="Rest" type="Node2D" parent="World"]
+position = Vector2(1320, 1576)
+script = ExtResource("rest")
+
+[node name="WaystoneEntrance" parent="World" instance=ExtResource("gate")]
+position = Vector2(1096, 1848)
+target_scene = "res://src/world/overworld/skyfold.tscn"
+target_spawn = &"FromNights"
+prompt = "Return"
+title = "Waystone: back into the sun"
+texture = SubResource("tex_WaystoneEntrance")
+frames = 4
+loop = true
+
+[node name="WaystoneDeep" parent="World" instance=ExtResource("gate")]
+position = Vector2(1400, 936)
+target_scene = "res://src/world/overworld/skyfold.tscn"
+target_spawn = &"FromNights"
+prompt = "Return"
+title = "Waystone: back into the sun"
+texture = SubResource("tex_WaystoneDeep")
+frames = 4
+loop = true
+unlock_room = NodePath("../Heart")
+locked_message = "The waystone is dark. It doesn't seem to mind."
+
+[node name="Spawns" type="Node2D" parent="."]
+
+
+[node name="Default" type="Marker2D" parent="Spawns"]
+position = Vector2(1208, 1944)
+
+[node name="FromHub" type="Marker2D" parent="Spawns"]
+position = Vector2(1208, 1944)
+
+[node name="WaystoneNightsGate" type="Marker2D" parent="Spawns"]
+position = Vector2(1320, 1864)
+
+[node name="WaystoneNightsEyepiece" type="Marker2D" parent="Spawns"]
+position = Vector2(1384, 1608)
+
+[node name="WaystoneNightsHours" type="Marker2D" parent="Spawns"]
+position = Vector2(728, 648)
+
+[node name="WaystoneNightsEvening" type="Marker2D" parent="Spawns"]
+position = Vector2(1112, 600)
+
+[node name="Projectiles" type="Node2D" parent="."]
+script = ExtResource("pool")
+
+[node name="HUD" parent="." instance=ExtResource("hud")]
+
+
+[node name="InventoryScreen" parent="." instance=ExtResource("inventory")]
+
+
+[node name="ShopScreen" type="CanvasLayer" parent="."]
+script = ExtResource("shop")
+
+[node name="StashScreen" type="CanvasLayer" parent="."]
+script = ExtResource("stash")
+
+[node name="DungeonMapScreen" type="CanvasLayer" parent="."]
+script = ExtResource("dungeon_map")
+

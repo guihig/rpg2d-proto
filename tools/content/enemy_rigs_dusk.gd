@@ -272,4 +272,11 @@ const RIGS: Dictionary = {
 	&"stormsinger":
 	{"kind": "folk", "motes": "cw", "sleeve": "K22", "hand": "eE", "legs": "K2", "boots": "K2"},
 	&"gustlet": {"kind": "blob"},
+	# The Hundred Nights (nights.txt)
+	&"nightporter": {"kind": "folk", "sleeve": "bBB", "hand": "ww", "legs": "Kb", "boots": "KK"},
+	&"starpitcher":
+	{"kind": "folk", "motes": "zw", "sleeve": "pPP", "hand": "34", "legs": "pP", "boots": "34"},
+	&"moonclerk":
+	{"kind": "folk", "motes": "wu", "sleeve": "KbB", "hand": "Aw", "legs": "Kb", "boots": "KK"},
+	&"nightcap": {"kind": "blob"},
 }

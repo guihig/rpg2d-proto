@@ -57,6 +57,7 @@ const LEVELS: Dictionary[String, int] = {
 	"dark": 40,
 	"sky": 41,
 	"loft": 43,
+	"nights": 47,
 	"campfire": 20,
 }
 ## Plots by land.

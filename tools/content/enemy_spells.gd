@@ -670,6 +670,20 @@ const SPELLS: Dictionary[StringName, Array] = {
 		["squall", "Squall", BOLTS, 1.6, 6.0, {"pattern": "singer_squall"}],
 		["storm_hum", "Hum", BOLTS, 1.0, 0.0, {"pattern": "storm_hum"}],
 	],
+	&"moon_clerk":
+	[
+		[
+			"balance_the_books",
+			"Balance the Books",
+			MEND,
+			1.9,
+			9.0,
+			{"heal_share": 0.6, "reach": 140.0}
+		],
+		["high_tide", "High Tide", BOLTS, 1.6, 6.0, {"pattern": "clerk_tide"}],
+		["tally", "Tally", BOLTS, 1.0, 0.0, {"pattern": "clerk_tally"}],
+	],
+	&"bundled_night": [["string_slipping", "String Slipping", SPECIAL, 1.8, 0.0, {}]],
 	&"storm_jar": [["jar_cracking", "Cracking", SPECIAL, 1.8, 0.0, {}]],
 	&"memory_monk":
 	[
