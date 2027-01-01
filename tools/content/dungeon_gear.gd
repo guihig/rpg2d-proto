@@ -28,6 +28,7 @@ const FireboxItems = preload("res://tools/content/firebox_items.gd")
 const WellItems = preload("res://tools/content/well_items.gd")
 const LoftItems = preload("res://tools/content/loft_items.gd")
 const NightsItems = preload("res://tools/content/nights_items.gd")
+const GyreItems = preload("res://tools/content/gyre_items.gd")
 const EyeItems = preload("res://tools/content/eye_items.gd")
 const DarkItems = preload("res://tools/content/dark_items.gd")
 
@@ -58,6 +59,7 @@ static func sources() -> Array[GDScript]:
 		WellItems,
 		LoftItems,
 		NightsItems,
+		GyreItems,
 		EyeItems,
 		DarkItems
 	]

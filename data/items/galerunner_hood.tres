@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_34c6u"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_ov8nf"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_f7706"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_v1w4d"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vd776"]
+atlas = ExtResource("2_ov8nf")
+region = Rect2(336, 3696, 16, 16)
+
+[sub_resource type="Resource" id="Resource_2vejt"]
+script = ExtResource("3_f7706")
+stat = &"defense"
+flat = 37.0
+
+[sub_resource type="Resource" id="Resource_ubbhy"]
+script = ExtResource("3_f7706")
+stat = &"attack"
+flat = 23.0
+
+[sub_resource type="Resource" id="Resource_rm8il"]
+script = ExtResource("3_f7706")
+stat = &"crit_chance"
+flat = 0.06
+
+[resource]
+script = ExtResource("4_v1w4d")
+slot = 3
+modifiers = Array[ExtResource("3_f7706")]([SubResource("Resource_2vejt"), SubResource("Resource_ubbhy"), SubResource("Resource_rm8il")])
+affix_pool = ExtResource("1_34c6u")
+look = &"galerunner_hood"
+set_id = &"galerunner"
+tier = 6
+dropped_by = "the Runaway Kite"
+id = &"galerunner_hood"
+display_name = "Galerunner Hood"
+icon = SubResource("AtlasTexture_vd776")
+rarity = 3
+value = 900
+description = "Sewn tight at the chin. The first one wasn't, and it is still out there somewhere."

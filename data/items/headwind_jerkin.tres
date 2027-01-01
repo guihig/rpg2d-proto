@@ -1,0 +1,46 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_kw1pj"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_koo5c"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_58tcw"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_3ixh2"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vk3l2"]
+atlas = ExtResource("2_koo5c")
+region = Rect2(288, 3712, 16, 16)
+
+[sub_resource type="Resource" id="Resource_kgd6h"]
+script = ExtResource("3_58tcw")
+stat = &"defense"
+flat = 74.0
+
+[sub_resource type="Resource" id="Resource_sk8a8"]
+script = ExtResource("3_58tcw")
+stat = &"attack"
+flat = 37.0
+
+[sub_resource type="Resource" id="Resource_w5aga"]
+script = ExtResource("3_58tcw")
+stat = &"move_speed"
+percent = 0.055
+
+[resource]
+script = ExtResource("4_3ixh2")
+slot = 5
+modifiers = Array[ExtResource("3_58tcw")]([SubResource("Resource_kgd6h"), SubResource("Resource_sk8a8"), SubResource("Resource_w5aga")])
+affix_pool = ExtResource("1_kw1pj")
+look = &"headwind_jerkin"
+made_for = &"ranger"
+specials = Dictionary[StringName, float]({
+&"far_foes": 0.22
+})
+power_text = "You deal 22% more damage to far foes."
+set_id = &"flight_of_the_gale"
+tier = 6
+dropped_by = "the Long Wind"
+id = &"headwind_jerkin"
+display_name = "Headwind Jerkin"
+icon = SubResource("AtlasTexture_vk3l2")
+rarity = 4
+value = 2400
+description = "Everybody else is walking into it. You have the one coat that it blows out of."

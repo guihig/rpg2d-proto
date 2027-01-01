@@ -33,6 +33,7 @@ const FILES: Array[String] = [
 	"res://assets/_source/heroes/gear_giant.txt",
 	"res://assets/_source/heroes/gear_bone.txt",
 	"res://assets/_source/heroes/gear_dark.txt",
+	"res://assets/_source/heroes/gear_gyre.txt",
 	"res://assets/_source/heroes/gear_sky.txt",
 ]
 ## Which way the character looks: at the camera (walking down), away from it

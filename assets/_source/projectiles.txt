@@ -658,3 +658,48 @@ YzY...YzY
 .YYy.yYY.
 .yYYzYYy.
 ..y.Y.y..
+
+= hailstone
+..4BB4...
+.BwwwuB..
+4wwuuuB4.
+Bwuu5uuB.
+4uu55uB4.
+.BuuuB4..
+..4B44...
+
+= shingle
+.qqqqqqqq.
+qRRRRRRRRq
+qRrrrrrrRm
+qRrrrrrrRm
+qRRRRRRRRq
+.qqqqqqqq.
+
+= ribbon
+rr.....zz
+rRRr.yzzz
+.rRRKzzY.
+..rKwKy..
+.rRRKzzY.
+rRRr.yzzz
+rr.....zz
+
+= gust
+....uuuww...
+..uu.....ww.
+.c...uuw..ww
+c...c...w..w
+c...c..ww.ww
+.c...ccc..w.
+..cc.....uu.
+....cccuu...
+-
+....ccuuu...
+..cc.....uw.
+.c...ccu..ww
+u...c...u..w
+u...u..uw.ww
+.u...uuw..w.
+..uu.....ww.
+....uuwww...

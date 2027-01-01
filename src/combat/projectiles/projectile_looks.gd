@@ -73,6 +73,10 @@ const LOOKS: Dictionary[StringName, Array] = {
 	&"jellyspark": [true, Color("1c6c84"), Color("b8fff0")],
 	&"sounding": [true, Color("2a3a90"), Color("7ad0ff")],
 	&"cog": [false, Color("5a3a10"), Color("ffd860")],
+	&"hailstone": [false, Color("6a7ab0"), Color("e8f6ff")],
+	&"shingle": [false, Color("7a2430"), Color("ff9f4a")],
+	&"ribbon": [false, Color("a3303a"), Color("ffe08a")],
+	&"gust": [true, Color("3bb8b0"), Color("ffffff")],
 }
 
 

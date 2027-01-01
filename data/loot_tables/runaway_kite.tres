@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="LootTable" format=3]
+
+[ext_resource type="Script" path="res://src/items/loot_entry.gd" id="1_kwd0w"]
+[ext_resource type="Resource" path="res://data/items/anchorhold_helm.tres" id="2_gco7r"]
+[ext_resource type="Resource" path="res://data/items/galerunner_hood.tres" id="3_uf5if"]
+[ext_resource type="Resource" path="res://data/items/weatherwise_cowl.tres" id="4_0sb51"]
+[ext_resource type="Resource" path="res://data/items/shingle_axe.tres" id="5_h4lob"]
+[ext_resource type="Resource" path="res://data/items/flagpole_pike.tres" id="6_cgp01"]
+[ext_resource type="Resource" path="res://data/items/forecasters_staff.tres" id="7_e7usj"]
+[ext_resource type="Resource" path="res://data/items/clothesline_bow.tres" id="8_y387k"]
+[ext_resource type="Script" path="res://src/items/loot_table.gd" id="9_dit40"]
+
+[sub_resource type="Resource" id="Resource_rpkk6"]
+script = ExtResource("1_kwd0w")
+item = ExtResource("2_gco7r")
+
+[sub_resource type="Resource" id="Resource_rcpn4"]
+script = ExtResource("1_kwd0w")
+item = ExtResource("3_uf5if")
+
+[sub_resource type="Resource" id="Resource_4ga5q"]
+script = ExtResource("1_kwd0w")
+item = ExtResource("4_0sb51")
+
+[sub_resource type="Resource" id="Resource_44kw8"]
+script = ExtResource("1_kwd0w")
+item = ExtResource("5_h4lob")
+
+[sub_resource type="Resource" id="Resource_q531b"]
+script = ExtResource("1_kwd0w")
+item = ExtResource("6_cgp01")
+
+[sub_resource type="Resource" id="Resource_28ei5"]
+script = ExtResource("1_kwd0w")
+item = ExtResource("7_e7usj")
+
+[sub_resource type="Resource" id="Resource_cipes"]
+script = ExtResource("1_kwd0w")
+item = ExtResource("8_y387k")
+
+[resource]
+script = ExtResource("9_dit40")
+personal = true
+entries = Array[ExtResource("1_kwd0w")]([SubResource("Resource_rpkk6"), SubResource("Resource_rcpn4"), SubResource("Resource_4ga5q"), SubResource("Resource_44kw8"), SubResource("Resource_q531b"), SubResource("Resource_28ei5"), SubResource("Resource_cipes")])

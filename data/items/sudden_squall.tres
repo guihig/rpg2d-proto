@@ -1,0 +1,46 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_hxjia"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_w5gn8"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_d8vb8"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_35r0c"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5by67"]
+atlas = ExtResource("2_w5gn8")
+region = Rect2(400, 3680, 16, 16)
+
+[sub_resource type="Resource" id="Resource_df4wm"]
+script = ExtResource("3_d8vb8")
+stat = &"crit_chance"
+flat = 0.145
+
+[sub_resource type="Resource" id="Resource_v5ygg"]
+script = ExtResource("3_d8vb8")
+stat = &"crit_multiplier"
+flat = 0.29
+
+[resource]
+script = ExtResource("4_35r0c")
+slot = 9
+weapon_type = &"crossbow"
+modifiers = Array[ExtResource("3_d8vb8")]([SubResource("Resource_df4wm"), SubResource("Resource_v5ygg")])
+shot_damage = 60
+shot_power = 1.5
+shot_speed = 1.2
+shot_pierce = 1
+shot_time = 1.55
+affix_pool = ExtResource("1_hxjia")
+made_for = &"rogue"
+specials = Dictionary[StringName, float]({
+&"unhurt_foes": 0.28
+})
+power_text = "You deal 28% more damage to foes at full health."
+set_id = &"the_nameless_hour"
+tier = 6
+dropped_by = "the Long Wind"
+id = &"sudden_squall"
+display_name = "Sudden Squall"
+icon = SubResource("AtlasTexture_5by67")
+rarity = 4
+value = 2400
+description = "Blue sky, blue sky, blue sky."

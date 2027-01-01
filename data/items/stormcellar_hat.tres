@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_432aj"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_y0nd3"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_11xqr"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_8xh1p"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ceqg5"]
+atlas = ExtResource("2_y0nd3")
+region = Rect2(320, 3712, 16, 16)
+
+[sub_resource type="Resource" id="Resource_pb1rk"]
+script = ExtResource("3_11xqr")
+stat = &"magic"
+flat = 37.0
+
+[sub_resource type="Resource" id="Resource_a33xd"]
+script = ExtResource("3_11xqr")
+stat = &"max_mp"
+flat = 88.0
+
+[resource]
+script = ExtResource("4_8xh1p")
+slot = 3
+modifiers = Array[ExtResource("3_11xqr")]([SubResource("Resource_pb1rk"), SubResource("Resource_a33xd")])
+affix_pool = ExtResource("1_432aj")
+look = &"stormcellar_hat"
+made_for = &"mage"
+specials = Dictionary[StringName, float]({
+&"high_mana_power": 0.19
+})
+power_text = "Above 80% mana: +19% magic."
+set_id = &"the_quiet_stars"
+tier = 6
+dropped_by = "the Long Wind"
+id = &"stormcellar_hat"
+display_name = "Stormcellar Hat"
+icon = SubResource("AtlasTexture_ceqg5")
+rarity = 4
+value = 2400
+description = "It rains inside, very slightly. The thinking you get done in there is remarkable."

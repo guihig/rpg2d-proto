@@ -193,6 +193,12 @@ const SIGNATURES: Dictionary[StringName, Array] = {
 	&"late_comet": [["sweep", "Streaming Tail"], ["volley", "Running Late"], ["leap", "Impact"]],
 	&"hundredth_night":
 	[["bloom", "A Hundred Stars"], ["wall", "The Gate Shuts"], ["sweep", "Shooting Stars"]],
+	&"number_nine": [["leap", "Move House"], ["volley", "Shed the Roof"], ["wall", "Garden Fence"]],
+	&"the_thunderhead":
+	[["lines", "Forked Lightning"], ["bloom", "Cloudburst"], ["mines", "Static"]],
+	&"runaway_kite": [["sweep", "Trailing Tail"], ["leap", "Swoop"], ["volley", "Streamers"]],
+	&"the_long_wind":
+	[["sweep", "Turn of the Weather"], ["bloom", "Everything It Took"], ["wall", "Squall Line"]],
 	&"the_iris": [["lines", "Stare"], ["volley", "Blink"], ["bloom", "Dilate"]],
 	&"old_grudge":
 	[["leap", "Hold It Against You"], ["wall", "Bad Blood"], ["mines", "Old Wounds"]],

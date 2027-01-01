@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="GearSetData" format=3]
+
+[ext_resource type="Script" path="res://src/items/equipment/set_bonus.gd" id="1_6s7ew"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="2_p4w77"]
+[ext_resource type="Script" path="res://src/items/equipment/gear_set_data.gd" id="3_dhmv0"]
+
+[sub_resource type="Resource" id="Resource_7kg8p"]
+script = ExtResource("2_p4w77")
+stat = &"crit_chance"
+flat = 0.09
+
+[sub_resource type="Resource" id="Resource_0nbj2"]
+script = ExtResource("2_p4w77")
+stat = &"max_hp"
+flat = 97.0
+
+[sub_resource type="Resource" id="Resource_rbtyo"]
+script = ExtResource("1_6s7ew")
+modifiers = Array[ExtResource("2_p4w77")]([SubResource("Resource_7kg8p"), SubResource("Resource_0nbj2")])
+
+[sub_resource type="Resource" id="Resource_pxiy1"]
+script = ExtResource("2_p4w77")
+stat = &"crit_multiplier"
+flat = 0.44
+
+[sub_resource type="Resource" id="Resource_8pup7"]
+script = ExtResource("1_6s7ew")
+pieces = 4
+modifiers = Array[ExtResource("2_p4w77")]([SubResource("Resource_pxiy1")])
+specials = Dictionary[StringName, float]({
+&"dodge_cooldown": -0.24,
+&"moving_power": 0.16
+})
+text = "You deal 16% more damage while you move and dodges are ready 24% sooner."
+
+[resource]
+script = ExtResource("3_dhmv0")
+id = &"galerunner"
+display_name = "Galerunner"
+pieces = Array[StringName]([&"galerunner_hood", &"galerunner_spaulders", &"galerunner_jerkin", &"galerunner_leggings", &"galerunner_boots"])
+bonuses = Array[ExtResource("1_6s7ew")]([SubResource("Resource_rbtyo"), SubResource("Resource_8pup7")])

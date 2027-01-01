@@ -407,6 +407,35 @@ const BOSS_CASTS: Dictionary[StringName, Array] = {
 		["hazard", "Shards of Sky", 1.4, true],
 		["slam", "Land", 0.9, false]
 	],
+	&"number_nine":
+	[
+		["ring", "Loose Bricks", 1.5, true],
+		["spiral", "Empty the Drawers", 1.6, true],
+		["hazard", "Spring Cleaning", 1.4, true],
+		["slam", "Put Its Foot Down", 0.9, false]
+	],
+	&"the_thunderhead":
+	[
+		["ring", "Rolling Thunder", 1.4, true],
+		["spiral", "Overflowing Gutters", 1.6, true],
+		["hazard", "Strike Twice", 1.4, true],
+		["slam", "Thunderclap", 0.85, false]
+	],
+	&"runaway_kite":
+	[
+		["ring", "Loop the Loop", 1.4, true],
+		["spiral", "Stunts", 1.6, true],
+		["hazard", "Updraft", 1.4, true],
+		["slam", "Nosedive", 0.8, false]
+	],
+	&"the_long_wind":
+	[
+		["ring", "All the Way Round", 1.5, true],
+		["spiral", "The Long Way Home", 1.6, true],
+		["hazard", "Draughts", 1.4, true],
+		["summon", "Lost Umbrellas", 1.4, true],
+		["slam", "Slam the Door", 0.9, false]
+	],
 	&"unrisen_moon":
 	[
 		["ring", "Tide", 1.5, true],

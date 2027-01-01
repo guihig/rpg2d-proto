@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Resource" path="res://data/loot_tables/vane_rooster.tres" id="1_bahd7"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_jx2vy"]
+[ext_resource type="Script" path="res://src/entities/enemies/enemy_data.gd" id="3_y2tn0"]
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="4_1xnnj"]
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="5_sv2t8"]
+
+[sub_resource type="Resource" id="Resource_icblm"]
+script = ExtResource("5_sv2t8")
+max_hp = 3681
+attack = 99
+defense = 56
+move_speed = 45.0
+crit_chance = 0.0
+
+[resource]
+script = ExtResource("3_y2tn0")
+id = &"vane_rooster"
+display_name = "Runaway Weathervane"
+voice = &"stone"
+stats = SubResource("Resource_icblm")
+xp = 382
+skill_xp_scale = 0.05
+level = 49
+loot_table = ExtResource("1_bahd7")
+gold_min = 76
+gold_max = 138
+gold_chance = 0.55
+aggro_range = 118.0
+leash_range = 240.0
+attack_range = 74.0
+attack_cooldown = 1.45
+steady = true

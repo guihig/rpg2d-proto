@@ -1,0 +1,50 @@
+# The armor of the Eye of the Storm worn (GearLooksGyre): three sets, a cloak, then the
+# legendaries. Format: see body.txt; "all" and "from=" as in gear_loot.txt.
+
+@ head_gear.anchorhold_helm all from=head_gear.boilerplate_helm swap=qT,rT,Ru
+
+@ shoulders.anchorhold_pauldrons all from=shoulders.iron_pauldrons swap=5T
+
+@ torso.anchorhold_plate all from=torso.squire_mail swap=Rt,qT,rt,YT,zu,54,43,32,2K
+
+@ head_gear.galerunner_hood all from=head_gear.shadow_hood swap=1m,2l,3a
+
+@ shoulders.galerunner_spaulders all from=shoulders.iron_pauldrons swap=2m,3l,4a,5A
+
+@ torso.galerunner_jerkin all from=torso.leather_jerkin swap=jl,0a,lA,nr,YR
+
+@ head_gear.weatherwise_cowl all from=head_gear.shadow_hood swap=1B,2c,3u
+
+@ mantle.weatherwise_mantle all from=mantle.moss_mantle swap=hw,G5,g4
+
+@ torso.weatherwise_robe all from=torso.apprentice_robe swap=cu,Bc,bB,wz,5Y,Yz,yY
+
+@ cloak.unclaimed_cloak all from=cloak.green_cloak swap=GR,gr,hq
+
+@ mantle.unclaimed_cloak all from=mantle.green_cloak swap=hY,qz,RY
+
+@ head_gear.eyewall_helm all from=head_gear.thawbreaker_helm swap=gK,G2,h3,H4,cu,uw,B5,ww
+
+@ torso.eyewall_plate all from=torso.squire_mail swap=Rc,qu,rB,3K,42,53,Yu,zw
+
+@ torso.headwind_jerkin all from=torso.leather_jerkin swap=jT,0T,lu,nt,Yw
+
+@ cloak.longwind_cloak all from=cloak.green_cloak swap=Gc,gB,hu
+
+@ mantle.longwind_cloak all from=mantle.green_cloak swap=hw,qw,R5
+
+@ head_gear.stormcellar_hat all from=head_gear.stillpoint_hat swap=b1,B2,c3,uY,wz
+
+@ torso.stormcellar_robe all from=torso.apprentice_robe swap=c3,B2,b1,wY,5z,Yz,yY
+
+@ head_gear.downdraft_cowl all from=head_gear.nameless_cowl swap=1K,2K,3b,pK,Pb,vc,KK
+
+@ torso.downdraft_leathers all from=torso.shadow_leathers swap=1K,2K,3b,Pc,vu,zu
+
+@ head_gear.kitecaller_circlet all from=head_gear.namesake_circlet swap=aY,Az,wR
+
+@ torso.kitecaller_vestment all from=torso.spirit_robe swap=TR,uq,wc,5u
+
+@ head_gear.rainbearer_crown all from=head_gear.snowdrop_crown swap=5c,wu
+
+@ torso.rainbearer_robe all from=torso.spirit_robe swap=TG,uh,wc,5u

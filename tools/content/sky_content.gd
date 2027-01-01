@@ -877,8 +877,8 @@ const QUESTS: Dictionary[StringName, Array] = {
 		],
 		["Windcallers at the far edge of the Open Blue, by the Last Post."],
 		[
-			"Something out there? Far off? ...Well. I'll keep watching. Somebody has to.",
-			"Whatever it is, it isn't coming today."
+			"It's come right up to the post? With a hole in it, and it's calm inside? ...Well.",
+			"I've watched for that thing for thirty years and I never thought it'd have a door."
 		],
 		3400,
 		11000,

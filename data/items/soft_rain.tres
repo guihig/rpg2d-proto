@@ -1,0 +1,43 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_lqcug"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_b2bdd"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_36y2t"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_sm0tu"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_geoha"]
+atlas = ExtResource("2_b2bdd")
+region = Rect2(432, 3680, 16, 16)
+
+[sub_resource type="Resource" id="Resource_4csff"]
+script = ExtResource("3_36y2t")
+stat = &"max_mp"
+flat = 74.0
+
+[sub_resource type="Resource" id="Resource_e35u6"]
+script = ExtResource("3_36y2t")
+stat = &"max_hp"
+flat = 67.0
+
+[resource]
+script = ExtResource("4_sm0tu")
+slot = 9
+weapon_type = &"wand"
+modifiers = Array[ExtResource("3_36y2t")]([SubResource("Resource_4csff"), SubResource("Resource_e35u6")])
+shot_damage = 60
+affix_pool = ExtResource("1_lqcug")
+made_for = &"druid"
+specials = Dictionary[StringName, float]({
+&"bloom_heal": 0.31,
+&"mana_regen": 0.46
+})
+power_text = "Mana comes back 46% faster and Bloom heals 31% more."
+set_id = &"the_eldertide"
+tier = 6
+dropped_by = "the Long Wind"
+id = &"soft_rain"
+display_name = "Soft Rain"
+icon = SubResource("AtlasTexture_geoha")
+rarity = 4
+value = 2400
+description = "The kind that you only notice on the window. In the morning everything has grown."

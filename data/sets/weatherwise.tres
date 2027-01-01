@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="GearSetData" format=3]
+
+[ext_resource type="Script" path="res://src/items/equipment/set_bonus.gd" id="1_xaqql"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="2_txixw"]
+[ext_resource type="Script" path="res://src/items/equipment/gear_set_data.gd" id="3_xij8m"]
+
+[sub_resource type="Resource" id="Resource_2ukmm"]
+script = ExtResource("2_txixw")
+stat = &"max_mp"
+flat = 133.0
+
+[sub_resource type="Resource" id="Resource_n2kv8"]
+script = ExtResource("2_txixw")
+stat = &"power"
+percent = 0.08
+
+[sub_resource type="Resource" id="Resource_0wrvh"]
+script = ExtResource("1_xaqql")
+modifiers = Array[ExtResource("2_txixw")]([SubResource("Resource_2ukmm"), SubResource("Resource_n2kv8")])
+
+[sub_resource type="Resource" id="Resource_tpfst"]
+script = ExtResource("2_txixw")
+stat = &"max_hp"
+flat = 78.0
+
+[sub_resource type="Resource" id="Resource_5px4c"]
+script = ExtResource("1_xaqql")
+pieces = 4
+modifiers = Array[ExtResource("2_txixw")]([SubResource("Resource_tpfst")])
+specials = Dictionary[StringName, float]({
+&"mana_regen": 0.3,
+&"skill_cooldown": -0.22
+})
+text = "Skills are ready 22% sooner and mana comes back 30% faster."
+
+[resource]
+script = ExtResource("3_xij8m")
+id = &"weatherwise"
+display_name = "Weatherwise"
+pieces = Array[StringName]([&"weatherwise_cowl", &"weatherwise_mantle", &"weatherwise_robe", &"weatherwise_leggings", &"weatherwise_slippers"])
+bonuses = Array[ExtResource("1_xaqql")]([SubResource("Resource_0wrvh"), SubResource("Resource_5px4c")])

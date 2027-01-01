@@ -1,0 +1,46 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_7xqn3"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_mfa08"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_ym2y4"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_kuppb"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_34t04"]
+atlas = ExtResource("2_mfa08")
+region = Rect2(256, 3712, 16, 16)
+
+[sub_resource type="Resource" id="Resource_v4p74"]
+script = ExtResource("3_ym2y4")
+stat = &"defense"
+flat = 67.0
+
+[sub_resource type="Resource" id="Resource_o5lks"]
+script = ExtResource("3_ym2y4")
+stat = &"attack"
+flat = 23.0
+
+[sub_resource type="Resource" id="Resource_emlsy"]
+script = ExtResource("3_ym2y4")
+stat = &"max_hp"
+flat = 67.0
+
+[resource]
+script = ExtResource("4_kuppb")
+slot = 3
+modifiers = Array[ExtResource("3_ym2y4")]([SubResource("Resource_v4p74"), SubResource("Resource_o5lks"), SubResource("Resource_emlsy")])
+affix_pool = ExtResource("1_7xqn3")
+look = &"eyewall_helm"
+made_for = &"warrior"
+specials = Dictionary[StringName, float]({
+&"charge_time": -0.24
+})
+power_text = "Charged attacks are ready 24% sooner."
+set_id = &"oath_of_the_sun"
+tier = 6
+dropped_by = "the Long Wind"
+id = &"eyewall_helm"
+display_name = "Eyewall Helm"
+icon = SubResource("AtlasTexture_34t04")
+rarity = 4
+value = 2400
+description = "All round the quiet stands the worst of it. This is a piece of the worst of it, to wear."

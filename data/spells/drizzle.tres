@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="SpellData" format=3]
+
+[ext_resource type="Resource" path="res://data/patterns/forecaster_drizzle.tres" id="1_ihaai"]
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="2_n40yh"]
+
+[resource]
+script = ExtResource("2_n40yh")
+id = &"drizzle"
+display_name = "Drizzle"
+cast_time = 1.0
+pattern = ExtResource("1_ihaai")
+power = 2.2
+density = 1.35

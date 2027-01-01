@@ -1,0 +1,45 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_gyu3a"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_os2il"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_sqkqg"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_geyy5"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vgggf"]
+atlas = ExtResource("2_os2il")
+region = Rect2(256, 3680, 16, 16)
+
+[sub_resource type="Resource" id="Resource_2lxbq"]
+script = ExtResource("3_sqkqg")
+stat = &"attack"
+flat = 104.0
+
+[sub_resource type="Resource" id="Resource_binp4"]
+script = ExtResource("3_sqkqg")
+stat = &"max_hp"
+flat = 88.0
+
+[sub_resource type="Resource" id="Resource_11teo"]
+script = ExtResource("3_sqkqg")
+stat = &"crit_multiplier"
+flat = 0.29
+
+[resource]
+script = ExtResource("4_geyy5")
+weapon_type = &"sword"
+modifiers = Array[ExtResource("3_sqkqg")]([SubResource("Resource_2lxbq"), SubResource("Resource_binp4"), SubResource("Resource_11teo")])
+affix_pool = ExtResource("1_gyu3a")
+made_for = &"warrior"
+specials = Dictionary[StringName, float]({
+&"charged_power": 0.38
+})
+power_text = "Charged attacks hit 38% harder."
+set_id = &"oath_of_the_sun"
+tier = 6
+dropped_by = "the Long Wind"
+id = &"landfall"
+display_name = "Landfall"
+icon = SubResource("AtlasTexture_vgggf")
+rarity = 4
+value = 2400
+description = "A storm is only a story until it reaches the coast. This is the part with the coast in it."

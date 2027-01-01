@@ -27,5 +27,6 @@ const CONTENT: Array[GDScript] = [
 	preload("res://tools/content/dark_content.gd"),
 	preload("res://tools/content/loft_content.gd"),
 	preload("res://tools/content/nights_content.gd"),
+	preload("res://tools/content/gyre_content.gd"),
 	preload("res://tools/content/lantern_content.gd"),
 ]

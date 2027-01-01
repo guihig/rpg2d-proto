@@ -1,0 +1,46 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_3je3s"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_26pm2"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_hb5rn"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_bngm3"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tfwbv"]
+atlas = ExtResource("2_26pm2")
+region = Rect2(352, 3712, 16, 16)
+
+[sub_resource type="Resource" id="Resource_ue4wt"]
+script = ExtResource("3_hb5rn")
+stat = &"attack"
+flat = 30.0
+
+[sub_resource type="Resource" id="Resource_xiuir"]
+script = ExtResource("3_hb5rn")
+stat = &"crit_multiplier"
+flat = 0.264
+
+[sub_resource type="Resource" id="Resource_883el"]
+script = ExtResource("3_hb5rn")
+stat = &"defense"
+flat = 30.0
+
+[resource]
+script = ExtResource("4_bngm3")
+slot = 3
+modifiers = Array[ExtResource("3_hb5rn")]([SubResource("Resource_ue4wt"), SubResource("Resource_xiuir"), SubResource("Resource_883el")])
+affix_pool = ExtResource("1_3je3s")
+look = &"downdraft_cowl"
+made_for = &"rogue"
+specials = Dictionary[StringName, float]({
+&"crit_hits": 0.19
+})
+power_text = "Critical hits deal 19% more damage."
+set_id = &"the_nameless_hour"
+tier = 6
+dropped_by = "the Long Wind"
+id = &"downdraft_cowl"
+display_name = "Downdraft Cowl"
+icon = SubResource("AtlasTexture_tfwbv")
+rarity = 4
+value = 2400
+description = "Cold air falling makes no sound at all until it gets there."

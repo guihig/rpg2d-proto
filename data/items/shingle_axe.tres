@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_10nyi"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_x6u7i"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_arkaq"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_wfk11"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xrqqg"]
+atlas = ExtResource("2_x6u7i")
+region = Rect2(272, 3664, 16, 16)
+
+[sub_resource type="Resource" id="Resource_ktbou"]
+script = ExtResource("3_arkaq")
+stat = &"attack"
+flat = 104.0
+
+[sub_resource type="Resource" id="Resource_3i8dh"]
+script = ExtResource("3_arkaq")
+stat = &"crit_multiplier"
+flat = 0.392
+
+[resource]
+script = ExtResource("4_wfk11")
+weapon_type = &"axe"
+modifiers = Array[ExtResource("3_arkaq")]([SubResource("Resource_ktbou"), SubResource("Resource_3i8dh")])
+affix_pool = ExtResource("1_10nyi")
+tier = 6
+dropped_by = "the Runaway Kite"
+id = &"shingle_axe"
+display_name = "Shingle Axe"
+icon = SubResource("AtlasTexture_xrqqg")
+rarity = 3
+value = 900
+description = "A roofer went up with it on a fair morning. The axe came down here. He got home, they say."

@@ -1,0 +1,95 @@
+[gd_resource type="Resource" script_class="BossData" format=3]
+
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="1_qln6c"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_yhuw3"]
+[ext_resource type="Resource" path="res://data/patterns/sig_runaway_kite_sweep.tres" id="3_724vv"]
+[ext_resource type="Resource" path="res://data/patterns/kite_tails.tres" id="3_fqjjp"]
+[ext_resource type="Resource" path="res://data/loot_tables/runaway_kite.tres" id="4_724vv"]
+[ext_resource type="Resource" path="res://data/patterns/sig_runaway_kite_leap.tres" id="4_tbx0n"]
+[ext_resource type="Resource" path="res://data/patterns/sig_runaway_kite_volley.tres" id="5_s40tt"]
+[ext_resource type="Resource" path="res://data/patterns/kite_loop.tres" id="5_tbx0n"]
+[ext_resource type="Script" path="res://src/entities/enemies/boss/boss_data.gd" id="6_s40tt"]
+[ext_resource type="Resource" path="res://data/patterns/kite_stunts.tres" id="7_3wkoj"]
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="8_x6ga5"]
+
+[sub_resource type="Resource" id="Resource_3wkoj"]
+script = ExtResource("1_qln6c")
+id = &"runaway_kite_sweep"
+display_name = "Trailing Tail"
+kind = 3
+cast_time = 0.7
+interruptible = false
+
+[sub_resource type="Resource" id="Resource_x6ga5"]
+script = ExtResource("1_qln6c")
+id = &"runaway_kite_leap"
+display_name = "Swoop"
+kind = 3
+cast_time = 0.7
+interruptible = false
+
+[sub_resource type="Resource" id="Resource_y6or8"]
+script = ExtResource("1_qln6c")
+id = &"runaway_kite_volley"
+display_name = "Streamers"
+kind = 3
+cast_time = 0.7
+interruptible = false
+
+[sub_resource type="Resource" id="Resource_1jwpb"]
+script = ExtResource("8_x6ga5")
+max_hp = 126000
+attack = 29
+defense = 26
+move_speed = 48.0
+crit_chance = 0.0
+
+[resource]
+script = ExtResource("6_s40tt")
+title = "The Runaway Kite"
+phase_thresholds = PackedFloat32Array(0.66, 0.33)
+phase_attacks = Array[PackedStringArray]([PackedStringArray("charge", "sweep", "fan", "ring"), PackedStringArray("fan", "sweep", "charge", "leap", "spiral", "ring", "hazard"), PackedStringArray("charge", "sweep", "spiral", "leap", "fan", "volley", "hazard", "ring", "charge")])
+phase_cooldowns = PackedFloat32Array(0.936, 0.792, 0.648)
+phase_speed_bonus = PackedFloat32Array(0, 0.2, 0.35)
+casts = Dictionary[StringName, ExtResource("1_qln6c")]({
+&"leap": SubResource("Resource_x6ga5"),
+&"sweep": SubResource("Resource_3wkoj"),
+&"volley": SubResource("Resource_y6or8")
+})
+combo = PackedInt32Array(1, 2, 3)
+strafe = PackedFloat32Array(0, 0.45, 0.6)
+last_stand_below = 0.15
+armor_share = 0.5
+fan_pattern = ExtResource("3_fqjjp")
+ring_pattern = ExtResource("5_tbx0n")
+spiral_pattern = ExtResource("7_3wkoj")
+extra_patterns = Dictionary[StringName, ExtResource("2_yhuw3")]({
+&"leap": ExtResource("4_tbx0n"),
+&"sweep": ExtResource("3_724vv"),
+&"volley": ExtResource("5_s40tt")
+})
+slam_radius = 50.0
+slam_damage = 42
+charge_speed = 310.0
+charge_windup = 0.7
+charge_time = 0.5
+charge_damage = 41
+hazard_count = 5
+hazard_radius = 22.0
+hazard_lasts = 1.8
+hazard_slow = 0.35
+hazard_damage = 24
+hazard_spread = 82.0
+hazard_tint = Color(0.85, 0.95, 1, 1)
+hazard_region = Rect2(448, 3616, 32, 32)
+id = &"runaway_kite"
+display_name = "The Runaway Kite"
+stats = SubResource("Resource_1jwpb")
+xp = 3610
+skill_xp_scale = 0.25
+level = 49
+loot_table = ExtResource("4_724vv")
+gold_min = 300
+gold_max = 500
+aggro_range = 400.0
+leash_range = 9999.0

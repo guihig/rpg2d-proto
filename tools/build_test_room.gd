@@ -13,7 +13,7 @@ const SCENE_PATH: String = "res://src/world/test_room_map.tscn"
 const TILE: int = 16
 const COLUMNS: int = 16
 ## Rows that have tiles in all 32 columns (terrain in the right half of the atlas).
-const WIDE: Array[Vector2i] = [Vector2i(487, 495)]
+const WIDE: Array[Vector2i] = [Vector2i(487, 495), Vector2i(216, 223)]
 ## The atlas rows with tiles (the rest are icons): first, last.
 const ROWS: Array[Vector2i] = [
 	Vector2i(0, 44),
@@ -145,6 +145,9 @@ const SOLID: Array[Vector2i] = [
 	Vector2i(24, 491),
 	Vector2i(25, 491),
 	Vector2i(26, 491),
+	Vector2i(16, 220),
+	Vector2i(17, 220),
+	Vector2i(18, 220),
 	Vector2i(0, 275),
 	Vector2i(1, 275),
 	Vector2i(2, 275),
@@ -197,6 +200,8 @@ const OCCLUDE_FULL: Array[Vector2i] = [
 	Vector2i(18, 491),
 	Vector2i(24, 491),
 	Vector2i(26, 491),
+	Vector2i(16, 220),
+	Vector2i(18, 220),
 	Vector2i(0, 275),
 	Vector2i(2, 275),
 ]
@@ -223,6 +228,7 @@ const OCCLUDE_TOP_HALF: Array[Vector2i] = [
 	Vector2i(9, 491),
 	Vector2i(17, 491),
 	Vector2i(25, 491),
+	Vector2i(17, 220),
 	Vector2i(1, 275)
 ]
 ## Props: collider on the bottom part only, so characters can overlap their tops.

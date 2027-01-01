@@ -249,7 +249,10 @@ Plan: "Lands" in `docs/OPEN_WORLD.md`.
   stargazers), four bosses (the Unrisen Moon, the Nine-Star Heron, the Late Comet; the Hundredth Night behind
   the Evening Door, which any two open), four enemies and their tied-up night, three quests, 19 pieces of
   tier 6 gear, two sets, a star-tiled floor with pools of night, music
-- [ ] The Skyfold's raid, the Eye of the Storm (50)
+- [x] The Eye of the Storm (49–50), the Skyfold's raid, behind the Last Post on the Open Blue: a pinwheel map
+  around the Lull (the people the wind took), four bosses (Number Nine, the Thunderhead, the Runaway Kite; the
+  Long Wind behind the Eyewall, which any two open), four enemies and their heap of lost things, three quests,
+  51 pieces of tier 6 gear with the 24 tier 6 legendaries, three sets, music
 - [ ] The Everburn and the Unwritten (to 50), and an ending
 
 ## Professions and camps ← also current

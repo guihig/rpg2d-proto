@@ -4,7 +4,7 @@ extends RefCounted
 ## the first bonus comes with any two of them and the last with any three.
 ##
 ## The later raids' legendaries (tombs_items.gd, kiln_items.gd, winter_items.gd,
-## lantern_items.gd, dark_items.gd) count too.
+## lantern_items.gd, dark_items.gd, gyre_items.gd) count too.
 ##
 ## The two-piece bonus keeps you alive (legendaries hit harder than epics but
 ## are not tougher), except the warrior's, who is tough enough: it adds speed.
@@ -36,7 +36,11 @@ const DEFS: Dictionary[StringName, Array] = {
 			&"dawnless_helm",
 			&"lastbeat_helm",
 			&"dawnless_plate",
-			&"lastbeat_plate"
+			&"lastbeat_plate",
+			&"eyewall_helm",
+			&"eyewall_plate",
+			&"landfall",
+			&"dead_calm"
 		],
 		[
 			[2, [[&"max_hp", 5], [&"move_speed", 0, 0.05]]],
@@ -72,7 +76,11 @@ const DEFS: Dictionary[StringName, Array] = {
 			&"farsight_jerkin",
 			&"skyfall_jerkin",
 			&"beamcatcher_cloak",
-			&"starlit_cloak"
+			&"starlit_cloak",
+			&"headwind_jerkin",
+			&"longwind_cloak",
+			&"jetstream",
+			&"prevailing_wind"
 		],
 		[
 			[2, [[&"max_hp", 10], [&"defense", 4]]],
@@ -108,7 +116,11 @@ const DEFS: Dictionary[StringName, Array] = {
 			&"lamplit_hat",
 			&"fevered_hat",
 			&"lamplit_robe",
-			&"fevered_robe"
+			&"fevered_robe",
+			&"stormcellar_hat",
+			&"stormcellar_robe",
+			&"cloudburst",
+			&"first_drop"
 		],
 		[
 			[2, [[&"max_hp", 10], [&"defense", 5]]],
@@ -145,7 +157,11 @@ const DEFS: Dictionary[StringName, Array] = {
 			&"snuffer_cowl",
 			&"skipped_cowl",
 			&"snuffer_leathers",
-			&"skipped_leathers"
+			&"skipped_leathers",
+			&"downdraft_cowl",
+			&"downdraft_leathers",
+			&"ill_wind",
+			&"sudden_squall"
 		],
 		[
 			[2, [[&"max_hp", 10], [&"move_speed", 0, 0.04]]],
@@ -181,7 +197,11 @@ const DEFS: Dictionary[StringName, Array] = {
 			&"logbook_circlet",
 			&"passengers_circlet",
 			&"logbook_vestment",
-			&"passengers_vestment"
+			&"passengers_vestment",
+			&"kitecaller_circlet",
+			&"kitecaller_vestment",
+			&"homecoming",
+			&"loose_string"
 		],
 		[
 			[2, [[&"max_hp", 10], [&"defense", 5]]],
@@ -217,7 +237,11 @@ const DEFS: Dictionary[StringName, Array] = {
 			&"ember_crown",
 			&"heartroot_crown",
 			&"ember_robe",
-			&"heartroot_robe"
+			&"heartroot_robe",
+			&"rainbearer_crown",
+			&"rainbearer_robe",
+			&"petrichor",
+			&"soft_rain"
 		],
 		[
 			[2, [[&"max_hp", 10], [&"max_mp", 10]]],

@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_jk5wg"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_hpf4i"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_0nbrn"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_uov3g"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mumsg"]
+atlas = ExtResource("2_hpf4i")
+region = Rect2(368, 3696, 16, 16)
+
+[sub_resource type="Resource" id="Resource_dau1g"]
+script = ExtResource("3_0nbrn")
+stat = &"defense"
+flat = 81.0
+
+[sub_resource type="Resource" id="Resource_asl6f"]
+script = ExtResource("3_0nbrn")
+stat = &"attack"
+flat = 33.0
+
+[sub_resource type="Resource" id="Resource_ybujt"]
+script = ExtResource("3_0nbrn")
+stat = &"max_hp"
+flat = 81.0
+
+[resource]
+script = ExtResource("4_uov3g")
+slot = 5
+modifiers = Array[ExtResource("3_0nbrn")]([SubResource("Resource_dau1g"), SubResource("Resource_asl6f"), SubResource("Resource_ybujt")])
+affix_pool = ExtResource("1_jk5wg")
+look = &"galerunner_jerkin"
+set_id = &"galerunner"
+tier = 6
+dropped_by = "the Long Wind"
+id = &"galerunner_jerkin"
+display_name = "Galerunner Jerkin"
+icon = SubResource("AtlasTexture_mumsg")
+rarity = 3
+value = 900
+description = "Runners of the Lull wear it to fetch things back from the outer arms. Nothing flaps."

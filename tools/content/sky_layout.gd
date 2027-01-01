@@ -469,6 +469,15 @@ const ENTRANCES: Array[Dictionary] = [
 		"title": "The Hundred Nights",
 		"house": &"zenith_gate",
 	},
+	{
+		"name": "GyreEntrance",
+		"cell": Vector2i(204, 82),
+		"scene": "res://src/world/dungeons/gyre.tscn",
+		"spawn": "FromHub",
+		"outside": "FromGyre",
+		"title": "The Eye of the Storm",
+		"house": &"last_post",
+	},
 ]
 
 const WAYSTONES: Array[Dictionary] = [
@@ -898,6 +907,7 @@ const SPAWNS: Dictionary[String, Vector2] = {
 	"Harbor": Vector2(-13, 10),
 	"FromLoft": Vector2(156, -10),
 	"FromNights": Vector2(196, -72),
+	"FromGyre": Vector2(204, 84),
 }
 const NPCS: Array[Dictionary] = Folk.NPCS
 const PLAYER_START: Vector2 = Vector2(216, 184)
