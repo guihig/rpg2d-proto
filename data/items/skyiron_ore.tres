@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="1_p2ob1"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_p1pda"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gpeja"]
+atlas = ExtResource("1_p2ob1")
+region = Rect2(48, 2992, 16, 16)
+
+[resource]
+script = ExtResource("2_p1pda")
+id = &"skyiron_ore"
+display_name = "Skyiron Ore"
+icon = SubResource("AtlasTexture_gpeja")
+rarity = 2
+stack_size = 99
+value = 150
+description = "It fell with the giant. It is still cold from the sky, and it rings when struck."

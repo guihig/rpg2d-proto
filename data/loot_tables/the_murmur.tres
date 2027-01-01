@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="LootTable" format=3]
+
+[ext_resource type="Script" path="res://src/items/loot_entry.gd" id="1_m1oca"]
+[ext_resource type="Resource" path="res://data/items/valveplate_greaves.tres" id="2_dgl3m"]
+[ext_resource type="Resource" path="res://data/items/pulsehide_leggings.tres" id="3_umx64"]
+[ext_resource type="Resource" path="res://data/items/heartstring_leggings.tres" id="4_ist14"]
+[ext_resource type="Resource" path="res://data/items/pulse_blade.tres" id="5_tkblt"]
+[ext_resource type="Resource" path="res://data/items/stent_rod.tres" id="6_1yc2q"]
+[ext_resource type="Resource" path="res://data/items/leaflet_crossbow.tres" id="7_neknu"]
+[ext_resource type="Script" path="res://src/items/loot_table.gd" id="8_76q6w"]
+
+[sub_resource type="Resource" id="Resource_sabr2"]
+script = ExtResource("1_m1oca")
+item = ExtResource("2_dgl3m")
+
+[sub_resource type="Resource" id="Resource_n66g2"]
+script = ExtResource("1_m1oca")
+item = ExtResource("3_umx64")
+
+[sub_resource type="Resource" id="Resource_knkb4"]
+script = ExtResource("1_m1oca")
+item = ExtResource("4_ist14")
+
+[sub_resource type="Resource" id="Resource_slwjf"]
+script = ExtResource("1_m1oca")
+item = ExtResource("5_tkblt")
+
+[sub_resource type="Resource" id="Resource_lpyjs"]
+script = ExtResource("1_m1oca")
+item = ExtResource("6_1yc2q")
+
+[sub_resource type="Resource" id="Resource_rmcau"]
+script = ExtResource("1_m1oca")
+item = ExtResource("7_neknu")
+
+[resource]
+script = ExtResource("8_76q6w")
+personal = true
+entries = Array[ExtResource("1_m1oca")]([SubResource("Resource_sabr2"), SubResource("Resource_n66g2"), SubResource("Resource_knkb4"), SubResource("Resource_slwjf"), SubResource("Resource_lpyjs"), SubResource("Resource_rmcau")])

@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_73sjo"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_8nc5y"]
+[ext_resource type="Resource" path="res://data/items/bottled_morning.tres" id="3_20el1"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="4_abdy8"]
+
+[sub_resource type="Resource" id="Resource_vtjrc"]
+script = ExtResource("1_73sjo")
+kind = 1
+target = &"mutecap"
+count = 5
+label = "Mutecaps"
+
+[resource]
+script = ExtResource("4_abdy8")
+id = &"dim_4_mutecaps"
+title = "Your Own Heartbeat"
+giver = "Apothecary Dim"
+objectives = Array[ExtResource("1_73sjo")]([SubResource("Resource_vtjrc")])
+requires = Array[StringName]([&"dim_3_sunsplinter"])
+offer_lines = PackedStringArray("In the Quiet you can\'t hear yourself. People come back and they\'ve forgotten their voice.", "Mutecaps grow there. Brewed right, they give it back. Brewed wrong, they don\'t. I\'ll try.", "Five. Herbalism 30. Talk to yourself on the way. Keep in practice.")
+reminder_lines = PackedStringArray("Five mutecaps, from the grey moor of the Quiet.")
+complete_lines = PackedStringArray("Say something. ...There. I heard that. Did you?")
+reward_gold = 1400
+reward_xp = 4600
+reward_items = Array[ExtResource("2_8nc5y")]([ExtResource("3_20el1"), ExtResource("3_20el1")])
+reward_gear_tier = 4

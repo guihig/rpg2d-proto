@@ -1,0 +1,32 @@
+# The Cloud Gardens and Zenith: orchards growing on cloud, and higher up a sun that never
+# sets; slow and bright, with a raised fourth that never quite comes down
+bpm 70
+beats 4
+room 0.8 0.45
+play I A B A
+voice pick bell vol=-16 pan=-0.2 oct=4
+voice low bass vol=-14 oct=2
+voice pad strings vol=-19 pan=0.15 fold=c3
+voice lead flute vol=-12 pan=0.1 echo=0.4
+voice call horn vol=-20 pan=-0.15 echo=0.3
+
+part I
+chords F | G | F | C
+pick@1 ~ 1 3 5 8
+low@4 ~ 1
+pad@4 ~ 1+3+5
+
+part A
+chords F | G | Am | C | F | G | Dm | C
+pick@1 ~ 1 3 5 8
+low@4 ~ 1
+pad@4 ~ 1+3+5
+lead c5*2 f5 g5 | a5*3 b5 | c6*2 a5 g5 | e5*4 | c5*2 f5 g5 | a5 b5 d6 c6 | a5*2 f5 d5 | e5*4
+
+part B
+chords Dm | Bb | F | C | Dm | G | Bb | C
+pick@1 ~ 1 5 8 5
+low@4 ~ 1
+pad@4 ~ 1+3+5
+call d4*4 | f4*4 | f4*4 | e4*4 | d4*4 | d4*4 | f4*4 | e4*4
+lead f5*4 | d5 f5 bb5 a5 | a5*4 | g5*4 | f5 a5 d6 c6 | b5*2 g5 d5 | f5 g5 bb5 a5 | g5*4

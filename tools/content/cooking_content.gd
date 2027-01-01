@@ -192,56 +192,160 @@ const TIDE_DISHES: Array[Array] = [
 		"Set for nine hundred. Sit anywhere. He'll be along."
 	],
 ]
-## The Duskmere's.
-const DUSK_FOOD: Array[Array] = [
-	[&"moth_flour", "Moth Flour", 1, 30, "Fine, gray, and a little bit fluttery. Sift twice."],
-	[&"midnight_plum", "Midnight Plum", 1, 32, "You find them by the smell. The color is a rumor."],
-]
+## The Duskmere's: its four fish.
 const DUSK_DISHES: Array[Array] = [
 	[
-		&"lampfish_flambe",
-		"Lampfish Flambé",
-		2,
-		23,
-		{ATK: 8, HP: 10},
-		{&"lampfish": 1, &"wicklily": 1, &"onion": 1},
-		"No matches needed. It lights itself. Stand back."
+		&"lampfish_skewer",
+		"Lampfish on a Stick",
+		1,
+		24,
+		{HP: 22, MAG: 6},
+		{&"lampfish": 1, &"lampwort": 1, &"onion": 1},
+		"Eat it by its own light. It is the only polite way."
 	],
 	[
-		&"starcarp_soup",
-		"Starcarp Soup",
+		&"mothcarp_pie",
+		"Mothcarp Pie",
 		2,
-		26,
-		{MP: 24, MAG: 7},
-		{&"starcarp": 1, &"mothmallow": 1, &"potato": 1},
-		"Stir it and the stars go round. Do not count them. They notice."
+		27,
+		{ATK: 8, HP: 14},
+		{&"mothcarp": 1, &"flour": 1, &"moth_orchid": 1},
+		"Leave the window shut while it cools, or the moths will have it."
 	],
 	[
-		&"moth_pancakes",
-		"Moth Pancakes",
+		&"eel_in_aspic",
+		"Glass Eel in Aspic",
 		2,
-		26,
-		{HP: 26, DEF: 5},
-		{&"moth_flour": 3, &"mothmallow": 1},
-		"Very light. Weigh them down with something."
+		30,
+		{DEF: 9, MP: 20},
+		{&"glass_eel": 1, &"sunsplinter": 1, &"carrot": 1},
+		"You can see it in there. It can see you, too."
 	],
 	[
-		&"midnight_pie",
-		"Midnight Pie",
+		&"quiet_supper",
+		"A Quiet Supper",
+		3,
+		32,
+		{HP: 32, ATK: 7, MAG: 7},
+		{&"stillfin": 1, &"glass_eel": 1, &"mutecap": 1},
+		"Nobody says a word. Nobody needs to."
+	],
+]
+## The Brass Reach's: its four fish.
+const BRASS_DISHES: Array[Array] = [
+	[
+		&"canal_perch_supper",
+		"Canal Perch on Toast",
+		2,
+		28,
+		{HP: 24, MAG: 7},
+		{&"canal_perch": 1, &"copperleaf": 1, &"flour": 1},
+		"The toast is burnt. Everything in Tinwhistle is a little burnt."
+	],
+	[
+		&"sootloach_pie",
+		"Sootloach Pie",
+		2,
+		31,
+		{ATK: 9, HP: 16},
+		{&"soot_loach": 1, &"potato": 1, &"smokebloom": 1},
+		"Black on top, which is the crust, and black inside, which is the loach."
+	],
+	[
+		&"slickfin_fry",
+		"Slickfin Fry-Up",
+		3,
+		34,
+		{DEF: 10, MP: 22},
+		{&"slickfin": 1, &"oilthistle": 1, &"onion": 1},
+		"Cooked in its own oil. It slides off the plate if you don't hold the plate level."
+	],
+	[
+		&"end_of_shift_stew",
+		"End of Shift Stew",
+		3,
+		36,
+		{HP: 36, ATK: 8, MAG: 8},
+		{&"scald_char": 1, &"kettleroot": 1, &"beans": 1},
+		"Kept hot on the boiler all day, for whoever comes in last."
+	],
+]
+## Giantsfall's: its four fish.
+const GIANT_DISHES: Array[Array] = [
+	[
+		&"ribcarp_broth",
+		"Rib Carp Broth",
 		2,
 		29,
-		{DEF: 9, MAG: 7},
-		{&"midnight_plum": 3, &"moth_flour": 2, &"noonmint": 1},
-		"Traditionally eaten standing up, in the kitchen, with the light off."
+		{HP: 26, DEF: 8},
+		{&"rib_carp": 1, &"bonebell": 1, &"salt": 1},
+		"Boiled on a bone fire in a bone pot. It is very clear and very good for you."
 	],
 	[
-		&"supper_by_candlelight",
-		"Supper by Candlelight",
+		&"mooreel_pie",
+		"Moor Eel Pie",
+		2,
+		32,
+		{MAG: 10, MP: 18},
+		{&"moor_eel": 1, &"marrowcap": 1, &"flour": 1},
+		"Eat it before bed and you will sleep without dreaming. Mostly."
+	],
+	[
+		&"socket_trout_supper",
+		"Socket Trout Supper",
 		3,
-		31,
-		{HP: 34, ATK: 7, MAG: 7},
-		{&"the_quiet_one": 1, &"panefish": 1, &"midnight_plum": 2},
-		"Table for two. The other chair is for whoever comes in out of the dark."
+		35,
+		{ATK: 10, CRIT: 0.02},
+		{&"socket_trout": 1, &"browmoss": 1, &"potato": 1},
+		"It keeps looking at you from the plate. Eat it anyway; it sharpens the eye."
+	],
+	[
+		&"heartpit_stew",
+		"Heartpit Stew",
+		3,
+		38,
+		{HP: 40, ATK: 9, MAG: 9},
+		{&"pulsefin": 1, &"heartroot": 1, &"beans": 1},
+		"Red, hot and thick. You can feel your heart keep time with it."
+	],
+]
+## The Skyfold's: its four fish.
+const SKY_DISHES: Array[Array] = [
+	[
+		&"kitefin_grill",
+		"Grilled Kitefin",
+		2,
+		40,
+		{HP: 44, DEF: 12},
+		{&"kitefin": 1, &"windthistle": 1, &"salt": 1},
+		"Grilled on the quay in a gale. The smoke goes sideways."
+	],
+	[
+		&"cloud_carp_pie",
+		"Cloud Carp Pie",
+		2,
+		43,
+		{MAG: 14, MP: 26},
+		{&"cloud_carp": 1, &"cloudbloom": 1, &"flour": 1},
+		"Light as a cloud. You will want a second piece."
+	],
+	[
+		&"stormpike_supper",
+		"Stormpike Supper",
+		3,
+		46,
+		{ATK: 14, CRIT: 0.025},
+		{&"storm_pike": 1, &"stormcap": 1, &"potato": 1},
+		"It crackles on the tongue. You see a little quicker after."
+	],
+	[
+		&"sunscale_stew",
+		"Sunscale Stew",
+		3,
+		49,
+		{HP: 60, ATK: 12, MAG: 12},
+		{&"sunscale": 1, &"gildpetal": 1, &"beans": 1},
+		"Gold and warm as the light at Zenith. It never quite cools."
 	],
 ]
 const MAW_DISHES: Array[Array] = [
@@ -294,6 +398,22 @@ const MAW_DISHES: Array[Array] = [
 ## Food and dish -> atlas cell.
 const ICONS: Dictionary[StringName, Vector2i] = {
 	&"honeycomb": Vector2i(8, 213),
+	&"lampfish_skewer": Vector2i(8, 402),
+	&"mothcarp_pie": Vector2i(9, 402),
+	&"eel_in_aspic": Vector2i(10, 402),
+	&"quiet_supper": Vector2i(11, 402),
+	&"canal_perch_supper": Vector2i(8, 470),
+	&"sootloach_pie": Vector2i(9, 470),
+	&"slickfin_fry": Vector2i(10, 470),
+	&"end_of_shift_stew": Vector2i(11, 470),
+	&"ribcarp_broth": Vector2i(8, 186),
+	&"mooreel_pie": Vector2i(9, 186),
+	&"socket_trout_supper": Vector2i(10, 186),
+	&"heartpit_stew": Vector2i(11, 186),
+	&"kitefin_grill": Vector2i(25, 186),
+	&"cloud_carp_pie": Vector2i(26, 186),
+	&"stormpike_supper": Vector2i(27, 186),
+	&"sunscale_stew": Vector2i(28, 186),
 	&"snapleaf_wrap": Vector2i(9, 213),
 	&"betta_tartlet": Vector2i(10, 213),
 	&"honeyed_ham": Vector2i(11, 213),
@@ -319,13 +439,6 @@ const ICONS: Dictionary[StringName, Vector2i] = {
 	&"biscuit_pudding": Vector2i(4, 354),
 	&"grouper_in_rust": Vector2i(5, 354),
 	&"captains_table": Vector2i(6, 354),
-	&"moth_flour": Vector2i(0, 403),
-	&"midnight_plum": Vector2i(1, 403),
-	&"lampfish_flambe": Vector2i(2, 403),
-	&"starcarp_soup": Vector2i(3, 403),
-	&"moth_pancakes": Vector2i(4, 403),
-	&"midnight_pie": Vector2i(5, 403),
-	&"supper_by_candlelight": Vector2i(6, 403),
 }
 const BOUGHT: Array[StringName] = [&"salt", &"flour", &"egg", &"onion", &"spices"]
 ## Who sells them.
@@ -339,6 +452,9 @@ const SHOPS: Array[StringName] = [
 	&"rime_merchant",
 	&"tide_merchant",
 	&"dusk_merchant",
+	&"brass_merchant",
+	&"giant_merchant",
+	&"sky_merchant",
 	&"burrows_trader",
 	&"hollow_trader",
 	&"cistern_trader",
@@ -354,6 +470,16 @@ const SHOPS: Array[StringName] = [
 	&"winter_trader",
 	&"liner_trader",
 	&"drain_trader",
+	&"chrysalis_trader",
+	&"noonfall_trader",
+	&"assembly_trader",
+	&"firebox_trader",
+	&"well_trader",
+	&"loft_trader",
+	&"nights_trader",
+	&"eye_trader",
+	&"dark_trader",
+	&"lantern_trader",
 	&"heart_quartermaster",
 ]
 ## Enemy -> [what it leaves, how often].
@@ -379,16 +505,14 @@ const DROPS: Dictionary[StringName, Array] = {
 	&"bramblehog": [&"boar_meat", 0.5],
 	&"crownhart": [&"boar_meat", 0.6],
 	&"woolram": [&"mutton", 0.5],
+	&"brow_ram": [&"mutton", 0.5],
+	&"storm_goat": [&"mutton", 0.5],
 	&"snowkin": [&"sourmilk", 0.35],
 	&"stair_pilgrim": [&"sourmilk", 0.4],
 	&"pufferling": [&"sea_grapes", 0.4],
 	&"reefsinger": [&"sea_grapes", 0.4],
 	&"cannoneer": [&"ships_biscuit", 0.5],
 	&"figurehead": [&"ships_biscuit", 0.3],
-	&"lampmoth": [&"moth_flour", 0.5],
-	&"motheaten": [&"moth_flour", 0.35],
-	&"reflection": [&"midnight_plum", 0.35],
-	&"hushhound": [&"midnight_plum", 0.35],
 }
 const HP: StringName = &"max_hp"
 const MP: StringName = &"max_mp"
@@ -760,7 +884,7 @@ func _init(builder: Object) -> void:
 
 ## Adds the ingredients and the dishes to `items`. Needs the fish and the herbs.
 func build_items(items: Dictionary[StringName, ItemData]) -> void:
-	var foods: Array[Array] = FOOD + MAW_FOOD + MARCHES_FOOD + RIME_FOOD + TIDE_FOOD + DUSK_FOOD
+	var foods: Array[Array] = FOOD + MAW_FOOD + MARCHES_FOOD + RIME_FOOD + TIDE_FOOD
 	for i: int in foods.size():
 		var food: ItemData = _fill(ItemData.new(), foods[i], i)
 		food.value = foods[i][3]
@@ -771,9 +895,7 @@ func build_items(items: Dictionary[StringName, ItemData]) -> void:
 		var cell: int = (
 			FOOD.size()
 			+ 1
-			+ (DISHES + MAW_DISHES + MARCHES_DISHES + RIME_DISHES + TIDE_DISHES + DUSK_DISHES).find(
-				def
-			)
+			+ (DISHES + MAW_DISHES + MARCHES_DISHES + RIME_DISHES + TIDE_DISHES).find(def)
 		)
 		if def in FarmContent.DISHES:
 			cell = (FarmContent.DISH_ROW - ROW) * 16 + FarmContent.DISH_COLUMN
@@ -841,6 +963,9 @@ func _dishes() -> Array[Array]:
 			+ RIME_DISHES
 			+ TIDE_DISHES
 			+ DUSK_DISHES
+			+ BRASS_DISHES
+			+ GIANT_DISHES
+			+ SKY_DISHES
 			+ FarmContent.DISHES
 		):
 			if def[3] == level:

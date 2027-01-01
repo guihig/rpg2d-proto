@@ -57,6 +57,14 @@ static func icon_slot(id: StringName) -> Vector2i:
 	# The later catalogs, at the end of the list, have icon rows of their own.
 	var first: int = item_looks().size()
 	for block: Array in [
+		[GearLooksLoft.all().size(), GearLooksLoft.ICON_ROW, GearLooksLoft.ICON_COLUMN],
+		[GearLooksSky.all().size(), GearLooksSky.ICON_ROW, GearLooksSky.ICON_COLUMN],
+		[GearLooksDark.all().size(), GearLooksDark.ICON_ROW],
+		[GearLooksBone.all().size(), GearLooksBone.ICON_ROW],
+		[GearLooksGiant.all().size(), GearLooksGiant.ICON_ROW],
+		[GearLooksWorks.all().size(), GearLooksWorks.ICON_ROW],
+		[GearLooksBrass.all().size(), GearLooksBrass.ICON_ROW],
+		[GearLooksLantern.all().size(), GearLooksLantern.ICON_ROW],
 		[GearLooksDusk.all().size(), GearLooksDusk.ICON_ROW],
 		[GearLooksUnderneath.all().size(), GearLooksUnderneath.ICON_ROW],
 		[GearLooksTide.all().size(), GearLooksTide.ICON_ROW],
@@ -79,7 +87,8 @@ static func icon_slot(id: StringName) -> Vector2i:
 		first -= block[0]
 		if index >= first:
 			var place: int = index - first
-			return Vector2i(place % ICON_COLUMNS, block[1] + place / ICON_COLUMNS)
+			var column: int = block[2] if block.size() > 2 else 0
+			return Vector2i(column + place % ICON_COLUMNS, block[1] + place / ICON_COLUMNS)
 	return Vector2i(index % ICON_COLUMNS, ICON_ROW + index / ICON_COLUMNS)
 
 
@@ -107,6 +116,14 @@ static func _ensure() -> void:
 		GearLooksTide.all(),
 		GearLooksUnderneath.all(),
 		GearLooksDusk.all(),
+		GearLooksLantern.all(),
+		GearLooksBrass.all(),
+		GearLooksWorks.all(),
+		GearLooksGiant.all(),
+		GearLooksBone.all(),
+		GearLooksDark.all(),
+		GearLooksSky.all(),
+		GearLooksLoft.all(),
 	]
 	for entry: Array in catalogs.reduce(func(sum: Array, more: Array) -> Array: return sum + more):
 		_catalog[entry[0]] = entry[1]
@@ -450,7 +467,7 @@ static func _bark_robe() -> Dictionary:
 		"sleeve": "nml",
 		"sleeve_width": 2.6,
 		"parts":
-		[PuppetParts.robe("nml", 9.0), _band(Rect2(15.5, 28, 1.2, 13), "n", {"flat": true})],
+		[PuppetParts.robe("nml", 9.0), _band(Rect2(15.5, 28, 1.2, 13), "G", {"flat": true})],
 	}
 
 
@@ -480,7 +497,7 @@ static func _smith_apron() -> Dictionary:
 		"npc": true,
 		"sleeve": PuppetParts.SKIN,
 		"sleeve_width": 3.0,
-		"parts": [PuppetParts.tunic("123", 38.5, 8.5), _band(Rect2(11, 27, 10, 13), "nml")],
+		"parts": [PuppetParts.tunic("234", 38.5, 8.5), _band(Rect2(11, 27, 10, 13), "nml")],
 	}
 
 

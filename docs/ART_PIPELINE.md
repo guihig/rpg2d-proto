@@ -60,6 +60,7 @@ Soul** (colorful chibi heroes with bold class silhouettes).
   always agree. `BossPose` turns a frame into pose numbers (arms, feet, lean, jaw). In a model
   (0,0,0) is the ground under it, x+ its own left, y+ up, z+ forward. Sheet layout: `BossSheet`
   (one file per boss, 96×96 cells, 37 frames, three rows: front, side, back); check that a pose stays inside its cell.
+  To draw a model bigger, set `c.grow` (scale about the feet) at the top of it rather than changing its numbers.
 - The hound and treant are drawn like enemies (`enemies/companions.txt`) into `companions.png`.
   Never scale sprites by fractions; prefer drawing bigger over scaling.
 - **Items:** weapons stand upright, point up (the player's swing rotates the icon). Recolors
@@ -130,9 +131,9 @@ by `tools/build_test_room.gd`. After changing tiles, rebuild the maps that use t
   carry a small pale-blue light while open.
 
 ## Scenery sheet (outdoor trees, rocks, plants, caves, cliffs)
-`assets/tilesets/scenery.png` (512×3552) is its own sheet, the tileset's source 1, so it can
+`assets/tilesets/scenery.png` (512×4160) is its own sheet, the tileset's source 1, so it can
 change without touching the atlas. Drawn by `tools/content/art_scenery.gd` (trees) and
-`art_scenery_props.gd` (the rest), and `art_scenery_amber.gd` for the desert, `art_scenery_harbor.gd` for Midwater, `art_scenery_skerry.gd` for the Skerrows, `art_scenery_marches.gd` for the Russet Marches, `art_scenery_rime.gd` for the Rimelands, `art_scenery_tide.gd` for the Undertide, `art_scenery_dusk.gd` for the Duskmere, `art_scenery_maw.gd` for the Greenmaw (from row 80 of the sheet); slots, sizes and kinds are in `scenery_sheet.gd`; colors are
+`art_scenery_props.gd` (the rest), and `art_scenery_amber.gd` for the desert, `art_scenery_harbor.gd` for Midwater, `art_scenery_skerry.gd` for the Skerrows, `art_scenery_marches.gd` for the Russet Marches, `art_scenery_rime.gd` for the Rimelands, `art_scenery_tide.gd` for the Undertide, `art_scenery_dusk.gd` for the Duskmere, `art_scenery_brass.gd` for the Brass Reach (rows 224–259), `art_scenery_giant.gd` for Giantsfall (rows 260–291; its cliffs `ribrock` and `veinrock` beside the Heart), `art_scenery_sky.gd` for the Skyfold (rows 292–316, cliff `cloudrock`), `art_scenery_maw.gd` for the Greenmaw (from row 80 of the sheet); slots, sizes and kinds are in `scenery_sheet.gd`; colors are
 named ramps (`leaf0`–`leaf5`…) in `assets/_source/scenery.gpl`, also used by the outdoor ground
 and water.
 - **Look:** pixel art with a cartoon shape. Crowns are piles of round lobes, shingled with leaf
@@ -176,7 +177,7 @@ Slots kept the roles of the old placeholder atlas, so maps and scenes didn't mov
 | row 30 | gathering (`assets/_source/art/gathering.txt`): Sunleaf (4,30), Glowcap (5,30), Bogbloom (6,30), Emberroot (7,30), iron vein (8,30), spent vein (9,30), Wren's cauldron (10,30), picked stub (11,30), moonpetal open (12,30) and closed by day (13,30) |
 | row 31 | herb icons: Sunleaf (4,31), Glowcap (5,31), Bogbloom (6,31), Emberroot (7,31); Superior Potion (8,31), Ember Elixir (9,31), Moonpetal (10,31), Moonlit Draught (11,31) |
 | row 32 | Mirefen (`assets/_source/art/mire.txt`): Bog Lurker 2 frames (5–6,32), Marsh Shade 2 frames (7–8,32) |
-| rows 33–35 | free |
+| row 33 | the rock under the Skyfold's islands (art_outdoor.gd `UNDERSIDE_ROW`: 3 depths × 4 ends, columns 0–11); the rest and rows 34–35 are free |
 | row 36 / 37 | marsh moss terrain (art_terrain.gd) / bog water terrain (art_outdoor.gd), one variant each |
 | row 38 / 39 / 40 | ash terrain (art_terrain.gd) / lava terrain (art_outdoor.gd) / ash cliff top (art_terrain.gd) |
 | row 41 | Ashen Ridge (`assets/_source/art/ridge.txt`): Cinder Imp 2 frames (3–4,41) |
@@ -216,7 +217,12 @@ Slots kept the roles of the old placeholder atlas, so maps and scenes didn't mov
 | rows 172–176 | camps (`assets/_source/art/camping.txt`): kit icons, branches, chest, drying rack, both tents, the bare fire |
 | row 177 | timber and stone, the axe, the fallen tree and what is left of it (`assets/_source/art/homes.txt`) |
 | rows 178–183 | farming (`assets/_source/art/farming.txt`): vegetables, watering can, compost (178); how crops grow (179: sprout, leafy, vine, grain, ripe ones, young herb); beds dry and wet, dishes (180); seed bags, recolors of one (181–182); the scarecrow |
-| rows 178–199 | kept for farming |
+| row 184 | Giantsfall's veinred plateau (moved here from row 512 when the atlas went back to 16×512) |
+| rows 185–187 | Giantsfall's herbs, potions, hide, fleece, giant's bone and marrow; fish, seeds and dishes; skyiron (`art/giant.txt`, `.tmp/gf2/art.py`) |
+| rows 188–189 | its weapons (`giant_items.gd`) |
+| rows 190–191 | icons of its armor (`GearLooksGiant`, `heroes/gear_giant.txt`: the Brass Reach's rare and epic pieces recolored) |
+| rows 192–198 | the Marrow Well's props, nest and floor hazards (`art/well.txt`, `.tmp/mw1/art.py`) |
+| row 199 | its weapons |
 | rows 200–208 | the Greenmaw's ground: jungle, petal meadow, hollow moss and storm soil |
 | row 209 | its herbs, potions, hides and fish (`assets/_source/art/maw.txt`) |
 | rows 210–211 | icons of its armor (`GearLooksMaw`, `heroes/gear_maw.txt`) |
@@ -234,12 +240,12 @@ Slots kept the roles of the old placeholder atlas, so maps and scenes didn't mov
 | rows 266–268 | icons of its armor (`GearLooksMarches`, `heroes/gear_marches.txt`) |
 | rows 269–271 | its weapons, then its kitchen and seed bags |
 | row 272 | wolfram and kingsilver: veins, ore, bars, the jacinth and the kingsilver tools |
-| rows 273–279 | free |
+| rows 273–279 | Behind the Eye's ground: `eye` (273–274/278–279, skull plates with zigzag sutures), row 275 its plain tiles; row 276 the icons of Giantsfall's dungeon armor (`GearLooksBone`, `heroes/gear_bone.txt`: the Marrow Well's and Behind the Eye's sets); 277 free |
 | rows 280–288 | the stone, floors and plain tiles (row 284) of the Muster Barrow and the Crownless Hall (ramps `barrow0–9`, `hall0–9`, `carpet0–4`): the Hall's paving is a red carpet with a gold hem |
 | row 289 | wine, for its pools |
 | rows 290–295 | their props, nests and floor hazards (`art/barrow.txt`, `art/hall.txt`) |
 | rows 297–298 | the weapons of the Barrow, then of the Hall |
-| rows 299–300 | icons of their armor (`GearLooksOldWar`, `heroes/gear_oldwar.txt`); rows 296 and 301–303 are free |
+| rows 299–300 | icons of their armor (`GearLooksOldWar`, `heroes/gear_oldwar.txt`); row 296 is free; rows 301–302 the Beating Dark's armor icons (`GearLooksDark`, `heroes/gear_dark.txt`), 303 free |
 | rows 304–312 | the Rimelands' ground: snow, lake ice, the Stair's packed snow, storm frost and their plateaus |
 | row 313 | its herbs, potions, hides and fish (`assets/_source/art/rimelands.txt`) |
 | rows 314–316 | icons of its armor (`GearLooksRime`, `heroes/gear_rime.txt`) |
@@ -252,14 +258,53 @@ Slots kept the roles of the old placeholder atlas, so maps and scenes didn't mov
 | rows 344–352 | the Undertide's ground: coral sand, pearl sand, wreck silt, trench ooze and their plateaus |
 | rows 353–357 | its herbs, potions, hides, fish and food, then its weapons (`art/undertide.txt`) |
 | rows 358–361 | icons of its armor (`GearLooksTide`, `heroes/gear_tide.txt`) |
-| rows 362–367 | free |
+| rows 362–367 | the Beating Dark (`art/dark.txt`): props 362–364, the bleeding vein and the floor hazards 365–366, epic weapons 367 |
 | rows 368–376 | the ground of the Unsinkable and the Drain: planks, parquet, tiles, walls and the stair carpet |
 | rows 378–384 | their props, nests and floor hazards (`art/liner.txt`, `art/drain.txt`) |
 | rows 385–386 | their weapons |
 | rows 387–388 | icons of their armor (`GearLooksUnderneath`, `heroes/gear_underneath.txt`) |
-| rows 392–400 | the Duskmere's ground: dusk grass, dim moss, glass dust, hush ash and their plateaus |
-| rows 401–406 | its herbs, potions, hides, fish, metals, tools and food, then its weapons (`art/duskmere.txt`) |
-| rows 407–409 | icons of its armor (`GearLooksDusk`, `heroes/gear_dusk.txt`) |
+| rows 392–400 | the Duskmere's ground: black sand, moth moss, glass dust, hush grass and their plateaus |
+| rows 401–402 | its herbs, potions, hide, silk, shards, fish, seeds and dishes (`art/duskmere.txt`) |
+| rows 403–404 | Behind the Eye's nest (the half thought) and floor hazards (`art/eye.txt`) |
+| row 405 | its weapons |
+| rows 406–407 | the Beating Dark's ranged and legendary weapons (406); 407 free |
+| rows 408–416 | the ground of the Duskmere's dungeons: `chrysalis` (408–409/413–414, silk floors and waxy walls) and `noonfall` (410–411/415–416, black glass); row 412 their plain tiles |
+| rows 417–423 | the Chrysalis's props, nest and floor hazards (`art/chrysalis.txt`) |
+| row 424 | its weapons |
+| row 425 | icons of the Duskmere dungeons' armor (`GearLooksDusk`, `heroes/gear_dusk.txt`) |
+| rows 426–432 | Noonfall's props, nest and floor hazards (`art/noonfall.txt`) |
+| row 433 | its weapons |
+| rows 434–438 | Behind the Eye's props (`art/eye.txt`) |
+| row 439 | coins on the ground: a coin turning (columns 0–5) and three piles (6–8) (`art/coins.txt`, `ItemPickup`) |
+| rows 440–448 | the Last Lantern's ground: `lantern` (440–441/445–446, worn flagstones) and the Assembly's: `assembly` (442–443/447–448, riveted iron plates); row 444 their plain tiles |
+| rows 449–455 | the Last Lantern's props, nest and floor hazards (`art/lantern.txt`) |
+| row 456 | its weapons |
+| row 457 | its legendary weapons |
+| rows 458–459 | icons of its armor (`GearLooksLantern`, `heroes/gear_lantern.txt`) |
+| rows 460–468 | the Brass Reach's ground: verdigris (460/465), soot (461), rust dust (462), clinker (463) and their plateaus (464, 466–468) (`art_terrain.gd`) |
+| rows 469–471 | its herbs, potions, hide, cogwork and mainspring; fish, seeds and dishes; galvan, obdurite, spinel and their tools (`art/brass.txt`, `.tmp/brass4/art.py`) |
+| rows 472–474 | tier 5 weapons (`brass_items.gd`) |
+| rows 475–477 | icons of tier 5 armor (`GearLooksBrass`, `heroes/gear_brass.txt`: the Undertide's pieces recolored) |
+| row 478 | icons of the Brass Reach dungeons' armor (`GearLooksWorks`, `heroes/gear_works.txt`: the Assembly's, then the Firebox's) |
+| rows 479–485 | the Assembly's props, nest and floor hazards (`art/assembly.txt`, `.tmp/asm1/art.py`) |
+| row 486 | its weapons |
+| rows 487–495 | the Firebox's ground: `firebox` (487–488/492–493, herringbone fire brick), row 491 its plain tiles; the Marrow Well's: `well` (489–490/494–495, spongy bone), row 491 from column 8 its plain tiles |
+| rows 496–502 | the Firebox's props, nest and floor hazards (`art/firebox.txt`, `.tmp/fbx1/art.py`) |
+| row 503 | its weapons |
+| rows 504–511 | Giantsfall's ground: fellgrass (504/509), marrow (505), bonedust (506), veinred (507) and their plateaus (508, 510–511; veinred's is row 184) (`art_terrain.gd`) |
+
+**The atlas is 32×512 = 512×8192 px and must not grow taller** (browsers on many GPUs drop textures past
+8192). It went to 32 columns for the Skyfold, when rows 277, 303, 389–391 and 407 (the last free ones) were
+used. Columns 16–31 are free in most rows; the tileset (`build_test_room.gd`) only makes terrain from
+columns 0–15, so ground tiles stay on the left half. The Skyfold: the sky (277), cloudmoss (389, plateau 390),
+stormslate (391, plateau 303), gildgrass (407); herbs, potions, pelt, fleece, skystone, windglass (185, columns
+16–31), fish, seeds, dishes (186), zephyrite (187) (`art/sky.txt`); tier 6 weapons in 472–474 and armor icons
+(`GearLooksSky`, `heroes/gear_sky.txt`) in 475–477, all from column 16. The Stormloft: its rock and cobbles in
+487–488/492–493 and plain tiles in 491, all from column 16 (`THEMES` take a column; `WIDE` rows in
+build_test_room); props, nest, hazards and weapons in 192–199 from column 16 (`art/loft.txt`); armor icons in
+276 from column 16 (`GearLooksLoft`). The Hundred Nights, all from column 16: its star tiles in 489–490/494–495,
+plain tiles in 491 from column 24, pools of night in row 214; props, nest, hazards and weapons in 200–206
+(`art/nights.txt`); armor icons in 276 from column 24 (in `GearLooksLoft`; that row is full now).
 
 **Homes** (`assets/sprites/home.png`): the three houses, room tiles, furniture and trophy frames, painted by
 `tools/content/art_home.gd` in build_art; regions in `HomeSheet` (`src/home/home_sheet.gd`).

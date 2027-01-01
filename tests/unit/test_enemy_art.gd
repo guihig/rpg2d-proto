@@ -4,6 +4,14 @@ extends GutTest
 
 const ENEMY_DIR: String = "res://src/entities/enemies/"
 const GLIDERS: Array[StringName] = [
+	&"ribwing",
+	&"skullcrow",
+	&"bloodmote",
+	&"gustwing",
+	&"stormcrow",
+	&"gildhawk",
+	&"zephyr",
+	&"driftray",
 	&"shade",
 	&"marsh",
 	&"wisp",
@@ -20,8 +28,6 @@ const GLIDERS: Array[StringName] = [
 	&"pufferling",
 	&"seahorse",
 	&"lanternjelly",
-	&"blindgull",
-	&"lampmoth",
 ]
 
 var _sheet: Image

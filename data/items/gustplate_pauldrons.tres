@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_hylyj"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_qw4x7"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_7vhsy"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_r4ied"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r3tf0"]
+atlas = ExtResource("2_qw4x7")
+region = Rect2(272, 7600, 16, 16)
+
+[sub_resource type="Resource" id="Resource_8ypsj"]
+script = ExtResource("3_7vhsy")
+stat = &"defense"
+flat = 26.0
+
+[resource]
+script = ExtResource("4_r4ied")
+slot = 4
+modifiers = Array[ExtResource("3_7vhsy")]([SubResource("Resource_8ypsj")])
+affix_pool = ExtResource("1_hylyj")
+look = &"gustplate_pauldrons"
+tier = 6
+id = &"gustplate_pauldrons"
+display_name = "Gustplate Pauldrons"
+icon = SubResource("AtlasTexture_r3tf0")
+rarity = 1
+value = 120
+description = "Wide and flat, to keep you on the ground in a gale."

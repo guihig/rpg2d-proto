@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_2kd6r"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_5fumv"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_wqjey"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_ksm7y"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x50bo"]
+atlas = ExtResource("2_5fumv")
+region = Rect2(32, 6480, 16, 16)
+
+[sub_resource type="Resource" id="Resource_0udr0"]
+script = ExtResource("3_wqjey")
+stat = &"attack"
+flat = 71.0
+
+[sub_resource type="Resource" id="Resource_l4il1"]
+script = ExtResource("3_wqjey")
+stat = &"crit_chance"
+flat = 0.06
+
+[sub_resource type="Resource" id="Resource_aft5o"]
+script = ExtResource("3_wqjey")
+stat = &"crit_multiplier"
+flat = 0.21
+
+[resource]
+script = ExtResource("4_ksm7y")
+weapon_type = &"spear"
+modifiers = Array[ExtResource("3_wqjey")]([SubResource("Resource_0udr0"), SubResource("Resource_l4il1"), SubResource("Resource_aft5o")])
+affix_pool = ExtResource("1_2kd6r")
+tier = 5
+dropped_by = "the Last Thought"
+id = &"optic_lance"
+display_name = "Optic Lance"
+icon = SubResource("AtlasTexture_x50bo")
+rarity = 3
+value = 750
+description = "Straight as a look. Whatever it points at, it sees; whatever it sees, it hits."

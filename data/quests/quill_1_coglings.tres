@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_bscgm"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_bp0jc"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="3_4f0x1"]
+
+[sub_resource type="Resource" id="Resource_iwrg5"]
+script = ExtResource("1_bscgm")
+target = &"cogling"
+count = 8
+label = "Coglings stopped"
+
+[resource]
+script = ExtResource("3_4f0x1")
+id = &"quill_1_coglings"
+title = "Wound Too Tight"
+giver = "Harbormaster Quill"
+objectives = Array[ExtResource("1_bscgm")]([SubResource("Resource_iwrg5")])
+offer_lines = PackedStringArray("Welcome to Tinwhistle. Don\'t touch anything that\'s turning. Most things are turning.", "The coglings have got loose again. Little gears that roll about on their own teeth.", "They\'ve been chewing the mooring lines. Eight of them, east of town. Put them down.")
+reminder_lines = PackedStringArray("Eight coglings in Cogwater, east of town. They roll at you: step aside.")
+complete_lines = PackedStringArray("Eight. Lovely. You can hear the ropes creaking again. That\'s the good kind of creak.")
+reward_gold = 820
+reward_xp = 3000
+reward_gear_rarity = 2
+reward_gear_tier = 4

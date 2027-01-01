@@ -585,7 +585,7 @@ title = "Halfmoon Dig"
 position = Vector2(1624.0, -920.0)
 script = ExtResource("landmark")
 id = &"hourglass_tombs"
-title = "The Hourglass Tombs"
+title = "Hourglass Tombs"
 
 [node name="GlassFlats" type="Node2D" parent="World"]
 position = Vector2(2504.0, 328.0)
@@ -603,7 +603,7 @@ title = "Highstep"
 position = Vector2(3368.0, -1176.0)
 script = ExtResource("landmark")
 id = &"the_kiln"
-title = "The Kiln"
+title = "Kiln"
 
 [node name="RedShore" type="Node2D" parent="World"]
 position = Vector2(3304.0, 184.0)
@@ -1019,27 +1019,31 @@ position = Vector2(1960.0, 920.0)
 target_scene = "res://src/world/dungeons/cistern.tscn"
 target_spawn = &"FromHub"
 prompt = "Enter"
-title = "The Sunken Cistern"
+title = "Sunken Cistern"
 behind = false
 texture = SubResource("tex_CisternEntrance")
+instance_levels = Vector2i(11, 12)
 
 [node name="TombsEntrance" parent="World" instance=ExtResource("gate")]
 position = Vector2(1624.0, -968.0)
 target_scene = "res://src/world/dungeons/tombs.tscn"
 target_spawn = &"FromHub"
 prompt = "Enter"
-title = "The Hourglass Tombs"
+title = "Hourglass Tombs"
 behind = false
 texture = SubResource("tex_TombsEntrance")
+instance_levels = Vector2i(13, 14)
 
 [node name="KilnEntrance" parent="World" instance=ExtResource("gate")]
 position = Vector2(3368.0, -1240.0)
 target_scene = "res://src/world/dungeons/kiln.tscn"
 target_spawn = &"FromHub"
 prompt = "Enter"
-title = "The Kiln"
+title = "Kiln"
 behind = false
 texture = SubResource("tex_KilnEntrance")
+instance_levels = Vector2i(15, 16)
+raid = true
 
 [node name="Ferry" parent="World" instance=ExtResource("gate")]
 position = Vector2(-232.0, 168.0)

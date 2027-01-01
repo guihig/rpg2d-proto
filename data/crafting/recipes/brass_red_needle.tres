@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_8wiff"]
+[ext_resource type="Resource" path="res://data/items/galvan_bar.tres" id="2_bncd5"]
+[ext_resource type="Resource" path="res://data/items/cogwork.tres" id="3_thkab"]
+[ext_resource type="Resource" path="res://data/items/obdurite_bar.tres" id="4_5kr2l"]
+[ext_resource type="Resource" path="res://data/items/red_needle.tres" id="5_xxag4"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_n6l2g"]
+
+[sub_resource type="Resource" id="Resource_eods6"]
+script = ExtResource("1_8wiff")
+item = ExtResource("2_bncd5")
+count = 4
+
+[sub_resource type="Resource" id="Resource_mrjx0"]
+script = ExtResource("1_8wiff")
+item = ExtResource("3_thkab")
+count = 6
+
+[sub_resource type="Resource" id="Resource_vcmsj"]
+script = ExtResource("1_8wiff")
+item = ExtResource("4_5kr2l")
+
+[resource]
+script = ExtResource("6_n6l2g")
+id = &"brass_red_needle"
+output = ExtResource("5_xxag4")
+ingredients = Array[ExtResource("1_8wiff")]([SubResource("Resource_eods6"), SubResource("Resource_mrjx0"), SubResource("Resource_vcmsj")])
+gold_cost = 2600
+skill_level = 31
+xp = 3200

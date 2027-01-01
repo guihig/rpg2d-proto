@@ -27,8 +27,10 @@ extends RefCounted
 ##           packed snow and storm frost, rows 308 and 310-312: their plateaus
 ##   rows 344 / 349: coral sand (the Undertide's ground), rows 345-347: pearl sand, wreck
 ##           silt and ooze, rows 348 and 350-352: their plateaus
-##   rows 392 / 397: dusk grass (the Duskmere's ground), rows 393-395: dim moss, glass
-##           dust and hush ash, rows 396 and 398-400: their plateaus
+##   rows 392 / 397: black sand (the Duskmere's ground), rows 393-395: moth moss, glass
+##           dust and hush grass, rows 396 and 398-400: their plateaus
+##   rows 460 / 465: verdigris (the Brass Reach's ground), rows 461-463: soot, rust dust
+##           and clinker, rows 464 and 466-468: their plateaus
 ##   rows 100-101 / 105-106: rock and cobbles of the Sunken Cistern, 102-103 /
 ##           107-108: of the Hourglass Tombs, row 104: their plain tiles (THEMES);
 ##   rows 152-153 / 157-158: of the Drowned Belfry, 154-155 / 159-160: of the
@@ -41,6 +43,17 @@ extends RefCounted
 ##           Winter, row 324: their plain tiles;
 ##   rows 368-369 / 373-374: of the Unsinkable, 370-371 / 375-376: of the Drain,
 ##           row 372: their plain tiles;
+##   rows 408-409 / 413-414: of the Chrysalis, 410-411 / 415-416: of Noonfall,
+##           row 412: their plain tiles;
+##   rows 440-441 / 445-446: of the Last Lantern, 442-443 / 447-448: of the Assembly,
+##           row 444: their plain tiles;
+##   rows 487-488 / 492-493: of the Firebox, row 491: its plain tiles;
+##   rows 489-490 / 494-495: of the Marrow Well, row 491 from column 8: its plain tiles;
+##   rows 273-274 / 278-279: of Behind the Eye, row 275: its plain tiles;
+##   rows 487-488 / 492-493 from column 16: of the Stormloft, row 491 from column 16: its
+##           plain tiles;
+##   rows 489-490 / 494-495 from column 16: of the Hundred Nights, row 491 from column 24: its
+##           plain tiles;
 ##   rows 240 / 245: of the Kiln (cobbles 241 / 246), row 244: its plain tiles
 ## Each terrain has two variants (VARIANT_OFFSET rows apart) with different
 ## noise. The noise fades out near tile borders, so any variant meets any other
@@ -111,14 +124,6 @@ const CORALSAND_PLATEAU_ROW: int = 348
 const PEARLSAND_PLATEAU_ROW: int = 350
 const WRECKSILT_PLATEAU_ROW: int = 351
 const OOZE_PLATEAU_ROW: int = 352
-const DUSKGRASS_ROW: int = 392
-const MOSSDIM_ROW: int = 393
-const GLASSDUST_ROW: int = 394
-const HUSHASH_ROW: int = 395
-const DUSKGRASS_PLATEAU_ROW: int = 396
-const MOSSDIM_PLATEAU_ROW: int = 398
-const GLASSDUST_PLATEAU_ROW: int = 399
-const HUSHASH_PLATEAU_ROW: int = 400
 const CORALSAND: Array[String] = [
 	"coralsand0", "coralsand1", "coralsand2", "coralsand3", "coralsand4"
 ]
@@ -129,14 +134,66 @@ const WRECKSILT: Array[String] = [
 	"wrecksilt0", "wrecksilt1", "wrecksilt2", "wrecksilt3", "wrecksilt4"
 ]
 const OOZE: Array[String] = ["ooze0", "ooze1", "ooze2", "ooze3", "ooze4"]
-const DUSKGRASS: Array[String] = [
-	"duskgrass0", "duskgrass1", "duskgrass2", "duskgrass3", "duskgrass4"
+const BLACKSAND_ROW: int = 392
+const MOTHMOSS_ROW: int = 393
+const GLASSDUST_ROW: int = 394
+const HUSHGRASS_ROW: int = 395
+const BLACKSAND_PLATEAU_ROW: int = 396
+const MOTHMOSS_PLATEAU_ROW: int = 398
+const GLASSDUST_PLATEAU_ROW: int = 399
+const HUSHGRASS_PLATEAU_ROW: int = 400
+const VERDIGRIS_ROW: int = 460
+const SOOT_ROW: int = 461
+const RUSTDUST_ROW: int = 462
+const CLINKER_ROW: int = 463
+const VERDIGRIS_PLATEAU_ROW: int = 464
+const SOOT_PLATEAU_ROW: int = 466
+const RUSTDUST_PLATEAU_ROW: int = 467
+const CLINKER_PLATEAU_ROW: int = 468
+const FELLGRASS_ROW: int = 504
+const MARROW_ROW: int = 505
+const BONEDUST_ROW: int = 506
+const VEINRED_ROW: int = 507
+const FELLGRASS_PLATEAU_ROW: int = 508
+const MARROW_PLATEAU_ROW: int = 510
+const BONEDUST_PLATEAU_ROW: int = 511
+const VEINRED_PLATEAU_ROW: int = 184
+const CLOUDMOSS_ROW: int = 389
+const CLOUDMOSS_PLATEAU_ROW: int = 390
+const STORMSLATE_ROW: int = 391
+const STORMSLATE_PLATEAU_ROW: int = 303
+const GILDGRASS_ROW: int = 407
+const FELLGRASS: Array[String] = [
+	"fellgrass0", "fellgrass1", "fellgrass2", "fellgrass3", "fellgrass4"
 ]
-const MOSSDIM: Array[String] = ["mossdim0", "mossdim1", "mossdim2", "mossdim3", "mossdim4"]
+const MARROW: Array[String] = ["marrow0", "marrow1", "marrow2", "marrow3", "marrow4"]
+const BONEDUST: Array[String] = ["bonedust0", "bonedust1", "bonedust2", "bonedust3", "bonedust4"]
+const VEINRED: Array[String] = ["veinred0", "veinred1", "veinred2", "veinred3", "veinred4"]
+const CLOUDMOSS: Array[String] = [
+	"cloudmoss0", "cloudmoss1", "cloudmoss2", "cloudmoss3", "cloudmoss4"
+]
+const STORMSLATE: Array[String] = [
+	"stormslate0", "stormslate1", "stormslate2", "stormslate3", "stormslate4"
+]
+const GILDGRASS: Array[String] = [
+	"gildgrass0", "gildgrass1", "gildgrass2", "gildgrass3", "gildgrass4"
+]
+const VERDIGRIS: Array[String] = [
+	"verdigris0", "verdigris1", "verdigris2", "verdigris3", "verdigris4"
+]
+const SOOT: Array[String] = ["soot0", "soot1", "soot2", "soot3", "soot4"]
+const RUSTDUST: Array[String] = ["rustdust0", "rustdust1", "rustdust2", "rustdust3", "rustdust4"]
+const CLINKER: Array[String] = ["clinker0", "clinker1", "clinker2", "clinker3", "clinker4"]
+const BLACKSAND: Array[String] = [
+	"blacksand0", "blacksand1", "blacksand2", "blacksand3", "blacksand4"
+]
+const MOTHMOSS: Array[String] = ["mothmoss0", "mothmoss1", "mothmoss2", "mothmoss3", "mothmoss4"]
 const GLASSDUST: Array[String] = [
 	"glassdust0", "glassdust1", "glassdust2", "glassdust3", "glassdust4"
 ]
-const HUSHASH: Array[String] = ["hushash0", "hushash1", "hushash2", "hushash3", "hushash4"]
+const HUSHGRASS: Array[String] = [
+	"hushgrass0", "hushgrass1", "hushgrass2", "hushgrass3", "hushgrass4"
+]
 const AUBURN_ROW: int = 256
 const STUBBLE_ROW: int = 257
 const CROWSOIL_ROW: int = 258
@@ -166,13 +223,19 @@ const BARE: Array[Array] = [
 	PEARLSAND,
 	WRECKSILT,
 	OOZE,
+	BLACKSAND,
 	GLASSDUST,
-	HUSHASH
+	SOOT,
+	RUSTDUST,
+	CLINKER,
+	BONEDUST,
+	STORMSLATE
 ]
 const CLIFF: int = 8
 ## Dungeons with stone of their own: the cave's rock, cobbles and floor in the ramp
 ## <name>0..9 of scenery.gpl. Name -> [rock row (cobbles below it), cell of the first
-## of its plain tiles], those being THEME_TILES in that order.
+## of its plain tiles, and the column its rock starts at if not 0], those being THEME_TILES
+## in that order.
 const THEMES: Dictionary[String, Array] = {
 	"cistern": [100, Vector2i(0, 104)],
 	"tomb": [102, Vector2i(8, 104)],
@@ -187,6 +250,15 @@ const THEMES: Dictionary[String, Array] = {
 	"winter": [322, Vector2i(8, 324)],
 	"liner": [368, Vector2i(0, 372)],
 	"drain": [370, Vector2i(8, 372)],
+	"chrysalis": [408, Vector2i(0, 412)],
+	"noonfall": [410, Vector2i(8, 412)],
+	"lantern": [440, Vector2i(0, 444)],
+	"assembly": [442, Vector2i(8, 444)],
+	"firebox": [487, Vector2i(0, 491)],
+	"well": [489, Vector2i(8, 491)],
+	"eye": [273, Vector2i(0, 275)],
+	"loft": [487, Vector2i(16, 491), 16],
+	"nights": [489, Vector2i(24, 491), 16],
 }
 ## The built places: their carpets' ramp (they have carpets for cobbles).
 const RUGS: Dictionary[String, String] = {"hall": "carpet", "winter": "runner", "liner": "stairrug"}
@@ -218,7 +290,9 @@ func paint() -> void:
 			_grass(mask, AUBURN_ROW + shift, AUBURN)
 			_grass(mask, SNOW_ROW + shift, SNOW)
 			_grass(mask, CORALSAND_ROW + shift, CORALSAND)
-			_grass(mask, DUSKGRASS_ROW + shift, DUSKGRASS)
+			_grass(mask, BLACKSAND_ROW + shift, BLACKSAND)
+			_grass(mask, VERDIGRIS_ROW + shift, VERDIGRIS)
+			_grass(mask, FELLGRASS_ROW + shift, FELLGRASS)
 	_salt = 0
 	for mask: int in 16:
 		_plateau(Vector2i(mask, PLATEAU_ROW), mask, GRASS)
@@ -254,13 +328,6 @@ func paint() -> void:
 		_plateau(Vector2i(mask, PEARLSAND_PLATEAU_ROW), mask, PEARLSAND)
 		_plateau(Vector2i(mask, WRECKSILT_PLATEAU_ROW), mask, WRECKSILT)
 		_plateau(Vector2i(mask, OOZE_PLATEAU_ROW), mask, OOZE)
-		_grass(mask, MOSSDIM_ROW, MOSSDIM)
-		_grass(mask, GLASSDUST_ROW, GLASSDUST)
-		_grass(mask, HUSHASH_ROW, HUSHASH)
-		_plateau(Vector2i(mask, DUSKGRASS_PLATEAU_ROW), mask, DUSKGRASS)
-		_plateau(Vector2i(mask, MOSSDIM_PLATEAU_ROW), mask, MOSSDIM)
-		_plateau(Vector2i(mask, GLASSDUST_PLATEAU_ROW), mask, GLASSDUST)
-		_plateau(Vector2i(mask, HUSHASH_PLATEAU_ROW), mask, HUSHASH)
 		_grass(mask, STUBBLE_ROW, STUBBLE)
 		_grass(mask, CROWSOIL_ROW, CROWSOIL)
 		_grass(mask, CRIMSON_ROW, CRIMSON)
@@ -268,6 +335,32 @@ func paint() -> void:
 		_plateau(Vector2i(mask, STUBBLE_PLATEAU_ROW), mask, STUBBLE)
 		_plateau(Vector2i(mask, CROWSOIL_PLATEAU_ROW), mask, CROWSOIL)
 		_plateau(Vector2i(mask, CRIMSON_PLATEAU_ROW), mask, CRIMSON)
+		_grass(mask, MOTHMOSS_ROW, MOTHMOSS)
+		_grass(mask, GLASSDUST_ROW, GLASSDUST)
+		_grass(mask, HUSHGRASS_ROW, HUSHGRASS)
+		_plateau(Vector2i(mask, BLACKSAND_PLATEAU_ROW), mask, BLACKSAND)
+		_plateau(Vector2i(mask, MOTHMOSS_PLATEAU_ROW), mask, MOTHMOSS)
+		_plateau(Vector2i(mask, GLASSDUST_PLATEAU_ROW), mask, GLASSDUST)
+		_plateau(Vector2i(mask, HUSHGRASS_PLATEAU_ROW), mask, HUSHGRASS)
+		_grass(mask, SOOT_ROW, SOOT)
+		_grass(mask, RUSTDUST_ROW, RUSTDUST)
+		_grass(mask, CLINKER_ROW, CLINKER)
+		_plateau(Vector2i(mask, VERDIGRIS_PLATEAU_ROW), mask, VERDIGRIS)
+		_plateau(Vector2i(mask, SOOT_PLATEAU_ROW), mask, SOOT)
+		_plateau(Vector2i(mask, RUSTDUST_PLATEAU_ROW), mask, RUSTDUST)
+		_plateau(Vector2i(mask, CLINKER_PLATEAU_ROW), mask, CLINKER)
+		_grass(mask, MARROW_ROW, MARROW)
+		_grass(mask, BONEDUST_ROW, BONEDUST)
+		_grass(mask, VEINRED_ROW, VEINRED)
+		_plateau(Vector2i(mask, FELLGRASS_PLATEAU_ROW), mask, FELLGRASS)
+		_plateau(Vector2i(mask, MARROW_PLATEAU_ROW), mask, MARROW)
+		_plateau(Vector2i(mask, BONEDUST_PLATEAU_ROW), mask, BONEDUST)
+		_plateau(Vector2i(mask, VEINRED_PLATEAU_ROW), mask, VEINRED)
+		_grass(mask, CLOUDMOSS_ROW, CLOUDMOSS)
+		_grass(mask, STORMSLATE_ROW, STORMSLATE)
+		_grass(mask, GILDGRASS_ROW, GILDGRASS)
+		_plateau(Vector2i(mask, CLOUDMOSS_PLATEAU_ROW), mask, CLOUDMOSS)
+		_plateau(Vector2i(mask, STORMSLATE_PLATEAU_ROW), mask, STORMSLATE)
 	for theme: String in THEMES:
 		_paint_theme(theme)
 
@@ -279,11 +372,13 @@ func _paint_theme(theme: String) -> void:
 		var from: Color = _b.call(&"color", THEME_KEYS[i])
 		swap[from.to_rgba32()] = _b.call(&"color", "%s%d" % [theme, i])
 	var rows: int = THEMES[theme][0]
+	var column: int = THEMES[theme][2] if THEMES[theme].size() > 2 else 0
 	for variant: int in VARIANTS:
 		var shift: int = variant * VARIANT_OFFSET
 		for mask: int in 16:
-			_copy(Vector2i(mask, ROCK_ROW + shift), Vector2i(mask, rows + shift), swap)
-			_copy(Vector2i(mask, COBBLE_ROW + shift), Vector2i(mask, rows + 1 + shift), swap)
+			var rock: Vector2i = Vector2i(column + mask, rows + shift)
+			_copy(Vector2i(mask, ROCK_ROW + shift), rock, swap)
+			_copy(Vector2i(mask, COBBLE_ROW + shift), rock + Vector2i(0, 1), swap)
 	for i: int in THEME_TILES.size():
 		_copy(THEME_TILES[i], THEMES[theme][1] + Vector2i(i, 0), swap)
 	if RUGS.has(theme):
@@ -303,7 +398,17 @@ func _paint_carpets(theme: String, carpet_row: int) -> void:
 ## second of the two tiles.
 func _paint_floor(theme: String) -> void:
 	var tones: Dictionary[String, Callable] = {
-		"hall": _marble, "winter": _board, "liner": _parquet, "drain": _tiled
+		"hall": _marble,
+		"winter": _board,
+		"liner": _parquet,
+		"drain": _tiled,
+		"lantern": _flags,
+		"assembly": _plates,
+		"firebox": _firebrick,
+		"well": _spongebone,
+		"eye": _sutures,
+		"loft": _loftboards,
+		"nights": _starstone
 	}
 	if not tones.has(theme):
 		return
@@ -368,7 +473,7 @@ func _carpet(slot: Vector2i, mask: int, ramp: String) -> void:
 				key = "0" if f < 0.58 else ("4" if f < 0.7 else "2")
 				if f >= 0.7:
 					var weave: int = absi(x % 8 - 4) + absi(y % 8 - 4)
-					key = "3" if weave == 3 else ("1" if weave == 0 else key)
+					key = "1" if weave == 4 else ("3" if weave < 2 else key)
 			_b.call(&"put", slot, x, y, key if key == "." else ramp + key)
 
 
@@ -590,3 +695,109 @@ func _grass(mask: int, row: int, keys: Array[String]) -> void:
 			else:
 				var above: float = _field(mask, x, y - 2, 5, 0.22) if y >= 2 else 0.0
 				_b.call(&"put_color", slot, x, y, _shadow(0.28 if above > 0.5 else 0.0))
+
+
+## Big worn flagstones, laid in courses that do not line up (the Last Lantern).
+func _flags(x: int, y: int, worn: int) -> int:
+	var course: int = y / 8
+	var shift: int = 4 if course % 2 == 1 else 0
+	if y % 8 == 7 or (x + shift) % 8 == 7:
+		return 6
+	var stone: int = (x + shift) / 8 + course * 3 + worn
+	if (x * 7 + y * 3 + stone) % 19 == 0:
+		return 9
+	return 8 if stone % 3 != 0 else 7
+
+
+## Iron floor plates, two to a tile, riveted at the corners; a seam of oil in the worn one.
+func _plates(x: int, y: int, worn: int) -> int:
+	var px: int = x % 8
+	var py: int = y % 16
+	if px == 7 or py == 15:
+		return 6
+	if (px == 1 or px == 5) and (py == 1 or py == 13):
+		return 9
+	if worn == 1 and absi(x - 9) < 1 and y > 3 and y < 12:
+		return 6
+	if (x * 3 + y * 7) % 23 == 0:
+		return 9
+	return 8 if (x / 8 + worn) % 2 == 0 else 7
+
+
+## Fire brick laid in a herringbone, scorched; a crack of ember in the worn one.
+func _firebrick(x: int, y: int, worn: int) -> int:
+	var along: bool = ((x / 4) + (y / 4)) % 2 == 0
+	var u: int = (x if along else y) % 8
+	var v: int = (y if along else x) % 4
+	if u == 7 or v == 3:
+		return 6
+	if worn == 1 and absi(x - y) < 1 and y > 3 and y < 13:
+		return 5
+	if (x * 5 + y * 3) % 19 == 0:
+		return 9
+	return 8 if (x / 8 + y / 4 + worn) % 3 != 0 else 7
+
+
+## Spongy bone: a pale lattice round dark holes, row on row staggered; the worn one weeps a
+## thread of marrow down through it.
+func _spongebone(x: int, y: int, worn: int) -> int:
+	var cx: int = (x + (y / 6) * 3) % 6
+	var cy: int = y % 6
+	var d: int = absi(cx - 3) + absi(cy - 3)
+	if worn == 1 and absi(x - 7 - (y / 4) % 2) < 1 and y > 1 and y < 14:
+		return 6
+	if d <= 1:
+		return 6
+	if d == 2:
+		return 7
+	if (x * 3 + y * 5) % 13 == 0:
+		return 8
+	return 9
+
+
+## Weathered boards four pixels wide with long grain: a seam between rows, the soft end of a
+## board once in each row with a copper nail beside it, some boards darker; the worn one has a knot.
+func _loftboards(x: int, y: int, worn: int) -> int:
+	var row: int = y / 4
+	var joint: int = [2, 10, 6, 13][row]
+	var line: int = y % 4
+	if line == 3:
+		return 6
+	if x == joint:
+		return 7
+	if x == joint + 1 and line == 1 and row % 2 == 0:
+		return 9
+	var dark: bool = (int(x > joint) + row * 2 + worn) % 3 == 0
+	if worn == 1 and absi(x - 8) + absi(y - 9) * 2 <= 2:
+		return 6 if absi(x - 8) + absi(y - 9) * 2 == 2 else 7
+	if line == 1 and (x * 7 + row * 3) % 9 < 3:
+		return 6 if dark else 7
+	return 7 if dark else 8
+
+
+## Big slabs of night-blue stone with a fine gold line let into the joints here and there; the
+## worn one has a star inlaid, as the makers of the gate liked them.
+func _starstone(x: int, y: int, worn: int) -> int:
+	if x == 15 or y == 15:
+		return 6
+	var d: Vector2i = Vector2i(absi(x - 7), absi(y - 7))
+	if worn == 1 and (mini(d.x, d.y) == 0 and maxi(d.x, d.y) < 4 or d == Vector2i.ONE):
+		return 9
+	if x == 0 or y == 0:
+		return 7
+	return 7 if (x * 7 + y * 11 + worn * 5) % 37 == 0 else 8
+
+
+## Polished skull bone in plates, the seams between them zigzag like sutures; the worn one has a
+## glint of thought caught in a seam.
+func _sutures(x: int, y: int, worn: int) -> int:
+	var zig: int = 7 + absi((x % 6) - 3) - 1
+	if y == zig or y == zig + 1 and x % 6 == 0:
+		return 6
+	if x == 15 - absi((y % 6) - 3) or x == 0:
+		return 6
+	if worn == 1 and absi(x - 5) <= 1 and absi(y - zig) <= 1:
+		return 5
+	if (x * 7 + y * 3) % 17 == 0:
+		return 7
+	return 9 if (x + y + worn) % 9 != 0 else 8

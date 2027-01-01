@@ -68,21 +68,21 @@ const KNIVES: Array[Array] = [
 		"Drop it and it goes into the floor. All of it. Don't drop it."
 	],
 	[
-		&"daysilver_knife",
-		"Daysilver Knife",
+		&"obdurite_knife",
+		"Obdurite Knife",
 		3,
-		3000,
-		2.2,
+		3200,
+		2.1,
 		0.6,
 		7.0,
-		"It is always a bit sunny on the blade. It says it can't help it."
+		"It does not cut so much as tell the hide where to part."
 	],
 ]
 ## Knives drawn away from the others (the quiver's cell comes after those).
 const KNIFE_ICONS: Dictionary[StringName, Vector2i] = {
 	&"kingsilver_knife": Vector2i(12, 272),
 	&"nadir_knife": Vector2i(12, 353),
-	&"daysilver_knife": Vector2i(12, 402)
+	&"obdurite_knife": Vector2i(12, 471),
 }
 const WORK_TIME: float = 1.0
 ## Seconds a body lies there, and a boss's.
@@ -106,10 +106,15 @@ const BODIES: Array[Array] = [
 	[&"crownhart", &"crownhart_hide", 20, 150, SUNFAST],
 	[&"woolram", &"woolram_fleece", 14, 76, SUNFAST],
 	[&"snowmaw", &"snowmaw_pelt", 20, 152, SUNFAST],
+	[&"floetusk", &"snowmaw_pelt", 17, 110, SUNFAST],
 	[&"seahorse", &"seahorse_hide", 19, 140, SUNFAST],
 	[&"gulpjaw", &"gulpjaw_hide", 26, 260, SUNFAST],
-	[&"motheaten", &"motheaten_hide", 25, 250, SUNFAST],
-	[&"hushhound", &"hushhound_hide", 30, 360, SUNFAST],
+	[&"pale_stag", &"pale_stag_hide", 25, 290, SUNFAST],
+	[&"soot_hound", &"soot_hound_hide", 28, 330, SUNFAST],
+	[&"gristlehound", &"gristle_hide", 31, 380, SUNFAST],
+	[&"brow_ram", &"ram_fleece", 34, 440, SUNFAST],
+	[&"mistfox", &"mistfox_pelt", 36, 500, SUNFAST],
+	[&"storm_goat", &"stormgoat_fleece", 39, 560, SUNFAST],
 ]
 ## Beasts that are bosses always give the fine hide.
 const BOSS_BODIES: Array[Array] = [
@@ -119,6 +124,7 @@ const BOSS_BODIES: Array[Array] = [
 	[&"long_moray", SUNFAST, 10, 220],
 	[&"sugarpaw", SUNFAST, 10, 220],
 	[&"mother_static", SUNFAST, 14, 300],
+	[&"white_hound", SUNFAST, 20, 320],
 ]
 ## Knives, for the forges: [output, blacksmithing level, gold, xp, {material: count}].
 const HAVEN_KNIVES: Array[Array] = [

@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="SpellData" format=3]
+
+[ext_resource type="Resource" path="res://data/patterns/pulse_beat.tres" id="1_dnxfu"]
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="2_rhw21"]
+
+[resource]
+script = ExtResource("2_rhw21")
+id = &"beat"
+display_name = "Beat"
+cast_time = 1.6
+cooldown = 6.0
+pattern = ExtResource("1_dnxfu")
+power = 2.2
+density = 1.35

@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_yfsa8"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_omwb2"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_7v6te"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_hwbpj"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2igj7"]
+atlas = ExtResource("2_omwb2")
+region = Rect2(176, 4816, 16, 16)
+
+[sub_resource type="Resource" id="Resource_4w4ji"]
+script = ExtResource("3_7v6te")
+stat = &"magic"
+flat = 18.0
+
+[sub_resource type="Resource" id="Resource_y7qqn"]
+script = ExtResource("3_7v6te")
+stat = &"defense"
+flat = 18.0
+
+[sub_resource type="Resource" id="Resource_gy38c"]
+script = ExtResource("3_7v6te")
+stat = &"max_hp"
+flat = 44.0
+
+[resource]
+script = ExtResource("4_hwbpj")
+slot = 4
+modifiers = Array[ExtResource("3_7v6te")]([SubResource("Resource_4w4ji"), SubResource("Resource_y7qqn"), SubResource("Resource_gy38c")])
+affix_pool = ExtResource("1_yfsa8")
+look = &"heartstring_mantle"
+set_id = &"heartstring"
+tier = 5
+dropped_by = "the Stowaway"
+id = &"heartstring_mantle"
+display_name = "Heartstring Mantle"
+icon = SubResource("AtlasTexture_2igj7")
+rarity = 3
+value = 750
+description = "Tight pale cords over the shoulders. Pluck one and the whole heart answers."

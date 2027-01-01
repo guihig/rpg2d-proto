@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_4hjtn"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_mlrwj"]
+[ext_resource type="Resource" path="res://data/items/sunlit_draught.tres" id="3_8q5vf"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="4_t8dmy"]
+
+[sub_resource type="Resource" id="Resource_82m7w"]
+script = ExtResource("1_4hjtn")
+target = &"sunwarden"
+count = 2
+label = "Sunwardens"
+
+[sub_resource type="Resource" id="Resource_pca18"]
+script = ExtResource("1_4hjtn")
+kind = 2
+target = &"zenith_gate"
+label = "Reach the Zenith Gate"
+
+[resource]
+script = ExtResource("4_t8dmy")
+id = &"aurel_2_wardens"
+title = "The Gate in the Sun"
+giver = "Sunkeeper Aurel"
+objectives = Array[ExtResource("1_4hjtn")]([SubResource("Resource_82m7w"), SubResource("Resource_pca18")])
+requires = Array[StringName]([&"aurel_1_mites"])
+offer_lines = PackedStringArray("The sunwardens have stood at the Zenith Gate for a hundred years, in full sun.", "They don\'t let anyone through. They don\'t let anyone near. Two of them, then look.", "Tell me what\'s through it. I\'ve never seen. I\'ve never been let.")
+reminder_lines = PackedStringArray("Sunwardens around the Zenith Gate, in the east of Zenith.")
+complete_lines = PackedStringArray("More sky? And dark, if you lean in? ...Dark. I\'d forgotten there was a word for it.", "Stargazers went in, years back, to see some. Nobody thought they\'d found any.")
+reward_gold = 3000
+reward_xp = 9600
+reward_items = Array[ExtResource("2_mlrwj")]([ExtResource("3_8q5vf")])
+reward_gear_rarity = 3
+reward_gear_tier = 6

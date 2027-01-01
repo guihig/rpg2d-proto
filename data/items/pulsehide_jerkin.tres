@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_yee8q"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_a12nw"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_fjudq"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_j8new"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mb26p"]
+atlas = ExtResource("2_a12nw")
+region = Rect2(112, 4816, 16, 16)
+
+[sub_resource type="Resource" id="Resource_m7qdo"]
+script = ExtResource("3_fjudq")
+stat = &"defense"
+flat = 59.0
+
+[sub_resource type="Resource" id="Resource_ue40o"]
+script = ExtResource("3_fjudq")
+stat = &"attack"
+flat = 24.0
+
+[sub_resource type="Resource" id="Resource_jy8gl"]
+script = ExtResource("3_fjudq")
+stat = &"max_hp"
+flat = 59.0
+
+[resource]
+script = ExtResource("4_j8new")
+slot = 5
+modifiers = Array[ExtResource("3_fjudq")]([SubResource("Resource_m7qdo"), SubResource("Resource_ue40o"), SubResource("Resource_jy8gl")])
+affix_pool = ExtResource("1_yee8q")
+look = &"pulsehide_jerkin"
+set_id = &"pulsehide"
+tier = 5
+dropped_by = "the Stowaway"
+id = &"pulsehide_jerkin"
+display_name = "Pulsehide Jerkin"
+icon = SubResource("AtlasTexture_mb26p")
+rarity = 3
+value = 750
+description = "Red-black, like everything down here. Blood doesn't show on it. That's the idea."

@@ -11,6 +11,10 @@ var _busy: bool = false
 
 
 func _ready() -> void:
+	# The player's window size and keys, before the first screen.
+	DisplayMode.apply_saved()
+	KeyBindings.load_saved()
+	Comfort.load_saved()
 	layer = 100
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	_fade = ColorRect.new()
@@ -18,6 +22,11 @@ func _ready() -> void:
 	_fade.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_fade.set_anchors_preset(Control.PRESET_FULL_RECT)
 	add_child(_fade)
+
+
+## Which device was used last, for the names in prompts (InputNames).
+func _input(event: InputEvent) -> void:
+	InputNames.note(event)
 
 
 func is_busy() -> bool:

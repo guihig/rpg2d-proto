@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_e7g44"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_uohb7"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_g78ln"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_cas75"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_c20cl"]
+atlas = ExtResource("2_uohb7")
+region = Rect2(32, 6784, 16, 16)
+
+[sub_resource type="Resource" id="Resource_f8d8s"]
+script = ExtResource("3_g78ln")
+stat = &"attack"
+flat = 41.0
+
+[sub_resource type="Resource" id="Resource_dmlps"]
+script = ExtResource("3_g78ln")
+stat = &"crit_chance"
+flat = 0.05
+
+[sub_resource type="Resource" id="Resource_ryaxy"]
+script = ExtResource("3_g78ln")
+stat = &"crit_multiplier"
+flat = 0.16
+
+[resource]
+script = ExtResource("4_cas75")
+weapon_type = &"spear"
+modifiers = Array[ExtResource("3_g78ln")]([SubResource("Resource_f8d8s"), SubResource("Resource_dmlps"), SubResource("Resource_ryaxy")])
+affix_pool = ExtResource("1_e7g44")
+tier = 4
+dropped_by = "the Candle Thief"
+id = &"wickhook"
+display_name = "Wickhook"
+icon = SubResource("AtlasTexture_c20cl")
+rarity = 3
+value = 600
+description = "For reaching the high lamps. It reaches other things as well."

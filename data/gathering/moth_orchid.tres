@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="GatherData" format=3]
+
+[ext_resource type="Resource" path="res://data/items/seed_moth_orchid.tres" id="1_714fs"]
+[ext_resource type="Resource" path="res://data/items/moth_orchid.tres" id="1_oh36n"]
+[ext_resource type="Script" path="res://src/items/gathering/gather_data.gd" id="2_714fs"]
+
+[resource]
+script = ExtResource("2_714fs")
+id = &"moth_orchid"
+display_name = "Moth Orchids"
+item = ExtResource("1_oh36n")
+skill_level = 25
+xp = 400
+gem = ExtResource("1_714fs")
+gem_chance = 0.12
+region = Rect2(16, 6416, 16, 16)
+spent_region = Rect2(176, 480, 16, 16)

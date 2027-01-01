@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="LootTable" format=3]
+
+[ext_resource type="Script" path="res://src/items/loot_entry.gd" id="1_y6ary"]
+[ext_resource type="Resource" path="res://data/items/lampwarden_helm.tres" id="2_b3g5m"]
+[ext_resource type="Resource" path="res://data/items/dustweave_slippers.tres" id="3_7ybh1"]
+[ext_resource type="Resource" path="res://data/items/wickhook.tres" id="4_614y4"]
+[ext_resource type="Resource" path="res://data/items/snuffer.tres" id="5_wht1a"]
+[ext_resource type="Resource" path="res://data/items/wick_crossbow.tres" id="6_kow7a"]
+[ext_resource type="Script" path="res://src/items/loot_table.gd" id="7_vtmmu"]
+
+[sub_resource type="Resource" id="Resource_l68vk"]
+script = ExtResource("1_y6ary")
+item = ExtResource("2_b3g5m")
+
+[sub_resource type="Resource" id="Resource_c03q1"]
+script = ExtResource("1_y6ary")
+item = ExtResource("3_7ybh1")
+
+[sub_resource type="Resource" id="Resource_f6blx"]
+script = ExtResource("1_y6ary")
+item = ExtResource("4_614y4")
+
+[sub_resource type="Resource" id="Resource_po8ev"]
+script = ExtResource("1_y6ary")
+item = ExtResource("5_wht1a")
+
+[sub_resource type="Resource" id="Resource_jxgkx"]
+script = ExtResource("1_y6ary")
+item = ExtResource("6_kow7a")
+
+[resource]
+script = ExtResource("7_vtmmu")
+personal = true
+entries = Array[ExtResource("1_y6ary")]([SubResource("Resource_l68vk"), SubResource("Resource_c03q1"), SubResource("Resource_f6blx"), SubResource("Resource_po8ev"), SubResource("Resource_jxgkx")])

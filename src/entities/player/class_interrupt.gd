@@ -9,8 +9,6 @@ extends Node
 ## the treant (with none up, F raises it).
 
 const ACTION: StringName = &"interrupt"
-## Shown on the HUD and beside the cast bar it would break.
-const KEY: String = "F"
 const HINT_COLOR: Color = Color(0.8, 0.8, 0.8)
 const BROKEN_COLOR: Color = Color("ff6a5a")
 ## A leaping interrupt stops this far from the target.

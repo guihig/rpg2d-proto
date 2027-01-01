@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_60h3w"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_l67us"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_74edr"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_gyft4"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2n2kv"]
+atlas = ExtResource("2_l67us")
+region = Rect2(416, 3296, 16, 16)
+
+[sub_resource type="Resource" id="Resource_sgd0m"]
+script = ExtResource("3_74edr")
+stat = &"max_mp"
+flat = 76.0
+
+[sub_resource type="Resource" id="Resource_ikokt"]
+script = ExtResource("3_74edr")
+stat = &"crit_chance"
+flat = 0.072
+
+[resource]
+script = ExtResource("4_gyft4")
+slot = 9
+weapon_type = &"wand"
+modifiers = Array[ExtResource("3_74edr")]([SubResource("Resource_sgd0m"), SubResource("Resource_ikokt")])
+shot_damage = 49
+affix_pool = ExtResource("1_60h3w")
+tier = 6
+dropped_by = "the Nine-Star Heron"
+id = &"wishing_wand"
+display_name = "Wishing Wand"
+icon = SubResource("AtlasTexture_2n2kv")
+rarity = 3
+value = 900
+description = "A fallen star with something to hold it by. It grants the kind of wish that flies."

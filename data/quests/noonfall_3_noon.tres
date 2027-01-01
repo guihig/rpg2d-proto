@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_jdhpw"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_4l31l"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="3_ffvte"]
+
+[sub_resource type="Resource" id="Resource_jkv88"]
+script = ExtResource("1_jdhpw")
+target = &"high_noon"
+label = "High Noon set"
+
+[resource]
+script = ExtResource("3_ffvte")
+id = &"noonfall_3_noon"
+title = "High Noon"
+giver = "Forewoman Ada Glaze"
+objectives = Array[ExtResource("1_jdhpw")]([SubResource("Resource_jkv88")])
+requires = Array[StringName]([&"noonfall_2_three"])
+offer_lines = PackedStringArray("When the sun broke, this piece came down here, burning. It\'s been burning ever since.", "We dig the cold glass off the edge and sell it for light. That\'s all Shardrest is.", "But it\'s woken up. It wants to go back up, and it wants to take the whole sky with it.")
+reminder_lines = PackedStringArray("Through the cracked rim, down to the bottom. Don\'t look at it. Hit it.")
+complete_lines = PackedStringArray("It\'s cooling. Listen: it ticks, like a stove at night. We\'ll have glass for a hundred years.", "Here. Out of the first cold piece. It\'s still a little warm. It\'ll stay that way.")
+reward_gold = 2450
+reward_xp = 8700
+reward_gear_rarity = 3
+reward_gear_tier = 4

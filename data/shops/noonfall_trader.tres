@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="ShopData" format=3]
+
+[ext_resource type="Script" path="res://src/items/shop/shop_data.gd" id="1_20drh"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_enu31"]
+[ext_resource type="Resource" path="res://data/items/plain_arrow.tres" id="3_54erv"]
+[ext_resource type="Resource" path="res://data/items/barbed_arrow.tres" id="4_p60w8"]
+[ext_resource type="Resource" path="res://data/items/pearl_cordial.tres" id="5_20l6x"]
+[ext_resource type="Resource" path="res://data/items/deepwater_elixir.tres" id="6_0lh8a"]
+[ext_resource type="Resource" path="res://data/items/wickwater.tres" id="7_hkn3h"]
+[ext_resource type="Resource" path="res://data/items/salt.tres" id="8_0lh8a"]
+[ext_resource type="Resource" path="res://data/items/flour.tres" id="9_hkn3h"]
+[ext_resource type="Resource" path="res://data/items/egg.tres" id="10_6snmg"]
+[ext_resource type="Resource" path="res://data/items/onion.tres" id="11_uvrf0"]
+[ext_resource type="Resource" path="res://data/items/spices.tres" id="12_yq5l1"]
+
+[resource]
+script = ExtResource("1_20drh")
+id = &"noonfall_trader"
+display_name = "Fritt's Cullet"
+greeting = "Broken glass, bought and sold. Hold it up to a lamp: every piece remembers noon."
+stock = Array[ExtResource("2_enu31")]([ExtResource("3_54erv"), ExtResource("4_p60w8"), ExtResource("5_20l6x"), ExtResource("6_0lh8a"), ExtResource("7_hkn3h"), ExtResource("8_0lh8a"), ExtResource("9_hkn3h"), ExtResource("10_6snmg"), ExtResource("11_uvrf0"), ExtResource("12_yq5l1")])

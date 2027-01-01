@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="ShopData" format=3]
+
+[ext_resource type="Script" path="res://src/items/shop/shop_data.gd" id="1_7gs03"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_4k5ho"]
+[ext_resource type="Resource" path="res://data/items/plain_arrow.tres" id="3_f3hbm"]
+[ext_resource type="Resource" path="res://data/items/barbed_arrow.tres" id="4_onepa"]
+[ext_resource type="Resource" path="res://data/items/marrow_tonic.tres" id="5_7y842"]
+[ext_resource type="Resource" path="res://data/items/heartbeat_draught.tres" id="6_1j1nw"]
+[ext_resource type="Resource" path="res://data/items/boiler_draught.tres" id="7_87gib"]
+[ext_resource type="Resource" path="res://data/items/salt.tres" id="8_1j1nw"]
+[ext_resource type="Resource" path="res://data/items/flour.tres" id="9_87gib"]
+[ext_resource type="Resource" path="res://data/items/egg.tres" id="10_4pn2t"]
+[ext_resource type="Resource" path="res://data/items/onion.tres" id="11_yukch"]
+[ext_resource type="Resource" path="res://data/items/spices.tres" id="12_fehuq"]
+
+[resource]
+script = ExtResource("1_7gs03")
+id = &"eye_trader"
+display_name = "Ash's Odds & Ends"
+greeting = "Things people forgot they had, tonics for the head. Speak up: I listen for a living."
+stock = Array[ExtResource("2_4k5ho")]([ExtResource("3_f3hbm"), ExtResource("4_onepa"), ExtResource("5_7y842"), ExtResource("6_1j1nw"), ExtResource("7_87gib"), ExtResource("8_1j1nw"), ExtResource("9_87gib"), ExtResource("10_4pn2t"), ExtResource("11_yukch"), ExtResource("12_fehuq")])

@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_xniuc"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_h1188"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_tkhse"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_ufiak"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_icojk"]
+atlas = ExtResource("2_h1188")
+region = Rect2(368, 7600, 16, 16)
+
+[sub_resource type="Resource" id="Resource_cprau"]
+script = ExtResource("3_tkhse")
+stat = &"defense"
+flat = 31.0
+
+[sub_resource type="Resource" id="Resource_qta6h"]
+script = ExtResource("3_tkhse")
+stat = &"attack"
+flat = 12.0
+
+[sub_resource type="Resource" id="Resource_cmoq1"]
+script = ExtResource("3_tkhse")
+stat = &"max_hp"
+flat = 29.0
+
+[resource]
+script = ExtResource("4_ufiak")
+slot = 5
+modifiers = Array[ExtResource("3_tkhse")]([SubResource("Resource_cprau"), SubResource("Resource_qta6h"), SubResource("Resource_cmoq1")])
+affix_pool = ExtResource("1_xniuc")
+look = &"kiterunner_apron"
+tier = 6
+id = &"kiterunner_apron"
+display_name = "Kiterunner's Apron"
+icon = SubResource("AtlasTexture_icojk")
+rarity = 1
+value = 120
+description = "Pockets for line, pegs and a knife to cut it all loose."

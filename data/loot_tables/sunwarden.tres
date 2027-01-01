@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="LootTable" format=3]
+
+[ext_resource type="Script" path="res://src/items/loot_entry.gd" id="1_27omf"]
+[ext_resource type="Resource" path="res://data/loot_tables/potions_sky.tres" id="2_qnwe4"]
+[ext_resource type="Resource" path="res://data/loot_tables/gear_sky.tres" id="3_1gth1"]
+[ext_resource type="Resource" path="res://data/items/skystone.tres" id="4_125js"]
+[ext_resource type="Resource" path="res://data/items/zephyrite_ore.tres" id="5_13rgr"]
+[ext_resource type="Resource" path="res://data/items/windglass.tres" id="6_x0llo"]
+[ext_resource type="Script" path="res://src/items/loot_table.gd" id="7_xenao"]
+
+[sub_resource type="Resource" id="Resource_n50mn"]
+script = ExtResource("1_27omf")
+sub_table = ExtResource("2_qnwe4")
+weight = 3
+
+[sub_resource type="Resource" id="Resource_lec5w"]
+script = ExtResource("1_27omf")
+sub_table = ExtResource("3_1gth1")
+weight = 6
+
+[sub_resource type="Resource" id="Resource_fynmm"]
+script = ExtResource("1_27omf")
+item = ExtResource("4_125js")
+weight = 3
+max_count = 2
+
+[sub_resource type="Resource" id="Resource_xf1ak"]
+script = ExtResource("1_27omf")
+item = ExtResource("5_13rgr")
+weight = 2
+max_count = 2
+
+[sub_resource type="Resource" id="Resource_jtarc"]
+script = ExtResource("1_27omf")
+item = ExtResource("6_x0llo")
+max_count = 2
+
+[resource]
+script = ExtResource("7_xenao")
+nothing_weight = 5
+entries = Array[ExtResource("1_27omf")]([SubResource("Resource_n50mn"), SubResource("Resource_lec5w"), SubResource("Resource_fynmm"), SubResource("Resource_xf1ak"), SubResource("Resource_jtarc")])

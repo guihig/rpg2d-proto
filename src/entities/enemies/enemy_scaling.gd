@@ -9,6 +9,8 @@ extends RefCounted
 const HP_PER_LEVEL: float = 0.2
 const ATTACK_PER_LEVEL: float = 0.1
 const XP_PER_LEVEL: float = 0.25
+## The share of its XP a kill pays (not bosses: Enemy.xp_for). Quests carry the levels.
+const KILL_XP: float = 0.3
 ## Player level minus enemy level -> XP share (below 3 = full).
 const GAP_XP: Dictionary[int, float] = {3: 0.6, 4: 0.3}
 const GREY_XP: float = 0.1

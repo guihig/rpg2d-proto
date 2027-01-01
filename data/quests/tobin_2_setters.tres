@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_3bd16"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_ej1iv"]
+[ext_resource type="Resource" path="res://data/items/marrow_tonic.tres" id="3_of3eb"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="4_5fwb3"]
+
+[sub_resource type="Resource" id="Resource_naxs2"]
+script = ExtResource("1_3bd16")
+target = &"bonesetter"
+count = 5
+label = "Bonesetters"
+
+[resource]
+script = ExtResource("4_5fwb3")
+id = &"tobin_2_setters"
+title = "Set in Their Ways"
+giver = "Ribwarden Tobin"
+objectives = Array[ExtResource("1_3bd16")]([SubResource("Resource_naxs2")])
+requires = Array[StringName]([&"tobin_1_ribwings"])
+offer_lines = PackedStringArray("The bonesetters mend whatever the pickers break. The giant, the pickers, the lot.", "They want it whole again. A whole giant would stand up, I\'d think. On us.", "Five of them. Break their casts, or they\'ll mend the pickers as fast as you can drop them.")
+reminder_lines = PackedStringArray("Bonesetters in the north of Ribgate. They mend others: stop the cast.")
+complete_lines = PackedStringArray("Nothing mended today. I\'ve never been so glad of something being broken.")
+reward_gold = 1300
+reward_xp = 4200
+reward_items = Array[ExtResource("2_ej1iv")]([ExtResource("3_of3eb")])
+reward_gear_rarity = 2
+reward_gear_tier = 5

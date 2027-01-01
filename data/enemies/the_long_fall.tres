@@ -1,0 +1,105 @@
+[gd_resource type="Resource" script_class="BossData" format=3]
+
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="1_bdk2p"]
+[ext_resource type="Resource" path="res://data/spells/the_long_fall_ring.tres" id="2_8he3y"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_at5en"]
+[ext_resource type="Resource" path="res://data/spells/the_long_fall_spiral.tres" id="3_7rhwg"]
+[ext_resource type="Resource" path="res://data/patterns/fall_shards.tres" id="3_ae7fr"]
+[ext_resource type="Resource" path="res://data/loot_tables/the_long_fall.tres" id="4_3n0dq"]
+[ext_resource type="Resource" path="res://data/spells/the_long_fall_hazard.tres" id="4_vtudb"]
+[ext_resource type="Resource" path="res://data/patterns/fall_rush.tres" id="5_8he3y"]
+[ext_resource type="Resource" path="res://data/spells/the_long_fall_slam.tres" id="5_byqca"]
+[ext_resource type="Script" path="res://src/entities/enemies/boss/boss_data.gd" id="6_7rhwg"]
+[ext_resource type="Resource" path="res://data/patterns/sig_the_long_fall_leap.tres" id="7_byqca"]
+[ext_resource type="Resource" path="res://data/patterns/fall_tumble.tres" id="7_vtudb"]
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="8_byqca"]
+[ext_resource type="Resource" path="res://data/patterns/sig_the_long_fall_sweep.tres" id="8_ef6vq"]
+[ext_resource type="Resource" path="res://data/patterns/sig_the_long_fall_bloom.tres" id="9_bocy3"]
+
+[sub_resource type="Resource" id="Resource_v4k76"]
+script = ExtResource("1_bdk2p")
+id = &"the_long_fall_leap"
+display_name = "Hit the Ground"
+kind = 3
+cast_time = 0.7
+interruptible = false
+
+[sub_resource type="Resource" id="Resource_2acrn"]
+script = ExtResource("1_bdk2p")
+id = &"the_long_fall_sweep"
+display_name = "Turning Over"
+kind = 3
+cast_time = 0.7
+interruptible = false
+
+[sub_resource type="Resource" id="Resource_gq8sw"]
+script = ExtResource("1_bdk2p")
+id = &"the_long_fall_bloom"
+display_name = "Pieces of Sky"
+kind = 3
+cast_time = 0.7
+interruptible = false
+
+[sub_resource type="Resource" id="Resource_ef6vq"]
+script = ExtResource("8_byqca")
+max_hp = 70700
+attack = 22
+defense = 26
+move_speed = 26.0
+crit_chance = 0.0
+
+[resource]
+script = ExtResource("6_7rhwg")
+title = "The Long Fall"
+phase_thresholds = PackedFloat32Array(0.66, 0.33)
+phase_attacks = Array[PackedStringArray]([PackedStringArray("ring", "leap", "fan", "hazard", "slam"), PackedStringArray("charge", "leap", "spiral", "sweep", "hazard", "ring", "slam"), PackedStringArray("hazard", "leap", "spiral", "sweep", "ring", "bloom", "charge", "fan", "slam")])
+phase_cooldowns = PackedFloat32Array(1.008, 0.828, 0.684)
+phase_speed_bonus = PackedFloat32Array(0, 0.1, 0.25)
+casts = Dictionary[StringName, ExtResource("1_bdk2p")]({
+&"bloom": SubResource("Resource_gq8sw"),
+&"hazard": ExtResource("4_vtudb"),
+&"leap": SubResource("Resource_v4k76"),
+&"ring": ExtResource("2_8he3y"),
+&"slam": ExtResource("5_byqca"),
+&"spiral": ExtResource("3_7rhwg"),
+&"sweep": SubResource("Resource_2acrn")
+})
+combo = PackedInt32Array(1, 2, 3)
+strafe = PackedFloat32Array(0, 0.45, 0.6)
+last_stand_below = 0.15
+armor_share = 0.5
+fan_pattern = ExtResource("3_ae7fr")
+ring_pattern = ExtResource("5_8he3y")
+spiral_pattern = ExtResource("7_vtudb")
+extra_patterns = Dictionary[StringName, ExtResource("2_at5en")]({
+&"bloom": ExtResource("9_bocy3"),
+&"leap": ExtResource("7_byqca"),
+&"sweep": ExtResource("8_ef6vq")
+})
+slam_radius = 60.0
+slam_damage = 40
+slam_windup = 0.9
+charge_speed = 240.0
+charge_windup = 0.75
+charge_time = 0.5
+charge_damage = 36
+hazard_count = 5
+hazard_radius = 22.0
+hazard_lasts = 1.4
+hazard_damage = 23
+hazard_spread = 84.0
+hazard_tint = Color(1, 0.55, 0.62, 1)
+hazard_region = Rect2(64, 3152, 32, 32)
+id = &"the_long_fall"
+display_name = "The Long Fall"
+roles = 5
+voice = &"stone"
+stats = SubResource("Resource_ef6vq")
+xp = 2440
+skill_xp_scale = 0.25
+level = 36
+loot_table = ExtResource("4_3n0dq")
+gold_min = 760
+gold_max = 1080
+aggro_range = 400.0
+leash_range = 9999.0

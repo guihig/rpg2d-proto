@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_hdbsy"]
+[ext_resource type="Resource" path="res://data/items/skyiron_bar.tres" id="2_b6t6y"]
+[ext_resource type="Resource" path="res://data/items/giant_marrow.tres" id="3_rwei5"]
+[ext_resource type="Resource" path="res://data/items/spinel.tres" id="4_1y74a"]
+[ext_resource type="Resource" path="res://data/items/skyforged_helm.tres" id="5_2ybb5"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_nyer5"]
+
+[sub_resource type="Resource" id="Resource_afe3d"]
+script = ExtResource("1_hdbsy")
+item = ExtResource("2_b6t6y")
+count = 4
+
+[sub_resource type="Resource" id="Resource_vpgxo"]
+script = ExtResource("1_hdbsy")
+item = ExtResource("3_rwei5")
+count = 2
+
+[sub_resource type="Resource" id="Resource_e1mdw"]
+script = ExtResource("1_hdbsy")
+item = ExtResource("4_1y74a")
+
+[resource]
+script = ExtResource("6_nyer5")
+id = &"giant_skyforged_helm"
+output = ExtResource("5_2ybb5")
+ingredients = Array[ExtResource("1_hdbsy")]([SubResource("Resource_afe3d"), SubResource("Resource_vpgxo"), SubResource("Resource_e1mdw")])
+gold_cost = 5200
+skill_level = 38
+xp = 5200

@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="SpellData" format=3]
+
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="1_qd0jn"]
+
+[resource]
+script = ExtResource("1_qd0jn")
+id = &"read_the_wings"
+display_name = "Read the Wings"
+kind = 2
+cast_time = 1.9
+cooldown = 9.0
+reach = 140.0
+heal_share = 0.6

@@ -30,6 +30,9 @@ const MARCHES: StringName = &"russet_marches"
 const RIME: StringName = &"rimelands"
 const TIDE: StringName = &"undertide"
 const DUSK: StringName = &"duskmere"
+const BRASS: StringName = &"brass_reach"
+const GIANT: StringName = &"giantsfall"
+const SKY: StringName = &"skyfold"
 ## [id, name, rarity, value, text], in the order of the icons.
 const CROPS: Array[Array] = [
 	[&"potato", "Potato", 0, 2, "Plain, round and always there for you."],
@@ -87,10 +90,23 @@ const HERBS: Array[Array] = [
 	[&"nacre_lily", "Nacre Lily Bulbs", 19, 290, [TIDE]],
 	[&"rustweed", "Rustweed Cuttings", 23, 390, [TIDE]],
 	[&"glowkelp", "Glowkelp Spores", 26, 480, [TIDE]],
-	[&"wicklily", "Wicklily Bulbs", 22, 370, [DUSK]],
-	[&"mothmallow", "Mothmallow Seeds", 25, 450, [DUSK]],
-	[&"noonmint", "Noonmint Cuttings", 28, 550, [DUSK]],
-	[&"stillwort", "Stillwort Seeds", 30, 630, [DUSK]],
+	[&"lampwort", "Lampwort Seeds", 22, 420, [DUSK]],
+	[&"moth_orchid", "Moth Orchid Bulbs", 25, 500, [DUSK]],
+	[&"sunsplinter", "Sunsplinter Cuttings", 28, 580, [DUSK]],
+	[&"mutecap", "Mutecap Spores", 30, 660, [DUSK]],
+	[&"copperleaf", "Copperleaf Cuttings", 25, 500, [BRASS]],
+	[&"smokebloom", "Smokebloom Seeds", 28, 580, [BRASS]],
+	[&"oilthistle", "Oilthistle Seeds", 31, 660, [BRASS]],
+	[&"kettleroot", "Kettleroot Sets", 34, 740, [BRASS]],
+	[&"bonebell", "Bonebell Seeds", 28, 600, [GIANT]],
+	[&"marrowcap", "Marrowcap Spores", 31, 680, [GIANT]],
+	[&"browmoss", "Browmoss Cuttings", 34, 760, [GIANT]],
+	[&"heartroot", "Heartroot Sets", 37, 840, [GIANT]],
+	[&"windthistle", "Windthistle Seeds", 39, 900, [SKY]],
+	[&"cloudbloom", "Cloudbloom Bulbs", 41, 960, [SKY]],
+	[&"stormcap", "Stormcap Spores", 43, 1020, [SKY]],
+	[&"gildpetal", "Gildpetal Seeds", 45, 1080, [SKY]],
+	[&"skybell", "Skybell Seeds", 47, 1140, [SKY]],
 ]
 ## Seed bags drawn away from the others.
 const SEED_ICONS: Dictionary[StringName, Vector2i] = {
@@ -106,10 +122,23 @@ const SEED_ICONS: Dictionary[StringName, Vector2i] = {
 	&"nacre_lily": Vector2i(8, 354),
 	&"rustweed": Vector2i(9, 354),
 	&"glowkelp": Vector2i(10, 354),
-	&"wicklily": Vector2i(7, 403),
-	&"mothmallow": Vector2i(8, 403),
-	&"noonmint": Vector2i(9, 403),
-	&"stillwort": Vector2i(10, 403),
+	&"lampwort": Vector2i(4, 402),
+	&"moth_orchid": Vector2i(5, 402),
+	&"sunsplinter": Vector2i(6, 402),
+	&"mutecap": Vector2i(7, 402),
+	&"copperleaf": Vector2i(4, 470),
+	&"smokebloom": Vector2i(5, 470),
+	&"oilthistle": Vector2i(6, 470),
+	&"kettleroot": Vector2i(7, 470),
+	&"bonebell": Vector2i(4, 186),
+	&"marrowcap": Vector2i(5, 186),
+	&"browmoss": Vector2i(6, 186),
+	&"heartroot": Vector2i(7, 186),
+	&"windthistle": Vector2i(20, 186),
+	&"cloudbloom": Vector2i(21, 186),
+	&"stormcap": Vector2i(22, 186),
+	&"gildpetal": Vector2i(23, 186),
+	&"skybell": Vector2i(24, 186),
 }
 ## Plants with another name than what they give.
 const PLANTS: Dictionary[StringName, String] = {&"flour": "Wheat", &"spices": "Peppers"}
@@ -122,7 +151,7 @@ const COMPOST_VALUE: int = 2
 const WATER_TIME: float = 0.9
 ## A bed: materials, and gold for the first to the sixth.
 const BED_COST: Dictionary[StringName, int] = {&"timber": 3, &"stone": 2}
-const BED_GOLD: Array[int] = [15, 25, 40, 60, 90, 130]
+const BED_GOLD: Array[int] = [75, 125, 200, 300, 450, 650]
 const SHOPS: Dictionary[StringName, Array] = {
 	&"haven_merchant": [&"potato", &"flour", &"onion", &"carrot", &"strawberry", &"pumpkin"],
 	&"skerry_merchant": [&"potato", &"flour", &"onion", &"turnip", &"beans", &"strawberry"],
@@ -144,7 +173,10 @@ const SHOPS: Dictionary[StringName, Array] = {
 	&"marches_merchant": [&"onion", &"carrot", &"turnip", &"flour", &"pumpkin", &"corn"],
 	&"rime_merchant": [&"onion", &"carrot", &"turnip", &"flour", &"potato", &"beans"],
 	&"tide_merchant": [&"onion", &"carrot", &"flour", &"potato", &"beans", &"melon"],
-	&"dusk_merchant": [&"onion", &"carrot", &"turnip", &"flour", &"potato", &"beans"],
+	&"dusk_merchant": [&"onion", &"carrot", &"flour", &"potato", &"beans", &"melon"],
+	&"brass_merchant": [&"onion", &"carrot", &"flour", &"potato", &"beans", &"turnip"],
+	&"giant_merchant": [&"onion", &"carrot", &"flour", &"potato", &"beans", &"turnip"],
+	&"sky_merchant": [&"onion", &"carrot", &"flour", &"potato", &"beans", &"turnip"],
 	&"amber_merchant": [&"onion", &"flour", &"spices", &"pumpkin", &"corn", &"melon"],
 }
 const HP: StringName = &"max_hp"

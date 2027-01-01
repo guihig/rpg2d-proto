@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_0kfnl"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_e5k0c"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_fxyex"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_42bx5"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_doyed"]
+atlas = ExtResource("2_e5k0c")
+region = Rect2(16, 7584, 16, 16)
+
+[sub_resource type="Resource" id="Resource_byd77"]
+script = ExtResource("3_fxyex")
+stat = &"crit_chance"
+flat = 0.075
+
+[sub_resource type="Resource" id="Resource_csauh"]
+script = ExtResource("3_fxyex")
+stat = &"crit_multiplier"
+flat = 0.25
+
+[resource]
+script = ExtResource("4_42bx5")
+slot = 9
+weapon_type = &"bow"
+modifiers = Array[ExtResource("3_fxyex")]([SubResource("Resource_byd77"), SubResource("Resource_csauh")])
+shot_damage = 30
+affix_pool = ExtResource("1_0kfnl")
+tier = 5
+id = &"long_coil"
+display_name = "Long Coil"
+icon = SubResource("AtlasTexture_doyed")
+rarity = 3
+value = 750
+description = "A bow wound so tight that the arrows leave before you ask them to."

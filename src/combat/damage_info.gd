@@ -12,6 +12,8 @@ var source: Node
 var skill: StringName = &""
 ## Skill XP per point of damage, against the usual (EnemyData.skill_xp_scale).
 var skill_xp_scale: float = 1.0
+## Share of the target's armor that counts against it (a boss's hits: less than all).
+var armor_share: float = 1.0
 
 
 static func create(

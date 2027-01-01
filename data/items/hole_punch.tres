@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_cgpvv"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_pb26h"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_7ld4b"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_5kmvm"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_eescr"]
+atlas = ExtResource("2_pb26h")
+region = Rect2(48, 7776, 16, 16)
+
+[sub_resource type="Resource" id="Resource_jchjp"]
+script = ExtResource("3_7ld4b")
+stat = &"attack"
+flat = 60.0
+
+[sub_resource type="Resource" id="Resource_eqj6v"]
+script = ExtResource("3_7ld4b")
+stat = &"crit_chance"
+flat = 0.12
+
+[sub_resource type="Resource" id="Resource_a4n43"]
+script = ExtResource("3_7ld4b")
+stat = &"crit_multiplier"
+flat = 0.23
+
+[resource]
+script = ExtResource("4_5kmvm")
+weapon_type = &"dagger"
+modifiers = Array[ExtResource("3_7ld4b")]([SubResource("Resource_jchjp"), SubResource("Resource_eqj6v"), SubResource("Resource_a4n43")])
+affix_pool = ExtResource("1_cgpvv")
+tier = 5
+dropped_by = "the Timekeeper"
+id = &"hole_punch"
+display_name = "Hole Punch"
+icon = SubResource("AtlasTexture_eescr")
+rarity = 3
+value = 750
+description = "For putting holes in plates, in a neat row. It is not fussy about the plates."

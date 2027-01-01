@@ -1,0 +1,104 @@
+[gd_resource type="Resource" script_class="BossData" format=3]
+
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="1_f3w1i"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_hkmqa"]
+[ext_resource type="Resource" path="res://data/spells/the_iris_ring.tres" id="2_lh8cq"]
+[ext_resource type="Resource" path="res://data/patterns/iris_glare.tres" id="3_ak78r"]
+[ext_resource type="Resource" path="res://data/spells/the_iris_spiral.tres" id="3_fxu15"]
+[ext_resource type="Resource" path="res://data/spells/the_iris_hazard.tres" id="4_5mbh7"]
+[ext_resource type="Resource" path="res://data/loot_tables/the_iris.tres" id="4_7kpe3"]
+[ext_resource type="Resource" path="res://data/spells/the_iris_slam.tres" id="5_4u6ra"]
+[ext_resource type="Resource" path="res://data/patterns/iris_flash.tres" id="5_lh8cq"]
+[ext_resource type="Script" path="res://src/entities/enemies/boss/boss_data.gd" id="6_fxu15"]
+[ext_resource type="Resource" path="res://data/patterns/sig_the_iris_lines.tres" id="7_4u6ra"]
+[ext_resource type="Resource" path="res://data/patterns/iris_swirl.tres" id="7_5mbh7"]
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="8_4u6ra"]
+[ext_resource type="Resource" path="res://data/patterns/sig_the_iris_volley.tres" id="8_pyasp"]
+[ext_resource type="Resource" path="res://data/patterns/sig_the_iris_bloom.tres" id="9_66aoh"]
+
+[sub_resource type="Resource" id="Resource_j1tjx"]
+script = ExtResource("1_f3w1i")
+id = &"the_iris_lines"
+display_name = "Stare"
+kind = 3
+cast_time = 0.7
+interruptible = false
+
+[sub_resource type="Resource" id="Resource_fv4k3"]
+script = ExtResource("1_f3w1i")
+id = &"the_iris_volley"
+display_name = "Blink"
+kind = 3
+cast_time = 0.7
+interruptible = false
+
+[sub_resource type="Resource" id="Resource_ysf2g"]
+script = ExtResource("1_f3w1i")
+id = &"the_iris_bloom"
+display_name = "Dilate"
+kind = 3
+cast_time = 0.7
+interruptible = false
+
+[sub_resource type="Resource" id="Resource_pyasp"]
+script = ExtResource("8_4u6ra")
+max_hp = 77800
+attack = 23
+defense = 26
+move_speed = 26.0
+crit_chance = 0.0
+
+[resource]
+script = ExtResource("6_fxu15")
+title = "The Iris"
+phase_thresholds = PackedFloat32Array(0.66, 0.33)
+phase_attacks = Array[PackedStringArray]([PackedStringArray("ring", "lines", "slam", "hazard"), PackedStringArray("fan", "lines", "ring", "volley", "hazard", "slam", "spiral"), PackedStringArray("hazard", "lines", "spiral", "volley", "ring", "bloom", "slam", "fan", "charge")])
+phase_cooldowns = PackedFloat32Array(0.972, 0.792, 0.648)
+phase_speed_bonus = PackedFloat32Array(0, 0.15, 0.3)
+casts = Dictionary[StringName, ExtResource("1_f3w1i")]({
+&"bloom": SubResource("Resource_ysf2g"),
+&"hazard": ExtResource("4_5mbh7"),
+&"lines": SubResource("Resource_j1tjx"),
+&"ring": ExtResource("2_lh8cq"),
+&"slam": ExtResource("5_4u6ra"),
+&"spiral": ExtResource("3_fxu15"),
+&"volley": SubResource("Resource_fv4k3")
+})
+combo = PackedInt32Array(1, 2, 3)
+strafe = PackedFloat32Array(0, 0.45, 0.6)
+last_stand_below = 0.15
+armor_share = 0.5
+fan_pattern = ExtResource("3_ak78r")
+ring_pattern = ExtResource("5_lh8cq")
+spiral_pattern = ExtResource("7_5mbh7")
+extra_patterns = Dictionary[StringName, ExtResource("2_hkmqa")]({
+&"bloom": ExtResource("9_66aoh"),
+&"lines": ExtResource("7_4u6ra"),
+&"volley": ExtResource("8_pyasp")
+})
+slam_radius = 56.0
+slam_damage = 43
+slam_windup = 0.85
+charge_speed = 250.0
+charge_windup = 0.7
+charge_time = 0.5
+charge_damage = 41
+hazard_count = 5
+hazard_lasts = 2.4
+hazard_slow = 0.4
+hazard_damage = 23
+hazard_spread = 84.0
+hazard_tint = Color(1, 0.95, 0.7, 1)
+hazard_region = Rect2(96, 6448, 32, 32)
+id = &"the_iris"
+display_name = "The Iris"
+roles = 5
+stats = SubResource("Resource_pyasp")
+xp = 2620
+skill_xp_scale = 0.25
+level = 38
+loot_table = ExtResource("4_7kpe3")
+gold_min = 230
+gold_max = 380
+aggro_range = 400.0
+leash_range = 9999.0

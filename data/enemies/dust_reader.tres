@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Resource" path="res://data/loot_tables/dust_reader.tres" id="1_o37fp"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_af4qh"]
+[ext_resource type="Script" path="res://src/entities/enemies/enemy_data.gd" id="3_773yw"]
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="4_5b36h"]
+[ext_resource type="Resource" path="res://data/spells/read_the_wings.tres" id="5_5b36h"]
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="5_qn63g"]
+[ext_resource type="Resource" path="res://data/spells/dustfall.tres" id="6_qn63g"]
+[ext_resource type="Resource" path="res://data/spells/scales.tres" id="7_wroq4"]
+
+[sub_resource type="Resource" id="Resource_wroq4"]
+script = ExtResource("5_qn63g")
+max_hp = 861
+attack = 16
+defense = 11
+move_speed = 42.0
+crit_chance = 0.0
+
+[resource]
+script = ExtResource("3_773yw")
+id = &"dust_reader"
+display_name = "Dust Reader"
+roles = 4
+voice = &"folk"
+stats = SubResource("Resource_wroq4")
+xp = 132
+skill_xp_scale = 0.12
+level = 26
+loot_table = ExtResource("1_o37fp")
+gold_min = 36
+gold_max = 66
+gold_chance = 0.6
+aggro_range = 160.0
+leash_range = 255.0
+attack_range = 147.0
+attack_cooldown = 1.4
+preferred_distance = 104.0
+spells = Array[ExtResource("4_5b36h")]([ExtResource("5_5b36h"), ExtResource("6_qn63g"), ExtResource("7_wroq4")])

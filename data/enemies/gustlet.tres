@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Resource" path="res://data/loot_tables/gustlet.tres" id="1_wrl1r"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_va6g3"]
+[ext_resource type="Script" path="res://src/entities/enemies/enemy_data.gd" id="3_imjop"]
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="4_tc6je"]
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="5_7aqy7"]
+
+[sub_resource type="Resource" id="Resource_t2gop"]
+script = ExtResource("5_7aqy7")
+max_hp = 1326
+attack = 57
+defense = 22
+move_speed = 86.0
+crit_chance = 0.0
+
+[resource]
+script = ExtResource("3_imjop")
+id = &"gustlet"
+display_name = "Gustlet"
+voice = &"critter"
+stats = SubResource("Resource_t2gop")
+xp = 110
+skill_xp_scale = 0.13
+level = 42
+loot_table = ExtResource("1_wrl1r")
+gold_min = 17
+gold_max = 39
+gold_chance = 0.3
+aggro_range = 136.0
+leash_range = 255.0
+attack_range = 68.0

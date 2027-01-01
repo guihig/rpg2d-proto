@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_coek6"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_2rexk"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_q7ddr"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_cqtxq"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_eywe6"]
+atlas = ExtResource("2_2rexk")
+region = Rect2(32, 8048, 16, 16)
+
+[sub_resource type="Resource" id="Resource_msb5u"]
+script = ExtResource("3_q7ddr")
+stat = &"attack"
+flat = 68.0
+
+[sub_resource type="Resource" id="Resource_7gdph"]
+script = ExtResource("3_q7ddr")
+stat = &"crit_chance"
+flat = 0.06
+
+[sub_resource type="Resource" id="Resource_1kdsh"]
+script = ExtResource("3_q7ddr")
+stat = &"crit_multiplier"
+flat = 0.21
+
+[resource]
+script = ExtResource("4_cqtxq")
+weapon_type = &"spear"
+modifiers = Array[ExtResource("3_q7ddr")]([SubResource("Resource_msb5u"), SubResource("Resource_7gdph"), SubResource("Resource_1kdsh")])
+affix_pool = ExtResource("1_coek6")
+tier = 5
+dropped_by = "the Mainspring"
+id = &"flue_spear"
+display_name = "Flue Spear"
+icon = SubResource("AtlasTexture_eywe6")
+rarity = 3
+value = 750
+description = "A length of stovepipe with a point. The Wyrm's teeth are on the end of it."

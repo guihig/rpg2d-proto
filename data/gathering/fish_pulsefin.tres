@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="FishingData" format=3]
+
+[ext_resource type="Resource" path="res://data/items/delvers_pack.tres" id="1_j8sm4"]
+[ext_resource type="Resource" path="res://data/items/spinel.tres" id="2_fg1pw"]
+[ext_resource type="Resource" path="res://data/items/pulsefin.tres" id="3_3ay6k"]
+[ext_resource type="Script" path="res://src/items/fishing/fish_kind.gd" id="4_pujce"]
+[ext_resource type="Script" path="res://src/items/fishing/fishing_data.gd" id="5_fkwor"]
+
+[resource]
+script = ExtResource("5_fkwor")
+fight_chance = 1.0
+strength = 3.0
+big_yield = 1
+gold = Vector2i(150, 290)
+bag = ExtResource("1_j8sm4")
+id = &"fish_pulsefin"
+display_name = "Pulsefin"
+verb = "Fish"
+item = ExtResource("3_3ay6k")
+max_yield = 1
+skill = &"fishing"
+skill_level = 37
+xp = 760
+tool = &"rod"
+gem = ExtResource("2_fg1pw")

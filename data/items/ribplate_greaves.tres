@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_rtop8"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_mvmyh"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_xhepj"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_c3gg1"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4g0ao"]
+atlas = ExtResource("2_mvmyh")
+region = Rect2(48, 3040, 16, 16)
+
+[sub_resource type="Resource" id="Resource_ubxff"]
+script = ExtResource("3_xhepj")
+stat = &"defense"
+flat = 30.0
+
+[sub_resource type="Resource" id="Resource_rsa2r"]
+script = ExtResource("3_xhepj")
+stat = &"max_hp"
+flat = 27.0
+
+[resource]
+script = ExtResource("4_c3gg1")
+slot = 7
+modifiers = Array[ExtResource("3_xhepj")]([SubResource("Resource_ubxff"), SubResource("Resource_rsa2r")])
+affix_pool = ExtResource("1_rtop8")
+look = &"ribplate_greaves"
+tier = 5
+id = &"ribplate_greaves"
+display_name = "Ribplate Greaves"
+icon = SubResource("AtlasTexture_4g0ao")
+rarity = 2
+value = 300
+description = "Shinbone, split and bound. They knock when you walk."

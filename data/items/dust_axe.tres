@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_u4by3"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_yqngu"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_7y71p"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_17t3b"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4yjj7"]
+atlas = ExtResource("2_yqngu")
+region = Rect2(16, 6784, 16, 16)
+
+[sub_resource type="Resource" id="Resource_8ft0w"]
+script = ExtResource("3_7y71p")
+stat = &"attack"
+flat = 42.0
+
+[sub_resource type="Resource" id="Resource_ocvdd"]
+script = ExtResource("3_7y71p")
+stat = &"crit_multiplier"
+flat = 0.25
+
+[resource]
+script = ExtResource("4_17t3b")
+weapon_type = &"axe"
+modifiers = Array[ExtResource("3_7y71p")]([SubResource("Resource_8ft0w"), SubResource("Resource_ocvdd")])
+affix_pool = ExtResource("1_u4by3")
+tier = 4
+dropped_by = "Dame Dustwing"
+id = &"dust_axe"
+display_name = "Dust Axe"
+icon = SubResource("AtlasTexture_4yjj7")
+rarity = 3
+value = 600
+description = "Every swing leaves a grey cloud. Every cloud leaves somebody coughing."

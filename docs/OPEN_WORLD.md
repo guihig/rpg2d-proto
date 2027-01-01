@@ -79,10 +79,10 @@ two lands. Each land is one seamless map with its own towns, enemies, music and 
 | Russet Marches, endless autumn | 13–25 | Applemere 13–16, Bannerfield 16–19, Crowgate 19–22, the Broken Crown 22–25 | built |
 | Rimelands, frozen north | 14–25 | Pinefall 14–17, Glasswater 17–20, the White Stair 20–23, Stormcrown 22–25 | built |
 | Undertide, a walkable sea floor | 16–29 | Coral Steps 16–19, Pearlfields 19–22, Wreckwall 23–26, the Long Trench 26–29 | built |
-| Duskmere, no sun | 22–33 | Lanternless Shore 22–25, Mothwood 25–28, the Shatterfields 28–31, the Quiet 30–33 | built |
-| Brass Reach, a machine city | 25–37 | Cogwater 25–28, Smokeflats 28–31, the Idle Works 31–34, Boilerheart 34–37 | – |
-| Giantsfall, a giant's bones | 28–40 | Ribgate 28–31, Marrowmoor 31–34, the Skullcap 34–37, Heartpit 37–40 | – |
-| Skyfold, floating islands | 32–50 | Kite Isles 32–35, the Cloud Gardens 35–38, Tempest Stair 39–42, Zenith 43–46, the Open Blue 47–50 | – |
+| Duskmere, no sun | 22–32 | Lanternless Shore 22–25, Mothwood 25–28, the Shatterfields 28–31, the Quiet 30–32 | built, with the Chrysalis (26–27), Noonfall (29–30) and the Last Lantern raid (33) |
+| Brass Reach, a machine city | 25–37 | Cogwater 25–28, Smokeflats 28–31, the Idle Works 31–34, Boilerheart 34–37 | built (tier 5 gear starts here); the Assembly (33–34) and the Firebox (36–37) built |
+| Giantsfall, a giant's bones | 28–40 | Ribgate 28–31, Marrowmoor 31–34, the Skullcap 34–37, Heartpit 37–40 | built (more tier 5 gear, skyiron), the Marrow Well (35–36), Behind the Eye (38–39), the Beating Dark raid (39–40) |
+| Skyfold, floating islands | 32–50 | Kite Isles 32–35, the Cloud Gardens 35–38, Tempest Stair 39–42, Zenith 43–46, the Open Blue 47–50 | built (the first tier 6 gear, zephyrite, cloud shadows), the Stormloft (42–43) and the Hundred Nights (46–47); the Eye of the Storm to come |
 | Everburn, glass and fire | 36–50 | Emberwood 36–39, Cinderfall 40–43, Lanternglass 43–46, Crownfire 47–50 | – |
 | Unwritten, the pale edge, the ending | 40–50 | Inkshore 40–43, the Blank Fields 43–46, the Margins 46–49, the Last Page 48–50 | – |
 
@@ -90,7 +90,7 @@ Dungeons: two per land. Raids: the Warden's Heart 9 (built), the Kiln 15 (built)
 (Rimelands, built), the Last Lantern 33 (Duskmere), the Beating Dark 40 (Giantsfall), and three at 50:
 the Eye of the Storm (Skyfold), the Glass Throne (Everburn), the Final Word (Unwritten).
 
-Order: the Duskmere's dungeon and raid; Brass Reach and Giantsfall; Skyfold, Everburn, Unwritten.
+Order: Duskmere; Brass Reach and Giantsfall; Skyfold, Everburn, Unwritten.
 
 - **Code:** `Lands` lists them (name, scene, map picture); `Character.land` is where the hero is.
   `tools/build_world.gd` builds each from its layout with `LandBuilder`. The two layouts have
@@ -126,13 +126,56 @@ Order: the Duskmere's dungeon and raid; Brass Reach and Giantsfall; Skyfold, Eve
   Pearlfields, or south to Wreckwall, and both lead down into the Long Trench. The first two regions drop tier 3,
   enemies from level 25 on tier 4. A region's `"sea"` is how much light reaches it (`ZoneData.sea`, `ZoneSea`). Its dungeons are
   the Unsinkable (`liner`), the ship in Wreckwall, and the Drain (`drain`), under the Grate in the Long Trench.
-- **The Duskmere** (`dusk_layout.gd` with its people and shops in `dusk_folk.gd`, `wickwater_painter.gd`, `dusk_content.gd`,
-  `dusk_items.gd`): one landmass, a ring around the Mere. From Wickwater in the east the road goes west to Lampend, north
-  through the Mothwood (Mothering), west to the Shatterfields (Paneside) and south to the Quiet (Hush); the way round by the south
-  touches the Quiet straight from the shore and is unwise. A causeway leads from Hush to the last lighthouse in the Mere.
-  A region's `"dark"` keeps the day away (`ZoneData.dark`, `DayNight.gloom`); `LAMPS` are street lamps the hero lights
-  (`LampPost`). Room is kept for the dungeon behind the Wardrobe and the raid in the lighthouse.
-- **Gear follows levels:** `GearTiers.LAST_LEVEL` says which levels a tier covers (9, 15, 24, 33,
+- **The Duskmere** (`dusk_layout.gd`, written by a script from the real `RegionField`; people in `dusk_folk.gd`,
+  `lampwick_painter.gd`, `dusk_content.gd`): the land the sun left. Lampwick is at the west shore and walks its
+  great lantern out every evening; from Wickford the roads go north into the Mothwood, east across the Shatterfields
+  (where the sun broke; its pieces still glow) and north-east into the Quiet, where sound gave up. A region's
+  `"dusk"` takes that share of daylight away (`ZoneData.dusk` → `DayNight.dusk`), so noon there is night with a
+  lantern; the clock, camps and moonpetals still follow the real hour. It stops at 32, the last level of tier 4.
+  Its first dungeon is the Chrysalis (`chrysalis`, 26–27), a cocoon under the Mothwood's roots off the Silkhollow
+  road, with the moth-keepers' village Lampblack and three bosses: Dame Dustwing, the Candle Thief, the Unhatched.
+  The second is Noonfall (`noonfall`, 29–30), the crater beside Where the Sun Fell, with the diggers' village
+  Shardrest and four bosses: the Gaffer, Lady Facet, the Last Spark and High Noon. Its raid is the Last Lantern
+  (`lantern`, 32–33, one run a day), the lighthouse at the north point past Hushby, where the keepers kept the
+  last flame of the sun until it began to burn the tower: the Shutter, the Night Watch, the Unlit and the Last
+  Flame, which holds the tier 4 legendaries.
+- **The Brass Reach** (`brass_layout.gd`, written by a script from the real `RegionField`; people in
+  `brass_folk.gd`, `tinwhistle_painter.gd`, `brass_content.gd`): a machine city the Makers built to build itself,
+  wound up and left; tinkers live in its gaps and keep it oiled. Tinwhistle on the west shore, Cogwater's canals
+  around it, the Smokeflats north, the Idle Works east and Boilerheart in the far north-east. Tier 5 gear starts
+  in the Idle Works (level 33). Its first dungeon is the Assembly (`assembly`, 33–34), the hall under the Idle
+  Works where the city's machines were put together; the line never stopped, and lately it has run short of
+  brass. Its door is a house of its own (`assembly_hall`) off the Foreman road. The night shift camps in the
+  Canteen; three bosses: Mother Press, the Timekeeper and the Prototype (the first machine, never finished).
+  The second is the Firebox (`firebox`, 36–37), inside the Boiler in Boilerheart, whose door is the Boiler's
+  own: the fire has been winding the Mainspring tighter for forty years. The stokers who went in to bank it
+  live in the Ashpan; the Bellows, Sister Valve and the Flue Wyrm keep it burning, and any two of them open
+  the damper to the Heart, where the Mainspring is.
+- **Giantsfall's dungeons:** the first is the Marrow Well (`well`, 35–36), down the split thighbone in
+  Marrowmoor into the marrow, where the giant's dreams pool. Its door is the well house itself (`marrow_well`,
+  a path round to its south side). The moor folk who come down to sleep live in the Lull; down the west side
+  the Marrow Mother (who makes blood for nobody), down the east the Old Nightmare (the dream the giant always
+  had), and either one opens the Soft Door to the Bottom of the Well, where the Long Fall (its last dream,
+  falling) never lands. The second is Behind the Eye (`eye`, 38–39): the Eye on the Skullcap is a socket of
+  still water, and its door; you swim down through it and come up inside the skull, where the giant thinks
+  and never finishes. The Browhold folk who went in to listen live in the Listening Room. The Iris (which
+  keeps all it ever saw), the Old Grudge (which never forgave) and the Forgotten (which takes everything) keep
+  it from its last thought; any two open the Last Fold to the middle of the mind, where the Last Thought, the
+  one it had as it fell, is still being thought. The raid is the Beating Dark (`dark`, 39–40, one run a day):
+  the Heart in Heartpit is its door, and inside the heart still beats. The Pulsehold folk live in the Right
+  Atrium in time with it. The Valve, the Murmur and the Clot King keep the Heartstrings; any two slacken them,
+  and at the Top of the Heart the Stowaway, which rode down inside the giant, works the heart to keep its ride
+  alive. It holds Giantsfall's legendaries.
+- **The Skyfold's dungeons:** the first is the Stormloft (`loft`, 42–43), inside the great lightning rod on the
+  Tempest Stair, whose door is the rod's copper housing (`storm_rod`). The rodkeepers who catch storms in jars
+  live in the Coilhouse. The Jarred Gale (a cracked jar of storm) and the Thunder Ram (a goat struck by
+  lightning) keep the Copper Door; either opens it, and at the Top of the Rod is the Bolt That Stayed.
+  The second is the Hundred Nights (`nights`, 46–47), behind the gate in Zenith (`zenith_gate`). The sun there
+  has not set for a hundred years, and every night that should have come is folded, tied with string and
+  stacked behind the gate. The stargazers live in the Eyepiece, at the bottom of a ring of halls. The Unrisen
+  Moon, the Nine-Star Heron and the Late Comet keep the Evening Door; any two open it, and in the middle of
+  the ring waits the Hundredth Night.
+- **Gear follows levels:** `GearTiers.LAST_LEVEL` says which levels a tier covers (9, 15, 24, 32,
   41, 50). An enemy above its table's tier drops the next tier's gear of the same rarity; nothing
   gets weaker. Zones of the same level in two lands share a tier.
 - **A new land** needs: a layout (with a `PLOT` for the house and its row in `home_content.gd`; its herbs and merchant in `farm_content.gd`), a painter, an entry in `Lands.ALL` (levels, chart spot, `near`), a

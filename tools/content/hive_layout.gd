@@ -12,7 +12,7 @@ extends RefCounted
 const DungeonProps = preload("res://tools/content/dungeon_props.gd")
 
 const ID: String = "hive"
-const TITLE: String = "The Honeyed Door"
+const TITLE: String = "Honeyed Door"
 const FLAG: String = "reached_hive"
 const EXIT: String = "FromHive"
 const LEVELS: Vector2i = Vector2i(9, 10)

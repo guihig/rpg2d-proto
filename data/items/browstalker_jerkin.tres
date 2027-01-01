@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_y128n"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_gd7k3"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_fjhhm"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_ncglv"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dy18i"]
+atlas = ExtResource("2_gd7k3")
+region = Rect2(112, 3056, 16, 16)
+
+[sub_resource type="Resource" id="Resource_umu12"]
+script = ExtResource("3_fjhhm")
+stat = &"defense"
+flat = 46.0
+
+[sub_resource type="Resource" id="Resource_bg25d"]
+script = ExtResource("3_fjhhm")
+stat = &"attack"
+flat = 18.0
+
+[sub_resource type="Resource" id="Resource_e3s3t"]
+script = ExtResource("3_fjhhm")
+stat = &"max_hp"
+flat = 46.0
+
+[resource]
+script = ExtResource("4_ncglv")
+slot = 5
+modifiers = Array[ExtResource("3_fjhhm")]([SubResource("Resource_umu12"), SubResource("Resource_bg25d"), SubResource("Resource_e3s3t")])
+affix_pool = ExtResource("1_y128n")
+look = &"browstalker_jerkin"
+tier = 5
+id = &"browstalker_jerkin"
+display_name = "Browstalker Jerkin"
+icon = SubResource("AtlasTexture_dy18i")
+rarity = 3
+value = 750
+description = "The thoughtkeepers' own. It keeps a thought from being thought."

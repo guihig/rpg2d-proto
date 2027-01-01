@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="LootTable" format=3]
+
+[ext_resource type="Script" path="res://src/items/loot_entry.gd" id="1_tovd7"]
+[ext_resource type="Resource" path="res://data/items/rodguard_helm.tres" id="2_y5ye8"]
+[ext_resource type="Resource" path="res://data/items/rodguard_boots.tres" id="3_008k3"]
+[ext_resource type="Resource" path="res://data/items/stormweave_mantle.tres" id="4_xyoax"]
+[ext_resource type="Resource" path="res://data/items/rodblade.tres" id="5_oolhy"]
+[ext_resource type="Resource" path="res://data/items/ram_horn_knife.tres" id="6_ty1qt"]
+[ext_resource type="Resource" path="res://data/items/conductor_rod.tres" id="7_cynqe"]
+[ext_resource type="Resource" path="res://data/items/forked_bow.tres" id="8_4rwop"]
+[ext_resource type="Script" path="res://src/items/loot_table.gd" id="9_ecpc2"]
+
+[sub_resource type="Resource" id="Resource_hpudd"]
+script = ExtResource("1_tovd7")
+item = ExtResource("2_y5ye8")
+
+[sub_resource type="Resource" id="Resource_6oij7"]
+script = ExtResource("1_tovd7")
+item = ExtResource("3_008k3")
+
+[sub_resource type="Resource" id="Resource_v37hk"]
+script = ExtResource("1_tovd7")
+item = ExtResource("4_xyoax")
+
+[sub_resource type="Resource" id="Resource_fqjls"]
+script = ExtResource("1_tovd7")
+item = ExtResource("5_oolhy")
+
+[sub_resource type="Resource" id="Resource_1awsb"]
+script = ExtResource("1_tovd7")
+item = ExtResource("6_ty1qt")
+
+[sub_resource type="Resource" id="Resource_jus1m"]
+script = ExtResource("1_tovd7")
+item = ExtResource("7_cynqe")
+
+[sub_resource type="Resource" id="Resource_og0c8"]
+script = ExtResource("1_tovd7")
+item = ExtResource("8_4rwop")
+
+[resource]
+script = ExtResource("9_ecpc2")
+personal = true
+entries = Array[ExtResource("1_tovd7")]([SubResource("Resource_hpudd"), SubResource("Resource_6oij7"), SubResource("Resource_v37hk"), SubResource("Resource_fqjls"), SubResource("Resource_1awsb"), SubResource("Resource_jus1m"), SubResource("Resource_og0c8")])

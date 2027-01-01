@@ -64,7 +64,7 @@ region = Rect2(128, 240, 64, 16)
 
 [node name="Gullet" type="Node2D"]
 script = ExtResource("dungeon")
-title = "The Gullet"
+title = "Gullet"
 enter_flag = &"reached_gullet"
 exit_spawn = &"FromGullet"
 dungeon_id = &"gullet"
@@ -1360,6 +1360,16 @@ frames = 1
 glow_radius = 44
 glow_tint = Color(0.69999998807907, 1.0, 0.5, 1)
 glow_height = 9.0
+
+[node name="ShipLantern170" type="Node2D" parent="World"]
+position = Vector2(1000, 1405)
+script = ExtResource("prop")
+region = Rect2(240, 2576, 16, 32)
+solid = Vector2(8, 5)
+frames = 1
+glow_radius = 76
+glow_tint = Color(1.0, 0.75, 0.44999998807907, 1)
+glow_height = 18.0
 
 [node name="Banner1" type="Sprite2D" parent="World"]
 z_index = -1

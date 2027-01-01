@@ -20,6 +20,16 @@ const BreathItems = preload("res://tools/content/breath_items.gd")
 const WinterItems = preload("res://tools/content/winter_items.gd")
 const LinerItems = preload("res://tools/content/liner_items.gd")
 const DrainItems = preload("res://tools/content/drain_items.gd")
+const ChrysalisItems = preload("res://tools/content/chrysalis_items.gd")
+const NoonfallItems = preload("res://tools/content/noonfall_items.gd")
+const LanternItems = preload("res://tools/content/lantern_items.gd")
+const AssemblyItems = preload("res://tools/content/assembly_items.gd")
+const FireboxItems = preload("res://tools/content/firebox_items.gd")
+const WellItems = preload("res://tools/content/well_items.gd")
+const LoftItems = preload("res://tools/content/loft_items.gd")
+const NightsItems = preload("res://tools/content/nights_items.gd")
+const EyeItems = preload("res://tools/content/eye_items.gd")
+const DarkItems = preload("res://tools/content/dark_items.gd")
 
 
 static func sources() -> Array[GDScript]:
@@ -39,7 +49,17 @@ static func sources() -> Array[GDScript]:
 		BreathItems,
 		WinterItems,
 		LinerItems,
-		DrainItems
+		DrainItems,
+		ChrysalisItems,
+		NoonfallItems,
+		LanternItems,
+		AssemblyItems,
+		FireboxItems,
+		WellItems,
+		LoftItems,
+		NightsItems,
+		EyeItems,
+		DarkItems
 	]
 
 

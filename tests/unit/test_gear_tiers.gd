@@ -48,7 +48,9 @@ func test_gear_never_gets_weaker_and_other_things_stay() -> void:
 	assert_eq(GearTiers.raise(ItemStack.new(high), 3, rng).item, high)
 	var ore: ItemData = ItemDB.get_item(&"iron_ore")
 	assert_eq(GearTiers.raise(ItemStack.new(ore), 30, rng).item, ore)
-	assert_eq(GearTiers.raise(ItemStack.new(high), 50, rng).item, high, "no such gear yet")
+	var top: EquipmentData = GearTiers.raise(ItemStack.new(high), 50, rng).item as EquipmentData
+	assert_eq(top.tier, 6, "the Skyfold's")
+	assert_eq(GearTiers.raise(ItemStack.new(top), 60, rng).item, top, "no tier 7 yet")
 
 
 func test_a_heros_hit_keeps_growing_to_the_cap() -> void:
@@ -58,7 +60,7 @@ func test_a_heros_hit_keeps_growing_to_the_cap() -> void:
 
 func test_level_fifty_is_the_end() -> void:
 	var hero: Character = Character.new(GameState.get_class_data(&"mage"))
-	hero.add_xp(200000)
+	hero.add_xp(1400000)
 	assert_eq(hero.level, 50)
 	assert_eq(hero.add_xp(1000), 0)
 	assert_eq(Character.from_dict(hero.to_dict(), GameState.get_class_data).level, 50)

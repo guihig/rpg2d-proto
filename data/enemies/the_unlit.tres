@@ -1,0 +1,107 @@
+[gd_resource type="Resource" script_class="BossData" format=3]
+
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="1_jdd6i"]
+[ext_resource type="Resource" path="res://data/spells/the_unlit_ring.tres" id="2_n6hpt"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_tdsqj"]
+[ext_resource type="Resource" path="res://data/spells/the_unlit_hazard.tres" id="3_cs1y0"]
+[ext_resource type="Resource" path="res://data/patterns/unlit_reach.tres" id="3_w40lw"]
+[ext_resource type="Resource" path="res://data/loot_tables/the_unlit.tres" id="4_jod8l"]
+[ext_resource type="Resource" path="res://data/spells/the_unlit_summon.tres" id="4_soa30"]
+[ext_resource type="Resource" path="res://data/patterns/unlit_blink.tres" id="5_n6hpt"]
+[ext_resource type="Resource" path="res://data/spells/the_unlit_slam.tres" id="5_vnym8"]
+[ext_resource type="Script" path="res://src/entities/enemies/boss/boss_data.gd" id="6_cs1y0"]
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="7_soa30"]
+[ext_resource type="Resource" path="res://data/patterns/sig_the_unlit_bloom.tres" id="7_vnym8"]
+[ext_resource type="Resource" path="res://data/patterns/sig_the_unlit_mines.tres" id="8_xnl4y"]
+[ext_resource type="Resource" path="res://data/patterns/sig_the_unlit_leap.tres" id="9_1kk54"]
+
+[sub_resource type="Resource" id="Resource_6fep0"]
+script = ExtResource("1_jdd6i")
+id = &"the_unlit_bloom"
+display_name = "Open Eyes"
+kind = 3
+cast_time = 0.7
+interruptible = false
+
+[sub_resource type="Resource" id="Resource_uxkuy"]
+script = ExtResource("1_jdd6i")
+id = &"the_unlit_mines"
+display_name = "Puddles"
+kind = 3
+cast_time = 0.7
+interruptible = false
+
+[sub_resource type="Resource" id="Resource_6dgav"]
+script = ExtResource("1_jdd6i")
+id = &"the_unlit_leap"
+display_name = "Swallow"
+kind = 3
+cast_time = 0.7
+interruptible = false
+
+[sub_resource type="Resource" id="Resource_vnym8"]
+script = ExtResource("7_soa30")
+max_hp = 64000
+attack = 19
+defense = 18
+move_speed = 40.0
+crit_chance = 0.0
+
+[resource]
+script = ExtResource("6_cs1y0")
+title = "The Unlit"
+phase_thresholds = PackedFloat32Array(0.66, 0.33)
+phase_attacks = Array[PackedStringArray]([PackedStringArray("charge", "bloom", "fan", "slam"), PackedStringArray("charge", "bloom", "hazard", "mines", "summon", "charge", "slam"), PackedStringArray("charge", "bloom", "hazard", "mines", "fan", "leap", "charge", "ring", "summon", "slam")])
+phase_cooldowns = PackedFloat32Array(0.936, 0.792, 0.684)
+phase_speed_bonus = PackedFloat32Array(0, 0.25, 0.5)
+casts = Dictionary[StringName, ExtResource("1_jdd6i")]({
+&"bloom": SubResource("Resource_6fep0"),
+&"hazard": ExtResource("3_cs1y0"),
+&"leap": SubResource("Resource_6dgav"),
+&"mines": SubResource("Resource_uxkuy"),
+&"ring": ExtResource("2_n6hpt"),
+&"slam": ExtResource("5_vnym8"),
+&"summon": ExtResource("4_soa30")
+})
+combo = PackedInt32Array(1, 2, 3)
+strafe = PackedFloat32Array(0, 0.45, 0.6)
+last_stand_below = 0.15
+armor_share = 0.5
+fan_pattern = ExtResource("3_w40lw")
+ring_pattern = ExtResource("5_n6hpt")
+extra_patterns = Dictionary[StringName, ExtResource("2_tdsqj")]({
+&"bloom": ExtResource("7_vnym8"),
+&"leap": ExtResource("9_1kk54"),
+&"mines": ExtResource("8_xnl4y")
+})
+slam_radius = 46.0
+slam_damage = 34
+slam_windup = 0.7
+charge_speed = 300.0
+charge_windup = 0.65
+charge_time = 0.5
+charge_damage = 34
+summon_scene = "res://src/entities/enemies/shadowmite.tscn"
+summon_count = 1
+max_adds = 2
+hazard_count = 4
+hazard_radius = 22.0
+hazard_lasts = 2.0
+hazard_slow = 0.35
+hazard_damage = 20
+hazard_spread = 70.0
+hazard_tint = Color(0.55, 0.4, 0.85, 1)
+hazard_region = Rect2(64, 7264, 32, 32)
+id = &"the_unlit"
+display_name = "The Unlit"
+roles = 5
+voice = &"spirit"
+stats = SubResource("Resource_vnym8")
+xp = 2080
+skill_xp_scale = 0.25
+level = 32
+loot_table = ExtResource("4_jod8l")
+gold_min = 170
+gold_max = 280
+aggro_range = 400.0
+leash_range = 9999.0

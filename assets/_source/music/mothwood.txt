@@ -1,40 +1,38 @@
-# The Mothwood: soft, brown, and all of it moving a little (in three)
-bpm 84
-beats 3
-room 0.85 0.42
-play I A B A C
-voice flutter pizz vol=-15 pan=-0.35 oct=4 echo=0.4
-voice glass bell vol=-20 pan=0.4 echo=0.5
-voice low cello vol=-12 oct=2
-voice pad strings vol=-18 pan=0.1 fold=c3
-voice lead flute vol=-12 pan=0.12 echo=0.4
-voice hum choir vol=-19 pan=-0.1 fold=c4
+# The Mothwood: pale trees, and wings going round and round a light that isn't there
+bpm 66
+beats 4
+room 0.9 0.5
+play I A B A C B
+voice pluck pizz vol=-13 pan=-0.3 oct=4 echo=0.45
+voice low cello vol=-11 oct=2
+voice pad choir vol=-17 pan=0.1 fold=e3
+voice lead reed vol=-12 pan=0.15 echo=0.4
+voice glint bell vol=-20 pan=0.4 echo=0.6
 
 part I
 chords Em | C | Am | B
-flutter@.25 ~ 1 5 8 5 8 10 8 5 1 5 8 5
-low@3 ~ 1
-glass b5 - - | g5 - - | e6 - - | d#6 - -
+pluck@.5 ~ 1 5 8 5 10 8 5 3
+low@4 ~ 1
+glint e6*4 | g5*4 | a5*4 | d#6*4
 
 part A
-chords Em | C | G | D | Em | Am | C | B
-flutter@.25 ~ 1 5 8 5 8 10 8 5 - - - -
-low@3 ~ 1
-pad@3 ~ 1+3+5
-lead b4*1.5 a4*.5 g4 | e4*3 | d4 g4 b4 | a4*3 | b4*1.5 c5*.5 b4 | a4*2 c5 | g4 e4 g4 | f#4*3
+chords Em | C | G | D | Am | Em | C | B
+pluck@.5 ~ 1 5 8 5 10 8 5 3
+low@4 ~ 1
+pad@4 ~ 1+3+5
+lead b4*2 e5 f#5 | g5*3 e5 | d5*2 b4 d5 | a4*4 | c5*2 e5 a5 | g5*2 f#5 e5 | e5 d5 c5 b4 | b4*4
 
 part B
-chords Am | Em | F | C | Am | Em | B | Em
-flutter@.5 ~ 1 5 8 5 8 5
-low@3 ~ 1
-hum@3 ~ 1+3+5
-pad@3 ~ 1+5
-lead c5*2 e5 | b4*3 | a4 c5 f5 | e5*3 | c5*1.5 b4*.5 a4 | g4*2 b4 | d#5*2 f#4 | e4*3
-glass -*2 a5 | -*3 | -*2 c6 | -*3 | -*2 e6 | -*3 | b5 - - | -*3
+chords C | D | Bm | Em | C | D | B | B
+pluck@.5 ~ 1 5 8 5 10 8 5 3
+low@4 ~ 1
+pad@4 ~ 1+3+5
+lead e5*2 g5 c6 | a5*2 f#5 d5 | f#5*2 d5 b4 | e5*4 | g5*2 e5 c5 | d5 f#5 a5 f#5 | d#5*4 | f#5*4
+glint -*3 c6 | -*3 a5 | -*3 f#6 | -*4 | -*3 g6 | -*3 d6 | -*2 b5 d#6 | -*4
 
 part C
-chords C | D | Em | Em | C | D | B | B
-flutter@.25 ~ 1 5 8 5 8 10 8 5 1 5 8 5
-low@3 ~ 1
-hum@3 ~ 1+3+5
-glass e6 g6 - | f#6 a5 - | b5*3 | -*3 | c6 e6 - | d6 f#6 - | d#6*3 | -*3
+chords Am | Em | Am | B | Am | Em | C | B
+pluck@1 ~ 8 5 3 5
+low@4 ~ 1
+pad@4 ~ 1+3+5
+lead a4*2 c5 e5 | g5*2 f#5 e5 | a5*2 g5 e5 | f#5*4 | c6*2 b5 a5 | g5*2 e5 g5 | e5 d5 c5 b4 | b4*4

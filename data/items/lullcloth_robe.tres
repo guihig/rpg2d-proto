@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_ldbg3"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_ewmds"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_2ryxy"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_waso2"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tre2s"]
+atlas = ExtResource("2_ewmds")
+region = Rect2(96, 4416, 16, 16)
+
+[sub_resource type="Resource" id="Resource_unaum"]
+script = ExtResource("3_2ryxy")
+stat = &"magic"
+flat = 27.0
+
+[sub_resource type="Resource" id="Resource_o3mg4"]
+script = ExtResource("3_2ryxy")
+stat = &"defense"
+flat = 40.0
+
+[sub_resource type="Resource" id="Resource_lm6mt"]
+script = ExtResource("3_2ryxy")
+stat = &"max_hp"
+flat = 55.0
+
+[resource]
+script = ExtResource("4_waso2")
+slot = 5
+modifiers = Array[ExtResource("3_2ryxy")]([SubResource("Resource_unaum"), SubResource("Resource_o3mg4"), SubResource("Resource_lm6mt")])
+affix_pool = ExtResource("1_ldbg3")
+look = &"lullcloth_robe"
+set_id = &"lullcloth"
+tier = 5
+dropped_by = "the Long Fall"
+id = &"lullcloth_robe"
+display_name = "Lullcloth Robe"
+icon = SubResource("AtlasTexture_tre2s")
+rarity = 3
+value = 750
+description = "The colour of the moor at dusk. Spells cast in it come out slow and dreamy, then land."

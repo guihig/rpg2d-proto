@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_8a2i8"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_o2omq"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_ujnrq"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_4iw4c"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mh7yg"]
+atlas = ExtResource("2_o2omq")
+region = Rect2(16, 6800, 16, 16)
+
+[sub_resource type="Resource" id="Resource_yf2cq"]
+script = ExtResource("3_ujnrq")
+stat = &"defense"
+flat = 22.0
+
+[sub_resource type="Resource" id="Resource_puqhu"]
+script = ExtResource("3_ujnrq")
+stat = &"attack"
+flat = 6.0
+
+[sub_resource type="Resource" id="Resource_8mxbn"]
+script = ExtResource("3_ujnrq")
+stat = &"max_hp"
+flat = 22.0
+
+[resource]
+script = ExtResource("4_4iw4c")
+slot = 4
+modifiers = Array[ExtResource("3_ujnrq")]([SubResource("Resource_yf2cq"), SubResource("Resource_puqhu"), SubResource("Resource_8mxbn")])
+affix_pool = ExtResource("1_8a2i8")
+look = &"lampwarden_pauldrons"
+set_id = &"lampwarden"
+tier = 4
+dropped_by = "Dame Dustwing"
+id = &"lampwarden_pauldrons"
+display_name = "Lampwarden Pauldrons"
+icon = SubResource("AtlasTexture_mh7yg")
+rarity = 3
+value = 600
+description = "Brass, blacked with soot on the side that faced the wick."

@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ZoneData" format=3]
+
+[ext_resource type="Script" path="res://src/world/overworld/zone_data.gd" id="1_7n7fr"]
+
+[resource]
+script = ExtResource("1_7n7fr")
+id = &"cloud_gardens"
+display_name = "The Cloud Gardens"
+hearts = PackedVector3Array(40, -66, 36, 70, -62, 28, 10, -70, 24)
+label = Vector2i(40, -92)
+level_min = 35
+level_max = 38
+tint = Color(0.98, 0.97, 1, 1)
+fog = 0.22
+clouds = 1.0

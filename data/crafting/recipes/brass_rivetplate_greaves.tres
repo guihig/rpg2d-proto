@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_3au38"]
+[ext_resource type="Resource" path="res://data/items/galvan_bar.tres" id="2_gqva7"]
+[ext_resource type="Resource" path="res://data/items/cogwork.tres" id="3_fumbs"]
+[ext_resource type="Resource" path="res://data/items/nadir_bar.tres" id="4_euh3u"]
+[ext_resource type="Resource" path="res://data/items/rivetplate_greaves.tres" id="5_qlw1r"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_n1pbw"]
+
+[sub_resource type="Resource" id="Resource_v2gjk"]
+script = ExtResource("1_3au38")
+item = ExtResource("2_gqva7")
+count = 3
+
+[sub_resource type="Resource" id="Resource_540s2"]
+script = ExtResource("1_3au38")
+item = ExtResource("3_fumbs")
+count = 4
+
+[sub_resource type="Resource" id="Resource_yvll8"]
+script = ExtResource("1_3au38")
+item = ExtResource("4_euh3u")
+
+[resource]
+script = ExtResource("6_n1pbw")
+id = &"brass_rivetplate_greaves"
+output = ExtResource("5_qlw1r")
+ingredients = Array[ExtResource("1_3au38")]([SubResource("Resource_v2gjk"), SubResource("Resource_540s2"), SubResource("Resource_yvll8")])
+gold_cost = 1900
+skill_level = 29
+xp = 2600

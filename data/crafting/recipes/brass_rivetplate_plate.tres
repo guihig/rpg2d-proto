@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_xbs7q"]
+[ext_resource type="Resource" path="res://data/items/galvan_bar.tres" id="2_xk4ue"]
+[ext_resource type="Resource" path="res://data/items/cogwork.tres" id="3_80301"]
+[ext_resource type="Resource" path="res://data/items/nadir_bar.tres" id="4_u3oug"]
+[ext_resource type="Resource" path="res://data/items/rivetplate_plate.tres" id="5_u0hyf"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_yodax"]
+
+[sub_resource type="Resource" id="Resource_15kkh"]
+script = ExtResource("1_xbs7q")
+item = ExtResource("2_xk4ue")
+count = 3
+
+[sub_resource type="Resource" id="Resource_e7nmd"]
+script = ExtResource("1_xbs7q")
+item = ExtResource("3_80301")
+count = 4
+
+[sub_resource type="Resource" id="Resource_fwg2e"]
+script = ExtResource("1_xbs7q")
+item = ExtResource("4_u3oug")
+
+[resource]
+script = ExtResource("6_yodax")
+id = &"brass_rivetplate_plate"
+output = ExtResource("5_u0hyf")
+ingredients = Array[ExtResource("1_xbs7q")]([SubResource("Resource_15kkh"), SubResource("Resource_e7nmd"), SubResource("Resource_fwg2e")])
+gold_cost = 1900
+skill_level = 29
+xp = 2600

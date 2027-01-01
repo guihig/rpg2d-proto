@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="BulletPattern" format=3]
+
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="1_ctalw"]
+
+[resource]
+script = ExtResource("1_ctalw")
+count = 2
+spread_degrees = 10.0
+speed = 129.8
+damage = 7
+waves = 24
+wave_delay = 0.06
+rotation_per_wave_degrees = -5.0
+lifetime = 3.2
+look = &"regalia"
+windup = 0.0
+aim_offset_degrees = 60.0

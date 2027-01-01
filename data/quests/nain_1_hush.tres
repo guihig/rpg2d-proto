@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_v4jq1"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_jhuu7"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="3_igju6"]
+
+[sub_resource type="Resource" id="Resource_i530x"]
+script = ExtResource("1_v4jq1")
+target = &"hush"
+count = 8
+label = "Hushes"
+
+[resource]
+script = ExtResource("3_igju6")
+id = &"nain_1_hush"
+title = "(Written on a Slate)"
+giver = "Whisperer Nain"
+objectives = Array[ExtResource("1_v4jq1")]([SubResource("Resource_i530x")])
+offer_lines = PackedStringArray("(She writes:) Don\'t talk. Out there they come to the noise.", "(She writes:) The hushes. Grey. Fast. You won\'t hear them. You\'ll see them, once.", "(She writes:) Eight. Then come back. Walk softly.")
+reminder_lines = PackedStringArray("Eight hushes on the moor of the Quiet. They come fast and they come silent.")
+complete_lines = PackedStringArray("(She writes:) Thank you. (Then, very quietly, she says it.)")
+reward_gold = 1450
+reward_xp = 4700
+reward_gear_rarity = 2
+reward_gear_tier = 4

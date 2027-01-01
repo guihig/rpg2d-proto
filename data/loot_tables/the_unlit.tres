@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="LootTable" format=3]
+
+[ext_resource type="Script" path="res://src/items/loot_entry.gd" id="1_c18tj"]
+[ext_resource type="Resource" path="res://data/items/beaconguard_helm.tres" id="2_hrwa5"]
+[ext_resource type="Resource" path="res://data/items/lampblack_hood.tres" id="3_gl4f7"]
+[ext_resource type="Resource" path="res://data/items/wickweave_cowl.tres" id="4_m6qb3"]
+[ext_resource type="Resource" path="res://data/items/shutter_axe.tres" id="5_72a4m"]
+[ext_resource type="Resource" path="res://data/items/lamphook.tres" id="6_0q1fi"]
+[ext_resource type="Resource" path="res://data/items/watch_staff.tres" id="7_ftimj"]
+[ext_resource type="Resource" path="res://data/items/beacon_bow.tres" id="8_11vxn"]
+[ext_resource type="Script" path="res://src/items/loot_table.gd" id="9_ucyky"]
+
+[sub_resource type="Resource" id="Resource_pggqy"]
+script = ExtResource("1_c18tj")
+item = ExtResource("2_hrwa5")
+
+[sub_resource type="Resource" id="Resource_yaw6c"]
+script = ExtResource("1_c18tj")
+item = ExtResource("3_gl4f7")
+
+[sub_resource type="Resource" id="Resource_s8wxc"]
+script = ExtResource("1_c18tj")
+item = ExtResource("4_m6qb3")
+
+[sub_resource type="Resource" id="Resource_q4l50"]
+script = ExtResource("1_c18tj")
+item = ExtResource("5_72a4m")
+
+[sub_resource type="Resource" id="Resource_cosph"]
+script = ExtResource("1_c18tj")
+item = ExtResource("6_0q1fi")
+
+[sub_resource type="Resource" id="Resource_hq4ae"]
+script = ExtResource("1_c18tj")
+item = ExtResource("7_ftimj")
+
+[sub_resource type="Resource" id="Resource_csla8"]
+script = ExtResource("1_c18tj")
+item = ExtResource("8_11vxn")
+
+[resource]
+script = ExtResource("9_ucyky")
+personal = true
+entries = Array[ExtResource("1_c18tj")]([SubResource("Resource_pggqy"), SubResource("Resource_yaw6c"), SubResource("Resource_s8wxc"), SubResource("Resource_q4l50"), SubResource("Resource_cosph"), SubResource("Resource_hq4ae"), SubResource("Resource_csla8")])

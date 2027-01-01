@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_dkp3b"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_8hkc4"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_8gcho"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_717bi"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4j220"]
+atlas = ExtResource("2_8hkc4")
+region = Rect2(192, 6800, 16, 16)
+
+[sub_resource type="Resource" id="Resource_pffjo"]
+script = ExtResource("3_8gcho")
+stat = &"magic"
+flat = 10.0
+
+[sub_resource type="Resource" id="Resource_62acl"]
+script = ExtResource("3_8gcho")
+stat = &"defense"
+flat = 8.0
+
+[sub_resource type="Resource" id="Resource_ajbfa"]
+script = ExtResource("3_8gcho")
+stat = &"max_mp"
+flat = 27.0
+
+[resource]
+script = ExtResource("4_717bi")
+slot = 3
+modifiers = Array[ExtResource("3_8gcho")]([SubResource("Resource_pffjo"), SubResource("Resource_62acl"), SubResource("Resource_ajbfa")])
+affix_pool = ExtResource("1_dkp3b")
+look = &"prismweave_circlet"
+set_id = &"prismweave"
+tier = 4
+dropped_by = "the Gaffer"
+id = &"prismweave_circlet"
+display_name = "Prismweave Circlet"
+icon = SubResource("AtlasTexture_4j220")
+rarity = 3
+value = 600
+description = "A thin band with one clear stone. It throws a rainbow on whoever you talk to."

@@ -4,6 +4,7 @@ extends GutTest
 const HUD: PackedScene = preload("res://src/ui/hud/hud.tscn")
 const PLAYER: PackedScene = preload("res://src/entities/player/player.tscn")
 const WARDEN: PackedScene = preload("res://src/entities/enemies/boss/hollow_warden.tscn")
+const PICKUP: PackedScene = preload("res://src/items/pickup/item_pickup.tscn")
 const POOL_SCRIPT: GDScript = preload("res://src/combat/projectiles/projectile_pool.gd")
 
 var level: Node2D
@@ -111,3 +112,18 @@ func test_signs_fit_on_the_sheet() -> void:
 		HudSheet.MAP_RING
 	]:
 		assert_true(sheet.encloses(region), str(region))
+
+
+func test_the_loot_feed_shows_what_you_pick_up() -> void:
+	var feed: LootFeed = overlay.get_node(^"LootFeed")
+	var ore: ItemData = ItemDB.get_item(&"iron_ore")
+	var pickup: ItemPickup = PICKUP.instantiate()
+	pickup.stack = ItemStack.new(ore, 3)
+	pickup.position = player.position + Vector2(40, 0)
+	level.add_child(pickup)
+	pickup._on_body_entered(player)
+	EventBus.gold_gained.emit(25)
+	assert_eq(feed.entries.rows.size(), 2)
+	assert_eq(LootFeed.row_text(feed.entries.rows[0]), ore.display_name)
+	assert_eq(feed.entries.rows[0].count, 3)
+	assert_eq(LootFeed.row_text(feed.entries.rows[1]), "+25 gold")

@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_3d71f"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_xkgrv"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_c1s2a"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_5kiyb"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nnggm"]
+atlas = ExtResource("2_xkgrv")
+region = Rect2(256, 7584, 16, 16)
+
+[sub_resource type="Resource" id="Resource_jo32b"]
+script = ExtResource("3_c1s2a")
+stat = &"defense"
+flat = 84.0
+
+[sub_resource type="Resource" id="Resource_qih3k"]
+script = ExtResource("3_c1s2a")
+stat = &"max_hp"
+flat = 105.0
+
+[resource]
+script = ExtResource("4_5kiyb")
+slot = 1
+weapon_type = &"shield"
+modifiers = Array[ExtResource("3_c1s2a")]([SubResource("Resource_jo32b"), SubResource("Resource_qih3k")])
+affix_pool = ExtResource("1_3d71f")
+tier = 6
+id = &"sunshield"
+display_name = "Sunshield"
+icon = SubResource("AtlasTexture_nnggm")
+rarity = 3
+value = 900
+description = "Polished so bright the arrows look away."

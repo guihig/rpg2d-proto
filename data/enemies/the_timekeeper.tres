@@ -1,0 +1,100 @@
+[gd_resource type="Resource" script_class="BossData" format=3]
+
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="1_asrav"]
+[ext_resource type="Resource" path="res://data/spells/the_timekeeper_ring.tres" id="2_0y5m6"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_ebnpk"]
+[ext_resource type="Resource" path="res://data/spells/the_timekeeper_spiral.tres" id="3_0t6cg"]
+[ext_resource type="Resource" path="res://data/patterns/timekeeper_ticks.tres" id="3_5xjnx"]
+[ext_resource type="Resource" path="res://data/loot_tables/the_timekeeper.tres" id="4_0y5m6"]
+[ext_resource type="Resource" path="res://data/spells/the_timekeeper_hazard.tres" id="4_w44p3"]
+[ext_resource type="Resource" path="res://data/patterns/timekeeper_chime.tres" id="5_0t6cg"]
+[ext_resource type="Resource" path="res://data/patterns/sig_the_timekeeper_lines.tres" id="6_hq8al"]
+[ext_resource type="Script" path="res://src/entities/enemies/boss/boss_data.gd" id="6_w44p3"]
+[ext_resource type="Resource" path="res://data/patterns/sig_the_timekeeper_sweep.tres" id="7_eysp3"]
+[ext_resource type="Resource" path="res://data/patterns/timekeeper_hands.tres" id="7_hq8al"]
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="8_eysp3"]
+[ext_resource type="Resource" path="res://data/patterns/sig_the_timekeeper_volley.tres" id="8_sipco"]
+
+[sub_resource type="Resource" id="Resource_mewyr"]
+script = ExtResource("1_asrav")
+id = &"the_timekeeper_lines"
+display_name = "Clocking In"
+kind = 3
+cast_time = 0.7
+interruptible = false
+
+[sub_resource type="Resource" id="Resource_w7jy0"]
+script = ExtResource("1_asrav")
+id = &"the_timekeeper_sweep"
+display_name = "Second Hand"
+kind = 3
+cast_time = 0.7
+interruptible = false
+
+[sub_resource type="Resource" id="Resource_38dn4"]
+script = ExtResource("1_asrav")
+id = &"the_timekeeper_volley"
+display_name = "Overtime"
+kind = 3
+cast_time = 0.7
+interruptible = false
+
+[sub_resource type="Resource" id="Resource_sipco"]
+script = ExtResource("8_eysp3")
+max_hp = 70000
+attack = 20
+defense = 20
+move_speed = 44.0
+crit_chance = 0.0
+
+[resource]
+script = ExtResource("6_w44p3")
+title = "The Timekeeper"
+phase_thresholds = PackedFloat32Array(0.66, 0.33)
+phase_attacks = Array[PackedStringArray]([PackedStringArray("fan", "lines", "spiral", "ring"), PackedStringArray("spiral", "lines", "fan", "sweep", "hazard", "ring", "fan"), PackedStringArray("fan", "lines", "spiral", "sweep", "hazard", "volley", "charge", "ring", "spiral")])
+phase_cooldowns = PackedFloat32Array(0.936, 0.792, 0.648)
+phase_speed_bonus = PackedFloat32Array(0, 0.2, 0.4)
+casts = Dictionary[StringName, ExtResource("1_asrav")]({
+&"hazard": ExtResource("4_w44p3"),
+&"lines": SubResource("Resource_mewyr"),
+&"ring": ExtResource("2_0y5m6"),
+&"spiral": ExtResource("3_0t6cg"),
+&"sweep": SubResource("Resource_w7jy0"),
+&"volley": SubResource("Resource_38dn4")
+})
+combo = PackedInt32Array(1, 2, 3)
+strafe = PackedFloat32Array(0, 0.45, 0.6)
+last_stand_below = 0.15
+armor_share = 0.5
+fan_pattern = ExtResource("3_5xjnx")
+ring_pattern = ExtResource("5_0t6cg")
+spiral_pattern = ExtResource("7_hq8al")
+extra_patterns = Dictionary[StringName, ExtResource("2_ebnpk")]({
+&"lines": ExtResource("6_hq8al"),
+&"sweep": ExtResource("7_eysp3"),
+&"volley": ExtResource("8_sipco")
+})
+slam_radius = 48.0
+slam_damage = 38
+charge_speed = 300.0
+charge_damage = 38
+hazard_count = 5
+hazard_radius = 22.0
+hazard_lasts = 1.6
+hazard_damage = 21
+hazard_spread = 80.0
+hazard_tint = Color(1, 0.5, 0.3, 1)
+hazard_region = Rect2(96, 7744, 32, 32)
+id = &"the_timekeeper"
+display_name = "The Timekeeper"
+roles = 5
+voice = &"stone"
+stats = SubResource("Resource_sipco")
+xp = 2170
+skill_xp_scale = 0.25
+level = 33
+loot_table = ExtResource("4_0y5m6")
+gold_min = 230
+gold_max = 380
+aggro_range = 400.0
+leash_range = 9999.0

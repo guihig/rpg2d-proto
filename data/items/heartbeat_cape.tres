@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_o1jjy"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_7m0c4"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_85wbf"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_fkbyv"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cbk2p"]
+atlas = ExtResource("2_7m0c4")
+region = Rect2(240, 3056, 16, 16)
+
+[sub_resource type="Resource" id="Resource_emhb0"]
+script = ExtResource("3_85wbf")
+stat = &"defense"
+flat = 25.0
+
+[sub_resource type="Resource" id="Resource_mlmm7"]
+script = ExtResource("3_85wbf")
+stat = &"max_hp"
+flat = 46.0
+
+[sub_resource type="Resource" id="Resource_jk83f"]
+script = ExtResource("3_85wbf")
+stat = &"crit_chance"
+flat = 0.027
+
+[resource]
+script = ExtResource("4_fkbyv")
+slot = 6
+modifiers = Array[ExtResource("3_85wbf")]([SubResource("Resource_emhb0"), SubResource("Resource_mlmm7"), SubResource("Resource_jk83f")])
+affix_pool = ExtResource("1_o1jjy")
+look = &"heartbeat_cape"
+tier = 5
+id = &"heartbeat_cape"
+display_name = "Heartbeat Cape"
+icon = SubResource("AtlasTexture_cbk2p")
+rarity = 3
+value = 750
+description = "Red and warm. It moves on its own, about once a breath."

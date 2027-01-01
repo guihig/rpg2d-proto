@@ -286,7 +286,7 @@ level = 7
 [node name="Camp17" type="Node2D" parent="World"]
 position = Vector2(2280.0, -120.0)
 script = ExtResource("camp")
-members = Array[PackedScene]([ExtResource("enemy_honeyguard"), ExtResource("enemy_honeyguard")])
+members = Array[PackedScene]([ExtResource("enemy_honeyguard"), ExtResource("enemy_honeyguard"), ExtResource("enemy_honeyguard")])
 level = 7
 
 [node name="Camp18" type="Node2D" parent="World"]
@@ -298,7 +298,7 @@ level = 8
 [node name="Camp19" type="Node2D" parent="World"]
 position = Vector2(2856.0, 40.0)
 script = ExtResource("camp")
-members = Array[PackedScene]([ExtResource("enemy_petalmoth"), ExtResource("enemy_petalmoth")])
+members = Array[PackedScene]([ExtResource("enemy_petalmoth"), ExtResource("enemy_petalmoth"), ExtResource("enemy_petalmoth")])
 level = 8
 
 [node name="Camp20" type="Node2D" parent="World"]
@@ -310,7 +310,7 @@ level = 8
 [node name="Camp21" type="Node2D" parent="World"]
 position = Vector2(2824.0, 616.0)
 script = ExtResource("camp")
-members = Array[PackedScene]([ExtResource("enemy_honeyguard"), ExtResource("enemy_honeyguard")])
+members = Array[PackedScene]([ExtResource("enemy_honeyguard"), ExtResource("enemy_honeyguard"), ExtResource("enemy_honeyguard")])
 level = 8
 
 [node name="Camp22" type="Node2D" parent="World"]
@@ -328,7 +328,7 @@ level = 9
 [node name="Camp24" type="Node2D" parent="World"]
 position = Vector2(3592.0, 168.0)
 script = ExtResource("camp")
-members = Array[PackedScene]([ExtResource("enemy_petalmoth"), ExtResource("enemy_rosemantis")])
+members = Array[PackedScene]([ExtResource("enemy_petalmoth"), ExtResource("enemy_rosemantis"), ExtResource("enemy_petalmoth")])
 level = 9
 
 [node name="Camp25" type="Node2D" parent="World"]
@@ -346,7 +346,7 @@ level = 10
 [node name="Camp27" type="Node2D" parent="World"]
 position = Vector2(3080.0, 776.0)
 script = ExtResource("camp")
-members = Array[PackedScene]([ExtResource("enemy_rosemantis"), ExtResource("enemy_petalmoth")])
+members = Array[PackedScene]([ExtResource("enemy_rosemantis"), ExtResource("enemy_petalmoth"), ExtResource("enemy_rosemantis")])
 level = 10
 
 [node name="Camp28" type="Node2D" parent="World"]
@@ -418,7 +418,7 @@ level = 13
 [node name="Camp39" type="Node2D" parent="World"]
 position = Vector2(1864.0, -1784.0)
 script = ExtResource("camp")
-members = Array[PackedScene]([ExtResource("enemy_stormquill"), ExtResource("enemy_stormquill")])
+members = Array[PackedScene]([ExtResource("enemy_stormquill"), ExtResource("enemy_stormquill"), ExtResource("enemy_stormquill")])
 level = 13
 
 [node name="Camp40" type="Node2D" parent="World"]
@@ -430,13 +430,13 @@ level = 13
 [node name="Camp41" type="Node2D" parent="World"]
 position = Vector2(1768.0, -1400.0)
 script = ExtResource("camp")
-members = Array[PackedScene]([ExtResource("enemy_stormquill"), ExtResource("enemy_idolcat")])
+members = Array[PackedScene]([ExtResource("enemy_stormquill"), ExtResource("enemy_idolcat"), ExtResource("enemy_stormquill")])
 level = 13
 
 [node name="Camp42" type="Node2D" parent="World"]
 position = Vector2(1224.0, -1336.0)
 script = ExtResource("camp")
-members = Array[PackedScene]([ExtResource("enemy_stormquill"), ExtResource("enemy_stormquill")])
+members = Array[PackedScene]([ExtResource("enemy_stormquill"), ExtResource("enemy_stormquill"), ExtResource("enemy_stormquill")])
 level = 14
 
 [node name="Camp43" type="Node2D" parent="World"]
@@ -448,19 +448,19 @@ level = 14
 [node name="Camp44" type="Node2D" parent="World"]
 position = Vector2(968.0, -1720.0)
 script = ExtResource("camp")
-members = Array[PackedScene]([ExtResource("enemy_sparktoad"), ExtResource("enemy_stormquill")])
+members = Array[PackedScene]([ExtResource("enemy_sparktoad"), ExtResource("enemy_stormquill"), ExtResource("enemy_sparktoad")])
 level = 14
 
 [node name="Camp45" type="Node2D" parent="World"]
 position = Vector2(776.0, -1080.0)
 script = ExtResource("camp")
-members = Array[PackedScene]([ExtResource("enemy_stormquill"), ExtResource("enemy_stormquill")])
+members = Array[PackedScene]([ExtResource("enemy_stormquill"), ExtResource("enemy_stormquill"), ExtResource("enemy_stormquill")])
 level = 14
 
 [node name="Camp46" type="Node2D" parent="World"]
 position = Vector2(616.0, -1336.0)
 script = ExtResource("camp")
-members = Array[PackedScene]([ExtResource("enemy_sparktoad"), ExtResource("enemy_sparktoad")])
+members = Array[PackedScene]([ExtResource("enemy_sparktoad"), ExtResource("enemy_sparktoad"), ExtResource("enemy_sparktoad")])
 level = 15
 
 [node name="Camp47" type="Node2D" parent="World"]
@@ -472,25 +472,25 @@ level = 15
 [node name="Camp48" type="Node2D" parent="World"]
 position = Vector2(328.0, -1656.0)
 script = ExtResource("camp")
-members = Array[PackedScene]([ExtResource("enemy_stormquill"), ExtResource("enemy_sparktoad")])
+members = Array[PackedScene]([ExtResource("enemy_stormquill"), ExtResource("enemy_sparktoad"), ExtResource("enemy_stormquill")])
 level = 15
 
 [node name="Camp49" type="Node2D" parent="World"]
 position = Vector2(104.0, -1816.0)
 script = ExtResource("camp")
-members = Array[PackedScene]([ExtResource("enemy_rootwarden"), ExtResource("enemy_stormquill")])
+members = Array[PackedScene]([ExtResource("enemy_rootwarden"), ExtResource("enemy_stormquill"), ExtResource("enemy_rootwarden")])
 level = 15
 
 [node name="Camp50" type="Node2D" parent="World"]
 position = Vector2(72.0, -1048.0)
 script = ExtResource("camp")
-members = Array[PackedScene]([ExtResource("enemy_sparktoad"), ExtResource("enemy_stormquill")])
+members = Array[PackedScene]([ExtResource("enemy_sparktoad"), ExtResource("enemy_stormquill"), ExtResource("enemy_sparktoad")])
 level = 15
 
 [node name="Camp51" type="Node2D" parent="World"]
 position = Vector2(-216.0, -1208.0)
 script = ExtResource("camp")
-members = Array[PackedScene]([ExtResource("enemy_rootwarden"), ExtResource("enemy_sparktoad")])
+members = Array[PackedScene]([ExtResource("enemy_rootwarden"), ExtResource("enemy_sparktoad"), ExtResource("enemy_rootwarden")])
 level = 16
 
 [node name="Camp52" type="Node2D" parent="World"]
@@ -651,7 +651,7 @@ title = "The Great Corolla"
 position = Vector2(3368.0, 424.0)
 script = ExtResource("landmark")
 id = &"honeyed_door"
-title = "The Honeyed Door"
+title = "Honeyed Door"
 
 [node name="Softstep" type="Node2D" parent="World"]
 position = Vector2(2600.0, -1368.0)
@@ -681,7 +681,7 @@ title = "The Struck Giant"
 position = Vector2(8.0, -1336.0)
 script = ExtResource("landmark")
 id = &"the_rootvault"
-title = "The Rootvault"
+title = "Rootvault"
 
 [node name="Light1" type="PointLight2D" parent="World"]
 position = Vector2(216.0, 232.0)
@@ -1169,18 +1169,20 @@ position = Vector2(3368.0, 392.0)
 target_scene = "res://src/world/dungeons/hive.tscn"
 target_spawn = &"FromHub"
 prompt = "Enter"
-title = "The Honeyed Door"
+title = "Honeyed Door"
 behind = false
 texture = SubResource("tex_HiveEntrance")
+instance_levels = Vector2i(9, 10)
 
 [node name="VaultEntrance" parent="World" instance=ExtResource("gate")]
 position = Vector2(8.0, -1368.0)
 target_scene = "res://src/world/dungeons/vault.tscn"
 target_spawn = &"FromHub"
 prompt = "Enter"
-title = "The Rootvault"
+title = "Rootvault"
 behind = false
 texture = SubResource("tex_VaultEntrance")
+instance_levels = Vector2i(15, 16)
 
 [node name="Ferry" parent="World" instance=ExtResource("gate")]
 position = Vector2(-232.0, 152.0)

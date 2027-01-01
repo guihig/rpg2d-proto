@@ -1,0 +1,27 @@
+# The armor of the Brass Reach's dungeons worn (GearLooksWorks): the Assembly's and the
+# Firebox's two sets each.
+# Format: see body.txt; "all" and "from=" as in gear_loot.txt.
+
+@ head_gear.pressguard_helm all from=head_gear.boilerplate_helm swap=43,32,21,1K,qY,ry,Ry
+
+@ shoulders.pressguard_pauldrons all from=shoulders.iron_pauldrons swap=21,32,43,54
+
+@ torso.pressguard_plate all from=torso.squire_mail swap=32,43,54,21,Ry,qY,rn,Yz,zw
+
+@ head_gear.blueprint_hood all from=head_gear.shadow_hood swap=1b,2B,3c
+
+@ mantle.blueprint_mantle all from=mantle.moss_mantle swap=hc,GB,gb
+
+@ torso.blueprint_robe all from=torso.apprentice_robe swap=Yw,yA
+
+@ head_gear.firedoor_helm all from=head_gear.boilerplate_helm swap=4K,31,22,13,qR,yq,Yq
+
+@ shoulders.firedoor_pauldrons all from=shoulders.iron_pauldrons swap=4K,31,22,13
+
+@ torso.firedoor_plate all from=torso.squire_mail swap=5K,41,32,23,Rq,yr,ny
+
+@ head_gear.smokeweave_circlet all from=head_gear.shadow_hood swap=12,23,34
+
+@ mantle.smokeweave_mantle all from=mantle.moss_mantle swap=h2,G3,g4
+
+@ torso.smokeweave_robe all from=torso.apprentice_robe swap=Yq,yR

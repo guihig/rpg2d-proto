@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="SpellData" format=3]
+
+[ext_resource type="Resource" path="res://data/patterns/whistle_peep.tres" id="1_7t2rk"]
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="2_bj6h0"]
+
+[resource]
+script = ExtResource("2_bj6h0")
+id = &"peep"
+display_name = "Peep"
+cast_time = 1.0
+pattern = ExtResource("1_7t2rk")
+power = 2.2
+density = 1.35

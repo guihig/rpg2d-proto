@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_4qhvn"]
+[ext_resource type="Resource" path="res://data/items/skyiron_bar.tres" id="2_wjcou"]
+[ext_resource type="Resource" path="res://data/items/skystone.tres" id="3_b3rld"]
+[ext_resource type="Resource" path="res://data/items/zephyrite_bar.tres" id="4_wiqoo"]
+[ext_resource type="Resource" path="res://data/items/anvil_cloud.tres" id="5_fyfh2"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_wlugq"]
+
+[sub_resource type="Resource" id="Resource_7rgih"]
+script = ExtResource("1_4qhvn")
+item = ExtResource("2_wjcou")
+count = 4
+
+[sub_resource type="Resource" id="Resource_vf0ht"]
+script = ExtResource("1_4qhvn")
+item = ExtResource("3_b3rld")
+count = 6
+
+[sub_resource type="Resource" id="Resource_6rpl8"]
+script = ExtResource("1_4qhvn")
+item = ExtResource("4_wiqoo")
+
+[resource]
+script = ExtResource("6_wlugq")
+id = &"sky_anvil_cloud"
+output = ExtResource("5_fyfh2")
+ingredients = Array[ExtResource("1_4qhvn")]([SubResource("Resource_7rgih"), SubResource("Resource_vf0ht"), SubResource("Resource_6rpl8")])
+gold_cost = 6800
+skill_level = 43
+xp = 6600

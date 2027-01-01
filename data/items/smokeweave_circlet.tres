@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_j4vnt"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_5wkp8"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_33m0k"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_qwr01"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u5oqo"]
+atlas = ExtResource("2_5wkp8")
+region = Rect2(192, 7648, 16, 16)
+
+[sub_resource type="Resource" id="Resource_xuio1"]
+script = ExtResource("3_33m0k")
+stat = &"magic"
+flat = 16.0
+
+[sub_resource type="Resource" id="Resource_o7xm4"]
+script = ExtResource("3_33m0k")
+stat = &"defense"
+flat = 12.0
+
+[sub_resource type="Resource" id="Resource_thpul"]
+script = ExtResource("3_33m0k")
+stat = &"max_mp"
+flat = 42.0
+
+[resource]
+script = ExtResource("4_qwr01")
+slot = 3
+modifiers = Array[ExtResource("3_33m0k")]([SubResource("Resource_xuio1"), SubResource("Resource_o7xm4"), SubResource("Resource_thpul")])
+affix_pool = ExtResource("1_j4vnt")
+look = &"smokeweave_circlet"
+set_id = &"smokeweave"
+tier = 5
+dropped_by = "the Bellows"
+id = &"smokeweave_circlet"
+display_name = "Smokeweave Circlet"
+icon = SubResource("AtlasTexture_u5oqo")
+rarity = 3
+value = 750
+description = "A band of grey cloth that never quite stops smoking. It smells of a good fire."

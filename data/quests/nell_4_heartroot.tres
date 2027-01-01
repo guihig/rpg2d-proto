@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_vqvpa"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_sauug"]
+[ext_resource type="Resource" path="res://data/items/heartbeat_draught.tres" id="3_g4e48"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="4_lgecd"]
+
+[sub_resource type="Resource" id="Resource_ywnq1"]
+script = ExtResource("1_vqvpa")
+kind = 1
+target = &"heartroot"
+count = 5
+label = "Heartroot"
+
+[resource]
+script = ExtResource("4_lgecd")
+id = &"nell_4_heartroot"
+title = "It Beats"
+giver = "Herbwife Nell"
+objectives = Array[ExtResource("1_vqvpa")]([SubResource("Resource_ywnq1")])
+requires = Array[StringName]([&"nell_3_browmoss"])
+offer_lines = PackedStringArray("Heartroot. It grows in the red ground over the heart, and it beats.", "A draught of it and your own heart keeps time with the giant\'s. That\'s strong.", "Five, Herbalism 37. Pull it up gently; it doesn\'t like to stop.")
+reminder_lines = PackedStringArray("Five heartroot from Heartpit, far to the southeast. Herbalism 37.")
+complete_lines = PackedStringArray("There. Feel it? Once a day, the giant\'s. Now once a breath, yours. Drink carefully.")
+reward_gold = 1900
+reward_xp = 6000
+reward_items = Array[ExtResource("2_sauug")]([ExtResource("3_g4e48")])
+reward_gear_rarity = 3
+reward_gear_tier = 5

@@ -85,13 +85,18 @@ Warrior and Rogue skills cost no mana (their pools are tiny); cooldowns gate the
   (sentinels) basic attacks, most of them 6–7. In the Amberlands it is 8–12, and 18 for a colossus.
 - Heavy boss blows show a shielded cast bar: dodge them, they can't be interrupted. A boss
   whose cast is broken stands open for 1.2 s.
-- Bosses: 2–3 phases with telegraphed patterns.
+- Bosses: 2–3 phases with telegraphed patterns, fought like a bullet hell: dense patterns that
+  always leave a way through (a wall has a door, mines hang before they turn, a leap marks where
+  it lands), three signature attacks each (one more per phase), attacks chained in later phases,
+  circling you while they shoot, and a quicker last stand below 15%. Their hits meet half your
+  armor. Heavy signature shots wear a dark ring: a swing can't cut them.
 - Melee against bullets: a slash cuts enemy bullets inside its arc (24 px, during most of
   the swing), a charged spin cuts all around. Kiting enemies back off at 60% speed, so a
   melee hero can catch them.
 
 ## Loot
-- Rarity tiers: Common, Uncommon, Rare, Epic, Legendary. Legendary gear has a power of its own
+- Rarity tiers: Common, Uncommon, Rare, Epic, Legendary. An epic or legendary drops from under 1% of
+  kills (elites included); bosses drop from their own lists. Legendary gear has a power of its own
   (one or two weapons and two armor pieces per class) and only drops; Echoes are legendary too.
 - Sets: a class's legendaries are one set (2 pieces keep you alive, 3 feed how it fights).
 - Weighted loot tables per enemy/boss with sub-tables. Drops bias toward your class (~70%).

@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="SpellData" format=3]
+
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="1_y1k3c"]
+
+[resource]
+script = ExtResource("1_y1k3c")
+id = &"old_nightmare_spiral"
+display_name = "Whisper"
+kind = 3
+cast_time = 1.6
+power = 1.8
+density = 1.35
+extra = 1

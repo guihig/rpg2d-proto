@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_7dkv2"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_xp7y5"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_jsytt"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_61f8p"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5txbk"]
+atlas = ExtResource("2_xp7y5")
+region = Rect2(496, 7568, 16, 16)
+
+[sub_resource type="Resource" id="Resource_gpmpi"]
+script = ExtResource("3_jsytt")
+stat = &"magic"
+flat = 85.0
+
+[sub_resource type="Resource" id="Resource_yuboa"]
+script = ExtResource("3_jsytt")
+stat = &"defense"
+flat = 37.0
+
+[sub_resource type="Resource" id="Resource_kwpy4"]
+script = ExtResource("3_jsytt")
+stat = &"max_hp"
+flat = 68.0
+
+[resource]
+script = ExtResource("4_61f8p")
+weapon_type = &"totem"
+modifiers = Array[ExtResource("3_jsytt")]([SubResource("Resource_gpmpi"), SubResource("Resource_yuboa"), SubResource("Resource_kwpy4")])
+affix_pool = ExtResource("1_7dkv2")
+tier = 6
+id = &"weathercock"
+display_name = "Weathercock"
+icon = SubResource("AtlasTexture_5txbk")
+rarity = 3
+value = 900
+description = "A golden cock off the top of the Rod. It crows before lightning."

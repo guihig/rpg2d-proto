@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ZoneData" format=3]
+
+[ext_resource type="Script" path="res://src/world/overworld/zone_data.gd" id="1_eukqe"]
+
+[resource]
+script = ExtResource("1_eukqe")
+id = &"zenith"
+display_name = "Zenith"
+hearts = PackedVector3Array(160, -80, 38, 196, -80, 26, 126, -80, 24)
+label = Vector2i(160, -100)
+level_min = 43
+level_max = 46
+tint = Color(1, 0.97, 0.86, 1)
+clouds = 1.0

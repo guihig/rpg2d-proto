@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="SpellData" format=3]
+
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="1_hgj5s"]
+
+[resource]
+script = ExtResource("1_hgj5s")
+id = &"the_forgotten_slam"
+display_name = "Strike"
+kind = 3
+cast_time = 0.75
+interruptible = false

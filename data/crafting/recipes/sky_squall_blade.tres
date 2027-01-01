@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_v6g3x"]
+[ext_resource type="Resource" path="res://data/items/skyiron_bar.tres" id="2_qsyjw"]
+[ext_resource type="Resource" path="res://data/items/skystone.tres" id="3_o3fm5"]
+[ext_resource type="Resource" path="res://data/items/zephyrite_bar.tres" id="4_nmva6"]
+[ext_resource type="Resource" path="res://data/items/squall_blade.tres" id="5_bpxdw"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_hopqx"]
+
+[sub_resource type="Resource" id="Resource_brlog"]
+script = ExtResource("1_v6g3x")
+item = ExtResource("2_qsyjw")
+count = 4
+
+[sub_resource type="Resource" id="Resource_g3u53"]
+script = ExtResource("1_v6g3x")
+item = ExtResource("3_o3fm5")
+count = 6
+
+[sub_resource type="Resource" id="Resource_cbxot"]
+script = ExtResource("1_v6g3x")
+item = ExtResource("4_nmva6")
+
+[resource]
+script = ExtResource("6_hopqx")
+id = &"sky_squall_blade"
+output = ExtResource("5_bpxdw")
+ingredients = Array[ExtResource("1_v6g3x")]([SubResource("Resource_brlog"), SubResource("Resource_g3u53"), SubResource("Resource_cbxot")])
+gold_cost = 6800
+skill_level = 43
+xp = 6600

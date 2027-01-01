@@ -2,20 +2,47 @@
 
 [ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="1_pdy02"]
 [ext_resource type="Resource" path="res://data/spells/maiden_prow_spiral.tres" id="2_2gayi"]
-[ext_resource type="Resource" path="res://data/patterns/maiden_verse.tres" id="2_e1av5"]
-[ext_resource type="Resource" path="res://data/loot_tables/maiden_prow.tres" id="3_66vb3"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_e1av5"]
+[ext_resource type="Resource" path="res://data/patterns/maiden_verse.tres" id="3_66vb3"]
 [ext_resource type="Resource" path="res://data/spells/maiden_prow_hazard.tres" id="3_h3827"]
-[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="4_2gayi"]
+[ext_resource type="Resource" path="res://data/loot_tables/maiden_prow.tres" id="4_2gayi"]
 [ext_resource type="Resource" path="res://data/spells/maiden_prow_slam.tres" id="4_mi870"]
 [ext_resource type="Resource" path="res://data/patterns/maiden_wake.tres" id="5_h3827"]
 [ext_resource type="Script" path="res://src/entities/enemies/boss/boss_data.gd" id="6_mi870"]
+[ext_resource type="Resource" path="res://data/patterns/sig_maiden_prow_sweep.tres" id="6_scy56"]
+[ext_resource type="Resource" path="res://data/patterns/sig_maiden_prow_wall.tres" id="7_c5l6u"]
 [ext_resource type="Resource" path="res://data/patterns/maiden_song.tres" id="7_scy56"]
 [ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="8_c5l6u"]
+[ext_resource type="Resource" path="res://data/patterns/sig_maiden_prow_lines.tres" id="8_j8301"]
+
+[sub_resource type="Resource" id="Resource_mu0ed"]
+script = ExtResource("1_pdy02")
+id = &"maiden_prow_sweep"
+display_name = "Bow Wave"
+kind = 3
+cast_time = 0.7
+interruptible = false
+
+[sub_resource type="Resource" id="Resource_xacvu"]
+script = ExtResource("1_pdy02")
+id = &"maiden_prow_wall"
+display_name = "Figurehead Ring"
+kind = 3
+cast_time = 0.7
+interruptible = false
+
+[sub_resource type="Resource" id="Resource_7e517"]
+script = ExtResource("1_pdy02")
+id = &"maiden_prow_lines"
+display_name = "Oar Ranks"
+kind = 3
+cast_time = 0.7
+interruptible = false
 
 [sub_resource type="Resource" id="Resource_j8301"]
 script = ExtResource("8_c5l6u")
 max_hp = 7200
-attack = 6
+attack = 7
 defense = 7
 move_speed = 22.0
 crit_chance = 0.0
@@ -24,17 +51,29 @@ crit_chance = 0.0
 script = ExtResource("6_mi870")
 title = "The Maiden Prow"
 phase_thresholds = PackedFloat32Array(0.66, 0.33)
-phase_attacks = Array[PackedStringArray]([PackedStringArray("fan", "hazard", "slam", "fan"), PackedStringArray("spiral", "hazard", "fan", "ring", "slam"), PackedStringArray("spiral", "hazard", "ring", "charge", "hazard", "fan")])
-phase_cooldowns = PackedFloat32Array(1.3, 1.05, 0.9)
+phase_attacks = Array[PackedStringArray]([PackedStringArray("fan", "sweep", "hazard", "slam", "fan"), PackedStringArray("spiral", "sweep", "hazard", "wall", "fan", "ring", "slam"), PackedStringArray("spiral", "sweep", "hazard", "wall", "ring", "lines", "charge", "hazard", "fan")])
+phase_cooldowns = PackedFloat32Array(0.936, 0.756, 0.648)
 phase_speed_bonus = PackedFloat32Array(0, 0.1, 0.4)
 casts = Dictionary[StringName, ExtResource("1_pdy02")]({
 &"hazard": ExtResource("3_h3827"),
+&"lines": SubResource("Resource_7e517"),
 &"slam": ExtResource("4_mi870"),
-&"spiral": ExtResource("2_2gayi")
+&"spiral": ExtResource("2_2gayi"),
+&"sweep": SubResource("Resource_mu0ed"),
+&"wall": SubResource("Resource_xacvu")
 })
-fan_pattern = ExtResource("2_e1av5")
+combo = PackedInt32Array(1, 2, 3)
+strafe = PackedFloat32Array(0, 0.45, 0.6)
+last_stand_below = 0.15
+armor_share = 0.5
+fan_pattern = ExtResource("3_66vb3")
 ring_pattern = ExtResource("5_h3827")
 spiral_pattern = ExtResource("7_scy56")
+extra_patterns = Dictionary[StringName, ExtResource("2_e1av5")]({
+&"lines": ExtResource("8_j8301"),
+&"sweep": ExtResource("6_scy56"),
+&"wall": ExtResource("7_c5l6u")
+})
 slam_radius = 44.0
 slam_damage = 16
 slam_windup = 0.85
@@ -45,6 +84,7 @@ hazard_count = 4
 hazard_lasts = 4.0
 hazard_slow = 0.45
 hazard_damage = 8
+hit_scale = 0.7150000000000001
 hazard_spread = 70.0
 hazard_tint = Color(0.5, 0.75, 1, 1)
 id = &"maiden_prow"
@@ -55,7 +95,7 @@ stats = SubResource("Resource_j8301")
 xp = 420
 skill_xp_scale = 0.25
 level = 11
-loot_table = ExtResource("3_66vb3")
+loot_table = ExtResource("4_2gayi")
 gold_min = 60
 gold_max = 110
 aggro_range = 400.0

@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Resource" path="res://data/loot_tables/windwright.tres" id="1_t0far"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_nbhog"]
+[ext_resource type="Script" path="res://src/entities/enemies/enemy_data.gd" id="3_huqyu"]
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="4_r5du2"]
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="5_heyg3"]
+[ext_resource type="Resource" path="res://data/spells/retie.tres" id="5_r5du2"]
+[ext_resource type="Resource" path="res://data/spells/gusts.tres" id="6_heyg3"]
+[ext_resource type="Resource" path="res://data/spells/wright_chip.tres" id="7_vsf3a"]
+
+[sub_resource type="Resource" id="Resource_vsf3a"]
+script = ExtResource("5_heyg3")
+max_hp = 1376
+attack = 26
+defense = 16
+move_speed = 42.0
+crit_chance = 0.0
+
+[resource]
+script = ExtResource("3_huqyu")
+id = &"windwright"
+display_name = "Windwright"
+roles = 4
+voice = &"folk"
+stats = SubResource("Resource_vsf3a")
+xp = 186
+skill_xp_scale = 0.1
+level = 35
+loot_table = ExtResource("1_t0far")
+gold_min = 37
+gold_max = 68
+gold_chance = 0.6
+aggro_range = 160.0
+leash_range = 265.0
+attack_range = 148.0
+attack_cooldown = 1.5
+preferred_distance = 102.0
+spells = Array[ExtResource("4_r5du2")]([ExtResource("5_r5du2"), ExtResource("6_heyg3"), ExtResource("7_vsf3a")])

@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_otnsf"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_4stop"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_s3c27"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_4b0x1"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_355dj"]
+atlas = ExtResource("2_4stop")
+region = Rect2(224, 7328, 16, 16)
+
+[sub_resource type="Resource" id="Resource_h5owl"]
+script = ExtResource("3_s3c27")
+stat = &"magic"
+flat = 8.0
+
+[sub_resource type="Resource" id="Resource_qotk8"]
+script = ExtResource("3_s3c27")
+stat = &"defense"
+flat = 13.0
+
+[sub_resource type="Resource" id="Resource_qe73c"]
+script = ExtResource("3_s3c27")
+stat = &"move_speed"
+percent = 0.05
+
+[resource]
+script = ExtResource("4_4b0x1")
+slot = 8
+modifiers = Array[ExtResource("3_s3c27")]([SubResource("Resource_h5owl"), SubResource("Resource_qotk8"), SubResource("Resource_qe73c")])
+affix_pool = ExtResource("1_otnsf")
+look = &"wickweave_slippers"
+set_id = &"wickweave"
+tier = 4
+dropped_by = "the Shutter"
+id = &"wickweave_slippers"
+display_name = "Wickweave Slippers"
+icon = SubResource("AtlasTexture_355dj")
+rarity = 3
+value = 600
+description = "For the night shift. They make no sound on the stair at all."

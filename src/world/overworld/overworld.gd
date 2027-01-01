@@ -12,13 +12,13 @@ extends Level
 const SAVED_SPAWN: StringName = &"Saved"
 ## How fast the outdoor light follows the regions around you (per second).
 const TINT_SPEED: float = 1.2
+## The middle of the hero's body from its feet, for the clearing in the fog.
+const HERO_MIDDLE: Vector2 = Vector2(0, -10)
 ## How much more of another region than the current one must be around you
 ## before the name changes (so walking along a border doesn't flicker).
 const NAME_MARGIN: float = 0.15
 const NIGHT_TEXT: String = "Night falls · enemies grow bolder"
 const DAWN_TEXT: String = "Day breaks"
-## Where the day never comes (ZoneData.dark).
-const SUNLESS_TEXT: String = "Somewhere else, it is morning"
 
 ## Which land this is (Lands).
 @export var land: StringName = Lands.HOME
@@ -35,13 +35,15 @@ var region_tint: Color = Color.WHITE
 var region_fog: float = 0.0
 var region_snow: float = 0.0
 var region_sea: float = 0.0
-var region_dark: float = 0.0
+var region_clouds: float = 0.0
+var region_dusk: float = 0.0
 var _regions: RegionField
 var _banner: ZoneBanner
 var _tint: CanvasModulate
 var _fog: ZoneFog
 var _snow: ZoneSnow
 var _sea: ZoneSea
+var _clouds: ZoneClouds
 var _day_night: DayNight
 
 @onready var _merchant: Npc = $World/Merchant
@@ -84,6 +86,9 @@ func _ready() -> void:
 	_sea = ZoneSea.new()
 	_sea.name = "ZoneSea"
 	add_child(_sea)
+	_clouds = ZoneClouds.new()
+	_clouds.name = "ZoneClouds"
+	add_child(_clouds)
 	_day_night = DayNight.new()
 	_day_night.name = "DayNight"
 	add_child(_day_night)
@@ -106,9 +111,8 @@ func _ready() -> void:
 	_scatter_wood()
 	_open_camp(character)
 	_update_zone()
+	_day_night.update()
 	if zone != null:
-		_day_night.gloom = region_dark
-		_day_night.update()
 		_tint.color = light_color()
 		_fog.target = region_fog
 		_fog.settle()
@@ -116,20 +120,29 @@ func _ready() -> void:
 		_snow.settle()
 		_sea.target = region_sea
 		_sea.settle()
+		_clouds.target = region_clouds
+		_clouds.settle()
+
+
+## Dungeons and the house keep their own light: no rim from out here.
+func _exit_tree() -> void:
+	HitFeedback.rim = 0.0
 
 
 func _physics_process(delta: float) -> void:
 	if zone != null:
-		_day_night.gloom = region_dark
 		_tint.color = _tint.color.lerp(light_color(), minf(1.0, delta * TINT_SPEED))
+		HitFeedback.set_rim(get_tree(), HitFeedback.rim_for(_tint.color), _tint.color)
 		_fog.target = region_fog
 		_snow.target = region_snow
 		_sea.target = region_sea
+		_clouds.target = region_clouds
 	var view: Vector2 = get_viewport().get_visible_rect().size
 	var corner: Vector2 = player.camera.get_screen_center_position() - view / 2.0
-	_fog.follow(corner, delta)
+	_fog.follow(corner, delta, player.global_position + HERO_MIDDLE - corner)
 	_snow.follow(corner, delta)
 	_sea.follow(corner, _day_night.daylight(), delta)
+	_clouds.follow(corner, _day_night.daylight(), delta)
 	if player.health.is_dead():
 		return
 	var character: Character = GameState.ensure_character()
@@ -264,8 +277,7 @@ func _lay(wood: GatherNode, at: Vector2) -> void:
 
 
 func _on_night_changed(night: bool) -> void:
-	var dawn: String = SUNLESS_TEXT if region_dark > 0.5 else DAWN_TEXT
-	_banner.show_text(NIGHT_TEXT if night else dawn)
+	_banner.show_text(NIGHT_TEXT if night else DAWN_TEXT)
 
 
 func _update_zone() -> void:
@@ -275,7 +287,8 @@ func _update_zone() -> void:
 	region_fog = 0.0
 	region_snow = 0.0
 	region_sea = 0.0
-	region_dark = 0.0
+	region_clouds = 0.0
+	region_dusk = 0.0
 	var best: int = 0
 	var here: float = 0.0
 	for i: int in shares.size():
@@ -284,12 +297,15 @@ func _update_zone() -> void:
 		region_fog += region.fog * shares[i]
 		region_snow += region.snow * shares[i]
 		region_sea += region.sea * shares[i]
-		region_dark += region.dark * shares[i]
+		region_clouds += region.clouds * shares[i]
+		region_dusk += region.dusk * shares[i]
 		if shares[i] > shares[best]:
 			best = i
 		if region == zone:
 			here = shares[i]
 	region_tint.a = 1.0
+	if _day_night != null:
+		_day_night.dusk = region_dusk
 	var now: ZoneData = _town_at(at)
 	if now == null:
 		if here > 0.0 and shares[best] < here + NAME_MARGIN:

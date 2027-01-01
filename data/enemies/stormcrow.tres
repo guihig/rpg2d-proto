@@ -1,0 +1,37 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Resource" path="res://data/loot_tables/stormcrow.tres" id="1_mmyh7"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_vuy81"]
+[ext_resource type="Script" path="res://src/entities/enemies/enemy_data.gd" id="3_1pcxi"]
+[ext_resource type="Resource" path="res://data/patterns/stormcrow_crack.tres" id="3_vuy81"]
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="4_ls3uv"]
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="5_dy8jw"]
+
+[sub_resource type="Resource" id="Resource_3jq1v"]
+script = ExtResource("5_dy8jw")
+max_hp = 1658
+attack = 30
+defense = 16
+move_speed = 60.0
+crit_chance = 0.0
+
+[resource]
+script = ExtResource("3_1pcxi")
+id = &"stormcrow"
+display_name = "Stormcrow"
+roles = 2
+voice = &"bat"
+stats = SubResource("Resource_3jq1v")
+xp = 204
+skill_xp_scale = 0.1
+level = 40
+loot_table = ExtResource("1_mmyh7")
+gold_min = 41
+gold_max = 73
+gold_chance = 0.5
+aggro_range = 170.0
+leash_range = 280.0
+attack_range = 150.0
+attack_cooldown = 1.7
+preferred_distance = 104.0
+patterns = Array[ExtResource("2_vuy81")]([ExtResource("3_vuy81")])

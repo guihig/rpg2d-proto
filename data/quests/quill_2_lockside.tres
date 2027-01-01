@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_xqfe1"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_q4j0k"]
+[ext_resource type="Resource" path="res://data/items/pearl_cordial.tres" id="3_s2q80"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="4_eqwc5"]
+
+[sub_resource type="Resource" id="Resource_wnd33"]
+script = ExtResource("1_xqfe1")
+kind = 2
+target = &"lockside"
+label = "Reach Lockside"
+
+[resource]
+script = ExtResource("4_eqwc5")
+id = &"quill_2_lockside"
+title = "Up the Cut"
+giver = "Harbormaster Quill"
+objectives = Array[ExtResource("1_xqfe1")]([SubResource("Resource_wnd33")])
+requires = Array[StringName]([&"quill_1_coglings"])
+offer_lines = PackedStringArray("Odo keeps the locks up the Long Cut. Kept, I should say. They keep themselves.", "He hasn\'t sent the boat down in three days. The locks still open on time. Odd.", "Follow the Harbor Road east to Lockside. See that he\'s well.")
+reminder_lines = PackedStringArray("East along the Harbor Road to Lockside, on the Long Cut.")
+complete_lines = PackedStringArray("He\'s fine? He\'s just watching them? ...Well. Somebody should, I suppose.")
+reward_gold = 700
+reward_xp = 2600
+reward_items = Array[ExtResource("2_q4j0k")]([ExtResource("3_s2q80")])
+reward_gear_tier = 4

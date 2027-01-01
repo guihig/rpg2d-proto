@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="RecipeBook" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="1_g8uu7"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/giant_brew_steam_tonic.tres" id="2_v3858"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/giant_brew_marrow_tonic.tres" id="3_v6o10"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/giant_brew_boiler_draught.tres" id="4_hgmmd"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/giant_brew_heartbeat_draught.tres" id="5_yb26n"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_book.gd" id="6_dek02"]
+
+[resource]
+script = ExtResource("6_dek02")
+id = &"giant_cauldron"
+display_name = "Herbwife Nell's Cauldron"
+skill = &"alchemy"
+greeting = "Stir it slow. Things that grow on a giant don't like to be hurried."
+recipes = Array[ExtResource("1_g8uu7")]([ExtResource("2_v3858"), ExtResource("3_v6o10"), ExtResource("4_hgmmd"), ExtResource("5_yb26n")])

@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="FishingData" format=3]
+
+[ext_resource type="Resource" path="res://data/items/delvers_pack.tres" id="1_s3w7f"]
+[ext_resource type="Resource" path="res://data/items/sunstone.tres" id="2_qb8xi"]
+[ext_resource type="Resource" path="res://data/items/glass_eel.tres" id="3_i2m8m"]
+[ext_resource type="Script" path="res://src/items/fishing/fish_kind.gd" id="4_lq84n"]
+[ext_resource type="Script" path="res://src/items/fishing/fishing_data.gd" id="5_vd55i"]
+
+[resource]
+script = ExtResource("5_vd55i")
+fight_chance = 1.0
+strength = 2.4
+big_yield = 1
+gold = Vector2i(100, 210)
+bag = ExtResource("1_s3w7f")
+id = &"fish_glasseel"
+display_name = "Glass Eel"
+verb = "Fish"
+item = ExtResource("3_i2m8m")
+max_yield = 1
+skill = &"fishing"
+skill_level = 28
+xp = 430
+tool = &"rod"
+gem = ExtResource("2_qb8xi")

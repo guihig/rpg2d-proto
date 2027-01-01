@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="GatherData" format=3]
+
+[ext_resource type="Resource" path="res://data/items/stone.tres" id="1_nvn22"]
+[ext_resource type="Resource" path="res://data/items/spinel.tres" id="1_ob7uh"]
+[ext_resource type="Resource" path="res://data/items/obdurite_ore.tres" id="2_nvn22"]
+[ext_resource type="Script" path="res://src/items/gathering/gather_data.gd" id="3_7ewtj"]
+
+[resource]
+script = ExtResource("3_7ewtj")
+id = &"obdurite_vein"
+display_name = "Obdurite Vein"
+verb = "Mine"
+item = ExtResource("2_nvn22")
+skill = &"mining"
+skill_level = 33
+xp = 620
+respawn_time = 180.0
+work_time = 1.5
+tool = &"pickaxe"
+gem = ExtResource("1_ob7uh")
+gem_chance = 0.07
+extra = ExtResource("1_nvn22")
+extra_max = 2
+region = Rect2(32, 7536, 16, 16)
+spent_region = Rect2(48, 7536, 16, 16)

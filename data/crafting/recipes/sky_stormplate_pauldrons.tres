@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_endio"]
+[ext_resource type="Resource" path="res://data/items/skyiron_bar.tres" id="2_ht8mi"]
+[ext_resource type="Resource" path="res://data/items/skystone.tres" id="3_lekq4"]
+[ext_resource type="Resource" path="res://data/items/zephyrite_bar.tres" id="4_v440x"]
+[ext_resource type="Resource" path="res://data/items/stormplate_pauldrons.tres" id="5_xssiu"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_bb2vi"]
+
+[sub_resource type="Resource" id="Resource_x0c6k"]
+script = ExtResource("1_endio")
+item = ExtResource("2_ht8mi")
+count = 4
+
+[sub_resource type="Resource" id="Resource_b1ckb"]
+script = ExtResource("1_endio")
+item = ExtResource("3_lekq4")
+count = 6
+
+[sub_resource type="Resource" id="Resource_quue4"]
+script = ExtResource("1_endio")
+item = ExtResource("4_v440x")
+
+[resource]
+script = ExtResource("6_bb2vi")
+id = &"sky_stormplate_pauldrons"
+output = ExtResource("5_xssiu")
+ingredients = Array[ExtResource("1_endio")]([SubResource("Resource_x0c6k"), SubResource("Resource_b1ckb"), SubResource("Resource_quue4")])
+gold_cost = 6800
+skill_level = 43
+xp = 6600

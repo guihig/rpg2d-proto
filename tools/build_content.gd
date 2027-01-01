@@ -21,9 +21,11 @@ const LAND_ITEMS: Array[GDScript] = [
 	preload("res://tools/content/marches_items.gd"),
 	preload("res://tools/content/rime_items.gd"),
 	preload("res://tools/content/tide_items.gd"),
-	preload("res://tools/content/dusk_items.gd"),
+	preload("res://tools/content/brass_items.gd"),
+	preload("res://tools/content/giant_items.gd"),
+	preload("res://tools/content/sky_items.gd"),
 ]
-const AmberContent = preload("res://tools/content/amber_content.gd")
+## The lands built after the Amberlands, in order (each extends land_content.gd).
 const LANDS: Array[GDScript] = [
 	preload("res://tools/content/skerry_content.gd"),
 	preload("res://tools/content/maw_content.gd"),
@@ -31,7 +33,11 @@ const LANDS: Array[GDScript] = [
 	preload("res://tools/content/rime_content.gd"),
 	preload("res://tools/content/tide_content.gd"),
 	preload("res://tools/content/dusk_content.gd"),
+	preload("res://tools/content/brass_content.gd"),
+	preload("res://tools/content/giant_content.gd"),
+	preload("res://tools/content/sky_content.gd"),
 ]
+const AmberContent = preload("res://tools/content/amber_content.gd")
 const MidwaterContent = preload("res://tools/content/midwater_content.gd")
 const EnemyRoles = preload("res://tools/content/enemy_roles.gd")
 const MiningContent = preload("res://tools/content/mining_content.gd")
@@ -82,7 +88,9 @@ func _init() -> void:
 	alchemy.build_items(_items)
 	var amber: AmberContent = AmberContent.new(self)
 	amber.build_items(_items)
-	var lands: Array = LANDS.map(func(land: GDScript) -> Object: return land.new(self))
+	var lands: Array[Object] = []
+	for script: GDScript in LANDS:
+		lands.append(script.new(self))
 	for land: Object in lands:
 		land.call(&"build_items", _items)
 	var mining: MiningContent = MiningContent.new(self)
@@ -490,7 +498,7 @@ func _build_classes() -> void:
 			&"crit_multiplier": 1.75,
 		}
 	)
-	warrior.growth = _stats({&"max_hp": 5, &"attack": 1, &"defense": 2})
+	warrior.growth = _stats({&"max_hp": 5, &"attack": 3, &"defense": 2})
 	warrior.attack_speed = 1.15
 	warrior.attack_style = ClassData.AttackStyle.MELEE
 	warrior.attack_stat = &"attack"
@@ -537,6 +545,7 @@ func _build_classes() -> void:
 		}
 	)
 	ranger.growth = _stats({&"max_hp": 3, &"attack": 1})
+	ranger.shot_time = 0.23
 	ranger.attack_style = ClassData.AttackStyle.RANGED
 	ranger.attack_stat = &"attack"
 	ranger.main_skill = &"ranged"
@@ -846,26 +855,12 @@ func _build_shops() -> void:
 	merchant.id = &"haven_merchant"
 	merchant.display_name = "Brannoc's Supplies"
 	merchant.greeting = "Coin for steel, steel for coin. Bring me what the caves spit out."
-	for item_id: StringName in (
-		[
-			&"health_potion",
-			&"greater_potion",
-			&"plain_arrow",
-			&"barbed_arrow",
-			&"iron_ore",
-			&"linen_pouch",
-			&"rusty_dagger",
-			&"iron_sword",
-			&"round_shield",
-			&"war_pike",
-			&"crystal_staff",
-		]
-		+ RangedContent.SHOP
-		+ WeaponContent.SHOP
-		+ ArmorContent.SHOP
-		+ ArmorContent.ArmorLoot.SHOP
-	):
-		merchant.stock.append(_items[item_id])
+	var own: Array = Array("health_potion greater_potion plain_arrow barbed_arrow".split(" "))
+	own += Array("iron_ore linen_pouch rusty_dagger iron_sword round_shield".split(" "))
+	own += ["war_pike", "crystal_staff"]
+	var more: Array = WeaponContent.SHOP + ArmorContent.SHOP + ArmorContent.ArmorLoot.SHOP
+	for item_id: Variant in own + RangedContent.SHOP + more:
+		merchant.stock.append(_items[StringName(item_id)])
 	_save(merchant, "res://data/shops/haven_merchant.tres")
 
 
@@ -935,7 +930,7 @@ func _build_quests() -> void:
 
 	var heart: QuestData = QuestData.new()
 	heart.id = &"elder_3_heart"
-	heart.title = "The Warden's Heart"
+	heart.title = "Warden's Heart"
 	heart.giver = "Elder Maribel"
 	heart.requires = [&"elder_2_lights"]
 	heart.objectives = [_objective(kill, &"hollow_warden", 1, "The Hollow Warden")]

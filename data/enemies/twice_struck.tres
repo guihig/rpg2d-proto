@@ -2,19 +2,46 @@
 
 [ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="1_qk8aq"]
 [ext_resource type="Resource" path="res://data/spells/twice_struck_spiral.tres" id="2_8g88w"]
-[ext_resource type="Resource" path="res://data/patterns/ashlar_fork.tres" id="2_txtvs"]
-[ext_resource type="Resource" path="res://data/loot_tables/twice_struck.tres" id="3_1akmf"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_txtvs"]
+[ext_resource type="Resource" path="res://data/patterns/ashlar_fork.tres" id="3_1akmf"]
 [ext_resource type="Resource" path="res://data/spells/twice_struck_hazard.tres" id="3_m00ha"]
-[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="4_8g88w"]
+[ext_resource type="Resource" path="res://data/loot_tables/twice_struck.tres" id="4_8g88w"]
 [ext_resource type="Resource" path="res://data/spells/twice_struck_slam.tres" id="4_md672"]
 [ext_resource type="Script" path="res://src/entities/enemies/boss/boss_data.gd" id="5_m00ha"]
+[ext_resource type="Resource" path="res://data/patterns/sig_twice_struck_volley.tres" id="6_0ebqx"]
 [ext_resource type="Resource" path="res://data/patterns/ashlar_storm.tres" id="6_md672"]
 [ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="7_0ebqx"]
+[ext_resource type="Resource" path="res://data/patterns/sig_twice_struck_sweep.tres" id="7_wqsdx"]
+[ext_resource type="Resource" path="res://data/patterns/sig_twice_struck_lines.tres" id="8_ljfgq"]
+
+[sub_resource type="Resource" id="Resource_xfexl"]
+script = ExtResource("1_qk8aq")
+id = &"twice_struck_volley"
+display_name = "Second Strike"
+kind = 3
+cast_time = 0.7
+interruptible = false
+
+[sub_resource type="Resource" id="Resource_6u1da"]
+script = ExtResource("1_qk8aq")
+id = &"twice_struck_sweep"
+display_name = "Lightning Sweep"
+kind = 3
+cast_time = 0.7
+interruptible = false
+
+[sub_resource type="Resource" id="Resource_rceup"]
+script = ExtResource("1_qk8aq")
+id = &"twice_struck_lines"
+display_name = "Struck Ranks"
+kind = 3
+cast_time = 0.7
+interruptible = false
 
 [sub_resource type="Resource" id="Resource_wqsdx"]
 script = ExtResource("7_0ebqx")
 max_hp = 10600
-attack = 6
+attack = 9
 defense = 8
 move_speed = 50.0
 crit_chance = 0.0
@@ -23,16 +50,28 @@ crit_chance = 0.0
 script = ExtResource("5_m00ha")
 title = "Ashlar the Twice-Struck"
 phase_thresholds = PackedFloat32Array(0.6, 0.3)
-phase_attacks = Array[PackedStringArray]([PackedStringArray("fan", "hazard", "charge"), PackedStringArray("spiral", "charge", "fan", "hazard", "slam"), PackedStringArray("charge", "fan", "charge", "spiral", "hazard", "slam")])
-phase_cooldowns = PackedFloat32Array(1.25, 1, 0.8)
+phase_attacks = Array[PackedStringArray]([PackedStringArray("fan", "volley", "hazard", "charge"), PackedStringArray("spiral", "volley", "charge", "sweep", "fan", "hazard", "slam"), PackedStringArray("charge", "volley", "fan", "sweep", "charge", "lines", "spiral", "hazard", "slam")])
+phase_cooldowns = PackedFloat32Array(0.9, 0.72, 0.57600003)
 phase_speed_bonus = PackedFloat32Array(0, 0.2, 0.4)
 casts = Dictionary[StringName, ExtResource("1_qk8aq")]({
 &"hazard": ExtResource("3_m00ha"),
+&"lines": SubResource("Resource_rceup"),
 &"slam": ExtResource("4_md672"),
-&"spiral": ExtResource("2_8g88w")
+&"spiral": ExtResource("2_8g88w"),
+&"sweep": SubResource("Resource_6u1da"),
+&"volley": SubResource("Resource_xfexl")
 })
-fan_pattern = ExtResource("2_txtvs")
+combo = PackedInt32Array(1, 2, 3)
+strafe = PackedFloat32Array(0, 0.45, 0.6)
+last_stand_below = 0.15
+armor_share = 0.5
+fan_pattern = ExtResource("3_1akmf")
 spiral_pattern = ExtResource("6_md672")
+extra_patterns = Dictionary[StringName, ExtResource("2_txtvs")]({
+&"lines": ExtResource("8_ljfgq"),
+&"sweep": ExtResource("7_wqsdx"),
+&"volley": ExtResource("6_0ebqx")
+})
 slam_radius = 44.0
 slam_damage = 21
 slam_windup = 0.75
@@ -43,6 +82,7 @@ hazard_count = 5
 hazard_radius = 21.0
 hazard_lasts = 0.8
 hazard_damage = 15
+hit_scale = 0.775
 hazard_spread = 70.0
 hazard_tint = Color(0.5, 0.82, 1, 1)
 id = &"twice_struck"
@@ -53,7 +93,7 @@ stats = SubResource("Resource_wqsdx")
 xp = 700
 skill_xp_scale = 0.25
 level = 15
-loot_table = ExtResource("3_1akmf")
+loot_table = ExtResource("4_8g88w")
 gold_min = 60
 gold_max = 110
 aggro_range = 400.0

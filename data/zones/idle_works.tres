@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ZoneData" format=3]
+
+[ext_resource type="Script" path="res://src/world/overworld/zone_data.gd" id="1_w2hmj"]
+
+[resource]
+script = ExtResource("1_w2hmj")
+id = &"idle_works"
+display_name = "The Idle Works"
+hearts = PackedVector3Array(108, 24, 36, 148, 50, 32, 120, -14, 24)
+label = Vector2i(150, 64)
+level_min = 31
+level_max = 34
+tint = Color(0.96, 0.86, 0.76, 1)
+fog = 0.06

@@ -61,6 +61,7 @@ growth = SubResource("Resource_yqwj7")
 attack_style = 1
 main_skill = &"ranged"
 basic_pattern = ExtResource("2_k0t3w")
+shot_time = 0.23
 charged_pattern = ExtResource("3_6sech")
 charged_arrows = 2
 allowed_weapon_types = Array[StringName]([&"spear", &"dagger", &"bow", &"crossbow"])

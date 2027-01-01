@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="1_giq8k"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_gclh2"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8ixkh"]
+atlas = ExtResource("1_giq8k")
+region = Rect2(208, 2960, 16, 16)
+
+[resource]
+script = ExtResource("2_gclh2")
+id = &"giant_marrow"
+display_name = "Giant's Marrow"
+icon = SubResource("AtlasTexture_8ixkh")
+rarity = 3
+stack_size = 99
+value = 360
+description = "Pink, thick and glowing. It is said a drop of it keeps you awake for a week."

@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_4he8e"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_gn22t"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_hgs0l"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_dhfsi"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_31jb5"]
+atlas = ExtResource("2_gn22t")
+region = Rect2(48, 6800, 16, 16)
+
+[sub_resource type="Resource" id="Resource_ecgkm"]
+script = ExtResource("3_hgs0l")
+stat = &"defense"
+flat = 23.0
+
+[sub_resource type="Resource" id="Resource_q610m"]
+script = ExtResource("3_hgs0l")
+stat = &"max_hp"
+flat = 29.0
+
+[resource]
+script = ExtResource("4_dhfsi")
+slot = 8
+modifiers = Array[ExtResource("3_hgs0l")]([SubResource("Resource_ecgkm"), SubResource("Resource_q610m")])
+affix_pool = ExtResource("1_4he8e")
+look = &"lampwarden_boots"
+set_id = &"lampwarden"
+tier = 4
+dropped_by = "the Unhatched"
+id = &"lampwarden_boots"
+display_name = "Lampwarden Boots"
+icon = SubResource("AtlasTexture_31jb5")
+rarity = 3
+value = 600
+description = "They walk the lamp out every evening, and back every morning that comes."

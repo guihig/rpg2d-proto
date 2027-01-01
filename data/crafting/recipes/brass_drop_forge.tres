@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_6yv6a"]
+[ext_resource type="Resource" path="res://data/items/galvan_bar.tres" id="2_3nt2s"]
+[ext_resource type="Resource" path="res://data/items/cogwork.tres" id="3_7fy4i"]
+[ext_resource type="Resource" path="res://data/items/obdurite_bar.tres" id="4_hcr28"]
+[ext_resource type="Resource" path="res://data/items/drop_forge.tres" id="5_vf2n4"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_0wvfh"]
+
+[sub_resource type="Resource" id="Resource_bidkw"]
+script = ExtResource("1_6yv6a")
+item = ExtResource("2_3nt2s")
+count = 4
+
+[sub_resource type="Resource" id="Resource_5k2ho"]
+script = ExtResource("1_6yv6a")
+item = ExtResource("3_7fy4i")
+count = 6
+
+[sub_resource type="Resource" id="Resource_3t87a"]
+script = ExtResource("1_6yv6a")
+item = ExtResource("4_hcr28")
+
+[resource]
+script = ExtResource("6_0wvfh")
+id = &"brass_drop_forge"
+output = ExtResource("5_vf2n4")
+ingredients = Array[ExtResource("1_6yv6a")]([SubResource("Resource_bidkw"), SubResource("Resource_5k2ho"), SubResource("Resource_3t87a")])
+gold_cost = 2600
+skill_level = 31
+xp = 3200

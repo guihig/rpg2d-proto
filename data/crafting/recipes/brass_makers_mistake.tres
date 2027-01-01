@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_a12lb"]
+[ext_resource type="Resource" path="res://data/items/obdurite_bar.tres" id="2_8hppu"]
+[ext_resource type="Resource" path="res://data/items/mainspring.tres" id="3_qhvkm"]
+[ext_resource type="Resource" path="res://data/items/spinel.tres" id="4_jyto3"]
+[ext_resource type="Resource" path="res://data/items/makers_mistake.tres" id="5_igjj5"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_jk756"]
+
+[sub_resource type="Resource" id="Resource_4srhs"]
+script = ExtResource("1_a12lb")
+item = ExtResource("2_8hppu")
+count = 4
+
+[sub_resource type="Resource" id="Resource_tnkkt"]
+script = ExtResource("1_a12lb")
+item = ExtResource("3_qhvkm")
+
+[sub_resource type="Resource" id="Resource_3chj1"]
+script = ExtResource("1_a12lb")
+item = ExtResource("4_jyto3")
+
+[resource]
+script = ExtResource("6_jk756")
+id = &"brass_makers_mistake"
+output = ExtResource("5_igjj5")
+ingredients = Array[ExtResource("1_a12lb")]([SubResource("Resource_4srhs"), SubResource("Resource_tnkkt"), SubResource("Resource_3chj1")])
+gold_cost = 4400
+skill_level = 34
+xp = 4600

@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_2camb"]
+[ext_resource type="Resource" path="res://data/items/obdurite_bar.tres" id="2_yy0dh"]
+[ext_resource type="Resource" path="res://data/items/mainspring.tres" id="3_55axp"]
+[ext_resource type="Resource" path="res://data/items/spinel.tres" id="4_vxv4l"]
+[ext_resource type="Resource" path="res://data/items/colossus_pauldrons.tres" id="5_w3lkf"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_lsgo4"]
+
+[sub_resource type="Resource" id="Resource_e8pjj"]
+script = ExtResource("1_2camb")
+item = ExtResource("2_yy0dh")
+count = 4
+
+[sub_resource type="Resource" id="Resource_a4ogi"]
+script = ExtResource("1_2camb")
+item = ExtResource("3_55axp")
+
+[sub_resource type="Resource" id="Resource_iu3yi"]
+script = ExtResource("1_2camb")
+item = ExtResource("4_vxv4l")
+
+[resource]
+script = ExtResource("6_lsgo4")
+id = &"brass_colossus_pauldrons"
+output = ExtResource("5_w3lkf")
+ingredients = Array[ExtResource("1_2camb")]([SubResource("Resource_e8pjj"), SubResource("Resource_a4ogi"), SubResource("Resource_iu3yi")])
+gold_cost = 4400
+skill_level = 34
+xp = 4600

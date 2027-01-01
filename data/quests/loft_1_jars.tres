@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_e4h8b"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_idubj"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="3_3vtwn"]
+
+[sub_resource type="Resource" id="Resource_bwoe0"]
+script = ExtResource("1_e4h8b")
+target = &"storm_jar"
+count = 4
+label = "Cracked storm jars broken"
+
+[sub_resource type="Resource" id="Resource_ff36u"]
+script = ExtResource("1_e4h8b")
+target = &"gustlet"
+count = 10
+label = "Gustlets caught"
+
+[resource]
+script = ExtResource("3_3vtwn")
+id = &"loft_1_jars"
+title = "Loose Weather"
+giver = "Loftmaster Ivo Brand"
+objectives = Array[ExtResource("1_e4h8b")]([SubResource("Resource_bwoe0"), SubResource("Resource_ff36u")])
+offer_lines = PackedStringArray("We catch storms up here. Bottle them, keep them, let them out on the dry farms below.", "But the jars are old and some have cracked. What gets out comes out small and mean.", "Break four cracked jars and catch ten gustlets. Then we can work the racks again.")
+reminder_lines = PackedStringArray("The cracked jars are in the Jar Racks, west, and the Wind Gallery, east, and further up.")
+complete_lines = PackedStringArray("Ten! Kip keeps a jar for the ones she catches. It is getting rather full.")
+reward_gold = 2600
+reward_xp = 9000
+reward_gear_rarity = 2
+reward_gear_tier = 6

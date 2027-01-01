@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_t4d5l"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_1ta6e"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_v5m0p"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_83xb5"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6qwp3"]
+atlas = ExtResource("2_1ta6e")
+region = Rect2(112, 8048, 16, 16)
+
+[sub_resource type="Resource" id="Resource_5tmmk"]
+script = ExtResource("3_v5m0p")
+stat = &"attack"
+flat = 70.0
+
+[sub_resource type="Resource" id="Resource_s1w61"]
+script = ExtResource("3_v5m0p")
+stat = &"max_hp"
+flat = 71.0
+
+[sub_resource type="Resource" id="Resource_blfkm"]
+script = ExtResource("3_v5m0p")
+stat = &"defense"
+flat = 16.0
+
+[resource]
+script = ExtResource("4_83xb5")
+weapon_type = &"hammer"
+modifiers = Array[ExtResource("3_v5m0p")]([SubResource("Resource_5tmmk"), SubResource("Resource_s1w61"), SubResource("Resource_blfkm")])
+affix_pool = ExtResource("1_t4d5l")
+tier = 5
+dropped_by = "the Bellows"
+id = &"anvil_hammer"
+display_name = "Anvil Hammer"
+icon = SubResource("AtlasTexture_6qwp3")
+rarity = 3
+value = 750
+description = "It was the anvil, once. Then somebody gave it a handle."

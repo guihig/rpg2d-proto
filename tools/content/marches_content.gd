@@ -382,8 +382,8 @@ const MATERIALS: Array[Array] = [
 	],
 ]
 const POTIONS: Array[Array] = [
-	[&"autumn_draught", "Autumn Draught", Vector2i(8, 265), 3, 190, 250],
-	[&"crownleaf_elixir", "Crownleaf Elixir", Vector2i(9, 265), 3, 260, 340],
+	[&"autumn_draught", "Autumn Draught", Vector2i(8, 265), 3, 190, 95],
+	[&"crownleaf_elixir", "Crownleaf Elixir", Vector2i(9, 265), 3, 260, 105],
 ]
 ## What a potion drop is from level 16 on.
 const DROPPED: Dictionary[StringName, int] = {
@@ -715,7 +715,7 @@ const QUESTS: Dictionary[StringName, Array] = {
 	],
 	&"maud_3_barrow":
 	[
-		"The Muster Barrow",
+		"Muster Barrow",
 		"Sergeant Maud",
 		[&"maud_2_line"],
 		[

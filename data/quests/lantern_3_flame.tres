@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_5l0de"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_fwk38"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="3_7y8v6"]
+
+[sub_resource type="Resource" id="Resource_mxiau"]
+script = ExtResource("1_5l0de")
+target = &"last_flame"
+label = "The Last Flame put out"
+
+[resource]
+script = ExtResource("3_7y8v6")
+id = &"lantern_3_flame"
+title = "Let It Go Out"
+giver = "Head Keeper Oriel Vane"
+objectives = Array[ExtResource("1_5l0de")]([SubResource("Resource_mxiau")])
+requires = Array[StringName]([&"lantern_2_watch"])
+offer_lines = PackedStringArray("We swore to keep it lit. It was the last of the sun, and we swore. A hundred years.", "It doesn\'t need oil now. It burns the stair, the beams, the keepers who go up to trim it.", "I\'m not asking you to put out the sun. The sun\'s gone. I\'m asking you to let us sleep.")
+reminder_lines = PackedStringArray("Up the Great Stair to the Lamp Room. When it gathers itself up, stop it.")
+complete_lines = PackedStringArray("It\'s dark. It\'s properly dark, all the way up. ...Listen to that. Everybody\'s asleep.", "Here. The keepers\' best. We won\'t need it now. We\'ll make our own light, like everyone.")
+reward_gold = 2700
+reward_xp = 9600
+reward_gear_rarity = 3
+reward_gear_tier = 4

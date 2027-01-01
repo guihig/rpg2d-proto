@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_5rwex"]
+[ext_resource type="Resource" path="res://data/items/galvan_bar.tres" id="2_afsaw"]
+[ext_resource type="Resource" path="res://data/items/cogwork.tres" id="3_7i4i5"]
+[ext_resource type="Resource" path="res://data/items/nadir_bar.tres" id="4_373a2"]
+[ext_resource type="Resource" path="res://data/items/tin_soldier.tres" id="5_h5gpk"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_k02k3"]
+
+[sub_resource type="Resource" id="Resource_8cigg"]
+script = ExtResource("1_5rwex")
+item = ExtResource("2_afsaw")
+count = 3
+
+[sub_resource type="Resource" id="Resource_ue070"]
+script = ExtResource("1_5rwex")
+item = ExtResource("3_7i4i5")
+count = 4
+
+[sub_resource type="Resource" id="Resource_u3kyw"]
+script = ExtResource("1_5rwex")
+item = ExtResource("4_373a2")
+
+[resource]
+script = ExtResource("6_k02k3")
+id = &"brass_tin_soldier"
+output = ExtResource("5_h5gpk")
+ingredients = Array[ExtResource("1_5rwex")]([SubResource("Resource_8cigg"), SubResource("Resource_ue070"), SubResource("Resource_u3kyw")])
+gold_cost = 1900
+skill_level = 29
+xp = 2600

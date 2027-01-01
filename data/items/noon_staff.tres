@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_mhx4s"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_w4aow"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_bj7oj"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_2oa6e"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y121w"]
+atlas = ExtResource("2_w4aow")
+region = Rect2(80, 6928, 16, 16)
+
+[sub_resource type="Resource" id="Resource_eufrw"]
+script = ExtResource("3_bj7oj")
+stat = &"magic"
+flat = 43.0
+
+[sub_resource type="Resource" id="Resource_nkpmb"]
+script = ExtResource("3_bj7oj")
+stat = &"max_mp"
+flat = 32.0
+
+[sub_resource type="Resource" id="Resource_f85p6"]
+script = ExtResource("3_bj7oj")
+stat = &"max_hp"
+flat = 26.0
+
+[resource]
+script = ExtResource("4_2oa6e")
+weapon_type = &"staff"
+modifiers = Array[ExtResource("3_bj7oj")]([SubResource("Resource_eufrw"), SubResource("Resource_nkpmb"), SubResource("Resource_f85p6")])
+affix_pool = ExtResource("1_mhx4s")
+tier = 4
+dropped_by = "High Noon"
+id = &"noon_staff"
+display_name = "Noon Staff"
+icon = SubResource("AtlasTexture_y121w")
+rarity = 3
+value = 600
+description = "The top of it is exactly as bright as twelve o'clock."

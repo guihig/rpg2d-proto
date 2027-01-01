@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_2fodn"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_kdx4o"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_1mejy"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_h0ew1"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_by7cj"]
+atlas = ExtResource("2_kdx4o")
+region = Rect2(288, 7552, 16, 16)
+
+[sub_resource type="Resource" id="Resource_xcn0w"]
+script = ExtResource("3_1mejy")
+stat = &"attack"
+flat = 59.0
+
+[sub_resource type="Resource" id="Resource_lsxhk"]
+script = ExtResource("3_1mejy")
+stat = &"max_hp"
+flat = 39.0
+
+[resource]
+script = ExtResource("4_h0ew1")
+weapon_type = &"hammer"
+modifiers = Array[ExtResource("3_1mejy")]([SubResource("Resource_xcn0w"), SubResource("Resource_lsxhk")])
+affix_pool = ExtResource("1_2fodn")
+tier = 6
+id = &"tether_maul"
+display_name = "Tether Maul"
+icon = SubResource("AtlasTexture_by7cj")
+rarity = 1
+value = 120
+description = "The weight from the end of a tether rope. It held a house down once."

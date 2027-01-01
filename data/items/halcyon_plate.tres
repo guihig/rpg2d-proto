@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_qtbvg"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_fshlt"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_a1633"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_ax4c4"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p2jl5"]
+atlas = ExtResource("2_fshlt")
+region = Rect2(464, 7616, 16, 16)
+
+[sub_resource type="Resource" id="Resource_2alpr"]
+script = ExtResource("3_a1633")
+stat = &"defense"
+flat = 96.0
+
+[sub_resource type="Resource" id="Resource_7ksd5"]
+script = ExtResource("3_a1633")
+stat = &"attack"
+flat = 19.0
+
+[sub_resource type="Resource" id="Resource_sj218"]
+script = ExtResource("3_a1633")
+stat = &"max_hp"
+flat = 88.0
+
+[resource]
+script = ExtResource("4_ax4c4")
+slot = 5
+modifiers = Array[ExtResource("3_a1633")]([SubResource("Resource_2alpr"), SubResource("Resource_7ksd5"), SubResource("Resource_sj218")])
+affix_pool = ExtResource("1_qtbvg")
+look = &"halcyon_plate"
+tier = 6
+id = &"halcyon_plate"
+display_name = "Halcyon Plate"
+icon = SubResource("AtlasTexture_p2jl5")
+rarity = 3
+value = 900
+description = "Made at Zenith, in the sun that never sets. It is always warm."

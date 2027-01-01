@@ -1,0 +1,46 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_ls33n"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_xar0e"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_byxdw"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_m5j2v"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xnvur"]
+atlas = ExtResource("2_xar0e")
+region = Rect2(48, 7344, 16, 16)
+
+[sub_resource type="Resource" id="Resource_r01q4"]
+script = ExtResource("3_byxdw")
+stat = &"defense"
+flat = 18.0
+
+[sub_resource type="Resource" id="Resource_f6ptp"]
+script = ExtResource("3_byxdw")
+stat = &"attack"
+flat = 11.0
+
+[sub_resource type="Resource" id="Resource_1jgtf"]
+script = ExtResource("3_byxdw")
+stat = &"crit_chance"
+flat = 0.05
+
+[resource]
+script = ExtResource("4_m5j2v")
+slot = 6
+modifiers = Array[ExtResource("3_byxdw")]([SubResource("Resource_r01q4"), SubResource("Resource_f6ptp"), SubResource("Resource_1jgtf")])
+affix_pool = ExtResource("1_ls33n")
+look = &"beamcatcher_cloak"
+made_for = &"ranger"
+specials = Dictionary[StringName, float]({
+&"moving_power": 0.15
+})
+power_text = "You deal 15% more damage while you move."
+set_id = &"flight_of_the_gale"
+tier = 4
+dropped_by = "the Last Flame"
+id = &"beamcatcher_cloak"
+display_name = "Beamcatcher Cloak"
+icon = SubResource("AtlasTexture_xnvur")
+rarity = 4
+value = 1600
+description = "Lined with the old lens-cloth. The light runs off it like water."

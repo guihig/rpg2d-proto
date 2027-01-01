@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_m75sb"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_vhe18"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_0hcim"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_8n4vm"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k51yu"]
+atlas = ExtResource("2_vhe18")
+region = Rect2(64, 7328, 16, 16)
+
+[sub_resource type="Resource" id="Resource_30fn7"]
+script = ExtResource("3_0hcim")
+stat = &"defense"
+flat = 26.0
+
+[sub_resource type="Resource" id="Resource_th7yc"]
+script = ExtResource("3_0hcim")
+stat = &"attack"
+flat = 3.0
+
+[sub_resource type="Resource" id="Resource_2paa8"]
+script = ExtResource("3_0hcim")
+stat = &"max_hp"
+flat = 29.0
+
+[resource]
+script = ExtResource("4_8n4vm")
+slot = 8
+modifiers = Array[ExtResource("3_0hcim")]([SubResource("Resource_30fn7"), SubResource("Resource_th7yc"), SubResource("Resource_2paa8")])
+affix_pool = ExtResource("1_m75sb")
+look = &"beaconguard_sabatons"
+set_id = &"beaconguard"
+tier = 4
+dropped_by = "the Shutter"
+id = &"beaconguard_sabatons"
+display_name = "Beaconguard Sabatons"
+icon = SubResource("AtlasTexture_k51yu")
+rarity = 3
+value = 600
+description = "Iron toes. The stair is narrow and the oil cans are heavy."

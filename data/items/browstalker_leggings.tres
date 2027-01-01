@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_cbqy2"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_err5d"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_r1mrv"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_4r183"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t4ag7"]
+atlas = ExtResource("2_err5d")
+region = Rect2(128, 3056, 16, 16)
+
+[sub_resource type="Resource" id="Resource_y5u74"]
+script = ExtResource("3_r1mrv")
+stat = &"defense"
+flat = 30.0
+
+[sub_resource type="Resource" id="Resource_tyxve"]
+script = ExtResource("3_r1mrv")
+stat = &"attack"
+flat = 10.0
+
+[sub_resource type="Resource" id="Resource_opn2y"]
+script = ExtResource("3_r1mrv")
+stat = &"crit_chance"
+flat = 0.04
+
+[resource]
+script = ExtResource("4_4r183")
+slot = 7
+modifiers = Array[ExtResource("3_r1mrv")]([SubResource("Resource_y5u74"), SubResource("Resource_tyxve"), SubResource("Resource_opn2y")])
+affix_pool = ExtResource("1_cbqy2")
+look = &"browstalker_leggings"
+tier = 5
+id = &"browstalker_leggings"
+display_name = "Browstalker Leggings"
+icon = SubResource("AtlasTexture_t4ag7")
+rarity = 3
+value = 750
+description = "For climbing to the Eye and not falling in."

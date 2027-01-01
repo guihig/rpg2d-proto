@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="1_w0pea"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_vnacw"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dn4e6"]
+atlas = ExtResource("1_w0pea")
+region = Rect2(192, 2960, 16, 16)
+
+[resource]
+script = ExtResource("2_vnacw")
+id = &"giant_bone"
+display_name = "Giant's Bone"
+icon = SubResource("AtlasTexture_dn4e6")
+rarity = 1
+stack_size = 99
+value = 64
+description = "A chip off the giant. Harder than stone, lighter than wood, and still a little warm."

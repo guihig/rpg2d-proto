@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_a5t1n"]
+[ext_resource type="Resource" path="res://data/items/kitefin.tres" id="2_1aakx"]
+[ext_resource type="Resource" path="res://data/items/windthistle.tres" id="3_7kunh"]
+[ext_resource type="Resource" path="res://data/items/salt.tres" id="4_tfl6i"]
+[ext_resource type="Resource" path="res://data/items/kitefin_grill.tres" id="5_6jgay"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_ln3me"]
+
+[sub_resource type="Resource" id="Resource_4rb4u"]
+script = ExtResource("1_a5t1n")
+item = ExtResource("2_1aakx")
+
+[sub_resource type="Resource" id="Resource_qaxnb"]
+script = ExtResource("1_a5t1n")
+item = ExtResource("3_7kunh")
+
+[sub_resource type="Resource" id="Resource_3k034"]
+script = ExtResource("1_a5t1n")
+item = ExtResource("4_tfl6i")
+
+[resource]
+script = ExtResource("6_ln3me")
+id = &"cook_kitefin_grill"
+output = ExtResource("5_6jgay")
+ingredients = Array[ExtResource("1_a5t1n")]([SubResource("Resource_4rb4u"), SubResource("Resource_qaxnb"), SubResource("Resource_3k034")])
+skill = &"cooking"
+skill_level = 40
+xp = 252

@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_5u17d"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_427om"]
+[ext_resource type="Resource" path="res://data/items/steam_tonic.tres" id="3_ildrf"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="4_pleyl"]
+
+[sub_resource type="Resource" id="Resource_skme8"]
+script = ExtResource("1_5u17d")
+kind = 1
+target = &"bonebell"
+count = 5
+label = "Bonebell"
+
+[resource]
+script = ExtResource("4_pleyl")
+id = &"nell_1_bonebell"
+title = "Ring Twice"
+giver = "Herbwife Nell"
+objectives = Array[ExtResource("1_5u17d")]([SubResource("Resource_skme8")])
+offer_lines = PackedStringArray("Bonebell grows on the turf between the ribs. It rings when you pick it.", "Rings twice if it likes you. Bring me five, Herbalism 28. Count the rings.")
+reminder_lines = PackedStringArray("Five bonebell from Ribgate. Herbalism 28.")
+complete_lines = PackedStringArray("Twice each? Then they liked you. That\'s good. They don\'t like the pickers.")
+reward_gold = 900
+reward_xp = 3000
+reward_items = Array[ExtResource("2_427om")]([ExtResource("3_ildrf"), ExtResource("3_ildrf")])
+reward_gear_tier = 4

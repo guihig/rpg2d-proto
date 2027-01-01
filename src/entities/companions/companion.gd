@@ -2,8 +2,9 @@ class_name Companion
 extends CharacterBody2D
 ## A living ally that does its class's interrupting (ClassInterrupt): the Ranger's
 ## Hound and the Druid's Treant. It follows the player and fights a little.
-## Enemies don't hunt it, but their swings, bolts and fire hurt it when it is in
-## the way, and while it is down the class can't interrupt.
+## An enemy it hits turns on it for `taunt_time` (Enemy.taunt; not bosses); their swings,
+## bolts and fire hurt it when it is in the way, and while it is down the class can't
+## interrupt. Near a big enemy it draws in front, so it never hides behind one.
 
 ## It reached the enemy it was sent at.
 signal struck(enemy: Enemy)
@@ -11,6 +12,8 @@ signal fell
 
 const GROUP: StringName = &"companions"
 const SHEET: Texture2D = preload("res://assets/sprites/companions.png")
+## An enemy this wide (body_radius) or more hides what stands just above it.
+const BIG: float = 14.0
 ## Speed at which the walk plays at its normal pace.
 const PACE_SPEED: float = 60.0
 const WALKING: float = 8.0
@@ -27,6 +30,8 @@ var health: HealthComponent
 var hurtbox: Hurtbox
 var facing: Vector2 = Vector2.DOWN
 var max_health: int = 20
+## Seconds an enemy it hits goes for it instead of the hero.
+var taunt_time: float = 2.0
 ## The enemy whose cast it is off to break.
 var prey: Enemy
 var _sprite: Sprite2D
@@ -113,6 +118,21 @@ func _physics_process(delta: float) -> void:
 		_frames.play_walk(clampf(velocity.length() / PACE_SPEED, 0.6, 1.8))
 	else:
 		_frames.play_idle()
+	z_index = 1 if _behind_big_enemy() else 0
+
+
+## True when it stands just above a big enemy, inside its picture (y-sorting would draw it
+## behind).
+func _behind_big_enemy() -> bool:
+	for node: Node in get_tree().get_nodes_in_group(Enemy.GROUP):
+		var enemy: Enemy = node as Enemy
+		var wide: float = enemy.body_radius()
+		if wide < BIG or enemy.health.is_dead():
+			continue
+		var gap: Vector2 = enemy.global_position - global_position
+		if absf(gap.x) < wide + 6.0 and gap.y > 0.0 and gap.y < wide * 2.5:
+			return true
+	return false
 
 
 ## Every frame while it is on its way to `prey`.
@@ -138,6 +158,7 @@ func _hit(enemy: Enemy, power: float) -> void:
 	info.source = player
 	info.skill = class_data.main_skill
 	enemy.hurtbox.receive(info)
+	enemy.taunt(self, taunt_time)
 
 
 ## The enemy nearest to it among those within `reach` px of `from`.

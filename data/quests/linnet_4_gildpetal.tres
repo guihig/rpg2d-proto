@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_s15ao"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_io053"]
+[ext_resource type="Resource" path="res://data/items/sunlit_draught.tres" id="3_0a6td"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="4_8wipo"]
+
+[sub_resource type="Resource" id="Resource_k6mtg"]
+script = ExtResource("1_s15ao")
+kind = 1
+target = &"gildpetal"
+count = 5
+label = "Gildpetal"
+
+[sub_resource type="Resource" id="Resource_x8qau"]
+script = ExtResource("1_s15ao")
+kind = 1
+target = &"skybell"
+count = 3
+label = "Skybell"
+
+[resource]
+script = ExtResource("4_8wipo")
+id = &"linnet_4_gildpetal"
+title = "It Never Closed"
+giver = "Herbalist Linnet"
+objectives = Array[ExtResource("1_s15ao")]([SubResource("Resource_k6mtg"), SubResource("Resource_x8qau")])
+requires = Array[StringName]([&"linnet_3_stormcap"])
+offer_lines = PackedStringArray("Up at Zenith there\'s gildpetal. The sun never sets there, so it has never closed.", "And at the very edge, skybell. Five petals and three bells. Herbalism 45 and 47.", "Then I can brew what the Sunkeepers drink. You\'ll want some, where you\'re going.")
+reminder_lines = PackedStringArray("Five gildpetal from Zenith and three skybell from the Open Blue.")
+complete_lines = PackedStringArray("Sunlight in a bottle. Drink it in the dark, if there\'s any dark left for you.")
+reward_gold = 2600
+reward_xp = 8800
+reward_items = Array[ExtResource("2_io053")]([ExtResource("3_0a6td"), ExtResource("3_0a6td")])
+reward_gear_rarity = 3
+reward_gear_tier = 6

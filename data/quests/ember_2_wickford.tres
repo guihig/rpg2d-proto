@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_4egjr"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_gsxsn"]
+[ext_resource type="Resource" path="res://data/items/pearl_cordial.tres" id="3_ogssf"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="4_s3ymq"]
+
+[sub_resource type="Resource" id="Resource_xcnks"]
+script = ExtResource("1_4egjr")
+kind = 2
+target = &"wickford"
+label = "Reach Wickford"
+
+[resource]
+script = ExtResource("4_s3ymq")
+id = &"ember_2_wickford"
+title = "The Lamplighters' Road"
+giver = "Harbormaster Ember"
+objectives = Array[ExtResource("1_4egjr")]([SubResource("Resource_xcnks")])
+requires = Array[StringName]([&"ember_1_wicks"])
+offer_lines = PackedStringArray("Every evening, which is every evening, Rook walks the flame out to Wickford.", "Last night the lamps on that road went out one after the other. Like a row of teeth.", "Go along the road. If Rook\'s all right, tell him I said he\'s late.")
+reminder_lines = PackedStringArray("Along the Harbor Road, east and south, to Wickford.")
+complete_lines = PackedStringArray("Rook\'s fine? Good. Did you tell him he\'s late? Good. He is.")
+reward_gold = 520
+reward_xp = 1900
+reward_items = Array[ExtResource("2_gsxsn")]([ExtResource("3_ogssf")])
+reward_gear_tier = 3

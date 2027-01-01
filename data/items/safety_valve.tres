@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_vpprm"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_dsbsj"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_u7u2q"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_tcdce"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_c57ny"]
+atlas = ExtResource("2_dsbsj")
+region = Rect2(208, 7568, 16, 16)
+
+[sub_resource type="Resource" id="Resource_e3105"]
+script = ExtResource("3_u7u2q")
+stat = &"magic"
+flat = 58.0
+
+[sub_resource type="Resource" id="Resource_862ny"]
+script = ExtResource("3_u7u2q")
+stat = &"max_mp"
+flat = 49.0
+
+[sub_resource type="Resource" id="Resource_adqyy"]
+script = ExtResource("3_u7u2q")
+stat = &"crit_chance"
+flat = 0.05
+
+[resource]
+script = ExtResource("4_tcdce")
+weapon_type = &"staff"
+modifiers = Array[ExtResource("3_u7u2q")]([SubResource("Resource_e3105"), SubResource("Resource_862ny"), SubResource("Resource_adqyy")])
+affix_pool = ExtResource("1_vpprm")
+tier = 5
+id = &"safety_valve"
+display_name = "Safety Valve"
+icon = SubResource("AtlasTexture_c57ny")
+rarity = 3
+value = 750
+description = "It lets the pressure out. Where it goes is somebody else's problem."

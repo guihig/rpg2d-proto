@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_houll"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_wvsfe"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_ksbyr"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_8pcq4"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jvw6k"]
+atlas = ExtResource("2_wvsfe")
+region = Rect2(32, 7600, 16, 16)
+
+[sub_resource type="Resource" id="Resource_30a88"]
+script = ExtResource("3_ksbyr")
+stat = &"defense"
+flat = 36.0
+
+[sub_resource type="Resource" id="Resource_wmyhb"]
+script = ExtResource("3_ksbyr")
+stat = &"max_hp"
+flat = 19.0
+
+[resource]
+script = ExtResource("4_8pcq4")
+slot = 5
+modifiers = Array[ExtResource("3_ksbyr")]([SubResource("Resource_30a88"), SubResource("Resource_wmyhb")])
+affix_pool = ExtResource("1_houll")
+look = &"rivetplate_plate"
+tier = 5
+id = &"rivetplate_plate"
+display_name = "Rivetplate Plate"
+icon = SubResource("AtlasTexture_jvw6k")
+rarity = 1
+value = 100
+description = "Off a boiler's belly. It still holds pressure, from the inside."

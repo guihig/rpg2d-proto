@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_vpklc"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_twgqt"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="3_5a8xg"]
+
+[sub_resource type="Resource" id="Resource_83bk4"]
+script = ExtResource("1_vpklc")
+target = &"scaldling"
+count = 8
+label = "Scaldlings cooled"
+
+[resource]
+script = ExtResource("3_5a8xg")
+id = &"senna_1_scaldlings"
+title = "Boiling Over"
+giver = "Gaugewatcher Senna"
+objectives = Array[ExtResource("1_vpklc")]([SubResource("Resource_83bk4")])
+offer_lines = PackedStringArray("Every needle on this hill has gone up. The kettles have noticed. They\'ve got up.", "Scaldlings, we call them. They boil over and run at you, all spout and spite.", "Eight. Don\'t let them get behind you; they\'re hotter at the back.")
+reminder_lines = PackedStringArray("Eight scaldlings in the hot ground of Boilerheart. They come fast.")
+complete_lines = PackedStringArray("Cooled. Good. I\'ll write it down: needle down a hair. The first time in years.")
+reward_gold = 2100
+reward_xp = 6800
+reward_gear_rarity = 2
+reward_gear_tier = 5

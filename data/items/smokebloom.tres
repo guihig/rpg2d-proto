@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="1_02hfg"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_jeus0"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_oot3k"]
+atlas = ExtResource("1_02hfg")
+region = Rect2(80, 7504, 16, 16)
+
+[resource]
+script = ExtResource("2_jeus0")
+id = &"smokebloom"
+display_name = "Smokebloom"
+icon = SubResource("AtlasTexture_oot3k")
+rarity = 2
+stack_size = 99
+value = 86
+description = "A grey flower that opens when the chimneys smoke. It is always open."

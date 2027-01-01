@@ -1,0 +1,46 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_h74wu"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_rpfcj"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_sg25s"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_k1w0g"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_whxwe"]
+atlas = ExtResource("2_rpfcj")
+region = Rect2(128, 6496, 16, 16)
+
+[sub_resource type="Resource" id="Resource_6q7mw"]
+script = ExtResource("3_sg25s")
+stat = &"magic"
+flat = 72.0
+
+[sub_resource type="Resource" id="Resource_yij6t"]
+script = ExtResource("3_sg25s")
+stat = &"defense"
+flat = 30.0
+
+[sub_resource type="Resource" id="Resource_j7g61"]
+script = ExtResource("3_sg25s")
+stat = &"max_hp"
+flat = 67.0
+
+[resource]
+script = ExtResource("4_k1w0g")
+weapon_type = &"totem"
+modifiers = Array[ExtResource("3_sg25s")]([SubResource("Resource_6q7mw"), SubResource("Resource_yij6t"), SubResource("Resource_j7g61")])
+affix_pool = ExtResource("1_h74wu")
+made_for = &"druid"
+specials = Dictionary[StringName, float]({
+&"bloom_heal": 0.55,
+&"heal_power": 0.14
+})
+power_text = "Bloom heals 55% more and all your heals 14%."
+set_id = &"the_eldertide"
+tier = 5
+dropped_by = "the Stowaway"
+id = &"heartroot_totem"
+display_name = "Heartroot"
+icon = SubResource("AtlasTexture_whxwe")
+rarity = 4
+value = 2000
+description = "A root that grew into the heart and learned to beat. It still does, in your hand."

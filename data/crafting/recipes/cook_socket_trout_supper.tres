@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_f7vcm"]
+[ext_resource type="Resource" path="res://data/items/socket_trout.tres" id="2_n7211"]
+[ext_resource type="Resource" path="res://data/items/browmoss.tres" id="3_lw4oe"]
+[ext_resource type="Resource" path="res://data/items/potato.tres" id="4_3v5xv"]
+[ext_resource type="Resource" path="res://data/items/socket_trout_supper.tres" id="5_qj8lc"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_333jp"]
+
+[sub_resource type="Resource" id="Resource_8suiw"]
+script = ExtResource("1_f7vcm")
+item = ExtResource("2_n7211")
+
+[sub_resource type="Resource" id="Resource_efhdi"]
+script = ExtResource("1_f7vcm")
+item = ExtResource("3_lw4oe")
+
+[sub_resource type="Resource" id="Resource_1ssyh"]
+script = ExtResource("1_f7vcm")
+item = ExtResource("4_3v5xv")
+
+[resource]
+script = ExtResource("6_333jp")
+id = &"cook_socket_trout_supper"
+output = ExtResource("5_qj8lc")
+ingredients = Array[ExtResource("1_f7vcm")]([SubResource("Resource_8suiw"), SubResource("Resource_efhdi"), SubResource("Resource_1ssyh")])
+skill = &"cooking"
+skill_level = 35
+xp = 222

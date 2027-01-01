@@ -21,6 +21,15 @@ func _init(p_item: ItemData = null, p_count: int = 1) -> void:
 	count = p_count
 
 
+## The same item, affixes and work, `amount` of it.
+func copy(amount: int) -> ItemStack:
+	var out: ItemStack = ItemStack.new(item, amount)
+	out.affixes = affixes.duplicate()
+	out.upgrade = upgrade
+	out.patched = patched
+	return out
+
+
 func _to_string() -> String:
 	return "%s x%d" % [item.id if item else &"<none>", count]
 

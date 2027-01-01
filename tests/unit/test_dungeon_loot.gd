@@ -60,6 +60,42 @@ const BOSSES: Array[StringName] = [
 	&"mother_limescale",
 	&"the_tangle",
 	&"long_thirst",
+	&"dame_dustwing",
+	&"candle_thief",
+	&"the_unhatched",
+	&"the_gaffer",
+	&"lady_facet",
+	&"the_last_spark",
+	&"high_noon",
+	&"the_shutter",
+	&"night_watch",
+	&"the_unlit",
+	&"last_flame",
+	&"mother_press",
+	&"the_timekeeper",
+	&"the_prototype",
+	&"the_bellows",
+	&"sister_valve",
+	&"flue_wyrm",
+	&"the_mainspring",
+	&"marrow_mother",
+	&"old_nightmare",
+	&"the_long_fall",
+	&"the_iris",
+	&"old_grudge",
+	&"the_forgotten",
+	&"the_last_thought",
+	&"the_valve",
+	&"the_murmur",
+	&"clot_king",
+	&"the_stowaway",
+	&"jarred_gale",
+	&"thunder_ram",
+	&"the_bolt",
+	&"unrisen_moon",
+	&"star_heron",
+	&"late_comet",
+	&"hundredth_night"
 ]
 const CLASSES: Array[StringName] = [&"warrior", &"ranger", &"mage", &"rogue", &"summoner", &"druid"]
 ## Set -> [pieces, bosses they come from].
@@ -105,6 +141,26 @@ const SETS: Dictionary[StringName, Array] = {
 	&"stopcock": [4, 3],
 	&"pipecrawler": [4, 4],
 	&"clearwater": [4, 4],
+	&"lampwarden": [4, 3],
+	&"dustweave": [4, 3],
+	&"furnaceguard": [4, 4],
+	&"prismweave": [4, 4],
+	&"beaconguard": [5, 4],
+	&"lampblack": [5, 4],
+	&"wickweave": [5, 4],
+	&"pressguard": [4, 3],
+	&"blueprint": [4, 3],
+	&"firedoor": [4, 4],
+	&"smokeweave": [4, 4],
+	&"marrowguard": [4, 3],
+	&"lullcloth": [4, 3],
+	&"suturebound": [4, 4],
+	&"mindweave": [4, 4],
+	&"valveplate": [5, 4],
+	&"pulsehide": [5, 4],
+	&"heartstring": [5, 4],
+	&"evenguard": [4, 4],
+	&"nightloom": [4, 4],
 }
 
 var _rng: RandomNumberGenerator
@@ -163,7 +219,35 @@ func test_boss_items_name_their_boss_and_drop_nowhere_else() -> void:
 			if gear != null and gear.is_boss_only():
 				listed[entry.item.id] = boss
 	assert_eq(
-		listed.size(), 16 + 24 + 26 + 20 + 30 + 19 + 27 + 19 + 26 + 45 + 19 + 26 + 19 + 51 + 19 + 26
+		listed.size(),
+		(
+			16
+			+ 24
+			+ 26
+			+ 20
+			+ 30
+			+ 19
+			+ 27
+			+ 19
+			+ 26
+			+ 45
+			+ 19
+			+ 26
+			+ 19
+			+ 51
+			+ 19
+			+ 26
+			+ 19
+			+ 19
+			+ 51
+			+ 19
+			+ 19
+			+ 19
+			+ 19
+			+ 51
+			+ 19
+			+ 19
+		)
 	)
 	for item: ItemData in ItemDB.all_items():
 		var gear: EquipmentData = item as EquipmentData
@@ -197,7 +281,10 @@ func test_every_dungeon_arms_every_class_from_afar() -> void:
 		+ [BOSSES.slice(11, 14), BOSSES.slice(14, 18), BOSSES.slice(18, 21), BOSSES.slice(21, 25)]
 		+ [BOSSES.slice(25, 28), BOSSES.slice(28, 32), BOSSES.slice(32, 36)]
 		+ [BOSSES.slice(36, 39), BOSSES.slice(39, 43)]
-		+ [BOSSES.slice(43, 46), BOSSES.slice(46)]
+		+ [BOSSES.slice(43, 46), BOSSES.slice(46, 50), BOSSES.slice(50, 53), BOSSES.slice(53, 57)]
+		+ [BOSSES.slice(57, 61), BOSSES.slice(61, 64), BOSSES.slice(64, 68)]
+		+ [BOSSES.slice(68, 71), BOSSES.slice(71, 75), BOSSES.slice(75, -4)]
+		+ [BOSSES.slice(-4)]
 	):
 		for id: StringName in CLASSES:
 			var found: int = 0

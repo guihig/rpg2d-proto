@@ -8,6 +8,10 @@ const DEFENSE_K: float = 50.0
 const PHYSICAL: StringName = &"physical"
 const MAGIC: StringName = &"magic"
 const MAGIC_DEFENSE: float = 0.5
+## Crit chance stops here; what is above it adds to the crit multiplier one for one
+## (a rogue at 141% crits 75% of the time for 0.66 more). Uncapped, rogue gear passed
+## 100% by level 9 and every crit roll after that did nothing.
+const CRIT_CAP: float = 0.75
 
 
 ## Outgoing damage before the target's defense. Returns {amount: int, is_crit: bool}.
@@ -21,9 +25,9 @@ static func roll_outgoing(
 	power: float = 1.0
 ) -> Dictionary:
 	var raw: float = (base_damage + attack) * power
-	var is_crit: bool = rng.randf() < crit_chance
+	var is_crit: bool = rng.randf() < minf(crit_chance, CRIT_CAP)
 	if is_crit:
-		raw *= crit_multiplier
+		raw *= crit_multiplier + maxf(0.0, crit_chance - CRIT_CAP)
 	return {"amount": maxi(1, roundi(raw)), "is_crit": is_crit}
 
 

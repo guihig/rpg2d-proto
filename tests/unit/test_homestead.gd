@@ -84,7 +84,7 @@ func test_moving_takes_the_whole_house_along() -> void:
 	home.put_down(&"table", Vector2(60, 60))
 	assert_eq(home.check_move(hero, &"midwater", 100), Homestead.Result.NO_PLOT)
 	home.buy_plot(hero, catalog.plot(&"midwater"))
-	hero.gold = 100
+	hero.gold = catalog.moving_gold
 	assert_true(home.move(hero, &"midwater", catalog.moving_gold))
 	assert_eq(home.land, &"midwater")
 	assert_eq(home.placed.size(), 1)

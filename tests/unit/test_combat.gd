@@ -27,10 +27,23 @@ func test_roll_no_crit() -> void:
 	assert_false(r.is_crit)
 
 
-func test_roll_always_crit() -> void:
-	var r: Dictionary = DamageCalc.roll_outgoing(5, 10, 1.0, 2.0, _rng())
-	assert_eq(r.amount, 30)
-	assert_true(r.is_crit)
+func test_crit_chance_stops_at_the_cap() -> void:
+	var rng: RandomNumberGenerator = _rng()
+	var crits: int = 0
+	for i: int in 2000:
+		if DamageCalc.roll_outgoing(5, 10, 1.4, 2.0, rng).is_crit:
+			crits += 1
+	assert_almost_eq(crits / 2000.0, DamageCalc.CRIT_CAP, 0.04)
+
+
+func test_crit_over_the_cap_adds_to_the_multiplier() -> void:
+	var rng: RandomNumberGenerator = _rng()
+	for i: int in 50:
+		var r: Dictionary = DamageCalc.roll_outgoing(5, 10, 1.0, 2.0, rng)
+		if r.is_crit:
+			assert_eq(r.amount, roundi(15 * (2.0 + 1.0 - DamageCalc.CRIT_CAP)))
+			return
+	fail_test("no crit in 50 rolls at the cap")
 
 
 func test_roll_is_deterministic_for_seed() -> void:

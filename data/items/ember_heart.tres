@@ -1,0 +1,46 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_naedr"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_dqtqk"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_g46qi"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_scu5b"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ici0b"]
+atlas = ExtResource("2_dqtqk")
+region = Rect2(80, 7312, 16, 16)
+
+[sub_resource type="Resource" id="Resource_jbunm"]
+script = ExtResource("3_g46qi")
+stat = &"magic"
+flat = 43.0
+
+[sub_resource type="Resource" id="Resource_8v8w2"]
+script = ExtResource("3_g46qi")
+stat = &"defense"
+flat = 18.0
+
+[sub_resource type="Resource" id="Resource_klyyb"]
+script = ExtResource("3_g46qi")
+stat = &"max_hp"
+flat = 40.0
+
+[resource]
+script = ExtResource("4_scu5b")
+weapon_type = &"totem"
+modifiers = Array[ExtResource("3_g46qi")]([SubResource("Resource_jbunm"), SubResource("Resource_8v8w2"), SubResource("Resource_klyyb")])
+affix_pool = ExtResource("1_naedr")
+made_for = &"druid"
+specials = Dictionary[StringName, float]({
+&"bloom_heal": 0.48,
+&"heal_power": 0.12
+})
+power_text = "Bloom heals 48% more and all your heals 12%."
+set_id = &"the_eldertide"
+tier = 4
+dropped_by = "the Last Flame"
+id = &"ember_heart"
+display_name = "Ember Heart"
+icon = SubResource("AtlasTexture_ici0b")
+rarity = 4
+value = 1600
+description = "A coal from the last evening, carried down the stair in a keeper's mouth."

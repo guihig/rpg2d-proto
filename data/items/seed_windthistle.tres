@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="SeedData" format=3]
+
+[ext_resource type="Resource" path="res://data/items/windthistle.tres" id="1_r48wc"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_vlcqy"]
+[ext_resource type="Script" path="res://src/home/garden/seed_data.gd" id="3_godrf"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5n2xg"]
+atlas = ExtResource("2_vlcqy")
+region = Rect2(320, 2976, 16, 16)
+
+[resource]
+script = ExtResource("3_godrf")
+plant_name = "Windthistle"
+crop = ExtResource("1_r48wc")
+level = 39
+xp = 900
+hours = 24.0
+lands = Array[StringName]([&"skyfold"])
+only_there = true
+young = Rect2(240, 2864, 16, 16)
+ripe = Rect2(256, 2960, 16, 16)
+id = &"seed_windthistle"
+display_name = "Windthistle Seeds"
+icon = SubResource("AtlasTexture_5n2xg")
+stack_size = 99
+value = 4

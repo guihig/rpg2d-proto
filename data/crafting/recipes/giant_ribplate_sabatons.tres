@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_7jp2y"]
+[ext_resource type="Resource" path="res://data/items/obdurite_bar.tres" id="2_ir1q3"]
+[ext_resource type="Resource" path="res://data/items/giant_bone.tres" id="3_xc6nn"]
+[ext_resource type="Resource" path="res://data/items/skyiron_bar.tres" id="4_effhd"]
+[ext_resource type="Resource" path="res://data/items/ribplate_sabatons.tres" id="5_4ae61"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_cjsb2"]
+
+[sub_resource type="Resource" id="Resource_3htva"]
+script = ExtResource("1_7jp2y")
+item = ExtResource("2_ir1q3")
+count = 3
+
+[sub_resource type="Resource" id="Resource_qeqvi"]
+script = ExtResource("1_7jp2y")
+item = ExtResource("3_xc6nn")
+count = 6
+
+[sub_resource type="Resource" id="Resource_a54o2"]
+script = ExtResource("1_7jp2y")
+item = ExtResource("4_effhd")
+
+[resource]
+script = ExtResource("6_cjsb2")
+id = &"giant_ribplate_sabatons"
+output = ExtResource("5_4ae61")
+ingredients = Array[ExtResource("1_7jp2y")]([SubResource("Resource_3htva"), SubResource("Resource_qeqvi"), SubResource("Resource_a54o2")])
+gold_cost = 3000
+skill_level = 35
+xp = 3600

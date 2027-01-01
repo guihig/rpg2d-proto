@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_jorsg"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_ax5sv"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_nu5p4"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_s3iv8"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5pp6v"]
+atlas = ExtResource("2_ax5sv")
+region = Rect2(192, 4416, 16, 16)
+
+[sub_resource type="Resource" id="Resource_eisbn"]
+script = ExtResource("3_nu5p4")
+stat = &"magic"
+flat = 17.0
+
+[sub_resource type="Resource" id="Resource_q0nab"]
+script = ExtResource("3_nu5p4")
+stat = &"defense"
+flat = 13.0
+
+[sub_resource type="Resource" id="Resource_ccnqd"]
+script = ExtResource("3_nu5p4")
+stat = &"max_mp"
+flat = 44.0
+
+[resource]
+script = ExtResource("4_s3iv8")
+slot = 3
+modifiers = Array[ExtResource("3_nu5p4")]([SubResource("Resource_eisbn"), SubResource("Resource_q0nab"), SubResource("Resource_ccnqd")])
+affix_pool = ExtResource("1_jorsg")
+look = &"mindweave_circlet"
+set_id = &"mindweave"
+tier = 5
+dropped_by = "the Iris"
+id = &"mindweave_circlet"
+display_name = "Mindweave Circlet"
+icon = SubResource("AtlasTexture_5pp6v")
+rarity = 3
+value = 750
+description = "A thread of thought, wound round the brow. It hums the end of tunes you forgot."

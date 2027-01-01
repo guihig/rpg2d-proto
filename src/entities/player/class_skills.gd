@@ -76,6 +76,11 @@ func cooldown_ratio(slot: int) -> float:
 	return clampf(cooldown_left(slot) / data.cooldown, 0.0, 1.0)
 
 
+## A talent took this skill away (it reads "Sealed", not a level, on the HUD).
+func is_sealed(slot: int) -> bool:
+	return _is_sealed(slot)
+
+
 func block_reason(slot: int) -> String:
 	if player.health.is_dead():
 		return "Dead"

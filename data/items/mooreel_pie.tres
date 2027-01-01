@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="MealData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="1_kee6s"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="2_j1eqf"]
+[ext_resource type="Script" path="res://src/items/cooking/meal_data.gd" id="3_iwluf"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hvima"]
+atlas = ExtResource("1_kee6s")
+region = Rect2(144, 2976, 16, 16)
+
+[sub_resource type="Resource" id="Resource_bm7ur"]
+script = ExtResource("2_j1eqf")
+stat = &"magic"
+flat = 10.0
+
+[sub_resource type="Resource" id="Resource_f0tp6"]
+script = ExtResource("2_j1eqf")
+stat = &"max_mp"
+flat = 18.0
+
+[resource]
+script = ExtResource("3_iwluf")
+modifiers = Array[ExtResource("2_j1eqf")]([SubResource("Resource_bm7ur"), SubResource("Resource_f0tp6")])
+id = &"mooreel_pie"
+display_name = "Moor Eel Pie"
+icon = SubResource("AtlasTexture_hvima")
+rarity = 2
+stack_size = 10
+value = 436
+description = "Eat it before bed and you will sleep without dreaming. Mostly."

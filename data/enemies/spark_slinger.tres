@@ -1,0 +1,37 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Resource" path="res://data/loot_tables/spark_slinger.tres" id="1_lljdy"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_ka66d"]
+[ext_resource type="Resource" path="res://data/patterns/slinger_spark.tres" id="3_ka66d"]
+[ext_resource type="Script" path="res://src/entities/enemies/enemy_data.gd" id="3_kdi0g"]
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="4_75xm5"]
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="5_nli6v"]
+
+[sub_resource type="Resource" id="Resource_rb5wi"]
+script = ExtResource("5_nli6v")
+max_hp = 1922
+attack = 29
+defense = 21
+move_speed = 50.0
+crit_chance = 0.0
+
+[resource]
+script = ExtResource("3_kdi0g")
+id = &"spark_slinger"
+display_name = "Spark Slinger"
+roles = 2
+voice = &"folk"
+stats = SubResource("Resource_rb5wi")
+xp = 194
+skill_xp_scale = 0.09
+level = 42
+loot_table = ExtResource("1_lljdy")
+gold_min = 62
+gold_max = 112
+gold_chance = 0.65
+aggro_range = 168.0
+leash_range = 263.0
+attack_range = 155.0
+attack_cooldown = 1.4
+preferred_distance = 108.0
+patterns = Array[ExtResource("2_ka66d")]([ExtResource("3_ka66d")])

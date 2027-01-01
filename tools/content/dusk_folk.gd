@@ -7,31 +7,31 @@ const NPCS: Array[Dictionary] = [
 	{
 		"name": "Merchant",
 		"pos": Vector2(168, 136),
-		"display": "Isolde Tapper",
+		"display": "Wenna Tallow",
 		"row": NPC_ROW + 0,
 		"prompt": "Trade",
 	},
 	{
-		"name": "Lamplighter",
-		"pos": Vector2(456, 190),
-		"display": "First Lamplighter Verity",
+		"name": "Harbormaster",
+		"pos": Vector2(72, 190),
+		"display": "Harbormaster Ember",
 		"row": NPC_ROW + 1,
 		"lines":
 		[
-			"We light them in order. If you light them out of order, somebody writes to me.",
-			"The big one in the square has never gone out. There's a rota. I'm on it. We're all on it."
+			"Lampwick. Mind the lamps, they're older than you and better behaved.",
+			"Ships come in by the lighthouse that still works. It's that one. The only one."
 		],
 	},
 	{
 		"name": "Smith",
 		"pos": Vector2(424, 152),
-		"display": "Garrick Cole",
+		"display": "Brannoc Soot",
 		"row": NPC_ROW + 2,
 		"flip": true,
 		"lines":
 		[
-			"Best-lit job in town, this. Half of them only come in to read the paper.",
-			"It wasn't always dark, you know. I had a sundial shop. Well. There you are."
+			"Iron's the same in the dark. It's the smith that's different. I hit by ear now.",
+			"Nadir and tideiron come up from the Undertide. Down here we just make them into things."
 		],
 	},
 	{
@@ -45,12 +45,12 @@ const NPCS: Array[Dictionary] = [
 	{
 		"name": "Tanner",
 		"pos": Vector2(360, 88),
-		"display": "Posy Thread",
+		"display": "Mabli Shears",
 		"row": NPC_ROW + 3,
 		"lines":
 		[
-			"If it's got more hole than coat, that's not damage, dear, that's lace.",
-			"I sew by feel. Hold still. ...Was that you? Sorry."
+			"Moth silk, stag hide, the odd widow. Nothing in the Mothwood dies quietly but the silk.",
+			"A good jerkin keeps the dark off. Not all of it. Enough of it."
 		],
 	},
 	{
@@ -64,12 +64,12 @@ const NPCS: Array[Dictionary] = [
 	{
 		"name": "Alchemist",
 		"pos": Vector2(120, 248),
-		"display": "Nurse Nettle",
+		"display": "Apothecary Dim",
 		"row": NPC_ROW + 4,
 		"lines":
 		[
-			"Follow the candle with your eyes. No, with your eyes. Put your hand down.",
-			"Everybody's a little bit pale. It's nothing. Carrots don't help, before you ask."
+			"Lampwort for the eyes. You squint less. You see more of what you'd rather not, mind.",
+			"Bring me mutecaps and I'll brew you something to hear your own heart by."
 		],
 	},
 	{
@@ -88,52 +88,61 @@ const NPCS: Array[Dictionary] = [
 		"prompt": "Open",
 		"still": true,
 	},
-	# Lampend, on the Lanternless Shore.
+	# Wickford, on the Lanternless Shore.
 	{
-		"name": "Keeper",
-		"pos": Vector2(-440, -248),
-		"display": "Old Tobit",
+		"name": "Lamplighter",
+		"pos": Vector2(920, 616),
+		"display": "Lamplighter Rook",
 		"row": NPC_ROW + 5,
 		"lines":
 		[
-			"First lamp on the road, this. People say last. Depends which way you're facing.",
-			"See the stars in the water? Now look up. Go on. ...No. Nor me. Forty years."
+			"Every evening, which is all of them, I walk the road with the flame and light what I can.",
+			"Past Wickford the lamps stop. Not because we stop. Because they get knocked over."
 		],
 	},
-	# Mothering, in the Mothwood.
+	# The Cold Light, on the shore.
 	{
-		"name": "Aunt",
-		"pos": Vector2(-1032, -1224),
-		"display": "Aunt Hollis",
+		"name": "Keeper",
+		"pos": Vector2(120, 984),
+		"display": "Keeper Gwil",
 		"row": NPC_ROW + 6,
 		"lines":
 		[
-			"Knock on the silk, dear, not through the silk.",
-			"I leave the light on for them at night. It's always night. It's got quite crowded."
+			"I climb up and I trim the wick and there's nothing to light it with. I do it anyway.",
+			"If the sun comes back it'll want to know where the coast is. I'll be ready."
 		],
 	},
-	# Paneside, in the Shatterfields.
+	# Silkhollow, in the Mothwood.
 	{
-		"name": "Skywatcher",
-		"pos": Vector2(-2680, -776),
-		"display": "Skywatcher Lorcan",
+		"name": "Spinner",
+		"pos": Vector2(888, -584),
+		"display": "Spinner Oda",
 		"row": NPC_ROW + 7,
 		"lines":
 		[
-			"Don't lean on that. That's a Thursday.",
-			"In that one it's raining. In the next one it's just stopped. Have a seat, that one's got sun."
+			"The moths go round and round the lamps. They're not stupid. They remember the sun.",
+			"Don't light a lantern near the cocoons. Something in them is waiting for a morning."
 		],
 	},
-	# Hush, in the Quiet.
+	# Glazemouth, on the edge of the glass.
 	{
-		"name": "Librarian",
-		"pos": Vector2(-1640, 888),
-		"display": "Librarian Hester",
+		"name": "Glazier",
+		"pos": Vector2(1800, 200),
+		"display": "Glazier Fenn",
 		"row": NPC_ROW + 8,
 		"lines":
 		[
-			"[A card.] RETURNS ON THE LEFT. BORROWING ON THE RIGHT. SCREAMING OUTSIDE.",
-			"[Another.] YOUR BOOK IS FORTY YEARS OVERDUE. SO IS EVERYBODY'S. WE HAVE STOPPED COUNTING."
+			"It fell there. All of it. I was a boy. It rang like a bell, and then it was in pieces.",
+			"Pick up a shard and it's warm. Still. After all this time. I keep one in my bed."
 		],
+	},
+	# Hushby, in the Quiet.
+	{
+		"name": "Whisperer",
+		"pos": Vector2(2584, -456),
+		"display": "Whisperer Nain",
+		"row": NPC_ROW + 9,
+		"lines":
+		["...", "(She writes on a slate:) Don't shout. Out there, they come to the noise."],
 	},
 ]

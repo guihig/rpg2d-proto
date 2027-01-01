@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_5bke7"]
+[ext_resource type="Resource" path="res://data/items/rib_carp.tres" id="2_r5oon"]
+[ext_resource type="Resource" path="res://data/items/bonebell.tres" id="3_uixne"]
+[ext_resource type="Resource" path="res://data/items/salt.tres" id="4_1f7ri"]
+[ext_resource type="Resource" path="res://data/items/ribcarp_broth.tres" id="5_alnhb"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_v0q1u"]
+
+[sub_resource type="Resource" id="Resource_fbx8b"]
+script = ExtResource("1_5bke7")
+item = ExtResource("2_r5oon")
+
+[sub_resource type="Resource" id="Resource_e62qx"]
+script = ExtResource("1_5bke7")
+item = ExtResource("3_uixne")
+
+[sub_resource type="Resource" id="Resource_blksp"]
+script = ExtResource("1_5bke7")
+item = ExtResource("4_1f7ri")
+
+[resource]
+script = ExtResource("6_v0q1u")
+id = &"cook_ribcarp_broth"
+output = ExtResource("5_alnhb")
+ingredients = Array[ExtResource("1_5bke7")]([SubResource("Resource_fbx8b"), SubResource("Resource_e62qx"), SubResource("Resource_blksp")])
+skill = &"cooking"
+skill_level = 29
+xp = 186

@@ -12,6 +12,8 @@ const SCENE_PATH: String = "res://src/world/test_room_map.tscn"
 
 const TILE: int = 16
 const COLUMNS: int = 16
+## Rows that have tiles in all 32 columns (terrain in the right half of the atlas).
+const WIDE: Array[Vector2i] = [Vector2i(487, 495)]
 ## The atlas rows with tiles (the rest are icons): first, last.
 const ROWS: Array[Vector2i] = [
 	Vector2i(0, 44),
@@ -26,11 +28,20 @@ const ROWS: Array[Vector2i] = [
 	Vector2i(244, 246),
 	Vector2i(256, 264),
 	Vector2i(280, 289),
-	Vector2i(304, 312),
+	Vector2i(303, 312),
 	Vector2i(320, 328),
 	Vector2i(368, 376),
 	Vector2i(344, 352),
-	Vector2i(392, 400)
+	Vector2i(389, 400),
+	Vector2i(407, 416),
+	Vector2i(440, 448),
+	Vector2i(460, 468),
+	Vector2i(487, 495),
+	Vector2i(504, 511),
+	Vector2i(184, 184),
+	Vector2i(273, 275),
+	Vector2i(277, 279),
+	Vector2i(214, 214)
 ]
 ## Physics layer 1 = "world" (see [layer_names] in project.godot).
 const WORLD_LAYER: int = 1
@@ -110,6 +121,33 @@ const SOLID: Array[Vector2i] = [
 	Vector2i(8, 372),
 	Vector2i(9, 372),
 	Vector2i(10, 372),
+	Vector2i(0, 412),
+	Vector2i(1, 412),
+	Vector2i(2, 412),
+	Vector2i(8, 412),
+	Vector2i(9, 412),
+	Vector2i(10, 412),
+	Vector2i(0, 444),
+	Vector2i(1, 444),
+	Vector2i(2, 444),
+	Vector2i(8, 444),
+	Vector2i(9, 444),
+	Vector2i(10, 444),
+	Vector2i(0, 491),
+	Vector2i(1, 491),
+	Vector2i(2, 491),
+	Vector2i(8, 491),
+	Vector2i(9, 491),
+	Vector2i(10, 491),
+	Vector2i(16, 491),
+	Vector2i(17, 491),
+	Vector2i(18, 491),
+	Vector2i(24, 491),
+	Vector2i(25, 491),
+	Vector2i(26, 491),
+	Vector2i(0, 275),
+	Vector2i(1, 275),
+	Vector2i(2, 275),
 ]
 ## Rock that blocks light (cave lights cast shadows, see CaveLighting): the
 ## whole tile, except the cliff rock that build_dungeons.gd places above a
@@ -143,6 +181,24 @@ const OCCLUDE_FULL: Array[Vector2i] = [
 	Vector2i(2, 372),
 	Vector2i(8, 372),
 	Vector2i(10, 372),
+	Vector2i(0, 412),
+	Vector2i(2, 412),
+	Vector2i(8, 412),
+	Vector2i(10, 412),
+	Vector2i(0, 444),
+	Vector2i(2, 444),
+	Vector2i(8, 444),
+	Vector2i(10, 444),
+	Vector2i(0, 491),
+	Vector2i(2, 491),
+	Vector2i(8, 491),
+	Vector2i(10, 491),
+	Vector2i(16, 491),
+	Vector2i(18, 491),
+	Vector2i(24, 491),
+	Vector2i(26, 491),
+	Vector2i(0, 275),
+	Vector2i(2, 275),
 ]
 const OCCLUDE_TOP_HALF: Array[Vector2i] = [
 	Vector2i(0, 1),
@@ -158,7 +214,16 @@ const OCCLUDE_TOP_HALF: Array[Vector2i] = [
 	Vector2i(1, 324),
 	Vector2i(9, 324),
 	Vector2i(1, 372),
-	Vector2i(9, 372)
+	Vector2i(9, 372),
+	Vector2i(1, 412),
+	Vector2i(9, 412),
+	Vector2i(1, 444),
+	Vector2i(9, 444),
+	Vector2i(1, 491),
+	Vector2i(9, 491),
+	Vector2i(17, 491),
+	Vector2i(25, 491),
+	Vector2i(1, 275)
 ]
 ## Props: collider on the bottom part only, so characters can overlap their tops.
 ## Outdoors: signpost (9,27), campfire (7,29). Trees, bushes and rocks are in
@@ -230,8 +295,11 @@ func _build_tile_set(texture: Texture2D) -> TileSet:
 	var rows: Array = []
 	for part: Vector2i in ROWS:
 		rows.append_array(range(part.x, part.y + 1))
+	var wide: Array = []
+	for part: Vector2i in WIDE:
+		wide.append_array(range(part.x, part.y + 1))
 	for y: int in rows:
-		for x: int in COLUMNS:
+		for x: int in COLUMNS * 2 if y in wide else COLUMNS:
 			var coords: Vector2i = Vector2i(x, y)
 			if skip.has(coords):
 				continue
@@ -294,12 +362,6 @@ func _add_scenery(tile_set: TileSet) -> void:
 			source.create_alternative_tile(slot, i + 1)
 			var data: TileData = source.get_tile_data(slot, i + 1)
 			_stand(data, kind, origin, reach, Scenery.JITTER[i])
-	var shine: CanvasItemMaterial = CanvasItemMaterial.new()
-	shine.light_mode = CanvasItemMaterial.LIGHT_MODE_UNSHADED
-	for name: StringName in Scenery.SHINING:
-		var slot: Vector2i = Scenery.slot(name)
-		for i: int in source.get_alternative_tiles_count(slot):
-			source.get_tile_data(slot, source.get_alternative_tile_id(slot, i)).material = shine
 	for ramp: StringName in Scenery.CLIFFS:
 		for y: int in Scenery.CLIFF_PHASE * Scenery.CLIFF_PHASE:
 			for x: int in 16:

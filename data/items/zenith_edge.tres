@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_ln742"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_xcyhh"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_aped7"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_fcywj"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6n4w6"]
+atlas = ExtResource("2_xcyhh")
+region = Rect2(384, 7568, 16, 16)
+
+[sub_resource type="Resource" id="Resource_7cxbm"]
+script = ExtResource("3_aped7")
+stat = &"attack"
+flat = 90.0
+
+[sub_resource type="Resource" id="Resource_mguv5"]
+script = ExtResource("3_aped7")
+stat = &"crit_chance"
+flat = 0.094
+
+[sub_resource type="Resource" id="Resource_rlvi0"]
+script = ExtResource("3_aped7")
+stat = &"max_hp"
+flat = 54.0
+
+[resource]
+script = ExtResource("4_fcywj")
+weapon_type = &"sword"
+modifiers = Array[ExtResource("3_aped7")]([SubResource("Resource_7cxbm"), SubResource("Resource_mguv5"), SubResource("Resource_rlvi0")])
+affix_pool = ExtResource("1_ln742")
+tier = 6
+id = &"zenith_edge"
+display_name = "Zenith Edge"
+icon = SubResource("AtlasTexture_6n4w6")
+rarity = 3
+value = 900
+description = "Forged where the sun never sets. The edge never cools."

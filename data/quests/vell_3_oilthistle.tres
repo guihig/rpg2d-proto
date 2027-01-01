@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_ncgfe"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_voqmn"]
+[ext_resource type="Resource" path="res://data/items/steam_tonic.tres" id="3_1fexx"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="4_8ies1"]
+
+[sub_resource type="Resource" id="Resource_itsh4"]
+script = ExtResource("1_ncgfe")
+kind = 1
+target = &"oilthistle"
+count = 5
+label = "Oilthistle"
+
+[resource]
+script = ExtResource("4_8ies1")
+id = &"vell_3_oilthistle"
+title = "Slick"
+giver = "Apothecary Vell"
+objectives = Array[ExtResource("1_ncgfe")]([SubResource("Resource_itsh4")])
+requires = Array[StringName]([&"vell_2_smokebloom"])
+offer_lines = PackedStringArray("The works stopped and the thistles moved in. They oil themselves. I\'d like to know how.", "A tonic of it keeps the joints going. Mine, I mean. Not the machines\'.", "Five, from the yards of the Idle Works. Herbalism 31.")
+reminder_lines = PackedStringArray("Five oilthistle, in the yards of the Idle Works.")
+complete_lines = PackedStringArray("Slick as anything. Give my knees a week and they\'ll squeak less than the Clock.")
+reward_gold = 1500
+reward_xp = 4900
+reward_items = Array[ExtResource("2_voqmn")]([ExtResource("3_1fexx"), ExtResource("3_1fexx")])
+reward_gear_tier = 5

@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_s8rry"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_6yo07"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_ef5of"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_vj8ud"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wgwn0"]
+atlas = ExtResource("2_6yo07")
+region = Rect2(16, 7600, 16, 16)
+
+[sub_resource type="Resource" id="Resource_7vnf1"]
+script = ExtResource("3_ef5of")
+stat = &"defense"
+flat = 17.0
+
+[resource]
+script = ExtResource("4_vj8ud")
+slot = 4
+modifiers = Array[ExtResource("3_ef5of")]([SubResource("Resource_7vnf1")])
+affix_pool = ExtResource("1_s8rry")
+look = &"rivetplate_pauldrons"
+tier = 5
+id = &"rivetplate_pauldrons"
+display_name = "Rivetplate Pauldrons"
+icon = SubResource("AtlasTexture_wgwn0")
+rarity = 1
+value = 100
+description = "Each rivet a little head of brass, all watching the same way."

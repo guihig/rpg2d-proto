@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_qavdq"]
+[ext_resource type="Resource" path="res://data/items/obdurite_bar.tres" id="2_rn0ry"]
+[ext_resource type="Resource" path="res://data/items/giant_bone.tres" id="3_cvmpo"]
+[ext_resource type="Resource" path="res://data/items/skyiron_bar.tres" id="4_gegqy"]
+[ext_resource type="Resource" path="res://data/items/knuckle_idol.tres" id="5_vjli3"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_qyvq0"]
+
+[sub_resource type="Resource" id="Resource_jruxj"]
+script = ExtResource("1_qavdq")
+item = ExtResource("2_rn0ry")
+count = 3
+
+[sub_resource type="Resource" id="Resource_4yo0n"]
+script = ExtResource("1_qavdq")
+item = ExtResource("3_cvmpo")
+count = 6
+
+[sub_resource type="Resource" id="Resource_wmbie"]
+script = ExtResource("1_qavdq")
+item = ExtResource("4_gegqy")
+
+[resource]
+script = ExtResource("6_qyvq0")
+id = &"giant_knuckle_idol"
+output = ExtResource("5_vjli3")
+ingredients = Array[ExtResource("1_qavdq")]([SubResource("Resource_jruxj"), SubResource("Resource_4yo0n"), SubResource("Resource_wmbie")])
+gold_cost = 3000
+skill_level = 35
+xp = 3600

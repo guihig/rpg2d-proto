@@ -7,7 +7,6 @@ extends RefCounted
 ## claws and maybe a tail that stings over the head).
 ## Positions are [front, back, side], in the canvas of the text files.
 
-const DuskRigs = preload("res://tools/content/enemy_rigs_dusk.gd")
 const FRONT: int = HeroPieces.FRONT
 const BACK: int = HeroPieces.BACK
 const SIDE: int = HeroPieces.SIDE
@@ -15,6 +14,7 @@ const SIDE: int = HeroPieces.SIDE
 const ORIGIN: Vector2i = Vector2i(4, 6)
 const SOLE_ROW: int = 21
 const CELL: int = EnemySheet.CELL
+const Dusk = preload("res://tools/content/enemy_rigs_dusk.gd")
 
 ## What folk get unless their entry says otherwise (the heroes' build).
 const FOLK: Dictionary = {
@@ -610,7 +610,7 @@ var _image: Image
 ## Frame `i` of `view` of enemy `id`, without the outline.
 func frame(id: StringName, view: int, i: int) -> Image:
 	_name = id
-	_rig = RIGS[id] if RIGS.has(id) else DuskRigs.RIGS[id]
+	_rig = RIGS[id] if RIGS.has(id) else Dusk.RIGS[id]
 	_image = Image.create_empty(CELL, CELL, false, Image.FORMAT_RGBA8)
 	var cast: int = i - EnemySheet.CAST_FIRST
 	var pose: HeroMotion.Pose = _cast(cast, view) if cast >= 0 else HeroMotion.poses(view)[i]

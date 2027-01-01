@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="1_en0kd"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_mpotl"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cggej"]
+atlas = ExtResource("1_en0kd")
+region = Rect2(432, 2960, 16, 16)
+
+[resource]
+script = ExtResource("2_mpotl")
+id = &"sunlit_draught"
+display_name = "Sunlit Draught"
+icon = SubResource("AtlasTexture_cggej")
+rarity = 3
+stack_size = 10
+value = 1200
+description = "Restores 250 HP."
+heal_amount = 250

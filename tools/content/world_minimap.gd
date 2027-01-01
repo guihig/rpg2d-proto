@@ -39,10 +39,23 @@ const GROUND: Dictionary[StringName, Color] = {
 	&"pearlfields": Color("bcbcda"),
 	&"wreckwall": Color("756d58"),
 	&"long_trench": Color("2b3b74"),
-	&"lanternless_shore": Color("3f5674"),
-	&"mothwood": Color("4c5a4e"),
-	&"shatterfields": Color("8fa6bc"),
-	&"the_quiet": Color("8d8794"),
+	&"lanternless_shore": Color("3a3a50"),
+	&"mothwood": Color("74808a"),
+	&"shatterfields": Color("a49cc2"),
+	&"the_quiet": Color("646266"),
+	&"cogwater": Color("5e9a80"),
+	&"smokeflats": Color("4e4846"),
+	&"idle_works": Color("96582c"),
+	&"boilerheart": Color("a0402c"),
+	&"ribgate": Color("8a9058"),
+	&"marrowmoor": Color("9a5a6a"),
+	&"skullcap": Color("c4bca8"),
+	&"heartpit": Color("7a2430"),
+	&"kite_isles": Color("7aa85a"),
+	&"cloud_gardens": Color("c8d8c8"),
+	&"tempest_stair": Color("5a6470"),
+	&"zenith": Color("d8b850"),
+	&"open_blue": Color("a0c0d8"),
 }
 ## Pools per atlas row (bog, lava); other water is WATER, the sea darkens
 ## away from the shore.
@@ -50,6 +63,11 @@ const POOLS: Dictionary[int, Color] = {37: Color("24585a"), 39: Color("c0453b")}
 const WATER: Color = Color("3a74c0")
 const DEEP: Color = Color("1f3f80")
 const SHORE: Color = Color("d8b67c")
+## A land in the sky (layout SEA_ROW = the sky row) shows open air instead of sea.
+const SKY_ROW: int = 277
+const SKY: Color = Color("96c4ec")
+const SKY_DEEP: Color = Color("6a9ad0")
+const SKY_SHORE: Color = Color("e2eefa")
 ## Cells from the shore to the deepest blue.
 const SHELF: int = 5
 ## The sea chart: map cells per pixel, its paper and ink.
@@ -61,6 +79,7 @@ const PIER: Color = Color("6b4a35")
 var _town: Rect2i
 var _walled: bool
 var _houses: Dictionary = {}
+var _sky: bool = false
 
 
 ## `b` is the world builder: its world, zones and cell sets (rock, water,
@@ -69,6 +88,7 @@ func save(b: Object, path: String) -> Error:
 	var layout: Object = b.get(&"_layout")
 	_town = layout.TOWN.RECT
 	_walled = layout.TOWN.WALLED
+	_sky = layout.get(&"SEA_ROW") == SKY_ROW
 	for house: Array in layout.HOUSES:
 		for cell: Vector2i in Scenery.footprint(house[1], house[0]):
 			_houses[cell] = true
@@ -102,7 +122,7 @@ func _color(b: Object, cell: Vector2i) -> Color:
 			[b.get(&"cobbles"), PATH_COLOR],
 			[b.get(&"field"), FIELD],
 			[trees, _ground(b, cell).darkened(0.35)],
-			[_coast(b, cell), SHORE],
+			[_coast(b, cell), SKY_SHORE if _sky else SHORE],
 		],
 		cell
 	)
@@ -150,8 +170,10 @@ func _sea_color(b: Object, cell: Vector2i) -> Color:
 				cell + Vector2i((Vector2.from_angle(angle * TAU / 8.0) * reach).round())
 			)
 			if world.has_point(at) and not sea.has(at):
-				return WATER.lerp(DEEP, float(reach - 1) / SHELF)
-	return DEEP
+				return (SKY if _sky else WATER).lerp(
+					SKY_DEEP if _sky else DEEP, float(reach - 1) / SHELF
+				)
+	return SKY_DEEP if _sky else DEEP
 
 
 ## The land as the sea chart shows it (SeaChartScreen): CHART_CELL cells per pixel, clear
@@ -159,19 +181,22 @@ func _sea_color(b: Object, cell: Vector2i) -> Color:
 func _save_chart(b: Object, map: Image) -> Error:
 	var sea: Dictionary = b.get(&"sea")
 	var origin: Vector2i = (b.get(&"world") as Rect2i).position
-	var size: Vector2i = map.get_size() / CHART_CELL + Vector2i(2, 2)
+	# A layout may draw itself smaller (CHART_CELL of its own): the chart is filling up.
+	var own: Variant = b.get(&"_layout").get(&"CHART_CELL")
+	var step: int = own if own != null else CHART_CELL
+	var size: Vector2i = map.get_size() / step + Vector2i(2, 2)
 	var chart: Image = Image.create_empty(size.x, size.y, false, Image.FORMAT_RGBA8)
 	for y: int in range(1, size.y - 1):
 		for x: int in range(1, size.x - 1):
 			var mix: Color = Color(0, 0, 0, 0)
 			var dry: int = 0
-			for i: int in CHART_CELL * CHART_CELL:
-				var part: Vector2i = Vector2i(i % CHART_CELL, i / CHART_CELL)
-				var at: Vector2i = Vector2i(x - 1, y - 1) * CHART_CELL + part
+			for i: int in step * step:
+				var part: Vector2i = Vector2i(i % step, i / step)
+				var at: Vector2i = Vector2i(x - 1, y - 1) * step + part
 				if not sea.has(origin + at):
 					dry += 1
 					mix += map.get_pixelv(at)
-			if dry * 2 >= CHART_CELL * CHART_CELL:
+			if dry * 2 >= step * step:
 				var tone: Color = (mix / dry).lerp(CHART_PAPER, 0.35)
 				chart.set_pixel(x, y, Color(tone, 1.0))
 	var dry_land: Image = chart.duplicate()

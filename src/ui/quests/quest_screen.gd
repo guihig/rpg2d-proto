@@ -74,7 +74,7 @@ static func describe(quest: QuestData, hero: Character) -> Array[Array]:
 		var goal: QuestObjective = quest.objectives[i]
 		var done: int = hero.quests.progress(quest, i, hero.inventory)
 		var text: String = goal.label
-		if goal.kind != QuestObjective.Kind.EXPLORE or goal.count > 1:
+		if goal.kind != QuestObjective.Kind.EXPLORE:
 			text += "   %d / %d" % [done, goal.count]
 		lines.append([text, Paper.GOOD if done >= goal.count else Paper.INK])
 	if hero.quests.is_complete(quest, hero.inventory):
@@ -84,7 +84,7 @@ static func describe(quest: QuestData, hero: Character) -> Array[Array]:
 		lines.append([quest.offer_lines[-1].replace("\n", " "), Paper.DIM])
 		lines.append(["", Paper.INK])
 	lines.append(["Reward", Paper.ACCENT])
-	lines.append(["%d gold, %d XP" % [quest.reward_gold, quest.reward_xp], Paper.INK])
+	lines.append(["%d gold, %d XP" % [quest.reward_gold, quest.xp_reward()], Paper.INK])
 	for item: ItemData in quest.reward_items:
 		lines.append([item.display_name, Paper.rarity(item)])
 	if quest.reward_gear_rarity >= 0:

@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_fivc8"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_krr3o"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_d5aao"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_fd7ej"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_to4f3"]
+atlas = ExtResource("2_krr3o")
+region = Rect2(368, 7568, 16, 16)
+
+[sub_resource type="Resource" id="Resource_n5roa"]
+script = ExtResource("3_d5aao")
+stat = &"crit_chance"
+flat = 0.062
+
+[resource]
+script = ExtResource("4_fd7ej")
+slot = 9
+weapon_type = &"wand"
+modifiers = Array[ExtResource("3_d5aao")]([SubResource("Resource_n5roa")])
+shot_damage = 39
+shot_look = &"spark"
+affix_pool = ExtResource("1_fivc8")
+tier = 6
+id = &"static_wand"
+display_name = "Static Wand"
+icon = SubResource("AtlasTexture_to4f3")
+rarity = 2
+value = 360
+description = "Your hair stands up when you hold it. So does theirs, after."

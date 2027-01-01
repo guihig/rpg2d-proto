@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="1_p1jtg"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_y8bnm"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_v26y1"]
+atlas = ExtResource("1_p1jtg")
+region = Rect2(144, 6416, 16, 16)
+
+[resource]
+script = ExtResource("2_y8bnm")
+id = &"bottled_morning"
+display_name = "Bottled Morning"
+icon = SubResource("AtlasTexture_v26y1")
+rarity = 3
+stack_size = 10
+value = 580
+description = "Restores 150 HP."
+heal_amount = 150

@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_5o74x"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_dxyk1"]
+[ext_resource type="Resource" path="res://data/items/bottled_morning.tres" id="3_qa4c1"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="4_0isur"]
+
+[sub_resource type="Resource" id="Resource_b8b8s"]
+script = ExtResource("1_5o74x")
+target = &"coalheaver"
+count = 5
+label = "Coalheavers stopped"
+
+[sub_resource type="Resource" id="Resource_3pjkn"]
+script = ExtResource("1_5o74x")
+kind = 2
+target = &"tall_stack"
+label = "Reach the Tall Stack"
+
+[resource]
+script = ExtResource("4_0isur")
+id = &"corra_2_heavers"
+title = "Banking the Fires"
+giver = "Sweep Corra"
+objectives = Array[ExtResource("1_5o74x")]([SubResource("Resource_b8b8s"), SubResource("Resource_3pjkn")])
+requires = Array[StringName]([&"corra_1_wisps"])
+offer_lines = PackedStringArray("The coalheavers keep feeding the fires. Nobody tells them to. Nobody tells them to stop.", "Five of them. They\'ll throw coals under your feet. Get them before they do.", "Then go up to the Tall Stack and look down. Tell me if the smoke\'s getting thicker.")
+reminder_lines = PackedStringArray("Five coalheavers on the flats, then the Tall Stack in the northwest.")
+complete_lines = PackedStringArray("Thicker. And warmer. It\'s coming from the east, from the Boiler. It never used to.")
+reward_gold = 1700
+reward_xp = 5500
+reward_items = Array[ExtResource("2_dxyk1")]([ExtResource("3_qa4c1")])
+reward_gear_rarity = 3
+reward_gear_tier = 4

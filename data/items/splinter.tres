@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_yesg8"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_ypsi2"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_eta4r"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_2hu85"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hfa3x"]
+atlas = ExtResource("2_ypsi2")
+region = Rect2(48, 3008, 16, 16)
+
+[sub_resource type="Resource" id="Resource_nn7tf"]
+script = ExtResource("3_eta4r")
+stat = &"attack"
+flat = 48.0
+
+[sub_resource type="Resource" id="Resource_vqxn6"]
+script = ExtResource("3_eta4r")
+stat = &"crit_chance"
+flat = 0.081
+
+[resource]
+script = ExtResource("4_2hu85")
+weapon_type = &"dagger"
+modifiers = Array[ExtResource("3_eta4r")]([SubResource("Resource_nn7tf"), SubResource("Resource_vqxn6")])
+affix_pool = ExtResource("1_yesg8")
+tier = 5
+id = &"splinter"
+display_name = "Splinter"
+icon = SubResource("AtlasTexture_hfa3x")
+rarity = 2
+value = 300
+description = "A sliver of the giant, sharpened. The giant did not notice. You will."

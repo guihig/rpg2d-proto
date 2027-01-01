@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="LootTable" format=3]
 
 [ext_resource type="Script" path="res://src/items/loot_entry.gd" id="1_onb0v"]
-[ext_resource type="Resource" path="res://data/loot_tables/potions_tide.tres" id="2_n6wqa"]
+[ext_resource type="Resource" path="res://data/loot_tables/potions_dusk.tres" id="2_n6wqa"]
 [ext_resource type="Resource" path="res://data/loot_tables/gear_tide.tres" id="3_2i6md"]
 [ext_resource type="Resource" path="res://data/items/nadir_ore.tres" id="4_sian4"]
 [ext_resource type="Resource" path="res://data/items/aquamarine.tres" id="5_kjyar"]

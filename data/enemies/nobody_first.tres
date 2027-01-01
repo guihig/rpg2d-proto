@@ -1,22 +1,49 @@
 [gd_resource type="Resource" script_class="BossData" format=3]
 
 [ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="1_qg6xy"]
-[ext_resource type="Resource" path="res://data/patterns/nobody_decree.tres" id="2_23qdu"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_23qdu"]
 [ext_resource type="Resource" path="res://data/spells/nobody_first_ring.tres" id="2_rf06j"]
-[ext_resource type="Resource" path="res://data/loot_tables/nobody_first.tres" id="3_nswap"]
+[ext_resource type="Resource" path="res://data/patterns/nobody_decree.tres" id="3_nswap"]
 [ext_resource type="Resource" path="res://data/spells/nobody_first_spiral.tres" id="3_pur35"]
 [ext_resource type="Resource" path="res://data/spells/nobody_first_hazard.tres" id="4_i60md"]
-[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="4_wl4mi"]
+[ext_resource type="Resource" path="res://data/loot_tables/nobody_first.tres" id="4_wl4mi"]
 [ext_resource type="Resource" path="res://data/spells/nobody_first_slam.tres" id="5_08djf"]
 [ext_resource type="Resource" path="res://data/patterns/nobody_coronation.tres" id="5_rf06j"]
 [ext_resource type="Script" path="res://src/entities/enemies/boss/boss_data.gd" id="6_pur35"]
+[ext_resource type="Resource" path="res://data/patterns/sig_nobody_first_sweep.tres" id="7_08djf"]
 [ext_resource type="Resource" path="res://data/patterns/nobody_court.tres" id="7_i60md"]
 [ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="8_08djf"]
+[ext_resource type="Resource" path="res://data/patterns/sig_nobody_first_bloom.tres" id="8_q4ef3"]
+[ext_resource type="Resource" path="res://data/patterns/sig_nobody_first_wall.tres" id="9_rni1f"]
+
+[sub_resource type="Resource" id="Resource_n2s7c"]
+script = ExtResource("1_qg6xy")
+id = &"nobody_first_sweep"
+display_name = "Throne Sweep"
+kind = 3
+cast_time = 0.7
+interruptible = false
+
+[sub_resource type="Resource" id="Resource_iqesb"]
+script = ExtResource("1_qg6xy")
+id = &"nobody_first_bloom"
+display_name = "Crown Burst"
+kind = 3
+cast_time = 0.7
+interruptible = false
+
+[sub_resource type="Resource" id="Resource_xfte0"]
+script = ExtResource("1_qg6xy")
+id = &"nobody_first_wall"
+display_name = "Nobody's Ring"
+kind = 3
+cast_time = 0.7
+interruptible = false
 
 [sub_resource type="Resource" id="Resource_q4ef3"]
 script = ExtResource("8_08djf")
 max_hp = 52000
-attack = 9
+attack = 15
 defense = 15
 move_speed = 34.0
 crit_chance = 0.0
@@ -25,18 +52,30 @@ crit_chance = 0.0
 script = ExtResource("6_pur35")
 title = "Nobody the First"
 phase_thresholds = PackedFloat32Array(0.66, 0.33)
-phase_attacks = Array[PackedStringArray]([PackedStringArray("fan", "slam", "hazard", "ring"), PackedStringArray("summon", "spiral", "hazard", "slam", "fan"), PackedStringArray("spiral", "charge", "hazard", "ring", "summon", "slam", "fan")])
-phase_cooldowns = PackedFloat32Array(1.4, 1.2, 1)
+phase_attacks = Array[PackedStringArray]([PackedStringArray("fan", "sweep", "slam", "hazard", "ring"), PackedStringArray("summon", "sweep", "spiral", "bloom", "hazard", "slam", "fan"), PackedStringArray("spiral", "sweep", "charge", "bloom", "hazard", "wall", "ring", "summon", "slam", "fan")])
+phase_cooldowns = PackedFloat32Array(1.008, 0.864, 0.72)
 phase_speed_bonus = PackedFloat32Array(0, 0.2, 0.4)
 casts = Dictionary[StringName, ExtResource("1_qg6xy")]({
+&"bloom": SubResource("Resource_iqesb"),
 &"hazard": ExtResource("4_i60md"),
 &"ring": ExtResource("2_rf06j"),
 &"slam": ExtResource("5_08djf"),
-&"spiral": ExtResource("3_pur35")
+&"spiral": ExtResource("3_pur35"),
+&"sweep": SubResource("Resource_n2s7c"),
+&"wall": SubResource("Resource_xfte0")
 })
-fan_pattern = ExtResource("2_23qdu")
+combo = PackedInt32Array(1, 2, 3)
+strafe = PackedFloat32Array(0, 0.45, 0.6)
+last_stand_below = 0.15
+armor_share = 0.5
+fan_pattern = ExtResource("3_nswap")
 ring_pattern = ExtResource("5_rf06j")
 spiral_pattern = ExtResource("7_i60md")
+extra_patterns = Dictionary[StringName, ExtResource("2_23qdu")]({
+&"bloom": ExtResource("8_q4ef3"),
+&"sweep": ExtResource("7_08djf"),
+&"wall": ExtResource("9_rni1f")
+})
 slam_radius = 56.0
 slam_damage = 45
 slam_windup = 0.85
@@ -49,6 +88,7 @@ hazard_count = 6
 hazard_radius = 22.0
 hazard_lasts = 1.2
 hazard_damage = 15
+hit_scale = 0.925
 hazard_spread = 78.0
 hazard_tint = Color(1, 0.86, 0.4, 1)
 hazard_region = Rect2(96, 4720, 32, 32)
@@ -60,7 +100,7 @@ stats = SubResource("Resource_q4ef3")
 xp = 2800
 skill_xp_scale = 0.25
 level = 25
-loot_table = ExtResource("3_nswap")
+loot_table = ExtResource("4_wl4mi")
 gold_min = 480
 gold_max = 760
 aggro_range = 400.0

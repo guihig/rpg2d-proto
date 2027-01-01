@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="LootTable" format=3]
+
+[ext_resource type="Script" path="res://src/items/loot_entry.gd" id="1_i6ssf"]
+[ext_resource type="Resource" path="res://data/items/valveplate_helm.tres" id="2_e3dqh"]
+[ext_resource type="Resource" path="res://data/items/pulsehide_hood.tres" id="3_7pv5i"]
+[ext_resource type="Resource" path="res://data/items/heartstring_cowl.tres" id="4_051ft"]
+[ext_resource type="Resource" path="res://data/items/valve_cleaver.tres" id="5_uknbk"]
+[ext_resource type="Resource" path="res://data/items/artery_pike.tres" id="6_ff3tn"]
+[ext_resource type="Resource" path="res://data/items/pulsekeeper_staff.tres" id="7_cn1dd"]
+[ext_resource type="Resource" path="res://data/items/sinew_bow.tres" id="8_sxqf4"]
+[ext_resource type="Script" path="res://src/items/loot_table.gd" id="9_pdfgc"]
+
+[sub_resource type="Resource" id="Resource_jb2cl"]
+script = ExtResource("1_i6ssf")
+item = ExtResource("2_e3dqh")
+
+[sub_resource type="Resource" id="Resource_e3g7x"]
+script = ExtResource("1_i6ssf")
+item = ExtResource("3_7pv5i")
+
+[sub_resource type="Resource" id="Resource_mesi8"]
+script = ExtResource("1_i6ssf")
+item = ExtResource("4_051ft")
+
+[sub_resource type="Resource" id="Resource_tb5my"]
+script = ExtResource("1_i6ssf")
+item = ExtResource("5_uknbk")
+
+[sub_resource type="Resource" id="Resource_hyqc0"]
+script = ExtResource("1_i6ssf")
+item = ExtResource("6_ff3tn")
+
+[sub_resource type="Resource" id="Resource_0ffuq"]
+script = ExtResource("1_i6ssf")
+item = ExtResource("7_cn1dd")
+
+[sub_resource type="Resource" id="Resource_im2u1"]
+script = ExtResource("1_i6ssf")
+item = ExtResource("8_sxqf4")
+
+[resource]
+script = ExtResource("9_pdfgc")
+personal = true
+entries = Array[ExtResource("1_i6ssf")]([SubResource("Resource_jb2cl"), SubResource("Resource_e3g7x"), SubResource("Resource_mesi8"), SubResource("Resource_tb5my"), SubResource("Resource_hyqc0"), SubResource("Resource_0ffuq"), SubResource("Resource_im2u1")])

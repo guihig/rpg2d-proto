@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_hrsgx"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_uu0n0"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="3_v6hvr"]
+
+[sub_resource type="Resource" id="Resource_iiij6"]
+script = ExtResource("1_hrsgx")
+target = &"the_unhatched"
+label = "The Unhatched put out"
+
+[resource]
+script = ExtResource("3_v6hvr")
+id = &"chrysalis_3_unhatched"
+title = "The Second Sun"
+giver = "Wickmistress Orla Snuff"
+objectives = Array[ExtResource("1_hrsgx")]([SubResource("Resource_iiij6")])
+requires = Array[StringName]([&"chrysalis_2_old"])
+offer_lines = PackedStringArray("In the middle, where the warm comes from, the moths are hatching a sun. A new one, their own.", "We thought it was lovely. We moved closer every winter. Then it started to look back.", "It isn\'t a sun. It\'s hungry and bright and it has never been told no. Tell it.")
+reminder_lines = PackedStringArray("Down through the Soft Floor, past the inner skin. When it opens, don\'t look straight at it.")
+complete_lines = PackedStringArray("Dark again. Proper dark, the kind you can sleep in. I\'d forgotten I missed it.", "Take this. We\'ll light the wicks ourselves from now on, one at a time, like people.")
+reward_gold = 2000
+reward_xp = 7000
+reward_gear_rarity = 3
+reward_gear_tier = 4

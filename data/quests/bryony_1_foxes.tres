@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_3vpy6"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_y4ag3"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="3_e6skq"]
+
+[sub_resource type="Resource" id="Resource_6xp2u"]
+script = ExtResource("1_3vpy6")
+target = &"mistfox"
+count = 6
+label = "Mistfoxes"
+
+[sub_resource type="Resource" id="Resource_vj3oy"]
+script = ExtResource("1_3vpy6")
+target = &"cloudling"
+count = 8
+label = "Cloudlings"
+
+[resource]
+script = ExtResource("3_e6skq")
+id = &"bryony_1_foxes"
+title = "In the Mist"
+giver = "Gardener Bryony"
+objectives = Array[ExtResource("1_3vpy6")]([SubResource("Resource_6xp2u"), SubResource("Resource_vj3oy")])
+offer_lines = PackedStringArray("The mistfoxes come in with the mist, and the cloudlings come in with them.", "They\'re spoiling the orchards. Six foxes, eight cloudlings, and the trees can breathe.")
+reminder_lines = PackedStringArray("Mistfoxes and cloudlings in the Cloud Gardens, around Cloudrest.")
+complete_lines = PackedStringArray("The mist\'s gone out to the edge again. The pears will be all right this year.")
+reward_gold = 1700
+reward_xp = 5600
+reward_gear_rarity = 2
+reward_gear_tier = 5

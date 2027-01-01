@@ -11,7 +11,7 @@ extends RefCounted
 const DungeonProps = preload("res://tools/content/dungeon_props.gd")
 
 const ID: String = "hollow"
-const TITLE: String = "The Hollow"
+const TITLE: String = "Hollow"
 const FLAG: String = "reached_hollow"
 const EXIT: String = "FromHollow"
 const LEVELS: Vector2i = Vector2i(4, 6)

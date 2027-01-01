@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="1_6oxb5"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_56pva"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y5sti"]
+atlas = ExtResource("1_6oxb5")
+region = Rect2(96, 2960, 16, 16)
+
+[resource]
+script = ExtResource("2_56pva")
+id = &"browmoss"
+display_name = "Browmoss"
+icon = SubResource("AtlasTexture_y5sti")
+rarity = 2
+stack_size = 99
+value = 108
+description = "Grey moss off the brow. It smells of a thought you almost had."

@@ -1,0 +1,106 @@
+[gd_resource type="Resource" script_class="BossData" format=3]
+
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="1_3tg3s"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_07pek"]
+[ext_resource type="Resource" path="res://data/spells/flue_wyrm_ring.tres" id="2_ow7dn"]
+[ext_resource type="Resource" path="res://data/patterns/wyrm_soot.tres" id="3_d48y2"]
+[ext_resource type="Resource" path="res://data/spells/flue_wyrm_hazard.tres" id="3_kh0oc"]
+[ext_resource type="Resource" path="res://data/spells/flue_wyrm_summon.tres" id="4_fglnf"]
+[ext_resource type="Resource" path="res://data/loot_tables/flue_wyrm.tres" id="4_vnhdv"]
+[ext_resource type="Resource" path="res://data/patterns/wyrm_coil.tres" id="5_ow7dn"]
+[ext_resource type="Resource" path="res://data/spells/flue_wyrm_slam.tres" id="5_y1g07"]
+[ext_resource type="Script" path="res://src/entities/enemies/boss/boss_data.gd" id="6_kh0oc"]
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="7_fglnf"]
+[ext_resource type="Resource" path="res://data/patterns/sig_flue_wyrm_leap.tres" id="7_y1g07"]
+[ext_resource type="Resource" path="res://data/patterns/sig_flue_wyrm_sweep.tres" id="8_7f18a"]
+[ext_resource type="Resource" path="res://data/patterns/sig_flue_wyrm_mines.tres" id="9_rtxd0"]
+
+[sub_resource type="Resource" id="Resource_dfghx"]
+script = ExtResource("1_3tg3s")
+id = &"flue_wyrm_leap"
+display_name = "Down the Flue"
+kind = 3
+cast_time = 0.7
+interruptible = false
+
+[sub_resource type="Resource" id="Resource_glx0j"]
+script = ExtResource("1_3tg3s")
+id = &"flue_wyrm_sweep"
+display_name = "Tail of Smoke"
+kind = 3
+cast_time = 0.7
+interruptible = false
+
+[sub_resource type="Resource" id="Resource_aasry"]
+script = ExtResource("1_3tg3s")
+id = &"flue_wyrm_mines"
+display_name = "Soot Fall"
+kind = 3
+cast_time = 0.7
+interruptible = false
+
+[sub_resource type="Resource" id="Resource_y1g07"]
+script = ExtResource("7_fglnf")
+max_hp = 67000
+attack = 22
+defense = 20
+move_speed = 56.0
+crit_chance = 0.0
+
+[resource]
+script = ExtResource("6_kh0oc")
+title = "The Flue Wyrm"
+phase_thresholds = PackedFloat32Array(0.66, 0.33)
+phase_attacks = Array[PackedStringArray]([PackedStringArray("charge", "leap", "fan", "slam"), PackedStringArray("charge", "leap", "hazard", "sweep", "summon", "charge", "slam"), PackedStringArray("charge", "leap", "hazard", "sweep", "fan", "mines", "charge", "ring", "summon", "slam")])
+phase_cooldowns = PackedFloat32Array(0.936, 0.792, 0.684)
+phase_speed_bonus = PackedFloat32Array(0, 0.15, 0.3)
+casts = Dictionary[StringName, ExtResource("1_3tg3s")]({
+&"hazard": ExtResource("3_kh0oc"),
+&"leap": SubResource("Resource_dfghx"),
+&"mines": SubResource("Resource_aasry"),
+&"ring": ExtResource("2_ow7dn"),
+&"slam": ExtResource("5_y1g07"),
+&"summon": ExtResource("4_fglnf"),
+&"sweep": SubResource("Resource_glx0j")
+})
+combo = PackedInt32Array(1, 2, 3)
+strafe = PackedFloat32Array(0, 0.45, 0.6)
+last_stand_below = 0.15
+armor_share = 0.5
+fan_pattern = ExtResource("3_d48y2")
+ring_pattern = ExtResource("5_ow7dn")
+extra_patterns = Dictionary[StringName, ExtResource("2_07pek")]({
+&"leap": ExtResource("7_y1g07"),
+&"mines": ExtResource("9_rtxd0"),
+&"sweep": ExtResource("8_7f18a")
+})
+slam_radius = 46.0
+slam_damage = 38
+slam_windup = 0.7
+charge_speed = 300.0
+charge_windup = 0.75
+charge_time = 0.5
+charge_damage = 36
+summon_scene = "res://src/entities/enemies/clinkerling.tscn"
+summon_count = 1
+max_adds = 2
+hazard_count = 4
+hazard_radius = 22.0
+hazard_lasts = 2.0
+hazard_slow = 0.35
+hazard_damage = 23
+hazard_spread = 70.0
+hazard_tint = Color(1, 0.5, 0.28, 1)
+hazard_region = Rect2(96, 8016, 32, 32)
+id = &"flue_wyrm"
+display_name = "The Flue Wyrm"
+roles = 5
+stats = SubResource("Resource_y1g07")
+xp = 2440
+skill_xp_scale = 0.25
+level = 36
+loot_table = ExtResource("4_vnhdv")
+gold_min = 230
+gold_max = 380
+aggro_range = 400.0
+leash_range = 9999.0

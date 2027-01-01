@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_dggrt"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_26rxh"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_rpi1v"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_f3f67"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fccjw"]
+atlas = ExtResource("2_26rxh")
+region = Rect2(32, 3056, 16, 16)
+
+[sub_resource type="Resource" id="Resource_is0r4"]
+script = ExtResource("3_rpi1v")
+stat = &"defense"
+flat = 66.0
+
+[sub_resource type="Resource" id="Resource_njenu"]
+script = ExtResource("3_rpi1v")
+stat = &"attack"
+flat = 13.0
+
+[sub_resource type="Resource" id="Resource_onnf2"]
+script = ExtResource("3_rpi1v")
+stat = &"max_hp"
+flat = 61.0
+
+[resource]
+script = ExtResource("4_f3f67")
+slot = 5
+modifiers = Array[ExtResource("3_rpi1v")]([SubResource("Resource_is0r4"), SubResource("Resource_njenu"), SubResource("Resource_onnf2")])
+affix_pool = ExtResource("1_dggrt")
+look = &"skyforged_plate"
+tier = 5
+id = &"skyforged_plate"
+display_name = "Skyforged Plate"
+icon = SubResource("AtlasTexture_fccjw")
+rarity = 3
+value = 750
+description = "Gerda waited forty years to make this. Wear it like you know that."

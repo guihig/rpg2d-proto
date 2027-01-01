@@ -76,7 +76,7 @@ region = Rect2(128, 240, 64, 16)
 
 [node name="Barrow" type="Node2D"]
 script = ExtResource("dungeon")
-title = "The Muster Barrow"
+title = "Muster Barrow"
 enter_flag = &"reached_barrow"
 exit_spawn = &"FromBarrow"
 dungeon_id = &"barrow"
@@ -1239,6 +1239,56 @@ region = Rect2(96, 4672, 16, 16)
 position = Vector2(1096, 1181)
 script = ExtResource("prop")
 region = Rect2(96, 4672, 16, 16)
+
+[node name="GraveLamp163" type="Node2D" parent="World"]
+position = Vector2(312, 717)
+script = ExtResource("prop")
+region = Rect2(96, 4640, 16, 32)
+solid = Vector2(7, 5)
+frames = 1
+glow_radius = 78
+glow_tint = Color(1.0, 0.75, 0.44999998807907, 1)
+glow_height = 20.0
+
+[node name="GraveLamp164" type="Node2D" parent="World"]
+position = Vector2(312, 893)
+script = ExtResource("prop")
+region = Rect2(96, 4640, 16, 32)
+solid = Vector2(7, 5)
+frames = 1
+glow_radius = 78
+glow_tint = Color(1.0, 0.75, 0.44999998807907, 1)
+glow_height = 20.0
+
+[node name="GraveLamp165" type="Node2D" parent="World"]
+position = Vector2(952, 429)
+script = ExtResource("prop")
+region = Rect2(96, 4640, 16, 32)
+solid = Vector2(7, 5)
+frames = 1
+glow_radius = 78
+glow_tint = Color(1.0, 0.75, 0.44999998807907, 1)
+glow_height = 20.0
+
+[node name="GraveLamp166" type="Node2D" parent="World"]
+position = Vector2(1000, 957)
+script = ExtResource("prop")
+region = Rect2(96, 4640, 16, 32)
+solid = Vector2(7, 5)
+frames = 1
+glow_radius = 78
+glow_tint = Color(1.0, 0.75, 0.44999998807907, 1)
+glow_height = 20.0
+
+[node name="GraveLamp167" type="Node2D" parent="World"]
+position = Vector2(1656, 973)
+script = ExtResource("prop")
+region = Rect2(96, 4640, 16, 32)
+solid = Vector2(7, 5)
+frames = 1
+glow_radius = 78
+glow_tint = Color(1.0, 0.75, 0.44999998807907, 1)
+glow_height = 20.0
 
 [node name="Banner1" type="Sprite2D" parent="World"]
 z_index = -1

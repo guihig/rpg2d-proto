@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="GearSetData" format=3]
+
+[ext_resource type="Script" path="res://src/items/equipment/set_bonus.gd" id="1_mjidf"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="2_qi45s"]
+[ext_resource type="Script" path="res://src/items/equipment/gear_set_data.gd" id="3_4e7ip"]
+
+[sub_resource type="Resource" id="Resource_1gmx5"]
+script = ExtResource("2_qi45s")
+stat = &"max_hp"
+flat = 95.0
+
+[sub_resource type="Resource" id="Resource_6giir"]
+script = ExtResource("2_qi45s")
+stat = &"defense"
+flat = 25.0
+
+[sub_resource type="Resource" id="Resource_h38s8"]
+script = ExtResource("1_mjidf")
+modifiers = Array[ExtResource("2_qi45s")]([SubResource("Resource_1gmx5"), SubResource("Resource_6giir")])
+
+[sub_resource type="Resource" id="Resource_o84ga"]
+script = ExtResource("2_qi45s")
+stat = &"attack"
+percent = 0.11
+
+[sub_resource type="Resource" id="Resource_y1gif"]
+script = ExtResource("1_mjidf")
+pieces = 3
+modifiers = Array[ExtResource("2_qi45s")]([SubResource("Resource_o84ga")])
+specials = Dictionary[StringName, float]({
+&"charged_power": 0.15,
+&"damage_taken": -0.1
+})
+text = "You take 10% less damage and charged attacks hit 15% harder."
+
+[resource]
+script = ExtResource("3_4e7ip")
+id = &"firedoor"
+display_name = "Firedoor"
+pieces = Array[StringName]([&"firedoor_helm", &"firedoor_pauldrons", &"firedoor_plate", &"firedoor_boots"])
+bonuses = Array[ExtResource("1_mjidf")]([SubResource("Resource_h38s8"), SubResource("Resource_y1gif")])

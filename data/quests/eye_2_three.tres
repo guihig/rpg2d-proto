@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_i4cfj"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_8i0te"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="3_df3q0"]
+
+[sub_resource type="Resource" id="Resource_c0mh5"]
+script = ExtResource("1_i4cfj")
+target = &"the_iris"
+label = "The Iris (north-west)"
+
+[sub_resource type="Resource" id="Resource_3uqlg"]
+script = ExtResource("1_i4cfj")
+target = &"old_grudge"
+label = "The Old Grudge (north-east)"
+
+[sub_resource type="Resource" id="Resource_7hma5"]
+script = ExtResource("1_i4cfj")
+target = &"the_forgotten"
+label = "The Forgotten (south-west)"
+
+[resource]
+script = ExtResource("3_df3q0")
+id = &"eye_2_three"
+title = "Three Things on Its Mind"
+giver = "Listener Tamsin Gale"
+objectives = Array[ExtResource("1_i4cfj")]([SubResource("Resource_c0mh5"), SubResource("Resource_3uqlg"), SubResource("Resource_7hma5")])
+requires = Array[StringName]([&"eye_1_notions"])
+offer_lines = PackedStringArray("Three things keep it from its last thought. The Iris, which keeps all it ever saw.", "The Old Grudge, which will not let go. And the Forgotten, which takes everything.", "Put two of them to rest and the Last Fold opens. Then you can get to the middle.")
+reminder_lines = PackedStringArray("The Lens Room is past the Folds, the Grudge Pit past the Old Paths.", "The Blank is down past the Optic Way, south-west. Don\'t stay in it long.")
+complete_lines = PackedStringArray("I heard the Fold open. Like a sigh. It has been holding that in for a long time.")
+reward_gold = 2700
+reward_xp = 9600
+reward_gear_rarity = 3
+reward_gear_tier = 5

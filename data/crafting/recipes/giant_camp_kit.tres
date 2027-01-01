@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_ouprh"]
+[ext_resource type="Resource" path="res://data/items/tent_kit.tres" id="2_vt407"]
+[ext_resource type="Resource" path="res://data/items/ram_fleece.tres" id="3_bfmy2"]
+[ext_resource type="Resource" path="res://data/items/coal.tres" id="4_eotho"]
+[ext_resource type="Resource" path="res://data/items/camp_kit.tres" id="5_lhg46"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_djbvr"]
+
+[sub_resource type="Resource" id="Resource_444gi"]
+script = ExtResource("1_ouprh")
+item = ExtResource("2_vt407")
+
+[sub_resource type="Resource" id="Resource_1eeao"]
+script = ExtResource("1_ouprh")
+item = ExtResource("3_bfmy2")
+count = 2
+
+[sub_resource type="Resource" id="Resource_84gdy"]
+script = ExtResource("1_ouprh")
+item = ExtResource("4_eotho")
+count = 3
+
+[resource]
+script = ExtResource("6_djbvr")
+id = &"giant_camp_kit"
+output = ExtResource("5_lhg46")
+ingredients = Array[ExtResource("1_ouprh")]([SubResource("Resource_444gi"), SubResource("Resource_1eeao"), SubResource("Resource_84gdy")])
+gold_cost = 80
+skill = &"leatherworking"
+skill_level = 5
+xp = 160

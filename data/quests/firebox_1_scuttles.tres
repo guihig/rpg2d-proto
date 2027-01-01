@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_5pnae"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_b2kpu"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="3_gto1h"]
+
+[sub_resource type="Resource" id="Resource_m0gt0"]
+script = ExtResource("1_5pnae")
+target = &"coal_scuttle"
+count = 4
+label = "Coal scuttles turned over"
+
+[sub_resource type="Resource" id="Resource_0lypr"]
+script = ExtResource("1_5pnae")
+target = &"clinkerling"
+count = 10
+label = "Clinkerlings raked out"
+
+[resource]
+script = ExtResource("3_gto1h")
+id = &"firebox_1_scuttles"
+title = "Bank the Fire"
+giver = "Head Stoker Inga Flue"
+objectives = Array[ExtResource("1_5pnae")]([SubResource("Resource_m0gt0"), SubResource("Resource_0lypr")])
+offer_lines = PackedStringArray("We came in to bank the fire. You bank it by taking the coal away. The coal disagrees.", "The scuttles fill themselves, and what climbs out of them is lit. Little clinkers, biting.", "Turn four scuttles over and rake out ten clinkerlings. Then we can breathe for an hour.")
+reminder_lines = PackedStringArray("The scuttles are all over the Firegrate, west, and the Steam Drum, east.")
+complete_lines = PackedStringArray("Ten. Kettle counted them going out. She likes watching things go out.")
+reward_gold = 1900
+reward_xp = 6600
+reward_gear_rarity = 2
+reward_gear_tier = 5

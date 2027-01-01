@@ -553,37 +553,37 @@ level = 26
 [node name="Camp63" type="Node2D" parent="World"]
 position = Vector2(2680.0, 872.0)
 script = ExtResource("camp")
-members = Array[PackedScene]([ExtResource("enemy_gulpjaw"), ExtResource("enemy_gulpjaw")])
+members = Array[PackedScene]([ExtResource("enemy_gulpjaw"), ExtResource("enemy_gulpjaw"), ExtResource("enemy_gulpjaw")])
 level = 26
 
 [node name="Camp64" type="Node2D" parent="World"]
 position = Vector2(2024.0, 1176.0)
 script = ExtResource("camp")
-members = Array[PackedScene]([ExtResource("enemy_gulpjaw"), ExtResource("enemy_gulpjaw")])
+members = Array[PackedScene]([ExtResource("enemy_gulpjaw"), ExtResource("enemy_gulpjaw"), ExtResource("enemy_gulpjaw")])
 level = 26
 
 [node name="Camp65" type="Node2D" parent="World"]
 position = Vector2(1736.0, 584.0)
 script = ExtResource("camp")
-members = Array[PackedScene]([ExtResource("enemy_lanternjelly"), ExtResource("enemy_gulpjaw")])
+members = Array[PackedScene]([ExtResource("enemy_lanternjelly"), ExtResource("enemy_gulpjaw"), ExtResource("enemy_lanternjelly")])
 level = 27
 
 [node name="Camp66" type="Node2D" parent="World"]
 position = Vector2(2472.0, 1256.0)
 script = ExtResource("camp")
-members = Array[PackedScene]([ExtResource("enemy_lanternjelly"), ExtResource("enemy_gulpjaw")])
+members = Array[PackedScene]([ExtResource("enemy_lanternjelly"), ExtResource("enemy_gulpjaw"), ExtResource("enemy_lanternjelly")])
 level = 27
 
 [node name="Camp67" type="Node2D" parent="World"]
 position = Vector2(2728.0, 1128.0)
 script = ExtResource("camp")
-members = Array[PackedScene]([ExtResource("enemy_lanternjelly"), ExtResource("enemy_lanternjelly")])
+members = Array[PackedScene]([ExtResource("enemy_lanternjelly"), ExtResource("enemy_lanternjelly"), ExtResource("enemy_lanternjelly")])
 level = 27
 
 [node name="Camp68" type="Node2D" parent="World"]
 position = Vector2(2776.0, 392.0)
 script = ExtResource("camp")
-members = Array[PackedScene]([ExtResource("enemy_lanternjelly"), ExtResource("enemy_lanternjelly")])
+members = Array[PackedScene]([ExtResource("enemy_lanternjelly"), ExtResource("enemy_lanternjelly"), ExtResource("enemy_lanternjelly")])
 level = 27
 
 [node name="Camp69" type="Node2D" parent="World"]
@@ -601,49 +601,49 @@ level = 27
 [node name="Camp71" type="Node2D" parent="World"]
 position = Vector2(3080.0, 1000.0)
 script = ExtResource("camp")
-members = Array[PackedScene]([ExtResource("enemy_deepwarden"), ExtResource("enemy_lanternjelly")])
+members = Array[PackedScene]([ExtResource("enemy_deepwarden"), ExtResource("enemy_lanternjelly"), ExtResource("enemy_deepwarden")])
 level = 28
 
 [node name="Camp72" type="Node2D" parent="World"]
 position = Vector2(2200.0, 1688.0)
 script = ExtResource("camp")
-members = Array[PackedScene]([ExtResource("enemy_deepwarden"), ExtResource("enemy_lanternjelly")])
+members = Array[PackedScene]([ExtResource("enemy_deepwarden"), ExtResource("enemy_lanternjelly"), ExtResource("enemy_deepwarden")])
 level = 28
 
 [node name="Camp73" type="Node2D" parent="World"]
 position = Vector2(2664.0, 1416.0)
 script = ExtResource("camp")
-members = Array[PackedScene]([ExtResource("enemy_depthspeaker"), ExtResource("enemy_gulpjaw")])
+members = Array[PackedScene]([ExtResource("enemy_depthspeaker"), ExtResource("enemy_gulpjaw"), ExtResource("enemy_depthspeaker")])
 level = 28
 
 [node name="Camp74" type="Node2D" parent="World"]
 position = Vector2(3208.0, 632.0)
 script = ExtResource("camp")
-members = Array[PackedScene]([ExtResource("enemy_depthspeaker"), ExtResource("enemy_gulpjaw")])
+members = Array[PackedScene]([ExtResource("enemy_depthspeaker"), ExtResource("enemy_gulpjaw"), ExtResource("enemy_depthspeaker")])
 level = 28
 
 [node name="Camp75" type="Node2D" parent="World"]
 position = Vector2(3112.0, 296.0)
 script = ExtResource("camp")
-members = Array[PackedScene]([ExtResource("enemy_depthspeaker"), ExtResource("enemy_lanternjelly")])
+members = Array[PackedScene]([ExtResource("enemy_depthspeaker"), ExtResource("enemy_lanternjelly"), ExtResource("enemy_depthspeaker")])
 level = 28
 
 [node name="Camp76" type="Node2D" parent="World"]
 position = Vector2(2568.0, 1800.0)
 script = ExtResource("camp")
-members = Array[PackedScene]([ExtResource("enemy_depthspeaker"), ExtResource("enemy_lanternjelly")])
+members = Array[PackedScene]([ExtResource("enemy_depthspeaker"), ExtResource("enemy_lanternjelly"), ExtResource("enemy_depthspeaker")])
 level = 28
 
 [node name="Camp77" type="Node2D" parent="World"]
 position = Vector2(3288.0, 1208.0)
 script = ExtResource("camp")
-members = Array[PackedScene]([ExtResource("enemy_deepwarden"), ExtResource("enemy_depthspeaker")])
+members = Array[PackedScene]([ExtResource("enemy_deepwarden"), ExtResource("enemy_depthspeaker"), ExtResource("enemy_deepwarden")])
 level = 29
 
 [node name="Camp78" type="Node2D" parent="World"]
 position = Vector2(3208.0, 1576.0)
 script = ExtResource("camp")
-members = Array[PackedScene]([ExtResource("enemy_deepwarden"), ExtResource("enemy_depthspeaker")])
+members = Array[PackedScene]([ExtResource("enemy_deepwarden"), ExtResource("enemy_depthspeaker"), ExtResource("enemy_deepwarden")])
 level = 29
 
 [node name="Camp79" type="Node2D" parent="World"]
@@ -828,7 +828,7 @@ title = "The Standing Bow"
 position = Vector2(1256.0, 1720.0)
 script = ExtResource("landmark")
 id = &"unsinkable"
-title = "The Unsinkable"
+title = "Unsinkable"
 
 [node name="Plumb" type="Node2D" parent="World"]
 position = Vector2(2376.0, 936.0)
@@ -1507,16 +1507,18 @@ position = Vector2(1192.0, 1624.0)
 target_scene = "res://src/world/dungeons/liner.tscn"
 target_spawn = &"FromHub"
 prompt = "Enter"
-title = "The Unsinkable"
+title = "Unsinkable"
 behind = false
+instance_levels = Vector2i(25, 26)
 
 [node name="DrainEntrance" parent="World" instance=ExtResource("gate")]
 position = Vector2(2888.0, 1560.0)
 target_scene = "res://src/world/dungeons/drain.tscn"
 target_spawn = &"FromHub"
 prompt = "Enter"
-title = "The Drain"
+title = "Drain"
 behind = false
+instance_levels = Vector2i(28, 29)
 
 [node name="Ferry" parent="World" instance=ExtResource("gate")]
 position = Vector2(-232.0, 152.0)

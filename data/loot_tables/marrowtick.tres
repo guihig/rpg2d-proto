@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="LootTable" format=3]
+
+[ext_resource type="Script" path="res://src/items/loot_entry.gd" id="1_m1r8r"]
+[ext_resource type="Resource" path="res://data/loot_tables/potions_dusk.tres" id="2_gc488"]
+[ext_resource type="Resource" path="res://data/loot_tables/gear_tide.tres" id="3_wici7"]
+[ext_resource type="Resource" path="res://data/items/giant_marrow.tres" id="4_13uul"]
+[ext_resource type="Resource" path="res://data/items/galvan_ore.tres" id="5_dvtlj"]
+[ext_resource type="Script" path="res://src/items/loot_table.gd" id="6_i5pbl"]
+
+[sub_resource type="Resource" id="Resource_d5nee"]
+script = ExtResource("1_m1r8r")
+sub_table = ExtResource("2_gc488")
+weight = 3
+
+[sub_resource type="Resource" id="Resource_lcid7"]
+script = ExtResource("1_m1r8r")
+sub_table = ExtResource("3_wici7")
+weight = 3
+
+[sub_resource type="Resource" id="Resource_7ax4w"]
+script = ExtResource("1_m1r8r")
+item = ExtResource("4_13uul")
+max_count = 2
+
+[sub_resource type="Resource" id="Resource_si4ap"]
+script = ExtResource("1_m1r8r")
+item = ExtResource("5_dvtlj")
+max_count = 2
+
+[resource]
+script = ExtResource("6_i5pbl")
+nothing_weight = 12
+entries = Array[ExtResource("1_m1r8r")]([SubResource("Resource_d5nee"), SubResource("Resource_lcid7"), SubResource("Resource_7ax4w"), SubResource("Resource_si4ap")])

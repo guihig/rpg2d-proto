@@ -1,0 +1,46 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_c0an3"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_s0qgr"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_72bby"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_0m85h"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lywre"]
+atlas = ExtResource("2_s0qgr")
+region = Rect2(48, 4832, 16, 16)
+
+[sub_resource type="Resource" id="Resource_l5peo"]
+script = ExtResource("3_72bby")
+stat = &"defense"
+flat = 30.0
+
+[sub_resource type="Resource" id="Resource_dt53h"]
+script = ExtResource("3_72bby")
+stat = &"attack"
+flat = 18.0
+
+[sub_resource type="Resource" id="Resource_4edic"]
+script = ExtResource("3_72bby")
+stat = &"crit_chance"
+flat = 0.05
+
+[resource]
+script = ExtResource("4_0m85h")
+slot = 6
+modifiers = Array[ExtResource("3_72bby")]([SubResource("Resource_l5peo"), SubResource("Resource_dt53h"), SubResource("Resource_4edic")])
+affix_pool = ExtResource("1_c0an3")
+look = &"starlit_cloak"
+made_for = &"ranger"
+specials = Dictionary[StringName, float]({
+&"moving_power": 0.17
+})
+power_text = "You deal 17% more damage while you move."
+set_id = &"flight_of_the_gale"
+tier = 5
+dropped_by = "the Stowaway"
+id = &"starlit_cloak"
+display_name = "Starlit Cloak"
+icon = SubResource("AtlasTexture_lywre")
+rarity = 4
+value = 2000
+description = "There are stars in the lining. Not painted: real ones, very far away."

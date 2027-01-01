@@ -1,0 +1,48 @@
+# The armor of Giantsfall worn (GearLooksGiant): the Brass Reach's rare and epic pieces,
+# recolored ("from=" as in gear_loot.txt). Written by .tmp/gf2/looks.py.
+
+@ head_gear.ribplate_helm all from=head_gear.gaugeplate_helm swap=n3,y4,Y5,m2,Kn,1m,2l,a4,A5,wE
+
+@ shoulders.ribplate_pauldrons all from=shoulders.gaugeplate_pauldrons swap=n3,y4,Y5,m2,Kn,1m,2l,a4,A5,wE
+
+@ torso.ribplate_cuirass all from=torso.gaugeplate_plate swap=n3,y4,Y5,m2,Kn,1m,2l,a4,A5,wE
+
+@ circlet.fleecewalker_hood all from=circlet.sootwalker_hood swap=K3,14,2w,dF,DS,Y5
+
+@ head_gear.fleecewalker_hood all from=head_gear.sootwalker_hood swap=K3,14,2w,dF,DS,Y5
+
+@ mantle.fleecewalker_mantle all from=mantle.sootwalker_mantle swap=K3,14,2w,dF,DS,Y5
+
+@ torso.fleecewalker_jerkin all from=torso.sootwalker_leathers swap=K3,14,2w,dF,DS,Y5
+
+@ head_gear.moorweaver_hat all from=head_gear.draftsman_hat swap=tr,Tq,uS,y3,Y4,z5
+
+@ mantle.moorweaver_mantle all from=mantle.draftsman_mantle swap=tr,Tq,uS,y3,Y4,z5
+
+@ torso.moorweaver_robe all from=torso.draftsman_coat swap=tr,Tq,uS,y3,Y4,z5
+
+@ cloak.bonebell_cape all from=cloak.smokesignal_cape swap=R4,q5,Yw,zw
+
+@ mantle.bonebell_cape all from=mantle.smokesignal_cape swap=R4,q5,Yw,zw
+
+@ head_gear.skyforged_helm all from=head_gear.colossus_helm swap=1b,2B,3c,4w
+
+@ shoulders.skyforged_pauldrons all from=shoulders.colossus_pauldrons swap=1b,2B,3c,4w
+
+@ torso.skyforged_plate all from=torso.colossus_plate swap=1b,2B,3c,4w
+
+@ head_gear.browstalker_hood all from=head_gear.springheel_hood swap=n2,m3,y4,Y5,zw,TK,u1
+
+@ shoulders.browstalker_spaulders all from=shoulders.springheel_spaulders swap=n2,m3,y4,Y5,zw,TK,u1
+
+@ torso.browstalker_jerkin all from=torso.springheel_jerkin swap=n2,m3,y4,Y5,zw,TK,u1
+
+@ head_gear.dreamweave_hood all from=head_gear.clockwright_hood swap=tp,TP,uv,Yc,zu
+
+@ mantle.dreamweave_mantle all from=mantle.clockwright_mantle swap=tp,TP,uv,Yc,zu
+
+@ torso.dreamweave_robe all from=torso.clockwright_robe swap=tp,TP,uv,Yc,zu
+
+@ cloak.heartbeat_cape all from=cloak.steamveil_cape swap=3r,4R,wq,aR
+
+@ mantle.heartbeat_cape all from=mantle.steamveil_cape swap=3r,4R,wq,aR

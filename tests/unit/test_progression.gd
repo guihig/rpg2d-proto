@@ -14,9 +14,15 @@ func _lookup(class_id: StringName) -> ClassData:
 
 
 func test_xp_curve_grows() -> void:
-	assert_eq(XpCurve.xp_to_next(1), 15)
+	assert_eq(XpCurve.xp_to_next(1), 45)
 	for level: int in range(1, XpCurve.MAX_LEVEL):
 		assert_gt(XpCurve.xp_to_next(level + 1), XpCurve.xp_to_next(level))
+	# And the step itself grows past the early levels: higher is slower.
+	var early: float = float(XpCurve.xp_to_next(11)) / XpCurve.xp_to_next(10)
+	var late: float = float(XpCurve.xp_to_next(41)) / XpCurve.xp_to_next(40)
+	assert_gt(XpCurve.xp_to_next(30), XpCurve.xp_to_next(10) * 10)
+	assert_gt(late, 1.06, "a late level still costs over 6% more than the one before")
+	assert_gt(early, late - 0.1)
 
 
 func test_skill_table_matches_classic_curve() -> void:
@@ -132,3 +138,10 @@ func test_round_trip_through_dict() -> void:
 func test_from_dict_rejects_unknown_class() -> void:
 	assert_null(Character.from_dict({"class_id": "bard"}, _lookup))
 	assert_push_error("unknown class")
+
+
+func test_quests_carry_the_levels_and_kills_pay_a_share() -> void:
+	var quest: QuestData = QuestData.new()
+	quest.reward_xp = 100
+	assert_eq(quest.xp_reward(), roundi(100 * QuestData.XP_SCALE))
+	assert_lt(EnemyScaling.KILL_XP, 0.5, "grinding is the slow way")

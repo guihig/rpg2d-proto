@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="GearSetData" format=3]
+
+[ext_resource type="Script" path="res://src/items/equipment/set_bonus.gd" id="1_8vqn8"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="2_eorbk"]
+[ext_resource type="Script" path="res://src/items/equipment/gear_set_data.gd" id="3_wve3a"]
+
+[sub_resource type="Resource" id="Resource_g843c"]
+script = ExtResource("2_eorbk")
+stat = &"max_hp"
+flat = 87.0
+
+[sub_resource type="Resource" id="Resource_wj6ug"]
+script = ExtResource("2_eorbk")
+stat = &"defense"
+flat = 23.0
+
+[sub_resource type="Resource" id="Resource_1at0r"]
+script = ExtResource("1_8vqn8")
+modifiers = Array[ExtResource("2_eorbk")]([SubResource("Resource_g843c"), SubResource("Resource_wj6ug")])
+
+[sub_resource type="Resource" id="Resource_mn2kd"]
+script = ExtResource("2_eorbk")
+stat = &"attack"
+percent = 0.1
+
+[sub_resource type="Resource" id="Resource_hfw3a"]
+script = ExtResource("1_8vqn8")
+pieces = 3
+modifiers = Array[ExtResource("2_eorbk")]([SubResource("Resource_mn2kd")])
+specials = Dictionary[StringName, float]({
+&"damage_taken": -0.1,
+&"heal_on_kill": 0.025
+})
+text = "You take 10% less damage and kills heal 2.5% of your health."
+
+[resource]
+script = ExtResource("3_wve3a")
+id = &"pressguard"
+display_name = "Pressguard"
+pieces = Array[StringName]([&"pressguard_helm", &"pressguard_pauldrons", &"pressguard_plate", &"pressguard_boots"])
+bonuses = Array[ExtResource("1_8vqn8")]([SubResource("Resource_1at0r"), SubResource("Resource_hfw3a")])

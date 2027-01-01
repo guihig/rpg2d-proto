@@ -1,0 +1,37 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_0vih8"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_xhpbc"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_xykmf"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_qie77"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d68qq"]
+atlas = ExtResource("2_xhpbc")
+region = Rect2(160, 7296, 16, 16)
+
+[sub_resource type="Resource" id="Resource_sy73q"]
+script = ExtResource("3_xykmf")
+stat = &"max_mp"
+flat = 42.0
+
+[sub_resource type="Resource" id="Resource_uih13"]
+script = ExtResource("3_xykmf")
+stat = &"crit_chance"
+flat = 0.05
+
+[resource]
+script = ExtResource("4_qie77")
+slot = 9
+weapon_type = &"wand"
+modifiers = Array[ExtResource("3_xykmf")]([SubResource("Resource_sy73q"), SubResource("Resource_uih13")])
+shot_damage = 24
+shot_look = &"star"
+affix_pool = ExtResource("1_0vih8")
+tier = 4
+dropped_by = "the Last Flame"
+id = &"watch_wand"
+display_name = "Watch Wand"
+icon = SubResource("AtlasTexture_d68qq")
+rarity = 3
+value = 600
+description = "A taper that burns blue, then white, then whatever it is pointed at."

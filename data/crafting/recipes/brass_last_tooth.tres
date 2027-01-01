@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_afoin"]
+[ext_resource type="Resource" path="res://data/items/obdurite_bar.tres" id="2_c37vt"]
+[ext_resource type="Resource" path="res://data/items/mainspring.tres" id="3_j1owi"]
+[ext_resource type="Resource" path="res://data/items/spinel.tres" id="4_glkp5"]
+[ext_resource type="Resource" path="res://data/items/last_tooth.tres" id="5_apngl"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_mahuf"]
+
+[sub_resource type="Resource" id="Resource_okjko"]
+script = ExtResource("1_afoin")
+item = ExtResource("2_c37vt")
+count = 4
+
+[sub_resource type="Resource" id="Resource_4awxq"]
+script = ExtResource("1_afoin")
+item = ExtResource("3_j1owi")
+
+[sub_resource type="Resource" id="Resource_wdjm8"]
+script = ExtResource("1_afoin")
+item = ExtResource("4_glkp5")
+
+[resource]
+script = ExtResource("6_mahuf")
+id = &"brass_last_tooth"
+output = ExtResource("5_apngl")
+ingredients = Array[ExtResource("1_afoin")]([SubResource("Resource_okjko"), SubResource("Resource_4awxq"), SubResource("Resource_wdjm8")])
+gold_cost = 4400
+skill_level = 34
+xp = 4600

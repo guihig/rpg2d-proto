@@ -441,7 +441,7 @@ const ENTRANCES: Array[Dictionary] = [
 		"scene": "res://src/world/dungeons/hive.tscn",
 		"spawn": "FromHub",
 		"outside": "FromHive",
-		"title": "The Honeyed Door",
+		"title": "Honeyed Door",
 		"cave": &"cave_hive",
 	},
 	{
@@ -450,7 +450,7 @@ const ENTRANCES: Array[Dictionary] = [
 		"scene": "res://src/world/dungeons/vault.tscn",
 		"spawn": "FromHub",
 		"outside": "FromVault",
-		"title": "The Rootvault",
+		"title": "Rootvault",
 		"cave": &"cave_vault",
 	},
 ]
@@ -473,12 +473,12 @@ const LANDMARKS: Array[Dictionary] = [
 	{"id": &"green_stair", "cell": Vector2i(86, 43), "title": "The Green Stair"},
 	{"id": &"petalfold", "cell": Vector2i(160, 20), "title": "Petalfold"},
 	{"id": &"great_corolla", "cell": Vector2i(202, -7), "title": "The Great Corolla"},
-	{"id": &"honeyed_door", "cell": Vector2i(210, 26), "title": "The Honeyed Door"},
+	{"id": &"honeyed_door", "cell": Vector2i(210, 26), "title": "Honeyed Door"},
 	{"id": &"softstep", "cell": Vector2i(162, -86), "title": "Softstep"},
 	{"id": &"talking_ground", "cell": Vector2i(202, -104), "title": "The Talking Ground"},
 	{"id": &"rodwatch", "cell": Vector2i(90, -94), "title": "Rodwatch"},
 	{"id": &"struck_giant", "cell": Vector2i(32, -99), "title": "The Struck Giant"},
-	{"id": &"the_rootvault", "cell": Vector2i(0, -84), "title": "The Rootvault"},
+	{"id": &"the_rootvault", "cell": Vector2i(0, -84), "title": "Rootvault"},
 ]
 const PROPS: Array[Array] = [
 	# Vinewharf: ferns by the market place, an idol nobody dares to move.
@@ -657,21 +657,33 @@ const CAMPS: Array[Dictionary] = [
 	{"cell": Vector2i(116, 14), "members": [&"snapfern", &"snapfern"], "level": 7},
 	# Blossomdeep (7–10).
 	{"cell": Vector2i(130, 18), "members": [&"honeyguard"], "level": 7},
-	{"cell": Vector2i(142, -8), "members": [&"honeyguard", &"honeyguard"], "level": 7},
+	{
+		"cell": Vector2i(142, -8),
+		"members": [&"honeyguard", &"honeyguard", &"honeyguard"],
+		"level": 7
+	},
 	{"cell": Vector2i(136, 46), "members": [&"petalmoth", &"honeyguard"], "level": 8},
-	{"cell": Vector2i(178, 2), "members": [&"petalmoth", &"petalmoth"], "level": 8},
+	{"cell": Vector2i(178, 2), "members": [&"petalmoth", &"petalmoth", &"petalmoth"], "level": 8},
 	{"cell": Vector2i(156, -26), "members": [&"petalmoth", &"honeyguard"], "level": 8},
-	{"cell": Vector2i(176, 38), "members": [&"honeyguard", &"honeyguard"], "level": 8},
+	{
+		"cell": Vector2i(176, 38),
+		"members": [&"honeyguard", &"honeyguard", &"honeyguard"],
+		"level": 8
+	},
 	{"cell": Vector2i(184, -18), "members": [&"rosemantis"], "level": 9},
 	{"cell": Vector2i(206, 34), "members": [&"rosemantis", &"honeyguard"], "level": 9},
-	{"cell": Vector2i(224, 10), "members": [&"petalmoth", &"rosemantis"], "level": 9},
+	{"cell": Vector2i(224, 10), "members": [&"petalmoth", &"rosemantis", &"petalmoth"], "level": 9},
 	{"cell": Vector2i(200, -30), "members": [&"rosemantis", &"rosemantis"], "level": 9},
 	{
 		"cell": Vector2i(222, -22),
 		"members": [&"petalmoth", &"honeyguard", &"honeyguard"],
 		"level": 10
 	},
-	{"cell": Vector2i(192, 48), "members": [&"rosemantis", &"petalmoth"], "level": 10},
+	{
+		"cell": Vector2i(192, 48),
+		"members": [&"rosemantis", &"petalmoth", &"rosemantis"],
+		"level": 10
+	},
 	{"cell": Vector2i(222, 26), "members": [&"rosemantis", &"rosemantis"], "level": 10},
 	# Drumhollow (10–13).
 	{"cell": Vector2i(178, -66), "members": [&"maskling", &"maskling"], "level": 10},
@@ -685,19 +697,51 @@ const CAMPS: Array[Dictionary] = [
 	{"cell": Vector2i(202, -118), "members": [&"idolcat", &"idolcat"], "level": 13},
 	{"cell": Vector2i(130, -112), "members": [&"drumhand", &"idolcat", &"maskling"], "level": 13},
 	# Thunderroot (13–16).
-	{"cell": Vector2i(116, -112), "members": [&"stormquill", &"stormquill"], "level": 13},
+	{
+		"cell": Vector2i(116, -112),
+		"members": [&"stormquill", &"stormquill", &"stormquill"],
+		"level": 13
+	},
 	{"cell": Vector2i(100, -84), "members": [&"stormquill"], "level": 13},
-	{"cell": Vector2i(110, -88), "members": [&"stormquill", &"idolcat"], "level": 13},
-	{"cell": Vector2i(76, -84), "members": [&"stormquill", &"stormquill"], "level": 14},
+	{
+		"cell": Vector2i(110, -88),
+		"members": [&"stormquill", &"idolcat", &"stormquill"],
+		"level": 13
+	},
+	{
+		"cell": Vector2i(76, -84),
+		"members": [&"stormquill", &"stormquill", &"stormquill"],
+		"level": 14
+	},
 	{"cell": Vector2i(88, -108), "members": [&"sparktoad"], "level": 14},
-	{"cell": Vector2i(60, -108), "members": [&"sparktoad", &"stormquill"], "level": 14},
-	{"cell": Vector2i(48, -68), "members": [&"stormquill", &"stormquill"], "level": 14},
-	{"cell": Vector2i(38, -84), "members": [&"sparktoad", &"sparktoad"], "level": 15},
+	{
+		"cell": Vector2i(60, -108),
+		"members": [&"sparktoad", &"stormquill", &"sparktoad"],
+		"level": 14
+	},
+	{
+		"cell": Vector2i(48, -68),
+		"members": [&"stormquill", &"stormquill", &"stormquill"],
+		"level": 14
+	},
+	{"cell": Vector2i(38, -84), "members": [&"sparktoad", &"sparktoad", &"sparktoad"], "level": 15},
 	{"cell": Vector2i(48, -118), "members": [&"rootwarden"], "level": 15},
-	{"cell": Vector2i(20, -104), "members": [&"stormquill", &"sparktoad"], "level": 15},
-	{"cell": Vector2i(6, -114), "members": [&"rootwarden", &"stormquill"], "level": 15},
-	{"cell": Vector2i(4, -66), "members": [&"sparktoad", &"stormquill"], "level": 15},
-	{"cell": Vector2i(-14, -76), "members": [&"rootwarden", &"sparktoad"], "level": 16},
+	{
+		"cell": Vector2i(20, -104),
+		"members": [&"stormquill", &"sparktoad", &"stormquill"],
+		"level": 15
+	},
+	{
+		"cell": Vector2i(6, -114),
+		"members": [&"rootwarden", &"stormquill", &"rootwarden"],
+		"level": 15
+	},
+	{"cell": Vector2i(4, -66), "members": [&"sparktoad", &"stormquill", &"sparktoad"], "level": 15},
+	{
+		"cell": Vector2i(-14, -76),
+		"members": [&"rootwarden", &"sparktoad", &"rootwarden"],
+		"level": 16
+	},
 	# Out at night only.
 	{"cell": Vector2i(54, 22), "members": [&"dartling", &"dartling"], "level": 6, "night": true},
 	{"cell": Vector2i(168, 0), "members": [&"petalmoth", &"petalmoth"], "level": 9, "night": true},

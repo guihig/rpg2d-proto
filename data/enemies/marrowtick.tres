@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Resource" path="res://data/loot_tables/marrowtick.tres" id="1_o2jlw"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_dpdmn"]
+[ext_resource type="Script" path="res://src/entities/enemies/enemy_data.gd" id="3_oq62q"]
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="4_y0kxg"]
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="5_5vjne"]
+
+[sub_resource type="Resource" id="Resource_y5csn"]
+script = ExtResource("5_5vjne")
+max_hp = 942
+attack = 48
+defense = 22
+move_speed = 60.0
+crit_chance = 0.0
+
+[resource]
+script = ExtResource("3_oq62q")
+id = &"marrowtick"
+display_name = "Marrowtick"
+voice = &"critter"
+stats = SubResource("Resource_y5csn")
+xp = 131
+skill_xp_scale = 0.13
+level = 30
+loot_table = ExtResource("1_o2jlw")
+gold_min = 26
+gold_max = 50
+gold_chance = 0.5
+aggro_range = 115.0
+leash_range = 245.0
+attack_range = 88.0
+attack_cooldown = 1.5
+steady = true

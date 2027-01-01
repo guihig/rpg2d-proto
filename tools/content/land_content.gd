@@ -153,7 +153,9 @@ func save(resource: Resource, path: String) -> Resource:
 static func _gear_table(level: int) -> String:
 	if level < 5:
 		return "gear"
-	var tables: Array[String] = ["gear_fine", "gear_amber", "gear_marches", "gear_tide"]
+	var tables: Array[String] = [
+		"gear_fine", "gear_amber", "gear_marches", "gear_tide", "gear_brass", "gear_sky"
+	]
 	return tables[mini(GearTiers.for_level(level), tables.size()) - 1]
 
 
@@ -162,7 +164,11 @@ static func _potion_table(level: int) -> String:
 		return "potions"
 	if level < 25:
 		return "potions_amber" if level < 16 else "potions_marches"
-	return "potions_tide" if level < 30 else "potions_dusk"
+	if level >= 33:
+		if level >= 42:
+			return "potions_sky"
+		return "potions_giant" if level >= 36 else "potions_brass"
+	return "potions_tide" if level < 28 else "potions_dusk"
 
 
 func _table(id: String) -> LootTable:

@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_f0yjo"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_ugrev"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_bykf0"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_ob6fd"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ekfox"]
+atlas = ExtResource("2_ugrev")
+region = Rect2(144, 4816, 16, 16)
+
+[sub_resource type="Resource" id="Resource_arcwu"]
+script = ExtResource("3_bykf0")
+stat = &"defense"
+flat = 27.0
+
+[sub_resource type="Resource" id="Resource_jwj06"]
+script = ExtResource("3_bykf0")
+stat = &"attack"
+flat = 13.0
+
+[sub_resource type="Resource" id="Resource_g0aky"]
+script = ExtResource("3_bykf0")
+stat = &"move_speed"
+percent = 0.06
+
+[resource]
+script = ExtResource("4_ob6fd")
+slot = 8
+modifiers = Array[ExtResource("3_bykf0")]([SubResource("Resource_arcwu"), SubResource("Resource_jwj06"), SubResource("Resource_g0aky")])
+affix_pool = ExtResource("1_f0yjo")
+look = &"pulsehide_boots"
+set_id = &"pulsehide"
+tier = 5
+dropped_by = "the Valve"
+id = &"pulsehide_boots"
+display_name = "Pulsehide Boots"
+icon = SubResource("AtlasTexture_ekfox")
+rarity = 3
+value = 750
+description = "Quiet on a floor that is alive. The heart does not like being stamped on."

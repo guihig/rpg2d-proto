@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_ws5oq"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_wd28m"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_4luj8"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_btvsg"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1xtt4"]
+atlas = ExtResource("2_wd28m")
+region = Rect2(304, 7616, 16, 16)
+
+[sub_resource type="Resource" id="Resource_7m167"]
+script = ExtResource("3_4luj8")
+stat = &"defense"
+flat = 31.0
+
+[sub_resource type="Resource" id="Resource_ql3l8"]
+script = ExtResource("3_4luj8")
+stat = &"attack"
+flat = 12.0
+
+[sub_resource type="Resource" id="Resource_gj3r4"]
+script = ExtResource("3_4luj8")
+stat = &"crit_chance"
+flat = 0.031
+
+[resource]
+script = ExtResource("4_btvsg")
+slot = 7
+modifiers = Array[ExtResource("3_4luj8")]([SubResource("Resource_7m167"), SubResource("Resource_ql3l8"), SubResource("Resource_gj3r4")])
+affix_pool = ExtResource("1_ws5oq")
+look = &"cloudstrider_leggings"
+tier = 6
+id = &"cloudstrider_leggings"
+display_name = "Cloudstrider Leggings"
+icon = SubResource("AtlasTexture_1xtt4")
+rarity = 2
+value = 360
+description = "They don't get wet. Nobody up here knows why."

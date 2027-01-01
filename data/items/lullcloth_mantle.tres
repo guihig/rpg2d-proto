@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_tk5ic"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_nuimj"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_hsk4u"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_ri416"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pv5mm"]
+atlas = ExtResource("2_nuimj")
+region = Rect2(80, 4416, 16, 16)
+
+[sub_resource type="Resource" id="Resource_55u66"]
+script = ExtResource("3_hsk4u")
+stat = &"magic"
+flat = 15.0
+
+[sub_resource type="Resource" id="Resource_rshmn"]
+script = ExtResource("3_hsk4u")
+stat = &"defense"
+flat = 15.0
+
+[sub_resource type="Resource" id="Resource_2c4vb"]
+script = ExtResource("3_hsk4u")
+stat = &"max_hp"
+flat = 33.0
+
+[resource]
+script = ExtResource("4_ri416")
+slot = 4
+modifiers = Array[ExtResource("3_hsk4u")]([SubResource("Resource_55u66"), SubResource("Resource_rshmn"), SubResource("Resource_2c4vb")])
+affix_pool = ExtResource("1_tk5ic")
+look = &"lullcloth_mantle"
+set_id = &"lullcloth"
+tier = 5
+dropped_by = "the Old Nightmare"
+id = &"lullcloth_mantle"
+display_name = "Lullcloth Mantle"
+icon = SubResource("AtlasTexture_pv5mm")
+rarity = 3
+value = 750
+description = "Woven by the sleepwardens from dreamflower down. It hums when it is quiet."

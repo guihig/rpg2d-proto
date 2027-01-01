@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="MealData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="1_hctj4"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="2_j2vh8"]
+[ext_resource type="Script" path="res://src/items/cooking/meal_data.gd" id="3_1ulik"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_onip1"]
+atlas = ExtResource("1_hctj4")
+region = Rect2(128, 6432, 16, 16)
+
+[sub_resource type="Resource" id="Resource_8prbr"]
+script = ExtResource("2_j2vh8")
+stat = &"max_hp"
+flat = 22.0
+
+[sub_resource type="Resource" id="Resource_nhhpr"]
+script = ExtResource("2_j2vh8")
+stat = &"magic"
+flat = 6.0
+
+[resource]
+script = ExtResource("3_1ulik")
+modifiers = Array[ExtResource("2_j2vh8")]([SubResource("Resource_8prbr"), SubResource("Resource_nhhpr")])
+id = &"lampfish_skewer"
+display_name = "Lampfish on a Stick"
+icon = SubResource("AtlasTexture_onip1")
+rarity = 1
+stack_size = 10
+value = 245
+description = "Eat it by its own light. It is the only polite way."

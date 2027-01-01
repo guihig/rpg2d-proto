@@ -1,0 +1,40 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_wyp5b"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_ablmm"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_mqbv0"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_kiy8a"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rtnhk"]
+atlas = ExtResource("2_ablmm")
+region = Rect2(400, 3184, 16, 16)
+
+[sub_resource type="Resource" id="Resource_rwoqg"]
+script = ExtResource("3_mqbv0")
+stat = &"crit_multiplier"
+flat = 0.517
+
+[sub_resource type="Resource" id="Resource_d0ans"]
+script = ExtResource("3_mqbv0")
+stat = &"crit_chance"
+flat = 0.057
+
+[resource]
+script = ExtResource("4_kiy8a")
+slot = 9
+weapon_type = &"crossbow"
+modifiers = Array[ExtResource("3_mqbv0")]([SubResource("Resource_rwoqg"), SubResource("Resource_d0ans")])
+shot_damage = 46
+shot_power = 1.5
+shot_speed = 1.2
+shot_pierce = 1
+shot_time = 1.55
+affix_pool = ExtResource("1_wyp5b")
+tier = 6
+dropped_by = "the Jarred Gale"
+id = &"static_crossbow"
+display_name = "Static Crossbow"
+icon = SubResource("AtlasTexture_rtnhk")
+rarity = 3
+value = 900
+description = "Wind the crank and it charges up. Don't touch the bolt before you shoot it."

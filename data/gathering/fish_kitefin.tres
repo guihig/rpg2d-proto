@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="FishingData" format=3]
+
+[ext_resource type="Resource" path="res://data/items/delvers_pack.tres" id="1_pjg4r"]
+[ext_resource type="Resource" path="res://data/items/spinel.tres" id="2_sv2de"]
+[ext_resource type="Resource" path="res://data/items/kitefin.tres" id="3_ojred"]
+[ext_resource type="Script" path="res://src/items/fishing/fish_kind.gd" id="4_tnnxw"]
+[ext_resource type="Script" path="res://src/items/fishing/fishing_data.gd" id="5_qylrd"]
+
+[resource]
+script = ExtResource("5_qylrd")
+fight_chance = 0.2
+strength = 3.1
+gold = Vector2i(170, 320)
+bag = ExtResource("1_pjg4r")
+id = &"fish_kitefin"
+display_name = "Kitefin"
+verb = "Fish"
+item = ExtResource("3_ojred")
+max_yield = 1
+skill = &"fishing"
+skill_level = 38
+xp = 860
+tool = &"rod"
+gem = ExtResource("2_sv2de")

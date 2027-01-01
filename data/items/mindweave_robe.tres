@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_0nml6"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_ikk6u"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_ipcvt"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_qo8c8"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qtoey"]
+atlas = ExtResource("2_ikk6u")
+region = Rect2(224, 4416, 16, 16)
+
+[sub_resource type="Resource" id="Resource_2xjhv"]
+script = ExtResource("3_ipcvt")
+stat = &"magic"
+flat = 29.0
+
+[sub_resource type="Resource" id="Resource_j1irh"]
+script = ExtResource("3_ipcvt")
+stat = &"defense"
+flat = 44.0
+
+[sub_resource type="Resource" id="Resource_g7pnd"]
+script = ExtResource("3_ipcvt")
+stat = &"max_hp"
+flat = 60.0
+
+[resource]
+script = ExtResource("4_qo8c8")
+slot = 5
+modifiers = Array[ExtResource("3_ipcvt")]([SubResource("Resource_2xjhv"), SubResource("Resource_j1irh"), SubResource("Resource_g7pnd")])
+affix_pool = ExtResource("1_0nml6")
+look = &"mindweave_robe"
+set_id = &"mindweave"
+tier = 5
+dropped_by = "the Last Thought"
+id = &"mindweave_robe"
+display_name = "Mindweave Robe"
+icon = SubResource("AtlasTexture_qtoey")
+rarity = 3
+value = 750
+description = "Pale as the inside of a skull and full of little lights, like ideas starting."

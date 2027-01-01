@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Resource" path="res://data/loot_tables/mute_choir.tres" id="1_47k7e"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_68r2i"]
+[ext_resource type="Script" path="res://src/entities/enemies/enemy_data.gd" id="3_uaigm"]
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="4_8scjl"]
+[ext_resource type="Resource" path="res://data/spells/amen.tres" id="5_8scjl"]
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="5_uxwvy"]
+[ext_resource type="Resource" path="res://data/spells/silence.tres" id="6_uxwvy"]
+[ext_resource type="Resource" path="res://data/spells/breath.tres" id="7_u8m1d"]
+
+[sub_resource type="Resource" id="Resource_u8m1d"]
+script = ExtResource("5_uxwvy")
+max_hp = 1172
+attack = 22
+defense = 15
+move_speed = 40.0
+crit_chance = 0.0
+
+[resource]
+script = ExtResource("3_uaigm")
+id = &"mute_choir"
+display_name = "Mute Choir"
+roles = 4
+voice = &"spirit"
+stats = SubResource("Resource_u8m1d")
+xp = 167
+skill_xp_scale = 0.11
+level = 32
+loot_table = ExtResource("1_47k7e")
+gold_min = 36
+gold_max = 64
+gold_chance = 0.6
+aggro_range = 165.0
+leash_range = 270.0
+attack_range = 154.0
+attack_cooldown = 1.5
+preferred_distance = 106.0
+spells = Array[ExtResource("4_8scjl")]([ExtResource("5_8scjl"), ExtResource("6_uxwvy"), ExtResource("7_u8m1d")])

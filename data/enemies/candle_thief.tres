@@ -1,0 +1,102 @@
+[gd_resource type="Resource" script_class="BossData" format=3]
+
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="1_7xf2n"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_h0xox"]
+[ext_resource type="Resource" path="res://data/spells/candle_thief_ring.tres" id="2_yh1eq"]
+[ext_resource type="Resource" path="res://data/spells/candle_thief_hazard.tres" id="3_vsm2p"]
+[ext_resource type="Resource" path="res://data/patterns/thief_handful.tres" id="3_ye767"]
+[ext_resource type="Resource" path="res://data/spells/candle_thief_slam.tres" id="4_pxlt4"]
+[ext_resource type="Resource" path="res://data/loot_tables/candle_thief.tres" id="4_yh1eq"]
+[ext_resource type="Resource" path="res://data/patterns/thief_coat.tres" id="5_vsm2p"]
+[ext_resource type="Resource" path="res://data/patterns/sig_candle_thief_volley.tres" id="6_lvt4l"]
+[ext_resource type="Script" path="res://src/entities/enemies/boss/boss_data.gd" id="6_pxlt4"]
+[ext_resource type="Resource" path="res://data/patterns/sig_candle_thief_lines.tres" id="7_ktsbt"]
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="7_lvt4l"]
+[ext_resource type="Resource" path="res://data/patterns/sig_candle_thief_leap.tres" id="8_4js6f"]
+
+[sub_resource type="Resource" id="Resource_jn757"]
+script = ExtResource("1_7xf2n")
+id = &"candle_thief_volley"
+display_name = "Pickpocket"
+kind = 3
+cast_time = 0.7
+interruptible = false
+
+[sub_resource type="Resource" id="Resource_0e63c"]
+script = ExtResource("1_7xf2n")
+id = &"candle_thief_lines"
+display_name = "Lit Wicks"
+kind = 3
+cast_time = 0.7
+interruptible = false
+
+[sub_resource type="Resource" id="Resource_ncrwg"]
+script = ExtResource("1_7xf2n")
+id = &"candle_thief_leap"
+display_name = "Over the Counter"
+kind = 3
+cast_time = 0.7
+interruptible = false
+
+[sub_resource type="Resource" id="Resource_ktsbt"]
+script = ExtResource("7_lvt4l")
+max_hp = 52000
+attack = 16
+defense = 14
+move_speed = 54.0
+crit_chance = 0.0
+
+[resource]
+script = ExtResource("6_pxlt4")
+title = "The Candle Thief"
+phase_thresholds = PackedFloat32Array(0.66, 0.33)
+phase_attacks = Array[PackedStringArray]([PackedStringArray("charge", "volley", "fan", "slam"), PackedStringArray("fan", "volley", "charge", "lines", "hazard", "slam", "charge"), PackedStringArray("charge", "volley", "hazard", "lines", "fan", "leap", "charge", "ring", "slam")])
+phase_cooldowns = PackedFloat32Array(0.9, 0.756, 0.612)
+phase_speed_bonus = PackedFloat32Array(0, 0.25, 0.45)
+casts = Dictionary[StringName, ExtResource("1_7xf2n")]({
+&"hazard": ExtResource("3_vsm2p"),
+&"leap": SubResource("Resource_ncrwg"),
+&"lines": SubResource("Resource_0e63c"),
+&"ring": ExtResource("2_yh1eq"),
+&"slam": ExtResource("4_pxlt4"),
+&"volley": SubResource("Resource_jn757")
+})
+combo = PackedInt32Array(1, 2, 3)
+strafe = PackedFloat32Array(0, 0.45, 0.6)
+last_stand_below = 0.15
+armor_share = 0.5
+fan_pattern = ExtResource("3_ye767")
+ring_pattern = ExtResource("5_vsm2p")
+extra_patterns = Dictionary[StringName, ExtResource("2_h0xox")]({
+&"leap": ExtResource("8_4js6f"),
+&"lines": ExtResource("7_ktsbt"),
+&"volley": ExtResource("6_lvt4l")
+})
+slam_radius = 48.0
+slam_damage = 36
+slam_windup = 0.75
+charge_speed = 340.0
+charge_time = 0.5
+charge_damage = 36
+hazard_count = 4
+hazard_radius = 22.0
+hazard_lasts = 2.0
+hazard_slow = 0.4
+hazard_damage = 19
+hit_scale = 0.94
+hazard_spread = 70.0
+hazard_tint = Color(1, 0.92, 0.75, 1)
+hazard_region = Rect2(96, 6752, 32, 32)
+id = &"candle_thief"
+display_name = "The Candle Thief"
+roles = 5
+voice = &"folk"
+stats = SubResource("Resource_ktsbt")
+xp = 1540
+skill_xp_scale = 0.25
+level = 26
+loot_table = ExtResource("4_yh1eq")
+gold_min = 170
+gold_max = 280
+aggro_range = 400.0
+leash_range = 9999.0

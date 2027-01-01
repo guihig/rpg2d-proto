@@ -23,6 +23,16 @@ const MODELS: Array[GDScript] = [
 	preload("res://tools/content/boss_models_winter.gd"),
 	preload("res://tools/content/boss_models_liner.gd"),
 	preload("res://tools/content/boss_models_drain.gd"),
+	preload("res://tools/content/boss_models_chrysalis.gd"),
+	preload("res://tools/content/boss_models_noonfall.gd"),
+	preload("res://tools/content/boss_models_assembly.gd"),
+	preload("res://tools/content/boss_models_firebox.gd"),
+	preload("res://tools/content/boss_models_well.gd"),
+	preload("res://tools/content/boss_models_eye.gd"),
+	preload("res://tools/content/boss_models_loft.gd"),
+	preload("res://tools/content/boss_models_nights.gd"),
+	preload("res://tools/content/boss_models_dark.gd"),
+	preload("res://tools/content/boss_models_lantern.gd"),
 ]
 
 var errors: int = 0

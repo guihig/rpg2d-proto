@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="LootTable" format=3]
+
+[ext_resource type="Script" path="res://src/items/loot_entry.gd" id="1_6eh0u"]
+[ext_resource type="Resource" path="res://data/items/firedoor_pauldrons.tres" id="2_p6bwe"]
+[ext_resource type="Resource" path="res://data/items/smokeweave_circlet.tres" id="3_6n11b"]
+[ext_resource type="Resource" path="res://data/items/clinker_axe.tres" id="4_pxhej"]
+[ext_resource type="Resource" path="res://data/items/anvil_hammer.tres" id="5_8iku2"]
+[ext_resource type="Resource" path="res://data/items/valve_crossbow.tres" id="6_confj"]
+[ext_resource type="Script" path="res://src/items/loot_table.gd" id="7_mfdet"]
+
+[sub_resource type="Resource" id="Resource_7occi"]
+script = ExtResource("1_6eh0u")
+item = ExtResource("2_p6bwe")
+
+[sub_resource type="Resource" id="Resource_wph8k"]
+script = ExtResource("1_6eh0u")
+item = ExtResource("3_6n11b")
+
+[sub_resource type="Resource" id="Resource_y1qm1"]
+script = ExtResource("1_6eh0u")
+item = ExtResource("4_pxhej")
+
+[sub_resource type="Resource" id="Resource_0p7id"]
+script = ExtResource("1_6eh0u")
+item = ExtResource("5_8iku2")
+
+[sub_resource type="Resource" id="Resource_3b03r"]
+script = ExtResource("1_6eh0u")
+item = ExtResource("6_confj")
+
+[resource]
+script = ExtResource("7_mfdet")
+personal = true
+entries = Array[ExtResource("1_6eh0u")]([SubResource("Resource_7occi"), SubResource("Resource_wph8k"), SubResource("Resource_y1qm1"), SubResource("Resource_0p7id"), SubResource("Resource_3b03r")])

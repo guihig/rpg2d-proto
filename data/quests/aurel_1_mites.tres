@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_uvnw3"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_kugn0"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="3_6ip0l"]
+
+[sub_resource type="Resource" id="Resource_35aj0"]
+script = ExtResource("1_uvnw3")
+target = &"sunmite"
+count = 8
+label = "Sunmites"
+
+[sub_resource type="Resource" id="Resource_2dfnh"]
+script = ExtResource("1_uvnw3")
+target = &"gildhawk"
+count = 6
+label = "Gildhawks"
+
+[resource]
+script = ExtResource("3_6ip0l")
+id = &"aurel_1_mites"
+title = "Too Long in the Sun"
+giver = "Sunkeeper Aurel"
+objectives = Array[ExtResource("1_uvnw3")]([SubResource("Resource_35aj0"), SubResource("Resource_2dfnh")])
+offer_lines = PackedStringArray("Things that look at the sun too long go gold. Then they go mad.", "The mites crawl into everything and the hawks dive out of the glare. Eight and six.")
+reminder_lines = PackedStringArray("Sunmites and gildhawks on Zenith, around Sunstep.")
+complete_lines = PackedStringArray("We opened a shutter this morning. Just the one. Nothing came in. Good.")
+reward_gold = 2600
+reward_xp = 8400
+reward_gear_rarity = 3
+reward_gear_tier = 6

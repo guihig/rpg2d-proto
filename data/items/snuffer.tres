@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_qhoxw"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_nob2x"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_aqax8"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_6s1hs"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gn73r"]
+atlas = ExtResource("2_nob2x")
+region = Rect2(48, 6784, 16, 16)
+
+[sub_resource type="Resource" id="Resource_jllnb"]
+script = ExtResource("3_aqax8")
+stat = &"attack"
+flat = 39.0
+
+[sub_resource type="Resource" id="Resource_10t2p"]
+script = ExtResource("3_aqax8")
+stat = &"crit_chance"
+flat = 0.1
+
+[sub_resource type="Resource" id="Resource_ff4yg"]
+script = ExtResource("3_aqax8")
+stat = &"crit_multiplier"
+flat = 0.19
+
+[resource]
+script = ExtResource("4_6s1hs")
+weapon_type = &"dagger"
+modifiers = Array[ExtResource("3_aqax8")]([SubResource("Resource_jllnb"), SubResource("Resource_10t2p"), SubResource("Resource_ff4yg")])
+affix_pool = ExtResource("1_qhoxw")
+tier = 4
+dropped_by = "the Candle Thief"
+id = &"snuffer"
+display_name = "The Snuffer"
+icon = SubResource("AtlasTexture_gn73r")
+rarity = 3
+value = 600
+description = "It puts things out. It is not fussy about what."

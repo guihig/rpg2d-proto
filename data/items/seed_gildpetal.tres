@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="SeedData" format=3]
+
+[ext_resource type="Resource" path="res://data/items/gildpetal.tres" id="1_rrhet"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_ciuru"]
+[ext_resource type="Script" path="res://src/home/garden/seed_data.gd" id="3_h3tey"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yu75w"]
+atlas = ExtResource("2_ciuru")
+region = Rect2(368, 2976, 16, 16)
+
+[resource]
+script = ExtResource("3_h3tey")
+plant_name = "Gildpetal"
+crop = ExtResource("1_rrhet")
+level = 45
+xp = 1080
+hours = 24.0
+lands = Array[StringName]([&"skyfold"])
+only_there = true
+young = Rect2(240, 2864, 16, 16)
+ripe = Rect2(304, 2960, 16, 16)
+id = &"seed_gildpetal"
+display_name = "Gildpetal Seeds"
+icon = SubResource("AtlasTexture_yu75w")
+stack_size = 99
+value = 4

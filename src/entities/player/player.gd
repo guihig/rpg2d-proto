@@ -32,6 +32,9 @@ const ECHO_COLOR: Color = Color("8ff7d8")
 var facing: Vector2 = Vector2.DOWN
 ## True when the last attack was started with the mouse (then aim follows it).
 var aim_with_mouse: bool = false
+## True while the hero plays with the mouse (it moved or clicked last, not a gamepad):
+## then every shot goes toward the pointer, whatever key fired it.
+var mouse_aims: bool = false
 var character: Character
 ## Closest Interactable in range (updated every physics frame).
 var focused_interactable: Interactable
@@ -53,6 +56,8 @@ var effects: TalentEffects
 var meals: PlayerMeals
 ## Putting up a camp, and being well rested after a night in it.
 var camping: PlayerCamping
+## The wait between two potions.
+var potions: PotionCooldown = PotionCooldown.new()
 var _look_key: String = ""
 var _dodge_cooldown_left: float = 0.0
 var _echo_cooldown_left: float = 0.0
@@ -149,6 +154,7 @@ func _physics_process(delta: float) -> void:
 		_dodge_cooldown_left -= delta
 	if _echo_cooldown_left > 0.0:
 		_echo_cooldown_left -= delta
+	potions.tick(delta)
 	if _guard_left > 0.0:
 		_guard_left -= delta
 		if _guard_left <= 0.0 and state_machine.get_current_name() != &"Dodge":
@@ -298,6 +304,18 @@ func start_dodge_cooldown() -> void:
 	)
 
 
+## Notices which hand is on the controls: the mouse, or a gamepad.
+func _input(event: InputEvent) -> void:
+	if event is InputEventMouseMotion or event is InputEventMouseButton:
+		mouse_aims = true
+	elif event is InputEventJoypadButton:
+		mouse_aims = false
+	elif (
+		event is InputEventJoypadMotion and absf((event as InputEventJoypadMotion).axis_value) > 0.4
+	):
+		mouse_aims = false
+
+
 ## Shared by Idle and Move: attacks, dodges, potions. True if handled.
 func handle_action_input(state: State, event: InputEvent) -> bool:
 	if event.is_action_pressed(&"attack"):
@@ -349,6 +367,12 @@ func use_item(index: int) -> bool:
 		Fx.float_text(get_parent(), global_position, "HP full", Color(0.8, 0.8, 0.8))
 		Audio.play(&"denied")
 		return false
+	if stack.item.heal_amount > 0 and not potions.is_ready():
+		Fx.float_text(get_parent(), global_position, "Not yet", Color(0.8, 0.8, 0.8))
+		Audio.play(&"denied")
+		return false
+	if stack.item.heal_amount > 0:
+		potions.start()
 	var healed: int = health.heal(effects.potion_heal(stack.item.heal_amount))
 	character.inventory.take(index, 1)
 	Audio.play(&"potion")

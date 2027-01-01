@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_hs8dd"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_2o3k5"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_ktt3c"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_dqr5m"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nktqo"]
+atlas = ExtResource("2_2o3k5")
+region = Rect2(96, 6928, 16, 16)
+
+[sub_resource type="Resource" id="Resource_le61q"]
+script = ExtResource("3_ktt3c")
+stat = &"magic"
+flat = 42.0
+
+[sub_resource type="Resource" id="Resource_3g5sj"]
+script = ExtResource("3_ktt3c")
+stat = &"defense"
+flat = 16.0
+
+[sub_resource type="Resource" id="Resource_cvyqp"]
+script = ExtResource("3_ktt3c")
+stat = &"max_hp"
+flat = 34.0
+
+[resource]
+script = ExtResource("4_dqr5m")
+weapon_type = &"totem"
+modifiers = Array[ExtResource("3_ktt3c")]([SubResource("Resource_le61q"), SubResource("Resource_3g5sj"), SubResource("Resource_cvyqp")])
+affix_pool = ExtResource("1_hs8dd")
+tier = 4
+dropped_by = "the Last Spark"
+id = &"spark_totem"
+display_name = "Spark Totem"
+icon = SubResource("AtlasTexture_nktqo")
+rarity = 3
+value = 600
+description = "A coal from the Spark's back, in a cage of bone. The spirits sit close to it, like dogs."

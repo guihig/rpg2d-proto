@@ -1,0 +1,41 @@
+# Boilerheart: the hill where every needle is in the red, and something keeps stoking
+bpm 126
+beats 4
+room 0.55 0.3
+play I A A B A C B
+voice pump pulse vol=-15 pan=-0.2 oct=2
+voice low bass vol=-11 oct=1
+voice pad strings vol=-19 pan=0.2 fold=e3
+voice lead horn vol=-11 pan=0.1 echo=0.2
+voice high reed vol=-14 pan=0.35 echo=0.25
+voice drums kit vol=-14
+
+part I
+chords Em | Em | C | B
+pump@.5 ~ 1 1 5 1 1 1 5 1
+low@2 ~ 1 5
+drums@.5 T! - t - T - t t | T! - t - T r - r,
+
+part A
+chords Em | C | D | B | Em | C | Am | B
+pump@.5 ~ 1 1 5 1 1 1 5 1
+low@1 ~ 1 1 5 1
+pad@4 ~ 1+3+5
+lead e5*2 g5 b5 | c6*3 b5 | a5*2 f#5*2 | b4*4 | e5*2 g5 b5 | c6*2 e6*2 | d6 c6 b5 a5 | b5*4
+drums@.5 T! - t - T - t t | T! - t - T r - r,
+
+part B
+chords Am | Em | C | B | Am | Em | F | B
+pump@.5 ~ 1 5 1 5 1 5 1 5
+low@1 ~ 1 1 5 1
+pad@4 ~ 1+3+5
+high -*2 a5 c6 | b5*2 g5*2 | -*2 e5 g5 | f#5*4 | -*2 a5 e6 | d6*2 b5*2 | c6 a5 f5 a5 | b5*4
+drums@.5 T! - t r, T - t t | T! - t - T r, - r,
+
+part C
+chords C | D | Em | Em | C | D | B | B
+pump@.5 ~ 1 1 5 1 1 1 5 1
+low@1 ~ 1 1 5 1
+pad@4 ~ 1+3+5
+lead g5*4 | a5*4 | b5*2 e5*2 | -*4 | e6*2 d6*2 | c6*2 a5*2 | d#6*4 | b5*4
+drums@.5 T! - - - - - - - | - - - - T, - - -

@@ -1,0 +1,42 @@
+# Knucklebay and Ribgate: a harbor in a giant's hand, turf on the ribs, gulls on the knuckles
+bpm 96
+beats 3
+room 0.5 0.25
+play I A B A C B
+voice pick lute vol=-12 pan=-0.25 oct=3
+voice low bass vol=-13 oct=2
+voice pad strings vol=-21 pan=0.2 fold=d3
+voice lead flute vol=-11 pan=0.15 echo=0.2
+voice call horn vol=-18 pan=-0.1 echo=0.3
+voice drums kit vol=-20
+
+part I
+chords Dm | C | Dm | Am
+pick@1 ~ 1 5 8
+low@3 ~ 1
+drums@1 T! - t | T - - | T! - t | T - r
+
+part A
+chords Dm | C | Bb | C | Dm | F | Gm | A
+pick@1 ~ 1 5 8
+low@3 ~ 1
+pad@3 ~ 1+3+5
+lead d5 f5 a5 | g5*2 e5 | f5 d5 bb4 | c5*3 | d5 f5 a5 | c6*2 a5 | g5 f5 e5 | e5*3
+drums@1 T! - t | T - t | T! - t | T - r
+
+part B
+chords F | C | Dm | Am | Bb | F | Gm | A
+pick@1 ~ 1 3 5
+low@3 ~ 1
+pad@3 ~ 1+3+5
+call f4*3 | e4*3 | d4*3 | e4*3 | f4*3 | a4*3 | g4*2 bb4 | a4*3
+lead -*3 | g5 a5 c6 | a5*3 | -*3 | -*3 | c6 a5 f5 | g5 a5 bb5 | a5*3
+drums@1 T! - t | T - t | T! - t | T t r
+
+part C
+chords Gm | Dm | Bb | A | Gm | Dm | Em | A
+pick@1 ~ 1 5 8
+low@3 ~ 1
+pad@3 ~ 1+3+5
+lead bb5*2 a5 | f5*3 | d5 f5 bb5 | a5*3 | g5 bb5 d6 | a5 f5 d5 | e5 g5 b5 | c#6*3
+drums@1 T! - - | T - - | T! - - | T - r

@@ -24,6 +24,16 @@ const LAYOUTS: Array[GDScript] = [
 	preload("res://tools/content/winter_layout.gd"),
 	preload("res://tools/content/liner_layout.gd"),
 	preload("res://tools/content/drain_layout.gd"),
+	preload("res://tools/content/chrysalis_layout.gd"),
+	preload("res://tools/content/noonfall_layout.gd"),
+	preload("res://tools/content/lantern_layout.gd"),
+	preload("res://tools/content/assembly_layout.gd"),
+	preload("res://tools/content/firebox_layout.gd"),
+	preload("res://tools/content/well_layout.gd"),
+	preload("res://tools/content/eye_layout.gd"),
+	preload("res://tools/content/loft_layout.gd"),
+	preload("res://tools/content/nights_layout.gd"),
+	preload("res://tools/content/dark_layout.gd"),
 ]
 
 

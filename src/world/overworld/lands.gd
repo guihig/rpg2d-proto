@@ -28,7 +28,7 @@ const ALL: Dictionary[StringName, Dictionary] = {
 		"port": "the old ferry, east of Haven",
 		"levels": Vector2i(1, 9),
 		"chart": Vector2(70, 92),
-		"near": [&"skerrows", &"amberlands"],
+		"near": [&"skerrows", &"amberlands", &"duskmere"],
 	},
 	&"skerrows":
 	{
@@ -48,7 +48,7 @@ const ALL: Dictionary[StringName, Dictionary] = {
 		"port": "Vinewharf",
 		"levels": Vector2i(4, 16),
 		"chart": Vector2(210, 36),
-		"near": [&"skerrows", &"russet_marches", &"rimelands", &"undertide"],
+		"near": [&"skerrows", &"russet_marches", &"rimelands", &"undertide", &"giantsfall"],
 	},
 	&"amberlands":
 	{
@@ -58,7 +58,7 @@ const ALL: Dictionary[StringName, Dictionary] = {
 		"port": "Port Amber",
 		"levels": Vector2i(9, 15),
 		"chart": Vector2(212, 153),
-		"near": [&"hearthlands", &"russet_marches", &"undertide"],
+		"near": [&"hearthlands", &"russet_marches", &"undertide", &"skyfold"],
 	},
 	&"russet_marches":
 	{
@@ -78,7 +78,7 @@ const ALL: Dictionary[StringName, Dictionary] = {
 		"port": "Thawmouth",
 		"levels": Vector2i(14, 25),
 		"chart": Vector2(142, 32),
-		"near": [&"russet_marches", &"greenmaw", &"duskmere"],
+		"near": [&"russet_marches", &"greenmaw"],
 	},
 	&"undertide":
 	{
@@ -88,17 +88,47 @@ const ALL: Dictionary[StringName, Dictionary] = {
 		"port": "Hangwater",
 		"levels": Vector2i(16, 29),
 		"chart": Vector2(250, 94),
-		"near": [&"greenmaw", &"amberlands"],
+		"near": [&"greenmaw", &"amberlands", &"brass_reach", &"giantsfall"],
 	},
 	&"duskmere":
 	{
 		"name": "The Duskmere",
 		"scene": "res://src/world/overworld/duskmere.tscn",
 		"picture": "res://assets/sprites/world_map_duskmere.png",
-		"port": "Wickwater",
-		"levels": Vector2i(22, 33),
-		"chart": Vector2(66, 152),
-		"near": [&"rimelands", &"russet_marches"],
+		"port": "Lampwick",
+		"levels": Vector2i(22, 32),
+		"chart": Vector2(70, 160),
+		"near": [&"russet_marches", &"hearthlands", &"brass_reach"],
+	},
+	&"brass_reach":
+	{
+		"name": "The Brass Reach",
+		"scene": "res://src/world/overworld/brass_reach.tscn",
+		"picture": "res://assets/sprites/world_map_brass_reach.png",
+		"port": "Tinwhistle",
+		"levels": Vector2i(25, 37),
+		"chart": Vector2(196, 90),
+		"near": [&"undertide", &"duskmere", &"giantsfall", &"skyfold"],
+	},
+	&"giantsfall":
+	{
+		"name": "Giantsfall",
+		"scene": "res://src/world/overworld/giantsfall.tscn",
+		"picture": "res://assets/sprites/world_map_giantsfall.png",
+		"port": "Knucklebay",
+		"levels": Vector2i(28, 40),
+		"chart": Vector2(266, 30),
+		"near": [&"greenmaw", &"undertide", &"brass_reach", &"skyfold"],
+	},
+	&"skyfold":
+	{
+		"name": "The Skyfold",
+		"scene": "res://src/world/overworld/skyfold.tscn",
+		"picture": "res://assets/sprites/world_map_skyfold.png",
+		"port": "Kitewharf",
+		"levels": Vector2i(32, 50),
+		"chart": Vector2(262, 184),
+		"near": [&"giantsfall", &"amberlands", &"brass_reach"],
 	},
 	&"midwater":
 	{

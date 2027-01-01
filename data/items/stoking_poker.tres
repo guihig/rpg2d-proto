@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_rsqm3"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_yu8m6"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_irxux"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_2m6v4"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xx4pq"]
+atlas = ExtResource("2_yu8m6")
+region = Rect2(0, 8048, 16, 16)
+
+[sub_resource type="Resource" id="Resource_uiwkr"]
+script = ExtResource("3_irxux")
+stat = &"attack"
+flat = 68.0
+
+[sub_resource type="Resource" id="Resource_h03ii"]
+script = ExtResource("3_irxux")
+stat = &"crit_chance"
+flat = 0.06
+
+[sub_resource type="Resource" id="Resource_cotjl"]
+script = ExtResource("3_irxux")
+stat = &"max_hp"
+flat = 43.0
+
+[resource]
+script = ExtResource("4_2m6v4")
+weapon_type = &"sword"
+modifiers = Array[ExtResource("3_irxux")]([SubResource("Resource_uiwkr"), SubResource("Resource_h03ii"), SubResource("Resource_cotjl")])
+affix_pool = ExtResource("1_rsqm3")
+tier = 5
+dropped_by = "Sister Valve"
+id = &"stoking_poker"
+display_name = "Stoking Poker"
+icon = SubResource("AtlasTexture_xx4pq")
+rarity = 3
+value = 750
+description = "Long, straight and red at the end. The fire has always done what it says."

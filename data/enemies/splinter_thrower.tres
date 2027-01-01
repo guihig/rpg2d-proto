@@ -1,0 +1,37 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Resource" path="res://data/loot_tables/splinter_thrower.tres" id="1_sl114"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_4m00e"]
+[ext_resource type="Resource" path="res://data/patterns/splinter_toss.tres" id="3_4m00e"]
+[ext_resource type="Script" path="res://src/entities/enemies/enemy_data.gd" id="3_mtfia"]
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="4_gdgm0"]
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="5_gyk8b"]
+
+[sub_resource type="Resource" id="Resource_qj76o"]
+script = ExtResource("5_gyk8b")
+max_hp = 1376
+attack = 22
+defense = 16
+move_speed = 50.0
+crit_chance = 0.0
+
+[resource]
+script = ExtResource("3_mtfia")
+id = &"splinter_thrower"
+display_name = "Splinter Thrower"
+roles = 2
+voice = &"folk"
+stats = SubResource("Resource_qj76o")
+xp = 179
+skill_xp_scale = 0.1
+level = 35
+loot_table = ExtResource("1_sl114")
+gold_min = 48
+gold_max = 86
+gold_chance = 0.65
+aggro_range = 168.0
+leash_range = 263.0
+attack_range = 155.0
+attack_cooldown = 1.4
+preferred_distance = 108.0
+patterns = Array[ExtResource("2_4m00e")]([ExtResource("3_4m00e")])

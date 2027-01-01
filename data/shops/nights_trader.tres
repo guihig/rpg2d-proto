@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="ShopData" format=3]
+
+[ext_resource type="Script" path="res://src/items/shop/shop_data.gd" id="1_t55dt"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_6tycl"]
+[ext_resource type="Resource" path="res://data/items/plain_arrow.tres" id="3_wj5n4"]
+[ext_resource type="Resource" path="res://data/items/barbed_arrow.tres" id="4_bds73"]
+[ext_resource type="Resource" path="res://data/items/marrow_tonic.tres" id="5_5fv6h"]
+[ext_resource type="Resource" path="res://data/items/cloud_tonic.tres" id="6_xeeql"]
+[ext_resource type="Resource" path="res://data/items/sunlit_draught.tres" id="7_fiaco"]
+[ext_resource type="Resource" path="res://data/items/salt.tres" id="8_xeeql"]
+[ext_resource type="Resource" path="res://data/items/flour.tres" id="9_fiaco"]
+[ext_resource type="Resource" path="res://data/items/egg.tres" id="10_o313a"]
+[ext_resource type="Resource" path="res://data/items/onion.tres" id="11_diok8"]
+[ext_resource type="Resource" path="res://data/items/spices.tres" id="12_qebon"]
+
+[resource]
+script = ExtResource("1_t55dt")
+id = &"nights_trader"
+display_name = "Nod's Night Goods"
+greeting = "Tonics, arrows, something warm. Keep your voice down; people come here to sleep."
+stock = Array[ExtResource("2_6tycl")]([ExtResource("3_wj5n4"), ExtResource("4_bds73"), ExtResource("5_5fv6h"), ExtResource("6_xeeql"), ExtResource("7_fiaco"), ExtResource("8_xeeql"), ExtResource("9_fiaco"), ExtResource("10_o313a"), ExtResource("11_diok8"), ExtResource("12_qebon")])

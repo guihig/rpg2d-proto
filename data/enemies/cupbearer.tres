@@ -2,20 +2,47 @@
 
 [ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="1_unoe5"]
 [ext_resource type="Resource" path="res://data/spells/cupbearer_ring.tres" id="2_b8ohe"]
-[ext_resource type="Resource" path="res://data/patterns/cup_splash.tres" id="2_qp12u"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_qp12u"]
 [ext_resource type="Resource" path="res://data/spells/cupbearer_hazard.tres" id="3_5eoir"]
-[ext_resource type="Resource" path="res://data/loot_tables/cupbearer.tres" id="3_hcv8p"]
-[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="4_b8ohe"]
+[ext_resource type="Resource" path="res://data/patterns/cup_splash.tres" id="3_hcv8p"]
+[ext_resource type="Resource" path="res://data/loot_tables/cupbearer.tres" id="4_b8ohe"]
 [ext_resource type="Resource" path="res://data/spells/cupbearer_slam.tres" id="4_emvvh"]
 [ext_resource type="Resource" path="res://data/patterns/cup_overflow.tres" id="5_5eoir"]
 [ext_resource type="Script" path="res://src/entities/enemies/boss/boss_data.gd" id="6_emvvh"]
+[ext_resource type="Resource" path="res://data/patterns/sig_cupbearer_sweep.tres" id="6_l7kw8"]
 [ext_resource type="Resource" path="res://data/patterns/cup_whirl.tres" id="7_l7kw8"]
+[ext_resource type="Resource" path="res://data/patterns/sig_cupbearer_bloom.tres" id="7_m2lnr"]
+[ext_resource type="Resource" path="res://data/patterns/sig_cupbearer_wall.tres" id="8_c5ik5"]
 [ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="8_m2lnr"]
+
+[sub_resource type="Resource" id="Resource_4cl14"]
+script = ExtResource("1_unoe5")
+id = &"cupbearer_sweep"
+display_name = "Spilled Cup"
+kind = 3
+cast_time = 0.7
+interruptible = false
+
+[sub_resource type="Resource" id="Resource_msa76"]
+script = ExtResource("1_unoe5")
+id = &"cupbearer_bloom"
+display_name = "Wine Burst"
+kind = 3
+cast_time = 0.7
+interruptible = false
+
+[sub_resource type="Resource" id="Resource_bywir"]
+script = ExtResource("1_unoe5")
+id = &"cupbearer_wall"
+display_name = "Toast Ring"
+kind = 3
+cast_time = 0.7
+interruptible = false
 
 [sub_resource type="Resource" id="Resource_c5ik5"]
 script = ExtResource("8_m2lnr")
 max_hp = 12500
-attack = 6
+attack = 7
 defense = 9
 move_speed = 30.0
 crit_chance = 0.0
@@ -24,17 +51,29 @@ crit_chance = 0.0
 script = ExtResource("6_emvvh")
 title = "The Cupbearer"
 phase_thresholds = PackedFloat32Array(0.66, 0.33)
-phase_attacks = Array[PackedStringArray]([PackedStringArray("fan", "slam", "hazard", "fan", "ring"), PackedStringArray("hazard", "ring", "slam", "spiral", "fan"), PackedStringArray("hazard", "spiral", "slam", "ring", "hazard", "summon", "fan")])
-phase_cooldowns = PackedFloat32Array(1.35, 1.15, 0.95)
+phase_attacks = Array[PackedStringArray]([PackedStringArray("fan", "sweep", "slam", "hazard", "fan", "ring"), PackedStringArray("hazard", "sweep", "ring", "bloom", "slam", "spiral", "fan"), PackedStringArray("hazard", "sweep", "spiral", "bloom", "slam", "wall", "ring", "hazard", "summon", "fan")])
+phase_cooldowns = PackedFloat32Array(0.972, 0.828, 0.684)
 phase_speed_bonus = PackedFloat32Array(0, 0.1, 0.4)
 casts = Dictionary[StringName, ExtResource("1_unoe5")]({
+&"bloom": SubResource("Resource_msa76"),
 &"hazard": ExtResource("3_5eoir"),
 &"ring": ExtResource("2_b8ohe"),
-&"slam": ExtResource("4_emvvh")
+&"slam": ExtResource("4_emvvh"),
+&"sweep": SubResource("Resource_4cl14"),
+&"wall": SubResource("Resource_bywir")
 })
-fan_pattern = ExtResource("2_qp12u")
+combo = PackedInt32Array(1, 2, 3)
+strafe = PackedFloat32Array(0, 0.45, 0.6)
+last_stand_below = 0.15
+armor_share = 0.5
+fan_pattern = ExtResource("3_hcv8p")
 ring_pattern = ExtResource("5_5eoir")
 spiral_pattern = ExtResource("7_l7kw8")
+extra_patterns = Dictionary[StringName, ExtResource("2_qp12u")]({
+&"bloom": ExtResource("7_m2lnr"),
+&"sweep": ExtResource("6_l7kw8"),
+&"wall": ExtResource("8_c5ik5")
+})
 slam_radius = 50.0
 slam_damage = 20
 slam_windup = 0.85
@@ -44,6 +83,7 @@ hazard_count = 5
 hazard_radius = 22.0
 hazard_lasts = 1.6
 hazard_damage = 9
+hit_scale = 0.73
 hazard_spread = 72.0
 hazard_tint = Color(0.35, 0.75, 1, 1)
 hazard_region = Rect2(224, 1808, 32, 32)
@@ -55,7 +95,7 @@ stats = SubResource("Resource_c5ik5")
 xp = 760
 skill_xp_scale = 0.25
 level = 12
-loot_table = ExtResource("3_hcv8p")
+loot_table = ExtResource("4_b8ohe")
 gold_min = 120
 gold_max = 200
 aggro_range = 400.0

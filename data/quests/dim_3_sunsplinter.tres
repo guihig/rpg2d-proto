@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_bsfps"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_56fej"]
+[ext_resource type="Resource" path="res://data/items/wickwater.tres" id="3_qq8af"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="4_xgvys"]
+
+[sub_resource type="Resource" id="Resource_8wq1m"]
+script = ExtResource("1_bsfps")
+kind = 1
+target = &"sunsplinter"
+count = 5
+label = "Sunsplinter"
+
+[resource]
+script = ExtResource("4_xgvys")
+id = &"dim_3_sunsplinter"
+title = "A Splinter of It"
+giver = "Apothecary Dim"
+objectives = Array[ExtResource("1_bsfps")]([SubResource("Resource_8wq1m")])
+requires = Array[StringName]([&"dim_2_orchids"])
+offer_lines = PackedStringArray("I\'ve an old patient. She remembers the sun. She says it was warm. I believe her.", "Sunsplinter still is. A weed that grew round a bit of the glass.", "Five, from the Shatterfields. Herbalism 28. For her. She\'d like to hold one.")
+reminder_lines = PackedStringArray("Five sunsplinter, among the glass of the Shatterfields.")
+complete_lines = PackedStringArray("Warm. She\'s right. ...Huh. So that\'s what that was.")
+reward_gold = 1150
+reward_xp = 3700
+reward_items = Array[ExtResource("2_56fej")]([ExtResource("3_qq8af"), ExtResource("3_qq8af")])
+reward_gear_tier = 4

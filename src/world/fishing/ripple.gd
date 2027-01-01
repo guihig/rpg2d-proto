@@ -54,6 +54,9 @@ func land(character: Character, on: FishingData.Bite) -> FishingData.Haul:
 		if haul.find:
 			text = "%s!" % haul.item.display_name
 		EventBus.item_picked_up.emit(haul.item)
+		EventBus.loot_gained.emit(ItemStack.new(haul.item, haul.count))
+	else:
+		EventBus.gold_gained.emit(haul.gold)
 	_say(text, FIND_COLOR if haul.find else GOOD_COLOR)
 	EventBus.skill_xp_gained.emit(data.skill, haul.xp)
 	Audio.play(&"drop_rare" if haul.find else HARVESTS[data.skill])
@@ -109,15 +112,13 @@ func _on_interacted(user: Node2D) -> void:
 		player.state_machine.transition_to(&"Fish", {"ripple": self})
 
 
-func _allows(character: Character) -> bool:
+func why_not(character: Character) -> String:
 	match data.check(character, is_night()):
 		GatherData.Result.CLOSED:
-			_say("They only bite at night", BAD_COLOR)
+			return "They only bite at night"
 		GatherData.Result.WEAK_TOOL:
-			_say("Your rod would burn. It takes obsidian", BAD_COLOR)
-		_:
-			return super._allows(character)
-	return false
+			return "Your rod would burn. It takes obsidian"
+	return super.why_not(character)
 
 
 func _show_state() -> void:

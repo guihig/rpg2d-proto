@@ -1,0 +1,46 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_7mtw0"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_j1qqb"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_xv2r1"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_qyq1b"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_blnxi"]
+atlas = ExtResource("2_j1qqb")
+region = Rect2(64, 7312, 16, 16)
+
+[sub_resource type="Resource" id="Resource_a0pbx"]
+script = ExtResource("3_xv2r1")
+stat = &"magic"
+flat = 43.0
+
+[sub_resource type="Resource" id="Resource_oy2ya"]
+script = ExtResource("3_xv2r1")
+stat = &"max_mp"
+flat = 38.0
+
+[sub_resource type="Resource" id="Resource_72eyx"]
+script = ExtResource("3_xv2r1")
+stat = &"max_hp"
+flat = 32.0
+
+[resource]
+script = ExtResource("4_qyq1b")
+weapon_type = &"rod"
+modifiers = Array[ExtResource("3_xv2r1")]([SubResource("Resource_a0pbx"), SubResource("Resource_oy2ya"), SubResource("Resource_72eyx")])
+affix_pool = ExtResource("1_7mtw0")
+made_for = &"summoner"
+specials = Dictionary[StringName, float]({
+&"minion_duration": 0.36,
+&"minion_power": 0.18
+})
+power_text = "Spirits deal 18% more damage and stay 36% longer."
+set_id = &"choir_of_many"
+tier = 4
+dropped_by = "the Last Flame"
+id = &"vigil"
+display_name = "Vigil"
+icon = SubResource("AtlasTexture_blnxi")
+rarity = 4
+value = 1600
+description = "Somebody has to stay awake. The spirits take turns."

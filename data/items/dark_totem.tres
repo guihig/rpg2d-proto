@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_kls5g"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_mnefb"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_6ckyu"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_4n1ir"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bqiub"]
+atlas = ExtResource("2_mnefb")
+region = Rect2(96, 7296, 16, 16)
+
+[sub_resource type="Resource" id="Resource_s52fx"]
+script = ExtResource("3_6ckyu")
+stat = &"magic"
+flat = 42.0
+
+[sub_resource type="Resource" id="Resource_233uq"]
+script = ExtResource("3_6ckyu")
+stat = &"defense"
+flat = 18.0
+
+[sub_resource type="Resource" id="Resource_4hc4h"]
+script = ExtResource("3_6ckyu")
+stat = &"max_hp"
+flat = 37.0
+
+[resource]
+script = ExtResource("4_4n1ir")
+weapon_type = &"totem"
+modifiers = Array[ExtResource("3_6ckyu")]([SubResource("Resource_s52fx"), SubResource("Resource_233uq"), SubResource("Resource_4hc4h")])
+affix_pool = ExtResource("1_kls5g")
+tier = 4
+dropped_by = "the Last Flame"
+id = &"dark_totem"
+display_name = "Dark Totem"
+icon = SubResource("AtlasTexture_bqiub")
+rarity = 3
+value = 600
+description = "Carved from what came in under the door. It is warm when you hold it, oddly."

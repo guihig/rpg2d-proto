@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="BulletPattern" format=3]
+
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="1_s2vcm"]
+
+[resource]
+script = ExtResource("1_s2vcm")
+count = 3
+spread_degrees = 26.0
+speed = 126.0
+damage = 15
+look = &"gloom"

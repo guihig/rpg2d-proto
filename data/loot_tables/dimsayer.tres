@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="LootTable" format=3]
+
+[ext_resource type="Script" path="res://src/items/loot_entry.gd" id="1_enkan"]
+[ext_resource type="Resource" path="res://data/loot_tables/potions_tide.tres" id="2_vo6lf"]
+[ext_resource type="Resource" path="res://data/loot_tables/gear_tide.tres" id="3_yd5oo"]
+[ext_resource type="Resource" path="res://data/items/spirit_shard.tres" id="4_vudgb"]
+[ext_resource type="Resource" path="res://data/items/mutecap.tres" id="5_ngxjv"]
+[ext_resource type="Script" path="res://src/items/loot_table.gd" id="6_eb8ci"]
+
+[sub_resource type="Resource" id="Resource_120eh"]
+script = ExtResource("1_enkan")
+sub_table = ExtResource("2_vo6lf")
+weight = 3
+
+[sub_resource type="Resource" id="Resource_y46aq"]
+script = ExtResource("1_enkan")
+sub_table = ExtResource("3_yd5oo")
+weight = 3
+
+[sub_resource type="Resource" id="Resource_a6m2f"]
+script = ExtResource("1_enkan")
+item = ExtResource("4_vudgb")
+weight = 2
+max_count = 2
+
+[sub_resource type="Resource" id="Resource_hcg7k"]
+script = ExtResource("1_enkan")
+item = ExtResource("5_ngxjv")
+max_count = 2
+
+[resource]
+script = ExtResource("6_eb8ci")
+nothing_weight = 11
+entries = Array[ExtResource("1_enkan")]([SubResource("Resource_120eh"), SubResource("Resource_y46aq"), SubResource("Resource_a6m2f"), SubResource("Resource_hcg7k")])

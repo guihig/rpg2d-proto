@@ -12,7 +12,7 @@ extends RefCounted
 const DungeonProps = preload("res://tools/content/dungeon_props.gd")
 
 const ID: String = "breath"
-const TITLE: String = "The Breathing Hole"
+const TITLE: String = "Breathing Hole"
 const FLAG: String = "reached_breath"
 const EXIT: String = "FromBreath"
 const LEVELS: Vector2i = Vector2i(20, 21)

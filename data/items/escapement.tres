@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_6cole"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_tg4kv"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_c6odg"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_1lq4n"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1qcu8"]
+atlas = ExtResource("2_tg4kv")
+region = Rect2(240, 7552, 16, 16)
+
+[sub_resource type="Resource" id="Resource_5sabd"]
+script = ExtResource("3_c6odg")
+stat = &"attack"
+flat = 44.0
+
+[sub_resource type="Resource" id="Resource_rtkue"]
+script = ExtResource("3_c6odg")
+stat = &"crit_chance"
+flat = 0.075
+
+[resource]
+script = ExtResource("4_1lq4n")
+weapon_type = &"dagger"
+modifiers = Array[ExtResource("3_c6odg")]([SubResource("Resource_5sabd"), SubResource("Resource_rtkue")])
+affix_pool = ExtResource("1_6cole")
+tier = 5
+id = &"escapement"
+display_name = "Escapement"
+icon = SubResource("AtlasTexture_1qcu8")
+rarity = 2
+value = 300
+description = "The part of a clock that lets time out a tick at a time. Now it lets out other things."

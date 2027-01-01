@@ -2,21 +2,48 @@
 
 [ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="1_6ghn4"]
 [ext_resource type="Resource" path="res://data/spells/slow_breather_ring.tres" id="2_1nrow"]
-[ext_resource type="Resource" path="res://data/patterns/breather_sigh.tres" id="2_2cb2q"]
-[ext_resource type="Resource" path="res://data/loot_tables/slow_breather.tres" id="3_1euwx"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_2cb2q"]
+[ext_resource type="Resource" path="res://data/patterns/breather_sigh.tres" id="3_1euwx"]
 [ext_resource type="Resource" path="res://data/spells/slow_breather_spiral.tres" id="3_3whdx"]
-[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="4_7raoj"]
+[ext_resource type="Resource" path="res://data/loot_tables/slow_breather.tres" id="4_7raoj"]
 [ext_resource type="Resource" path="res://data/spells/slow_breather_hazard.tres" id="4_qmvmq"]
 [ext_resource type="Resource" path="res://data/patterns/breather_tide.tres" id="5_1nrow"]
 [ext_resource type="Resource" path="res://data/spells/slow_breather_slam.tres" id="5_u4mvb"]
 [ext_resource type="Script" path="res://src/entities/enemies/boss/boss_data.gd" id="6_3whdx"]
 [ext_resource type="Resource" path="res://data/patterns/breather_whirl.tres" id="7_qmvmq"]
+[ext_resource type="Resource" path="res://data/patterns/sig_slow_breather_mines.tres" id="7_u4mvb"]
+[ext_resource type="Resource" path="res://data/patterns/sig_slow_breather_wall.tres" id="8_k1dgq"]
 [ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="8_u4mvb"]
+[ext_resource type="Resource" path="res://data/patterns/sig_slow_breather_bloom.tres" id="9_nun1d"]
+
+[sub_resource type="Resource" id="Resource_ln231"]
+script = ExtResource("1_6ghn4")
+id = &"slow_breather_mines"
+display_name = "Held Breath"
+kind = 3
+cast_time = 0.7
+interruptible = false
+
+[sub_resource type="Resource" id="Resource_y1xxx"]
+script = ExtResource("1_6ghn4")
+id = &"slow_breather_wall"
+display_name = "Ice Ring"
+kind = 3
+cast_time = 0.7
+interruptible = false
+
+[sub_resource type="Resource" id="Resource_1ynvy"]
+script = ExtResource("1_6ghn4")
+id = &"slow_breather_bloom"
+display_name = "Exhale"
+kind = 3
+cast_time = 0.7
+interruptible = false
 
 [sub_resource type="Resource" id="Resource_k1dgq"]
 script = ExtResource("8_u4mvb")
 max_hp = 33000
-attack = 9
+attack = 13
 defense = 13
 move_speed = 24.0
 crit_chance = 0.0
@@ -25,18 +52,30 @@ crit_chance = 0.0
 script = ExtResource("6_3whdx")
 title = "The Slow Breather"
 phase_thresholds = PackedFloat32Array(0.66, 0.33)
-phase_attacks = Array[PackedStringArray]([PackedStringArray("ring", "slam", "fan", "hazard"), PackedStringArray("summon", "spiral", "hazard", "slam", "ring"), PackedStringArray("hazard", "ring", "charge", "spiral", "summon", "slam", "fan")])
-phase_cooldowns = PackedFloat32Array(1.4, 1.2, 1)
+phase_attacks = Array[PackedStringArray]([PackedStringArray("ring", "mines", "slam", "fan", "hazard"), PackedStringArray("summon", "mines", "spiral", "wall", "hazard", "slam", "ring"), PackedStringArray("hazard", "mines", "ring", "wall", "charge", "bloom", "spiral", "summon", "slam", "fan")])
+phase_cooldowns = PackedFloat32Array(1.008, 0.864, 0.72)
 phase_speed_bonus = PackedFloat32Array(0, 0.15, 0.35)
 casts = Dictionary[StringName, ExtResource("1_6ghn4")]({
+&"bloom": SubResource("Resource_1ynvy"),
 &"hazard": ExtResource("4_qmvmq"),
+&"mines": SubResource("Resource_ln231"),
 &"ring": ExtResource("2_1nrow"),
 &"slam": ExtResource("5_u4mvb"),
-&"spiral": ExtResource("3_3whdx")
+&"spiral": ExtResource("3_3whdx"),
+&"wall": SubResource("Resource_y1xxx")
 })
-fan_pattern = ExtResource("2_2cb2q")
+combo = PackedInt32Array(1, 2, 3)
+strafe = PackedFloat32Array(0, 0.45, 0.6)
+last_stand_below = 0.15
+armor_share = 0.5
+fan_pattern = ExtResource("3_1euwx")
 ring_pattern = ExtResource("5_1nrow")
 spiral_pattern = ExtResource("7_qmvmq")
+extra_patterns = Dictionary[StringName, ExtResource("2_2cb2q")]({
+&"bloom": ExtResource("9_nun1d"),
+&"mines": ExtResource("7_u4mvb"),
+&"wall": ExtResource("8_k1dgq")
+})
 slam_radius = 58.0
 slam_damage = 33
 slam_windup = 0.9
@@ -50,6 +89,7 @@ hazard_count = 6
 hazard_radius = 22.0
 hazard_lasts = 1.2
 hazard_damage = 18
+hit_scale = 0.865
 hazard_spread = 78.0
 hazard_tint = Color(0.8, 1, 1, 1)
 hazard_region = Rect2(64, 5360, 32, 32)
@@ -60,7 +100,7 @@ stats = SubResource("Resource_k1dgq")
 xp = 2150
 skill_xp_scale = 0.25
 level = 21
-loot_table = ExtResource("3_1euwx")
+loot_table = ExtResource("4_7raoj")
 gold_min = 380
 gold_max = 580
 aggro_range = 400.0

@@ -6,10 +6,10 @@
 script = ExtResource("1_fcygr")
 id = &"the_quiet"
 display_name = "The Quiet"
-hearts = PackedVector3Array(-150, 62, 36, -106, 56, 40, -60, 58, 34, -85, 8, 22)
-label = Vector2i(-120, 80)
+hearts = PackedVector3Array(164, -40, 36, 192, -8, 32, 140, -68, 22, 194, 30, 20)
+label = Vector2i(176, -64)
 level_min = 30
-level_max = 33
-tint = Color(1.15, 1.12, 1.05, 1)
-fog = 0.35
-dark = 0.95
+level_max = 32
+tint = Color(0.6, 0.6, 0.66, 1)
+fog = 0.3
+dusk = 1.0

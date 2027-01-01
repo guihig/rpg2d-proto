@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_dugg8"]
+[ext_resource type="Resource" path="res://data/items/galvan_bar.tres" id="2_58nbd"]
+[ext_resource type="Resource" path="res://data/items/cogwork.tres" id="3_yj3y6"]
+[ext_resource type="Resource" path="res://data/items/obdurite_bar.tres" id="4_cl4px"]
+[ext_resource type="Resource" path="res://data/items/smokecleaver.tres" id="5_1rnyp"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_dd7xw"]
+
+[sub_resource type="Resource" id="Resource_yrkkv"]
+script = ExtResource("1_dugg8")
+item = ExtResource("2_58nbd")
+count = 4
+
+[sub_resource type="Resource" id="Resource_dtth0"]
+script = ExtResource("1_dugg8")
+item = ExtResource("3_yj3y6")
+count = 6
+
+[sub_resource type="Resource" id="Resource_14pk0"]
+script = ExtResource("1_dugg8")
+item = ExtResource("4_cl4px")
+
+[resource]
+script = ExtResource("6_dd7xw")
+id = &"brass_smokecleaver"
+output = ExtResource("5_1rnyp")
+ingredients = Array[ExtResource("1_dugg8")]([SubResource("Resource_yrkkv"), SubResource("Resource_dtth0"), SubResource("Resource_14pk0")])
+gold_cost = 2600
+skill_level = 31
+xp = 3200

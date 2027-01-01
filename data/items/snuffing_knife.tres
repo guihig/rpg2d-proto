@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_2qcea"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_kan3c"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_jmf4v"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_80nom"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d2hj4"]
+atlas = ExtResource("2_kan3c")
+region = Rect2(48, 7296, 16, 16)
+
+[sub_resource type="Resource" id="Resource_epjec"]
+script = ExtResource("3_jmf4v")
+stat = &"attack"
+flat = 42.0
+
+[sub_resource type="Resource" id="Resource_5ofdd"]
+script = ExtResource("3_jmf4v")
+stat = &"crit_chance"
+flat = 0.1
+
+[sub_resource type="Resource" id="Resource_fb1bn"]
+script = ExtResource("3_jmf4v")
+stat = &"crit_multiplier"
+flat = 0.2
+
+[resource]
+script = ExtResource("4_80nom")
+weapon_type = &"dagger"
+modifiers = Array[ExtResource("3_jmf4v")]([SubResource("Resource_epjec"), SubResource("Resource_5ofdd"), SubResource("Resource_fb1bn")])
+affix_pool = ExtResource("1_2qcea")
+tier = 4
+dropped_by = "the Shutter"
+id = &"snuffing_knife"
+display_name = "Snuffing Knife"
+icon = SubResource("AtlasTexture_d2hj4")
+rarity = 3
+value = 600
+description = "A brass blade with a little cup on the back. You know what the cup is for."

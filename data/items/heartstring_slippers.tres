@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_r6crm"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_ltab6"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_eg3br"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_kb0u8"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7x022"]
+atlas = ExtResource("2_ltab6")
+region = Rect2(224, 4816, 16, 16)
+
+[sub_resource type="Resource" id="Resource_s2g2f"]
+script = ExtResource("3_eg3br")
+stat = &"magic"
+flat = 13.0
+
+[sub_resource type="Resource" id="Resource_dc1hq"]
+script = ExtResource("3_eg3br")
+stat = &"defense"
+flat = 22.0
+
+[sub_resource type="Resource" id="Resource_0wc4a"]
+script = ExtResource("3_eg3br")
+stat = &"move_speed"
+percent = 0.05
+
+[resource]
+script = ExtResource("4_kb0u8")
+slot = 8
+modifiers = Array[ExtResource("3_eg3br")]([SubResource("Resource_s2g2f"), SubResource("Resource_dc1hq"), SubResource("Resource_0wc4a")])
+affix_pool = ExtResource("1_r6crm")
+look = &"heartstring_slippers"
+set_id = &"heartstring"
+tier = 5
+dropped_by = "the Valve"
+id = &"heartstring_slippers"
+display_name = "Heartstring Slippers"
+icon = SubResource("AtlasTexture_7x022")
+rarity = 3
+value = 750
+description = "You can feel the beat through them. Pulsekeepers wear nothing else."

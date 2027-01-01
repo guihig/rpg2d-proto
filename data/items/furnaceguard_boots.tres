@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_yxc2q"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_8y407"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_co2y1"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_7dgv2"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_iveq1"]
+atlas = ExtResource("2_8y407")
+region = Rect2(176, 6800, 16, 16)
+
+[sub_resource type="Resource" id="Resource_eqa7b"]
+script = ExtResource("3_co2y1")
+stat = &"defense"
+flat = 24.0
+
+[sub_resource type="Resource" id="Resource_6aira"]
+script = ExtResource("3_co2y1")
+stat = &"max_hp"
+flat = 30.0
+
+[resource]
+script = ExtResource("4_7dgv2")
+slot = 8
+modifiers = Array[ExtResource("3_co2y1")]([SubResource("Resource_eqa7b"), SubResource("Resource_6aira")])
+affix_pool = ExtResource("1_yxc2q")
+look = &"furnaceguard_boots"
+set_id = &"furnaceguard"
+tier = 4
+dropped_by = "the Last Spark"
+id = &"furnaceguard_boots"
+display_name = "Furnaceguard Boots"
+icon = SubResource("AtlasTexture_iveq1")
+rarity = 3
+value = 600
+description = "Soles three fingers thick. The glass is never as cool as it looks."

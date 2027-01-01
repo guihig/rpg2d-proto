@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="1_ljxrs"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_a1tme"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uhjdi"]
+atlas = ExtResource("1_ljxrs")
+region = Rect2(144, 7504, 16, 16)
+
+[resource]
+script = ExtResource("2_a1tme")
+id = &"boiler_draught"
+display_name = "Boiler Draught"
+icon = SubResource("AtlasTexture_uhjdi")
+rarity = 3
+stack_size = 10
+value = 800
+description = "Restores 170 HP."
+heal_amount = 170

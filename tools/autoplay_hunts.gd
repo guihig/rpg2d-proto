@@ -32,10 +32,23 @@ const HUNTS: Dictionary = {
 	"pearl": [20, &"pearlfields", &"WaystoneOpenshell", 2],
 	"wreck": [24, &"wreckwall", &"WaystoneKeelover", 3],
 	"trench": [27, &"long_trench", &"WaystonePlumb", 3],
-	"shore": [23, &"lanternless_shore", &"WaystoneLampend", 3],
-	"moth": [26, &"mothwood", &"WaystoneMothering", 3],
-	"shatter": [29, &"shatterfields", &"WaystonePaneside", 3],
-	"quiet": [31, &"the_quiet", &"WaystoneHush", 3],
+	"lamp": [23, &"lanternless_shore", &"WaystoneWickford", 3],
+	"moth": [26, &"mothwood", &"WaystoneSilkhollow", 3],
+	"shard": [29, &"shatterfields", &"WaystoneGlazemouth", 3],
+	"hush": [31, &"the_quiet", &"WaystoneHushby", 3],
+	"cog": [26, &"cogwater", &"WaystoneLockside", 3],
+	"smoke": [29, &"smokeflats", &"WaystoneFlueEnd", 3],
+	"works": [32, &"idle_works", &"WaystoneLastShift", 3],
+	"boiler": [35, &"boilerheart", &"WaystoneGaugeHill", 3],
+	"rib": [29, &"ribgate", &"WaystoneRibHollow", 3],
+	"moor": [32, &"marrowmoor", &"WaystoneMirestead", 3],
+	"skull": [35, &"skullcap", &"WaystoneBrowhold", 3],
+	"pit": [38, &"heartpit", &"WaystonePulsewatch", 3],
+	"kite": [34, &"kite_isles", &"WaystoneTailwind", 3],
+	"cloud": [37, &"cloud_gardens", &"WaystoneCloudrest", 3],
+	"tempest": [41, &"tempest_stair", &"WaystoneRodholm", 3],
+	"zenith": [45, &"zenith", &"WaystoneSunstep", 3],
+	"blue": [49, &"open_blue", &"WaystoneDriftmoor", 3],
 }
 ## Hunts past level 9: the hero wears gear of the second tier.
 const SECOND_TIER: Array[String] = [
@@ -43,10 +56,18 @@ const SECOND_TIER: Array[String] = [
 ]
 ## And past 15, of the third.
 const THIRD_TIER: Array[String] = [
-	"banner", "crow", "crown", "glass", "stair", "summit", "coral", "pearl", "wreck", "shore"
+	"banner", "crow", "crown", "glass", "stair", "summit", "coral", "pearl", "wreck"
 ]
 ## And past 24, of the fourth.
-const FOURTH_TIER: Array[String] = ["trench", "moth", "shatter", "quiet"]
+const FOURTH_TIER: Array[String] = [
+	"trench", "lamp", "moth", "shard", "hush", "cog", "smoke", "rib"
+]
+## And past 32, of the fifth.
+const FIFTH_TIER: Array[String] = [
+	"works", "boiler", "moor", "skull", "pit", "kite", "cloud", "tempest"
+]
+## And past 41, of the sixth.
+const SIXTH_TIER: Array[String] = ["zenith", "blue"]
 ## "gather": Herbalism and Mining XP for the level a player would have by each zone
 ## (levels 1, 3, 5, 7, 9, 11, 13, 15, then the Skerrows; XpCurve.skill_xp_for_level).
 const GATHER_XP: Dictionary = {
@@ -78,10 +99,23 @@ const GATHER_XP: Dictionary = {
 	"pearl": 6000,
 	"wreck": 11000,
 	"trench": 17000,
-	"shore": 9500,
-	"moth": 15000,
-	"shatter": 21000,
-	"quiet": 26000,
+	"lamp": 14000,
+	"moth": 20000,
+	"shard": 27000,
+	"hush": 33000,
+	"cog": 20000,
+	"smoke": 27000,
+	"works": 36000,
+	"boiler": 46000,
+	"rib": 30000,
+	"moor": 40000,
+	"skull": 50000,
+	"pit": 60000,
+	"kite": 62000,
+	"cloud": 74000,
+	"tempest": 90000,
+	"zenith": 110000,
+	"blue": 130000,
 }
 ## Mode -> the scene of its land, unless that is the Hearthlands.
 const SCENES: Dictionary[String, Array] = {
@@ -91,12 +125,19 @@ const SCENES: Dictionary[String, Array] = {
 	"res://src/world/overworld/russet_marches.tscn": ["apple", "banner", "crow", "crown"],
 	"res://src/world/overworld/rimelands.tscn": ["pine", "glass", "stair", "summit"],
 	"res://src/world/overworld/undertide.tscn": ["coral", "pearl", "wreck", "trench"],
-	"res://src/world/overworld/duskmere.tscn": ["shore", "moth", "shatter", "quiet"],
+	"res://src/world/overworld/duskmere.tscn": ["lamp", "moth", "shard", "hush"],
+	"res://src/world/overworld/brass_reach.tscn": ["cog", "smoke", "works", "boiler"],
+	"res://src/world/overworld/giantsfall.tscn": ["rib", "moor", "skull", "pit"],
+	"res://src/world/overworld/skyfold.tscn": ["kite", "cloud", "tempest", "zenith", "blue"],
 }
 const HOME: String = "res://src/world/overworld/overworld.tscn"
 
 
 static func tier(mode: String) -> int:
+	if mode in SIXTH_TIER:
+		return 6
+	if mode in FIFTH_TIER:
+		return 5
 	if mode in FOURTH_TIER:
 		return 4
 	if mode in THIRD_TIER:

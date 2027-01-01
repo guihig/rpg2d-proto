@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_ps8bx"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_28du6"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_l4xoi"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_togkm"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jbpdk"]
+atlas = ExtResource("2_28du6")
+region = Rect2(384, 7552, 16, 16)
+
+[sub_resource type="Resource" id="Resource_mypi5"]
+script = ExtResource("3_l4xoi")
+stat = &"defense"
+flat = 46.0
+
+[resource]
+script = ExtResource("4_togkm")
+slot = 1
+weapon_type = &"shield"
+modifiers = Array[ExtResource("3_l4xoi")]([SubResource("Resource_mypi5")])
+affix_pool = ExtResource("1_ps8bx")
+tier = 6
+id = &"kite_shield"
+display_name = "Kite Shield"
+icon = SubResource("AtlasTexture_jbpdk")
+rarity = 1
+value = 120
+description = "An actual kite, stretched on a frame. It flies when you let go of it."

@@ -37,7 +37,7 @@ const BAKED: Array[Array] = [
 	],
 	[
 		"druid",
-		[3, 1, 4, 2, 2],
+		[3, 0, 4, 2, 2],
 		[&"antler_crown", &"moss_mantle", &"bark_robe", &"travel_trousers", &"leather_boots"]
 	],
 	[
@@ -45,7 +45,7 @@ const BAKED: Array[Array] = [
 		[1, 0, 0, 0, 3],
 		[&"merchant_cap", &"merchant_apron", &"travel_trousers", &"leather_boots"]
 	],
-	["smith", [2, 5, 3, 0, 3], [&"smith_apron", &"dark_trousers", &"leather_boots"]],
+	["smith", [1, 0, 1, 0, 3], [&"smith_apron", &"dark_trousers", &"leather_boots"]],
 	["elder", [0, 2, 4, 0, 1], [&"elder_shawl", &"elder_dress", &"soft_shoes"]],
 	[
 		"scout",
@@ -504,48 +504,145 @@ const BAKED: Array[Array] = [
 		[0, 3, 1, 3, 0],
 		[&"pipecrawler_hood", &"pipecrawler_jerkin", &"patched_breeches", &"pipecrawler_boots"]
 	],
-	# Wickwater and the villages of the Duskmere
+	# Lampwick and the villages of the Duskmere
+	["wax_merchant", [2, 3, 1, 4, 1], [&"purser_mantle", &"merchant_apron", &"travel_trousers"]],
+	["lamp_harbormaster", [1, 1, 0, 1, 2], [&"purser_hat", &"signal_cape", &"shipwright_vest"]],
+	["soot_smith", [3, 0, 2, 2, 1], [&"hullplate_pauldrons", &"smith_apron", &"hullplate_boots"]],
+	["silk_tanner", [0, 4, 3, 0, 3], [&"shipwright_bandana", &"leather_jerkin", &"soft_shoes"]],
+	["dim_apothecary", [1, 2, 4, 1, 0], [&"nacre_mantle", &"apprentice_robe", &"nacre_slippers"]],
+	["lamplighter", [2, 5, 0, 3, 1], [&"stovewood_cap", &"nightwater_cape", &"trail_boots"]],
+	["light_keeper", [3, 1, 4, 0, 2], [&"purser_hat", &"purser_mantle", &"purser_shoes"]],
+	["silk_spinner", [1, 3, 2, 2, 0], [&"moss_mantle", &"elder_dress", &"soft_shoes"]],
+	["glazier", [2, 0, 1, 4, 3], [&"stopcock_pauldrons", &"smith_apron", &"stopcock_boots"]],
+	["whisperer", [0, 4, 4, 1, 1], [&"nightwater_cape", &"glimmerveil_robe", &"encore_slippers"]],
+	# Lampblack, in the Chrysalis
 	[
-		"night_merchant",
-		[1, 3, 2, 1, 1],
-		[&"blackout_cloak", &"merchant_apron", &"travel_trousers", &"trail_boots"]
+		"orla_snuff",
+		[3, 4, 0, 1, 2],
+		[&"dustweave_mantle", &"dustweave_robe", &"dustweave_slippers"]
+	],
+	["tallow", [1, 2, 3, 2, 1], [&"lampwarden_pauldrons", &"merchant_apron", &"travel_trousers"]],
+	["pip_wick", [0, 1, 1, 3, 0], [&"dustweave_hood", &"leather_jerkin", &"soft_shoes"]],
+	# Shardrest, in Noonfall
+	[
+		"ada_glaze",
+		[2, 0, 2, 1, 3],
+		[&"furnaceguard_pauldrons", &"smith_apron", &"travel_trousers", &"furnaceguard_boots"]
+	],
+	["fritt", [1, 4, 4, 2, 1], [&"prismweave_mantle", &"merchant_apron", &"patched_breeches"]],
+	["bead", [0, 2, 0, 0, 2], [&"prismweave_circlet", &"leather_jerkin", &"soft_shoes"]],
+	# The Keepers' Hall, in the Last Lantern
+	[
+		"oriel_vane",
+		[3, 1, 4, 2, 0],
+		[&"lampblack_spaulders", &"lampblack_jerkin", &"travel_trousers", &"lampblack_boots"]
+	],
+	["wicker_hobb", [1, 3, 2, 1, 2], [&"wickweave_mantle", &"merchant_apron", &"patched_breeches"]],
+	["little_flint", [0, 0, 1, 3, 1], [&"wickweave_cowl", &"leather_jerkin", &"soft_shoes"]],
+	# Tinwhistle and the villages of the Brass Reach
+	["spring_merchant", [1, 3, 2, 1, 3], [&"purser_hat", &"merchant_apron", &"travel_trousers"]],
+	["brass_harbormaster", [2, 1, 4, 2, 0], [&"signal_cape", &"shipwright_vest", &"purser_shoes"]],
+	["flange_smith", [3, 2, 1, 4, 2], [&"hullplate_pauldrons", &"smith_apron", &"hullplate_boots"]],
+	["hobnail_tanner", [0, 0, 3, 1, 1], [&"shipwright_bandana", &"leather_jerkin", &"trail_boots"]],
+	["vell_apothecary", [1, 4, 0, 3, 2], [&"nacre_mantle", &"apprentice_robe", &"soft_shoes"]],
+	["lockkeeper", [2, 2, 2, 0, 1], [&"stovewood_cap", &"shipwright_vest", &"hullplate_boots"]],
+	["miller", [3, 5, 1, 2, 0], [&"purser_mantle", &"merchant_apron", &"patched_breeches"]],
+	[
+		"chimney_sweep",
+		[0, 1, 4, 4, 3],
+		[&"pipecrawler_hood", &"pipecrawler_jerkin", &"pipecrawler_boots"]
+	],
+	["shiftworker", [1, 0, 0, 1, 2], [&"stopcock_pauldrons", &"smith_apron", &"stopcock_boots"]],
+	["gaugewatcher", [2, 4, 3, 2, 1], [&"purser_hat", &"signal_cape", &"encore_slippers"]],
+	# The Canteen, in the Assembly
+	[
+		"dorrit_hale",
+		[1, 3, 1, 2, 2],
+		[&"pressguard_pauldrons", &"smith_apron", &"travel_trousers", &"pressguard_boots"]
 	],
 	[
-		"first_lamplighter",
-		[2, 4, 4, 2, 1],
-		[
-			&"lamplighter_cap",
-			&"lamplighter_mantle",
-			&"lamplighter_vest",
-			&"lamplighter_trousers",
-			&"lamplighter_boots"
-		]
+		"penny_spanner",
+		[2, 1, 3, 1, 0],
+		[&"blueprint_mantle", &"merchant_apron", &"patched_breeches"]
 	],
-	["dial_smith", [3, 0, 0, 1, 2], [&"smith_apron", &"waxplate_greaves", &"waxplate_boots"]],
+	["tick", [0, 0, 1, 3, 1], [&"blueprint_hood", &"leather_jerkin", &"soft_shoes"]],
+	# The Ashpan, in the Firebox
 	[
-		"mender",
-		[0, 5, 1, 3, 1],
-		[&"mothwing_mantle", &"lamplighter_vest", &"patched_breeches", &"soft_shoes"]
+		"inga_flue",
+		[2, 2, 0, 1, 3],
+		[&"firedoor_pauldrons", &"smith_apron", &"travel_trousers", &"firedoor_boots"]
 	],
-	["night_nurse", [1, 2, 0, 0, 1], [&"stargazer_mantle", &"apprentice_robe", &"stargazer_shoes"]],
 	[
-		"lamp_keeper",
-		[0, 1, 4, 2, 3],
-		[&"lamplighter_cap", &"evening_cape", &"leather_jerkin", &"dark_trousers", &"trail_boots"]
+		"bram_cinder",
+		[1, 4, 4, 2, 1],
+		[&"smokeweave_mantle", &"merchant_apron", &"patched_breeches"]
 	],
-	["silk_aunt", [2, 4, 4, 0, 1], [&"mothwing_mantle", &"elder_dress", &"sandals"]],
+	["kettle", [0, 1, 2, 4, 2], [&"smokeweave_circlet", &"leather_jerkin", &"soft_shoes"]],
+	# Knucklebay and the villages of Giantsfall
+	["hilde_knap", [2, 3, 1, 1, 3], [&"moorweaver_mantle", &"merchant_apron", &"travel_trousers"]],
+	["brannoc", [3, 1, 4, 2, 0], [&"bonebell_cape", &"shipwright_vest", &"fleecewalker_boots"]],
+	["gerda_thew", [1, 2, 2, 4, 2], [&"ribplate_pauldrons", &"smith_apron", &"ribplate_sabatons"]],
+	["tanner_rook", [0, 0, 3, 1, 1], [&"fleecewalker_hood", &"leather_jerkin", &"trail_boots"]],
+	["herbwife_nell", [2, 5, 0, 3, 2], [&"moorweaver_hat", &"apprentice_robe", &"soft_shoes"]],
+	["ribwarden", [1, 1, 2, 0, 1], [&"ribplate_helm", &"fleecewalker_jerkin", &"trail_boots"]],
 	[
-		"skywatcher",
-		[3, 1, 3, 4, 2],
-		[
-			&"stargazer_hat",
-			&"stargazer_mantle",
-			&"lamplighter_vest",
-			&"stargazer_hose",
-			&"trail_boots"
-		]
+		"carver_esk",
+		[3, 4, 1, 2, 0],
+		[&"fleecewalker_mantle", &"merchant_apron", &"patched_breeches"]
 	],
-	["card_librarian", [1, 2, 4, 2, 0], [&"duskfall_cape", &"stargazer_robe", &"soft_shoes"]],
+	[
+		"dreamwatcher",
+		[0, 3, 4, 4, 3],
+		[&"moorweaver_mantle", &"moorweaver_robe", &"moorweaver_shoes"]
+	],
+	["elder_yarrow", [1, 5, 0, 1, 2], [&"fleecewalker_hood", &"apprentice_robe", &"soft_shoes"]],
+	["pulsewatcher", [2, 4, 3, 2, 1], [&"bonebell_cape", &"leather_jerkin", &"encore_slippers"]],
+	# The Lull, in the Marrow Well
+	["agna_hollis", [1, 3, 2, 3, 1], [&"lullcloth_cowl", &"lullcloth_robe", &"marrowguard_boots"]],
+	["mother_murl", [3, 5, 1, 1, 2], [&"lullcloth_mantle", &"merchant_apron", &"patched_breeches"]],
+	["pim_hollis", [1, 0, 2, 3, 1], [&"lullcloth_slippers", &"leather_jerkin", &"soft_shoes"]],
+	["tamsin_gale", [2, 4, 1, 2, 3], [&"mindweave_circlet", &"mindweave_robe", &"soft_shoes"]],
+	["corvin_ash", [4, 1, 3, 0, 2], [&"mindweave_mantle", &"merchant_apron", &"patched_breeches"]],
+	["nib_gale", [2, 2, 0, 1, 3], [&"mindweave_slippers", &"leather_jerkin", &"soft_shoes"]],
+	# The Pulsehold, in the Beating Dark
+	[
+		"odile_thrum",
+		[3, 2, 4, 1, 0],
+		[&"heartstring_mantle", &"heartstring_robe", &"heartstring_slippers"]
+	],
+	[
+		"hollin_thrum",
+		[1, 2, 2, 1, 2],
+		[&"pulsehide_spaulders", &"merchant_apron", &"patched_breeches"]
+	],
+	["tock_thrum", [0, 2, 1, 3, 1], [&"pulsehide_hood", &"leather_jerkin", &"soft_shoes"]],
+	# Kitewharf and the villages of the Skyfold
+	[
+		"marta_lofting",
+		[1, 4, 2, 1, 3],
+		[&"skyscribe_mantle", &"merchant_apron", &"travel_trousers"]
+	],
+	["quill", [2, 1, 4, 2, 0], [&"windsock_cloak", &"shipwright_vest", &"kiterunner_boots"]],
+	["hal_teague", [3, 2, 1, 4, 2], [&"gustplate_pauldrons", &"smith_apron", &"gustplate_boots"]],
+	["tanner_wynn", [0, 0, 3, 1, 1], [&"kiterunner_cap", &"leather_jerkin", &"trail_boots"]],
+	["linnet", [1, 5, 0, 3, 2], [&"skyscribe_hat", &"apprentice_robe", &"soft_shoes"]],
+	["kitemaster", [2, 1, 2, 0, 1], [&"kiterunner_cap", &"kiterunner_apron", &"kiterunner_boots"]],
+	["gardener", [0, 3, 1, 2, 3], [&"skyscribe_hat", &"merchant_apron", &"patched_breeches"]],
+	["rodwarden", [1, 2, 4, 1, 0], [&"stormplate_helm", &"leather_jerkin", &"trail_boots"]],
+	["sunkeeper", [3, 4, 0, 4, 2], [&"halcyon_pauldrons", &"apprentice_robe", &"soft_shoes"]],
+	["edgewatcher", [2, 0, 3, 2, 1], [&"skyveil_cape", &"leather_jerkin", &"encore_slippers"]],
+	# The Coilhouse, in the Stormloft
+	["ivo_brand", [2, 2, 3, 2, 1], [&"rodguard_helm", &"stormweave_robe", &"rodguard_boots"]],
+	[
+		"wenna_strake",
+		[3, 4, 1, 1, 2],
+		[&"stormweave_mantle", &"merchant_apron", &"patched_breeches"]
+	],
+	["kip_brand", [1, 1, 3, 2, 1], [&"stormweave_slippers", &"leather_jerkin", &"soft_shoes"]],
+	# The Eyepiece, in the Hundred Nights
+	["ione_farrow", [0, 4, 4, 1, 1], [&"nightloom_mantle", &"nightloom_robe", &"soft_shoes"]],
+	["osric_nod", [3, 2, 2, 3, 3], [&"evenguard_pauldrons", &"merchant_apron", &"trail_boots"]],
+	["pin_farrow", [0, 1, 4, 2, 0], [&"nightloom_hood", &"leather_jerkin", &"soft_shoes"]],
 ]
 
 ## Icons of plain trousers and boots (on the body they are just recolored legs):

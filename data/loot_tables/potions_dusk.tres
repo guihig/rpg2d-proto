@@ -1,9 +1,9 @@
 [gd_resource type="Resource" script_class="LootTable" format=3]
 
 [ext_resource type="Script" path="res://src/items/loot_entry.gd" id="1_aqxsj"]
-[ext_resource type="Resource" path="res://data/items/rimewine.tres" id="2_20hvg"]
-[ext_resource type="Resource" path="res://data/items/pearl_cordial.tres" id="3_xg3fv"]
-[ext_resource type="Resource" path="res://data/items/evening_cordial.tres" id="4_sjw5l"]
+[ext_resource type="Resource" path="res://data/items/pearl_cordial.tres" id="2_20hvg"]
+[ext_resource type="Resource" path="res://data/items/deepwater_elixir.tres" id="3_xg3fv"]
+[ext_resource type="Resource" path="res://data/items/wickwater.tres" id="4_sjw5l"]
 [ext_resource type="Script" path="res://src/items/loot_table.gd" id="5_tfsy5"]
 
 [sub_resource type="Resource" id="Resource_w3ddu"]
@@ -14,7 +14,7 @@ weight = 4
 [sub_resource type="Resource" id="Resource_c0hlp"]
 script = ExtResource("1_aqxsj")
 item = ExtResource("3_xg3fv")
-weight = 5
+weight = 4
 
 [sub_resource type="Resource" id="Resource_x8m6s"]
 script = ExtResource("1_aqxsj")

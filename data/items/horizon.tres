@@ -7,29 +7,29 @@
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_e31jp"]
 atlas = ExtResource("2_hdar3")
-region = Rect2(16, 6496, 16, 16)
+region = Rect2(272, 7584, 16, 16)
 
 [sub_resource type="Resource" id="Resource_bgndp"]
 script = ExtResource("3_t7rbs")
 stat = &"crit_chance"
-flat = 0.06
+flat = 0.094
 
 [sub_resource type="Resource" id="Resource_yt1kb"]
 script = ExtResource("3_t7rbs")
 stat = &"crit_multiplier"
-flat = 0.2
+flat = 0.312
 
 [resource]
 script = ExtResource("4_nfw3t")
 slot = 9
 weapon_type = &"bow"
 modifiers = Array[ExtResource("3_t7rbs")]([SubResource("Resource_bgndp"), SubResource("Resource_yt1kb")])
-shot_damage = 19
+shot_damage = 46
 affix_pool = ExtResource("1_ad4e2")
-tier = 4
+tier = 6
 id = &"horizon"
 display_name = "Horizon"
 icon = SubResource("AtlasTexture_e31jp")
 rarity = 3
-value = 600
-description = "You can aim at it all your life."
+value = 900
+description = "As long as you can see. The arrows go about that far."

@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="1_lhwjn"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_qnjgb"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_585yy"]
+atlas = ExtResource("1_lhwjn")
+region = Rect2(32, 6432, 16, 16)
+
+[resource]
+script = ExtResource("2_qnjgb")
+id = &"glass_eel"
+display_name = "Glass Eel"
+icon = SubResource("AtlasTexture_585yy")
+rarity = 2
+stack_size = 99
+value = 220
+description = "You can see right through it. It prefers you didn't."

@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_ff6tt"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_rdoxh"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_2i4id"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_qrlb3"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_myh8m"]
+atlas = ExtResource("2_rdoxh")
+region = Rect2(208, 4416, 16, 16)
+
+[sub_resource type="Resource" id="Resource_eciw7"]
+script = ExtResource("3_2i4id")
+stat = &"magic"
+flat = 17.0
+
+[sub_resource type="Resource" id="Resource_sewgj"]
+script = ExtResource("3_2i4id")
+stat = &"defense"
+flat = 17.0
+
+[sub_resource type="Resource" id="Resource_08lqi"]
+script = ExtResource("3_2i4id")
+stat = &"max_hp"
+flat = 36.0
+
+[resource]
+script = ExtResource("4_qrlb3")
+slot = 4
+modifiers = Array[ExtResource("3_2i4id")]([SubResource("Resource_eciw7"), SubResource("Resource_sewgj"), SubResource("Resource_08lqi")])
+affix_pool = ExtResource("1_ff6tt")
+look = &"mindweave_mantle"
+set_id = &"mindweave"
+tier = 5
+dropped_by = "the Old Grudge"
+id = &"mindweave_mantle"
+display_name = "Mindweave Mantle"
+icon = SubResource("AtlasTexture_myh8m")
+rarity = 3
+value = 750
+description = "Woven in the Listening Room from what the giant almost said. It sits lightly."

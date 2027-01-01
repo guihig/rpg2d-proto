@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="LootTable" format=3]
+
+[ext_resource type="Script" path="res://src/items/loot_entry.gd" id="1_4sl37"]
+[ext_resource type="Resource" path="res://data/loot_tables/potions_sky.tres" id="2_ty3od"]
+[ext_resource type="Resource" path="res://data/loot_tables/gear_sky.tres" id="3_8gr6l"]
+[ext_resource type="Resource" path="res://data/items/gildpetal.tres" id="4_3wi06"]
+[ext_resource type="Script" path="res://src/items/loot_table.gd" id="5_owk5a"]
+
+[sub_resource type="Resource" id="Resource_5ch2g"]
+script = ExtResource("1_4sl37")
+sub_table = ExtResource("2_ty3od")
+weight = 3
+
+[sub_resource type="Resource" id="Resource_uv4fd"]
+script = ExtResource("1_4sl37")
+sub_table = ExtResource("3_8gr6l")
+weight = 3
+
+[sub_resource type="Resource" id="Resource_lacuv"]
+script = ExtResource("1_4sl37")
+item = ExtResource("4_3wi06")
+max_count = 2
+
+[resource]
+script = ExtResource("5_owk5a")
+nothing_weight = 12
+entries = Array[ExtResource("1_4sl37")]([SubResource("Resource_5ch2g"), SubResource("Resource_uv4fd"), SubResource("Resource_lacuv")])

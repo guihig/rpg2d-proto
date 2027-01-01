@@ -215,7 +215,7 @@ func _draw_slot(
 func _draw_skill(slot: int) -> void:
 	var skills: ClassSkills = _player.skills
 	var skill: SkillData = skills.skill(slot)
-	var key: String = str(slot + 1)
+	var key: String = InputNames.short(StringName("skill_%d" % (slot + 1)))
 	if skill == null:
 		_draw_slot(slot, null, key, DARK_BRASS, Color.WHITE, 0.0, "")
 		return
@@ -227,7 +227,7 @@ func _draw_skill(slot: int) -> void:
 			DARK_BRASS,
 			Color(0.3, 0.3, 0.35),
 			0.0,
-			"Lv%d" % skill.unlock_level
+			"--" if skills.is_sealed(slot) else "Lv%d" % skill.unlock_level
 		)
 		return
 	var left: float = skills.cooldown_left(slot)
@@ -253,7 +253,7 @@ func _draw_interrupt() -> void:
 	_draw_slot(
 		INTERRUPT_SLOT,
 		interrupt.data().icon,
-		ClassInterrupt.KEY,
+		InputNames.short(&"interrupt"),
 		Nameplate.CAST_READY if usable else BRASS,
 		Color.WHITE if ready else Color(0.4, 0.4, 0.45),
 		interrupt.cooldown_ratio(),
@@ -271,13 +271,13 @@ func _draw_ranged() -> void:
 	var hero: Character = _player.character
 	var weapon: EquipmentData = Quiver.weapon(hero)
 	if weapon == null:
-		_draw_slot(RANGED_SLOT, null, "C", DARK_BRASS, Color.WHITE, 0.0, "")
+		_draw_slot(RANGED_SLOT, null, InputNames.short(&"shoot"), DARK_BRASS, Color.WHITE, 0.0, "")
 		return
 	var ready: bool = Quiver.problem(hero) == ""
 	_draw_slot(
 		RANGED_SLOT,
 		weapon.icon,
-		"C",
+		InputNames.short(&"shoot"),
 		BRASS if ready else DARK_BRASS,
 		Color.WHITE if ready else Color(0.4, 0.4, 0.45),
 		0.0,
@@ -297,14 +297,14 @@ func _draw_ranged() -> void:
 func _draw_echo() -> void:
 	var echo: EchoData = _player.character.equipped_echo()
 	if echo == null:
-		_draw_slot(ECHO_SLOT, null, "R", DARK_BRASS, Color.WHITE, 0.0, "")
+		_draw_slot(ECHO_SLOT, null, InputNames.short(&"echo"), DARK_BRASS, Color.WHITE, 0.0, "")
 		return
 	var left: float = _player.echo_cooldown_left()
 	var affordable: bool = _player.mana >= _player.echo_cost(echo)
 	_draw_slot(
 		ECHO_SLOT,
 		echo.icon,
-		"R",
+		InputNames.short(&"echo"),
 		ECHO_GLOW if affordable and left <= 0.0 else BRASS,
 		Color.WHITE if affordable else Color(0.45, 0.5, 0.85),
 		echo_ratio(_player, echo),
@@ -318,9 +318,20 @@ func _draw_potion() -> void:
 	var missing: int = _player.health.max_health - _player.health.current
 	var best: int = inventory.best_heal_slot(missing)
 	if best < 0:
-		_draw_slot(POTION_SLOT, null, "Q", DARK_BRASS, Color.WHITE, 0.0, "")
+		_draw_slot(
+			POTION_SLOT, null, InputNames.short(&"quick_potion"), DARK_BRASS, Color.WHITE, 0.0, ""
+		)
 		return
-	_draw_slot(POTION_SLOT, inventory.slots[best].item.icon, "Q", BRASS, Color.WHITE, 0.0, "")
+	var wait: PotionCooldown = _player.potions
+	_draw_slot(
+		POTION_SLOT,
+		inventory.slots[best].item.icon,
+		InputNames.short(&"quick_potion"),
+		BRASS,
+		Color.WHITE,
+		wait.ratio(),
+		seconds_label(wait.left())
+	)
 	PixelText.draw(
 		self,
 		Vector2(SLOT_X[POTION_SLOT] + 17, SLOT_Y + 5),

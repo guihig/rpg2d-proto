@@ -1,0 +1,338 @@
+# The Beating Dark, drawn for the heart: valvewarden (a crown of three valve flaps, a bone jaw,
+# a heart chamber in its chest, a vein hook), clotslinger (a leech mouth and tendrils),
+# pulsesinger (a heart that beats over its hood) and clotmite (a drop of blood with eyes).
+# Read by tools/content/art_enemies.gd.
+
+@ head.valvewarden front 6 4
+..rr.rrr.rr..
+.rRRrRRRrRRr.
+.rRqRRqRRqRr.
+..rRRRRRRRr..
+..r9999999r..
+..rkkqkqkkr..
+..rkkkkkkkr..
+..r9k9k9k9r..
+..rkkkkkkkr..
+...rkkkkkr...
+..RRrrrrrRR..
+
+@ head.valvewarden side 6 4
+..rr.rrr.rr..
+.rRRrRRRrRRr.
+.rRqRRqRRqRr.
+..rRRRRRRRr..
+..rRRRR9999..
+..rRRRRkkqk..
+..rRRRRkkkk..
+..rRRRR9k9k..
+..rRRRRkkkk..
+...rRRRkkk...
+..RRrrrrrRR..
+
+@ head.valvewarden back 6 4
+..rr.rrr.rr..
+.rRRrRRRrRRr.
+.rRqRRqRRqRr.
+..rRRRRRRRr..
+..rRRRRRRRr..
+..rRRRRRRRr..
+..rRqRRRqRr..
+..rRRRRRRRr..
+..rRRRRRRRr..
+...rRRRRRr...
+..RRrrrrrRR..
+
+@ torso.valvewarden front 5 15
+..rRRRRRRRRRr..
+.r99999999999r.
+rRRRRRqqqRRRRRr
+rRRRRqEEEqRRRRr
+rRRRRRqqqRRRRRr
+.r99999999999r.
+.kkkkkkkkkkkkk.
+
+@ torso.valvewarden side 6 15
+..rRRRRRRr..
+.r99999999r.
+rRRRRRRRRRqr
+rRRRRRRRRqEr
+rRRRRRRRRRqr
+.r99999999r.
+.kkkkkkkkkk.
+
+@ torso.valvewarden back 5 15
+..rRRRRRRRRRr..
+.r99999999999r.
+rRRRRRRRRRRRRRr
+rRRRRRRRRRRRRRr
+rRRRRRRRRRRRRRr
+.r99999999999r.
+.kkkkkkkkkkkkk.
+
+@ weapon.valvewarden front 2 9
+..999..
+.9...9.
+.....9.
+....9..
+...r...
+...r...
+...R...
+..RR...
+
+@ weapon.valvewarden side 11 9
+..999..
+.9...9.
+.....9.
+....9..
+...r...
+...r...
+...R...
+..RR...
+
+@ weapon.valvewarden back 18 9
+..999..
+.9...9.
+.....9.
+....9..
+...r...
+...r...
+...R...
+..RR...
+
+@ head.clotslinger front 6 5
+....rrrrr....
+...rRRRRRr...
+..rRRRRRRRr..
+..rRERRRERr..
+..rRRqqqRRr..
+..rRqkkkqRr..
+..rRqkkkqRr..
+..rRRqqqRRr..
+.r.rRRRRRr.r.
+r...rRRRr...r
+...rrrrrrr...
+
+@ head.clotslinger side 6 5
+....rrrrr....
+...rRRRRRr...
+..rRRRRRRRr..
+..rRRRRRERr..
+..rRRRRRRqq..
+..rRRRRRqkk..
+..rRRRRRqkk..
+..rRRRRRRqq..
+.r.rRRRRRr...
+r...rRRRr....
+...rrrrrrr...
+
+@ head.clotslinger back 6 5
+....rrrrr....
+...rRRRRRr...
+..rRRRRRRRr..
+..rRRRRRRRr..
+..rRRRRRRRr..
+..rRRRRRRRr..
+..rRRRRRRRr..
+..rRRRRRRRr..
+.r.rRRRRRr.r.
+r...rRRRr...r
+...rrrrrrr...
+
+@ torso.clotslinger front 5 15
+..kkrrRrrkkK...
+..kkrrrRrrkkK..
+.kkrrrrrRrrkkK.
+.kkrrrrrrRrrkkK
+.kkrrrrrrrRrrkK
+kkkrrrrrrrrrRkK
+KKKKKKKKKKKKKKK
+
+@ torso.clotslinger side 6 15
+..kkrrRrkK..
+..kkrrrRrkK.
+.kkrrrrrRkK.
+.kkrrrrrrRkK
+.kkrrrrrrrK.
+kkkrrrrrrrkK
+KKKKKKKKKKKK
+
+@ torso.clotslinger back 5 15
+..kkrrrrrkkK...
+..kkrrrrrrkkK..
+.kkrrrrrrrrkkK.
+.kkrrrrrrrrrkkK
+.kkrrrrrrrrrrkK
+kkkrrrrrrrrrrkK
+KKKKKKKKKKKKKKK
+
+@ weapon.clotslinger front 2 9
+.n...
+.n...
+.n...
+.nn..
+..n..
+.n.n.
+nrRrn
+.RqR.
+
+@ weapon.clotslinger side 11 9
+.n...
+.n...
+.n...
+.nn..
+..n..
+.n.n.
+nrRrn
+.RqR.
+
+@ weapon.clotslinger back 18 9
+.n...
+.n...
+.n...
+.nn..
+..n..
+.n.n.
+nrRrn
+.RqR.
+
+@ head.pulsesinger front 6 4
+....qq.qq....
+...qEqqqqq...
+....qqqqq....
+.....qqq.....
+..rRRRRRRRr..
+..rR00000Rr..
+..rR0wR00Rr..
+..rR00000Rr..
+..rRRRRRRRr..
+...rRRRRRr...
+..rrrrrrrrr..
+
+@ head.pulsesinger side 6 4
+....qq.qq....
+...qEqqqqq...
+....qqqqq....
+.....qqq.....
+..rRRRRRRRr..
+..rRRRRR000..
+..rRRRRR0wR..
+..rRRRRR000..
+..rRRRRRRRr..
+...rRRRRRr...
+..rrrrrrrrr..
+
+@ head.pulsesinger back 6 4
+....qq.qq....
+...qEqqqqq...
+....qqqqq....
+.....qqq.....
+..rRRRRRRRr..
+..rRRRRRRRr..
+..rRRRRRRRr..
+..rRRRRRRRr..
+..rRRRRRRRr..
+...rRRRRRr...
+..rrrrrrrrr..
+
+@ torso.pulsesinger front 5 15
+..KrrRrRrrK....
+..KrrrRqrrrK...
+.KrrrrRqrrrrK..
+.KrrrrRqrrrrK..
+.KrrrrRqrrrrrK.
+KrrrrrRqrrrrrrK
+KKKKKKKKKKKKKKK
+
+@ torso.pulsesinger side 6 15
+..KrrrRrK...
+..KrrrRqrK..
+.KrrrrRqrrK.
+.KrrrrRqrrrK
+.KrrrrRqrrK.
+KrrrrrRqrrrK
+KKKKKKKKKKKK
+
+@ torso.pulsesinger back 5 15
+..KrrrrrrrK....
+..KrrrrrrrrK...
+.KrrrrrrrrrrK..
+.KrrrrrrrrrrK..
+.KrrrrrrrrrrrK.
+KrrrrrrrrrrrrrK
+KKKKKKKKKKKKKKK
+
+@ weapon.pulsesinger front 2 12
+.RqR.
+R.q.R
+.RqR.
+..R..
+..R..
+..n..
+..n..
+
+@ weapon.pulsesinger side 11 12
+.RqR.
+R.q.R
+.RqR.
+..R..
+..R..
+..n..
+..n..
+
+@ weapon.pulsesinger back 18 12
+.RqR.
+R.q.R
+.RqR.
+..R..
+..R..
+..n..
+..n..
+
+@ body.clotmite front 3 8
+.........r.........
+........rRr........
+.......rRRRr.......
+......rRRqRRr......
+.....rRRqERRRr.....
+....rRRRqqRRRRr....
+...rRRRRRRRRRRRr...
+..rRRkkRRRRRkkRRr..
+..rRRkwRRRRRkwRRr..
+..rRRRRRRRRRRRRRr..
+..rrRRRRkkkRRRRrr..
+...rrRRRRRRRRRrr...
+....rrrrrrrrrrr....
+..q...q.....q...q..
+
+@ body.clotmite side 2 7
+....................
+..........r.........
+.........rRr........
+........rRRRr.......
+.......rRRqRRr......
+......rRRqERRRr.....
+.....rRRRqqRRRRr....
+....rRRRRRRRRRRRr...
+...rRRRRRRRRRkkRRr..
+...rRRRRRRRRRkwRRr..
+...rRRRRRRRRRRRRRr..
+...rrRRRRkkkRRRRrr..
+....rrRRRRRRRRRrr...
+.....rrrrrrrrrrr....
+...q...q.....q...q..
+
+@ body.clotmite back 3 8
+.........r.........
+........rRr........
+.......rRRRr.......
+......rRRqRRr......
+.....rRRqERRRr.....
+....rRRRqqRRRRr....
+...rRRRRRRRRRRRr...
+..rRRRRRRRRRRRRRr..
+..rRRRRRRRRRRRRRr..
+..rRRRRRRRRRRRRRr..
+..rrRRRRRRRRRRRrr..
+...rrRRRRRRRRRrr...
+....rrrrrrrrrrr....
+..q...q.....q...q..

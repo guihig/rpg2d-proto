@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="GearSetData" format=3]
+
+[ext_resource type="Script" path="res://src/items/equipment/set_bonus.gd" id="1_egka8"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="2_k2yog"]
+[ext_resource type="Script" path="res://src/items/equipment/gear_set_data.gd" id="3_dd7ml"]
+
+[sub_resource type="Resource" id="Resource_l62fx"]
+script = ExtResource("2_k2yog")
+stat = &"max_mp"
+flat = 66.0
+
+[sub_resource type="Resource" id="Resource_ur8jg"]
+script = ExtResource("2_k2yog")
+stat = &"max_hp"
+flat = 40.0
+
+[sub_resource type="Resource" id="Resource_pdvcb"]
+script = ExtResource("1_egka8")
+modifiers = Array[ExtResource("2_k2yog")]([SubResource("Resource_l62fx"), SubResource("Resource_ur8jg")])
+
+[sub_resource type="Resource" id="Resource_1li0w"]
+script = ExtResource("2_k2yog")
+stat = &"power"
+percent = 0.11
+
+[sub_resource type="Resource" id="Resource_4n5o0"]
+script = ExtResource("1_egka8")
+pieces = 3
+modifiers = Array[ExtResource("2_k2yog")]([SubResource("Resource_1li0w")])
+specials = Dictionary[StringName, float]({
+&"charge_time": -0.18,
+&"skill_cooldown": -0.12
+})
+text = "Charged attacks are ready 18% sooner and skills 12% sooner."
+
+[resource]
+script = ExtResource("3_dd7ml")
+id = &"blueprint"
+display_name = "Blueprint"
+pieces = Array[StringName]([&"blueprint_hood", &"blueprint_mantle", &"blueprint_robe", &"blueprint_slippers"])
+bonuses = Array[ExtResource("1_egka8")]([SubResource("Resource_pdvcb"), SubResource("Resource_4n5o0")])

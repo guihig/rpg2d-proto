@@ -1,0 +1,56 @@
+# The armor of Giantsfall's dungeons worn (GearLooksBone): the Marrow Well's and Behind the Eye's two sets each.
+# Format: see body.txt; "all" and "from=" as in gear_loot.txt.
+
+@ head_gear.marrowguard_helm all from=head_gear.boilerplate_helm swap=19,20,3a,4A,K8,Yr,zR,qS,yr,Rq
+
+@ shoulders.marrowguard_pauldrons all from=shoulders.iron_pauldrons swap=30,4a,5A
+
+@ torso.marrowguard_plate all from=torso.squire_mail swap=30,4a,5A,YR,yr,zq,Rs,qe
+
+@ head_gear.lullcloth_cowl all from=head_gear.shadow_hood swap=1p,2P,3v
+
+@ mantle.lullcloth_mantle all from=mantle.moss_mantle swap=gp,GP,hv
+
+@ torso.lullcloth_robe all from=torso.apprentice_robe swap=cv,BP,YS,ys,zE
+
+@ head_gear.suturebound_helm all from=head_gear.boilerplate_helm swap=12,23,3a,4A,K2,Yb,zB,qc,yb,RB
+
+@ shoulders.suturebound_pauldrons all from=shoulders.iron_pauldrons swap=33,44,55
+
+@ torso.suturebound_plate all from=torso.squire_mail swap=33,44,55,YB,yb,zc,R2,q3
+
+@ mantle.mindweave_mantle all from=mantle.moss_mantle swap=gp,GP,hv
+
+@ torso.mindweave_robe all from=torso.apprentice_robe swap=c4,B3,Yv,yP,zw
+
+@ head_gear.mindweave_circlet all from=head_gear.spirit_circlet swap=tP,Tv,yp,YP
+
+@ circlet.mindweave_circlet all from=circlet.spirit_circlet swap=tP,Tv,yp,YP
+
+# The Stormloft's (GearLooksLoft): copper Rodguard, thundercloud Stormweave.
+
+@ head_gear.rodguard_helm all from=head_gear.boilerplate_helm swap=1n,2m,3l,4j,K8,YB,zc,qu,yb,Rc
+
+@ shoulders.rodguard_pauldrons all from=shoulders.iron_pauldrons swap=3m,4l,5j
+
+@ torso.rodguard_plate all from=torso.squire_mail swap=3m,4l,5j,YB,yb,zc,Rn,qm
+
+@ head_gear.stormweave_cowl all from=head_gear.shadow_hood swap=12,23,34
+
+@ mantle.stormweave_mantle all from=mantle.moss_mantle swap=g2,G3,h4
+
+@ torso.stormweave_robe all from=torso.apprentice_robe swap=c3,B2,Yc,yB,zu
+
+# The Hundred Nights' (GearLooksLoft): night-blue Evenguard, star-strewn Nightloom.
+
+@ head_gear.evenguard_helm all from=head_gear.boilerplate_helm swap=1K,2b,3B,4c,K8,YY,zz,qw,yy,Rz
+
+@ shoulders.evenguard_pauldrons all from=shoulders.iron_pauldrons swap=3b,4B,5c
+
+@ torso.evenguard_plate all from=torso.squire_mail swap=3b,4B,5c,YY,yy,zw,Ry,qY
+
+@ head_gear.nightloom_hood all from=head_gear.shadow_hood swap=1K,2p,3P
+
+@ mantle.nightloom_mantle all from=mantle.moss_mantle swap=gK,Gp,hP
+
+@ torso.nightloom_robe all from=torso.apprentice_robe swap=cP,Bp,Yz,yY,zw

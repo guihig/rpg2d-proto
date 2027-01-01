@@ -36,6 +36,9 @@ var pattern_index: int = 0
 var caster: EnemyCaster
 ## Seconds it stays stunned: it does nothing, and hits don't wake it.
 var stun_left: float = 0.0
+## A companion that hit it: it goes for that one instead of the hero for a while (`taunt`).
+var focus: Node2D
+var _focus_left: float = 0.0
 var _attack_cooldown_left: float = 0.0
 var _shoot_cooldown_left: float = 0.0
 
@@ -78,6 +81,7 @@ func _ready() -> void:
 
 func _physics_process(delta: float) -> void:
 	stun_left = maxf(0.0, stun_left - delta)
+	_focus_left = maxf(0.0, _focus_left - delta)
 	if _attack_cooldown_left > 0.0:
 		_attack_cooldown_left -= delta
 	if _shoot_cooldown_left > 0.0:
@@ -95,7 +99,9 @@ func set_hp_scale(value: float) -> void:
 
 ## XP for killing this enemy at player level `player_level`.
 func xp_for(player_level: int) -> int:
-	return EnemyScaling.xp(data.xp, data.level, maxi(level, 1), player_level)
+	var amount: int = EnemyScaling.xp(data.xp, data.level, maxi(level, 1), player_level)
+	# Bosses pay in full; everything else a share, so quests carry the levels.
+	return amount if data is BossData else maxi(1, roundi(amount * EnemyScaling.KILL_XP))
 
 
 func find_target() -> Player:
@@ -109,11 +115,27 @@ func find_target() -> Player:
 
 
 func distance_to_target() -> float:
-	return global_position.distance_to(target.global_position) if target else INF
+	return global_position.distance_to(_aim()) if target else INF
 
 
 func direction_to_target() -> Vector2:
-	return global_position.direction_to(target.global_position) if target else Vector2.ZERO
+	return global_position.direction_to(_aim()) if target else Vector2.ZERO
+
+
+## Turns on `by` (a companion that hit it) for `seconds`, while the hero is in sight.
+## Bosses keep their eyes on the hero.
+func taunt(by: Node2D, seconds: float) -> void:
+	if data is BossData:
+		return
+	focus = by
+	_focus_left = maxf(_focus_left, seconds)
+
+
+## Where it fights toward: the taunting companion while that lasts, else the hero.
+func _aim() -> Vector2:
+	if _focus_left > 0.0 and is_instance_valid(focus) and focus.is_in_group(Companion.GROUP):
+		return focus.global_position
+	return target.global_position
 
 
 func attack_ready() -> bool:

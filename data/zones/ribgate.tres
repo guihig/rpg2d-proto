@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ZoneData" format=3]
+
+[ext_resource type="Script" path="res://src/world/overworld/zone_data.gd" id="1_iqgq4"]
+
+[resource]
+script = ExtResource("1_iqgq4")
+id = &"ribgate"
+display_name = "Ribgate"
+hearts = PackedVector3Array(22, -24, 36, 64, -22, 32, 6, 52, 22)
+label = Vector2i(26, -44)
+level_min = 28
+level_max = 31
+tint = Color(0.98, 0.96, 0.88, 1)
+fog = 0.05

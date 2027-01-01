@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_dleot"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_g5u3n"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_ppnya"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_vhgax"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2la5a"]
+atlas = ExtResource("2_g5u3n")
+region = Rect2(128, 7600, 16, 16)
+
+[sub_resource type="Resource" id="Resource_fnlbj"]
+script = ExtResource("3_ppnya")
+stat = &"defense"
+flat = 12.0
+
+[sub_resource type="Resource" id="Resource_mhoy0"]
+script = ExtResource("3_ppnya")
+stat = &"attack"
+flat = 5.0
+
+[sub_resource type="Resource" id="Resource_ukhl3"]
+script = ExtResource("3_ppnya")
+stat = &"max_hp"
+flat = 14.0
+
+[resource]
+script = ExtResource("4_vhgax")
+slot = 7
+modifiers = Array[ExtResource("3_ppnya")]([SubResource("Resource_fnlbj"), SubResource("Resource_mhoy0"), SubResource("Resource_ukhl3")])
+affix_pool = ExtResource("1_dleot")
+look = &"stoker_trousers"
+tier = 5
+id = &"stoker_trousers"
+display_name = "Stoker's Trousers"
+icon = SubResource("AtlasTexture_2la5a")
+rarity = 1
+value = 100
+description = "Patched at the knee, where stokers kneel to look into the fire."

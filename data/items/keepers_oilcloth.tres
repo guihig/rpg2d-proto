@@ -1,0 +1,40 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_38t13"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_0w1j6"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_v6w3p"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_4ndrj"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ysjg3"]
+atlas = ExtResource("2_0w1j6")
+region = Rect2(240, 7328, 16, 16)
+
+[sub_resource type="Resource" id="Resource_e4hs8"]
+script = ExtResource("3_v6w3p")
+stat = &"defense"
+flat = 21.0
+
+[sub_resource type="Resource" id="Resource_hhrek"]
+script = ExtResource("3_v6w3p")
+stat = &"max_hp"
+flat = 40.0
+
+[sub_resource type="Resource" id="Resource_svap8"]
+script = ExtResource("3_v6w3p")
+stat = &"crit_chance"
+flat = 0.03
+
+[resource]
+script = ExtResource("4_4ndrj")
+slot = 6
+modifiers = Array[ExtResource("3_v6w3p")]([SubResource("Resource_e4hs8"), SubResource("Resource_hhrek"), SubResource("Resource_svap8")])
+affix_pool = ExtResource("1_38t13")
+look = &"keepers_oilcloth"
+tier = 4
+dropped_by = "the Last Flame"
+id = &"keepers_oilcloth"
+display_name = "The Keeper's Oilcloth"
+icon = SubResource("AtlasTexture_ysjg3")
+rarity = 3
+value = 600
+description = "Rain off the sea, oil off the lamp, and the cold off whoever is under it."

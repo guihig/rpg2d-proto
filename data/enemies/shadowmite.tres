@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Resource" path="res://data/loot_tables/shadowmite.tres" id="1_fev8t"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_rbd6w"]
+[ext_resource type="Script" path="res://src/entities/enemies/enemy_data.gd" id="3_5ynh3"]
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="4_o057q"]
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="5_g5w0h"]
+
+[sub_resource type="Resource" id="Resource_5wd4m"]
+script = ExtResource("5_g5w0h")
+max_hp = 821
+attack = 39
+defense = 15
+move_speed = 86.0
+crit_chance = 0.0
+
+[resource]
+script = ExtResource("3_5ynh3")
+id = &"shadowmite"
+display_name = "Shadowmite"
+voice = &"critter"
+stats = SubResource("Resource_5wd4m")
+xp = 95
+skill_xp_scale = 0.16
+level = 32
+loot_table = ExtResource("1_fev8t")
+gold_min = 12
+gold_max = 26
+gold_chance = 0.3
+aggro_range = 136.0
+leash_range = 255.0
+attack_range = 68.0

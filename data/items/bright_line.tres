@@ -1,0 +1,46 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_7anf5"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_fsjxo"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_x5wmd"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_mnhul"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sklxh"]
+atlas = ExtResource("2_fsjxo")
+region = Rect2(16, 7312, 16, 16)
+
+[sub_resource type="Resource" id="Resource_freo0"]
+script = ExtResource("3_x5wmd")
+stat = &"attack"
+flat = 43.0
+
+[sub_resource type="Resource" id="Resource_h0m3s"]
+script = ExtResource("3_x5wmd")
+stat = &"crit_chance"
+flat = 0.06
+
+[sub_resource type="Resource" id="Resource_3jiex"]
+script = ExtResource("3_x5wmd")
+stat = &"move_speed"
+percent = 0.03
+
+[resource]
+script = ExtResource("4_mnhul")
+weapon_type = &"spear"
+modifiers = Array[ExtResource("3_x5wmd")]([SubResource("Resource_freo0"), SubResource("Resource_h0m3s"), SubResource("Resource_3jiex")])
+affix_pool = ExtResource("1_7anf5")
+made_for = &"ranger"
+specials = Dictionary[StringName, float]({
+&"extra_charged_shots": 1.0,
+&"far_foes": 0.15
+})
+power_text = "You deal 15% more damage to far foes, and charged volleys fire one more shot."
+set_id = &"flight_of_the_gale"
+tier = 4
+dropped_by = "the Last Flame"
+id = &"bright_line"
+display_name = "Bright Line"
+icon = SubResource("AtlasTexture_sklxh")
+rarity = 4
+value = 1600
+description = "The beam, laid down on the sea, from the tower to the edge of the world."

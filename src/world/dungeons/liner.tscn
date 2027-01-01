@@ -82,7 +82,7 @@ region = Rect2(128, 240, 64, 16)
 
 [node name="Liner" type="Node2D"]
 script = ExtResource("dungeon")
-title = "The Unsinkable"
+title = "Unsinkable"
 enter_flag = &"reached_liner"
 exit_spawn = &"FromLiner"
 dungeon_id = &"liner"
@@ -1256,6 +1256,86 @@ region = Rect2(96, 6080, 16, 16)
 position = Vector2(584, 1229)
 script = ExtResource("prop")
 region = Rect2(96, 6080, 16, 16)
+
+[node name="GlobeLamp168" type="Node2D" parent="World"]
+position = Vector2(248, 941)
+script = ExtResource("prop")
+region = Rect2(96, 6048, 16, 32)
+solid = Vector2(9, 5)
+frames = 1
+glow_radius = 84
+glow_tint = Color(1.0, 0.75, 0.44999998807907, 1)
+glow_height = 23.0
+
+[node name="GlobeLamp169" type="Node2D" parent="World"]
+position = Vector2(824, 781)
+script = ExtResource("prop")
+region = Rect2(96, 6048, 16, 32)
+solid = Vector2(9, 5)
+frames = 1
+glow_radius = 84
+glow_tint = Color(1.0, 0.75, 0.44999998807907, 1)
+glow_height = 23.0
+
+[node name="GlobeLamp170" type="Node2D" parent="World"]
+position = Vector2(1400, 509)
+script = ExtResource("prop")
+region = Rect2(96, 6048, 16, 32)
+solid = Vector2(9, 5)
+frames = 1
+glow_radius = 84
+glow_tint = Color(1.0, 0.75, 0.44999998807907, 1)
+glow_height = 23.0
+
+[node name="GlobeLamp171" type="Node2D" parent="World"]
+position = Vector2(1400, 989)
+script = ExtResource("prop")
+region = Rect2(96, 6048, 16, 32)
+solid = Vector2(9, 5)
+frames = 1
+glow_radius = 84
+glow_tint = Color(1.0, 0.75, 0.44999998807907, 1)
+glow_height = 23.0
+
+[node name="GlobeLamp172" type="Node2D" parent="World"]
+position = Vector2(1784, 445)
+script = ExtResource("prop")
+region = Rect2(96, 6048, 16, 32)
+solid = Vector2(9, 5)
+frames = 1
+glow_radius = 84
+glow_tint = Color(1.0, 0.75, 0.44999998807907, 1)
+glow_height = 23.0
+
+[node name="GlobeLamp173" type="Node2D" parent="World"]
+position = Vector2(1784, 621)
+script = ExtResource("prop")
+region = Rect2(96, 6048, 16, 32)
+solid = Vector2(9, 5)
+frames = 1
+glow_radius = 84
+glow_tint = Color(1.0, 0.75, 0.44999998807907, 1)
+glow_height = 23.0
+
+[node name="GlobeLamp174" type="Node2D" parent="World"]
+position = Vector2(1784, 797)
+script = ExtResource("prop")
+region = Rect2(96, 6048, 16, 32)
+solid = Vector2(9, 5)
+frames = 1
+glow_radius = 84
+glow_tint = Color(1.0, 0.75, 0.44999998807907, 1)
+glow_height = 23.0
+
+[node name="GlobeLamp175" type="Node2D" parent="World"]
+position = Vector2(2648, 909)
+script = ExtResource("prop")
+region = Rect2(96, 6048, 16, 32)
+solid = Vector2(9, 5)
+frames = 1
+glow_radius = 84
+glow_tint = Color(1.0, 0.75, 0.44999998807907, 1)
+glow_height = 23.0
 
 [node name="Banner1" type="Sprite2D" parent="World"]
 z_index = -1

@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_vm13v"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_h05lo"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_p1b5a"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_11rb8"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_68fn2"]
+atlas = ExtResource("2_h05lo")
+region = Rect2(48, 7568, 16, 16)
+
+[sub_resource type="Resource" id="Resource_fk3v8"]
+script = ExtResource("3_p1b5a")
+stat = &"magic"
+flat = 44.0
+
+[sub_resource type="Resource" id="Resource_s7me3"]
+script = ExtResource("3_p1b5a")
+stat = &"defense"
+flat = 16.0
+
+[sub_resource type="Resource" id="Resource_27dut"]
+script = ExtResource("3_p1b5a")
+stat = &"max_hp"
+flat = 25.0
+
+[resource]
+script = ExtResource("4_11rb8")
+weapon_type = &"totem"
+modifiers = Array[ExtResource("3_p1b5a")]([SubResource("Resource_fk3v8"), SubResource("Resource_s7me3"), SubResource("Resource_27dut")])
+affix_pool = ExtResource("1_vm13v")
+tier = 5
+id = &"windup_owl"
+display_name = "Wind-Up Owl"
+icon = SubResource("AtlasTexture_68fn2")
+rarity = 2
+value = 300
+description = "It turns its head all the way round, then a little more."

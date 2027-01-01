@@ -3,7 +3,8 @@ extends RefCounted
 ## format). A class has a main weapon, a ranged one and two armor pieces in its set:
 ## the first bonus comes with any two of them and the last with any three.
 ##
-## The later raids' legendaries (tombs_items.gd, kiln_items.gd, winter_items.gd) count too.
+## The later raids' legendaries (tombs_items.gd, kiln_items.gd, winter_items.gd,
+## lantern_items.gd, dark_items.gd) count too.
 ##
 ## The two-piece bonus keeps you alive (legendaries hit harder than epics but
 ## are not tougher), except the warrior's, who is tough enough: it adds speed.
@@ -27,7 +28,15 @@ const DEFS: Dictionary[StringName, Array] = {
 			&"first_thaw",
 			&"door_slam",
 			&"thawbreaker_helm",
-			&"thawbreaker_plate"
+			&"thawbreaker_plate",
+			&"last_word",
+			&"heartstopper",
+			&"closing_time",
+			&"flatline",
+			&"dawnless_helm",
+			&"lastbeat_helm",
+			&"dawnless_plate",
+			&"lastbeat_plate"
 		],
 		[
 			[2, [[&"max_hp", 5], [&"move_speed", 0, 0.05]]],
@@ -55,7 +64,15 @@ const DEFS: Dictionary[StringName, Array] = {
 			&"north_of_north",
 			&"wild_geese",
 			&"snowline_jerkin",
-			&"goosewing_cloak"
+			&"goosewing_cloak",
+			&"bright_line",
+			&"falling_star",
+			&"lodestar",
+			&"skys_edge",
+			&"farsight_jerkin",
+			&"skyfall_jerkin",
+			&"beamcatcher_cloak",
+			&"starlit_cloak"
 		],
 		[
 			[2, [[&"max_hp", 10], [&"defense", 4]]],
@@ -83,7 +100,15 @@ const DEFS: Dictionary[StringName, Array] = {
 			&"six_sided_silence",
 			&"crystal_clear",
 			&"stillpoint_hat",
-			&"stillpoint_robe"
+			&"stillpoint_robe",
+			&"pharos",
+			&"fever_pitch",
+			&"lamp_black",
+			&"spark_of_life",
+			&"lamplit_hat",
+			&"fevered_hat",
+			&"lamplit_robe",
+			&"fevered_robe"
 		],
 		[
 			[2, [[&"max_hp", 10], [&"defense", 5]]],
@@ -112,7 +137,15 @@ const DEFS: Dictionary[StringName, Array] = {
 			&"cold_shoulder",
 			&"black_ice",
 			&"lastlight_cowl",
-			&"lastlight_leathers"
+			&"lastlight_leathers",
+			&"lights_out",
+			&"skipped_beat",
+			&"blind_spot",
+			&"arrhythmia",
+			&"snuffer_cowl",
+			&"skipped_cowl",
+			&"snuffer_leathers",
+			&"skipped_leathers"
 		],
 		[
 			[2, [[&"max_hp", 10], [&"move_speed", 0, 0.04]]],
@@ -140,7 +173,15 @@ const DEFS: Dictionary[StringName, Array] = {
 			&"full_house",
 			&"guest_list",
 			&"namesake_circlet",
-			&"namesake_vestment"
+			&"namesake_vestment",
+			&"vigil",
+			&"homeward",
+			&"night_shift",
+			&"ticket_home",
+			&"logbook_circlet",
+			&"passengers_circlet",
+			&"logbook_vestment",
+			&"passengers_vestment"
 		],
 		[
 			[2, [[&"max_hp", 10], [&"defense", 5]]],
@@ -168,7 +209,15 @@ const DEFS: Dictionary[StringName, Array] = {
 			&"green_under_it",
 			&"april",
 			&"snowdrop_crown",
-			&"snowdrop_robe"
+			&"snowdrop_robe",
+			&"ember_heart",
+			&"heartroot_totem",
+			&"first_light",
+			&"first_beat",
+			&"ember_crown",
+			&"heartroot_crown",
+			&"ember_robe",
+			&"heartroot_robe"
 		],
 		[
 			[2, [[&"max_hp", 10], [&"max_mp", 10]]],

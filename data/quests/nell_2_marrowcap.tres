@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_mr0bf"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_yw5u5"]
+[ext_resource type="Resource" path="res://data/items/marrow_tonic.tres" id="3_3jrx6"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="4_tv2rq"]
+
+[sub_resource type="Resource" id="Resource_c43fh"]
+script = ExtResource("1_mr0bf")
+kind = 1
+target = &"marrowcap"
+count = 5
+label = "Marrowcap"
+
+[resource]
+script = ExtResource("4_tv2rq")
+id = &"nell_2_marrowcap"
+title = "Something to Sleep On"
+giver = "Herbwife Nell"
+objectives = Array[ExtResource("1_mr0bf")]([SubResource("Resource_c43fh")])
+requires = Array[StringName]([&"nell_1_bonebell"])
+offer_lines = PackedStringArray("Marrowcap grows on the moor, where the marrow seeps up. It glows.", "A little in a tonic and you sleep without dreaming. On a giant, that\'s a mercy.", "Five, Herbalism 31. Don\'t sleep out there while you pick it.")
+reminder_lines = PackedStringArray("Five marrowcap from Marrowmoor, south of town. Herbalism 31.")
+complete_lines = PackedStringArray("Not a single dream last night. First time in years. Here, have a tonic.")
+reward_gold = 1200
+reward_xp = 3800
+reward_items = Array[ExtResource("2_yw5u5")]([ExtResource("3_3jrx6")])
+reward_gear_rarity = 2
+reward_gear_tier = 5

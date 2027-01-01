@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Resource" path="res://data/loot_tables/bonesetter.tres" id="1_chi84"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_8i51t"]
+[ext_resource type="Script" path="res://src/entities/enemies/enemy_data.gd" id="3_fuwbp"]
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="4_nfqwa"]
+[ext_resource type="Resource" path="res://data/spells/set_the_bone.tres" id="5_nfqwa"]
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="5_sw633"]
+[ext_resource type="Resource" path="res://data/spells/splints.tres" id="6_sw633"]
+[ext_resource type="Resource" path="res://data/spells/chip.tres" id="7_weqjp"]
+
+[sub_resource type="Resource" id="Resource_weqjp"]
+script = ExtResource("5_sw633")
+max_hp = 1123
+attack = 22
+defense = 14
+move_speed = 42.0
+crit_chance = 0.0
+
+[resource]
+script = ExtResource("3_fuwbp")
+id = &"bonesetter"
+display_name = "Bonesetter"
+roles = 4
+voice = &"folk"
+stats = SubResource("Resource_weqjp")
+xp = 153
+skill_xp_scale = 0.11
+level = 31
+loot_table = ExtResource("1_chi84")
+gold_min = 32
+gold_max = 58
+gold_chance = 0.6
+aggro_range = 160.0
+leash_range = 265.0
+attack_range = 148.0
+attack_cooldown = 1.5
+preferred_distance = 102.0
+spells = Array[ExtResource("4_nfqwa")]([ExtResource("5_nfqwa"), ExtResource("6_sw633"), ExtResource("7_weqjp")])

@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_vq5v6"]
+[ext_resource type="Resource" path="res://data/items/stormgoat_fleece.tres" id="2_tb2p3"]
+[ext_resource type="Resource" path="res://data/items/windglass.tres" id="3_yye1m"]
+[ext_resource type="Resource" path="res://data/items/skyiron_bar.tres" id="4_ha0x3"]
+[ext_resource type="Resource" path="res://data/items/cloudstrider_leathers.tres" id="5_51kco"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_1ag17"]
+
+[sub_resource type="Resource" id="Resource_f8u72"]
+script = ExtResource("1_vq5v6")
+item = ExtResource("2_tb2p3")
+count = 5
+
+[sub_resource type="Resource" id="Resource_gfr38"]
+script = ExtResource("1_vq5v6")
+item = ExtResource("3_yye1m")
+
+[sub_resource type="Resource" id="Resource_n8oc3"]
+script = ExtResource("1_vq5v6")
+item = ExtResource("4_ha0x3")
+
+[resource]
+script = ExtResource("6_1ag17")
+id = &"sky_cloudstrider_leathers"
+output = ExtResource("5_51kco")
+ingredients = Array[ExtResource("1_vq5v6")]([SubResource("Resource_f8u72"), SubResource("Resource_gfr38"), SubResource("Resource_n8oc3")])
+gold_cost = 6800
+skill = &"leatherworking"
+skill_level = 42
+xp = 6600

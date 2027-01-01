@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_ofh0f"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_1kw21"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_jdf1k"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_eobub"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vtc74"]
+atlas = ExtResource("2_1kw21")
+region = Rect2(16, 7552, 16, 16)
+
+[sub_resource type="Resource" id="Resource_ih5g3"]
+script = ExtResource("3_jdf1k")
+stat = &"attack"
+flat = 41.0
+
+[sub_resource type="Resource" id="Resource_mp3bv"]
+script = ExtResource("3_jdf1k")
+stat = &"move_speed"
+percent = -0.025
+
+[resource]
+script = ExtResource("4_eobub")
+weapon_type = &"axe"
+modifiers = Array[ExtResource("3_jdf1k")]([SubResource("Resource_ih5g3"), SubResource("Resource_mp3bv")])
+affix_pool = ExtResource("1_ofh0f")
+tier = 5
+id = &"boilermakers_axe"
+display_name = "Boilermaker's Axe"
+icon = SubResource("AtlasTexture_vtc74")
+rarity = 1
+value = 100
+description = "For cutting plate. It does not see why you should be any different."

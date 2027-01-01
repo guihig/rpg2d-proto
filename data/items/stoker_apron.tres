@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_5pbsa"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_bc2ym"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_8vydm"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_fkycv"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yh850"]
+atlas = ExtResource("2_bc2ym")
+region = Rect2(112, 7600, 16, 16)
+
+[sub_resource type="Resource" id="Resource_23hdm"]
+script = ExtResource("3_8vydm")
+stat = &"defense"
+flat = 20.0
+
+[sub_resource type="Resource" id="Resource_6v6cb"]
+script = ExtResource("3_8vydm")
+stat = &"attack"
+flat = 8.0
+
+[sub_resource type="Resource" id="Resource_1kfkc"]
+script = ExtResource("3_8vydm")
+stat = &"max_hp"
+flat = 19.0
+
+[resource]
+script = ExtResource("4_fkycv")
+slot = 5
+modifiers = Array[ExtResource("3_8vydm")]([SubResource("Resource_23hdm"), SubResource("Resource_6v6cb"), SubResource("Resource_1kfkc")])
+affix_pool = ExtResource("1_5pbsa")
+look = &"stoker_apron"
+tier = 5
+id = &"stoker_apron"
+display_name = "Stoker's Apron"
+icon = SubResource("AtlasTexture_yh850")
+rarity = 1
+value = 100
+description = "Scorched all over the front. Spotless at the back."

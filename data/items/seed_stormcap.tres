@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="SeedData" format=3]
+
+[ext_resource type="Resource" path="res://data/items/stormcap.tres" id="1_pvr1c"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_h2gm4"]
+[ext_resource type="Script" path="res://src/home/garden/seed_data.gd" id="3_dl5rh"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xhdfb"]
+atlas = ExtResource("2_h2gm4")
+region = Rect2(352, 2976, 16, 16)
+
+[resource]
+script = ExtResource("3_dl5rh")
+plant_name = "Stormcap"
+crop = ExtResource("1_pvr1c")
+level = 43
+xp = 1020
+hours = 24.0
+lands = Array[StringName]([&"skyfold"])
+only_there = true
+young = Rect2(240, 2864, 16, 16)
+ripe = Rect2(288, 2960, 16, 16)
+id = &"seed_stormcap"
+display_name = "Stormcap Spores"
+icon = SubResource("AtlasTexture_xhdfb")
+stack_size = 99
+value = 4

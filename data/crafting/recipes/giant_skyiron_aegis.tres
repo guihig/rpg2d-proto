@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_dw30k"]
+[ext_resource type="Resource" path="res://data/items/skyiron_bar.tres" id="2_duew1"]
+[ext_resource type="Resource" path="res://data/items/giant_marrow.tres" id="3_888g2"]
+[ext_resource type="Resource" path="res://data/items/spinel.tres" id="4_sr7km"]
+[ext_resource type="Resource" path="res://data/items/skyiron_aegis.tres" id="5_a7bow"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_4sm6i"]
+
+[sub_resource type="Resource" id="Resource_wvxtv"]
+script = ExtResource("1_dw30k")
+item = ExtResource("2_duew1")
+count = 4
+
+[sub_resource type="Resource" id="Resource_lk2bn"]
+script = ExtResource("1_dw30k")
+item = ExtResource("3_888g2")
+count = 2
+
+[sub_resource type="Resource" id="Resource_5p6sp"]
+script = ExtResource("1_dw30k")
+item = ExtResource("4_sr7km")
+
+[resource]
+script = ExtResource("6_4sm6i")
+id = &"giant_skyiron_aegis"
+output = ExtResource("5_a7bow")
+ingredients = Array[ExtResource("1_dw30k")]([SubResource("Resource_wvxtv"), SubResource("Resource_lk2bn"), SubResource("Resource_5p6sp")])
+gold_cost = 5200
+skill_level = 38
+xp = 5200

@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_ooeo1"]
+[ext_resource type="Resource" path="res://data/items/obdurite_bar.tres" id="2_yxwvg"]
+[ext_resource type="Resource" path="res://data/items/mainspring.tres" id="3_cndhu"]
+[ext_resource type="Resource" path="res://data/items/spinel.tres" id="4_cr4sg"]
+[ext_resource type="Resource" path="res://data/items/blast_plate.tres" id="5_v8xd8"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_0xgfp"]
+
+[sub_resource type="Resource" id="Resource_05aky"]
+script = ExtResource("1_ooeo1")
+item = ExtResource("2_yxwvg")
+count = 4
+
+[sub_resource type="Resource" id="Resource_gokwj"]
+script = ExtResource("1_ooeo1")
+item = ExtResource("3_cndhu")
+
+[sub_resource type="Resource" id="Resource_3cvfl"]
+script = ExtResource("1_ooeo1")
+item = ExtResource("4_cr4sg")
+
+[resource]
+script = ExtResource("6_0xgfp")
+id = &"brass_blast_plate"
+output = ExtResource("5_v8xd8")
+ingredients = Array[ExtResource("1_ooeo1")]([SubResource("Resource_05aky"), SubResource("Resource_gokwj"), SubResource("Resource_3cvfl")])
+gold_cost = 4400
+skill_level = 34
+xp = 4600

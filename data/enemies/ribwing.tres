@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Resource" path="res://data/loot_tables/ribwing.tres" id="1_kjlhq"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_x65lt"]
+[ext_resource type="Script" path="res://src/entities/enemies/enemy_data.gd" id="3_v3d5s"]
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="4_xcmiy"]
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="5_fm4nq"]
+
+[sub_resource type="Resource" id="Resource_ynx6g"]
+script = ExtResource("5_fm4nq")
+max_hp = 886
+attack = 46
+defense = 15
+move_speed = 84.0
+crit_chance = 0.0
+
+[resource]
+script = ExtResource("3_v3d5s")
+id = &"ribwing"
+display_name = "Ribwing"
+voice = &"bat"
+stats = SubResource("Resource_ynx6g")
+xp = 117
+skill_xp_scale = 0.14
+level = 29
+loot_table = ExtResource("1_kjlhq")
+gold_min = 24
+gold_max = 46
+gold_chance = 0.45
+aggro_range = 140.0
+leash_range = 270.0
+attack_range = 96.0
+attack_cooldown = 1.4

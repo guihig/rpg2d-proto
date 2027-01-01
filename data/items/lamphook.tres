@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_kjmdi"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_evnfh"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_rehjm"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_suykj"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pm65y"]
+atlas = ExtResource("2_evnfh")
+region = Rect2(32, 7296, 16, 16)
+
+[sub_resource type="Resource" id="Resource_tvqac"]
+script = ExtResource("3_rehjm")
+stat = &"attack"
+flat = 43.0
+
+[sub_resource type="Resource" id="Resource_gov5d"]
+script = ExtResource("3_rehjm")
+stat = &"crit_chance"
+flat = 0.05
+
+[sub_resource type="Resource" id="Resource_fgyke"]
+script = ExtResource("3_rehjm")
+stat = &"max_hp"
+flat = 26.0
+
+[resource]
+script = ExtResource("4_suykj")
+weapon_type = &"spear"
+modifiers = Array[ExtResource("3_rehjm")]([SubResource("Resource_tvqac"), SubResource("Resource_gov5d"), SubResource("Resource_fgyke")])
+affix_pool = ExtResource("1_kjmdi")
+tier = 4
+dropped_by = "the Unlit"
+id = &"lamphook"
+display_name = "Lamphook"
+icon = SubResource("AtlasTexture_pm65y")
+rarity = 3
+value = 600
+description = "Lowers the lamps on the long stair. Lifts other things, if they are close."

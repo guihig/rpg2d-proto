@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_uqxon"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_brqlc"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_rb3ln"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_oqbnt"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1ir3s"]
+atlas = ExtResource("2_brqlc")
+region = Rect2(352, 7600, 16, 16)
+
+[sub_resource type="Resource" id="Resource_6ltef"]
+script = ExtResource("3_rb3ln")
+stat = &"defense"
+flat = 14.0
+
+[sub_resource type="Resource" id="Resource_fh3m1"]
+script = ExtResource("3_rb3ln")
+stat = &"attack"
+flat = 8.0
+
+[sub_resource type="Resource" id="Resource_iy340"]
+script = ExtResource("3_rb3ln")
+stat = &"max_hp"
+flat = 19.0
+
+[resource]
+script = ExtResource("4_oqbnt")
+slot = 4
+modifiers = Array[ExtResource("3_rb3ln")]([SubResource("Resource_6ltef"), SubResource("Resource_fh3m1"), SubResource("Resource_iy340")])
+affix_pool = ExtResource("1_uqxon")
+look = &"kiterunner_mantle"
+tier = 6
+id = &"kiterunner_mantle"
+display_name = "Kiterunner's Mantle"
+icon = SubResource("AtlasTexture_1ir3s")
+rarity = 1
+value = 120
+description = "Kite silk, doubled. It snaps in the wind like a sail."

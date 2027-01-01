@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_ja1ny"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_1akvj"]
+[ext_resource type="Resource" path="res://data/items/boiler_draught.tres" id="3_pxrux"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="4_dypye"]
+
+[sub_resource type="Resource" id="Resource_nvhvb"]
+script = ExtResource("1_ja1ny")
+kind = 1
+target = &"kettleroot"
+count = 5
+label = "Kettleroot"
+
+[resource]
+script = ExtResource("4_dypye")
+id = &"vell_4_kettleroot"
+title = "Where the Ground Boils"
+giver = "Apothecary Vell"
+objectives = Array[ExtResource("1_ja1ny")]([SubResource("Resource_nvhvb")])
+requires = Array[StringName]([&"vell_3_oilthistle"])
+offer_lines = PackedStringArray("Up by the Boiler the ground is hot enough to brew in. Things grow there anyway.", "Kettleroot. Pull it up and the hole whistles. Pull it up quickly.", "Five. Herbalism 34. Wear the thick gloves. Wear two pairs.")
+reminder_lines = PackedStringArray("Five kettleroot, in the hot ground of Boilerheart.")
+complete_lines = PackedStringArray("Still warm. Hotter than last year\'s, too. ...Senna says everything up there is.")
+reward_gold = 1900
+reward_xp = 6200
+reward_items = Array[ExtResource("2_1akvj")]([ExtResource("3_pxrux"), ExtResource("3_pxrux")])
+reward_gear_tier = 5

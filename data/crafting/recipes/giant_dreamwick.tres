@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_act4x"]
+[ext_resource type="Resource" path="res://data/items/obdurite_bar.tres" id="2_ld3t6"]
+[ext_resource type="Resource" path="res://data/items/giant_bone.tres" id="3_km2r5"]
+[ext_resource type="Resource" path="res://data/items/skyiron_bar.tres" id="4_ne4bs"]
+[ext_resource type="Resource" path="res://data/items/dreamwick.tres" id="5_nqto6"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_o68y7"]
+
+[sub_resource type="Resource" id="Resource_utl4q"]
+script = ExtResource("1_act4x")
+item = ExtResource("2_ld3t6")
+count = 3
+
+[sub_resource type="Resource" id="Resource_uoki0"]
+script = ExtResource("1_act4x")
+item = ExtResource("3_km2r5")
+count = 6
+
+[sub_resource type="Resource" id="Resource_p6jov"]
+script = ExtResource("1_act4x")
+item = ExtResource("4_ne4bs")
+
+[resource]
+script = ExtResource("6_o68y7")
+id = &"giant_dreamwick"
+output = ExtResource("5_nqto6")
+ingredients = Array[ExtResource("1_act4x")]([SubResource("Resource_utl4q"), SubResource("Resource_uoki0"), SubResource("Resource_p6jov")])
+gold_cost = 3000
+skill_level = 35
+xp = 3600

@@ -1,0 +1,40 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_d1b4k"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_hul35"]
+[ext_resource type="Resource" path="res://data/items/steam_tonic.tres" id="3_w0l3e"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="4_w42q0"]
+
+[sub_resource type="Resource" id="Resource_v0tmk"]
+script = ExtResource("1_d1b4k")
+kind = 2
+target = &"foreman"
+label = "Reach the Foreman"
+
+[sub_resource type="Resource" id="Resource_hjntg"]
+script = ExtResource("1_d1b4k")
+target = &"riveter"
+count = 6
+label = "Riveters stopped"
+
+[sub_resource type="Resource" id="Resource_8xpam"]
+script = ExtResource("1_d1b4k")
+target = &"idle_colossus"
+count = 3
+label = "Idle colossi put down"
+
+[resource]
+script = ExtResource("4_w42q0")
+id = &"ibb_2_foreman"
+title = "The Foreman"
+giver = "Shiftworker Ibb"
+objectives = Array[ExtResource("1_d1b4k")]([SubResource("Resource_v0tmk"), SubResource("Resource_hjntg"), SubResource("Resource_8xpam")])
+requires = Array[StringName]([&"ibb_1_rustjacks"])
+offer_lines = PackedStringArray("There\'s a machine to the southeast the size of a hill. We call it the Foreman.", "It stopped mid-step. Grandmother said if you listened you could hear it counting.", "It\'s stopped counting. The big ones around it have started walking. See why.")
+reminder_lines = PackedStringArray("Southeast to the Foreman. Six riveters and three idle colossi.")
+complete_lines = PackedStringArray("Counting down? From what? ...To what? I think I\'d rather it was still counting up.")
+reward_gold = 2000
+reward_xp = 6600
+reward_items = Array[ExtResource("2_hul35")]([ExtResource("3_w0l3e")])
+reward_gear_rarity = 3
+reward_gear_tier = 5

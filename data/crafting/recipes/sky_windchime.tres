@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_o4e0a"]
+[ext_resource type="Resource" path="res://data/items/skyiron_bar.tres" id="2_ejbwp"]
+[ext_resource type="Resource" path="res://data/items/skystone.tres" id="3_w52mw"]
+[ext_resource type="Resource" path="res://data/items/obdurite_bar.tres" id="4_e4d73"]
+[ext_resource type="Resource" path="res://data/items/windchime.tres" id="5_erqmd"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_u5isa"]
+
+[sub_resource type="Resource" id="Resource_v00ud"]
+script = ExtResource("1_o4e0a")
+item = ExtResource("2_ejbwp")
+count = 3
+
+[sub_resource type="Resource" id="Resource_kw4ri"]
+script = ExtResource("1_o4e0a")
+item = ExtResource("3_w52mw")
+count = 4
+
+[sub_resource type="Resource" id="Resource_888iq"]
+script = ExtResource("1_o4e0a")
+item = ExtResource("4_e4d73")
+
+[resource]
+script = ExtResource("6_u5isa")
+id = &"sky_windchime"
+output = ExtResource("5_erqmd")
+ingredients = Array[ExtResource("1_o4e0a")]([SubResource("Resource_v00ud"), SubResource("Resource_kw4ri"), SubResource("Resource_888iq")])
+gold_cost = 5600
+skill_level = 40
+xp = 5800

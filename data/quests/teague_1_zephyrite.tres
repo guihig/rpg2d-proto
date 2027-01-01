@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_1abbt"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_sghle"]
+[ext_resource type="Resource" path="res://data/items/zephyrite_bar.tres" id="3_umlwg"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="4_ndxjh"]
+
+[sub_resource type="Resource" id="Resource_det3c"]
+script = ExtResource("1_1abbt")
+kind = 1
+target = &"zephyrite_ore"
+count = 6
+label = "Zephyrite ore"
+
+[resource]
+script = ExtResource("4_ndxjh")
+id = &"teague_1_zephyrite"
+title = "What the Wind Brings"
+giver = "Hal Teague"
+objectives = Array[ExtResource("1_1abbt")]([SubResource("Resource_det3c")])
+offer_lines = PackedStringArray("Down below you dig for iron. Up here the wind brings it, and leaves it in the rock.", "The best of it is zephyrite, on the Stair and above. It hums. Mining 43.", "Six chunks. Hold on to them in a gale; they\'d like to leave.")
+reminder_lines = PackedStringArray("Six zephyrite ore, from the veins of the Tempest Stair, Zenith and the Open Blue.")
+complete_lines = PackedStringArray("Hear it hum? That\'s a hammer\'s worth of song. I\'ll make you something that sings.")
+reward_gold = 2400
+reward_xp = 7600
+reward_items = Array[ExtResource("2_sghle")]([ExtResource("3_umlwg"), ExtResource("3_umlwg")])
+reward_gear_rarity = 3
+reward_gear_tier = 6

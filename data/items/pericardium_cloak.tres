@@ -1,0 +1,40 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_rjqfc"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_6sqo1"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_5obe1"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_n5g5k"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r4j8l"]
+atlas = ExtResource("2_6sqo1")
+region = Rect2(240, 4816, 16, 16)
+
+[sub_resource type="Resource" id="Resource_6wqnf"]
+script = ExtResource("3_5obe1")
+stat = &"defense"
+flat = 35.0
+
+[sub_resource type="Resource" id="Resource_frt2t"]
+script = ExtResource("3_5obe1")
+stat = &"max_hp"
+flat = 67.0
+
+[sub_resource type="Resource" id="Resource_n7lw5"]
+script = ExtResource("3_5obe1")
+stat = &"crit_chance"
+flat = 0.03
+
+[resource]
+script = ExtResource("4_n5g5k")
+slot = 6
+modifiers = Array[ExtResource("3_5obe1")]([SubResource("Resource_6wqnf"), SubResource("Resource_frt2t"), SubResource("Resource_n7lw5")])
+affix_pool = ExtResource("1_rjqfc")
+look = &"pericardium_cloak"
+tier = 5
+dropped_by = "the Stowaway"
+id = &"pericardium_cloak"
+display_name = "Pericardium Cloak"
+icon = SubResource("AtlasTexture_r4j8l")
+rarity = 3
+value = 750
+description = "A cut of the bag the heart sits in. Whatever it wraps, it keeps."

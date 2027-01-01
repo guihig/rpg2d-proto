@@ -2,19 +2,46 @@
 
 [ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="1_xggp2"]
 [ext_resource type="Resource" path="res://data/spells/family_portrait_ring.tres" id="2_njkol"]
-[ext_resource type="Resource" path="res://data/patterns/portrait_glare.tres" id="2_u6wxv"]
-[ext_resource type="Resource" path="res://data/loot_tables/family_portrait.tres" id="3_5lxj4"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_u6wxv"]
+[ext_resource type="Resource" path="res://data/patterns/portrait_glare.tres" id="3_5lxj4"]
 [ext_resource type="Resource" path="res://data/spells/family_portrait_hazard.tres" id="3_vxcvy"]
 [ext_resource type="Resource" path="res://data/spells/family_portrait_slam.tres" id="4_emi3c"]
-[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="4_njkol"]
+[ext_resource type="Resource" path="res://data/loot_tables/family_portrait.tres" id="4_njkol"]
 [ext_resource type="Resource" path="res://data/patterns/portrait_frame.tres" id="5_vxcvy"]
 [ext_resource type="Script" path="res://src/entities/enemies/boss/boss_data.gd" id="6_emi3c"]
+[ext_resource type="Resource" path="res://data/patterns/sig_family_portrait_wall.tres" id="6_xk17a"]
+[ext_resource type="Resource" path="res://data/patterns/sig_family_portrait_mines.tres" id="7_de4h1"]
 [ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="7_xk17a"]
+[ext_resource type="Resource" path="res://data/patterns/sig_family_portrait_lines.tres" id="8_v3vy3"]
+
+[sub_resource type="Resource" id="Resource_r4lk1"]
+script = ExtResource("1_xggp2")
+id = &"family_portrait_wall"
+display_name = "Gilded Frame"
+kind = 3
+cast_time = 0.7
+interruptible = false
+
+[sub_resource type="Resource" id="Resource_i6yi5"]
+script = ExtResource("1_xggp2")
+id = &"family_portrait_mines"
+display_name = "Watching Eyes"
+kind = 3
+cast_time = 0.7
+interruptible = false
+
+[sub_resource type="Resource" id="Resource_hid3j"]
+script = ExtResource("1_xggp2")
+id = &"family_portrait_lines"
+display_name = "Family Ranks"
+kind = 3
+cast_time = 0.7
+interruptible = false
 
 [sub_resource type="Resource" id="Resource_de4h1"]
 script = ExtResource("7_xk17a")
 max_hp = 38000
-attack = 9
+attack = 14
 defense = 14
 move_speed = 30.0
 crit_chance = 0.0
@@ -23,16 +50,28 @@ crit_chance = 0.0
 script = ExtResource("6_emi3c")
 title = "The Family Portrait"
 phase_thresholds = PackedFloat32Array(0.66, 0.33)
-phase_attacks = Array[PackedStringArray]([PackedStringArray("ring", "fan", "slam"), PackedStringArray("hazard", "fan", "ring", "slam", "charge"), PackedStringArray("hazard", "ring", "charge", "fan", "hazard", "slam")])
-phase_cooldowns = PackedFloat32Array(1.35, 1.1, 0.9)
+phase_attacks = Array[PackedStringArray]([PackedStringArray("ring", "wall", "fan", "slam"), PackedStringArray("hazard", "wall", "fan", "mines", "ring", "slam", "charge"), PackedStringArray("hazard", "wall", "ring", "mines", "charge", "lines", "fan", "hazard", "slam")])
+phase_cooldowns = PackedFloat32Array(0.972, 0.792, 0.648)
 phase_speed_bonus = PackedFloat32Array(0, 0.2, 0.4)
 casts = Dictionary[StringName, ExtResource("1_xggp2")]({
 &"hazard": ExtResource("3_vxcvy"),
+&"lines": SubResource("Resource_hid3j"),
+&"mines": SubResource("Resource_i6yi5"),
 &"ring": ExtResource("2_njkol"),
-&"slam": ExtResource("4_emi3c")
+&"slam": ExtResource("4_emi3c"),
+&"wall": SubResource("Resource_r4lk1")
 })
-fan_pattern = ExtResource("2_u6wxv")
+combo = PackedInt32Array(1, 2, 3)
+strafe = PackedFloat32Array(0, 0.45, 0.6)
+last_stand_below = 0.15
+armor_share = 0.5
+fan_pattern = ExtResource("3_5lxj4")
 ring_pattern = ExtResource("5_vxcvy")
+extra_patterns = Dictionary[StringName, ExtResource("2_u6wxv")]({
+&"lines": ExtResource("8_v3vy3"),
+&"mines": ExtResource("7_de4h1"),
+&"wall": ExtResource("6_xk17a")
+})
 slam_radius = 54.0
 slam_damage = 40
 slam_windup = 0.9
@@ -45,6 +84,7 @@ hazard_radius = 23.0
 hazard_lasts = 2.0
 hazard_slow = 0.35
 hazard_damage = 15
+hit_scale = 0.91
 hazard_spread = 74.0
 hazard_tint = Color(1, 0.78, 0.42, 1)
 id = &"family_portrait"
@@ -55,7 +95,7 @@ stats = SubResource("Resource_de4h1")
 xp = 1330
 skill_xp_scale = 0.25
 level = 24
-loot_table = ExtResource("3_5lxj4")
+loot_table = ExtResource("4_njkol")
 gold_min = 110
 gold_max = 190
 aggro_range = 400.0

@@ -5,14 +5,14 @@
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_u0e6w"]
 atlas = ExtResource("1_1uw1k")
-region = Rect2(192, 6416, 16, 16)
+region = Rect2(0, 6432, 16, 16)
 
 [resource]
 script = ExtResource("2_epljw")
 id = &"lampfish"
 display_name = "Lampfish"
 icon = SubResource("AtlasTexture_u0e6w")
-rarity = 2
+rarity = 1
 stack_size = 99
-value = 104
-description = "It came up to the lantern to ask if it was its mother."
+value = 140
+description = "It carries its own light. It will not share it."

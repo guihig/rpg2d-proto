@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ZoneData" format=3]
+
+[ext_resource type="Script" path="res://src/world/overworld/zone_data.gd" id="1_qu3fb"]
+
+[resource]
+script = ExtResource("1_qu3fb")
+id = &"heartpit"
+display_name = "Heartpit"
+hearts = PackedVector3Array(166, 62, 36, 192, 30, 32, 142, 88, 22, 194, -8, 20)
+label = Vector2i(176, 84)
+level_min = 37
+level_max = 40
+tint = Color(1, 0.8, 0.8, 1)
+fog = 0.24

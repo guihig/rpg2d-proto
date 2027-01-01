@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_et2cj"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_7vmdv"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_f8sbe"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_oku7j"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_te1h2"]
+atlas = ExtResource("2_7vmdv")
+region = Rect2(144, 7648, 16, 16)
+
+[sub_resource type="Resource" id="Resource_gsk5q"]
+script = ExtResource("3_f8sbe")
+stat = &"defense"
+flat = 36.0
+
+[sub_resource type="Resource" id="Resource_s85pl"]
+script = ExtResource("3_f8sbe")
+stat = &"attack"
+flat = 11.0
+
+[sub_resource type="Resource" id="Resource_34lrn"]
+script = ExtResource("3_f8sbe")
+stat = &"max_hp"
+flat = 36.0
+
+[resource]
+script = ExtResource("4_oku7j")
+slot = 4
+modifiers = Array[ExtResource("3_f8sbe")]([SubResource("Resource_gsk5q"), SubResource("Resource_s85pl"), SubResource("Resource_34lrn")])
+affix_pool = ExtResource("1_et2cj")
+look = &"firedoor_pauldrons"
+set_id = &"firedoor"
+tier = 5
+dropped_by = "the Bellows"
+id = &"firedoor_pauldrons"
+display_name = "Firedoor Pauldrons"
+icon = SubResource("AtlasTexture_te1h2")
+rarity = 3
+value = 750
+description = "Hinges and all. They swing open a little when you shrug."

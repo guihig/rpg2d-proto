@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="LootTable" format=3]
+
+[ext_resource type="Script" path="res://src/items/loot_entry.gd" id="1_tnwmu"]
+[ext_resource type="Resource" path="res://data/items/firedoor_helm.tres" id="2_tg61j"]
+[ext_resource type="Resource" path="res://data/items/smokeweave_mantle.tres" id="3_g0pq2"]
+[ext_resource type="Resource" path="res://data/items/stoking_poker.tres" id="4_eyejp"]
+[ext_resource type="Resource" path="res://data/items/damper_rod.tres" id="5_pqn5a"]
+[ext_resource type="Resource" path="res://data/items/boiler_bow.tres" id="6_l3r05"]
+[ext_resource type="Script" path="res://src/items/loot_table.gd" id="7_dmlce"]
+
+[sub_resource type="Resource" id="Resource_qsrfu"]
+script = ExtResource("1_tnwmu")
+item = ExtResource("2_tg61j")
+
+[sub_resource type="Resource" id="Resource_kob3j"]
+script = ExtResource("1_tnwmu")
+item = ExtResource("3_g0pq2")
+
+[sub_resource type="Resource" id="Resource_r3md5"]
+script = ExtResource("1_tnwmu")
+item = ExtResource("4_eyejp")
+
+[sub_resource type="Resource" id="Resource_qgsgl"]
+script = ExtResource("1_tnwmu")
+item = ExtResource("5_pqn5a")
+
+[sub_resource type="Resource" id="Resource_f7wo1"]
+script = ExtResource("1_tnwmu")
+item = ExtResource("6_l3r05")
+
+[resource]
+script = ExtResource("7_dmlce")
+personal = true
+entries = Array[ExtResource("1_tnwmu")]([SubResource("Resource_qsrfu"), SubResource("Resource_kob3j"), SubResource("Resource_r3md5"), SubResource("Resource_qgsgl"), SubResource("Resource_f7wo1")])

@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_ovtao"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_i5bmd"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_mso1q"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_ijsbn"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xkpgs"]
+atlas = ExtResource("2_i5bmd")
+region = Rect2(192, 7600, 16, 16)
+
+[sub_resource type="Resource" id="Resource_hxnyh"]
+script = ExtResource("3_mso1q")
+stat = &"defense"
+flat = 23.0
+
+[sub_resource type="Resource" id="Resource_bg5n0"]
+script = ExtResource("3_mso1q")
+stat = &"attack"
+flat = 5.0
+
+[resource]
+script = ExtResource("4_ijsbn")
+slot = 4
+modifiers = Array[ExtResource("3_mso1q")]([SubResource("Resource_hxnyh"), SubResource("Resource_bg5n0")])
+affix_pool = ExtResource("1_ovtao")
+look = &"gaugeplate_pauldrons"
+tier = 5
+id = &"gaugeplate_pauldrons"
+display_name = "Gaugeplate Pauldrons"
+icon = SubResource("AtlasTexture_xkpgs")
+rarity = 2
+value = 300
+description = "Brass, polished every morning by somebody who is no longer there."

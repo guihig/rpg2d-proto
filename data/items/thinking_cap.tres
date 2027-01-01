@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_3tubj"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_aunt8"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_heulg"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_j1ew1"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_313vb"]
+atlas = ExtResource("2_aunt8")
+region = Rect2(112, 6480, 16, 16)
+
+[sub_resource type="Resource" id="Resource_gke58"]
+script = ExtResource("3_heulg")
+stat = &"attack"
+flat = 74.0
+
+[sub_resource type="Resource" id="Resource_e6gxm"]
+script = ExtResource("3_heulg")
+stat = &"max_hp"
+flat = 75.0
+
+[sub_resource type="Resource" id="Resource_khsrv"]
+script = ExtResource("3_heulg")
+stat = &"defense"
+flat = 17.0
+
+[resource]
+script = ExtResource("4_j1ew1")
+weapon_type = &"hammer"
+modifiers = Array[ExtResource("3_heulg")]([SubResource("Resource_gke58"), SubResource("Resource_e6gxm"), SubResource("Resource_khsrv")])
+affix_pool = ExtResource("1_3tubj")
+tier = 5
+dropped_by = "the Iris"
+id = &"thinking_cap"
+display_name = "Thinking Cap"
+icon = SubResource("AtlasTexture_313vb")
+rarity = 3
+value = 750
+description = "A great hammer of skull bone. It was meant to be worn; it hits better."

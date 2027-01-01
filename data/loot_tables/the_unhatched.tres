@@ -1,0 +1,49 @@
+[gd_resource type="Resource" script_class="LootTable" format=3]
+
+[ext_resource type="Script" path="res://src/items/loot_entry.gd" id="1_8awuk"]
+[ext_resource type="Resource" path="res://data/items/lampwarden_plate.tres" id="2_d8wal"]
+[ext_resource type="Resource" path="res://data/items/lampwarden_boots.tres" id="3_kiywd"]
+[ext_resource type="Resource" path="res://data/items/dustweave_hood.tres" id="4_bswqy"]
+[ext_resource type="Resource" path="res://data/items/dustweave_robe.tres" id="5_bc2mn"]
+[ext_resource type="Resource" path="res://data/items/cocoon_staff.tres" id="6_ntlpb"]
+[ext_resource type="Resource" path="res://data/items/moth_totem.tres" id="7_4w8ij"]
+[ext_resource type="Resource" path="res://data/items/lamp_maul.tres" id="8_eudqe"]
+[ext_resource type="Resource" path="res://data/items/ember_wand.tres" id="9_uv63s"]
+[ext_resource type="Script" path="res://src/items/loot_table.gd" id="10_48u7c"]
+
+[sub_resource type="Resource" id="Resource_s2m3g"]
+script = ExtResource("1_8awuk")
+item = ExtResource("2_d8wal")
+
+[sub_resource type="Resource" id="Resource_kyftw"]
+script = ExtResource("1_8awuk")
+item = ExtResource("3_kiywd")
+
+[sub_resource type="Resource" id="Resource_dldx5"]
+script = ExtResource("1_8awuk")
+item = ExtResource("4_bswqy")
+
+[sub_resource type="Resource" id="Resource_tvu0i"]
+script = ExtResource("1_8awuk")
+item = ExtResource("5_bc2mn")
+
+[sub_resource type="Resource" id="Resource_o85ys"]
+script = ExtResource("1_8awuk")
+item = ExtResource("6_ntlpb")
+
+[sub_resource type="Resource" id="Resource_jehcg"]
+script = ExtResource("1_8awuk")
+item = ExtResource("7_4w8ij")
+
+[sub_resource type="Resource" id="Resource_6ib5x"]
+script = ExtResource("1_8awuk")
+item = ExtResource("8_eudqe")
+
+[sub_resource type="Resource" id="Resource_lltjf"]
+script = ExtResource("1_8awuk")
+item = ExtResource("9_uv63s")
+
+[resource]
+script = ExtResource("10_48u7c")
+personal = true
+entries = Array[ExtResource("1_8awuk")]([SubResource("Resource_s2m3g"), SubResource("Resource_kyftw"), SubResource("Resource_dldx5"), SubResource("Resource_tvu0i"), SubResource("Resource_o85ys"), SubResource("Resource_jehcg"), SubResource("Resource_6ib5x"), SubResource("Resource_lltjf")])

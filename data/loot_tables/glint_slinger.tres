@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="LootTable" format=3]
+
+[ext_resource type="Script" path="res://src/items/loot_entry.gd" id="1_oxydn"]
+[ext_resource type="Resource" path="res://data/loot_tables/potions_tide.tres" id="2_lmhfv"]
+[ext_resource type="Resource" path="res://data/loot_tables/gear_tide.tres" id="3_2q4x4"]
+[ext_resource type="Resource" path="res://data/items/sunglass_shard.tres" id="4_svf22"]
+[ext_resource type="Resource" path="res://data/items/sunsplinter.tres" id="5_syvt7"]
+[ext_resource type="Script" path="res://src/items/loot_table.gd" id="6_8ajvd"]
+
+[sub_resource type="Resource" id="Resource_w0dbv"]
+script = ExtResource("1_oxydn")
+sub_table = ExtResource("2_lmhfv")
+weight = 3
+
+[sub_resource type="Resource" id="Resource_0co1n"]
+script = ExtResource("1_oxydn")
+sub_table = ExtResource("3_2q4x4")
+weight = 3
+
+[sub_resource type="Resource" id="Resource_hktcw"]
+script = ExtResource("1_oxydn")
+item = ExtResource("4_svf22")
+max_count = 2
+
+[sub_resource type="Resource" id="Resource_4ujfu"]
+script = ExtResource("1_oxydn")
+item = ExtResource("5_syvt7")
+max_count = 2
+
+[resource]
+script = ExtResource("6_8ajvd")
+nothing_weight = 13
+entries = Array[ExtResource("1_oxydn")]([SubResource("Resource_w0dbv"), SubResource("Resource_0co1n"), SubResource("Resource_hktcw"), SubResource("Resource_4ujfu")])

@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_dx7cf"]
+[ext_resource type="Resource" path="res://data/items/obdurite_bar.tres" id="2_f36sd"]
+[ext_resource type="Resource" path="res://data/items/giant_bone.tres" id="3_iyf4c"]
+[ext_resource type="Resource" path="res://data/items/skyiron_bar.tres" id="4_mvs6k"]
+[ext_resource type="Resource" path="res://data/items/marrow_staff.tres" id="5_c7y3y"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_iwhc2"]
+
+[sub_resource type="Resource" id="Resource_igokh"]
+script = ExtResource("1_dx7cf")
+item = ExtResource("2_f36sd")
+count = 3
+
+[sub_resource type="Resource" id="Resource_q2n18"]
+script = ExtResource("1_dx7cf")
+item = ExtResource("3_iyf4c")
+count = 6
+
+[sub_resource type="Resource" id="Resource_ylkbt"]
+script = ExtResource("1_dx7cf")
+item = ExtResource("4_mvs6k")
+
+[resource]
+script = ExtResource("6_iwhc2")
+id = &"giant_marrow_staff"
+output = ExtResource("5_c7y3y")
+ingredients = Array[ExtResource("1_dx7cf")]([SubResource("Resource_igokh"), SubResource("Resource_q2n18"), SubResource("Resource_ylkbt")])
+gold_cost = 3000
+skill_level = 35
+xp = 3600

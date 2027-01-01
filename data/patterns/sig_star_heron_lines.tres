@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="BulletPattern" format=3]
+
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="1_sa2dq"]
+
+[resource]
+script = ExtResource("1_sa2dq")
+count = 7
+spread_degrees = 60.0
+speed = 165.6
+damage = 14
+waves = 2
+wave_delay = 0.45
+lifetime = 3.2
+look = &"feather"
+windup = 0.0
+sturdy = true
+layers = 4
+layer_speed = 0.78

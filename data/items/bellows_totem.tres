@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_7a60e"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_qf283"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_ksiqm"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_00qoi"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_luls5"]
+atlas = ExtResource("2_qf283")
+region = Rect2(96, 8048, 16, 16)
+
+[sub_resource type="Resource" id="Resource_5c31u"]
+script = ExtResource("3_ksiqm")
+stat = &"magic"
+flat = 66.0
+
+[sub_resource type="Resource" id="Resource_qyh76"]
+script = ExtResource("3_ksiqm")
+stat = &"defense"
+flat = 25.0
+
+[sub_resource type="Resource" id="Resource_pajic"]
+script = ExtResource("3_ksiqm")
+stat = &"max_hp"
+flat = 53.0
+
+[resource]
+script = ExtResource("4_00qoi")
+weapon_type = &"totem"
+modifiers = Array[ExtResource("3_ksiqm")]([SubResource("Resource_5c31u"), SubResource("Resource_qyh76"), SubResource("Resource_pajic")])
+affix_pool = ExtResource("1_7a60e")
+tier = 5
+dropped_by = "the Flue Wyrm"
+id = &"bellows_totem"
+display_name = "Bellows Totem"
+icon = SubResource("AtlasTexture_luls5")
+rarity = 3
+value = 750
+description = "A little pair of bellows on a stick. The spirits come when it breathes."

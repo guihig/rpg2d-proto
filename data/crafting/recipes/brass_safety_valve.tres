@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_6ddsm"]
+[ext_resource type="Resource" path="res://data/items/obdurite_bar.tres" id="2_yjasv"]
+[ext_resource type="Resource" path="res://data/items/mainspring.tres" id="3_oc8p8"]
+[ext_resource type="Resource" path="res://data/items/spinel.tres" id="4_b7blj"]
+[ext_resource type="Resource" path="res://data/items/safety_valve.tres" id="5_ra34v"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_x7b0c"]
+
+[sub_resource type="Resource" id="Resource_cp1el"]
+script = ExtResource("1_6ddsm")
+item = ExtResource("2_yjasv")
+count = 4
+
+[sub_resource type="Resource" id="Resource_u610m"]
+script = ExtResource("1_6ddsm")
+item = ExtResource("3_oc8p8")
+
+[sub_resource type="Resource" id="Resource_30sgj"]
+script = ExtResource("1_6ddsm")
+item = ExtResource("4_b7blj")
+
+[resource]
+script = ExtResource("6_x7b0c")
+id = &"brass_safety_valve"
+output = ExtResource("5_ra34v")
+ingredients = Array[ExtResource("1_6ddsm")]([SubResource("Resource_cp1el"), SubResource("Resource_u610m"), SubResource("Resource_30sgj")])
+gold_cost = 4400
+skill_level = 34
+xp = 4600

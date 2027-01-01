@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_w580q"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_ohm10"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="3_l7duu"]
+
+[sub_resource type="Resource" id="Resource_0kdxu"]
+script = ExtResource("1_w580q")
+target = &"silk_cocoon"
+count = 4
+label = "Silk cocoons cut open"
+
+[sub_resource type="Resource" id="Resource_j5c7s"]
+script = ExtResource("1_w580q")
+target = &"glowgrub"
+count = 10
+label = "Glowgrubs kept off the wicks"
+
+[resource]
+script = ExtResource("3_l7duu")
+id = &"chrysalis_1_cocoons"
+title = "Too Many Wings"
+giver = "Wickmistress Orla Snuff"
+objectives = Array[ExtResource("1_w580q")]([SubResource("Resource_0kdxu"), SubResource("Resource_j5c7s")])
+offer_lines = PackedStringArray("Come in, come in, and shut the silk behind you. Every draught is a candle lost.", "The moths are laying faster than we can trim. Cocoons in the lofts, in the halls, in my bed.", "And what hatches eats light. Cut open four. Keep the grubs off our wicks, ten will do.")
+reminder_lines = PackedStringArray("The cocoons are in the Spinning Rooms, west, and on the Soft Floor.", "Cut them while they\'re cold.")
+complete_lines = PackedStringArray("Ten! You\'ll have them writing songs about you. Well. They\'d eat the paper first.")
+reward_gold = 1150
+reward_xp = 3900
+reward_gear_rarity = 2
+reward_gear_tier = 4

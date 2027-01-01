@@ -1,13 +1,40 @@
 [gd_resource type="Resource" script_class="BossData" format=3]
 
+[ext_resource type="Resource" path="res://data/gathering/body_gnawjaw.tres" id="1_5vi7s"]
 [ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="1_7g6s5"]
-[ext_resource type="Resource" path="res://data/gathering/body_gnawjaw.tres" id="1_76c4j"]
 [ext_resource type="Resource" path="res://data/spells/gnawjaw_slam.tres" id="2_76c4j"]
-[ext_resource type="Resource" path="res://data/patterns/gnawjaw_dirt.tres" id="2_cjvem"]
-[ext_resource type="Resource" path="res://data/loot_tables/gnawjaw.tres" id="3_76c4j"]
-[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="4_fb4e7"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_cjvem"]
+[ext_resource type="Resource" path="res://data/patterns/gnawjaw_dirt.tres" id="3_76c4j"]
+[ext_resource type="Resource" path="res://data/loot_tables/gnawjaw.tres" id="4_fb4e7"]
+[ext_resource type="Resource" path="res://data/patterns/sig_gnawjaw_leap.tres" id="4_n8lc5"]
+[ext_resource type="Resource" path="res://data/patterns/sig_gnawjaw_volley.tres" id="5_5vi7s"]
 [ext_resource type="Script" path="res://src/entities/enemies/boss/boss_data.gd" id="5_n8lc5"]
 [ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="6_5vi7s"]
+[ext_resource type="Resource" path="res://data/patterns/sig_gnawjaw_lines.tres" id="6_523sc"]
+
+[sub_resource type="Resource" id="Resource_qc310"]
+script = ExtResource("1_7g6s5")
+id = &"gnawjaw_leap"
+display_name = "Pounce"
+kind = 3
+cast_time = 0.7
+interruptible = false
+
+[sub_resource type="Resource" id="Resource_8ojrc"]
+script = ExtResource("1_7g6s5")
+id = &"gnawjaw_lines"
+display_name = "Gnawing Ranks"
+kind = 3
+cast_time = 0.7
+interruptible = false
+
+[sub_resource type="Resource" id="Resource_2s0p2"]
+script = ExtResource("1_7g6s5")
+id = &"gnawjaw_volley"
+display_name = "Snapping Spit"
+kind = 3
+cast_time = 0.7
+interruptible = false
 
 [sub_resource type="Resource" id="Resource_523sc"]
 script = ExtResource("6_5vi7s")
@@ -21,13 +48,25 @@ crit_chance = 0.0
 script = ExtResource("5_n8lc5")
 title = "Gnawjaw"
 phase_thresholds = PackedFloat32Array(0.5)
-phase_attacks = Array[PackedStringArray]([PackedStringArray("charge", "fan", "charge", "slam"), PackedStringArray("charge", "charge", "hazard", "slam", "summon", "charge")])
-phase_cooldowns = PackedFloat32Array(1.5, 1.1)
+phase_attacks = Array[PackedStringArray]([PackedStringArray("charge", "leap", "fan", "charge", "slam"), PackedStringArray("charge", "leap", "charge", "volley", "hazard", "lines", "slam", "summon", "charge")])
+phase_cooldowns = PackedFloat32Array(1.08, 0.792)
 phase_speed_bonus = PackedFloat32Array(0, 0.3)
 casts = Dictionary[StringName, ExtResource("1_7g6s5")]({
-&"slam": ExtResource("2_76c4j")
+&"leap": SubResource("Resource_qc310"),
+&"lines": SubResource("Resource_8ojrc"),
+&"slam": ExtResource("2_76c4j"),
+&"volley": SubResource("Resource_2s0p2")
 })
-fan_pattern = ExtResource("2_cjvem")
+combo = PackedInt32Array(1, 2, 3)
+strafe = PackedFloat32Array(0, 0.45, 0.6)
+last_stand_below = 0.15
+armor_share = 0.5
+fan_pattern = ExtResource("3_76c4j")
+extra_patterns = Dictionary[StringName, ExtResource("2_cjvem")]({
+&"leap": ExtResource("4_n8lc5"),
+&"lines": ExtResource("6_523sc"),
+&"volley": ExtResource("5_5vi7s")
+})
 slam_radius = 38.0
 slam_damage = 5
 slam_windup = 0.9
@@ -40,6 +79,7 @@ max_adds = 2
 hazard_radius = 18.0
 hazard_delay = 1.1
 hazard_damage = 4
+hit_scale = 0.5950000000000001
 hazard_region = Rect2(224, 1216, 32, 32)
 hazard_falls = true
 id = &"gnawjaw"
@@ -48,9 +88,9 @@ stats = SubResource("Resource_523sc")
 xp = 40
 skill_xp_scale = 0.25
 level = 3
-loot_table = ExtResource("3_76c4j")
+loot_table = ExtResource("4_fb4e7")
 gold_min = 20
 gold_max = 40
-carcass = ExtResource("1_76c4j")
+carcass = ExtResource("1_5vi7s")
 aggro_range = 400.0
 leash_range = 9999.0

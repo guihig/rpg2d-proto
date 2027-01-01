@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_phq1a"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_f2ebl"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_x3d1i"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_784ld"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o0255"]
+atlas = ExtResource("2_f2ebl")
+region = Rect2(64, 3184, 16, 16)
+
+[sub_resource type="Resource" id="Resource_wr8j7"]
+script = ExtResource("3_x3d1i")
+stat = &"magic"
+flat = 67.0
+
+[sub_resource type="Resource" id="Resource_bcyiw"]
+script = ExtResource("3_x3d1i")
+stat = &"max_mp"
+flat = 48.0
+
+[sub_resource type="Resource" id="Resource_5m1o8"]
+script = ExtResource("3_x3d1i")
+stat = &"crit_chance"
+flat = 0.05
+
+[resource]
+script = ExtResource("4_784ld")
+weapon_type = &"rod"
+modifiers = Array[ExtResource("3_x3d1i")]([SubResource("Resource_wr8j7"), SubResource("Resource_bcyiw"), SubResource("Resource_5m1o8")])
+affix_pool = ExtResource("1_phq1a")
+tier = 5
+dropped_by = "the Old Nightmare"
+id = &"dreaming_rod"
+display_name = "Dreaming Rod"
+icon = SubResource("AtlasTexture_o0255")
+rarity = 3
+value = 750
+description = "Soft bone. Hold it while you sleep and you wake up knowing the spell."

@@ -2,19 +2,46 @@
 
 [ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="1_dxy21"]
 [ext_resource type="Resource" path="res://data/spells/glasswright_ring.tres" id="2_424b8"]
-[ext_resource type="Resource" path="res://data/patterns/glass_shards.tres" id="2_u7jq8"]
-[ext_resource type="Resource" path="res://data/loot_tables/glasswright.tres" id="3_424b8"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_u7jq8"]
+[ext_resource type="Resource" path="res://data/patterns/glass_shards.tres" id="3_424b8"]
 [ext_resource type="Resource" path="res://data/spells/glasswright_spiral.tres" id="3_bpwkr"]
-[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="4_bpwkr"]
+[ext_resource type="Resource" path="res://data/loot_tables/glasswright.tres" id="4_bpwkr"]
 [ext_resource type="Resource" path="res://data/patterns/glass_burst.tres" id="5_6oqyh"]
+[ext_resource type="Resource" path="res://data/patterns/sig_glasswright_mines.tres" id="5_65fyj"]
+[ext_resource type="Resource" path="res://data/patterns/sig_glasswright_wall.tres" id="6_1i1gj"]
 [ext_resource type="Script" path="res://src/entities/enemies/boss/boss_data.gd" id="6_65fyj"]
 [ext_resource type="Resource" path="res://data/patterns/glass_spiral.tres" id="7_1i1gj"]
+[ext_resource type="Resource" path="res://data/patterns/sig_glasswright_bloom.tres" id="7_2tm7n"]
 [ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="8_2tm7n"]
+
+[sub_resource type="Resource" id="Resource_c87et"]
+script = ExtResource("1_dxy21")
+id = &"glasswright_mines"
+display_name = "Hung Glass"
+kind = 3
+cast_time = 0.7
+interruptible = false
+
+[sub_resource type="Resource" id="Resource_inr3l"]
+script = ExtResource("1_dxy21")
+id = &"glasswright_wall"
+display_name = "Glass Ring"
+kind = 3
+cast_time = 0.7
+interruptible = false
+
+[sub_resource type="Resource" id="Resource_bv0i6"]
+script = ExtResource("1_dxy21")
+id = &"glasswright_bloom"
+display_name = "Shatter Burst"
+kind = 3
+cast_time = 0.7
+interruptible = false
 
 [sub_resource type="Resource" id="Resource_ttj6k"]
 script = ExtResource("8_2tm7n")
 max_hp = 9600
-attack = 6
+attack = 8
 defense = 7
 move_speed = 30.0
 crit_chance = 0.0
@@ -23,20 +50,33 @@ crit_chance = 0.0
 script = ExtResource("6_65fyj")
 title = "The Glasswright"
 phase_thresholds = PackedFloat32Array(0.66, 0.33)
-phase_attacks = Array[PackedStringArray]([PackedStringArray("fan", "ring", "blink", "fan"), PackedStringArray("blink", "fan", "hazard", "spiral", "fan"), PackedStringArray("blink", "spiral", "hazard", "blink", "ring", "fan")])
-phase_cooldowns = PackedFloat32Array(1.15, 0.95, 0.75)
+phase_attacks = Array[PackedStringArray]([PackedStringArray("fan", "mines", "ring", "blink", "fan"), PackedStringArray("blink", "mines", "fan", "wall", "hazard", "spiral", "fan"), PackedStringArray("blink", "mines", "spiral", "wall", "hazard", "bloom", "blink", "ring", "fan")])
+phase_cooldowns = PackedFloat32Array(0.828, 0.684, 0.54)
 phase_speed_bonus = PackedFloat32Array(0, 0, 0.2)
 casts = Dictionary[StringName, ExtResource("1_dxy21")]({
+&"bloom": SubResource("Resource_bv0i6"),
+&"mines": SubResource("Resource_c87et"),
 &"ring": ExtResource("2_424b8"),
-&"spiral": ExtResource("3_bpwkr")
+&"spiral": ExtResource("3_bpwkr"),
+&"wall": SubResource("Resource_inr3l")
 })
-fan_pattern = ExtResource("2_u7jq8")
+combo = PackedInt32Array(1, 2, 3)
+strafe = PackedFloat32Array(0, 0.45, 0.6)
+last_stand_below = 0.15
+armor_share = 0.5
+fan_pattern = ExtResource("3_424b8")
 ring_pattern = ExtResource("5_6oqyh")
 spiral_pattern = ExtResource("7_1i1gj")
+extra_patterns = Dictionary[StringName, ExtResource("2_u7jq8")]({
+&"bloom": ExtResource("7_2tm7n"),
+&"mines": ExtResource("5_65fyj"),
+&"wall": ExtResource("6_1i1gj")
+})
 hazard_count = 5
 hazard_radius = 23.0
 hazard_lasts = 3.5
 hazard_damage = 11
+hit_scale = 0.745
 hazard_spread = 74.0
 hazard_tint = Color(1, 0.5, 0.25, 1)
 blink_distance = 95.0
@@ -48,7 +88,7 @@ stats = SubResource("Resource_ttj6k")
 xp = 560
 skill_xp_scale = 0.25
 level = 13
-loot_table = ExtResource("3_424b8")
+loot_table = ExtResource("4_bpwkr")
 gold_min = 60
 gold_max = 110
 aggro_range = 400.0

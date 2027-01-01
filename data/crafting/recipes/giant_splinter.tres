@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_twn06"]
+[ext_resource type="Resource" path="res://data/items/obdurite_bar.tres" id="2_p6u0r"]
+[ext_resource type="Resource" path="res://data/items/giant_bone.tres" id="3_rtvda"]
+[ext_resource type="Resource" path="res://data/items/skyiron_bar.tres" id="4_cqp2o"]
+[ext_resource type="Resource" path="res://data/items/splinter.tres" id="5_kw1j8"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_k5cmv"]
+
+[sub_resource type="Resource" id="Resource_a86fn"]
+script = ExtResource("1_twn06")
+item = ExtResource("2_p6u0r")
+count = 3
+
+[sub_resource type="Resource" id="Resource_a6u0f"]
+script = ExtResource("1_twn06")
+item = ExtResource("3_rtvda")
+count = 6
+
+[sub_resource type="Resource" id="Resource_1a0kj"]
+script = ExtResource("1_twn06")
+item = ExtResource("4_cqp2o")
+
+[resource]
+script = ExtResource("6_k5cmv")
+id = &"giant_splinter"
+output = ExtResource("5_kw1j8")
+ingredients = Array[ExtResource("1_twn06")]([SubResource("Resource_a86fn"), SubResource("Resource_a6u0f"), SubResource("Resource_1a0kj")])
+gold_cost = 3000
+skill_level = 35
+xp = 3600

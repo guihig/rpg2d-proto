@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_pv3cv"]
+[ext_resource type="Resource" path="res://data/items/obdurite_bar.tres" id="2_nurf1"]
+[ext_resource type="Resource" path="res://data/items/soot_hound_hide.tres" id="3_whe7i"]
+[ext_resource type="Resource" path="res://data/items/spinel.tres" id="4_nbhn4"]
+[ext_resource type="Resource" path="res://data/items/obdurite_knife.tres" id="5_8bhkt"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_yi0rl"]
+
+[sub_resource type="Resource" id="Resource_xi7tq"]
+script = ExtResource("1_pv3cv")
+item = ExtResource("2_nurf1")
+count = 2
+
+[sub_resource type="Resource" id="Resource_1bgqs"]
+script = ExtResource("1_pv3cv")
+item = ExtResource("3_whe7i")
+count = 3
+
+[sub_resource type="Resource" id="Resource_iw7ae"]
+script = ExtResource("1_pv3cv")
+item = ExtResource("4_nbhn4")
+
+[resource]
+script = ExtResource("6_yi0rl")
+id = &"brass_obdurite_knife"
+output = ExtResource("5_8bhkt")
+ingredients = Array[ExtResource("1_pv3cv")]([SubResource("Resource_xi7tq"), SubResource("Resource_1bgqs"), SubResource("Resource_iw7ae")])
+gold_cost = 3400
+skill_level = 34
+xp = 3000

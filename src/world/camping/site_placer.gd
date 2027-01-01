@@ -103,6 +103,6 @@ func _draw() -> void:
 		var corner: Vector2 = picture_at - Vector2(size.x / 2.0, size.y)
 		top = minf(top, corner.y)
 		draw_texture(picture, corner.round(), Color(color.lerp(Color.WHITE, 0.6), 0.75))
-	var text: String = "E: %s" % verb if fits() else _why
+	var text: String = "%s: %s" % [InputNames.of(&"interact"), verb] if fits() else _why
 	var above: Vector2 = Vector2(ground.get_center().x, top - 5).round()
 	PixelText.draw(self, above, text, color, PixelText.Align.CENTER)

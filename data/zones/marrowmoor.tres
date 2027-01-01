@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ZoneData" format=3]
+
+[ext_resource type="Script" path="res://src/world/overworld/zone_data.gd" id="1_deq3e"]
+
+[resource]
+script = ExtResource("1_deq3e")
+id = &"marrowmoor"
+display_name = "Marrowmoor"
+hearts = PackedVector3Array(40, 70, 36, 84, 84, 34, 14, 92, 22)
+label = Vector2i(62, 100)
+level_min = 31
+level_max = 34
+tint = Color(0.94, 0.84, 0.88, 1)
+fog = 0.32

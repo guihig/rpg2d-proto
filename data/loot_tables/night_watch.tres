@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="LootTable" format=3]
+
+[ext_resource type="Script" path="res://src/items/loot_entry.gd" id="1_gtegv"]
+[ext_resource type="Resource" path="res://data/items/beaconguard_greaves.tres" id="2_miv6p"]
+[ext_resource type="Resource" path="res://data/items/lampblack_leggings.tres" id="3_pupbw"]
+[ext_resource type="Resource" path="res://data/items/wickweave_leggings.tres" id="4_heuj8"]
+[ext_resource type="Resource" path="res://data/items/keepers_blade.tres" id="5_ehnbo"]
+[ext_resource type="Resource" path="res://data/items/lightkeeper_rod.tres" id="6_hn4bj"]
+[ext_resource type="Resource" path="res://data/items/shutter_crossbow.tres" id="7_3f21v"]
+[ext_resource type="Script" path="res://src/items/loot_table.gd" id="8_xj5fi"]
+
+[sub_resource type="Resource" id="Resource_4sy18"]
+script = ExtResource("1_gtegv")
+item = ExtResource("2_miv6p")
+
+[sub_resource type="Resource" id="Resource_fir2b"]
+script = ExtResource("1_gtegv")
+item = ExtResource("3_pupbw")
+
+[sub_resource type="Resource" id="Resource_vj80y"]
+script = ExtResource("1_gtegv")
+item = ExtResource("4_heuj8")
+
+[sub_resource type="Resource" id="Resource_e8pfh"]
+script = ExtResource("1_gtegv")
+item = ExtResource("5_ehnbo")
+
+[sub_resource type="Resource" id="Resource_y5rnx"]
+script = ExtResource("1_gtegv")
+item = ExtResource("6_hn4bj")
+
+[sub_resource type="Resource" id="Resource_xog7u"]
+script = ExtResource("1_gtegv")
+item = ExtResource("7_3f21v")
+
+[resource]
+script = ExtResource("8_xj5fi")
+personal = true
+entries = Array[ExtResource("1_gtegv")]([SubResource("Resource_4sy18"), SubResource("Resource_fir2b"), SubResource("Resource_vj80y"), SubResource("Resource_e8pfh"), SubResource("Resource_y5rnx"), SubResource("Resource_xog7u")])

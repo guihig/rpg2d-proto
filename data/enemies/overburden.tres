@@ -1,14 +1,41 @@
 [gd_resource type="Resource" script_class="BossData" format=3]
 
 [ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="1_fv43c"]
-[ext_resource type="Resource" path="res://data/patterns/overburden_fan.tres" id="2_fucv3"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_fucv3"]
 [ext_resource type="Resource" path="res://data/spells/overburden_hazard.tres" id="2_i5gex"]
-[ext_resource type="Resource" path="res://data/loot_tables/overburden.tres" id="3_i5gex"]
+[ext_resource type="Resource" path="res://data/patterns/overburden_fan.tres" id="3_i5gex"]
 [ext_resource type="Resource" path="res://data/spells/overburden_slam.tres" id="3_isspo"]
-[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="4_isspo"]
+[ext_resource type="Resource" path="res://data/loot_tables/overburden.tres" id="4_isspo"]
+[ext_resource type="Resource" path="res://data/patterns/sig_overburden_leap.tres" id="5_3limr"]
 [ext_resource type="Resource" path="res://data/patterns/overburden_ring.tres" id="5_717ur"]
 [ext_resource type="Script" path="res://src/entities/enemies/boss/boss_data.gd" id="6_3limr"]
+[ext_resource type="Resource" path="res://data/patterns/sig_overburden_wall.tres" id="6_jq7h1"]
 [ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="7_jq7h1"]
+[ext_resource type="Resource" path="res://data/patterns/sig_overburden_bloom.tres" id="7_wlalx"]
+
+[sub_resource type="Resource" id="Resource_pho2n"]
+script = ExtResource("1_fv43c")
+id = &"overburden_leap"
+display_name = "Rockfall"
+kind = 3
+cast_time = 0.7
+interruptible = false
+
+[sub_resource type="Resource" id="Resource_pbqgh"]
+script = ExtResource("1_fv43c")
+id = &"overburden_wall"
+display_name = "Cave Ring"
+kind = 3
+cast_time = 0.7
+interruptible = false
+
+[sub_resource type="Resource" id="Resource_kvb42"]
+script = ExtResource("1_fv43c")
+id = &"overburden_bloom"
+display_name = "Boulder Burst"
+kind = 3
+cast_time = 0.7
+interruptible = false
 
 [sub_resource type="Resource" id="Resource_wlalx"]
 script = ExtResource("7_jq7h1")
@@ -22,15 +49,27 @@ crit_chance = 0.0
 script = ExtResource("6_3limr")
 title = "The Overburden"
 phase_thresholds = PackedFloat32Array(0.6, 0.25)
-phase_attacks = Array[PackedStringArray]([PackedStringArray("slam", "fan", "hazard", "slam"), PackedStringArray("hazard", "ring", "slam", "summon", "fan"), PackedStringArray("hazard", "slam", "ring", "hazard", "charge")])
-phase_cooldowns = PackedFloat32Array(1.5, 1.2, 0.95)
+phase_attacks = Array[PackedStringArray]([PackedStringArray("slam", "leap", "fan", "hazard", "slam"), PackedStringArray("hazard", "leap", "ring", "wall", "slam", "summon", "fan"), PackedStringArray("hazard", "leap", "slam", "wall", "ring", "bloom", "hazard", "charge")])
+phase_cooldowns = PackedFloat32Array(1.08, 0.864, 0.684)
 phase_speed_bonus = PackedFloat32Array(0, 0.15, 0.4)
 casts = Dictionary[StringName, ExtResource("1_fv43c")]({
+&"bloom": SubResource("Resource_kvb42"),
 &"hazard": ExtResource("2_i5gex"),
-&"slam": ExtResource("3_isspo")
+&"leap": SubResource("Resource_pho2n"),
+&"slam": ExtResource("3_isspo"),
+&"wall": SubResource("Resource_pbqgh")
 })
-fan_pattern = ExtResource("2_fucv3")
+combo = PackedInt32Array(1, 2, 3)
+strafe = PackedFloat32Array(0, 0.45, 0.6)
+last_stand_below = 0.15
+armor_share = 0.5
+fan_pattern = ExtResource("3_i5gex")
 ring_pattern = ExtResource("5_717ur")
+extra_patterns = Dictionary[StringName, ExtResource("2_fucv3")]({
+&"bloom": ExtResource("7_wlalx"),
+&"leap": ExtResource("5_3limr"),
+&"wall": ExtResource("6_jq7h1")
+})
 slam_radius = 48.0
 slam_damage = 6
 slam_windup = 0.95
@@ -42,6 +81,7 @@ max_adds = 2
 hazard_count = 5
 hazard_radius = 19.0
 hazard_delay = 1.1
+hit_scale = 0.61
 hazard_spread = 70.0
 hazard_region = Rect2(224, 1216, 32, 32)
 hazard_falls = true
@@ -53,7 +93,7 @@ stats = SubResource("Resource_wlalx")
 xp = 80
 skill_xp_scale = 0.25
 level = 4
-loot_table = ExtResource("3_i5gex")
+loot_table = ExtResource("4_isspo")
 gold_min = 30
 gold_max = 50
 aggro_range = 400.0

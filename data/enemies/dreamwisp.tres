@@ -1,0 +1,37 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Resource" path="res://data/loot_tables/dreamwisp.tres" id="1_earau"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_4ol2s"]
+[ext_resource type="Resource" path="res://data/patterns/wisp_drift.tres" id="3_4ol2s"]
+[ext_resource type="Script" path="res://src/entities/enemies/enemy_data.gd" id="3_ap8k2"]
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="4_236vf"]
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="5_y3mje"]
+
+[sub_resource type="Resource" id="Resource_qguct"]
+script = ExtResource("5_y3mje")
+max_hp = 1125
+attack = 23
+defense = 11
+move_speed = 56.0
+crit_chance = 0.0
+
+[resource]
+script = ExtResource("3_ap8k2")
+id = &"dreamwisp"
+display_name = "Dreamwisp"
+roles = 2
+voice = &"spirit"
+stats = SubResource("Resource_qguct")
+xp = 144
+skill_xp_scale = 0.12
+level = 32
+loot_table = ExtResource("1_earau")
+gold_min = 30
+gold_max = 54
+gold_chance = 0.45
+aggro_range = 165.0
+leash_range = 275.0
+attack_range = 148.0
+attack_cooldown = 1.5
+preferred_distance = 100.0
+patterns = Array[ExtResource("2_4ol2s")]([ExtResource("3_4ol2s")])

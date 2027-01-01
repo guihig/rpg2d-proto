@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="GatherData" format=3]
+
+[ext_resource type="Resource" path="res://data/items/heartroot.tres" id="1_7j7ot"]
+[ext_resource type="Resource" path="res://data/items/seed_heartroot.tres" id="1_j7svk"]
+[ext_resource type="Script" path="res://src/items/gathering/gather_data.gd" id="2_j7svk"]
+
+[resource]
+script = ExtResource("2_j7svk")
+id = &"heartroot"
+display_name = "Heartroot"
+verb = "Pull up"
+item = ExtResource("1_7j7ot")
+skill_level = 37
+xp = 740
+gem = ExtResource("1_j7svk")
+gem_chance = 0.12
+region = Rect2(48, 2960, 16, 16)
+spent_region = Rect2(176, 480, 16, 16)

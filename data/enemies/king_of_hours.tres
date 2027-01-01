@@ -1,22 +1,49 @@
 [gd_resource type="Resource" script_class="BossData" format=3]
 
 [ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="1_xdiua"]
-[ext_resource type="Resource" path="res://data/patterns/king_minutes.tres" id="2_etnnr"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_etnnr"]
 [ext_resource type="Resource" path="res://data/spells/king_of_hours_ring.tres" id="2_mtcxm"]
 [ext_resource type="Resource" path="res://data/spells/king_of_hours_spiral.tres" id="3_ln52b"]
-[ext_resource type="Resource" path="res://data/loot_tables/king_of_hours.tres" id="3_ycx2e"]
+[ext_resource type="Resource" path="res://data/patterns/king_minutes.tres" id="3_ycx2e"]
 [ext_resource type="Resource" path="res://data/spells/king_of_hours_hazard.tres" id="4_hkdaj"]
-[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="4_y3qul"]
+[ext_resource type="Resource" path="res://data/loot_tables/king_of_hours.tres" id="4_y3qul"]
 [ext_resource type="Resource" path="res://data/patterns/king_dial.tres" id="5_mtcxm"]
 [ext_resource type="Resource" path="res://data/spells/king_of_hours_slam.tres" id="5_r6hfu"]
 [ext_resource type="Script" path="res://src/entities/enemies/boss/boss_data.gd" id="6_ln52b"]
 [ext_resource type="Resource" path="res://data/patterns/king_hands.tres" id="7_hkdaj"]
+[ext_resource type="Resource" path="res://data/patterns/sig_king_of_hours_wall.tres" id="7_r6hfu"]
 [ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="8_r6hfu"]
+[ext_resource type="Resource" path="res://data/patterns/sig_king_of_hours_mines.tres" id="8_w7m6w"]
+[ext_resource type="Resource" path="res://data/patterns/sig_king_of_hours_sweep.tres" id="9_unx18"]
+
+[sub_resource type="Resource" id="Resource_1xjh2"]
+script = ExtResource("1_xdiua")
+id = &"king_of_hours_wall"
+display_name = "Hour Ring"
+kind = 3
+cast_time = 0.7
+interruptible = false
+
+[sub_resource type="Resource" id="Resource_8pbat"]
+script = ExtResource("1_xdiua")
+id = &"king_of_hours_mines"
+display_name = "Stopped Seconds"
+kind = 3
+cast_time = 0.7
+interruptible = false
+
+[sub_resource type="Resource" id="Resource_qtmwg"]
+script = ExtResource("1_xdiua")
+id = &"king_of_hours_sweep"
+display_name = "Hand Sweep"
+kind = 3
+cast_time = 0.7
+interruptible = false
 
 [sub_resource type="Resource" id="Resource_w7m6w"]
 script = ExtResource("8_r6hfu")
 max_hp = 15000
-attack = 6
+attack = 8
 defense = 7
 move_speed = 32.0
 crit_chance = 0.0
@@ -25,18 +52,30 @@ crit_chance = 0.0
 script = ExtResource("6_ln52b")
 title = "The King of Hours"
 phase_thresholds = PackedFloat32Array(0.7, 0.4, 0.15)
-phase_attacks = Array[PackedStringArray]([PackedStringArray("fan", "ring", "slam", "fan"), PackedStringArray("summon", "hazard", "spiral", "slam", "fan", "ring"), PackedStringArray("blink", "hazard", "spiral", "charge", "ring", "slam"), PackedStringArray("blink", "spiral", "hazard", "blink", "ring", "slam", "charge")])
-phase_cooldowns = PackedFloat32Array(1.45, 1.25, 1.05, 0.8)
+phase_attacks = Array[PackedStringArray]([PackedStringArray("fan", "wall", "ring", "slam", "fan"), PackedStringArray("summon", "wall", "hazard", "mines", "spiral", "slam", "fan", "ring"), PackedStringArray("blink", "wall", "hazard", "mines", "spiral", "sweep", "charge", "ring", "slam"), PackedStringArray("blink", "wall", "spiral", "mines", "hazard", "sweep", "blink", "ring", "slam", "charge")])
+phase_cooldowns = PackedFloat32Array(1.044, 0.9, 0.756, 0.57600003)
 phase_speed_bonus = PackedFloat32Array(0, 0, 0.3, 0.7)
 casts = Dictionary[StringName, ExtResource("1_xdiua")]({
 &"hazard": ExtResource("4_hkdaj"),
+&"mines": SubResource("Resource_8pbat"),
 &"ring": ExtResource("2_mtcxm"),
 &"slam": ExtResource("5_r6hfu"),
-&"spiral": ExtResource("3_ln52b")
+&"spiral": ExtResource("3_ln52b"),
+&"sweep": SubResource("Resource_qtmwg"),
+&"wall": SubResource("Resource_1xjh2")
 })
-fan_pattern = ExtResource("2_etnnr")
+combo = PackedInt32Array(1, 2, 3)
+strafe = PackedFloat32Array(0, 0.45, 0.6)
+last_stand_below = 0.15
+armor_share = 0.5
+fan_pattern = ExtResource("3_ycx2e")
 ring_pattern = ExtResource("5_mtcxm")
 spiral_pattern = ExtResource("7_hkdaj")
+extra_patterns = Dictionary[StringName, ExtResource("2_etnnr")]({
+&"mines": ExtResource("8_w7m6w"),
+&"sweep": ExtResource("9_unx18"),
+&"wall": ExtResource("7_r6hfu")
+})
 slam_radius = 50.0
 slam_damage = 18
 slam_windup = 0.85
@@ -50,6 +89,7 @@ hazard_radius = 22.0
 hazard_lasts = 1.8
 hazard_slow = 0.35
 hazard_damage = 9
+hit_scale = 0.76
 hazard_spread = 80.0
 hazard_tint = Color(1, 0.8, 0.35, 1)
 hazard_region = Rect2(96, 1888, 32, 32)
@@ -62,7 +102,7 @@ stats = SubResource("Resource_w7m6w")
 xp = 1050
 skill_xp_scale = 0.25
 level = 14
-loot_table = ExtResource("3_ycx2e")
+loot_table = ExtResource("4_y3qul")
 gold_min = 180
 gold_max = 300
 aggro_range = 400.0

@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_cpkgx"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_cvrmd"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_w3ii4"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_ebbao"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pmvmg"]
+atlas = ExtResource("2_cvrmd")
+region = Rect2(288, 7632, 16, 16)
+
+[sub_resource type="Resource" id="Resource_863oj"]
+script = ExtResource("3_w3ii4")
+stat = &"defense"
+flat = 67.0
+
+[sub_resource type="Resource" id="Resource_75jfo"]
+script = ExtResource("3_w3ii4")
+stat = &"attack"
+flat = 26.0
+
+[sub_resource type="Resource" id="Resource_yg1yk"]
+script = ExtResource("3_w3ii4")
+stat = &"max_hp"
+flat = 67.0
+
+[resource]
+script = ExtResource("4_ebbao")
+slot = 5
+modifiers = Array[ExtResource("3_w3ii4")]([SubResource("Resource_863oj"), SubResource("Resource_75jfo"), SubResource("Resource_yg1yk")])
+affix_pool = ExtResource("1_cpkgx")
+look = &"galewalker_jerkin"
+tier = 6
+id = &"galewalker_jerkin"
+display_name = "Galewalker Jerkin"
+icon = SubResource("AtlasTexture_pmvmg")
+rarity = 3
+value = 900
+description = "The Open Blue's hunters wear these, out where there is nothing to hold on to."

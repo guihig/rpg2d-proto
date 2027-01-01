@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="ToolData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="1_26suc"]
+[ext_resource type="Script" path="res://src/items/tools/tool_data.gd" id="2_q46an"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fu68v"]
+atlas = ExtResource("1_26suc")
+region = Rect2(176, 7536, 16, 16)
+
+[resource]
+script = ExtResource("2_q46an")
+speed = 2.1
+bonus_yield = 0.6
+id = &"obdurite_pickaxe"
+display_name = "Obdurite Pickaxe"
+icon = SubResource("AtlasTexture_fu68v")
+rarity = 3
+value = 3400
+description = "The stone gives up before you swing. It has heard about this pickaxe."

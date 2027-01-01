@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="LootTable" format=3]
+
+[ext_resource type="Script" path="res://src/items/loot_entry.gd" id="1_s638t"]
+[ext_resource type="Resource" path="res://data/items/valveplate_sabatons.tres" id="2_vw2k0"]
+[ext_resource type="Resource" path="res://data/items/pulsehide_boots.tres" id="3_plnoi"]
+[ext_resource type="Resource" path="res://data/items/heartstring_slippers.tres" id="4_kg1u8"]
+[ext_resource type="Resource" path="res://data/items/the_lancet.tres" id="5_17x6w"]
+[ext_resource type="Resource" path="res://data/items/heartbeat_maul.tres" id="6_4dct5"]
+[ext_resource type="Script" path="res://src/items/loot_table.gd" id="7_si8s1"]
+
+[sub_resource type="Resource" id="Resource_hhiue"]
+script = ExtResource("1_s638t")
+item = ExtResource("2_vw2k0")
+
+[sub_resource type="Resource" id="Resource_kb7mw"]
+script = ExtResource("1_s638t")
+item = ExtResource("3_plnoi")
+
+[sub_resource type="Resource" id="Resource_bvhsv"]
+script = ExtResource("1_s638t")
+item = ExtResource("4_kg1u8")
+
+[sub_resource type="Resource" id="Resource_3ufu7"]
+script = ExtResource("1_s638t")
+item = ExtResource("5_17x6w")
+
+[sub_resource type="Resource" id="Resource_63tyn"]
+script = ExtResource("1_s638t")
+item = ExtResource("6_4dct5")
+
+[resource]
+script = ExtResource("7_si8s1")
+personal = true
+entries = Array[ExtResource("1_s638t")]([SubResource("Resource_hhiue"), SubResource("Resource_kb7mw"), SubResource("Resource_bvhsv"), SubResource("Resource_3ufu7"), SubResource("Resource_63tyn")])

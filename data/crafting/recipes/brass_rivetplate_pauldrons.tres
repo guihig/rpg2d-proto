@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_ldxx6"]
+[ext_resource type="Resource" path="res://data/items/galvan_bar.tres" id="2_k4gx4"]
+[ext_resource type="Resource" path="res://data/items/cogwork.tres" id="3_3beog"]
+[ext_resource type="Resource" path="res://data/items/nadir_bar.tres" id="4_fds88"]
+[ext_resource type="Resource" path="res://data/items/rivetplate_pauldrons.tres" id="5_753xo"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_knau2"]
+
+[sub_resource type="Resource" id="Resource_mj381"]
+script = ExtResource("1_ldxx6")
+item = ExtResource("2_k4gx4")
+count = 3
+
+[sub_resource type="Resource" id="Resource_2xmxe"]
+script = ExtResource("1_ldxx6")
+item = ExtResource("3_3beog")
+count = 4
+
+[sub_resource type="Resource" id="Resource_xawhk"]
+script = ExtResource("1_ldxx6")
+item = ExtResource("4_fds88")
+
+[resource]
+script = ExtResource("6_knau2")
+id = &"brass_rivetplate_pauldrons"
+output = ExtResource("5_753xo")
+ingredients = Array[ExtResource("1_ldxx6")]([SubResource("Resource_mj381"), SubResource("Resource_2xmxe"), SubResource("Resource_xawhk")])
+gold_cost = 1900
+skill_level = 29
+xp = 2600

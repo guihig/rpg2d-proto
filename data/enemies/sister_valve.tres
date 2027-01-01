@@ -1,0 +1,100 @@
+[gd_resource type="Resource" script_class="BossData" format=3]
+
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="1_k86mu"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_4j4rw"]
+[ext_resource type="Resource" path="res://data/spells/sister_valve_ring.tres" id="2_d4026"]
+[ext_resource type="Resource" path="res://data/spells/sister_valve_spiral.tres" id="3_pkgf8"]
+[ext_resource type="Resource" path="res://data/patterns/sister_scald.tres" id="3_vtbrw"]
+[ext_resource type="Resource" path="res://data/spells/sister_valve_hazard.tres" id="4_amecl"]
+[ext_resource type="Resource" path="res://data/loot_tables/sister_valve.tres" id="4_d4026"]
+[ext_resource type="Resource" path="res://data/patterns/sister_blowoff.tres" id="5_pkgf8"]
+[ext_resource type="Script" path="res://src/entities/enemies/boss/boss_data.gd" id="6_amecl"]
+[ext_resource type="Resource" path="res://data/patterns/sig_sister_valve_lines.tres" id="6_bui70"]
+[ext_resource type="Resource" path="res://data/patterns/sister_whistle.tres" id="7_bui70"]
+[ext_resource type="Resource" path="res://data/patterns/sig_sister_valve_volley.tres" id="7_y8q0p"]
+[ext_resource type="Resource" path="res://data/patterns/sig_sister_valve_bloom.tres" id="8_3k56k"]
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="8_y8q0p"]
+
+[sub_resource type="Resource" id="Resource_thvoa"]
+script = ExtResource("1_k86mu")
+id = &"sister_valve_lines"
+display_name = "Pressure Lines"
+kind = 3
+cast_time = 0.7
+interruptible = false
+
+[sub_resource type="Resource" id="Resource_am5h5"]
+script = ExtResource("1_k86mu")
+id = &"sister_valve_volley"
+display_name = "Scald"
+kind = 3
+cast_time = 0.7
+interruptible = false
+
+[sub_resource type="Resource" id="Resource_o1hrb"]
+script = ExtResource("1_k86mu")
+id = &"sister_valve_bloom"
+display_name = "Burst Seal"
+kind = 3
+cast_time = 0.7
+interruptible = false
+
+[sub_resource type="Resource" id="Resource_3k56k"]
+script = ExtResource("8_y8q0p")
+max_hp = 67000
+attack = 22
+defense = 22
+move_speed = 42.0
+crit_chance = 0.0
+
+[resource]
+script = ExtResource("6_amecl")
+title = "Sister Valve"
+phase_thresholds = PackedFloat32Array(0.66, 0.33)
+phase_attacks = Array[PackedStringArray]([PackedStringArray("fan", "lines", "spiral", "ring"), PackedStringArray("spiral", "lines", "fan", "volley", "hazard", "ring", "fan"), PackedStringArray("fan", "lines", "spiral", "volley", "hazard", "bloom", "charge", "ring", "spiral")])
+phase_cooldowns = PackedFloat32Array(0.936, 0.792, 0.648)
+phase_speed_bonus = PackedFloat32Array(0, 0.2, 0.4)
+casts = Dictionary[StringName, ExtResource("1_k86mu")]({
+&"bloom": SubResource("Resource_o1hrb"),
+&"hazard": ExtResource("4_amecl"),
+&"lines": SubResource("Resource_thvoa"),
+&"ring": ExtResource("2_d4026"),
+&"spiral": ExtResource("3_pkgf8"),
+&"volley": SubResource("Resource_am5h5")
+})
+combo = PackedInt32Array(1, 2, 3)
+strafe = PackedFloat32Array(0, 0.45, 0.6)
+last_stand_below = 0.15
+armor_share = 0.5
+fan_pattern = ExtResource("3_vtbrw")
+ring_pattern = ExtResource("5_pkgf8")
+spiral_pattern = ExtResource("7_bui70")
+extra_patterns = Dictionary[StringName, ExtResource("2_4j4rw")]({
+&"bloom": ExtResource("8_3k56k"),
+&"lines": ExtResource("6_bui70"),
+&"volley": ExtResource("7_y8q0p")
+})
+slam_radius = 48.0
+slam_damage = 39
+charge_speed = 300.0
+charge_damage = 39
+hazard_count = 5
+hazard_radius = 22.0
+hazard_lasts = 1.6
+hazard_damage = 23
+hazard_spread = 80.0
+hazard_tint = Color(0.85, 0.92, 1, 1)
+hazard_region = Rect2(64, 8016, 32, 32)
+id = &"sister_valve"
+display_name = "Sister Valve"
+roles = 5
+voice = &"stone"
+stats = SubResource("Resource_3k56k")
+xp = 2440
+skill_xp_scale = 0.25
+level = 36
+loot_table = ExtResource("4_d4026")
+gold_min = 230
+gold_max = 380
+aggro_range = 400.0
+leash_range = 9999.0

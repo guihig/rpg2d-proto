@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_3alx8"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_83u5g"]
+[ext_resource type="Resource" path="res://data/items/steam_tonic.tres" id="3_k1jcc"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="4_8ewgl"]
+
+[sub_resource type="Resource" id="Resource_wbunl"]
+script = ExtResource("1_3alx8")
+kind = 2
+target = &"rib_hollow"
+label = "Reach Rib Hollow"
+
+[resource]
+script = ExtResource("4_8ewgl")
+id = &"brannoc_2_hollow"
+title = "Under the Lowest Rib"
+giver = "Harbormaster Brannoc"
+objectives = Array[ExtResource("1_3alx8")]([SubResource("Resource_wbunl")])
+requires = Array[StringName]([&"brannoc_1_pickers"])
+offer_lines = PackedStringArray("Tobin keeps Rib Hollow, in the lee of the lowest rib. He hasn\'t sent word in a week.", "The ribwings have been bad this year. Follow the Knuckle Road north and look in.")
+reminder_lines = PackedStringArray("North along the Knuckle Road to Rib Hollow.")
+complete_lines = PackedStringArray("He\'s well? Just busy? ...Well. Busy is better than the other thing, on a giant.")
+reward_gold = 760
+reward_xp = 2800
+reward_items = Array[ExtResource("2_83u5g")]([ExtResource("3_k1jcc")])
+reward_gear_tier = 4

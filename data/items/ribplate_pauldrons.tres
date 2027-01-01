@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_u0sfv"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_hrtpl"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_4rjov"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_wjioo"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_igx43"]
+atlas = ExtResource("2_hrtpl")
+region = Rect2(16, 3040, 16, 16)
+
+[sub_resource type="Resource" id="Resource_ny3mg"]
+script = ExtResource("3_4rjov")
+stat = &"defense"
+flat = 25.0
+
+[sub_resource type="Resource" id="Resource_lbw4l"]
+script = ExtResource("3_4rjov")
+stat = &"attack"
+flat = 5.0
+
+[resource]
+script = ExtResource("4_wjioo")
+slot = 4
+modifiers = Array[ExtResource("3_4rjov")]([SubResource("Resource_ny3mg"), SubResource("Resource_lbw4l")])
+affix_pool = ExtResource("1_u0sfv")
+look = &"ribplate_pauldrons"
+tier = 5
+id = &"ribplate_pauldrons"
+display_name = "Ribplate Pauldrons"
+icon = SubResource("AtlasTexture_igx43")
+rarity = 2
+value = 300
+description = "Two ribs curved over the shoulders, the way they curved over something else once."

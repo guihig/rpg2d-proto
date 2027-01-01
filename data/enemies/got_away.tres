@@ -2,19 +2,46 @@
 
 [ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="1_3iei3"]
 [ext_resource type="Resource" path="res://data/spells/got_away_ring.tres" id="2_p7gy6"]
-[ext_resource type="Resource" path="res://data/patterns/pike_teeth.tres" id="2_w7wmj"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_w7wmj"]
 [ext_resource type="Resource" path="res://data/spells/got_away_hazard.tres" id="3_c1e6x"]
-[ext_resource type="Resource" path="res://data/loot_tables/got_away.tres" id="3_weequ"]
+[ext_resource type="Resource" path="res://data/patterns/pike_teeth.tres" id="3_weequ"]
 [ext_resource type="Resource" path="res://data/spells/got_away_slam.tres" id="4_6les1"]
-[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="4_p7gy6"]
+[ext_resource type="Resource" path="res://data/loot_tables/got_away.tres" id="4_p7gy6"]
 [ext_resource type="Resource" path="res://data/patterns/pike_splash.tres" id="5_c1e6x"]
 [ext_resource type="Script" path="res://src/entities/enemies/boss/boss_data.gd" id="6_6les1"]
+[ext_resource type="Resource" path="res://data/patterns/sig_got_away_volley.tres" id="6_ew850"]
 [ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="7_ew850"]
+[ext_resource type="Resource" path="res://data/patterns/sig_got_away_leap.tres" id="7_tx5ld"]
+[ext_resource type="Resource" path="res://data/patterns/sig_got_away_lines.tres" id="8_tfhpw"]
+
+[sub_resource type="Resource" id="Resource_wuv27"]
+script = ExtResource("1_3iei3")
+id = &"got_away_volley"
+display_name = "Slip Volley"
+kind = 3
+cast_time = 0.7
+interruptible = false
+
+[sub_resource type="Resource" id="Resource_hsawf"]
+script = ExtResource("1_3iei3")
+id = &"got_away_leap"
+display_name = "Leap Out"
+kind = 3
+cast_time = 0.7
+interruptible = false
+
+[sub_resource type="Resource" id="Resource_yct1u"]
+script = ExtResource("1_3iei3")
+id = &"got_away_lines"
+display_name = "Wake Ranks"
+kind = 3
+cast_time = 0.7
+interruptible = false
 
 [sub_resource type="Resource" id="Resource_tx5ld"]
 script = ExtResource("7_ew850")
 max_hp = 25500
-attack = 10
+attack = 12
 defense = 11
 move_speed = 56.0
 crit_chance = 0.0
@@ -23,16 +50,28 @@ crit_chance = 0.0
 script = ExtResource("6_6les1")
 title = "The One That Got Away"
 phase_thresholds = PackedFloat32Array(0.66, 0.33)
-phase_attacks = Array[PackedStringArray]([PackedStringArray("charge", "fan", "charge"), PackedStringArray("ring", "charge", "fan", "slam", "charge"), PackedStringArray("charge", "charge", "hazard", "ring", "charge", "fan")])
-phase_cooldowns = PackedFloat32Array(1.25, 1.05, 0.85)
+phase_attacks = Array[PackedStringArray]([PackedStringArray("charge", "volley", "fan", "charge"), PackedStringArray("ring", "volley", "charge", "leap", "fan", "slam", "charge"), PackedStringArray("charge", "volley", "charge", "leap", "hazard", "lines", "ring", "charge", "fan")])
+phase_cooldowns = PackedFloat32Array(0.9, 0.756, 0.612)
 phase_speed_bonus = PackedFloat32Array(0, 0.2, 0.4)
 casts = Dictionary[StringName, ExtResource("1_3iei3")]({
 &"hazard": ExtResource("3_c1e6x"),
+&"leap": SubResource("Resource_hsawf"),
+&"lines": SubResource("Resource_yct1u"),
 &"ring": ExtResource("2_p7gy6"),
-&"slam": ExtResource("4_6les1")
+&"slam": ExtResource("4_6les1"),
+&"volley": SubResource("Resource_wuv27")
 })
-fan_pattern = ExtResource("2_w7wmj")
+combo = PackedInt32Array(1, 2, 3)
+strafe = PackedFloat32Array(0, 0.45, 0.6)
+last_stand_below = 0.15
+armor_share = 0.5
+fan_pattern = ExtResource("3_weequ")
 ring_pattern = ExtResource("5_c1e6x")
+extra_patterns = Dictionary[StringName, ExtResource("2_w7wmj")]({
+&"leap": ExtResource("7_tx5ld"),
+&"lines": ExtResource("8_tfhpw"),
+&"volley": ExtResource("6_ew850")
+})
 slam_radius = 50.0
 slam_damage = 34
 slam_windup = 0.75
@@ -45,6 +84,7 @@ hazard_radius = 23.0
 hazard_lasts = 1.8
 hazard_slow = 0.4
 hazard_damage = 17
+hit_scale = 0.85
 hazard_spread = 72.0
 hazard_tint = Color(0.55, 0.85, 1, 1)
 id = &"got_away"
@@ -54,7 +94,7 @@ stats = SubResource("Resource_tx5ld")
 xp = 1050
 skill_xp_scale = 0.25
 level = 20
-loot_table = ExtResource("3_weequ")
+loot_table = ExtResource("4_p7gy6")
 gold_min = 110
 gold_max = 190
 aggro_range = 400.0

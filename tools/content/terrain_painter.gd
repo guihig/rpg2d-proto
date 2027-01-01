@@ -37,10 +37,20 @@ const CORALSAND_PLATEAU_ROW: int = 348
 const PEARLSAND_PLATEAU_ROW: int = 350
 const WRECKSILT_PLATEAU_ROW: int = 351
 const OOZE_PLATEAU_ROW: int = 352
-const DUSKGRASS_PLATEAU_ROW: int = 396
-const MOSSDIM_PLATEAU_ROW: int = 398
+const BLACKSAND_PLATEAU_ROW: int = 396
+const MOTHMOSS_PLATEAU_ROW: int = 398
 const GLASSDUST_PLATEAU_ROW: int = 399
-const HUSHASH_PLATEAU_ROW: int = 400
+const HUSHGRASS_PLATEAU_ROW: int = 400
+const VERDIGRIS_PLATEAU_ROW: int = 464
+const SOOT_PLATEAU_ROW: int = 466
+const RUSTDUST_PLATEAU_ROW: int = 467
+const CLINKER_PLATEAU_ROW: int = 468
+const FELLGRASS_PLATEAU_ROW: int = 508
+const MARROW_PLATEAU_ROW: int = 510
+const BONEDUST_PLATEAU_ROW: int = 511
+const VEINRED_PLATEAU_ROW: int = 184
+const CLOUDMOSS_PLATEAU_ROW: int = 390
+const STORMSLATE_PLATEAU_ROW: int = 303
 const AUBURN_PLATEAU_ROW: int = 260
 const STUBBLE_PLATEAU_ROW: int = 262
 const CROWSOIL_PLATEAU_ROW: int = 263
@@ -76,16 +86,23 @@ static func mask_at(cells: Dictionary, cell: Vector2i) -> int:
 
 ## Paints `cells` (a set of map cells) as terrain `row` over `bounds` (in map
 ## cells; one extra row and column are covered for the far edges).
-## `variants`: how many variant rows the terrain has (VARIANT_OFFSET apart).
+## `variants`: how many variant rows the terrain has (VARIANT_OFFSET apart); `column`:
+## where its 16 masks start (16 for terrain in the right half of the atlas).
 static func paint(
-	layer: TileMapLayer, cells: Dictionary, row: int, bounds: Rect2i, variants: int = VARIANTS
+	layer: TileMapLayer,
+	cells: Dictionary,
+	row: int,
+	bounds: Rect2i,
+	variants: int = VARIANTS,
+	column: int = 0
 ) -> void:
 	for y: int in range(bounds.position.y, bounds.end.y + 1):
 		for x: int in range(bounds.position.x, bounds.end.x + 1):
 			var mask: int = mask_at(cells, Vector2i(x, y))
 			if mask != 0:
 				var variant: int = posmod((x * 73856093) ^ (y * 19349663), 7) % variants
-				layer.set_cell(Vector2i(x, y), 0, Vector2i(mask, row + variant * VARIANT_OFFSET))
+				var at: Vector2i = Vector2i(column + mask, row + variant * VARIANT_OFFSET)
+				layer.set_cell(Vector2i(x, y), 0, at)
 
 
 ## Paints the cliff faces of `cells` (all outdoor rock) from the scenery sheet;

@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="RecipeBook" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="1_3owb0"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/sky_tent_kit.tres" id="2_b0wwv"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/sky_camp_kit.tres" id="3_f8qil"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/sky_hide_quiver.tres" id="4_tq6ih"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/sky_delvers_pack.tres" id="5_dh4qy"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/sky_kiterunner_cap.tres" id="6_phgoe"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/sky_kiterunner_mantle.tres" id="7_pm4ca"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/sky_kiterunner_apron.tres" id="8_t381g"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/sky_kiterunner_trousers.tres" id="9_2ah32"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/sky_kiterunner_boots.tres" id="10_chey0"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/sky_windsock_cloak.tres" id="11_tryme"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/sky_cloudstrider_hood.tres" id="12_64o26"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/sky_cloudstrider_mantle.tres" id="13_25n0e"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/sky_cloudstrider_leathers.tres" id="14_7rc5h"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/sky_cloudstrider_leggings.tres" id="15_ek7lh"]
+[ext_resource type="Resource" path="res://data/crafting/recipes/sky_cloudstrider_boots.tres" id="16_myku4"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_book.gd" id="17_htxto"]
+
+[resource]
+script = ExtResource("17_htxto")
+id = &"sky_workbench"
+display_name = "Wynn's Workbench"
+skill = &"leatherworking"
+greeting = "Pelt on the left, fleece on the right. Don't touch the fleece. It sparks."
+recipes = Array[ExtResource("1_3owb0")]([ExtResource("2_b0wwv"), ExtResource("3_f8qil"), ExtResource("4_tq6ih"), ExtResource("5_dh4qy"), ExtResource("6_phgoe"), ExtResource("7_pm4ca"), ExtResource("8_t381g"), ExtResource("9_2ah32"), ExtResource("10_chey0"), ExtResource("11_tryme"), ExtResource("12_64o26"), ExtResource("13_25n0e"), ExtResource("14_7rc5h"), ExtResource("15_ek7lh"), ExtResource("16_myku4")])

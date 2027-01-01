@@ -69,7 +69,7 @@ region = Rect2(128, 240, 64, 16)
 
 [node name="Hive" type="Node2D"]
 script = ExtResource("dungeon")
-title = "The Honeyed Door"
+title = "Honeyed Door"
 enter_flag = &"reached_hive"
 exit_spawn = &"FromHive"
 dungeon_id = &"hive"
@@ -1288,6 +1288,26 @@ frames = 1
 glow_radius = 46
 glow_tint = Color(1.0, 0.75, 0.44999998807907, 1)
 glow_height = 10.0
+
+[node name="CombLamp159" type="Node2D" parent="World"]
+position = Vector2(872, 477)
+script = ExtResource("prop")
+region = Rect2(96, 3680, 16, 32)
+solid = Vector2(9, 5)
+frames = 1
+glow_radius = 78
+glow_tint = Color(1.0, 0.85000002384186, 0.40000000596046, 1)
+glow_height = 22.0
+
+[node name="CombLamp160" type="Node2D" parent="World"]
+position = Vector2(1496, 637)
+script = ExtResource("prop")
+region = Rect2(96, 3680, 16, 32)
+solid = Vector2(9, 5)
+frames = 1
+glow_radius = 78
+glow_tint = Color(1.0, 0.85000002384186, 0.40000000596046, 1)
+glow_height = 22.0
 
 [node name="Banner1" type="Sprite2D" parent="World"]
 z_index = -1

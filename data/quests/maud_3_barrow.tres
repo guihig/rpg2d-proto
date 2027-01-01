@@ -19,7 +19,7 @@ label = "Volleyers unstrung"
 [resource]
 script = ExtResource("3_5um37")
 id = &"maud_3_barrow"
-title = "The Muster Barrow"
+title = "Muster Barrow"
 giver = "Sergeant Maud"
 objectives = Array[ExtResource("1_n8qhf")]([SubResource("Resource_dqtbt"), SubResource("Resource_4do8l")])
 requires = Array[StringName]([&"maud_2_line"])

@@ -12,7 +12,7 @@ extends RefCounted
 const DungeonProps = preload("res://tools/content/dungeon_props.gd")
 
 const ID: String = "belfry"
-const TITLE: String = "The Drowned Belfry"
+const TITLE: String = "Drowned Belfry"
 const FLAG: String = "reached_belfry"
 const EXIT: String = "FromBelfry"
 const LEVELS: Vector2i = Vector2i(8, 9)

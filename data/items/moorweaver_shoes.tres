@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_vucsp"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_vfqks"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_b3xdd"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_m50x5"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_aacex"]
+atlas = ExtResource("2_vfqks")
+region = Rect2(224, 3040, 16, 16)
+
+[sub_resource type="Resource" id="Resource_gqrgc"]
+script = ExtResource("3_b3xdd")
+stat = &"magic"
+flat = 5.0
+
+[sub_resource type="Resource" id="Resource_taebc"]
+script = ExtResource("3_b3xdd")
+stat = &"defense"
+flat = 9.0
+
+[sub_resource type="Resource" id="Resource_6rg0n"]
+script = ExtResource("3_b3xdd")
+stat = &"move_speed"
+percent = 0.037
+
+[resource]
+script = ExtResource("4_m50x5")
+slot = 8
+modifiers = Array[ExtResource("3_b3xdd")]([SubResource("Resource_gqrgc"), SubResource("Resource_taebc"), SubResource("Resource_6rg0n")])
+affix_pool = ExtResource("1_vucsp")
+look = &"moorweaver_shoes"
+tier = 5
+id = &"moorweaver_shoes"
+display_name = "Moorweaver Shoes"
+icon = SubResource("AtlasTexture_aacex")
+rarity = 2
+value = 300
+description = "Soft soles for walking among sleepers."

@@ -2,22 +2,49 @@
 
 [ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="1_cjn24"]
 [ext_resource type="Resource" path="res://data/spells/captain_who_stayed_spiral.tres" id="2_bm2wl"]
-[ext_resource type="Resource" path="res://data/patterns/captain_orders.tres" id="2_i0alo"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_i0alo"]
 [ext_resource type="Resource" path="res://data/spells/captain_who_stayed_ring.tres" id="3_qc3vw"]
-[ext_resource type="Resource" path="res://data/loot_tables/captain_who_stayed.tres" id="3_yydw2"]
-[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="4_e26ji"]
+[ext_resource type="Resource" path="res://data/patterns/captain_orders.tres" id="3_yydw2"]
+[ext_resource type="Resource" path="res://data/loot_tables/captain_who_stayed.tres" id="4_e26ji"]
 [ext_resource type="Resource" path="res://data/spells/captain_who_stayed_hazard.tres" id="4_jl4bo"]
 [ext_resource type="Resource" path="res://data/spells/captain_who_stayed_summon.tres" id="5_2xbr6"]
 [ext_resource type="Resource" path="res://data/patterns/captain_buoys.tres" id="5_kr2ei"]
 [ext_resource type="Resource" path="res://data/spells/captain_who_stayed_slam.tres" id="6_52lds"]
 [ext_resource type="Script" path="res://src/entities/enemies/boss/boss_data.gd" id="6_bm2wl"]
 [ext_resource type="Resource" path="res://data/patterns/captain_hard_over.tres" id="7_qc3vw"]
+[ext_resource type="Resource" path="res://data/patterns/sig_captain_who_stayed_lines.tres" id="8_2xbr6"]
 [ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="8_jl4bo"]
+[ext_resource type="Resource" path="res://data/patterns/sig_captain_who_stayed_mines.tres" id="9_52lds"]
+[ext_resource type="Resource" path="res://data/patterns/sig_captain_who_stayed_leap.tres" id="10_wik6p"]
+
+[sub_resource type="Resource" id="Resource_66gkt"]
+script = ExtResource("1_cjn24")
+id = &"captain_who_stayed_lines"
+display_name = "All Hands"
+kind = 3
+cast_time = 0.7
+interruptible = false
+
+[sub_resource type="Resource" id="Resource_lwt5h"]
+script = ExtResource("1_cjn24")
+id = &"captain_who_stayed_mines"
+display_name = "Sinking Shots"
+kind = 3
+cast_time = 0.7
+interruptible = false
+
+[sub_resource type="Resource" id="Resource_mtqkp"]
+script = ExtResource("1_cjn24")
+id = &"captain_who_stayed_leap"
+display_name = "Abandon Ship"
+kind = 3
+cast_time = 0.7
+interruptible = false
 
 [sub_resource type="Resource" id="Resource_2xbr6"]
 script = ExtResource("8_jl4bo")
 max_hp = 66000
-attack = 10
+attack = 16
 defense = 16
 move_speed = 36.0
 crit_chance = 0.0
@@ -26,19 +53,31 @@ crit_chance = 0.0
 script = ExtResource("6_bm2wl")
 title = "The Captain Who Stayed"
 phase_thresholds = PackedFloat32Array(0.7, 0.4, 0.15)
-phase_attacks = Array[PackedStringArray]([PackedStringArray("fan", "slam", "ring"), PackedStringArray("summon", "charge", "fan", "slam", "ring"), PackedStringArray("hazard", "spiral", "charge", "ring", "slam", "fan"), PackedStringArray("spiral", "hazard", "ring", "charge", "slam", "summon")])
-phase_cooldowns = PackedFloat32Array(1.4, 1.25, 1.1, 0.95)
+phase_attacks = Array[PackedStringArray]([PackedStringArray("fan", "lines", "slam", "ring"), PackedStringArray("summon", "lines", "charge", "mines", "fan", "slam", "ring"), PackedStringArray("hazard", "lines", "spiral", "mines", "charge", "leap", "ring", "slam", "fan"), PackedStringArray("spiral", "lines", "hazard", "mines", "ring", "leap", "charge", "slam", "summon")])
+phase_cooldowns = PackedFloat32Array(1.008, 0.9, 0.792, 0.684)
 phase_speed_bonus = PackedFloat32Array(0, 0.15, 0.3, 0.45)
 casts = Dictionary[StringName, ExtResource("1_cjn24")]({
 &"hazard": ExtResource("4_jl4bo"),
+&"leap": SubResource("Resource_mtqkp"),
+&"lines": SubResource("Resource_66gkt"),
+&"mines": SubResource("Resource_lwt5h"),
 &"ring": ExtResource("3_qc3vw"),
 &"slam": ExtResource("6_52lds"),
 &"spiral": ExtResource("2_bm2wl"),
 &"summon": ExtResource("5_2xbr6")
 })
-fan_pattern = ExtResource("2_i0alo")
+combo = PackedInt32Array(1, 2, 3)
+strafe = PackedFloat32Array(0, 0.45, 0.6)
+last_stand_below = 0.15
+armor_share = 0.5
+fan_pattern = ExtResource("3_yydw2")
 ring_pattern = ExtResource("5_kr2ei")
 spiral_pattern = ExtResource("7_qc3vw")
+extra_patterns = Dictionary[StringName, ExtResource("2_i0alo")]({
+&"leap": ExtResource("10_wik6p"),
+&"lines": ExtResource("8_2xbr6"),
+&"mines": ExtResource("9_52lds")
+})
 slam_radius = 56.0
 slam_damage = 45
 slam_windup = 0.9
@@ -53,6 +92,7 @@ hazard_radius = 25.0
 hazard_lasts = 2.4
 hazard_slow = 0.4
 hazard_damage = 17
+hit_scale = 0.94
 hazard_spread = 78.0
 hazard_tint = Color(0.45, 0.75, 0.95, 1)
 id = &"captain_who_stayed"
@@ -63,7 +103,7 @@ stats = SubResource("Resource_2xbr6")
 xp = 2500
 skill_xp_scale = 0.25
 level = 26
-loot_table = ExtResource("3_yydw2")
+loot_table = ExtResource("4_e26ji")
 gold_min = 420
 gold_max = 660
 aggro_range = 400.0

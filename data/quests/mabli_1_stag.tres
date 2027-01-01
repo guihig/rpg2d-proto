@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_fjmrk"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_4tkui"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="3_f2lmf"]
+
+[sub_resource type="Resource" id="Resource_vf3bd"]
+script = ExtResource("1_fjmrk")
+kind = 1
+target = &"pale_stag_hide"
+count = 5
+label = "Pale stag hides"
+
+[resource]
+script = ExtResource("3_f2lmf")
+id = &"mabli_1_stag"
+title = "White as a Sheet"
+giver = "Mabli Shears"
+objectives = Array[ExtResource("1_fjmrk")]([SubResource("Resource_vf3bd")])
+offer_lines = PackedStringArray("The stags in the Mothwood went white when the sun went. Then they went fast.", "Their hides are the best thing I\'ve had on this bench. Five of them.", "Skinning 25. And don\'t let them see you coming. They don\'t stop for anyone.")
+reminder_lines = PackedStringArray("Five pale stag hides, from the Mothwood. Skinning 25.")
+complete_lines = PackedStringArray("Beautiful. Not a mark on them. I\'ll make you something you won\'t want to sit in.")
+reward_gold = 900
+reward_xp = 2800
+reward_gear_rarity = 2
+reward_gear_tier = 4

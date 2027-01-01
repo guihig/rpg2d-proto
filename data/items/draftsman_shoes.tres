@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_70dyl"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_keelk"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_xynbp"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_ld8dk"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3b4s6"]
+atlas = ExtResource("2_keelk")
+region = Rect2(144, 7616, 16, 16)
+
+[sub_resource type="Resource" id="Resource_c5n0s"]
+script = ExtResource("3_xynbp")
+stat = &"magic"
+flat = 5.0
+
+[sub_resource type="Resource" id="Resource_13m3l"]
+script = ExtResource("3_xynbp")
+stat = &"defense"
+flat = 8.0
+
+[sub_resource type="Resource" id="Resource_csbdg"]
+script = ExtResource("3_xynbp")
+stat = &"move_speed"
+percent = 0.037
+
+[resource]
+script = ExtResource("4_ld8dk")
+slot = 8
+modifiers = Array[ExtResource("3_xynbp")]([SubResource("Resource_c5n0s"), SubResource("Resource_13m3l"), SubResource("Resource_csbdg")])
+affix_pool = ExtResource("1_70dyl")
+look = &"draftsman_shoes"
+tier = 5
+id = &"draftsman_shoes"
+display_name = "Draftsman's Shoes"
+icon = SubResource("AtlasTexture_3b4s6")
+rarity = 2
+value = 300
+description = "Quiet. The works did not like to be disturbed while it was being drawn."

@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_cp3tl"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_2xulv"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_aepih"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_xtlap"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_548ov"]
+atlas = ExtResource("2_2xulv")
+region = Rect2(0, 6480, 16, 16)
+
+[sub_resource type="Resource" id="Resource_50lbk"]
+script = ExtResource("3_aepih")
+stat = &"attack"
+flat = 71.0
+
+[sub_resource type="Resource" id="Resource_i7rvr"]
+script = ExtResource("3_aepih")
+stat = &"crit_chance"
+flat = 0.06
+
+[sub_resource type="Resource" id="Resource_n2fsa"]
+script = ExtResource("3_aepih")
+stat = &"max_hp"
+flat = 45.0
+
+[resource]
+script = ExtResource("4_xtlap")
+weapon_type = &"sword"
+modifiers = Array[ExtResource("3_aepih")]([SubResource("Resource_50lbk"), SubResource("Resource_i7rvr"), SubResource("Resource_n2fsa")])
+affix_pool = ExtResource("1_cp3tl")
+tier = 5
+dropped_by = "the Old Grudge"
+id = &"suture_saw"
+display_name = "Suture Saw"
+icon = SubResource("AtlasTexture_548ov")
+rarity = 3
+value = 750
+description = "A blade with the zigzag of the skull's seams. It opens things that were shut."

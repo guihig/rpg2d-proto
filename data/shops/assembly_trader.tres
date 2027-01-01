@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="ShopData" format=3]
+
+[ext_resource type="Script" path="res://src/items/shop/shop_data.gd" id="1_ahmy2"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_0ljbd"]
+[ext_resource type="Resource" path="res://data/items/plain_arrow.tres" id="3_ar66q"]
+[ext_resource type="Resource" path="res://data/items/barbed_arrow.tres" id="4_3dkmy"]
+[ext_resource type="Resource" path="res://data/items/steam_tonic.tres" id="5_v7pn5"]
+[ext_resource type="Resource" path="res://data/items/boiler_draught.tres" id="6_blutg"]
+[ext_resource type="Resource" path="res://data/items/wickwater.tres" id="7_2fo2o"]
+[ext_resource type="Resource" path="res://data/items/salt.tres" id="8_blutg"]
+[ext_resource type="Resource" path="res://data/items/flour.tres" id="9_2fo2o"]
+[ext_resource type="Resource" path="res://data/items/egg.tres" id="10_tv7g2"]
+[ext_resource type="Resource" path="res://data/items/onion.tres" id="11_8lbog"]
+[ext_resource type="Resource" path="res://data/items/spices.tres" id="12_2roe7"]
+
+[resource]
+script = ExtResource("1_ahmy2")
+id = &"assembly_trader"
+display_name = "Spanner's Spares"
+greeting = "Nuts, bolts, tonics and tea. Nothing is new and everything works; that is the promise."
+stock = Array[ExtResource("2_0ljbd")]([ExtResource("3_ar66q"), ExtResource("4_3dkmy"), ExtResource("5_v7pn5"), ExtResource("6_blutg"), ExtResource("7_2fo2o"), ExtResource("8_blutg"), ExtResource("9_2fo2o"), ExtResource("10_tv7g2"), ExtResource("11_8lbog"), ExtResource("12_2roe7")])

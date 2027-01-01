@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_d8e7a"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_3a62n"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_7vklr"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_0s6nt"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0qsvj"]
+atlas = ExtResource("2_3a62n")
+region = Rect2(32, 7328, 16, 16)
+
+[sub_resource type="Resource" id="Resource_1ke8h"]
+script = ExtResource("3_7vklr")
+stat = &"defense"
+flat = 51.0
+
+[sub_resource type="Resource" id="Resource_lybsm"]
+script = ExtResource("3_7vklr")
+stat = &"attack"
+flat = 11.0
+
+[sub_resource type="Resource" id="Resource_atbjt"]
+script = ExtResource("3_7vklr")
+stat = &"max_hp"
+flat = 50.0
+
+[resource]
+script = ExtResource("4_0s6nt")
+slot = 5
+modifiers = Array[ExtResource("3_7vklr")]([SubResource("Resource_1ke8h"), SubResource("Resource_lybsm"), SubResource("Resource_atbjt")])
+affix_pool = ExtResource("1_d8e7a")
+look = &"beaconguard_plate"
+set_id = &"beaconguard"
+tier = 4
+dropped_by = "the Last Flame"
+id = &"beaconguard_plate"
+display_name = "Beaconguard Plate"
+icon = SubResource("AtlasTexture_0qsvj")
+rarity = 3
+value = 600
+description = "Polished every night so the light could see itself. It has not been polished since."

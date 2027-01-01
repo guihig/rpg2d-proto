@@ -9,6 +9,8 @@ const Terrain = preload("res://tools/content/terrain_painter.gd")
 const SceneWriter = preload("res://tools/content/world_scene_writer.gd")
 const SceneryPlanner = preload("res://tools/content/scenery_planner.gd")
 const Scenery = preload("res://tools/content/scenery_sheet.gd")
+## The Props layer's script: tall pictures fade when the hero is behind them.
+const SEE_THROUGH: Script = preload("res://src/world/overworld/see_through_props.gd")
 const Minimap = preload("res://tools/content/world_minimap.gd")
 const FishingSpots = preload("res://tools/content/fishing_spots.gd")
 
@@ -50,10 +52,20 @@ const CLIFF_LOOKS: Dictionary[int, StringName] = {
 	Terrain.PEARLSAND_PLATEAU_ROW: &"reefrock",
 	Terrain.WRECKSILT_PLATEAU_ROW: &"trenchrock",
 	Terrain.OOZE_PLATEAU_ROW: &"trenchrock",
-	Terrain.DUSKGRASS_PLATEAU_ROW: &"blackrock",
-	Terrain.MOSSDIM_PLATEAU_ROW: &"blackrock",
-	Terrain.GLASSDUST_PLATEAU_ROW: &"palerock",
-	Terrain.HUSHASH_PLATEAU_ROW: &"palerock",
+	Terrain.BLACKSAND_PLATEAU_ROW: &"duskrock",
+	Terrain.MOTHMOSS_PLATEAU_ROW: &"duskrock",
+	Terrain.GLASSDUST_PLATEAU_ROW: &"glassrock",
+	Terrain.HUSHGRASS_PLATEAU_ROW: &"duskrock",
+	Terrain.VERDIGRIS_PLATEAU_ROW: &"brickrock",
+	Terrain.SOOT_PLATEAU_ROW: &"rustrock",
+	Terrain.RUSTDUST_PLATEAU_ROW: &"rustrock",
+	Terrain.CLINKER_PLATEAU_ROW: &"brickrock",
+	Terrain.FELLGRASS_PLATEAU_ROW: &"ribrock",
+	Terrain.MARROW_PLATEAU_ROW: &"ribrock",
+	Terrain.BONEDUST_PLATEAU_ROW: &"ribrock",
+	Terrain.VEINRED_PLATEAU_ROW: &"veinrock",
+	Terrain.CLOUDMOSS_PLATEAU_ROW: &"cloudrock",
+	Terrain.STORMSLATE_PLATEAU_ROW: &"stormrock",
 	Terrain.AUBURN_PLATEAU_ROW: &"marchrock",
 	Terrain.STUBBLE_PLATEAU_ROW: &"marchrock",
 	Terrain.CROWSOIL_PLATEAU_ROW: &"marchrock",
@@ -62,6 +74,10 @@ const CLIFF_LOOKS: Dictionary[int, StringName] = {
 ## Boards of a pier, and the posts under its south edge.
 const PLANKS: Array[Vector2i] = [Vector2i(0, 94), Vector2i(1, 94)]
 const PIER_FRONT: Vector2i = Vector2i(2, 94)
+## Open sky (art_outdoor.gd SKY_ROW) and the rock hanging under an island over it (UNDERSIDE_ROW).
+const SKY_ROW: int = 277
+const UNDERSIDE_ROW: int = 33
+const UNDERSIDE_DEPTH: int = 3
 
 ## A region's ground or water shows where its share of a cell, nudged by noise,
 ## passes this. Water wants a surer place, so lava never sits in a meadow.
@@ -593,6 +609,11 @@ func _save_map(tile_set: TileSet) -> Error:
 	)
 	terrains.append_array(_split_water())
 	_paint_terrains(root, tile_set, terrains)
+	var constants: Dictionary = (_layout.get_script() as GDScript).get_script_constant_map()
+	if constants.get("SEA_ROW", 0) == SKY_ROW:
+		var underside: TileMapLayer = _layer(root, "Underside", tile_set)
+		underside.z_index = -1
+		_paint_undersides(underside)
 	# Outdoor rock: a stone face two cells tall with a plateau on top, drawn over
 	# the ground. Where two looks meet, both layers overlap a cell so no seam shows.
 	_paint_cliffs(root, tile_set)
@@ -610,6 +631,7 @@ func _save_map(tile_set: TileSet) -> Error:
 	_town.paint_torches(torches)
 	var props: TileMapLayer = _layer(root, "Props", tile_set)
 	props.y_sort_enabled = true
+	props.set_script(SEE_THROUGH)
 	var blockers: TileMapLayer = _layer(root, "Blockers", tile_set)
 	_town.paint_props(props)
 	_paint_fields(props, decor)
@@ -708,10 +730,39 @@ func _split_water() -> Array[Array]:
 		if not by_row.has(pools[cell]):
 			by_row[pools[cell]] = {}
 		by_row[pools[cell]][cell] = true
-	var out: Array[Array] = [["Water", open, Terrain.WATER_ROW, 1]]
+	var constants: Dictionary = (_layout.get_script() as GDScript).get_script_constant_map()
+	var sea_row: int = constants.get("SEA_ROW", Terrain.WATER_ROW)
+	var out: Array[Array] = [["Water", open, sea_row, 1]]
 	for row: int in by_row:
 		out.append(["Water%d" % row, by_row[row], row, 1])
 	return out
+
+
+## Rock hanging under each island's south edge, over the open sky (not under bridges).
+func _paint_undersides(layer: TileMapLayer) -> void:
+	for cell: Vector2i in water:
+		var depth: int = _underside_depth(cell)
+		if depth == 0:
+			continue
+		var ends: int = 0
+		if _underside_depth(cell + Vector2i.LEFT) != depth:
+			ends |= 1
+		if _underside_depth(cell + Vector2i.RIGHT) != depth:
+			ends |= 2
+		layer.set_cell(cell, 0, Vector2i((depth - 1) * 4 + ends, UNDERSIDE_ROW))
+
+
+## How many cells below an island's edge an open-sky cell is (1 = right under it), or 0.
+func _underside_depth(cell: Vector2i) -> int:
+	if not water.has(cell) or pools.has(cell):
+		return 0
+	for depth: int in range(1, UNDERSIDE_DEPTH + 1):
+		var above: Vector2i = cell + Vector2i.UP * depth
+		if not world.has_point(above):
+			return 0
+		if not water.has(above):
+			return 0 if pier.has(above) else depth
+	return 0
 
 
 func _paint_ground(layer: TileMapLayer) -> void:
@@ -787,5 +838,6 @@ func _zone_data(entry: Dictionary) -> ZoneData:
 	zone.fog = entry.get("fog", 0.0)
 	zone.snow = entry.get("snow", 0.0)
 	zone.sea = entry.get("sea", 0.0)
-	zone.dark = entry.get("dark", 0.0)
+	zone.clouds = entry.get("clouds", 0.0)
+	zone.dusk = entry.get("dusk", 0.0)
 	return zone

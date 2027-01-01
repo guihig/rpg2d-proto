@@ -3,35 +3,31 @@
 [ext_resource type="Resource" path="res://data/loot_tables/shardling.tres" id="1_hrwb6"]
 [ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_w0ssv"]
 [ext_resource type="Script" path="res://src/entities/enemies/enemy_data.gd" id="3_1v0fk"]
-[ext_resource type="Resource" path="res://data/patterns/shard_splinters.tres" id="3_w0ssv"]
 [ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="4_m0g57"]
 [ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="5_jt152"]
 
 [sub_resource type="Resource" id="Resource_0ij16"]
 script = ExtResource("5_jt152")
-max_hp = 1000
-attack = 20
-defense = 14
-move_speed = 44.0
+max_hp = 927
+attack = 45
+defense = 20
+move_speed = 52.0
 crit_chance = 0.0
 
 [resource]
 script = ExtResource("3_1v0fk")
 id = &"shardling"
 display_name = "Shardling"
-roles = 2
 voice = &"stone"
 stats = SubResource("Resource_0ij16")
-xp = 129
-skill_xp_scale = 0.12
-level = 29
+xp = 124
+skill_xp_scale = 0.13
+level = 28
 loot_table = ExtResource("1_hrwb6")
-gold_min = 27
-gold_max = 52
-gold_chance = 0.45
-aggro_range = 165.0
-leash_range = 275.0
-attack_range = 148.0
+gold_min = 26
+gold_max = 48
+gold_chance = 0.5
+leash_range = 240.0
+attack_range = 86.0
 attack_cooldown = 1.6
-preferred_distance = 96.0
-patterns = Array[ExtResource("2_w0ssv")]([ExtResource("3_w0ssv")])
+steady = true

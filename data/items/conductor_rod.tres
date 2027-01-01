@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_u085k"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_78sl1"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_q2m50"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_wskv0"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_v8ng6"]
+atlas = ExtResource("2_78sl1")
+region = Rect2(320, 3184, 16, 16)
+
+[sub_resource type="Resource" id="Resource_afii7"]
+script = ExtResource("3_q2m50")
+stat = &"magic"
+flat = 94.0
+
+[sub_resource type="Resource" id="Resource_djp3p"]
+script = ExtResource("3_q2m50")
+stat = &"max_mp"
+flat = 67.0
+
+[sub_resource type="Resource" id="Resource_3cwht"]
+script = ExtResource("3_q2m50")
+stat = &"crit_chance"
+flat = 0.057
+
+[resource]
+script = ExtResource("4_wskv0")
+weapon_type = &"rod"
+modifiers = Array[ExtResource("3_q2m50")]([SubResource("Resource_afii7"), SubResource("Resource_djp3p"), SubResource("Resource_3cwht")])
+affix_pool = ExtResource("1_u085k")
+tier = 6
+dropped_by = "the Thunder Ram"
+id = &"conductor_rod"
+display_name = "Conductor Rod"
+icon = SubResource("AtlasTexture_v8ng6")
+rarity = 3
+value = 900
+description = "Copper wound round copper. A spell goes down it like lightning down a rod."

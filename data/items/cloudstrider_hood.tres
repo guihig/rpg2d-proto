@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_3er07"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_6dgjh"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_48n7o"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_6qnx5"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5nk3c"]
+atlas = ExtResource("2_6dgjh")
+region = Rect2(256, 7616, 16, 16)
+
+[sub_resource type="Resource" id="Resource_4iisr"]
+script = ExtResource("3_48n7o")
+stat = &"defense"
+flat = 25.0
+
+[sub_resource type="Resource" id="Resource_rjbo0"]
+script = ExtResource("3_48n7o")
+stat = &"attack"
+flat = 12.0
+
+[sub_resource type="Resource" id="Resource_ygfr1"]
+script = ExtResource("3_48n7o")
+stat = &"crit_chance"
+flat = 0.062
+
+[resource]
+script = ExtResource("4_6qnx5")
+slot = 3
+modifiers = Array[ExtResource("3_48n7o")]([SubResource("Resource_4iisr"), SubResource("Resource_rjbo0"), SubResource("Resource_ygfr1")])
+affix_pool = ExtResource("1_3er07")
+look = &"cloudstrider_hood"
+tier = 6
+id = &"cloudstrider_hood"
+display_name = "Cloudstrider Hood"
+icon = SubResource("AtlasTexture_5nk3c")
+rarity = 2
+value = 360
+description = "Damp as a cloud on the inside, cool as one on the outside."

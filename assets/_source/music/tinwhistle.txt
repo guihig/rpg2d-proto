@@ -1,0 +1,41 @@
+# Tinwhistle and Cogwater: a town that winds itself every morning, ticking in the wet
+bpm 112
+beats 4
+room 0.45 0.22
+play I A A B A C B
+voice tick marimba vol=-12 pan=-0.3 oct=3 echo=0.12
+voice low pizz vol=-12 oct=2
+voice pad strings vol=-21 pan=0.2 fold=g3
+voice lead ocarina vol=-11 pan=0.15 echo=0.2
+voice high bell vol=-20 pan=0.4 echo=0.35
+voice drums kit vol=-18
+
+part I
+chords C | G | Am | G
+tick@.5 ~ 1 5 8 5 1 5 8 5
+low@2 ~ 1 5
+drums t, x, t, x, | t, x, t, x*.5 x*.5
+
+part A
+chords C | G | Am | Em | F | C | Dm | G
+tick@.5 ~ 1 5 8 5 1 5 8 5
+low@2 ~ 1 5
+pad@4 ~ 1+3+5
+lead e5 g5 c6*2 | b5 g5 d5*2 | c5 e5 a5*2 | g5*4 | a5 c6 f5 a5 | g5*2 e5*2 | d5 f5 a5 f5 | g5*4
+drums t, x, T, x,
+
+part B
+chords Am | F | C | G | Am | F | D | G
+tick@.5 ~ 1 3 5 8 1 3 5 8
+low@2 ~ 1 5
+pad@4 ~ 1+3+5
+high -*2 e6 c6 | -*2 a5 f5 | -*2 g5 e5 | d5*4 | -*2 e6 c6 | -*2 a5 c6 | f#5 a5 d6 c6 | b5*4
+drums T, x, t, x, | t, x, T, x*.5 x*.5
+
+part C
+chords F | G | Em | Am | F | G | C | C
+tick@1 ~ 1 5 8 5
+low@2 ~ 1 5
+pad@4 ~ 1+3+5
+lead c6*2 a5*2 | b5*2 g5*2 | g5 e5 b4 e5 | a5*4 | a5 g5 f5 a5 | g5 f5 d5 b4 | c5*4 | -*4
+drums t, x, x, x,

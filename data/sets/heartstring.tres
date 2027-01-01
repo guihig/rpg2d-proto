@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="GearSetData" format=3]
+
+[ext_resource type="Script" path="res://src/items/equipment/set_bonus.gd" id="1_jkj3f"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="2_n1e24"]
+[ext_resource type="Script" path="res://src/items/equipment/gear_set_data.gd" id="3_p4t87"]
+
+[sub_resource type="Resource" id="Resource_e1iy5"]
+script = ExtResource("2_n1e24")
+stat = &"max_mp"
+flat = 97.0
+
+[sub_resource type="Resource" id="Resource_ptuqv"]
+script = ExtResource("2_n1e24")
+stat = &"power"
+percent = 0.06
+
+[sub_resource type="Resource" id="Resource_s0m4v"]
+script = ExtResource("1_jkj3f")
+modifiers = Array[ExtResource("2_n1e24")]([SubResource("Resource_e1iy5"), SubResource("Resource_ptuqv")])
+
+[sub_resource type="Resource" id="Resource_m8p1x"]
+script = ExtResource("2_n1e24")
+stat = &"max_hp"
+flat = 57.0
+
+[sub_resource type="Resource" id="Resource_2se8y"]
+script = ExtResource("1_jkj3f")
+pieces = 4
+modifiers = Array[ExtResource("2_n1e24")]([SubResource("Resource_m8p1x")])
+specials = Dictionary[StringName, float]({
+&"charged_power": 0.21,
+&"skill_cooldown": -0.21
+})
+text = "Skills are ready 21% sooner and charged attacks hit 21% harder."
+
+[resource]
+script = ExtResource("3_p4t87")
+id = &"heartstring"
+display_name = "Heartstring"
+pieces = Array[StringName]([&"heartstring_cowl", &"heartstring_mantle", &"heartstring_robe", &"heartstring_leggings", &"heartstring_slippers"])
+bonuses = Array[ExtResource("1_jkj3f")]([SubResource("Resource_s0m4v"), SubResource("Resource_2se8y")])

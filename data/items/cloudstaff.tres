@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_qt1da"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_33ses"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_ton3n"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_vtv8w"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0hitg"]
+atlas = ExtResource("2_33ses")
+region = Rect2(336, 7552, 16, 16)
+
+[sub_resource type="Resource" id="Resource_tin7n"]
+script = ExtResource("3_ton3n")
+stat = &"magic"
+flat = 59.0
+
+[resource]
+script = ExtResource("4_vtv8w")
+weapon_type = &"staff"
+modifiers = Array[ExtResource("3_ton3n")]([SubResource("Resource_tin7n")])
+affix_pool = ExtResource("1_qt1da")
+tier = 6
+id = &"cloudstaff"
+display_name = "Cloudstaff"
+icon = SubResource("AtlasTexture_0hitg")
+rarity = 1
+value = 120
+description = "A staff with a little cloud caught at the top. It rains on you sometimes."

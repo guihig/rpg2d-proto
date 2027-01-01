@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="BulletPattern" format=3]
+
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="1_mr54i"]
+
+[resource]
+script = ExtResource("1_mr54i")
+count = 2
+spread_degrees = 10.0
+speed = 140.8
+damage = 10
+waves = 28
+wave_delay = 0.06
+rotation_per_wave_degrees = -4.285714285714286
+lifetime = 3.2
+look = &"musicnote"
+windup = 0.0
+aim_offset_degrees = 60.0

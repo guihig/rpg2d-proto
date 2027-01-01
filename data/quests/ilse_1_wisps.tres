@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_exd8c"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_xpb6i"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="3_g038j"]
+
+[sub_resource type="Resource" id="Resource_b701a"]
+script = ExtResource("1_exd8c")
+target = &"dreamwisp"
+count = 8
+label = "Dreamwisps"
+
+[sub_resource type="Resource" id="Resource_x1udc"]
+script = ExtResource("1_exd8c")
+target = &"gristlehound"
+count = 4
+label = "Gristlehounds"
+
+[resource]
+script = ExtResource("3_g038j")
+id = &"ilse_1_wisps"
+title = "Loose Dreams"
+giver = "Dreamwatcher Ilse"
+objectives = Array[ExtResource("1_exd8c")]([SubResource("Resource_b701a"), SubResource("Resource_x1udc")])
+offer_lines = PackedStringArray("The giant dreams, and some of its dreams get loose. They drift about the moor.", "They\'re not cruel. They just don\'t know where they end. Neither do the hounds.", "Eight wisps and four hounds. Then the sleepers can sleep in peace.")
+reminder_lines = PackedStringArray("Dreamwisps and gristlehounds on Marrowmoor, around Mirestead.")
+complete_lines = PackedStringArray("Quiet. The sleepers are only snoring now. That\'s the way I like them.")
+reward_gold = 1400
+reward_xp = 4400
+reward_gear_rarity = 2
+reward_gear_tier = 5

@@ -3,11 +3,19 @@ extends Area2D
 ## An ItemStack lying on the ground. Hops out on spawn, glows in its rarity
 ## color, drifts toward a nearby player, and goes into the bag on touch.
 ## Dropped-by-player pickups use a longer delay and no magnet.
-## With `gold` > 0 it is a coin pile instead (drawn in code, goes to the purse).
+## With `gold` > 0 it is coins instead (`art/coins.txt`: one turning coin, or a pile that grows
+## with the amount), which go to the purse.
 
 const MAGNET_RANGE: float = 28.0
 const MAGNET_SPEED: float = 140.0
 const GOLD_COLOR: Color = Color("ffd23f")
+const ATLAS: Texture2D = preload("res://assets/tilesets/world_atlas.png")
+## Atlas row of the coins: the turning coin's frames, then three piles.
+const COIN_ROW: int = 439
+const SPIN_FRAMES: int = 6
+const SPIN_FPS: float = 9.0
+## Gold at which each pile (1-3) starts; less is one turning coin.
+const PILES: Array[int] = [8, 40, 200]
 ## Gear worth running for is heard as it falls.
 const DROP_SOUNDS: Dictionary[ItemData.Rarity, StringName] = {
 	ItemData.Rarity.RARE: &"drop_rare",
@@ -21,8 +29,19 @@ var pickup_delay: float = 0.35
 var magnet: bool = true
 
 var _time: float = 0.0
+var _coins: AtlasTexture
 
 @onready var sprite: Sprite2D = $Sprite
+
+
+## Where in ATLAS the coins for this much gold are: the biggest pile it reaches, or the
+## turning coin's frame at `time` (seconds). The loot feed draws its gold rows with it too.
+static func coin_cell(amount: int, time: float) -> Rect2:
+	var column: int = int(time * SPIN_FPS) % SPIN_FRAMES
+	for i: int in PILES.size():
+		if amount >= PILES[i]:
+			column = SPIN_FRAMES + i
+	return Rect2(column * 16, COIN_ROW * 16, 16, 16)
 
 
 ## Convenience for spawning plain items from code/tests.
@@ -34,7 +53,13 @@ func _ready() -> void:
 	monitoring = false
 	CaveLighting.unshaded(self)
 	body_entered.connect(_on_body_entered)
-	if stack != null:
+	if gold > 0:
+		_coins = AtlasTexture.new()
+		_coins.atlas = ATLAS
+		sprite.texture = _coins
+		sprite.offset = Vector2(0, -1)
+		_show_coins()
+	elif stack != null:
 		sprite.texture = stack.item.icon
 		if magnet and stack.item is EquipmentData and DROP_SOUNDS.has(stack.item.rarity):
 			Audio.play(DROP_SOUNDS[stack.item.rarity])
@@ -53,6 +78,8 @@ func _physics_process(delta: float) -> void:
 		monitoring = true
 	if _time > 0.4:
 		sprite.position.y = roundf(sin(_time * 4.0) * 1.0) - 1.0
+	if _coins != null:
+		_show_coins()
 	queue_redraw()
 	if _time < pickup_delay or not magnet:
 		return
@@ -70,6 +97,7 @@ func _on_body_entered(body: Node2D) -> void:
 		return
 	if gold > 0:
 		GameState.ensure_character().add_gold(gold)
+		EventBus.gold_gained.emit(gold)
 		Fx.float_text(get_parent(), global_position, "+%d gold" % gold, GOLD_COLOR)
 		gold = 0
 		Audio.play(&"coins")
@@ -85,6 +113,7 @@ func _on_body_entered(body: Node2D) -> void:
 		Fx.float_text(get_parent(), global_position, "Bag full", Color(0.8, 0.8, 0.8))
 		return
 	EventBus.item_picked_up.emit(stack.item)
+	EventBus.loot_gained.emit(stack.copy(taken))
 	Audio.play(&"pickup")
 	var label: String = stack.display_name()
 	if taken > 1:
@@ -129,11 +158,15 @@ func _draw_beam(glow: Color, pulse: float) -> void:
 		)
 
 
+## Shows the coins for this much gold now.
+func _show_coins() -> void:
+	_coins.region = coin_cell(gold, _time)
+
+
+## A soft shadow under the coins, smaller while they hop up.
 func _draw_coins() -> void:
-	var lift: Vector2 = sprite.position
-	var piles: int = clampi(gold / 3 + 1, 1, 3)
-	for i: int in piles:
-		var p: Vector2 = lift + Vector2(-3 + i * 3, 4 - (i % 2) * 2)
-		draw_circle(p, 2.5, Color(0.25, 0.15, 0.0))
-		draw_circle(p, 2.0, GOLD_COLOR)
-		draw_rect(Rect2(p + Vector2(-0.5, -1), Vector2(1, 1)), Color.WHITE)
+	var lift: float = -sprite.position.y
+	var width: float = 5.0 if gold < PILES[0] else 7.0
+	draw_set_transform(Vector2(0, 6), 0.0, Vector2(1.0, 0.4))
+	draw_circle(Vector2.ZERO, maxf(2.0, width - lift * 0.4), Color(0, 0, 0, 0.3))
+	draw_set_transform(Vector2.ZERO)

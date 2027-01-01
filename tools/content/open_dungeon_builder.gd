@@ -25,7 +25,8 @@ const ASH_ROW: int = 38
 ## What pools can hold (layout.LIQUID) -> its terrain row.
 const SAND_ROW: int = 86
 ## Stone of their own for some dungeons (layout.THEME; art_terrain.gd THEMES):
-## [floor, floor with specks, rock, cliff rock, rock row, cobble row].
+## [floor, floor with specks, rock, cliff rock, rock row, cobble row, and the column the
+## rock and cobbles start at if not 0].
 const THEMES: Dictionary[String, Array] = {
 	"cave":
 	[
@@ -153,11 +154,102 @@ const THEMES: Dictionary[String, Array] = {
 		370,
 		371,
 	],
+	"chrysalis":
+	[
+		Vector2i(3, 412),
+		Vector2i(4, 412),
+		[Vector2i(0, 412), Vector2i(2, 412)],
+		Vector2i(1, 412),
+		408,
+		409,
+	],
+	"noonfall":
+	[
+		Vector2i(11, 412),
+		Vector2i(12, 412),
+		[Vector2i(8, 412), Vector2i(10, 412)],
+		Vector2i(9, 412),
+		410,
+		411,
+	],
+	"lantern":
+	[
+		Vector2i(3, 444),
+		Vector2i(4, 444),
+		[Vector2i(0, 444), Vector2i(2, 444)],
+		Vector2i(1, 444),
+		440,
+		441,
+	],
+	"assembly":
+	[
+		Vector2i(11, 444),
+		Vector2i(12, 444),
+		[Vector2i(8, 444), Vector2i(10, 444)],
+		Vector2i(9, 444),
+		442,
+		443,
+	],
+	"firebox":
+	[
+		Vector2i(3, 491),
+		Vector2i(4, 491),
+		[Vector2i(0, 491), Vector2i(2, 491)],
+		Vector2i(1, 491),
+		487,
+		488,
+	],
+	"well":
+	[
+		Vector2i(11, 491),
+		Vector2i(12, 491),
+		[Vector2i(8, 491), Vector2i(10, 491)],
+		Vector2i(9, 491),
+		489,
+		490,
+	],
+	"eye":
+	[
+		Vector2i(3, 275),
+		Vector2i(4, 275),
+		[Vector2i(0, 275), Vector2i(2, 275)],
+		Vector2i(1, 275),
+		273,
+		274,
+	],
+	"loft":
+	[
+		Vector2i(19, 491),
+		Vector2i(20, 491),
+		[Vector2i(16, 491), Vector2i(18, 491)],
+		Vector2i(17, 491),
+		487,
+		488,
+		16,
+	],
+	"nights":
+	[
+		Vector2i(27, 491),
+		Vector2i(28, 491),
+		[Vector2i(24, 491), Vector2i(26, 491)],
+		Vector2i(25, 491),
+		489,
+		490,
+		16,
+	],
 }
 ## Themes that are houses: a carpet in every lair.
 const CARPETED: Array[String] = ["hall", "winter", "liner"]
 const LIQUID_ROWS: Dictionary[String, int] = {
-	"water": 37, "lake": 24, "lava": 39, "bile": 171, "honey": 225, "sap": 226, "wine": 289
+	"water": 37,
+	"lake": 24,
+	"sky": 277,
+	"night": 214,
+	"lava": 39,
+	"bile": 171,
+	"honey": 225,
+	"sap": 226,
+	"wine": 289
 }
 ## Liquids that glow.
 const POOL_LIGHTS: Dictionary[String, Color] = {
@@ -173,6 +265,11 @@ const THIN: int = 3
 const RUG_EDGE: int = 3
 ## Torches hang on the walls over town floors this far apart.
 const TORCH_GAP: int = 9
+## Along the ways (corridors), a torch hangs where none is this near (cells), so
+## no stretch of a long corridor is black (plan item 3).
+const WAY_TORCH_GAP: int = 11
+## Way lamps stand only where the side wall runs straight this many cells up and down.
+const WAY_RUN: int = 3
 ## Floor cells kept free of strewn props around camps, gates and people.
 const CLEARING: int = 3
 const PIC_ROCK: Color = Color("241f33")
@@ -185,7 +282,9 @@ const PIC_LIQUIDS: Dictionary[String, Color] = {
 	"bile": Color("8fbf3f"),
 	"honey": Color("f0a838"),
 	"sap": Color("5fb0ec"),
-	"wine": Color("b8365a")
+	"wine": Color("b8365a"),
+	"sky": Color("8fc0ec"),
+	"night": Color("2c3a78")
 }
 const PIC_LAIR: Color = Color("9a5560")
 const PIC_FLOORS: Dictionary[String, Color] = {
@@ -216,11 +315,16 @@ const TENT_SPOTS: Array[Vector2i] = [
 var layout: Object
 ## Its row of THEMES.
 var theme: Array
+## Its key in THEMES (layout.THEME, "cave" if it has none).
+var theme_id: String = "cave"
 var floors: Dictionary[Vector2i, bool] = {}
 ## Cells no strewn prop may stand on (ways, roads, camps, placed props…).
 var taken: Dictionary[Vector2i, bool] = {}
 var water: Dictionary[Vector2i, bool] = {}
 var road: Dictionary[Vector2i, bool] = {}
+## Floor cells carved by the ways.
+var way_cells: Dictionary[Vector2i, bool] = {}
+var way_lamps: Array[Vector2i] = []
 ## Region or lair name -> its cells.
 var areas: Dictionary[String, Dictionary] = {}
 ## Every prop: [name, cell of its foot].
@@ -234,7 +338,8 @@ var _rng: RandomNumberGenerator = RandomNumberGenerator.new()
 
 func _init(p_layout: Object) -> void:
 	layout = p_layout
-	theme = THEMES[layout.get_script().get_script_constant_map().get("THEME", "cave")]
+	theme_id = layout.get_script().get_script_constant_map().get("THEME", "cave")
+	theme = THEMES[theme_id]
 
 
 func build() -> Error:
@@ -243,6 +348,7 @@ func build() -> Error:
 	_carve()
 	_reserve()
 	_strew()
+	_lamp_ways()
 	var err: Error = _save_map()
 	if err == OK:
 		err = _save_picture()
@@ -325,6 +431,7 @@ func _way(way: Array) -> void:
 	var points: Array = way.slice(1)
 	for cell: Vector2i in _line(points, way[0], true):
 		floors[cell] = true
+		way_cells[cell] = true
 	for cell: Vector2i in _line(points, 3, false):
 		taken[cell] = true
 
@@ -483,6 +590,65 @@ func _strew() -> void:
 					left -= 1
 
 
+## A standing lamp on up-and-down ways, which have no top wall for a torch: against the side
+## rock, where no light stands near. The lamp is the dungeon's own (`_way_lamp`).
+func _lamp_ways() -> void:
+	var lamp: String = _way_lamp()
+	var lit: Array[Vector2i] = []
+	for prop: Array in props:
+		if (layout.PROPS[prop[0]] as Array).size() > 3:
+			lit.append(prop[1])
+	var lairs: Dictionary[Vector2i, bool] = {}
+	for lair: Array in layout.LAIRS:
+		lairs.merge(areas[lair[1]])
+	var town: Dictionary = areas[layout.TOWN]
+	var cells: Array[Vector2i] = way_cells.keys()
+	cells.sort()
+	for cell: Vector2i in cells:
+		if town.has(cell) or lairs.has(cell) or not _straight_side(cell):
+			continue
+		if _clash(lamp, cell, false) != "" or _clash(lamp, cell + Vector2i.DOWN, false) != "":
+			continue
+		if lit.any(func(other: Vector2i) -> bool: return _gap(other, cell) < WAY_TORCH_GAP):
+			continue
+		_put(lamp, cell)
+		lit.append(cell)
+		way_lamps.append(cell)
+
+
+## The glowing prop this dungeon places most that is small enough for a way; a brazier if none.
+func _way_lamp() -> String:
+	var counts: Dictionary[String, int] = {}
+	for prop: Array in layout.PLACED:
+		var row: Array = layout.PROPS[prop[0]]
+		if row.size() > 3 and (row[0] as Rect2i).size.x == 1 and (row[1] as Vector2).x > 0:
+			counts[prop[0]] = counts.get(prop[0], 0) + 1
+	var best: String = "brazier"
+	for prop: String in counts:
+		if counts[prop] > counts.get(best, 0):
+			best = prop
+	return best
+
+
+## Whether `cell` lies against a straight up-and-down wall, three cells of it above and below.
+func _straight_side(cell: Vector2i) -> bool:
+	for side: Vector2i in [Vector2i.LEFT, Vector2i.RIGHT]:
+		var straight: bool = true
+		for k: int in range(-WAY_RUN, WAY_RUN + 1):
+			var at: Vector2i = cell + Vector2i.DOWN * k
+			if not floors.has(at) or floors.has(at + side):
+				straight = false
+				break
+		if straight:
+			return true
+	return false
+
+
+func _gap(a: Vector2i, b: Vector2i) -> int:
+	var d: Vector2i = (a - b).abs()
+	return maxi(d.x, d.y)
+
+
 # --- Map scene ----------------------------------------------------------------------
 
 
@@ -520,6 +686,7 @@ func _save_map() -> Error:
 	var blockers: TileMapLayer = _layer(root, "Blockers")
 	for cell: Vector2i in water:
 		blockers.set_cell(cell, 0, BLOCK_FULL)
+	var column: int = theme[6] if theme.size() > 6 else 0
 	var moss: Dictionary = {}
 	var ash: Dictionary = {}
 	var sand: Dictionary = {}
@@ -527,19 +694,19 @@ func _save_map() -> Error:
 	_cover(moss, ash, cobbles)
 	_cover_sand(sand)
 	for entry: Array in [
-		["Moss", moss, MOSS_ROW, 1],
-		["Ash", ash, ASH_ROW, 1],
-		["Cobbles", cobbles, theme[5], Terrain.VARIANTS],
-		["Sand", sand, SAND_ROW, Terrain.VARIANTS],
-		["Water", water, LIQUID_ROWS[layout.LIQUID], 1],
-		["Rock", rock, theme[4], Terrain.VARIANTS],
+		["Moss", moss, MOSS_ROW, 1, 0],
+		["Ash", ash, ASH_ROW, 1, 0],
+		["Cobbles", cobbles, theme[5], Terrain.VARIANTS, column],
+		["Sand", sand, SAND_ROW, Terrain.VARIANTS, 0],
+		["Water", water, LIQUID_ROWS[layout.LIQUID], 1, 0],
+		["Rock", rock, theme[4], Terrain.VARIANTS, column],
 	]:
 		if entry[0] == "Sand" and sand.is_empty():
 			continue
 		var layer: TileMapLayer = Terrain.make_layer(entry[0], _tile_set)
 		root.add_child(layer)
 		layer.owner = root
-		Terrain.paint(layer, entry[1], entry[2], bounds, entry[3])
+		Terrain.paint(layer, entry[1], entry[2], bounds, entry[3], entry[4])
 		if entry[0] == "Water" and layout.LIQUID == "lava":
 			# Lava gives its own light.
 			var glow: CanvasItemMaterial = CanvasItemMaterial.new()
@@ -607,7 +774,7 @@ func _cover(moss: Dictionary, ash: Dictionary, cobbles: Dictionary) -> void:
 						moss[cell] = true
 	for lair: Array in layout.LAIRS:
 		var rect: Rect2i = lair[2]
-		if layout.THEME in CARPETED:
+		if theme_id in CARPETED:
 			for cell: Vector2i in _rect_cells(rect.grow(-RUG_EDGE)):
 				cobbles[cell] = true
 			continue
@@ -665,6 +832,7 @@ func _light(root: Node2D) -> void:
 			if x - last >= TORCH_GAP and town.has(cell) and not floors.has(cell + Vector2i.UP):
 				torches.set_cell(cell + Vector2i.UP, 0, TORCH)
 				last = x
+	_hang_way_torches(torches, town)
 	var lights: Node2D = Node2D.new()
 	lights.name = "TorchLights"
 	root.add_child(lights)
@@ -687,6 +855,21 @@ func _light(root: Node2D) -> void:
 			light.set(&"tint", POOL_LIGHTS[layout.LIQUID])
 			light.set(&"radius", roundi((pool[1] as Vector2).x * TILE + 44.0))
 			light.set(&"flicker", 0.05)
+
+
+## Torches on the walls over the ways, where no torch hangs near.
+func _hang_way_torches(torches: TileMapLayer, town: Dictionary) -> void:
+	var hung: Array[Vector2i] = torches.get_used_cells()
+	hung.append_array(way_lamps)
+	var cells: Array[Vector2i] = way_cells.keys()
+	cells.sort()
+	for cell: Vector2i in cells:
+		var wall: Vector2i = cell + Vector2i.UP
+		if floors.has(wall) or town.has(cell) or water.has(cell) or not floors.has(cell):
+			continue
+		if not hung.any(func(other: Vector2i) -> bool: return _gap(other, wall) < WAY_TORCH_GAP):
+			torches.set_cell(wall, 0, TORCH)
+			hung.append(wall)
 
 
 func _add_light(lights: Node2D, light_name: String, at: Vector2) -> Node:

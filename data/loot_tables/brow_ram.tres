@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="LootTable" format=3]
+
+[ext_resource type="Script" path="res://src/items/loot_entry.gd" id="1_t70vw"]
+[ext_resource type="Resource" path="res://data/loot_tables/potions_brass.tres" id="2_afspr"]
+[ext_resource type="Resource" path="res://data/loot_tables/gear_brass.tres" id="3_7t4bb"]
+[ext_resource type="Resource" path="res://data/items/browmoss.tres" id="4_vvwem"]
+[ext_resource type="Script" path="res://src/items/loot_table.gd" id="5_1gxa2"]
+
+[sub_resource type="Resource" id="Resource_0f2h4"]
+script = ExtResource("1_t70vw")
+sub_table = ExtResource("2_afspr")
+weight = 3
+
+[sub_resource type="Resource" id="Resource_8jy5r"]
+script = ExtResource("1_t70vw")
+sub_table = ExtResource("3_7t4bb")
+weight = 3
+
+[sub_resource type="Resource" id="Resource_t81rn"]
+script = ExtResource("1_t70vw")
+item = ExtResource("4_vvwem")
+max_count = 2
+
+[resource]
+script = ExtResource("5_1gxa2")
+nothing_weight = 12
+entries = Array[ExtResource("1_t70vw")]([SubResource("Resource_0f2h4"), SubResource("Resource_8jy5r"), SubResource("Resource_t81rn")])

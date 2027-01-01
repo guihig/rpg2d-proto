@@ -1,0 +1,64 @@
+# The armor of the Brass Reach worn (GearLooksBrass): the Undertide's tier 4 pieces,
+# recolored ("from=" as in gear_loot.txt). Written by .tmp/brass4/looks.py.
+
+@ head_gear.rivetplate_helm all from=head_gear.hullplate_helm swap=f1,s2,D3,S4,nK,1n,2y,3Y,5z
+
+@ shoulders.rivetplate_pauldrons all from=shoulders.hullplate_pauldrons swap=f1,s2,D3,S4,nK,1n,2y,3Y,5z
+
+@ torso.rivetplate_plate all from=torso.hullplate_coat swap=f1,s2,D3,S4,nK,1n,2y,3Y,5z
+
+@ head_gear.stoker_cap all from=head_gear.shipwright_bandana swap=bK,B1,c2,yq,1K
+
+@ mantle.stoker_mantle all from=mantle.shipwright_mantle swap=bK,B1,c2,yq,1K
+
+@ torso.stoker_apron all from=torso.shipwright_vest swap=bK,B1,c2,yq,1K
+
+@ cloak.soot_cloak all from=cloak.sailcloth_cloak swap=A3,a2,w4,q1,RK
+
+@ mantle.soot_cloak all from=mantle.sailcloth_cloak swap=A3,a2,w4,q1,RK
+
+@ head_gear.gaugeplate_helm all from=head_gear.broadside_helm swap=1n,2y,3Y,Km,rK,R1,q2
+
+@ shoulders.gaugeplate_pauldrons all from=shoulders.broadside_pauldrons swap=1n,2y,3Y,Km,rK,R1,q2
+
+@ torso.gaugeplate_plate all from=torso.broadside_plate swap=1n,2y,3Y,Km,rK,R1,q2
+
+@ circlet.sootwalker_hood all from=circlet.inkrunner_hood swap=pK,P1,v2,yd,YD
+
+@ head_gear.sootwalker_hood all from=head_gear.inkrunner_hood swap=pK,P1,v2,yd,YD
+
+@ mantle.sootwalker_mantle all from=mantle.inkrunner_mantle swap=pK,P1,v2,yd,YD
+
+@ torso.sootwalker_leathers all from=torso.inkrunner_leathers swap=pK,P1,v2,yd,YD
+
+@ head_gear.draftsman_hat all from=head_gear.purser_hat swap=bt,BT,cu,1K
+
+@ mantle.draftsman_mantle all from=mantle.purser_mantle swap=bt,BT,cu,1K
+
+@ torso.draftsman_coat all from=torso.purser_coat swap=bt,BT,cu,1K
+
+@ cloak.smokesignal_cape all from=cloak.signal_cape swap=rR,Rq,qY
+
+@ mantle.smokesignal_cape all from=mantle.signal_cape swap=rR,Rq,qY
+
+@ head_gear.colossus_helm all from=head_gear.bellwrought_helm swap=f1,d2,D3,Y4,Tr,uR,wq
+
+@ shoulders.colossus_pauldrons all from=shoulders.bellwrought_pauldrons swap=f1,d2,D3,Y4,Tr,uR,wq
+
+@ torso.colossus_plate all from=torso.bellwrought_plate swap=f1,d2,D3,Y4,Tr,uR,wq
+
+@ head_gear.springheel_hood all from=head_gear.gulpjaw_hood swap=bn,1m,By,TY,uz
+
+@ shoulders.springheel_spaulders all from=shoulders.gulpjaw_spaulders swap=bn,1m,By,TY,uz
+
+@ torso.springheel_jerkin all from=torso.gulpjaw_jerkin swap=bn,1m,By,TY,uz
+
+@ head_gear.clockwright_hood all from=head_gear.glimmerveil_hood swap=pt,PT,vu,Ey,TY,uz
+
+@ mantle.clockwright_mantle all from=mantle.glimmerveil_mantle swap=pt,PT,vu,Ey,TY,uz
+
+@ torso.clockwright_robe all from=torso.glimmerveil_robe swap=pt,PT,vu,Ey,TY,uz
+
+@ cloak.steamveil_cape all from=cloak.nightwater_cape swap=b4,K2,u3,13
+
+@ mantle.steamveil_cape all from=mantle.nightwater_cape swap=b4,K2,u3,13

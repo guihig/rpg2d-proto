@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_mju03"]
+[ext_resource type="Resource" path="res://data/items/skyiron_bar.tres" id="2_0m3ll"]
+[ext_resource type="Resource" path="res://data/items/skystone.tres" id="3_mg7ej"]
+[ext_resource type="Resource" path="res://data/items/zephyrite_bar.tres" id="4_me5r0"]
+[ext_resource type="Resource" path="res://data/items/storm_idol.tres" id="5_fquvg"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_ibuut"]
+
+[sub_resource type="Resource" id="Resource_70314"]
+script = ExtResource("1_mju03")
+item = ExtResource("2_0m3ll")
+count = 4
+
+[sub_resource type="Resource" id="Resource_bn2a1"]
+script = ExtResource("1_mju03")
+item = ExtResource("3_mg7ej")
+count = 6
+
+[sub_resource type="Resource" id="Resource_1k5wp"]
+script = ExtResource("1_mju03")
+item = ExtResource("4_me5r0")
+
+[resource]
+script = ExtResource("6_ibuut")
+id = &"sky_storm_idol"
+output = ExtResource("5_fquvg")
+ingredients = Array[ExtResource("1_mju03")]([SubResource("Resource_70314"), SubResource("Resource_bn2a1"), SubResource("Resource_1k5wp")])
+gold_cost = 6800
+skill_level = 43
+xp = 6600

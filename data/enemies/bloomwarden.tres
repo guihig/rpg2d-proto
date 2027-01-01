@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Resource" path="res://data/loot_tables/bloomwarden.tres" id="1_27n2y"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_sp7o6"]
+[ext_resource type="Script" path="res://src/entities/enemies/enemy_data.gd" id="3_2ne7s"]
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="4_st2tt"]
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="5_n4s1v"]
+[ext_resource type="Resource" path="res://data/spells/pollinate.tres" id="5_st2tt"]
+[ext_resource type="Resource" path="res://data/spells/pollen.tres" id="6_n4s1v"]
+[ext_resource type="Resource" path="res://data/spells/bloom_sigh.tres" id="7_yhf8w"]
+
+[sub_resource type="Resource" id="Resource_yhf8w"]
+script = ExtResource("5_n4s1v")
+max_hp = 1568
+attack = 29
+defense = 19
+move_speed = 40.0
+crit_chance = 0.0
+
+[resource]
+script = ExtResource("3_2ne7s")
+id = &"bloomwarden"
+display_name = "Bloomwarden"
+roles = 4
+voice = &"folk"
+stats = SubResource("Resource_yhf8w")
+xp = 216
+skill_xp_scale = 0.1
+level = 38
+loot_table = ExtResource("1_27n2y")
+gold_min = 44
+gold_max = 78
+gold_chance = 0.6
+aggro_range = 160.0
+leash_range = 265.0
+attack_range = 150.0
+attack_cooldown = 1.5
+preferred_distance = 104.0
+spells = Array[ExtResource("4_st2tt")]([ExtResource("5_st2tt"), ExtResource("6_n4s1v"), ExtResource("7_yhf8w")])

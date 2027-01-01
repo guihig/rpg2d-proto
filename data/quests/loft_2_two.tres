@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_sugia"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_mk0x8"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="3_uqcbs"]
+
+[sub_resource type="Resource" id="Resource_e52bo"]
+script = ExtResource("1_sugia")
+target = &"jarred_gale"
+label = "The Jarred Gale (up the west side)"
+
+[sub_resource type="Resource" id="Resource_ap4eu"]
+script = ExtResource("1_sugia")
+target = &"thunder_ram"
+label = "The Thunder Ram (up the east side)"
+
+[resource]
+script = ExtResource("3_uqcbs")
+id = &"loft_2_two"
+title = "Two Bad Storms"
+giver = "Loftmaster Ivo Brand"
+objectives = Array[ExtResource("1_sugia")]([SubResource("Resource_e52bo"), SubResource("Resource_ap4eu")])
+requires = Array[StringName]([&"loft_1_jars"])
+offer_lines = PackedStringArray("Two things are keeping us off the top of the rod. The Gale is in the biggest jar we have.", "The Ram was a goat. Lightning made it something else. It charges anything that moves.", "Settle either one and the Copper Door can open. Both, and I\'ll buy you a jar of sunshine.")
+reminder_lines = PackedStringArray("The Gale is up the west side, past the Open Floor; the Ram up the east, past the Rafters.")
+complete_lines = PackedStringArray("Quiet up there. You can hear the rod singing again. That\'s how it should sound.")
+reward_gold = 3300
+reward_xp = 11600
+reward_gear_rarity = 3
+reward_gear_tier = 6

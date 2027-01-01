@@ -714,7 +714,29 @@ func _sail_sign(sign: StringName, at: Vector2, cloth: Color) -> Color:
 				cloth = Color("c83a40") if at.x < 4.0 else Color("8c1e34")
 			if absf(at.x - 2.0) < 4.0 and absf(at.y + 13.0) < 2.5:
 				cloth = Color("5f9a5c")
+		&"lantern":
+			if absf(at.x) < 6.0 and at.y > -8.0 and at.y < 8.0:
+				cloth = (
+					Color("ffcf6a") if absf(at.x) < 4.0 and absf(at.y) < 6.0 else Color("1c1a28")
+				)
+			if absf(at.x) < 4.0 and absf(at.y + 10.0) < 2.0:
+				cloth = Color("1c1a28")
 		&"wave":
 			if d < 13.0 and posmod(int(at.y + 2.5 * sin(at.x * 0.55)), 8) < 3:
 				return Color("f4ecd8")
+		&"bone":
+			var shaft: bool = absf(at.x + at.y) < 2.2 and absf(at.x - at.y) < 18.0
+			var shaft2: bool = absf(at.x - at.y) < 2.2 and absf(at.x + at.y) < 18.0
+			var knobs: bool = absf(absf(at.x) - 9.0) < 2.6 and absf(absf(at.y) - 9.0) < 2.6
+			if shaft or shaft2 or knobs:
+				cloth = Color("5a4a3a")
+		&"gear":
+			var tooth: bool = d < 14.0 and int(rad_to_deg(at.angle()) + 360) % 40 < 18
+			if (d < 10.5 or tooth) and d > 4.0:
+				cloth = Color("d8a040") if at.x + at.y < 2.0 else Color("8a5a1c")
+		&"kite":
+			if absf(at.x) / 9.0 + absf(at.y) / (13.0 if at.y > 0.0 else 9.0) <= 1.0:
+				cloth = Color("d8523c") if at.x < 0.0 else Color("a8342c")
+			if at.y > 13.0 and at.y < 20.0 and absf(at.x - 2.0 * sin(at.y * 0.7)) < 1.0:
+				cloth = Color("d8523c")
 	return cloth

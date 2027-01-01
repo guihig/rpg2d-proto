@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_0gmcr"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_lue82"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="3_awya0"]
+
+[sub_resource type="Resource" id="Resource_njgf3"]
+script = ExtResource("1_0gmcr")
+target = &"brow_ram"
+count = 6
+label = "Brow rams"
+
+[sub_resource type="Resource" id="Resource_l01ej"]
+script = ExtResource("1_0gmcr")
+target = &"skullcrow"
+count = 6
+label = "Skullcrows"
+
+[resource]
+script = ExtResource("3_awya0")
+id = &"yarrow_1_rams"
+title = "The Brow"
+giver = "Elder Yarrow"
+objectives = Array[ExtResource("1_0gmcr")]([SubResource("Resource_njgf3"), SubResource("Resource_l01ej")])
+offer_lines = PackedStringArray("Up here the rams butt anything that moves and the crows pick at what\'s left.", "Six of each, so we can walk to the Eye without being butted or picked.")
+reminder_lines = PackedStringArray("Brow rams and skullcrows on the Skullcap, around Browhold.")
+complete_lines = PackedStringArray("You can walk to the Eye now. Don\'t look in it too long.")
+reward_gold = 1700
+reward_xp = 5400
+reward_gear_rarity = 2
+reward_gear_tier = 5

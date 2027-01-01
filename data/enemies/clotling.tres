@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Resource" path="res://data/loot_tables/clotling.tres" id="1_1jx6l"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_nwh7n"]
+[ext_resource type="Script" path="res://src/entities/enemies/enemy_data.gd" id="3_ij8es"]
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="4_1sjej"]
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="5_v578y"]
+
+[sub_resource type="Resource" id="Resource_wbir1"]
+script = ExtResource("5_v578y")
+max_hp = 1416
+attack = 62
+defense = 22
+move_speed = 78.0
+crit_chance = 0.0
+
+[resource]
+script = ExtResource("3_ij8es")
+id = &"clotling"
+display_name = "Clotling"
+voice = &"critter"
+stats = SubResource("Resource_wbir1")
+xp = 171
+skill_xp_scale = 0.11
+level = 37
+loot_table = ExtResource("1_1jx6l")
+gold_min = 36
+gold_max = 64
+gold_chance = 0.45
+leash_range = 265.0
+attack_range = 100.0
+attack_cooldown = 1.5
+steady = true

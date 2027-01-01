@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_smulg"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_vi6vn"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_xg8xi"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_5f1hj"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_m5v5t"]
+atlas = ExtResource("2_vi6vn")
+region = Rect2(176, 4416, 16, 16)
+
+[sub_resource type="Resource" id="Resource_bkgo0"]
+script = ExtResource("3_xg8xi")
+stat = &"defense"
+flat = 39.0
+
+[sub_resource type="Resource" id="Resource_lguf7"]
+script = ExtResource("3_xg8xi")
+stat = &"max_hp"
+flat = 48.0
+
+[resource]
+script = ExtResource("4_5f1hj")
+slot = 8
+modifiers = Array[ExtResource("3_xg8xi")]([SubResource("Resource_bkgo0"), SubResource("Resource_lguf7")])
+affix_pool = ExtResource("1_smulg")
+look = &"suturebound_boots"
+set_id = &"suturebound"
+tier = 5
+dropped_by = "the Forgotten"
+id = &"suturebound_boots"
+display_name = "Suturebound Boots"
+icon = SubResource("AtlasTexture_m5v5t")
+rarity = 3
+value = 750
+description = "Hard and quiet. The listeners wear them so the skull does not hear them coming."

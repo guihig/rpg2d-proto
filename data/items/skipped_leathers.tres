@@ -1,0 +1,47 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_g48wo"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_wppbn"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_hfahj"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_dxebk"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_aim76"]
+atlas = ExtResource("2_wppbn")
+region = Rect2(112, 4832, 16, 16)
+
+[sub_resource type="Resource" id="Resource_gf72w"]
+script = ExtResource("3_hfahj")
+stat = &"defense"
+flat = 50.0
+
+[sub_resource type="Resource" id="Resource_w2vlb"]
+script = ExtResource("3_hfahj")
+stat = &"attack"
+flat = 24.0
+
+[sub_resource type="Resource" id="Resource_3fsie"]
+script = ExtResource("3_hfahj")
+stat = &"crit_chance"
+flat = 0.07
+
+[resource]
+script = ExtResource("4_dxebk")
+slot = 5
+modifiers = Array[ExtResource("3_hfahj")]([SubResource("Resource_gf72w"), SubResource("Resource_w2vlb"), SubResource("Resource_3fsie")])
+affix_pool = ExtResource("1_g48wo")
+look = &"skipped_leathers"
+made_for = &"rogue"
+specials = Dictionary[StringName, float]({
+&"close_foes": 0.11,
+&"dodge_cooldown": -0.28
+})
+power_text = "Dodges are ready 28% sooner and you deal 11% more damage to foes beside you."
+set_id = &"the_nameless_hour"
+tier = 5
+dropped_by = "the Stowaway"
+id = &"skipped_leathers"
+display_name = "Skipped Beat Leathers"
+icon = SubResource("AtlasTexture_aim76")
+rarity = 4
+value = 2000
+description = "Black as the gap between two beats. Nobody sees what happens in it."

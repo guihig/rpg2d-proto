@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="SeedData" format=3]
+
+[ext_resource type="Resource" path="res://data/items/smokebloom.tres" id="1_ioq0l"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_itkwl"]
+[ext_resource type="Script" path="res://src/home/garden/seed_data.gd" id="3_caaij"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_iysur"]
+atlas = ExtResource("2_itkwl")
+region = Rect2(80, 7520, 16, 16)
+
+[resource]
+script = ExtResource("3_caaij")
+plant_name = "Smokebloom"
+crop = ExtResource("1_ioq0l")
+level = 28
+xp = 580
+hours = 24.0
+lands = Array[StringName]([&"brass_reach"])
+only_there = true
+young = Rect2(240, 2864, 16, 16)
+ripe = Rect2(16, 7504, 16, 16)
+id = &"seed_smokebloom"
+display_name = "Smokebloom Seeds"
+icon = SubResource("AtlasTexture_iysur")
+stack_size = 99
+value = 4

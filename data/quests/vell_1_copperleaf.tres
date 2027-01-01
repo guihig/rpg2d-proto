@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_mnciy"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_e4kq2"]
+[ext_resource type="Resource" path="res://data/items/pearl_cordial.tres" id="3_bl543"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="4_3bco8"]
+
+[sub_resource type="Resource" id="Resource_1nlov"]
+script = ExtResource("1_mnciy")
+kind = 1
+target = &"copperleaf"
+count = 5
+label = "Copperleaf"
+
+[resource]
+script = ExtResource("4_3bco8")
+id = &"vell_1_copperleaf"
+title = "Breathe Out"
+giver = "Apothecary Vell"
+objectives = Array[ExtResource("1_mnciy")]([SubResource("Resource_1nlov")])
+offer_lines = PackedStringArray("Everyone in Tinwhistle coughs. The children cough in their sleep. The dogs cough.", "Copperleaf helps. It grows by the cuts where the pipes leak. It\'s green, like brass.", "Five, Herbalism 25. ...And stop holding your breath, you\'ll only cough more later.")
+reminder_lines = PackedStringArray("Five copperleaf, by the canals of Cogwater.")
+complete_lines = PackedStringArray("Lovely. I\'ll have a pot on by dark. It\'s always dark, but you know what I mean.")
+reward_gold = 760
+reward_xp = 2700
+reward_items = Array[ExtResource("2_e4kq2")]([ExtResource("3_bl543"), ExtResource("3_bl543")])
+reward_gear_tier = 4

@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_dg5ax"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_m7wqt"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_gjxge"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_crkdr"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3gs08"]
+atlas = ExtResource("2_m7wqt")
+region = Rect2(16, 7328, 16, 16)
+
+[sub_resource type="Resource" id="Resource_hu3ph"]
+script = ExtResource("3_gjxge")
+stat = &"defense"
+flat = 26.0
+
+[sub_resource type="Resource" id="Resource_q1r6h"]
+script = ExtResource("3_gjxge")
+stat = &"attack"
+flat = 8.0
+
+[sub_resource type="Resource" id="Resource_cv83c"]
+script = ExtResource("3_gjxge")
+stat = &"max_hp"
+flat = 24.0
+
+[resource]
+script = ExtResource("4_crkdr")
+slot = 4
+modifiers = Array[ExtResource("3_gjxge")]([SubResource("Resource_hu3ph"), SubResource("Resource_q1r6h"), SubResource("Resource_cv83c")])
+affix_pool = ExtResource("1_dg5ax")
+look = &"beaconguard_pauldrons"
+set_id = &"beaconguard"
+tier = 4
+dropped_by = "the Last Flame"
+id = &"beaconguard_pauldrons"
+display_name = "Beaconguard Pauldrons"
+icon = SubResource("AtlasTexture_3gs08")
+rarity = 3
+value = 600
+description = "Riveted where the storm cover used to hang. They still rattle in a wind."

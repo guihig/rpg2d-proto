@@ -1,0 +1,42 @@
+# Behind the Eye: inside the giant's skull, where it thinks and never finishes; a bell that keeps
+# starting the same little figure and breaking off, strings holding their breath, a cello
+# thinking aloud underneath and a soft pulse like something ticking over, in E minor
+bpm 76
+beats 4
+room 0.8 0.5
+play I A B A C B
+voice low cello vol=-14 oct=0
+voice pad strings vol=-20
+voice tick pulse vol=-24 pan=-0.25
+voice lead bell vol=-17 pan=0.25 echo=0.5
+voice high flute vol=-18 pan=-0.15 echo=0.4
+voice drums kit vol=-20
+
+part I
+chords Em | Em | C | B
+pad@4 ~ 1+3+5
+tick@1 e5 - b4 - | e5 - b4 - | e5 - c5 - | d#5 - b4 -
+lead e5 g5 b5 - | - - - - | e5 g5 c6 - | - - - -
+
+part A
+chords Em | Em | Am | Am | C | G | B | B
+low@4 ~ 1
+pad@4 ~ 1+3+5
+tick@1 e5 - b4 - | e5 - b4 - | e5 - a4 - | e5 - c5 - | e5 - c5 - | d5 - b4 - | d#5 - b4 - | f#5 - b4 -
+drums@2 T - | t - | T - | t - | T - | t - | T - | t t
+lead e5 g5 b5 - | a5 g5 - - | a4 c5 e5 - | d5 c5 - - | e5 g5 c6 - | b5 g5 d5 - | b4 d#5 f#5 - | - - - -
+low e3*2 g3 b3 | e3*4 | a2*2 c3 e3 | a2*4 | c3*2 e3 g3 | g2*2 b2 d3 | b2*2 d#3 f#3 | b2*4
+
+part B
+chords C | G | Am | Em | C | D | B | B
+low@4 ~ 1
+pad@4 ~ 1+3+5
+drums@2 T - | t - | T - | t - | T - | t - | T - | t t
+high c6*2 b5 g5 | d6*4 | c6*2 b5 a5 | b5*4 | e6*2 d6 c6 | d6*2 a5 f#5 | f#5*2 d#5 b4 | b4*4
+tick@1 c5 - g4 - | d5 - g4 - | c5 - a4 - | b4 - e4 - | c5 - g4 - | d5 - a4 - | d#5 - b4 - | f#5 - b4 -
+
+part C
+chords Em | Em | C | C | Am | Am | B | B
+pad@4 ~ 1+3+5
+lead e5 g5 b5 - | - - - - | e5 g5 c6 - | - - - - | e5 a5 c6 - | - - - - | d#5 f#5 b5 - | - - - -
+low@4 ~ 1

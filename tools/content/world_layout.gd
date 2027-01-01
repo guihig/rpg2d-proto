@@ -14,7 +14,8 @@ extends RefCounted
 const SEED: int = 11
 const MAP_PATH: String = "res://src/world/overworld/world_map.tscn"
 ## The town's painter and the services' data.
-const TOWN: GDScript = preload("res://tools/content/haven_painter.gd")
+const Haven = preload("res://tools/content/haven_painter.gd")
+const TOWN: GDScript = Haven
 const SHOP: String = "res://data/shops/haven_merchant.tres"
 const FORGE: String = "res://data/crafting/haven_forge.tres"
 const CAULDRON: String = "res://data/crafting/haven_cauldron.tres"
@@ -362,7 +363,7 @@ const PATHS: Array[Dictionary] = [
 ## Piers (cells of boards, over land and sea).
 const PIERS: Array[Rect2i] = [Rect2i(115, 41, 3, 12)]
 ## Big things placed by hand: [middle cell of the bottom row, scenery sprite].
-const HOUSES: Array[Array] = [[Vector2i(122, 53), &"ship"]]
+const HOUSES: Array[Array] = [[Vector2i(122, 53), &"ship"]] + Haven.HOUSES
 ## Ships (Ferry): gate name, cell, title. Where they sail is in Lands; you arrive at
 ## the spawn "Harbor".
 const FERRIES: Array[Dictionary] = [
@@ -430,7 +431,7 @@ const ENTRANCES: Array[Dictionary] = [
 		"scene": "res://src/world/dungeons/burrows.tscn",
 		"spawn": "FromHub",
 		"outside": "FromBurrows",
-		"title": "The Burrows",
+		"title": "Burrows",
 		"cave": &"cave_timber",
 	},
 	{
@@ -439,7 +440,7 @@ const ENTRANCES: Array[Dictionary] = [
 		"scene": "res://src/world/dungeons/hollow.tscn",
 		"spawn": "FromHub",
 		"outside": "FromHollow",
-		"title": "The Hollow",
+		"title": "Hollow",
 		"cave": &"cave_roots",
 	},
 	{
@@ -484,39 +485,38 @@ const LANDMARKS: Array[Dictionary] = [
 	{"id": &"cinder_shore", "cell": Vector2i(171, -38), "title": "Cinder Shore"},
 ]
 ## Fixed props [cell, atlas tile or scenery group] and lights [cell, radius, color].
-const PROPS: Array[Array] = [
-	[Vector2i(12, -45), CAMPFIRE],
-	[Vector2i(10, -45), LOG],
-	# Mirestead's fire.
-	[Vector2i(77, 18), CAMPFIRE],
-	[Vector2i(75, 18), LOG],
-	# The Sunken Shrine: a ring of old pillars.
-	[Vector2i(124, -8), PILLAR],
-	[Vector2i(128, -10), PILLAR],
-	[Vector2i(132, -8), PILLAR],
-	[Vector2i(124, -3), PILLAR],
-	[Vector2i(132, -3), PILLAR],
-	# Emberwatch's fire.
-	[Vector2i(106, -41), CAMPFIRE],
-	[Vector2i(104, -41), LOG],
-	# Haven's fire by the south benches (a rest spot).
-	[Vector2i(8, 17), CAMPFIRE],
-]
-const LIGHTS: Array[Array] = [
-	[Vector2i(12, -45), 80, Color(1.0, 0.7, 0.4)],
-	[Vector2i(77, 18), 80, Color(1.0, 0.7, 0.4)],
-	[Vector2i(128, -6), 64, Color(0.5, 1.0, 0.8)],
-	[Vector2i(106, -41), 80, Color(1.0, 0.7, 0.4)],
-	[Vector2i(120, -83), 72, Color(1.0, 0.45, 0.3)],
-	# Haven's wall torches (haven_painter.gd TORCH_COLUMNS), lit at night.
-	[Vector2i(3, 1), 56, Color(1.0, 0.72, 0.4)],
-	[Vector2i(7, 1), 56, Color(1.0, 0.72, 0.4)],
-	[Vector2i(12, 1), 56, Color(1.0, 0.72, 0.4)],
-	[Vector2i(18, 1), 56, Color(1.0, 0.72, 0.4)],
-	[Vector2i(23, 1), 56, Color(1.0, 0.72, 0.4)],
-	[Vector2i(27, 1), 56, Color(1.0, 0.72, 0.4)],
-	[Vector2i(8, 17), 72, Color(1.0, 0.7, 0.4)],
-]
+const PROPS: Array[Array] = (
+	[
+		[Vector2i(12, -45), CAMPFIRE],
+		[Vector2i(10, -45), LOG],
+		# Mirestead's fire.
+		[Vector2i(77, 18), CAMPFIRE],
+		[Vector2i(75, 18), LOG],
+		# The Sunken Shrine: a ring of old pillars.
+		[Vector2i(124, -8), PILLAR],
+		[Vector2i(128, -10), PILLAR],
+		[Vector2i(132, -8), PILLAR],
+		[Vector2i(124, -3), PILLAR],
+		[Vector2i(132, -3), PILLAR],
+		# Emberwatch's fire.
+		[Vector2i(106, -41), CAMPFIRE],
+		[Vector2i(104, -41), LOG],
+		# Haven's fire by the south benches (a rest spot).
+		[Vector2i(8, 17), CAMPFIRE],
+	]
+	+ Haven.PLANTS
+)
+const LIGHTS: Array[Array] = (
+	[
+		[Vector2i(12, -45), 80, Color(1.0, 0.7, 0.4)],
+		[Vector2i(77, 18), 80, Color(1.0, 0.7, 0.4)],
+		[Vector2i(128, -6), 64, Color(0.5, 1.0, 0.8)],
+		[Vector2i(106, -41), 80, Color(1.0, 0.7, 0.4)],
+		[Vector2i(120, -83), 72, Color(1.0, 0.45, 0.3)],
+		[Vector2i(8, 17), 72, Color(1.0, 0.7, 0.4)],
+	]
+	+ Haven.LIGHTS
+)
 ## Campfires to rest at (RestSpot): Haven, Thornwatch, Mirestead, Emberwatch.
 const RESTS: Array[Vector2i] = [
 	Vector2i(8, 17), Vector2i(12, -45), Vector2i(77, 18), Vector2i(106, -41)
@@ -859,7 +859,7 @@ const SPAWNS: Dictionary[String, Vector2] = {
 }
 
 ## Townsfolk and services (pixel positions; Haven's as before the open world).
-const PLAYER_START: Vector2 = Vector2(248, 232)
+const PLAYER_START: Vector2 = Vector2(248, 248)
 const NPCS: Array[Dictionary] = [
 	{"name": "Merchant", "pos": Vector2(88, 94), "display": "Brannoc", "row": 6, "prompt": "Trade"},
 	{

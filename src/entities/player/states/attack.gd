@@ -138,6 +138,8 @@ func _fire(base: BulletPattern, charged: bool, arrows: int) -> void:
 	# A warrior's or rogue's shots train Ranged, not Melee.
 	var ranged: bool = Quiver.needs_arrows(hero)
 	player.emitter.skill = &"ranged" if ranged else hero.class_data.main_skill
+	if player.mouse_aims or player.aim_with_mouse:
+		player.face_mouse()
 	player.weapon_pivot.rotation = player.facing.angle()
 	if pattern != null:
 		player.emitter.fire(player.boosted_pattern(pattern, charged), player.facing)

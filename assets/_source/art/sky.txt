@@ -1,0 +1,74 @@
+# The Skyfold: herbs and their nodes, potions, pelts, skystone and windglass (row 185), fish,
+# seeds and dishes (186), zephyrite (187) and the tier 6 weapons (472-474, sky_items.gd order),
+# all in columns 16-31 and all recolors of older icons. Written by .tmp/sky2/art.py.
+
+= windthistle_node 16 185 from=oilthistle_node swap=PB,pb,hG,1K,Kk
+= windthistle 21 185 from=oilthistle swap=PB,pb,hG,1K,Kk
+= cloudbloom_node 17 185 from=smokebloom_node swap=4w,35,25,Gh
+= cloudbloom 22 185 from=smokebloom swap=4w,35,25,Gh
+= stormcap_node 18 185 from=marrowcap_node swap=S4,E5,03,r2,q3
+= stormcap 23 185 from=marrowcap swap=S4,E5,03,r2,q3
+= gildpetal_node 19 185 from=copperleaf_node swap=uz,gG,GH,TY
+= gildpetal 24 185 from=copperleaf swap=uz,gG,GH,TY
+= skybell_node 20 185 from=bonebell_node swap=wc,5B,4b,Gh
+= skybell 25 185 from=bonebell swap=wc,5B,4b,Gh
+= cloud_tonic 26 185 from=greater_potion swap=qw,Rc,rB
+= sunlit_draught 27 185 from=greater_potion swap=qz,RY,ry
+= mistfox_pelt 28 185 from=boar_hide swap=m4,l5,jw,n3
+= stormgoat_fleece 29 185 from=boar_hide swap=m2,l3,j4,n1
+= skystone 30 185 from=giant_bone swap=5c,4B,3b
+= windglass 31 185 from=aquamarine swap=wu,cT,uw,Ht,Bb
+= fish_kitefin 16 186 from=fish_lampfish swap=Yc,zu,yB,2b,3B
+= fish_cloudcarp 17 186 from=fish_mothcarp swap=5w,4a,2i
+= fish_stormpike 18 186 from=fish_glasseel swap=w4,52,v3
+= fish_sunscale 19 186 from=fish_stillfin swap=3Y,2y,5z
+= seed_windthistle 20 186 outline from=seed_wheat swap=zh,YG
+= seed_cloudbloom 21 186 outline from=seed_wheat swap=zw,Y5
+= seed_stormcap 22 186 outline from=seed_wheat swap=z4,Y2
+= seed_gildpetal 23 186 outline from=seed_wheat swap=zz,YY,Ay
+= seed_skybell 24 186 outline from=seed_wheat swap=zc,YB
+= kitefin_grill 25 186 from=lampfish_skewer swap=Yc,zu
+= cloud_carp_pie 26 186 from=mothcarp_pie swap=vw,05
+= stormpike_supper 27 186 from=eel_in_aspic swap=u5,c4,v2
+= sunscale_stew 28 186 from=quiet_supper swap=4Y,5z,3y
+= zephyrite_vein 16 187 from=red_gold_vein swap=sh,dG,fg,YH,zw,yG,n1
+= zephyrite_vein_spent 17 187 from=red_gold_vein swap=s3,d2,f1,Y3,z2,w3,yK,n1
+= rich_zephyrite_vein 18 187 from=rich_iron_vein swap=cH,9h,wH,4G,3g,2g
+= zephyrite_ore 19 187 from=red_gold_ore swap=sh,dG,fg,YH,zw,yG
+= zephyrite_bar 20 187 from=iron_bar swap=5w,4H,3h,2G
+= sky_weapon_00 16 472 from=brass_weapon_00 swap=yB,Yc,zu,nd,mD,l0,KB,1b
+= sky_weapon_01 17 472 from=brass_weapon_01 swap=yB,Yc,zu,nd,mD,l0,KB,1b
+= sky_weapon_02 18 472 from=brass_weapon_02 swap=yB,Yc,zu,nd,mD,l0,KB,1b
+= sky_weapon_03 19 472 from=brass_weapon_03 swap=yB,Yc,zu,nd,mD,l0,KB,1b
+= sky_weapon_04 20 472 from=brass_weapon_04 swap=yB,Yc,zu,nd,mD,l0,KB,1b
+= sky_weapon_05 21 472 from=brass_weapon_05 swap=yB,Yc,zu,nd,mD,l0,KB,1b
+= sky_weapon_06 22 472 from=brass_weapon_06 swap=yB,Yc,zu,nd,mD,l0,KB,1b
+= sky_weapon_07 23 472 from=brass_weapon_07 swap=yB,Yc,zu,nd,mD,l0,KB,1b
+= sky_weapon_08 24 472 from=brass_weapon_08 swap=yB,Yc,zu,nd,mD,l0,KB,1b
+= sky_weapon_09 25 472 from=brass_weapon_09 swap=yB,Yc,zu,nd,mD,l0,KB,1b
+= sky_weapon_10 26 472 from=brass_weapon_10 swap=yB,Yc,zu,nd,mD,l0,KB,1b
+= sky_weapon_11 27 472 from=brass_weapon_11 swap=yB,Yc,zu,nd,mD,l0,KB,1b
+= sky_weapon_12 28 472 from=brass_weapon_12 swap=yB,Yc,zu,nd,mD,l0,KB,1b
+= sky_weapon_13 29 472 from=brass_weapon_13 swap=yB,Yc,zu,nd,mD,l0,KB,1b
+= sky_weapon_14 30 472 from=brass_weapon_14 swap=yB,Yc,zu,nd,mD,l0,KB,1b
+= sky_weapon_15 31 472 from=brass_weapon_15 swap=yB,Yc,zu,nd,mD,l0,KB,1b
+= sky_weapon_16 16 473 from=brass_weapon_16 swap=yB,Yc,zu,nd,mD,l0,KB,1b
+= sky_weapon_17 17 473 from=brass_weapon_17 swap=yB,Yc,zu,nd,mD,l0,KB,1b
+= sky_weapon_18 18 473 from=brass_weapon_18 swap=yB,Yc,zu,nd,mD,l0,KB,1b
+= sky_weapon_19 19 473 from=brass_weapon_19 swap=yB,Yc,zu,nd,mD,l0,KB,1b
+= sky_weapon_20 20 473 from=brass_weapon_20 swap=yB,Yc,zu,nd,mD,l0,KB,1b
+= sky_weapon_21 21 473 from=brass_weapon_21 swap=yB,Yc,zu,nd,mD,l0,KB,1b
+= sky_weapon_22 22 473 from=brass_weapon_22 swap=yB,Yc,zu,nd,mD,l0,KB,1b
+= sky_weapon_23 23 473 from=brass_weapon_23 swap=yB,Yc,zu,nd,mD,l0,KB,1b
+= sky_weapon_24 24 473 from=brass_weapon_24 swap=yB,Yc,zu,nd,mD,l0,KB,1b
+= sky_weapon_25 25 473 from=brass_weapon_25 swap=yB,Yc,zu,nd,mD,l0,KB,1b
+= sky_weapon_26 26 473 from=brass_weapon_26 swap=yB,Yc,zu,nd,mD,l0,KB,1b
+= sky_weapon_27 27 473 from=brass_weapon_27 swap=yB,Yc,zu,nd,mD,l0,KB,1b
+= sky_weapon_28 28 473 from=brass_weapon_28 swap=yB,Yc,zu,nd,mD,l0,KB,1b
+= sky_weapon_29 29 473 from=brass_weapon_29 swap=yB,Yc,zu,nd,mD,l0,KB,1b
+= sky_weapon_30 30 473 from=brass_weapon_30 swap=yB,Yc,zu,nd,mD,l0,KB,1b
+= sky_weapon_31 31 473 from=brass_weapon_31 swap=yB,Yc,zu,nd,mD,l0,KB,1b
+= sky_weapon_32 16 474 from=brass_weapon_32 swap=yB,Yc,zu,nd,mD,l0,KB,1b
+= sky_weapon_33 17 474 from=brass_weapon_33 swap=yB,Yc,zu,nd,mD,l0,KB,1b
+= sky_weapon_34 18 474 from=brass_weapon_34 swap=yB,Yc,zu,nd,mD,l0,KB,1b
+= sky_weapon_35 19 474 from=brass_weapon_35 swap=yB,Yc,zu,nd,mD,l0,KB,1b

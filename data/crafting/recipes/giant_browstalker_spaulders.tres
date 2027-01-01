@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_f8otm"]
+[ext_resource type="Resource" path="res://data/items/ram_fleece.tres" id="2_85hre"]
+[ext_resource type="Resource" path="res://data/items/giant_marrow.tres" id="3_tywhy"]
+[ext_resource type="Resource" path="res://data/items/skyiron_bar.tres" id="4_hibcw"]
+[ext_resource type="Resource" path="res://data/items/browstalker_spaulders.tres" id="5_jchw7"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_2a165"]
+
+[sub_resource type="Resource" id="Resource_lvole"]
+script = ExtResource("1_f8otm")
+item = ExtResource("2_85hre")
+count = 5
+
+[sub_resource type="Resource" id="Resource_fdp35"]
+script = ExtResource("1_f8otm")
+item = ExtResource("3_tywhy")
+
+[sub_resource type="Resource" id="Resource_wf06e"]
+script = ExtResource("1_f8otm")
+item = ExtResource("4_hibcw")
+
+[resource]
+script = ExtResource("6_2a165")
+id = &"giant_browstalker_spaulders"
+output = ExtResource("5_jchw7")
+ingredients = Array[ExtResource("1_f8otm")]([SubResource("Resource_lvole"), SubResource("Resource_fdp35"), SubResource("Resource_wf06e")])
+gold_cost = 5200
+skill = &"leatherworking"
+skill_level = 37
+xp = 5200

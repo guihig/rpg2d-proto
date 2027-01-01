@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_yq2fx"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_gh8wq"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_qx70c"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_fgjqe"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fb0by"]
+atlas = ExtResource("2_gh8wq")
+region = Rect2(208, 7648, 16, 16)
+
+[sub_resource type="Resource" id="Resource_p6346"]
+script = ExtResource("3_qx70c")
+stat = &"magic"
+flat = 16.0
+
+[sub_resource type="Resource" id="Resource_mcgaj"]
+script = ExtResource("3_qx70c")
+stat = &"defense"
+flat = 16.0
+
+[sub_resource type="Resource" id="Resource_v2s1x"]
+script = ExtResource("3_qx70c")
+stat = &"max_hp"
+flat = 34.0
+
+[resource]
+script = ExtResource("4_fgjqe")
+slot = 4
+modifiers = Array[ExtResource("3_qx70c")]([SubResource("Resource_p6346"), SubResource("Resource_mcgaj"), SubResource("Resource_v2s1x")])
+affix_pool = ExtResource("1_yq2fx")
+look = &"smokeweave_mantle"
+set_id = &"smokeweave"
+tier = 5
+dropped_by = "Sister Valve"
+id = &"smokeweave_mantle"
+display_name = "Smokeweave Mantle"
+icon = SubResource("AtlasTexture_fb0by")
+rarity = 3
+value = 750
+description = "Woven by the stokers' grandmothers from flue soot and patience."

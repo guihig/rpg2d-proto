@@ -13,6 +13,8 @@ const TIER_LOOT: Dictionary[int, Array] = {
 	2: ["potions_amber", "gear_amber"],
 	3: ["potions_marches", "gear_marches"],
 	4: ["potions_tide", "gear_tide"],
+	5: ["potions_brass", "gear_brass"],
+	6: ["potions_sky", "gear_sky"],
 }
 
 var _builder: Object
@@ -118,6 +120,22 @@ func _tier_4_boss(id: StringName, title: String, hp: int, defense: int, speed: f
 	boss.xp = 1450 + 90 * (boss.level - 25)
 	boss.gold_min = 170
 	boss.gold_max = 280
+	return boss
+
+
+## The same for tier 5.
+func _tier_5_boss(id: StringName, title: String, hp: int, defense: int, speed: float) -> BossData:
+	var boss: BossData = _tier_4_boss(id, title, hp, defense, speed)
+	boss.gold_min = 230
+	boss.gold_max = 380
+	return boss
+
+
+## The same for tier 6.
+func _tier_6_boss(id: StringName, title: String, hp: int, defense: int, speed: float) -> BossData:
+	var boss: BossData = _tier_4_boss(id, title, hp, defense, speed)
+	boss.gold_min = 300
+	boss.gold_max = 500
 	return boss
 
 

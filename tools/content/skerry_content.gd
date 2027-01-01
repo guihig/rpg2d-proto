@@ -241,8 +241,8 @@ const MATERIALS: Array[Array] = [
 	[&"galehound_pelt", "Galehound Pelt", Vector2i(11, 138), 1, 20, "It leans into the wind."],
 ]
 const POTIONS: Array[Array] = [
-	[&"heather_mead", "Heather Mead", Vector2i(8, 138), 2, 42, 70],
-	[&"stormkelp_broth", "Stormkelp Broth", Vector2i(9, 138), 3, 72, 105],
+	[&"heather_mead", "Heather Mead", Vector2i(8, 138), 2, 42, 60],
+	[&"stormkelp_broth", "Stormkelp Broth", Vector2i(9, 138), 3, 72, 70],
 ]
 ## One herb per island, an island's worth of Herbalism apart.
 const NODES: Array[Array] = [
@@ -609,7 +609,7 @@ const QUESTS: Dictionary[StringName, Array] = {
 	],
 	&"ragn_2_gullet":
 	[
-		"The Gullet",
+		"Gullet",
 		"Beaconkeeper Ragn",
 		[&"ragn_1_hounds"],
 		[

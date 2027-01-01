@@ -7,7 +7,7 @@
 [ext_resource type="Resource" path="res://data/spells/let_off_steam.tres" id="5_06gv8"]
 [ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="5_pe4oc"]
 [ext_resource type="Resource" path="res://data/spells/scald.tres" id="6_pe4oc"]
-[ext_resource type="Resource" path="res://data/spells/hiss.tres" id="7_k0prk"]
+[ext_resource type="Resource" path="res://data/spells/tender_hiss.tres" id="7_k0prk"]
 
 [sub_resource type="Resource" id="Resource_k0prk"]
 script = ExtResource("5_pe4oc")

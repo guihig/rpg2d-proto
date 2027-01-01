@@ -89,7 +89,7 @@ region = Rect2(128, 240, 64, 16)
 
 [node name="Kiln" type="Node2D"]
 script = ExtResource("dungeon")
-title = "The Kiln"
+title = "Kiln"
 enter_flag = &"reached_kiln"
 exit_spawn = &"FromKiln"
 dungeon_id = &"kiln"
@@ -1187,6 +1187,26 @@ frames = 1
 glow_radius = 60
 glow_tint = Color(1.0, 0.44999998807907, 0.28000000119209, 1)
 glow_height = 8.0
+
+[node name="KilnLamp154" type="Node2D" parent="World"]
+position = Vector2(952, 477)
+script = ExtResource("prop")
+region = Rect2(160, 3952, 16, 32)
+solid = Vector2(9, 5)
+frames = 1
+glow_radius = 78
+glow_tint = Color(1.0, 0.75, 0.44999998807907, 1)
+glow_height = 22.0
+
+[node name="KilnLamp155" type="Node2D" parent="World"]
+position = Vector2(952, 1389)
+script = ExtResource("prop")
+region = Rect2(160, 3952, 16, 32)
+solid = Vector2(9, 5)
+frames = 1
+glow_radius = 78
+glow_tint = Color(1.0, 0.75, 0.44999998807907, 1)
+glow_height = 22.0
 
 [node name="Banner1" type="Sprite2D" parent="World"]
 z_index = -1

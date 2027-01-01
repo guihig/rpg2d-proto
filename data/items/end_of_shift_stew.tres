@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="MealData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="1_nblre"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="2_3pe20"]
+[ext_resource type="Script" path="res://src/items/cooking/meal_data.gd" id="3_3ri7e"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_247u4"]
+atlas = ExtResource("1_nblre")
+region = Rect2(176, 7520, 16, 16)
+
+[sub_resource type="Resource" id="Resource_ribwr"]
+script = ExtResource("2_3pe20")
+stat = &"max_hp"
+flat = 36.0
+
+[sub_resource type="Resource" id="Resource_cd5gx"]
+script = ExtResource("2_3pe20")
+stat = &"attack"
+flat = 8.0
+
+[sub_resource type="Resource" id="Resource_e47m2"]
+script = ExtResource("2_3pe20")
+stat = &"magic"
+flat = 8.0
+
+[resource]
+script = ExtResource("3_3ri7e")
+modifiers = Array[ExtResource("2_3pe20")]([SubResource("Resource_ribwr"), SubResource("Resource_cd5gx"), SubResource("Resource_e47m2")])
+id = &"end_of_shift_stew"
+display_name = "End of Shift Stew"
+icon = SubResource("AtlasTexture_247u4")
+rarity = 3
+stack_size = 10
+value = 600
+description = "Kept hot on the boiler all day, for whoever comes in last."

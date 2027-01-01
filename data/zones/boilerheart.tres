@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ZoneData" format=3]
+
+[ext_resource type="Script" path="res://src/world/overworld/zone_data.gd" id="1_3s3li"]
+
+[resource]
+script = ExtResource("1_3s3li")
+id = &"boilerheart"
+display_name = "Boilerheart"
+hearts = PackedVector3Array(166, -40, 36, 192, -8, 32, 142, -66, 22, 194, 30, 20)
+label = Vector2i(176, -62)
+level_min = 34
+level_max = 37
+tint = Color(1, 0.84, 0.76, 1)
+fog = 0.22

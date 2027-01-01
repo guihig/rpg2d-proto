@@ -33,6 +33,11 @@ const GLOW_RADIUS: int = 40
 @export var required_flag: StringName = &""
 ## Shown when a locked gate is used.
 @export var locked_message: String = "Sealed."
+## The levels of the dungeon or raid behind an entrance (0 when it is not one): the gate
+## then shows on the world map and the minimap (InstanceMark). Written by the land builder.
+@export var instance_levels: Vector2i = Vector2i.ZERO
+## True when that instance is a raid (one run a day).
+@export var raid: bool = false
 
 var locked: bool = false
 var _sprite: Sprite2D
@@ -56,6 +61,8 @@ func _ready() -> void:
 		_glow = CaveLighting.make_light(GLOW_RADIUS, GLOW_COLOR, 0.8)
 		_glow.position = Vector2(0, -8)
 		add_child(_glow)
+	if instance_levels != Vector2i.ZERO:
+		add_to_group(InstanceMark.GROUP)
 	interactable.prompt = prompt
 	interactable.title = title
 	interactable.interacted.connect(_on_interacted)

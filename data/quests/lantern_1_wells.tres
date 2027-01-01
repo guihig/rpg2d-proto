@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_hbfjo"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_6rnn4"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="3_lb1sd"]
+
+[sub_resource type="Resource" id="Resource_tjbbv"]
+script = ExtResource("1_hbfjo")
+target = &"dark_well"
+count = 4
+label = "Dark wells lit"
+
+[sub_resource type="Resource" id="Resource_5e52o"]
+script = ExtResource("1_hbfjo")
+target = &"shadowmite"
+count = 10
+label = "Shadowmites chased off"
+
+[resource]
+script = ExtResource("3_lb1sd")
+id = &"lantern_1_wells"
+title = "Mind the Corners"
+giver = "Head Keeper Oriel Vane"
+objectives = Array[ExtResource("1_hbfjo")]([SubResource("Resource_tjbbv"), SubResource("Resource_5e52o")])
+offer_lines = PackedStringArray("In the corners, where the lamps don\'t reach, the dark has started to pool. Like damp.", "Then it gets up and walks. Little bits of it, with eyes. They snuff the wicks.", "Light four of the wells and chase off ten of the mites. Then we\'ll talk about upstairs.")
+reminder_lines = PackedStringArray("The wells are in the Oil Store, the Wick Room, the Lens Gallery and the Watch Rooms.")
+complete_lines = PackedStringArray("Ten. Good. Leave a lamp in every corner on your way back. We\'ll keep them going.")
+reward_gold = 1500
+reward_xp = 5200
+reward_gear_rarity = 2
+reward_gear_tier = 4

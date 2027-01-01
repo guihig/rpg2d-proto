@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="BulletPattern" format=3]
+
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="1_wg7j8"]
+
+[resource]
+script = ExtResource("1_wg7j8")
+count = 7
+spread_degrees = 60.0
+speed = 139.2
+damage = 12
+waves = 2
+wave_delay = 0.45
+lifetime = 3.2
+look = &"star"
+windup = 0.0
+sturdy = true
+layers = 4
+layer_speed = 0.78

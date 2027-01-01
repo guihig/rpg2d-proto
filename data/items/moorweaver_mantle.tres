@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_fowwt"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_x03ye"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_owepe"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_nnest"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mexu6"]
+atlas = ExtResource("2_x03ye")
+region = Rect2(176, 3040, 16, 16)
+
+[sub_resource type="Resource" id="Resource_j1qja"]
+script = ExtResource("3_owepe")
+stat = &"magic"
+flat = 9.0
+
+[sub_resource type="Resource" id="Resource_xx1r5"]
+script = ExtResource("3_owepe")
+stat = &"defense"
+flat = 13.0
+
+[resource]
+script = ExtResource("4_nnest")
+slot = 4
+modifiers = Array[ExtResource("3_owepe")]([SubResource("Resource_j1qja"), SubResource("Resource_xx1r5")])
+affix_pool = ExtResource("1_fowwt")
+look = &"moorweaver_mantle"
+tier = 5
+id = &"moorweaver_mantle"
+display_name = "Moorweaver Mantle"
+icon = SubResource("AtlasTexture_mexu6")
+rarity = 2
+value = 300
+description = "Pink as marrowcap, and it glows a little at the hem."

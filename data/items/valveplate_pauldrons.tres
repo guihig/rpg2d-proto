@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_tp7vv"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_gxp87"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_5tr0e"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_xj5hy"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5won8"]
+atlas = ExtResource("2_gxp87")
+region = Rect2(16, 4816, 16, 16)
+
+[sub_resource type="Resource" id="Resource_pt72j"]
+script = ExtResource("3_5tr0e")
+stat = &"defense"
+flat = 44.0
+
+[sub_resource type="Resource" id="Resource_a7nen"]
+script = ExtResource("3_5tr0e")
+stat = &"attack"
+flat = 13.0
+
+[sub_resource type="Resource" id="Resource_d3uuf"]
+script = ExtResource("3_5tr0e")
+stat = &"max_hp"
+flat = 40.0
+
+[resource]
+script = ExtResource("4_xj5hy")
+slot = 4
+modifiers = Array[ExtResource("3_5tr0e")]([SubResource("Resource_pt72j"), SubResource("Resource_a7nen"), SubResource("Resource_d3uuf")])
+affix_pool = ExtResource("1_tp7vv")
+look = &"valveplate_pauldrons"
+set_id = &"valveplate"
+tier = 5
+dropped_by = "the Stowaway"
+id = &"valveplate_pauldrons"
+display_name = "Valveplate Pauldrons"
+icon = SubResource("AtlasTexture_5won8")
+rarity = 3
+value = 750
+description = "They open and shut with your breathing. You stop noticing after a day."

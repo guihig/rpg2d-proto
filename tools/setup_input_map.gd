@@ -44,6 +44,7 @@ const ACTIONS: Dictionary = {
 	"sort_items": [["key", KEY_O], ["joy", JOY_BUTTON_Y]],
 	# In the inventory, shop and stash: flip between the bag and the materials pouch.
 	"pouch": [["key", KEY_G], ["joy", JOY_BUTTON_X]],
+	"debug_console": [["key", KEY_QUOTELEFT], ["key", KEY_F1]],
 	# In the inventory screen: drop the selected item.
 	"drop_item": [["key", KEY_X], ["key", KEY_DELETE]],
 	# Equipped Echo's power.

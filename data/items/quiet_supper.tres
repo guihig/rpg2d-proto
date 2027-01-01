@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="MealData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="1_gmtll"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="2_nxvo0"]
+[ext_resource type="Script" path="res://src/items/cooking/meal_data.gd" id="3_5h07k"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a2j65"]
+atlas = ExtResource("1_gmtll")
+region = Rect2(176, 6432, 16, 16)
+
+[sub_resource type="Resource" id="Resource_4rn04"]
+script = ExtResource("2_nxvo0")
+stat = &"max_hp"
+flat = 32.0
+
+[sub_resource type="Resource" id="Resource_ctgfe"]
+script = ExtResource("2_nxvo0")
+stat = &"attack"
+flat = 7.0
+
+[sub_resource type="Resource" id="Resource_8jn6v"]
+script = ExtResource("2_nxvo0")
+stat = &"magic"
+flat = 7.0
+
+[resource]
+script = ExtResource("3_5h07k")
+modifiers = Array[ExtResource("2_nxvo0")]([SubResource("Resource_4rn04"), SubResource("Resource_ctgfe"), SubResource("Resource_8jn6v")])
+id = &"quiet_supper"
+display_name = "A Quiet Supper"
+icon = SubResource("AtlasTexture_a2j65")
+rarity = 3
+stack_size = 10
+value = 749
+description = "Nobody says a word. Nobody needs to."

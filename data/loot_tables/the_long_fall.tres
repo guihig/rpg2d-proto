@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="LootTable" format=3]
+
+[ext_resource type="Script" path="res://src/items/loot_entry.gd" id="1_p7f8l"]
+[ext_resource type="Resource" path="res://data/items/marrowguard_plate.tres" id="2_wvn57"]
+[ext_resource type="Resource" path="res://data/items/lullcloth_robe.tres" id="3_onk8p"]
+[ext_resource type="Resource" path="res://data/items/sleepers_pike.tres" id="4_p3wd8"]
+[ext_resource type="Resource" path="res://data/items/wellwarden_staff.tres" id="5_ld6i1"]
+[ext_resource type="Resource" path="res://data/items/dream_wand.tres" id="6_vclmo"]
+[ext_resource type="Script" path="res://src/items/loot_table.gd" id="7_w4gd7"]
+
+[sub_resource type="Resource" id="Resource_662ti"]
+script = ExtResource("1_p7f8l")
+item = ExtResource("2_wvn57")
+
+[sub_resource type="Resource" id="Resource_ef8v3"]
+script = ExtResource("1_p7f8l")
+item = ExtResource("3_onk8p")
+
+[sub_resource type="Resource" id="Resource_1ca3y"]
+script = ExtResource("1_p7f8l")
+item = ExtResource("4_p3wd8")
+
+[sub_resource type="Resource" id="Resource_8p6m5"]
+script = ExtResource("1_p7f8l")
+item = ExtResource("5_ld6i1")
+
+[sub_resource type="Resource" id="Resource_ibdei"]
+script = ExtResource("1_p7f8l")
+item = ExtResource("6_vclmo")
+
+[resource]
+script = ExtResource("7_w4gd7")
+personal = true
+entries = Array[ExtResource("1_p7f8l")]([SubResource("Resource_662ti"), SubResource("Resource_ef8v3"), SubResource("Resource_1ca3y"), SubResource("Resource_8p6m5"), SubResource("Resource_ibdei")])

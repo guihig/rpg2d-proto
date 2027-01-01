@@ -1,0 +1,45 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_m5t3e"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_xgni3"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_6i5fj"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_8nr2i"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0i53n"]
+atlas = ExtResource("2_xgni3")
+region = Rect2(96, 6496, 16, 16)
+
+[sub_resource type="Resource" id="Resource_x3bsx"]
+script = ExtResource("3_6i5fj")
+stat = &"attack"
+flat = 71.0
+
+[sub_resource type="Resource" id="Resource_mea4c"]
+script = ExtResource("3_6i5fj")
+stat = &"crit_chance"
+flat = 0.12
+
+[sub_resource type="Resource" id="Resource_wmiaj"]
+script = ExtResource("3_6i5fj")
+stat = &"crit_multiplier"
+flat = 0.25
+
+[resource]
+script = ExtResource("4_8nr2i")
+weapon_type = &"dagger"
+modifiers = Array[ExtResource("3_6i5fj")]([SubResource("Resource_x3bsx"), SubResource("Resource_mea4c"), SubResource("Resource_wmiaj")])
+affix_pool = ExtResource("1_m5t3e")
+made_for = &"rogue"
+specials = Dictionary[StringName, float]({
+&"unhurt_foes": 0.34
+})
+power_text = "You deal 34% more damage to foes at full health."
+set_id = &"the_nameless_hour"
+tier = 5
+dropped_by = "the Stowaway"
+id = &"skipped_beat"
+display_name = "Skipped Beat"
+icon = SubResource("AtlasTexture_0i53n")
+rarity = 4
+value = 2000
+description = "Between one beat and the next there is time for one cut."

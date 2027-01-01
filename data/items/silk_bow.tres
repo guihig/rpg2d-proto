@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_i6xxt"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_jffcj"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_6320t"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_ogh5d"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qx5os"]
+atlas = ExtResource("2_jffcj")
+region = Rect2(128, 6784, 16, 16)
+
+[sub_resource type="Resource" id="Resource_hm1o8"]
+script = ExtResource("3_6320t")
+stat = &"crit_chance"
+flat = 0.07
+
+[sub_resource type="Resource" id="Resource_j0kq2"]
+script = ExtResource("3_6320t")
+stat = &"crit_multiplier"
+flat = 0.19
+
+[resource]
+script = ExtResource("4_ogh5d")
+slot = 9
+weapon_type = &"bow"
+modifiers = Array[ExtResource("3_6320t")]([SubResource("Resource_hm1o8"), SubResource("Resource_j0kq2")])
+shot_damage = 21
+affix_pool = ExtResource("1_i6xxt")
+tier = 4
+dropped_by = "Dame Dustwing"
+id = &"silk_bow"
+display_name = "Silk Bow"
+icon = SubResource("AtlasTexture_qx5os")
+rarity = 3
+value = 600
+description = "Strung with a single thread the Dame let go of."

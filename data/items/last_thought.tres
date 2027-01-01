@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_oye02"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_i1bfk"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_7wdnm"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_avvxc"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bpiat"]
+atlas = ExtResource("2_i1bfk")
+region = Rect2(176, 3024, 16, 16)
+
+[sub_resource type="Resource" id="Resource_jhdf0"]
+script = ExtResource("3_7wdnm")
+stat = &"max_mp"
+flat = 52.0
+
+[sub_resource type="Resource" id="Resource_sduqc"]
+script = ExtResource("3_7wdnm")
+stat = &"crit_chance"
+flat = 0.066
+
+[resource]
+script = ExtResource("4_avvxc")
+slot = 9
+weapon_type = &"wand"
+modifiers = Array[ExtResource("3_7wdnm")]([SubResource("Resource_jhdf0"), SubResource("Resource_sduqc")])
+shot_damage = 32
+affix_pool = ExtResource("1_oye02")
+tier = 5
+id = &"last_thought"
+display_name = "Last Thought"
+icon = SubResource("AtlasTexture_bpiat")
+rarity = 3
+value = 750
+description = "Cut from the brow. Point it and think of nothing. That is enough."

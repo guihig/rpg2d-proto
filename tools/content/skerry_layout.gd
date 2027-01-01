@@ -430,7 +430,7 @@ const ENTRANCES: Array[Dictionary] = [
 		"scene": "res://src/world/dungeons/belfry.tscn",
 		"spawn": "FromHub",
 		"outside": "FromBelfry",
-		"title": "The Drowned Belfry",
+		"title": "Drowned Belfry",
 		"cave": &"cave_belfry",
 	},
 	{
@@ -439,7 +439,7 @@ const ENTRANCES: Array[Dictionary] = [
 		"scene": "res://src/world/dungeons/gullet.tscn",
 		"spawn": "FromHub",
 		"outside": "FromGullet",
-		"title": "The Gullet",
+		"title": "Gullet",
 		"cave": &"cave_gullet",
 	},
 ]
@@ -463,10 +463,10 @@ const LANDMARKS: Array[Dictionary] = [
 	{"id": &"peatholm", "cell": Vector2i(150, 24), "title": "Peatholm"},
 	{"id": &"sunk_stones", "cell": Vector2i(182, 8), "title": "The Sunk Stones"},
 	{"id": &"bellwatch", "cell": Vector2i(170, -78), "title": "Bellwatch"},
-	{"id": &"drowned_belfry", "cell": Vector2i(212, -92), "title": "The Drowned Belfry"},
+	{"id": &"drowned_belfry", "cell": Vector2i(212, -92), "title": "Drowned Belfry"},
 	{"id": &"halfway_rock", "cell": Vector2i(120, -92), "title": "Halfway Rock"},
 	{"id": &"lastlight", "cell": Vector2i(86, -94), "title": "Lastlight"},
-	{"id": &"the_gullet", "cell": Vector2i(8, -92), "title": "The Gullet"},
+	{"id": &"the_gullet", "cell": Vector2i(8, -92), "title": "Gullet"},
 ]
 const PROPS: Array[Array] = [
 	# Driftholm: rowans by the square, pots on the quay.

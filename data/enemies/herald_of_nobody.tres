@@ -1,21 +1,48 @@
 [gd_resource type="Resource" script_class="BossData" format=3]
 
 [ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="1_isaby"]
-[ext_resource type="Resource" path="res://data/patterns/herald_fanfare.tres" id="2_4assx"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_4assx"]
 [ext_resource type="Resource" path="res://data/spells/herald_of_nobody_ring.tres" id="2_lpknh"]
 [ext_resource type="Resource" path="res://data/spells/herald_of_nobody_spiral.tres" id="3_jia1b"]
-[ext_resource type="Resource" path="res://data/loot_tables/herald_of_nobody.tres" id="3_yy0io"]
+[ext_resource type="Resource" path="res://data/patterns/herald_fanfare.tres" id="3_yy0io"]
 [ext_resource type="Resource" path="res://data/spells/herald_of_nobody_summon.tres" id="4_7ogls"]
-[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="4_lpknh"]
+[ext_resource type="Resource" path="res://data/loot_tables/herald_of_nobody.tres" id="4_lpknh"]
 [ext_resource type="Resource" path="res://data/patterns/herald_hear_ye.tres" id="5_jia1b"]
+[ext_resource type="Resource" path="res://data/patterns/sig_herald_of_nobody_lines.tres" id="6_3ni1r"]
 [ext_resource type="Script" path="res://src/entities/enemies/boss/boss_data.gd" id="6_7ogls"]
 [ext_resource type="Resource" path="res://data/patterns/herald_titles.tres" id="7_3ni1r"]
+[ext_resource type="Resource" path="res://data/patterns/sig_herald_of_nobody_wall.tres" id="7_hmvuc"]
 [ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="8_hmvuc"]
+[ext_resource type="Resource" path="res://data/patterns/sig_herald_of_nobody_volley.tres" id="8_sn7mq"]
+
+[sub_resource type="Resource" id="Resource_dd5bw"]
+script = ExtResource("1_isaby")
+id = &"herald_of_nobody_lines"
+display_name = "Proclamation"
+kind = 3
+cast_time = 0.7
+interruptible = false
+
+[sub_resource type="Resource" id="Resource_lhyub"]
+script = ExtResource("1_isaby")
+id = &"herald_of_nobody_wall"
+display_name = "Empty Court"
+kind = 3
+cast_time = 0.7
+interruptible = false
+
+[sub_resource type="Resource" id="Resource_6epn2"]
+script = ExtResource("1_isaby")
+id = &"herald_of_nobody_volley"
+display_name = "Announcement"
+kind = 3
+cast_time = 0.7
+interruptible = false
 
 [sub_resource type="Resource" id="Resource_sn7mq"]
 script = ExtResource("8_hmvuc")
 max_hp = 40000
-attack = 12
+attack = 14
 defense = 13
 move_speed = 46.0
 crit_chance = 0.0
@@ -24,17 +51,29 @@ crit_chance = 0.0
 script = ExtResource("6_7ogls")
 title = "The Herald of Nobody"
 phase_thresholds = PackedFloat32Array(0.6, 0.3)
-phase_attacks = Array[PackedStringArray]([PackedStringArray("fan", "ring", "charge"), PackedStringArray("summon", "fan", "spiral", "charge", "ring"), PackedStringArray("spiral", "charge", "fan", "summon", "ring", "slam")])
-phase_cooldowns = PackedFloat32Array(1.3, 1.05, 0.85)
+phase_attacks = Array[PackedStringArray]([PackedStringArray("fan", "lines", "ring", "charge"), PackedStringArray("summon", "lines", "fan", "wall", "spiral", "charge", "ring"), PackedStringArray("spiral", "lines", "charge", "wall", "fan", "volley", "summon", "ring", "slam")])
+phase_cooldowns = PackedFloat32Array(0.936, 0.756, 0.612)
 phase_speed_bonus = PackedFloat32Array(0, 0.2, 0.4)
 casts = Dictionary[StringName, ExtResource("1_isaby")]({
+&"lines": SubResource("Resource_dd5bw"),
 &"ring": ExtResource("2_lpknh"),
 &"spiral": ExtResource("3_jia1b"),
-&"summon": ExtResource("4_7ogls")
+&"summon": ExtResource("4_7ogls"),
+&"volley": SubResource("Resource_6epn2"),
+&"wall": SubResource("Resource_lhyub")
 })
-fan_pattern = ExtResource("2_4assx")
+combo = PackedInt32Array(1, 2, 3)
+strafe = PackedFloat32Array(0, 0.45, 0.6)
+last_stand_below = 0.15
+armor_share = 0.5
+fan_pattern = ExtResource("3_yy0io")
 ring_pattern = ExtResource("5_jia1b")
 spiral_pattern = ExtResource("7_3ni1r")
+extra_patterns = Dictionary[StringName, ExtResource("2_4assx")]({
+&"lines": ExtResource("6_3ni1r"),
+&"volley": ExtResource("8_sn7mq"),
+&"wall": ExtResource("7_hmvuc")
+})
 slam_radius = 44.0
 slam_damage = 43
 slam_windup = 0.75
@@ -44,6 +83,7 @@ charge_damage = 39
 summon_scene = "res://src/entities/enemies/footstool.tscn"
 summon_count = 1
 max_adds = 1
+hit_scale = 0.91
 id = &"herald_of_nobody"
 display_name = "The Herald of Nobody"
 roles = 4
@@ -52,7 +92,7 @@ stats = SubResource("Resource_sn7mq")
 xp = 1330
 skill_xp_scale = 0.25
 level = 24
-loot_table = ExtResource("3_yy0io")
+loot_table = ExtResource("4_lpknh")
 gold_min = 110
 gold_max = 190
 aggro_range = 400.0

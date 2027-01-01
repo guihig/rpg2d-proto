@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_0egj6"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_qqn3n"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_tj6q4"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_4weia"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_n8k5q"]
+atlas = ExtResource("2_qqn3n")
+region = Rect2(224, 7552, 16, 16)
+
+[sub_resource type="Resource" id="Resource_0aus4"]
+script = ExtResource("3_tj6q4")
+stat = &"attack"
+flat = 47.0
+
+[sub_resource type="Resource" id="Resource_k568h"]
+script = ExtResource("3_tj6q4")
+stat = &"defense"
+flat = 13.0
+
+[resource]
+script = ExtResource("4_4weia")
+weapon_type = &"hammer"
+modifiers = Array[ExtResource("3_tj6q4")]([SubResource("Resource_0aus4"), SubResource("Resource_k568h")])
+affix_pool = ExtResource("1_0egj6")
+tier = 5
+id = &"drop_forge"
+display_name = "Drop Forge"
+icon = SubResource("AtlasTexture_n8k5q")
+rarity = 2
+value = 300
+description = "The head was once a press that fell forty times a minute. It misses that."

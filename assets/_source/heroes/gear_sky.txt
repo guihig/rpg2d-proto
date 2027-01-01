@@ -1,0 +1,64 @@
+# The armor of the Skyfold worn (GearLooksSky): the Brass Reach's tier 5 pieces in the
+# sky's colors ("from=" as in gear_loot.txt). Written by .tmp/sky2/looks.py.
+
+@ head_gear.gustplate_helm all from=head_gear.hullplate_helm swap=1b,2B,3c,5u,D4,S5,f2,n1,s3,45,K1,RY,Tc,Yc,dy,lc,mB,qz,ry,tB,uw,yB,zu
+
+@ shoulders.gustplate_pauldrons all from=shoulders.hullplate_pauldrons swap=1b,2B,3c,5u,D4,S5,f2,n1,s3,45,K1,RY,Tc,Yc,dy,lc,mB,qz,ry,tB,uw,yB,zu
+
+@ torso.gustplate_plate all from=torso.hullplate_coat swap=1b,2B,3c,5u,D4,S5,f2,n1,s3,45,K1,RY,Tc,Yc,dy,lc,mB,qz,ry,tB,uw,yB,zu
+
+@ head_gear.kiterunner_cap all from=head_gear.shipwright_bandana swap=B2,b1,c3,yz,23,34,45,5w,DY,K1,RY,Tc,Yc,dy,lc,mB,nb,qz,ry,tB,uw,zu
+
+@ mantle.kiterunner_mantle all from=mantle.shipwright_mantle swap=B2,b1,c3,yz,23,34,45,5w,DY,K1,RY,Tc,Yc,dy,lc,mB,nb,qz,ry,tB,uw,zu
+
+@ torso.kiterunner_apron all from=torso.shipwright_vest swap=B2,b1,c3,yz,23,34,45,5w,DY,K1,RY,Tc,Yc,dy,lc,mB,nb,qz,ry,tB,uw,zu
+
+@ cloak.windsock_cloak all from=cloak.sailcloth_cloak swap=A4,R1,a3,q2,w5,12,23,34,45,5w,DY,K1,Tc,Yc,dy,lc,mB,nb,ry,tB,uw,yB,zu
+
+@ mantle.windsock_cloak all from=mantle.sailcloth_cloak swap=A4,R1,a3,q2,w5,12,23,34,45,5w,DY,K1,Tc,Yc,dy,lc,mB,nb,ry,tB,uw,yB,zu
+
+@ head_gear.stormplate_helm all from=head_gear.broadside_helm swap=1b,2B,3c,KB,R2,q3,r1,45,5w,DY,Tc,Yc,dy,lc,mB,nb,tB,uw,yB,zu
+
+@ shoulders.stormplate_pauldrons all from=shoulders.broadside_pauldrons swap=1b,2B,3c,KB,R2,q3,r1,45,5w,DY,Tc,Yc,dy,lc,mB,nb,tB,uw,yB,zu
+
+@ torso.stormplate_plate all from=torso.broadside_plate swap=1b,2B,3c,KB,R2,q3,r1,45,5w,DY,Tc,Yc,dy,lc,mB,nb,tB,uw,yB,zu
+
+@ circlet.cloudstrider_hood all from=circlet.inkrunner_hood swap=P2,p1,v3,12,23,34,45,5w,DY,K1,RY,Tc,dy,lc,mB,nb,qz,ry,tB,uw,zu
+
+@ head_gear.cloudstrider_hood all from=head_gear.inkrunner_hood swap=P2,p1,v3,12,23,34,45,5w,DY,K1,RY,Tc,dy,lc,mB,nb,qz,ry,tB,uw,zu
+
+@ mantle.cloudstrider_mantle all from=mantle.inkrunner_mantle swap=P2,p1,v3,12,23,34,45,5w,DY,K1,RY,Tc,dy,lc,mB,nb,qz,ry,tB,uw,zu
+
+@ torso.cloudstrider_leathers all from=torso.inkrunner_leathers swap=P2,p1,v3,12,23,34,45,5w,DY,K1,RY,Tc,dy,lc,mB,nb,qz,ry,tB,uw,zu
+
+@ head_gear.skyscribe_hat all from=head_gear.purser_hat swap=Bc,bB,cw,23,34,45,5w,DY,K1,RY,Tc,Yc,dy,lc,mB,nb,qz,ry,tB,uw,yB,zu
+
+@ mantle.skyscribe_mantle all from=mantle.purser_mantle swap=Bc,bB,cw,23,34,45,5w,DY,K1,RY,Tc,Yc,dy,lc,mB,nb,qz,ry,tB,uw,yB,zu
+
+@ torso.skyscribe_coat all from=torso.purser_coat swap=Bc,bB,cw,23,34,45,5w,DY,K1,RY,Tc,Yc,dy,lc,mB,nb,qz,ry,tB,uw,yB,zu
+
+@ cloak.stormfront_cape all from=cloak.signal_cape swap=Rz,qc,rY,12,23,34,45,5w,DY,K1,Tc,Yc,dy,lc,mB,nb,tB,uw,yB,zu
+
+@ mantle.stormfront_cape all from=mantle.signal_cape swap=Rz,qc,rY,12,23,34,45,5w,DY,K1,Tc,Yc,dy,lc,mB,nb,tB,uw,yB,zu
+
+@ head_gear.halcyon_helm all from=head_gear.bellwrought_helm swap=D4,Ty,Y5,d3,f2,uY,wz,12,23,34,45,5w,K1,RY,lc,mB,nb,qz,ry,tB,yB,zu
+
+@ shoulders.halcyon_pauldrons all from=shoulders.bellwrought_pauldrons swap=D4,Ty,Y5,d3,f2,uY,wz,12,23,34,45,5w,K1,RY,lc,mB,nb,qz,ry,tB,yB,zu
+
+@ torso.halcyon_plate all from=torso.bellwrought_plate swap=D4,Ty,Y5,d3,f2,uY,wz,12,23,34,45,5w,K1,RY,lc,mB,nb,qz,ry,tB,yB,zu
+
+@ head_gear.galewalker_hood all from=head_gear.gulpjaw_hood swap=1B,Tc,23,34,45,5w,DY,K1,RY,Yc,dy,lc,mB,nb,qz,ry,tB,yB,zu
+
+@ shoulders.galewalker_spaulders all from=shoulders.gulpjaw_spaulders swap=1B,Tc,23,34,45,5w,DY,K1,RY,Yc,dy,lc,mB,nb,qz,ry,tB,yB,zu
+
+@ torso.galewalker_jerkin all from=torso.gulpjaw_jerkin swap=1B,Tc,23,34,45,5w,DY,K1,RY,Yc,dy,lc,mB,nb,qz,ry,tB,yB,zu
+
+@ head_gear.starweave_hood all from=head_gear.glimmerveil_hood swap=EB,Pc,Tc,pB,vw,12,23,34,45,5w,DY,K1,RY,Yc,dy,lc,mB,nb,qz,ry,tB,yB,zu
+
+@ mantle.starweave_mantle all from=mantle.glimmerveil_mantle swap=EB,Pc,Tc,pB,vw,12,23,34,45,5w,DY,K1,RY,Yc,dy,lc,mB,nb,qz,ry,tB,yB,zu
+
+@ torso.starweave_robe all from=torso.glimmerveil_robe swap=EB,Pc,Tc,pB,vw,12,23,34,45,5w,DY,K1,RY,Yc,dy,lc,mB,nb,qz,ry,tB,yB,zu
+
+@ cloak.skyveil_cape all from=cloak.nightwater_cape swap=14,K3,b5,u4,23,34,45,5w,DY,RY,Tc,Yc,dy,lc,mB,nb,qz,ry,tB,yB,zu
+
+@ mantle.skyveil_cape all from=mantle.nightwater_cape swap=14,K3,b5,u4,23,34,45,5w,DY,RY,Tc,Yc,dy,lc,mB,nb,qz,ry,tB,yB,zu

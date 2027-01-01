@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_4w6lc"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_0v86b"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_507ob"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_2r2qd"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3tcif"]
+atlas = ExtResource("2_0v86b")
+region = Rect2(160, 4416, 16, 16)
+
+[sub_resource type="Resource" id="Resource_50ot3"]
+script = ExtResource("3_507ob")
+stat = &"defense"
+flat = 78.0
+
+[sub_resource type="Resource" id="Resource_3vx0x"]
+script = ExtResource("3_507ob")
+stat = &"attack"
+flat = 15.0
+
+[sub_resource type="Resource" id="Resource_76k2m"]
+script = ExtResource("3_507ob")
+stat = &"max_hp"
+flat = 75.0
+
+[resource]
+script = ExtResource("4_2r2qd")
+slot = 5
+modifiers = Array[ExtResource("3_507ob")]([SubResource("Resource_50ot3"), SubResource("Resource_3vx0x"), SubResource("Resource_76k2m")])
+affix_pool = ExtResource("1_4w6lc")
+look = &"suturebound_plate"
+set_id = &"suturebound"
+tier = 5
+dropped_by = "the Last Thought"
+id = &"suturebound_plate"
+display_name = "Suturebound Plate"
+icon = SubResource("AtlasTexture_3tcif")
+rarity = 3
+value = 750
+description = "White bone sealed seam to seam. Whatever is inside it is kept, like a thought."

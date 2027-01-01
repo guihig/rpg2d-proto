@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_28ko8"]
+[ext_resource type="Resource" path="res://data/items/obdurite_bar.tres" id="2_pbyih"]
+[ext_resource type="Resource" path="res://data/items/mainspring.tres" id="3_kih4n"]
+[ext_resource type="Resource" path="res://data/items/spinel.tres" id="4_v8mu8"]
+[ext_resource type="Resource" path="res://data/items/pendulum.tres" id="5_0nsav"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_qtso8"]
+
+[sub_resource type="Resource" id="Resource_kvpvx"]
+script = ExtResource("1_28ko8")
+item = ExtResource("2_pbyih")
+count = 4
+
+[sub_resource type="Resource" id="Resource_nhost"]
+script = ExtResource("1_28ko8")
+item = ExtResource("3_kih4n")
+
+[sub_resource type="Resource" id="Resource_3a8vq"]
+script = ExtResource("1_28ko8")
+item = ExtResource("4_v8mu8")
+
+[resource]
+script = ExtResource("6_qtso8")
+id = &"brass_pendulum"
+output = ExtResource("5_0nsav")
+ingredients = Array[ExtResource("1_28ko8")]([SubResource("Resource_kvpvx"), SubResource("Resource_nhost"), SubResource("Resource_3a8vq")])
+gold_cost = 4400
+skill_level = 34
+xp = 4600

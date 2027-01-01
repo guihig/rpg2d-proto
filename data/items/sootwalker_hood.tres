@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_f6cxh"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_ltkty"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_c8xy4"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_bgki0"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4toyp"]
+atlas = ExtResource("2_ltkty")
+region = Rect2(0, 7616, 16, 16)
+
+[sub_resource type="Resource" id="Resource_sk1k3"]
+script = ExtResource("3_c8xy4")
+stat = &"defense"
+flat = 16.0
+
+[sub_resource type="Resource" id="Resource_3gq0w"]
+script = ExtResource("3_c8xy4")
+stat = &"attack"
+flat = 8.0
+
+[sub_resource type="Resource" id="Resource_wk2k1"]
+script = ExtResource("3_c8xy4")
+stat = &"crit_chance"
+flat = 0.05
+
+[resource]
+script = ExtResource("4_bgki0")
+slot = 3
+modifiers = Array[ExtResource("3_c8xy4")]([SubResource("Resource_sk1k3"), SubResource("Resource_3gq0w"), SubResource("Resource_wk2k1")])
+affix_pool = ExtResource("1_f6cxh")
+look = &"sootwalker_hood"
+tier = 5
+id = &"sootwalker_hood"
+display_name = "Sootwalker Hood"
+icon = SubResource("AtlasTexture_4toyp")
+rarity = 2
+value = 300
+description = "Worn by the sweeps who climb the stacks, and come down again."

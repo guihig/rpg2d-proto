@@ -53,6 +53,8 @@ const PORTRAIT: Rect2 = Rect2(60, 20, 70, 68)
 const STATS_Y: float = 126.0
 const SKILLS_Y: float = 161.0
 const SKILL_PITCH: float = 9.0
+## Seconds news stays on the key line.
+const NEWS_TIME: float = 3.0
 
 var _bag_buttons: Array[Button] = []
 var _equip_buttons: Dictionary[EquipmentData.Slot, Button] = {}
@@ -65,6 +67,8 @@ var _in_pouch: bool = false
 var _flip: Button
 ## First backpack row on show.
 var _top_row: int = 0
+## Counts news, so only the latest one clears the key line.
+var _said: int = 0
 
 
 func page() -> Page:
@@ -84,9 +88,24 @@ func open() -> bool:
 
 func _build(_parent: Control) -> void:
 	_ink.draw.connect(_draw_pages)
-	_message.position.y = 208
-	_message.size.y = 10
+	# The left page is full (stats and skills): news goes on the key line, for a while.
+	_message.position = HINT_AT
+	_message.size = Vector2(PAGE_WIDTH, 10)
+	_message.vertical_alignment = VERTICAL_ALIGNMENT_TOP
 	_build_buttons()
+
+
+func say(text: String, color: Color = Paper.DIM) -> void:
+	super.say(text, color)
+	_said += 1
+	_hint.visible = text == ""
+	var said: int = _said
+	get_tree().create_timer(NEWS_TIME, true).timeout.connect(
+		func() -> void:
+			if said == _said:
+				_message.text = ""
+				_hint.visible = true
+	)
 
 
 func _on_open() -> void:
@@ -413,7 +432,7 @@ func _draw_stats(player: Player) -> void:
 			_num(stats.get_stat(&"move_speed")),
 			stats.get_stat(&"move_speed") - base.move_speed
 		],
-		["Crit", "%d%%" % roundi(stats.get_stat(&"crit_chance") * 100.0), 0.0],
+		["Crit", _crit_text(stats), 0.0],
 	]
 	BookArt.rule(_ink, Vector2(LEFT_X, STATS_Y - 10.0), PAGE_WIDTH)
 	for i: int in rows.size():
@@ -421,6 +440,14 @@ func _draw_stats(player: Player) -> void:
 		BookArt.ink(_ink, at, rows[i][0], Paper.DIM)
 		var color: Color = Paper.GOOD if rows[i][2] > 0.05 else Paper.INK
 		BookArt.ink(_ink, at + Vector2(84, 0), rows[i][1], color, PixelText.Align.RIGHT)
+
+
+## Chance and multiplier as hits use them (`DamageCalc.CRIT_CAP`): "75% x2.2".
+static func _crit_text(stats: StatsComponent) -> String:
+	var chance: float = stats.get_stat(&"crit_chance")
+	var times: float = stats.get_stat(&"crit_multiplier")
+	times += maxf(0.0, chance - DamageCalc.CRIT_CAP)
+	return "%d%% x%.1f" % [roundi(minf(chance, DamageCalc.CRIT_CAP) * 100.0), times]
 
 
 ## Experience, then every skill's level with its progress.

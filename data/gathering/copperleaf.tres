@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="GatherData" format=3]
+
+[ext_resource type="Resource" path="res://data/items/seed_copperleaf.tres" id="1_k3sqs"]
+[ext_resource type="Resource" path="res://data/items/copperleaf.tres" id="1_vpsix"]
+[ext_resource type="Script" path="res://src/items/gathering/gather_data.gd" id="2_k3sqs"]
+
+[resource]
+script = ExtResource("2_k3sqs")
+id = &"copperleaf"
+display_name = "Copperleaf"
+item = ExtResource("1_vpsix")
+skill_level = 25
+xp = 400
+gem = ExtResource("1_k3sqs")
+gem_chance = 0.12
+region = Rect2(0, 7504, 16, 16)
+spent_region = Rect2(176, 480, 16, 16)

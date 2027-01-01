@@ -1,0 +1,105 @@
+[gd_resource type="Resource" script_class="BossData" format=3]
+
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="1_3no3y"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_hdeek"]
+[ext_resource type="Resource" path="res://data/spells/the_last_spark_ring.tres" id="2_wufej"]
+[ext_resource type="Resource" path="res://data/patterns/spark_snap.tres" id="3_f26wf"]
+[ext_resource type="Resource" path="res://data/spells/the_last_spark_hazard.tres" id="3_fxhfo"]
+[ext_resource type="Resource" path="res://data/spells/the_last_spark_summon.tres" id="4_tr0oc"]
+[ext_resource type="Resource" path="res://data/loot_tables/the_last_spark.tres" id="4_uugg0"]
+[ext_resource type="Resource" path="res://data/spells/the_last_spark_slam.tres" id="5_vht2v"]
+[ext_resource type="Resource" path="res://data/patterns/spark_shake.tres" id="5_wufej"]
+[ext_resource type="Script" path="res://src/entities/enemies/boss/boss_data.gd" id="6_fxhfo"]
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="7_tr0oc"]
+[ext_resource type="Resource" path="res://data/patterns/sig_the_last_spark_leap.tres" id="7_vht2v"]
+[ext_resource type="Resource" path="res://data/patterns/sig_the_last_spark_sweep.tres" id="8_2gnue"]
+[ext_resource type="Resource" path="res://data/patterns/sig_the_last_spark_mines.tres" id="9_h1x0r"]
+
+[sub_resource type="Resource" id="Resource_dxiiu"]
+script = ExtResource("1_3no3y")
+id = &"the_last_spark_leap"
+display_name = "Fetch"
+kind = 3
+cast_time = 0.7
+interruptible = false
+
+[sub_resource type="Resource" id="Resource_vb5tq"]
+script = ExtResource("1_3no3y")
+id = &"the_last_spark_sweep"
+display_name = "Tail of Fire"
+kind = 3
+cast_time = 0.7
+interruptible = false
+
+[sub_resource type="Resource" id="Resource_d10ev"]
+script = ExtResource("1_3no3y")
+id = &"the_last_spark_mines"
+display_name = "Spit Embers"
+kind = 3
+cast_time = 0.7
+interruptible = false
+
+[sub_resource type="Resource" id="Resource_vht2v"]
+script = ExtResource("7_tr0oc")
+max_hp = 56000
+attack = 17
+defense = 16
+move_speed = 60.0
+crit_chance = 0.0
+
+[resource]
+script = ExtResource("6_fxhfo")
+title = "The Last Spark"
+phase_thresholds = PackedFloat32Array(0.66, 0.33)
+phase_attacks = Array[PackedStringArray]([PackedStringArray("charge", "leap", "fan", "slam"), PackedStringArray("charge", "leap", "hazard", "sweep", "summon", "charge", "slam"), PackedStringArray("charge", "leap", "hazard", "sweep", "fan", "mines", "charge", "ring", "summon", "slam")])
+phase_cooldowns = PackedFloat32Array(0.864, 0.72, 0.57600003)
+phase_speed_bonus = PackedFloat32Array(0, 0.25, 0.5)
+casts = Dictionary[StringName, ExtResource("1_3no3y")]({
+&"hazard": ExtResource("3_fxhfo"),
+&"leap": SubResource("Resource_dxiiu"),
+&"mines": SubResource("Resource_d10ev"),
+&"ring": ExtResource("2_wufej"),
+&"slam": ExtResource("5_vht2v"),
+&"summon": ExtResource("4_tr0oc"),
+&"sweep": SubResource("Resource_vb5tq")
+})
+combo = PackedInt32Array(1, 2, 3)
+strafe = PackedFloat32Array(0, 0.45, 0.6)
+last_stand_below = 0.15
+armor_share = 0.5
+fan_pattern = ExtResource("3_f26wf")
+ring_pattern = ExtResource("5_wufej")
+extra_patterns = Dictionary[StringName, ExtResource("2_hdeek")]({
+&"leap": ExtResource("7_vht2v"),
+&"mines": ExtResource("9_h1x0r"),
+&"sweep": ExtResource("8_2gnue")
+})
+slam_radius = 46.0
+slam_damage = 38
+slam_windup = 0.7
+charge_speed = 360.0
+charge_windup = 0.55
+charge_time = 0.5
+charge_damage = 38
+summon_scene = "res://src/entities/enemies/cinderling.tscn"
+hazard_count = 4
+hazard_radius = 22.0
+hazard_lasts = 2.0
+hazard_slow = 0.35
+hazard_damage = 20
+hit_scale = 0.985
+hazard_spread = 70.0
+hazard_tint = Color(1, 0.45, 0.25, 1)
+hazard_region = Rect2(64, 6896, 32, 32)
+id = &"the_last_spark"
+display_name = "The Last Spark"
+roles = 5
+stats = SubResource("Resource_vht2v")
+xp = 1810
+skill_xp_scale = 0.25
+level = 29
+loot_table = ExtResource("4_uugg0")
+gold_min = 170
+gold_max = 280
+aggro_range = 400.0
+leash_range = 9999.0

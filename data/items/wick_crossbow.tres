@@ -1,0 +1,40 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_0uwcn"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_6yxgw"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_ehs3l"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_s4fy4"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lmfe4"]
+atlas = ExtResource("2_6yxgw")
+region = Rect2(144, 6784, 16, 16)
+
+[sub_resource type="Resource" id="Resource_q7fvu"]
+script = ExtResource("3_ehs3l")
+stat = &"crit_multiplier"
+flat = 0.35
+
+[sub_resource type="Resource" id="Resource_6af1y"]
+script = ExtResource("3_ehs3l")
+stat = &"crit_chance"
+flat = 0.04
+
+[resource]
+script = ExtResource("4_s4fy4")
+slot = 9
+weapon_type = &"crossbow"
+modifiers = Array[ExtResource("3_ehs3l")]([SubResource("Resource_q7fvu"), SubResource("Resource_6af1y")])
+shot_damage = 21
+shot_power = 1.5
+shot_speed = 1.2
+shot_pierce = 1
+shot_time = 1.55
+affix_pool = ExtResource("1_0uwcn")
+tier = 4
+dropped_by = "the Candle Thief"
+id = &"wick_crossbow"
+display_name = "Wick Crossbow"
+icon = SubResource("AtlasTexture_lmfe4")
+rarity = 3
+value = 600
+description = "Light the bolt, then let it go. It finds its own way to the dark."

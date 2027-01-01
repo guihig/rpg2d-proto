@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Resource" path="res://data/loot_tables/stormsinger.tres" id="1_u4ui4"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_1ngsp"]
+[ext_resource type="Script" path="res://src/entities/enemies/enemy_data.gd" id="3_nbp2k"]
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="4_rf1m8"]
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="5_hdl2l"]
+[ext_resource type="Resource" path="res://data/spells/calm_weather.tres" id="5_rf1m8"]
+[ext_resource type="Resource" path="res://data/spells/squall.tres" id="6_hdl2l"]
+[ext_resource type="Resource" path="res://data/spells/storm_hum.tres" id="7_ramcu"]
+
+[sub_resource type="Resource" id="Resource_ramcu"]
+script = ExtResource("5_hdl2l")
+max_hp = 1949
+attack = 28
+defense = 20
+move_speed = 42.0
+crit_chance = 0.0
+
+[resource]
+script = ExtResource("3_nbp2k")
+id = &"stormsinger"
+display_name = "Stormsinger"
+roles = 4
+voice = &"folk"
+stats = SubResource("Resource_ramcu")
+xp = 203
+skill_xp_scale = 0.09
+level = 42
+loot_table = ExtResource("1_u4ui4")
+gold_min = 65
+gold_max = 114
+gold_chance = 0.6
+aggro_range = 160.0
+leash_range = 255.0
+attack_range = 147.0
+attack_cooldown = 1.4
+preferred_distance = 104.0
+spells = Array[ExtResource("4_rf1m8")]([ExtResource("5_rf1m8"), ExtResource("6_hdl2l"), ExtResource("7_ramcu")])

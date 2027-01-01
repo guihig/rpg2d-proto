@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_aos30"]
+[ext_resource type="Resource" path="res://data/items/obdurite_bar.tres" id="2_lh7dn"]
+[ext_resource type="Resource" path="res://data/items/giant_bone.tres" id="3_qglt5"]
+[ext_resource type="Resource" path="res://data/items/skyiron_bar.tres" id="4_ywtli"]
+[ext_resource type="Resource" path="res://data/items/bellstem_rod.tres" id="5_3205j"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_twkng"]
+
+[sub_resource type="Resource" id="Resource_vl5cy"]
+script = ExtResource("1_aos30")
+item = ExtResource("2_lh7dn")
+count = 3
+
+[sub_resource type="Resource" id="Resource_6rjxw"]
+script = ExtResource("1_aos30")
+item = ExtResource("3_qglt5")
+count = 6
+
+[sub_resource type="Resource" id="Resource_r313f"]
+script = ExtResource("1_aos30")
+item = ExtResource("4_ywtli")
+
+[resource]
+script = ExtResource("6_twkng")
+id = &"giant_bellstem_rod"
+output = ExtResource("5_3205j")
+ingredients = Array[ExtResource("1_aos30")]([SubResource("Resource_vl5cy"), SubResource("Resource_6rjxw"), SubResource("Resource_r313f")])
+gold_cost = 3000
+skill_level = 35
+xp = 3600

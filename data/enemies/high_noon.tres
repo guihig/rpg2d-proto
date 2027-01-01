@@ -1,0 +1,109 @@
+[gd_resource type="Resource" script_class="BossData" format=3]
+
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="1_ft04h"]
+[ext_resource type="Resource" path="res://data/spells/high_noon_ring.tres" id="2_fd1p5"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_q2mtj"]
+[ext_resource type="Resource" path="res://data/patterns/noon_glare.tres" id="3_slw26"]
+[ext_resource type="Resource" path="res://data/spells/high_noon_spiral.tres" id="3_wyw1j"]
+[ext_resource type="Resource" path="res://data/loot_tables/high_noon.tres" id="4_fr23h"]
+[ext_resource type="Resource" path="res://data/spells/high_noon_hazard.tres" id="4_fxb8v"]
+[ext_resource type="Resource" path="res://data/patterns/noon_flare.tres" id="5_71cm4"]
+[ext_resource type="Resource" path="res://data/spells/high_noon_summon.tres" id="5_mkgn5"]
+[ext_resource type="Script" path="res://src/entities/enemies/boss/boss_data.gd" id="6_fd1p5"]
+[ext_resource type="Resource" path="res://data/spells/high_noon_slam.tres" id="6_nvmup"]
+[ext_resource type="Resource" path="res://data/patterns/noon_wheel.tres" id="7_wyw1j"]
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="8_fxb8v"]
+[ext_resource type="Resource" path="res://data/patterns/sig_high_noon_wall.tres" id="8_mkgn5"]
+[ext_resource type="Resource" path="res://data/patterns/sig_high_noon_sweep.tres" id="9_nvmup"]
+[ext_resource type="Resource" path="res://data/patterns/sig_high_noon_bloom.tres" id="10_abl1i"]
+
+[sub_resource type="Resource" id="Resource_8rg4c"]
+script = ExtResource("1_ft04h")
+id = &"high_noon_wall"
+display_name = "Noon Line"
+kind = 3
+cast_time = 0.7
+interruptible = false
+
+[sub_resource type="Resource" id="Resource_ehpc5"]
+script = ExtResource("1_ft04h")
+id = &"high_noon_sweep"
+display_name = "Sundial"
+kind = 3
+cast_time = 0.7
+interruptible = false
+
+[sub_resource type="Resource" id="Resource_cs58e"]
+script = ExtResource("1_ft04h")
+id = &"high_noon_bloom"
+display_name = "Corona"
+kind = 3
+cast_time = 0.7
+interruptible = false
+
+[sub_resource type="Resource" id="Resource_mkgn5"]
+script = ExtResource("8_fxb8v")
+max_hp = 66000
+attack = 18
+defense = 22
+move_speed = 26.0
+crit_chance = 0.0
+
+[resource]
+script = ExtResource("6_fd1p5")
+title = "High Noon"
+phase_thresholds = PackedFloat32Array(0.66, 0.33)
+phase_attacks = Array[PackedStringArray]([PackedStringArray("ring", "wall", "fan", "hazard", "slam"), PackedStringArray("summon", "wall", "spiral", "sweep", "hazard", "ring", "slam"), PackedStringArray("hazard", "wall", "spiral", "sweep", "ring", "bloom", "charge", "summon", "fan", "slam")])
+phase_cooldowns = PackedFloat32Array(1.008, 0.828, 0.684)
+phase_speed_bonus = PackedFloat32Array(0, 0.15, 0.35)
+casts = Dictionary[StringName, ExtResource("1_ft04h")]({
+&"bloom": SubResource("Resource_cs58e"),
+&"hazard": ExtResource("4_fxb8v"),
+&"ring": ExtResource("2_fd1p5"),
+&"slam": ExtResource("6_nvmup"),
+&"spiral": ExtResource("3_wyw1j"),
+&"summon": ExtResource("5_mkgn5"),
+&"sweep": SubResource("Resource_ehpc5"),
+&"wall": SubResource("Resource_8rg4c")
+})
+combo = PackedInt32Array(1, 2, 3)
+strafe = PackedFloat32Array(0, 0.45, 0.6)
+last_stand_below = 0.15
+armor_share = 0.5
+fan_pattern = ExtResource("3_slw26")
+ring_pattern = ExtResource("5_71cm4")
+spiral_pattern = ExtResource("7_wyw1j")
+extra_patterns = Dictionary[StringName, ExtResource("2_q2mtj")]({
+&"bloom": ExtResource("10_abl1i"),
+&"sweep": ExtResource("9_nvmup"),
+&"wall": ExtResource("8_mkgn5")
+})
+slam_radius = 60.0
+slam_damage = 40
+slam_windup = 0.9
+charge_speed = 240.0
+charge_windup = 0.75
+charge_time = 0.5
+charge_damage = 36
+summon_scene = "res://src/entities/enemies/cinderling.tscn"
+max_adds = 2
+hazard_count = 6
+hazard_radius = 22.0
+hazard_lasts = 1.4
+hazard_damage = 20
+hazard_spread = 84.0
+hazard_tint = Color(1, 0.95, 0.65, 1)
+hazard_region = Rect2(96, 6896, 32, 32)
+id = &"high_noon"
+display_name = "High Noon"
+roles = 5
+voice = &"spirit"
+stats = SubResource("Resource_mkgn5")
+xp = 1900
+skill_xp_scale = 0.25
+level = 30
+loot_table = ExtResource("4_fr23h")
+gold_min = 600
+gold_max = 900
+aggro_range = 400.0
+leash_range = 9999.0

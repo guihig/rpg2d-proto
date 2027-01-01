@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="GatherData" format=3]
+
+[ext_resource type="Resource" path="res://data/items/cloudbloom.tres" id="1_7daiy"]
+[ext_resource type="Resource" path="res://data/items/seed_cloudbloom.tres" id="1_nrghb"]
+[ext_resource type="Script" path="res://src/items/gathering/gather_data.gd" id="2_nrghb"]
+
+[resource]
+script = ExtResource("2_nrghb")
+id = &"cloudbloom"
+display_name = "Cloudbloom"
+item = ExtResource("1_7daiy")
+skill_level = 41
+xp = 920
+gem = ExtResource("1_nrghb")
+gem_chance = 0.12
+region = Rect2(272, 2960, 16, 16)
+spent_region = Rect2(176, 480, 16, 16)

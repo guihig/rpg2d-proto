@@ -25,7 +25,20 @@ const SOURCES: Array[String] = [
 	"res://assets/_source/enemies/deeps.txt",
 	"res://assets/_source/enemies/underneath.txt",
 	"res://assets/_source/enemies/duskmere.txt",
+	"res://assets/_source/enemies/chrysalis.txt",
+	"res://assets/_source/enemies/noonfall.txt",
+	"res://assets/_source/enemies/lantern.txt",
+	"res://assets/_source/enemies/brass.txt",
+	"res://assets/_source/enemies/assembly.txt",
+	"res://assets/_source/enemies/firebox.txt",
 	"res://assets/_source/enemies/companions.txt",
+	"res://assets/_source/enemies/giant.txt",
+	"res://assets/_source/enemies/well.txt",
+	"res://assets/_source/enemies/eye.txt",
+	"res://assets/_source/enemies/dark.txt",
+	"res://assets/_source/enemies/sky.txt",
+	"res://assets/_source/enemies/loft.txt",
+	"res://assets/_source/enemies/nights.txt",
 ]
 
 var errors: int = 0

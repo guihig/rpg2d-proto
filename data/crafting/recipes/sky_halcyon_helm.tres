@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_71mna"]
+[ext_resource type="Resource" path="res://data/items/zephyrite_bar.tres" id="2_xpwa7"]
+[ext_resource type="Resource" path="res://data/items/windglass.tres" id="3_acbe8"]
+[ext_resource type="Resource" path="res://data/items/spinel.tres" id="4_2ippy"]
+[ext_resource type="Resource" path="res://data/items/halcyon_helm.tres" id="5_hkxgj"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_s5l8h"]
+
+[sub_resource type="Resource" id="Resource_qqcmo"]
+script = ExtResource("1_71mna")
+item = ExtResource("2_xpwa7")
+count = 4
+
+[sub_resource type="Resource" id="Resource_42428"]
+script = ExtResource("1_71mna")
+item = ExtResource("3_acbe8")
+
+[sub_resource type="Resource" id="Resource_gel4c"]
+script = ExtResource("1_71mna")
+item = ExtResource("4_2ippy")
+
+[resource]
+script = ExtResource("6_s5l8h")
+id = &"sky_halcyon_helm"
+output = ExtResource("5_hkxgj")
+ingredients = Array[ExtResource("1_71mna")]([SubResource("Resource_qqcmo"), SubResource("Resource_42428"), SubResource("Resource_gel4c")])
+gold_cost = 8400
+skill_level = 46
+xp = 7600

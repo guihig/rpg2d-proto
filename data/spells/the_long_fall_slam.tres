@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="SpellData" format=3]
+
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="1_c0aj2"]
+
+[resource]
+script = ExtResource("1_c0aj2")
+id = &"the_long_fall_slam"
+display_name = "Land"
+kind = 3
+cast_time = 0.9
+interruptible = false

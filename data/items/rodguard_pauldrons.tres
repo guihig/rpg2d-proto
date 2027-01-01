@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_nvlk1"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_3neh3"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_ih8ru"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_2xcgw"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cigft"]
+atlas = ExtResource("2_3neh3")
+region = Rect2(272, 4416, 16, 16)
+
+[sub_resource type="Resource" id="Resource_tqhq0"]
+script = ExtResource("3_ih8ru")
+stat = &"defense"
+flat = 49.0
+
+[sub_resource type="Resource" id="Resource_tims5"]
+script = ExtResource("3_ih8ru")
+stat = &"attack"
+flat = 15.0
+
+[sub_resource type="Resource" id="Resource_44nwt"]
+script = ExtResource("3_ih8ru")
+stat = &"max_hp"
+flat = 49.0
+
+[resource]
+script = ExtResource("4_2xcgw")
+slot = 4
+modifiers = Array[ExtResource("3_ih8ru")]([SubResource("Resource_tqhq0"), SubResource("Resource_tims5"), SubResource("Resource_44nwt")])
+affix_pool = ExtResource("1_nvlk1")
+look = &"rodguard_pauldrons"
+set_id = &"rodguard"
+tier = 6
+dropped_by = "the Jarred Gale"
+id = &"rodguard_pauldrons"
+display_name = "Rodguard Pauldrons"
+icon = SubResource("AtlasTexture_cigft")
+rarity = 3
+value = 900
+description = "Coiled copper wire, layer on layer. Your hair stands up when you put them on."

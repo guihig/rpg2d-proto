@@ -61,8 +61,7 @@ func _count(kind: QuestObjective.Kind, target: StringName) -> void:
 				changed.emit(quest_id)
 
 
-## Counts a place reached (a zone, a landmark, a lamp lit) for every active quest that
-## wants it.
+## Marks EXPLORE objectives for `place_id` (a zone or landmark) as reached.
 func record_place(place_id: StringName) -> void:
 	for quest_id: StringName in active:
 		var quest: QuestData = QuestDB.get_quest(quest_id)
@@ -76,7 +75,7 @@ func record_place(place_id: StringName) -> void:
 				and objective.target == place_id
 				and counts[i] < objective.count
 			):
-				counts[i] += 1
+				counts[i] = objective.count
 				changed.emit(quest_id)
 
 

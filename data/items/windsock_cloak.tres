@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_b7txy"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_uh1ud"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_uao0n"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_nsd8w"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7f4am"]
+atlas = ExtResource("2_uh1ud")
+region = Rect2(416, 7600, 16, 16)
+
+[sub_resource type="Resource" id="Resource_nqkje"]
+script = ExtResource("3_uao0n")
+stat = &"defense"
+flat = 12.0
+
+[sub_resource type="Resource" id="Resource_3lyjj"]
+script = ExtResource("3_uao0n")
+stat = &"max_hp"
+flat = 29.0
+
+[resource]
+script = ExtResource("4_nsd8w")
+slot = 6
+modifiers = Array[ExtResource("3_uao0n")]([SubResource("Resource_nqkje"), SubResource("Resource_3lyjj")])
+affix_pool = ExtResource("1_b7txy")
+look = &"windsock_cloak"
+tier = 6
+id = &"windsock_cloak"
+display_name = "Windsock Cloak"
+icon = SubResource("AtlasTexture_7f4am")
+rarity = 1
+value = 120
+description = "Striped and long. You can tell the wind by it, and so can your friends."

@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_m8kfh"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_1sbf7"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_qtkui"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_1ffbl"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jyls4"]
+atlas = ExtResource("2_1sbf7")
+region = Rect2(480, 7600, 16, 16)
+
+[sub_resource type="Resource" id="Resource_15te7"]
+script = ExtResource("3_qtkui")
+stat = &"defense"
+flat = 43.0
+
+[sub_resource type="Resource" id="Resource_apvxu"]
+script = ExtResource("3_qtkui")
+stat = &"max_hp"
+flat = 39.0
+
+[resource]
+script = ExtResource("4_1ffbl")
+slot = 7
+modifiers = Array[ExtResource("3_qtkui")]([SubResource("Resource_15te7"), SubResource("Resource_apvxu")])
+affix_pool = ExtResource("1_m8kfh")
+look = &"stormplate_greaves"
+tier = 6
+id = &"stormplate_greaves"
+display_name = "Stormplate Greaves"
+icon = SubResource("AtlasTexture_jyls4")
+rarity = 2
+value = 360
+description = "Copper at the knee, to carry the strike down into the rock."

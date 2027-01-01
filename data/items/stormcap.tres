@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="1_qy5mx"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_cpwh8"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_herny"]
+atlas = ExtResource("1_qy5mx")
+region = Rect2(368, 2960, 16, 16)
+
+[resource]
+script = ExtResource("2_cpwh8")
+id = &"stormcap"
+display_name = "Stormcap"
+icon = SubResource("AtlasTexture_herny")
+rarity = 2
+stack_size = 99
+value = 130
+description = "A grey mushroom of the Stair. It crackles when you touch it, and you feel it in your teeth."

@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="LootTable" format=3]
+
+[ext_resource type="Script" path="res://src/items/loot_entry.gd" id="1_csnsr"]
+[ext_resource type="Resource" path="res://data/items/firedoor_boots.tres" id="2_em6fd"]
+[ext_resource type="Resource" path="res://data/items/smokeweave_slippers.tres" id="3_tvi1q"]
+[ext_resource type="Resource" path="res://data/items/ember_knife.tres" id="4_yfn4w"]
+[ext_resource type="Resource" path="res://data/items/bellows_totem.tres" id="5_1u04a"]
+[ext_resource type="Script" path="res://src/items/loot_table.gd" id="6_cqsfn"]
+
+[sub_resource type="Resource" id="Resource_rlr75"]
+script = ExtResource("1_csnsr")
+item = ExtResource("2_em6fd")
+
+[sub_resource type="Resource" id="Resource_ve7jj"]
+script = ExtResource("1_csnsr")
+item = ExtResource("3_tvi1q")
+
+[sub_resource type="Resource" id="Resource_1lihe"]
+script = ExtResource("1_csnsr")
+item = ExtResource("4_yfn4w")
+
+[sub_resource type="Resource" id="Resource_2nvdb"]
+script = ExtResource("1_csnsr")
+item = ExtResource("5_1u04a")
+
+[resource]
+script = ExtResource("6_cqsfn")
+personal = true
+entries = Array[ExtResource("1_csnsr")]([SubResource("Resource_rlr75"), SubResource("Resource_ve7jj"), SubResource("Resource_1lihe"), SubResource("Resource_2nvdb")])

@@ -77,7 +77,14 @@ static func skill_entry(hero: Character, slot: int) -> Array:
 	for talent: TalentData in hero.talents.taken_talents():
 		if talent.changes_skill(skill):
 			lines.append(["%s: %s" % [talent.display_name, talent.description], Paper.GOOD])
-	return [skill.icon, str(slot + 1), skill.display_name, facts, lines, unlocked]
+	return [
+		skill.icon,
+		InputNames.of(StringName("skill_%d" % (slot + 1))),
+		skill.display_name,
+		facts,
+		lines,
+		unlocked
+	]
 
 
 ## The same for the class's interrupt.
@@ -86,7 +93,7 @@ static func interrupt_entry(hero: Character) -> Array:
 	var seconds: String = str(snappedf(skill.cooldown, 0.1)).trim_suffix(".0")
 	return [
 		skill.icon,
-		ClassInterrupt.KEY,
+		InputNames.of(&"interrupt"),
 		skill.display_name,
 		"Interrupt   %s s" % seconds,
 		[[skill.description, Paper.INK]],

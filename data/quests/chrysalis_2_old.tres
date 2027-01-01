@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_85nj6"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_hqm4a"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="3_kr6oh"]
+
+[sub_resource type="Resource" id="Resource_eur4v"]
+script = ExtResource("1_85nj6")
+target = &"dame_dustwing"
+label = "Dame Dustwing (north-west)"
+
+[sub_resource type="Resource" id="Resource_nqfcy"]
+script = ExtResource("1_85nj6")
+target = &"candle_thief"
+label = "The Candle Thief (south-east)"
+
+[resource]
+script = ExtResource("3_kr6oh")
+id = &"chrysalis_2_old"
+title = "Dust and Thieves"
+giver = "Wickmistress Orla Snuff"
+objectives = Array[ExtResource("1_85nj6")]([SubResource("Resource_eur4v"), SubResource("Resource_nqfcy")])
+requires = Array[StringName]([&"chrysalis_1_cocoons"])
+offer_lines = PackedStringArray("Two of them keep this cocoon shut. The Dame up in the loft, oldest moth there ever was.", "She sheds dust that puts you to sleep standing. And down in the wick room, the Thief.", "Took my mother\'s candle, my mother\'s mother\'s. Open either and the inner skin will give.")
+reminder_lines = PackedStringArray("The Moth Loft is north-west, over the Dust Loft. The Wick Room is south-east, past the looms.")
+complete_lines = PackedStringArray("Both! Then the skin is soft as a sleeve. ...You brought the candle back. You didn\'t have to.")
+reward_gold = 1550
+reward_xp = 5400
+reward_gear_rarity = 3
+reward_gear_tier = 4

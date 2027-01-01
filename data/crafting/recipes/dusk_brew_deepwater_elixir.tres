@@ -1,20 +1,19 @@
 [gd_resource type="Resource" script_class="RecipeData" format=3]
 
 [ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_ikm16"]
-[ext_resource type="Resource" path="res://data/items/wicklily.tres" id="2_n21v5"]
-[ext_resource type="Resource" path="res://data/items/mothmallow.tres" id="3_jdxpt"]
+[ext_resource type="Resource" path="res://data/items/lampwort.tres" id="2_n21v5"]
+[ext_resource type="Resource" path="res://data/items/sunsplinter.tres" id="3_jdxpt"]
 [ext_resource type="Resource" path="res://data/items/deepwater_elixir.tres" id="4_vurhf"]
 [ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="5_0k0et"]
 
 [sub_resource type="Resource" id="Resource_n5tbh"]
 script = ExtResource("1_ikm16")
 item = ExtResource("2_n21v5")
-count = 2
+count = 3
 
 [sub_resource type="Resource" id="Resource_0m36w"]
 script = ExtResource("1_ikm16")
 item = ExtResource("3_jdxpt")
-count = 3
 
 [resource]
 script = ExtResource("5_0k0et")
@@ -24,5 +23,5 @@ output_count = 2
 ingredients = Array[ExtResource("1_ikm16")]([SubResource("Resource_n5tbh"), SubResource("Resource_0m36w")])
 gold_cost = 200
 skill = &"alchemy"
-skill_level = 25
-xp = 640
+skill_level = 26
+xp = 680

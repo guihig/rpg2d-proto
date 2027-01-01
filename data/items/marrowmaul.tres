@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_g8lyh"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_4u23w"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_jark2"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_81g8g"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uwh8d"]
+atlas = ExtResource("2_4u23w")
+region = Rect2(112, 3184, 16, 16)
+
+[sub_resource type="Resource" id="Resource_xgpyr"]
+script = ExtResource("3_jark2")
+stat = &"attack"
+flat = 67.0
+
+[sub_resource type="Resource" id="Resource_mn60d"]
+script = ExtResource("3_jark2")
+stat = &"max_hp"
+flat = 68.0
+
+[sub_resource type="Resource" id="Resource_jqoif"]
+script = ExtResource("3_jark2")
+stat = &"defense"
+flat = 15.0
+
+[resource]
+script = ExtResource("4_81g8g")
+weapon_type = &"hammer"
+modifiers = Array[ExtResource("3_jark2")]([SubResource("Resource_xgpyr"), SubResource("Resource_mn60d"), SubResource("Resource_jqoif")])
+affix_pool = ExtResource("1_g8lyh")
+tier = 5
+dropped_by = "the Marrow Mother"
+id = &"marrowmaul"
+display_name = "Marrow Maul"
+icon = SubResource("AtlasTexture_uwh8d")
+rarity = 3
+value = 750
+description = "A knucklebone on a shaft. Whatever it hits remembers falling."

@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="SpellData" format=3]
+
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="1_5l00p"]
+
+[resource]
+script = ExtResource("1_5l00p")
+id = &"spun_ground"
+display_name = "Spun Ground"
+kind = 1
+cast_time = 1.5
+cooldown = 8.0
+power = 2.2
+density = 1.35
+count = 5
+lasts = 3.5
+slow = 0.45
+damage = 22
+tint = Color(0.9, 0.88, 0.8, 1)

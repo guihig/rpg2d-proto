@@ -22,8 +22,6 @@ const LOOPS: Dictionary[StringName, float] = {
 	&"dunes": 0.05,
 	&"blizzard": 0.055,
 	&"undersea": 0.05,
-	&"glass": 0.04,
-	&"hush": 0.02,
 }
 
 var _rng: RandomNumberGenerator = RandomNumberGenerator.new()
@@ -80,13 +78,6 @@ func render(name: StringName) -> PackedFloat32Array:
 			_wind(120.0, 1.0, 2)
 			_wind(320.0, 0.45, 3)
 			_scatter(16, _bubble)
-		&"glass":
-			_wind(420.0, 0.6, 3)
-			_wind(1500.0, 0.16, 5)
-			_scatter(9, _chime)
-		&"hush":
-			_wind(90.0, 1.0, 1)
-			_wind(260.0, 0.15, 2)
 	Synth.scale(_out, LOOPS[name] / maxf(Synth.loudness(_out, 1.0), 0.0001))
 	Synth.limit(_out)
 	return _out
@@ -176,12 +167,6 @@ func _frog(at: float) -> void:
 func _bubble(at: float) -> void:
 	var from: float = _rng.randf_range(200.0, 480.0)
 	_put(at, _rng.randf_range(0.05, 0.16), _blip(from, from * 2.2, 0.07, {"bend": 1}))
-
-
-## Daylight, ringing a little in the broken glass.
-func _chime(at: float) -> void:
-	var base: float = [1318.5, 1568.0, 1760.0, 2349.3][_rng.randi_range(0, 3)]
-	_put(at, _rng.randf_range(0.03, 0.09), _blip(base, base, 0.9, {"a": 0.004, "p": 4.0}))
 
 
 func _lava(at: float) -> void:

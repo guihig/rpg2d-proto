@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="ShopData" format=3]
+
+[ext_resource type="Script" path="res://src/items/shop/shop_data.gd" id="1_4qnkd"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_4l378"]
+[ext_resource type="Resource" path="res://data/items/steam_tonic.tres" id="3_s2f00"]
+[ext_resource type="Resource" path="res://data/items/marrow_tonic.tres" id="4_17gvp"]
+[ext_resource type="Resource" path="res://data/items/plain_arrow.tres" id="5_at45g"]
+[ext_resource type="Resource" path="res://data/items/barbed_arrow.tres" id="6_awssh"]
+[ext_resource type="Resource" path="res://data/items/ember_arrow.tres" id="7_m32vl"]
+[ext_resource type="Resource" path="res://data/items/coal.tres" id="8_g607e"]
+[ext_resource type="Resource" path="res://data/items/spider_silk.tres" id="9_q7mnu"]
+[ext_resource type="Resource" path="res://data/items/delvers_pack.tres" id="10_ey4nc"]
+[ext_resource type="Resource" path="res://data/items/ribcutter.tres" id="11_tq5co"]
+[ext_resource type="Resource" path="res://data/items/splinter.tres" id="12_nfou4"]
+[ext_resource type="Resource" path="res://data/items/marrow_staff.tres" id="13_kjlol"]
+[ext_resource type="Resource" path="res://data/items/tendon_bow.tres" id="14_s3uqs"]
+[ext_resource type="Resource" path="res://data/items/ribplate_helm.tres" id="15_njuca"]
+[ext_resource type="Resource" path="res://data/items/moorweaver_robe.tres" id="16_k0nxy"]
+[ext_resource type="Resource" path="res://data/items/bonebell_cape.tres" id="17_5swm4"]
+[ext_resource type="Resource" path="res://data/items/salt.tres" id="18_awssh"]
+[ext_resource type="Resource" path="res://data/items/flour.tres" id="19_m32vl"]
+[ext_resource type="Resource" path="res://data/items/egg.tres" id="20_g607e"]
+[ext_resource type="Resource" path="res://data/items/onion.tres" id="21_q7mnu"]
+[ext_resource type="Resource" path="res://data/items/spices.tres" id="22_ey4nc"]
+[ext_resource type="Resource" path="res://data/items/firewood.tres" id="23_m32vl"]
+[ext_resource type="Resource" path="res://data/items/timber.tres" id="24_q7mnu"]
+[ext_resource type="Resource" path="res://data/items/stone.tres" id="25_ey4nc"]
+[ext_resource type="Resource" path="res://data/items/seed_onion.tres" id="26_k0nxy"]
+[ext_resource type="Resource" path="res://data/items/seed_carrot.tres" id="27_5swm4"]
+[ext_resource type="Resource" path="res://data/items/seed_wheat.tres" id="28_85tn1"]
+[ext_resource type="Resource" path="res://data/items/seed_potato.tres" id="29_lvta6"]
+[ext_resource type="Resource" path="res://data/items/seed_beans.tres" id="30_hpomk"]
+[ext_resource type="Resource" path="res://data/items/seed_turnip.tres" id="31_acvd1"]
+[ext_resource type="Resource" path="res://data/items/compost.tres" id="32_6tguq"]
+
+[resource]
+script = ExtResource("1_4qnkd")
+id = &"giant_merchant"
+display_name = "Knap & Knuckle"
+greeting = "Carved bone, good salt, warm coats. Mind the floor, it's a palm."
+stock = Array[ExtResource("2_4l378")]([ExtResource("3_s2f00"), ExtResource("4_17gvp"), ExtResource("5_at45g"), ExtResource("6_awssh"), ExtResource("7_m32vl"), ExtResource("8_g607e"), ExtResource("9_q7mnu"), ExtResource("10_ey4nc"), ExtResource("11_tq5co"), ExtResource("12_nfou4"), ExtResource("13_kjlol"), ExtResource("14_s3uqs"), ExtResource("15_njuca"), ExtResource("16_k0nxy"), ExtResource("17_5swm4"), ExtResource("18_awssh"), ExtResource("19_m32vl"), ExtResource("20_g607e"), ExtResource("21_q7mnu"), ExtResource("22_ey4nc"), ExtResource("23_m32vl"), ExtResource("24_q7mnu"), ExtResource("25_ey4nc"), ExtResource("26_k0nxy"), ExtResource("27_5swm4"), ExtResource("28_85tn1"), ExtResource("29_lvta6"), ExtResource("30_hpomk"), ExtResource("31_acvd1"), ExtResource("32_6tguq")])

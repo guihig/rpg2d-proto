@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_w4grd"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_ck1vd"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_mgqei"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_2o0om"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vkmla"]
+atlas = ExtResource("2_ck1vd")
+region = Rect2(16, 7648, 16, 16)
+
+[sub_resource type="Resource" id="Resource_1d64c"]
+script = ExtResource("3_mgqei")
+stat = &"defense"
+flat = 33.0
+
+[sub_resource type="Resource" id="Resource_1pvod"]
+script = ExtResource("3_mgqei")
+stat = &"attack"
+flat = 9.0
+
+[sub_resource type="Resource" id="Resource_y43iw"]
+script = ExtResource("3_mgqei")
+stat = &"max_hp"
+flat = 33.0
+
+[resource]
+script = ExtResource("4_2o0om")
+slot = 4
+modifiers = Array[ExtResource("3_mgqei")]([SubResource("Resource_1d64c"), SubResource("Resource_1pvod"), SubResource("Resource_y43iw")])
+affix_pool = ExtResource("1_w4grd")
+look = &"pressguard_pauldrons"
+set_id = &"pressguard"
+tier = 5
+dropped_by = "Mother Press"
+id = &"pressguard_pauldrons"
+display_name = "Pressguard Pauldrons"
+icon = SubResource("AtlasTexture_vkmla")
+rarity = 3
+value = 750
+description = "Offcuts from the big die, riveted on. They still have the shape of what was cut out."

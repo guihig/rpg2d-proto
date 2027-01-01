@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_gjtkk"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_pcjsk"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_tjtuy"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_yu0e4"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nk3cl"]
+atlas = ExtResource("2_pcjsk")
+region = Rect2(128, 7552, 16, 16)
+
+[sub_resource type="Resource" id="Resource_17j7d"]
+script = ExtResource("3_tjtuy")
+stat = &"defense"
+flat = 30.0
+
+[resource]
+script = ExtResource("4_yu0e4")
+slot = 1
+weapon_type = &"shield"
+modifiers = Array[ExtResource("3_tjtuy")]([SubResource("Resource_17j7d")])
+affix_pool = ExtResource("1_gjtkk")
+tier = 5
+id = &"manhole_cover"
+display_name = "Manhole Cover"
+icon = SubResource("AtlasTexture_nk3cl")
+rarity = 1
+value = 100
+description = "Heavy, round and stamped with a maker's mark nobody can read."

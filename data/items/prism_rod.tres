@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_im7xc"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_p0bje"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_c80rr"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_gnkby"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ikxks"]
+atlas = ExtResource("2_p0bje")
+region = Rect2(64, 6928, 16, 16)
+
+[sub_resource type="Resource" id="Resource_7yihh"]
+script = ExtResource("3_c80rr")
+stat = &"magic"
+flat = 44.0
+
+[sub_resource type="Resource" id="Resource_dba27"]
+script = ExtResource("3_c80rr")
+stat = &"max_mp"
+flat = 32.0
+
+[sub_resource type="Resource" id="Resource_cbuay"]
+script = ExtResource("3_c80rr")
+stat = &"crit_chance"
+flat = 0.04
+
+[resource]
+script = ExtResource("4_gnkby")
+weapon_type = &"rod"
+modifiers = Array[ExtResource("3_c80rr")]([SubResource("Resource_7yihh"), SubResource("Resource_dba27"), SubResource("Resource_cbuay")])
+affix_pool = ExtResource("1_im7xc")
+tier = 4
+dropped_by = "Lady Facet"
+id = &"prism_rod"
+display_name = "Prism Rod"
+icon = SubResource("AtlasTexture_ikxks")
+rarity = 3
+value = 600
+description = "Put one light in and seven come out, all of them cross."

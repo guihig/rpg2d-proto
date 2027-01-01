@@ -5,7 +5,7 @@ extends RefCounted
 ## not its land (docs/OPEN_WORLD.md, "Lands").
 
 ## The last enemy level of tier 1, 2, 3...
-const LAST_LEVEL: Array[int] = [9, 15, 24, 33, 41, 50]
+const LAST_LEVEL: Array[int] = [9, 15, 24, 32, 41, 50]
 
 
 static func for_level(level: int) -> int:

@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_jtbve"]
+[ext_resource type="Resource" path="res://data/items/heartroot.tres" id="2_8lwpf"]
+[ext_resource type="Resource" path="res://data/items/browmoss.tres" id="3_hgl51"]
+[ext_resource type="Resource" path="res://data/items/heartbeat_draught.tres" id="4_bt2hf"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="5_8swsu"]
+
+[sub_resource type="Resource" id="Resource_rik76"]
+script = ExtResource("1_jtbve")
+item = ExtResource("2_8lwpf")
+count = 3
+
+[sub_resource type="Resource" id="Resource_vsgsl"]
+script = ExtResource("1_jtbve")
+item = ExtResource("3_hgl51")
+count = 2
+
+[resource]
+script = ExtResource("5_8swsu")
+id = &"giant_brew_heartbeat_draught"
+output = ExtResource("4_bt2hf")
+output_count = 2
+ingredients = Array[ExtResource("1_jtbve")]([SubResource("Resource_rik76"), SubResource("Resource_vsgsl")])
+gold_cost = 640
+skill = &"alchemy"
+skill_level = 37
+xp = 1640

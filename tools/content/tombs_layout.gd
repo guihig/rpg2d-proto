@@ -12,7 +12,7 @@ extends RefCounted
 const DungeonProps = preload("res://tools/content/dungeon_props.gd")
 
 const ID: String = "tombs"
-const TITLE: String = "The Hourglass Tombs"
+const TITLE: String = "Hourglass Tombs"
 const FLAG: String = "reached_tombs"
 const EXIT: String = "FromTombs"
 const LEVELS: Vector2i = Vector2i(13, 14)

@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="GatherData" format=3]
+
+[ext_resource type="Resource" path="res://data/items/spinel.tres" id="1_83agp"]
+[ext_resource type="Resource" path="res://data/items/stone.tres" id="1_wx2kg"]
+[ext_resource type="Resource" path="res://data/items/skyiron_ore.tres" id="2_wx2kg"]
+[ext_resource type="Script" path="res://src/items/gathering/gather_data.gd" id="3_66yc0"]
+
+[resource]
+script = ExtResource("3_66yc0")
+id = &"skyiron_vein"
+display_name = "Skyiron Vein"
+verb = "Mine"
+item = ExtResource("2_wx2kg")
+skill = &"mining"
+skill_level = 37
+xp = 760
+respawn_time = 180.0
+work_time = 1.5
+tool = &"pickaxe"
+gem = ExtResource("1_83agp")
+gem_chance = 0.08
+extra = ExtResource("1_wx2kg")
+extra_max = 2
+region = Rect2(0, 2992, 16, 16)
+spent_region = Rect2(16, 2992, 16, 16)

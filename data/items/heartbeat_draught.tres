@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="1_dpr5b"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_y11c3"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kjtlw"]
+atlas = ExtResource("1_dpr5b")
+region = Rect2(144, 2960, 16, 16)
+
+[resource]
+script = ExtResource("2_y11c3")
+id = &"heartbeat_draught"
+display_name = "Heartbeat Draught"
+icon = SubResource("AtlasTexture_kjtlw")
+rarity = 3
+stack_size = 10
+value = 880
+description = "Restores 235 HP."
+heal_amount = 235

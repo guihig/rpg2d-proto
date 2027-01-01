@@ -1,0 +1,40 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_rd02g"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_hf453"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_eufy3"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_y78ad"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j45tf"]
+atlas = ExtResource("2_hf453")
+region = Rect2(144, 7776, 16, 16)
+
+[sub_resource type="Resource" id="Resource_e7ca5"]
+script = ExtResource("3_eufy3")
+stat = &"crit_multiplier"
+flat = 0.42
+
+[sub_resource type="Resource" id="Resource_ufqki"]
+script = ExtResource("3_eufy3")
+stat = &"crit_chance"
+flat = 0.05
+
+[resource]
+script = ExtResource("4_y78ad")
+slot = 9
+weapon_type = &"crossbow"
+modifiers = Array[ExtResource("3_eufy3")]([SubResource("Resource_e7ca5"), SubResource("Resource_ufqki")])
+shot_damage = 32
+shot_power = 1.5
+shot_speed = 1.2
+shot_pierce = 1
+shot_time = 1.55
+affix_pool = ExtResource("1_rd02g")
+tier = 5
+dropped_by = "the Timekeeper"
+id = &"rivet_crossbow"
+display_name = "Rivet Crossbow"
+icon = SubResource("AtlasTexture_j45tf")
+rarity = 3
+value = 750
+description = "Shoots rivets, red hot. They hold whatever they hit together, or apart."

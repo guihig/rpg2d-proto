@@ -19,6 +19,10 @@ signal finished
 var source: Node
 ## What the shooter's talents change about the hits (null = nothing).
 var bonuses: HitBonuses
+## Who the shots are for: waves that aim again and bullets that turn look here.
+var target: Node2D
+## Share of the target's armor its shots meet (a boss's: BossData.armor_share).
+var armor_share: float = 1.0
 
 var _pattern: BulletPattern
 var _aim: Vector2 = Vector2.RIGHT
@@ -47,6 +51,10 @@ func _physics_process(delta: float) -> void:
 	_wave_timer -= delta
 	if _wave_timer > 0.0:
 		return
+	if _pattern.aim_each_wave and _wave > 0 and is_instance_valid(target):
+		var toward: Vector2 = target.global_position - global_position
+		if toward != Vector2.ZERO:
+			_aim = toward.normalized()
 	_emit_wave()
 	_wave += 1
 	if _wave >= _pattern.waves:
@@ -69,14 +77,24 @@ func _emit_wave() -> void:
 	if bonuses != null:
 		lifetime *= 1.0 + bonuses.reach
 		pierce += bonuses.pierce
+	var speeds: PackedFloat32Array = _pattern.speeds()
 	for dir: Vector2 in _pattern.directions(_aim, _wave):
-		var projectile: Projectile = pool.spawn(
-			global_position, dir * _pattern.speed, team, _pattern.damage, hurtbox_mask, lifetime
-		)
-		if projectile != null:
-			projectile.power = _pattern.power
-			projectile.dress(_pattern)
-			projectile.configure_source(
-				source if source != null else owner, stats, attack_stat, skill, pierce
-			)
-			projectile.bonuses = bonuses
+		for speed: float in speeds:
+			_launch(pool, dir * speed, lifetime, pierce)
+
+
+func _launch(pool: ProjectilePool, velocity: Vector2, lifetime: float, pierce: int) -> void:
+	var projectile: Projectile = pool.spawn(
+		global_position, velocity, team, _pattern.damage, hurtbox_mask, lifetime
+	)
+	if projectile == null:
+		return
+	projectile.power = _pattern.power
+	projectile.dress(_pattern)
+	projectile.configure_source(
+		source if source != null else owner, stats, attack_stat, skill, pierce
+	)
+	projectile.bonuses = bonuses
+	projectile.armor_share = armor_share
+	if _pattern.shapes_flight():
+		projectile.shape_flight(_pattern, target)

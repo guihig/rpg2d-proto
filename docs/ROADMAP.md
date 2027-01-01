@@ -194,11 +194,63 @@ Plan: "Lands" in `docs/OPEN_WORLD.md`.
   herbs, four fish, five dishes, two metals, 106 pieces of gear (79 of them the first of tier 4), light from above, music
 - [x] The Undertide's dungeons: the Unsinkable (25–26) and the Drain (28–29): two villages, seven bosses, eight
   enemies, six quests, 45 pieces of tier 4 gear, five sets, music
-- [x] The Duskmere (22–33), a land without a sun: Wickwater, four regions, thirteen enemies, 17 quests, four herbs,
-  four fish, five dishes, two metals, 79 pieces of tier 4 gear, street lamps to light, music
-- [ ] The Duskmere's dungeon, and its raid, the Last Lantern (33), with the tier 4 legendaries
-- [ ] The Brass Reach and Giantsfall (to 40)
-- [ ] The Skyfold, the Everburn and the Unwritten (to 50), and an ending
+- [x] The Duskmere (22–32), a land the sun left: Lampwick, four regions, thirteen enemies, 16 quests, four
+  herbs, four fish, four dishes, darkness at noon (`ZoneData.dusk`), lamps and sun-glass to see by, music
+- [x] Harder bosses: every dungeon and raid boss fought like a bullet hell (walls with doors, volleys,
+  sweeps, blooms, mines, lines, leaps), three signatures each, chains, strafing, a last stand, hits by level
+- [x] A loot feed (lower left), shots that follow the mouse, bag news on the key line
+- [x] Out of your league: enemies above you take less and hit harder; levels three times dearer, kills pay
+  30%, quests twice as much
+- [x] The Chrysalis (26–27), the Duskmere's first dungeon: Lampblack, three bosses (Dame Dustwing, the Candle
+  Thief, the Unhatched), five enemies, three quests, 19 pieces of tier 4 gear, two sets, music
+- [x] Noonfall (29–30), the Duskmere's second dungeon: Shardrest, four bosses (the Gaffer, Lady Facet, the Last
+  Spark, High Noon), five enemies, three quests, 19 pieces of tier 4 gear, two sets, a map of its own, music
+- [x] Dungeon and raid entrances marked on the world map and the minimap, with a tooltip (name, kind, levels)
+- [x] The Last Lantern (32–33), the Duskmere's raid (one run a day): the Keepers' Hall, four bosses (the
+  Shutter, the Night Watch, the Unlit, the Last Flame), five enemies, three quests, three sets of five, a
+  cloak, eleven weapons and the tier 4 legendaries (two weapons and two armor pieces per class), music
+- [x] The Brass Reach (25–37), a machine city: Tinwhistle, four regions (Cogwater, the Smokeflats, the Idle
+  Works, Boilerheart), thirteen enemies (automatons, soot hounds, smog), 16 quests, four herbs, four fish, four
+  dishes, galvan, obdurite and spinel with their tools, a garden plot, music, and the first tier 5 gear: 36
+  weapons and 43 armor pieces (eight suits and three cloaks) at the forge, the workbench and in the drops
+- [x] The Assembly (33–34), the Brass Reach's first dungeon: the Canteen, three bosses (Mother Press, the
+  Timekeeper, the Prototype), five enemies, three quests, 19 pieces of tier 5 gear, two sets, its own floor
+  (riveted plates), a house of its own for a door in the Idle Works, music
+- [x] The Firebox (36–37), the Brass Reach's second dungeon, inside the Boiler: the Ashpan (the stokers who
+  went in to bank the fire forty years ago), four bosses (the Bellows, Sister Valve, the Flue Wyrm; the
+  Mainspring behind the damper, which two of them open), five enemies and the Reach's scaldling, three quests,
+  19 pieces of tier 5 gear, two sets, a fire-brick floor, lava, music; its door is the Boiler's own
+- [x] Giantsfall (28–40), a land grown over a fallen giant: Knucklebay (in the curl of its fingers), four
+  regions (Ribgate, Marrowmoor, the Skullcap, Heartpit), fourteen enemies, 16 quests, four herbs, four fish,
+  four dishes, skyiron, giant's bone and marrow, a garden plot, music, and 56 more pieces of tier 5 gear (24
+  weapons, eight suits and two capes) at the forge, the workbench and in the drops
+- [x] The Marrow Well (35–36), Giantsfall's first dungeon, down the split thighbone into the marrow: the Lull
+  (the dreamers), three bosses (the Marrow Mother, the Old Nightmare; the Long Fall behind the Soft Door, which
+  either opens), four enemies and their bud, three quests, 19 pieces of tier 5 gear, two sets, a floor of spongy
+  bone, pools of marrow, music; its door is the well house in Marrowmoor
+- [x] Behind the Eye (38–39), Giantsfall's second dungeon: swim down through the Eye on the Skullcap and come up
+  inside the skull. The Listening Room (the listeners), four bosses (the Iris, the Old Grudge, the Forgotten; the
+  Last Thought behind the Last Fold, which any two open), four enemies and their nest, three quests, 19 pieces of
+  tier 5 gear, two sets, a floor of skull plates and sutures, music
+- [x] Giantsfall's raid, the Beating Dark (39–40, one run a day): inside the giant's heart, still beating. The
+  Right Atrium (the Pulsehold), four bosses (the Valve, the Murmur, the Clot King; the Stowaway at the Top of
+  the Heart behind the Heartstrings, which any two slacken), four enemies and their nest, three quests, 51
+  pieces of tier 5 gear (three sets, a cloak, 11 epic weapons and the 24 tier 5 legendaries), music; its door
+  is the Heart in Heartpit
+- [x] The Skyfold (32–50), islands held up in the sky and joined by rope bridges: Kitewharf (around the Tether),
+  five regions (the Kite Isles, the Cloud Gardens, the Tempest Stair, Zenith, the Open Blue), sixteen enemies,
+  18 quests, five herbs, four fish, four dishes, zephyrite, a garden plot, drifting cloud shadows, music, and the
+  first 79 pieces of tier 6 gear
+- [x] The Stormloft (42–43), the Skyfold's first dungeon, inside the great lightning rod: the Coilhouse (the
+  rodkeepers), three bosses (the Jarred Gale, the Thunder Ram; the Bolt That Stayed behind the Copper Door,
+  which either opens), four enemies and their storm jar, three quests, 19 pieces of tier 6 gear, two sets, a
+  board floor with gaps onto the sky, music; its door is the rod on the Tempest Stair
+- [x] The Hundred Nights (46–47), the Skyfold's second dungeon, behind the gate in Zenith: the Eyepiece (the
+  stargazers), four bosses (the Unrisen Moon, the Nine-Star Heron, the Late Comet; the Hundredth Night behind
+  the Evening Door, which any two open), four enemies and their tied-up night, three quests, 19 pieces of
+  tier 6 gear, two sets, a star-tiled floor with pools of night, music
+- [ ] The Skyfold's raid, the Eye of the Storm (50)
+- [ ] The Everburn and the Unwritten (to 50), and an ending
 
 ## Professions and camps ← also current
 Plan: https://claude.ai/artifact/9ix7coUXuYZKDUQtVZ4WjW (in the user's Claude Docs)
@@ -222,4 +274,5 @@ Plan: https://claude.ai/artifact/9ix7coUXuYZKDUQtVZ4WjW (in the user's Claude Do
   on the world clock (twice as fast if watered), compost, prize harvests, nine dishes, four quests
 
 ## Milestone 5+
-More classes, gathering/crafting skills, more content, balancing, export builds.
+More classes, gathering/crafting skills, more content, balancing.
+- [x] Export builds: `tools/export.sh` makes one-file release builds for Linux and Windows, and a web build (2026-12-28).

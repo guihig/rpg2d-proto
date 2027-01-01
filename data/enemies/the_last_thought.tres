@@ -1,0 +1,110 @@
+[gd_resource type="Resource" script_class="BossData" format=3]
+
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="1_5qwh1"]
+[ext_resource type="Resource" path="res://data/spells/the_last_thought_ring.tres" id="2_np5r7"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_xqa1c"]
+[ext_resource type="Resource" path="res://data/spells/the_last_thought_spiral.tres" id="3_2wxxv"]
+[ext_resource type="Resource" path="res://data/patterns/thought_sparks.tres" id="3_6sl4w"]
+[ext_resource type="Resource" path="res://data/spells/the_last_thought_hazard.tres" id="4_23muj"]
+[ext_resource type="Resource" path="res://data/loot_tables/the_last_thought.tres" id="4_ksqhk"]
+[ext_resource type="Resource" path="res://data/patterns/thought_ring.tres" id="5_cui4i"]
+[ext_resource type="Resource" path="res://data/spells/the_last_thought_summon.tres" id="5_gskby"]
+[ext_resource type="Resource" path="res://data/spells/the_last_thought_slam.tres" id="6_m1fui"]
+[ext_resource type="Script" path="res://src/entities/enemies/boss/boss_data.gd" id="6_np5r7"]
+[ext_resource type="Resource" path="res://data/patterns/thought_spiral.tres" id="7_2wxxv"]
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="8_23muj"]
+[ext_resource type="Resource" path="res://data/patterns/sig_the_last_thought_wall.tres" id="8_gskby"]
+[ext_resource type="Resource" path="res://data/patterns/sig_the_last_thought_bloom.tres" id="9_m1fui"]
+[ext_resource type="Resource" path="res://data/patterns/sig_the_last_thought_lines.tres" id="10_kycdh"]
+
+[sub_resource type="Resource" id="Resource_ng5xw"]
+script = ExtResource("1_5qwh1")
+id = &"the_last_thought_wall"
+display_name = "Train of Thought"
+kind = 3
+cast_time = 0.7
+interruptible = false
+
+[sub_resource type="Resource" id="Resource_gx2r2"]
+script = ExtResource("1_5qwh1")
+id = &"the_last_thought_bloom"
+display_name = "Brainstorm"
+kind = 3
+cast_time = 0.7
+interruptible = false
+
+[sub_resource type="Resource" id="Resource_0nily"]
+script = ExtResource("1_5qwh1")
+id = &"the_last_thought_lines"
+display_name = "Flash of Insight"
+kind = 3
+cast_time = 0.7
+interruptible = false
+
+[sub_resource type="Resource" id="Resource_gskby"]
+script = ExtResource("8_23muj")
+max_hp = 70300
+attack = 23
+defense = 26
+move_speed = 26.0
+crit_chance = 0.0
+
+[resource]
+script = ExtResource("6_np5r7")
+title = "The Last Thought"
+phase_thresholds = PackedFloat32Array(0.66, 0.33)
+phase_attacks = Array[PackedStringArray]([PackedStringArray("ring", "wall", "fan", "hazard", "slam"), PackedStringArray("summon", "wall", "spiral", "bloom", "hazard", "ring", "slam"), PackedStringArray("hazard", "wall", "spiral", "bloom", "ring", "lines", "summon", "fan", "slam")])
+phase_cooldowns = PackedFloat32Array(1.008, 0.828, 0.684)
+phase_speed_bonus = PackedFloat32Array(0, 0.1, 0.25)
+casts = Dictionary[StringName, ExtResource("1_5qwh1")]({
+&"bloom": SubResource("Resource_gx2r2"),
+&"hazard": ExtResource("4_23muj"),
+&"lines": SubResource("Resource_0nily"),
+&"ring": ExtResource("2_np5r7"),
+&"slam": ExtResource("6_m1fui"),
+&"spiral": ExtResource("3_2wxxv"),
+&"summon": ExtResource("5_gskby"),
+&"wall": SubResource("Resource_ng5xw")
+})
+combo = PackedInt32Array(1, 2, 3)
+strafe = PackedFloat32Array(0, 0.45, 0.6)
+last_stand_below = 0.15
+armor_share = 0.5
+fan_pattern = ExtResource("3_6sl4w")
+ring_pattern = ExtResource("5_cui4i")
+spiral_pattern = ExtResource("7_2wxxv")
+extra_patterns = Dictionary[StringName, ExtResource("2_xqa1c")]({
+&"bloom": ExtResource("9_m1fui"),
+&"lines": ExtResource("10_kycdh"),
+&"wall": ExtResource("8_gskby")
+})
+slam_radius = 60.0
+slam_damage = 40
+slam_windup = 0.9
+charge_speed = 240.0
+charge_windup = 0.75
+charge_time = 0.5
+charge_damage = 36
+summon_scene = "res://src/entities/enemies/stray_notion.tscn"
+summon_count = 1
+max_adds = 2
+hazard_count = 5
+hazard_radius = 22.0
+hazard_lasts = 1.4
+hazard_damage = 23
+hazard_spread = 84.0
+hazard_tint = Color(0.6, 0.85, 1, 1)
+hazard_region = Rect2(64, 6448, 32, 32)
+id = &"the_last_thought"
+display_name = "The Last Thought"
+roles = 5
+voice = &"stone"
+stats = SubResource("Resource_gskby")
+xp = 2710
+skill_xp_scale = 0.25
+level = 39
+loot_table = ExtResource("4_ksqhk")
+gold_min = 860
+gold_max = 1240
+aggro_range = 400.0
+leash_range = 9999.0

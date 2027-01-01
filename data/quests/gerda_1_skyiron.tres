@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_1w5ks"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_b3k4q"]
+[ext_resource type="Resource" path="res://data/items/skyiron_bar.tres" id="3_hji85"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="4_u0bgo"]
+
+[sub_resource type="Resource" id="Resource_4hdoo"]
+script = ExtResource("1_1w5ks")
+kind = 1
+target = &"skyiron_ore"
+count = 6
+label = "Skyiron ore"
+
+[resource]
+script = ExtResource("4_u0bgo")
+id = &"gerda_1_skyiron"
+title = "Fell From the Sky"
+giver = "Gerda Thew"
+objectives = Array[ExtResource("1_1w5ks")]([SubResource("Resource_4hdoo")])
+offer_lines = PackedStringArray("When it fell, it brought the sky\'s own iron down in its bones. Skyiron.", "You\'ll find it where the bone shows through: the Skullcap, and the pit beyond.", "Six chunks. Mining 37. Don\'t drop it; it\'ll try to go back up.")
+reminder_lines = PackedStringArray("Six skyiron ore, from the veins of the Skullcap and Heartpit.")
+complete_lines = PackedStringArray("Feel how light that is. I\'ve been waiting forty years to hit this with a hammer.")
+reward_gold = 2000
+reward_xp = 6400
+reward_items = Array[ExtResource("2_b3k4q")]([ExtResource("3_hji85"), ExtResource("3_hji85")])
+reward_gear_rarity = 3
+reward_gear_tier = 5

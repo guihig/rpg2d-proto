@@ -4,13 +4,19 @@ extends RefCounted
 
 const MAX_LEVEL: int = 50
 const MAX_SKILL_LEVEL: int = 50
+## The character curve: 45 × level^1.6 × 1.03^(level - 1). The last factor makes each
+## level dearer than the one before by more the higher you are (level 10 costs 2337, 30
+## costs 24484, 49 costs 94127). It was 15 × level^1.6 until 2026-12-27; quests carry
+## most of a hero's levels now, kills a little (EnemyScaling.KILL_XP).
+const LEVEL_XP: float = 45.0
+const LEVEL_GROWTH: float = 1.03
 
 static var _skill_table: PackedInt32Array = []
 
 
 ## XP needed to go from `level` to `level + 1` (character levels).
 static func xp_to_next(level: int) -> int:
-	return roundi(15.0 * pow(level, 1.6))
+	return roundi(LEVEL_XP * pow(level, 1.6) * pow(LEVEL_GROWTH, level - 1))
 
 
 ## Total XP for skill `level`, RuneScape-style (level 2 = 83 XP, ~+10%/level).

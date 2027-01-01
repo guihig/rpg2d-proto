@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_rd4w1"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_ix06r"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_ppjyg"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_4cg1g"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x5p5r"]
+atlas = ExtResource("2_ix06r")
+region = Rect2(208, 3056, 16, 16)
+
+[sub_resource type="Resource" id="Resource_20vqm"]
+script = ExtResource("3_ppjyg")
+stat = &"magic"
+flat = 13.0
+
+[sub_resource type="Resource" id="Resource_afyux"]
+script = ExtResource("3_ppjyg")
+stat = &"defense"
+flat = 21.0
+
+[sub_resource type="Resource" id="Resource_ouhoy"]
+script = ExtResource("3_ppjyg")
+stat = &"max_hp"
+flat = 27.0
+
+[resource]
+script = ExtResource("4_4cg1g")
+slot = 7
+modifiers = Array[ExtResource("3_ppjyg")]([SubResource("Resource_20vqm"), SubResource("Resource_afyux"), SubResource("Resource_ouhoy")])
+affix_pool = ExtResource("1_rd4w1")
+look = &"dreamweave_leggings"
+tier = 5
+id = &"dreamweave_leggings"
+display_name = "Dreamweave Leggings"
+icon = SubResource("AtlasTexture_x5p5r")
+rarity = 3
+value = 750
+description = "You walk in them as if half asleep, and miss nothing."

@@ -143,3 +143,18 @@ func test_an_arrow_sticks_in_a_wall_and_a_spell_bursts() -> void:
 			ShotMark.Kind.STUCK if id == &"ranger" else ShotMark.Kind.BURST
 		)
 		assert_eq(mark.kind, expected, "%s" % id)
+
+
+func test_with_the_mouse_a_key_shot_flies_toward_the_pointer() -> void:
+	await _start(&"ranger")
+	var motion: InputEventMouseMotion = InputEventMouseMotion.new()
+	player._input(motion)
+	assert_true(player.mouse_aims, "the mouse moved: shots follow it")
+	player.update_facing(Vector2.RIGHT)
+	_press(&"shoot")  # a key, not a click
+	await wait_physics_frames(3)
+	var pointer: Vector2 = player.get_global_mouse_position() - player.global_position
+	assert_almost_eq(player.facing.angle(), pointer.angle(), 0.01)
+	var pad: InputEventJoypadButton = InputEventJoypadButton.new()
+	player._input(pad)
+	assert_false(player.mouse_aims, "a gamepad aims with the facing again")

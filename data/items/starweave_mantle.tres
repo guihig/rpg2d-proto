@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_pekhd"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_peptx"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_0pi2i"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_8jbjn"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vttsy"]
+atlas = ExtResource("2_peptx")
+region = Rect2(352, 7632, 16, 16)
+
+[sub_resource type="Resource" id="Resource_qgm0k"]
+script = ExtResource("3_0pi2i")
+stat = &"magic"
+flat = 19.0
+
+[sub_resource type="Resource" id="Resource_x5pkj"]
+script = ExtResource("3_0pi2i")
+stat = &"defense"
+flat = 19.0
+
+[sub_resource type="Resource" id="Resource_sucd3"]
+script = ExtResource("3_0pi2i")
+stat = &"max_mp"
+flat = 60.0
+
+[resource]
+script = ExtResource("4_8jbjn")
+slot = 4
+modifiers = Array[ExtResource("3_0pi2i")]([SubResource("Resource_qgm0k"), SubResource("Resource_x5pkj"), SubResource("Resource_sucd3")])
+affix_pool = ExtResource("1_pekhd")
+look = &"starweave_mantle"
+tier = 6
+id = &"starweave_mantle"
+display_name = "Starweave Mantle"
+icon = SubResource("AtlasTexture_vttsy")
+rarity = 3
+value = 900
+description = "Little stars in the weave. They come out at dusk."

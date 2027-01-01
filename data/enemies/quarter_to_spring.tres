@@ -1,22 +1,49 @@
 [gd_resource type="Resource" script_class="BossData" format=3]
 
 [ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="1_b4bgu"]
-[ext_resource type="Resource" path="res://data/patterns/clock_seconds.tres" id="2_6xvm8"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_6xvm8"]
 [ext_resource type="Resource" path="res://data/spells/quarter_to_spring_ring.tres" id="2_n7e5a"]
 [ext_resource type="Resource" path="res://data/spells/quarter_to_spring_spiral.tres" id="3_1apye"]
-[ext_resource type="Resource" path="res://data/loot_tables/quarter_to_spring.tres" id="3_i6meg"]
-[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="4_1ufwn"]
+[ext_resource type="Resource" path="res://data/patterns/clock_seconds.tres" id="3_i6meg"]
+[ext_resource type="Resource" path="res://data/loot_tables/quarter_to_spring.tres" id="4_1ufwn"]
 [ext_resource type="Resource" path="res://data/spells/quarter_to_spring_hazard.tres" id="4_pjlxm"]
 [ext_resource type="Resource" path="res://data/spells/quarter_to_spring_slam.tres" id="5_4h1a8"]
 [ext_resource type="Resource" path="res://data/patterns/clock_chimes.tres" id="5_n7e5a"]
 [ext_resource type="Script" path="res://src/entities/enemies/boss/boss_data.gd" id="6_1apye"]
+[ext_resource type="Resource" path="res://data/patterns/sig_quarter_to_spring_mines.tres" id="7_4h1a8"]
 [ext_resource type="Resource" path="res://data/patterns/clock_hands.tres" id="7_pjlxm"]
 [ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="8_4h1a8"]
+[ext_resource type="Resource" path="res://data/patterns/sig_quarter_to_spring_lines.tres" id="8_tbqla"]
+[ext_resource type="Resource" path="res://data/patterns/sig_quarter_to_spring_wall.tres" id="9_wv2gj"]
+
+[sub_resource type="Resource" id="Resource_lbrng"]
+script = ExtResource("1_b4bgu")
+id = &"quarter_to_spring_mines"
+display_name = "Thaw Drops"
+kind = 3
+cast_time = 0.7
+interruptible = false
+
+[sub_resource type="Resource" id="Resource_5g2sl"]
+script = ExtResource("1_b4bgu")
+id = &"quarter_to_spring_lines"
+display_name = "Melt Ranks"
+kind = 3
+cast_time = 0.7
+interruptible = false
+
+[sub_resource type="Resource" id="Resource_kihah"]
+script = ExtResource("1_b4bgu")
+id = &"quarter_to_spring_wall"
+display_name = "Last Frost"
+kind = 3
+cast_time = 0.7
+interruptible = false
 
 [sub_resource type="Resource" id="Resource_tbqla"]
 script = ExtResource("8_4h1a8")
 max_hp = 42000
-attack = 10
+attack = 15
 defense = 15
 move_speed = 30.0
 crit_chance = 0.0
@@ -25,18 +52,30 @@ crit_chance = 0.0
 script = ExtResource("6_1apye")
 title = "Quarter to Spring"
 phase_thresholds = PackedFloat32Array(0.6, 0.3)
-phase_attacks = Array[PackedStringArray]([PackedStringArray("ring", "slam", "fan"), PackedStringArray("spiral", "hazard", "slam", "ring", "fan"), PackedStringArray("spiral", "ring", "hazard", "slam", "charge", "ring")])
-phase_cooldowns = PackedFloat32Array(1.35, 1.1, 0.9)
+phase_attacks = Array[PackedStringArray]([PackedStringArray("ring", "mines", "slam", "fan"), PackedStringArray("spiral", "mines", "hazard", "lines", "slam", "ring", "fan"), PackedStringArray("spiral", "mines", "ring", "lines", "hazard", "wall", "slam", "charge", "ring")])
+phase_cooldowns = PackedFloat32Array(0.972, 0.792, 0.648)
 phase_speed_bonus = PackedFloat32Array(0, 0.2, 0.4)
 casts = Dictionary[StringName, ExtResource("1_b4bgu")]({
 &"hazard": ExtResource("4_pjlxm"),
+&"lines": SubResource("Resource_5g2sl"),
+&"mines": SubResource("Resource_lbrng"),
 &"ring": ExtResource("2_n7e5a"),
 &"slam": ExtResource("5_4h1a8"),
-&"spiral": ExtResource("3_1apye")
+&"spiral": ExtResource("3_1apye"),
+&"wall": SubResource("Resource_kihah")
 })
-fan_pattern = ExtResource("2_6xvm8")
+combo = PackedInt32Array(2, 3, 3)
+strafe = PackedFloat32Array(0, 0.45, 0.6)
+last_stand_below = 0.15
+armor_share = 0.5
+fan_pattern = ExtResource("3_i6meg")
 ring_pattern = ExtResource("5_n7e5a")
 spiral_pattern = ExtResource("7_pjlxm")
+extra_patterns = Dictionary[StringName, ExtResource("2_6xvm8")]({
+&"lines": ExtResource("8_tbqla"),
+&"mines": ExtResource("7_4h1a8"),
+&"wall": ExtResource("9_wv2gj")
+})
 slam_radius = 52.0
 slam_damage = 42
 slam_windup = 0.85
@@ -48,6 +87,7 @@ hazard_count = 6
 hazard_radius = 21.0
 hazard_lasts = 1.4
 hazard_damage = 17
+hit_scale = 0.925
 hazard_spread = 76.0
 hazard_tint = Color(0.7, 0.8, 1, 1)
 id = &"quarter_to_spring"
@@ -58,7 +98,7 @@ stats = SubResource("Resource_tbqla")
 xp = 1400
 skill_xp_scale = 0.25
 level = 25
-loot_table = ExtResource("3_i6meg")
+loot_table = ExtResource("4_1ufwn")
 gold_min = 110
 gold_max = 190
 aggro_range = 400.0

@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_bdef0"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_v4h1c"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_wtw7i"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_e8lg5"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_545et"]
+atlas = ExtResource("2_v4h1c")
+region = Rect2(80, 7632, 16, 16)
+
+[sub_resource type="Resource" id="Resource_l3q43"]
+script = ExtResource("3_wtw7i")
+stat = &"magic"
+flat = 12.0
+
+[sub_resource type="Resource" id="Resource_xov6m"]
+script = ExtResource("3_wtw7i")
+stat = &"defense"
+flat = 9.0
+
+[sub_resource type="Resource" id="Resource_khkrr"]
+script = ExtResource("3_wtw7i")
+stat = &"crit_chance"
+flat = 0.037
+
+[resource]
+script = ExtResource("4_e8lg5")
+slot = 3
+modifiers = Array[ExtResource("3_wtw7i")]([SubResource("Resource_l3q43"), SubResource("Resource_xov6m"), SubResource("Resource_khkrr")])
+affix_pool = ExtResource("1_bdef0")
+look = &"clockwright_hood"
+tier = 5
+id = &"clockwright_hood"
+display_name = "Clockwright Hood"
+icon = SubResource("AtlasTexture_545et")
+rarity = 3
+value = 750
+description = "A clock on the brow, keeping someone else's time."

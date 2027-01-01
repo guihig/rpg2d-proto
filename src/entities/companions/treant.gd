@@ -17,6 +17,10 @@ var lifetime: float = 45.0
 var _root_left: float = 0.0
 
 
+func _init() -> void:
+	taunt_time = 4.0  # tough: it is meant to hold them
+
+
 func kind() -> StringName:
 	return &"treant"
 

@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_87vl8"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_top83"]
+[ext_resource type="Resource" path="res://data/items/wickwater.tres" id="3_bdote"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="4_8aslm"]
+
+[sub_resource type="Resource" id="Resource_uqoj5"]
+script = ExtResource("1_87vl8")
+kind = 1
+target = &"moth_orchid"
+count = 5
+label = "Moth orchids"
+
+[sub_resource type="Resource" id="Resource_nwbug"]
+script = ExtResource("1_87vl8")
+kind = 3
+target = &"wickwater"
+count = 2
+label = "Wickwater brewed"
+
+[resource]
+script = ExtResource("4_8aslm")
+id = &"dim_2_orchids"
+title = "Something to Sleep By"
+giver = "Apothecary Dim"
+objectives = Array[ExtResource("1_87vl8")]([SubResource("Resource_uqoj5"), SubResource("Resource_nwbug")])
+requires = Array[StringName]([&"dim_1_lampwort"])
+offer_lines = PackedStringArray("Nobody sleeps. How would you know when to? I give them wickwater. One sip, then bed.", "Five moth orchids, from the Mothwood. Herbalism 25.", "Then brew me two bottles in the cauldron. Don\'t sip it. I mean it.")
+reminder_lines = PackedStringArray("Five moth orchids, then two bottles of Wickwater in the cauldron.")
+complete_lines = PackedStringArray("Two bottles. Did you sip it? You did. Go home. Go to bed.")
+reward_gold = 900
+reward_xp = 3000
+reward_items = Array[ExtResource("2_top83")]([ExtResource("3_bdote"), ExtResource("3_bdote")])
+reward_gear_tier = 4

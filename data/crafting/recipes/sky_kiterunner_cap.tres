@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_mxr8o"]
+[ext_resource type="Resource" path="res://data/items/mistfox_pelt.tres" id="2_00s6w"]
+[ext_resource type="Resource" path="res://data/items/skystone.tres" id="3_r1lxk"]
+[ext_resource type="Resource" path="res://data/items/kiterunner_cap.tres" id="4_hs5fo"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="5_j2rej"]
+
+[sub_resource type="Resource" id="Resource_kpegq"]
+script = ExtResource("1_mxr8o")
+item = ExtResource("2_00s6w")
+count = 4
+
+[sub_resource type="Resource" id="Resource_48f12"]
+script = ExtResource("1_mxr8o")
+item = ExtResource("3_r1lxk")
+count = 3
+
+[resource]
+script = ExtResource("5_j2rej")
+id = &"sky_kiterunner_cap"
+output = ExtResource("4_hs5fo")
+ingredients = Array[ExtResource("1_mxr8o")]([SubResource("Resource_kpegq"), SubResource("Resource_48f12")])
+gold_cost = 5600
+skill = &"leatherworking"
+skill_level = 38
+xp = 5800

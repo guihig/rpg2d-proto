@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="ShopData" format=3]
+
+[ext_resource type="Script" path="res://src/items/shop/shop_data.gd" id="1_ulvcn"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_ava1d"]
+[ext_resource type="Resource" path="res://data/items/plain_arrow.tres" id="3_xpusa"]
+[ext_resource type="Resource" path="res://data/items/barbed_arrow.tres" id="4_sffeo"]
+[ext_resource type="Resource" path="res://data/items/pearl_cordial.tres" id="5_uxba2"]
+[ext_resource type="Resource" path="res://data/items/deepwater_elixir.tres" id="6_de2ye"]
+[ext_resource type="Resource" path="res://data/items/wickwater.tres" id="7_05vjl"]
+[ext_resource type="Resource" path="res://data/items/salt.tres" id="8_de2ye"]
+[ext_resource type="Resource" path="res://data/items/flour.tres" id="9_05vjl"]
+[ext_resource type="Resource" path="res://data/items/egg.tres" id="10_3imh6"]
+[ext_resource type="Resource" path="res://data/items/onion.tres" id="11_5m7am"]
+[ext_resource type="Resource" path="res://data/items/spices.tres" id="12_d80ub"]
+
+[resource]
+script = ExtResource("1_ulvcn")
+id = &"chrysalis_trader"
+display_name = "Tallow's Ends"
+greeting = "Candle ends, wick ends, the ends of things. Light by the inch, and it's all inches."
+stock = Array[ExtResource("2_ava1d")]([ExtResource("3_xpusa"), ExtResource("4_sffeo"), ExtResource("5_uxba2"), ExtResource("6_de2ye"), ExtResource("7_05vjl"), ExtResource("8_de2ye"), ExtResource("9_05vjl"), ExtResource("10_3imh6"), ExtResource("11_5m7am"), ExtResource("12_d80ub")])

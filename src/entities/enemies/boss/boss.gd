@@ -9,6 +9,8 @@ signal phase_changed(phase: int)
 
 const BOSS_GROUP: StringName = &"boss"
 const TELEGRAPH_COLOR: Color = Color(1.0, 0.25, 0.2)
+## How high a leap goes, in pixels.
+const LEAP_HEIGHT: float = 34.0
 
 var awake: bool = false
 ## Waits, unhurt, until its BossLair lets it fight.
@@ -23,6 +25,10 @@ var phase: int = 0
 var slam_telegraph: float = -1.0
 var charge_telegraph: float = -1.0
 var charge_direction: Vector2 = Vector2.RIGHT
+## A leap: where it lands (global) and the mark there (0..1; < 0 = none).
+var leap_to: Vector2 = Vector2.ZERO
+var leap_telegraph: float = -1.0
+var _leap_from: Vector2 = Vector2.ZERO
 
 @onready var stats: StatsComponent = $Stats
 @onready var emitter: PatternEmitter = $Emitter
@@ -39,6 +45,9 @@ func _ready() -> void:
 	(slam_hitbox.get_node(^"Shape").shape as CircleShape2D).radius = boss_data.slam_radius
 	slam_hitbox.base_damage = boss_data.slam_damage
 	charge_hitbox.base_damage = boss_data.charge_damage
+	for hitbox: Hitbox in [slam_hitbox, charge_hitbox]:
+		hitbox.armor_share = boss_data.armor_share
+	emitter.armor_share = boss_data.armor_share
 
 
 func boss_data() -> BossData:
@@ -142,6 +151,35 @@ func drop_hazards(spell: SpellData = null) -> void:
 		get_parent().add_child.call_deferred(hazard)
 
 
+## Marks where a leap will land: where the player stands now.
+func aim_leap() -> void:
+	var at: Vector2 = target.global_position if target != null else global_position
+	leap_to = _inside_arena(at, 20.0)
+	_leap_from = global_position
+	leap_telegraph = 0.0
+
+
+## Moves along the leap (`progress` 0..1), high in the middle.
+func fly_leap(progress: float) -> void:
+	global_position = _leap_from.lerp(leap_to, progress)
+	sprite.position.y = -LEAP_HEIGHT * sin(PI * progress)
+	reset_physics_interpolation()
+
+
+## Down: the slam where it lands, and its landing shots.
+func land_leap() -> void:
+	global_position = leap_to
+	sprite.position.y = 0.0
+	leap_telegraph = -1.0
+	slam_hitbox.activate()
+	Audio.play_at(&"boss_slam", global_position)
+	Fx.shake(0.45)
+	var shots: BulletPattern = boss_data().pattern_for(&"leap")
+	if shots != null:
+		emitter.fire(shots, direction_to_target())
+	queue_redraw()
+
+
 ## The "blink" attack: gone, and back at another side of the player.
 func blink() -> void:
 	if target == null:
@@ -172,17 +210,25 @@ func _inside_arena(at: Vector2, margin: float) -> Vector2:
 
 
 func _process(_delta: float) -> void:
-	if slam_telegraph >= 0.0 or charge_telegraph >= 0.0:
+	if slam_telegraph >= 0.0 or charge_telegraph >= 0.0 or leap_telegraph >= 0.0:
 		queue_redraw()
 
 
 func clear_telegraphs() -> void:
 	slam_telegraph = -1.0
 	charge_telegraph = -1.0
+	leap_telegraph = -1.0
+	sprite.position.y = 0.0
 	queue_redraw()
 
 
 func _draw() -> void:
+	if leap_telegraph >= 0.0:
+		var spot: Vector2 = to_local(leap_to)
+		var reach: float = boss_data().slam_radius
+		draw_circle(spot, reach, Color(TELEGRAPH_COLOR, 0.12))
+		draw_circle(spot, reach * minf(leap_telegraph, 1.0), Color(TELEGRAPH_COLOR, 0.25))
+		draw_arc(spot, reach, 0.0, TAU, 48, Color(TELEGRAPH_COLOR, 0.8), 1.0)
 	if slam_telegraph >= 0.0:
 		var radius: float = boss_data().slam_radius
 		draw_circle(Vector2.ZERO, radius, Color(TELEGRAPH_COLOR, 0.12))

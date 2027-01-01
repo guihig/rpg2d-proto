@@ -11,27 +11,27 @@
 [sub_resource type="Resource" id="Resource_y34xp"]
 script = ExtResource("1_ioc0d")
 sub_table = ExtResource("2_twa62")
-weight = 560
+weight = 600
 
 [sub_resource type="Resource" id="Resource_lvbpr"]
 script = ExtResource("1_ioc0d")
 sub_table = ExtResource("3_76wxw")
-weight = 280
+weight = 300
 
 [sub_resource type="Resource" id="Resource_rf2bh"]
 script = ExtResource("1_ioc0d")
 sub_table = ExtResource("4_odkvg")
-weight = 115
+weight = 80
 
 [sub_resource type="Resource" id="Resource_myu22"]
 script = ExtResource("1_ioc0d")
 sub_table = ExtResource("5_yec8y")
-weight = 40
+weight = 17
 
 [sub_resource type="Resource" id="Resource_5hmjd"]
 script = ExtResource("1_ioc0d")
 sub_table = ExtResource("6_s4suo")
-weight = 5
+weight = 3
 
 [resource]
 script = ExtResource("7_uj0n3")

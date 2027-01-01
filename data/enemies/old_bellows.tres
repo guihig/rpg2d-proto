@@ -2,18 +2,45 @@
 
 [ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="1_cd1g0"]
 [ext_resource type="Resource" path="res://data/spells/old_bellows_slam.tres" id="2_6ewkf"]
-[ext_resource type="Resource" path="res://data/patterns/bellows_draft.tres" id="2_vt6js"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_vt6js"]
 [ext_resource type="Resource" path="res://data/spells/old_bellows_hazard.tres" id="3_1njde"]
-[ext_resource type="Resource" path="res://data/loot_tables/old_bellows.tres" id="3_6ewkf"]
-[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="4_1njde"]
+[ext_resource type="Resource" path="res://data/patterns/bellows_draft.tres" id="3_6ewkf"]
+[ext_resource type="Resource" path="res://data/loot_tables/old_bellows.tres" id="4_1njde"]
+[ext_resource type="Resource" path="res://data/patterns/sig_old_bellows_sweep.tres" id="5_517o0"]
 [ext_resource type="Resource" path="res://data/patterns/bellows_cinders.tres" id="5_j3ivs"]
 [ext_resource type="Script" path="res://src/entities/enemies/boss/boss_data.gd" id="6_517o0"]
+[ext_resource type="Resource" path="res://data/patterns/sig_old_bellows_leap.tres" id="6_bg28h"]
 [ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="7_bg28h"]
+[ext_resource type="Resource" path="res://data/patterns/sig_old_bellows_bloom.tres" id="7_cvva3"]
+
+[sub_resource type="Resource" id="Resource_ir2n3"]
+script = ExtResource("1_cd1g0")
+id = &"old_bellows_sweep"
+display_name = "Breath Out"
+kind = 3
+cast_time = 0.7
+interruptible = false
+
+[sub_resource type="Resource" id="Resource_wjy4t"]
+script = ExtResource("1_cd1g0")
+id = &"old_bellows_leap"
+display_name = "Bellows Drop"
+kind = 3
+cast_time = 0.7
+interruptible = false
+
+[sub_resource type="Resource" id="Resource_g1v75"]
+script = ExtResource("1_cd1g0")
+id = &"old_bellows_bloom"
+display_name = "Spark Burst"
+kind = 3
+cast_time = 0.7
+interruptible = false
 
 [sub_resource type="Resource" id="Resource_cvva3"]
 script = ExtResource("7_bg28h")
 max_hp = 11400
-attack = 6
+attack = 9
 defense = 12
 move_speed = 40.0
 crit_chance = 0.0
@@ -22,15 +49,27 @@ crit_chance = 0.0
 script = ExtResource("6_517o0")
 title = "Old Bellows"
 phase_thresholds = PackedFloat32Array(0.6, 0.3)
-phase_attacks = Array[PackedStringArray]([PackedStringArray("fan", "slam", "charge"), PackedStringArray("fan", "charge", "hazard", "slam", "ring"), PackedStringArray("charge", "fan", "charge", "hazard", "ring", "slam")])
-phase_cooldowns = PackedFloat32Array(1.35, 1.1, 0.9)
+phase_attacks = Array[PackedStringArray]([PackedStringArray("fan", "sweep", "slam", "charge"), PackedStringArray("fan", "sweep", "charge", "leap", "hazard", "slam", "ring"), PackedStringArray("charge", "sweep", "fan", "leap", "charge", "bloom", "hazard", "ring", "slam")])
+phase_cooldowns = PackedFloat32Array(0.972, 0.792, 0.648)
 phase_speed_bonus = PackedFloat32Array(0, 0.2, 0.4)
 casts = Dictionary[StringName, ExtResource("1_cd1g0")]({
+&"bloom": SubResource("Resource_g1v75"),
 &"hazard": ExtResource("3_1njde"),
-&"slam": ExtResource("2_6ewkf")
+&"leap": SubResource("Resource_wjy4t"),
+&"slam": ExtResource("2_6ewkf"),
+&"sweep": SubResource("Resource_ir2n3")
 })
-fan_pattern = ExtResource("2_vt6js")
+combo = PackedInt32Array(2, 3, 3)
+strafe = PackedFloat32Array(0, 0.45, 0.6)
+last_stand_below = 0.15
+armor_share = 0.5
+fan_pattern = ExtResource("3_6ewkf")
 ring_pattern = ExtResource("5_j3ivs")
+extra_patterns = Dictionary[StringName, ExtResource("2_vt6js")]({
+&"bloom": ExtResource("7_cvva3"),
+&"leap": ExtResource("6_bg28h"),
+&"sweep": ExtResource("5_517o0")
+})
 slam_radius = 50.0
 slam_damage = 22
 charge_speed = 260.0
@@ -41,6 +80,7 @@ hazard_count = 5
 hazard_radius = 22.0
 hazard_lasts = 1.6
 hazard_damage = 12
+hit_scale = 0.775
 hazard_spread = 68.0
 hazard_tint = Color(1, 0.6, 0.3, 1)
 id = &"old_bellows"
@@ -49,7 +89,7 @@ stats = SubResource("Resource_cvva3")
 xp = 700
 skill_xp_scale = 0.25
 level = 15
-loot_table = ExtResource("3_6ewkf")
+loot_table = ExtResource("4_1njde")
 gold_min = 60
 gold_max = 110
 aggro_range = 400.0

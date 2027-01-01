@@ -1,0 +1,45 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_mujwf"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_xrugl"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_pgek0"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_y23oq"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3g6b8"]
+atlas = ExtResource("2_xrugl")
+region = Rect2(48, 7312, 16, 16)
+
+[sub_resource type="Resource" id="Resource_72e5w"]
+script = ExtResource("3_pgek0")
+stat = &"attack"
+flat = 42.0
+
+[sub_resource type="Resource" id="Resource_11w1p"]
+script = ExtResource("3_pgek0")
+stat = &"crit_chance"
+flat = 0.12
+
+[sub_resource type="Resource" id="Resource_qsn44"]
+script = ExtResource("3_pgek0")
+stat = &"crit_multiplier"
+flat = 0.25
+
+[resource]
+script = ExtResource("4_y23oq")
+weapon_type = &"dagger"
+modifiers = Array[ExtResource("3_pgek0")]([SubResource("Resource_72e5w"), SubResource("Resource_11w1p"), SubResource("Resource_qsn44")])
+affix_pool = ExtResource("1_mujwf")
+made_for = &"rogue"
+specials = Dictionary[StringName, float]({
+&"unhurt_foes": 0.3
+})
+power_text = "You deal 30% more damage to foes at full health."
+set_id = &"the_nameless_hour"
+tier = 4
+dropped_by = "the Last Flame"
+id = &"lights_out"
+display_name = "Lights Out"
+icon = SubResource("AtlasTexture_3g6b8")
+rarity = 4
+value = 1600
+description = "The keepers' children hear it every night. Then they listen to the dark."

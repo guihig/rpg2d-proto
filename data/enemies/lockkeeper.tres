@@ -2,18 +2,45 @@
 
 [ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="1_xpgcm"]
 [ext_resource type="Resource" path="res://data/spells/lockkeeper_slam.tres" id="2_22ba7"]
-[ext_resource type="Resource" path="res://data/patterns/lock_rivets.tres" id="2_jlpea"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_jlpea"]
 [ext_resource type="Resource" path="res://data/spells/lockkeeper_hazard.tres" id="3_6ft0e"]
-[ext_resource type="Resource" path="res://data/loot_tables/lockkeeper.tres" id="3_22ba7"]
-[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="4_6ft0e"]
+[ext_resource type="Resource" path="res://data/patterns/lock_rivets.tres" id="3_22ba7"]
+[ext_resource type="Resource" path="res://data/loot_tables/lockkeeper.tres" id="4_6ft0e"]
 [ext_resource type="Resource" path="res://data/patterns/lock_tumblers.tres" id="5_0p4l8"]
+[ext_resource type="Resource" path="res://data/patterns/sig_lockkeeper_lines.tres" id="5_ilc1l"]
+[ext_resource type="Resource" path="res://data/patterns/sig_lockkeeper_wall.tres" id="6_datuk"]
 [ext_resource type="Script" path="res://src/entities/enemies/boss/boss_data.gd" id="6_ilc1l"]
+[ext_resource type="Resource" path="res://data/patterns/sig_lockkeeper_leap.tres" id="7_a4f4w"]
 [ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="7_datuk"]
+
+[sub_resource type="Resource" id="Resource_7vroc"]
+script = ExtResource("1_xpgcm")
+id = &"lockkeeper_lines"
+display_name = "Bolt Ranks"
+kind = 3
+cast_time = 0.7
+interruptible = false
+
+[sub_resource type="Resource" id="Resource_ajxui"]
+script = ExtResource("1_xpgcm")
+id = &"lockkeeper_wall"
+display_name = "Lock Ring"
+kind = 3
+cast_time = 0.7
+interruptible = false
+
+[sub_resource type="Resource" id="Resource_00gse"]
+script = ExtResource("1_xpgcm")
+id = &"lockkeeper_leap"
+display_name = "Key Drop"
+kind = 3
+cast_time = 0.7
+interruptible = false
 
 [sub_resource type="Resource" id="Resource_a4f4w"]
 script = ExtResource("7_datuk")
 max_hp = 11200
-attack = 6
+attack = 9
 defense = 14
 move_speed = 38.0
 crit_chance = 0.0
@@ -22,15 +49,27 @@ crit_chance = 0.0
 script = ExtResource("6_ilc1l")
 title = "The Lockkeeper"
 phase_thresholds = PackedFloat32Array(0.6, 0.3)
-phase_attacks = Array[PackedStringArray]([PackedStringArray("slam", "fan", "charge"), PackedStringArray("slam", "charge", "ring", "slam", "fan"), PackedStringArray("charge", "slam", "hazard", "charge", "ring", "slam")])
-phase_cooldowns = PackedFloat32Array(1.35, 1.1, 0.85)
+phase_attacks = Array[PackedStringArray]([PackedStringArray("slam", "lines", "fan", "charge"), PackedStringArray("slam", "lines", "charge", "wall", "ring", "slam", "fan"), PackedStringArray("charge", "lines", "slam", "wall", "hazard", "leap", "charge", "ring", "slam")])
+phase_cooldowns = PackedFloat32Array(0.972, 0.792, 0.612)
 phase_speed_bonus = PackedFloat32Array(0, 0.2, 0.45)
 casts = Dictionary[StringName, ExtResource("1_xpgcm")]({
 &"hazard": ExtResource("3_6ft0e"),
-&"slam": ExtResource("2_22ba7")
+&"leap": SubResource("Resource_00gse"),
+&"lines": SubResource("Resource_7vroc"),
+&"slam": ExtResource("2_22ba7"),
+&"wall": SubResource("Resource_ajxui")
 })
-fan_pattern = ExtResource("2_jlpea")
+combo = PackedInt32Array(1, 2, 3)
+strafe = PackedFloat32Array(0, 0.45, 0.6)
+last_stand_below = 0.15
+armor_share = 0.5
+fan_pattern = ExtResource("3_22ba7")
 ring_pattern = ExtResource("5_0p4l8")
+extra_patterns = Dictionary[StringName, ExtResource("2_jlpea")]({
+&"leap": ExtResource("7_a4f4w"),
+&"lines": ExtResource("5_ilc1l"),
+&"wall": ExtResource("6_datuk")
+})
 slam_radius = 50.0
 slam_damage = 23
 charge_speed = 240.0
@@ -41,6 +80,7 @@ hazard_count = 4
 hazard_radius = 22.0
 hazard_lasts = 0.8
 hazard_damage = 15
+hit_scale = 0.775
 hazard_spread = 64.0
 hazard_tint = Color(0.5, 0.82, 1, 1)
 id = &"lockkeeper"
@@ -50,7 +90,7 @@ stats = SubResource("Resource_a4f4w")
 xp = 700
 skill_xp_scale = 0.25
 level = 15
-loot_table = ExtResource("3_22ba7")
+loot_table = ExtResource("4_6ft0e")
 gold_min = 60
 gold_max = 110
 aggro_range = 400.0

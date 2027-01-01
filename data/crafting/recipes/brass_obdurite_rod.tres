@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_wfntn"]
+[ext_resource type="Resource" path="res://data/items/obdurite_bar.tres" id="2_vm6ph"]
+[ext_resource type="Resource" path="res://data/items/spider_silk.tres" id="3_ksbdp"]
+[ext_resource type="Resource" path="res://data/items/spinel.tres" id="4_hcrni"]
+[ext_resource type="Resource" path="res://data/items/obdurite_rod.tres" id="5_6x1ij"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_y0dhm"]
+
+[sub_resource type="Resource" id="Resource_jatnd"]
+script = ExtResource("1_wfntn")
+item = ExtResource("2_vm6ph")
+count = 2
+
+[sub_resource type="Resource" id="Resource_5vomy"]
+script = ExtResource("1_wfntn")
+item = ExtResource("3_ksbdp")
+count = 24
+
+[sub_resource type="Resource" id="Resource_2q80r"]
+script = ExtResource("1_wfntn")
+item = ExtResource("4_hcrni")
+
+[resource]
+script = ExtResource("6_y0dhm")
+id = &"brass_obdurite_rod"
+output = ExtResource("5_6x1ij")
+ingredients = Array[ExtResource("1_wfntn")]([SubResource("Resource_jatnd"), SubResource("Resource_5vomy"), SubResource("Resource_2q80r")])
+gold_cost = 3400
+skill_level = 34
+xp = 3000

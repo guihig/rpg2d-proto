@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_xf37f"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_dm2fp"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_c5tam"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_cduh1"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t3120"]
+atlas = ExtResource("2_dm2fp")
+region = Rect2(432, 4416, 16, 16)
+
+[sub_resource type="Resource" id="Resource_dgn6i"]
+script = ExtResource("3_c5tam")
+stat = &"defense"
+flat = 54.0
+
+[sub_resource type="Resource" id="Resource_k06u6"]
+script = ExtResource("3_c5tam")
+stat = &"max_hp"
+flat = 66.0
+
+[resource]
+script = ExtResource("4_cduh1")
+slot = 8
+modifiers = Array[ExtResource("3_c5tam")]([SubResource("Resource_dgn6i"), SubResource("Resource_k06u6")])
+affix_pool = ExtResource("1_xf37f")
+look = &"evenguard_boots"
+set_id = &"evenguard"
+tier = 6
+dropped_by = "the Unrisen Moon"
+id = &"evenguard_boots"
+display_name = "Evenguard Boots"
+icon = SubResource("AtlasTexture_t3120")
+rarity = 3
+value = 900
+description = "They make no sound after sunset. It took a hundred years for anyone to find that out."

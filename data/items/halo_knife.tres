@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_n46si"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_on1as"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_gudyx"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_oygdw"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dao52"]
+atlas = ExtResource("2_on1as")
+region = Rect2(432, 7568, 16, 16)
+
+[sub_resource type="Resource" id="Resource_ba6nh"]
+script = ExtResource("3_gudyx")
+stat = &"attack"
+flat = 85.0
+
+[sub_resource type="Resource" id="Resource_5l58a"]
+script = ExtResource("3_gudyx")
+stat = &"crit_chance"
+flat = 0.125
+
+[sub_resource type="Resource" id="Resource_24rtg"]
+script = ExtResource("3_gudyx")
+stat = &"crit_multiplier"
+flat = 0.312
+
+[resource]
+script = ExtResource("4_oygdw")
+weapon_type = &"dagger"
+modifiers = Array[ExtResource("3_gudyx")]([SubResource("Resource_ba6nh"), SubResource("Resource_5l58a"), SubResource("Resource_24rtg")])
+affix_pool = ExtResource("1_n46si")
+tier = 6
+id = &"halo_knife"
+display_name = "Halo Knife"
+icon = SubResource("AtlasTexture_dao52")
+rarity = 3
+value = 900
+description = "A ring of gold for a guard. It shines on what it cuts."

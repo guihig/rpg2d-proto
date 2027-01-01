@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="FishingData" format=3]
 
 [ext_resource type="Resource" path="res://data/items/delvers_pack.tres" id="1_d605n"]
-[ext_resource type="Resource" path="res://data/items/aquamarine.tres" id="2_1i7wx"]
+[ext_resource type="Resource" path="res://data/items/sunstone.tres" id="2_1i7wx"]
 [ext_resource type="Resource" path="res://data/items/lampfish.tres" id="3_ml40n"]
 [ext_resource type="Script" path="res://src/items/fishing/fish_kind.gd" id="4_t5i6t"]
 [ext_resource type="Script" path="res://src/items/fishing/fishing_data.gd" id="5_sdhbc"]
@@ -9,8 +9,8 @@
 [resource]
 script = ExtResource("5_sdhbc")
 fight_chance = 0.2
-strength = 1.9
-gold = Vector2i(120, 250)
+strength = 2.0
+gold = Vector2i(100, 210)
 bag = ExtResource("1_d605n")
 id = &"fish_lampfish"
 display_name = "Lampfish"
@@ -19,6 +19,7 @@ item = ExtResource("3_ml40n")
 max_yield = 1
 skill = &"fishing"
 skill_level = 22
-xp = 270
+xp = 300
 tool = &"rod"
 gem = ExtResource("2_1i7wx")
+glint = Color(1, 0.8, 0.45, 0.6)

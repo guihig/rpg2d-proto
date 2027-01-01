@@ -46,7 +46,7 @@ const COAST_STYLE: Dictionary = {
 	"tree_grove": 0.16,
 	"tree_edge": 0.16,
 	"clutter": [[DRIFTWOOD, 0.006], [SANDSTONE, 0.007], [AGAVE, 0.006]],
-	"decor": [[&"dune_grass", 0.1], [&"shells", 0.04], [&"pebbles", 0.02]],
+	"decor": [[&"dune_grass", 0.12], [&"shells", 0.05], [&"pebbles", 0.04]],
 }
 const PALM_STYLE: Dictionary = {
 	"trees": [[PALM, 6.0], [ACACIA, 1.5]],
@@ -67,7 +67,7 @@ const DUNE_STYLE: Dictionary = {
 	"tree_grove": 0.07,
 	"tree_edge": 0.12,
 	"clutter": [[BARREL_CACTUS, 0.007], [BONES, 0.003], [SANDSTONE, 0.006], [AGAVE, 0.004]],
-	"decor": [[&"ripples", 0.08], [&"pebbles", 0.03], [&"dust_bloom", 0.03]],
+	"decor": [[&"ripples", 0.1], [&"pebbles", 0.04], [&"dust_bloom", 0.04]],
 }
 const MESA_STYLE: Dictionary = {
 	"trees": [[SPIRE, 4.0], [CACTUS, 1.5], [BLEACHED, 1.5]],
@@ -349,7 +349,7 @@ const ENTRANCES: Array[Dictionary] = [
 		"scene": "res://src/world/dungeons/cistern.tscn",
 		"spawn": "FromHub",
 		"outside": "FromCistern",
-		"title": "The Sunken Cistern",
+		"title": "Sunken Cistern",
 		"cave": &"cave_cistern",
 	},
 	{
@@ -358,7 +358,7 @@ const ENTRANCES: Array[Dictionary] = [
 		"scene": "res://src/world/dungeons/tombs.tscn",
 		"spawn": "FromHub",
 		"outside": "FromTombs",
-		"title": "The Hourglass Tombs",
+		"title": "Hourglass Tombs",
 		"cave": &"cave_tombs",
 	},
 	{
@@ -367,7 +367,7 @@ const ENTRANCES: Array[Dictionary] = [
 		"scene": "res://src/world/dungeons/kiln.tscn",
 		"spawn": "FromHub",
 		"outside": "FromKiln",
-		"title": "The Kiln",
+		"title": "Kiln",
 		"cave": &"cave_kiln",
 	},
 ]
@@ -389,10 +389,10 @@ const LANDMARKS: Array[Dictionary] = [
 	{"id": &"greenwell", "cell": Vector2i(78, 51), "title": "Greenwell"},
 	{"id": &"cistern_steps", "cell": Vector2i(122, 61), "title": "The Cistern Steps"},
 	{"id": &"halfmoon_dig", "cell": Vector2i(110, -14), "title": "Halfmoon Dig"},
-	{"id": &"hourglass_tombs", "cell": Vector2i(101, -58), "title": "The Hourglass Tombs"},
+	{"id": &"hourglass_tombs", "cell": Vector2i(101, -58), "title": "Hourglass Tombs"},
 	{"id": &"glass_flats", "cell": Vector2i(156, 20), "title": "The Glass Flats"},
 	{"id": &"highstep", "cell": Vector2i(178, -42), "title": "Highstep"},
-	{"id": &"the_kiln", "cell": Vector2i(210, -74), "title": "The Kiln"},
+	{"id": &"the_kiln", "cell": Vector2i(210, -74), "title": "Kiln"},
 	{"id": &"red_shore", "cell": Vector2i(206, 11), "title": "The Red Shore"},
 ]
 const PROPS: Array[Array] = [

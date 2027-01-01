@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Resource" path="res://data/loot_tables/idle_colossus.tres" id="1_uyej4"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_jpehi"]
+[ext_resource type="Script" path="res://src/entities/enemies/enemy_data.gd" id="3_h05me"]
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="4_5rwd8"]
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="5_ukaqt"]
+
+[sub_resource type="Resource" id="Resource_mhdln"]
+script = ExtResource("5_ukaqt")
+max_hp = 1784
+attack = 70
+defense = 36
+move_speed = 44.0
+crit_chance = 0.0
+
+[resource]
+script = ExtResource("3_h05me")
+id = &"idle_colossus"
+display_name = "Idle Colossus"
+voice = &"stone"
+stats = SubResource("Resource_mhdln")
+xp = 302
+skill_xp_scale = 0.15
+level = 33
+loot_table = ExtResource("1_uyej4")
+gold_min = 90
+gold_max = 160
+gold_chance = 0.85
+aggro_range = 120.0
+leash_range = 245.0
+attack_range = 86.0
+attack_cooldown = 1.6
+steady = true

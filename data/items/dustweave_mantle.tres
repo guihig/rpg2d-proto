@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_lt2kn"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_26utt"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_qqs4f"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_y3cie"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y4dnp"]
+atlas = ExtResource("2_26utt")
+region = Rect2(80, 6800, 16, 16)
+
+[sub_resource type="Resource" id="Resource_jn73t"]
+script = ExtResource("3_qqs4f")
+stat = &"magic"
+flat = 9.0
+
+[sub_resource type="Resource" id="Resource_ormfk"]
+script = ExtResource("3_qqs4f")
+stat = &"defense"
+flat = 10.0
+
+[sub_resource type="Resource" id="Resource_w2quv"]
+script = ExtResource("3_qqs4f")
+stat = &"max_hp"
+flat = 21.0
+
+[resource]
+script = ExtResource("4_y3cie")
+slot = 4
+modifiers = Array[ExtResource("3_qqs4f")]([SubResource("Resource_jn73t"), SubResource("Resource_ormfk"), SubResource("Resource_w2quv")])
+affix_pool = ExtResource("1_lt2kn")
+look = &"dustweave_mantle"
+set_id = &"dustweave"
+tier = 4
+dropped_by = "Dame Dustwing"
+id = &"dustweave_mantle"
+display_name = "Dustweave Mantle"
+icon = SubResource("AtlasTexture_y4dnp")
+rarity = 3
+value = 600
+description = "Two great eyes on the back, so nothing creeps up on you. Nothing ever did."

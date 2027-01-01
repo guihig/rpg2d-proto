@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_lb6jx"]
+[ext_resource type="Resource" path="res://data/items/cloud_carp.tres" id="2_gqxba"]
+[ext_resource type="Resource" path="res://data/items/cloudbloom.tres" id="3_kuidx"]
+[ext_resource type="Resource" path="res://data/items/flour.tres" id="4_28673"]
+[ext_resource type="Resource" path="res://data/items/cloud_carp_pie.tres" id="5_og3l6"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_po1p3"]
+
+[sub_resource type="Resource" id="Resource_4oc02"]
+script = ExtResource("1_lb6jx")
+item = ExtResource("2_gqxba")
+
+[sub_resource type="Resource" id="Resource_62aps"]
+script = ExtResource("1_lb6jx")
+item = ExtResource("3_kuidx")
+
+[sub_resource type="Resource" id="Resource_fa7x3"]
+script = ExtResource("1_lb6jx")
+item = ExtResource("4_28673")
+
+[resource]
+script = ExtResource("6_po1p3")
+id = &"cook_cloud_carp_pie"
+output = ExtResource("5_og3l6")
+ingredients = Array[ExtResource("1_lb6jx")]([SubResource("Resource_4oc02"), SubResource("Resource_62aps"), SubResource("Resource_fa7x3")])
+skill = &"cooking"
+skill_level = 43
+xp = 270

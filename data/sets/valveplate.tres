@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="GearSetData" format=3]
+
+[ext_resource type="Script" path="res://src/items/equipment/set_bonus.gd" id="1_c7wls"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="2_c7wmi"]
+[ext_resource type="Script" path="res://src/items/equipment/gear_set_data.gd" id="3_kndu8"]
+
+[sub_resource type="Resource" id="Resource_dxkuv"]
+script = ExtResource("2_c7wmi")
+stat = &"max_hp"
+flat = 124.0
+
+[sub_resource type="Resource" id="Resource_8jvad"]
+script = ExtResource("2_c7wmi")
+stat = &"defense"
+flat = 32.0
+
+[sub_resource type="Resource" id="Resource_7ay5q"]
+script = ExtResource("1_c7wls")
+modifiers = Array[ExtResource("2_c7wmi")]([SubResource("Resource_dxkuv"), SubResource("Resource_8jvad")])
+
+[sub_resource type="Resource" id="Resource_kvka7"]
+script = ExtResource("2_c7wmi")
+stat = &"attack"
+percent = 0.1
+
+[sub_resource type="Resource" id="Resource_h6f8g"]
+script = ExtResource("1_c7wls")
+pieces = 4
+modifiers = Array[ExtResource("2_c7wmi")]([SubResource("Resource_kvka7")])
+specials = Dictionary[StringName, float]({
+&"damage_taken": -0.17,
+&"heal_on_kill": 0.05
+})
+text = "You take 17% less damage and kills heal 5% of your health."
+
+[resource]
+script = ExtResource("3_kndu8")
+id = &"valveplate"
+display_name = "Valveplate"
+pieces = Array[StringName]([&"valveplate_helm", &"valveplate_pauldrons", &"valveplate_plate", &"valveplate_greaves", &"valveplate_sabatons"])
+bonuses = Array[ExtResource("1_c7wls")]([SubResource("Resource_7ay5q"), SubResource("Resource_h6f8g")])

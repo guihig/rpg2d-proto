@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_7l7d3"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_s1yoq"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_642a2"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_p30rn"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_um83u"]
+atlas = ExtResource("2_s1yoq")
+region = Rect2(192, 7616, 16, 16)
+
+[sub_resource type="Resource" id="Resource_xow81"]
+script = ExtResource("3_642a2")
+stat = &"defense"
+flat = 29.0
+
+[sub_resource type="Resource" id="Resource_bd84k"]
+script = ExtResource("3_642a2")
+stat = &"attack"
+flat = 9.0
+
+[sub_resource type="Resource" id="Resource_3rj2f"]
+script = ExtResource("3_642a2")
+stat = &"max_hp"
+flat = 25.0
+
+[resource]
+script = ExtResource("4_p30rn")
+slot = 4
+modifiers = Array[ExtResource("3_642a2")]([SubResource("Resource_xow81"), SubResource("Resource_bd84k"), SubResource("Resource_3rj2f")])
+affix_pool = ExtResource("1_7l7d3")
+look = &"colossus_pauldrons"
+tier = 5
+id = &"colossus_pauldrons"
+display_name = "Colossus Pauldrons"
+icon = SubResource("AtlasTexture_um83u")
+rarity = 3
+value = 750
+description = "Big enough to carry a boiler on. They did."

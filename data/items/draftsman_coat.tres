@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_lb0rv"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_c13ud"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_0md1o"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_r56ba"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ck48p"]
+atlas = ExtResource("2_c13ud")
+region = Rect2(112, 7616, 16, 16)
+
+[sub_resource type="Resource" id="Resource_sj2v4"]
+script = ExtResource("3_0md1o")
+stat = &"magic"
+flat = 16.0
+
+[sub_resource type="Resource" id="Resource_2syyq"]
+script = ExtResource("3_0md1o")
+stat = &"defense"
+flat = 25.0
+
+[sub_resource type="Resource" id="Resource_y7ypi"]
+script = ExtResource("3_0md1o")
+stat = &"max_hp"
+flat = 29.0
+
+[resource]
+script = ExtResource("4_r56ba")
+slot = 5
+modifiers = Array[ExtResource("3_0md1o")]([SubResource("Resource_sj2v4"), SubResource("Resource_2syyq"), SubResource("Resource_y7ypi")])
+affix_pool = ExtResource("1_lb0rv")
+look = &"draftsman_coat"
+tier = 5
+id = &"draftsman_coat"
+display_name = "Draftsman's Coat"
+icon = SubResource("AtlasTexture_ck48p")
+rarity = 2
+value = 300
+description = "Every pocket full of pencils, and every pencil chewed."

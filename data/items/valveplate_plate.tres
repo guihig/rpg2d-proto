@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_xexkn"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_wqnfp"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_3v4pn"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_437bd"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_luftg"]
+atlas = ExtResource("2_wqnfp")
+region = Rect2(32, 4816, 16, 16)
+
+[sub_resource type="Resource" id="Resource_h8t16"]
+script = ExtResource("3_3v4pn")
+stat = &"defense"
+flat = 86.0
+
+[sub_resource type="Resource" id="Resource_momgj"]
+script = ExtResource("3_3v4pn")
+stat = &"attack"
+flat = 18.0
+
+[sub_resource type="Resource" id="Resource_xc86s"]
+script = ExtResource("3_3v4pn")
+stat = &"max_hp"
+flat = 84.0
+
+[resource]
+script = ExtResource("4_437bd")
+slot = 5
+modifiers = Array[ExtResource("3_3v4pn")]([SubResource("Resource_h8t16"), SubResource("Resource_momgj"), SubResource("Resource_xc86s")])
+affix_pool = ExtResource("1_xexkn")
+look = &"valveplate_plate"
+set_id = &"valveplate"
+tier = 5
+dropped_by = "the Stowaway"
+id = &"valveplate_plate"
+display_name = "Valveplate Plate"
+icon = SubResource("AtlasTexture_luftg")
+rarity = 3
+value = 750
+description = "Cut from the old valve's leaf. It has stopped a river of blood; it can stop a blow."

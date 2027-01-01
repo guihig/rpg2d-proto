@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_7sby8"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_qr74r"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_s0buq"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_4f38c"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ogilo"]
+atlas = ExtResource("2_qr74r")
+region = Rect2(144, 7568, 16, 16)
+
+[sub_resource type="Resource" id="Resource_v52je"]
+script = ExtResource("3_s0buq")
+stat = &"attack"
+flat = 62.0
+
+[sub_resource type="Resource" id="Resource_xvnce"]
+script = ExtResource("3_s0buq")
+stat = &"crit_multiplier"
+flat = 0.312
+
+[resource]
+script = ExtResource("4_4f38c")
+weapon_type = &"axe"
+modifiers = Array[ExtResource("3_s0buq")]([SubResource("Resource_v52je"), SubResource("Resource_xvnce")])
+affix_pool = ExtResource("1_7sby8")
+tier = 5
+id = &"makers_mistake"
+display_name = "The Makers' Mistake"
+icon = SubResource("AtlasTexture_ogilo")
+rarity = 3
+value = 750
+description = "They made it wrong on purpose, to see what would happen. This did."

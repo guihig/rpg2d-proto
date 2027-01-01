@@ -32,5 +32,5 @@ script = ExtResource("3_gdsp2")
 id = &"oath_of_the_sun"
 display_name = "Oath of the Sun"
 made_for = &"warrior"
-pieces = Array[StringName]([&"dawnkeeper", &"mountainfall", &"noonbreaker", &"final_word", &"sundown_verdict", &"sunforged_helm", &"sunforged_plate", &"zenith_helm", &"zenith_plate", &"first_thaw", &"door_slam", &"thawbreaker_helm", &"thawbreaker_plate"])
+pieces = Array[StringName]([&"dawnkeeper", &"mountainfall", &"noonbreaker", &"final_word", &"sundown_verdict", &"sunforged_helm", &"sunforged_plate", &"zenith_helm", &"zenith_plate", &"first_thaw", &"door_slam", &"thawbreaker_helm", &"thawbreaker_plate", &"last_word", &"heartstopper", &"closing_time", &"flatline", &"dawnless_helm", &"lastbeat_helm", &"dawnless_plate", &"lastbeat_plate"])
 bonuses = Array[ExtResource("1_ij1kx")]([SubResource("Resource_5w4q6"), SubResource("Resource_pb6t6")])

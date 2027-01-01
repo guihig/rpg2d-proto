@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Resource" path="res://data/loot_tables/driftray.tres" id="1_4n8ym"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_hmcj7"]
+[ext_resource type="Script" path="res://src/entities/enemies/enemy_data.gd" id="3_b6xqn"]
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="4_opnt8"]
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="5_a8cl8"]
+
+[sub_resource type="Resource" id="Resource_hwm0a"]
+script = ExtResource("5_a8cl8")
+max_hp = 2126
+attack = 97
+defense = 32
+move_speed = 84.0
+crit_chance = 0.0
+
+[resource]
+script = ExtResource("3_b6xqn")
+id = &"driftray"
+display_name = "Driftray"
+voice = &"bat"
+stats = SubResource("Resource_hwm0a")
+xp = 294
+skill_xp_scale = 0.09
+level = 48
+loot_table = ExtResource("1_4n8ym")
+gold_min = 51
+gold_max = 97
+gold_chance = 0.45
+aggro_range = 140.0
+leash_range = 270.0
+attack_range = 96.0
+attack_cooldown = 1.4

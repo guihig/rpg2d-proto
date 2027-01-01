@@ -486,7 +486,7 @@ const ENTRANCES: Array[Dictionary] = [
 		"scene": "res://src/world/dungeons/barrow.tscn",
 		"spawn": "FromHub",
 		"outside": "FromBarrow",
-		"title": "The Muster Barrow",
+		"title": "Muster Barrow",
 		"cave": &"cave_barrow",
 	},
 	{
@@ -495,7 +495,7 @@ const ENTRANCES: Array[Dictionary] = [
 		"scene": "res://src/world/dungeons/hall.tscn",
 		"spawn": "FromHub",
 		"outside": "FromHall",
-		"title": "The Crownless Hall",
+		"title": "Crownless Hall",
 		"house": &"broken_crown",
 	},
 ]
@@ -518,7 +518,7 @@ const LANDMARKS: Array[Dictionary] = [
 	{"id": &"the_mere", "cell": Vector2i(60, -12), "title": "The Mere"},
 	{"id": &"parley", "cell": Vector2i(150, 14), "title": "Parley"},
 	{"id": &"last_line", "cell": Vector2i(206, 4), "title": "The Last Line"},
-	{"id": &"muster_barrow", "cell": Vector2i(145, 37), "title": "The Muster Barrow"},
+	{"id": &"muster_barrow", "cell": Vector2i(145, 37), "title": "Muster Barrow"},
 	{"id": &"rookrest", "cell": Vector2i(30, -66), "title": "Rookrest"},
 	{"id": &"crow_gate", "cell": Vector2i(46, -73), "title": "The Crow Gate"},
 	{"id": &"regents_rest", "cell": Vector2i(204, -64), "title": "Regent's Rest"},
@@ -722,21 +722,33 @@ const CAMPS: Array[Dictionary] = [
 	{"cell": Vector2i(230, 28), "members": [&"bannerman", &"levyman", &"volleyer"], "level": 19},
 	# Crowgate (19–22).
 	{"cell": Vector2i(38, -53), "members": [&"gallowcrow"], "level": 19},
-	{"cell": Vector2i(18, -52), "members": [&"gallowcrow", &"gallowcrow"], "level": 19},
+	{
+		"cell": Vector2i(18, -52),
+		"members": [&"gallowcrow", &"gallowcrow", &"gallowcrow"],
+		"level": 19
+	},
 	{"cell": Vector2i(2, -62), "members": [&"strawman"], "level": 20},
 	{"cell": Vector2i(68, -62), "members": [&"strawman", &"gallowcrow"], "level": 20},
-	{"cell": Vector2i(14, -78), "members": [&"strawman", &"strawman"], "level": 20},
+	{"cell": Vector2i(14, -78), "members": [&"strawman", &"strawman", &"strawman"], "level": 20},
 	{"cell": Vector2i(82, -88), "members": [&"gallowcrow", &"strawman"], "level": 20},
-	{"cell": Vector2i(-12, -92), "members": [&"crowcaller", &"gallowcrow"], "level": 21},
+	{
+		"cell": Vector2i(-12, -92),
+		"members": [&"crowcaller", &"gallowcrow", &"crowcaller"],
+		"level": 21
+	},
 	{"cell": Vector2i(48, -102), "members": [&"crowcaller", &"strawman"], "level": 21},
-	{"cell": Vector2i(34, -88), "members": [&"strawman", &"strawman"], "level": 21},
+	{"cell": Vector2i(34, -88), "members": [&"strawman", &"strawman", &"strawman"], "level": 21},
 	{"cell": Vector2i(72, -94), "members": [&"crowcaller", &"gallowcrow"], "level": 21},
 	{
 		"cell": Vector2i(100, -94),
 		"members": [&"crowcaller", &"strawman", &"gallowcrow"],
 		"level": 22
 	},
-	{"cell": Vector2i(32, -110), "members": [&"crowcaller", &"crowcaller"], "level": 22},
+	{
+		"cell": Vector2i(32, -110),
+		"members": [&"crowcaller", &"crowcaller", &"crowcaller"],
+		"level": 22
+	},
 	# The Broken Crown (22–24).
 	{"cell": Vector2i(178, -52), "members": [&"crownhart"], "level": 22},
 	{"cell": Vector2i(208, -50), "members": [&"crownhart", &"crownhart"], "level": 22},

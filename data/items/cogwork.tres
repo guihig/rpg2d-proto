@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="1_htt5l"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_uwxup"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hcr58"]
+atlas = ExtResource("1_htt5l")
+region = Rect2(176, 7504, 16, 16)
+
+[resource]
+script = ExtResource("2_uwxup")
+id = &"cogwork"
+display_name = "Cogwork"
+icon = SubResource("AtlasTexture_hcr58")
+rarity = 1
+stack_size = 99
+value = 60
+description = "Springs, teeth and little wheels that still try to go round when you shake them."

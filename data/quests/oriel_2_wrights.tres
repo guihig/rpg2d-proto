@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_a21oe"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_bcgpp"]
+[ext_resource type="Resource" path="res://data/items/cloud_tonic.tres" id="3_6j73w"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="4_7pyjb"]
+
+[sub_resource type="Resource" id="Resource_c7mcn"]
+script = ExtResource("1_a21oe")
+target = &"windwright"
+count = 5
+label = "Windwrights"
+
+[resource]
+script = ExtResource("4_7pyjb")
+id = &"oriel_2_wrights"
+title = "Who Mends the Knives"
+giver = "Kitemaster Oriel"
+objectives = Array[ExtResource("1_a21oe")]([SubResource("Resource_c7mcn")])
+requires = Array[StringName]([&"oriel_1_gustwings"])
+offer_lines = PackedStringArray("The windwrights mend the reavers\' kites as fast as you can cut them down.", "The reavers too. Five of them. Break the cast, or you\'ll be fighting the same reaver twice.")
+reminder_lines = PackedStringArray("Windwrights on the Kite Isles. They mend others: stop the cast.")
+complete_lines = PackedStringArray("No more mended knives. I\'ll teach the next lot to fly honest kites.")
+reward_gold = 1600
+reward_xp = 5200
+reward_items = Array[ExtResource("2_bcgpp")]([ExtResource("3_6j73w")])
+reward_gear_rarity = 2
+reward_gear_tier = 5

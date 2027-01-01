@@ -48,7 +48,15 @@ const WAND_LOOKS: Dictionary[StringName, StringName] = {
 	&"blue_candle": &"frost",
 	&"crystal_clear": &"icicle",
 	&"guest_list": &"spirit",
+	&"ember_wand": &"ember",
+	&"noon_wand": &"star",
+	&"watch_wand": &"star",
+	&"lamp_black": &"spirit",
+	&"night_shift": &"spirit",
+	&"first_light": &"leaf",
 	&"april": &"leaf",
+	&"static_wand": &"spark",
+	&"polestar": &"star",
 }
 ## id -> as in weapon_content.gd.
 const DEFS: Dictionary[StringName, Array] = {
@@ -225,7 +233,12 @@ const LOOKS: Dictionary[StringName, Array] = {
 		"bell_changes",
 		"maiden_verse",
 		"maiden_song",
-		"queen_hum"
+		"queen_hum",
+		"ghast_salt",
+		"choir_silence",
+		"choir_breath",
+		"bloom_pollen",
+		"bloom_sigh"
 	],
 	&"leaf": ["druid_thorns", "druid_bloom", "hedge_leaves"],
 	&"apple": ["pipkin_toss"],
@@ -250,27 +263,27 @@ const LOOKS: Dictionary[StringName, Array] = {
 		"hound_icicles",
 		"guest_long_night"
 	],
-	&"lamplight": ["widow_ring", "widow_spark"],
-	&"bellwave": ["monk_peal", "monk_chime", "clock_chimes"],
+	&"lamplight": ["widow_ring", "widow_spark", "blower_rings", "blower_bead"],
+	&"bellwave":
+	[
+		"timekeeper_ticks",
+		"timekeeper_chime",
+		"monk_peal",
+		"monk_chime",
+		"clock_chimes",
+		"unbell_toll"
+	],
 	&"puffspine": ["puffer_burst"],
 	&"loose_pearl": ["seahorse_spit"],
 	&"cannonball": ["gunner_shot"],
 	&"songbubble": ["singer_hymn", "singer_note"],
 	&"nacrelight": ["keeper_string", "keeper_glint"],
-	&"inkdrop": ["log_reckoning", "log_ditto"],
+	&"inkdrop": ["log_reckoning", "log_ditto", "oil_slick_ring", "oil_squirt"],
 	&"jellyspark": ["jelly_flash"],
 	&"sounding": ["speaker_sounding", "speaker_ping"],
-	&"gullquill": ["gull_quills"],
-	&"snuffsmoke": ["snuffer_rings", "snuffer_puff"],
-	&"mothdust": ["moth_dust"],
-	&"silkthread": ["spinner_weave", "spinner_stitch"],
-	&"skysplinter": ["shard_splinters"],
-	&"hotglass": ["glazier_pane", "glazier_drop"],
-	&"stillarrow": ["still_arrow"],
-	&"hushnote": ["shusher_hush", "shusher_tut"],
-	&"aurora": ["weaver_curtain", "weaver_bolt", "clock_hands"],
-	&"feather": ["crow_feathers"],
-	&"crow": ["caller_caw", "caller_murder"],
+	&"aurora": ["timekeeper_hands", "weaver_curtain", "weaver_bolt", "clock_hands"],
+	&"feather": ["crow_feathers", "heron_quills"],
+	&"crow": ["caller_caw", "caller_murder", "crow_caw"],
 	&"regalia":
 	[
 		"sides_argument",
@@ -291,6 +304,11 @@ const LOOKS: Dictionary[StringName, Array] = {
 	&"dart": ["dartling_darts", "honeyguard_sting", "quill_fan", "queen_heralds"],
 	&"spark":
 	[
+		"rivet_volley",
+		"inspector_flash",
+		"proto_sparks",
+		"spark_toss",
+		"spring_snap",
 		"toad_arc",
 		"toad_static",
 		"coil_arcs",
@@ -301,7 +319,11 @@ const LOOKS: Dictionary[StringName, Array] = {
 		"ashlar_fork",
 		"ashlar_storm",
 		"taproot_bolts",
-		"taproot_thunder"
+		"taproot_thunder",
+		"redline_needle",
+		"stormcrow_crack",
+		"rod_static",
+		"rod_spark"
 	],
 	&"stone":
 	[
@@ -320,9 +342,29 @@ const LOOKS: Dictionary[StringName, Array] = {
 		"attempt_crumble"
 	],
 	&"bone":
-	["tally_salute", "war_spears", "piper_scale", "choir_chord", "hunger_teeth", "pike_teeth"],
+	[
+		"tally_salute",
+		"war_spears",
+		"piper_scale",
+		"choir_chord",
+		"hunger_teeth",
+		"pike_teeth",
+		"setter_splints",
+		"setter_chip",
+		"splinter_toss",
+		"slinger_spark",
+		"nightmare_teeth",
+		"ram_horns",
+		"fall_shards",
+		"bolt_forks",
+		"grudge_spite",
+		"grudge_outburst"
+	],
 	&"frost":
 	[
+		"comet_ice",
+		"comet_whistle",
+		"comet_tail",
 		"breather_sigh",
 		"draught_nip",
 		"draught_whistle",
@@ -333,10 +375,27 @@ const LOOKS: Dictionary[StringName, Array] = {
 		"bellringer_fan",
 		"bellringer_toll",
 		"squall_sleet",
-		"witch_bolt"
+		"witch_bolt",
+		"wright_gusts",
+		"wright_chip",
+		"caller_gale",
+		"caller_gust"
 	],
 	&"ember":
 	[
+		"spark_snap",
+		"unlit_reach",
+		"spark_shake",
+		"unlit_blink",
+		"gaffer_gather",
+		"shutter_slats",
+		"gaffer_bubble",
+		"shutter_beam",
+		"gaffer_spin",
+		"shutter_turn",
+		"thief_wicks",
+		"thief_handful",
+		"thief_coat",
 		"sides_unravel",
 		"cinder_burst",
 		"cinder_spiral",
@@ -349,20 +408,65 @@ const LOOKS: Dictionary[StringName, Array] = {
 		"wright_candelabra",
 		"wright_gutter",
 		"bellows_draft",
-		"bellows_cinders"
+		"bellows_cinders",
+		"smog_cough",
+		"heaver_spark"
 	],
 	&"venom": ["hedge_pinch", "marsh_spiral", "rootknot_spiral", "hunger_belch", "moray_coil"],
 	&"moon":
 	[
+		"clerk_tally",
+		"clerk_tide",
+		"moon_beams",
+		"moon_tide",
+		"moon_phases",
 		"portrait_glare",
 		"regent_fan",
 		"regent_ring",
 		"regent_spiral",
 		"threadmother_fan",
-		"threadmother_ring"
+		"threadmother_ring",
+		"widow_spinning",
+		"widow_thread",
+		"wisp_drift",
+		"sleeper_murmur",
+		"sleeper_sigh",
+		"dream_murmur",
+		"storm_hum",
+		"dream_bloom",
+		"singer_squall",
+		"nightmare_whisper",
+		"ram_rumble",
+		"nightmare_wake",
+		"ram_thunder",
+		"monk_murmur",
+		"monk_recall",
+		"grudge_mutter",
+		"forgotten_coil",
+		"forgotten_fog",
+		"murmur_whisper",
+		"murmur_skip",
+		"murmur_rounds"
 	],
 	&"star":
 	[
+		"pitcher_star",
+		"night_stars",
+		"night_turning",
+		"heron_wheel",
+		"noon_glare",
+		"flame_tongues",
+		"noon_flare",
+		"flame_flare",
+		"noon_wheel",
+		"flame_wheel",
+		"watcher_rays",
+		"dimsayer_hush",
+		"watcher_glare",
+		"dimsayer_dimming",
+		"unhatched_glare",
+		"unhatched_pulse",
+		"unhatched_corona",
 		"clock_seconds",
 		"herald_fanfare",
 		"herald_hear_ye",
@@ -386,7 +490,24 @@ const LOOKS: Dictionary[StringName, Array] = {
 		"mother_tongue",
 		"noon_rays",
 		"noon_corona",
-		"noon_unwinding"
+		"noon_unwinding",
+		"prism_split",
+		"keeper_notion",
+		"keeper_whisper",
+		"fall_rush",
+		"bolt_flash",
+		"fall_tumble",
+		"bolt_arc",
+		"thought_sparks",
+		"thought_ring",
+		"thought_spiral",
+		"iris_swirl",
+		"iris_flash",
+		"iris_glare",
+		"stowaway_tongues",
+		"stowaway_flare",
+		"stowaway_wheel",
+		"gildhawk_glare"
 	],
 	&"harpoon":
 	[
@@ -399,6 +520,14 @@ const LOOKS: Dictionary[StringName, Array] = {
 	],
 	&"glass":
 	[
+		"slinger_glints",
+		"sootshot_coals",
+		"facet_split",
+		"watch_who_goes",
+		"facet_halo",
+		"watch_bell",
+		"facet_spectrum",
+		"watch_rounds",
 		"glass_shards",
 		"glass_burst",
 		"glass_spiral",
@@ -411,6 +540,7 @@ const LOOKS: Dictionary[StringName, Array] = {
 	],
 	&"water":
 	[
+		"heron_ripple",
 		"spout_jet",
 		"stopper_splash",
 		"stopper_plop",
@@ -431,12 +561,28 @@ const LOOKS: Dictionary[StringName, Array] = {
 		"organist_chord",
 		"maiden_wake",
 		"witch_ring",
-		"moray_spit"
+		"moray_spit",
+		"sluice_spray",
+		"tear_toss"
 	],
 	&"petal": ["matron_bloom", "matron_petals", "matron_spiral", "moth_storm", "moth_flutter"],
-	&"sand": ["wraith_gust", "wraith_storm", "captain_ring", "king_dial", "king_hands"],
+	&"sand":
+	[
+		"wraith_gust",
+		"wraith_storm",
+		"captain_ring",
+		"king_dial",
+		"king_hands",
+		"moth_dust",
+		"reader_scales",
+		"reader_dustfall",
+		"dustwing_scales",
+		"dustwing_storm",
+		"dustwing_flutter"
+	],
 	&"gloom":
 	[
+		"night_falls",
 		"courtier_gossip",
 		"chanter_hymn",
 		"chanter_ring",
@@ -452,17 +598,78 @@ const LOOKS: Dictionary[StringName, Array] = {
 		"warden_spiral",
 		"toll_ring",
 		"toll_echo",
+		"dimmer_gutter",
+		"dimmer_snuff"
 	],
-	&"plate": ["footman_plates", "steward_plates"],
-	&"hotcoal": ["clinker_shovelful", "clinker_blowback"],
+	&"plate": ["press_offcuts", "footman_plates", "steward_plates"],
+	&"hotcoal":
+	[
+		"bellows_gust",
+		"bellows_exhale",
+		"bellows_draught",
+		"wyrm_coil",
+		"wyrm_soot",
+		"clinker_shovelful",
+		"clinker_blowback",
+		"heaver_shovel"
+	],
 	&"musicnote":
 	["bandsman_toot", "bandsman_waltz", "encore_verse", "encore_chorus", "encore_trill"],
 	&"lifebuoy": ["captain_buoys"],
-	&"steam": ["valve_hiss", "valve_scald", "limescale_boil"],
+	&"steam":
+	[
+		"proto_steam",
+		"tender_hiss",
+		"tender_blowoff",
+		"sister_scald",
+		"sister_blowoff",
+		"sister_whistle",
+		"valve_hiss",
+		"valve_scald",
+		"limescale_boil",
+		"whistle_shriek",
+		"whistle_peep",
+		"cloudling_puff",
+		"zephyr_gust"
+	],
 	&"limeflake": ["limescale_flakes", "limescale_kettle"],
 	&"oddment": ["tangle_lost_things", "tangle_shake"],
-	&"wine": ["courtier_toast", "sippet_spit", "sippet_refill"],
+	&"wine":
+	[
+		"courtier_toast",
+		"sippet_spit",
+		"sippet_refill",
+		"mote_spurt",
+		"pulse_beat",
+		"pulse_throb",
+		"mother_spatter",
+		"gale_gust",
+		"mother_swell",
+		"gale_burst",
+		"mother_flow",
+		"gale_spin",
+		"slinger_clots",
+		"singer_hum",
+		"singer_lull",
+		"valve_flaps",
+		"valve_jet",
+		"valve_churn",
+		"clot_reach",
+		"clot_burst"
+	],
 	&"honey": ["sot_spit", "bear_shake", "bear_roar"],
+	&"cog":
+	[
+		"inspector_stamp",
+		"press_stamp",
+		"press_flywheel",
+		"proto_cogs",
+		"spring_unwind",
+		"spring_wind",
+		"riveter_burst",
+		"foreman_quota",
+		"foreman_memo"
+	],
 }
 ## The hero's wand bolts and the spirits' bend toward foes (degrees per second); what
 ## is thrown or shot never does.
@@ -538,8 +745,11 @@ func build_items(affixes: AffixPool, items: Dictionary[StringName, ItemData]) ->
 		column += 1
 
 
-## The look (and what goes with it) of pattern file `id`.
+## The look (and what goes with it) of pattern file `id`. A boss's signature
+## (sig_*, boss_tuning.gd) already has its boss's look.
 func pattern_values(id: String) -> Dictionary:
+	if id.begins_with("sig_"):
+		return {}
 	for look: StringName in LOOKS:
 		if id in LOOKS[look]:
 			var values: Dictionary = {"look": look, "homing": HOMING.get(id, 0.0)}

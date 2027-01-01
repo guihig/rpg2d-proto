@@ -26,7 +26,7 @@ label = "Depthspeakers hushed"
 [resource]
 script = ExtResource("4_a6t23")
 id = &"eluned_3_grate"
-title = "The Drain"
+title = "Drain"
 giver = "Sounder Eluned"
 objectives = Array[ExtResource("1_artvb")]([SubResource("Resource_um11g"), SubResource("Resource_cwigs"), SubResource("Resource_5tqdn")])
 requires = Array[StringName]([&"eluned_2_jellies"])

@@ -1,1705 +1,1130 @@
-# The Duskmere: blindgull and lampmoth (kind "bat"), motheaten and hushhound ("beast"),
-# shardling ("blob"), and folk: wickthief, snuffer, veilspinner, reflection, glazier,
-# standstill, shusher, longshadow.
-# Read by tools/content/art_enemies.gd. Format and canvas as in beasts.txt.
+# The Duskmere: wickwalker, dimmer, cocoonwidow, glassblower, sunfallgolem, mutechoir
+# (folk), palestag ("beast"), saltghast, dustmoth, prismeye and hush ("spirit"), shardling
+# ("crab") and unbell ("blob"). Read by tools/content/art_enemies.gd. Format and canvas as
+# in beasts.txt. The shardling is the chimney crab in glass, the golem the deepwarden in
+# sunglass (both recolored here by .tmp/dusk3/gen_enemies.py).
 
-@ head.wickthief front 6 3
-..........786
-....88888876.
-...88888776..
-..888888877..
-.88888K88776.
-.888KKKKK776.
-.88KKKKKKK76.
-.88wzKKKwz66.
-788zzKKKzz666
-788KKKKKKK666
-7888KKKKK7666
-888888K777666
-8899999999966
+@ head.wickwalker front 6 4
+......z......
+.....zYz.....
+.....qzq.....
+......r......
+...aAwwwAa...
+...AwwwwAAa..
+...AwkwkAAa..
+...AwwwwAAa..
+...aAwqwAaa..
+..AaAAAAaAa..
+..a.aAAAa.a..
+....aaaaa....
 
-@ head.wickthief side 6 4
-....88888....
-...8888887...
-..8888888876.
-.888888887K6.
-.88888887KKK.
-.8888887KKKKK
-.8888887KKzwK
-78888887KKzzK
-78888887KKKKK
-788888877KKK6
-8888888777K66
-8899999999966
+@ head.wickwalker side 6 4
+......z......
+.....zYz.....
+.....qzq.....
+......r......
+...aAwwwAa...
+...AwwwwAAa..
+...AwwwkAka..
+...AwwwwAAa..
+...aAwwwqaa..
+..AaAAAAaAa..
+..a.aAAAa.a..
+....aaaaa....
 
-@ head.wickthief back 6 3
-..........786
-....88888876.
-...88888776..
-..888888877..
-.88888888776.
-.88888887776.
-.88888877776.
-.88888877766.
-7888888777666
-7888888777666
-7888888777666
-8888888777666
-8899999999966
+@ head.wickwalker back 6 4
+......z......
+.....zYz.....
+.....AzA.....
+......r......
+...aAwwwAa...
+...AwwwwAAa..
+...AwwwwAAa..
+...AwwwwAAa..
+...aAwAwAaa..
+..AaAAAAaAa..
+..a.aAAAa.a..
+....aaaaa....
 
-@ torso.wickthief front 7 15
-3nn44332211..
-34nnn33221lll
-3444nn322lllm
-34444nnn2llzm
-nnnnnYnnnnmmn
-34444332211..
+@ torso.wickwalker front 5 15
+..1A2222222A1..
+..12222K22221..
+.1222A2K2A2221.
+.1222A2K222221.
+.122222K222221.
+.12A222K22A221.
+1222222K2222221
 
-@ torso.wickthief side 4 12
-...jj.......
-.jjjjjl.....
-jjjjjjll....
-jjwwwjll3221
-jjwwwYlm3221
-jwwwzYlm3221
-llzzYymm3221
-lllymmmnnnnn
-.mmmmnn43221
-...nn.......
+@ torso.wickwalker side 6 15
+..1A22222A..
+..122222221.
+.122A222221.
+.12222222221
+.1222A22221.
+.122222A221.
+122222222221
 
-@ torso.wickthief back 7 12
-...jnnnn...
-..jjjjjjl..
-.jjjjjjjll.
-jjjjwwwjllm
-jjjwwwwzllm
-jjjwwwzYlmm
-ljjzzzYYmmn
-nlllYYymmnn
-34mmmmmmn11
-...mmnnn...
+@ torso.wickwalker back 5 15
+..1A2222222A1..
+..12222222221..
+.1222A222A2221.
+.1222A22222221.
+.1222222222221.
+.12A222222A221.
+122222222222221
 
-@ weapon.wickthief front 1 2
-.3...
-.232.
-.2123
-32..1
-ww..j
-wwY.j
-wzy.j
-YY..j
-....j
-....j
-....j
-....j
-....j
-....j
-....j
-....j
-....j
-....j
-....j
-....m
+@ weapon.wickwalker front 3 3
+.yYy.
+yYzYy
+yyYyy
+..y..
+..y..
+..y..
+..y..
+..y..
+..y..
+..y..
+..y..
+..y..
+..y..
+..y..
+..y..
 
-@ weapon.wickthief side 9 2
-.3...
-.232.
-.2123
-32..1
-ww..j
-wwY.j
-wzy.j
-YY..j
-....j
-....j
-....j
-....j
-....j
-....j
-....j
-....j
-....j
-....j
-....j
-....m
+@ weapon.wickwalker side 11 3
+.yYy.
+yYzYy
+yyYyy
+..y..
+..y..
+..y..
+..y..
+..y..
+..y..
+..y..
+..y..
+..y..
+..y..
+..y..
+..y..
 
-@ weapon.wickthief back 19 2
-...3.
-.333.
-32K3.
-1..21
-j..ww
-j.wwz
-j.zzz
-j..Yy
-j....
-j....
-j....
-j....
-j....
-j....
-j....
-j....
-j....
-j....
-j....
-m....
+@ weapon.wickwalker back 17 3
+.yYy.
+yYzYy
+yyYyy
+..y..
+..y..
+..y..
+..y..
+..y..
+..y..
+..y..
+..y..
+..y..
+..y..
+..y..
+..y..
 
-@ strike.wickthief side 3 13
-............32.
-............22.
-...........313.
-jjjjjjjjjj32.31
-mmmmnn.......w.
-............wwz
-............wzY
-.............Y.
+@ head.dimmer front 6 5
+.....KKK.....
+....KpppK....
+...KpPPPpK...
+..KpPPPPPpK..
+..KpPKKKPpK..
+..KpKKKKKpK..
+..KpKvKvKpK..
+..KpKKKKKpK..
+..KppKKKppK..
+...KpppppK...
+..KKpppppKK..
 
-@ strike.wickthief front 6 6
-j.....
-j.....
-j.....
-j.....
-j.....
-j.....
-jn....
-jm....
-jm....
-32....
-222...
-.122..
-...ww.
-..wwwY
-..zzzy
-...Yy.
+@ head.dimmer side 6 5
+.....KKK.....
+....KpppK....
+...KpPPPpK...
+..KpPPPPPpK..
+..KpPPPKKKK..
+..KpPPKKKKK..
+..KpPPKKvKv..
+..KpPPKKKKK..
+..KppPPKKKK..
+...KpppppK...
+..KKpppppKK..
 
-@ body.blindgull front 8 5
-..wwwww..
-.wwwwwww.
-wwwwwwww5
-rRrRrRrRr
-RrRrRrRrR
-.wwzzy54.
-ww55z54w5
-wwwwzwww5
-wwwwwwww5
-wwwwwww55
-wwwwww554
-wwwww5554
-.5555544.
-..Y544Y..
-..y...Y..
-..y...Y..
+@ head.dimmer back 6 5
+.....KKK.....
+....KpppK....
+...KpPPPpK...
+..KpPPPPPpK..
+..KpPPPPPpK..
+..KpPPPPPpK..
+..KpPPPPPpK..
+..KpPPPPPpK..
+..KppPPPppK..
+...KpppppK...
+..KKpppppKK..
 
-@ body.blindgull back 8 5
-..wwwww..
-.wwwwwww.
-wwwwwwww5
-rRrRrRrRr
-RrRRRRRrR
-.wwRw5R4.
-ww5R554R5
-wwRrwwww5
-wwwwwwww5
-wwwwwww55
-wwwwww554
-wwwww5554
-.5555434.
-..Y554Y..
-..y554Y..
-..y554Y..
+@ torso.dimmer front 5 15
+..KpPPYPPpK....
+..KpPPYPPppK...
+.KppPPPPPPppK..
+.KpPPPPPPPPpK..
+.KpPPPPPPPPppK.
+KppPPPPPPPPPpK.
+KpppppppppppppK
 
-@ body.blindgull side 2 6
-........R...wwww.....
-.........RRwrwwww....
-..........wwwrrrr5...
-.......wwwwwwrrrrz...
-.....wwwwwwwwwwwYYzz.
-....wwwwwwwwww554..Yy
-...wwwwwwwww5554.....
-..ww2wwwwwww55.......
-.wwwwwwwwww554.......
-wwwwww2ww5554........
-w2w545555544.........
-.w5....Y..Yy.........
-.......Y..Yy.........
-.......Y..Yy.........
+@ torso.dimmer side 6 15
+..KpPPPPpK..
+..KpPPPPppK.
+.KppPPPPPpK.
+.KpPPPPPPpK.
+.KpPPPPPPppK
+KppPPPPPPPpK
+KppppppppppK
 
-@ wing_up.blindgull front 15 1
-.....w2...
-.....w.w2.
-...4w545..
-..44w4w4..
-..ww5w4ww2
-.wwww5ww..
-.wwwwww...
-.555ww4...
-.55ww4ww2.
-www5ww5...
-wwww5.....
-.w54......
+@ torso.dimmer back 5 15
+..KpPPPPPpK....
+..KpPPPPPppK...
+.KppPPPPPPppK..
+.KpPPPPPPPPpK..
+.KpPPPPPPPPppK.
+KppPPPPPPPPPpK.
+KpppppppppppppK
 
-@ wing_mid.blindgull front 15 7
-....44....
-.44wwww552
-www554www.
-5555www5..
-wwww555552
-5w5wwww...
-.ww.5ww...
-..w5..5w..
-...w....2.
-....2.....
+@ weapon.dimmer front 2 13
+..y..
+.y.y.
+..y..
+.111.
+1K2K1
+1KrK1
+1KKK1
+.111.
 
-@ wing_down.blindgull front 15 10
-4444.....
-444ww....
-www5ww...
-w5www5w..
-w55w5wwww
-.5w5w5552
-.ww55w5..
-.ww5w5w..
-.2.ww.5w.
-...w...2.
-...w.....
-....2....
+@ weapon.dimmer side 11 13
+..y..
+.y.y.
+..y..
+.111.
+1K2K1
+1KrK1
+1KKK1
+.111.
 
-@ wing_up.blindgull side 2 1
-.2..2.......
-.w44w5......
-..w44w4.....
-..5w4w54....
-2..ww5ww....
-w5..www5w...
-.w5.ww54ww..
-..w5554555..
-...w5555555.
-...5w5wwwww.
-....54wwwwww
-......www...
+@ weapon.dimmer back 18 13
+..y..
+.y.y.
+..y..
+.111.
+1K2K1
+1KrK1
+1KKK1
+.111.
 
-@ wing_mid.blindgull side 1 8
-2w..........
-.5www.......
-..445www....
-.wwwww54www.
-255wwwww5555
-....545ww5..
-.....ww54...
-...ww5......
-...2........
+@ head.cocoonwidow front 5 6
+.....aAAa.....
+...aAwwwwAa...
+..aAwwAAwwAa..
+..AwwkwwkwwA..
+..AwkwwwwkwA..
+..AwwwkkwwwA..
+..aAwwwwwwAa..
+...aAAwwAAa...
+..a.aAAAAa.a..
+.a...aAAa...a.
 
-@ wing_down.blindgull side 3 11
-.....444444
-....4ww444.
-....ww4ww..
-...w5www5..
-.w54ww4w...
-w455w5w5...
-255w55w4...
-..w5www....
-..w.w.5....
-.2...w.....
-.....2.....
+@ head.cocoonwidow side 5 6
+.....aAAa.....
+...aAwwwwAa...
+..aAwwAAwwAa..
+..AwwwwwkwkA..
+..AwwwwkwwkA..
+..AwwwwwkkwA..
+..aAwwwwwwAa..
+...aAAwwAAa...
+..a.aAAAAa.a..
+.a...aAAa...a.
 
-@ head.snuffer front 6 1
-.....zzY.....
-....YYynn....
-....zwYyy....
-...YzzYYyn...
-..YzwzYYynn..
-..YzwzYYyyn..
-.YzzzzYYyynn.
-.YYYYYYYYYYY.
-nnnnnnnnnnnnn
-..AAAAAAaai..
-..A5KAaa5Ki..
-..AKKaaaKKi..
-..aaaaaiii9..
-...i999999...
-.....999.....
+@ head.cocoonwidow back 5 6
+.....aAAa.....
+...aAwwwwAa...
+..aAwwAAwwAa..
+..AwwwwwwwwA..
+..AwwwwwwwwA..
+..AwwwwwwwwA..
+..aAwwwwwwAa..
+...aAAwwAAa...
+..a.aAAAAa.a..
+.a...aAAa...a.
 
-@ head.snuffer side 6 1
-.....zzY.....
-....YYynn....
-....zwYyy....
-...YzzYYyn...
-..YzwzYYynn..
-..YzwzYYyyn..
-.YzzzzYYyynn.
-.YYYYYYYYYYY.
-nnnnnnnnnnnnn
-..AAAAAAaai..
-..AAAAAaaK5a.
-..AAAaaaaKKaa
-..aaaaaiii9.i
-...iiiii9999.
-.....999.....
+@ torso.cocoonwidow front 5 15
+..aAwAwAwAwAa..
+..AwAwAwAwAwA..
+.aAwAwKKwAwAa..
+.awAwAKKAwAwa..
+.aAwAwAwAwAwAa.
+aAwAwAwAwAwAwa.
+aaaaaaaaaaaaaaa
 
-@ head.snuffer back 6 1
-.....zzY.....
-....YYynn....
-....zwYyy....
-...YzzYYyn...
-..YzwzYYynn..
-..YzwzYYyyn..
-.YzzzzYYyynn.
-.YYYYYYYYYYY.
-nnnnnnnnnnnnn
-..AAAAAAaai..
-..AAAAAaaai..
-..AAAaaaaii..
-..aaaaaiii9..
-...iiiii99...
-.....999.....
+@ torso.cocoonwidow side 6 15
+..aAwAwAwa..
+..AwAwAwAwa.
+.aAwAwAwAwa.
+.awAwAwAwAa.
+.aAwAwAwAwAa
+aAwAwAwAwAwa
+aaaaaaaaaaaa
 
-@ torso.snuffer front 6 14
-......Y......
-.233444441KK.
-.23333Y211KK.
-.23333Y2111K.
-.YYYYYYYYYYY.
-223333Y2111KK
-233533Y2215KK
-233333y22111K
+@ torso.cocoonwidow back 5 15
+..aAwAwAwAwAa..
+..AwAwAwAwAwA..
+.aAwAwwwwAwAa..
+.awAwAwwAwAwa..
+.aAwAwAwAwAwAa.
+aAwAwAwAwAwAwa.
+aaaaaaaaaaaaaaa
 
-@ torso.snuffer side 8 15
-.233211K.
-.233211K.
-.233221K.
-.YYYYYYY.
-23332211K
-23332211K
-23332211K
+@ weapon.cocoonwidow front 2 9
+..n..
+.AwA.
+AwwwA
+AwAwA
+AwwwA
+.AwA.
+..n..
+..n..
+..n..
+..m..
 
-@ torso.snuffer back 6 15
-.233332211KK.
-.23333K211KK.
-.23333K2111K.
-.YYYYYKYYYYY.
-223333K2111KK
-233333K2211KK
-233333222111K
+@ weapon.cocoonwidow side 11 9
+..n..
+.AwA.
+AwwwA
+AwAwA
+AwwwA
+.AwA.
+..n..
+..n..
+..n..
+..m..
 
-@ weapon.snuffer front 1 2
-.zzzz
-.Y..n
-YYn.j
-zYy.j
-zYy.j
-....j
-....j
-.4..j
-....j
-..3.j
-....j
-....j
-....j
-....j
-....j
-....j
-....j
-....j
-....j
-....m
+@ weapon.cocoonwidow back 18 9
+..n..
+.AwA.
+AwwwA
+AwAwA
+AwwwA
+.AwA.
+..n..
+..n..
+..n..
+..m..
 
-@ weapon.snuffer side 9 2
-.zzzz
-.Y..n
-YYn.j
-zYy.j
-zYy.j
-....j
-....j
-.4..j
-....j
-..3.j
-....j
-....j
-....j
-....j
-....j
-....j
-....j
-....j
-....j
-....m
+@ head.glassblower front 6 5
+....66666....
+...6777776...
+..677777776..
+..6SSSSSSS6..
+..zYzSSSzYz..
+..YwYKKKYwY..
+..zYzSSSzYz..
+..SSSSeSSSS..
+..SSSrrrSSS..
+...SSSSSSS...
+....SSSSS....
 
-@ weapon.snuffer back 19 2
-zzzz.
-n..Y.
-j.YYn
-j.zYy
-j.zYy
-j....
-j....
-j..4.
-j....
-j...3
-j....
-j....
-j....
-j....
-j....
-j....
-j....
-j....
-j....
-m....
+@ head.glassblower side 6 5
+....66666....
+...6777776...
+..677777776..
+..677SSSSSS..
+..677SSSzYz..
+..677SSSYwY..
+..677SSSzYz..
+..67SSSSSSe..
+..6SSSSSrrS..
+...SSSSSSS...
+....SSSSS....
 
-@ body.motheaten front 7 8
-..iiiiii9..
-.iiiiiii99.
-iiiiiiiA998
-iiiiiiiiKK8
-iiiiiii9KK8
-Aiiiii99988
-iKKi9999988
-9KK99998887
-999999AK877
-.888888K77.
-...88877...
+@ head.glassblower back 6 5
+....66666....
+...6777776...
+..677777776..
+..677777776..
+..zYK777KYz..
+..K7777777K..
+..677777776..
+..677777776..
+..667777766..
+...6666666...
+....66666....
 
-@ head.motheaten front 3 1
-.....w.......w.....
-.....a.......A.....
-.wwaw.........AwAA.
-wa.aAA.......wAi.aA
-.ww55AA.....wAwww5.
-.ww5..AAiiiwa..ww5.
-..w5...aiiia...ww..
-..w..i9iiii9ii..w..
-...i997wYi9wY999...
-......iYY99YY......
-......9999987......
-.......99987.......
-.......8K8K6.......
+@ torso.glassblower front 5 15
+..ddSddddSdd...
+..dmmmmmmmmd...
+.ddmllllllmdd..
+.dSmllllllmSd..
+.dSmllyyllmSd..
+ddSmllllllmSdd.
+dddmmmmmmmmmddd
 
-@ body.motheaten back 7 8
-..iiiiii9..
-.iiiiiii99.
-iiiiiiiA998
-iiiiiAiiKK8
-iiiiiAi9KK8
-AiiiiA99988
-iKKi9A99988
-9KK99A98887
-99999aAK877
-.888888K77.
-...88877...
+@ torso.glassblower side 6 15
+..ddSdddSd..
+..dmmmmmmmd.
+.ddmllllmmd.
+.dSmllllmmd.
+.dSmlyyllmdd
+ddSmllllllmd
+dddmmmmmmmmd
 
-@ head.motheaten back 3 1
-.....w.......w.....
-.....a.......A.....
-.wwaw.........AwAA.
-wa.aAA.......wAi.aA
-.ww55AA.....wAwww5.
-.ww5..AAiiiwa..ww5.
-..w5...aiiia...ww..
-..w..i9iiii9ii..w..
-...i997iii998999...
-......iii9998......
-......99iii87......
-.......iii98.......
-.......99987.......
+@ torso.glassblower back 5 15
+..ddddddddddd..
+..ddmddddmddd..
+.dddmddddmdddd.
+.dddmddddmdddd.
+.dddddddddddddd
+ddddddddddddddd
+ddddddddddddddd
 
-@ body.motheaten side 1 8
-........iii......
-...iii9iiiiii9...
-.AAiiA9iiiiAK999.
-.AaiiiKKiiiKK9998
-.Aiii9KKiiii99988
-AaiA9998iA9999988
-A99KK98799KK98887
-..99888999KK8887.
-...8877998888877.
-.....888888777...
+@ weapon.glassblower front 2 4
+..zz.
+.zwYz
+.zYYz
+..zz.
+...y.
+...y.
+...y.
+...y.
+...y.
+...y.
+...y.
+...y.
 
-@ head.motheaten side 12 1
-..wA..w....
-..AA.wa....
-AAAAAA.....
-.ww5wa.....
-.ww.AA.....
-.w5..aiii..
-.w..iiiiz9.
-...iiiiiY98
-...ii999998
-..iii988876
-..ii998....
-..i9987....
-..9987.....
+@ weapon.glassblower side 11 4
+..zz.
+.zwYz
+.zYYz
+..zz.
+...y.
+...y.
+...y.
+...y.
+...y.
+...y.
+...y.
+...y.
 
-@ body.lampmoth front 7 2
-.A.......A.
-.AA.....Aa.
-A.Aa...Aa.A
-...AaaaA...
-...YaaaY...
-..YwqaYwq..
-..YqqaYqq..
-..wRiiiRA..
-..ww999AA..
-..wwwAAAA..
-..AAAAAAa..
-...AAAAa...
-...99999...
-...AAAai...
-...AAaai...
-...99999...
-...awwz9...
-....wwz....
-....zzY....
+@ weapon.glassblower back 18 4
+..zz.
+.zwYz
+.zYYz
+..zz.
+...y.
+...y.
+...y.
+...y.
+...y.
+...y.
+...y.
+...y.
 
-@ body.lampmoth back 7 2
-.A.......A.
-.AA.....Aa.
-A.Aa...Aa.A
-...AaaaA...
-...aaaai...
-...aaaai...
-...aaaii...
-..wiiii9A..
-..ww999AA..
-..wwwAAAA..
-..AAAAAAa..
-...AAAAa...
-...99999...
-...AAAai...
-...AAaai...
-...99999...
-...awwz9...
-....wwz....
-....zzY....
+@ head.mutechoir front 6 4
+.....555.....
+...5544455...
+..544444445..
+..54EEEEE45..
+..4EEEEEEE4..
+..4EkEEEkE4..
+..4EEEEEEE4..
+..4EEkkkEE4..
+..4EEkEkEE4..
+...4EEEEE4...
+..44555554...
+.4455555544..
 
-@ body.lampmoth side 2 3
-...............A..A
-...............A.Aa
-...............A.A.
-...............aA..
-...........ww.aaYi.
-.........wwwwaaYwq.
-.........wwwwaaYqq.
-........wwwwwaaiR9.
-........wwwwAAii9..
-...AAAAAAAAAAAA....
-.wwAA9AA9AAAAAa....
-wwwYA9AA9aaAa......
-zzzya9aa9iii9......
-.Yyaa9ii9i99.......
-.....9999..........
+@ head.mutechoir side 6 4
+.....555.....
+...5544455...
+..544444445..
+..5444EEEE5..
+..444EEEEEE..
+..444EEEEkE..
+..444EEEEEE..
+..444EEEEkk..
+..444EEEEkE..
+...44EEEEE...
+..44555554...
+.4455555544..
 
-@ wing_up.lampmoth front 15 1
-.....Ai.A
-.....A.Ai
-...iAaAa.
-..iiA9A9.
-..AqqAiAA
-.AqYYRAA.
-.AqYzRA9.
-.ARRRAi.A
-.AAAAiAai
-aaaaAAi..
-aaAAa9...
-.aai.....
+@ head.mutechoir back 6 4
+.....555.....
+...5544455...
+..544444445..
+..544444445..
+..444444444..
+..444444444..
+..444444444..
+..444444444..
+..444444444..
+...4444444...
+..44555554...
+.4455555544..
 
-@ wing_mid.lampmoth front 15 7
-....ii..A.
-.iiqqAAai.
-AAqYYRAAA.
-AAqYYRAA..
-AaARRraaaa
-aaaaAaa...
-.aa.aAA...
-..aa..aA..
-...A......
+@ torso.mutechoir front 5 15
+..45555555554..
+..45555r55554..
+.4555555555554.
+.4555555555554.
+.45555555555554
+455555555555554
+444444444444444
 
-@ wing_down.lampmoth front 15 10
-iiii.....
-iiiAA....
-AaqqqA...
-AqYYRaAa.
-AaqzRAiaA
-AaarAaAAi
-.aAiaaA..
-.AAaaaa..
-.iaaa.aa.
-...A...i.
-...Ai....
+@ torso.mutechoir side 6 15
+..4555555544.
+..4555555554.
+.45555555554.
+.45555555554.
+.455555555554
+4555555555554
+4444444444444
 
-@ wing_up.lampmoth side 1 1
-.Aa..a.......
-..aaiAa......
-...aiiai.....
-...aaiAai....
-Aa..aqqqA....
-.aa..qYYRA...
-..aa.qYzrAA..
-...aaARrAAA..
-...aaaAAAAAA.
-....aaaaaaaa.
-.....aiaaaaaa
-.......aaa...
+@ torso.mutechoir back 5 15
+..45555555554..
+..45555555554..
+.4555555555554.
+.4555555555554.
+.45555555555554
+455555555555554
+444444444444444
 
-@ wing_mid.lampmoth side 1 8
-AA..........
-.iaAAA......
-..iiaqqa....
-AAAAqYYRAAA.
-iaaaqYzRAAAA
-....9RrAaA..
-.....AAai...
-...Aai9.....
+@ weapon.mutechoir front 2 15
+rrrrr
+RwwwR
+RwkwR
+RwwwR
+RwkwR
+rrrrr
 
-@ wing_down.lampmoth side 3 11
-.....iiiiii
-....iAaiii.
-....qqqAa..
-..AqqYqri..
-.AaqqYRr9..
-AiAARRra...
-.AAAaAAi...
-..Aaaaa....
-..a.aAa....
-.A...A.....
-.....i.....
+@ weapon.mutechoir side 12 15
+rrrrr
+RwwwR
+RwkwR
+RwwwR
+RwkwR
+rrrrr
 
-@ head.veilspinner front 4 2
-.......www.......
-.....wwwwwww.....
-....wwwwvwwww....
-...wvwwwwwwwv5...
-...wwwwwwwwww5...
-...w5wwwwwwwww...
-..ww5wwwww55ww4..
-..ww5www5555ww4..
-..ww55555444ww5..
-..ww5PPSSSPPww5..
-..ww4SSSSEEEww5..
-.www4EEEEEeeww54.
-.www4.EPPPe.www4.
-.ww54.......www4.
-.ww54.......www5.
-.ww54.......www5.
-www5.........ww54
+@ weapon.mutechoir back 18 15
+rrrrr
+RwwwR
+RwkwR
+RwwwR
+RwkwR
+rrrrr
 
-@ head.veilspinner side 4 2
-.......www....
-.....wwwwwww..
-....wwwwvwwww.
-...wvwwwwwwwv5
-...wwwwwwwwww5
-..www55wwwww55
-..www54www5554
-..www54w55554.
-.wwww5455444v.
-.wwww54SSSEPP.
-.wwww54SSEEEe.
-.wwww54EEEee..
-.wwww54Eeee...
-.www55........
-.www55........
-wwww54........
-wwww54........
-wwww54........
+@ body.saltghast front 5 6
+.....5555.....
+...55wwwww5...
+..5wwwwwwww5..
+.5wwwwwwwwww5.
+.5wwkkwwkkww5.
+.5wwkkwwkkww5.
+.5wwwwwwwwww5.
+.5wwww44wwww5.
+..5www44www5..
+.55wwwwwwww55.
+5wwwwwwwwwwww5
+5wwww5wwwwwww5
+.5www5www5ww5.
+.5ww5.5ww5.w5.
+..55..5w5..5..
+.......5......
 
-@ head.veilspinner back 4 2
-.......www.......
-.....wwwwwww.....
-....wwwwvwwww....
-...wvwwwwwwwv5...
-...wwwwwwwwww5...
-...wwwwwww5554...
-..wwwwwwww55544..
-..wwwwwwww55544..
-..www4wwwww4544..
-..www4wwwww4544..
-..www4wwwww4544..
-.wwww4wwwww45544.
-.wwww4wwwww45544.
-.wwww4wwwww45544.
-.wwww4wwwww45544.
-.wwww4wwwww45544.
-wwwwwwwwwww555444
-wwwwwwwwwww555444
+@ body.saltghast side 5 6
+.....5555.....
+...55wwwww5...
+..5wwwwwwww5..
+.5wwwwwwwwww5.
+.5wwwwwkkwkk5.
+.5wwwwwkkwkk5.
+.5wwwwwwwwww5.
+.5wwwwwwww44w.
+..5wwwwwww445.
+.55wwwwwwww55.
+5wwwwwwwwwwww5
+5wwww5wwwwwww5
+.5www5www5ww5.
+.5ww5.5ww5.w5.
+..55..5w5..5..
+.......5......
 
-@ torso.veilspinner front 5 14
+@ body.saltghast back 5 6
+.....5555.....
+...55wwwww5...
+..5wwwwwwww5..
+.5wwwwwwwwww5.
+.5wwwwwwwwww5.
+.5wwwwwwwwww5.
+.5wwwwwwwwww5.
+.5wwwwwwwwww5.
+..5wwwwwwww5..
+.55wwwwwwww55.
+5wwwwwwwwwwww5
+5wwww5wwwwwww5
+.5www5www5ww5.
+.5ww5.5ww5.w5.
+..55..5w5..5..
+.......5......
+
+@ body.dustmoth front 3 10
+..44.........44..
+.4554.......4554.
+45555544.4455555.
+45v55555K55555v54
+4vkv5555K5555vkv4
+45v5555KKK5555v54
+.4555555KAK55554.
+..45555KKKK5554..
+...4555KAKK554...
+..45555.KK.55554.
+.45554..K...45554
+.4444...K....4444
+
+@ body.dustmoth side 5 10
+.....44......
+....4554.....
+...455554....
+..4555v54....
+..455vkv4....
+..45555v54...
+...4555554...
+....KKAKKk...
+...KAKKKKKk..
+....KK.K.....
+....K...K....
+.....K...K...
+
+@ body.dustmoth back 3 10
+..44.........44..
+.4554.......4554.
+45555544.4455555.
+45v55555K55555v54
+4vvv5555K5555vvv4
+45v5555KKK5555v54
+.4555555KAK55554.
+..45555KKKK5554..
+...4555KAKK554...
+..45555.KK.55554.
+.45554..K...45554
+.4444...K....4444
+
+@ body.prismeye front 5 9
 .......w.......
-..vEEEEwvPPpp..
-..vEEEEwvPPpp..
-..vEEEEwvPPPp..
-.vwwwwwEwwwwwp.
-.vEEEEEvvvPPpp.
-.vEEEEEvvvPPPp.
-vvEEEEEvvvPPPpp
+......w5c......
+.....w55cc.....
+....w555ccc....
+...w5555cccv...
+..w55wwwwccvv..
+..w5wwkkwwcvv..
+.w55wkkkkwcvvv.
+.w555wwwwccvvv.
+w5555555ccccvvv
+wwwwwwwwvvvvvvv
+....z.....z....
+..z.....z....z.
 
-@ torso.veilspinner side 7 15
-..vEEvPPp..
-..vEEvPPp..
-..vEEvvPp..
-.vwwwwwwwp.
-.vEEEvvPPp.
-.vEEEvvPPp.
-vEEEEvvPPpp
+@ body.prismeye side 5 9
+.......w.......
+......w5c......
+.....w55cc.....
+....w555ccc....
+...w5555cccv...
+..w5555wwwwvv..
+..w555wwkkwvv..
+.w555wwkkkwvvv.
+.w5555wwwwcvvv.
+w5555555ccccvvv
+wwwwwwwwvvvvvvv
+....z.....z....
+..z.....z....z.
 
-@ torso.veilspinner back 5 15
-..vEEEEvvPPpp..
-..vEEEEvvPPpp..
-..vEEEEvvPPPp..
-.vwwwwwwwwwwwp.
-.vEEEEEvvvPPpp.
-.vEEEEEvvvPPPp.
-vvEEEEEvvvPPPpp
+@ body.prismeye back 5 9
+.......w.......
+......w5c......
+.....w55cc.....
+....w555ccc....
+...w5555cccv...
+..w55wwwwccvv..
+..w5ww55wwcvv..
+.w55w5555wcvvv.
+.w555wwwwccvvv.
+w5555555ccccvvv
+wwwwwwwwvvvvvvv
+....z.....z....
+..z.....z....z.
 
-@ weapon.veilspinner front 3 1
-..w..
-..A..
-..A..
-.www.
-wwwwv
-wvvv5
-wvvv5
-vww54
-.554.
-jjjjl
-lllmn
-..5..
-..A..
-..A5.
-..A..
-..A.5
-..A..
-..A..
-..A..
-..A..
-..9..
+@ body.hush front 4 9
+.....2222........
+...22333322......
+..2333333332.....
+.23u3333u3332....
+.233333333332....
+.23333333333322..
+2333333333333322.
+23333333333333322
+2333333333333332.
+.2333333333332...
+..22333333332....
+..2.2.2332.2.....
+.2..2..22..2.....
 
-@ weapon.veilspinner side 11 1
-..w..
-..A..
-..A..
-.www.
-wwwwv
-wvvv5
-wvvv5
-vww54
-.554.
-jjjjl
-lllmn
-..5..
-..A..
-..A5.
-..A..
-..A.5
-..A..
-..A..
-..A..
-..A..
-..9..
+@ body.hush side 4 9
+.....2222........
+...22333322......
+..2333333332.....
+.2333u3333332....
+.233333333332....
+22333333333332...
+2233333333333332.
+22333333333333332
+.2333333333333332
+...2333333333332.
+....23333333322..
+.....2.2332.2.2..
+.....2..22..2..2.
 
-@ weapon.veilspinner back 17 1
-..w..
-..A..
-..A..
-.www.
-wwwwv
-wvvv5
-wvvv5
-vww54
-.554.
-jjjjl
-lllmn
-..5..
-..A..
-..A5.
-..A..
-..A.5
-..A..
-..A..
-..A..
-..A..
-..9..
+@ body.hush back 4 9
+.....2222........
+...22333322......
+..2333333332.....
+.233333333332....
+.233333333332....
+.23333333333322..
+2333333333333322.
+23333333333333322
+2333333333333332.
+.2333333333332...
+..22333333332....
+..2.2.2332.2.....
+.2..2..22..2.....
 
-@ head.reflection front 7 3
-....uuu....
-.uuuuuuucc.
-uwuuuuuuccB
-uuwuuuucccB
-uuwuuccccBB
-cccwcccBBB1
-wBcwBBBB11c
-wwww111wwcB
-.wwwuuuwwc.
-.uuwuucccB.
-..uwccccB..
-...cccBB...
+@ body.unbell front 4 8
+.......11.......
+......1221......
+.....233332.....
+....23444432....
+...2344444432...
+...2344444432...
+...2344444432...
+..234444444432..
+..234444444432..
+.23444444444432.
+.23344444444332.
+2333333333333332
+.222222222222222
+.....2wKw2......
+......2K2.......
+.......w........
 
-@ head.reflection side 7 3
-....uuu....
-.uuuuuuucc.
-uuuuwuuuccB
-uuuucuucccB
-uuuucccccBB
-uuuccwcBBB1
-uuccBwBB11c
-cccBB11uuww
-.cBB1uuucww
-.BB1uucccB.
-..uuccccB..
-...cccBB...
+@ body.unbell side 5 8
+......11......
+.....1221.....
+....233332....
+...23444432...
+...23444432...
+..2344444432..
+..2344444432..
+..2344444432..
+.234444444432.
+.234444444432.
+.233444444332.
+23333333333332
+.222222222222.
+....2wK2......
+....2K2.......
+....w.........
 
-@ head.reflection back 7 3
-....uuu....
-.uuuuuuucc.
-uuuuuuuwccB
-uuuuuuuwccB
-uuuuuuwcccB
-uuuuuuwccBB
-uuuuucwccB1
-wcuccwcBBBB
-.ccccwBBB1.
-.uBBBBB11B.
-..uu111cB..
-...cccBB...
+@ body.unbell back 4 8
+.......11.......
+......1221......
+.....233332.....
+....23444432....
+...2344444432...
+...2344444432...
+...2344444432...
+..234444444432..
+..234444444432..
+.23444444444432.
+.23344444444332.
+2333333333333332
+.222222222222222
+.....22222......
+......222.......
+.......2........
 
-@ torso.reflection front 7 15
-uwwwwuwccBB
-uwwwwwuccBB
-uwwwwwuccBB
-uwwwwuuccBB
-111w1111111
-uwwwwuuccBB
+@ body.palestag side 1 9
+...............55.
+......555555555ww.
+....5wwwwwwwwwwww5
+...5wwwwwwwwwwwww5
+..5wwwwwwwwwwwww5.
+.5ww5wwwwwwwwww5..
+.455wwwwwwwwww55..
+..4555wwwwww5554..
+..44455555555444..
+...444444444444...
 
-@ torso.reflection side 9 15
-uwwuwcB
-uwwwccB
-uwwwccB
-uwwuccB
-1w11111
-uwwuccB
+@ head.palestag side 13 0
+.A...A.....
+.aA.Aa.....
+..aAa.A....
+...aAaa....
+....5w55...
+...5wwww5..
+...5wwwkw5.
+...5wwwwww5
+....5wwwww4
+....5ww444k
+.....5w5...
+.....5w5...
 
-@ torso.reflection back 6 15
-.cuuuuccBBB1.
-.cuwuuccBBB1.
-.cuuwuccBBB1.
-ccuuwwccBBB11
-ccuuuwccBBB11
-ccuuuuwcBBB11
-ccuuuuccBBB11
+@ body.palestag front 6 10
+...555555...
+..5wwwwww5..
+.5wwwwwwww5.
+.5wwwwwwww5.
+.45wwwwww54.
+.445wwww544.
+..44555544..
+...444444...
 
-@ weapon.reflection front 17 1
-..w..
-.wwu.
-.wwu.
-.wwu.
-.wwu.
-.wwu.
-.wwc.
-..w..
-..w..
-..w..
-..w..
-..w..
-..w..
-BBBBB
-..B..
-..B..
-..B..
-..B..
-..1..
+@ head.palestag front 6 2
+.A........A.
+.aA......Aa.
+..aA.AA.Aa..
+...aAaaAa...
+....5555....
+...5wwww5...
+...wkwwkw...
+...5wwww5...
+....5ww5....
+....5ww5....
+....5kk5....
+.....55.....
 
-@ weapon.reflection side 11 1
-..w..
-.wwu.
-.wwu.
-.wwu.
-.wwu.
-.wwu.
-.wwc.
-..w..
-..w..
-..w..
-..w..
-..w..
-..w..
-BBBBB
-..B..
-..B..
-..B..
-..B..
-..1..
+@ body.palestag back 6 10
+...555555...
+..5wwwwww5..
+.5wwwwwwww5.
+.5wwwwwwww5.
+.45wwwwww54.
+.445wwww544.
+..44555544..
+...44ww44...
 
-@ weapon.reflection back 3 1
-..w..
-.wwu.
-.wwu.
-.wwu.
-.wwu.
-.wwu.
-.wwc.
-..w..
-..w..
-..w..
-..w..
-..w..
-..w..
-BBBBB
-..B..
-..B..
-..B..
-..B..
-..1..
+@ head.palestag back 6 2
+.A........A.
+.aA......Aa.
+..aA.AA.Aa..
+...aAaaAa...
+....5555....
+...5wwww5...
+...wwwwww...
+...5wwww5...
+....5ww5....
+....5ww5....
+....5ww5....
+.....55.....
 
-@ strike.reflection side 2 14
-....BB..........
-....BB..........
-....Bwwwwwww....
-BBBBBwwwwwwwwwww
-....Buucc.......
-....BB..........
-
-@ strike.reflection front 16 6
-..B..
-..B..
-..B..
-..1..
-BwwwB
-.wwu.
-.wwu.
-.wwu.
-.wwu.
-.wwc.
-..w..
-..w..
-..w..
-..w..
-..w..
-..u..
+@ body.shardling side 1 3
+.....BBYYYBB......
+BBB..BYYYYYb......
+5bbw.wBbbbbB......
+.wwwww55w5cB..BBB.
+..wwww55wwwBB.BBb.
+...5wwc5wwccB55wB.
+....wwB55wcc55wB..
+....w555wwc55wB...
+....w555wwcw5c.ww.
+....w555w5ccBc.wz.
+....w555wwccBBcB..
+....w555wwccBwwBB.
+....wwwwwwwwwwwww.
+....wwwwwccwwwwwwc
+.....ccccwcwwwwcc.
+......ccBBBBccccb.
+........Bbbbb.....
 
 @ body.shardling front 4 3
-.......ww.........
-......wwwu......w.
-..u..wwwwuc.......
-.....wwwwwuc......
-.....wwwwwuc......
-.....wwwwwuc..u...
-..w..wwwzwuc.uwc..
-.uuB.wzzzzzc.uwuB.
-.wuB.zzKKKYY.wwucB
-wwuB.zzKwKYY.wwucB
-wwuc.zzKKKYyuwwucB
-wwucBYzKKKYycwucB.
-uwwcBwYYYyyccwucB.
-.wwuBwwwywuccwucB.
-.wwucwwwwwuccwuc..
-.uwwcwwwwwuccucB..
-..wuwwwwwwuccucB..
-..wcwwwwwwuccwc...
-
-@ body.shardling side 4 3
-.......ww.........
-......wwwu......w.
-..u..wwwwuc.......
-.....wwwwwuc......
-.....wwwwwuc......
-.....wwwwwuc..u...
-..w..wwwwwuc.uwc..
-.uuB.wwwwwzz.uwuB.
-.wuB.wwwwzzKYwwucB
-wwuB.wwwwzKwYwwucB
-wwuc.wwwwzKKYwwucB
-wwucBwwwwzYKywucB.
-uwwcBwwwwwYycwucB.
-.wwuBwwwwwuccwucB.
-.wwucwwwwwuccwuc..
-.uwwcwwwwwuccucB..
-..wuwwwwwwuccucB..
-..wcwwwwwwuccwc...
+.....BYYYYB.....
+BBb.BBYYYYbb....
+bbw.wbBbbbbB....
+ww5ww555wccB..BB
+.w5ww555wccB.5Bb
+..www555wccB55wc
+...wwc55wwc55wc.
+....5555wwc5wc..
+....www5wwwwc...
+....wwz5wwwzB...
+...5wBB5w5BBBc..
+..wwwBBwwwBBBcB.
+..wwwwwwwwwwcBB.
+..wwwwwwwwwwcBB.
+..ccwwwwwwccBBb.
+...BcwwbbbcBbb..
+......Bbbbb.....
 
 @ body.shardling back 4 3
-.......ww.........
-......wwwu......w.
-..u..wwwwuc.......
-.....wwwwwuc......
-.....wwwwwuc......
-.....wwwwwuc..u...
-..w..wwwwwuc.uwc..
-.uuB.wwzzzuc.uwuB.
-.wuB.wzzzzYc.wwucB
-wwuB.wzzzzYc.wwucB
-wwuc.wzzzYycuwwucB
-wwucBwYYYYyccwucB.
-uwwcBwwYyyuccwucB.
-.wwuBwwwwwuccwucB.
-.wwucwwwwwuccwuc..
-.uwwcwwwwwuccucB..
-..wuwwwwwwuccucB..
-..wcwwwwwwuccwc...
+.....BYYYYB.....
+BBb.BBYYYYbb....
+bbw.wbBbbbbB....
+ww5ww555wccB..BB
+.w5ww555wccB.5Bb
+..www555wccB55wc
+...wwc55wwc55wc.
+....5555wwc5wc..
+....w555wwcwc...
+....w555wwccB...
+...5w555w5wcBc..
+..www555wwccBcB.
+..wwwwwwwwwccBB.
+..wwwwwcccccBBB.
+..cccwccccBBBBb.
+...BcwBBBBBBbb..
+......Bbbbb.....
 
-@ head.glazier front 6 3
-.....jjj.....
-..jjjjjjjll..
-.jjjjjjjjllm.
-.jjjjjjjlllm.
-.jjjjllllmmm.
-nnnzYnnnzznnn
-.zzwuYmzwwYy.
-.zwwuySzwwuy.
-.YuucnDYuucn.
-..yynDDDyyn..
-...DDDdddf...
-....45454....
-....54545....
+@ claw_r.shardling front 1 11
+..c..c
+.wc.wB
+.wcww.
+wwcwcc
+wBwwBB
+wwcccB
+cccBBb
+..Bb..
 
-@ head.glazier side 6 3
-.....jjj.....
-..jjjjjjjll..
-.jjjjjjjjllm.
-.jjjjjjjlllm.
-.jjjjllllmmm.
-nnnnnnnnnnznn
-..Smmmmmnzww.
-..SSSSSDzzwu.
-..SSSDDDDYuc.
-..DDDDDDdyyn.
-...DDDdddf...
-....dddf4545.
-........5454.
+@ claw_l.shardling front 18 12
+...w..
+wc.wc.
+.wcwc.
+.wcwc.
+wwwccB
+.cccB.
+..Bb..
 
-@ head.glazier back 6 3
-.....jjj.....
-..jjjjjjjll..
-.jjjjjjjjllm.
-.jjjjjjjlllm.
-.jjjjllllmmm.
-nnnnnnnnnnnnn
-..Smmmmmnnd..
-..SSSSSDDDd..
-..SSSDDDDdd..
-..DDDDDDddf..
-...DDDdddf...
-....dddff....
+@ claw_r.shardling back 19 10
+.c.wc
+wcww.
+wBwc.
+wwcc.
+ccBB.
+.bb..
 
-@ torso.glazier front 6 15
-.B4444BB11bb.
-.B4wwww554bb.
-.B4wwww5541b.
-.B4wwww5Y41b.
-.B4wqww5541b.
-BB4wwww5541bb
-BB4wwww5541bb
+@ claw_l.shardling back 1 10
+wc.w.
+.wcwc
+.wcwc
+.wwcc
+.ccBB
+..bb.
 
-@ torso.glazier side 6 11
-mmm........
-mum........
-mum........
-mum........
-mumB44B11b.
-mumB4ww51b.
-mumB4ww51b.
-mumB4ww51b.
-mum44ww51b.
-mmm44ww51bb
-..B44ww511b
+@ claw_r.shardling side 16 12
+..w....
+..w..w.
+..w.wc.
+.wwwwc.
+.wcwcBB
+wwwwccB
+.cccBBb
+..BBBb.
 
-@ torso.glazier back 6 11
-mmmmmmmmmmmmm
-muwwwwmwccBBm
-muwwwwmuccBBm
-muwwwwmuccBBm
-muwwwwmuccBBm
-muwwwwmuccBBm
-muwwwwmuccBBm
-muwwwwmuccBBm
-muwwwwmuccBBm
-mmmmmmmmmmmmm
-BB4444BB111bb
+@ claw_l.shardling side 18 11
+.c.wc
+wcww.
+wBwc.
+wwcc.
+ccBB.
+.bb..
 
-@ weapon.glazier front 3 1
-..z..
-.zzz.
-zwzYq
-zzYYq
-YYYqr
-.qqr.
-..3..
-..3..
-..3..
-..3..
-..3..
-..3..
-..3..
-..3..
-..3..
-..3..
-..3..
-..3..
-..3..
-..3..
-..1..
+@ head.sunfallgolem front 6 1
+.....zzz.....
+.....zzz.....
+...zzzzYz5...
+..zzzzzzzzz..
+.zzzzzzzzzz5.
+zzzzzzYzz5z54
+zzzzppYppz554
+zzzzpwYwpz544
+zzzzpwYwyY444
+5zzzpwYzyY443
+555zyyYyyY443
+.5zzYYYYY443.
+YzYYzYYzYYzYY
+YYYYYYYYYYYYY
+.....333.....
 
-@ weapon.glazier side 11 1
-..z..
-.zzz.
-zwzYq
-zzYYq
-YYYqr
-.qqr.
-..3..
-..3..
-..3..
-..3..
-..3..
-..3..
-..3..
-..3..
-..3..
-..3..
-..3..
-..3..
-..3..
-..3..
-..1..
+@ head.sunfallgolem side 6 1
+.....zzz......
+.....zzz......
+...zzzzYz5....
+..zzzzzzzzz...
+.zzzzzzzzzzz..
+zzzzzzzzzzzpz.
+zzzzzzzzzzppp.
+zzzzzzzzzzpwwY
+zzzzyzz5zzpwwY
+5zzYYYz55zpwz.
+555z55554zyyy.
+.55555z44YYYY.
+YzYYzYYzYYzYY.
+YYYYYYYYYYYYY.
+.....333......
 
-@ weapon.glazier back 17 1
-..z..
-.zzz.
-zwzYq
-zzYYq
-YYYqr
-.qqr.
-..3..
-..3..
-..3..
-..3..
-..3..
-..3..
-..3..
-..3..
-..3..
-..3..
-..3..
-..3..
-..3..
-..3..
-..1..
+@ head.sunfallgolem back 6 1
+.....zzz.....
+.....zzz.....
+...zzzzYz5...
+..zzzvvpzz5..
+.zzzzvvpzz5z.
+zzzzzvvpz5z54
+zzzzzvvpY5554
+zzzzzzPzYz544
+zzzzzzYY55444
+5zzzz5555z443
+555z555544443
+.55555544443.
+YzYYzYYzYYzYY
+YYYYYYYYYYYYY
+.....333.....
 
-@ body.hushhound front 7 9
-....555....
-..5555554..
-.55wwww544.
-.55wwww544.
-55wwwww5433
-55wwww55432
-455w5554332
-.445554432.
-..4444332..
-...33322...
+@ torso.sunfallgolem front 3 12
+.zzz...........zzz.
+zzzzz.........zzzzz
+zzzzzzzzz55544zzzzz
+zzzzYzzzz55544zzzzY
+.zzYYYYYYpYYYYYzzY.
+..55zzzzpzp544433..
+..55zzzzppy544433..
+..55zzzzzy5544433..
+..YYYYYYYYYYYYYYY..
 
-@ head.hushhound front 8 2
-4.......5
-5.......4
-54.....54
-54wwww553
-543www553
-442www442
-wwwwww554
-wKKww5KK4
-5wwwwww43
-.5wwwww3.
-..wwwww..
-..www55..
+@ torso.sunfallgolem side 5 12
+.......z.....
+.....zzzzz...
+55vpzzzzzz433
+55vpzzzzzY433
+55vpYzzzYYYYY
+55vpzzz554433
+55vpzzz554433
+55vpzzz554433
+55vpYYYYYYYYY
 
-@ body.hushhound back 7 7
-.......4...
-......52...
-....555....
-..5555454..
-.555522544.
-.555525544.
-55555254433
-55555244432
-45554244332
-.444423332.
-..4432332..
-...33322...
+@ torso.sunfallgolem back 3 12
+.zzz...........zzz.
+zzzzz.........zzzzz
+zzzzzv555vvPPpzzzzz
+zzzzYv555vvPPpzzzzY
+.zzYYpppppppppYzzY.
+..55zv555vvPPp433..
+..55zv555vvPPp433..
+..55zv555vvPPp433..
+..YYYv555vvPPpYYY..
 
-@ head.hushhound back 8 2
-4.......5
-5.......4
-54.....54
-54wwww553
-543www553
-442www442
-wwwwww554
-wwwww5544
-5w5555443
-.5555443.
-..44443..
+@ weapon.sunfallgolem front 1 1
+....v....
+...vyv...
+...vvP...
+.vvvvvvP.
+.PPPPPPp.
+....5....
+....5....
+....5....
+....5....
+....5....
+....5....
+....5....
+....5....
+....5....
+....5....
+5v..5..5v
+vv..5..5P
+.5v.5.5v.
+.v55555P.
+..5vvvv..
+....P....
 
-@ body.hushhound side 1 8
-5.................
-.4.........wwwww..
-.44....555wwwwww5.
-..53555555wwwww554
-..4455555wwwwww554
-...455555wwwww5544
-...5525252ww555543
-...442424255554443
-....3242424544443.
-.......333224433..
+@ weapon.sunfallgolem side 8 1
+....v....
+...vyv...
+...vvP...
+.vvvvvvP.
+.PPPPPPp.
+....5....
+....5....
+....5....
+....5....
+....5....
+....5....
+....5....
+....5....
+....5....
+....5....
+5v..5..5v
+vv..5..5P
+.5v.5.5v.
+.v55555P.
+..5vvvv..
+....P....
 
-@ head.hushhound side 13 2
-5...3.....
-.4..4.....
-.5.54.....
-.5454.....
-.5454w5...
-.44w3w55..
-.wwwwKK5..
-.wwwwwww54
-.5w5wwww55
-.555wwww55
-..44ww5...
+@ weapon.sunfallgolem back 15 1
+....v....
+...vyv...
+...vvP...
+.vvvvvvP.
+.PPPPPPp.
+....5....
+....5....
+....5....
+....5....
+....5....
+....5....
+....5....
+....5....
+....5....
+....5....
+5v..5..5v
+vv..5..5P
+.5v.5.5v.
+.v55555P.
+..5vvvv..
+....P....
 
-@ head.standstill front 7 3
-...55555...
-.555555544.
-5hgghgghggh
-5ggggggg2g3
-44444443232
-.444433322.
-.522352223.
-.522554223.
-.444454332.
-.444443332.
-..3322222..
-...33222...
+@ strike.sunfallgolem side 0 10
+............5.....
+...........5v555..
+............Pvv55v
+...............P5v
+................5v
+..............555v
+5555555555555v555v
+vPPPPPPPpp.....P5v
+................5v
+..............555v
+............555vv.
+...........5vvP...
 
-@ head.standstill side 7 3
-...55555...
-.555555544.
-5hgghgghggh
-5ggggggggg3
-44442443332
-.444233322.
-.5532222422
-.5552444322
-.4442443325
-.444443332.
-..3333322..
-...33222...
-
-@ head.standstill back 7 3
-...55555...
-.555555544.
-5hgghgghggh
-5ggggggggg3
-44444443332
-.444433322.
-.553322243.
-.555544433.
-.444444332.
-.444443332.
-..3333322..
-...33222...
-
-@ torso.standstill front 6 15
-.5w55g343322.
-.gw254233322.
-.5w25g423322.
-55ww25442322.
-55www2544232.
-5wwww2g54423.
-5wwwww5544433
-
-@ torso.standstill side 8 15
-.5wgg332.
-.ww25432.
-.ww25422.
-5www2423.
-5www5223.
-gwww5243.
-5www55g43
-
-@ torso.standstill back 6 15
-.5w55g343322.
-.gw254233322.
-.5w25g423322.
-55ww25442322.
-55www2544232.
-5wwww2g54423.
-5wwwww5544433
-
-@ weapon.standstill front 1 3
-....5
-...5a
-..54a
-..53a
-.54.a
-.53.a
-.5..a
-55..a
-55..a
-55..a
-45..a
-.5..a
-.54.a
-.45.a
-..54a
-..45a
-...4a
-....4
-
-@ weapon.standstill side 9 3
-....5
-...5a
-..54a
-..53a
-.54.a
-.53.a
-.5..a
-55..a
-55..a
-55..a
-45..a
-.5..a
-.54.a
-.45.a
-..54a
-..45a
-...4a
-....4
-
-@ weapon.standstill back 19 3
-5....
-a5...
-a54..
-a45..
-a.54.
-a.45.
-a..5.
-a..54
-a..54
-a..54
-a..52
-a..5.
-a.54.
-a.53.
-a54..
-a53..
-a3...
-4....
-
-@ head.shusher front 7 1
-....www....
-...www55...
-...ww554...
-.www443w55.
-wwwwwww5554
-wwwwww55543
-.555555444.
-.4YY544YY3.
-.Yw1y3Y1wY.
-.Y1KywY1Ky.
-.wyySSSyye.
-.SSSSSEEEe.
-..SSrSrEe..
-...EESee...
-.....S.....
-
-@ head.shusher side 7 1
-....www....
-...www55...
-...ww554...
-.www443w55.
-wwwwwww5554
-wwwwww55543
-.555555444.
-.4555444YY.
-.ww44333Y1Y
-.wwwwwSSY1y
-.wwwSSSSyy.
-.SSSSSEEEe.
-..SSEEEEerr
-...EEEee...
-
-@ head.shusher back 7 1
-....www....
-...www55...
-...ww554...
-.www4w3w55.
-wwwwwwww554
-wwwwwwww543
-.wwwwww554.
-.wwwwww554.
-.wwww55544.
-.555555443.
-.555554433.
-.S4444433e.
-..SSE3EEe..
-...EEEee...
-
-@ torso.shusher front 6 15
-.wwwwwwwwwww.
-.FssssYFffKK.
-.FssssYFfw1b.
-.FssssYFf1b1.
-FFssssYFfb1bK
-FsssssYFF1b1K
-FsssssFFFfffK
-
-@ torso.shusher side 8 15
-.wwwwwww.
-.FssFffK.
-.FssFFfK.
-.sssFFfK.
-FsssFFffK
-FsssFFffK
-FsssFFffK
-
-@ torso.shusher back 6 15
-.wwwwwwwwwww.
-.FssssFFffKK.
-.FssssFFfffK.
-.FssssFFfffK.
-FFssssFFfffKK
-FsssssFFFffKK
-FsssssFFFfffK
-
-@ weapon.shusher front 2 4
-..zzY..
-..YYy..
-..zYy..
-..zYy..
-.YzYyn.
-.YzYyn.
-.zzYyy.
-YzzYyyn
-YzzYYyn
-nnwwwn.
-..w54..
-...j...
-...j...
-...j...
-...j...
-...j...
-...j...
-...m...
-
-@ weapon.shusher side 10 4
-..zzY..
-..YYy..
-..zYy..
-..zYy..
-.YzYyn.
-.YzYyn.
-.zzYyy.
-YzzYyyn
-YzzYYyn
-nnwwwn.
-..w54..
-...j...
-...j...
-...j...
-...j...
-...j...
-...j...
-...m...
-
-@ weapon.shusher back 16 4
-..zzY..
-..YYy..
-..zYy..
-..zYy..
-.YzYyn.
-.YzYyn.
-.zzYyy.
-YzzYyyn
-YzzYYyn
-nnwwwn.
-..w54..
-...j...
-...j...
-...j...
-...j...
-...j...
-...j...
-...m...
-
-@ head.longshadow front 7 1
-.....p.....
-...pppKp...
-..ppppKKp..
-.pppppKKKK.
-PpppppppKK.
-PpppppppKKK
-PpwYYppwYYK
-PpYYYppYYYK
-PpppppKKKKK
-PpppKKKKKK.
-.KKKKKKKKK.
-..KKKKKKK..
-...KKKKK...
-
-@ head.longshadow side 7 1
-.....p.....
-...pppKp...
-..ppppKKp..
-.pppppKKKK.
-PpppppppKK.
-PpppppppKKK
-PpppppppYwY
-PppppppKYYY
-PpppppKKKKK
-PpppKKKKKK.
-.KKKKKKKKK.
-..KKKKKKK..
-...KKKKK...
-
-@ head.longshadow back 7 1
-.....p.....
-...pppKp...
-..ppppKKp..
-.pppppKKKK.
-PpppppppKK.
-PpppppppKKK
-PpppppppKKK
-PppppppKKKK
-PpppppKKKKK
-PpppKKKKKK.
-.KKKKKKKKK.
-..KKKKKKK..
-...KKKKK...
-
-@ torso.longshadow front 4 12
-.KKpppppKKKKKKpp.
-.vpppppppKKKKKKK.
-.vpppppvvvKKKKKK.
-.ppppppvEPKKKKKK.
-KppppppvvPKKKKKKK
-KppppppPPpKKKKKKK
-vppppppppKKKKKKKK
-vppPppPppPKKPKKPK
-PppPppPppPKKPKKPK
-PppPppPppPKKPKKPK
-
-@ torso.longshadow side 6 12
-.KppppKKKKpp.
-.vpppppKKKKK.
-.vpppppKKKKK.
-.ppppppKKKKK.
-KppppppKKKKKK
-KppppppKKKKKK
-vppppppKKKKKK
-vppPppPKKPKKP
-PppPppPKKPKKP
-PppPppPKKPKKP
-
-@ torso.longshadow back 4 12
-.KKpppppKKKKKKpp.
-.vpppppppKKKKKKK.
-.vpppppppKKKKKKK.
-.ppppppppKKKKKKK.
-KppppppppKKKKKKKK
-KppppppppKKKKKKKK
-vppppppppKKKKKKKK
-vppPppPppPKKPKKPK
-PppPppPppPKKPKKPK
-PppPppPppPKKPKKPK
-
-@ weapon.longshadow front 1 1
-....w.
-...wEv
-.wwEP.
-wEv.1.
-v...1.
-....1.
-....1.
-....1.
-....1.
-....1.
-....1.
-....1.
-....1.
-....1.
-....1.
-....1.
-....1.
-....1.
-....1.
-....1.
-....p.
-
-@ weapon.longshadow side 12 1
-.w......
-wEww....
-.vEEw...
-.1.vEww.
-.1....Ew
-.1......
-.1......
-.1......
-.1......
-.1......
-.1......
-.1......
-.1......
-.1......
-.1......
-.1......
-.1......
-.1......
-.1......
-.1......
-.p......
-
-@ weapon.longshadow back 18 1
-.w....
-wEw...
-.EEwE.
-.1.EEE
-.1...E
-.1....
-.1....
-.1....
-.1....
-.1....
-.1....
-.1....
-.1....
-.1....
-.1....
-.1....
-.1....
-.1....
-.1....
-.1....
-.p....
-
-@ strike.longshadow side 2 15
-...........ww...
-11111111111wEE..
-ppppKKK....EEE..
-............EEE.
-.............EwE
-.............wEv
-............wv..
-
-@ strike.longshadow front 5 6
-1p......
-1p......
-11......
-.1......
-.1......
-.1p.....
-.1p.....
-.1p.....
-..1.....
-..1.....
-..1K....
-..www...
-..EEww..
-...vEEwE
-.......E
+@ strike.sunfallgolem front 2 6
+...5v.......
+...5v.......
+...5v.......
+....v.......
+....5.......
+....5P......
+....5v......
+....5v......
+....5v....5v
+5v...v....5P
+5v...5...55P
+v5v..5P..5v.
+.5v..5v..5v.
+.v55555555P.
+..55555555v.
+..vvvvvvvP..

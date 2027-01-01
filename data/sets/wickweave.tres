@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="GearSetData" format=3]
+
+[ext_resource type="Script" path="res://src/items/equipment/set_bonus.gd" id="1_4idsr"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="2_2qofe"]
+[ext_resource type="Script" path="res://src/items/equipment/gear_set_data.gd" id="3_8qcek"]
+
+[sub_resource type="Resource" id="Resource_brutc"]
+script = ExtResource("2_2qofe")
+stat = &"max_mp"
+flat = 58.0
+
+[sub_resource type="Resource" id="Resource_rnigs"]
+script = ExtResource("2_2qofe")
+stat = &"power"
+percent = 0.06
+
+[sub_resource type="Resource" id="Resource_mqxc2"]
+script = ExtResource("1_4idsr")
+modifiers = Array[ExtResource("2_2qofe")]([SubResource("Resource_brutc"), SubResource("Resource_rnigs")])
+
+[sub_resource type="Resource" id="Resource_dke24"]
+script = ExtResource("2_2qofe")
+stat = &"max_hp"
+flat = 34.0
+
+[sub_resource type="Resource" id="Resource_w5nm3"]
+script = ExtResource("1_4idsr")
+pieces = 4
+modifiers = Array[ExtResource("2_2qofe")]([SubResource("Resource_dke24")])
+specials = Dictionary[StringName, float]({
+&"charged_power": 0.18,
+&"skill_cooldown": -0.18
+})
+text = "Skills are ready 18% sooner and charged attacks hit 18% harder."
+
+[resource]
+script = ExtResource("3_8qcek")
+id = &"wickweave"
+display_name = "Wickweave"
+pieces = Array[StringName]([&"wickweave_cowl", &"wickweave_mantle", &"wickweave_robe", &"wickweave_leggings", &"wickweave_slippers"])
+bonuses = Array[ExtResource("1_4idsr")]([SubResource("Resource_mqxc2"), SubResource("Resource_w5nm3")])

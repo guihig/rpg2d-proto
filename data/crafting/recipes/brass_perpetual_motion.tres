@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_hptu4"]
+[ext_resource type="Resource" path="res://data/items/obdurite_bar.tres" id="2_t3fiy"]
+[ext_resource type="Resource" path="res://data/items/mainspring.tres" id="3_7eiwj"]
+[ext_resource type="Resource" path="res://data/items/spinel.tres" id="4_658bh"]
+[ext_resource type="Resource" path="res://data/items/perpetual_motion.tres" id="5_gboo6"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_6hvgw"]
+
+[sub_resource type="Resource" id="Resource_tr302"]
+script = ExtResource("1_hptu4")
+item = ExtResource("2_t3fiy")
+count = 4
+
+[sub_resource type="Resource" id="Resource_uppqx"]
+script = ExtResource("1_hptu4")
+item = ExtResource("3_7eiwj")
+
+[sub_resource type="Resource" id="Resource_p8bw7"]
+script = ExtResource("1_hptu4")
+item = ExtResource("4_658bh")
+
+[resource]
+script = ExtResource("6_6hvgw")
+id = &"brass_perpetual_motion"
+output = ExtResource("5_gboo6")
+ingredients = Array[ExtResource("1_hptu4")]([SubResource("Resource_tr302"), SubResource("Resource_uppqx"), SubResource("Resource_p8bw7")])
+gold_cost = 4400
+skill_level = 34
+xp = 4600

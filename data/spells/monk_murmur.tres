@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="SpellData" format=3]
+
+[ext_resource type="Resource" path="res://data/patterns/monk_murmur.tres" id="1_n0h8d"]
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="2_yrtlv"]
+
+[resource]
+script = ExtResource("2_yrtlv")
+id = &"monk_murmur"
+display_name = "Murmur"
+cast_time = 1.0
+pattern = ExtResource("1_n0h8d")
+power = 2.2
+density = 1.35

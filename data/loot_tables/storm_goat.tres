@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="LootTable" format=3]
+
+[ext_resource type="Script" path="res://src/items/loot_entry.gd" id="1_jkey8"]
+[ext_resource type="Resource" path="res://data/loot_tables/potions_giant.tres" id="2_1328t"]
+[ext_resource type="Resource" path="res://data/loot_tables/gear_brass.tres" id="3_mk5c7"]
+[ext_resource type="Resource" path="res://data/items/stormcap.tres" id="4_ylpd3"]
+[ext_resource type="Script" path="res://src/items/loot_table.gd" id="5_fnnca"]
+
+[sub_resource type="Resource" id="Resource_jaubj"]
+script = ExtResource("1_jkey8")
+sub_table = ExtResource("2_1328t")
+weight = 3
+
+[sub_resource type="Resource" id="Resource_r0s2b"]
+script = ExtResource("1_jkey8")
+sub_table = ExtResource("3_mk5c7")
+weight = 3
+
+[sub_resource type="Resource" id="Resource_i4x16"]
+script = ExtResource("1_jkey8")
+item = ExtResource("4_ylpd3")
+max_count = 2
+
+[resource]
+script = ExtResource("5_fnnca")
+nothing_weight = 12
+entries = Array[ExtResource("1_jkey8")]([SubResource("Resource_jaubj"), SubResource("Resource_r0s2b"), SubResource("Resource_i4x16")])

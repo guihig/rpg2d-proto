@@ -14,6 +14,7 @@ const FLICKER: float = 0.09
 const SEEK_RANGE: float = 70.0
 const SEEK_ARC: float = 0.9
 const SEEK_EVERY: float = 0.08
+const STURDY_RING: Color = Color(0.08, 0.02, 0.1, 0.85)
 
 var velocity: Vector2 = Vector2.ZERO
 var active: bool = false
@@ -21,6 +22,19 @@ var pool: ProjectilePool
 var look: StringName = ProjectileLooks.FALLBACK
 ## Radians per second it turns toward the closest foe ahead.
 var homing: float = 0.0
+## Flight shaped by a boss pattern (BulletPattern "Flight"): speed change per
+## second within min..max, a turn toward `chase` after `turn_left` seconds, a
+## ring of `burst_count` when its life runs out.
+var accel: float = 0.0
+var min_speed: float = 0.0
+var max_speed: float = INF
+var turn_left: float = -1.0
+var turn_speed: float = 0.0
+var chase: Node2D
+var burst_count: int = 0
+var burst_speed: float = 0.0
+## Swings don't cut it (ProjectilePool.cut).
+var sturdy: bool = false
 
 var _life: float = 0.0
 var _pierce_left: int = 0
@@ -28,6 +42,8 @@ var _age: float = 0.0
 var _frame: int = 0
 var _seek_left: float = 0.0
 var _prey: Node2D
+## Where it is going even while standing still.
+var _heading: Vector2 = Vector2.RIGHT
 
 
 func _ready() -> void:
@@ -56,6 +72,15 @@ func launch(
 	damage_type = DamageCalc.MAGIC
 	knockback_force = 60.0
 	homing = 0.0
+	accel = 0.0
+	min_speed = 0.0
+	max_speed = INF
+	turn_left = -1.0
+	chase = null
+	burst_count = 0
+	sturdy = false
+	armor_share = 1.0
+	_heading = p_velocity.normalized() if p_velocity != Vector2.ZERO else Vector2.RIGHT
 	_age = 0.0
 	_frame = 0
 	_seek_left = 0.0
@@ -95,7 +120,20 @@ func dress(pattern: BulletPattern) -> void:
 	damage_type = DamageCalc.MAGIC if ProjectileLooks.is_magic(look) else DamageCalc.PHYSICAL
 	knockback_force = pattern.knockback
 	homing = deg_to_rad(pattern.homing)
+	sturdy = pattern.sturdy
 	queue_redraw()
+
+
+## Takes the pattern's flight: speed change, a turn toward `target`, a burst.
+func shape_flight(pattern: BulletPattern, target: Node2D) -> void:
+	accel = pattern.accel
+	min_speed = pattern.min_speed
+	max_speed = pattern.max_speed
+	turn_left = pattern.retarget_after if pattern.retarget_after > 0.0 else -1.0
+	turn_speed = pattern.retarget_speed
+	chase = target
+	burst_count = pattern.burst_count
+	burst_speed = pattern.burst_speed
 
 
 ## Returns the projectile to the pool. Safe to call more than once.
@@ -116,12 +154,15 @@ func park() -> void:
 	stats = null
 	source_node = null
 	bonuses = null
+	chase = null
 	deactivate()
 
 
 func _physics_process(delta: float) -> void:
 	if homing > 0.0:
 		_bend(delta)
+	if accel != 0.0 or turn_left >= 0.0:
+		_steer(delta)
 	position += velocity * delta
 	_life -= delta
 	_age += delta
@@ -131,7 +172,45 @@ func _physics_process(delta: float) -> void:
 		queue_redraw()
 	if _life <= 0.0:
 		_leave_mark(false)
+		if burst_count > 0:
+			_burst()
 		recycle()
+
+
+func _steer(delta: float) -> void:
+	if velocity != Vector2.ZERO:
+		_heading = velocity.normalized()
+	var speed: float = clampf(velocity.length() + accel * delta, min_speed, max_speed)
+	if turn_left >= 0.0:
+		turn_left -= delta
+		if turn_left < 0.0:
+			if is_instance_valid(chase) and chase.global_position != global_position:
+				_heading = (chase.global_position - global_position).normalized()
+			speed = turn_speed
+			accel = 0.0
+			queue_redraw()
+	velocity = _heading * speed
+
+
+## Its life ran out: it breaks into a ring of the same shot.
+func _burst() -> void:
+	if pool == null:
+		return
+	var start: float = _heading.angle() + PI / burst_count
+	for i: int in burst_count:
+		var dir: Vector2 = Vector2.from_angle(start + TAU * i / burst_count)
+		var shard: Projectile = pool.spawn(
+			global_position, dir * burst_speed, team, base_damage, collision_mask, 2.4
+		)
+		if shard == null:
+			return
+		shard.power = power
+		shard.look = look
+		shard.damage_type = damage_type
+		shard.knockback_force = knockback_force
+		shard.sturdy = sturdy
+		shard.armor_share = armor_share
+		shard.configure_source(source_node, stats, attack_stat, skill, 0)
 
 
 func _bend(delta: float) -> void:
@@ -202,3 +281,5 @@ func _draw() -> void:
 			SHEET, Rect2(-cell / 2.0 + Vector2(0, HEIGHT), cell), region, SHADOW
 		)
 	draw_texture_rect_region(SHEET, Rect2(-cell / 2.0, cell), region)
+	if sturdy:
+		draw_arc(Vector2.ZERO, 5.5, 0.0, TAU, 16, STURDY_RING, 1.5)

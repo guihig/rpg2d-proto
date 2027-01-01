@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ZoneData" format=3]
+
+[ext_resource type="Script" path="res://src/world/overworld/zone_data.gd" id="1_xnd05"]
+
+[resource]
+script = ExtResource("1_xnd05")
+id = &"smokeflats"
+display_name = "The Smokeflats"
+hearts = PackedVector3Array(40, -48, 36, 84, -62, 34, 14, -68, 22)
+label = Vector2i(64, -76)
+level_min = 28
+level_max = 31
+tint = Color(0.8, 0.78, 0.76, 1)
+fog = 0.34

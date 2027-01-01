@@ -1,0 +1,43 @@
+# Kitewharf and the Kite Isles: a harbor in the sky, kites going up on the turf, wind in
+# the ropes
+bpm 104
+beats 3
+room 0.45 0.3
+play I A B A C B
+voice pick harp vol=-12 pan=-0.2 oct=3
+voice low bass vol=-13 oct=2
+voice pad strings vol=-21 pan=0.2 fold=d3
+voice lead flute vol=-11 pan=0.15 echo=0.25
+voice call ocarina vol=-17 pan=-0.1 echo=0.3
+voice drums kit vol=-21
+
+part I
+chords D | G | D | A
+pick@1 ~ 1 5 8
+low@3 ~ 1
+drums@1 T! - t | T - - | T! - t | T - r
+
+part A
+chords D | G | Bm | A | D | G | Em | A
+pick@1 ~ 1 5 8
+low@3 ~ 1
+pad@3 ~ 1+3+5
+lead a4 d5 f#5 | g5*2 b5 | f#5 d5 b4 | a4*3 | a4 d5 f#5 | b5*2 g5 | e5 f#5 g5 | e5*3
+drums@1 T! - t | T - t | T! - t | T - r
+
+part B
+chords G | D | Em | Bm | G | D | E | A
+pick@1 ~ 1 3 5
+low@3 ~ 1
+pad@3 ~ 1+3+5
+call g4*3 | f#4*3 | e4*3 | f#4*3 | g4*3 | a4*3 | g#4*3 | a4*3
+lead -*3 | d5 e5 f#5 | g5*3 | -*3 | -*3 | f#5 a5 d6 | b5 a5 g#5 | a5*3
+drums@1 T! - t | T - t | T! - t | T t r
+
+part C
+chords Bm | F#m | G | A | Bm | G | Em | A
+pick@1 ~ 1 5 8
+low@3 ~ 1
+pad@3 ~ 1+3+5
+lead b5*2 a5 | f#5*3 | g5 b5 d6 | c#6*3 | d6 b5 f#5 | g5 d5 b4 | e5 g5 b5 | a5*3
+drums@1 T! - - | T - - | T! - - | T - r

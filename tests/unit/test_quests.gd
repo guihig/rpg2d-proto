@@ -42,9 +42,8 @@ func test_all_quests_are_valid() -> void:
 						or world_text.contains('id = &"%s"' % objective.target)
 						or ItemDB.get_item(objective.target.trim_prefix("own_")) is CampKitData
 						or objective.target in _homestead_places()
-						or objective.target == LampPost.PLACE
 					),
-					"place %s is a zone, a landmark or something to do" % objective.target
+					"place %s is a zone or landmark" % objective.target
 				)
 			elif objective.kind == QuestObjective.Kind.CRAFT:
 				assert_not_null(ItemDB.get_item(objective.target), "craft target exists")

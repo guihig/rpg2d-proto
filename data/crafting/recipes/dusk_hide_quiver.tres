@@ -1,20 +1,19 @@
 [gd_resource type="Resource" script_class="RecipeData" format=3]
 
 [ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_offw1"]
-[ext_resource type="Resource" path="res://data/items/motheaten_hide.tres" id="2_cdxpb"]
-[ext_resource type="Resource" path="res://data/items/spider_silk.tres" id="3_10oip"]
+[ext_resource type="Resource" path="res://data/items/pale_stag_hide.tres" id="2_cdxpb"]
+[ext_resource type="Resource" path="res://data/items/moth_silk.tres" id="3_10oip"]
 [ext_resource type="Resource" path="res://data/items/hide_quiver.tres" id="4_0pato"]
 [ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="5_jxc48"]
 
 [sub_resource type="Resource" id="Resource_u2f8x"]
 script = ExtResource("1_offw1")
 item = ExtResource("2_cdxpb")
-count = 2
 
 [sub_resource type="Resource" id="Resource_koljy"]
 script = ExtResource("1_offw1")
 item = ExtResource("3_10oip")
-count = 3
+count = 2
 
 [resource]
 script = ExtResource("5_jxc48")

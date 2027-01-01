@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_hwv0j"]
+[ext_resource type="Resource" path="res://data/items/gristle_hide.tres" id="2_lkqm8"]
+[ext_resource type="Resource" path="res://data/items/ram_fleece.tres" id="3_y1sh5"]
+[ext_resource type="Resource" path="res://data/items/giant_bone.tres" id="4_2oxp7"]
+[ext_resource type="Resource" path="res://data/items/fleecewalker_mantle.tres" id="5_owgrm"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_mqdnl"]
+
+[sub_resource type="Resource" id="Resource_1g05t"]
+script = ExtResource("1_hwv0j")
+item = ExtResource("2_lkqm8")
+count = 4
+
+[sub_resource type="Resource" id="Resource_wp1dg"]
+script = ExtResource("1_hwv0j")
+item = ExtResource("3_y1sh5")
+count = 2
+
+[sub_resource type="Resource" id="Resource_6uam5"]
+script = ExtResource("1_hwv0j")
+item = ExtResource("4_2oxp7")
+count = 3
+
+[resource]
+script = ExtResource("6_mqdnl")
+id = &"giant_fleecewalker_mantle"
+output = ExtResource("5_owgrm")
+ingredients = Array[ExtResource("1_hwv0j")]([SubResource("Resource_1g05t"), SubResource("Resource_wp1dg"), SubResource("Resource_6uam5")])
+gold_cost = 3000
+skill = &"leatherworking"
+skill_level = 33
+xp = 3600

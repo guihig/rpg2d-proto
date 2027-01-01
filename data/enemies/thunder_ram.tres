@@ -1,0 +1,92 @@
+[gd_resource type="Resource" script_class="BossData" format=3]
+
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="1_ecw36"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_ou3tk"]
+[ext_resource type="Resource" path="res://data/patterns/ram_horns.tres" id="3_xbor1"]
+[ext_resource type="Resource" path="res://data/patterns/sig_thunder_ram_leap.tres" id="3_y1p5u"]
+[ext_resource type="Resource" path="res://data/patterns/sig_thunder_ram_lines.tres" id="4_nb6id"]
+[ext_resource type="Resource" path="res://data/loot_tables/thunder_ram.tres" id="4_y1p5u"]
+[ext_resource type="Resource" path="res://data/patterns/sig_thunder_ram_volley.tres" id="5_fq58a"]
+[ext_resource type="Resource" path="res://data/patterns/ram_thunder.tres" id="5_nb6id"]
+[ext_resource type="Script" path="res://src/entities/enemies/boss/boss_data.gd" id="6_fq58a"]
+[ext_resource type="Resource" path="res://data/patterns/ram_rumble.tres" id="7_dl708"]
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="8_o5kn0"]
+
+[sub_resource type="Resource" id="Resource_dl708"]
+script = ExtResource("1_ecw36")
+id = &"thunder_ram_leap"
+display_name = "Butt"
+kind = 3
+cast_time = 0.7
+interruptible = false
+
+[sub_resource type="Resource" id="Resource_o5kn0"]
+script = ExtResource("1_ecw36")
+id = &"thunder_ram_lines"
+display_name = "Forked Horns"
+kind = 3
+cast_time = 0.7
+interruptible = false
+
+[sub_resource type="Resource" id="Resource_frkdc"]
+script = ExtResource("1_ecw36")
+id = &"thunder_ram_volley"
+display_name = "Hailstones"
+kind = 3
+cast_time = 0.7
+interruptible = false
+
+[sub_resource type="Resource" id="Resource_obhog"]
+script = ExtResource("8_o5kn0")
+max_hp = 84100
+attack = 25
+defense = 22
+move_speed = 42.0
+crit_chance = 0.0
+
+[resource]
+script = ExtResource("6_fq58a")
+title = "The Thunder Ram"
+phase_thresholds = PackedFloat32Array(0.66, 0.33)
+phase_attacks = Array[PackedStringArray]([PackedStringArray("fan", "leap", "spiral", "ring"), PackedStringArray("spiral", "leap", "fan", "lines", "hazard", "ring", "fan"), PackedStringArray("fan", "leap", "spiral", "lines", "hazard", "volley", "charge", "ring", "spiral")])
+phase_cooldowns = PackedFloat32Array(0.936, 0.792, 0.648)
+phase_speed_bonus = PackedFloat32Array(0, 0.2, 0.4)
+casts = Dictionary[StringName, ExtResource("1_ecw36")]({
+&"leap": SubResource("Resource_dl708"),
+&"lines": SubResource("Resource_o5kn0"),
+&"volley": SubResource("Resource_frkdc")
+})
+combo = PackedInt32Array(1, 2, 3)
+strafe = PackedFloat32Array(0, 0.45, 0.6)
+last_stand_below = 0.15
+armor_share = 0.5
+fan_pattern = ExtResource("3_xbor1")
+ring_pattern = ExtResource("5_nb6id")
+spiral_pattern = ExtResource("7_dl708")
+extra_patterns = Dictionary[StringName, ExtResource("2_ou3tk")]({
+&"leap": ExtResource("3_y1p5u"),
+&"lines": ExtResource("4_nb6id"),
+&"volley": ExtResource("5_fq58a")
+})
+slam_radius = 48.0
+slam_damage = 39
+charge_speed = 300.0
+charge_damage = 39
+hazard_count = 5
+hazard_radius = 22.0
+hazard_lasts = 1.6
+hazard_damage = 23
+hazard_spread = 80.0
+hazard_tint = Color(0.86, 0.96, 1, 1)
+hazard_region = Rect2(352, 3152, 32, 32)
+id = &"thunder_ram"
+display_name = "The Thunder Ram"
+stats = SubResource("Resource_obhog")
+xp = 2980
+skill_xp_scale = 0.25
+level = 42
+loot_table = ExtResource("4_y1p5u")
+gold_min = 300
+gold_max = 500
+aggro_range = 400.0
+leash_range = 9999.0

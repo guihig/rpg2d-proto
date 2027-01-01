@@ -67,7 +67,8 @@ func test_a_ship_opens_the_chart_of_this_harbor() -> void:
 	(world.get_node(^"World/Ferry") as Ferry).travel()
 	assert_true(chart.is_open())
 	assert_eq(
-		chart.ports(), [MID, Lands.HOME, &"russet_marches", &"undertide"] as Array[StringName]
+		chart.ports(),
+		[MID, Lands.HOME, &"russet_marches", &"undertide", &"skyfold"] as Array[StringName]
 	)
 	assert_false(chart.sail(AMBER), "you are already there")
 	chart.close()
@@ -121,7 +122,7 @@ func test_midwater_has_what_a_city_needs() -> void:
 		for recipe: RecipeData in screen.book.recipes:
 			assert_false(made.has(recipe.output.id), "%s is listed once" % recipe.output.id)
 			made[recipe.output.id] = true
-		for town: String in ["haven", "amber", "skerry", "maw", "marches", "rime", "tide", "dusk"]:
+		for town: String in ["haven", "amber", "skerry", "maw", "marches", "rime", "tide"]:
 			var book: RecipeBook = load(
 				"res://data/crafting/%s_%s.tres" % [town, bench_name.to_lower()]
 			)
@@ -141,7 +142,6 @@ func test_quest_places_exist_in_the_lands_they_name() -> void:
 		world.free()
 	found.append_array(
 		[
-			&"lit_lamp",
 			&"own_tent_kit",
 			&"own_camp_kit",
 			&"own_plot",

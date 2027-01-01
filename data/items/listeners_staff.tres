@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_vn3h5"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_p2br5"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_ips27"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_4srh8"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xux7v"]
+atlas = ExtResource("2_p2br5")
+region = Rect2(80, 6480, 16, 16)
+
+[sub_resource type="Resource" id="Resource_xsben"]
+script = ExtResource("3_ips27")
+stat = &"magic"
+flat = 71.0
+
+[sub_resource type="Resource" id="Resource_tnuiv"]
+script = ExtResource("3_ips27")
+stat = &"max_mp"
+flat = 52.0
+
+[sub_resource type="Resource" id="Resource_jhovq"]
+script = ExtResource("3_ips27")
+stat = &"max_hp"
+flat = 42.0
+
+[resource]
+script = ExtResource("4_4srh8")
+weapon_type = &"staff"
+modifiers = Array[ExtResource("3_ips27")]([SubResource("Resource_xsben"), SubResource("Resource_tnuiv"), SubResource("Resource_jhovq")])
+affix_pool = ExtResource("1_vn3h5")
+tier = 5
+dropped_by = "the Last Thought"
+id = &"listeners_staff"
+display_name = "Listener's Staff"
+icon = SubResource("AtlasTexture_xux7v")
+rarity = 3
+value = 750
+description = "Tap the bone with it and listen. Then tap whatever is in the way, harder."

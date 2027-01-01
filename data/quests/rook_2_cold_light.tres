@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_ewao6"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_iyov3"]
+[ext_resource type="Resource" path="res://data/items/wickwater.tres" id="3_j6ttx"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="4_t5jvt"]
+
+[sub_resource type="Resource" id="Resource_t1lfd"]
+script = ExtResource("1_ewao6")
+kind = 2
+target = &"cold_light"
+label = "Visit the Cold Light"
+
+[resource]
+script = ExtResource("4_t5jvt")
+id = &"rook_2_cold_light"
+title = "The Cold Light"
+giver = "Lamplighter Rook"
+objectives = Array[ExtResource("1_ewao6")]([SubResource("Resource_t1lfd")])
+requires = Array[StringName]([&"rook_1_lamps"])
+offer_lines = PackedStringArray("There\'s a lighthouse on the south shore. Old Gwil keeps it. Keeps it dark, I mean.", "He climbs up every evening and trims the wick. Nothing to light it with.", "Take him this. It\'s a bit of the Kept Flame. Don\'t let it go out on the way.")
+reminder_lines = PackedStringArray("South along the shore, to the Cold Light.")
+complete_lines = PackedStringArray("He lit it? He... It\'s lit. You can see it from here. Look. You can see it from here.")
+reward_gold = 800
+reward_xp = 2700
+reward_items = Array[ExtResource("2_iyov3")]([ExtResource("3_j6ttx")])
+reward_gear_tier = 4

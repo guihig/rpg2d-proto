@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="GearSetData" format=3]
+
+[ext_resource type="Script" path="res://src/items/equipment/set_bonus.gd" id="1_1n6xn"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="2_rr3b5"]
+[ext_resource type="Script" path="res://src/items/equipment/gear_set_data.gd" id="3_lm18g"]
+
+[sub_resource type="Resource" id="Resource_0eik0"]
+script = ExtResource("2_rr3b5")
+stat = &"max_hp"
+flat = 58.0
+
+[sub_resource type="Resource" id="Resource_nwhww"]
+script = ExtResource("2_rr3b5")
+stat = &"defense"
+flat = 15.0
+
+[sub_resource type="Resource" id="Resource_223ny"]
+script = ExtResource("1_1n6xn")
+modifiers = Array[ExtResource("2_rr3b5")]([SubResource("Resource_0eik0"), SubResource("Resource_nwhww")])
+
+[sub_resource type="Resource" id="Resource_gygud"]
+script = ExtResource("2_rr3b5")
+stat = &"attack"
+percent = 0.08
+
+[sub_resource type="Resource" id="Resource_7u772"]
+script = ExtResource("1_1n6xn")
+pieces = 3
+modifiers = Array[ExtResource("2_rr3b5")]([SubResource("Resource_gygud")])
+specials = Dictionary[StringName, float]({
+&"damage_taken": -0.08,
+&"heal_on_kill": 0.02
+})
+text = "You take 8% less damage and kills heal 2% of your health."
+
+[resource]
+script = ExtResource("3_lm18g")
+id = &"lampwarden"
+display_name = "Lampwarden"
+pieces = Array[StringName]([&"lampwarden_helm", &"lampwarden_pauldrons", &"lampwarden_plate", &"lampwarden_boots"])
+bonuses = Array[ExtResource("1_1n6xn")]([SubResource("Resource_223ny"), SubResource("Resource_7u772")])

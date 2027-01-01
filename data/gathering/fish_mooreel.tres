@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="FishingData" format=3]
+
+[ext_resource type="Resource" path="res://data/items/delvers_pack.tres" id="1_joxlu"]
+[ext_resource type="Resource" path="res://data/items/spinel.tres" id="2_sqr0m"]
+[ext_resource type="Resource" path="res://data/items/moor_eel.tres" id="3_n3nrh"]
+[ext_resource type="Script" path="res://src/items/fishing/fish_kind.gd" id="4_m5jb6"]
+[ext_resource type="Script" path="res://src/items/fishing/fishing_data.gd" id="5_mh8bn"]
+
+[resource]
+script = ExtResource("5_mh8bn")
+fight_chance = 0.25
+strength = 2.5
+gold = Vector2i(150, 290)
+bag = ExtResource("1_joxlu")
+id = &"fish_mooreel"
+display_name = "Moor Eel"
+verb = "Fish"
+item = ExtResource("3_n3nrh")
+max_yield = 1
+skill = &"fishing"
+skill_level = 31
+xp = 560
+tool = &"rod"
+gem = ExtResource("2_sqr0m")

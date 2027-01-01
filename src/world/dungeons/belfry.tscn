@@ -71,7 +71,7 @@ region = Rect2(128, 240, 64, 16)
 
 [node name="Belfry" type="Node2D"]
 script = ExtResource("dungeon")
-title = "The Drowned Belfry"
+title = "Drowned Belfry"
 enter_flag = &"reached_belfry"
 exit_spawn = &"FromBelfry"
 dungeon_id = &"belfry"
@@ -1278,6 +1278,16 @@ frames = 1
 glow_radius = 34
 glow_tint = Color(0.75, 0.55000001192093, 1.0, 1)
 glow_height = 8.0
+
+[node name="CoralLamp162" type="Node2D" parent="World"]
+position = Vector2(216, 477)
+script = ExtResource("prop")
+region = Rect2(224, 2576, 16, 32)
+solid = Vector2(9, 5)
+frames = 1
+glow_radius = 76
+glow_tint = Color(0.40000000596046, 1.0, 0.87999999523163, 1)
+glow_height = 22.0
 
 [node name="Banner1" type="Sprite2D" parent="World"]
 z_index = -1

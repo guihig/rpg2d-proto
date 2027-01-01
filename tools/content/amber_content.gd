@@ -256,9 +256,9 @@ const MATERIALS: Array[Array] = [
 ]
 ## [id, name, icon, rarity, value, heal]
 const POTIONS: Array[Array] = [
-	[&"brine_tonic", "Brine Tonic", Vector2i(15, 97), 2, 80, 115],
-	[&"palmheart_cordial", "Palmheart Cordial", Vector2i(0, 98), 3, 110, 145],
-	[&"noonfire_elixir", "Noonfire Elixir", Vector2i(1, 98), 3, 160, 190],
+	[&"brine_tonic", "Brine Tonic", Vector2i(15, 97), 2, 80, 75],
+	[&"palmheart_cordial", "Palmheart Cordial", Vector2i(0, 98), 3, 110, 80],
+	[&"noonfire_elixir", "Noonfire Elixir", Vector2i(1, 98), 3, 160, 90],
 ]
 const PICKED: Vector2i = Vector2i(11, 30)
 ## [id, name, verb, item, herbalism level, xp, node cell, respawn s]. One herb per

@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_j8rpy"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_lkbjm"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_21xup"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_0brb0"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_n5mfk"]
+atlas = ExtResource("2_lkbjm")
+region = Rect2(48, 3056, 16, 16)
+
+[sub_resource type="Resource" id="Resource_mf57t"]
+script = ExtResource("3_21xup")
+stat = &"defense"
+flat = 40.0
+
+[sub_resource type="Resource" id="Resource_nghbd"]
+script = ExtResource("3_21xup")
+stat = &"max_hp"
+flat = 46.0
+
+[resource]
+script = ExtResource("4_0brb0")
+slot = 7
+modifiers = Array[ExtResource("3_21xup")]([SubResource("Resource_mf57t"), SubResource("Resource_nghbd")])
+affix_pool = ExtResource("1_j8rpy")
+look = &"skyforged_legplates"
+tier = 5
+id = &"skyforged_legplates"
+display_name = "Skyforged Legplates"
+icon = SubResource("AtlasTexture_n5mfk")
+rarity = 3
+value = 750
+description = "Lighter than leather. Harder than anything on the ground."

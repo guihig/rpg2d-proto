@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_ig1fw"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_pk2s7"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_xl6pl"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_lsi3t"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_oonh3"]
+atlas = ExtResource("2_pk2s7")
+region = Rect2(320, 7616, 16, 16)
+
+[sub_resource type="Resource" id="Resource_a2i0e"]
+script = ExtResource("3_xl6pl")
+stat = &"defense"
+flat = 25.0
+
+[sub_resource type="Resource" id="Resource_ngnnj"]
+script = ExtResource("3_xl6pl")
+stat = &"attack"
+flat = 8.0
+
+[sub_resource type="Resource" id="Resource_sdj2j"]
+script = ExtResource("3_xl6pl")
+stat = &"move_speed"
+percent = 0.062
+
+[resource]
+script = ExtResource("4_lsi3t")
+slot = 8
+modifiers = Array[ExtResource("3_xl6pl")]([SubResource("Resource_a2i0e"), SubResource("Resource_ngnnj"), SubResource("Resource_sdj2j")])
+affix_pool = ExtResource("1_ig1fw")
+look = &"cloudstrider_boots"
+tier = 6
+id = &"cloudstrider_boots"
+display_name = "Cloudstrider Boots"
+icon = SubResource("AtlasTexture_oonh3")
+rarity = 2
+value = 360
+description = "Light enough that a cloud would hold you, nearly."

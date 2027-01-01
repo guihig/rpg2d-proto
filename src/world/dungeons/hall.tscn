@@ -89,7 +89,7 @@ region = Rect2(128, 240, 64, 16)
 
 [node name="Hall" type="Node2D"]
 script = ExtResource("dungeon")
-title = "The Crownless Hall"
+title = "Crownless Hall"
 enter_flag = &"reached_hall"
 exit_spawn = &"FromHall"
 dungeon_id = &"hall"
@@ -1106,6 +1106,86 @@ frames = 1
 glow_radius = 34
 glow_tint = Color(1.0, 0.75, 0.44999998807907, 1)
 glow_height = 8.0
+
+[node name="HallLamp146" type="Node2D" parent="World"]
+position = Vector2(312, 797)
+script = ExtResource("prop")
+region = Rect2(224, 4640, 16, 32)
+solid = Vector2(9, 5)
+frames = 1
+glow_radius = 78
+glow_tint = Color(1.0, 0.75, 0.44999998807907, 1)
+glow_height = 24.0
+
+[node name="HallLamp147" type="Node2D" parent="World"]
+position = Vector2(600, 637)
+script = ExtResource("prop")
+region = Rect2(224, 4640, 16, 32)
+solid = Vector2(9, 5)
+frames = 1
+glow_radius = 78
+glow_tint = Color(1.0, 0.75, 0.44999998807907, 1)
+glow_height = 24.0
+
+[node name="HallLamp148" type="Node2D" parent="World"]
+position = Vector2(600, 813)
+script = ExtResource("prop")
+region = Rect2(224, 4640, 16, 32)
+solid = Vector2(9, 5)
+frames = 1
+glow_radius = 78
+glow_tint = Color(1.0, 0.75, 0.44999998807907, 1)
+glow_height = 24.0
+
+[node name="HallLamp149" type="Node2D" parent="World"]
+position = Vector2(632, 989)
+script = ExtResource("prop")
+region = Rect2(224, 4640, 16, 32)
+solid = Vector2(9, 5)
+frames = 1
+glow_radius = 78
+glow_tint = Color(1.0, 0.75, 0.44999998807907, 1)
+glow_height = 24.0
+
+[node name="HallLamp150" type="Node2D" parent="World"]
+position = Vector2(1656, 909)
+script = ExtResource("prop")
+region = Rect2(224, 4640, 16, 32)
+solid = Vector2(9, 5)
+frames = 1
+glow_radius = 78
+glow_tint = Color(1.0, 0.75, 0.44999998807907, 1)
+glow_height = 24.0
+
+[node name="HallLamp151" type="Node2D" parent="World"]
+position = Vector2(1736, 413)
+script = ExtResource("prop")
+region = Rect2(224, 4640, 16, 32)
+solid = Vector2(9, 5)
+frames = 1
+glow_radius = 78
+glow_tint = Color(1.0, 0.75, 0.44999998807907, 1)
+glow_height = 24.0
+
+[node name="HallLamp152" type="Node2D" parent="World"]
+position = Vector2(2200, 1037)
+script = ExtResource("prop")
+region = Rect2(224, 4640, 16, 32)
+solid = Vector2(9, 5)
+frames = 1
+glow_radius = 78
+glow_tint = Color(1.0, 0.75, 0.44999998807907, 1)
+glow_height = 24.0
+
+[node name="HallLamp153" type="Node2D" parent="World"]
+position = Vector2(2248, 1213)
+script = ExtResource("prop")
+region = Rect2(224, 4640, 16, 32)
+solid = Vector2(9, 5)
+frames = 1
+glow_radius = 78
+glow_tint = Color(1.0, 0.75, 0.44999998807907, 1)
+glow_height = 24.0
 
 [node name="Banner1" type="Sprite2D" parent="World"]
 z_index = -1

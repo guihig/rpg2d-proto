@@ -1,0 +1,37 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Resource" path="res://data/loot_tables/dustmoth.tres" id="1_8kb0m"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_ykljr"]
+[ext_resource type="Script" path="res://src/entities/enemies/enemy_data.gd" id="3_8b6lg"]
+[ext_resource type="Resource" path="res://data/patterns/moth_dust.tres" id="3_ykljr"]
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="4_wekht"]
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="5_trgbq"]
+
+[sub_resource type="Resource" id="Resource_sprc8"]
+script = ExtResource("5_trgbq")
+max_hp = 800
+attack = 17
+defense = 9
+move_speed = 58.0
+crit_chance = 0.0
+
+[resource]
+script = ExtResource("3_8b6lg")
+id = &"dustmoth"
+display_name = "Dustmoth"
+roles = 2
+voice = &"critter"
+stats = SubResource("Resource_sprc8")
+xp = 107
+skill_xp_scale = 0.14
+level = 26
+loot_table = ExtResource("1_8kb0m")
+gold_min = 23
+gold_max = 44
+gold_chance = 0.45
+aggro_range = 165.0
+leash_range = 275.0
+attack_range = 148.0
+attack_cooldown = 1.5
+preferred_distance = 100.0
+patterns = Array[ExtResource("2_ykljr")]([ExtResource("3_ykljr")])

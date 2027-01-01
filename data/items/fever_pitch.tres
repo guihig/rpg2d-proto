@@ -1,0 +1,45 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_qasve"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_v8twj"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_1qubo"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_xln8j"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3psmx"]
+atlas = ExtResource("2_v8twj")
+region = Rect2(80, 6496, 16, 16)
+
+[sub_resource type="Resource" id="Resource_82uth"]
+script = ExtResource("3_1qubo")
+stat = &"magic"
+flat = 76.0
+
+[sub_resource type="Resource" id="Resource_0pdtv"]
+script = ExtResource("3_1qubo")
+stat = &"max_mp"
+flat = 71.0
+
+[sub_resource type="Resource" id="Resource_wx2p0"]
+script = ExtResource("3_1qubo")
+stat = &"crit_chance"
+flat = 0.05
+
+[resource]
+script = ExtResource("4_xln8j")
+weapon_type = &"staff"
+modifiers = Array[ExtResource("3_1qubo")]([SubResource("Resource_82uth"), SubResource("Resource_0pdtv"), SubResource("Resource_wx2p0")])
+affix_pool = ExtResource("1_qasve")
+made_for = &"mage"
+specials = Dictionary[StringName, float]({
+&"extra_shots": 1.0
+})
+power_text = "Your bolts come with one more."
+set_id = &"the_quiet_stars"
+tier = 5
+dropped_by = "the Stowaway"
+id = &"fever_pitch"
+display_name = "Fever Pitch"
+icon = SubResource("AtlasTexture_3psmx")
+rarity = 4
+value = 2000
+description = "A staff that runs hot. The hotter it gets, the brighter the spell."

@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_sf0b1"]
+[ext_resource type="Resource" path="res://data/items/zephyrite_bar.tres" id="2_5s5ov"]
+[ext_resource type="Resource" path="res://data/items/windglass.tres" id="3_2tt2s"]
+[ext_resource type="Resource" path="res://data/items/spinel.tres" id="4_rchuo"]
+[ext_resource type="Resource" path="res://data/items/weathercock.tres" id="5_pahdp"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_t74hh"]
+
+[sub_resource type="Resource" id="Resource_tlgyl"]
+script = ExtResource("1_sf0b1")
+item = ExtResource("2_5s5ov")
+count = 4
+
+[sub_resource type="Resource" id="Resource_scxx0"]
+script = ExtResource("1_sf0b1")
+item = ExtResource("3_2tt2s")
+
+[sub_resource type="Resource" id="Resource_2h1do"]
+script = ExtResource("1_sf0b1")
+item = ExtResource("4_rchuo")
+
+[resource]
+script = ExtResource("6_t74hh")
+id = &"sky_weathercock"
+output = ExtResource("5_pahdp")
+ingredients = Array[ExtResource("1_sf0b1")]([SubResource("Resource_tlgyl"), SubResource("Resource_scxx0"), SubResource("Resource_2h1do")])
+gold_cost = 8400
+skill_level = 46
+xp = 7600

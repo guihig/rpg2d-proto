@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_adj1a"]
+[ext_resource type="Resource" path="res://data/items/pulsefin.tres" id="2_chdqt"]
+[ext_resource type="Resource" path="res://data/items/heartroot.tres" id="3_2rcuy"]
+[ext_resource type="Resource" path="res://data/items/beans.tres" id="4_3n8mr"]
+[ext_resource type="Resource" path="res://data/items/heartpit_stew.tres" id="5_5nfdr"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_xacy7"]
+
+[sub_resource type="Resource" id="Resource_gikln"]
+script = ExtResource("1_adj1a")
+item = ExtResource("2_chdqt")
+
+[sub_resource type="Resource" id="Resource_ee1gb"]
+script = ExtResource("1_adj1a")
+item = ExtResource("3_2rcuy")
+
+[sub_resource type="Resource" id="Resource_qrr8v"]
+script = ExtResource("1_adj1a")
+item = ExtResource("4_3n8mr")
+
+[resource]
+script = ExtResource("6_xacy7")
+id = &"cook_heartpit_stew"
+output = ExtResource("5_5nfdr")
+ingredients = Array[ExtResource("1_adj1a")]([SubResource("Resource_gikln"), SubResource("Resource_ee1gb"), SubResource("Resource_qrr8v")])
+skill = &"cooking"
+skill_level = 38
+xp = 240

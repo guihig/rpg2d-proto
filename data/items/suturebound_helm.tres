@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_aqxrh"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_t78l3"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_5l3tr"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_vf8su"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pliws"]
+atlas = ExtResource("2_t78l3")
+region = Rect2(128, 4416, 16, 16)
+
+[sub_resource type="Resource" id="Resource_3h1l4"]
+script = ExtResource("3_5l3tr")
+stat = &"defense"
+flat = 44.0
+
+[sub_resource type="Resource" id="Resource_c82wl"]
+script = ExtResource("3_5l3tr")
+stat = &"max_hp"
+flat = 54.0
+
+[resource]
+script = ExtResource("4_vf8su")
+slot = 3
+modifiers = Array[ExtResource("3_5l3tr")]([SubResource("Resource_3h1l4"), SubResource("Resource_c82wl")])
+affix_pool = ExtResource("1_aqxrh")
+look = &"suturebound_helm"
+set_id = &"suturebound"
+tier = 5
+dropped_by = "the Old Grudge"
+id = &"suturebound_helm"
+display_name = "Suturebound Helm"
+icon = SubResource("AtlasTexture_pliws")
+rarity = 3
+value = 750
+description = "Skull plates grown shut along a seam. It thinks a little, on its own, when you sleep."

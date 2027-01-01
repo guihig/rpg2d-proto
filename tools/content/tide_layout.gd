@@ -504,7 +504,7 @@ const ENTRANCES: Array[Dictionary] = [
 		"scene": "res://src/world/dungeons/liner.tscn",
 		"spawn": "FromHub",
 		"outside": "FromLiner",
-		"title": "The Unsinkable",
+		"title": "Unsinkable",
 		"house": &"unsinkable",
 	},
 	{
@@ -513,7 +513,7 @@ const ENTRANCES: Array[Dictionary] = [
 		"scene": "res://src/world/dungeons/drain.tscn",
 		"spawn": "FromHub",
 		"outside": "FromDrain",
-		"title": "The Drain",
+		"title": "Drain",
 		"house": &"the_grate",
 	},
 ]
@@ -537,7 +537,7 @@ const LANDMARKS: Array[Dictionary] = [
 	{"id": &"old_mother", "cell": Vector2i(166, -43), "title": "Old Mother"},
 	{"id": &"keelover", "cell": Vector2i(46, 86), "title": "Keelover"},
 	{"id": &"standing_bow", "cell": Vector2i(22, 110), "title": "The Standing Bow"},
-	{"id": &"unsinkable", "cell": Vector2i(78, 107), "title": "The Unsinkable"},
+	{"id": &"unsinkable", "cell": Vector2i(78, 107), "title": "Unsinkable"},
 	{"id": &"plumb", "cell": Vector2i(148, 58), "title": "The Plumbline"},
 	{"id": &"the_grate", "cell": Vector2i(180, 100), "title": "The Grate"},
 ]
@@ -725,6 +725,11 @@ const GATHER: Array[Array] = [
 	[Vector2i(127, 120), &"tideiron_vein"],
 ]
 
+## The Long Trench's camps name their members short, to keep a camp on one line.
+const WARDEN: StringName = &"deepwarden"
+const SPEAKER: StringName = &"depthspeaker"
+const GULP: StringName = &"gulpjaw"
+const JELLY: StringName = &"lanternjelly"
 const CAMPS: Array[Dictionary] = [
 	# The Coral Steps (16–19).
 	{"cell": Vector2i(-3, 37), "members": [&"chimneycrab", &"chimneycrab"], "level": 16},
@@ -854,39 +859,27 @@ const CAMPS: Array[Dictionary] = [
 		"level": 26
 	},
 	# The Long Trench (26–29).
-	{"cell": Vector2i(125, 54), "members": [&"gulpjaw"], "level": 26},
-	{"cell": Vector2i(155, 28), "members": [&"gulpjaw"], "level": 26},
-	{"cell": Vector2i(167, 54), "members": [&"gulpjaw", &"gulpjaw"], "level": 26},
-	{"cell": Vector2i(126, 73), "members": [&"gulpjaw", &"gulpjaw"], "level": 26},
-	{"cell": Vector2i(108, 36), "members": [&"lanternjelly", &"gulpjaw"], "level": 27},
-	{"cell": Vector2i(154, 78), "members": [&"lanternjelly", &"gulpjaw"], "level": 27},
-	{"cell": Vector2i(170, 70), "members": [&"lanternjelly", &"lanternjelly"], "level": 27},
-	{"cell": Vector2i(173, 24), "members": [&"lanternjelly", &"lanternjelly"], "level": 27},
-	{"cell": Vector2i(110, 19), "members": [&"deepwarden"], "level": 27},
-	{"cell": Vector2i(186, 31), "members": [&"deepwarden"], "level": 27},
-	{"cell": Vector2i(192, 62), "members": [&"deepwarden", &"lanternjelly"], "level": 28},
-	{"cell": Vector2i(137, 105), "members": [&"deepwarden", &"lanternjelly"], "level": 28},
-	{"cell": Vector2i(166, 88), "members": [&"depthspeaker", &"gulpjaw"], "level": 28},
-	{"cell": Vector2i(200, 39), "members": [&"depthspeaker", &"gulpjaw"], "level": 28},
-	{"cell": Vector2i(194, 18), "members": [&"depthspeaker", &"lanternjelly"], "level": 28},
-	{"cell": Vector2i(160, 112), "members": [&"depthspeaker", &"lanternjelly"], "level": 28},
-	{"cell": Vector2i(205, 75), "members": [&"deepwarden", &"depthspeaker"], "level": 29},
-	{"cell": Vector2i(200, 98), "members": [&"deepwarden", &"depthspeaker"], "level": 29},
-	{
-		"cell": Vector2i(133, 124),
-		"members": [&"depthspeaker", &"gulpjaw", &"lanternjelly"],
-		"level": 29
-	},
-	{
-		"cell": Vector2i(181, 121),
-		"members": [&"depthspeaker", &"gulpjaw", &"lanternjelly"],
-		"level": 29
-	},
-	{
-		"cell": Vector2i(205, 110),
-		"members": [&"deepwarden", &"depthspeaker", &"gulpjaw"],
-		"level": 29
-	},
+	{"cell": Vector2i(125, 54), "members": [GULP], "level": 26},
+	{"cell": Vector2i(155, 28), "members": [GULP], "level": 26},
+	{"cell": Vector2i(167, 54), "members": [GULP, GULP, GULP], "level": 26},
+	{"cell": Vector2i(126, 73), "members": [GULP, GULP, GULP], "level": 26},
+	{"cell": Vector2i(108, 36), "members": [JELLY, GULP, JELLY], "level": 27},
+	{"cell": Vector2i(154, 78), "members": [JELLY, GULP, JELLY], "level": 27},
+	{"cell": Vector2i(170, 70), "members": [JELLY, JELLY, JELLY], "level": 27},
+	{"cell": Vector2i(173, 24), "members": [JELLY, JELLY, JELLY], "level": 27},
+	{"cell": Vector2i(110, 19), "members": [WARDEN], "level": 27},
+	{"cell": Vector2i(186, 31), "members": [WARDEN], "level": 27},
+	{"cell": Vector2i(192, 62), "members": [WARDEN, JELLY, WARDEN], "level": 28},
+	{"cell": Vector2i(137, 105), "members": [WARDEN, JELLY, WARDEN], "level": 28},
+	{"cell": Vector2i(166, 88), "members": [SPEAKER, GULP, SPEAKER], "level": 28},
+	{"cell": Vector2i(200, 39), "members": [SPEAKER, GULP, SPEAKER], "level": 28},
+	{"cell": Vector2i(194, 18), "members": [SPEAKER, JELLY, SPEAKER], "level": 28},
+	{"cell": Vector2i(160, 112), "members": [SPEAKER, JELLY, SPEAKER], "level": 28},
+	{"cell": Vector2i(205, 75), "members": [WARDEN, SPEAKER, WARDEN], "level": 29},
+	{"cell": Vector2i(200, 98), "members": [WARDEN, SPEAKER, WARDEN], "level": 29},
+	{"cell": Vector2i(133, 124), "members": [SPEAKER, GULP, JELLY], "level": 29},
+	{"cell": Vector2i(181, 121), "members": [SPEAKER, GULP, JELLY], "level": 29},
+	{"cell": Vector2i(205, 110), "members": [WARDEN, SPEAKER, GULP], "level": 29},
 	# Out at night only.
 	{
 		"cell": Vector2i(83, 0),

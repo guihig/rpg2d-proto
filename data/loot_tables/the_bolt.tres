@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="LootTable" format=3]
+
+[ext_resource type="Script" path="res://src/items/loot_entry.gd" id="1_cisf7"]
+[ext_resource type="Resource" path="res://data/items/rodguard_plate.tres" id="2_lyhek"]
+[ext_resource type="Resource" path="res://data/items/stormweave_robe.tres" id="3_js4sh"]
+[ext_resource type="Resource" path="res://data/items/catwalk_pike.tres" id="4_2mxn7"]
+[ext_resource type="Resource" path="res://data/items/loftkeeper_staff.tres" id="5_tap15"]
+[ext_resource type="Resource" path="res://data/items/bottled_wand.tres" id="6_tdwbc"]
+[ext_resource type="Script" path="res://src/items/loot_table.gd" id="7_0i2a1"]
+
+[sub_resource type="Resource" id="Resource_hduwq"]
+script = ExtResource("1_cisf7")
+item = ExtResource("2_lyhek")
+
+[sub_resource type="Resource" id="Resource_ufc03"]
+script = ExtResource("1_cisf7")
+item = ExtResource("3_js4sh")
+
+[sub_resource type="Resource" id="Resource_njqdj"]
+script = ExtResource("1_cisf7")
+item = ExtResource("4_2mxn7")
+
+[sub_resource type="Resource" id="Resource_j576t"]
+script = ExtResource("1_cisf7")
+item = ExtResource("5_tap15")
+
+[sub_resource type="Resource" id="Resource_jfsw8"]
+script = ExtResource("1_cisf7")
+item = ExtResource("6_tdwbc")
+
+[resource]
+script = ExtResource("7_0i2a1")
+personal = true
+entries = Array[ExtResource("1_cisf7")]([SubResource("Resource_hduwq"), SubResource("Resource_ufc03"), SubResource("Resource_njqdj"), SubResource("Resource_j576t"), SubResource("Resource_jfsw8")])

@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="GearSetData" format=3]
+
+[ext_resource type="Script" path="res://src/items/equipment/set_bonus.gd" id="1_37i1i"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="2_5yymc"]
+[ext_resource type="Script" path="res://src/items/equipment/gear_set_data.gd" id="3_yrjan"]
+
+[sub_resource type="Resource" id="Resource_qkrxp"]
+script = ExtResource("2_5yymc")
+stat = &"max_mp"
+flat = 68.0
+
+[sub_resource type="Resource" id="Resource_4ag5u"]
+script = ExtResource("2_5yymc")
+stat = &"max_hp"
+flat = 41.0
+
+[sub_resource type="Resource" id="Resource_k57qg"]
+script = ExtResource("1_37i1i")
+modifiers = Array[ExtResource("2_5yymc")]([SubResource("Resource_qkrxp"), SubResource("Resource_4ag5u")])
+
+[sub_resource type="Resource" id="Resource_drn8q"]
+script = ExtResource("2_5yymc")
+stat = &"power"
+percent = 0.12
+
+[sub_resource type="Resource" id="Resource_1f3k2"]
+script = ExtResource("1_37i1i")
+pieces = 3
+modifiers = Array[ExtResource("2_5yymc")]([SubResource("Resource_drn8q")])
+specials = Dictionary[StringName, float]({
+&"charge_time": -0.18,
+&"mana_regen": 0.15
+})
+text = "Charged attacks are ready 18% sooner and mana comes back 15% faster."
+
+[resource]
+script = ExtResource("3_yrjan")
+id = &"lullcloth"
+display_name = "Lullcloth"
+pieces = Array[StringName]([&"lullcloth_cowl", &"lullcloth_mantle", &"lullcloth_robe", &"lullcloth_slippers"])
+bonuses = Array[ExtResource("1_37i1i")]([SubResource("Resource_k57qg"), SubResource("Resource_1f3k2")])

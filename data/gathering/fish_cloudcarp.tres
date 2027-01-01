@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="FishingData" format=3]
+
+[ext_resource type="Resource" path="res://data/items/delvers_pack.tres" id="1_8f2ee"]
+[ext_resource type="Resource" path="res://data/items/spinel.tres" id="2_6gs1g"]
+[ext_resource type="Resource" path="res://data/items/cloud_carp.tres" id="3_04x05"]
+[ext_resource type="Script" path="res://src/items/fishing/fish_kind.gd" id="4_ukngn"]
+[ext_resource type="Script" path="res://src/items/fishing/fishing_data.gd" id="5_rxw7y"]
+
+[resource]
+script = ExtResource("5_rxw7y")
+fight_chance = 0.25
+strength = 3.3
+gold = Vector2i(170, 320)
+bag = ExtResource("1_8f2ee")
+id = &"fish_cloudcarp"
+display_name = "Cloud Carp"
+verb = "Fish"
+item = ExtResource("3_04x05")
+max_yield = 1
+skill = &"fishing"
+skill_level = 41
+xp = 960
+tool = &"rod"
+gem = ExtResource("2_6gs1g")

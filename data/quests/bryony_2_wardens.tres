@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_wtxhm"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_1vkmg"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="3_u57n8"]
+
+[sub_resource type="Resource" id="Resource_14tc0"]
+script = ExtResource("1_wtxhm")
+target = &"bloomwarden"
+count = 6
+label = "Bloomwardens"
+
+[resource]
+script = ExtResource("3_u57n8")
+id = &"bryony_2_wardens"
+title = "The Old Keepers"
+giver = "Gardener Bryony"
+objectives = Array[ExtResource("1_wtxhm")]([SubResource("Resource_14tc0")])
+requires = Array[StringName]([&"bryony_1_foxes"])
+offer_lines = PackedStringArray("The bloomwardens kept these gardens before us. They\'ve gone wild with them.", "They mend each other with pollen. Six of them, and stop the mending.")
+reminder_lines = PackedStringArray("Bloomwardens deep in the Cloud Gardens. They mend each other: break the cast.")
+complete_lines = PackedStringArray("They kept it well, once. We\'ll keep it now. I\'ll leave them a corner.")
+reward_gold = 2000
+reward_xp = 6600
+reward_gear_rarity = 3
+reward_gear_tier = 5

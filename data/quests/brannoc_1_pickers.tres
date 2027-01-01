@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_6bu1m"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_eqqio"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="3_yy2jq"]
+
+[sub_resource type="Resource" id="Resource_xbes4"]
+script = ExtResource("1_6bu1m")
+target = &"bonepicker"
+count = 8
+label = "Bonepickers sent off"
+
+[resource]
+script = ExtResource("3_yy2jq")
+id = &"brannoc_1_pickers"
+title = "Mind Your Manners"
+giver = "Harbormaster Brannoc"
+objectives = Array[ExtResource("1_6bu1m")]([SubResource("Resource_xbes4")])
+offer_lines = PackedStringArray("Welcome to Knucklebay. Wipe your feet; you\'re on somebody\'s hand.", "The bonepickers have started carving the knuckles by the quay. Our knuckles.", "Eight of them, north of town under the ribs. Ask them to stop. Firmly.")
+reminder_lines = PackedStringArray("Eight bonepickers in Ribgate, north of town. They swing slow and hit hard.")
+complete_lines = PackedStringArray("Eight. The carving\'s stopped. Hear that? That\'s the giant not minding. Lovely.")
+reward_gold = 880
+reward_xp = 3200
+reward_gear_rarity = 2
+reward_gear_tier = 4

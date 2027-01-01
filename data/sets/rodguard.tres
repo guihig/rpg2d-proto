@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="GearSetData" format=3]
+
+[ext_resource type="Script" path="res://src/items/equipment/set_bonus.gd" id="1_0oovh"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="2_fit6m"]
+[ext_resource type="Script" path="res://src/items/equipment/gear_set_data.gd" id="3_dcryl"]
+
+[sub_resource type="Resource" id="Resource_osi23"]
+script = ExtResource("2_fit6m")
+stat = &"max_hp"
+flat = 127.0
+
+[sub_resource type="Resource" id="Resource_xstqq"]
+script = ExtResource("2_fit6m")
+stat = &"defense"
+flat = 34.0
+
+[sub_resource type="Resource" id="Resource_6f58i"]
+script = ExtResource("1_0oovh")
+modifiers = Array[ExtResource("2_fit6m")]([SubResource("Resource_osi23"), SubResource("Resource_xstqq")])
+
+[sub_resource type="Resource" id="Resource_egdqy"]
+script = ExtResource("2_fit6m")
+stat = &"attack"
+percent = 0.12
+
+[sub_resource type="Resource" id="Resource_nsx8i"]
+script = ExtResource("1_0oovh")
+pieces = 3
+modifiers = Array[ExtResource("2_fit6m")]([SubResource("Resource_egdqy")])
+specials = Dictionary[StringName, float]({
+&"attack_speed": 0.08,
+&"damage_taken": -0.1
+})
+text = "You take 10% less damage and swing 8% faster."
+
+[resource]
+script = ExtResource("3_dcryl")
+id = &"rodguard"
+display_name = "Rodguard"
+pieces = Array[StringName]([&"rodguard_helm", &"rodguard_pauldrons", &"rodguard_plate", &"rodguard_boots"])
+bonuses = Array[ExtResource("1_0oovh")]([SubResource("Resource_6f58i"), SubResource("Resource_nsx8i")])

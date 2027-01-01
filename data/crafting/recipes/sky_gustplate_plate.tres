@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_h2h7a"]
+[ext_resource type="Resource" path="res://data/items/skyiron_bar.tres" id="2_mwfaq"]
+[ext_resource type="Resource" path="res://data/items/skystone.tres" id="3_cqm46"]
+[ext_resource type="Resource" path="res://data/items/obdurite_bar.tres" id="4_icxns"]
+[ext_resource type="Resource" path="res://data/items/gustplate_plate.tres" id="5_r2snn"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_2ugi3"]
+
+[sub_resource type="Resource" id="Resource_6n47a"]
+script = ExtResource("1_h2h7a")
+item = ExtResource("2_mwfaq")
+count = 3
+
+[sub_resource type="Resource" id="Resource_5f5dn"]
+script = ExtResource("1_h2h7a")
+item = ExtResource("3_cqm46")
+count = 4
+
+[sub_resource type="Resource" id="Resource_01rxi"]
+script = ExtResource("1_h2h7a")
+item = ExtResource("4_icxns")
+
+[resource]
+script = ExtResource("6_2ugi3")
+id = &"sky_gustplate_plate"
+output = ExtResource("5_r2snn")
+ingredients = Array[ExtResource("1_h2h7a")]([SubResource("Resource_6n47a"), SubResource("Resource_5f5dn"), SubResource("Resource_01rxi")])
+gold_cost = 5600
+skill_level = 40
+xp = 5800

@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="SeedData" format=3]
+
+[ext_resource type="Resource" path="res://data/items/mutecap.tres" id="1_q12bm"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_urnmm"]
+[ext_resource type="Script" path="res://src/home/garden/seed_data.gd" id="3_nyaii"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ul8fn"]
+atlas = ExtResource("2_urnmm")
+region = Rect2(112, 6432, 16, 16)
+
+[resource]
+script = ExtResource("3_nyaii")
+plant_name = "Mutecap"
+crop = ExtResource("1_q12bm")
+level = 30
+xp = 660
+hours = 24.0
+lands = Array[StringName]([&"duskmere"])
+only_there = true
+young = Rect2(240, 2864, 16, 16)
+ripe = Rect2(48, 6416, 16, 16)
+id = &"seed_mutecap"
+display_name = "Mutecap Spores"
+icon = SubResource("AtlasTexture_ul8fn")
+stack_size = 99
+value = 4

@@ -1,0 +1,50 @@
+# The armor of the Last Lantern worn (GearLooksLantern): three sets, a cloak, then the
+# legendaries. Format: see body.txt; "all" and "from=" as in gear_loot.txt.
+
+@ head_gear.beaconguard_helm all from=head_gear.boilerplate_helm swap=4n,3y,2Y,1K,qq,rY,RY
+
+@ shoulders.beaconguard_pauldrons all from=shoulders.iron_pauldrons swap=2n,3y,4Y,5z
+
+@ torso.beaconguard_plate all from=torso.squire_mail swap=3n,4y,5Y,2K,RY,qz,ry,Yz,zw
+
+@ head_gear.lampblack_hood all from=head_gear.shadow_hood swap=1K,21,32
+
+@ shoulders.lampblack_spaulders all from=shoulders.iron_pauldrons swap=2K,31,42,51
+
+@ torso.lampblack_jerkin all from=torso.leather_jerkin swap=jK,01,l2,nK,Yq
+
+@ head_gear.wickweave_cowl all from=head_gear.shadow_hood swap=1i,2a,3A
+
+@ mantle.wickweave_mantle all from=mantle.moss_mantle swap=hA,Ga,gi
+
+@ torso.wickweave_robe all from=torso.apprentice_robe swap=cA,Ba,bi,wc,5B,Yb,yb
+
+@ cloak.keepers_oilcloth all from=cloak.green_cloak swap=Gb,gK,hc
+
+@ mantle.keepers_oilcloth all from=mantle.green_cloak swap=hc,qY,Ry
+
+@ head_gear.dawnless_helm all from=head_gear.thawbreaker_helm swap=gK,G1,h2,H2,cY,uz,Bq,wz
+
+@ torso.dawnless_plate all from=torso.squire_mail swap=Rn,qy,ry,3r,4R,5q,Yz,zw
+
+@ torso.farsight_jerkin all from=torso.leather_jerkin swap=jb,0B,lc,nK,Yz
+
+@ cloak.beamcatcher_cloak all from=cloak.green_cloak swap=GY,gz,hw
+
+@ mantle.beamcatcher_cloak all from=mantle.green_cloak swap=hw,qy,Rn
+
+@ head_gear.lamplit_hat all from=head_gear.stillpoint_hat swap=bK,BK,cy,uY,wz
+
+@ torso.lamplit_robe all from=torso.apprentice_robe swap=cB,Bb,bK,wY,5z,Yw,yz
+
+@ head_gear.snuffer_cowl all from=head_gear.nameless_cowl swap=1K,21,3p,pK,Pp,vy,KK
+
+@ torso.snuffer_leathers all from=torso.shadow_leathers swap=1K,21,3p,PY,vz,zz
+
+@ head_gear.logbook_circlet all from=head_gear.namesake_circlet swap=aa,AA,ww
+
+@ torso.logbook_vestment all from=torso.spirit_robe swap=TA,ua,wy,5Y
+
+@ head_gear.ember_crown all from=head_gear.snowdrop_crown swap=gr,GR,hq,Hq,5Y,wz
+
+@ torso.ember_robe all from=torso.spirit_robe swap=TR,ur,wq,5Y

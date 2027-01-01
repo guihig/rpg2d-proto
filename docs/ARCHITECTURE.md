@@ -16,6 +16,7 @@
 | `SceneRouter` | Scene transitions (hub ↔ dungeon), loading screen, fade |
 | `Audio` | All sound: `play(id)`, `play_at(id, position)`, the volumes (`mix`), and the music and ambience that choose themselves (`scape`). See `AUDIO.md` |
 | `Fx` | Game feel: hitstop (game-time based), screen shake (via `ShakeCamera`), floating text |
+| `DebugConsole` | The cheat console (` or F1; `src/debug/`): pauses, runs `DebugCommands` (give, level, spawn, npc, quest, tp, land, dungeon, god…), Tab completion and history |
 
 ## Components (`src/core/components/`)
 `HealthComponent` (hp, max_hp, `damaged`, `died`) · `StatsComponent` (base from ClassData/EnemyData + equipment modifiers) · `Hitbox` (Area2D, deals `DamageInfo`) · `Hurtbox` (Area2D, receives it and forwards to Health) · `VelocityComponent` · `KnockbackComponent` · `LootDropComponent` (rolls a LootTable on `died`) · `SkillCasterComponent`

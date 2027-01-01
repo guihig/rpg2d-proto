@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_b011p"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_i8663"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_0ne3l"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_mdfab"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yukhu"]
+atlas = ExtResource("2_i8663")
+region = Rect2(160, 7600, 16, 16)
+
+[sub_resource type="Resource" id="Resource_cit6a"]
+script = ExtResource("3_0ne3l")
+stat = &"defense"
+flat = 8.0
+
+[sub_resource type="Resource" id="Resource_fhffe"]
+script = ExtResource("3_0ne3l")
+stat = &"max_hp"
+flat = 19.0
+
+[resource]
+script = ExtResource("4_mdfab")
+slot = 6
+modifiers = Array[ExtResource("3_0ne3l")]([SubResource("Resource_cit6a"), SubResource("Resource_fhffe")])
+affix_pool = ExtResource("1_b011p")
+look = &"soot_cloak"
+tier = 5
+id = &"soot_cloak"
+display_name = "Soot Cloak"
+icon = SubResource("AtlasTexture_yukhu")
+rarity = 1
+value = 100
+description = "Grey once. Now the color of the sky over the flats."

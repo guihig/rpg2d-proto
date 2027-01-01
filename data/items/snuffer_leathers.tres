@@ -1,0 +1,47 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_y85c0"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_sm4rj"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_85yfc"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_gtnpi"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fdeq6"]
+atlas = ExtResource("2_sm4rj")
+region = Rect2(112, 7344, 16, 16)
+
+[sub_resource type="Resource" id="Resource_45x7b"]
+script = ExtResource("3_85yfc")
+stat = &"defense"
+flat = 30.0
+
+[sub_resource type="Resource" id="Resource_f6kwk"]
+script = ExtResource("3_85yfc")
+stat = &"attack"
+flat = 14.0
+
+[sub_resource type="Resource" id="Resource_mycca"]
+script = ExtResource("3_85yfc")
+stat = &"crit_chance"
+flat = 0.07
+
+[resource]
+script = ExtResource("4_gtnpi")
+slot = 5
+modifiers = Array[ExtResource("3_85yfc")]([SubResource("Resource_45x7b"), SubResource("Resource_f6kwk"), SubResource("Resource_mycca")])
+affix_pool = ExtResource("1_y85c0")
+look = &"snuffer_leathers"
+made_for = &"rogue"
+specials = Dictionary[StringName, float]({
+&"close_foes": 0.1,
+&"dodge_cooldown": -0.24
+})
+power_text = "Dodges are ready 24% sooner and you deal 10% more damage to foes beside you."
+set_id = &"the_nameless_hour"
+tier = 4
+dropped_by = "the Last Flame"
+id = &"snuffer_leathers"
+display_name = "Snuffer Leathers"
+icon = SubResource("AtlasTexture_fdeq6")
+rarity = 4
+value = 1600
+description = "Black on black. The dark lets you walk through it as if you were family."

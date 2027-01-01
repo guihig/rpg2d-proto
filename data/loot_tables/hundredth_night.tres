@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="LootTable" format=3]
+
+[ext_resource type="Script" path="res://src/items/loot_entry.gd" id="1_mbavq"]
+[ext_resource type="Resource" path="res://data/items/evenguard_plate.tres" id="2_5drus"]
+[ext_resource type="Resource" path="res://data/items/nightloom_robe.tres" id="3_jrgi1"]
+[ext_resource type="Resource" path="res://data/items/evening_edge.tres" id="4_mx730"]
+[ext_resource type="Resource" path="res://data/items/night_totem.tres" id="5_dbb7d"]
+[ext_resource type="Script" path="res://src/items/loot_table.gd" id="6_bhefq"]
+
+[sub_resource type="Resource" id="Resource_wkty0"]
+script = ExtResource("1_mbavq")
+item = ExtResource("2_5drus")
+
+[sub_resource type="Resource" id="Resource_yky01"]
+script = ExtResource("1_mbavq")
+item = ExtResource("3_jrgi1")
+
+[sub_resource type="Resource" id="Resource_nwos2"]
+script = ExtResource("1_mbavq")
+item = ExtResource("4_mx730")
+
+[sub_resource type="Resource" id="Resource_afurg"]
+script = ExtResource("1_mbavq")
+item = ExtResource("5_dbb7d")
+
+[resource]
+script = ExtResource("6_bhefq")
+personal = true
+entries = Array[ExtResource("1_mbavq")]([SubResource("Resource_wkty0"), SubResource("Resource_yky01"), SubResource("Resource_nwos2"), SubResource("Resource_afurg")])

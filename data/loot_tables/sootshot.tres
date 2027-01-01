@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="LootTable" format=3]
+
+[ext_resource type="Script" path="res://src/items/loot_entry.gd" id="1_bdn4i"]
+[ext_resource type="Resource" path="res://data/loot_tables/potions_tide.tres" id="2_i6r6t"]
+[ext_resource type="Resource" path="res://data/loot_tables/gear_tide.tres" id="3_tkcv6"]
+[ext_resource type="Resource" path="res://data/items/sunsplinter.tres" id="4_eydwv"]
+[ext_resource type="Resource" path="res://data/items/lampwort.tres" id="5_lht7g"]
+[ext_resource type="Script" path="res://src/items/loot_table.gd" id="6_bmaoy"]
+
+[sub_resource type="Resource" id="Resource_wsxbq"]
+script = ExtResource("1_bdn4i")
+sub_table = ExtResource("2_i6r6t")
+weight = 3
+
+[sub_resource type="Resource" id="Resource_4u437"]
+script = ExtResource("1_bdn4i")
+sub_table = ExtResource("3_tkcv6")
+weight = 3
+
+[sub_resource type="Resource" id="Resource_wc27y"]
+script = ExtResource("1_bdn4i")
+item = ExtResource("4_eydwv")
+max_count = 2
+
+[sub_resource type="Resource" id="Resource_y82sf"]
+script = ExtResource("1_bdn4i")
+item = ExtResource("5_lht7g")
+max_count = 2
+
+[resource]
+script = ExtResource("6_bmaoy")
+nothing_weight = 13
+entries = Array[ExtResource("1_bdn4i")]([SubResource("Resource_wsxbq"), SubResource("Resource_4u437"), SubResource("Resource_wc27y"), SubResource("Resource_y82sf")])

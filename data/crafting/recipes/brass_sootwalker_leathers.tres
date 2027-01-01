@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_etgt6"]
+[ext_resource type="Resource" path="res://data/items/soot_hound_hide.tres" id="2_bq6ah"]
+[ext_resource type="Resource" path="res://data/items/galvan_bar.tres" id="3_1npfo"]
+[ext_resource type="Resource" path="res://data/items/sootwalker_leathers.tres" id="4_qyu47"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="5_1y8eb"]
+
+[sub_resource type="Resource" id="Resource_ckxjh"]
+script = ExtResource("1_etgt6")
+item = ExtResource("2_bq6ah")
+count = 5
+
+[sub_resource type="Resource" id="Resource_rwt10"]
+script = ExtResource("1_etgt6")
+item = ExtResource("3_1npfo")
+
+[resource]
+script = ExtResource("5_1y8eb")
+id = &"brass_sootwalker_leathers"
+output = ExtResource("4_qyu47")
+ingredients = Array[ExtResource("1_etgt6")]([SubResource("Resource_ckxjh"), SubResource("Resource_rwt10")])
+gold_cost = 2600
+skill = &"leatherworking"
+skill_level = 32
+xp = 3200

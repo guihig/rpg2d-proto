@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="GatherData" format=3]
+
+[ext_resource type="Resource" path="res://data/items/stormcap.tres" id="1_3uy6m"]
+[ext_resource type="Resource" path="res://data/items/seed_stormcap.tres" id="1_llfgw"]
+[ext_resource type="Script" path="res://src/items/gathering/gather_data.gd" id="2_llfgw"]
+
+[resource]
+script = ExtResource("2_llfgw")
+id = &"stormcap"
+display_name = "Stormcap"
+item = ExtResource("1_3uy6m")
+skill_level = 43
+xp = 1010
+gem = ExtResource("1_llfgw")
+gem_chance = 0.12
+region = Rect2(288, 2960, 16, 16)
+spent_region = Rect2(176, 480, 16, 16)

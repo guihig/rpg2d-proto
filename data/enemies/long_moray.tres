@@ -1,19 +1,46 @@
 [gd_resource type="Resource" script_class="BossData" format=3]
 
 [ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="1_dh728"]
-[ext_resource type="Resource" path="res://data/gathering/body_long_moray.tres" id="1_husl6"]
+[ext_resource type="Resource" path="res://data/gathering/body_long_moray.tres" id="1_dykor"]
 [ext_resource type="Resource" path="res://data/spells/long_moray_slam.tres" id="2_husl6"]
-[ext_resource type="Resource" path="res://data/patterns/moray_spit.tres" id="2_rtxvl"]
-[ext_resource type="Resource" path="res://data/loot_tables/long_moray.tres" id="3_husl6"]
-[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="4_6dchh"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_rtxvl"]
+[ext_resource type="Resource" path="res://data/patterns/moray_spit.tres" id="3_husl6"]
+[ext_resource type="Resource" path="res://data/loot_tables/long_moray.tres" id="4_6dchh"]
+[ext_resource type="Resource" path="res://data/patterns/sig_long_moray_volley.tres" id="4_rila0"]
+[ext_resource type="Resource" path="res://data/patterns/sig_long_moray_sweep.tres" id="5_dykor"]
 [ext_resource type="Resource" path="res://data/patterns/moray_coil.tres" id="5_rila0"]
+[ext_resource type="Resource" path="res://data/patterns/sig_long_moray_leap.tres" id="6_60mq7"]
 [ext_resource type="Script" path="res://src/entities/enemies/boss/boss_data.gd" id="6_dykor"]
 [ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="7_60mq7"]
+
+[sub_resource type="Resource" id="Resource_ctvsx"]
+script = ExtResource("1_dh728")
+id = &"long_moray_leap"
+display_name = "Lunge"
+kind = 3
+cast_time = 0.7
+interruptible = false
+
+[sub_resource type="Resource" id="Resource_7e1ri"]
+script = ExtResource("1_dh728")
+id = &"long_moray_sweep"
+display_name = "Eel Sweep"
+kind = 3
+cast_time = 0.7
+interruptible = false
+
+[sub_resource type="Resource" id="Resource_lyx65"]
+script = ExtResource("1_dh728")
+id = &"long_moray_volley"
+display_name = "Snap Volley"
+kind = 3
+cast_time = 0.7
+interruptible = false
 
 [sub_resource type="Resource" id="Resource_qnmos"]
 script = ExtResource("7_60mq7")
 max_hp = 7200
-attack = 6
+attack = 7
 defense = 7
 move_speed = 44.0
 crit_chance = 0.0
@@ -22,14 +49,26 @@ crit_chance = 0.0
 script = ExtResource("6_dykor")
 title = "The Long Moray"
 phase_thresholds = PackedFloat32Array(0.6, 0.3)
-phase_attacks = Array[PackedStringArray]([PackedStringArray("charge", "fan", "charge", "slam"), PackedStringArray("charge", "charge", "slam", "summon", "fan"), PackedStringArray("charge", "charge", "charge", "slam", "ring", "fan")])
-phase_cooldowns = PackedFloat32Array(1.25, 1, 0.8)
+phase_attacks = Array[PackedStringArray]([PackedStringArray("charge", "volley", "fan", "charge", "slam"), PackedStringArray("charge", "volley", "charge", "sweep", "slam", "summon", "fan"), PackedStringArray("charge", "volley", "charge", "sweep", "charge", "leap", "slam", "ring", "fan")])
+phase_cooldowns = PackedFloat32Array(0.9, 0.72, 0.57600003)
 phase_speed_bonus = PackedFloat32Array(0, 0.2, 0.4)
 casts = Dictionary[StringName, ExtResource("1_dh728")]({
-&"slam": ExtResource("2_husl6")
+&"leap": SubResource("Resource_ctvsx"),
+&"slam": ExtResource("2_husl6"),
+&"sweep": SubResource("Resource_7e1ri"),
+&"volley": SubResource("Resource_lyx65")
 })
-fan_pattern = ExtResource("2_rtxvl")
+combo = PackedInt32Array(1, 2, 3)
+strafe = PackedFloat32Array(0, 0.45, 0.6)
+last_stand_below = 0.15
+armor_share = 0.5
+fan_pattern = ExtResource("3_husl6")
 ring_pattern = ExtResource("5_rila0")
+extra_patterns = Dictionary[StringName, ExtResource("2_rtxvl")]({
+&"leap": ExtResource("6_60mq7"),
+&"sweep": ExtResource("5_dykor"),
+&"volley": ExtResource("4_rila0")
+})
 slam_radius = 44.0
 slam_damage = 17
 slam_windup = 0.75
@@ -40,15 +79,16 @@ charge_damage = 15
 summon_scene = "res://src/entities/enemies/gorge_leech.tscn"
 summon_count = 1
 max_adds = 2
+hit_scale = 0.7150000000000001
 id = &"long_moray"
 display_name = "The Long Moray"
 stats = SubResource("Resource_qnmos")
 xp = 420
 skill_xp_scale = 0.25
 level = 11
-loot_table = ExtResource("3_husl6")
+loot_table = ExtResource("4_6dchh")
 gold_min = 60
 gold_max = 110
-carcass = ExtResource("1_husl6")
+carcass = ExtResource("1_dykor")
 aggro_range = 400.0
 leash_range = 9999.0

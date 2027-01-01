@@ -10,7 +10,6 @@ const MAPS: Array[String] = [
 	"res://src/world/overworld/russet_marches.tscn",
 	"res://src/world/overworld/rimelands.tscn",
 	"res://src/world/overworld/undertide.tscn",
-	"res://src/world/overworld/duskmere.tscn",
 	"res://src/world/overworld/midwater.tscn",
 	"res://src/world/dungeons/cistern.tscn",
 ]

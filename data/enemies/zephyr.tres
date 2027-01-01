@@ -1,0 +1,37 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Resource" path="res://data/loot_tables/zephyr.tres" id="1_yl5as"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_cqk84"]
+[ext_resource type="Resource" path="res://data/patterns/zephyr_gust.tres" id="3_cqk84"]
+[ext_resource type="Script" path="res://src/entities/enemies/enemy_data.gd" id="3_pobow"]
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="4_qu4vq"]
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="5_dlfmt"]
+
+[sub_resource type="Resource" id="Resource_8bsvu"]
+script = ExtResource("5_dlfmt")
+max_hp = 2348
+attack = 40
+defense = 20
+move_speed = 48.0
+crit_chance = 0.0
+
+[resource]
+script = ExtResource("3_pobow")
+id = &"zephyr"
+display_name = "Zephyr"
+roles = 2
+voice = &"spirit"
+stats = SubResource("Resource_8bsvu")
+xp = 286
+skill_xp_scale = 0.08
+level = 47
+loot_table = ExtResource("1_yl5as")
+gold_min = 54
+gold_max = 94
+gold_chance = 0.5
+aggro_range = 165.0
+leash_range = 275.0
+attack_range = 140.0
+attack_cooldown = 1.8
+preferred_distance = 92.0
+patterns = Array[ExtResource("2_cqk84")]([ExtResource("3_cqk84")])

@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_salpk"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_vem5k"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_7yx4g"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_n5xtp"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ho785"]
+atlas = ExtResource("2_vem5k")
+region = Rect2(272, 7632, 16, 16)
+
+[sub_resource type="Resource" id="Resource_0hexv"]
+script = ExtResource("3_7yx4g")
+stat = &"defense"
+flat = 31.0
+
+[sub_resource type="Resource" id="Resource_x2kmo"]
+script = ExtResource("3_7yx4g")
+stat = &"attack"
+flat = 19.0
+
+[sub_resource type="Resource" id="Resource_6rp8r"]
+script = ExtResource("3_7yx4g")
+stat = &"crit_chance"
+flat = 0.031
+
+[resource]
+script = ExtResource("4_n5xtp")
+slot = 4
+modifiers = Array[ExtResource("3_7yx4g")]([SubResource("Resource_0hexv"), SubResource("Resource_x2kmo"), SubResource("Resource_6rp8r")])
+affix_pool = ExtResource("1_salpk")
+look = &"galewalker_spaulders"
+tier = 6
+id = &"galewalker_spaulders"
+display_name = "Galewalker Spaulders"
+icon = SubResource("AtlasTexture_ho785")
+rarity = 3
+value = 900
+description = "Stormgoat fleece over leather. The wind cannot find a way in."

@@ -39,8 +39,9 @@ func hitstop(duration: float, time_scale: float = 0.05) -> void:
 
 ## Adds trauma to the active camera if it supports it (ShakeCamera).
 func shake(trauma: float) -> void:
+	trauma *= Comfort.shake_scale()
 	var camera: Camera2D = get_viewport().get_camera_2d()
-	if camera != null and camera.has_method(&"add_trauma"):
+	if trauma > 0.0 and camera != null and camera.has_method(&"add_trauma"):
 		camera.call(&"add_trauma", trauma)
 
 

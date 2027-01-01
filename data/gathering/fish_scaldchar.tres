@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="FishingData" format=3]
+
+[ext_resource type="Resource" path="res://data/items/delvers_pack.tres" id="1_qgk3i"]
+[ext_resource type="Resource" path="res://data/items/spinel.tres" id="2_2616w"]
+[ext_resource type="Resource" path="res://data/items/scald_char.tres" id="3_674qu"]
+[ext_resource type="Script" path="res://src/items/fishing/fish_kind.gd" id="4_af28q"]
+[ext_resource type="Script" path="res://src/items/fishing/fishing_data.gd" id="5_015ky"]
+
+[resource]
+script = ExtResource("5_015ky")
+fight_chance = 1.0
+strength = 2.8
+big_yield = 1
+hot = true
+gold = Vector2i(130, 260)
+bag = ExtResource("1_qgk3i")
+id = &"fish_scaldchar"
+display_name = "Scald Char"
+verb = "Fish"
+item = ExtResource("3_674qu")
+max_yield = 1
+skill = &"fishing"
+skill_level = 34
+xp = 640
+tool = &"rod"
+gem = ExtResource("2_2616w")

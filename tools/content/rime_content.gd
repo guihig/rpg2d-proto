@@ -342,8 +342,8 @@ const MATERIALS: Array[Array] = [
 	[&"snowmaw_pelt", "Snowmaw Pelt", Vector2i(11, 313), 2, 72, "It fluffs up when you're rude."],
 ]
 const POTIONS: Array[Array] = [
-	[&"rimewine", "Rimewine", Vector2i(8, 313), 3, 200, 260],
-	[&"aurora_elixir", "Aurora Elixir", Vector2i(9, 313), 3, 270, 350],
+	[&"rimewine", "Rimewine", Vector2i(8, 313), 3, 200, 95],
+	[&"aurora_elixir", "Aurora Elixir", Vector2i(9, 313), 3, 270, 105],
 ]
 ## One herb per region, three levels of Herbalism apart.
 const NODES: Array[Array] = [

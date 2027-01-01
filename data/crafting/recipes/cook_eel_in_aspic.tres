@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://src/items/crafting/recipe_ingredient.gd" id="1_ctem2"]
+[ext_resource type="Resource" path="res://data/items/glass_eel.tres" id="2_l7vfs"]
+[ext_resource type="Resource" path="res://data/items/sunsplinter.tres" id="3_fihxs"]
+[ext_resource type="Resource" path="res://data/items/carrot.tres" id="4_huklm"]
+[ext_resource type="Resource" path="res://data/items/eel_in_aspic.tres" id="5_5i53u"]
+[ext_resource type="Script" path="res://src/items/crafting/recipe_data.gd" id="6_kqxp0"]
+
+[sub_resource type="Resource" id="Resource_jmn8y"]
+script = ExtResource("1_ctem2")
+item = ExtResource("2_l7vfs")
+
+[sub_resource type="Resource" id="Resource_hv5of"]
+script = ExtResource("1_ctem2")
+item = ExtResource("3_fihxs")
+
+[sub_resource type="Resource" id="Resource_as257"]
+script = ExtResource("1_ctem2")
+item = ExtResource("4_huklm")
+
+[resource]
+script = ExtResource("6_kqxp0")
+id = &"cook_eel_in_aspic"
+output = ExtResource("5_5i53u")
+ingredients = Array[ExtResource("1_ctem2")]([SubResource("Resource_jmn8y"), SubResource("Resource_hv5of"), SubResource("Resource_as257")])
+skill = &"cooking"
+skill_level = 30
+xp = 192

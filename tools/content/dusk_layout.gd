@@ -1,568 +1,505 @@
 extends RefCounted
-## The Duskmere's layout for tools/build_world.gd (docs/OPEN_WORLD.md, "Lands"): a land
-## without a sun, levels 22-33. The sun set here forty years ago and nobody came to light it
-## again (ZoneData.dark: the clock goes on, the day does not come). One land, a ring around
-## a great black lake, the Mere, whose stars are not in the sky. Same constants as
-## world_layout.gd, which explains them, and LAMPS. Wickwater is at (0, 0)-(33, 21) on the
-## eastern shore.
+## The Duskmere's layout for tools/build_world.gd (docs/OPEN_WORLD.md, "Lands"): levels
+## 22–33. One evening the sun went down and did not come up again. That was a long time
+## ago. What light there is, people make: the lamplighters of Lampwick keep a flame from
+## the last sunset and carry it out along the roads. Same constants as world_layout.gd,
+## which explains them. Lampwick is at (0, 0)–(33, 21) on the western shore.
 ##
-## Regions, around the ring: the Lanternless Shore (22-25), cold lamps along the road; the
-## Mothwood (25-28) in the north, under silk; the Shatterfields (28-31) in the west, where
-## the sky fell with the daylight still in it; the Quiet (30-33) in the south, where nobody
-## has moved for a while. It touches the shore again: the road there is short and unwise.
-## A causeway goes north from Hush to the last lighthouse, in the middle of the Mere.
+## Regions: the Lanternless Shore (22–25), black sand where the lamps stop; the Mothwood
+## (25–28) in the north, pale trees full of moths that still look for the light; the
+## Shatterfields (28–31) in the east, where the sun broke on the ground; the Quiet (30–32),
+## a grey moor in the far northeast where sound does not carry. Roads run from Lampwick
+## north to Silkhollow, east to Wickford and Glazemouth, and on into the Quiet to Hushby.
+## Camps and gathering spots were placed by .tmp/dusk1/gen_layout.py, by rule; move them
+## here by hand if they need it.
 
 const SEED: int = 97
 const MAP_PATH: String = "res://src/world/overworld/duskmere_map.tscn"
 const Folk = preload("res://tools/content/dusk_folk.gd")
-const TOWN: GDScript = preload("res://tools/content/wickwater_painter.gd")
+const TOWN: GDScript = preload("res://tools/content/lampwick_painter.gd")
 const SHOP: String = "res://data/shops/dusk_merchant.tres"
 const FORGE: String = "res://data/crafting/dusk_forge.tres"
 const CAULDRON: String = "res://data/crafting/dusk_cauldron.tres"
 const WORKBENCH: String = "res://data/crafting/dusk_workbench.tres"
-const GROUND: String = "Duskgrass"
+const GROUND: String = "Blacksand"
 const GROUND_ROW: int = 392
 const PLATEAU: int = 396
 const EARTH: Array[Vector2i] = [Vector2i(0, 4), Vector2i(1, 4)]
-const MOSSDIM_ROW: int = 393
+const MOTHMOSS_ROW: int = 393
 const GLASSDUST_ROW: int = 394
-const HUSHASH_ROW: int = 395
-const MOSSDIM_PLATEAU_ROW: int = 398
+const HUSHGRASS_ROW: int = 395
+const MOTHMOSS_PLATEAU_ROW: int = 398
 const GLASSDUST_PLATEAU_ROW: int = 399
-const HUSHASH_PLATEAU_ROW: int = 400
+const HUSHGRASS_PLATEAU_ROW: int = 400
 
-const LAMPWILLOW: StringName = &"lampwillow"
-const PALEBIRCH: StringName = &"palebirch"
-const SILKTREE: StringName = &"silktree"
-const SKYSHARD: StringName = &"skyshard"
-const STILLPOPLAR: StringName = &"stillpoplar"
-const DEADLAMP: StringName = &"deadlamp"
+const WICKTREE: StringName = &"wicktree"
+const LAMPSTALK: StringName = &"lampstalk"
+const MOTHTREE: StringName = &"mothtree"
+const SHARDSPIRE: StringName = &"shardspire"
+const HUSHWILLOW: StringName = &"hushwillow"
 const COCOON: StringName = &"cocoon"
-const GLOWCAP: StringName = &"glowcap"
-const SKYGLASS: StringName = &"skyglass"
-const STILLFOLK: StringName = &"stillfolk"
-const BLACKSTONE: StringName = &"blackstone"
-const PALESTONE: StringName = &"palestone"
-const UPBOAT: StringName = &"upboat"
-const CANDLESTAND: StringName = &"candlestand"
-const QUIETBELL: StringName = &"quietbell"
+const SUNSHARD: StringName = &"sunshard"
+const DEADLAMP: StringName = &"deadlamp"
+const DUSKSTONE: StringName = &"duskstone"
+const GLASSSTONE: StringName = &"glassstone"
+const STILLBELL: StringName = &"stillbell"
+const CANDLECAIRN: StringName = &"candlecairn"
 const LOG: StringName = &"log"
 const STUMP: StringName = &"stump"
 const DRIFTWOOD: StringName = &"driftwood"
 const CAMPFIRE: Vector2i = Vector2i(7, 29)
 
 const SHORE_STYLE: Dictionary = {
-	"trees": [[LAMPWILLOW, 5.0], [PALEBIRCH, 0.5]],
-	"tree_base": 0.04,
-	"tree_grove": 0.38,
-	"tree_edge": 0.32,
-	"clutter": [[BLACKSTONE, 0.012], [DEADLAMP, 0.003], [UPBOAT, 0.002], [STUMP, 0.003]],
-	"decor": [[&"duskblade", 0.09], [&"nightbell", 0.03], [&"waxdrop", 0.006]],
-	"water_decor": [[&"starpool", 0.06]],
+	"trees": [[WICKTREE, 3.0], [LAMPSTALK, 2.0]],
+	"tree_base": 0.03,
+	"tree_grove": 0.34,
+	"tree_edge": 0.3,
+	"clutter": [[DUSKSTONE, 0.01], [CANDLECAIRN, 0.004], [DRIFTWOOD, 0.006], [DEADLAMP, 0.003]],
+	"decor": [[&"wickgrass", 0.05], [&"candlestub", 0.012]],
+	"water_decor": [[&"wickfloat", 0.04]],
 }
 const MOTH_STYLE: Dictionary = {
-	"trees": [[PALEBIRCH, 5.0], [SILKTREE, 2.6]],
-	"tree_base": 0.055,
-	"tree_grove": 0.46,
-	"tree_edge": 0.4,
-	"clutter": [[GLOWCAP, 0.014], [COCOON, 0.009], [BLACKSTONE, 0.004], [LOG, 0.004]],
-	"decor": [[&"nightbell", 0.06], [&"mothwing", 0.012], [&"duskblade", 0.05]],
-	"water_decor": [[&"starpool", 0.06]],
-	"grass_row": MOSSDIM_ROW,
-	"plateau_row": MOSSDIM_PLATEAU_ROW,
+	"trees": [[MOTHTREE, 5.0], [WICKTREE, 0.5]],
+	"tree_base": 0.05,
+	"tree_grove": 0.45,
+	"tree_edge": 0.38,
+	"clutter": [[COCOON, 0.012], [DUSKSTONE, 0.005], [LOG, 0.005], [STUMP, 0.004]],
+	"decor": [[&"palefern", 0.07], [&"restingmoth", 0.03]],
+	"water_decor": [[&"wickfloat", 0.03]],
+	"grass_row": MOTHMOSS_ROW,
+	"plateau_row": MOTHMOSS_PLATEAU_ROW,
 }
-const GLASS_STYLE: Dictionary = {
-	"trees": [[SKYSHARD, 5.0], [PALEBIRCH, 0.3]],
-	"tree_base": 0.02,
-	"tree_grove": 0.26,
-	"tree_edge": 0.2,
-	"clutter": [[SKYGLASS, 0.014], [PALESTONE, 0.007], [DEADLAMP, 0.002]],
-	"decor": [[&"glassbit", 0.06], [&"duskblade", 0.01]],
-	"water_decor": [[&"starpool", 0.06]],
+const SHARD_STYLE: Dictionary = {
+	"trees": [[SHARDSPIRE, 4.0], [LAMPSTALK, 0.6]],
+	"tree_base": 0.025,
+	"tree_grove": 0.3,
+	"tree_edge": 0.26,
+	"clutter": [[SUNSHARD, 0.012], [GLASSSTONE, 0.01], [DEADLAMP, 0.002]],
+	"decor": [[&"glassbits", 0.07]],
 	"grass_row": GLASSDUST_ROW,
 	"plateau_row": GLASSDUST_PLATEAU_ROW,
 }
 const QUIET_STYLE: Dictionary = {
-	"trees": [[STILLPOPLAR, 5.0]],
-	"tree_base": 0.032,
-	"tree_grove": 0.34,
+	"trees": [[HUSHWILLOW, 4.0], [MOTHTREE, 0.4]],
+	"tree_base": 0.035,
+	"tree_grove": 0.36,
 	"tree_edge": 0.3,
-	"clutter": [[PALESTONE, 0.01], [STILLFOLK, 0.006], [QUIETBELL, 0.002], [DEADLAMP, 0.002]],
-	"decor": [[&"ashleaf", 0.06], [&"waxdrop", 0.006]],
-	"water_decor": [[&"starpool", 0.06]],
-	"grass_row": HUSHASH_ROW,
-	"plateau_row": HUSHASH_PLATEAU_ROW,
+	"clutter": [[DUSKSTONE, 0.01], [STILLBELL, 0.004], [DEADLAMP, 0.004], [LOG, 0.003]],
+	"decor": [[&"hushtuft", 0.06]],
+	"grass_row": HUSHGRASS_ROW,
+	"plateau_row": HUSHGRASS_PLATEAU_ROW,
 }
 
 const ZONES: Array[Dictionary] = [
-	{
-		"id": &"wickwater",
-		"name": "Wickwater",
-		"rect": Rect2i(0, 0, 34, 22),
-		"levels": Vector2i.ZERO
-	},
+	{"id": &"lampwick", "name": "Lampwick", "rect": Rect2i(0, 0, 34, 22), "levels": Vector2i.ZERO},
 	{
 		"id": &"lanternless_shore",
 		"name": "The Lanternless Shore",
-		"hearts":
-		[Vector3(10, 10, 40), Vector3(16, 48, 30), Vector3(-22, -14, 28), Vector3(4, -42, 28)],
-		"label": Vector2i(4, -20),
+		"hearts": [Vector3(18, 44, 36), Vector3(56, 48, 34), Vector3(4, -30, 24)],
+		"label": Vector2i(16, 62),
 		"levels": Vector2i(22, 25),
-		"tint": Color(1.25, 1.2, 1.12),
-		"fog": 0.12,
-		"dark": 0.9,
+		"tint": Color(0.66, 0.7, 0.9),
+		"fog": 0.15,
+		"dusk": 0.8,
 		"style": SHORE_STYLE,
 	},
 	{
 		"id": &"mothwood",
 		"name": "The Mothwood",
-		"hearts": [Vector3(-42, -80, 40), Vector3(-90, -86, 40), Vector3(-126, -86, 30)],
-		"label": Vector2i(-84, -104),
+		"hearts": [Vector3(40, -46, 36), Vector3(82, -62, 34), Vector3(16, -66, 22)],
+		"label": Vector2i(60, -74),
 		"levels": Vector2i(25, 28),
-		"tint": Color(1.3, 1.2, 1.1),
-		"fog": 0.2,
-		"dark": 0.9,
+		"tint": Color(0.62, 0.66, 0.84),
+		"fog": 0.22,
+		"dusk": 0.9,
 		"style": MOTH_STYLE,
 	},
 	{
 		"id": &"shatterfields",
 		"name": "The Shatterfields",
-		"hearts": [Vector3(-172, -56, 36), Vector3(-176, -10, 38), Vector3(-154, 14, 24)],
-		"label": Vector2i(-172, 6),
+		"hearts": [Vector3(106, 26, 36), Vector3(148, 52, 32), Vector3(120, -14, 24)],
+		"label": Vector2i(150, 62),
 		"levels": Vector2i(28, 31),
-		"tint": Color(1.35, 1.35, 1.3),
+		"tint": Color(0.8, 0.72, 0.96),
 		"fog": 0.05,
-		"dark": 0.8,
-		"style": GLASS_STYLE,
+		"dusk": 0.85,
+		"style": SHARD_STYLE,
 	},
 	{
 		"id": &"the_quiet",
 		"name": "The Quiet",
 		"hearts":
-		[Vector3(-150, 62, 36), Vector3(-106, 56, 40), Vector3(-60, 58, 34), Vector3(-85, 8, 22)],
-		"label": Vector2i(-120, 80),
-		"levels": Vector2i(30, 33),
-		"tint": Color(1.15, 1.12, 1.05),
-		"fog": 0.35,
-		"dark": 0.95,
+		[Vector3(164, -40, 36), Vector3(192, -8, 32), Vector3(140, -68, 22), Vector3(194, 30, 20)],
+		"label": Vector2i(176, -64),
+		"levels": Vector2i(30, 32),
+		"tint": Color(0.6, 0.6, 0.66),
+		"fog": 0.3,
+		"dusk": 1.0,
 		"style": QUIET_STYLE,
 	},
 ]
 
 const TIDY_POOLS: bool = true
-const WORLD: Rect2i = Rect2i(-218, -130, 296, 236)
+const WORLD: Rect2i = Rect2i(-60, -112, 300, 220)
 const COAST: PackedVector2Array = [
-	Vector2(38, -4),
-	Vector2(40, 8),
-	Vector2(38, 24),
-	Vector2(42, 38),
-	Vector2(34, 50),
-	Vector2(38, 64),
-	Vector2(24, 74),
-	Vector2(4, 70),
-	Vector2(-14, 80),
-	Vector2(-36, 78),
-	Vector2(-58, 90),
-	Vector2(-82, 86),
-	Vector2(-106, 94),
-	Vector2(-128, 86),
-	Vector2(-150, 90),
-	Vector2(-168, 76),
-	Vector2(-186, 70),
-	Vector2(-184, 50),
-	Vector2(-198, 34),
-	Vector2(-194, 12),
-	Vector2(-206, -8),
-	Vector2(-198, -30),
-	Vector2(-204, -52),
-	Vector2(-190, -70),
-	Vector2(-186, -90),
-	Vector2(-166, -98),
-	Vector2(-148, -112),
-	Vector2(-124, -108),
-	Vector2(-102, -118),
-	Vector2(-80, -110),
-	Vector2(-58, -116),
-	Vector2(-36, -104),
-	Vector2(-16, -106),
-	Vector2(0, -92),
-	Vector2(-4, -76),
-	Vector2(12, -64),
-	Vector2(8, -46),
-	Vector2(22, -36),
-	Vector2(20, -20),
-	Vector2(34, -14),
+	Vector2(-5, -4),
+	Vector2(-5, 24),
+	Vector2(-12, 34),
+	Vector2(-8, 48),
+	Vector2(-16, 60),
+	Vector2(-4, 70),
+	Vector2(14, 76),
+	Vector2(34, 70),
+	Vector2(54, 78),
+	Vector2(76, 72),
+	Vector2(98, 80),
+	Vector2(120, 74),
+	Vector2(142, 80),
+	Vector2(164, 72),
+	Vector2(186, 74),
+	Vector2(204, 60),
+	Vector2(212, 40),
+	Vector2(206, 20),
+	Vector2(216, 0),
+	Vector2(208, -20),
+	Vector2(214, -42),
+	Vector2(202, -62),
+	Vector2(186, -80),
+	Vector2(162, -76),
+	Vector2(140, -86),
+	Vector2(116, -80),
+	Vector2(94, -88),
+	Vector2(70, -82),
+	Vector2(48, -90),
+	Vector2(26, -82),
+	Vector2(10, -70),
+	Vector2(-2, -58),
+	Vector2(-10, -44),
+	Vector2(-4, -30),
+	Vector2(-8, -18),
+	Vector2(4, -12),
 ]
 const MORE_COASTS: Array[PackedVector2Array] = []
 const ISLANDS: Array[Array] = [
-	# Lights were seen on all of these, once.
-	[Vector2(58, -30), Vector2(6, 4)],
-	[Vector2(62, 44), Vector2(5, 3)],
-	[Vector2(24, -96), Vector2(6, 4)],
-	[Vector2(-212, 78), Vector2(4, 3)],
-	[Vector2(30, 92), Vector2(6, 3)],
+	# Rocks off the shore, where the old buoys used to burn.
+	[Vector2(-34, -24), Vector2(5, 3)],
+	[Vector2(-40, 46), Vector2(5, 3)],
+	[Vector2(80, 92), Vector2(6, 3)],
+	[Vector2(228, 10), Vector2(4, 3)],
+	[Vector2(60, -100), Vector2(6, 3)],
 ]
 const RANGES: Array[Dictionary] = [
-	# Lanternless Shore: low black hills, and the ones that keep the Quiet out.
-	{"points": [Vector2(-15, -36), Vector2(-11, -40)], "width": 6.0},
-	{"points": [Vector2(-3, 31), Vector2(4, 33)], "width": 7.0},
-	{"points": [Vector2(-24, 22), Vector2(-18, 32)], "width": 8.0},
-	{"points": [Vector2(-24, 68), Vector2(-15, 67)], "width": 7.0},
-	{"points": [Vector2(18, 56), Vector2(26, 54)], "width": 7.0},
-	{"points": [Vector2(12, -30), Vector2(13, -24)], "width": 6.0},
-	{"points": [Vector2(-30, 40), Vector2(-23, 45)], "width": 8.0},
-	{"points": [Vector2(24, 34), Vector2(31, 32)], "width": 6.0},
-	# Mothwood: mossy banks.
-	{"points": [Vector2(-12, -88), Vector2(-10, -84)], "width": 6.0},
-	{"points": [Vector2(-82, -98), Vector2(-74, -96)], "width": 7.0},
-	{"points": [Vector2(-58, -100), Vector2(-50, -102)], "width": 7.0},
-	{"points": [Vector2(-124, -96), Vector2(-118, -98)], "width": 7.0},
-	{"points": [Vector2(-104, -56), Vector2(-94, -58)], "width": 7.0},
-	{"points": [Vector2(-136, -84), Vector2(-128, -86)], "width": 7.0},
-	{"points": [Vector2(-22, -66), Vector2(-18, -62)], "width": 5.0},
-	{"points": [Vector2(-80, -62), Vector2(-74, -60)], "width": 6.0},
-	# The Shatterfields: where the sky hit the ground, and the ground gave way.
-	{"points": [Vector2(-190, -44), Vector2(-184, -40)], "width": 7.0},
-	{"points": [Vector2(-150, -76), Vector2(-142, -78)], "width": 7.0},
-	{"points": [Vector2(-178, -78), Vector2(-170, -80)], "width": 7.0},
-	{"points": [Vector2(-152, -30), Vector2(-146, -24)], "width": 7.0},
-	{"points": [Vector2(-190, -6), Vector2(-184, -2)], "width": 7.0},
-	{"points": [Vector2(-176, 14), Vector2(-168, 16)], "width": 7.0},
-	{"points": [Vector2(-146, -43), Vector2(-140, -46)], "width": 6.0},
-	{"points": [Vector2(-186, 30), Vector2(-180, 32)], "width": 6.0},
-	# The Quiet: hills that have not moved either.
-	{"points": [Vector2(-168, 44), Vector2(-160, 42)], "width": 7.0},
-	{"points": [Vector2(-140, 72), Vector2(-132, 74)], "width": 7.0},
-	{"points": [Vector2(-126, 34), Vector2(-118, 32)], "width": 7.0},
-	{"points": [Vector2(-84, 72), Vector2(-76, 74)], "width": 7.0},
-	{"points": [Vector2(-70, 40), Vector2(-62, 42)], "width": 7.0},
-	{"points": [Vector2(-42, 64), Vector2(-36, 68)], "width": 7.0},
-	{"points": [Vector2(-160, 64), Vector2(-154, 66)], "width": 7.0},
-	{"points": [Vector2(-104, 76), Vector2(-96, 77)], "width": 7.0},
-	{"points": [Vector2(-50, 44), Vector2(-44, 48)], "width": 6.0},
+	{"points": [Vector2(6, 34), Vector2(14, 38)], "width": 7.0},
+	{"points": [Vector2(40, 30), Vector2(48, 28)], "width": 7.0},
+	{"points": [Vector2(30, 58), Vector2(40, 62)], "width": 7.0},
+	{"points": [Vector2(66, 58), Vector2(74, 62)], "width": 7.0},
+	{"points": [Vector2(-2, 52), Vector2(4, 56)], "width": 6.0},
+	{"points": [Vector2(8, -36), Vector2(14, -40)], "width": 6.0},
+	{"points": [Vector2(28, -30), Vector2(34, -34)], "width": 6.0},
+	{"points": [Vector2(62, -52), Vector2(70, -56)], "width": 7.0},
+	{"points": [Vector2(90, -44), Vector2(98, -48)], "width": 7.0},
+	{"points": [Vector2(36, -72), Vector2(44, -76)], "width": 7.0},
+	{"points": [Vector2(100, -70), Vector2(108, -72)], "width": 7.0},
+	{"points": [Vector2(10, -52), Vector2(16, -56)], "width": 6.0},
+	{"points": [Vector2(92, 40), Vector2(100, 44)], "width": 8.0},
+	{"points": [Vector2(126, 30), Vector2(134, 26)], "width": 8.0},
+	{"points": [Vector2(160, 60), Vector2(168, 64)], "width": 7.0},
+	{"points": [Vector2(132, 4), Vector2(140, 0)], "width": 7.0},
+	{"points": [Vector2(104, -24), Vector2(112, -28)], "width": 7.0},
+	{"points": [Vector2(118, 60), Vector2(126, 64)], "width": 7.0},
+	{"points": [Vector2(146, -50), Vector2(154, -54)], "width": 8.0},
+	{"points": [Vector2(176, -26), Vector2(184, -30)], "width": 8.0},
+	{"points": [Vector2(196, 10), Vector2(202, 14)], "width": 7.0},
+	{"points": [Vector2(172, -74), Vector2(180, -72)], "width": 7.0},
+	{"points": [Vector2(198, -40), Vector2(204, -46)], "width": 7.0},
+	{"points": [Vector2(130, -60), Vector2(136, -56)], "width": 6.0},
 ]
 const PATHS: Array[Dictionary] = [
-	# The Lamp Road: Wickwater -> Lampend.
 	{
 		"points":
-		[Vector2(0, 11), Vector2(-12, 10), Vector2(-21, 3), Vector2(-23, -8), Vector2(-24, -18)],
+		[Vector2(33, 11), Vector2(44, 14), Vector2(52, 22), Vector2(56, 32), Vector2(58, 38)],
+		# The Harbor Road: Lampwick -> Wickford.
 		"width": 2.0
 	},
 	# From the plot for sale to the road.
-	{"points": [Vector2(-9.5, 4), Vector2(-10, 11)], "width": 1.4},
-	# Lampend -> the Mothwood -> Mothering.
+	{"points": [Vector2(44.5, 4), Vector2(44, 13)], "width": 1.4},
 	{
 		"points":
-		[
-			Vector2(-24, -18),
-			Vector2(-26, -34),
-			Vector2(-32, -50),
-			Vector2(-36, -58),
-			Vector2(-50, -58),
-			Vector2(-58, -70),
-			Vector2(-66, -80)
-		],
-		"width": 2.0
+		[Vector2(17, -1), Vector2(19, -12), Vector2(28, -22), Vector2(40, -30), Vector2(50, -38)],
+		# North out of town, into the Mothwood.
+		"width": 1.8
 	},
-	# North out of town, along the shore, and round through the trees.
+	# Silkhollow -> the Pale Mother.
+	{
+		"points": [Vector2(50, -38), Vector2(42, -50), Vector2(32, -58), Vector2(26, -60)],
+		"width": 1.5
+	},
+	# From the crater's edge to Noonfall's door.
+	{"points": [Vector2(142, 48), Vector2(146, 47), Vector2(148, 45)], "width": 1.3},
+	# Off the Silkhollow road, up to the Chrysalis.
+	{"points": [Vector2(35, -56), Vector2(36, -61), Vector2(36, -66)], "width": 1.3},
 	{
 		"points":
-		[
-			Vector2(17, -1),
-			Vector2(15, -14),
-			Vector2(4, -28),
-			Vector2(-3, -46),
-			Vector2(-8, -66),
-			Vector2(-20, -78),
-			Vector2(-32, -83),
-			Vector2(-46, -83),
-			Vector2(-66, -80)
-		],
+		[Vector2(58, 38), Vector2(44, 48), Vector2(28, 50), Vector2(14, 56), Vector2(6, 60)],
+		# Wickford -> along the shore to the Cold Light.
 		"width": 1.6
 	},
-	# Mothering -> Paneside.
 	{
 		"points":
-		[
-			Vector2(-66, -80),
-			Vector2(-88, -78),
-			Vector2(-108, -70),
-			Vector2(-128, -70),
-			Vector2(-146, -58),
-			Vector2(-164, -46)
-		],
+		[Vector2(58, 38), Vector2(72, 34), Vector2(86, 28), Vector2(100, 22), Vector2(110, 16)],
+		# Wickford -> the Shatterfields.
 		"width": 1.9
 	},
-	# To the Wardrobe.
-	{"points": [Vector2(-88, -78), Vector2(-98, -88), Vector2(-104, -95)], "width": 1.5},
-	# Paneside -> the Quiet -> Hush.
 	{
 		"points":
 		[
-			Vector2(-164, -46),
-			Vector2(-166, -26),
-			Vector2(-158, -6),
-			Vector2(-152, 14),
-			Vector2(-144, 34),
-			Vector2(-126, 48),
-			Vector2(-106, 56)
+			# Silkhollow -> through the wood to Glazemouth.
+			Vector2(50, -38),
+			Vector2(64, -34),
+			Vector2(80, -26),
+			Vector2(94, -14),
+			Vector2(104, 2),
+			Vector2(110, 16)
 		],
-		"width": 1.9
+		"width": 1.7
 	},
-	# To the Fallen Sky.
-	{"points": [Vector2(-166, -26), Vector2(-175, -22), Vector2(-182, -21)], "width": 1.5},
-	# Hush -> the causeway -> the last lighthouse.
+	# Glazemouth -> Where the Sun Fell.
+	{
+		"points": [Vector2(110, 16), Vector2(122, 30), Vector2(132, 42), Vector2(142, 48)],
+		"width": 1.6
+	},
 	{
 		"points":
 		[
-			Vector2(-106, 56),
-			Vector2(-99, 55),
-			Vector2(-97, 45),
-			Vector2(-88, 34),
-			Vector2(-85, 24),
-			Vector2(-85, 10),
-			Vector2(-85, -6)
+			# Glazemouth -> into the Quiet.
+			Vector2(110, 16),
+			Vector2(126, 4),
+			Vector2(140, -10),
+			Vector2(152, -22),
+			Vector2(160, -30)
 		],
 		"width": 1.8
 	},
-	# The other way round, which nobody takes.
+	# Hushby -> the Unrung Bell.
 	{
-		"points":
-		[
-			Vector2(17, 22),
-			Vector2(16, 36),
-			Vector2(6, 50),
-			Vector2(-14, 56),
-			Vector2(-34, 54),
-			Vector2(-58, 62),
-			Vector2(-82, 60),
-			Vector2(-106, 56)
-		],
-		"width": 1.8
+		"points": [Vector2(160, -30), Vector2(172, -20), Vector2(184, -14), Vector2(190, -10)],
+		"width": 1.5
+	},
+	# Hushby -> the Last Lantern.
+	{
+		"points": [Vector2(160, -30), Vector2(156, -44), Vector2(152, -56), Vector2(150, -60)],
+		"width": 1.5
 	},
 ]
-## The quay and two bridges over the Unwatched.
-const PIERS: Array[Rect2i] = [
-	Rect2i(23, 9, 33, 3), Rect2i(-50, -59, 13, 3), Rect2i(-46, -84, 13, 3)
-]
+## The quay.
+const PIERS: Array[Rect2i] = [Rect2i(-22, 9, 33, 3)]
 const FERRIES: Array[Dictionary] = [
-	{"name": "Ferry", "cell": Vector2i(48, 9), "title": "The Good Evening"}
+	{"name": "Ferry", "cell": Vector2i(-15, 9), "title": "The Last Evening"}
 ]
 const HOUSES: Array[Array] = [
-	[Vector2i(48, 7), &"ship_evening"],
-	# Wickwater, around the lantern that has never gone out.
+	[Vector2i(-15, 7), &"ship_dusk"],
+	# Lampwick, around the Kept Flame.
 	[Vector2i(17, 12), &"great_lantern"],
-	[Vector2i(6, 6), &"house_wick"],
-	[Vector2i(12, 4), &"house_gable"],
-	[Vector2i(23, 4), &"house_wick"],
-	[Vector2i(30, 6), &"house_gable"],
-	[Vector2i(4, 19), &"house_gable"],
-	[Vector2i(11, 20), &"house_wick"],
-	[Vector2i(23, 20), &"house_gable"],
-	[Vector2i(30, 18), &"house_wick"],
+	[Vector2i(6, 6), &"house_lamp"],
+	[Vector2i(12, 4), &"house_wickstone"],
+	[Vector2i(23, 4), &"house_lamp"],
+	[Vector2i(30, 6), &"house_wickstone"],
+	[Vector2i(4, 19), &"house_wickstone"],
+	[Vector2i(11, 20), &"house_lamp"],
+	[Vector2i(23, 20), &"house_wickstone"],
+	[Vector2i(30, 18), &"house_lamp"],
 	[Vector2i(10, 8), &"stall_lamp"],
-	[Vector2i(19, 4), &"dusklamp"],
-	[Vector2i(14, 17), &"dusklamp"],
-	[Vector2i(27, 16), &"dusklamp"],
-	[Vector2i(2, 9), &"dusklamp"],
-	# Lampend, which used to be a stop on the way.
-	[Vector2i(-33, -19), &"house_gable"],
-	[Vector2i(-15, -21), &"house_wick"],
-	[Vector2i(-14, -12), &"house_wick"],
-	[Vector2i(-32, -11), &"stall_lamp"],
-	[Vector2i(-29, -21), &"dusklamp"],
-	# Mothering, behind a good many curtains.
-	[Vector2i(-75, -83), &"house_silk"],
-	[Vector2i(-57, -86), &"house_silk"],
-	[Vector2i(-51, -75), &"house_silk"],
-	[Vector2i(-76, -72), &"house_gable"],
-	[Vector2i(-69, -83), &"dusklamp"],
-	# The Wardrobe.
-	[Vector2i(-104, -98), &"the_wardrobe"],
-	# Paneside, where they are trying to put it back together.
-	[Vector2i(-174, -49), &"house_gable"],
-	[Vector2i(-156, -59), &"house_wick"],
-	[Vector2i(-155, -41), &"house_gable"],
-	[Vector2i(-174, -40), &"stall_lamp"],
-	[Vector2i(-168, -49), &"dusklamp"],
-	# The biggest piece.
-	[Vector2i(-183, -24), &"fallen_sky"],
-	# Hush, and its Reading Room.
-	[Vector2i(-106, 51), &"reading_room"],
-	[Vector2i(-115, 46), &"house_wick"],
-	[Vector2i(-94, 53), &"house_gable"],
-	[Vector2i(-96, 65), &"house_wick"],
-	[Vector2i(-117, 65), &"house_gable"],
-	[Vector2i(-112, 51), &"dusklamp"],
-	# The tower that everybody is waiting for.
-	[Vector2i(-58, 59), &"six_oclock"],
-	# The last lighthouse, on its causeway in the Mere.
-	[Vector2i(-85, -8), &"last_lighthouse"],
-	# Lamps along the roads, all of them out (LAMPS).
-	[Vector2i(-12, 13), &"dusklamp_out"],
-	[Vector2i(-22, -29), &"dusklamp_out"],
-	[Vector2i(-29, -51), &"dusklamp_out"],
-	[Vector2i(-49, -62), &"dusklamp_out"],
-	[Vector2i(12, -10), &"dusklamp_out"],
-	[Vector2i(6, -31), &"dusklamp_out"],
-	[Vector2i(-8, -54), &"dusklamp_out"],
-	[Vector2i(-19, -72), &"dusklamp_out"],
-	[Vector2i(-44, -86), &"dusklamp_out"],
-	[Vector2i(-85, -82), &"dusklamp_out"],
-	[Vector2i(-108, -74), &"dusklamp_out"],
-	[Vector2i(-133, -70), &"dusklamp_out"],
-	[Vector2i(-150, -51), &"dusklamp_out"],
-	[Vector2i(-168, -33), &"dusklamp_out"],
-	[Vector2i(-163, -10), &"dusklamp_out"],
-	[Vector2i(-150, 10), &"dusklamp_out"],
-	[Vector2i(-138, 35), &"dusklamp_out"],
-	[Vector2i(-99, 42), &"dusklamp_out"],
-	[Vector2i(-88, 24), &"dusklamp_out"],
-	[Vector2i(13, 32), &"dusklamp_out"],
-	[Vector2i(4, 47), &"dusklamp_out"],
-	[Vector2i(-18, 59), &"dusklamp_out"],
-	[Vector2i(-67, 65), &"dusklamp_out"],
+	[Vector2i(19, 4), &"lamppost"],
+	# Wickford, the shore village, where the lamplighters train.
+	[Vector2i(51, 35), &"house_lamp"],
+	[Vector2i(62, 32), &"house_wickstone"],
+	[Vector2i(54, 48), &"house_wickstone"],
+	[Vector2i(65, 46), &"house_lamp"],
+	[Vector2i(59, 29), &"lamppost"],
+	# The Cold Light: the lighthouse with nothing to show.
+	[Vector2i(4, 64), &"dead_lighthouse"],
+	# Silkhollow, spun among the moth trees.
+	[Vector2i(42, -39), &"house_cocoon"],
+	[Vector2i(58, -45), &"house_cocoon"],
+	[Vector2i(48, -29), &"house_cocoon"],
+	[Vector2i(56, -31), &"house_cocoon"],
+	[Vector2i(53, -47), &"lamppost"],
+	# The Pale Mother.
+	[Vector2i(24, -63), &"pale_mother"],
+	# Glazemouth, on the edge of the glass.
+	[Vector2i(102, 12), &"house_wickstone"],
+	[Vector2i(115, 6), &"house_wickstone"],
+	[Vector2i(100, 16), &"house_lamp"],
+	[Vector2i(120, 20), &"house_lamp"],
+	[Vector2i(112, 8), &"lamppost"],
+	# Where the Sun Fell.
+	[Vector2i(146, 54), &"sun_crater"],
+	# Hushby, where nobody talks above a whisper.
+	[Vector2i(153, -33), &"house_wickstone"],
+	[Vector2i(167, -33), &"house_lamp"],
+	[Vector2i(150, -27), &"house_lamp"],
+	[Vector2i(163, -20), &"house_wickstone"],
+	[Vector2i(161, -39), &"lamppost"],
+	# The Unrung Bell.
+	[Vector2i(190, -6), &"unrung_bell"],
+	# The Last Lantern.
+	[Vector2i(150, -63), &"last_lantern"],
 ]
 const PONDS: Array[Array] = [
-	# Water too heavy to go up with the rest.
-	[Vector2(-85, -34), Vector2(38, 13)],
-	[Vector2(-113, -14), Vector2(15, 17)],
-	[Vector2(-57, -14), Vector2(15, 17)],
-	[Vector2(12, 42), Vector2(6, 4)],
-	[Vector2(-104, -86), Vector2(6, 4)],
-	[Vector2(-168, -66), Vector2(6, 4)],
-	[Vector2(-140, 56), Vector2(6, 4)],
-	[Vector2(-24, -95), Vector2(5, 3)],
+	# Still water. Nothing stirs it.
+	[Vector2(26, 38), Vector2(6, 4)],
+	[Vector2(84, -40), Vector2(7, 4)],
+	[Vector2(70, -70), Vector2(6, 4)],
+	[Vector2(112, 44), Vector2(6, 4)],
+	[Vector2(176, -48), Vector2(7, 4)],
+	[Vector2(196, -28), Vector2(6, 4)],
+	[Vector2(6, -46), Vector2(6, 4)],
+	[Vector2(150, 30), Vector2(6, 4)],
 ]
-const CREEKS: Array[Dictionary] = [
-	# The Unwatched: a stream that only runs when nobody is looking, so always, now.
-	{
-		"points":
-		[
-			Vector2(-34, -108),
-			Vector2(-36, -94),
-			Vector2(-40, -80),
-			Vector2(-44, -58),
-			Vector2(-52, -40)
-		],
-		"width": 4.5
-	},
-]
+const CREEKS: Array[Dictionary] = []
 const FIELDS: Array[Dictionary] = []
 ## The plot of land for sale (HomePlot): its top left cell. Nothing else grows there.
-const PLOT: Vector2i = Vector2i(-16, -6)
+const PLOT: Vector2i = Vector2i(38, -7)
 const OUTCROPS: Array[Array] = [
-	[Vector2(-15, 40), Vector2(3.5, 3)],
-	[Vector2(2, -49), Vector2(4, 3)],
-	[Vector2(-34, 14), Vector2(3.5, 3)],
-	[Vector2(8, 64), Vector2(3.5, 3)],
-	[Vector2(-35, -31), Vector2(4, 3)],
-	[Vector2(-6, -10), Vector2(3.5, 3)],
-	[Vector2(-141, -94), Vector2(3.5, 3)],
-	[Vector2(-113, -52), Vector2(3.5, 3)],
-	[Vector2(-59, -52), Vector2(3.5, 3)],
-	[Vector2(-122, -81), Vector2(4, 3)],
-	[Vector2(-86, -57), Vector2(3.5, 3)],
-	[Vector2(-22, -53), Vector2(3.5, 3)],
-	[Vector2(-138, -30), Vector2(4, 3)],
-	[Vector2(-129, 1), Vector2(3.5, 3)],
-	[Vector2(-165, 5), Vector2(3.5, 3)],
-	[Vector2(-157, -95), Vector2(3.5, 3)],
-	[Vector2(-176, 26), Vector2(4, 3)],
-	[Vector2(-193, -36), Vector2(4, 3)],
-	[Vector2(-123, 22), Vector2(3.5, 3)],
-	[Vector2(-60, 10), Vector2(3.5, 3)],
-	[Vector2(-117, 76), Vector2(3.5, 3)],
-	[Vector2(-177, 55), Vector2(4, 3)],
-	[Vector2(-107, 7), Vector2(4, 3)],
-	[Vector2(-91, 47), Vector2(3.5, 3)],
+	[Vector2(35, 35), Vector2(3.5, 3)],
+	[Vector2(-1, -37), Vector2(3.5, 3)],
+	[Vector2(86, 62), Vector2(3.5, 3)],
+	[Vector2(-2, 60), Vector2(3.5, 3)],
+	[Vector2(51, 66), Vector2(3.5, 3)],
+	[Vector2(57, 14), Vector2(3.5, 3)],
+	[Vector2(18, -26), Vector2(3.5, 3)],
+	[Vector2(104, -79), Vector2(3.5, 3)],
+	[Vector2(38, -81), Vector2(3.5, 3)],
+	[Vector2(88, -26), Vector2(3.5, 3)],
+	[Vector2(53, 1), Vector2(3.5, 3)],
+	[Vector2(70, -63), Vector2(3.5, 3)],
+	[Vector2(94, 31), Vector2(3.5, 3)],
+	[Vector2(178, 60), Vector2(3.5, 3)],
+	[Vector2(118, -34), Vector2(3.5, 3)],
+	[Vector2(146, 16), Vector2(3.5, 3)],
+	[Vector2(132, 60), Vector2(3.5, 3)],
+	[Vector2(84, -9), Vector2(3.5, 3)],
+	[Vector2(157, -4), Vector2(3.5, 3)],
+	[Vector2(138, -80), Vector2(3.5, 3)],
+	[Vector2(200, 56), Vector2(3.5, 3)],
+	[Vector2(200, -55), Vector2(3.5, 3)],
+	[Vector2(210, 0), Vector2(3.5, 3)],
+	[Vector2(135, -39), Vector2(3.5, 3)],
 ]
 const SIGNS: Array[Vector2i] = [
-	Vector2i(-3, 8),
+	Vector2i(36, 9),
 	Vector2i(20, -3),
-	Vector2i(-21, -24),
-	Vector2i(-62, -79),
-	Vector2i(-167, -43),
-	Vector2i(-103, 58),
-	Vector2i(14, 25)
+	Vector2i(54, 30),
+	Vector2i(48, -34),
+	Vector2i(106, 24),
+	Vector2i(150, -24)
 ]
-const ENTRANCES: Array[Dictionary] = []
+## The Chrysalis is under the Mothwood's roots, north of the Silkhollow road; Noonfall is the
+## crater beside Where the Sun Fell; the raid, the Last Lantern, is the tower at the north
+## point.
+const ENTRANCES: Array[Dictionary] = [
+	{
+		"name": "ChrysalisEntrance",
+		"cell": Vector2i(36, -68),
+		"scene": "res://src/world/dungeons/chrysalis.tscn",
+		"spawn": "FromHub",
+		"outside": "FromChrysalis",
+		"title": "Chrysalis",
+		"cave": &"cave_roots",
+	},
+	{
+		"name": "NoonfallEntrance",
+		"cell": Vector2i(148, 43),
+		"scene": "res://src/world/dungeons/noonfall.tscn",
+		"spawn": "FromHub",
+		"outside": "FromNoonfall",
+		"title": "Noonfall",
+		"cave": &"cave_obsidian",
+	},
+	{
+		"name": "LanternEntrance",
+		"cell": Vector2i(150, -63),
+		"scene": "res://src/world/dungeons/lantern.tscn",
+		"spawn": "FromHub",
+		"outside": "FromLantern",
+		"title": "Last Lantern",
+		"house": &"last_lantern",
+	},
+]
 
 const WAYSTONES: Array[Dictionary] = [
-	{"id": &"wickwater", "cell": Vector2i(22, 14), "title": "Wickwater Waystone", "known": true},
-	{"id": &"lampend", "cell": Vector2i(-20, -21), "title": "Lampend Waystone"},
-	{"id": &"mothering", "cell": Vector2i(-64, -76), "title": "Mothering Waystone"},
-	{"id": &"the_wardrobe", "cell": Vector2i(-97, -93), "title": "Wardrobe Waystone"},
-	{"id": &"paneside", "cell": Vector2i(-161, -49), "title": "Paneside Waystone"},
-	{"id": &"fallen_sky", "cell": Vector2i(-174, -19), "title": "Fallen Sky Waystone"},
-	{"id": &"hush", "cell": Vector2i(-111, 58), "title": "Hush Waystone"},
-	{"id": &"six_oclock", "cell": Vector2i(-52, 58), "title": "Six O'Clock Waystone"},
-	{"id": &"last_lighthouse", "cell": Vector2i(-79, -2), "title": "Lighthouse Waystone"},
+	{"id": &"lampwick", "cell": Vector2i(22, 14), "title": "Lampwick Waystone", "known": true},
+	{"id": &"wickford", "cell": Vector2i(61, 41), "title": "Wickford Waystone"},
+	{"id": &"cold_light", "cell": Vector2i(10, 58), "title": "Cold Light Waystone"},
+	{"id": &"silkhollow", "cell": Vector2i(49, -36), "title": "Silkhollow Waystone"},
+	{"id": &"pale_mother", "cell": Vector2i(30, -57), "title": "Pale Mother Waystone"},
+	{"id": &"glazemouth", "cell": Vector2i(115, 17), "title": "Glazemouth Waystone"},
+	{"id": &"sun_crater", "cell": Vector2i(138, 47), "title": "Sunfall Waystone"},
+	{"id": &"hushby", "cell": Vector2i(163, -27), "title": "Hushby Waystone"},
+	{"id": &"unrung_bell", "cell": Vector2i(184, -11), "title": "Unrung Bell Waystone"},
+	{"id": &"last_lantern", "cell": Vector2i(154, -56), "title": "Last Lantern Waystone"},
 ]
 const LANDMARKS: Array[Dictionary] = [
-	{"id": &"wickwater_quay", "cell": Vector2i(31, 10), "title": "Wickwater"},
-	{"id": &"lampend", "cell": Vector2i(-24, -18), "title": "Lampend"},
-	{"id": &"mothering", "cell": Vector2i(-66, -80), "title": "Mothering"},
-	{"id": &"the_wardrobe", "cell": Vector2i(-104, -95), "title": "The Wardrobe"},
-	{"id": &"paneside", "cell": Vector2i(-164, -46), "title": "Paneside"},
-	{"id": &"fallen_sky", "cell": Vector2i(-182, -21), "title": "The Fallen Sky"},
-	{"id": &"hush", "cell": Vector2i(-106, 56), "title": "Hush"},
-	{"id": &"six_oclock", "cell": Vector2i(-58, 62), "title": "Six O'Clock"},
-	{"id": &"last_lighthouse", "cell": Vector2i(-85, -5), "title": "The Last Lighthouse"},
+	{"id": &"lampwick_quay", "cell": Vector2i(2, 10), "title": "Lampwick"},
+	{"id": &"kept_flame", "cell": Vector2i(17, 9), "title": "The Kept Flame"},
+	{"id": &"wickford", "cell": Vector2i(58, 40), "title": "Wickford"},
+	{"id": &"cold_light", "cell": Vector2i(6, 60), "title": "The Cold Light"},
+	{"id": &"silkhollow", "cell": Vector2i(52, -40), "title": "Silkhollow"},
+	{"id": &"pale_mother", "cell": Vector2i(26, -60), "title": "The Pale Mother"},
+	{"id": &"glazemouth", "cell": Vector2i(112, 14), "title": "Glazemouth"},
+	{"id": &"sun_crater", "cell": Vector2i(142, 48), "title": "Where the Sun Fell"},
+	{"id": &"hushby", "cell": Vector2i(160, -30), "title": "Hushby"},
+	{"id": &"unrung_bell", "cell": Vector2i(190, -10), "title": "The Unrung Bell"},
+	{"id": &"last_lantern", "cell": Vector2i(150, -60), "title": "The Last Lantern"},
 ]
 const PROPS: Array[Array] = [
-	# Wickwater.
+	# Lampwick.
 	[Vector2i(12, 15), CAMPFIRE],
 	[Vector2i(10, 16), LOG],
-	[Vector2i(33, 21), LAMPWILLOW],
-	[Vector2i(2, 15), LAMPWILLOW],
-	[Vector2i(21, 8), CANDLESTAND],
-	# Lampend.
-	[Vector2i(-19, -15), CAMPFIRE],
-	[Vector2i(-17, -15), LOG],
-	[Vector2i(-31, -14), UPBOAT],
-	[Vector2i(-28, -12), DEADLAMP],
-	# Mothering.
-	[Vector2i(-63, -84), CAMPFIRE],
-	[Vector2i(-60, -83), LOG],
-	[Vector2i(-72, -78), COCOON],
-	[Vector2i(-54, -83), COCOON],
-	[Vector2i(-79, -81), GLOWCAP],
-	# Around the Wardrobe.
-	[Vector2i(-110, -95), COCOON],
-	[Vector2i(-99, -99), COCOON],
-	[Vector2i(-109, -92), GLOWCAP],
-	# Paneside.
-	[Vector2i(-160, -42), CAMPFIRE],
-	[Vector2i(-158, -44), LOG],
-	[Vector2i(-171, -45), SKYGLASS],
-	[Vector2i(-169, -41), SKYGLASS],
-	# Around the Fallen Sky.
-	[Vector2i(-188, -20), SKYGLASS],
-	[Vector2i(-177, -26), SKYGLASS],
-	# Hush.
-	[Vector2i(-110, 62), CAMPFIRE],
-	[Vector2i(-112, 63), LOG],
-	[Vector2i(-112, 55), QUIETBELL],
-	[Vector2i(-102, 60), STILLFOLK],
-	# Around the tower: they had all agreed.
-	[Vector2i(-54, 63), STILLFOLK],
-	[Vector2i(-62, 58), STILLFOLK],
-	[Vector2i(-61, 64), STILLFOLK],
-	# The causeway.
-	[Vector2i(-79, -7), CANDLESTAND],
-	[Vector2i(-91, -5), UPBOAT],
+	[Vector2i(33, 21), WICKTREE],
+	[Vector2i(2, 15), WICKTREE],
+	[Vector2i(26, 13), CANDLECAIRN],
+	[Vector2i(8, 14), DUSKSTONE],
+	# Wickford.
+	[Vector2i(56, 42), CAMPFIRE],
+	[Vector2i(53, 44), LOG],
+	[Vector2i(47, 40), CANDLECAIRN],
+	[Vector2i(69, 40), DUSKSTONE],
+	# Silkhollow.
+	[Vector2i(51, -40), CAMPFIRE],
+	[Vector2i(47, -39), LOG],
+	[Vector2i(40, -37), COCOON],
+	[Vector2i(64, -40), COCOON],
+	# Glazemouth.
+	[Vector2i(107, 14), CAMPFIRE],
+	[Vector2i(105, 15), LOG],
+	[Vector2i(124, 14), SUNSHARD],
+	[Vector2i(99, 14), GLASSSTONE],
+	# Hushby.
+	[Vector2i(156, -29), CAMPFIRE],
+	[Vector2i(154, -28), LOG],
+	[Vector2i(147, -29), STILLBELL],
+	[Vector2i(172, -28), DEADLAMP],
+	# Around the landmarks.
+	[Vector2i(14, 63), CANDLECAIRN],
+	[Vector2i(36, -62), COCOON],
+	[Vector2i(132, 52), SUNSHARD],
+	[Vector2i(160, 52), SUNSHARD],
+	[Vector2i(198, -4), STILLBELL],
+	[Vector2i(142, -60), DEADLAMP],
+	[Vector2i(160, -62), DEADLAMP],
 ]
 const FIRE: Color = Color(1.0, 0.7, 0.4)
 const WINDOW: Color = Color(1.0, 0.75, 0.42)
-const DAY: Color = Color(0.7, 0.88, 1.0)
+const LAMP: Color = Color(1.0, 0.82, 0.5)
+const MOTH: Color = Color(0.8, 0.82, 1.0)
+const SUN: Color = Color(1.0, 0.62, 0.25)
 const LIGHTS: Array[Array] = [
 	[Vector2i(12, 15), 80, FIRE],
-	[Vector2i(-19, -15), 80, FIRE],
-	[Vector2i(-63, -84), 80, FIRE],
-	[Vector2i(-160, -42), 80, FIRE],
-	[Vector2i(-110, 62), 80, FIRE],
-	[Vector2i(17, 9), 170, FIRE],
+	[Vector2i(56, 42), 80, FIRE],
+	[Vector2i(51, -40), 80, FIRE],
+	[Vector2i(107, 14), 80, FIRE],
+	[Vector2i(156, -29), 80, FIRE],
 	[Vector2i(6, 5), 56, WINDOW],
 	[Vector2i(12, 3), 56, WINDOW],
 	[Vector2i(23, 3), 56, WINDOW],
@@ -571,357 +508,309 @@ const LIGHTS: Array[Array] = [
 	[Vector2i(11, 19), 56, WINDOW],
 	[Vector2i(23, 19), 56, WINDOW],
 	[Vector2i(30, 17), 56, WINDOW],
-	[Vector2i(19, 0), 88, WINDOW],
-	[Vector2i(14, 13), 88, WINDOW],
-	[Vector2i(27, 12), 88, WINDOW],
-	[Vector2i(2, 5), 88, WINDOW],
-	[Vector2i(-33, -20), 56, WINDOW],
-	[Vector2i(-15, -22), 56, WINDOW],
-	[Vector2i(-14, -13), 56, WINDOW],
-	[Vector2i(-29, -25), 88, WINDOW],
-	[Vector2i(-75, -84), 56, WINDOW],
-	[Vector2i(-57, -87), 56, WINDOW],
-	[Vector2i(-51, -76), 56, WINDOW],
-	[Vector2i(-76, -73), 56, WINDOW],
-	[Vector2i(-69, -87), 88, WINDOW],
-	[Vector2i(-174, -50), 56, WINDOW],
-	[Vector2i(-156, -60), 56, WINDOW],
-	[Vector2i(-155, -42), 56, WINDOW],
-	[Vector2i(-168, -53), 88, WINDOW],
-	[Vector2i(-183, -27), 170, DAY],
-	[Vector2i(-109, 49), 56, WINDOW],
-	[Vector2i(-103, 49), 56, WINDOW],
-	[Vector2i(-115, 45), 56, WINDOW],
-	[Vector2i(-94, 52), 56, WINDOW],
-	[Vector2i(-96, 64), 56, WINDOW],
-	[Vector2i(-117, 64), 56, WINDOW],
-	[Vector2i(-112, 47), 88, WINDOW],
-	[Vector2i(-83, -8), 64, WINDOW],
-	[Vector2i(21, 7), 60, FIRE],
-	[Vector2i(-171, -46), 60, DAY],
-	[Vector2i(-169, -42), 60, DAY],
-	[Vector2i(-188, -21), 60, DAY],
-	[Vector2i(-177, -27), 60, DAY],
-	[Vector2i(-79, -8), 60, FIRE],
-]
-## Lamps that went out (LampPost), each on a `dusklamp_out` of HOUSES.
-const LAMPS: Array[Vector2i] = [
-	Vector2i(-12, 13),
-	Vector2i(-22, -29),
-	Vector2i(-29, -51),
-	Vector2i(-49, -62),
-	Vector2i(12, -10),
-	Vector2i(6, -31),
-	Vector2i(-8, -54),
-	Vector2i(-19, -72),
-	Vector2i(-44, -86),
-	Vector2i(-85, -82),
-	Vector2i(-108, -74),
-	Vector2i(-133, -70),
-	Vector2i(-150, -51),
-	Vector2i(-168, -33),
-	Vector2i(-163, -10),
-	Vector2i(-150, 10),
-	Vector2i(-138, 35),
-	Vector2i(-99, 42),
-	Vector2i(-88, 24),
-	Vector2i(13, 32),
-	Vector2i(4, 47),
-	Vector2i(-18, 59),
-	Vector2i(-67, 65)
+	[Vector2i(19, 0), 96, LAMP],
+	[Vector2i(51, 34), 56, WINDOW],
+	[Vector2i(62, 31), 56, WINDOW],
+	[Vector2i(54, 47), 56, WINDOW],
+	[Vector2i(65, 45), 56, WINDOW],
+	[Vector2i(59, 25), 96, LAMP],
+	[Vector2i(42, -40), 56, WINDOW],
+	[Vector2i(58, -46), 56, WINDOW],
+	[Vector2i(48, -30), 56, WINDOW],
+	[Vector2i(56, -32), 56, WINDOW],
+	[Vector2i(53, -51), 96, LAMP],
+	[Vector2i(102, 11), 56, WINDOW],
+	[Vector2i(115, 5), 56, WINDOW],
+	[Vector2i(100, 15), 56, WINDOW],
+	[Vector2i(120, 19), 56, WINDOW],
+	[Vector2i(112, 4), 96, LAMP],
+	[Vector2i(153, -34), 56, WINDOW],
+	[Vector2i(167, -34), 56, WINDOW],
+	[Vector2i(150, -28), 56, WINDOW],
+	[Vector2i(163, -21), 56, WINDOW],
+	[Vector2i(161, -43), 96, LAMP],
+	[Vector2i(17, 8), 150, LAMP],
+	[Vector2i(24, -66), 130, MOTH],
+	[Vector2i(146, 49), 150, SUN],
+	[Vector2i(132, 52), 56, SUN],
+	[Vector2i(160, 52), 56, SUN],
+	[Vector2i(124, 14), 56, SUN],
+	[Vector2i(26, 13), 48, FIRE],
+	[Vector2i(47, 40), 48, FIRE],
+	[Vector2i(14, 63), 48, FIRE],
 ]
 const RESTS: Array[Vector2i] = [
-	Vector2i(12, 15),
-	Vector2i(-19, -15),
-	Vector2i(-63, -84),
-	Vector2i(-160, -42),
-	Vector2i(-110, 62)
+	Vector2i(12, 15), Vector2i(56, 42), Vector2i(51, -40), Vector2i(107, 14), Vector2i(156, -29)
 ]
 
 ## See world_layout.gd.
 const FISHING: Array[Array] = [
-	[&"fish_lampfish", "sea", 4, Rect2i(20, -40, 40, 120)],
-	[&"fish_lampfish", "fresh", 2, Rect2i(-72, -32, 34, 36)],
-	[&"fish_lampfish", "fresh", 2, Rect2i(4, 36, 16, 12)],
-	[&"fish_starcarp", "fresh", 4, Rect2i(-122, -50, 76, 20)],
-	[&"fish_starcarp", "fresh", 1, Rect2i(-112, -92, 16, 12)],
-	[&"fish_starcarp", "fresh", 1, Rect2i(-32, -98, 12, 8)],
-	[&"fish_panefish", "fresh", 3, Rect2i(-132, -32, 24, 36)],
-	[&"fish_panefish", "fresh", 2, Rect2i(-176, -72, 16, 12)],
-	[&"fish_panefish", "sea", 2, Rect2i(-212, -60, 30, 90)],
-	[&"fish_quiet", "fresh", 3, Rect2i(-104, -24, 40, 30)],
-	[&"fish_quiet", "fresh", 2, Rect2i(-148, 50, 16, 12)],
+	[&"fish_cod", "sea", 2, Rect2i(-30, -30, 30, 60)],
+	[&"fish_lampfish", "sea", 4, Rect2i(-34, 24, 40, 56)],
+	[&"fish_glasseel", "sea", 3, Rect2i(140, 74, 60, 24)],
+	[&"fish_lampfish", "fresh", 2, Rect2i(17, 31, 18, 14)],
+	[&"fish_mothcarp", "fresh", 2, Rect2i(74, -47, 20, 14)],
+	[&"fish_mothcarp", "fresh", 2, Rect2i(61, -77, 18, 14)],
+	[&"fish_glasseel", "fresh", 2, Rect2i(103, 37, 18, 14)],
+	[&"fish_stillfin", "fresh", 2, Rect2i(166, -55, 20, 14)],
+	[&"fish_stillfin", "fresh", 2, Rect2i(187, -35, 18, 14)],
+	[&"fish_mothcarp", "fresh", 2, Rect2i(-3, -53, 18, 14)],
+	[&"fish_glasseel", "fresh", 2, Rect2i(141, 23, 18, 14)],
 ]
 const GATHER: Array[Array] = [
-	# Lanternless Shore: wicklilies by the road, tideiron and gloamiron in the black hills.
-	[Vector2i(-19, -42), &"wicklily"],
-	[Vector2i(-19, 52), &"wicklily"],
-	[Vector2i(-8, 19), &"wicklily"],
-	[Vector2i(-1, -22), &"wicklily"],
-	[Vector2i(-2, -60), &"wicklily"],
-	[Vector2i(-31, -5), &"wicklily"],
-	[Vector2i(-4, 49), &"wicklily"],
-	[Vector2i(-23, 6), &"wicklily"],
-	[Vector2i(-32, -26), &"wicklily"],
-	[Vector2i(-13, -32), &"tideiron_vein"],
-	[Vector2i(0, 39), &"gloamiron_vein"],
-	[Vector2i(-21, 34), &"tideiron_vein"],
-	[Vector2i(-20, 75), &"gloamiron_vein"],
-	[Vector2i(22, 62), &"gloamiron_vein"],
-	[Vector2i(12, -21), &"tideiron_vein"],
-	[Vector2i(-26, 49), &"gloamiron_vein"],
-	[Vector2i(28, 39), &"tideiron_vein"],
-	# Mothwood: mothmallow, and gloamiron under the moss.
-	[Vector2i(-25, -46), &"mothmallow"],
-	[Vector2i(-117, -79), &"mothmallow"],
-	[Vector2i(-129, -65), &"mothmallow"],
-	[Vector2i(-30, -76), &"mothmallow"],
-	[Vector2i(-41, -49), &"mothmallow"],
-	[Vector2i(-27, -60), &"mothmallow"],
-	[Vector2i(-145, -63), &"mothmallow"],
-	[Vector2i(-100, -68), &"mothmallow"],
-	[Vector2i(-46, -92), &"mothmallow"],
-	[Vector2i(-11, -80), &"gloamiron_vein"],
-	[Vector2i(-78, -90), &"gloamiron_vein"],
-	[Vector2i(-54, -94), &"gloamiron_vein"],
-	[Vector2i(-121, -90), &"gloamiron_vein"],
-	[Vector2i(-99, -50), &"gloamiron_vein"],
-	[Vector2i(-132, -78), &"tideiron_vein"],
-	[Vector2i(-20, -58), &"gloamiron_vein"],
-	[Vector2i(-77, -55), &"gloamiron_vein"],
-	# The Shatterfields: noonmint where the light landed, daysilver where the sky did.
-	[Vector2i(-167, -53), &"noonmint"],
-	[Vector2i(-138, 23), &"noonmint"],
-	[Vector2i(-152, -1), &"noonmint"],
-	[Vector2i(-156, 13), &"noonmint"],
-	[Vector2i(-168, -6), &"noonmint"],
-	[Vector2i(-180, -15), &"noonmint"],
-	[Vector2i(-161, -29), &"noonmint"],
-	[Vector2i(-144, -54), &"noonmint"],
-	[Vector2i(-151, -15), &"noonmint"],
-	[Vector2i(-187, -35), &"daysilver_vein"],
-	[Vector2i(-146, -70), &"daysilver_vein"],
-	[Vector2i(-174, -72), &"gloamiron_vein"],
-	[Vector2i(-149, -20), &"daysilver_vein"],
-	[Vector2i(-187, 3), &"daysilver_vein"],
-	[Vector2i(-172, 22), &"daysilver_vein"],
-	[Vector2i(-143, -38), &"gloamiron_vein"],
-	[Vector2i(-183, 37), &"daysilver_vein"],
-	# The Quiet: stillwort; daysilver, and nadir on its way down.
-	[Vector2i(-151, 31), &"stillwort"],
-	[Vector2i(-79, 21), &"stillwort"],
-	[Vector2i(-31, 50), &"stillwort"],
-	[Vector2i(-86, 42), &"stillwort"],
-	[Vector2i(-125, 43), &"stillwort"],
-	[Vector2i(-124, 58), &"stillwort"],
-	[Vector2i(-139, 43), &"stillwort"],
-	[Vector2i(-137, 29), &"stillwort"],
-	[Vector2i(-89, 6), &"stillwort"],
-	[Vector2i(-164, 50), &"daysilver_vein"],
-	[Vector2i(-136, 80), &"nadir_vein"],
-	[Vector2i(-122, 40), &"daysilver_vein"],
-	[Vector2i(-80, 80), &"nadir_vein"],
-	[Vector2i(-66, 48), &"daysilver_vein"],
-	[Vector2i(-39, 73), &"nadir_vein"],
-	[Vector2i(-157, 72), &"daysilver_vein"],
-	[Vector2i(-100, 83), &"daysilver_vein"],
-	[Vector2i(-47, 52), &"nadir_vein"],
+	# The Lanternless Shore: lampwort, and the silver the tide leaves.
+	[Vector2i(40, 37), &"lampwort"],
+	[Vector2i(-3, -41), &"lampwort"],
+	[Vector2i(88, 65), &"lampwort"],
+	[Vector2i(-5, 62), &"lampwort"],
+	[Vector2i(5, 27), &"lampwort"],
+	[Vector2i(52, 71), &"lampwort"],
+	[Vector2i(13, -9), &"lampwort"],
+	[Vector2i(50, 7), &"lampwort"],
+	[Vector2i(73, 40), &"lampwort"],
+	[Vector2i(39, 23), &"kingsilver_vein"],
+	[Vector2i(1, -40), &"tideiron_vein"],
+	[Vector2i(84, 69), &"kingsilver_vein"],
+	[Vector2i(-2, 65), &"tideiron_vein"],
+	[Vector2i(47, 60), &"kingsilver_vein"],
+	[Vector2i(-3, 31), &"tideiron_vein"],
+	# The Mothwood: moth orchids in the shade; tideiron under the roots.
+	[Vector2i(19, -22), &"moth_orchid"],
+	[Vector2i(115, -63), &"moth_orchid"],
+	[Vector2i(44, -83), &"moth_orchid"],
+	[Vector2i(72, -18), &"moth_orchid"],
+	[Vector2i(8, -60), &"moth_orchid"],
+	[Vector2i(77, -64), &"moth_orchid"],
+	[Vector2i(100, -34), &"moth_orchid"],
+	[Vector2i(37, -47), &"moth_orchid"],
+	[Vector2i(45, -11), &"moth_orchid"],
+	[Vector2i(21, -30), &"tideiron_vein"],
+	[Vector2i(113, -60), &"kingsilver_vein"],
+	[Vector2i(55, -82), &"tideiron_vein"],
+	[Vector2i(72, -24), &"kingsilver_vein"],
+	[Vector2i(17, -69), &"tideiron_vein"],
+	[Vector2i(81, -55), &"kingsilver_vein"],
+	# The Shatterfields: sunsplinter among the glass; nadir where it went deep.
+	[Vector2i(87, 21), &"sunsplinter"],
+	[Vector2i(179, 64), &"sunsplinter"],
+	[Vector2i(149, -5), &"sunsplinter"],
+	[Vector2i(120, 69), &"sunsplinter"],
+	[Vector2i(108, -18), &"sunsplinter"],
+	[Vector2i(147, 37), &"sunsplinter"],
+	[Vector2i(88, 55), &"sunsplinter"],
+	[Vector2i(115, 37), &"sunsplinter"],
+	[Vector2i(78, -9), &"sunsplinter"],
+	[Vector2i(85, 36), &"tideiron_vein"],
+	[Vector2i(177, 68), &"nadir_vein"],
+	[Vector2i(122, -35), &"tideiron_vein"],
+	[Vector2i(143, 20), &"nadir_vein"],
+	[Vector2i(81, -11), &"tideiron_vein"],
+	[Vector2i(115, 70), &"nadir_vein"],
+	# The Quiet: mutecaps, and nadir.
+	[Vector2i(143, -25), &"mutecap"],
+	[Vector2i(193, 62), &"mutecap"],
+	[Vector2i(204, -2), &"mutecap"],
+	[Vector2i(192, -65), &"mutecap"],
+	[Vector2i(121, -76), &"mutecap"],
+	[Vector2i(166, 24), &"mutecap"],
+	[Vector2i(157, -72), &"mutecap"],
+	[Vector2i(206, -35), &"mutecap"],
+	[Vector2i(172, -9), &"mutecap"],
+	[Vector2i(133, -28), &"nadir_vein"],
+	[Vector2i(197, 59), &"nadir_vein"],
+	[Vector2i(205, -14), &"nadir_vein"],
+	[Vector2i(178, -65), &"nadir_vein"],
+	[Vector2i(162, 15), &"nadir_vein"],
+	[Vector2i(125, -77), &"nadir_vein"],
 ]
 
 const CAMPS: Array[Dictionary] = [
-	# The Lanternless Shore (22-25).
-	{"cell": Vector2i(-11, 23), "members": [&"wickthief", &"wickthief"], "level": 22},
-	{"cell": Vector2i(23, -12), "members": [&"wickthief", &"wickthief"], "level": 22},
-	{"cell": Vector2i(6, -13), "members": [&"wickthief"], "level": 22},
-	{"cell": Vector2i(-7, 39), "members": [&"wickthief"], "level": 22},
-	{"cell": Vector2i(24, 41), "members": [&"wickthief", &"blindgull"], "level": 23},
-	{"cell": Vector2i(-20, 12), "members": [&"wickthief", &"blindgull"], "level": 23},
-	{"cell": Vector2i(-7, -27), "members": [&"blindgull", &"blindgull"], "level": 23},
-	{"cell": Vector2i(-31, 3), "members": [&"blindgull", &"blindgull"], "level": 23},
-	{"cell": Vector2i(10, 57), "members": [&"wickthief", &"wickthief", &"blindgull"], "level": 23},
-	{"cell": Vector2i(10, -37), "members": [&"snuffer", &"wickthief"], "level": 24},
-	{"cell": Vector2i(-39, -8), "members": [&"snuffer", &"wickthief"], "level": 24},
-	{"cell": Vector2i(30, 62), "members": [&"snuffer", &"blindgull"], "level": 24},
-	{"cell": Vector2i(-5, 65), "members": [&"snuffer", &"blindgull"], "level": 24},
+	# The Lanternless Shore (22–25).
+	{"cell": Vector2i(33, 30), "members": [&"wickwalker"], "level": 22},
+	{"cell": Vector2i(39, 54), "members": [&"wickwalker"], "level": 22},
+	{"cell": Vector2i(16, 31), "members": [&"wickwalker", &"wickwalker"], "level": 22},
+	{"cell": Vector2i(55, 9), "members": [&"wickwalker", &"wickwalker"], "level": 22},
+	{"cell": Vector2i(57, 56), "members": [&"saltghast", &"wickwalker"], "level": 22},
+	{"cell": Vector2i(20, 59), "members": [&"saltghast", &"wickwalker"], "level": 23},
+	{"cell": Vector2i(7, 45), "members": [&"saltghast", &"saltghast"], "level": 23},
+	{"cell": Vector2i(28, -5), "members": [&"saltghast", &"saltghast"], "level": 23},
+	{"cell": Vector2i(47, 69), "members": [&"dimmer", &"wickwalker"], "level": 23},
+	{"cell": Vector2i(74, 51), "members": [&"dimmer", &"wickwalker"], "level": 24},
+	{"cell": Vector2i(0, 27), "members": [&"dimmer", &"saltghast"], "level": 24},
+	{"cell": Vector2i(80, 24), "members": [&"dimmer", &"saltghast"], "level": 24},
+	{"cell": Vector2i(8, -5), "members": [&"wickwalker", &"saltghast", &"wickwalker"], "level": 24},
 	{
-		"cell": Vector2i(-41, -24),
-		"members": [&"blindgull", &"wickthief", &"blindgull"],
+		"cell": Vector2i(67, 69),
+		"members": [&"wickwalker", &"saltghast", &"wickwalker"],
 		"level": 24
 	},
-	{"cell": Vector2i(-49, 13), "members": [&"blindgull", &"wickthief", &"blindgull"], "level": 24},
-	{"cell": Vector2i(-10, -48), "members": [&"snuffer", &"wickthief", &"blindgull"], "level": 25},
-	{"cell": Vector2i(-34, -38), "members": [&"snuffer", &"wickthief", &"blindgull"], "level": 25},
-	{"cell": Vector2i(1, -56), "members": [&"snuffer", &"blindgull", &"blindgull"], "level": 25},
-	# The Mothwood (25-28).
-	{"cell": Vector2i(-30, -64), "members": [&"motheaten"], "level": 25},
-	{"cell": Vector2i(-16, -55), "members": [&"motheaten"], "level": 25},
-	{"cell": Vector2i(-48, -68), "members": [&"motheaten"], "level": 25},
-	{"cell": Vector2i(-40, -41), "members": [&"motheaten", &"motheaten"], "level": 25},
-	{"cell": Vector2i(-54, -52), "members": [&"motheaten", &"motheaten"], "level": 25},
-	{"cell": Vector2i(-26, -88), "members": [&"motheaten", &"lampmoth"], "level": 26},
-	{"cell": Vector2i(-53, -92), "members": [&"motheaten", &"lampmoth"], "level": 26},
-	{"cell": Vector2i(-81, -50), "members": [&"lampmoth", &"lampmoth"], "level": 26},
-	{"cell": Vector2i(-88, -63), "members": [&"lampmoth", &"lampmoth"], "level": 26},
-	{"cell": Vector2i(-69, -106), "members": [&"lampmoth", &"motheaten", &"lampmoth"], "level": 26},
-	{"cell": Vector2i(-86, -91), "members": [&"lampmoth", &"motheaten", &"lampmoth"], "level": 26},
-	{"cell": Vector2i(-107, -49), "members": [&"veilspinner", &"motheaten"], "level": 27},
-	{"cell": Vector2i(-94, -108), "members": [&"veilspinner", &"motheaten"], "level": 27},
-	{"cell": Vector2i(-117, -59), "members": [&"veilspinner", &"lampmoth"], "level": 27},
-	{"cell": Vector2i(-108, -104), "members": [&"veilspinner", &"lampmoth"], "level": 27},
-	{"cell": Vector2i(-117, -87), "members": [&"motheaten", &"lampmoth", &"lampmoth"], "level": 27},
-	{"cell": Vector2i(-132, -50), "members": [&"motheaten", &"lampmoth", &"lampmoth"], "level": 27},
+	{"cell": Vector2i(-9, 59), "members": [&"dimmer", &"wickwalker", &"saltghast"], "level": 25},
+	{"cell": Vector2i(89, 70), "members": [&"dimmer", &"wickwalker", &"saltghast"], "level": 25},
+	{"cell": Vector2i(10, -28), "members": [&"dimmer", &"saltghast", &"saltghast"], "level": 25},
+	{"cell": Vector2i(-3, -46), "members": [&"dimmer", &"saltghast", &"saltghast"], "level": 25},
+	# The Mothwood (25–28).
+	{"cell": Vector2i(23, -25), "members": [&"pale_stag"], "level": 25},
+	{"cell": Vector2i(31, -10), "members": [&"pale_stag"], "level": 25},
+	{"cell": Vector2i(25, -47), "members": [&"pale_stag", &"pale_stag"], "level": 25},
+	{"cell": Vector2i(49, -17), "members": [&"pale_stag", &"pale_stag"], "level": 25},
+	{"cell": Vector2i(46, -53), "members": [&"dustmoth", &"pale_stag"], "level": 25},
+	{"cell": Vector2i(12, -64), "members": [&"dustmoth", &"pale_stag"], "level": 26},
+	{"cell": Vector2i(61, 0), "members": [&"dustmoth", &"dustmoth"], "level": 26},
+	{"cell": Vector2i(68, -40), "members": [&"dustmoth", &"dustmoth"], "level": 26},
+	{"cell": Vector2i(76, -21), "members": [&"cocoon_widow", &"pale_stag"], "level": 26},
+	{"cell": Vector2i(54, -68), "members": [&"cocoon_widow", &"pale_stag"], "level": 27},
+	{"cell": Vector2i(29, -77), "members": [&"cocoon_widow", &"dustmoth"], "level": 27},
+	{"cell": Vector2i(77, -59), "members": [&"cocoon_widow", &"dustmoth"], "level": 27},
+	{"cell": Vector2i(49, -84), "members": [&"pale_stag", &"dustmoth", &"pale_stag"], "level": 27},
+	{"cell": Vector2i(68, -77), "members": [&"pale_stag", &"dustmoth", &"pale_stag"], "level": 27},
 	{
-		"cell": Vector2i(-134, -76),
-		"members": [&"veilspinner", &"motheaten", &"lampmoth"],
+		"cell": Vector2i(103, -38),
+		"members": [&"cocoon_widow", &"pale_stag", &"dustmoth"],
 		"level": 28
 	},
 	{
-		"cell": Vector2i(-134, -96),
-		"members": [&"veilspinner", &"motheaten", &"lampmoth"],
+		"cell": Vector2i(97, -57),
+		"members": [&"cocoon_widow", &"pale_stag", &"dustmoth"],
 		"level": 28
 	},
 	{
-		"cell": Vector2i(-146, -69),
-		"members": [&"veilspinner", &"motheaten", &"motheaten"],
+		"cell": Vector2i(91, -82),
+		"members": [&"cocoon_widow", &"dustmoth", &"dustmoth"],
 		"level": 28
 	},
 	{
-		"cell": Vector2i(-148, -92),
-		"members": [&"veilspinner", &"motheaten", &"motheaten"],
+		"cell": Vector2i(114, -68),
+		"members": [&"cocoon_widow", &"dustmoth", &"dustmoth"],
 		"level": 28
 	},
-	# The Shatterfields (28-31).
-	{"cell": Vector2i(-153, -66), "members": [&"reflection"], "level": 28},
-	{"cell": Vector2i(-139, -53), "members": [&"reflection"], "level": 28},
-	{"cell": Vector2i(-159, -81), "members": [&"reflection"], "level": 28},
-	{"cell": Vector2i(-136, -38), "members": [&"reflection", &"shardling"], "level": 28},
-	{"cell": Vector2i(-171, -89), "members": [&"reflection", &"shardling"], "level": 28},
-	{"cell": Vector2i(-138, -24), "members": [&"reflection", &"reflection"], "level": 28},
-	{"cell": Vector2i(-158, -25), "members": [&"reflection", &"reflection"], "level": 28},
-	{"cell": Vector2i(-188, -58), "members": [&"shardling", &"reflection"], "level": 29},
-	{"cell": Vector2i(-176, -33), "members": [&"shardling", &"reflection"], "level": 29},
-	{"cell": Vector2i(-134, -11), "members": [&"shardling", &"shardling"], "level": 29},
-	{"cell": Vector2i(-152, -9), "members": [&"shardling", &"shardling"], "level": 29},
+	# The Shatterfields (28–31).
+	{"cell": Vector2i(89, 33), "members": [&"shardling"], "level": 28},
+	{"cell": Vector2i(71, 23), "members": [&"shardling"], "level": 28},
+	{"cell": Vector2i(109, 26), "members": [&"shardling", &"shardling"], "level": 28},
+	{"cell": Vector2i(96, 6), "members": [&"shardling", &"shardling"], "level": 28},
+	{"cell": Vector2i(67, 3), "members": [&"prism_eye", &"shardling"], "level": 28},
+	{"cell": Vector2i(121, 44), "members": [&"prism_eye", &"shardling"], "level": 29},
+	{"cell": Vector2i(95, 67), "members": [&"prism_eye", &"prism_eye"], "level": 29},
+	{"cell": Vector2i(128, 16), "members": [&"prism_eye", &"prism_eye"], "level": 29},
+	{"cell": Vector2i(78, -15), "members": [&"glassblower", &"shardling"], "level": 29},
+	{"cell": Vector2i(117, -5), "members": [&"glassblower", &"shardling"], "level": 30},
+	{"cell": Vector2i(97, -22), "members": [&"glassblower", &"prism_eye"], "level": 30},
+	{"cell": Vector2i(129, 71), "members": [&"glassblower", &"prism_eye"], "level": 30},
+	{"cell": Vector2i(150, 13), "members": [&"sunfall_golem"], "level": 30},
+	{"cell": Vector2i(127, -27), "members": [&"sunfall_golem"], "level": 30},
 	{
-		"cell": Vector2i(-172, -1),
-		"members": [&"reflection", &"reflection", &"shardling"],
-		"level": 29
+		"cell": Vector2i(159, 33),
+		"members": [&"glassblower", &"shardling", &"prism_eye"],
+		"level": 31
 	},
 	{
-		"cell": Vector2i(-144, 11),
-		"members": [&"reflection", &"reflection", &"shardling"],
-		"level": 29
-	},
-	{"cell": Vector2i(-197, -14), "members": [&"glazier", &"reflection"], "level": 30},
-	{"cell": Vector2i(-163, 10), "members": [&"glazier", &"reflection"], "level": 30},
-	{"cell": Vector2i(-129, 13), "members": [&"glazier", &"shardling"], "level": 30},
-	{"cell": Vector2i(-192, 3), "members": [&"glazier", &"shardling"], "level": 30},
-	{"cell": Vector2i(-156, 24), "members": [&"glazier", &"reflection", &"shardling"], "level": 30},
-	{"cell": Vector2i(-182, 20), "members": [&"glazier", &"reflection", &"shardling"], "level": 30},
-	{"cell": Vector2i(-169, 31), "members": [&"glazier", &"reflection", &"shardling"], "level": 31},
-	{"cell": Vector2i(-186, 38), "members": [&"glazier", &"reflection", &"shardling"], "level": 31},
-	# The Quiet (30-33).
-	{"cell": Vector2i(-147, 42), "members": [&"hushhound"], "level": 30},
-	{"cell": Vector2i(-157, 55), "members": [&"hushhound"], "level": 30},
-	{"cell": Vector2i(-170, 68), "members": [&"hushhound", &"hushhound"], "level": 30},
-	{"cell": Vector2i(-146, 65), "members": [&"hushhound", &"hushhound"], "level": 30},
-	{"cell": Vector2i(-130, 63), "members": [&"standstill", &"hushhound"], "level": 31},
-	{"cell": Vector2i(-129, 26), "members": [&"standstill", &"hushhound"], "level": 31},
-	{"cell": Vector2i(-104, 84), "members": [&"standstill", &"standstill"], "level": 31},
-	{"cell": Vector2i(-108, 30), "members": [&"standstill", &"standstill"], "level": 31},
-	{"cell": Vector2i(-85, 80), "members": [&"shusher"], "level": 31},
-	{"cell": Vector2i(-87, 50), "members": [&"shusher"], "level": 31},
-	{"cell": Vector2i(-113, 8), "members": [&"shusher", &"standstill"], "level": 32},
-	{"cell": Vector2i(-56, 78), "members": [&"shusher", &"standstill"], "level": 32},
-	{"cell": Vector2i(-68, 51), "members": [&"shusher", &"hushhound"], "level": 32},
-	{"cell": Vector2i(-78, 39), "members": [&"shusher", &"hushhound"], "level": 32},
-	{"cell": Vector2i(-92, 14), "members": [&"longshadow", &"standstill"], "level": 32},
-	{"cell": Vector2i(-47, 33), "members": [&"longshadow", &"standstill"], "level": 32},
-	{"cell": Vector2i(-68, 20), "members": [&"shusher", &"longshadow"], "level": 33},
-	{"cell": Vector2i(-95, -2), "members": [&"shusher", &"longshadow"], "level": 33},
-	{
-		"cell": Vector2i(-34, 19),
-		"members": [&"longshadow", &"hushhound", &"standstill"],
-		"level": 33
+		"cell": Vector2i(152, -9),
+		"members": [&"glassblower", &"shardling", &"prism_eye"],
+		"level": 31
 	},
 	{
-		"cell": Vector2i(-71, 3),
-		"members": [&"longshadow", &"hushhound", &"standstill"],
-		"level": 33
+		"cell": Vector2i(155, 65),
+		"members": [&"sunfall_golem", &"shardling", &"prism_eye"],
+		"level": 31
 	},
-	{"cell": Vector2i(-84, -16), "members": [&"shusher", &"longshadow", &"hushhound"], "level": 33},
+	{
+		"cell": Vector2i(182, 68),
+		"members": [&"sunfall_golem", &"shardling", &"prism_eye"],
+		"level": 31
+	},
+	# The Quiet (30–32).
+	{"cell": Vector2i(138, -26), "members": [&"hush"], "level": 30},
+	{"cell": Vector2i(156, -13), "members": [&"hush"], "level": 30},
+	{"cell": Vector2i(151, -42), "members": [&"hush", &"hush"], "level": 30},
+	{"cell": Vector2i(162, 20), "members": [&"hush", &"hush"], "level": 30},
+	{"cell": Vector2i(178, -5), "members": [&"unbell", &"hush"], "level": 30},
+	{"cell": Vector2i(132, -50), "members": [&"unbell", &"hush"], "level": 30},
+	{"cell": Vector2i(177, -35), "members": [&"unbell", &"unbell"], "level": 31},
+	{"cell": Vector2i(107, -49), "members": [&"unbell", &"unbell"], "level": 31},
+	{"cell": Vector2i(186, 17), "members": [&"mute_choir", &"hush"], "level": 31},
+	{"cell": Vector2i(193, -21), "members": [&"mute_choir", &"hush"], "level": 31},
+	{"cell": Vector2i(160, -67), "members": [&"mute_choir", &"unbell"], "level": 31},
+	{"cell": Vector2i(179, 41), "members": [&"mute_choir", &"unbell"], "level": 31},
+	{"cell": Vector2i(133, -79), "members": [&"hush", &"unbell", &"hush"], "level": 32},
+	{"cell": Vector2i(208, -5), "members": [&"hush", &"unbell", &"hush"], "level": 32},
+	{"cell": Vector2i(208, -40), "members": [&"mute_choir", &"hush", &"unbell"], "level": 32},
+	{"cell": Vector2i(189, -69), "members": [&"mute_choir", &"hush", &"unbell"], "level": 32},
+	{"cell": Vector2i(204, 32), "members": [&"mute_choir", &"unbell", &"unbell"], "level": 32},
+	{"cell": Vector2i(188, 66), "members": [&"mute_choir", &"unbell", &"unbell"], "level": 32},
 	# Out at night only.
-	{"cell": Vector2i(-37, 7), "members": [&"snuffer", &"snuffer"], "level": 24, "night": true},
 	{
-		"cell": Vector2i(-86, -68),
-		"members": [&"veilspinner", &"veilspinner", &"lampmoth"],
+		"cell": Vector2i(52, 56),
+		"members": [&"dimmer", &"dimmer", &"saltghast"],
+		"level": 24,
+		"night": true
+	},
+	{
+		"cell": Vector2i(82, -62),
+		"members": [&"cocoon_widow", &"cocoon_widow", &"dustmoth"],
 		"level": 27,
 		"night": true
 	},
 	{
-		"cell": Vector2i(-134, 17),
-		"members": [&"glazier", &"glazier", &"reflection"],
+		"cell": Vector2i(152, 48),
+		"members": [&"glassblower", &"glassblower", &"prism_eye"],
 		"level": 30,
 		"night": true
 	},
 	{
-		"cell": Vector2i(-49, 69),
-		"members": [&"longshadow", &"shusher", &"shusher"],
-		"level": 33,
+		"cell": Vector2i(197, -11),
+		"members": [&"mute_choir", &"mute_choir", &"unbell"],
+		"level": 31,
 		"night": true
 	},
 	# Patrols on the roads.
 	{
-		"cell": Vector2i(-28, -38),
-		"route": [Vector2i(-25, -28), Vector2i(-28, -38), Vector2i(-33, -48)],
-		"members": [&"wickthief", &"blindgull"],
-		"level": 24
+		"cell": Vector2i(36, 50),
+		"route": [Vector2i(28, 48), Vector2i(36, 50), Vector2i(42, 48)],
+		"members": [&"wickwalker", &"saltghast"],
+		"level": 23
 	},
 	{
-		"cell": Vector2i(-88, -78),
-		"route": [Vector2i(-78, -79), Vector2i(-88, -78), Vector2i(-98, -74)],
-		"members": [&"motheaten", &"veilspinner"],
+		"cell": Vector2i(66, -33),
+		"route": [Vector2i(60, -36), Vector2i(66, -33), Vector2i(72, -30)],
+		"members": [&"pale_stag", &"dustmoth"],
 		"level": 26
 	},
 	{
-		"cell": Vector2i(-142, -61),
-		"route": [Vector2i(-134, -66), Vector2i(-142, -61), Vector2i(-150, -54)],
-		"members": [&"reflection", &"shardling"],
+		"cell": Vector2i(121, 29),
+		"route": [Vector2i(116, 24), Vector2i(121, 29), Vector2i(126, 34)],
+		"members": [&"shardling", &"prism_eye"],
 		"level": 29
 	},
 	{
-		"cell": Vector2i(-147, 28),
-		"route": [Vector2i(-150, 20), Vector2i(-147, 28), Vector2i(-141, 37)],
-		"members": [&"reflection", &"glazier"],
-		"level": 30
-	},
-	{
-		"cell": Vector2i(-85, 16),
-		"route": [Vector2i(-85, 24), Vector2i(-85, 16), Vector2i(-85, 8)],
-		"members": [&"longshadow", &"shusher"],
-		"level": 33
+		"cell": Vector2i(137, -7),
+		"route": [Vector2i(132, -2), Vector2i(137, -7), Vector2i(142, -12)],
+		"members": [&"hush", &"unbell"],
+		"level": 31
 	},
 ]
 const ENEMY_SCENES: Dictionary[StringName, String] = {
-	&"wickthief": "res://src/entities/enemies/wickthief.tscn",
-	&"blindgull": "res://src/entities/enemies/blindgull.tscn",
-	&"snuffer": "res://src/entities/enemies/snuffer.tscn",
-	&"motheaten": "res://src/entities/enemies/motheaten.tscn",
-	&"lampmoth": "res://src/entities/enemies/lampmoth.tscn",
-	&"veilspinner": "res://src/entities/enemies/veilspinner.tscn",
-	&"reflection": "res://src/entities/enemies/reflection.tscn",
+	&"wickwalker": "res://src/entities/enemies/wickwalker.tscn",
+	&"saltghast": "res://src/entities/enemies/saltghast.tscn",
+	&"dimmer": "res://src/entities/enemies/dimmer.tscn",
+	&"pale_stag": "res://src/entities/enemies/pale_stag.tscn",
+	&"dustmoth": "res://src/entities/enemies/dustmoth.tscn",
+	&"cocoon_widow": "res://src/entities/enemies/cocoon_widow.tscn",
 	&"shardling": "res://src/entities/enemies/shardling.tscn",
-	&"glazier": "res://src/entities/enemies/glazier.tscn",
-	&"hushhound": "res://src/entities/enemies/hushhound.tscn",
-	&"standstill": "res://src/entities/enemies/standstill.tscn",
-	&"shusher": "res://src/entities/enemies/shusher.tscn",
-	&"longshadow": "res://src/entities/enemies/longshadow.tscn",
+	&"prism_eye": "res://src/entities/enemies/prism_eye.tscn",
+	&"glassblower": "res://src/entities/enemies/glassblower.tscn",
+	&"sunfall_golem": "res://src/entities/enemies/sunfall_golem.tscn",
+	&"hush": "res://src/entities/enemies/hush.tscn",
+	&"unbell": "res://src/entities/enemies/unbell.tscn",
+	&"mute_choir": "res://src/entities/enemies/mute_choir.tscn",
 }
 
 const SPAWNS: Dictionary[String, Vector2] = {
-	"Default": Vector2(20, 11),
+	"Default": Vector2(13, 11),
 	"Revive": Vector2(21, 15),
-	"Harbor": Vector2(46, 10),
+	"Harbor": Vector2(-13, 10),
+	"FromChrysalis": Vector2(36, -65),
+	"FromNoonfall": Vector2(148, 46),
+	"FromLantern": Vector2(150, -61),
 }
 const NPCS: Array[Dictionary] = Folk.NPCS
-const PLAYER_START: Vector2 = Vector2(328, 184)
+const PLAYER_START: Vector2 = Vector2(216, 184)

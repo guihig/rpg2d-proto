@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="ShopData" format=3]
+
+[ext_resource type="Script" path="res://src/items/shop/shop_data.gd" id="1_l8o4o"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_eom5f"]
+[ext_resource type="Resource" path="res://data/items/plain_arrow.tres" id="3_p06uj"]
+[ext_resource type="Resource" path="res://data/items/barbed_arrow.tres" id="4_t8y3r"]
+[ext_resource type="Resource" path="res://data/items/steam_tonic.tres" id="5_vpeq6"]
+[ext_resource type="Resource" path="res://data/items/marrow_tonic.tres" id="6_vtgca"]
+[ext_resource type="Resource" path="res://data/items/heartbeat_draught.tres" id="7_rinrf"]
+[ext_resource type="Resource" path="res://data/items/salt.tres" id="8_vtgca"]
+[ext_resource type="Resource" path="res://data/items/flour.tres" id="9_rinrf"]
+[ext_resource type="Resource" path="res://data/items/egg.tres" id="10_yi1bl"]
+[ext_resource type="Resource" path="res://data/items/onion.tres" id="11_2ifcx"]
+[ext_resource type="Resource" path="res://data/items/spices.tres" id="12_hfd65"]
+
+[resource]
+script = ExtResource("1_l8o4o")
+id = &"well_trader"
+display_name = "Murl's Comforts"
+greeting = "Tonics, blankets and something warm to drink. Nobody in the well sleeps badly on purpose."
+stock = Array[ExtResource("2_eom5f")]([ExtResource("3_p06uj"), ExtResource("4_t8y3r"), ExtResource("5_vpeq6"), ExtResource("6_vtgca"), ExtResource("7_rinrf"), ExtResource("8_vtgca"), ExtResource("9_rinrf"), ExtResource("10_yi1bl"), ExtResource("11_2ifcx"), ExtResource("12_hfd65")])

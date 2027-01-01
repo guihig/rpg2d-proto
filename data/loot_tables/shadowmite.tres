@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="LootTable" format=3]
+
+[ext_resource type="Script" path="res://src/items/loot_entry.gd" id="1_y86ps"]
+[ext_resource type="Resource" path="res://data/loot_tables/potions_tide.tres" id="2_h8gxv"]
+[ext_resource type="Resource" path="res://data/loot_tables/gear_tide.tres" id="3_tg7se"]
+[ext_resource type="Resource" path="res://data/items/spirit_shard.tres" id="4_nyo2s"]
+[ext_resource type="Script" path="res://src/items/loot_table.gd" id="5_7o2pn"]
+
+[sub_resource type="Resource" id="Resource_m4yjw"]
+script = ExtResource("1_y86ps")
+sub_table = ExtResource("2_h8gxv")
+weight = 3
+
+[sub_resource type="Resource" id="Resource_wx03h"]
+script = ExtResource("1_y86ps")
+sub_table = ExtResource("3_tg7se")
+weight = 3
+
+[sub_resource type="Resource" id="Resource_4lmx2"]
+script = ExtResource("1_y86ps")
+item = ExtResource("4_nyo2s")
+max_count = 2
+
+[resource]
+script = ExtResource("5_7o2pn")
+nothing_weight = 18
+entries = Array[ExtResource("1_y86ps")]([SubResource("Resource_m4yjw"), SubResource("Resource_wx03h"), SubResource("Resource_4lmx2")])

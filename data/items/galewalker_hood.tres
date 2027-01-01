@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_8f0of"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_tx5le"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_b0l1n"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_my873"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5jvaw"]
+atlas = ExtResource("2_tx5le")
+region = Rect2(256, 7632, 16, 16)
+
+[sub_resource type="Resource" id="Resource_06khk"]
+script = ExtResource("3_b0l1n")
+stat = &"defense"
+flat = 31.0
+
+[sub_resource type="Resource" id="Resource_0sris"]
+script = ExtResource("3_b0l1n")
+stat = &"attack"
+flat = 14.0
+
+[sub_resource type="Resource" id="Resource_inywb"]
+script = ExtResource("3_b0l1n")
+stat = &"crit_chance"
+flat = 0.077
+
+[resource]
+script = ExtResource("4_my873")
+slot = 3
+modifiers = Array[ExtResource("3_b0l1n")]([SubResource("Resource_06khk"), SubResource("Resource_0sris"), SubResource("Resource_inywb")])
+affix_pool = ExtResource("1_8f0of")
+look = &"galewalker_hood"
+tier = 6
+id = &"galewalker_hood"
+display_name = "Galewalker Hood"
+icon = SubResource("AtlasTexture_5jvaw")
+rarity = 3
+value = 900
+description = "Feathers sewn on in rows. They lift in a wind and so, a little, do you."

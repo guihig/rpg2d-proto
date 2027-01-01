@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_iema5"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_dmgir"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_6kr20"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_u4tci"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dj3v7"]
+atlas = ExtResource("2_dmgir")
+region = Rect2(432, 7552, 16, 16)
+
+[sub_resource type="Resource" id="Resource_51rwr"]
+script = ExtResource("3_6kr20")
+stat = &"max_mp"
+flat = 29.0
+
+[resource]
+script = ExtResource("4_u4tci")
+slot = 9
+weapon_type = &"wand"
+modifiers = Array[ExtResource("3_6kr20")]([SubResource("Resource_51rwr")])
+shot_damage = 33
+affix_pool = ExtResource("1_iema5")
+tier = 6
+id = &"feather_wand"
+display_name = "Feather Wand"
+icon = SubResource("AtlasTexture_dj3v7")
+rarity = 1
+value = 120
+description = "One long feather from something nobody has seen whole."

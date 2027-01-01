@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_34t17"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_5q5te"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_0m0js"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_krw3u"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yhgar"]
+atlas = ExtResource("2_5q5te")
+region = Rect2(176, 3008, 16, 16)
+
+[sub_resource type="Resource" id="Resource_6hg0j"]
+script = ExtResource("3_0m0js")
+stat = &"crit_chance"
+flat = 0.054
+
+[resource]
+script = ExtResource("4_krw3u")
+slot = 9
+weapon_type = &"wand"
+modifiers = Array[ExtResource("3_0m0js")]([SubResource("Resource_6hg0j")])
+shot_damage = 27
+affix_pool = ExtResource("1_34t17")
+tier = 5
+id = &"dreamwick"
+display_name = "Dreamwick"
+icon = SubResource("AtlasTexture_yhgar")
+rarity = 2
+value = 300
+description = "A wand of willow from the moor. It shows you what you want to hit."

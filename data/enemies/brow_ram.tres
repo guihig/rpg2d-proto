@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Resource" path="res://data/loot_tables/brow_ram.tres" id="1_m0e16"]
+[ext_resource type="Resource" path="res://data/gathering/body_brow_ram.tres" id="1_xmoso"]
+[ext_resource type="Resource" path="res://data/items/mutton.tres" id="2_ijb6p"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_xmoso"]
+[ext_resource type="Script" path="res://src/entities/enemies/enemy_data.gd" id="3_ijb6p"]
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="4_8e4ms"]
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="5_ea2s5"]
+
+[sub_resource type="Resource" id="Resource_dtwaa"]
+script = ExtResource("5_ea2s5")
+max_hp = 1274
+attack = 58
+defense = 24
+move_speed = 70.0
+crit_chance = 0.0
+
+[resource]
+script = ExtResource("3_ijb6p")
+id = &"brow_ram"
+display_name = "Brow Ram"
+stats = SubResource("Resource_dtwaa")
+xp = 166
+skill_xp_scale = 0.11
+level = 34
+loot_table = ExtResource("1_m0e16")
+gold_min = 32
+gold_max = 58
+gold_chance = 0.45
+carcass = ExtResource("1_xmoso")
+food = ExtResource("2_ijb6p")
+food_chance = 0.5
+aggro_range = 120.0
+leash_range = 260.0
+attack_range = 100.0
+attack_cooldown = 1.6
+steady = true

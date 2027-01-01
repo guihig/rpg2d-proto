@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_off3x"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_35wh2"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_oj1yn"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_dcay5"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ydkye"]
+atlas = ExtResource("2_35wh2")
+region = Rect2(0, 6784, 16, 16)
+
+[sub_resource type="Resource" id="Resource_j8a1t"]
+script = ExtResource("3_oj1yn")
+stat = &"attack"
+flat = 41.0
+
+[sub_resource type="Resource" id="Resource_du0p1"]
+script = ExtResource("3_oj1yn")
+stat = &"crit_chance"
+flat = 0.05
+
+[sub_resource type="Resource" id="Resource_2luxx"]
+script = ExtResource("3_oj1yn")
+stat = &"max_hp"
+flat = 27.0
+
+[resource]
+script = ExtResource("4_dcay5")
+weapon_type = &"sword"
+modifiers = Array[ExtResource("3_oj1yn")]([SubResource("Resource_j8a1t"), SubResource("Resource_du0p1"), SubResource("Resource_2luxx")])
+affix_pool = ExtResource("1_off3x")
+tier = 4
+dropped_by = "Dame Dustwing"
+id = &"silk_shears"
+display_name = "Silk Shears"
+icon = SubResource("AtlasTexture_ydkye")
+rarity = 3
+value = 600
+description = "One blade from a pair. The other is still cutting, somewhere, by itself."

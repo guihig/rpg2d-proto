@@ -73,14 +73,14 @@ const PICKAXES: Array[Array] = [
 		"You lift it. It does the rest. It has been wanting to."
 	],
 	[
-		&"daysilver_pickaxe",
-		"Daysilver Pickaxe",
-		Vector2i(11, 402),
+		&"obdurite_pickaxe",
+		"Obdurite Pickaxe",
+		Vector2i(11, 471),
 		3,
-		3200,
-		2.2,
+		3400,
+		2.1,
 		0.6,
-		"Lights up what it is about to hit. Fair warning."
+		"The stone gives up before you swing. It has heard about this pickaxe."
 	],
 ]
 ## Seconds of work on a vein and on a rich one, with the worn pickaxe.
@@ -182,26 +182,48 @@ const VEINS: Array[Array] = [
 		0.07
 	],
 	[
-		&"gloamiron_vein",
-		"Gloamiron Vein",
-		&"gloamiron_ore",
-		24,
-		350,
-		Vector2i(0, 402),
-		Vector2i(1, 402),
-		&"dusk_opal",
+		&"galvan_vein",
+		"Galvan Vein",
+		&"galvan_ore",
+		29,
+		500,
+		Vector2i(0, 471),
+		Vector2i(1, 471),
+		&"spinel",
 		0.05
 	],
 	[
-		&"daysilver_vein",
-		"Daysilver Vein",
-		&"daysilver_ore",
-		28,
-		450,
-		Vector2i(2, 402),
-		Vector2i(3, 402),
-		&"dusk_opal",
+		&"obdurite_vein",
+		"Obdurite Vein",
+		&"obdurite_ore",
+		33,
+		620,
+		Vector2i(2, 471),
+		Vector2i(3, 471),
+		&"spinel",
 		0.07
+	],
+	[
+		&"skyiron_vein",
+		"Skyiron Vein",
+		&"skyiron_ore",
+		37,
+		760,
+		Vector2i(0, 187),
+		Vector2i(1, 187),
+		&"spinel",
+		0.08
+	],
+	[
+		&"zephyrite_vein",
+		"Zephyrite Vein",
+		&"zephyrite_ore",
+		43,
+		900,
+		Vector2i(16, 187),
+		Vector2i(17, 187),
+		&"windglass",
+		0.06
 	],
 ]
 ## Vein -> [name, cell, spent cell, light] of its rich kind (dungeons).
@@ -224,10 +246,14 @@ const RICH: Dictionary[StringName, Array] = {
 	["Rich Tideiron Vein", Vector2i(4, 353), Vector2i(7, 120), Color(0.4, 0.85, 0.8, 0.5)],
 	&"nadir_vein":
 	["Rich Nadir Vein", Vector2i(5, 353), Vector2i(7, 120), Color(0.5, 0.55, 1.0, 0.55)],
-	&"gloamiron_vein":
-	["Rich Gloamiron Vein", Vector2i(4, 402), Vector2i(7, 120), Color(0.6, 0.45, 0.8, 0.5)],
-	&"daysilver_vein":
-	["Rich Daysilver Vein", Vector2i(5, 402), Vector2i(7, 120), Color(1.0, 0.95, 0.75, 0.6)],
+	&"galvan_vein":
+	["Rich Galvan Vein", Vector2i(4, 471), Vector2i(7, 120), Color(0.85, 0.9, 0.95, 0.5)],
+	&"obdurite_vein":
+	["Rich Obdurite Vein", Vector2i(5, 471), Vector2i(7, 120), Color(0.7, 0.45, 0.95, 0.55)],
+	&"skyiron_vein":
+	["Rich Skyiron Vein", Vector2i(2, 187), Vector2i(7, 120), Color(0.55, 0.75, 1.0, 0.55)],
+	&"zephyrite_vein":
+	["Rich Zephyrite Vein", Vector2i(18, 187), Vector2i(7, 120), Color(0.7, 1.0, 0.85, 0.55)],
 }
 ## [output, blacksmithing level, gold, xp, {material: count}], also at Orrin's.
 const SMELTING: Dictionary[StringName, Array] = {

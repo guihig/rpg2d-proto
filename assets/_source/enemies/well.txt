@@ -1,0 +1,338 @@
+# The Marrow Well: every one is a Firebox enemy in the well's colors: deepsleeper (the ash
+# raker, crusted in bone, its eyes shut and glowing), splinterthrower (the spark thrower),
+# dreamspeaker (the valve tender, in dream violet) and marrowmite (the clinkerling, in marrow).
+# Read by tools/content/art_enemies.gd. Written by .tmp/mw1/enemies.py.
+
+@ head.deepsleeper front 6 4
+.....aaa.....
+...aa000aa...
+..a0000000a..
+..a0000000a..
+..99pP9Pp99..
+..9pvp9pvp9..
+..99pP9Pp99..
+..989888989..
+..988888889..
+...9888889...
+..ss99999ss..
+
+@ head.deepsleeper side 6 4
+.....aaa.....
+...aa000aa...
+..a0000000a..
+..a0000000aa.
+..9999999pP..
+..9999999vp..
+..9999999pP..
+..999998889..
+..999988888..
+...9999888...
+..sss9999ss..
+
+@ head.deepsleeper back 6 4
+.....aaa.....
+...aa000aa...
+..a0000000a..
+..a0000000a..
+..apppppppa..
+..999999999..
+..999999999..
+..999999999..
+..999999999..
+...9999999...
+..sssssssss..
+
+@ torso.deepsleeper front 5 15
+..90999999909..
+..90999999909..
+.9900999990099.
+.9990000000999.
+.999000s000999.
+999999999999999
+888888888888888
+
+@ torso.deepsleeper side 6 15
+..90000009..
+..900000009.
+.99000000099
+.99900000099
+.9990000009.
+999999999999
+888888888888
+
+@ torso.deepsleeper back 5 15
+..90999999909..
+..90999999909..
+.9900999990099.
+.9990000000999.
+.9990000000999.
+999999999999999
+888888888888888
+
+@ weapon.deepsleeper front 2 9
+.A.A.A.
+.AAAAA.
+...A...
+...0...
+...0...
+...0...
+...a...
+..aa...
+
+@ weapon.deepsleeper side 11 9
+.A.A.A.
+.AAAAA.
+...A...
+...0...
+...0...
+...0...
+...a...
+..aa...
+
+@ weapon.deepsleeper back 18 9
+.A.A.A.
+.AAAAA.
+...A...
+...0...
+...0...
+...0...
+...a...
+..aa...
+
+@ head.splinterthrower front 6 5
+.....nnn.....
+....nmmmn....
+...nmmmmmn...
+..nmmmmmmmn..
+..ndsssssdn..
+..nsaaaaasn..
+..ndsssssdn..
+..ndssAssdn..
+..nmdsssdmn..
+...nmmmmmn...
+..nnmmmmmn...
+
+@ head.splinterthrower side 6 5
+.....nnn.....
+....nmmmn....
+...nmmmmmn...
+..nmmmmmmmn..
+..nmmmdsss...
+..nmmmsaaa...
+..nmmmdsss...
+..nmmmdssA...
+..nmmmmdsd...
+...nmmmmmn...
+..nnmmmmmn...
+
+@ head.splinterthrower back 6 5
+.....nnn.....
+....nmmmn....
+...nmmmmmn...
+..nmmmmmmmn..
+..nmmmmmmmn..
+..nmmmmmmmn..
+..nmmmmmmmn..
+..nmmmmmmmn..
+..nmmmmmmmn..
+...nmmmmmn...
+..nnmmmmmn...
+
+@ torso.splinterthrower front 5 15
+..nnmmammnnK...
+..nnmmmammnnK..
+.nnmmmmmammnnK.
+.nnmmmmmmammnnK
+.nnmmmmmmmammnK
+nnnmmmmmmmmmanK
+KKKKKKKKKKKKKKK
+
+@ torso.splinterthrower side 6 15
+..nnmmamnK..
+..nnmmmamnK.
+.nnmmmmmanK.
+.nnmmmmmmanK
+.nnmmmmmmmK.
+nnnmmmmmmmnK
+KKKKKKKKKKKK
+
+@ torso.splinterthrower back 5 15
+..nnmmmmmnnK...
+..nnmmmmmmnnK..
+.nnmmmmmmmmnnK.
+.nnmmmmmmmmmnnK
+.nnmmmmmmmmmmnK
+nnnmmmmmmmmmmnK
+KKKKKKKKKKKKKKK
+
+@ weapon.splinterthrower front 2 9
+.n...
+.n...
+.n...
+.nn..
+..n..
+.n.n.
+nsasn
+.aAa.
+
+@ weapon.splinterthrower side 11 9
+.n...
+.n...
+.n...
+.nn..
+..n..
+.n.n.
+nsasn
+.aAa.
+
+@ weapon.splinterthrower back 18 9
+.n...
+.n...
+.n...
+.nn..
+..n..
+.n.n.
+nsasn
+.aAa.
+
+@ head.dreamspeaker front 6 4
+....PvvvP....
+....v.P.v....
+....PvvvP....
+......P......
+..pPPPPPPPp..
+..pPSSSSSPp..
+..pPSwPSSPp..
+..pPSSSSSPp..
+..pPPPPPPPp..
+...pPPPPPp...
+..ppppppppp..
+
+@ head.dreamspeaker side 6 4
+....PvvvP....
+....v.P.v....
+....PvvvP....
+......P......
+..pPPPPPPPp..
+..pPPPPPSSS..
+..pPPPPPSwP..
+..pPPPPPSSS..
+..pPPPPPPPp..
+...pPPPPPp...
+..ppppppppp..
+
+@ head.dreamspeaker back 6 4
+....PvvvP....
+....v.P.v....
+....PvvvP....
+......P......
+..pPPPPPPPp..
+..pPPPPPPPp..
+..pPPPPPPPp..
+..pPPPPPPPp..
+..pPPPPPPPp..
+...pPPPPPp...
+..ppppppppp..
+
+@ torso.dreamspeaker front 5 15
+..KppPpPppK....
+..KpppPvpppK...
+.KppppPvppppK..
+.KppppPvppppK..
+.KppppPvpppppK.
+KpppppPvppppppK
+KKKKKKKKKKKKKKK
+
+@ torso.dreamspeaker side 6 15
+..KpppPpK...
+..KpppPvpK..
+.KppppPvppK.
+.KppppPvpppK
+.KppppPvppK.
+KpppppPvpppK
+KKKKKKKKKKKK
+
+@ torso.dreamspeaker back 5 15
+..KpppppppK....
+..KppppppppK...
+.KppppppppppK..
+.KppppppppppK..
+.KpppppppppppK.
+KpppppppppppppK
+KKKKKKKKKKKKKKK
+
+@ weapon.dreamspeaker front 2 12
+.PvP.
+P.v.P
+.PvP.
+..P..
+..P..
+..n..
+..n..
+
+@ weapon.dreamspeaker side 11 12
+.PvP.
+P.v.P
+.PvP.
+..P..
+..P..
+..n..
+..n..
+
+@ weapon.dreamspeaker back 18 12
+.PvP.
+P.v.P
+.PvP.
+..P..
+..P..
+..n..
+..n..
+
+@ body.marrowmite front 3 8
+....Rrr......rrr...
+...rRRq.....rRRRrq.
+....qqrRRRRRrRRqr..
+..q.rrRRRRRRrqqqr..
+....RRRRRRRRRrrr...
+...RRRRRRRRRRRqq..R
+...RRRRKRRRRKRSq...
+...RRRKKRRRKKqqr...
+..rrRRKKRRRKKqrRRr.
+.RRRrwRRRRqqqrwRRqr
+rRRRqrRRKKKqrrRRRqr
+rRRqqrqqqqrrrrRqqqr
+.rqqrrrrrSrrSErqqr.
+..rr....EEE....rr..
+
+@ body.marrowmite side 2 7
+......rr............
+.....rRRqr..RRr.....
+.....rRRqr..RRr...q.
+.....rRqqrRRrrr.....
+...q.rqqqrRRRRRq....
+.....RrRRRRRRRRq....
+....RRRRRRRRRRRqq..R
+....RRRRRRRRRRKRq...
+..rrrRRRRRRRRRKKr...
+.rRRRrRRRRRRRqKKr...
+.RRRRqrRRRRqqwqrr...
+rRRRqqrRRqqqqrrKKr..
+.qqqqqrqqqqrrrERRqr.
+.rqqqrrrrrSrrSErqqr.
+...r.....EEE...rrr..
+
+@ body.marrowmite back 3 8
+...rrr......Rrr....
+..rRRRr.....RRqr.q.
+..rRRqrRRRRRrqq....
+..qqqqrRRRRRRrr....
+...rrrRRRRrrRRq....
+...RRRRRRRRRrrqq..R
+...RRrRRRRRRRRSq...
+...RRRrrRRRRRqqr...
+.rRRrRRRrRRRqqqrr..
+rRRRqrRRRRqqqqRRRr.
+rRRRqrRRqqqqrrRRRqr
+rRqqqrqqqqrrrrRRqqr
+.rqqrrrrrSrrSErqqr.
+..rr....EEE....rr..

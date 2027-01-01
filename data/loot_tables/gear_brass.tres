@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="LootTable" format=3]
+
+[ext_resource type="Script" path="res://src/items/loot_entry.gd" id="1_mth8l"]
+[ext_resource type="Resource" path="res://data/loot_tables/gear_uncommon_5.tres" id="2_dpbto"]
+[ext_resource type="Resource" path="res://data/loot_tables/gear_rare_5.tres" id="3_mgweb"]
+[ext_resource type="Resource" path="res://data/loot_tables/gear_epic_5.tres" id="4_ahl1l"]
+[ext_resource type="Resource" path="res://data/loot_tables/gear_legendary.tres" id="5_neew8"]
+[ext_resource type="Script" path="res://src/items/loot_table.gd" id="6_xowhd"]
+
+[sub_resource type="Resource" id="Resource_hvrjs"]
+script = ExtResource("1_mth8l")
+sub_table = ExtResource("2_dpbto")
+weight = 600
+
+[sub_resource type="Resource" id="Resource_7duq5"]
+script = ExtResource("1_mth8l")
+sub_table = ExtResource("3_mgweb")
+weight = 375
+
+[sub_resource type="Resource" id="Resource_43tl0"]
+script = ExtResource("1_mth8l")
+sub_table = ExtResource("4_ahl1l")
+weight = 22
+
+[sub_resource type="Resource" id="Resource_hh32a"]
+script = ExtResource("1_mth8l")
+sub_table = ExtResource("5_neew8")
+weight = 3
+
+[resource]
+script = ExtResource("6_xowhd")
+entries = Array[ExtResource("1_mth8l")]([SubResource("Resource_hvrjs"), SubResource("Resource_7duq5"), SubResource("Resource_43tl0"), SubResource("Resource_hh32a")])

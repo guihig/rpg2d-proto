@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_g8t8e"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_oy3lm"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="3_ciqwt"]
+
+[sub_resource type="Resource" id="Resource_ic2wp"]
+script = ExtResource("1_g8t8e")
+target = &"the_long_fall"
+label = "The Long Fall landed"
+
+[resource]
+script = ExtResource("3_ciqwt")
+id = &"well_3_fall"
+title = "Landing"
+giver = "Sleepwarden Agna Hollis"
+objectives = Array[ExtResource("1_g8t8e")]([SubResource("Resource_ic2wp")])
+requires = Array[StringName]([&"well_2_two"])
+offer_lines = PackedStringArray("At the bottom is the last thing the giant dreamt. It fell out of the sky, you know.", "It\'s still falling, down there. Every dreamer in the well feels it, at the edge of sleep.", "Make it land. Gently, if you can. Then all of us can stop waking up with a jolt.")
+reminder_lines = PackedStringArray("Through the Soft Door, under the Narrows, down to the Bottom of the Well.")
+complete_lines = PackedStringArray("I slept. All night, and nobody fell. It landed, didn\'t it? Thank you.", "Take this. It was on the bottom, where the giant\'s dream came to rest.")
+reward_gold = 3200
+reward_xp = 11000
+reward_gear_rarity = 3
+reward_gear_tier = 5

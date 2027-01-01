@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_4bqmv"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_ec7ql"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_wa4w5"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_aopdy"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ws4fh"]
+atlas = ExtResource("2_ec7ql")
+region = Rect2(464, 7600, 16, 16)
+
+[sub_resource type="Resource" id="Resource_uld1v"]
+script = ExtResource("3_wa4w5")
+stat = &"defense"
+flat = 70.0
+
+[sub_resource type="Resource" id="Resource_ppdrp"]
+script = ExtResource("3_wa4w5")
+stat = &"attack"
+flat = 12.0
+
+[sub_resource type="Resource" id="Resource_co4bf"]
+script = ExtResource("3_wa4w5")
+stat = &"max_hp"
+flat = 53.0
+
+[resource]
+script = ExtResource("4_aopdy")
+slot = 5
+modifiers = Array[ExtResource("3_wa4w5")]([SubResource("Resource_uld1v"), SubResource("Resource_ppdrp"), SubResource("Resource_co4bf")])
+affix_pool = ExtResource("1_4bqmv")
+look = &"stormplate_plate"
+tier = 6
+id = &"stormplate_plate"
+display_name = "Stormplate Plate"
+icon = SubResource("AtlasTexture_ws4fh")
+rarity = 2
+value = 360
+description = "The Rodkeepers forge it on the top step, in the storm, on purpose."
