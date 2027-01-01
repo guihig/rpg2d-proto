@@ -282,7 +282,7 @@ const LOOKS: Dictionary[StringName, Array] = {
 	&"jellyspark": ["jelly_flash"],
 	&"sounding": ["speaker_sounding", "speaker_ping"],
 	&"aurora": ["timekeeper_hands", "weaver_curtain", "weaver_bolt", "clock_hands"],
-	&"feather": ["crow_feathers"],
+	&"feather": ["crow_feathers", "heron_quills"],
 	&"crow": ["caller_caw", "caller_murder", "crow_caw"],
 	&"regalia":
 	[
@@ -362,6 +362,9 @@ const LOOKS: Dictionary[StringName, Array] = {
 	],
 	&"frost":
 	[
+		"comet_ice",
+		"comet_whistle",
+		"comet_tail",
 		"breather_sigh",
 		"draught_nip",
 		"draught_whistle",
@@ -412,6 +415,11 @@ const LOOKS: Dictionary[StringName, Array] = {
 	&"venom": ["hedge_pinch", "marsh_spiral", "rootknot_spiral", "hunger_belch", "moray_coil"],
 	&"moon":
 	[
+		"clerk_tally",
+		"clerk_tide",
+		"moon_beams",
+		"moon_tide",
+		"moon_phases",
 		"portrait_glare",
 		"regent_fan",
 		"regent_ring",
@@ -442,6 +450,10 @@ const LOOKS: Dictionary[StringName, Array] = {
 	],
 	&"star":
 	[
+		"pitcher_star",
+		"night_stars",
+		"night_turning",
+		"heron_wheel",
 		"noon_glare",
 		"flame_tongues",
 		"noon_flare",
@@ -528,6 +540,7 @@ const LOOKS: Dictionary[StringName, Array] = {
 	],
 	&"water":
 	[
+		"heron_ripple",
 		"spout_jet",
 		"stopper_splash",
 		"stopper_plop",
@@ -569,6 +582,7 @@ const LOOKS: Dictionary[StringName, Array] = {
 	],
 	&"gloom":
 	[
+		"night_falls",
 		"courtier_gossip",
 		"chanter_hymn",
 		"chanter_ring",

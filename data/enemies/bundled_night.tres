@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Resource" path="res://data/loot_tables/bundled_night.tres" id="1_rp7o2"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_02dxy"]
+[ext_resource type="Script" path="res://src/entities/enemies/enemy_data.gd" id="3_c0ssj"]
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="4_65oa0"]
+[ext_resource type="Resource" path="res://data/spells/string_slipping.tres" id="5_02dxy"]
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="5_v2w0g"]
+
+[sub_resource type="Resource" id="Resource_f7p55"]
+script = ExtResource("5_v2w0g")
+max_hp = 3093
+attack = 0
+defense = 28
+move_speed = 0.0
+crit_chance = 0.0
+
+[resource]
+script = ExtResource("3_c0ssj")
+id = &"bundled_night"
+display_name = "Tied-Up Night"
+roles = 4
+voice = &"stone"
+stats = SubResource("Resource_f7p55")
+xp = 271
+skill_xp_scale = 0.06
+level = 46
+loot_table = ExtResource("1_rp7o2")
+gold_chance = 0.0
+aggro_range = 150.0
+spells = Array[ExtResource("4_65oa0")]([ExtResource("5_02dxy")])

@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="LootTable" format=3]
+
+[ext_resource type="Script" path="res://src/items/loot_entry.gd" id="1_1d3md"]
+[ext_resource type="Resource" path="res://data/items/evenguard_helm.tres" id="2_c73rd"]
+[ext_resource type="Resource" path="res://data/items/nightloom_slippers.tres" id="3_8hnpj"]
+[ext_resource type="Resource" path="res://data/items/heron_bill.tres" id="4_b162w"]
+[ext_resource type="Resource" path="res://data/items/nine_star_bow.tres" id="5_nc8wo"]
+[ext_resource type="Resource" path="res://data/items/wishing_wand.tres" id="6_lh0y8"]
+[ext_resource type="Script" path="res://src/items/loot_table.gd" id="7_nturw"]
+
+[sub_resource type="Resource" id="Resource_fy28e"]
+script = ExtResource("1_1d3md")
+item = ExtResource("2_c73rd")
+
+[sub_resource type="Resource" id="Resource_2wi5r"]
+script = ExtResource("1_1d3md")
+item = ExtResource("3_8hnpj")
+
+[sub_resource type="Resource" id="Resource_oige6"]
+script = ExtResource("1_1d3md")
+item = ExtResource("4_b162w")
+
+[sub_resource type="Resource" id="Resource_qcc8d"]
+script = ExtResource("1_1d3md")
+item = ExtResource("5_nc8wo")
+
+[sub_resource type="Resource" id="Resource_tajt1"]
+script = ExtResource("1_1d3md")
+item = ExtResource("6_lh0y8")
+
+[resource]
+script = ExtResource("7_nturw")
+personal = true
+entries = Array[ExtResource("1_1d3md")]([SubResource("Resource_fy28e"), SubResource("Resource_2wi5r"), SubResource("Resource_oige6"), SubResource("Resource_qcc8d"), SubResource("Resource_tajt1")])

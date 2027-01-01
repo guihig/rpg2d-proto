@@ -1,0 +1,93 @@
+[gd_resource type="Resource" script_class="BossData" format=3]
+
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="1_ne07u"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_osww7"]
+[ext_resource type="Resource" path="res://data/patterns/moon_beams.tres" id="3_8btlc"]
+[ext_resource type="Resource" path="res://data/patterns/sig_unrisen_moon_wall.tres" id="3_hyjdp"]
+[ext_resource type="Resource" path="res://data/loot_tables/unrisen_moon.tres" id="4_hyjdp"]
+[ext_resource type="Resource" path="res://data/patterns/sig_unrisen_moon_bloom.tres" id="4_jt006"]
+[ext_resource type="Resource" path="res://data/patterns/sig_unrisen_moon_leap.tres" id="5_be8o3"]
+[ext_resource type="Resource" path="res://data/patterns/moon_tide.tres" id="5_jt006"]
+[ext_resource type="Script" path="res://src/entities/enemies/boss/boss_data.gd" id="6_be8o3"]
+[ext_resource type="Resource" path="res://data/patterns/moon_phases.tres" id="7_xspty"]
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="8_1ewqr"]
+
+[sub_resource type="Resource" id="Resource_xspty"]
+script = ExtResource("1_ne07u")
+id = &"unrisen_moon_wall"
+display_name = "Spring Tide"
+kind = 3
+cast_time = 0.7
+interruptible = false
+
+[sub_resource type="Resource" id="Resource_1ewqr"]
+script = ExtResource("1_ne07u")
+id = &"unrisen_moon_bloom"
+display_name = "Craters"
+kind = 3
+cast_time = 0.7
+interruptible = false
+
+[sub_resource type="Resource" id="Resource_56ke1"]
+script = ExtResource("1_ne07u")
+id = &"unrisen_moon_leap"
+display_name = "Moonrise"
+kind = 3
+cast_time = 0.7
+interruptible = false
+
+[sub_resource type="Resource" id="Resource_lwf0s"]
+script = ExtResource("8_1ewqr")
+max_hp = 104000
+attack = 28
+defense = 30
+move_speed = 24.0
+crit_chance = 0.0
+
+[resource]
+script = ExtResource("6_be8o3")
+title = "The Unrisen Moon"
+phase_thresholds = PackedFloat32Array(0.66, 0.33)
+phase_attacks = Array[PackedStringArray]([PackedStringArray("ring", "wall", "slam", "hazard"), PackedStringArray("fan", "wall", "ring", "bloom", "hazard", "slam", "spiral"), PackedStringArray("hazard", "wall", "spiral", "bloom", "ring", "leap", "slam", "fan", "charge")])
+phase_cooldowns = PackedFloat32Array(1.008, 0.828, 0.684)
+phase_speed_bonus = PackedFloat32Array(0, 0.1, 0.2)
+casts = Dictionary[StringName, ExtResource("1_ne07u")]({
+&"bloom": SubResource("Resource_1ewqr"),
+&"leap": SubResource("Resource_56ke1"),
+&"wall": SubResource("Resource_xspty")
+})
+combo = PackedInt32Array(1, 2, 3)
+strafe = PackedFloat32Array(0, 0.45, 0.6)
+last_stand_below = 0.15
+armor_share = 0.5
+fan_pattern = ExtResource("3_8btlc")
+ring_pattern = ExtResource("5_jt006")
+spiral_pattern = ExtResource("7_xspty")
+extra_patterns = Dictionary[StringName, ExtResource("2_osww7")]({
+&"bloom": ExtResource("4_jt006"),
+&"leap": ExtResource("5_be8o3"),
+&"wall": ExtResource("3_hyjdp")
+})
+slam_radius = 62.0
+slam_damage = 46
+slam_windup = 0.9
+charge_windup = 0.8
+charge_time = 0.5
+charge_damage = 42
+hazard_count = 5
+hazard_lasts = 2.2
+hazard_damage = 24
+hazard_spread = 84.0
+hazard_tint = Color(1, 0.98, 0.9, 1)
+hazard_region = Rect2(448, 3248, 32, 32)
+id = &"unrisen_moon"
+display_name = "The Unrisen Moon"
+stats = SubResource("Resource_lwf0s")
+xp = 3340
+skill_xp_scale = 0.25
+level = 46
+loot_table = ExtResource("4_hyjdp")
+gold_min = 300
+gold_max = 500
+aggro_range = 400.0
+leash_range = 9999.0

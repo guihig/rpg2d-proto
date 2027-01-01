@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_2g1ek"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_w4vhq"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="3_iyqp3"]
+
+[sub_resource type="Resource" id="Resource_3nk6b"]
+script = ExtResource("1_2g1ek")
+target = &"hundredth_night"
+label = "The Hundredth Night let out"
+
+[resource]
+script = ExtResource("3_iyqp3")
+id = &"nights_3_night"
+title = "Good Night"
+giver = "Stargazer Ione Farrow"
+objectives = Array[ExtResource("1_2g1ek")]([SubResource("Resource_3nk6b")])
+requires = Array[StringName]([&"nights_2_three"])
+offer_lines = PackedStringArray("They all go to her in the end, every night that\'s put away. She\'s wearing most of them.", "She has the key to the gate. She\'s always had it. She only wants to be asked out.", "She won\'t take it kindly at first. Would you? Go on, through the Evening Door.")
+reminder_lines = PackedStringArray("Through the Evening Door, south of the Evening Hall, into the middle of it all.")
+complete_lines = PackedStringArray("It got dark at Sunstep! For nearly a minute! Aurel cried. They\'re asking for another.", "This was on the floor where she\'d been. I think she left it for you.")
+reward_gold = 5600
+reward_xp = 22000
+reward_gear_rarity = 3
+reward_gear_tier = 6

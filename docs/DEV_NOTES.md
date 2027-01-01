@@ -1280,6 +1280,22 @@ weak spots, and ideas not yet done. Update it when you finish a feature (alongsi
       gold and bought inputs are a few minutes. Real play earns less than the bot (selling trips, walking, bag
       space), so a person will find these prices higher; retune `INCOME` when someone has played.
 
+105. **The Hundred Nights** (2027-01-01), user: "yes, start in the skyfold". The Skyfold's second dungeon, 46–47, four
+    bosses, `nights`. Door: the gate in Zenith (`zenith_gate`), whose arch now shows night; a path leads there
+    from Sunstep.
+    - Files: `nights_layout.gd`, `nights_content.gd`, `nights_items.gd`, `boss_models_nights.gd`, `art/nights.txt`,
+      `enemies/nights.txt`, `music/nights.txt`. The map is a ring: two sides of the same length, each with a
+      lieutenant off it, the third at the top; any two open the Evening Door into the middle.
+    - New: theme `nights`, liquid `night`, twelve props, the night porter (melee), star pitcher (ranged), moon
+      clerk (caster, mends and hits) and nightcap, all drawn for it; no enemy is a recolor.
+    - Gear: Evenguard (plate: a tenth less damage taken, harder on the unhurt) and Nightloom (cloth: shorter
+      cooldowns, harder from afar), one piece of each per boss, 8 weapons, 3 ranged, all epic. No legendaries: the raid's.
+    - Bots (level 47, gear 3, six classes): no deaths; seconds a boss 27/26/26/30 (ranger) to 47/52/50/55
+      (warrior) and 47/60/36/51 (rogue). The last boss fell about as fast as the others, so
+      it went 112000 -> 126000 life after that, and the Comet 95000 -> 100000. With gear 2 and those numbers: 27-86 s, no deaths but the mage's (7, and time ran out at the last boss).
+    - `build_content.gd` gave the warrior +1 attack a level and the ranger no `shot_time`, so a rebuild undid
+      history 101's class tuning; the generator now has both numbers.
+
 ## Design decisions and why
 - **Crafting** (`tools/content/craft_content.gd`):
   - Recipes make items that also drop, so crafting is a reliable path to gear, not the only
@@ -1652,6 +1668,8 @@ slams, and the ranger never beat it on what potions were left. The Drain's rows 
 are from before that easing (the mage was run again: 37 s).
 
 ## Known issues / weak spots
+- The Hundred Nights: only bots have played it and its music was not heard by ear. The mage bot dies there in
+  gear below epic.
 - The Stormloft: only bots have played it; its floor reads as brick; the mage bot loses the Ram or the Bolt
   on some seeds and wins the retry.
 - The Skyfold: only bots have played it and the music was not heard by ear. Island edges read a bit like lake

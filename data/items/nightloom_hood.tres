@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_2kbke"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_3bjwe"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_24rjk"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_eykyd"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_iyt87"]
+atlas = ExtResource("2_3bjwe")
+region = Rect2(448, 4416, 16, 16)
+
+[sub_resource type="Resource" id="Resource_mdwet"]
+script = ExtResource("3_24rjk")
+stat = &"magic"
+flat = 22.0
+
+[sub_resource type="Resource" id="Resource_fdts3"]
+script = ExtResource("3_24rjk")
+stat = &"defense"
+flat = 18.0
+
+[sub_resource type="Resource" id="Resource_5kvdr"]
+script = ExtResource("3_24rjk")
+stat = &"max_mp"
+flat = 60.0
+
+[resource]
+script = ExtResource("4_eykyd")
+slot = 3
+modifiers = Array[ExtResource("3_24rjk")]([SubResource("Resource_mdwet"), SubResource("Resource_fdts3"), SubResource("Resource_5kvdr")])
+affix_pool = ExtResource("1_2kbke")
+look = &"nightloom_hood"
+set_id = &"nightloom"
+tier = 6
+dropped_by = "the Unrisen Moon"
+id = &"nightloom_hood"
+display_name = "Nightloom Hood"
+icon = SubResource("AtlasTexture_iyt87")
+rarity = 3
+value = 900
+description = "Cut from the corner of a night nobody had signed for. Two of the stars still move."

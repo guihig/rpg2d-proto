@@ -1,0 +1,95 @@
+[gd_resource type="Resource" script_class="BossData" format=3]
+
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="1_ufmrb"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_1td2x"]
+[ext_resource type="Resource" path="res://data/patterns/sig_late_comet_sweep.tres" id="3_17c7k"]
+[ext_resource type="Resource" path="res://data/patterns/comet_ice.tres" id="3_k5hqm"]
+[ext_resource type="Resource" path="res://data/loot_tables/late_comet.tres" id="4_17c7k"]
+[ext_resource type="Resource" path="res://data/patterns/sig_late_comet_volley.tres" id="4_rd7sh"]
+[ext_resource type="Resource" path="res://data/patterns/sig_late_comet_leap.tres" id="5_1xqca"]
+[ext_resource type="Resource" path="res://data/patterns/comet_whistle.tres" id="5_rd7sh"]
+[ext_resource type="Script" path="res://src/entities/enemies/boss/boss_data.gd" id="6_1xqca"]
+[ext_resource type="Resource" path="res://data/patterns/comet_tail.tres" id="7_idqe2"]
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="8_78maa"]
+
+[sub_resource type="Resource" id="Resource_idqe2"]
+script = ExtResource("1_ufmrb")
+id = &"late_comet_sweep"
+display_name = "Streaming Tail"
+kind = 3
+cast_time = 0.7
+interruptible = false
+
+[sub_resource type="Resource" id="Resource_78maa"]
+script = ExtResource("1_ufmrb")
+id = &"late_comet_volley"
+display_name = "Running Late"
+kind = 3
+cast_time = 0.7
+interruptible = false
+
+[sub_resource type="Resource" id="Resource_wdlhj"]
+script = ExtResource("1_ufmrb")
+id = &"late_comet_leap"
+display_name = "Impact"
+kind = 3
+cast_time = 0.7
+interruptible = false
+
+[sub_resource type="Resource" id="Resource_rnsmo"]
+script = ExtResource("8_78maa")
+max_hp = 100000
+attack = 28
+defense = 24
+move_speed = 46.0
+crit_chance = 0.0
+
+[resource]
+script = ExtResource("6_1xqca")
+title = "The Late Comet"
+phase_thresholds = PackedFloat32Array(0.66, 0.33)
+phase_attacks = Array[PackedStringArray]([PackedStringArray("charge", "sweep", "fan", "ring"), PackedStringArray("spiral", "sweep", "charge", "volley", "hazard", "fan", "ring"), PackedStringArray("fan", "sweep", "charge", "volley", "hazard", "leap", "spiral", "ring", "charge")])
+phase_cooldowns = PackedFloat32Array(0.936, 0.792, 0.648)
+phase_speed_bonus = PackedFloat32Array(0, 0.2, 0.35)
+casts = Dictionary[StringName, ExtResource("1_ufmrb")]({
+&"leap": SubResource("Resource_wdlhj"),
+&"sweep": SubResource("Resource_idqe2"),
+&"volley": SubResource("Resource_78maa")
+})
+combo = PackedInt32Array(1, 2, 3)
+strafe = PackedFloat32Array(0, 0.45, 0.6)
+last_stand_below = 0.15
+armor_share = 0.5
+fan_pattern = ExtResource("3_k5hqm")
+ring_pattern = ExtResource("5_rd7sh")
+spiral_pattern = ExtResource("7_idqe2")
+extra_patterns = Dictionary[StringName, ExtResource("2_1td2x")]({
+&"leap": ExtResource("5_1xqca"),
+&"sweep": ExtResource("3_17c7k"),
+&"volley": ExtResource("4_rd7sh")
+})
+slam_radius = 50.0
+slam_damage = 40
+charge_speed = 310.0
+charge_windup = 0.7
+charge_time = 0.5
+charge_damage = 39
+hazard_count = 5
+hazard_radius = 22.0
+hazard_lasts = 1.6
+hazard_slow = 0.4
+hazard_damage = 23
+hazard_spread = 82.0
+hazard_tint = Color(0.6, 0.9, 1, 1)
+hazard_region = Rect2(448, 3248, 32, 32)
+id = &"late_comet"
+display_name = "The Late Comet"
+stats = SubResource("Resource_rnsmo")
+xp = 3340
+skill_xp_scale = 0.25
+level = 46
+loot_table = ExtResource("4_17c7k")
+gold_min = 300
+gold_max = 500
+aggro_range = 400.0
+leash_range = 9999.0

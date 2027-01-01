@@ -4,7 +4,8 @@ extends "res://tools/autoplay.gd"
 ## when it dies.
 ##   godot --headless --path . --fixed-fps 60 -s tools/autoplay_dungeon.gd -- <secs> <class>
 ##     [burrows|hollow|heart|cistern|tombs|belfry|gullet|hive|vault|kiln|barrow|hall|breath|winter
-##     |liner|drain|chrysalis|noonfall|lantern|assembly|firebox|well|eye|dark|loft]
+##     |liner|drain|chrysalis|noonfall|lantern|assembly|firebox|well|eye|dark|loft
+##     |nights]
 ##     [route=<boss>,<boss>..] [at=<boss>] [lv<N>] [gear=<0-4>] [seed=<N>] [arrows=<N>]
 ##     [noshoot] [noskills] [nointerrupt] [notalents]
 ## The dungeon is the Hollow unless you say otherwise. "route" is the order of the
@@ -42,6 +43,7 @@ const DUNGEONS: Dictionary[String, Array] = {
 	"eye": ["the_forgotten,the_iris,old_grudge,the_last_thought", 39, 3, 8, 3],
 	"dark": ["the_valve,the_murmur,clot_king,the_stowaway", 40, 3, 8, 3],
 	"loft": ["jarred_gale,thunder_ram,the_bolt", 43, 3, 8, 3],
+	"nights": ["unrisen_moon,star_heron,late_comet,hundredth_night", 47, 3, 8, 3],
 	"vault": ["lockkeeper,twice_struck,mother_static,taproot", 16, 3, 7, 2],
 }
 ## Enemies farther than this are left alone on the way.
@@ -80,7 +82,7 @@ func _initialize() -> void:
 		_tier = 4
 	elif dungeon in ["assembly", "firebox", "well", "eye", "dark"]:
 		_tier = 5
-	elif dungeon in ["loft"]:
+	elif dungeon in ["loft", "nights"]:
 		_tier = 6
 	_bosses = plan[0].split(",")
 	_barred = _later_bosses(plan[1])

@@ -1,0 +1,41 @@
+# The Hundred Nights: all the evenings Zenith never had, stacked behind a gate; a lullaby that
+# nobody has got to the end of, harp under it like someone climbing the stairs softly, a flute
+# like a light left on, a clock that ticks and then thinks better of it, in B flat major
+bpm 84
+beats 3
+room 0.85 0.55
+play I A B A C B A
+voice low cello vol=-15 oct=0
+voice harp harp vol=-16 pan=-0.25 oct=3 echo=0.3
+voice pad strings vol=-21
+voice lead flute vol=-15 pan=0.15 echo=0.45
+voice bell bell vol=-20 pan=0.3 oct=4 echo=0.5
+voice tick pulse vol=-27 pan=-0.3
+
+part I
+chords Bb | Gm | Eb | F
+harp@.5 ~ 1 3 5 8 5 3
+bell f5*3 | d5*3 | g5*3 | c5*3
+
+part A
+chords Bb | Gm | Eb | F | Bb | Gm | Cm | F
+harp@.5 ~ 1 3 5 8 5 3
+low@3 ~ 1
+pad@3 ~ 1+3+5
+tick@1 f5 - - | d5 - - | g5 - - | c5 - -
+lead f5*2 d5 | bb5*2 g5 | g5 f5 eb5 | c5*3 | d5*2 f5 | bb5*2 d6 | c6 bb5 g5 | f5*3
+
+part B
+chords Eb | Bb | Cm | Gm | Eb | Bb | F | F
+harp@.5 ~ 1 3 5 8 5 3
+low@3 ~ 1
+pad@3 ~ 1+3+5
+lead g5*2 bb5 | f5*2 d5 | eb5*2 g5 | d5*3 | bb5*2 c6 | d6*2 bb5 | a5 bb5 c6 | c6*3
+bell bb5*3 | f5*3 | g5*3 | bb5*3 | g5*3 | f5*3 | a5*3 | c6*3
+
+part C
+chords Gm | Eb | Cm | D | Gm | Eb | F | F
+low@3 ~ 1
+pad@3 ~ 1+3+5
+tick@1 d5 - a4 | eb5 - bb4 | c5 - g4 | d5 - a4 | d5 - a4 | eb5 - bb4 | f5 - c5 | f5 - -
+bell g5*2 d5 | bb5*2 g5 | eb5*2 c5 | f#5*3 | bb5*2 d6 | g5*2 bb5 | a5*3 | c6*3

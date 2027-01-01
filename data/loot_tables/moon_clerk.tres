@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="LootTable" format=3]
+
+[ext_resource type="Script" path="res://src/items/loot_entry.gd" id="1_olcch"]
+[ext_resource type="Resource" path="res://data/loot_tables/potions_sky.tres" id="2_dlp4k"]
+[ext_resource type="Resource" path="res://data/loot_tables/gear_sky.tres" id="3_575k3"]
+[ext_resource type="Resource" path="res://data/items/windglass.tres" id="4_u6nb0"]
+[ext_resource type="Resource" path="res://data/items/gildpetal.tres" id="5_2fmba"]
+[ext_resource type="Script" path="res://src/items/loot_table.gd" id="6_jwhqw"]
+
+[sub_resource type="Resource" id="Resource_xn463"]
+script = ExtResource("1_olcch")
+sub_table = ExtResource("2_dlp4k")
+weight = 3
+
+[sub_resource type="Resource" id="Resource_t6h28"]
+script = ExtResource("1_olcch")
+sub_table = ExtResource("3_575k3")
+weight = 3
+
+[sub_resource type="Resource" id="Resource_2attr"]
+script = ExtResource("1_olcch")
+item = ExtResource("4_u6nb0")
+max_count = 2
+
+[sub_resource type="Resource" id="Resource_7r2gq"]
+script = ExtResource("1_olcch")
+item = ExtResource("5_2fmba")
+max_count = 2
+
+[resource]
+script = ExtResource("6_jwhqw")
+nothing_weight = 11
+entries = Array[ExtResource("1_olcch")]([SubResource("Resource_xn463"), SubResource("Resource_t6h28"), SubResource("Resource_2attr"), SubResource("Resource_7r2gq")])

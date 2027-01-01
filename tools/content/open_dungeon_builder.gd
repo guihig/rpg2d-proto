@@ -227,6 +227,16 @@ const THEMES: Dictionary[String, Array] = {
 		488,
 		16,
 	],
+	"nights":
+	[
+		Vector2i(27, 491),
+		Vector2i(28, 491),
+		[Vector2i(24, 491), Vector2i(26, 491)],
+		Vector2i(25, 491),
+		489,
+		490,
+		16,
+	],
 }
 ## Themes that are houses: a carpet in every lair.
 const CARPETED: Array[String] = ["hall", "winter", "liner"]
@@ -234,6 +244,7 @@ const LIQUID_ROWS: Dictionary[String, int] = {
 	"water": 37,
 	"lake": 24,
 	"sky": 277,
+	"night": 214,
 	"lava": 39,
 	"bile": 171,
 	"honey": 225,
@@ -272,7 +283,8 @@ const PIC_LIQUIDS: Dictionary[String, Color] = {
 	"honey": Color("f0a838"),
 	"sap": Color("5fb0ec"),
 	"wine": Color("b8365a"),
-	"sky": Color("8fc0ec")
+	"sky": Color("8fc0ec"),
+	"night": Color("2c3a78")
 }
 const PIC_LAIR: Color = Color("9a5560")
 const PIC_FLOORS: Dictionary[String, Color] = {

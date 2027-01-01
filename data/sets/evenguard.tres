@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="GearSetData" format=3]
+
+[ext_resource type="Script" path="res://src/items/equipment/set_bonus.gd" id="1_yindc"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="2_jy8db"]
+[ext_resource type="Script" path="res://src/items/equipment/gear_set_data.gd" id="3_40vpc"]
+
+[sub_resource type="Resource" id="Resource_umbb8"]
+script = ExtResource("2_jy8db")
+stat = &"max_hp"
+flat = 136.0
+
+[sub_resource type="Resource" id="Resource_2klty"]
+script = ExtResource("2_jy8db")
+stat = &"defense"
+flat = 36.0
+
+[sub_resource type="Resource" id="Resource_ngg0u"]
+script = ExtResource("1_yindc")
+modifiers = Array[ExtResource("2_jy8db")]([SubResource("Resource_umbb8"), SubResource("Resource_2klty")])
+
+[sub_resource type="Resource" id="Resource_pdpd6"]
+script = ExtResource("2_jy8db")
+stat = &"attack"
+percent = 0.125
+
+[sub_resource type="Resource" id="Resource_u71dp"]
+script = ExtResource("1_yindc")
+pieces = 3
+modifiers = Array[ExtResource("2_jy8db")]([SubResource("Resource_pdpd6")])
+specials = Dictionary[StringName, float]({
+&"damage_taken": -0.1,
+&"unhurt_foes": 0.25
+})
+text = "You take 10% less damage and hit unhurt enemies 25% harder."
+
+[resource]
+script = ExtResource("3_40vpc")
+id = &"evenguard"
+display_name = "Evenguard"
+pieces = Array[StringName]([&"evenguard_helm", &"evenguard_pauldrons", &"evenguard_plate", &"evenguard_boots"])
+bonuses = Array[ExtResource("1_yindc")]([SubResource("Resource_ngg0u"), SubResource("Resource_u71dp")])

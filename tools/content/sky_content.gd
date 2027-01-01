@@ -833,7 +833,10 @@ const QUESTS: Dictionary[StringName, Array] = {
 			"Tell me what's through it. I've never seen. I've never been let."
 		],
 		["Sunwardens around the Zenith Gate, in the east of Zenith."],
-		["More sky? Just more sky? ...Huh. I'd hoped for more. I'd hoped for less, too."],
+		[
+			"More sky? And dark, if you lean in? ...Dark. I'd forgotten there was a word for it.",
+			"Stargazers went in, years back, to see some. Nobody thought they'd found any."
+		],
 		3000,
 		9600,
 		EPIC,

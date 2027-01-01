@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="LootTable" format=3]
+
+[ext_resource type="Script" path="res://src/items/loot_entry.gd" id="1_dsic0"]
+[ext_resource type="Resource" path="res://data/items/evenguard_pauldrons.tres" id="2_oauyy"]
+[ext_resource type="Resource" path="res://data/items/nightloom_mantle.tres" id="3_u4fee"]
+[ext_resource type="Resource" path="res://data/items/minute_hand.tres" id="4_ts6b2"]
+[ext_resource type="Resource" path="res://data/items/comet_rod.tres" id="5_koa5y"]
+[ext_resource type="Resource" path="res://data/items/departure_crossbow.tres" id="6_3i3g6"]
+[ext_resource type="Script" path="res://src/items/loot_table.gd" id="7_vccda"]
+
+[sub_resource type="Resource" id="Resource_ra20e"]
+script = ExtResource("1_dsic0")
+item = ExtResource("2_oauyy")
+
+[sub_resource type="Resource" id="Resource_n27jt"]
+script = ExtResource("1_dsic0")
+item = ExtResource("3_u4fee")
+
+[sub_resource type="Resource" id="Resource_5xklj"]
+script = ExtResource("1_dsic0")
+item = ExtResource("4_ts6b2")
+
+[sub_resource type="Resource" id="Resource_vbiak"]
+script = ExtResource("1_dsic0")
+item = ExtResource("5_koa5y")
+
+[sub_resource type="Resource" id="Resource_i364v"]
+script = ExtResource("1_dsic0")
+item = ExtResource("6_3i3g6")
+
+[resource]
+script = ExtResource("7_vccda")
+personal = true
+entries = Array[ExtResource("1_dsic0")]([SubResource("Resource_ra20e"), SubResource("Resource_n27jt"), SubResource("Resource_5xklj"), SubResource("Resource_vbiak"), SubResource("Resource_i364v")])

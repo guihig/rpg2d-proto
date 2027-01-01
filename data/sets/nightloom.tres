@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="GearSetData" format=3]
+
+[ext_resource type="Script" path="res://src/items/equipment/set_bonus.gd" id="1_s8f4q"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="2_wun0n"]
+[ext_resource type="Script" path="res://src/items/equipment/gear_set_data.gd" id="3_y7dok"]
+
+[sub_resource type="Resource" id="Resource_v3ahu"]
+script = ExtResource("2_wun0n")
+stat = &"max_mp"
+flat = 102.0
+
+[sub_resource type="Resource" id="Resource_myew1"]
+script = ExtResource("2_wun0n")
+stat = &"max_hp"
+flat = 61.0
+
+[sub_resource type="Resource" id="Resource_n50wu"]
+script = ExtResource("1_s8f4q")
+modifiers = Array[ExtResource("2_wun0n")]([SubResource("Resource_v3ahu"), SubResource("Resource_myew1")])
+
+[sub_resource type="Resource" id="Resource_wn5jl"]
+script = ExtResource("2_wun0n")
+stat = &"power"
+percent = 0.135
+
+[sub_resource type="Resource" id="Resource_ayoy1"]
+script = ExtResource("1_s8f4q")
+pieces = 3
+modifiers = Array[ExtResource("2_wun0n")]([SubResource("Resource_wn5jl")])
+specials = Dictionary[StringName, float]({
+&"far_foes": 0.12,
+&"skill_cooldown": -0.15
+})
+text = "Skills are ready 15% sooner and you hit far enemies 12% harder."
+
+[resource]
+script = ExtResource("3_y7dok")
+id = &"nightloom"
+display_name = "Nightloom"
+pieces = Array[StringName]([&"nightloom_hood", &"nightloom_mantle", &"nightloom_robe", &"nightloom_slippers"])
+bonuses = Array[ExtResource("1_s8f4q")]([SubResource("Resource_n50wu"), SubResource("Resource_ayoy1")])

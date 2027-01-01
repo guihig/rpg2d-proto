@@ -302,7 +302,9 @@ stormslate (391, plateau 303), gildgrass (407); herbs, potions, pelt, fleece, sk
 (`GearLooksSky`, `heroes/gear_sky.txt`) in 475–477, all from column 16. The Stormloft: its rock and cobbles in
 487–488/492–493 and plain tiles in 491, all from column 16 (`THEMES` take a column; `WIDE` rows in
 build_test_room); props, nest, hazards and weapons in 192–199 from column 16 (`art/loft.txt`); armor icons in
-276 from column 16 (`GearLooksLoft`).
+276 from column 16 (`GearLooksLoft`). The Hundred Nights, all from column 16: its star tiles in 489–490/494–495,
+plain tiles in 491 from column 24, pools of night in row 214; props, nest, hazards and weapons in 200–206
+(`art/nights.txt`); armor icons in 276 from column 24 (in `GearLooksLoft`; that row is full now).
 
 **Homes** (`assets/sprites/home.png`): the three houses, room tiles, furniture and trophy frames, painted by
 `tools/content/art_home.gd` in build_art; regions in `HomeSheet` (`src/home/home_sheet.gd`).

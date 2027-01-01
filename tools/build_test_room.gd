@@ -40,7 +40,8 @@ const ROWS: Array[Vector2i] = [
 	Vector2i(504, 511),
 	Vector2i(184, 184),
 	Vector2i(273, 275),
-	Vector2i(277, 279)
+	Vector2i(277, 279),
+	Vector2i(214, 214)
 ]
 ## Physics layer 1 = "world" (see [layer_names] in project.godot).
 const WORLD_LAYER: int = 1
@@ -141,6 +142,9 @@ const SOLID: Array[Vector2i] = [
 	Vector2i(16, 491),
 	Vector2i(17, 491),
 	Vector2i(18, 491),
+	Vector2i(24, 491),
+	Vector2i(25, 491),
+	Vector2i(26, 491),
 	Vector2i(0, 275),
 	Vector2i(1, 275),
 	Vector2i(2, 275),
@@ -191,6 +195,8 @@ const OCCLUDE_FULL: Array[Vector2i] = [
 	Vector2i(10, 491),
 	Vector2i(16, 491),
 	Vector2i(18, 491),
+	Vector2i(24, 491),
+	Vector2i(26, 491),
 	Vector2i(0, 275),
 	Vector2i(2, 275),
 ]
@@ -216,6 +222,7 @@ const OCCLUDE_TOP_HALF: Array[Vector2i] = [
 	Vector2i(1, 491),
 	Vector2i(9, 491),
 	Vector2i(17, 491),
+	Vector2i(25, 491),
 	Vector2i(1, 275)
 ]
 ## Props: collider on the bottom part only, so characters can overlap their tops.

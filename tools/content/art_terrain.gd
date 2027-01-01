@@ -52,6 +52,8 @@ extends RefCounted
 ##   rows 273-274 / 278-279: of Behind the Eye, row 275: its plain tiles;
 ##   rows 487-488 / 492-493 from column 16: of the Stormloft, row 491 from column 16: its
 ##           plain tiles;
+##   rows 489-490 / 494-495 from column 16: of the Hundred Nights, row 491 from column 24: its
+##           plain tiles;
 ##   rows 240 / 245: of the Kiln (cobbles 241 / 246), row 244: its plain tiles
 ## Each terrain has two variants (VARIANT_OFFSET rows apart) with different
 ## noise. The noise fades out near tile borders, so any variant meets any other
@@ -256,6 +258,7 @@ const THEMES: Dictionary[String, Array] = {
 	"well": [489, Vector2i(8, 491)],
 	"eye": [273, Vector2i(0, 275)],
 	"loft": [487, Vector2i(16, 491), 16],
+	"nights": [489, Vector2i(24, 491), 16],
 }
 ## The built places: their carpets' ramp (they have carpets for cobbles).
 const RUGS: Dictionary[String, String] = {"hall": "carpet", "winter": "runner", "liner": "stairrug"}
@@ -404,7 +407,8 @@ func _paint_floor(theme: String) -> void:
 		"firebox": _firebrick,
 		"well": _spongebone,
 		"eye": _sutures,
-		"loft": _loftboards
+		"loft": _loftboards,
+		"nights": _starstone
 	}
 	if not tones.has(theme):
 		return
@@ -769,6 +773,19 @@ func _loftboards(x: int, y: int, worn: int) -> int:
 	if line == 1 and (x * 7 + row * 3) % 9 < 3:
 		return 6 if dark else 7
 	return 7 if dark else 8
+
+
+## Big slabs of night-blue stone with a fine gold line let into the joints here and there; the
+## worn one has a star inlaid, as the makers of the gate liked them.
+func _starstone(x: int, y: int, worn: int) -> int:
+	if x == 15 or y == 15:
+		return 6
+	var d: Vector2i = Vector2i(absi(x - 7), absi(y - 7))
+	if worn == 1 and (mini(d.x, d.y) == 0 and maxi(d.x, d.y) < 4 or d == Vector2i.ONE):
+		return 9
+	if x == 0 or y == 0:
+		return 7
+	return 7 if (x * 7 + y * 11 + worn * 5) % 37 == 0 else 8
 
 
 ## Polished skull bone in plates, the seams between them zigzag like sutures; the worn one has a

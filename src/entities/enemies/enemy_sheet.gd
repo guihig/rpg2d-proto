@@ -246,6 +246,10 @@ const ROWS: Array[StringName] = [
 	&"sparkslinger",
 	&"stormsinger",
 	&"gustlet",
+	&"nightporter",
+	&"starpitcher",
+	&"moonclerk",
+	&"nightcap",
 ]
 ## Highest painted pixel row of each row's idle frame (a test checks it).
 const TOPS: Array[int] = [
@@ -477,6 +481,10 @@ const TOPS: Array[int] = [
 	6,
 	10,
 	9,
+	13,
+	7,
+	8,
+	7,
 	13,
 ]
 

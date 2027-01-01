@@ -1,0 +1,95 @@
+[gd_resource type="Resource" script_class="BossData" format=3]
+
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="1_2qbcp"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_neibv"]
+[ext_resource type="Resource" path="res://data/patterns/sig_star_heron_leap.tres" id="3_6vfxs"]
+[ext_resource type="Resource" path="res://data/patterns/heron_quills.tres" id="3_8fuy5"]
+[ext_resource type="Resource" path="res://data/patterns/sig_star_heron_lines.tres" id="4_01sbs"]
+[ext_resource type="Resource" path="res://data/loot_tables/star_heron.tres" id="4_6vfxs"]
+[ext_resource type="Resource" path="res://data/patterns/heron_ripple.tres" id="5_01sbs"]
+[ext_resource type="Resource" path="res://data/patterns/sig_star_heron_mines.tres" id="5_cv7w3"]
+[ext_resource type="Script" path="res://src/entities/enemies/boss/boss_data.gd" id="6_cv7w3"]
+[ext_resource type="Resource" path="res://data/patterns/heron_wheel.tres" id="7_1i2wq"]
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="8_7heab"]
+
+[sub_resource type="Resource" id="Resource_1i2wq"]
+script = ExtResource("1_2qbcp")
+id = &"star_heron_leap"
+display_name = "Strike"
+kind = 3
+cast_time = 0.7
+interruptible = false
+
+[sub_resource type="Resource" id="Resource_7heab"]
+script = ExtResource("1_2qbcp")
+id = &"star_heron_lines"
+display_name = "Join the Stars"
+kind = 3
+cast_time = 0.7
+interruptible = false
+
+[sub_resource type="Resource" id="Resource_ab2xg"]
+script = ExtResource("1_2qbcp")
+id = &"star_heron_mines"
+display_name = "Minnows"
+kind = 3
+cast_time = 0.7
+interruptible = false
+
+[sub_resource type="Resource" id="Resource_8j6b8"]
+script = ExtResource("8_7heab")
+max_hp = 97000
+attack = 28
+defense = 26
+move_speed = 40.0
+crit_chance = 0.0
+
+[resource]
+script = ExtResource("6_cv7w3")
+title = "The Nine-Star Heron"
+phase_thresholds = PackedFloat32Array(0.66, 0.33)
+phase_attacks = Array[PackedStringArray]([PackedStringArray("fan", "leap", "ring", "slam"), PackedStringArray("spiral", "leap", "fan", "lines", "slam", "hazard", "ring"), PackedStringArray("fan", "leap", "spiral", "lines", "hazard", "mines", "slam", "ring", "charge")])
+phase_cooldowns = PackedFloat32Array(0.936, 0.792, 0.648)
+phase_speed_bonus = PackedFloat32Array(0, 0.15, 0.3)
+casts = Dictionary[StringName, ExtResource("1_2qbcp")]({
+&"leap": SubResource("Resource_1i2wq"),
+&"lines": SubResource("Resource_7heab"),
+&"mines": SubResource("Resource_ab2xg")
+})
+combo = PackedInt32Array(1, 2, 3)
+strafe = PackedFloat32Array(0, 0.45, 0.6)
+last_stand_below = 0.15
+armor_share = 0.5
+fan_pattern = ExtResource("3_8fuy5")
+ring_pattern = ExtResource("5_01sbs")
+spiral_pattern = ExtResource("7_1i2wq")
+extra_patterns = Dictionary[StringName, ExtResource("2_neibv")]({
+&"leap": ExtResource("3_6vfxs"),
+&"lines": ExtResource("4_01sbs"),
+&"mines": ExtResource("5_cv7w3")
+})
+slam_radius = 50.0
+slam_damage = 42
+slam_windup = 0.75
+charge_speed = 270.0
+charge_windup = 0.7
+charge_damage = 39
+hazard_count = 5
+hazard_radius = 22.0
+hazard_lasts = 2.0
+hazard_slow = 0.35
+hazard_damage = 23
+hazard_spread = 82.0
+hazard_tint = Color(0.72, 0.66, 1, 1)
+hazard_region = Rect2(416, 3248, 32, 32)
+id = &"star_heron"
+display_name = "The Nine-Star Heron"
+stats = SubResource("Resource_8j6b8")
+xp = 3340
+skill_xp_scale = 0.25
+level = 46
+loot_table = ExtResource("4_6vfxs")
+gold_min = 300
+gold_max = 500
+aggro_range = 400.0
+leash_range = 9999.0

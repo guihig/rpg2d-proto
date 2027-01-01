@@ -639,6 +639,10 @@ const BAKED: Array[Array] = [
 		[&"stormweave_mantle", &"merchant_apron", &"patched_breeches"]
 	],
 	["kip_brand", [1, 1, 3, 2, 1], [&"stormweave_slippers", &"leather_jerkin", &"soft_shoes"]],
+	# The Eyepiece, in the Hundred Nights
+	["ione_farrow", [0, 4, 4, 1, 1], [&"nightloom_mantle", &"nightloom_robe", &"soft_shoes"]],
+	["osric_nod", [3, 2, 2, 3, 3], [&"evenguard_pauldrons", &"merchant_apron", &"trail_boots"]],
+	["pin_farrow", [0, 1, 4, 2, 0], [&"nightloom_hood", &"leather_jerkin", &"soft_shoes"]],
 ]
 
 ## Icons of plain trousers and boots (on the body they are just recolored legs):
