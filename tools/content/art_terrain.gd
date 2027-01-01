@@ -54,6 +54,8 @@ extends RefCounted
 ##           plain tiles;
 ##   rows 489-490 / 494-495 from column 16: of the Hundred Nights, row 491 from column 24: its
 ##           plain tiles;
+##   rows 216-217 / 221-222 from column 16: of the Eye of the Storm, row 220 from column 16:
+##           its plain tiles;
 ##   rows 240 / 245: of the Kiln (cobbles 241 / 246), row 244: its plain tiles
 ## Each terrain has two variants (VARIANT_OFFSET rows apart) with different
 ## noise. The noise fades out near tile borders, so any variant meets any other
@@ -259,6 +261,7 @@ const THEMES: Dictionary[String, Array] = {
 	"eye": [273, Vector2i(0, 275)],
 	"loft": [487, Vector2i(16, 491), 16],
 	"nights": [489, Vector2i(24, 491), 16],
+	"gyre": [216, Vector2i(16, 220), 16],
 }
 ## The built places: their carpets' ramp (they have carpets for cobbles).
 const RUGS: Dictionary[String, String] = {"hall": "carpet", "winter": "runner", "liner": "stairrug"}
@@ -408,7 +411,8 @@ func _paint_floor(theme: String) -> void:
 		"well": _spongebone,
 		"eye": _sutures,
 		"loft": _loftboards,
-		"nights": _starstone
+		"nights": _starstone,
+		"gyre": _windworn
 	}
 	if not tones.has(theme):
 		return
@@ -786,6 +790,22 @@ func _starstone(x: int, y: int, worn: int) -> int:
 	if x == 0 or y == 0:
 		return 7
 	return 7 if (x * 7 + y * 11 + worn * 5) % 37 == 0 else 8
+
+
+## Grey-green flags worn smooth by the wind, with long scratches all the same way; the worn one
+## has a whorl ground into it.
+func _windworn(x: int, y: int, worn: int) -> int:
+	if y == 15 or x == (11 if worn == 1 else 4) and y > 7 or y == 7:
+		return 6
+	if worn == 1 and y > 7 or worn == 0 and y < 7 and x in [0, 15]:
+		return 7 if x == 0 else 8
+	if worn == 1:
+		var d: Vector2 = Vector2(x - 7.0, y - 3.0)
+		if absf(fposmod(d.length() * 1.15 - d.angle() / TAU * 3.0, 3.0) - 1.0) < 0.55:
+			return 9 if d.length() < 3.6 else 8
+		return 7
+	var drift: int = posmod(x + y * 5, 23)
+	return 7 if drift < 6 and y % 3 == 1 else 8
 
 
 ## Polished skull bone in plates, the seams between them zigzag like sutures; the worn one has a

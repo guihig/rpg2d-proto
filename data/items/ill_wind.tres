@@ -1,0 +1,45 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_dkwr2"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_0oxxt"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_c4sdv"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_71qkr"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yupkr"]
+atlas = ExtResource("2_0oxxt")
+region = Rect2(304, 3680, 16, 16)
+
+[sub_resource type="Resource" id="Resource_lvd0s"]
+script = ExtResource("3_c4sdv")
+stat = &"attack"
+flat = 97.0
+
+[sub_resource type="Resource" id="Resource_ttc1f"]
+script = ExtResource("3_c4sdv")
+stat = &"crit_chance"
+flat = 0.174
+
+[sub_resource type="Resource" id="Resource_pa1gn"]
+script = ExtResource("3_c4sdv")
+stat = &"crit_multiplier"
+flat = 0.362
+
+[resource]
+script = ExtResource("4_71qkr")
+weapon_type = &"dagger"
+modifiers = Array[ExtResource("3_c4sdv")]([SubResource("Resource_lvd0s"), SubResource("Resource_ttc1f"), SubResource("Resource_pa1gn")])
+affix_pool = ExtResource("1_dkwr2")
+made_for = &"rogue"
+specials = Dictionary[StringName, float]({
+&"unhurt_foes": 0.38
+})
+power_text = "You deal 38% more damage to foes at full health."
+set_id = &"the_nameless_hour"
+tier = 6
+dropped_by = "the Long Wind"
+id = &"ill_wind"
+display_name = "Ill Wind"
+icon = SubResource("AtlasTexture_yupkr")
+rarity = 4
+value = 2400
+description = "It blows nobody any good. Well: somebody."

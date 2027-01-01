@@ -33,6 +33,7 @@ const LAYOUTS: Array[GDScript] = [
 	preload("res://tools/content/eye_layout.gd"),
 	preload("res://tools/content/loft_layout.gd"),
 	preload("res://tools/content/nights_layout.gd"),
+	preload("res://tools/content/gyre_layout.gd"),
 	preload("res://tools/content/dark_layout.gd"),
 ]
 

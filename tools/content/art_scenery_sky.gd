@@ -557,14 +557,32 @@ func _storm_rod() -> Image:
 	return image
 
 
-## The Last Post: a post at the very edge with a lamp on it and nothing past it.
+## The Last Post: a post at the very edge with a lamp on it and nothing past it, until the day
+## the storm came right up to it: a great slow wheel of cloud with a calm bright hole in the
+## bottom, which is the door of the Eye of the Storm.
 func _last_post() -> Image:
 	var image: Image = _canvas(TALL)
-	_mound(image, Vector2(40, 100), Vector2(18, 8), "cloudrock")
-	_branch(image, Vector2(40, 100), Vector2(40, 30), 3.0, 2.4, "bark")
-	_branch(image, Vector2(40, 40), Vector2(56, 34), 1.4, 1.2, "bark")
-	_mound(image, Vector2(58, 42), Vector2(5, 6), "cloudrock")
-	_lamp(image, Vector2(58, 42), 3.4, SUN)
+	var tones: Array[Color] = [
+		Color("4c5670"), Color("6c7894"), Color("96a2bc"), Color("c2cce0"), Color("f0f4fc")
+	]
+	for y: int in range(14, 108):
+		for x: int in range(4, 80):
+			var d: Vector2 = Vector2((x - 44.0) / 34.0, (y - 62.0) / 44.0)
+			var ragged: float = d.length() + 0.04 * sin(d.angle() * 9.0)
+			if ragged > 1.0:
+				continue
+			# Arms that wind in, lit from above and to the left.
+			var arm: float = fposmod(d.angle() / TAU * 3.0 + d.length() * 2.6, 1.0)
+			var light: float = arm * 3.2 - (d.x + d.y) * 0.9 + 0.8
+			_dot(image, x, y, tones[clampi(roundi(light), 0, 4)])
+			var hole: float = Vector2((x - 44.0) / 14.0, (y - 84.0) / 23.0).length()
+			if hole < 1.0:
+				var glow: Color = Color("fff6d8") if hole < 0.55 else Color("cfe6f4")
+				_dot(image, x, y, glow if hole < 0.84 else Color("8fa6c4"))
+	_mound(image, Vector2(44, 107), Vector2(20, 4), "cloudrock")
+	_branch(image, Vector2(13, 108), Vector2(13, 40), 2.6, 2.0, "bark")
+	_branch(image, Vector2(13, 48), Vector2(23, 43), 1.4, 1.2, "bark")
+	_lamp(image, Vector2(24, 49), 3.4, SUN)
 	_outline(image, _color("bark", 0))
 	return image
 

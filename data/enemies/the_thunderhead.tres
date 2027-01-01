@@ -1,0 +1,95 @@
+[gd_resource type="Resource" script_class="BossData" format=3]
+
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="1_iic3v"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_op1ep"]
+[ext_resource type="Resource" path="res://data/patterns/thunder_forks.tres" id="3_2x40v"]
+[ext_resource type="Resource" path="res://data/patterns/sig_the_thunderhead_lines.tres" id="3_lhp67"]
+[ext_resource type="Resource" path="res://data/patterns/sig_the_thunderhead_bloom.tres" id="4_l4b84"]
+[ext_resource type="Resource" path="res://data/loot_tables/the_thunderhead.tres" id="4_lhp67"]
+[ext_resource type="Resource" path="res://data/patterns/thunder_rolls.tres" id="5_l4b84"]
+[ext_resource type="Resource" path="res://data/patterns/sig_the_thunderhead_mines.tres" id="5_n5s1j"]
+[ext_resource type="Script" path="res://src/entities/enemies/boss/boss_data.gd" id="6_n5s1j"]
+[ext_resource type="Resource" path="res://data/patterns/thunder_gutters.tres" id="7_qmnx8"]
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="8_556ww"]
+
+[sub_resource type="Resource" id="Resource_qmnx8"]
+script = ExtResource("1_iic3v")
+id = &"the_thunderhead_lines"
+display_name = "Forked Lightning"
+kind = 3
+cast_time = 0.7
+interruptible = false
+
+[sub_resource type="Resource" id="Resource_556ww"]
+script = ExtResource("1_iic3v")
+id = &"the_thunderhead_bloom"
+display_name = "Cloudburst"
+kind = 3
+cast_time = 0.7
+interruptible = false
+
+[sub_resource type="Resource" id="Resource_tw00j"]
+script = ExtResource("1_iic3v")
+id = &"the_thunderhead_mines"
+display_name = "Static"
+kind = 3
+cast_time = 0.7
+interruptible = false
+
+[sub_resource type="Resource" id="Resource_0lg1e"]
+script = ExtResource("8_556ww")
+max_hp = 124000
+attack = 29
+defense = 28
+move_speed = 28.0
+crit_chance = 0.0
+
+[resource]
+script = ExtResource("6_n5s1j")
+title = "The Thunderhead"
+phase_thresholds = PackedFloat32Array(0.66, 0.33)
+phase_attacks = Array[PackedStringArray]([PackedStringArray("ring", "lines", "hazard", "fan"), PackedStringArray("spiral", "lines", "hazard", "bloom", "fan", "slam", "ring"), PackedStringArray("hazard", "lines", "spiral", "bloom", "ring", "mines", "slam", "fan", "hazard")])
+phase_cooldowns = PackedFloat32Array(0.972, 0.792, 0.648)
+phase_speed_bonus = PackedFloat32Array(0, 0.1, 0.2)
+casts = Dictionary[StringName, ExtResource("1_iic3v")]({
+&"bloom": SubResource("Resource_556ww"),
+&"lines": SubResource("Resource_qmnx8"),
+&"mines": SubResource("Resource_tw00j")
+})
+combo = PackedInt32Array(1, 2, 3)
+strafe = PackedFloat32Array(0, 0.45, 0.6)
+last_stand_below = 0.15
+armor_share = 0.5
+fan_pattern = ExtResource("3_2x40v")
+ring_pattern = ExtResource("5_l4b84")
+spiral_pattern = ExtResource("7_qmnx8")
+extra_patterns = Dictionary[StringName, ExtResource("2_op1ep")]({
+&"bloom": ExtResource("4_l4b84"),
+&"lines": ExtResource("3_lhp67"),
+&"mines": ExtResource("5_n5s1j")
+})
+slam_radius = 60.0
+slam_damage = 46
+slam_windup = 0.85
+charge_speed = 240.0
+charge_windup = 0.75
+charge_time = 0.5
+charge_damage = 42
+hazard_count = 6
+hazard_radius = 23.0
+hazard_lasts = 1.8
+hazard_damage = 26
+hazard_spread = 86.0
+hazard_tint = Color(0.7, 0.8, 1, 1)
+hazard_region = Rect2(480, 3616, 32, 32)
+id = &"the_thunderhead"
+display_name = "The Thunderhead"
+stats = SubResource("Resource_0lg1e")
+xp = 3610
+skill_xp_scale = 0.25
+level = 49
+loot_table = ExtResource("4_lhp67")
+gold_min = 300
+gold_max = 500
+aggro_range = 400.0
+leash_range = 9999.0

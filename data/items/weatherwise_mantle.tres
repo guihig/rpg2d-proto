@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_wxqaw"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_hbo1y"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_fpnly"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_fexgy"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rai0q"]
+atlas = ExtResource("2_hbo1y")
+region = Rect2(432, 3696, 16, 16)
+
+[sub_resource type="Resource" id="Resource_5lb8d"]
+script = ExtResource("3_fpnly")
+stat = &"magic"
+flat = 25.0
+
+[sub_resource type="Resource" id="Resource_ah6qf"]
+script = ExtResource("3_fpnly")
+stat = &"defense"
+flat = 25.0
+
+[sub_resource type="Resource" id="Resource_ptw83"]
+script = ExtResource("3_fpnly")
+stat = &"max_hp"
+flat = 60.0
+
+[resource]
+script = ExtResource("4_fexgy")
+slot = 4
+modifiers = Array[ExtResource("3_fpnly")]([SubResource("Resource_5lb8d"), SubResource("Resource_ah6qf"), SubResource("Resource_ptw83")])
+affix_pool = ExtResource("1_wxqaw")
+look = &"weatherwise_mantle"
+set_id = &"weatherwise"
+tier = 6
+dropped_by = "the Long Wind"
+id = &"weatherwise_mantle"
+display_name = "Weatherwise Mantle"
+icon = SubResource("AtlasTexture_rai0q")
+rarity = 3
+value = 900
+description = "There is a small front moving over the left shoulder. It should clear by evening."

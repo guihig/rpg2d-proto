@@ -333,6 +333,20 @@ const ALL: Dictionary[String, Array] = {
 	"night_scraps": [Rect2i(21, 202, 1, 1), Vector2.ZERO],
 	"star_reeds": [Rect2i(20, 203, 1, 2), Vector2(9, 5), 1, 44, TEAL, 22.0],
 	"late_luggage": [Rect2i(22, 203, 2, 2), Vector2(26, 9)],
+	# The Eye of the Storm (assets/_source/art/gyre.txt)
+	"wedged_boat": [Rect2i(16, 224, 2, 3), Vector2(24, 9)],
+	"uprooted_tree": [Rect2i(18, 224, 2, 3), Vector2(20, 8)],
+	"broken_roof": [Rect2i(20, 224, 3, 2), Vector2(44, 10), 1, 44, WARM, 12.0],
+	"washing_line": [Rect2i(23, 224, 3, 2), Vector2(44, 6)],
+	"lull_tent": [Rect2i(26, 224, 2, 2), Vector2(28, 9), 1, 50, WARM, 8.0],
+	"piled_furniture": [Rect2i(28, 224, 2, 2), Vector2(26, 9)],
+	"lost_hats": [Rect2i(20, 227, 1, 1), Vector2.ZERO],
+	"loose_letters": [Rect2i(21, 227, 1, 1), Vector2.ZERO],
+	"calm_lamp": [Rect2i(22, 227, 1, 2), Vector2(8, 5), 1, 84, WARM, 23.0],
+	"blown_door": [Rect2i(23, 227, 1, 2), Vector2(14, 6)],
+	"vane_post": [Rect2i(24, 227, 1, 2), Vector2(8, 5)],
+	"gyre_banner": [Rect2i(25, 227, 1, 2), Vector2.ZERO],
+	"spiral_stone": [Rect2i(26, 227, 1, 2), Vector2(13, 6), 1, 60, MOON, 16.0],
 	# Behind the Eye
 	"nerve_tree": [Rect2i(0, 434, 2, 3), Vector2(14, 7), 1, 60, VIOLET, 10.0],
 	"suture_pillar": [Rect2i(2, 434, 2, 3), Vector2(22, 9)],
@@ -346,4 +360,6 @@ const ALL: Dictionary[String, Array] = {
 	"lens_shard": [Rect2i(4, 437, 2, 2), Vector2(24, 9), 1, 56, BLUE, 6.0],
 	"bright_knot": [Rect2i(6, 437, 2, 2), Vector2(24, 9), 1, 70, VIOLET, 12.0],
 }
-const FLAT: Array[String] = ["floor_web", "lily_pads", "drain_grate", "soot", "clots"]
+const FLAT: Array[String] = [
+	"floor_web", "lily_pads", "drain_grate", "soot", "clots", "loose_letters"
+]

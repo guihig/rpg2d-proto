@@ -305,6 +305,9 @@ build_test_room); props, nest, hazards and weapons in 192–199 from column 16 (
 276 from column 16 (`GearLooksLoft`). The Hundred Nights, all from column 16: its star tiles in 489–490/494–495,
 plain tiles in 491 from column 24, pools of night in row 214; props, nest, hazards and weapons in 200–206
 (`art/nights.txt`); armor icons in 276 from column 24 (in `GearLooksLoft`; that row is full now).
+The Eye of the Storm, all from column 16: its windworn flags in 216–217/221–222 (`WIDE`), plain tiles in 220;
+props, nest, hazards in 224–227, weapons in 229–230 (`art/gyre.txt`); armor icons in 231–232 (`GearLooksGyre`,
+`heroes/gear_gyre.txt`). Its door is painted over the Last Post in the scenery sheet.
 
 **Homes** (`assets/sprites/home.png`): the three houses, room tiles, furniture and trophy frames, painted by
 `tools/content/art_home.gd` in build_art; regions in `HomeSheet` (`src/home/home_sheet.gd`).

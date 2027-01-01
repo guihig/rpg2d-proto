@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="SpellData" format=3]
+
+[ext_resource type="Resource" path="res://data/patterns/forecaster_downpour.tres" id="1_kqpeo"]
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="2_cjowe"]
+
+[resource]
+script = ExtResource("2_cjowe")
+id = &"heavy_weather"
+display_name = "Heavy Weather"
+cast_time = 1.6
+cooldown = 6.0
+pattern = ExtResource("1_kqpeo")
+power = 2.2
+density = 1.35

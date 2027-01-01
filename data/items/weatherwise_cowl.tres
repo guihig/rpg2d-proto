@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_cphet"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_r5wbi"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_vtphf"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_l7mur"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gnxd3"]
+atlas = ExtResource("2_r5wbi")
+region = Rect2(416, 3696, 16, 16)
+
+[sub_resource type="Resource" id="Resource_s3jvw"]
+script = ExtResource("3_vtphf")
+stat = &"magic"
+flat = 30.0
+
+[sub_resource type="Resource" id="Resource_0m4nj"]
+script = ExtResource("3_vtphf")
+stat = &"defense"
+flat = 18.0
+
+[sub_resource type="Resource" id="Resource_p0rtj"]
+script = ExtResource("3_vtphf")
+stat = &"max_mp"
+flat = 74.0
+
+[resource]
+script = ExtResource("4_l7mur")
+slot = 3
+modifiers = Array[ExtResource("3_vtphf")]([SubResource("Resource_s3jvw"), SubResource("Resource_0m4nj"), SubResource("Resource_p0rtj")])
+affix_pool = ExtResource("1_cphet")
+look = &"weatherwise_cowl"
+set_id = &"weatherwise"
+tier = 6
+dropped_by = "the Runaway Kite"
+id = &"weatherwise_cowl"
+display_name = "Weatherwise Cowl"
+icon = SubResource("AtlasTexture_gnxd3")
+rarity = 3
+value = 900
+description = "Your ears pop a minute before it rains. You will be insufferable at picnics."

@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Resource" path="res://data/loot_tables/stray_umbrella.tres" id="1_jiryi"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_heekv"]
+[ext_resource type="Script" path="res://src/entities/enemies/enemy_data.gd" id="3_51g0p"]
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="4_vll65"]
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="5_41vx0"]
+
+[sub_resource type="Resource" id="Resource_ddcxh"]
+script = ExtResource("5_41vx0")
+max_hp = 1819
+attack = 75
+defense = 29
+move_speed = 86.0
+crit_chance = 0.0
+
+[resource]
+script = ExtResource("3_51g0p")
+id = &"stray_umbrella"
+display_name = "Stray Umbrella"
+voice = &"critter"
+stats = SubResource("Resource_ddcxh")
+xp = 157
+skill_xp_scale = 0.11
+level = 49
+loot_table = ExtResource("1_jiryi")
+gold_min = 21
+gold_max = 48
+gold_chance = 0.3
+aggro_range = 136.0
+leash_range = 255.0
+attack_range = 68.0

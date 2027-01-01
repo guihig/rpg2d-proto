@@ -282,6 +282,10 @@ const LOOKS: Dictionary[StringName, Array] = {
 	&"jellyspark": ["jelly_flash"],
 	&"sounding": ["speaker_sounding", "speaker_ping"],
 	&"aurora": ["timekeeper_hands", "weaver_curtain", "weaver_bolt", "clock_hands"],
+	&"hailstone": ["monger_hail"],
+	&"shingle": ["nine_shingles", "nine_bricks", "nine_drawers"],
+	&"ribbon": ["kite_tails", "kite_loop", "kite_stunts"],
+	&"gust": ["wind_gusts", "wind_round", "wind_spiral"],
 	&"feather": ["crow_feathers", "heron_quills"],
 	&"crow": ["caller_caw", "caller_murder", "crow_caw"],
 	&"regalia":
@@ -304,6 +308,8 @@ const LOOKS: Dictionary[StringName, Array] = {
 	&"dart": ["dartling_darts", "honeyguard_sting", "quill_fan", "queen_heralds"],
 	&"spark":
 	[
+		"thunder_forks",
+		"thunder_rolls",
 		"rivet_volley",
 		"inspector_flash",
 		"proto_sparks",
@@ -540,6 +546,9 @@ const LOOKS: Dictionary[StringName, Array] = {
 	],
 	&"water":
 	[
+		"forecaster_downpour",
+		"forecaster_drizzle",
+		"thunder_gutters",
 		"heron_ripple",
 		"spout_jet",
 		"stopper_splash",

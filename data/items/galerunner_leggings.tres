@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_bj054"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_i8s5u"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_6c45m"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_vqtc0"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_16wqh"]
+atlas = ExtResource("2_i8s5u")
+region = Rect2(384, 3696, 16, 16)
+
+[sub_resource type="Resource" id="Resource_6qi34"]
+script = ExtResource("3_6c45m")
+stat = &"defense"
+flat = 44.0
+
+[sub_resource type="Resource" id="Resource_5qx2x"]
+script = ExtResource("3_6c45m")
+stat = &"attack"
+flat = 18.0
+
+[sub_resource type="Resource" id="Resource_1ypw3"]
+script = ExtResource("3_6c45m")
+stat = &"crit_chance"
+flat = 0.048
+
+[resource]
+script = ExtResource("4_vqtc0")
+slot = 7
+modifiers = Array[ExtResource("3_6c45m")]([SubResource("Resource_6qi34"), SubResource("Resource_5qx2x"), SubResource("Resource_1ypw3")])
+affix_pool = ExtResource("1_bj054")
+look = &"galerunner_leggings"
+set_id = &"galerunner"
+tier = 6
+dropped_by = "the Thunderhead"
+id = &"galerunner_leggings"
+display_name = "Galerunner Leggings"
+icon = SubResource("AtlasTexture_16wqh")
+rarity = 3
+value = 900
+description = "For running with the wind, across it and, once you know how, straight up it."

@@ -279,4 +279,10 @@ const RIGS: Dictionary = {
 	&"moonclerk":
 	{"kind": "folk", "motes": "wu", "sleeve": "KbB", "hand": "Aw", "legs": "Kb", "boots": "KK"},
 	&"nightcap": {"kind": "blob"},
+	# The Eye of the Storm (gyre.txt)
+	&"vanerooster": {"kind": "blob"},
+	&"hailmonger": {"kind": "folk", "sleeve": "bBB", "hand": "sS", "legs": "K1", "boots": "Kn"},
+	&"forecaster":
+	{"kind": "folk", "motes": "uw", "sleeve": "tTT", "hand": "ww", "legs": "Kt", "boots": "KK"},
+	&"strayumbrella": {"kind": "blob"},
 }

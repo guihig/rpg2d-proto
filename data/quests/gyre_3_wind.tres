@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_4gx4l"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_4jey7"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="3_a171t"]
+
+[sub_resource type="Resource" id="Resource_vl6q0"]
+script = ExtResource("1_4gx4l")
+target = &"the_long_wind"
+label = "The Long Wind let in"
+
+[resource]
+script = ExtResource("3_a171t")
+id = &"gyre_3_wind"
+title = "Somebody Get the Door"
+giver = "Mother Ottla Stay"
+objectives = Array[ExtResource("1_4gx4l")]([SubResource("Resource_vl6q0")])
+requires = Array[StringName]([&"gyre_2_three"])
+offer_lines = PackedStringArray("The wind that folded the land up is the same one that took my umbrella. There\'s only one.", "It goes from door to door, and every door is shut, because it\'s the wind. So it knocks.", "It won\'t know how to stop by itself. Go through the Eyewall and help it sit down.")
+reminder_lines = PackedStringArray("North, through the Eyewall, to the place where the wind starts.")
+complete_lines = PackedStringArray("It\'s in my kitchen. It\'s had two cups of tea and it has apologised about the roof.", "It brought this back. It\'s been trying to bring it back to somebody for a long time.")
+reward_gold = 6200
+reward_xp = 25000
+reward_gear_rarity = 4
+reward_gear_tier = 6

@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_7reqk"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_dj0va"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="3_8w4ly"]
+
+[sub_resource type="Resource" id="Resource_s4ah2"]
+script = ExtResource("1_7reqk")
+target = &"number_nine"
+label = "Number Nine (the Wrong Address, south-west)"
+
+[sub_resource type="Resource" id="Resource_3holu"]
+script = ExtResource("1_7reqk")
+target = &"the_thunderhead"
+label = "The Thunderhead (the Anvil, north-east)"
+
+[sub_resource type="Resource" id="Resource_pp164"]
+script = ExtResource("1_7reqk")
+target = &"runaway_kite"
+label = "The Runaway Kite (Loose End, north-west)"
+
+[resource]
+script = ExtResource("3_8w4ly")
+id = &"gyre_2_three"
+title = "Return to Sender"
+giver = "Mother Ottla Stay"
+objectives = Array[ExtResource("1_7reqk")]([SubResource("Resource_s4ah2"), SubResource("Resource_3holu"), SubResource("Resource_pp164")])
+requires = Array[StringName]([&"gyre_1_heaps"])
+offer_lines = PackedStringArray("Three things out there have been going round so long that they\'ve stopped minding.", "A house that forgot its street, a cloud with a grudge and a kite that won\'t come in.", "Settle two and the Eyewall thins. Settle all three and I\'ll put the good kettle on.")
+reminder_lines = PackedStringArray("The house south-west, the cloud north-east, the kite north-west. Any order you like.")
+complete_lines = PackedStringArray("It\'s quieter. Can you hear that? No. Nor can I. Isn\'t it lovely.")
+reward_gold = 4500
+reward_xp = 18000
+reward_gear_rarity = 3
+reward_gear_tier = 6

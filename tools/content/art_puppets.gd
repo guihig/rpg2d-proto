@@ -643,6 +643,10 @@ const BAKED: Array[Array] = [
 	["ione_farrow", [0, 4, 4, 1, 1], [&"nightloom_mantle", &"nightloom_robe", &"soft_shoes"]],
 	["osric_nod", [3, 2, 2, 3, 3], [&"evenguard_pauldrons", &"merchant_apron", &"trail_boots"]],
 	["pin_farrow", [0, 1, 4, 2, 0], [&"nightloom_hood", &"leather_jerkin", &"soft_shoes"]],
+	# The Lull, in the Eye of the Storm
+	["ottla_stay", [1, 4, 5, 1, 1], [&"weatherwise_mantle", &"merchant_apron", &"soft_shoes"]],
+	["abel_stay", [2, 2, 4, 3, 3], [&"unclaimed_cloak", &"merchant_apron", &"trail_boots"]],
+	["dot_stay", [0, 3, 2, 2, 0], [&"galerunner_hood", &"leather_jerkin", &"soft_shoes"]],
 ]
 
 ## Icons of plain trousers and boots (on the body they are just recolored legs):

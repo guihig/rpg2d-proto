@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_06rhf"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_0ri30"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_rvqbd"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_ykvu2"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_648br"]
+atlas = ExtResource("2_0ri30")
+region = Rect2(256, 3696, 16, 16)
+
+[sub_resource type="Resource" id="Resource_o7kdt"]
+script = ExtResource("3_rvqbd")
+stat = &"defense"
+flat = 67.0
+
+[sub_resource type="Resource" id="Resource_cn265"]
+script = ExtResource("3_rvqbd")
+stat = &"max_hp"
+flat = 81.0
+
+[resource]
+script = ExtResource("4_ykvu2")
+slot = 3
+modifiers = Array[ExtResource("3_rvqbd")]([SubResource("Resource_o7kdt"), SubResource("Resource_cn265")])
+affix_pool = ExtResource("1_06rhf")
+look = &"anchorhold_helm"
+set_id = &"anchorhold"
+tier = 6
+dropped_by = "the Runaway Kite"
+id = &"anchorhold_helm"
+display_name = "Anchorhold Helm"
+icon = SubResource("AtlasTexture_648br")
+rarity = 3
+value = 900
+description = "Cast from a ship's anchor that was let go in a field. It did not hold. This has."

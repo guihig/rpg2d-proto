@@ -1295,6 +1295,18 @@ weak spots, and ideas not yet done. Update it when you finish a feature (alongsi
       it went 112000 -> 126000 life after that, and the Comet 95000 -> 100000. With gear 2 and those numbers: 27-86 s, no deaths but the mage's (7, and time ran out at the last boss).
     - `build_content.gd` gave the warrior +1 attack a level and the ranger no `shot_time`, so a rebuild undid
       history 101's class tuning; the generator now has both numbers.
+106. **The Eye of the Storm** (2027-01-01), user: "merge it and start on the raid". The Skyfold's raid, 49–50, four
+    bosses, `gyre`, one run a day. Door: the Last Post (`last_post`), now a wheel of cloud with a calm hole in it.
+    - Files: `gyre_layout.gd`, `gyre_content.gd`, `gyre_items.gd`, `boss_models_gyre.gd`, `gear_looks_gyre.gd`,
+      `art/gyre.txt`, `enemies/gyre.txt`, `heroes/gear_gyre.txt`, `music/gyre.txt`. The map is a pinwheel: the
+      village in the middle, three arms to three lieutenants, two short cuts between arms; any two open the way north.
+    - New: theme `gyre`, thirteen props, the runaway weathervane (melee), hailmonger (ranged), forecaster (caster,
+      mends and hits) and stray umbrella, all drawn for it; four bullet looks (hailstone, shingle, ribbon, gust).
+    - Gear: 16 epic armor pieces in three sets (Anchorhold, Galerunner, Weatherwise), 11 epic weapons and the 24
+      tier 6 legendaries: two weapons and two armor pieces a class, added to the classes' legendary sets.
+    - Bots (level 50, gear 3, six classes): no deaths; seconds a boss 31/24/27/33 (ranger) to 60/59/62/67
+      (warrior). Life went up after the first runs: 122/114/112/146 -> 128/124/126/180 thousand. With gear 2: 39–153 s,
+      no deaths but the mage's, who lost four tries at the Long Wind and did not beat it.
 
 ## Design decisions and why
 - **Crafting** (`tools/content/craft_content.gd`):
@@ -1668,6 +1680,8 @@ slams, and the ranger never beat it on what potions were left. The Drain's rows 
 are from before that easing (the mage was run again: 37 s).
 
 ## Known issues / weak spots
+- The Eye of the Storm: only bots have played it and its music was not heard by ear. The mage bot does not beat
+  the Long Wind in gear below epic.
 - The Hundred Nights: only bots have played it and its music was not heard by ear. The mage bot dies there in
   gear below epic.
 - The Stormloft: only bots have played it; its floor reads as brick; the mage bot loses the Ram or the Bolt

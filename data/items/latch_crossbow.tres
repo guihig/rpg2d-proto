@@ -1,0 +1,40 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_l4gb5"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_j1vo8"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_2yee1"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_dsmm6"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yc6h2"]
+atlas = ExtResource("2_j1vo8")
+region = Rect2(400, 3664, 16, 16)
+
+[sub_resource type="Resource" id="Resource_mfpfo"]
+script = ExtResource("3_2yee1")
+stat = &"crit_multiplier"
+flat = 0.507
+
+[sub_resource type="Resource" id="Resource_g103w"]
+script = ExtResource("3_2yee1")
+stat = &"crit_chance"
+flat = 0.058
+
+[resource]
+script = ExtResource("4_dsmm6")
+slot = 9
+weapon_type = &"crossbow"
+modifiers = Array[ExtResource("3_2yee1")]([SubResource("Resource_mfpfo"), SubResource("Resource_g103w")])
+shot_damage = 55
+shot_power = 1.5
+shot_speed = 1.2
+shot_pierce = 1
+shot_time = 1.55
+affix_pool = ExtResource("1_l4gb5")
+tier = 6
+dropped_by = "the Thunderhead"
+id = &"latch_crossbow"
+display_name = "Latch Crossbow"
+icon = SubResource("AtlasTexture_yc6h2")
+rarity = 3
+value = 900
+description = "A garden gate's latch. It used to bang all night. Now it bangs when you want it to."

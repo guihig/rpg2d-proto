@@ -683,6 +683,13 @@ const SPELLS: Dictionary[StringName, Array] = {
 		["high_tide", "High Tide", BOLTS, 1.6, 6.0, {"pattern": "clerk_tide"}],
 		["tally", "Tally", BOLTS, 1.0, 0.0, {"pattern": "clerk_tally"}],
 	],
+	&"forecaster":
+	[
+		["brighter_later", "Brighter Later", MEND, 1.9, 9.0, {"heal_share": 0.6, "reach": 140.0}],
+		["heavy_weather", "Heavy Weather", BOLTS, 1.6, 6.0, {"pattern": "forecaster_downpour"}],
+		["drizzle", "Drizzle", BOLTS, 1.0, 0.0, {"pattern": "forecaster_drizzle"}],
+	],
+	&"lost_heap": [["something_stirs", "Something Stirs", SPECIAL, 1.8, 0.0, {}]],
 	&"bundled_night": [["string_slipping", "String Slipping", SPECIAL, 1.8, 0.0, {}]],
 	&"storm_jar": [["jar_cracking", "Cracking", SPECIAL, 1.8, 0.0, {}]],
 	&"memory_monk":

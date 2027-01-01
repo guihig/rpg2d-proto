@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_iu73y"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_bndin"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_2ofx4"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_lgvra"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r5k7y"]
+atlas = ExtResource("2_bndin")
+region = Rect2(352, 3664, 16, 16)
+
+[sub_resource type="Resource" id="Resource_h1oyb"]
+script = ExtResource("3_2ofx4")
+stat = &"magic"
+flat = 97.0
+
+[sub_resource type="Resource" id="Resource_3a17e"]
+script = ExtResource("3_2ofx4")
+stat = &"defense"
+flat = 41.0
+
+[sub_resource type="Resource" id="Resource_mn08e"]
+script = ExtResource("3_2ofx4")
+stat = &"max_hp"
+flat = 85.0
+
+[resource]
+script = ExtResource("4_lgvra")
+weapon_type = &"totem"
+modifiers = Array[ExtResource("3_2ofx4")]([SubResource("Resource_h1oyb"), SubResource("Resource_3a17e"), SubResource("Resource_mn08e")])
+affix_pool = ExtResource("1_iu73y")
+tier = 6
+dropped_by = "the Long Wind"
+id = &"chimney_totem"
+display_name = "Chimney Totem"
+icon = SubResource("AtlasTexture_r5k7y")
+rarity = 3
+value = 900
+description = "The fire below it went out long ago. The spirits keep it warm. They like a hearth."

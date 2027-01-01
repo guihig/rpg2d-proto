@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/basic_pool.tres" id="1_4gd3y"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_ym8hr"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_t2uof"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_kal4l"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ajl1v"]
+atlas = ExtResource("2_ym8hr")
+region = Rect2(336, 3664, 16, 16)
+
+[sub_resource type="Resource" id="Resource_7bgeo"]
+script = ExtResource("3_t2uof")
+stat = &"magic"
+flat = 104.0
+
+[sub_resource type="Resource" id="Resource_xdgd7"]
+script = ExtResource("3_t2uof")
+stat = &"max_mp"
+flat = 81.0
+
+[sub_resource type="Resource" id="Resource_0e6sv"]
+script = ExtResource("3_t2uof")
+stat = &"crit_chance"
+flat = 0.072
+
+[resource]
+script = ExtResource("4_kal4l")
+weapon_type = &"staff"
+modifiers = Array[ExtResource("3_t2uof")]([SubResource("Resource_7bgeo"), SubResource("Resource_xdgd7"), SubResource("Resource_0e6sv")])
+affix_pool = ExtResource("1_4gd3y")
+tier = 6
+dropped_by = "the Runaway Kite"
+id = &"forecasters_staff"
+display_name = "Forecaster's Staff"
+icon = SubResource("AtlasTexture_ajl1v")
+rarity = 3
+value = 900
+description = "Stormy, says the dial. It has never said anything else, and it has never been wrong."

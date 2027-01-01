@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://data/affixes/armor_pool.tres" id="1_vni5s"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/world_atlas.png" id="2_ybv2l"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="3_quqta"]
+[ext_resource type="Script" path="res://src/items/equipment/equipment_data.gd" id="4_bqc24"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ngry0"]
+atlas = ExtResource("2_ybv2l")
+region = Rect2(448, 3696, 16, 16)
+
+[sub_resource type="Resource" id="Resource_2t6jv"]
+script = ExtResource("3_quqta")
+stat = &"magic"
+flat = 48.0
+
+[sub_resource type="Resource" id="Resource_5yidw"]
+script = ExtResource("3_quqta")
+stat = &"defense"
+flat = 67.0
+
+[sub_resource type="Resource" id="Resource_1baub"]
+script = ExtResource("3_quqta")
+stat = &"max_hp"
+flat = 92.0
+
+[resource]
+script = ExtResource("4_bqc24")
+slot = 5
+modifiers = Array[ExtResource("3_quqta")]([SubResource("Resource_2t6jv"), SubResource("Resource_5yidw"), SubResource("Resource_1baub")])
+affix_pool = ExtResource("1_vni5s")
+look = &"weatherwise_robe"
+set_id = &"weatherwise"
+tier = 6
+dropped_by = "the Long Wind"
+id = &"weatherwise_robe"
+display_name = "Weatherwise Robe"
+icon = SubResource("AtlasTexture_ngry0")
+rarity = 3
+value = 900
+description = "Dyed with the sky of one particular Tuesday. Nobody who saw it has ever agreed on it."

@@ -1,0 +1,98 @@
+[gd_resource type="Resource" script_class="BossData" format=3]
+
+[ext_resource type="Script" path="res://src/entities/enemies/spells/spell_data.gd" id="1_5qqpd"]
+[ext_resource type="Script" path="res://src/combat/patterns/bullet_pattern.gd" id="2_5x8x3"]
+[ext_resource type="Resource" path="res://data/patterns/sig_the_long_wind_sweep.tres" id="3_nno57"]
+[ext_resource type="Resource" path="res://data/patterns/wind_gusts.tres" id="3_x8bty"]
+[ext_resource type="Resource" path="res://data/loot_tables/the_long_wind.tres" id="4_nno57"]
+[ext_resource type="Resource" path="res://data/patterns/sig_the_long_wind_bloom.tres" id="4_whbjl"]
+[ext_resource type="Resource" path="res://data/patterns/sig_the_long_wind_wall.tres" id="5_r846d"]
+[ext_resource type="Resource" path="res://data/patterns/wind_round.tres" id="5_whbjl"]
+[ext_resource type="Script" path="res://src/entities/enemies/boss/boss_data.gd" id="6_r846d"]
+[ext_resource type="Resource" path="res://data/patterns/wind_spiral.tres" id="7_2cc1y"]
+[ext_resource type="Script" path="res://src/core/components/stat_block.gd" id="8_r467n"]
+
+[sub_resource type="Resource" id="Resource_2cc1y"]
+script = ExtResource("1_5qqpd")
+id = &"the_long_wind_sweep"
+display_name = "Turn of the Weather"
+kind = 3
+cast_time = 0.7
+interruptible = false
+
+[sub_resource type="Resource" id="Resource_r467n"]
+script = ExtResource("1_5qqpd")
+id = &"the_long_wind_bloom"
+display_name = "Everything It Took"
+kind = 3
+cast_time = 0.7
+interruptible = false
+
+[sub_resource type="Resource" id="Resource_nbqn6"]
+script = ExtResource("1_5qqpd")
+id = &"the_long_wind_wall"
+display_name = "Squall Line"
+kind = 3
+cast_time = 0.7
+interruptible = false
+
+[sub_resource type="Resource" id="Resource_4dv5v"]
+script = ExtResource("8_r467n")
+max_hp = 180000
+attack = 30
+defense = 32
+move_speed = 32.0
+crit_chance = 0.0
+
+[resource]
+script = ExtResource("6_r846d")
+title = "The Long Wind"
+phase_thresholds = PackedFloat32Array(0.66, 0.33)
+phase_attacks = Array[PackedStringArray]([PackedStringArray("ring", "sweep", "fan", "hazard", "slam"), PackedStringArray("spiral", "sweep", "summon", "bloom", "fan", "ring", "slam", "hazard"), PackedStringArray("hazard", "sweep", "spiral", "bloom", "ring", "wall", "summon", "charge", "fan", "slam")])
+phase_cooldowns = PackedFloat32Array(1.008, 0.828, 0.684)
+phase_speed_bonus = PackedFloat32Array(0, 0.1, 0.25)
+casts = Dictionary[StringName, ExtResource("1_5qqpd")]({
+&"bloom": SubResource("Resource_r467n"),
+&"sweep": SubResource("Resource_2cc1y"),
+&"wall": SubResource("Resource_nbqn6")
+})
+combo = PackedInt32Array(1, 2, 3)
+strafe = PackedFloat32Array(0, 0.45, 0.6)
+last_stand_below = 0.15
+armor_share = 0.5
+fan_pattern = ExtResource("3_x8bty")
+ring_pattern = ExtResource("5_whbjl")
+spiral_pattern = ExtResource("7_2cc1y")
+extra_patterns = Dictionary[StringName, ExtResource("2_5x8x3")]({
+&"bloom": ExtResource("4_whbjl"),
+&"sweep": ExtResource("3_nno57"),
+&"wall": ExtResource("5_r846d")
+})
+slam_radius = 62.0
+slam_damage = 44
+slam_windup = 0.9
+charge_speed = 260.0
+charge_windup = 0.75
+charge_time = 0.5
+charge_damage = 40
+summon_scene = "res://src/entities/enemies/stray_umbrella.tscn"
+summon_count = 1
+max_adds = 2
+hazard_count = 6
+hazard_lasts = 2.0
+hazard_slow = 0.3
+hazard_damage = 25
+hazard_spread = 88.0
+hazard_tint = Color(0.85, 0.95, 1, 1)
+hazard_region = Rect2(448, 3616, 32, 32)
+id = &"the_long_wind"
+display_name = "The Long Wind"
+stats = SubResource("Resource_4dv5v")
+xp = 3700
+skill_xp_scale = 0.25
+level = 50
+loot_table = ExtResource("4_nno57")
+gold_min = 1300
+gold_max = 1950
+aggro_range = 400.0
+leash_range = 9999.0

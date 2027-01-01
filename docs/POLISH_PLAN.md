@@ -130,7 +130,7 @@ and the ranger bot never had potions. The bag fix was the bot's (it wore no bags
 ## 6. Content still to build (roadmap)
 
 - [x] The Skyfold's second dungeon, the Hundred Nights (46–47, Zenith). Done (history 105).
-- [ ] The Eye of the Storm raid (50).
+- [x] The Eye of the Storm raid (50). Done (history 106).
 - [ ] The Everburn and the Unwritten (40–50) and an ending.
 - [ ] Something to do at level 50 (harder dungeon modes, weekly raid, collections).
 

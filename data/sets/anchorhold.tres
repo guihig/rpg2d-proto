@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="GearSetData" format=3]
+
+[ext_resource type="Script" path="res://src/items/equipment/set_bonus.gd" id="1_fi6q5"]
+[ext_resource type="Script" path="res://src/core/components/stat_modifier.gd" id="2_3ndj1"]
+[ext_resource type="Script" path="res://src/items/equipment/gear_set_data.gd" id="3_0xgfw"]
+
+[sub_resource type="Resource" id="Resource_ibe4j"]
+script = ExtResource("2_3ndj1")
+stat = &"max_hp"
+flat = 170.0
+
+[sub_resource type="Resource" id="Resource_yfo8s"]
+script = ExtResource("2_3ndj1")
+stat = &"defense"
+flat = 44.0
+
+[sub_resource type="Resource" id="Resource_ocmt6"]
+script = ExtResource("1_fi6q5")
+modifiers = Array[ExtResource("2_3ndj1")]([SubResource("Resource_ibe4j"), SubResource("Resource_yfo8s")])
+
+[sub_resource type="Resource" id="Resource_e1pba"]
+script = ExtResource("2_3ndj1")
+stat = &"attack"
+percent = 0.12
+
+[sub_resource type="Resource" id="Resource_os7pg"]
+script = ExtResource("1_fi6q5")
+pieces = 4
+modifiers = Array[ExtResource("2_3ndj1")]([SubResource("Resource_e1pba")])
+specials = Dictionary[StringName, float]({
+&"charged_power": 0.2,
+&"damage_taken": -0.18
+})
+text = "You take 18% less damage and charged attacks hit 20% harder."
+
+[resource]
+script = ExtResource("3_0xgfw")
+id = &"anchorhold"
+display_name = "Anchorhold"
+pieces = Array[StringName]([&"anchorhold_helm", &"anchorhold_pauldrons", &"anchorhold_plate", &"anchorhold_greaves", &"anchorhold_sabatons"])
+bonuses = Array[ExtResource("1_fi6q5")]([SubResource("Resource_ocmt6"), SubResource("Resource_os7pg")])

@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="LootTable" format=3]
+
+[ext_resource type="Script" path="res://src/items/loot_entry.gd" id="1_xbtw8"]
+[ext_resource type="Resource" path="res://data/items/anchorhold_sabatons.tres" id="2_ckpkj"]
+[ext_resource type="Resource" path="res://data/items/galerunner_boots.tres" id="3_6fobq"]
+[ext_resource type="Resource" path="res://data/items/weatherwise_slippers.tres" id="4_o0fdv"]
+[ext_resource type="Resource" path="res://data/items/letter_knife.tres" id="5_504kc"]
+[ext_resource type="Resource" path="res://data/items/doorstop_maul.tres" id="6_ghmhx"]
+[ext_resource type="Script" path="res://src/items/loot_table.gd" id="7_ypnp2"]
+
+[sub_resource type="Resource" id="Resource_jau6b"]
+script = ExtResource("1_xbtw8")
+item = ExtResource("2_ckpkj")
+
+[sub_resource type="Resource" id="Resource_447hj"]
+script = ExtResource("1_xbtw8")
+item = ExtResource("3_6fobq")
+
+[sub_resource type="Resource" id="Resource_sd4an"]
+script = ExtResource("1_xbtw8")
+item = ExtResource("4_o0fdv")
+
+[sub_resource type="Resource" id="Resource_vu0kq"]
+script = ExtResource("1_xbtw8")
+item = ExtResource("5_504kc")
+
+[sub_resource type="Resource" id="Resource_a7xs2"]
+script = ExtResource("1_xbtw8")
+item = ExtResource("6_ghmhx")
+
+[resource]
+script = ExtResource("7_ypnp2")
+personal = true
+entries = Array[ExtResource("1_xbtw8")]([SubResource("Resource_jau6b"), SubResource("Resource_447hj"), SubResource("Resource_sd4an"), SubResource("Resource_vu0kq"), SubResource("Resource_a7xs2")])

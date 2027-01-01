@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="ShopData" format=3]
+
+[ext_resource type="Script" path="res://src/items/shop/shop_data.gd" id="1_as6ur"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_mbpcg"]
+[ext_resource type="Resource" path="res://data/items/plain_arrow.tres" id="3_as37v"]
+[ext_resource type="Resource" path="res://data/items/barbed_arrow.tres" id="4_4jblq"]
+[ext_resource type="Resource" path="res://data/items/marrow_tonic.tres" id="5_cu0vs"]
+[ext_resource type="Resource" path="res://data/items/cloud_tonic.tres" id="6_mi7jm"]
+[ext_resource type="Resource" path="res://data/items/sunlit_draught.tres" id="7_1so6x"]
+[ext_resource type="Resource" path="res://data/items/salt.tres" id="8_mi7jm"]
+[ext_resource type="Resource" path="res://data/items/flour.tres" id="9_1so6x"]
+[ext_resource type="Resource" path="res://data/items/egg.tres" id="10_ujbuu"]
+[ext_resource type="Resource" path="res://data/items/onion.tres" id="11_nk6xs"]
+[ext_resource type="Resource" path="res://data/items/spices.tres" id="12_q6t6s"]
+
+[resource]
+script = ExtResource("1_as6ur")
+id = &"gyre_trader"
+display_name = "Stay's Returned Goods"
+greeting = "All second-hand, all blown in. If you see something of yours, it is half price."
+stock = Array[ExtResource("2_mbpcg")]([ExtResource("3_as37v"), ExtResource("4_4jblq"), ExtResource("5_cu0vs"), ExtResource("6_mi7jm"), ExtResource("7_1so6x"), ExtResource("8_mi7jm"), ExtResource("9_1so6x"), ExtResource("10_ujbuu"), ExtResource("11_nk6xs"), ExtResource("12_q6t6s")])

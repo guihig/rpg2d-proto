@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_objective.gd" id="1_ojuen"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_oybcg"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="3_8theq"]
+
+[sub_resource type="Resource" id="Resource_77g0y"]
+script = ExtResource("1_ojuen")
+target = &"lost_heap"
+count = 4
+label = "Heaps of lost things sorted out"
+
+[sub_resource type="Resource" id="Resource_3ol2g"]
+script = ExtResource("1_ojuen")
+target = &"stray_umbrella"
+count = 10
+label = "Stray umbrellas folded"
+
+[resource]
+script = ExtResource("3_8theq")
+id = &"gyre_1_heaps"
+title = "Lost and Found"
+giver = "Mother Ottla Stay"
+objectives = Array[ExtResource("1_ojuen")]([SubResource("Resource_77g0y"), SubResource("Resource_3ol2g")])
+offer_lines = PackedStringArray("Everything the wind ever took is in here. Hats, mostly. Some roofs. Us.", "Leave it lying long enough and it gets ideas. The umbrellas have turned on people.", "Sort out four of the heaps and fold ten umbrellas. Do up the little strap, if you can.")
+reminder_lines = PackedStringArray("There are heaps on Roof Row, west, in the Boatyard, east, and further round.")
+complete_lines = PackedStringArray("Is that my blue one? It is! Sixty-one years. It was raining then, too.")
+reward_gold = 3600
+reward_xp = 14000
+reward_gear_rarity = 3
+reward_gear_tier = 6
